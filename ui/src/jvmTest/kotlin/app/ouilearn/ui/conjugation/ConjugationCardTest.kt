@@ -28,10 +28,12 @@ import app.ouilearn.data.DeckInstaller
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.FileKeyValueStore
 import app.ouilearn.data.Progress
+import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StudyRepository
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.ui.MainThread
+import app.ouilearn.ui.settled
 import java.io.File
 import java.nio.file.Files
 import kotlinx.coroutines.CoroutineScope
@@ -40,6 +42,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -83,7 +86,7 @@ class ConjugationCardTest {
         open = {
             main.model(ConjugationViewModel(activity, setup, deck, MutableStateFlow(true), scope, StudyRepository(db), { finished++ }) { _, _ -> kept++ }).also {
                 it.loadVerbs(settings.current())
-                withTimeout(30_000) { while (it.verbs.value == null) delay(20) }
+                withTimeout(30_000) { it.ready.first { ready -> ready } }
             }
         }
         vm = open()
@@ -125,6 +128,22 @@ class ConjugationCardTest {
         }
         assertEquals(1, finished)
         assertEquals(0, kept)
+    }
+
+    /** While other verbs are read, a round waits for them, and it is called off by going to the choices meanwhile. */
+    @Test
+    fun aRoundWaitsForTheVerbsUnlessItIsCalledOff() = runBlocking(Dispatchers.Main) {
+        val settings = Settings(levels = setOf(Level.A2), startLevel = Level.A1)
+        vm.loadVerbs(settings)
+        vm.start()
+        assertEquals(false, vm.started.value)
+        vm.started.settled { it }
+        vm.stop()
+        vm.loadVerbs(settings.copy(levels = setOf(Level.A2, Level.B1)))
+        vm.start()
+        vm.stop()
+        vm.ready.settled { it }
+        assertEquals(false, vm.started.value)
     }
 
     @Test

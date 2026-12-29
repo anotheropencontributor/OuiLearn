@@ -128,6 +128,7 @@ import app.ouilearn.ui.res.today_your_words
 import app.ouilearn.ui.routine.FirstWeeksQuestion
 import app.ouilearn.ui.sayDiscarded
 import app.ouilearn.ui.settings.SettingsFolder
+import app.ouilearn.ui.stats.RoutineWeek
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.delay
@@ -237,22 +238,28 @@ internal fun TodayScreen(
                 val routineNow = routine?.let { routineState(it) }
                 // What the window has for everything but the routine, and on a phone above the tabs.
                 val window = maxHeight
-                val high = window - (if (routineNow != null) ROUTINE_CARD else 0.dp)
+                val room = maxWidth - Spacing.l * 2
+                // The routine is a third card where three have room. Its place is kept while it is read.
+                val three = layout == TodayLayout.Wide && room >= THREE_CARDS && !largeText() && (routineNow != null || routine == null && studying.settings.routine.enabled)
+                val high = window - (if (routineNow != null && !three) ROUTINE_CARD else 0.dp)
                 // Lines taller than usual take as much more, by the device's text size or the app's.
                 val taller = with(LocalDensity.current) { MaterialTheme.typography.titleSmall.lineHeight.toDp() } - USUAL_LINE
                 val above = high - LocalTabBarClearance.current - taller * LINES_ON_A_PHONE
-                val room = maxWidth - Spacing.l * 2
                 val phone = layout == TodayLayout.Phone
                 val gap = if (phone) PHONE_HEADING_GAP else SECTION_GAP
                 // A phone that would only just hold the page leaves out what it can do without, and has lower tiles.
                 val twoRows = above >= TWO_ROWS
                 val tight = layout == TodayLayout.Phone && above < (if (twoRows) ROOMY_TWO_ROWS else ROOMY_ONE_ROW)
-                val inset = if (layout == TodayLayout.Wide) Spacing.xl else Spacing.l
+                val third = (room - Spacing.l * 2) / 3
+                val inset = if (layout == TodayLayout.Wide && !(three && third < ROOMY_CARD)) Spacing.xl else Spacing.l
                 val columnGap = if (layout == TodayLayout.Side) Spacing.m else COLUMN_GAP
                 val half = (room - columnGap) / 2
+                val cardWide = if (three) third else if (beside) half else room
+                // Narrower cards are a little higher, as far as the window has the height.
+                val cardsHigh = if (three) (window / 3).coerceIn(LOWEST_CARDS, HIGHEST_CARDS) else 0.dp
 
                 val resumes = layout == TodayLayout.Wide || layout == TodayLayout.Tall
-                val chosen = steps?.let { todaySteps(it, wide = resumes, back = studying.today.back) }
+                val chosen = steps?.let { todaySteps(it, wide = resumes, back = studying.today.back, plan = dayPlan(routine, routineNow)) }
                 val early = studying.firstDays != null
                 // The steps left today are what comes next. Only a question the app asks goes before them.
                 // They stand in their place from the start, though what else there is takes longer to read.
@@ -264,8 +271,8 @@ internal fun TodayScreen(
                 val listed = if (!early && (layout == TodayLayout.Wide || layout == TodayLayout.Tall)) slipping else emptyList()
 
                 // Continue and the words that slip stand beside the tiles, and both columns end at the same height.
-                // One or two words can't fill that column without the routine, so they go under the tiles.
-                val columnsBelow = layout == TodayLayout.Wide && chosen?.resume != null && (listed.size > 2 || listed.isNotEmpty() && routineNow != null && !stepsFirst)
+                // One or two words can't fill that column without the routine, so they go under the tiles where there is room.
+                val columnsBelow = layout == TodayLayout.Wide && chosen?.resume != null && (listed.size > 2 || listed.isNotEmpty() && if (three) window < ROOM_UNDER_THE_TILES else routineNow != null && !stepsFirst)
 
                 // On a wide window or a tablet the tiles take up what the other panels leave.
                 val growing = !columnsBelow && (layout == TodayLayout.Wide || layout == TodayLayout.Tall)
@@ -295,7 +302,7 @@ internal fun TodayScreen(
                     StudyPanel(
                         studying, studyState(studying), slipping.take(SLIPPING_WITH_DONE).takeIf { listed.isEmpty() }.orEmpty(), actions,
                         modifier.entrance(rememberEntrance(0)), spread = beside, inset = inset,
-                        room = (if (beside) half else room) - inset * 2,
+                        room = cardWide - inset * 2,
                         note = layout != TodayLayout.Phone || routineNow == null && !tight,
                         tight = tight,
                     )
@@ -320,21 +327,26 @@ internal fun TodayScreen(
                                 opening = opening,
                                 short = layout == TodayLayout.Phone,
                                 tight = tight,
-                                width = (if (beside) half else room) - inset * 2,
+                                width = cardWide - inset * 2,
                             )
                         }
                     }
                 }
+                val days = if (three) vm.daysStudied.collectAsStateWithLifecycle().value else null
                 val routineCard: @Composable (Modifier) -> Unit = { modifier ->
                     routine?.let { today ->
                         if (routineNow != null) {
                             Eased(modifier.entrance(rememberEntrance(1)), eases = !beside) { panel ->
                                 RoutinePanel(
                                     today.routine, routineNow, listed = stepsListed,
-                                    width = if (columnsBelow || beside && stepsFirst) half else room,
-                                    RoutineActions(open = { onOpen(RoutineRoute) }, openStep = onRoutineStep, add = { onOpen(RoutineAddRoute()) }),
+                                    width = if (three) third else if (columnsBelow || beside && stepsFirst) half else room,
+                                    RoutineActions(open = { onOpen(RoutineRoute) }, openStep = { step -> (if (three) chosen?.fitting?.get(step.kind)?.route else null)?.let(onOpen) ?: onRoutineStep(step) }, add = { onOpen(RoutineAddRoute()) }),
                                     panel,
                                     started = startedWeek(today, courses),
+                                    inset = inset,
+                                    week = if (!three) null else {
+                                        { key -> days?.let { RoutineWeek(today, it, Modifier.padding(horizontal = inset), key) } }
+                                    },
                                 )
                             }
                         }
@@ -390,6 +402,9 @@ internal fun TodayScreen(
                 val readUnder = !early && !largeText() && growing && layout == TodayLayout.Wide && pointsWithMouse() && listed.isEmpty() && over.isNotEmpty()
                 val expressions = if (readUnder) vm.expressions.collectAsStateWithLifecycle().value else emptyList()
                 val underPanels = window - Spacing.xs - bottom - HEADING - with(LocalDensity.current) { over.values.filter { it > 0 }.fold(0.dp) { sum, height -> sum + height.toDp() + gap } }
+                // Under three cards both columns keep to the window: the tiles are lower, and only the words that fit are listed.
+                val columnHigh = underPanels + HEADING + if (over.isEmpty()) -cardsHigh - gap else over[2]?.takeIf { it > 0 }?.let { with(LocalDensity.current) { it.toDp() } + gap } ?: 0.dp
+                val columnTile = if (three && pointsWithMouse()) ((columnHigh - HEADING - TILE_GAP * 3 - Spacing.xs) / 4).coerceIn(LOWEST_WITH_A_MOUSE, tileHeight) else tileHeight
                 val expressionRows = { tileRows: Int ->
                     fun left(tile: Dp) = ((underPanels - (tile + TILE_GAP) * tileRows + TILE_GAP - gap - WORDS_HEADING) / WORD_ROW).toInt()
                     // Taller tiles first, as long as a few rows still fit under them.
@@ -414,7 +429,7 @@ internal fun TodayScreen(
                             modifier = (if (growing) modifier.growsTo(highest + HEADING) else modifier).entrance(rememberEntrance(3)),
                         ) {
                             val fill = growing || width == half
-                            tileBoard(shown, if (fill) Modifier.fillMaxWidth().weight(1f, fill = true) else if (phone) Modifier.fillMaxWidth().roomyHeight(0.dp, 0.dp, TILE_GIVES * rows) else Modifier.fillMaxWidth(), columns, width, if (growing) LOWEST_TILE else tileHeight, null)
+                            tileBoard(shown, if (fill) Modifier.fillMaxWidth().weight(1f, fill = true) else if (phone) Modifier.fillMaxWidth().roomyHeight(0.dp, 0.dp, TILE_GIVES * rows) else Modifier.fillMaxWidth(), columns, width, if (!growing) columnTile else if (pointsWithMouse()) LOWEST_WITH_A_MOUSE else LOWEST_TILE, null)
                         }
                         if (under > 0 && !expressions.isNullOrEmpty()) {
                             FirstWordsPanel(stringResource(Res.string.today_expressions), expressions.take(under * 2), columns = true, actions.openWord, Modifier.entrance(rememberEntrance(4)))
@@ -471,10 +486,11 @@ internal fun TodayScreen(
                         val spare = rememberRoomToSpare().takeIf { phone }
                         GrowingColumn(window - Spacing.xs - bottom, gap, Modifier.fillMaxWidth(), spare, awaited, scrolling = if (tight) 0f else RoomToSpare.HALFWAY) {
                             if (beside) {
-                                Row(Modifier.onSizeChanged { over[0] = it.height }.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(columnGap)) {
+                                Row(Modifier.onSizeChanged { over[0] = it.height }.heightIn(min = cardsHigh).height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(if (three) Spacing.l else columnGap)) {
                                     studyPanel(Modifier.weight(1f).fillMaxHeight())
-                                    if (stepsFirst) routineCard(Modifier.weight(1f).fillMaxHeight())
-                                    else if (steps == null) Spacer(Modifier.weight(1f)) else nextPanel(chosen, Modifier.weight(1f).fillMaxHeight())
+                                    if (stepsFirst && !three) routineCard(Modifier.weight(1f).fillMaxHeight())
+                                    else if (steps == null || three && routineNow == null) Spacer(Modifier.weight(1f)) else nextPanel(chosen, Modifier.weight(1f).fillMaxHeight())
+                                    if (three) if (routineNow == null) Spacer(Modifier.weight(1f)) else routineCard(Modifier.weight(1f).fillMaxHeight())
                                 }
                             } else {
                                 Column {
@@ -509,7 +525,7 @@ internal fun TodayScreen(
                                 }
                             }
                             // With something to continue it stands in a column of a large window, which isn't known until the steps are read.
-                            if (beside && !stepsFirst && !columnsBelow && (steps != null || layout == TodayLayout.Side)) {
+                            if (beside && !three && !stepsFirst && !columnsBelow && (steps != null || layout == TodayLayout.Side)) {
                                 routineCard(Modifier.onSizeChanged { over[1] = it.height })
                                 DisposableEffect(Unit) { onDispose { over.remove(1) } }
                             }
@@ -526,7 +542,7 @@ internal fun TodayScreen(
                                     val alongside = layout == TodayLayout.Wide && open != null && shown.size > 1
                                     // What the panels above leave on a wide window. The list of words takes only the rows that fit whole.
                                     // The routine's steps stand beside studying, and then its card isn't there to make room for.
-                                    val below = high + (if (stepsFirst) ROUTINE_CARD else 0.dp) - ABOVE_THE_TILES - when (chosen?.resume) {
+                                    val below = high + (if (stepsFirst && !three) ROUTINE_CARD else 0.dp) - ABOVE_THE_TILES - (cardsHigh - LOWEST_CARDS).coerceAtLeast(0.dp) - when (chosen?.resume) {
                                         null -> 0.dp
                                         is Step.ToText -> CONTINUE_TEXT
                                         else -> CONTINUE_LESSON
@@ -591,9 +607,11 @@ internal fun TodayScreen(
                                 columnsBelow ->
                                     Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(columnGap)) {
                                         Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(gap)) {
-                                            if (!stepsFirst) routineCard(Modifier)
+                                            if (!stepsFirst && !three) routineCard(Modifier)
                                             resumeSection()
-                                            SlippingPanel(if (routineNow == null || stepsFirst) listed else listed.take(if (stepsListed) SLIPPING_WITH_STEPS else SLIPPING_WITH_ROUTINE), columns = false, actions.practise, actions.openWord, Modifier.weight(1f).entrance(rememberEntrance(3)))
+                                            val resumed = over[2]?.takeIf { it > 0 }?.let { with(LocalDensity.current) { it.toDp() } } ?: CONTINUE_TEXT
+                                            val fit = ((columnHigh - resumed - gap - AROUND_THE_WORDS) / WORD_ROW).toInt().coerceAtLeast(1)
+                                            SlippingPanel(if (three) listed.take(fit) else if (routineNow == null || stepsFirst) listed else listed.take(if (stepsListed) SLIPPING_WITH_STEPS else SLIPPING_WITH_ROUTINE), columns = false, actions.practise, actions.openWord, Modifier.weight(1f).entrance(rememberEntrance(3)))
                                         }
                                         practice(Modifier.weight(1f).fillMaxHeight(), 2, half, TodayTiles.ON_A_WIDE_WINDOW)
                                     }
@@ -742,6 +760,7 @@ private const val SETTLED = 1_500L
 
 /** The heights a practice tile keeps to, and the line above the tiles. */
 private val LOWEST_TILE = 98.dp
+private val LOWEST_WITH_A_MOUSE = 76.dp
 private val HIGHEST_TILE = 320.dp
 private val HIGHEST_ON_A_COMPUTER = 220.dp
 private val ROOMY_TILE = 116.dp
@@ -755,6 +774,10 @@ private val ABOVE_THE_TILES = 346.dp
 private val WORDS_HEADING = 52.dp
 private val WORD_ROW = 49.dp
 
+/** What the panel of the words that slip takes besides them, and from what height a window has room for it under the tiles as well. */
+private val AROUND_THE_WORDS = 112.dp
+private val ROOM_UNDER_THE_TILES = 760.dp
+
 /** **Continue** above the tiles, with a lesson or with two lines of a text. */
 private val CONTINUE_LESSON = 128.dp
 private val CONTINUE_TEXT = 188.dp
@@ -766,7 +789,7 @@ private const val LINES_OVER_THE_WORDS = 10
 private const val EXPRESSION_ROWS = 3
 
 /** How many rows of them stand under the tiles after the first days. */
-private const val MOST_EXPRESSION_ROWS = 5
+private const val MOST_EXPRESSION_ROWS = 6
 
 /** How many of the first words an upright tablet lists. */
 private const val WORDS_ON_A_TABLET = 8
@@ -802,6 +825,16 @@ private const val LINES_ON_A_PHONE = 14
 
 /** The routine's card on one line, with the gap above it. */
 private val ROUTINE_CARD = 80.dp
+
+/** From this width Today has three cards at the top instead of two, with the routine as the third. Each is about as wide as a phone's then. */
+private val THREE_CARDS = 900.dp
+
+/** A card narrower than this keeps less room at its sides. */
+private val ROOMY_CARD = 340.dp
+
+/** How high the three are. A card with more to say makes them higher. */
+private val LOWEST_CARDS = 212.dp
+private val HIGHEST_CARDS = 256.dp
 
 /** **Next for you** on a phone with a title on one line, and the gap above it, both at their smallest. */
 private val NEXT_ON_A_PHONE = 140.dp

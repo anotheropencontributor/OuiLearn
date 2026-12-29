@@ -121,6 +121,7 @@ object Articles {
         "wc",
         "fr-grandes-vacances",
         "tp-maths",
+        "soins-intensifs",
         "decombres",
         "tp-legislatives",
         "tp-droits-de-l-homme",

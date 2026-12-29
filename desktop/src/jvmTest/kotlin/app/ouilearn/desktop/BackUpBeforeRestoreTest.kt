@@ -17,7 +17,9 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.runDesktopComposeUiTest
+import app.ouilearn.core.lessons.LessonScore
 import app.ouilearn.data.db.NoteEntity
 import app.ouilearn.ui.Launch
 import app.ouilearn.ui.platform.LocalOpenedBackup
@@ -53,6 +55,35 @@ class BackUpBeforeRestoreTest {
             // The file is picked again for the restore.
             onNodeWithText("Replace progress on this device?").assertDoesNotExist()
             assertEquals("newer", runBlocking { notes.all() }.single().text)
+        }
+        backup.parentFile.deleteRecursively()
+    }
+
+    /** From a restore back to what was there before it, by the row that comes with the first copy. */
+    @Test
+    fun settingsLeadBackToBeforeARestore() = withDesktopApp { app ->
+        val notes = app.container.data.database.notes()
+        val lessons = app.container.lessonProgress
+        val backup = File(Files.createTempDirectory("ouilearn-backup").toFile(), "mine.ouilearn")
+        runBlocking {
+            notes.upsert(listOf(NoteEntity("lx-chat-noun", "a note", 1700)))
+            app.container.backups.export(backup.path, null)
+            lessons.record("a1-greetings", LessonScore(correct = 5, total = 5))
+        }
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            app.openedBackup.file = backup.path
+            setContent { CompositionLocalProvider(LocalOpenedBackup provides app.openedBackup) { Screens(app, Launch.Page(4), onLaunchHandled = {}) } }
+            fun waitFor(text: String) = waitUntil(text, 30_000) { onAllNodes(hasText(text)).fetchSemanticsNodes().isNotEmpty() }
+            waitFor("Replace progress on this device?")
+            onNodeWithText("Replace").performClick()
+            waitUntil("restored", 60_000) { lessons.passed.isEmpty() && app.container.restoreCopies.value.size == 1 }
+            onNode(hasText("Backups and data") and hasClickAction()).performScrollTo().performClick()
+            waitFor("Go back to before a restore")
+            onNode(hasText("Go back to before a restore") and hasClickAction()).performScrollTo().performClick()
+            onNodeWithText("Bring it back").performClick()
+            waitUntil("back again", 60_000) { lessons.passed == setOf("a1-greetings") }
+            waitFor("Your earlier progress is back")
+            assertEquals(2, app.container.restoreCopies.value.size)
         }
         backup.parentFile.deleteRecursively()
     }

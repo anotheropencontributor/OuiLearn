@@ -57,7 +57,7 @@ The format and the build steps are in [CONTENT.md](CONTENT.md).
 2. `DeckRepository.installBundledDecks()` installs or updates the decks. If that fails, on a full disk for example, the cards already there stay in use and the next start tries again.
 3. A restore that was cut short is finished ([DATA.md](DATA.md#restoring-and-taking-only-the-notes)).
 4. `CardSplitter` copies progress to the cards that were split by region, once ([DATA.md](DATA.md#cards-split-by-region)).
-5. Words whose card is gone leave the list of looked-up words.
+5. Words whose card is gone leave the history of looked-up words.
 6. `deckReady` turns true, and the screens that wait for the cards show them.
 7. `OwnCards.refreshSearchTexts()` rewrites the search text of the learner's own cards where an earlier version normalised it another way.
 8. If the sentences deck changed, its new sentences join the cards of the lessons already passed.
@@ -169,7 +169,7 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 | [My notes](FEATURES.md#my-notes) | `ui/notes`, `core/notes`, `data/Notes.kt`, `data/NoteDrafts.kt` |
 | [Browse](FEATURES.md#browse) | `ui/browse`, `core/text/BrowseSearch.kt` |
 | [Drafts](FEATURES.md#drafts) | `ui/FormKeeper.kt`, `data/FormDrafts.kt` |
-| [Looked-up words](FEATURES.md#looked-up-words) | `ui/lookedup`, `data/LookUps.kt` |
+| [History of looked-up words](FEATURES.md#history) | `ui/lookedup`, `data/LookUps.kt` |
 | [Search](FEATURES.md#search) | `ui/search`, `core/search` |
 | [Routine](FEATURES.md#routine) | `core/routine`, `data/RoutineTracker`, `data/Routines`, `data/Courses`, `ui/routine` |
 | [Streak](FEATURES.md#streak) | `StatsRepository`, `RoutineTracker`, `ActivityProgress` |
@@ -187,7 +187,7 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 | [Mouse](FEATURES.md#mouse) | `ui/components/PointerInput.kt`, with `android` and `jvm` versions |
 | [Setup and tour](FEATURES.md#setup-and-tour) | `ui/onboarding`, `ui/tutorial` |
 | [Settings](FEATURES.md#settings) | `ui/settings` |
-| [Backups](FEATURES.md#backups) | `data/BackupManager.kt`, `core/backup` |
+| [Backups](FEATURES.md#backups) | `data/BackupManager.kt`, `data/RestoreCopies.kt`, `core/backup` |
 | [Anki export](FEATURES.md#anki-export) | `core/export/AnkiExporter.kt` |
 | [Feedback](FEATURES.md#feedback) | `ui/feedback/Feedback.kt` |
 | [Speech](FEATURES.md#speech) | `ui/platform/Speaker.kt`, `speech/Speaker.kt` in the app |
@@ -206,7 +206,7 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 | Add a setting | Give it one line in `StoredSettings.kt`. Its key never changes. One that only changes the look, sound, or feel also goes in `Settings.counted()`, or changing it has every count worked out again |
 | Work out a count from the settings | Follow `SettingsRepository.counted`, not `settings`, and compare with `Settings.counted()` |
 | Count cards, or read them for a session | Pass a `StudyScope`, so the number shown is the number studied |
-| Add a kind of practice | Add a `RoutineKind` with its line in `activity` (`ui/routine/Activity.kt`), and for Today its case in `Drill` (`ui/today/NextStep.kt`) |
+| Add a kind of practice | Add a `RoutineKind` with its line in `activity` (`ui/routine/Activity.kt`), and for Today its case in `todaySteps`, and in `Drill` if it is a trainer (`ui/today/NextStep.kt`) |
 | Ask questions in rounds | Use `Round` (`core/practice`), and keep the round by the ids of its questions. End it with `EndChoices`, so that what was missed can be practised, and keep no result of that extra round |
 | Rename or remove content | List its ID in `ids.json`. An ID is never used again for something else |
 | Change a table | Add a migration and commit the schema |

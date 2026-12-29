@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 59,
+ "version": 60,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -89340,6 +89340,8792 @@
    ],
    "accept": [
     "to be cold"
+   ]
+  },
+  {
+   "id": "lune-de-miel",
+   "type": "word",
+   "level": "B1",
+   "term": "lune de miel",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "honeymoon"
+   ],
+   "examples": [
+    {
+     "fr": "Ils sont partis en Grèce pour leur lune de miel.",
+     "en": "They went to Greece for their honeymoon."
+    }
+   ],
+   "notes": "Plural: des lunes de miel. The trip is also un voyage de noces."
+  },
+  {
+   "id": "sens-de-l-humour",
+   "type": "word",
+   "level": "B1",
+   "term": "sens de l'humour",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "sense of humour"
+   ],
+   "examples": [
+    {
+     "fr": "Il n'a aucun sens de l'humour.",
+     "en": "He has no sense of humour."
+    }
+   ]
+  },
+  {
+   "id": "sens-de-l-orientation",
+   "type": "word",
+   "level": "B1",
+   "term": "sens de l'orientation",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "sense of direction"
+   ],
+   "examples": [
+    {
+     "fr": "Je n'ai aucun sens de l'orientation.",
+     "en": "I have no sense of direction."
+    }
+   ]
+  },
+  {
+   "id": "jeu-d-enfant",
+   "type": "word",
+   "level": "B2",
+   "term": "jeu d'enfant",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "child's play, a piece of cake"
+   ],
+   "examples": [
+    {
+     "fr": "Pour elle, c'est un jeu d'enfant.",
+     "en": "For her, it's child's play."
+    }
+   ],
+   "notes": "Plural: des jeux d'enfant. Nearly always after c'est.",
+   "accept": [
+    "very easy",
+    "doddle"
+   ]
+  },
+  {
+   "id": "point-de-depart",
+   "type": "word",
+   "level": "B1",
+   "term": "point de départ",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "starting point"
+   ],
+   "examples": [
+    {
+     "fr": "On est revenus à notre point de départ.",
+     "en": "We were back at our starting point."
+    }
+   ],
+   "notes": "Plural: des points de départ.",
+   "accept": [
+    "point of departure"
+   ]
+  },
+  {
+   "id": "point-faible",
+   "type": "word",
+   "level": "B1",
+   "term": "point faible",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "weak point, weakness"
+   ],
+   "antonyms": [
+    {
+     "term": "point fort",
+     "gender": "m"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Les maths, c'est mon point faible.",
+     "en": "Maths is my weak point."
+    }
+   ],
+   "notes": "Plural: des points faibles.",
+   "accept": [
+    "weak spot"
+   ]
+  },
+  {
+   "id": "point-fort",
+   "type": "word",
+   "level": "B1",
+   "term": "point fort",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "strong point, strength",
+    "highlight"
+   ],
+   "antonyms": [
+    {
+     "term": "point faible",
+     "gender": "m"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "La patience n'est pas son point fort.",
+     "en": "Patience isn't his strong point."
+    }
+   ],
+   "notes": "Plural: des points forts.",
+   "accept": [
+    "strong suit",
+    "forte"
+   ]
+  },
+  {
+   "id": "point-d-interrogation",
+   "type": "word",
+   "level": "A2",
+   "term": "point d'interrogation",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "question mark"
+   ],
+   "examples": [
+    {
+     "fr": "Il manque un point d'interrogation à la fin.",
+     "en": "There's a question mark missing at the end."
+    }
+   ],
+   "notes": "Plural: des points d'interrogation."
+  },
+  {
+   "id": "point-d-exclamation",
+   "type": "word",
+   "level": "A2",
+   "term": "point d'exclamation",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "exclamation mark (UK), exclamation point (US)"
+   ],
+   "examples": [
+    {
+     "fr": "Elle met trop de points d'exclamation.",
+     "en": "She uses too many exclamation marks."
+    }
+   ],
+   "notes": "Plural: des points d'exclamation."
+  },
+  {
+   "id": "trait-d-union",
+   "type": "word",
+   "level": "B1",
+   "term": "trait d'union",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "hyphen"
+   ],
+   "examples": [
+    {
+     "fr": "« Grand-mère » s'écrit avec un trait d'union.",
+     "en": "\"Grand-mère\" is written with a hyphen."
+    }
+   ],
+   "notes": "Plural: des traits d'union."
+  },
+  {
+   "id": "faute-de-frappe",
+   "type": "word",
+   "level": "B1",
+   "term": "faute de frappe",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "typo, typing error"
+   ],
+   "examples": [
+    {
+     "fr": "Il y a une faute de frappe dans ton message.",
+     "en": "There's a typo in your message."
+    }
+   ],
+   "notes": "Plural: des fautes de frappe.",
+   "accept": [
+    "typing mistake",
+    "misprint"
+   ]
+  },
+  {
+   "id": "mal-du-pays",
+   "type": "word",
+   "level": "B2",
+   "term": "mal du pays",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "homesickness"
+   ],
+   "examples": [
+    {
+     "fr": "Le mal du pays est plus fort le dimanche.",
+     "en": "Homesickness is worse on Sundays."
+    }
+   ],
+   "notes": "Avoir le mal du pays: to be homesick."
+  },
+  {
+   "id": "fou-rire",
+   "type": "word",
+   "level": "B2",
+   "term": "fou rire",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "fit of the giggles, uncontrollable laughter"
+   ],
+   "examples": [
+    {
+     "fr": "On a eu un fou rire en plein cours.",
+     "en": "We got the giggles in the middle of class."
+    }
+   ],
+   "notes": "Plural: des fous rires.",
+   "accept": [
+    "giggles",
+    "fit of laughter",
+    "giggling fit",
+    "laughing fit"
+   ]
+  },
+  {
+   "id": "table-de-nuit",
+   "type": "word",
+   "level": "B1",
+   "term": "table de nuit",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "bedside table (UK), nightstand (US)"
+   ],
+   "examples": [
+    {
+     "fr": "Tes lunettes sont sur la table de nuit.",
+     "en": "Your glasses are on the bedside table."
+    }
+   ],
+   "notes": "Plural: des tables de nuit. Also une table de chevet.",
+   "accept": [
+    "night table",
+    "bedside cabinet"
+   ]
+  },
+  {
+   "id": "annee-scolaire",
+   "type": "word",
+   "level": "A2",
+   "term": "année scolaire",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "school year"
+   ],
+   "examples": [
+    {
+     "fr": "L'année scolaire commence en septembre.",
+     "en": "The school year starts in September."
+    }
+   ],
+   "notes": "Plural: des années scolaires.",
+   "accept": [
+    "academic year"
+   ]
+  },
+  {
+   "id": "marche-arriere",
+   "type": "word",
+   "level": "B1",
+   "term": "marche arrière",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "reverse (gear)"
+   ],
+   "examples": [
+    {
+     "fr": "Passe la marche arrière.",
+     "en": "Put it in reverse."
+    }
+   ],
+   "notes": "Plural: des marches arrière. Faire marche arrière: to reverse, or to backtrack."
+  },
+  {
+   "id": "temps-libre",
+   "type": "word",
+   "level": "A2",
+   "term": "temps libre",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "free time, spare time"
+   ],
+   "examples": [
+    {
+     "fr": "Qu'est-ce que tu fais de ton temps libre ?",
+     "en": "What do you do in your free time?"
+    }
+   ],
+   "accept": [
+    "leisure time"
+   ]
+  },
+  {
+   "id": "legitime-defense",
+   "type": "word",
+   "level": "B2",
+   "term": "légitime défense",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "self-defence"
+   ],
+   "examples": [
+    {
+     "fr": "Il a agi en légitime défense.",
+     "en": "He acted in self-defence."
+    }
+   ]
+  },
+  {
+   "id": "chateau-fort",
+   "type": "word",
+   "level": "B1",
+   "term": "château fort",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "castle, fortified castle"
+   ],
+   "examples": [
+    {
+     "fr": "On a visité un château fort du Moyen Âge.",
+     "en": "We visited a medieval castle."
+    }
+   ],
+   "notes": "Plural: des châteaux forts. Un château alone is often a palace or a stately home.",
+   "accept": [
+    "medieval castle",
+    "fortress"
+   ]
+  },
+  {
+   "id": "arme-a-feu",
+   "type": "word",
+   "level": "B2",
+   "term": "arme à feu",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "firearm, gun"
+   ],
+   "examples": [
+    {
+     "fr": "Les armes à feu sont interdites ici.",
+     "en": "Firearms are not allowed here."
+    }
+   ],
+   "notes": "Plural: des armes à feu."
+  },
+  {
+   "id": "courant-d-air",
+   "type": "word",
+   "level": "B1",
+   "term": "courant d'air",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "draught (UK), draft (US)"
+   ],
+   "examples": [
+    {
+     "fr": "Ferme la fenêtre, il y a un courant d'air.",
+     "en": "Close the window, there's a draught."
+    }
+   ],
+   "notes": "Plural: des courants d'air."
+  },
+  {
+   "id": "montagnes-russes",
+   "type": "word",
+   "level": "B1",
+   "term": "montagnes russes",
+   "pos": "nom",
+   "gender": "fpl",
+   "en": [
+    "roller coaster"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai peur des montagnes russes.",
+     "en": "I'm scared of roller coasters."
+    }
+   ],
+   "accept": [
+    "big dipper"
+   ]
+  },
+  {
+   "id": "nom-de-jeune-fille",
+   "type": "word",
+   "level": "B1",
+   "term": "nom de jeune fille",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "maiden name"
+   ],
+   "examples": [
+    {
+     "fr": "Elle a gardé son nom de jeune fille.",
+     "en": "She kept her maiden name."
+    }
+   ],
+   "notes": "Plural: des noms de jeune fille. Official forms say nom de naissance.",
+   "accept": [
+    "birth name"
+   ]
+  },
+  {
+   "id": "arbre-genealogique",
+   "type": "word",
+   "level": "B1",
+   "term": "arbre généalogique",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "family tree"
+   ],
+   "examples": [
+    {
+     "fr": "Les élèves ont dessiné leur arbre généalogique.",
+     "en": "The pupils drew their family tree."
+    }
+   ],
+   "notes": "Plural: des arbres généalogiques."
+  },
+  {
+   "id": "eau-douce",
+   "type": "word",
+   "level": "B2",
+   "term": "eau douce",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "fresh water"
+   ],
+   "examples": [
+    {
+     "fr": "La truite est un poisson d'eau douce.",
+     "en": "The trout is a freshwater fish."
+    }
+   ]
+  },
+  {
+   "id": "sortie-de-secours",
+   "type": "word",
+   "level": "B1",
+   "term": "sortie de secours",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "emergency exit"
+   ],
+   "examples": [
+    {
+     "fr": "La sortie de secours est au fond du couloir.",
+     "en": "The emergency exit is at the end of the corridor."
+    }
+   ],
+   "notes": "Plural: des sorties de secours.",
+   "accept": [
+    "fire exit"
+   ]
+  },
+  {
+   "id": "piece-de-monnaie",
+   "type": "word",
+   "level": "B1",
+   "term": "pièce de monnaie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "coin"
+   ],
+   "examples": [
+    {
+     "fr": "Il collectionne les pièces de monnaie.",
+     "en": "He collects coins."
+    }
+   ],
+   "notes": "Plural: des pièces de monnaie. In everyday use, often just une pièce."
+  },
+  {
+   "id": "argent-de-poche",
+   "type": "word",
+   "level": "A2",
+   "term": "argent de poche",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "pocket money (UK), allowance (US)"
+   ],
+   "examples": [
+    {
+     "fr": "Mes parents me donnent vingt euros d'argent de poche.",
+     "en": "My parents give me twenty euros' pocket money."
+    }
+   ],
+   "accept": [
+    "spending money"
+   ]
+  },
+  {
+   "id": "machine-a-coudre",
+   "type": "word",
+   "level": "B1",
+   "term": "machine à coudre",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "sewing machine"
+   ],
+   "examples": [
+    {
+     "fr": "Elle a fait cette robe avec sa vieille machine à coudre.",
+     "en": "She made this dress on her old sewing machine."
+    }
+   ],
+   "notes": "Plural: des machines à coudre."
+  },
+  {
+   "id": "langue-des-signes",
+   "type": "word",
+   "level": "B1",
+   "term": "langue des signes",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "sign language"
+   ],
+   "examples": [
+    {
+     "fr": "Il apprend la langue des signes.",
+     "en": "He's learning sign language."
+    }
+   ],
+   "notes": "Plural: des langues des signes. French Sign Language is la LSF, and Québec's is la LSQ."
+  },
+  {
+   "id": "vue-d-ensemble",
+   "type": "word",
+   "level": "B2",
+   "term": "vue d'ensemble",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "overview"
+   ],
+   "examples": [
+    {
+     "fr": "Ce graphique donne une vue d'ensemble de la situation.",
+     "en": "This chart gives an overview of the situation."
+    }
+   ],
+   "notes": "Plural: des vues d'ensemble.",
+   "accept": [
+    "general view",
+    "overall view",
+    "big picture",
+    "overall picture"
+   ]
+  },
+  {
+   "id": "prise-de-conscience",
+   "type": "word",
+   "level": "B2",
+   "term": "prise de conscience",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "realisation, (growing) awareness"
+   ],
+   "examples": [
+    {
+     "fr": "Ce film a provoqué une prise de conscience.",
+     "en": "The film raised awareness."
+    }
+   ],
+   "notes": "Plural: des prises de conscience.",
+   "accept": [
+    "awakening",
+    "wake-up call"
+   ]
+  },
+  {
+   "id": "etat-civil",
+   "type": "word",
+   "level": "B2",
+   "term": "état civil",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "marital status, civil status",
+    "registry office (UK), office of vital records (US)"
+   ],
+   "examples": [
+    {
+     "fr": "Indiquez votre état civil sur le formulaire.",
+     "en": "Give your civil status on the form."
+    }
+   ]
+  },
+  {
+   "id": "gilet-de-sauvetage",
+   "type": "word",
+   "level": "B1",
+   "term": "gilet de sauvetage",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "life jacket"
+   ],
+   "examples": [
+    {
+     "fr": "Mettez votre gilet de sauvetage avant de monter.",
+     "en": "Put your life jacket on before you get in."
+    }
+   ],
+   "notes": "Plural: des gilets de sauvetage.",
+   "accept": [
+    "life vest"
+   ]
+  },
+  {
+   "id": "feu-de-camp",
+   "type": "word",
+   "level": "B1",
+   "term": "feu de camp",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "campfire"
+   ],
+   "examples": [
+    {
+     "fr": "On a chanté autour du feu de camp.",
+     "en": "We sang around the campfire."
+    }
+   ],
+   "notes": "Plural: des feux de camp."
+  },
+  {
+   "id": "gros-titre",
+   "type": "word",
+   "level": "B2",
+   "term": "gros titre",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "headline"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai seulement lu les gros titres.",
+     "en": "I only read the headlines."
+    }
+   ],
+   "notes": "Plural: des gros titres.",
+   "accept": [
+    "newspaper headline"
+   ]
+  },
+  {
+   "id": "maison-de-campagne",
+   "type": "word",
+   "level": "B1",
+   "term": "maison de campagne",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "house in the country, second home in the country"
+   ],
+   "examples": [
+    {
+     "fr": "Ils passent l'été dans leur maison de campagne.",
+     "en": "They spend the summer in their house in the country."
+    }
+   ],
+   "notes": "Plural: des maisons de campagne.",
+   "accept": [
+    "country house",
+    "holiday home",
+    "country home",
+    "cottage"
+   ]
+  },
+  {
+   "id": "chambre-d-amis",
+   "type": "word",
+   "level": "B1",
+   "term": "chambre d'amis",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "guest room, spare room"
+   ],
+   "examples": [
+    {
+     "fr": "Tu peux dormir dans la chambre d'amis.",
+     "en": "You can sleep in the guest room."
+    }
+   ],
+   "notes": "Plural: des chambres d'amis.",
+   "accept": [
+    "guest bedroom",
+    "spare bedroom"
+   ]
+  },
+  {
+   "id": "papier-peint",
+   "type": "word",
+   "level": "B1",
+   "term": "papier peint",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "wallpaper"
+   ],
+   "examples": [
+    {
+     "fr": "On a changé le papier peint du salon.",
+     "en": "We changed the wallpaper in the living room."
+    }
+   ],
+   "notes": "Plural: des papiers peints. La tapisserie is also said."
+  },
+  {
+   "id": "matiere-premiere",
+   "type": "word",
+   "level": "B2",
+   "term": "matière première",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "raw material"
+   ],
+   "examples": [
+    {
+     "fr": "Le prix des matières premières augmente.",
+     "en": "The price of raw materials is going up."
+    }
+   ],
+   "notes": "Plural: des matières premières.",
+   "accept": [
+    "commodity"
+   ]
+  },
+  {
+   "id": "siege-social",
+   "type": "word",
+   "level": "B2",
+   "term": "siège social",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "head office, headquarters"
+   ],
+   "examples": [
+    {
+     "fr": "Le siège social de l'entreprise est à Lyon.",
+     "en": "The company's head office is in Lyon."
+    }
+   ],
+   "notes": "Plural: des sièges sociaux.",
+   "accept": [
+    "registered office",
+    "HQ"
+   ]
+  },
+  {
+   "id": "garde-du-corps",
+   "type": "word",
+   "level": "B2",
+   "term": "garde du corps",
+   "pos": "nom",
+   "gender": "mf",
+   "en": [
+    "bodyguard"
+   ],
+   "examples": [
+    {
+     "fr": "La chanteuse est arrivée avec son garde du corps.",
+     "en": "The singer arrived with her bodyguard."
+    }
+   ],
+   "notes": "Plural: des gardes du corps."
+  },
+  {
+   "id": "soins-intensifs",
+   "type": "word",
+   "level": "B2",
+   "term": "soins intensifs",
+   "pos": "nom",
+   "gender": "mpl",
+   "en": [
+    "intensive care"
+   ],
+   "examples": [
+    {
+     "fr": "Il est aux soins intensifs depuis lundi.",
+     "en": "He's been in intensive care since Monday."
+    }
+   ],
+   "accept": [
+    "ICU",
+    "intensive care unit"
+   ]
+  },
+  {
+   "id": "oeuvre-d-art",
+   "type": "word",
+   "level": "B1",
+   "term": "œuvre d'art",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "work of art"
+   ],
+   "examples": [
+    {
+     "fr": "Le musée possède plus de mille œuvres d'art.",
+     "en": "The museum has more than a thousand works of art."
+    }
+   ],
+   "notes": "Plural: des œuvres d'art.",
+   "accept": [
+    "artwork",
+    "piece of art"
+   ]
+  },
+  {
+   "id": "ame-soeur",
+   "type": "word",
+   "level": "B2",
+   "term": "âme sœur",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "soulmate"
+   ],
+   "examples": [
+    {
+     "fr": "Il pense avoir trouvé l'âme sœur.",
+     "en": "He thinks he's found his soulmate."
+    }
+   ],
+   "notes": "Plural: des âmes sœurs.",
+   "accept": [
+    "kindred spirit"
+   ]
+  },
+  {
+   "id": "etat-d-esprit",
+   "type": "word",
+   "level": "B2",
+   "term": "état d'esprit",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "state of mind, frame of mind"
+   ],
+   "examples": [
+    {
+     "fr": "Je suis dans un meilleur état d'esprit aujourd'hui.",
+     "en": "I'm in a better frame of mind today."
+    }
+   ],
+   "notes": "Plural: des états d'esprit.",
+   "accept": [
+    "mindset",
+    "mentality",
+    "spirit"
+   ]
+  },
+  {
+   "id": "perte-de-temps",
+   "type": "word",
+   "level": "B1",
+   "term": "perte de temps",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "waste of time"
+   ],
+   "examples": [
+    {
+     "fr": "Cette réunion était une perte de temps.",
+     "en": "That meeting was a waste of time."
+    }
+   ],
+   "notes": "Plural: des pertes de temps.",
+   "accept": [
+    "time-waster",
+    "loss of time"
+   ]
+  },
+  {
+   "id": "bon-sens",
+   "type": "word",
+   "level": "B2",
+   "term": "bon sens",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "common sense"
+   ],
+   "examples": [
+    {
+     "fr": "Un peu de bon sens, s'il vous plaît !",
+     "en": "A bit of common sense, please!"
+    }
+   ],
+   "accept": [
+    "good sense"
+   ]
+  },
+  {
+   "id": "femme-au-foyer",
+   "type": "word",
+   "level": "B1",
+   "term": "femme au foyer",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "housewife"
+   ],
+   "examples": [
+    {
+     "fr": "Sa mère était femme au foyer.",
+     "en": "Her mother was a housewife."
+    }
+   ],
+   "notes": "Plural: des femmes au foyer. For a man: un homme au foyer.",
+   "accept": [
+    "homemaker",
+    "stay-at-home mum",
+    "stay-at-home mother"
+   ]
+  },
+  {
+   "id": "chirurgie-esthetique",
+   "type": "word",
+   "level": "B2",
+   "term": "chirurgie esthétique",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "cosmetic surgery, plastic surgery"
+   ],
+   "examples": [
+    {
+     "fr": "Il a eu recours à la chirurgie esthétique.",
+     "en": "He had cosmetic surgery."
+    }
+   ],
+   "accept": [
+    "aesthetic surgery"
+   ]
+  },
+  {
+   "id": "pate-de-maisons",
+   "type": "word",
+   "level": "B2",
+   "term": "pâté de maisons",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "block (of houses)"
+   ],
+   "examples": [
+    {
+     "fr": "On fait le tour du pâté de maisons ?",
+     "en": "Shall we walk round the block?"
+    }
+   ],
+   "notes": "Plural: des pâtés de maisons.",
+   "accept": [
+    "city block",
+    "block of buildings"
+   ]
+  },
+  {
+   "id": "tapis-roulant",
+   "type": "word",
+   "level": "B1",
+   "term": "tapis roulant",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "conveyor belt",
+    "moving walkway",
+    "treadmill"
+   ],
+   "examples": [
+    {
+     "fr": "Les valises arrivent sur le tapis roulant.",
+     "en": "The suitcases come out on the conveyor belt."
+    }
+   ],
+   "notes": "Plural: des tapis roulants. At the gym, also un tapis de course.",
+   "accept": [
+    "travelator",
+    "baggage carousel",
+    "running machine",
+    "moving walk",
+    "baggage belt"
+   ]
+  },
+  {
+   "id": "jus-de-fruits",
+   "type": "word",
+   "level": "A2",
+   "term": "jus de fruits",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "fruit juice"
+   ],
+   "examples": [
+    {
+     "fr": "Tu veux un jus de fruits ?",
+     "en": "Do you want a fruit juice?"
+    }
+   ],
+   "notes": "The plural doesn't change: des jus de fruits."
+  },
+  {
+   "id": "oeuf-dur",
+   "type": "word",
+   "level": "B1",
+   "term": "œuf dur",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "hard-boiled egg"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai mis des œufs durs dans la salade.",
+     "en": "I put hard-boiled eggs in the salad."
+    }
+   ],
+   "notes": "Plural: des œufs durs. A soft-boiled egg is un œuf à la coque."
+  },
+  {
+   "id": "oeuf-au-plat",
+   "type": "word",
+   "level": "B1",
+   "term": "œuf au plat",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "fried egg"
+   ],
+   "examples": [
+    {
+     "fr": "Je voudrais deux œufs au plat.",
+     "en": "I'd like two fried eggs."
+    }
+   ],
+   "notes": "Plural: des œufs au plat. Also un œuf sur le plat.",
+   "accept": [
+    "egg sunny side up",
+    "sunny-side-up egg"
+   ]
+  },
+  {
+   "id": "oeufs-brouilles",
+   "type": "word",
+   "level": "B1",
+   "term": "œufs brouillés",
+   "pos": "nom",
+   "gender": "mpl",
+   "en": [
+    "scrambled eggs"
+   ],
+   "examples": [
+    {
+     "fr": "Il fait des œufs brouillés le dimanche.",
+     "en": "He makes scrambled eggs on Sundays."
+    }
+   ],
+   "accept": [
+    "scrambled egg"
+   ]
+  },
+  {
+   "id": "lieu-de-travail",
+   "type": "word",
+   "level": "B1",
+   "term": "lieu de travail",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "workplace"
+   ],
+   "examples": [
+    {
+     "fr": "Je mange sur mon lieu de travail.",
+     "en": "I eat at my workplace."
+    }
+   ],
+   "notes": "Plural: des lieux de travail.",
+   "accept": [
+    "place of work"
+   ]
+  },
+  {
+   "id": "moyen-de-transport",
+   "type": "word",
+   "level": "B1",
+   "term": "moyen de transport",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "means of transport"
+   ],
+   "examples": [
+    {
+     "fr": "Le vélo est mon moyen de transport préféré.",
+     "en": "The bike is my favourite means of transport."
+    }
+   ],
+   "notes": "Plural: des moyens de transport.",
+   "accept": [
+    "mode of transport",
+    "form of transport",
+    "means of transportation",
+    "way of getting around"
+   ]
+  },
+  {
+   "id": "poids-lourd",
+   "type": "word",
+   "level": "B2",
+   "term": "poids lourd",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "heavy goods vehicle (UK), heavy truck (US)",
+    "heavyweight"
+   ],
+   "examples": [
+    {
+     "fr": "Un poids lourd bloque l'autoroute.",
+     "en": "A heavy goods vehicle is blocking the motorway."
+    }
+   ],
+   "notes": "Plural: des poids lourds.",
+   "accept": [
+    "lorry",
+    "truck",
+    "HGV",
+    "juggernaut"
+   ]
+  },
+  {
+   "id": "tueur-en-serie",
+   "type": "word",
+   "level": "B2",
+   "term": "tueur en série",
+   "pos": "nom",
+   "gender": "mf",
+   "en": [
+    "serial killer"
+   ],
+   "examples": [
+    {
+     "fr": "La police recherche un tueur en série.",
+     "en": "The police are looking for a serial killer."
+    }
+   ],
+   "notes": "Plural: des tueurs en série.",
+   "feminine": [
+    "tueuse en série"
+   ]
+  },
+  {
+   "id": "trou-noir",
+   "type": "word",
+   "level": "B2",
+   "term": "trou noir",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "black hole"
+   ],
+   "examples": [
+    {
+     "fr": "Rien ne s'échappe d'un trou noir.",
+     "en": "Nothing escapes from a black hole."
+    }
+   ],
+   "notes": "Plural: des trous noirs."
+  },
+  {
+   "id": "page-d-accueil",
+   "type": "word",
+   "level": "B1",
+   "term": "page d'accueil",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "home page"
+   ],
+   "examples": [
+    {
+     "fr": "Clique sur le lien de la page d'accueil.",
+     "en": "Click on the link on the home page."
+    }
+   ],
+   "notes": "Plural: des pages d'accueil."
+  },
+  {
+   "id": "fond-d-ecran",
+   "type": "word",
+   "level": "B1",
+   "term": "fond d'écran",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "wallpaper (on a screen)"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai changé mon fond d'écran.",
+     "en": "I changed my wallpaper."
+    }
+   ],
+   "notes": "Plural: des fonds d'écran.",
+   "accept": [
+    "screen background",
+    "desktop background",
+    "background"
+   ]
+  },
+  {
+   "id": "composteur",
+   "type": "word",
+   "level": "B2",
+   "term": "composteur",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "compost bin",
+    "(France) machine for stamping tickets"
+   ],
+   "examples": [
+    {
+     "fr": "Jette les épluchures dans le composteur.",
+     "en": "Throw the peelings in the compost bin."
+    }
+   ],
+   "accept": [
+    "composter",
+    "ticket-stamping machine",
+    "composting bin",
+    "ticket validator"
+   ]
+  },
+  {
+   "id": "tutoiement",
+   "type": "word",
+   "level": "B2",
+   "term": "tutoiement",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "saying « tu » to someone"
+   ],
+   "antonyms": [
+    {
+     "term": "vouvoiement",
+     "gender": "m"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Le tutoiement est courant entre collègues.",
+     "en": "Colleagues commonly call each other \"tu\"."
+    }
+   ],
+   "notes": "To say « tu » is tutoyer.",
+   "accept": [
+    "using tu",
+    "addressing someone as tu",
+    "calling someone tu",
+    "use of tu"
+   ]
+  },
+  {
+   "id": "vouvoiement",
+   "type": "word",
+   "level": "B2",
+   "term": "vouvoiement",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "saying « vous » to someone"
+   ],
+   "antonyms": [
+    {
+     "term": "tutoiement",
+     "gender": "m"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Avec les clients, le vouvoiement est la règle.",
+     "en": "With customers, calling them \"vous\" is the rule."
+    }
+   ],
+   "notes": "To say « vous » is vouvoyer.",
+   "accept": [
+    "using vous",
+    "addressing someone as vous",
+    "calling someone vous",
+    "use of vous"
+   ]
+  },
+  {
+   "id": "chataignier",
+   "type": "word",
+   "level": "C1",
+   "term": "châtaignier",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "sweet chestnut (tree)"
+   ],
+   "examples": [
+    {
+     "fr": "Il y a un vieux châtaignier dans le jardin.",
+     "en": "There's an old sweet chestnut in the garden."
+    }
+   ],
+   "notes": "Its fruit is la châtaigne. The horse chestnut tree is le marronnier.",
+   "accept": [
+    "chestnut tree",
+    "chestnut"
+   ]
+  },
+  {
+   "id": "platane",
+   "type": "word",
+   "level": "C1",
+   "term": "platane",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "plane tree"
+   ],
+   "examples": [
+    {
+     "fr": "La place est bordée de platanes.",
+     "en": "The square is lined with plane trees."
+    }
+   ],
+   "accept": [
+    "plane"
+   ]
+  },
+  {
+   "id": "enroue",
+   "type": "word",
+   "level": "B2",
+   "term": "enroué",
+   "pos": "adjectif",
+   "en": [
+    "hoarse"
+   ],
+   "examples": [
+    {
+     "fr": "Elle a trop crié : elle est enrouée.",
+     "en": "She shouted too much: she's hoarse."
+    }
+   ],
+   "feminine": [
+    "enrouée"
+   ],
+   "accept": [
+    "husky",
+    "croaky"
+   ]
+  },
+  {
+   "id": "compostage",
+   "type": "word",
+   "level": "B2",
+   "term": "compostage",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "composting",
+    "(France) stamping (of a ticket)"
+   ],
+   "examples": [
+    {
+     "fr": "Le compostage réduit nos déchets.",
+     "en": "Composting reduces our waste."
+    }
+   ],
+   "accept": [
+    "ticket stamping",
+    "ticket validation"
+   ]
+  },
+  {
+   "id": "a-l-envers",
+   "type": "expression",
+   "level": "B1",
+   "term": "à l'envers",
+   "en": [
+    "inside out",
+    "upside down",
+    "back to front (UK), backwards"
+   ],
+   "examples": [
+    {
+     "fr": "Tu as mis ton pull à l'envers.",
+     "en": "You've put your jumper on inside out."
+    },
+    {
+     "fr": "Le tableau est accroché à l'envers.",
+     "en": "The painting is hanging upside down."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "à l'endroit"
+    }
+   ],
+   "notes": "Said of anything turned the wrong way, so the English depends on the thing. L'envers is the wrong side of a fabric.",
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "the wrong way round",
+    "the wrong way up",
+    "the wrong way around",
+    "the wrong way out",
+    "in reverse"
+   ]
+  },
+  {
+   "id": "a-l-endroit",
+   "type": "expression",
+   "level": "B1",
+   "term": "à l'endroit",
+   "en": [
+    "the right way round (UK), the right way around (US)",
+    "the right way up",
+    "the right way out"
+   ],
+   "examples": [
+    {
+     "fr": "Remets ta chaussette à l'endroit.",
+     "en": "Turn your sock the right way out."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "à l'envers"
+    }
+   ],
+   "notes": "À l'endroit où: at the place where.",
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "right side out",
+    "right side up"
+   ]
+  },
+  {
+   "id": "de-travers",
+   "type": "expression",
+   "level": "B1",
+   "term": "de travers",
+   "en": [
+    "crooked, not straight",
+    "the wrong way"
+   ],
+   "examples": [
+    {
+     "fr": "Ta cravate est de travers.",
+     "en": "Your tie is crooked."
+    }
+   ],
+   "notes": "Regarder quelqu'un de travers: to give someone a dirty look. Avaler de travers: to swallow the wrong way.",
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "askew",
+    "at an angle",
+    "awry",
+    "wrong"
+   ]
+  },
+  {
+   "id": "sens-dessus-dessous",
+   "type": "expression",
+   "level": "B2",
+   "term": "sens dessus dessous",
+   "en": [
+    "upside down, in a mess"
+   ],
+   "examples": [
+    {
+     "fr": "Les cambrioleurs ont laissé la maison sens dessus dessous.",
+     "en": "The burglars left the house upside down."
+    }
+   ],
+   "notes": "The final s of « sens » isn't pronounced here. A person who is sens dessus dessous is very upset.",
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "topsy-turvy",
+    "in a state of chaos",
+    "in disarray",
+    "all over the place"
+   ]
+  },
+  {
+   "id": "a-plat-ventre",
+   "type": "expression",
+   "level": "B2",
+   "term": "à plat ventre",
+   "en": [
+    "flat on one's stomach, face down"
+   ],
+   "examples": [
+    {
+     "fr": "Il dort à plat ventre.",
+     "en": "He sleeps flat on his stomach."
+    }
+   ],
+   "tags": [
+    "body idioms",
+    "adverb phrases"
+   ],
+   "accept": [
+    "on one's stomach",
+    "on one's front",
+    "lying on one's stomach"
+   ]
+  },
+  {
+   "id": "a-quatre-pattes",
+   "type": "expression",
+   "level": "B1",
+   "term": "à quatre pattes",
+   "en": [
+    "on all fours, on one's hands and knees"
+   ],
+   "examples": [
+    {
+     "fr": "Le bébé se déplace à quatre pattes.",
+     "en": "The baby gets around on all fours."
+    }
+   ],
+   "tags": [
+    "animal idioms",
+    "adverb phrases"
+   ],
+   "accept": [
+    "on hands and knees",
+    "crawling"
+   ]
+  },
+  {
+   "id": "de-face",
+   "type": "expression",
+   "level": "B1",
+   "term": "de face",
+   "en": [
+    "from the front, facing forward"
+   ],
+   "examples": [
+    {
+     "fr": "Il faut une photo de face pour le passeport.",
+     "en": "You need a photo taken from the front for the passport."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "de profil"
+    },
+    {
+     "term": "de dos"
+    }
+   ],
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "head-on",
+    "full-face"
+   ]
+  },
+  {
+   "id": "de-profil",
+   "type": "expression",
+   "level": "B1",
+   "term": "de profil",
+   "en": [
+    "in profile, from the side"
+   ],
+   "examples": [
+    {
+     "fr": "Sur ce portrait, elle est de profil.",
+     "en": "In this portrait, she's in profile."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "de face"
+    }
+   ],
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "side-on",
+    "side view"
+   ]
+  },
+  {
+   "id": "de-dos",
+   "type": "expression",
+   "level": "B1",
+   "term": "de dos",
+   "en": [
+    "from behind, from the back"
+   ],
+   "examples": [
+    {
+     "fr": "Je l'ai vu de dos, mais je l'ai reconnu.",
+     "en": "I saw him from behind, but I recognised him."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "de face"
+    }
+   ],
+   "notes": "Avoir mal au dos is to have backache.",
+   "tags": [
+    "body idioms",
+    "adverb phrases"
+   ]
+  },
+  {
+   "id": "cote-a-cote",
+   "type": "expression",
+   "level": "B1",
+   "term": "côte à côte",
+   "en": [
+    "side by side"
+   ],
+   "examples": [
+    {
+     "fr": "Ils sont assis côte à côte.",
+     "en": "They're sitting side by side."
+    }
+   ],
+   "notes": "« Côte » has no accent on the e here. À côté, with one, means next to.",
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "next to each other",
+    "alongside each other"
+   ]
+  },
+  {
+   "id": "tourner-en-rond",
+   "type": "expression",
+   "level": "B2",
+   "term": "tourner en rond",
+   "en": [
+    "to go round in circles, to get nowhere"
+   ],
+   "examples": [
+    {
+     "fr": "La discussion tourne en rond depuis une heure.",
+     "en": "The discussion has been going round in circles for an hour."
+    }
+   ],
+   "tags": [
+    "effort and trouble"
+   ],
+   "accept": [
+    "to go around in circles",
+    "to make no headway"
+   ]
+  },
+  {
+   "id": "en-travers",
+   "type": "expression",
+   "level": "B2",
+   "term": "en travers (de)",
+   "en": [
+    "across, sideways across"
+   ],
+   "examples": [
+    {
+     "fr": "Un arbre est tombé en travers de la route.",
+     "en": "A tree has fallen across the road."
+    }
+   ],
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "crosswise"
+   ]
+  },
+  {
+   "id": "en-desordre",
+   "type": "expression",
+   "level": "B1",
+   "term": "en désordre",
+   "en": [
+    "untidy, in a mess"
+   ],
+   "examples": [
+    {
+     "fr": "Sa chambre est toujours en désordre.",
+     "en": "His room is always untidy."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "en ordre"
+    }
+   ],
+   "tags": [
+    "daily life"
+   ],
+   "accept": [
+    "messy",
+    "in disorder"
+   ]
+  },
+  {
+   "id": "en-ordre",
+   "type": "expression",
+   "level": "B1",
+   "term": "en ordre",
+   "en": [
+    "tidy, in order"
+   ],
+   "examples": [
+    {
+     "fr": "Tout est en ordre pour le départ.",
+     "en": "Everything is in order for the trip."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "en désordre"
+    }
+   ],
+   "tags": [
+    "daily life"
+   ]
+  },
+  {
+   "id": "en-miettes",
+   "type": "expression",
+   "level": "B2",
+   "term": "en miettes",
+   "en": [
+    "in pieces, in bits",
+    "in crumbs"
+   ],
+   "examples": [
+    {
+     "fr": "Le verre est en miettes.",
+     "en": "The glass is in pieces."
+    }
+   ],
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "smashed to pieces",
+    "to pieces",
+    "shattered"
+   ]
+  },
+  {
+   "id": "en-avant",
+   "type": "expression",
+   "level": "B1",
+   "term": "en avant",
+   "en": [
+    "forward, forwards"
+   ],
+   "examples": [
+    {
+     "fr": "Fais un pas en avant.",
+     "en": "Take a step forward."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "en arrière"
+    }
+   ],
+   "notes": "En avant ! means 'off we go!'.",
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "ahead"
+   ]
+  },
+  {
+   "id": "en-route",
+   "type": "expression",
+   "level": "B1",
+   "term": "en route",
+   "en": [
+    "on the way"
+   ],
+   "examples": [
+    {
+     "fr": "On est en route, on arrive dans dix minutes.",
+     "en": "We're on the way, we'll be there in ten minutes."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "en chemin"
+    }
+   ],
+   "notes": "En route ! means 'let's go!'. Mettre en route: to start up (a machine).",
+   "tags": [
+    "daily life",
+    "adverb phrases"
+   ],
+   "accept": [
+    "on one's way"
+   ]
+  },
+  {
+   "id": "en-chemin",
+   "type": "expression",
+   "level": "B1",
+   "term": "en chemin",
+   "en": [
+    "on the way, along the way"
+   ],
+   "examples": [
+    {
+     "fr": "On a acheté du pain en chemin.",
+     "en": "We bought some bread on the way."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "en route"
+    }
+   ],
+   "tags": [
+    "daily life",
+    "adverb phrases"
+   ],
+   "accept": [
+    "on one's way"
+   ]
+  },
+  {
+   "id": "en-ville",
+   "type": "expression",
+   "level": "A2",
+   "term": "en ville",
+   "en": [
+    "in town, into town"
+   ],
+   "examples": [
+    {
+     "fr": "On va en ville cet après-midi ?",
+     "en": "Shall we go into town this afternoon?"
+    }
+   ],
+   "notes": "No article: habiter en ville is to live in a town or city.",
+   "tags": [
+    "daily life",
+    "adverb phrases"
+   ],
+   "accept": [
+    "to town",
+    "in the city",
+    "downtown"
+   ]
+  },
+  {
+   "id": "de-loin",
+   "type": "expression",
+   "level": "B1",
+   "term": "de loin",
+   "en": [
+    "from a distance, from far away",
+    "by far"
+   ],
+   "examples": [
+    {
+     "fr": "De loin, on dirait un château.",
+     "en": "From a distance, it looks like a castle."
+    },
+    {
+     "fr": "C'est de loin le meilleur film de l'année.",
+     "en": "It's by far the best film of the year."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "de près"
+    }
+   ],
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "from afar"
+   ]
+  },
+  {
+   "id": "de-pres",
+   "type": "expression",
+   "level": "B1",
+   "term": "de près",
+   "en": [
+    "closely, from close up"
+   ],
+   "examples": [
+    {
+     "fr": "Il a regardé la photo de près.",
+     "en": "He looked at the photo closely."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "de loin"
+    }
+   ],
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "close up",
+    "up close",
+    "at close range"
+   ]
+  },
+  {
+   "id": "de-haut-en-bas",
+   "type": "expression",
+   "level": "B1",
+   "term": "de haut en bas",
+   "en": [
+    "from top to bottom"
+   ],
+   "examples": [
+    {
+     "fr": "On a nettoyé la maison de haut en bas.",
+     "en": "We cleaned the house from top to bottom."
+    }
+   ],
+   "notes": "The other way round is de bas en haut. Regarder quelqu'un de haut en bas: to look someone up and down.",
+   "tags": [
+    "adverb phrases"
+   ]
+  },
+  {
+   "id": "a-bord",
+   "type": "expression",
+   "level": "B1",
+   "term": "à bord (de)",
+   "en": [
+    "on board, aboard"
+   ],
+   "examples": [
+    {
+     "fr": "Il y a deux cents passagers à bord.",
+     "en": "There are two hundred passengers on board."
+    }
+   ],
+   "notes": "Monter à bord: to go aboard.",
+   "tags": [
+    "adverb phrases"
+   ]
+  },
+  {
+   "id": "au-large",
+   "type": "expression",
+   "level": "B2",
+   "term": "au large (de)",
+   "en": [
+    "offshore, out at sea",
+    "off the coast of"
+   ],
+   "examples": [
+    {
+     "fr": "Le bateau a coulé au large de la Bretagne.",
+     "en": "The ship sank off the coast of Brittany."
+    }
+   ],
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "off",
+    "out to sea"
+   ]
+  },
+  {
+   "id": "a-l-ecart",
+   "type": "expression",
+   "level": "B2",
+   "term": "à l'écart (de)",
+   "en": [
+    "away from the others, apart",
+    "away from"
+   ],
+   "examples": [
+    {
+     "fr": "Il reste souvent à l'écart pendant la récré.",
+     "en": "He often stays away from the others at break time."
+    }
+   ],
+   "notes": "Tenir quelqu'un à l'écart: to keep someone out of things.",
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "to one side",
+    "aside",
+    "out of the way",
+    "at a distance"
+   ]
+  },
+  {
+   "id": "par-ici",
+   "type": "expression",
+   "level": "A2",
+   "term": "par ici",
+   "en": [
+    "this way",
+    "around here"
+   ],
+   "examples": [
+    {
+     "fr": "Venez par ici, s'il vous plaît.",
+     "en": "Come this way, please."
+    },
+    {
+     "fr": "Il y a une pharmacie par ici ?",
+     "en": "Is there a chemist's around here?"
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "par là"
+    }
+   ],
+   "tags": [
+    "greetings"
+   ],
+   "accept": [
+    "over here",
+    "near here",
+    "round here"
+   ]
+  },
+  {
+   "id": "par-la",
+   "type": "expression",
+   "level": "A2",
+   "term": "par là",
+   "en": [
+    "that way",
+    "around there",
+    "by that"
+   ],
+   "examples": [
+    {
+     "fr": "Les toilettes ? C'est par là.",
+     "en": "The toilets? They're that way."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "par ici"
+    }
+   ],
+   "notes": "Par là also means 'by that': qu'est-ce que tu entends par là ? (what do you mean by that?)",
+   "tags": [
+    "daily life"
+   ],
+   "accept": [
+    "over there",
+    "through there",
+    "near there"
+   ]
+  },
+  {
+   "id": "de-l-autre-cote",
+   "type": "expression",
+   "level": "A2",
+   "term": "de l'autre côté (de)",
+   "en": [
+    "on the other side"
+   ],
+   "examples": [
+    {
+     "fr": "La gare est de l'autre côté de la rue.",
+     "en": "The station is on the other side of the street."
+    }
+   ],
+   "tags": [
+    "daily life"
+   ],
+   "accept": [
+    "across",
+    "to the other side",
+    "on the opposite side"
+   ]
+  },
+  {
+   "id": "a-deux-pas",
+   "type": "expression",
+   "level": "B1",
+   "term": "à deux pas (de)",
+   "en": [
+    "a stone's throw away, very close"
+   ],
+   "examples": [
+    {
+     "fr": "J'habite à deux pas de la gare.",
+     "en": "I live a stone's throw from the station."
+    }
+   ],
+   "tags": [
+    "number idioms"
+   ],
+   "accept": [
+    "just round the corner",
+    "just around the corner",
+    "a short walk away",
+    "very near",
+    "very close by",
+    "a stone's throw from"
+   ]
+  },
+  {
+   "id": "dans-le-coin",
+   "type": "expression",
+   "level": "B1",
+   "term": "dans le coin",
+   "en": [
+    "around here, in the area",
+    "in the corner"
+   ],
+   "examples": [
+    {
+     "fr": "Tu connais un bon resto dans le coin ?",
+     "en": "Do you know a good restaurant around here?"
+    }
+   ],
+   "notes": "Casual in this sense. Le coin is first of all the corner: le chat dort dans le coin.",
+   "tags": [
+    "daily life"
+   ],
+   "accept": [
+    "nearby",
+    "round here",
+    "in the neighbourhood",
+    "near here"
+   ]
+  },
+  {
+   "id": "dans-tous-les-sens",
+   "type": "expression",
+   "level": "B1",
+   "term": "dans tous les sens",
+   "en": [
+    "in all directions, every which way"
+   ],
+   "examples": [
+    {
+     "fr": "Les enfants couraient dans tous les sens.",
+     "en": "The children were running in all directions."
+    }
+   ],
+   "notes": "The final s of « sens » is usually pronounced.",
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "all over the place",
+    "in every direction",
+    "every way"
+   ]
+  },
+  {
+   "id": "en-l-air",
+   "type": "expression",
+   "level": "B1",
+   "term": "en l'air",
+   "en": [
+    "in the air, up",
+    "empty (words, promises)"
+   ],
+   "examples": [
+    {
+     "fr": "Il a lancé le ballon en l'air.",
+     "en": "He threw the ball up in the air."
+    }
+   ],
+   "notes": "Des paroles en l'air are words not meant seriously. Ficher en l'air (informal) is to wreck.",
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "up in the air",
+    "into the air",
+    "upwards"
+   ]
+  },
+  {
+   "id": "au-soleil",
+   "type": "expression",
+   "level": "A2",
+   "term": "au soleil",
+   "en": [
+    "in the sun"
+   ],
+   "examples": [
+    {
+     "fr": "On a déjeuné au soleil.",
+     "en": "We had lunch in the sun."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "à l'ombre"
+    }
+   ],
+   "tags": [
+    "weather and colour idioms"
+   ],
+   "accept": [
+    "in the sunshine"
+   ]
+  },
+  {
+   "id": "a-l-ombre",
+   "type": "expression",
+   "level": "B1",
+   "term": "à l'ombre",
+   "en": [
+    "in the shade"
+   ],
+   "examples": [
+    {
+     "fr": "Mettons-nous à l'ombre, il fait trop chaud.",
+     "en": "Let's get in the shade, it's too hot."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "au soleil"
+    }
+   ],
+   "notes": "À l'ombre de: in the shade of.",
+   "tags": [
+    "weather and colour idioms"
+   ]
+  },
+  {
+   "id": "au-chaud",
+   "type": "expression",
+   "level": "B1",
+   "term": "au chaud",
+   "en": [
+    "in the warm, warm"
+   ],
+   "examples": [
+    {
+     "fr": "Reste au chaud, tu es malade.",
+     "en": "Stay in the warm, you're ill."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "au frais"
+    }
+   ],
+   "notes": "Garder un plat au chaud: to keep a dish warm.",
+   "tags": [
+    "health and sleep"
+   ],
+   "accept": [
+    "where it's warm"
+   ]
+  },
+  {
+   "id": "au-frais",
+   "type": "expression",
+   "level": "B1",
+   "term": "au frais",
+   "en": [
+    "in a cool place, in the fridge"
+   ],
+   "examples": [
+    {
+     "fr": "Mets les boissons au frais.",
+     "en": "Put the drinks in the fridge."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "au chaud"
+    }
+   ],
+   "tags": [
+    "food idioms"
+   ],
+   "accept": [
+    "in the cool",
+    "somewhere cool",
+    "to chill"
+   ]
+  },
+  {
+   "id": "a-l-abri",
+   "type": "expression",
+   "level": "B1",
+   "term": "à l'abri (de)",
+   "en": [
+    "sheltered, safe",
+    "safe from"
+   ],
+   "examples": [
+    {
+     "fr": "On s'est mis à l'abri de la pluie.",
+     "en": "We took shelter from the rain."
+    }
+   ],
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "under cover",
+    "in a safe place",
+    "sheltered from",
+    "protected from",
+    "out of danger"
+   ]
+  },
+  {
+   "id": "nez-a-nez",
+   "type": "expression",
+   "level": "C1",
+   "term": "nez à nez (avec)",
+   "en": [
+    "face to face (by chance)"
+   ],
+   "examples": [
+    {
+     "fr": "Je me suis retrouvé nez à nez avec mon ex.",
+     "en": "I found myself face to face with my ex."
+    }
+   ],
+   "notes": "For a sudden meeting. Face à face has no idea of surprise.",
+   "tags": [
+    "body idioms"
+   ],
+   "accept": [
+    "nose to nose"
+   ]
+  },
+  {
+   "id": "face-a-face",
+   "type": "expression",
+   "level": "B1",
+   "term": "face à face",
+   "en": [
+    "face to face, facing each other"
+   ],
+   "examples": [
+    {
+     "fr": "Ils se sont assis face à face.",
+     "en": "They sat down facing each other."
+    }
+   ],
+   "tags": [
+    "body idioms"
+   ],
+   "accept": [
+    "opposite each other"
+   ]
+  },
+  {
+   "id": "en-file-indienne",
+   "type": "expression",
+   "level": "C1",
+   "term": "en file indienne",
+   "en": [
+    "in single file"
+   ],
+   "examples": [
+    {
+     "fr": "Les élèves marchent en file indienne.",
+     "en": "The pupils are walking in single file."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "à la queue leu leu"
+    }
+   ],
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "one behind the other"
+   ]
+  },
+  {
+   "id": "a-la-queue-leu-leu",
+   "type": "expression",
+   "level": "C1",
+   "term": "à la queue leu leu",
+   "en": [
+    "in single file, one behind the other"
+   ],
+   "examples": [
+    {
+     "fr": "Les canetons avancent à la queue leu leu.",
+     "en": "The ducklings are moving along in single file."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "en file indienne"
+    }
+   ],
+   "notes": "« Leu » is an old word for loup, wolf: wolves are said to walk one behind the other.",
+   "tags": [
+    "animal idioms",
+    "adverb phrases"
+   ]
+  },
+  {
+   "id": "tot-ou-tard",
+   "type": "expression",
+   "level": "B1",
+   "term": "tôt ou tard",
+   "en": [
+    "sooner or later"
+   ],
+   "examples": [
+    {
+     "fr": "Il l'apprendra tôt ou tard.",
+     "en": "He'll find out sooner or later."
+    }
+   ],
+   "tags": [
+    "time phrases"
+   ]
+  },
+  {
+   "id": "a-temps",
+   "type": "expression",
+   "level": "B1",
+   "term": "à temps",
+   "en": [
+    "in time"
+   ],
+   "examples": [
+    {
+     "fr": "On est arrivés juste à temps pour le train.",
+     "en": "We got there just in time for the train."
+    }
+   ],
+   "notes": "À l'heure is on time, at the hour planned.",
+   "tags": [
+    "time phrases"
+   ]
+  },
+  {
+   "id": "a-l-avance",
+   "type": "expression",
+   "level": "B1",
+   "term": "à l'avance",
+   "en": [
+    "in advance, beforehand"
+   ],
+   "examples": [
+    {
+     "fr": "Il faut réserver à l'avance.",
+     "en": "You have to book in advance."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "d'avance"
+    }
+   ],
+   "tags": [
+    "time phrases"
+   ],
+   "accept": [
+    "ahead of time"
+   ]
+  },
+  {
+   "id": "d-avance",
+   "type": "expression",
+   "level": "B1",
+   "term": "d'avance",
+   "en": [
+    "in advance",
+    "ahead (of others)"
+   ],
+   "examples": [
+    {
+     "fr": "Le loyer se paie d'avance.",
+     "en": "The rent is paid in advance."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "à l'avance"
+    }
+   ],
+   "notes": "With an amount, it says how far ahead: dix minutes d'avance (ten minutes early), trois points d'avance (three points ahead). See also merci d'avance.",
+   "tags": [
+    "time phrases"
+   ],
+   "accept": [
+    "beforehand",
+    "early",
+    "upfront",
+    "up front"
+   ]
+  },
+  {
+   "id": "pour-l-instant",
+   "type": "expression",
+   "level": "A2",
+   "term": "pour l'instant",
+   "en": [
+    "for now, for the moment"
+   ],
+   "examples": [
+    {
+     "fr": "Pour l'instant, tout va bien.",
+     "en": "For now, everything's fine."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "pour le moment"
+    }
+   ],
+   "tags": [
+    "time phrases"
+   ],
+   "accept": [
+    "for the time being",
+    "at the moment"
+   ]
+  },
+  {
+   "id": "pour-le-moment",
+   "type": "expression",
+   "level": "A2",
+   "term": "pour le moment",
+   "en": [
+    "for the moment, for now"
+   ],
+   "examples": [
+    {
+     "fr": "Pour le moment, je cherche du travail.",
+     "en": "For the moment, I'm looking for work."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "pour l'instant"
+    }
+   ],
+   "tags": [
+    "time phrases"
+   ],
+   "accept": [
+    "for the time being",
+    "at the moment"
+   ]
+  },
+  {
+   "id": "pour-toujours",
+   "type": "expression",
+   "level": "B1",
+   "term": "pour toujours",
+   "en": [
+    "forever, for good"
+   ],
+   "examples": [
+    {
+     "fr": "Ils se sont quittés pour toujours.",
+     "en": "They parted for good."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "à jamais",
+     "register": "soutenu"
+    }
+   ],
+   "tags": [
+    "time phrases"
+   ]
+  },
+  {
+   "id": "a-jamais",
+   "type": "expression",
+   "level": "C1",
+   "term": "à jamais",
+   "en": [
+    "forever, for evermore"
+   ],
+   "register": "soutenu",
+   "examples": [
+    {
+     "fr": "Ce jour restera à jamais dans ma mémoire.",
+     "en": "That day will stay in my memory forever."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "pour toujours"
+    }
+   ],
+   "notes": "It is never negative: jamais alone means never.",
+   "tags": [
+    "time phrases"
+   ],
+   "accept": [
+    "eternally"
+   ]
+  },
+  {
+   "id": "de-nos-jours",
+   "type": "expression",
+   "level": "B1",
+   "term": "de nos jours",
+   "en": [
+    "nowadays, these days"
+   ],
+   "examples": [
+    {
+     "fr": "De nos jours, tout le monde a un téléphone.",
+     "en": "Nowadays, everyone has a phone."
+    }
+   ],
+   "tags": [
+    "time phrases"
+   ],
+   "accept": [
+    "today"
+   ]
+  },
+  {
+   "id": "a-l-heure-actuelle",
+   "type": "expression",
+   "level": "B2",
+   "term": "à l'heure actuelle",
+   "en": [
+    "at the present time, at present"
+   ],
+   "examples": [
+    {
+     "fr": "À l'heure actuelle, on ne connaît pas la cause de l'accident.",
+     "en": "At the present time, the cause of the accident isn't known."
+    }
+   ],
+   "tags": [
+    "time phrases"
+   ],
+   "accept": [
+    "at the moment",
+    "currently",
+    "right now",
+    "presently",
+    "at this time"
+   ]
+  },
+  {
+   "id": "de-jour-en-jour",
+   "type": "expression",
+   "level": "B2",
+   "term": "de jour en jour",
+   "en": [
+    "day by day, from day to day"
+   ],
+   "examples": [
+    {
+     "fr": "Son état s'améliore de jour en jour.",
+     "en": "Her condition is improving day by day."
+    }
+   ],
+   "notes": "For something that changes a little more each day.",
+   "tags": [
+    "time phrases"
+   ],
+   "accept": [
+    "by the day",
+    "with each passing day"
+   ]
+  },
+  {
+   "id": "d-un-jour-a-l-autre",
+   "type": "expression",
+   "level": "B2",
+   "term": "d'un jour à l'autre",
+   "en": [
+    "any day now",
+    "from one day to the next"
+   ],
+   "examples": [
+    {
+     "fr": "On attend la réponse d'un jour à l'autre.",
+     "en": "We're expecting the answer any day now."
+    }
+   ],
+   "notes": "Du jour au lendemain is overnight, all of a sudden.",
+   "tags": [
+    "time phrases"
+   ],
+   "accept": [
+    "any day",
+    "from day to day"
+   ]
+  },
+  {
+   "id": "d-une-minute-a-l-autre",
+   "type": "expression",
+   "level": "B2",
+   "term": "d'une minute à l'autre",
+   "en": [
+    "any minute now"
+   ],
+   "examples": [
+    {
+     "fr": "Le bus devrait arriver d'une minute à l'autre.",
+     "en": "The bus should be here any minute now."
+    }
+   ],
+   "notes": "Also d'un moment à l'autre.",
+   "tags": [
+    "time phrases"
+   ],
+   "accept": [
+    "any moment now",
+    "any minute",
+    "any moment",
+    "from one minute to the next"
+   ]
+  },
+  {
+   "id": "un-de-ces-jours",
+   "type": "expression",
+   "level": "B1",
+   "term": "un de ces jours",
+   "en": [
+    "one of these days"
+   ],
+   "examples": [
+    {
+     "fr": "Passe nous voir un de ces jours !",
+     "en": "Come and see us one of these days!"
+    }
+   ],
+   "notes": "At the end of an informal message, à un de ces jours is 'see you around'.",
+   "tags": [
+    "time phrases"
+   ],
+   "accept": [
+    "some day",
+    "someday"
+   ]
+  },
+  {
+   "id": "l-autre-jour",
+   "type": "expression",
+   "level": "A2",
+   "term": "l'autre jour",
+   "en": [
+    "the other day"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai croisé ta sœur l'autre jour.",
+     "en": "I ran into your sister the other day."
+    }
+   ],
+   "tags": [
+    "time phrases"
+   ]
+  },
+  {
+   "id": "sur-le-moment",
+   "type": "expression",
+   "level": "B2",
+   "term": "sur le moment",
+   "en": [
+    "at the time, in the moment"
+   ],
+   "examples": [
+    {
+     "fr": "Sur le moment, je n'ai rien compris.",
+     "en": "At the time, I didn't understand a thing."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "sur le coup"
+    }
+   ],
+   "tags": [
+    "time phrases"
+   ],
+   "accept": [
+    "at that moment",
+    "just then"
+   ]
+  },
+  {
+   "id": "a-tout-moment",
+   "type": "expression",
+   "level": "B1",
+   "term": "à tout moment",
+   "en": [
+    "at any time, at any moment",
+    "constantly, all the time"
+   ],
+   "examples": [
+    {
+     "fr": "Vous pouvez annuler à tout moment.",
+     "en": "You can cancel at any time."
+    }
+   ],
+   "tags": [
+    "time phrases"
+   ],
+   "accept": [
+    "any time",
+    "anytime"
+   ]
+  },
+  {
+   "id": "au-dernier-moment",
+   "type": "expression",
+   "level": "B1",
+   "term": "au dernier moment",
+   "en": [
+    "at the last minute, at the last moment"
+   ],
+   "examples": [
+    {
+     "fr": "Il change toujours d'avis au dernier moment.",
+     "en": "He always changes his mind at the last minute."
+    }
+   ],
+   "notes": "Also à la dernière minute.",
+   "tags": [
+    "time phrases"
+   ]
+  },
+  {
+   "id": "de-derniere-minute",
+   "type": "expression",
+   "level": "B2",
+   "term": "de dernière minute",
+   "en": [
+    "last-minute"
+   ],
+   "examples": [
+    {
+     "fr": "On a eu un problème de dernière minute.",
+     "en": "We had a last-minute problem."
+    }
+   ],
+   "tags": [
+    "number idioms",
+    "time phrases"
+   ]
+  },
+  {
+   "id": "des-que-possible",
+   "type": "expression",
+   "level": "B1",
+   "term": "dès que possible",
+   "en": [
+    "as soon as possible"
+   ],
+   "examples": [
+    {
+     "fr": "Rappelez-moi dès que possible.",
+     "en": "Call me back as soon as possible."
+    }
+   ],
+   "tags": [
+    "time phrases"
+   ],
+   "accept": [
+    "ASAP",
+    "as soon as one can"
+   ]
+  },
+  {
+   "id": "depuis-toujours",
+   "type": "expression",
+   "level": "B1",
+   "term": "depuis toujours",
+   "en": [
+    "always, since forever"
+   ],
+   "examples": [
+    {
+     "fr": "Je la connais depuis toujours.",
+     "en": "I've always known her."
+    }
+   ],
+   "notes": "With the present tense: j'habite ici depuis toujours (I've always lived here).",
+   "tags": [
+    "time phrases"
+   ],
+   "accept": [
+    "forever",
+    "all one's life"
+   ]
+  },
+  {
+   "id": "de-mieux-en-mieux",
+   "type": "expression",
+   "level": "B1",
+   "term": "de mieux en mieux",
+   "en": [
+    "better and better"
+   ],
+   "examples": [
+    {
+     "fr": "Tu parles français de mieux en mieux.",
+     "en": "You're speaking French better and better."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "de pire en pire"
+    }
+   ],
+   "tags": [
+    "adverb phrases"
+   ]
+  },
+  {
+   "id": "de-pire-en-pire",
+   "type": "expression",
+   "level": "B1",
+   "term": "de pire en pire",
+   "en": [
+    "worse and worse"
+   ],
+   "examples": [
+    {
+     "fr": "La situation est de pire en pire.",
+     "en": "The situation is getting worse and worse."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "de mieux en mieux"
+    }
+   ],
+   "notes": "More formally, de mal en pis.",
+   "tags": [
+    "adverb phrases"
+   ]
+  },
+  {
+   "id": "une-fois-pour-toutes",
+   "type": "expression",
+   "level": "B2",
+   "term": "une fois pour toutes",
+   "en": [
+    "once and for all"
+   ],
+   "examples": [
+    {
+     "fr": "Il faut régler ce problème une fois pour toutes.",
+     "en": "We have to sort this problem out once and for all."
+    }
+   ],
+   "tags": [
+    "number idioms",
+    "time phrases"
+   ]
+  },
+  {
+   "id": "encore-une-fois",
+   "type": "expression",
+   "level": "A2",
+   "term": "encore une fois",
+   "en": [
+    "once again, one more time"
+   ],
+   "examples": [
+    {
+     "fr": "Tu peux répéter encore une fois ?",
+     "en": "Can you say it one more time?"
+    }
+   ],
+   "tags": [
+    "time phrases"
+   ],
+   "accept": [
+    "once more",
+    "again",
+    "yet again"
+   ]
+  },
+  {
+   "id": "pour-une-fois",
+   "type": "expression",
+   "level": "B1",
+   "term": "pour une fois",
+   "en": [
+    "for once"
+   ],
+   "examples": [
+    {
+     "fr": "Pour une fois, il est à l'heure.",
+     "en": "For once, he's on time."
+    }
+   ],
+   "tags": [
+    "time phrases"
+   ],
+   "accept": [
+    "for a change",
+    "just this once"
+   ]
+  },
+  {
+   "id": "la-plupart-du-temps",
+   "type": "expression",
+   "level": "B1",
+   "term": "la plupart du temps",
+   "en": [
+    "most of the time"
+   ],
+   "examples": [
+    {
+     "fr": "La plupart du temps, je travaille à la maison.",
+     "en": "Most of the time, I work at home."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "le plus souvent"
+    }
+   ],
+   "tags": [
+    "time phrases"
+   ],
+   "accept": [
+    "mostly"
+   ]
+  },
+  {
+   "id": "le-plus-souvent",
+   "type": "expression",
+   "level": "B1",
+   "term": "le plus souvent",
+   "en": [
+    "most often, more often than not"
+   ],
+   "examples": [
+    {
+     "fr": "Le plus souvent, on mange à la cuisine.",
+     "en": "Most often, we eat in the kitchen."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "la plupart du temps"
+    }
+   ],
+   "tags": [
+    "time phrases"
+   ],
+   "accept": [
+    "usually",
+    "most of the time",
+    "mostly",
+    "generally"
+   ]
+  },
+  {
+   "id": "a-vie",
+   "type": "expression",
+   "level": "B2",
+   "term": "à vie",
+   "en": [
+    "for life, lifetime"
+   ],
+   "examples": [
+    {
+     "fr": "Ces couteaux sont garantis à vie.",
+     "en": "These knives are guaranteed for life."
+    }
+   ],
+   "tags": [
+    "time phrases"
+   ],
+   "accept": [
+    "lifelong"
+   ]
+  },
+  {
+   "id": "a-long-terme",
+   "type": "expression",
+   "level": "B2",
+   "term": "à long terme",
+   "en": [
+    "in the long term, long-term"
+   ],
+   "examples": [
+    {
+     "fr": "Il faut penser à long terme.",
+     "en": "You have to think long-term."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "à court terme"
+    }
+   ],
+   "tags": [
+    "time phrases",
+    "work and money"
+   ],
+   "accept": [
+    "in the long run"
+   ]
+  },
+  {
+   "id": "a-court-terme",
+   "type": "expression",
+   "level": "B2",
+   "term": "à court terme",
+   "en": [
+    "in the short term, short-term"
+   ],
+   "examples": [
+    {
+     "fr": "À court terme, ça ne change rien.",
+     "en": "In the short term, it doesn't change anything."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "à long terme"
+    }
+   ],
+   "tags": [
+    "time phrases",
+    "work and money"
+   ],
+   "accept": [
+    "in the short run"
+   ]
+  },
+  {
+   "id": "par-moments",
+   "type": "expression",
+   "level": "B2",
+   "term": "par moments",
+   "en": [
+    "at times, now and then"
+   ],
+   "examples": [
+    {
+     "fr": "Par moments, je regrette d'être parti.",
+     "en": "At times, I'm sorry I left."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "de temps en temps"
+    }
+   ],
+   "tags": [
+    "time phrases"
+   ],
+   "accept": [
+    "sometimes",
+    "at moments"
+   ]
+  },
+  {
+   "id": "au-fil-du-temps",
+   "type": "expression",
+   "level": "B2",
+   "term": "au fil du temps",
+   "en": [
+    "over time, as time goes by"
+   ],
+   "examples": [
+    {
+     "fr": "La ville a beaucoup changé au fil du temps.",
+     "en": "The town has changed a lot over time."
+    }
+   ],
+   "tags": [
+    "time phrases"
+   ],
+   "accept": [
+    "with time",
+    "as time goes on",
+    "over the years",
+    "over the course of time"
+   ]
+  },
+  {
+   "id": "d-affilee",
+   "type": "expression",
+   "level": "B2",
+   "term": "d'affilée",
+   "en": [
+    "in a row, without a break"
+   ],
+   "examples": [
+    {
+     "fr": "Il a dormi douze heures d'affilée.",
+     "en": "He slept twelve hours without a break."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "de suite"
+    }
+   ],
+   "tags": [
+    "time phrases"
+   ],
+   "accept": [
+    "straight",
+    "on end",
+    "running",
+    "non-stop",
+    "at a stretch"
+   ]
+  },
+  {
+   "id": "du-matin-au-soir",
+   "type": "expression",
+   "level": "B1",
+   "term": "du matin au soir",
+   "en": [
+    "from morning till night"
+   ],
+   "examples": [
+    {
+     "fr": "Elle travaille du matin au soir.",
+     "en": "She works from morning till night."
+    }
+   ],
+   "tags": [
+    "time phrases"
+   ],
+   "accept": [
+    "from morning to night",
+    "all day long",
+    "from dawn till dusk"
+   ]
+  },
+  {
+   "id": "dans-un-premier-temps",
+   "type": "expression",
+   "level": "B2",
+   "term": "dans un premier temps",
+   "en": [
+    "at first, to begin with"
+   ],
+   "examples": [
+    {
+     "fr": "Dans un premier temps, il a refusé.",
+     "en": "At first, he refused."
+    }
+   ],
+   "notes": "It announces a second stage: dans un deuxième temps, or ensuite.",
+   "tags": [
+    "time phrases"
+   ],
+   "accept": [
+    "initially",
+    "as a first step",
+    "first",
+    "in the beginning"
+   ]
+  },
+  {
+   "id": "pour-commencer",
+   "type": "expression",
+   "level": "A2",
+   "term": "pour commencer",
+   "en": [
+    "to start with, to begin with",
+    "as a starter"
+   ],
+   "examples": [
+    {
+     "fr": "Pour commencer, une soupe à l'oignon.",
+     "en": "To start with, an onion soup."
+    }
+   ],
+   "tags": [
+    "talking and lies"
+   ],
+   "accept": [
+    "first of all",
+    "for a start",
+    "for starters",
+    "first"
+   ]
+  },
+  {
+   "id": "d-un-seul-coup",
+   "type": "expression",
+   "level": "B2",
+   "term": "d'un seul coup",
+   "en": [
+    "all at once, in one go",
+    "suddenly"
+   ],
+   "examples": [
+    {
+     "fr": "Il a tout bu d'un seul coup.",
+     "en": "He drank it all in one go."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "tout d'un coup"
+    }
+   ],
+   "tags": [
+    "coup de",
+    "time phrases"
+   ],
+   "accept": [
+    "in one fell swoop",
+    "all of a sudden",
+    "at a stroke"
+   ]
+  },
+  {
+   "id": "en-temps-normal",
+   "type": "expression",
+   "level": "B2",
+   "term": "en temps normal",
+   "en": [
+    "normally, under normal circumstances"
+   ],
+   "examples": [
+    {
+     "fr": "En temps normal, je me lève à sept heures.",
+     "en": "Normally, I get up at seven."
+    }
+   ],
+   "tags": [
+    "time phrases"
+   ],
+   "accept": [
+    "usually",
+    "in normal times",
+    "in normal circumstances",
+    "ordinarily"
+   ]
+  },
+  {
+   "id": "a-ce-moment-la",
+   "type": "expression",
+   "level": "A2",
+   "term": "à ce moment-là",
+   "en": [
+    "at that moment, at that time",
+    "in that case, then"
+   ],
+   "examples": [
+    {
+     "fr": "À ce moment-là, le téléphone a sonné.",
+     "en": "At that moment, the phone rang."
+    }
+   ],
+   "notes": "For now, say en ce moment.",
+   "tags": [
+    "time phrases"
+   ],
+   "accept": [
+    "just then",
+    "at that point",
+    "back then",
+    "right then"
+   ]
+  },
+  {
+   "id": "a-l-occasion",
+   "type": "expression",
+   "level": "B2",
+   "term": "à l'occasion",
+   "en": [
+    "sometime, when you get the chance",
+    "on occasion"
+   ],
+   "examples": [
+    {
+     "fr": "Passe me voir à l'occasion.",
+     "en": "Come and see me sometime."
+    }
+   ],
+   "notes": "À l'occasion de (son anniversaire): on the occasion of, for.",
+   "tags": [
+    "time phrases"
+   ],
+   "accept": [
+    "occasionally",
+    "some time",
+    "now and then",
+    "from time to time"
+   ]
+  },
+  {
+   "id": "a-l-instant",
+   "type": "expression",
+   "level": "B1",
+   "term": "à l'instant",
+   "en": [
+    "just now, this minute"
+   ],
+   "examples": [
+    {
+     "fr": "Il est parti à l'instant.",
+     "en": "He left just now."
+    }
+   ],
+   "notes": "In older texts and stories it can also mean 'at once'.",
+   "tags": [
+    "time phrases"
+   ],
+   "accept": [
+    "a moment ago",
+    "this very moment",
+    "this instant",
+    "a second ago"
+   ]
+  },
+  {
+   "id": "avant-tout",
+   "type": "expression",
+   "level": "B1",
+   "term": "avant tout",
+   "en": [
+    "above all, first and foremost"
+   ],
+   "examples": [
+    {
+     "fr": "C'est avant tout une question d'argent.",
+     "en": "It's above all a question of money."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "surtout"
+    }
+   ],
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "first of all",
+    "primarily",
+    "before anything else",
+    "mainly"
+   ]
+  },
+  {
+   "id": "comme-prevu",
+   "type": "expression",
+   "level": "B1",
+   "term": "comme prévu",
+   "en": [
+    "as planned, as expected"
+   ],
+   "examples": [
+    {
+     "fr": "Tout s'est passé comme prévu.",
+     "en": "Everything went as planned."
+    }
+   ],
+   "tags": [
+    "work and money"
+   ],
+   "accept": [
+    "according to plan",
+    "on schedule",
+    "as arranged"
+   ]
+  },
+  {
+   "id": "plus-ou-moins",
+   "type": "expression",
+   "level": "B1",
+   "term": "plus ou moins",
+   "en": [
+    "more or less"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai plus ou moins compris.",
+     "en": "I more or less understood."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "à peu près"
+    }
+   ],
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "roughly",
+    "approximately"
+   ]
+  },
+  {
+   "id": "au-total",
+   "type": "expression",
+   "level": "B1",
+   "term": "au total",
+   "en": [
+    "in total, in all"
+   ],
+   "examples": [
+    {
+     "fr": "Ça fait cent euros au total.",
+     "en": "That's a hundred euros in total."
+    }
+   ],
+   "tags": [
+    "work and money",
+    "adverb phrases"
+   ],
+   "accept": [
+    "altogether",
+    "all told",
+    "overall"
+   ]
+  },
+  {
+   "id": "en-moyenne",
+   "type": "expression",
+   "level": "B1",
+   "term": "en moyenne",
+   "en": [
+    "on average"
+   ],
+   "examples": [
+    {
+     "fr": "Je dors sept heures en moyenne.",
+     "en": "I sleep seven hours on average."
+    }
+   ],
+   "tags": [
+    "work and money",
+    "adverb phrases"
+   ]
+  },
+  {
+   "id": "en-partie",
+   "type": "expression",
+   "level": "B1",
+   "term": "en partie",
+   "en": [
+    "partly, in part"
+   ],
+   "examples": [
+    {
+     "fr": "C'est en partie ma faute.",
+     "en": "It's partly my fault."
+    }
+   ],
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "partially"
+   ]
+  },
+  {
+   "id": "en-trop",
+   "type": "expression",
+   "level": "B1",
+   "term": "en trop",
+   "en": [
+    "too many, too much",
+    "extra, to spare"
+   ],
+   "examples": [
+    {
+     "fr": "Il y a une chaise en trop.",
+     "en": "There's one chair too many."
+    }
+   ],
+   "notes": "After a noun with its number: deux places en trop. Se sentir de trop: to feel in the way.",
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "surplus",
+    "in excess",
+    "left over"
+   ]
+  },
+  {
+   "id": "a-moitie",
+   "type": "expression",
+   "level": "B1",
+   "term": "à moitié",
+   "en": [
+    "half"
+   ],
+   "examples": [
+    {
+     "fr": "La bouteille est à moitié vide.",
+     "en": "The bottle is half empty."
+    }
+   ],
+   "notes": "With a verb too: je dors à moitié (I'm half asleep).",
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "halfway",
+    "half-way",
+    "partly"
+   ]
+  },
+  {
+   "id": "au-maximum",
+   "type": "expression",
+   "level": "B1",
+   "term": "au maximum",
+   "en": [
+    "at most",
+    "to the full"
+   ],
+   "examples": [
+    {
+     "fr": "On sera dix au maximum.",
+     "en": "There'll be ten of us at most."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "tout au plus"
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "au minimum"
+    }
+   ],
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "at the most",
+    "a maximum of",
+    "as much as possible",
+    "at the very most",
+    "to the maximum"
+   ]
+  },
+  {
+   "id": "au-minimum",
+   "type": "expression",
+   "level": "B1",
+   "term": "au minimum",
+   "en": [
+    "at least",
+    "to a minimum"
+   ],
+   "examples": [
+    {
+     "fr": "Il faut deux heures au minimum.",
+     "en": "It takes at least two hours."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "au moins"
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "au maximum"
+    }
+   ],
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "a minimum of",
+    "as little as possible",
+    "at the very least",
+    "at the least"
+   ]
+  },
+  {
+   "id": "tout-au-plus",
+   "type": "expression",
+   "level": "B2",
+   "term": "tout au plus",
+   "en": [
+    "at the very most"
+   ],
+   "examples": [
+    {
+     "fr": "Ça coûte vingt euros tout au plus.",
+     "en": "It costs twenty euros at the very most."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "au maximum"
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "au moins"
+    }
+   ],
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "at most",
+    "at the most",
+    "tops"
+   ]
+  },
+  {
+   "id": "un-petit-peu",
+   "type": "expression",
+   "level": "A2",
+   "term": "un petit peu",
+   "en": [
+    "a little bit"
+   ],
+   "examples": [
+    {
+     "fr": "Je suis un petit peu fatigué.",
+     "en": "I'm a little bit tired."
+    }
+   ],
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "a little",
+    "a bit",
+    "a tiny bit",
+    "slightly"
+   ]
+  },
+  {
+   "id": "a-fond",
+   "type": "expression",
+   "level": "B1",
+   "term": "à fond",
+   "en": [
+    "thoroughly, in depth",
+    "flat out",
+    "at full blast"
+   ],
+   "examples": [
+    {
+     "fr": "Elle a étudié la question à fond.",
+     "en": "She studied the question thoroughly."
+    },
+    {
+     "fr": "Il met toujours la radio à fond dans la voiture.",
+     "en": "He always has the radio on at full blast in the car."
+    }
+   ],
+   "notes": "Casual for speed and sound: la musique est à fond. Je te soutiens à fond: I'm behind you all the way.",
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "fully",
+    "totally",
+    "completely",
+    "all the way",
+    "at full speed",
+    "full blast",
+    "to the full"
+   ]
+  },
+  {
+   "id": "a-volonte",
+   "type": "expression",
+   "level": "B1",
+   "term": "à volonté",
+   "en": [
+    "as much as one likes, unlimited, all you can eat",
+    "at will"
+   ],
+   "examples": [
+    {
+     "fr": "Il y a un buffet à volonté.",
+     "en": "There's an all-you-can-eat buffet."
+    }
+   ],
+   "tags": [
+    "food idioms",
+    "adverb phrases"
+   ],
+   "accept": [
+    "as many as one likes",
+    "as much as you like",
+    "as much as you want"
+   ]
+  },
+  {
+   "id": "en-entier",
+   "type": "expression",
+   "level": "B1",
+   "term": "en entier",
+   "en": [
+    "in full, the whole of"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai lu le livre en entier.",
+     "en": "I read the whole book."
+    }
+   ],
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "entirely",
+    "completely",
+    "all the way through",
+    "whole",
+    "from start to finish"
+   ]
+  },
+  {
+   "id": "en-detail",
+   "type": "expression",
+   "level": "B1",
+   "term": "en détail",
+   "en": [
+    "in detail"
+   ],
+   "examples": [
+    {
+     "fr": "Il nous a expliqué le projet en détail.",
+     "en": "He explained the project to us in detail."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "en gros",
+     "register": "familier"
+    }
+   ],
+   "notes": "Au détail is something else: retail, one by one.",
+   "tags": [
+    "adverb phrases"
+   ]
+  },
+  {
+   "id": "autant-que-possible",
+   "type": "expression",
+   "level": "B1",
+   "term": "autant que possible",
+   "en": [
+    "as much as possible, as far as possible"
+   ],
+   "examples": [
+    {
+     "fr": "J'évite le sucre autant que possible.",
+     "en": "I avoid sugar as much as possible."
+    }
+   ],
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "wherever possible",
+    "whenever possible"
+   ]
+  },
+  {
+   "id": "a-perte-de-vue",
+   "type": "expression",
+   "level": "B2",
+   "term": "à perte de vue",
+   "en": [
+    "as far as the eye can see"
+   ],
+   "examples": [
+    {
+     "fr": "Des champs de blé à perte de vue.",
+     "en": "Wheat fields as far as the eye can see."
+    }
+   ],
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "as far as one can see"
+   ]
+  },
+  {
+   "id": "et-ainsi-de-suite",
+   "type": "expression",
+   "level": "B1",
+   "term": "et ainsi de suite",
+   "en": [
+    "and so on"
+   ],
+   "examples": [
+    {
+     "fr": "On tourne à gauche, puis à droite, et ainsi de suite.",
+     "en": "You turn left, then right, and so on."
+    }
+   ],
+   "tags": [
+    "talking and lies"
+   ],
+   "accept": [
+    "and so forth",
+    "and so on and so forth",
+    "etc.",
+    "et cetera"
+   ]
+  },
+  {
+   "id": "autre-chose",
+   "type": "expression",
+   "level": "A2",
+   "term": "autre chose",
+   "en": [
+    "something else, anything else"
+   ],
+   "examples": [
+    {
+     "fr": "Vous voulez autre chose ?",
+     "en": "Would you like anything else?"
+    }
+   ],
+   "notes": "With an adjective, add de: autre chose de plus simple.",
+   "tags": [
+    "daily life"
+   ]
+  },
+  {
+   "id": "meme-pas",
+   "type": "expression",
+   "level": "A2",
+   "term": "même pas",
+   "en": [
+    "not even"
+   ],
+   "examples": [
+    {
+     "fr": "Il ne m'a même pas dit bonjour.",
+     "en": "He didn't even say hello to me."
+    }
+   ],
+   "notes": "With a verb, the two words stay together and ne comes before. Même pas ! alone is a casual 'no way!' or 'not even!'.",
+   "tags": [
+    "reactions"
+   ]
+  },
+  {
+   "id": "du-moins",
+   "type": "expression",
+   "level": "B1",
+   "term": "du moins",
+   "en": [
+    "at least, at any rate"
+   ],
+   "examples": [
+    {
+     "fr": "Il est parti, du moins je crois.",
+     "en": "He's left, at least I think so."
+    }
+   ],
+   "notes": "It limits what was just said. For a smallest number, use au moins: au moins dix.",
+   "tags": [
+    "talking and lies"
+   ],
+   "accept": [
+    "or at least",
+    "that is"
+   ]
+  },
+  {
+   "id": "sur-mesure",
+   "type": "expression",
+   "level": "B1",
+   "term": "sur mesure",
+   "en": [
+    "made to measure, tailor-made"
+   ],
+   "examples": [
+    {
+     "fr": "Il porte un costume sur mesure.",
+     "en": "He's wearing a made-to-measure suit."
+    }
+   ],
+   "tags": [
+    "clothes idioms",
+    "work and money"
+   ],
+   "accept": [
+    "custom-made",
+    "bespoke",
+    "tailored",
+    "custom"
+   ]
+  },
+  {
+   "id": "par-ecrit",
+   "type": "expression",
+   "level": "B1",
+   "term": "par écrit",
+   "en": [
+    "in writing"
+   ],
+   "examples": [
+    {
+     "fr": "Il faut confirmer par écrit.",
+     "en": "You have to confirm in writing."
+    }
+   ],
+   "tags": [
+    "work and money"
+   ],
+   "accept": [
+    "in written form"
+   ]
+  },
+  {
+   "id": "en-douceur",
+   "type": "expression",
+   "level": "B1",
+   "term": "en douceur",
+   "en": [
+    "gently, smoothly"
+   ],
+   "examples": [
+    {
+     "fr": "L'avion s'est posé en douceur.",
+     "en": "The plane landed smoothly."
+    }
+   ],
+   "notes": "En douce is something else: on the sly.",
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "softly",
+    "gradually"
+   ]
+  },
+  {
+   "id": "en-vitesse",
+   "type": "expression",
+   "level": "B1",
+   "term": "en vitesse",
+   "en": [
+    "quickly, in a hurry"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai mangé en vitesse avant de partir.",
+     "en": "I ate quickly before leaving."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "à toute vitesse"
+    },
+    {
+     "term": "rapidement"
+    }
+   ],
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "fast",
+    "in a rush",
+    "at speed"
+   ]
+  },
+  {
+   "id": "a-toute-vitesse",
+   "type": "expression",
+   "level": "B1",
+   "term": "à toute vitesse",
+   "en": [
+    "at full speed, at top speed"
+   ],
+   "examples": [
+    {
+     "fr": "L'ambulance est passée à toute vitesse.",
+     "en": "The ambulance went by at full speed."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "à toute allure"
+    }
+   ],
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "flat out",
+    "very fast"
+   ]
+  },
+  {
+   "id": "a-toute-allure",
+   "type": "expression",
+   "level": "B2",
+   "term": "à toute allure",
+   "en": [
+    "at full speed, at top speed"
+   ],
+   "examples": [
+    {
+     "fr": "Il a dévalé l'escalier à toute allure.",
+     "en": "He raced down the stairs at top speed."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "à toute vitesse"
+    }
+   ],
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "flat out",
+    "very fast"
+   ]
+  },
+  {
+   "id": "a-la-hate",
+   "type": "expression",
+   "level": "B2",
+   "term": "à la hâte",
+   "en": [
+    "hastily, in haste"
+   ],
+   "examples": [
+    {
+     "fr": "Elle a fait sa valise à la hâte.",
+     "en": "She packed her suitcase hastily."
+    }
+   ],
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "in a hurry",
+    "in a rush",
+    "hurriedly"
+   ]
+  },
+  {
+   "id": "a-la-va-vite",
+   "type": "expression",
+   "level": "C1",
+   "term": "à la va-vite",
+   "en": [
+    "in a rush, carelessly"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Ce travail a été fait à la va-vite.",
+     "en": "This work was done in a rush."
+    }
+   ],
+   "notes": "It implies that the result is poor. À la hâte needn't.",
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "hastily",
+    "in a slapdash way",
+    "sloppily",
+    "in a hurry"
+   ]
+  },
+  {
+   "id": "a-voix-basse",
+   "type": "expression",
+   "level": "B1",
+   "term": "à voix basse",
+   "en": [
+    "in a low voice, quietly"
+   ],
+   "examples": [
+    {
+     "fr": "Ils parlent à voix basse dans la bibliothèque.",
+     "en": "They're speaking in low voices in the library."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "tout bas"
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "à voix haute"
+    }
+   ],
+   "tags": [
+    "talking and lies"
+   ],
+   "accept": [
+    "in a whisper",
+    "under one's breath",
+    "softly"
+   ]
+  },
+  {
+   "id": "a-voix-haute",
+   "type": "expression",
+   "level": "B1",
+   "term": "à voix haute",
+   "en": [
+    "aloud, out loud"
+   ],
+   "examples": [
+    {
+     "fr": "Lisez le texte à voix haute.",
+     "en": "Read the text aloud."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "tout haut"
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "à voix basse"
+    }
+   ],
+   "notes": "Also à haute voix.",
+   "tags": [
+    "talking and lies"
+   ],
+   "accept": [
+    "in a loud voice"
+   ]
+  },
+  {
+   "id": "tout-haut",
+   "type": "expression",
+   "level": "B2",
+   "term": "tout haut",
+   "en": [
+    "out loud, aloud"
+   ],
+   "examples": [
+    {
+     "fr": "Il dit tout haut ce que les autres pensent tout bas.",
+     "en": "He says out loud what others are quietly thinking."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "à voix haute"
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "tout bas"
+    }
+   ],
+   "tags": [
+    "talking and lies"
+   ]
+  },
+  {
+   "id": "tout-bas",
+   "type": "expression",
+   "level": "B2",
+   "term": "tout bas",
+   "en": [
+    "in a whisper, very quietly"
+   ],
+   "examples": [
+    {
+     "fr": "Elle m'a parlé tout bas.",
+     "en": "She spoke to me in a whisper."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "à voix basse"
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "tout haut"
+    }
+   ],
+   "tags": [
+    "talking and lies"
+   ],
+   "accept": [
+    "under one's breath",
+    "in a low voice",
+    "quietly"
+   ]
+  },
+  {
+   "id": "mot-a-mot",
+   "type": "expression",
+   "level": "B2",
+   "term": "mot à mot",
+   "en": [
+    "word for word"
+   ],
+   "examples": [
+    {
+     "fr": "Ne traduis pas mot à mot.",
+     "en": "Don't translate word for word."
+    }
+   ],
+   "tags": [
+    "talking and lies"
+   ],
+   "accept": [
+    "literally",
+    "verbatim"
+   ]
+  },
+  {
+   "id": "par-erreur",
+   "type": "expression",
+   "level": "B1",
+   "term": "par erreur",
+   "en": [
+    "by mistake"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai pris ton sac par erreur.",
+     "en": "I took your bag by mistake."
+    }
+   ],
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "in error",
+    "mistakenly",
+    "accidentally"
+   ]
+  },
+  {
+   "id": "par-chance",
+   "type": "expression",
+   "level": "B1",
+   "term": "par chance",
+   "en": [
+    "luckily, fortunately"
+   ],
+   "examples": [
+    {
+     "fr": "Par chance, il restait une chambre.",
+     "en": "Luckily, there was one room left."
+    }
+   ],
+   "notes": "False friend: 'by chance' is par hasard.",
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "by luck",
+    "by good luck",
+    "as luck would have it"
+   ]
+  },
+  {
+   "id": "sans-faute",
+   "type": "expression",
+   "level": "B1",
+   "term": "sans faute",
+   "en": [
+    "without fail",
+    "without a mistake"
+   ],
+   "examples": [
+    {
+     "fr": "Appelle-moi demain sans faute.",
+     "en": "Call me tomorrow without fail."
+    }
+   ],
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "faultless",
+    "flawless",
+    "perfect"
+   ]
+  },
+  {
+   "id": "de-preference",
+   "type": "expression",
+   "level": "B1",
+   "term": "de préférence",
+   "en": [
+    "preferably"
+   ],
+   "examples": [
+    {
+     "fr": "Venez de préférence le matin.",
+     "en": "Preferably, come in the morning."
+    }
+   ],
+   "notes": "On food packaging, à consommer de préférence avant le… is 'best before…'.",
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "ideally",
+    "for preference"
+   ]
+  },
+  {
+   "id": "au-mieux",
+   "type": "expression",
+   "level": "B2",
+   "term": "au mieux",
+   "en": [
+    "at best",
+    "as well as possible"
+   ],
+   "examples": [
+    {
+     "fr": "Au mieux, on arrivera à midi.",
+     "en": "At best, we'll get there at noon."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "au pire"
+    }
+   ],
+   "notes": "Être au mieux avec quelqu'un: to be on the best of terms with someone.",
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "in the best case"
+   ]
+  },
+  {
+   "id": "a-tour-de-role",
+   "type": "expression",
+   "level": "B1",
+   "term": "à tour de rôle",
+   "en": [
+    "in turn, taking turns"
+   ],
+   "examples": [
+    {
+     "fr": "On conduit à tour de rôle.",
+     "en": "We take turns driving."
+    }
+   ],
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "by turns",
+    "one after the other",
+    "each in turn"
+   ]
+  },
+  {
+   "id": "un-par-un",
+   "type": "expression",
+   "level": "B1",
+   "term": "un par un / une par une",
+   "en": [
+    "one by one"
+   ],
+   "examples": [
+    {
+     "fr": "Entrez un par un, s'il vous plaît.",
+     "en": "Come in one by one, please."
+    }
+   ],
+   "notes": "Also un à un, une à une.",
+   "tags": [
+    "number idioms"
+   ],
+   "accept": [
+    "one at a time"
+   ]
+  },
+  {
+   "id": "sans-probleme",
+   "type": "expression",
+   "level": "A2",
+   "term": "sans problème",
+   "en": [
+    "no problem",
+    "without any trouble"
+   ],
+   "examples": [
+    {
+     "fr": "On a trouvé la maison sans problème.",
+     "en": "We found the house without any trouble."
+    }
+   ],
+   "notes": "Alone, it is a casual yes: Sans problème !",
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "without a problem",
+    "easily",
+    "without any problem",
+    "without any problems",
+    "no problem at all"
+   ]
+  },
+  {
+   "id": "en-famille",
+   "type": "expression",
+   "level": "A2",
+   "term": "en famille",
+   "en": [
+    "with one's family, as a family"
+   ],
+   "examples": [
+    {
+     "fr": "On passe Noël en famille.",
+     "en": "We're spending Christmas with the family."
+    }
+   ],
+   "tags": [
+    "daily life"
+   ],
+   "accept": [
+    "with the family",
+    "with family"
+   ]
+  },
+  {
+   "id": "en-paix",
+   "type": "expression",
+   "level": "B1",
+   "term": "en paix",
+   "en": [
+    "in peace, alone"
+   ],
+   "examples": [
+    {
+     "fr": "Laisse-moi travailler en paix.",
+     "en": "Let me work in peace."
+    }
+   ],
+   "notes": "Laisser quelqu'un en paix: to leave someone alone.",
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "at peace"
+   ]
+  },
+  {
+   "id": "a-l-ancienne",
+   "type": "expression",
+   "level": "B2",
+   "term": "à l'ancienne",
+   "en": [
+    "traditional, the old-fashioned way"
+   ],
+   "examples": [
+    {
+     "fr": "Il fait son pain à l'ancienne.",
+     "en": "He makes his bread the old-fashioned way."
+    }
+   ],
+   "tags": [
+    "food idioms"
+   ],
+   "accept": [
+    "old-style",
+    "traditionally",
+    "old-fashioned",
+    "in the traditional way",
+    "traditional-style"
+   ]
+  },
+  {
+   "id": "tout-nu",
+   "type": "expression",
+   "level": "B1",
+   "term": "tout nu / toute nue",
+   "en": [
+    "stark naked, naked"
+   ],
+   "examples": [
+    {
+     "fr": "Le petit se promène tout nu.",
+     "en": "The little one is running around stark naked."
+    }
+   ],
+   "notes": "Plural: tout nus, toutes nues.",
+   "tags": [
+    "body idioms"
+   ],
+   "accept": [
+    "completely naked",
+    "in the nude"
+   ]
+  },
+  {
+   "id": "a-merveille",
+   "type": "expression",
+   "level": "B2",
+   "term": "à merveille",
+   "en": [
+    "wonderfully, perfectly"
+   ],
+   "examples": [
+    {
+     "fr": "Cette robe te va à merveille.",
+     "en": "That dress suits you perfectly."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "à la perfection"
+    }
+   ],
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "marvellously",
+    "beautifully",
+    "like a dream",
+    "wonderfully well"
+   ]
+  },
+  {
+   "id": "a-la-perfection",
+   "type": "expression",
+   "level": "B2",
+   "term": "à la perfection",
+   "en": [
+    "to perfection, perfectly"
+   ],
+   "examples": [
+    {
+     "fr": "Il imite son patron à la perfection.",
+     "en": "He does a perfect impression of his boss."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "à merveille"
+    }
+   ],
+   "tags": [
+    "adverb phrases"
+   ]
+  },
+  {
+   "id": "main-dans-la-main",
+   "type": "expression",
+   "level": "B1",
+   "term": "main dans la main",
+   "en": [
+    "hand in hand"
+   ],
+   "examples": [
+    {
+     "fr": "Ils se promènent main dans la main.",
+     "en": "They're walking hand in hand."
+    }
+   ],
+   "tags": [
+    "body idioms",
+    "love and quarrels"
+   ],
+   "accept": [
+    "holding hands"
+   ]
+  },
+  {
+   "id": "bras-dessus-bras-dessous",
+   "type": "expression",
+   "level": "C1",
+   "term": "bras dessus, bras dessous",
+   "en": [
+    "arm in arm"
+   ],
+   "examples": [
+    {
+     "fr": "Ils sont partis bras dessus, bras dessous.",
+     "en": "They went off arm in arm."
+    }
+   ],
+   "tags": [
+    "body idioms"
+   ],
+   "accept": [
+    "with linked arms"
+   ]
+  },
+  {
+   "id": "sur-la-pointe-des-pieds",
+   "type": "expression",
+   "level": "B2",
+   "term": "sur la pointe des pieds",
+   "en": [
+    "on tiptoe"
+   ],
+   "examples": [
+    {
+     "fr": "Elle est sortie sur la pointe des pieds.",
+     "en": "She tiptoed out."
+    }
+   ],
+   "tags": [
+    "body idioms"
+   ],
+   "accept": [
+    "on one's tiptoes",
+    "on tiptoes",
+    "on the tips of one's toes",
+    "tiptoeing"
+   ]
+  },
+  {
+   "id": "les-yeux-fermes",
+   "type": "expression",
+   "level": "B2",
+   "term": "les yeux fermés",
+   "en": [
+    "with one's eyes closed",
+    "without thinking twice"
+   ],
+   "examples": [
+    {
+     "fr": "Je pourrais y aller les yeux fermés.",
+     "en": "I could get there with my eyes closed."
+    }
+   ],
+   "tags": [
+    "body idioms"
+   ],
+   "accept": [
+    "with one's eyes shut",
+    "eyes closed",
+    "blindfold",
+    "in one's sleep"
+   ]
+  },
+  {
+   "id": "a-tatons",
+   "type": "expression",
+   "level": "C1",
+   "term": "à tâtons",
+   "en": [
+    "feeling one's way, by feel"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai cherché l'interrupteur à tâtons.",
+     "en": "I felt around for the switch."
+    }
+   ],
+   "notes": "Avancer à tâtons is also to proceed by trial and error.",
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "gropingly",
+    "by touch",
+    "groping",
+    "groping one's way",
+    "fumbling"
+   ]
+  },
+  {
+   "id": "a-reculons",
+   "type": "expression",
+   "level": "B2",
+   "term": "à reculons",
+   "en": [
+    "backwards",
+    "reluctantly"
+   ],
+   "examples": [
+    {
+     "fr": "Le crabe marche de côté, pas à reculons.",
+     "en": "Crabs walk sideways, not backwards."
+    },
+    {
+     "fr": "Il est allé à la réunion à reculons.",
+     "en": "He went to the meeting reluctantly."
+    }
+   ],
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "walking backwards",
+    "unwillingly",
+    "half-heartedly",
+    "in reverse"
+   ]
+  },
+  {
+   "id": "a-cloche-pied",
+   "type": "expression",
+   "level": "C1",
+   "term": "à cloche-pied",
+   "en": [
+    "hopping, on one leg"
+   ],
+   "examples": [
+    {
+     "fr": "Les enfants traversent la cour à cloche-pied.",
+     "en": "The children are hopping across the playground."
+    }
+   ],
+   "notes": "Sauter à cloche-pied: to hop.",
+   "tags": [
+    "body idioms"
+   ],
+   "accept": [
+    "on one foot"
+   ]
+  },
+  {
+   "id": "a-l-oeil-nu",
+   "type": "expression",
+   "level": "B2",
+   "term": "à l'œil nu",
+   "en": [
+    "with the naked eye, to the naked eye"
+   ],
+   "examples": [
+    {
+     "fr": "Cette étoile est visible à l'œil nu.",
+     "en": "This star can be seen with the naked eye."
+    }
+   ],
+   "tags": [
+    "body idioms"
+   ],
+   "accept": [
+    "with the unaided eye"
+   ]
+  },
+  {
+   "id": "a-tout-hasard",
+   "type": "expression",
+   "level": "B2",
+   "term": "à tout hasard",
+   "en": [
+    "just in case, on the off chance"
+   ],
+   "examples": [
+    {
+     "fr": "À tout hasard, prends un parapluie.",
+     "en": "Take an umbrella, just in case."
+    }
+   ],
+   "notes": "In a question it is 'by any chance': tu n'aurais pas un stylo, à tout hasard ?",
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "by any chance"
+   ]
+  },
+  {
+   "id": "au-juste",
+   "type": "expression",
+   "level": "B2",
+   "term": "au juste",
+   "en": [
+    "exactly"
+   ],
+   "examples": [
+    {
+     "fr": "Qu'est-ce que tu veux au juste ?",
+     "en": "What exactly do you want?"
+    }
+   ],
+   "notes": "Mostly in questions and after je ne sais pas.",
+   "tags": [
+    "talking and lies"
+   ],
+   "accept": [
+    "precisely",
+    "just"
+   ]
+  },
+  {
+   "id": "en-especes",
+   "type": "expression",
+   "level": "B1",
+   "term": "en espèces",
+   "en": [
+    "in cash"
+   ],
+   "examples": [
+    {
+     "fr": "Je peux payer en espèces ?",
+     "en": "Can I pay in cash?"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "en liquide"
+    }
+   ],
+   "notes": "Payer comptant is to pay in full at once, and in Québec also to pay in cash.",
+   "tags": [
+    "work and money"
+   ],
+   "accept": [
+    "cash",
+    "with cash"
+   ]
+  },
+  {
+   "id": "en-liquide",
+   "type": "expression",
+   "level": "B1",
+   "term": "en liquide",
+   "en": [
+    "in cash"
+   ],
+   "examples": [
+    {
+     "fr": "Il a tout payé en liquide.",
+     "en": "He paid for everything in cash."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "en espèces"
+    }
+   ],
+   "tags": [
+    "work and money"
+   ],
+   "accept": [
+    "cash",
+    "with cash"
+   ]
+  },
+  {
+   "id": "a-moitie-prix",
+   "type": "expression",
+   "level": "B1",
+   "term": "à moitié prix",
+   "en": [
+    "half price, at half price"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai eu ce manteau à moitié prix.",
+     "en": "I got this coat half price."
+    }
+   ],
+   "tags": [
+    "work and money"
+   ],
+   "accept": [
+    "for half the price"
+   ]
+  },
+  {
+   "id": "en-solde",
+   "type": "expression",
+   "level": "B1",
+   "term": "en solde",
+   "en": [
+    "in the sale, on sale"
+   ],
+   "examples": [
+    {
+     "fr": "Ces chaussures sont en solde.",
+     "en": "These shoes are in the sale."
+    }
+   ],
+   "notes": "False friend: 'for sale' is à vendre.",
+   "tags": [
+    "work and money"
+   ],
+   "accept": [
+    "reduced",
+    "at a reduced price"
+   ]
+  },
+  {
+   "id": "a-portee-de-main",
+   "type": "expression",
+   "level": "B2",
+   "term": "à portée de main",
+   "en": [
+    "within reach, at hand"
+   ],
+   "examples": [
+    {
+     "fr": "Garde ton téléphone à portée de main.",
+     "en": "Keep your phone within reach."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "hors de portée"
+    }
+   ],
+   "tags": [
+    "body idioms"
+   ],
+   "accept": [
+    "within arm's reach",
+    "to hand",
+    "handy"
+   ]
+  },
+  {
+   "id": "hors-de-portee",
+   "type": "expression",
+   "level": "B2",
+   "term": "hors de portée",
+   "en": [
+    "out of reach"
+   ],
+   "examples": [
+    {
+     "fr": "Rangez les médicaments hors de portée des enfants.",
+     "en": "Keep medicines out of reach of children."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "à portée de main"
+    }
+   ],
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "beyond reach"
+   ]
+  },
+  {
+   "id": "a-la-carte",
+   "type": "expression",
+   "level": "B1",
+   "term": "à la carte",
+   "en": [
+    "à la carte, from the menu",
+    "tailored, flexible"
+   ],
+   "examples": [
+    {
+     "fr": "On peut prendre le menu ou manger à la carte.",
+     "en": "You can have the set menu or eat à la carte."
+    }
+   ],
+   "notes": "In French, le menu is the set menu, and la carte is the list of dishes. Des horaires à la carte: flexible hours.",
+   "tags": [
+    "food idioms"
+   ],
+   "accept": [
+    "made to order"
+   ]
+  },
+  {
+   "id": "sur-rendez-vous",
+   "type": "expression",
+   "level": "B1",
+   "term": "sur rendez-vous",
+   "en": [
+    "by appointment"
+   ],
+   "examples": [
+    {
+     "fr": "Le médecin reçoit sur rendez-vous.",
+     "en": "The doctor sees patients by appointment."
+    }
+   ],
+   "tags": [
+    "health and sleep",
+    "work and money"
+   ],
+   "accept": [
+    "by appointment only"
+   ]
+  },
+  {
+   "id": "tel-quel",
+   "type": "expression",
+   "level": "B2",
+   "term": "tel quel / telle quelle",
+   "en": [
+    "as it is, as is"
+   ],
+   "examples": [
+    {
+     "fr": "Laisse la chambre telle quelle.",
+     "en": "Leave the room as it is."
+    }
+   ],
+   "notes": "Plural: tels quels, telles quelles.",
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "as it was",
+    "just as it is",
+    "unchanged",
+    "as they are"
+   ]
+  },
+  {
+   "id": "de-bouche-a-oreille",
+   "type": "expression",
+   "level": "B2",
+   "term": "de bouche à oreille",
+   "en": [
+    "by word of mouth"
+   ],
+   "examples": [
+    {
+     "fr": "La nouvelle s'est répandue de bouche à oreille.",
+     "en": "The news spread by word of mouth."
+    }
+   ],
+   "notes": "Le bouche-à-oreille is word of mouth, as a noun.",
+   "tags": [
+    "body idioms",
+    "talking and lies"
+   ]
+  },
+  {
+   "id": "sur-le-tas",
+   "type": "expression",
+   "level": "C1",
+   "term": "sur le tas",
+   "en": [
+    "on the job"
+   ],
+   "examples": [
+    {
+     "fr": "Il a appris son métier sur le tas.",
+     "en": "He learned his trade on the job."
+    }
+   ],
+   "tags": [
+    "work and money"
+   ],
+   "accept": [
+    "by doing"
+   ]
+  },
+  {
+   "id": "par-dessus-tout",
+   "type": "expression",
+   "level": "B2",
+   "term": "par-dessus tout",
+   "en": [
+    "more than anything, above all"
+   ],
+   "examples": [
+    {
+     "fr": "J'aime par-dessus tout le silence du matin.",
+     "en": "More than anything, I love the quiet of the morning."
+    }
+   ],
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "most of all",
+    "above everything",
+    "above all else"
+   ]
+  },
+  {
+   "id": "par-dessus-le-marche",
+   "type": "expression",
+   "level": "C1",
+   "term": "par-dessus le marché",
+   "en": [
+    "on top of that, into the bargain"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Il est en retard et, par-dessus le marché, il a oublié les billets.",
+     "en": "He's late and, on top of that, he's forgotten the tickets."
+    }
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "on top of it all",
+    "to boot",
+    "as well",
+    "to top it all",
+    "to cap it all"
+   ]
+  },
+  {
+   "id": "en-choeur",
+   "type": "expression",
+   "level": "C1",
+   "term": "en chœur",
+   "en": [
+    "in chorus, all together"
+   ],
+   "examples": [
+    {
+     "fr": "« Bonjour ! » ont répondu les élèves en chœur.",
+     "en": "'Hello!' the pupils answered in chorus."
+    }
+   ],
+   "tags": [
+    "talking and lies"
+   ],
+   "accept": [
+    "in unison",
+    "as one"
+   ]
+  },
+  {
+   "id": "en-jeu",
+   "type": "expression",
+   "level": "B2",
+   "term": "en jeu",
+   "en": [
+    "at stake",
+    "in play"
+   ],
+   "examples": [
+    {
+     "fr": "Il y a beaucoup d'argent en jeu.",
+     "en": "There's a lot of money at stake."
+    }
+   ],
+   "tags": [
+    "work and money"
+   ],
+   "accept": [
+    "at risk",
+    "on the line"
+   ]
+  },
+  {
+   "id": "en-feu",
+   "type": "expression",
+   "level": "B1",
+   "term": "en feu",
+   "en": [
+    "on fire"
+   ],
+   "examples": [
+    {
+     "fr": "La voiture était en feu.",
+     "en": "The car was on fire."
+    }
+   ],
+   "tags": [
+    "news and society"
+   ],
+   "accept": [
+    "burning",
+    "ablaze",
+    "alight"
+   ]
+  },
+  {
+   "id": "hors-service",
+   "type": "expression",
+   "level": "B1",
+   "term": "hors service",
+   "en": [
+    "out of order"
+   ],
+   "examples": [
+    {
+     "fr": "L'ascenseur est hors service.",
+     "en": "The lift is out of order."
+    }
+   ],
+   "notes": "In casual French, HS: the machine is broken, or a person is worn out.",
+   "tags": [
+    "daily life"
+   ],
+   "accept": [
+    "not working",
+    "out of service",
+    "out of use",
+    "out of commission"
+   ]
+  },
+  {
+   "id": "en-sueur",
+   "type": "expression",
+   "level": "B2",
+   "term": "en sueur",
+   "en": [
+    "sweating, covered in sweat"
+   ],
+   "examples": [
+    {
+     "fr": "Il est rentré en sueur de son jogging.",
+     "en": "He came back from his jog covered in sweat."
+    }
+   ],
+   "tags": [
+    "body idioms"
+   ],
+   "accept": [
+    "in a sweat",
+    "sweaty",
+    "dripping with sweat"
+   ]
+  },
+  {
+   "id": "en-larmes",
+   "type": "expression",
+   "level": "B1",
+   "term": "en larmes",
+   "en": [
+    "in tears"
+   ],
+   "examples": [
+    {
+     "fr": "Elle est sortie en larmes.",
+     "en": "She came out in tears."
+    }
+   ],
+   "notes": "Fondre en larmes: to burst into tears.",
+   "tags": [
+    "feelings"
+   ],
+   "accept": [
+    "crying",
+    "tearful"
+   ]
+  },
+  {
+   "id": "en-liberte",
+   "type": "expression",
+   "level": "B2",
+   "term": "en liberté",
+   "en": [
+    "free, on the loose",
+    "in the wild"
+   ],
+   "examples": [
+    {
+     "fr": "Le voleur est toujours en liberté.",
+     "en": "The thief is still on the loose."
+    }
+   ],
+   "tags": [
+    "news and society"
+   ],
+   "accept": [
+    "at large",
+    "at liberty",
+    "running free",
+    "roaming free"
+   ]
+  },
+  {
+   "id": "en-bonne-sante",
+   "type": "expression",
+   "level": "A2",
+   "term": "en bonne santé",
+   "en": [
+    "in good health, healthy"
+   ],
+   "examples": [
+    {
+     "fr": "Mes grands-parents sont en bonne santé.",
+     "en": "My grandparents are in good health."
+    }
+   ],
+   "tags": [
+    "health and sleep"
+   ],
+   "accept": [
+    "well"
+   ]
+  },
+  {
+   "id": "a-vendre",
+   "type": "expression",
+   "level": "A2",
+   "term": "à vendre",
+   "en": [
+    "for sale"
+   ],
+   "examples": [
+    {
+     "fr": "La maison d'en face est à vendre.",
+     "en": "The house opposite is for sale."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "à louer"
+    }
+   ],
+   "notes": "On sale, at a lower price, is en solde.",
+   "tags": [
+    "work and money"
+   ]
+  },
+  {
+   "id": "a-louer",
+   "type": "expression",
+   "level": "A2",
+   "term": "à louer",
+   "en": [
+    "to rent, to let (UK), for rent (US)"
+   ],
+   "examples": [
+    {
+     "fr": "Il y a un studio à louer au troisième étage.",
+     "en": "There's a studio to rent on the third floor."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "à vendre"
+    }
+   ],
+   "tags": [
+    "work and money"
+   ],
+   "accept": [
+    "for hire"
+   ]
+  },
+  {
+   "id": "de-retour",
+   "type": "expression",
+   "level": "B1",
+   "term": "de retour",
+   "en": [
+    "back"
+   ],
+   "examples": [
+    {
+     "fr": "Je serai de retour lundi.",
+     "en": "I'll be back on Monday."
+    }
+   ],
+   "tags": [
+    "daily life"
+   ],
+   "accept": [
+    "back home",
+    "back again",
+    "returned"
+   ]
+  },
+  {
+   "id": "de-passage",
+   "type": "expression",
+   "level": "B2",
+   "term": "de passage",
+   "en": [
+    "passing through"
+   ],
+   "examples": [
+    {
+     "fr": "Je suis juste de passage à Lyon.",
+     "en": "I'm just passing through Lyon."
+    }
+   ],
+   "tags": [
+    "daily life"
+   ],
+   "accept": [
+    "just visiting",
+    "on a visit"
+   ]
+  },
+  {
+   "id": "a-la-retraite",
+   "type": "expression",
+   "level": "B1",
+   "term": "à la retraite",
+   "en": [
+    "retired"
+   ],
+   "examples": [
+    {
+     "fr": "Mes parents sont à la retraite.",
+     "en": "My parents are retired."
+    }
+   ],
+   "notes": "Prendre sa retraite: to retire.",
+   "tags": [
+    "work and money"
+   ],
+   "accept": [
+    "in retirement"
+   ]
+  },
+  {
+   "id": "en-greve",
+   "type": "expression",
+   "level": "B1",
+   "term": "en grève",
+   "en": [
+    "on strike"
+   ],
+   "examples": [
+    {
+     "fr": "Les conducteurs de train sont en grève.",
+     "en": "The train drivers are on strike."
+    }
+   ],
+   "notes": "Se mettre en grève or faire grève: to go on strike.",
+   "tags": [
+    "work and money",
+    "news and society"
+   ],
+   "accept": [
+    "striking"
+   ]
+  },
+  {
+   "id": "en-deuil",
+   "type": "expression",
+   "level": "B2",
+   "term": "en deuil",
+   "en": [
+    "in mourning"
+   ],
+   "examples": [
+    {
+     "fr": "La famille est en deuil.",
+     "en": "The family is in mourning."
+    }
+   ],
+   "tags": [
+    "feelings"
+   ],
+   "accept": [
+    "mourning",
+    "grieving"
+   ]
+  },
+  {
+   "id": "en-cours",
+   "type": "expression",
+   "level": "B1",
+   "term": "en cours",
+   "en": [
+    "in progress, under way",
+    "in class"
+   ],
+   "examples": [
+    {
+     "fr": "La réunion est en cours.",
+     "en": "The meeting is in progress."
+    }
+   ],
+   "notes": "En cours de route: along the way. Je suis en cours: I'm in class.",
+   "tags": [
+    "work and money"
+   ],
+   "accept": [
+    "ongoing",
+    "current"
+   ]
+  },
+  {
+   "id": "a-la-une",
+   "type": "expression",
+   "level": "B2",
+   "term": "à la une",
+   "en": [
+    "on the front page, in the headlines"
+   ],
+   "examples": [
+    {
+     "fr": "L'accident est à la une de tous les journaux.",
+     "en": "The accident is on the front page of all the papers."
+    }
+   ],
+   "tags": [
+    "news and society"
+   ],
+   "accept": [
+    "front-page",
+    "making headlines",
+    "front-page news"
+   ]
+  },
+  {
+   "id": "hors-du-commun",
+   "type": "expression",
+   "level": "B2",
+   "term": "hors du commun",
+   "en": [
+    "out of the ordinary, extraordinary"
+   ],
+   "examples": [
+    {
+     "fr": "C'est une femme hors du commun.",
+     "en": "She's an extraordinary woman."
+    }
+   ],
+   "tags": [
+    "looks and character"
+   ],
+   "accept": [
+    "exceptional",
+    "remarkable",
+    "unusual",
+    "uncommon"
+   ]
+  },
+  {
+   "id": "de-bonne-foi",
+   "type": "expression",
+   "level": "B2",
+   "term": "de bonne foi",
+   "en": [
+    "in good faith, sincere"
+   ],
+   "examples": [
+    {
+     "fr": "Je crois qu'il est de bonne foi.",
+     "en": "I think he's sincere."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "de mauvaise foi"
+    }
+   ],
+   "tags": [
+    "talking and lies"
+   ],
+   "accept": [
+    "honest",
+    "acting in good faith"
+   ]
+  },
+  {
+   "id": "de-mauvaise-foi",
+   "type": "expression",
+   "level": "B2",
+   "term": "de mauvaise foi",
+   "en": [
+    "in bad faith, insincere"
+   ],
+   "examples": [
+    {
+     "fr": "Tu es de mauvaise foi : tu sais très bien que j'ai raison.",
+     "en": "You're arguing in bad faith: you know full well I'm right."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "de bonne foi"
+    }
+   ],
+   "notes": "Often of someone who won't admit they're wrong.",
+   "tags": [
+    "talking and lies"
+   ],
+   "accept": [
+    "dishonest",
+    "disingenuous",
+    "acting in bad faith"
+   ]
+  },
+  {
+   "id": "en-apparence",
+   "type": "expression",
+   "level": "B2",
+   "term": "en apparence",
+   "en": [
+    "seemingly, on the surface"
+   ],
+   "examples": [
+    {
+     "fr": "Le problème est simple en apparence.",
+     "en": "The problem seems simple on the surface."
+    }
+   ],
+   "notes": "It hints that things may be different underneath.",
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "apparently",
+    "outwardly",
+    "in appearance"
+   ]
+  },
+  {
+   "id": "au-ralenti",
+   "type": "expression",
+   "level": "B2",
+   "term": "au ralenti",
+   "en": [
+    "in slow motion",
+    "at a slower pace"
+   ],
+   "examples": [
+    {
+     "fr": "On a revu le but au ralenti.",
+     "en": "We watched the goal again in slow motion."
+    }
+   ],
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "slowly",
+    "at reduced speed",
+    "ticking over",
+    "in slow-mo"
+   ]
+  },
+  {
+   "id": "a-l-arret",
+   "type": "expression",
+   "level": "B2",
+   "term": "à l'arrêt",
+   "en": [
+    "stationary, not moving",
+    "at a standstill"
+   ],
+   "examples": [
+    {
+     "fr": "Le bus était à l'arrêt quand la moto l'a heurté.",
+     "en": "The bus was stationary when the motorbike hit it."
+    }
+   ],
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "stopped",
+    "at a stop",
+    "switched off",
+    "standing still",
+    "idle"
+   ]
+  },
+  {
+   "id": "a-l-etroit",
+   "type": "expression",
+   "level": "B2",
+   "term": "à l'étroit",
+   "en": [
+    "cramped, short of space"
+   ],
+   "examples": [
+    {
+     "fr": "À cinq dans ce studio, on est à l'étroit.",
+     "en": "With five of us in this studio, we're cramped."
+    }
+   ],
+   "tags": [
+    "daily life"
+   ],
+   "accept": [
+    "squeezed in",
+    "in cramped conditions",
+    "crammed in",
+    "cramped for space"
+   ]
+  },
+  {
+   "id": "en-douce",
+   "type": "expression",
+   "level": "B2",
+   "term": "en douce",
+   "en": [
+    "on the sly, on the quiet"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Il est parti en douce.",
+     "en": "He left on the sly."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "en cachette"
+    }
+   ],
+   "tags": [
+    "talking and lies"
+   ],
+   "accept": [
+    "sneakily",
+    "secretly",
+    "discreetly"
+   ]
+  },
+  {
+   "id": "par-defaut",
+   "type": "expression",
+   "level": "B2",
+   "term": "par défaut",
+   "en": [
+    "by default"
+   ],
+   "examples": [
+    {
+     "fr": "La langue par défaut est l'anglais.",
+     "en": "The default language is English."
+    }
+   ],
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "default",
+    "for lack of anything better"
+   ]
+  },
+  {
+   "id": "si-possible",
+   "type": "expression",
+   "level": "A2",
+   "term": "si possible",
+   "en": [
+    "if possible"
+   ],
+   "examples": [
+    {
+     "fr": "Je voudrais une table au calme, si possible.",
+     "en": "I'd like a quiet table, if possible."
+    }
+   ],
+   "tags": [
+    "daily life"
+   ],
+   "accept": [
+    "if it's possible"
+   ]
+  },
+  {
+   "id": "entre-autres",
+   "type": "expression",
+   "level": "B1",
+   "term": "entre autres",
+   "en": [
+    "among other things, among others"
+   ],
+   "examples": [
+    {
+     "fr": "Elle parle, entre autres, le russe et l'arabe.",
+     "en": "She speaks Russian and Arabic, among others."
+    }
+   ],
+   "tags": [
+    "talking and lies"
+   ],
+   "accept": [
+    "inter alia",
+    "for one"
+   ]
+  },
+  {
+   "id": "a-premiere-vue",
+   "type": "expression",
+   "level": "B2",
+   "term": "à première vue",
+   "en": [
+    "at first sight, at first glance"
+   ],
+   "examples": [
+    {
+     "fr": "À première vue, tout a l'air normal.",
+     "en": "At first glance, everything looks normal."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "au premier abord"
+    }
+   ],
+   "notes": "Love at first sight is le coup de foudre.",
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "on the face of it"
+   ]
+  },
+  {
+   "id": "au-premier-abord",
+   "type": "expression",
+   "level": "B2",
+   "term": "au premier abord",
+   "en": [
+    "at first sight, at first"
+   ],
+   "examples": [
+    {
+     "fr": "Au premier abord, elle paraît froide.",
+     "en": "At first, she seems cold."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "à première vue"
+    }
+   ],
+   "notes": "More formally, de prime abord.",
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "at first glance",
+    "initially",
+    "on first meeting",
+    "on the face of it"
+   ]
+  },
+  {
+   "id": "en-quelque-sorte",
+   "type": "expression",
+   "level": "B2",
+   "term": "en quelque sorte",
+   "en": [
+    "in a way, so to speak"
+   ],
+   "examples": [
+    {
+     "fr": "C'est en quelque sorte mon deuxième père.",
+     "en": "He's a second father to me, in a way."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "pour ainsi dire"
+    }
+   ],
+   "tags": [
+    "talking and lies"
+   ],
+   "accept": [
+    "as it were",
+    "sort of",
+    "kind of",
+    "in a manner of speaking"
+   ]
+  },
+  {
+   "id": "pour-ainsi-dire",
+   "type": "expression",
+   "level": "C1",
+   "term": "pour ainsi dire",
+   "en": [
+    "so to speak, as it were",
+    "practically"
+   ],
+   "examples": [
+    {
+     "fr": "Il vit pour ainsi dire au bureau.",
+     "en": "He practically lives at the office."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "en quelque sorte"
+    }
+   ],
+   "tags": [
+    "talking and lies"
+   ],
+   "accept": [
+    "virtually",
+    "as good as",
+    "in a manner of speaking"
+   ]
+  },
+  {
+   "id": "au-final",
+   "type": "expression",
+   "level": "B2",
+   "term": "au final",
+   "en": [
+    "in the end, all in all"
+   ],
+   "examples": [
+    {
+     "fr": "Au final, on s'est bien amusés.",
+     "en": "In the end, we had a good time."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "finalement"
+    }
+   ],
+   "notes": "Common, though some people object to it. In careful writing, use finalement or en fin de compte.",
+   "tags": [
+    "talking and lies"
+   ],
+   "accept": [
+    "ultimately",
+    "at the end of the day",
+    "finally"
+   ]
+  },
+  {
+   "id": "dans-le-pire-des-cas",
+   "type": "expression",
+   "level": "B2",
+   "term": "dans le pire des cas",
+   "en": [
+    "if the worst comes to the worst, in the worst case"
+   ],
+   "examples": [
+    {
+     "fr": "Dans le pire des cas, on dormira à l'hôtel.",
+     "en": "If the worst comes to the worst, we'll sleep at a hotel."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "au pire"
+    }
+   ],
+   "tags": [
+    "effort and trouble"
+   ],
+   "accept": [
+    "at worst",
+    "at the very worst",
+    "worst case",
+    "if worst comes to worst",
+    "in the worst-case scenario"
+   ]
+  },
+  {
+   "id": "dans-le-doute",
+   "type": "expression",
+   "level": "B2",
+   "term": "dans le doute",
+   "en": [
+    "when in doubt, not sure"
+   ],
+   "examples": [
+    {
+     "fr": "Dans le doute, demandez à un pharmacien.",
+     "en": "When in doubt, ask a pharmacist."
+    }
+   ],
+   "tags": [
+    "talking and lies"
+   ],
+   "accept": [
+    "if in doubt",
+    "in doubt",
+    "in case of doubt"
+   ]
+  },
+  {
+   "id": "dans-l-immediat",
+   "type": "expression",
+   "level": "C1",
+   "term": "dans l'immédiat",
+   "en": [
+    "for the time being, right now"
+   ],
+   "examples": [
+    {
+     "fr": "Dans l'immédiat, il n'y a aucun danger.",
+     "en": "For the time being, there's no danger."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "pour l'instant"
+    }
+   ],
+   "tags": [
+    "time phrases"
+   ],
+   "accept": [
+    "for now",
+    "for the moment",
+    "immediately",
+    "in the immediate future"
+   ]
+  },
+  {
+   "id": "a-ma-connaissance",
+   "type": "expression",
+   "level": "B2",
+   "term": "à ma connaissance",
+   "en": [
+    "as far as I know, to my knowledge"
+   ],
+   "examples": [
+    {
+     "fr": "À ma connaissance, il n'est pas marié.",
+     "en": "As far as I know, he isn't married."
+    }
+   ],
+   "tags": [
+    "talking and lies"
+   ],
+   "accept": [
+    "to the best of my knowledge"
+   ]
+  },
+  {
+   "id": "comme-par-hasard",
+   "type": "expression",
+   "level": "B2",
+   "term": "comme par hasard",
+   "en": [
+    "funnily enough, as if by chance"
+   ],
+   "examples": [
+    {
+     "fr": "Comme par hasard, il est malade le jour de l'examen.",
+     "en": "Funnily enough, he's ill on the day of the exam."
+    }
+   ],
+   "notes": "Usually ironic: the speaker doesn't believe it is chance.",
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "what a coincidence",
+    "surprise surprise",
+    "by coincidence",
+    "just by chance"
+   ]
+  },
+  {
+   "id": "comme-si-de-rien-n-etait",
+   "type": "expression",
+   "level": "B2",
+   "term": "comme si de rien n'était",
+   "en": [
+    "as if nothing had happened"
+   ],
+   "examples": [
+    {
+     "fr": "Il a continué à manger comme si de rien n'était.",
+     "en": "He went on eating as if nothing had happened."
+    }
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "as though nothing had happened",
+    "as if nothing was wrong",
+    "as if nothing were the matter"
+   ]
+  },
+  {
+   "id": "par-la-meme-occasion",
+   "type": "expression",
+   "level": "B2",
+   "term": "par la même occasion",
+   "en": [
+    "at the same time, while one is at it"
+   ],
+   "examples": [
+    {
+     "fr": "Achète du lait et, par la même occasion, des œufs.",
+     "en": "Buy some milk and, while you're at it, some eggs."
+    }
+   ],
+   "tags": [
+    "time phrases"
+   ],
+   "accept": [
+    "in the process",
+    "on the same occasion"
+   ]
+  },
+  {
+   "id": "par-rapport-a",
+   "type": "construction",
+   "pos": "loc. prépositive",
+   "level": "B1",
+   "term": "par rapport à",
+   "en": [
+    "compared with, in relation to"
+   ],
+   "examples": [
+    {
+     "fr": "Il fait froid par rapport à hier.",
+     "en": "It's cold compared with yesterday."
+    }
+   ],
+   "notes": "Casually it is also 'about': je t'appelle par rapport à l'annonce.",
+   "tags": [
+    "comparing"
+   ],
+   "accept": [
+    "compared to",
+    "in comparison with",
+    "with regard to",
+    "with respect to",
+    "relative to"
+   ]
+  },
+  {
+   "id": "au-sujet-de",
+   "type": "construction",
+   "pos": "loc. prépositive",
+   "level": "B1",
+   "term": "au sujet de",
+   "en": [
+    "about, concerning"
+   ],
+   "examples": [
+    {
+     "fr": "Je vous appelle au sujet de l'appartement.",
+     "en": "I'm calling about the flat."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "à propos (de)"
+    }
+   ],
+   "tags": [
+    "everyday basics"
+   ],
+   "accept": [
+    "on the subject of",
+    "regarding",
+    "with regard to"
+   ]
+  },
+  {
+   "id": "au-cours-de",
+   "type": "construction",
+   "pos": "loc. prépositive",
+   "level": "B1",
+   "term": "au cours de",
+   "en": [
+    "during, in the course of"
+   ],
+   "examples": [
+    {
+     "fr": "Il a beaucoup plu au cours de la nuit.",
+     "en": "It rained a lot during the night."
+    }
+   ],
+   "notes": "A little more formal than pendant.",
+   "tags": [
+    "time and stages"
+   ],
+   "accept": [
+    "over",
+    "over the course of",
+    "throughout"
+   ]
+  },
+  {
+   "id": "en-dessous-de",
+   "type": "construction",
+   "pos": "loc. prépositive",
+   "level": "B1",
+   "term": "en dessous de",
+   "en": [
+    "below, under"
+   ],
+   "examples": [
+    {
+     "fr": "Les températures sont en dessous de zéro.",
+     "en": "Temperatures are below zero."
+    }
+   ],
+   "notes": "En dessous alone: underneath, below.",
+   "tags": [
+    "everyday basics"
+   ],
+   "accept": [
+    "beneath",
+    "underneath"
+   ]
+  },
+  {
+   "id": "en-echange-de",
+   "type": "construction",
+   "pos": "loc. prépositive",
+   "level": "B1",
+   "term": "en échange de",
+   "en": [
+    "in exchange for, in return for"
+   ],
+   "examples": [
+    {
+     "fr": "Il m'aide en anglais en échange de cours de guitare.",
+     "en": "He helps me with English in exchange for guitar lessons."
+    }
+   ],
+   "notes": "En échange alone: in return.",
+   "tags": [
+    "everyday basics"
+   ],
+   "accept": [
+    "for"
+   ]
+  },
+  {
+   "id": "en-fonction-de",
+   "type": "construction",
+   "pos": "loc. prépositive",
+   "level": "B2",
+   "term": "en fonction de",
+   "en": [
+    "depending on, according to"
+   ],
+   "examples": [
+    {
+     "fr": "Le prix change en fonction de la saison.",
+     "en": "The price changes depending on the season."
+    }
+   ],
+   "tags": [
+    "cause and result"
+   ],
+   "accept": [
+    "based on",
+    "as a function of",
+    "in accordance with"
+   ]
+  },
+  {
+   "id": "a-l-exception-de",
+   "type": "construction",
+   "pos": "loc. prépositive",
+   "level": "B2",
+   "term": "à l'exception de",
+   "en": [
+    "except for, with the exception of"
+   ],
+   "examples": [
+    {
+     "fr": "Tout le monde est venu, à l'exception de Paul.",
+     "en": "Everyone came, except for Paul."
+    }
+   ],
+   "tags": [
+    "if and although"
+   ],
+   "accept": [
+    "except",
+    "apart from",
+    "other than",
+    "bar"
+   ]
+  },
+  {
+   "id": "a-base-de",
+   "type": "construction",
+   "pos": "loc. prépositive",
+   "level": "B1",
+   "term": "à base de",
+   "en": [
+    "made from, made mainly with"
+   ],
+   "examples": [
+    {
+     "fr": "C'est une sauce à base de tomates.",
+     "en": "It's a sauce made with tomatoes."
+    }
+   ],
+   "tags": [
+    "everyday basics"
+   ],
+   "accept": [
+    "based on",
+    "made of",
+    "made with"
+   ]
+  },
+  {
+   "id": "en-matiere-de",
+   "type": "construction",
+   "pos": "loc. prépositive",
+   "level": "B2",
+   "term": "en matière de",
+   "en": [
+    "as regards, when it comes to"
+   ],
+   "examples": [
+    {
+     "fr": "En matière de cuisine, elle s'y connaît.",
+     "en": "When it comes to cooking, she knows her stuff."
+    }
+   ],
+   "tags": [
+    "opinion and doubt"
+   ],
+   "accept": [
+    "in terms of",
+    "in the field of",
+    "with regard to",
+    "in matters of",
+    "regarding"
+   ]
+  },
+  {
+   "id": "au-detriment-de",
+   "type": "construction",
+   "pos": "loc. prépositive",
+   "level": "C1",
+   "term": "au détriment de",
+   "en": [
+    "to the detriment of, at the expense of"
+   ],
+   "examples": [
+    {
+     "fr": "Il travaille trop, au détriment de sa santé.",
+     "en": "He works too much, to the detriment of his health."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "au profit de"
+    }
+   ],
+   "tags": [
+    "cause and result"
+   ],
+   "accept": [
+    "to the disadvantage of"
+   ]
+  },
+  {
+   "id": "au-profit-de",
+   "type": "construction",
+   "pos": "loc. prépositive",
+   "level": "C1",
+   "term": "au profit de",
+   "en": [
+    "in aid of, for the benefit of",
+    "in favour of"
+   ],
+   "examples": [
+    {
+     "fr": "Un concert est organisé au profit des sinistrés.",
+     "en": "A concert is being held in aid of the disaster victims."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "au détriment de"
+    }
+   ],
+   "tags": [
+    "cause and result"
+   ],
+   "accept": [
+    "to the benefit of"
+   ]
+  },
+  {
+   "id": "sous-reserve-de",
+   "type": "construction",
+   "pos": "loc. prépositive",
+   "level": "C1",
+   "term": "sous réserve de",
+   "en": [
+    "subject to"
+   ],
+   "examples": [
+    {
+     "fr": "L'offre est valable sous réserve de disponibilité.",
+     "en": "The offer is subject to availability."
+    }
+   ],
+   "tags": [
+    "if and although"
+   ],
+   "accept": [
+    "conditional on",
+    "depending on",
+    "provided that"
+   ]
+  },
+  {
+   "id": "proche-de",
+   "type": "construction",
+   "pos": "loc. prépositive",
+   "level": "B1",
+   "term": "proche de",
+   "en": [
+    "near, close to"
+   ],
+   "examples": [
+    {
+     "fr": "L'hôtel est proche de la plage.",
+     "en": "The hotel is close to the beach."
+    }
+   ],
+   "notes": "It agrees, unlike près de: la gare est proche du centre, mes sœurs sont très proches l'une de l'autre.",
+   "tags": [
+    "everyday basics"
+   ],
+   "accept": [
+    "near to"
+   ]
+  },
+  {
+   "id": "en-debut-de",
+   "type": "construction",
+   "pos": "loc. prépositive",
+   "level": "B1",
+   "term": "en début de",
+   "en": [
+    "at the start of, early in"
+   ],
+   "examples": [
+    {
+     "fr": "On se voit en début de semaine ?",
+     "en": "Shall we meet at the start of the week?"
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "en fin de"
+    }
+   ],
+   "notes": "With no article: en début d'après-midi, early in the afternoon.",
+   "tags": [
+    "time and stages"
+   ],
+   "accept": [
+    "at the beginning of"
+   ]
+  },
+  {
+   "id": "en-fin-de",
+   "type": "construction",
+   "pos": "loc. prépositive",
+   "level": "B1",
+   "term": "en fin de",
+   "en": [
+    "at the end of, late in"
+   ],
+   "examples": [
+    {
+     "fr": "Je t'appelle en fin de journée.",
+     "en": "I'll call you at the end of the day."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "en début de"
+    }
+   ],
+   "notes": "With no article: en fin de matinée, late in the morning. En fin de compte: in the end, all things considered.",
+   "tags": [
+    "time and stages"
+   ],
+   "accept": [
+    "towards the end of"
+   ]
+  },
+  {
+   "id": "maintenant-que",
+   "type": "construction",
+   "pos": "loc. conjonctive",
+   "level": "B1",
+   "term": "maintenant que",
+   "en": [
+    "now that"
+   ],
+   "examples": [
+    {
+     "fr": "Maintenant que tu es là, on peut commencer.",
+     "en": "Now that you're here, we can start."
+    }
+   ],
+   "tags": [
+    "time and stages"
+   ]
+  },
+  {
+   "id": "chaque-fois-que",
+   "type": "construction",
+   "pos": "loc. conjonctive",
+   "level": "B1",
+   "term": "chaque fois que",
+   "en": [
+    "every time, whenever"
+   ],
+   "examples": [
+    {
+     "fr": "Chaque fois que je l'appelle, il est occupé.",
+     "en": "Every time I call him, he's busy."
+    }
+   ],
+   "notes": "Also à chaque fois que, when speaking.",
+   "tags": [
+    "time and stages"
+   ],
+   "accept": [
+    "each time"
+   ]
+  },
+  {
+   "id": "au-point-que",
+   "type": "construction",
+   "pos": "loc. conjonctive",
+   "level": "C1",
+   "term": "au point que",
+   "en": [
+    "so much so that, to such an extent that"
+   ],
+   "examples": [
+    {
+     "fr": "Il a grossi, au point que je ne l'ai pas reconnu.",
+     "en": "He's put on weight, so much so that I didn't recognise him."
+    }
+   ],
+   "tags": [
+    "cause and result"
+   ],
+   "accept": [
+    "to the extent that",
+    "to the point that",
+    "so much that"
+   ]
+  },
+  {
+   "id": "prendre-soin-de",
+   "type": "construction",
+   "pos": "loc. verbale",
+   "level": "A2",
+   "term": "prendre soin de",
+   "en": [
+    "to take care of, to look after"
+   ],
+   "examples": [
+    {
+     "fr": "Elle prend soin de son grand-père.",
+     "en": "She looks after her grandfather."
+    }
+   ],
+   "notes": "Prendre soin de + infinitif, more formal, is to take care to do something.",
+   "tags": [
+    "everyday basics"
+   ],
+   "accept": [
+    "to care for"
+   ]
+  },
+  {
+   "id": "rendre-visite",
+   "type": "expression",
+   "level": "A2",
+   "term": "rendre visite (à qqn)",
+   "en": [
+    "to visit, to pay (someone) a visit"
+   ],
+   "examples": [
+    {
+     "fr": "On rend visite à mes grands-parents dimanche.",
+     "en": "We're visiting my grandparents on Sunday."
+    }
+   ],
+   "notes": "For people. For a place, say visiter: on visite le musée.",
+   "tags": [
+    "daily life"
+   ],
+   "accept": [
+    "to go and see",
+    "to call on"
+   ]
+  },
+  {
+   "id": "faire-la-vaisselle",
+   "type": "expression",
+   "level": "A2",
+   "term": "faire la vaisselle",
+   "en": [
+    "to do the washing-up (UK), to do the dishes"
+   ],
+   "examples": [
+    {
+     "fr": "C'est ton tour de faire la vaisselle.",
+     "en": "It's your turn to do the dishes."
+    }
+   ],
+   "notes": "Also laver la vaisselle.",
+   "tags": [
+    "daily life"
+   ],
+   "accept": [
+    "to wash up",
+    "to wash the dishes"
+   ]
+  },
+  {
+   "id": "faire-du-bruit",
+   "type": "expression",
+   "level": "A2",
+   "term": "faire du bruit",
+   "en": [
+    "to make a noise, to be noisy"
+   ],
+   "examples": [
+    {
+     "fr": "Les voisins ont fait du bruit toute la nuit.",
+     "en": "The neighbours were noisy all night."
+    }
+   ],
+   "tags": [
+    "daily life"
+   ],
+   "accept": [
+    "to make noise"
+   ]
+  },
+  {
+   "id": "faire-la-difference",
+   "type": "expression",
+   "level": "B1",
+   "term": "faire la différence (entre)",
+   "en": [
+    "to tell the difference (between)",
+    "to make the difference"
+   ],
+   "examples": [
+    {
+     "fr": "Je ne fais pas la différence entre ces deux vins.",
+     "en": "I can't tell the difference between these two wines."
+    }
+   ],
+   "tags": [
+    "talking and lies"
+   ],
+   "accept": [
+    "to tell apart",
+    "to make a difference",
+    "to distinguish between"
+   ]
+  },
+  {
+   "id": "faire-des-progres",
+   "type": "expression",
+   "level": "B1",
+   "term": "faire des progrès",
+   "en": [
+    "to make progress, to improve"
+   ],
+   "examples": [
+    {
+     "fr": "Tu as fait des progrès en français !",
+     "en": "Your French has improved!"
+    }
+   ],
+   "tags": [
+    "effort and trouble"
+   ],
+   "accept": [
+    "to get better"
+   ]
+  },
+  {
+   "id": "faire-une-pause",
+   "type": "expression",
+   "level": "A2",
+   "term": "faire une pause",
+   "en": [
+    "to take a break, to have a break"
+   ],
+   "examples": [
+    {
+     "fr": "On fait une pause de dix minutes.",
+     "en": "We're taking a ten-minute break."
+    }
+   ],
+   "tags": [
+    "work and money"
+   ],
+   "accept": [
+    "to pause"
+   ]
+  },
+  {
+   "id": "faire-un-voeu",
+   "type": "expression",
+   "level": "B1",
+   "term": "faire un vœu",
+   "en": [
+    "to make a wish"
+   ],
+   "examples": [
+    {
+     "fr": "Souffle les bougies et fais un vœu !",
+     "en": "Blow out the candles and make a wish!"
+    }
+   ],
+   "tags": [
+    "greetings"
+   ]
+  },
+  {
+   "id": "faire-la-sieste",
+   "type": "expression",
+   "level": "A2",
+   "term": "faire la sieste",
+   "en": [
+    "to have a nap, to take a nap"
+   ],
+   "examples": [
+    {
+     "fr": "Il fait la sieste après le déjeuner.",
+     "en": "He has a nap after lunch."
+    }
+   ],
+   "tags": [
+    "health and sleep"
+   ],
+   "accept": [
+    "to nap",
+    "to have a siesta",
+    "to take a siesta",
+    "to have a snooze"
+   ]
+  },
+  {
+   "id": "faire-des-betises",
+   "type": "expression",
+   "level": "A2",
+   "term": "faire des bêtises",
+   "en": [
+    "to be naughty, to get up to mischief",
+    "to do something silly"
+   ],
+   "examples": [
+    {
+     "fr": "Les enfants ont encore fait des bêtises.",
+     "en": "The children have been naughty again."
+    }
+   ],
+   "tags": [
+    "daily life"
+   ],
+   "accept": [
+    "to misbehave",
+    "to do silly things",
+    "to get into mischief",
+    "to play up"
+   ]
+  },
+  {
+   "id": "faire-du-bien",
+   "type": "expression",
+   "level": "B1",
+   "term": "faire du bien (à)",
+   "en": [
+    "to do (someone) good, to feel good"
+   ],
+   "examples": [
+    {
+     "fr": "Ces vacances m'ont fait du bien.",
+     "en": "That holiday did me good."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "faire du mal (à)"
+    }
+   ],
+   "tags": [
+    "health and sleep"
+   ]
+  },
+  {
+   "id": "faire-du-mal",
+   "type": "expression",
+   "level": "B1",
+   "term": "faire du mal (à)",
+   "en": [
+    "to hurt, to harm"
+   ],
+   "examples": [
+    {
+     "fr": "Je ne voulais pas te faire du mal.",
+     "en": "I didn't mean to hurt you."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "faire du bien (à)"
+    }
+   ],
+   "notes": "Faire mal (à) is for pain: mon dos me fait mal.",
+   "tags": [
+    "love and quarrels"
+   ],
+   "accept": [
+    "to do harm to"
+   ]
+  },
+  {
+   "id": "faire-de-la-peine",
+   "type": "expression",
+   "level": "B1",
+   "term": "faire de la peine (à)",
+   "en": [
+    "to upset, to make (someone) sad"
+   ],
+   "examples": [
+    {
+     "fr": "Ça me fait de la peine de te voir comme ça.",
+     "en": "It makes me sad to see you like this."
+    }
+   ],
+   "tags": [
+    "feelings"
+   ],
+   "accept": [
+    "to hurt",
+    "to sadden",
+    "to hurt (someone's) feelings",
+    "to grieve"
+   ]
+  },
+  {
+   "id": "mettre-en-place",
+   "type": "expression",
+   "level": "B2",
+   "term": "mettre en place",
+   "en": [
+    "to set up, to put in place"
+   ],
+   "examples": [
+    {
+     "fr": "La ville a mis en place un nouveau service de bus.",
+     "en": "The city has set up a new bus service."
+    }
+   ],
+   "tags": [
+    "work and money"
+   ],
+   "accept": [
+    "to establish",
+    "to introduce",
+    "to implement"
+   ]
+  },
+  {
+   "id": "mettre-au-point",
+   "type": "expression",
+   "level": "B2",
+   "term": "mettre au point",
+   "en": [
+    "to develop, to perfect",
+    "to focus (a camera)"
+   ],
+   "examples": [
+    {
+     "fr": "Ils ont mis au point un nouveau vaccin.",
+     "en": "They've developed a new vaccine."
+    }
+   ],
+   "notes": "La mise au point is the focus, the fine-tuning, or a statement that sets things straight.",
+   "tags": [
+    "work and money"
+   ],
+   "accept": [
+    "to finalise",
+    "to fine-tune",
+    "to work out",
+    "to adjust",
+    "to devise"
+   ]
+  },
+  {
+   "id": "mettre-fin-a",
+   "type": "expression",
+   "level": "B2",
+   "term": "mettre fin (à)",
+   "en": [
+    "to put an end to, to end"
+   ],
+   "examples": [
+    {
+     "fr": "Ils ont mis fin à leur collaboration.",
+     "en": "They ended their collaboration."
+    }
+   ],
+   "tags": [
+    "news and society"
+   ],
+   "accept": [
+    "to bring to an end",
+    "to terminate",
+    "to stop"
+   ]
+  },
+  {
+   "id": "jeter-un-oeil",
+   "type": "expression",
+   "level": "B1",
+   "term": "jeter un œil (à / sur)",
+   "en": [
+    "to have a look, to take a look"
+   ],
+   "examples": [
+    {
+     "fr": "Tu peux jeter un œil à mon texte ?",
+     "en": "Can you have a look at my text?"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "jeter un coup d'œil (à qqch)"
+    }
+   ],
+   "tags": [
+    "body idioms"
+   ],
+   "accept": [
+    "to have a quick look",
+    "to glance at",
+    "to take a quick look",
+    "to have a look at",
+    "to take a look at"
+   ]
+  },
+  {
+   "id": "jouer-un-role",
+   "type": "expression",
+   "level": "B1",
+   "term": "jouer un rôle (dans)",
+   "en": [
+    "to play a part, to play a role"
+   ],
+   "examples": [
+    {
+     "fr": "Le sport joue un rôle important dans sa vie.",
+     "en": "Sport plays an important part in her life."
+    }
+   ],
+   "tags": [
+    "work and money"
+   ],
+   "accept": [
+    "to be a factor"
+   ]
+  },
+  {
+   "id": "prendre-conscience",
+   "type": "expression",
+   "level": "B2",
+   "term": "prendre conscience (de)",
+   "en": [
+    "to become aware, to realise"
+   ],
+   "examples": [
+    {
+     "fr": "Elle a pris conscience du danger.",
+     "en": "She became aware of the danger."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "se rendre compte de / que"
+    }
+   ],
+   "tags": [
+    "feelings"
+   ],
+   "accept": [
+    "to become aware of",
+    "to wake up to"
+   ]
+  },
+  {
+   "id": "prendre-l-air",
+   "type": "expression",
+   "level": "B1",
+   "term": "prendre l'air",
+   "en": [
+    "to get some fresh air"
+   ],
+   "examples": [
+    {
+     "fr": "Je sors cinq minutes prendre l'air.",
+     "en": "I'm going out for five minutes to get some fresh air."
+    }
+   ],
+   "tags": [
+    "health and sleep"
+   ],
+   "accept": [
+    "to get some air",
+    "to go out for some air",
+    "to take the air",
+    "to get a breath of fresh air"
+   ]
+  },
+  {
+   "id": "prendre-du-poids",
+   "type": "expression",
+   "level": "B1",
+   "term": "prendre du poids",
+   "en": [
+    "to put on weight"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai pris du poids cet hiver.",
+     "en": "I put on weight this winter."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "grossir"
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "perdre du poids"
+    }
+   ],
+   "tags": [
+    "health and sleep"
+   ],
+   "accept": [
+    "to gain weight"
+   ]
+  },
+  {
+   "id": "perdre-du-poids",
+   "type": "expression",
+   "level": "B1",
+   "term": "perdre du poids",
+   "en": [
+    "to lose weight"
+   ],
+   "examples": [
+    {
+     "fr": "Il a perdu du poids depuis l'été.",
+     "en": "He's lost weight since the summer."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "maigrir"
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "prendre du poids"
+    }
+   ],
+   "tags": [
+    "health and sleep"
+   ]
+  },
+  {
+   "id": "prendre-du-retard",
+   "type": "expression",
+   "level": "B2",
+   "term": "prendre du retard",
+   "en": [
+    "to fall behind, to get behind schedule"
+   ],
+   "examples": [
+    {
+     "fr": "Les travaux ont pris du retard.",
+     "en": "The building work has fallen behind."
+    }
+   ],
+   "tags": [
+    "work and money"
+   ],
+   "accept": [
+    "to run late",
+    "to get behind",
+    "to be delayed"
+   ]
+  },
+  {
+   "id": "perdre-de-vue",
+   "type": "expression",
+   "level": "B2",
+   "term": "perdre de vue",
+   "en": [
+    "to lose sight of",
+    "to lose touch with"
+   ],
+   "examples": [
+    {
+     "fr": "On s'est perdus de vue après le lycée.",
+     "en": "We lost touch after secondary school."
+    }
+   ],
+   "tags": [
+    "love and quarrels"
+   ],
+   "accept": [
+    "to drift apart"
+   ]
+  },
+  {
+   "id": "gagner-sa-vie",
+   "type": "expression",
+   "level": "B1",
+   "term": "gagner sa vie",
+   "en": [
+    "to earn a living"
+   ],
+   "examples": [
+    {
+     "fr": "Elle gagne sa vie comme traductrice.",
+     "en": "She earns her living as a translator."
+    }
+   ],
+   "notes": "Bien gagner sa vie: to earn a good living.",
+   "tags": [
+    "work and money"
+   ],
+   "accept": [
+    "to make a living",
+    "to earn one's living"
+   ]
+  },
+  {
+   "id": "garder-le-silence",
+   "type": "expression",
+   "level": "B1",
+   "term": "garder le silence",
+   "en": [
+    "to keep quiet, to remain silent"
+   ],
+   "examples": [
+    {
+     "fr": "Il a gardé le silence pendant tout le repas.",
+     "en": "He kept quiet throughout the meal."
+    }
+   ],
+   "tags": [
+    "talking and lies"
+   ],
+   "accept": [
+    "to stay silent",
+    "to keep silent",
+    "to say nothing"
+   ]
+  },
+  {
+   "id": "prendre-la-parole",
+   "type": "expression",
+   "level": "B2",
+   "term": "prendre la parole",
+   "en": [
+    "to speak, to take the floor"
+   ],
+   "examples": [
+    {
+     "fr": "La ministre a pris la parole la première.",
+     "en": "The minister was the first to speak."
+    }
+   ],
+   "notes": "For speaking up in a group or a meeting.",
+   "tags": [
+    "talking and lies"
+   ],
+   "accept": [
+    "to start speaking",
+    "to begin to speak",
+    "to speak up"
+   ]
+  },
+  {
+   "id": "couper-la-parole",
+   "type": "expression",
+   "level": "B1",
+   "term": "couper la parole (à)",
+   "en": [
+    "to interrupt"
+   ],
+   "examples": [
+    {
+     "fr": "Ne me coupe pas la parole !",
+     "en": "Don't interrupt me!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "interrompre"
+    }
+   ],
+   "tags": [
+    "talking and lies"
+   ],
+   "accept": [
+    "to cut (someone) off",
+    "to cut in"
+   ]
+  },
+  {
+   "id": "entendre-parler-de",
+   "type": "construction",
+   "pos": "loc. verbale",
+   "level": "B1",
+   "term": "entendre parler de",
+   "en": [
+    "to hear about, to hear of"
+   ],
+   "examples": [
+    {
+     "fr": "Tu as entendu parler de ce film ?",
+     "en": "Have you heard of this film?"
+    }
+   ],
+   "notes": "For news of a fact, say entendre dire que: j'ai entendu dire qu'il partait.",
+   "tags": [
+    "everyday basics"
+   ]
+  },
+  {
+   "id": "entendre-dire-que",
+   "type": "construction",
+   "pos": "loc. verbale",
+   "level": "B1",
+   "term": "entendre dire que",
+   "en": [
+    "to hear that"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai entendu dire que tu déménageais.",
+     "en": "I heard that you were moving."
+    }
+   ],
+   "notes": "For something people say. For hearing about someone or something, use entendre parler de.",
+   "tags": [
+    "everyday basics"
+   ]
+  },
+  {
+   "id": "s-en-sortir",
+   "type": "expression",
+   "level": "B1",
+   "term": "s'en sortir",
+   "en": [
+    "to get by, to cope",
+    "to pull through"
+   ],
+   "examples": [
+    {
+     "fr": "Ne t'inquiète pas, on va s'en sortir.",
+     "en": "Don't worry, we'll get by."
+    }
+   ],
+   "tags": [
+    "effort and trouble"
+   ],
+   "accept": [
+    "to manage",
+    "to get through it",
+    "to make it",
+    "to survive",
+    "to come through it",
+    "to get out of it"
+   ]
+  },
+  {
+   "id": "donner-envie-de",
+   "type": "construction",
+   "pos": "loc. verbale",
+   "level": "B1",
+   "term": "donner envie (à qqn) de + infinitif",
+   "en": [
+    "to make (someone) want to"
+   ],
+   "examples": [
+    {
+     "fr": "Cette photo me donne envie de voyager.",
+     "en": "This photo makes me want to travel."
+    }
+   ],
+   "notes": "Ça donne envie !, alone: that looks tempting!",
+   "tags": [
+    "wanting and feeling"
+   ]
+  },
+  {
+   "id": "tenir-au-courant",
+   "type": "expression",
+   "level": "B1",
+   "term": "tenir (qqn) au courant",
+   "en": [
+    "to keep (someone) posted, to keep (someone) informed"
+   ],
+   "examples": [
+    {
+     "fr": "Tiens-moi au courant !",
+     "en": "Keep me posted!"
+    }
+   ],
+   "tags": [
+    "talking and lies"
+   ],
+   "accept": [
+    "to let (someone) know",
+    "to keep (someone) updated",
+    "to keep (someone) up to date"
+   ]
+  },
+  {
+   "id": "mettre-au-courant",
+   "type": "expression",
+   "level": "B2",
+   "term": "mettre (qqn) au courant",
+   "en": [
+    "to tell (someone), to fill (someone) in"
+   ],
+   "examples": [
+    {
+     "fr": "Personne ne m'a mis au courant.",
+     "en": "Nobody told me."
+    }
+   ],
+   "tags": [
+    "talking and lies"
+   ],
+   "accept": [
+    "to inform",
+    "to bring (someone) up to date",
+    "to let (someone) know"
+   ]
+  },
+  {
+   "id": "mettre-de-cote",
+   "type": "expression",
+   "level": "B1",
+   "term": "mettre de côté",
+   "en": [
+    "to put aside, to set aside",
+    "to save (money)"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai mis de côté cinq cents euros pour les vacances.",
+     "en": "I've put aside five hundred euros for the holidays."
+    }
+   ],
+   "tags": [
+    "work and money"
+   ],
+   "accept": [
+    "to put by",
+    "to save up"
+   ]
+  },
+  {
+   "id": "remonter-le-moral",
+   "type": "expression",
+   "level": "B1",
+   "term": "remonter le moral (à qqn)",
+   "en": [
+    "to cheer (someone) up"
+   ],
+   "examples": [
+    {
+     "fr": "Je lui ai apporté des fleurs pour lui remonter le moral.",
+     "en": "I brought her some flowers to cheer her up."
+    }
+   ],
+   "tags": [
+    "feelings"
+   ],
+   "accept": [
+    "to raise (someone's) spirits",
+    "to boost morale",
+    "to lift (someone's) spirits"
+   ]
+  },
+  {
+   "id": "serrer-la-main",
+   "type": "expression",
+   "level": "B1",
+   "term": "serrer la main (à / de qqn)",
+   "en": [
+    "to shake hands (with someone)"
+   ],
+   "examples": [
+    {
+     "fr": "Le directeur m'a serré la main.",
+     "en": "The headmaster shook my hand."
+    }
+   ],
+   "notes": "Two people who shake hands: ils se serrent la main.",
+   "tags": [
+    "body idioms"
+   ],
+   "accept": [
+    "to shake (someone's) hand"
+   ]
+  },
+  {
+   "id": "tirer-la-langue",
+   "type": "expression",
+   "level": "B1",
+   "term": "tirer la langue (à qqn)",
+   "en": [
+    "to stick one's tongue out"
+   ],
+   "examples": [
+    {
+     "fr": "Il m'a tiré la langue !",
+     "en": "He stuck his tongue out at me!"
+    }
+   ],
+   "tags": [
+    "body idioms"
+   ],
+   "accept": [
+    "to put one's tongue out",
+    "to stick out one's tongue",
+    "to poke one's tongue out"
+   ]
+  },
+  {
+   "id": "toucher-du-bois",
+   "type": "expression",
+   "level": "B2",
+   "term": "toucher du bois",
+   "en": [
+    "to touch wood (UK), to knock on wood (US)"
+   ],
+   "examples": [
+    {
+     "fr": "Je n'ai jamais eu d'accident, je touche du bois.",
+     "en": "I've never had an accident, touch wood."
+    }
+   ],
+   "tags": [
+    "object idioms"
+   ]
+  },
+  {
+   "id": "saigner-du-nez",
+   "type": "expression",
+   "level": "B1",
+   "term": "saigner du nez",
+   "en": [
+    "to have a nosebleed"
+   ],
+   "examples": [
+    {
+     "fr": "Il saigne du nez, donne-moi un mouchoir.",
+     "en": "He's got a nosebleed, give me a tissue."
+    }
+   ],
+   "tags": [
+    "body idioms",
+    "health and sleep"
+   ],
+   "accept": [
+    "to bleed from the nose"
+   ]
+  },
+  {
+   "id": "tomber-enceinte",
+   "type": "expression",
+   "level": "B1",
+   "term": "tomber enceinte",
+   "en": [
+    "to get pregnant"
+   ],
+   "examples": [
+    {
+     "fr": "Elle est tombée enceinte à trente ans.",
+     "en": "She got pregnant at thirty."
+    }
+   ],
+   "tags": [
+    "health and sleep"
+   ],
+   "accept": [
+    "to become pregnant",
+    "to fall pregnant"
+   ]
+  },
+  {
+   "id": "tirer-au-sort",
+   "type": "expression",
+   "level": "B2",
+   "term": "tirer au sort",
+   "en": [
+    "to draw lots",
+    "to draw (a winner)"
+   ],
+   "examples": [
+    {
+     "fr": "On a tiré au sort le nom du gagnant.",
+     "en": "We drew the winner's name."
+    }
+   ],
+   "notes": "Le tirage au sort: the draw.",
+   "tags": [
+    "daily life"
+   ],
+   "accept": [
+    "to pick at random",
+    "to choose by lot",
+    "to draw at random"
+   ]
+  },
+  {
+   "id": "eclater-de-rire",
+   "type": "expression",
+   "level": "B1",
+   "term": "éclater de rire",
+   "en": [
+    "to burst out laughing"
+   ],
+   "examples": [
+    {
+     "fr": "Elle a éclaté de rire en me voyant.",
+     "en": "She burst out laughing when she saw me."
+    }
+   ],
+   "tags": [
+    "feelings"
+   ],
+   "accept": [
+    "to burst into laughter"
+   ]
+  },
+  {
+   "id": "porter-bonheur",
+   "type": "expression",
+   "level": "B1",
+   "term": "porter bonheur",
+   "en": [
+    "to bring good luck"
+   ],
+   "examples": [
+    {
+     "fr": "Ce trèfle va te porter bonheur.",
+     "en": "This clover will bring you good luck."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "porter malheur"
+    }
+   ],
+   "notes": "Un porte-bonheur: a lucky charm.",
+   "tags": [
+    "feelings"
+   ],
+   "accept": [
+    "to be lucky",
+    "to bring luck"
+   ]
+  },
+  {
+   "id": "porter-malheur",
+   "type": "expression",
+   "level": "B1",
+   "term": "porter malheur",
+   "en": [
+    "to bring bad luck"
+   ],
+   "examples": [
+    {
+     "fr": "On dit que les chats noirs portent malheur.",
+     "en": "They say black cats bring bad luck."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "porter bonheur"
+    }
+   ],
+   "tags": [
+    "feelings"
+   ],
+   "accept": [
+    "to be unlucky"
+   ]
+  },
+  {
+   "id": "demander-en-mariage",
+   "type": "expression",
+   "level": "B1",
+   "term": "demander (qqn) en mariage",
+   "en": [
+    "to propose to, to ask (someone) to marry one"
+   ],
+   "examples": [
+    {
+     "fr": "Il l'a demandée en mariage à Venise.",
+     "en": "He proposed to her in Venice."
+    }
+   ],
+   "tags": [
+    "love and quarrels"
+   ],
+   "accept": [
+    "to ask for (someone's) hand in marriage",
+    "to ask (someone) to marry you"
+   ]
+  },
+  {
+   "id": "partir-en-vacances",
+   "type": "expression",
+   "level": "A2",
+   "term": "partir en vacances",
+   "en": [
+    "to go on holiday (UK), to go on vacation (US)"
+   ],
+   "examples": [
+    {
+     "fr": "On part en vacances samedi.",
+     "en": "We're going on holiday on Saturday."
+    }
+   ],
+   "tags": [
+    "daily life"
+   ],
+   "accept": [
+    "to go away on holiday",
+    "to leave on holiday"
+   ]
+  },
+  {
+   "id": "rentrer-dans-l-ordre",
+   "type": "expression",
+   "level": "B2",
+   "term": "rentrer dans l'ordre",
+   "en": [
+    "to go back to normal, to sort itself out"
+   ],
+   "examples": [
+    {
+     "fr": "Après la panne, tout est rentré dans l'ordre.",
+     "en": "After the breakdown, everything went back to normal."
+    }
+   ],
+   "tags": [
+    "effort and trouble"
+   ],
+   "accept": [
+    "to get back to normal",
+    "to return to normal"
+   ]
+  },
+  {
+   "id": "changer-d-air",
+   "type": "expression",
+   "level": "B2",
+   "term": "changer d'air",
+   "en": [
+    "to have a change of scene, to get away"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai besoin de changer d'air.",
+     "en": "I need a change of scene."
+    }
+   ],
+   "tags": [
+    "daily life"
+   ],
+   "accept": [
+    "to get a change of air",
+    "to get a change of scenery",
+    "to have a change of air"
+   ]
+  },
+  {
+   "id": "prendre-la-fuite",
+   "type": "expression",
+   "level": "B2",
+   "term": "prendre la fuite",
+   "en": [
+    "to run away, to flee"
+   ],
+   "examples": [
+    {
+     "fr": "Les voleurs ont pris la fuite à moto.",
+     "en": "The thieves fled on a motorbike."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "s'enfuir"
+    }
+   ],
+   "tags": [
+    "news and society"
+   ],
+   "accept": [
+    "to take flight",
+    "to escape"
+   ]
+  },
+  {
+   "id": "prendre-feu",
+   "type": "expression",
+   "level": "B1",
+   "term": "prendre feu",
+   "en": [
+    "to catch fire"
+   ],
+   "examples": [
+    {
+     "fr": "Le moteur a pris feu.",
+     "en": "The engine caught fire."
+    }
+   ],
+   "tags": [
+    "news and society"
+   ],
+   "accept": [
+    "to burst into flames",
+    "to go up in flames"
+   ]
+  },
+  {
+   "id": "mettre-le-feu",
+   "type": "expression",
+   "level": "B1",
+   "term": "mettre le feu (à)",
+   "en": [
+    "to set fire to, to set on fire"
+   ],
+   "examples": [
+    {
+     "fr": "Il a mis le feu à la grange.",
+     "en": "He set fire to the barn."
+    }
+   ],
+   "notes": "Casually, of a singer or a party: to set the place alight.",
+   "tags": [
+    "news and society"
+   ],
+   "accept": [
+    "to set alight",
+    "to start a fire"
+   ]
+  },
+  {
+   "id": "prendre-la-peine-de",
+   "type": "construction",
+   "pos": "loc. verbale",
+   "level": "B2",
+   "term": "prendre la peine de + infinitif",
+   "en": [
+    "to take the trouble to, to bother to"
+   ],
+   "examples": [
+    {
+     "fr": "Il n'a même pas pris la peine de répondre.",
+     "en": "He didn't even bother to answer."
+    }
+   ],
+   "tags": [
+    "trying and habits"
+   ],
+   "accept": [
+    "to go to the trouble of"
+   ]
+  },
+  {
+   "id": "passer-inapercu",
+   "type": "expression",
+   "level": "B2",
+   "term": "passer inaperçu",
+   "en": [
+    "to go unnoticed"
+   ],
+   "examples": [
+    {
+     "fr": "Avec ce chapeau, tu ne passeras pas inaperçu.",
+     "en": "You won't go unnoticed in that hat."
+    }
+   ],
+   "notes": "It agrees: elle est passée inaperçue.",
+   "tags": [
+    "looks and character"
+   ],
+   "accept": [
+    "to pass unnoticed",
+    "to escape notice"
+   ]
+  },
+  {
+   "id": "laisser-a-desirer",
+   "type": "expression",
+   "level": "B2",
+   "term": "laisser à désirer",
+   "en": [
+    "to leave a lot to be desired"
+   ],
+   "examples": [
+    {
+     "fr": "Le service laisse à désirer.",
+     "en": "The service leaves a lot to be desired."
+    }
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "to leave something to be desired",
+    "to leave much to be desired",
+    "to be not up to standard"
+   ]
+  },
+  {
+   "id": "donner-raison",
+   "type": "expression",
+   "level": "B2",
+   "term": "donner raison (à qqn)",
+   "en": [
+    "to agree with, to side with",
+    "to prove (someone) right"
+   ],
+   "examples": [
+    {
+     "fr": "Les faits lui ont donné raison.",
+     "en": "The facts proved her right."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "donner tort (à qqn)"
+    }
+   ],
+   "tags": [
+    "talking and lies"
+   ],
+   "accept": [
+    "to say (someone) is right",
+    "to back up"
+   ]
+  },
+  {
+   "id": "donner-tort",
+   "type": "expression",
+   "level": "B2",
+   "term": "donner tort (à qqn)",
+   "en": [
+    "to disagree with, to say (someone) is wrong",
+    "to prove (someone) wrong"
+   ],
+   "examples": [
+    {
+     "fr": "Je ne peux pas te donner tort.",
+     "en": "I can't say you're wrong."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "donner raison (à qqn)"
+    }
+   ],
+   "tags": [
+    "talking and lies"
+   ]
+  },
+  {
+   "id": "mettre-en-garde",
+   "type": "expression",
+   "level": "B2",
+   "term": "mettre en garde (contre)",
+   "en": [
+    "to warn (about, against)"
+   ],
+   "examples": [
+    {
+     "fr": "La police met en garde contre ces faux sites.",
+     "en": "The police are warning about these fake sites."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "avertir"
+    }
+   ],
+   "tags": [
+    "news and society"
+   ],
+   "accept": [
+    "to caution"
+   ]
+  },
+  {
+   "id": "mettre-en-scene",
+   "type": "expression",
+   "level": "B2",
+   "term": "mettre en scène",
+   "en": [
+    "to direct, to stage (a play)",
+    "to portray (in a story)"
+   ],
+   "examples": [
+    {
+     "fr": "Elle a mis en scène une pièce de Molière.",
+     "en": "She directed a play by Molière."
+    }
+   ],
+   "notes": "La mise en scène is the staging, un metteur en scène the director.",
+   "tags": [
+    "news and society"
+   ],
+   "accept": [
+    "to produce"
+   ]
+  },
+  {
+   "id": "mettre-le-couvert",
+   "type": "expression",
+   "level": "B1",
+   "term": "mettre le couvert",
+   "en": [
+    "to set the table, to lay the table (UK)"
+   ],
+   "examples": [
+    {
+     "fr": "Tu peux mettre le couvert, s'il te plaît ?",
+     "en": "Can you set the table, please?"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "mettre la table"
+    }
+   ],
+   "tags": [
+    "food idioms"
+   ]
+  },
+  {
+   "id": "dire-au-revoir",
+   "type": "expression",
+   "level": "A2",
+   "term": "dire au revoir (à)",
+   "en": [
+    "to say goodbye"
+   ],
+   "examples": [
+    {
+     "fr": "Dis au revoir à mamie !",
+     "en": "Say goodbye to Granny!"
+    }
+   ],
+   "tags": [
+    "greetings"
+   ]
+  },
+  {
+   "id": "tenir-parole",
+   "type": "expression",
+   "level": "B2",
+   "term": "tenir parole",
+   "en": [
+    "to keep one's word, to keep one's promise"
+   ],
+   "examples": [
+    {
+     "fr": "Il a tenu parole : il est venu.",
+     "en": "He kept his word: he came."
+    }
+   ],
+   "tags": [
+    "talking and lies"
+   ],
+   "accept": [
+    "to be as good as one's word"
+   ]
+  },
+  {
+   "id": "prendre-en-charge",
+   "type": "expression",
+   "level": "B2",
+   "term": "prendre en charge",
+   "en": [
+    "to take care of, to be responsible for",
+    "to cover (costs)"
+   ],
+   "examples": [
+    {
+     "fr": "L'assurance prend en charge les frais d'hôpital.",
+     "en": "The insurance covers the hospital costs."
+    }
+   ],
+   "tags": [
+    "health and sleep",
+    "work and money"
+   ],
+   "accept": [
+    "to take charge of",
+    "to take responsibility for",
+    "to pay for",
+    "to take on"
+   ]
+  },
+  {
+   "id": "lacher-prise",
+   "type": "expression",
+   "level": "B2",
+   "term": "lâcher prise",
+   "en": [
+    "to let go"
+   ],
+   "examples": [
+    {
+     "fr": "Ne lâche pas prise, je te tiens !",
+     "en": "Don't let go, I've got you!"
+    }
+   ],
+   "notes": "Also in the sense of no longer trying to control everything.",
+   "tags": [
+    "effort and trouble"
+   ],
+   "accept": [
+    "to lose one's grip",
+    "to loosen one's grip"
+   ]
+  },
+  {
+   "id": "tourner-le-dos",
+   "type": "expression",
+   "level": "B1",
+   "term": "tourner le dos (à)",
+   "en": [
+    "to turn one's back on"
+   ],
+   "examples": [
+    {
+     "fr": "Il m'a tourné le dos et il est parti.",
+     "en": "He turned his back on me and left."
+    }
+   ],
+   "tags": [
+    "body idioms",
+    "love and quarrels"
+   ],
+   "accept": [
+    "to turn one's back",
+    "to have one's back to"
+   ]
+  },
+  {
+   "id": "mettre-a-la-porte",
+   "type": "expression",
+   "level": "B2",
+   "term": "mettre (qqn) à la porte",
+   "en": [
+    "to throw (someone) out",
+    "to fire, to sack (UK)"
+   ],
+   "examples": [
+    {
+     "fr": "Son père l'a mis à la porte.",
+     "en": "His father threw him out."
+    }
+   ],
+   "tags": [
+    "love and quarrels",
+    "work and money"
+   ],
+   "accept": [
+    "to kick (someone) out",
+    "to show (someone) the door",
+    "to dismiss"
+   ]
+  },
+  {
+   "id": "avoir-de-la-fievre",
+   "type": "expression",
+   "level": "A2",
+   "term": "avoir de la fièvre",
+   "en": [
+    "to have a fever, to have a temperature"
+   ],
+   "examples": [
+    {
+     "fr": "Il a de la fièvre depuis hier.",
+     "en": "He's had a fever since yesterday."
+    }
+   ],
+   "notes": "Also faire de la fièvre.",
+   "tags": [
+    "health and sleep"
+   ],
+   "accept": [
+    "to be running a temperature",
+    "to have a high temperature",
+    "to be feverish"
+   ]
+  },
+  {
+   "id": "avoir-le-vertige",
+   "type": "expression",
+   "level": "B1",
+   "term": "avoir le vertige",
+   "en": [
+    "to be afraid of heights",
+    "to feel dizzy"
+   ],
+   "examples": [
+    {
+     "fr": "Je ne monte pas, j'ai le vertige.",
+     "en": "I'm not going up, I'm afraid of heights."
+    }
+   ],
+   "tags": [
+    "health and sleep"
+   ],
+   "accept": [
+    "to have vertigo",
+    "to suffer from vertigo",
+    "to have a fear of heights"
+   ]
+  },
+  {
+   "id": "avoir-mal-au-coeur",
+   "type": "expression",
+   "level": "B1",
+   "term": "avoir mal au cœur",
+   "en": [
+    "to feel sick (UK), to feel nauseous"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai mal au cœur en voiture.",
+     "en": "I feel sick in cars."
+    }
+   ],
+   "notes": "False friend: 'heartache' is le chagrin d'amour, and a pain in the heart is une douleur au cœur.",
+   "tags": [
+    "body idioms",
+    "health and sleep"
+   ],
+   "accept": [
+    "to be nauseous",
+    "to feel queasy",
+    "to feel nauseated"
+   ]
+  },
+  {
+   "id": "faire-appel-a",
+   "type": "construction",
+   "pos": "loc. verbale",
+   "level": "B2",
+   "term": "faire appel à",
+   "en": [
+    "to call on, to call in"
+   ],
+   "examples": [
+    {
+     "fr": "On a fait appel à un plombier.",
+     "en": "We called in a plumber."
+    }
+   ],
+   "notes": "Faire appel alone, in law: to appeal.",
+   "tags": [
+    "everyday basics"
+   ],
+   "accept": [
+    "to appeal to",
+    "to turn to",
+    "to use the services of"
+   ]
+  },
+  {
+   "id": "avoir-recours-a",
+   "type": "construction",
+   "pos": "loc. verbale",
+   "level": "C1",
+   "term": "avoir recours à",
+   "en": [
+    "to resort to, to turn to"
+   ],
+   "examples": [
+    {
+     "fr": "Ils ont eu recours à un avocat.",
+     "en": "They turned to a lawyer."
+    }
+   ],
+   "tags": [
+    "everyday basics"
+   ],
+   "accept": [
+    "to use",
+    "to have recourse to"
+   ]
+  },
+  {
+   "id": "avoir-affaire-a",
+   "type": "construction",
+   "pos": "loc. verbale",
+   "level": "B2",
+   "term": "avoir affaire à",
+   "en": [
+    "to be dealing with, to have to deal with"
+   ],
+   "examples": [
+    {
+     "fr": "Tu auras affaire à moi !",
+     "en": "You'll have me to deal with!"
+    }
+   ],
+   "notes": "Affaire in one word. À faire is two words: j'ai beaucoup à faire (I've a lot to do).",
+   "tags": [
+    "everyday basics"
+   ],
+   "accept": [
+    "to deal with"
+   ]
+  },
+  {
+   "id": "tuer-le-temps",
+   "type": "expression",
+   "level": "B2",
+   "term": "tuer le temps",
+   "en": [
+    "to kill time"
+   ],
+   "examples": [
+    {
+     "fr": "On a joué aux cartes pour tuer le temps.",
+     "en": "We played cards to kill time."
+    }
+   ],
+   "tags": [
+    "time phrases"
+   ],
+   "accept": [
+    "to pass the time"
+   ]
+  },
+  {
+   "id": "rendre-fou",
+   "type": "expression",
+   "level": "B1",
+   "term": "rendre fou / rendre folle",
+   "en": [
+    "to drive (someone) crazy, to drive (someone) mad (UK)"
+   ],
+   "examples": [
+    {
+     "fr": "Ce bruit va me rendre folle !",
+     "en": "That noise is going to drive me crazy!"
+    }
+   ],
+   "tags": [
+    "feelings"
+   ],
+   "accept": [
+    "to drive (someone) insane",
+    "to make (someone) crazy",
+    "to drive (someone) up the wall"
+   ]
+  },
+  {
+   "id": "sortir-avec",
+   "type": "construction",
+   "pos": "loc. verbale",
+   "level": "B1",
+   "term": "sortir avec",
+   "en": [
+    "to go out with, to date"
+   ],
+   "examples": [
+    {
+     "fr": "Elle sort avec un garçon de sa classe.",
+     "en": "She's going out with a boy in her class."
+    }
+   ],
+   "tags": [
+    "everyday basics"
+   ],
+   "accept": [
+    "to be going out with",
+    "to be dating"
+   ]
+  },
+  {
+   "id": "prendre-le-volant",
+   "type": "expression",
+   "level": "B1",
+   "term": "prendre le volant",
+   "en": [
+    "to take the wheel, to drive"
+   ],
+   "examples": [
+    {
+     "fr": "Tu as bu, ne prends pas le volant.",
+     "en": "You've been drinking, don't drive."
+    }
+   ],
+   "tags": [
+    "daily life"
+   ],
+   "accept": [
+    "to get behind the wheel"
+   ]
+  },
+  {
+   "id": "passer-a-table",
+   "type": "expression",
+   "level": "A2",
+   "term": "passer à table",
+   "en": [
+    "to sit down to eat"
+   ],
+   "examples": [
+    {
+     "fr": "On passe à table dans cinq minutes.",
+     "en": "We're sitting down to eat in five minutes."
+    }
+   ],
+   "notes": "« À table ! » calls people to eat.",
+   "tags": [
+    "food idioms"
+   ],
+   "accept": [
+    "to sit down to a meal",
+    "to sit down at the table",
+    "to sit down to dinner",
+    "to come to the table"
+   ]
+  },
+  {
+   "id": "passer-a-autre-chose",
+   "type": "expression",
+   "level": "B1",
+   "term": "passer à autre chose",
+   "en": [
+    "to move on, to move on to something else"
+   ],
+   "examples": [
+    {
+     "fr": "Il faut tourner la page et passer à autre chose.",
+     "en": "You need to turn the page and move on."
+    }
+   ],
+   "tags": [
+    "effort and trouble"
+   ],
+   "accept": [
+    "to change the subject",
+    "to go on to something else"
+   ]
+  },
+  {
+   "id": "mener-a-bien",
+   "type": "expression",
+   "level": "C1",
+   "term": "mener à bien",
+   "en": [
+    "to see through, to carry out successfully"
+   ],
+   "examples": [
+    {
+     "fr": "Elle a mené à bien ce projet difficile.",
+     "en": "She saw this difficult project through."
+    }
+   ],
+   "tags": [
+    "work and money"
+   ],
+   "accept": [
+    "to complete successfully",
+    "to bring to a successful conclusion",
+    "to complete"
+   ]
+  },
+  {
+   "id": "n-avoir-rien-a-voir",
+   "type": "expression",
+   "level": "B1",
+   "term": "n'avoir rien à voir (avec)",
+   "en": [
+    "to have nothing to do (with)"
+   ],
+   "examples": [
+    {
+     "fr": "Ça n'a rien à voir avec toi.",
+     "en": "It has nothing to do with you."
+    }
+   ],
+   "notes": "Rien à voir ! alone: it's completely different, that's not it at all.",
+   "tags": [
+    "talking and lies"
+   ],
+   "accept": [
+    "to be unrelated to",
+    "to be completely different from"
+   ]
+  },
+  {
+   "id": "se-faire-couper-les-cheveux",
+   "type": "expression",
+   "level": "B1",
+   "term": "se faire couper les cheveux",
+   "en": [
+    "to get one's hair cut, to have a haircut"
+   ],
+   "examples": [
+    {
+     "fr": "Je me suis fait couper les cheveux hier.",
+     "en": "I got my hair cut yesterday."
+    }
+   ],
+   "notes": "Se couper les cheveux is to cut one's own hair.",
+   "tags": [
+    "body idioms"
+   ],
+   "accept": [
+    "to have one's hair cut",
+    "to get a haircut"
+   ]
+  },
+  {
+   "id": "comme-ca",
+   "type": "expression",
+   "level": "A2",
+   "term": "comme ça",
+   "en": [
+    "like that, like this",
+    "that way"
+   ],
+   "examples": [
+    {
+     "fr": "Ne me regarde pas comme ça !",
+     "en": "Don't look at me like that!"
+    }
+   ],
+   "notes": "In writing, more formally: ainsi, comme cela.",
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "so",
+    "in this way",
+    "this way",
+    "in that way"
+   ]
+  },
+  {
+   "id": "ca-arrive",
+   "type": "expression",
+   "level": "B1",
+   "term": "ça arrive",
+   "en": [
+    "it happens, these things happen"
+   ],
+   "examples": [
+    {
+     "fr": "Tu as oublié ? Ce n'est pas grave, ça arrive.",
+     "en": "You forgot? It doesn't matter, it happens."
+    }
+   ],
+   "tags": [
+    "reactions"
+   ]
+  },
+  {
+   "id": "entre-nous",
+   "type": "expression",
+   "level": "B1",
+   "term": "entre nous",
+   "en": [
+    "between you and me, between ourselves",
+    "between us"
+   ],
+   "examples": [
+    {
+     "fr": "Entre nous, je n'aime pas beaucoup son mari.",
+     "en": "Between you and me, I don't much like her husband."
+    }
+   ],
+   "tags": [
+    "talking and lies"
+   ]
+  },
+  {
+   "id": "pas-si-vite",
+   "type": "expression",
+   "level": "B1",
+   "term": "pas si vite !",
+   "en": [
+    "not so fast!"
+   ],
+   "examples": [
+    {
+     "fr": "Pas si vite ! Attends-moi !",
+     "en": "Not so fast! Wait for me!"
+    }
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "slow down!",
+    "hold on!"
+   ]
+  },
+  {
+   "id": "mesdames-et-messieurs",
+   "type": "expression",
+   "level": "A2",
+   "term": "mesdames et messieurs",
+   "en": [
+    "ladies and gentlemen"
+   ],
+   "examples": [
+    {
+     "fr": "Mesdames et messieurs, bienvenue à bord.",
+     "en": "Ladies and gentlemen, welcome aboard."
+    }
+   ],
+   "tags": [
+    "greetings"
+   ]
+  },
+  {
+   "id": "meilleurs-voeux",
+   "type": "expression",
+   "level": "B1",
+   "term": "meilleurs vœux !",
+   "en": [
+    "best wishes!, happy New Year!"
+   ],
+   "examples": [
+    {
+     "fr": "Meilleurs vœux pour la nouvelle année !",
+     "en": "Best wishes for the new year!"
+    }
+   ],
+   "notes": "Mostly said and written in January.",
+   "tags": [
+    "greetings"
+   ],
+   "accept": [
+    "season's greetings"
    ]
   }
  ]

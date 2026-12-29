@@ -68,6 +68,7 @@ import app.ouilearn.ui.res.reset_backup_first
 import app.ouilearn.ui.res.reset_confirm
 import app.ouilearn.ui.res.reset_confirm_body
 import app.ouilearn.ui.res.reset_confirm_title
+import app.ouilearn.ui.res.reset_copies
 import app.ouilearn.ui.res.reset_understand
 import app.ouilearn.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
@@ -122,9 +123,9 @@ internal fun ExportDialog(onDismiss: () -> Unit, onConfirm: (CharArray?) -> Unit
     )
 }
 
-/** Erasing everything needs a deliberate tick, and offers a backup first. */
+/** Erasing everything needs a deliberate tick, and offers a backup first. With [copies], it says that those made before a restore go too. */
 @Composable
-internal fun ResetDialog(onDismiss: () -> Unit, onBackUpFirst: () -> Unit, onConfirm: () -> Unit) {
+internal fun ResetDialog(copies: Boolean, onDismiss: () -> Unit, onBackUpFirst: () -> Unit, onConfirm: () -> Unit) {
     var understood by rememberSaveable { mutableStateOf(false) }
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -135,6 +136,7 @@ internal fun ResetDialog(onDismiss: () -> Unit, onBackUpFirst: () -> Unit, onCon
             ScrollCueBox(state = cueScroll, fadeColor = MaterialTheme.colorScheme.surfaceContainerHigh) {
                 Column(Modifier.verticalScroll(cueScroll), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(stringResource(Res.string.reset_confirm_body))
+                    if (copies) Text(stringResource(Res.string.reset_copies))
                     OutlinedButton(onClick = onBackUpFirst, shapes = pressShapes(), modifier = Modifier.fillMaxWidth()) {
                         Text(stringResource(Res.string.reset_backup_first))
                     }

@@ -844,7 +844,7 @@ class WordMarkerTest {
             "servir-de" to "Cette boîte me sert de table de nuit.",
             "se-voir-infinitif" to "Il s'est vu refuser l'entrée.",
             "se-laisser-infinitif" to "Elle se laisse convaincre.",
-            "se-faire-infinitif" to "Je me suis fait couper les cheveux.",
+            "se-faire-infinitif" to "Je me suis fait livrer une pizza.",
             "avoir-besoin-de" to "Avez-vous besoin d'aide ?",
             "avoir-l-intention-de" to "As-tu l'intention de rester ?",
             "vouloir-que" to "Que voulez-vous que je fasse ?",
@@ -1048,7 +1048,7 @@ class WordMarkerTest {
             "Ils partent tous les deux à trois heures." to "tous les deux=tous-les-deux",
             "Ils vont tous les deux à Paris." to "tous les deux=tous-les-deux",
             "Qu'est-ce que tu fais semblant de lire ?" to "fais semblant=faire-semblant",
-            "Il me regarde de haut en bas." to "haut=lx-haut-noun en=grammar:en bas=lx-bas-noun",
+            "Il me regarde de haut en bas." to "de haut en bas=de-haut-en-bas",
             "Il m'a fait un tour." to "tour=le-la-tour",
             "Des tripes à la mode de Caen." to "mode=le-la-mode",
             "Une grande école primaire." to "grande=lx-grand-adj",
@@ -1559,7 +1559,7 @@ class WordMarkerTest {
         assertEquals("lx-meme-adv", id("Il travaille tous les jours, même le dimanche.", "même"))
         // « peu »: a little after « un » or « petit », otherwise little.
         assertEquals("lx-peu-noun", id("Je parle un peu français.", "peu"))
-        assertEquals("lx-peu-noun", id("Un tout petit peu trop sucré.", "peu"))
+        assertEquals("un-petit-peu", id("Un tout petit peu trop sucré.", "petit peu"))
         assertEquals("lx-peu-adv", id("Il avait très peu d'argent.", "peu"))
         assertEquals("lx-peu-adv", id("Peu après, la chèvre était dans la montagne.", "Peu"))
         assertEquals("lx-particulier-adj", id("Un tour un peu particulier.", "particulier"))
@@ -2280,6 +2280,85 @@ class WordMarkerTest {
 
         opens("sur-ce", "Sur ce", "Sur ce, je vous laisse.", "Sur ce je vous laisse.")
         leaves("sur-ce", "Assieds-toi sur ce tabouret.", "On n'est pas d'accord sur ce qu'il faut faire.")
+        opens("a-l-endroit", "à l'endroit", "Remets ton pull à l'endroit.")
+        leaves("a-l-endroit", "Il est resté à l'endroit où il est tombé.", "On se retrouve à l'endroit prévu.")
+        opens("a-l-instant", "à l'instant", "Il sort à l'instant.")
+        leaves("a-l-instant", "Il est arrivé à l'instant où je partais.", "À l'instant même où il sort, il pleut.")
+        opens("a-l-ancienne", "à l'ancienne", "On vend du pain à l'ancienne.")
+        leaves("a-l-ancienne", "Rendez-vous à l'ancienne gare.", "La nouvelle école ressemble à l'ancienne.")
+        opens("a-la-carte", "à la carte", "On peut manger à la carte.")
+        leaves("a-la-carte", "Regardez à la carte du restaurant.", "Il a droit à la carte bancaire.")
+        opens("a-vendre", "à vendre", "La maison est à vendre.", "Il a un vélo à vendre.")
+        leaves("a-vendre", "Il songe à vendre sa maison.", "Elle passe son temps à vendre des fleurs.")
+        opens("a-louer", "à louer", "C'est à louer.")
+        leaves("a-louer", "On pense à louer une voiture.")
+        opens("ca-arrive", "ça arrive", "Ne t'en fais pas, ça arrive.", "Ça ne fait rien, ça arrive à tout le monde.")
+        leaves("ca-arrive", "Il faut que ça arrive vite.", "Ça arrive demain par la poste.")
+        opens("de-dos", "de dos", "Je l'ai vu de dos.")
+        leaves("de-dos", "J'ai mal de dos.")
+        leaves("de-profil", "Elle a changé sa photo de profil.")
+        opens("autre-chose", "autre chose", "Vous voulez autre chose ?")
+        opens("autre-chose", "autre chose", "Parlons d'autre chose.")
+        leaves("autre-chose", "C'est une autre chose à faire.")
+        leaves("de-retour", "J'ai perdu mon billet de retour.")
+        leaves("en-liquide", "La glace se transforme en liquide.")
+        leaves("demander-en-mariage", "Il a fait sa demande en mariage.")
+        leaves("entre-nous", "L'un d'entre nous doit rester.")
+        opens("a-temps", "à temps", "Il est arrivé à temps.")
+        leaves("a-temps", "Elle travaille à temps plein.")
+        leaves("dans-tous-les-sens", "Il est grand dans tous les sens du terme.")
+        leaves("sur-le-moment", "Elle insiste sur le moment où il est parti.")
+        leaves("pour-commencer", "Il est trop tard pour commencer le travail.")
+        leaves("d-un-seul-coup", "Il l'a tué d'un seul coup d'épée.")
+        leaves("avant-tout", "Elle est arrivée avant tout le monde.")
+        leaves("du-moins", "Ils sont rangés du moins cher au plus cher.")
+        leaves("sans-faute", "Une dictée sans faute d'orthographe.")
+        leaves("a-l-arret", "On se retrouve à l'arrêt de bus.")
+        leaves("en-ordre", "Rangez les noms en ordre alphabétique.")
+        leaves("mettre-en-garde", "La police l'a mis en garde à vue.")
+        opens("le-plus-souvent", "le plus souvent", "Il vient le plus souvent à pied.")
+        leaves("le-plus-souvent", "Tu devrais m'appeler plus souvent.")
+        opens("l-autre-jour", "l'autre jour", "Je l'ai croisé l'autre jour.")
+        leaves("l-autre-jour", "On se verra un autre jour.")
+        leaves("de-passage", "J'ai reçu un avis de passage.")
+        opens("au-soleil", "au soleil", "Le chat dort au soleil.")
+        leaves("au-soleil", "On a dîné au soleil couchant.")
+        opens("au-cours-de", "au cours de", "Il a plu au cours de la nuit.")
+        leaves("au-cours-de", "Je n'ai rien compris au cours de physique.")
+        opens("en-fin-de", "en fin de", "Il passe en fin de journée.")
+        leaves("avant-tout", "Demandez un devis avant tout achat.")
+        opens("comme-ca", "comme ça", "Laisse comme ça.")
+        leaves("comme-ca", "Comme ça fait longtemps !")
+        leaves("a-la-une", "À la une, à la deux, à la trois !")
+        opens("de-retour", "de retour", "Elle est de retour en France.")
+        leaves("de-retour", "Il n'y aura pas de retour en arrière.")
+        opens("par-la", "par là", "Passe par là.")
+        leaves("par-la", "Il y a des fleurs par-ci, par-là.")
+        opens("bon-sens", "bon sens", "Elle a du bon sens.")
+        leaves("bon-sens", "Il a un bon sens de l'humour.", "Tourne-le dans le bon sens.")
+        opens("du-moins", "du moins", "Il est parti, du moins je crois.")
+        leaves("du-moins", "Il y a du plus et du moins.")
+        opens("sortir-avec", "sortir avec", "Il lui a demandé de sortir avec lui.")
+        leaves("sortir-avec", "Je sors avec des copains ce soir.", "C'est une sortie avec l'école.")
+        opens("jeu-d-enfant", "jeu d'enfant", "C'est un jeu d'enfant.")
+        leaves("jeu-d-enfant", "Ce sont des jeux d'enfants.")
+        opens("pour-commencer", "Pour commencer", "Pour commencer, une soupe.", "Attendez. Pour commencer, une question.", "Pour commencer je voudrais vous remercier.")
+        opens("pour-commencer", "pour commencer", "Qu'est-ce que vous prenez pour commencer ?")
+        leaves("pour-commencer", "Il est trop tard pour commencer.", "Tu es prêt pour commencer ?")
+        opens("avant-tout", "avant tout", "C'est avant tout affaire de goût.")
+        opens("comme-ca", "Comme ça", "Comme ça nous serons prêts.", "Comme ça vous saurez tout.")
+        leaves("comme-ca", "Fais comme ça te plaît.", "Comme ça nous arrange.")
+        opens("par-erreur", "par erreur", "J'ai pris par erreur des gants.")
+        leaves("par-erreur", "Il l'a fait par erreur de jugement.")
+        opens("sans-probleme", "sans problème", "On passe sans problème du français à l'anglais.")
+        opens("maintenant-que", "maintenant que", "Tout va mieux maintenant que tu es là.")
+        leaves("maintenant-que", "C'est maintenant que ça commence.")
+        opens("a-l-arret", "à l'arrêt", "Le train est à l'arrêt.")
+        leaves("a-l-arret", "Tourne à gauche à l'arrêt.", "Descendez à l'arrêt prochain.")
+        opens("a-la-perfection", "à la perfection", "Elle danse à la perfection.")
+        leaves("a-la-perfection", "Ces exercices servent à la perfection de l'esprit.")
+        leaves("en-jeu", "Il l'a adapté en jeu vidéo.")
+        leaves("a-l-occasion", "On se voit à l'occasion de la fête.")
         opens("loin-de-la", "loin de là", "Il n'est pas bête, loin de là.")
         leaves("loin-de-la", "Il habite loin de là.")
         opens("fr-pas-de-bol", "pas de bol", "Le bus est parti, pas de bol !", "C'est vraiment dommage, pas de bol.")

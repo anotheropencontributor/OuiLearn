@@ -26,8 +26,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -35,6 +33,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableIntState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -60,22 +59,23 @@ import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.ListBesidePage
-import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.PLACE_INSET
 import app.ouilearn.ui.components.PageScaffold
-import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.ScrollToTopOnReselect
 import app.ouilearn.ui.components.StartedBar
 import app.ouilearn.ui.components.StillReading
+import app.ouilearn.ui.components.TILE_GAP
 import app.ouilearn.ui.components.TabPageList
 import app.ouilearn.ui.components.Tile
 import app.ouilearn.ui.components.TileGrid
+import app.ouilearn.ui.components.TileGridRow
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.pressInList
 import app.ouilearn.ui.components.readAs
 import app.ouilearn.ui.components.tabPageBottom
+import app.ouilearn.ui.components.tileFit
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.res.Res
@@ -92,7 +92,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.distinctUntilChangedBy
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
@@ -137,33 +136,26 @@ fun TopicsScreen(onBack: () -> Unit, onOpen: (String) -> Unit, pane: @Composable
     }
 }
 
+/** Only the rows on the screen are built, so that the page comes back as fast as it left. */
 @Composable
 private fun TopicTiles(topics: List<Topic>, ui: TopicsUi, at: MutableIntState, onOpen: (String) -> Unit) {
-    val scroll = rememberScrollState()
-    LaunchedEffect(scroll) {
-        // The tiles have a height only once they are laid out.
-        val _ = snapshotFlow { scroll.viewportSize }.first { it > 0 }
-        fun height() = scroll.maxValue + scroll.viewportSize
-        // Rounded up, or the count below would land on the topic before, a further one at each turn.
-        if (scroll.value == 0 && at.intValue > 0) scroll.scrollTo((height() * at.intValue + topics.size - 1) / topics.size)
-        snapshotFlow { scroll.value }.collect { at.intValue = it * topics.size / height() }
-    }
-    ScrollToTopOnReselect(scroll)
-    ScrollCueBox(
-        state = scroll,
-        fadeColor = MaterialTheme.colorScheme.background,
-        modifier = Modifier.fillMaxSize(),
-        bottomInset = LocalTabBarClearance.current,
-    ) {
-        BoxWithConstraints {
-            val columns = (maxWidth / TILE_WIDTH).toInt().coerceIn(2, 4)
-            Column(
-                Modifier.fillMaxSize().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, bottom = tabPageBottom(Spacing.xl)),
-                verticalArrangement = Arrangement.spacedBy(Spacing.l),
-            ) {
-                Text(stringResource(Res.string.topics_intro), style = MaterialTheme.typography.bodyMedium)
-                TopicGrid(topics, ui, columns, onOpen)
+    val names = topics.map { fr(it.title(frenchUi())) }
+    val chosen = if (topics.any { it.id in ui.inFocus }) listOf(stringResource(Res.string.topics_focused)) else emptyList()
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val fit = tileFit(names, chosen, maxWidth - Spacing.l * 2, columns = (maxWidth / TILE_WIDTH).toInt().coerceIn(2, 4), TOPIC_LINES)
+        val columns = fit?.columns ?: 1
+        // The intro is the first item. In another number of columns, the same place is another row.
+        val list = key(columns) { rememberLazyListState(if (at.intValue == 0) 0 else 1 + at.intValue / columns) }
+        LaunchedEffect(list) {
+            snapshotFlow { (list.firstVisibleItemIndex - 1).coerceAtLeast(0) }.collect { row ->
+                // The topic it came with stays while its row is at the top, or each change of columns would go back to the start of a row.
+                if (at.intValue / columns != row) at.intValue = row * columns
             }
+        }
+        ScrollToTopOnReselect(list)
+        TabPageList(list, PaddingValues(start = Spacing.l, end = Spacing.l, bottom = tabPageBottom(Spacing.xl)), Arrangement.spacedBy(TILE_GAP)) {
+            item { Text(stringResource(Res.string.topics_intro), Modifier.padding(bottom = Spacing.l - TILE_GAP), style = MaterialTheme.typography.bodyMedium) }
+            items(topics.chunked(columns), key = { it.first().id }) { row -> TileGridRow(row.map { topicTile(it, ui, onOpen) }, fit) }
         }
     }
 }
@@ -171,26 +163,30 @@ private fun TopicTiles(topics: List<Topic>, ui: TopicsUi, at: MutableIntState, o
 /** [topics] as tiles, [columns] to a row. */
 @Composable
 internal fun TopicGrid(topics: List<Topic>, ui: TopicsUi, columns: Int, onOpen: (String) -> Unit) {
-    val french = frenchUi()
-    val inFocus = stringResource(Res.string.topics_focused)
     TileGrid(
-        topics.map { topic ->
-            val count = ui.counts[topic.id]
-            Tile(
-                icon = topicIcon(topic.id),
-                name = fr(topic.title(french)),
-                line = count?.let { startedShort(it) },
-                spoken = count?.let { startedInWords(it) },
-                progress = count?.progress,
-                chosen = inFocus.takeIf { topic.id in ui.inFocus },
-            ) { onOpen(topic.id) }
-        },
+        topics.map { topicTile(it, ui, onOpen) },
         columns = columns,
-        nameLines = 2,
-        // As many as a tall phone shows. The others would hold the page up.
+        nameLines = TOPIC_LINES,
+        // As many as a tall screen shows. The others would hold the page up.
         rows = 7,
     )
 }
+
+@Composable
+private fun topicTile(topic: Topic, ui: TopicsUi, onOpen: (String) -> Unit): Tile {
+    val count = ui.counts[topic.id]
+    return Tile(
+        icon = topicIcon(topic.id),
+        name = fr(topic.title(frenchUi())),
+        line = count?.let { startedShort(it) },
+        spoken = count?.let { startedInWords(it) },
+        progress = count?.progress,
+        chosen = if (topic.id in ui.inFocus) stringResource(Res.string.topics_focused) else null,
+    ) { onOpen(topic.id) }
+}
+
+/** How many lines a topic's name may take in its tile. */
+private const val TOPIC_LINES = 2
 
 /** The room a tile gets where there is space for more than two beside each other. */
 private val TILE_WIDTH = 190.dp

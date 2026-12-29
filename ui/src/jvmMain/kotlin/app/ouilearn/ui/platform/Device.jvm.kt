@@ -45,8 +45,14 @@ import java.util.TimeZone
 @Composable
 actual fun appVersion(): String = System.getProperty("ouilearn.version") ?: "dev"
 
-// Java still has the Mac's old name, Mac OS X.
-actual fun systemName(): String = "${System.getProperty("os.name").replace("Mac OS X", "macOS")} ${System.getProperty("os.version")}"
+actual fun systemName(): String = system
+
+// Kept, since pages ask each time they are drawn and Linux has it in files. Java still has the Mac's old name, Mac OS X.
+private val system: String by lazy {
+    val name = System.getProperty("os.name")
+    val version = System.getProperty("os.version")
+    if (name == "Linux") linuxSystem(version) else "${name.replace("Mac OS X", "macOS")} $version"
+}
 
 @Composable
 actual fun rememberSystemSettings(): SystemSettings = remember { ComputerSettings() }

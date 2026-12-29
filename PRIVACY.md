@@ -12,9 +12,11 @@ Your study progress, your review history, your notes, the texts you added to Rea
 
 A word, a text, or a routine that you share to OuiLearn before setup is finished is kept on your device until it opens after setup. It isn't in the backups OuiLearn makes.
 
-The words you open to read about them, for example from a search, from Browse, or in a text, are kept in a list on your device for one week, so you can go back to them. Under **Settings → General → Keep looked-up words** you can keep them until you clear them, or not at all, which deletes the list. You can also remove one word or clear the list on its own page, and a reset deletes it. The list isn't in the backups OuiLearn makes, in what you share, or in the device backups of Android and iOS.
+The words you open to read about them, for example from a search, from Browse, or in a text, are kept in a list on your device, called **History**, for one week, so you can go back to them. Under **Settings → General → Keep the history of looked-up words** you can keep them until you clear them, or not at all, which deletes the list. You can also remove one word or clear the list on its own page, and a reset deletes it. The list isn't in the backups OuiLearn makes, in what you share, or in the device backups of Android and iOS.
 
 What you write on a page and haven't saved yet, such as a card, a text, a list of words, or a pasted routine, is kept on your device as a draft, so you don't lose it if the app closes. It goes when you save it or throw it away, and with a reset. Drafts aren't in the backups OuiLearn makes, in what you share, or in the device backups of Android and iOS.
+
+Before a backup is restored, OuiLearn saves a copy of the progress it replaces on your device, so you can go back to it under **Settings → Backups and data**. A copy holds what a backup holds, and isn't encrypted. OuiLearn keeps up to five, and a reset deletes them. They aren't in the backups OuiLearn makes, in what you share, or in the device backups of Android and iOS.
 
 ## Backups
 
@@ -41,7 +43,7 @@ OuiLearn gives the French to be read, which can come from your own cards or text
 
 ## Problem reports and suggestions
 
-These buttons open a pre-filled issue on GitHub in your browser. Its address carries what you typed, the name of the card or page you are reporting, the app's version, and the name and version of your system, so GitHub receives those when the page opens. A report never has a text you added to Reading in it. The issue is public once you submit it from your GitHub account. Until then, nothing is posted.
+These buttons open a pre-filled issue on GitHub in your browser. Its address carries what you typed, the name of the card or page you are reporting, the app's version, the store or package your copy came from, and the name and version of your system, so GitHub receives those when the page opens. On Linux, the system is your distribution, its desktop, and whether it runs on Wayland or X11. **Report a bug** adds the size of OuiLearn's window and of its text, and the language of its interface. You see all of this in the issue and can delete any of it there. A report never has a text you added to Reading in it. The issue is public once you submit it from your GitHub account. Until then, nothing is posted.
 
 In a copy from Google Play or the Microsoft Store, **Rate OuiLearn** under **Settings → Help and about** opens the app's page in that store. So does the card that Settings shows once, after you have used the app for a week. OuiLearn passes on nothing but the address of that page. A rating or a review is between you and the store, and is public there.
 

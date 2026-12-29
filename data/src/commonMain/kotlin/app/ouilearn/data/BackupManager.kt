@@ -64,11 +64,36 @@ class BackupManager<F>(
      *
      * Returns false when it lacks the latest changes, because the device can't save them.
      */
-    suspend fun export(target: F, password: CharArray?): Boolean = withContext(Dispatchers.IO + NonCancellable) {
+    suspend fun export(target: F, password: CharArray?): Boolean =
+        write(password) { _, bytes -> files.write(target, bytes) }
+
+    /**
+     * Saves the progress here in [copies], for a restore that is about to replace it. Null when there
+     * is nothing to go back to: once the app is set up, the learner's settings are reason enough.
+     *
+     * @throws CopyNotSavedException when not all of it could be saved.
+     */
+    internal suspend fun saveCopy(copies: RestoreCopies): RestoreCopy? {
+        var copy: RestoreCopy? = null
+        val complete = try {
+            if (!settings.current().onboarded && !hasProgress()) return null
+            write(password = null, compress = true) { backup, bytes -> copy = copies.save(backup.cards.filter { it.isStarted }.distinctBy { it.entryId }.size, bytes) }
+        } catch (e: Exception) {
+            if (e is CancellationException) throw e
+            throw CopyNotSavedException(e)
+        }
+        if (!complete) {
+            copy?.let(copies::delete)
+            throw CopyNotSavedException()
+        }
+        return copy
+    }
+
+    private suspend fun write(password: CharArray?, compress: Boolean? = null, save: (Backup, ByteArray) -> Unit): Boolean = withContext(Dispatchers.IO + NonCancellable) {
         deckReady.first { it }
         val complete = !progress.writer.unsaved.value || progress.writer.retry()
         var notes = LearnerNotes()
-        val bytes = try {
+        val (backup, bytes) = try {
             val exportedSettings = settings.export()
             val exportedLessons = progress.lessons.export()
             val exportedMarks = progress.lessons.exportMarks()
@@ -96,11 +121,11 @@ class BackupManager<F>(
                     version = Backup.versionFor(notes.free),
                 )
             }
-            codec.encode(backup, password, compress = settings.current().compressBackups)
+            backup to codec.encode(backup, password, compress ?: settings.current().compressBackups)
         } finally {
             password?.fill(' ')
         }
-        files.write(target, bytes)
+        save(backup, bytes)
         // Only now, because these texts may come back changed. A backup that is written is a good one even
         // if this fails, on a full phone say: at worst a note then comes back a second time.
         try {
@@ -167,8 +192,14 @@ class BackupManager<F>(
         password: CharArray?,
         replaced: () -> Unit = {},
         finish: suspend () -> Boolean = { true },
-    ): Int = withContext(Dispatchers.IO) {
-        val backup = decode(source, password)
+    ): Int = import(readBackup(source, password), replaced, finish)
+
+    internal suspend fun readBackup(source: F, password: CharArray?): Backup = withContext(Dispatchers.IO) { decode(source, password) }
+
+    internal suspend fun readBackup(copies: RestoreCopies, copy: RestoreCopy): Backup = withContext(Dispatchers.IO) { codec.decode(copies.open(copy), null) }
+
+    /** The same with a [backup] that has been read. */
+    internal suspend fun import(backup: Backup, replaced: () -> Unit, finish: suspend () -> Boolean): Int = withContext(Dispatchers.IO) {
         // Bundled cards install in the background on first launch; restoring before that would
         // find no entries for most of the progress.
         deckReady.first { it }

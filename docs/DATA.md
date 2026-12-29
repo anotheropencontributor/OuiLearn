@@ -58,6 +58,7 @@ The tests that enforce this are listed at the end of the page.
 | Whether Android has asked to allow notifications (`asked`, from 2.1.0) | `notifications.xml` (SharedPreferences) | No | No |
 | The words looked up lately, the last one first (`words`, from 2.1.0: a JSON list, each with its `kind`, `Card`, `Grammar`, or `Glossary`, its `word`, a card's id or the term, a glossary word's `gloss`, and `at`, when it was opened, in milliseconds). How long they stay is the setting `look_ups_kept` (`None`, `Week`, or `UntilCleared`) | `looked_up.xml` (SharedPreferences) | No | No |
 | What is written on a page and not saved yet, from 2.1.0 (`drafts`: a JSON list of up to 20, each with its `id`, its `kind`, `Card`, `Text`, `List`, or `Routine`, `of`, the ID of the card or text it changes, `given`, what the page opened with, its `name`, the page's `fields`, `base`, those of the saved card or text it grew from, `changedAt`, in milliseconds, and `left`, whether the learner left the page) | `form_drafts.xml` (SharedPreferences) | No | No |
+| The progress there was before a restore, from 2.2.0 ([below](#the-copy-made-before-a-restore)) | `ouilearn-before-restore-….ouilearn` in the folder for files that aren't backed up | No | No |
 | Interface language | Android's own setting from Android 13, `app_language.xml` before | No | No |
 
 ### Earlier versions of the database
@@ -74,9 +75,9 @@ Up to 1.0.0-rc.11, the lesson scores, missed genders, and practice counts were k
 - Cards that are new, unflagged, and without a priority, since that is how every card starts.
 - The sorting history, which only lets the learner undo their last 50 sorts on this device. A restore clears it.
 - Places in texts, a bookmark on this device. A restore or a reset clears them.
-- The list of looked-up words, which is about this device and is no progress. A restore leaves it alone, except that a word whose card is gone leaves the list, then and at each start. A restore leaves its setting alone too. Otherwise a backup made before the learner turned the list off would turn it on again. A reset clears both.
+- The history of looked-up words, which is about this device and is no progress. A restore leaves it alone, except that a word whose card is gone leaves the list, then and at each start. A restore leaves its setting alone too. Otherwise a backup made before the learner turned the list off would turn it on again. A reset clears both.
 - The drafts of cards, texts, lists, and routines ([below](#drafts)). The learner hasn't saved them yet, and on another device they would turn up beside what was saved since. A restore leaves them alone, since the page they were written on is still there. A reset clears them.
-- Settings about the device: the installed deck versions, the automatic backup toggle, its folder, the tag in its file names, the time of the last automatic backup, and how long looked-up words are kept.
+- Settings about the device: the installed deck versions, the automatic backup toggle, its folder, the tag in its file names, the time of the last automatic backup, and how long the history of looked-up words is kept.
 
 ### Android's device backup
 
@@ -193,6 +194,7 @@ A beta adds `-beta` to the folder's name, also when `ouilearn.data` points it el
 | Held while the app is open, so a second copy doesn't open the same data | `.lock` |
 | SQLite's library, only where the temporary folder runs no programs | `libsqliteJni.so`, `sqliteJni.dll`, or `libsqliteJni.dylib` |
 | A damaged database that was set aside, and the notes that go with it ([above](#when-the-database-is-damaged)) | `ouilearn-damaged-<date>.db`, `damage-seen`, `damage-moving` |
+| The progress there was before a restore, from 2.2.0 ([above](#the-copy-made-before-a-restore)) | `ouilearn-before-restore-<time>-<words>.ouilearn` |
 | Only while a database is made from a damaged one | `ouilearn-rescuing.db`, `ouilearn-rescued.db` |
 
 The small `.json` files are read once and rewritten whole on every change (`FileKeyValueStore`). A damaged file starts empty. One that is there and can't be read, as while another program holds it, is left as it is until the next start, and what changes meanwhile is lost when the app closes. A change that can't be written, on a full disk for instance, stays in memory and goes out with the next write. None of these stops the screen that asked.
@@ -201,7 +203,7 @@ Backups are the same files on both, so a backup from a phone restores on a compu
 
 ## iPhone and iPad
 
-The iPhone and iPad app (see [IOS.md](IOS.md)) keeps the same data in `Library/Application Support/OuiLearn` inside the app, a folder that is included in the device's iCloud and computer backups. It holds `ouilearn.db`, `settings.preferences_pb`, and the small `.json` files, with the names and keys the desktop uses. `looked_up.json` and `form_drafts.json` are in a folder of their own there, `device`, which is marked to be left out of the device's backups (`deviceFolder`). Backups are the same files as everywhere else.
+The iPhone and iPad app (see [IOS.md](IOS.md)) keeps the same data in `Library/Application Support/OuiLearn` inside the app, a folder that is included in the device's iCloud and computer backups. It holds `ouilearn.db`, `settings.preferences_pb`, and the small `.json` files, with the names and keys the desktop uses. `looked_up.json`, `form_drafts.json`, and the copies made before a restore are in a folder of their own there, `device`, which is marked to be left out of the device's backups (`deviceFolder`). Backups are the same files as everywhere else.
 
 | What | Where |
 | --- | --- |
@@ -394,6 +396,20 @@ The settings are in another file than the cards, so a restore puts the backup's 
 If the app is closed in between, the next start compares the two times before any page reads the settings (`SettingsRepository.finishRestore`). When they are the same, the cards are in and the settings are taken. Otherwise the cards never changed, and the settings stay too. If there is no room for the settings then, the app tries again until there is, and what the learner changes meanwhile is saved after them. A device with no room for the restore keeps everything as it was, and the message says so (`RestoreNotSavedException`).
 
 A restore replaces all progress except notes. Notes that the backup doesn't have stay, and the message after it says how many. Notes deleted since the backup come back. The learner's own cards that the backup doesn't have go, as before, and a note on one of them becomes a free note under the card's word. If a later restore brings the card back with that note, the free one goes again, unless something was added to it.
+
+#### The copy made before a restore
+
+`RestoreCopies` keeps what a restore replaces, as an ordinary backup without a password, always compressed. The name is `ouilearn-before-restore-<time>-<words>.ouilearn`, with the time in milliseconds and the number of words started. The copies are in the folder where a damaged database is set aside, so Android's and iOS's own backups leave them out.
+
+- The backup is read first. A wrong password or a file that is no backup leaves no copy.
+- The copy is written under another name and gets its own once it is whole. Once the app is set up, there is always one, since the settings are replaced too. During setup there is one only if progress from before is there.
+- If the copy can't be saved, or lacks changes that are still waiting for room, the restore doesn't begin (`CopyNotSavedException`). The learner can then restore without one.
+- If the restore itself finds no room, nothing was changed and the copy goes again. If the app is closed in between, or the restore fails for another reason, the copy stays.
+- Five stay. When there are more, the oldest that isn't the first of its day goes, and only then the oldest of all. Someone who tries several backups in a row keeps what they had before the first. The copy just made always stays.
+- Going back to a copy follows the rules of a restore, notes included, so notes that came with the restored backup stay.
+- A reset makes no copy, since it is there to erase everything, and deletes those there are.
+
+#### Taking only the notes
 
 `Notes.take` brings in the notes of a backup and nothing else. A note deleted here after the backup's text was written stays deleted, and one on a word that isn't here is left out and counted. `Notes.preview` counts the same without changing anything. Reset deletes every note.
 

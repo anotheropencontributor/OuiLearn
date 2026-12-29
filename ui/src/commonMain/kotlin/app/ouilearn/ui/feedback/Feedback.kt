@@ -13,9 +13,17 @@ package app.ouilearn.ui.feedback
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.IntSize
 import app.ouilearn.core.deck.Entry
+import app.ouilearn.ui.components.interfaceLocale
+import app.ouilearn.ui.frenchUi
+import app.ouilearn.ui.platform.InstalledFrom
 import app.ouilearn.ui.platform.appVersion
+import app.ouilearn.ui.platform.installedFrom
 import app.ouilearn.ui.platform.systemName
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.problem_example
@@ -31,6 +39,7 @@ import app.ouilearn.ui.res.problem_translation
 import app.ouilearn.ui.res.problem_wrong_answer
 import app.ouilearn.ui.res.problem_wrong_word
 import org.jetbrains.compose.resources.StringResource
+import kotlin.math.roundToInt
 
 /** [label] is shown to the learner in their language; [english] goes into the issue for the maintainer. */
 enum class CardProblem(val label: StringResource, val english: String) {
@@ -71,10 +80,11 @@ enum class CardProblem(val label: StringResource, val english: String) {
 
 /**
  * Opens a GitHub issue, filled in, in the browser: the learner adds what they like and sends it
- * from their own account. [open] opens a web address; [environment] names the app's version and
- * the system, for the maintainer.
+ * from their own account. [open] opens a web address; [environment] names the app's version, where
+ * this copy came from, and the system, for the maintainer. [display] is asked when a bug is reported,
+ * and says how large the window and its text are and which language the interface is in.
  */
-class Feedback(private val open: (String) -> Unit, private val environment: String) {
+class Feedback(private val open: (String) -> Unit, private val environment: String, private val display: () -> String) {
     fun reportCard(entry: Entry, problem: CardProblem, comment: String) =
         reportItem("Card", entry.term, entry.id, problem.english, comment)
 
@@ -101,6 +111,7 @@ class Feedback(private val open: (String) -> Unit, private val environment: Stri
             appendLine(details.ifBlank { if (featureRequest) "_Describe your idea._" else "_Describe what happened and how to reproduce it._" })
             appendLine()
             append(environment)
+            if (!featureRequest) append("\n${display()}")
         }
         open(issueUrl(title, body, if (featureRequest) "enhancement" else "bug"))
     }
@@ -137,9 +148,27 @@ class Feedback(private val open: (String) -> Unit, private val environment: Stri
 @Composable
 fun rememberFeedback(): Feedback {
     val uriHandler = LocalUriHandler.current
-    val version = appVersion()
-    return remember(uriHandler, version) {
-        // No browser is not worth a crash: the report just doesn't open.
-        Feedback({ url -> val _ = runCatching { uriHandler.openUri(url) } }, "OuiLearn $version · ${systemName()}")
+    val app = appAndSystem(appVersion(), installedFrom(), systemName())
+    val window = LocalWindowInfo.current
+    val density = LocalDensity.current
+    val language = if (!frenchUi()) "English" else if (interfaceLocale().region == "CA") "French (Québec)" else "French (France)"
+    return remember(uriHandler, app, window, density, language) {
+        Feedback(
+            // No browser is not worth a crash: the report just doesn't open.
+            open = { url -> val _ = runCatching { uriHandler.openUri(url) } },
+            environment = app,
+            display = { displayed(window.containerSize, density, language) },
+        )
     }
+}
+
+internal fun appAndSystem(version: String, from: InstalledFrom?, system: String): String =
+    "OuiLearn $version" + (from?.let { " (${it.english})" } ?: "") + " · $system"
+
+/** The window in the screen's pixels and in the units the pages are laid out in, which come from [density]. */
+internal fun displayed(window: IntSize, density: Density, language: String): String {
+    val width = (window.width / density.density).roundToInt()
+    val height = (window.height / density.density).roundToInt()
+    val text = (density.fontScale * 100).roundToInt()
+    return "Window ${window.width} × ${window.height} px, $width × $height dp · Text $text% · Interface in $language"
 }

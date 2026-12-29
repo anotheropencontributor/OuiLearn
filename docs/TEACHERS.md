@@ -23,7 +23,7 @@ OuiLearn is a free app for English speakers learning French, from beginner to ad
 
 <p>
 <img src="images/guides/today-phone.png" width="230" alt="Today on a phone: the cards to study, then a routine named French 102, winter, with a text to read, verbs, and a lesson">
-<img src="images/guides/today-computer.png" width="600" alt="Today on a computer: the cards and the routine side by side, with tiles for practice under them">
+<img src="images/guides/today-computer.png" width="600" alt="Today on a computer: the cards, the next step, and the routine side by side, with tiles for practice under them">
 </p>
 
 | Page | What is there |

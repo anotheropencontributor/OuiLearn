@@ -143,6 +143,11 @@ class GoalStreakTest {
         for (goal in listOf(5, 1)) {
             settings.update { it.copy(dailyGoal = goal) }
             assertEquals(met, stats.overview().first().goalDays)
+            val week = stats.daysStudied().first()
+            assertEquals(met, week.goalDays)
+            assertEquals(3, week.streak)
+            assertEquals(met + today.minus(4, DateTimeUnit.DAY), week.studied)
+            assertEquals(today.minus(4, DateTimeUnit.DAY), week.first)
         }
     }
 

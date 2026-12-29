@@ -721,13 +721,18 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         val wide = !exists(Res.string.topics_intro)
         capture("topics")
         val health = hasText(if (language.startsWith("fr")) "Santé" else "Health", substring = true) and hasClickAction()
+        // Large text leaves it below the screen, where it isn't built yet.
+        compose.onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(health)
+        idle()
         compose.onAllNodes(health).onFirst().performSemanticsAction(SemanticsActions.OnClick)
         idle()
         waitFor(Res.string.topics_practice_counts)
         capture("topic")
         scrollCapture("topic", 1)
         if (!wide) {
-            backUntil(Res.string.topics_intro)
+            back()
+            compose.onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToIndex(0)
+            waitFor(Res.string.topics_intro)
             scrollCapture("topics", 3)
         }
         back()

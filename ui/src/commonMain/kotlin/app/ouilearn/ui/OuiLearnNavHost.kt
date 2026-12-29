@@ -88,6 +88,7 @@ import androidx.compose.ui.unit.toSize
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.compose.currentStateAsState
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
 import androidx.navigation.NavDestination.Companion.hasRoute
@@ -113,6 +114,7 @@ import app.ouilearn.ui.components.LocalPagePlace
 import app.ouilearn.ui.components.LocalPagesPlace
 import app.ouilearn.ui.components.PageKeys
 import app.ouilearn.ui.components.LocalShowShortcuts
+import app.ouilearn.ui.components.LocalTabVisit
 import app.ouilearn.ui.components.TabBarScroll
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.PageColumn
@@ -136,7 +138,9 @@ import app.ouilearn.ui.notes.KeepTextDialog
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.notes.NotReadDialog
 import app.ouilearn.ui.notes.rememberOpenNotes
+import app.ouilearn.ui.platform.BackHandler
 import app.ouilearn.ui.platform.hasHardwareKeyboard
+import app.ouilearn.ui.platform.pointsWithMouse
 import app.ouilearn.ui.platform.rememberCloseApp
 import app.ouilearn.ui.platform.rememberSystemBack
 import app.ouilearn.ui.platform.screenReaderOn
@@ -207,6 +211,8 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     var settingsFolder by rememberSaveable { mutableStateOf<String?>(null) }
     // How often each tab was tapped while already open, which takes it back to its top.
     var reselectTicks by remember { mutableStateOf(List(5) { 0 }) }
+    // How often Browse was opened from another tab. Saved, since the place saved for its page belongs to one visit.
+    var browseVisits by rememberSaveable { mutableIntStateOf(0) }
     var barSize by remember { mutableStateOf(IntSize.Zero) }
     // Where each tab sits in the sidebar, so the tour can point at it.
     val sidebarTabs = remember { mutableStateMapOf<Int, Rect>() }
@@ -235,6 +241,8 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     // Page Up, Page Down, Home and End, for whatever a screen leaves them to.
     val pageKeys = remember { PageKeys() }
     val pageScope = androidx.compose.runtime.rememberCoroutineScope()
+    /** Runs [change], which opens or leaves a page, once the page in front is in place or on its way: see [onceSlidIn]. */
+    fun onceSlidIn(change: () -> Unit) = nav.currentBackStackEntry?.onceSlidIn(pageScope, change) ?: change()
     SideEffect { pageKeys.dispatch = { keyHandlers.handle(it) || pageKeys.handle(it, pageScope, animate) } }
     val rootFocus = remember { FocusRequester() }
     var rootHasFocus by remember { mutableStateOf(false) }
@@ -271,7 +279,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         // The tab a page was opened from takes it back to that tab's own page.
         if (tab.route != TodayRoute && nav.popBackStack(tab.route, inclusive = false)) return true
         if (isOpen(tabs[TAB_BROWSE])) {
-            // What was open inside Browse goes, and only its own page is kept, with the place it was scrolled to.
+            // What was open inside Browse goes, and only its own page is kept.
             nav.popBackStack(BrowseRoute, inclusive = false)
         } else {
             // The search, or another page of Browse, opened over a different tab goes now, rather than being
@@ -279,6 +287,8 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             while (nav.currentDestination?.let(::inBrowse) == true) if (!nav.popBackStack()) break
             if (nav.currentDestination?.let(tab.matches) == true) return true
         }
+        // Browse starts at its top, as someone who comes back to it is usually after something else.
+        if (tab.route == BrowseRoute) browseVisits++
         nav.navigate(tab.route) {
             popUpTo<TodayRoute> { saveState = true }
             launchSingleTop = true
@@ -286,12 +296,13 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         }
         return true
     }
-    fun goToTab(tab: Tab) {
+    fun goToTabNow(tab: Tab) {
         settingsFolder = null
         val from = nav.currentBackStackEntry
         val marked = tabShown(from?.destination).takeIf { it >= 0 } ?: lastTab
         if (changeTab(tab)) tabChange = TabChange(from?.id, nav.currentBackStackEntry?.id, step = if (marked < 0) 0 else tabs.indexOf(tab) - marked)
     }
+    fun goToTab(tab: Tab) = onceSlidIn { goToTabNow(tab) }
 
     // On a laptop-wide window the sidebar stays on every screen once setup is done: full on the five
     // pages, folded to its icons on the rest. Its widths are fixed, so pages never shift while it moves.
@@ -382,7 +393,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         if (touring) tourPage.intValue = tourPageAbout(index, tourPage.intValue)
         goToTab(tabs[index])
     }
-    fun openSearch() {
+    fun openSearch() = onceSlidIn {
         // Over whatever is open, so that going back returns there.
         if (nav.currentDestination?.hasRoute<SearchRoute>() == true) searchTicks++ else nav.navigate(SearchRoute)
     }
@@ -411,24 +422,31 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     }
     LaunchedEffect(rootHasFocus) { if (!rootHasFocus) rootTakesFocus() }
 
+    /** With [leave] to try first when the page is left, which says whether it did. */
     fun navigatorFor(back: NavBackStackEntry, here: Any, leave: (() -> Boolean)? = null) = object : Navigator {
         override fun open(route: Any) = back.onceSlidIn(pageScope) { nav.push(back, here, route) }
 
         override val linked = back.linked(here)
 
-        override fun leaveLinks() {
-            if (nav.currentBackStackEntry?.id != back.id) return
-            repeat(linked) { nav.popBackStack() }
+        override fun leaveLinks() = back.onceSlidIn(pageScope) {
+            if (nav.currentBackStackEntry?.id == back.id) repeat(linked) { nav.popBackStack() }
         }
 
-        override fun close(): Boolean = leave?.invoke() ?: nav.pop(back)
+        override fun close(): Boolean {
+            if (nav.currentBackStackEntry?.id != back.id) return false
+            // Leaving can wait a turn, and a second tap may come before it.
+            back.onceSlidIn(pageScope) { if (leave?.invoke() != true) nav.pop(back) }
+            return true
+        }
 
         override fun replace(route: Any) = back.onceSlidIn(pageScope) {
             if (nav.currentBackStackEntry?.id == back.id) nav.navigate(route) { popUpTo(back.destination.id) { inclusive = true } }
         }
 
-        override fun showTab(index: Int) {
-            goToTab(tabs[index])
+        override fun showTab(index: Int) = onceSlidIn { showTabNow(index) }
+
+        private fun showTabNow(index: Int) {
+            goToTabNow(tabs[index])
             // A tab comes back with the page it was left on, such as a text in Learn, which would cover
             // the one asked for. A half-written card or text stays.
             val writing = runCatching { nav.getBackStackEntry<EditRoute>() }.isSuccess || runCatching { nav.getBackStackEntry<OwnTextRoute>() }.isSuccess ||
@@ -436,8 +454,8 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             if (!writing && nav.popBackStack(tabs[index].route, inclusive = false)) tabChange = tabChange?.copy(to = nav.currentBackStackEntry?.id)
         }
 
-        override fun openSettings(folder: String) {
-            showTab(TAB_SETTINGS)
+        override fun openSettings(folder: String) = onceSlidIn {
+            showTabNow(TAB_SETTINGS)
             settingsFolder = folder
         }
 
@@ -451,36 +469,38 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             }
         }
     }
-    // Read when each page composes, so a page sees the latest state. The same one until something in it
-    // changes, or a page would be composed all over again each time the navigation around it is.
-    val tabState = remember {
-        derivedStateOf {
-            TabState(
-                learnTab = learnTab,
-                onLearnTab = { learnTab = it },
-                settingsResetTick = settingsResetTick,
-                settingsFolder = settingsFolder,
-                searchTicks = searchTicks,
-            )
-        }
-    }
     val page: @Composable (Any, NavBackStackEntry) -> Unit = { route, back ->
         // A look-up that opened the app (another app's text menu, a share, the launcher shortcut) goes
         // back there on leaving, not to Today. One opened on top of other screens goes back to them.
         val closeApp = if (route is LookUpRoute) rememberCloseApp() else null
         val navigator = remember(back) {
-            navigatorFor(back, route, leave = closeApp?.let { close -> { if (nav.previousBackStackEntry == null) { close(); true } else nav.pop(back) } })
+            navigatorFor(back, route, leave = closeApp?.let { close -> { (nav.previousBackStackEntry == null).also { if (it) close() } } })
         }
         // The navigation composes this again as a slide starts and as it ends. With the same four in hand
         // the page itself is left alone, which would otherwise be late for a frame just then.
         val same = remember(route) { route }
+        // Each page is given only what it reads, or going to Settings would compose the page being left again.
+        val tabState by remember(route) {
+            derivedStateOf {
+                val learn = route == PhrasebookRoute
+                val settings = route == SettingsRoute
+                TabState(
+                    learnTab = if (learn) learnTab else 0,
+                    onLearnTab = { learnTab = it },
+                    settingsResetTick = if (settings) settingsResetTick else 0,
+                    settingsFolder = if (settings) settingsFolder else null,
+                    searchTicks = if (route == SearchRoute) searchTicks else 0,
+                )
+            }
+        }
         val swipe: SwipeFrame = remember(nav, back) { { enabled, content -> SwipeBack(nav, back, enabled, content) } }
         DisposableEffect(back) {
             PagesReading.open()
             onDispose {}
         }
+        BackOnceSlidIn(nav, back, enabled = !touring, pageScope)
         GivesFocusBack(pageKeys, wanted = { tabIndex(nav.currentDestination) < 0 }) {
-            RouteScreen(same, navigator, tabState.value, swipe)
+            RouteScreen(same, navigator, tabState, swipe)
         }
     }
 
@@ -490,7 +510,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     val shown by rememberUpdatedState(page)
     val frame by rememberUpdatedState(tabFrame)
     val pages: NavGraphBuilder.() -> Unit = remember(nav, wide) {
-        { appPages(wide, { frame }, { reselectTicks }) { route, back -> shown(route, back) } }
+        { appPages(wide, { frame }, { reselectTicks }, { browseVisits }) { route, back -> shown(route, back) } }
     }
 
     // Keep NavHost full-height and pad only the 5 tab screens above the NavigationBar so sub-screens
@@ -532,6 +552,8 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 .focusTarget()
                 .holdsPages(pagesPlace),
         ) {
+            // Only on a computer: a phone makes the code of the pages ready as it installs the app.
+            if (touring && tourPage.intValue < FIRST_TOUR_CARDS && pointsWithMouse()) PreparedTabs(tabFrame)
             NavHost(
                 nav,
                 startDestination = start,
@@ -662,10 +684,12 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                         scope.launch { container.settings.update { it.copy(tutorialSeen = true) } }
                     },
                     onShowTab = { idx ->
-                        // Asked of the navigation itself, since the state above can be a frame behind: the
-                        // tour must see the tab it has just opened, and never cover what a launch has.
-                        val now = tabIndex(nav.currentDestination)
-                        if (now >= 0 && now != idx) tabs.getOrNull(idx)?.let { goToTab(it) }
+                        onceSlidIn {
+                            // Asked of the navigation itself, since the state above can be a frame behind: the
+                            // tour must see the tab it has just opened, and never cover what a launch has.
+                            val now = tabIndex(nav.currentDestination)
+                            if (now >= 0 && now != idx) tabs.getOrNull(idx)?.let { goToTabNow(it) }
+                        }
                     },
                     tabAt = { if (sidebarShown && !sidebarFolded) sidebarTabs[it] else null },
                     sidebarRight = railRight,
@@ -702,7 +726,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         }
     }
 
-    fun follow(request: Launch) {
+    fun follow(request: Launch) = onceSlidIn {
         when (request) {
             Launch.Today -> cameForToday = true
             is Launch.LookUp -> nav.navigate(LookUpRoute(request.text)) {
@@ -758,10 +782,16 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
 }
 
 /**
- * The app's pages, each with the room it takes. [shown] draws a page, and [reselected] is how often each tab
- * was tapped while already open.
+ * The app's pages, each with the room it takes. [shown] draws a page, [reselected] is how often each tab
+ * was tapped while already open, and [browseVisits] how often Browse was opened from another tab.
  */
-private fun NavGraphBuilder.appPages(wide: Boolean, frame: () -> TabFrame, reselected: () -> List<Int>, shown: @Composable (Any, NavBackStackEntry) -> Unit) {
+private fun NavGraphBuilder.appPages(
+    wide: Boolean,
+    frame: () -> TabFrame,
+    reselected: () -> List<Int>,
+    browseVisits: () -> Int,
+    shown: @Composable (Any, NavBackStackEntry) -> Unit,
+) {
     // Setup never has the sidebar beside it, not even as it leaves.
     composable<OnboardingRoute> { back -> shown(OnboardingRoute, back) }
     screen<MovedRoute>(fullWidth = true) { back -> shown(back.toRoute<MovedRoute>(), back) }
@@ -776,7 +806,9 @@ private fun NavGraphBuilder.appPages(wide: Boolean, frame: () -> TabFrame, resel
     screen<PointPracticeRoute>(fullWidth = true) { back -> shown(back.toRoute<PointPracticeRoute>(), back) }
     screen<TriageRoute>(fullWidth = true) { back -> shown(TriageRoute, back) }
     // Browse and its pages keep the whole width: with room, what is open stands beside the list.
-    composable<BrowseRoute> { back -> TabBox(frame(), reselected()[2]) { shown(BrowseRoute, back) } }
+    composable<BrowseRoute> { back ->
+        CompositionLocalProvider(LocalTabVisit provides browseVisits()) { TabBox(frame(), reselected()[2]) { shown(BrowseRoute, back) } }
+    }
     composable<SearchRoute> { back -> TabBox(frame(), 0) { shown(SearchRoute, back) } }
     composable<WordsRoute> { back -> TabBox(frame(), 0) { shown(back.toRoute<WordsRoute>(), back) } }
     composable<GrammarRoute> { back -> TabBox(frame(), 0) { shown(GrammarRoute, back) } }
@@ -852,6 +884,18 @@ private fun GivesFocusBack(keys: PageKeys, wanted: () -> Boolean, content: @Comp
 }
 
 /**
+ * The system's Back, which the navigation would act on at once, waits for [onceSlidIn] as well while [entry] may only
+ * just have come into place. A handler of the page itself comes first, as it does before the navigation's own.
+ */
+@Composable
+private fun BackOnceSlidIn(nav: NavController, entry: NavBackStackEntry, enabled: Boolean, scope: CoroutineScope) {
+    val state by entry.lifecycle.currentStateAsState()
+    // Without a page to go back to, Back leaves the app.
+    val leaves = state != Lifecycle.State.RESUMED && nav.currentBackStackEntry?.id == entry.id && nav.previousBackStackEntry != null
+    BackHandler(enabled = enabled && leaves) { entry.onceSlidIn(scope) { nav.pop(entry) } }
+}
+
+/**
  * Runs [navigate] after what was already due to run, if this page's slide may only just have ended. The
  * navigation tidies up right after a slide, and a page opened before that would be there at once,
  * without a slide of its own.
@@ -881,6 +925,9 @@ private const val LINKED = "linked"
 /** Pops only while [entry] is still on top, so a double tap on Back or Close can't pop two screens. */
 private fun NavController.pop(entry: NavBackStackEntry): Boolean =
     currentBackStackEntry?.id == entry.id && popBackStack()
+
+/** The tour's cards about Today, before it goes to another tab. */
+private const val FIRST_TOUR_CARDS = 2
 
 /** How much of a phone's tab page must be left below for the floating tabs to slide away. */
 private val TABS_HIDE_ROOM = 240.dp

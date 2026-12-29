@@ -77,6 +77,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
@@ -373,9 +374,11 @@ internal fun TileBoard(
     // Tenses that don't fit on the tile's one line are counted instead of cut off.
     val small = MaterialTheme.typography.bodySmall
     val whole = (width - TILE_GAP * (inRow - 1)) / inRow
-    val larger = nameBesideIcon()
-    val besideIcon = whole - Spacing.l * 2 - TILE_END_GAP - TILE_END_ICON
-    val atEnd = iconAtEnd && inColumns && !large && labelsFit(names, besideIcon, larger, min = larger.fontSize)
+    // In a smaller window the names keep their usual size there, with a little less room at their sides.
+    val (nameStyle, endInset) = listOf(nameBesideIcon() to Spacing.l, style to Spacing.l, style to Spacing.m)
+        .firstOrNull { (name, side) -> labelsFit(names, whole - side * 2 - TILE_END_GAP - TILE_END_ICON, name, min = name.fontSize) } ?: (style to Spacing.m)
+    val besideIcon = whole - endInset * 2 - TILE_END_GAP - TILE_END_ICON
+    val atEnd = iconAtEnd && inColumns && !large && labelsFit(names, besideIcon, nameStyle, min = nameStyle.fontSize)
     val inTile = if (atEnd) besideIcon else whole - inset * 2
     val lineStyle = if (atEnd) MaterialTheme.typography.bodyMedium else small
     val cut = inColumns && !labelsFit(named.filter { it.first == TodayTile.Conjugation }.mapNotNull { it.second.line }, inTile, lineStyle, min = lineStyle.fontSize)
@@ -493,9 +496,9 @@ internal fun TileBoard(
                         index = i,
                         count = shown.size,
                         inColumn = inColumns,
-                        inset = inset,
+                        inset = if (atEnd) endInset else inset,
                         lines = lines,
-                        iconAtEnd = atEnd,
+                        besideIcon = nameStyle.takeIf { atEnd },
                         moving = state.moving,
                         held = { state.at.takeIf { state.held == tile } },
                         moved = { state.moving || state.held != null },
@@ -532,7 +535,7 @@ private fun BoardTile(
     inColumn: Boolean,
     inset: Dp,
     lines: Int,
-    iconAtEnd: Boolean,
+    besideIcon: TextStyle?,
     moving: Boolean,
     held: () -> Offset?,
     moved: () -> Boolean,
@@ -603,7 +606,7 @@ private fun BoardTile(
             if (moving) stateDescription = place
         }
         when {
-            iconAtEnd -> TileWithIconAtEnd(shown, semantics.fillMaxSize(), Spacing.l)
+            besideIcon != null -> TileWithIconAtEnd(shown, semantics.fillMaxSize(), inset, besideIcon)
             inColumn -> TileInColumn(shown, semantics.fillMaxSize(), inset, lines)
             else -> TileInRow(shown, semantics.fillMaxSize(), chevron = !moving)
         }

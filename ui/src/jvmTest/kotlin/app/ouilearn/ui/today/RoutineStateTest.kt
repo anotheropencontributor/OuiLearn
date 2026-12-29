@@ -48,7 +48,7 @@ class RoutineStateTest {
         val routine = Routine(items = listOf(cards, gender, verbs, RoutineItem(RoutineKind.Mistakes), RoutineItem(RoutineKind.Lessons)))
         val left = assertIs<RoutineState.StepsLeft>(state(routine, mapOf(gender.step to 15)))
         assertEquals(4, left.steps.size)
-        assertEquals(listOf(RoutineKind.Conjugation, RoutineKind.Mistakes, RoutineKind.Lessons), left.shown.map { it.item.kind })
+        assertEquals(listOf(RoutineKind.Conjugation, RoutineKind.Mistakes, RoutineKind.Lessons), left.shown().map { it.item.kind })
     }
 
     @Test

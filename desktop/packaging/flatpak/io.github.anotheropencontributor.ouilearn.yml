@@ -54,6 +54,9 @@ modules:
     build-commands:
       - mkdir -p /app/lib/ouilearn /app/bin
       - cp -a OuiLearn/. /app/lib/ouilearn/
+      # The launcher names the package, for About and bug reports.
+      - sed -i 's/^\[JavaOptions\]$/&\njava-options=-Douilearn.package=flatpak/' /app/lib/ouilearn/lib/app/OuiLearn.cfg
+      - grep -qx 'java-options=-Douilearn.package=flatpak' /app/lib/ouilearn/lib/app/OuiLearn.cfg
       - ln -s /app/lib/ouilearn/bin/OuiLearn /app/bin/ouilearn
       - install -Dm644 io.github.anotheropencontributor.ouilearn.desktop -t /app/share/applications
       - install -Dm644 io.github.anotheropencontributor.ouilearn.metainfo.xml -t /app/share/metainfo

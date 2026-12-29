@@ -172,7 +172,7 @@ enum class PhraseShape {
         private val NOTATION = Regex("""\s*\+.*$""")
         private val VERB_ENDING = Regex("(er|ir|re|oir)$")
         private val LEADING = setOf("se", "s", "ne", "n", "en", "y", "pas", "bien")
-        private val NOT_VERBS = setOf("chair", "pierre", "hier", "super", "cher", "mer", "fer", "enfer", "hiver", "notre", "votre", "autre", "entre", "contre", "comme", "plutôt", "noir", "soir", "espoir", "plaisir", "désir", "avenir", "loisir", "premier", "dernier", "entier", "bonsoir", "fier", "genre", "arrière", "pire", "guère", "encore")
+        private val NOT_VERBS = setOf("chair", "pierre", "hier", "super", "cher", "mer", "fer", "enfer", "hiver", "notre", "votre", "autre", "entre", "contre", "comme", "plutôt", "noir", "soir", "espoir", "plaisir", "désir", "avenir", "loisir", "premier", "dernier", "entier", "bonsoir", "fier", "genre", "arrière", "pire", "guère", "encore", "ordre", "désordre")
         private val JOINERS = setOf("et", "mais", "ou", "ou bien", "or", "ni", "car", "donc", "puis")
         private val CLAUSE_ENDINGS = setOf("que", "qu'", "si", "où")
         private val CLAUSE_WORDS = setOf("si", "quand", "lorsque", "comme", "puisque", "où", "dès que", "pendant que", "parce que")

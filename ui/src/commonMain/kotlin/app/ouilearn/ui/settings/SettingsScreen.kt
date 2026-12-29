@@ -115,6 +115,7 @@ import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.components.BarTitle
 import app.ouilearn.ui.components.Chevron
+import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.ReminderTimeDialog
@@ -172,6 +173,8 @@ import app.ouilearn.ui.res.backup_incomplete
 import app.ouilearn.ui.res.listen_busy
 import app.ouilearn.ui.res.listen_no_voice
 import app.ouilearn.ui.res.listen_voice_failed
+import app.ouilearn.ui.res.restore_copy_back
+import app.ouilearn.ui.res.restore_copy_back_notes_kept
 import app.ouilearn.ui.res.restore_not_saved
 import app.ouilearn.ui.res.backup_failed
 import app.ouilearn.ui.res.backup_imported
@@ -257,6 +260,8 @@ internal fun settingsViewModel(): SettingsViewModel = appViewModel { c ->
         newLowered = { FewerNew.lowered(c.settings, c.study) },
         handOver = c.files::handOver,
         offersRating = if (c.storeListing == null) flowOf(false) else c.offersRating(),
+        restoreCopies = c.restoreCopies,
+        goBack = c::goBack,
     )
 }
 
@@ -278,6 +283,7 @@ fun SettingsScreen(
     val vm = settingsViewModel()
     val settings by vm.settings.collectAsStateWithLifecycle()
     val offersRating by vm.offersRating.collectAsStateWithLifecycle()
+    ComeInWith(ready = settings != null && offersRating != null)
     val message by vm.message.collectAsStateWithLifecycle()
     val notesKept by vm.notesKept.collectAsStateWithLifecycle()
     val prompt by vm.prompt.collectAsStateWithLifecycle()
@@ -310,11 +316,12 @@ fun SettingsScreen(
     }
 
     val messageText = message?.let {
-        if (it == SettingsMessage.BackupImported && notesKept > 0) {
-            pluralStringResource(Res.plurals.backup_imported_notes_kept, notesKept, grouped(notesKept))
-        } else {
-            stringResource(it.text)
+        val withNotes = when (it) {
+            SettingsMessage.BackupImported -> Res.plurals.backup_imported_notes_kept
+            SettingsMessage.WentBack -> Res.plurals.restore_copy_back_notes_kept
+            else -> null
         }
+        if (withNotes != null && notesKept > 0) pluralStringResource(withNotes, notesKept, grouped(notesKept)) else stringResource(it.text)
     }
     LaunchedEffect(messageText) {
         if (messageText != null) {
@@ -385,8 +392,6 @@ fun SettingsScreen(
     val folderAt = rememberSaveable(openName) { mutableIntStateOf(0) }
     val trimmedQuery = query.trim()
     val openFolder = SettingsFolder.entries.firstOrNull { it.name == openName }
-    val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
-    val resumed = lifecycleState.isAtLeast(Lifecycle.State.RESUMED)
     val speed = LocalAnimationSpeed.current
 
     val searchField: @Composable () -> Unit = { SettingsSearchField(query) { query = it } }
@@ -433,7 +438,7 @@ fun SettingsScreen(
     // With room for both, the folders stay listed beside the open one, as in a desktop app's preferences.
     val twoPane = LocalWideLayout.current && maxWidth >= TWO_PANE_WIDTH
     // Beside the list, Back returns from a picked folder to the first one, then leaves Settings.
-    BackHandler(enabled = resumed && (trimmedQuery.isNotEmpty() || openFolder != null)) {
+    BackInPlace(enabled = trimmedQuery.isNotEmpty() || openFolder != null) {
         if (trimmedQuery.isNotEmpty()) query = "" else openName = null
     }
     PageColumn(if (twoPane) TWO_PANE_MAX_WIDTH else ReadableWidth) {
@@ -570,6 +575,7 @@ fun SettingsScreen(
 
     if (resetDialog) {
         ResetDialog(
+            copies = vm.restoreCopies.collectAsStateWithLifecycle().value.isNotEmpty(),
             onDismiss = { resetDialog = false },
             onBackUpFirst = {
                 resetDialog = false
@@ -639,8 +645,16 @@ fun SettingsScreen(
                 exportDialog = true
             },
         )
+        is BackupPrompt.NoCopy -> NoCopyDialog(onConfirm = { vm.restoreWithoutCopy(p.source) }, onCancel = vm::dismissPrompt)
         null -> Unit
     }
+}
+
+/** Back inside a page that is in place. It stands alone, so that the page isn't composed again as its slide ends. */
+@Composable
+private fun BackInPlace(enabled: Boolean, onBack: () -> Unit) {
+    val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    BackHandler(enabled && lifecycle.isAtLeast(Lifecycle.State.RESUMED), onBack = onBack)
 }
 
 /**
@@ -911,6 +925,7 @@ internal val SettingsMessage.text: StringResource
         SettingsMessage.AnkiExported -> Res.string.anki_exported
         SettingsMessage.MessageCopied -> Res.string.routine_share_copied
         SettingsMessage.BackupImported -> Res.string.backup_imported
+        SettingsMessage.WentBack -> Res.string.restore_copy_back
         SettingsMessage.BackupFailed -> Res.string.backup_failed
         SettingsMessage.BackupUnreadable -> Res.string.backup_unreadable
         SettingsMessage.BackupUnsupported -> Res.string.backup_unsupported

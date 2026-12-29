@@ -49,7 +49,11 @@ The title names the open page, such as "Browse – OuiLearn". On a Mac it leaves
 
 The app follows the computer between light and dark while it runs, on Linux through the desktop portal (`SystemColors`). The menu bar takes the app's own colours on Linux and Windows (`MenuLook`), and on Windows its font is the one Windows gives its menus. A Mac draws its title bar and file panels to match the theme in Settings, and a theme picked there reaches them at the next start.
 
+The window has the colour of its pages from the moment it opens (`AppWindow`). Java would leave it grey, and Skiko has the system leave alone the part it draws on, which on Linux shows black until the first page is drawn. So there `LinuxCanvas` has the system clear that part while the window opens, or comes back from the taskbar or the tray. Once the page is drawn it no longer does, since that would make the window flicker while it is resized. It uses parts of Java that the packages open to it (`linuxCanvas` in `desktop/build.gradle.kts`).
+
 Java draws a window on Linux at whole scales only, so at 125, 150, or 175% the app makes up the rest itself (`LinuxScale`). It reads the scale when it starts.
+
+The pages move at the screen's own rate. Skiko asks for it on Linux through `libXrandr.so`, a name that only developers' packages have, and would draw 60 times a second without it. So the Linux packages bring a small library of that name (`desktop/packaging/screen-rate/screen-rate.c`, built by `screenRate` in `desktop/build.gradle.kts`), and `ScreenRate` loads it at the start. It asks the system's own library and gives Skiko the rate of the fastest screen that is on. While every screen is off, or on a virtual one without a rate, Skiko would work out a rate of 0 and never draw again, so it then gets no answer and takes 60.
 
 A wide window shows more at once, the same way a tablet does. [Wide screens](FEATURES.md#wide-screens) describes the layouts.
 
@@ -147,7 +151,7 @@ Automatic backups go to a folder you pick, once a day while OuiLearn is open. Th
 
 ## Building
 
-The desktop app is the `desktop` module. It needs the same JDK and Android SDK as the Android app, since the shared modules build for both.
+The desktop app is the `desktop` module. It needs the same JDK and Android SDK as the Android app, since the shared modules build for both. On Linux it also needs a C compiler (`cc`).
 
 ```sh
 ./gradlew :desktop:run                               # run it
@@ -168,6 +172,7 @@ The module is in `desktop/src/jvmMain/kotlin/app/ouilearn/desktop`. It takes the
 | `DesktopStart.kt`, `StartProblemPage.kt` | Opens the learner's data, and shows a window when that can't be done: the disk is full, the database is damaged or from a newer version, the folder can't be used or locked, the computer runs no programs from the temporary folder and the data folder, or it refuses SQLite's library |
 | `DesktopContainer.kt` | The desktop's `AppServices`: the database, the settings, and the small `.json` files |
 | `DesktopWindow.kt` | The window with its menu bar, tray icon (`DesktopTray`, and `StatusNotifierTray` on Linux), and saved place (`WindowPlace`) |
+| `SkiaLayers.kt`, `LinuxCanvas.kt`, `ScreenRate.kt` | What Skia draws the pages on: the time its animations run by, its colour while the window opens, and the rate of a Linux screen |
 | `DesktopSpeaker.kt`, `DesktopSounds.kt`, `DesktopReminders.kt`, `DesktopBackups.kt` | What Android's own services do on a phone. Reminders go out through `Notifier` |
 | `Languages.kt` | The interface language and spelling, applied through Java's default locale. It always has a country (`fr-FR`), because Java takes the first day of the week from it |
 | `MicrosoftStoreListing.kt` | Opens OuiLearn in the Microsoft Store for a review, in the Store copy only |
@@ -183,6 +188,16 @@ The module is in `desktop/src/jvmMain/kotlin/app/ouilearn/desktop`. It takes the
 - the Flatpak bundle, from `desktop/packaging/flatpak`, with eSpeak NG to fall back on
 
 It runs on every pull request that changes the desktop app or the Gradle build files, on demand, and for each release. For a release, the Release workflow runs it on the release's commit and attaches the files, renamed after the release tag, to the draft.
+
+The launcher of each package names it in the `ouilearn.package` property, for About and bug reports (`InstalledFrom.kt` in `ui`). A new package needs a name there, in `InstalledFrom.jvm.kt`, and in the strings.
+
+| Package | Name | Set by |
+| --- | --- | --- |
+| `.deb`, `.rpm`, `.msi` | `deb`, `rpm`, `msi` | The tasks `debApp`, `rpmApp`, and `msiApp`, which copy the app folder for the package and mark the copy |
+| `.dmg` | `dmg` | `createDistributableImpl` on a Mac. Changing the launcher later would break the app's signature |
+| Flatpak | `flatpak` | The build commands in `desktop/packaging/flatpak` |
+| Portable Windows zip | `portable` | The Desktop packages workflow |
+| Microsoft Store | `msix` | `msixLayout` |
 
 Each package carries the GNU GPL v3 and the third-party notices (`LICENSE` and `NOTICE.md`) in the `resources` folder of its app folder. The Flatpak also has them under `/app/share/licenses`.
 

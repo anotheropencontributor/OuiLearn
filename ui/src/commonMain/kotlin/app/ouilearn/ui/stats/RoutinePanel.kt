@@ -34,6 +34,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -46,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import app.ouilearn.core.routine.GoalProgress
 import app.ouilearn.core.routine.ItemStatus
 import app.ouilearn.core.routine.RoutineStep
+import app.ouilearn.data.DaysStudied
 import app.ouilearn.data.Overview
 import app.ouilearn.data.RoutineToday
 import app.ouilearn.ui.components.Chevron
@@ -114,6 +116,7 @@ internal fun RoutinePanel(
 ) {
     val routine = t.routine
     val streak = if (t.followsGoal(o.streak.current)) o.streak.current else t.streak
+    val days = remember(o) { o.daysStudied() }
     val titles = rememberStepTitles(routine)
     Panel(modifier.fillMaxWidth()) {
         Column(Modifier.padding(top = Spacing.xs, bottom = Spacing.s)) {
@@ -146,7 +149,7 @@ internal fun RoutinePanel(
                     change(20.dp)
                 }
             }
-            WeekRow(LocalDate.fromEpochDays(t.today), Modifier.padding(start = Spacing.l, end = Spacing.l, top = Spacing.xs, bottom = Spacing.s)) { day, name -> dayOf(day, name, t, o) }
+            RoutineWeek(t, days, Modifier.padding(start = Spacing.l, end = Spacing.l, top = Spacing.xs, bottom = Spacing.s))
             if (!t.status.routineDay) {
                 Text(
                     if (t.isWeekOff()) stringResource(Res.string.routine_week_off_streak) else stringResource(Res.string.routine_rest_day, routineDaysText(routine.days)),
@@ -171,20 +174,27 @@ internal fun RoutinePanel(
     }
 }
 
+/** This week of the routine. The word for a day begun is left out without [key], where there is no room for it. */
+@Composable
+internal fun RoutineWeek(t: RoutineToday, days: DaysStudied, modifier: Modifier = Modifier, key: Boolean = true) =
+    WeekRow(LocalDate.fromEpochDays(t.today), modifier, key) { day, name -> dayOf(day, name, t, days) }
+
+private fun Overview.daysStudied() = DaysStudied(streak.current, calendar.mapNotNullTo(HashSet()) { (date, reviews) -> date.takeIf { reviews > 0 } }, goalDays, firstStudied())
+
 /** How [day] of this week stands, and what a screen reader says for it. */
 @Composable
-private fun dayOf(day: LocalDate, name: String, t: RoutineToday, o: Overview): WeekDay {
+private fun dayOf(day: LocalDate, name: String, t: RoutineToday, days: DaysStudied): WeekDay {
     val epochDay = day.toEpochDays()
     val today = epochDay == t.today
     val said = if (today) stringResource(Res.string.routine_day_today, name) else name
     // The routine keeps only its finished days, so for a day gone by the reviews say whether it was begun.
-    val begun = o.calendar.any { (date, reviews) -> date == day && reviews > 0 } || today && t.status.items.any { it.done > 0 }
+    val begun = day in days.studied || today && t.status.items.any { it.done > 0 }
     val studied = stringResource(Res.string.stats_calendar_studied)
     return when {
-        if (t.followsGoal(o.streak.current)) day in o.goalDays else epochDay in t.doneDays -> WeekDay(DayMark.Done, stringResource(Res.string.routine_day_done, said))
+        if (t.followsGoal(days.streak)) day in days.goalDays else epochDay in t.doneDays -> WeekDay(DayMark.Done, stringResource(Res.string.routine_day_done, said))
         !t.isRoutineDay(epochDay) -> stringResource(Res.string.routine_day_rest, said).let { WeekDay(DayMark.Rest, if (begun) "$it, $studied" else it, begun) }
         begun -> WeekDay(DayMark.Started, "$said, $studied")
-        epochDay < t.today -> if (o.firstStudied()?.let { day >= it } == true) WeekDay(DayMark.Missed, stringResource(Res.string.routine_day_missed, said)) else WeekDay(DayMark.Open, said)
+        epochDay < t.today -> if (days.first?.let { day >= it } == true) WeekDay(DayMark.Missed, stringResource(Res.string.routine_day_missed, said)) else WeekDay(DayMark.Open, said)
         else -> WeekDay(DayMark.Open, stringResource(Res.string.routine_day_planned, said))
     }
 }

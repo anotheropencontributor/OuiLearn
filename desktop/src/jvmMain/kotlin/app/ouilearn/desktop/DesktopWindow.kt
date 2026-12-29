@@ -36,9 +36,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.awt.SwingWindow
 import androidx.compose.ui.awt.awtEventOrNull
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyShortcut
 import androidx.compose.ui.input.pointer.PointerEventPass
@@ -56,7 +61,6 @@ import androidx.compose.ui.window.ApplicationScope
 import androidx.compose.ui.window.FrameWindowScope
 import androidx.compose.ui.window.MenuBar
 import androidx.compose.ui.window.MenuScope
-import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.WindowPlacement
 import androidx.compose.ui.window.WindowPosition
 import androidx.compose.ui.window.WindowState
@@ -107,6 +111,7 @@ import app.ouilearn.ui.res.desktop_quit
 import app.ouilearn.ui.res.desktop_zoom
 import app.ouilearn.ui.res.sidebar_search
 import java.awt.AWTEvent
+import java.awt.Container
 import java.awt.Desktop
 import java.awt.Frame
 import java.awt.GraphicsEnvironment
@@ -126,6 +131,7 @@ import java.awt.event.WindowEvent
 import java.awt.image.BufferedImage
 import java.io.File
 import javax.imageio.ImageIO
+import javax.swing.JMenuBar
 import javax.swing.SwingUtilities
 import kotlin.math.roundToInt
 import kotlin.math.sign
@@ -137,6 +143,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.skiko.SkiaLayer
 import app.ouilearn.ui.components.InterfaceLanguage
 import app.ouilearn.ui.components.ScrollZoom
 import app.ouilearn.ui.components.steppedTextScale
@@ -150,6 +157,9 @@ private const val SETTINGS_TAB = 4
 
 /** How long a window takes to leave full screen or to be restored, in milliseconds. A Mac slides it back. */
 private val CHANGING_PLACEMENT = if (mac) 1000L else 300L
+
+/** By when the first page is drawn at the window's full size, in milliseconds from its first frame. */
+private const val UNTIL_DRAWN = 1000L
 
 /** How long to wait between looks for a Linux desktop's tray, which may still be starting itself. */
 private val TRAY_CHECKS_MS = listOf(0L, 2_000L, 4_000L, 8_000L, 16_000L, 32_000L, 64_000L)
@@ -307,7 +317,8 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
 
         if (mac) DockMenu(onStudy = { open(Launch.Study) }, onSearch = { open(Launch.Find) })
 
-        Window(
+        AppWindow(
+            ground = colours.background,
             onCloseRequest = ::close,
             state = state,
             visible = visible,
@@ -429,6 +440,62 @@ internal fun CloseQuestion(onClose: () -> Unit, onCancel: () -> Unit) = ConfirmD
     onCancel = onCancel,
     destructive = true,
 )
+
+/**
+ * A [Window] in the colour of its pages, [ground], from the moment it opens. Java would leave it grey, and
+ * black in part on Linux, until the first page is drawn.
+ */
+@OptIn(ExperimentalComposeUiApi::class)
+@Composable
+private fun AppWindow(
+    ground: Color,
+    onCloseRequest: () -> Unit,
+    state: WindowState,
+    title: String,
+    visible: Boolean = true,
+    resizable: Boolean = true,
+    content: @Composable FrameWindowScope.() -> Unit,
+) {
+    val linuxCanvas = remember { LinuxCanvas.opened }
+    SwingWindow(
+        onCloseRequest = onCloseRequest,
+        state = state,
+        visible = visible,
+        title = title,
+        resizable = resizable,
+        init = {
+            it.colourAs(ground, opening = true)
+            // Before the first frame, since the time of the animations must not go back.
+            steadyAnimations(it)
+        },
+    ) {
+        LaunchedEffect(ground) { window.colourAs(ground, opening = false) }
+        if (linuxCanvas != null) {
+            // It is empty again each time it comes back, from the taskbar or the tray.
+            val shows = visible && !state.isMinimized
+            LaunchedEffect(shows, ground) {
+                if (shows) {
+                    withFrameNanos {}
+                    delay(UNTIL_DRAWN)
+                    linuxCanvas.kept(window)
+                } else {
+                    linuxCanvas.clearedWith(window, ground)
+                }
+            }
+        }
+        content()
+    }
+}
+
+/**
+ * Gives the window and everything Java has in it [ground] as its background, except the menus, which have
+ * their own ([MenuLook]). What Skia draws on only gets it as the window opens, since a change clears it.
+ */
+internal fun Container.colourAs(ground: Color, opening: Boolean) {
+    if (this is SkiaLayer && !opening) return
+    background = java.awt.Color(ground.toArgb())
+    for (part in components) if (part is Container && part !is JMenuBar) part.colourAs(ground, opening)
+}
 
 /** A window's state at [place]. */
 @Composable
@@ -621,7 +688,7 @@ fun ApplicationScope.StartProblemWindow(start: DesktopStart, onOpened: (DesktopA
         }
     }
     val state = rememberPlace(remember { openingPlace(prefs) })
-    Window(onCloseRequest = ::exitApplication, state = state, title = "OuiLearn") {
+    AppWindow(plainColours().background, onCloseRequest = ::exitApplication, state = state, title = "OuiLearn") {
         WindowIcon()
         LaunchedEffect(Unit) { window.minimumSize = WindowPlace.smallest(screens(), LinuxScale.rest) }
         LaunchedEffect(raise) {
@@ -632,10 +699,15 @@ fun ApplicationScope.StartProblemWindow(start: DesktopStart, onOpened: (DesktopA
     }
 }
 
+/** The colours of the windows that open without the learner's settings. */
+@Composable
+internal fun plainColours() = if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()
+
 /** Shown instead of the app when another copy already has the data open. */
 @Composable
 fun ApplicationScope.AlreadyOpenWindow() {
-    Window(
+    AppWindow(
+        ground = plainColours().background,
         onCloseRequest = ::exitApplication,
         state = rememberWindowState(size = DpSize(460.dp, 200.dp) * LinuxScale.rest, position = WindowPosition(Alignment.Center)),
         title = "OuiLearn",
@@ -643,7 +715,7 @@ fun ApplicationScope.AlreadyOpenWindow() {
     ) {
         WindowIcon()
         AtFullScale {
-            MaterialTheme(colorScheme = if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()) {
+            MaterialTheme(colorScheme = plainColours()) {
                 Surface(Modifier.fillMaxSize()) {
                     Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
                         Text(stringResource(if (mac) Res.string.desktop_already_open_mac else Res.string.desktop_already_open), style = MaterialTheme.typography.bodyLarge)

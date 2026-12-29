@@ -24,6 +24,7 @@ import app.ouilearn.core.today.TodayTiles
 import app.ouilearn.data.ActivityTotals
 import app.ouilearn.data.CardPace
 import app.ouilearn.data.DataServices
+import app.ouilearn.data.DaysStudied
 import app.ouilearn.data.FewerNew
 import app.ouilearn.data.FirstWeeksOffer
 import app.ouilearn.data.FormDraft
@@ -96,6 +97,8 @@ data class StepsUi(
     val known: Map<String, KnownWords> = emptyMap(),
     /** What was being written on a page when the app closed. */
     val draft: FormDraft? = null,
+    /** For the name of one that the routine asks for. */
+    val topics: List<Topic> = emptyList(),
 )
 
 /** What the tiles say under their names. */
@@ -200,7 +203,7 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
         combine(
             flow {
                 data.deckReady.first { it }
-                emit(data.content.reading().texts)
+                emit(data.content.reading().texts to data.content.topics())
             },
             data.texts.observe(),
             ::Pair,
@@ -208,15 +211,15 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
         combine(data.activityProgress.totals, data.readingPositions.current, ::Pair),
         combine(data.lastActivity.lesson, data.lastActivity.chosen, data.lastActivity.knownInTexts, ::Triple),
         combine(day, offers.current, data.forms.waiting, ::Triple),
-    ) { (lessons, finished), (texts, own), (totals, positions), (_, chosen, known), (day, offer, drafts) ->
+    ) { (lessons, finished), (content, own), (totals, positions), (_, chosen, known), (day, offer, drafts) ->
         lessons?.let {
             val unfinished = data.readingPositions.unfinished(totals.readingsDone)
             val left = data.lastActivity.leftLesson()
             val textDay = unfinished.firstOrNull()?.let(data.readingPositions::leftOn)
             StepsUi(
-                it, finished, texts, own, totals, positions, unfinished,
+                it, finished, content.first, own, totals, positions, unfinished,
                 left?.id, textIsLater = left != null && textDay != null && textDay > left.day,
-                chosen?.takeIf { choice -> choice.day == day }?.activity, offer, day, known, offered(drafts),
+                chosen?.takeIf { choice -> choice.day == day }?.activity, offer, day, known, offered(drafts), content.second,
             )
         }
     }.shared()
@@ -241,6 +244,9 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
             note = notes.firstOrNull(),
         )
     }.shared()
+
+    /** For the routine's week, which a page wide enough for three cards shows. */
+    val daysStudied: StateFlow<DaysStudied?> = data.stats.daysStudied().shared()
 
     /** The words that trip the learner up, as Browse and Progress list them. */
     val slipping: StateFlow<List<SlippingWord>> = data.stats.hardWords(SLIPPING).map { hard ->
@@ -280,7 +286,7 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
             val now = settings.first()
             for (tile in tiles) when (tile) {
                 TodayTile.Gender -> trainers.allGenderWords(now)
-                TodayTile.Conjugation -> trainers.conjugationVerbs(now)
+                TodayTile.Conjugation -> trainers.verbMeanings(now)
                 TodayTile.Expressions -> trainers.phraseItems(PhraseKind.Expressions, now.region)
                 TodayTile.Constructions -> trainers.phraseItems(PhraseKind.Constructions, now.region)
                 TodayTile.LinkingWords -> trainers.phraseItems(PhraseKind.LinkingWords, now.region)

@@ -23,11 +23,14 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToIndexAction
+import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelectable
@@ -233,7 +236,7 @@ class LearnAndBrowseTest {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             click("Browse")
             click("Expressions")
-            waitFor("à bientôt")
+            waitFor("à base de")
             waitFor("Kind: All kinds")
             onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToIndex(20)
             waitForIdle()
@@ -453,6 +456,31 @@ class LearnAndBrowseTest {
         }
     }
 
+    /** Another tab ends the visit, and the next one starts at the top. A page opened from Browse is the same visit. */
+    @Test
+    fun browseStartsAtItsTopAfterAnotherTab() = withApp { app ->
+        // A phone, a tablet, a laptop, and a window with the topics on the page.
+        for (width in listOf(412, 900, 1280, 1920)) {
+            runDesktopComposeUiTest(width = width, height = 480) {
+                setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+                click("Browse")
+                for (tab in listOf("Learn", "Settings", "Today")) {
+                    val left = scrollBrowse()
+                    click("Grammar")
+                    waitFor("Back")
+                    click("Back")
+                    waitFor("Find by")
+                    assertEquals(left, browsePlace(), "back from a page, at $width")
+                    click(tab)
+                    waitUntil(timeoutMillis = 30_000) { onAllNodes(browsePage).fetchSemanticsNodes().isEmpty() }
+                    click("Browse")
+                    waitFor("Find by")
+                    assertEquals(0f, browsePlace(), "after $tab, at $width")
+                }
+            }
+        }
+    }
+
     /** Android closed the app in the background: the open page is made again from what was saved. */
     @Test
     fun theListInBrowseIsOpenAgainWhenThePagesAreMadeAnew() = withApp { app ->
@@ -580,8 +608,31 @@ class LearnAndBrowseTest {
             assertEquals(tile("My notes").right, tile("Not sure").right, 1f)
             click("Topics")
             waitFor("Open one to see its words")
-            onAllNodes(hasText("Arts and culture") and hasClickAction()).onFirst().performScrollTo()
+            onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Arts and culture"))
             assertTrue(width("Arts and culture") > 1.9f * width("Animals"))
+        }
+    }
+
+    /** The page builds only the topics on the screen, and still comes back to where it was left. */
+    @Test
+    fun theTopicsComeBackWhereTheyWereLeft() = withApp { app ->
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Browse")
+            click("Topics")
+            waitFor("Open one to see its words")
+            fun last() = onNode(hasText("Arts and culture") and hasClickAction())
+            // Its first item is the line at the top.
+            onNode(hasScrollToNodeAction()).performScrollToIndex(13)
+            waitForIdle()
+            val top = last().fetchSemanticsNode().boundsInRoot.top
+            last().performClick()
+            waitFor("Count as reviews")
+            click("Back")
+            waitFor("Arts and culture")
+            waitForIdle()
+            assertEquals(top, last().fetchSemanticsNode().boundsInRoot.top)
+            assertTrue(onAllNodes(hasText("Open one to see its words", substring = true)).fetchSemanticsNodes().isEmpty(), "back at the top")
         }
     }
 
@@ -612,6 +663,19 @@ class LearnAndBrowseTest {
             click("Back")
             waitFor("A text read aloud, one paragraph at a time")
         }
+    }
+
+    private val browsePage = SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange) and hasAnyDescendant(hasText("Find by"))
+
+    private fun DesktopComposeUiTest.browsePlace(): Float =
+        onNode(browsePage).fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].value()
+
+    /** Scrolls the first page of Browse down a little, and returns how far. */
+    private fun DesktopComposeUiTest.scrollBrowse(): Float {
+        waitFor("Find by")
+        onNode(browsePage).performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, 60f) }
+        waitForIdle()
+        return browsePlace().also { assertTrue(it > 0f, "the page doesn't scroll") }
     }
 
     private fun DesktopComposeUiTest.search(text: String) {

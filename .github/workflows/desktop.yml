@@ -83,13 +83,13 @@ jobs:
         shell: bash
         run: ./gradlew --stacktrace :desktop:packageDistributionForCurrentOS
 
-      - name: Check the Linux packages carry the licence, the notices, and the French voice
+      - name: Check the Linux packages carry the licence, the notices, the screen library, and the French voice
         if: runner.os == 'Linux'
         run: |
           dpkg-deb -c desktop/build/compose/binaries/main/deb/*.deb > deb-files.txt
           rpm -qlp desktop/build/compose/binaries/main/rpm/*.rpm > rpm-files.txt
           for list in deb-files.txt rpm-files.txt; do
-            for file in LICENSE NOTICE.md french-voice/siwis.onnx french-voice/licences/onnxruntime.txt; do
+            for file in LICENSE NOTICE.md libXrandr.so french-voice/siwis.onnx french-voice/licences/onnxruntime.txt; do
               grep -q "/opt/ouilearn/lib/app/resources/$file$" "$list" || { echo "::error::$file is missing from the package ($list)"; exit 1; }
             done
           done
@@ -106,6 +106,8 @@ jobs:
           entry() { [ -e /usr/share/applications/ouilearn-OuiLearn.desktop ] || [ -e /usr/local/share/applications/ouilearn-OuiLearn.desktop ]; }
           sudo rpm -i --nodeps "$rpm"
           entry || { echo "::error::Installing the .rpm added no menu entry"; exit 1; }
+          # About names the package by this line.
+          grep -qx 'java-options=-Douilearn.package=rpm' /opt/ouilearn/lib/app/OuiLearn.cfg || { echo "::error::The .rpm doesn't name itself"; exit 1; }
           sudo rpm -U --replacepkgs --nodeps "$rpm"
           entry || { echo "::error::Updating the .rpm took OuiLearn out of the applications menu"; exit 1; }
           sudo rpm -e --nodeps ouilearn
@@ -121,6 +123,7 @@ jobs:
             echo "::error::The .deb asks for PulseAudio's libraries, so Debian can't install it"; exit 1
           fi
           sudo apt-get install -y ./desktop/build/compose/binaries/main/deb/*.deb pulseaudio pulseaudio-utils
+          grep -qx 'java-options=-Douilearn.package=deb' /opt/ouilearn/lib/app/OuiLearn.cfg || { echo "::error::The .deb doesn't name itself"; exit 1; }
           pulseaudio -n --daemonize=yes --exit-idle-time=-1 --load="module-null-sink sink_name=test" --load=module-native-protocol-unix
           parec -d test.monitor --format=s16le --rate=22050 --channels=1 > voice.raw & recorder=$!
           sleep 1
@@ -218,7 +221,8 @@ jobs:
           if (Test-Path $private) { throw "Uninstalling left the Store copy's progress in $private" }
 
       # The portable version is the installer's app folder in a zip, to run without installing. Its
-      # launcher points the data folder at "data" beside OuiLearn.exe, so it keeps its own progress.
+      # launcher points the data folder at "data" beside OuiLearn.exe, so it keeps its own progress, and
+      # names the package for About and bug reports.
       - name: Zip the portable app
         if: runner.os == 'Windows'
         shell: pwsh
@@ -230,10 +234,10 @@ jobs:
           $cfg = "$app/app/OuiLearn.cfg"
           $text = Get-Content $cfg -Raw
           if ($text -notmatch '\[JavaOptions\]') { throw "No [JavaOptions] in $cfg" }
-          $option = 'java-options=-Douilearn.data=$APPDIR\..\data'
+          $option = "java-options=-Douilearn.package=portable`r`n" + 'java-options=-Douilearn.data=$APPDIR\..\data'
           $escaped = $option.Replace('$', '$$')
           Set-Content $cfg ($text -replace '\[JavaOptions\]\r?\n', "[JavaOptions]`r`n$escaped`r`n") -NoNewline
-          if (-not (Get-Content $cfg -Raw).Contains($option)) { throw "Could not add the data folder to $cfg" }
+          if (-not (Get-Content $cfg -Raw).Contains($option)) { throw "Could not add the package and the data folder to $cfg" }
           New-Item -ItemType Directory -Force desktop/build/compose/binaries/main/portable | Out-Null
           Compress-Archive -Path $app -DestinationPath desktop/build/compose/binaries/main/portable/OuiLearn-portable.zip
 

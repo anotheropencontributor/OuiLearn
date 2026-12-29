@@ -86,6 +86,9 @@ class ConjugationViewModel(
     private var verbsKey: String? = null
     private var allVerbs: List<ConjugationVerb>? = null
     private var meanings = VerbMeanings.NONE
+    private val _ready = MutableStateFlow(false)
+    /** Whether questions can be asked. The first page shows once [verbs] are there, a moment before. */
+    val ready: StateFlow<Boolean> = _ready.asStateFlow()
 
     /** Every verb the trainer knows, at any level, for looking one up. */
     val everyVerb: List<ConjugationVerb> get() = allVerbs.orEmpty()
@@ -129,8 +132,8 @@ class ConjugationViewModel(
     /** The learner's level, which sets the tenses ticked until they pick their own. */
     val level: StateFlow<Level> = _level.asStateFlow()
 
-    /** The tenses pressed before the verbs were there, which start once they are. */
-    private var pressed: Set<VerbTense>? = null
+    /** What was pressed before everything was [ready], which starts once it is. */
+    private var pressed: (() -> Unit)? = null
     private val _beginning = MutableStateFlow(false)
     /** Whether the page starts with the present alone. It stays as it was when the page opened. */
     val beginning: StateFlow<Boolean> = _beginning.asStateFlow()
@@ -140,15 +143,18 @@ class ConjugationViewModel(
         val key = settings.levels.sorted().joinToString() + "/" + settings.region
         if (key == verbsKey) return
         verbsKey = key
+        // For another region, the meanings come a moment after the verbs, and a round must not start with the old ones.
+        _ready.value = false
         viewModelScope.launch {
             deckReady.first { it }
             allVerbs = deck.trainers.conjugationVerbs(settings, allLevels = true)
-            meanings = deck.trainers.verbMeanings(settings)
             _beginning.value = beginsVerbs()
-            startedVerbs = deck.startedAmong(everyVerb.map { it.id })
             _verbs.value = deck.trainers.conjugationVerbs(settings)
+            startedVerbs = deck.startedAmong(everyVerb.map { it.id })
+            meanings = deck.trainers.verbMeanings(settings)
+            _ready.value = true
             kept?.let(::goOn)
-            pressed?.takeIf { session == null }?.let { start(it) }
+            pressed?.takeIf { session == null }?.invoke()
             pressed = null
         }
     }
@@ -204,7 +210,10 @@ class ConjugationViewModel(
      * verb is asked.
      */
     fun start(tenses: Set<VerbTense>? = null, verb: String? = null) {
-        if (_verbs.value == null) pressed = tenses
+        if (!_ready.value) {
+            pressed = { start(tenses, verb) }
+            return
+        }
         if (choices.value.length == null) update { it }
         val c = choices.value
         val one = verb?.takeIf { v -> everyVerb.any { it.infinitive == v } }
@@ -270,7 +279,7 @@ class ConjugationViewModel(
     fun restore(saved: List<String>) {
         if (session != null) return
         kept = saved
-        if (_verbs.value != null) goOn(saved)
+        if (_ready.value) goOn(saved)
     }
 
     private fun goOn(saved: List<String>) {
@@ -321,6 +330,7 @@ class ConjugationViewModel(
 
     /** Leaves the round. One without an end is over then, so this is where its result is kept. */
     fun stop() {
+        pressed = null
         session?.takeIf { asks?.length == ConjugationChoices.KEEP_GOING }?.let(::keep)
         _started.value = false
         _asked.value = null

@@ -96,9 +96,18 @@ interface DataServices {
 
     /**
      * Replaces progress with the backup in [source]. Notes that the backup doesn't have stay, and this
-     * returns how many there were.
+     * returns how many there were. The progress here is saved in [restoreCopies] first, unless the learner
+     * goes on [withoutCopy].
+     *
+     * @throws CopyNotSavedException when that copy couldn't be saved, and everything stays as it was.
      */
-    suspend fun restore(source: String, password: CharArray?): Int
+    suspend fun restore(source: String, password: CharArray?, withoutCopy: Boolean = false): Int
+
+    /** The copies of progress made before a restore, the newest first. */
+    val restoreCopies: StateFlow<List<RestoreCopy>>
+
+    /** Goes back to the progress in [copy], as [restore] does with a backup. What is here now is saved first too. */
+    suspend fun goBack(copy: RestoreCopy, withoutCopy: Boolean = false): Int
 
     /** Back to a fresh install. */
     suspend fun resetEverything()

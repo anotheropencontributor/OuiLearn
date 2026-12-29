@@ -815,6 +815,7 @@ class BundledDeckTest {
                 "wc" to "les WC",
                 "fr-grandes-vacances" to "les grandes vacances",
                 "tp-maths" to "les maths",
+                "soins-intensifs" to "les soins intensifs",
                 "lx-tenebres-noun" to "les ténèbres",
                 "lx-annales-noun" to "les annales",
                 "lx-affres-noun" to "les affres",

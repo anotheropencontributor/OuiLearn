@@ -13,6 +13,7 @@ package app.ouilearn.ui.today
 
 import app.ouilearn.core.conjugation.ConjugationDrill
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.Topic
 import app.ouilearn.core.lessons.GrammarPointFile
 import app.ouilearn.core.lessons.GrammarPoints
 import app.ouilearn.core.lessons.Lesson
@@ -21,6 +22,7 @@ import app.ouilearn.core.reading.KnownWords
 import app.ouilearn.core.reading.ReadingKind
 import app.ouilearn.core.reading.ReadingParagraph
 import app.ouilearn.core.reading.ReadingText
+import app.ouilearn.core.routine.ItemStatus
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
@@ -43,12 +45,14 @@ import app.ouilearn.data.Streak
 import app.ouilearn.data.StudiedDay
 import app.ouilearn.data.StudyDay
 import app.ouilearn.data.TodayProgress
+import app.ouilearn.ui.StudyRoute
 import app.ouilearn.ui.lessons.LessonsUi
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertNotEquals
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -95,6 +99,69 @@ class TodayStepsTest {
         day = day,
         known = known,
     )
+
+    private fun left(kind: RoutineKind, target: Int = 1, of: String? = null) = ItemStatus(RoutineItem(kind, target, of = of), 0)
+
+    @Test
+    fun theFirstStepLeftOfTheRoutineComesNext() {
+        fun next(vararg steps: ItemStatus, ui: StepsUi = ui(), back: BackFromBreak? = null) = todaySteps(ui, wide = true, back, DayPlan(left = steps.toList())).next
+        assertEquals("food", assertIs<Step.ToLesson>(next(left(RoutineKind.NamedLesson, of = "food"), left(RoutineKind.LeOuLa, 10))).lesson.id)
+        assertEquals("note", assertIs<Step.ToText>(next(left(RoutineKind.NamedText, of = "note"))).text.id)
+        assertEquals(Step.ToDrill(Drill(RoutineKind.Conjugation, setOf(VerbTense.Present)), 10), next(left(RoutineKind.Conjugation, 10, VerbTense.Present.name)))
+        for (kind in listOf(RoutineKind.LeOuLa, RoutineKind.Expressions, RoutineKind.Constructions, RoutineKind.LinkingWords, RoutineKind.Mistakes, RoutineKind.Situations)) {
+            val step = assertNotNull(next(left(kind, 5)))
+            assertTrue(step.route != null && step.activity != null, "$kind")
+        }
+        val topics = ui().copy(topics = listOf(Topic("food", "Food", summary = "", entries = emptyList())))
+        assertEquals(StudyRoute("food"), next(left(RoutineKind.Topic, 10, "food"), ui = topics)?.route)
+        // One no longer in the app gives its turn to the next.
+        assertIs<Step.ToDrill>(next(left(RoutineKind.NamedLesson, of = "gone"), left(RoutineKind.Topic, 10, "gone"), left(RoutineKind.LeOuLa, 10)))
+        assertTrue(assertIs<Step.ToLesson>(next(left(RoutineKind.Lessons), ui = ui(day = TEXT_DAY, leftLesson = "past"))).unfinished, "a lesson left halfway is the one to do")
+        // What the learner picks instead and what the app asks still go first.
+        assertEquals("food", assertIs<Step.ToLesson>(next(left(RoutineKind.LeOuLa, 10), ui = ui(chosen = LastActivity(ActivityKind.Lesson, "food")))).lesson.id)
+        assertIs<Step.Offered>(next(left(RoutineKind.LeOuLa, 10), ui = ui(offer = Offer.HigherLevel(NextLevel(Level.A1, Level.A2, 90)))))
+    }
+
+    /** Study has the cards beside it, so they are never what comes next. */
+    @Test
+    fun theFlashcardsOfTheRoutineAreNeverNext() {
+        val cards = listOf(left(RoutineKind.Reviews, 25), left(RoutineKind.NewWords, 10))
+        for (day in LESSON_DAY..TEXT_DAY) assertEquals(todaySteps(ui(day = day), wide = true), todaySteps(ui(day = day), wide = true, plan = DayPlan(left = cards)))
+        assertIs<Step.ToDrill>(todaySteps(ui(), wide = true, plan = DayPlan(left = cards + left(RoutineKind.LeOuLa, 10))).next)
+    }
+
+    @Test
+    fun anyLessonOfTheRoutineIsTheOneThatComesNext() {
+        val any = DayPlan(left = listOf(left(RoutineKind.LeOuLa, 10), left(RoutineKind.Lessons), left(RoutineKind.Readings)))
+        val first = todaySteps(ui(), wide = true, plan = any)
+        assertEquals(setOf(RoutineKind.Lessons, RoutineKind.Readings, RoutineKind.LeOuLa), first.fitting.keys)
+        assertEquals(first.next, first.fitting[RoutineKind.LeOuLa])
+        val later = todaySteps(ui(), wide = true, plan = DayPlan(left = any.left.drop(1)))
+        assertEquals(first.fitting[RoutineKind.Lessons], later.next)
+        val picked = todaySteps(ui(chosen = LastActivity(ActivityKind.Lesson, "food")), wide = true, plan = any)
+        assertEquals(picked.next, picked.fitting[RoutineKind.Lessons])
+    }
+
+    @Test
+    fun theRoutinesStepCanBePickedAgain() {
+        val plan = DayPlan(left = listOf(left(RoutineKind.LeOuLa, 10)))
+        assertFalse(todaySteps(ui(), wide = true, plan = plan).others.any { it is Step.ToDrill && it.drill.kind == RoutineKind.LeOuLa })
+        val picked = todaySteps(ui(chosen = LastActivity(ActivityKind.Lesson, "food")), wide = true, plan = plan)
+        val back = picked.others.first()
+        assertEquals(Step.ToDrill(Drill(RoutineKind.LeOuLa), 10), back)
+        assertEquals(back, todaySteps(ui(chosen = back.activity), wide = true, plan = plan).next, "with how much is left")
+    }
+
+    @Test
+    fun aDayWhoseLessonIsDoneDoesNotSuggestAnother() {
+        for (kind in listOf(RoutineKind.Lessons, RoutineKind.NamedLesson)) for (day in LESSON_DAY..TEXT_DAY) for (wide in listOf(true, false)) {
+            val steps = todaySteps(ui(day = day), wide, plan = DayPlan(done = setOf(kind)))
+            assertIs<Step.ToText>(steps.next)
+            assertTrue(steps.others.any { it is Step.ToLesson }, "it can still be picked")
+        }
+        assertIs<Step.ToLesson>(todaySteps(ui(day = TEXT_DAY), wide = true, plan = DayPlan(done = setOf(RoutineKind.Readings))).next)
+        assertIs<Step.ToDrill>(todaySteps(ui(), wide = true, plan = DayPlan(done = setOf(RoutineKind.Readings, RoutineKind.NamedLesson))).next)
+    }
 
     @Test
     fun aBeginnersTextIsTheOneTheyKnowMostOf() {

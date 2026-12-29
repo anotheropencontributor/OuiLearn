@@ -38,6 +38,9 @@ internal fun CardEntity.toBackup() = BackupCard(
     priority = priority,
 )
 
+/** Whether the card has been answered or sorted, as the counts of words started go by. */
+internal val BackupCard.isStarted: Boolean get() = state != CardState.New.name || flag == Flag.Mastered.name
+
 internal fun BackupCard.toEntityOrNull(): CardEntity? {
     val dir = Direction.entries.firstOrNull { it.key == direction } ?: return null
     return CardEntity(

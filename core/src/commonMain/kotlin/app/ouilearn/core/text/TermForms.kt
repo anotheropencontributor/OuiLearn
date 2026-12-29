@@ -53,6 +53,9 @@ private val FEMININE_ENDINGS = listOf("euse" to "eux", "ive" to "if", "elle" to 
 
 /** Pairs whose second half is used alone with the same meaning: « D'autre part, … ». */
 private val BOTH_HALVES = setOf("d'une part… d'autre part")
+
+/** « Plus souvent » is only more often, « un autre jour » another day, and « ces jours » no day to come. */
+private val KEEPS_ITS_ARTICLE = setOf("le plus souvent", "l'autre jour", "un de ces jours")
 private val NOTATION = Regex("""[()+/…]|\bqqn\b|\bqqch\b""")
 private val BRACKET = Regex("""\(([^)]*)\)""")
 private val NOT_SPOKEN = Regex("[+,…]")
@@ -73,7 +76,7 @@ internal fun dictionaryForms(term: String): List<String> {
     if (NOTATION.containsMatchIn(plain)) return notationForms(plain)
     val forms = mutableListOf(plain)
     // « une fois que » keeps its « une »: « la dernière fois que » is not « once ».
-    if (!plain.endsWith(" que")) ARTICLE.replace(plain, "").takeIf { it != plain && it.isNotBlank() }?.let { forms += it }
+    if (!plain.endsWith(" que") && plain !in KEEPS_ITS_ARTICLE) ARTICLE.replace(plain, "").takeIf { it != plain && it.isNotBlank() }?.let { forms += it }
     // « se mettre à » keeps its « se »: « mettre au net » is not « to start ». The conjugated forms are
     // looked up with their pronoun (see Expressions).
     REFLEXIVE.replace(plain, "").takeIf { it != plain && it.isNotBlank() && ' ' !in it.trim() }?.let { forms += it }

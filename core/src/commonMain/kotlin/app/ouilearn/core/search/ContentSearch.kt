@@ -45,7 +45,7 @@ enum class SearchPlace(val trainer: Boolean, vararg val names: String) {
     Proverbs(false, "Proverbes", "Proverbs", "sayings", "dictons"),
     MyCards(false, "Mes cartes", "My own cards", "my cards"),
     Notes(false, "Mes notes", "My notes", "notebook", "carnet", "cahier"),
-    LookedUp(false, "Mots consultés", "Looked-up words", "recent words", "mots récents", "history", "historique"),
+    LookedUp(false, "Historique", "History", "looked-up words", "mots consultés", "recent words", "mots récents"),
     AddCard(false, "Ajouter une carte", "Add a card", "new card", "nouvelle carte"),
     WordList(false, "Cartes à partir d’une liste", "Cards from a list", "vocabulary list", "import", "importer", "Anki"),
     EasierWords(false, "Mots plus faciles", "Easier words", "sort words", "trier les mots"),

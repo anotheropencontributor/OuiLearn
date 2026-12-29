@@ -13,6 +13,7 @@ package app.ouilearn.data
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import app.ouilearn.core.backup.Backup
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.copyLog
 import app.ouilearn.data.db.wipeDeleted
@@ -48,7 +49,8 @@ import kotlinx.coroutines.withTimeoutOrNull
  *
  * @param store opens the named preference store ("triage", "last_activity" and so on).
  * @param beforeLoad runs before progress is first read, for a platform that moves older files in.
- * @param databaseFile the file of [database], which is checked here if damage showed the last time.
+ * @param databaseFile the file of [database], which is checked here if damage showed the last time. The copies made
+ *   before a restore go in the same folder as a database set aside.
  * @param log reports a start-up step that failed; the step is tried again on the next start.
  */
 class AppData(
@@ -146,6 +148,9 @@ class AppData(
     override val share = ShareRepository(stats, settings, lessonProgress, activityProgress, content)
     override val backups = BackupManager(files, database, deck, settings, versionName, deckReady, progress)
 
+    private val copies = databaseFile?.let { RestoreCopies(it.folder) }
+    override val restoreCopies: StateFlow<List<RestoreCopy>> = copies?.all ?: MutableStateFlow(emptyList())
+
     /** Moves progress from renamed content IDs to their current ones; see [IdUpdater]. */
     val ids = IdUpdater(database, settings, progress, triageHistory, lastActivity, readingPositions, lookUps, content::idChanges)
 
@@ -223,27 +228,48 @@ class AppData(
      * Replaces progress with a backup. The sorting history goes too: its undo would put back cards
      * from before the restore.
      */
-    override suspend fun restore(source: String, password: CharArray?): Int = replacingData {
+    override suspend fun restore(source: String, password: CharArray?, withoutCopy: Boolean): Int =
+        replaceWith(withoutCopy) { backups.readBackup(source, password) }
+
+    override suspend fun goBack(copy: RestoreCopy, withoutCopy: Boolean): Int =
+        replaceWith(withoutCopy) { backups.readBackup(checkNotNull(copies), copy) }
+
+    /** The backup is read before the copy is made, so a wrong password or a file that is no backup leaves none. */
+    private suspend fun replaceWith(withoutCopy: Boolean, read: suspend () -> Backup): Int = replacingData {
         routine.beforeRestore()
         try {
-            backups.import(source, password, replaced = ::forgetPlaces) {
-                // The backup is in by now, so a step that fails is left to the next start.
-                // A backup from an older version can use IDs that have been renamed since.
-                val moved = tried("move progress to renamed IDs") { moveProgress(restored = true) }
-                val raised = tried("put the words asked for first") { earlierAsks.run() }
-                // One from before 2.0.0 has two words on one card.
-                val split = tried("copy progress to the cards that were split") { splitter.run() }
-                val added = tried("add the sentences of passed lessons") { addPassedLessonSentences() }
-                // A backup made before the days the goal was met were kept has them worked out from its reviews.
-                tried("work out the days the daily goal was met") { routine.catchUpDays() }
-                // The learner's own cards are the backup's now.
-                tried("take deleted cards off the words looked up") { forgetGoneLookUps() }
-                moved && raised && split && added
+            val backup = read()
+            val copy = if (withoutCopy) null else copies?.let { backups.saveCopy(it) }
+            try {
+                replaceWith(backup)
+            } catch (e: RestoreNotSavedException) {
+                // Nothing was changed, so there is nothing to go back to.
+                copy?.let { copies?.delete(it) }
+                throw e
+            } finally {
+                // Also after any other failure, or trying again would add a copy each time.
+                copies?.thin(copy)
             }
         } finally {
             routine.afterRestore()
         }
     }
+
+    private suspend fun replaceWith(backup: Backup): Int =
+        backups.import(backup, replaced = ::forgetPlaces) {
+            // The backup is in by now, so a step that fails is left to the next start.
+            // A backup from an older version can use IDs that have been renamed since.
+            val moved = tried("move progress to renamed IDs") { moveProgress(restored = true) }
+            val raised = tried("put the words asked for first") { earlierAsks.run() }
+            // One from before 2.0.0 has two words on one card.
+            val split = tried("copy progress to the cards that were split") { splitter.run() }
+            val added = tried("add the sentences of passed lessons") { addPassedLessonSentences() }
+            // A backup made before the days the goal was met were kept has them worked out from its reviews.
+            tried("work out the days the daily goal was met") { routine.catchUpDays() }
+            // The learner's own cards are the backup's now.
+            tried("take deleted cards off the words looked up") { forgetGoneLookUps() }
+            moved && raised && split && added
+        }
 
     /** Takes the settings of a restore that was closed after its cards were in. Returns whether there were any. */
     private suspend fun finishRestore(): Boolean {
@@ -319,6 +345,7 @@ class AppData(
         forms.clear()
         lookUps.clear()
         databaseFile?.deleteKept()
+        copies?.clear()
         val _ = tried("wipe what was deleted") { database.wipeDeleted() }
     }
 

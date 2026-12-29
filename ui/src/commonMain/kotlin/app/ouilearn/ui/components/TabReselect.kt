@@ -18,6 +18,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.saveable.rememberSaveable
 import app.ouilearn.ui.theme.LocalAnimations
 
 /**
@@ -25,6 +27,20 @@ import app.ouilearn.ui.theme.LocalAnimations
  * to go back to its top, as most apps do.
  */
 val LocalTabReselect = compositionLocalOf { 0 }
+
+/** Goes up by one each time the learner comes to the tab from another one, if its page then starts at the top. */
+val LocalTabVisit = compositionLocalOf { 0 }
+
+/** The scroll state of a tab's page: kept while another page covers it, and at the top again on the next [LocalTabVisit]. */
+@Composable
+fun rememberTabVisitScrollState(): ScrollState {
+    val visit = LocalTabVisit.current
+    val saver = listSaver<ScrollState, Int>(
+        save = { listOf(visit, it.value) },
+        restore = { (savedOn, place) -> ScrollState(if (savedOn == visit) place else 0) },
+    )
+    return rememberSaveable(visit, saver = saver) { ScrollState(0) }
+}
 
 /** Scrolls [state] back to the top when the learner taps the tab that is already open. */
 @Composable

@@ -18,6 +18,8 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import java.net.URI
 import java.nio.file.FileSystems
 import java.nio.file.Files
+import java.nio.file.LinkOption
+import java.nio.file.StandardCopyOption
 import javax.inject.Inject
 
 plugins {
@@ -117,6 +119,13 @@ val mac = System.getProperty("os.name").startsWith("Mac")
 val macGestures = if (mac) listOf("--add-exports=java.desktop/com.apple.eawt.event=ALL-UNNAMED") else emptyList()
 val macGestureTests = if (mac) listOf("--add-opens=java.desktop/com.apple.eawt.event=ALL-UNNAMED") else emptyList()
 
+// On Linux the app reaches into Java's windows to have them open in the colour of the pages (LinuxCanvas).
+val linuxCanvas = if (System.getProperty("os.name").startsWith("Linux")) {
+    listOf("--add-opens=java.desktop/sun.awt.X11=ALL-UNNAMED", "--add-exports=java.desktop/sun.awt=ALL-UNNAMED")
+} else {
+    emptyList()
+}
+
 // The app's screens, decks and database in one test JVM, as in the ui module's tests. An app that a
 // test has closed stays in memory, so a new JVM takes over before they fill it.
 val testHeap = "2g"
@@ -207,9 +216,37 @@ val frenchVoice = tasks.register<Sync>("frenchVoice") {
     from(layout.buildDirectory.dir("french-voice"))
     into(layout.buildDirectory.dir("app-resources/linux-x64/french-voice"))
 }
-tasks.matching { it.name == "prepareAppResources" }.configureEach { dependsOn(licenceFiles, frenchVoice) }
+
+// The library through which Skiko finds the rate of a Linux screen (ScreenRate.kt). It has the name that
+// Skiko asks for, and needs the system's libXrandr.so.2. That one's own name is enough to link to it, so
+// the computer that builds this needs no copy.
+val screenRate = tasks.register<ScreenRateLibrary>("screenRate") {
+    description = "Links the library that tells Skiko the rate of a Linux screen."
+    source = layout.projectDirectory.file("packaging/screen-rate/screen-rate.c")
+    folder = layout.buildDirectory.dir("app-resources/linux")
+    enabled = System.getProperty("os.name").startsWith("Linux")
+}
+
+@DisableCachingByDefault(because = "It takes a moment")
+abstract class ScreenRateLibrary : DefaultTask() {
+    @get:InputFile @get:PathSensitive(PathSensitivity.NONE) abstract val source: RegularFileProperty
+    @get:OutputDirectory abstract val folder: DirectoryProperty
+    @get:Inject abstract val execOperations: ExecOperations
+
+    @TaskAction
+    fun link() {
+        fun link(library: File, vararg from: String) = execOperations.exec {
+            commandLine(listOf("cc", "-shared", "-fPIC", "-O2", "-s", "-Wl,-soname,${library.name}", "-Wl,--no-as-needed", "-o", library.path) + from)
+        }
+        val nothing = File(temporaryDir, "nothing.c").apply { writeText("") }
+        val system = File(temporaryDir, "libXrandr.so.2")
+        link(system, "-nostdlib", nothing.path)
+        link(folder.file("libXrandr.so").get().asFile, source.get().asFile.path, system.path)
+    }
+}
+tasks.matching { it.name == "prepareAppResources" }.configureEach { dependsOn(licenceFiles, frenchVoice, screenRate) }
 // The Compose plugin doesn't look at these files again once it has made the app folder.
-tasks.withType<AbstractJPackageTask>().configureEach { inputs.files(licenceFiles, frenchVoice) }
+tasks.withType<AbstractJPackageTask>().configureEach { inputs.files(licenceFiles, frenchVoice, screenRate) }
 // It also copies them without the permission to run, which the program that reads needs.
 tasks.withType<AbstractJPackageTask>().matching { it.targetFormat == TargetFormat.AppImage }.configureEach {
     val made = destinationDir
@@ -217,6 +254,65 @@ tasks.withType<AbstractJPackageTask>().matching { it.targetFormat == TargetForma
         made.get().asFile.walk().filter { it.name == "ouilearn-french-voice" }.forEach {
             check(it.setExecutable(true, false)) { "$it can't be made a program." }
         }
+    }
+}
+
+// About and a bug report name the package a copy came in, which its launcher says as `ouilearn.package`
+// (InstalledFrom in ui). The app folder is the same for every package of a system, so the .deb, the .rpm,
+// and the .msi are each made from a copy of it with their own mark, and the Store's and the portable copy,
+// and the Flatpak, are marked where they are made. The app folder itself says nothing.
+val markedApps = listOf(TargetFormat.Deb, TargetFormat.Rpm, TargetFormat.Msi).associateWith { format ->
+    val name = format.name.lowercase()
+    tasks.register<MarkedApp>("${name}App") {
+        description = "Copies the app folder for the .$name, with a launcher that names the package."
+        enabled = format.isCompatibleWithCurrentOS
+        dependsOn("createDistributable")
+        app = layout.buildDirectory.dir("compose/binaries/main/app")
+        mark = name
+        output = layout.buildDirectory.dir("marked-app/$name")
+    }
+}
+// The Compose plugin sets these up once this file is read, and would undo what is set before.
+afterEvaluate {
+    markedApps.forEach { (format, marked) ->
+        tasks.named<AbstractJPackageTask>("package${format.name}") { appImage.set(marked.flatMap { it.output }) }
+    }
+    // A changed launcher would break the signature of a Mac's app folder. Only the .dmg is made from that
+    // one, so it has the mark from the start.
+    if (mac) {
+        tasks.named<AbstractJPackageTask>("createDistributableImpl") {
+            val option = "-Douilearn.package=dmg"
+            launcherJvmArgs.add(option)
+            val made = destinationDir
+            doLast {
+                val settings = made.get().asFile.walk().single { it.name == "OuiLearn.cfg" }
+                check(option in settings.readText()) { "$settings doesn't name the package." }
+            }
+        }
+    }
+}
+
+@DisableCachingByDefault(because = "It only copies files")
+abstract class MarkedApp : DefaultTask() {
+    @get:InputDirectory @get:PathSensitive(PathSensitivity.RELATIVE) abstract val app: DirectoryProperty
+    @get:Input abstract val mark: Property<String>
+    @get:OutputDirectory abstract val output: DirectoryProperty
+    @get:Inject abstract val files: FileSystemOperations
+
+    @TaskAction
+    fun run() {
+        val from = app.get().asFile.toPath()
+        val to = output.get().asFile.toPath()
+        files.delete { delete(to) }
+        // Not Gradle's copy, which gives the files new dates and turns links into files.
+        Files.walk(from).use { paths ->
+            paths.forEach { Files.copy(it, to.resolve(from.relativize(it)), StandardCopyOption.COPY_ATTRIBUTES, LinkOption.NOFOLLOW_LINKS) }
+        }
+        val settings = to.toFile().walk().single { it.name == "OuiLearn.cfg" }
+        val heading = "[JavaOptions]"
+        val text = settings.readText()
+        check(text.split(heading).size == 2) { "The launcher settings have no $heading to name the package under." }
+        settings.writeText(text.replace(heading, "$heading${System.lineSeparator()}java-options=-Douilearn.package=${mark.get()}"))
     }
 }
 
@@ -309,6 +405,7 @@ compose.desktop {
         mainClass = "app.ouilearn.desktop.MainKt"
         jvmArgs("-Douilearn.version=$appVersion")
         jvmArgs(*macGestures.toTypedArray())
+        jvmArgs(*linuxCanvas.toTypedArray())
         jvmArgs(*linuxMemory.toTypedArray())
 
         nativeDistributions {

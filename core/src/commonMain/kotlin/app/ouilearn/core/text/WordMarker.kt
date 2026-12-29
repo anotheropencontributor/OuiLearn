@@ -176,8 +176,9 @@ class WordMarker(
                 out += TextWord(token.start, token.end, token.text, word, word?.let { senses.other(text, tokens, i, it) })
             } else {
                 val reflImp = expressions.reflexiveImperative(token.text)
-                // « tout-à-fait », as older texts write « tout à fait ».
-                val joined = words.lookupExpression(token.text.replace('-', ' '))
+                // « tout-à-fait », as older texts write « tout à fait ». « Par-ci, par-là » is here and there, not « par là ».
+                val hereAndThere = token.text == "par-là" && tokens.getOrNull(i - 1)?.text?.endsWith("ci") == true
+                val joined = if (hereAndThere) null else words.lookupExpression(token.text.replace('-', ' '))
                 if (reflImp != null) {
                     out += TextWord(token.start, token.end, token.text, reflImp)
                 } else if (joined != null) {

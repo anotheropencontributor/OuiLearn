@@ -39,6 +39,7 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.deck.Articles
@@ -49,6 +50,7 @@ import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.srs.Rating
+import app.ouilearn.core.text.VerbTense
 import app.ouilearn.core.today.TodayTile
 import app.ouilearn.data.ActivityKind
 import app.ouilearn.data.LastActivity
@@ -835,6 +837,25 @@ class TodayTest {
                     if (count == 5) assertTrue(shows("Lesson: Write a cover letter", substring = true), "the kind and the title share a line")
                     assertEquals(count == 5, shows("1 more step"), "$count steps, $width by $height")
                 }
+            }
+        }
+    }
+
+    /** One or two steps have the room for a long title in the narrowest window with three cards, and the week stays. More take a line each. */
+    @Test
+    fun aLongStepTakesTwoLinesWhereThereAreFew() {
+        val steps = listOf(RoutineItem(RoutineKind.Conjugation, 10, of = VerbTense.ConditionnelPasse.name), RoutineItem(RoutineKind.LeOuLa), RoutineItem(RoutineKind.Mistakes))
+        for (count in 1..3) withApp({ it.copy(firstDays = false, startLevel = Level.B2, routine = Routine(items = steps.take(count))) }) { app ->
+            app.languages.setLanguage(AppLanguage.French)
+            for ((width, height) in listOf(1030 to 760, 1280 to 760)) runDesktopComposeUiTest(width = width, height = height) {
+                setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+                waitFor("Conjugaison\u00a0: Conditionnel", substring = true)
+                waitForIdle()
+                val drawn = mutableListOf<TextLayoutResult>()
+                onAllNodes(hasText("Conjugaison\u00a0: Conditionnel", substring = true), useUnmergedTree = true).onFirst().performSemanticsAction(SemanticsActions.GetTextLayoutResult) { val _ = it(drawn) }
+                val lines = drawn.single()
+                if (count < 3) assertFalse(lines.hasVisualOverflow, "$count steps, $width by $height") else assertEquals(1, lines.lineCount)
+                if (count < 3) assertTrue(shows("mercredi", substring = true), "$count steps, $width by $height shows the week")
             }
         }
     }

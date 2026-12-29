@@ -288,6 +288,8 @@ private fun StepsPanel(name: String, state: RoutineState.StepsLeft, titles: Map<
     val rowHigh = if (lines) STEP_LINE else 48.dp
     val shown = state.shown(if (lines) MOST_LINES else MOST_STEPS)
     val first = shown.first()
+    // A finger's rows are high enough for two lines. The low ones for a mouse only have that room while there are few.
+    val titleLines = if (lines && shown.size > MOST_LINES / 2) 1 else 2
     val large = crowded(width)
     val row = Modifier.roomyHeight(48.dp, 50.dp, 52.dp)
     Panel(modifier.fillMaxWidth()) {
@@ -310,7 +312,7 @@ private fun StepsPanel(name: String, state: RoutineState.StepsLeft, titles: Map<
                 val open = { actions.openStep(step.item.step) }
                 if (week != null) {
                     PressRow(open, minHeight = rowHigh, above = Spacing.xs, side = inset) {
-                        StepLine(step, titles, Modifier.weight(1f))
+                        StepLine(step, titles, titleLines, Modifier.weight(1f))
                         Chevron()
                     }
                 } else if (step == first && !large) {
@@ -350,9 +352,9 @@ private fun ColumnScope.WeekIfItFits(week: @Composable (key: Boolean) -> Unit) =
 private val WEEK_HIGH = 60.dp
 private val WEEK_WITH_KEY = 92.dp
 
-/** The same on one line, "Lesson: " and its title. A title too long for it is cut off, though a screen reader says all of it. */
+/** A step as "Lesson: " and its title, in up to [maxLines]. A title too long for them is cut off, though a screen reader says all of it. */
 @Composable
-private fun StepLine(status: ItemStatus, titles: Map<RoutineStep, String>?, modifier: Modifier) {
+private fun StepLine(status: ItemStatus, titles: Map<RoutineStep, String>?, maxLines: Int, modifier: Modifier) {
     val kind = status.item.kind
     val name = stepName(status.item.step, titles.orEmpty())
     val line = when {
@@ -366,7 +368,7 @@ private fun StepLine(status: ItemStatus, titles: Map<RoutineStep, String>?, modi
         StepMark(status.complete)
         Box(Modifier.weight(1f)) {
             HeldPlace(titles == null && kind.needsOf) {
-                Text(fr(line), style = MaterialTheme.typography.titleSmall, color = if (status.complete) quiet else MaterialTheme.colorScheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(fr(line), style = MaterialTheme.typography.titleSmall, color = if (status.complete) quiet else MaterialTheme.colorScheme.onSurface, maxLines = maxLines, overflow = TextOverflow.Ellipsis)
             }
         }
         if (!kind.named && status.done > 0) {

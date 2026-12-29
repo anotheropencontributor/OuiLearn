@@ -17,6 +17,10 @@ Your progress stays as it is.
 - When you remove the last step of your routine, the page stays as it is and says that there are no steps yet. On a wide window it used to stretch and look as if the routine had been reset.
 - While a routine has no steps, its days are rest days, so your routine streak carries on, and reminders go by your cards. Its days used to count as missed, and no reminder came.
 
+### Words
+
+- Classroom and grammar words, such as « conjugaison », « adjectif », « cocher », and « consigne », now come at the level where a French course uses them, mostly A1 or A2. Words you've started keep their progress.
+
 ### Conjugation
 
 - From B1, the verb written out on the first page is an irregular one near your level, such as « résoudre » or « craindre ». It used to be a common one, such as « devoir », until you had verbs among your cards. It comes from your own cards once you've started seven such verbs.

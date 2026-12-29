@@ -44,13 +44,15 @@ ENDINGS = (("iquement", "ically"), ("ement", "ly"), ("ment", "ly"), ("ique", "ic
 # Words an English speaker reads at sight that the spelling tests above don't catch, and false
 # friends they would wrongly say they know. « sucer » is out for its crude sense.
 LOOKALIKES = {
-    "agriculteur", "atelier", "bale", "bipeur", "blocage", "boxe", "came", "cavalier", "champ", "convenable",
-    "disloquer", "embarquement", "français", "fusionner", "gogo", "générique", "imbécillité", "impressionnant",
-    "infraction", "intenter", "intègre", "japonais", "lacs", "laquais", "mademoiselle", "magnifier",
-    "maltraitance", "monte", "narcotrafiquant", "paternité", "perturbation", "potage", "poésie", "progéniture",
-    "promiscuité", "purificateur", "radiophonique", "rapprochement", "rimer", "réfléchissant", "réfrigérer",
-    "silencieux", "somnolent", "stressant", "subvention", "sucer", "surcharge", "susceptible", "sympathique",
-    "séculaire", "ultérieurement", "vagabonder", "éduquer",
+    "agriculteur", "atelier", "bale", "bipeur", "blocage", "boxe", "came", "cavalier", "champ", "commode",
+    "conscient", "contenir", "convenable", "disloquer", "embarquement", "facile", "fatigant", "français",
+    "fusionner", "gogo", "générique", "honnêteté", "imbécillité", "impressionnant", "infraction", "intenter",
+    "intègre", "japonais", "lacs", "laquais", "mademoiselle", "magnifier", "maltraitance", "monte",
+    "narcotrafiquant", "novateur", "obtenir", "paternité", "perturbation", "plomber", "potage", "poésie",
+    "progéniture", "promiscuité", "purificateur", "radiophonique", "rapprochement", "rimer", "réfléchissant",
+    "réfrigérer", "santal", "silencieux", "somnolent", "stressant", "subvention", "sucer", "surcharge",
+    "susceptible", "sympathique", "séculaire", "timbre", "transpirer", "ultérieurement", "vagabonder",
+    "violoncelle", "éduquer",
 }
 
 

@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 68,
+ "version": 69,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Adapted from Lexique 4.15 (New, Pallier et al.; frequencies and genders) and from English and French Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen; glosses, examples, synonyms, and opposites), with corrections and additions by OuiLearn, among them many examples. See docs/LICENSING.md.",
  "entries": [
@@ -30534,7 +30534,7 @@
   {
    "id": "lx-identifier-verb",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "identifier",
    "en": [
     "to identify",
@@ -34592,7 +34592,7 @@
   {
    "id": "lx-echouer-verb",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "échouer",
    "en": [
     "to fail, to fall through",
@@ -48339,7 +48339,7 @@
   {
    "id": "lx-epreuve-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "épreuve",
    "en": [
     "test",
@@ -54192,7 +54192,7 @@
   {
    "id": "lx-entourer-verb",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "entourer",
    "en": [
     "to surround"
@@ -57067,7 +57067,7 @@
   {
    "id": "lx-barrer-verb",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "barrer",
    "en": [
     "to block, to bar",
@@ -57247,7 +57247,7 @@
   {
    "id": "lx-matiere-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "matière",
    "en": [
     "(school) subject",
@@ -57291,7 +57291,7 @@
   {
    "id": "lx-prononcer-verb",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "prononcer",
    "en": [
     "to pronounce",
@@ -57385,7 +57385,7 @@
   {
    "id": "lx-relier-verb",
    "type": "word",
-   "level": "B1",
+   "level": "A1",
    "term": "relier",
    "en": [
     "to connect, to link, to join",
@@ -58575,7 +58575,7 @@
   {
    "id": "lx-phrase-noun",
    "type": "word",
-   "level": "A2",
+   "level": "A1",
    "term": "phrase",
    "en": [
     "sentence (in grammar)"
@@ -60263,7 +60263,7 @@
   {
    "id": "lx-expression-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "expression",
    "en": [
     "expression"
@@ -61197,7 +61197,7 @@
   {
    "id": "lx-education-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "éducation",
    "en": [
     "education",
@@ -63208,7 +63208,7 @@
   {
    "id": "lx-production-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "production",
    "en": [
     "production"
@@ -64272,7 +64272,7 @@
   {
    "id": "lx-progres-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "progrès",
    "en": [
     "progress"
@@ -66883,7 +66883,7 @@
   {
    "id": "lx-formation-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "formation",
    "en": [
     "training, education",
@@ -67567,7 +67567,7 @@
   {
    "id": "lx-maitresse-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "maîtresse",
    "en": [
     "(primary-school) teacher",
@@ -69064,7 +69064,7 @@
   {
    "id": "lx-feminin-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A1",
    "term": "féminin",
    "en": [
     "female",
@@ -69594,7 +69594,7 @@
   {
    "id": "lx-accent-noun",
    "type": "word",
-   "level": "A2",
+   "level": "A1",
    "term": "accent",
    "en": [
     "accent",
@@ -70203,7 +70203,7 @@
   {
    "id": "lx-associer-verb",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "associer",
    "en": [
     "to associate"
@@ -73016,7 +73016,7 @@
   {
    "id": "lx-exception-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "exception",
    "en": [
     "exception"
@@ -86512,7 +86512,7 @@
   {
    "id": "lx-theme-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "thème",
    "en": [
     "theme, topic, subject"
@@ -87103,7 +87103,7 @@
   {
    "id": "lx-physique-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "physique",
    "en": [
     "(le) looks, build, physique",
@@ -87618,7 +87618,7 @@
   {
    "id": "lx-reussite-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "réussite",
    "en": [
     "success",
@@ -91120,7 +91120,7 @@
   {
    "id": "lx-scolaire-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "scolaire",
    "en": [
     "school",
@@ -99268,7 +99268,7 @@
   {
    "id": "lx-ecrit-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "écrit",
    "en": [
     "writing"
@@ -100826,7 +100826,7 @@
   {
    "id": "lx-masculin-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A1",
    "term": "masculin",
    "en": [
     "male",
@@ -101408,7 +101408,7 @@
   {
    "id": "lx-minuscule-adj",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "minuscule",
    "en": [
     "tiny, minute",
@@ -101635,7 +101635,7 @@
   {
    "id": "lx-ecrit-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "écrit",
    "en": [
     "written"
@@ -102161,7 +102161,7 @@
   {
    "id": "lx-regulier-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "régulier",
    "en": [
     "regular, steady",
@@ -102996,7 +102996,7 @@
   {
    "id": "lx-encercler-verb",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "encercler",
    "en": [
     "to surround, to encircle",
@@ -103753,7 +103753,7 @@
   {
    "id": "lx-ciseau-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "ciseaux",
    "en": [
     "scissors"
@@ -112298,7 +112298,7 @@
   {
    "id": "lx-colle-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "colle",
    "en": [
     "glue",
@@ -116161,7 +116161,7 @@
   {
    "id": "lx-bulletin-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "bulletin",
    "en": [
     "school report, report card",
@@ -116602,7 +116602,7 @@
   {
    "id": "lx-definition-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "définition",
    "en": [
     "definition"
@@ -121021,7 +121021,7 @@
   {
    "id": "lx-semestre-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "semestre",
    "en": [
     "semester",
@@ -124144,7 +124144,7 @@
   {
    "id": "lx-bac-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "bac",
    "en": [
     "(le bac) baccalauréat, French school-leaving exam",
@@ -125949,7 +125949,7 @@
   {
    "id": "lx-completer-verb",
    "type": "word",
-   "level": "A2",
+   "level": "A1",
    "term": "compléter",
    "en": [
     "to complete",
@@ -126598,7 +126598,7 @@
   {
    "id": "lx-comprehension-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "compréhension",
    "en": [
     "understanding, comprehension"
@@ -126698,7 +126698,7 @@
   {
    "id": "lx-enseignement-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "enseignement",
    "en": [
     "education, teaching"
@@ -135081,7 +135081,7 @@
   {
    "id": "lx-dialogue-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "dialogue",
    "en": [
     "dialogue"
@@ -135107,7 +135107,7 @@
   {
    "id": "lx-instituteur-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "instituteur",
    "en": [
     "primary-school teacher"
@@ -147146,7 +147146,7 @@
   {
    "id": "lx-consigne-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "consigne",
    "en": [
     "instructions, orders",
@@ -149114,7 +149114,7 @@
   {
    "id": "lx-trimestre-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "trimestre",
    "en": [
     "term (at school)",
@@ -149274,7 +149274,7 @@
   {
    "id": "lx-souligner-verb",
    "type": "word",
-   "level": "C1",
+   "level": "A1",
    "term": "souligner",
    "en": [
     "to underline, to underscore",
@@ -174722,7 +174722,7 @@
   {
    "id": "lx-revision-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "révision",
    "en": [
     "revision, review",
@@ -180575,7 +180575,7 @@
   {
    "id": "lx-dictionnaire-noun",
    "type": "word",
-   "level": "A2",
+   "level": "A1",
    "term": "dictionnaire",
    "en": [
     "dictionary"
@@ -180732,7 +180732,7 @@
   {
    "id": "lx-vocabulaire-noun",
    "type": "word",
-   "level": "A2",
+   "level": "A1",
    "term": "vocabulaire",
    "en": [
     "vocabulary"
@@ -180900,7 +180900,7 @@
   {
    "id": "lx-irregulier-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "irrégulier",
    "en": [
     "irregular, uneven"
@@ -183689,7 +183689,7 @@
   {
    "id": "lx-sauvegarde-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "sauvegarde",
    "en": [
     "safeguard, protection",
@@ -184265,7 +184265,7 @@
   {
    "id": "lx-orthographe-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "orthographe",
    "en": [
     "spelling, orthography"
@@ -189274,7 +189274,7 @@
   {
    "id": "lx-case-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "case",
    "en": [
     "box (on a form)",
@@ -190421,7 +190421,7 @@
   {
    "id": "lx-oral-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "oral",
    "en": [
     "oral"
@@ -194099,7 +194099,7 @@
   {
    "id": "lx-alphabet-noun",
    "type": "word",
-   "level": "A2",
+   "level": "A1",
    "term": "alphabet",
    "en": [
     "alphabet"
@@ -198662,7 +198662,7 @@
   {
    "id": "lx-cocher-verb",
    "type": "word",
-   "level": "B1",
+   "level": "A1",
    "term": "cocher",
    "en": [
     "to tick (UK), to tick off (UK), to check off (US)",
@@ -204325,7 +204325,7 @@
   {
    "id": "lx-redoubler-verb",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "redoubler",
    "en": [
     "to repeat a year (at school)",
@@ -208205,7 +208205,7 @@
   {
    "id": "lx-craie-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "craie",
    "en": [
     "chalk"
@@ -209893,7 +209893,7 @@
   {
    "id": "lx-auxiliaire-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "auxiliaire",
    "en": [
     "auxiliary"
@@ -213149,7 +213149,7 @@
   {
    "id": "lx-reglage-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "réglage",
    "en": [
     "adjustment, tuning",
@@ -216666,7 +216666,7 @@
   {
    "id": "lx-tutoyer-verb",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "tutoyer",
    "en": [
     "to address someone as « tu », to use « tu » with"
@@ -221548,7 +221548,7 @@
   {
    "id": "lx-verbe-noun",
    "type": "word",
-   "level": "A2",
+   "level": "A1",
    "term": "verbe",
    "en": [
     "verb",
@@ -227343,7 +227343,7 @@
   {
    "id": "lx-questionnaire-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "questionnaire",
    "en": [
     "questionnaire"
@@ -246065,7 +246065,7 @@
   {
    "id": "lx-syllabe-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "syllabe",
    "en": [
     "syllable"
@@ -250693,7 +250693,7 @@
   {
    "id": "lx-grammaire-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A1",
    "term": "grammaire",
    "en": [
     "grammar",
@@ -254435,7 +254435,7 @@
   {
    "id": "lx-defini-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "défini",
    "en": [
     "defined, definite, specific"
@@ -264610,7 +264610,7 @@
   {
    "id": "lx-feutre-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "feutre",
    "en": [
     "felt-tip pen",
@@ -278231,7 +278231,7 @@
   {
    "id": "lx-parenthese-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "parenthèse",
    "en": [
     "bracket, parenthesis (entre parenthèses: in brackets, incidentally)",
@@ -283895,7 +283895,7 @@
   {
    "id": "lx-auxiliaire-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "auxiliaire",
    "en": [
     "auxiliary (verb)",
@@ -288241,7 +288241,7 @@
   {
    "id": "lx-indicatif-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "indicatif",
    "en": [
     "indicative (mood)",
@@ -289451,7 +289451,7 @@
   {
    "id": "lx-adjectif-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A1",
    "term": "adjectif",
    "en": [
     "adjective"
@@ -289619,7 +289619,7 @@
   {
    "id": "lx-pluriel-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A1",
    "term": "pluriel",
    "en": [
     "plural"
@@ -307074,7 +307074,7 @@
   {
    "id": "lx-guillemet-noun",
    "type": "word",
-   "level": "C2",
+   "level": "B1",
    "term": "guillemet",
    "en": [
     "quotation mark, guillemet (entre guillemets: in inverted commas, so to speak)"
@@ -310077,7 +310077,7 @@
   {
    "id": "lx-inversion-noun",
    "type": "word",
-   "level": "C2",
+   "level": "B1",
    "term": "inversion",
    "en": [
     "inversion"
@@ -326766,7 +326766,7 @@
   {
    "id": "lx-majuscule-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "majuscule",
    "en": [
     "capital letter, uppercase letter"
@@ -333151,7 +333151,7 @@
   {
    "id": "lx-prononciation-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "prononciation",
    "en": [
     "pronunciation"
@@ -341559,7 +341559,7 @@
   {
    "id": "lx-surligner-verb",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "surligner",
    "en": [
     "to highlight (make more obvious)"
@@ -354505,7 +354505,7 @@
   {
    "id": "lx-tiret-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "tiret",
    "en": [
     "dash (punctuation)"
@@ -381729,7 +381729,7 @@
   {
    "id": "lx-negation-noun",
    "type": "word",
-   "level": "C2",
+   "level": "A2",
    "term": "négation",
    "en": [
     "negation",
@@ -384727,7 +384727,7 @@
   {
    "id": "lx-intonation-noun",
    "type": "word",
-   "level": "C2",
+   "level": "B1",
    "term": "intonation",
    "en": [
     "intonation"
@@ -388759,7 +388759,7 @@
   {
    "id": "lx-conjonction-noun",
    "type": "word",
-   "level": "C2",
+   "level": "A2",
    "term": "conjonction",
    "en": [
     "conjunction"
@@ -396627,7 +396627,7 @@
   {
    "id": "lx-conjuguer-verb",
    "type": "word",
-   "level": "B1",
+   "level": "A1",
    "term": "conjuguer",
    "en": [
     "to conjugate"
@@ -403838,7 +403838,7 @@
   {
    "id": "lx-participe-noun",
    "type": "word",
-   "level": "C2",
+   "level": "A2",
    "term": "participe",
    "en": [
     "participle"
@@ -422071,7 +422071,7 @@
   {
    "id": "lx-terminaison-noun",
    "type": "word",
-   "level": "C2",
+   "level": "A2",
    "term": "terminaison",
    "en": [
     "ending (of a word)",
@@ -428722,7 +428722,7 @@
   {
    "id": "lx-ci-dessous-adv",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "ci-dessous",
    "en": [
     "below, underneath (under this point)"
@@ -438074,7 +438074,7 @@
   {
    "id": "lx-ci-dessus-adv",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "ci-dessus",
    "en": [
     "above"
@@ -438624,7 +438624,7 @@
   {
    "id": "lx-lexique-noun",
    "type": "word",
-   "level": "C2",
+   "level": "B1",
    "term": "lexique",
    "en": [
     "glossary",
@@ -443899,7 +443899,7 @@
   {
    "id": "lx-apprenant-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "apprenant",
    "en": [
     "learner, student"
@@ -446409,7 +446409,7 @@
   {
    "id": "lx-consonne-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "consonne",
    "en": [
     "consonant"
@@ -447194,7 +447194,7 @@
   {
    "id": "lx-baccalaureat-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "baccalauréat",
    "en": [
     "baccalauréat (French school-leaving exam, le bac)",
@@ -460823,7 +460823,7 @@
   {
    "id": "lx-indefini-adj",
    "type": "word",
-   "level": "C2",
+   "level": "B1",
    "term": "indéfini",
    "en": [
     "indefinite",
@@ -463287,7 +463287,7 @@
   {
    "id": "lx-imparfait-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "imparfait",
    "en": [
     "imperfect (tense)"
@@ -478307,7 +478307,7 @@
   {
    "id": "lx-taille-crayon-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "taille-crayon",
    "en": [
     "pencil sharpener"
@@ -491170,7 +491170,7 @@
   {
    "id": "lx-conjugaison-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A1",
    "term": "conjugaison",
    "en": [
     "conjugation",

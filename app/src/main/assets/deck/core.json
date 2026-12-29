@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 61,
+ "version": 62,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -45010,7 +45010,7 @@
   {
    "id": "vouvoyer",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "vouvoyer",
    "en": [
     "to address someone as « vous », to use « vous » with"
@@ -47721,7 +47721,7 @@
   {
    "id": "qc-aiguise-crayon",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "aiguise-crayon",
    "pos": "nom",
    "gender": "m",
@@ -63251,7 +63251,7 @@
   {
    "id": "singulier-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A1",
    "term": "singulier",
    "en": [
     "singular (in grammar)"
@@ -63556,7 +63556,7 @@
   {
    "id": "pluriel-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "pluriel",
    "en": [
     "plural (in grammar)",
@@ -90726,7 +90726,7 @@
   {
    "id": "tutoiement",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "tutoiement",
    "pos": "nom",
    "gender": "m",
@@ -90756,7 +90756,7 @@
   {
    "id": "vouvoiement",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "vouvoiement",
    "pos": "nom",
    "gender": "m",

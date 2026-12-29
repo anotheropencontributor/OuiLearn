@@ -40,6 +40,8 @@ import app.ouilearn.ui.components.PLACE_INSET
 import app.ouilearn.ui.components.PagePane
 import app.ouilearn.ui.components.PlaceDivider
 import app.ouilearn.ui.components.PlaceRow
+import app.ouilearn.ui.components.arrowsLeaveSearch
+import app.ouilearn.ui.components.focusSpot
 import app.ouilearn.ui.components.followsTabs
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.PageColumn
@@ -497,7 +499,7 @@ fun SettingsScreen(
                             rateCard()
                             SettingsFolder.entries.forEach { folder ->
                                 val first = if (folder == SettingsFolder.entries.first()) Modifier.focusRequester(firstFolder) else Modifier
-                                FolderItem(folder, selected = trimmedQuery.isEmpty() && folder == selected, first) {
+                                FolderItem(folder, selected = trimmedQuery.isEmpty() && folder == selected, if (folder == selected) first.focusSpot(panes.openRow) else first) {
                                     query = ""
                                     openName = folder.name.takeUnless { folder == SettingsFolder.General }
                                 }
@@ -717,7 +719,7 @@ private fun SettingsSearchField(query: String, onQuery: (String) -> Unit) {
         singleLine = true,
         shape = MaterialTheme.shapes.medium,
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp).arrowsLeaveSearch(),
     )
 }
 

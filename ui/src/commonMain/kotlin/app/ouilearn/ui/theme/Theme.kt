@@ -14,9 +14,11 @@ package app.ouilearn.ui.theme
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.LocalRippleConfiguration
 import androidx.compose.material3.LocalRippleThemeConfiguration
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RippleDefaults
+import androidx.compose.material3.RippleConfiguration
+import androidx.compose.material3.RippleThemeConfiguration
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.material3.ripple
@@ -31,6 +33,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.dp
 import app.ouilearn.data.CardFont
 import app.ouilearn.data.Palette
 import app.ouilearn.data.Settings
@@ -193,14 +196,22 @@ fun OuiLearnTheme(settings: Settings, systemDark: Boolean = isSystemInDarkTheme(
             shapes = OuiLearnShapes,
         ) {
             // The keyboard's focus gets a ring, since Material's usual tint is hard to see. Rows have rounded corners.
+            // Its second line, inside the first, shows it on a button of the ring's own colour.
             CompositionLocalProvider(
-                LocalRippleThemeConfiguration provides RippleDefaults.InsetFocusRingThemeConfiguration,
+                LocalRippleThemeConfiguration provides FOCUS_RING,
+                LocalRippleConfiguration provides remember(scheme) {
+                    RippleConfiguration(focus = RippleConfiguration.Focus.InsetRing(scheme.primary, scheme.onPrimary))
+                },
                 LocalIndication provides ripple(focusRingShape = OuiLearnShapes.medium),
                 content = content,
             )
         }
     }
 }
+
+private val FOCUS_RING = RippleThemeConfiguration(
+    RippleThemeConfiguration.Focus.InsetRing(outerStrokeInset = 0.dp, outerStrokeWidth = 3.dp, innerStrokeInset = 2.dp, innerStrokeWidth = 3.dp),
+)
 
 private fun ColorScheme.black() = copy(
     background = Color.Black,

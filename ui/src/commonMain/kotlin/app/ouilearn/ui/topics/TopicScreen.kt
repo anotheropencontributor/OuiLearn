@@ -105,6 +105,7 @@ import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.WholeText
 import app.ouilearn.ui.components.WordMenu
 import app.ouilearn.ui.components.appViewModel
+import app.ouilearn.ui.components.arrowsMove
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
@@ -513,6 +514,7 @@ private fun AddButton(label: String, named: String, onClick: () -> Unit) {
 @Composable
 private fun FocusDialog(topic: Topic, focused: Boolean, first: Boolean, onFocus: (Boolean) -> Unit, onUnfocus: () -> Unit, onDismiss: () -> Unit) {
     AlertDialog(
+        modifier = Modifier.arrowsMove(),
         onDismissRequest = onDismiss,
         title = { Text(fr(topic.title(frenchUi()))) },
         text = {

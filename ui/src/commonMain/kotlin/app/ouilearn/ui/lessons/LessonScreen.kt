@@ -91,6 +91,7 @@ import app.ouilearn.core.text.MarkWord
 import app.ouilearn.data.ConjugationChoices
 import app.ouilearn.data.NotePage
 import app.ouilearn.ui.components.AppLink
+import app.ouilearn.ui.components.ArrowsScroll
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.CentredOverviewFrame
 import app.ouilearn.ui.components.ComeInWith
@@ -425,6 +426,7 @@ private fun LearnPage(
 ) {
     val cueList = androidx.compose.foundation.lazy.rememberLazyListState()
     val panel = overviewShown(beside)
+    ArrowsScroll()
     Box {
         val columns = LocalPairedColumns.current
         val atTop = cueList.keyAtTop(columns)

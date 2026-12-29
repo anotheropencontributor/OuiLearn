@@ -47,6 +47,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -63,6 +64,9 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.coerceIn
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.ouilearn.ui.components.TabsPlace
+import app.ouilearn.ui.components.arrowTabs
+import app.ouilearn.ui.components.focusSpot
 import app.ouilearn.ui.components.labelWidths
 import app.ouilearn.ui.theme.LocalAnimationSpeed
 import app.ouilearn.ui.theme.LocalAnimations
@@ -169,6 +173,7 @@ internal fun TabPill(
         launch { near.animateTo(target, if (forward) follow else lead) }
         launch { far.animateTo(target + 1f, if (forward) lead else follow) }
     }
+    val place = remember { TabsPlace(FocusDirection.Down) }
     val indicator = MaterialTheme.colorScheme.secondaryContainer
     val shown by animateFloatAsState(
         if (selected >= 0) 1f else 0f,
@@ -196,10 +201,11 @@ internal fun TabPill(
                         cornerRadius = CornerRadius(this.size.height / 2f),
                     )
                 }
+                .arrowTabs(place)
                 .selectableGroup(),
         ) {
             tabs.forEachIndexed { i, tab ->
-                PillItem(tab, selected = i == selected, size = size, width = size.widths[i], onClick = { onSelect(i) })
+                PillItem(tab, selected = i == selected, size = size, width = size.widths[i], onClick = { onSelect(i) }, if (i == selected.coerceAtLeast(0)) Modifier.focusSpot(place.open) else Modifier)
             }
         }
     }
@@ -207,7 +213,7 @@ internal fun TabPill(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun PillItem(tab: PillTab, selected: Boolean, size: PillSize, width: Dp, onClick: () -> Unit) {
+private fun PillItem(tab: PillTab, selected: Boolean, size: PillSize, width: Dp, onClick: () -> Unit, modifier: Modifier) {
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val motion = MaterialTheme.motionScheme
@@ -219,7 +225,7 @@ private fun PillItem(tab: PillTab, selected: Boolean, size: PillSize, width: Dp,
     )
     val item: @Composable () -> Unit = {
         Box(
-            Modifier
+            modifier
                 .size(width, size.itemHeight)
                 .selectable(selected = selected, interactionSource = interaction, indication = null, role = Role.Tab, onClick = onClick)
                 .semantics { contentDescription = tab.label },

@@ -34,6 +34,7 @@ import androidx.lifecycle.compose.currentStateAsState
 import app.ouilearn.data.Settings
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.appContainer
+import app.ouilearn.ui.components.arrowsMove
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.res.Res
@@ -73,6 +74,7 @@ internal fun FewerNewQuestion(settings: Settings, fewer: Int?, onAnswer: (perDay
         onAnswer(perDay)
     }
     AlertDialog(
+        modifier = Modifier.arrowsMove(),
         onDismissRequest = { answer(null) },
         icon = { Icon(Icons.Outlined.Style, contentDescription = null) },
         title = { Text(stringResource(Res.string.fewer_new_title)) },

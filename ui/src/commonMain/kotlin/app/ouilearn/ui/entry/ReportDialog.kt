@@ -50,6 +50,7 @@ import app.ouilearn.ui.components.MenuItem
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appContainer
+import app.ouilearn.ui.components.arrowsMove
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.feedback.CardProblem
@@ -74,6 +75,7 @@ fun ReportDialog(
     var problem by rememberSaveable { mutableStateOf<CardProblem?>(null) }
     var comment by rememberSaveable { mutableStateOf("") }
     AlertDialog(
+        modifier = Modifier.arrowsMove(),
         onDismissRequest = onDismiss,
         title = { Text(stringResource(title)) },
         text = {

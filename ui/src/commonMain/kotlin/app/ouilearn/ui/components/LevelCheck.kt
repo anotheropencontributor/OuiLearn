@@ -84,6 +84,7 @@ private val levelSamples = listOf(
 fun LevelCheckDialog(current: Level, onDismiss: () -> Unit, onApply: (Level) -> Unit) {
     var picked by rememberSaveable { mutableStateOf<Level?>(null) }
     AlertDialog(
+        modifier = Modifier.arrowsMove(),
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.selfcheck_title)) },
         text = {

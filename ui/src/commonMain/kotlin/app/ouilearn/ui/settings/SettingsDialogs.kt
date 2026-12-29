@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.dp
 import app.ouilearn.ui.components.ConfirmDialog
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.answerField
+import app.ouilearn.ui.components.arrowsMove
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.res.Res
@@ -86,6 +87,7 @@ internal fun ExportDialog(onDismiss: () -> Unit, onConfirm: (CharArray?) -> Unit
         if (!tooShort && !mismatch) onConfirm(if (encrypt) password.chars() else null)
     }
     AlertDialog(
+        modifier = Modifier.arrowsMove(),
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.backup_export)) },
         text = {
@@ -128,6 +130,7 @@ internal fun ExportDialog(onDismiss: () -> Unit, onConfirm: (CharArray?) -> Unit
 internal fun ResetDialog(copies: Boolean, onDismiss: () -> Unit, onBackUpFirst: () -> Unit, onConfirm: () -> Unit) {
     var understood by rememberSaveable { mutableStateOf(false) }
     AlertDialog(
+        modifier = Modifier.arrowsMove(),
         onDismissRequest = onDismiss,
         icon = { Icon(Icons.Outlined.Warning, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
         title = { Text(stringResource(Res.string.reset_confirm_title)) },
@@ -170,6 +173,7 @@ internal fun ResetDialog(copies: Boolean, onDismiss: () -> Unit, onBackUpFirst: 
 internal fun PasswordDialog(wrong: Boolean, onDismiss: () -> Unit, onConfirm: (CharArray) -> Unit) {
     val password = remember { TextFieldState() }
     AlertDialog(
+        modifier = Modifier.arrowsMove(),
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.backup_password_title)) },
         text = {
@@ -206,6 +210,7 @@ internal fun ConfirmRestore(onConfirm: () -> Unit, onCancel: () -> Unit, onBackU
     val cancel = stringResource(Res.string.action_cancel)
     if (onBackUpFirst == null) return ConfirmDialog(title, body, replace, cancel, onConfirm, onCancel, destructive = true)
     AlertDialog(
+        modifier = Modifier.arrowsMove(),
         onDismissRequest = onCancel,
         title = { Text(title) },
         text = {

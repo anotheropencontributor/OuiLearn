@@ -136,6 +136,7 @@ import app.ouilearn.ui.components.LARGER_WORD_GAP
 import app.ouilearn.ui.components.MOST_LINES
 import app.ouilearn.ui.components.TonalIconButton
 import app.ouilearn.ui.components.WORD_GAP
+import app.ouilearn.ui.components.arrowsMove
 import app.ouilearn.ui.components.asTallAsLetters
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
@@ -576,6 +577,7 @@ private fun NoteButton(note: String?, entryId: String, onSave: (String) -> Unit)
         val focus = remember { FocusRequester() }
         LaunchedEffect(Unit) { val _ = runCatching { focus.requestFocus() } }
         androidx.compose.material3.AlertDialog(
+            modifier = Modifier.arrowsMove(),
             onDismissRequest = { open = false },
             title = { Text(stringResource(Res.string.section_my_note)) },
             text = {
@@ -860,6 +862,7 @@ private fun EasierWordLabel(onKnown: () -> Unit, onStop: () -> Unit) {
     }
     if (open) {
         androidx.compose.material3.AlertDialog(
+            modifier = Modifier.arrowsMove(),
             onDismissRequest = { open = false },
             title = { Text(stringResource(Res.string.study_easier_title)) },
             text = { Text(stringResource(Res.string.study_easier_body)) },

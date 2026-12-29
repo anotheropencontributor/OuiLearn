@@ -19,6 +19,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.Modifier
 
 /** An alert the platform shows, until [dismiss] or until one of its buttons is pressed. */
 interface NativeAlert {
@@ -61,6 +62,7 @@ fun ConfirmDialog(
     val native = LocalNativeAlerts.current
     if (native == null) {
         AlertDialog(
+            modifier = Modifier.arrowsMove(),
             onDismissRequest = onCancel,
             title = { Text(title) },
             text = { Text(text) },

@@ -232,7 +232,7 @@ private fun KeepInView(scroll: ScrollState, key: Any?, answered: Boolean, low: B
  */
 @Composable
 fun AnswerChoice(text: String, index: Int, answered: Boolean, right: Boolean, wrong: Boolean, keys: Boolean = true, french: Boolean = true, onClick: () -> Unit) {
-    AnswerButton(onClick, answered, right, wrong, Modifier.fillMaxWidth().heightIn(min = 52.dp).rightAnswer(right)) {
+    AnswerButton(onClick, answered, right, wrong, (if (index == 0 && !answered) Modifier.arrowsStartHere() else Modifier).fillMaxWidth().heightIn(min = 52.dp).rightAnswer(right)) {
         // The mark takes the key's place. The key does nothing any more, so the other choices lose theirs.
         if (right || wrong) AnswerMark(right) else if (keys && !answered) ChoiceKeyHint(index, Modifier.padding(end = 12.dp))
         WholeText(if (french) saidInFrench(text) else remember(text) { AnnotatedString(text) }, LocalTextStyle.current, Modifier.weight(1f))

@@ -51,6 +51,7 @@ import androidx.datastore.core.IOException
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
+import app.ouilearn.ui.components.ArrowsScroll
 import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.FocusWidth
 import app.ouilearn.ui.components.KeyHandler
@@ -128,6 +129,7 @@ fun MovedPage(
         if (enter) onToday()
         enter
     }
+    ArrowsScroll()
 
     PageScaffold(
         topBar = {

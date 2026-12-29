@@ -47,6 +47,7 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 fun ShortcutSheet(onDismiss: () -> Unit) {
     AlertDialog(
+        modifier = Modifier.arrowsMove(),
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.shortcuts_title)) },
         text = {

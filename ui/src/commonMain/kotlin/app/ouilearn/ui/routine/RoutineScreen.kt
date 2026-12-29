@@ -113,6 +113,7 @@ import app.ouilearn.ui.components.RowDivider
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.TWO_PANE_WIDTH
 import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.arrowsMove
 import app.ouilearn.ui.components.balancedLines
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.formatReminderTime
@@ -419,6 +420,7 @@ internal fun RenameDialog(
     var typed by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(name, TextRange(0, name.length))) }
     val focus = remember { FocusRequester() }
     AlertDialog(
+        modifier = Modifier.arrowsMove(),
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = {

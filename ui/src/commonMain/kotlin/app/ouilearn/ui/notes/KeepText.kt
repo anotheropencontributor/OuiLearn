@@ -47,6 +47,7 @@ import app.ouilearn.ui.components.LocalPageFoot
 import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.MessageHost
 import app.ouilearn.ui.components.PageFoot
+import app.ouilearn.ui.components.arrowsMove
 import app.ouilearn.ui.components.followsTabs
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.hasFoot
@@ -81,6 +82,7 @@ fun KeepTextDialog(notes: OpenNotes, onCards: () -> Unit, onOpen: (String) -> Un
     val close = { notes.shared = null }
     if (text.length > NoteLimits.TEXT) {
         AlertDialog(
+            modifier = Modifier.arrowsMove(),
             onDismissRequest = close,
             text = { Text(stringResource(Res.string.keep_text_too_long, grouped(text.length), grouped(NoteLimits.TEXT))) },
             confirmButton = { TextButton(onClick = close) { Text(stringResource(Res.string.action_close)) } },
@@ -88,6 +90,7 @@ fun KeepTextDialog(notes: OpenNotes, onCards: () -> Unit, onOpen: (String) -> Un
         return
     }
     AlertDialog(
+        modifier = Modifier.arrowsMove(),
         onDismissRequest = close,
         title = { Text(stringResource(Res.string.keep_text_title)) },
         text = { Text(noteStart(text, SHOWN, between = "\n")) },
@@ -128,6 +131,7 @@ fun NotReadDialog(notes: OpenNotes) {
         else -> Res.string.list_file_failed
     }
     AlertDialog(
+        modifier = Modifier.arrowsMove(),
         onDismissRequest = close,
         text = { Text(stringResource(why)) },
         confirmButton = { TextButton(onClick = close) { Text(stringResource(Res.string.action_close)) } },

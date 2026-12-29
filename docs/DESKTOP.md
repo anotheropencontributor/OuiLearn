@@ -77,10 +77,13 @@ Alt and a menu's first letter open that menu. On a Mac, About, Settings, and Qui
 | Ctrl / or F1 | ⌘ / | The list of every shortcut |
 | Esc, Alt Left, or the mouse's back button | Esc, ⌘ [, or the mouse's back button | Close a panel or dialog, or else go back |
 | Tab, Shift Tab | The same | The next or the previous button, row, or field |
+| The arrows | The same | The next button, tile, or row in that direction, or a little further down or up the page |
 | F6 | The same | From a list to the page beside it, and back |
 | Shift F10, or the menu key | Shift F10 | The menu of a right-click |
 | Page Up and Page Down | The same | Scroll by a screen |
 | Home and End, or Ctrl Home and Ctrl End | Home and End, or ⌘ ↑ and ⌘ ↓ | Go to the top or the end |
+
+The arrows also go from the page to the tabs beside it and back. They aren't in the app's own list of shortcuts.
 
 A frame shows which button or row the keyboard is on, and a click with the mouse takes it away. A page left with the keyboard has it in the same place when you come back.
 

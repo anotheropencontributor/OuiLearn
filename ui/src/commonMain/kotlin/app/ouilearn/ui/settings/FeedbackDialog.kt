@@ -30,6 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import app.ouilearn.ui.components.MOST_LINES
 import app.ouilearn.ui.components.ScrollCueBox
+import app.ouilearn.ui.components.arrowsMove
 import app.ouilearn.ui.components.within
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_cancel
@@ -55,6 +56,7 @@ fun FeedbackDialog(
     var title by rememberSaveable(featureRequest) { mutableStateOf("") }
     var details by rememberSaveable(featureRequest) { mutableStateOf("") }
     AlertDialog(
+        modifier = Modifier.arrowsMove(),
         onDismissRequest = onDismiss,
         title = {
             Text(stringResource(if (featureRequest) Res.string.feedback_feature else Res.string.feedback_bug))

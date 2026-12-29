@@ -67,6 +67,7 @@ import app.ouilearn.data.NotePage
 import app.ouilearn.data.Settings
 import app.ouilearn.data.Trainer
 import app.ouilearn.ui.components.AppLink
+import app.ouilearn.ui.components.ArrowsScroll
 import app.ouilearn.ui.components.BarTitle
 import app.ouilearn.ui.components.Chevron
 import app.ouilearn.ui.components.ComeInWith
@@ -289,6 +290,7 @@ private fun MistakePage(id: String, beside: Boolean, onBack: () -> Unit, onPract
     }
     val french = frenchUi()
     ComeInWith(ready = file != null)
+    ArrowsScroll()
     PageScaffold(
         topBar = {
             BackBar("", onBack) {

@@ -42,6 +42,11 @@ Your progress stays as it is.
 - **About OuiLearn** now says where your copy came from, such as Google Play, the Microsoft Store, or the `.rpm` package.
 - A problem reported from the app now has that in it too, and on Linux the name of your distribution and desktop. **Report a bug** also adds the size of the window and the text, and the interface language. You see it all before you send it.
 
+### Keyboard
+
+- The arrow keys now move from one button, tile, or row to the next on every page, and into the tabs and back. Enter opens the one with the frame. In a lesson or a text, the up and down arrows scroll.
+- The frame around what the keyboard is on is easier to see, also on a blue button. A click takes it away.
+
 ## 2.1.1 (versionCode 31)
 
 This version makes the word list and the way from page to page smoother, and the cards easier to read, since all of them now follow the same rules. On a computer, the pages now fit a large screen. Your progress stays as it is.

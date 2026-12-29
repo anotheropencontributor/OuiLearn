@@ -124,6 +124,7 @@ import app.ouilearn.ui.components.AnswerChoice
 import app.ouilearn.ui.components.AnswerKeys
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.AppShortcuts
+import app.ouilearn.ui.components.ArrowsScroll
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.ChangingContent
 import app.ouilearn.ui.components.ComeInWith
@@ -507,6 +508,7 @@ private fun ReadingPage(
     BackHandler(enabled = fold != null && sheet != null) { vm.words.close() }
     WordSheetHost(vm.words, sheet, onOpenEntry = onOpenEntry, onMakeOwn = onMakeOwn, onOpenGrammar = openGrammar, inPanel = fold != null)
     ComeInWith(ready = ui.text != null)
+    ArrowsScroll()
     PageScaffold(
         topBar = {
             BackBar(if (heard?.quiet == false && !beside && titleGone) ui.text?.let { fr(it.title) }.orEmpty() else "", onBack) {

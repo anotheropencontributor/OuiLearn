@@ -55,6 +55,7 @@ import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StudyRepository
 import app.ouilearn.ui.LeaveLinksButton
 import app.ouilearn.ui.components.AppLink
+import app.ouilearn.ui.components.ArrowsScroll
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.CardTags
 import app.ouilearn.ui.components.CentredLine
@@ -208,6 +209,7 @@ fun GrammarWordScreen(
     var reportOpen by rememberSaveable { mutableStateOf(false) }
 
     if (onBack != null) ComeInWith(ready = ui != null)
+    ArrowsScroll()
     PageScaffold(
         topBar = {
             ScreenBar(

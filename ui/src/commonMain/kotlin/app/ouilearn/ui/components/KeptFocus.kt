@@ -25,11 +25,15 @@ import androidx.compose.ui.focus.FocusPropertiesModifierNode
 import androidx.compose.ui.focus.FocusTargetModifierNode
 import androidx.compose.ui.focus.Focusability
 import androidx.compose.ui.focus.getFocusedRect
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.node.DelegatingNode
 import androidx.compose.ui.node.ModifierNodeElement
+import androidx.compose.ui.node.requireLayoutCoordinates
 import androidx.compose.ui.platform.InspectorInfo
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.unit.toSize
 import kotlin.math.abs
 
 /**
@@ -45,6 +49,27 @@ class KeptFocus internal constructor(private val place: MutableState<List<Float>
 
     fun forget() {
         place.value = null
+    }
+
+    /** Where the focus is in here, if it is, by this part's own measure. */
+    internal fun focused(): Rect? = node?.focused()
+
+    internal fun focusOn(place: Rect): Boolean = node?.focusAt(place) ?: false
+
+    /** Gives the focus to what comes first in the direction of [way] from a point, whether it is in view or not. */
+    internal fun focusFrom(x: Float, y: Float, way: FocusDirection): Boolean = node?.focusFrom(Rect(x, y, x, y), way) ?: false
+
+    internal fun bounds(): Rect? = node?.coordinates()?.let { Rect(Offset.Zero, it.size.toSize()) }
+
+    internal fun rectOf(what: LayoutCoordinates): Rect? = if (what.isAttached) node?.coordinates()?.localBoundingBoxOf(what, clipBounds = false) else null
+
+    /** A point of the window on the page, or null if it is beside it. */
+    internal fun pointOf(inWindow: Offset): Offset? = node?.coordinates()?.windowToLocal(inWindow)?.takeIf { bounds()?.contains(it) == true }
+
+    /** Whether [spot] can be seen on the page. */
+    internal fun shows(spot: FocusSpot): Boolean {
+        val at = spot.node?.takeIf { it.isAttached }?.requireLayoutCoordinates() ?: return false
+        return rectOf(at)?.let { bounds()?.overlaps(it) } == true
     }
 
     /**
@@ -136,12 +161,16 @@ internal class KeptFocusNode(var kept: KeptFocus) : DelegatingNode(), FocusPrope
 
     fun focused(): Rect? = if (isAttached) group.getFocusedRect() else null
 
-    fun focusAt(place: Rect): Boolean {
+    fun coordinates(): LayoutCoordinates? = if (isAttached) requireLayoutCoordinates() else null
+
+    /** The first one down from the middle of the place's upper edge is what stands there. */
+    fun focusAt(place: Rect): Boolean = focusFrom(Rect(place.center.x, place.top, place.center.x, place.bottom), FocusDirection.Down)
+
+    fun focusFrom(place: Rect, way: FocusDirection): Boolean {
         if (!isAttached) return false
-        // The first one down from the middle of the place's upper edge is what stands there.
-        from = Rect(place.center.x, place.top, place.center.x, place.bottom)
+        from = place
         try {
-            return group.requestFocus(FocusDirection.Down)
+            return group.requestFocus(way)
         } finally {
             from = null
         }

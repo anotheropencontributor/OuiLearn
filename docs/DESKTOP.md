@@ -224,9 +224,9 @@ The version is the Android app's. The desktop build reads `versionName` and `ver
 
 ### The class archive
 
-The `.deb`, the `.rpm`, and the Flatpak have a file `classes.jsa` beside the `.jar` files. It holds the app's classes as Java has them in memory, read and checked (Java calls this class data sharing). With it the first page shows in about half the time, for about 100 MB more on the disk and 21 MB more in the download.
+The `.deb`, the `.rpm`, and the Flatpak have a file `classes.jsa` beside the `.jar` files. It holds the app's classes as Java has them in memory, read and checked (Java calls this class data sharing). With it the first page shows in about half the time, for about 100 MB more on the disk and 21 MB more in the download. It takes the place of what Java would otherwise build in memory, so the app needs about as much memory as without it.
 
-- `desktop/packaging/class-archive.sh` makes it, in less than half a minute. It opens the app folder on a display of its own, notes the classes that are loaded, and has Java write them out. The Desktop packages workflow runs it before it makes the packages. A package made without it only starts more slowly.
+- `desktop/packaging/class-archive.sh` makes it, in about half a minute. It opens the app folder on a display of its own, notes the classes that are loaded, and has Java write them out. The Desktop packages workflow runs it before it makes the packages. A package made without it only starts more slowly.
 - Java takes the archive only with the same Java and the same `.jar` files, at the path they had when it was made: `/opt/ouilearn`, or `/app/lib/ouilearn` in the Flatpak. Otherwise it starts without. The launcher also has Java check the archive's sums first (`-XX:+VerifySharedSpaces`), which takes less than a tenth of a second, because a damaged archive would crash it.
 - `desktop/packaging/check-start.sh` starts an installed copy, and fails if Java doesn't take the archive or SQLite's library isn't the packaged one. The workflow runs it on all three packages.
 - Windows and the Mac have none. Someone can put the app in any folder there, so an archive made beforehand wouldn't fit.

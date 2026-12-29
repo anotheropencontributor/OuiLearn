@@ -76,7 +76,7 @@ done
 DISPLAY=:$(cat "$work/display")
 export DISPLAY
 app -XX:DumpLoadedClassList="$work/classes.lst" > "$work/app.log" 2>&1 & running=$!
-# The app has settled once it loads nothing new for five seconds.
+# The app has settled once it loads nothing new for ten seconds.
 last=0
 still=0
 for _ in $(seq 90); do
@@ -84,7 +84,7 @@ for _ in $(seq 90); do
   size=$(stat -c %s "$work/classes.lst" 2> /dev/null || echo 0)
   if [ "$size" != 0 ] && [ "$size" = "$last" ]; then still=$((still + 1)); else still=0; fi
   last=$size
-  [ "$still" -lt 5 ] || break
+  [ "$still" -lt 10 ] || break
 done
 kill "$running" "$screen" || true
 wait || true

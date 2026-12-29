@@ -14,7 +14,6 @@ package app.ouilearn.data
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
-import java.io.SyncFailedException
 import java.nio.file.AtomicMoveNotSupportedException
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
@@ -62,11 +61,8 @@ internal actual fun writeFile(path: String, bytes: ByteArray) {
     try {
         FileOutputStream(temporary).use { out ->
             out.write(bytes)
-            try {
-                out.fd.sync()
-            } catch (_: SyncFailedException) {
-                // Some folders on a network can't say. The file is written all the same.
-            }
+            // A failure counts: a full or failing disk can show only here.
+            out.fd.sync()
         }
         temporary.replace(file)
     } finally {

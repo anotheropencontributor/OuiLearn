@@ -20,7 +20,9 @@ import app.ouilearn.core.lessons.LessonScore
 import app.ouilearn.data.db.OuiDatabase
 import kotlin.test.AfterTest
 import kotlin.test.Test
+import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
+import kotlin.test.assertFails
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.Dispatchers
@@ -94,6 +96,23 @@ class IosDataTest {
         assertEquals(LastActivity(ActivityKind.Lesson, "a1-cafe"), again.current.value)
         data.lastActivity.clear()
         assertNull(LastActivityStore(FileKeyValueStore("$folder/${AppData.LAST_ACTIVITY}.json")).current.value)
+    }
+
+    @Test
+    fun aCopyOfProgressIsWrittenWhole() {
+        val place = "$folder/copies"
+        val bytes = ByteArray(300_000) { (it * 31).toByte() }
+        val copies = RestoreCopies(place)
+        writeTextFile("$place/${RestoreCopies.PREFIX}1700-3${RestoreCopies.EXTENSION}.tmp", "ha")
+        val copy = copies.save(4, bytes)
+        assertEquals(listOf(copy.file), filesIn(place))
+        assertContentEquals(bytes, RestoreCopies(place).open(copy))
+        writeFile("$place/${copy.file}", byteArrayOf(1, 2))
+        assertContentEquals(byteArrayOf(1, 2), copies.open(copy))
+        // A file where the folder should be takes none.
+        assertFails { writeFile("$place/${copy.file}/more", bytes) }
+        copies.clear()
+        assertEquals(emptyList(), filesIn(place))
     }
 
     @Test

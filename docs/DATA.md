@@ -404,7 +404,7 @@ A restore replaces all progress except notes. Notes that the backup doesn't have
 - The backup is read first. A wrong password or a file that is no backup leaves no copy.
 - The copy is written under another name and gets its own once it is whole. An app without progress makes none.
 - If the copy can't be saved, or lacks changes that are still waiting for room, the restore doesn't begin (`CopyNotSavedException`). The learner can then restore without one.
-- If the restore itself finds no room, nothing was changed and the copy goes again. If the app is closed in between, the copy stays.
+- If the restore itself finds no room, nothing was changed and the copy goes again. If the app is closed in between, or the restore fails for another reason, the copy stays.
 - Five stay. When there are more, the oldest that isn't the first of its day goes, and only then the oldest of all. Someone who tries several backups in a row keeps what they had before the first. The copy just made always stays.
 - Going back to a copy follows the rules of a restore, notes included, so notes that came with the restored backup stay.
 - A reset makes no copy, since it is there to erase everything, and deletes those there are.

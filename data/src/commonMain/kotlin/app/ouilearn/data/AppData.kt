@@ -240,15 +240,16 @@ class AppData(
         try {
             val backup = read()
             val copy = if (withoutCopy) null else copies?.let { backups.saveCopy(it) }
-            val kept = try {
+            try {
                 replaceWith(backup)
             } catch (e: RestoreNotSavedException) {
                 // Nothing was changed, so there is nothing to go back to.
                 copy?.let { copies?.delete(it) }
                 throw e
+            } finally {
+                // Also after any other failure, or trying again would add a copy each time.
+                copies?.thin(copy)
             }
-            copies?.thin(copy)
-            kept
         } finally {
             routine.afterRestore()
         }

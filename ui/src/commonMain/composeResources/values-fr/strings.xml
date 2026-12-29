@@ -1079,7 +1079,7 @@
         <item quantity="other">Votre progression précédente est de retour. %1$s notes ajoutées depuis ont été conservées.</item>
     </plurals>
     <string name="restore_copy_failed_title">Restaurer sans copie ?</string>
-    <string name="restore_copy_failed_body">OuiLearn n’a pas pu enregistrer d’abord une copie de votre progression actuelle. Rien n’a donc été modifié. Votre appareil manque peut-être d’espace. Si vous restaurez sans copie, vous ne pourrez pas revenir à ce que vous avez maintenant.</string>
+    <string name="restore_copy_failed_body">OuiLearn n’a pas pu enregistrer de copie de votre progression actuelle. Rien n’a donc été modifié. Votre appareil manque peut-être d’espace. Si vous restaurez sans copie, vous ne pourrez pas revenir à ce que vous avez maintenant.</string>
     <string name="restore_copy_failed_confirm">Restaurer sans copie</string>
     <string name="backup_failed">Impossible d’écrire le fichier</string>
     <string name="backup_unreadable">Impossible de lire ce fichier</string>

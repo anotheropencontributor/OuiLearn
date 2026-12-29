@@ -14,6 +14,8 @@ package app.ouilearn.data
 import androidx.datastore.core.DataStore
 import androidx.datastore.core.IOException
 import androidx.datastore.preferences.core.Preferences
+import androidx.room.useWriterConnection
+import androidx.sqlite.SQLiteException
 import app.ouilearn.core.backup.BackupException
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
@@ -172,6 +174,23 @@ class RestoreCopiesTest {
 
         app.restore(backup, null, withoutCopy = true)
         assertEquals(setOf("parler"), app.terms())
+    }
+
+    /** With a fault that isn't about room, each try leaves its copy, and they mustn't pile up. */
+    @Test
+    fun triesThatFailDontPileUpCopies() = runBlocking {
+        val app = app()
+        app.learn("parler")
+        val backup = app.backup("mine.ouilearn")
+        app.learn("danser")
+        app.database.useWriterConnection { it.usePrepared("CREATE TRIGGER broken BEFORE DELETE ON reviews BEGIN SELECT RAISE(ABORT, 'broken'); END") { row -> row.step() } }
+        repeat(RestoreCopies.KEEP + 2) {
+            assertTrue(runCatching { app.restore(backup, null) }.exceptionOrNull() is SQLiteException)
+            aLaterTime()
+        }
+        assertEquals(setOf("parler", "danser"), app.terms())
+        assertEquals(RestoreCopies.KEEP, app.restoreCopies.value.size)
+        assertEquals(RestoreCopies.KEEP, files().size)
     }
 
     /** What waits for room is dropped by a restore, and isn't in the copy either. */

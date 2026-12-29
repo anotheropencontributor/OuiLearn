@@ -1,6 +1,6 @@
 # The Siwis voice
 
-`fr_FR-siwis-medium.onnx` is the French voice that OuiLearn's Linux packages read with. It is a voice model for [Piper](https://github.com/OHF-Voice/piper1-gpl), used under the [Creative Commons Attribution 4.0 International licence](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0), whose text is in `CC-BY-4.0.txt`. Nothing in these files was changed. The packages only name the model `siwis.onnx`.
+`fr_FR-siwis-medium.onnx` is the French voice that OuiLearn's Linux packages and its portable Windows version with a voice read with. It is a voice model for [Piper](https://github.com/OHF-Voice/piper1-gpl), used under the [Creative Commons Attribution 4.0 International licence](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0), whose text is in `CC-BY-4.0.txt`. Nothing in these files was changed. The packages only name the model `siwis.onnx`.
 
 ## Who made it
 

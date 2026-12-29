@@ -41,13 +41,14 @@ The desktop app (`desktop/`) also bundles:
 - Skia, by Google, under the BSD 3-Clause licence, with the libraries Skia builds in under their own permissive licences
 - SQLite (inside `androidx.sqlite:sqlite-bundled`), in the public domain
 - dbus-java, by hypfvieh and contributors, and the SLF4J API, by QOS.ch, both under the MIT licence, used on Linux for reminders
-- on Linux, a French voice, built by `desktop/packaging/french-voice/build.sh`:
+- on Linux, and in the portable Windows version with a voice, a French voice, built by `desktop/packaging/french-voice/build.sh`:
   - Siwis, a voice for Piper by Michael Hansen and the Open Home Foundation, trained on [The SIWIS French Speech Synthesis Database](https://datashare.ed.ac.uk/handle/10283/2353) by Pierre-Edouard Honnet, Alexandros Lazaridis, Philip N. Garner, and Junichi Yamagishi, under CC BY 4.0. It started from a voice trained on the reader Cori Samuel in the [Hi-Fi Multi-Speaker English TTS Dataset](https://www.openslr.org/109/) by Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg, and Yang Zhang, also under CC BY 4.0
   - Piper, by Michael Hansen and the Open Home Foundation, under the GNU GPL v3 or later, with eSpeak NG (GNU GPL v3 or later), Open JTalk (BSD 3-Clause), JSON for Modern C++ (MIT), and uni-algo (MIT) built in
-  - ONNX Runtime, by Microsoft, under the MIT licence, with the libraries it builds in under their own permissive licences
+  - ONNX Runtime, by Microsoft, under the MIT licence, with the libraries it builds in under their own permissive licences. The Windows version is built with the changes [MSYS2](https://github.com/msys2/MINGW-packages) makes for MinGW-w64, under the BSD 3-Clause licence
+  - on Windows only, the runtime libraries of MinGW-w64, under permissive licences, and of GCC, under the GNU GPL v3 with the GCC Runtime Library Exception
 - a Java runtime made from OpenJDK by `jpackage`, under the GPL v2 with the Classpath Exception
 
-Each desktop package carries the GNU GPL v3 (`LICENSE`) and this file in its app folder, under `resources`, and the Java runtime's own licences in the runtime's `legal` folder. The Linux packages keep those of the French voice in `french-voice/licences` beside this file.
+Each desktop package carries the GNU GPL v3 (`LICENSE`) and this file in its app folder, under `resources`, and the Java runtime's own licences in the runtime's `legal` folder. The packages with the French voice keep its licences in `french-voice/licences` beside this file.
 
 The iPhone and iPad app (`ios/`) has Compose Multiplatform, Skiko, Skia, and the same SQLite compiled into it, under the licences above, with the Kotlin/Native runtime, by JetBrains, under the Apache License 2.0. Its About screen credits them.
 

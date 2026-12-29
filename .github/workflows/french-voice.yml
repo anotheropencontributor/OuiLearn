@@ -1,0 +1,72 @@
+# Builds the French voice for the portable Windows version, on Linux. ONNX Runtime, which it needs, takes most
+# of half an hour to build. So main keeps it in the cache, where pull requests and releases find it, and this
+# runs twice a week because GitHub drops what nobody asked for in seven days.
+name: French voice for Windows
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "desktop/packaging/french-voice/onnxruntime-windows.*"
+      - "desktop/packaging/french-voice/windows.cmake"
+      - ".github/workflows/french-voice.yml"
+  schedule:
+    - cron: "17 4 * * 1,4"
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: The commit to build, the draft release's target.
+        type: string
+        required: false
+      fresh:
+        description: Take ONNX Runtime from the cache only if its files are the ones listed in the repository, as releases do.
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      # The commit the Release workflow names, or else the run's own (what checkout takes by
+      # default). With the fallback spelled out, CodeQL doesn't take the ref for untrusted input.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+          persist-credentials: false
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: onnxruntime
+          key: onnxruntime-windows-${{ hashFiles('desktop/packaging/french-voice/onnxruntime-windows.sh', 'desktop/packaging/french-voice/windows.cmake') }}
+
+      # A release takes nothing from the cache on trust: every file has to be the one listed in the repository.
+      - name: Check the kept ONNX Runtime
+        run: |
+          [ -d onnxruntime ] || exit 0
+          if ! (cd onnxruntime && find . -type f -exec sha256sum {} + | sort -k 2) | diff desktop/packaging/french-voice/onnxruntime-windows.sha256 -; then
+            echo "::warning::The kept ONNX Runtime isn't the one listed in onnxruntime-windows.sha256."
+            if [ "$FRESH" = true ]; then rm -rf onnxruntime; fi
+          fi
+        env:
+          FRESH: ${{ inputs.fresh || false }}
+
+      - name: Build the French voice
+        run: |
+          sudo apt-get update && sudo apt-get install -y g++-mingw-w64-x86-64-posix
+          desktop/packaging/french-voice/build.sh french-voice windows onnxruntime
+          echo "The files of ONNX Runtime, as onnxruntime-windows.sha256 lists them:"
+          (cd onnxruntime && find . -type f -exec sha256sum {} + | sort -k 2)
+
+      # Without "desktop" in its name, so that a release doesn't take it for a package.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ouilearn-windows-voice
+          path: french-voice
+          if-no-files-found: error
+          retention-days: 1

@@ -14,7 +14,6 @@ package app.ouilearn.data
 import app.ouilearn.core.conjugation.ConjugationVerb
 import app.ouilearn.core.conjugation.VerbMeanings
 import app.ouilearn.core.conjugation.VerbSenses
-import app.ouilearn.core.conjugation.VerbWording
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Gender
@@ -34,6 +33,8 @@ import app.ouilearn.data.DeckRepository.Companion.QUERY_CHUNK
 import app.ouilearn.data.db.OuiDatabase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.withContext
 
 /** What the trainers ask about: nouns and their gender, verbs to conjugate, phrases, and what to say in a situation. */
@@ -47,6 +48,7 @@ class TrainerWords internal constructor(
 
     /** Every level's verbs, for one region. */
     private val verbs = kept.list<Verbs>()
+    private val verbMeanings = kept.list<VerbMeanings>()
     private val situationEntries = kept.list<List<Entry>>()
 
     /** What each phrase trainer asks about, for one region. */
@@ -106,7 +108,8 @@ class TrainerWords internal constructor(
             }
         }
 
-    private class Verbs(val askable: List<ConjugationVerb>, val meanings: VerbMeanings)
+    /** The verbs to ask about, and what the card of each verb says it means. */
+    private class Verbs(val askable: List<ConjugationVerb>, val senses: List<Pair<String, List<String>>>)
 
     /**
      * Verbs for Conjugation practice at the learner's levels, or at every level with [allLevels], most
@@ -118,22 +121,29 @@ class TrainerWords internal constructor(
         return everyVerb(settings.region).askable.filter { it.level in levels }.distinctBy { it.infinitive }
     }
 
-    /** What every verb of [conjugationVerbs] means, and those only used with « se », to mark translations by. */
-    suspend fun verbMeanings(settings: Settings): VerbMeanings = everyVerb(settings.region).meanings
+    /**
+     * What every verb of [conjugationVerbs] means, and those only used with « se », to mark translations by.
+     * It takes longer to work out than the verbs themselves, and no page needs it before its first question.
+     */
+    suspend fun verbMeanings(settings: Settings): VerbMeanings = verbMeanings.get(settings.region) {
+        VerbMeanings(sideBySide(everyVerb(settings.region).senses) { (infinitive, senses) -> VerbSenses.wordings(senses, infinitive, settings.region) }.flatten())
+    }
 
     suspend fun verbIds(): Set<String> = db.entries().verbIds().toHashSet()
 
     private suspend fun everyVerb(region: Region): Verbs = verbs.get(region, Dispatchers.IO) {
-        val wordings = ArrayList<VerbWording>()
-        val askable = db.entries().verbs(Level.entries.map { it.name }).mapNotNull { row ->
+        val read = sideBySide(db.entries().verbs(Level.entries.map { it.name })) { row ->
             val entry = decodeEntry(row.json)
-            if (entry.region != Region.All && entry.region != region) return@mapNotNull null
-            if (entry.register in setOf(Register.Slang, Register.Vulgar)) return@mapNotNull null
-            val infinitive = entry.term
-            wordings += VerbSenses.wordings(entry.en, infinitive, region)
-            ConjugationVerb.of(entry.id, entry.en, infinitive, entry.level, region)
-        }
-        Verbs(askable, VerbMeanings(wordings))
+            if (entry.region != Region.All && entry.region != region) return@sideBySide null
+            if (entry.register in setOf(Register.Slang, Register.Vulgar)) return@sideBySide null
+            (entry.term to entry.en) to ConjugationVerb.of(entry.id, entry.en, entry.term, entry.level, region)
+        }.filterNotNull()
+        Verbs(read.mapNotNull { it.second }, read.map { it.first })
+    }
+
+    /** [read] of each of [items], in their order, worked out on several cores: there are thousands of verbs. */
+    private suspend fun <T, R> sideBySide(items: List<T>, read: (T) -> R): List<R> = withContext(readers) {
+        items.chunked(CHUNK).map { some -> async { some.map(read) } }.awaitAll().flatten()
     }
 
     /**
@@ -183,5 +193,10 @@ class TrainerWords internal constructor(
      */
     suspend fun situationEntries(): List<Entry> = situationEntries.get {
         db.entries().withUses().map { decodeEntry(it.json) }.filter { it.uses.isNotEmpty() }
+    }
+
+    private companion object {
+        /** How many verbs are read in one go. */
+        const val CHUNK = 250
     }
 }

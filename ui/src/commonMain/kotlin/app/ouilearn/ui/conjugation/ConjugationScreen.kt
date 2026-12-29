@@ -95,6 +95,7 @@ import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.asTallAsLetters
 import app.ouilearn.ui.components.choiceNumber
+import app.ouilearn.ui.components.collectOnceInPlace
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.infoItem
@@ -152,6 +153,7 @@ import app.ouilearn.ui.res.round_question_of
 import app.ouilearn.ui.res.word_add
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import org.jetbrains.compose.resources.stringResource
 
@@ -180,12 +182,21 @@ fun ConjugationScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, on
     KeepRound(vm::saved, vm::restore)
     LaunchedEffect(settings?.levels, settings?.region) { settings?.let { vm.loadVerbs(it) } }
     // Opened from a "Practise it" link or from the search: start at once with its tenses or its verb, the first time only.
-    val verbs by vm.verbs.collectAsStateWithLifecycle()
     var presetUsed by rememberSaveable { mutableStateOf(false) }
     // The page stays empty until then: its first page would only flash by.
     var starting by remember { mutableStateOf(!presetUsed && (preset.isNotEmpty() || verb != null)) }
+    // Right after a start the verbs can take longer than a press should. The page then comes in without them, and
+    // has them once it is in place. One that starts at once would be empty, so it waits as long as any page may.
+    val late = remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        delay(if (starting) PRESET_WAIT_MS else VERBS_WAIT_MS)
+        late.value = true
+    }
+    val verbs by vm.verbs.collectOnceInPlace { late.value }
+    val beginning by vm.beginning.collectOnceInPlace { late.value }
     LaunchedEffect(verbs, preset, verb) {
         val read = verbs ?: return@LaunchedEffect
+        if (!presetUsed && (preset.isNotEmpty() || verb != null)) vm.ready.first { it }
         if (!presetUsed && (preset.isNotEmpty() || verb != null) && read.isNotEmpty()) {
             presetUsed = true
             vm.start(preset.ifEmpty { null }, verb)
@@ -205,7 +216,7 @@ fun ConjugationScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, on
     }
     val title = stringResource(Res.string.conj_title)
 
-    ComeInWith(ready = verbs != null && !starting)
+    ComeInWith(ready = verbs != null && !starting || late.value)
     TrainerColumn(starts = !started && !changing && !starting) {
         PageScaffold(
             topBar = {
@@ -239,7 +250,7 @@ fun ConjugationScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, on
             val s = settings ?: return@PageScaffold
             if (starting) return@PageScaffold StillReading(padding)
             if (!started && !changing) {
-                ConjugationStart(vm, padding, s, onChange = { changing = true }, onOpenEntry)
+                ConjugationStart(vm, verbs, beginning, padding, s, onChange = { changing = true }, onOpenEntry)
                 return@PageScaffold
             }
             CentredColumn(padding, Modifier.imePadding(), overview = if (started && end == null) { { DrillStatus(vm, onSetup = { vm.stop(); changing = true }) } } else null, halves = started) {
@@ -254,6 +265,9 @@ fun ConjugationScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, on
     }
     app.ouilearn.ui.platform.BackHandler(enabled = started || changing) { leave() }
 }
+
+private const val VERBS_WAIT_MS = 150L
+private const val PRESET_WAIT_MS = 300L
 
 /** The forms missed in a round, each with the way to its verb. */
 @Composable

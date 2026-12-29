@@ -98,6 +98,7 @@ import app.ouilearn.ui.components.TrainerPage
 import app.ouilearn.ui.components.WholeText
 import app.ouilearn.ui.components.answerStyle
 import app.ouilearn.ui.components.appContainer
+import app.ouilearn.ui.components.collectOnceInPlace
 import app.ouilearn.ui.components.detailLine
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
@@ -170,12 +171,10 @@ import org.jetbrains.compose.resources.stringResource
  * verb from their cards written out in full, another one each day.
  */
 @Composable
-internal fun ConjugationStart(vm: ConjugationViewModel, padding: PaddingValues, settings: Settings, onChange: () -> Unit, onOpenEntry: (String) -> Unit) {
+internal fun ConjugationStart(vm: ConjugationViewModel, verbs: List<ConjugationVerb>?, beginning: Boolean, padding: PaddingValues, settings: Settings, onChange: () -> Unit, onOpenEntry: (String) -> Unit) {
     val choices by vm.choices.collectAsStateWithLifecycle()
     val level by vm.level.collectAsStateWithLifecycle()
-    val verbs by vm.verbs.collectAsStateWithLifecycle()
-    val written by vm.written.collectAsStateWithLifecycle()
-    val beginning by vm.beginning.collectAsStateWithLifecycle()
+    val written by vm.written.collectOnceInPlace()
     val tenses = choices.tensesFor(level, beginning)
     val day = studyToday()
     var lookingUp by rememberSaveable { mutableStateOf(false) }

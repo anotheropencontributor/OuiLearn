@@ -40,6 +40,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -83,7 +84,7 @@ class ConjugationCardTest {
         open = {
             main.model(ConjugationViewModel(activity, setup, deck, MutableStateFlow(true), scope, StudyRepository(db), { finished++ }) { _, _ -> kept++ }).also {
                 it.loadVerbs(settings.current())
-                withTimeout(30_000) { while (it.verbs.value == null) delay(20) }
+                withTimeout(30_000) { it.ready.first { ready -> ready } }
             }
         }
         vm = open()

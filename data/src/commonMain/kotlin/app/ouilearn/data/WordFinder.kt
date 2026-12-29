@@ -186,9 +186,6 @@ class WordFinder internal constructor(private val db: OuiDatabase, private val c
         /** One word in common is chance. */
         const val FEWEST_WORDS = 2
 
-        /** Three at a time, so that a phone with four cores has one left for the page that is sliding in. */
-        private val readers = Dispatchers.Default.limitedParallelism(3)
-
         /** The feminines in an entry's stored json, e.g. "feminine":["petite amie"]. */
         private val FEMININE = Regex("\"feminine\"\\s*:\\s*\\[([^\\]]*)\\]")
         private val QUOTED = Regex("\"([^\"]+)\"")
@@ -212,3 +209,6 @@ class WordUses(private val byWord: Map<String, List<String>>) {
         return out
     }
 }
+
+/** Three at a time, so that a phone with four cores has one left for the page that is sliding in. */
+internal val readers = Dispatchers.Default.limitedParallelism(3)

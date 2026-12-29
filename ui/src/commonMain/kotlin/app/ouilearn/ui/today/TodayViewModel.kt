@@ -286,7 +286,7 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
             val now = settings.first()
             for (tile in tiles) when (tile) {
                 TodayTile.Gender -> trainers.allGenderWords(now)
-                TodayTile.Conjugation -> trainers.conjugationVerbs(now)
+                TodayTile.Conjugation -> trainers.verbMeanings(now)
                 TodayTile.Expressions -> trainers.phraseItems(PhraseKind.Expressions, now.region)
                 TodayTile.Constructions -> trainers.phraseItems(PhraseKind.Constructions, now.region)
                 TodayTile.LinkingWords -> trainers.phraseItems(PhraseKind.LinkingWords, now.region)

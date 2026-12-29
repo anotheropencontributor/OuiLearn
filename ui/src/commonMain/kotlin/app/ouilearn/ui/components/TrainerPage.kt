@@ -108,15 +108,16 @@ fun TrainerPage(
         ScrollCueBox(scroll, MaterialTheme.colorScheme.background, Modifier.fillMaxSize()) {
             Column(Modifier.fillMaxSize().verticalScroll(scroll), horizontalAlignment = Alignment.CenterHorizontally) {
                 if (shape != TrainerLayout.One) {
+                    val columns = rememberFoldColumns(Spacing.xl, second = if (shape == TrainerLayout.Large) LARGE_SHARE else 1f)
                     Row(
-                        Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = Spacing.s),
-                        horizontalArrangement = Arrangement.spacedBy(Spacing.xl),
+                        Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = Spacing.s).then(columns.modifier),
+                        horizontalArrangement = Arrangement.spacedBy(columns.gap),
                     ) {
-                        Column(Modifier.weight(1f).readWhole().onSizeChanged { told(0, it.height) }) {
+                        Column(Modifier.weight(columns.first).readWhole().onSizeChanged { told(0, it.height) }) {
                             card()
                             worth(shape)
                         }
-                        Column(Modifier.weight(if (shape == TrainerLayout.Large) LARGE_SHARE else 1f).readWhole().onSizeChanged { told(1, it.height) }) { choices(shape) }
+                        Column(Modifier.weight(columns.second).readWhole().onSizeChanged { told(1, it.height) }) { choices(shape) }
                     }
                     if (rest != null) {
                         Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = Spacing.l)) { rest(shape) }

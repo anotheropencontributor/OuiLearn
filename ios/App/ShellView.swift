@@ -115,10 +115,27 @@ struct PageScreen: View {
     @FocusState private var typing: Bool
 
     var body: some View {
+#if compiler(>=6.4)
+        if #available(iOS 27.1, *) {
+            // Turned or folded, the page only hears of the other edge. It keeps its view, and what is typed in it.
+            BarEdge { edge in screen(barsAtSide: edge != nil) }
+                // On a page opened from a tab, what the page does comes before the way to the other tabs.
+                .toolbarVerticalCompressionBehavior(place == .pushed ? .prefersToolbarItems : .automatic)
+        } else {
+            screen(barsAtSide: false)
+        }
+#else
+        screen(barsAtSide: false)
+#endif
+    }
+
+    @ViewBuilder
+    private func screen(barsAtSide: Bool) -> some View {
+        let shown = page(barsAtSide: barsAtSide)
         // Decided once per page, so the page's view is never rebuilt when the screen's search shows.
         if item.page.hasSearch {
             // French words typed on an English keyboard mustn't be corrected into English ones.
-            page.searchable(text: $item.searchText, placement: .navigationBarDrawer(displayMode: .always), prompt: item.searchPrompt)
+            shown.searchable(text: $item.searchText, placement: .navigationBarDrawer(displayMode: .always), prompt: item.searchPrompt)
                 .searchFocused($typing)
                 .onChange(of: item.searchAsks) { typing = true }
                 // The search opens with the cursor in its field, and iOS hides the bar while there is one:
@@ -127,13 +144,19 @@ struct PageScreen: View {
                 .autocorrectionDisabled()
                 .textInputAutocapitalization(.never)
         } else {
-            page
+            shown
         }
     }
 
     private var ownBack: Bool { place == .pushed && item.holdsBack }
 
-    private var page: some View {
+    /** The app's own button to leave the page. */
+    private var leaving: (name: String, symbol: String)? {
+        if place == .task { return (shell.closeLabel, "xmark") }
+        return ownBack || (place == .root && item.hasBack) ? (shell.backLabel, "chevron.backward") : nil
+    }
+
+    private func page(barsAtSide: Bool) -> some View {
         // Inside the safe area: the shared screens leave room for the bars only from the insets they are given.
         PageController(item: item, closes: place == .task || ownBack || (place == .root && item.hasBack))
             .background {
@@ -142,7 +165,11 @@ struct PageScreen: View {
                     VStack(spacing: 0) {
                         item.background
                         (item.foot ?? item.background).frame(height: space.safeAreaInsets.bottom)
+                            // The panel ends where bars at the side begin, and so does the strip under it.
+                            .padding(.leading, barsAtSide ? space.safeAreaInsets.leading : 0)
+                            .padding(.trailing, barsAtSide ? space.safeAreaInsets.trailing : 0)
                     }
+                    .background(item.background)
                     .ignoresSafeArea()
                 }
             }
@@ -151,55 +178,94 @@ struct PageScreen: View {
             // A screen with a step of its own before leaving takes the back button and the swipe.
             .navigationBarBackButtonHidden(ownBack)
             .toolbar {
-                if place == .task {
-                    ToolbarItem(placement: .cancellationAction) {
-                        Button { item.page.goBack() } label: { Image(systemName: "xmark") }
-                            .accessibilityLabel(shell.closeLabel)
-                    }
-                } else if ownBack || (place == .root && item.hasBack) {
-                    ToolbarItem(placement: .topBarLeading) {
-                        Button { item.page.goBack() } label: { Image(systemName: "chevron.backward") }
-                            .accessibilityLabel(shell.backLabel)
-                    }
+#if compiler(>=6.4)
+                if #available(iOS 27.1, *), barsAtSide {
+                    SideButtons(leaving: leaving, leave: { item.page.goBack() }, items: item.buttons)
+                } else {
+                    TopButtons(task: place == .task, leaving: leaving, leave: { item.page.goBack() }, items: item.buttons)
                 }
-                ToolbarItemGroup(placement: .topBarTrailing) {
-                    ForEach(item.buttons.indices, id: \.self) { i in BarButtonView(item: item.buttons[i]) }
-                }
+#else
+                TopButtons(task: place == .task, leaving: leaving, leave: { item.page.goBack() }, items: item.buttons)
+#endif
             }
     }
 }
 
+/** A page's buttons in a bar along the top. */
+private struct TopButtons: ToolbarContent {
+    let task: Bool
+    let leaving: (name: String, symbol: String)?
+    let leave: () -> Void
+    let items: [BarItem]
+
+    var body: some ToolbarContent {
+        if let leaving {
+            ToolbarItem(placement: task ? .cancellationAction : .topBarLeading) {
+                Button { leave() } label: { Image(systemName: leaving.symbol) }
+                    .accessibilityLabel(leaving.name)
+            }
+        }
+        ToolbarItemGroup(placement: .topBarTrailing) {
+            ForEach(items.indices, id: \.self) { i in BarButtonView(item: items[i], barsAtSide: false) }
+        }
+    }
+}
+
+/** A bar button's symbol. In a bar at the side it goes with its [name], which iOS shows when it moves the button to its own menu. */
+private struct BarIcon: View {
+    let symbol: String
+    let name: String?
+
+    var body: some View {
+        if let name { Label(name, systemImage: symbol) } else { Image(systemName: symbol) }
+    }
+}
+
+/** The lines of a menu in a bar. */
+struct MenuLines: View {
+    let items: [BarItem]
+
+    var body: some View {
+        ForEach(items.indices, id: \.self) { i in
+            let entry = items[i]
+            Button { entry.press() } label: {
+                if entry.on {
+                    // From version 27, iOS leaves symbols out of some menus, and this one says that the line is on.
+                    Label(entry.label, systemImage: "checkmark").labelStyle(.titleAndIcon)
+                } else if entry.symbol.isEmpty {
+                    Text(entry.label)
+                } else {
+                    Label(entry.label, systemImage: entry.symbol)
+                }
+            }
+            .disabled(!entry.enabled)
+        }
+    }
+}
+
 /** A screen's button in the navigation bar: an SF Symbol or a word, or a menu of further actions. */
-private struct BarButtonView: View {
+struct BarButtonView: View {
     let item: BarItem
+    let barsAtSide: Bool
 
     var body: some View {
         if !item.menu.isEmpty {
             Menu {
-                ForEach(item.menu.indices, id: \.self) { i in
-                    let entry = item.menu[i]
-                    Button { entry.press() } label: {
-                        if entry.on {
-                            Label(entry.label, systemImage: "checkmark")
-                        } else if entry.symbol.isEmpty {
-                            Text(entry.label)
-                        } else {
-                            Label(entry.label, systemImage: entry.symbol)
-                        }
-                    }
-                    .disabled(!entry.enabled)
-                }
+                MenuLines(items: item.menu)
             } label: {
                 Image(systemName: item.symbol)
             }
             .accessibilityLabel(item.label)
+        } else if item.symbol.isEmpty && barsAtSide {
+            Button(item.label, systemImage: "checkmark") { item.press() }
+                .disabled(!item.enabled)
         } else if item.symbol.isEmpty {
             Button(item.label) { item.press() }
                 .disabled(!item.enabled)
         } else {
             // A switch that is on is filled where its symbol has a filled form, and tinted in any case.
             Button { item.press() } label: {
-                Image(systemName: item.symbol)
+                BarIcon(symbol: item.symbol, name: barsAtSide ? item.label : nil)
                     .symbolVariant(item.on ? .fill : .none)
                     .foregroundStyle(item.on ? AnyShapeStyle(.tint) : AnyShapeStyle(.primary))
             }
@@ -236,6 +302,14 @@ final class PageHolder: UIViewController {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("not from a storyboard") }
 
+    override func loadView() {
+        super.loadView()
+        // As large as the plain view it stands in for, or the page would first be laid out in no room at all.
+#if compiler(>=6.4)
+        if #available(iOS 27.1, *) { view = FoldingView(item.page, frame: view.frame) }
+#endif
+    }
+
     override func viewDidLoad() {
         super.viewDidLoad()
         adopt()
@@ -248,6 +322,8 @@ final class PageHolder: UIViewController {
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
+        // Now it is where it stays, and the fold is read once more.
+        view.setNeedsUpdateConstraints()
         Keys.shared.toFront()
         item.appeared()
     }
@@ -342,6 +418,9 @@ final class OverlayWindow: UIWindow {
         controller.view.backgroundColor = .clear
         controller.view.accessibilityElementsHidden = true
         window.rootViewController = controller
+#if compiler(>=6.4)
+        if #available(iOS 27.1, *) { controller.view.addInteraction(hinge(pages)) }
+#endif
         pages.onOverlayTouches = { [weak window] on in
             window?.touches = on.boolValue
             controller.view.accessibilityElementsHidden = !on.boolValue

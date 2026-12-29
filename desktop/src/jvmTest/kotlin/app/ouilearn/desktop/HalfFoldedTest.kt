@@ -73,6 +73,7 @@ import app.ouilearn.ui.components.ReviewList
 import app.ouilearn.ui.components.isPage
 import app.ouilearn.ui.conjugation.ConjugationScreen
 import app.ouilearn.ui.gender.GenderDrillScreen
+import app.ouilearn.ui.gender.GenderScreen
 import app.ouilearn.ui.reading.ReadingScreen
 import app.ouilearn.ui.study.StudyScreen
 import app.ouilearn.ui.theme.OuiLearnTheme
@@ -196,6 +197,37 @@ class HalfFoldedTest : RoundTests() {
         onAllNodes(close).onFirst().performClick()
         waitForIdle()
         assertTrue(onAllNodes(close).fetchSemanticsNodes().isEmpty())
+    }
+
+    /** What the page says about itself comes after the choices then, which would be under the edge of the half otherwise. */
+    @Test
+    fun largeTextLeavesTheChoicesForAnEasierWordInSight() {
+        runBlocking { container.settings.update { it.copy(startLevel = Level.B1) } }
+        folded(411, { CompositionLocalProvider(LocalDensity provides Density(1f, 1.8f)) { TriageScreen(onClose = {}, onPickWords = {}) } }) {
+            fold(ACROSS)
+            waitUntil(timeoutMillis = 60_000) { shows("Learn it") }
+            for (choice in listOf("Learn it", "Not sure", "I know it", "Don’t show again")) {
+                val place = onAllNodes(button(choice)).onFirst().fetchSemanticsNode()
+                assertTrue(place.boundsInRoot.top > 450f && place.boundsInRoot.height >= place.size.height, "$choice at ${place.boundsInRoot}")
+            }
+        }
+    }
+
+    /** With bars at one side of the window, the fold isn't in the middle of the page. */
+    @Test
+    fun twoColumnsMeetAtTheFoldAndAreEvenWithoutOne() = folded(867, { CompositionLocalProvider(LocalWideLayout provides true) { GenderScreen(onBack = {}, onPractise = { _, _ -> }) } }) {
+        val left = button("Start")
+        val right = hasText("Endings only") and hasClickAction()
+        waitUntil(timeoutMillis = 60_000) { shows("Start") && shows("Endings only") }
+        val flat = placeOf(right)
+        assertTrue(flat.left in 433f..475f, "$flat")
+        fold(BESIDE_BARS)
+        assertTrue(placeOf(right).left >= 491f, "${placeOf(right)}")
+        assertTrue(placeOf(left).right <= 460f)
+        fold(Fold(across = false, at = 230.dp, whole = 867.dp))
+        assertEquals(flat, placeOf(right), "too narrow for a column on the left")
+        fold(null)
+        assertEquals(flat, placeOf(right))
     }
 
     /** A short word is drawn larger in its half, and a long one still stays in one piece at the largest text size. */
@@ -357,6 +389,9 @@ class HalfFoldedTest : RoundTests() {
     private companion object {
         val ACROSS = Fold(across = true, at = 450.dp, whole = 900.dp)
         val DOWN = Fold(across = false, at = 425.dp, whole = 850.dp)
+
+        /** An iPhone Duo's, which has its bars at the right of the page. */
+        val BESIDE_BARS = Fold(across = false, at = 475.5.dp, whole = 867.dp)
     }
 }
 

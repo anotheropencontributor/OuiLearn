@@ -88,6 +88,7 @@ import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readingScale
+import app.ouilearn.ui.components.rememberFoldColumns
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.platform.BackHandler
@@ -184,15 +185,16 @@ private fun CoursePages(id: String, onBack: () -> Unit, open: CourseLinks, namin
         }
         PageColumn(WIDEST) {
             PageScaffold(topBar = { BackBar(course.name?.let { fr(it) } ?: stringResource(Res.string.routines_unnamed), onBack) { CourseActions(kept, week, vm, naming, open.share) } }) { padding ->
-                Row(Modifier.padding(padding).fillMaxSize()) {
-                    Scrolling(Modifier.weight(1f)) {
+                val sides = rememberFoldColumns(0.dp)
+                Row(Modifier.padding(padding).fillMaxSize().then(sides.modifier), horizontalArrangement = Arrangement.spacedBy(sides.gap)) {
+                    Scrolling(Modifier.weight(sides.first)) {
                         GroupHeading(weeksText(course), Modifier.padding(bottom = Spacing.xs))
                         Weeks(course, day, at.inUse, shown = week.number) {
                             opened = it
                             key = null
                         }
                     }
-                    Scrolling(Modifier.weight(1f), start = Spacing.s) {
+                    Scrolling(Modifier.weight(sides.second), start = Spacing.s) {
                         InUsePanel {
                             Column(Modifier.weight(1f).padding(end = Spacing.s), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                 Text(weekTitle(week), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })

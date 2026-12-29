@@ -44,6 +44,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.job
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.After
@@ -144,6 +145,22 @@ class ConjugationCardTest {
         vm.stop()
         vm.ready.settled { it }
         assertEquals(false, vm.started.value)
+    }
+
+    /** A change of level while the verbs of the last one are still read. */
+    @Test
+    fun questionsWaitForTheVerbsAskedForLast() = runBlocking(Dispatchers.Main) {
+        val seen = ArrayList<Set<Level>>()
+        val watching = launch(Dispatchers.Main.immediate) {
+            vm.ready.collect { ready -> if (ready) seen += vm.verbs.value.orEmpty().mapTo(HashSet()) { it.level } }
+        }
+        val settings = Settings(startLevel = Level.A1)
+        vm.loadVerbs(settings.copy(levels = setOf(Level.B1)))
+        vm.loadVerbs(settings.copy(levels = setOf(Level.A2)))
+        vm.ready.settled { it }
+        delay(300)
+        watching.cancel()
+        assertEquals(listOf(emptySet(), setOf(Level.A2)), seen)
     }
 
     @Test

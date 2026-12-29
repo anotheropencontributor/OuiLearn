@@ -6,12 +6,41 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 Your progress stays as it is.
 
+### Words and expressions
+
+- Added 370 cards for everyday phrases and words, such as « à l'envers », « pour l'instant », « faire la vaisselle », and « lune de miel ».
+- Tapping one of these phrases in a text opens it as a whole, and the same words used literally still open one by one.
+- Fixed wrong choices in the phrase practice that gave the answer away for « en ordre » and « en désordre ».
+
 ### Today
 
 - On a computer or a large tablet, your routine now stands beside **Study** and **Next for you** as a third card. It shows your week, with a tick on each day you did, and today's steps.
 - There, **Next for you** now follows your routine, so the two no longer ask for two different lessons.
 - Once your routine's lesson is done, **Next for you** suggests a text or some practice instead of another lesson.
 - **Today** now fits in the app's usual window without scrolling. The names on the tiles get a little smaller where they need to.
+
+### Browse and search
+
+- **Looked-up words** is now called **History**.
+- **Browse** opens at the top of its page when you come back to it from another tab.
+
+### Backups
+
+- Before a backup is restored, OuiLearn now saves a copy of your current progress. **Go back to before a restore**, in **Settings > Backups and data**, brings it back. Up to five copies stay on your device.
+
+### Look and speed
+
+- On a computer, pages slide in more smoothly, and on Linux at the screen's own rate.
+- The tour no longer jerks on a computer as it goes from tab to tab.
+- On Linux, the window no longer shows a black rectangle as it opens.
+- **Conjugation** opens sooner the first time.
+- **Topics** and **Settings** open and close more smoothly.
+- A page no longer appears without its slide when you press Back or a tab just as the last slide ends.
+
+### Help and about
+
+- **About OuiLearn** now says where your copy came from, such as Google Play, the Microsoft Store, or the `.rpm` package.
+- A problem reported from the app now has that in it too, and on Linux the name of your distribution and desktop. **Report a bug** also adds the size of the window and the text, and the interface language. You see it all before you send it.
 
 ## 2.1.1 (versionCode 31)
 

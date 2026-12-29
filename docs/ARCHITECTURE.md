@@ -187,7 +187,7 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 | [Mouse](FEATURES.md#mouse) | `ui/components/PointerInput.kt`, with `android` and `jvm` versions |
 | [Setup and tour](FEATURES.md#setup-and-tour) | `ui/onboarding`, `ui/tutorial` |
 | [Settings](FEATURES.md#settings) | `ui/settings` |
-| [Backups](FEATURES.md#backups) | `data/BackupManager.kt`, `core/backup` |
+| [Backups](FEATURES.md#backups) | `data/BackupManager.kt`, `data/RestoreCopies.kt`, `core/backup` |
 | [Anki export](FEATURES.md#anki-export) | `core/export/AnkiExporter.kt` |
 | [Feedback](FEATURES.md#feedback) | `ui/feedback/Feedback.kt` |
 | [Speech](FEATURES.md#speech) | `ui/platform/Speaker.kt`, `speech/Speaker.kt` in the app |
@@ -206,7 +206,7 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 | Add a setting | Give it one line in `StoredSettings.kt`. Its key never changes. One that only changes the look, sound, or feel also goes in `Settings.counted()`, or changing it has every count worked out again |
 | Work out a count from the settings | Follow `SettingsRepository.counted`, not `settings`, and compare with `Settings.counted()` |
 | Count cards, or read them for a session | Pass a `StudyScope`, so the number shown is the number studied |
-| Add a kind of practice | Add a `RoutineKind` with its line in `activity` (`ui/routine/Activity.kt`), and for Today its case in `Drill` (`ui/today/NextStep.kt`) |
+| Add a kind of practice | Add a `RoutineKind` with its line in `activity` (`ui/routine/Activity.kt`), and for Today its case in `todaySteps`, and in `Drill` if it is a trainer (`ui/today/NextStep.kt`) |
 | Ask questions in rounds | Use `Round` (`core/practice`), and keep the round by the ids of its questions. End it with `EndChoices`, so that what was missed can be practised, and keep no result of that extra round |
 | Rename or remove content | List its ID in `ids.json`. An ID is never used again for something else |
 | Change a table | Add a migration and commit the schema |

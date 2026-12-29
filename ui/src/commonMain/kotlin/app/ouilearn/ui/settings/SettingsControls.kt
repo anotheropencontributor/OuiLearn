@@ -92,6 +92,7 @@ import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.StepSlider
 import app.ouilearn.ui.components.WholeWords
 import app.ouilearn.ui.components.appContainer
+import app.ouilearn.ui.components.arrowsMove
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.isPlainPress
 import app.ouilearn.ui.components.keepingWhole
@@ -255,6 +256,7 @@ fun <T> ChoiceRow(
     )
     if (open) {
         AlertDialog(
+            modifier = Modifier.arrowsMove(),
             onDismissRequest = { open = false },
             title = { Text(title) },
             text = {

@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
@@ -27,9 +28,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
-import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.key
@@ -46,11 +45,11 @@ import kotlinx.coroutines.launch
  */
 @Stable
 class Panes internal constructor(private val scope: CoroutineScope, private val keys: PageKeys?, internal val row: KeptFocus) {
-    internal val list = FocusRequester()
-    internal val page = FocusRequester()
+    internal val list = FocusSpot()
+    internal val page = FocusSpot()
 
     /** The row whose page is open, where a list tells which one it is. */
-    internal val openRow = FocusRequester()
+    internal val openRow = FocusSpot()
     internal var inPage by mutableStateOf(false)
 
     /** Whether the focus was last on the page's side. It is still true once the button that had it is gone. */
@@ -70,21 +69,18 @@ class Panes internal constructor(private val scope: CoroutineScope, private val 
         scope.launch {
             // What was pressed can have put another page there.
             repeat(2) { withFrameNanos {} }
-            val _ = runCatching { page.requestFocus() }
+            val _ = page.takeFocus()
         }
     }
 
     internal fun toList() {
         lastInPage = false
         scope.launch {
-            if (row.giveBack(tries = 3) || openRow.takesFocus()) return@launch
-            val _ = list.takesFocus()
+            if (row.giveBack(tries = 3) || openRow.takeFocus()) return@launch
+            val _ = list.takeFocus()
         }
     }
 }
-
-/** Asks for the focus where there can be nothing to take it, as for a row that is scrolled out of view. */
-private fun FocusRequester.takesFocus(): Boolean = runCatching { requestFocus() }.getOrDefault(false)
 
 /** The list and the page around this, while they stand side by side. */
 internal val LocalPanes = staticCompositionLocalOf<Panes?> { null }
@@ -102,11 +98,18 @@ fun rememberPanes(split: Boolean): Panes {
 
 /**
  * The list's side of [panes]. It is alone on a narrow window, and then not [split]. The up and down
- * arrows move from row to row, which a computer leaves to Tab by itself.
+ * arrows move from row to row, and from the end of a row the right one goes into the page beside it.
  */
 @Composable
 fun ListPane(panes: Panes, split: Boolean, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     val focus = LocalFocusManager.current
+    val keys = LocalPageKeys.current
+    if (split && keys != null) {
+        DisposableEffect(keys, panes) {
+            keys.startLists.add(panes)
+            onDispose { keys.startLists.remove(panes) }
+        }
+    }
     Box(
         modifier
             .onFocusChanged { if (it.hasFocus) panes.lastInPage = false }
@@ -114,12 +117,18 @@ fun ListPane(panes: Panes, split: Boolean, modifier: Modifier = Modifier, conten
                 event.isPlainPress() && when (event.key) {
                     Key.DirectionDown -> focus.moveFocus(FocusDirection.Down)
                     Key.DirectionUp -> focus.moveFocus(FocusDirection.Up)
+                    Key.DirectionRight -> split && keys != null && (keys.arrowMoves(focus, FocusDirection.Right) || true.also { panes.toPage() })
                     else -> false
                 }
             }
-            // Below the last row there is only the page.
-            .focusProperties { onExit = { if (requestedFocusDirection == FocusDirection.Down) cancelFocusChange() else panes.row.keep() } }
-            .focusRequester(panes.list)
+            // Below the last row there is only the page, and the page is entered at its top.
+            .focusProperties {
+                onExit = {
+                    val sideways = keys?.arrowMoves == true && requestedFocusDirection != FocusDirection.Up
+                    if (requestedFocusDirection == FocusDirection.Down || sideways) cancelFocusChange() else panes.row.keep()
+                }
+            }
+            .focusSpot(panes.list)
             .keepsFocus(panes.row),
     ) {
         CompositionLocalProvider(LocalPanes provides panes.takeIf { split }, LocalFold provides if (split) null else LocalFold.current, content = content)
@@ -129,13 +138,18 @@ fun ListPane(panes: Panes, split: Boolean, modifier: Modifier = Modifier, conten
 /** The page's side of [panes]. */
 @Composable
 fun PagePane(panes: Panes, modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
+    val focus = LocalFocusManager.current
+    val keys = LocalPageKeys.current
     Box(
         modifier
+            // From its left edge, back to the row in the list.
+            .onKeyEvent { event -> keys != null && event.arrow() == FocusDirection.Left && (keys.arrowMoves(focus, FocusDirection.Left) || true.also { panes.toList() }) }
             .onFocusChanged {
                 panes.inPage = it.hasFocus
                 if (it.hasFocus) panes.lastInPage = true
             }
-            .focusRequester(panes.page)
+            .focusProperties { onExit = { if (keys?.arrowMoves == true && requestedFocusDirection != FocusDirection.Up) cancelFocusChange() } }
+            .focusSpot(panes.page)
             .focusGroup(),
     ) {
         // The list and the page have a half each, with nothing more to split.

@@ -38,6 +38,7 @@ import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
+import app.ouilearn.ui.components.ArrowsScroll
 import app.ouilearn.ui.components.BarTitle
 import app.ouilearn.ui.components.FlowColumns
 import app.ouilearn.ui.components.PageScaffold
@@ -182,6 +183,7 @@ fun AboutScreen(onBack: () -> Unit) {
         focusedStyle = SpanStyle(background = MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)),
     )
 
+    ArrowsScroll()
     PageScaffold(
         topBar = {
             ScreenBar(

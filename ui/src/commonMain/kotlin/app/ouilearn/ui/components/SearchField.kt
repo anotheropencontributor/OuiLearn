@@ -55,7 +55,8 @@ fun SearchField(query: String, onQuery: (String) -> Unit, hint: String, modifier
     OutlinedTextField(
         value = query,
         onValueChange = { onQuery(it.within(query)) },
-        modifier = if (name == null) modifier else modifier.semantics { contentDescription = name },
+        modifier = (if (name == null) modifier else modifier.semantics { contentDescription = name })
+            .arrowsLeaveSearch(),
         singleLine = true,
         // Its own text size, in a top bar too, which would give it a title's.
         textStyle = MaterialTheme.typography.bodyLarge,

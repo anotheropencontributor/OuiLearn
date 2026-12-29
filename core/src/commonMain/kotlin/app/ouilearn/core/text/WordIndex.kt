@@ -44,6 +44,11 @@ internal class WordIndex(
         val (regional, general) = words.partition { it.regional }
         add(general)
         add(regional)
+        // « À coup de » opens « à coups de », unless it is already a card of its own.
+        for (word in general + regional) {
+            if (word.otherForms.isEmpty() || (' ' !in word.term && '-' !in word.term)) continue
+            for (form in word.otherForms.flatMap(::dictionaryForms).mapNotNull { key(it) }) if (form !in index) put(form, word)
+        }
         for ((spelling, word) in grammar) {
             val k = key(spelling, keepElided = true) ?: continue
             if (k !in this.grammar) this.grammar[k] = word

@@ -14,6 +14,7 @@ __pycache__/
 
 # Desktop packaging, built locally or in CI
 desktop/packaging/flatpak/ouilearn-app.tar.gz
+desktop/packaging/flatpak/classes.jsa
 flatpak-build/
 flatpak-repo/
 .flatpak-builder/

@@ -10,7 +10,7 @@ Ce guide existe aussi [en anglais](INSTALL.md).
 | --- | --- |
 | Téléphone ou tablette Android (Android 8.0 ou plus récent) | `OuiLearn-Android-vX.Y.Z.apk` (voir [Android](#android)) |
 | Windows 10 ou 11 | Le [Microsoft Store](https://apps.microsoft.com/detail/9NLR0GPDM2P5), recommandé, car il met OuiLearn à jour automatiquement (voir [Depuis le Microsoft Store](#depuis-le-microsoft-store)) |
-| Windows 10 ou 11, sans le Microsoft Store | `OuiLearn-Windows-vX.Y.Z.msi` pour l’installer, ou `OuiLearn-Windows-portable-vX.Y.Z.zip` pour l’utiliser sans installation (voir [Depuis le fichier téléchargé](#depuis-le-fichier-téléchargé)) |
+| Windows 10 ou 11, sans le Microsoft Store | `OuiLearn-Windows-vX.Y.Z.msi` pour l’installer, ou un `.zip` portable pour l’utiliser sans installation (voir [Depuis le fichier téléchargé](#depuis-le-fichier-téléchargé) et [Les versions portables](#les-versions-portables)) |
 | Mac avec puce Apple (M1 ou plus récent) et macOS 11 ou plus récent | `OuiLearn-macOS-vX.Y.Z-arm64.dmg` (voir [macOS](#macos)) |
 | Linux, toute distribution avec Flatpak | `OuiLearn-Linux-vX.Y.Z.flatpak` |
 | Debian 13, Ubuntu 24.04, Linux Mint 22 ou plus récent | `OuiLearn-Linux-vX.Y.Z-amd64.deb` |
@@ -74,7 +74,7 @@ winget install 9NLR0GPDM2P5 --source msstore
 
 La première fois, winget vous demande d’accepter les conditions du Microsoft Store.
 
-La copie du Store a sa propre progression, distincte de celle d’une copie installée avec le `.msi` ou de la version portable en `.zip` : les deux ne partagent ni cartes ni historique. Pour passer de l’une à l’autre, exportez une sauvegarde dans la copie que vous utilisiez et restaurez-la dans l’autre ([Transférer votre progression](#transférer-votre-progression)).
+La copie du Store a sa propre progression, distincte de celle d’une copie installée avec le `.msi` ou d’une version portable en `.zip` : elles ne partagent ni cartes ni historique. Pour passer de l’une à l’autre, exportez une sauvegarde dans la copie que vous utilisiez et restaurez-la dans l’autre ([Transférer votre progression](#transférer-votre-progression)).
 
 #### Où se trouve votre progression
 
@@ -98,9 +98,16 @@ Si Windows indique que l’application a été bloquée sans proposer **Exécute
 
 Si OuiLearn est installé mais ne s’ouvre pas, le chemin de son dossier contient peut-être des lettres que la langue de Windows pour les anciens programmes ne connaît pas, par exemple un nom de compte vietnamien ou cyrillique sur un Windows en français. Installez-le de nouveau en choisissant un dossier comme `C:\OuiLearn`, ou prenez la copie du Microsoft Store. Cela vaut aussi pour le dossier de la version portable.
 
-#### La version portable
+#### Les versions portables
 
-Décompressez `OuiLearn-Windows-portable-vX.Y.Z.zip` où vous voulez, par exemple sur une clé USB, et ouvrez `OuiLearn.exe` dans le dossier `OuiLearn`. SmartScreen demande une fois confirmation de la même façon. Cette copie garde sa progression dans un dossier `data` à côté de `OuiLearn.exe`, séparé de celui d’une copie installée. Pour la mettre à jour, quittez OuiLearn et copiez le dossier `data` entier dans le nouveau dossier `OuiLearn`.
+Il y en a deux. C’est la même application : seule change la voix qui lit le français.
+
+| Fichier | Voix |
+| --- | --- |
+| `OuiLearn-Windows-portable-vX.Y.Z.zip` | La voix française de Windows, à ajouter une fois dans les paramètres de Windows si vous ne l’avez pas. OuiLearn vous indique comment faire. C’est le téléchargement le plus léger. |
+| `OuiLearn-Windows-portable-with-voice-vX.Y.Z.zip` | Siwis, une voix naturelle de France, est incluse : il n’y a rien à ajouter. **Voix**, dans **Réglages**, **Audio et son**, permet de passer à la voix française de Windows si vous en avez une. |
+
+Décompressez le fichier où vous voulez, par exemple sur une clé USB, et ouvrez `OuiLearn.exe` dans le dossier `OuiLearn`. SmartScreen demande une fois confirmation de la même façon. Cette copie garde sa progression dans un dossier `data` à côté de `OuiLearn.exe`, séparé de celui d’une copie installée. Pour la mettre à jour, quittez OuiLearn et copiez le dossier `data` entier dans le nouveau dossier `OuiLearn`. C’est aussi ainsi que l’on passe d’une version portable à l’autre.
 
 #### Mettre à jour
 

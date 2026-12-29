@@ -688,6 +688,8 @@ class BackupManagerTest {
             "saved_routines",
             // 2.1.0
             "show_explicit_meanings", "easier_follows_pace", "follow_fold",
+            // 2.2.0
+            "slower_at_first",
         )
         assertEquals(names, settings.export().keys)
         // 2.0.0, and only there after a break.
@@ -697,6 +699,20 @@ class BackupManagerTest {
         settings.update { it.copy(spreadAfter = 1, spreadPerDay = 30) }
         assertEquals(names + setOf("after_break", "new_words_back", "new_words_later", "spread_after", "spread_per_day"), settings.export().keys)
         assertTrue(SettingsRepository.RETIRED.none { it in names })
+    }
+
+    /** Texts go by the level until the learner picks a speed for them, so only a choice is stored. */
+    @Test
+    fun theSpeedOfTextsIsStoredOnceItIsPicked() = runBlocking {
+        settings.update { it }
+        assertTrue("text_rate" !in settings.export())
+        settings.update { it.copy(textRate = 0.8f) }
+        val export = settings.export()
+        assertEquals("0.8", export["text_rate"])
+        settings.reset()
+        assertEquals(null, settings.current().textRate)
+        settings.import(export)
+        assertEquals(0.8f, settings.current().textRate)
     }
 
     /** Le or la's C1 and C2 exceptions follow the level until the learner picks, so only a choice is stored. */

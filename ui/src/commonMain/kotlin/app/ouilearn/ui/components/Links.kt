@@ -65,6 +65,7 @@ import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
+import app.ouilearn.data.TextSpeeds
 import app.ouilearn.data.routineKind
 import app.ouilearn.ui.phrases.title
 import app.ouilearn.ui.platform.KeepScreenOn
@@ -128,6 +129,7 @@ import app.ouilearn.ui.res.settings_sounds_help
 import app.ouilearn.ui.res.settings_speech_rate
 import app.ouilearn.ui.res.settings_strict_accents
 import app.ouilearn.ui.res.settings_strict_accents_help
+import app.ouilearn.ui.res.settings_text_rate
 import app.ouilearn.ui.res.settings_topic_practice_counts
 import app.ouilearn.ui.res.settings_topic_practice_counts_help
 import app.ouilearn.ui.res.settings_ui_text_size
@@ -293,9 +295,17 @@ enum class InfoSlider(
         title = Res.string.settings_speech_rate,
         range = 0.5f..1.5f,
         steps = 9,
-        format = { oneDecimal(it.toDouble(), interfaceLocale().language == "fr") + "×" },
+        format = { speedLabel(it, interfaceLocale().language == "fr") },
         get = { it.speechRate },
         set = { s, v -> s.copy(speechRate = (kotlin.math.round(v * 10) / 10f).coerceIn(0.5f, 1.5f)) },
+    ),
+    TextRate(
+        title = Res.string.settings_text_rate,
+        range = TextSpeeds.ALL.first()..TextSpeeds.ALL.last(),
+        steps = TextSpeeds.ALL.size - 2,
+        format = { speedLabel(it, interfaceLocale().language == "fr") },
+        get = { it.textSpeed },
+        set = { s, v -> s.copy(textRate = TextSpeeds.nearest(v)) },
     ),
 }
 
@@ -324,7 +334,7 @@ enum class FeatureInfo(
         Res.string.info_reading_title,
         Res.string.info_reading_body,
         listOf(InfoSetting.MarkWords, InfoSetting.KeepScreenOn, InfoSetting.AutoMarkReadings),
-        listOf(InfoSlider.UiTextScale, InfoSlider.SpeechRate),
+        listOf(InfoSlider.UiTextScale, InfoSlider.TextRate),
     ),
     EasierWords(Res.string.info_easier_title, Res.string.info_easier_body, listOf(InfoSetting.MixEasier)),
     Mistakes(Res.string.info_mistakes_title, Res.string.info_mistakes_body, listOf(InfoSetting.StrictAccents, InfoSetting.SoundEffects)),

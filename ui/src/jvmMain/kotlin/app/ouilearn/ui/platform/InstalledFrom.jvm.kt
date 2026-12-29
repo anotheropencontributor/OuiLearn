@@ -23,6 +23,7 @@ internal fun packageNamed(mark: String?): InstalledFrom? = when (mark) {
     "flatpak" -> InstalledFrom.Flatpak
     "msi" -> InstalledFrom.Msi
     "portable" -> InstalledFrom.Portable
+    "portable-voice" -> InstalledFrom.PortableVoice
     "msix" -> InstalledFrom.MicrosoftStore
     "dmg" -> InstalledFrom.Dmg
     else -> null

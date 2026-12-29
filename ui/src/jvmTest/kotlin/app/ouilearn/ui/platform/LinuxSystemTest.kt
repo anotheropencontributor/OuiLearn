@@ -40,6 +40,7 @@ class LinuxSystemTest {
     @Test
     fun onlyAPackageThatIsKnownIsNamed() {
         assertEquals(InstalledFrom.Portable, packageNamed("portable"))
+        assertEquals(InstalledFrom.PortableVoice, packageNamed("portable-voice"))
         assertEquals(InstalledFrom.MicrosoftStore, packageNamed("msix"))
         assertNull(packageNamed("snap"))
         assertNull(packageNamed(null))

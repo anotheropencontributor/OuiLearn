@@ -11,11 +11,13 @@
 
 package app.ouilearn.data
 
+import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.reading.KnownWords
+import app.ouilearn.core.text.BrowseSearch
 import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.OuiDatabase
 import kotlinx.coroutines.runBlocking
@@ -84,6 +86,17 @@ class WordSentencesTest {
     fun aFeminineOfSeveralWordsOpensItsNoun() = runBlocking {
         val id = db.entries().withTerms(listOf("petit ami")).single().id
         assertEquals(listOf(id), deck.finder.wordMarker().marks("ma petite amie").map { it.word.id })
+    }
+
+    /** And its other spelling, « à coup de » for « à coups de », which a search finds too. */
+    @Test
+    fun aPhraseWrittenAnotherWayOpensItsCard() = runBlocking {
+        val marker = deck.finder.wordMarker()
+        for ((text, term) in mapOf("à coup de" to "à coups de", "en tous cas" to "en tout cas", "porte-clé" to "porte-clés", "salle de bain" to "salle de bains")) {
+            val card = db.entries().withTerms(listOf(term)).single()
+            assertEquals(text, listOf(card.id), marker.marks(text).map { it.word.id })
+            assertTrue(text, BrowseSearch(text).isWhole(SearchTexts.of(DeckParser.decodeEntry(card.json))))
+        }
     }
 
     @Test

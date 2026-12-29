@@ -11,6 +11,7 @@
 
 package app.ouilearn.ui.reading
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -40,7 +41,6 @@ import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Share
-import androidx.compose.material.icons.outlined.Stop
 import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
@@ -69,7 +69,11 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.PointerEventPass
@@ -82,6 +86,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
@@ -119,6 +124,7 @@ import app.ouilearn.ui.components.AnswerChoice
 import app.ouilearn.ui.components.AnswerKeys
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.AppShortcuts
+import app.ouilearn.ui.components.ArrowsScroll
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.ChangingContent
 import app.ouilearn.ui.components.ComeInWith
@@ -199,7 +205,6 @@ import app.ouilearn.ui.platform.rememberIsRecreated
 import app.ouilearn.ui.platform.screenReaderOn
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_listen
-import app.ouilearn.ui.res.action_stop_audio
 import app.ouilearn.ui.res.lesson_next
 import app.ouilearn.ui.res.links_go_further
 import app.ouilearn.ui.res.mistakes_correct
@@ -355,9 +360,6 @@ class ReadingViewModel(
         }
     }
 
-    /** Reads the paragraph [text] aloud. */
-    fun speak(text: String) = words.say(Speaker.paragraph(text))
-
     // A text being listened to stops with viewModelScope. The next text may be playing by now, as this
     // page goes only once the other has slid in.
     override fun onCleared() = words.hush()
@@ -413,14 +415,18 @@ private fun ReadingPage(
     val ui by vm.state.collectAsStateWithLifecycle()
     val marks by vm.words.marks.collectOnceInPlace()
     val sheet by vm.words.sheet.collectAsStateWithLifecycle()
-    val speaking by container.speaker.speaking.collectAsStateWithLifecycle()
     val settings by container.settings.settings.collectAsStateWithLifecycle(null)
     val heard by vm.listening.state.collectAsStateWithLifecycle()
     app.ouilearn.ui.platform.KeepScreenOn(settings?.keepScreenOn == true || heard?.playing == true)
+    val textSpeed = settings?.textSpeed ?: 1f
+    // It can also change on this page's (i), which stays within reach on a wide window.
+    LaunchedEffect(textSpeed) { vm.listening.followSpeed() }
     // Opened to be listened to, it starts to play once the text is there.
     var toPlay by rememberSaveable(id) { mutableStateOf(listen) }
     // Neither the end in view nor the first paragraph on screen counts while the voice is what is followed.
-    val following = heard?.quiet == false || toPlay
+    // It no longer is once the learner scrolls on while it is paused, with the words there to tap.
+    var readsAlone by remember(id) { mutableStateOf(false) }
+    val following = heard?.quiet == false && !readsAlone || toPlay
     // The page's own title has scrolled away.
     var titleGone by remember(id) { mutableStateOf(false) }
     var english by rememberSaveable { mutableStateOf(false) }
@@ -502,6 +508,7 @@ private fun ReadingPage(
     BackHandler(enabled = fold != null && sheet != null) { vm.words.close() }
     WordSheetHost(vm.words, sheet, onOpenEntry = onOpenEntry, onMakeOwn = onMakeOwn, onOpenGrammar = openGrammar, inPanel = fold != null)
     ComeInWith(ready = ui.text != null)
+    ArrowsScroll()
     PageScaffold(
         topBar = {
             BackBar(if (heard?.quiet == false && !beside && titleGone) ui.text?.let { fr(it.title) }.orEmpty() else "", onBack) {
@@ -566,19 +573,22 @@ private fun ReadingPage(
         }
         // The list of the page in view, for Page Down and Page Up.
         val pageLists = remember(id) { mutableMapOf<Int, LazyListState>() }
-        fun play(from: Int) {
+        fun play(from: Int, single: Boolean = false) = vm.listening.start(text.paragraphs.map { it.fr }, from, single)
+        // A single paragraph is only a look at the text. Listening on from it is reading, and so is going on after a pause.
+        val readsOn = heard?.let { it.playing && !it.single } == true
+        LaunchedEffect(readsOn) {
+            if (!readsOn) return@LaunchedEffect
             reading = true
             readAgain = true
             finished = false
             kept = ""
-            vm.listening.start(text.paragraphs.map { it.fr }, from)
         }
         LaunchedEffect(id) {
             if (toPlay) play(saved?.let { pages.getOrNull(it.page)?.firstParagraph?.plus(it.paragraph) } ?: 0)
             toPlay = false
         }
         // Where the voice is, is the place kept, and the page it is on is the one shown.
-        LaunchedEffect(heard?.at) {
+        LaunchedEffect(heard?.at, readsOn) {
             val at = heard?.takeIf { !it.quiet }?.at ?: return@LaunchedEffect
             val on = pages.indexOfLast { it.firstParagraph <= at }
             val here = ReadingPosition(on, at - pages[on].firstParagraph)
@@ -648,7 +658,7 @@ private fun ReadingPage(
         val line = fold?.let { rememberFoldLine(it) }
         val otherHalf: @Composable () -> Unit = {
             val word = lastWord
-            if (word != null) WordPanel(vm.words, word, onOpenEntry, onMakeOwn, openGrammar) else lastHeard?.let { ListeningHalf(it, text.paragraphs.size, vm.listening) }
+            if (word != null) WordPanel(vm.words, word, onOpenEntry, onMakeOwn, openGrammar) else lastHeard?.let { ListeningHalf(it, text.paragraphs.size, textSpeed, vm.listening) }
         }
         val halfTaken = fold != null && (sheet != null || heard != null)
         // How far down the text it was touched last. A word below the fold comes up from under its own panel.
@@ -794,6 +804,7 @@ private fun ReadingPage(
                     }
                     // The paragraph being read stays in view, below the top so the one before it shows too.
                     val above = with(density) { 72.dp.roundToPx() }
+                    var led by remember(cueList) { mutableStateOf(false) }
                     LaunchedEffect(cueList, heard?.at, heard?.quiet) {
                         val n = heard?.takeIf { !it.quiet }?.let { it.at - onPage.firstParagraph } ?: return@LaunchedEffect
                         if (n !in onPage.paragraphs.indices) return@LaunchedEffect
@@ -804,7 +815,20 @@ private fun ReadingPage(
                         val item = cueList.layoutInfo.visibleItemsInfo.firstOrNull { it.index == head + n }
                         val whole = item != null && item.offset >= 0 && item.offset + item.size <= end - above / 2
                         if (whole) return@LaunchedEffect
-                        if (animate) cueList.animateScrollToItem(head + n, -above) else cueList.scrollToItem(head + n, -above)
+                        led = true
+                        try {
+                            if (animate) cueList.animateScrollToItem(head + n, -above) else cueList.scrollToItem(head + n, -above)
+                        } finally {
+                            led = false
+                        }
+                    }
+                    if (at == shownPage) {
+                        LaunchedEffect(cueList, heard?.at, heard?.playing) {
+                            readsAlone = false
+                            if (heard?.playing != false) return@LaunchedEffect
+                            snapshotFlow { cueList.isScrollInProgress && !led }.first { it }
+                            readsAlone = true
+                        }
                     }
                     if (last && toQuestions) {
                         LaunchedEffect(cueList) {
@@ -870,20 +894,18 @@ private fun ReadingPage(
                                     Column {
                                         // A part's title opens its page, so the first page's title shows here.
                                         if (at == 0 && paged && i == 0) onPage.title?.let { PartTitle(it) }
-                                        if (heard?.quiet == false) {
-                                            val n = onPage.firstParagraph + i
-                                            HeardParagraph(p.fr, p.footnote, p.en.takeIf { english && !facing }, current = heard?.at == n) { vm.listening.play(n) }
-                                        } else {
-                                            ParagraphRow(
-                                                p.fr, p.en, p.footnote, english, marks,
-                                                playing = speaking == Speaker.paragraph(p.fr),
-                                                onWord = vm.words::open,
-                                                onSpeak = { vm.speak(p.fr) },
-                                                facing = englishWidth.takeIf { facing },
-                                                gap = foldMargin * 2,
-                                                covered = halfTaken,
-                                            )
-                                        }
+                                        val n = onPage.firstParagraph + i
+                                        val voice = heard?.takeIf { !it.quiet }
+                                        ParagraphRow(
+                                            p.fr, p.en, p.footnote, english, marks,
+                                            onWord = vm.words::open,
+                                            onSpeak = { play(n, single = true) },
+                                            current = voice?.at == n,
+                                            onHear = if (voice?.playing == true) ({ vm.listening.play(n) }) else null,
+                                            facing = englishWidth.takeIf { facing },
+                                            gap = foldMargin * 2,
+                                            covered = halfTaken,
+                                        )
                                     }
                                 }
                                 if (last && text.glossary.isNotEmpty() && !panel) {
@@ -947,7 +969,7 @@ private fun ReadingPage(
                     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                         lastHeard?.let {
                             ListeningPanel(
-                                it, text.paragraphs.size, short = lowWindow, vm.listening,
+                                it, text.paragraphs.size, short = lowWindow, textSpeed, vm.listening,
                                 Modifier.widthIn(max = READER_WIDTH * readingScale()).padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 12.dp),
                             )
                         }
@@ -1176,6 +1198,10 @@ internal fun readerStyle(): TextStyle = MaterialTheme.typography.bodyLarge.copy(
 @Composable
 internal fun footnoteStyle(): TextStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = LocalCardFont.current, fontStyle = FontStyle.Italic)
 
+/**
+ * A paragraph with its speaker. A tap on a word opens its meaning, except while the voice reads: the text
+ * moves by itself then, and with [onHear] a tap anywhere on the paragraph takes the voice there.
+ */
 @Composable
 private fun ParagraphRow(
     french: String,
@@ -1183,43 +1209,56 @@ private fun ParagraphRow(
     footnote: String?,
     showEnglish: Boolean,
     marks: WordMarks?,
-    playing: Boolean,
     onWord: (MarkWord) -> Unit,
     onSpeak: () -> Unit,
+    current: Boolean,
+    onHear: (() -> Unit)?,
     facing: Dp?,
     gap: Dp,
     covered: Boolean,
 ) {
     val style = readerStyle()
+    val colors = MaterialTheme.colorScheme
+    val spec = MaterialTheme.motionScheme.defaultEffectsSpec<Color>()
+    val plain = if (current) colors.onSecondaryContainer else colors.onSurface
+    val fading by animateColorAsState(plain, spec, label = "paragraph ink")
+    val small = if (current) colors.onSecondaryContainer else colors.onSurfaceVariant
+    val reading = onHear != null
+    // Each new colour makes all the words anew while they are buttons, so there it changes at once.
+    val ink = if (reading) fading else plain
+    // The words and the paragraph take turns at being buttons. The keyboard's place in one goes to the speaker, which stays.
+    val speaker = remember { FocusRequester() }
+    // Whether the row has the focus, and whether its speaker has it already.
+    val focused = remember { booleanArrayOf(false, false) }
+    val goes = remember(reading) { focused[0] && !focused[1] }
+    LaunchedEffect(reading) { if (goes) speaker.requestFocus() }
     FirstLineRow(
+        modifier = Modifier.onFocusChanged { focused[0] = it.hasFocus }.heardGround(current, onHear),
         line = style.lineHeight,
         text = {
-            // A click on a word still opens its meaning; a drag from beside the words selects them to copy.
-            SelectableText(copy = fr(french)) {
+            val lines: @Composable () -> Unit = {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    MarkedText(fr(french), marks, style, onWord = onWord)
+                    if (reading) Text(saidInFrench(fr(french)), style = style, color = ink)
+                    else MarkedText(fr(french), marks, style, onWord = onWord, color = ink)
                     // French under a line that isn't French, so it shows with the English hidden too.
                     footnote?.let {
-                        MarkedText(
-                            fr(it), marks,
-                            footnoteStyle(),
-                            onWord = onWord,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+                        if (reading) Text(saidInFrench(fr(it)), style = footnoteStyle(), color = small)
+                        else MarkedText(fr(it), marks, footnoteStyle(), onWord = onWord, color = small)
                     }
                     if (showEnglish && facing == null && english.isNotEmpty()) {
-                        Text(en(english), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(en(english), style = MaterialTheme.typography.bodyMedium, color = small)
                     }
                 }
             }
+            // A click on a word still opens its meaning; a drag from beside the words selects them to copy.
+            if (reading) lines() else SelectableText(copy = fr(french)) { lines() }
         },
         button = {
-            IconButton(onClick = onSpeak, modifier = Modifier.pastEnd(Spacing.m)) {
-                if (playing) {
-                    Icon(Icons.Outlined.Stop, contentDescription = stringResource(Res.string.action_stop_audio), tint = MaterialTheme.colorScheme.primary)
-                } else {
-                    Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = stringResource(Res.string.action_listen))
-                }
+            IconButton(
+                onClick = onSpeak,
+                modifier = Modifier.pastEnd(Spacing.m).focusRequester(speaker).onFocusChanged { focused[1] = it.hasFocus }.semantics { if (current) selected = true },
+            ) {
+                Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = stringResource(Res.string.action_listen), tint = if (current) ink else LocalContentColor.current)
             }
         },
         gap = gap,
@@ -1238,7 +1277,7 @@ private fun ParagraphRow(
 }
 
 /** Out of sight under a panel, at its usual height. */
-private fun Modifier.hiddenIf(covered: Boolean): Modifier = if (covered) alpha(0f).clearAndSetSemantics {} else this
+internal fun Modifier.hiddenIf(covered: Boolean): Modifier = if (covered) alpha(0f).clearAndSetSemantics {} else this
 
 /** [left] on the left page of a book, with [right] level with it on the other side of the fold, a [gap] beyond its own width. */
 @Composable
@@ -1272,8 +1311,8 @@ private fun AboutText(note: String, modifier: Modifier = Modifier) {
  * the other side of the fold, a [gap] beyond the row's own width.
  */
 @Composable
-private fun FirstLineRow(line: TextUnit, text: @Composable () -> Unit, button: @Composable () -> Unit, gap: Dp, facing: (@Composable () -> Unit)? = null) {
-    Layout(content = {
+private fun FirstLineRow(line: TextUnit, text: @Composable () -> Unit, button: @Composable () -> Unit, gap: Dp, modifier: Modifier = Modifier, facing: (@Composable () -> Unit)? = null) {
+    Layout(modifier = modifier, content = {
         Box { text() }
         Box { button() }
         facing?.let { Box { it() } }

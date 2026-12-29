@@ -17,6 +17,7 @@ import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
+import app.ouilearn.core.deck.otherForms
 import app.ouilearn.core.export.AnkiExporter
 import app.ouilearn.core.text.MarkWord
 import app.ouilearn.core.text.WordForms
@@ -52,6 +53,8 @@ class ListMatcherTest {
         for (line in listOf("une valise", "la valise = suitcase", "valise", "Valise (n.f.)", "VALISE = a suitcase", "valise (à roulettes) = suitcase")) {
             assertEquals("valise", one(line).term, line)
         }
+        assertEquals("à coups de", one("à coup de = by means of").term)
+        assertEquals("salle de bains", one("la salle de bain = bathroom").term)
         assertEquals("tromper", one("se tromper = to be wrong").term)
         assertEquals("tromper", one("(se) tromper = to be wrong").term)
         assertEquals("école", one("l’école = school").term)
@@ -196,6 +199,6 @@ class ListMatcherTest {
         val shared by lazy { matcher(entries.values) }
 
         fun matcher(all: Collection<Entry>) =
-            ListMatcher(WordMarker(all.map { MarkWord(it.id, it.term, it.en.first(), it.level, it.pos, regional = it.region != Region.All) }, forms))
+            ListMatcher(WordMarker(all.map { MarkWord(it.id, it.term, it.en.first(), it.level, it.pos, regional = it.region != Region.All, otherForms = it.variants.otherForms) }, forms))
     }
 }

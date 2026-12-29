@@ -14,16 +14,25 @@ package app.ouilearn.desktop
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.MouseInjectionScope
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasProgressBarRangeInfo
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isRoot
@@ -31,6 +40,9 @@ import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.performMouseInput
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.requestFocus
@@ -45,7 +57,9 @@ import app.ouilearn.data.ReadingPosition
 import app.ouilearn.data.Settings
 import app.ouilearn.ui.components.KeyHandlers
 import app.ouilearn.ui.components.LocalKeyHandlers
+import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.LocalWideLayout
+import app.ouilearn.ui.components.PageKeys
 import app.ouilearn.ui.platform.AppServices
 import app.ouilearn.ui.platform.LocalAppServices
 import app.ouilearn.ui.platform.Speaker
@@ -135,13 +149,15 @@ class ListeningPageTest {
     }
 
     /** A page on a phone, in a [wide] window, or on a [small] phone with text twice the size. */
-    private fun page(id: String, listen: Boolean = false, wide: Boolean = false, small: Boolean = false, test: DesktopComposeUiTest.() -> Unit) =
+    private fun page(id: String, listen: Boolean = false, wide: Boolean = false, small: Boolean = false, animatedKeys: Boolean = false, test: DesktopComposeUiTest.() -> Unit) =
         runDesktopComposeUiTest(width = if (wide) 1280 else if (small) 320 else 412, height = if (small) 568 else 800) {
             val settings = runBlocking { container.settings.current() }
             setContent {
                 val keys = remember { KeyHandlers() }
-                CompositionLocalProvider(LocalAppServices provides services, LocalWideLayout provides wide, LocalKeyHandlers provides keys, LocalDensity provides Density(1f, if (small) 2f else 1f)) {
-                    Box(Modifier.onPreviewKeyEvent(keys::handle)) {
+                val pageKeys = remember { PageKeys() }
+                val scope = rememberCoroutineScope()
+                CompositionLocalProvider(LocalPageKeys provides pageKeys, LocalAppServices provides services, LocalWideLayout provides wide, LocalKeyHandlers provides keys, LocalDensity provides Density(1f, if (small) 2f else 1f)) {
+                    Box(pageKeys.modifier.onPreviewKeyEvent { keys.handle(it) || pageKeys.handle(it, scope, animatedKeys) }) {
                         OuiLearnTheme(settings) { ReadingScreen(id, {}, {}, {}, {}, listen = listen) }
                     }
                 }
@@ -244,7 +260,7 @@ class ListeningPageTest {
         fun waitForVoice(text: String?) = runBlocking { withTimeout(30_000) { voice.speaking.first { it == text } } }
 
         val (old, before) = open(MILKMAID)
-        before.speak("lait")
+        before.words.say("lait")
         waitForVoice("lait")
         val (next, after) = open(NECKLACE)
         after.listening.start(listOf("un"), from = 0)
@@ -255,7 +271,7 @@ class ListeningPageTest {
         waitForVoice(null)
 
         val (alone, word) = open(MILKMAID)
-        word.speak("lait")
+        word.words.say("lait")
         waitForVoice("lait")
         alone.clear()
         waitForVoice(null)
@@ -298,6 +314,178 @@ class ListeningPageTest {
             waitFor("Paragraph 1 of 1")
             assertEquals("Il pleut ce matin à Québec.", voice.reading)
         }
+    }
+
+    /** The five paragraphs are 75, 69, 82, 106, and 110 letters or so, and the bar shows them by their length. */
+    @Test
+    fun aTapOrAnArrowKeyOnTheBarGoesToTheSentenceThere() = page(MILKMAID, listen = true) {
+        waitFor("Paragraph 1 of 5")
+        val bar = onNode(hasContentDescription("Place in the text"))
+        assertTrue(bar.fetchSemanticsNode().size.height >= 48)
+        bar.performTouchInput { click(centerRight) }
+        waitForIdle()
+        assertTrue(shows("Paragraph 5 of 5"))
+        val last = voice.reading!!
+        assertTrue(last.first().let { it.isUpperCase() || it == '«' } && !last.dropLast(1).contains(". "), last)
+        // A drag shows where it would go, and goes there once the finger lifts.
+        bar.performTouchInput {
+            down(centerRight)
+            moveTo(center)
+            moveTo(centerLeft)
+        }
+        waitForIdle()
+        assertTrue(shows("Paragraph 1 of 5"))
+        assertEquals(last, voice.reading)
+        bar.performTouchInput { up() }
+        waitForIdle()
+        assertTrue(voice.reading!!.startsWith("Perrette va"))
+        bar.requestFocus()
+        bar.performKeyInput { pressKey(Key.DirectionRight) }
+        waitForIdle()
+        assertEquals("Elle a un pot de lait sur la tête. Elle marche vite.", voice.reading)
+        bar.performKeyInput { pressKey(Key.DirectionLeft) }
+        waitForIdle()
+        assertTrue(voice.reading!!.startsWith("Perrette va"))
+        // A screen reader moves it by a step, which is never lost inside a sentence.
+        bar.performSemanticsAction(SemanticsActions.SetProgress) { it(0.01f) }
+        waitForIdle()
+        assertTrue(voice.reading!!.startsWith("Elle a un pot"))
+    }
+
+    /** The speaker beside a paragraph reads it and waits, and hearing it doesn't count as reading the text. */
+    @Test
+    fun theSpeakerOfAParagraphReadsItAndPauses() = page(MILKMAID) {
+        waitFor("Listen to the whole text")
+        fun speaker(n: Int) = onAllNodes(hasContentDescription("Listen") and hasClickAction())[n].performClick().also { waitForIdle() }
+        speaker(1)
+        assertTrue(shows("Paragraph 2 of 5"))
+        val second = voice.reading!!
+        endsParagraph()
+        assertNull(voice.reading)
+        assertTrue(shows("Paragraph 2 of 5"))
+        speaker(1)
+        assertEquals(second, voice.reading)
+        // Another one can be asked for while this one is read.
+        speaker(0)
+        assertTrue(shows("Paragraph 1 of 5"))
+        endsParagraph()
+        assertNull(voice.reading)
+        press("Continue listening")
+        assertTrue(shows("Paragraph 2 of 5"))
+        endsParagraph()
+        assertTrue(shows("Paragraph 3 of 5"))
+        assertTrue(voice.reading != null)
+        assertFalse(read(MILKMAID))
+    }
+
+    /** The words are buttons only while the voice waits, and the lines are the same either way. */
+    @Test
+    fun aWordOpensWhileTheVoiceIsPaused() = page(MILKMAID, listen = true) {
+        waitFor("Paragraph 1 of 5")
+        fun words() = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.CustomActions)).fetchSemanticsNodes().size
+        assertEquals(0, words())
+        val panel = onNode(hasContentDescription("Place in the text")).fetchSemanticsNode().boundsInRoot
+        press("Pause")
+        waitUntil("the words are buttons", 30_000) { words() > 0 }
+        assertEquals(panel, onNode(hasContentDescription("Place in the text")).fetchSemanticsNode().boundsInRoot)
+        val opens = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.CustomActions)).fetchSemanticsNodes().first().config[SemanticsActions.CustomActions]
+        opens.first { "marché" in it.label }.action()
+        waitFor("market")
+        assertNull(voice.reading)
+    }
+
+    /** The keys scroll too, whether the page glides or, with animations off, jumps. */
+    @Test
+    fun readingOnWithTheKeysCountsWhenThePageJumps() = readsOnWithKeys(animated = false)
+
+    @Test
+    fun readingOnWithTheKeysCountsWhenThePageGlides() = readsOnWithKeys(animated = true)
+
+    private fun readsOnWithKeys(animated: Boolean) = page(MILKMAID, listen = true, small = true, animatedKeys = animated) {
+        waitFor("Paragraph 1 of 5")
+        press("Pause")
+        mainClock.advanceTimeBy(1_000)
+        onNode(hasContentDescription("Place in the text")).requestFocus()
+        repeat(60) {
+            if (!read(MILKMAID)) onNode(hasContentDescription("Place in the text")).performKeyInput { pressKey(Key.PageDown) }
+            waitForIdle()
+        }
+        assertTrue(read(MILKMAID))
+    }
+
+    /** Someone who hears one paragraph and reads on by themselves has read the text, with the controls still open. */
+    @Test
+    fun readingOnWhileTheVoiceIsPausedCounts() = page(MILKMAID, small = true) {
+        waitFor("Listen to the whole text")
+        onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(hasContentDescription("Listen") and hasClickAction())
+        onAllNodes(hasContentDescription("Listen") and hasClickAction()).onFirst().performClick()
+        waitFor("Paragraph 1 of 5")
+        endsParagraph()
+        assertFalse(read(MILKMAID))
+        // Going to the last paragraph is no reading, though the page scrolls there.
+        repeat(4) { press("Next paragraph") }
+        waitFor("Paragraph 5 of 5")
+        mainClock.advanceTimeBy(1_000)
+        assertFalse(read(MILKMAID))
+        repeat(12) {
+            onAllNodes(hasScrollToIndexAction()).onFirst().performTouchInput { swipeUp() }
+            waitForIdle()
+        }
+        waitUntil("the text is read", 10_000) { read(MILKMAID) }
+        assertTrue(shows("Paragraph 5 of 5"))
+    }
+
+    /** One text in the place of another ends the app while it is being selected, so the whole of it has to go. */
+    @Test
+    fun theVoiceCanStartAndStopWhileTextIsSelected() = page(MILKMAID, listen = true, wide = true) {
+        waitFor("Paragraph 1 of 5")
+        press("Pause")
+        waitUntil("the words are buttons", 30_000) { onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.CustomActions)).fetchSemanticsNodes().isNotEmpty() }
+        val row = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.CustomActions)).fetchSemanticsNodes().first().boundsInRoot
+        fun mouse(does: MouseInjectionScope.() -> Unit) = onAllNodes(isRoot()).onFirst().performMouseInput(does).also { waitForIdle() }
+        fun plays() = onAllNodes(isRoot()).onFirst().performKeyInput { pressKey(Key.L) }.also { waitForIdle() }
+        for (held in listOf(true, false)) {
+            mouse {
+                moveTo(Offset(row.right - 2f, row.bottom - 4f))
+                press()
+                moveTo(Offset(row.left + 60f, row.top + 8f))
+                if (!held) release()
+            }
+            plays()
+            assertTrue(voice.reading != null)
+            mouse {
+                moveTo(Offset(row.left + 120f, row.top + 8f))
+                if (held) release()
+            }
+            plays()
+            assertNull(voice.reading)
+        }
+    }
+
+    /** The keyboard's place in the text isn't lost as its words turn into buttons and back. */
+    @Test
+    fun theFocusStaysInTheParagraph() = page(MILKMAID, listen = true) {
+        waitFor("Paragraph 1 of 5")
+        onAllNodes(isSelected() and hasClickAction()).onFirst().requestFocus()
+        waitForIdle()
+        endsParagraph()
+        onAllNodes(isRoot()).onFirst().performKeyInput { pressKey(Key.L) }
+        waitForIdle()
+        assertNull(voice.reading)
+        onAllNodes(hasContentDescription("Listen") and hasClickAction()).onFirst().assertIsFocused()
+    }
+
+    /** A new learner at A1 starts at the slowest. */
+    @Test
+    fun theSliderSetsTheSpeedOfTextsAndLeavesThatOfWords() = page(MILKMAID, listen = true) {
+        waitFor("Paragraph 1 of 5")
+        press("Speed for texts, 0.6×")
+        waitFor("Kept for every text")
+        onNode(hasContentDescription("Speed for texts") and hasProgressBarRangeInfo(ProgressBarRangeInfo(0.6f, 0.6f..1.4f, 3)))
+            .performSemanticsAction(SemanticsActions.SetProgress) { it(0.8f) }
+        waitFor("Speed for texts, 0.8×")
+        val now = runBlocking { container.settings.current() }
+        assertEquals(listOf(0.8f, 1f), listOf(now.textSpeed, now.speechRate))
     }
 
     @Test
@@ -404,9 +592,9 @@ class ListeningPageTest {
             voice.french = true
             triesAgain()
             waitFor("Paragraph 1 of 5")
-            // The place has a line of its own, and Slow is under it.
+            // The place has a line of its own, and the speed is under it.
             fun bounds(text: String) = onAllNodes(hasText(text)).onFirst().fetchSemanticsNode().boundsInRoot
-            assertTrue(bounds("Slow").top >= bounds("Paragraph 1 of 5").bottom - 1f)
+            assertTrue(bounds("0.6×").top >= bounds("Paragraph 1 of 5").bottom - 1f)
         }
     }
 
@@ -425,7 +613,7 @@ class ListeningPageTest {
         voice.ends(SpeechEnd.Busy)
         waitFor("Your device is using its sound for something else")
         assertTrue(shows("Paragraph 1 of 5"))
-        press("Listen")
+        press("Continue listening")
         assertFalse(shows("Your device is using its sound"))
     }
 }

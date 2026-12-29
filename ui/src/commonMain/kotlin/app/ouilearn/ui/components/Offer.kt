@@ -152,6 +152,7 @@ fun OfferRow(offer: Offer.HigherLevel, offers: Offers, modifier: Modifier = Modi
     }
     if (!asking) return
     AlertDialog(
+        modifier = Modifier.arrowsMove(),
         onDismissRequest = { asking = false },
         title = { Text(title) },
         text = { Text(stringResource(Res.string.offer_level_dialog, next.to.name, next.from.name)) },
@@ -169,6 +170,7 @@ fun OfferRow(offer: Offer.HigherLevel, offers: Offers, modifier: Modifier = Modi
 internal fun PausedCardsDialog(offer: Offer.PausedCards, offers: Offers, onClose: () -> Unit) {
     val count = offer.cards.size
     AlertDialog(
+        modifier = Modifier.arrowsMove(),
         onDismissRequest = onClose,
         title = { Text(pluralStringResource(Res.plurals.offer_paused_heading, count, grouped(count))) },
         text = {

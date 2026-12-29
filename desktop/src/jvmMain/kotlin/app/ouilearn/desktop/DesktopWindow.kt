@@ -27,6 +27,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -44,8 +45,7 @@ import androidx.compose.ui.awt.SwingWindow
 import androidx.compose.ui.awt.awtEventOrNull
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.input.key.KeyShortcut
+import androidx.compose.ui.input.key.KeyEvent as ComposeKeyEvent
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.PointerKeyboardModifiers
@@ -59,8 +59,6 @@ import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.ApplicationScope
 import androidx.compose.ui.window.FrameWindowScope
-import androidx.compose.ui.window.MenuBar
-import androidx.compose.ui.window.MenuScope
 import androidx.compose.ui.window.WindowPlacement
 import androidx.compose.ui.window.WindowPosition
 import androidx.compose.ui.window.WindowState
@@ -71,44 +69,24 @@ import app.ouilearn.data.KeyValueStore
 import app.ouilearn.data.Settings
 import app.ouilearn.ui.Launch
 import app.ouilearn.ui.LocalWindowTitle
-import app.ouilearn.ui.components.AppShortcuts
 import app.ouilearn.ui.components.ConfirmDialog
-import app.ouilearn.ui.components.Shortcut
-import app.ouilearn.ui.components.ShortcutAction
-import app.ouilearn.ui.platform.AutoBackupResult
 import app.ouilearn.ui.platform.LocalOpenedBackup
-import app.ouilearn.ui.platform.autoBackupResult
 import app.ouilearn.ui.platform.deviceInDarkTheme
 import app.ouilearn.ui.theme.LARGEST_PAGES
 import app.ouilearn.ui.theme.colorScheme
 import app.ouilearn.ui.theme.isDark
 import app.ouilearn.ui.res.Res
-import app.ouilearn.ui.res.about_title
 import app.ouilearn.ui.res.action_cancel
 import app.ouilearn.ui.res.action_close
 import app.ouilearn.ui.res.action_discard
-import app.ouilearn.ui.res.auto_backup_failed
-import app.ouilearn.ui.res.auto_backup_kept
-import app.ouilearn.ui.res.auto_backup_now
-import app.ouilearn.ui.res.backup_exported
-import app.ouilearn.ui.res.backup_incomplete
 import app.ouilearn.ui.res.desktop_already_open
 import app.ouilearn.ui.res.desktop_already_open_mac
-import app.ouilearn.ui.res.desktop_close_to_tray
-import app.ouilearn.ui.res.desktop_menu_file
-import app.ouilearn.ui.res.desktop_menu_go
-import app.ouilearn.ui.res.desktop_menu_help
-import app.ouilearn.ui.res.desktop_menu_view
-import app.ouilearn.ui.res.desktop_menu_window
 import app.ouilearn.ui.res.desktop_open
-import app.ouilearn.ui.res.desktop_show_in_tray
 import app.ouilearn.ui.res.desktop_still_running
 import app.ouilearn.ui.res.desktop_unsaved
 import app.ouilearn.ui.res.edit_discard_title
-import app.ouilearn.ui.res.settings_replay_tour
 import app.ouilearn.ui.res.desktop_study_now
 import app.ouilearn.ui.res.desktop_quit
-import app.ouilearn.ui.res.desktop_zoom
 import app.ouilearn.ui.res.sidebar_search
 import java.awt.AWTEvent
 import java.awt.Container
@@ -131,12 +109,10 @@ import java.awt.event.WindowEvent
 import java.awt.image.BufferedImage
 import java.io.File
 import javax.imageio.ImageIO
-import javax.swing.JMenuBar
 import javax.swing.SwingUtilities
 import kotlin.math.roundToInt
 import kotlin.math.sign
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -148,15 +124,15 @@ import app.ouilearn.ui.components.InterfaceLanguage
 import app.ouilearn.ui.components.ScrollZoom
 import app.ouilearn.ui.components.steppedTextScale
 
-private val mac = System.getProperty("os.name").orEmpty().startsWith("Mac")
-private val linux = System.getProperty("os.name").orEmpty().startsWith("Linux")
-private val gnome = linux && "GNOME" in System.getenv("XDG_CURRENT_DESKTOP").orEmpty()
+internal val mac = System.getProperty("os.name").orEmpty().startsWith("Mac")
+internal val linux = System.getProperty("os.name").orEmpty().startsWith("Linux")
+internal val gnome = linux && "GNOME" in System.getenv("XDG_CURRENT_DESKTOP").orEmpty()
 
 /** The place of Settings among the tabs. */
 private const val SETTINGS_TAB = 4
 
 /** How long a window takes to leave full screen or to be restored, in milliseconds. A Mac slides it back. */
-private val CHANGING_PLACEMENT = if (mac) 1000L else 300L
+internal val CHANGING_PLACEMENT = if (mac) 1000L else 300L
 
 /** By when the first page is drawn at the window's full size, in milliseconds from its first frame. */
 private const val UNTIL_DRAWN = 1000L
@@ -293,11 +269,10 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
         }
     }
 
-    // Java's menus take their colours as they are made, so these come before the window.
     val settings by app.container.settingsState.collectAsState()
     val systemDark = deviceInDarkTheme()
     val colours = remember(settings, systemDark) { (settings ?: Settings()).let { colorScheme(it, isDark(it, systemDark), dynamic = null) } }
-    if (!mac) remember(colours) { MenuLook.apply(colours, LinuxScale.rest) }
+    val bar = remember { if (mac) null else MenuBarState() }
 
     // The menus and the tray's menu change language with the screens.
     InterfaceLanguage(app.languages.shown) {
@@ -323,6 +298,8 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
             state = state,
             visible = visible,
             title = title,
+            // Once nothing on the pages has used them.
+            onKeyEvent = { event -> bar?.onUnusedKey(event) == true },
         ) {
             WindowIcon()
             LaunchedEffect(Unit) { window.minimumSize = WindowPlace.smallest(screens(), LinuxScale.rest) }
@@ -336,9 +313,6 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
                 if (linux) window.extendedState = window.extendedState and Frame.ICONIFIED.inv()
                 state.placement = was
                 hidden = null
-            }
-            if (!mac) {
-                LaunchedEffect(colours) { window.jMenuBar?.let(SwingUtilities::updateComponentTreeUI) }
             }
             // The mouse's back button goes back, as in a browser.
             DisposableEffect(window) {
@@ -388,7 +362,7 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
                     if (opened?.putRight(state, place) != true && !state.widened()) savePlace(app, state)
                 }
             }
-            AppMenu(
+            val menus = appMenus(
                 app = app,
                 state = state,
                 trayAvailable = trayAvailable,
@@ -408,10 +382,11 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
                 onClose = ::close,
                 onQuit = ::quit,
             )
+            if (bar == null) MacMenuBar(menus) else SideEffect { bar.menus = menus }
             CompositionLocalProvider(LocalWindowTitle provides setTitle, LocalOpenedBackup provides app.openedBackup) {
                 AtFullScale {
                     Box(Modifier.fillMaxSize().scrollZoom(::textSize)) {
-                        if (sized) Screens(app, pending, onLaunchHandled = { pending = null }, textSizeChanges = textSizeChanges, zooms = true) {
+                        if (sized) Screens(app, pending, onLaunchHandled = { pending = null }, textSizeChanges = textSizeChanges, zooms = true, bar = bar) {
                             if (asksToClose) CloseQuestion(onClose = ::exitApplication, onCancel = { asksToClose = false })
                         }
                     }
@@ -454,6 +429,7 @@ private fun AppWindow(
     title: String,
     visible: Boolean = true,
     resizable: Boolean = true,
+    onKeyEvent: (ComposeKeyEvent) -> Boolean = { false },
     content: @Composable FrameWindowScope.() -> Unit,
 ) {
     val linuxCanvas = remember { LinuxCanvas.opened }
@@ -463,6 +439,7 @@ private fun AppWindow(
         visible = visible,
         title = title,
         resizable = resizable,
+        onKeyEvent = onKeyEvent,
         init = {
             it.colourAs(ground, opening = true)
             // Before the first frame, since the time of the animations must not go back.
@@ -488,13 +465,13 @@ private fun AppWindow(
 }
 
 /**
- * Gives the window and everything Java has in it [ground] as its background, except the menus, which have
- * their own ([MenuLook]). What Skia draws on only gets it as the window opens, since a change clears it.
+ * Gives the window and everything Java has in it [ground] as its background. What Skia draws on only gets
+ * it as the window opens, since a change clears it.
  */
 internal fun Container.colourAs(ground: Color, opening: Boolean) {
     if (this is SkiaLayer && !opening) return
     background = java.awt.Color(ground.toArgb())
-    for (part in components) if (part is Container && part !is JMenuBar) part.colourAs(ground, opening)
+    for (part in components) if (part is Container) part.colourAs(ground, opening)
 }
 
 /** A window's state at [place]. */
@@ -527,153 +504,6 @@ private fun WindowState.widened(): Boolean {
     if (placement != WindowPlacement.Floating || size.width >= WindowPlace.PHONE_WIDTH.dp) return false
     size = size.copy(width = WindowPlace.PHONE_WIDTH.dp)
     return true
-}
-
-@Composable
-private fun FrameWindowScope.AppMenu(
-    app: DesktopApp,
-    state: WindowState,
-    trayAvailable: Boolean,
-    trayOn: Boolean,
-    onTray: (Boolean) -> Unit,
-    closeToTray: Boolean,
-    onCloseToTray: (Boolean) -> Unit,
-    open: (Launch) -> Unit,
-    onTextSize: (Int) -> Unit,
-    onBack: () -> Unit,
-    onClose: () -> Unit,
-    onQuit: () -> Unit,
-) {
-    val container = app.container
-    val settings by container.settingsState.collectAsState()
-    val scope = rememberCoroutineScope()
-    val keys = Mnemonics()
-
-    fun backUp() = scope.launch {
-        val message = when (container.autoBackupResult()) {
-            AutoBackupResult.Saved -> Res.string.backup_exported
-            AutoBackupResult.Incomplete -> Res.string.backup_incomplete
-            AutoBackupResult.Kept -> Res.string.auto_backup_kept
-            AutoBackupResult.Failed -> Res.string.auto_backup_failed
-        }
-        app.notifier.show("OuiLearn", getString(message))
-    }
-
-    MenuBar {
-        val file = stringResource(Res.string.desktop_menu_file)
-        Menu(file, mnemonic = keys.next(file)) {
-            Item(ShortcutAction.StudyNow) { open(Launch.Study) }
-            Item(
-                stringResource(Res.string.auto_backup_now),
-                enabled = settings?.autoBackupFolder?.isNotEmpty() == true,
-                onClick = { backUp() },
-            )
-            Separator()
-            Item(ShortcutAction.CloseWindow, onClose)
-            if (!mac) Item(ShortcutAction.Quit, onQuit)
-        }
-        val view = stringResource(Res.string.desktop_menu_view)
-        Menu(view, mnemonic = keys.next(view)) {
-            Item(ShortcutAction.TextBigger) { onTextSize(1) }
-            Item(ShortcutAction.TextSmaller) { onTextSize(-1) }
-            Item(ShortcutAction.TextDefault) { onTextSize(0) }
-            Separator()
-            val fullScreen = AppShortcuts[ShortcutAction.FullScreen]
-            // Leaving full screen goes back to the window it came from: maximised, or its size and place,
-            // which Linux window managers don't all give back. Null when it wasn't this item that began it,
-            // but a Mac's green button for one.
-            var before by remember { mutableStateOf<WindowState?>(null) }
-            var changing by remember { mutableStateOf<Job?>(null) }
-
-            /** Makes the window an ordinary one, and then does [next]: the system ignores it while the window still changes. */
-            fun floatThen(next: () -> Unit) {
-                state.placement = WindowPlacement.Floating
-                changing = scope.launch {
-                    delay(CHANGING_PLACEMENT)
-                    next()
-                }
-            }
-            CheckboxItem(
-                stringResource(fullScreen.label),
-                checked = state.placement == WindowPlacement.Fullscreen,
-                shortcut = fullScreen.menuKey(),
-                onCheckedChange = { on ->
-                    // Pressed again before the window has settled, it still came from the same one.
-                    if (on && changing?.isActive != true) before = WindowState().also { it.take(state) }
-                    changing?.cancel()
-                    when {
-                        !on -> floatThen {
-                            before?.let(state::take)
-                            before = null
-                        }
-                        // GNOME's window manager doesn't let a window out of full screen that went there maximised.
-                        gnome && state.placement == WindowPlacement.Maximized -> floatThen { state.placement = WindowPlacement.Fullscreen }
-                        else -> state.placement = WindowPlacement.Fullscreen
-                    }
-                },
-            )
-            if (trayAvailable) {
-                CheckboxItem(stringResource(Res.string.desktop_show_in_tray), checked = trayOn, onCheckedChange = onTray)
-                CheckboxItem(
-                    stringResource(Res.string.desktop_close_to_tray),
-                    checked = trayOn && closeToTray,
-                    enabled = trayOn,
-                    onCheckedChange = onCloseToTray,
-                )
-            }
-        }
-        val go = stringResource(Res.string.desktop_menu_go)
-        Menu(go, mnemonic = keys.next(go)) {
-            Item(ShortcutAction.Back, onBack)
-            Separator()
-            val pages = listOf(ShortcutAction.Today, ShortcutAction.Learn, ShortcutAction.Browse, ShortcutAction.Progress, ShortcutAction.Settings)
-            pages.forEachIndexed { i, page -> Item(page) { open(Launch.Page(i)) } }
-            Separator()
-            Item(ShortcutAction.Search) { open(Launch.Find) }
-        }
-        // Java gives a Mac's menu bar no Window menu, which Mac apps have even with a single window.
-        if (mac) {
-            Menu(stringResource(Res.string.desktop_menu_window)) {
-                Item(ShortcutAction.Minimize) { state.isMinimized = true }
-                Item(
-                    stringResource(Res.string.desktop_zoom),
-                    enabled = state.placement != WindowPlacement.Fullscreen,
-                    onClick = { state.placement = if (state.placement == WindowPlacement.Maximized) WindowPlacement.Floating else WindowPlacement.Maximized },
-                )
-            }
-        }
-        val help = stringResource(Res.string.desktop_menu_help)
-        Menu(help, mnemonic = keys.next(help)) {
-            Item(ShortcutAction.Shortcuts) { open(Launch.Shortcuts) }
-            Item(stringResource(Res.string.settings_replay_tour), onClick = {
-                container.scope.launch { container.settings.update { it.copy(tutorialSeen = false) } }
-                open(Launch.Page(0))
-            })
-            if (!mac) Item(stringResource(Res.string.about_title), onClick = { open(Launch.About) })
-        }
-    }
-}
-
-/**
- * Takes the place and size of [other]; a maximised window keeps its own for when it is restored. A Mac
- * and Windows give them back by themselves.
- */
-private fun WindowState.take(other: WindowState) {
-    if (linux && other.placement == WindowPlacement.Floating) {
-        position = other.position
-        size = other.size
-    }
-    placement = other.placement
-}
-
-/**
- * A menu item named and keyed from the app's shortcut table, which the list of shortcuts (Help, or
- * Ctrl /) shows too, so the menu and the list always agree.
- */
-@Composable
-private fun MenuScope.Item(action: ShortcutAction, onClick: () -> Unit) {
-    val shortcut = AppShortcuts[action]
-    Item(stringResource(shortcut.label), shortcut = shortcut.menuKey(), onClick = onClick)
 }
 
 /** Shown where the app would be while there is a [StartProblem], until [onOpened]. */
@@ -725,14 +555,6 @@ fun ApplicationScope.AlreadyOpenWindow() {
             }
         }
     }
-}
-
-/**
- * The key a menu item shows and answers to: the shortcut's first key on this system, leaving out Esc,
- * which closes dialogs and panels before it goes back and must reach the screens first.
- */
-internal fun Shortcut.menuKey(): KeyShortcut? = keys.firstOrNull { it.key != Key.Escape }?.let {
-    KeyShortcut(it.key, ctrl = (it.command && !mac) || it.control, meta = it.command && mac, alt = it.alt)
 }
 
 /**
@@ -790,13 +612,6 @@ private fun backAsEsc(window: AwtWindow) {
     val now = System.currentTimeMillis()
     target.dispatchEvent(KeyEvent(target, KeyEvent.KEY_PRESSED, now, 0, KeyEvent.VK_ESCAPE, KeyEvent.CHAR_UNDEFINED))
     target.dispatchEvent(KeyEvent(target, KeyEvent.KEY_RELEASED, now, 0, KeyEvent.VK_ESCAPE, KeyEvent.CHAR_UNDEFINED))
-}
-
-/** Keyboard letters for the menus (Alt F for File), each menu its own first free letter, in any language. */
-private class Mnemonics {
-    private val used = mutableSetOf<Char>()
-
-    fun next(label: String): Char? = if (mac) null else label.firstOrNull { it.isLetter() && used.add(it.lowercaseChar()) }
 }
 
 /** The window's place, kept when it is moved or resized; a maximised window keeps the size it had before. */

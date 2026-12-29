@@ -127,7 +127,9 @@ import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.LevelChips
 import app.ouilearn.ui.components.LevelFilter
 import app.ouilearn.ui.components.LinkKind
+import app.ouilearn.ui.components.FocusSpot
 import app.ouilearn.ui.components.ListPane
+import app.ouilearn.ui.components.focusSpot
 import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.NothingOpen
@@ -335,6 +337,8 @@ fun WordListScreen(
         // Up and down move through the words. The word beside the list follows, and so does the focus,
         // unless it is in the search field or in the word's page.
         fun step(by: Int): Boolean {
+            // On a filter above the words, or among the tabs, the arrows go from there.
+            if (focused.value == null && keys != null && !keys.idle && keys.writing == 0 && !panes.inPage) return false
             val rows = results?.items.orEmpty().withIndex().map { (i, item) ->
                 when (item) {
                     is BrowseItem.Entry -> IndexedValue(i, item to wordInPane(item.browseRow.row.id))
@@ -365,7 +369,7 @@ fun WordListScreen(
                 if (!inView) { if (animate) listState.animateScrollToItem(to) else listState.scrollToItem(to) }
                 if (!follow) return@launch
                 withFrameNanos {}
-                val _ = runCatching { panes.openRow.requestFocus() }
+                val _ = panes.openRow.takeFocus()
             }
             return true
         }
@@ -898,8 +902,8 @@ private fun Modifier.placedIf(shown: Boolean): Modifier = (if (shown) this else 
 
 /** A press on a row of the list. [focused] is the row with the keyboard focus, and [stepTo] moves it to the one [open] beside the list. */
 @Composable
-private fun Modifier.wordRow(key: String, open: Boolean, focused: MutableState<String?>, stepTo: FocusRequester, onClick: () -> Unit): Modifier =
-    then(if (open) Modifier.semantics { selected = true }.focusRequester(stepTo) else Modifier)
+private fun Modifier.wordRow(key: String, open: Boolean, focused: MutableState<String?>, stepTo: FocusSpot, onClick: () -> Unit): Modifier =
+    then(if (open) Modifier.semantics { selected = true }.focusSpot(stepTo) else Modifier)
         .onFocusChanged { if (it.isFocused) focused.value = key else if (focused.value == key) focused.value = null }
         .clickable(role = Role.Button, onClick = pressInList(open, onClick))
 

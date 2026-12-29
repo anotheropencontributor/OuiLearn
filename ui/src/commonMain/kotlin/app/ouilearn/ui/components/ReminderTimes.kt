@@ -144,6 +144,7 @@ fun ReminderTimeDialog(
     val selectedFormatted = formatReminderTime(state.hour * 60 + state.minute)
 
     AlertDialog(
+        modifier = Modifier.arrowsMove(),
         onDismissRequest = onDismiss,
         title = {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {

@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -42,10 +43,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import app.ouilearn.ui.components.ConfirmDialog
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.answerField
+import app.ouilearn.ui.components.arrowsMove
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.res.Res
@@ -86,6 +90,7 @@ internal fun ExportDialog(onDismiss: () -> Unit, onConfirm: (CharArray?) -> Unit
         if (!tooShort && !mismatch) onConfirm(if (encrypt) password.chars() else null)
     }
     AlertDialog(
+        modifier = Modifier.arrowsMove(),
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.backup_export)) },
         text = {
@@ -108,6 +113,7 @@ internal fun ExportDialog(onDismiss: () -> Unit, onConfirm: (CharArray?) -> Unit
                             supportingText = {
                                 if (mismatch && repeat.text.isNotEmpty()) Text(stringResource(Res.string.backup_password_mismatch))
                             },
+                            keyboardOptions = PasswordKeys,
                             onKeyboardAction = { confirm() },
                         )
                     }
@@ -128,6 +134,7 @@ internal fun ExportDialog(onDismiss: () -> Unit, onConfirm: (CharArray?) -> Unit
 internal fun ResetDialog(copies: Boolean, onDismiss: () -> Unit, onBackUpFirst: () -> Unit, onConfirm: () -> Unit) {
     var understood by rememberSaveable { mutableStateOf(false) }
     AlertDialog(
+        modifier = Modifier.arrowsMove(),
         onDismissRequest = onDismiss,
         icon = { Icon(Icons.Outlined.Warning, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
         title = { Text(stringResource(Res.string.reset_confirm_title)) },
@@ -167,9 +174,10 @@ internal fun ResetDialog(copies: Boolean, onDismiss: () -> Unit, onBackUpFirst: 
 }
 
 @Composable
-internal fun PasswordDialog(wrong: Boolean, onDismiss: () -> Unit, onConfirm: (CharArray) -> Unit) {
+fun PasswordDialog(wrong: Boolean, onDismiss: () -> Unit, onConfirm: (CharArray) -> Unit) {
     val password = remember { TextFieldState() }
     AlertDialog(
+        modifier = Modifier.arrowsMove(),
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.backup_password_title)) },
         text = {
@@ -179,6 +187,7 @@ internal fun PasswordDialog(wrong: Boolean, onDismiss: () -> Unit, onConfirm: (C
                 label = { Text(stringResource(Res.string.backup_password)) },
                 isError = wrong,
                 supportingText = { if (wrong) Text(stringResource(Res.string.backup_wrong_password)) },
+                keyboardOptions = PasswordKeys,
                 onKeyboardAction = { if (password.text.isNotEmpty()) onConfirm(password.chars()) },
             )
         },
@@ -190,6 +199,9 @@ internal fun PasswordDialog(wrong: Boolean, onDismiss: () -> Unit, onConfirm: (C
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(Res.string.action_cancel)) } },
     )
 }
+
+/** Without an action of its own, Enter on a computer does nothing in a password field. */
+private val PasswordKeys = KeyboardOptions(autoCorrectEnabled = false, keyboardType = KeyboardType.Password, imeAction = ImeAction.Done)
 
 /** The typed password as characters, without making a String of it. */
 private fun TextFieldState.chars(): CharArray = CharArray(text.length) { text[it] }
@@ -206,6 +218,7 @@ internal fun ConfirmRestore(onConfirm: () -> Unit, onCancel: () -> Unit, onBackU
     val cancel = stringResource(Res.string.action_cancel)
     if (onBackUpFirst == null) return ConfirmDialog(title, body, replace, cancel, onConfirm, onCancel, destructive = true)
     AlertDialog(
+        modifier = Modifier.arrowsMove(),
         onDismissRequest = onCancel,
         title = { Text(title) },
         text = {

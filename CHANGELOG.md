@@ -4,20 +4,31 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 ## 2.2.0 (versionCode 32)
 
-Your progress stays as it is.
+This version adds 370 cards for everyday phrases and words, lets you choose how fast texts are read aloud, and keeps a copy of your progress before a backup is restored. On a computer it moves more smoothly, the arrow keys work on every page, and Windows has a version that brings its own French voice. Your progress stays as it is.
 
 ### Words and expressions
 
 - Added 370 cards for everyday phrases and words, such as « à l'envers », « pour l'instant », « faire la vaisselle », and « lune de miel ».
 - Tapping one of these phrases in a text opens it as a whole, and the same words used literally still open one by one.
 - Fixed wrong choices in the phrase practice that gave the answer away for « en ordre » and « en désordre ».
+- More phrases are accepted in both the singular and the plural, such as « à coup de » and « à coups de », or « salle de bain » and « salle de bains ». You can type, search for, or tap either one.
 
 ### Today
 
 - On a computer or a large tablet, your routine now stands beside **Study** and **Next for you** as a third card. It shows your week, with a tick on each day you did, and today's steps.
 - There, **Next for you** now follows your routine, so the two no longer ask for two different lessons.
-- Once your routine's lesson is done, **Next for you** suggests a text or some practice instead of another lesson.
+- Once your routine's lesson is done, **Next for you** suggests a text or some practice instead of another lesson, and it no longer suggests a kind of practice that the routine already had that day.
+- **Next for you** now shows a text you haven't finished from where you stopped, not from its beginning.
 - **Today** now fits in the app's usual window without scrolling. The names on the tiles get a little smaller where they need to.
+
+### Listening
+
+- Texts read aloud have a speed of their own. Tap it under the text to choose one of five on a slider. New learners at A1 and A2 start slower until they choose. If you already use the app, your speed stays as it is.
+- The bar under the text can be tapped or dragged, and it moves within a paragraph. After a pause, the voice goes on from the sentence it stopped in.
+- The speaker beside a paragraph now opens the same controls, reads that paragraph, and stops there.
+- While the voice is paused, you can tap a word for its meaning.
+- On Linux, the French voice reads a little slower and rests longer between sentences, closer to the voice on a phone. On Windows, slow speeds are now as slow as they say.
+- There is a second portable version for Windows, which brings the natural French voice the Linux versions have. You don't have to add anything to Windows first. The smaller one is still there.
 
 ### Browse and search
 
@@ -28,13 +39,25 @@ Your progress stays as it is.
 
 - Before a backup is restored, OuiLearn now saves a copy of your current progress. **Go back to before a restore**, in **Settings > Backups and data**, brings it back. Up to five copies stay on your device.
 
+### Keyboard
+
+- The arrow keys now move from one button, tile, or row to the next on every page, and into the tabs and back. Enter opens the one with the frame. In a lesson or a text, the up and down arrows scroll.
+- The frame around what the keyboard is on is easier to see, also on a blue button. A click takes it away.
+- In a narrow window, a button you reach with Tab or the arrow keys no longer stays hidden behind the tabs.
+- Enter now goes on from the box for a backup's password.
+- Tab now leaves the larger boxes for a note on a study card, a report, and an idea or a bug, instead of writing a tab in them.
+- In the menu bar on Linux and Windows, F10 opens the first menu, and the letters that open a menu are underlined while Alt is down.
+
 ### Look and speed
 
+- On Linux, OuiLearn opens in about half the time. The download is about 21 MB larger for it.
+- On Linux and Windows, the menu bar has the app's font and colours, and the menus no longer flash white as you go from one to the next.
 - On a computer, pages slide in more smoothly, and on Linux at the screen's own rate.
 - The tour no longer jerks on a computer as it goes from tab to tab.
 - On Linux, the window no longer shows a black rectangle as it opens.
 - **Conjugation** opens sooner the first time.
 - **Topics** and **Settings** open and close more smoothly.
+- On a computer, OuiLearn no longer unpacks a file into the temporary folder at each start, which some computers don't allow.
 - A page no longer appears without its slide when you press Back or a tab just as the last slide ends.
 
 ### Help and about

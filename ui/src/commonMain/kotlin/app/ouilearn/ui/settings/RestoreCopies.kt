@@ -33,6 +33,7 @@ import app.ouilearn.data.RestoreCopy
 import app.ouilearn.ui.components.ConfirmDialog
 import app.ouilearn.ui.components.OptionRow
 import app.ouilearn.ui.components.ScrollCueBox
+import app.ouilearn.ui.components.arrowsMove
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_cancel
@@ -73,6 +74,7 @@ private fun GoBackDialog(copies: List<RestoreCopy>, onDismiss: () -> Unit, onCon
     val chosen = copies.firstOrNull { it.madeAt == picked } ?: copies.first()
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.arrowsMove(),
         title = { Text(stringResource(Res.string.restore_copy_title)) },
         text = {
             val scroll = rememberScrollState()

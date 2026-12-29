@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 60,
+ "version": 61,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -2307,7 +2307,13 @@
     "at any rate",
     "regardless"
    ],
-   "pos": "loc. adverbiale"
+   "pos": "loc. adverbiale",
+   "variants": [
+    {
+     "term": "de toutes façons"
+    }
+   ],
+   "notes": "Also spelt de toutes façons, which sounds the same."
   },
   {
    "id": "bref",
@@ -7496,6 +7502,12 @@
     "key chain",
     "key holder",
     "key fob"
+   ],
+   "variants": [
+    {
+     "term": "porte-clé",
+     "gender": "m"
+    }
    ]
   },
   {
@@ -22638,6 +22650,12 @@
      "en": "The press is laying into the government."
     }
    ],
+   "variants": [
+    {
+     "term": "tirer à boulet rouge (sur qqn)"
+    }
+   ],
+   "notes": "Also spelt tirer à boulet rouge, which sounds the same.",
    "tags": [
     "weather and colour idioms",
     "object idioms",
@@ -25024,7 +25042,13 @@
     "in all events",
     "whatever the case",
     "at all events"
-   ]
+   ],
+   "variants": [
+    {
+     "term": "en tous cas"
+    }
+   ],
+   "notes": "Also spelt en tous cas, which sounds the same."
   },
   {
    "id": "en-meme-temps",
@@ -32856,6 +32880,12 @@
      "en": "She knows her lines inside out."
     }
    ],
+   "variants": [
+    {
+     "term": "connaître (qqch) sur le bout du doigt"
+    }
+   ],
+   "notes": "Also sur le bout du doigt, which is rarer.",
    "tags": [
     "body idioms",
     "work and money"
@@ -33772,6 +33802,12 @@
      "en": "She defended her project against all odds."
     }
    ],
+   "variants": [
+    {
+     "term": "contre vent et marée"
+    }
+   ],
+   "notes": "Also spelt contre vent et marée, which is rarer.",
    "tags": [
     "weather and colour idioms",
     "effort and trouble",
@@ -65324,6 +65360,12 @@
    "rare": true,
    "accept": [
     "timer"
+   ],
+   "variants": [
+    {
+     "term": "compte-minutes",
+     "gender": "m"
+    }
    ]
   },
   {
@@ -73733,7 +73775,12 @@
      "card": "a-force-de"
     }
    ],
-   "notes": "No article before the noun: à coups de bâton, à coups de millions.",
+   "variants": [
+    {
+     "term": "à coup de"
+    }
+   ],
+   "notes": "Also spelt à coup de, which sounds the same. For real blows, à coups de is usual. No article before the noun: à coups de bâton, à coups de millions.",
    "tags": [
     "cause and result"
    ],
@@ -84064,6 +84111,10 @@
    ],
    "variants": [
     {
+     "term": "chambre d'hôte",
+     "gender": "f"
+    },
+    {
      "term": "gîte touristique",
      "gender": "m",
      "region": "qc",
@@ -90102,10 +90153,16 @@
      "en": "You can sleep in the guest room."
     }
    ],
-   "notes": "Plural: des chambres d'amis.",
+   "notes": "Also spelt chambre d'ami. Plural: des chambres d'amis.",
    "accept": [
     "guest bedroom",
     "spare bedroom"
+   ],
+   "variants": [
+    {
+     "term": "chambre d'ami",
+     "gender": "f"
+    }
    ]
   },
   {
@@ -90424,7 +90481,13 @@
      "en": "Do you want a fruit juice?"
     }
    ],
-   "notes": "The plural doesn't change: des jus de fruits."
+   "notes": "Also spelt jus de fruit. The plural doesn't change: des jus de fruits.",
+   "variants": [
+    {
+     "term": "jus de fruit",
+     "gender": "m"
+    }
+   ]
   },
   {
    "id": "oeuf-dur",
@@ -92261,6 +92324,12 @@
      "en": "You can cancel at any time."
     }
    ],
+   "variants": [
+    {
+     "term": "à tous moments"
+    }
+   ],
+   "notes": "Also à tous moments, which is rarer and mostly means 'constantly'.",
    "tags": [
     "time phrases"
    ],
@@ -94181,6 +94250,12 @@
      "en": "She tiptoed out."
     }
    ],
+   "variants": [
+    {
+     "term": "sur la pointe du pied"
+    }
+   ],
+   "notes": "Also sur la pointe du pied, which is rarer.",
    "tags": [
     "body idioms"
    ],

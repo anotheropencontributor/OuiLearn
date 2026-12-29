@@ -77,6 +77,7 @@ import app.ouilearn.ui.components.EmphasizedDecelerateEasing
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.SideBySideOrStacked
 import app.ouilearn.ui.components.WordAndMeaning
+import app.ouilearn.ui.components.arrowsStartHere
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
@@ -522,7 +523,7 @@ private fun MainButton(state: StudyState, today: TodayProgress, actions: StudyAc
     val more = today.more()
     when {
         actions.onEnter(state) != null ->
-            Button(onClick = actions.study, shapes = pressShapes(), modifier = modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+            Button(onClick = actions.study, shapes = pressShapes(), modifier = modifier.arrowsStartHere().fillMaxWidth().heightIn(min = 52.dp)) {
                 ButtonText(Icons.Outlined.PlayArrow, studyLabel(state, today))
             }
         state == StudyState.NoneLeft -> PaleButton(Icons.Outlined.Add, stringResource(Res.string.today_choose_more), actions.chooseWords)

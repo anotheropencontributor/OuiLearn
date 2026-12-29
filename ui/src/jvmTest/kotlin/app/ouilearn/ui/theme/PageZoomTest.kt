@@ -65,6 +65,18 @@ class PageZoomTest {
         assertEquals(1.4f, PageZoom.kept(DpSize(1280.dp, 761.dp), 1.4f))
     }
 
+    /** The bar grows with the pages, and they have the least room there is all the same. */
+    @Test
+    fun aMenuBarLeavesThePagesTheirRoom() {
+        for ((width, height) in listOf(500 to 480, 900 to 700, 1920 to 1051, 2560 to 1411)) {
+            for (size in listOf(1f, LARGEST_TEXT, LARGEST_PAGES)) {
+                val it = PageZoom.of(DpSize(width.dp, height.dp), size, bar = 30.dp)
+                assertTrue(it.zoom <= 1f || height / it.zoom - 30 >= 499.9f, "$width by $height at $size: $it")
+            }
+        }
+        assertEquals(1.25f, PageZoom.of(DpSize(1920.dp, 1051.dp), 1f, bar = 30.dp).zoom)
+    }
+
     /** Before the window has a size, as in its first frame. */
     @Test
     fun aWindowWithoutASizeIsNotZoomed() = assertEquals(PageZoom(1f, 1.4f, 1f), zoom(0, 0, 1.75f))

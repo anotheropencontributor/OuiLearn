@@ -26,7 +26,7 @@ The iOS targets are only set up with `-Pouilearn.ios=true`. Without it, no Kotli
 | Frame around the pages | `OuiLearnNavHost` in an activity | `OuiLearnNavHost` in a window, with a menu bar and a tray icon | SwiftUI tabs, bars, sheets, and alerts. `Pages` gives it a view controller for each page |
 | Database | Android's own SQLite | Room's bundled SQLite driver | Room's bundled SQLite driver |
 | Small preferences | Preference files (`AndroidKeyValueStore`) | JSON files (`FileKeyValueStore`) | JSON files (`FileKeyValueStore`) |
-| Speech | The system's speech engine | A separate process: `ouilearn-french-voice` on Linux, `say`, or `System.Speech` | `AVSpeechSynthesizer` |
+| Speech | The system's speech engine | A separate process: `ouilearn-french-voice` on Linux and in one portable Windows version, `say`, or `System.Speech` | `AVSpeechSynthesizer` |
 | Reminders | WorkManager, with an alarm for the next one | Notifications while the app is open | Local notifications for the coming two weeks |
 | Also | The widget, launcher shortcuts, text from other apps, and right-click menus with a mouse | Right-click menus, scrollbars, and text that can be selected | The Today widget, the actions under the icon, and the Shortcuts actions |
 

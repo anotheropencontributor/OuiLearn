@@ -46,30 +46,33 @@ class BlockedLibraryTest {
     @Test
     fun aWindowSaysSoWhenTheLibraryCannotBeUnpacked() = opensNothing("-Djava.io.tmpdir=${File(folder, "missing").path}")
 
-    private fun opensNothing(property: String) {
-        val output = File(folder, "output.txt")
-        // The class path is longer than Windows lets a command be.
-        val arguments = File(folder, "arguments.txt")
-        fun quoted(text: String) = "\"" + text.replace("\\", "\\\\") + "\""
-        arguments.writeText(
-            listOf(
-                "-Djava.awt.headless=true",
-                quoted(property),
-                "-cp",
-                quoted(System.getProperty("java.class.path")),
-                BlockedStart::class.java.name,
-                quoted(folder.path),
-            ).joinToString("\n"),
-        )
-        val java = File(System.getProperty("java.home"), "bin/java").path
-        val run = ProcessBuilder(java, "@${arguments.path}").redirectErrorStream(true).redirectOutput(output).start()
-        try {
-            assertTrue(run.waitFor(3, TimeUnit.MINUTES), "still running")
-        } finally {
-            run.destroyForcibly()
-        }
-        assertEquals(0, run.exitValue(), output.readText())
+    private fun opensNothing(property: String) = runInOwnJava(BlockedStart::class.java, folder, property)
+}
+
+/** Runs the [main] class in a Java of its own, with the [folder] as its argument, and fails unless it exits with 0. */
+internal fun runInOwnJava(main: Class<*>, folder: File, vararg properties: String) {
+    val output = File(folder, "output.txt")
+    // The class path is longer than Windows lets a command be.
+    val arguments = File(folder, "arguments.txt")
+    fun quoted(text: String) = "\"" + text.replace("\\", "\\\\") + "\""
+    arguments.writeText(
+        listOf(
+            "-Djava.awt.headless=true",
+            *properties.map(::quoted).toTypedArray(),
+            "-cp",
+            quoted(System.getProperty("java.class.path")),
+            main.name,
+            quoted(folder.path),
+        ).joinToString("\n"),
+    )
+    val java = File(System.getProperty("java.home"), "bin/java").path
+    val run = ProcessBuilder(java, "@${arguments.path}").redirectErrorStream(true).redirectOutput(output).start()
+    try {
+        assertTrue(run.waitFor(3, TimeUnit.MINUTES), "still running")
+    } finally {
+        run.destroyForcibly()
     }
+    assertEquals(0, run.exitValue(), output.readText())
 }
 
 /** What the other Java does: opens the app's data beside the library that can't be loaded, and reads the page. */

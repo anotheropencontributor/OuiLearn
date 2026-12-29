@@ -61,6 +61,7 @@ import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.TWO_PANE_WIDTH
+import app.ouilearn.ui.components.arrowsMove
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.pressShapes
@@ -186,6 +187,7 @@ internal fun FirstWeeksQuestion(settings: Settings, isTime: Boolean, onShow: () 
 @Composable
 private fun FirstWeeksDialog(level: String, onShow: () -> Unit, onNo: () -> Unit) {
     AlertDialog(
+        modifier = Modifier.arrowsMove(),
         onDismissRequest = onNo,
         icon = { Icon(Icons.Outlined.EventRepeat, contentDescription = null) },
         title = { Text(stringResource(Res.string.first_weeks_title)) },

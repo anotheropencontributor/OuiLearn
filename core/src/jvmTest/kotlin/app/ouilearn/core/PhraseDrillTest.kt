@@ -18,6 +18,7 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.idiomsFollowExpressions
+import app.ouilearn.core.deck.otherForms
 import app.ouilearn.core.deck.withIdiomsMerged
 import app.ouilearn.core.phrases.Interchangeable
 import app.ouilearn.core.phrases.LinkFunction
@@ -53,7 +54,7 @@ class PhraseDrillTest {
     private val frequency = DeckParser.parse(File(dir, "frequency.json").readText()).entries
     private val grammar = GrammarWords.parse(File(dir, "grammar.json").readText())
     private val marker by lazy {
-        val words = (core + frequency + topics).map { MarkWord(it.id, it.term, it.en.firstOrNull().orEmpty(), it.level, it.pos, regional = it.region != Region.All) }
+        val words = (core + frequency + topics).map { MarkWord(it.id, it.term, it.en.firstOrNull().orEmpty(), it.level, it.pos, regional = it.region != Region.All, otherForms = it.variants.otherForms) }
         WordMarker(words, WordForms.parse(File(dir, "forms.json").readText()), GrammarWords.markWords(grammar))
     }
 
@@ -541,7 +542,7 @@ class PhraseDrillTest {
         assertEquals(setOf("chercher la petite bête"), alsoRight(PhraseKind.Expressions, Region.Quebec, "couper-les-cheveux-en-quatre", "Arrête de couper les cheveux en quatre, ton texte est très bon."))
         // Québec's « anyway » is not offered to France as another right answer, and still is to Québec.
         val sentence = "De toute façon, il est trop tard."
-        assertEquals(setOf("en tout cas", "quoi qu'il en soit", "de toute manière"), alsoRight(PhraseKind.LinkingWords, Region.France, "de-toute-facon", sentence))
+        assertEquals(setOf("de toutes façons", "en tout cas", "quoi qu'il en soit", "de toute manière"), alsoRight(PhraseKind.LinkingWords, Region.France, "de-toute-facon", sentence))
         assertTrue("anyway" in alsoRight(PhraseKind.LinkingWords, Region.Quebec, "de-toute-facon", sentence))
     }
 

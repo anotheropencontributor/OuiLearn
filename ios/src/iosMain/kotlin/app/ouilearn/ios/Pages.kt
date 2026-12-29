@@ -77,6 +77,7 @@ import app.ouilearn.ui.TodayRoute
 import app.ouilearn.ui.WordListRoute
 import app.ouilearn.ui.WordsRoute
 import app.ouilearn.ui.components.AppShortcuts
+import app.ouilearn.ui.components.ArrowKeysPage
 import app.ouilearn.ui.components.BarSearch
 import app.ouilearn.ui.components.InterfaceLanguage
 import app.ouilearn.ui.components.KeyHandlers
@@ -97,6 +98,8 @@ import app.ouilearn.ui.components.ShortcutAction
 import app.ouilearn.ui.components.ShortcutSheet
 import app.ouilearn.ui.components.TextSizePopup
 import app.ouilearn.ui.components.WIDE_SCREEN_DP
+import app.ouilearn.ui.components.rememberArrowKeys
+import app.ouilearn.ui.components.rememberKeptFocus
 import app.ouilearn.ui.components.textSizePinch
 import app.ouilearn.ui.isLinkedPage
 import app.ouilearn.ui.isTaskRoute
@@ -850,6 +853,8 @@ class Pages internal constructor(private val services: IosContainer) {
                 val pageKeys = remember { PageKeys() }
                 val pageScope = rememberCoroutineScope()
                 val animate = LocalAnimations.current
+                val arrows = rememberArrowKeys(pageKeys, pageScope, animate)
+                val kept = rememberKeptFocus()
                 SideEffect { pageKeys.dispatch = { keyHandlers.handle(it) || commandKey(it) || pageKeys.handle(it, pageScope, animate) } }
                 val focus = remember { FocusRequester() }
                 var focused by remember { mutableStateOf(false) }
@@ -869,9 +874,13 @@ class Pages internal constructor(private val services: IosContainer) {
                         // screen that pads for them leaves the space twice.
                         .consumeWindowInsets(WindowInsets.systemBars.union(WindowInsets.displayCutout))
                         .then(pinch.modifier)
+                        .then(pageKeys.watch)
                         .then(pageKeys.modifier)
-                        .onKeyEvent { pageKeys.dispatch(it) }
-                        .onFocusChanged { focused = it.hasFocus }
+                        .onKeyEvent { pageKeys.dispatch(it) || arrows.handle(it) }
+                        .onFocusChanged {
+                            focused = it.hasFocus
+                            pageKeys.idle = it.isFocused
+                        }
                         .focusRequester(focus)
                         .focusable(),
                 ) {
@@ -888,7 +897,7 @@ class Pages internal constructor(private val services: IosContainer) {
                         LocalOpenedBackup provides openedBackup,
                         LocalOpenNotes provides openNotes,
                     ) {
-                        PageColumn(pageMaxWidth(page.route, wide) ?: Dp.Unspecified) { Route(page) }
+                        ArrowKeysPage(kept, pageKeys) { PageColumn(pageMaxWidth(page.route, wide) ?: Dp.Unspecified) { Route(page) } }
                     }
                     TextSizePopup(pinch.changes, settings.uiTextScale, pinch.step)
                 }

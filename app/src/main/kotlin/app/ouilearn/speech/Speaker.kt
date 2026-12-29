@@ -27,6 +27,7 @@ import androidx.core.content.ContextCompat
 import app.ouilearn.core.deck.Region
 import app.ouilearn.data.Settings
 import app.ouilearn.data.VoiceAccent
+import app.ouilearn.ui.platform.Said
 import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.platform.SpeechEnd
 import java.util.Locale
@@ -69,6 +70,15 @@ class AndroidSpeaker(private val context: Context) : Speaker {
     private val _speaking = MutableStateFlow<String?>(null)
     /** The normalized text currently being read aloud, or null when idle. */
     override val speaking: StateFlow<String?> = _speaking.asStateFlow()
+
+    private val _lastSaid = MutableStateFlow<Said?>(null)
+    override val lastSaid: StateFlow<Said?> = _lastSaid.asStateFlow()
+
+    /** The text handed to the engine last, and where in it each part of it starts. */
+    private class Handed(val id: String, val text: String, val starts: List<Int>)
+
+    @Volatile
+    private var handed: Handed? = null
 
     private val _unread = MutableSharedFlow<SpeechEnd>(extraBufferCapacity = 1)
     override val unread: Flow<SpeechEnd> = _unread.asSharedFlow()
@@ -124,6 +134,7 @@ class AndroidSpeaker(private val context: Context) : Speaker {
         ending = end
         before?.complete(SpeechEnd.Stopped)
         _speaking.value = spoken
+        _lastSaid.value = null
         val request = Request("u-${++utteranceCounter}", spoken, settings)
         activeUtteranceId = request.id
         voice.post { whenReady(request) }
@@ -149,11 +160,13 @@ class AndroidSpeaker(private val context: Context) : Speaker {
         val parts = spokenParts(request.text, TextToSpeech.getMaxSpeechInputLength() - 1)
         // It may have been stopped while the voice was being set.
         if (activeUtteranceId != request.id) return
+        var from = 0
+        handed = Handed(request.id, request.text, parts.map { part -> request.text.indexOf(part, from).coerceAtLeast(from).also { from = it + part.length } })
         // The last part tells how the whole of it ended.
         val taken = parts.withIndex().all { (i, part) ->
             val last = i == parts.lastIndex
             val queue = if (i == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
-            engine.speak(part, queue, null, if (last) request.id else "${request.id}-$i") == TextToSpeech.SUCCESS
+            engine.speak(part, queue, null, if (last) request.id else "${request.id}$PART$i") == TextToSpeech.SUCCESS
         }
         if (taken || activeUtteranceId != request.id) return
         if (!request.again) return finishIfCurrent(request.id, SpeechEnd.Failed)
@@ -228,6 +241,7 @@ class AndroidSpeaker(private val context: Context) : Speaker {
         engine.setOnUtteranceProgressListener(
             object : UtteranceProgressListener() {
                 override fun onStart(utteranceId: String?) = Unit
+                override fun onRangeStart(utteranceId: String?, start: Int, end: Int, frame: Int) = saidAt(utteranceId, start)
                 override fun onDone(utteranceId: String?) = finishIfCurrent(utteranceId, SpeechEnd.Finished)
                 @Deprecated("Deprecated in Java")
                 override fun onError(utteranceId: String?) = finishIfCurrent(utteranceId, SpeechEnd.Failed)
@@ -239,6 +253,14 @@ class AndroidSpeaker(private val context: Context) : Speaker {
             },
         )
         waiting?.let(::whenReady)
+    }
+
+    /** Notes that the voice has come to the word at [start] in the part of the text called [utteranceId]. */
+    private fun saidAt(utteranceId: String?, start: Int) {
+        val now = handed ?: return
+        if (now.id != activeUtteranceId || utteranceId?.substringBefore(PART) != now.id) return
+        val part = utteranceId.substringAfter(PART, "").toIntOrNull() ?: now.starts.lastIndex
+        _lastSaid.value = Said(now.text, now.starts[part] + start)
     }
 
     private fun finishIfCurrent(utteranceId: String?, how: SpeechEnd) {
@@ -269,6 +291,9 @@ internal fun spokenParts(text: String, most: Int): List<String> = buildList {
 }
 
 private val SENTENCE_END = Regex("""[.!?…]([\s\u00A0\u202F]?»)?\s""")
+
+/** Between the name of a text and the number of its part, for all parts but the last. */
+private const val PART = "/"
 
 private const val WORDS_APART_MS = 1_000L
 

@@ -29,6 +29,8 @@ data class MarkWord(
     val note: String? = null,
     /** The feminines of a noun of several words, « femme d'affaires » for « homme d'affaires »: `forms.json` has those of single words. */
     val feminine: List<String> = emptyList(),
+    /** The same words written another way, « à coup de » for « à coups de »: see [app.ouilearn.core.deck.otherForms]. */
+    val otherForms: List<String> = emptyList(),
     /** The exact form as it appeared in the sentence when tapped (e.g. "va" for "aller"). */
     val surface: String? = null,
     /** What the form tapped can also be: see [TextWord.other]. */

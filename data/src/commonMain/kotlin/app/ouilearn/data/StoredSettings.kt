@@ -106,6 +106,9 @@ internal val STORED_SETTINGS: List<StoredSetting<*>> = listOf(
     choice("autoplay", { autoplay }) { copy(autoplay = it) },
     choice("voice_accent", { voiceAccent }) { copy(voiceAccent = it) },
     decimal("speech_rate", { speechRate }) { copy(speechRate = it) },
+    // Unset goes by the level or by speech_rate, so it is only stored once the learner picks.
+    StoredSetting(floatPreferencesKey("text_rate"), String::toFloatOrNull, { textRate }) { copy(textRate = it) },
+    flag("slower_at_first", { slowerAtFirst }) { copy(slowerAtFirst = it) },
     flag("show_examples", { showExamples }) { copy(showExamples = it) },
     flag("show_register", { showRegister }) { copy(showRegister = it) },
     flag("show_explicit_meanings", { showExplicit }) { copy(showExplicit = it) },

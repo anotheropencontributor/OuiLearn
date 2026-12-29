@@ -62,6 +62,9 @@ import org.jetbrains.compose.resources.stringResource
  */
 val LocalWindowTitle = staticCompositionLocalOf<((String) -> Unit)?> { null }
 
+/** Set by a desktop window to hear whether the sidebar shows, so that its menu bar can go on from it in one colour. */
+val LocalTabsBeside = staticCompositionLocalOf<((Boolean) -> Unit)?> { null }
+
 /** The window title for [destination]: its page's name and the app's, or the app's alone. */
 @Composable
 internal fun windowTitle(destination: NavDestination?): String {

@@ -70,7 +70,7 @@ fun AppSheet(
         } else {
             rememberBottomSheetState(initialValue = SheetValue.Hidden)
         }
-        ModalBottomSheet(onDismissRequest = onDismissRequest, sheetState = state, containerColor = containerColor) {
+        ModalBottomSheet(onDismissRequest = onDismissRequest, modifier = Modifier.arrowsMove(), sheetState = state, containerColor = containerColor) {
             CompositionLocalProvider(LocalFold provides null) { DisableSelection { content() } }
         }
         return
@@ -86,7 +86,7 @@ fun AppSheet(
                 CompositionLocalProvider(LocalFold provides null) {
                     Surface(color = color, modifier = Modifier.fillMaxSize()) {
                         // Room at the top for the platform's grabber and close button.
-                        Column(Modifier.padding(top = 48.dp)) { DisableSelection { body.value(this) } }
+                        Column(Modifier.arrowsMove().padding(top = 48.dp)) { DisableSelection { body.value(this) } }
                     }
                 }
             }

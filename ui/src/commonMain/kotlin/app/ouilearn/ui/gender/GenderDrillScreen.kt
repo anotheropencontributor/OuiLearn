@@ -87,6 +87,7 @@ import app.ouilearn.ui.components.RoundPlace
 import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.appContainer
+import app.ouilearn.ui.components.arrowsStartHere
 import app.ouilearn.ui.components.detailLine
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
@@ -486,7 +487,7 @@ private fun GenderChoiceRow(picked: NounGender?, correct: NounGender, onPick: (N
                     right = right,
                     wrong = wrong,
                     contentPadding = PaddingValues(horizontal = CHOICE_PADDING, vertical = 8.dp),
-                    modifier = share.heightIn(min = 72.dp).rightAnswer(right).semantics { contentDescription = "${names[index]}, ${labels[index]}" },
+                    modifier = (if (index == 0 && picked == null) share.arrowsStartHere() else share).heightIn(min = 72.dp).rightAnswer(right).semantics { contentDescription = "${names[index]}, ${labels[index]}" },
                 ) {
                     // The tick or the cross takes the key's place, which does nothing once answered.
                     if (right || wrong) AnswerMark(right) else if (picked == null) ChoiceKeyHint(index, Modifier.padding(end = 12.dp))

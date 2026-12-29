@@ -29,8 +29,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.VolumeOff
@@ -40,11 +40,12 @@ import androidx.compose.material.icons.outlined.Pause
 import androidx.compose.material.icons.outlined.PlayArrow
 import androidx.compose.material.icons.outlined.SkipNext
 import androidx.compose.material.icons.outlined.SkipPrevious
+import androidx.compose.material.icons.outlined.Speed
+import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -52,6 +53,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -65,52 +67,61 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import app.ouilearn.core.reading.HeardPlace
+import app.ouilearn.data.TextSpeeds
 import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.ScrollCueBox
+import app.ouilearn.ui.components.StepSlider
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.bleed
-import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.interfaceLocale
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pointerWording
 import app.ouilearn.ui.components.pressShapes
-import app.ouilearn.ui.components.saidInFrench
-import app.ouilearn.ui.components.springProgress
+import app.ouilearn.ui.components.speedLabel
 import app.ouilearn.ui.platform.hasHardwareKeyboard
 import app.ouilearn.ui.platform.rememberSystemSettings
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_listen
 import app.ouilearn.ui.res.action_open_settings
 import app.ouilearn.ui.res.listen_busy
+import app.ouilearn.ui.res.listen_continue
+import app.ouilearn.ui.res.listen_faster
 import app.ouilearn.ui.res.listen_from_here
 import app.ouilearn.ui.res.listen_next
 import app.ouilearn.ui.res.listen_no_voice
 import app.ouilearn.ui.res.listen_no_voice_help
 import app.ouilearn.ui.res.listen_pause
 import app.ouilearn.ui.res.listen_previous
-import app.ouilearn.ui.res.listen_slow
+import app.ouilearn.ui.res.listen_slower
+import app.ouilearn.ui.res.listen_speed_help
 import app.ouilearn.ui.res.listen_stop
 import app.ouilearn.ui.res.listen_tap
+import app.ouilearn.ui.res.listen_tap_word
 import app.ouilearn.ui.res.listen_whole
 import app.ouilearn.ui.res.reading_paragraph_of
+import app.ouilearn.ui.res.settings_text_rate
 import app.ouilearn.ui.res.store_backup_later
 import app.ouilearn.ui.res.unsaved_retry
 import app.ouilearn.ui.theme.Spacing
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
+
 /** The controls under a text that is being read aloud, or what to do when nothing can read it. */
 @Composable
-internal fun ListeningPanel(ui: ListeningUi, paragraphs: Int, short: Boolean, listening: Listening, modifier: Modifier = Modifier) {
+internal fun ListeningPanel(ui: ListeningUi, paragraphs: Int, short: Boolean, speed: Float, listening: Listening, modifier: Modifier = Modifier) {
     val colors = MaterialTheme.colorScheme
+    var aimed by remember { mutableStateOf<HeardPlace?>(null) }
     Surface(
         color = colors.surfaceContainerHigh,
         shape = MaterialTheme.shapes.large,
@@ -120,17 +131,25 @@ internal fun ListeningPanel(ui: ListeningUi, paragraphs: Int, short: Boolean, li
         when {
             ui.quiet -> NoVoice(listening, colors.surfaceContainerHigh)
             short -> Row(Modifier.padding(start = Spacing.l, end = Spacing.xs, top = Spacing.xs, bottom = Spacing.xs), verticalAlignment = Alignment.CenterVertically) {
-                if (ui.busy) Busy(Modifier.weight(1f)) else Place(ui, paragraphs, Modifier.weight(1f))
+                if (ui.busy) {
+                    Busy(Modifier.weight(1f))
+                } else {
+                    // The bar is low, and takes the touches of the words over it too. Large text makes both higher.
+                    Box(Modifier.weight(1f).heightIn(min = 56.dp)) {
+                        Place(aimed?.paragraph ?: ui.at, paragraphs, Modifier.padding(top = Spacing.xs, bottom = 24.dp))
+                        ListeningBar(ui, listening, aimed, { aimed = it }, Modifier.matchParentSize().bleed(BAR_ENDS, 0.dp).fillMaxSize(), low = true)
+                    }
+                }
                 Controls(ui, paragraphs, listening, PLAY_LOW)
-                Slow(ui, listening)
+                Speed(speed, listening)
                 Close(listening)
             }
             else -> Column(Modifier.padding(start = Spacing.l, end = Spacing.l, bottom = Spacing.m)) {
                 Spacer(Modifier.height(Spacing.xs))
-                PlaceAndEnd(ui, paragraphs, listening)
+                PlaceAndEnd(aimed?.paragraph ?: ui.at, paragraphs, speed, listening)
                 HintOrBusy(ui)
-                HowFar(ui, paragraphs, Modifier.padding(top = Spacing.m))
-                Controls(ui, paragraphs, listening, PLAY, Modifier.padding(top = Spacing.s).align(Alignment.CenterHorizontally))
+                ListeningBar(ui, listening, aimed, { aimed = it }, Modifier.bleed(BAR_ENDS, 0.dp).fillMaxWidth().height(48.dp))
+                Controls(ui, paragraphs, listening, PLAY, Modifier.align(Alignment.CenterHorizontally))
             }
         }
     }
@@ -138,7 +157,8 @@ internal fun ListeningPanel(ui: ListeningUi, paragraphs: Int, short: Boolean, li
 
 /** The same for a half of the page of its own, with buttons to find without looking at a phone that stands on a table. */
 @Composable
-internal fun ListeningHalf(ui: ListeningUi, paragraphs: Int, listening: Listening) {
+internal fun ListeningHalf(ui: ListeningUi, paragraphs: Int, speed: Float, listening: Listening) {
+    var aimed by remember { mutableStateOf<HeardPlace?>(null) }
     if (ui.quiet) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { NoVoice(listening, MaterialTheme.colorScheme.surfaceContainerLow) }
         return
@@ -152,43 +172,43 @@ internal fun ListeningHalf(ui: ListeningUi, paragraphs: Int, listening: Listenin
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.SpaceBetween,
             ) {
-                PlaceAndEnd(ui, paragraphs, listening)
+                PlaceAndEnd(aimed?.paragraph ?: ui.at, paragraphs, speed, listening)
                 Controls(ui, paragraphs, listening, PLAY_LARGE, Modifier.padding(vertical = Spacing.m))
-                Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-                    HowFar(ui, paragraphs)
-                    HintOrBusy(ui)
+                Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                    ListeningBar(ui, listening, aimed, { aimed = it }, Modifier.bleed(BAR_ENDS, 0.dp).fillMaxWidth().height(48.dp))
+                    HintOrBusy(ui, Alignment.TopCenter)
                 }
             }
         }
     }
 }
 
-/** Which paragraph is read. With large text Slow and the cross go under it, which would break in the middle of a word beside them. */
+/** Which paragraph is read. With large text the speed and the cross go under it, which would break in the middle of a word beside them. */
 @Composable
-private fun PlaceAndEnd(ui: ListeningUi, paragraphs: Int, listening: Listening) {
+private fun PlaceAndEnd(at: Int, paragraphs: Int, speed: Float, listening: Listening) {
     FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, itemVerticalAlignment = Alignment.CenterVertically) {
-        Place(ui, paragraphs, Modifier)
+        Place(at, paragraphs, Modifier)
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-            Slow(ui, listening)
+            Speed(speed, listening)
             Close(listening, Modifier.offset(x = Spacing.m))
         }
     }
 }
 
 @Composable
-private fun HintOrBusy(ui: ListeningUi) {
-    if (ui.busy) Busy() else Text(stringResource(pointerWording(Res.string.listen_tap)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-}
-
-@Composable
-private fun HowFar(ui: ListeningUi, paragraphs: Int, modifier: Modifier = Modifier) {
-    LinearProgressIndicator(
-        progress = springProgress((ui.at + 1f) / paragraphs),
-        modifier = modifier.fillMaxWidth().height(6.dp).clip(CircleShape).clearAndSetSemantics {},
-        trackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-        gapSize = 0.dp,
-        drawStopIndicator = {},
-    )
+private fun HintOrBusy(ui: ListeningUi, align: Alignment = Alignment.TopStart) {
+    if (ui.busy) return Busy()
+    // Both keep their room, so that the panel stays as high when the voice pauses.
+    Box(contentAlignment = align) {
+        for ((hint, shown) in listOf(Res.string.listen_tap to ui.playing, Res.string.listen_tap_word to !ui.playing)) {
+            Text(
+                stringResource(pointerWording(hint)),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.hiddenIf(!shown),
+            )
+        }
+    }
 }
 
 /** Why nothing is heard, during a call say. */
@@ -202,13 +222,56 @@ private fun Busy(modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun Place(ui: ListeningUi, paragraphs: Int, modifier: Modifier) {
-    Text(stringResource(Res.string.reading_paragraph_of, ui.at + 1, paragraphs), style = MaterialTheme.typography.titleSmall, modifier = modifier)
+private fun Place(at: Int, paragraphs: Int, modifier: Modifier) {
+    Text(stringResource(Res.string.reading_paragraph_of, at + 1, paragraphs), style = MaterialTheme.typography.titleSmall, modifier = modifier)
 }
 
+/** Shows how fast texts are read, and opens the slider for it. */
 @Composable
-private fun Slow(ui: ListeningUi, listening: Listening) {
-    ChoiceChip(selected = ui.slow, onClick = { listening.setSlow(!ui.slow) }, label = { Text(stringResource(Res.string.listen_slow)) })
+private fun Speed(speed: Float, listening: Listening) {
+    var open by remember { mutableStateOf(false) }
+    val french = interfaceLocale().language == "fr"
+    val name = stringResource(Res.string.settings_text_rate)
+    Box {
+        val now = speedLabel(speed, french)
+        ChoiceChip(
+            selected = open,
+            onClick = { open = true },
+            label = { Text(now) },
+            modifier = Modifier.semantics { contentDescription = "$name, $now" },
+            leadingIcon = { Icon(Icons.Outlined.Speed, contentDescription = null, modifier = Modifier.size(18.dp)) },
+        )
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }, shape = MaterialTheme.shapes.large) {
+            var local by remember(speed) { mutableFloatStateOf(speed) }
+            val shown = speedLabel(local, french)
+            Column(Modifier.width(264.dp).padding(horizontal = Spacing.l, vertical = Spacing.s)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
+                    Text(name, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
+                    Text(shown, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+                }
+                StepSlider(
+                    value = local,
+                    steps = TextSpeeds.ALL.size - 2,
+                    range = TextSpeeds.ALL.first()..TextSpeeds.ALL.last(),
+                    onValueChange = { local = it },
+                    onValueChangeFinished = { listening.setSpeed(TextSpeeds.nearest(local)) },
+                    modifier = Modifier.semantics {
+                        contentDescription = name
+                        stateDescription = shown
+                    },
+                )
+                FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    for (end in listOf(Res.string.listen_slower, Res.string.listen_faster)) Text(stringResource(end), style = MaterialTheme.typography.labelMedium)
+                }
+                Text(
+                    stringResource(Res.string.listen_speed_help),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = Spacing.s),
+                )
+            }
+        }
+    }
 }
 
 @Composable
@@ -242,7 +305,7 @@ private fun Controls(ui: ListeningUi, paragraphs: Int, listening: Listening, pla
         ) {
             Icon(
                 if (ui.playing) Icons.Outlined.Pause else Icons.Outlined.PlayArrow,
-                contentDescription = stringResource(if (ui.playing) Res.string.listen_pause else Res.string.action_listen),
+                contentDescription = stringResource(if (ui.playing) Res.string.listen_pause else Res.string.listen_continue),
                 modifier = Modifier.size(icon),
             )
         }
@@ -314,33 +377,26 @@ internal fun ListenButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     }
 }
 
-/** A paragraph while the text is read aloud: the [current] one stands out, and a tap reads on from any of them. */
+/**
+ * The ground of a paragraph. The [current] one stands out while the text is listened to, and with [onHear], as
+ * the voice reads, a tap reads on from any of them. It reaches past the text, so the lines stay where they are.
+ */
 @Composable
-internal fun HeardParagraph(french: String, footnote: String?, english: String?, current: Boolean, onClick: () -> Unit) {
-    val colors = MaterialTheme.colorScheme
-    val spec = MaterialTheme.motionScheme.defaultEffectsSpec<Color>()
-    val ground by animateColorAsState(colors.secondaryContainer.copy(alpha = if (current) 1f else 0f), spec, label = "paragraph ground")
-    val ink by animateColorAsState(if (current) colors.onSecondaryContainer else colors.onSurface, spec, label = "paragraph ink")
-    val small = if (current) colors.onSecondaryContainer else colors.onSurfaceVariant
+internal fun Modifier.heardGround(current: Boolean, onHear: (() -> Unit)?): Modifier {
+    val color = MaterialTheme.colorScheme.secondaryContainer
+    val ground by animateColorAsState(color.copy(alpha = if (current) 1f else 0f), MaterialTheme.motionScheme.defaultEffectsSpec(), label = "paragraph ground")
     val shape = MaterialTheme.shapes.medium
     val outline = panelOutline()
-    Column(
-        // The panel reaches past the text, so the lines stay where they are as the voice moves on.
-        Modifier
-            .bleed(HEARD_SIDE, HEARD_ABOVE)
-            .fillMaxWidth()
-            .clip(shape)
-            .background(ground)
-            .then(if (current && outline != null) Modifier.border(outline, shape) else Modifier)
-            .clickable(onClickLabel = stringResource(Res.string.listen_from_here), role = Role.Button, onClick = onClick)
-            .semantics { selected = current }
-            .padding(horizontal = HEARD_SIDE, vertical = HEARD_ABOVE),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        Text(saidInFrench(fr(french)), style = readerStyle(), color = ink)
-        footnote?.let { Text(fr(it), style = footnoteStyle(), color = small) }
-        english?.let { Text(en(it), style = MaterialTheme.typography.bodyMedium, color = small) }
-    }
+    val hear = stringResource(Res.string.listen_from_here)
+    return bleed(HEARD_SIDE, HEARD_ABOVE)
+        .fillMaxWidth()
+        .background(ground, shape)
+        .then(if (current && outline != null) Modifier.border(outline, shape) else Modifier)
+        .then(
+            if (onHear == null) Modifier
+            else Modifier.clip(shape).clickable(onClickLabel = hear, role = Role.Button, onClick = onHear).semantics { selected = current },
+        )
+        .padding(horizontal = HEARD_SIDE, vertical = HEARD_ABOVE)
 }
 
 private val HEARD_SIDE = 12.dp

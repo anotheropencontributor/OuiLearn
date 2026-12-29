@@ -65,6 +65,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
@@ -98,9 +99,12 @@ import app.ouilearn.ui.components.ShortcutHint
 import app.ouilearn.ui.components.LocalTabScrollRoom
 import app.ouilearn.ui.components.PagePlace
 import app.ouilearn.ui.components.TabScrollRoom
+import app.ouilearn.ui.components.TabsPlace
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.TipPlace
+import app.ouilearn.ui.components.arrowTabs
 import app.ouilearn.ui.components.commandKey
+import app.ouilearn.ui.components.focusSpot
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.isPage
 import app.ouilearn.ui.components.withKeys
@@ -285,9 +289,11 @@ internal fun Sidebar(
         alpha = ((way - NAMES_FROM) / (1f - NAMES_FROM)).coerceIn(0f, 1f)
     }
     val shown = tabShown(destination)
+    val place = remember(right) { TabsPlace(if (right) FocusDirection.Right else FocusDirection.Left) }
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         modifier = modifier
+            .arrowTabs(place)
             // Read while it is laid out, so the bar isn't composed again for every step of the way.
             .layout { measurable, constraints ->
                 val bar = measurable.measure(constraints.copy(minWidth = width.value.roundToPx(), maxWidth = width.value.roundToPx()))
@@ -340,6 +346,7 @@ internal fun Sidebar(
                 tabs.forEachIndexed { i, tab ->
                     val label = stringResource(tab.label)
                     val selected = i == shown
+                    val spot = if (i == shown.coerceAtLeast(0)) Modifier.focusSpot(place.open) else Modifier
                     if (open) {
                         NavigationDrawerItem(
                             label = { Text(label, maxLines = 1, overflow = TextOverflow.Clip, softWrap = false, modifier = names) },
@@ -347,7 +354,7 @@ internal fun Sidebar(
                             badge = { Box(names) { ShortcutHint(commandKey("${i + 1}")) } },
                             selected = selected,
                             onClick = { onTab(tab) },
-                            modifier = Modifier.onGloballyPositioned { onTabPlaced(i, it.boundsInWindow()) },
+                            modifier = spot.onGloballyPositioned { onTabPlaced(i, it.boundsInWindow()) },
                         )
                     } else {
                         // The icon sits where it does in the open sidebar, so folding moves nothing but the names.
@@ -357,7 +364,7 @@ internal fun Sidebar(
                                 onClick = { onTab(tab) },
                                 shape = MaterialTheme.shapes.extraLarge,
                                 color = if (selected) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent,
-                                modifier = Modifier.size(56.dp).semantics { role = Role.Tab },
+                                modifier = spot.size(56.dp).semantics { role = Role.Tab },
                             ) {
                                 Box(contentAlignment = Alignment.Center) { Icon(if (selected) tab.selectedIcon else tab.icon, contentDescription = label) }
                             }

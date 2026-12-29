@@ -42,7 +42,7 @@ class AboutPackageTest {
 
     @Test
     fun aPackagedCopySaysWhichPackage() {
-        for (mark in listOf("deb", "rpm", "flatpak", "msi", "portable", "msix", "dmg")) assertEquals(1, shown(mark), mark)
+        for (mark in listOf("deb", "rpm", "flatpak", "msi", "portable", "portable-voice", "msix", "dmg")) assertEquals(1, shown(mark), mark)
     }
 
     @Test

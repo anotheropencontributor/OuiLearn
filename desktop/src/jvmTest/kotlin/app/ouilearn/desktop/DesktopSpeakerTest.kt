@@ -182,6 +182,11 @@ class DesktopSpeakerTest {
         val broken = DesktopSpeaker({ SpeechEngine.Siwis(script("echo Siwis >> \"$log\"; exit 1").path, espeak) })
         assertEquals(SpeechEnd.Finished, broken.read(listOf("un", "deux"), Settings()) {})
         assertEquals(listOf("Siwis", "eSpeak", "eSpeak"), log.readLines())
+        // Windows can refuse to start Siwis' program.
+        log.writeText("")
+        val refused = DesktopSpeaker({ SpeechEngine.Siwis("/no/such/voice", espeak) })
+        assertEquals(SpeechEnd.Finished, refused.read(listOf("un", "deux"), Settings()) {})
+        assertEquals(listOf("eSpeak", "eSpeak"), log.readLines())
         val alone = DesktopSpeaker({ SpeechEngine.Siwis(script("exit 4").path) })
         assertEquals(SpeechEnd.Failed, alone.read(listOf("un"), Settings()) {})
     }
@@ -213,7 +218,7 @@ class DesktopSpeakerTest {
         assertEquals(listOf("Siwis", "computer", "Siwis", "Siwis"), log.readLines())
 
         assertTrue(speaker.offersComputerVoice())
-        for (only in listOf(siwis, SpeechEngine.ESpeak("espeak-ng"), SpeechEngine.WindowsSpeech, null)) {
+        for (only in listOf(siwis, SpeechEngine.ESpeak("espeak-ng"), SpeechEngine.WindowsSpeech(), null)) {
             assertFalse(DesktopSpeaker({ only }).offersComputerVoice(), "$only")
         }
     }

@@ -14,6 +14,7 @@ package app.ouilearn.core
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Region
+import app.ouilearn.core.deck.otherForms
 import app.ouilearn.core.text.ExpressionWords
 import app.ouilearn.core.text.GrammarWords
 import app.ouilearn.core.text.MarkWord
@@ -31,7 +32,7 @@ class ExpressionWordsTest {
         .map { File(it, "app/src/main/assets/deck") }.first { it.isDirectory }
     private val decks = listOf("core.json", "frequency.json", "topics.json").flatMap { DeckParser.parse(File(dir, it).readText()).entries }
     private val marker = WordMarker(
-        decks.map { MarkWord(it.id, it.term, it.en.firstOrNull().orEmpty(), it.level, it.pos, regional = it.region != Region.All) },
+        decks.map { MarkWord(it.id, it.term, it.en.firstOrNull().orEmpty(), it.level, it.pos, regional = it.region != Region.All, otherForms = it.variants.otherForms) },
         WordForms.parse(File(dir, "forms.json").readText()),
         GrammarWords.markWords(GrammarWords.parse(File(dir, "grammar.json").readText())),
     )

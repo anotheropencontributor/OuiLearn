@@ -21,8 +21,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -46,9 +44,11 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.coerceIn
 import app.ouilearn.ui.components.ChangingContent
+import app.ouilearn.ui.components.FocusSpot
 import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.ShortcutHint
 import app.ouilearn.ui.components.commandKey
+import app.ouilearn.ui.components.focusSpot
 import app.ouilearn.ui.platform.pointsWithMouse
 import app.ouilearn.ui.res.tour_keys_body
 import app.ouilearn.ui.res.tour_keys_title
@@ -260,7 +260,7 @@ fun TutorialDialog(
         // On the desktop the card takes the keyboard, so the arrow keys and Enter turn its pages. On
         // Android the arrows keep moving between its buttons, and TalkBack reads it as before.
         val keys = pointsWithMouse()
-        val focus = remember { FocusRequester() }
+        val focus = remember { FocusSpot() }
         val pageKeys = LocalPageKeys.current
         // Open from the start, the tour is there before the window has the keyboard, and has to ask again
         // then. It also asks again when the button that had the focus goes, as Back does on the first page.
@@ -268,7 +268,7 @@ fun TutorialDialog(
         var taken by remember { mutableStateOf(false) }
         if (keys && !taken) {
             androidx.compose.runtime.LaunchedEffect(active) {
-                val _ = runCatching { focus.requestFocus() }
+                val _ = focus.takeFocus()
                 taken = active
             }
         }
@@ -298,7 +298,7 @@ fun TutorialDialog(
                                             else -> false
                                         }
                                     }
-                                    .focusRequester(focus)
+                                    .focusSpot(focus)
                                     .focusable()
                             } else {
                                 Modifier

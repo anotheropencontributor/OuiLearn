@@ -64,6 +64,7 @@ class CountedSettingsTest {
         value is Routine -> value.copy(enabled = !value.enabled)
         type == java.lang.Integer::class.java -> 1
         type == java.lang.Long::class.java -> 1L
+        type == java.lang.Float::class.java -> 1.2f
         type == java.lang.Boolean::class.java -> true
         else -> error("No other value for $type")
     }
@@ -87,7 +88,7 @@ class CountedSettingsTest {
         assertEquals(
             setOf(
                 "reportButtons", "wideLayout", "railSide", "followFold", "hideTabsOnScroll", "smallTabs", "keyHints", "tabsFollowTextSize", "studyOverviewFolded",
-                "autoplay", "voiceAccent", "computerVoice", "speechRate", "cardTextScale", "theme", "dynamicColor", "palette", "pureBlack", "highContrast",
+                "autoplay", "voiceAccent", "computerVoice", "speechRate", "textRate", "slowerAtFirst", "cardTextScale", "theme", "dynamicColor", "palette", "pureBlack", "highContrast",
                 "uiTextScale", "cardFont", "animations", "animationSpeed", "celebrations", "haptics", "soundEffects", "soundVolume",
                 "swipeGestures", "keepScreenOn",
             ),

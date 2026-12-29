@@ -66,10 +66,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusTarget
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.graphicsLayer
@@ -100,7 +99,9 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import app.ouilearn.data.RailSide
 import app.ouilearn.ui.components.AppShortcuts
+import app.ouilearn.ui.components.ArrowKeysPage
 import app.ouilearn.ui.components.FocusComesBack
+import app.ouilearn.ui.components.FocusSpot
 import app.ouilearn.ui.components.LargePageWidth
 import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.ShortcutAction
@@ -122,12 +123,16 @@ import app.ouilearn.ui.components.PagePlace
 import app.ouilearn.ui.components.PagesPlace
 import app.ouilearn.ui.components.PagesReading
 import app.ouilearn.ui.components.TabScrollRoom
+import app.ouilearn.ui.components.TabsPlace
 import app.ouilearn.ui.components.TextSizePopup
 import app.ouilearn.ui.components.Swipe
 import app.ouilearn.ui.components.WIDE_SCREEN_DP
+import app.ouilearn.ui.components.arrowTabs
+import app.ouilearn.ui.components.focusSpot
 import app.ouilearn.ui.components.holdsPages
 import app.ouilearn.ui.components.isPage
 import app.ouilearn.ui.components.keepsFocus
+import app.ouilearn.ui.components.rememberArrowKeys
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.rememberKeptFocus
 import app.ouilearn.ui.components.sideStepIn
@@ -244,7 +249,8 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     /** Runs [change], which opens or leaves a page, once the page in front is in place or on its way: see [onceSlidIn]. */
     fun onceSlidIn(change: () -> Unit) = nav.currentBackStackEntry?.onceSlidIn(pageScope, change) ?: change()
     SideEffect { pageKeys.dispatch = { keyHandlers.handle(it) || pageKeys.handle(it, pageScope, animate) } }
-    val rootFocus = remember { FocusRequester() }
+    val arrows = rememberArrowKeys(pageKeys, pageScope, animate)
+    val rootFocus = remember { FocusSpot() }
     var rootHasFocus by remember { mutableStateOf(false) }
     // How often the search was asked for while it was open already, which puts the cursor back in its field.
     var searchTicks by remember { mutableIntStateOf(0) }
@@ -309,6 +315,8 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     val inSetup = destination == null || destination.hasRoute<OnboardingRoute>() || layoutSettings?.onboarded != true
     val sidebarShown = sidebar && (showBar || !inSetup)
     val sidebarFolded = sidebarShown && !showBar
+    val setTabsBeside = LocalTabsBeside.current
+    if (setTabsBeside != null) SideEffect { setTabsBeside(sidebarShown) }
     // The open sidebar is as much wider as its names are bigger, so they fit beside their shortcuts.
     val sidebarWidth = SIDEBAR_WIDTH * tabsTextScale(tabsFollow).coerceIn(1f, SIDEBAR_WIDEST)
     // The same while the sidebar opens again, so a page on its way out keeps its place.
@@ -418,7 +426,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     // The root takes the keyboard focus whenever nothing else has it, so keys reach the screen shown.
     fun rootTakesFocus() {
         pageKeys.leaves = false
-        val _ = runCatching { rootFocus.requestFocus() }
+        val _ = rootFocus.takeFocus()
     }
     LaunchedEffect(rootHasFocus) { if (!rootHasFocus) rootTakesFocus() }
 
@@ -538,7 +546,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 .then(pageKeys.watch)
                 .then(commandKeys)
                 .then(pageKeys.modifier)
-                .onKeyEvent { pageKeys.repeats || pageKeys.dispatch(it) }
+                .onKeyEvent { pageKeys.repeats || pageKeys.dispatch(it) || arrows.handle(it) }
                 .onFocusChanged {
                     rootHasFocus = it.hasFocus
                     pageKeys.idle = it.isFocused
@@ -547,7 +555,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                     // Tab is on its way from one end of the page to the other, and gets there by itself.
                     if (!it.hasFocus && pageKeys.byKeys && !pageKeys.tabbed) rootTakesFocus()
                 }
-                .focusRequester(rootFocus)
+                .focusSpot(rootFocus)
                 .focusProperties { canFocus = !pageKeys.leaves }
                 .focusTarget()
                 .holdsPages(pagesPlace),
@@ -625,11 +633,12 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                         .fillMaxHeight(),
                 ) {
                     TabsTextSize(tabsFollow) {
+                        val place = remember(railRight) { TabsPlace(if (railRight) FocusDirection.Right else FocusDirection.Left) }
                         NavigationRail(
                             windowInsets = WindowInsets.systemBars.only(
                                 WindowInsetsSides.Vertical + if (railRight) WindowInsetsSides.Right else WindowInsetsSides.Left,
                             ),
-                            modifier = Modifier.fillMaxHeight().onSizeChanged { barSize = it },
+                            modifier = Modifier.arrowTabs(place).fillMaxHeight().onSizeChanged { barSize = it },
                         ) {
                             // scroll-cue: the five tabs fit but in the lowest of windows, where the last one is cut in the middle and says so itself.
                             Column(
@@ -644,6 +653,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                                         onClick = { goToTab(tab) },
                                         icon = { Icon(if (selected) tab.selectedIcon else tab.icon, contentDescription = null) },
                                         label = { TabLabel(tab) },
+                                        modifier = if (i == lastTab.coerceAtLeast(0)) Modifier.focusSpot(place.open) else Modifier,
                                     )
                                 }
                             }
@@ -880,7 +890,7 @@ private fun GivesFocusBack(keys: PageKeys, wanted: () -> Boolean, content: @Comp
     val shouldKeep by rememberUpdatedState(wanted)
     LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { if (keys.byKeys && shouldKeep()) kept.keep() else kept.forget() }
     FocusComesBack(kept, keys)
-    Box(Modifier.keepsFocus(kept)) { content() }
+    ArrowKeysPage(kept, keys, content)
 }
 
 /**

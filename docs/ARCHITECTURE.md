@@ -221,14 +221,15 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 | Workflow | What it does | When it runs |
 | --- | --- | --- |
 | `ci.yml` | The checks, tests, and builds below | Pull requests, pushes to `main`, on demand |
-| `desktop.yml` | Builds the unsigned desktop installers on Linux, Windows, and macOS, the Flatpak, and the Microsoft Store package, which it installs and opens once | Pull requests that change `desktop` or the Gradle build files, on demand, and for a release |
+| `desktop.yml` | Builds the unsigned desktop installers on Linux, Windows, and macOS, the portable Windows version with a voice, which it hears, the Flatpak, and the Microsoft Store package, which it installs and opens once | Pull requests that change `desktop` or the Gradle build files, on demand, and for a release |
+| `french-voice.yml` | Builds the French voice for the portable Windows version, and keeps ONNX Runtime for it in the cache | From `desktop.yml`, twice a week, on demand, and pushes to `main` that change how ONNX Runtime is built |
 | `ios.yml` | Runs the `core` and `data` tests on the iOS simulator, then the app's XCTests and UI tests on an iPhone simulator | Pull requests and pushes to `main` that change the shared modules, `ios`, the decks, or the build files, and on demand |
 | `ios-layout.yml` | The iOS layout check: French, Québec French in the dark at a large text size, and an iPad held sideways | Pushes to `main` that change `ui`, `ios`, or the libraries' versions, and on demand |
 | `ios-ipa.yml` | Builds the unsigned `.ipa` | Pushes to `main` that change `ios`, an `iosMain` folder, or the build files, on demand, and for a release |
 | `codeql.yml` | Runs CodeQL, GitHub's code scanner, over the workflows and the actions in `.github/actions` | Pull requests, pushes to `main`, and once a week |
 | `release.yml` | Builds everything, signs the Android files, and saves a draft release | By hand from the Actions tab, or on a pushed tag |
 
-`ci.yml` has two jobs that run side by side, `app` and `desktop`. A third, `build`, passes when both have passed, and is the check that `main` requires. `desktop` runs the `desktop` tests, two JVMs at a time. `app` goes through these steps in order:
+`ci.yml` has two jobs that run side by side, `app` and `desktop`. A third, `build`, passes when both have passed, and is the check that `main` requires. `desktop` runs the `desktop` tests, two JVMs at a time. `desktop.yml` runs them again on the packages' own Java, on each system. `app` goes through these steps in order:
 
 1. The quick checks:
    - the generated Québec, Android, and iOS strings are current (`build_quebec_strings.py --check`, `build_android_strings.py --check`, `build_ios_strings.py --check`)

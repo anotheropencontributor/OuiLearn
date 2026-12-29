@@ -18,7 +18,6 @@
     <string name="action_done">Done</string>
     <string name="action_edit">Edit</string>
     <string name="action_listen">Listen</string>
-    <string name="action_stop_audio">Stop reading</string>
     <string name="action_scroll_down">Scroll down</string>
     <string name="action_more">More options</string>
     <string name="action_open_entry">Open full entry</string>
@@ -991,6 +990,11 @@
     <string name="settings_voice">Accent</string>
     <string name="voice_follow_region">Match my region (%1$s)</string>
     <string name="settings_speech_rate">Speed</string>
+    <string name="settings_speech_rate_help">For words, examples, and lessons.</string>
+    <string name="settings_text_rate">Speed for texts</string>
+    <string name="settings_text_rate_help">For texts read aloud, whole or one paragraph at a time.</string>
+    <string name="settings_text_rate_level">For texts read aloud, whole or one paragraph at a time. Until you choose a speed, they are as fast as words, and slower at A1 and A2.</string>
+    <string name="settings_text_rate_words">For texts read aloud, whole or one paragraph at a time. Until you choose a speed, they are as fast as words.</string>
     <string name="settings_test_voice">Test the voice</string>
     <string name="settings_add_voice">Add a French voice</string>
     <string name="settings_test_sound">Test sound</string>
@@ -1084,6 +1088,7 @@
     <string name="about_from_microsoft_store">Installed from the Microsoft Store</string>
     <string name="about_from_msi">Installed with the Windows installer (.msi)</string>
     <string name="about_from_portable">Portable version (.zip)</string>
+    <string name="about_from_portable_voice">Portable version with a voice (.zip)</string>
     <string name="about_from_dmg">Installed from the disk image (.dmg)</string>
     <string name="about_from_flatpak">Installed as a Flatpak</string>
     <string name="about_from_deb">Installed from the .deb package</string>
@@ -2140,9 +2145,14 @@
     <string name="listen_to_text">Listen to a text</string>
     <string name="listen_unfinished">Not finished yet</string>
     <string name="listen_tap">Tap any paragraph to hear it from there</string>
+    <string name="listen_tap_word">Tap a word for its meaning</string>
     <string name="listen_from_here">Listen from here</string>
     <string name="listen_whole">Listen to the whole text</string>
-    <string name="listen_slow">Slow</string>
+    <string name="listen_slower">Slower</string>
+    <string name="listen_faster">Faster</string>
+    <string name="listen_speed_help">Kept for every text. Words, examples, and lessons have their own speed in Settings.</string>
+    <string name="listen_place">Place in the text</string>
+    <string name="listen_continue">Continue listening</string>
     <string name="listen_pause">Pause</string>
     <string name="listen_previous">Previous paragraph</string>
     <string name="listen_next">Next paragraph</string>
@@ -2728,6 +2738,7 @@
     <string name="reading_tap_hint_click">Click a word for its meaning. Click the speaker to hear a paragraph.</string>
     <string name="note_word_hint_click">Put the cursor on a word to see what it means</string>
     <string name="listen_tap_click">Click any paragraph to hear it from there</string>
+    <string name="listen_tap_word_click">Click a word for its meaning</string>
     <string name="settings_folder_general_click">Language, your French, and reminders</string>
     <string name="settings_sounds_help_click">Soft sounds for right answers, finished lessons, and your daily goal</string>
     <string name="settings_reminder_help_open">A notification, only while OuiLearn is open, and only if you haven’t met your goal and cards are waiting</string>
@@ -2770,7 +2781,7 @@
     <string name="about_credit_sqlite">SQLite</string>
     <string name="about_credit_dbus">dbus-java and SLF4J, for reminders on Linux</string>
     <string name="about_credit_openjdk">OpenJDK runtime, bundled with the desktop app</string>
-    <string name="about_credit_siwis">SIWIS French Speech Synthesis Database: recordings behind the French voice on Linux</string>
+    <string name="about_credit_siwis">SIWIS French Speech Synthesis Database: recordings behind Siwis, the French voice that some versions of OuiLearn bring</string>
     <string name="about_credit_hifi_tts">Hi-Fi Multi-Speaker English TTS Dataset: recordings that voice was first trained on</string>
     <string name="about_credit_piper">Piper, which reads with that voice</string>
     <string name="about_credit_onnx">ONNX Runtime, which Piper runs on</string>

@@ -97,11 +97,12 @@ fun Modifier.selectableTextStop(parts: Boolean = false): Modifier {
 private fun Modifier.textStop(onStop: () -> Unit): Modifier {
     var stoppedAt by remember { mutableStateOf(false) }
     val tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)
+    val keys = LocalPageKeys.current
     return onFocusChanged {
         stoppedAt = it.isFocused
         if (it.isFocused) onStop()
     }
-        .drawBehind { if (stoppedAt) drawRoundRect(tint, cornerRadius = CornerRadius(4.dp.toPx())) }
+        .drawBehind { if (stoppedAt && keys?.byKeys != false) drawRoundRect(tint, cornerRadius = CornerRadius(4.dp.toPx())) }
         .semantics(mergeDescendants = true) {}
         .focusable()
 }

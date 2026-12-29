@@ -12,6 +12,7 @@
 package app.ouilearn.desktop
 
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
@@ -20,6 +21,7 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
@@ -31,6 +33,7 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
@@ -38,10 +41,12 @@ import androidx.compose.ui.test.withKeyDown
 import androidx.navigationevent.DirectNavigationEventInput
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import app.ouilearn.ui.EnglishChoice
+import app.ouilearn.data.RailSide
 import app.ouilearn.ui.Launch
 import kotlin.test.Test
 import kotlin.test.assertContains
 import kotlin.test.assertEquals
+import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
 
 /** The way through the whole app with the keyboard alone: where it stands after going back, and how it crosses to a page beside its list. */
@@ -270,7 +275,138 @@ class KeyboardWayTest {
         waitFor("2 of 7")
     }
 
-    private fun inApp(launch: Launch? = null, width: Int = 1440, tour: Boolean = false, test: DesktopComposeUiTest.() -> Unit) = withDesktopApp({ pastSetup(it).copy(firstDays = false, tutorialSeen = !tour) }, EnglishChoice.UK) { app ->
+    @Test
+    fun arrowsGoThroughTodayAndTheSidebar() = inApp {
+        waitFor("Conjugation")
+        fun arrow(key: Key, to: String) {
+            press(key)
+            assertContains(focused(), to)
+        }
+        arrow(Key.DirectionDown, "Study")
+        arrow(Key.DirectionRight, "Start the lesson")
+        arrow(Key.DirectionLeft, "Study")
+        arrow(Key.DirectionDown, "Conjugation")
+        arrow(Key.DirectionRight, "Le or la?")
+        arrow(Key.DirectionLeft, "Conjugation")
+        arrow(Key.DirectionLeft, "Today")
+        arrow(Key.DirectionDown, "Learn")
+        press(Key.DirectionRight)
+        waitUntilFocused("Conjugation")
+        press(Key.Enter)
+        waitFor("The A1 tenses")
+        waitFor("Start")
+        escape()
+        waitUntilFocused("Conjugation")
+    }
+
+    @Test
+    fun aClickEndsTheSelectionButNotTheWriting() = inApp {
+        waitFor("Conjugation")
+        press(Key.DirectionDown)
+        assertContains(focused(), "Study")
+        clickAt(860f, 360f)
+        assertEquals("", focused())
+        press(Key.DirectionDown)
+        assertTrue(focused().isNotEmpty() && "Study" !in focused(), focused())
+        press(Key.F, commandKey)
+        waitUntilFocused("Search")
+        val field = focused()
+        onNode(hasSetTextAction()).performTextInput("m")
+        clickAt(700f, 890f)
+        assertContains(focused(), field.substringBefore(","))
+    }
+
+    @Test
+    fun arrowsScrollALessonAndSelectNothing() = inApp {
+        click("Start the lesson")
+        waitFor("Practise (9 questions)")
+        fun tops() = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.Text)).fetchSemanticsNodes().map { it.positionInRoot.y }
+        val before = tops()
+        press(Key.DirectionDown)
+        press(Key.DirectionDown)
+        assertEquals("", focused())
+        assertNotEquals(before, tops())
+        press(Key.DirectionUp)
+        press(Key.DirectionUp)
+        // The list has kept a paragraph below that it didn't have at first.
+        assertTrue(tops().containsAll(before))
+    }
+
+    @Test
+    fun arrowsReachTheTabsUnderANarrowWindow() = inApp(width = 500) {
+        waitFor("Conjugation")
+        repeat(40) { if ("Today" !in focused()) press(Key.DirectionDown) }
+        assertContains(focused(), "Today")
+        press(Key.DirectionRight)
+        assertContains(focused(), "Learn")
+        press(Key.DirectionUp)
+        waitUntil("the page", timeoutMillis = 30_000) { focused().isNotEmpty() && "Learn" !in focused() }
+    }
+
+    @Test
+    fun arrowsWorkInADialogOpenedByAClick() = inApp {
+        click("Settings")
+        click("Interface language")
+        waitFor("Cancel")
+        press(Key.DirectionDown)
+        assertContains(focused(), "English")
+        press(Key.DirectionDown)
+        assertContains(focused(), "Français (France)")
+    }
+
+    @Test
+    fun tabGoesOnFromWhereAClickEndedTheSelection() = inApp {
+        waitFor("Conjugation")
+        tabTo("Conjugation")
+        clickAt(860f, 360f)
+        assertEquals("", focused())
+        press(Key.Tab)
+        assertContains(focused(), "Le or la?")
+    }
+
+    @Test
+    fun arrowsReachTheTabsOnTheRight() = inApp(tabs = RailSide.Right) {
+        waitFor("Conjugation")
+        press(Key.DirectionDown)
+        repeat(5) { if ("Today" !in focused()) press(Key.DirectionRight) }
+        assertContains(focused(), "Today")
+        press(Key.DirectionDown)
+        assertContains(focused(), "Learn")
+        press(Key.DirectionLeft)
+        waitUntil("the page", timeoutMillis = 30_000) { focused().isNotEmpty() && "Learn" !in focused() }
+    }
+
+    @Test
+    fun arrowsComeBackFromTheFiltersAndTheTabsToTheWords() = inApp(Launch.LookUp("ma")) {
+        waitForRow("maison, ")
+        press(Key.DirectionDown)
+        val first = focused()
+        press(Key.DirectionUp)
+        assertContains(focused(), "Filters")
+        press(Key.DirectionDown)
+        assertEquals(first, focused())
+        press(Key.DirectionLeft)
+        assertContains(focused(), "Today")
+        press(Key.DirectionDown)
+        assertContains(focused(), "Learn")
+    }
+
+    /** Or Space would play the next word's sound, and not show its answer. */
+    @Test
+    fun aGradeEndsTheSelectionOnTheCard() = inApp(Launch.Study) {
+        waitFor("Show answer")
+        press(Key.Spacebar)
+        waitUntil("the grades", timeoutMillis = 30_000) { !shows("Show answer") }
+        press(Key.DirectionDown)
+        assertTrue(focused().isNotEmpty())
+        press(Key.Three)
+        waitFor("Show answer")
+        assertEquals("", focused())
+        press(Key.Spacebar)
+        waitUntil("the grades", timeoutMillis = 30_000) { !shows("Show answer") }
+    }
+
+    private fun inApp(launch: Launch? = null, width: Int = 1440, tour: Boolean = false, tabs: RailSide = RailSide.Left, test: DesktopComposeUiTest.() -> Unit) = withDesktopApp({ pastSetup(it).copy(firstDays = false, tutorialSeen = !tour, railSide = tabs) }, EnglishChoice.UK) { app ->
         runDesktopComposeUiTest(width = width, height = 900) {
             setContent {
                 val dispatcher = LocalNavigationEventDispatcherOwner.current!!.navigationEventDispatcher
@@ -282,6 +418,11 @@ class KeyboardWayTest {
             }
             test()
         }
+    }
+
+    private fun DesktopComposeUiTest.clickAt(x: Float, y: Float) {
+        onAllNodes(isRoot()).onFirst().performMouseInput { click(Offset(x, y)) }
+        waitForIdle()
     }
 
     private fun DesktopComposeUiTest.press(key: Key, with: Key? = null) {

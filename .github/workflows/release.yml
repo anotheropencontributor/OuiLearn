@@ -34,7 +34,6 @@ jobs:
       build: ${{ steps.check.outputs.build }}
       tag: ${{ steps.check.outputs.tag }}
       version: ${{ steps.check.outputs.version }}
-      sha: ${{ steps.check.outputs.sha }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -146,10 +145,10 @@ jobs:
             echo "build=true"
             echo "tag=$tag"
             echo "version=$version"
-            echo "sha=$sha"
           } >> "$GITHUB_OUTPUT"
 
-  # The desktop installers and Flatpak, built from the same commit by the Desktop packages workflow.
+  # The desktop installers and Flatpak, built from the same commit by the Desktop packages workflow. That is
+  # the run's own commit in every job. It isn't handed on by the job above, which CodeQL takes for untrusted.
   desktop:
     needs: check
     if: needs.check.outputs.build == 'true'
@@ -157,7 +156,7 @@ jobs:
       contents: read
     uses: ./.github/workflows/desktop.yml
     with:
-      ref: ${{ needs.check.outputs.sha }}
+      ref: ${{ github.sha }}
       fresh: true
 
   # The unsigned iPhone and iPad app, built on a Mac by the iOS package workflow from the same commit.
@@ -168,7 +167,7 @@ jobs:
       contents: read
     uses: ./.github/workflows/ios-ipa.yml
     with:
-      ref: ${{ needs.check.outputs.sha }}
+      ref: ${{ github.sha }}
       fresh: true
 
   # The APK and app bundle, unsigned, built while the desktop packages build. This runs the tests and
@@ -183,7 +182,6 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ needs.check.outputs.sha }}
           persist-credentials: false
 
       - uses: ./.github/actions/android
@@ -275,11 +273,10 @@ jobs:
     env:
       TAG: ${{ needs.check.outputs.tag }}
       VERSION: ${{ needs.check.outputs.version }}
-      SHA: ${{ needs.check.outputs.sha }}
+      SHA: ${{ github.sha }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ needs.check.outputs.sha }}
           persist-credentials: false
 
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -307,17 +304,18 @@ jobs:
           cp android-release/app-release.aab "StoreUpload-OuiLearn-GooglePlay-${TAG}.aab"
           cp ios-app/OuiLearn.ipa "StoreUpload-OuiLearn-iOS-${TAG}.ipa"
           take() {
-            mapfile -t found < <(find desktop-packages -type f -name "*.$1")
-            if [ "${#found[@]}" -ne 1 ]; then echo "::error::Expected one .$1 file, found ${#found[@]}"; exit 1; fi
+            mapfile -t found < <(find desktop-packages -type f -name "$1")
+            if [ "${#found[@]}" -ne 1 ]; then echo "::error::Expected one $1 file, found ${#found[@]}"; exit 1; fi
             cp "${found[0]}" "$2"
           }
-          take deb "OuiLearn-Linux-${TAG}-amd64.deb"
-          take rpm "OuiLearn-Linux-${TAG}-x86_64.rpm"
-          take flatpak "OuiLearn-Linux-${TAG}.flatpak"
-          take msi "OuiLearn-Windows-${TAG}.msi"
-          take zip "OuiLearn-Windows-portable-${TAG}.zip"
-          take msix "StoreUpload-OuiLearn-MicrosoftStore-${TAG}.msix"
-          take dmg "OuiLearn-macOS-${TAG}-arm64.dmg"
+          take "*.deb" "OuiLearn-Linux-${TAG}-amd64.deb"
+          take "*.rpm" "OuiLearn-Linux-${TAG}-x86_64.rpm"
+          take "*.flatpak" "OuiLearn-Linux-${TAG}.flatpak"
+          take "*.msi" "OuiLearn-Windows-${TAG}.msi"
+          take OuiLearn-portable.zip "OuiLearn-Windows-portable-${TAG}.zip"
+          take OuiLearn-portable-with-voice.zip "OuiLearn-Windows-portable-with-voice-${TAG}.zip"
+          take "*.msix" "StoreUpload-OuiLearn-MicrosoftStore-${TAG}.msix"
+          take "*.dmg" "OuiLearn-macOS-${TAG}-arm64.dmg"
 
       # docs/INSTALL.md and its French version as web pages with their pictures inside, to download
       # with the packages.
@@ -360,7 +358,8 @@ jobs:
           | Linux, any distribution | [OuiLearn-Linux-$TAG.flatpak]($get/OuiLearn-Linux-$TAG.flatpak) |
           | Debian 13, Ubuntu 24.04 or later | [OuiLearn-Linux-$TAG-amd64.deb]($get/OuiLearn-Linux-$TAG-amd64.deb) |
           | Fedora | [OuiLearn-Linux-$TAG-x86_64.rpm]($get/OuiLearn-Linux-$TAG-x86_64.rpm) |
-          | Windows, without installing | [OuiLearn-Windows-portable-$TAG.zip]($get/OuiLearn-Windows-portable-$TAG.zip) |
+          | Windows, without installing | [OuiLearn-Windows-portable-$TAG.zip]($get/OuiLearn-Windows-portable-$TAG.zip), which reads aloud with the French voice you add to Windows |
+          | Windows, without installing, French voice included | [OuiLearn-Windows-portable-with-voice-$TAG.zip]($get/OuiLearn-Windows-portable-with-voice-$TAG.zip), a larger download with a natural voice from France |
 
           The Microsoft Store copy keeps its own progress, apart from a copy installed from the \`.msi\` or run from the portable \`.zip\`.
 
@@ -407,7 +406,8 @@ jobs:
           ipa="StoreUpload-OuiLearn-iOS-${TAG}.ipa"
 
           files=("$apk" "$aab" OuiLearn-Linux-"${TAG}"-amd64.deb OuiLearn-Linux-"${TAG}"-x86_64.rpm OuiLearn-Linux-"${TAG}".flatpak
-            OuiLearn-Windows-"${TAG}".msi OuiLearn-Windows-portable-"${TAG}".zip StoreUpload-OuiLearn-MicrosoftStore-"${TAG}".msix
+            OuiLearn-Windows-"${TAG}".msi OuiLearn-Windows-portable-"${TAG}".zip OuiLearn-Windows-portable-with-voice-"${TAG}".zip
+            StoreUpload-OuiLearn-MicrosoftStore-"${TAG}".msix
             OuiLearn-macOS-"${TAG}"-arm64.dmg "$ipa")
           prerelease=false
           case "$VERSION" in *-*)

@@ -124,6 +124,7 @@ fun Modifier.keepsScrollArrowOff(): Modifier = composed {
  * on under the tabs. With [endsBare] the content has no padding under it, so the fade and the bar show
  * for anything hidden, not only for more than [MinOverflow].
  */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun ScrollCueBox(
     state: ScrollState,
@@ -183,8 +184,10 @@ fun ScrollCueBox(
     val bar = rememberScrollBarShown(state) { state.value }
     val onPage = rememberPageList(state, bar) { Scrollbar(state) }
     val keys = rememberPageKeyArea(state)
-    Box(modifier = boxMod.pageList(onPage).pageKeyArea(keys).then(if (mouse) Modifier.watchesScrollBar(bar) else Modifier)) {
-        CompositionLocalProvider(LocalKeptClear provides kept) { content() }
+    // A page can give its field the focus as it opens, and stays where it is until a key is pressed.
+    val clear = rememberClearOfFades(bottomInset, afterKeys = true)
+    Box(modifier = boxMod.pageList(onPage).pageKeyArea(keys).watchesPresses(clear).then(if (mouse) Modifier.watchesScrollBar(bar) else Modifier)) {
+        CompositionLocalProvider(LocalKeptClear provides kept, LocalBringIntoViewSpec provides clear) { content() }
         TopScrollFade(scrolled, fadeColor)
         if (mouse && onPage?.showsOwnBar != false) ShownScrollBar(bar) { Scrollbar(state) }
         BottomScrollFade(
@@ -205,13 +208,12 @@ fun ScrollCueBox(
 }
 
 /**
- * Brings what the Tab key goes to out from under the fades of a list, and not only just into it, where it
- * was the palest thing there. A press gives focus too, and then the list has to stay where it is: moved
- * from under the finger or the mouse, what was pressed never gets its click.
+ * Brings what the Tab key and the arrows go to out from under the fades and the floating tabs, and not only
+ * just into the list, where it was the palest thing there. A press gives focus too, and then the list has to
+ * stay where it is: moved from under the finger or the mouse, what was pressed never gets its click.
  */
 @OptIn(ExperimentalFoundationApi::class)
-private class ClearOfFades(private val usual: BringIntoViewSpec, private val above: Float, private val below: Float) : BringIntoViewSpec {
-    var pressed = false
+private class ClearOfFades(val usual: BringIntoViewSpec, private val above: Float, private val below: Float, var pressed: Boolean) : BringIntoViewSpec {
 
     override fun calculateScrollDistance(offset: Float, size: Float, containerSize: Float): Float {
         // What is as tall as the list has no room to give.
@@ -222,11 +224,12 @@ private class ClearOfFades(private val usual: BringIntoViewSpec, private val abo
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun rememberClearOfFades(bottomInset: Dp): ClearOfFades {
-    val usual = LocalBringIntoViewSpec.current
+private fun rememberClearOfFades(bottomInset: Dp, afterKeys: Boolean = false): ClearOfFades {
+    // A dialog is inside the page it opened from, whose fades and tabs aren't over it.
+    val usual = LocalBringIntoViewSpec.current.let { if (it is ClearOfFades) it.usual else it }
     val density = LocalDensity.current
     return remember(usual, density, bottomInset) {
-        with(density) { ClearOfFades(usual, FADE_ROOM.toPx(), (FADE_ROOM + bottomInset).toPx()) }
+        with(density) { ClearOfFades(usual, FADE_ROOM.toPx(), (FADE_ROOM + bottomInset).toPx(), pressed = afterKeys) }
     }
 }
 

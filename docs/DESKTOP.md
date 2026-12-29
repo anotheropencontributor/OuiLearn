@@ -9,7 +9,7 @@ Each release on GitHub has the desktop packages next to the Android APK. They ar
 - a Flatpak for any Linux distribution
 - a `.deb` and an `.rpm` for 64-bit PCs
 - an `.msi` for Windows, which installs without administrator rights
-- a portable Windows `.zip`
+- two portable Windows `.zip`s, one of them with a French voice
 - a `.dmg` for Macs with Apple silicon
 
 The packages are not signed, so Windows and macOS ask once whether to trust them. [INSTALL.md](INSTALL.md) ([in French](INSTALL.fr.md)) has the steps for each system, including those warnings, updating, and uninstalling. Each release also carries the guide as a web page. Test builds of a pull request are on its **Desktop packages** run in the Actions tab, under Artifacts, with the build's own file names.
@@ -47,7 +47,7 @@ The first time, OuiLearn opens maximised, with the taskbar or the Dock still in 
 
 The title names the open page, such as "Browse – OuiLearn". On a Mac it leaves out the app's name, which the menu bar has.
 
-The app follows the computer between light and dark while it runs, on Linux through the desktop portal (`SystemColors`). The menu bar takes the app's own colours on Linux and Windows (`MenuLook`), and on Windows its font is the one Windows gives its menus. A Mac draws its title bar and file panels to match the theme in Settings, and a theme picked there reaches them at the next start.
+The app follows the computer between light and dark while it runs, on Linux through the desktop portal (`SystemColors`). A Mac draws its title bar and file panels to match the theme in Settings, and a theme picked there reaches them at the next start.
 
 The window has the colour of its pages from the moment it opens (`AppWindow`). Java would leave it grey, and Skiko has the system leave alone the part it draws on, which on Linux shows black until the first page is drawn. So there `LinuxCanvas` has the system clear that part while the window opens, or comes back from the taskbar or the tray. Once the page is drawn it no longer does, since that would make the window flicker while it is resized. It uses parts of Java that the packages open to it (`linuxCanvas` in `desktop/build.gradle.kts`).
 
@@ -67,7 +67,21 @@ A wide window shows more at once, the same way a tablet does. [Wide screens](FEA
 | Window, on a Mac only | Minimise and Zoom |
 | Help | Keyboard shortcuts, the tour, and About |
 
-Alt and a menu's first letter open that menu. On a Mac, About, Settings, and Quit are in the OuiLearn menu, and the menu of the icon in the Dock has Study now and Search.
+On Linux and Windows the app draws the bar and its menus itself, above the pages (`AppMenuBar.kt`). Java's own menus each open as a small window, which showed white for a moment before it was drawn. The bar has the app's font and colours, grows with **App size**, and has the colour of the sidebar where there is one. The entries are listed once, in `AppMenus.kt`, for this bar and for the Mac's.
+
+| Keys, on Linux and Windows | What they do |
+| --- | --- |
+| Alt and a menu's letter | Open that menu. The letters are underlined while Alt is down, or always if Windows is set to do so |
+| F10 | Open the first menu, or close the open one |
+| Alt pressed and released alone | Mark the first menu without opening it |
+| Left and Right | The menu before or after |
+| Up, Down, Home, and End | Go through the menu |
+| Enter or Space | Choose the marked entry |
+| Esc, Tab, or Alt | Close the menu |
+
+The bar never takes the keyboard focus. It sees each key before the page does and keeps those it uses, so the page has its place, or its text field, as it was once the menu closes. A shortcut with Ctrl or Alt closes the menu and works as usual. While a dialog or a panel is over the page, the bar waits under it, and the shortcuts still work.
+
+On a Mac, About, Settings, and Quit are in the OuiLearn menu, and the menu of the icon in the Dock has Study now and Search.
 
 | Keys | On a Mac | What they do |
 | --- | --- | --- |
@@ -77,10 +91,13 @@ Alt and a menu's first letter open that menu. On a Mac, About, Settings, and Qui
 | Ctrl / or F1 | ⌘ / | The list of every shortcut |
 | Esc, Alt Left, or the mouse's back button | Esc, ⌘ [, or the mouse's back button | Close a panel or dialog, or else go back |
 | Tab, Shift Tab | The same | The next or the previous button, row, or field |
+| The arrows | The same | The next button, tile, or row in that direction, or a little further down or up the page |
 | F6 | The same | From a list to the page beside it, and back |
 | Shift F10, or the menu key | Shift F10 | The menu of a right-click |
 | Page Up and Page Down | The same | Scroll by a screen |
 | Home and End, or Ctrl Home and Ctrl End | Home and End, or ⌘ ↑ and ⌘ ↓ | Go to the top or the end |
+
+The arrows also go from the page to the tabs beside it and back. They aren't in the app's own list of shortcuts.
 
 A frame shows which button or row the keyboard is on, and a click with the mouse takes it away. A page left with the keyboard has it in the same place when you come back.
 
@@ -123,15 +140,23 @@ On Linux and Windows, clicking a notification opens OuiLearn (on Linux through t
 
 ### Speech
 
-The Linux packages bring a French voice. On Windows and a Mac, speech uses the computer's own voices. When there is no French voice, nothing is read. **Listen** on a text and **Settings** then say how to add one, and a button opens the system's settings (`ComputerSettings`). When a word can't be read, a message says so once each time the app is opened.
+The Linux packages bring a French voice, and so does one of the two portable Windows versions. Otherwise, speech on Windows and a Mac uses the computer's own voices. When there is no French voice, nothing is read. **Listen** on a text and **Settings** then say how to add one, and a button opens the system's settings (`ComputerSettings`). When a word can't be read, a message says so once each time the app is opened.
 
 | System | Voices |
 | --- | --- |
 | Linux | Siwis, a natural voice from France, for either accent. No free Québec voice of good quality was found. **Voice** in **Settings > Audio and sound** changes to the computer's own voice, and is there only where the computer can read French (`Settings.computerVoice`, which stays out of backups). If that voice fails, Siwis reads. The computer's voice is the one Speech Dispatcher picks, or eSpeak NG, which sounds robotic. [Pied](https://pied.mikeasoft.com), for example, adds one to the whole computer. Speech Dispatcher gives such a voice its text in Latin-1, so OuiLearn writes œ as oe for it. If Siwis doesn't work, Speech Dispatcher reads, or eSpeak NG where Speech Dispatcher isn't installed, doesn't start, or lists no French voice. The Flatpak can't reach the computer's own voices, so it has no **Voice** setting, and brings eSpeak NG for when Siwis doesn't work |
 | macOS | The French voices, such as Thomas for France and Amélie for Québec, when they are installed. One downloaded in a better quality (Premium or Enhanced) comes first. The robotic ones macOS 13 added, such as Eddy and Flo, are used only when there is no other |
-| Windows | The Windows speech voices, once a French one is added. An installer can't bring one: an MSIX package installs only itself, and the MSI asks for no administrator. The Québec voices are in Windows' newer list (OneCore), which the app asks when the older one has none for the accent |
+| Windows | The Windows speech voices, once a French one is added. An installer can't bring one: an MSIX package installs only itself, and the MSI asks for no administrator. The Québec voices are in Windows' newer list (OneCore), which the app asks when the older one has none for the accent. In the portable version with a voice, Siwis reads, as on Linux, and **Voice** changes to the Windows voice where there is a French one. If one of the two fails, the other reads |
 
-`desktop/packaging/french-voice` makes the Linux voice. `build.sh` builds [Piper](https://github.com/OHF-Voice/piper1-gpl), which reads with Siwis, and `french-voice.cpp`, the program the app calls: `ouilearn-french-voice <speed>`, with the text on its input. It plays through PulseAudio, which PipeWire stands in for on most systems. It exits with 0 once it has read, with 4 when it can't play sound, and with anything else when the voice doesn't work. In both cases the computer's own voice reads, after a 4 only that one text, since eSpeak NG can also play without PulseAudio. The packages keep it in the `french-voice` folder of the app's resources. A build without that folder reads with the computer's own voices.
+`desktop/packaging/french-voice` makes the voice. `build.sh` builds [Piper](https://github.com/OHF-Voice/piper1-gpl), which reads with Siwis, and `french-voice.cpp`, the program the app calls: `ouilearn-french-voice <speed>`, with the text on its input. At a speed of 1 it reads a little slower than Siwis was recorded and rests a quarter of a second longer between sentences (`PACE` and `REST`), so a text takes about as long as on an Android phone. Siwis stretches only speech and not its pauses, so `length_scale` makes up for that. eSpeak NG gets 145 words a minute at a speed of 1 for the same reason. On Linux it plays through PulseAudio, which PipeWire stands in for on most systems. With `raw` after the speed, it writes the sound to its output instead, for checks where there is no sound card. It exits with 0 once it has read, with 4 when it can't play sound, and with anything else when the voice doesn't work. In both cases the computer's own voice reads, after a 4 only that one text, since eSpeak NG can also play without PulseAudio. The packages keep it in the `french-voice` folder of the app's resources. A build without that folder reads with the computer's own voices.
+
+`build.sh <folder> windows` makes the same for Windows, on Linux with MinGW-w64:
+
+- The program moves to its own folder and opens its files from there by their plain names, so the folder's path can have any letters.
+- ONNX Runtime is built from its source, with the changes MSYS2 makes for MinGW-w64. Microsoft's own build sends events about its use to Microsoft where Windows allows that. Any build made with Visual C++ also needs Microsoft's runtime libraries, which can't be shipped beside a program under the GPL.
+- Building ONNX Runtime takes most of half an hour, so `onnxruntime-windows.sh` does that part by itself and `french-voice.yml` keeps the result in GitHub's cache. Pull requests build it again only when that script or `windows.cmake` changes. A release never takes the kept files, and builds its own beside the installers.
+- `onnxruntime-windows.sha256` lists the files that the script makes, which are the same each time. The workflow warns when they differ.
+- The script stops if a library is needed that neither comes along nor is part of Windows.
 
 ### Clock and time zone
 
@@ -156,7 +181,7 @@ The desktop app is the `desktop` module. It needs the same JDK and Android SDK a
 ```sh
 ./gradlew :desktop:run                               # run it
 ./gradlew :desktop:jvmTest                           # its tests, with -Pouilearn.desktopTestForks=2 in less time and more memory
-./gradlew :desktop:runtimeTest                       # the same tests on the Java runtime the packages bundle
+./gradlew :desktop:runtimeTest                       # the same tests on the Java runtime the packages bundle, or half of them with -Pouilearn.testPart=1/2
 ./gradlew :desktop:packageDistributionForCurrentOS   # .deb and .rpm, .msi or .dmg for this system
 ./gradlew :desktop:createDistributable               # the app folder the Flatpak is built from
 ./gradlew :desktop:msixLayout                        # on Windows, the Microsoft Store package's folder
@@ -171,7 +196,8 @@ The module is in `desktop/src/jvmMain/kotlin/app/ouilearn/desktop`. It takes the
 | `Main.kt` | Finds the data folder (`DataFolder`), makes sure no other copy has it open (`SingleInstance`), and opens the window |
 | `DesktopStart.kt`, `StartProblemPage.kt` | Opens the learner's data, and shows a window when that can't be done: the disk is full, the database is damaged or from a newer version, the folder can't be used or locked, the computer runs no programs from the temporary folder and the data folder, or it refuses SQLite's library |
 | `DesktopContainer.kt` | The desktop's `AppServices`: the database, the settings, and the small `.json` files |
-| `DesktopWindow.kt` | The window with its menu bar, tray icon (`DesktopTray`, and `StatusNotifierTray` on Linux), and saved place (`WindowPlace`) |
+| `AppMenus.kt`, `AppMenuBar.kt` | What is in the menus, and the bar that Linux and Windows show them in |
+| `DesktopWindow.kt` | The window with its tray icon (`DesktopTray`, and `StatusNotifierTray` on Linux), and saved place (`WindowPlace`) |
 | `SkiaLayers.kt`, `LinuxCanvas.kt`, `ScreenRate.kt` | What Skia draws the pages on: the time its animations run by, its colour while the window opens, and the rate of a Linux screen |
 | `DesktopSpeaker.kt`, `DesktopSounds.kt`, `DesktopReminders.kt`, `DesktopBackups.kt` | What Android's own services do on a phone. Reminders go out through `Notifier` |
 | `Languages.kt` | The interface language and spelling, applied through Java's default locale. It always has a country (`fr-FR`), because Java takes the first day of the week from it |
@@ -184,8 +210,13 @@ The module is in `desktop/src/jvmMain/kotlin/app/ouilearn/desktop`. It takes the
 
 - the installers
 - the portable Windows zip, which is the app folder from `createDistributable` with a launcher that sets `ouilearn.data` to the `data` folder beside it
+- the portable Windows zip with a voice, which is that zip with the `french-voice` folder and its own mark added
 - the Microsoft Store package (see [MICROSOFT_STORE.md](MICROSOFT_STORE.md))
 - the Flatpak bundle, from `desktop/packaging/flatpak`, with eSpeak NG to fall back on
+
+The desktop tests run beside the packages, on the runtime they bundle, in the **Tests** jobs: two for each system, with half of the test classes each. Packages can therefore be on a run whose tests failed. A release can't be saved from such a run.
+
+The job **Open the Mac app** takes the finished app out of the `.dmg`, opens it, and waits for its first page, its database, and SQLite's library from inside the app.
 
 It runs on every pull request that changes the desktop app or the Gradle build files, on demand, and for each release. For a release, the Release workflow runs it on the release's commit and attaches the files, renamed after the release tag, to the draft.
 
@@ -197,6 +228,7 @@ The launcher of each package names it in the `ouilearn.package` property, for Ab
 | `.dmg` | `dmg` | `createDistributableImpl` on a Mac. Changing the launcher later would break the app's signature |
 | Flatpak | `flatpak` | The build commands in `desktop/packaging/flatpak` |
 | Portable Windows zip | `portable` | The Desktop packages workflow |
+| Portable Windows zip with a voice | `portable-voice` | The same, when it adds the voice |
 | Microsoft Store | `msix` | `msixLayout` |
 
 Each package carries the GNU GPL v3 and the third-party notices (`LICENSE` and `NOTICE.md`) in the `resources` folder of its app folder. The Flatpak also has them under `/app/share/licenses`.
@@ -205,13 +237,15 @@ The `.rpm` keeps OuiLearn in the applications menu through an update, which take
 
 The same task makes the menu entry of both packages from the Flatpak's file, so all three have the same names, French texts, and search words. It packs the `.rpm` with zstd. It also has them recommend PulseAudio's library, which the French voice plays through, the voices to fall back on (Speech Dispatcher or eSpeak NG), and GTK 3.
 
-On Linux the launcher limits Java's heap to 768 MB and has Java and the system's allocator hand back what is free while the app rests (`linuxMemory`). SQLite's library unpacks itself into the temporary folder at each start, and Windows can't delete it while it is in use, so the app deletes there what earlier starts left (`OldLibraries.kt`).
+On Linux the launcher limits Java's heap to 768 MB and has Java and the system's allocator hand back what is free while the app rests (`linuxMemory`).
+
+SQLite's library is a file of its own in each package, in the `sqlite` folder of the app's resources. The Gradle task `sqliteLibrary` takes the one for the system out of the driver's `.jar`, where the driver would unpack it into the temporary folder at each start. If the file is missing or the computer refuses it, the app lets the driver do that after all (`SqliteLibrary` in `DesktopStart.kt`). On Windows, such copies stay behind, also those of 2.1.1 and earlier, and the app deletes them (`OldLibraries.kt`).
 
 Each package carries its own Java runtime, with only the modules listed in `runtimeModules` in `desktop/build.gradle.kts`, not the whole JDK. The Desktop packages workflow builds with the newest Temurin 21 that Adoptium offers, not the runner's own copy, so a package has Java's security fixes up to the day it was built. The workflow fails if the download has no valid Adoptium signature, or while Adoptium's download service is down.
 
 - `./gradlew :desktop:suggestRuntimeModules` lists the modules jdeps finds in the app and its libraries. The list adds the ones reached only at run time, such as French locale data and the bridge screen readers use on Windows.
 - Of the locale data in `jdk.localedata`, it keeps English and French in every region (`runtimeLocales`, jlink's `--include-locales`). That is about 25 MB less than all of it. A new interface language goes there too.
-- A missing module fails only when the app reaches it. So the Desktop packages workflow runs `runtimeTest` on each system before packaging: the desktop tests, including `RuntimeModulesTest`, on a runtime linked from the same list. Add a module there when a new library or Java API needs one.
+- A missing module fails only when the app reaches it. So the Desktop packages workflow runs `runtimeTest` on each system: the desktop tests, including `RuntimeModulesTest`, on a runtime linked from the same list. Add a module there when a new library or Java API needs one.
 
 The version is the Android app's. The desktop build reads `versionName` and `versionCode` from `app/build.gradle.kts`, and the About screen shows the same version. Each system has its own rules for version numbers:
 
@@ -219,3 +253,12 @@ The version is the Android app's. The desktop build reads `versionName` and `ver
 - macOS doesn't accept a version starting with 0. A Mac app is updated by dragging the new one over it, which compares no versions. So on a Mac the version drops any suffix, and the build number is the Android `versionCode`: 1.0.0-rc.18 showed as 1.0.0 (21), and 1.0.0 as 1.0.0 (22).
 - The Linux packages keep the full version and write a pre-release's suffix after a tilde (1.0.0~rc.18), which sorts it before the release itself.
 - The Microsoft Store takes four numbers, the first not 0 and the last 0, so its package keeps the version's first two numbers and carries the `versionCode` in the third: 1.2.0 is 1.2.25.0, and 2.1.0 is 2.1.30.0.
+
+### The class archive
+
+The `.deb`, the `.rpm`, and the Flatpak have a file `classes.jsa` beside the `.jar` files. It holds the app's classes as Java has them in memory, read and checked (Java calls this class data sharing). With it the first page shows in about half the time, for about 100 MB more on the disk and 21 MB more in the download. It takes the place of what Java would otherwise build in memory, so the app needs about as much memory as without it.
+
+- `desktop/packaging/class-archive.sh` makes it, in about half a minute. It opens the app folder on a display of its own, notes the classes that are loaded, and has Java write them out. The Desktop packages workflow runs it before it makes the packages. A package made without it only starts more slowly.
+- Java takes the archive only with the same Java and the same `.jar` files, at the path they had when it was made: `/opt/ouilearn`, or `/app/lib/ouilearn` in the Flatpak. Otherwise it starts without. The launcher also has Java check the archive's sums first (`-XX:+VerifySharedSpaces`), which takes less than a tenth of a second, because a damaged archive would crash it.
+- `desktop/packaging/check-start.sh` starts an installed copy, and fails if Java doesn't take the archive or SQLite's library isn't the packaged one. The workflow runs it on all three packages.
+- Windows and the Mac have none. Someone can put the app in any folder there, so an archive made beforehand wouldn't fit.

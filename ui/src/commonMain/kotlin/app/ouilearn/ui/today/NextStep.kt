@@ -257,7 +257,8 @@ data class TodaySteps(val next: Step?, val resume: Step?, val others: List<Step>
  * what was being written when the app closed, then what the learner chose today, then something
  * unfinished, then the first step left of the routine's [plan], then on the first day [back] a very short
  * text, then the lesson or the text that fits. A step for any lesson or text is for the one that fits.
- * After the routine's lesson of the day no other is suggested, and no other text after its text.
+ * After the routine's lesson of the day no other is suggested, and no other text after its text. A drill it
+ * had today isn't either. Only once every drill is done does another text or lesson come round.
  * On a [wide] window what is unfinished stands under Continue, so it is not the next step as well.
  * Nothing done or read is ever unfinished, and nothing is named twice.
  */
@@ -311,7 +312,9 @@ fun todaySteps(ui: StepsUi, wide: Boolean, back: BackFromBreak? = null, plan: Da
         .filter { it.level == level && it.minutes <= SHORT_MINUTES && it.id !in read }
         .let { texts -> if (mostKnown.isNotEmpty()) texts.firstOrNull() else texts.getOrNull(ui.day.mod(texts.size.coerceAtLeast(1))) }
     val ofRoutine = plan.left.firstNotNullOfOrNull(::planned)
-    val suggestion = ofRoutine ?: short?.let { Step.ToText(it, short = true) } ?: byTurns.firstOrNull() ?: Step.ToDrill(drill)
+    val undone = (listOf(drill, otherDrill(drill)) + PhraseKind.entries.map { Drill(it.routineKind) }).filter { it.kind !in plan.done }
+    val suggestion = ofRoutine ?: short?.let { Step.ToText(it, short = true) } ?: byTurns.firstOrNull()
+        ?: undone.firstOrNull()?.let { Step.ToDrill(it) } ?: text() ?: nextLesson?.let { Step.ToLesson(it) } ?: Step.ToDrill(drill)
 
     val chosen = ui.chosen?.let { choice ->
         when (choice.kind) {
@@ -342,7 +345,7 @@ fun todaySteps(ui: StepsUi, wide: Boolean, back: BackFromBreak? = null, plan: Da
         again,
         (unfinishedLesson + fitting.map { Step.ToLesson(it) }).firstOrNull { it.key !in shown },
         (unfinishedTexts + listOfNotNull(text(), text(after = 1))).firstOrNull { it.key !in shown },
-        Step.ToDrill(drill).takeIf { it.key !in shown } ?: Step.ToDrill(otherDrill(drill)).takeIf { it.key !in shown },
+        (undone + drill + otherDrill(drill)).map { Step.ToDrill(it) }.firstOrNull { it.key !in shown },
     )
     // The lesson that fits may be the one left halfway, which it says wherever it shows.
     val named = if (next is Step.ToLesson && next.lesson.id == leftLesson?.id) next.copy(unfinished = true) else next
@@ -630,16 +633,16 @@ internal fun NextPanel(
             Text(text.title, style = usual.copy(fontSize = size), modifier = Modifier.semantics { heading() })
             text.line?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
             text.why?.takeIf { !tight }?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
-            val reading = (step as? Step.ToText)?.text
+            val reading = step as? Step.ToText
             if (reading != null && opening is Opening.Lines) {
                 BoxWithConstraints(Modifier.padding(top = Spacing.m)) {
-                    Quote(wholeWords(quoteFrom(reading, opening.count), opening.count, maxWidth), opening.count)
+                    Quote(wholeWords(quoteFrom(reading.text, opening.count, at = reading.at), opening.count, maxWidth), opening.count)
                 }
             }
             if (headed && reading != null && opening == Opening.Fill) {
                 BoxWithConstraints(Modifier.weight(1f).noHeightOfItsOwn().padding(top = Spacing.m)) {
                     val lines = with(LocalDensity.current) { (maxHeight / ExampleStyle.lineHeight.toDp()).toInt() }
-                    if (lines > 0) Quote(wholeWords(quoteFrom(reading, lines, whole = lines > 1), lines, maxWidth), lines)
+                    if (lines > 0) Quote(wholeWords(quoteFrom(reading.text, lines, whole = lines > 1, at = reading.at), lines, maxWidth), lines)
                 }
             } else if (headed) Spacer(Modifier.weight(1f))
             if (short) Gap(Spacing.s, Spacing.s, Spacing.l) else Spacer(Modifier.height(Spacing.m))
@@ -852,9 +855,15 @@ private fun Quote(quote: String, lines: Int, modifier: Modifier = Modifier) {
     )
 }
 
-/** The start of [text] where [lines] of it show: the [whole] of it to cut off, or one good line where there is little room. */
-private fun quoteFrom(text: ReadingText, lines: Int, whole: Boolean = lines > QUOTE_LINES): String =
-    if (whole) text.paragraphs.joinToString("\n") { it.fr } else oneLine(text)
+/**
+ * The start of [text] where [lines] of it show: the [whole] of it to cut off, or one good line where there is
+ * little room. A text left halfway starts [at] the paragraph where the learner stopped.
+ */
+internal fun quoteFrom(text: ReadingText, lines: Int, whole: Boolean = lines > QUOTE_LINES, at: ReadingPosition? = null): String = when {
+    whole -> text.paragraphs.drop(paragraphOf(text, at)).joinToString("\n") { it.fr }
+    at != null -> placeIn(text, at)
+    else -> oneLine(text)
+}
 
 /** The part of [quote] that fits on [lines] in a [Quote] of this [width], ending on a whole word. The system cuts inside one. */
 @Composable
@@ -916,10 +925,11 @@ internal fun oneLine(text: ReadingText): String =
 private val ONE_LINE = 20..40
 
 /** What the learner was reading: the start of the paragraph they stopped at. */
-internal fun placeIn(text: ReadingText, at: ReadingPosition?): String {
+internal fun placeIn(text: ReadingText, at: ReadingPosition?): String = firstSentences(text.paragraphs[paragraphOf(text, at)].fr)
+
+private fun paragraphOf(text: ReadingText, at: ReadingPosition?): Int {
     val page = text.pages.getOrNull(at?.page ?: 0) ?: text.pages.first()
-    val paragraph = page.paragraphs.getOrNull(at?.paragraph ?: 0) ?: page.paragraphs.first()
-    return firstSentences(paragraph.fr)
+    return page.firstParagraph + (at?.paragraph?.takeIf { it in page.paragraphs.indices } ?: 0)
 }
 
 private val SENTENCE_END = Regex("""[.!?…][\s\u00a0\u202f]*»?\s+""")

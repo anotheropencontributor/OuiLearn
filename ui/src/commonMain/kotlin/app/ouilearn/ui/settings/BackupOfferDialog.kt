@@ -27,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.appContainer
+import app.ouilearn.ui.components.arrowsMove
 import app.ouilearn.ui.platform.BackupOffer
 import app.ouilearn.ui.platform.rememberBackupFolderPicker
 import app.ouilearn.ui.res.Res
@@ -59,6 +60,7 @@ fun BackupOfferDialog(offer: BackupOffer) {
         onFailed = {},
     )
     AlertDialog(
+        modifier = Modifier.arrowsMove(),
         onDismissRequest = offer::answer,
         icon = { Icon(Icons.Outlined.Backup, contentDescription = null) },
         title = { Text(stringResource(Res.string.store_backup_title)) },

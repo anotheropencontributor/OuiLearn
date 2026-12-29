@@ -14,6 +14,7 @@ package app.ouilearn.core
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
+import app.ouilearn.core.deck.otherForms
 import app.ouilearn.core.notes.NoteSearch
 import app.ouilearn.core.notes.NoteWords
 import app.ouilearn.core.notes.noteFirstLine
@@ -128,7 +129,7 @@ class NoteWordsTest {
             val dir = generateSequence(File("").canonicalFile) { it.parentFile }.map { File(it, "app/src/main/assets/deck") }.first { File(it, "lessons.json").isFile }
             val all = DeckParser.parseIndex(File(dir, "index.json").readText()).filter { it.id != "sentences" }.flatMap { file ->
                 DeckParser.parse(File(dir, file.file).readText()).entries.map {
-                    MarkWord(it.id, it.term, it.en.firstOrNull().orEmpty(), it.level, it.pos, regional = it.region != Region.All)
+                    MarkWord(it.id, it.term, it.en.firstOrNull().orEmpty(), it.level, it.pos, regional = it.region != Region.All, otherForms = it.variants.otherForms)
                 }
             }
             val grammar = GrammarWords.markWords(GrammarWords.parse(File(dir, "grammar.json").readText()))

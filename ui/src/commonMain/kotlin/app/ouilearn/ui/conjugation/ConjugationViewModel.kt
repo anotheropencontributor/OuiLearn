@@ -41,6 +41,7 @@ import app.ouilearn.ui.components.en
 import kotlin.random.Random
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -84,6 +85,7 @@ class ConjugationViewModel(
     private val _verbs = MutableStateFlow<List<ConjugationVerb>?>(null)
     val verbs: StateFlow<List<ConjugationVerb>?> = _verbs.asStateFlow()
     private var verbsKey: String? = null
+    private var loading: Job? = null
     private var allVerbs: List<ConjugationVerb>? = null
     private var meanings = VerbMeanings.NONE
     private val _ready = MutableStateFlow(false)
@@ -145,7 +147,8 @@ class ConjugationViewModel(
         verbsKey = key
         // For another region, the meanings come a moment after the verbs, and a round must not start with the old ones.
         _ready.value = false
-        viewModelScope.launch {
+        loading?.cancel()
+        loading = viewModelScope.launch {
             deckReady.first { it }
             allVerbs = deck.trainers.conjugationVerbs(settings, allLevels = true)
             _beginning.value = beginsVerbs()

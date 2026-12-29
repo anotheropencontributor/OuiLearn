@@ -32,10 +32,12 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
@@ -46,6 +48,7 @@ import app.ouilearn.data.FileKeyValueStore
 import app.ouilearn.data.Settings
 import app.ouilearn.ui.Launch
 import app.ouilearn.ui.LocalDesktopLanguage
+import app.ouilearn.ui.LocalTabsBeside
 import app.ouilearn.ui.OuiLearnNavHost
 import app.ouilearn.ui.components.InterfaceLanguage
 import app.ouilearn.ui.components.LocalRegion
@@ -178,7 +181,7 @@ class DesktopApp(
  * they are; a new English spelling starts them afresh with new view models, as Android does.
  */
 @Composable
-fun Screens(app: DesktopApp, launch: Launch?, onLaunchHandled: () -> Unit, textSizeChanges: Int = 0, zooms: Boolean = false, over: @Composable () -> Unit = {}) {
+fun Screens(app: DesktopApp, launch: Launch?, onLaunchHandled: () -> Unit, textSizeChanges: Int = 0, zooms: Boolean = false, bar: MenuBarState? = null, over: @Composable () -> Unit = {}) {
     var fresh by remember { mutableIntStateOf(0) }
     DisposableEffect(app.languages) {
         app.languages.onChange = { restart -> if (restart) fresh++ }
@@ -192,7 +195,7 @@ fun Screens(app: DesktopApp, launch: Launch?, onLaunchHandled: () -> Unit, textS
         saved.SaveableStateProvider(fresh) {
             CompositionLocalProvider(LocalViewModelStoreOwner provides owner, LocalDesktopLanguage provides app.languages) {
                 InterfaceLanguage(app.languages.shown) {
-                    AppScreens(app.container, launch, onLaunchHandled, textSizeChanges, zooms, over)
+                    AppScreens(app.container, launch, onLaunchHandled, textSizeChanges, zooms, bar, over)
                 }
             }
         }
@@ -203,28 +206,35 @@ fun Screens(app: DesktopApp, launch: Launch?, onLaunchHandled: () -> Unit, textS
  * The screens in the app's theme, as the Android activity shows them. Each time [textSizeChanges]
  * goes up, a popup over them names the App text size and its new value, with buttons to change it.
  * [over] stands over both, in the same theme. The app's window [zooms]: its size setting enlarges the
- * pages and not only their text ([PageZoom]).
+ * pages and not only their text ([PageZoom]). On Linux and Windows it has its menu [bar] above them.
  */
 @Composable
-fun AppScreens(services: AppServices, launch: Launch?, onLaunchHandled: () -> Unit, textSizeChanges: Int = 0, zooms: Boolean = false, over: @Composable () -> Unit = {}) {
+fun AppScreens(services: AppServices, launch: Launch?, onLaunchHandled: () -> Unit, textSizeChanges: Int = 0, zooms: Boolean = false, bar: MenuBarState? = null, over: @Composable () -> Unit = {}) {
     val settings by services.settingsState.collectAsState()
     val s = settings ?: return
-    AppLook(s, zooms) {
-        CompositionLocalProvider(LocalRegion provides s.region, LocalAppServices provides services) {
-            Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-                OuiLearnNavHost(onboarded = s.onboarded, hapticsOn = s.haptics, launch = launch, onLaunchHandled = onLaunchHandled)
-                TextSizePopup(textSizeChanges, s.uiTextScale, rememberTextSizeStep())
-                over()
+    var besideTabs by remember { mutableStateOf(false) }
+    val setBesideTabs = remember { { beside: Boolean -> besideTabs = beside } }
+    AppLook(s, zooms, bar = if (bar == null) 0.dp else MENU_BAR_HEIGHT) {
+        CompositionLocalProvider(LocalRegion provides s.region, LocalAppServices provides services, LocalTabsBeside provides setBesideTabs) {
+            UnderMenuBar(bar, besideTabs, tabsFollow = s.tabsFollowTextSize) {
+                Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+                    OuiLearnNavHost(onboarded = s.onboarded, hapticsOn = s.haptics, launch = launch, onLaunchHandled = onLaunchHandled)
+                    TextSizePopup(textSizeChanges, s.uiTextScale, rememberTextSizeStep())
+                    over()
+                }
             }
         }
     }
 }
 
-/** The app's theme for [settings], with right-click menus and scrollbars in its colours, light or dark, instead of Swing's grey. */
+/**
+ * The app's theme for [settings], with right-click menus and scrollbars in its colours, light or dark, instead
+ * of Swing's grey. A window that [zooms] has a menu bar of the height [bar] in it.
+ */
 @Composable
-fun AppLook(settings: Settings, zooms: Boolean = false, content: @Composable () -> Unit) {
+fun AppLook(settings: Settings, zooms: Boolean = false, bar: Dp = 0.dp, content: @Composable () -> Unit) {
     val window = LocalWindowInfo.current.containerSize
-    val zoom = if (zooms) with(LocalDensity.current) { PageZoom.of(DpSize(window.width.toDp(), window.height.toDp()), settings.uiTextScale) } else null
+    val zoom = if (zooms) with(LocalDensity.current) { PageZoom.of(DpSize(window.width.toDp(), window.height.toDp()), settings.uiTextScale, bar) } else null
     OuiLearnTheme(settings, deviceInDarkTheme(), zoom) {
         val colors = MaterialTheme.colorScheme
         val menus = remember(colors) {

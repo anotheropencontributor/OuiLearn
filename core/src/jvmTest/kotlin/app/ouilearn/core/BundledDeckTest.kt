@@ -31,6 +31,7 @@ import app.ouilearn.core.deck.NounsWithoutUn
 import app.ouilearn.core.deck.PartOfSpeech
 import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.core.deck.Region
+import app.ouilearn.core.deck.otherForms
 import app.ouilearn.core.english.EnglishSpelling
 import app.ouilearn.core.english.EnglishVariant
 import app.ouilearn.core.gender.GenderTrainer
@@ -363,6 +364,27 @@ class BundledDeckTest {
         assertEquals(emptyList(), wrong)
     }
 
+    /** « À coup de », « en tous cas », « salle de bain »: the dictionaries have both, so neither is a slip. */
+    @Test
+    fun aPhraseWrittenInTheSingularAndThePluralTakesBoth() {
+        val byId = all.associateBy { it.id }
+        val both = mapOf(
+            "a-coups-de" to "à coup de", "de-toute-facon" to "de toutes façons", "en-tout-cas" to "en tous cas", "a-tout-moment" to "à tous moments",
+            "contre-vents-et-marees" to "contre vent et marée", "tirer-a-boulets-rouges" to "tirer à boulet rouge",
+            "sur-la-pointe-des-pieds" to "sur la pointe du pied", "sur-le-bout-des-doigts" to "connaître sur le bout du doigt",
+            "tp-salle-de-bains" to "salle de bain", "jus-de-fruits" to "jus de fruit", "chambre-d-amis" to "chambre d'ami",
+            "fr-chambre-d-hotes" to "chambre d'hôte", "tp-centre-d-achats" to "centre d'achat", "porte-cles" to "porte-clé", "compte-minute" to "compte-minutes",
+        )
+        for ((id, other) in both) {
+            val card = byId.getValue(id)
+            for (checker in listOf(AnswerChecker(), AnswerChecker(strictAccents = true))) for (region in listOf(Region.France, Region.Quebec)) {
+                assertEquals(Verdict.Correct, checker.checkFrench(other, card, region).verdict, other)
+            }
+            val article = card.gender?.let { if (it == Gender.Feminine) "une " else "un " } ?: continue
+            assertEquals(Verdict.Correct, AnswerChecker(requireArticle = true).checkFrench(article + other, card, Region.All).verdict, article + other)
+        }
+    }
+
     /** « se réfugier », not « réfugier ». « Gorger » stands without it because its card also teaches « gorgé de ». */
     @Test
     fun aVerbTaughtOnlyWithSeHasItInItsTitle() {
@@ -469,7 +491,7 @@ class BundledDeckTest {
     fun everyAlternativeOpensSomething() {
         val grammar = GrammarWords.spellings(grammarWords)
         val marker = WordMarker(
-            all.map { MarkWord(it.id, it.term, it.en.first(), it.level, it.pos, regional = it.region != Region.All, feminine = it.feminine) },
+            all.map { MarkWord(it.id, it.term, it.en.first(), it.level, it.pos, regional = it.region != Region.All, feminine = it.feminine, otherForms = it.variants.otherForms) },
             WordForms.parse(File(dir, "forms.json").readText()),
             GrammarWords.markWords(grammarWords),
         )
@@ -612,6 +634,12 @@ class BundledDeckTest {
             "a-plus-tard: à plus", "il-va-de-soi: ça va de soi", "cellulaire: cell", "tp-cv: curriculum vitæ",
             "tp-faire-des-heures-sup: faire des heures supplémentaires", "tp-faire-du-stop: faire de l'auto-stop",
             "tp-bande-dessinee: BD", "etc: et cetera",
+            // In the singular or the plural.
+            "a-coups-de: à coup de", "de-toute-facon: de toutes façons", "en-tout-cas: en tous cas", "a-tout-moment: à tous moments",
+            "contre-vents-et-marees: contre vent et marée", "tirer-a-boulets-rouges: tirer à boulet rouge (sur qqn)",
+            "sur-la-pointe-des-pieds: sur la pointe du pied", "sur-le-bout-des-doigts: connaître (qqch) sur le bout du doigt",
+            "tp-salle-de-bains: salle de bain", "jus-de-fruits: jus de fruit", "chambre-d-amis: chambre d'ami",
+            "fr-chambre-d-hotes: chambre d'hôte", "tp-centre-d-achats: centre d'achat", "porte-cles: porte-clé", "compte-minute: compte-minutes",
         )
         val regional = setOf(
             "char: caisse", "piasse: balle", "qc-poudrerie: chasse-neige", "qc-tourtiere: tourte à la viande",

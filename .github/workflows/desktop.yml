@@ -1,6 +1,6 @@
-# Builds the desktop app's installers on each system and the Linux Flatpak bundle, unsigned, as
-# downloads on the run. Runs when the desktop app or the Gradle build changes, on demand, and from
-# the Release workflow, which attaches the files to the release.
+# Builds the desktop app's installers on each system, the portable Windows version with a voice, and
+# the Linux Flatpak bundle, unsigned, as downloads on the run. Runs when the desktop app or the Gradle
+# build changes, on demand, and from the Release workflow, which attaches the files to the release.
 name: Desktop packages
 
 on:
@@ -11,6 +11,7 @@ on:
       - "**/*.gradle.kts"
       - "gradle.properties"
       - ".github/workflows/desktop.yml"
+      - ".github/workflows/french-voice.yml"
       - ".github/actions/android/**"
   workflow_dispatch:
   workflow_call:
@@ -20,7 +21,7 @@ on:
         type: string
         required: true
       fresh:
-        description: Build without the Gradle cache, as releases do.
+        description: Build without the caches, as releases do.
         type: boolean
         default: false
 
@@ -68,16 +69,19 @@ jobs:
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y rpm xdg-utils
 
-      # The desktop tests on a Java runtime with only the modules the installers bundle, on each system.
-      - name: Test on the bundled runtime
-        shell: bash
-        run: ./gradlew --stacktrace :desktop:runtimeTest
-
       - name: Build the French voice
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update && sudo apt-get install -y libpulse-dev
           desktop/packaging/french-voice/build.sh desktop/build/french-voice
+
+      # What the app's classes look like in memory, so that OuiLearn opens in half the time.
+      - name: Make the class archive of the Linux packages
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update && sudo apt-get install -y xvfb
+          ./gradlew --stacktrace :desktop:createDistributable
+          sudo desktop/packaging/class-archive.sh desktop/build/compose/binaries/main/app/OuiLearn /opt/ouilearn desktop/build/class-archive/classes.jsa
 
       - name: Build the installers
         shell: bash
@@ -98,7 +102,7 @@ jobs:
       # Installing the .rpm over itself runs them in that order, so the menu entry must still be
       # there afterwards, and gone once the package is erased. Ubuntu's rpm has no Fedora packages
       # in its database, hence --nodeps.
-      - name: Check the .rpm keeps its menu entry through an update
+      - name: Check the .rpm starts and keeps its menu entry through an update
         if: runner.os == 'Linux'
         run: |
           sudo mkdir -p /usr/share/applications /usr/share/desktop-directories
@@ -108,6 +112,7 @@ jobs:
           entry || { echo "::error::Installing the .rpm added no menu entry"; exit 1; }
           # About names the package by this line.
           grep -qx 'java-options=-Douilearn.package=rpm' /opt/ouilearn/lib/app/OuiLearn.cfg || { echo "::error::The .rpm doesn't name itself"; exit 1; }
+          desktop/packaging/check-start.sh /opt/ouilearn/bin/OuiLearn
           sudo rpm -U --replacepkgs --nodeps "$rpm"
           entry || { echo "::error::Updating the .rpm took OuiLearn out of the applications menu"; exit 1; }
           sudo rpm -e --nodeps ouilearn
@@ -115,7 +120,7 @@ jobs:
 
       # The voice has to work from the installed package, with the libraries that apt adds for it. It
       # plays to a sound card that doesn't exist, and what arrives there must not be silence.
-      - name: Install the .deb and hear its French voice
+      - name: Install the .deb, start it, and hear its French voice
         if: runner.os == 'Linux'
         run: |
           # Debian has other names for some of PulseAudio's libraries (french-voice.cpp).
@@ -124,6 +129,7 @@ jobs:
           fi
           sudo apt-get install -y ./desktop/build/compose/binaries/main/deb/*.deb pulseaudio pulseaudio-utils
           grep -qx 'java-options=-Douilearn.package=deb' /opt/ouilearn/lib/app/OuiLearn.cfg || { echo "::error::The .deb doesn't name itself"; exit 1; }
+          desktop/packaging/check-start.sh /opt/ouilearn/bin/OuiLearn
           pulseaudio -n --daemonize=yes --exit-idle-time=-1 --load="module-null-sink sink_name=test" --load=module-native-protocol-unix
           parec -d test.monitor --format=s16le --rate=22050 --channels=1 > voice.raw & recorder=$!
           sleep 1
@@ -266,6 +272,8 @@ jobs:
           Start-Process (Join-Path $app 'OuiLearn.exe')
           for ($i = 0; $i -lt 90 -and -not (Test-Path $database); $i++) { Start-Sleep -Seconds 2 }
           if (-not (Test-Path $database)) { throw "The portable app didn't start, or kept no progress in $own" }
+          $libraries = (Get-Process -Name OuiLearn).Modules.FileName -like '*sqliteJni*'
+          if ("$libraries" -notlike '*\resources\sqlite\sqliteJni.dll') { throw "SQLite's library isn't the app's own file: $libraries" }
           Get-Process -Name OuiLearn -ErrorAction SilentlyContinue | Stop-Process -Force
           foreach ($folder in $others) {
             $files = @(Get-ChildItem $folder -Force | ForEach-Object Name)
@@ -290,6 +298,87 @@ jobs:
           if-no-files-found: error
           # A release attaches the files to its draft, so its run keeps them for a day.
           retention-days: ${{ inputs.ref && 1 || 5 }}
+
+  # The desktop tests on a Java runtime with only the modules the installers bundle, on each system.
+  # They take far longer than the packages, so they run beside them, in two parts. A failure in
+  # either fails this workflow, and the Release workflow then saves no release.
+  tests:
+    name: Tests (${{ matrix.system }}, part ${{ matrix.part }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest, macos-latest]
+        part: [1/2, 2/2]
+        include:
+          - os: ubuntu-24.04
+            system: Linux
+          - os: windows-latest
+            system: Windows
+          - os: macos-latest
+            system: macOS
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      # The same commit as the installers.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+          persist-credentials: false
+
+      # The same Java as the installers, since the tests run on a runtime made from it.
+      - uses: ./.github/actions/android
+        with:
+          gradle-cache: ${{ inputs.fresh && 'false' || 'restore' }}
+          newest-java: "true"
+
+      - name: Test on the bundled runtime
+        shell: bash
+        run: ./gradlew --stacktrace :desktop:runtimeTest -Pouilearn.testPart=${{ matrix.part }}
+
+  # The finished Mac app, copied out of the .dmg and opened: changed or badly signed files inside it show
+  # only then. The file has no mark of a download from the web, so macOS doesn't ask whether to trust it.
+  # It has a job of its own, so the installers take no longer.
+  open-mac:
+    name: Open the Mac app
+    needs: installers
+    runs-on: macos-latest
+    timeout-minutes: 15
+    # It reads nothing but the package of this run.
+    permissions: {}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ouilearn-desktop-macOS
+          path: package
+
+      - name: Open the app and check its database and its first page
+        run: |
+          work=$(mktemp -d)
+          hdiutil attach -nobrowse -readonly -mountpoint "$work/dmg" "$(find package -name '*.dmg')"
+          cp -R "$work/dmg/OuiLearn.app" "$work"
+          # macOS may still be looking through the new disk, which then can't be ejected. The app is copied by now.
+          hdiutil detach "$work/dmg" || hdiutil detach -force "$work/dmg" || true
+          # Java notes each class it loads, and Skiko each frame it draws.
+          export JAVA_TOOL_OPTIONS="-Douilearn.data=$work/data -Xlog:class+load:file=$work/classes.txt -Dskiko.fps.enabled=true -Dskiko.fps.longFrames.show=true -Dskiko.fps.longFrames.millis=0.1"
+          "$work/OuiLearn.app/Contents/MacOS/OuiLearn" > "$work/app.log" 2>&1 & app=$!
+          failed() {
+            cat "$work/app.log"
+            echo "::error::$1"
+            exit 1
+          }
+          page() { grep -qs 'app\.ouilearn\.ui\.onboarding\.WelcomePageKt' "$work/classes.txt" && grep -q 'Long frame' "$work/app.log"; }
+          # As long as the Windows apps get: a busy runner checks a new app for a while before it opens.
+          for _ in $(seq 180); do
+            if ! kill -0 $app 2> /dev/null || { page && [ -s "$work/data/ouilearn.db" ]; }; then break; fi
+            sleep 1
+          done
+          page || failed "The Mac app didn't draw its first page"
+          sleep 5
+          kill -0 $app || failed "The Mac app closed by itself"
+          [ -s "$work/data/ouilearn.db" ] || failed "The Mac app didn't make its database"
+          lsof -p $app > "$work/files.txt" || true
+          grep -q '/OuiLearn\.app/Contents/app/resources/sqlite/libsqliteJni\.dylib' "$work/files.txt" || { grep -i sqlite "$work/files.txt" || true; failed "The Mac app doesn't use its own copy of SQLite's library"; }
+          kill $app
 
   flatpak:
     name: Flatpak
@@ -320,6 +409,8 @@ jobs:
           ./gradlew --stacktrace :desktop:createDistributable
           [ -x desktop/build/compose/binaries/main/app/OuiLearn/lib/app/resources/french-voice/ouilearn-french-voice ] || { echo "::error::The French voice is missing"; exit 1; }
           tar -C desktop/build/compose/binaries/main/app -czf desktop/packaging/flatpak/ouilearn-app.tar.gz OuiLearn
+          sudo apt-get install -y xvfb
+          sudo desktop/packaging/class-archive.sh desktop/build/compose/binaries/main/app/OuiLearn /app/lib/ouilearn desktop/packaging/flatpak/classes.jsa
 
       - name: Install Flatpak and the runtime
         run: |
@@ -338,6 +429,7 @@ jobs:
           flatpak-builder --run flatpak-build "desktop/packaging/flatpak/$id.yml" \
             /app/lib/ouilearn/lib/app/resources/french-voice/ouilearn-french-voice 1 <<< 'ma sœur a mal au cœur' || code=$?
           [ "$code" = 4 ] || echo "::warning::The French voice answered $code instead of 4 in the Flatpak. Install the bundle and listen to it."
+          flatpak-builder --run flatpak-build "desktop/packaging/flatpak/$id.yml" bash -s /app/bin/ouilearn < desktop/packaging/check-start.sh
           # With the runtime's repository named in the bundle, installing it also works on a system
           # that hasn't added Flathub yet.
           flatpak build-bundle --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo flatpak-repo OuiLearn.flatpak "$id"
@@ -346,6 +438,95 @@ jobs:
         with:
           name: ouilearn-desktop-flatpak
           path: OuiLearn.flatpak
+          if-no-files-found: error
+          # A release attaches the files to its draft, so its run keeps them for a day.
+          retention-days: ${{ inputs.ref && 1 || 5 }}
+
+  # The French voice of the second portable Windows version. It is built on Linux, like the voice of the
+  # Linux packages, and heard on Windows in the job after this one.
+  windows-voice:
+    name: French voice for Windows
+    uses: ./.github/workflows/french-voice.yml
+    with:
+      ref: ${{ inputs.ref || github.sha }}
+      fresh: ${{ inputs.fresh || false }}
+
+  # The portable Windows version with that voice in it, for people who have no good French voice in
+  # Windows. It is the other portable version with the voice added and a name of its own.
+  portable-voice:
+    name: Portable Windows version with a voice
+    needs: [installers, windows-voice]
+    runs-on: windows-latest
+    timeout-minutes: 20
+    # It takes files of its own run only, and needs no access to the repository.
+    permissions: {}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ouilearn-desktop-Windows
+          path: packages
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ouilearn-windows-voice
+          path: french-voice
+
+      - name: Add the voice to the portable app
+        shell: pwsh
+        run: |
+          $zips = @(Get-ChildItem packages -Recurse -Filter OuiLearn-portable.zip)
+          if ($zips.Count -ne 1) { throw "Expected one portable zip, found $($zips.Count)" }
+          Expand-Archive $zips[0].FullName app
+          Move-Item french-voice app/OuiLearn/app/resources/french-voice
+          # About and bug reports name the package by this line.
+          $cfg = 'app/OuiLearn/app/OuiLearn.cfg'
+          $text = Get-Content $cfg -Raw
+          $named = [regex]'(?m)^java-options=-Douilearn\.package=portable(?=\r?$)'
+          if ($named.Matches($text).Count -ne 1) { throw "$cfg doesn't name the portable version once" }
+          Set-Content $cfg $named.Replace($text, 'java-options=-Douilearn.package=portable-voice') -NoNewline
+          New-Item -ItemType Directory portable | Out-Null
+          Compress-Archive -Path app/OuiLearn -DestinationPath portable/OuiLearn-portable-with-voice.zip
+
+      # As a French account has its folders, with accents and spaces in the path.
+      - name: Unzip it in a folder with accents
+        shell: pwsh
+        run: Expand-Archive portable/OuiLearn-portable-with-voice.zip (Join-Path $env:RUNNER_TEMP 'Élève Noël\Mes téléchargements')
+
+      # This computer has no sound card, so the voice writes what it would play. It must not be silence.
+      - name: Hear the voice from that folder
+        shell: bash
+        run: |
+          voice="$RUNNER_TEMP/Élève Noël/Mes téléchargements/OuiLearn/app/resources/french-voice"
+          for file in siwis.onnx licences/onnxruntime.txt licences/siwis.txt; do
+            [ -f "$voice/$file" ] || { echo "::error::$file is missing from the French voice"; exit 1; }
+          done
+          printf 'ma sœur a mal au cœur' | "$voice/ouilearn-french-voice.exe" 1 raw > voice.raw
+          python -c "
+          import array
+          sound = array.array('h', open('voice.raw', 'rb').read())
+          loud = sum(abs(s) > 1000 for s in sound)
+          print(len(sound) / 22050, 'seconds,', loud, 'samples of speech')
+          raise SystemExit(loud < 5000)" || { echo "::error::The French voice is silent"; exit 1; }
+          # Without a sound card it exits with 4 once it has made speech, and the app then asks Windows' voice.
+          code=0
+          printf 'bonjour' | "$voice/ouilearn-french-voice.exe" 1 || code=$?
+          [ "$code" = 4 ] || [ "$code" = 0 ] || { echo "::error::The French voice answered $code instead of 4"; exit 1; }
+
+      - name: Open the app from that folder
+        shell: pwsh
+        run: |
+          $app = Join-Path $env:RUNNER_TEMP 'Élève Noël\Mes téléchargements\OuiLearn'
+          $beta = (Get-Content "$app/app/OuiLearn.cfg" -Raw) -match 'ouilearn\.version=\S*-beta'
+          $database = Join-Path $app ($beta ? 'data-beta' : 'data') 'ouilearn.db'
+          Start-Process (Join-Path $app 'OuiLearn.exe')
+          for ($i = 0; $i -lt 90 -and -not (Test-Path $database); $i++) { Start-Sleep -Seconds 2 }
+          if (-not (Test-Path $database)) { throw "The app didn't start, or kept no progress in $database" }
+          Get-Process -Name OuiLearn -ErrorAction SilentlyContinue | Stop-Process -Force
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ouilearn-desktop-Windows-voice
+          path: portable/*.zip
           if-no-files-found: error
           # A release attaches the files to its draft, so its run keeps them for a day.
           retention-days: ${{ inputs.ref && 1 || 5 }}

@@ -16,7 +16,6 @@
     <string name="action_done">Terminé</string>
     <string name="action_edit">Modifier</string>
     <string name="action_listen">Écouter</string>
-    <string name="action_stop_audio">Arrêter la lecture</string>
     <string name="action_scroll_down">Défiler vers le bas</string>
     <string name="action_more">Plus d’options</string>
     <string name="action_open_entry">Ouvrir la fiche</string>
@@ -1004,6 +1003,11 @@
     <string name="settings_voice">Accent</string>
     <string name="voice_follow_region">Selon ma région (%1$s)</string>
     <string name="settings_speech_rate">Vitesse</string>
+    <string name="settings_speech_rate_help">Pour les mots, les exemples et les leçons.</string>
+    <string name="settings_text_rate">Vitesse des textes</string>
+    <string name="settings_text_rate_help">Pour les textes lus à voix haute, en entier ou un paragraphe à la fois.</string>
+    <string name="settings_text_rate_level">Pour les textes lus à voix haute, en entier ou un paragraphe à la fois. Tant que vous n’avez pas choisi de vitesse, ils vont aussi vite que les mots, et moins vite aux niveaux A1 et A2.</string>
+    <string name="settings_text_rate_words">Pour les textes lus à voix haute, en entier ou un paragraphe à la fois. Tant que vous n’avez pas choisi de vitesse, ils vont aussi vite que les mots.</string>
     <string name="settings_test_voice">Tester la voix</string>
     <string name="settings_add_voice">Ajouter une voix française</string>
     <string name="settings_test_sound">Tester le son</string>
@@ -1097,6 +1101,7 @@
     <string name="about_from_microsoft_store">Installé depuis le Microsoft Store</string>
     <string name="about_from_msi">Installé avec le programme d’installation pour Windows (.msi)</string>
     <string name="about_from_portable">Version portable (.zip)</string>
+    <string name="about_from_portable_voice">Version portable avec voix (.zip)</string>
     <string name="about_from_dmg">Installé avec l’image disque (.dmg)</string>
     <string name="about_from_flatpak">Installé avec le Flatpak</string>
     <string name="about_from_deb">Installé avec le paquet .deb</string>
@@ -2199,9 +2204,14 @@
     <string name="listen_to_text">Écouter un texte</string>
     <string name="listen_unfinished">Pas encore terminé</string>
     <string name="listen_tap">Touchez un paragraphe pour écouter à partir de là</string>
+    <string name="listen_tap_word">Touchez un mot pour voir son sens</string>
     <string name="listen_from_here">Écouter à partir d’ici</string>
     <string name="listen_whole">Écouter tout le texte</string>
-    <string name="listen_slow">Lent</string>
+    <string name="listen_slower">Plus lent</string>
+    <string name="listen_faster">Plus rapide</string>
+    <string name="listen_speed_help">Gardée pour tous les textes. Les mots, les exemples et les leçons ont leur propre vitesse dans Réglages.</string>
+    <string name="listen_place">Position dans le texte</string>
+    <string name="listen_continue">Continuer l’écoute</string>
     <string name="listen_pause">Pause</string>
     <string name="listen_previous">Paragraphe précédent</string>
     <string name="listen_next">Paragraphe suivant</string>
@@ -2810,6 +2820,7 @@
     <string name="reading_tap_hint_click">Cliquez sur un mot pour voir son sens, et sur le haut-parleur pour écouter un paragraphe.</string>
     <string name="note_word_hint_click">Placez le curseur sur un mot pour voir ce qu’il veut dire</string>
     <string name="listen_tap_click">Cliquez sur un paragraphe pour écouter à partir de là</string>
+    <string name="listen_tap_word_click">Cliquez sur un mot pour voir son sens</string>
     <string name="settings_folder_general_click">Langue, votre français et rappels</string>
     <string name="settings_sounds_help_click">Des sons doux pour les bonnes réponses, les leçons terminées et l’objectif du jour</string>
     <string name="settings_reminder_help_open">Une notification, seulement quand OuiLearn est ouvert, si l’objectif n’est pas atteint et que des cartes attendent</string>
@@ -2849,7 +2860,7 @@
     <string name="about_credit_sqlite">SQLite</string>
     <string name="about_credit_dbus">dbus-java et SLF4J, pour les rappels sous Linux</string>
     <string name="about_credit_openjdk">Environnement d’exécution OpenJDK, fourni avec l’application de bureau</string>
-    <string name="about_credit_siwis">SIWIS French Speech Synthesis Database : enregistrements à l’origine de la voix française sous Linux</string>
+    <string name="about_credit_siwis">SIWIS French Speech Synthesis Database : enregistrements à l’origine de Siwis, la voix française fournie avec certaines versions d’OuiLearn</string>
     <string name="about_credit_hifi_tts">Hi-Fi Multi-Speaker English TTS Dataset : enregistrements qui ont servi au premier entraînement de cette voix</string>
     <string name="about_credit_piper">Piper, qui lit avec cette voix</string>
     <string name="about_credit_onnx">ONNX Runtime, sur lequel Piper fonctionne</string>

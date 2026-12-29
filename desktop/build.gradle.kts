@@ -10,6 +10,8 @@
  */
 
 import org.apache.tools.ant.filters.ReplaceTokens
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+import org.gradle.kotlin.dsl.support.serviceOf
 import org.gradle.process.ExecOperations
 import org.jetbrains.compose.desktop.application.dsl.TargetFormat
 import org.jetbrains.compose.desktop.application.tasks.AbstractJLinkTask
@@ -116,6 +118,7 @@ kotlin {
 // of a package it doesn't have, so only a Mac build asks for it. The tests also call the method
 // that macOS calls for a pinch, which isn't public, so they open the package.
 val mac = System.getProperty("os.name").startsWith("Mac")
+val windows = System.getProperty("os.name").startsWith("Windows")
 val macGestures = if (mac) listOf("--add-exports=java.desktop/com.apple.eawt.event=ALL-UNNAMED") else emptyList()
 val macGestureTests = if (mac) listOf("--add-opens=java.desktop/com.apple.eawt.event=ALL-UNNAMED") else emptyList()
 
@@ -124,6 +127,31 @@ val linuxCanvas = if (System.getProperty("os.name").startsWith("Linux")) {
     listOf("--add-opens=java.desktop/sun.awt.X11=ALL-UNNAMED", "--add-exports=java.desktop/sun.awt=ALL-UNNAMED")
 } else {
     emptyList()
+}
+
+// SQLite's library as a file of the app, for the system that the packages are built on. The driver has one
+// for each system in its .jar and would unpack it into the temporary folder at every start (SqliteLibrary).
+val sqliteSystem = when {
+    mac -> "osx"
+    windows -> "windows"
+    else -> "linux"
+}
+val arm = System.getProperty("os.arch") == "aarch64"
+val sqliteFolder = layout.buildDirectory.dir("app-resources/${if (mac) "macos" else sqliteSystem}-${if (arm) "arm64" else "x64"}/sqlite")
+val sqliteLibrary = tasks.register<Sync>("sqliteLibrary") {
+    val driver = configurations.named("jvmRuntimeClasspath").map { classpath ->
+        classpath.incoming.artifactView { componentFilter { it is ModuleComponentIdentifier && it.module == "sqlite-bundled-jvm" } }.files
+    }
+    val archives = serviceOf<ArchiveOperations>()
+    from(driver.map { files -> files.map(archives::zipTree) }) {
+        include("natives/${sqliteSystem}_${if (arm) "arm64" else "x64"}/*")
+        eachFile { path = name }
+        includeEmptyDirs = false
+    }
+    val folder = sqliteFolder
+    into(folder)
+    val library = System.mapLibraryName("sqliteJni")
+    doLast { check(folder.get().file(library).asFile.isFile) { "The SQLite driver's .jar has no $library for this system where it used to be." } }
 }
 
 // The app's screens, decks and database in one test JVM, as in the ui module's tests. An app that a
@@ -137,6 +165,8 @@ tasks.withType<Test>().configureEach {
     // Each JVM needs its heap, so there is only one unless the machine has nothing else to do, as in CI.
     maxParallelForks = providers.gradleProperty("ouilearn.desktopTestForks").map { it.toInt() }.getOrElse(1)
     jvmArgs(macGestureTests)
+    dependsOn(sqliteLibrary)
+    systemProperty("ouilearn.test.sqlite", sqliteFolder.get().asFile.path)
     systemProperty("ouilearn.test.version", appVersion)
     systemProperty("ouilearn.test.installerVersion", installerVersion)
     // CI's log is the only place a failure can be read, so it gets the whole cause chain.
@@ -147,7 +177,6 @@ tasks.withType<Test>().configureEach {
     }
 }
 
-val windows = System.getProperty("os.name").startsWith("Windows")
 val runtimeImage = layout.buildDirectory.dir("runtime-test/image")
 val runtimeTestImage = tasks.register<Exec>("runtimeTestImage") {
     description = "Links a Java runtime with only the modules the desktop packages bundle."
@@ -166,10 +195,11 @@ tasks.register<RuntimeTest>("runtimeTest") {
     description = "Runs the desktop tests on the Java runtime the packages bundle, so a module left out fails here."
     group = "verification"
     val jvmTest = tasks.named<Test>("jvmTest").get()
-    dependsOn(runtimeTestImage)
+    dependsOn(runtimeTestImage, sqliteLibrary)
     java = runtimeImage.get().file(if (windows) "bin/java.exe" else "bin/java").asFile.path
-    options = listOf("-Xmx$testHeap") + macGestureTests
+    options = listOf("-Xmx$testHeap", "-Douilearn.test.sqlite=${sqliteFolder.get().asFile.path}") + macGestureTests
     classesPerJvm = testClassesPerJvm
+    part = providers.gradleProperty("ouilearn.testPart").orElse("1/1")
     classpath.from(jvmTest.classpath)
     classes.from(jvmTest.testClassesDirs)
 }
@@ -179,6 +209,7 @@ abstract class RuntimeTest : DefaultTask() {
     @get:Input abstract val java: Property<String>
     @get:Input abstract val options: ListProperty<String>
     @get:Input abstract val classesPerJvm: Property<Int>
+    @get:Input abstract val part: Property<String>
     @get:Classpath abstract val classpath: ConfigurableFileCollection
     @get:InputFiles @get:PathSensitive(PathSensitivity.RELATIVE) abstract val classes: ConfigurableFileCollection
     @get:Inject abstract val execOperations: ExecOperations
@@ -190,8 +221,16 @@ abstract class RuntimeTest : DefaultTask() {
                 .map { it.relativeTo(dir).path.removeSuffix(".class").replace(File.separatorChar, '.') }
         }.sorted()
         if (tests.isEmpty()) throw GradleException("No desktop tests found.")
-        // Every group runs, so one log shows all the failures.
-        val failed = tests.chunked(classesPerJvm.get()).filter { group ->
+        val (number, parts) = Regex("([1-9][0-9]?)/([1-9][0-9]?)").matchEntire(part.get())?.destructured
+            ?.let { (number, parts) -> number.toInt() to parts.toInt() }
+            ?.takeIf { (number, parts) -> number <= parts }
+            ?: throw GradleException("ouilearn.testPart is ${part.get()}, not a part such as 1/2.")
+        // Tests of one screen are neighbours and often slow together, so the parts take turns.
+        val groups = tests.chunked(classesPerJvm.get()).filterIndexed { index, _ -> index % parts == number - 1 }
+        if (groups.isEmpty()) throw GradleException("No desktop tests in part ${part.get()}.")
+        logger.lifecycle("Part ${part.get()}: ${groups.sumOf { it.size }} of ${tests.size} test classes.")
+        // Every group of the part runs, so one log shows all its failures.
+        val failed = groups.filter { group ->
             execOperations.exec {
                 executable = java.get()
                 args(options.get() + listOf("-cp", classpath.asPath, "org.junit.runner.JUnitCore") + group)
@@ -244,9 +283,9 @@ abstract class ScreenRateLibrary : DefaultTask() {
         link(folder.file("libXrandr.so").get().asFile, source.get().asFile.path, system.path)
     }
 }
-tasks.matching { it.name == "prepareAppResources" }.configureEach { dependsOn(licenceFiles, frenchVoice, screenRate) }
+tasks.matching { it.name == "prepareAppResources" }.configureEach { dependsOn(licenceFiles, frenchVoice, screenRate, sqliteLibrary) }
 // The Compose plugin doesn't look at these files again once it has made the app folder.
-tasks.withType<AbstractJPackageTask>().configureEach { inputs.files(licenceFiles, frenchVoice, screenRate) }
+tasks.withType<AbstractJPackageTask>().configureEach { inputs.files(licenceFiles, frenchVoice, screenRate, sqliteLibrary) }
 // It also copies them without the permission to run, which the program that reads needs.
 tasks.withType<AbstractJPackageTask>().matching { it.targetFormat == TargetFormat.AppImage }.configureEach {
     val made = destinationDir
@@ -261,6 +300,10 @@ tasks.withType<AbstractJPackageTask>().matching { it.targetFormat == TargetForma
 // (InstalledFrom in ui). The app folder is the same for every package of a system, so the .deb, the .rpm,
 // and the .msi are each made from a copy of it with their own mark, and the Store's and the portable copy,
 // and the Flatpak, are marked where they are made. The app folder itself says nothing.
+//
+// The copies for the .deb and the .rpm also get the class archive, once packaging/class-archive.sh has made
+// it in build/class-archive. Without it they start all the same, only slower.
+val classArchive = layout.buildDirectory.file("class-archive/classes.jsa")
 val markedApps = listOf(TargetFormat.Deb, TargetFormat.Rpm, TargetFormat.Msi).associateWith { format ->
     val name = format.name.lowercase()
     tasks.register<MarkedApp>("${name}App") {
@@ -269,6 +312,7 @@ val markedApps = listOf(TargetFormat.Deb, TargetFormat.Rpm, TargetFormat.Msi).as
         dependsOn("createDistributable")
         app = layout.buildDirectory.dir("compose/binaries/main/app")
         mark = name
+        if (format != TargetFormat.Msi) archive.from(classArchive)
         output = layout.buildDirectory.dir("marked-app/$name")
     }
 }
@@ -296,6 +340,7 @@ afterEvaluate {
 abstract class MarkedApp : DefaultTask() {
     @get:InputDirectory @get:PathSensitive(PathSensitivity.RELATIVE) abstract val app: DirectoryProperty
     @get:Input abstract val mark: Property<String>
+    @get:InputFiles @get:PathSensitive(PathSensitivity.NAME_ONLY) abstract val archive: ConfigurableFileCollection
     @get:OutputDirectory abstract val output: DirectoryProperty
     @get:Inject abstract val files: FileSystemOperations
 
@@ -312,7 +357,14 @@ abstract class MarkedApp : DefaultTask() {
         val heading = "[JavaOptions]"
         val text = settings.readText()
         check(text.split(heading).size == 2) { "The launcher settings have no $heading to name the package under." }
-        settings.writeText(text.replace(heading, "$heading${System.lineSeparator()}java-options=-Douilearn.package=${mark.get()}"))
+        val options = mutableListOf("-Douilearn.package=${mark.get()}")
+        archive.files.singleOrNull { it.exists() }?.let {
+            it.copyTo(File(settings.parentFile, it.name))
+            // Java checks the sums in the archive first, because it would crash on a damaged one. It starts
+            // without an archive that is damaged, missing, or made for another build.
+            options += listOf("-XX:SharedArchiveFile=\$APPDIR/${it.name}", "-XX:+VerifySharedSpaces")
+        }
+        settings.writeText(text.replace(heading, (listOf(heading) + options.map { "java-options=$it" }).joinToString(System.lineSeparator())))
     }
 }
 

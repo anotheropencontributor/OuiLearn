@@ -28,8 +28,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.focus.FocusManager
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
@@ -90,25 +94,36 @@ internal class PageKeyArea(
 
     internal val canScroll: Boolean get() = state.canScrollForward || state.canScrollBackward
 
+    internal fun goes(way: FocusDirection): Boolean = if (way == FocusDirection.Down) state.canScrollForward else state.canScrollBackward
+
     /**
      * Moves the list. Presses that come faster than the list moves add up, so holding Page Down
      * goes a screen per press rather than a part of one.
      */
-    fun move(move: PageMove, scope: CoroutineScope, animate: Boolean) {
+    fun move(move: PageMove, scope: CoroutineScope, animate: Boolean) = go(scope, animate) { carried ->
+        when (move) {
+            PageMove.Down, PageMove.Up -> {
+                val screen = viewport()
+                if (screen <= 0) return@go
+                val step = screen * SCREEN_STEP * (if (move == PageMove.Down) 1f else -1f)
+                stepBy(carried + step, animate)
+            }
+            PageMove.Top -> toEdge(false, animate)
+            PageMove.End -> toEdge(true, animate)
+        }
+    }
+
+    /** Moves the list by [distance], and by what is left of the presses before it. */
+    internal fun scrollBy(distance: Float, scope: CoroutineScope, animate: Boolean) = go(scope, animate) { carried -> stepBy(carried + distance, animate) }
+
+    private fun go(scope: CoroutineScope, animate: Boolean, how: suspend (carried: Float) -> Unit) {
         val carried = if (job?.isActive == true) left else 0f
         job?.cancel()
         left = 0f
         job = scope.launch {
-            when (move) {
-                PageMove.Down, PageMove.Up -> {
-                    val screen = viewport()
-                    if (screen <= 0) return@launch
-                    val step = screen * SCREEN_STEP * (if (move == PageMove.Down) 1f else -1f)
-                    stepBy(carried + step, animate)
-                }
-                PageMove.Top -> toEdge(false, animate)
-                PageMove.End -> toEdge(true, animate)
-            }
+            how(carried)
+            // A jump is over before anyone sees that the list scrolls, and a text wouldn't know it is being read.
+            if (!animate) state.scroll { withFrameNanos {} }
         }
     }
 
@@ -159,13 +174,81 @@ class PageKeys {
     var byKeys by mutableStateOf(false)
         private set
 
+    /** Whether the key pressed now is the first since a click or a tap. What had the focus before that no longer shows it. */
+    internal var fresh = false
+        private set
+
     /** Whether nothing on the page has the focus, so that the app's root holds it. */
     var idle = false
-        internal set
 
     /** Whether the last key pressed was Tab. */
     internal var tabbed = false
         private set
+
+    /** The page in front, whose buttons and rows the arrows go through. */
+    internal var front: KeptFocus? = null
+        set(value) {
+            field = value
+            clicked = null
+            letGoOf = null
+        }
+
+    /** The tabs, while they show. */
+    internal var tabs: TabsPlace? = null
+
+    /** What the first arrow on the page selects, the newest last, and the lists that have a page beside them. */
+    internal val starts = mutableListOf<FocusSpot>()
+    internal val startLists = mutableListOf<Panes>()
+
+    /** How many of the pages shown are mainly read. */
+    internal var read = 0
+
+    /** Where the page was last clicked or tapped, in the window, until it is scrolled or left. */
+    internal var clicked: Offset? = null
+
+    /** Where the selection was on the page that a click has ended. Tab goes on from there, not from the top. */
+    internal var letGoOf: Rect? = null
+
+    /** Whether the first arrow on a page is looking for its place, which isn't a search field: the arrows would write there. */
+    internal var begins = false
+
+    /** How many fields on the page are being written in. */
+    internal var writing = 0
+
+    /** Whether the focus moves by an arrow just now, and not because something asked for it. */
+    internal var arrowMoves = false
+        private set
+
+    /** Tells the window whether the keyboard is in use. What has the focus shows it only then. */
+    internal var useKeyboard: (Boolean) -> Unit = {}
+
+    internal var letGo: () -> Unit = {}
+
+    /** What the keys have selected on the page or among the tabs. A field that is being written in isn't a selection. */
+    private fun selected(): Rect? = if (writing > 0) null else front?.focused() ?: tabs?.kept?.focused()
+
+    internal fun arrowMoves(focus: FocusManager, way: FocusDirection): Boolean {
+        val from = front?.focused()
+        arrowMoves = true
+        try {
+            // A row's own buttons come before what stands beside the row.
+            if (way == FocusDirection.Right && focus.moveFocus(FocusDirection.Enter)) {
+                inRow = from
+                return true
+            }
+            val moved = focus.moveFocus(way)
+            // And from the first of them, back to the row.
+            val row = inRow?.takeIf { way == FocusDirection.Left && from != null && it.holds(from) } ?: return moved
+            if (front?.focused()?.let { it != from && row.holds(it) } == true) return true
+            inRow = null
+            return front?.focusOn(row) == true || moved
+        } finally {
+            arrowMoves = false
+        }
+    }
+
+    /** The row that the right arrow last went into. */
+    private var inRow: Rect? = null
 
     /**
      * Whether Back or Esc is down. Android first tries to move the focus out of what has it, and would
@@ -201,7 +284,11 @@ class PageKeys {
         if (event.type == KeyEventType.KeyDown) {
             presses++
             tabbed = event.key == Key.Tab
-            if (event.isFromKeyboard()) byKeys = true
+            if (event.isFromKeyboard()) {
+                fresh = !byKeys
+                byKeys = true
+                if (event.arrow() != null) useKeyboard(true)
+            }
         }
         false
     }
@@ -226,12 +313,28 @@ class PageKeys {
             awaitPointerEventScope {
                 while (true) {
                     val event = awaitPointerEvent(PointerEventPass.Initial)
+                    if (event.type == PointerEventType.Scroll) {
+                        clicked = null
+                        letGoOf = null
+                    }
                     if (event.type != PointerEventType.Press) continue
+                    val before = if (byKeys) selected() else null
+                    // Before the press lands: what takes the focus from it shows that only with a keyboard in use.
+                    if (byKeys) useKeyboard(false)
                     byKeys = false
                     presses++
+                    letGoOf = null
                     val at = event.changes.firstOrNull()?.position ?: continue
                     val inWindow = root?.takeIf { it.isAttached }?.localToWindow(at) ?: continue
+                    clicked = inWindow
                     chosen = innermost(shown().filter { (_, b) -> b.contains(inWindow) })
+                    // A click ends the selection, or Enter would still press a button nobody looks at any more.
+                    // Not before what was clicked had its turn: a bar that shows while the focus is in it would be gone.
+                    awaitPointerEvent(PointerEventPass.Final)
+                    if (before != null && before == selected()) {
+                        letGoOf = front?.focused()
+                        letGo()
+                    }
                 }
             }
         }
@@ -261,6 +364,15 @@ class PageKeys {
     private fun picked(shown: List<Pair<PageKeyArea, Rect>>): PageKeyArea? =
         chosen?.takeIf { c -> shown.any { it.first === c } } ?: innermost(shown.filter { (area, _) -> area.focused })
 
+    /** The innermost list that has the focus in it and can scroll. */
+    internal fun around(): PageKeyArea? = innermost(shown().filter { (area, _) -> area.focused })
+
+    /** Where the largest list in [part] of the page stands, whether it can scroll or not. */
+    internal fun mainIn(part: KeptFocus): Rect? {
+        val whole = part.bounds() ?: return null
+        return areas.filter(::onPage).mapNotNull { area -> area.at?.let(part::rectOf)?.takeIf { whole.overlaps(it) } }.maxByOrNull { it.size() }
+    }
+
     /** The list the page keys move now, if any. */
     internal fun target(): PageKeyArea? {
         val shown = shown()
@@ -283,6 +395,8 @@ class PageKeys {
 
     private fun Rect.size() = width * height
 }
+
+internal fun Rect.holds(other: Rect): Boolean = left <= other.left && top <= other.top && right >= other.right && bottom >= other.bottom
 
 val LocalPageKeys = staticCompositionLocalOf<PageKeys?> { null }
 

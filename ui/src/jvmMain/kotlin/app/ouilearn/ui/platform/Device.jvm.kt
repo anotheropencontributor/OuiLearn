@@ -46,7 +46,11 @@ import java.util.TimeZone
 actual fun appVersion(): String = System.getProperty("ouilearn.version") ?: "dev"
 
 // Java still has the Mac's old name, Mac OS X.
-actual fun systemName(): String = "${System.getProperty("os.name").replace("Mac OS X", "macOS")} ${System.getProperty("os.version")}"
+actual fun systemName(): String {
+    val name = System.getProperty("os.name")
+    val version = System.getProperty("os.version")
+    return if (name == "Linux") linuxSystem(version) else "${name.replace("Mac OS X", "macOS")} $version"
+}
 
 @Composable
 actual fun rememberSystemSettings(): SystemSettings = remember { ComputerSettings() }

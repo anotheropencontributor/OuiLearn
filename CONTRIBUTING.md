@@ -8,7 +8,7 @@ OuiLearn is written and maintained by Adil Amarsi.
 
 1. A person answers for it. Each issue, review, or pull request needs a human who can be reached about it through the GitHub account that opened it, and who will answer follow-up questions. Fully automated submissions with nobody behind them will be closed.
 2. Explain what it does and where it fits. Name the screen or feature, the file and function (`ui/src/commonMain/kotlin/.../StudyViewModel.kt`, `showNext()`), what is wrong or missing, and what your change or suggestion would do. Say in one sentence why that is the place for the fix. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) maps the code.
-3. Make it checkable. For a bug: the steps to reproduce it, what you expected, what happened, the app version (Settings → Help and about → About OuiLearn), and the Android or iOS version or the desktop system. For a suggestion: who it helps and how you'd know it works.
+3. Make it checkable. For a bug: the steps to reproduce it, what you expected, what happened, the app version and which download it is (Settings → Help and about → About OuiLearn), and the Android or iOS version or the desktop system. For a suggestion: who it helps and how you'd know it works.
 4. Keep it focused. One bug or one idea per issue or pull request. Small pull requests get reviewed sooner.
 
 ## Pull requests

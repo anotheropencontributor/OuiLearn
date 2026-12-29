@@ -41,7 +41,7 @@ OuiLearn gives the French to be read, which can come from your own cards or text
 
 ## Problem reports and suggestions
 
-These buttons open a pre-filled issue on GitHub in your browser. Its address carries what you typed, the name of the card or page you are reporting, the app's version, and the name and version of your system, so GitHub receives those when the page opens. A report never has a text you added to Reading in it. The issue is public once you submit it from your GitHub account. Until then, nothing is posted.
+These buttons open a pre-filled issue on GitHub in your browser. Its address carries what you typed, the name of the card or page you are reporting, the app's version, the store or package your copy came from, and the name and version of your system, so GitHub receives those when the page opens. On Linux, the system is your distribution, its desktop, and whether it runs on Wayland or X11. **Report a bug** adds the size of OuiLearn's window and of its text, and the language of its interface. You see all of this in the issue and can delete any of it there. A report never has a text you added to Reading in it. The issue is public once you submit it from your GitHub account. Until then, nothing is posted.
 
 In a copy from Google Play or the Microsoft Store, **Rate OuiLearn** under **Settings → Help and about** opens the app's page in that store. So does the card that Settings shows once, after you have used the app for a week. OuiLearn passes on nothing but the address of that page. A rating or a review is between you and the store, and is public there.
 

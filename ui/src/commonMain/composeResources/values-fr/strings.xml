@@ -1073,6 +1073,16 @@
 
     <string name="about_title">À propos de OuiLearn</string>
     <string name="about_summary">Licences, sources, remerciements et confidentialité</string>
+    <string name="about_from_google_play">Installé depuis Google Play</string>
+    <string name="about_from_fdroid">Installé depuis F-Droid</string>
+    <string name="about_from_apk">Installé avec le fichier APK</string>
+    <string name="about_from_microsoft_store">Installé depuis le Microsoft Store</string>
+    <string name="about_from_msi">Installé avec le programme d’installation pour Windows (.msi)</string>
+    <string name="about_from_portable">Version portable (.zip)</string>
+    <string name="about_from_dmg">Installé avec l’image disque (.dmg)</string>
+    <string name="about_from_flatpak">Installé avec le Flatpak</string>
+    <string name="about_from_deb">Installé avec le paquet .deb</string>
+    <string name="about_from_rpm">Installé avec le paquet .rpm</string>
     <string name="about_body">OuiLearn enseigne le français aux anglophones, de débutant à avancé. Chaque mot ou expression que vous apprenez devient une carte, qui revient au moment où vous risquez de l’oublier (répétition espacée). Vous y trouverez aussi des leçons, des textes et des exercices à tous les niveaux.</string>
     <string name="about_source">Logiciel libre sous licence GNU GPL v3. Code source :</string>
     <string name="about_privacy">OuiLearn n’a pas accès à Internet, n’affiche aucune publicité et ne vous suit pas. Votre progression est enregistrée sur votre appareil. Elle n’en sort que dans une sauvegarde, ou si vous l’exportez ou la partagez.</string>

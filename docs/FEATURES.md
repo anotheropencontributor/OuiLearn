@@ -942,10 +942,16 @@ Builds pre-filled GitHub issue URLs. The app itself sends nothing. Issue titles 
 - The learner chooses the problem before **Continue to GitHub** can be pressed, so no report goes out with the first one by mistake.
 - `ReportButton` (in `ui/entry/ReportDialog.kt`) is the flag that opens it. The learner's own cards have none, since a report would publish them, nor do questions about them in Le or la. It is on cards in review, a word's page, a grammar word, a lesson, a text, a situation and its practice, a common mistake and each of its questions, a topic's word list, and the current question in Le or la (word or ending rule) and Conjugation.
 - Every flag hides while **Report buttons** is off (`Settings.reportButtons`, key `report_buttons`).
+- Each report ends with the version, where the copy came from, and the system. On Linux the system is the distribution, its desktop, and the kind of session (`LinuxSystem.kt`). A bug report also has the size of the window and the text, and the interface language. Nothing in it is about the learner, and [PRIVACY.md](../PRIVACY.md#problem-reports-and-suggestions) lists it all.
+
+**About OuiLearn** and the reports name the store or package a copy came from (`InstalledFrom.kt`). Where nothing says so for certain, as in a build of one's own, both leave it out.
+
+- On a computer the launcher of each package names it ([DESKTOP.md](DESKTOP.md#packages)).
+- On Android there is one build for every store, so the app asks Android what installed it: Google Play, F-Droid, or Android's own installer, which opens a downloaded APK. A copy put there by another app store or over a cable says nothing. Neither does an APK where Android didn't note what installed it.
 
 **Rate OuiLearn**, under **Settings → Help and about**, opens the app's page in the store the copy came from (`AppServices.storeListing`), and only a copy from a store has the row. If the store's app is turned off, the page opens in the browser.
 
-- There is one Android build for every store, so `GooglePlayListing.kt` asks Android who installed it. The row is there only when the answer is Google Play. A copy from GitHub or F-Droid gets it once Google Play installs an update over it.
+- There is one Android build for every store, so `GooglePlayListing.kt` looks at what installed it. The row is there only when the answer is Google Play. A copy from GitHub or F-Droid gets it once Google Play installs an update over it.
 - On a computer, only the Microsoft Store copy has it (`MicrosoftStoreListing.kt`). It opens the Store where a review is written.
 - The iPhone and iPad app doesn't have it.
 

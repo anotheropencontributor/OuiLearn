@@ -11,6 +11,7 @@
 
 package app.ouilearn.ui.about
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -66,6 +67,7 @@ import app.ouilearn.ui.res.licence_cc_by
 import app.ouilearn.ui.res.licence_gpl2_ce
 import app.ouilearn.ui.res.licence_gpl3
 import app.ouilearn.ui.platform.bundlesSkia
+import app.ouilearn.ui.platform.installedFrom
 import app.ouilearn.ui.platform.pointsWithMouse
 import app.ouilearn.ui.res.about_credit_icons
 import app.ouilearn.ui.res.about_credit_inter
@@ -174,6 +176,7 @@ private fun PageLink(name: String, url: String, style: TextLinkStyles, open: (St
 @Composable
 fun AboutScreen(onBack: () -> Unit) {
     val version = appVersion()
+    val from = installedFrom()
     val linkStyle = TextLinkStyles(
         SpanStyle(color = MaterialTheme.colorScheme.primary),
         focusedStyle = SpanStyle(background = MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)),
@@ -208,7 +211,12 @@ fun AboutScreen(onBack: () -> Unit) {
                 gap = COLUMN_GAP,
                 spacing = 12.dp,
             ) {
-                part { Text("${stringResource(Res.string.app_name)} $version", style = MaterialTheme.typography.headlineSmall) }
+                part {
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text("${stringResource(Res.string.app_name)} $version", style = MaterialTheme.typography.headlineSmall)
+                        from?.let { Text(stringResource(it.label), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                    }
+                }
                 part { Text(stringResource(Res.string.about_author, AUTHOR), style = MaterialTheme.typography.titleMedium) }
                 part { Text(stringResource(Res.string.about_body), style = MaterialTheme.typography.bodyLarge) }
                 part {

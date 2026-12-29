@@ -22,7 +22,7 @@ import org.jetbrains.compose.resources.StringResource
 @Composable
 expect fun appVersion(): String
 
-/** The system the app runs on, with its version, for bug reports ("Android 15"). */
+/** The system the app runs on, with its version, for bug reports ("Android 15"). On Linux, the distribution and its desktop. */
 expect fun systemName(): String
 
 /** The system's own settings screens the app sends the learner to. */

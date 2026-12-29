@@ -1062,6 +1062,16 @@
 
     <string name="about_title">About OuiLearn</string>
     <string name="about_summary">Licences, sources, credits, and privacy</string>
+    <string name="about_from_google_play">Installed from Google Play</string>
+    <string name="about_from_fdroid">Installed from F-Droid</string>
+    <string name="about_from_apk">Installed from the APK file</string>
+    <string name="about_from_microsoft_store">Installed from the Microsoft Store</string>
+    <string name="about_from_msi">Installed with the Windows installer (.msi)</string>
+    <string name="about_from_portable">Portable version (.zip)</string>
+    <string name="about_from_dmg">Installed from the disk image (.dmg)</string>
+    <string name="about_from_flatpak">Installed as a Flatpak</string>
+    <string name="about_from_deb">Installed from the .deb package</string>
+    <string name="about_from_rpm">Installed from the .rpm package</string>
     <string name="about_body">OuiLearn teaches French to English speakers, from beginner to advanced. Each word or expression you learn becomes a flashcard, which comes back just before you’d forget it (spaced repetition). There are also lessons, texts, and practice at every level.</string>
     <string name="about_source">Free software under the GNU GPL v3. Source code:</string>
     <string name="about_privacy">OuiLearn has no internet permission, no ads, and no tracking. Your progress is saved on your device. It goes elsewhere only in a backup, or when you export or share it.</string>

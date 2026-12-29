@@ -114,6 +114,7 @@ import app.ouilearn.ui.components.LocalPagePlace
 import app.ouilearn.ui.components.LocalPagesPlace
 import app.ouilearn.ui.components.PageKeys
 import app.ouilearn.ui.components.LocalShowShortcuts
+import app.ouilearn.ui.components.LocalTabVisit
 import app.ouilearn.ui.components.TabBarScroll
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.PageColumn
@@ -210,6 +211,8 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     var settingsFolder by rememberSaveable { mutableStateOf<String?>(null) }
     // How often each tab was tapped while already open, which takes it back to its top.
     var reselectTicks by remember { mutableStateOf(List(5) { 0 }) }
+    // How often Browse was opened from another tab. Saved, since the place saved for its page belongs to one visit.
+    var browseVisits by rememberSaveable { mutableIntStateOf(0) }
     var barSize by remember { mutableStateOf(IntSize.Zero) }
     // Where each tab sits in the sidebar, so the tour can point at it.
     val sidebarTabs = remember { mutableStateMapOf<Int, Rect>() }
@@ -276,7 +279,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         // The tab a page was opened from takes it back to that tab's own page.
         if (tab.route != TodayRoute && nav.popBackStack(tab.route, inclusive = false)) return true
         if (isOpen(tabs[TAB_BROWSE])) {
-            // What was open inside Browse goes, and only its own page is kept, with the place it was scrolled to.
+            // What was open inside Browse goes, and only its own page is kept.
             nav.popBackStack(BrowseRoute, inclusive = false)
         } else {
             // The search, or another page of Browse, opened over a different tab goes now, rather than being
@@ -284,6 +287,8 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             while (nav.currentDestination?.let(::inBrowse) == true) if (!nav.popBackStack()) break
             if (nav.currentDestination?.let(tab.matches) == true) return true
         }
+        // Browse starts at its top, as someone who comes back to it is usually after something else.
+        if (tab.route == BrowseRoute) browseVisits++
         nav.navigate(tab.route) {
             popUpTo<TodayRoute> { saveState = true }
             launchSingleTop = true
@@ -505,7 +510,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     val shown by rememberUpdatedState(page)
     val frame by rememberUpdatedState(tabFrame)
     val pages: NavGraphBuilder.() -> Unit = remember(nav, wide) {
-        { appPages(wide, { frame }, { reselectTicks }) { route, back -> shown(route, back) } }
+        { appPages(wide, { frame }, { reselectTicks }, { browseVisits }) { route, back -> shown(route, back) } }
     }
 
     // Keep NavHost full-height and pad only the 5 tab screens above the NavigationBar so sub-screens
@@ -777,10 +782,16 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
 }
 
 /**
- * The app's pages, each with the room it takes. [shown] draws a page, and [reselected] is how often each tab
- * was tapped while already open.
+ * The app's pages, each with the room it takes. [shown] draws a page, [reselected] is how often each tab
+ * was tapped while already open, and [browseVisits] how often Browse was opened from another tab.
  */
-private fun NavGraphBuilder.appPages(wide: Boolean, frame: () -> TabFrame, reselected: () -> List<Int>, shown: @Composable (Any, NavBackStackEntry) -> Unit) {
+private fun NavGraphBuilder.appPages(
+    wide: Boolean,
+    frame: () -> TabFrame,
+    reselected: () -> List<Int>,
+    browseVisits: () -> Int,
+    shown: @Composable (Any, NavBackStackEntry) -> Unit,
+) {
     // Setup never has the sidebar beside it, not even as it leaves.
     composable<OnboardingRoute> { back -> shown(OnboardingRoute, back) }
     screen<MovedRoute>(fullWidth = true) { back -> shown(back.toRoute<MovedRoute>(), back) }
@@ -795,7 +806,9 @@ private fun NavGraphBuilder.appPages(wide: Boolean, frame: () -> TabFrame, resel
     screen<PointPracticeRoute>(fullWidth = true) { back -> shown(back.toRoute<PointPracticeRoute>(), back) }
     screen<TriageRoute>(fullWidth = true) { back -> shown(TriageRoute, back) }
     // Browse and its pages keep the whole width: with room, what is open stands beside the list.
-    composable<BrowseRoute> { back -> TabBox(frame(), reselected()[2]) { shown(BrowseRoute, back) } }
+    composable<BrowseRoute> { back ->
+        CompositionLocalProvider(LocalTabVisit provides browseVisits()) { TabBox(frame(), reselected()[2]) { shown(BrowseRoute, back) } }
+    }
     composable<SearchRoute> { back -> TabBox(frame(), 0) { shown(SearchRoute, back) } }
     composable<WordsRoute> { back -> TabBox(frame(), 0) { shown(back.toRoute<WordsRoute>(), back) } }
     composable<GrammarRoute> { back -> TabBox(frame(), 0) { shown(GrammarRoute, back) } }

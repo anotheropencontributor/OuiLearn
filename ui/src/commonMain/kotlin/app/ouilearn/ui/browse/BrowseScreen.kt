@@ -30,7 +30,6 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.FormatListBulleted
@@ -121,6 +120,7 @@ import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.labelWidths
 import app.ouilearn.ui.components.labelsFit
 import app.ouilearn.ui.components.readWhole
+import app.ouilearn.ui.components.rememberTabVisitScrollState
 import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.res.Res
@@ -270,7 +270,7 @@ fun BrowseScreen(
                 // Read together, so nothing on the page moves once it shows.
                 val shown = ui
                 if (shown == null || large && topicsUi == null) return@BoxWithConstraints StillReading(PaddingValues())
-                val scroll = rememberScrollState()
+                val scroll = rememberTabVisitScrollState()
                 ScrollToTopOnReselect(scroll)
                 ScrollCueBox(
                     state = scroll,

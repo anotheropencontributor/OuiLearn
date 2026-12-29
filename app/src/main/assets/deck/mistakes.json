@@ -1,5 +1,5 @@
 {
- "version": 20,
+ "version": 21,
  "categories": [
   {
    "id": "calques",
@@ -179,7 +179,7 @@
    ],
    "drills": [
     {
-     "prompt": "I'm hot, I'm taking my jumper off. → ___ chaud, j'enlève mon pull.",
+     "prompt": "I'm hot, I'm taking my sweater off. → ___ chaud, j'enlève mon pull.",
      "choices": [
       "Je suis",
       "J'ai",

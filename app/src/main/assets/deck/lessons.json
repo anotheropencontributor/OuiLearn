@@ -1,5 +1,5 @@
 {
- "version": 16,
+ "version": 17,
  "lessons": [
   {
    "id": "a1-greetings",
@@ -2838,7 +2838,7 @@
     {
      "type": "gap",
      "fr": "___ coûte ce pull ?",
-     "en": "How much is this jumper?",
+     "en": "How much is this sweater?",
      "choices": [
       "Combien",
       "Comment",
@@ -4769,7 +4769,7 @@
     {
      "speaker": "Inès",
      "fr": "Tu passes à la pharmacie aussi ?",
-     "en": "Are you stopping at the chemist's too?",
+     "en": "Are you stopping at the pharmacy too?",
      "accept": [
       "Tu passes aussi à la pharmacie ?"
      ]
@@ -4782,7 +4782,7 @@
     {
      "speaker": "Inès",
      "fr": "Alors moi, je vais à la pharmacie !",
-     "en": "Then I'll go to the chemist's!"
+     "en": "Then I'll go to the pharmacy!"
     }
    ],
    "exercises": [
@@ -9429,7 +9429,7 @@
       },
       {
        "fr": "Je voudrais échanger ce pull.",
-       "en": "I'd like to exchange this jumper.",
+       "en": "I'd like to exchange this sweater.",
        "note": "In Québec: ce chandail."
       },
       {
@@ -9448,7 +9448,7 @@
     {
      "speaker": "Léna",
      "fr": "Oui, je cherche un pull. Vous avez celui-ci en bleu ?",
-     "en": "Yes, I'm looking for a jumper. Do you have this one in blue?"
+     "en": "Yes, I'm looking for a sweater. Do you have this one in blue?"
     },
     {
      "speaker": "Vendeur",
@@ -10165,7 +10165,7 @@
     {
      "speaker": "Malik",
      "fr": "Ce n'est pas vrai, j'ai fait la vaisselle hier.",
-     "en": "That's not true, I did the washing-up yesterday.",
+     "en": "That's not true, I did the dishes yesterday.",
      "accept": [
       "Ce n'est pas vrai, hier j'ai fait la vaisselle."
      ]
@@ -14523,7 +14523,7 @@
     {
      "type": "gap",
      "fr": "Le pull ___ tu portes est joli.",
-     "en": "The jumper you're wearing is nice.",
+     "en": "The sweater you're wearing is nice.",
      "choices": [
       "que",
       "qui",
@@ -19612,7 +19612,7 @@
       },
       {
        "fr": "J'ai passé une nuit blanche à réviser.",
-       "en": "I stayed up all night revising."
+       "en": "I stayed up all night studying."
       },
       {
        "fr": "Arrête de broyer du noir, sortons un peu.",
@@ -20488,7 +20488,7 @@
     {
      "type": "gap",
      "fr": "Je n'aime pas le pull noir, je préfère ___.",
-     "en": "I don't like the black jumper. I prefer the blue one.",
+     "en": "I don't like the black sweater. I prefer the blue one.",
      "choices": [
       "le bleu",
       "celui bleu",
@@ -21827,7 +21827,7 @@
       },
       {
        "fr": "Savez-vous si la pharmacie est ouverte le dimanche ?",
-       "en": "Do you know if the chemist's is open on Sundays?",
+       "en": "Do you know if the pharmacy is open on Sundays?",
        "accept": [
         "Savez-vous si le dimanche la pharmacie est ouverte ?"
        ]
@@ -25914,14 +25914,14 @@
     {
      "type": "gap",
      "fr": "Une fois que tu ___ la vaisselle, tu pourras sortir.",
-     "en": "Once you've done the washing-up, you can go out.",
+     "en": "Once you've done the dishes, you can go out.",
      "choices": [
       "auras fait",
       "as fait",
       "feras"
      ],
      "answer": "auras fait",
-     "why": "The washing-up is done first, and both are in the future: « tu auras fait ». « As fait » copies the English, and « feras » doesn't show that it is finished.",
+     "why": "The dishes are done first, and both are in the future: « tu auras fait ». « As fait » copies the English, and « feras » doesn't show that it is finished.",
      "accept": [
       "auras fini",
       "auras terminé",

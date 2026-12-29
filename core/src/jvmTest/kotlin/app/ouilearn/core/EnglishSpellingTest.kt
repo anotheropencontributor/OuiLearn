@@ -236,6 +236,8 @@ class EnglishSpellingTest {
         assertEquals("behavioral, unfavorable, amphitheater, disheveled, to enthrall", us("behavioural, unfavourable, amphitheatre, dishevelled, to enthral"))
         assertEquals("behavioural, unfavourable, amphitheatre, dishevelled, to enthral", uk("behavioral, unfavorable, amphitheater, disheveled, to enthrall"))
         assertEquals("arbour, arborist", uk("arbor, arborist"))
+        assertEquals("supercenter", us("supercentre"))
+        assertEquals("supercentre", uk("supercenter"))
         // French verbs end the same way.
         assertEquals("(se volatiliser) to vanish", us("(se volatiliser) to vanish"))
         assertEquals("s'organiser", us("s'organiser"))

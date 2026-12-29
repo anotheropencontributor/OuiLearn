@@ -3875,7 +3875,7 @@ WARNING_NOTES = {
     "infirme": "« Handicapé » is preferred today: this word can offend.",
     "estropié": "Said of a person, this word can offend. « Handicapé » is preferred today.",
     "infirmité": "« Handicap » is preferred today: this word can offend.",
-    "étage": "In Québec, « le premier étage » is often the ground floor. In France, it is one floor up.",
+    "étage": "In Québec, « le premier étage » is often the ground floor. In France, it is one floor up, so « le troisième étage » is the third floor in the UK and the fourth in the US.",
     "beigne": "« Un beigne » is the pastry, « une beigne » the slap.",
     "garde-robe": "In Québec, a closet is usually masculine: « un garde-robe ».",
     "baiser": "As a verb, « baiser » is vulgar today: to kiss someone is « embrasser ».",

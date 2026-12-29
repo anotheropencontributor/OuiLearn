@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 52,
+ "version": 53,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -309,7 +309,7 @@
    "examples": [
     {
      "fr": "L'arrêt de bus est juste devant la pharmacie.",
-     "en": "The bus stop is right in front of the chemist's."
+     "en": "The bus stop is right in front of the pharmacy."
     }
    ],
    "synonyms": [
@@ -2256,7 +2256,7 @@
    "term": "arrêt maladie",
    "en": [
     "sick leave",
-    "sick note"
+    "sick note, doctor's note"
    ],
    "examples": [
     {
@@ -3296,7 +3296,7 @@
    "examples": [
     {
      "fr": "Il faut un permis de conduire pour louer une voiture.",
-     "en": "You need a driving licence to hire a car."
+     "en": "You need a driving licence to rent a car."
     }
    ],
    "notes": "In speech, usually just le permis: passer le permis is to take the driving test. Plural: des permis de conduire."
@@ -3329,7 +3329,7 @@
    "level": "A2",
    "term": "aller simple",
    "en": [
-    "one-way ticket, single ticket"
+    "single ticket (UK), one-way ticket"
    ],
    "gender": "m",
    "pos": "nom",
@@ -3621,12 +3621,12 @@
    "level": "B1",
    "term": "avoir un petit creux",
    "en": [
-    "to feel a bit peckish"
+    "to feel a bit peckish (UK), to feel a bit hungry"
    ],
    "examples": [
     {
      "fr": "J'ai un petit creux, il reste du pain ?",
-     "en": "I'm a bit peckish, is there any bread left?"
+     "en": "I'm a bit hungry, is there any bread left?"
     }
    ],
    "register": "familier",
@@ -3686,7 +3686,7 @@
    "level": "A2",
    "term": "à emporter",
    "en": [
-    "to take away (UK), to go (US)"
+    "to take away (UK), to go (US) (of food)"
    ],
    "examples": [
     {
@@ -3728,7 +3728,7 @@
    "level": "A2",
    "term": "pour emporter",
    "en": [
-    "to take away (UK), to go (US)"
+    "to take away (UK), to go (US) (of food)"
    ],
    "examples": [
     {
@@ -4190,7 +4190,7 @@
    "term": "travaux",
    "en": [
     "building work, renovations",
-    "roadworks"
+    "roadworks (UK), roadwork (US)"
    ],
    "gender": "mpl",
    "pos": "nom",
@@ -4205,7 +4205,6 @@
     "construction",
     "construction work",
     "construction works",
-    "roadwork",
     "works"
    ]
   },
@@ -4233,7 +4232,7 @@
    "level": "B1",
    "term": "colocation",
    "en": [
-    "flatshare, house share"
+    "flatshare (UK), house share (UK), shared apartment, shared house"
    ],
    "examples": [
     {
@@ -4251,9 +4250,7 @@
    ],
    "accept": [
     "flat sharing",
-    "house sharing",
-    "shared apartment",
-    "shared house"
+    "house sharing"
    ]
   },
   {
@@ -4288,7 +4285,7 @@
    "level": "B1",
    "term": "trois-pièces",
    "en": [
-    "two-bedroom flat (three main rooms)"
+    "two-bedroom flat (UK), two-bedroom apartment (three main rooms)"
    ],
    "examples": [
     {
@@ -4320,7 +4317,7 @@
    "level": "B1",
    "term": "quatre et demie",
    "en": [
-    "two-bedroom flat"
+    "two-bedroom flat (UK), two-bedroom apartment"
    ],
    "examples": [
     {
@@ -5648,12 +5645,12 @@
    "level": "B1",
    "term": "trier ses déchets",
    "en": [
-    "to sort one's rubbish (for recycling)"
+    "to sort one's rubbish (UK), to sort one's trash (US) (for recycling)"
    ],
    "examples": [
     {
      "fr": "Ici, on trie les déchets : le verre, le plastique et le reste.",
-     "en": "Here we sort the rubbish: glass, plastic, and everything else."
+     "en": "Here we sort our rubbish: glass, plastic, and everything else."
     }
    ],
    "synonyms": [
@@ -6117,12 +6114,12 @@
    "term": "langue de bois",
    "en": [
     "political doublespeak",
-    "waffle"
+    "waffle (UK), empty talk"
    ],
    "examples": [
     {
      "fr": "Assez de langue de bois, répondez à la question !",
-     "en": "Enough waffle, answer the question!"
+     "en": "Enough empty talk, answer the question!"
     }
    ],
    "gender": "f",
@@ -7154,7 +7151,7 @@
    "level": "B1",
    "term": "avoir la moyenne",
    "en": [
-    "to get a pass mark"
+    "to get a pass mark (UK), to get a passing grade (US)"
    ],
    "examples": [
     {
@@ -7168,7 +7165,6 @@
     "work and money"
    ],
    "accept": [
-    "to get a passing grade",
     "to pass",
     "to get a pass",
     "to get the pass mark",
@@ -7473,13 +7469,13 @@
    "level": "B1",
    "term": "chelou",
    "en": [
-    "weird, dodgy, sketchy"
+    "weird, sketchy, dodgy (UK)"
    ],
    "pos": "adjectif",
    "examples": [
     {
      "fr": "Il y a un type chelou devant l'immeuble.",
-     "en": "There's a dodgy-looking guy outside the building.",
+     "en": "There's a sketchy-looking guy outside the building.",
      "region": "fr"
     }
    ],
@@ -7538,14 +7534,14 @@
    "level": "B2",
    "term": "dég",
    "en": [
-    "gutted, really disappointed",
+    "really disappointed, gutted (UK)",
     "gross, disgusting"
    ],
    "pos": "adjectif",
    "examples": [
     {
      "fr": "Je suis trop dég, le concert est annulé.",
-     "en": "I'm so gutted, the concert's been cancelled.",
+     "en": "I'm so disappointed, the concert's been cancelled.",
      "region": "fr"
     },
     {
@@ -7682,12 +7678,12 @@
    "level": "B2",
    "term": "avoir le seum",
    "en": [
-    "to be gutted, to be sore (about a setback)"
+    "to be bitter, to be sore, to be gutted (UK) (about a setback)"
    ],
    "examples": [
     {
      "fr": "J'ai le seum, on a perdu en finale.",
-     "en": "I'm gutted, we lost in the final.",
+     "en": "I'm so bitter, we lost in the final.",
      "region": "fr"
     }
    ],
@@ -7713,7 +7709,6 @@
     "annoyance"
    ],
    "accept": [
-    "to be bitter",
     "to be annoyed",
     "to be salty"
    ]

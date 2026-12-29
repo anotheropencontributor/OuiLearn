@@ -389,7 +389,7 @@ object EnglishSpelling {
         same("discoloration", "discolouration", "discolouration")
 
         // center / centre.
-        listOf("cent", "theat", "fib", "lit", "somb", "spect", "lust", "calib", "sab", "meag", "sepulch", "epicent", "amphitheat", "scept", "saltpet")
+        listOf("cent", "supercent", "theat", "fib", "lit", "somb", "spect", "lust", "calib", "sab", "meag", "sepulch", "epicent", "amphitheat", "scept", "saltpet")
             .forEach { stem ->
                 same("${stem}er", "${stem}re", "${stem}re")
                 same("${stem}ers", "${stem}res", "${stem}res")

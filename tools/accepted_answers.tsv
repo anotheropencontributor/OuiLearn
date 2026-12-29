@@ -1402,6 +1402,7 @@ bonne-soiree	have a great evening
 bonne-soiree	have a lovely evening
 bonnes-vacances	have a nice holiday
 bonnes-vacances	have a great holiday
+bonnes-vacances	enjoy your holiday!
 borne-d-incendie	hydrant
 borne-de-recharge	charger
 borne-de-recharge	electric vehicle charging point
@@ -4343,7 +4344,6 @@ fr-blair	schnozz
 fr-boite-mail	mailbox
 fr-boite-mail	email inbox
 fr-boite-mail	email
-fr-bureau-de-tabac	tobacco shop
 fr-c-est-carre	it's all set
 fr-c-est-carre	it's sorted
 fr-c-est-carre	all good
@@ -4388,7 +4388,6 @@ fr-cucul-la-praline	cheesy
 fr-cucul-la-praline	silly
 fr-cuillere-a-cafe	coffee spoon
 fr-debit-de-tabac	tobacconist
-fr-debit-de-tabac	tobacco shop
 fr-dieteticien	dietician
 fr-dieteticien	nutritionist
 fr-drive	drive-thru
@@ -5157,7 +5156,6 @@ jour-de-l-an	1 January
 jour-ferie	federal holiday
 jour-ferie	holiday
 jour-ferie	national holiday
-jour-ferie	statutory holiday
 journal-televise	news bulletin
 journal-televise	newscast
 journellement	on a daily basis
@@ -5736,7 +5734,6 @@ lx-aller-noun	journey out
 lx-aller-retour-noun	return
 lx-aller-retour-noun	return journey
 lx-aller-retour-noun	return trip
-lx-aller-retour-noun	round-trip ticket
 lx-aller-retour-noun	there and back
 lx-allie-noun	friendly
 lx-allonger-verb	to stretch
@@ -6142,7 +6139,6 @@ lx-benevole-adj	volunteer
 lx-bequille-noun	crutches
 lx-bercail-noun	fold
 lx-bercail-noun	home
-lx-berceau-noun	crib
 lx-berge-noun	year
 lx-bermuda-noun	shorts
 lx-beta-adj	stupid
@@ -6181,6 +6177,7 @@ lx-bijouterie-noun	jeweller
 lx-billard-noun	pool
 lx-billetterie-noun	box office
 lx-bique-noun	she-goat
+lx-biscotte-noun	crispbread toast
 lx-bise-noun	peck
 lx-bise-noun	peck on the cheek
 lx-bisou-noun	peck
@@ -6294,6 +6291,7 @@ lx-boutique-noun	store
 lx-bouton-noun	knob
 lx-bouton-noun	switch
 lx-boutonner-verb	to button up
+lx-boutonneux-adj	pimpled
 lx-bowling-noun	tenpin bowling
 lx-boyau-noun	catgut
 lx-brader-verb	to sell off
@@ -6535,7 +6533,6 @@ lx-chagriner-verb	to worry
 lx-chahut-noun	horseplay
 lx-chahuter-verb	to mess around
 lx-chaine-noun	TV channel
-lx-chaloupe-noun	rowboat
 lx-chamaillerie-noun	quarrel
 lx-chambouler-verb	to upset
 lx-championnat-noun	championships
@@ -6572,7 +6569,6 @@ lx-chasse-noun	toilet flush
 lx-chasse-noun	flush
 lx-chasser-verb	to chase
 lx-chasser-verb	to drive away
-lx-chasseur-noun	bellhop
 lx-chatain-adj	chestnut
 lx-chatain-adj	chestnut-coloured
 lx-chatier-verb	to castigate
@@ -6657,7 +6653,6 @@ lx-circuler-verb	to move along
 lx-circuler-verb	to run
 lx-circuler-verb	to travel
 lx-cite-noun	council estate
-lx-cite-noun	housing project
 lx-cite-noun	town
 lx-citronnade-noun	lemonade
 lx-clair-adj	bright
@@ -6722,21 +6717,21 @@ lx-collecteur-noun	sewer
 lx-college-noun	junior high
 lx-college-noun	junior high school
 lx-college-noun	lower secondary school
-lx-college-noun	middle school
 lx-collegien-noun	junior high student
-lx-collegien-noun	middle school student
 lx-collegien-noun	middle schooler
 lx-collegien-noun	schoolboy
 lx-collegien-noun	secondary school student
 lx-collegue-noun	co-worker
 lx-collegue-noun	workmate
 lx-coller-verb	to paste
+lx-colline-noun	downs
 lx-colo-noun	camp
 lx-colocataire-noun	co-tenant
 lx-colocataire-noun	roomie
 lx-colon-noun	colonizer
 lx-colon-noun	colonial settler
 lx-colon-noun	camper
+lx-colon-noun	child at a holiday camp
 lx-colporteur-noun	peddler
 lx-coltiner-verb	to lug
 lx-coltiner-verb	to get stuck with
@@ -6749,7 +6744,6 @@ lx-comble-noun	pinnacle
 lx-comedien-noun	stage actor
 lx-comique-adj	comical
 lx-commander-verb	to order food
-lx-commanditaire-noun	silent partner
 lx-commencer-verb	to commence
 lx-commencer-verb	to get started
 lx-commencer-verb	to start off
@@ -6823,7 +6817,6 @@ lx-confier-verb	to confide in
 lx-confiner-verb	to border
 lx-confins-noun	confines
 lx-confins-noun	edges
-lx-confiserie-noun	candy store
 lx-confiserie-noun	confectioner's
 lx-conforme-adj	consistent with
 lx-conformer-verb	to conform
@@ -6939,7 +6932,6 @@ lx-coque-noun	phone case
 lx-coquillage-noun	seashells
 lx-coquillage-noun	shell
 lx-corbeille-noun	trash can
-lx-corbeille-noun	trash
 lx-corbeille-noun	recycle bin
 lx-corniche-noun	corniche
 lx-correct-adj	acceptable
@@ -6963,7 +6955,6 @@ lx-couche-culotte-noun	nappy
 lx-coucher-verb	to go to sleep
 lx-coucher-verb	to lie down
 lx-couchette-noun	sleeping berth
-lx-couette-noun	comforter
 lx-couette-noun	pigtails
 lx-couloir-noun	hall
 lx-couloir-noun	passage
@@ -7020,7 +7011,6 @@ lx-craquer-verb	to snap
 lx-crasse-noun	muck
 lx-cravache-noun	quirt
 lx-creance-noun	debt
-lx-creche-noun	daycare
 lx-creche-noun	daycare centre
 lx-creche-noun	nursery
 lx-credible-adj	believable
@@ -7029,7 +7019,6 @@ lx-cretin-noun	fool
 lx-crevaison-noun	flat
 lx-crevant-adj	side-splitting
 lx-creve-noun	bad cold
-lx-crever-verb	to get a flat tyre
 lx-crever-verb	to get a puncture
 lx-crever-verb	to have a flat tire
 lx-crever-verb	to pop
@@ -7583,7 +7572,6 @@ lx-douleur-noun	ache
 lx-douloureux-adj	sore
 lx-doux-adj	smooth
 lx-draguer-verb	to flirt
-lx-draguer-verb	to hit on
 lx-draguer-verb	to pick up
 lx-drap-noun	bed sheet
 lx-drap-noun	sheets
@@ -7601,6 +7589,7 @@ lx-du-noun	what is owed
 lx-du-noun	what is due
 lx-duper-verb	to deceive
 lx-duper-verb	to trick
+lx-duplex-noun	building with two flats
 lx-duree-noun	period
 lx-durement-adv	hard
 lx-durer-verb	to go on
@@ -8136,7 +8125,6 @@ lx-expeditif-adj	rapid
 lx-expertise-noun	appraisal
 lx-expertise-noun	assessment
 lx-expertise-noun	expert knowledge
-lx-expiration-noun	expiration
 lx-expirer-verb	to exhale
 lx-exploit-noun	achievement
 lx-expo-noun	expo
@@ -8412,7 +8400,6 @@ lx-franchement-adv	honestly
 lx-franchement-adv	to be honest
 lx-franchir-verb	to get over
 lx-franchise-noun	openness
-lx-frange-noun	bangs
 lx-frappeur-noun	hitter
 lx-frayer-verb	to mix
 lx-frayer-verb	to associate
@@ -8427,6 +8414,7 @@ lx-frequenter-verb	to attend
 lx-frequenter-verb	to date
 lx-frequenter-verb	to hang out with
 lx-frerot-noun	kid brother
+lx-friandise-noun	titbit
 lx-fric-noun	cash
 lx-fric-noun	money
 lx-frimer-verb	to brag
@@ -8474,7 +8462,6 @@ lx-galere-noun	ordeal
 lx-galerie-noun	art gallery
 lx-galette-noun	pancake
 lx-galopin-noun	ragamuffin
-lx-gamelle-noun	mess kit
 lx-gamelle-noun	billycan
 lx-gamelle-noun	pet food bowl
 lx-gamin-adj	childish
@@ -8677,7 +8664,6 @@ lx-guetter-verb	to watch
 lx-guetter-verb	to lie in wait
 lx-gueule-noun	gob
 lx-gueuler-verb	to shout
-lx-gueuleton-noun	feast
 lx-guichet-noun	box office
 lx-guichet-noun	ticket window
 lx-guidon-noun	handlebar
@@ -8685,7 +8671,6 @@ lx-guigne-noun	rotten luck
 lx-guignol-noun	fool
 lx-guinde-adj	stuffy
 lx-guirlande-noun	fairy lights
-lx-guirlande-noun	string of lights
 lx-gymnase-noun	gymnasium
 lx-gymnase-noun	sports centre
 lx-gymnastique-noun	gym
@@ -8782,7 +8767,6 @@ lx-imbecillite-noun	imbecility
 lx-imbecillite-noun	foolishness
 lx-imbu-adj	imbued
 lx-imiter-verb	to mimic
-lx-immatriculation-noun	licence plate
 lx-immatriculation-noun	registration number
 lx-immediat-adj	instant
 lx-immediatement-adv	right away
@@ -8866,7 +8850,6 @@ lx-indemne-adj	unharmed
 lx-indemne-adj	uninjured
 lx-independant-adj	freelance
 lx-indic-noun	informer
-lx-indic-noun	snitch
 lx-indicateur-noun	informant
 lx-indication-noun	information
 lx-indifference-noun	uncaringness
@@ -9004,8 +8987,6 @@ lx-internaute-noun	netizen
 lx-internaute-noun	web user
 lx-interne-adj	inner
 lx-interne-adj	inside
-lx-interne-noun	intern
-lx-interne-noun	resident
 lx-interner-verb	to section
 lx-internet-noun	net
 lx-internet-noun	web
@@ -9086,7 +9067,6 @@ lx-jeu-noun	gambling
 lx-jeune-adj	youth
 lx-jeunesse-noun	young people
 lx-jogging-noun	running
-lx-jogging-noun	sweatpants
 lx-jogging-noun	tracksuit bottoms
 lx-joie-noun	delight
 lx-joindre-verb	to connect
@@ -9156,7 +9136,6 @@ lx-largue-adj	ditched
 lx-lasagne-noun	lasagna
 lx-lavabo-noun	basin
 lx-lavabo-noun	bathroom sink
-lx-lavabo-noun	sink
 lx-lave-linge-noun	washer
 lx-laver-verb	to wash oneself
 lx-laver-verb	to get washed
@@ -9410,14 +9389,12 @@ lx-matos-noun	stuff
 lx-matraque-noun	billy club
 lx-matraque-noun	blackjack
 lx-matraque-noun	club
-lx-matraque-noun	nightstick
 lx-matrice-noun	uterus
 lx-maussade-adj	dreary
 lx-mauvais-adj	poor
 lx-mauviette-noun	wuss
 lx-mec-noun	dude
 lx-mec-noun	man
-lx-mecanicien-noun	engineer
 lx-mecanicien-noun	train engineer
 lx-mechamment-adv	meanly
 lx-mechancete-noun	meanness
@@ -9703,7 +9680,6 @@ lx-nul-adj	of poor quality
 lx-nul-adj	awful
 lx-nul-adj	bad
 lx-nul-adj	no good
-lx-nul-adj	terrible
 lx-nul-adj	useless
 lx-nul-adj	worthless
 lx-objectif-noun	purpose
@@ -9801,7 +9777,6 @@ lx-panneau-noun	road sign
 lx-panneau-noun	traffic sign
 lx-panoplie-noun	outfit
 lx-panoplie-noun	costume
-lx-pansement-noun	Band-Aid
 lx-pansement-noun	sticking plaster
 lx-pantoufle-noun	house slipper
 lx-papa-noun	pa
@@ -9956,7 +9931,6 @@ lx-percuter-verb	to collide with
 lx-percuter-verb	to run into
 lx-perdre-verb	to be lost
 lx-perdre-verb	to waste
-lx-peremption-noun	expiration
 lx-perfectionner-verb	to refine
 lx-perfectionner-verb	to hone
 lx-perilleux-adj	risky
@@ -9974,7 +9948,6 @@ lx-personnel-noun	employees
 lx-personnel-noun	workforce
 lx-perspicace-adj	perspicacious
 lx-persuader-verb	to convince
-lx-pervenche-noun	meter maid
 lx-pester-verb	to rant
 lx-pester-verb	to fulminate
 lx-petiller-verb	to twinkle
@@ -10061,7 +10034,6 @@ lx-piquer-verb	to nick
 lx-piqure-noun	bug bite
 lx-piqure-noun	insect bite
 lx-piqure-noun	needle
-lx-piqure-noun	shot
 lx-piscine-noun	pool
 lx-pisser-verb	to pee
 lx-piste-noun	slope
@@ -10141,7 +10113,6 @@ lx-policier-noun	policeman
 lx-policier-noun	police film
 lx-policier-noun	cop
 lx-pommade-noun	balm
-lx-pompe-noun	press-up
 lx-pompon-noun	pompon
 lx-pomponner-verb	to primp
 lx-ponction-noun	deduction
@@ -10300,7 +10271,6 @@ lx-principalement-adv	primarily
 lx-prise-noun	wall socket
 lx-prise-noun	electric socket
 lx-prise-noun	electrical outlet
-lx-prise-noun	outlet
 lx-prise-noun	plug socket
 lx-prise-noun	power outlet
 lx-prise-noun	power socket
@@ -10363,6 +10333,7 @@ lx-prospectus-noun	prospectus
 lx-prouesse-noun	prowess
 lx-provenir-verb	to originate
 lx-provenir-verb	to come
+lx-proviseur-noun	headmistress
 lx-provision-noun	groceries
 lx-provisoirement-adv	for now
 lx-provisoirement-adv	temporarily
@@ -10384,7 +10355,6 @@ lx-puissance-noun	dominion
 lx-puissance-noun	might
 lx-puissant-adj	strong
 lx-pull-noun	jersey
-lx-punaise-noun	thumbtack
 lx-punaise-noun	push pin
 lx-pupitre-noun	school desk
 lx-puree-noun	mash
@@ -10467,9 +10437,9 @@ lx-ralentir-verb	to slow
 lx-ralentissement-noun	deceleration
 lx-raler-verb	to whine
 lx-raler-verb	to whinge
-lx-raleur-noun	complainer
 lx-raleur-noun	grumbler
-lx-rallonge-noun	extension cord
+lx-raleur-noun	whinger
+lx-raleur-noun	kvetch
 lx-rallonger-verb	to make longer
 lx-ramasser-verb	to gather up
 lx-ramener-verb	to bring home
@@ -10744,7 +10714,6 @@ lx-remuer-verb	to wiggle
 lx-rencarder-verb	to inform
 lx-rencarder-verb	to inquire
 lx-rencherir-verb	to go one better
-lx-rencontre-noun	match
 lx-rencontrer-verb	to encounter
 lx-rencontrer-verb	to meet with
 lx-rencontrer-verb	to run into
@@ -10930,7 +10899,6 @@ lx-revers-noun	flipside
 lx-revetir-verb	to clothe
 lx-revetir-verb	to dress
 lx-revirement-noun	change of mind
-lx-reviser-verb	to study
 lx-revision-noun	overhaul
 lx-revisiter-verb	to visit again
 lx-revocation-noun	act of revoking
@@ -10940,7 +10908,6 @@ lx-revoir-verb	to revise
 lx-revolter-verb	to disgust
 lx-revolver-noun	gun
 lx-revolver-noun	handgun
-lx-rez-de-chaussee-noun	first floor
 lx-rez-de-chaussee-noun	ground level
 lx-rez-de-chaussee-noun	main floor
 lx-rez-de-chaussee-noun	street level
@@ -11198,7 +11165,6 @@ lx-snobisme-noun	snobbishness
 lx-soccer-noun	association football
 lx-socle-noun	basis
 lx-soi-disant-adj	supposedly
-lx-soignant-noun	caregiver
 lx-soigne-adj	immaculate
 lx-soigne-adj	carefully made
 lx-soigner-verb	to care for
@@ -11291,7 +11257,6 @@ lx-souvenir-noun	keepsake
 lx-souvenir-noun	memento
 lx-souvenir-verb	to recall
 lx-souvent-adv	frequently
-lx-sparadrap-noun	Band-Aid
 lx-specialement-adv	particularly
 lx-specialite-noun	major
 lx-specialite-noun	specialty
@@ -11570,7 +11535,6 @@ lx-tong-noun	flip-flops
 lx-toque-noun	toque
 lx-toquer-verb	to tap
 lx-torchon-noun	cleaning cloth
-lx-torchon-noun	dish towel
 lx-torchon-noun	dishcloth
 lx-torchon-noun	kitchen towel
 lx-tordre-verb	to wring out
@@ -11810,7 +11774,6 @@ lx-verrou-noun	deadbolt
 lx-vers-noun	line of poetry
 lx-vertigineux-adj	dizzy
 lx-vestiaire-noun	changing rooms
-lx-vestiaire-noun	coat check
 lx-vestiaire-noun	coatroom
 lx-vestiaire-noun	dressing room
 lx-vestibule-noun	entrance hall
@@ -11918,7 +11881,6 @@ lx-wagon-noun	coach
 lx-wagon-noun	railroad car
 lx-wagon-noun	railway carriage
 lx-wagon-noun	train car
-lx-zapper-verb	to channel surf
 lx-zapper-verb	to skip over
 lx-zapper-verb	to change channels
 lx-zapper-verb	to flick through channels
@@ -13835,7 +13797,6 @@ qc-suce	soother
 qc-sucre-a-glacer	confectioners' sugar
 qc-sucre-a-glacer	confectioner's sugar
 qc-tabagie	smoke shop
-qc-tabagie	tobacco shop
 qc-talon-de-paie	wage slip
 qc-telejournal	news bulletin
 qc-telejournal	newscast
@@ -14179,7 +14140,6 @@ roman-policier	whodunnit
 roman-policier	crime fiction
 roman-policier	detective story
 roue-de-secours	spare
-rouge-comme-une-tomate	as red as a beet
 rouge-comme-une-tomate	as red as a tomato
 rouge-comme-une-tomate	as red as a lobster
 rouge-comme-une-tomate	bright red
@@ -15441,7 +15401,6 @@ tp-avoir-de-la-misere	to have difficulties
 tp-avoir-de-la-misere	to have difficulty with
 tp-avoir-de-la-misere	to have trouble with
 tp-avoir-de-la-misere	to have difficulty in
-tp-avoir-la-moyenne	to get a passing grade
 tp-avoir-la-moyenne	to pass
 tp-avoir-la-moyenne	to get a pass
 tp-avoir-la-moyenne	to get the pass mark
@@ -15454,7 +15413,6 @@ tp-avoir-le-droit-de	to have a right to
 tp-avoir-le-droit-de	to be within one's rights to
 tp-avoir-le-droit-de	to have permission to
 tp-avoir-le-droit-de	to have the right of
-tp-avoir-le-seum	to be bitter
 tp-avoir-le-seum	to be annoyed
 tp-avoir-le-seum	to be salty
 tp-avoir-mal-a	to ache
@@ -15568,8 +15526,6 @@ tp-clocher	belfry
 tp-clocher	church tower
 tp-colocation	flat sharing
 tp-colocation	house sharing
-tp-colocation	shared apartment
-tp-colocation	shared house
 tp-composter	to punch one's ticket
 tp-composter	to stamp one's ticket
 tp-composter	to validate a ticket
@@ -16204,7 +16160,6 @@ tp-travaux	building works
 tp-travaux	construction
 tp-travaux	construction work
 tp-travaux	construction works
-tp-travaux	roadwork
 tp-travaux	works
 tp-tremblement-de-terre	quake
 tp-trente-sous	25 cents

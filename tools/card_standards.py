@@ -38,6 +38,8 @@ BRITISH_AMERICAN = {
     ("to tick", "to check off"), ("to post", "to mail"), ("nail varnish", "=nail polish"), ("rucksack", "=backpack"),
     ("estate car", "station wagon"), ("beetroot", "beet"), ("broad bean", "fava bean"), ("sledge", "sled"), ("gherkin", "pickle"),
     ("telly", "=TV"), ("plait", "=braid"), ("to plait", "=to braid"), ("to do the washing-up", "=to do the dishes"),
+    ("set square", "triangle"), ("cot", "crib"), ("hypermarket", "supercentre"), ("bonnet", "hood"), ("waistcoat", "vest"),
+    ("resit", "makeup exam"), ("standard lamp", "=floor lamp"), ("Stanley knife", "=box cutter"),
 }
 # Letters said one by one with no French words behind them, or none that anyone would know.
 NO_FULL_FORM = {"dm", "wc"}

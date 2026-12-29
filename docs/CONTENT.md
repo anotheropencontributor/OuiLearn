@@ -150,6 +150,7 @@ Meanings:
 | A preposition | First if the verb has the meaning only with it, last if its English needs none | "(compter sur) to count on", "to give up (renoncer à)" |
 | French that would change with the English spelling | In guillemets, so that "honorable" stays as it is | "(« un score honorable »: a decent score)" |
 | A British and an American word side by side | Each marked, unless both countries use it | "lorry (UK), truck (US)", "nail polish, nail varnish (UK)" |
+| A regional word that means something else, or nothing, to other learners | A short note after the pair, in words everyone knows | "set square (UK), triangle (US) (geometry tool)" |
 | Who or what the verb acts on | In brackets, unless the words left would mean something else | "to get on (someone's) nerves", but "to stand someone up" |
 | A question or an exclamation | Each wording has its own mark, also before a comma | "how's things?, all good?" |
 

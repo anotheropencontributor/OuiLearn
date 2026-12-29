@@ -26,6 +26,11 @@ Your progress stays as it is.
 
 - From B1, the verb written out on the first page is an irregular one near your level, such as « résoudre » or « craindre ». It used to be a common one, such as « devoir », until you had verbs among your cards. It comes from your own cards once you've started seven such verbs.
 
+### Words and expressions
+
+- About 280 cards have clearer English for learners on both sides of the Atlantic. A British word now has the American one beside it, and the other way round, such as "hypermarket (UK), supercentre (US, Canada)". A short note explains words that could mean something else, such as "triangle (US) (geometry tool)".
+- Many example sentences now use English that is common in both. The answers you could type before still count.
+
 ## 2.2.0 (versionCode 32)
 
 This version adds 370 cards for everyday phrases and words, lets you choose how fast texts are read aloud, and keeps a copy of your progress before a backup is restored. On a computer it moves more smoothly, the arrow keys work on every page, and Windows has a version that brings its own French voice. Your progress stays as it is.

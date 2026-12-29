@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 64,
+ "version": 65,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -3155,7 +3155,7 @@
     },
     {
      "fr": "Demain, je fais la grasse mat'.",
-     "en": "Tomorrow I'm having a lie-in.",
+     "en": "Tomorrow I'm sleeping in.",
      "region": "fr"
     }
    ],
@@ -5829,7 +5829,7 @@
    "examples": [
     {
      "fr": "On a gym le mardi, n'oublie pas tes baskets.",
-     "en": "We have PE on Tuesdays, don't forget your trainers.",
+     "en": "We have PE on Tuesdays, don't forget your gym shoes.",
      "region": "fr"
     },
     {
@@ -5898,7 +5898,7 @@
    "examples": [
     {
      "fr": "Je vais prendre un burger avec des frites.",
-     "en": "I'll have a burger and chips."
+     "en": "I'll have a burger and fries."
     }
    ],
    "notes": "Short for hamburger."
@@ -7982,7 +7982,7 @@
    "examples": [
     {
      "fr": "La salle de classe est au premier étage.",
-     "en": "The classroom is on the first floor."
+     "en": "The classroom is one floor up."
     }
    ],
    "notes": "Plural: des salles de classe."
@@ -8240,7 +8240,7 @@
    "pos": "nom",
    "gender": "m",
    "en": [
-    "draw (UK), tie (US)"
+    "draw (UK), tie (US) (in a game)"
    ],
    "examples": [
     {
@@ -10493,7 +10493,7 @@
    "level": "B1",
    "term": "essence",
    "en": [
-    "petrol (UK), gas (US)",
+    "petrol (UK), gas (US) (for a car)",
     "essence (nature of a thing)",
     "species (of tree)",
     "essential oil, extract"
@@ -11462,7 +11462,7 @@
     },
     {
      "fr": "Je prends une côte de porc avec des frites.",
-     "en": "I'll have a pork chop with chips."
+     "en": "I'll have a pork chop with fries."
     }
    ],
    "notes": "Not « côté » (side) or « cote » (rating). Côte à côte: side by side."
@@ -15912,7 +15912,7 @@
    "examples": [
     {
      "fr": "Ce pull, combien ça coûte ?",
-     "en": "How much is this jumper?"
+     "en": "How much is this sweater?"
     }
    ],
    "synonyms": [
@@ -17170,7 +17170,7 @@
    "examples": [
     {
      "fr": "Mets un chandail chaud, il fait froid dehors.",
-     "en": "Put on a warm jumper, it's cold outside."
+     "en": "Put on a warm sweater, it's cold outside."
     }
    ],
    "accept": [
@@ -21317,7 +21317,7 @@
    "level": "B1",
    "term": "rouge comme une tomate",
    "en": [
-    "(as) red as a beetroot"
+    "(as) red as a beetroot (UK), (as) red as a beet (US)"
    ],
    "examples": [
     {
@@ -21332,7 +21332,6 @@
     "looks and character"
    ],
    "accept": [
-    "as red as a beet",
     "as red as a tomato",
     "as red as a lobster",
     "bright red",
@@ -22485,7 +22484,7 @@
    "examples": [
     {
      "fr": "J'ai passé une nuit blanche à réviser.",
-     "en": "I stayed up all night revising."
+     "en": "I stayed up all night studying."
     }
    ],
    "tags": [
@@ -22773,7 +22772,7 @@
    "examples": [
     {
      "fr": "Je suis passé à la pharmacie en allant à la poste : j'ai fait d'une pierre deux coups.",
-     "en": "I stopped at the chemist's on the way to the post office, and killed two birds with one stone."
+     "en": "I stopped at the pharmacy on the way to the post office, and killed two birds with one stone."
     }
    ],
    "tags": [
@@ -26225,7 +26224,7 @@
    "examples": [
     {
      "fr": "Tu as intérêt à réviser si tu veux réussir.",
-     "en": "You'd better revise if you want to pass."
+     "en": "You'd better study if you want to pass."
     },
     {
      "fr": "Vous avez intérêt à comparer les prix.",
@@ -37861,7 +37860,7 @@
    "examples": [
     {
      "fr": "Arrête de chialer, on part dans cinq minutes.",
-     "en": "Stop moaning, we're leaving in five minutes.",
+     "en": "Stop complaining, we're leaving in five minutes.",
      "region": "qc"
     },
     {
@@ -38493,7 +38492,7 @@
    "term": "jour férié",
    "en": [
     "public holiday",
-    "bank holiday"
+    "bank holiday (UK), statutory holiday (Canada)"
    ],
    "gender": "m",
    "pos": "nom",
@@ -38507,8 +38506,7 @@
    "accept": [
     "federal holiday",
     "holiday",
-    "national holiday",
-    "statutory holiday"
+    "national holiday"
    ]
   },
   {
@@ -38631,7 +38629,7 @@
    "examples": [
     {
      "fr": "Mon chandail a rétréci dans la sécheuse.",
-     "en": "My jumper shrank in the tumble dryer."
+     "en": "My sweater shrank in the dryer."
     }
    ],
    "accept": [
@@ -45048,7 +45046,7 @@
    "examples": [
     {
      "fr": "La casserole est sur la cuisinière.",
-     "en": "The saucepan is on the cooker."
+     "en": "The saucepan is on the stove."
     }
    ],
    "variants": [
@@ -47427,7 +47425,7 @@
    "level": "A1",
    "term": "bonnes vacances !",
    "en": [
-    "have a good holiday!, enjoy your holiday!"
+    "have a good holiday! (UK), have a good vacation! (US)"
    ],
    "examples": [
     {
@@ -47444,7 +47442,8 @@
    ],
    "accept": [
     "have a nice holiday",
-    "have a great holiday"
+    "have a great holiday",
+    "enjoy your holiday!"
    ]
   },
   {
@@ -48068,7 +48067,7 @@
    "gender": "m",
    "region": "qc",
    "en": [
-    "craft knife, Stanley knife, box cutter"
+    "craft knife, box cutter, Stanley knife (UK)"
    ],
    "variants": [
     {
@@ -48406,7 +48405,7 @@
    "gender": "m",
    "region": "qc",
    "en": [
-    "table football, foosball (game)"
+    "table football (UK), foosball (US) (game)"
    ],
    "variants": [
     {
@@ -48657,7 +48656,7 @@
    "gender": "f",
    "region": "qc",
    "en": [
-    "tobacconist's, newsagent's"
+    "tobacconist's, tobacco shop, newsagent's (UK)"
    ],
    "variants": [
     {
@@ -48676,8 +48675,7 @@
    ],
    "notes": "In France, une tabagie is a room full of smoke.",
    "accept": [
-    "smoke shop",
-    "tobacco shop"
+    "smoke shop"
    ]
   },
   {
@@ -49372,7 +49370,7 @@
    "gender": "m",
    "region": "fr",
    "en": [
-    "tobacconist's"
+    "tobacconist's, tobacco shop"
    ],
    "variants": [
     {
@@ -49395,10 +49393,7 @@
      "region": "fr"
     }
    ],
-   "notes": "Plural: des bureaux de tabac.",
-   "accept": [
-    "tobacco shop"
-   ]
+   "notes": "Plural: des bureaux de tabac."
   },
   {
    "id": "fr-station-de-lavage",
@@ -53062,7 +53057,7 @@
    "examples": [
     {
      "fr": "On a emporté le vieux canapé à la déchetterie.",
-     "en": "We took the old sofa to the tip."
+     "en": "We took the old sofa to the recycling centre."
     }
    ],
    "notes": "Also spelt déchèterie. In Québec, écocentre is far more common.",
@@ -56068,7 +56063,7 @@
    "register": "familier",
    "en": [
     "flatmate (UK), roommate (US)",
-    "(la coloc) flatshare, shared flat"
+    "(la coloc) flatshare (UK), shared flat (UK), shared apartment"
    ],
    "synonyms": [
     {
@@ -56993,7 +56988,7 @@
    "pos": "abréviation",
    "gender": "mpl",
    "en": [
-    "toilet, loo"
+    "toilet, loo (UK), restroom (US)"
    ],
    "synonyms": [
     {
@@ -57206,7 +57201,7 @@
    "pos": "nom",
    "gender": "m",
    "en": [
-    "jug, pitcher (US)"
+    "jug, pitcher (US) (for water)"
    ],
    "synonyms": [
     {
@@ -65683,7 +65678,7 @@
    "level": "C1",
    "term": "débit de tabac",
    "en": [
-    "tobacconist's"
+    "tobacconist's, tobacco shop"
    ],
    "pos": "nom",
    "gender": "m",
@@ -65706,8 +65701,7 @@
    "unlisted": true,
    "rare": true,
    "accept": [
-    "tobacconist",
-    "tobacco shop"
+    "tobacconist"
    ]
   },
   {
@@ -70968,7 +70962,7 @@
      "en": "You're not allowed to park in front of a fire hydrant."
     }
    ],
-   "notes": "Strictly, the one that stands up from the pavement is une borne d'incendie, but many people use bouche d'incendie for both. Plural: des bouches d'incendie."
+   "notes": "Strictly, the one that stands above the ground is une borne d'incendie, but many people use bouche d'incendie for both. Plural: des bouches d'incendie."
   },
   {
    "id": "bulletin-de-salaire",
@@ -74051,7 +74045,7 @@
    "examples": [
     {
      "fr": "Ce pull se lave à la main.",
-     "en": "This jumper should be washed by hand."
+     "en": "This sweater should be washed by hand."
     },
     {
      "fr": "Elle est entrée, une lettre à la main.",
@@ -80383,7 +80377,7 @@
    "examples": [
     {
      "fr": "On a taillé le bout de gras pendant une heure sur le trottoir.",
-     "en": "We stood chatting on the pavement for an hour."
+     "en": "We stood chatting in the street for an hour."
     }
    ],
    "synonyms": [
@@ -81317,12 +81311,12 @@
    "term": "la vache !",
    "register": "familier",
    "en": [
-    "wow!, blimey!"
+    "wow!, blimey! (UK)"
    ],
    "examples": [
     {
      "fr": "Deux cents euros ? La vache !",
-     "en": "Two hundred euros? Blimey!"
+     "en": "Two hundred euros? Wow!"
     }
    ],
    "synonyms": [
@@ -83312,7 +83306,7 @@
    "pos": "nom",
    "gender": "m",
    "en": [
-    "shandy"
+    "shandy (beer with lemon soda)"
    ],
    "examples": [
     {
@@ -83902,7 +83896,7 @@
    "examples": [
     {
      "fr": "Le café est encore sur la plaque de cuisson.",
-     "en": "The coffee is still on the hob."
+     "en": "The coffee is still on the stove."
     }
    ],
    "notes": "Plural: des plaques de cuisson.",
@@ -84042,7 +84036,7 @@
    "examples": [
     {
      "fr": "Il y a une roue de secours dans le coffre.",
-     "en": "There's a spare wheel in the boot."
+     "en": "There's a spare wheel in the back of the car."
     }
    ],
    "notes": "Plural: des roues de secours.",
@@ -84482,7 +84476,7 @@
    "examples": [
     {
      "fr": "N'oublie pas tes baskets pour l'EPS.",
-     "en": "Don't forget your trainers for PE.",
+     "en": "Don't forget your gym shoes for PE.",
      "region": "fr"
     }
    ],
@@ -86934,7 +86928,7 @@
    "examples": [
     {
      "fr": "Quelle pharmacie est de garde ce soir ?",
-     "en": "Which chemist's is on duty tonight?"
+     "en": "Which pharmacy is on duty tonight?"
     }
    ],
    "tags": [
@@ -88826,7 +88820,7 @@
    "pos": "nom",
    "gender": "f",
    "en": [
-    "shortcrust pastry (sweet and crumbly)"
+    "shortcrust pastry (UK), pie crust (US) (sweet and crumbly)"
    ],
    "examples": [
     {
@@ -89377,7 +89371,7 @@
    "examples": [
     {
      "fr": "Tu as froid ? Prends mon pull.",
-     "en": "Are you cold? Take my jumper."
+     "en": "Are you cold? Take my sweater."
     }
    ],
    "antonyms": [
@@ -89808,7 +89802,7 @@
    "pos": "nom",
    "gender": "m",
    "en": [
-    "draught (UK), draft (US)"
+    "draught (UK), draft (US) (cold air)"
    ],
    "examples": [
     {
@@ -90883,7 +90877,7 @@
    "examples": [
     {
      "fr": "Tu as mis ton pull à l'envers.",
-     "en": "You've put your jumper on inside out."
+     "en": "You've put your sweater on inside out."
     },
     {
      "fr": "Le tableau est accroché à l'envers.",
@@ -91526,7 +91520,7 @@
     },
     {
      "fr": "Il y a une pharmacie par ici ?",
-     "en": "Is there a chemist's around here?"
+     "en": "Is there a pharmacy around here?"
     }
    ],
    "antonyms": [
@@ -94516,7 +94510,7 @@
    "level": "B1",
    "term": "en solde",
    "en": [
-    "in the sale, on sale"
+    "in the sale (UK), on sale"
    ],
    "examples": [
     {

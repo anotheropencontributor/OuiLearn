@@ -627,7 +627,7 @@ LESSONS = [
         ],
         [
             ("Vendeur", "Je peux vous aider ?", "Can I help you?"),
-            ("Léna", "Oui, je cherche un pull. Vous avez celui-ci en bleu ?", "Yes, I'm looking for a jumper. Do you have this one in blue?"),
+            ("Léna", "Oui, je cherche un pull. Vous avez celui-ci en bleu ?", "Yes, I'm looking for a sweater. Do you have this one in blue?"),
             ("Vendeur", "Oui. Quelle taille ?", "Yes. What size?"),
             ("Léna", "Du S, s'il vous plaît. Je peux l'essayer ?", "Small, please. Can I try it on?"),
             ("Vendeur", "Bien sûr, les cabines sont au fond.", "Of course, the fitting rooms are at the back."),
@@ -667,7 +667,7 @@ LESSONS = [
                     "« Les soldes » are the sales. « Rembourser » is to refund, « échanger » to exchange. Keep « le ticket de caisse » (receipt; in Québec, usually « le reçu »).",
                     [
                         ("C'est en solde ?", "Is it in the sale?"),
-                        ("Je voudrais échanger ce pull.", "I'd like to exchange this jumper.", "In Québec: ce chandail."),
+                        ("Je voudrais échanger ce pull.", "I'd like to exchange this sweater.", "In Québec: ce chandail."),
                         ("Vous pouvez me rembourser ?", "Can you give me a refund?"),
                     ]),
         ],

@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 71,
+ "version": 72,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Adapted from Lexique 4.15 (New, Pallier et al.; frequencies and genders) and from English and French Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen; glosses, examples, synonyms, and opposites), with corrections and additions by OuiLearn, among them many examples. See docs/LICENSING.md.",
  "entries": [
@@ -137,7 +137,7 @@
     },
     {
      "fr": "Je fais la vaisselle.",
-     "en": "I'm doing the washing-up."
+     "en": "I'm doing the dishes."
     }
    ],
    "tags": [
@@ -3955,7 +3955,7 @@
    "level": "B1",
    "term": "mec",
    "en": [
-    "guy, bloke",
+    "guy, bloke (UK)",
     "boyfriend"
    ],
    "pos": "nom",
@@ -5935,7 +5935,7 @@
    "level": "A2",
    "term": "type",
    "en": [
-    "(informal) guy, bloke",
+    "(informal) guy, bloke (UK)",
     "type, kind"
    ],
    "pos": "nom",
@@ -6226,7 +6226,7 @@
    "examples": [
     {
      "fr": "Il y a une pharmacie de l'autre côté de la rue.",
-     "en": "There's a chemist's on the other side of the street."
+     "en": "There's a pharmacy on the other side of the street."
     },
     {
      "fr": "Elle est partie de ce côté !",
@@ -6362,7 +6362,7 @@
    "en": [
     "point",
     "dot",
-    "full stop (UK), period (US)",
+    "full stop (UK), period (US) (punctuation mark)",
     "stitch"
    ],
    "pos": "nom",
@@ -6930,7 +6930,7 @@
    "examples": [
     {
      "fr": "Ma chambre est au premier étage.",
-     "en": "My bedroom is on the first floor."
+     "en": "My bedroom is one floor up."
     },
     {
      "fr": "Le wifi ne marche pas dans ma chambre.",
@@ -12890,7 +12890,7 @@
    "level": "A1",
    "term": "cul",
    "en": [
-    "bum, backside",
+    "bum (UK), butt (US), backside",
     "bottom (of an object)"
    ],
    "pos": "nom",
@@ -12947,7 +12947,7 @@
    "term": "simple",
    "en": [
     "simple",
-    "(un aller simple) single, one-way",
+    "(un aller simple) single (UK), one-way",
     "(before the noun) mere, just"
    ],
    "pos": "adjectif",
@@ -16166,7 +16166,7 @@
    "term": "craindre",
    "en": [
     "to fear",
-    "(informal, ça craint) to be rubbish, to suck"
+    "(informal, ça craint) to suck, to be rubbish (UK)"
    ],
    "pos": "verbe",
    "rank": 545,
@@ -18117,7 +18117,7 @@
    "term": "boîte",
    "en": [
     "box",
-    "tin (UK), can",
+    "tin (UK), can (of food)",
     "(informal) company, workplace",
     "(boîte de nuit) nightclub"
    ],
@@ -20591,7 +20591,7 @@
    "term": "chat",
    "en": [
     "cat",
-    "tag, tig (children's game)"
+    "tag, tig (UK) (children's game)"
    ],
    "pos": "nom",
    "rank": 700,
@@ -23848,8 +23848,8 @@
    "term": "code",
    "en": [
     "code",
-    "(le code de la route) the Highway Code",
-    "(France, le code) driving theory test"
+    "(le code de la route) traffic laws, the Highway Code (UK)",
+    "(France, le code) driving theory test, written driving test"
    ],
    "pos": "nom",
    "rank": 819,
@@ -25246,7 +25246,7 @@
    "examples": [
     {
      "fr": "Ce pull est très doux.",
-     "en": "This jumper is very soft."
+     "en": "This sweater is very soft."
     }
    ],
    "accept": [
@@ -25605,7 +25605,7 @@
    "level": "A2",
    "term": "lycée",
    "en": [
-    "(France) high school, secondary school (for ages 15 to 18), sixth-form college"
+    "(France) high school, secondary school (for ages 15 to 18), sixth-form college (UK)"
    ],
    "pos": "nom",
    "rank": 883,
@@ -25616,7 +25616,7 @@
    "examples": [
     {
      "fr": "Mon frère étudie la musique au lycée.",
-     "en": "My brother studies music at sixth-form college.",
+     "en": "My brother studies music at high school.",
      "region": "fr"
     }
    ]
@@ -26480,7 +26480,7 @@
    "en": [
     "mark, grade",
     "note",
-    "bill (UK), check (US)"
+    "bill (UK), check (US) (in a restaurant)"
    ],
    "pos": "nom",
    "rank": 914,
@@ -26790,7 +26790,7 @@
    "term": "directeur",
    "en": [
     "director, manager",
-    "head teacher, principal"
+    "head teacher (UK), principal (US)"
    ],
    "pos": "nom",
    "rank": 925,
@@ -27097,7 +27097,7 @@
    "level": "B1",
    "term": "fric",
    "en": [
-    "dosh, dough, bread (money)"
+    "dough, dosh (UK), bread (money)"
    ],
    "pos": "nom",
    "rank": 936,
@@ -29388,7 +29388,7 @@
    "tags": [
     "fréquence"
    ],
-   "notes": "In Québec, « le premier étage » is often the ground floor. In France, it is one floor up.",
+   "notes": "In Québec, « le premier étage » is often the ground floor. In France, it is one floor up, so « le troisième étage » is the third floor in the UK and the fourth in the US.",
    "accept": [
     "level"
    ]
@@ -29832,7 +29832,7 @@
     "pocket",
     "pouch",
     "bag (under the eyes)",
-    "(Québec, informal, as an adjective) lousy, rubbish"
+    "(Québec, informal, as an adjective) lousy, bad, rubbish (UK)"
    ],
    "pos": "nom",
    "rank": 1037,
@@ -29847,7 +29847,7 @@
     },
     {
      "fr": "Je suis poche en maths.",
-     "en": "I'm rubbish at maths.",
+     "en": "I'm bad at maths.",
      "region": "qc"
     }
    ],
@@ -35084,7 +35084,7 @@
    "en": [
     "chest, box",
     "safe",
-    "boot (UK), trunk (US)"
+    "boot (UK), trunk (US) (of a car)"
    ],
    "pos": "nom",
    "rank": 1232,
@@ -36716,7 +36716,7 @@
    "examples": [
     {
      "fr": "J'ai acheté un paquet de biscuits.",
-     "en": "I bought a packet of biscuits."
+     "en": "I bought a packet of cookies."
     }
    ],
    "explicit": [
@@ -37334,7 +37334,7 @@
    "level": "B1",
    "term": "crever",
    "en": [
-    "to burst, to have a puncture",
+    "to burst, to have a puncture, to get a flat tyre",
     "(informal) to die, to croak",
     "(informal) to wear out"
    ],
@@ -37355,7 +37355,6 @@
     }
    ],
    "accept": [
-    "to get a flat tyre",
     "to get a puncture",
     "to have a flat tire",
     "to pop",
@@ -37861,7 +37860,7 @@
    "en": [
     "to sting, to prick",
     "to give an injection to",
-    "(informal) to pinch, to steal",
+    "(informal) to pinch (UK), to steal",
     "to put down (an animal)"
    ],
    "pos": "verbe",
@@ -37913,7 +37912,7 @@
    "term": "rencontre",
    "en": [
     "encounter, meeting",
-    "fixture"
+    "match, game, fixture (UK) (in sport)"
    ],
    "pos": "nom",
    "rank": 1339,
@@ -37926,9 +37925,6 @@
      "fr": "C'était une rencontre inattendue.",
      "en": "It was an unexpected encounter."
     }
-   ],
-   "accept": [
-    "match"
    ]
   },
   {
@@ -40442,7 +40438,7 @@
    "level": "B2",
    "term": "piger",
    "en": [
-    "(informal) to understand, to get it, to catch on, to twig",
+    "(informal) to understand, to get it, to catch on, to twig (UK)",
     "(Québec) to draw, to pick at random"
    ],
    "pos": "verbe",
@@ -40992,7 +40988,7 @@
    "examples": [
     {
      "fr": "Il a pointé la lampe vers la porte.",
-     "en": "He pointed the torch at the door."
+     "en": "He pointed the light at the door."
     },
     {
      "fr": "Elle pointe à huit heures tous les matins.",
@@ -43984,7 +43980,7 @@
    "en": [
     "to note",
     "to notice (become aware)",
-    "to mark (UK), to grade (US)"
+    "to mark (UK), to grade (US) (schoolwork)"
    ],
    "pos": "verbe",
    "rank": 1567,
@@ -44698,7 +44694,7 @@
     },
     {
      "fr": "Les sacs sont dans la valise de l'auto.",
-     "en": "The bags are in the boot of the car.",
+     "en": "The bags are in the trunk of the car.",
      "region": "qc"
     }
    ]
@@ -45526,7 +45522,7 @@
    "level": "B1",
    "term": "prise",
    "en": [
-    "socket, plug",
+    "socket (UK), outlet (US), plug",
     "hold, grip",
     "catch (of fish)"
    ],
@@ -45540,7 +45536,6 @@
     "wall socket",
     "electric socket",
     "electrical outlet",
-    "outlet",
     "plug socket",
     "power outlet",
     "power socket"
@@ -45558,7 +45553,7 @@
    "level": "A2",
    "term": "gardien",
    "en": [
-    "guard, warden, caretaker",
+    "guard, warden, caretaker (of a building)",
     "(gardien de but) goalkeeper",
     "guardian",
     "(Québec) babysitter, childminder"
@@ -45857,7 +45852,7 @@
    "examples": [
     {
      "fr": "Il y a des poils de chat sur mon pull.",
-     "en": "There are cat hairs on my jumper."
+     "en": "There are cat hairs on my sweater."
     }
    ]
   },
@@ -46632,7 +46627,7 @@
    "term": "studio",
    "en": [
     "studio",
-    "studio flat, bedsit"
+    "studio flat (UK), studio apartment, bedsit (UK)"
    ],
    "pos": "nom",
    "rank": 1666,
@@ -48095,7 +48090,7 @@
    "en": [
     "cursed",
     "damned, wretched",
-    "(Québec, informal) darn, flipping (a mild swear)"
+    "(Québec, informal) darn, flipping (UK) (a mild swear)"
    ],
    "pos": "adjectif",
    "rank": 1725,
@@ -49181,7 +49176,7 @@
    "en": [
     "hunter",
     "(le) fighter plane, fighter",
-    "bellboy, page (in a hotel)"
+    "bellboy, bellhop (US), page (in a hotel)"
    ],
    "pos": "nom",
    "rank": 1766,
@@ -49197,9 +49192,6 @@
    ],
    "feminine": [
     "chasseuse"
-   ],
-   "accept": [
-    "bellhop"
    ]
   },
   {
@@ -51346,7 +51338,7 @@
    "term": "aller",
    "en": [
     "outward journey, trip there",
-    "(un aller simple) single ticket, one-way ticket"
+    "(un aller simple) single ticket (UK), one-way ticket"
    ],
    "pos": "nom",
    "rank": 1850,
@@ -59710,7 +59702,7 @@
    "level": "A1",
    "term": "football",
    "en": [
-    "football, soccer",
+    "football (UK), soccer",
     "(Québec) football, American football"
    ],
    "pos": "nom",
@@ -59844,7 +59836,7 @@
    "level": "A1",
    "term": "foot",
    "en": [
-    "(France) football, soccer, footy"
+    "(France) football (UK), soccer, footy (UK)"
    ],
    "pos": "nom",
    "rank": 2181,
@@ -60558,8 +60550,8 @@
    "term": "choper",
    "en": [
     "to catch",
-    "to nab, to nick",
-    "to pinch, to steal"
+    "to nab, to nick (UK)",
+    "to steal, to pinch (UK)"
    ],
    "pos": "verbe",
    "rank": 2210,
@@ -61344,7 +61336,7 @@
    "term": "loyer",
    "en": [
     "rent",
-    "(Québec, informal) rented flat"
+    "(Québec, informal) rented flat (UK), rented apartment"
    ],
    "pos": "nom",
    "rank": 2238,
@@ -63255,7 +63247,7 @@
    "term": "van",
    "en": [
     "van",
-    "horsebox, horse trailer"
+    "horse trailer, horsebox (UK)"
    ],
    "pos": "nom",
    "rank": 2313,
@@ -63443,7 +63435,7 @@
    "level": "A2",
    "term": "colline",
    "en": [
-    "hill, downs"
+    "hill"
    ],
    "pos": "nom",
    "rank": 2321,
@@ -63456,6 +63448,9 @@
      "fr": "Il y a un château en haut de la colline.",
      "en": "There's a castle at the top of the hill."
     }
+   ],
+   "accept": [
+    "downs"
    ]
   },
   {
@@ -64432,7 +64427,7 @@
    "term": "brancher",
    "en": [
     "to plug in, to connect",
-    "(informal) to chat up",
+    "(informal) to chat up (UK), to hit on",
     "(Québec, informal, se brancher) to make up one's mind"
    ],
    "pos": "verbe",
@@ -64791,7 +64786,7 @@
    "term": "pompe",
    "en": [
     "pump",
-    "(informal) push-up",
+    "(informal) press-up (UK), push-up (US)",
     "(France, informal) shoe"
    ],
    "pos": "nom",
@@ -64805,9 +64800,6 @@
      "fr": "Il me faut une pompe pour mon vélo.",
      "en": "I need a pump for my bike."
     }
-   ],
-   "accept": [
-    "press-up"
    ]
   },
   {
@@ -65513,7 +65505,7 @@
    "level": "B1",
    "term": "draguer",
    "en": [
-    "(informal) to chat up, to flirt with",
+    "(informal) to chat up (UK), to flirt with, to hit on",
     "to dredge (a river)"
    ],
    "pos": "verbe",
@@ -65523,7 +65515,6 @@
    ],
    "accept": [
     "to flirt",
-    "to hit on",
     "to pick up"
    ],
    "examples": [
@@ -67211,7 +67202,7 @@
    "level": "C2",
    "term": "baby",
    "en": [
-    "table football (short for baby-foot)"
+    "table football (UK), foosball (US) (short for baby-foot)"
    ],
    "pos": "nom",
    "rank": 2468,
@@ -68401,7 +68392,7 @@
    "term": "pourri",
    "en": [
     "rotten",
-    "(informal) lousy, rubbish"
+    "(informal) lousy, rubbish (UK)"
    ],
    "pos": "adjectif",
    "rank": 2515,
@@ -69314,7 +69305,7 @@
    "level": "C1",
    "term": "gus",
    "en": [
-    "bloke, guy"
+    "guy, bloke (UK)"
    ],
    "pos": "nom",
    "rank": 2552,
@@ -69976,7 +69967,7 @@
    "level": "A2",
    "term": "nul",
    "en": [
-    "rubbish, lousy",
+    "lousy, terrible, rubbish (UK)",
     "(nul en) hopeless at, bad at"
    ],
    "pos": "adjectif",
@@ -69991,7 +69982,7 @@
    "examples": [
     {
      "fr": "Ton vol est annulé ? C'est nul.",
-     "en": "Your flight's cancelled? That's rubbish."
+     "en": "Your flight's cancelled? That's lousy."
     }
    ],
    "accept": [
@@ -70000,7 +69991,6 @@
     "awful",
     "bad",
     "no good",
-    "terrible",
     "useless",
     "worthless"
    ]
@@ -72961,7 +72951,7 @@
    "level": "A2",
    "term": "collège",
    "en": [
-    "(France) secondary school (ages 11 to 15)",
+    "(France) secondary school (UK), middle school (US) (ages 11 to 15)",
     "(Québec) college"
    ],
    "pos": "nom",
@@ -72980,8 +72970,7 @@
    "accept": [
     "junior high",
     "junior high school",
-    "lower secondary school",
-    "middle school"
+    "lower secondary school"
    ]
   },
   {
@@ -74618,7 +74607,7 @@
    "examples": [
     {
      "fr": "Où est-ce que tu as planqué les biscuits ?",
-     "en": "Where did you hide the biscuits?"
+     "en": "Where did you hide the cookies?"
     }
    ]
   },
@@ -77508,7 +77497,7 @@
    "en": [
     "ankle",
     "dowel, peg",
-    "wall plug"
+    "wall plug (UK), wall anchor (US)"
    ],
    "pos": "nom",
    "rank": 2873,
@@ -79526,7 +79515,7 @@
    "term": "corriger",
    "en": [
     "to correct",
-    "to mark (UK), to grade (US)"
+    "to mark (UK), to grade (US) (schoolwork)"
    ],
    "pos": "verbe",
    "rank": 2955,
@@ -81469,7 +81458,7 @@
     },
     {
      "fr": "Ce pull me gratte.",
-     "en": "This jumper makes me itch."
+     "en": "This sweater makes me itch."
     }
    ]
   },
@@ -82439,7 +82428,7 @@
    "level": "B1",
    "term": "minable",
    "en": [
-    "(informal) lousy, rubbish",
+    "(informal) lousy, rubbish (UK)",
     "miserable, pathetic"
    ],
    "pos": "adjectif",
@@ -83746,7 +83735,7 @@
    "term": "pigeon",
    "en": [
     "pigeon",
-    "(informal) mug, sucker"
+    "(informal) sucker, mug (UK)"
    ],
    "pos": "nom",
    "rank": 3122,
@@ -87160,7 +87149,7 @@
    "examples": [
     {
      "fr": "Il fait froid ; je vais mettre mon pull.",
-     "en": "It's cold; I'm going to put my jumper on."
+     "en": "It's cold; I'm going to put my sweater on."
     }
    ],
    "tags": [
@@ -87749,7 +87738,7 @@
    "level": "B1",
    "term": "cinglé",
    "en": [
-    "nutter, nutcase, madman",
+    "madman, nutcase, nutter (UK)",
     "(as an adjective) crazy, nuts"
    ],
    "pos": "nom",
@@ -87778,7 +87767,7 @@
    "examples": [
     {
      "fr": "Ce cinglé a plongé dans l'eau glacée !",
-     "en": "That nutter dived into the freezing water!"
+     "en": "That madman dived into the freezing water!"
     }
    ]
   },
@@ -87908,8 +87897,8 @@
    "level": "B1",
    "term": "chantier",
    "en": [
-    "building site, construction site",
-    "roadworks",
+    "building site (UK), construction site",
+    "roadworks (UK), roadwork (US)",
     "(informal) mess"
    ],
    "pos": "nom",
@@ -88673,7 +88662,7 @@
    "term": "planque",
    "en": [
     "hideout, hiding place",
-    "cushy number, cushy job"
+    "cushy job, cushy number (UK)"
    ],
    "pos": "nom",
    "rank": 3311,
@@ -90510,7 +90499,7 @@
    "term": "coter",
    "en": [
     "to quote, to list (a price, shares)",
-    "to mark (UK), to grade (US)",
+    "to mark (UK), to grade (US) (schoolwork)",
     "to number (a document)"
    ],
    "pos": "verbe",
@@ -90971,7 +90960,7 @@
    "term": "cité",
    "en": [
     "city",
-    "housing estate",
+    "housing estate (UK), housing project (US)",
     "(cité universitaire) halls of residence"
    ],
    "pos": "nom",
@@ -90993,7 +90982,6 @@
    ],
    "accept": [
     "council estate",
-    "housing project",
     "town"
    ]
   },
@@ -91277,7 +91265,7 @@
    "examples": [
     {
      "fr": "Il a enfilé un pull et il est sorti.",
-     "en": "He slipped on a jumper and went out."
+     "en": "He slipped on a sweater and went out."
     }
    ],
    "explicit": [
@@ -91904,7 +91892,7 @@
    "level": "B1",
    "term": "déchet",
    "en": [
-    "(les déchets) rubbish, waste, refuse"
+    "(les déchets) waste, rubbish (UK), garbage (US), refuse"
    ],
    "pos": "nom",
    "rank": 3437,
@@ -91912,7 +91900,7 @@
    "examples": [
     {
      "fr": "Jetez vos déchets à la poubelle.",
-     "en": "Put your rubbish in the bin."
+     "en": "Put your waste in the bin."
     }
    ],
    "tags": [
@@ -92396,7 +92384,7 @@
    "term": "engueuler",
    "en": [
     "to tell off, to bawl out",
-    "(s'engueuler) to have a row"
+    "(s'engueuler) to have a row (UK), to have a fight"
    ],
    "pos": "verbe",
    "rank": 3456,
@@ -92670,7 +92658,7 @@
    "term": "immobilier",
    "en": [
     "property, real estate",
-    "(agence immobilière) estate agency"
+    "(agence immobilière) estate agency (UK), real estate agency (US)"
    ],
    "pos": "adjectif",
    "rank": 3466,
@@ -93883,7 +93871,7 @@
    "term": "tabac",
    "en": [
     "tobacco",
-    "(France) tobacconist's"
+    "(France) tobacconist's, tobacco shop"
    ],
    "pos": "nom",
    "rank": 3512,
@@ -94606,7 +94594,7 @@
    "level": "B1",
    "term": "caravane",
    "en": [
-    "caravan (UK), trailer (US)",
+    "caravan (UK), trailer (US) (for holidays)",
     "caravan (of camels)"
    ],
    "pos": "nom",
@@ -94804,7 +94792,7 @@
    "term": "orchestre",
    "en": [
     "orchestra, band",
-    "stalls (of cinema or theatre)"
+    "stalls (UK), orchestra (US) (in a theatre)"
    ],
    "pos": "nom",
    "rank": 3551,
@@ -95315,7 +95303,7 @@
    "en": [
     "to mow, to reap",
     "to mow down, to knock down",
-    "(France, informal) to pinch, to steal"
+    "(France, informal) to steal, to swipe, to pinch (UK)"
    ],
    "pos": "verbe",
    "rank": 3571,
@@ -95688,7 +95676,7 @@
    "level": "B1",
    "term": "plein",
    "en": [
-    "(faire le plein) to fill up (with petrol)",
+    "(faire le plein) to fill up (with petrol, with gas)",
     "(en plein) right in the middle of"
    ],
    "pos": "nom",
@@ -96471,7 +96459,7 @@
    "level": "B2",
    "term": "décharge",
    "en": [
-    "rubbish dump, tip",
+    "rubbish dump (UK), tip (UK), garbage dump (US)",
     "discharge",
     "(electric) shock"
    ],
@@ -96484,7 +96472,7 @@
    "examples": [
     {
      "fr": "J'ai apporté les vieux meubles à la décharge.",
-     "en": "I took the old furniture to the tip."
+     "en": "I took the old furniture to the dump."
     }
    ],
    "explicit": [
@@ -97204,7 +97192,7 @@
    "level": "B1",
    "term": "piqûre",
    "en": [
-    "injection, jab",
+    "injection, jab (UK), shot",
     "sting, bite"
    ],
    "pos": "nom",
@@ -97227,8 +97215,7 @@
    "accept": [
     "bug bite",
     "insect bite",
-    "needle",
-    "shot"
+    "needle"
    ]
   },
   {
@@ -97460,7 +97447,7 @@
    "level": "B2",
    "term": "louche",
    "en": [
-    "shady, dodgy, suspicious"
+    "shady, dodgy (UK), suspicious"
    ],
    "pos": "adjectif",
    "rank": 3658,
@@ -97470,7 +97457,7 @@
    "examples": [
     {
      "fr": "Cette offre me paraît un peu louche.",
-     "en": "This offer seems a bit dodgy to me."
+     "en": "This offer seems a bit shady to me."
     }
    ],
    "synonyms": [
@@ -97536,7 +97523,7 @@
    "level": "B1",
    "term": "concierge",
    "en": [
-    "caretaker, janitor",
+    "caretaker (of a building), janitor",
     "concierge"
    ],
    "pos": "nom",
@@ -97686,7 +97673,7 @@
    "examples": [
     {
      "fr": "Je porte un jean et un pull.",
-     "en": "I'm wearing jeans and a jumper."
+     "en": "I'm wearing jeans and a sweater."
     }
    ]
   },
@@ -99213,7 +99200,7 @@
    "examples": [
     {
      "fr": "Les flics ont trouvé de la came dans le coffre.",
-     "en": "The cops found drugs in the boot."
+     "en": "The cops found drugs in the back of the car."
     }
    ]
   },
@@ -100007,7 +99994,7 @@
    "examples": [
     {
      "fr": "On a loué une camionnette pour le déménagement.",
-     "en": "We hired a van for the move."
+     "en": "We rented a van for the move."
     }
    ],
    "accept": [
@@ -100628,7 +100615,7 @@
    "level": "A2",
    "term": "gilet",
    "en": [
-    "waistcoat (UK), vest (US)",
+    "waistcoat (UK), vest (US) (of a suit)",
     "cardigan",
     "(Québec) top, sweater"
    ],
@@ -102371,7 +102358,7 @@
    "examples": [
     {
      "fr": "Un steak et des frites, s'il vous plaît.",
-     "en": "Steak and chips, please."
+     "en": "Steak and fries, please."
     }
    ],
    "accept": [
@@ -102419,7 +102406,7 @@
    "examples": [
     {
      "fr": "Il a ramassé un vieux penny sur le trottoir.",
-     "en": "He picked up an old penny on the pavement."
+     "en": "He picked up an old penny in the street."
     }
    ]
   },
@@ -105493,7 +105480,7 @@
    "level": "B2",
    "term": "interne",
    "en": [
-    "junior doctor",
+    "junior doctor (UK), intern (US), resident (US)",
     "boarder (at school)"
    ],
    "pos": "nom",
@@ -105501,10 +105488,6 @@
    "gender": "mf",
    "tags": [
     "fréquence"
-   ],
-   "accept": [
-    "intern",
-    "resident"
    ],
    "examples": [
     {
@@ -106033,7 +106016,8 @@
    "level": "A2",
    "term": "réviser",
    "en": [
-    "to revise, to review"
+    "to revise (UK), to study (US) (for an exam)",
+    "to review, to revise (a text, a decision)"
    ],
    "pos": "verbe",
    "rank": 4002,
@@ -106043,11 +106027,8 @@
    "examples": [
     {
      "fr": "Je dois réviser mes verbes ce soir.",
-     "en": "I have to revise my verbs this evening."
+     "en": "I have to study my verbs this evening."
     }
-   ],
-   "accept": [
-    "to study"
    ]
   },
   {
@@ -107514,7 +107495,7 @@
    "level": "B2",
    "term": "vestiaire",
    "en": [
-    "cloakroom",
+    "cloakroom (UK), coat check (US)",
     "changing room, locker room"
    ],
    "pos": "nom",
@@ -107531,7 +107512,6 @@
    ],
    "accept": [
     "changing rooms",
-    "coat check",
     "coatroom",
     "dressing room"
    ]
@@ -108413,7 +108393,7 @@
    "level": "B2",
    "term": "pognon",
    "en": [
-    "dough, dosh, bread (money)"
+    "dough, dosh (UK), bread (money)"
    ],
    "pos": "nom",
    "rank": 4100,
@@ -108570,7 +108550,7 @@
    "term": "casse",
    "en": [
     "breakage, damage",
-    "(France) scrapyard",
+    "(France) scrapyard (UK), junkyard (US)",
     "(informal) trouble, violence",
     "(France, informal, le casse) break-in, heist"
    ],
@@ -110151,7 +110131,7 @@
    "level": "B2",
    "term": "chiottes",
    "en": [
-    "bog, toilet",
+    "bog (UK), john (US), toilet",
     "(slang, une chiotte) car"
    ],
    "pos": "nom",
@@ -111266,7 +111246,7 @@
    "level": "A2",
    "term": "agenda",
    "en": [
-    "diary, planner, appointment book"
+    "diary (UK), planner, appointment book"
    ],
    "pos": "nom",
    "rank": 4214,
@@ -112468,7 +112448,7 @@
    "level": "B2",
    "term": "raclée",
    "en": [
-    "hiding, thrashing, beating",
+    "beating, thrashing, hiding",
     "drubbing, heavy defeat"
    ],
    "pos": "nom",
@@ -112493,7 +112473,7 @@
    "examples": [
     {
      "fr": "Enfant, il a reçu une bonne raclée pour ce mensonge.",
-     "en": "As a child, he got a good hiding for that lie."
+     "en": "As a child, he got a beating for that lie."
     }
    ]
   },
@@ -113242,7 +113222,7 @@
    "term": "principal",
    "en": [
     "(le principal) the main thing",
-    "headteacher (of a collège)",
+    "head teacher (UK), principal (US) (of a collège)",
     "principal (of a loan)"
    ],
    "pos": "nom",
@@ -116188,7 +116168,7 @@
    "term": "percuter",
    "en": [
     "to hit, to crash into",
-    "(informal) to twig, to catch on"
+    "(informal) to catch on, to twig (UK)"
    ],
    "pos": "verbe",
    "rank": 4412,
@@ -117508,7 +117488,7 @@
    "level": "B2",
    "term": "indic",
    "en": [
-    "nark, grass (informant)"
+    "police informant, snitch, grass (UK), nark (UK)"
    ],
    "pos": "nom",
    "rank": 4467,
@@ -117520,12 +117500,11 @@
    "examples": [
     {
      "fr": "Dans la série, le barman est un indic.",
-     "en": "In the series, the barman is a nark."
+     "en": "In the series, the barman is a police informant."
     }
    ],
    "accept": [
-    "informer",
-    "snitch"
+    "informer"
    ]
   },
   {
@@ -117743,7 +117722,7 @@
    "term": "fourgon",
    "en": [
     "van",
-    "luggage van (on a train)"
+    "luggage van (UK), baggage car (US) (on a train)"
    ],
    "pos": "nom",
    "rank": 4478,
@@ -121625,7 +121604,7 @@
    "examples": [
     {
      "fr": "Le trottoir est plein de crottes de chien.",
-     "en": "The pavement is covered in dog mess."
+     "en": "The street is covered in dog mess."
     }
    ],
    "accept": [
@@ -123989,7 +123968,7 @@
    "examples": [
     {
      "fr": "Ce pull a rétréci au premier lavage.",
-     "en": "This jumper shrank in the first wash."
+     "en": "This sweater shrank in the first wash."
     }
    ]
   },
@@ -124841,7 +124820,7 @@
    "level": "A2",
    "term": "pansement",
    "en": [
-    "plaster, dressing",
+    "plaster (UK), Band-Aid (US), dressing",
     "bandage"
    ],
    "pos": "nom",
@@ -124857,7 +124836,6 @@
     }
    ],
    "accept": [
-    "Band-Aid",
     "sticking plaster"
    ]
   },
@@ -125150,7 +125128,7 @@
    "term": "immatriculation",
    "en": [
     "registration",
-    "(plaque d'immatriculation) number plate"
+    "(plaque d'immatriculation) number plate (UK), license plate (US)"
    ],
    "pos": "nom",
    "rank": 4782,
@@ -125165,7 +125143,6 @@
     }
    ],
    "accept": [
-    "licence plate",
     "registration number"
    ]
   },
@@ -129620,7 +129597,7 @@
    "level": "B2",
    "term": "pétard",
    "en": [
-    "firecracker, banger",
+    "firecracker, banger (UK)",
     "(France, informal) joint, spliff",
     "(Québec, informal) very attractive person"
    ],
@@ -130393,7 +130370,7 @@
    "level": "B2",
    "term": "berceau",
    "en": [
-    "cradle, cot",
+    "cradle, cot (UK), crib (US)",
     "birthplace"
    ],
    "pos": "nom",
@@ -130407,9 +130384,6 @@
      "fr": "Le bébé dort enfin dans son berceau.",
      "en": "The baby is finally asleep in its cradle."
     }
-   ],
-   "accept": [
-    "crib"
    ]
   },
   {
@@ -132216,7 +132190,7 @@
    "en": [
     "maternal",
     "(langue maternelle) mother tongue",
-    "(école maternelle) nursery school"
+    "(école maternelle) nursery school (UK), preschool (US)"
    ],
    "pos": "adjectif",
    "rank": 5071,
@@ -135708,7 +135682,7 @@
    "term": "inventaire",
    "en": [
     "inventory",
-    "stocktake"
+    "stocktake (UK), inventory count"
    ],
    "pos": "nom",
    "rank": 5208,
@@ -135759,7 +135733,7 @@
    "examples": [
     {
      "fr": "Il a un pull orange.",
-     "en": "He has an orange jumper."
+     "en": "He has an orange sweater."
     }
    ],
    "tags": [
@@ -137479,7 +137453,7 @@
    "examples": [
     {
      "fr": "Je n'arrive pas à caser cette valise dans le coffre.",
-     "en": "I can't manage to fit this suitcase in the boot."
+     "en": "I can't manage to fit this suitcase in the back of the car."
     }
    ],
    "accept": [
@@ -141719,8 +141693,8 @@
    "term": "punaise",
    "en": [
     "bedbug, bug",
-    "drawing pin",
-    "(informal) blimey!"
+    "drawing pin (UK), thumbtack (US)",
+    "(informal) blimey! (UK), darn!"
    ],
    "pos": "nom",
    "rank": 5456,
@@ -141729,7 +141703,6 @@
     "fréquence"
    ],
    "accept": [
-    "thumbtack",
     "push pin"
    ],
    "examples": [
@@ -142494,7 +142467,7 @@
    "level": "B2",
    "term": "bavardage",
    "en": [
-    "chatter, natter, banter (insignificant talk)"
+    "chatter, natter (UK), banter (insignificant talk)"
    ],
    "pos": "nom",
    "rank": 5488,
@@ -142954,7 +142927,7 @@
    "level": "B2",
    "term": "opératoire",
    "en": [
-    "operating, surgical (le bloc opératoire: the operating theatre)",
+    "operating, surgical (le bloc opératoire: the operating theatre, the operating room)",
     "operative"
    ],
    "pos": "adjectif",
@@ -144763,7 +144736,7 @@
    "term": "naze",
    "en": [
     "worthless, useless, lame",
-    "knackered, beat, exhausted"
+    "exhausted, beat, knackered (UK)"
    ],
    "pos": "adjectif",
    "rank": 5581,
@@ -145590,7 +145563,7 @@
    "term": "colon",
    "en": [
     "colonist, settler",
-    "child at a holiday camp",
+    "child at a summer camp",
     "(Québec, informal) boor, hick"
    ],
    "pos": "nom",
@@ -145602,7 +145575,8 @@
    "accept": [
     "colonizer",
     "colonial settler",
-    "camper"
+    "camper",
+    "child at a holiday camp"
    ],
    "examples": [
     {
@@ -145822,7 +145796,7 @@
    "term": "poire",
    "en": [
     "pear",
-    "(informal) mug, sucker, soft touch",
+    "(informal) sucker, mug (UK), soft touch",
     "(informal) face"
    ],
    "pos": "nom",
@@ -145848,7 +145822,7 @@
    "term": "mécanicien",
    "en": [
     "mechanic",
-    "train driver"
+    "train driver (UK), engineer (US) (of a train)"
    ],
    "pos": "nom",
    "rank": 5625,
@@ -145872,7 +145846,6 @@
     }
    ],
    "accept": [
-    "engineer",
     "train engineer"
    ]
   },
@@ -147151,7 +147124,7 @@
    "en": [
     "instructions, orders",
     "deposit (on a bottle)",
-    "left-luggage office, luggage lockers"
+    "left-luggage office (UK), baggage check (US), luggage lockers"
    ],
    "pos": "nom",
    "rank": 5675,
@@ -150296,7 +150269,7 @@
    "examples": [
     {
      "fr": "Ce pull en laine est très chaud.",
-     "en": "This wool jumper is very warm."
+     "en": "This wool sweater is very warm."
     }
    ]
   },
@@ -151425,7 +151398,7 @@
    "term": "jogging",
    "en": [
     "jogging",
-    "(France) tracksuit, jogging bottoms"
+    "(France) tracksuit, jogging bottoms (UK), sweatpants (US)"
    ],
    "pos": "nom",
    "rank": 5846,
@@ -151447,7 +151420,6 @@
    ],
    "accept": [
     "running",
-    "sweatpants",
     "tracksuit bottoms"
    ]
   },
@@ -151696,7 +151668,7 @@
    "level": "B2",
    "term": "manège",
    "en": [
-    "merry-go-round, roundabout",
+    "merry-go-round, roundabout (UK)",
     "riding school, riding arena",
     "little game, scheme"
    ],
@@ -155899,7 +155871,7 @@
    "examples": [
     {
      "fr": "La police a trouvé de la dope dans le coffre.",
-     "en": "The police found dope in the boot."
+     "en": "The police found dope in the back of the car."
     }
    ]
   },
@@ -157072,7 +157044,7 @@
    "level": "C1",
    "term": "waters",
    "en": [
-    "toilet, loo"
+    "toilet, loo (UK), restroom (US)"
    ],
    "pos": "nom",
    "rank": 6076,
@@ -158417,7 +158389,7 @@
    "level": "C1",
    "term": "proviseur",
    "en": [
-    "head teacher, headmaster, headmistress (of a lycée)"
+    "head teacher (UK), principal (US) (of a lycée)"
    ],
    "pos": "nom",
    "rank": 6132,
@@ -158434,7 +158406,10 @@
      "en": "The head teacher summoned three pupils."
     }
    ],
-   "region": "fr"
+   "region": "fr",
+   "accept": [
+    "headmistress"
+   ]
   },
   {
    "id": "lx-rivage-noun",
@@ -159080,7 +159055,7 @@
    "examples": [
     {
      "fr": "Il s'est garé illégalement devant la pharmacie.",
-     "en": "He parked illegally in front of the chemist's."
+     "en": "He parked illegally in front of the pharmacy."
     }
    ]
   },
@@ -161564,7 +161539,7 @@
    "level": "C1",
    "term": "capot",
    "en": [
-    "bonnet (UK), hood (US)"
+    "bonnet (UK), hood (US) (of a car)"
    ],
    "pos": "nom",
    "rank": 6259,
@@ -164132,7 +164107,7 @@
    "level": "C1",
    "term": "nourrice",
    "en": [
-    "(France) childminder, nanny",
+    "(France) childminder (UK), nanny",
     "wet nurse"
    ],
    "pos": "nom",
@@ -164747,7 +164722,7 @@
    "term": "souffrant",
    "en": [
     "suffering",
-    "unwell, poorly"
+    "unwell, poorly (UK)"
    ],
    "pos": "adjectif",
    "rank": 6390,
@@ -165294,7 +165269,7 @@
    "examples": [
     {
      "fr": "La lingerie est au premier étage du magasin.",
-     "en": "Lingerie is on the first floor of the shop."
+     "en": "Lingerie is one floor up from the shop's entrance."
     }
    ]
   },
@@ -165707,7 +165682,7 @@
    "examples": [
     {
      "fr": "Petit vilain, tu as mangé tous les biscuits !",
-     "en": "You naughty boy, you've eaten all the biscuits!"
+     "en": "You naughty boy, you've eaten all the cookies!"
     }
    ]
   },
@@ -166768,7 +166743,7 @@
    "level": "C1",
    "term": "thune",
    "en": [
-    "cash, dosh (money)"
+    "cash, dosh (UK) (money)"
    ],
    "pos": "nom",
    "rank": 6470,
@@ -171591,7 +171566,7 @@
    "term": "pourri",
    "en": [
     "rotter, swine",
-    "bent copper, dirty cop"
+    "dirty cop, bent copper (UK)"
    ],
    "pos": "nom",
    "rank": 6665,
@@ -172063,7 +172038,7 @@
    "term": "notaire",
    "en": [
     "notary",
-    "solicitor"
+    "solicitor (UK), lawyer (US) (for property, for wills)"
    ],
    "pos": "nom",
    "rank": 6683,
@@ -172956,7 +172931,7 @@
    "term": "conteneur",
    "en": [
     "(shipping) container",
-    "bin, skip (for waste)"
+    "bin (UK), skip (UK), dumpster (US) (for waste)"
    ],
    "pos": "nom",
    "rank": 6717,
@@ -173768,7 +173743,7 @@
    "level": "C1",
    "term": "friandise",
    "en": [
-    "sweet, treat, titbit"
+    "sweet (UK), candy (US), treat"
    ],
    "pos": "nom",
    "rank": 6750,
@@ -173786,6 +173761,9 @@
      "fr": "Grand-mère cache toujours des friandises dans son sac.",
      "en": "Grandma always hides treats in her bag."
     }
+   ],
+   "accept": [
+    "titbit"
    ]
   },
   {
@@ -174236,7 +174214,7 @@
    "level": "B1",
    "term": "crèche",
    "en": [
-    "(France) day nursery, crèche",
+    "(France) day nursery (UK), crèche (UK), day care (US)",
     "Nativity scene, crib"
    ],
    "pos": "nom",
@@ -174252,7 +174230,6 @@
     }
    ],
    "accept": [
-    "daycare",
     "daycare centre",
     "nursery"
    ],
@@ -174473,7 +174450,7 @@
    "level": "B1",
    "term": "fauché",
    "en": [
-    "broke, skint, penniless"
+    "broke, skint (UK), penniless"
    ],
    "pos": "adjectif",
    "rank": 6779,
@@ -174773,7 +174750,7 @@
    "term": "aller-retour",
    "en": [
     "round trip",
-    "return ticket",
+    "return ticket (UK), round-trip ticket (US)",
     "back and forth"
    ],
    "pos": "nom",
@@ -174797,7 +174774,6 @@
     "return",
     "return journey",
     "return trip",
-    "round-trip ticket",
     "there and back"
    ]
   },
@@ -176145,7 +176121,7 @@
    "level": "C1",
    "term": "zapper",
    "en": [
-    "to channel-hop, to zap",
+    "to channel-surf, to channel-hop (UK), to zap",
     "(informal) to skip",
     "(informal) to forget, to miss"
    ],
@@ -176155,7 +176131,6 @@
     "fréquence"
    ],
    "accept": [
-    "to channel surf",
     "to skip over",
     "to change channels",
     "to flick through channels"
@@ -176163,7 +176138,7 @@
    "examples": [
     {
      "fr": "Arrête de zapper, je regardais ce film !",
-     "en": "Stop channel-hopping, I was watching that film!"
+     "en": "Stop channel-surfing, I was watching that film!"
     }
    ]
   },
@@ -179184,7 +179159,7 @@
    "level": "B1",
    "term": "bricoler",
    "en": [
-    "to do DIY",
+    "to do DIY, to do odd jobs around the house",
     "to tinker"
    ],
    "pos": "verbe",
@@ -179776,7 +179751,7 @@
    "level": "B1",
    "term": "garderie",
    "en": [
-    "(Québec) day care, day-care centre, nursery",
+    "(Québec) day care, day-care centre, nursery (UK)",
     "(France) care before and after school"
    ],
    "pos": "nom",
@@ -182432,7 +182407,7 @@
    "en": [
     "supervisor (in a school)",
     "prison officer",
-    "invigilator, attendant"
+    "invigilator (UK), proctor (US), attendant"
    ],
    "pos": "nom",
    "rank": 7100,
@@ -188444,7 +188419,7 @@
    "level": "A2",
    "term": "lavabo",
    "en": [
-    "washbasin"
+    "washbasin (UK), sink"
    ],
    "pos": "nom",
    "rank": 7340,
@@ -188460,8 +188435,7 @@
    ],
    "accept": [
     "basin",
-    "bathroom sink",
-    "sink"
+    "bathroom sink"
    ]
   },
   {
@@ -189737,7 +189711,7 @@
    "level": "C1",
    "term": "crevé",
    "en": [
-    "(informal) exhausted, knackered",
+    "(informal) exhausted, knackered (UK)",
     "punctured, flat (tyre), burst",
     "(informal) dead"
    ],
@@ -193172,7 +193146,7 @@
    "level": "C1",
    "term": "perfusion",
    "en": [
-    "drip, IV (sous perfusion: on a drip)"
+    "drip (UK), IV (US) (sous perfusion: on a drip, on an IV)"
    ],
    "pos": "nom",
    "rank": 7530,
@@ -193811,7 +193785,7 @@
    "level": "A2",
    "term": "rez-de-chaussée",
    "en": [
-    "ground floor"
+    "ground floor, first floor (US)"
    ],
    "pos": "nom",
    "rank": 7557,
@@ -193826,7 +193800,6 @@
     "fréquence"
    ],
    "accept": [
-    "first floor",
     "ground level",
     "main floor",
     "street level"
@@ -201505,7 +201478,7 @@
    "examples": [
     {
      "fr": "Tu veux de la mayonnaise avec tes frites ?",
-     "en": "Do you want mayonnaise with your chips?"
+     "en": "Do you want mayonnaise with your fries?"
     }
    ]
   },
@@ -201607,7 +201580,7 @@
    "level": "C1",
    "term": "camelote",
    "en": [
-    "junk, rubbish, tat, poor quality goods"
+    "junk, rubbish, tat (UK), poor quality goods"
    ],
    "pos": "nom",
    "rank": 7865,
@@ -201827,7 +201800,7 @@
    "en": [
     "corporal (in the artillery, cavalry, gendarmerie)",
     "police sergeant",
-    "(Québec) crossing guard"
+    "(Québec) crossing guard, lollipop lady (UK), lollipop man (UK)"
    ],
    "pos": "nom",
    "rank": 7873,
@@ -201954,7 +201927,7 @@
    "term": "nacelle",
    "en": [
     "gondola, basket (of a balloon)",
-    "carrycot",
+    "carrycot (UK), portable bassinet (US)",
     "(literary) skiff"
    ],
    "pos": "nom",
@@ -203983,7 +203956,7 @@
    "level": "C1",
    "term": "cutter",
    "en": [
-    "craft knife, Stanley knife, box cutter"
+    "craft knife, box cutter, Stanley knife (UK)"
    ],
    "pos": "nom",
    "rank": 7959,
@@ -208498,7 +208471,7 @@
    "examples": [
     {
      "fr": "Désinfecte la plaie avant de mettre un pansement.",
-     "en": "Disinfect the wound before you put on a plaster."
+     "en": "Disinfect the wound before you put on a dressing."
     }
    ]
   },
@@ -209154,7 +209127,7 @@
    "level": "B1",
    "term": "torchon",
    "en": [
-    "(France) tea towel",
+    "(France) tea towel (UK), dish towel (US)",
     "(Québec) floor cloth, rag"
    ],
    "pos": "nom",
@@ -209177,7 +209150,6 @@
    ],
    "accept": [
     "cleaning cloth",
-    "dish towel",
     "dishcloth",
     "kitchen towel"
    ],
@@ -211478,7 +211450,7 @@
    "term": "bouée",
    "en": [
     "buoy",
-    "rubber ring (for swimming)",
+    "rubber ring (UK), swim ring (US) (for swimming)",
     "(bouée de sauvetage) lifebelt, lifeline"
    ],
    "pos": "nom",
@@ -214328,7 +214300,7 @@
    "level": "C1",
    "term": "matraque",
    "en": [
-    "truncheon, baton, cosh"
+    "baton, truncheon (UK), nightstick (US), cosh (UK)"
    ],
    "pos": "nom",
    "rank": 8386,
@@ -214339,13 +214311,12 @@
    "accept": [
     "billy club",
     "blackjack",
-    "club",
-    "nightstick"
+    "club"
    ],
    "examples": [
     {
      "fr": "Le policier a sorti sa matraque.",
-     "en": "The police officer drew his truncheon."
+     "en": "The police officer drew his baton."
     }
    ]
   },
@@ -215777,7 +215748,7 @@
    "level": "C1",
    "term": "bla-bla",
    "en": [
-    "blah-blah, waffle, hot air"
+    "blah-blah, hot air, waffle (UK)"
    ],
    "pos": "nom",
    "rank": 8448,
@@ -218069,7 +218040,7 @@
    "examples": [
     {
      "fr": "Notre cuistot fait les meilleures frites.",
-     "en": "Our cook makes the best chips."
+     "en": "Our cook makes the best fries."
     }
    ]
   },
@@ -218290,7 +218261,7 @@
    "level": "C1",
    "term": "ricaner",
    "en": [
-    "to snigger, to sneer",
+    "to snigger (UK), to snicker (US), to sneer",
     "to giggle"
    ],
    "pos": "verbe",
@@ -218435,7 +218406,7 @@
    "level": "C1",
    "term": "raie",
    "en": [
-    "parting (in the hair)",
+    "parting (UK), part (US) (in the hair)",
     "line, stripe",
     "ray, skate (fish)",
     "(la raie des fesses) crack between the buttocks"
@@ -218873,7 +218844,7 @@
    "level": "A2",
    "term": "poussette",
    "en": [
-    "pushchair (UK), buggy (UK), stroller (US)"
+    "pushchair (UK), stroller (US), buggy (UK)"
    ],
    "pos": "nom",
    "rank": 8577,
@@ -220126,7 +220097,7 @@
    "level": "C1",
    "term": "véreux",
    "en": [
-    "crooked, dodgy, shady",
+    "crooked, dodgy (UK), shady",
     "maggoty, worm-eaten"
    ],
    "pos": "adjectif",
@@ -220194,7 +220165,7 @@
    "level": "C1",
    "term": "baratiner",
    "en": [
-    "(informal) to chat up, to sweet-talk",
+    "(informal) to chat up (UK), to sweet-talk",
     "to spin a line to"
    ],
    "pos": "verbe",
@@ -220531,7 +220502,7 @@
    "term": "corbeille",
    "en": [
     "basket",
-    "bin (wastepaper, on a computer)",
+    "bin (UK), wastebasket (US), trash (US) (for paper, on a computer)",
     "dress circle (in a theatre)"
    ],
    "pos": "nom",
@@ -220542,7 +220513,6 @@
    ],
    "accept": [
     "trash can",
-    "trash",
     "recycle bin"
    ],
    "synonyms": [
@@ -221297,7 +221267,7 @@
    "level": "C1",
    "term": "crade",
    "en": [
-    "filthy, grotty"
+    "filthy, grotty (UK)"
    ],
    "pos": "adjectif",
    "rank": 8682,
@@ -224488,7 +224458,7 @@
    "term": "tôle",
    "en": [
     "sheet metal",
-    "(informal) slammer, nick (prison)"
+    "(informal) slammer, nick (UK) (prison)"
    ],
    "pos": "nom",
    "rank": 8823,
@@ -224901,7 +224871,7 @@
    "level": "C1",
    "term": "perf",
    "en": [
-    "drip (perfusion)",
+    "drip (UK), IV (US) (perfusion)",
     "performance"
    ],
    "pos": "nom",
@@ -229613,7 +229583,7 @@
    "level": "C1",
    "term": "tonalité",
    "en": [
-    "dialling tone",
+    "dialling tone (UK), dial tone (US)",
     "tone",
     "key, tonality (in music)"
    ],
@@ -232481,8 +232451,8 @@
    "level": "B1",
    "term": "couette",
    "en": [
-    "duvet, quilt",
-    "pigtail, bunches (hairstyle)"
+    "duvet, quilt (UK), comforter (US)",
+    "pigtail, bunches (UK) (hairstyle)"
    ],
    "pos": "nom",
    "rank": 9165,
@@ -232497,7 +232467,6 @@
     }
    ],
    "accept": [
-    "comforter",
     "pigtails"
    ],
    "synonyms": [
@@ -232513,7 +232482,7 @@
    "level": "C1",
    "term": "niche",
    "en": [
-    "kennel",
+    "kennel (UK), doghouse (US)",
     "niche, alcove",
     "niche (market)"
    ],
@@ -235054,7 +235023,7 @@
    "en": [
     "to tax",
     "(taxer de) to accuse of, to call",
-    "(informal) to cadge, to pinch"
+    "(informal) to cadge (UK), to bum (a cigarette), to pinch"
    ],
    "pos": "verbe",
    "rank": 9274,
@@ -236661,7 +236630,8 @@
    "level": "B1",
    "term": "frange",
    "en": [
-    "fringe (of hair, on fabric)",
+    "fringe (UK), bangs (US) (of hair)",
+    "fringe (on fabric)",
     "edge"
    ],
    "pos": "nom",
@@ -236675,9 +236645,6 @@
      "fr": "La coiffeuse m'a coupé la frange.",
      "en": "The hairdresser cut my fringe."
     }
-   ],
-   "accept": [
-    "bangs"
    ]
   },
   {
@@ -241964,7 +241931,7 @@
    "level": "B1",
    "term": "penderie",
    "en": [
-    "wardrobe"
+    "wardrobe, closet (US)"
    ],
    "pos": "nom",
    "rank": 9565,
@@ -241975,7 +241942,7 @@
    "examples": [
     {
      "fr": "Il y a une grande penderie dans la chambre.",
-     "en": "There's a large wardrobe in the bedroom."
+     "en": "There's a large closet in the bedroom."
     }
    ]
   },
@@ -244357,7 +244324,7 @@
    "level": "C1",
    "term": "cruche",
    "en": [
-    "jug, pitcher (US)",
+    "jug, pitcher (US) (for water)",
     "(informal) twit, fool"
    ],
    "pos": "nom",
@@ -244735,7 +244702,7 @@
    "en": [
     "garland, festoon",
     "tinsel",
-    "(guirlande lumineuse) string of fairy lights"
+    "(guirlande lumineuse) string of fairy lights (UK), string of lights"
    ],
    "pos": "nom",
    "rank": 9683,
@@ -244750,8 +244717,7 @@
     }
    ],
    "accept": [
-    "fairy lights",
-    "string of lights"
+    "fairy lights"
    ]
   },
   {
@@ -245481,7 +245447,7 @@
    "level": "C1",
    "term": "boudin",
    "en": [
-    "black pudding, blood sausage",
+    "black pudding (UK), blood sausage",
     "tube, roll"
    ],
    "pos": "nom",
@@ -246696,7 +246662,7 @@
    "level": "C1",
    "term": "groom",
    "en": [
-    "bellboy, page",
+    "bellboy, bellhop (US), page (in a hotel)",
     "door closer"
    ],
    "pos": "nom",
@@ -246954,16 +246920,13 @@
    "term": "expiration",
    "en": [
     "breathing out, exhalation",
-    "expiry"
+    "expiry, expiration"
    ],
    "pos": "nom",
    "rank": 9782,
    "gender": "f",
    "tags": [
     "fréquence"
-   ],
-   "accept": [
-    "expiration"
    ],
    "antonyms": [
     {
@@ -247515,7 +247478,7 @@
    "level": "C1",
    "term": "fourguer",
    "en": [
-    "to flog, to palm off"
+    "to flog (UK), to palm off, to unload"
    ],
    "pos": "verbe",
    "rank": 9805,
@@ -248605,7 +248568,7 @@
    "level": "C1",
    "term": "pichet",
    "en": [
-    "jug, pitcher (US)"
+    "jug, pitcher (US) (for drinks)"
    ],
    "pos": "nom",
    "rank": 9847,
@@ -248643,7 +248606,7 @@
     "to dig (with a pickaxe)",
     "to draw (a card)",
     "to dip into, to pick from",
-    "(informal) to cram, to swot"
+    "(informal) to cram, to swot (UK)"
    ],
    "pos": "verbe",
    "rank": 9848,
@@ -249933,7 +249896,7 @@
    "examples": [
     {
      "fr": "Ils ont loué une décapotable rouge.",
-     "en": "They hired a red convertible."
+     "en": "They rented a red convertible."
     }
    ]
   },
@@ -250822,7 +250785,7 @@
    "level": "C1",
    "term": "plonge",
    "en": [
-    "washing-up (in a restaurant: faire la plonge)"
+    "washing-up (UK), dishwashing (in a restaurant: faire la plonge)"
    ],
    "pos": "nom",
    "rank": 9938,
@@ -250834,7 +250797,7 @@
    "examples": [
     {
      "fr": "Il fait la plonge dans un restaurant.",
-     "en": "He does the washing-up in a restaurant."
+     "en": "He washes dishes in a restaurant."
     }
    ]
   },
@@ -252248,7 +252211,7 @@
    "level": "C1",
    "term": "bâtonnet",
    "en": [
-    "small stick, rod (bâtonnet de poisson: fish finger, bâtonnet glacé: ice lolly)"
+    "small stick, rod (bâtonnet de poisson: fish finger or fish stick, bâtonnet glacé: ice lolly or popsicle)"
    ],
    "pos": "nom",
    "rank": 9999,
@@ -253680,7 +253643,7 @@
    "examples": [
     {
      "fr": "Recoupe un peu la frange, elle est trop longue.",
-     "en": "Cut the fringe a little more, it's too long."
+     "en": "Cut the hair at the front a little more, it's too long."
     }
    ]
   },
@@ -258175,7 +258138,7 @@
     },
     {
      "fr": "Ma grand-mère fait des galettes à la mélasse.",
-     "en": "My grandmother makes molasses biscuits.",
+     "en": "My grandmother makes molasses cookies.",
      "region": "qc"
     }
    ],
@@ -259196,7 +259159,7 @@
    "en": [
     "sponsor, backer",
     "person behind (a crime, an attack), instigator",
-    "sleeping partner"
+    "sleeping partner (UK), silent partner (US)"
    ],
    "pos": "nom",
    "rank": 10294,
@@ -259208,9 +259171,6 @@
     {
      "term": "bailleur de fonds"
     }
-   ],
-   "accept": [
-    "silent partner"
    ],
    "examples": [
     {
@@ -259916,7 +259876,7 @@
    "level": "B1",
    "term": "collégien",
    "en": [
-    "(France) secondary school pupil (at a collège, ages 11 to 15)"
+    "(France) secondary school pupil (UK), middle school student (US) (at a collège, ages 11 to 15)"
    ],
    "pos": "nom",
    "rank": 10323,
@@ -259935,7 +259895,6 @@
    ],
    "accept": [
     "junior high student",
-    "middle school student",
     "middle schooler",
     "schoolboy",
     "secondary school student"
@@ -260087,7 +260046,7 @@
    "examples": [
     {
      "fr": "Ce biscuit contient des traces d'arachide.",
-     "en": "This biscuit contains traces of peanut."
+     "en": "This cookie contains traces of peanut."
     }
    ]
   },
@@ -262328,7 +262287,7 @@
    "level": "B1",
    "term": "lampadaire",
    "en": [
-    "standard lamp, floor lamp",
+    "floor lamp, standard lamp (UK)",
     "street light"
    ],
    "pos": "nom",
@@ -262621,7 +262580,7 @@
    "level": "C1",
    "term": "pouffer",
    "en": [
-    "(pouffer de rire) to burst out laughing, to snigger"
+    "(pouffer de rire) to burst out laughing, to snigger (UK), to snicker (US)"
    ],
    "pos": "verbe",
    "rank": 10439,
@@ -263470,7 +263429,7 @@
    "level": "C1",
    "term": "pédicure",
    "en": [
-    "chiropodist, podiatrist",
+    "chiropodist (UK), podiatrist",
     "(Québec) pedicure (care of the feet)"
    ],
    "pos": "nom",
@@ -264032,7 +263991,7 @@
    "level": "C1",
    "term": "cornet",
    "en": [
-    "cone (of ice cream, of chips)",
+    "cone (of ice cream, of fries)",
     "paper cone",
     "cornet (instrument)"
    ],
@@ -266413,7 +266372,7 @@
    "examples": [
     {
      "fr": "Ne mets pas ce pull au sèche-linge.",
-     "en": "Don't put this jumper in the tumble drier."
+     "en": "Don't put this sweater in the dryer."
     }
    ]
   },
@@ -266813,7 +266772,7 @@
    "term": "traction",
    "en": [
     "traction, pulling",
-    "pull-up, press-up",
+    "pull-up, press-up (UK), push-up (US)",
     "(traction avant) front-wheel drive"
    ],
    "pos": "nom",
@@ -267069,7 +267028,7 @@
    "examples": [
     {
      "fr": "Ce vieux pull est tout déformé.",
-     "en": "This old jumper is all out of shape."
+     "en": "This old sweater is all out of shape."
     }
    ]
   },
@@ -268506,7 +268465,7 @@
    "en": [
     "catching up",
     "(cours de rattrapage) remedial class",
-    "(examen de rattrapage) resit"
+    "(examen de rattrapage) resit (UK), makeup exam (US)"
    ],
    "pos": "nom",
    "rank": 10688,
@@ -268631,7 +268590,7 @@
    "term": "bordure",
    "en": [
     "edge, border (en bordure de: alongside, on the edge of)",
-    "kerb"
+    "kerb (of a pavement or a sidewalk)"
    ],
    "pos": "nom",
    "rank": 10693,
@@ -269883,8 +269842,8 @@
    "level": "C1",
    "term": "confiserie",
    "en": [
-    "confectionery, sweets",
-    "sweet shop"
+    "confectionery, sweets (UK), candy (US)",
+    "sweet shop (UK), candy store (US)"
    ],
    "pos": "nom",
    "rank": 10746,
@@ -269893,7 +269852,6 @@
     "fréquence"
    ],
    "accept": [
-    "candy store",
     "confectioner's"
    ],
    "synonyms": [
@@ -271603,7 +271561,7 @@
    "examples": [
     {
      "fr": "Un couple hétérosexuel habite au premier étage.",
-     "en": "A heterosexual couple lives on the first floor."
+     "en": "A heterosexual couple lives one floor up."
     }
    ]
   },
@@ -271852,7 +271810,7 @@
    "examples": [
     {
      "fr": "Il y a un cric dans le coffre.",
-     "en": "There's a jack in the boot."
+     "en": "There's a jack in the back of the car."
     }
    ],
    "accept": [
@@ -272289,7 +272247,7 @@
    "level": "C1",
    "term": "rallonge",
    "en": [
-    "extension lead, extension cable",
+    "extension lead (UK), extension cord (US), extension cable",
     "leaf (of a table)",
     "(informal) extension (of time, of money)"
    ],
@@ -272306,9 +272264,6 @@
     {
      "term": "câble de rallonge"
     }
-   ],
-   "accept": [
-    "extension cord"
    ],
    "examples": [
     {
@@ -273179,7 +273134,7 @@
     "round, patrol (faire sa ronde)",
     "(à la ronde) around, for miles around",
     "round dance",
-    "whole note, semibreve"
+    "semibreve (UK), whole note (US)"
    ],
    "pos": "nom",
    "rank": 10882,
@@ -273612,7 +273567,7 @@
    "level": "C1",
    "term": "craignos",
    "en": [
-    "dodgy, grotty, sketchy"
+    "sketchy, dodgy (UK), grotty (UK)"
    ],
    "pos": "adjectif",
    "rank": 10901,
@@ -273628,7 +273583,7 @@
    "examples": [
     {
      "fr": "Ce bar est un peu craignos.",
-     "en": "This bar is a bit dodgy."
+     "en": "This bar is a bit sketchy."
     }
    ]
   },
@@ -273727,7 +273682,7 @@
    "examples": [
     {
      "fr": "Elle ajoute de la mélasse à ses biscuits.",
-     "en": "She adds molasses to her biscuits."
+     "en": "She adds molasses to her cookies."
     }
    ]
   },
@@ -273996,7 +273951,7 @@
    "level": "C1",
    "term": "dépotoir",
    "en": [
-    "dump, rubbish tip"
+    "dump, rubbish tip (UK)"
    ],
    "pos": "nom",
    "rank": 10917,
@@ -274955,7 +274910,7 @@
    "level": "B2",
    "term": "gamelle",
    "en": [
-    "(France) mess tin",
+    "(France) mess tin (UK), mess kit (US)",
     "(France) lunch box",
     "pet bowl"
    ],
@@ -274966,7 +274921,6 @@
     "fréquence"
    ],
    "accept": [
-    "mess kit",
     "billycan",
     "pet food bowl"
    ],
@@ -279484,7 +279438,7 @@
    "en": [
     "(informal) school",
     "sideboard, chest",
-    "(informal) lorry, big car"
+    "(informal) lorry (UK), truck (US), big car"
    ],
    "pos": "nom",
    "rank": 11146,
@@ -280909,7 +280863,7 @@
    "examples": [
     {
      "fr": "Il y a un crachat sur le trottoir.",
-     "en": "There's a gob of spit on the pavement."
+     "en": "There's a gob of spit on the ground."
     }
    ]
   },
@@ -281809,7 +281763,7 @@
    "level": "B1",
    "term": "compas",
    "en": [
-    "(pair of) compasses",
+    "(pair of) compasses, compass (US) (geometry tool)",
     "compass (on a ship, a plane)"
    ],
    "pos": "nom",
@@ -281902,7 +281856,7 @@
    "examples": [
     {
      "fr": "Une mite a troué mon pull.",
-     "en": "A clothes moth has made a hole in my jumper."
+     "en": "A clothes moth has made a hole in my sweater."
     }
    ]
   },
@@ -283481,7 +283435,7 @@
    "level": "B1",
    "term": "athlétisme",
    "en": [
-    "athletics, track and field"
+    "athletics (UK), track and field"
    ],
    "pos": "nom",
    "rank": 11316,
@@ -283583,7 +283537,7 @@
    "level": "C1",
    "term": "détaler",
    "en": [
-    "to bolt, to scarper"
+    "to bolt, to scarper (UK)"
    ],
    "pos": "verbe",
    "rank": 11320,
@@ -283899,7 +283853,7 @@
    "term": "auxiliaire",
    "en": [
     "auxiliary (verb)",
-    "(un, une auxiliaire) assistant, auxiliary (auxiliaire de vie: carer)"
+    "(un, une auxiliaire) assistant, auxiliary (auxiliaire de vie: carer, caregiver)"
    ],
    "pos": "nom",
    "rank": 11332,
@@ -287353,7 +287307,7 @@
    "examples": [
     {
      "fr": "Elle attache sa frange avec une barrette.",
-     "en": "She holds her fringe back with a hair slide."
+     "en": "She holds the hair off her forehead with a hair slide."
     }
    ]
   },
@@ -287431,7 +287385,7 @@
    "level": "C1",
    "term": "étau",
    "en": [
-    "vice (UK), vise (US)",
+    "vice (UK), vise (US) (tool)",
     "(l'étau se resserre) the noose is tightening"
    ],
    "pos": "nom",
@@ -288245,7 +288199,7 @@
    "term": "indicatif",
    "en": [
     "indicative (mood)",
-    "dialling code, area code",
+    "dialling code (UK), area code",
     "signature tune",
     "call sign"
    ],
@@ -289845,7 +289799,7 @@
    "level": "C1",
    "term": "fastoche",
    "en": [
-    "dead easy, a doddle"
+    "super easy, dead easy, a doddle (UK)"
    ],
    "pos": "adjectif",
    "rank": 11584,
@@ -289853,7 +289807,7 @@
    "examples": [
     {
      "fr": "L'exo était super fastoche.",
-     "en": "The exercise was dead easy."
+     "en": "The exercise was super easy."
     }
    ],
    "tags": [
@@ -291289,7 +291243,7 @@
    "term": "parterre",
    "en": [
     "flowerbed, border",
-    "stalls (of a theatre), orchestra",
+    "stalls (UK), orchestra (US) (in a theatre)",
     "audience, gathering (un parterre de: an audience of)"
    ],
    "pos": "nom",
@@ -292446,7 +292400,7 @@
    "level": "B1",
    "term": "courge",
    "en": [
-    "squash, marrow"
+    "squash, marrow (UK) (vegetable)"
    ],
    "pos": "nom",
    "rank": 11691,
@@ -296467,7 +296421,7 @@
    "term": "thermostat",
    "en": [
     "thermostat",
-    "gas mark (thermostat 6)"
+    "gas mark (UK), oven setting (thermostat 6)"
    ],
    "pos": "nom",
    "rank": 11856,
@@ -298000,7 +297954,7 @@
    "level": "C1",
    "term": "coche",
    "en": [
-    "tick, check mark",
+    "tick (UK), check mark (US)",
     "notch"
    ],
    "pos": "nom",
@@ -298870,7 +298824,7 @@
    "level": "C1",
    "term": "chapiteau",
    "en": [
-    "big top, marquee",
+    "big top, marquee (UK), large tent",
     "capital (of a column)"
    ],
    "pos": "nom",
@@ -299227,7 +299181,7 @@
    "level": "C1",
    "term": "dressing",
    "en": [
-    "walk-in wardrobe, dressing room"
+    "walk-in wardrobe (UK), walk-in closet (US), dressing room"
    ],
    "pos": "nom",
    "rank": 11973,
@@ -301335,7 +301289,7 @@
    "level": "C2",
    "term": "chiper",
    "en": [
-    "to pinch, to swipe"
+    "to pinch (UK), to swipe"
    ],
    "pos": "verbe",
    "rank": 12063,
@@ -301355,7 +301309,7 @@
    "examples": [
     {
      "fr": "Qui m'a chipé mon stylo ?",
-     "en": "Who's pinched my pen?"
+     "en": "Who swiped my pen?"
     }
    ]
   },
@@ -302018,7 +301972,7 @@
    "level": "C2",
    "term": "ricanement",
    "en": [
-    "snigger (mocking laugh)"
+    "snigger (UK), snicker (US) (mocking laugh)"
    ],
    "pos": "nom",
    "rank": 12091,
@@ -306818,16 +306772,13 @@
    "term": "chaloupe",
    "en": [
     "launch, ship's boat",
-    "(Québec) rowing boat"
+    "(Québec) rowing boat (UK), rowboat (US)"
    ],
    "pos": "nom",
    "rank": 12301,
    "gender": "f",
    "tags": [
     "fréquence"
-   ],
-   "accept": [
-    "rowboat"
    ],
    "examples": [
     {
@@ -307077,7 +307028,7 @@
    "level": "B1",
    "term": "guillemet",
    "en": [
-    "quotation mark, guillemet (entre guillemets: in inverted commas, so to speak)"
+    "quotation mark, guillemet (entre guillemets: in quotation marks, so to speak)"
    ],
    "pos": "nom",
    "rank": 12311,
@@ -307994,7 +307945,7 @@
    "examples": [
     {
      "fr": "Serrez bien l'écrou avec une clé.",
-     "en": "Tighten the nut well with a spanner."
+     "en": "Tighten the nut well with a spanner (a wrench)."
     }
    ]
   },
@@ -308832,7 +308783,7 @@
    "level": "C2",
    "term": "lotissement",
    "en": [
-    "housing estate, housing development",
+    "housing estate (UK), housing development",
     "plot"
    ],
    "pos": "nom",
@@ -309059,7 +309010,7 @@
    "examples": [
     {
      "fr": "C'est encore moi qui me coltine la vaisselle !",
-     "en": "I've got lumbered with the washing-up again!",
+     "en": "I've got stuck with the dishes again!",
      "region": "fr"
     }
    ]
@@ -309814,7 +309765,7 @@
    "examples": [
     {
      "fr": "Ce pull péruvien est très doux.",
-     "en": "This Peruvian jumper is very soft."
+     "en": "This Peruvian sweater is very soft."
     }
    ]
   },
@@ -310447,7 +310398,7 @@
    "level": "C2",
    "term": "gîte",
    "en": [
-    "holiday cottage, gîte",
+    "gîte, holiday cottage (UK), vacation rental (US)",
     "shelter (le gîte et le couvert: board and lodging)",
     "shin (of beef)"
    ],
@@ -311792,7 +311743,7 @@
    "examples": [
     {
      "fr": "Conservez les biscuits dans une boîte hermétique.",
-     "en": "Keep the biscuits in an airtight box."
+     "en": "Keep the cookies in an airtight box."
     }
    ]
   },
@@ -313617,7 +313568,7 @@
    "level": "C2",
    "term": "jute",
    "en": [
-    "jute (toile de jute: hessian)"
+    "jute (toile de jute: hessian, burlap)"
    ],
    "pos": "nom",
    "rank": 12591,
@@ -314033,7 +313984,7 @@
    "examples": [
     {
      "fr": "Il a retroussé ses manches pour faire la vaisselle.",
-     "en": "He rolled up his sleeves to do the washing-up."
+     "en": "He rolled up his sleeves to do the dishes."
     }
    ]
   },
@@ -316451,7 +316402,7 @@
    "level": "C2",
    "term": "mono",
    "en": [
-    "group leader, instructor (at a holiday camp, a ski school)"
+    "group leader, instructor (at a summer camp, a ski school)"
    ],
    "pos": "nom",
    "rank": 12711,
@@ -317227,7 +317178,7 @@
    "level": "C2",
    "term": "langer",
    "en": [
-    "to change (a baby), to put a nappy on"
+    "to change (a baby), to put a nappy (UK) on, to put a diaper (US) on"
    ],
    "pos": "verbe",
    "rank": 12743,
@@ -323790,7 +323741,7 @@
    "level": "C2",
    "term": "hachis",
    "en": [
-    "mince, minced meat (hachis parmentier: cottage pie)"
+    "minced meat, mince (UK), ground meat (US) (hachis parmentier: cottage pie)"
    ],
    "pos": "nom",
    "rank": 13013,
@@ -324785,7 +324736,7 @@
    "examples": [
     {
      "fr": "Ces petits chenapans ont mangé tous les biscuits !",
-     "en": "Those little rascals ate all the biscuits!"
+     "en": "Those little rascals ate all the cookies!"
     }
    ]
   },
@@ -328024,7 +327975,7 @@
    "level": "C2",
    "term": "biscotte",
    "en": [
-    "rusk, crispbread toast",
+    "rusk (crisp slice of toasted bread)",
     "(informal) yellow card (in football)"
    ],
    "pos": "nom",
@@ -328038,6 +327989,9 @@
      "fr": "Elle étale du beurre sur une biscotte.",
      "en": "She's spreading butter on a rusk."
     }
+   ],
+   "accept": [
+    "crispbread toast"
    ]
   },
   {
@@ -328706,7 +328660,7 @@
    "level": "C2",
    "term": "molette",
    "en": [
-    "knurled wheel, scroll wheel (of a mouse) (clé à molette: adjustable spanner)",
+    "knurled wheel, scroll wheel (of a mouse) (clé à molette: adjustable spanner, adjustable wrench)",
     "rowel"
    ],
    "pos": "nom",
@@ -331209,7 +331163,7 @@
    "level": "C2",
    "term": "boutonneux",
    "en": [
-    "spotty, pimpled"
+    "spotty (UK), pimply"
    ],
    "pos": "adjectif",
    "rank": 13317,
@@ -331222,8 +331176,11 @@
    "examples": [
     {
      "fr": "Un adolescent boutonneux tenait la caisse.",
-     "en": "A spotty teenager was working the till."
+     "en": "A pimply teenager was working the till."
     }
+   ],
+   "accept": [
+    "pimpled"
    ]
   },
   {
@@ -332138,7 +332095,7 @@
    "level": "B1",
    "term": "sparadrap",
    "en": [
-    "plaster, sticking plaster"
+    "plaster (UK), sticking plaster (UK), Band-Aid (US)"
    ],
    "pos": "nom",
    "rank": 13355,
@@ -332158,11 +332115,8 @@
    "examples": [
     {
      "fr": "Fixe la compresse avec du sparadrap.",
-     "en": "Hold the dressing in place with sticking plaster."
+     "en": "Hold the dressing in place with sticky tape."
     }
-   ],
-   "accept": [
-    "Band-Aid"
    ]
   },
   {
@@ -333357,7 +333311,7 @@
    "examples": [
     {
      "fr": "Et qui va encore faire la vaisselle ? C'est bibi !",
-     "en": "And who's going to do the washing-up again? Yours truly!"
+     "en": "And who's going to do the dishes again? Yours truly!"
     }
    ]
   },
@@ -333548,7 +333502,7 @@
    "level": "C2",
    "term": "foufounes",
    "en": [
-    "(Québec) bum, buttocks",
+    "(Québec) bum, butt, buttocks",
     "(France, une foufoune) female genitals"
    ],
    "pos": "nom",
@@ -333565,7 +333519,7 @@
    "examples": [
     {
      "fr": "Il est tombé sur les foufounes.",
-     "en": "He fell on his bum.",
+     "en": "He fell on his butt.",
      "region": "qc"
     },
     {
@@ -334921,7 +334875,7 @@
    "examples": [
     {
      "fr": "Ce pull va rapetisser au lavage.",
-     "en": "This jumper will shrink in the wash."
+     "en": "This sweater will shrink in the wash."
     }
    ]
   },
@@ -336263,7 +336217,7 @@
    "examples": [
     {
      "fr": "Attention, il y a un étron sur le trottoir !",
-     "en": "Watch out, there's a turd on the pavement!"
+     "en": "Watch out, there's a turd on the ground!"
     }
    ]
   },
@@ -336488,7 +336442,7 @@
    "level": "B2",
    "term": "essuie-glace",
    "en": [
-    "windscreen wiper"
+    "windscreen wiper (UK), windshield wiper (US)"
    ],
    "pos": "nom",
    "rank": 13535,
@@ -338007,7 +337961,7 @@
    "examples": [
     {
      "fr": "Le plan de travail est en granit.",
-     "en": "The worktop is made of granite."
+     "en": "The kitchen counter is made of granite."
     }
    ],
    "synonyms": [
@@ -338935,7 +338889,7 @@
     "scattered, fragmented",
     "burst",
     "(informal) wrecked",
-    "(informal) terrible, rubbish"
+    "(informal) terrible, rubbish (UK)"
    ],
    "pos": "adjectif",
    "rank": 13636,
@@ -339709,7 +339663,7 @@
    "level": "C2",
    "term": "hachoir",
    "en": [
-    "mincer, chopper, cleaver"
+    "mincer (UK), meat grinder (US), chopper, cleaver"
    ],
    "pos": "nom",
    "rank": 13669,
@@ -341377,7 +341331,7 @@
    "level": "C2",
    "term": "matou",
    "en": [
-    "tom (male cat)"
+    "tomcat, tom (male cat)"
    ],
    "pos": "nom",
    "rank": 13741,
@@ -341388,7 +341342,7 @@
    "examples": [
     {
      "fr": "Un vieux matou dort sur le capot.",
-     "en": "An old tom is sleeping on the bonnet."
+     "en": "An old tomcat is sleeping on the front of the car."
     }
    ]
   },
@@ -341616,7 +341570,7 @@
    "level": "C2",
    "term": "zig",
    "en": [
-    "(dated) guy, bloke"
+    "(dated) guy, bloke (UK)"
    ],
    "pos": "nom",
    "rank": 13751,
@@ -341637,7 +341591,7 @@
    "examples": [
     {
      "fr": "C'est un drôle de zig, ton voisin !",
-     "en": "He's a funny bloke, your neighbour!"
+     "en": "He's a funny guy, your neighbour!"
     }
    ]
   },
@@ -342632,7 +342586,7 @@
    "level": "C2",
    "term": "aspirant",
    "en": [
-    "suction (hotte aspirante: extractor hood)"
+    "suction (hotte aspirante: extractor hood, range hood)"
    ],
    "pos": "adjectif",
    "rank": 13794,
@@ -349377,7 +349331,7 @@
    "level": "C2",
    "term": "bazarder",
    "en": [
-    "to sell off, to flog",
+    "to sell off, to flog (UK)",
     "to chuck out, to get rid of"
    ],
    "pos": "verbe",
@@ -350565,7 +350519,7 @@
    "examples": [
     {
      "fr": "Les retardataires attendront l'entracte.",
-     "en": "Latecomers will have to wait for the interval."
+     "en": "Latecomers will have to wait until the break."
     }
    ]
   },
@@ -350618,7 +350572,7 @@
    "level": "C2",
    "term": "bavasser",
    "en": [
-    "to natter, to gossip"
+    "to gossip, to chat, to natter (UK)"
    ],
    "pos": "verbe",
    "rank": 14127,
@@ -350638,7 +350592,7 @@
    "examples": [
     {
      "fr": "Elles ont bavassé tout l'après-midi.",
-     "en": "They nattered all afternoon."
+     "en": "They gossiped all afternoon."
     }
    ]
   },
@@ -351286,7 +351240,7 @@
    "level": "C2",
    "term": "buissonnier",
    "en": [
-    "(faire l'école buissonnière) to play truant"
+    "(faire l'école buissonnière) to play truant (UK), to play hooky (US)"
    ],
    "pos": "adjectif",
    "rank": 14154,
@@ -351884,7 +351838,7 @@
    "examples": [
     {
      "fr": "Un des brûleurs de la cuisinière ne marche plus.",
-     "en": "One of the burners on the cooker no longer works."
+     "en": "One of the burners on the stove no longer works."
     }
    ]
   },
@@ -355232,7 +355186,7 @@
    "level": "C2",
    "term": "noire",
    "en": [
-    "crotchet, quarter note"
+    "crotchet (UK), quarter note (US)"
    ],
    "pos": "nom",
    "rank": 14316,
@@ -355388,7 +355342,7 @@
    "examples": [
     {
      "fr": "J'ai préparé un tian de courgettes et de tomates.",
-     "en": "I made a courgette and tomato tian."
+     "en": "I made a tian with courgettes (zucchini) and tomatoes."
     }
    ]
   },
@@ -358339,7 +358293,7 @@
    "examples": [
     {
      "fr": "La pharmacie vend des condoms.",
-     "en": "The chemist's sells condoms."
+     "en": "The pharmacy sells condoms."
     }
    ]
   },
@@ -362760,7 +362714,7 @@
    "examples": [
     {
      "fr": "Des feuilles mortes jonchent le trottoir.",
-     "en": "Dead leaves litter the pavement."
+     "en": "Dead leaves litter the street."
     }
    ]
   },
@@ -368180,7 +368134,7 @@
    "examples": [
     {
      "fr": "Elle a rangé son snowboard dans le coffre de la voiture.",
-     "en": "She put her snowboard in the boot of the car."
+     "en": "She put her snowboard in the back of the car."
     }
    ]
   },
@@ -369964,7 +369918,7 @@
    "level": "B1",
    "term": "râleur",
    "en": [
-    "moaner, whinger, whiner, kvetch"
+    "complainer, moaner, whiner"
    ],
    "pos": "nom",
    "rank": 14936,
@@ -369979,12 +369933,13 @@
    "examples": [
     {
      "fr": "Quel râleur, il n'est jamais content !",
-     "en": "What a moaner, he's never happy!"
+     "en": "What a complainer, he's never happy!"
     }
    ],
    "accept": [
-    "complainer",
-    "grumbler"
+    "grumbler",
+    "whinger",
+    "kvetch"
    ]
   },
   {
@@ -373801,7 +373756,7 @@
    "level": "C2",
    "term": "barjot",
    "en": [
-    "nutter, nutcase"
+    "nutcase, nutter (UK)"
    ],
    "pos": "nom",
    "rank": 15099,
@@ -373822,7 +373777,7 @@
    "examples": [
     {
      "fr": "Ce barjot se baigne dans le lac en janvier.",
-     "en": "That nutter swims in the lake in January."
+     "en": "That nutcase swims in the lake in January."
     }
    ]
   },
@@ -375498,7 +375453,7 @@
    "examples": [
     {
      "fr": "Le dermatologue a examiné mes boutons.",
-     "en": "The dermatologist examined my spots."
+     "en": "The dermatologist examined my pimples."
     }
    ]
   },
@@ -376068,7 +376023,7 @@
    "level": "C1",
    "term": "baby-foot",
    "en": [
-    "table football, foosball (game)",
+    "table football (UK), foosball (US) (game)",
     "foosball table (furniture)"
    ],
    "pos": "nom",
@@ -377191,7 +377146,7 @@
    "en": [
     "straw mattress",
     "laboratory bench",
-    "(France) draining board"
+    "(France) draining board (UK), drainboard (US)"
    ],
    "pos": "nom",
    "rank": 15244,
@@ -378718,7 +378673,7 @@
    "term": "ralentissement",
    "en": [
     "slowing down, slowdown",
-    "tailback"
+    "tailback (UK), slow traffic"
    ],
    "pos": "nom",
    "rank": 15307,
@@ -382825,7 +382780,7 @@
    "level": "B2",
    "term": "crevaison",
    "en": [
-    "puncture, flat tyre"
+    "flat tyre, puncture"
    ],
    "pos": "nom",
    "rank": 15483,
@@ -382839,7 +382794,7 @@
    "examples": [
     {
      "fr": "On a eu une crevaison sur l'autoroute.",
-     "en": "We had a puncture on the motorway."
+     "en": "We had a flat tyre on the motorway."
     }
    ]
   },
@@ -385147,7 +385102,7 @@
    "term": "amphithéâtre",
    "en": [
     "amphitheatre",
-    "lecture theatre",
+    "lecture theatre (UK), lecture hall",
     "(Québec) arena (for hockey, concerts)"
    ],
    "pos": "nom",
@@ -386327,7 +386282,7 @@
    "term": "duplex",
    "en": [
     "duplex, maisonette, split-level flat",
-    "(Québec) building with two flats, one on each floor",
+    "(Québec) building with two flats or apartments, one on each floor",
     "link-up, two-way link (in broadcasting)"
    ],
    "pos": "nom",
@@ -386341,6 +386296,9 @@
      "fr": "Ils ont acheté un duplex avec une terrasse.",
      "en": "They bought a duplex with a terrace."
     }
+   ],
+   "accept": [
+    "building with two flats"
    ]
   },
   {
@@ -386349,7 +386307,7 @@
    "level": "C2",
    "term": "escarpin",
    "en": [
-    "court shoe (UK), pump (US)"
+    "court shoe (UK), pump (US) (woman's shoe)"
    ],
    "pos": "nom",
    "rank": 15635,
@@ -386836,7 +386794,7 @@
    "term": "barboter",
    "en": [
     "to paddle, to splash about",
-    "(France, informal) to pinch, to nick"
+    "(France, informal) to pinch (UK), to nick (UK), to swipe"
    ],
    "pos": "verbe",
    "rank": 15657,
@@ -391619,7 +391577,7 @@
    "term": "expropriation",
    "en": [
     "expropriation, confiscation, seizure",
-    "eminent domain, compulsory purchase"
+    "compulsory purchase (UK), eminent domain (US)"
    ],
    "pos": "nom",
    "rank": 15859,
@@ -393268,7 +393226,7 @@
    "level": "C2",
    "term": "hotte",
    "en": [
-    "extractor hood",
+    "extractor hood (UK), range hood (US)",
     "basket carried on the back",
     "(Father Christmas's) sack"
    ],
@@ -398950,7 +398908,7 @@
    "level": "C2",
    "term": "loubard",
    "en": [
-    "yob, hooligan"
+    "hooligan, yob (UK)"
    ],
    "pos": "nom",
    "rank": 16170,
@@ -401844,7 +401802,7 @@
    "examples": [
     {
      "fr": "Une entrecôte saignante avec des frites, s'il vous plaît.",
-     "en": "A rare rib steak with chips, please."
+     "en": "A rare rib steak with fries, please."
     }
    ]
   },
@@ -402947,7 +402905,7 @@
    "term": "plâtrer",
    "en": [
     "to plaster",
-    "to put in plaster (a limb)"
+    "to put in plaster (UK), to put in a cast (a limb)"
    ],
    "pos": "verbe",
    "rank": 16340,
@@ -404299,7 +404257,7 @@
    "examples": [
     {
      "fr": "Je vais prendre la bavette avec des frites.",
-     "en": "I'll have the flank steak with chips."
+     "en": "I'll have the flank steak with fries."
     }
    ]
   },
@@ -405088,7 +405046,7 @@
    "level": "C2",
    "term": "tocard",
    "en": [
-    "tacky, naff, tasteless",
+    "tacky, naff (UK), tasteless",
     "useless, hopeless (of a person)"
    ],
    "pos": "adjectif",
@@ -407489,7 +407447,7 @@
    "level": "C2",
    "term": "chaparder",
    "en": [
-    "to pinch, to pilfer"
+    "to pinch (UK), to swipe, to pilfer"
    ],
    "pos": "verbe",
    "rank": 16531,
@@ -407509,7 +407467,7 @@
    "examples": [
     {
      "fr": "Il a chapardé des biscuits dans la cuisine.",
-     "en": "He pinched some biscuits from the kitchen."
+     "en": "He swiped some cookies from the kitchen."
     }
    ]
   },
@@ -409167,7 +409125,7 @@
    "level": "C2",
    "term": "mercerie",
    "en": [
-    "haberdashery (UK), notions (US)",
+    "haberdashery (UK), notions (US) (sewing supplies)",
     "haberdasher's shop"
    ],
    "pos": "nom",
@@ -409587,7 +409545,7 @@
    "term": "bourrelet",
    "en": [
     "roll of fat",
-    "draught excluder",
+    "draught excluder (UK), weather stripping (US)",
     "ridge, bulge"
    ],
    "pos": "nom",
@@ -413360,8 +413318,8 @@
    "level": "C2",
    "term": "péremption",
    "en": [
-    "expiry",
-    "(date de péremption) expiry date"
+    "expiry, expiration",
+    "(date de péremption) expiry date, expiration date"
    ],
    "pos": "nom",
    "rank": 16781,
@@ -413374,9 +413332,6 @@
    ],
    "tags": [
     "fréquence"
-   ],
-   "accept": [
-    "expiration"
    ]
   },
   {
@@ -414176,7 +414131,7 @@
    "level": "C2",
    "term": "gueuleton",
    "en": [
-    "blowout, slap-up meal"
+    "feast, blowout, slap-up meal (UK)"
    ],
    "pos": "nom",
    "rank": 16814,
@@ -414184,9 +414139,6 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ],
-   "accept": [
-    "feast"
    ],
    "synonyms": [
     {
@@ -414196,7 +414148,7 @@
    "examples": [
     {
      "fr": "On s'est fait un bon gueuleton pour son anniversaire.",
-     "en": "We had a slap-up meal for his birthday."
+     "en": "We had a feast for his birthday."
     }
    ]
   },
@@ -415490,7 +415442,7 @@
    "term": "repêchage",
    "en": [
     "recovery (from water)",
-    "resit, second chance (exam)",
+    "resit (UK), second chance (exam)",
     "(Québec, in sport) draft"
    ],
    "pos": "nom",
@@ -415770,7 +415722,7 @@
    "examples": [
     {
      "fr": "Il a accidenté la voiture de location en reculant.",
-     "en": "He damaged the hire car while reversing."
+     "en": "He damaged the rental car while reversing."
     }
    ]
   },
@@ -418654,7 +418606,7 @@
    "examples": [
     {
      "fr": "Le ferrailleur a emporté la vieille cuisinière.",
-     "en": "The scrap merchant took the old cooker away."
+     "en": "The scrap merchant took the old stove away."
     },
     {
      "fr": "Ce vieux ferrailleur a gagné tous ses duels.",
@@ -419920,7 +419872,7 @@
    "examples": [
     {
      "fr": "Elle décore les biscuits avec du fondant.",
-     "en": "She decorates the biscuits with fondant."
+     "en": "She decorates the cookies with fondant."
     }
    ]
   },
@@ -421525,7 +421477,7 @@
    "examples": [
     {
      "fr": "Ce goinfre a fini toutes les frites !",
-     "en": "That pig finished all the chips!"
+     "en": "That pig finished all the fries!"
     }
    ]
   },
@@ -422687,7 +422639,7 @@
    "level": "C2",
    "term": "camion-citerne",
    "en": [
-    "tanker (lorry)"
+    "tanker (lorry, truck)"
    ],
    "pos": "nom",
    "rank": 17168,
@@ -423233,7 +423185,7 @@
    "level": "C2",
    "term": "piquette",
    "en": [
-    "(informal) cheap wine, plonk",
+    "(informal) cheap wine, plonk (UK)",
     "thrashing"
    ],
    "pos": "nom",
@@ -430499,7 +430451,7 @@
    "level": "C2",
    "term": "keum",
    "en": [
-    "bloke, guy"
+    "guy, bloke (UK)"
    ],
    "pos": "nom",
    "rank": 17496,
@@ -435063,7 +435015,7 @@
    "level": "C2",
    "term": "gringue",
    "en": [
-    "(faire du gringue) to chat up"
+    "(faire du gringue) to chat up (UK), to flirt with"
    ],
    "pos": "nom",
    "rank": 17693,
@@ -435304,7 +435256,7 @@
    "level": "C2",
    "term": "nullos",
    "en": [
-    "useless, rubbish"
+    "useless, hopeless, rubbish (UK)"
    ],
    "pos": "adjectif",
    "rank": 17705,
@@ -435782,7 +435734,7 @@
    "level": "C2",
    "term": "blablater",
    "en": [
-    "to waffle, to blather"
+    "to ramble, to blather, to waffle (UK)"
    ],
    "pos": "verbe",
    "rank": 17727,
@@ -435793,7 +435745,7 @@
    "examples": [
     {
      "fr": "Ils ont blablaté pendant deux heures sans rien décider.",
-     "en": "They waffled on for two hours without deciding anything."
+     "en": "They rambled on for two hours without deciding anything."
     }
    ]
   },
@@ -436046,7 +435998,7 @@
    "term": "guimbarde",
    "en": [
     "jaw harp, Jew's harp",
-    "(informal) banger, old car"
+    "(informal) old car, banger (UK), jalopy (US)"
    ],
    "pos": "nom",
    "rank": 17740,
@@ -439493,7 +439445,7 @@
    "level": "C2",
    "term": "cloporte",
    "en": [
-    "woodlouse",
+    "woodlouse, pill bug (US)",
     "(pejorative) creep, louse"
    ],
    "pos": "nom",
@@ -439536,7 +439488,7 @@
    "level": "C2",
    "term": "condé",
    "en": [
-    "cop, rozzer"
+    "cop, rozzer (UK)"
    ],
    "pos": "nom",
    "rank": 17899,
@@ -440306,7 +440258,7 @@
    "level": "C2",
    "term": "perfuser",
    "en": [
-    "to put on a drip"
+    "to put on a drip (UK), to put on an IV (US)"
    ],
    "pos": "verbe",
    "rank": 17931,
@@ -441661,7 +441613,7 @@
    "examples": [
     {
      "fr": "Ils ont loué un pédalo pour faire le tour du lac.",
-     "en": "They hired a pedalo to go round the lake."
+     "en": "They rented a pedalo to go round the lake."
     }
    ]
   },
@@ -443287,7 +443239,7 @@
    "level": "C2",
    "term": "parlote",
    "en": [
-    "chitchat, natter"
+    "chitchat, natter (UK)"
    ],
    "pos": "nom",
    "rank": 18059,
@@ -444984,7 +444936,7 @@
    "level": "C2",
    "term": "amphi",
    "en": [
-    "lecture theatre"
+    "lecture theatre (UK), lecture hall"
    ],
    "pos": "nom",
    "rank": 18135,
@@ -445256,7 +445208,7 @@
    "level": "C2",
    "term": "dirlo",
    "en": [
-    "(school slang) head teacher"
+    "(school slang) head teacher (UK), principal (US)"
    ],
    "pos": "nom",
    "rank": 18148,
@@ -446287,7 +446239,7 @@
    "examples": [
     {
      "fr": "Ces biscuits ont un petit goût d'anis.",
-     "en": "These biscuits taste slightly of anise."
+     "en": "These cookies taste slightly of anise."
     }
    ]
   },
@@ -447388,7 +447340,7 @@
    "level": "C2",
    "term": "chouiner",
    "en": [
-    "to cry, to whine, to whinge"
+    "to cry, to whine, to whinge (UK)"
    ],
    "pos": "verbe",
    "rank": 18240,
@@ -450453,7 +450405,7 @@
    "level": "C2",
    "term": "dissolvant",
    "en": [
-    "nail varnish remover",
+    "nail varnish remover (UK), nail polish remover",
     "solvent"
    ],
    "pos": "nom",
@@ -451251,7 +451203,7 @@
    "examples": [
     {
      "fr": "On a fait des biscuits sablés au beurre.",
-     "en": "We made shortbread biscuits with butter."
+     "en": "We made shortbread cookies with butter."
     }
    ]
   },
@@ -452889,7 +452841,7 @@
    "term": "benne",
    "en": [
     "skip (UK), dumpster (US)",
-    "tipper (of a lorry)",
+    "tipper (of a lorry, a truck)",
     "cable car"
    ],
    "pos": "nom",
@@ -457324,7 +457276,7 @@
    "level": "C2",
    "term": "berlingot",
    "en": [
-    "boiled sweet (in a pyramid shape)",
+    "boiled sweet (UK), hard candy (US) (in a pyramid shape)",
     "(pyramid-shaped) carton, sachet"
    ],
    "pos": "nom",
@@ -465242,7 +465194,7 @@
    "level": "C2",
    "term": "soignant",
    "en": [
-    "carer, member of the nursing staff"
+    "carer (UK), caregiver (US), member of the nursing staff"
    ],
    "pos": "nom",
    "rank": 19011,
@@ -465252,9 +465204,6 @@
    ],
    "feminine": [
     "soignante"
-   ],
-   "accept": [
-    "caregiver"
    ],
    "examples": [
     {
@@ -469253,7 +469202,7 @@
    "examples": [
     {
      "fr": "Mon vieux pull commence à se miter.",
-     "en": "My old jumper is starting to become moth-eaten."
+     "en": "My old sweater is starting to become moth-eaten."
     }
    ]
   },
@@ -469264,7 +469213,7 @@
    "term": "mitoyen",
    "en": [
     "(mur mitoyen) party wall",
-    "adjoining (maison mitoyenne: semi-detached or terraced house)"
+    "adjoining (maison mitoyenne: house that shares a wall with the next one)"
    ],
    "pos": "adjectif",
    "rank": 19185,
@@ -470263,7 +470212,7 @@
    "examples": [
     {
      "fr": "La cuisinière fonctionne au butane.",
-     "en": "The cooker runs on butane."
+     "en": "The stove runs on butane."
     }
    ]
   },
@@ -471039,7 +470988,7 @@
    "level": "C2",
    "term": "pékin",
    "en": [
-    "bloke, ordinary guy",
+    "ordinary guy, bloke (UK)",
     "civilian"
    ],
    "pos": "nom",
@@ -471052,7 +471001,7 @@
    "examples": [
     {
      "fr": "C'est qui, ce pékin avec la valise ?",
-     "en": "Who's that bloke with the suitcase?"
+     "en": "Who's that guy with the suitcase?"
     }
    ]
   },
@@ -471499,8 +471448,8 @@
    "level": "C2",
    "term": "villégiature",
    "en": [
-    "holiday, stay (in the country, at a resort)",
-    "holiday resort"
+    "holiday (UK), vacation (US), stay (in the country, at a resort)",
+    "holiday resort (UK), vacation resort (US)"
    ],
    "pos": "nom",
    "rank": 19282,
@@ -474692,7 +474641,7 @@
    "term": "resquiller",
    "en": [
     "to dodge the fare, to sneak in",
-    "to jump the queue"
+    "to jump the queue (UK), to cut in line (US)"
    ],
    "pos": "verbe",
    "rank": 19421,
@@ -478464,7 +478413,7 @@
    "term": "vasque",
    "en": [
     "basin (of a fountain)",
-    "washbasin (set on a unit)",
+    "washbasin (UK), sink (set on a unit)",
     "bowl"
    ],
    "pos": "nom",
@@ -479039,7 +478988,7 @@
    "level": "C2",
    "term": "colin-maillard",
    "en": [
-    "blind man's buff"
+    "blind man's buff (UK), blind man's bluff (US)"
    ],
    "pos": "nom",
    "rank": 19613,
@@ -480996,7 +480945,7 @@
    "level": "B1",
    "term": "équerre",
    "en": [
-    "set square (UK), triangle (US)"
+    "set square (UK), triangle (US) (geometry tool)"
    ],
    "pos": "nom",
    "rank": 19701,
@@ -481007,7 +480956,7 @@
    "examples": [
     {
      "fr": "Il faut une équerre pour cet exercice.",
-     "en": "You need a set square for this exercise."
+     "en": "You need a set square (a triangle) for this exercise."
     }
    ]
   },
@@ -482166,7 +482115,7 @@
    "level": "C2",
    "term": "tripotée",
    "en": [
-    "hiding, thrashing",
+    "thrashing, hiding",
     "whole load (of)"
    ],
    "pos": "nom",
@@ -488594,7 +488543,7 @@
    "term": "bourgeonner",
    "en": [
     "to bud, to come into bud",
-    "to come out in spots"
+    "to come out in spots (UK), to break out in pimples"
    ],
    "pos": "verbe",
    "rank": 20039,
@@ -489921,16 +489870,13 @@
    "term": "pervenche",
    "en": [
     "periwinkle",
-    "(informal, dated) female traffic warden"
+    "(informal, dated) female traffic warden (UK), meter maid (US)"
    ],
    "pos": "nom",
    "rank": 20095,
    "gender": "f",
    "tags": [
     "fréquence"
-   ],
-   "accept": [
-    "meter maid"
    ],
    "examples": [
     {
@@ -492710,7 +492656,7 @@
    "examples": [
     {
      "fr": "Je me suis fadé la vaisselle tout seul.",
-     "en": "I got stuck with the washing-up all on my own."
+     "en": "I got stuck with the dishes all on my own."
     }
    ]
   },
@@ -493975,7 +493921,7 @@
    "level": "B1",
    "term": "hypermarché",
    "en": [
-    "hypermarket"
+    "hypermarket (UK), supercentre (US, Canada) (huge supermarket that also sells clothes, electronics etc.)"
    ],
    "pos": "nom",
    "rank": 20269,
@@ -493991,7 +493937,7 @@
    "examples": [
     {
      "fr": "L'hypermarché est à la sortie de la ville.",
-     "en": "The hypermarket is on the edge of town."
+     "en": "The big supermarket is on the edge of town."
     }
    ],
    "accept": [
@@ -495303,7 +495249,7 @@
    "examples": [
     {
      "fr": "Il déculotte le petit pour changer sa couche.",
-     "en": "He takes the little one's trousers off to change his nappy."
+     "en": "He takes the little one's trousers off to change him."
     }
    ]
   },
@@ -495657,7 +495603,7 @@
    "examples": [
     {
      "fr": "Le biscuit est imbibé de café.",
-     "en": "The biscuit is soaked in coffee."
+     "en": "The cookie is soaked in coffee."
     }
    ]
   },

@@ -42,6 +42,7 @@ KEEP = {
     ("aussi", "Il est aussi grand que moi."),
     ("chômage", "Il est au chômage depuis un an."),
     ("crochet", "On a fait un crochet par Lyon."),
+    ("hypermarché", "L'hypermarché est à la sortie de la ville."),
     ("guise", "J'utilise ce pot en guise de vase."),
     ("maudit", "Mario est un maudit bon joueur."),
     ("rancune", "Sans rancune !"),

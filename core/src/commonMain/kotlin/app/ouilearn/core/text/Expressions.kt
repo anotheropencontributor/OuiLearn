@@ -889,10 +889,10 @@ internal class Expressions(private val words: WordIndex) {
                 isFormOf(before, setOf("être")) || words.candidates(before).firstOrNull()?.isNoun() == true)
             // « Ne t'en fais pas, ça arrive », « ça arrive à tout le monde », but « ça arrive demain » is on its way.
             "ça arrive" -> next == null || next in AFTER_IT_HAPPENS
-            // « Avant tout, vérifiez », « c'est avant tout pratique », but « avant tout achat » is before any purchase.
-            "avant tout" -> next == null || words.candidates(next).firstOrNull()?.isNoun() != true
-            // « Fais-le comme ça », « comme ça, c'est prêt », but « comme ça fait longtemps ! » and « comme ça t'arrange » have « ça » as the subject.
-            "comme ça" -> !(opens && next in AFTER_AS_IT || next in OBJECTS && next != "la" && next != "l" && next != "les" && next != "le")
+            // « Avant tout, vérifiez », « c'est avant tout pratique », « c'est avant tout affaire de goût », but « avant tout achat » is before any purchase.
+            "avant tout" -> next == null || isFormOf(before, setOf("être", "rester")) || words.candidates(next).firstOrNull()?.isNoun() != true
+            // « Fais-le comme ça », « comme ça, c'est prêt », but « comme ça fait longtemps ! » and « comme ça t'arrange » have « ça » as the subject. « Comme ça nous serons prêts » hasn't.
+            "comme ça" -> next == "nous" && following.getOrNull(1)?.endsWith("ons") == true || next == "vous" && following.getOrNull(1)?.endsWith("ez") == true || !(opens && next in AFTER_AS_IT || next in OBJECTS && next != "la" && next != "l" && next != "les" && next != "le")
             // « Des visites à la une », but « à la une, à la deux, à la trois ! » counts.
             "à la une" -> (0..2).any { tokens.getOrNull(i + n + it)?.text != COUNTING_ON[it] }
             // « De retour à Paris », but « pas de retour en arrière » is no going back.
@@ -907,8 +907,9 @@ internal class Expressions(private val words: WordIndex) {
             "sortir avec" -> tokens[i].text != "sortie" || before !in DETERMINERS && before != "en"
             // « C'est un jeu d'enfant », but « des jeux d'enfants » are games.
             "jeu d'enfant" -> tokens[i].text == "jeu" && last.text == "enfant" && before !in A_CERTAIN
-            // « Pour commencer, une soupe », « on va, pour commencer, lire le texte », but « il est trop tard pour commencer ».
-            "pour commencer" -> opens && next == null
+            // « Pour commencer, une soupe », « je prends une salade pour commencer », but « il est trop tard pour commencer ».
+            "pour commencer" -> (opens || next == null) &&
+                (startsSentence(text, tokens[i].start) || (1..4).none { tokens.getOrNull(i - it)?.text in UNTIL_ONE_CAN_START })
             // « Hé, pas si vite ! », but « ne cours pas si vite ».
             "pas si vite !" -> opens
             // « Maintenant que tu es là », but « c'est maintenant que ça commence », « je sais maintenant que c'est vrai », and « plus maintenant que par le passé ».
@@ -1359,6 +1360,10 @@ internal class Expressions(private val words: WordIndex) {
         private val SENSES_OF = setOf("humour", "orientation", "odorat", "observation", "équilibre", "rythme", "affaires", "organisation", "repartie", "détail")
         private val A_CERTAIN = setOf("ce", "le", "mon", "ton", "son")
         private val THAN_BEFORE = setOf("par", "jamais", "avant", "dans")
+        private val UNTIL_ONE_CAN_START = setOf(
+            "trop", "assez", "suffit", "prêt", "prête", "prêts", "prêtes", "besoin", "attend", "attends", "attendent", "attendait", "attendez", "attendons", "attendre",
+            "appuie", "appuyez", "clique", "cliquez", "moment", "temps", "heure", "âge",
+        )
         private val THERE_IT_IS = setOf("voilà", "voici")
         private val BEFORE_WHAT_IS_KNOWN = setOf("être", "savoir", "comprendre", "voir", "penser", "croire", "dire", "réaliser")
         private val OTHER_CARDS = setOf(
@@ -1763,8 +1768,8 @@ internal class Expressions(private val words: WordIndex) {
             "au juste" to setOf("prix", "milieu", "moment", "poids", "niveau"),
             "au large (de)" to setOf("sourire", "front", "choix", "dos"),
             // « Sans problème de santé », « par erreur de jugement » say what kind.
-            "sans problème" to OF,
-            "par erreur" to OF,
+            "sans problème" to setOf("de", "d"),
+            "par erreur" to setOf("de", "d"),
             // « Pour toujours plus de confort » is ever more.
             "pour toujours" to setOf("plus", "moins", "mieux"),
             "pour le moment" to setOf("où"),

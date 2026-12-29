@@ -30,6 +30,7 @@ import androidx.compose.runtime.MonotonicFrameClock
 import androidx.compose.runtime.Recomposer
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.runtime.withFrameNanos
+import app.ouilearn.ui.components.SteadyTime
 import app.ouilearn.ui.theme.screenSpring
 import java.time.Duration
 import kotlin.random.Random
@@ -57,8 +58,7 @@ class SteadyClockTest {
             object : MonotonicFrameClock {
                 override suspend fun <R> withFrameNanos(onFrame: (Long) -> R): R = onFrame(now)
             },
-            reading,
-            { opened(frame) },
+            SteadyTime(reading = reading) { opened(frame) },
         )
         return runBlocking {
             var last = clock.withFrameNanos { it }
@@ -149,7 +149,7 @@ class SteadyClockTest {
     /** The milliseconds at which a spring of a page's slide is read, frame by frame. */
     private fun playTimes(rate: Int): List<Int> = runBlocking {
         val frames = BroadcastFrameClock()
-        val clock = SteadyClock(frames, reading = { false })
+        val clock = SteadyClock(frames, SteadyTime(reading = { false }))
         val recomposer = Recomposer(coroutineContext + clock)
         val running = launch(clock) { recomposer.runRecomposeAndApplyChanges() }
         val state = SeekableTransitionState(false)

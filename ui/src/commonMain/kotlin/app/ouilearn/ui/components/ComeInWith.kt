@@ -44,7 +44,7 @@ object PagesReading {
 /**
  * Has the page slide in with what it shows, once that is [ready]. If it came while the page was moving,
  * building it would stop the slide half-way. It is only about opening the page: whatever the page reads
- * later doesn't stop anything. The wait has a limit, which `SteadyClock` in the Android app keeps to.
+ * later doesn't stop anything. The wait has a limit, which [SteadyTime] keeps to.
  */
 @Composable
 internal fun ComeInWith(ready: Boolean) {

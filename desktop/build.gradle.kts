@@ -119,6 +119,13 @@ val mac = System.getProperty("os.name").startsWith("Mac")
 val macGestures = if (mac) listOf("--add-exports=java.desktop/com.apple.eawt.event=ALL-UNNAMED") else emptyList()
 val macGestureTests = if (mac) listOf("--add-opens=java.desktop/com.apple.eawt.event=ALL-UNNAMED") else emptyList()
 
+// On Linux the app reaches into Java's windows to have them open in the colour of the pages (LinuxCanvas).
+val linuxCanvas = if (System.getProperty("os.name").startsWith("Linux")) {
+    listOf("--add-opens=java.desktop/sun.awt.X11=ALL-UNNAMED", "--add-exports=java.desktop/sun.awt=ALL-UNNAMED")
+} else {
+    emptyList()
+}
+
 // The app's screens, decks and database in one test JVM, as in the ui module's tests. An app that a
 // test has closed stays in memory, so a new JVM takes over before they fill it.
 val testHeap = "2g"
@@ -209,9 +216,35 @@ val frenchVoice = tasks.register<Sync>("frenchVoice") {
     from(layout.buildDirectory.dir("french-voice"))
     into(layout.buildDirectory.dir("app-resources/linux-x64/french-voice"))
 }
-tasks.matching { it.name == "prepareAppResources" }.configureEach { dependsOn(licenceFiles, frenchVoice) }
+
+// The library through which Skiko finds the rate of a Linux screen (ScreenRate.kt): an empty one with the
+// name that Skiko asks for, which needs the system's libXrandr.so.2. That one's own name is enough to link
+// to it, so the computer that builds this needs no copy.
+val screenRate = tasks.register<ScreenRateLibrary>("screenRate") {
+    description = "Links the library that tells Skiko the rate of a Linux screen."
+    folder = layout.buildDirectory.dir("app-resources/linux")
+    enabled = System.getProperty("os.name").startsWith("Linux")
+}
+
+@DisableCachingByDefault(because = "It takes a moment")
+abstract class ScreenRateLibrary : DefaultTask() {
+    @get:OutputDirectory abstract val folder: DirectoryProperty
+    @get:Inject abstract val execOperations: ExecOperations
+
+    @TaskAction
+    fun link() {
+        val nothing = File(temporaryDir, "nothing.c").apply { writeText("") }
+        fun link(library: File, name: String, vararg needs: String) = execOperations.exec {
+            commandLine(listOf("cc", "-shared", "-nostdlib", "-s", "-Wl,-soname,$name", "-Wl,--no-as-needed", "-o", library.path, nothing.path) + needs)
+        }
+        val system = File(temporaryDir, "libXrandr.so.2")
+        link(system, system.name)
+        link(folder.file("libXrandr.so").get().asFile, "libXrandr.so", system.path)
+    }
+}
+tasks.matching { it.name == "prepareAppResources" }.configureEach { dependsOn(licenceFiles, frenchVoice, screenRate) }
 // The Compose plugin doesn't look at these files again once it has made the app folder.
-tasks.withType<AbstractJPackageTask>().configureEach { inputs.files(licenceFiles, frenchVoice) }
+tasks.withType<AbstractJPackageTask>().configureEach { inputs.files(licenceFiles, frenchVoice, screenRate) }
 // It also copies them without the permission to run, which the program that reads needs.
 tasks.withType<AbstractJPackageTask>().matching { it.targetFormat == TargetFormat.AppImage }.configureEach {
     val made = destinationDir
@@ -370,6 +403,7 @@ compose.desktop {
         mainClass = "app.ouilearn.desktop.MainKt"
         jvmArgs("-Douilearn.version=$appVersion")
         jvmArgs(*macGestures.toTypedArray())
+        jvmArgs(*linuxCanvas.toTypedArray())
         jvmArgs(*linuxMemory.toTypedArray())
 
         nativeDistributions {

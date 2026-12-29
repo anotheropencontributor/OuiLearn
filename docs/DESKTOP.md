@@ -49,7 +49,11 @@ The title names the open page, such as "Browse – OuiLearn". On a Mac it leaves
 
 The app follows the computer between light and dark while it runs, on Linux through the desktop portal (`SystemColors`). The menu bar takes the app's own colours on Linux and Windows (`MenuLook`), and on Windows its font is the one Windows gives its menus. A Mac draws its title bar and file panels to match the theme in Settings, and a theme picked there reaches them at the next start.
 
+The window has the colour of its pages from the moment it opens (`AppWindow`). Java would leave it grey, and Skiko has the system leave alone the part it draws on, which on Linux shows black until the first page is drawn. So there `LinuxCanvas` has the system clear that part while the window opens, or comes back from the taskbar or the tray. Once the page is drawn it no longer does, since that would make the window flicker while it is resized. It uses parts of Java that the packages open to it (`linuxCanvas` in `desktop/build.gradle.kts`).
+
 Java draws a window on Linux at whole scales only, so at 125, 150, or 175% the app makes up the rest itself (`LinuxScale`). It reads the scale when it starts.
+
+The pages move at the screen's own rate. Skiko asks for it on Linux through `libXrandr.so`, a name that only developers' packages have, and would draw 60 times a second without it. So the Linux packages bring a small library of that name which leads to the system's own (`screenRate` in `desktop/build.gradle.kts`), and `ScreenRate` loads it at the start.
 
 A wide window shows more at once, the same way a tablet does. [Wide screens](FEATURES.md#wide-screens) describes the layouts.
 
@@ -168,6 +172,7 @@ The module is in `desktop/src/jvmMain/kotlin/app/ouilearn/desktop`. It takes the
 | `DesktopStart.kt`, `StartProblemPage.kt` | Opens the learner's data, and shows a window when that can't be done: the disk is full, the database is damaged or from a newer version, the folder can't be used or locked, the computer runs no programs from the temporary folder and the data folder, or it refuses SQLite's library |
 | `DesktopContainer.kt` | The desktop's `AppServices`: the database, the settings, and the small `.json` files |
 | `DesktopWindow.kt` | The window with its menu bar, tray icon (`DesktopTray`, and `StatusNotifierTray` on Linux), and saved place (`WindowPlace`) |
+| `SkiaLayers.kt`, `LinuxCanvas.kt`, `ScreenRate.kt` | What Skia draws the pages on: the time its animations run by, its colour while the window opens, and the rate of a Linux screen |
 | `DesktopSpeaker.kt`, `DesktopSounds.kt`, `DesktopReminders.kt`, `DesktopBackups.kt` | What Android's own services do on a phone. Reminders go out through `Notifier` |
 | `Languages.kt` | The interface language and spelling, applied through Java's default locale. It always has a country (`fr-FR`), because Java takes the first day of the week from it |
 | `MicrosoftStoreListing.kt` | Opens OuiLearn in the Microsoft Store for a review, in the Store copy only |

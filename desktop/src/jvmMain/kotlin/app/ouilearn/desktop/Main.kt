@@ -32,6 +32,7 @@ fun main() {
     // macOS shows this name in the menu bar, and the menu bar at the top of the screen.
     System.setProperty("apple.awt.application.name", "OuiLearn")
     System.setProperty("apple.laf.useScreenMenuBar", "true")
+    ScreenRate.load()
     val folder = DataFolder.resolve()
     // The language applies before anything is drawn, so even the first window speaks it.
     val languages = Languages.stored(folder)

@@ -263,17 +263,17 @@ Each has its title and what it teaches. A lesson can hold more than its line say
 - `a1-numbers` | Numbers and prices | Ask how much something costs and understand the answer.
 - `a1-nasal-vowels` | Say on, an, in, and u | Tell « bon » from « bonne », « cinq » from « cent », and « tu » from « tout ».
 - `a1-time` | Ask the time | Ask what time it is and say when things happen.
+- `a1-ir-re-verbs` | More verbs in the présent | Conjugate finir, attendre, prendre, venir, and dire in the présent (present tense).
 - `a1-adjectives` | Adjectives: agreement and place | Make an adjective agree with its noun and put it in the right place.
 - `a1-days` | Days and plans | Name the days and arrange when to meet.
+- `a1-weather` | Talk about the weather | Say what the weather is like and react to it.
 - `a1-plurals` | One cake, two cakes: the plural | Talk about several things, and hear when there is more than one.
 - `a1-au-du` | Au, du, aux | Join à and de with le and les: au cinéma, du bureau, aux États-Unis.
 - `a1-directions` | Find your way | Ask where a place is and follow simple directions.
-- `a1-ir-re-verbs` | More verbs in the présent | Conjugate finir, attendre, prendre, venir, and dire in the présent (present tense).
 - `a1-home` | Describe your home | Say where you live and what's in your home.
 - `a1-ce-cette` | This, that, these, those | Point to things and people with ce, cet, cette, and ces.
 - `a1-market` | Shop at the market | Ask for a kilo of tomatoes or a bottle of water, and pay.
 - `a1-moi-toi` | Moi, toi, lui, eux | Say with me, at your place, me too, and it's him.
-- `a1-weather` | Talk about the weather | Say what the weather is like and react to it.
 - `a2-possessives` | Say whose it is | Say my, your, his, her, our, and their, and tell ces from ses.
 - `a1-free-time` | Talk about your free time | Say what you do in your free time and how often.
 - `a2-plans` | Talk about your plans | Say what you're going to do, with aller and an infinitive.

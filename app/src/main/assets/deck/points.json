@@ -1,5 +1,5 @@
 {
- "version": 6,
+ "version": 7,
  "groups": [
   {
    "id": "tenses",
@@ -1147,8 +1147,8 @@
     "a1-home"
    ],
    "also": [
-    "a1-directions",
-    "a1-weather"
+    "a1-weather",
+    "a1-directions"
    ],
    "texts": [
     {

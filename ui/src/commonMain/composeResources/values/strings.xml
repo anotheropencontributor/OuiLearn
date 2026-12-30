@@ -1679,6 +1679,9 @@
     <string name="words_bon_bien">Bon or bien</string>
     <string name="words_bon_bien_help">Good, well, better: un bon film, il joue mieux</string>
     <string name="words_bon_bien_rule">Bon describes a noun and agrees with it: un bon film, de bonnes idées. Bien says how, and goes with a verb: il joue bien. “Better” and “best” are meilleur for bon and mieux for bien: un meilleur film, il joue mieux. Mauvais and mal differ in the same way, and pire means “worse” or “the worst”.</string>
+    <string name="words_tout">Tout, tous, toutes</string>
+    <string name="words_tout_help">All, every, and everything: toute la nuit, tous les jours</string>
+    <string name="words_tout_rule">Tout agrees with its noun: tout le gâteau, toute la nuit, tous les jours, toutes les deux heures. The s of tous is silent there, and in tous les deux. You say it when tous stands alone for people or things: ils sont tous là. Tout on its own means “everything”: j’ai tout compris. It can also mean “very” or “all”, and then agrees only before a feminine word that starts with a consonant sound: toute seule, but tout étonnée.</string>
     <string name="words_lequel">Lequel</string>
     <string name="words_lequel_help">Which one: lequel, avec laquelle, auquel, duquel</string>
     <string name="words_lequel_rule">It agrees with the noun it stands for: lequel, laquelle, lesquels, lesquelles. À and de join it, except before laquelle: auquel, auxquelles, duquel, desquels, but à laquelle and de laquelle.</string>

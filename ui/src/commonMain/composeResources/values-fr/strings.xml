@@ -1703,6 +1703,9 @@
     <string name="words_bon_bien">Bon ou bien</string>
     <string name="words_bon_bien_help">Un bon film, il joue bien, il joue mieux</string>
     <string name="words_bon_bien_rule">Bon qualifie un nom et s’accorde avec lui : un bon film, de bonnes idées. Bien dit comment et accompagne un verbe : il joue bien. Meilleur remplace « plus bon », et mieux « plus bien » : un meilleur film, il joue mieux. Mauvais et mal se distinguent de la même façon, et pire veut dire « plus mauvais ».</string>
+    <string name="words_tout">Tout, tous, toutes</string>
+    <string name="words_tout_help">Toute la nuit, tous les jours, ils sont tous là</string>
+    <string name="words_tout_rule">Tout s’accorde avec son nom : tout le gâteau, toute la nuit, tous les jours, toutes les deux heures. Le s de tous ne s’entend pas dans ce cas, ni dans tous les deux. Il se prononce quand tous représente à lui seul des personnes ou des choses : ils sont tous là. Employé seul, tout désigne l’ensemble des choses : j’ai tout compris. Il peut aussi vouloir dire « très » ; il ne s’accorde alors que devant un mot féminin qui commence par un son de consonne : toute seule, mais tout étonnée.</string>
     <string name="words_lequel">Lequel</string>
     <string name="words_lequel_help">Lequel, avec laquelle, auquel, duquel</string>
     <string name="words_lequel_rule">Il s’accorde avec le nom qu’il remplace : lequel, laquelle, lesquels, lesquelles. À et de se soudent à lui, sauf devant laquelle : auquel, auxquelles, duquel, desquels, mais à laquelle et de laquelle.</string>

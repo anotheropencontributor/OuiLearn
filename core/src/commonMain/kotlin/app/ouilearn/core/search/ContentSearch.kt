@@ -152,6 +152,7 @@ class ContentSearch(
             WordGroup.QuiQue to listOf("Qui ou que", "Qui or que", "dont, où", "relative pronouns", "pronoms relatifs"),
             WordGroup.Order to listOf("Ordre des pronoms", "Order of pronouns", "pronoun order", "donne-le-moi"),
             WordGroup.BonBien to listOf("Bon ou bien", "Bon or bien", "meilleur ou mieux", "meilleur or mieux", "mal, mauvais, pire", "better and best"),
+            WordGroup.Tout to listOf("Tout, tous, toutes", "tout, toute, tous, toutes", "all, every, everything", "toute seule, tous les deux"),
             WordGroup.Lequel to listOf("Lequel", "laquelle, lesquels, lesquelles", "auquel, duquel"),
             WordGroup.CeQui to listOf("Ce qui ou ce que", "Ce qui or ce que", "ce dont"),
         )

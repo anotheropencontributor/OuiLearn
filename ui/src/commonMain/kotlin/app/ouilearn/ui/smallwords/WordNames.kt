@@ -61,6 +61,9 @@ import app.ouilearn.ui.res.words_quel_rule
 import app.ouilearn.ui.res.words_qui_que
 import app.ouilearn.ui.res.words_qui_que_help
 import app.ouilearn.ui.res.words_qui_que_rule
+import app.ouilearn.ui.res.words_tout
+import app.ouilearn.ui.res.words_tout_help
+import app.ouilearn.ui.res.words_tout_rule
 import app.ouilearn.ui.res.words_y_en
 import app.ouilearn.ui.res.words_y_en_help
 import app.ouilearn.ui.res.words_y_en_rule
@@ -81,6 +84,7 @@ val WordGroup.title: StringResource
         WordGroup.QuiQue -> Res.string.words_qui_que
         WordGroup.Order -> Res.string.words_order
         WordGroup.BonBien -> Res.string.words_bon_bien
+        WordGroup.Tout -> Res.string.words_tout
         WordGroup.Lequel -> Res.string.words_lequel
         WordGroup.CeQui -> Res.string.words_ce_qui
     }
@@ -100,6 +104,7 @@ val WordGroup.help: StringResource
         WordGroup.QuiQue -> Res.string.words_qui_que_help
         WordGroup.Order -> Res.string.words_order_help
         WordGroup.BonBien -> Res.string.words_bon_bien_help
+        WordGroup.Tout -> Res.string.words_tout_help
         WordGroup.Lequel -> Res.string.words_lequel_help
         WordGroup.CeQui -> Res.string.words_ce_qui_help
     }
@@ -118,6 +123,7 @@ internal val WordGroup.rule: StringResource
         WordGroup.QuiQue -> Res.string.words_qui_que_rule
         WordGroup.Order -> Res.string.words_order_rule
         WordGroup.BonBien -> Res.string.words_bon_bien_rule
+        WordGroup.Tout -> Res.string.words_tout_rule
         WordGroup.Lequel -> Res.string.words_lequel_rule
         WordGroup.CeQui -> Res.string.words_ce_qui_rule
     }

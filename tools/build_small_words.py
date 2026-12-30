@@ -63,6 +63,7 @@ CHOICES = {
         "better": "bon, bien, meilleur, mieux", "bad": "mauvais, mauvaise, mauvaises, mal", "badly": "mauvais, mal, pire", "worse": "mauvais, mal, pire, pires",
         "set": "bon, bien, meilleur, mieux", "set_bad": "mauvais, mauvaise, mal, pire",
     },
+    "tout": {"": "tout, toute, tous, toutes"},
     "order": {},
 }
 
@@ -84,6 +85,7 @@ POINTS = {
     "lequel": {"": "dont-lequel"},
     "ce-qui": {"": "interrogation-indirecte"},
     "bon-bien": {"": "adverbes", "best": "comparatif", "better": "comparatif", "worse": "comparatif"},
+    "tout": {"": "tout"},
 }
 
 

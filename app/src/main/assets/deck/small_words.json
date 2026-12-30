@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 3,
  "license": "CC BY-SA 4.0",
  "reasons": {
   "du-de:masculine": {
@@ -537,6 +537,78 @@
   "bon-bien:set_bad": {
    "en": "After sentir, the adjective doesn't change: « {x} ».",
    "fr": "Après sentir, l'adjectif reste invariable : « {x} »."
+  },
+  "tout:whole_m": {
+   "en": "The whole of one thing. « {x} » is masculine: tout.",
+   "fr": "Une chose dans sa totalité. « {x} » est masculin : tout."
+  },
+  "tout:whole_f": {
+   "en": "The whole of one thing. « {x} » is feminine: toute.",
+   "fr": "Une chose dans sa totalité. « {x} » est féminin : toute."
+  },
+  "tout:every_m": {
+   "en": "All of them, or every one. « {x} » is masculine plural: tous, with a silent s.",
+   "fr": "L'ensemble, sans exception. « {x} » est masculin pluriel : tous, dont le s ne s'entend pas."
+  },
+  "tout:every_f": {
+   "en": "All of them, or every one. « {x} » is feminine plural: toutes.",
+   "fr": "L'ensemble, sans exception. « {x} » est féminin pluriel : toutes."
+  },
+  "tout:gap_m": {
+   "en": "How often, with a number. « {x} » is masculine: tous, with a silent s.",
+   "fr": "La fréquence, avec un nombre. « {x} » est masculin : tous, dont le s ne s'entend pas."
+  },
+  "tout:gap_f": {
+   "en": "How often, with a number. « {x} » is feminine: toutes.",
+   "fr": "La fréquence, avec un nombre. « {x} » est féminin : toutes."
+  },
+  "tout:both_m": {
+   "en": "Two or three people together: « tous les deux », « tous les trois ». The s of tous is silent.",
+   "fr": "Deux ou trois personnes ensemble : « tous les deux », « tous les trois ». Le s de tous ne s'entend pas."
+  },
+  "tout:both_f": {
+   "en": "Two or three together, and only women or girls: « toutes les deux », « toutes les trois ».",
+   "fr": "Deux ou trois ensemble, et seulement des femmes ou des filles : « toutes les deux », « toutes les trois »."
+  },
+  "tout:thing": {
+   "en": "On its own, for everything: tout. It never changes.",
+   "fr": "Employé seul, au sens de toutes les choses : tout. Il ne change jamais."
+  },
+  "tout:all_m": {
+   "en": "Tous stands for the people or things, here « {x} ». With no noun after it, you say the s.",
+   "fr": "Tous représente les personnes ou les choses, ici « {x} ». Sans nom après lui, son s se prononce."
+  },
+  "tout:all_f": {
+   "en": "Toutes stands for the people or things, here « {x} », all of them feminine.",
+   "fr": "Toutes représente les personnes ou les choses, ici « {x} », toutes au féminin."
+  },
+  "tout:any_m": {
+   "en": "Before a noun with no article, it means “any” or “every”. « {x} » is masculine: tout.",
+   "fr": "Devant un nom sans article, il veut dire « n'importe quel » ou « chaque ». « {x} » est masculin : tout."
+  },
+  "tout:any_f": {
+   "en": "Before a noun with no article, it means “any” or “every”. « {x} » is feminine: toute.",
+   "fr": "Devant un nom sans article, il veut dire « n'importe quel » ou « chaque ». « {x} » est féminin : toute."
+  },
+  "tout:very_m": {
+   "en": "Before « {x} », it means “very” or “completely”. In that sense, it is usually tout.",
+   "fr": "Devant « {x} », il veut dire « très » ou « entièrement ». Dans ce sens, il reste en général tout."
+  },
+  "tout:very_vowel": {
+   "en": "It means “completely” here. Before a feminine word that starts with a vowel sound, it stays tout: « tout {x} ».",
+   "fr": "Il veut dire « entièrement ». Devant un mot féminin qui commence par un son de voyelle, il reste tout : « tout {x} »."
+  },
+  "tout:very_f": {
+   "en": "It means “very” or “completely”. Before a feminine word that starts with a consonant sound, it agrees: « toute {x} ».",
+   "fr": "Il veut dire « très » ou « entièrement ». Devant un mot féminin qui commence par un son de consonne, il s'accorde : « toute {x} »."
+  },
+  "tout:very_fp": {
+   "en": "It means “very” or “completely”. Before a feminine plural that starts with a consonant sound, it agrees: « toutes {x} ».",
+   "fr": "Il veut dire « très » ou « entièrement ». Devant un féminin pluriel qui commence par un son de consonne, il s'accorde : « toutes {x} »."
+  },
+  "tout:set": {
+   "en": "A set phrase to learn whole: « {x} ».",
+   "fr": "Une expression à retenir en entier : « {x} »."
   }
  },
  "picked": [
@@ -1234,6 +1306,30 @@
    "word": "pires",
    "en": "Pires is plural: les pires jours.",
    "fr": "Pires est au pluriel : les pires jours."
+  },
+  {
+   "group": "tout",
+   "word": "tout",
+   "en": "Tout is masculine singular, or means everything: tout le monde, tout va bien.",
+   "fr": "Tout est au masculin singulier, ou veut dire toutes les choses : tout le monde, tout va bien."
+  },
+  {
+   "group": "tout",
+   "word": "toute",
+   "en": "Toute is feminine singular: toute la journée.",
+   "fr": "Toute est au féminin singulier : toute la journée."
+  },
+  {
+   "group": "tout",
+   "word": "tous",
+   "en": "Tous is masculine plural: tous les jours.",
+   "fr": "Tous est au masculin pluriel : tous les jours."
+  },
+  {
+   "group": "tout",
+   "word": "toutes",
+   "en": "Toutes is feminine plural: toutes les semaines.",
+   "fr": "Toutes est au féminin pluriel : toutes les semaines."
   }
  ],
  "questions": [
@@ -28177,6 +28273,1815 @@
     "mal",
     "pire",
     "pires"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "A2",
+   "fr": "J'ai travaillé ___ le week-end.",
+   "en": "I worked all weekend.",
+   "reason": "tout:whole_m",
+   "point": "tout",
+   "about": [
+    "week-end"
+   ],
+   "answer": "tout",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "A2",
+   "fr": "Il a plu ___ la nuit.",
+   "en": "It rained all night.",
+   "reason": "tout:whole_f",
+   "point": "tout",
+   "about": [
+    "nuit"
+   ],
+   "answer": "toute",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "A2",
+   "fr": "Elle a mangé ___ le gâteau.",
+   "en": "She ate the whole cake.",
+   "reason": "tout:whole_m",
+   "point": "tout",
+   "about": [
+    "gâteau"
+   ],
+   "answer": "tout",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "A2",
+   "fr": "J'ai lu ___ la page.",
+   "en": "I read the whole page.",
+   "reason": "tout:whole_f",
+   "point": "tout",
+   "about": [
+    "page"
+   ],
+   "answer": "toute",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "A2",
+   "fr": "Nous avons visité ___ la ville.",
+   "en": "We visited the whole town.",
+   "reason": "tout:whole_f",
+   "point": "tout",
+   "about": [
+    "ville"
+   ],
+   "answer": "toute",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "A2",
+   "fr": "Je prends le bus ___ les matins.",
+   "en": "I take the bus every morning.",
+   "reason": "tout:every_m",
+   "point": "tout",
+   "about": [
+    "matins"
+   ],
+   "answer": "tous",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "A2",
+   "fr": "Il joue au foot ___ les samedis.",
+   "en": "He plays football every Saturday.",
+   "reason": "tout:every_m",
+   "point": "tout",
+   "about": [
+    "samedis"
+   ],
+   "answer": "tous",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "A2",
+   "fr": "Tu connais ___ les élèves ?",
+   "en": "Do you know all the pupils?",
+   "reason": "tout:every_m",
+   "point": "tout",
+   "about": [
+    "élèves"
+   ],
+   "answer": "tous",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "A2",
+   "fr": "Elle ferme ___ les fenêtres.",
+   "en": "She closes all the windows.",
+   "reason": "tout:every_f",
+   "point": "tout",
+   "about": [
+    "fenêtres"
+   ],
+   "answer": "toutes",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "A2",
+   "fr": "J'aime ___ les saisons.",
+   "en": "I like all the seasons.",
+   "reason": "tout:every_f",
+   "point": "tout",
+   "about": [
+    "saisons"
+   ],
+   "answer": "toutes",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "A2",
+   "fr": "Nous allons en Bretagne ___ les étés.",
+   "en": "We go to Brittany every summer.",
+   "reason": "tout:every_m",
+   "point": "tout",
+   "about": [
+    "étés"
+   ],
+   "answer": "tous",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "A2",
+   "fr": "Le train passe ___ les heures.",
+   "en": "The train comes every hour.",
+   "reason": "tout:every_f",
+   "point": "tout",
+   "about": [
+    "heures"
+   ],
+   "answer": "toutes",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "A2",
+   "fr": "Il prend ce médicament ___ les deux heures.",
+   "en": "He takes this medicine every two hours.",
+   "reason": "tout:gap_f",
+   "point": "tout",
+   "about": [
+    "heures"
+   ],
+   "answer": "toutes",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "A2",
+   "fr": "Je nage ___ les deux jours.",
+   "en": "I swim every other day.",
+   "reason": "tout:gap_m",
+   "point": "tout",
+   "about": [
+    "jours"
+   ],
+   "answer": "tous",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "A2",
+   "fr": "Le tramway passe ___ les dix minutes.",
+   "en": "The tram comes every ten minutes.",
+   "reason": "tout:gap_f",
+   "point": "tout",
+   "about": [
+    "minutes"
+   ],
+   "answer": "toutes",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "A2",
+   "fr": "Merci, c'est ___.",
+   "en": "Thank you, that's all.",
+   "reason": "tout:thing",
+   "point": "tout",
+   "answer": "tout",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "A2",
+   "fr": "Mon fils mange ___.",
+   "en": "My son eats everything.",
+   "reason": "tout:thing",
+   "point": "tout",
+   "answer": "tout",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "A2",
+   "fr": "Je veux ___ savoir.",
+   "en": "I want to know everything.",
+   "reason": "tout:thing",
+   "point": "tout",
+   "answer": "tout",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "A2",
+   "fr": "Ma fille sait lire ___ seule.",
+   "en": "My daughter can read all by herself.",
+   "reason": "tout:very_f",
+   "point": "tout",
+   "about": [
+    "seule"
+   ],
+   "answer": "toute",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "A2",
+   "fr": "Mon grand-père vit ___ seul.",
+   "en": "My grandfather lives all alone.",
+   "reason": "tout:very_m",
+   "point": "tout",
+   "about": [
+    "seul"
+   ],
+   "answer": "tout",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "A2",
+   "fr": "Le bébé est ___ petit.",
+   "en": "The baby is tiny.",
+   "reason": "tout:very_m",
+   "point": "tout",
+   "about": [
+    "petit"
+   ],
+   "answer": "tout",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "A2",
+   "fr": "Mes parents travaillent ___ les deux.",
+   "en": "My parents both work.",
+   "reason": "tout:both_m",
+   "point": "tout",
+   "answer": "tous",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "A2",
+   "fr": "Mes sœurs parlent anglais ___ les deux.",
+   "en": "My sisters both speak English.",
+   "reason": "tout:both_f",
+   "point": "tout",
+   "answer": "toutes",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "A2",
+   "fr": "Viens ___ de suite !",
+   "en": "Come right away!",
+   "reason": "tout:set",
+   "point": "tout",
+   "about": [
+    "tout de suite"
+   ],
+   "answer": "tout",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "A2",
+   "fr": "Mes amis sont ___ là.",
+   "en": "My friends are all here.",
+   "reason": "tout:all_m",
+   "point": "tout",
+   "about": [
+    "amis"
+   ],
+   "answer": "tous",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "A2",
+   "fr": "Ces photos sont belles ; je les aime ___.",
+   "en": "These photos are beautiful, and I like them all.",
+   "reason": "tout:all_f",
+   "point": "tout",
+   "about": [
+    "photos"
+   ],
+   "answer": "toutes",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "A2",
+   "fr": "Le magasin est ouvert ___ l'année.",
+   "en": "The shop is open all year.",
+   "reason": "tout:whole_f",
+   "point": "tout",
+   "about": [
+    "année"
+   ],
+   "answer": "toute",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "A2",
+   "fr": "Il a neigé sur ___ le pays.",
+   "en": "It snowed over the whole country.",
+   "reason": "tout:whole_m",
+   "point": "tout",
+   "about": [
+    "pays"
+   ],
+   "answer": "tout",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "A2",
+   "fr": "Elle a perdu ___ ses clés.",
+   "en": "She has lost all her keys.",
+   "reason": "tout:every_f",
+   "point": "tout",
+   "about": [
+    "clés"
+   ],
+   "answer": "toutes",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "A2",
+   "fr": "J'ai fini ___ mes devoirs.",
+   "en": "I've finished all my homework.",
+   "reason": "tout:every_m",
+   "point": "tout",
+   "about": [
+    "devoirs"
+   ],
+   "answer": "tous",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B1",
+   "fr": "Il a dépensé ___ son argent.",
+   "en": "He has spent all his money.",
+   "reason": "tout:whole_m",
+   "point": "tout",
+   "about": [
+    "argent"
+   ],
+   "answer": "tout",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B1",
+   "fr": "Elle m'a raconté ___ l'histoire.",
+   "en": "She told me the whole story.",
+   "reason": "tout:whole_f",
+   "point": "tout",
+   "about": [
+    "histoire"
+   ],
+   "answer": "toute",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B1",
+   "fr": "J'ai cherché mes lunettes dans ___ la maison.",
+   "en": "I looked for my glasses all over the house.",
+   "reason": "tout:whole_f",
+   "point": "tout",
+   "about": [
+    "maison"
+   ],
+   "answer": "toute",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B1",
+   "fr": "Nous avons répondu à ___ les questions.",
+   "en": "We answered all the questions.",
+   "reason": "tout:every_f",
+   "point": "tout",
+   "about": [
+    "questions"
+   ],
+   "answer": "toutes",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B1",
+   "fr": "Presque ___ les musées sont fermés le lundi.",
+   "en": "Almost all the museums are closed on Mondays.",
+   "reason": "tout:every_m",
+   "point": "tout",
+   "about": [
+    "musées"
+   ],
+   "answer": "tous",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B1",
+   "fr": "Les Jeux ont lieu ___ les quatre ans.",
+   "en": "The Games take place every four years.",
+   "reason": "tout:gap_m",
+   "point": "tout",
+   "about": [
+    "ans"
+   ],
+   "answer": "tous",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B1",
+   "fr": "On change les draps ___ les deux semaines.",
+   "en": "We change the sheets every two weeks.",
+   "reason": "tout:gap_f",
+   "point": "tout",
+   "about": [
+    "semaines"
+   ],
+   "answer": "toutes",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B1",
+   "fr": "Il se réveille ___ les trois heures.",
+   "en": "He wakes up every three hours.",
+   "reason": "tout:gap_f",
+   "point": "tout",
+   "about": [
+    "heures"
+   ],
+   "answer": "toutes",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B1",
+   "fr": "J'ai invité mes voisins, et ils sont ___ venus.",
+   "en": "I invited my neighbours, and they all came.",
+   "reason": "tout:all_m",
+   "point": "tout",
+   "about": [
+    "voisins"
+   ],
+   "answer": "tous",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B1",
+   "fr": "Ses chansons, je les connais ___.",
+   "en": "I know all of her songs.",
+   "reason": "tout:all_f",
+   "point": "tout",
+   "about": [
+    "chansons"
+   ],
+   "answer": "toutes",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B1",
+   "fr": "Vous êtes ___ d'accord, messieurs ?",
+   "en": "Do you all agree, gentlemen?",
+   "reason": "tout:all_m",
+   "point": "tout",
+   "about": [
+    "messieurs"
+   ],
+   "answer": "tous",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B1",
+   "fr": "Elles ont ___ réussi leur examen.",
+   "en": "They all passed their exam.",
+   "reason": "tout:all_f",
+   "point": "tout",
+   "about": [
+    "elles"
+   ],
+   "answer": "toutes",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B1",
+   "fr": "Merci à ___ pour votre aide.",
+   "en": "Thank you all for your help.",
+   "reason": "tout:all_m",
+   "point": "tout",
+   "about": [
+    "vous"
+   ],
+   "answer": "tous",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B1",
+   "fr": "Il pense ___ savoir.",
+   "en": "He thinks he knows everything.",
+   "reason": "tout:thing",
+   "point": "tout",
+   "answer": "tout",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B1",
+   "fr": "On ne peut pas ___ avoir.",
+   "en": "You can't have everything.",
+   "reason": "tout:thing",
+   "point": "tout",
+   "answer": "tout",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B1",
+   "fr": "Elle a ___ oublié.",
+   "en": "She has forgotten everything.",
+   "reason": "tout:thing",
+   "point": "tout",
+   "answer": "tout",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B1",
+   "fr": "Nous sommes partis ___ les trois à vélo.",
+   "en": "The three of us set off by bike.",
+   "reason": "tout:both_m",
+   "point": "tout",
+   "answer": "tous",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B1",
+   "fr": "Elles sont nées ___ les deux en mai.",
+   "en": "They were both born in May.",
+   "reason": "tout:both_f",
+   "point": "tout",
+   "answer": "toutes",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B1",
+   "fr": "La petite est rentrée ___ contente.",
+   "en": "The little girl came home very happy.",
+   "reason": "tout:very_f",
+   "point": "tout",
+   "about": [
+    "contente"
+   ],
+   "answer": "toute",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B1",
+   "fr": "Ses mains sont ___ froides.",
+   "en": "Her hands are very cold.",
+   "reason": "tout:very_fp",
+   "point": "tout",
+   "about": [
+    "froides"
+   ],
+   "answer": "toutes",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B1",
+   "fr": "Ils habitent ___ près de la gare.",
+   "en": "They live very near the station.",
+   "reason": "tout:very_m",
+   "point": "tout",
+   "about": [
+    "près"
+   ],
+   "answer": "tout",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B1",
+   "fr": "Il s'est arrêté ___ à coup.",
+   "en": "He stopped all of a sudden.",
+   "reason": "tout:set",
+   "point": "tout",
+   "about": [
+    "tout à coup"
+   ],
+   "answer": "tout",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B1",
+   "fr": "Vous avez ___ à fait raison.",
+   "en": "You're quite right.",
+   "reason": "tout:set",
+   "point": "tout",
+   "about": [
+    "tout à fait"
+   ],
+   "answer": "tout",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B1",
+   "fr": "En ___ cas, je t'appelle demain.",
+   "en": "In any case, I'll call you tomorrow.",
+   "reason": "tout:set",
+   "point": "tout",
+   "about": [
+    "en tout cas"
+   ],
+   "answer": "tout",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B1",
+   "fr": "De ___ façon, il est trop tard.",
+   "en": "Anyway, it's too late.",
+   "reason": "tout:set",
+   "point": "tout",
+   "about": [
+    "de toute façon"
+   ],
+   "answer": "toute",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B1",
+   "fr": "Elle marche ___ seule depuis hier.",
+   "en": "She has been walking on her own since yesterday.",
+   "reason": "tout:very_f",
+   "point": "tout",
+   "about": [
+    "seule"
+   ],
+   "answer": "toute",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B1",
+   "fr": "On vend ___ sortes de fruits ici.",
+   "en": "They sell all kinds of fruit here.",
+   "reason": "tout:set",
+   "point": "tout",
+   "about": [
+    "toutes sortes de"
+   ],
+   "answer": "toutes",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B2",
+   "fr": "Le café est offert à ___ client du restaurant.",
+   "en": "Coffee is free for every customer of the restaurant.",
+   "reason": "tout:any_m",
+   "point": "tout",
+   "about": [
+    "client"
+   ],
+   "answer": "tout",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B2",
+   "fr": "Avant ___ décision, il faut consulter l'équipe.",
+   "en": "Before any decision, the team must be consulted.",
+   "reason": "tout:any_f",
+   "point": "tout",
+   "about": [
+    "décision"
+   ],
+   "answer": "toute",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B2",
+   "fr": "Vous pouvez appeler à ___ heure.",
+   "en": "You can call at any time.",
+   "reason": "tout:any_f",
+   "point": "tout",
+   "about": [
+    "heure"
+   ],
+   "answer": "toute",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B2",
+   "fr": "Elle est partie à ___ vitesse.",
+   "en": "She left at top speed.",
+   "reason": "tout:set",
+   "point": "tout",
+   "about": [
+    "à toute vitesse"
+   ],
+   "answer": "toute",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B2",
+   "fr": "Il veut réussir à ___ prix.",
+   "en": "He wants to succeed at all costs.",
+   "reason": "tout:set",
+   "point": "tout",
+   "about": [
+    "à tout prix"
+   ],
+   "answer": "tout",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B2",
+   "fr": "Ils ont ___ refusé, sauf Marc.",
+   "en": "They all refused, except Marc.",
+   "reason": "tout:all_m",
+   "point": "tout",
+   "about": [
+    "ils"
+   ],
+   "answer": "tous",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B2",
+   "fr": "Ces propositions sont ___ intéressantes.",
+   "en": "These proposals are all interesting.",
+   "reason": "tout:all_f",
+   "point": "tout",
+   "about": [
+    "propositions"
+   ],
+   "answer": "toutes",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B2",
+   "fr": "Les invités étaient ___ arrivés avant midi.",
+   "en": "The guests had all arrived before noon.",
+   "reason": "tout:all_m",
+   "point": "tout",
+   "about": [
+    "invités"
+   ],
+   "answer": "tous",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B2",
+   "fr": "Parmi ___ ceux qui ont répondu, peu avaient compris.",
+   "en": "Of all those who answered, few had understood.",
+   "reason": "tout:every_m",
+   "point": "tout",
+   "about": [
+    "ceux"
+   ],
+   "answer": "tous",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B2",
+   "fr": "Je remercie ___ celles qui m'ont aidée.",
+   "en": "I thank all the women who helped me.",
+   "reason": "tout:every_f",
+   "point": "tout",
+   "about": [
+    "celles"
+   ],
+   "answer": "toutes",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B2",
+   "fr": "Elle est restée ___ la matinée au téléphone.",
+   "en": "She was on the phone all morning.",
+   "reason": "tout:whole_f",
+   "point": "tout",
+   "about": [
+    "matinée"
+   ],
+   "answer": "toute",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B2",
+   "fr": "Il a gardé ___ son calme.",
+   "en": "He kept perfectly calm.",
+   "reason": "tout:whole_m",
+   "point": "tout",
+   "about": [
+    "calme"
+   ],
+   "answer": "tout",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B2",
+   "fr": "Dites-moi ___ ce que vous savez.",
+   "en": "Tell me everything you know.",
+   "reason": "tout:thing",
+   "point": "tout",
+   "answer": "tout",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B2",
+   "fr": "C'est ___ ce qui me reste.",
+   "en": "It's all I have left.",
+   "reason": "tout:thing",
+   "point": "tout",
+   "answer": "tout",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B2",
+   "fr": "Elle a ___ fait pour les convaincre.",
+   "en": "She did everything to convince them.",
+   "reason": "tout:thing",
+   "point": "tout",
+   "answer": "tout",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B2",
+   "fr": "Elle était ___ étonnée de nous voir.",
+   "en": "She was quite astonished to see us.",
+   "reason": "tout:very_vowel",
+   "point": "tout",
+   "about": [
+    "étonnée"
+   ],
+   "answer": "tout",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B2",
+   "fr": "Les rues sont ___ blanches de neige.",
+   "en": "The streets are all white with snow.",
+   "reason": "tout:very_fp",
+   "point": "tout",
+   "about": [
+    "blanches"
+   ],
+   "answer": "toutes",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B2",
+   "fr": "Une ___ petite erreur a suffi.",
+   "en": "A tiny mistake was enough.",
+   "reason": "tout:very_f",
+   "point": "tout",
+   "about": [
+    "petite"
+   ],
+   "answer": "toute",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B2",
+   "fr": "Ce sont de ___ jeunes filles.",
+   "en": "They're very young girls.",
+   "reason": "tout:very_fp",
+   "point": "tout",
+   "about": [
+    "jeunes"
+   ],
+   "answer": "toutes",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B2",
+   "fr": "Le comité se réunit ___ les trois mois.",
+   "en": "The committee meets every three months.",
+   "reason": "tout:gap_m",
+   "point": "tout",
+   "about": [
+    "mois"
+   ],
+   "answer": "tous",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B2",
+   "fr": "Mes tantes sont médecins ___ les deux.",
+   "en": "My aunts are both doctors.",
+   "reason": "tout:both_f",
+   "point": "tout",
+   "answer": "toutes",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B2",
+   "fr": "Il a réagi ___ autrement.",
+   "en": "He reacted quite differently.",
+   "reason": "tout:very_m",
+   "point": "tout",
+   "about": [
+    "autrement"
+   ],
+   "answer": "tout",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B2",
+   "fr": "Malgré ___ nos efforts, le projet a échoué.",
+   "en": "Despite all our efforts, the project failed.",
+   "reason": "tout:every_m",
+   "point": "tout",
+   "about": [
+    "efforts"
+   ],
+   "answer": "tous",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B2",
+   "fr": "Le ciel est devenu ___ noir.",
+   "en": "The sky turned completely black.",
+   "reason": "tout:very_m",
+   "point": "tout",
+   "about": [
+    "noir"
+   ],
+   "answer": "tout",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "B2",
+   "fr": "Elle parle ___ en conduisant.",
+   "en": "She talks while she drives.",
+   "reason": "tout:set",
+   "point": "tout",
+   "about": [
+    "tout en"
+   ],
+   "answer": "tout",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "C1",
+   "fr": "Il a refusé ___ aide extérieure.",
+   "en": "He refused any outside help.",
+   "reason": "tout:any_f",
+   "point": "tout",
+   "about": [
+    "aide"
+   ],
+   "answer": "toute",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "C1",
+   "fr": "Passé ce délai, ___ dossier incomplet sera rejeté.",
+   "en": "After this deadline, any incomplete file will be rejected.",
+   "reason": "tout:any_m",
+   "point": "tout",
+   "about": [
+    "dossier"
+   ],
+   "answer": "tout",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "C1",
+   "fr": "Le succès a dépassé ___ nos espérances.",
+   "en": "The success exceeded all our hopes.",
+   "reason": "tout:every_f",
+   "point": "tout",
+   "about": [
+    "espérances"
+   ],
+   "answer": "toutes",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "C1",
+   "fr": "Les héritiers ont ___ renoncé à leurs droits.",
+   "en": "The heirs all gave up their rights.",
+   "reason": "tout:all_m",
+   "point": "tout",
+   "about": [
+    "héritiers"
+   ],
+   "answer": "tous",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "C1",
+   "fr": "Ces hypothèses ont ___ été écartées.",
+   "en": "These hypotheses have all been ruled out.",
+   "reason": "tout:all_f",
+   "point": "tout",
+   "about": [
+    "hypothèses"
+   ],
+   "answer": "toutes",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "C1",
+   "fr": "Elle en est ___ honteuse.",
+   "en": "She's quite ashamed of it.",
+   "reason": "tout:very_f",
+   "point": "tout",
+   "about": [
+    "honteuse"
+   ],
+   "answer": "toute",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "C1",
+   "fr": "La ville ___ entière s'est mobilisée.",
+   "en": "The whole town rallied round.",
+   "reason": "tout:very_vowel",
+   "point": "tout",
+   "about": [
+    "entière"
+   ],
+   "answer": "tout",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "C1",
+   "fr": "Elle est restée ___ émue par cet accueil.",
+   "en": "She was still quite moved by this welcome.",
+   "reason": "tout:very_vowel",
+   "point": "tout",
+   "about": [
+    "émue"
+   ],
+   "answer": "tout",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "C1",
+   "fr": "Il s'agit d'une ___ autre question.",
+   "en": "That's an entirely different question.",
+   "reason": "tout:very_vowel",
+   "point": "tout",
+   "about": [
+    "autre"
+   ],
+   "answer": "tout",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "C1",
+   "fr": "Les autorités ont, à ___ égards, manqué de prudence.",
+   "en": "The authorities were, in all respects, lacking in caution.",
+   "reason": "tout:set",
+   "point": "tout",
+   "about": [
+    "à tous égards"
+   ],
+   "answer": "tous",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "C1",
+   "fr": "Il a été envoyé en ___ hâte à Genève.",
+   "en": "He was sent to Geneva in great haste.",
+   "reason": "tout:set",
+   "point": "tout",
+   "about": [
+    "en toute hâte"
+   ],
+   "answer": "toute",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "C1",
+   "fr": "Je vous le dis en ___ franchise.",
+   "en": "I'm telling you quite frankly.",
+   "reason": "tout:set",
+   "point": "tout",
+   "about": [
+    "en toute franchise"
+   ],
+   "answer": "toute",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "C1",
+   "fr": "Son départ est, selon ___ vraisemblance, définitif.",
+   "en": "In all likelihood, her departure is final.",
+   "reason": "tout:set",
+   "point": "tout",
+   "about": [
+    "selon toute vraisemblance"
+   ],
+   "answer": "toute",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "C1",
+   "fr": "L'entreprise recrute ___ azimuts.",
+   "en": "The company is hiring in every direction.",
+   "reason": "tout:set",
+   "point": "tout",
+   "about": [
+    "tous azimuts"
+   ],
+   "answer": "tous",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "C1",
+   "fr": "Ils sont, ___ autant qu'ils sont, responsables.",
+   "en": "They're responsible, every last one of them.",
+   "reason": "tout:set",
+   "point": "tout",
+   "about": [
+    "tous autant qu'ils sont"
+   ],
+   "answer": "tous",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "C1",
+   "fr": "Il a menti, ___ en sachant le risque.",
+   "en": "He lied, knowing the risk all along.",
+   "reason": "tout:set",
+   "point": "tout",
+   "about": [
+    "tout en"
+   ],
+   "answer": "tout",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "C1",
+   "fr": "Le tribunal peut intervenir à ___ moment.",
+   "en": "The court may step in at any time.",
+   "reason": "tout:any_m",
+   "point": "tout",
+   "about": [
+    "moment"
+   ],
+   "answer": "tout",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "C1",
+   "fr": "Les conditions sont réunies, ___ choses égales par ailleurs.",
+   "en": "The conditions are met, all other things being equal.",
+   "reason": "tout:set",
+   "point": "tout",
+   "about": [
+    "toutes choses égales par ailleurs"
+   ],
+   "answer": "toutes",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "C1",
+   "fr": "Elle a, ___ compte fait, pris la bonne décision.",
+   "en": "All things considered, she made the right decision.",
+   "reason": "tout:set",
+   "point": "tout",
+   "about": [
+    "tout compte fait"
+   ],
+   "answer": "tout",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "C1",
+   "fr": "Un audit est mené ___ les cinq ans.",
+   "en": "An audit is carried out every five years.",
+   "reason": "tout:gap_m",
+   "point": "tout",
+   "about": [
+    "ans"
+   ],
+   "answer": "tous",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "C1",
+   "fr": "Il se méfie de ___ ce qui vient d'en haut.",
+   "en": "He distrusts everything that comes from above.",
+   "reason": "tout:thing",
+   "point": "tout",
+   "answer": "tout",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
    ]
   }
  ]

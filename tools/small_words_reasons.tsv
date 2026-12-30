@@ -152,3 +152,22 @@ bon-bien	worse_s	Pire means “worse” or, after an article, “the worst”. I
 bon-bien	worse_p	Pire means “worse” or, after an article, “the worst”. « {x} » is plural: pires.	Pire veut dire « plus mauvais ». « {x} » est pluriel : pires.
 bon-bien	set	A set phrase to learn whole: « {x} ».	Une expression à retenir en entier : « {x} ».
 bon-bien	set_bad	After sentir, the adjective doesn't change: « {x} ».	Après sentir, l'adjectif reste invariable : « {x} ».
+
+tout	whole_m	The whole of one thing. « {x} » is masculine: tout.	Une chose dans sa totalité. « {x} » est masculin : tout.
+tout	whole_f	The whole of one thing. « {x} » is feminine: toute.	Une chose dans sa totalité. « {x} » est féminin : toute.
+tout	every_m	All of them, or every one. « {x} » is masculine plural: tous, with a silent s.	L'ensemble, sans exception. « {x} » est masculin pluriel : tous, dont le s ne s'entend pas.
+tout	every_f	All of them, or every one. « {x} » is feminine plural: toutes.	L'ensemble, sans exception. « {x} » est féminin pluriel : toutes.
+tout	gap_m	How often, with a number. « {x} » is masculine: tous, with a silent s.	La fréquence, avec un nombre. « {x} » est masculin : tous, dont le s ne s'entend pas.
+tout	gap_f	How often, with a number. « {x} » is feminine: toutes.	La fréquence, avec un nombre. « {x} » est féminin : toutes.
+tout	both_m	Two or three people together: « tous les deux », « tous les trois ». The s of tous is silent.	Deux ou trois personnes ensemble : « tous les deux », « tous les trois ». Le s de tous ne s'entend pas.
+tout	both_f	Two or three together, and only women or girls: « toutes les deux », « toutes les trois ».	Deux ou trois ensemble, et seulement des femmes ou des filles : « toutes les deux », « toutes les trois ».
+tout	thing	On its own, for everything: tout. It never changes.	Employé seul, au sens de toutes les choses : tout. Il ne change jamais.
+tout	all_m	Tous stands for the people or things, here « {x} ». With no noun after it, you say the s.	Tous représente les personnes ou les choses, ici « {x} ». Sans nom après lui, son s se prononce.
+tout	all_f	Toutes stands for the people or things, here « {x} », all of them feminine.	Toutes représente les personnes ou les choses, ici « {x} », toutes au féminin.
+tout	any_m	Before a noun with no article, it means “any” or “every”. « {x} » is masculine: tout.	Devant un nom sans article, il veut dire « n'importe quel » ou « chaque ». « {x} » est masculin : tout.
+tout	any_f	Before a noun with no article, it means “any” or “every”. « {x} » is feminine: toute.	Devant un nom sans article, il veut dire « n'importe quel » ou « chaque ». « {x} » est féminin : toute.
+tout	very_m	Before « {x} », it means “very” or “completely”. In that sense, it is usually tout.	Devant « {x} », il veut dire « très » ou « entièrement ». Dans ce sens, il reste en général tout.
+tout	very_vowel	It means “completely” here. Before a feminine word that starts with a vowel sound, it stays tout: « tout {x} ».	Il veut dire « entièrement ». Devant un mot féminin qui commence par un son de voyelle, il reste tout : « tout {x} ».
+tout	very_f	It means “very” or “completely”. Before a feminine word that starts with a consonant sound, it agrees: « toute {x} ».	Il veut dire « très » ou « entièrement ». Devant un mot féminin qui commence par un son de consonne, il s'accorde : « toute {x} ».
+tout	very_fp	It means “very” or “completely”. Before a feminine plural that starts with a consonant sound, it agrees: « toutes {x} ».	Il veut dire « très » ou « entièrement ». Devant un féminin pluriel qui commence par un son de consonne, il s'accorde : « toutes {x} ».
+tout	set	A set phrase to learn whole: « {x} ».	Une expression à retenir en entier : « {x} ».

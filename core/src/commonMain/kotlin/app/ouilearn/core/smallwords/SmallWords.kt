@@ -46,6 +46,7 @@ enum class WordGroup(val id: String, val level: Level, val kind: WordKind) {
     QuiQue("qui-que", Level.A2, WordKind.Joining),
     Order("order", Level.A2, WordKind.Pronouns),
     BonBien("bon-bien", Level.A2, WordKind.Quality),
+    Tout("tout", Level.A2, WordKind.BeforeNoun),
     Lequel("lequel", Level.B1, WordKind.Joining),
     CeQui("ce-qui", Level.B1, WordKind.Joining),
     ;
@@ -65,6 +66,7 @@ enum class WordGroup(val id: String, val level: Level, val kind: WordKind) {
             QuiQue -> "l’ami qui rit" to "the friend who laughs"
             Order -> "donne-le-moi" to "give it to me"
             BonBien -> "il va mieux" to "he’s better"
+            Tout -> "tous les jours" to "every day"
             Lequel -> "lequel ?" to "which one?"
             CeQui -> "ce qui compte" to "what matters"
         }

@@ -1,5 +1,5 @@
 {
- "version": 24,
+ "version": 25,
  "lessons": [
   {
    "id": "a1-greetings",
@@ -10905,6 +10905,9 @@
     "a2-negation"
    ],
    "practice": {
+    "small_words": [
+     "tout"
+    ],
     "expressions": [
      "tous-les-jours",
      "tout-le-temps",

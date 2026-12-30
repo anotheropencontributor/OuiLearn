@@ -1581,3 +1581,106 @@ bon-bien	C1	Les ___ craintes se sont confirmées.	pires		worse_p	craintes	The wo
 bon-bien	C1	Elle a parlé en ___ de votre projet.	bien		set	parler en bien de	She spoke well of your project.
 bon-bien	C1	Il a mené la réforme à ___.	bien		set	mener à bien	He carried the reform through.
 bon-bien	C1	C'est une crise ___ que la précédente.	pire		worse_s	crise	It's a worse crisis than the last one.
+tout	A2	J'ai travaillé ___ le week-end.	tout		whole_m	week-end	I worked all weekend.
+tout	A2	Il a plu ___ la nuit.	toute		whole_f	nuit	It rained all night.
+tout	A2	Elle a mangé ___ le gâteau.	tout		whole_m	gâteau	She ate the whole cake.
+tout	A2	J'ai lu ___ la page.	toute		whole_f	page	I read the whole page.
+tout	A2	Nous avons visité ___ la ville.	toute		whole_f	ville	We visited the whole town.
+tout	A2	Je prends le bus ___ les matins.	tous		every_m	matins	I take the bus every morning.
+tout	A2	Il joue au foot ___ les samedis.	tous		every_m	samedis	He plays football every Saturday.
+tout	A2	Tu connais ___ les élèves ?	tous		every_m	élèves	Do you know all the pupils?
+tout	A2	Elle ferme ___ les fenêtres.	toutes		every_f	fenêtres	She closes all the windows.
+tout	A2	J'aime ___ les saisons.	toutes		every_f	saisons	I like all the seasons.
+tout	A2	Nous allons en Bretagne ___ les étés.	tous		every_m	étés	We go to Brittany every summer.
+tout	A2	Le train passe ___ les heures.	toutes		every_f	heures	The train comes every hour.
+tout	A2	Il prend ce médicament ___ les deux heures.	toutes		gap_f	heures	He takes this medicine every two hours.
+tout	A2	Je nage ___ les deux jours.	tous		gap_m	jours	I swim every other day.
+tout	A2	Le tramway passe ___ les dix minutes.	toutes		gap_f	minutes	The tram comes every ten minutes.
+tout	A2	Merci, c'est ___.	tout		thing		Thank you, that's all.
+tout	A2	Mon fils mange ___.	tout		thing		My son eats everything.
+tout	A2	Je veux ___ savoir.	tout		thing		I want to know everything.
+tout	A2	Ma fille sait lire ___ seule.	toute		very_f	seule	My daughter can read all by herself.
+tout	A2	Mon grand-père vit ___ seul.	tout		very_m	seul	My grandfather lives all alone.
+tout	A2	Le bébé est ___ petit.	tout		very_m	petit	The baby is tiny.
+tout	A2	Mes parents travaillent ___ les deux.	tous		both_m		My parents both work.
+tout	A2	Mes sœurs parlent anglais ___ les deux.	toutes		both_f		My sisters both speak English.
+tout	A2	Viens ___ de suite !	tout		set	tout de suite	Come right away!
+tout	A2	Mes amis sont ___ là.	tous		all_m	amis	My friends are all here.
+tout	A2	Ces photos sont belles ; je les aime ___.	toutes		all_f	photos	These photos are beautiful, and I like them all.
+tout	A2	Le magasin est ouvert ___ l'année.	toute		whole_f	année	The shop is open all year.
+tout	A2	Il a neigé sur ___ le pays.	tout		whole_m	pays	It snowed over the whole country.
+tout	A2	Elle a perdu ___ ses clés.	toutes		every_f	clés	She has lost all her keys.
+tout	A2	J'ai fini ___ mes devoirs.	tous		every_m	devoirs	I've finished all my homework.
+tout	B1	Il a dépensé ___ son argent.	tout		whole_m	argent	He has spent all his money.
+tout	B1	Elle m'a raconté ___ l'histoire.	toute		whole_f	histoire	She told me the whole story.
+tout	B1	J'ai cherché mes lunettes dans ___ la maison.	toute		whole_f	maison	I looked for my glasses all over the house.
+tout	B1	Nous avons répondu à ___ les questions.	toutes		every_f	questions	We answered all the questions.
+tout	B1	Presque ___ les musées sont fermés le lundi.	tous		every_m	musées	Almost all the museums are closed on Mondays.
+tout	B1	Les Jeux ont lieu ___ les quatre ans.	tous		gap_m	ans	The Games take place every four years.
+tout	B1	On change les draps ___ les deux semaines.	toutes		gap_f	semaines	We change the sheets every two weeks.
+tout	B1	Il se réveille ___ les trois heures.	toutes		gap_f	heures	He wakes up every three hours.
+tout	B1	J'ai invité mes voisins, et ils sont ___ venus.	tous		all_m	voisins	I invited my neighbours, and they all came.
+tout	B1	Ses chansons, je les connais ___.	toutes		all_f	chansons	I know all of her songs.
+tout	B1	Vous êtes ___ d'accord, messieurs ?	tous		all_m	messieurs	Do you all agree, gentlemen?
+tout	B1	Elles ont ___ réussi leur examen.	toutes		all_f	elles	They all passed their exam.
+tout	B1	Merci à ___ pour votre aide.	tous		all_m	vous	Thank you all for your help.
+tout	B1	Il pense ___ savoir.	tout		thing		He thinks he knows everything.
+tout	B1	On ne peut pas ___ avoir.	tout		thing		You can't have everything.
+tout	B1	Elle a ___ oublié.	tout		thing		She has forgotten everything.
+tout	B1	Nous sommes partis ___ les trois à vélo.	tous		both_m		The three of us set off by bike.
+tout	B1	Elles sont nées ___ les deux en mai.	toutes		both_f		They were both born in May.
+tout	B1	La petite est rentrée ___ contente.	toute		very_f	contente	The little girl came home very happy.
+tout	B1	Ses mains sont ___ froides.	toutes		very_fp	froides	Her hands are very cold.
+tout	B1	Ils habitent ___ près de la gare.	tout		very_m	près	They live very near the station.
+tout	B1	Il s'est arrêté ___ à coup.	tout		set	tout à coup	He stopped all of a sudden.
+tout	B1	Vous avez ___ à fait raison.	tout		set	tout à fait	You're quite right.
+tout	B1	En ___ cas, je t'appelle demain.	tout		set	en tout cas	In any case, I'll call you tomorrow.
+tout	B1	De ___ façon, il est trop tard.	toute		set	de toute façon	Anyway, it's too late.
+tout	B1	Elle marche ___ seule depuis hier.	toute		very_f	seule	She has been walking on her own since yesterday.
+tout	B1	On vend ___ sortes de fruits ici.	toutes		set	toutes sortes de	They sell all kinds of fruit here.
+tout	B2	Le café est offert à ___ client du restaurant.	tout		any_m	client	Coffee is free for every customer of the restaurant.
+tout	B2	Avant ___ décision, il faut consulter l'équipe.	toute		any_f	décision	Before any decision, the team must be consulted.
+tout	B2	Vous pouvez appeler à ___ heure.	toute		any_f	heure	You can call at any time.
+tout	B2	Elle est partie à ___ vitesse.	toute		set	à toute vitesse	She left at top speed.
+tout	B2	Il veut réussir à ___ prix.	tout		set	à tout prix	He wants to succeed at all costs.
+tout	B2	Ils ont ___ refusé, sauf Marc.	tous		all_m	ils	They all refused, except Marc.
+tout	B2	Ces propositions sont ___ intéressantes.	toutes		all_f	propositions	These proposals are all interesting.
+tout	B2	Les invités étaient ___ arrivés avant midi.	tous		all_m	invités	The guests had all arrived before noon.
+tout	B2	Parmi ___ ceux qui ont répondu, peu avaient compris.	tous		every_m	ceux	Of all those who answered, few had understood.
+tout	B2	Je remercie ___ celles qui m'ont aidée.	toutes		every_f	celles	I thank all the women who helped me.
+tout	B2	Elle est restée ___ la matinée au téléphone.	toute		whole_f	matinée	She was on the phone all morning.
+tout	B2	Il a gardé ___ son calme.	tout		whole_m	calme	He kept perfectly calm.
+tout	B2	Dites-moi ___ ce que vous savez.	tout		thing		Tell me everything you know.
+tout	B2	C'est ___ ce qui me reste.	tout		thing		It's all I have left.
+tout	B2	Elle a ___ fait pour les convaincre.	tout		thing		She did everything to convince them.
+tout	B2	Elle était ___ étonnée de nous voir.	tout		very_vowel	étonnée	She was quite astonished to see us.
+tout	B2	Les rues sont ___ blanches de neige.	toutes		very_fp	blanches	The streets are all white with snow.
+tout	B2	Une ___ petite erreur a suffi.	toute		very_f	petite	A tiny mistake was enough.
+tout	B2	Ce sont de ___ jeunes filles.	toutes		very_fp	jeunes	They're very young girls.
+tout	B2	Le comité se réunit ___ les trois mois.	tous		gap_m	mois	The committee meets every three months.
+tout	B2	Mes tantes sont médecins ___ les deux.	toutes		both_f		My aunts are both doctors.
+tout	B2	Il a réagi ___ autrement.	tout		very_m	autrement	He reacted quite differently.
+tout	B2	Malgré ___ nos efforts, le projet a échoué.	tous		every_m	efforts	Despite all our efforts, the project failed.
+tout	B2	Le ciel est devenu ___ noir.	tout		very_m	noir	The sky turned completely black.
+tout	B2	Elle parle ___ en conduisant.	tout		set	tout en	She talks while she drives.
+tout	C1	Il a refusé ___ aide extérieure.	toute		any_f	aide	He refused any outside help.
+tout	C1	Passé ce délai, ___ dossier incomplet sera rejeté.	tout		any_m	dossier	After this deadline, any incomplete file will be rejected.
+tout	C1	Le succès a dépassé ___ nos espérances.	toutes		every_f	espérances	The success exceeded all our hopes.
+tout	C1	Les héritiers ont ___ renoncé à leurs droits.	tous		all_m	héritiers	The heirs all gave up their rights.
+tout	C1	Ces hypothèses ont ___ été écartées.	toutes		all_f	hypothèses	These hypotheses have all been ruled out.
+tout	C1	Elle en est ___ honteuse.	toute		very_f	honteuse	She's quite ashamed of it.
+tout	C1	La ville ___ entière s'est mobilisée.	tout		very_vowel	entière	The whole town rallied round.
+tout	C1	Elle est restée ___ émue par cet accueil.	tout		very_vowel	émue	She was still quite moved by this welcome.
+tout	C1	Il s'agit d'une ___ autre question.	tout		very_vowel	autre	That's an entirely different question.
+tout	C1	Les autorités ont, à ___ égards, manqué de prudence.	tous		set	à tous égards	The authorities were, in all respects, lacking in caution.
+tout	C1	Il a été envoyé en ___ hâte à Genève.	toute		set	en toute hâte	He was sent to Geneva in great haste.
+tout	C1	Je vous le dis en ___ franchise.	toute		set	en toute franchise	I'm telling you quite frankly.
+tout	C1	Son départ est, selon ___ vraisemblance, définitif.	toute		set	selon toute vraisemblance	In all likelihood, her departure is final.
+tout	C1	L'entreprise recrute ___ azimuts.	tous		set	tous azimuts	The company is hiring in every direction.
+tout	C1	Ils sont, ___ autant qu'ils sont, responsables.	tous		set	tous autant qu'ils sont	They're responsible, every last one of them.
+tout	C1	Il a menti, ___ en sachant le risque.	tout		set	tout en	He lied, knowing the risk all along.
+tout	C1	Le tribunal peut intervenir à ___ moment.	tout		any_m	moment	The court may step in at any time.
+tout	C1	Les conditions sont réunies, ___ choses égales par ailleurs.	toutes		set	toutes choses égales par ailleurs	The conditions are met, all other things being equal.
+tout	C1	Elle a, ___ compte fait, pris la bonne décision.	tout		set	tout compte fait	All things considered, she made the right decision.
+tout	C1	Un audit est mené ___ les cinq ans.	tous		gap_m	ans	An audit is carried out every five years.
+tout	C1	Il se méfie de ___ ce qui vient d'en haut.	tout		thing		He distrusts everything that comes from above.

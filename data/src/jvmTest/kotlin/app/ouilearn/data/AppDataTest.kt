@@ -16,6 +16,7 @@ import androidx.datastore.core.IOException
 import androidx.datastore.preferences.core.Preferences
 import androidx.room.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
+import app.ouilearn.core.backup.BackupCodec
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
@@ -313,6 +314,8 @@ class AppDataTest {
         data.lessonProgress.record("a1-greetings", LessonScore(correct = 5, total = 5))
         val backup = File(folder, "backup.ouilearn").path
         data.backups.export(backup, null)
+        // As one from before 2.3.0, which can't say that the learner took these sentences out.
+        File(backup).run { writeBytes(BackupCodec().run { encode(decode(readBytes(), null).copy(sentencesOut = emptyList())) }) }
         val versions = data.settings.current().deckVersions
 
         data.backups.import(backup, null) { false }

@@ -116,7 +116,7 @@ A lesson's key phrases are cards too, and so are the right examples of each Comm
 
 - **Sentences as cards** (`Settings.lessonCards`, key `lesson_cards`) is on by default. When a run of a lesson earns two stars (`Lessons.DONE_STARS`), `StudyRepository.addLessonSentences` gives the lesson's untouched sentences a priority. From then on they are in the one queue like any word.
 - A Common mistakes drill answered wrong, and not counted as right after all, does the same for that mistake's sentences when the learner moves on (`addMistakeSentences`).
-- `AppData.addPassedLessonSentences` adds the sentences of every passed lesson. It runs after a restore and when the setting is turned on, so lessons in a backup aren't left out.
+- `AppData.addPassedLessonSentences` adds the sentences of every passed lesson. It runs after a restore and when the setting is turned on, so lessons in a backup aren't left out. After a restore it passes over the sentences that the backup says were taken out with **Exclude it again** ([DATA.md](DATA.md#restoring-and-taking-only-the-notes)).
 - An update of the sentences deck adds only the sentences it brings to passed lessons, in the same transaction as the deck itself, so an update cut short leaves neither (`addNewLessonSentences`). One that was there before and isn't among the new cards was taken out with **Exclude it again**, or its lesson passed with the setting off, and stays out.
 - With the setting off, `CardDao.fresh` and `observeFreshCount` start no sentence cards (`sentences = false`). The queued ones keep their priority for when it's back on.
 

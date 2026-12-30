@@ -66,12 +66,12 @@ data class PhraseChoices(
 
 /**
  * The choices on the three phrase trainers' setup screens, kept on the device so the next round
- * starts the same way. Like [ConjugationSetup], they are preferences for a screen, not progress, so
- * backups leave them out. Keys start with the trainer's name; enum names are stored, and one this
- * version doesn't know falls back to the default.
+ * starts the same way. Like [ConjugationSetup], they are preferences for a screen, not progress.
+ * Keys start with the trainer's name; enum names are stored, and one this version doesn't know falls
+ * back to the default.
  */
-class PhraseSetup(private val prefs: KeyValueStore) {
-    private val _choices = MutableStateFlow(PhraseKind.entries.associateWith { read(it) })
+class PhraseSetup(private val prefs: KeyValueStore) : TrainerSetup {
+    private val _choices = MutableStateFlow(PhraseKind.entries.associateWith { read(prefs, it) })
     val choices: StateFlow<Map<PhraseKind, PhraseChoices>> = _choices.asStateFlow()
 
     fun choices(kind: PhraseKind): PhraseChoices = _choices.value[kind] ?: PhraseChoices.defaults(kind)
@@ -84,17 +84,19 @@ class PhraseSetup(private val prefs: KeyValueStore) {
                 roundSize = c.roundSize.takeIf { it in PhraseDrill.ROUND_SIZES } ?: PhraseDrill.ROUND_SIZES.first(),
             )
         }
-        val p = kind.name
-        prefs.edit {
-            putStringSet(p + KEY_EXERCISES, next.exercises.map { it.name }.toSet())
-            putBoolean(p + KEY_TYPE_GAPS, next.typeGaps)
-            putStringSet(p + KEY_LEVELS, next.levels.map { it.name }.toSet())
-            putBoolean(p + KEY_LEVELS_PICKED, next.levelsPicked)
-            putString(p + KEY_ROUND, next.roundSize.toString())
-            putBoolean(p + KEY_EXERCISES_PICKED, next.exercisesPicked)
-            putBoolean(p + KEY_TYPE_GAPS_PICKED, next.typeGapsPicked)
-        }
+        prefs.edit { put(kind, next) }
         _choices.value = _choices.value + (kind to next)
+    }
+
+    private fun KeyValueStore.Editor.put(kind: PhraseKind, choices: PhraseChoices) {
+        val p = kind.name
+        putStringSet(p + KEY_EXERCISES, choices.exercises.map { it.name }.toSet())
+        putBoolean(p + KEY_TYPE_GAPS, choices.typeGaps)
+        putStringSet(p + KEY_LEVELS, choices.levels.map { it.name }.toSet())
+        putBoolean(p + KEY_LEVELS_PICKED, choices.levelsPicked)
+        putString(p + KEY_ROUND, choices.roundSize.toString())
+        putBoolean(p + KEY_EXERCISES_PICKED, choices.exercisesPicked)
+        putBoolean(p + KEY_TYPE_GAPS_PICKED, choices.typeGapsPicked)
     }
 
     fun clear(): Unit = locked(this) {
@@ -102,7 +104,24 @@ class PhraseSetup(private val prefs: KeyValueStore) {
         _choices.value = PhraseKind.entries.associateWith { PhraseChoices.defaults(it) }
     }
 
-    private fun read(kind: PhraseKind): PhraseChoices {
+    override fun export(): Map<String, String> = locked(this) {
+        TextValues().apply { edit { setUp(prefs).forEach { put(it, choices(it)) } } }.values
+    }
+
+    override fun restore(values: Map<String, String>): Unit = locked(this) {
+        val backup = TextValues(values)
+        val next = setUp(backup).associateWith { read(backup, it) }
+        prefs.edit {
+            clear()
+            next.forEach { (kind, choices) -> put(kind, choices) }
+        }
+        _choices.value = PhraseKind.entries.associateWith { next[it] ?: PhraseChoices.defaults(it) }
+    }
+
+    /** The trainers with choices in [store]. */
+    private fun setUp(store: KeyValueStore): List<PhraseKind> = PhraseKind.entries.filter { store.stringSet(it.name + KEY_EXERCISES) != null }
+
+    private fun read(prefs: KeyValueStore, kind: PhraseKind): PhraseChoices {
         val defaults = PhraseChoices.defaults(kind)
         val p = kind.name
         val exercises = prefs.stringSet(p + KEY_EXERCISES)

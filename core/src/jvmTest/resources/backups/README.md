@@ -25,5 +25,6 @@ phrases have been split (`pairsSplit`). It also holds what 2.1.0 added: `asksRai
 
 `2.3.0.ouilearn` has cards for small words (« je », « chez »), and says that they were marked for a
 learner past A1 (`smallWordsKnown`). It also holds the right answers in Small words
-(`smallWordsRight`) and the settings `share_phrases`, `finished_levels`, and `culture_open`. It is
-plain JSON.
+(`smallWordsRight`) and the settings `share_phrases`, `finished_levels`, and `culture_open`. The
+choices in each trainer are in it (`trainers`), a lesson whose better run was shorter and gave fewer
+points (`points`), and a sentence that was taken out of the cards (`sentencesOut`). It is plain JSON.

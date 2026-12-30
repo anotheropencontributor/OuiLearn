@@ -55,6 +55,7 @@ class BackupManager<F>(
     private val appVersion: String,
     private val deckReady: StateFlow<Boolean>,
     private val progress: Progress,
+    private val trainers: TrainerChoices = TrainerChoices(emptyMap()),
 ) {
     private val codec = BackupCodec()
 
@@ -100,6 +101,9 @@ class BackupManager<F>(
             val exportedMarkDates = progress.lessons.markDates
             val exportedGender = progress.gender.missed().toList()
             val exportedActivity = progress.activity.export()
+            val exportedTrainers = trainers.export()
+            // Without the latest changes, a sentence that is still to join the cards would look taken out.
+            val sentencesOut = if (complete && settings.current().lessonCards) sentencesTakenOut() else emptyList()
             // One transaction, so a review saved while the backup is read can't leave its card behind.
             val backup = db.writeTransaction {
                 notes = db.readNotes().let { all -> all.copy(free = all.free.filter { !it.isBlank }) }
@@ -118,6 +122,8 @@ class BackupManager<F>(
                     lessonMarkDates = exportedMarkDates.filterKeys { it in exportedMarks },
                     noteDates = notes.onWords.mapValues { (_, note) -> BackupNoteDate(note.updatedAt ?: 0L, note.versions.sorted()) },
                     freeNotes = notes.free,
+                    trainers = exportedTrainers,
+                    sentencesOut = sentencesOut,
                     version = Backup.versionFor(notes.free),
                 )
             }
@@ -134,6 +140,16 @@ class BackupManager<F>(
             if (e is CancellationException) throw e
         }
         complete
+    }
+
+    /**
+     * The sentences of passed lessons that aren't among the cards. Passing a lesson, turning Sentences as
+     * cards on, and an update that brings new ones each put them there, so the learner took these out.
+     */
+    private suspend fun sentencesTakenOut(): List<String> {
+        val passed = progress.lessons.passed
+        if (passed.isEmpty()) return emptyList()
+        return db.cards().untouchedSentences().filter { it.json.substringAfter("\"tags\":[\"", "").substringBefore('"') in passed }.map { it.id }.sorted()
     }
 
     /**
@@ -211,7 +227,8 @@ class BackupManager<F>(
         val sentences = settings.current().deckVersions[DeckRepository.SENTENCES_DECK]
         val kept = progress.replacing(all = true) {
             allOrNothing {
-                settings.prepareRestore(now, backup.settings)
+                val out = backup.sentencesOut.map(ids.entries::current)
+                settings.prepareRestore(now, backup.settings, backup.trainers, out)
                 db.writeTransaction {
                     freeNotesOfOwnCardsLeaving(backup)
                     dropFreeNotesOfOwnCardsComing(backup, notes)
@@ -241,11 +258,15 @@ class BackupManager<F>(
         replaced()
         // The backup's cards are in by now, so its settings are kept and tried again if they can't be saved.
         progress.writer.save {
+            trainers.restore(backup.trainers)
             settings.import(backup.settings)
             if (settings.current().listeningCards) db.cards().addListeningCards()
         }
-        if (finish() && sentences != null) {
-            progress.writer.save { settings.record { it.copy(deckVersions = it.deckVersions + (DeckRepository.SENTENCES_DECK to sentences)) } }
+        if (finish()) {
+            progress.writer.save {
+                if (sentences != null) settings.record { it.copy(deckVersions = it.deckVersions + (DeckRepository.SENTENCES_DECK to sentences)) }
+                settings.forgetSentencesOut()
+            }
         }
         kept
     }

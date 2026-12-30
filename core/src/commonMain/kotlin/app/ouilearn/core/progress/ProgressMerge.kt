@@ -73,12 +73,14 @@ object ProgressMerge {
 
     private val EMPTY_LINE = Regex("""\n\s*\n""")
 
-    /** The better best score of the two, every run of both, the latest run, and the first date it was done. */
+    /** The better best score of the two, the most points, every run of both, the latest run, and the first date it was done. */
     fun lesson(current: BackupLesson, moved: BackupLesson): BackupLesson {
         val best = if (LessonScore(moved.correct, moved.total).beats(LessonScore(current.correct, current.total))) moved else current
+        val points = maxOf(current.record.points, moved.record.points)
         return current.copy(
             correct = best.correct,
             total = best.total,
+            points = if (points > best.record.points) points else best.points,
             runs = current.runs + moved.runs,
             lastRun = maxOf(current.lastRun, moved.lastRun),
             doneAt = when {
@@ -89,7 +91,9 @@ object ProgressMerge {
         )
     }
 
-    private val BackupLesson.passed: Boolean get() = LessonRecord(LessonScore(correct, total), runs, lastRun).passed
+    private val BackupLesson.record: LessonRecord get() = LessonRecord(LessonScore(correct, total), runs, lastRun, kept = points)
+
+    private val BackupLesson.passed: Boolean get() = record.passed
 
     /**
      * When something done twice was first done. One without a date was done before the app kept them, so

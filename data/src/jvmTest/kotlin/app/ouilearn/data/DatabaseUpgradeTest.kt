@@ -118,6 +118,17 @@ class DatabaseUpgradeTest {
         }
     }
 
+    /** From an earlier build of 2.3.0. */
+    @Test
+    fun version8KeepsItsLessonsAndHasNoEarlierPoints() = runBlocking {
+        val db = fileDatabase(databaseAt(8) { execSQL("INSERT INTO lesson_records (lessonId, correct, total, runs, lastRun, doneAt) VALUES ('a1-cafe', 8, 9, 2, 1701, 1700)") })
+        try {
+            assertEquals(listOf(LessonRecordEntity("a1-cafe", 8, 9, 2, 1701, 1700, null)), db.progress().lessonRecords())
+        } finally {
+            db.close()
+        }
+    }
+
     /** The update needs a little room. Without it the app can't open its database, which must stay as it was. */
     @Test
     fun anUpdateOnAFullDiskLosesNothingAndIsTriedAgain() = runBlocking {

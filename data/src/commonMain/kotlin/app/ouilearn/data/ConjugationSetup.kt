@@ -99,29 +99,28 @@ data class ConjugationChoices(
 
 /**
  * The choices on the Conjugation practice screen, kept on the device so the next session starts the
- * same way. They are preferences for one screen, not progress, so backups leave them out. Stored by
- * enum name; a name this version doesn't know falls back to the default.
+ * same way. They are preferences for one screen, not progress. Stored by enum name; a name this
+ * version doesn't know falls back to the default.
  */
-class ConjugationSetup(private val prefs: KeyValueStore) {
-    private val _choices = MutableStateFlow(read())
+class ConjugationSetup(private val prefs: KeyValueStore) : TrainerSetup {
+    private val _choices = MutableStateFlow(read(prefs))
     val choices: StateFlow<ConjugationChoices> = _choices.asStateFlow()
 
     fun update(change: (ConjugationChoices) -> ConjugationChoices): Unit = locked(this) {
         val next = change(_choices.value).let { if (it.tenses.isEmpty()) it.copy(tenses = ConjugationDrill.DEFAULT_TENSES) else it }
-        prefs.edit {
-            putString(KEY_MODE, next.mode.name)
-            putString(KEY_DIRECTION, next.direction.name)
-            putBoolean(KEY_TYPING, next.typing)
-            putStringSet(KEY_TENSES, next.tenses.map { it.name }.toSet())
-            putBoolean(KEY_TENSES_PICKED, next.tensesPicked)
-            when (next.commonVerbs) {
-                null -> remove(KEY_COMMON_VERBS)
-                else -> putString(KEY_COMMON_VERBS, if (next.commonVerbs) ON else OFF)
-            }
-            putString(KEY_LENGTH, next.length?.toString())
-            putString(KEY_CHOOSING, next.choosing?.stored)
-        }
+        prefs.edit { put(next) }
         _choices.value = next
+    }
+
+    private fun KeyValueStore.Editor.put(choices: ConjugationChoices) {
+        putString(KEY_MODE, choices.mode.name)
+        putString(KEY_DIRECTION, choices.direction.name)
+        putBoolean(KEY_TYPING, choices.typing)
+        putStringSet(KEY_TENSES, choices.tenses.map { it.name }.toSet())
+        putBoolean(KEY_TENSES_PICKED, choices.tensesPicked)
+        putString(KEY_COMMON_VERBS, choices.commonVerbs?.let { if (it) ON else OFF })
+        putString(KEY_LENGTH, choices.length?.toString())
+        putString(KEY_CHOOSING, choices.choosing?.stored)
     }
 
     /**
@@ -134,11 +133,13 @@ class ConjugationSetup(private val prefs: KeyValueStore) {
         val all = counted()
         val right = all[tense.name] ?: 0
         if (right >= ConjugationChoices.MOST_COUNTED) return@locked
-        val next = all + (tense.name to right + 1)
-        prefs.edit { putString(KEY_RIGHT, next.entries.joinToString(",") { "${it.key}=${it.value}" }) }
+        prefs.edit { putCounted(all + (tense.name to right + 1)) }
     }
 
-    private fun counted(): Map<String, Int> = prefs.string(KEY_RIGHT).orEmpty().split(',').mapNotNull { one ->
+    private fun KeyValueStore.Editor.putCounted(counted: Map<String, Int>) =
+        putString(KEY_RIGHT, counted.entries.joinToString(",") { "${it.key}=${it.value}" }.ifEmpty { null })
+
+    private fun counted(prefs: KeyValueStore = this.prefs): Map<String, Int> = prefs.string(KEY_RIGHT).orEmpty().split(',').mapNotNull { one ->
         one.substringAfter('=', "").toIntOrNull()?.let { one.substringBefore('=') to it }
     }.toMap()
 
@@ -150,7 +151,28 @@ class ConjugationSetup(private val prefs: KeyValueStore) {
         _choices.value = ConjugationChoices()
     }
 
-    private fun read(): ConjugationChoices {
+    override fun export(): Map<String, String> = locked(this) {
+        TextValues().apply {
+            edit {
+                if (isTouched) put(_choices.value)
+                putCounted(counted())
+            }
+        }.values
+    }
+
+    override fun restore(values: Map<String, String>): Unit = locked(this) {
+        val backup = TextValues(values)
+        val next = if (backup.string(KEY_MODE) == null) null else read(backup)
+        val right = counted(backup).filterKeys { name -> VerbTense.entries.any { it.name == name } }.mapValues { it.value.coerceIn(0, ConjugationChoices.MOST_COUNTED) }
+        prefs.edit {
+            clear()
+            if (next != null) put(next)
+            putCounted(right)
+        }
+        _choices.value = next ?: ConjugationChoices()
+    }
+
+    private fun read(prefs: KeyValueStore): ConjugationChoices {
         val defaults = ConjugationChoices()
         val tenses = prefs.stringSet(KEY_TENSES)
             ?.mapNotNull { name -> VerbTense.entries.firstOrNull { it.name == name } }

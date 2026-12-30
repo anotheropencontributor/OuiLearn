@@ -84,6 +84,15 @@ class AppData(
     override val stats = StatsRepository(database, settings)
     override val triageHistory = TriageHistory(store(TRIAGE))
 
+    // Before the start below, which may have to finish a restore that brings the choices of a backup.
+    override val conjugationSetup = ConjugationSetup(store(CONJUGATION))
+    override val phraseSetup = PhraseSetup(store(PHRASES))
+    override val genderSetup = GenderSetup(store(GENDER))
+    override val smallWordsSetup = SmallWordsSetup(store(SMALL_WORDS))
+    private val trainers = TrainerChoices(
+        mapOf(CONJUGATION to conjugationSetup, PHRASES to phraseSetup, GENDER to genderSetup, SMALL_WORDS to smallWordsSetup),
+    )
+
     /** Keeps the latest settings warm, so a recreated screen has them from its first frame. */
     override val settingsState: StateFlow<Settings?> = settings.settings.stateIn(scope, SharingStarted.Eagerly, null)
 
@@ -125,10 +134,6 @@ class AppData(
         }
     }
 
-    override val conjugationSetup = ConjugationSetup(store(CONJUGATION))
-    override val phraseSetup = PhraseSetup(store(PHRASES))
-    override val genderSetup = GenderSetup(store(GENDER))
-    override val smallWordsSetup = SmallWordsSetup(store(SMALL_WORDS))
     override val lastActivity = LastActivityStore(store(LAST_ACTIVITY), today)
     override val readingPositions = ReadingPositions(store(READING_POSITIONS), today)
     override val waitingTexts = WaitingTexts(store(WAITING_TEXTS))
@@ -152,7 +157,7 @@ class AppData(
     override val routines = Routines(settings, activityProgress, weekOf = courses::weekOf)
     private val breaks = BreakTracker(StudyRepository(database), settings, scope, log, looks = looks, cardsAreThere = { if (hadNoDecks) deckReady.first { it } })
     override val share = ShareRepository(stats, settings, lessonProgress, activityProgress, content)
-    override val backups = BackupManager(files, database, deck, settings, versionName, deckReady, progress)
+    override val backups = BackupManager(files, database, deck, settings, versionName, deckReady, progress, trainers)
 
     private val copies = databaseFile?.let { RestoreCopies(it.folder) }
     override val restoreCopies: StateFlow<List<RestoreCopy>> = copies?.all ?: MutableStateFlow(emptyList())
@@ -205,6 +210,9 @@ class AppData(
         if (finishRestore()) settingsCameLate()
         tried("copy progress to the cards that were split") { if (settings.isRestoring()) finishRestoreLater() else splitter.run() }
         tried("mark the small words known") { if (!settings.isRestoring()) knownSmallWords.run() }
+        tried("forget which sentences a backup left out") {
+            if (!settings.isRestoring() && DeckRepository.SENTENCES_DECK in settings.current().deckVersions) settings.forgetSentencesOut()
+        }
         tried("take deleted cards off the words looked up") { forgetGoneLookUps() }
         tried("drop the drafts of deleted cards and texts") { forms.forgetGone { kind, id -> if (kind == FormKind.Text) texts.get(id) != null else deck.get(id) != null } }
         deckReady.value = true
@@ -229,7 +237,7 @@ class AppData(
     private suspend fun addNewLessonSentences(before: Set<String>) {
         if (!settings.current().lessonCards) return
         val renamed = content.idChanges().entries
-        study.addLessonSentencesWithDeck(lessonProgress.passed, except = before.mapTo(HashSet(), renamed::current))
+        study.addLessonSentencesWithDeck(lessonProgress.passed, except = before.mapTo(HashSet(), renamed::current) + settings.sentencesOut())
     }
 
     private suspend fun hasCards(): Boolean = try {
@@ -291,7 +299,7 @@ class AppData(
     private suspend fun finishRestore(): Boolean {
         var taken = false
         tried("take the settings of a restored backup") {
-            if (settings.isRestoring()) taken = settings.finishRestore(progress.activity.restored())
+            if (settings.isRestoring()) taken = settings.finishRestore(progress.activity.restored(), trainers::restore)
         }
         return taken
     }
@@ -302,7 +310,7 @@ class AppData(
      */
     private fun finishRestoreLater() = scope.launch {
         tried("take the settings of a restored backup") {
-            if (writer.save { settings.finishRestore(progress.activity.restored()) }) settingsCameLate()
+            if (writer.save { settings.finishRestore(progress.activity.restored(), trainers::restore) }) settingsCameLate()
         }
     }
 
@@ -344,10 +352,11 @@ class AppData(
     /**
      * Puts the sentences of passed lessons in the new cards when Sentences as cards is on. Lessons
      * passed before an update that brought the setting, or in a restored backup, would otherwise
-     * never give theirs; sentences already there are left as they are.
+     * never give theirs; sentences already there are left as they are, and those that the backup says
+     * were taken out stay out.
      */
     suspend fun addPassedLessonSentences() {
-        if (settings.current().lessonCards) study.addLessonSentences(lessonProgress.passed)
+        if (settings.current().lessonCards) study.addLessonSentences(lessonProgress.passed, except = settings.sentencesOut())
     }
 
     /** Back to a fresh install; the platform then shows setup again. */

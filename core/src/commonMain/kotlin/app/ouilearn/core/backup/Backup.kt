@@ -65,6 +65,19 @@ data class Backup(
     /** The learner's notes that aren't on one word. A backup with any has [VERSION_WITH_FREE_NOTES]. */
     @EncodeDefault(EncodeDefault.Mode.NEVER)
     val freeNotes: List<BackupNote> = emptyList(),
+    /**
+     * What the learner chose in each trainer, by the name of the store that keeps it, as text under its keys
+     * like [settings]. A trainer they never set up isn't in it. Null in a backup made before 2.3.0, and
+     * restoring one of those leaves the device's choices as they are.
+     */
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val trainers: Map<String, Map<String, String>>? = null,
+    /**
+     * Entry IDs of the sentences of finished lessons that the learner took out of their cards. A restore adds
+     * the other sentences of those lessons. Missing from backups made before 2.3.0.
+     */
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val sentencesOut: List<String> = emptyList(),
 ) {
     companion object {
         const val FORMAT = "ouilearn-backup"
@@ -169,6 +182,9 @@ data class BackupLesson(
     val lastRun: Long = 0,
     /** When the first run good enough to finish the lesson ended. Null if there was none, or it was before 2.0.0. */
     val doneAt: Long? = null,
+    /** The points of an earlier best run that gave more than this one, from 2.3.0. 0 without one. */
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val points: Int = 0,
 )
 
 /** What the learner has done outside FSRS reviews and lessons, counted for points and stars. */

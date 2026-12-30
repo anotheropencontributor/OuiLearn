@@ -83,8 +83,8 @@ private fun join(restored: CardEntity, later: CardEntity): CardEntity {
 }
 
 private fun join(restored: LessonRecordEntity, later: LessonRecordEntity): LessonRecordEntity {
-    fun LessonRecordEntity.toBackup() = BackupLesson(lessonId, correct, total, runs, lastRun, doneAt)
-    return ProgressMerge.lesson(restored.toBackup(), later.toBackup()).let { LessonRecordEntity(it.id, it.correct, it.total, it.runs, it.lastRun, it.doneAt) }
+    fun LessonRecordEntity.toBackup() = BackupLesson(lessonId, correct, total, runs, lastRun, doneAt, points ?: 0)
+    return ProgressMerge.lesson(restored.toBackup(), later.toBackup()).let { LessonRecordEntity(it.id, it.correct, it.total, it.runs, it.lastRun, it.doneAt, it.points.takeIf { p -> p > 0 }) }
 }
 
 /** The later mark counts. One that says the same as before has stood since the first. */

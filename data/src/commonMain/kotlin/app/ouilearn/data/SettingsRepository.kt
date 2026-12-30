@@ -18,6 +18,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import kotlin.concurrent.Volatile
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
@@ -105,7 +106,7 @@ class SettingsRepository(private val store: DataStore<Preferences>, private val 
 
     suspend fun export(): Map<String, String> {
         // A retired key is only dropped from the store on the next write, so it is left out here too.
-        val left = RETIRED + RESTORING.name + DEVICE_SETTINGS.map { it.name }
+        val left = RETIRED + RESTORING.name + SENTENCES_OUT.name + DEVICE_SETTINGS.map { it.name }
         return store.data.first().asMap()
             .filterKeys { it.name !in left }
             .mapKeys { it.key.name }
@@ -116,8 +117,26 @@ class SettingsRepository(private val store: DataStore<Preferences>, private val 
      * Keeps a backup's settings beside the learner's while [restore] replaces the cards, which are in the
      * database. The app can be closed between the two, and [finishRestore] then takes them on the next start.
      */
-    suspend fun prepareRestore(restore: Long, values: Map<String, String>): Unit = withContext(NonCancellable) {
-        store.edit { it[RESTORING] = Json.encodeToString(Restoring(restore, values)) }
+    suspend fun prepareRestore(
+        restore: Long,
+        values: Map<String, String>,
+        trainers: Map<String, Map<String, String>>? = null,
+        sentencesOut: Collection<String> = emptyList(),
+    ): Unit = withContext(NonCancellable) {
+        store.edit {
+            it[RESTORING] = Json.encodeToString(Restoring(restore, values, trainers))
+            if (sentencesOut.isEmpty()) it.remove(SENTENCES_OUT) else it[SENTENCES_OUT] = sentencesOut.toSet()
+        }
+    }
+
+    /**
+     * The sentences that the backup restored last leaves out of the cards. They are kept until the other
+     * sentences of its lessons are in, which can be on a later start.
+     */
+    internal suspend fun sentencesOut(): Set<String> = store.data.first()[SENTENCES_OUT].orEmpty()
+
+    internal suspend fun forgetSentencesOut() {
+        if (SENTENCES_OUT in store.data.first()) withContext(NonCancellable) { store.edit { it.remove(SENTENCES_OUT) } }
     }
 
     /** Whether a restore began and its settings aren't taken yet, or it failed. */
@@ -129,14 +148,22 @@ class SettingsRepository(private val store: DataStore<Preferences>, private val 
     /**
      * Ends a restore that was cut short. Its settings are taken when its cards are here, so when it is
      * [restored], the last restore the database holds. Otherwise the cards never changed, and the
-     * settings stay too. Returns whether they were taken.
+     * settings stay too. Returns whether they were taken. [trainers] is given what its backup says of the
+     * trainers, which are kept elsewhere. It comes first, so closing the app in between only does it twice.
      */
-    suspend fun finishRestore(restored: Long?): Boolean = withContext(NonCancellable) {
+    suspend fun finishRestore(restored: Long?, trainers: (Map<String, Map<String, String>>?) -> Unit = {}): Boolean = withContext(NonCancellable) {
         var taken = false
+        store.data.first()[RESTORING]?.let(::restoring)?.takeIf { it.restore == restored }?.let { trainers(it.trainers) }
         store.edit { prefs ->
             val waiting = prefs[RESTORING]?.let(::restoring)
             taken = waiting != null && waiting.restore == restored
-            if (waiting != null && taken) take(prefs, waiting.settings) else prefs.remove(RESTORING)
+            if (waiting != null && taken) {
+                take(prefs, waiting.settings)
+            } else {
+                // The restore never came to its cards, so what it leaves out isn't out here.
+                if (waiting != null) prefs.remove(SENTENCES_OUT)
+                prefs.remove(RESTORING)
+            }
         }
         taken
     }
@@ -199,7 +226,7 @@ class SettingsRepository(private val store: DataStore<Preferences>, private val 
     )
 
     @Serializable
-    private class Restoring(val restore: Long, val settings: Map<String, String>)
+    private class Restoring(val restore: Long, val settings: Map<String, String>, val trainers: Map<String, Map<String, String>>? = null)
 
     companion object {
         /**
@@ -214,5 +241,8 @@ class SettingsRepository(private val store: DataStore<Preferences>, private val 
 
         /** The settings of a backup that is being restored. Neither a setting nor in backups. */
         private val RESTORING = stringPreferencesKey("restoring")
+
+        /** See [sentencesOut]. Neither a setting nor in backups. */
+        private val SENTENCES_OUT = stringSetPreferencesKey("restored_sentences_out")
     }
 }

@@ -31,13 +31,13 @@ data class SmallWordsPractice(val groups: Set<WordGroup> = emptySet(), val typin
 
 /**
  * What the learner last chose to practise in Small words, or null before they have. Like [GenderSetup],
- * it is a preference for one screen, not progress, so backups leave it out.
+ * it is a preference for one screen, not progress.
  */
-class SmallWordsSetup(private val prefs: KeyValueStore) {
-    private val _practice = MutableStateFlow(read())
+class SmallWordsSetup(private val prefs: KeyValueStore) : TrainerSetup {
+    private val _practice = MutableStateFlow(read(prefs))
     val practice: StateFlow<SmallWordsPractice?> = _practice.asStateFlow()
 
-    private fun read(): SmallWordsPractice? {
+    private fun read(prefs: KeyValueStore): SmallWordsPractice? {
         val length = prefs.string(KEY_LENGTH) ?: return null
         // A group of a later version is left out, and with none left the level chooses again.
         val groups = prefs.string(KEY_GROUPS).orEmpty().split(',').mapNotNullTo(LinkedHashSet(), WordGroup::of)
@@ -50,17 +50,26 @@ class SmallWordsSetup(private val prefs: KeyValueStore) {
     }
 
     fun choose(practice: SmallWordsPractice): Unit = locked(this) {
-        prefs.edit {
-            putString(KEY_GROUPS, WordGroup.entries.filter { it in practice.groups }.joinToString(",") { it.id }.ifEmpty { null })
-            putString(KEY_TYPING, practice.typing?.let { if (it) ON else OFF })
-            putString(KEY_LENGTH, if (practice.endless) ENDLESS else ROUND)
-        }
+        prefs.edit { put(practice) }
         _practice.value = practice
+    }
+
+    private fun KeyValueStore.Editor.put(practice: SmallWordsPractice) {
+        putString(KEY_GROUPS, WordGroup.entries.filter { it in practice.groups }.joinToString(",") { it.id }.ifEmpty { null })
+        putString(KEY_TYPING, practice.typing?.let { if (it) ON else OFF })
+        putString(KEY_LENGTH, if (practice.endless) ENDLESS else ROUND)
     }
 
     fun clear(): Unit = locked(this) {
         prefs.edit { clear() }
         _practice.value = null
+    }
+
+    override fun export(): Map<String, String> = TextValues().apply { _practice.value?.let { edit { put(it) } } }.values
+
+    override fun restore(values: Map<String, String>) {
+        val practice = read(TextValues(values))
+        if (practice == null) clear() else choose(practice)
     }
 
     private companion object {

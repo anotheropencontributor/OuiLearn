@@ -180,6 +180,31 @@ class LessonProgressTest {
         assertEquals(lessons.records.value, reopen().records.value)
     }
 
+    /** A better run can be a shorter one, with fewer points. What was earned stays. */
+    @Test
+    fun aBetterButShorterRunCostsNoPoints() {
+        fun points() = lessons.records.value.getValue("a1").points
+        lessons.record("a1", LessonScore(14, 18), now = 1)
+        assertEquals(140, points())
+        assertTrue(lessons.record("a1", LessonScore(8, 9), now = 2))
+        assertEquals(LessonScore(8, 9), lessons.records.value.getValue("a1").best)
+        assertEquals(2, lessons.records.value.getValue("a1").stars)
+        assertEquals(140, points())
+        assertEquals("a longer run that is no better earns nothing", 140, run { lessons.record("a1", LessonScore(15, 18), now = 3); points() })
+        lessons.record("a1", LessonScore(9, 9), now = 4)
+        assertEquals(140, points())
+        assertEquals(lessons.records.value, reopen().records.value)
+        lessons.record("b", LessonScore(8, 9), now = 5)
+        lessons.record("b", LessonScore(9, 9), now = 6)
+        assertEquals(LessonRecord(LessonScore(9, 9), runs = 2, lastRun = 6, doneAt = 5), lessons.records.value["b"])
+    }
+
+    @Test
+    fun pointsOfADamagedBackupStayInRange() {
+        replacing { lessons.replace(listOf(BackupLesson("a", 8, 9, points = Int.MAX_VALUE), BackupLesson("b", 8, 9, points = -5)), emptyMap()) }
+        assertEquals(listOf(1_000, 80), listOf("a", "b").map { lessons.records.value.getValue(it).points })
+    }
+
     @Test
     fun aRenamedLessonKeepsItsBestRunAndMark() {
         lessons.record("old", LessonScore(9, 10), now = 4)

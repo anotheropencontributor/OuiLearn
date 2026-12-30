@@ -11,6 +11,7 @@
 
 package app.ouilearn.data.rescue
 
+import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.notes.FREE_NOTE_PREFIX
 import app.ouilearn.core.notes.NoteKind
 import app.ouilearn.core.srs.CardState
@@ -168,8 +169,8 @@ internal object Tables {
         val total = row.int(2)
         val runs = row.int(3)
         val last = row.long(4)
-        if (row.size !in 5..6 || row.isCut || id == null || correct == null || total == null || total < 1 || correct !in 0..total || runs == null || last == null) null else {
-            LessonRecordEntity(id, correct, total, runs.coerceAtLeast(1), last.takeIf(::isTime) ?: 0, row.time(5))
+        if (row.size !in 5..7 || row.isCut || id == null || correct == null || total == null || total < 1 || correct !in 0..total || runs == null || last == null) null else {
+            LessonRecordEntity(id, correct, total, runs.coerceAtLeast(1), last.takeIf(::isTime) ?: 0, row.time(5), row.int(6)?.takeIf { it in 1..Lessons.MOST_POINTS })
         }
     }
 

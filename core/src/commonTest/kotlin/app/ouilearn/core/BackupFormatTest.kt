@@ -245,6 +245,12 @@ class BackupFormatTest {
         assertEquals(6, activity.smallWordsRight)
         assertTrue(activity.smallWordsKnown)
         assertEquals(listOf("true", "A1", "true"), listOf("share_phrases", "finished_levels", "culture_open").map { backup.settings[it] })
+        val trainers = assertNotNull(backup.trainers)
+        assertEquals(setOf("conjugation_practice", "phrase_practice", "gender_practice", "small_words_practice"), trainers.keys)
+        assertEquals(mapOf("practice" to "Endings"), trainers["gender_practice"])
+        assertEquals(listOf("Present,Imparfait", "20", "Imparfait=1"), listOf("tenses", "length", "right_by_tense").map { trainers["conjugation_practice"]?.get(it) })
+        assertEquals(listOf("ls-a1-greetings-a-demain"), backup.sentencesOut)
+        assertEquals(listOf(8, 9, 140), backup.lessons.first { it.id == "a1-greetings" }.run { listOf(correct, total, points) })
         assertEquals(bytes("2.3.0.ouilearn").decodeToString(), BackupFile.encodeJson(backup))
     }
 
@@ -409,6 +415,15 @@ class BackupFormatTest {
         assertEquals(false, activity.smallWordsKnown)
         val json = BackupFile.encodeJson(backup.copy(activity = activity.copy(smallWordsKnown = true)))
         assertEquals(true, BackupFile.decodeJson(json).activity?.smallWordsKnown)
+    }
+
+    /** Null and empty aren't the same: a restore clears the trainers of a learner who set up none, and leaves them alone for an older backup. */
+    @Test
+    fun backupsBefore230SayNothingOfTheTrainers() {
+        val old = read("2.1.1.ouilearn")
+        assertNull(old.trainers)
+        assertEquals(emptyList(), old.sentencesOut)
+        assertEquals(emptyMap(), BackupFile.decodeJson(BackupFile.encodeJson(old.copy(trainers = emptyMap()))).trainers)
     }
 
     /** When the format gains a field, add a backup from that version and point this test at it. */

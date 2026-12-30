@@ -351,9 +351,10 @@ class SmallWords(private val file: SmallWordsFile, private val places: List<Plac
     /** Whether every question of [choices] at [level] is among those [asked], or for a country, one about it. */
     fun hasAskedAll(choices: List<WordChoice>, level: Level, asked: Collection<String>): Boolean {
         val keys = asked.toHashSet()
-        val places = asked.mapTo(HashSet()) { it.substringBeforeLast(':') }
+        // A round takes the countries in turn whichever way they are asked, so one way is enough here too.
+        val places = asked.filter { WordGroup.of(it.substringBefore(':'))?.countries == true }.mapTo(HashSet()) { it.split(':')[1] }
         return choices.all { choice ->
-            if (choice.group.countries) this.places.none { it.level == level && "${choice.group.id}:${it.id}" !in places }
+            if (choice.group.countries) this.places.none { it.level == level && it.id !in places }
             else pool(choice, level).none { levelOf(it) == level && it.key !in keys }
         }
     }

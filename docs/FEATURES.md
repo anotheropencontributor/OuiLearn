@@ -96,15 +96,15 @@ Code: `ui/components`, `core/practice`, `TrainerResults` and the setup classes i
 At B1 and B2 the trainers ask a question from the level below or above now and then (`LevelMix`), unless `Settings.mixLevels` (key `mix_levels`) is off. `Settings.mixesAt` gives the level, or null when nothing is mixed in.
 
 - One question in ten is from beside the learner's level, and three in ten once their level is done, two of those three harder. The first and the last question of a round never are, nor two in a row (`LevelMix.places`). The others are all of the learner's own level. Where it has too few, the levels beside it fill the round.
-- `Round.next` keeps a harder question from coming right after a miss: another one takes its place. In Conjugation, which has its own rounds, it waits for a later place.
-- A level is done once it is in `Settings.finishedLevels`. It also is for a phrase trainer when 98% of its phrases at that level have a card the learner has started, and for Small words and the mix of common mistakes when all their questions at that level have been asked (`AskedQuestions`, `asked_questions.xml`).
+- `Round.next` keeps a harder question from coming right after a miss: another one takes its place, and it comes later, away from other harder ones. In Conjugation, which has its own rounds, it waits for a later place in the same way.
+- A level is done once it is in `Settings.finishedLevels`. It also is for a phrase trainer when 98% of its phrases at that level have a card the learner has started, and for Small words and the mix of common mistakes when all their questions at that level have been asked (`AskedQuestions`, `asked_questions.xml`). One question about a country is enough.
 - Each question carries its mark (`Mixed`, `Aside`) through a round, a round of what was missed, and a page Android closed (`Mixed.write`). A trainer puts it in `LocalAside`. `Ask` draws it over the question (`AsideTag`), and `AnswerPanel` names the level when a harder one is missed.
 - A harder question is chosen and not typed, unless the learner picked typing under **Change** or on the question. In Conjugation it is for as long as the tense is new to them.
 - What the learner picked is asked as it is: ticked levels or tenses, a single group, a family, a lesson's practice, a routine's step for one group, and one mistake's own drills.
 
 | Trainer | What goes by the level |
 | --- | --- |
-| Le or la | the noun's card. A noun missed before comes back whatever its level, and is marked if it is harder. **Endings only** has no levels, and nothing is mixed in when the learner's level is unticked in Settings |
+| Le or la | the noun's card. A noun missed before comes back whatever its level. One from above the learner's level takes the place of a harder question, so many of them don't fill a round. **Endings only** has no levels. Nothing comes from a level unticked in Settings, and nothing is mixed in when the learner's own is |
 | Small words | the sentence or the country, in the ticked groups |
 | Conjugation | the tense (`TensesBeside`): at B1 présent, futur proche, passé récent, and impératif are easier, and futur antérieur, conditionnel passé, and subjonctif passé are harder. At B2 passé composé, imparfait, and futur simple are easier, and passé simple is harder |
 | Phrase trainers | the phrase's card |

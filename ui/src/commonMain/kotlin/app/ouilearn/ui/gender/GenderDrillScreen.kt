@@ -215,10 +215,11 @@ fun GenderDrillScreen(
         val ids = rememberSaveable(rounds.number) {
             if (rounds.ofMissed) return@rememberSaveable rounds.only.joinToString("\n")
             val missed = container.genderHistory.missed()
-            // Someone who has unticked their own level in Settings has chosen what comes up.
-            val mixesAt = settings?.let { s -> s.mixesAt?.takeIf { it in s.levels } }
+            // Someone who has unticked their own level in Settings has chosen what comes up. With none ticked, all are.
+            val ticked = settings?.levels.orEmpty().ifEmpty { Level.entries.toSet() }
+            val mixesAt = settings?.mixesAt?.takeIf { it in ticked }
             val round = if (mixesAt != null) {
-                GenderTrainer.mixed(file, words, missed, ROUND_SIZE, Random.Default, english, mixesAt, levels, done = settings?.levelDone == true)
+                GenderTrainer.mixed(file, words, missed, ROUND_SIZE, Random.Default, english, mixesAt, levels, done = settings?.levelDone == true, ticked)
             } else {
                 GenderTrainer.round(file, words, missed, ROUND_SIZE, Random.Default, english, settings?.startLevel, levels).map { Mixed(it) }
             }

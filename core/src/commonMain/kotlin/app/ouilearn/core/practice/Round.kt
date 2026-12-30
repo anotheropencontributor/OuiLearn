@@ -69,7 +69,8 @@ data class Round(
 
     /**
      * On to the next question. One of the [harder] ones doesn't follow a miss: another takes its place, and it comes
-     * after that. Only where nothing else is left to ask does it come at once.
+     * after that, or later where it would stand beside another harder one. Only where nothing else is left to ask does
+     * it come at once.
      */
     fun next(harder: Set<Int> = emptySet()): Round {
         if (done) return this
@@ -77,7 +78,9 @@ data class Round(
         if (!justMissed || order.getOrNull(next) !in harder) return copy(index = next)
         val others = (next + 1..order.lastIndex).filter { order[it] !in harder && order[it] != current }
         val at = others.firstOrNull { order.indexOf(order[it]) == it } ?: others.firstOrNull() ?: return copy(index = next)
-        return copy(index = next, order = order.take(next) + order[at] + (order.drop(next).filterIndexed { i, _ -> i != at - next }))
+        val rest = order.drop(next + 1).filterIndexed { i, _ -> i != at - next - 1 }
+        val later = (0..rest.size).firstOrNull { rest.getOrNull(it - 1) !in harder && rest.getOrNull(it) !in harder } ?: 0
+        return copy(index = next, order = order.take(next) + order[at] + rest.take(later) + order[next] + rest.drop(later))
     }
 
     companion object {

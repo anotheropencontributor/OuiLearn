@@ -336,9 +336,10 @@ object GenderTrainer {
 
     /**
      * A round of the learner's own [level] alone but for a noun now and then from the one below or above it
-     * ([LevelMix]), taken from the more frequent ones there. What was missed before comes back whatever its level, and is
-     * marked when it is a harder one. Words that change meaning with their gender have no level. [done] is whether
-     * the learner has done what their level has.
+     * ([LevelMix]), taken from the more frequent ones there. What was missed before comes back whatever its level. When
+     * it is above theirs, it comes as one of the harder ones, so a learner who missed many of those doesn't get a round
+     * of little else. Words that change meaning with their gender have no level. [done] is whether the learner has done
+     * what their level has, and [ticked] are the levels they study: nothing new comes from another.
      */
     fun mixed(
         file: GenderFile,
@@ -350,20 +351,26 @@ object GenderTrainer {
         level: Level,
         levels: Map<Pair<String, NounGender>, Level>,
         done: Boolean,
+        ticked: Set<Level> = Level.entries.toSet(),
     ): List<Mixed<GenderQuestion>> {
         fun levelOf(question: GenderQuestion) = if (question.kind == GenderQuestion.Kind.Exception) levels[question.term to question.gender] else question.level
-        val own = inTurn(file, pool.filter { it.level == level || it.id in missed }, missed, size, random, english, level, levels, alone = true)
-        val taken = own.mapTo(HashSet()) { it.term.lowercase() } + file.doubles.map { it.term.lowercase() }
         val exceptions = specials(file, english).filter { it.kind == GenderQuestion.Kind.Exception }
+        val above = (exceptions + pool).filter { q -> q.id in missed && levelOf(q)?.let { it > level } == true }
+        val others = missed - above.mapTo(HashSet()) { it.id }
+        val own = inTurn(file, pool.filter { it.level == level || it.id in others }, others, size, random, english, level, levels, alone = true)
+        val taken = own.mapTo(HashSet()) { it.term.lowercase() } + file.doubles.map { it.term.lowercase() }
+        val back = above.filter { it.term.lowercase() !in taken }.shuffled(random).distinctBy { it.term.lowercase() }
+        val skip = taken + back.map { it.term.lowercase() }
         fun at(level: Level): List<GenderQuestion> {
+            if (level !in ticked) return emptyList()
             val known = exceptions.filter { levelOf(it) == level }
             val terms = known.mapTo(HashSet()) { it.term.lowercase() }
             val nouns = pool.filter { it.level == level && it.term.lowercase() !in terms }.take(NOUNS_BESIDE)
-            return (known + nouns).filter { it.term.lowercase() !in taken && it.id !in missed }.shuffled(random).take(size)
+            return (known + nouns).filter { it.term.lowercase() !in skip && it.id !in missed }.shuffled(random).take(size)
         }
-        return LevelMix.round(own, at(LevelMix.easier(level)), at(LevelMix.harder(level)), level, size, done, random).map { (question, aside) ->
-            val back = levelOf(question).takeIf { question.kind != GenderQuestion.Kind.Double && question.id in missed }
-            Mixed(question, aside ?: back?.takeIf { it > level }?.let { LevelMix.aside(it, level) })
+        return LevelMix.round(own, at(LevelMix.easier(level)), back + at(LevelMix.harder(level)), level, size, done, random).map { (question, aside) ->
+            // One that comes back can be from further up than the next level.
+            Mixed(question, aside?.let { LevelMix.aside(levelOf(question) ?: it.level, level) })
         }
     }
 

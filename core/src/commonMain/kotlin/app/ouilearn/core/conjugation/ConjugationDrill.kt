@@ -668,15 +668,20 @@ class ConjugationSession(
         return current
     }
 
-    /** A new question, now and then in a tense of the level below or above. A harder one that would follow a miss waits for the next place. */
+    /** A new question, now and then in a tense of the level below or above. A harder one that would follow a miss waits for the next place that isn't beside another. */
     private fun fresh(): ConjugationQuestion? {
         fun ask(among: Collection<VerbTense>?) =
             if (among == null) drill.next(random, recentVerbs.toSet(), askedKeys) else drill.next(random, recentVerbs.toSet(), askedKeys, among)
         val beside = drill.beside ?: return ask(null)
-        if (asked % BLOCK == 0) LevelMix.places(minOf(BLOCK, (length ?: Int.MAX_VALUE) - asked), beside.done, random).forEach { (place, harder) -> fromBeside[asked + place] = harder }
+        fun free(place: Int) = (place - 1..place + 1).none { it in fromBeside }
+        if (asked % BLOCK == 0) {
+            LevelMix.places(minOf(BLOCK, (length ?: Int.MAX_VALUE) - asked), beside.done, random)
+                .forEach { (place, harder) -> if (free(asked + place)) fromBeside[asked + place] = harder }
+        }
         val harder = fromBeside.remove(asked) ?: return ask(null)
         if (harder && lastMissed) {
-            if (asked + 2 != length) fromBeside.getOrPut(asked + 1) { true }
+            val later = generateSequence(asked + 1) { it + 1 }.first(::free)
+            if (length == null || later < length - 1) fromBeside[later] = true
             return ask(null)
         }
         return ask(if (harder) beside.harder else beside.easier) ?: ask(null)

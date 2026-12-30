@@ -114,6 +114,8 @@ class LevelMixTest {
         assertEquals(1, round.answer(false).overrule().next(setOf(1)).current)
         // At the end only the one just missed may be left, and that would come back at once.
         assertEquals(1, Round(2, Round.AT_THE_END).answer(false).next(setOf(1)).current)
+        // Nor does it come to stand beside another harder one.
+        assertEquals(listOf(0, 2, 3, 4, 1, 5, 0), Round(6, Round.AT_THE_END).answer(false).next(setOf(1, 3)).order)
         assertEquals(listOf(0, 1, 2), Round(3).answer(false).next().order)
     }
 
@@ -165,8 +167,17 @@ class LevelMixTest {
             }
             assertTrue(rounds > 5, "$rounds")
         }
-        val italy = listOf(WordChoice(WordGroup.CountriesIn))
-        assertTrue(!words.hasAskedAll(italy, Level.B1, emptyList()))
+        // A country counts once it was asked about, going there or coming from there.
+        val countries = listOf(WordChoice(WordGroup.CountriesIn), WordChoice(WordGroup.CountriesFrom))
+        val asked = LinkedHashSet<String>()
+        assertTrue(!words.hasAskedAll(countries, Level.B1, asked))
+        var rounds = 0
+        while (!words.hasAskedAll(countries, Level.B1, asked)) {
+            assertTrue(rounds++ < 20, "round after round and the countries aren't done: ${asked.size}")
+            val now = words.mixed(countries, Level.B1, 10, Random(rounds), asked.toList(), done = false).map { it.question.key }
+            asked -= now.toSet()
+            asked += now
+        }
     }
 
     @Test
@@ -203,6 +214,17 @@ class LevelMixTest {
             assertNull(round.single { it.question.id == easy.id }.aside)
             assertEquals(Aside(true, Level.C1), round.single { it.question.id == hard.id }.aside)
         }
+        // Many missed above the level don't make the round any harder: they take the places the harder ones have.
+        val many = pool.filter { it.level!! > Level.B1 }.shuffled(Random(1)).take(40).associateBy { it.id }
+        for (done in listOf(false, true)) {
+            val rounds = List(60) { GenderTrainer.mixed(file, pool, many.keys, 20, Random(it), true, Level.B1, levels, done) }
+            check(rounds, Level.B1, 20, done, levelOf = ::levelOf)
+            assertTrue(rounds.flatten().filter { it.aside?.harder == true }.all { it.question.id in many }, "those missed before come first")
+        }
+        // A level the learner has unticked in Settings stays out, its exceptions included.
+        val ticked = setOf(Level.B1, Level.B2)
+        val own = List(60) { GenderTrainer.mixed(file, pool.filter { it.level in ticked }, emptySet(), 20, Random(it), true, Level.B1, levels, done = false, ticked) }
+        check(own, Level.B1, 20, sides = setOf(true), levelOf = ::levelOf)
     }
 
     @Test
@@ -267,9 +289,15 @@ class LevelMixTest {
             val random = Random(seed)
             val session = ConjugationSession(drill, random, 20)
             var missed = false
+            var marked = false
             while (true) {
                 val asked = session.next() ?: break
-                if (missed && asked.firstTry) assertTrue(drill.beside!!.aside(asked.question.tense)?.harder != true, "a harder tense after a miss")
+                val aside = drill.beside!!.aside(asked.question.tense)
+                if (missed && asked.firstTry) assertTrue(aside?.harder != true, "a harder tense after a miss")
+                if (asked.firstTry) {
+                    assertTrue(!marked || aside == null, "two from another level one after the other")
+                    marked = aside != null
+                }
                 missed = random.nextInt(3) == 0
                 session.record(asked, correct = !missed)
             }

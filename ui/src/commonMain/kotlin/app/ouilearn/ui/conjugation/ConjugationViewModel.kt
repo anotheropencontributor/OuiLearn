@@ -400,20 +400,20 @@ class ConjugationViewModel(
 
     private fun countRight(question: ConjugationQuestion) {
         // Reading a form in French says nothing yet about finding it.
-        if ((choosesFirst || aside(question)?.harder == true) && !question.answerInEnglish) conjugationSetup.countRight(question.tense)
+        if (choosesFor(question) && !question.answerInEnglish) conjugationSetup.countRight(question.tense)
         activityProgress.recordConjugationRight(question.tense)
     }
 
     private fun aside(question: ConjugationQuestion): Aside? = asks?.beside?.aside(question.tense)
 
-    /**
-     * The forms to choose from, for a question whose forms are new to the learner, or null for one to type. A
-     * tense of the level above is chosen at first too, unless they said that they want to type.
-     */
+    /** Whether [question] is chosen while its forms are new. A tense of the level above is too, unless the learner said that they want to type. */
+    private fun choosesFor(question: ConjugationQuestion): Boolean =
+        choosesFirst || choices.value.typing && choices.value.choosing != Choosing.Off && aside(question)?.harder == true
+
+    /** The forms to choose from, for a question whose forms are new to the learner, or null for one to type. */
     private fun options(question: ConjugationQuestion): List<String>? {
         if (typesNow) return null
-        val helps = choosesFirst || choices.value.typing && choices.value.choosing != Choosing.Off && aside(question)?.harder == true
-        if (!helps) return null
+        if (!choosesFor(question)) return null
         if (!ConjugationChoices.isNew(conjugationSetup.rightIn(question.tense), question.verbId in startedVerbs)) return null
         return drill?.options(question, Random.Default)
     }

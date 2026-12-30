@@ -143,7 +143,6 @@ import app.ouilearn.ui.res.routine_carry_on
 import app.ouilearn.ui.res.routine_change
 import app.ouilearn.ui.res.routine_change_to
 import app.ouilearn.ui.res.routine_change_to_unnamed
-import app.ouilearn.ui.res.routine_confetti
 import app.ouilearn.ui.res.routine_days
 import app.ouilearn.ui.res.routine_days_named
 import app.ouilearn.ui.res.routine_empty
@@ -154,7 +153,6 @@ import app.ouilearn.ui.res.routine_full
 import app.ouilearn.ui.res.routine_goal_so_far
 import app.ouilearn.ui.res.routine_goals
 import app.ouilearn.ui.res.routine_goals_none
-import app.ouilearn.ui.res.routine_in_use
 import app.ouilearn.ui.res.routine_more_saved
 import app.ouilearn.ui.res.routine_name
 import app.ouilearn.ui.res.routine_named_done
@@ -177,7 +175,6 @@ import app.ouilearn.ui.res.routine_week_started
 import app.ouilearn.ui.res.routines_also
 import app.ouilearn.ui.res.routines_also_own
 import app.ouilearn.ui.res.routines_and
-import app.ouilearn.ui.res.routines_confetti
 import app.ouilearn.ui.res.routines_enabled
 import app.ouilearn.ui.res.routines_for_all
 import app.ouilearn.ui.settings.isOffNow
@@ -366,7 +363,6 @@ private fun RoutineBody(s: Settings, vm: RoutineViewModel, open: RoutineLinks, p
         Parts(s, goals, open.part, panels)
         RowDivider()
         SwitchRow(stringResource(if (several) Res.string.routines_enabled else Res.string.routine_enabled), routine.enabled, line = stringResource(Res.string.routine_enabled_help)) { on -> vm.routine { it.copy(enabled = on) } }
-        SwitchRow(stringResource(if (several) Res.string.routines_confetti else Res.string.routine_confetti), routine.confetti) { on -> vm.routine { it.copy(confetti = on) } }
         foot()
     }
 }
@@ -431,14 +427,13 @@ private fun InUse(s: Settings, onChange: () -> Unit) {
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(s.routine.name ?: stringResource(Res.string.routine_title), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
-                Text(
-                    listOfNotNull(
-                        s.routine.week?.let { stringResource(Res.string.routine_week, it) },
-                        stringResource(if (s.routine.enabled) Res.string.routine_in_use else Res.string.routine_off),
-                        if (saved > 0) pluralStringResource(Res.plurals.routine_more_saved, saved, saved) else null,
-                    ).joinToString(" · "),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
+                // The page is about the one in use, so only one that is turned off says so.
+                val line = listOfNotNull(
+                    s.routine.week?.let { stringResource(Res.string.routine_week, it) },
+                    if (s.routine.enabled) null else stringResource(Res.string.routine_off),
+                    if (saved > 0) pluralStringResource(Res.plurals.routine_more_saved, saved, saved) else null,
+                ).joinToString(" · ")
+                if (line.isNotEmpty()) Text(line, style = MaterialTheme.typography.bodyMedium)
             }
         }
     }

@@ -92,7 +92,7 @@ fun routineDaysText(days: Set<Int>): String {
 
 /**
  * Confetti and a short note over any screen, once a study day, the moment the whole routine is done.
- * Follows the routine's own confetti switch and the app's celebrations setting.
+ * **Confetti** in Settings turns it off, with the app's other confetti.
  */
 @Composable
 fun RoutineCelebration() {
@@ -105,7 +105,7 @@ fun RoutineCelebration() {
     LaunchedEffect(Unit) {
         container.routine.completed.collect { day ->
             val s = container.settingsState.value ?: return@collect
-            if (!s.routine.confetti || !s.celebrations || container.activityProgress.celebratedDay == day) return@collect
+            if (!s.celebrations || container.activityProgress.celebratedDay == day) return@collect
             container.activityProgress.markCelebrated(day)
             // The answer that ends the routine can reach the day's goal too. Its note comes a moment later, and goes first.
             delay(GOAL_NOTE_MS)

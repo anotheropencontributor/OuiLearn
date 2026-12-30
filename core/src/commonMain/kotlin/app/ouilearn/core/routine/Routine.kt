@@ -291,7 +291,7 @@ data class Routine(
     val goals: List<LongGoal> = emptyList(),
     /** Reminders only on routine days, saying what is left of the routine. */
     val remindOnRoutineDaysOnly: Boolean = true,
-    /** Confetti once a day when the whole routine is done (the app-wide celebrations switch also applies). */
+    /** Whether versions before 2.3.0 show confetti when the whole routine is done. Later ones go by the switch for all confetti, and keep this for them. */
     val confetti: Boolean = true,
     /** What the learner, or whoever made it, calls it. */
     val name: String? = null,

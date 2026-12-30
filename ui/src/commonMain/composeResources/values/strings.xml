@@ -1598,7 +1598,7 @@
     <string name="settings_sound_volume">Sound volume</string>
     <string name="settings_animation_speed">Animation speed</string>
     <string name="settings_celebrations">Confetti</string>
-    <string name="settings_celebrations_help">When you reach your daily goal or a new best streak, and at the end of a lesson with stars</string>
+    <string name="settings_celebrations_help">When you reach your daily goal or a new best streak, when the day’s routine is done, and at the end of a lesson with stars</string>
     <string name="settings_swipe">Swipe gestures</string>
     <string name="settings_swipe_help">Swipe sideways to change tabs, leave a screen, or move on to the next question</string>
     <string name="settings_colours">Colours</string>
@@ -2559,7 +2559,6 @@
     <string name="routine_remove">Remove %1$s</string>
     <string name="routine_reminders">Reminders</string>
     <string name="routine_remind_routine_days">Only on routine days, saying what is left</string>
-    <string name="routine_confetti">Confetti when the routine is done</string>
     <string name="routine_celebrate">Routine done for today!</string>
     <string name="routine_celebrate_left">Done for today! A lesson or text is still on your list.</string>
     <string name="routine_reminder_left">Still to do today: %1$s</string>
@@ -2761,7 +2760,6 @@
     <string name="routines_off">Turned off</string>
     <string name="routines_for_all">For all your routines</string>
     <string name="routines_enabled">Show my routines</string>
-    <string name="routines_confetti">Confetti when every routine is done</string>
     <string name="routines_together">You can use up to %1$d routines at once. What you do for one counts for the others too.</string>
     <string name="routines_most">You’re using %1$d routines, the most there can be. Pause one in My routines to use this one.</string>
     <string name="routines_none_saved">None yet. A routine you pause is kept here.</string>

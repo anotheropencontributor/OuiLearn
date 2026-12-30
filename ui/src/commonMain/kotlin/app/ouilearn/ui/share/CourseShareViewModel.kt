@@ -26,6 +26,7 @@ import app.ouilearn.data.HandedOver
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SharedWord
 import app.ouilearn.data.SharedWords
+import app.ouilearn.data.weekInUse
 import kotlin.random.Random
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
@@ -168,4 +169,4 @@ class CourseShareViewModel(private val id: String, private val start: Int?, priv
 }
 
 /** The routine in use when it is a week of the course [id]. */
-internal fun Settings.routineOf(id: String): Routine? = routine.takeIf { it.enabled && it.course == id }
+internal fun Settings.routineOf(id: String): Routine? = weekInUse(id).takeIf { routine.enabled }

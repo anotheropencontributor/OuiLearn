@@ -707,7 +707,8 @@ class RoutinePagesTest {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             click("Settings")
             click("Routine")
-            waitFor("Confetti when the routine is done")
+            waitFor("Show my routine")
+            assertTrue(texts().none { "Confetti" in it })
             waitFor("Copy the message")
         }
     }

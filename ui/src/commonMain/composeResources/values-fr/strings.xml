@@ -1620,7 +1620,7 @@
     <string name="settings_sound_volume">Volume des sons</string>
     <string name="settings_animation_speed">Vitesse des animations</string>
     <string name="settings_celebrations">Confettis</string>
-    <string name="settings_celebrations_help">Quand vous atteignez l’objectif du jour ou un nouveau record de série, et à la fin d’une leçon avec étoiles</string>
+    <string name="settings_celebrations_help">Quand vous atteignez l’objectif du jour ou un nouveau record de série, quand la routine du jour est faite, et à la fin d’une leçon avec étoiles</string>
     <string name="settings_swipe">Gestes de balayage</string>
     <string name="settings_swipe_help">Balayez sur le côté pour changer d’onglet, quitter un écran ou passer à la question suivante</string>
     <string name="settings_colours">Couleurs</string>
@@ -2623,7 +2623,6 @@
     <string name="routine_remove">Retirer «\u00a0%1$s\u00a0»</string>
     <string name="routine_reminders">Rappels</string>
     <string name="routine_remind_routine_days">Seulement les jours de routine, avec ce qui reste</string>
-    <string name="routine_confetti">Des confettis quand la routine est faite</string>
     <string name="routine_celebrate">Routine faite pour aujourd’hui\u00a0!</string>
     <string name="routine_celebrate_left">C’est fait pour aujourd’hui\u00a0! Il reste une leçon ou un texte dans votre liste.</string>
     <string name="routine_reminder_left">Reste à faire aujourd’hui\u00a0: %1$s</string>
@@ -2835,7 +2834,6 @@
     <string name="routines_off">Désactivées</string>
     <string name="routines_for_all">Pour toutes vos routines</string>
     <string name="routines_enabled">Afficher mes routines</string>
-    <string name="routines_confetti">Des confettis quand toutes les routines sont faites</string>
     <string name="routines_together">Vous pouvez utiliser jusqu’à %1$d routines à la fois. Ce que vous faites pour l’une compte aussi pour les autres.</string>
     <string name="routines_most">Vous utilisez %1$d routines, le maximum. Mettez-en une en pause dans Mes routines pour utiliser celle-ci.</string>
     <string name="routines_none_saved">Aucune pour l’instant. Une routine mise en pause est gardée ici.</string>

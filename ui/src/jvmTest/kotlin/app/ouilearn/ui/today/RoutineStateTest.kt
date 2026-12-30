@@ -23,6 +23,8 @@ import app.ouilearn.core.routine.status
 import app.ouilearn.core.routine.together
 import app.ouilearn.data.KeptCourse
 import app.ouilearn.data.RoutineToday
+import app.ouilearn.data.Settings
+import app.ouilearn.ui.share.routineOf
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
@@ -190,5 +192,15 @@ class RoutineStateTest {
         assertNull(endedRoutine(day(2, 2, today = 3), kept))
         assertEquals("a", endedRoutine(day(2, 2, today = 4), kept)?.course)
         assertEquals("b", endedRoutine(day(1, 2, today = 4), kept)?.course)
+    }
+
+    /** What a learner shares of a course goes by the week they use of it, wherever that stands. */
+    @Test
+    fun theWeekToShareIsThatOfItsOwnRoutine() {
+        val course = CourseWeek(2, null, "", listOf(verbs)).toUse("A", "a").copy(beside = 1)
+        val settings = Settings(routine = Routine(items = listOf(gender)), besideRoutines = listOf(course))
+        assertEquals(2, settings.routineOf("a")?.week)
+        assertNull(settings.routineOf("b"))
+        assertNull(settings.copy(routine = settings.routine.copy(enabled = false)).routineOf("a"))
     }
 }

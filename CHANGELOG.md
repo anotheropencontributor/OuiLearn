@@ -112,6 +112,7 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - You can use up to three routines at once, such as your own and one for each of two classes. When you have a routine and open another, you choose between using it beside yours and using it instead.
 - **Today** has the steps of all your routines in one list and says which routine each comes from. What you do for one counts for the others: if one asks for 10 right answers and another for 15, 15 are enough for both. Each routine keeps its own weeks, and a day is a rest day only when all of them rest.
 - **My routines** shows the routines in use, where you can put one first or pause it. If you use one routine, nothing changes for you.
+- **Confetti** in Settings now covers your routine too, so the routine page no longer has a switch of its own for it. If you had turned off only that one, the confetti comes back until you turn it off in Settings.
 - When a new week of your routine starts, **Today** has a button for it, such as **Use week 4**, with what the week is about. The week still changes only when you choose it. After the last week, **Today** says that it's over.
 - **Paste a routine** is on **Add a step** as well, and the search finds it.
 - A routine you paste takes the place of the one in use if both have the same name, so a new message each week no longer fills **My routines**. Choose **Keep both** to have them both, or **Undo** to go back.

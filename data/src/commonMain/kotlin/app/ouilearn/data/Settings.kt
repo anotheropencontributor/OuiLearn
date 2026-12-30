@@ -217,7 +217,7 @@ data class Settings(
     val cardFont: CardFont = CardFont.Serif,
     val animations: Boolean = true,
     val animationSpeed: AnimationSpeed = AnimationSpeed.Normal,
-    /** Confetti for the daily goal, a new best streak and a lesson finished with stars. */
+    /** Confetti for the daily goal, a new best streak, a finished routine, and a lesson finished with stars. */
     val celebrations: Boolean = true,
     val haptics: Boolean = true,
     val soundEffects: Boolean = true,

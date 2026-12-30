@@ -315,9 +315,9 @@ class TodayTest {
         }
     }
 
-    /** One answer can reach the day's goal and end the routine. The two notes would lie over each other. */
+    /** One answer can reach the day's goal and end the routine. The two notes would lie over each other. The switch that the routine had for itself up to 2.2.0 decides nothing. */
     @Test
-    fun theNoteAboutTheRoutineWaitsForTheOneAboutTheGoal() = goalThenRoutine(Routine(), "Routine done for today!")
+    fun theNoteAboutTheRoutineWaitsForTheOneAboutTheGoal() = goalThenRoutine(Routine(confetti = false), "Routine done for today!")
 
     /** A lesson on the list doesn't hold up the day, and the second note says that it is still there. */
     @Test

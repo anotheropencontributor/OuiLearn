@@ -16,6 +16,7 @@ abandonnée	lx-abandonner-verb lx-abandonne-adj
 abattre	
 abattu	lx-abattre-verb lx-abattu-adj
 abattue	lx-abattre-verb lx-abattu-adj
+abitibi	
 able	
 abonde	lx-abonder-verb
 abonder	
@@ -335,7 +336,9 @@ allés	lx-aller-verb
 allô	
 alors	
 alouettes	lx-alouette-noun
+alpes	
 alphabet	
+alsace	
 alternative	lx-alternative-noun lx-alternatif-adj
 amant	
 ambassade	
@@ -938,10 +941,12 @@ barrières	lx-barriere-noun
 barré	lx-barrer-verb lx-barre-adj
 bars	lx-bar-noun
 bas	lx-bas-adj lx-bas-noun lx-bas-adv
+bas-saint-laurent	
 base	lx-base-noun lx-baser-verb
 bases	lx-base-noun lx-baser-verb
 basket	
 baskets	tp-baskets lx-basket-noun
+basque	lx-basque-adj lx-basque-noun
 basse	lx-bas-adj lx-basse-noun
 bastille	
 bat	lx-battre-verb
@@ -1181,6 +1186,7 @@ bravo
 break	
 breaks	lx-break-noun
 bref	
+bretagne	
 breton	
 bretonne	lx-breton-adj
 breuvage	
@@ -1347,6 +1353,7 @@ candide
 cannons	lx-canner-verb
 canons	lx-canon-noun lx-canon-adj
 canot	
+cantons	lx-canton-noun
 cap	
 cap-vert	
 capable	
@@ -1485,9 +1492,11 @@ chambre	lx-chambre-noun lx-chambrer-verb
 chambres	lx-chambre-noun lx-chambrer-verb
 chamois	
 champ	
+champagne	
 champignons	lx-champignon-noun
 champion	
 champs	lx-champ-noun
+champs-élysées	
 chance	
 chances	lx-chance-noun
 chanceux	
@@ -1541,6 +1550,7 @@ chargés	lx-charger-verb lx-charge-adj
 chariot	
 charitable	
 charitables	lx-charitable-adj
+charlevoix	
 charmant	lx-charmant-adj lx-charmer-verb
 charmante	lx-charmant-adj
 charmantes	lx-charmant-adj
@@ -3524,6 +3534,7 @@ est	lx-etre-verb lx-est-noun
 estime	lx-estime-noun lx-estimer-verb
 estimer	
 estonie	
+estrie	
 eswatini	
 et	
 ethnique	
@@ -4137,6 +4148,8 @@ garé	lx-garer-verb
 garée	lx-garer-verb
 garées	lx-garer-verb
 garés	lx-garer-verb
+gaspésie	
+gatineau	
 gauche	lx-gauche-noun lx-gauche-adj
 gauches	lx-gauche-adj lx-gauche-noun
 gaule	lx-gaule-noun lx-gauler-verb
@@ -4292,6 +4305,7 @@ grâces	lx-grace-noun
 grève	
 grèves	lx-greve-noun
 gré	
+guadeloupe	
 guatemala	
 guerre	
 guerres	lx-guerre-noun
@@ -4306,6 +4320,7 @@ guirlandes	lx-guirlande-noun
 guise	
 guitare	
 guyana	
+guyane	
 guère	
 guérie	lx-guerir-verb
 guérir	
@@ -4395,6 +4410,7 @@ haute	lx-haut-adj lx-haute-noun
 hautement	
 hautes	lx-haut-adj
 hauts	lx-haut-adj lx-haut-noun
+havre	
 haïr	
 haïssaient	lx-hair-verb
 haïssez	lx-hair-verb
@@ -4995,6 +5011,7 @@ kirghizistan
 kiribati	
 klaxon	
 kosovo	
+kuujjuaq	
 la	* lx-la-noun
 label	
 labels	lx-label-noun
@@ -5003,6 +5020,7 @@ labour
 laboureur	
 labours	lx-labour-noun
 lac	
+lac-saint-jean	
 lace	lx-lacer-verb
 laces	lx-lacer-verb
 lacune	
@@ -5069,9 +5087,11 @@ latin	lx-latin-noun lx-latin-adj
 latitude	
 latter	
 laurent	lx-laurer-verb
+laurentides	
 laurier	
 lava	lx-laver-verb
 lavait	lx-laver-verb
+laval	
 lave	lx-laver-verb lx-lave-noun
 lave-vaisselle	
 laver	
@@ -5144,6 +5164,7 @@ ligne	lx-ligne-noun lx-ligner-verb
 lignes	lx-ligne-noun lx-ligner-verb
 like	
 likes	lx-like-noun
+lille	
 lime	lx-lime-noun lx-limer-verb
 limite	lx-limite-noun lx-limiter-verb
 limiter	
@@ -5192,6 +5213,7 @@ logiciel
 logique	lx-logique-adj lx-logique-noun
 loi	
 loin	
+loire	
 lois	lx-loi-noun
 loisir	
 loisirs	lx-loisir-noun
@@ -5202,6 +5224,7 @@ longs	lx-long-adj lx-long-noun
 longtemps	
 longue	lx-long-adj
 longues	lx-long-adj
+longueuil	
 longueur	
 look	
 looks	lx-look-noun
@@ -5224,6 +5247,7 @@ loup-garou
 loupé	lx-louper-verb
 lourd	lx-lourd-adj *
 lourde	lx-lourd-adj lx-lourder-verb
+louvre	
 louée	lx-louer-verb
 love	lx-lover-verb
 lover	
@@ -5258,6 +5282,7 @@ luxembourg
 luxes	lx-luxe-noun lx-luxer-verb
 lycée	
 lycées	lx-lycee-noun
+lyon	
 lyre	
 lyres	lx-lyre-noun
 lyrique	
@@ -5466,9 +5491,12 @@ marraine
 marre	lx-marre-adv lx-marrer-verb
 marron	lx-marron-adj lx-marron-noun
 mars	
+marseillaise	tp-marseillais
+marseille	
 martial	
 martin	
 martinet	
+martinique	
 martins	lx-martin-noun
 martyrisé	lx-martyriser-verb
 martyrisés	lx-martyriser-verb
@@ -5495,6 +5523,7 @@ matériel	lx-materiel-noun lx-materiel-adj
 maudite	lx-maudit-adj lx-maudire-verb
 maudits	lx-maudit-adj lx-maudire-verb
 maurice	
+mauricie	
 mauritanie	
 mauvais	lx-mauvais-adj *
 mauvaise	lx-mauvais-adj
@@ -5502,6 +5531,7 @@ mauvaises	lx-mauvais-adj
 maux	lx-mal-noun
 maxime	
 mayonnaise	
+mayotte	
 maçons	lx-macon-noun
 maître	
 maîtres	lx-maitre-noun
@@ -5686,6 +5716,7 @@ monseigneur
 monsieur	
 monstre	
 monstres	lx-monstre-noun
+mont	
 monta	lx-monter-verb
 montagne	
 montagnes	lx-montagne-noun
@@ -5704,6 +5735,7 @@ montrer
 montres	lx-montre-noun lx-montrer-verb
 montrez	lx-montrer-verb
 montré	lx-montrer-verb
+montréal	
 montrées	lx-montrer-verb
 monté	lx-monter-verb lx-monte-adj
 montée	lx-monter-verb lx-montee-noun lx-monte-adj
@@ -5865,6 +5897,7 @@ naissent	lx-naitre-verb
 naissez	lx-naitre-verb
 naissiez	lx-naitre-verb
 namibie	
+nantes	
 nappe	
 naquis	lx-naitre-verb
 naquit	lx-naitre-verb
@@ -5925,6 +5958,7 @@ news
 nez	
 niaiser	
 nicaragua	
+nice	
 nid	
 nids	lx-nid-noun
 nie	lx-nier-verb
@@ -5965,6 +5999,7 @@ nonobstant
 nord	
 normal	
 normale	lx-normal-adj lx-normale-noun
+normandie	
 norvège	
 notable	
 notaire	
@@ -5974,6 +6009,7 @@ notes	lx-note-noun lx-noter-verb
 notice	
 notices	lx-notice-noun
 notion	
+notre-dame	
 noté	lx-noter-verb
 nourri	lx-nourrir-verb lx-nourri-adj
 nourrir	
@@ -6011,6 +6047,7 @@ numérique
 numériques	lx-numerique-adj
 numéro	
 numéros	lx-numero-noun
+nunavik	
 nuque	
 nurse	
 nurses	lx-nurse-noun
@@ -6224,6 +6261,7 @@ ouin
 ours	
 ourse	lx-ours-noun
 ourson	
+outaouais	
 outil	
 outrage	lx-outrage-noun lx-outrager-verb
 outre	* lx-outre-noun lx-outrer-verb
@@ -6725,6 +6763,7 @@ plaignent	lx-plaindre-verb
 plaindra	lx-plaindre-verb
 plaindre	
 plaine	
+plaines	lx-plaine-noun
 plaint	lx-plaindre-verb
 plaintes	lx-plainte-noun lx-plaindre-verb
 plaints	lx-plaindre-verb
@@ -7178,6 +7217,8 @@ proue
 prouve	lx-prouver-verb
 prouvent	lx-prouver-verb
 prouver	
+provence	
+provençal	
 proverbes	lx-proverbe-noun
 providence	
 province	
@@ -7989,6 +8030,7 @@ rimant	lx-rimer-verb
 rime	lx-rimer-verb lx-rime-noun
 rimer	
 rimes	lx-rime-noun lx-rimer-verb
+rimouski	
 ring	
 rings	lx-ring-noun
 rions	lx-rire-verb
@@ -8288,6 +8330,7 @@ sacs	lx-sac-noun
 sage	lx-sage-adj lx-sage-noun
 sages	lx-sage-adj lx-sage-noun
 sagesse	
+saguenay	
 saignant	lx-saignant-adj lx-saigner-verb
 saigne	lx-saigner-verb
 saigner	
@@ -8295,6 +8338,8 @@ saine	lx-sain-adj
 saint	
 saint-jean	
 saint-kitts-et-nevis	
+saint-laurent	
+saint-malo	
 saint-marin	
 saint-vincent-et-les-grenadines	
 sainte	lx-saint-noun
@@ -8434,6 +8479,7 @@ seiche
 seigneur	
 seigneurs	lx-seigneur-noun
 sein	
+seine	
 seize	
 seizième	
 sel	
@@ -8535,6 +8581,7 @@ seuls	lx-seul-adj
 sexe	
 sexes	lx-sexe-noun
 seychelles	
+sherbrooke	
 shoot	
 shooting	
 shoots	lx-shoot-noun
@@ -8868,6 +8915,7 @@ stones	lx-stone-adj
 stop	
 stops	lx-stop-noun
 store	
+strasbourg	
 stratégiques	lx-strategique-adj
 stream	
 stress	
@@ -9063,6 +9111,7 @@ taché	tacher-stain
 tachée	tacher-stain
 tact	
 tadjikistan	
+tadoussac	
 taf	
 taille	lx-taille-noun lx-tailler-verb
 tailler	
@@ -9250,6 +9299,7 @@ touchez	lx-toucher-verb
 touché	lx-toucher-verb touche-moved
 touchée	lx-toucher-verb touche-moved
 toujours	
+toulouse	
 toupet	
 tour	
 tourbillonne	lx-tourbillonner-verb
@@ -9381,6 +9431,7 @@ tristesse
 triton	
 trois	
 trois-pièces	
+trois-rivières	
 troisième	
 trompais	lx-tromper-verb
 trompait	lx-tromper-verb
@@ -9898,6 +9949,7 @@ water	lx-water-noun
 wc	
 web	
 week-end	
+wendake	
 western	
 wifi	
 won	

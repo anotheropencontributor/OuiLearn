@@ -1,5 +1,5 @@
 {
- "version": 36,
+ "version": 37,
  "texts": [
   {
    "id": "texto-de-montreal",
@@ -2560,7 +2560,8 @@
    "topics": [
     "travel",
     "weather",
-    "leisure"
+    "leisure",
+    "places"
    ],
    "questions": [
     {
@@ -5690,7 +5691,8 @@
    ],
    "topics": [
     "travel",
-    "people"
+    "people",
+    "places"
    ],
    "questions": [
     {
@@ -8783,7 +8785,8 @@
    ],
    "topics": [
     "travel",
-    "culture"
+    "culture",
+    "places"
    ],
    "questions": [
     {
@@ -15219,7 +15222,8 @@
    ],
    "topics": [
     "animals",
-    "culture"
+    "culture",
+    "places"
    ],
    "questions": [
     {

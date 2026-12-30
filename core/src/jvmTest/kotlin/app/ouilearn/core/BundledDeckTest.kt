@@ -81,6 +81,21 @@ class BundledDeckTest {
         .filter { it.isNotBlank() && !it.startsWith("#") }.map { it.split('\t') }
         .map { Country(it[1], it[2], it[3], it[4], it[6].split(";").filter(String::isNotBlank).map { name -> name.substringBefore(':').trim() }) }
 
+    /** The rows of tools/topics/places.tsv, which build_topics.py makes the cards of the places from. */
+    private val places = File(dir, "../../../../../tools/topics/places.tsv").readLines()
+        .filter { it.isNotBlank() && !it.startsWith("#") }.map { it.split('\t') }
+        .map { Place("tp-${it[2]}", it[3], it[5], it[6], it[7]) }
+
+    private class Place(val id: String, val name: String, val gender: String, val where: String, val from: String) {
+        val shown get() = when {
+            gender.isEmpty() -> null
+            gender.endsWith("pl") -> "les $name"
+            foldAccents(name).first().lowercaseChar() in "aeiou" -> "l'$name"
+            gender == "m" -> "le $name"
+            else -> "la $name"
+        }
+    }
+
     private class Country(val id: String, val name: String, val gender: String, val preposition: String, val otherNames: List<String>) {
         /** « À Cuba », and « en Israël » and « en Haïti », which have no article either. */
         val hasArticle = preposition != "à" && id != "israel" && id != "haiti"
@@ -775,7 +790,7 @@ class BundledDeckTest {
                 "tp-assemblee-nationale", "tp-senat", "tp-chambre-des-communes", "tp-premier-ministre", "tp-49-3", "tp-moyen-age",
                 "nouvel-an", "saint-valentin", "toussaint", "saint-jean", "mardi-gras", "chandeleur", "aid", "qc-action-de-grace", "pentecote",
                 "coupe-du-monde", "jeux-olympiques",
-            ) + countries.filter { it.hasArticle && Articles.isName(it.name) }.map { it.id },
+            ) + countries.filter { it.hasArticle && Articles.isName(it.name) }.map { it.id } + places.filter { it.shown != null && Articles.isName(it.name) }.map { it.id },
             names,
             "A new noun starting with a capital or a number is shown with le, la or l'; add it here if it is a name",
         )
@@ -907,9 +922,29 @@ class BundledDeckTest {
     }
 
     @Test
+    fun everyPlaceIsShownWithItsArticle() {
+        val byId = all.associateBy { it.id }
+        assertTrue(places.size > 70)
+        assertEquals(places.associate { it.id to it.shown }, places.associate { it.id to Articles.withArticle(byId.getValue(it.id)) })
+        for (place in places.filter { it.where.isNotEmpty() }) {
+            val examples = byId.getValue(place.id).examples.map { it.fr }
+            assertEquals(listOf("Mon cousin vient ${place.from}.", "Ma cousine habite ${place.where}."), examples, place.id)
+            // « Au Havre » and « du Havre » hold the « Le » of the name.
+            val name = place.name.removePrefix("Le ")
+            assertTrue(place.where.endsWith(name) && place.from.endsWith(name), place.id)
+            // « Dans les », « aux », and « des » go with a plural, and « au » and « du » with a masculine or a « Le ».
+            val plural = place.gender.endsWith("pl")
+            assertEquals(plural, Regex("^(aux|dans les|sur les) ").containsMatchIn(place.where), place.id)
+            if (plural) assertTrue(place.from.startsWith("des "), place.id)
+            if (Regex("^(au|dans le) ").containsMatchIn(place.where)) assertTrue(place.gender == "m" || place.name.startsWith("Le "), place.id)
+            if (place.from.startsWith("du ")) assertTrue(place.gender == "m" || place.name.startsWith("Le "), place.id)
+        }
+    }
+
+    @Test
     fun nounsShownWithTheDefiniteArticleExist() {
         // The longer list has a test of its own, below.
-        val names = countries.map { it.id }.toSet()
+        val names = (countries.map { it.id } + places.map { it.id }).toSet()
         val definite = all.filter { Articles.takesDefinite(it) && it.id !in NounsWithoutUn.WITH_LE && it.id !in names }
         val shown = definite.associate { it.id to Articles.withArticle(it) }
         assertEquals(
@@ -1136,7 +1171,8 @@ class BundledDeckTest {
         )
         val alone = all.filter { Articles.takesNone(it) }
         val countries = countries.filterNot { it.hasArticle }.map { it.name }
-        assertEquals((months + others + countries).sorted(), alone.map { it.term }.sorted())
+        val towns = places.filter { it.shown == null }.map { it.name }
+        assertEquals((months + others + countries + towns).sorted(), alone.map { it.term }.sorted())
         for (entry in alone) {
             assertEquals(null, Articles.withArticle(entry), entry.id)
             assertFalse(GenderTrainer.asks(entry, Region.France, emptySet()), "${entry.id} in Le or la")
@@ -1159,6 +1195,8 @@ class BundledDeckTest {
             val articles = when (entry.gender) {
                 Gender.Masculine -> listOf("", "un ", "le ", "du ")
                 Gender.Feminine -> listOf("", "une ", "la ", "de la ")
+                // « Le Havre » has its article already.
+                null -> if (Articles.takesNone(entry) && ' ' in entry.term) listOf("") else listOf("", "des ", "les ")
                 else -> listOf("", "des ", "les ")
             }
             for (article in articles + listOf("l'", "de l'").filter { Articles.hidesGender(entry) }) {
@@ -1181,8 +1219,8 @@ class BundledDeckTest {
 
     @Test
     fun noWordIsInTwoDecks() {
-        // « Le Japon » is the country, « un japon » its porcelain, as « une grenade » is no island.
-        val names = countries.map { it.id }.toSet()
+        // « Le Japon » is the country, « un japon » its porcelain, as « une grenade » is no island and « une manche » no sea.
+        val names = (countries.map { it.id } + places.map { it.id }).toSet()
         // « Écœurant » is sickening everywhere, and high praise in Québec: a card for each, linked in differences.json.
         // So are « un box », a stall, and « la box », the router, and « une lime », a file and the fruit.
         val byTerm = all.filter { it.type == EntryType.Word && it.id !in names && it.id !in setOf("qc-ecoeurant", "box-internet", "qc-lime") }
@@ -1215,7 +1253,7 @@ class BundledDeckTest {
         val repeats = decks.first { it.id == "topics" }.entries
             .flatMap { e ->
                 keys(e.term).mapNotNull { k ->
-                    core[k]?.takeIf { it.pos == null || e.pos == null || it.pos == e.pos }?.let { "${e.id} = ${it.id}" }
+                    core[k]?.takeIf { it.pos == null || e.pos == null || it.pos == e.pos }?.takeIf { Articles.isName(it.term) == Articles.isName(e.term) }?.let { "${e.id} = ${it.id}" }
                 }
             }
         assertTrue(repeats.isEmpty(), "Topic cards that repeat a core entry: $repeats")

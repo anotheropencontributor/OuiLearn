@@ -242,6 +242,7 @@ lx-vendredi-noun
 lx-porter-verb
 lx-soiree-noun
 lx-mauvais-adj
+tp-montreal
 lx-mari-noun
 lx-gauche-noun
 lx-repondre-verb
@@ -435,6 +436,7 @@ lx-salade-noun
 lx-detester-verb
 lx-decembre-noun
 lx-cheveu-noun
+tp-paris
 lx-pharmacie-noun
 lx-manteau-noun
 lx-ouvert-adj
@@ -629,6 +631,7 @@ lx-dessiner-verb
 lx-loisir-noun
 lx-foot-noun
 lx-brosse-noun
+tp-tour-eiffel
 lx-bol-noun
 lx-gant-noun
 lx-ticket-noun

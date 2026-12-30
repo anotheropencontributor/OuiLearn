@@ -1,0 +1,86 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Written for OuiLearn and licensed CC BY-SA 4.0, like the decks it goes into (docs/LICENSING.md).
+
+# The cards of the topic « places », read by build_topics.py: places in France, then in Québec, and the
+# words for their people. docs/CONTENT.md says how they are chosen and written. A place takes the examples
+# « Mon cousin vient de… » and « Ma cousine habite… » from its columns « where » and « from »; a river, a
+# mountain, or a landmark has an example of its own instead, in French and English. "the" stays in English
+# where a sentence needs it. A place that French uses without an article has no gender. « also » has other ways to
+# say « where » or « from » that are right as well.
+# region	kind	id	term	level	gender	where	from	also	english	note	example	example_english
+fr	city	paris	Paris	A1		à Paris	de Paris		Paris	The adjective is « parisien ».		
+fr	city	lyon	Lyon	A2		à Lyon	de Lyon		Lyon	The adjective is « lyonnais ».		
+fr	city	marseille	Marseille	A2		à Marseille	de Marseille		Marseille	The adjective is « marseillais ».		
+fr	city	nice	Nice	A2		à Nice	de Nice		Nice (city)	Said like 'niece', not like the English word 'nice'. The adjective is « niçois », as in « une salade niçoise ».		
+fr	city	bordeaux	Bordeaux	B1		à Bordeaux	de Bordeaux		Bordeaux	The adjective is « bordelais ». Without a capital, « un bordeaux » is a wine and « bordeaux » a dark red.		
+fr	city	toulouse	Toulouse	B1		à Toulouse	de Toulouse		Toulouse	The adjective is « toulousain ».		
+fr	city	strasbourg	Strasbourg	B1		à Strasbourg	de Strasbourg		Strasbourg	The adjective is « strasbourgeois ».		
+fr	city	lille	Lille	B1		à Lille	de Lille		Lille	The ll is said as one l, as in « ville ». The adjective is « lillois ».		
+fr	city	nantes	Nantes	B1		à Nantes	de Nantes		Nantes	The adjective is « nantais ».		
+fr	city	le-havre	Le Havre	B1		au Havre	du Havre		Le Havre	« Le » is part of the name, but it still joins with à and de: « au Havre », « du Havre ». The adjective is « havrais ».		
+fr	city	la-rochelle	La Rochelle	B1		à La Rochelle	de La Rochelle		La Rochelle	« La » is part of the name and never changes. The adjective is « rochelais ».		
+fr	city	saint-malo	Saint-Malo	B2		à Saint-Malo	de Saint-Malo		Saint-Malo	The adjective is « malouin ».		
+fr	region	bretagne	Bretagne	A2	f	en Bretagne	de Bretagne	de la Bretagne	Brittany	The adjective is « breton ». Great Britain is « la Grande-Bretagne ».		
+fr	region	normandie	Normandie	A2	f	en Normandie	de Normandie	de la Normandie	Normandy	The adjective is « normand ».		
+fr	region	provence	Provence	A2	f	en Provence	de Provence	de la Provence	Provence	The adjective is « provençal ».		
+fr	island	corse	Corse	B1	f	en Corse	de Corse	de la Corse	Corsica	An island, but with « en », like a region. The adjective is « corse ».		
+fr	region	alsace	Alsace	B1	f	en Alsace	d'Alsace	de l'Alsace	Alsace	The adjective is « alsacien ».		
+fr	region	cote-d-azur	Côte d'Azur	B1	f	sur la Côte d'Azur	de la Côte d'Azur		the French Riviera; the Côte d'Azur	A coast takes « sur ». Word for word, 'azure coast'. The adjective is « azuréen ».		
+fr	region	ile-de-france	Île-de-France	B1	f	en Île-de-France	d'Île-de-France	de l'Île-de-France	Île-de-France (the region around Paris)	The adjective is « francilien ».		
+fr	region	pays-basque	Pays basque	B2	m	au Pays basque	du Pays basque	dans le Pays basque	the Basque Country	Partly in France and partly in Spain. The adjective is « basque ».		
+fr	region	champagne	Champagne	B2	f	en Champagne	de Champagne	de la Champagne	Champagne (region)	The region is feminine, « la Champagne », and the wine is masculine, « le champagne ». The adjective is « champenois ».		
+fr	island	la-reunion	La Réunion	B1		à La Réunion	de La Réunion	à la Réunion; de la Réunion	Réunion (island)	A French island in the Indian Ocean, and a department of France. « La » is part of the name, though many write « à la Réunion ». The adjective is « réunionnais ».		
+fr	island	martinique	Martinique	B1	f	en Martinique	de Martinique	à la Martinique; de la Martinique	Martinique	A French island in the Caribbean. The adjective is « martiniquais ».		
+fr	island	guadeloupe	Guadeloupe	B1	f	en Guadeloupe	de Guadeloupe	à la Guadeloupe; de la Guadeloupe	Guadeloupe	French islands in the Caribbean, and a department of France. The adjective is « guadeloupéen ».		
+fr	region	guyane	Guyane	B2	f	en Guyane	de Guyane	de la Guyane	French Guiana	A part of France in South America, and not the country « le Guyana ». The adjective is « guyanais ».		
+fr	island	mayotte	Mayotte	B2		à Mayotte	de Mayotte		Mayotte	A French island in the Indian Ocean. It has no article. The adjective is « mahorais ».		
+fr	river	seine	Seine	A2	f				Seine (river)	Rivers have an article: « la Seine ». « Sur la Seine » is on it, and « au bord de la Seine » beside it.	Ma cousine habite près de la Seine.	My cousin lives near the Seine.
+fr	river	loire	Loire	B1	f				Loire (river)	« Sur la Loire » is on the river, and « au bord de la Loire » beside it.	Mon cousin habite au bord de la Loire.	My cousin lives beside the Loire.
+fr	mountain	alpes	Alpes	A2	fpl				Alps	Mountain ranges are mostly plural and take « dans »: « dans les Alpes ». The adjective is « alpin ».	Ma cousine habite dans les Alpes.	My cousin lives in the Alps.
+fr	mountain	pyrenees	Pyrénées	B1	fpl				Pyrenees	« Dans les Pyrénées » is both in and to the Pyrenees. The adjective is « pyrénéen ».	Mon cousin habite dans les Pyrénées.	My cousin lives in the Pyrenees.
+fr	mountain	mont-blanc	mont Blanc	B1	m				Mont Blanc	« Mont » has a small m, because it is the ordinary word for a mountain in a name. With a hyphen, it is in the name of something else: « le tunnel du Mont-Blanc ».	On voit le mont Blanc de la fenêtre.	You can see Mont Blanc from the window.
+fr	river	la-manche	Manche	B1	f				English Channel, Channel	Without a capital, « une manche » is a sleeve.	Ils ont traversé la Manche en ferry.	They crossed the Channel by ferry.
+fr	landmark	tour-eiffel	tour Eiffel	A1	f				Eiffel Tower	« La tour » is a tower. « Le tour » is a turn or a trip around something, as in « le Tour de France ».	Ma cousine a visité la tour Eiffel.	My cousin visited the Eiffel Tower.
+fr	landmark	louvre	Louvre	A2	m				Louvre	Short for « le musée du Louvre ». « Au Louvre » is both in and to the Louvre.	Ma cousine est allée au Louvre.	My cousin went to the Louvre.
+fr	landmark	champs-elysees	Champs-Élysées	A2	mpl				Champs-Élysées	The p is silent, and the s of « Champs » is said like a z: « chan-zélizé ». People often say just « les Champs ».	On se retrouve sur les Champs-Élysées.	We're meeting on the Champs-Élysées.
+fr	landmark	notre-dame	Notre-Dame	B1					Notre-Dame (cathedral)	It has no article: « à Notre-Dame ». Word for word, 'Our Lady'. Many churches have this name, so the one in Paris is « Notre-Dame de Paris ».	Ma cousine a visité Notre-Dame.	My cousin visited Notre-Dame.
+fr	landmark	mont-saint-michel	Mont-Saint-Michel	B1	m				Mont-Saint-Michel	« Au Mont-Saint-Michel » is both in and to the village. The rock itself is written « le mont Saint-Michel ».	Ma cousine est allée au Mont-Saint-Michel.	My cousin went to Mont-Saint-Michel.
+qc	city	montreal	Montréal	A1		à Montréal	de Montréal		Montréal	The t is silent. The adjective is « montréalais ».		
+qc	city	laval	Laval	A2		à Laval	de Laval		Laval	A city beside Montréal. A town in France has the same name, and the adjective is « lavallois » for both. « L'université Laval » is in the city of Québec.		
+qc	city	gatineau	Gatineau	A2		à Gatineau	de Gatineau		Gatineau	The adjective is « gatinois ».		
+qc	city	sherbrooke	Sherbrooke	A2		à Sherbrooke	de Sherbrooke		Sherbrooke	The adjective is « sherbrookois ».		
+qc	city	trois-rivieres	Trois-Rivières	A2		à Trois-Rivières	de Trois-Rivières		Trois-Rivières	Word for word, 'three rivers'. The adjective is « trifluvien ».		
+qc	city	longueuil	Longueuil	B1		à Longueuil	de Longueuil		Longueuil	The end is said like « œil ». The adjective is « longueuillois ».		
+qc	city	saguenay	Saguenay	B1		à Saguenay	de Saguenay		Saguenay	The city has no article: « à Saguenay ». The region and the river have one: « au Saguenay », « sur le Saguenay ». The adjective is « saguenéen ».		
+qc	city	rimouski	Rimouski	B1		à Rimouski	de Rimouski		Rimouski	The adjective is « rimouskois ».		
+qc	city	sept-iles	Sept-Îles	B1		à Sept-Îles	de Sept-Îles		Sept-Îles	Word for word, 'seven islands', but the city has no article. The p is silent, as in « sept ». The adjective is « septilien ».		
+qc	city	val-d-or	Val-d'Or	B1		à Val-d'Or	de Val-d'Or		Val-d'Or	Word for word, 'valley of gold'. The adjective is « valdorien ».		
+qc	city	la-malbaie	La Malbaie	B2		à La Malbaie	de La Malbaie		La Malbaie	« La » is part of the name and never changes. The adjective is « malbéen ».		
+qc	city	tadoussac	Tadoussac	B2		à Tadoussac	de Tadoussac		Tadoussac	The c is said. The adjective is « tadoussacien ».		
+qc	city	wendake	Wendake	B2		à Wendake	de Wendake		Wendake	The community of the Wendat Nation, beside Québec City. The final e is said: « wendaké ». The adjective is « wendat », or « huron-wendat ».		
+qc	city	kuujjuaq	Kuujjuaq	B2		à Kuujjuaq	de Kuujjuaq		Kuujjuaq	An Inuit community in Nunavik. The name is Inuktitut for 'great river'. Someone from there is « Kuujjuamiuq ».		
+qc	region	laurentides	Laurentides	A2	fpl	dans les Laurentides	des Laurentides		the Laurentians	Both the mountains and the region north of Montréal. The adjective is « laurentien ».		
+qc	region	gaspesie	Gaspésie	A2	f	en Gaspésie	de la Gaspésie	de Gaspésie	the Gaspé Peninsula; Gaspésie	The adjective is « gaspésien ». Gaspé is a town there: « à Gaspé ».		
+qc	region	estrie	Estrie	B1	f	en Estrie	de l'Estrie	d'Estrie	Estrie; the Eastern Townships	The official name of the region that is also called « les Cantons-de-l'Est ». The adjective is « estrien ».		
+qc	region	cantons-de-l-est	Cantons-de-l'Est	B1	mpl	dans les Cantons-de-l'Est	des Cantons-de-l'Est		the Eastern Townships	The older name of the region, still used for tourism. Its official name is « l'Estrie ».		
+qc	region	mauricie	Mauricie	B1	f	en Mauricie	de la Mauricie	de Mauricie	Mauricie	The adjective is « mauricien », also the word for Mauritius.		
+qc	region	lac-saint-jean	Lac-Saint-Jean	B1	m	au Lac-Saint-Jean	du Lac-Saint-Jean	dans le Lac-Saint-Jean	Lac-Saint-Jean	The region around the lake. The lake itself is written « le lac Saint-Jean ». The adjective is « jeannois ».		
+qc	region	bas-saint-laurent	Bas-Saint-Laurent	B1	m	dans le Bas-Saint-Laurent	du Bas-Saint-Laurent	au Bas-Saint-Laurent	the Lower St. Lawrence; Bas-Saint-Laurent	Some masculine regions take « dans le », and others « au », as in « au Lac-Saint-Jean ». « Bas » is for the lower part of the river. The adjective is « bas-laurentien ».		
+qc	region	cote-nord	Côte-Nord	B1	f	sur la Côte-Nord	de la Côte-Nord	en Côte-Nord	the Côte-Nord; the North Shore	A coast takes « sur ». The adjective is « nord-côtier ».		
+qc	region	charlevoix	Charlevoix	B1		dans Charlevoix	de Charlevoix	en Charlevoix	Charlevoix	It has no article: « dans Charlevoix », or « en Charlevoix », which is common in tourism. The adjective is « charlevoisien ».		
+qc	island	iles-de-la-madeleine	Îles-de-la-Madeleine	B1	fpl	aux Îles-de-la-Madeleine	des Îles-de-la-Madeleine		the Magdalen Islands; the Îles-de-la-Madeleine	People often say just « les Îles »: « aux Îles ». The adjective is « madelinot ».		
+qc	region	lanaudiere	Lanaudière	B2		dans Lanaudière	de Lanaudière		Lanaudière	It has no article: « dans Lanaudière ». The adjective is « lanaudois ».		
+qc	region	monteregie	Montérégie	B2	f	en Montérégie	de la Montérégie	de Montérégie	Montérégie	The adjective is « montérégien ».		
+qc	region	outaouais	Outaouais	B2	m	en Outaouais	de l'Outaouais	dans l'Outaouais; d'Outaouais	the Outaouais	« Dans l'Outaouais » is right too. The adjective is the same word: « outaouais, outaouaise ».		
+qc	region	abitibi	Abitibi	B2	f	en Abitibi	de l'Abitibi	d'Abitibi; dans l'Abitibi	Abitibi	With its neighbour, it makes up « l'Abitibi-Témiscamingue ». The adjective is « abitibien ».		
+qc	region	nunavik	Nunavik	B2	m	au Nunavik	du Nunavik	dans le Nunavik	Nunavik	The homeland of the Inuit in the north of Québec. « Le Nunavut » is another place, a territory of Canada.		
+qc	river	saint-laurent	Saint-Laurent	A2	m				St. Lawrence (river)	Its full name is « le fleuve Saint-Laurent », and in Québec people often say just « le fleuve ». A « fleuve » is a river that flows into the sea.	Ma cousine habite près du Saint-Laurent.	My cousin lives near the St. Lawrence.
+qc	mountain	mont-royal	mont Royal	A2	m				Mount Royal	The hill in Montréal, which people there call « la montagne ». With a capital and a hyphen, « Mont-Royal » is a town beside it.	On s'est promenés sur le mont Royal.	We went for a walk on Mount Royal.
+qc	island	ile-d-orleans	île d'Orléans	B1	f				Île d'Orléans	« Sur l'île d'Orléans » is both on and to the island. The adjective is « orléanais ».	Mon cousin habite sur l'île d'Orléans.	My cousin lives on Île d'Orléans.
+qc	mountain	rocher-perce	rocher Percé	B1	m				Percé Rock	« Percé » means 'pierced': the rock has a large hole in it. The town beside it is « Percé ».	On a pris une photo du rocher Percé.	We took a photo of Percé Rock.
+qc	landmark	vieux-quebec	Vieux-Québec	A2	m				Old Québec	The oldest part of the city, which takes « dans le ». The plain city name has no article: « à Québec ».	Ma cousine habite dans le Vieux-Québec.	My cousin lives in Old Québec.
+qc	landmark	vieux-montreal	Vieux-Montréal	A2	m				Old Montréal	« Dans le Vieux-Montréal » is both in and to it. The plain city name has no article: « à Montréal ».	On a mangé dans le Vieux-Montréal.	We ate in Old Montréal.
+qc	landmark	chateau-frontenac	Château Frontenac	B1	m				Château Frontenac	A hotel in Québec City. « Château » means 'castle', but it's a common name for a large hotel in Canada too.	On se retrouve devant le Château Frontenac.	We're meeting in front of the Château Frontenac.
+qc	landmark	plaines-d-abraham	plaines d'Abraham	B1	fpl				Plains of Abraham	A park in Québec City. People often say just « les Plaines », with a capital: « sur les Plaines ».	On a fait un pique-nique sur les plaines d'Abraham.	We had a picnic on the Plains of Abraham.

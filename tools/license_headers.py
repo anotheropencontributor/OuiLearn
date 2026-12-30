@@ -63,6 +63,7 @@ CONTENT = {
     "tools/lessons/c1.py": WRITTEN,
     "tools/lessons/c2.py": WRITTEN,
     "tools/topics/data.py": WRITTEN,
+    "tools/topics/places.tsv": WRITTEN,
     "tools/topics/words.tsv": WRITTEN,
     "tools/reading/authors.py": WRITTEN,
     "tools/reading/culture.py": WRITTEN,

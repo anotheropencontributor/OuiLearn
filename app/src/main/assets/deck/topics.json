@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 66,
+ "version": 67,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -8,7 +8,7 @@
    "id": "tp-marraine",
    "type": "word",
    "level": "B1",
-   "place": 2112,
+   "place": 2143,
    "term": "marraine",
    "en": [
     "godmother"
@@ -27,7 +27,7 @@
    "id": "tp-ne",
    "type": "word",
    "level": "A1",
-   "place": 600,
+   "place": 602,
    "term": "né",
    "en": [
     "born"
@@ -48,7 +48,7 @@
    "id": "tp-divorce-adj",
    "type": "word",
    "level": "A1",
-   "place": 544,
+   "place": 546,
    "term": "divorcé",
    "en": [
     "divorced"
@@ -98,7 +98,7 @@
    "id": "tp-grands-parents",
    "type": "word",
    "level": "A1",
-   "place": 262,
+   "place": 263,
    "term": "grands-parents",
    "en": [
     "grandparents"
@@ -166,7 +166,7 @@
    "id": "tp-date-de-naissance",
    "type": "word",
    "level": "A1",
-   "place": 357,
+   "place": 358,
    "term": "date de naissance",
    "en": [
     "date of birth"
@@ -188,7 +188,7 @@
    "id": "tp-numero-de-telephone",
    "type": "word",
    "level": "A1",
-   "place": 265,
+   "place": 266,
    "term": "numéro de téléphone",
    "en": [
     "phone number, telephone number"
@@ -227,10 +227,1761 @@
    ]
   },
   {
+   "id": "tp-paris",
+   "type": "word",
+   "level": "A1",
+   "place": 433,
+   "term": "Paris",
+   "en": [
+    "Paris"
+   ],
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Paris.",
+     "en": "My cousin is from Paris."
+    },
+    {
+     "fr": "Ma cousine habite à Paris.",
+     "en": "My cousin lives in Paris."
+    }
+   ],
+   "notes": "« À Paris » is both in and to Paris. The adjective is « parisien »."
+  },
+  {
+   "id": "tp-lyon",
+   "type": "word",
+   "level": "A2",
+   "place": 1122,
+   "term": "Lyon",
+   "en": [
+    "Lyon"
+   ],
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Lyon.",
+     "en": "My cousin is from Lyon."
+    },
+    {
+     "fr": "Ma cousine habite à Lyon.",
+     "en": "My cousin lives in Lyon."
+    }
+   ],
+   "notes": "« À Lyon » is both in and to Lyon. The adjective is « lyonnais ».",
+   "accept": [
+    "Lyons"
+   ]
+  },
+  {
+   "id": "tp-marseille",
+   "type": "word",
+   "level": "A2",
+   "place": 682,
+   "term": "Marseille",
+   "en": [
+    "Marseille"
+   ],
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Marseille.",
+     "en": "My cousin is from Marseille."
+    },
+    {
+     "fr": "Ma cousine habite à Marseille.",
+     "en": "My cousin lives in Marseille."
+    }
+   ],
+   "notes": "« À Marseille » is both in and to Marseille. The adjective is « marseillais ».",
+   "accept": [
+    "Marseilles"
+   ]
+  },
+  {
+   "id": "tp-nice",
+   "type": "word",
+   "level": "A2",
+   "place": 1232,
+   "term": "Nice",
+   "en": [
+    "Nice (city)"
+   ],
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Nice.",
+     "en": "My cousin is from Nice."
+    },
+    {
+     "fr": "Ma cousine habite à Nice.",
+     "en": "My cousin lives in Nice."
+    }
+   ],
+   "notes": "« À Nice » is both in and to Nice. Said like 'niece', not like the English word 'nice'. The adjective is « niçois », as in « une salade niçoise »."
+  },
+  {
+   "id": "tp-bordeaux",
+   "type": "word",
+   "level": "B1",
+   "place": 1026,
+   "term": "Bordeaux",
+   "en": [
+    "Bordeaux"
+   ],
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Bordeaux.",
+     "en": "My cousin is from Bordeaux."
+    },
+    {
+     "fr": "Ma cousine habite à Bordeaux.",
+     "en": "My cousin lives in Bordeaux."
+    }
+   ],
+   "notes": "« À Bordeaux » is both in and to Bordeaux. The adjective is « bordelais ». Without a capital, « un bordeaux » is a wine and « bordeaux » a dark red."
+  },
+  {
+   "id": "tp-toulouse",
+   "type": "word",
+   "level": "B1",
+   "place": 1292,
+   "term": "Toulouse",
+   "en": [
+    "Toulouse"
+   ],
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Toulouse.",
+     "en": "My cousin is from Toulouse."
+    },
+    {
+     "fr": "Ma cousine habite à Toulouse.",
+     "en": "My cousin lives in Toulouse."
+    }
+   ],
+   "notes": "« À Toulouse » is both in and to Toulouse. The adjective is « toulousain »."
+  },
+  {
+   "id": "tp-strasbourg",
+   "type": "word",
+   "level": "B1",
+   "place": 1482,
+   "term": "Strasbourg",
+   "en": [
+    "Strasbourg"
+   ],
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Strasbourg.",
+     "en": "My cousin is from Strasbourg."
+    },
+    {
+     "fr": "Ma cousine habite à Strasbourg.",
+     "en": "My cousin lives in Strasbourg."
+    }
+   ],
+   "notes": "« À Strasbourg » is both in and to Strasbourg. The adjective is « strasbourgeois »."
+  },
+  {
+   "id": "tp-lille",
+   "type": "word",
+   "level": "B1",
+   "place": 1900,
+   "term": "Lille",
+   "en": [
+    "Lille"
+   ],
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Lille.",
+     "en": "My cousin is from Lille."
+    },
+    {
+     "fr": "Ma cousine habite à Lille.",
+     "en": "My cousin lives in Lille."
+    }
+   ],
+   "notes": "« À Lille » is both in and to Lille. The ll is said as one l, as in « ville ». The adjective is « lillois »."
+  },
+  {
+   "id": "tp-nantes",
+   "type": "word",
+   "level": "B1",
+   "place": 2126,
+   "term": "Nantes",
+   "en": [
+    "Nantes"
+   ],
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Nantes.",
+     "en": "My cousin is from Nantes."
+    },
+    {
+     "fr": "Ma cousine habite à Nantes.",
+     "en": "My cousin lives in Nantes."
+    }
+   ],
+   "notes": "« À Nantes » is both in and to Nantes. The adjective is « nantais »."
+  },
+  {
+   "id": "tp-le-havre",
+   "type": "word",
+   "level": "B1",
+   "place": 2543,
+   "term": "Le Havre",
+   "en": [
+    "Le Havre"
+   ],
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Havre.",
+     "en": "My cousin is from Le Havre."
+    },
+    {
+     "fr": "Ma cousine habite au Havre.",
+     "en": "My cousin lives in Le Havre."
+    }
+   ],
+   "notes": "« Au Havre » is both in and to Le Havre. « Le » is part of the name, but it still joins with à and de: « au Havre », « du Havre ». The adjective is « havrais »."
+  },
+  {
+   "id": "tp-la-rochelle",
+   "type": "word",
+   "level": "B1",
+   "place": 2505,
+   "term": "La Rochelle",
+   "en": [
+    "La Rochelle"
+   ],
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de La Rochelle.",
+     "en": "My cousin is from La Rochelle."
+    },
+    {
+     "fr": "Ma cousine habite à La Rochelle.",
+     "en": "My cousin lives in La Rochelle."
+    }
+   ],
+   "notes": "« À La Rochelle » is both in and to La Rochelle. « La » is part of the name and never changes. The adjective is « rochelais »."
+  },
+  {
+   "id": "tp-saint-malo",
+   "type": "word",
+   "level": "B2",
+   "place": 1316,
+   "term": "Saint-Malo",
+   "en": [
+    "Saint-Malo"
+   ],
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Saint-Malo.",
+     "en": "My cousin is from Saint-Malo."
+    },
+    {
+     "fr": "Ma cousine habite à Saint-Malo.",
+     "en": "My cousin lives in Saint-Malo."
+    }
+   ],
+   "notes": "« À Saint-Malo » is both in and to Saint-Malo. The adjective is « malouin »."
+  },
+  {
+   "id": "tp-bretagne",
+   "type": "word",
+   "level": "A2",
+   "place": 902,
+   "term": "Bretagne",
+   "en": [
+    "Brittany"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Bretagne.",
+     "en": "My cousin is from Brittany."
+    },
+    {
+     "fr": "Ma cousine habite en Bretagne.",
+     "en": "My cousin lives in Brittany."
+    }
+   ],
+   "notes": "« En Bretagne » is both in and to Brittany. The adjective is « breton ». Great Britain is « la Grande-Bretagne »."
+  },
+  {
+   "id": "tp-normandie",
+   "type": "word",
+   "level": "A2",
+   "place": 1342,
+   "term": "Normandie",
+   "en": [
+    "Normandy"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Normandie.",
+     "en": "My cousin is from Normandy."
+    },
+    {
+     "fr": "Ma cousine habite en Normandie.",
+     "en": "My cousin lives in Normandy."
+    }
+   ],
+   "notes": "« En Normandie » is both in and to Normandy. The adjective is « normand »."
+  },
+  {
+   "id": "tp-provence",
+   "type": "word",
+   "level": "A2",
+   "place": 1561,
+   "term": "Provence",
+   "en": [
+    "Provence"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Provence.",
+     "en": "My cousin is from Provence."
+    },
+    {
+     "fr": "Ma cousine habite en Provence.",
+     "en": "My cousin lives in Provence."
+    }
+   ],
+   "notes": "« En Provence » is both in and to Provence. The adjective is « provençal »."
+  },
+  {
+   "id": "tp-corse",
+   "type": "word",
+   "level": "B1",
+   "place": 1102,
+   "term": "Corse",
+   "en": [
+    "Corsica"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Corse.",
+     "en": "My cousin is from Corsica."
+    },
+    {
+     "fr": "Ma cousine habite en Corse.",
+     "en": "My cousin lives in Corsica."
+    }
+   ],
+   "notes": "« En Corse » is both in and to Corsica. An island, but with « en », like a region. The adjective is « corse »."
+  },
+  {
+   "id": "tp-alsace",
+   "type": "word",
+   "level": "B1",
+   "place": 1748,
+   "term": "Alsace",
+   "en": [
+    "Alsace"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient d'Alsace.",
+     "en": "My cousin is from Alsace."
+    },
+    {
+     "fr": "Ma cousine habite en Alsace.",
+     "en": "My cousin lives in Alsace."
+    }
+   ],
+   "notes": "« En Alsace » is both in and to Alsace. The adjective is « alsacien »."
+  },
+  {
+   "id": "tp-cote-d-azur",
+   "type": "word",
+   "level": "B1",
+   "place": 1406,
+   "term": "Côte d'Azur",
+   "en": [
+    "French Riviera",
+    "Côte d'Azur"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de la Côte d'Azur.",
+     "en": "My cousin is from the French Riviera."
+    },
+    {
+     "fr": "Ma cousine habite sur la Côte d'Azur.",
+     "en": "My cousin lives on the French Riviera."
+    }
+   ],
+   "notes": "« Sur la Côte d'Azur » is both on and to the French Riviera. A coast takes « sur ». Word for word, 'azure coast'. The adjective is « azuréen »."
+  },
+  {
+   "id": "tp-ile-de-france",
+   "type": "word",
+   "level": "B1",
+   "place": 1976,
+   "term": "Île-de-France",
+   "en": [
+    "Île-de-France (the region around Paris)"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient d'Île-de-France.",
+     "en": "My cousin is from Île-de-France."
+    },
+    {
+     "fr": "Ma cousine habite en Île-de-France.",
+     "en": "My cousin lives in Île-de-France."
+    }
+   ],
+   "notes": "« En Île-de-France » is both in and to Île-de-France. The adjective is « francilien »."
+  },
+  {
+   "id": "tp-pays-basque",
+   "type": "word",
+   "level": "B2",
+   "place": 824,
+   "term": "Pays basque",
+   "en": [
+    "Basque Country"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Pays basque.",
+     "en": "My cousin is from the Basque Country."
+    },
+    {
+     "fr": "Ma cousine habite au Pays basque.",
+     "en": "My cousin lives in the Basque Country."
+    }
+   ],
+   "notes": "« Au Pays basque » is both in and to the Basque Country. Partly in France and partly in Spain. The adjective is « basque »."
+  },
+  {
+   "id": "tp-champagne",
+   "type": "word",
+   "level": "B2",
+   "place": 988,
+   "term": "Champagne",
+   "en": [
+    "Champagne (region)"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Champagne.",
+     "en": "My cousin is from Champagne."
+    },
+    {
+     "fr": "Ma cousine habite en Champagne.",
+     "en": "My cousin lives in Champagne."
+    }
+   ],
+   "notes": "« En Champagne » is both in and to Champagne. The region is feminine, « la Champagne », and the wine is masculine, « le champagne ». The adjective is « champenois »."
+  },
+  {
+   "id": "tp-la-reunion",
+   "type": "word",
+   "level": "B1",
+   "place": 1558,
+   "term": "La Réunion",
+   "en": [
+    "Réunion (island)"
+   ],
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de La Réunion.",
+     "en": "My cousin is from Réunion."
+    },
+    {
+     "fr": "Ma cousine habite à La Réunion.",
+     "en": "My cousin lives in Réunion."
+    }
+   ],
+   "notes": "« À La Réunion » is both in and to Réunion. A French island in the Indian Ocean, and a department of France. « La » is part of the name, though many write « à la Réunion ». The adjective is « réunionnais ».",
+   "accept": [
+    "La Réunion"
+   ]
+  },
+  {
+   "id": "tp-martinique",
+   "type": "word",
+   "level": "B1",
+   "place": 2202,
+   "term": "Martinique",
+   "en": [
+    "Martinique"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Martinique.",
+     "en": "My cousin is from Martinique."
+    },
+    {
+     "fr": "Ma cousine habite en Martinique.",
+     "en": "My cousin lives in Martinique."
+    }
+   ],
+   "notes": "« En Martinique » is both in and to Martinique. A French island in the Caribbean. The adjective is « martiniquais »."
+  },
+  {
+   "id": "tp-guadeloupe",
+   "type": "word",
+   "level": "B1",
+   "place": 2392,
+   "term": "Guadeloupe",
+   "en": [
+    "Guadeloupe"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Guadeloupe.",
+     "en": "My cousin is from Guadeloupe."
+    },
+    {
+     "fr": "Ma cousine habite en Guadeloupe.",
+     "en": "My cousin lives in Guadeloupe."
+    }
+   ],
+   "notes": "« En Guadeloupe » is both in and to Guadeloupe. French islands in the Caribbean, and a department of France. The adjective is « guadeloupéen »."
+  },
+  {
+   "id": "tp-guyane",
+   "type": "word",
+   "level": "B2",
+   "place": 1152,
+   "term": "Guyane",
+   "en": [
+    "French Guiana"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Guyane.",
+     "en": "My cousin is from French Guiana."
+    },
+    {
+     "fr": "Ma cousine habite en Guyane.",
+     "en": "My cousin lives in French Guiana."
+    }
+   ],
+   "notes": "« En Guyane » is both in and to French Guiana. A part of France in South America, and not the country « le Guyana ». The adjective is « guyanais »."
+  },
+  {
+   "id": "tp-mayotte",
+   "type": "word",
+   "level": "B2",
+   "place": 1562,
+   "term": "Mayotte",
+   "en": [
+    "Mayotte"
+   ],
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Mayotte.",
+     "en": "My cousin is from Mayotte."
+    },
+    {
+     "fr": "Ma cousine habite à Mayotte.",
+     "en": "My cousin lives in Mayotte."
+    }
+   ],
+   "notes": "« À Mayotte » is both in and to Mayotte. A French island in the Indian Ocean. It has no article. The adjective is « mahorais »."
+  },
+  {
+   "id": "tp-seine",
+   "type": "word",
+   "level": "A2",
+   "place": 1012,
+   "term": "Seine",
+   "en": [
+    "Seine (river)"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Ma cousine habite près de la Seine.",
+     "en": "My cousin lives near the Seine."
+    }
+   ],
+   "notes": "Rivers have an article: « la Seine ». « Sur la Seine » is on it, and « au bord de la Seine » beside it."
+  },
+  {
+   "id": "tp-loire",
+   "type": "word",
+   "level": "B1",
+   "place": 1824,
+   "term": "Loire",
+   "en": [
+    "Loire (river)"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin habite au bord de la Loire.",
+     "en": "My cousin lives beside the Loire."
+    }
+   ],
+   "notes": "« Sur la Loire » is on the river, and « au bord de la Loire » beside it."
+  },
+  {
+   "id": "tp-alpes",
+   "type": "word",
+   "level": "A2",
+   "place": 792,
+   "term": "Alpes",
+   "en": [
+    "Alps"
+   ],
+   "gender": "fpl",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Ma cousine habite dans les Alpes.",
+     "en": "My cousin lives in the Alps."
+    }
+   ],
+   "notes": "Mountain ranges are mostly plural and take « dans »: « dans les Alpes ». The adjective is « alpin »."
+  },
+  {
+   "id": "tp-pyrenees",
+   "type": "word",
+   "level": "B1",
+   "place": 2052,
+   "term": "Pyrénées",
+   "en": [
+    "Pyrenees"
+   ],
+   "gender": "fpl",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin habite dans les Pyrénées.",
+     "en": "My cousin lives in the Pyrenees."
+    }
+   ],
+   "notes": "« Dans les Pyrénées » is both in and to the Pyrenees. The adjective is « pyrénéen »."
+  },
+  {
+   "id": "tp-mont-blanc",
+   "type": "word",
+   "level": "B1",
+   "place": 1178,
+   "term": "mont Blanc",
+   "en": [
+    "Mont Blanc"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "On voit le mont Blanc de la fenêtre.",
+     "en": "You can see Mont Blanc from the window."
+    }
+   ],
+   "notes": "« Mont » has a small m, because it is the ordinary word for a mountain in a name. With a hyphen, it is in the name of something else: « le tunnel du Mont-Blanc »."
+  },
+  {
+   "id": "tp-la-manche",
+   "type": "word",
+   "level": "B1",
+   "place": 950,
+   "term": "Manche",
+   "en": [
+    "English Channel, Channel"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Ils ont traversé la Manche en ferry.",
+     "en": "They crossed the Channel by ferry."
+    }
+   ],
+   "notes": "Without a capital, « une manche » is a sleeve."
+  },
+  {
+   "id": "tp-tour-eiffel",
+   "type": "word",
+   "level": "A1",
+   "place": 628,
+   "term": "tour Eiffel",
+   "en": [
+    "Eiffel Tower"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Ma cousine a visité la tour Eiffel.",
+     "en": "My cousin visited the Eiffel Tower."
+    }
+   ],
+   "notes": "« La tour » is a tower. « Le tour » is a turn or a trip around something, as in « le Tour de France »."
+  },
+  {
+   "id": "tp-louvre",
+   "type": "word",
+   "level": "A2",
+   "place": 1451,
+   "term": "Louvre",
+   "en": [
+    "Louvre"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Ma cousine est allée au Louvre.",
+     "en": "My cousin went to the Louvre."
+    }
+   ],
+   "notes": "Short for « le musée du Louvre ». « Au Louvre » is both in and to the Louvre."
+  },
+  {
+   "id": "tp-champs-elysees",
+   "type": "word",
+   "level": "A2",
+   "place": 1671,
+   "term": "Champs-Élysées",
+   "en": [
+    "Champs-Élysées"
+   ],
+   "gender": "mpl",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "On se retrouve sur les Champs-Élysées.",
+     "en": "We're meeting on the Champs-Élysées."
+    }
+   ],
+   "notes": "The p is silent, and the s of « Champs » is said like a z: « chan-zélizé ». People often say just « les Champs »."
+  },
+  {
+   "id": "tp-notre-dame",
+   "type": "word",
+   "level": "B1",
+   "place": 1634,
+   "term": "Notre-Dame",
+   "en": [
+    "Notre-Dame (cathedral)"
+   ],
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Ma cousine a visité Notre-Dame.",
+     "en": "My cousin visited Notre-Dame."
+    }
+   ],
+   "notes": "It has no article: « à Notre-Dame ». Word for word, 'Our Lady'. Many churches have this name, so the one in Paris is « Notre-Dame de Paris »."
+  },
+  {
+   "id": "tp-mont-saint-michel",
+   "type": "word",
+   "level": "B1",
+   "place": 2316,
+   "term": "Mont-Saint-Michel",
+   "en": [
+    "Mont-Saint-Michel"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Ma cousine est allée au Mont-Saint-Michel.",
+     "en": "My cousin went to Mont-Saint-Michel."
+    }
+   ],
+   "notes": "« Au Mont-Saint-Michel » is both in and to the village. The rock itself is written « le mont Saint-Michel »."
+  },
+  {
+   "id": "tp-montreal",
+   "type": "word",
+   "level": "A1",
+   "place": 239,
+   "term": "Montréal",
+   "en": [
+    "Montréal"
+   ],
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Montréal.",
+     "en": "My cousin is from Montréal."
+    },
+    {
+     "fr": "Ma cousine habite à Montréal.",
+     "en": "My cousin lives in Montréal."
+    }
+   ],
+   "notes": "« À Montréal » is both in and to Montréal. The t is silent. The adjective is « montréalais »."
+  },
+  {
+   "id": "tp-laval",
+   "type": "word",
+   "level": "A2",
+   "place": 737,
+   "term": "Laval",
+   "en": [
+    "Laval"
+   ],
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Laval.",
+     "en": "My cousin is from Laval."
+    },
+    {
+     "fr": "Ma cousine habite à Laval.",
+     "en": "My cousin lives in Laval."
+    }
+   ],
+   "notes": "« À Laval » is both in and to Laval. A city beside Montréal. A town in France has the same name, and the adjective is « lavallois » for both. « L'université Laval » is in the city of Québec."
+  },
+  {
+   "id": "tp-gatineau",
+   "type": "word",
+   "level": "A2",
+   "place": 1396,
+   "term": "Gatineau",
+   "en": [
+    "Gatineau"
+   ],
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Gatineau.",
+     "en": "My cousin is from Gatineau."
+    },
+    {
+     "fr": "Ma cousine habite à Gatineau.",
+     "en": "My cousin lives in Gatineau."
+    }
+   ],
+   "notes": "« À Gatineau » is both in and to Gatineau. The adjective is « gatinois »."
+  },
+  {
+   "id": "tp-sherbrooke",
+   "type": "word",
+   "level": "A2",
+   "place": 1287,
+   "term": "Sherbrooke",
+   "en": [
+    "Sherbrooke"
+   ],
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Sherbrooke.",
+     "en": "My cousin is from Sherbrooke."
+    },
+    {
+     "fr": "Ma cousine habite à Sherbrooke.",
+     "en": "My cousin lives in Sherbrooke."
+    }
+   ],
+   "notes": "« À Sherbrooke » is both in and to Sherbrooke. The adjective is « sherbrookois »."
+  },
+  {
+   "id": "tp-trois-rivieres",
+   "type": "word",
+   "level": "A2",
+   "place": 1616,
+   "term": "Trois-Rivières",
+   "en": [
+    "Trois-Rivières"
+   ],
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Trois-Rivières.",
+     "en": "My cousin is from Trois-Rivières."
+    },
+    {
+     "fr": "Ma cousine habite à Trois-Rivières.",
+     "en": "My cousin lives in Trois-Rivières."
+    }
+   ],
+   "notes": "« À Trois-Rivières » is both in and to Trois-Rivières. Word for word, 'three rivers'. The adjective is « trifluvien »."
+  },
+  {
+   "id": "tp-longueuil",
+   "type": "word",
+   "level": "B1",
+   "place": 1596,
+   "term": "Longueuil",
+   "en": [
+    "Longueuil"
+   ],
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Longueuil.",
+     "en": "My cousin is from Longueuil."
+    },
+    {
+     "fr": "Ma cousine habite à Longueuil.",
+     "en": "My cousin lives in Longueuil."
+    }
+   ],
+   "notes": "« À Longueuil » is both in and to Longueuil. The end is said like « œil ». The adjective is « longueuillois »."
+  },
+  {
+   "id": "tp-saguenay",
+   "type": "word",
+   "level": "B1",
+   "place": 1140,
+   "term": "Saguenay",
+   "en": [
+    "Saguenay"
+   ],
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Saguenay.",
+     "en": "My cousin is from Saguenay."
+    },
+    {
+     "fr": "Ma cousine habite à Saguenay.",
+     "en": "My cousin lives in Saguenay."
+    }
+   ],
+   "notes": "« À Saguenay » is both in and to Saguenay. The city has no article: « à Saguenay ». The region and the river have one: « au Saguenay », « sur le Saguenay ». The adjective is « saguenéen »."
+  },
+  {
+   "id": "tp-rimouski",
+   "type": "word",
+   "level": "B1",
+   "place": 988,
+   "term": "Rimouski",
+   "en": [
+    "Rimouski"
+   ],
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Rimouski.",
+     "en": "My cousin is from Rimouski."
+    },
+    {
+     "fr": "Ma cousine habite à Rimouski.",
+     "en": "My cousin lives in Rimouski."
+    }
+   ],
+   "notes": "« À Rimouski » is both in and to Rimouski. The adjective is « rimouskois »."
+  },
+  {
+   "id": "tp-sept-iles",
+   "type": "word",
+   "level": "B1",
+   "place": 2354,
+   "term": "Sept-Îles",
+   "en": [
+    "Sept-Îles"
+   ],
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Sept-Îles.",
+     "en": "My cousin is from Sept-Îles."
+    },
+    {
+     "fr": "Ma cousine habite à Sept-Îles.",
+     "en": "My cousin lives in Sept-Îles."
+    }
+   ],
+   "notes": "« À Sept-Îles » is both in and to Sept-Îles. Word for word, 'seven islands', but the city has no article. The p is silent, as in « sept ». The adjective is « septilien »."
+  },
+  {
+   "id": "tp-val-d-or",
+   "type": "word",
+   "level": "B1",
+   "place": 2467,
+   "term": "Val-d'Or",
+   "en": [
+    "Val-d'Or"
+   ],
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Val-d'Or.",
+     "en": "My cousin is from Val-d'Or."
+    },
+    {
+     "fr": "Ma cousine habite à Val-d'Or.",
+     "en": "My cousin lives in Val-d'Or."
+    }
+   ],
+   "notes": "« À Val-d'Or » is both in and to Val-d'Or. Word for word, 'valley of gold'. The adjective is « valdorien »."
+  },
+  {
+   "id": "tp-la-malbaie",
+   "type": "word",
+   "level": "B2",
+   "place": 1971,
+   "term": "La Malbaie",
+   "en": [
+    "La Malbaie"
+   ],
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de La Malbaie.",
+     "en": "My cousin is from La Malbaie."
+    },
+    {
+     "fr": "Ma cousine habite à La Malbaie.",
+     "en": "My cousin lives in La Malbaie."
+    }
+   ],
+   "notes": "« À La Malbaie » is both in and to La Malbaie. « La » is part of the name and never changes. The adjective is « malbéen »."
+  },
+  {
+   "id": "tp-tadoussac",
+   "type": "word",
+   "level": "B2",
+   "place": 1889,
+   "term": "Tadoussac",
+   "en": [
+    "Tadoussac"
+   ],
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Tadoussac.",
+     "en": "My cousin is from Tadoussac."
+    },
+    {
+     "fr": "Ma cousine habite à Tadoussac.",
+     "en": "My cousin lives in Tadoussac."
+    }
+   ],
+   "notes": "« À Tadoussac » is both in and to Tadoussac. The c is said. The adjective is « tadoussacien »."
+  },
+  {
+   "id": "tp-wendake",
+   "type": "word",
+   "level": "B2",
+   "place": 1070,
+   "term": "Wendake",
+   "en": [
+    "Wendake"
+   ],
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Wendake.",
+     "en": "My cousin is from Wendake."
+    },
+    {
+     "fr": "Ma cousine habite à Wendake.",
+     "en": "My cousin lives in Wendake."
+    }
+   ],
+   "notes": "« À Wendake » is both in and to Wendake. The community of the Wendat Nation, beside Québec City. The final e is said: « wendaké ». The adjective is « wendat », or « huron-wendat »."
+  },
+  {
+   "id": "tp-kuujjuaq",
+   "type": "word",
+   "level": "B2",
+   "place": 1234,
+   "term": "Kuujjuaq",
+   "en": [
+    "Kuujjuaq"
+   ],
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Kuujjuaq.",
+     "en": "My cousin is from Kuujjuaq."
+    },
+    {
+     "fr": "Ma cousine habite à Kuujjuaq.",
+     "en": "My cousin lives in Kuujjuaq."
+    }
+   ],
+   "notes": "« À Kuujjuaq » is both in and to Kuujjuaq. An Inuit community in Nunavik. The name is Inuktitut for 'great river'. Someone from there is « Kuujjuamiuq »."
+  },
+  {
+   "id": "tp-laurentides",
+   "type": "word",
+   "level": "A2",
+   "place": 1177,
+   "term": "Laurentides",
+   "en": [
+    "Laurentians"
+   ],
+   "gender": "fpl",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient des Laurentides.",
+     "en": "My cousin is from the Laurentians."
+    },
+    {
+     "fr": "Ma cousine habite dans les Laurentides.",
+     "en": "My cousin lives in the Laurentians."
+    }
+   ],
+   "notes": "« Dans les Laurentides » is both in and to the Laurentians. Both the mountains and the region north of Montréal. The adjective is « laurentien »."
+  },
+  {
+   "id": "tp-gaspesie",
+   "type": "word",
+   "level": "A2",
+   "place": 957,
+   "term": "Gaspésie",
+   "en": [
+    "Gaspé Peninsula",
+    "Gaspésie"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de la Gaspésie.",
+     "en": "My cousin is from the Gaspé Peninsula."
+    },
+    {
+     "fr": "Ma cousine habite en Gaspésie.",
+     "en": "My cousin lives in the Gaspé Peninsula."
+    }
+   ],
+   "notes": "« En Gaspésie » is both in and to the Gaspé Peninsula. The adjective is « gaspésien ». Gaspé is a town there: « à Gaspé »."
+  },
+  {
+   "id": "tp-estrie",
+   "type": "word",
+   "level": "B1",
+   "place": 1216,
+   "term": "Estrie",
+   "en": [
+    "Estrie",
+    "Eastern Townships"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de l'Estrie.",
+     "en": "My cousin is from Estrie."
+    },
+    {
+     "fr": "Ma cousine habite en Estrie.",
+     "en": "My cousin lives in Estrie."
+    }
+   ],
+   "notes": "« En Estrie » is both in and to Estrie. The official name of the region that is also called « les Cantons-de-l'Est ». The adjective is « estrien »."
+  },
+  {
+   "id": "tp-cantons-de-l-est",
+   "type": "word",
+   "level": "B1",
+   "place": 1254,
+   "term": "Cantons-de-l'Est",
+   "en": [
+    "Eastern Townships"
+   ],
+   "gender": "mpl",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient des Cantons-de-l'Est.",
+     "en": "My cousin is from the Eastern Townships."
+    },
+    {
+     "fr": "Ma cousine habite dans les Cantons-de-l'Est.",
+     "en": "My cousin lives in the Eastern Townships."
+    }
+   ],
+   "notes": "« Dans les Cantons-de-l'Est » is both in and to the Eastern Townships. The older name of the region, still used for tourism. Its official name is « l'Estrie »."
+  },
+  {
+   "id": "tp-mauricie",
+   "type": "word",
+   "level": "B1",
+   "place": 2014,
+   "term": "Mauricie",
+   "en": [
+    "Mauricie"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de la Mauricie.",
+     "en": "My cousin is from Mauricie."
+    },
+    {
+     "fr": "Ma cousine habite en Mauricie.",
+     "en": "My cousin lives in Mauricie."
+    }
+   ],
+   "notes": "« En Mauricie » is both in and to Mauricie. The adjective is « mauricien », also the word for Mauritius."
+  },
+  {
+   "id": "tp-lac-saint-jean",
+   "type": "word",
+   "level": "B1",
+   "place": 1330,
+   "term": "Lac-Saint-Jean",
+   "en": [
+    "Lac-Saint-Jean"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Lac-Saint-Jean.",
+     "en": "My cousin is from Lac-Saint-Jean."
+    },
+    {
+     "fr": "Ma cousine habite au Lac-Saint-Jean.",
+     "en": "My cousin lives in Lac-Saint-Jean."
+    }
+   ],
+   "notes": "« Au Lac-Saint-Jean » is both in and to Lac-Saint-Jean. The region around the lake. The lake itself is written « le lac Saint-Jean ». The adjective is « jeannois »."
+  },
+  {
+   "id": "tp-bas-saint-laurent",
+   "type": "word",
+   "level": "B1",
+   "place": 2278,
+   "term": "Bas-Saint-Laurent",
+   "en": [
+    "Lower St. Lawrence",
+    "Bas-Saint-Laurent"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Bas-Saint-Laurent.",
+     "en": "My cousin is from the Lower St. Lawrence."
+    },
+    {
+     "fr": "Ma cousine habite dans le Bas-Saint-Laurent.",
+     "en": "My cousin lives in the Lower St. Lawrence."
+    }
+   ],
+   "notes": "« Dans le Bas-Saint-Laurent » is both in and to the Lower St. Lawrence. Some masculine regions take « dans le », and others « au », as in « au Lac-Saint-Jean ». « Bas » is for the lower part of the river. The adjective is « bas-laurentien ».",
+   "accept": [
+    "Lower Saint Lawrence",
+    "Lower St Lawrence"
+   ]
+  },
+  {
+   "id": "tp-cote-nord",
+   "type": "word",
+   "level": "B1",
+   "place": 1710,
+   "term": "Côte-Nord",
+   "en": [
+    "Côte-Nord",
+    "North Shore"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de la Côte-Nord.",
+     "en": "My cousin is from the Côte-Nord."
+    },
+    {
+     "fr": "Ma cousine habite sur la Côte-Nord.",
+     "en": "My cousin lives on the Côte-Nord."
+    }
+   ],
+   "notes": "« Sur la Côte-Nord » is both on and to the Côte-Nord. A coast takes « sur ». The adjective is « nord-côtier »."
+  },
+  {
+   "id": "tp-charlevoix",
+   "type": "word",
+   "level": "B1",
+   "place": 1444,
+   "term": "Charlevoix",
+   "en": [
+    "Charlevoix"
+   ],
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Charlevoix.",
+     "en": "My cousin is from Charlevoix."
+    },
+    {
+     "fr": "Ma cousine habite dans Charlevoix.",
+     "en": "My cousin lives in Charlevoix."
+    }
+   ],
+   "notes": "« Dans Charlevoix » is both in and to Charlevoix. It has no article: « dans Charlevoix », or « en Charlevoix », which is common in tourism. The adjective is « charlevoisien »."
+  },
+  {
+   "id": "tp-iles-de-la-madeleine",
+   "type": "word",
+   "level": "B1",
+   "place": 1786,
+   "term": "Îles-de-la-Madeleine",
+   "en": [
+    "Magdalen Islands",
+    "Îles-de-la-Madeleine"
+   ],
+   "gender": "fpl",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient des Îles-de-la-Madeleine.",
+     "en": "My cousin is from the Magdalen Islands."
+    },
+    {
+     "fr": "Ma cousine habite aux Îles-de-la-Madeleine.",
+     "en": "My cousin lives in the Magdalen Islands."
+    }
+   ],
+   "notes": "« Aux Îles-de-la-Madeleine » is both in and to the Magdalen Islands. People often say just « les Îles »: « aux Îles ». The adjective is « madelinot »."
+  },
+  {
+   "id": "tp-lanaudiere",
+   "type": "word",
+   "level": "B2",
+   "place": 1725,
+   "term": "Lanaudière",
+   "en": [
+    "Lanaudière"
+   ],
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Lanaudière.",
+     "en": "My cousin is from Lanaudière."
+    },
+    {
+     "fr": "Ma cousine habite dans Lanaudière.",
+     "en": "My cousin lives in Lanaudière."
+    }
+   ],
+   "notes": "« Dans Lanaudière » is both in and to Lanaudière. It has no article: « dans Lanaudière ». The adjective is « lanaudois »."
+  },
+  {
+   "id": "tp-monteregie",
+   "type": "word",
+   "level": "B2",
+   "place": 1398,
+   "term": "Montérégie",
+   "en": [
+    "Montérégie"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de la Montérégie.",
+     "en": "My cousin is from Montérégie."
+    },
+    {
+     "fr": "Ma cousine habite en Montérégie.",
+     "en": "My cousin lives in Montérégie."
+    }
+   ],
+   "notes": "« En Montérégie » is both in and to Montérégie. The adjective is « montérégien »."
+  },
+  {
+   "id": "tp-outaouais",
+   "type": "word",
+   "level": "B2",
+   "place": 906,
+   "term": "Outaouais",
+   "en": [
+    "Outaouais"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de l'Outaouais.",
+     "en": "My cousin is from the Outaouais."
+    },
+    {
+     "fr": "Ma cousine habite en Outaouais.",
+     "en": "My cousin lives in the Outaouais."
+    }
+   ],
+   "notes": "« En Outaouais » is both in and to the Outaouais. « Dans l'Outaouais » is right too. The adjective is the same word: « outaouais, outaouaise »."
+  },
+  {
+   "id": "tp-abitibi",
+   "type": "word",
+   "level": "B2",
+   "place": 1644,
+   "term": "Abitibi",
+   "en": [
+    "Abitibi"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de l'Abitibi.",
+     "en": "My cousin is from Abitibi."
+    },
+    {
+     "fr": "Ma cousine habite en Abitibi.",
+     "en": "My cousin lives in Abitibi."
+    }
+   ],
+   "notes": "« En Abitibi » is both in and to Abitibi. With its neighbour, it makes up « l'Abitibi-Témiscamingue ». The adjective is « abitibien »."
+  },
+  {
+   "id": "tp-nunavik",
+   "type": "word",
+   "level": "B2",
+   "place": 743,
+   "term": "Nunavik",
+   "en": [
+    "Nunavik"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Nunavik.",
+     "en": "My cousin is from Nunavik."
+    },
+    {
+     "fr": "Ma cousine habite au Nunavik.",
+     "en": "My cousin lives in Nunavik."
+    }
+   ],
+   "notes": "« Au Nunavik » is both in and to Nunavik. The homeland of the Inuit in the north of Québec. « Le Nunavut » is another place, a territory of Canada."
+  },
+  {
+   "id": "tp-saint-laurent",
+   "type": "word",
+   "level": "A2",
+   "place": 627,
+   "term": "Saint-Laurent",
+   "en": [
+    "St. Lawrence (river)"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Ma cousine habite près du Saint-Laurent.",
+     "en": "My cousin lives near the St. Lawrence."
+    }
+   ],
+   "notes": "Its full name is « le fleuve Saint-Laurent », and in Québec people often say just « le fleuve ». A « fleuve » is a river that flows into the sea.",
+   "accept": [
+    "Saint Lawrence",
+    "St Lawrence"
+   ]
+  },
+  {
+   "id": "tp-mont-royal",
+   "type": "word",
+   "level": "A2",
+   "place": 1506,
+   "term": "mont Royal",
+   "en": [
+    "Mount Royal"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "On s'est promenés sur le mont Royal.",
+     "en": "We went for a walk on Mount Royal."
+    }
+   ],
+   "notes": "The hill in Montréal, which people there call « la montagne ». With a capital and a hyphen, « Mont-Royal » is a town beside it.",
+   "accept": [
+    "Mont Royal"
+   ]
+  },
+  {
+   "id": "tp-ile-d-orleans",
+   "type": "word",
+   "level": "B1",
+   "place": 1520,
+   "term": "île d'Orléans",
+   "en": [
+    "Île d'Orléans"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin habite sur l'île d'Orléans.",
+     "en": "My cousin lives on Île d'Orléans."
+    }
+   ],
+   "notes": "« Sur l'île d'Orléans » is both on and to the island. The adjective is « orléanais »."
+  },
+  {
+   "id": "tp-rocher-perce",
+   "type": "word",
+   "level": "B1",
+   "place": 2164,
+   "term": "rocher Percé",
+   "en": [
+    "Percé Rock"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "On a pris une photo du rocher Percé.",
+     "en": "We took a photo of Percé Rock."
+    }
+   ],
+   "notes": "« Percé » means 'pierced': the rock has a large hole in it. The town beside it is « Percé ».",
+   "accept": [
+    "Rocher Percé"
+   ]
+  },
+  {
+   "id": "tp-vieux-quebec",
+   "type": "word",
+   "level": "A2",
+   "place": 1067,
+   "term": "Vieux-Québec",
+   "en": [
+    "Old Québec"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Ma cousine habite dans le Vieux-Québec.",
+     "en": "My cousin lives in Old Québec."
+    }
+   ],
+   "notes": "The oldest part of the city, which takes « dans le ». The plain city name has no article: « à Québec »."
+  },
+  {
+   "id": "tp-vieux-montreal",
+   "type": "word",
+   "level": "A2",
+   "place": 847,
+   "term": "Vieux-Montréal",
+   "en": [
+    "Old Montréal"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "On a mangé dans le Vieux-Montréal.",
+     "en": "We ate in Old Montréal."
+    }
+   ],
+   "notes": "« Dans le Vieux-Montréal » is both in and to it. The plain city name has no article: « à Montréal »."
+  },
+  {
+   "id": "tp-chateau-frontenac",
+   "type": "word",
+   "level": "B1",
+   "place": 1064,
+   "term": "Château Frontenac",
+   "en": [
+    "Château Frontenac"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "On se retrouve devant le Château Frontenac.",
+     "en": "We're meeting in front of the Château Frontenac."
+    }
+   ],
+   "notes": "A hotel in Québec City. « Château » means 'castle', but it's a common name for a large hotel in Canada too."
+  },
+  {
+   "id": "tp-plaines-d-abraham",
+   "type": "word",
+   "level": "B1",
+   "place": 1862,
+   "term": "plaines d'Abraham",
+   "en": [
+    "Plains of Abraham"
+   ],
+   "gender": "fpl",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "On a fait un pique-nique sur les plaines d'Abraham.",
+     "en": "We had a picnic on the Plains of Abraham."
+    }
+   ],
+   "notes": "A park in Québec City. People often say just « les Plaines », with a capital: « sur les Plaines »."
+  },
+  {
+   "id": "tp-lyonnais",
+   "type": "word",
+   "level": "B1",
+   "place": 1368,
+   "term": "lyonnais",
+   "en": [
+    "from Lyon"
+   ],
+   "pos": "adjectif",
+   "examples": [
+    {
+     "fr": "Ma cousine est lyonnaise.",
+     "en": "My cousin is from Lyon."
+    }
+   ],
+   "feminine": [
+    "lyonnaise"
+   ],
+   "accept": [
+    "Lyonnais"
+   ]
+  },
+  {
+   "id": "tp-marseillais",
+   "type": "word",
+   "level": "B1",
+   "place": 1672,
+   "term": "marseillais",
+   "en": [
+    "from Marseille"
+   ],
+   "pos": "adjectif",
+   "examples": [
+    {
+     "fr": "Ma cousine est marseillaise.",
+     "en": "My cousin is from Marseille."
+    }
+   ],
+   "notes": "The French national anthem is « La Marseillaise ».",
+   "feminine": [
+    "marseillaise"
+   ]
+  },
+  {
+   "id": "tp-provencal",
+   "type": "word",
+   "level": "B1",
+   "place": 2240,
+   "term": "provençal",
+   "en": [
+    "from Provence, Provençal"
+   ],
+   "pos": "adjectif",
+   "examples": [
+    {
+     "fr": "Ma cousine est provençale.",
+     "en": "My cousin is from Provence."
+    }
+   ],
+   "feminine": [
+    "provençale"
+   ]
+  },
+  {
+   "id": "tp-gaspesien",
+   "type": "word",
+   "level": "B1",
+   "place": 1938,
+   "term": "gaspésien",
+   "en": [
+    "from the Gaspé Peninsula"
+   ],
+   "pos": "adjectif",
+   "examples": [
+    {
+     "fr": "Ma cousine est gaspésienne.",
+     "en": "My cousin is from the Gaspé Peninsula."
+    }
+   ],
+   "feminine": [
+    "gaspésienne"
+   ]
+  },
+  {
+   "id": "tp-trifluvien",
+   "type": "word",
+   "level": "B2",
+   "place": 1480,
+   "term": "trifluvien",
+   "en": [
+    "from Trois-Rivières"
+   ],
+   "pos": "adjectif",
+   "examples": [
+    {
+     "fr": "Ma cousine est trifluvienne.",
+     "en": "My cousin is from Trois-Rivières."
+    }
+   ],
+   "notes": "From the Latin for 'three rivers'.",
+   "feminine": [
+    "trifluvienne"
+   ]
+  },
+  {
+   "id": "tp-madelinot",
+   "type": "word",
+   "level": "B2",
+   "place": 1807,
+   "term": "madelinot",
+   "en": [
+    "from the Magdalen Islands"
+   ],
+   "pos": "adjectif",
+   "examples": [
+    {
+     "fr": "Mon cousin est madelinot.",
+     "en": "My cousin is from the Magdalen Islands."
+    }
+   ],
+   "notes": "In the feminine, « madelinienne » and « madelinote » are both used.",
+   "feminine": [
+    "madelinienne",
+    "madelinote"
+   ]
+  },
+  {
    "id": "tp-demi-heure",
    "type": "word",
    "level": "A1",
-   "place": 482,
+   "place": 484,
    "term": "demi-heure",
    "en": [
     "half an hour"
@@ -273,7 +2024,7 @@
    "id": "tp-rouge-a-levres",
    "type": "word",
    "level": "B1",
-   "place": 2245,
+   "place": 2280,
    "term": "rouge à lèvres",
    "en": [
     "lipstick"
@@ -292,7 +2043,7 @@
    "id": "tp-clocher",
    "type": "word",
    "level": "B1",
-   "place": 2619,
+   "place": 2660,
    "term": "clocher",
    "en": [
     "bell tower, steeple"
@@ -339,7 +2090,7 @@
    "id": "tp-hotel-de-ville",
    "type": "word",
    "level": "A2",
-   "place": 1027,
+   "place": 1035,
    "term": "hôtel de ville",
    "en": [
     "town hall, city hall"
@@ -364,7 +2115,7 @@
    "id": "tp-soldes",
    "type": "word",
    "level": "A2",
-   "place": 1207,
+   "place": 1218,
    "term": "soldes",
    "en": [
     "the sales"
@@ -387,7 +2138,7 @@
    "id": "tp-baskets",
    "type": "word",
    "level": "A2",
-   "place": 1025,
+   "place": 1033,
    "term": "baskets",
    "en": [
     "trainers (UK), sneakers (US)"
@@ -413,7 +2164,7 @@
    "id": "tp-sandale",
    "type": "word",
    "level": "A2",
-   "place": 1720,
+   "place": 1740,
    "term": "sandale",
    "en": [
     "sandal"
@@ -431,7 +2182,7 @@
    "id": "tp-cordonnier",
    "type": "word",
    "level": "B1",
-   "place": 2628,
+   "place": 2669,
    "term": "cordonnier",
    "en": [
     "shoe repairer, cobbler"
@@ -527,7 +2278,7 @@
    "id": "tp-sac-a-main",
    "type": "word",
    "level": "A2",
-   "place": 1208,
+   "place": 1219,
    "term": "sac à main",
    "en": [
     "handbag (UK), purse (US)"
@@ -654,7 +2405,7 @@
    "id": "tp-boucle-d-oreille",
    "type": "word",
    "level": "B1",
-   "place": 1038,
+   "place": 1041,
    "term": "boucle d'oreille",
    "en": [
     "earring"
@@ -673,7 +2424,7 @@
    "id": "tp-grele",
    "type": "word",
    "level": "B1",
-   "place": 2624,
+   "place": 2665,
    "term": "grêle",
    "en": [
     "hail"
@@ -692,7 +2443,7 @@
    "id": "tp-verglas",
    "type": "word",
    "level": "B1",
-   "place": 1787,
+   "place": 1810,
    "term": "verglas",
    "en": [
     "black ice, glaze"
@@ -721,7 +2472,7 @@
    "id": "tp-impermeable",
    "type": "word",
    "level": "A2",
-   "place": 1545,
+   "place": 1563,
    "term": "imperméable",
    "en": [
     "raincoat"
@@ -796,7 +2547,7 @@
    "id": "tp-pluvieux",
    "type": "word",
    "level": "A2",
-   "place": 1155,
+   "place": 1165,
    "term": "pluvieux",
    "en": [
     "rainy, wet"
@@ -816,7 +2567,7 @@
    "id": "tp-averse",
    "type": "word",
    "level": "B1",
-   "place": 2345,
+   "place": 2382,
    "term": "averse",
    "en": [
     "shower (of rain)"
@@ -838,7 +2589,7 @@
    "id": "tp-orageux",
    "type": "word",
    "level": "B1",
-   "place": 2060,
+   "place": 2090,
    "term": "orageux",
    "en": [
     "stormy, thundery"
@@ -902,7 +2653,7 @@
    "id": "tp-lunettes-de-soleil",
    "type": "word",
    "level": "A2",
-   "place": 667,
+   "place": 668,
    "term": "lunettes de soleil",
    "en": [
     "sunglasses"
@@ -927,7 +2678,7 @@
    "id": "tp-coucher-de-soleil",
    "type": "word",
    "level": "A2",
-   "place": 1543,
+   "place": 1560,
    "term": "coucher de soleil",
    "en": [
     "sunset"
@@ -955,7 +2706,7 @@
    "id": "tp-echecs",
    "type": "word",
    "level": "A2",
-   "place": 1551,
+   "place": 1569,
    "term": "échecs",
    "en": [
     "chess"
@@ -974,7 +2725,7 @@
    "id": "tp-jardinage",
    "type": "word",
    "level": "A2",
-   "place": 1333,
+   "place": 1347,
    "term": "jardinage",
    "en": [
     "gardening"
@@ -1011,7 +2762,7 @@
    "id": "tp-musculation",
    "type": "word",
    "level": "B1",
-   "place": 1814,
+   "place": 1838,
    "term": "musculation",
    "en": [
     "weight training, bodybuilding"
@@ -1040,7 +2791,7 @@
    "id": "tp-tricot",
    "type": "word",
    "level": "B1",
-   "place": 2570,
+   "place": 2611,
    "term": "tricot",
    "en": [
     "knitting",
@@ -1063,7 +2814,7 @@
    "id": "tp-faire-du-sport",
    "type": "expression",
    "level": "A1",
-   "place": 421,
+   "place": 422,
    "term": "faire du sport",
    "en": [
     "to do sport, to exercise"
@@ -1101,7 +2852,7 @@
    "id": "tp-supporter",
    "type": "word",
    "level": "B1",
-   "place": 1844,
+   "place": 1869,
    "term": "supporter",
    "en": [
     "supporter, fan (of a team)"
@@ -1133,7 +2884,7 @@
    "id": "tp-flipper",
    "type": "word",
    "level": "B2",
-   "place": 2048,
+   "place": 2064,
    "term": "flipper",
    "en": [
     "pinball machine",
@@ -1152,7 +2903,7 @@
    "id": "tp-jeu-video",
    "type": "word",
    "level": "A1",
-   "place": 647,
+   "place": 650,
    "term": "jeu vidéo",
    "en": [
     "video game"
@@ -1174,7 +2925,7 @@
    "id": "tp-appareil-photo",
    "type": "word",
    "level": "A2",
-   "place": 680,
+   "place": 681,
    "term": "appareil photo",
    "en": [
     "camera (for photos)"
@@ -1193,7 +2944,7 @@
    "id": "tp-boite-de-nuit",
    "type": "word",
    "level": "B1",
-   "place": 1036,
+   "place": 1039,
    "term": "boîte de nuit",
    "en": [
     "nightclub, club"
@@ -1221,7 +2972,7 @@
    "id": "tp-maillot-de-bain",
    "type": "word",
    "level": "A2",
-   "place": 854,
+   "place": 859,
    "term": "maillot de bain",
    "en": [
     "swimsuit, swimming costume (UK)",
@@ -1266,7 +3017,7 @@
    "id": "tp-costume-de-bain",
    "type": "word",
    "level": "A2",
-   "place": 836,
+   "place": 840,
    "term": "costume de bain",
    "en": [
     "swimsuit, bathing suit",
@@ -1302,7 +3053,7 @@
    "id": "tp-feu-d-artifice",
    "type": "word",
    "level": "A2",
-   "place": 1557,
+   "place": 1575,
    "term": "feu d'artifice",
    "en": [
     "fireworks, firework display"
@@ -1488,7 +3239,7 @@
    "id": "tp-faire-des-heures-sup",
    "type": "expression",
    "level": "B1",
-   "place": 992,
+   "place": 994,
    "term": "faire des heures sup",
    "en": [
     "to work overtime"
@@ -1608,7 +3359,7 @@
    "id": "tp-faire-le-point",
    "type": "expression",
    "level": "B1",
-   "place": 1310,
+   "place": 1320,
    "term": "faire le point",
    "en": [
     "to take stock",
@@ -1657,7 +3408,7 @@
    "id": "tp-je-me-permets-de-vous-relancer",
    "type": "expression",
    "level": "B2",
-   "place": 822,
+   "place": 823,
    "term": "je me permets de vous relancer",
    "en": [
     "I'm following up on my previous message, just a gentle reminder"
@@ -1690,7 +3441,7 @@
    "id": "tp-cordialement",
    "type": "expression",
    "level": "A2",
-   "place": 850,
+   "place": 855,
    "term": "cordialement",
    "en": [
     "kind regards, best regards"
@@ -1787,7 +3538,7 @@
    "id": "tp-compte-rendu",
    "type": "word",
    "level": "B1",
-   "place": 1559,
+   "place": 1576,
    "term": "compte rendu",
    "en": [
     "report",
@@ -1812,7 +3563,7 @@
    "id": "tp-remuneration",
    "type": "word",
    "level": "B2",
-   "place": 821,
+   "place": 822,
    "term": "rémunération",
    "en": [
     "pay",
@@ -1831,7 +3582,7 @@
    "id": "tp-filiale",
    "type": "word",
    "level": "B2",
-   "place": 1656,
+   "place": 1668,
    "term": "filiale",
    "en": [
     "subsidiary (company)"
@@ -1849,7 +3600,7 @@
    "id": "tp-interim",
    "type": "word",
    "level": "B2",
-   "place": 1217,
+   "place": 1223,
    "term": "intérim",
    "en": [
     "temping, temporary agency work",
@@ -1872,7 +3623,7 @@
    "id": "tp-alternance",
    "type": "word",
    "level": "B2",
-   "place": 1589,
+   "place": 1600,
    "term": "alternance",
    "en": [
     "work-study (alternating between school and a company)"
@@ -1896,7 +3647,7 @@
    "id": "tp-motive",
    "type": "word",
    "level": "A2",
-   "place": 1558,
+   "place": 1576,
    "term": "motivé",
    "en": [
     "motivated"
@@ -1916,7 +3667,7 @@
    "id": "tp-polyvalent",
    "type": "word",
    "level": "B2",
-   "place": 1441,
+   "place": 1450,
    "term": "polyvalent",
    "en": [
     "versatile",
@@ -1937,7 +3688,7 @@
    "id": "tp-deleguer",
    "type": "word",
    "level": "B2",
-   "place": 1317,
+   "place": 1325,
    "term": "déléguer",
    "en": [
     "to delegate"
@@ -1954,7 +3705,7 @@
    "id": "tp-anciennete",
    "type": "word",
    "level": "B2",
-   "place": 1518,
+   "place": 1528,
    "term": "ancienneté",
    "en": [
     "seniority, length of service"
@@ -1998,7 +3749,7 @@
    "id": "tp-cotisation",
    "type": "word",
    "level": "B2",
-   "place": 1082,
+   "place": 1087,
    "term": "cotisation",
    "en": [
     "contribution (to social security or a pension)",
@@ -2024,7 +3775,7 @@
    "id": "tp-classeur",
    "type": "word",
    "level": "A2",
-   "place": 1376,
+   "place": 1390,
    "term": "classeur",
    "en": [
     "ring binder",
@@ -2044,7 +3795,7 @@
    "id": "tp-photocopieuse",
    "type": "word",
    "level": "B1",
-   "place": 2376,
+   "place": 2414,
    "term": "photocopieuse",
    "en": [
     "photocopier"
@@ -2075,7 +3826,7 @@
    "id": "tp-homme-d-affaires",
    "type": "word",
    "level": "B1",
-   "place": 1792,
+   "place": 1815,
    "term": "homme d'affaires",
    "en": [
     "businessman, businesswoman"
@@ -2164,7 +3915,7 @@
    "id": "tp-chiffre-d-affaires",
    "type": "word",
    "level": "B2",
-   "place": 1022,
+   "place": 1026,
    "term": "chiffre d'affaires",
    "en": [
     "turnover (UK), revenue (US)"
@@ -2186,7 +3937,7 @@
    "id": "tp-urgences",
    "type": "word",
    "level": "A2",
-   "place": 841,
+   "place": 845,
    "term": "urgences",
    "en": [
     "A&E (UK), emergency room (US)"
@@ -2346,7 +4097,7 @@
    "id": "tp-arret-maladie",
    "type": "word",
    "level": "B1",
-   "place": 1293,
+   "place": 1303,
    "term": "arrêt maladie",
    "en": [
     "sick leave",
@@ -2375,7 +4126,7 @@
    "id": "tp-conge-de-maladie",
    "type": "word",
    "level": "B1",
-   "place": 1276,
+   "place": 1285,
    "term": "congé de maladie",
    "en": [
     "sick leave"
@@ -2608,7 +4359,7 @@
    "id": "tp-prise-de-sang",
    "type": "word",
    "level": "B1",
-   "place": 1023,
+   "place": 1025,
    "term": "prise de sang",
    "en": [
     "blood test"
@@ -2627,7 +4378,7 @@
    "id": "tp-se-casser",
    "type": "expression",
    "level": "A2",
-   "place": 1379,
+   "place": 1393,
    "term": "se casser (le bras, la jambe…)",
    "en": [
     "to break (one's arm, leg…)"
@@ -2668,7 +4419,7 @@
    "id": "tp-angine",
    "type": "word",
    "level": "B1",
-   "place": 2122,
+   "place": 2153,
    "term": "angine",
    "en": [
     "throat infection, tonsillitis, strep throat"
@@ -2687,7 +4438,7 @@
    "id": "tp-entorse",
    "type": "word",
    "level": "B1",
-   "place": 2092,
+   "place": 2122,
    "term": "entorse",
    "en": [
     "sprain"
@@ -2710,7 +4461,7 @@
    "id": "tp-mutuelle",
    "type": "word",
    "level": "B1",
-   "place": 952,
+   "place": 953,
    "term": "mutuelle",
    "en": [
     "top-up health insurance"
@@ -2735,7 +4486,7 @@
    "id": "tp-sage-femme",
    "type": "word",
    "level": "B1",
-   "place": 2126,
+   "place": 2157,
    "term": "sage-femme",
    "en": [
     "midwife"
@@ -2754,7 +4505,7 @@
    "id": "tp-radiographie",
    "type": "word",
    "level": "B1",
-   "place": 1580,
+   "place": 1598,
    "term": "radiographie",
    "en": [
     "X-ray (the exam or the image)"
@@ -2776,7 +4527,7 @@
    "id": "tp-kinesitherapeute",
    "type": "word",
    "level": "B1",
-   "place": 1851,
+   "place": 1876,
    "term": "kinésithérapeute",
    "en": [
     "physiotherapist, physical therapist"
@@ -2807,7 +4558,7 @@
    "id": "tp-ophtalmologue",
    "type": "word",
    "level": "B1",
-   "place": 2378,
+   "place": 2416,
    "term": "ophtalmologue",
    "en": [
     "eye doctor, ophthalmologist"
@@ -2829,7 +4580,7 @@
    "id": "tp-tension-arterielle",
    "type": "word",
    "level": "B2",
-   "place": 1481,
+   "place": 1491,
    "term": "tension artérielle",
    "en": [
     "blood pressure"
@@ -2867,7 +4618,7 @@
    "id": "tp-salle-d-attente",
    "type": "word",
    "level": "A2",
-   "place": 668,
+   "place": 669,
    "term": "salle d'attente",
    "en": [
     "waiting room"
@@ -2886,7 +4637,7 @@
    "id": "tp-crise-cardiaque",
    "type": "word",
    "level": "B1",
-   "place": 987,
+   "place": 989,
    "term": "crise cardiaque",
    "en": [
     "heart attack"
@@ -2912,7 +4663,7 @@
    "id": "tp-effet-secondaire",
    "type": "word",
    "level": "B1",
-   "place": 1566,
+   "place": 1583,
    "term": "effet secondaire",
    "en": [
     "side effect"
@@ -2937,7 +4688,7 @@
    "id": "tp-fauteuil-roulant",
    "type": "word",
    "level": "B1",
-   "place": 1594,
+   "place": 1612,
    "term": "fauteuil roulant",
    "en": [
     "wheelchair"
@@ -2985,7 +4736,7 @@
    "id": "tp-composter",
    "type": "expression",
    "level": "B1",
-   "place": 2536,
+   "place": 2577,
    "term": "composter son billet",
    "en": [
     "to validate one's ticket"
@@ -3054,7 +4805,7 @@
    "id": "tp-faire-escale",
    "type": "expression",
    "level": "B1",
-   "place": 2327,
+   "place": 2364,
    "term": "faire escale",
    "en": [
     "to stop over, to have a layover"
@@ -3081,7 +4832,7 @@
    "id": "tp-enregistrer-bagages",
    "type": "expression",
    "level": "B1",
-   "place": 1829,
+   "place": 1853,
    "term": "enregistrer ses bagages",
    "en": [
     "to check in one's luggage"
@@ -3112,7 +4863,7 @@
    "id": "tp-faire-du-stop",
    "type": "expression",
    "level": "B1",
-   "place": 2368,
+   "place": 2406,
    "term": "faire du stop",
    "en": [
     "to hitchhike"
@@ -3190,7 +4941,7 @@
    "id": "tp-tout-droit",
    "type": "expression",
    "level": "A1",
-   "place": 321,
+   "place": 322,
    "term": "tout droit",
    "en": [
     "straight ahead, straight on"
@@ -3245,7 +4996,7 @@
    "id": "tp-escale",
    "type": "word",
    "level": "B1",
-   "place": 1551,
+   "place": 1568,
    "term": "escale",
    "en": [
     "stopover, layover"
@@ -3267,7 +5018,7 @@
    "id": "tp-tramway",
    "type": "word",
    "level": "A2",
-   "place": 1021,
+   "place": 1029,
    "term": "tramway",
    "en": [
     "tram (UK), streetcar (US)"
@@ -3291,7 +5042,7 @@
    "id": "tp-peage",
    "type": "word",
    "level": "B1",
-   "place": 1316,
+   "place": 1326,
    "term": "péage",
    "en": [
     "toll",
@@ -3310,7 +5061,7 @@
    "id": "tp-pieton",
    "type": "word",
    "level": "A2",
-   "place": 1541,
+   "place": 1558,
    "term": "piéton",
    "en": [
     "pedestrian"
@@ -3331,7 +5082,7 @@
    "id": "tp-rond-point",
    "type": "word",
    "level": "A2",
-   "place": 952,
+   "place": 959,
    "term": "rond-point",
    "en": [
     "roundabout (UK), traffic circle (US)"
@@ -3349,7 +5100,7 @@
    "id": "tp-sac-a-dos",
    "type": "word",
    "level": "A2",
-   "place": 818,
+   "place": 822,
    "term": "sac à dos",
    "en": [
     "backpack, rucksack (UK)"
@@ -3371,7 +5122,7 @@
    "id": "tp-creme-solaire",
    "type": "word",
    "level": "A2",
-   "place": 1018,
+   "place": 1026,
    "term": "crème solaire",
    "en": [
     "sun cream, sunscreen"
@@ -3401,7 +5152,7 @@
    "id": "tp-carte-postale",
    "type": "word",
    "level": "A2",
-   "place": 632,
+   "place": 633,
    "term": "carte postale",
    "en": [
     "postcard"
@@ -3420,7 +5171,7 @@
    "id": "tp-permis-de-conduire",
    "type": "word",
    "level": "A2",
-   "place": 663,
+   "place": 664,
    "term": "permis de conduire",
    "en": [
     "driving licence, driver's licence"
@@ -3492,7 +5243,7 @@
    "id": "tp-piste-cyclable",
    "type": "word",
    "level": "A2",
-   "place": 1510,
+   "place": 1527,
    "term": "piste cyclable",
    "en": [
     "cycle path, bike path, cycle lane"
@@ -3518,7 +5269,7 @@
    "id": "tp-agence-de-voyages",
    "type": "word",
    "level": "A2",
-   "place": 1355,
+   "place": 1369,
    "term": "agence de voyages",
    "en": [
     "travel agency, travel agent's"
@@ -3541,7 +5292,7 @@
    "id": "tp-auberge-de-jeunesse",
    "type": "word",
    "level": "A2",
-   "place": 1305,
+   "place": 1318,
    "term": "auberge de jeunesse",
    "en": [
     "youth hostel"
@@ -3563,7 +5314,7 @@
    "id": "tp-office-de-tourisme",
    "type": "word",
    "level": "A2",
-   "place": 1184,
+   "place": 1195,
    "term": "office de tourisme",
    "en": [
     "tourist office"
@@ -3595,7 +5346,7 @@
    "id": "tp-chemin-de-fer",
    "type": "word",
    "level": "B1",
-   "place": 2631,
+   "place": 2672,
    "term": "chemin de fer",
    "en": [
     "railway (UK), railroad (US)"
@@ -3639,7 +5390,7 @@
    "id": "tp-chips",
    "type": "word",
    "level": "A2",
-   "place": 858,
+   "place": 863,
    "term": "chips",
    "en": [
     "crisps (UK), potato chips (US)"
@@ -3670,7 +5421,7 @@
    "id": "tp-cafetiere",
    "type": "word",
    "level": "A2",
-   "place": 1561,
+   "place": 1579,
    "term": "cafetière",
    "en": [
     "coffee maker",
@@ -3693,7 +5444,7 @@
    "id": "tp-a-point",
    "type": "expression",
    "level": "A2",
-   "place": 1564,
+   "place": 1582,
    "term": "à point",
    "en": [
     "medium (steak)"
@@ -3723,7 +5474,7 @@
    "id": "tp-faire-les-courses",
    "type": "expression",
    "level": "A1",
-   "place": 264,
+   "place": 265,
    "term": "faire les courses",
    "en": [
     "to do the shopping, to go grocery shopping"
@@ -3765,7 +5516,7 @@
    "id": "tp-avoir-un-petit-creux",
    "type": "expression",
    "level": "B1",
-   "place": 1035,
+   "place": 1038,
    "term": "avoir un petit creux",
    "en": [
     "to feel a bit peckish (UK), to feel a bit hungry"
@@ -3801,7 +5552,7 @@
    "id": "tp-faire-revenir",
    "type": "expression",
    "level": "B2",
-   "place": 1241,
+   "place": 1248,
    "term": "faire revenir",
    "en": [
     "to brown",
@@ -3832,7 +5583,7 @@
    "id": "tp-a-emporter",
    "type": "expression",
    "level": "A2",
-   "place": 1181,
+   "place": 1192,
    "term": "à emporter",
    "en": [
     "to take away (UK), to go (US, of food)"
@@ -3875,7 +5626,7 @@
    "id": "tp-pour-emporter",
    "type": "expression",
    "level": "A2",
-   "place": 1190,
+   "place": 1201,
    "term": "pour emporter",
    "en": [
     "to take away (UK), to go (US, of food)"
@@ -3917,7 +5668,7 @@
    "id": "tp-se-regaler",
    "type": "expression",
    "level": "B1",
-   "place": 1254,
+   "place": 1263,
    "term": "se régaler",
    "en": [
     "to really enjoy one's food",
@@ -3982,7 +5733,7 @@
    "id": "tp-saucisson",
    "type": "word",
    "level": "A2",
-   "place": 1737,
+   "place": 1757,
    "term": "saucisson",
    "en": [
     "dry-cured sausage"
@@ -4005,7 +5756,7 @@
    "id": "tp-sale",
    "type": "word",
    "level": "A2",
-   "place": 1201,
+   "place": 1212,
    "term": "salé",
    "en": [
     "salty",
@@ -4034,7 +5785,7 @@
    "id": "tp-cuillere",
    "type": "word",
    "level": "A1",
-   "place": 438,
+   "place": 440,
    "term": "cuillère",
    "en": [
     "spoon"
@@ -4056,7 +5807,7 @@
    "id": "tp-petits-pois",
    "type": "word",
    "level": "A2",
-   "place": 1387,
+   "place": 1402,
    "term": "petits pois",
    "en": [
     "peas"
@@ -4078,7 +5829,7 @@
    "id": "tp-peche-fruit",
    "type": "word",
    "level": "A2",
-   "place": 1212,
+   "place": 1223,
    "term": "pêche",
    "en": [
     "peach",
@@ -4098,7 +5849,7 @@
    "id": "tp-vegan",
    "type": "word",
    "level": "B1",
-   "place": 1304,
+   "place": 1314,
    "term": "végan",
    "en": [
     "vegan"
@@ -4123,7 +5874,7 @@
    "id": "tp-pomme-de-terre",
    "type": "word",
    "level": "A1",
-   "place": 549,
+   "place": 551,
    "term": "pomme de terre",
    "en": [
     "potato"
@@ -4154,7 +5905,7 @@
    "id": "tp-haricot-vert",
    "type": "word",
    "level": "A2",
-   "place": 1378,
+   "place": 1392,
    "term": "haricot vert",
    "en": [
     "green bean"
@@ -4211,7 +5962,7 @@
    "id": "tp-fruits-de-mer",
    "type": "word",
    "level": "A2",
-   "place": 1033,
+   "place": 1041,
    "term": "fruits de mer",
    "en": [
     "seafood"
@@ -4233,7 +5984,7 @@
    "id": "tp-beurre-d-arachide",
    "type": "word",
    "level": "B1",
-   "place": 1547,
+   "place": 1564,
    "term": "beurre d'arachide",
    "en": [
     "peanut butter"
@@ -4261,7 +6012,7 @@
    "id": "tp-beurre-de-cacahuete",
    "type": "word",
    "level": "B1",
-   "place": 1565,
+   "place": 1582,
    "term": "beurre de cacahuète",
    "en": [
     "peanut butter"
@@ -4290,7 +6041,7 @@
    "id": "tp-micro-ondes",
    "type": "word",
    "level": "A2",
-   "place": 1205,
+   "place": 1216,
    "term": "micro-ondes",
    "en": [
     "microwave (oven)"
@@ -4309,7 +6060,7 @@
    "id": "tp-salle-de-bains",
    "type": "word",
    "level": "A1",
-   "place": 422,
+   "place": 423,
    "term": "salle de bains",
    "en": [
     "bathroom"
@@ -4334,7 +6085,7 @@
    "id": "tp-meuble",
    "type": "word",
    "level": "B1",
-   "place": 1030,
+   "place": 1033,
    "term": "meublé",
    "en": [
     "furnished"
@@ -4380,7 +6131,7 @@
    "id": "tp-charges",
    "type": "word",
    "level": "B1",
-   "place": 1001,
+   "place": 1003,
    "term": "charges",
    "en": [
     "service charges",
@@ -4427,7 +6178,7 @@
    "id": "tp-etat-des-lieux",
    "type": "word",
    "level": "B2",
-   "place": 984,
+   "place": 987,
    "term": "état des lieux",
    "en": [
     "inventory (inspection of a rented home on moving in or out)",
@@ -4454,7 +6205,7 @@
    "id": "tp-trois-pieces",
    "type": "word",
    "level": "B1",
-   "place": 1554,
+   "place": 1571,
    "term": "trois-pièces",
    "en": [
     "two-bedroom flat (UK), two-bedroom apartment (three main rooms)"
@@ -4487,7 +6238,7 @@
    "id": "tp-quatre-et-demie",
    "type": "word",
    "level": "B1",
-   "place": 1456,
+   "place": 1470,
    "term": "quatre et demie",
    "en": [
     "two-bedroom flat (UK), two-bedroom apartment"
@@ -4581,7 +6332,7 @@
    "id": "tp-etagere",
    "type": "word",
    "level": "A2",
-   "place": 1383,
+   "place": 1398,
    "term": "étagère",
    "en": [
     "shelf",
@@ -4604,7 +6355,7 @@
    "id": "tp-electricien",
    "type": "word",
    "level": "A2",
-   "place": 1721,
+   "place": 1741,
    "term": "électricien",
    "en": [
     "electrician"
@@ -4625,7 +6376,7 @@
    "id": "tp-salle-a-manger",
    "type": "word",
    "level": "A1",
-   "place": 650,
+   "place": 653,
    "term": "salle à manger",
    "en": [
     "dining room"
@@ -4644,7 +6395,7 @@
    "id": "tp-boite-aux-lettres",
    "type": "word",
    "level": "A2",
-   "place": 1005,
+   "place": 1013,
    "term": "boîte aux lettres",
    "en": [
     "letterbox (UK), mailbox (US, at home)",
@@ -4674,7 +6425,7 @@
    "id": "tp-machine-a-laver",
    "type": "word",
    "level": "A2",
-   "place": 1030,
+   "place": 1038,
    "term": "machine à laver",
    "en": [
     "washing machine"
@@ -4710,7 +6461,7 @@
    "id": "tp-femme-de-menage",
    "type": "word",
    "level": "B1",
-   "place": 1017,
+   "place": 1019,
    "term": "femme de ménage",
    "en": [
     "cleaner (UK), cleaning lady"
@@ -4760,7 +6511,7 @@
    "id": "tp-lampe-de-poche",
    "type": "word",
    "level": "B1",
-   "place": 1312,
+   "place": 1322,
    "term": "lampe de poche",
    "en": [
     "torch (UK), flashlight (US)"
@@ -4785,7 +6536,7 @@
    "id": "tp-carte-bancaire",
    "type": "word",
    "level": "A2",
-   "place": 1186,
+   "place": 1197,
    "term": "carte bancaire",
    "en": [
     "bank card",
@@ -4856,7 +6607,7 @@
    "id": "tp-virement",
    "type": "word",
    "level": "B1",
-   "place": 1303,
+   "place": 1313,
    "term": "virement",
    "en": [
     "bank transfer"
@@ -4880,7 +6631,7 @@
    "id": "tp-fin-du-mois",
    "type": "expression",
    "level": "B2",
-   "place": 1489,
+   "place": 1499,
    "term": "avoir du mal à boucler les fins de mois",
    "en": [
     "to struggle to make ends meet"
@@ -4917,7 +6668,7 @@
    "id": "tp-faire-des-economies",
    "type": "expression",
    "level": "A2",
-   "place": 1328,
+   "place": 1341,
    "term": "faire des économies",
    "en": [
     "to save money"
@@ -4983,7 +6734,7 @@
    "id": "tp-decouvert",
    "type": "expression",
    "level": "B2",
-   "place": 1038,
+   "place": 1042,
    "term": "être à découvert",
    "en": [
     "to be overdrawn"
@@ -5018,7 +6769,7 @@
    "id": "tp-rib",
    "type": "word",
    "level": "B1",
-   "place": 2386,
+   "place": 2424,
    "term": "RIB",
    "en": [
     "bank details (account and IBAN)"
@@ -5039,7 +6790,7 @@
    "id": "tp-trente-sous",
    "type": "word",
    "level": "B1",
-   "place": 2582,
+   "place": 2623,
    "term": "trente-sous",
    "en": [
     "quarter (25-cent coin)"
@@ -5198,7 +6949,7 @@
    "id": "tp-piece-d-identite",
    "type": "word",
    "level": "A2",
-   "place": 682,
+   "place": 684,
    "term": "pièce d'identité",
    "en": [
     "ID",
@@ -5276,7 +7027,7 @@
    "id": "tp-paperasse",
    "type": "word",
    "level": "B2",
-   "place": 809,
+   "place": 810,
    "term": "paperasse",
    "en": [
     "paperwork",
@@ -5395,7 +7146,7 @@
    "id": "tp-nationalite",
    "type": "word",
    "level": "A1",
-   "place": 375,
+   "place": 376,
    "term": "nationalité",
    "en": [
     "nationality, citizenship"
@@ -5573,7 +7324,7 @@
    "id": "tp-reseaux-sociaux",
    "type": "word",
    "level": "A2",
-   "place": 844,
+   "place": 849,
    "term": "réseaux sociaux",
    "en": [
     "social media"
@@ -5625,7 +7376,7 @@
    "id": "tp-planter",
    "type": "word",
    "level": "B1",
-   "place": 2064,
+   "place": 2094,
    "term": "planter (ordinateur, appli)",
    "en": [
     "to crash (computer, app)"
@@ -5658,7 +7409,7 @@
    "id": "tp-cliquer-sur",
    "type": "construction",
    "level": "A2",
-   "place": 1022,
+   "place": 1030,
    "term": "cliquer sur",
    "en": [
     "to click on"
@@ -5681,7 +7432,7 @@
    "id": "tp-wifi",
    "type": "word",
    "level": "A1",
-   "place": 599,
+   "place": 601,
    "term": "wifi",
    "en": [
     "Wi-Fi"
@@ -5722,7 +7473,7 @@
    "id": "tp-informaticien",
    "type": "word",
    "level": "B1",
-   "place": 1013,
+   "place": 1015,
    "term": "informaticien",
    "en": [
     "IT specialist, computer scientist"
@@ -5748,7 +7499,7 @@
    "id": "tp-cle-usb",
    "type": "word",
    "level": "A2",
-   "place": 1373,
+   "place": 1387,
    "term": "clé USB",
    "en": [
     "USB stick, flash drive"
@@ -5790,7 +7541,7 @@
    "id": "tp-moteur-de-recherche",
    "type": "word",
    "level": "B1",
-   "place": 1246,
+   "place": 1255,
    "term": "moteur de recherche",
    "en": [
     "search engine"
@@ -5809,7 +7560,7 @@
    "id": "tp-secheresse",
    "type": "word",
    "level": "B1",
-   "place": 1822,
+   "place": 1846,
    "term": "sécheresse",
    "en": [
     "drought"
@@ -5850,7 +7601,7 @@
    "id": "tp-gaz-a-effet-de-serre",
    "type": "word",
    "level": "B2",
-   "place": 795,
+   "place": 796,
    "term": "gaz à effet de serre",
    "en": [
     "greenhouse gases"
@@ -5926,7 +7677,7 @@
    "id": "tp-empreinte-carbone",
    "type": "word",
    "level": "B2",
-   "place": 1153,
+   "place": 1159,
    "term": "empreinte carbone",
    "en": [
     "carbon footprint"
@@ -5945,7 +7696,7 @@
    "id": "tp-transition-ecologique",
    "type": "word",
    "level": "B2",
-   "place": 754,
+   "place": 755,
    "term": "transition écologique",
    "en": [
     "green transition, ecological transition"
@@ -5986,7 +7737,7 @@
    "id": "tp-noyer",
    "type": "word",
    "level": "B2",
-   "place": 1897,
+   "place": 1912,
    "term": "noyer",
    "en": [
     "walnut tree",
@@ -6005,7 +7756,7 @@
    "id": "tp-pecher",
    "type": "word",
    "level": "B2",
-   "place": 2000,
+   "place": 2016,
    "term": "pêcher",
    "en": [
     "peach tree"
@@ -6079,7 +7830,7 @@
    "id": "tp-tremblement-de-terre",
    "type": "word",
    "level": "B1",
-   "place": 1039,
+   "place": 1042,
    "term": "tremblement de terre",
    "en": [
     "earthquake"
@@ -6107,7 +7858,7 @@
    "id": "tp-eau-potable",
    "type": "word",
    "level": "B1",
-   "place": 1309,
+   "place": 1319,
    "term": "eau potable",
    "en": [
     "drinking water"
@@ -6148,7 +7899,7 @@
    "id": "tp-animal-de-compagnie",
    "type": "word",
    "level": "A2",
-   "place": 648,
+   "place": 649,
    "term": "animal de compagnie",
    "en": [
     "pet"
@@ -6194,7 +7945,7 @@
    "id": "tp-la-gauche",
    "type": "word",
    "level": "B1",
-   "place": 1860,
+   "place": 1885,
    "term": "gauche (politique)",
    "en": [
     "the left (politics)"
@@ -6220,7 +7971,7 @@
    "id": "tp-la-droite",
    "type": "word",
    "level": "B1",
-   "place": 2364,
+   "place": 2402,
    "term": "droite (politique)",
    "en": [
     "the right (politics)"
@@ -6246,7 +7997,7 @@
    "id": "tp-mener-campagne",
    "type": "expression",
    "level": "B2",
-   "place": 943,
+   "place": 946,
    "term": "faire campagne",
    "en": [
     "to campaign"
@@ -6302,7 +8053,7 @@
    "id": "tp-prendre-position",
    "type": "expression",
    "level": "B2",
-   "place": 1035,
+   "place": 1039,
    "term": "prendre position",
    "en": [
     "to take a stand"
@@ -6331,7 +8082,7 @@
    "id": "tp-descendre-dans-la-rue",
    "type": "expression",
    "level": "B2",
-   "place": 1547,
+   "place": 1557,
    "term": "descendre dans la rue",
    "en": [
     "to take to the streets"
@@ -6384,7 +8135,7 @@
    "id": "tp-faire-la-une",
    "type": "expression",
    "level": "B2",
-   "place": 1490,
+   "place": 1500,
    "term": "faire la une",
    "en": [
     "to make the headlines"
@@ -6413,7 +8164,7 @@
    "id": "tp-abstention",
    "type": "word",
    "level": "B2",
-   "place": 1670,
+   "place": 1682,
    "term": "abstention",
    "en": [
     "abstention",
@@ -6437,7 +8188,7 @@
    "id": "tp-assemblee-nationale",
    "type": "word",
    "level": "B2",
-   "place": 1258,
+   "place": 1265,
    "term": "Assemblée nationale",
    "en": [
     "National Assembly"
@@ -6456,7 +8207,7 @@
    "id": "tp-senat",
    "type": "word",
    "level": "B2",
-   "place": 1581,
+   "place": 1592,
    "term": "Sénat",
    "en": [
     "Senate"
@@ -6475,7 +8226,7 @@
    "id": "tp-chambre-des-communes",
    "type": "word",
    "level": "B2",
-   "place": 1171,
+   "place": 1177,
    "term": "Chambre des communes",
    "en": [
     "House of Commons (Canada)"
@@ -6505,7 +8256,7 @@
    "id": "tp-circonscription",
    "type": "word",
    "level": "B2",
-   "place": 1649,
+   "place": 1661,
    "term": "circonscription",
    "en": [
     "constituency (UK), electoral district (US), riding (Canada)"
@@ -6534,7 +8285,7 @@
    "id": "tp-premier-ministre",
    "type": "word",
    "level": "B1",
-   "place": 1259,
+   "place": 1268,
    "term": "Premier ministre",
    "en": [
     "Prime Minister",
@@ -6557,7 +8308,7 @@
    "id": "tp-president-republique",
    "type": "word",
    "level": "B1",
-   "place": 1863,
+   "place": 1888,
    "term": "président de la République",
    "en": [
     "President (of France)"
@@ -6679,7 +8430,7 @@
    "id": "tp-scrutin",
    "type": "word",
    "level": "B2",
-   "place": 1085,
+   "place": 1090,
    "term": "scrutin",
    "en": [
     "ballot, vote",
@@ -6699,7 +8450,7 @@
    "id": "tp-legislatives",
    "type": "word",
    "level": "B2",
-   "place": 1616,
+   "place": 1627,
    "term": "législatives",
    "en": [
     "parliamentary elections"
@@ -6796,7 +8547,7 @@
    "id": "tp-referendum",
    "type": "word",
    "level": "B2",
-   "place": 1005,
+   "place": 1009,
    "term": "référendum",
    "en": [
     "referendum"
@@ -6814,7 +8565,7 @@
    "id": "tp-souverainiste",
    "type": "word",
    "level": "B2",
-   "place": 1839,
+   "place": 1853,
    "term": "souverainiste",
    "en": [
     "sovereigntist (in favour of Québec independence)"
@@ -6844,7 +8595,7 @@
    "id": "tp-mairesse",
    "type": "word",
    "level": "A2",
-   "place": 1200,
+   "place": 1211,
    "term": "mairesse",
    "en": [
     "mayor (woman)"
@@ -7038,7 +8789,7 @@
    "id": "tp-se-reconcilier",
    "type": "expression",
    "level": "B2",
-   "place": 1272,
+   "place": 1279,
    "term": "se réconcilier",
    "en": [
     "to make up, to be reconciled"
@@ -7173,7 +8924,7 @@
    "id": "tp-belle-soeur",
    "type": "word",
    "level": "A2",
-   "place": 1381,
+   "place": 1395,
    "term": "belle-sœur",
    "en": [
     "sister-in-law"
@@ -7192,7 +8943,7 @@
    "id": "tp-grand-maman",
    "type": "word",
    "level": "B1",
-   "place": 1260,
+   "place": 1269,
    "term": "grand-maman",
    "en": [
     "grandma, granny"
@@ -7216,7 +8967,7 @@
    "id": "tp-agrafeuse",
    "type": "word",
    "level": "B1",
-   "place": 2127,
+   "place": 2158,
    "term": "agrafeuse",
    "en": [
     "stapler"
@@ -7242,7 +8993,7 @@
    "id": "tp-devoirs",
    "type": "word",
    "level": "A1",
-   "place": 490,
+   "place": 492,
    "term": "devoirs",
    "en": [
     "homework"
@@ -7294,7 +9045,7 @@
    "id": "tp-secher-un-cours",
    "type": "expression",
    "level": "B1",
-   "place": 2117,
+   "place": 2148,
    "term": "sécher un cours",
    "en": [
     "to skip a class, to bunk off (UK)"
@@ -7340,7 +9091,7 @@
    "id": "tp-foxer-un-cours",
    "type": "expression",
    "level": "B1",
-   "place": 1955,
+   "place": 1983,
    "term": "foxer un cours",
    "en": [
     "to skip a class, to bunk off (UK)"
@@ -7381,7 +9132,7 @@
    "id": "tp-prendre-des-notes",
    "type": "expression",
    "level": "A2",
-   "place": 860,
+   "place": 865,
    "term": "prendre des notes",
    "en": [
     "to take notes"
@@ -7435,7 +9186,7 @@
    "id": "tp-avoir-la-moyenne",
    "type": "expression",
    "level": "B1",
-   "place": 1582,
+   "place": 1600,
    "term": "avoir la moyenne",
    "en": [
     "to get a pass mark (UK), to get a passing grade (US)"
@@ -7463,7 +9214,7 @@
    "id": "tp-maths",
    "type": "word",
    "level": "A1",
-   "place": 545,
+   "place": 547,
    "term": "maths",
    "en": [
     "maths (UK), math (US)"
@@ -7482,7 +9233,7 @@
    "id": "tp-geographie",
    "type": "word",
    "level": "A2",
-   "place": 1036,
+   "place": 1044,
    "term": "géographie",
    "en": [
     "geography"
@@ -7500,7 +9251,7 @@
    "id": "tp-recreation",
    "type": "word",
    "level": "A2",
-   "place": 1211,
+   "place": 1222,
    "term": "récréation",
    "en": [
     "break (UK), recess (US, at school)"
@@ -7529,7 +9280,7 @@
    "id": "tp-cartable",
    "type": "word",
    "level": "A2",
-   "place": 1198,
+   "place": 1209,
    "term": "cartable",
    "en": [
     "school bag, satchel"
@@ -7586,7 +9337,7 @@
    "id": "tp-ecole-primaire",
    "type": "word",
    "level": "A2",
-   "place": 861,
+   "place": 866,
    "term": "école primaire",
    "en": [
     "primary school, elementary school (US)"
@@ -7610,7 +9361,7 @@
    "id": "tp-ecole-maternelle",
    "type": "word",
    "level": "A2",
-   "place": 1386,
+   "place": 1401,
    "term": "école maternelle",
    "en": [
     "nursery school (UK), preschool (US)"
@@ -7662,7 +9413,7 @@
    "id": "tp-verlan",
    "type": "word",
    "level": "B2",
-   "place": 1835,
+   "place": 1849,
    "term": "verlan",
    "en": [
     "back slang (French slang that swaps syllables)"
@@ -7682,7 +9433,7 @@
    "id": "tp-ouf",
    "type": "word",
    "level": "B1",
-   "place": 2380,
+   "place": 2418,
    "term": "ouf",
    "en": [
     "crazy, insane",
@@ -7725,7 +9476,7 @@
    "id": "tp-relou",
    "type": "word",
    "level": "B1",
-   "place": 2618,
+   "place": 2659,
    "term": "relou",
    "en": [
     "annoying, a pain"
@@ -7766,7 +9517,7 @@
    "id": "tp-chelou",
    "type": "word",
    "level": "B1",
-   "place": 2130,
+   "place": 2161,
    "term": "chelou",
    "en": [
     "weird, sketchy, dodgy (UK)"
@@ -7798,7 +9549,7 @@
    "id": "tp-venere",
    "type": "word",
    "level": "B2",
-   "place": 1827,
+   "place": 1841,
    "term": "vénère",
    "en": [
     "really annoyed, really angry"
@@ -7833,7 +9584,7 @@
    "id": "tp-deg",
    "type": "word",
    "level": "B2",
-   "place": 1968,
+   "place": 1984,
    "term": "dég",
    "en": [
     "really disappointed, gutted (UK)",
@@ -7869,7 +9620,7 @@
    "id": "tp-style",
    "type": "word",
    "level": "B1",
-   "place": 2318,
+   "place": 2355,
    "term": "stylé",
    "en": [
     "cool, stylish"
@@ -7901,7 +9652,7 @@
    "id": "tp-chiller",
    "type": "word",
    "level": "B1",
-   "place": 1597,
+   "place": 1615,
    "term": "chiller",
    "en": [
     "to chill (out)"
@@ -7936,7 +9687,7 @@
    "id": "tp-ghoster",
    "type": "word",
    "level": "B2",
-   "place": 1853,
+   "place": 1867,
    "term": "ghoster",
    "en": [
     "to ghost (stop replying without explanation)"
@@ -7955,7 +9706,7 @@
    "id": "tp-cringe",
    "type": "word",
    "level": "B2",
-   "place": 2032,
+   "place": 2048,
    "term": "cringe",
    "en": [
     "cringey, cringeworthy"
@@ -7982,7 +9733,7 @@
    "id": "tp-avoir-le-seum",
    "type": "expression",
    "level": "B2",
-   "place": 1845,
+   "place": 1859,
    "term": "avoir le seum",
    "en": [
     "to be bitter, to be sore, to be gutted (UK, about a setback)"
@@ -8024,7 +9775,7 @@
    "id": "tp-c-est-chaud",
    "type": "expression",
    "level": "B1",
-   "place": 1595,
+   "place": 1613,
    "term": "c'est chaud",
    "en": [
     "it's tough, it's tricky",
@@ -8066,7 +9817,7 @@
    "id": "tp-c-est-mort",
    "type": "expression",
    "level": "B2",
-   "place": 1461,
+   "place": 1470,
    "term": "c'est mort",
    "en": [
     "no way, it's not happening, it's a lost cause"
@@ -8104,7 +9855,7 @@
    "id": "tp-trop-bien",
    "type": "expression",
    "level": "A2",
-   "place": 681,
+   "place": 683,
    "term": "c'est trop bien",
    "en": [
     "it's so good, it's great"
@@ -8147,7 +9898,7 @@
    "id": "tp-grave",
    "type": "word",
    "level": "B1",
-   "place": 2633,
+   "place": 2674,
    "term": "grave (« carrément »)",
    "en": [
     "totally",
@@ -8183,7 +9934,7 @@
    "id": "tp-genre",
    "type": "expression",
    "level": "B1",
-   "place": 1862,
+   "place": 1887,
    "term": "genre (tic de langage)",
    "en": [
     "like (as a filler or before a quote)"
@@ -8210,7 +9961,7 @@
    "id": "tp-en-mode",
    "type": "construction",
    "level": "B2",
-   "place": 1492,
+   "place": 1502,
    "term": "en mode…",
    "en": [
     "in … mode",
@@ -8291,7 +10042,7 @@
    "id": "tp-ca-passe-creme",
    "type": "expression",
    "level": "B2",
-   "place": 1819,
+   "place": 1833,
    "term": "ça passe crème",
    "en": [
     "it goes smoothly",
@@ -8328,7 +10079,7 @@
    "id": "tp-etre-en-pls",
    "type": "expression",
    "level": "B2",
-   "place": 2008,
+   "place": 2024,
    "term": "être en PLS",
    "en": [
     "to be wrecked, to be in a state"
@@ -8396,7 +10147,7 @@
    "id": "tp-c-est-malade",
    "type": "expression",
    "level": "B1",
-   "place": 2379,
+   "place": 2417,
    "term": "c'est malade",
    "en": [
     "it's sick, it's amazing"
@@ -8442,7 +10193,7 @@
    "id": "tp-full",
    "type": "word",
    "level": "B1",
-   "place": 2500,
+   "place": 2540,
    "term": "full (« très, beaucoup »)",
    "en": [
     "really, very",
@@ -8487,7 +10238,7 @@
    "id": "tp-c-est-le-fun",
    "type": "expression",
    "level": "B1",
-   "place": 1317,
+   "place": 1327,
    "term": "c'est le fun",
    "en": [
     "it's fun"
@@ -8533,7 +10284,7 @@
    "id": "tp-avoir-de-la-misere",
    "type": "construction",
    "level": "B1",
-   "place": 964,
+   "place": 965,
    "term": "avoir de la misère à + infinitif",
    "en": [
     "to have trouble (doing)"
@@ -8574,7 +10325,7 @@
    "id": "tp-etre-brule",
    "type": "expression",
    "level": "B1",
-   "place": 2096,
+   "place": 2127,
    "term": "être brûlé",
    "en": [
     "to be exhausted, to be burned out"
@@ -8618,7 +10369,7 @@
    "id": "tp-checker",
    "type": "word",
    "level": "B1",
-   "place": 2038,
+   "place": 2068,
    "term": "checker",
    "en": [
     "to check, to have a look at"
@@ -8652,7 +10403,7 @@
    "id": "tp-pogner",
    "type": "word",
    "level": "B2",
-   "place": 1488,
+   "place": 1498,
    "term": "pogner",
    "en": [
     "to grab, to catch",
@@ -8697,7 +10448,7 @@
    "id": "tp-tiguidou",
    "type": "word",
    "level": "B2",
-   "place": 2054,
+   "place": 2070,
    "term": "tiguidou",
    "en": [
     "perfect, all good"
@@ -8730,7 +10481,7 @@
    "id": "tp-mdr",
    "type": "word",
    "level": "A2",
-   "place": 1463,
+   "place": 1479,
    "term": "mdr",
    "en": [
     "LOL"
@@ -8753,7 +10504,7 @@
    "id": "tp-ptdr",
    "type": "word",
    "level": "B1",
-   "place": 2621,
+   "place": 2662,
    "term": "ptdr",
    "en": [
     "ROFL, dying of laughter"
@@ -8781,7 +10532,7 @@
    "id": "tp-stp-svp",
    "type": "word",
    "level": "A2",
-   "place": 857,
+   "place": 862,
    "term": "stp / svp",
    "en": [
     "please (informal / polite)"
@@ -8804,7 +10555,7 @@
    "id": "tp-jsp",
    "type": "word",
    "level": "B1",
-   "place": 2058,
+   "place": 2088,
    "term": "jsp",
    "en": [
     "dunno, IDK"
@@ -8824,7 +10575,7 @@
    "id": "tp-tkt",
    "type": "word",
    "level": "B1",
-   "place": 1701,
+   "place": 1722,
    "term": "tkt",
    "en": [
     "don't worry, no worries"
@@ -8844,7 +10595,7 @@
    "id": "tp-bcp",
    "type": "word",
    "level": "A2",
-   "place": 1034,
+   "place": 1042,
    "term": "bcp",
    "en": [
     "a lot, lots"
@@ -8866,7 +10617,7 @@
    "id": "tp-slt",
    "type": "word",
    "level": "A2",
-   "place": 1385,
+   "place": 1400,
    "term": "slt",
    "en": [
     "hi"
@@ -8889,7 +10640,7 @@
    "id": "tp-cc",
    "type": "word",
    "level": "A2",
-   "place": 1597,
+   "place": 1615,
    "term": "cc",
    "en": [
     "hi, hey"
@@ -8909,7 +10660,7 @@
    "id": "tp-dsl",
    "type": "word",
    "level": "A2",
-   "place": 1533,
+   "place": 1550,
    "term": "dsl",
    "en": [
     "sorry, soz"
@@ -8929,7 +10680,7 @@
    "id": "tp-pk",
    "type": "word",
    "level": "A2",
-   "place": 1664,
+   "place": 1684,
    "term": "pk / pq",
    "en": [
     "why"
@@ -8949,7 +10700,7 @@
    "id": "tp-pcq",
    "type": "word",
    "level": "A2",
-   "place": 1693,
+   "place": 1713,
    "term": "pcq",
    "en": [
     "because"
@@ -8969,7 +10720,7 @@
    "id": "tp-mtn",
    "type": "word",
    "level": "A2",
-   "place": 1633,
+   "place": 1652,
    "term": "mtn",
    "en": [
     "now"
@@ -8989,7 +10740,7 @@
    "id": "tp-jpp",
    "type": "word",
    "level": "B2",
-   "place": 2057,
+   "place": 2073,
    "term": "jpp",
    "en": [
     "I can't even, I can't take it any more"
@@ -9011,7 +10762,7 @@
    "id": "tp-jtm",
    "type": "word",
    "level": "A2",
-   "place": 1716,
+   "place": 1736,
    "term": "jtm",
    "en": [
     "love you"
@@ -9053,7 +10804,7 @@
    "id": "tp-bg",
    "type": "word",
    "level": "B2",
-   "place": 1990,
+   "place": 2006,
    "term": "bg",
    "en": [
     "good-looking guy",
@@ -9075,7 +10826,7 @@
    "id": "tp-rdv",
    "type": "word",
    "level": "A2",
-   "place": 670,
+   "place": 671,
    "term": "RDV",
    "en": [
     "appointment",
@@ -9116,7 +10867,7 @@
    "id": "tp-dispo",
    "type": "word",
    "level": "A2",
-   "place": 1031,
+   "place": 1039,
    "term": "dispo",
    "en": [
     "free, available"
@@ -9139,7 +10890,7 @@
    "id": "tp-d-acc",
    "type": "expression",
    "level": "A2",
-   "place": 1388,
+   "place": 1403,
    "term": "d'acc",
    "en": [
     "OK, sure"
@@ -9181,7 +10932,7 @@
    "id": "tp-a-plus",
    "type": "expression",
    "level": "A2",
-   "place": 1209,
+   "place": 1220,
    "term": "à plus / A+",
    "en": [
     "see you later, later"
@@ -9251,7 +11002,7 @@
    "id": "tp-smartphone",
    "type": "word",
    "level": "A2",
-   "place": 1213,
+   "place": 1224,
    "term": "smartphone",
    "en": [
     "smartphone"
@@ -9294,7 +11045,7 @@
    "id": "tp-telephone-intelligent",
    "type": "word",
    "level": "A2",
-   "place": 1173,
+   "place": 1184,
    "term": "téléphone intelligent",
    "en": [
     "smartphone"
@@ -9343,7 +11094,7 @@
    "id": "tp-liker",
    "type": "word",
    "level": "B1",
-   "place": 1598,
+   "place": 1616,
    "term": "liker",
    "en": [
     "to like (a post)"
@@ -9366,7 +11117,7 @@
    "id": "tp-scroller",
    "type": "word",
    "level": "B1",
-   "place": 2120,
+   "place": 2151,
    "term": "scroller",
    "en": [
     "to scroll"
@@ -9392,7 +11143,7 @@
    "id": "tp-abonne",
    "type": "word",
    "level": "B1",
-   "place": 1314,
+   "place": 1324,
    "term": "abonné",
    "en": [
     "follower",
@@ -9415,7 +11166,7 @@
    "id": "tp-influenceur",
    "type": "word",
    "level": "B1",
-   "place": 1989,
+   "place": 2018,
    "term": "influenceur",
    "en": [
     "influencer"
@@ -9436,7 +11187,7 @@
    "id": "tp-mp",
    "type": "word",
    "level": "B1",
-   "place": 2354,
+   "place": 2391,
    "term": "MP",
    "en": [
     "DM, private message"
@@ -9462,7 +11213,7 @@
    "id": "tp-hashtag",
    "type": "word",
    "level": "B1",
-   "place": 1830,
+   "place": 1854,
    "term": "hashtag",
    "en": [
     "hashtag"
@@ -9554,7 +11305,7 @@
    "id": "tp-selfie",
    "type": "word",
    "level": "A2",
-   "place": 1726,
+   "place": 1746,
    "term": "selfie",
    "en": [
     "selfie"
@@ -9581,7 +11332,7 @@
    "id": "tp-spoiler",
    "type": "word",
    "level": "B1",
-   "place": 2076,
+   "place": 2106,
    "term": "spoiler",
    "en": [
     "to spoil (a plot)",
@@ -9664,7 +11415,7 @@
    "id": "tp-menages",
    "type": "word",
    "level": "B2",
-   "place": 774,
+   "place": 775,
    "term": "ménages",
    "en": [
     "households"
@@ -9708,7 +11459,7 @@
    "id": "tp-recession",
    "type": "word",
    "level": "B2",
-   "place": 807,
+   "place": 808,
    "term": "récession",
    "en": [
     "recession"
@@ -9748,7 +11499,7 @@
    "id": "tp-pib",
    "type": "word",
    "level": "B2",
-   "place": 1166,
+   "place": 1172,
    "term": "PIB",
    "en": [
     "GDP"
@@ -9767,7 +11518,7 @@
    "id": "tp-deficit",
    "type": "word",
    "level": "B2",
-   "place": 1049,
+   "place": 1053,
    "term": "déficit",
    "en": [
     "deficit"
@@ -9803,7 +11554,7 @@
    "id": "tp-salaire-minimum",
    "type": "word",
    "level": "B1",
-   "place": 1032,
+   "place": 1035,
    "term": "salaire minimum",
    "en": [
     "minimum wage"
@@ -9852,7 +11603,7 @@
    "id": "tp-reforme-des-retraites",
    "type": "word",
    "level": "B2",
-   "place": 1269,
+   "place": 1276,
    "term": "réforme des retraites",
    "en": [
     "pension reform"
@@ -9952,7 +11703,7 @@
    "id": "tp-pandemie",
    "type": "word",
    "level": "B2",
-   "place": 810,
+   "place": 811,
    "term": "pandémie",
    "en": [
     "pandemic"
@@ -9970,7 +11721,7 @@
    "id": "tp-covid",
    "type": "word",
    "level": "B1",
-   "place": 1247,
+   "place": 1256,
    "term": "COVID",
    "en": [
     "COVID, COVID-19"
@@ -9997,7 +11748,7 @@
    "id": "tp-demandeur-d-asile",
    "type": "word",
    "level": "B2",
-   "place": 971,
+   "place": 974,
    "term": "demandeur d'asile",
    "en": [
     "asylum seeker"
@@ -10094,7 +11845,7 @@
    "id": "tp-feux-de-foret",
    "type": "word",
    "level": "B1",
-   "place": 2093,
+   "place": 2123,
    "term": "feux de forêt",
    "en": [
     "forest fires, wildfires"
@@ -10134,7 +11885,7 @@
    "id": "tp-ia-generative",
    "type": "word",
    "level": "B2",
-   "place": 1491,
+   "place": 1501,
    "term": "IA générative",
    "en": [
     "generative AI"
@@ -10152,7 +11903,7 @@
    "id": "tp-desinformation",
    "type": "word",
    "level": "B2",
-   "place": 823,
+   "place": 825,
    "term": "désinformation",
    "en": [
     "disinformation"
@@ -10190,7 +11941,7 @@
    "id": "tp-cyberattaque",
    "type": "word",
    "level": "B2",
-   "place": 1671,
+   "place": 1683,
    "term": "cyberattaque",
    "en": [
     "cyberattack"
@@ -10231,7 +11982,7 @@
    "id": "tp-polemique",
    "type": "word",
    "level": "B2",
-   "place": 825,
+   "place": 827,
    "term": "polémique",
    "en": [
     "controversy, heated argument"
@@ -10336,7 +12087,7 @@
    "id": "tp-selon-nos-informations",
    "type": "expression",
    "level": "B2",
-   "place": 1036,
+   "place": 1040,
    "term": "selon nos informations",
    "en": [
     "according to our sources"
@@ -10396,7 +12147,7 @@
    "id": "tp-oeuvre",
    "type": "word",
    "level": "B1",
-   "place": 1308,
+   "place": 1318,
    "term": "œuvre",
    "en": [
     "work (of art or literature)"
@@ -10420,7 +12171,7 @@
    "id": "tp-chef-d-oeuvre",
    "type": "word",
    "level": "B1",
-   "place": 1586,
+   "place": 1604,
    "term": "chef-d'œuvre",
    "en": [
     "masterpiece"
@@ -10458,7 +12209,7 @@
    "id": "tp-sculpteur",
    "type": "word",
    "level": "B2",
-   "place": 1846,
+   "place": 1860,
    "term": "sculpteur",
    "en": [
     "sculptor"
@@ -10480,7 +12231,7 @@
    "id": "tp-romancier",
    "type": "word",
    "level": "B1",
-   "place": 1789,
+   "place": 1812,
    "term": "romancier",
    "en": [
     "novelist"
@@ -10501,7 +12252,7 @@
    "id": "tp-fable",
    "type": "word",
    "level": "B1",
-   "place": 2554,
+   "place": 2595,
    "term": "fable",
    "en": [
     "fable"
@@ -10519,7 +12270,7 @@
    "id": "tp-strophe",
    "type": "word",
    "level": "B2",
-   "place": 1790,
+   "place": 1803,
    "term": "strophe",
    "en": [
     "stanza, verse"
@@ -10538,7 +12289,7 @@
    "id": "tp-bande-dessinee",
    "type": "word",
    "level": "A2",
-   "place": 812,
+   "place": 816,
    "term": "bande dessinée",
    "en": [
     "comic book, graphic novel"
@@ -10568,7 +12319,7 @@
    "id": "tp-mise-en-scene",
    "type": "word",
    "level": "B2",
-   "place": 1026,
+   "place": 1030,
    "term": "mise en scène",
    "en": [
     "direction, staging (of a play or film)"
@@ -10590,7 +12341,7 @@
    "id": "tp-metteur-en-scene",
    "type": "word",
    "level": "B2",
-   "place": 1264,
+   "place": 1271,
    "term": "metteur en scène",
    "en": [
     "director (theatre, also film)"
@@ -10634,7 +12385,7 @@
    "id": "tp-il-etait-une-fois",
    "type": "expression",
    "level": "A2",
-   "place": 1730,
+   "place": 1750,
    "term": "il était une fois",
    "en": [
     "once upon a time"
@@ -10661,7 +12412,7 @@
    "id": "tp-conte-de-fees",
    "type": "word",
    "level": "B1",
-   "place": 2338,
+   "place": 2375,
    "term": "conte de fées",
    "en": [
     "fairy tale"
@@ -10683,7 +12434,7 @@
    "id": "tp-a-l-affiche",
    "type": "expression",
    "level": "B1",
-   "place": 1223,
+   "place": 1231,
    "term": "à l'affiche",
    "en": [
     "showing, on (at the cinema or theatre)"
@@ -10715,7 +12466,7 @@
    "id": "tp-faire-un-tabac",
    "type": "expression",
    "level": "B2",
-   "place": 1848,
+   "place": 1862,
    "term": "faire un tabac",
    "en": [
     "to be a huge hit"
@@ -10772,7 +12523,7 @@
    "id": "tp-dessin-anime",
    "type": "word",
    "level": "A2",
-   "place": 1023,
+   "place": 1031,
    "term": "dessin animé",
    "en": [
     "cartoon"
@@ -10796,7 +12547,7 @@
    "id": "tp-moyen-age",
    "type": "word",
    "level": "B1",
-   "place": 1590,
+   "place": 1608,
    "term": "Moyen Âge",
    "en": [
     "Middle Ages"
@@ -11483,6 +13234,112 @@
    ],
    "title_fr": "Pays et nationalités",
    "summary_fr": "Pays, continents et nationalités, avec « en », « au » ou « aux »."
+  },
+  {
+   "id": "places",
+   "title": "Places in France and Québec",
+   "summary": "Cities, regions, rivers, and landmarks, with « à », « en », « dans », or « sur ».",
+   "entries": [
+    "france",
+    "quebec",
+    "lx-ville-noun",
+    "lx-region-noun",
+    "lx-village-noun",
+    "cote-coast",
+    "lx-fleuve-noun",
+    "lx-riviere-noun",
+    "lx-monument-noun",
+    "lx-quartier-noun",
+    "lx-parisien-adj",
+    "montrealais",
+    "lx-quebecois-adj",
+    "lx-breton-adj",
+    "lx-normand-adj",
+    "corse",
+    "lx-basque-adj",
+    "tp-paris",
+    "tp-lyon",
+    "tp-marseille",
+    "tp-nice",
+    "tp-bordeaux",
+    "tp-toulouse",
+    "tp-strasbourg",
+    "tp-lille",
+    "tp-nantes",
+    "tp-le-havre",
+    "tp-la-rochelle",
+    "tp-saint-malo",
+    "tp-bretagne",
+    "tp-normandie",
+    "tp-provence",
+    "tp-corse",
+    "tp-alsace",
+    "tp-cote-d-azur",
+    "tp-ile-de-france",
+    "tp-pays-basque",
+    "tp-champagne",
+    "tp-la-reunion",
+    "tp-martinique",
+    "tp-guadeloupe",
+    "tp-guyane",
+    "tp-mayotte",
+    "tp-seine",
+    "tp-loire",
+    "tp-alpes",
+    "tp-pyrenees",
+    "tp-mont-blanc",
+    "tp-la-manche",
+    "tp-tour-eiffel",
+    "tp-louvre",
+    "tp-champs-elysees",
+    "tp-notre-dame",
+    "tp-mont-saint-michel",
+    "tp-montreal",
+    "tp-laval",
+    "tp-gatineau",
+    "tp-sherbrooke",
+    "tp-trois-rivieres",
+    "tp-longueuil",
+    "tp-saguenay",
+    "tp-rimouski",
+    "tp-sept-iles",
+    "tp-val-d-or",
+    "tp-la-malbaie",
+    "tp-tadoussac",
+    "tp-wendake",
+    "tp-kuujjuaq",
+    "tp-laurentides",
+    "tp-gaspesie",
+    "tp-estrie",
+    "tp-cantons-de-l-est",
+    "tp-mauricie",
+    "tp-lac-saint-jean",
+    "tp-bas-saint-laurent",
+    "tp-cote-nord",
+    "tp-charlevoix",
+    "tp-iles-de-la-madeleine",
+    "tp-lanaudiere",
+    "tp-monteregie",
+    "tp-outaouais",
+    "tp-abitibi",
+    "tp-nunavik",
+    "tp-saint-laurent",
+    "tp-mont-royal",
+    "tp-ile-d-orleans",
+    "tp-rocher-perce",
+    "tp-vieux-quebec",
+    "tp-vieux-montreal",
+    "tp-chateau-frontenac",
+    "tp-plaines-d-abraham",
+    "tp-lyonnais",
+    "tp-marseillais",
+    "tp-provencal",
+    "tp-gaspesien",
+    "tp-trifluvien",
+    "tp-madelinot"
+   ],
+   "title_fr": "Lieux de France et du Québec",
+   "summary_fr": "Villes, régions, fleuves et monuments, avec « à », « en », « dans » ou « sur »."
   },
   {
    "id": "daily",

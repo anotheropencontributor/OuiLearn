@@ -11,6 +11,8 @@
 
 package app.ouilearn.core.text
 
+import app.ouilearn.core.deck.Articles
+
 /**
  * Finds deck words and grammar words in French sentences, so the learner can tap any word for its
  * meaning and the app can underline the ones worth noticing.
@@ -63,8 +65,10 @@ class WordMarker(
     /** The deck word with this [id], or null if the decks have none. */
     fun word(id: String): MarkWord? = words.byId[id] ?: small[id]
 
-    /** Whether [surface] is a name that is spelled like a word in the decks: « Martin », « Avenant ». */
-    fun isName(surface: String): Boolean = surface.firstOrNull()?.isUpperCase() == true && surface.lowercase() in NAMES
+    /** Whether [surface] is a name with no card that is spelled like a word in the decks: « Martin », « Avenant ». */
+    fun isName(surface: String): Boolean = surface.firstOrNull()?.isUpperCase() == true && surface.lowercase().let { word ->
+        word in NAMES && words.listed(word).none { Articles.isName(it.term) }
+    }
 
     /** Every deck word there is, for what reads their meanings. */
     internal val deckWords: Collection<MarkWord> get() = words.byId.values + small.values
@@ -169,7 +173,7 @@ class WordMarker(
                 i++
                 continue
             }
-            // « Paris », « Marc », « Mme Forestier »: a name spelled like a word in the decks.
+            // « Boston », « Marc », « Mme Forestier »: a name spelled like a word in the decks.
             if (skipNames && isName(text.substring(token.start, token.end))) {
                 out += TextWord(token.start, token.end, token.text, null)
                 i++
@@ -289,7 +293,8 @@ class WordMarker(
         private val DICTIONARY_FRAME = Regex("""^(se |s['’])|( (de|à|en|sur))$""")
         /**
          * Names spelled like a word in the decks. Written with a capital they are the name (« à Paris », « Mme
-         * Forestier »), so a tap says it isn't in the word lists rather than opening « pari » or « forestier ».
+         * Forestier »), so a tap opens the name's own card, or says it isn't in the word lists, rather than opening
+         * « pari » or « forestier ».
          */
         private val NAMES = setOf(
             "paris", "bordeaux", "boston", "tours", "digne", "claire", "marc", "martin", "marie", "jean", "jeanne",

@@ -385,6 +385,10 @@ internal class Expressions(private val words: WordIndex) {
     /** Whether the expression [word] found at tokens [i] to [i] + [n] is really used there. */
     private fun fits(text: String, tokens: List<Token>, i: Int, n: Int, word: MarkWord): Boolean {
         val last = tokens[i + n - 1].text
+        // « La réunion commence » is a meeting, and « le havre » a haven: the places are La Réunion and Le Havre.
+        if (n == 2 && (word.term.startsWith("La ") || word.term.startsWith("Le ")) && !hasCapital(text, tokens[i + 1]) &&
+            words.candidates(last).isNotEmpty()
+        ) return false
         // « De plus, … » is « moreover », but « rien de plus » is « nothing more ».
         // « triste de même qu'aujourd'hui » is « just as » all the same.
         val sameAs = word.term == "de même" && tokens.getOrNull(i + n)?.text.let { it == "que" || it == "qu" }

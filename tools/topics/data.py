@@ -109,6 +109,29 @@ TOPICS = [
         "entries": [],
     },
     {
+        "id": "places",
+        "title": "Places in France and Québec",
+        "summary": "Cities, regions, rivers, and landmarks, with « à », « en », « dans », or « sur ».",
+        "title_fr": "Lieux de France et du Québec",
+        "summary_fr": "Villes, régions, fleuves et monuments, avec « à », « en », « dans » ou « sur ».",
+        "words": """#france #quebec ville #lx-region-noun village côte:nom fleuve rivière monument quartier #lx-parisien-adj #montrealais
+            #lx-quebecois-adj #lx-breton-adj #lx-normand-adj #corse #lx-basque-adj""",
+        # tools/topics/places.tsv adds the places before these.
+        "entries": [
+            W("lyonnais", "lyonnais", "B1", ["from Lyon"], None, "adjectif", [X("Ma cousine est lyonnaise.", "My cousin is from Lyon.")]),
+            W("marseillais", "marseillais", "B1", ["from Marseille"], None, "adjectif", [X("Ma cousine est marseillaise.", "My cousin is from Marseille.")],
+              notes="The French national anthem is « La Marseillaise »."),
+            W("provencal", "provençal", "B1", ["from Provence, Provençal"], None, "adjectif", [X("Ma cousine est provençale.", "My cousin is from Provence.")]),
+            W("gaspesien", "gaspésien", "B1", ["from the Gaspé Peninsula"], None, "adjectif",
+              [X("Ma cousine est gaspésienne.", "My cousin is from the Gaspé Peninsula.")]),
+            W("trifluvien", "trifluvien", "B2", ["from Trois-Rivières"], None, "adjectif", [X("Ma cousine est trifluvienne.", "My cousin is from Trois-Rivières.")],
+              notes="From the Latin for 'three rivers'."),
+            W("madelinot", "madelinot", "B2", ["from the Magdalen Islands"], None, "adjectif",
+              [X("Mon cousin est madelinot.", "My cousin is from the Magdalen Islands.")],
+              notes="In the feminine, « madelinienne » and « madelinote » are both used."),
+        ],
+    },
+    {
         "id": "daily",
         "title": "Daily life and routine",
         "summary": "The time of day, the week, getting up, chores, and habits.",

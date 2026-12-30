@@ -2153,6 +2153,39 @@ class WordMarkerTest {
         return WordMarker(words, forms, grammar, exceptions)
     }
 
+    @Test
+    fun aPlaceOpensItsCardAndTheWordSpelledLikeItItsOwn() {
+        val marker = bundledMarker(topics = true)
+        fun id(text: String, word: String) = marker.tappable(text).firstOrNull { text.substring(it.start, it.end) == word }?.word?.id
+        val opened = listOf(
+            Triple("J'habite à Paris.", "Paris", "tp-paris"),
+            Triple("Ils ont fait des paris.", "paris", "lx-pari-noun"),
+            Triple("Un aller simple pour Bordeaux.", "Bordeaux", "tp-bordeaux"),
+            Triple("Un pull bordeaux.", "bordeaux", "lx-bordeaux-adj"),
+            Triple("Il traverse la Manche.", "Manche", "tp-la-manche"),
+            Triple("La manche est trop longue.", "manche", "le-la-manche"),
+            Triple("On habite en Champagne.", "Champagne", "tp-champagne"),
+            Triple("On boit du champagne.", "champagne", "lx-champagne-noun"),
+            Triple("Ils sont partis en Corse.", "Corse", "tp-corse"),
+            Triple("Mon voisin est corse.", "corse", "corse"),
+            // The « Le » of the name is in « au » and « du », but a haven keeps its card.
+            Triple("Je vais au Havre.", "Havre", "tp-le-havre"),
+            Triple("Elle vient du Havre.", "Havre", "tp-le-havre"),
+            Triple("Le Havre est un port.", "Le Havre", "tp-le-havre"),
+            Triple("Le havre est calme.", "havre", "lx-havre-noun"),
+            Triple("Elle va à La Réunion.", "La Réunion", "tp-la-reunion"),
+            Triple("La réunion commence.", "réunion", "lx-reunion-noun"),
+            Triple("Il habite à La Rochelle.", "La Rochelle", "tp-la-rochelle"),
+            Triple("Ils habitent au Lac-Saint-Jean.", "Lac-Saint-Jean", "tp-lac-saint-jean"),
+            Triple("La Côte d’Azur est en France.", "Côte d’Azur", "tp-cote-d-azur"),
+            Triple("Le pont traverse le Saint-Laurent.", "Saint-Laurent", "tp-saint-laurent"),
+            // A town with the name of the river.
+            Triple("Elle habite à Saint-Laurent.", "Saint-Laurent", null),
+            Triple("Elle habite à Laval.", "Laval", "tp-laval"),
+        )
+        assertEquals(opened, opened.map { (text, word, _) -> Triple(text, word, id(text, word)) })
+    }
+
     /** « À coup de » and « à coups de » are one card, whichever a text has. */
     @Test
     fun aPhraseWrittenAnotherWayOpensTheSameCard() {

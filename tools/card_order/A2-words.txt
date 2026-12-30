@@ -630,6 +630,7 @@ lx-quai-noun
 lx-sommeil-noun
 lx-opinion-noun
 lx-chaine-noun
+tp-saint-laurent
 lx-peinture-noun
 lx-hockey-noun
 lx-vider-verb
@@ -684,6 +685,7 @@ lx-terrasse-noun
 lx-corriger-verb
 lx-litre-noun
 tp-appareil-photo
+tp-marseille
 tp-trop-bien
 tp-piece-d-identite
 lx-dieu-noun
@@ -738,6 +740,7 @@ lx-irlandais-adj
 lx-associer-verb
 lx-mordre-verb
 lx-transformer-verb
+tp-laval
 lx-placer-verb
 lx-botte-noun
 lx-mademoiselle-noun
@@ -792,6 +795,7 @@ lx-stade-noun
 lx-episode-noun
 lx-port-noun
 lx-resto-noun
+tp-alpes
 lx-personnage-noun
 lx-bonnet-noun
 lx-raccrocher-verb
@@ -846,6 +850,7 @@ lx-douzaine-noun
 lx-avant-hier-adv
 tp-urgences
 lx-reduction-noun
+tp-vieux-montreal
 lx-aller-retour-noun
 tp-reseaux-sociaux
 lx-turc-adj
@@ -900,6 +905,7 @@ lx-top-noun
 lx-augmenter-verb
 lx-distance-noun
 lx-singe-noun
+tp-bretagne
 lx-style-noun
 lx-cantine-noun
 lx-rare-adj
@@ -954,6 +960,7 @@ lx-annonce-noun
 lx-populaire-adj
 lx-sable-noun
 lx-timbre-noun
+tp-gaspesie
 lx-trottoir-noun
 tp-rond-point
 lx-connu-adj
@@ -1008,6 +1015,7 @@ lx-chauffage-noun
 lx-pique-nique-noun
 lx-cuit-adj
 lx-fache-adj
+tp-seine
 tp-boite-aux-lettres
 lx-pronom-noun
 lx-patisserie-noun
@@ -1062,6 +1070,7 @@ lx-bougie-noun
 lx-frontiere-noun
 lx-observer-verb
 lx-cravate-noun
+tp-vieux-quebec
 lx-aile-noun
 lx-passage-noun
 lx-reunir-verb
@@ -1116,6 +1125,7 @@ lx-avaler-verb
 lx-haricot-noun
 lx-permission-noun
 lx-vingtaine-noun
+tp-lyon
 lx-mobile-noun
 lx-pecher-verb
 lx-horreur-noun
@@ -1170,6 +1180,7 @@ lx-casserole-noun
 lx-shopping-noun
 lx-casquette-noun
 lx-poil-noun
+tp-laurentides
 lx-fin-adj
 lx-facteur-noun
 lx-mairie-noun
@@ -1224,6 +1235,7 @@ lx-secret-adj
 lx-monstre-noun
 lx-fantome-noun
 lx-portugais-noun
+tp-nice
 lx-star-noun
 lx-physique-noun
 lx-pilote-noun
@@ -1278,6 +1290,7 @@ lx-conseiller-noun
 lx-petit-fils-noun
 lx-alarme-noun
 lx-passion-noun
+tp-sherbrooke
 lx-bulletin-noun
 lx-fontaine-noun
 lx-crevette-noun
@@ -1332,6 +1345,7 @@ lx-sonnette-noun
 lx-laid-adj
 lx-regulier-adj
 tp-faire-des-economies
+tp-normandie
 lx-collegien-noun
 lx-plonger-verb
 lx-belle-mere-noun
@@ -1385,6 +1399,7 @@ tp-haricot-vert
 tp-se-casser
 lx-ci-dessous-adv
 tp-belle-soeur
+tp-gatineau
 lx-zoo-noun
 tp-etagere
 lx-carrefour-noun
@@ -1439,6 +1454,7 @@ lx-fleuve-noun
 lx-recompense-noun
 lx-vietnamien-adj
 lx-sushi-noun
+tp-louvre
 lx-boxe-noun
 lx-communication-noun
 lx-absence-noun
@@ -1493,6 +1509,7 @@ lx-ail-noun
 lx-souriant-adj
 lx-gymnase-noun
 lx-peigne-noun
+tp-mont-royal
 lx-roumain-adj
 lx-redoubler-verb
 lx-grenouille-noun
@@ -1547,6 +1564,7 @@ lx-tisane-noun
 tp-pieton
 lx-vinaigre-noun
 tp-coucher-de-soleil
+tp-provence
 lx-recopier-verb
 tp-impermeable
 lx-caissier-noun
@@ -1601,6 +1619,7 @@ lx-mathematique-adj
 lx-skate-noun
 lx-pirate-noun
 tp-cc
+tp-trois-rivieres
 lx-ecureuil-noun
 lx-receptionniste-noun
 lx-pipi-noun
@@ -1655,6 +1674,7 @@ lx-tulipe-noun
 lx-onzieme-adj
 lx-rugby-noun
 lx-macaroni-noun
+tp-champs-elysees
 lx-millimetre-noun
 lx-sud-ouest-noun
 lx-perroquet-noun

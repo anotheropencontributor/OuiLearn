@@ -1,5 +1,5 @@
 {
- "version": 21,
+ "version": 22,
  "lessons": [
   {
    "id": "a1-greetings",
@@ -497,7 +497,8 @@
    "practice": {
     "topics": [
      "people",
-     "countries"
+     "countries",
+     "places"
     ]
    }
   },
@@ -5410,7 +5411,8 @@
     "gender": true,
     "topics": [
      "town",
-     "countries"
+     "countries",
+     "places"
     ]
    },
    "teaches": [

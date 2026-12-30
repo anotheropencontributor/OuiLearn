@@ -317,14 +317,25 @@ class RelatedPagesTest : RoundTests() {
         assertEquals(LinkKind.Mistake to "places", opened.single().let { it.kind to it.id })
     }
 
-    /** The mistake is about two hundred countries, so its page names their topic and lists none of them. */
+    /** The mistake is about two hundred countries, so its page names their topic and the one of the places, and lists none of them. */
     @Test
     fun theMistakeOnPrepositionsLeadsToTheCountries() = play({ MistakeScreen("places", onBack = {}, onPractise = {}, onOpenLink = { opened += it }) }) {
         waitFor("Countries and nationalities")
-        assertFalse(texts().any { it == "Allemagne" || it == "Zimbabwe" })
+        assertFalse(texts().any { it == "Allemagne" || it == "Zimbabwe" || it == "Paris" })
+        assertTrue("Places in France and Québec" in texts())
         onAllNodesWithText("Countries and nationalities").onFirst().performScrollTo()
         press("Countries and nationalities")
         assertEquals(LinkKind.Topic to "countries", opened.single().let { it.kind to it.id })
+    }
+
+    /** The same mistake is about regions and towns, so their topic leads to it too. */
+    @Test
+    fun thePlacesLeadToTheMistakeOnTheirPrepositions() = play({ TopicScreen("places", onBack = {}, onPractise = {}, onOpenEntry = {}, onOpenLink = { opened += it }) }) {
+        waitFor("1 common mistake")
+        press("1 common mistake")
+        waitForIdle()
+        press("En France, au Canada, à Paris")
+        assertEquals(LinkKind.Mistake to "places", opened.single().let { it.kind to it.id })
     }
 
     /** A whole round leaves the lessons' scores and everything a backup keeps of practice as they were. */

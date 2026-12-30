@@ -219,6 +219,7 @@ Look here first for a point of grammar in the outline. Each line has the point, 
 
 - `people` | Introducing yourself and others | Names, age, family, looks, and personality.
 - `countries` | Countries and nationalities | Countries, continents, nationalities, and « en », « au », or « aux ».
+- `places` | Places in France and Québec | Cities, regions, rivers, and landmarks, with « à », « en », « dans », or « sur ».
 - `daily` | Daily life and routine | The time of day, the week, getting up, chores, and habits.
 - `dates` | Dates, numbers, and measures | Months, years, counting, amounts, weights, and sizes.
 - `colours` | Colours and shapes | Colours, light and dark shades, shapes, and sizes.
@@ -459,7 +460,7 @@ Each has its title, its author, and its number of words. Some name the topics th
 ### A2 texts
 
 - `courriel-proprietaire` | Un courriel au propriétaire | OuiLearn | 80 | France | goes with housing
-- `carte-postale-bretagne` | Une carte postale de Bretagne | OuiLearn | 90 | France | goes with travel, weather, leisure
+- `carte-postale-bretagne` | Une carte postale de Bretagne | OuiLearn | 90 | France | goes with travel, weather, leisure, places
 - `lievre-tortue-simple` | Le lièvre et la tortue | Jean de La Fontaine, retold | 110 | goes with animals
 - `rat-ville-champs-simple` | Le rat de ville et le rat des champs | Jean de La Fontaine, retold | 110 | goes with animals, food, town
 - `cabane-a-sucre` | À la cabane à sucre | OuiLearn | 120 | Québec | about culture | goes with food, leisure, weather
@@ -491,7 +492,7 @@ Each has its title, its author, and its number of words. Some name the topics th
 - `appartement-a-visiter` | Un appartement à visiter | OuiLearn | 210 | France | goes with housing
 - `prince-desir-simple` | Le Prince Désir | Jeanne-Marie Leprince de Beaumont, retold | 230 | goes with emotions
 - `perroquet-madame-gagnon` | Le perroquet de madame Gagnon | OuiLearn | 300 | Québec | goes with animals, texting
-- `la-valise-grise` | La valise grise | OuiLearn | 740 | France | goes with travel, people
+- `la-valise-grise` | La valise grise | OuiLearn | 740 | France | goes with travel, people, places
 
 ### B1 texts
 
@@ -523,7 +524,7 @@ Each has its title, its author, and its number of words. Some name the topics th
 - `oiseau-bleu-simple` | L'Oiseau bleu | Madame d'Aulnoy, retold | 250 | goes with animals, emotions
 - `tour-du-monde-simple` | Le Tour du monde en quatre-vingts jours | Jules Verne, retold | 260 | goes with travel, countries
 - `fees-simple` | Les fées | Charles Perrault, retold | 260
-- `chasse-galerie-simple` | La chasse-galerie | Honoré Beaugrand, retold | 260 | Québec | goes with travel
+- `chasse-galerie-simple` | La chasse-galerie | Honoré Beaugrand, retold | 260 | Québec | goes with travel, places
 - `belle-bete-simple` | La Belle et la Bête | Jeanne-Marie Leprince de Beaumont, retold | 270 | goes with emotions
 - `semaine-sans-cellulaire` | Une semaine sans cellulaire | OuiLearn | 300 | Québec | goes with tech, daily
 - `au-clair-de-la-lune` | Au clair de la lune | Chanson populaire | 70 | France
@@ -572,7 +573,7 @@ Each has its title, its author, and its number of words. Some name the topics th
 - `belle-bete-souper` | Le souper de la Belle et de la Bête | Jeanne-Marie Leprince de Beaumont | 320 | goes with emotions
 - `sous-la-pluie` | Sous la pluie | Alain | 360 | France | goes with emotions, weather
 - `universite-laval` | Quand l'université Laval en fera-t-elle autant ? | Robertine Barry (Françoise) | 380 | Québec | goes with education, politics
-- `chevre-de-monsieur-seguin` | La Chèvre de M. Seguin | Alphonse Daudet | 2080 | goes with animals
+- `chevre-de-monsieur-seguin` | La Chèvre de M. Seguin | Alphonse Daudet | 2080 | goes with animals, places
 
 ### C1 texts
 

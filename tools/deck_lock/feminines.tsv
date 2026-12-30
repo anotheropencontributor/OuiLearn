@@ -264,9 +264,13 @@ tp-divorce-adj	divorcé	divorcée
 tp-electricien	électricien	électricienne
 tp-emu	ému	émue
 tp-ensoleille	ensoleillé	ensoleillée
+tp-gaspesien	gaspésien	gaspésienne
 tp-homme-d-affaires	homme d'affaires	femme d'affaires
 tp-influenceur	influenceur	influenceuse
 tp-informaticien	informaticien	informaticienne
+tp-lyonnais	lyonnais	lyonnaise
+tp-madelinot	madelinot	madelinienne | madelinote
+tp-marseillais	marseillais	marseillaise
 tp-metteur-en-scene	metteur en scène	metteuse en scène
 tp-meuble	meublé	meublée
 tp-motive	motivé	motivée
@@ -279,6 +283,7 @@ tp-pluvieux	pluvieux	pluvieuse
 tp-polyvalent	polyvalent	polyvalente
 tp-premier-ministre	Premier ministre	Première ministre
 tp-president-republique	président de la République	présidente de la République
+tp-provencal	provençal	provençale
 tp-relou	relou	reloue
 tp-retraite-personne	retraité	retraitée
 tp-romancier	romancier	romancière
@@ -288,6 +293,7 @@ tp-sculpteur	sculpteur	sculptrice
 tp-soulage	soulagé	soulagée
 tp-style	stylé	stylée
 tp-supporter	supporter	supportrice
+tp-trifluvien	trifluvien	trifluvienne
 tp-vegan	végan	végane
 travailleur-independant	travailleur indépendant	travailleuse indépendante
 trinidadien	trinidadien	trinidadienne

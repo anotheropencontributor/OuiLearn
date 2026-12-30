@@ -1085,11 +1085,15 @@ tp-divorce-adj	divorcée	# divorcé
 tp-electricien	électricienne	# électricien
 tp-emu	émue	# ému
 tp-ensoleille	ensoleillée	# ensoleillé
+tp-gaspesien	gaspésienne	# gaspésien
 tp-generaliste		# médecin généraliste
 tp-homme-d-affaires	femme d'affaires	# homme d'affaires
 tp-influenceur	influenceuse	# influenceur
 tp-informaticien	informaticienne	# informaticien
 tp-kinesitherapeute		# kinésithérapeute
+tp-lyonnais	lyonnaise	# lyonnais
+tp-madelinot	madelinienne,madelinote	# madelinot
+tp-marseillais	marseillaise	# marseillais
 tp-metteur-en-scene	metteuse en scène	# metteur en scène
 tp-meuble	meublée	# meublé
 tp-motive	motivée	# motivé
@@ -1102,6 +1106,7 @@ tp-pluvieux	pluvieuse	# pluvieux
 tp-polyvalent	polyvalente	# polyvalent
 tp-premier-ministre	Première ministre	# Premier ministre
 tp-president-republique	présidente de la République	# président de la République
+tp-provencal	provençale	# provençal
 tp-relou	reloue	# relou
 tp-retraite-personne	retraitée	# retraité
 tp-romancier	romancière	# romancier
@@ -1112,6 +1117,7 @@ tp-sculpteur	sculptrice	# sculpteur
 tp-soulage	soulagée	# soulagé
 tp-style	stylée	# stylé
 tp-supporter	supportrice	# supporter
+tp-trifluvien	trifluvienne	# trifluvien
 tp-vegan	végane	# végan
 travailleur-independant	travailleuse indépendante	# travailleur indépendant
 tueur-en-serie	tueuse en série	# tueur en série

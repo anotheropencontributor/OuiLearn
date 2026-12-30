@@ -77,9 +77,11 @@ object Articles {
     /**
      * A noun French uses with no article: « en août », « il est minuit », « virer à tribord », « jouer à
      * cache-cache », « sur internet », « à Pâques », « en Haïti ». A noun that only lives in a phrase
-     * without one, such as « en vrac » or « sans encombre », is here too.
+     * without one, such as « en vrac » or « sans encombre », is here too, and so is the name of a town,
+     * which has no settled gender: « Paris », « Le Havre ».
      */
-    fun takesNone(entry: Entry): Boolean = entry.id in NO_ARTICLE
+    fun takesNone(entry: Entry): Boolean =
+        entry.id in NO_ARTICLE || (entry.gender == null && isNoun(entry) && isName(entry.term))
 
     /** Food, drinks, and materials, which French mostly has some of: « du pain », « de la laine », « de l'or ». */
     fun takesPartitive(entry: Entry): Boolean = isNoun(entry) && entry.id in NounsWithoutUn.WITH_DU
@@ -103,6 +105,7 @@ object Articles {
 
     private val MAINLY_DEFINITE = setOf(
         "tp-president-republique",
+        "tp-mont-blanc", "tp-mont-royal", "tp-tour-eiffel", "tp-rocher-perce", "tp-ile-d-orleans", "tp-plaines-d-abraham",
         "tp-la-gauche",
         "tp-la-droite",
         "tp-urgences",

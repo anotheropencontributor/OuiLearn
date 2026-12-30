@@ -1,5 +1,5 @@
 {
- "version": 24,
+ "version": 25,
  "categories": [
   {
    "id": "calques",
@@ -1437,7 +1437,7 @@
    "level": "A2",
    "title": "En France, au Canada, à Paris",
    "summary": "Which preposition goes with which place.",
-   "explanation": "Cities take à (à Paris, à Montréal). Feminine countries and continents take en (en France, en Italie, en Europe). Most of them end in -e. Masculine countries take au (au Canada, au Japon, and au Mexique, which is masculine despite its -e), or en if they start with a vowel (en Iran). Plural countries take aux (aux États-Unis). A few countries, most of them islands or named after a city, have no article and take à (à Cuba, à Monaco). The same rule covers Québec: « au Québec » for the province, « à Québec » for the city.",
+   "explanation": "Cities take à (à Paris, à Montréal). Feminine countries and continents take en (en France, en Italie, en Europe). Most of them end in -e. Masculine countries take au (au Canada, au Japon, and au Mexique, which is masculine despite its -e), or en if they start with a vowel (en Iran). Plural countries take aux (aux États-Unis). A few countries, most of them islands or named after a city, have no article and take à (à Cuba, à Monaco). Regions work in much the same way: en Bretagne, en Gaspésie, but often dans le for a masculine one (dans le Bas-Saint-Laurent). A city with Le in its name takes au (au Havre). The same rule covers Québec: « au Québec » for the province, « à Québec » for the city.",
    "examples": [
     {
      "wrong": "Je vais à la France.",
@@ -1516,6 +1516,26 @@
      "why": "Cuba has no article in French, so it takes à, like a city. En and au are for countries that have an article."
     },
     {
+     "prompt": "in Gaspésie",
+     "choices": [
+      "en Gaspésie",
+      "à Gaspésie",
+      "au Gaspésie"
+     ],
+     "answer": "en Gaspésie",
+     "why": "La Gaspésie is a feminine region, and most of those take en, like feminine countries: en Bretagne, en Estrie. À is for cities, and au for masculine names."
+    },
+    {
+     "prompt": "in Le Havre (a city)",
+     "choices": [
+      "à Le Havre",
+      "au Havre",
+      "en Le Havre"
+     ],
+     "answer": "au Havre",
+     "why": "A city takes à, and à joins with the Le of the name: au Havre, and du Havre with de. La doesn't change: à La Rochelle. En is for countries and regions."
+    },
+    {
      "prompt": "I live in Québec City.",
      "answer": "J'habite à Québec.",
      "accept": [
@@ -1527,7 +1547,8 @@
    ],
    "practice": {
     "topics": [
-     "countries"
+     "countries",
+     "places"
     ]
    },
    "words": [
@@ -1738,7 +1759,81 @@
     "tuvalu",
     "uruguay",
     "vanuatu",
-    "vatican"
+    "vatican",
+    "tp-paris",
+    "tp-lyon",
+    "tp-marseille",
+    "tp-nice",
+    "tp-bordeaux",
+    "tp-toulouse",
+    "tp-strasbourg",
+    "tp-lille",
+    "tp-nantes",
+    "tp-le-havre",
+    "tp-la-rochelle",
+    "tp-saint-malo",
+    "tp-bretagne",
+    "tp-normandie",
+    "tp-provence",
+    "tp-corse",
+    "tp-alsace",
+    "tp-cote-d-azur",
+    "tp-ile-de-france",
+    "tp-pays-basque",
+    "tp-champagne",
+    "tp-la-reunion",
+    "tp-martinique",
+    "tp-guadeloupe",
+    "tp-guyane",
+    "tp-mayotte",
+    "tp-seine",
+    "tp-loire",
+    "tp-alpes",
+    "tp-pyrenees",
+    "tp-mont-blanc",
+    "tp-la-manche",
+    "tp-tour-eiffel",
+    "tp-louvre",
+    "tp-champs-elysees",
+    "tp-notre-dame",
+    "tp-mont-saint-michel",
+    "tp-montreal",
+    "tp-laval",
+    "tp-gatineau",
+    "tp-sherbrooke",
+    "tp-trois-rivieres",
+    "tp-longueuil",
+    "tp-saguenay",
+    "tp-rimouski",
+    "tp-sept-iles",
+    "tp-val-d-or",
+    "tp-la-malbaie",
+    "tp-tadoussac",
+    "tp-wendake",
+    "tp-kuujjuaq",
+    "tp-laurentides",
+    "tp-gaspesie",
+    "tp-estrie",
+    "tp-cantons-de-l-est",
+    "tp-mauricie",
+    "tp-lac-saint-jean",
+    "tp-bas-saint-laurent",
+    "tp-cote-nord",
+    "tp-charlevoix",
+    "tp-iles-de-la-madeleine",
+    "tp-lanaudiere",
+    "tp-monteregie",
+    "tp-outaouais",
+    "tp-abitibi",
+    "tp-nunavik",
+    "tp-saint-laurent",
+    "tp-mont-royal",
+    "tp-ile-d-orleans",
+    "tp-rocher-perce",
+    "tp-vieux-quebec",
+    "tp-vieux-montreal",
+    "tp-chateau-frontenac",
+    "tp-plaines-d-abraham"
    ]
   },
   {

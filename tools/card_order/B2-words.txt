@@ -746,6 +746,7 @@ lx-illegalement-adv
 lx-abordable-adj
 lx-entraider-verb
 lx-perime-adj
+tp-nunavik
 lx-prioritaire-adj
 lx-saveur-noun
 lx-significatif-adj
@@ -826,6 +827,7 @@ lx-solidaire-adj
 lx-gastronomie-noun
 tp-remuneration
 tp-je-me-permets-de-vous-relancer
+tp-pays-basque
 tp-desinformation
 lx-imprevu-noun
 tp-polemique
@@ -907,6 +909,7 @@ lx-expedier-verb
 lx-rayer-verb
 lx-maltais-adj
 lx-messe-noun
+tp-outaouais
 lx-bec-noun
 lx-maree-noun
 lx-dedier-verb
@@ -988,6 +991,7 @@ lx-condamnation-noun
 lx-complication-noun
 lx-descendant-noun
 tp-etat-des-lieux
+tp-champagne
 lx-rallumer-verb
 lx-immoral-adj
 lx-parental-adj
@@ -1069,6 +1073,7 @@ lx-escorter-verb
 lx-creve-noun
 lx-contaminer-verb
 lx-satane-adj
+tp-wendake
 lx-crochet-noun
 lx-boom-noun
 lx-clore-verb
@@ -1150,6 +1155,7 @@ lx-explosif-adj
 lx-raide-adj
 lx-tampon-noun
 lx-grille-adj
+tp-guyane
 lx-vertical-adj
 lx-carreau-noun
 lx-hacker-noun
@@ -1231,6 +1237,7 @@ lx-crudite-noun
 lx-bacterie-noun
 lx-fermier-adj
 lx-reveur-noun
+tp-kuujjuaq
 lx-singulier-adj
 lx-barbant-adj
 lx-mechamment-adv
@@ -1312,6 +1319,7 @@ lx-berger-noun
 lx-gre-noun
 lx-soie-noun
 lx-ruban-noun
+tp-saint-malo
 lx-crash-noun
 lx-patrie-noun
 lx-egout-noun
@@ -1393,6 +1401,7 @@ lx-pitoyable-adj
 lx-machoire-noun
 lx-etincelle-noun
 lx-complice-adj
+tp-monteregie
 lx-flot-noun
 lx-depit-noun
 lx-troupeau-noun
@@ -1474,6 +1483,7 @@ lx-genocide-noun
 lx-invasion-noun
 lx-triche-noun
 lx-eventail-noun
+tp-trifluvien
 lx-raye-adj
 lx-pou-noun
 lx-casse-croute-noun
@@ -1555,6 +1565,7 @@ lx-loge-noun
 lx-demeure-noun
 lx-faux-adv
 lx-casse-noun
+tp-mayotte
 lx-bluffer-verb
 lx-coco-noun
 lx-gang-noun
@@ -1636,6 +1647,7 @@ lx-foin-noun
 lx-villageois-noun
 lx-complet-noun
 lx-fluide-noun
+tp-abitibi
 lx-degonfler-verb
 lx-souche-noun
 lx-epater-verb
@@ -1716,6 +1728,7 @@ lx-nain-noun
 lx-espionner-verb
 lx-polir-verb
 lx-lesion-noun
+tp-lanaudiere
 lx-ronger-verb
 lx-diabolique-adj
 lx-baver-verb
@@ -1797,6 +1810,7 @@ tp-strophe
 lx-malle-noun
 lx-primitif-adj
 lx-domestique-noun
+tp-madelinot
 lx-forger-verb
 lx-caca-noun
 lx-chatiment-noun
@@ -1878,6 +1892,7 @@ lx-kidnapper-verb
 lx-major-noun
 lx-faucon-noun
 lx-mile-noun
+tp-tadoussac
 lx-alibi-noun
 lx-sperme-noun
 lx-serviteur-noun
@@ -1959,6 +1974,7 @@ lx-bunker-noun
 lx-malefique-adj
 lx-came-noun
 lx-perir-verb
+tp-la-malbaie
 lx-tapette-noun
 lx-sermon-noun
 lx-calibre-noun

@@ -80,6 +80,7 @@ class FirstWeeksTest {
         val conjugation = RoutineKind.Conjugation to VerbTense.Present.name
         assertEquals(listOf(RoutineKind.LeOuLa to null, RoutineKind.Expressions to null), practice(plan(Level.A1)))
         assertEquals(listOf(RoutineKind.LeOuLa to null, conjugation), practice(plan(Level.A1, done = setOf(present))))
+        assertEquals(listOf(RoutineKind.Conjugation to null, RoutineKind.SmallWords to null), practice(plan(Level.A2)))
         val inTheFirstWeek = generateSequence(emptySet<String>()) { done -> done + NextStep.lesson(lessons, Level.A1, done) { 0f }!!.id }
             .map { plan(Level.A1, done = it) }.first { course -> course.weeks.first().items.any { it.of == present } }
         assertEquals(conjugation, practice(inTheFirstWeek).last())

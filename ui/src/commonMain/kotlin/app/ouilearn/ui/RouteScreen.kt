@@ -81,6 +81,8 @@ import app.ouilearn.ui.phrasebook.PractiseScreen
 import app.ouilearn.ui.phrasebook.SituationScreen
 import app.ouilearn.ui.phrasebook.SituationsScreen
 import app.ouilearn.ui.phrases.PhraseScreen
+import app.ouilearn.ui.smallwords.SmallWordsDrillScreen
+import app.ouilearn.ui.smallwords.SmallWordsScreen
 import app.ouilearn.ui.platform.KeepScreenOn
 import app.ouilearn.ui.reading.CultureScreen
 import app.ouilearn.ui.reading.ListenScreen
@@ -190,14 +192,14 @@ private val noSwipe: SwipeFrame = { _, content -> content() }
  * a card being written, rather than a page to browse. The iOS app shows these over the tabs.
  */
 fun isTaskRoute(route: Any): Boolean = when (route) {
-    is StudyRoute, is DrillRoute, is PointPracticeRoute, is GenderDrillRoute, is ConjugationRoute, is PhraseRoute, is PractiseRoute, TriageRoute, is EditRoute, is OwnTextRoute, is WordListRoute -> true
+    is StudyRoute, is DrillRoute, is PointPracticeRoute, is GenderDrillRoute, is SmallWordsDrillRoute, is ConjugationRoute, is PhraseRoute, is PractiseRoute, TriageRoute, is EditRoute, is OwnTextRoute, is WordListRoute -> true
     else -> false
 }
 
 /** Whether the screen stays on over [route] when the learner asked for that. The study and reading pages see to it themselves. */
 internal fun staysOn(route: Any): Boolean = when (route) {
     is LessonRoute, is SituationRoute, is MistakeRoute, is GrammarPointRoute -> true
-    is DrillRoute, is PointPracticeRoute, is GenderDrillRoute, is ConjugationRoute, is PhraseRoute, is PractiseRoute, TriageRoute -> true
+    is DrillRoute, is PointPracticeRoute, is GenderDrillRoute, is SmallWordsDrillRoute, is ConjugationRoute, is PhraseRoute, is PractiseRoute, TriageRoute -> true
     else -> false
 }
 
@@ -206,12 +208,12 @@ internal fun staysOn(route: Any): Boolean = when (route) {
  * or null for a page that lays itself out for the width.
  */
 fun pageMaxWidth(route: Any, wide: Boolean): Dp? = when (route) {
-    OnboardingRoute, TodayRoute, is MovedRoute, is LevelFinishedRoute, ProgressRoute, SettingsRoute, GenderRoute, is ProgressPartRoute, ShareProgressRoute -> null
+    OnboardingRoute, TodayRoute, is MovedRoute, is LevelFinishedRoute, ProgressRoute, SettingsRoute, GenderRoute, SmallWordsRoute, is ProgressPartRoute, ShareProgressRoute -> null
     // A page that is read frames itself, with its overview beside it when there is room (OverviewFrame).
     // So does a page that asks one thing at a time, such as a card or a trainer's question. Its
     // column keeps to the middle of the page (CentredOverviewFrame).
     is ReadingRoute, is LessonRoute, is SituationRoute, is MistakeRoute, is EntryRoute, is StudyRoute -> null
-    is DrillRoute, is PointPracticeRoute, is GenderDrillRoute, is ConjugationRoute, is PhraseRoute, is PractiseRoute, TriageRoute -> null
+    is DrillRoute, is PointPracticeRoute, is GenderDrillRoute, is SmallWordsDrillRoute, is ConjugationRoute, is PhraseRoute, is PractiseRoute, TriageRoute -> null
     // Browse and its pages show what is open beside their list.
     BrowseRoute, SearchRoute, is WordsRoute, GrammarRoute, SituationsRoute, TopicsRoute, NotesRoute, LookedUpRoute, ListenRoute, is LookUpRoute, RoutineRoute, is RoutineStepRoute, is CourseRoute, is CourseWeekRoute, is RoutineGetRoute, FirstWeeksRoute -> if (wide) null else ReadableWidth
     // These have more columns the wider the window.
@@ -268,6 +270,7 @@ fun linkOpener(nav: Navigator): (AppLink) -> Unit = { link ->
             LinkKind.Conjugation -> ConjugationRoute(link.id)
             LinkKind.Verb -> ConjugationRoute(verb = link.id)
             LinkKind.Gender -> GenderDrillRoute(infinite = false)
+            LinkKind.SmallWords -> SmallWordsDrillRoute(link.id.ifEmpty { null })
             LinkKind.Expressions -> PhraseRoute(PhraseKind.Expressions.name, link.id)
             LinkKind.Constructions -> PhraseRoute(PhraseKind.Constructions.name, link.id)
             LinkKind.LinkingWords -> PhraseRoute(PhraseKind.LinkingWords.name, link.id)
@@ -459,6 +462,30 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
                         onBack = { nav.close() },
                         onPractise = { infinite, endingsMode -> nav.open(GenderDrillRoute(infinite, endingsMode)) },
                         onOpenEntry = { nav.open(EntryRoute(it)) },
+                    )
+                }
+            }
+        }
+        SmallWordsRoute -> swipe(true) {
+            Tappable(nav) {
+                Centred {
+                    SmallWordsScreen(
+                        onBack = { nav.close() },
+                        onPractise = { words, endless -> nav.open(SmallWordsDrillRoute(words, endless)) },
+                        onOpenLink = linkOpener(nav),
+                    )
+                }
+            }
+        }
+        is SmallWordsDrillRoute -> {
+            Tappable(nav) {
+                Centred {
+                    SmallWordsDrillScreen(
+                        route.words,
+                        endless = route.endless,
+                        onBack = { nav.close() },
+                        onOpenEntry = { nav.open(EntryRoute(it)) },
+                        onOpenLink = linkOpener(nav),
                     )
                 }
             }

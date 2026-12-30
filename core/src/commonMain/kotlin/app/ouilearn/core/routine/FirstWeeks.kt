@@ -84,7 +84,7 @@ class FirstWeeks(
             RoutineItem(RoutineKind.LeOuLa, ANSWERS),
             if (knowsPresent()) RoutineItem(RoutineKind.Conjugation, ANSWERS, of = VerbTense.Present.name) else RoutineItem(RoutineKind.Expressions, ANSWERS),
         )
-        Level.A2 -> listOf(RoutineItem(RoutineKind.Conjugation, ANSWERS), RoutineItem(RoutineKind.LeOuLa, ANSWERS))
+        Level.A2 -> listOf(RoutineItem(RoutineKind.Conjugation, ANSWERS), RoutineItem(RoutineKind.SmallWords, ANSWERS))
         Level.B1 -> listOf(RoutineItem(RoutineKind.Conjugation, ANSWERS), RoutineItem(RoutineKind.Expressions, ANSWERS))
         Level.B2 -> listOf(RoutineItem(RoutineKind.Expressions, ANSWERS), RoutineItem(RoutineKind.LinkingWords, ANSWERS))
         Level.C1, Level.C2 -> listOf(RoutineItem(RoutineKind.Constructions, ANSWERS), RoutineItem(RoutineKind.LinkingWords, ANSWERS))

@@ -9,7 +9,7 @@
 # the GPL allows.
 
 """Writes the cards of the countries, the continents, and their nationalities in tools/countries.tsv
-into app/src/main/assets/deck/core.json.
+into app/src/main/assets/deck/core.json, and the questions of En or au into places.json there.
 
 docs/CONTENT.md says which countries are in the table and how each gets its level. Every card has
 the same plain examples, where a cousin comes from the country, lives there, or has the nationality,
@@ -38,6 +38,19 @@ VOWELS = tuple("aeiouyàâéèêëîïôöùûüœ")
 # What « de » becomes before a country, by the preposition for being there.
 FROM = {"au": "du ", "aux": "des ", "à la": "de la "}
 
+# What is said too, beside the preposition in the table, for being there and for coming from there. En or
+# au takes these as right. They are the ones the OQLF's list of countries, its pages on Haïti and on
+# islands, or the federal Language Portal gives, and those that are common in the press.
+ALSO = {
+    "andorre": (["à"], []), "antigua-et-barbuda": (["en"], []), "bahrein": (["au"], ["du"]), "barbade": (["en"], ["de"]),
+    "brunei": (["à"], ["de"]), "dominique": (["en"], ["de"]), "fidji": (["à"], ["de"]), "grenade": (["en"], ["de"]),
+    "haiti": (["à"], ["de"]), "jamaique": (["à la"], ["de la"]), "kiribati": (["aux"], ["des"]), "oman": (["en"], []),
+    "palaos": (["à"], ["de"]), "samoa": (["au", "à"], ["du", "de"]), "tonga": (["à", "au"], ["de", "du"]),
+    "trinite-et-tobago": (["à la"], ["de la"]), "tuvalu": (["à"], ["d'"]), "vanuatu": (["à"], ["de"]),
+}
+# Places whose name is a city's too, where « à » is right for the city and wrong for the place asked about.
+SHARES_ITS_NAME = {"quebec": "the province", "guatemala": "the country", "koweit": "the country", "luxembourg": "the country", "panama": "the country"}
+
 
 def rows():
     lines = [line for line in TABLE.read_text(encoding="utf-8").splitlines() if line and not line.startswith("#")]
@@ -53,6 +66,35 @@ def come_from(row):
         return FROM[row["preposition"]] + name
     elided = name.lower().startswith(VOWELS) or name == "Haïti"
     return ("d'" if elided else "de ") + name
+
+
+def place(row):
+    """What En or au asks about a row: its article, what goes before it, and its name in an English sentence."""
+    name, before = row["country"], row["preposition"]
+    if before == "à" or name in ("Haïti", "Israël"):
+        article = None
+    elif before == "aux":
+        article = "les"
+    elif name.lower().startswith(VOWELS):
+        article = "l'"
+    else:
+        article = "le" if row["gender"] == "m" else "la"
+    also_in, also_from = ALSO.get(row["id"], ([], []))
+    origin = come_from(row).removesuffix(name).strip()
+    if name.startswith("République "):
+        also_from = ["de"]
+    out = {"id": row["id"], "name": name, "article": article, "gender": row["gender"][0], "level": row["level"], "in": before, "from": origin,
+           "also_in": also_in, "also_from": also_from, "en": row["english"].split(";")[0].strip(), "city": row["id"] in SHARES_ITS_NAME}
+    if row["id"] in SHARES_ITS_NAME:
+        out["en"] += f" ({SHARES_ITS_NAME[row['id']]})"
+    return {key: value for key, value in out.items() if value}
+
+
+def write_places():
+    path = DECK_DIR / "places.json"
+    version = json.loads(path.read_text(encoding="utf-8"))["version"] if path.exists() else 1
+    data = {"version": version, "license": "CC BY-SA 4.0", "places": [place(row) for row in rows()]}
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
 def country_card(row):
@@ -91,6 +133,7 @@ def nationality_example(row, feminine):
 def main():
     from build_idioms import APPLIED
 
+    write_places()
     path = DECK_DIR / "core.json"
     deck = json.loads(path.read_text(encoding="utf-8"))
     by_id = {entry["id"]: entry for entry in deck["entries"]}
@@ -151,6 +194,8 @@ def faults(entries):
             levels[row["nationality_id"]] = min(other, row["level"], key=order.get)
             if entries.get(row["nationality_id"], {}).get("term") != row["nationality"]:
                 found.append(f"{name}: {row['nationality_id']} is not the card of « {row['nationality']} »")
+    for name in (ALSO.keys() | SHARES_ITS_NAME.keys()) - seen:
+        found.append(f"{name} is in build_countries.py and not in the table")
     for ident, level in levels.items():
         if entries.get(ident, {}).get("level") != level:
             found.append(f"{ident} is {entries.get(ident, {}).get('level')}, and its country is {level}")

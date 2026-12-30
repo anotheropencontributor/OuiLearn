@@ -121,15 +121,16 @@ import app.ouilearn.ui.res.conj_card_level
 import app.ouilearn.ui.res.culture_joke
 import app.ouilearn.ui.res.today_add
 import app.ouilearn.ui.res.today_count_of
-import app.ouilearn.ui.res.today_short_text
 import app.ouilearn.ui.res.today_move_earlier
 import app.ouilearn.ui.res.today_move_later
+import app.ouilearn.ui.res.today_short_text
 import app.ouilearn.ui.res.today_take_off
 import app.ouilearn.ui.res.today_tile_easier
 import app.ouilearn.ui.res.today_tile_expressions
 import app.ouilearn.ui.res.today_tile_gender
 import app.ouilearn.ui.res.today_tile_listening
 import app.ouilearn.ui.res.today_tile_notes
+import app.ouilearn.ui.res.today_tile_small_words
 import app.ouilearn.ui.res.today_tile_say
 import app.ouilearn.ui.res.today_tile_situations
 import app.ouilearn.ui.res.today_tile_tenses
@@ -168,6 +169,7 @@ data class TileTenses(val tenses: Set<VerbTense>, val fromLesson: Boolean, val l
 internal val TodayTile.place: SearchPlace
     get() = when (this) {
         TodayTile.Gender -> SearchPlace.Gender
+        TodayTile.SmallWords -> SearchPlace.SmallWords
         TodayTile.Conjugation -> SearchPlace.Conjugation
         TodayTile.Expressions -> SearchPlace.Expressions
         TodayTile.Constructions -> SearchPlace.Constructions
@@ -206,6 +208,7 @@ internal fun TodayTile.shown(ui: TilesUi, onOpen: (Any) -> Unit): Tile {
 @Composable
 private fun TodayTile.line(ui: TilesUi): String? = when (this) {
     TodayTile.Gender -> stringResource(Res.string.today_tile_gender)
+    TodayTile.SmallWords -> stringResource(Res.string.today_tile_small_words)
     TodayTile.Conjugation -> {
         val tenses = ui.tenses.tenses
         val level = ui.tenses.level

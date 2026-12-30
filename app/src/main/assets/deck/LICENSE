@@ -7,7 +7,7 @@ Constitution is reused under the Licence Ouverte 2.0, and the Canadian Charter i
 Canada's Reproduction of Federal Law Order.
 
 core.json, topics.json, situations.json, mistakes.json, gender.json, lessons.json, points.json,
-grammar.json, differences.json, sentences.json, index.json, ids.json
+grammar.json, differences.json, sentences.json, places.json, small_words.json, index.json, ids.json
   Written for OuiLearn by Adil Amarsi and OuiLearn contributors.
 
 reading.json

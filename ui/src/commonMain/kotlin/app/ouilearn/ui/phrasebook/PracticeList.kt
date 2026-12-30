@@ -89,6 +89,7 @@ import app.ouilearn.ui.res.practice_listening_examples
 import app.ouilearn.ui.res.practice_mistakes_examples
 import app.ouilearn.ui.res.practice_phrases
 import app.ouilearn.ui.res.practice_situations_examples
+import app.ouilearn.ui.res.practice_small_words_examples
 import app.ouilearn.ui.res.rewards_count_gender
 import app.ouilearn.ui.res.rewards_count_rounds
 import app.ouilearn.ui.res.today_next
@@ -132,7 +133,7 @@ class PracticeViewModel(data: DataServices) : ViewModel() {
 }
 
 /** Everything to practise with but listening, named and drawn as on Today. */
-private val GRAMMAR = listOf(TodayTile.Gender, TodayTile.Conjugation, TodayTile.Mistakes)
+private val GRAMMAR = listOf(TodayTile.Gender, TodayTile.SmallWords, TodayTile.Conjugation, TodayTile.Mistakes)
 private val PHRASES = listOf(TodayTile.Expressions, TodayTile.Constructions, TodayTile.LinkingWords, TodayTile.SituationDrill)
 
 /** What to practise next, and everything to practise with as tiles, which stand in groups on a wide page. */
@@ -193,6 +194,7 @@ private fun TodayTile.toPractise(totals: ActivityTotals, onOpen: (Any) -> Unit):
     val look = place.look
     val right = when (this) {
         TodayTile.Gender -> totals.genderRight
+        TodayTile.SmallWords -> totals.smallWordsRight
         TodayTile.Conjugation -> totals.conjugationRight
         TodayTile.Expressions -> totals.expressionsRight
         TodayTile.Constructions -> totals.constructionsRight
@@ -211,6 +213,7 @@ private fun TodayTile.toPractise(totals: ActivityTotals, onOpen: (Any) -> Unit):
     }
     val examples = when (this) {
         TodayTile.Gender -> Res.string.practice_gender_examples
+        TodayTile.SmallWords -> Res.string.practice_small_words_examples
         TodayTile.Conjugation -> Res.string.practice_conjugation_examples
         TodayTile.Mistakes -> Res.string.practice_mistakes_examples
         TodayTile.Expressions -> Res.string.practice_expressions_examples

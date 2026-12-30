@@ -26,6 +26,7 @@
     <string name="routine_kind_readings">Texts read</string>
     <string name="routine_kind_reviews">Flashcard reviews</string>
     <string name="routine_kind_situations">Situation phrases practised</string>
+    <string name="routine_kind_small_words">Small words, right answers</string>
     <string name="routine_kind_topic">Topic words practised</string>
     <string name="routine_line_lesson">the lesson “%1$s”</string>
     <string name="routine_line_text">the text “%1$s”</string>

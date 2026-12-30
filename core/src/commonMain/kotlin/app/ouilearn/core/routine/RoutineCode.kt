@@ -54,6 +54,7 @@ object RoutineCode {
         RoutineKind.Expressions to 'E',
         RoutineKind.Constructions to 'K',
         RoutineKind.LinkingWords to 'W',
+        RoutineKind.SmallWords to 'P',
         RoutineKind.Lessons to 'L',
         RoutineKind.Readings to 'X',
         RoutineKind.Culture to 'U',

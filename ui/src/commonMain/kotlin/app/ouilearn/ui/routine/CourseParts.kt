@@ -93,6 +93,7 @@ import app.ouilearn.ui.res.routine_error_topic
 import app.ouilearn.ui.res.routine_error_week_number
 import app.ouilearn.ui.res.routine_error_week_order
 import app.ouilearn.ui.res.routine_error_weeks
+import app.ouilearn.ui.res.routine_error_words
 import app.ouilearn.ui.res.routine_in_use
 import app.ouilearn.ui.res.routine_lines_left
 import app.ouilearn.ui.res.routine_steps_count
@@ -248,6 +249,7 @@ private fun reason(problem: RoutineProblem): String = when (problem) {
             RoutineKind.NamedLesson -> Res.string.routine_error_lesson
             RoutineKind.NamedText -> Res.string.routine_error_text
             RoutineKind.Topic -> Res.string.routine_error_topic
+            RoutineKind.SmallWords -> Res.string.routine_error_words
             else -> Res.string.routine_error_tense
         }
         val close = problem.close.size

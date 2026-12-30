@@ -1,5 +1,5 @@
 {
- "version": 22,
+ "version": 23,
  "lessons": [
   {
    "id": "a1-greetings",
@@ -495,6 +495,9 @@
     "a1-greetings"
    ],
    "practice": {
+    "small_words": [
+     "countries-in"
+    ],
     "topics": [
      "people",
      "countries",
@@ -1486,7 +1489,10 @@
     "a1-introduce"
    ],
    "practice": {
-    "gender": true
+    "gender": true,
+    "small_words": [
+     "du-de"
+    ]
    },
    "teaches": [
     "le",
@@ -2934,6 +2940,9 @@
     "a1-verbs"
    ],
    "practice": {
+    "small_words": [
+     "quel"
+    ],
     "expressions": [
      "comment-ca-va",
      "ou-est",
@@ -5409,6 +5418,10 @@
    ],
    "practice": {
     "gender": true,
+    "small_words": [
+     "countries-in",
+     "countries-from"
+    ],
     "topics": [
      "town",
      "countries",
@@ -6171,7 +6184,10 @@
     "a1-articles"
    ],
    "practice": {
-    "gender": true
+    "gender": true,
+    "small_words": [
+     "ce-cet/this/that"
+    ]
    },
    "teaches": [
     "ce",
@@ -6427,6 +6443,9 @@
     "a1-ce-cette"
    ],
    "practice": {
+    "small_words": [
+     "du-de"
+    ],
     "topics": [
      "shopping",
      "food"
@@ -7684,6 +7703,9 @@
    "practice": {
     "tenses": [
      "Imperatif"
+    ],
+    "small_words": [
+     "order/command/command_moi/command_s/not_command"
     ]
    }
   },
@@ -8584,6 +8606,9 @@
      "Present",
      "PasseCompose"
     ],
+    "small_words": [
+     "me-te-se"
+    ],
     "topics": [
      "daily"
     ]
@@ -9347,6 +9372,12 @@
    "after": [
     "a2-weekend"
    ],
+   "practice": {
+    "small_words": [
+     "le-lui",
+     "order/before/negative/past/infinitive"
+    ]
+   },
    "teaches": [
     "le",
     "la",
@@ -10056,6 +10087,9 @@
     "a2-object-pronouns"
    ],
    "practice": {
+    "small_words": [
+     "le-lui"
+    ],
     "topics": [
      "texting"
     ]
@@ -13250,6 +13284,9 @@
     "a2-phone"
    ],
    "practice": {
+    "small_words": [
+     "a-de"
+    ],
     "constructions": [
      "commencer-a",
      "apprendre-a",
@@ -14143,6 +14180,9 @@
     "a2-phone"
    ],
    "practice": {
+    "small_words": [
+     "y-en"
+    ],
     "constructions": [
      "avoir-besoin-de",
      "avoir-envie-de",
@@ -14595,6 +14635,11 @@
    "after": [
     "a2-object-pronouns"
    ],
+   "practice": {
+    "small_words": [
+     "qui-que/qui/que/où"
+    ]
+   },
    "teaches": [
     "qui",
     "que",
@@ -14823,6 +14868,11 @@
    "after": [
     "a1-adjectives"
    ],
+   "practice": {
+    "small_words": [
+     "ce-cet/noun/job/person/clock"
+    ]
+   },
    "teaches": [
     "ce"
    ]
@@ -19547,6 +19597,11 @@
     "a2-object-pronouns",
     "b1-y-en"
    ],
+   "practice": {
+    "small_words": [
+     "order"
+    ]
+   },
    "teaches": [
     "y",
     "en",
@@ -20564,6 +20619,12 @@
     "a1-questions",
     "a2-relatives"
    ],
+   "practice": {
+    "small_words": [
+     "lequel/ask/thing/person",
+     "ce-cet/one"
+    ]
+   },
    "teaches": [
     "lequel",
     "celui"
@@ -21470,6 +21531,10 @@
     "b1-lequel-celui"
    ],
    "practice": {
+    "small_words": [
+     "qui-que",
+     "lequel"
+    ],
     "constructions": [
      "avoir-besoin-de",
      "avoir-envie-de",
@@ -21981,7 +22046,12 @@
    ],
    "after": [
     "a1-questions"
-   ]
+   ],
+   "practice": {
+    "small_words": [
+     "ce-qui"
+    ]
+   }
   },
   {
    "id": "b2-reported",
@@ -24594,6 +24664,9 @@
     "a2-relatives"
    ],
    "practice": {
+    "small_words": [
+     "ce-qui"
+    ],
     "constructions": [
      "c-est-qui-c-est-que",
      "ce-qui-ce-que",

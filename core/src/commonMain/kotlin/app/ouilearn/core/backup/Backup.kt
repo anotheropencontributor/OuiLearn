@@ -197,6 +197,9 @@ data class BackupActivity(
     /** Right answers in the Linking words trainer, first try only. */
     @EncodeDefault(EncodeDefault.Mode.NEVER)
     val linkingRight: Int = 0,
+    /** Right answers in Small words, first try only. */
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val smallWordsRight: Int = 0,
     /**
      * Study days (epoch days) on which the daily goal was met, as they happened. Null in a backup
      * made by 1.0.0 or earlier, whose days are worked out from its reviews after a restore.

@@ -28,7 +28,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -45,9 +44,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.buildAnnotatedString
@@ -78,15 +75,13 @@ import app.ouilearn.ui.components.AppSheet
 import app.ouilearn.ui.components.CheckRow
 import app.ouilearn.ui.components.Chevron
 import app.ouilearn.ui.components.ExampleTile
-import app.ouilearn.ui.components.ExampleTileGrid
 import app.ouilearn.ui.components.FrenchHeading
 import app.ouilearn.ui.components.FrenchText
 import app.ouilearn.ui.components.LazyScrollCueBox
-import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.NotePanel
+import app.ouilearn.ui.components.OneAtATime
 import app.ouilearn.ui.components.NotePanelToCome
 import app.ouilearn.ui.components.OptionRow
-import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.PressRow
 import app.ouilearn.ui.components.SetupPage
 import app.ouilearn.ui.components.SetupTitle
@@ -138,7 +133,6 @@ import app.ouilearn.ui.res.conj_direction_both
 import app.ouilearn.ui.res.conj_direction_title
 import app.ouilearn.ui.res.conj_direction_to_english
 import app.ouilearn.ui.res.conj_direction_to_french
-import app.ouilearn.ui.res.conj_fewer_tenses
 import app.ouilearn.ui.res.conj_look_up
 import app.ouilearn.ui.res.conj_look_up_field
 import app.ouilearn.ui.res.conj_look_up_none
@@ -272,20 +266,12 @@ private fun directionName(direction: TranslationDirection): String = stringResou
 private fun lengthName(length: Int): String =
     if (length == ConjugationChoices.KEEP_GOING) stringResource(Res.string.conj_card_endless) else pluralStringResource(Res.plurals.phrase_round_size, length, length)
 
-/** One tense at a time: four on a phone, nine where there is room, and the rest on asking. A large window has them all at once. */
 @Composable
 private fun SingleTenses(level: Level, layout: TrainerLayout, asked: Boolean, onAll: () -> Unit, enabled: Boolean, onStart: (VerbTense) -> Unit) {
-    val wide = LocalWideLayout.current
-    val large = layout == TrainerLayout.Large
-    val columns = layout != TrainerLayout.One
-    val all = asked || large
     val order = TenseExample.order(level)
-    val shown = if (all) order else order.take(if (wide) TENSES_WIDE else TENSES_NARROW)
-    val more = if (all) stringResource(Res.string.conj_fewer_tenses) else stringResource(Res.string.conj_all_tenses, order.size)
-    // In two columns the odd place at the end of the grid holds it instead.
-    TrainerHeading(stringResource(Res.string.conj_one_tense), more.takeUnless { columns }, top = if (columns) 0.dp else Spacing.m, onLink = onAll)
-    ExampleTileGrid(
-        shown.map { tense ->
+    OneAtATime(
+        stringResource(Res.string.conj_one_tense),
+        order.map { tense ->
             val example = TenseExample.of(tense)
             ExampleTile(
                 fr(example.french),
@@ -294,20 +280,16 @@ private fun SingleTenses(level: Level, layout: TrainerLayout, asked: Boolean, on
                 tenseLabel(tense),
             ) { if (enabled) onStart(tense) }
         },
-        columns = if (large) TENSES_ACROSS else if (columns || !wide) 2 else 3,
-        minHeight = if (columns) 124.dp else 116.dp,
-        last = if (!columns || large) null else { place ->
-            Panel(onAll, place.semantics { role = Role.Button }) {
-                Column(Modifier.weight(1f).padding(Spacing.l), verticalArrangement = Arrangement.Center) {
-                    Text(more, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
-                    Text(stringResource(Res.string.conj_all_tenses_line), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-            }
-        },
+        layout,
+        asked,
+        onAll,
+        all = stringResource(Res.string.conj_all_tenses, order.size),
+        what = stringResource(Res.string.conj_all_tenses_line),
+        wide = TENSES_WIDE,
+        across = TENSES_ACROSS,
     )
 }
 
-private const val TENSES_NARROW = 4
 private const val TENSES_WIDE = 9
 private const val TENSES_ACROSS = 3
 private val MOST_SPARE = 200.dp

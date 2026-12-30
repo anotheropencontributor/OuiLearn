@@ -377,6 +377,7 @@ private fun kindName(kind: RoutineKind): Int = when (kind) {
     RoutineKind.Reviews -> R.string.routine_kind_reviews
     RoutineKind.NewWords -> R.string.routine_kind_new_words
     RoutineKind.LeOuLa -> R.string.routine_kind_gender
+    RoutineKind.SmallWords -> R.string.routine_kind_small_words
     RoutineKind.Conjugation -> R.string.routine_kind_conjugation
     RoutineKind.Expressions -> R.string.routine_kind_expressions
     RoutineKind.Constructions -> R.string.routine_kind_constructions

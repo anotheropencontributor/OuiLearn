@@ -78,7 +78,7 @@ class StoredNamesTest {
 
     @Test
     fun routineItems() = assertEquals(
-        listOf("Reviews", "NewWords", "LeOuLa", "Conjugation", "Expressions", "Constructions", "LinkingWords", "Lessons", "Readings", "Culture", "Mistakes", "Situations", "Topic", "NamedLesson", "NamedText"),
+        listOf("Reviews", "NewWords", "LeOuLa", "Conjugation", "Expressions", "Constructions", "LinkingWords", "SmallWords", "Lessons", "Readings", "Culture", "Mistakes", "Situations", "Topic", "NamedLesson", "NamedText"),
         RoutineKind.entries.map { it.name },
     )
 
@@ -111,7 +111,7 @@ class StoredNamesTest {
     fun todayTiles() = assertEquals(
         listOf(
             "Gender", "Conjugation", "Expressions", "Constructions", "LinkingWords", "Mistakes", "EasierWords", "Topics", "Notes", "ShortText",
-            "Listening", "SituationDrill", "Culture",
+            "Listening", "SituationDrill", "Culture", "SmallWords",
         ),
         TodayTile.entries.map { it.name },
     )

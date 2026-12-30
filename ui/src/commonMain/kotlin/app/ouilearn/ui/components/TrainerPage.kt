@@ -38,7 +38,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -53,6 +55,7 @@ import app.ouilearn.ui.platform.DateStyle
 import app.ouilearn.ui.platform.nowMillis
 import app.ouilearn.ui.platform.rememberDateFormatter
 import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.conj_fewer_tenses
 import app.ouilearn.ui.res.phrase_loading
 import app.ouilearn.ui.res.trainer_change
 import app.ouilearn.ui.res.trainer_first_choice
@@ -263,3 +266,44 @@ fun choiceLabel(practised: Boolean): StringResource = if (practised) Res.string.
 
 /** The words of a line such as « Common verbs · typed · 10 questions », which starts with a capital. */
 fun detailLine(vararg parts: String?): String = parts.filterNotNull().joinToString(" · ").replaceFirstChar { it.uppercase() }
+
+/**
+ * Single things to practise under [title], each started from its tile: four on a phone, as many as [wide] says where
+ * there is room, and the rest once they are [asked] for. [all] names the way to them, and [what] says what
+ * they are. A large window has them all at once, [across] to a row.
+ */
+@Composable
+fun OneAtATime(
+    title: String,
+    tiles: List<ExampleTile>,
+    layout: TrainerLayout,
+    asked: Boolean,
+    onAll: () -> Unit,
+    all: String,
+    what: String,
+    wide: Int,
+    across: Int,
+) {
+    val roomy = LocalWideLayout.current
+    val large = layout == TrainerLayout.Large
+    val columns = layout != TrainerLayout.One
+    val shown = if (asked || large) tiles else tiles.take(if (roomy) wide else NARROW)
+    val more = if (asked || large) stringResource(Res.string.conj_fewer_tenses) else all
+    // In two columns the odd place at the end of the grid holds it instead.
+    TrainerHeading(title, more.takeUnless { columns }, top = if (columns) 0.dp else Spacing.m, onLink = onAll)
+    ExampleTileGrid(
+        shown,
+        columns = if (large) across else if (columns || !roomy) 2 else 3,
+        minHeight = if (columns) 124.dp else 116.dp,
+        last = if (!columns || large) null else { place ->
+            Panel(onAll, place.semantics { role = Role.Button }) {
+                Column(Modifier.weight(1f).padding(Spacing.l), verticalArrangement = Arrangement.Center) {
+                    Text(more, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+                    Text(what, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        },
+    )
+}
+
+private const val NARROW = 4

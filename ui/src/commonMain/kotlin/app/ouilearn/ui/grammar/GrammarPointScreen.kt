@@ -134,6 +134,7 @@ internal fun practiceOn(point: GrammarPoint, lessons: List<Lesson>): Practice {
     return Practice(
         tenses = point.tenses,
         gender = all.any { it.gender },
+        smallWords = all.flatMap { it.smallWords }.distinct(),
         expressions = all.flatMap { it.expressions }.distinct(),
         constructions = all.flatMap { it.constructions }.distinct(),
         linking = all.flatMap { it.linking }.distinct(),

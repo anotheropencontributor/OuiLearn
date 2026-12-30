@@ -56,6 +56,7 @@ import kotlinx.serialization.Serializable
 @Serializable data class MistakeRoute(val id: String)
 @Serializable data class DrillRoute(val mistakeId: String? = null)
 @Serializable object GenderRoute
+@Serializable object SmallWordsRoute
 
 /** [tenses] (from Practice.tenseKey) starts one round with those tenses, leaving the learner's own choice alone. [verb] asks only about that infinitive. */
 @Serializable data class ConjugationRoute(val tenses: String? = null, val verb: String? = null)
@@ -64,6 +65,9 @@ import kotlinx.serialization.Serializable
 @Serializable data class PhraseRoute(val kind: String, val focus: String? = null, val family: String? = null)
 
 @Serializable data class GenderDrillRoute(val infinite: Boolean = true, val endingsMode: Boolean = false)
+
+/** A round of Small words, or one that goes on. [words] are [WordChoice][app.ouilearn.core.smallwords.WordChoice]s, or null for the groups the learner has ticked. */
+@Serializable data class SmallWordsDrillRoute(val words: String? = null, val endless: Boolean = false)
 @Serializable object AboutRoute
 @Serializable object RoutineRoute
 

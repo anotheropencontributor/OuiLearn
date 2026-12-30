@@ -43,10 +43,14 @@
     <string name="gender_ending_prompt">Cette terminaison est-elle masculine ou féminine?</string>
     <string name="gender_double_question">Quel genre donne ce sens?</string>
     <string name="gender_question">Masculin ou féminin?</string>
+    <string name="places_what">Que pratiquer?</string>
+    <string name="places_how_many">Combien de questions?</string>
+    <string name="places_question">Quel mot manque-t-il?</string>
     <string name="practice_situations">Que diriez-vous?</string>
     <string name="info_situations_body">Plusieurs façons de dire la même chose, du plus soutenu au plus familier, classées selon ce que vous voulez faire : remercier, exprimer un désaccord, changer de sujet. Touchez une expression pour l’ouvrir ou ajoutez-la à vos nouvelles cartes. « Que diriez-vous? » décrit un moment : cherchez ce que vous diriez, puis comparez avec les expressions qui conviennent.</string>
     <string name="info_mistakes_body">Les erreurs que font souvent les anglophones en français, chacune expliquée avec des exemples faux et corrigés, puis travaillée. Les leçons qui y touchent renvoient vers elles et, quand c’est utile, « Pour s’entraîner » ouvre la conjugaison aux temps concernés ou « Le ou la? ».</string>
     <string name="info_gender_title">Le ou la?</string>
+    <string name="info_small_words_body">Les petits mots qui tiennent la phrase ensemble, un groupe à la fois ou plusieurs mélangés : en et au, du et de, y et en, qui et que, et l’ordre des pronoms. Quatre groupes importants à votre niveau sont cochés jusqu’à ce que vous en choisissiez d’autres. Chaque réponse est expliquée, et une question manquée revient plus tard dans la série. Avant le B1, vous choisissez le mot dans une liste; à partir du B1, vous le tapez. **Modifier** permet de changer les deux. Quand plusieurs mots conviennent, chacun compte.</string>
     <string name="reading_questions">Avez-vous compris?</string>
     <string name="info_culture_body">De courts textes sur la vie en France et au Québec : ce que les gens mangent, fêtent et font la fin de semaine, et les livres, les films, les chansons et les émissions avec lesquels ils ont grandi. Ils vont du A1 au B2, sans questions à la fin.\n\nLa blague change chaque jour. Essayez d’abord de la comprendre en français : « Voir la réponse » donne la réponse, l’anglais et ce qui est drôle. Ensuite, touchez un mot pour voir son sens. « Une autre » passe à la suivante.</string>
     <string name="routine_celebrate">Routine faite pour aujourd’hui!</string>

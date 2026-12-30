@@ -1,0 +1,94 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Written for OuiLearn and licensed CC BY-SA 4.0, like the decks it goes into (docs/LICENSING.md).
+
+# What a small word is for, shown to a learner who picked it where another was right. It has to be true whatever
+# the sentence was. The column for names the right answers, or the reasons, it is shown for, where it isn't all of them.
+# group	word	for	english	french
+
+countries-in	en		En is for a feminine country, or one that starts with a vowel sound: en Italie, en Iran.	En va avec un pays féminin, ou qui commence par un son de voyelle : en Italie, en Iran.
+countries-in	au		Au is for a masculine country that starts with a consonant: au Canada.	Au va avec un pays masculin qui commence par une consonne : au Canada.
+countries-in	aux		Aux is for a plural country: aux États-Unis.	Aux va avec un pays au pluriel : aux États-Unis.
+countries-in	à		À is for a country with no article: à Cuba.	À va avec un pays sans article : à Cuba.
+countries-in	à la		À la is for a few islands: à la Barbade.	À la va avec quelques îles : à la Barbade.
+countries-from	du		Du is for a masculine country that starts with a consonant: du Canada.	Du va avec un pays masculin qui commence par une consonne : du Canada.
+countries-from	des		Des is for a plural country: des États-Unis.	Des va avec un pays au pluriel : des États-Unis.
+countries-from	de		De alone is for a feminine country, or one with no article: de France, de Cuba.	De tout seul va avec un pays féminin, ou sans article : de France, de Cuba.
+countries-from	d'		D' is de before a vowel sound: d'Italie.	D' remplace de devant un son de voyelle : d'Italie.
+countries-from	de la		De la is for a few islands and republics: de la Barbade.	De la va avec quelques îles et républiques : de la Barbade.
+
+du-de	du	de la, de l', des	Du goes before a masculine noun that starts with a consonant: du pain.	Du va devant un nom masculin qui commence par une consonne : du pain.
+du-de	de la	du, de l', des	De la goes before a feminine noun that starts with a consonant: de la soupe.	De la va devant un nom féminin qui commence par une consonne : de la soupe.
+du-de	de l'	du, de la, des	De l' goes before a singular noun that starts with a vowel sound: de l'eau.	De l' va devant un nom singulier qui commence par un son de voyelle : de l'eau.
+du-de	des	du, de la, de l'	Des goes before a plural noun: des pommes.	Des va devant un nom au pluriel : des pommes.
+du-de	de	du, de la, de l', des	De alone comes after a negative or a quantity: pas de pain, un kilo de pommes.	De tout seul vient après une négation ou une quantité : pas de pain, un kilo de pommes.
+du-de	d'	du, de la, de l', des	D' comes after a negative or a quantity: pas d'eau, un verre d'eau.	D' vient après une négation ou une quantité : pas d'eau, un verre d'eau.
+
+me-te-se	me		Me goes with je: je me lève.	Me va avec je : je me lève.
+me-te-se	te		Te goes with tu: tu te lèves.	Te va avec tu : tu te lèves.
+me-te-se	se		Se goes with il, elle, on, ils, and elles: elle se lève.	Se va avec il, elle, on, ils et elles : elle se lève.
+me-te-se	nous		Nous goes with the subject nous: nous nous levons.	Nous va avec le sujet nous : nous nous levons.
+me-te-se	vous		Vous goes with the subject vous: vous vous levez.	Vous va avec le sujet vous : vous vous levez.
+
+quel	quel		Quel is masculine singular: quel jour.	Quel est au masculin singulier : quel jour.
+quel	quelle		Quelle is feminine singular: quelle heure.	Quelle est au féminin singulier : quelle heure.
+quel	quels		Quels is masculine plural: quels livres.	Quels est au masculin pluriel : quels livres.
+quel	quelles		Quelles is feminine plural: quelles villes.	Quelles est au féminin pluriel : quelles villes.
+
+ce-cet	ce	cet, cette, ces	Ce goes before a masculine noun that starts with a consonant: ce livre.	Ce va devant un nom masculin qui commence par une consonne : ce livre.
+ce-cet	ce	ça, cela	Ce comes before a noun or être. With other verbs it is ça: ça marche.	Ce vient devant un nom ou devant être. Avec un autre verbe, on dit ça : ça marche.
+ce-cet	ce	se	Ce points to something: ce matin. In elle se lève, the pronoun is se.	Ce montre quelque chose : ce matin. Dans elle se lève, le pronom est se.
+ce-cet	se	ce	Se goes with a verb: elle se lève.	Se va avec un verbe : elle se lève.
+ce-cet	cet		Cet goes before a masculine noun that starts with a vowel sound: cet homme.	Cet va devant un nom masculin qui commence par un son de voyelle : cet homme.
+ce-cet	cette		Cette goes before a feminine singular noun: cette ville.	Cette va devant un nom féminin singulier : cette ville.
+ce-cet	ces	ce, cet, cette	Ces goes before a plural noun: ces livres.	Ces va devant un nom au pluriel : ces livres.
+ce-cet	ces	ses, s'est, c'est	Ces points to several things: ces livres, these books.	Ces montre plusieurs choses : ces livres, ceux qui sont là.
+ce-cet	ses		Ses is his, her, or its, before a plural noun: ses livres.	Ses indique à qui sont plusieurs choses : ses livres, les siens.
+ce-cet	c'est		C'est comes before a noun with its article or mon, or speaks of something in general: c'est mon frère, c'est beau.	C'est vient devant un nom et son déterminant, ou parle de quelque chose en général : c'est mon frère, c'est beau.
+ce-cet	s'est		S'est belongs to a verb such as se lever: elle s'est levée.	S'est fait partie d'un verbe comme se lever : elle s'est levée.
+ce-cet	il est		Il est takes an adjective, or a job with no article: il est grand, il est médecin.	Il est va avec un adjectif, ou un métier sans article : il est grand, il est médecin.
+ce-cet	elle est		Elle est takes an adjective, or a job with no article: elle est grande, elle est médecin.	Elle est va avec un adjectif, ou un métier sans article : elle est grande, elle est médecin.
+ce-cet	celui		Celui stands for a masculine singular noun: ce train et celui de midi.	Celui remplace un nom masculin singulier : ce train et celui de midi.
+ce-cet	celle		Celle stands for a feminine singular noun: ma voiture et celle de Paul.	Celle remplace un nom féminin singulier : ma voiture et celle de Paul.
+ce-cet	ceux		Ceux stands for a masculine plural noun: mes livres et ceux de Paul.	Ceux remplace un nom masculin pluriel : mes livres et ceux de Paul.
+ce-cet	celles		Celles stands for a feminine plural noun: mes clés et celles de Paul.	Celles remplace un nom féminin pluriel : mes clés et celles de Paul.
+
+le-lui	le		Le stands for someone or something masculine, with no à: voir Paul, je le vois.	Le remplace une personne ou une chose au masculin, sans à : voir Paul, je le vois.
+le-lui	la		La stands for someone or something feminine, with no à: voir Marie, je la vois.	La remplace une personne ou une chose au féminin, sans à : voir Marie, je la vois.
+le-lui	l'		L' stands for one person or thing, with no à: aider Paul, je l'aide.	L' remplace une personne ou une chose, sans à : aider Paul, je l'aide.
+le-lui	les		Les stands for several people or things, with no à: voir mes amis, je les vois.	Les remplace plusieurs personnes ou choses, sans à : voir mes amis, je les vois.
+le-lui	lui		Lui stands for à and one person: parler à Paul, je lui parle.	Lui remplace à et une personne : parler à Paul, je lui parle.
+le-lui	leur		Leur stands for à and several people: parler à mes amis, je leur parle.	Leur remplace à et plusieurs personnes : parler à mes amis, je leur parle.
+
+y-en	y		Y stands for a place, or for à and a thing: je vais à Lyon, j'y vais.	Y remplace un lieu, ou à et une chose : je vais à Lyon, j'y vais.
+y-en	en		En stands for de and what follows, or for what is counted: j'ai deux chats, j'en ai deux.	En remplace de et ce qui suit, ou ce que l'on compte : j'ai deux chats, j'en ai deux.
+
+a-de	à		À follows verbs such as commencer, apprendre, and aider: apprendre à lire.	À suit des verbes comme commencer, apprendre et aider : apprendre à lire.
+a-de	de		De follows verbs such as décider, essayer, and oublier: décider de partir.	De suit des verbes comme décider, essayer et oublier : décider de partir.
+a-de	-		No small word follows verbs such as vouloir, pouvoir, and aimer: vouloir partir.	Aucun petit mot ne suit des verbes comme vouloir, pouvoir et aimer : vouloir partir.
+
+qui-que	qui		Qui is the subject of the verb after it: le train qui arrive.	Qui est le sujet du verbe qui suit : le train qui arrive.
+qui-que	que		Que is the object of the verb, which has a subject of its own: le livre que je lis.	Que est le complément du verbe, qui a son propre sujet : le livre que je lis.
+qui-que	dont		Dont stands for de and a noun: parler de ce film, le film dont je parle.	Dont remplace de et un nom : parler de ce film, le film dont je parle.
+qui-que	où		Où is for a place or a time: la ville où j'habite, le jour où je pars.	Où va avec un lieu ou un moment : la ville où j'habite, le jour où je pars.
+
+lequel	lequel		Lequel is masculine singular.	Lequel est au masculin singulier.
+lequel	laquelle		Laquelle is feminine singular.	Laquelle est au féminin singulier.
+lequel	lesquels		Lesquels is masculine plural.	Lesquels est au masculin pluriel.
+lequel	lesquelles		Lesquelles is feminine plural.	Lesquelles est au féminin pluriel.
+lequel	qui		After a preposition, qui is only for people: l'ami avec qui je parle.	Après une préposition, qui ne va qu'avec des personnes : l'ami avec qui je parle.
+lequel	auquel		Auquel is à and lequel, masculine singular.	Auquel réunit à et lequel, au masculin singulier.
+lequel	à laquelle		À laquelle is feminine singular.	À laquelle est au féminin singulier.
+lequel	auxquels		Auxquels is à and lesquels, masculine plural.	Auxquels réunit à et lesquels, au masculin pluriel.
+lequel	auxquelles		Auxquelles is à and lesquelles, feminine plural.	Auxquelles réunit à et lesquelles, au féminin pluriel.
+lequel	à qui		À qui is only for people: l'ami à qui j'écris.	À qui ne va qu'avec des personnes : l'ami à qui j'écris.
+lequel	duquel		Duquel is de and lequel, masculine singular.	Duquel réunit de et lequel, au masculin singulier.
+lequel	de laquelle		De laquelle is feminine singular.	De laquelle est au féminin singulier.
+lequel	desquels		Desquels is de and lesquels, masculine plural.	Desquels réunit de et lesquels, au masculin pluriel.
+lequel	desquelles		Desquelles is de and lesquelles, feminine plural.	Desquelles réunit de et lesquelles, au féminin pluriel.
+lequel	dont		Dont doesn't go with a preposition such as à côté de or au bout de.	Dont ne va pas avec une préposition comme à côté de ou au bout de.
+
+ce-qui	ce qui		Ce qui is the subject of the verb after it: ce qui compte.	Ce qui est le sujet du verbe qui suit : ce qui compte.
+ce-qui	ce que		Ce que is the object of the verb, which has a subject of its own: ce que je veux.	Ce que est le complément du verbe, qui a son propre sujet : ce que je veux.
+ce-qui	ce dont		Ce dont stands for de and a thing: avoir besoin de, ce dont j'ai besoin.	Ce dont remplace de et une chose : avoir besoin de, ce dont j'ai besoin.

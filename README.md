@@ -136,7 +136,7 @@ Contributing and maintaining:
 OuiLearn is written and maintained by **Adil Amarsi**. Copyright © 2026 Adil Amarsi.
 
 - App code: [GNU GPL v3](LICENSE), with an [additional permission](APP-STORE-PERMISSION.md) for Apple's App Store and TestFlight. Each of our source files starts with a copyright and licence notice. The notice reserves text and data mining in the EU, except as the GPL allows.
-- Card content: [CC BY-SA 4.0](app/src/main/assets/deck/LICENSE). The lessons, expressions, common mistakes, and many of the example sentences were written for OuiLearn. The word list is adapted from Lexique 4.15 and Wiktionary.
+- Card content: [CC BY-SA 4.0](app/src/main/assets/deck/LICENSE). The lessons, expressions, common mistakes, questions of the Small words trainer, and many of the example sentences were written for OuiLearn. The word list is adapted from Lexique 4.15 and Wiktionary.
 - Reading texts: the original texts are in the public domain, with two exceptions. The French Constitution is reused under the Licence Ouverte 2.0. The Canadian Charter of Rights and Freedoms is reproduced in both official languages under Canada's Reproduction of Federal Law Order.
 - Third-party credits: [NOTICE.md](NOTICE.md)
 

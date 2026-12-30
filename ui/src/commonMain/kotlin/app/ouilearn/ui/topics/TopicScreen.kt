@@ -41,6 +41,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.KeyboardArrowDown
+import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
@@ -75,6 +76,8 @@ import app.ouilearn.core.deck.Topic
 import app.ouilearn.core.lessons.Lesson
 import app.ouilearn.core.mistakes.Mistake
 import app.ouilearn.core.reading.ReadingText
+import app.ouilearn.core.smallwords.WordChoice
+import app.ouilearn.core.smallwords.WordGroup
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.Settings
@@ -99,6 +102,7 @@ import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.PanelButtons
+import app.ouilearn.ui.components.PageRow
 import app.ouilearn.ui.components.RowDivider
 import app.ouilearn.ui.components.StartedBar
 import app.ouilearn.ui.components.StillReading
@@ -159,6 +163,9 @@ import app.ouilearn.ui.res.topics_word_known
 import app.ouilearn.ui.routine.activity
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
+import app.ouilearn.ui.res.words_link
+import app.ouilearn.ui.smallwords.help
+import app.ouilearn.ui.smallwords.title
 import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -310,7 +317,7 @@ fun TopicScreen(id: String, onBack: (() -> Unit)?, onPractise: () -> Unit, onOpe
                     item(key = "head") {
                         TopicHead(shown, titled = onBack == null, onPractise, onFocus = { choosing = true }, onCounts = { vm.setPracticeCounts(it) })
                     }
-                    if (shown.lessons.isNotEmpty() || shown.mistakes.isNotEmpty() || shown.texts.isNotEmpty()) item(key = "beyond") { TopicBeyond(shown, french, onOpenLink) }
+                    if (shown.topic.id == COUNTRIES || shown.lessons.isNotEmpty() || shown.mistakes.isNotEmpty() || shown.texts.isNotEmpty()) item(key = "beyond") { TopicBeyond(shown, french, onOpenLink) }
                     val (words, expressions) = parts
                     listOf(Res.string.search_words to words, Res.string.search_expressions to expressions).forEach { (title, part) ->
                         if (part.isEmpty()) return@forEach
@@ -426,6 +433,10 @@ private fun TopicHead(ui: TopicUi, titled: Boolean, onPractise: () -> Unit, onFo
     }
 }
 
+/** The topic whose words Small words asks about. */
+private const val COUNTRIES = "countries"
+private val COUNTRY_WORDS = WordChoice.write(WordGroup.entries.filter { it.countries }.map(::WordChoice))
+
 /** The lessons, the common mistakes, and the texts of the topic, folded so that its words stay close to the top. */
 @Composable
 private fun TopicBeyond(ui: TopicUi, french: Boolean, onOpenLink: (AppLink) -> Unit) {
@@ -433,6 +444,10 @@ private fun TopicBeyond(ui: TopicUi, french: Boolean, onOpenLink: (AppLink) -> U
     var mistakes by rememberSaveable { mutableStateOf(false) }
     var texts by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.fillMaxWidth().padding(top = Spacing.m)) {
+        if (ui.topic.id == COUNTRIES) {
+            PageRow(Icons.Outlined.Public, stringResource(Res.string.words_link, stringResource(WordGroup.CountriesIn.title)), onClick = { onOpenLink(AppLink(LinkKind.SmallWords, COUNTRY_WORDS, "")) }, detail = stringResource(WordGroup.CountriesIn.help))
+            if (ui.lessons.isNotEmpty()) RowDivider()
+        }
         if (ui.lessons.isNotEmpty()) {
             FoldRow(requireNotNull(LinkKind.Lesson.routine?.activity?.icon), pluralStringResource(Res.plurals.topics_lessons, ui.lessons.size, ui.lessons.size), lessons, { lessons = !lessons }) {
                 LinkChips(ui.lessons.map { AppLink(LinkKind.Lesson, it.id, it.title(french)) }, onOpenLink)

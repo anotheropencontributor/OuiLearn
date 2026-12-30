@@ -117,6 +117,12 @@ data class Exercise(
     val accept: List<String> = emptyList(),
     val extra: List<String> = emptyList(),
     val why: String? = null,
+    /**
+     * For an exercise on the order of small words: words joined by a hyphen or an apostrophe are tiles of their own, and so is the
+     * hyphen. The first has a small letter, or it would give its place away: « donne », « - », « le », « - », « moi ». So
+     * the sentence can't start with a name.
+     */
+    val apart: Boolean = false,
 ) {
     val isChoice: Boolean get() = type == ExerciseType.Gap || type == ExerciseType.Reply
 
@@ -222,6 +228,9 @@ object Lessons {
 
     private val closing = Regex("""\s*([?!.…]+)$""")
     private val whitespace = Regex("""\s+""")
+    private val JOINED = Regex("(?<=['-])(?<!aujourd')|(?=-)")
+
+    private val BY_HYPHEN = Regex(" ?- ?")
 
     /** The punctuation that ends [sentence], shown after the tiles rather than as a tile of its own. */
     fun ending(sentence: String): String = closing.find(sentence.trim())?.groupValues?.get(1).orEmpty()
@@ -248,7 +257,7 @@ object Lessons {
 
     /** The tiles in a random order that is never the right one, plus any distractors. */
     fun shuffledTiles(exercise: Exercise, random: Random): List<String> {
-        val tiles = tiles(exercise.answer)
+        val tiles = tiles(exercise)
         val all = tiles + exercise.extra
         if (tiles.isEmpty() || all.toSet().size < 2) return all
         var shuffled: List<String>
@@ -257,7 +266,19 @@ object Lessons {
     }
 
     fun checkTiles(exercise: Exercise, picked: List<String>): Boolean =
-        (listOf(exercise.answer) + exercise.accept).any { picked == tiles(it) }
+        (listOf(exercise.answer) + exercise.accept).any { picked == tiles(it, exercise.apart) }
+
+    /** The tiles that put [exercise] together again. */
+    fun tiles(exercise: Exercise): List<String> = tiles(exercise.answer, exercise.apart)
+
+    private fun tiles(sentence: String, apart: Boolean): List<String> =
+        if (apart) tiles(sentence.replaceFirstChar(Char::lowercase)).flatMap { it.split(JOINED) } else tiles(sentence)
+
+    /** The [tiles] picked for [exercise] as a sentence, with the ones that are [Exercise.apart] joined again. */
+    fun joined(exercise: Exercise, tiles: List<String>): String {
+        val sentence = tiles.joinToString(" ")
+        return if (exercise.apart) sentence.replace("' ", "'").replace(BY_HYPHEN, "-").replaceFirstChar(Char::uppercase) else sentence
+    }
 
     /**
      * A practice round: the lesson's own exercises in their written order, which goes from

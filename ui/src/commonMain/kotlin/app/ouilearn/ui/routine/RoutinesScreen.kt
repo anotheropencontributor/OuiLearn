@@ -92,6 +92,7 @@ import app.ouilearn.ui.res.routine_off
 import app.ouilearn.ui.res.routine_paste
 import app.ouilearn.ui.res.routine_ready_expressions
 import app.ouilearn.ui.res.routine_ready_gender
+import app.ouilearn.ui.res.routine_ready_small_words
 import app.ouilearn.ui.res.routine_ready_texts
 import app.ouilearn.ui.res.routine_ready_verbs
 import app.ouilearn.ui.res.routine_rename
@@ -264,6 +265,7 @@ private val ReadyMade.label: StringResource
         ReadyMade.Texts -> Res.string.routine_ready_texts
         ReadyMade.GenderAndTopic -> Res.string.routine_ready_gender
         ReadyMade.ExpressionsAndLinking -> Res.string.routine_ready_expressions
+        ReadyMade.SmallWords -> Res.string.routine_ready_small_words
     }
 
 /** Its name and its code, since the code can leave a name out. */
@@ -398,11 +400,11 @@ private fun PlanName(plan: Routine) = Text(listOfNotNull(plan.name ?: stringReso
 @Composable
 private fun PlanEnd(end: @Composable () -> Unit) = Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) { end() }
 
-/** The name of [step] alone, which for one tense is that tense. */
+/** The name of [step] alone, which for one tense or one group of small words is that one. */
 @Composable
 private fun shortName(step: RoutineStep, titles: Map<RoutineStep, String>): String {
     val name = stepName(step, titles)
-    return if (step.kind == RoutineKind.Conjugation && name.detail != null) name.detail else name.title
+    return if (step.kind.takesOf && name.detail != null) name.detail else name.title
 }
 
 /** The steps of [plan] in a line, each with its days when they aren't all of them: "Flashcards · Reading (Mon, Wed, Fri)". */

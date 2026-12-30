@@ -45,6 +45,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.answer.Choices
 import app.ouilearn.core.deck.Level
@@ -83,6 +84,7 @@ import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.conj_again_badge
 import app.ouilearn.ui.res.conj_count_right
 import app.ouilearn.ui.res.lesson_build_clear
+import app.ouilearn.ui.res.lesson_build_hyphen
 import app.ouilearn.ui.res.lesson_build_prompt
 import app.ouilearn.ui.res.lesson_build_tap
 import app.ouilearn.ui.res.lesson_gap_prompt
@@ -101,6 +103,7 @@ import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
 import kotlin.random.Random
 import org.jetbrains.compose.resources.pluralStringResource
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -149,6 +152,7 @@ internal fun ExerciseCard(
     onNext: () -> Unit,
     onSpeak: (String) -> Unit,
     rule: RuleLink? = null,
+    comesBack: StringResource = Res.string.phrase_comes_back,
 ) {
     var result by rememberSaveable(key) { mutableStateOf<DrillResult?>(null) }
     var picked by rememberSaveable(key) { mutableStateOf<String?>(null) }
@@ -182,7 +186,7 @@ internal fun ExerciseCard(
         feedback = {
             result?.let { r ->
                 Feedback(
-                    r, exercise, picked, typedGap, comesBack = !repeat, rule = rule, onSpeak = onSpeak, onNext = onNext,
+                    r, exercise, picked, typedGap, comesBack = comesBack.takeUnless { repeat }, rule = rule, onSpeak = onSpeak, onNext = onNext,
                     onCountRight = {
                         result = DrillResult.Correct
                         onOverruled()
@@ -302,7 +306,7 @@ internal fun ExerciseCard(
                         Button(
                             onClick = {
                                 val words = chosenIdx.map { tiles[it] }
-                                answer((words + ending).joinToString(" ").trim().replace(" .", "."), if (Lessons.checkTiles(exercise, words)) DrillResult.Correct else DrillResult.Wrong)
+                                answer((listOf(Lessons.joined(exercise, words)) + ending).joinToString(" ").trim().replace(" .", "."), if (Lessons.checkTiles(exercise, words)) DrillResult.Correct else DrillResult.Wrong)
                             },
                             shapes = pressShapes(),
                             enabled = chosenIdx.isNotEmpty(),
@@ -322,6 +326,7 @@ internal fun ExerciseCard(
 
 @Composable
 private fun WordTile(text: String, enabled: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    val hyphen = if (text == "-") stringResource(Res.string.lesson_build_hyphen) else null
     OutlinedButton(
         onClick = onClick,
         modifier = modifier,
@@ -329,7 +334,9 @@ private fun WordTile(text: String, enabled: Boolean, modifier: Modifier = Modifi
         contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
         shapes = pressShapes(MaterialTheme.shapes.small),
     ) {
-        Text(saidInFrench(text), style = MaterialTheme.typography.bodyLarge.copy(fontFamily = LocalCardFont.current))
+        // A screen reader would pass over the sign.
+        val named = if (hyphen == null) Modifier else Modifier.clearAndSetSemantics { contentDescription = hyphen }
+        Text(saidInFrench(text), named, style = MaterialTheme.typography.bodyLarge.copy(fontFamily = LocalCardFont.current))
     }
 }
 
@@ -354,7 +361,7 @@ private fun Feedback(
     exercise: Exercise,
     picked: String?,
     typed: Boolean,
-    comesBack: Boolean,
+    comesBack: StringResource?,
     rule: RuleLink?,
     onSpeak: (String) -> Unit,
     onNext: () -> Unit,
@@ -388,6 +395,6 @@ private fun Feedback(
         if (!good && !picked.isNullOrBlank() && (typed || !exercise.isChoice)) {
             Text(stringResource(Res.string.mistakes_you_answered, fr(picked)), style = MaterialTheme.typography.bodySmall)
         }
-        if (!good && comesBack) Text(stringResource(Res.string.phrase_comes_back), style = MaterialTheme.typography.bodySmall)
+        if (!good && comesBack != null) Text(stringResource(comesBack), style = MaterialTheme.typography.bodySmall)
     }
 }

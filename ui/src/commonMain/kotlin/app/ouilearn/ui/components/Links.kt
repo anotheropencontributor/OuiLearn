@@ -97,17 +97,19 @@ import app.ouilearn.ui.res.info_settings
 import app.ouilearn.ui.res.info_settings_elsewhere
 import app.ouilearn.ui.res.info_situations_body
 import app.ouilearn.ui.res.info_situations_title
+import app.ouilearn.ui.res.info_small_words_body
+import app.ouilearn.ui.res.info_small_words_title
 import app.ouilearn.ui.res.info_topics_body
 import app.ouilearn.ui.res.info_topics_title
 import app.ouilearn.ui.res.lesson_practise_step
 import app.ouilearn.ui.res.lesson_practise_tense
 import app.ouilearn.ui.res.links_conjugation_tenses
 import app.ouilearn.ui.res.links_family
-import app.ouilearn.ui.res.search_expressions
 import app.ouilearn.ui.res.phrase_constructions_title
 import app.ouilearn.ui.res.phrase_expressions_title
 import app.ouilearn.ui.res.phrase_linking_title
 import app.ouilearn.ui.res.sayit_tab_practice
+import app.ouilearn.ui.res.search_expressions
 import app.ouilearn.ui.res.settings_auto_mark_readings
 import app.ouilearn.ui.res.settings_auto_mark_readings_help
 import app.ouilearn.ui.res.settings_gender_advanced
@@ -133,7 +135,10 @@ import app.ouilearn.ui.res.settings_text_rate
 import app.ouilearn.ui.res.settings_topic_practice_counts
 import app.ouilearn.ui.res.settings_topic_practice_counts_help
 import app.ouilearn.ui.res.settings_ui_text_size
+import app.ouilearn.ui.res.small_words_title
+import app.ouilearn.ui.res.words_link
 import app.ouilearn.ui.routine.activity
+import app.ouilearn.ui.smallwords.title
 import app.ouilearn.ui.theme.LARGEST_PAGES
 import app.ouilearn.ui.theme.LARGEST_TEXT
 import app.ouilearn.ui.theme.LocalPageZoom
@@ -148,8 +153,8 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * Somewhere else in the app that goes with what the learner is looking at. Conjugation to
- * LinkingWords open a trainer: [AppLink.id] holds the tenses (Conjugation) or the cards to ask first
- * (phrase trainers). Word opens the card [AppLink.id].
+ * LinkingWords open a trainer: [AppLink.id] holds the tenses (Conjugation), the groups or a part of one
+ * (Small words), or the cards to ask first (phrase trainers). Word opens the card [AppLink.id].
  */
 enum class LinkKind(val routine: RoutineKind? = null) {
     Lesson(RoutineKind.Lessons),
@@ -163,6 +168,7 @@ enum class LinkKind(val routine: RoutineKind? = null) {
     /** Questions on one verb. */
     Verb,
     Gender(RoutineKind.LeOuLa),
+    SmallWords(RoutineKind.SmallWords),
     Expressions(RoutineKind.Expressions),
     Constructions(RoutineKind.Constructions),
     LinkingWords(RoutineKind.LinkingWords),
@@ -215,8 +221,8 @@ fun LinkChips(links: List<AppLink>, onOpen: (AppLink) -> Unit) {
 }
 
 /**
- * The "Practise it" links for a lesson or a mistake: Conjugation with its tenses, Le or la, the
- * phrase trainers with its own cards first. Labels are already in the interface's language and
+ * The "Practise it" links for a lesson or a mistake: Conjugation with its tenses, Le or la, Small words with
+ * what is taught, the phrase trainers with its own cards first. Labels are already in the interface's language and
  * spacing, so they are shown as written.
  */
 @Composable
@@ -228,6 +234,8 @@ fun practiceLinks(practice: Practice): List<AppLink> {
         links += AppLink(LinkKind.Conjugation, Practice.tenseKey(tenses), stringResource(Res.string.links_conjugation_tenses, tenseNames), asWritten = true)
     }
     if (practice.gender) links += AppLink(LinkKind.Gender, "", stringResource(Res.string.gender_title), asWritten = true)
+    // One link for each group, which names what it asks.
+    practice.wordChoices.forEach { links += AppLink(LinkKind.SmallWords, it.toString(), stringResource(Res.string.words_link, stringResource(it.group.title)), asWritten = true) }
     PhraseKind.entries.forEach { kind ->
         val ids = practice.phrases(kind)
         if (ids.isNotEmpty()) {
@@ -339,6 +347,7 @@ enum class FeatureInfo(
     Culture(Res.string.culture_title, Res.string.info_culture_body, listOf(InfoSetting.MarkWords), listOf(InfoSlider.SpeechRate)),
     EasierWords(Res.string.info_easier_title, Res.string.info_easier_body, listOf(InfoSetting.MixEasier)),
     Mistakes(Res.string.info_mistakes_title, Res.string.info_mistakes_body, listOf(InfoSetting.StrictAccents, InfoSetting.SoundEffects)),
+    SmallWords(Res.string.info_small_words_title, Res.string.info_small_words_body, listOf(InfoSetting.SoundEffects)),
     Gender(Res.string.info_gender_title, Res.string.info_gender_body, listOf(InfoSetting.GenderAdvancedExceptions, InfoSetting.SoundEffects, InfoSetting.OtherRegion)),
     Topics(Res.string.info_topics_title, Res.string.info_topics_body, listOf(InfoSetting.TopicPracticeCounts, InfoSetting.OtherRegion)),
     Conjugation(Res.string.info_conj_title, Res.string.info_conj_body, listOf(InfoSetting.StrictAccents, InfoSetting.SoundEffects)),

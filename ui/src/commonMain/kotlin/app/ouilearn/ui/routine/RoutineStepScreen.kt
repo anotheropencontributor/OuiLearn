@@ -50,6 +50,7 @@ import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
+import app.ouilearn.core.smallwords.WordGroup
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.data.Settings
 import app.ouilearn.ui.components.BarButton
@@ -81,8 +82,11 @@ import app.ouilearn.ui.res.routine_about_text
 import app.ouilearn.ui.res.routine_about_text_check
 import app.ouilearn.ui.res.routine_about_texts
 import app.ouilearn.ui.res.routine_about_topic
+import app.ouilearn.ui.res.routine_about_words
 import app.ouilearn.ui.res.routine_all_tenses
 import app.ouilearn.ui.res.routine_all_tenses_detail
+import app.ouilearn.ui.res.routine_all_words
+import app.ouilearn.ui.res.routine_all_words_detail
 import app.ouilearn.ui.res.routine_cards_hint
 import app.ouilearn.ui.res.routine_change
 import app.ouilearn.ui.res.routine_days
@@ -113,10 +117,13 @@ import app.ouilearn.ui.res.routine_week_again_lesson
 import app.ouilearn.ui.res.routine_week_again_text
 import app.ouilearn.ui.res.routine_week_cards
 import app.ouilearn.ui.res.routine_week_first_none
+import app.ouilearn.ui.res.routine_words
 import app.ouilearn.ui.res.settings_daily_goal
 import app.ouilearn.ui.res.settings_new_per_day
 import app.ouilearn.ui.res.today_lesson
 import app.ouilearn.ui.res.today_text
+import app.ouilearn.ui.smallwords.help
+import app.ouilearn.ui.smallwords.title
 import app.ouilearn.ui.theme.Spacing
 import kotlinx.datetime.DayOfWeek
 import org.jetbrains.compose.resources.StringResource
@@ -234,7 +241,7 @@ private fun StepParts(s: Settings, step: RoutineStep, vm: RoutineViewModel, inPa
     val there = s.routine.items.any { it.step == step }
     val (item, days) = last[0]?.takeUnless { there } ?: itemOf(s, step).let { it to s.routine.daysOf(it) }.also { last[0] = it }
     val named = rememberNamed(Routine(items = listOf(item)))
-    if (step.kind == RoutineKind.Conjugation || step.kind.needsOf) {
+    if (step.kind.takesOf || step.kind.needsOf) {
         What(step, named?.get(step), finished = vm.week == null && done?.let { step in it && !item.again } == true, inPanel, onChange = onPick)
     }
     // The daily goal and the new cards a day are the learner's own, whatever the week.
@@ -299,7 +306,7 @@ private fun DaysPart(title: StringResource, reset: StringResource?, onReset: () 
     }
 }
 
-/** The tense, topic, lesson, or text of [step], and **Change**. */
+/** The tense, group of small words, topic, lesson, or text of [step], and **Change**. */
 @Composable
 private fun What(step: RoutineStep, named: Named?, finished: Boolean, inPanel: Boolean, onChange: () -> Unit) {
     val lesson = step.kind == RoutineKind.NamedLesson
@@ -307,6 +314,10 @@ private fun What(step: RoutineStep, named: Named?, finished: Boolean, inPanel: B
         RoutineKind.Conjugation -> {
             val tense = VerbTense.entries.firstOrNull { it.name == step.of }
             Triple(Res.string.routine_tense, tense?.let { tenseLabel(it) } ?: stringResource(Res.string.routine_all_tenses), if (tense == null) stringResource(Res.string.routine_all_tenses_detail) else tenseHint(tense)?.let { detailLine(it) })
+        }
+        RoutineKind.SmallWords -> {
+            val group = WordGroup.of(step.of)
+            Triple(Res.string.routine_words, stringResource(group?.title ?: Res.string.routine_all_words), stringResource(group?.help ?: Res.string.routine_all_words_detail))
         }
         RoutineKind.Topic -> Triple(Res.string.routine_topic, named?.title ?: kindLabel(step.kind), null)
         else -> Triple(
@@ -352,6 +363,7 @@ private fun amountLabel(kind: RoutineKind): String = when (kind) {
 private fun about(step: RoutineStep, marksTexts: Boolean): StringResource = when (step.kind) {
     RoutineKind.Reviews, RoutineKind.NewWords -> Res.string.routine_cards_hint
     RoutineKind.Conjugation -> if (step.of == null) Res.string.routine_about_answers else Res.string.routine_about_tense
+    RoutineKind.SmallWords -> if (step.of == null) Res.string.routine_about_answers else Res.string.routine_about_words
     RoutineKind.LeOuLa, RoutineKind.Expressions, RoutineKind.Constructions, RoutineKind.LinkingWords -> Res.string.routine_about_answers
     RoutineKind.Topic -> Res.string.routine_about_topic
     RoutineKind.Lessons -> Res.string.routine_about_lessons

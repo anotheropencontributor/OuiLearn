@@ -46,6 +46,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.lessons.GrammarPoint
+import app.ouilearn.core.lessons.Practice
 import app.ouilearn.core.mistakes.Mistake
 import app.ouilearn.core.text.MarkWord
 import app.ouilearn.data.ContentRepository
@@ -75,6 +76,7 @@ import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.collectOnceInPlace
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.practiceLinks
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.shownTitle
 import app.ouilearn.ui.feedback.CardProblem
@@ -87,6 +89,7 @@ import app.ouilearn.ui.res.action_back
 import app.ouilearn.ui.res.grammar_title
 import app.ouilearn.ui.res.grammar_word_open_card
 import app.ouilearn.ui.res.grammar_word_tag
+import app.ouilearn.ui.res.links_practise
 import app.ouilearn.ui.res.links_taught_in
 import app.ouilearn.ui.res.mistakes_title
 import app.ouilearn.ui.res.report_title_word
@@ -107,6 +110,8 @@ data class GrammarWordUi(
     /** The points of grammar those lessons teach. */
     val points: List<GrammarPoint> = emptyList(),
     val mistakes: List<Mistake> = emptyList(),
+    /** What Small words asks about this word. */
+    val practice: Practice = Practice(),
     /** Where it is met, null until that is known. */
     val places: EntryPlaces? = null,
     val settings: Settings = Settings(),
@@ -155,9 +160,10 @@ class GrammarWordViewModel(
             val meetings = deck.finder.sentences.of(word.id, settings.startLevel)
             val grammar = content.grammarPoints()
             val points = taught.mapNotNull { grammar.of(it.id) }.distinct()
+            val practice = Practice(smallWords = content.smallWords().groupsWith(term).map { it.id })
             val mistakes = content.mistakes().mistakes.filter { term in it.grammarWords }
             _state.update { ui ->
-                ui?.copy(taught = taught.map { EntryLink(LinkKind.Lesson, it.id, it.title, it.titleFr) }, points = points, mistakes = mistakes, places = EntryPlaces(meetings, situations = emptyList()), settings = settings)
+                ui?.copy(taught = taught.map { EntryLink(LinkKind.Lesson, it.id, it.title, it.titleFr) }, points = points, mistakes = mistakes, practice = practice, places = EntryPlaces(meetings, situations = emptyList()), settings = settings)
             }
         }
     }
@@ -284,13 +290,14 @@ fun GrammarWordScreen(
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                     ) { Text(stringResource(Res.string.grammar_word_open_card)) }
                 }
-                if (state.taught.isNotEmpty() || state.mistakes.isNotEmpty() || state.places?.meetings?.sources?.isNotEmpty() == true) HorizontalDivider()
+                if (state.taught.isNotEmpty() || state.practice.hasTrainer || state.mistakes.isNotEmpty() || state.places?.meetings?.sources?.isNotEmpty() == true) HorizontalDivider()
                 RelatedLinks(
                     stringResource(Res.string.links_taught_in),
                     state.taught.map { AppLink(it.kind, it.id, if (french) it.titleFr ?: it.title else it.title) },
                     onOpenLink,
                 )
                 RelatedLinks(stringResource(Res.string.grammar_title), state.points.map { AppLink(LinkKind.Grammar, it.id, it.title(french)) }, onOpenLink)
+                RelatedLinks(stringResource(Res.string.links_practise), practiceLinks(state.practice), onOpenLink)
                 RelatedLinks(
                     stringResource(Res.string.mistakes_title),
                     state.mistakes.map { AppLink(LinkKind.Mistake, it.id, it.shownTitle(), asWritten = true) },

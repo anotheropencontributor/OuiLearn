@@ -15,6 +15,8 @@ second queue or score, and nothing here changes what the learner picked in a tra
 TENSES: Conjugation opens one round with these tenses (names from VerbTense). The learner's own
     choice of tenses is left as it was for their next round.
 GENDER: Le or la opens a round of noun genders. It fits any lesson whose words follow the noun's gender.
+SMALL_WORDS: Small words opens a round on just these groups, or on the answers or reasons of a group that
+  follow it after a stroke. tools/small_words.tsv has them.
 PHRASES: cards of the Expressions, Constructions and Linking words trainers, by their exact term
     in core.json. The trainer asks them first. build_lessons.py sorts them by trainer and needs at
     least MIN_PHRASES for a trainer, so a link never opens a round about one card.
@@ -62,6 +64,28 @@ TENSES = {
 }
 
 GENDER = ["a1-articles", "a1-adjectives", "a1-au-du", "a1-ce-cette", "a2-possessives", "c1-possessive-pronouns"]
+
+SMALL_WORDS = {
+    "a1-introduce": ["countries-in"],
+    "a1-articles": ["du-de"],
+    "a1-questions": ["quel"],
+    "a1-au-du": ["countries-in", "countries-from"],
+    "a1-ce-cette": ["ce-cet/this/that"],
+    "a1-market": ["du-de"],
+    "a1-imperative": ["order/command/command_moi/command_s/not_command"],
+    "a2-routine": ["me-te-se"],
+    "a2-object-pronouns": ["le-lui", "order/before/negative/past/infinitive"],
+    "a2-phone": ["le-lui"],
+    "a2-verbs-a-de": ["a-de"],
+    "b1-y-en": ["y-en"],
+    "a2-relatives": ["qui-que/qui/que/où"],
+    "b1-cest-il-est": ["ce-cet/noun/job/person/clock"],
+    "b1-pronoun-order": ["order"],
+    "b1-lequel-celui": ["lequel/ask/thing/person", "ce-cet/one"],
+    "b1-indirect-questions": ["ce-qui"],
+    "b2-dont-lequel": ["qui-que", "lequel"],
+    "c1-emphasis": ["ce-qui"],
+}
 
 PHRASES = {
     "a1-time": ["et quart", "et demie", "moins le quart", "à quelle heure ?", "être à l'heure"],

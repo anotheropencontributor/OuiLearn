@@ -19,6 +19,7 @@ import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.routine.WeeksOff
+import app.ouilearn.core.smallwords.WordGroup
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.data.db.ActivityCountEntity
 import app.ouilearn.data.db.GoalDayEntity
@@ -40,6 +41,7 @@ data class ActivityTotals(
     val expressionsRight: Int = 0,
     val constructionsRight: Int = 0,
     val linkingRight: Int = 0,
+    val smallWordsRight: Int = 0,
     /** When each of [readingsDone] was marked as read, apart from those read before the app kept the date. */
     val readingDates: Map<String, Long> = emptyMap(),
 ) {
@@ -55,14 +57,14 @@ data class ActivityTotals(
 
     /** Points earned from non-lesson, non-FSRS practice activities. */
     val practicePoints: Int
-        get() = readingsDone.size * 25 + genderRight * 2 + mistakeDrills * 20 + situationDrills * 20 + conjugationRight * 2 + phrasesRight * 2
+        get() = readingsDone.size * 25 + (genderRight + smallWordsRight) * 2 + mistakeDrills * 20 + situationDrills * 20 + conjugationRight * 2 + phrasesRight * 2
 
     /**
      * Stars earned from Reading and completed drill rounds (1 star per passage or drill round), and
      * one per 20 right answers in the endless drills.
      */
     val practiceStars: Int
-        get() = readingsDone.size + mistakeDrills + situationDrills + (genderRight / 20) + (conjugationRight / 20) +
+        get() = readingsDone.size + mistakeDrills + situationDrills + (genderRight / 20) + (smallWordsRight / 20) + (conjugationRight / 20) +
             PhraseKind.entries.sumOf { right(it) / 20 }
 }
 
@@ -146,6 +148,7 @@ class ActivityProgress(
                     expressionsRight = a.expressionsRight + b.expressionsRight,
                     constructionsRight = a.constructionsRight + b.constructionsRight,
                     linkingRight = a.linkingRight + b.linkingRight,
+                    smallWordsRight = a.smallWordsRight + b.smallWordsRight,
                 ),
                 daily = if (later.daily.day >= daily.day) later.daily else daily,
                 routineDays = routineDays + later.routineDays,
@@ -363,6 +366,13 @@ class ActivityProgress(
         }
     }
 
+    /** A right answer on the first try in Small words, on [group]. */
+    fun recordSmallWordsRight(group: WordGroup) = locked(this) {
+        change {
+            counted(it, RoutineKind.SmallWords, of = group.id).let { s -> s.copy(totals = s.totals.copy(smallWordsRight = s.totals.smallWordsRight + 1)) }
+        }
+    }
+
     fun recordConjugationRight(tense: VerbTense) = locked(this) {
         change {
             counted(it, RoutineKind.Conjugation, of = tense.name).let { s -> s.copy(totals = s.totals.copy(conjugationRight = s.totals.conjugationRight + 1)) }
@@ -404,6 +414,7 @@ class ActivityProgress(
             expressionsRight = it.expressionsRight,
             constructionsRight = it.constructionsRight,
             linkingRight = it.linkingRight,
+            smallWordsRight = it.smallWordsRight,
             // Left out until there is something to say, so a backup of an app that has never been
             // through its reviews is read like one from an earlier version.
             goalDays = now.goalDays.sorted().takeUnless { it.isEmpty() && now.goalChecked == Long.MIN_VALUE },
@@ -481,6 +492,7 @@ class ActivityProgress(
                     expressionsRight = backup.expressionsRight.coerceAtLeast(0),
                     constructionsRight = backup.constructionsRight.coerceAtLeast(0),
                     linkingRight = backup.linkingRight.coerceAtLeast(0),
+                    smallWordsRight = backup.smallWordsRight.coerceAtLeast(0),
                 ),
                 routineDays = backup.routineDays.toSet(),
             ),
@@ -561,6 +573,7 @@ class ActivityProgress(
         const val EXPRESSIONS = "expressions_right"
         const val CONSTRUCTIONS = "constructions_right"
         const val LINKING = "linking_right"
+        const val SMALL_WORDS = "small_words_right"
         const val DAY = "day"
         const val DAY_PREFIX = "day_"
         const val READ_TODAY_DAY = "read_today_day"
@@ -578,7 +591,7 @@ class ActivityProgress(
 
         /** All of them, apart from those that begin with [DAY_PREFIX]. */
         internal val COUNTS = setOf(
-            GENDER, MISTAKES, SITUATIONS, CONJUGATION, EXPRESSIONS, CONSTRUCTIONS, LINKING, DAY, READ_TODAY_DAY,
+            GENDER, MISTAKES, SITUATIONS, CONJUGATION, EXPRESSIONS, CONSTRUCTIONS, LINKING, SMALL_WORDS, DAY, READ_TODAY_DAY,
             CELEBRATED, GOAL_CHECKED, REST_CHECKED, CARDS_SPLIT, ASKS_RAISED, SMALL_WORDS_KNOWN, PAIRS_SPLIT, RESTORED,
         )
 
@@ -617,6 +630,7 @@ class ActivityProgress(
             put(EXPRESSIONS, s.totals.expressionsRight.toLong())
             put(CONSTRUCTIONS, s.totals.constructionsRight.toLong())
             put(LINKING, s.totals.linkingRight.toLong())
+            put(SMALL_WORDS, s.totals.smallWordsRight.toLong())
             if (s.daily.day != Long.MIN_VALUE) {
                 put(DAY, s.daily.day)
                 s.daily.counts.forEach { (step, n) -> if (n > 0) put(DAY_PREFIX + step.key, n.toLong()) }
@@ -644,6 +658,7 @@ class ActivityProgress(
                     expressionsRight = int(EXPRESSIONS),
                     constructionsRight = int(CONSTRUCTIONS),
                     linkingRight = int(LINKING),
+                    smallWordsRight = int(SMALL_WORDS),
                 ),
                 daily = DailyActivity(
                     counts[DAY] ?: Long.MIN_VALUE,

@@ -38,6 +38,7 @@ import androidx.compose.material.icons.automirrored.outlined.StickyNote2
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.AutoStories
 import androidx.compose.material.icons.outlined.ErrorOutline
+import androidx.compose.material.icons.outlined.JoinInner
 import androidx.compose.material.icons.outlined.QuestionAnswer
 import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.Spellcheck
@@ -148,10 +149,10 @@ import app.ouilearn.ui.lookedup.LookedUpViewModel
 import app.ouilearn.ui.notes.NoteLine
 import app.ouilearn.ui.notes.noteLines
 import app.ouilearn.ui.res.Res
-import app.ouilearn.ui.res.browse_pick_word
 import app.ouilearn.ui.res.action_back
 import app.ouilearn.ui.res.browse_home_search
 import app.ouilearn.ui.res.browse_loading
+import app.ouilearn.ui.res.browse_pick_word
 import app.ouilearn.ui.res.grammar_title
 import app.ouilearn.ui.res.links_conjugation_tenses
 import app.ouilearn.ui.res.notes_title
@@ -173,6 +174,9 @@ import app.ouilearn.ui.res.search_pick
 import app.ouilearn.ui.res.search_show_all
 import app.ouilearn.ui.res.sidebar_search
 import app.ouilearn.ui.res.topics_title
+import app.ouilearn.ui.res.words_link
+import app.ouilearn.ui.smallwords.help
+import app.ouilearn.ui.smallwords.title
 import app.ouilearn.ui.theme.Spacing
 import app.ouilearn.ui.topics.topicIcon
 import app.ouilearn.ui.wordInPane
@@ -717,6 +721,12 @@ private fun Results(
                                 { hit.open(onOpenLink, onOpenPlace) },
                                 lines = 4,
                             )
+                            is PracticeHit.Words -> PlaceRow(
+                                Icons.Outlined.JoinInner,
+                                stringResource(Res.string.words_link, stringResource(hit.group.title)),
+                                stringResource(hit.group.help),
+                                { hit.open(onOpenLink, onOpenPlace) },
+                            )
                             is PracticeHit.Slip -> PlaceRow(
                                 Icons.Outlined.ErrorOutline,
                                 hit.mistake.shownTitle(),
@@ -770,12 +780,14 @@ private val PracticeHit.key: String
     get() = when (this) {
         is PracticeHit.Trainer -> place.name
         is PracticeHit.Tense -> tense.name
+        is PracticeHit.Words -> group.id
         is PracticeHit.Slip -> mistake.id
     }
 
 private fun PracticeHit.open(onOpenLink: (AppLink) -> Unit, onOpenPlace: (SearchPlace) -> Unit) = when (this) {
     is PracticeHit.Trainer -> onOpenPlace(place)
     is PracticeHit.Tense -> onOpenLink(AppLink(LinkKind.Conjugation, Practice.tenseKey(listOf(tense)), ""))
+    is PracticeHit.Words -> onOpenLink(AppLink(LinkKind.SmallWords, group.id, ""))
     is PracticeHit.Slip -> onOpenLink(AppLink(LinkKind.Mistake, mistake.id, mistake.title))
 }
 

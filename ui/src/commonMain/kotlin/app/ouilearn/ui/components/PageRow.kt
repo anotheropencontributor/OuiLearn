@@ -51,10 +51,10 @@ fun PageRow(icon: ImageVector, title: String, onClick: () -> Unit, modifier: Mod
     }
 }
 
-/** A [PageRow] that unfolds [content] in its place instead of leaving the page. */
+/** A [PageRow] that unfolds [content] in its place instead of leaving the page. In a list where every [icon] would be the same, it has none. */
 @Composable
 fun FoldRow(
-    icon: ImageVector,
+    icon: ImageVector?,
     title: String,
     open: Boolean,
     onToggle: () -> Unit,
@@ -85,13 +85,13 @@ fun FoldRow(
 fun RowDivider() = HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
 @Composable
-private fun RowBody(icon: ImageVector, title: String, detail: String?, modifier: Modifier, end: @Composable () -> Unit) {
+private fun RowBody(icon: ImageVector?, title: String, detail: String?, modifier: Modifier, end: @Composable () -> Unit) {
     Row(
         modifier.fillMaxWidth().heightIn(min = 56.dp).padding(vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
-        Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (icon != null) Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(title, style = MaterialTheme.typography.titleMedium)
             if (detail != null) Text(detail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)

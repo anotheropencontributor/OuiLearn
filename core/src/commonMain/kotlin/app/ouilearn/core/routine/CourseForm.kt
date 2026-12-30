@@ -15,6 +15,7 @@ import app.ouilearn.core.notes.FREE_NOTE_PREFIX
 import app.ouilearn.core.notes.NoteLimits
 import app.ouilearn.core.reading.OwnText.Companion.shortened
 import app.ouilearn.core.text.PastedError
+import app.ouilearn.core.smallwords.WordGroup
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.core.text.isEndLine
 import app.ouilearn.core.text.marksBefore
@@ -159,6 +160,7 @@ object CourseForm {
         RoutineKind.Expressions to "expressions",
         RoutineKind.Constructions to "constructions",
         RoutineKind.LinkingWords to "linking words",
+        RoutineKind.SmallWords to "small words",
         RoutineKind.Lessons to "lessons",
         RoutineKind.Readings to "texts",
         RoutineKind.Culture to "culture",
@@ -169,7 +171,10 @@ object CourseForm {
         RoutineKind.NamedText to "text",
     )
     private val KINDS = WORDS.entries.associate { (kind, word) -> word to kind } +
-        mapOf("flashcard" to RoutineKind.Reviews, "expression" to RoutineKind.Expressions, "le ou la" to RoutineKind.LeOuLa, OWN_TEXT to RoutineKind.NamedText)
+        mapOf(
+            "flashcard" to RoutineKind.Reviews, "expression" to RoutineKind.Expressions, "le ou la" to RoutineKind.LeOuLa, "petits mots" to RoutineKind.SmallWords,
+            OWN_TEXT to RoutineKind.NamedText,
+        )
 
     private const val MONTH = "(?:jan(?:uary|v(?:ier)?)?|feb(?:ruary)?|f[ée]v(?:r(?:ier)?)?|mar(?:ch|s)?|apr(?:il)?|avr(?:il)?|may|mai|june?|juin|july?|juil(?:let)?|" +
         "aug(?:ust)?|ao[ûu]t|sept?(?:ember|embre)?|oct(?:ober|obre)?|nov(?:ember|embre)?|dec(?:ember)?|d[ée]c(?:embre)?)\\.?"
@@ -497,12 +502,16 @@ object CourseForm {
             val rest = parts.filterIndexed { i, _ -> i > 0 && i != again }
             // Written behind the title, without a stroke.
             val alsoAgain = names != null && kind.named && rest.size > 1 && rest.last().endsWith(" $AGAIN", ignoreCase = true) && names.isTitle(kind, rest[0], rest.last().dropLast(AGAIN.length))
-            // A conjugation without a tense goes for any of them. One that has it after the number still has it.
-            val which = if (kind == RoutineKind.Conjugation) rest.firstOrNull { !NUMBER.matches(it) } else rest.firstOrNull()?.takeIf { kind.needsOf }
+            // A conjugation without a tense goes for any of them, and so do small words without a group. One that has it after the number still has it.
+            val which = if (kind.takesOf) rest.firstOrNull { !NUMBER.matches(it) } else rest.firstOrNull()?.takeIf { kind.needsOf }
             if (which?.isEmpty() ?: kind.needsOf) return RoutineProblem.NameMissing(kind)
             val of = which?.let { written ->
                 when {
-                    names == null -> if (kind == RoutineKind.Conjugation) written.takeIf { VerbTense.entries.any { tense -> tense.name == it } } ?: return null else written
+                    names == null -> when (kind) {
+                        RoutineKind.Conjugation -> written.takeIf { VerbTense.entries.any { tense -> tense.name == it } } ?: return null
+                        RoutineKind.SmallWords -> written.takeIf { WordGroup.of(it) != null } ?: return null
+                        else -> written
+                    }
                     word == OWN_TEXT -> names.findOwn(rest.joinToString(" ")) ?: return RoutineProblem.NoSuchOwnText(rest.joinToString(" "))
                     else -> names.find(kind, written) ?: return RoutineProblem.NoSuchName(kind, written, if (errors.size < PastedError.MOST) names.close(kind, written, rest.getOrNull(1)) else emptyList())
                 }

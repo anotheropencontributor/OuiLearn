@@ -12,7 +12,9 @@
 package app.ouilearn.core.lessons
 
 import app.ouilearn.core.phrases.PhraseKind
+import app.ouilearn.core.smallwords.WordChoice
 import app.ouilearn.core.text.VerbTense
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 /**
@@ -25,6 +27,8 @@ data class Practice(
     val tenses: List<String> = emptyList(),
     /** Le or la is worth a round. */
     val gender: Boolean = false,
+    /** Small words asks about these, each as [WordChoice] writes it. */
+    @SerialName("small_words") val smallWords: List<String> = emptyList(),
     /** Cards each phrase trainer asks first, by deck id. */
     val expressions: List<String> = emptyList(),
     val constructions: List<String> = emptyList(),
@@ -35,8 +39,11 @@ data class Practice(
     /** The tenses, in the order Conjugation lists them. A name this version doesn't know is left out. */
     val verbTenses: List<VerbTense> get() = VerbTense.entries.filter { it.name in tenses }
 
+    /** The groups of Small words, without those this version doesn't know. */
+    val wordChoices: List<WordChoice> get() = smallWords.flatMap(WordChoice::parse)
+
     /** Whether a trainer asks about it, not only a topic. */
-    val hasTrainer: Boolean get() = verbTenses.isNotEmpty() || gender || PhraseKind.entries.any { phrases(it).isNotEmpty() }
+    val hasTrainer: Boolean get() = verbTenses.isNotEmpty() || gender || wordChoices.isNotEmpty() || PhraseKind.entries.any { phrases(it).isNotEmpty() }
 
     fun phrases(kind: PhraseKind): List<String> = when (kind) {
         PhraseKind.Expressions -> expressions

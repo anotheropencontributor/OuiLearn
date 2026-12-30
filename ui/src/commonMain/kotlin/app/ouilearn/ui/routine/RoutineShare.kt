@@ -70,6 +70,7 @@ import app.ouilearn.ui.res.routine_share_privacy
 import app.ouilearn.ui.res.routine_share_texts
 import app.ouilearn.ui.res.routine_share_unnamed
 import app.ouilearn.ui.res.share_send
+import app.ouilearn.ui.res.words_link
 import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.pluralStringResource
@@ -103,6 +104,7 @@ private fun shareMessage(whole: Routine): ShareMessage? {
             RoutineKind.NamedLesson -> stringResource(Res.string.routine_line_lesson, title)
             RoutineKind.NamedText -> stringResource(Res.string.routine_line_text, title)
             RoutineKind.Reviews, RoutineKind.NewWords -> stepName(item.step, emptyMap()).title
+            RoutineKind.SmallWords -> listOfNotNull(stepName(item.step, emptyMap()).let { name -> if (name.detail == null) name.title else stringResource(Res.string.words_link, name.detail) }, amountText(item.kind, item.target)).joinToString(", ")
             else -> listOfNotNull(stepName(item.step, emptyMap()).title, VerbTense.entries.firstOrNull { it.name == item.of }?.let { tenseLabel(it).replaceFirstChar(Char::lowercase) }, amountText(item.kind, item.target)).joinToString(", ")
         }
         "• " + when {

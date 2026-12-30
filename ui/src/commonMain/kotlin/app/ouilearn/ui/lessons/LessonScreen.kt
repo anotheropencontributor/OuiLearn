@@ -613,7 +613,7 @@ private fun LessonLinks(ui: LessonUi, french: Boolean, onOpenLink: (AppLink) -> 
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         RelatedLinks(stringResource(Res.string.links_go_further), further, onOpenLink)
         ui.lesson?.practice?.takeIf { it != Practice() && (!few || further.isEmpty()) }?.let {
-            val links = practiceLinks(it).filterNot { link -> link.kind == without?.kind }
+            val links = practiceLinks(it).filterNot { link -> link.kind == without?.kind && link.id == without.id }
             RelatedLinks(stringResource(Res.string.links_practise), links, onOpenLink)
         }
     }

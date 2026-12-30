@@ -84,6 +84,7 @@ interface DataServices {
     val conjugationSetup: ConjugationSetup
     val phraseSetup: PhraseSetup
     val genderSetup: GenderSetup
+    val smallWordsSetup: SmallWordsSetup
 
     /** Backups and exports, to files named the way the platform names them, as text: a content URI on Android. */
     val backups: BackupManager<String>

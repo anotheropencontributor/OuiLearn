@@ -200,6 +200,12 @@ fun RewardsBreakdownSheet(onDismiss: () -> Unit) {
                     stars = activity.genderRight / 20,
                 )
                 RewardRow(
+                    label = stringResource(RoutineKind.SmallWords.activity.title),
+                    detail = pluralStringResource(Res.plurals.rewards_count_gender, activity.smallWordsRight, grouped(activity.smallWordsRight)),
+                    points = activity.smallWordsRight * 2,
+                    stars = activity.smallWordsRight / 20,
+                )
+                RewardRow(
                     label = stringResource(RoutineKind.Conjugation.activity.title),
                     detail = pluralStringResource(Res.plurals.rewards_count_gender, activity.conjugationRight, grouped(activity.conjugationRight)),
                     points = activity.conjugationRight * 2,

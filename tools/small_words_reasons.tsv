@@ -1,0 +1,135 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Written for OuiLearn and licensed CC BY-SA 4.0, like the decks it goes into (docs/LICENSING.md).
+
+# Why each answer of Small words is right. A row of small_words.tsv names its reason in this file.
+# {x} and {y} are filled with what the question is about, and {a} with its answer.
+# group	reason	english	french
+
+du-de	masculine	« {x} » is masculine, so some is du.	« {x} » est masculin : du.
+du-de	feminine	« {x} » is feminine, so some is de la.	« {x} » est féminin : de la.
+du-de	vowel	« {x} » starts with a vowel sound, so some is de l'.	« {x} » commence par un son de voyelle : de l'.
+du-de	plural	« {x} » is plural, so some is des.	« {x} » est pluriel : des.
+du-de	negative	After « ne … {x} », du, de la, and des become de.	Après « ne … {x} », du, de la et des deviennent de.
+du-de	negative_vowel	After « ne … {x} », only de is left, and it becomes d' before a vowel sound.	Après « ne … {x} », il ne reste que de, qui devient d' devant un son de voyelle.
+du-de	amount	« {x} » says how much, and only de follows.	« {x} » indique une quantité : il ne reste que de.
+du-de	amount_vowel	« {x} » says how much. Only de follows, and it becomes d' before a vowel sound.	« {x} » indique une quantité : il ne reste que de, qui devient d' devant un son de voyelle.
+du-de	it_is_not	After « ce n'est pas » or « ce ne sont pas », nothing changes: {a}.	Après « ce n'est pas » ou « ce ne sont pas », rien ne change : {a}.
+du-de	adjective	Before an adjective and its plural noun, « {x} », careful French has de. Des is heard too.	Devant un adjectif et son nom au pluriel, « {x} », le français soigné met de. On entend aussi des.
+du-de	full_of	« {x} » already ends in de, and no other small word follows: de.	« {x} » se termine déjà par de, et aucun autre petit mot ne suit : de.
+du-de	full_of_vowel	« {x} » already ends in de, which becomes d' before a vowel sound.	« {x} » se termine déjà par de, qui devient d' devant un son de voyelle.
+du-de	most	« {x} » is the exception: it keeps the article, so des.	« {x} » fait exception et garde l'article : des.
+
+me-te-se	subject	The pronoun goes with the subject: {x} … {a}.	Le pronom s'accorde avec le sujet : {x} … {a}.
+me-te-se	subject_vowel	The pronoun goes with the subject, {x}, and loses its e before a vowel sound: {a}.	Le pronom s'accorde avec le sujet, {x}, et perd son e devant un son de voyelle : {a}.
+me-te-se	infinitive	Even before an infinitive, the pronoun goes with the subject: {x} … {a}.	Même devant un infinitif, le pronom s'accorde avec le sujet : {x} … {a}.
+me-te-se	infinitive_vowel	Even before an infinitive, the pronoun goes with the subject, {x}. Before a vowel sound it is {a}.	Même devant un infinitif, le pronom s'accorde avec le sujet, {x}. Devant un son de voyelle : {a}.
+me-te-se	gerund	Even after en, the pronoun goes with the person who does it: {x} … {a}.	Même après « en », le pronom s'accorde avec la personne qui agit : {x} … {a}.
+me-te-se	gerund_vowel	Even after en, the pronoun goes with the person who does it, {x}. Before a vowel sound it is {a}.	Même après « en », le pronom s'accorde avec la personne qui agit, {x}. Devant un son de voyelle : {a}.
+me-te-se	command	A command leaves out the subject « {x} », but its pronoun stays, after the verb and a hyphen: {a}.	À l'impératif, le sujet « {x} » ne se dit pas, mais son pronom suit le verbe avec un trait d'union : {a}.
+
+quel	m	« {x} » is masculine singular: quel.	« {x} » est masculin singulier : quel.
+quel	f	« {x} » is feminine singular: quelle.	« {x} » est féminin singulier : quelle.
+quel	mp	« {x} » is masculine plural: quels.	« {x} » est masculin pluriel : quels.
+quel	fp	« {x} » is feminine plural: quelles.	« {x} » est féminin pluriel : quelles.
+
+ce-cet	this_m	« {x} » is masculine: ce.	« {x} » est masculin : ce.
+ce-cet	this_vowel	« {x} » is masculine, and it starts with a vowel sound: cet.	« {x} » est masculin et commence par un son de voyelle : cet.
+ce-cet	this_h	The h of « {x} » keeps the words apart, as a consonant would: ce, and not cet.	Le h de « {x} » est aspiré, comme une consonne : ce, et non cet.
+ce-cet	this_f	« {x} » is feminine: cette.	« {x} » est féminin : cette.
+ce-cet	this_p	« {x} » is plural: ces.	« {x} » est pluriel : ces.
+ce-cet	that	Ça stands for a thing you don't name. Cela is the same word in writing. Ce needs a noun, or être, after it.	« Ça » remplace une chose qu'on ne nomme pas. « Cela » est le même mot, surtout à l'écrit. « Ce » est suivi d'un nom ou du verbe être.
+ce-cet	noun	Before a noun with its own small word, such as « {x} », it is c'est, for people too.	Devant un nom avec son déterminant, comme « {x} », on dit c'est, même pour une personne.
+ce-cet	job	« {x} » has no un or une here, so it is {a}. With an article, it would be c'est.	« {x} » n'a pas d'article ici, donc {a}. Avec un article, on dirait c'est.
+ce-cet	person	This says where or how one person is, so {a}. C'est goes before a noun.	On dit où ou comment est une personne, donc {a}. « C'est » va devant un nom.
+ce-cet	clock	The time takes il est.	Pour l'heure, on dit il est.
+ce-cet	sounds_se	This is the pronoun of the verb « {x} »: se. Ce goes before a noun.	C'est le pronom du verbe « {x} » : se. « Ce » va devant un nom.
+ce-cet	sounds_ce	This points at « {x} », a noun: ce. Se goes before a verb.	On montre « {x} », un nom : ce. « Se » va devant un verbe.
+ce-cet	sounds_ses	His or her own « {x} »: ses. Ces points at things.	« {x} » est à lui ou à elle : ses. « Ces » sert à montrer.
+ce-cet	sounds_ces	This points at « {x} »: ces. Ses would be his or her own.	On montre « {x} » : ces. « Ses » dirait à qui c'est.
+ce-cet	sounds_s_est	This is the past of the verb « {x} »: s'est.	C'est le passé du verbe « {x} » : s'est.
+ce-cet	sounds_c_est	You could say cela est here: c'est.	On pourrait dire cela est : c'est.
+ce-cet	one_m	It stands for « {x} », masculine singular: celui.	Il remplace « {x} », masculin singulier : celui.
+ce-cet	one_f	It stands for « {x} », feminine singular: celle.	Il remplace « {x} », féminin singulier : celle.
+ce-cet	one_mp	It goes with « {x} », masculine plural: ceux.	Il va avec « {x} », masculin pluriel : ceux.
+ce-cet	one_fp	It stands for « {x} », feminine plural: celles.	Il remplace « {x} », féminin pluriel : celles.
+
+le-lui	direct_m	No à after « {x} », and « {y} » is masculine: le.	Pas de à après « {x} », et « {y} » est masculin : le.
+le-lui	direct_f	No à after « {x} », and {y} is feminine: la.	Pas de à après « {x} », et {y} est féminin : la.
+le-lui	direct_p	No à after « {x} », and « {y} » is plural: les.	Pas de à après « {x} », et « {y} » est pluriel : les.
+le-lui	direct_vowel	No à after « {x} », so le or la, which become l' before a vowel sound.	Pas de à après « {x} », donc le ou la, qui deviennent l' devant un son de voyelle.
+le-lui	to_one	« {x} à » one person: lui, for a man or a woman.	« {x} à » une seule personne : lui, pour un homme ou une femme.
+le-lui	to_several	« {x} à » several people: leur, without an s.	« {x} à » plusieurs personnes : leur, sans s.
+
+y-en	place	Y stands for the place: {x}.	« Y » remplace le lieu : {x}.
+y-en	verb_a	« {x} à » something: y stands for à and the thing.	« {x} à » quelque chose : « y » remplace à et la chose.
+y-en	some	En stands for « {x} ».	« En » remplace « {x} ».
+y-en	number	With a number or an amount, French still needs a word for the thing: en, for « {x} ».	Avec un nombre ou une quantité, il faut encore un mot pour la chose : « en », pour « {x} ».
+y-en	verb_de	« {x} de » something: en stands for de and the thing.	« {x} de » quelque chose : « en » remplace de et la chose.
+y-en	from	En means from there: {x}.	« En » veut dire de là : {x}.
+y-en	set_phrase	A set phrase to learn whole: « {x} ».	Une expression à retenir en entier : « {x} ».
+
+a-de	takes_a	« {x} » takes à before another verb.	« {x} » se construit avec à devant un autre verbe.
+a-de	takes_de	« {x} » takes de before another verb.	« {x} » se construit avec de devant un autre verbe.
+a-de	takes_de_vowel	« {x} » takes de before another verb, and de becomes d' before a vowel sound.	« {x} » se construit avec de devant un autre verbe, et de devient d' devant un son de voyelle.
+a-de	takes_none	After « {x} », the next verb follows with nothing between them.	Après « {x} », l'autre verbe suit sans rien entre les deux.
+
+qui-que	subject	« {x} » has no other subject: qui.	« {x} » n'a pas d'autre sujet : qui.
+qui-que	object	The verb already has its subject, « {x} »: que.	Le verbe a déjà son sujet, « {x} » : que.
+qui-que	object_vowel	The verb already has its subject, « {x} »: que, which becomes qu' before a vowel sound.	Le verbe a déjà son sujet, « {x} » : que, qui devient qu' devant un son de voyelle.
+qui-que	verb_de	« {x} de » something: dont stands for de and the thing.	« {x} de » quelque chose : « dont » remplace de et la chose.
+qui-que	whose	Dont is whose here: {x}.	« Dont » remplace de et la personne : {x}.
+qui-que	the_way	The way someone does something is « {x} dont ».	On dit « {x} dont » quelqu'un fait quelque chose.
+qui-que	including	Before a part of the whole, dont means including.	Devant une partie d'un tout, « dont » veut dire parmi lesquels.
+qui-que	place	The word before it is a place: où.	Le mot qui précède est un lieu : où.
+qui-que	state	After « {x} », French says où, as it does for a place or a time.	Après « {x} », on dit où, comme pour un lieu ou un moment.
+qui-que	time	After a time, French says où, where English says when.	Après un moment, on dit où, et non quand.
+
+lequel	ask_m	« {x} » is masculine, and you mean one: lequel.	« {x} » est masculin, et il n'y en a qu'un : lequel.
+lequel	ask_f	« {x} » is feminine, and you mean one: laquelle.	« {x} » est féminin, et il n'y en a qu'une : laquelle.
+lequel	ask_mp	« {x} » is masculine, and you mean several: lesquels.	« {x} » est masculin, et il y en a plusieurs : lesquels.
+lequel	ask_fp	« {x} » is feminine, and you mean several: lesquelles.	« {x} » est féminin, et il y en a plusieurs : lesquelles.
+lequel	thing_m	After « {y} », qui is for people only. « {x} » is masculine: lequel.	Après « {y} », « qui » ne va que pour une personne. « {x} » est masculin : lequel.
+lequel	thing_f	After « {y} », qui is for people only. « {x} » is feminine: laquelle.	Après « {y} », « qui » ne va que pour une personne. « {x} » est féminin : laquelle.
+lequel	thing_mp	After « {y} », qui is for people only. « {x} » is masculine plural: lesquels.	Après « {y} », « qui » ne va que pour une personne. « {x} » est masculin pluriel : lesquels.
+lequel	thing_fp	After « {y} », qui is for people only. « {x} » is feminine plural: lesquelles.	Après « {y} », « qui » ne va que pour une personne. « {x} » est féminin pluriel : lesquelles.
+lequel	person	After « {x} », a person is qui, or the form of lequel that agrees.	Après « {x} », on dit qui pour une personne, ou la forme de lequel qui s'accorde.
+lequel	among	After « parmi », qui isn't used, even for people. « {x} » is masculine plural: lesquels.	Après « parmi », on n'emploie pas « qui », même pour des personnes. « {x} » est masculin pluriel : lesquels.
+lequel	with_a_m	« {x} » is masculine, and « {y} » takes à: à + lequel makes auquel.	« {x} » est masculin, et « {y} » se construit avec à : à + lequel devient auquel.
+lequel	with_a_f	« {x} » is feminine, and « {y} » takes à: à laquelle, in two words.	« {x} » est féminin, et « {y} » se construit avec à : à laquelle, en deux mots.
+lequel	with_a_mp	« {x} » is masculine plural, and « {y} » takes à: à + lesquels makes auxquels.	« {x} » est masculin pluriel, et « {y} » se construit avec à : à + lesquels devient auxquels.
+lequel	with_a_fp	« {x} » is feminine plural, and « {y} » takes à: à + lesquelles makes auxquelles.	« {x} » est féminin pluriel, et « {y} » se construit avec à : à + lesquelles devient auxquelles.
+lequel	with_a_person	« {x} à » a person: à qui, or the form of auquel that agrees.	« {x} à » une personne : à qui, ou la forme d'auquel qui s'accorde.
+lequel	with_de_m	After « {y} », dont isn't used. « {x} » is masculine: de + lequel makes duquel.	Après « {y} », on n'emploie pas « dont ». « {x} » est masculin : de + lequel devient duquel.
+lequel	with_de_f	After « {y} », dont isn't used. « {x} » is feminine: de laquelle, in two words.	Après « {y} », on n'emploie pas « dont ». « {x} » est féminin : de laquelle, en deux mots.
+lequel	with_de_mp	After « {y} », dont isn't used. « {x} » is masculine plural: desquels.	Après « {y} », on n'emploie pas « dont ». « {x} » est masculin pluriel : desquels.
+lequel	with_de_fp	After « {y} », dont isn't used. « {x} » is feminine plural: desquelles.	Après « {y} », on n'emploie pas « dont ». « {x} » est féminin pluriel : desquelles.
+
+ce-qui	subject	« {x} » has no other subject: ce qui.	« {x} » n'a pas d'autre sujet : ce qui.
+ce-qui	object	The verb already has its subject, « {x} »: ce que.	Le verbe a déjà son sujet, « {x} » : ce que.
+ce-qui	object_vowel	The verb already has its subject, « {x} »: ce que, which becomes ce qu' before a vowel sound.	Le verbe a déjà son sujet, « {x} » : ce que, qui devient ce qu' devant un son de voyelle.
+ce-qui	verb_de	« {x} de » something: ce dont.	« {x} de » quelque chose : ce dont.
+
+order	before	The pronoun goes before the verb.	Le pronom se place devant le verbe.
+order	negative	The pronoun stays next to the verb, and ne goes before both.	Le pronom reste à côté du verbe, et « ne » se place devant les deux.
+order	past	In the past, the pronoun goes before avoir, not before the participle.	Au passé composé, le pronom se place devant avoir, et non devant le participe.
+order	past_be	In the past, the pronoun goes before être, not before the participle.	Au passé composé, le pronom se place devant être, et non devant le participe.
+order	infinitive	The pronoun goes before the infinitive it belongs to.	Le pronom se place devant l'infinitif dont il est le complément.
+order	command	In a command, the pronoun follows the verb, with a hyphen.	À l'impératif, le pronom suit le verbe, avec un trait d'union.
+order	command_moi	In a command, the pronoun follows the verb with a hyphen, and me and te become moi and toi.	À l'impératif, le pronom suit le verbe avec un trait d'union, et « me » et « te » deviennent « moi » et « toi ».
+order	command_s	Before y and en, the tu form of a command has an s: « {x} ».	Devant « y » et « en », l'impératif avec tu prend un s : « {x} ».
+order	not_command	In a command with ne … pas, the pronoun goes before the verb again, without a hyphen.	À l'impératif négatif, le pronom revient devant le verbe, sans trait d'union.
+order	me_first	Me, te, nous, and vous come before le, la, and les.	« Me », « te », « nous » et « vous » se placent devant « le », « la » et « les ».
+order	se_first	Se comes before le, la, and les, as me and te do.	« Se » se place devant « le », « la » et « les », comme « me » et « te ».
+order	le_first	Le, la, and les come before lui and leur.	« Le », « la » et « les » se placent devant « lui » et « leur ».
+order	en_last	En comes last, after any other pronoun.	« En » vient en dernier, après tout autre pronom.
+order	y_en	Y comes before en.	« Y » se place devant « en ».
+order	y_last	Y comes after me, te, se, nous, and vous.	« Y » se place après « me », « te », « se », « nous » et « vous ».
+order	two_command	In a command, le, la, or les comes first, then the person.	À l'impératif, « le », « la » ou « les » vient d'abord, puis la personne.
+order	two_command_moi	In a command, le, la, or les comes first, then the person. In speech you also hear « {x} », but it isn't written.	À l'impératif, « le », « la » ou « les » vient d'abord, puis la personne. À l'oral, on entend aussi « {x} », qui ne s'écrit pas.
+order	moi_en	Before en, moi and toi become m' and t'. In speech you also hear « {x} », but it isn't written.	Devant « en », « moi » et « toi » deviennent « m' » et « t' ». À l'oral, on entend aussi « {x} », qui ne s'écrit pas.
+order	toi_en	Before en, toi becomes t'.	Devant « en », « toi » devient « t' ».
+order	go_away	Before en, toi becomes t': « va-t'en », from « s'en aller ».	Devant « en », « toi » devient « t' » : « va-t'en », de « s'en aller ».
+order	command_en	En comes last in a command too.	« En » vient aussi en dernier à l'impératif.
+order	two_not_command	With ne … pas or plus, a command has the usual order again, without hyphens.	À la forme négative, l'impératif reprend l'ordre habituel, sans traits d'union.

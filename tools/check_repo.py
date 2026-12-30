@@ -425,6 +425,10 @@ def check_decks(errors: list[tuple[str, str]]) -> None:
         if row["id"] not in places:
             errors.append(("Countries", f"mistakes.json: {row['id']} is missing from the words of places"))
 
+    # Every question of Small words has one answer among its choices, a reason, and a sentence found nowhere else.
+    import build_small_words
+    errors += [("Small words", f"tools/small_words.tsv: {fault}") for fault in build_small_words.faults()]
+
     # Unlisted entries (tools/unlisted.tsv) must be marked in the decks and kept out of topics.
     unlisted_path = ROOT / "tools/unlisted.tsv"
     if unlisted_path.exists():

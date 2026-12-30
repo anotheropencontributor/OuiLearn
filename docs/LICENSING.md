@@ -17,7 +17,7 @@ OuiLearn
 │   │   ├── lessons, grammar points, and the sentence cards made from them
 │   │   ├── expressions, constructions, linking words, and situations
 │   │   ├── topics and the cards only they have
-│   │   ├── common mistakes, noun endings, easily confused words, and grammar words
+│   │   ├── common mistakes, noun endings, easily confused words, grammar words, and the questions of Small words
 │   │   ├── reading: retold stories, texts written for OuiLearn, translations, notes, and questions
 │   │   └── the word list: many of the examples, and some meanings, synonyms, and opposites
 │   └── CC0 1.0 (public domain)
@@ -47,7 +47,7 @@ The GPL covers everything in the repository that this page, NOTICE.md, or the fi
 
 CC BY-SA 4.0 lets you copy, print, change, and sell the content. You have to name the source, link to the licence, say whether you changed anything, and share your version under the same licence. These lines are enough, and you don't need to look up a card's source to use them.
 
-For lessons, expressions, topics, common mistakes, retold texts, texts written for OuiLearn, and translations:
+For lessons, expressions, topics, common mistakes, questions of Small words, retold texts, texts written for OuiLearn, and translations:
 
 > From OuiLearn (https://github.com/anotheropencontributor/OuiLearn) by Adil Amarsi and contributors, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
 
@@ -80,13 +80,14 @@ The decks are in `app/src/main/assets/deck`. All of them are under CC BY-SA 4.0,
 | `sentences.json` | Sentences from the lessons and the common mistakes |
 | `mistakes.json`, `differences.json`, `gender.json`, `grammar.json`, `situations.json` | Written for OuiLearn |
 | `jokes.json` | Jokes and tongue twisters without a known author, worded, translated, and explained for OuiLearn |
+| `places.json`, `small_words.json` | The questions of the Small words trainer and why each answer is right, written for OuiLearn |
 | `reading.json` | Original texts by others, and texts retold or written for OuiLearn. The translations, notes, and questions are OuiLearn's, except the English of the Canadian Charter, which is the law's own |
 | `frequency.json` | The word list, adapted from Lexique and Wiktionary, with OuiLearn's corrections and additions |
 | `vocabulary_check.json` | Words chosen from `frequency.json` |
 | `forms.json`, `homophones.json` | Adapted from Lexique |
 | `index.json`, `ids.json` | OuiLearn's lists of the decks and of the IDs that changed |
 
-Most decks are built from sources in `tools/`. Each of those files starts with its licence. The lessons, topics, reading texts, and tables of corrections are under CC BY-SA 4.0, and the scripts are under the GPL.
+Most decks are built from sources in `tools/`. Each of those files starts with its licence. The lessons, topics, reading texts, questions of Small words, and tables of corrections are under CC BY-SA 4.0, and the scripts are under the GPL.
 
 A few scripts hold sentences as well as code, such as `tools/idioms/data.py`, `tools/lessons/grammar.py`, and `tools/reading/questions.py`. Their notice names the GPL. The same sentences are in the decks under CC BY-SA 4.0, so take them from there if that is the licence you need.
 

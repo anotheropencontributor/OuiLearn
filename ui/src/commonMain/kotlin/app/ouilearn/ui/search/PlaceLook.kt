@@ -22,6 +22,7 @@ import androidx.compose.material.icons.outlined.Celebration
 import androidx.compose.material.icons.outlined.Checklist
 import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.outlined.ErrorOutline
+import androidx.compose.material.icons.outlined.EventRepeat
 import androidx.compose.material.icons.outlined.Extension
 import androidx.compose.material.icons.outlined.FilterList
 import androidx.compose.material.icons.outlined.FitnessCenter
@@ -30,9 +31,9 @@ import androidx.compose.material.icons.outlined.Headphones
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Insights
+import androidx.compose.material.icons.outlined.JoinInner
 import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material.icons.outlined.QuestionAnswer
-import androidx.compose.material.icons.outlined.EventRepeat
 import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Share
@@ -55,6 +56,7 @@ import app.ouilearn.ui.LookedUpRoute
 import app.ouilearn.ui.MistakesRoute
 import app.ouilearn.ui.NotesRoute
 import app.ouilearn.ui.PhraseRoute
+import app.ouilearn.ui.SmallWordsRoute
 import app.ouilearn.ui.PractiseRoute
 import app.ouilearn.ui.ProgressPartRoute
 import app.ouilearn.ui.RoutineRoute
@@ -99,6 +101,7 @@ import app.ouilearn.ui.res.notes_title
 import app.ouilearn.ui.res.phrase_constructions_title
 import app.ouilearn.ui.res.phrase_expressions_title
 import app.ouilearn.ui.res.phrase_linking_title
+import app.ouilearn.ui.res.small_words_title
 import app.ouilearn.ui.res.practice_conjugation_line
 import app.ouilearn.ui.res.practice_constructions_line
 import app.ouilearn.ui.res.practice_expressions_line
@@ -106,6 +109,7 @@ import app.ouilearn.ui.res.practice_gender_line
 import app.ouilearn.ui.res.practice_linking_line
 import app.ouilearn.ui.res.practice_listen_line
 import app.ouilearn.ui.res.practice_mistakes_line
+import app.ouilearn.ui.res.practice_small_words_line
 import app.ouilearn.ui.res.practice_situations
 import app.ouilearn.ui.res.practice_situations_line
 import app.ouilearn.ui.res.progress_history
@@ -130,6 +134,7 @@ class PlaceLook(val icon: ImageVector, val title: StringResource, val line: Stri
 val SearchPlace.look: PlaceLook
     get() = when (this) {
         SearchPlace.Gender -> PlaceLook(Icons.Outlined.SwapHoriz, Res.string.gender_title, Res.string.practice_gender_line, GenderRoute)
+        SearchPlace.SmallWords -> PlaceLook(Icons.Outlined.JoinInner, Res.string.small_words_title, Res.string.practice_small_words_line, SmallWordsRoute)
         SearchPlace.Conjugation -> PlaceLook(Icons.Outlined.Translate, Res.string.conj_title, Res.string.practice_conjugation_line, ConjugationRoute())
         SearchPlace.Mistakes -> PlaceLook(Icons.Outlined.ErrorOutline, Res.string.mistakes_title, Res.string.practice_mistakes_line, MistakesRoute)
         SearchPlace.Expressions ->

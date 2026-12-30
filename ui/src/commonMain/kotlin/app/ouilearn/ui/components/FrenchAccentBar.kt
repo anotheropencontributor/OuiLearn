@@ -36,7 +36,7 @@ import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.constrainWidth
 import androidx.compose.ui.unit.dp
 
-private val FRENCH_ACCENTS = listOf("é", "è", "ê", "à", "â", "ç", "ù", "û", "ô", "î", "ï", "ë", "œ")
+internal val FRENCH_ACCENTS = listOf("é", "è", "ê", "à", "â", "ç", "ù", "û", "ô", "î", "ï", "ë", "œ")
 
 /** The keys under a note: the same letters with ü, and the quotation marks. */
 internal val NOTE_LETTERS = FRENCH_ACCENTS + listOf("ü", "«", "»")
@@ -53,12 +53,12 @@ fun insertAccent(value: TextFieldValue, accent: String): TextFieldValue {
  * scrolls, or with [wrap] makes equal rows, since scrolling sideways is awkward with a mouse.
  */
 @Composable
-fun FrenchAccentBar(onInsert: (String) -> Unit, modifier: Modifier = Modifier, wrap: Boolean = false) {
+fun FrenchAccentBar(onInsert: (String) -> Unit, modifier: Modifier = Modifier, wrap: Boolean = false, letters: List<String> = FRENCH_ACCENTS) {
     if (wrap) {
-        EvenRows(modifier) { FRENCH_ACCENTS.forEach { AccentKey(it, onInsert) } }
+        EvenRows(modifier) { letters.forEach { AccentKey(it, onInsert) } }
     } else {
         val row = rememberLazyListState()
-        LazyRow(modifier.fadingEnds(row), row, horizontalArrangement = Arrangement.spacedBy(KEY_GAP)) { items(FRENCH_ACCENTS) { AccentKey(it, onInsert) } }
+        LazyRow(modifier.fadingEnds(row), row, horizontalArrangement = Arrangement.spacedBy(KEY_GAP)) { items(letters) { AccentKey(it, onInsert) } }
     }
 }
 
@@ -86,7 +86,7 @@ private val KEY_WIDTH = 44.dp
 private val KEY_GAP = CHIP_GAP
 
 /** Wide enough for the rows to end where the field above them does, unless the window is very wide. */
-private val KEY_WIDEST = 96.dp
+private val KEY_WIDEST = 160.dp
 
 /** Fades the row at the ends where more of it is out of sight, since a key cut off exactly at its edge looks like the last one. */
 private fun Modifier.fadingEnds(row: LazyListState): Modifier = graphicsLayer(compositingStrategy = CompositingStrategy.Offscreen).drawWithContent {

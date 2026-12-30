@@ -1,5 +1,5 @@
 {
- "version": 26,
+ "version": 27,
  "categories": [
   {
    "id": "calques",
@@ -562,6 +562,11 @@
      "why": "Écouter already means 'to listen to', so the pronoun attaches directly: écoute-moi. There's no « à »."
     }
    ],
+   "practice": {
+    "small_words": [
+     "le-lui"
+    ]
+   },
    "words": [
     "lx-chercher-verb",
     "lx-attendre-verb",
@@ -627,6 +632,11 @@
      "why": "Ressembler always takes à: elle ressemble à sa sœur. Without à the sentence is incomplete, and de is the wrong preposition."
     }
    ],
+   "practice": {
+    "small_words": [
+     "le-lui"
+    ]
+   },
    "words": [
     "lx-telephoner-verb",
     "lx-repondre-verb",
@@ -1015,6 +1025,11 @@
      "why": "A demand is stronger than a request, so it's exiger. « Demande » would only say that the union is asking for a rise."
     }
    ],
+   "practice": {
+    "small_words": [
+     "a-de"
+    ]
+   },
    "words": [
     "lx-demander-verb"
    ]
@@ -1546,6 +1561,9 @@
     }
    ],
    "practice": {
+    "small_words": [
+     "countries-in"
+    ],
     "topics": [
      "countries",
      "places"
@@ -1887,6 +1905,11 @@
      "why": "When 'it' refers to an idea or a whole situation rather than a noun, use c'est."
     }
    ],
+   "practice": {
+    "small_words": [
+     "ce-cet/noun/job/person/clock"
+    ]
+   },
    "grammarWords": [
     "ce"
    ]
@@ -2086,6 +2109,11 @@
      "why": "With a number, French needs en to stand for 'of them': j'en ai quatre. « Je les ai quatre » doesn't work."
     }
    ],
+   "practice": {
+    "small_words": [
+     "y-en"
+    ]
+   },
    "grammarWords": [
     "en",
     "y"
@@ -2140,6 +2168,11 @@
      "why": "After être, nothing changes: « c'est de l'eau », « ce n'est pas de l'eau »."
     }
    ],
+   "practice": {
+    "small_words": [
+     "du-de"
+    ]
+   },
    "words": [
     "lx-pas-adv"
    ]
@@ -2801,6 +2834,11 @@
      "why": "Avoir peur de, so ce dont."
     }
    ],
+   "practice": {
+    "small_words": [
+     "ce-qui"
+    ]
+   },
    "words": [
     "lx-besoin-noun",
     "avoir-besoin-de"
@@ -3728,6 +3766,11 @@
      "why": "« Leur » before the verb, without -s."
     }
    ],
+   "practice": {
+    "small_words": [
+     "le-lui"
+    ]
+   },
    "grammarWords": [
     "leur",
     "leurs"
@@ -4405,6 +4448,11 @@
      "why": "« Parler à quelqu'un »: à qui."
     }
    ],
+   "practice": {
+    "small_words": [
+     "lequel"
+    ]
+   },
    "grammarWords": [
     "qui",
     "lequel"
@@ -4686,6 +4734,11 @@
      "why": "Inside a sentence, « ce que », shortened before « il »."
     }
    ],
+   "practice": {
+    "small_words": [
+     "ce-qui"
+    ]
+   },
    "words": [
     "ce-qui-ce-que"
    ],
@@ -4805,6 +4858,11 @@
      "why": "Pointing at them: « ces »."
     }
    ],
+   "practice": {
+    "small_words": [
+     "ce-cet/sounds"
+    ]
+   },
    "grammarWords": [
     "ces",
     "ses"
@@ -4856,7 +4914,12 @@
      ],
      "why": "Se faire mal in the passé composé: « s'est »."
     }
-   ]
+   ],
+   "practice": {
+    "small_words": [
+     "ce-cet/sounds"
+    ]
+   }
   },
   {
    "id": "accord-cod",

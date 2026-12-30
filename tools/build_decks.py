@@ -71,6 +71,8 @@ def steps(versions, lexique=None, kaikki=None, words=()):
     yield "build_jokes.py", versions["jokes.json"]
     # The grammar points name lessons, common mistakes, and words from the texts.
     yield "build_points.py", versions["points.json"]
+    # The questions of Small words name a grammar point, and repeat no sentence of a lesson or a common mistake.
+    yield "build_small_words.py",
     yield "build_sentences.py", versions["sentences.json"]
     if lexique:
         yield "build_homophones.py", lexique

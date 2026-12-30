@@ -338,6 +338,13 @@ class RelatedPagesTest : RoundTests() {
         assertEquals(LinkKind.Mistake to "places", opened.single().let { it.kind to it.id })
     }
 
+    @Test
+    fun theCountriesLeadToTheirDrill() = play({ TopicScreen("countries", onBack = {}, onPractise = {}, onOpenEntry = {}, onOpenLink = { opened += it }) }) {
+        waitFor("Small words: En or au")
+        press("Small words: En or au")
+        assertEquals(LinkKind.SmallWords to "countries-in,countries-from", opened.single().let { it.kind to it.id })
+    }
+
     /** A whole round leaves the lessons' scores and everything a backup keeps of practice as they were. */
     @Test
     fun practisingAPointKeepsNothing() {

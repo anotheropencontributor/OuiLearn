@@ -1,0 +1,236 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.core
+
+import app.ouilearn.core.deck.Level
+import app.ouilearn.core.lessons.Lessons
+import app.ouilearn.core.mistakes.DrillResult
+import app.ouilearn.core.mistakes.Mistakes
+import app.ouilearn.core.places.PlaceTrainer
+import app.ouilearn.core.smallwords.SmallWordQuestion
+import app.ouilearn.core.smallwords.SmallWords
+import app.ouilearn.core.smallwords.WordChoice
+import app.ouilearn.core.smallwords.WordGroup
+import java.io.File
+import kotlin.random.Random
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+
+class SmallWordsTest {
+    private val dir = generateSequence(File("").canonicalFile) { it.parentFile }
+        .map { File(it, "app/src/main/assets/deck") }
+        .first { it.isDirectory }
+    private val file = SmallWords.parse(File(dir, "small_words.json").readText())
+    private val words = SmallWords(file, PlaceTrainer.parse(File(dir, "places.json").readText()).places)
+    private val written = WordGroup.entries.filterNot { it.countries }
+
+    private fun all(group: WordGroup) = words.pool(WordChoice(group), Level.C2)
+    private fun gaps() = written.flatMap(::all).filterIsInstance<SmallWordQuestion.Gap>()
+    private fun gap(sentence: String) = gaps().first { it.text == sentence }
+
+    @Test
+    fun everyGroupHasEnoughForTwoRoundsAtItsLevel() {
+        assertEquals(file.questions.map { it.group }.toSet(), written.map { it.id }.toSet())
+        for (group in written) assertTrue(words.pool(WordChoice(group), group.level).size >= 20, "${group.id}: ${words.pool(WordChoice(group), group.level).size}")
+    }
+
+    @Test
+    fun everyQuestionCanBeAnsweredAndExplained() {
+        for (group in written) for (question in all(group)) {
+            val row = file.questions.first { it.fr == (question as? SmallWordQuestion.Gap)?.text || it.fr == question.sentence }
+            val reason = assertNotNull(words.reason(row), row.fr)
+            assertFalse('{' in reason.en + reason.fr, row.fr)
+            when (question) {
+                is SmallWordQuestion.Gap -> {
+                    assertTrue(question.answer in question.choices, question.text)
+                    assertTrue(question.choices.count(question::accepts) < question.choices.size, question.text)
+                    assertFalse(Lessons.GAP in question.sentence || "  " in question.sentence, question.sentence)
+                }
+                is SmallWordQuestion.ToOrder -> {
+                    val tiles = Lessons.tiles(question.exercise)
+                    assertTrue(Lessons.checkTiles(question.exercise, tiles), question.sentence)
+                    assertEquals(question.sentence.replace(Regex("\\s*[?!.…]+$"), ""), Lessons.joined(question.exercise, tiles))
+                    assertFalse(question.row.extra in tiles, question.sentence)
+                    assertTrue(tiles.all { it == it.lowercase() }, question.sentence)
+                }
+            }
+        }
+    }
+
+    @Test
+    fun everyHyphenIsATile() {
+        fun tiles(sentence: String) = all(WordGroup.Order).filterIsInstance<SmallWordQuestion.ToOrder>().first { it.sentence == sentence }.exercise.let { Lessons.tiles(it) to it.extra }
+        assertEquals(listOf("donne", "-", "le", "-", "moi", "tout", "de", "suite") to listOf("me"), tiles("Donne-le-moi tout de suite."))
+        assertEquals(listOf("va", "-", "t'", "en", "tout", "de", "suite") to listOf("toi"), tiles("Va-t'en tout de suite !"))
+        assertEquals(listOf("réponds", "-", "leur", "aujourd'hui") to listOf("les"), tiles("Réponds-leur aujourd'hui."))
+        // One too many, for a command that has none.
+        assertEquals(listOf("ne", "me", "le", "donne", "pas") to listOf("moi", "-"), tiles("Ne me le donne pas."))
+    }
+
+    @Test
+    fun aWrongWordSaysWhatItIsFor() {
+        assertEquals("Lui stands for à and one person: parler à Paul, je lui parle.", gaps().first { it.group == WordGroup.LeLui && it.answer == "le" }.let { words.aboutPicked(it, "lui")?.en })
+        // An elided word has the note of the whole one.
+        assertTrue(gaps().first { it.group == WordGroup.MeTeSe && "t'" in it.choices && it.answer == "s'" }.let { words.aboutPicked(it, "t'") }?.en.orEmpty().startsWith("Te goes"))
+        val places = PlaceTrainer.parse(File(dir, "places.json").readText()).places
+        for (going in listOf(true, false)) for (question in PlaceTrainer.round(places, Level.C2, going, 200, Random(1)).map(SmallWordQuestion::OfCountry)) {
+            for (word in question.choices.filterNot(question::accepts)) assertNotNull(words.aboutPicked(question, word), "${question.text} $word")
+        }
+    }
+
+    @Test
+    fun theKeysTypeEveryAnswer() = assertEquals(listOf("à", "ç", "ù"), words.accents)
+
+    @Test
+    fun aSentenceIsPutTogetherWithItsWord() {
+        assertEquals("Je veux dormir.", SmallWordQuestion.OfSentence(WordGroup.ADe, file.questions[0].copy(fr = "Je veux ___ dormir."), SmallWordQuestion.NO_WORD).sentence)
+        assertTrue(gaps().filter { it.answer.endsWith("'") }.all { "${it.answer} " !in it.sentence })
+        assertTrue(words.round(listOf(WordChoice(WordGroup.CountriesFrom)), Level.B2, 10, Random(1)).none { "’ " in it.sentence })
+    }
+
+    @Test
+    fun aRoundIsSpreadOverItsGroups() {
+        val choices = listOf(WordGroup.YEn, WordGroup.CeCet, WordGroup.CountriesIn).map(::WordChoice)
+        repeat(100) { seed ->
+            val round = words.round(choices, Level.A2, 10, Random(seed))
+            assertEquals(10, round.map { it.key }.toSet().size)
+            assertTrue(round.groupingBy { it.group }.eachCount().values.all { it in 3..4 }, "$round")
+        }
+        val everything = words.round(WordGroup.entries.map(::WordChoice), Level.C1, 10, Random(1))
+        assertEquals(10, everything.map { it.group }.toSet().size)
+        assertEquals(emptyList(), words.round(emptyList(), Level.B1, 10, Random(1)))
+    }
+
+    @Test
+    fun everyAnswerOfAGroupGetsItsTurn() {
+        repeat(50) { seed ->
+            for (group in written - WordGroup.Order) {
+                val round = words.round(listOf(WordChoice(group)), Level.C2, 10, Random(seed)).filterIsInstance<SmallWordQuestion.Gap>()
+                val answers = all(group).filterIsInstance<SmallWordQuestion.Gap>().map { SmallWords.whole(it.answer) }.toSet()
+                assertEquals(10, round.size)
+                assertTrue(round.map { SmallWords.whole(it.answer) }.toSet().size >= minOf(answers.size, 10) - 1, "${group.id} ${round.map { it.sentence }}")
+            }
+        }
+    }
+
+    @Test
+    fun theNextRoundAsksOtherQuestions() {
+        for (group in WordGroup.entries) {
+            val first = words.round(listOf(WordChoice(group)), Level.C2, 10, Random(1)).map { it.key }.toSet()
+            val next = words.round(listOf(WordChoice(group)), Level.C2, 10, Random(2), last = first).map { it.key }
+            assertTrue(next.none { it in first }, group.id)
+        }
+    }
+
+    /** « Je vais en Italie » gives away « Mon cousin vient d’Italie ». */
+    @Test
+    fun aCountryIsAskedOnceInARound() {
+        repeat(100) { seed ->
+            val round = words.round(listOf(WordChoice(WordGroup.CountriesIn), WordChoice(WordGroup.CountriesFrom)), Level.A1, 10, Random(seed))
+            assertEquals(10, round.filterIsInstance<SmallWordQuestion.OfCountry>().map { it.place.place.id }.toSet().size)
+        }
+    }
+
+    @Test
+    fun aRoundKeepsToTheLevelButNeverLeavesAGroupEmpty() {
+        val early = words.round(listOf(WordChoice(WordGroup.CeCet)), Level.A1, 10, Random(3))
+        assertTrue(early.all { (it as SmallWordQuestion.OfSentence).row.level == Level.A1 })
+        assertEquals(10, words.round(listOf(WordChoice(WordGroup.Lequel)), Level.A1, 10, Random(3)).size)
+    }
+
+    @Test
+    fun aLessonsPartIsAllThatIsAsked() {
+        val part = WordChoice.parse("qui-que/qui/que/où").single()
+        val asked = words.pool(part, Level.C2).map { it as SmallWordQuestion.Gap }
+        assertTrue(asked.isNotEmpty() && asked.all { SmallWords.whole(it.answer) in part.only && "dont" !in it.choices })
+        val commands = words.pool(WordChoice.parse("order/command").single(), Level.C2)
+        assertTrue(commands.isNotEmpty() && commands.all { (it as SmallWordQuestion.ToOrder).row.reason.startsWith("order:command") })
+    }
+
+    /** A part with one possible answer, or with too few questions for a round, would teach nothing. */
+    @Test
+    fun everyPartTheContentNamesHasEnoughToAsk() {
+        val lessons = Lessons.parse(File(dir, "lessons.json").readText()).lessons.map { it.id to it.practice }
+        val mistakes = Mistakes.parse(File(dir, "mistakes.json").readText()).mistakes.map { it.id to it.practice }
+        val named = (lessons + mistakes).filter { it.second.smallWords.isNotEmpty() }
+        assertTrue(named.isNotEmpty())
+        for ((id, practice) in named) {
+            assertEquals(practice.smallWords, practice.wordChoices.map { it.toString() }, id)
+            for (choice in practice.wordChoices.filterNot { it.group.countries }) {
+                val pool = words.pool(choice, choice.group.level)
+                assertTrue(words.pool(choice, Level.C2).size >= 5, "$id $choice ${pool.size}")
+                assertTrue(pool.filterIsInstance<SmallWordQuestion.Gap>().all { it.choices.size > 1 && it.answer in it.choices }, "$id $choice")
+            }
+        }
+    }
+
+    @Test
+    fun choicesAreReadAsTheyAreWritten() {
+        val text = "y-en,qui-que/qui/que/où,order/command"
+        assertEquals(text, WordChoice.write(WordChoice.parse(text)))
+        assertEquals(listOf(WordChoice(WordGroup.YEn)), WordChoice.parse("later-group/x, y-en"))
+        assertEquals(emptyList(), WordChoice.parse(null))
+        assertEquals(WordGroup.entries.size, WordGroup.entries.map { it.id }.toSet().size)
+    }
+
+    @Test
+    fun aKeptRoundComesBackTheSame() {
+        val choices = WordChoice.parse("qui-que/qui/que/où,order,countries-in,countries-from")
+        val round = words.round(choices, Level.B1, 12, Random(5))
+        assertEquals(round, words.questions(round.map { it.key }, choices))
+        assertEquals(emptyList(), words.questions(listOf("", "y-en:Rien.", "later-group:x", "countries-in:france:Comes")))
+    }
+
+    @Test
+    fun theFirstGroupsFollowTheLevel() {
+        assertTrue(WordGroup.CountriesIn in WordGroup.upTo(Level.A1) && WordGroup.YEn !in WordGroup.upTo(Level.A1))
+        for (level in Level.entries) {
+            val first = WordGroup.startingAt(level)
+            assertTrue(first.size == 4 && WordGroup.upTo(level).containsAll(first), "$level $first")
+            assertEquals(first.sorted(), first.toList())
+        }
+        assertEquals(WordGroup.entries.toSet(), WordGroup.upTo(Level.C2))
+        assertEquals(WordGroup.entries.sortedBy { it.level }, WordGroup.entries.toList())
+    }
+
+    @Test
+    fun everyRightAnswerCanBeTyped() {
+        for (question in gaps().filter { it.typable }) {
+            for (right in listOf(question.answer) + question.also) {
+                assertEquals(DrillResult.Correct, question.check(right), "${question.text} $right")
+                assertEquals(DrillResult.Correct, question.check(" ${right.replace('\'', '’').uppercase()} "), "${question.text} $right")
+            }
+            for (wrong in question.choices.filterNot(question::accepts)) assertEquals(DrillResult.Wrong, question.check(wrong), "${question.text} $wrong")
+            assertNull(question.check("parce"), question.text)
+        }
+    }
+
+    @Test
+    fun aMissingAccentIsASlipUnlessItMakesAnotherWord() {
+        val where = gaps().first { it.answer == "où" }
+        assertEquals(DrillResult.Wrong, where.check("ou"))
+        val that = gaps().first { it.answer == "ça" }
+        assertEquals(DrillResult.AccentSlip, that.check("ca"))
+        assertEquals(DrillResult.Wrong, that.check("ca", strictAccents = true))
+    }
+
+    @Test
+    fun aSentenceForEachDay() {
+        val days = (0L until 60).map { words.ofTheDay(Level.A2, 20_000 + it) }
+        assertEquals(days, (0L until 60).map { words.ofTheDay(Level.A2, 20_000 + it) })
+        assertTrue(days.toSet().size > 40 && days.all { it != null && it.group.level <= Level.A2 })
+    }
+}

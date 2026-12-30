@@ -18,6 +18,7 @@ import app.ouilearn.core.lessons.GrammarPoints
 import app.ouilearn.core.lessons.Lesson
 import app.ouilearn.core.mistakes.Mistake
 import app.ouilearn.core.reading.ReadingText
+import app.ouilearn.core.smallwords.WordGroup
 import app.ouilearn.core.text.VerbTense
 
 /**
@@ -26,6 +27,7 @@ import app.ouilearn.core.text.VerbTense
  */
 enum class SearchPlace(val trainer: Boolean, vararg val names: String) {
     Gender(true, "Le ou la", "Le or la", "genders", "genre", "masculine or feminine", "masculin ou féminin"),
+    SmallWords(true, "Petits mots", "Small words", "prepositions", "prépositions", "pronouns", "pronoms", "little words"),
     Conjugation(true, "Conjugaison", "Conjugation", "verbs", "verbes"),
     Mistakes(true, "Erreurs fréquentes", "Common mistakes", "faux amis", "false friends", "words that sound alike", "homophones", "paronymes", "anglicismes", "calques"),
     Listening(true, "Écouter un texte", "Listen to a text", "listening", "écoute", "read aloud", "lire à voix haute", "audio"),
@@ -58,10 +60,11 @@ enum class SearchPlace(val trainer: Boolean, vararg val names: String) {
     About(false, "À propos de OuiLearn", "About OuiLearn", "licence", "privacy", "confidentialité"),
 }
 
-/** Something to practise that the search found: a trainer, a tense for Conjugation, or a common mistake. */
+/** Something to practise that the search found: a trainer, a tense for Conjugation, a [group][Words] of Small words, or a common mistake. */
 sealed interface PracticeHit {
     data class Trainer(val place: SearchPlace) : PracticeHit
     data class Tense(val tense: VerbTense) : PracticeHit
+    data class Words(val group: WordGroup) : PracticeHit
     data class Slip(val mistake: Mistake) : PracticeHit
 }
 
@@ -102,6 +105,7 @@ class ContentSearch(
     private val topicNames = NameSearch(topics) { listOfNotNull(it.title, it.titleFr) }
     private val topicSummaries = NameSearch(topics) { listOfNotNull(it.title, it.titleFr, it.summary, it.summaryFr) }
     private val tenseNames = NameSearch(VerbTense.entries.toList()) { TENSE_NAMES.getValue(it) }
+    private val groupNames = NameSearch(WordGroup.entries.toList()) { WORD_GROUP_NAMES.getValue(it) }
     private val trainerNames = NameSearch(SearchPlace.entries.filter { it.trainer }) { it.names.toList() }
     private val placeNames = NameSearch(SearchPlace.entries.filter { !it.trainer }) { it.names.toList() }
 
@@ -113,7 +117,7 @@ class ContentSearch(
             points = points.search(query),
             lessons = lessonNames.find(),
             practice = trainerNames.find().map(PracticeHit::Trainer) + tenseNames.find().map(PracticeHit::Tense) +
-                mistakeNames.find().map(PracticeHit::Slip),
+                groupNames.find().map(PracticeHit::Words) + mistakeNames.find().map(PracticeHit::Slip),
             situations = if (named) situationSearch.search(query) else emptyList(),
             texts = textNames.find(),
             topics = if (NOT_A_LETTER.split(query.lowercase()).all { it.isEmpty() || it in SMALL_WORDS }) emptyList() else (topicNames.find() + topicSummaries.find()).distinct(),
@@ -132,6 +136,23 @@ class ContentSearch(
             "entre", "est", "et", "for", "from", "how", "in", "into", "is", "it", "la", "le", "les", "leur", "like", "of", "on",
             "one", "or", "others", "ou", "où", "out", "par", "pas", "pour", "put", "que", "qui", "sa", "sans", "se", "ses", "son",
             "sur", "that", "the", "their", "them", "to", "un", "une", "up", "vos", "votre", "vous", "what", "with", "you", "your",
+        )
+
+        /** What each group of Small words goes by, first its name in French. */
+        internal val WORD_GROUP_NAMES: Map<WordGroup, List<String>> = mapOf(
+            WordGroup.CountriesIn to listOf("En ou au", "En or au", "en au aux à", "countries", "pays", "in a country", "dans un pays"),
+            WordGroup.CountriesFrom to listOf("Venir d’un pays", "From a country", "countries", "pays", "de du des d’"),
+            WordGroup.DuDe to listOf("Du ou de", "Du or de", "du de la des", "partitive articles", "articles partitifs", "some and any"),
+            WordGroup.MeTeSe to listOf("Me, te, se", "Me, te, se, nous, vous", "reflexive pronouns", "pronoms réfléchis"),
+            WordGroup.CeCet to listOf("Ce, cet, cette", "ces, celui, celle, ceux, celles", "ça, cela, ceci", "c’est ou il est", "c’est or il est", "this and that", "demonstratives", "démonstratifs"),
+            WordGroup.Quel to listOf("Quel, quelle", "quels, quelles", "which and what"),
+            WordGroup.LeLui to listOf("Le ou lui", "Le or lui", "la, les, leur", "object pronouns", "pronoms compléments"),
+            WordGroup.YEn to listOf("Y ou en", "Y or en"),
+            WordGroup.ADe to listOf("À ou de", "À or de", "à ou de après un verbe", "à or de after a verb"),
+            WordGroup.QuiQue to listOf("Qui ou que", "Qui or que", "dont, où", "relative pronouns", "pronoms relatifs"),
+            WordGroup.Order to listOf("Ordre des pronoms", "Order of pronouns", "pronoun order", "donne-le-moi"),
+            WordGroup.Lequel to listOf("Lequel", "laquelle, lesquels, lesquelles", "auquel, duquel"),
+            WordGroup.CeQui to listOf("Ce qui ou ce que", "Ce qui or ce que", "ce dont"),
         )
 
         /** What each tense goes by, first its name in French. */

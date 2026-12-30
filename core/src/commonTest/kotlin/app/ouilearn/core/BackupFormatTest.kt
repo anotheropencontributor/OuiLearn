@@ -350,9 +350,9 @@ class BackupFormatTest {
     @Test
     fun phraseTrainerCountsAreWrittenOnlyOnceThereAreAny() {
         val backup = read("1.0.0-rc.12.ouilearn")
-        val activity = assertNotNull(backup.activity).copy(expressionsRight = 4, linkingRight = 21)
+        val activity = assertNotNull(backup.activity).copy(expressionsRight = 4, linkingRight = 21, smallWordsRight = 6)
         val json = BackupFile.encodeJson(backup.copy(activity = activity))
-        assertTrue("\"expressionsRight\":4" in json && "\"linkingRight\":21" in json && "constructionsRight" !in json, json)
+        assertTrue("\"expressionsRight\":4" in json && "\"linkingRight\":21" in json && "\"smallWordsRight\":6" in json && "constructionsRight" !in json, json)
         assertEquals(activity, BackupFile.decodeJson(json).activity)
     }
 

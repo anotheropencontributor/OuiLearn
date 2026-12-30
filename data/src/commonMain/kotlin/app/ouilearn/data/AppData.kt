@@ -128,6 +128,7 @@ class AppData(
     override val conjugationSetup = ConjugationSetup(store(CONJUGATION))
     override val phraseSetup = PhraseSetup(store(PHRASES))
     override val genderSetup = GenderSetup(store(GENDER))
+    override val smallWordsSetup = SmallWordsSetup(store(SMALL_WORDS))
     override val lastActivity = LastActivityStore(store(LAST_ACTIVITY), today)
     override val readingPositions = ReadingPositions(store(READING_POSITIONS), today)
     override val waitingTexts = WaitingTexts(store(WAITING_TEXTS))
@@ -356,6 +357,7 @@ class AppData(
         conjugationSetup.clear()
         phraseSetup.clear()
         genderSetup.clear()
+        smallWordsSetup.clear()
         waitingTexts.clear()
         forms.clear()
         lookUps.clear()
@@ -405,6 +407,7 @@ class AppData(
         const val CONJUGATION = "conjugation_practice"
         const val PHRASES = "phrase_practice"
         const val GENDER = "gender_practice"
+        const val SMALL_WORDS = "small_words_practice"
         const val LAST_ACTIVITY = "last_activity"
         const val READING_POSITIONS = "reading_positions"
         const val WAITING_TEXTS = "waiting_texts"

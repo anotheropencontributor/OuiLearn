@@ -44,6 +44,7 @@ import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
+import app.ouilearn.core.smallwords.WordGroup
 import app.ouilearn.core.text.Punctuation
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.data.DataServices
@@ -81,6 +82,7 @@ import app.ouilearn.ui.res.routine_until_finished
 import app.ouilearn.ui.res.routine_until_read
 import app.ouilearn.ui.res.today_lesson
 import app.ouilearn.ui.res.today_text
+import app.ouilearn.ui.smallwords.title
 import app.ouilearn.ui.theme.Spacing
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.pluralStringResource
@@ -124,9 +126,13 @@ private suspend fun DataServices.named(step: RoutineStep, french: Boolean): Name
     else -> null
 }
 
-/** What narrows [step], for a reminder to name it by: its tense, topic, lesson, or text. Null for any other step. */
+/** What narrows [step], for a reminder to name it by: its tense, group of small words, topic, lesson, or text. Null for any other step. */
 suspend fun DataServices.nameOf(step: RoutineStep, french: Boolean): String? =
-    if (step.kind == RoutineKind.Conjugation) VerbTense.entries.firstOrNull { it.name == step.of }?.let { getString(it.label) } else named(step, french)?.title?.let(Punctuation::typographic)
+    when (step.kind) {
+        RoutineKind.Conjugation -> VerbTense.entries.firstOrNull { it.name == step.of }?.let { getString(it.label) }
+        RoutineKind.SmallWords -> WordGroup.of(step.of)?.let { getString(it.title) }
+        else -> named(step, french)?.title?.let(Punctuation::typographic)
+    }
 
 /** A step in a reminder, with how much of it is left. */
 suspend fun DataServices.reminderItem(left: ItemStatus, french: Boolean): String {
@@ -150,6 +156,7 @@ fun stepName(step: RoutineStep, titles: Map<RoutineStep, String>): StepName {
     return when (step.kind) {
         RoutineKind.Reviews -> StepName(stringResource(Res.string.routine_step_cards))
         RoutineKind.Conjugation -> StepName(stringResource(step.kind.activity.title), VerbTense.entries.firstOrNull { it.name == step.of }?.let { tenseLabel(it) })
+        RoutineKind.SmallWords -> StepName(stringResource(step.kind.activity.title), WordGroup.of(step.of)?.let { stringResource(it.title) })
         RoutineKind.Topic -> StepName(title ?: kindLabel(step.kind))
         RoutineKind.NamedLesson -> if (title == null) StepName(kindLabel(step.kind)) else StepName(title, stringResource(Res.string.today_lesson))
         RoutineKind.NamedText -> if (title == null) StepName(kindLabel(step.kind)) else StepName(title, stringResource(Res.string.today_text))
@@ -185,7 +192,7 @@ fun amountText(kind: RoutineKind, amount: Int): String? {
     val unit = when (kind) {
         RoutineKind.Reviews -> Res.plurals.routine_amount_reviews
         RoutineKind.NewWords -> Res.plurals.routine_amount_new
-        RoutineKind.LeOuLa, RoutineKind.Conjugation, RoutineKind.Expressions, RoutineKind.Constructions, RoutineKind.LinkingWords -> Res.plurals.routine_amount_answers
+        RoutineKind.LeOuLa, RoutineKind.SmallWords, RoutineKind.Conjugation, RoutineKind.Expressions, RoutineKind.Constructions, RoutineKind.LinkingWords -> Res.plurals.routine_amount_answers
         RoutineKind.Topic -> Res.plurals.routine_amount_words
         RoutineKind.Lessons -> Res.plurals.routine_amount_lessons
         RoutineKind.Readings, RoutineKind.Culture -> Res.plurals.routine_amount_texts
@@ -209,6 +216,7 @@ fun stepDetail(item: RoutineItem, named: Map<RoutineStep, Named>, mine: Boolean,
         RoutineKind.Reviews -> listOf(if (mine) stringResource(Res.string.routine_detail_goal, amountText(item.kind, item.target).orEmpty()) else stringResource(Res.string.routine_detail_own_goal))
         RoutineKind.NewWords -> listOf(if (mine) amountText(item.kind, item.target) else stringResource(Res.string.routine_detail_own_new))
         RoutineKind.Conjugation -> listOf(VerbTense.entries.firstOrNull { it.name == item.of }?.let { tenseLabel(it) }, amountText(item.kind, item.target))
+        RoutineKind.SmallWords -> listOf(WordGroup.of(item.of)?.let { stringResource(it.title) }, amountText(item.kind, item.target))
         RoutineKind.Topic -> listOf(stringResource(Res.string.routine_topic), amountText(item.kind, item.target))
         RoutineKind.NamedLesson, RoutineKind.NamedText -> listOf(
             stringResource(if (lesson) Res.string.today_lesson else Res.string.today_text),

@@ -114,6 +114,8 @@ def practice(lid, phrase_cards, topic_ids, grammar_terms, problems):
         out["tenses"] = list(tenses)
     if lid in p.GENDER:
         out["gender"] = True
+    if lid in p.SMALL_WORDS:
+        out["small_words"] = list(p.SMALL_WORDS[lid])
     for term in p.PHRASES.get(lid, []):
         found = phrase_cards.get(term)
         if not found:
@@ -203,7 +205,7 @@ def main(version):
                 problems.append(f"{lesson['id']}: teaches fewer than {MIN_OF_FAMILY} of the family '{family}'")
         check(lesson, problems)
         lessons.append(lesson)
-    for name, table in (("order.py", AFTER), ("related.py", FAMILIES), ("practice.py", {**p.TENSES, **p.PHRASES, **p.TOPICS, **p.TEACHES, **dict.fromkeys(p.GENDER)})):
+    for name, table in (("order.py", AFTER), ("related.py", FAMILIES), ("practice.py", {**p.TENSES, **p.PHRASES, **p.TOPICS, **p.TEACHES, **dict.fromkeys(p.GENDER), **p.SMALL_WORDS})):
         for lid in table:
             if lid not in seen:
                 problems.append(f"lessons/{name}: unknown lesson '{lid}'")

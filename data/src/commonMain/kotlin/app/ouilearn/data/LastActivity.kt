@@ -18,7 +18,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /** What Today can offer. The names are stored. [Phrases] keeps the trainer's [PhraseKind][app.ouilearn.core.phrases.PhraseKind] name as its target. */
-enum class ActivityKind { Gender, Topic, Lesson, Reading, Conjugation, Situation, Mistake, Phrases }
+enum class ActivityKind { Gender, Topic, Lesson, Reading, Conjugation, Situation, Mistake, Phrases, SmallWords }
 
 data class LastActivity(val kind: ActivityKind, val targetId: String? = null)
 

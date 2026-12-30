@@ -20,6 +20,7 @@ enum class ReadyMade {
     Texts,
     GenderAndTopic,
     ExpressionsAndLinking,
+    SmallWords,
     ;
 
     /** The steps for a learner at [level], under the [name] it has in their language. */
@@ -33,12 +34,13 @@ enum class ReadyMade {
                 RoutineItem(RoutineKind.Expressions, 10, days = setOf(2, 4)),
                 RoutineItem(RoutineKind.LinkingWords, 10, days = setOf(6)),
             )
+            SmallWords -> listOf(RoutineItem(RoutineKind.SmallWords, 10, days = setOf(1, 3, 5)))
         }
         return Routine(name = name, items = Routine.DEFAULT_ITEMS + practice)
     }
 
     companion object {
-        fun of(level: Level): List<ReadyMade> = listOf(Verbs, Texts, if (level < Level.B2) GenderAndTopic else ExpressionsAndLinking)
+        fun of(level: Level): List<ReadyMade> = listOf(Verbs, Texts, if (level < Level.B2) GenderAndTopic else ExpressionsAndLinking, SmallWords)
 
         /** An everyday topic with many words of [level]. */
         private fun topic(level: Level) = when (level) {

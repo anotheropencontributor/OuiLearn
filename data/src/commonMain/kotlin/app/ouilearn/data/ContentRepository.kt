@@ -27,11 +27,14 @@ import app.ouilearn.core.mistakes.MistakeFile
 import app.ouilearn.core.mistakes.Mistakes
 import app.ouilearn.core.placement.VocabularyCheck
 import app.ouilearn.core.placement.VocabularyCheckFile
+import app.ouilearn.core.places.PlaceTrainer
+import app.ouilearn.core.places.PlacesFile
 import app.ouilearn.core.progress.IdChanges
 import app.ouilearn.core.reading.Culture
 import app.ouilearn.core.reading.JokeFile
 import app.ouilearn.core.reading.Reading
 import app.ouilearn.core.reading.ReadingFile
+import app.ouilearn.core.smallwords.SmallWords
 import app.ouilearn.core.text.Homophones
 import app.ouilearn.core.text.WordForms
 import kotlin.concurrent.Volatile
@@ -131,6 +134,21 @@ class ContentRepository(private val assets: AssetLoader) {
     }
 
     @Volatile
+    private var placesCache: PlacesFile? = null
+
+    /** deck/places.json: the only English in it is names, which every spelling writes alike. */
+    suspend fun places(): PlacesFile = placesCache ?: withContext(Dispatchers.IO) {
+        PlaceTrainer.parse(assets.read(PLACES_ASSET)).also { placesCache = it }
+    }
+
+    @Volatile
+    private var smallWordsCache: SmallWords? = null
+
+    suspend fun smallWords(): SmallWords = smallWordsCache ?: withContext(Dispatchers.IO) {
+        SmallWords(SmallWords.parse(englishAsset(SMALL_WORDS_ASSET, SMALL_WORD_KEYS)), places().places).also { smallWordsCache = it }
+    }
+
+    @Volatile
     private var topicCache: List<Topic>? = null
 
     suspend fun topics(): List<Topic> = topicCache ?: withContext(Dispatchers.IO) {
@@ -166,6 +184,7 @@ class ContentRepository(private val assets: AssetLoader) {
         readingCache = null
         jokeCache = null
         genderCache = null
+        smallWordsCache = null
         topicCache = null
     }
 
@@ -176,6 +195,8 @@ class ContentRepository(private val assets: AssetLoader) {
         const val MISTAKES_ASSET = "deck/mistakes.json"
         const val DIFFERENCES_ASSET = "deck/differences.json"
         const val GENDER_ASSET = "deck/gender.json"
+        const val PLACES_ASSET = "deck/places.json"
+        const val SMALL_WORDS_ASSET = "deck/small_words.json"
         const val LESSONS_ASSET = "deck/lessons.json"
         const val POINTS_ASSET = "deck/points.json"
         const val READING_ASSET = "deck/reading.json"
@@ -197,6 +218,7 @@ class ContentRepository(private val assets: AssetLoader) {
         private val DIFFERENCE_KEYS = setOf("text")
         private val GENDER_KEYS = setOf("en")
         private val GRAMMAR_KEYS = setOf("en", "note")
+        private val SMALL_WORD_KEYS = setOf("en")
         private val TOPIC_KEYS = setOf("en", "notes", "note", "title", "summary")
     }
 }

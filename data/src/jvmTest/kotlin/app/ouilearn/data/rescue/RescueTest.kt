@@ -15,7 +15,9 @@ import androidx.room.Room
 import androidx.sqlite.SQLiteDriver
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import androidx.sqlite.execSQL
+import app.ouilearn.core.deck.Level
 import app.ouilearn.core.srs.CardState
+import app.ouilearn.core.srs.Rating
 import app.ouilearn.data.AppData
 import app.ouilearn.data.DatabaseFile
 import app.ouilearn.data.DeckRepository
@@ -28,6 +30,7 @@ import app.ouilearn.data.checkBeforeUpdate
 import app.ouilearn.data.databaseAt
 import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Direction
+import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.LessonRecordEntity
 import app.ouilearn.data.db.NoteEntity
 import app.ouilearn.data.db.OuiDatabase
@@ -155,6 +158,33 @@ class RescueTest {
             assertTrue(settings.current().deckVersions.size > 3)
             // No cards are due until the words are back, which mustn't end a break and what was chosen for it.
             assertEquals(Triple(1700L, 1700L, 40), settings.current().run { Triple(afterBreak, spreadAfter, spreadPerDay) })
+            close()
+        }
+    }
+
+    /** What is done once to the cards of an older version isn't done again to those of this one, though the note that it was is gone. */
+    @Test
+    fun cardsAreNotUpdatedAgainWithoutTheCounts() = runBlocking<Unit> {
+        open().data.apply {
+            start().join()
+            // The first phrase is learnt since each has its own card, and the learner is past A1 since the small words are new to them.
+            val first = database.cards().forEntry("avoir-chaud").first { it.direction == Direction.Recognition }
+            study.grade(first, Rating.Good, settings.current(), 2_000)
+            settings.update { it.copy(startLevel = Level.B1) }
+            close()
+        }
+        val counts = BundledSQLiteDriver().open(path.path).use { db ->
+            db.prepare("SELECT rootpage FROM sqlite_master WHERE name = 'activity_counts'").use { it.step(); it.getLong(0).toInt() }
+        }
+        damage(counts)
+        val rescue = rescue()
+        val found = rescue.look(Settings())!!
+        assertFalse("$found", found.countsWhole)
+        (rescue.goOn(Settings(), found, ::open) as RescueResult.Went).opening.data.apply {
+            start().join()
+            for (id in listOf("mot-je", "mot-avec", "avoir-froid")) {
+                assertTrue(id, database.cards().forEntry(id).all { it.state == CardState.New && it.flag == Flag.None })
+            }
             close()
         }
     }

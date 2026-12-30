@@ -56,8 +56,11 @@ internal class Table<out T : Any>(
     val read: (Row) -> T?,
 )
 
-/** A row of the words' table, which came with [deck]. The [json] is there for a card of the learner's own: the decks bring back the others. */
-internal class StoredEntry(val id: String, val deck: String, val json: String?)
+/**
+ * A row of the words' table, which came with [deck]. The [json] is there for a card of the learner's own: the decks
+ * bring back the others. One that [has a place][hasPlace] was written since database version 8, which 2.3.0 brought.
+ */
+internal class StoredEntry(val id: String, val deck: String, val json: String?, val hasPlace: Boolean)
 
 internal object Tables {
     val entries = Table("entries", byKey = true) { row ->
@@ -66,7 +69,7 @@ internal object Tables {
         // Database version 8 added a last column, and SQLite leaves the rows written before it as they were.
         if (row.size !in 13..14 || id == null || custom == null || row.isCut && custom) null else {
             val json = if (custom) row.whole(10) else null
-            if (custom && json == null) null else StoredEntry(id, row.text(1).orEmpty(), json)
+            if (custom && json == null) null else StoredEntry(id, row.text(1).orEmpty(), json, hasPlace = row.size == 14)
         }
     }
 

@@ -14,6 +14,7 @@ package app.ouilearn.ui.today
 import app.ouilearn.core.routine.Course
 import app.ouilearn.core.routine.CourseWeek
 import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.RoutineInUse
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
@@ -73,14 +74,14 @@ class RoutineStateTest {
         val routine = Routine(items = listOf(cards, verbs, lesson), course = "c", week = 1)
         fun on(today: Long, weekOff: Long) = WeeksOff(mapOf(weekOff..weekOff + 6 to 2)).let { off ->
             val day = Routine.isoDayOf(today)
-            routineState(RoutineToday(routine, routine.status(emptyMap(), day, off = off.rests(today, routine.week)), today, day, emptySet(), 0, weeksOff = off))
+            routineState(RoutineToday(routine, routine.status(emptyMap(), day, off = off.rests(today, routine.week)), today, day, emptySet(), 0, inUse = listOf(RoutineInUse(routine, off))))
         }
         assertEquals(RoutineState.WeekOff, on(today = 4, weekOff = 4))
         assertEquals(RoutineState.WeekOff, on(today = 10, weekOff = 4))
         assertIs<RoutineState.StepsLeft>(on(today = 11, weekOff = 4))
         // The days before it don't promise a step in it.
         val weekdays = routine.copy(items = listOf(verbs.copy(days = setOf(1, 2, 3, 4, 5))))
-        val sunday = RoutineToday(weekdays, weekdays.status(emptyMap(), 7), today = 3, isoDay = 7, doneDays = emptySet(), streak = 0, weeksOff = WeeksOff(mapOf(4L..10L to 2)))
+        val sunday = RoutineToday(weekdays, weekdays.status(emptyMap(), 7), today = 3, isoDay = 7, doneDays = emptySet(), streak = 0, inUse = listOf(RoutineInUse(weekdays, WeeksOff(mapOf(4L..10L to 2)))))
         assertEquals(RoutineState.NoSteps(cards = false, null, null), routineState(sunday))
     }
 

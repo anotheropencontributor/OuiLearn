@@ -16,6 +16,7 @@ import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.progress.IdChanges
 import app.ouilearn.core.progress.ProgressMerge
 import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.RoutineInUse
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.routine.WeeksOff
@@ -248,8 +249,8 @@ class ActivityProgress(
     }
 
     /**
-     * Records which days before [today] were rest days, for those not looked at yet, by the [routine]
-     * in use. The first time that is every day since the first one done, by the rule the streak had
+     * Records which days before [today] were rest days, for those not looked at yet, by the routines
+     * [inUse]: a day on which none of them asked for anything. The first time that is every day since the first one done, by the rule the streak had
      * before these days were kept, so the update doesn't move it, and the last week, which the routine's
      * card shows. See [catchUpGoalDays], which also says why a check past yesterday goes back to it.
      *
@@ -257,16 +258,15 @@ class ActivityProgress(
      * day of it. Changing the routine to one that rests today makes no rest day at once, or trying it
      * and changing back would save a missed day. The next check sees which routine the day ended with.
      *
-     * The days of the [weeksOff] of its course are rest days too, whichever week is in use. Those on which
-     * the routine was done all the same keep counting.
+     * The days of the weeks off of its course are rest days for a routine too, whichever week is in use. Those
+     * on which the routine was done all the same keep counting.
      *
      * This can wait for a restore to end, and then finds the days of the backup. So nothing is recorded
      * unless the routine still [holds] for them, which is asked with the last restore ([State.restored]).
      */
     suspend fun catchUpRestDays(
         today: Long,
-        routine: Routine,
-        weeksOff: WeeksOff = WeeksOff(),
+        inUse: List<RoutineInUse>,
         holds: suspend (restored: Long) -> Boolean = { true },
     ) = writer.exclusive {
         val saved = read()
@@ -277,10 +277,10 @@ class ActivityProgress(
         // Before the first day done, the clock is wrong. Going by it would look at the whole history again.
         if ((saved.routineDays.minOrNull() ?: today) > today) return@exclusive
         fun next(s: State): State {
-            fun rests(day: Long) = !routine.isRoutineDay(Routine.isoDayOf(day)) || (day in weeksOff && day !in s.routineDays)
+            fun rests(day: Long) = inUse.all { !it.routine.isRoutineDay(Routine.isoDayOf(day)) || (day in it.weeksOff && day !in s.routineDays) }
             var rest = s.restDays + when {
                 // Those days counted before, and a done one kept as a rest day would drop out of the streak.
-                after == null && routine.items.isEmpty() -> emptyList()
+                after == null && inUse.all { it.routine.items.isEmpty() } -> emptyList()
                 // The card shows up to six days before today.
                 after == null -> (minOf(s.routineDays.minOrNull() ?: today, today - 6).coerceAtLeast(today - MOST_REST_DAYS) until today).filter(::rests)
                 after < today - 1 -> (maxOf(after + 1, today - MOST_REST_DAYS) until today).filter { it !in s.routineDays && rests(it) }
@@ -299,6 +299,9 @@ class ActivityProgress(
         save(next(saved))
         locked(this) { show(next(state)) }
     }
+
+    /** [catchUpRestDays] for one [routine]. */
+    suspend fun catchUpRestDays(today: Long, routine: Routine, weeksOff: WeeksOff = WeeksOff()) = catchUpRestDays(today, listOf(RoutineInUse(routine, weeksOff)))
 
     /** A lesson was finished, however it went. Whether it is passed is [recordPassed]. */
     fun recordLesson() = locked(this) { change { counted(it, RoutineKind.Lessons) } }

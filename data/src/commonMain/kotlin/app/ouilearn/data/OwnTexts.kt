@@ -83,7 +83,7 @@ class OwnTexts internal constructor(private val notes: Notes, private val settin
     suspend fun delete(id: String): suspend () -> Unit {
         val step = RoutineStep(RoutineKind.NamedText, id)
         val before = settings.current()
-        settings.update { it.copy(routine = it.routine.without(step), savedRoutines = it.savedRoutines.map { saved -> saved.without(step) }) }
+        settings.update { it.changingInUse { r -> r.without(step) }.copy(savedRoutines = it.savedRoutines.map { saved -> saved.without(step) }) }
         val after = settings.current()
         // A step is one line there, and has the ID of a text of the learner's own in it.
         val courses = notes.observeCourses().first().filter { id in it.text }
@@ -94,8 +94,8 @@ class OwnTexts internal constructor(private val notes: Notes, private val settin
             notes.undo(change)
             courses.zip(without).forEach { (old, new) -> if (notes.get(old.id)?.text == new.text) notes.edit(old.id, old.title, old.text) }
             settings.update { now ->
-                now.copy(
-                    routine = now.routine.withAgain(step, before.routine),
+                now.changing(null) { it.withAgain(step, before.routine) }.copy(
+                    besideRoutines = now.besideRoutines.map { r -> before.besideRoutines.firstOrNull { it.beside == r.beside && it.name == r.name && it.course == r.course }?.let { r.withAgain(step, it) } ?: r },
                     savedRoutines = if (now.savedRoutines == after.savedRoutines) before.savedRoutines else now.savedRoutines.withAgain(step, before.savedRoutines),
                 )
             }

@@ -144,7 +144,11 @@ internal val STORED_SETTINGS: List<StoredSetting<*>> = listOf(
         stored.mapNotNull { it.toIntOrNull() }.ifEmpty { null }?.let { copy(reminderTimes = it) } ?: this
     },
     text("routine", { routine.encode() }) { copy(routine = Routine.decode(it)) },
-    text("saved_routines", { Routine.encodeAll(savedRoutines) }) { copy(savedRoutines = Routine.decodeAll(it)) },
+    // Those in use beside the first one are among them, so that an earlier version still has them as saved ones.
+    text("saved_routines", { Routine.encodeAll(besideRoutines + savedRoutines) }) { text ->
+        val (beside, saved) = Routine.decodeAll(text).partition { it.beside != null }
+        copy(savedRoutines = saved, besideRoutines = beside)
+    },
     names("decks", { decks }) { stored -> if (stored.isEmpty()) this else copy(decks = stored) },
     names("topics", { topics }) { copy(topics = it) },
     text("trainer_results", { TrainerResults.encode(trainerResults) }) { copy(trainerResults = TrainerResults.decode(it)) },

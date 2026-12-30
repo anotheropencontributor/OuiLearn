@@ -13,7 +13,10 @@ package app.ouilearn.data
 
 import app.ouilearn.core.routine.ItemStatus
 import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.RoutineInUse
 import app.ouilearn.core.routine.RoutineStatus
+import app.ouilearn.core.routine.WeeksOff
+import app.ouilearn.core.routine.status
 import kotlin.time.Instant
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDateTime
@@ -110,8 +113,12 @@ object ReminderSchedule {
         if (slot.today) return saysNow(settings, today, progress)
         val routine = settings.routine
         if (routine.enabled) {
-            val status = routine.withLinked(settings.dailyGoal, settings.newPerDay, newLeft = if (progress.newNoneLeft) 0 else newLater)
-                .status(emptyMap(), Routine.isoDayOf(slot.day), today?.done.orEmpty(), slot.day, off = today?.isWeekOff(slot.day) == true)
+            val status = settings.routinesInUse.map { one ->
+                RoutineInUse(
+                    one.withLinked(settings.dailyGoal, settings.newPerDay, newLeft = if (progress.newNoneLeft) 0 else newLater),
+                    today?.inUse?.firstOrNull { it.routine.course == one.course }?.weeksOff ?: WeeksOff(),
+                )
+            }.status(emptyMap(), Routine.isoDayOf(slot.day), today?.done.orEmpty(), slot.day)
             if (quiet(status, routine)) return null
             if (!status.finished && status.reminds) return routineLeft(status)
         }

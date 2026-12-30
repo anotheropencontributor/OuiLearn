@@ -17,6 +17,7 @@ import app.ouilearn.core.deck.Region
 import app.ouilearn.core.practice.LevelMix
 import app.ouilearn.core.progress.IdChanges
 import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.together
 import app.ouilearn.data.db.Direction
 import kotlin.math.abs
 
@@ -242,6 +243,8 @@ data class Settings(
     val routine: Routine = Routine(),
     /** Routines kept besides the one in use, the last one used first: names, steps, and days only. */
     val savedRoutines: List<Routine> = emptyList(),
+    /** Routines in use at the same time as [routine], each with its number ([Routine.beside]): names, steps, and days only. */
+    val besideRoutines: List<Routine> = emptyList(),
     val decks: Set<String> = setOf("core", "frequency"),
     val topics: Set<String> = emptySet(),
     /** How the last round of each trainer went, for its first page. Set by the app; Settings has no row for it. */
@@ -250,6 +253,14 @@ data class Settings(
 ) {
     val decksToStudy: List<String>
         get() = (decks + DeckRepository.CUSTOM_DECK + DeckRepository.TOPICS_DECK).toList()
+
+    /** The routines in use, the learner's first one first. */
+    val routinesInUse: List<Routine>
+        get() = listOf(routine) + besideRoutines
+
+    /** What all of [routinesInUse] ask for, each step once. */
+    val allRoutines: Routine
+        get() = together(routinesInUse)
 
     /** The directions studied: the ones chosen in [directions], and [Direction.Listening] when it is on. */
     val studyDirections: List<Direction>
@@ -379,6 +390,7 @@ data class Settings(
         deckVersions = deckVersions.filterKeys { !changes.decks.isOld(it) },
         routine = routine.withCurrentIds(changes),
         savedRoutines = savedRoutines.map { it.withCurrentIds(changes) },
+        besideRoutines = besideRoutines.map { it.withCurrentIds(changes) },
     )
 
     /**
@@ -391,13 +403,17 @@ data class Settings(
         val fallbackMinutes = reminderMinutes.coerceIn(0, 24 * 60 - 1)
         val cleanTimes = reminderTimes.map { it.coerceIn(0, 24 * 60 - 1) }.distinct().sorted().take(5)
             .ifEmpty { listOf(fallbackMinutes) }
+        val besides = besideRoutines.map { it.sanitized() }.filter { it.beside != null }.distinctBy { it.beside }.take(Routine.MAX_IN_USE - 1)
         return copy(
             newPerDay = newPerDay.coerceIn(0, 1_000),
             maxReviewsPerDay = maxReviewsPerDay.coerceIn(0, 10_000),
             dailyGoal = dailyGoal.coerceIn(1, 10_000),
             spreadPerDay = spreadPerDay?.coerceIn(1, 10_000),
             routine = routine.sanitized(),
-            savedRoutines = savedRoutines.map { it.sanitized().plan() }.filter { it.items.isNotEmpty() }.take(Routine.MAX_SAVED),
+            besideRoutines = besides,
+            // One too many to be in use is still saved.
+            savedRoutines = (savedRoutines + besideRoutines.filter { one -> besides.none { it.beside == one.beside } }).map { it.sanitized().plan() }
+                .filter { it.items.isNotEmpty() }.take(Routine.MAX_SAVED - besides.size),
             desiredRetention = desiredRetention.clamp(0.7f, 0.99f, d.desiredRetention),
             easierPerDay = easierPerDay.coerceIn(0, 100),
             phraseEvery = phraseEvery.coerceIn(2, 10),

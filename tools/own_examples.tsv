@@ -1586,8 +1586,10 @@ lx-baby-foot-noun	On fait une partie de baby-foot ?	Shall we have a game of tabl
 lx-baby-noun	On fait un baby après les cours ?	Shall we play table football after class?
 lx-baby-sitter-noun	La baby-sitter arrive à dix-neuf heures.	The babysitter arrives at seven in the evening.
 lx-babylonien-adj	Cette tablette babylonienne parle de commerce.	This Babylonian tablet is about trade.
-lx-bac-noun	Ma sœur passe le bac en juin.	My sister is taking the baccalauréat in June.
-lx-baccalaureat-noun	Elle a eu son baccalauréat à dix-sept ans.	She got her baccalauréat at seventeen.
+lx-bac-noun	Ma sœur passe le bac en juin.	My sister is taking the baccalauréat in June.	fr
+lx-bac-noun	Mon frère fait un bac en biologie.	My brother is doing a bachelor's degree in biology.	qc
+lx-baccalaureat-noun	Elle a eu son baccalauréat à dix-sept ans.	She got her baccalauréat at seventeen.	fr
+lx-baccalaureat-noun	Elle a un baccalauréat en histoire.	She has a bachelor's degree in history.	qc
 lx-baccara-noun	Il a perdu une fortune au baccara.	He lost a fortune at baccarat.
 lx-bacchante-noun	La bacchante danse en l'honneur du dieu du vin.	The bacchante dances in honour of the god of wine.
 lx-bache-noun	Une bâche protège le bois de la pluie.	A tarpaulin protects the wood from the rain.

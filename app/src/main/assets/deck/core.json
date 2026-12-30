@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 83,
+ "version": 84,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -86089,7 +86089,7 @@
    "examples": [
     {
      "fr": "Le déneigement des rues commence ce soir.",
-     "en": "Snow clearing starts in the streets this evening."
+     "en": "Snow removal on the streets starts this evening."
     }
    ],
    "accept": [

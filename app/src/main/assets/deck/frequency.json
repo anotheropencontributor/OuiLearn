@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 87,
+ "version": 88,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Adapted from Lexique 4.15 (New, Pallier et al.; frequencies and genders) and from English and French Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen; glosses, examples, synonyms, and opposites), with corrections and additions by OuiLearn, among them many examples. See docs/LICENSING.md.",
  "entries": [
@@ -100069,7 +100069,7 @@
    "place": 1704,
    "term": "licence",
    "en": [
-    "bachelor's degree (in France, three years)",
+    "(France) bachelor's degree (three years)",
     "licence, permit"
    ],
    "pos": "nom",
@@ -129027,7 +129027,7 @@
    "place": 1307,
    "term": "bac",
    "en": [
-    "(le bac) baccalauréat, French school-leaving exam",
+    "(France, le bac) baccalauréat, school-leaving exam",
     "(Québec) bachelor's degree",
     "tray, tub, bin",
     "ferry"
@@ -129041,7 +129041,13 @@
    "examples": [
     {
      "fr": "Ma sœur passe le bac en juin.",
-     "en": "My sister is taking the baccalauréat in June."
+     "en": "My sister is taking the baccalauréat in June.",
+     "region": "fr"
+    },
+    {
+     "fr": "Mon frère fait un bac en biologie.",
+     "en": "My brother is doing a bachelor's degree in biology.",
+     "region": "qc"
     }
    ],
    "synonyms": [
@@ -133489,7 +133495,7 @@
    "place": 261,
    "term": "souper",
    "en": [
-    "(Québec) supper, evening meal",
+    "(Québec) supper, dinner, evening meal",
     "(France) late supper, after a show"
    ],
    "pos": "nom",
@@ -133504,9 +133510,6 @@
    ],
    "tags": [
     "fréquence"
-   ],
-   "accept": [
-    "dinner"
    ]
   },
   {
@@ -382121,7 +382124,7 @@
    "en": [
     "control room (television, theatre)",
     "stage management",
-    "(Canada) government board",
+    "(Québec) government board",
     "(France) state-owned company"
    ],
    "pos": "nom",
@@ -465163,7 +465166,7 @@
    "place": 1734,
    "term": "baccalauréat",
    "en": [
-    "baccalauréat (French school-leaving exam, le bac)",
+    "(France) baccalauréat (school-leaving exam, le bac)",
     "(Québec) bachelor's degree"
    ],
    "pos": "nom",
@@ -465180,7 +465183,13 @@
    "examples": [
     {
      "fr": "Elle a eu son baccalauréat à dix-sept ans.",
-     "en": "She got her baccalauréat at seventeen."
+     "en": "She got her baccalauréat at seventeen.",
+     "region": "fr"
+    },
+    {
+     "fr": "Elle a un baccalauréat en histoire.",
+     "en": "She has a bachelor's degree in history.",
+     "region": "qc"
     }
    ],
    "accept": [
@@ -474889,7 +474898,7 @@
    "term": "huard",
    "en": [
     "(Québec) loon (bird)",
-    "loonie (dollar coin)"
+    "(Québec) loonie (dollar coin)"
    ],
    "pos": "nom",
    "rank": 18634,

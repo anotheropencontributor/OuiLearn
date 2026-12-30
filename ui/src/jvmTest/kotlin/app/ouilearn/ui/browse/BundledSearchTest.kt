@@ -107,8 +107,10 @@ class BundledSearchTest {
         assertEquals("déjeuner", found("breakfast").first())
         assertEquals("dépanneur", found("corner store").first())
         assertEquals("dépanneur", found("convenience store").first())
+        assertEquals("souper", found("dinner").first())
         prefs.update { it.copy(region = Region.France) }
         assertEquals("petit-déjeuner", found("breakfast").first())
+        assertEquals("dîner", found("dinner").first())
     }
 
     /** The page of the search puts the point of grammar before the words that only have its letters. */

@@ -1559,8 +1559,8 @@ lx-baby-foot-noun	baby-foot	nom	B2	m					table football (UK), foosball (US, game
 lx-baby-noun	baby	nom	C2	m		familier			table football (UK), foosball (US, short for baby-foot)			
 lx-baby-sitter-noun	baby-sitter	nom	B1	mf					babysitter	gardien (region: qc)		
 lx-babylonien-adj	babylonien	adjectif	C2		babylonienne				Babylonian			
-lx-bac-noun	bac	nom	A2	m					(le bac) baccalauréat, French school-leaving exam | (Québec) bachelor's degree | tray, tub, bin | ferry	baccalauréat		
-lx-baccalaureat-noun	baccalauréat	nom	A2	m					baccalauréat (French school-leaving exam, le bac) | (Québec) bachelor's degree	bac		
+lx-bac-noun	bac	nom	A2	m					(France, le bac) baccalauréat, school-leaving exam | (Québec) bachelor's degree | tray, tub, bin | ferry	baccalauréat		
+lx-baccalaureat-noun	baccalauréat	nom	A2	m					(France) baccalauréat (school-leaving exam, le bac) | (Québec) bachelor's degree	bac		
 lx-baccara-noun	baccara	nom	C2	m					baccarat (card game)			
 lx-bacchante-noun	bacchante	nom	C2	f					bacchante | (informal, bacchantes) moustache, whiskers			
 lx-bache-noun	bâche	nom	C1	f					tarpaulin, cover			
@@ -9502,7 +9502,7 @@ lx-house-noun	house	nom	C2	f					house music, house (a genre of music)	house mus
 lx-houspiller-verb	houspiller	verbe	C2						to scold, to tell off, to berate	gronder		
 lx-housse-noun	housse	nom	C1	f					cover, slipcover | (housse de couette) duvet cover			
 lx-houx-noun	houx	nom	C2	m					holly			
-lx-huard-noun	huard	nom	C2	m					(Québec) loon (bird) | loonie (dollar coin)			
+lx-huard-noun	huard	nom	C2	m					(Québec) loon (bird) | (Québec) loonie (dollar coin)			
 lx-hublot-noun	hublot	nom	C1	m					porthole | window (of an aircraft) | door, window (of a washing machine or an oven)			
 lx-huee-noun	huées	nom	C2	fpl					boos, booing		acclamation	
 lx-huer-verb	huer	verbe	C1						to boo	siffler	acclamer	
@@ -11129,7 +11129,7 @@ lx-libre-echange-noun	libre-échange	nom	C2	m					free trade
 lx-librement-adv	librement	adverbe	B1						freely			
 lx-libyen-adj	libyen	adjectif	B1		libyenne				Libyan			
 lx-lice-noun	lice	nom	C2	f					(entrer en lice) to enter the lists, to join the contest | lists, arena			
-lx-licence-noun	licence	nom	B1	f					bachelor's degree (in France, three years) | licence, permit			
+lx-licence-noun	licence	nom	B1	f					(France) bachelor's degree (three years) | licence, permit			
 lx-licencie-noun	licencié	nom	C2	mf	licenciée				graduate (holder of a licence degree) | member (of a sports federation) | laid-off employee			
 lx-licenciement-noun	licenciement	nom	B2	m					dismissal, redundancy, layoff, sacking		embauche	
 lx-licencier-verb	licencier	verbe	B1						to dismiss, to lay off, to fire	renvoyer	embaucher	
@@ -15812,7 +15812,7 @@ lx-regent-noun	régent	nom	C1	mf	régente				regent
 lx-regenter-verb	régenter	verbe	C2						to dictate to, to dominate			
 lx-reggae-noun	reggae	nom	C1	m					reggae			
 lx-regicide-noun	régicide	nom	C2	m					regicide (the killing of a king)			
-lx-regie-noun	régie	nom	C2	f					control room (television, theatre) | stage management | (Canada) government board | (France) state-owned company			
+lx-regie-noun	régie	nom	C2	f					control room (television, theatre) | stage management | (Québec) government board | (France) state-owned company			
 lx-regime-noun	régime	nom	B1	m					diet | regime, system of government | bunch (of bananas)	diète		
 lx-regiment-noun	régiment	nom	B2	m					regiment (army unit)			
 lx-region-noun	région	nom	A2	f					region, area			
@@ -17468,7 +17468,7 @@ lx-soupcon-noun	soupçon	nom	B1	m					suspicion, mistrust | hint, touch (un soup
 lx-soupconner-verb	soupçonner	verbe	B1						to suspect (have a suspicion)	suspecter		
 lx-soupconneux-adj	soupçonneux	adjectif	C2		soupçonneuse				suspicious (tending to suspect)	suspicieux | méfiant	confiant	
 lx-soupe-noun	soupe	nom	A1	f					soup			
-lx-souper-noun	souper	nom	A1	m					(Québec) supper, evening meal | (France) late supper, after a show			
+lx-souper-noun	souper	nom	A1	m					(Québec) supper, dinner, evening meal | (France) late supper, after a show			
 lx-souper-verb	souper	verbe	A1						(Québec) to have dinner, to have supper | (France) to have a late supper			
 lx-soupeser-verb	soupeser	verbe	C2						to feel the weight of | to weigh up			
 lx-soupiere-noun	soupière	nom	C2	f					tureen			

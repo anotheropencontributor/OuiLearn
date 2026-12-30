@@ -93,6 +93,7 @@ import app.ouilearn.data.Settings
 import app.ouilearn.data.hasRoomToUse
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.Chevron
+import app.ouilearn.ui.components.ClosesSide
 import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.ComingBar
 import app.ouilearn.ui.components.EndOrUnder
@@ -211,6 +212,7 @@ fun RoutineScreen(onBack: () -> Unit, open: RoutineLinks, start: RoutineStep? = 
             }
             return@BoxWithConstraints
         }
+        ClosesSide(open = step != null) { key = null }
         PageColumn(if (beside) WIDEST else ReadableWidth) {
             val snackbar = remember { SnackbarHostState() }
             PageScaffold(

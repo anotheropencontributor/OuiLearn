@@ -33,6 +33,7 @@ import java.util.Locale
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -88,6 +89,26 @@ class BackKeyTest {
         waitUntil { compose.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isEmpty() }
         repeat(3) { scenario.press(KeyEvent.KEYCODE_ESCAPE) }
         scenario.onActivity { assertFalse(it.isFinishing) }
+    }
+
+    /** With a step open at the side of the routine, Esc closes the step and Back leaves the page, as it does without one. */
+    @Test
+    fun escClosesTheStepAtTheSideAndBackLeavesThePage() = inApp { scenario ->
+        val step = hasContentDescription("Remove this step")
+        fun open(matcher: SemanticsMatcher) = compose.onAllNodes(matcher).fetchSemanticsNodes().isNotEmpty()
+        fun openStep() {
+            tap("Flashcards")
+            waitUntil { open(step) }
+        }
+        tap("Settings")
+        tap("Routine")
+        openStep()
+        scenario.press(KeyEvent.KEYCODE_ESCAPE)
+        assertFalse(open(step))
+        assertTrue(open(hasText("Share this routine")))
+        openStep()
+        scenario.press(KeyEvent.KEYCODE_BACK)
+        waitUntil { !open(step) && !open(hasText("Share this routine")) }
     }
 
     /** A dialog keeps a place for the arrow keys. Back must not stop there on its way out of a field. */

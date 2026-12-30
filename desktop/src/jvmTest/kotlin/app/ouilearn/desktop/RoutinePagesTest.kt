@@ -190,6 +190,34 @@ class RoutinePagesTest {
         }
     }
 
+    /** On a wide page Esc closes the step at the side first, and only then leaves the routine. */
+    @Test
+    fun escClosesTheStepAtTheSideFirst() = withApp { app ->
+        app.uses(trip)
+        runDesktopComposeUiTest(width = 1440, height = 1000) {
+            val back = DirectNavigationEventInput()
+            setContent {
+                val dispatcher = LocalNavigationEventDispatcherOwner.current!!.navigationEventDispatcher
+                DisposableEffect(dispatcher) {
+                    dispatcher.addInput(back)
+                    onDispose { dispatcher.removeInput(back) }
+                }
+                Screens(app, launch = null, onLaunchHandled = {})
+            }
+            fun open() = shows("Remove this step")
+            click("Settings")
+            click("Routine")
+            waitFor("Share this routine")
+            click("Conjugation")
+            waitFor { open() }
+            runOnIdle { back.backCompleted() }
+            waitFor { !open() }
+            waitFor("Share this routine")
+            runOnIdle { back.backCompleted() }
+            waitFor { !shows("Share this routine") }
+        }
+    }
+
     /** A swipe on a touch screen goes back as Esc does. */
     @Test
     fun aSwipeGoesBackOneStepAtATime() = withApp { app ->

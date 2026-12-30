@@ -70,6 +70,7 @@ import app.ouilearn.data.Settings
 import app.ouilearn.data.hasRoomToUse
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.Chevron
+import app.ouilearn.ui.components.ClosesSide
 import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LocalWideLayout
@@ -183,6 +184,7 @@ private fun CoursePages(id: String, onBack: () -> Unit, open: CourseLinks, namin
             }
             return@BoxWithConstraints
         }
+        ClosesSide(open = step != null) { key = null }
         PageColumn(WIDEST) {
             PageScaffold(topBar = { BackBar(course.name?.let { fr(it) } ?: stringResource(Res.string.routines_unnamed), onBack) { CourseActions(kept, week, vm, naming, open.share) } }) { padding ->
                 val sides = rememberFoldColumns(0.dp)

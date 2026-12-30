@@ -231,6 +231,36 @@ class CoursePagesTest {
         }
     }
 
+    /** On a wide page with a step beside its week, Esc closes the step first, and only then leaves the weeks. */
+    @Test
+    fun escClosesTheStepBesideAWeekFirst() = withApp { app ->
+        runBlocking { app.container.courses.arriving(message)!!.let { app.container.courses.keep(it.read.course!!) } }
+        runDesktopComposeUiTest(width = 1440, height = 1000) {
+            val back = DirectNavigationEventInput()
+            setContent {
+                val dispatcher = LocalNavigationEventDispatcherOwner.current!!.navigationEventDispatcher
+                DisposableEffect(dispatcher) {
+                    dispatcher.addInput(back)
+                    onDispose { dispatcher.removeInput(back) }
+                }
+                Screens(app, launch = null, onLaunchHandled = {})
+            }
+            click("Settings")
+            click("Routine")
+            click("Change")
+            click("French 102")
+            click("Week 1: Daily life")
+            click("Describe your day")
+            fun open() = onAllNodes(hasContentDescription("Remove this step")).fetchSemanticsNodes().isNotEmpty()
+            waitFor { open() }
+            runOnIdle { back.backCompleted() }
+            waitFor { !open() }
+            waitFor("Week 2: The past")
+            runOnIdle { back.backCompleted() }
+            waitFor { !shows("Week 2: The past") }
+        }
+    }
+
     /** Strict accents is about typed answers, and the search has a setting of its own. */
     @Test
     fun theSearchForAStepFollowsTheSearchsOwnAccents() = withApp { app ->

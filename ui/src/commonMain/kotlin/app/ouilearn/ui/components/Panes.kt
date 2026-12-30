@@ -34,7 +34,11 @@ import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.currentStateAsState
 import app.ouilearn.ui.platform.BackHandler
+import app.ouilearn.ui.platform.pointsWithMouse
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
@@ -78,6 +82,20 @@ class Panes internal constructor(private val scope: CoroutineScope, private val 
         scope.launch {
             if (row.giveBack(tries = 3) || openRow.takeFocus() || list.takeFocus()) keys?.focusGiven()
         }
+    }
+}
+
+/**
+ * While a panel that can be closed is [open] at the side of a page, Esc closes it before it leaves the page. On a
+ * computer Alt Left and the mouse's back button do as Esc does. Back on a phone or a tablet still leaves at once.
+ */
+@Composable
+internal fun ClosesSide(open: Boolean, onClose: () -> Unit) {
+    if (pointsWithMouse()) {
+        val resumed = LocalLifecycleOwner.current.lifecycle.currentStateAsState().value.isAtLeast(Lifecycle.State.RESUMED)
+        BackHandler(enabled = open && resumed, onBack = onClose)
+    } else {
+        KeyHandler(enabled = open) { event -> (event.key == Key.Escape && event.isPlainPress()).also { if (it) onClose() } }
     }
 }
 

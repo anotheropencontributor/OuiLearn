@@ -282,6 +282,12 @@ private const val MET = "state IN ('Learning', 'Review', 'Relearning')"
  */
 private const val FRESH_FLAG = "(c.flag = 'None' OR (c.flag = 'Shaky' AND c.direction = 'Listening'))"
 
+/**
+ * A number for card `c` whose square gives its place in a shuffle, by its row number and the study day. The shuffle stays the
+ * same all day, so every session of the day, and every count of one, goes on from the same order. SQLite's RANDOM() takes no seed.
+ */
+private const val SHUFFLED = "((c.rowid * 48271 + :dayStart / 60000 * 69621) % 2147483647)"
+
 /** True when card `s`, of the same word as an `e` beside it, isn't kept out by its mark, its direction, or its region. */
 private const val STUDIED = """(s.direction IN (:directions) AND s.flag != 'Ignored' AND (:includeMastered OR s.flag != 'Mastered')
     AND ((e.region IN (:regions) AND NOT ($UNLISTED)) OR s.priority > 0))"""
@@ -625,9 +631,8 @@ interface CardDao {
     suspend fun practice(topic: String, directions: List<String>, regions: List<String>, limit: Int): List<CardEntity>
 
     /**
-     * Cards of known words for free practice in one [direction], studied or not, in random order. With [started], only
-     * those answered or marked before, of words without a new card in the other of the two directions that are read.
-     * Left out are the words that still come up today in one of the [directions] studied, since practice would give the answer away,
+     * Cards of known words for free practice in one [direction], studied or not, in random order. Left out are the
+     * words that still come up today in one of the [directions] studied, since practice would give the answer away,
      * and those answered after [justSince]. A review that waits because its word was answered earlier in the
      * day doesn't count as one that comes. Sentences are for lessons, and are left out too.
      */
@@ -635,8 +640,6 @@ interface CardDao {
         """
         SELECT c.* FROM cards c JOIN entries e ON e.id = c.entryId
         WHERE c.direction = :direction AND c.flag != 'Ignored' AND e.type != 'Sentence'
-            AND (NOT :started OR (c.state != 'New' AND NOT EXISTS (
-                SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.state = 'New' AND s.direction != 'Listening' AND $STUDIED)))
             AND ((e.region IN (:regions) AND NOT ($UNLISTED)) OR EXISTS (SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.priority > 0))
             AND EXISTS (SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND (s.flag = 'Mastered' OR (s.flag = 'None' AND s.state = 'Review' AND s.reps > 0)))
             AND NOT EXISTS (SELECT 1 FROM reviews r WHERE r.entryId = c.entryId AND r.reviewedAt > :justSince AND r.reviewedAt < :until)
@@ -652,7 +655,6 @@ interface CardDao {
     )
     suspend fun practiceKnown(
         direction: String,
-        started: Boolean,
         directions: List<String>,
         regions: List<String>,
         includeMastered: Boolean,
@@ -699,7 +701,7 @@ interface CardDao {
      * Within a level, ranked words come by frequency and the rest in a fixed shuffled order (a hash of
      * the row number), so the core deck's « à » phrases don't all come first. At C1 and C2, the core deck's
      * words are rare ones and come after its expressions, except those of one region. With [random], each level
-     * is shuffled instead. Either way the words of the other region come after the learner's own
+     * is shuffled instead, anew each study day. Either way the words of the other region come after the learner's own
      * [region]'s and the shared ones.
      *
      * A [Direction.Listening] card waits until another direction of its word, with no mark, was
@@ -752,7 +754,7 @@ interface CardDao {
         ORDER BY c.priority DESC, e.custom DESC, e.level < :startLevel,
             e.level, NOT EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic IN (:topics)),
             e.region NOT IN ('All', :region),
-            CASE WHEN :random THEN RANDOM() ELSE 0 END,
+            CASE WHEN :random THEN $SHUFFLED * $SHUFFLED % 2147483647 ELSE 0 END,
             e.deck != 'core', e.deck = 'core' AND e.type = 'Word' AND e.region = 'All' AND e.level IN ('C1', 'C2'), COALESCE(e.rank, 999999),
             CASE WHEN e.rank IS NULL THEN (e.rowid * 2654435761) % 4294967296 ELSE 0 END, e.id, c.direction
         LIMIT :limit

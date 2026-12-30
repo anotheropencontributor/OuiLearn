@@ -779,6 +779,12 @@ class StudyFlowTest {
         session.setTyping(true)
         session.onTyped("mot")
         session.check()
+        session.setTyping(false)
+        session.setTyping(true)
+        delay(1.seconds)
+        assertFalse("nor once it is on again, with nothing typed", session.state.value.revealed)
+        session.onTyped("mot")
+        session.check()
         assertNotNull(session.settled { it.revealed }.answer)
     }
 

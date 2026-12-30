@@ -17,6 +17,7 @@ import app.ouilearn.data.StudyRepository.Session
 import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.OuiDatabase
+import kotlin.random.Random
 
 /**
  * Puts together one session, in the steps of [build] and [newCards]. Each step decides one thing, and gets
@@ -81,10 +82,10 @@ internal class SessionBuilder(
         val limit = if (onBreak || only != null) NO_LIMIT else places * directions.size + inSteps.size
         val waiting = db.cards().due(scope, until = dayEnd, dayStart = dayStart, limit = limit, topic = topic)
             .filter { it.entryId !in inSteps && (only == null || it.direction == only) }
-        val inOrder =
-            if (onBreak) waiting.shuffled().sortedByDescending { fsrs.retrievability(it.memory(), now) }.distinctBy { it.entryId }
-            else waiting.distinctBy { it.entryId }.shuffled()
-        return inOrder.take(places)
+        if (onBreak) return waiting.shuffled().sortedByDescending { fsrs.retrievability(it.memory(), now) }.distinctBy { it.entryId }.take(places)
+        // Over the maximum, the same ones are taken each time. They decide which new cards wait, so another draw could give the
+        // session another number of cards than was counted for it.
+        return waiting.distinctBy { it.entryId }.shuffled(Random(today)).take(places).shuffled()
     }
 
     /**

@@ -420,8 +420,8 @@ class StudyViewModel(
                 else -> false
             } && card.direction != Direction.Recognition && entry.type != EntryType.Sentence
             val typedWord = if (another) deck.answers.typedWord(s.typed, entry) else null
-            // Typing can be turned off while the first check reads its files, and the card then waits to be turned over.
-            if (_state.value.card != card || _state.value.revealed || _state.value.typing != s.typing) return@launch
+            // Typing can be turned off while the first check reads its files, and even on again. That clears the answer, and the card waits.
+            if (_state.value.card != card || _state.value.revealed || _state.value.typed.isBlank()) return@launch
             _state.update { it.copy(answer = result, typedWord = typedWord) }
             if (result.verdict.countsAsRight()) sounds.play(Sound.Correct, s.settings)
             reveal()

@@ -174,7 +174,7 @@ class SessionRulesTest {
 
         // Two of its words come as easier ones already, and the places of the topic go to two others.
         val easy = b1.copy(newPerDay = 4, topics = setOf("easy"), firstTopics = setOf("easy"), mixEasierWords = true, easierPerDay = 2, easierFollowsPace = false)
-        repeat(10) { assertTrue(fresh(easy.copy(newCardOrder = NewCardOrder.Random)).all { it.startsWith("e") }) }
+        repeat(10) { d -> assertTrue(fresh(easy.copy(newCardOrder = NewCardOrder.Random), noon + d * day).all { it.startsWith("e") }) }
 
         repo.prioritise("h1")
         val health = b1.copy(newPerDay = 3, topics = setOf("health"), firstTopics = setOf("health"))
@@ -377,7 +377,7 @@ class SessionRulesTest {
         passLesson(4)
         val s = settings.copy(newPerDay = 12, staggerDirections = false)
         repeat(10) {
-            val random = fresh(s.copy(newCardOrder = NewCardOrder.Random, topics = setOf("health"), firstTopics = setOf("health")))
+            val random = fresh(s.copy(newCardOrder = NewCardOrder.Random, topics = setOf("health"), firstTopics = setOf("health")), noon + it * day)
             assertEquals(12, random.size)
             assertEquals(random.distinct(), random)
         }

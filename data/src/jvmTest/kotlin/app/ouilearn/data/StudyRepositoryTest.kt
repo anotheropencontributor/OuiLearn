@@ -459,8 +459,8 @@ class StudyRepositoryTest {
     fun randomOrderStaysWithinTheLevel() = runBlocking {
         installFrequent(Level.B1)
         repeat(5) {
-            val queue = repo.buildQueue(settings.copy(newCardOrder = NewCardOrder.Random), now = noon)
-            assertTrue(queue.all { it.entryId.startsWith("w") })
+            val queue = repo.buildQueue(settings.copy(newCardOrder = NewCardOrder.Random), now = noon + it * day)
+            assertTrue(queue.all { card -> card.entryId.startsWith("w") })
         }
     }
 

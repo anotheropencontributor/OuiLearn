@@ -11,11 +11,13 @@
 
 package app.ouilearn.data
 
+import app.ouilearn.core.deck.Alternative
 import app.ouilearn.core.deck.Deck
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
+import app.ouilearn.core.deck.Topic
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.core.srs.Rating
 import app.ouilearn.data.db.Direction
@@ -150,12 +152,70 @@ class DirectionSessionTest {
         assertTrue(coming.any { it in known })
         val free = practised()
         assertTrue(free.isNotEmpty() && free.none { it in coming })
-        // In random order any of them can be the next session's.
+        assertEquals(known, practised(settings = both.copy(newPerDay = 0)))
+    }
+
+    /** One order for the whole day: a session counted in the menu is the one that opens, and practice knows which words come. */
+    @Test
+    fun randomOrderStaysTheSameAllDay() = runBlocking {
         val random = both.copy(newCardOrder = NewCardOrder.Random)
-        started("w11", Direction.Recognition, due = noon + 9 * day)
-        started("w11", Direction.Production, due = noon + 9 * day)
-        assertEquals(setOf("w11"), practised(settings = random))
-        assertEquals(known + "w11", practised(settings = random.copy(newPerDay = 0)))
+        for (n in 1..20) started("w$n", Direction.Recognition, last = noon - 2 * day, due = noon + 9 * day)
+        val first = session(null, random).map { it.entryId to it.direction }
+        assertEquals(first, session(null, random, now = noon + 60 * minute).map { it.entryId to it.direction })
+        assertTrue("another order each day", (1..5).map { session(null, random, now = noon + it * day).map { c -> c.entryId } }.distinct().size > 1)
+        // Three met words of twenty come today, and up to nine are looked at.
+        val free = practised(settings = random)
+        assertTrue("$free", free.size >= 8)
+        var now = noon
+        repeat(6) {
+            for (way in listOf(Direction.Production, Direction.Recognition)) assertEquals(session(way, random, now = now).size, repo.sessionSize(random, way, now = now))
+            val cards = session(Direction.Production, random, now = now)
+            assertTrue("${cards.map { it.entryId }} and $free", cards.none { it.entryId in free })
+            for (c in cards) repo.grade(c, Rating.Easy, random, 1_000, now)
+            now += minute
+        }
+    }
+
+    /** Easier words take most of these places. Turned off in Study after the practice, they leave them to the words of the learner's level. */
+    @Test
+    fun wordsPractisedDontComeOnceEasierWordsAreOff() = runBlocking {
+        val a2 = (1..60).map { Entry(id = "h$it", type = EntryType.Word, level = Level.A2, term = "dur$it", en = listOf("hard $it"), rank = it) }
+        DeckInstaller(db).install(Deck(id = "topics", version = 1, name = "Topics", license = "CC BY-SA 4.0", topics = listOf(Topic("health", "Health", "Words for health", entries = a2.map { it.id })), entries = a2))
+        val mixed = both.copy(startLevel = Level.A2, newPerDay = 15, mixEasierWords = true, easierPerDay = 30, easierFollowsPace = false, topics = setOf("health"))
+        for (n in 1..30) started("h$n", Direction.Recognition, last = noon - 2 * day, due = noon + 9 * day)
+        val free = practised(settings = mixed)
+        assertTrue(free.isNotEmpty())
+        val off = mixed.copy(mixEasierWords = false)
+        var now = noon
+        repeat(8) {
+            val cards = session(Direction.Production, off, StudyMode.NewOnly, now)
+            assertTrue("${cards.map { it.entryId }} and $free", cards.none { it.entryId in free })
+            for (c in cards) repo.grade(c, Rating.Easy, off, 1_000, now)
+            now += minute
+        }
+    }
+
+    /** « week-end » waits for another day while « fin de semaine » is to be reviewed, but not in a session of new cards alone. */
+    @Test
+    fun aWordKeptApartFromAReviewStaysOutOfPractice() = runBlocking {
+        val pair = Entry(id = "w1", type = EntryType.Word, level = Level.A1, term = "mot1", en = listOf("word 1"), rank = 1, synonyms = listOf(Alternative("mot2", card = "w2")))
+        db.entries().upsert(listOf(pair.toEntity("frequency", custom = false, noon)))
+        for (n in 1..30) started("w$n", Direction.Recognition, last = noon - 2 * day, due = if (n == 2) noon - day else noon + 9 * day)
+        assertTrue(session(null).none { it.entryId == "w1" })
+        assertTrue(session(null, mode = StudyMode.NewOnly).any { it.entryId == "w1" })
+        val free = practised(now = noon)
+        assertTrue("$free", free.isNotEmpty() && "w1" !in free)
+    }
+
+    /** Over the maximum, the reviews taken decide which new cards wait, so they are the same ones in the count and in the session. */
+    @Test
+    fun theCountHoldsWithReviewsOverTheMaximum() = runBlocking {
+        val s = both.copy(maxReviewsPerDay = 5, pauseNewWhenBehind = false, staggerDirections = false)
+        for (n in 1..20) started("w$n", if (n % 2 == 0) Direction.Recognition else Direction.Production)
+        for (way in listOf(null, Direction.Recognition, Direction.Production)) {
+            val sizes = List(12) { session(way, s).size } + repo.sessionSize(s, way, now = noon)
+            assertEquals("$way", 1, sizes.distinct().size)
+        }
     }
 
     /** Reviews over the maximum pause new cards, which a session of new cards alone still has. */

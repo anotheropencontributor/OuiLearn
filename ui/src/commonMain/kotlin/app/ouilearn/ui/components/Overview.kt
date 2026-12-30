@@ -18,11 +18,11 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -75,6 +75,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.lerp
 import androidx.compose.ui.unit.offset
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -219,10 +220,12 @@ val LocalCentredColumn = compositionLocalOf { Dp.Unspecified }
 /**
  * The whole room under a top bar, for what keeps to the middle of it at the width of the page's
  * [CentredOverviewFrame] column. A page of two [halves] takes all of it while it splits at the [LocalFold].
+ * One that has [pairs] of things side by side is wider than the column.
  */
 @Composable
-fun Modifier.centredPage(halves: Boolean = false): Modifier {
-    val width = if (halves && LocalFold.current != null) Dp.Unspecified else LocalCentredColumn.current
+fun Modifier.centredPage(halves: Boolean = false, pairs: Boolean = false): Modifier {
+    val column = LocalCentredColumn.current
+    val width = if (halves && LocalFold.current != null) Dp.Unspecified else if (pairs && column.isSpecified) maxOf(column, PairsWidth * readingScale()) else column
     return fillMaxSize().wrapContentWidth().widthIn(max = width).fillMaxWidth().pageColumnPlace()
 }
 
@@ -237,7 +240,8 @@ fun cornerOverview(): Boolean = LocalOverviewSwitch.current?.corner == true
  * What a page in a [CentredOverviewFrame] has under its top bar: [content] in a column in the
  * middle of the page and, where the frame has room for it, [overview] in the corner. [padding] is
  * the Scaffold's, and [modifier] is the column's own. The [halves] of a round of
- * questions, which has an [overview], and of its end stand on either side of a fold.
+ * questions, which has an [overview], and of its end stand on either side of a fold. [pairs] is for
+ * the end of a round with sentences to put side by side ([MissedSentences]).
  */
 @Composable
 fun CentredColumn(
@@ -245,11 +249,12 @@ fun CentredColumn(
     modifier: Modifier = Modifier,
     overview: (@Composable ColumnScope.() -> Unit)? = null,
     halves: Boolean = overview != null,
+    pairs: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     // The Scaffold's padding already clears the navigation bar, which a page's keyboard padding then leaves alone.
     OverviewBox(Modifier.padding(padding).consumeWindowInsets(padding)) {
-        Column(Modifier.centredPage(halves = halves).then(modifier), content = content)
+        Column(Modifier.centredPage(halves = halves, pairs = pairs).then(modifier), content = content)
         // One child, so the panel's own spacing doesn't come between its parts.
         if (overview != null) Overview(cornerOverview()) { Column(content = overview) }
     }
@@ -280,6 +285,9 @@ fun RoundOverview(place: String, progress: Float? = null, note: String? = null, 
 @Composable
 fun roundScore(right: Int, answered: Int): String =
     stringResource(Res.string.round_right, right) + "\n" + stringResource(Res.string.round_answered, answered)
+
+/** The widest a page of things side by side gets. */
+private val PairsWidth = 1040.dp
 
 /** The least of the width its text size asks for that a centred column keeps beside a panel. */
 private const val CROWDED = 0.7f

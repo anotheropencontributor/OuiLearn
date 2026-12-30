@@ -30,6 +30,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -42,6 +43,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.routine.GoalKind
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.ui.components.Confetti
+import app.ouilearn.ui.components.GoalNote
 import app.ouilearn.ui.components.PassingNote
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.rememberHaptics
@@ -50,6 +52,7 @@ import app.ouilearn.ui.platform.dayName
 import app.ouilearn.ui.platform.weekStart
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.routine_celebrate
+import app.ouilearn.ui.res.routine_celebrate_left
 import app.ouilearn.ui.res.routine_goal_cards
 import app.ouilearn.ui.res.routine_goal_lessons
 import app.ouilearn.ui.res.routine_goal_readings
@@ -58,6 +61,7 @@ import app.ouilearn.ui.res.routine_goal_routine_days
 import app.ouilearn.ui.res.routine_goal_streak
 import app.ouilearn.ui.res.routine_goal_words
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.isoDayNumber
 import org.jetbrains.compose.resources.stringResource
@@ -96,11 +100,17 @@ fun RoutineCelebration() {
     val settings by container.settingsState.collectAsStateWithLifecycle()
     val haptics = rememberHaptics(settings?.haptics ?: true)
     var shown by remember { mutableStateOf<Long?>(null) }
+    // A lesson or text doesn't hold up the day, but one that waits isn't done.
+    var left by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) {
         container.routine.completed.collect { day ->
             val s = container.settingsState.value ?: return@collect
             if (!s.routine.confetti || !s.celebrations || container.activityProgress.celebratedDay == day) return@collect
             container.activityProgress.markCelebrated(day)
+            // The answer that ends the routine can reach the day's goal too. Its note comes a moment later, and goes first.
+            delay(GOAL_NOTE_MS)
+            snapshotFlow { GoalNote.shown }.first { !it }
+            left = container.routine.today.value?.status?.items.orEmpty().any { it.item.kind.named && !it.complete }
             shown = day
         }
     }
@@ -109,7 +119,8 @@ fun RoutineCelebration() {
         container.lookAtClock()
         onPauseOrDispose {}
     }
-    val day = shown
+    // On a slow phone the goal's note can come after this one. This one then makes way, and has its time again after it.
+    val day = shown.takeUnless { GoalNote.shown }
     LaunchedEffect(day) {
         if (day == null) return@LaunchedEffect
         haptics.confirm()
@@ -118,12 +129,12 @@ fun RoutineCelebration() {
     }
     Box(Modifier.fillMaxSize()) {
         if (day != null) Confetti(trigger = "routine-$day", modifier = Modifier.fillMaxSize())
-        PassingNote(day, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 16.dp)) { RoutineDone() }
+        PassingNote(day, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(start = 16.dp, top = 16.dp, end = 16.dp)) { RoutineDone(left) }
     }
 }
 
 @Composable
-private fun RoutineDone() {
+private fun RoutineDone(left: Boolean) {
     Surface(
         shape = RoundedCornerShape(24.dp),
         color = MaterialTheme.colorScheme.primaryContainer,
@@ -138,7 +149,7 @@ private fun RoutineDone() {
         ) {
             Icon(Icons.Outlined.Celebration, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer)
             Text(
-                stringResource(Res.string.routine_celebrate),
+                stringResource(if (left) Res.string.routine_celebrate_left else Res.string.routine_celebrate),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onPrimaryContainer,
             )
@@ -147,3 +158,6 @@ private fun RoutineDone() {
 }
 
 private const val CELEBRATION_MS = 3_500L
+
+/** Long enough for the note about the goal to come in. */
+private const val GOAL_NOTE_MS = 500L

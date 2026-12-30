@@ -383,7 +383,9 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
          */
         private fun asTheCardsWrite(q: String): List<String> {
             val short = q.replace(SOMEONE, "qqn").replace(SOMETHING, "qqch")
-            return listOf(short, NEGATION.replace(q, "ne… $1")).filter { it != q }
+            // « St-Laurent » and « lac st jean », as on signs.
+            val saint = SAINT.replace(q, "saint$1 ")
+            return listOf(short, NEGATION.replace(q, "ne… $1"), saint, SAINT.replace(q, "saint$1-")).filter { it != q }
         }
 
         /**
@@ -492,6 +494,9 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
         private val OUTER_DOTS = Regex("^[ …?!]+|[ …?!]+$")
         private val SOMEONE = Regex("\\bquelqu'un\\b")
         private val SOMETHING = Regex("\\bquelque chose\\b")
+
+        /** « Saint » and « sainte » cut short, before a name. */
+        private val SAINT = Regex("""\bst(e?)(?:\. ?|[ -])(?=\p{L})""")
 
         /** The two halves of a negation typed side by side, or with three stops. */
         private val NEGATION = Regex("^ne ?(?:\\.{3}|…)? ?(jamais|rien|personne|aucun|aucune|pas encore|que|plus|guere|guère|ni|point)(?=$| )")

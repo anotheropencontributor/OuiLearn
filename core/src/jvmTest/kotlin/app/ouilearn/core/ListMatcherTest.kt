@@ -80,6 +80,30 @@ class ListMatcherTest {
     }
 
     @Test
+    fun aConstructionIsFoundByTheHalfThatIsOnTheLine() {
+        assertEquals("jusqu-a-ce-que", one("jusqu'à ce que = until").id)
+        assertEquals("il-vaut-mieux", one("il vaut mieux que").id)
+        assertEquals("il-vaut-mieux", one("il vaut mieux = it's better to").id)
+    }
+
+    /** The learner is asked, and a line whose English is another word's isn't offered the card. */
+    @Test
+    fun aLineALetterAwayFromACardIsOfferedIt() {
+        fun near(line: String) = assertIs<ListMatch.Near>(match(line), line).entries.map { it.id }
+        assertTrue("jusqu-a-ce-que" in near("jusqu'a se que = until"))
+        assertTrue("lx-grammaire-noun" in near("la gramaire = grammar"))
+        assertEquals(ListMatch.None, match("la gramaire = potato"))
+        assertEquals(ListMatch.None, match("zzz"))
+    }
+
+    /** Nothing is left of « xxxx » once its plurals are off, and a card may be called that. */
+    @Test
+    fun aCardOfTheLearnersWithOnlyAPluralsLettersIsNoTrouble() {
+        val own = Entry(id = "custom-1", type = EntryType.Word, level = Level.A1, term = "xxxx", en = listOf("a test"))
+        assertIs<ListMatch.Near>(items("la gramaire = grammar", own).single().match)
+    }
+
+    @Test
     fun aFeminineFindsTheCardItIsOn() {
         val actor = one("un acteur = actor")
         assertEquals(actor.id, one("un acteur / une actrice = actor").id)
@@ -200,5 +224,15 @@ class ListMatcherTest {
 
         fun matcher(all: Collection<Entry>) =
             ListMatcher(WordMarker(all.map { MarkWord(it.id, it.term, it.en.first(), it.level, it.pos, regional = it.region != Region.All, otherForms = it.variants.otherForms) }, forms))
+    }
+
+    @Test
+    fun theLineThatIntroducesAListIsNoWord() {
+        assertEquals(listOf("une valise", "le guichet"), WordList.read("Hi everyone, here are this week’s words:\nune valise = suitcase\n\nThe station:\nle guichet = ticket office").lines.map { it.first })
+        assertEquals(1, WordList.read("bonjour:").lines.size)
+        // Words whose English is still to be written are no headings.
+        assertEquals(listOf("la valise", "le guichet"), WordList.read("la valise :\nle guichet :").lines.map { it.first })
+        assertEquals(listOf("une valise", "le quai", "le guichet"), WordList.read("une valise: suitcase\nle quai:\nle guichet: ticket office").lines.map { it.first })
+        assertEquals("hello", WordList.read("bonjour: hello\nsalut: hi").lines.first().second)
     }
 }

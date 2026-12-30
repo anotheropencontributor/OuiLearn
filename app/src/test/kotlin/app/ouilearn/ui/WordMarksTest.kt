@@ -103,6 +103,8 @@ class WordMarksTest {
             for (p in text.paragraphs) {
                 for (found in marks.find(p.fr)) {
                     val id = found.word?.id
+                    // The anthem, which has no card. The word on its own is a woman from Marseille.
+                    if (id == null && found.surface == "Marseillaise") continue
                     if (id != null && (!id.startsWith(WordMarks.GLOSSARY_PREFIX) || id in textOnly)) continue
                     // A glossary word means what the text says; it opens a card that means the same.
                     WordMarks.deckWord(found.surface, marker, found.word?.gloss, meanings)?.let { deck ->

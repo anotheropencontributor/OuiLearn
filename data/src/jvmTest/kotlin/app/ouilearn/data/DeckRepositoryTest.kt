@@ -27,6 +27,7 @@ import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Example
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.LinkedNoun
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.Register
 import app.ouilearn.core.gender.NounGender
@@ -314,6 +315,65 @@ class DeckRepositoryTest {
     }
 
     @Test
+    fun aWordSpelledLikeAGrammarWordIsFoundToo() = runBlocking {
+        fun adverb(id: String, term: String, en: String) = Entry(id = id, type = EntryType.Word, level = Level.B2, term = term, en = listOf(en), pos = "adverbe")
+        val tone = Entry(id = "ton", type = EntryType.Word, level = Level.B1, term = "ton", en = listOf("tone"), pos = "nom", gender = Gender.Masculine)
+        val words = listOf(tone, adverb("avec", "avec", "with it, with them"), adverb("quand", "quand", "when (at what time)"))
+        // « Quand » the card is « quand » the grammar word, so there is nothing to tell apart.
+        assertEquals(setOf("ton", "avec"), deck.answers.spelledLikeAnother(words))
+    }
+
+    @Test
+    fun aListedCardShowsItsWordInTheFirstExampleTheLearnerSees() = runBlocking {
+        val maid = Entry(
+            id = "maid", type = EntryType.Word, level = Level.C1, term = "bonne", en = listOf("maid"), pos = "nom", gender = Gender.Feminine, frontExample = true,
+            examples = listOf(Example("Les bonnes du château parlaient au rez-de-chaussée !", "The maids were talking.", Region.France), Example("La bonne sert le thé.", "The maid serves the tea.")),
+        )
+        val shown = deck.answers.inContext(maid, Region.France, includeOther = false)!!
+        assertEquals("Les bonnes du château parlaient au rez-de-chaussée !", shown.sentence)
+        assertEquals(listOf(4..9), shown.places(shown.sentence))
+        assertEquals("La bonne sert le thé.", deck.answers.inContext(maid, Region.Quebec, includeOther = false)!!.sentence)
+        assertNull(deck.answers.inContext(maid.copy(frontExample = false), Region.France, includeOther = false))
+        assertNull(deck.answers.inContext(maid.copy(examples = emptyList()), Region.France, includeOther = false))
+        // A word with a hyphen is found whole, and in its parts.
+        val tough = maid.copy(id = "tough", term = "rentre-dedans", examples = listOf(Example("Il est très rentre-dedans.", "He is very pushy.")))
+        val pushy = deck.answers.inContext(tough, Region.France, includeOther = false)!!
+        assertEquals(listOf(12..24), pushy.places(pushy.sentence))
+    }
+
+    /** forms.json is large, and the first card of a session would wait for it. */
+    @Test
+    fun aWordSpelledAsOnItsCardIsFoundInItsSentenceWithoutTheFormsOfEveryWord() = runBlocking {
+        val read = mutableListOf<String>()
+        val source = SourceAssets()
+        val assets = object : AssetLoader {
+            override fun read(path: String): String = source.read(path).also { read += path }
+        }
+        val answers = DeckRepository(db, SettingsRepository(testSettingsStore()), ContentRepository(assets)).answers
+        fun verb(vararg examples: Example) = Entry(id = "finir", type = EntryType.Word, level = Level.A2, term = "finir", en = listOf("to finish"), pos = "verbe", frontExample = true, examples = examples.toList())
+        assertEquals(setOf("finir"), answers.inContext(verb(Example("Il faut finir.", "We have to finish.")), Region.France, includeOther = false)!!.forms)
+        assertFalse(ContentRepository.FORMS_ASSET in read)
+        // Real cards have the ids that forms.json names.
+        val id = ContentRepository(source).wordForms().forms.getValue("finissons").first()
+        assertEquals(setOf("finissons"), answers.inContext(verb(Example("Nous finissons.", "We finish.")).copy(id = id), Region.France, includeOther = false)!!.forms)
+        assertTrue(ContentRepository.FORMS_ASSET in read)
+    }
+
+    @Test
+    fun everyCardWithASentenceOnItsFrontHasItsWordInIt() = runBlocking {
+        val assets = SourceAssets()
+        val content = ContentRepository(assets)
+        val listed = content.bundledDecks().flatMap { DeckParser.parse(content.deckJson(it)).entries }.filter { it.frontExample }
+        assertTrue(listed.size > 250)
+        for (region in listOf(Region.France, Region.Quebec)) {
+            for (entry in listed) {
+                val shown = deck.answers.inContext(entry, region, includeOther = true)
+                assertTrue("${entry.id} doesn't have « ${entry.term} » in « ${shown?.sentence} »", shown != null && shown.places(shown.sentence).isNotEmpty())
+            }
+        }
+    }
+
+    @Test
     fun aListShowsAPersonNounWithItsFeminine() = runBlocking {
         val friend = Entry(
             id = "ami", type = EntryType.Word, level = Level.A1, term = "ami", en = listOf("friend"), pos = "nom",
@@ -325,6 +385,25 @@ class DeckRepositoryTest {
         )
         DeckInstaller(db).install(Deck(id = "frequency", version = 1, name = "Frequency", license = "CC BY-SA 4.0", entries = listOf(friend, car)))
         assertEquals("a word is itself whatever the region", mapOf("ami" to "ami / amie"), deck.shownTerms())
+    }
+
+    /** « Dîner » is asked, listed, and corrected by the meaning it has where the learner's French is spoken. */
+    @Test
+    fun theMeaningOfTheLearnersRegionComesFirstEverywhere() = runBlocking {
+        val dinner = Entry(
+            id = "diner", type = EntryType.Word, level = Level.A1, term = "dîner", en = listOf("(France) dinner", "(Québec) lunch"), pos = "nom",
+            gender = Gender.Masculine,
+        )
+        DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = listOf(dinner)))
+        val settings = SettingsRepository(testSettingsStore())
+        val deck = DeckRepository(db, settings, ContentRepository(SourceAssets()))
+        for ((region, first) in listOf(Region.France to "(France) dinner", Region.Quebec to "(Québec) lunch", Region.France to "(France) dinner")) {
+            settings.update { it.copy(region = region) }
+            assertEquals(first, deck.get("diner")?.en?.first())
+            assertEquals(first, deck.observe("diner").first()?.en?.first())
+            assertEquals(first, deck.observeBrowseRows().first().single().gloss)
+            assertEquals(first, deck.finder.wordMarker().word("diner")?.gloss)
+        }
     }
 
     @Test
@@ -381,12 +460,28 @@ class DeckRepositoryTest {
         assertEquals(
             "a learner's own card doesn't count",
             mapOf("content" to AlternativeTarget.Card("content"), "ravi" to AlternativeTarget.Words, "joyeux" to AlternativeTarget.Words, "triste" to AlternativeTarget.Card("triste")),
-            deck.namedBeside(happy),
+            deck.namedBeside(happy).targets,
         )
-        assertEquals(emptyMap<String, AlternativeTarget>(), deck.namedBeside(deck.get("triste")!!))
+        assertEquals(WordsNamed(), deck.namedBeside(deck.get("triste")!!))
         // A link in the entry would hold « content » back on the day « heureux » starts.
         assertEquals(happy, deck.get("heureux"))
         assertEquals(emptyList<Alternative>(), deck.taughtBeside("content"))
+    }
+
+    @Test
+    fun aNounNamedBesideAnotherHasTheArticleOfItsCard() = runBlocking {
+        fun noun(id: String, term: String, gender: Gender, feminine: List<String> = emptyList(), region: Region = Region.All, variants: List<Alternative> = emptyList(), antonyms: List<Alternative> = emptyList()) =
+            Entry(id = id, type = EntryType.Word, level = Level.A2, term = term, en = listOf(id), pos = "nom", gender = gender, feminine = feminine, region = region, variants = variants, antonyms = antonyms)
+        val tall = noun("tall", "grand", Gender.Masculine, antonyms = listOf(Alternative("petit")))
+        val entries = listOf(
+            tall, noun("small", "petit", Gender.Both, feminine = listOf("petite")),
+            Entry(id = "small-adj", type = EntryType.Word, level = Level.A1, term = "petit", en = listOf("small"), pos = "adjectif"),
+            noun("car", "voiture", Gender.Feminine), noun("char", "char", Gender.Masculine, region = Region.Quebec, variants = listOf(Alternative("voiture", card = "car"))),
+        )
+        DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = entries))
+        assertEquals(WordsNamed(mapOf("petit" to AlternativeTarget.Card("small")), mapOf("petit" to LinkedNoun("un petit / une petite"))), deck.namedBeside(tall))
+        assertEquals("a card the deck names itself", mapOf("voiture" to LinkedNoun("une voiture")), deck.namedBeside(deck.get("char")!!).nouns)
+        assertEquals("the regional word that points here", LinkedNoun("un char"), deck.taughtBeside("car").single().noun)
     }
 
     @Test
@@ -410,6 +505,7 @@ class DeckRepositoryTest {
         assertEquals("the deck's card comes before the learner's own", "voile-f", cards["voile" to NounGender.Feminine])
         assertEquals("voile-m", cards["voile" to NounGender.Masculine])
         assertEquals(emptySet<String>(), cards.keys.map { it.first }.filter { it == "foutoir" || it == "maison" }.toSet())
+        assertEquals(mapOf(("voile" to NounGender.Feminine) to Level.B1, ("voile" to NounGender.Masculine) to Level.B1), deck.trainers.nounLevels(listOf("voile", "foutoir")))
     }
 
     /** What the brackets of a meaning say tells two words with the same English apart, and the typed word's own card counts too. */

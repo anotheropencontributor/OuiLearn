@@ -11,6 +11,7 @@
 
 package app.ouilearn.data
 
+import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Direction
@@ -45,7 +46,7 @@ class ProgressSumsTest {
     private fun entry(n: Int, random: Random) = EntryEntity(
         id = "w$n",
         deck = listOf("core", "frequency", "topics").random(random),
-        type = if (random.nextInt(6) == 0) "Sentence" else "Word",
+        type = listOf("Sentence", "Word", "Word", "Word", "Expression", "Construction").random(random),
         level = listOf("A1", "A2", "B1").random(random),
         term = if (random.nextInt(8) == 0) "-mot$n" else "mot$n",
         gloss = "word $n",
@@ -85,24 +86,34 @@ class ProgressSumsTest {
             val rows = db.entries().observeRows().first()
             assertEquals(200, rows.size)
 
-            for (regions in listOf(listOf("All", "France"), listOf("All", "France", "Quebec"))) {
+            val everything = EntryType.studied.map { it.name }
+            val sets = listOf("core", "frequency", "custom", "topics")
+            for ((regions, types, decks) in listOf(
+                Triple(listOf("All", "France"), everything, sets),
+                Triple(listOf("All", "France", "Quebec"), everything, sets),
+                Triple(listOf("All", "France"), everything - "Expression", sets),
+                Triple(listOf("All", "France"), listOf("Expression"), sets - "frequency"),
+                Triple(listOf("All", "France"), everything, sets - "core"),
+            )) {
                 val shown = rows.filter {
                     val entry = entries.getValue(it.id)
                     val met = it.newCards < it.totalCards || it.flagRank == Flag.Mastered.ordinal || it.priority > 0
                     entry.type != "Sentence" && !(entry.custom && entry.term.startsWith("-")) &&
-                        (entry.region in regions && entry.deck != "topics" && !it.unlisted || met)
+                        (entry.region in regions && entry.deck != "topics" && !it.unlisted && (entry.type == "Word" || entry.type in types) && (entry.deck != "core" || "core" in decks) || met)
                 }
                 val expected = shown.groupBy { it.level }.toList().sortedBy { it.first }.map { (level, words) ->
                     LevelProgress(
                         level,
-                        total = words.size,
+                        total = words.count { it.flagRank != Flag.Ignored.ordinal },
                         learned = words.count { it.flagRank == 0 && it.learnedCards > 0 },
                         marked = words.count { it.flagRank == Flag.Mastered.ordinal },
                         learning = words.count { it.flagRank == 0 && it.learnedCards == 0 && it.newCards < it.totalCards },
                         unsure = words.count { it.flagRank == Flag.Shaky.ordinal },
+                        ignored = words.count { it.flagRank == Flag.Ignored.ordinal },
+                        smallWords = 0,
                     )
                 }
-                assertEquals("levels, round $round", expected, db.cards().observeLevelProgress(regions).first())
+                assertEquals("levels, round $round, $types, $decks", expected, db.cards().observeLevelProgress(regions, types, decks).first())
             }
 
             // Browse's groups go by the cards, so a word of the learner's own without any isn't in one.

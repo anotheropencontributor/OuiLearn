@@ -15,13 +15,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.consumeWindowInsets
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -52,6 +48,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -61,6 +58,10 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
@@ -69,7 +70,6 @@ import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.PhraseFamily
-import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.LookUps
 import app.ouilearn.data.Settings
@@ -86,12 +86,13 @@ import app.ouilearn.ui.TopicsRoute
 import app.ouilearn.ui.WordsRoute
 import app.ouilearn.ui.components.AddCardButton
 import app.ouilearn.ui.components.BarTitle
-import app.ouilearn.ui.components.Chevron
+import app.ouilearn.ui.components.ChipRows
 import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.FamilyChoice
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LargePageWidth
 import app.ouilearn.ui.components.LocalTabBarClearance
+import app.ouilearn.ui.components.LocalTabVisit
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.PLACE_INSET
 import app.ouilearn.ui.components.PageColumn
@@ -105,14 +106,15 @@ import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.ScrollToTopOnReselect
 import app.ouilearn.ui.components.SearchDoor
 import app.ouilearn.ui.components.SearchInBar
+import app.ouilearn.ui.components.SquareTiles
 import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.TILE_GAP
 import app.ouilearn.ui.components.TWO_PANE_WIDTH
 import app.ouilearn.ui.components.Tile
-import app.ouilearn.ui.components.TileInColumn
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.bleed
+import app.ouilearn.ui.components.chipHeight
 import app.ouilearn.ui.components.collectOnceInPlace
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
@@ -125,23 +127,15 @@ import app.ouilearn.ui.components.rememberTabVisitScrollState
 import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.res.Res
-import app.ouilearn.ui.res.browse_all_words
-import app.ouilearn.ui.res.browse_all_words_line
-import app.ouilearn.ui.res.browse_expressions_line
+import app.ouilearn.ui.res.browse_every_word
 import app.ouilearn.ui.res.browse_filter_level
 import app.ouilearn.ui.res.browse_find_by
-import app.ouilearn.ui.res.browse_grammar_line
 import app.ouilearn.ui.res.browse_home_search
 import app.ouilearn.ui.res.browse_known
-import app.ouilearn.ui.res.browse_level_line
 import app.ouilearn.ui.res.browse_my_cards
-import app.ouilearn.ui.res.browse_notes_line
-import app.ouilearn.ui.res.browse_situations_line
 import app.ouilearn.ui.res.browse_slipping
-import app.ouilearn.ui.res.browse_topics_line
 import app.ouilearn.ui.res.browse_your_words
 import app.ouilearn.ui.res.grammar_title
-import app.ouilearn.ui.res.looked_up_line
 import app.ouilearn.ui.res.looked_up_title
 import app.ouilearn.ui.res.nav_browse
 import app.ouilearn.ui.res.notes_title
@@ -197,15 +191,17 @@ data class SlippingWord(val id: String, val term: String, val meaning: String)
 /** [hard] as their cards show them. Today lists them the same way. */
 internal suspend fun slippingWords(hard: List<HardWord>, deck: DeckRepository): List<SlippingWord> {
     val entries = deck.getAll(hard.map { it.id })
-    return hard.map { w -> SlippingWord(w.id, entries[w.id]?.let { Articles.inList(it) ?: it.term } ?: w.term, EnglishChoice.gloss(w.id, w.gloss)) }
+    return hard.map { w ->
+        val entry = entries[w.id]
+        SlippingWord(w.id, entry?.let { Articles.inList(it) ?: it.term } ?: w.term, entry?.en?.firstOrNull() ?: EnglishChoice.gloss(w.id, w.gloss))
+    }
 }
 
-data class BrowseUi(val counts: WordCounts, val slipping: List<SlippingWord>, val topics: Int, val lookedUp: Boolean = false)
+data class BrowseUi(val counts: WordCounts, val slipping: List<SlippingWord>, val lookedUp: Boolean = false)
 
 class BrowseHomeViewModel(
     stats: StatsRepository,
     private val deck: DeckRepository,
-    private val content: ContentRepository,
     private val deckReady: StateFlow<Boolean>,
     lookUps: LookUps,
 ) : ViewModel() {
@@ -215,7 +211,7 @@ class BrowseHomeViewModel(
         lookUps.current.filterNotNull().map { it.isNotEmpty() }.distinctUntilChanged(),
     ) { counts, hard, lookedUp ->
         deckReady.first { it }
-        BrowseUi(counts, slippingWords(hard, deck), content.topics().size, lookedUp)
+        BrowseUi(counts, slippingWords(hard, deck), lookedUp)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     private companion object {
@@ -237,15 +233,15 @@ fun BrowseScreen(
     onOpenEntry: (String) -> Unit,
     search: @Composable (query: String) -> Unit,
 ) {
-    val vm = appViewModel { BrowseHomeViewModel(it.stats, it.deck, it.content, it.deckReady, it.lookUps) }
+    val vm = appViewModel { BrowseHomeViewModel(it.stats, it.deck, it.deckReady, it.lookUps) }
     val topicsVm = appViewModel { TopicsViewModel(it.content, it.deck, it.settings) }
     val ui by vm.state.collectOnceInPlace(saved = false) { it != null }
     // The words are being installed right after setup, which takes longer than a page can wait.
     val installing = !appContainer().deckReady.value
     ComeInWith(ready = ui != null || installing)
     var typed by rememberSaveable { mutableStateOf("") }
-    // The topics in focus come first, as on their own page, and stay where they are while it is open.
-    var topicsInFront by rememberSaveable { mutableStateOf<List<String>?>(null) }
+    // The topics in focus come first, as on their own page, and stay where they are until Browse is opened again.
+    var topicsInFront by key(LocalTabVisit.current) { rememberSaveable { mutableStateOf<List<String>?>(null) } }
     val hint = stringResource(Res.string.browse_home_search)
     PageColumn(LargePageWidth) {
         PageScaffold(
@@ -285,27 +281,29 @@ fun BrowseScreen(
                     ) {
                         Column(
                             Modifier.widthIn(max = if (twoColumns) Dp.Unspecified else ReadableWidth).fillMaxWidth(),
-                            verticalArrangement = Arrangement.spacedBy(Spacing.xl),
+                            // A phone has all of it on one screen, unless words keep slipping.
+                            verticalArrangement = Arrangement.spacedBy(if (LocalWideLayout.current) Spacing.xl else Spacing.l),
                         ) {
                             if (!inBar) SearchDoor(hint, onSearch)
                             val learned = WordGroup.entries.any { it.count(shown.counts) > 0 } || shown.slipping.isNotEmpty()
                             // A large window has the room for every topic, so nothing leads to them.
-                            val places = places(shown, topics = topicsUi == null)
+                            val places = places(topics = topicsUi == null)
                             if (large && !learned) {
-                                FindByTiles(places, onOpen)
-                            } else if (twoColumns && learned) {
-                                val three = large && shown.slipping.isNotEmpty()
+                                if (shown.lookedUp) YourWords(shown, notes = false, onOpen)
+                                FindBy(places, onOpen)
+                            } else if (twoColumns && learned && (!large || shown.slipping.isNotEmpty())) {
+                                val three = large
                                 val columns = rememberFoldColumns(COLUMN_GAP)
                                 Row(columns.modifier, horizontalArrangement = Arrangement.spacedBy(if (three) COLUMN_GAP else columns.gap)) {
                                     Column(Modifier.weight(if (three) 1f else columns.first).readWhole(), verticalArrangement = Arrangement.spacedBy(Spacing.xl)) {
-                                        YourWords(shown, onOpen)
+                                        YourWords(shown, notes = !large, onOpen)
                                         if (!large) Slipping(shown.slipping, meanings, onOpenEntry)
                                     }
                                     if (three) Column(Modifier.weight(1f).readWhole()) { Slipping(shown.slipping.take(SLIPPING_BESIDE), meanings, onOpenEntry) }
                                     FindBy(places, onOpen, Modifier.weight(if (three) 1f else columns.second).readWhole())
                                 }
                             } else {
-                                YourWords(shown, onOpen)
+                                YourWords(shown, notes = !large, onOpen)
                                 // In a window about as wide as high the whole list would leave no room for what is under it.
                                 val low = this@BoxWithConstraints.maxHeight < WHOLE_LIST_HEIGHT
                                 Slipping(if (meanings && low) shown.slipping.take(SLIPPING_BESIDE) else shown.slipping, meanings, onOpenEntry)
@@ -327,7 +325,7 @@ fun BrowseScreen(
 }
 
 /** From this width the topics show on the page itself, each of them at least [TOPIC_WIDTH] wide. */
-private val LARGE = 1160.dp
+private val LARGE = 1000.dp
 private val TOPIC_WIDTH = 180.dp
 private val COLUMN_GAP = 40.dp
 private val LIST_HEIGHT = 480.dp
@@ -339,25 +337,27 @@ private const val SLIPPING_CHIPS = 6
 /** How many are as tall as the columns on their sides, or leave room under them in a low window. */
 private const val SLIPPING_BESIDE = 4
 
-/** The learner's words, how many of each kind, and the ways to their notes and to the words they looked up. */
+/** The learner's words, how many of each kind, and the ways to the words they looked up and, with [notes], to their notes. */
 @Composable
-private fun YourWords(ui: BrowseUi, onOpen: (Any) -> Unit) {
+private fun YourWords(ui: BrowseUi, notes: Boolean, onOpen: (Any) -> Unit) {
     val groups = WordGroup.entries.filter { it.count(ui.counts) > 0 }
-    if (groups.isEmpty()) {
-        Column(verticalArrangement = Arrangement.spacedBy(TILE_GAP)) { OwnDoors(ui, onOpen) }
-        return
-    }
+    val own = listOfNotNull(
+        if (notes) Way(Icons.AutoMirrored.Outlined.StickyNote2, stringResource(Res.string.notes_title), NotesRoute) else null,
+        if (ui.lookedUp) Way(Icons.Outlined.History, stringResource(Res.string.looked_up_title), LookedUpRoute) else null,
+    )
+    if (groups.isEmpty()) return Ways(own, onOpen)
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
         GroupHeading(stringResource(Res.string.browse_your_words))
+        // A number stretched across the page would look like a figure with nothing to compare it to.
+        if (groups.size == 1) return@Column Ways(listOf(groups.single().way(ui.counts)) + own, onOpen)
         Column(verticalArrangement = Arrangement.spacedBy(TILE_GAP)) {
-            CountTiles(groups.map { it to it.count(ui.counts) }) { onOpen(WordsRoute(show = it.name)) }
-            OwnDoors(ui, onOpen)
+            CountTiles(groups.map { it to it.count(ui.counts) }, onOpen, groups.map { it.way(ui.counts) })
+            if (own.isNotEmpty()) Ways(own, onOpen)
         }
     }
 }
 
 /** The words the learner keeps forgetting, with their [meanings] where there is room. */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Slipping(words: List<SlippingWord>, meanings: Boolean, onOpenEntry: (String) -> Unit) {
     if (words.isNotEmpty()) {
@@ -372,10 +372,11 @@ private fun Slipping(words: List<SlippingWord>, meanings: Boolean, onOpenEntry: 
                 }
                 return@Column
             }
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+            ChipRows {
                 words.take(SLIPPING_CHIPS).forEach { word ->
                     AssistChip(
                         onClick = { onOpenEntry(word.id) },
+                        modifier = Modifier.chipHeight(MaterialTheme.typography.bodyLarge.lineHeight, over = 6.dp),
                         label = {
                             Text(
                                 saidInFrench(fr(word.term)),
@@ -390,45 +391,75 @@ private fun Slipping(words: List<SlippingWord>, meanings: Boolean, onOpenEntry: 
     }
 }
 
-/** The ways to My notes and, once there are any, to the words looked up lately. */
-@Composable
-private fun OwnDoors(ui: BrowseUi, onOpen: (Any) -> Unit) {
-    Door(Icons.AutoMirrored.Outlined.StickyNote2, stringResource(Res.string.notes_title), stringResource(Res.string.browse_notes_line)) { onOpen(NotesRoute) }
-    if (ui.lookedUp) Door(Icons.Outlined.History, stringResource(Res.string.looked_up_title), stringResource(Res.string.looked_up_line)) { onOpen(LookedUpRoute) }
+/** A low tile with its icon and [name] on one line, and [count] in brackets after it. */
+private class Way(val icon: ImageVector, val name: String, val route: Any, count: String? = null) {
+    /** With large text it goes to the next line as a whole. */
+    val count = count?.let { " (${it.replace(' ', '\u00A0')})" }
+    val label = name + this.count.orEmpty()
 }
 
-/** The way to the words of [group], with how many there are. */
+/** The way to the words of this group, with how many there are. */
 @Composable
-private fun GroupDoor(group: WordGroup, count: Int, onClick: () -> Unit) =
-    Door(group.icon, stringResource(group.label), pluralStringResource(if (group == WordGroup.Own) Res.plurals.today_done_cards else Res.plurals.topics_word_count, count, grouped(count)), onClick)
+private fun WordGroup.way(counts: WordCounts): Way {
+    val n = count(counts)
+    val unit = if (this == WordGroup.Own) Res.plurals.today_done_cards else Res.plurals.topics_word_count
+    return Way(icon, stringResource(label), WordsRoute(show = name), pluralStringResource(unit, n, grouped(n)))
+}
 
+/** [ways] in one row where each has the room for its name, else the last two beside each other, else one to a row. */
 @Composable
-private fun Door(icon: ImageVector, title: String, line: String, onClick: () -> Unit) {
-    Panel(onClick, Modifier.fillMaxWidth().semantics { role = Role.Button }) {
-        Row(
-            Modifier.padding(Spacing.l),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(Spacing.l),
-        ) {
-            Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(24.dp))
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                Text(title, style = MaterialTheme.typography.titleSmall)
-                Text(line, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+private fun Ways(ways: List<Way>, onOpen: (Any) -> Unit) {
+    BoxWithConstraints {
+        val style = MaterialTheme.typography.titleSmall
+        fun room(columns: Int) = (maxWidth - TILE_GAP * (columns - 1)) / columns - Spacing.l * 2 - WAY_ICON - Spacing.m
+        val rows = when {
+            labelsFit(ways.map { it.label }, room(ways.size), style, min = style.fontSize) -> listOf(ways)
+            ways.size > 2 && labelsFit(ways.takeLast(2).map { it.label }, room(2), style, min = style.fontSize) -> listOf(ways.dropLast(2), ways.takeLast(2))
+            else -> ways.map { listOf(it) }
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(TILE_GAP)) {
+            rows.forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(TILE_GAP)) {
+                    row.forEach { WayTile(it, Modifier.weight(1f)) { onOpen(it.route) } }
+                }
             }
-            Chevron()
         }
     }
 }
 
+@Composable
+private fun WayTile(way: Way, modifier: Modifier, onClick: () -> Unit) {
+    val quiet = MaterialTheme.colorScheme.onSurfaceVariant
+    Panel(onClick, modifier.semantics { role = Role.Button }) {
+        Row(
+            Modifier.heightIn(min = WAY_HEIGHT).padding(horizontal = Spacing.l, vertical = Spacing.s),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(Spacing.m),
+        ) {
+            Icon(way.icon, contentDescription = null, tint = quiet, modifier = Modifier.size(WAY_ICON))
+            Text(
+                buildAnnotatedString {
+                    append(way.name)
+                    if (way.count != null) withStyle(SpanStyle(color = quiet, fontWeight = FontWeight.Normal)) { append(way.count) }
+                },
+                style = MaterialTheme.typography.titleSmall,
+                modifier = Modifier.weight(1f),
+            )
+        }
+    }
+}
+
+private val WAY_ICON = 20.dp
+private val WAY_HEIGHT = 48.dp
+
 /**
  * How many words each of [counts] has, as tiles that fill their rows, two or three to one, all of them
  * set the same way: the number and its name on one line, with an icon where every tile has room for it.
- * Where they are too long for one line the name goes under the number. A kind of words that has a row to
- * itself, alone or because the text is too large for tiles, is a [Door] instead: a number stretched
- * across the page would look like a figure with nothing to compare it to.
+ * Where they are too long for one line the name goes under the number. Where the text is too large for
+ * tiles, each kind of words has a row to itself, set like the [Ways] under it.
  */
 @Composable
-private fun CountTiles(counts: List<Pair<WordGroup, Int>>, onOpen: (WordGroup) -> Unit) {
+private fun CountTiles(counts: List<Pair<WordGroup, Int>>, onOpen: (Any) -> Unit, ways: List<Way>) {
     val names = labelWidths(counts.map { (group, _) -> stringResource(group.label) }, MaterialTheme.typography.bodyMedium)
     val numbers = labelWidths(counts.map { (_, count) -> grouped(count) }, MaterialTheme.typography.titleLarge)
     // The measures are rounded, so a dp more keeps the widest on its line.
@@ -441,11 +472,11 @@ private fun CountTiles(counts: List<Pair<WordGroup, Int>>, onOpen: (WordGroup) -
         val oneLine = widest <= room
         val icons = oneLine && widest + COUNT_GAP + COUNT_ICON <= room
         Column(verticalArrangement = Arrangement.spacedBy(TILE_GAP)) {
-            if (counts.size == 1 || maxOf(names.max(), numbers.max()) > room) {
-                counts.forEach { (group, count) -> GroupDoor(group, count) { onOpen(group) } }
+            if (maxOf(names.max(), numbers.max()) > room) {
+                ways.forEach { WayTile(it, Modifier.fillMaxWidth()) { onOpen(it.route) } }
             } else counts.chunked(columns).forEach { row ->
                 Row(horizontalArrangement = Arrangement.spacedBy(TILE_GAP)) {
-                    row.forEach { (group, count) -> CountTile(group, count, oneLine, icons, inset, Modifier.weight(1f)) { onOpen(group) } }
+                    row.forEach { (group, count) -> CountTile(group, count, oneLine, icons, inset, Modifier.weight(1f)) { onOpen(WordsRoute(show = group.name)) } }
                 }
             }
         }
@@ -483,70 +514,25 @@ private val COUNT_GAP = 8.dp
 private val COUNT_ICON = 20.dp
 
 /** A way to look something up, with what it opens. */
-private class Place(val icon: ImageVector, val name: String, val line: String, val route: Any)
+private class Place(val icon: ImageVector, val name: String, val route: Any)
 
-/** What can be looked through, whoever the learner is, [topics] first where the page doesn't show them itself. */
+/** What can be looked through, whoever the learner is, [topics] first. Where the page shows those itself, My notes is the sixth. */
 @Composable
-private fun places(ui: BrowseUi, topics: Boolean): List<Place> = listOfNotNull(
-    if (topics) Place(Icons.Outlined.Category, stringResource(Res.string.topics_title), stringResource(Res.string.browse_topics_line, ui.topics - TOPICS_NAMED), TopicsRoute) else null,
-    Place(Icons.Outlined.FormatQuote, stringResource(Res.string.search_expressions), stringResource(Res.string.browse_expressions_line), WordsRoute(part = ListPart.Expressions.name)),
-    Place(Icons.Outlined.Spellcheck, stringResource(Res.string.grammar_title), stringResource(Res.string.browse_grammar_line), GrammarRoute),
-    Place(Icons.Outlined.QuestionAnswer, stringResource(Res.string.sayit_tab_situations), stringResource(Res.string.browse_situations_line), SituationsRoute),
-    Place(Icons.Outlined.SignalCellularAlt, stringResource(Res.string.browse_filter_level), stringResource(Res.string.browse_level_line), WordsRoute(byLevel = true)),
-    Place(Icons.AutoMirrored.Outlined.FormatListBulleted, stringResource(Res.string.browse_all_words), stringResource(Res.string.browse_all_words_line), WordsRoute()),
+private fun places(topics: Boolean): List<Place> = listOfNotNull(
+    if (topics) Place(Icons.Outlined.Category, stringResource(Res.string.topics_title), TopicsRoute) else null,
+    Place(Icons.Outlined.FormatQuote, stringResource(Res.string.search_expressions), WordsRoute(part = ListPart.Expressions.name)),
+    Place(Icons.Outlined.Spellcheck, stringResource(Res.string.grammar_title), GrammarRoute),
+    Place(Icons.Outlined.QuestionAnswer, stringResource(Res.string.sayit_tab_situations), SituationsRoute),
+    Place(Icons.Outlined.SignalCellularAlt, stringResource(Res.string.browse_filter_level), WordsRoute(byLevel = true)),
+    Place(Icons.AutoMirrored.Outlined.FormatListBulleted, stringResource(Res.string.browse_every_word), WordsRoute()),
+    if (topics) null else Place(Icons.AutoMirrored.Outlined.StickyNote2, stringResource(Res.string.notes_title), NotesRoute),
 )
 
-/** [places] in a list under their heading. */
+/** [places] as tiles under their heading, set like those of Practice. */
 @Composable
 private fun FindBy(places: List<Place>, onOpen: (Any) -> Unit, modifier: Modifier = Modifier) {
-    Column(modifier) {
-        GroupHeading(stringResource(Res.string.browse_find_by), Modifier.padding(bottom = Spacing.xs))
-        // The rows keep room around them for the press, and what they hold lines up with the page.
-        Column(Modifier.bleed(PLACE_INSET)) {
-            places.forEachIndexed { i, place ->
-                if (i > 0) PlaceDivider()
-                PlaceRow(place.icon, place.name, place.line, { onOpen(place.route) })
-            }
-        }
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+        GroupHeading(stringResource(Res.string.browse_find_by))
+        SquareTiles(places.map { Tile(it.icon, it.name) { onOpen(it.route) } }, height = 0.dp)
     }
 }
-
-/**
- * [places] and My notes for a learner without words yet, on a large window: tiles in full rows, like the
- * topics under them. A column for the notes alone would be nearly empty. Text too large for that goes in a list.
- */
-@Composable
-private fun FindByTiles(places: List<Place>, onOpen: (Any) -> Unit) {
-    val all = places + Place(Icons.AutoMirrored.Outlined.StickyNote2, stringResource(Res.string.notes_title), stringResource(Res.string.browse_notes_line), NotesRoute)
-    BoxWithConstraints {
-        val name = MaterialTheme.typography.titleSmall
-        val line = MaterialTheme.typography.bodySmall
-        val names = all.map { it.name }
-        val about = all.map { it.line }
-        val room = { columns: Int -> (maxWidth - TILE_GAP * (columns - 1)) / columns - Spacing.m * 2 }
-        // Two rows only where both are full.
-        val columns = listOfNotNull(all.size, (all.size / 2).takeIf { all.size % 2 == 0 }).filter {
-            labelsFit(names, room(it), name, min = name.fontSize) && labelsFit(about, room(it), line, min = line.fontSize, lines = 2)
-        }.firstOrNull()
-        if (columns == null) {
-            FindBy(all, onOpen)
-            return@BoxWithConstraints
-        }
-        val lines = if (labelsFit(about, room(columns), line, min = line.fontSize)) 1 else 2
-        Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-            GroupHeading(stringResource(Res.string.browse_find_by))
-            Column(verticalArrangement = Arrangement.spacedBy(TILE_GAP)) {
-                all.chunked(columns).forEach { row ->
-                    Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(TILE_GAP)) {
-                        row.forEach { place ->
-                            TileInColumn(Tile(place.icon, place.name, place.line) { onOpen(place.route) }, Modifier.weight(1f).fillMaxHeight(), inset = Spacing.m, lines = lines)
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-/** How many topics the line under Topics names before "and … more". */
-private const val TOPICS_NAMED = 3

@@ -25,6 +25,8 @@ import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.core.notes.keptNoteId
 import app.ouilearn.core.phrases.PhraseExercise
 import app.ouilearn.core.phrases.PhraseKind
+import app.ouilearn.core.reading.CultureGroup
+import app.ouilearn.core.reading.JokeKind
 import app.ouilearn.core.routine.GoalKind
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.srs.CardState
@@ -76,7 +78,7 @@ class StoredNamesTest {
 
     @Test
     fun routineItems() = assertEquals(
-        listOf("Reviews", "NewWords", "LeOuLa", "Conjugation", "Expressions", "Constructions", "LinkingWords", "Lessons", "Readings", "Mistakes", "Situations", "Topic", "NamedLesson", "NamedText"),
+        listOf("Reviews", "NewWords", "LeOuLa", "Conjugation", "Expressions", "Constructions", "LinkingWords", "SmallWords", "Lessons", "Readings", "Culture", "Mistakes", "Situations", "Topic", "NamedLesson", "NamedText"),
         RoutineKind.entries.map { it.name },
     )
 
@@ -109,10 +111,17 @@ class StoredNamesTest {
     fun todayTiles() = assertEquals(
         listOf(
             "Gender", "Conjugation", "Expressions", "Constructions", "LinkingWords", "Mistakes", "EasierWords", "Topics", "Notes", "ShortText",
-            "Listening", "SituationDrill",
+            "Listening", "SituationDrill", "Culture", "SmallWords",
         ),
         TodayTile.entries.map { it.name },
     )
+
+    /** The groups of texts about culture and the kinds of jokes have these names in the content. */
+    @Test
+    fun culture() {
+        assertEquals(listOf("life", "classics"), CultureGroup.serializer().serialNames())
+        assertEquals(listOf("joke", "twister"), JokeKind.serializer().serialNames())
+    }
 
     /** Long-term goals are kept by name in the routine setting and in backups. */
     @Test

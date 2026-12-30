@@ -78,6 +78,7 @@ import app.ouilearn.ui.res.shortcuts_to_top
 import app.ouilearn.ui.res.shortcuts_window
 import app.ouilearn.ui.res.sidebar_search
 import app.ouilearn.ui.res.study_show_answer
+import app.ouilearn.ui.res.study_type_answers
 import app.ouilearn.ui.res.today_study_button
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -86,7 +87,7 @@ import org.jetbrains.compose.resources.stringResource
 enum class ShortcutAction {
     StudyNow, Search, Today, Learn, Browse, Progress, Settings, Back, Shortcuts, StartCards,
     TextBigger, TextSmaller, TextDefault, FullScreen, Minimize, CloseWindow, Quit,
-    ShowAnswer, Again, Hard, Good, Easy, Undo, PickAnswer, NextQuestion, NextWord, PreviousWord, OtherSide,
+    ShowAnswer, Again, Hard, Good, Easy, Undo, TypeAnswers, PickAnswer, NextQuestion, NextWord, PreviousWord, OtherSide,
     NextPage, PreviousPage, ReadOn, ReadBack, Listen, ScreenDown, ScreenUp, ToTop, ToEnd,
 }
 
@@ -104,6 +105,9 @@ class KeyCombo(
     val alt: Boolean = false,
     val mac: Boolean? = null,
 ) {
+    /** The same digit on the number pad. */
+    private val onPad: Key? = padKey(key)
+
     /** Whether this combination is used on this computer. */
     fun applies(): Boolean = mac == null || mac == commandIsMeta()
 
@@ -118,7 +122,7 @@ class KeyCombo(
         val meta = event.isMetaPressed
         // « / » is Shift and 3 on a Québec keyboard, and Shift and : on a French one, so it counts by what it writes.
         val slash = command && event.utf16CodePoint == '/'.code
-        val same = if (key == Key.Slash) slash || event.key == key else !slash && event.key == key
+        val same = if (key == Key.Slash) slash || event.key == key else !slash && (event.key == key || event.key == onPad)
         if (!same) return false
         return when {
             command && control -> ctrl && meta
@@ -194,6 +198,7 @@ object AppShortcuts {
                 Shortcut(ShortcutAction.Good, Res.string.rate_good, listOf(plain(Key.Three, "3"))),
                 Shortcut(ShortcutAction.Easy, Res.string.rate_easy, listOf(plain(Key.Four, "4"))),
                 Shortcut(ShortcutAction.Undo, Res.string.action_undo, listOf(cmd(Key.Z, "Z"))),
+                Shortcut(ShortcutAction.TypeAnswers, Res.string.study_type_answers, listOf(cmd(Key.T, "T"))),
             ),
         ),
         // The same keys as studying, on the screens that ask a question with choices: Le or la, the
@@ -201,7 +206,7 @@ object AppShortcuts {
         ShortcutGroup(
             Res.string.shortcuts_practice,
             listOf(
-                Shortcut(ShortcutAction.PickAnswer, Res.string.shortcuts_pick_answer, listOf(plain(Key.One, "1 – 4"))),
+                Shortcut(ShortcutAction.PickAnswer, Res.string.shortcuts_pick_answer, listOf(plain(Key.One, "1 – 9"))),
                 Shortcut(ShortcutAction.NextQuestion, Res.string.shortcuts_next_question, listOf(KeyCombo(Key.Enter, nameRes = Res.string.key_enter), KeyCombo(Key.Spacebar, nameRes = Res.string.key_space))),
             ),
         ),

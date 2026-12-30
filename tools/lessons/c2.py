@@ -760,7 +760,7 @@ LESSONS = [
             ("Elle a écouté avec une patience infinie.", "She listened with endless patience."),
             ("Ils sont partis sans bruit.", "They left without a sound."),
             ("Elle s'entraîne trois fois par semaine.", "She trains three times a week."),
-            ("Québec, capitale de la province, a été fondée en 1608.", "Quebec City, the capital of the province, was founded in 1608."),
+            ("Québec, capitale de la province, a été fondée en 1608.", "Québec City, the capital of the province, was founded in 1608."),
             ("Il a pris congé sans dire un mot.", "He took his leave without a word."),
         ],
         [

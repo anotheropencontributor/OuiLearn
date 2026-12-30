@@ -24,8 +24,20 @@ internal class Expressions(private val words: WordIndex) {
 
     /** The longest expression starting at token [i]: a deck one, or else a grammar one. Of one word, only those in [SAID_ALONE] and [CALLED_OUT]. */
     fun expressionAt(text: String, tokens: List<Token>, i: Int): Found? {
+        goAwayAt(text, tokens, i)?.let { return it }
         val unbroken = unbrokenAt(text, tokens, i)
         return expressionAround(text, tokens, i)?.takeIf { it.length > (unbroken?.length ?: 1) } ?: unbroken ?: saidAloneAt(text, tokens, i) ?: calledOutAt(text, tokens, i)
+    }
+
+    /** « Va-t'en ! », « allez-vous-en », « allons-nous-en », « ne t'en va pas »: « s'en aller » in an order. */
+    private fun goAwayAt(text: String, tokens: List<Token>, i: Int): Found? {
+        val length = when {
+            tokens[i].text in GO_AWAY -> 1
+            tokens[i].text == "va-t" && tokens.getOrNull(i + 1)?.text == "en" && tokens[i + 1].start == tokens[i].end + 1 -> 2
+            i + 2 < tokens.size && tokens.getOrNull(i - 1)?.text == "ne" && joinable(text, tokens, i - 1, 4) && tokens[i + 1].text == "en" && STAYING[tokens[i].text] == tokens[i + 2].text -> 3
+            else -> return null
+        }
+        return words.byId["s-en-aller"]?.let { Found(length, it) }
     }
 
     /**
@@ -385,6 +397,14 @@ internal class Expressions(private val words: WordIndex) {
     /** Whether the expression [word] found at tokens [i] to [i] + [n] is really used there. */
     private fun fits(text: String, tokens: List<Token>, i: Int, n: Int, word: MarkWord): Boolean {
         val last = tokens[i + n - 1].text
+        // « La réunion commence » is a meeting, and « le havre » a haven: the places are La Réunion and Le Havre.
+        if (n == 2 && (word.term.startsWith("La ") || word.term.startsWith("Le ")) && !hasCapital(text, tokens[i + 1]) &&
+            words.candidates(last).isNotEmpty()
+        ) return false
+        // « LA RÉUNION COMMENCE » is a meeting too: where all is in capitals, they say nothing. « L'ÎLE DE LA RÉUNION » is the island.
+        if (word.term == "La Réunion" && inCapitals(text) && tokens.getOrNull(i - 2)?.text != "île") return false
+        // « Un rocher percé par la mer » is any rock with a hole, and « les monts blancs » are any white mountains.
+        if ((word.term == "rocher Percé" || (word.term == "mont Blanc" && tokens[i].text == "monts")) && !hasCapital(text, tokens[i + n - 1])) return false
         // « De plus, … » is « moreover », but « rien de plus » is « nothing more ».
         // « triste de même qu'aujourd'hui » is « just as » all the same.
         val sameAs = word.term == "de même" && tokens.getOrNull(i + n)?.text.let { it == "que" || it == "qu" }
@@ -1225,6 +1245,10 @@ internal class Expressions(private val words: WordIndex) {
     }
 
     internal companion object {
+        /** The orders of « s'en aller » after « ne », by their pronoun. */
+        private val STAYING = mapOf("t" to "va", "nous" to "allons", "vous" to "allez")
+        private val GO_AWAY = setOf("allez-vous-en", "allons-nous-en", "va-t-en")
+
         /** Verbs before which « bien que » is « bien » + « que »: « je sais bien que », « voulez-vous bien que ». */
         private val BIEN_QUE_VERBS = setOf(
             "être", "falloir", "sembler", "paraître", "espérer", "pouvoir", "dire", "montrer", "prouver", "imaginer", "supposer", "trouver",

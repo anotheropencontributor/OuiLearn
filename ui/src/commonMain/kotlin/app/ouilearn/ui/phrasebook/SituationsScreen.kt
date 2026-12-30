@@ -66,6 +66,7 @@ import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.ScrollToTopOnReselect
 import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.TabPageList
+import app.ouilearn.ui.components.TitledMargins
 import app.ouilearn.ui.components.WholeText
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.fr
@@ -207,7 +208,7 @@ private fun Situations(
             if (isOpen) {
                 items(inFolder, key = { it.id }) { s ->
                     Panel(onClick = { onOpen(s.id) }, modifier = Modifier.fillMaxWidth(), open = s.id == shown) {
-                        Column(Modifier.padding(16.dp)) {
+                        Column(Modifier.padding(TitledMargins)) {
                             WholeText(fr(s.title(french)), style = MaterialTheme.typography.titleMedium)
                             val count = b.counts[s.id] ?: 0
                             Text(

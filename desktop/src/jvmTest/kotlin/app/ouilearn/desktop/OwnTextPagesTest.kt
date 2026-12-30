@@ -72,7 +72,7 @@ class OwnTextPagesTest {
             waitFor("To give a paragraph its English, start a line under it with “en |”.")
             click("Add to Reading")
             // Without a title it has the heading for one, and says that it has no level.
-            waitFor("You added this text. OuiLearn hasn’t checked its French.")
+            waitFor("This text doesn’t come with OuiLearn, which hasn’t checked its French.")
             waitFor("No level · 1\u00A0min")
             val added = app.texts.single()
             assertEquals("Notes sur Gabrielle Roy", added.title)
@@ -104,6 +104,26 @@ class OwnTextPagesTest {
             click("Undo")
             waitFor("Gabrielle Roy")
             assertEquals(Level.B1, app.texts.single().own?.level)
+        }
+    }
+
+    /** The place and the wine are spelled alike: each adds its own card. */
+    @Test
+    fun aWordTappedInATextAddsTheCardItOpened() = withApp { app ->
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            openReading()
+            click("Add a text")
+            write("The text", "Marc boit du Champagne.\n\nElle habite en Champagne.")
+            click("Add to Reading")
+            fun asked(id: String) = runBlocking { app.container.study.cards(id) }.any { it.priority > 0 }
+            tap("Champagne", "Elle habite en Champagne.")
+            click("Add to my cards")
+            waitFor { asked("tp-champagne") }
+            assertTrue(!asked("lx-champagne-noun"))
+            tap("Champagne", "Marc boit du Champagne.")
+            click("Add to my cards")
+            waitFor { asked("lx-champagne-noun") }
         }
     }
 
@@ -150,7 +170,7 @@ class OwnTextPagesTest {
             waitFor("OuiLearn hasn’t checked the French in this text.")
             assertEquals(emptyList(), app.texts)
             click("Add to Reading")
-            waitFor("You added this text. OuiLearn hasn’t checked its French.")
+            waitFor("This text doesn’t come with OuiLearn, which hasn’t checked its French.")
             assertEquals(weekend, app.texts.single().own)
         }
         // The same one again, then another version of it.
@@ -168,7 +188,7 @@ class OwnTextPagesTest {
             waitFor("You already have a text with this title.")
             assertTrue(shows("Keep both"))
             click("Replace the old one")
-            waitFor("You added this text. OuiLearn hasn’t checked its French.")
+            waitFor("This text doesn’t come with OuiLearn, which hasn’t checked its French.")
             assertEquals(longer, app.texts.single().own)
             assertEquals(id, app.texts.single().id)
             waitFor("Old text replaced")
@@ -192,7 +212,7 @@ class OwnTextPagesTest {
             assertTrue("level | B3" in clipboard.text, clipboard.text)
             click("Leave them out")
             click("Add to Reading")
-            waitFor("You added this text. OuiLearn hasn’t checked its French.")
+            waitFor("This text doesn’t come with OuiLearn, which hasn’t checked its French.")
             assertEquals(weekend.copy(level = null), app.texts.single().own)
         }
     }
@@ -211,7 +231,7 @@ class OwnTextPagesTest {
             write("The text", OwnTextForm.write(weekend))
             // What was changed by hand stays while the same message is corrected.
             click("Add to Reading")
-            waitFor("You added this text. OuiLearn hasn’t checked its French.")
+            waitFor("This text doesn’t come with OuiLearn, which hasn’t checked its French.")
             assertEquals(weekend.copy(title = "Québec"), app.texts.single().own)
         }
     }
@@ -274,7 +294,7 @@ class OwnTextPagesTest {
             onAllNodes(hasSetTextAction()).onFirst().performTextReplacement("weekend in")
             waitFor("One of your texts · A2")
             click("Une fin de semaine à Québec")
-            waitFor("You added this text. OuiLearn hasn’t checked its French.")
+            waitFor("This text doesn’t come with OuiLearn, which hasn’t checked its French.")
         }
     }
 
@@ -318,6 +338,15 @@ class OwnTextPagesTest {
         onAllNodes(hasText(text) or hasContentDescription(text)).fetchSemanticsNodes().isNotEmpty()
 
     private fun DesktopComposeUiTest.waitFor(condition: () -> Boolean) = waitUntil(timeoutMillis = 30_000, condition = condition)
+
+    /** Opens [word] in the paragraph [text], as a screen reader does. */
+    private fun DesktopComposeUiTest.tap(word: String, text: String) {
+        fun meaning() = onAllNodes(hasText(text)).fetchSemanticsNodes().flatMap { it.config.getOrNull(SemanticsActions.CustomActions).orEmpty() }
+            .firstOrNull { it.label == "Meaning of $word" }
+        waitUntil("“$word” can be tapped", 30_000) { meaning() != null }
+        runOnIdle { meaning()!!.action() }
+        waitForIdle()
+    }
 
     private fun DesktopComposeUiTest.click(name: String) {
         val button = (hasContentDescription(name) or hasText(name)) and hasClickAction() and !hasSetTextAction()

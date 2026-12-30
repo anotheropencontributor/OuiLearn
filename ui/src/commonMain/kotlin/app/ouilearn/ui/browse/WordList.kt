@@ -78,6 +78,7 @@ import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
@@ -117,6 +118,7 @@ import app.ouilearn.ui.components.AddCardButton
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.AppSheet
 import app.ouilearn.ui.components.CardTags
+import app.ouilearn.ui.components.ChipRows
 import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.ChoiceMenu
 import app.ouilearn.ui.components.ConnectedChoice
@@ -129,6 +131,8 @@ import app.ouilearn.ui.components.LevelFilter
 import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.FocusSpot
 import app.ouilearn.ui.components.ListPane
+import app.ouilearn.ui.components.SheetTitle
+import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.focusSpot
 import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.LocalTabBarClearance
@@ -163,6 +167,7 @@ import app.ouilearn.ui.components.rememberPanes
 import app.ouilearn.ui.components.rowColors
 import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.saysInstead
+import app.ouilearn.ui.components.sheetEnd
 import app.ouilearn.ui.components.slidIn
 import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.frenchUi
@@ -442,11 +447,7 @@ fun WordListScreen(
                                     )
                                 }
                                 // They wrap, since what is off the edge of a row that scrolls sideways is missed, and a mouse wheel doesn't move it.
-                                FlowRow(
-                                    Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                    itemVerticalAlignment = Alignment.CenterVertically,
-                                ) {
+                                ChipRows(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
                                     if (chosen.part == ListPart.Expressions) {
                                         Box {
                                             var showKinds by rememberSaveable { mutableStateOf(false) }
@@ -922,20 +923,28 @@ private fun BrowseFilterSheet(
     onClear: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    AppSheet(onDismissRequest = onDismiss) {
+    AppSheet(
+        onDismissRequest = onDismiss,
+        title = stringResource(Res.string.browse_filters),
+        heading = {
+            // One height with Clear all or without it, so the sheet doesn't jump at the first filter.
+            EndOrUnder(
+                end = { if (filter.activeCount > 0) TextButton(onClick = onClear) { Text(stringResource(Res.string.browse_clear_filters)) } },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            ) {
+                Text(stringResource(Res.string.browse_filters), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
+            }
+        },
+        fullHeight = true,
+        margin = 20.dp,
+    ) {
         val cueScroll = rememberScrollState()
         ScrollCueBox(state = cueScroll, fadeColor = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
             Column(
-                modifier = Modifier.fillMaxWidth().verticalScroll(cueScroll).padding(horizontal = 20.dp).padding(bottom = 28.dp),
+                modifier = Modifier.fillMaxWidth().verticalScroll(cueScroll).padding(start = 20.dp, end = 20.dp, bottom = sheetEnd(20.dp)),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                // One height with Clear all or without it, so the sheet doesn't jump at the first filter.
-                EndOrUnder(
-                    end = { if (filter.activeCount > 0) TextButton(onClick = onClear) { Text(stringResource(Res.string.browse_clear_filters)) } },
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                ) {
-                    Text(stringResource(Res.string.browse_filters), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
-                }
+                SheetTitle()
 
                 FilterSection(stringResource(Res.string.browse_filter_status), help = stringResource(Res.string.browse_filter_status_help)) {
                     Status.entries.forEach { s ->
@@ -995,8 +1004,6 @@ private fun BrowseFilterSheet(
                         onToggle = { onStrictAccents(!strictAccents) },
                     )
                 }
-
-                Spacer(Modifier.height(4.dp))
             }
         }
     }
@@ -1007,9 +1014,11 @@ private fun IncludeToggleRow(title: String, summary: String, checked: Boolean, o
     Row(
         Modifier
             .fillMaxWidth()
+            .bleed(8.dp)
+            .clip(MaterialTheme.shapes.medium)
             .heightIn(min = 48.dp)
             .toggleable(value = checked, role = Role.Switch, onValueChange = { onToggle() })
-            .padding(vertical = 6.dp),
+            .padding(horizontal = 8.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f).padding(end = 12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -1032,12 +1041,7 @@ private fun FilterSection(title: String, help: String? = null, content: @Composa
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         FilterHeading(title)
         help?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            content()
-        }
+        ChipRows { content() }
     }
 }
 

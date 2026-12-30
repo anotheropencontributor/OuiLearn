@@ -1133,7 +1133,7 @@ class WordMarkerTest {
             "Le Suisse a gagné la course." to "Suisse=lx-suisse-adj",
             "LA SUISSE" to "SUISSE=suisse-pays",
             "Mon voisin est Suisse." to "Suisse=lx-suisse-adj",
-            "La rivière Saint-Jean." to "Saint=lx-saint-noun Jean=lx-jean-noun",
+            "La rivière Saint-Jean." to "Saint=lx-saint-noun Jean=null",
             "On fait un feu à la Saint-Jean." to "Saint-Jean=saint-jean",
             "Il admire Toussaint Louverture." to "Toussaint=null",
             "A priori, oui." to "A priori=a-priori",
@@ -1165,6 +1165,23 @@ class WordMarkerTest {
             "Une montre suisse." to "suisse=lx-suisse-adj",
             "Elle a épousé un Suisse." to "Suisse=lx-suisse-adj",
             "On part au Japon." to "Japon=japon",
+            "Ma cousine habite à la Grenade." to "Grenade=grenade",
+            "J'ai mangé une grenade." to "grenade=lx-grenade-noun",
+            "Mon cousin vient du Chili." to "Chili=chili",
+            "On mange un chili." to "chili=lx-chili-noun",
+            "Mon cousin vient de Guinée." to "Guinée=guinee",
+            "Ma cousine habite au Bénin." to "Bénin=benin",
+            "Ma cousine habite en Équateur." to "Équateur=equateur",
+            "Il a traversé l'équateur." to "équateur=lx-equateur-noun",
+            "Ma cousine habite à Cuba." to "Cuba=cuba",
+            "Ma cousine habite à la Dominique." to "Dominique=dominique",
+            "Ma cousine habite en Dominique." to "Dominique=dominique",
+            "Dominique arrive demain." to "Dominique=null",
+            "Ma cousine habite à l'île Maurice." to "Maurice=maurice",
+            "Je l'ai dit à Maurice." to "Maurice=null",
+            "Ma cousine est sénégalaise." to "sénégalaise=senegalais",
+            "Ma cousine est bahamienne." to "bahamienne=bahamien",
+            "Ma cousine habite en République démocratique du Congo." to "République démocratique du Congo=republique-democratique-du-congo",
             "La page a été mise à jour." to "mise à jour=tp-mettre-a-jour",
             "Il n'y a eu que trois survivants." to "n'=grammar:ne... que",
             "Il a peur de nouveau." to "a peur=avoir-peur-de de nouveau=de-nouveau",
@@ -2054,7 +2071,7 @@ class WordMarkerTest {
             "léa", "léon", "léonie", "madrid", "maillard", "maintenon", "malo", "malvina", "marc", "marchiennes", "maria", "marie",
             "marseillaise", "martin", "martine", "mathilde", "maude", "maupassant", "mcgill", "melaine", "mercier", "micromégas", "mignone",
             "mireille", "missa", "mme", "moabdar", "montboissier", "montbrun", "montpensier", "montréal", "montsou", "morel", "myriel",
-            "méditerranée", "nadia", "nadège", "nanterre", "nantes", "nelly", "new", "nicolas", "nora", "noémie", "o", "orléans", "oromase", "palais-royal", "pangloss",
+            "méditerranée", "nadia", "nadège", "nanterre", "nantes", "nelly", "new", "nicolas", "nora", "nouvelle-orléans", "noémie", "o", "orléans", "oromase", "palais-royal", "pangloss",
             "paquette", "paris", "passepartout", "paty", "paul", "perrault", "perrette", "perrin", "phileas", "pierre", "pierrot",
             "pilou", "porthos", "proust", "provence", "péribonka", "quimper", "quint", "québec", "r", "rageuse", "ramponneau",
             "raoul", "renart", "renaude", "retz", "rohan", "rome", "rose", "rosette", "roussel", "roux", "rozaine",
@@ -2062,6 +2079,10 @@ class WordMarkerTest {
             "socrate", "solène", "sophie", "soussio", "suède", "suez", "thierry", "thomas", "toucques", "tours", "truitonne", "tréville", "underdown", "v",
             "valbrune", "valjean", "vallière", "vasselot", "vi", "victor", "vidal", "vii", "viii", "violette", "voltaire", "washington", "x", "xavier", "xi", "xiv", "xv",
             "yasmine", "yokohama", "york", "zadig", "ève", "élodie", "élysées", "émile", "états-unis", "étienne",
+            // In the texts about culture.
+            "agecanonix", "agnan", "alceste", "alice", "annie", "arthur", "astérix", "cléo", "damien", "emma", "exupéry", "geoffroy", "hana", "idéfix",
+            "julie", "kate", "lauzon", "lucky", "luke", "léo", "megan", "michel", "mozart", "mélanie", "napoléon", "obélix", "omar", "rimouski", "rossi",
+            "saguenay", "tino", "tintin", "tom", "tremblay", "william", "zoé",
         )
         val uncovered = mutableListOf<String>()
         val deadGloss = mutableListOf<String>()
@@ -2132,6 +2153,167 @@ class WordMarkerTest {
         return WordMarker(words, forms, grammar, exceptions)
     }
 
+    @Test
+    fun whatIsPointedAtIsANoun() {
+        val marker = bundledMarker(topics = true)
+        fun id(text: String, word: String) = marker.tappable(text).firstOrNull { text.substring(it.start, it.end) == word }?.word?.id
+        for ((text, word, card) in listOf(
+            Triple("Ce livre-là est vieux.", "livre", "le-la-livre"),
+            Triple("Ce vieux livre-là.", "livre", "le-la-livre"),
+            Triple("Cet été-là, il faisait chaud.", "été", "lx-ete-noun"),
+            Triple("Cette porte-ci est fermée.", "porte", "lx-porte-noun"),
+            Triple("Ce son-là est joli.", "son", "lx-son-noun"),
+            Triple("Cette nouvelle-là est bonne.", "nouvelle", "lx-nouvelle-noun"),
+            Triple("Ce jour-là, il pleuvait.", "jour", "lx-jour-noun"),
+            Triple("Je suis-là.", "suis", "lx-etre-verb"),
+        )) assertEquals(card, id(text, word), text)
+    }
+
+    @Test
+    fun anOrderToLeaveIsOneExpression() {
+        val marker = bundledMarker(topics = true)
+        for ((text, words) in listOf("Va-t'en !" to "Va-t'en", "Va-t’en vite !" to "Va-t’en", "Allez-vous-en !" to "Allez-vous-en", "Allons-nous-en." to "Allons-nous-en")) {
+            val first = marker.tappable(text).first()
+            assertEquals(words, text.substring(first.start, first.end))
+            assertEquals("s-en-aller", first.word?.id, text)
+        }
+        for ((text, words) in listOf("Ne t'en va pas !" to "t'en va", "Ne vous en allez pas." to "vous en allez", "Ne nous en allons pas déjà." to "nous en allons")) {
+            val leave = marker.tappable(text)[1]
+            assertEquals(words, text.substring(leave.start, leave.end))
+            assertEquals("s-en-aller", leave.word?.id, text)
+        }
+        assertEquals("lx-aller-verb", marker.tappable("Va-t-il partir ?").first().word?.id)
+        assertEquals(listOf("Va-t", "en"), marker.singleWords("Va-t'en !").map { "Va-t'en !".substring(it.start, it.end) })
+    }
+
+    @Test
+    fun aPlaceOpensItsCardAndTheWordSpelledLikeItItsOwn() {
+        val marker = bundledMarker(topics = true)
+        fun id(text: String, word: String) = marker.tappable(text).firstOrNull { text.substring(it.start, it.end) == word }?.word?.id
+        val opened = listOf(
+            Triple("J'habite à Paris.", "Paris", "tp-paris"),
+            Triple("Ils ont fait des paris.", "paris", "lx-pari-noun"),
+            Triple("Un aller simple pour Bordeaux.", "Bordeaux", "tp-bordeaux"),
+            Triple("Un pull bordeaux.", "bordeaux", "lx-bordeaux-adj"),
+            Triple("Il traverse la Manche.", "Manche", "tp-la-manche"),
+            Triple("La manche est trop longue.", "manche", "le-la-manche"),
+            Triple("On habite en Champagne.", "Champagne", "tp-champagne"),
+            Triple("On boit du champagne.", "champagne", "lx-champagne-noun"),
+            Triple("On habite en Bourgogne.", "Bourgogne", "tp-bourgogne"),
+            Triple("On a bu un bourgogne.", "bourgogne", "lx-bourgogne-noun"),
+            Triple("Bourgogne ou bordeaux ?", "Bourgogne", "lx-bourgogne-noun"),
+            Triple("Ils sont partis en Corse.", "Corse", "tp-corse"),
+            Triple("Mon voisin est corse.", "corse", "corse"),
+            // The « Le » of the name is in « au » and « du », but a haven keeps its card.
+            Triple("Je vais au Havre.", "Havre", "tp-le-havre"),
+            Triple("Elle vient du Havre.", "Havre", "tp-le-havre"),
+            Triple("Le Havre est un port.", "Le Havre", "tp-le-havre"),
+            Triple("Le havre est calme.", "havre", "lx-havre-noun"),
+            Triple("Elle va à La Réunion.", "La Réunion", "tp-la-reunion"),
+            Triple("La réunion commence.", "réunion", "lx-reunion-noun"),
+            Triple("Il habite à La Rochelle.", "La Rochelle", "tp-la-rochelle"),
+            Triple("Ils habitent au Lac-Saint-Jean.", "Lac-Saint-Jean", "tp-lac-saint-jean"),
+            Triple("La Côte d’Azur est en France.", "Côte d’Azur", "tp-cote-d-azur"),
+            Triple("Le pont traverse le Saint-Laurent.", "Saint-Laurent", "tp-saint-laurent"),
+            Triple("Un Corse m'a répondu.", "Corse", "corse"),
+            Triple("Champagne pour tout le monde !", "Champagne", "lx-champagne-noun"),
+            Triple("La Champagne est une région.", "Champagne", "tp-champagne"),
+            Triple("Manche longue ou courte ?", "Manche", "le-la-manche"),
+            Triple("Nice est une ville.", "Nice", "tp-nice"),
+            Triple("C'est nice !", "nice", null),
+            // A town with the name of the river. « Laurent » isn't « laurer ».
+            Triple("Elle habite à Saint-Laurent.", "Saint-Laurent", null),
+            Triple("Elle habite à Saint-Laurent.", "Laurent", null),
+            Triple("Elle habite à Laval.", "Laval", "tp-laval"),
+            Triple("L'université Laval est à Québec.", "Laval", "tp-laval"),
+            // Someone with the name of a town.
+            Triple("M. Laval est arrivé.", "Laval", null),
+            Triple("M. Champagne est arrivé.", "Champagne", null),
+            Triple("Mme Paris est arrivée.", "Paris", null),
+            Triple("Pierre Laval est arrivé.", "Laval", null),
+            // The wine and the person, though a learner gives them a capital.
+            Triple("On boit du Champagne.", "Champagne", "lx-champagne-noun"),
+            Triple("On a ouvert une bouteille de Champagne.", "Champagne", "lx-champagne-noun"),
+            Triple("Un vin de Champagne.", "Champagne", "tp-champagne"),
+            Triple("Je préfère le Bordeaux.", "Bordeaux", "lx-bordeaux-noun"),
+            Triple("Il vient de Bourgogne.", "Bourgogne", "tp-bourgogne"),
+            Triple("Ce Corse est drôle.", "Corse", "corse"),
+            Triple("Un café corse.", "corse", "corse"),
+            Triple("Le chef corse la sauce.", "corse", "lx-corser-verb"),
+            // Longer names.
+            Triple("Elle vit en Grande-Bretagne.", "Bretagne", null),
+            Triple("La Nouvelle-Écosse.", "Nouvelle-Écosse", null),
+            Triple("La Nouvelle-France.", "Nouvelle-France", null),
+            Triple("Le Nouveau-Brunswick.", "Nouveau-Brunswick", null),
+            Triple("La Nouvelle-Zélande.", "Nouvelle-Zélande", "nouvelle-zelande"),
+            Triple("On chante la Marseillaise.", "Marseillaise", null),
+            Triple("Une Marseillaise chante.", "Marseillaise", "tp-marseillais"),
+            Triple("La cuisine marseillaise.", "marseillaise", "tp-marseillais"),
+            Triple("Elle vit en Champagne-Ardenne.", "Champagne", "tp-champagne"),
+            Triple("Elle vit en Corse-du-Sud.", "Corse", "tp-corse"),
+            Triple("Une demi-manche.", "manche", "le-la-manche"),
+            Triple("Un rocher percé par la mer.", "rocher", "lx-rocher-noun"),
+            Triple("Elle vit en Colombie-Britannique.", "Colombie", null),
+            Triple("Elle vit en Colombie.", "Colombie", "colombie"),
+            // An island, and the note.
+            Triple("On va à l'île de Ré.", "Ré", null),
+            Triple("Le ré est faux.", "ré", "lx-re-noun"),
+            Triple("On voit le rocher Percé.", "rocher Percé", "tp-rocher-perce"),
+            Triple("Elle habite à Percé.", "Percé", null),
+            Triple("Les monts blancs de neige.", "monts", "lx-mont-noun"),
+            // Written another way, or typed with no capital.
+            Triple("J'habite à paris.", "paris", "tp-paris"),
+            Triple("J'habite à nice.", "nice", "tp-nice"),
+            Triple("Les bords de la seine.", "seine", "tp-seine"),
+            Triple("Un t-shirt à manche longue.", "manche", "le-la-manche"),
+            Triple("Les îles de la Madeleine.", "îles de la Madeleine", "tp-iles-de-la-madeleine"),
+            Triple("Le mont Saint-Michel est beau.", "mont Saint-Michel", "tp-mont-saint-michel"),
+            Triple("Le St-Laurent est large.", "St-Laurent", "tp-saint-laurent"),
+            Triple("Sur les Champs-Elysées.", "Champs-Elysées", "tp-champs-elysees"),
+            Triple("Sur les Champs Élysées.", "Champs Élysées", "tp-champs-elysees"),
+            Triple("Elle habite à St-Malo.", "St-Malo", "tp-saint-malo"),
+            Triple("Le Mont Saint Michel est beau.", "Mont Saint Michel", "tp-mont-saint-michel"),
+            // Other titles and first names, and what only looks like them.
+            Triple("Le Dr Laval est arrivé.", "Laval", null),
+            Triple("Dr. Laval est arrivé.", "Laval", null),
+            Triple("Le professeur Laval est arrivé.", "Laval", null),
+            Triple("Me Laval est arrivé.", "Laval", null),
+            Triple("Sophie Champagne est arrivée.", "Champagne", null),
+            Triple("Claude Champagne était compositeur.", "Champagne", null),
+            Triple("François-Philippe Champagne est arrivé.", "Champagne", null),
+            Triple("Avec Sophie, Paris est belle.", "Paris", "tp-paris"),
+            Triple("DR Congo", "Congo", "congo"),
+            // More wines, and the city after « venir de ».
+            Triple("Un vieux Bordeaux.", "Bordeaux", "lx-bordeaux-noun"),
+            Triple("Le vieux Bordeaux.", "Bordeaux", "tp-bordeaux"),
+            Triple("Du bon Champagne.", "Champagne", "lx-champagne-noun"),
+            Triple("Mon Champagne préféré.", "Champagne", "lx-champagne-noun"),
+            Triple("Deux Champagne, s'il vous plaît.", "Champagne", "lx-champagne-noun"),
+            Triple("Un peu de Bordeaux.", "Bordeaux", "lx-bordeaux-noun"),
+            Triple("Je ne viens pas de Bordeaux.", "Bordeaux", "tp-bordeaux"),
+            // « Corse » after an adjective or a verb, and « corser » with its object.
+            Triple("Un chant traditionnel corse.", "corse", "corse"),
+            Triple("Il parle corse.", "corse", "corse"),
+            Triple("La loi corse du 13 mai.", "corse", "corse"),
+            Triple("Le fromage corse le plus connu.", "corse", "corse"),
+            Triple("L'affaire se corse.", "corse", "lx-corser-verb"),
+            Triple("La sauce corse le plat.", "corse", "lx-corser-verb"),
+            Triple("Un Paris populaire.", "Paris", "tp-paris"),
+            Triple("Elle est Argentine.", "Argentine", "lx-argentin-adj"),
+            Triple("Dijon (Bourgogne)", "Bourgogne", "tp-bourgogne"),
+            Triple("La Nouvelle-Bretagne.", "Bretagne", null),
+            Triple("Le vignoble de Lavaux.", "Lavaux", null),
+            // All in capitals.
+            Triple("LA RÉUNION COMMENCE.", "RÉUNION", "lx-reunion-noun"),
+            Triple("L'ÎLE DE LA RÉUNION.", "LA RÉUNION", "tp-la-reunion"),
+            Triple("LA PREMIÈRE MANCHE.", "MANCHE", "le-la-manche"),
+            Triple("UN MAGNUM DE CHAMPAGNE.", "CHAMPAGNE", "lx-champagne-noun"),
+            Triple("ELLE VIT EN CHAMPAGNE.", "CHAMPAGNE", "tp-champagne"),
+            Triple("ELLE VIT À PARIS.", "PARIS", "tp-paris"),
+        )
+        assertEquals(opened, opened.map { (text, word, _) -> Triple(text, word, id(text, word)) })
+    }
+
     /** « À coup de » and « à coups de » are one card, whichever a text has. */
     @Test
     fun aPhraseWrittenAnotherWayOpensTheSameCard() {
@@ -2185,6 +2367,18 @@ class WordMarkerTest {
         assertEquals("lx-sac-noun", apart["sac"])
         assertEquals("lx-machine-noun", apart["machine"])
         assertTrue(marker.tappable("Je l'ai vu quelque part.").any { it.word?.id == "grammar:quelque part" })
+    }
+
+    @Test
+    fun aHeroineIsNoDrug() {
+        val marker = bundledMarker()
+        fun opened(text: String) = marker.tappable(text).first { text.substring(it.start, it.end).lowercase().startsWith("héroïne") }.word?.id
+        for (text in listOf("Non, c'est son héroïne.", "L'héroïne déplace les objets par télékinésie.", "C'est l'héroïne du film.", "Les héroïnes du roman sont sœurs.")) {
+            assertEquals("lx-heros-noun", opened(text), text)
+        }
+        for (text in listOf("Il a arrêté l'héroïne il y a dix ans.", "Il est accro à l'héroïne.", "La police a trouvé dix kilos d'héroïne.", "l'héroïne")) {
+            assertEquals("heroine-drug", opened(text), text)
+        }
     }
 
     @Test

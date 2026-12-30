@@ -25,8 +25,8 @@ import org.junit.Test
 class StoredNamesTest {
     @Test
     fun preferenceStores() = assertEquals(
-        listOf("triage", "conjugation_practice", "phrase_practice", "last_activity", "reading_positions", "gender_practice", "waiting_texts", "told", "looked_up", "form_drafts"),
-        listOf(AppData.TRIAGE, AppData.CONJUGATION, AppData.PHRASES, AppData.LAST_ACTIVITY, AppData.READING_POSITIONS, AppData.GENDER, AppData.WAITING_TEXTS, AppData.TOLD, AppData.LOOKED_UP, AppData.FORM_DRAFTS),
+        listOf("triage", "conjugation_practice", "phrase_practice", "last_activity", "reading_positions", "gender_practice", "small_words_practice", "waiting_texts", "told", "looked_up", "form_drafts"),
+        listOf(AppData.TRIAGE, AppData.CONJUGATION, AppData.PHRASES, AppData.LAST_ACTIVITY, AppData.READING_POSITIONS, AppData.GENDER, AppData.SMALL_WORDS, AppData.WAITING_TEXTS, AppData.TOLD, AppData.LOOKED_UP, AppData.FORM_DRAFTS),
     )
 
     @Test
@@ -84,7 +84,7 @@ class StoredNamesTest {
 
     @Test
     fun trainers() {
-        assertEquals(listOf("Conjugation", "Gender", "Expressions", "Constructions", "LinkingWords", "Mistakes"), Trainer.entries.map { it.name })
+        assertEquals(listOf("Conjugation", "Gender", "SmallWords", "Expressions", "Constructions", "LinkingWords", "Mistakes"), Trainer.entries.map { it.name })
         assertEquals(listOf("Infinite", "Round", "Endings"), GenderPractice.entries.map { it.name })
         assertEquals("Conjugation=8/10@20444;Gender=17/20@20440", TrainerResults.encode(mapOf(Trainer.Gender to TrainerResult(17, 20, 20440), Trainer.Conjugation to TrainerResult(8, 10, 20444))))
     }
@@ -96,7 +96,7 @@ class StoredNamesTest {
         assertEquals(listOf("Never", "WhenShown", "AfterReveal"), Autoplay.entries.map { it.name })
         assertEquals(listOf("FollowRegion", "France", "Quebec"), VoiceAccent.entries.map { it.name })
         assertEquals(listOf("System", "Light", "Dark"), ThemeMode.entries.map { it.name })
-        assertEquals(listOf("ByLevel", "Random"), NewCardOrder.entries.map { it.name })
+        assertEquals(listOf("ByLevel", "ByFrequency", "Random"), NewCardOrder.entries.map { it.name })
         assertEquals(listOf("Serif", "Sans"), CardFont.entries.map { it.name })
         assertEquals(listOf("Quick", "Normal", "Relaxed"), AnimationSpeed.entries.map { it.name })
         assertEquals(
@@ -108,20 +108,21 @@ class StoredNamesTest {
     @Test
     fun activityCounts() {
         assertEquals(
-            listOf("gender_right", "mistake_drills", "situation_drills", "conjugation_right", "expressions_right", "constructions_right", "linking_right"),
+            listOf("gender_right", "mistake_drills", "situation_drills", "conjugation_right", "expressions_right", "constructions_right", "linking_right", "small_words_right"),
             ActivityProgress.toCounts(ActivityProgress.State()).keys.toList(),
         )
         assertEquals("goal_checked", ActivityProgress.GOAL_CHECKED)
         assertEquals("rest_checked", ActivityProgress.REST_CHECKED)
         assertEquals("cards_split", ActivityProgress.CARDS_SPLIT)
         assertEquals("asks_raised", ActivityProgress.ASKS_RAISED)
+        assertEquals("small_words_known", ActivityProgress.SMALL_WORDS_KNOWN)
         assertEquals("pairs_split", ActivityProgress.PAIRS_SPLIT)
         assertEquals("restored", ActivityProgress.RESTORED)
     }
 
     @Test
     fun lastActivities() = assertEquals(
-        listOf("Gender", "Topic", "Lesson", "Reading", "Conjugation", "Situation", "Mistake", "Phrases"),
+        listOf("Gender", "Topic", "Lesson", "Reading", "Conjugation", "Situation", "Mistake", "Phrases", "SmallWords"),
         ActivityKind.entries.map { it.name },
     )
 }

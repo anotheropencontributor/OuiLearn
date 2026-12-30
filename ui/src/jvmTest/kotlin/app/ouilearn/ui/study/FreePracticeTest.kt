@@ -169,25 +169,25 @@ class FreePracticeTest {
         }
         val deck = DeckRepository(db, settings, ContentRepository(NoAssets), full)
         val practice = main.model(StudyViewModel(deck, MutableStateFlow(true), settings, NoSounds, NoSpeech, StatsRepository(db, settings), StudyRepository(db), words = listOf("w1", "w2")))
-        practice.settled { it.card != null }
+        val first = practice.settled { it.card != null }.card!!.entryId
         practice.saveNote("au marché")
         practice.reveal()
         practice.grade(Rating.Again)
         practice.reveal()
         practice.grade(Rating.Good)
-        assertEquals("w1", practice.state.value.card!!.entryId)
+        assertEquals(first, practice.state.value.card!!.entryId)
         aMoment()
         assertEquals("au marché", practice.state.value.note)
         val shown = mutableSetOf<String?>()
         val watching = launch { practice.state.collect { shown += it.note } }
         room.complete(Unit)
-        withTimeout(30_000) { while (deck.notesFor(listOf("w1"))["w1"] != "au marché") delay(20) }
+        withTimeout(30_000) { while (deck.notesFor(listOf(first))[first] != "au marché") delay(20) }
         aMoment()
         watching.cancelAndJoin()
         assertEquals("the note stays while it goes from waiting to saved", setOf<String?>("au marché"), shown)
     }
 
-    /** Practise these on Progress: the words asked for, in their order, whatever their state. */
+    /** Practise these on Progress: the words asked for, shuffled, whatever their state. */
     @Test
     fun chosenWordsArePractisedWithoutReviews() = runBlocking(Dispatchers.Main) {
         StudyRepository(db).setFlag("w2", Flag.Ignored, settings.current())
@@ -197,14 +197,16 @@ class FreePracticeTest {
         practice.settled { it.card != null }
         assertTrue(practice.state.value.practice)
         assertEquals(2, practice.state.value.remaining)
-        assertEquals("w5", practice.state.value.card!!.entryId)
+        val asked = mutableSetOf<String>()
         repeat(2) {
+            asked += practice.state.value.card!!.entryId
             val token = practice.state.value.cardToken
             practice.reveal()
             practice.grade(Rating.Good)
             practice.settled { s -> s.finished || s.cardToken != token }
         }
         assertTrue(practice.state.value.finished)
+        assertEquals(setOf("w3", "w5"), asked)
         assertEquals(before, db.cards().touched())
         assertEquals(0, practised)
         // They end there, and don't run on into the day's cards.

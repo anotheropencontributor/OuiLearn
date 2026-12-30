@@ -12,6 +12,7 @@
 package app.ouilearn.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -31,6 +32,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.Dp
@@ -70,8 +72,10 @@ fun NotePanel(
     content: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
     val note = stringResource(Res.string.note_label)
-    val buttons = onListen != null || pin != null
     val more = content != null || source != null || under != null
+    val buttons = onListen != null || pin != null
+    // The buttons are taller than one line of French, which would otherwise stand further from what it means than two do.
+    val beside = Modifier.reaching(ONE_LINE.takeIf { more })
     val body: @Composable () -> Unit = {
         Column {
             Row(Modifier.padding(start = Spacing.l, end = if (buttons) Spacing.xs else Spacing.l), verticalAlignment = Alignment.Top) {
@@ -83,10 +87,10 @@ fun NotePanel(
                 onListen?.let { listen ->
                     val label = stringResource(Res.string.action_listen)
                     Tip(label) {
-                        IconButton(onClick = listen) { Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = label, tint = MaterialTheme.colorScheme.primary) }
+                        IconButton(onClick = listen, modifier = beside) { Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = label, tint = MaterialTheme.colorScheme.primary) }
                     }
                 }
-                pin?.invoke()
+                if (pin != null) Box(beside) { pin() }
             }
             if (more) {
                 // Under the buttons and not beside them, where a phone would leave it a narrow column.
@@ -110,3 +114,12 @@ fun NotePanel(
         Surface(onClick, whole, shape = shape, color = color, contentColor = ink, border = panelOutline(), content = body)
     }
 }
+
+/** Reports no more than [height] and is drawn over what comes under it. */
+private fun Modifier.reaching(height: Dp?): Modifier = if (height == null) this else layout { measurable, constraints ->
+    val placeable = measurable.measure(constraints.copy(minHeight = 0))
+    layout(placeable.width, minOf(placeable.height, height.roundToPx())) { placeable.place(0, 0) }
+}
+
+/** The room over a line of French and the line itself. */
+private val ONE_LINE = 36.dp

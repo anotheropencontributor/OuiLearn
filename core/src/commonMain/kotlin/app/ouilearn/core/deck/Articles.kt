@@ -77,9 +77,11 @@ object Articles {
     /**
      * A noun French uses with no article: « en août », « il est minuit », « virer à tribord », « jouer à
      * cache-cache », « sur internet », « à Pâques », « en Haïti ». A noun that only lives in a phrase
-     * without one, such as « en vrac » or « sans encombre », is here too.
+     * without one, such as « en vrac » or « sans encombre », is here too, and so is the name of a town,
+     * which has no settled gender: « Paris », « Le Havre ».
      */
-    fun takesNone(entry: Entry): Boolean = entry.id in NO_ARTICLE
+    fun takesNone(entry: Entry): Boolean =
+        entry.id in NO_ARTICLE || (entry.gender == null && isNoun(entry) && isName(entry.term))
 
     /** Food, drinks, and materials, which French mostly has some of: « du pain », « de la laine », « de l'or ». */
     fun takesPartitive(entry: Entry): Boolean = isNoun(entry) && entry.id in NounsWithoutUn.WITH_DU
@@ -103,6 +105,7 @@ object Articles {
 
     private val MAINLY_DEFINITE = setOf(
         "tp-president-republique",
+        "tp-mont-blanc", "tp-mont-royal", "tp-tour-eiffel", "tp-rocher-perce", "tp-ile-d-orleans", "tp-plaines-d-abraham",
         "tp-la-gauche",
         "tp-la-droite",
         "tp-urgences",
@@ -113,7 +116,7 @@ object Articles {
         "tp-echecs",
         "web",
         "jour-de-l-an", "fete-nationale", "fete-des-meres", "fete-des-peres", "pere-noel",
-        "eau-du-robinet",
+        "eau-du-robinet", "pays-de-galles",
         "lx-nord-noun", "lx-sud-noun", "lx-est-noun", "lx-ouest-noun",
         "lx-nord-est-noun", "lx-nord-ouest-noun", "lx-sud-est-noun", "lx-sud-ouest-noun",
         "lx-occident-noun", "ponant",
@@ -203,8 +206,12 @@ object Articles {
         "lx-babord-noun", "lx-tribord-noun",
         "lx-cache-cache-noun", "lx-colin-maillard-noun",
         "lx-internet-noun",
+        // « Bonjour, madame. » A lady is « une dame ». « Une madame » is familiar.
+        "lx-madame-noun", "lx-mademoiselle-noun",
         "paques", "halloween",
-        "haiti",
+        "antigua-et-barbuda", "bahrein", "chypre", "cuba", "djibouti", "haiti", "israel", "kiribati", "madagascar", "malte",
+        "maurice", "monaco", "nauru", "oman", "saint-kitts-et-nevis", "saint-marin", "saint-vincent-et-les-grenadines",
+        "sainte-lucie", "sao-tome-et-principe", "singapour", "taiwan", "trinite-et-tobago",
         "lx-antan-noun",
         "lx-berne-noun",
         "lx-cesse-noun",
@@ -262,7 +269,7 @@ object Articles {
         "hémoglobine", "héparine", "héroïsme", "hérédité", "hétérosexualité", "hôtellerie",
     )
 
-    private fun isNoun(entry: Entry): Boolean = when (entry.pos) {
+    internal fun isNoun(entry: Entry): Boolean = when (entry.pos) {
         "nom", "abréviation" -> true
         null -> entry.type == EntryType.Word
         else -> false

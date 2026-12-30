@@ -15,12 +15,17 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
@@ -37,6 +42,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import app.ouilearn.ui.platform.commandIsMeta
+import app.ouilearn.ui.platform.hasHardwareKeyboard
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.key_cmd
 import app.ouilearn.ui.res.key_ctrl
@@ -101,6 +107,19 @@ fun Modifier.tabLeavesField(): Modifier {
     return onPreviewKeyEvent { event ->
         (event.key == Key.Tab && event.isPlainPress()).also { if (it) focus.moveFocus(if (event.isShiftPressed) FocusDirection.Previous else FocusDirection.Next) }
     }
+}
+
+/** With a keyboard, the cursor goes into this field as the page opens, [wanted] it is there to be written or pasted in straight away. */
+@Composable
+fun Modifier.focusedWithKeyboard(wanted: Boolean = true): Modifier {
+    val field = remember { FocusRequester() }
+    val keyboard = hasHardwareKeyboard()
+    LaunchedEffect(Unit) {
+        if (!keyboard || !wanted) return@LaunchedEffect
+        withFrameNanos {}
+        val _ = runCatching { field.requestFocus() }
+    }
+    return focusRequester(field)
 }
 
 /**

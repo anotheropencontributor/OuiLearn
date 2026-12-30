@@ -1270,7 +1270,7 @@ LESSONS = [
                     [
                         ("C'est juste une tache, n'en fais pas tout un fromage.", "It's just a stain, don't make a fuss about it."),
                         ("Tu veux 100 euros, moi 60 : coupons la poire en deux.", "You want 100 euros, I want 60: let's meet halfway."),
-                        ("J'ai passé une nuit blanche à réviser.", "I stayed up all night revising."),
+                        ("J'ai passé une nuit blanche à réviser.", "I stayed up all night studying."),
                         ("Arrête de broyer du noir, sortons un peu.", "Stop moping, let's go out."),
                     ]),
             section("Small words that make it flow", "Les petits mots qui lient la phrase",

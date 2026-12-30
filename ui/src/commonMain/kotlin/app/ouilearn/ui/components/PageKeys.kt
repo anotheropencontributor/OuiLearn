@@ -178,6 +178,17 @@ class PageKeys {
     internal var fresh = false
         private set
 
+    /**
+     * Whether what has the focus may have it from a click, which shows no frame. Such a button keeps the arrows
+     * and Shift F10, but Space and Enter are the page's first, as they are for anyone who sees nothing selected.
+     */
+    private var fromClick = false
+
+    /** Something was given the focus for the keyboard, though a click came before, and keeps Space and Enter. */
+    internal fun focusGiven() {
+        fromClick = false
+    }
+
     /** Whether nothing on the page has the focus, so that the app's root holds it. */
     var idle = false
 
@@ -261,8 +272,8 @@ class PageKeys {
         private set
 
     /**
-     * Whether the last key is Enter or Space, still held down. The press that checks an answer must not
-     * go on to the next question as well. A release can be missed, when the window loses the keyboard,
+     * Whether the last key is Enter, Space, or the T of [ShortcutAction.TypeAnswers], still held down. The press that
+     * checks an answer must not go on to the next question as well, nor the one that turns typing on turn it off again. A release can be missed, when the window loses the keyboard,
      * so a press after a pause is a new one.
      */
     internal var repeats = false
@@ -270,9 +281,9 @@ class PageKeys {
     private var held: Key? = null
     private var heldAt = TimeSource.Monotonic.markNow()
 
-    /** Notes each key before anything uses it. */
-    val watch: Modifier = Modifier.onPreviewKeyEvent { event ->
-        if (event.key == Key.Enter || event.key == Key.NumPadEnter || event.key == Key.Spacebar) {
+    /** Notes whether [event] is an Enter, a Space, or a T that is still held down. A window over the page calls it too, as its keys don't pass here. */
+    internal fun noteHeld(event: KeyEvent) {
+        if (event.key == Key.Enter || event.key == Key.NumPadEnter || event.key == Key.Spacebar || event.key == Key.T) {
             val down = event.type == KeyEventType.KeyDown
             repeats = down && event.key == held && heldAt.elapsedNow() < LONGEST_REPEAT
             held = event.key.takeIf { down }
@@ -280,6 +291,11 @@ class PageKeys {
         } else {
             repeats = false
         }
+    }
+
+    /** Notes each key before anything uses it. */
+    val watch: Modifier = Modifier.onPreviewKeyEvent { event ->
+        noteHeld(event)
         leaves = event.type == KeyEventType.KeyDown && (event.key == Key.Back || event.key == Key.Escape)
         if (event.type == KeyEventType.KeyDown) {
             presses++
@@ -289,8 +305,18 @@ class PageKeys {
                 byKeys = true
                 if (event.arrow() != null) useKeyboard(true)
             }
+            if (tabbed || event.arrow() != null || event.key == Key.F6) fromClick = false
         }
-        false
+        event.isNextKey() && !repeats && fromClick && selected() != null && pageTakes(event)
+    }
+
+    /** Offers [event] to the page before what was clicked, which lets go of the focus if the page has a use for it. */
+    private fun pageTakes(event: KeyEvent): Boolean {
+        val clicked = front?.focused()
+        if (!dispatch(event)) return false
+        letGoOf = clicked
+        letGo()
+        return true
     }
 
     internal fun add(area: PageKeyArea) { areas.add(area) }
@@ -322,6 +348,7 @@ class PageKeys {
                     // Before the press lands: what takes the focus from it shows that only with a keyboard in use.
                     if (byKeys) useKeyboard(false)
                     byKeys = false
+                    fromClick = true
                     presses++
                     letGoOf = null
                     val at = event.changes.firstOrNull()?.position ?: continue

@@ -18,9 +18,12 @@ import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.AutoStories
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Category
+import androidx.compose.material.icons.outlined.Celebration
 import androidx.compose.material.icons.outlined.Checklist
+import androidx.compose.material.icons.outlined.ContentPaste
 import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.outlined.ErrorOutline
+import androidx.compose.material.icons.outlined.EventRepeat
 import androidx.compose.material.icons.outlined.Extension
 import androidx.compose.material.icons.outlined.FilterList
 import androidx.compose.material.icons.outlined.FitnessCenter
@@ -29,9 +32,9 @@ import androidx.compose.material.icons.outlined.Headphones
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Insights
+import androidx.compose.material.icons.outlined.JoinInner
 import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material.icons.outlined.QuestionAnswer
-import androidx.compose.material.icons.outlined.EventRepeat
 import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Share
@@ -45,6 +48,7 @@ import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.search.SearchPlace
 import app.ouilearn.ui.AboutRoute
 import app.ouilearn.ui.ConjugationRoute
+import app.ouilearn.ui.CultureRoute
 import app.ouilearn.ui.EditRoute
 import app.ouilearn.ui.GenderRoute
 import app.ouilearn.ui.GrammarRoute
@@ -55,9 +59,11 @@ import app.ouilearn.ui.NotesRoute
 import app.ouilearn.ui.PhraseRoute
 import app.ouilearn.ui.PractiseRoute
 import app.ouilearn.ui.ProgressPartRoute
+import app.ouilearn.ui.RoutineGetRoute
 import app.ouilearn.ui.RoutineRoute
 import app.ouilearn.ui.ShareProgressRoute
 import app.ouilearn.ui.SituationsRoute
+import app.ouilearn.ui.SmallWordsRoute
 import app.ouilearn.ui.TAB_PROGRESS
 import app.ouilearn.ui.TAB_SETTINGS
 import app.ouilearn.ui.TAB_TODAY
@@ -79,6 +85,8 @@ import app.ouilearn.ui.res.browse_my_cards
 import app.ouilearn.ui.res.browse_notes_line
 import app.ouilearn.ui.res.browse_situations_line
 import app.ouilearn.ui.res.conj_title
+import app.ouilearn.ui.res.culture_line
+import app.ouilearn.ui.res.culture_title
 import app.ouilearn.ui.res.family_proverbs
 import app.ouilearn.ui.res.gender_title
 import app.ouilearn.ui.res.grammar_title
@@ -104,7 +112,10 @@ import app.ouilearn.ui.res.practice_listen_line
 import app.ouilearn.ui.res.practice_mistakes_line
 import app.ouilearn.ui.res.practice_situations
 import app.ouilearn.ui.res.practice_situations_line
+import app.ouilearn.ui.res.practice_small_words_line
 import app.ouilearn.ui.res.progress_history
+import app.ouilearn.ui.res.routine_paste
+import app.ouilearn.ui.res.routine_paste_line
 import app.ouilearn.ui.res.routine_screen_title
 import app.ouilearn.ui.res.sayit_tab_lessons
 import app.ouilearn.ui.res.sayit_tab_practice
@@ -112,6 +123,7 @@ import app.ouilearn.ui.res.sayit_tab_reading
 import app.ouilearn.ui.res.sayit_tab_situations
 import app.ouilearn.ui.res.search_expressions
 import app.ouilearn.ui.res.share_title
+import app.ouilearn.ui.res.small_words_title
 import app.ouilearn.ui.res.topics_title
 import app.ouilearn.ui.res.triage_title
 import app.ouilearn.ui.stats.ProgressPart
@@ -126,6 +138,7 @@ class PlaceLook(val icon: ImageVector, val title: StringResource, val line: Stri
 val SearchPlace.look: PlaceLook
     get() = when (this) {
         SearchPlace.Gender -> PlaceLook(Icons.Outlined.SwapHoriz, Res.string.gender_title, Res.string.practice_gender_line, GenderRoute)
+        SearchPlace.SmallWords -> PlaceLook(Icons.Outlined.JoinInner, Res.string.small_words_title, Res.string.practice_small_words_line, SmallWordsRoute)
         SearchPlace.Conjugation -> PlaceLook(Icons.Outlined.Translate, Res.string.conj_title, Res.string.practice_conjugation_line, ConjugationRoute())
         SearchPlace.Mistakes -> PlaceLook(Icons.Outlined.ErrorOutline, Res.string.mistakes_title, Res.string.practice_mistakes_line, MistakesRoute)
         SearchPlace.Expressions ->
@@ -139,6 +152,7 @@ val SearchPlace.look: PlaceLook
         SearchPlace.Today -> PlaceLook(Icons.Outlined.WbSunny, Res.string.nav_today, null, TAB_TODAY)
         SearchPlace.Lessons -> PlaceLook(Icons.Outlined.School, Res.string.sayit_tab_lessons, null, LearnSection.Lessons)
         SearchPlace.Reading -> PlaceLook(Icons.Outlined.AutoStories, Res.string.sayit_tab_reading, null, LearnSection.Reading)
+        SearchPlace.Culture -> PlaceLook(Icons.Outlined.Celebration, Res.string.culture_title, Res.string.culture_line, CultureRoute)
         SearchPlace.Practice -> PlaceLook(Icons.Outlined.FitnessCenter, Res.string.sayit_tab_practice, null, LearnSection.Practice)
         SearchPlace.Topics -> PlaceLook(Icons.Outlined.Category, Res.string.topics_title, null, TopicsRoute)
         SearchPlace.Grammar -> PlaceLook(Icons.Outlined.Spellcheck, Res.string.grammar_title, Res.string.browse_grammar_line, GrammarRoute)
@@ -159,6 +173,7 @@ val SearchPlace.look: PlaceLook
             PlaceLook(Icons.Outlined.CalendarMonth, Res.string.progress_history, null, ProgressPartRoute(ProgressPart.History.name))
         SearchPlace.Share -> PlaceLook(Icons.Outlined.Share, Res.string.share_title, null, ShareProgressRoute)
         SearchPlace.Routine -> PlaceLook(Icons.Outlined.EventRepeat, Res.string.routine_screen_title, null, RoutineRoute)
+        SearchPlace.PasteRoutine -> PlaceLook(Icons.Outlined.ContentPaste, Res.string.routine_paste, Res.string.routine_paste_line, RoutineGetRoute())
         SearchPlace.Settings -> PlaceLook(Icons.Outlined.Settings, Res.string.nav_settings, null, TAB_SETTINGS)
         SearchPlace.About -> PlaceLook(Icons.Outlined.Info, Res.string.about_title, null, AboutRoute)
     }

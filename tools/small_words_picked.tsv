@@ -1,0 +1,167 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Written for OuiLearn and licensed CC BY-SA 4.0, like the decks it goes into (docs/LICENSING.md).
+
+# What a small word is for, shown to a learner who picked it where another was right. It has to be true whatever
+# the sentence was. The column for names the right answers, or the reasons, it is shown for, where it isn't all of them. In the group order the word is
+# the wrong tile, and for can also name whole sentences. A note for the sentence itself comes before one for its reason.
+# group	word	for	english	french
+
+countries-in	en		En is for a feminine country, or one that starts with a vowel sound: en Italie, en Iran.	En va avec un pays féminin, ou qui commence par un son de voyelle : en Italie, en Iran.
+countries-in	au		Au is for a masculine country that starts with a consonant: au Canada.	Au va avec un pays masculin qui commence par une consonne : au Canada.
+countries-in	aux		Aux is for a plural country: aux États-Unis.	Aux va avec un pays au pluriel : aux États-Unis.
+countries-in	à		À is for a country with no article: à Cuba.	À va avec un pays sans article : à Cuba.
+countries-in	à la		À la is for a few islands: à la Barbade.	À la va avec quelques îles : à la Barbade.
+countries-from	du		Du is for a masculine country that starts with a consonant: du Canada.	Du va avec un pays masculin qui commence par une consonne : du Canada.
+countries-from	des		Des is for a plural country: des États-Unis.	Des va avec un pays au pluriel : des États-Unis.
+countries-from	de		De alone is for a feminine country, or one with no article: de France, de Cuba.	De tout seul va avec un pays féminin, ou sans article : de France, de Cuba.
+countries-from	d'		D' is de before a vowel sound: d'Italie.	D' remplace de devant un son de voyelle : d'Italie.
+countries-from	de la		De la is for a few islands and republics: de la Barbade.	De la va avec quelques îles et républiques : de la Barbade.
+
+du-de	du	de la, de l', des	Du goes before a masculine noun that starts with a consonant: du pain.	Du va devant un nom masculin qui commence par une consonne : du pain.
+du-de	de la	du, de l', des	De la goes before a feminine noun that starts with a consonant: de la soupe.	De la va devant un nom féminin qui commence par une consonne : de la soupe.
+du-de	de l'	du, de la, des	De l' goes before a singular noun that starts with a vowel sound: de l'eau.	De l' va devant un nom singulier qui commence par un son de voyelle : de l'eau.
+du-de	des	du, de la, de l'	Des goes before a plural noun: des pommes.	Des va devant un nom au pluriel : des pommes.
+du-de	de	du, de la, de l', des	De alone comes after a negative or a quantity: pas de pain, un kilo de pommes.	De tout seul vient après une négation ou une quantité : pas de pain, un kilo de pommes.
+du-de	d'	du, de la, de l', des	D' comes after a negative or a quantity: pas d'eau, un verre d'eau.	D' vient après une négation ou une quantité : pas d'eau, un verre d'eau.
+
+me-te-se	me		Me goes with je: je me lève.	Me va avec je : je me lève.
+me-te-se	te		Te goes with tu: tu te lèves.	Te va avec tu : tu te lèves.
+me-te-se	se		Se goes with il, elle, on, ils, and elles: elle se lève.	Se va avec il, elle, on, ils et elles : elle se lève.
+me-te-se	nous		Nous goes with the subject nous: nous nous levons.	Nous va avec le sujet nous : nous nous levons.
+me-te-se	vous		Vous goes with the subject vous: vous vous levez.	Vous va avec le sujet vous : vous vous levez.
+
+quel	quel		Quel is masculine singular: quel jour.	Quel est au masculin singulier : quel jour.
+quel	quelle		Quelle is feminine singular: quelle heure.	Quelle est au féminin singulier : quelle heure.
+quel	quels		Quels is masculine plural: quels livres.	Quels est au masculin pluriel : quels livres.
+quel	quelles		Quelles is feminine plural: quelles villes.	Quelles est au féminin pluriel : quelles villes.
+
+ce-cet	ce	cet, cette, ces	Ce goes before a masculine noun that starts with a consonant: ce livre.	Ce va devant un nom masculin qui commence par une consonne : ce livre.
+ce-cet	ce	ça, cela	Ce comes before a noun or être. With other verbs it is ça: ça marche.	Ce vient devant un nom ou devant être. Avec un autre verbe, on dit ça : ça marche.
+ce-cet	ce	se	Ce points to something: ce matin. In elle se lève, the pronoun is se.	Ce montre quelque chose : ce matin. Dans elle se lève, le pronom est se.
+ce-cet	se	ce	Se goes with a verb: elle se lève.	Se va avec un verbe : elle se lève.
+ce-cet	cet		Cet goes before a masculine noun that starts with a vowel sound: cet homme.	Cet va devant un nom masculin qui commence par un son de voyelle : cet homme.
+ce-cet	cette		Cette goes before a feminine singular noun: cette ville.	Cette va devant un nom féminin singulier : cette ville.
+ce-cet	ces	ce, cet, cette	Ces goes before a plural noun: ces livres.	Ces va devant un nom au pluriel : ces livres.
+ce-cet	ces	ses, s'est, c'est	Ces points to several things: ces livres, these books.	Ces montre plusieurs choses : ces livres, ceux qui sont là.
+ce-cet	ses		Ses is his, her, or its, before a plural noun: ses livres.	Ses indique à qui sont plusieurs choses : ses livres, les siens.
+ce-cet	c'est		C'est comes before a noun with its article or mon, or speaks of something in general: c'est mon frère, c'est beau.	C'est vient devant un nom et son déterminant, ou parle de quelque chose en général : c'est mon frère, c'est beau.
+ce-cet	s'est		S'est belongs to a verb such as se lever: elle s'est levée.	S'est fait partie d'un verbe comme se lever : elle s'est levée.
+ce-cet	il est		Il est takes an adjective, or a job with no article: il est grand, il est médecin.	Il est va avec un adjectif, ou un métier sans article : il est grand, il est médecin.
+ce-cet	elle est		Elle est takes an adjective, or a job with no article: elle est grande, elle est médecin.	Elle est va avec un adjectif, ou un métier sans article : elle est grande, elle est médecin.
+ce-cet	celui		Celui stands for a masculine singular noun: ce train et celui de midi.	Celui remplace un nom masculin singulier : ce train et celui de midi.
+ce-cet	celle		Celle stands for a feminine singular noun: ma voiture et celle de Paul.	Celle remplace un nom féminin singulier : ma voiture et celle de Paul.
+ce-cet	ceux		Ceux stands for a masculine plural noun: mes livres et ceux de Paul.	Ceux remplace un nom masculin pluriel : mes livres et ceux de Paul.
+ce-cet	celles		Celles stands for a feminine plural noun: mes clés et celles de Paul.	Celles remplace un nom féminin pluriel : mes clés et celles de Paul.
+
+le-lui	le		Le stands for someone or something masculine, with no à: voir Paul, je le vois.	Le remplace une personne ou une chose au masculin, sans à : voir Paul, je le vois.
+le-lui	la		La stands for someone or something feminine, with no à: voir Marie, je la vois.	La remplace une personne ou une chose au féminin, sans à : voir Marie, je la vois.
+le-lui	l'		L' stands for one person or thing, with no à: aider Paul, je l'aide.	L' remplace une personne ou une chose, sans à : aider Paul, je l'aide.
+le-lui	les		Les stands for several people or things, with no à: voir mes amis, je les vois.	Les remplace plusieurs personnes ou choses, sans à : voir mes amis, je les vois.
+le-lui	lui		Lui stands for à and one person: parler à Paul, je lui parle.	Lui remplace à et une personne : parler à Paul, je lui parle.
+le-lui	leur		Leur stands for à and several people: parler à mes amis, je leur parle.	Leur remplace à et plusieurs personnes : parler à mes amis, je leur parle.
+
+y-en	y		Y stands for a place, or for à and a thing: je vais à Lyon, j'y vais.	Y remplace un lieu, ou à et une chose : je vais à Lyon, j'y vais.
+y-en	en		En stands for de and what follows, or for what is counted: j'ai deux chats, j'en ai deux.	En remplace de et ce qui suit, ou ce que l'on compte : j'ai deux chats, j'en ai deux.
+
+a-de	à		À follows verbs such as commencer, apprendre, and aider: apprendre à lire.	À suit des verbes comme commencer, apprendre et aider : apprendre à lire.
+a-de	de		De follows verbs such as décider, essayer, and oublier: décider de partir.	De suit des verbes comme décider, essayer et oublier : décider de partir.
+a-de	-		No small word follows verbs such as vouloir, pouvoir, and aimer: vouloir partir.	Aucun petit mot ne suit des verbes comme vouloir, pouvoir et aimer : vouloir partir.
+
+qui-que	qui		Qui is the subject of the verb after it: le train qui arrive.	Qui est le sujet du verbe qui suit : le train qui arrive.
+qui-que	que		Que is the object of the verb, which has a subject of its own: le livre que je lis.	Que est le complément du verbe, qui a son propre sujet : le livre que je lis.
+qui-que	dont		Dont stands for de and a noun: parler de ce film, le film dont je parle.	Dont remplace de et un nom : parler de ce film, le film dont je parle.
+qui-que	où		Où is for a place or a time: la ville où j'habite, le jour où je pars.	Où va avec un lieu ou un moment : la ville où j'habite, le jour où je pars.
+
+lequel	lequel		Lequel is masculine singular.	Lequel est au masculin singulier.
+lequel	laquelle		Laquelle is feminine singular.	Laquelle est au féminin singulier.
+lequel	lesquels		Lesquels is masculine plural.	Lesquels est au masculin pluriel.
+lequel	lesquelles		Lesquelles is feminine plural.	Lesquelles est au féminin pluriel.
+lequel	qui		After a preposition, qui is only for people: l'ami avec qui je parle.	Après une préposition, qui ne va qu'avec des personnes : l'ami avec qui je parle.
+lequel	auquel		Auquel is à and lequel, masculine singular.	Auquel réunit à et lequel, au masculin singulier.
+lequel	à laquelle		À laquelle is feminine singular.	À laquelle est au féminin singulier.
+lequel	auxquels		Auxquels is à and lesquels, masculine plural.	Auxquels réunit à et lesquels, au masculin pluriel.
+lequel	auxquelles		Auxquelles is à and lesquelles, feminine plural.	Auxquelles réunit à et lesquelles, au féminin pluriel.
+lequel	à qui		À qui is only for people: l'ami à qui j'écris.	À qui ne va qu'avec des personnes : l'ami à qui j'écris.
+lequel	duquel		Duquel is de and lequel, masculine singular.	Duquel réunit de et lequel, au masculin singulier.
+lequel	de laquelle		De laquelle is feminine singular.	De laquelle est au féminin singulier.
+lequel	desquels		Desquels is de and lesquels, masculine plural.	Desquels réunit de et lesquels, au masculin pluriel.
+lequel	desquelles		Desquelles is de and lesquelles, feminine plural.	Desquelles réunit de et lesquelles, au féminin pluriel.
+lequel	dont		Dont doesn't go with a preposition such as à côté de or au bout de.	Dont ne va pas avec une préposition comme à côté de ou au bout de.
+
+ce-qui	ce qui		Ce qui is the subject of the verb after it: ce qui compte.	Ce qui est le sujet du verbe qui suit : ce qui compte.
+ce-qui	ce que		Ce que is the object of the verb, which has a subject of its own: ce que je veux.	Ce que est le complément du verbe, qui a son propre sujet : ce que je veux.
+ce-qui	ce dont		Ce dont stands for de and a thing: avoir besoin de, ce dont j'ai besoin.	Ce dont remplace de et une chose : avoir besoin de, ce dont j'ai besoin.
+
+bon-bien	bon	bonne, bons, bonnes	Bon is masculine singular: un bon café.	Bon est au masculin singulier : un bon café.
+bon-bien	bon	bien	Bon describes a noun: un bon café.	Bon décrit un nom : un bon café.
+bon-bien	bon	mieux, meilleur	Bon is good. More than bon is meilleur.	Bon n'exprime pas de comparaison : plus que bon, c'est meilleur.
+bon-bien	bonne		Bonne is feminine singular: une bonne idée.	Bonne est au féminin singulier : une bonne idée.
+bon-bien	bons		Bons is masculine plural: de bons amis.	Bons est au masculin pluriel : de bons amis.
+bon-bien	bonnes		Bonnes is feminine plural: de bonnes idées.	Bonnes est au féminin pluriel : de bonnes idées.
+bon-bien	bien	bon, bonne, bons, bonnes	Bien goes with a verb: elle chante bien.	Bien va avec un verbe : elle chante bien.
+bon-bien	bien	mieux, meilleur	Bien is well. More than bien is mieux.	Bien n'exprime pas de comparaison : plus que bien, c'est mieux.
+bon-bien	meilleur	bien, mieux, bon	Meilleur is more than bon, and describes a noun: un meilleur prix.	Meilleur, c'est plus que bon, et il décrit un nom : un meilleur prix.
+bon-bien	meilleur	meilleure, meilleurs, meilleures	Meilleur is masculine singular: le meilleur prix.	Meilleur est au masculin singulier : le meilleur prix.
+bon-bien	meilleure		Meilleure is feminine singular: la meilleure idée.	Meilleure est au féminin singulier : la meilleure idée.
+bon-bien	meilleurs		Meilleurs is masculine plural: mes meilleurs amis.	Meilleurs est au masculin pluriel : mes meilleurs amis.
+bon-bien	meilleures		Meilleures is feminine plural: les meilleures places.	Meilleures est au féminin pluriel : les meilleures places.
+bon-bien	mieux		Mieux is more than bien, and goes with a verb: elle chante mieux.	Mieux, c'est plus que bien, et il va avec un verbe : elle chante mieux.
+bon-bien	mauvais	mauvaise, mauvaises	Mauvais is masculine: un mauvais film.	Mauvais est au masculin : un mauvais film.
+bon-bien	mauvais	mal	Mauvais describes a noun: un mauvais film.	Mauvais décrit un nom : un mauvais film.
+bon-bien	mauvais	pire, pires	Mauvais is bad. More than mauvais is pire.	Mauvais n'exprime pas de comparaison : plus que mauvais, c'est pire.
+bon-bien	mauvaise		Mauvaise is feminine singular: une mauvaise idée.	Mauvaise est au féminin singulier : une mauvaise idée.
+bon-bien	mauvaises		Mauvaises is feminine plural: de mauvaises idées.	Mauvaises est au féminin pluriel : de mauvaises idées.
+bon-bien	mal		Mal goes with a verb: il chante mal.	Mal va avec un verbe : il chante mal.
+bon-bien	pire	mal, mauvais	Pire is worse, for comparing: c'est pire qu'hier.	Pire sert à comparer : c'est pire qu'hier.
+bon-bien	pire	pires	Pire is singular: le pire jour.	Pire est au singulier : le pire jour.
+bon-bien	pires		Pires is plural: les pires jours.	Pires est au pluriel : les pires jours.
+
+tout	tout		Tout is masculine singular, or means everything: tout le monde, tout va bien.	Tout est au masculin singulier, ou veut dire toutes les choses : tout le monde, tout va bien.
+tout	toute		Toute is feminine singular: toute la journée.	Toute est au féminin singulier : toute la journée.
+tout	tous		Tous is masculine plural: tous les jours.	Tous est au masculin pluriel : tous les jours.
+tout	toutes		Toutes is feminine plural: toutes les semaines.	Toutes est au féminin pluriel : toutes les semaines.
+
+dans-en	en	later, since, over, planned, planned_too	With a length of time, en says how long something takes: en deux heures.	Avec une durée, en indique le temps qu'il faut : en deux heures.
+dans-en	en	inside, part, decade, spring, on_foot, bike, set_dans, set_au	En usually comes right before its noun, with no article: en ville, en 1998.	En vient d'habitude juste devant le nom, sans article : en ville, en 1998.
+dans-en	dans	ride, bare, language, made_of, into, month, spring, region, on_foot, bike, set_en, set_au	Dans is inside, and an article or a word such as mon follows it: dans la ville, dans mon sac.	Dans veut dire à l'intérieur, et un déterminant le suit : dans la ville, dans mon sac.
+dans-en	dans	takes, since, over, planned, planned_too	With a length of time, dans says when something will happen: dans deux heures.	Avec une durée, dans indique quand cela arrivera : dans deux heures.
+dans-en	depuis		Depuis is for what began earlier and still goes on: j'habite ici depuis un an.	Depuis s'emploie pour ce qui a commencé et continue : j'habite ici depuis un an.
+dans-en	pendant		Pendant says how long something goes on: j'ai dormi pendant deux heures.	Pendant indique combien de temps cela dure : j'ai dormi pendant deux heures.
+dans-en	pour		With a length of time, pour is for one that is planned: je pars pour une semaine.	Avec une durée, pour indique ce qui est prévu : je pars pour une semaine.
+dans-en	sur		Sur is on top of something: sur la table.	Sur veut dire au-dessus, en contact : sur la table.
+dans-en	avant		Avant is before: avant midi.	Avant indique ce qui vient plus tôt : avant midi.
+dans-en	à		À is for a town or a point: à Paris, à midi.	À va avec une ville ou un point précis : à Paris, à midi.
+dans-en	au		Au is à and le: au marché, au printemps.	Au réunit à et le : au marché, au printemps.
+
+order	lui	before, past, infinitive, command, not_command	Lui stands for à and one person: parler à Paul, je lui parle. Here the person or thing has no à before it.	Lui remplace à et une personne : parler à Paul, je lui parle. Ici, la personne ou la chose se construit sans à.
+order	lui	me_first	Lui is for him or her: je le lui donne, I'm giving it to him.	Lui remplace à et une autre personne : donner le livre à Paul, je le lui donne.
+order	lui	se_first	Lui would be for someone else. For herself is se.	Lui désignerait quelqu'un d'autre. Pour elle-même, c'est se.
+order	lui	le_first, two_command, two_not_command	Lui is for one person, him or her. For several, it's leur.	Lui remplace à et une seule personne. Pour plusieurs, c'est leur.
+order	lui	Prends-le avec toi.	« Prends-le avec lui » would mean take it with him. Right after a command, lui stands for à and one person: parle-lui.	« Prends-le avec lui » parlerait d'une autre personne. Juste après l'impératif, lui remplace à et une personne : parle-lui.
+order	leur	negative, past, infinitive, command, not_command	Leur stands for à and several people: parler à mes amis, je leur parle. Here the person or thing has no à before it.	Leur remplace à et plusieurs personnes : parler à mes amis, je leur parle. Ici, la personne ou la chose se construit sans à.
+order	leur	Vous ne nous dérangez pas., Elle va nous attendre.	Leur is for other people, with a verb that takes à: je leur parle. Us is nous.	Leur désigne d'autres personnes, avec un verbe qui se construit avec à : je leur parle. Ici, il s'agit de nous.
+order	leur	Il y est allé en bus.	Leur stands for à and several people. The place you go to is y.	Leur remplace à et plusieurs personnes. Le lieu où l'on va, c'est y.
+order	leur	me_first, two_command_moi	Leur is for them: je le leur donne, I'm giving it to them.	Leur remplace à et d'autres personnes : donner le livre à mes amis, je le leur donne.
+order	leur	le_first, two_command, two_not_command	Leur is for several people. For one, him or her, it's lui.	Leur remplace à et plusieurs personnes. Pour une seule, c'est lui.
+order	eux		Eux comes after a word such as avec or pour: avec eux. Before the verb, to them is leur.	Eux vient après un mot comme avec ou pour : avec eux. Devant le verbe, c'est leur.
+order	la		La stands for someone or something, with no à: voir Marie, je la vois. This verb takes à before the person.	La remplace une personne ou une chose, sans à : voir Marie, je la vois. Ce verbe se construit avec à devant la personne.
+order	la	Il ne lui parle plus.	« Il ne la parle plus » would be about a language: he no longer speaks it. You talk à someone, so it's lui.	« Il ne la parle plus » se dirait d'une langue. On parle à quelqu'un : c'est donc lui.
+order	les	past, before, command	Les stands for several people or things, with no à: voir mes amis, je les vois. This verb takes à before the person.	Les remplace plusieurs personnes ou choses, sans à : voir mes amis, je les vois. Ce verbe se construit avec à devant la personne.
+order	les	Nous leur écrivons souvent.	« Nous les écrivons » would mean we write them, such as letters. You write à someone, so it's leur.	« Nous les écrivons » se dirait de lettres, par exemple. On écrit à quelqu'un : c'est donc leur.
+order	les	y_en	Les is for particular people or things. With a number or an amount, or when there are none, it's en.	Les désigne des personnes ou des choses précises. Avec un nombre ou une quantité, ou quand il n'y en a pas, c'est en.
+order	en		En stands for de and a thing, or for what is counted: j'en ai deux. The place where you are or go, or à and a thing, is y.	En remplace de et une chose, ou ce que l'on compte : j'en ai deux. Le lieu où l'on est ou où l'on va, ou à et une chose, c'est y.
+order	en	Ne vous y méprenez pas.	En stands for de and a thing. To be mistaken about something is s'y méprendre, with y.	En remplace de et une chose. Se tromper sur quelque chose, c'est s'y méprendre, avec y.
+order	y		Y stands for a place, or for à and a thing: j'y vais. De and a thing, or what is counted, is en.	Y remplace un lieu, ou à et une chose : j'y vais. De et une chose, ou ce que l'on compte, c'est en.
+order	y	N'en mange pas trop.	« N'y mange pas trop » would be about a place: don't eat too much there. What you eat is en.	« N'y mange pas trop » parlerait d'un lieu. Ce que l'on mange, c'est en.
+order	y	Il m'en parle souvent., Elle t'en a parlé ?, Tu aurais dû lui en parler., Parle-lui-en ce soir.	Y would be the place where they talk. What they talk about takes de, so it's en.	Y serait le lieu où l'on parle. On parle de quelque chose : c'est donc en.
+order	y	Je ne vous en veux pas.	« Je ne vous y veux pas » would mean I don't want you there. Being angry with someone is en vouloir à, always with en.	« Je ne vous y veux pas » parlerait d'un lieu. Être fâché contre quelqu'un, c'est lui en vouloir, toujours avec en.
+order	y	Ne vous en faites pas., Ne vous en faites pas pour lui.	« Ne vous y faites pas » would mean don't get used to it. To worry is s'en faire, always with en.	« Ne vous y faites pas » voudrait dire ne vous y habituez pas. S'inquiéter, c'est s'en faire, toujours avec en.
+order	y	Allez-vous-en maintenant !, Allez-vous-en avant la nuit.	With y, it's « Allez-y », without vous: go there, or go ahead. To leave is s'en aller, always with en.	Avec y, on dit « Allez-y », sans vous : allez à cet endroit, ou commencez. Partir, c'est s'en aller, toujours avec en.
+order	vous		Vous is you. Us is nous.	Vous désigne les personnes à qui l'on parle. Ici, c'est nous que l'on attend.
+order	nous		« Je ne peux pas nous aider » would mean I can't help us. You is vous.	« Je ne peux pas nous aider » parlerait d'une aide pour nous. Ici, c'est vous que l'on aide.
+order	me	two_command_moi	After the verb, me becomes moi: donne-le-moi.	Après le verbe, me devient moi : donne-le-moi.
+order	moi	negative, past, before, infinitive, me_first	Before a verb, it's me and not moi: il me parle.	Devant un verbe, c'est me et non moi : il me parle.
+order	moi	not_command, two_not_command	After ne, it's me, before the verb. « Regarde-moi pas », without ne, is only for casual speech.	Après ne, c'est me, devant le verbe. « Regarde-moi pas », sans ne, ne se dit qu'à l'oral familier.
+order	toi	negative, two_not_command	Before a verb, it's te and not toi: je te vois.	Devant un verbe, c'est te et non toi : je te vois.

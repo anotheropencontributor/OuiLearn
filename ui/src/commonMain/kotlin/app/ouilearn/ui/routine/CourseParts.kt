@@ -93,6 +93,7 @@ import app.ouilearn.ui.res.routine_error_topic
 import app.ouilearn.ui.res.routine_error_week_number
 import app.ouilearn.ui.res.routine_error_week_order
 import app.ouilearn.ui.res.routine_error_weeks
+import app.ouilearn.ui.res.routine_error_words
 import app.ouilearn.ui.res.routine_in_use
 import app.ouilearn.ui.res.routine_lines_left
 import app.ouilearn.ui.res.routine_steps_count
@@ -101,6 +102,7 @@ import app.ouilearn.ui.res.routine_week
 import app.ouilearn.ui.res.routine_week_about
 import app.ouilearn.ui.res.routine_week_from
 import app.ouilearn.ui.res.routine_week_off
+import app.ouilearn.ui.res.routine_week_unfinished
 import app.ouilearn.ui.res.routine_weeks_count
 import app.ouilearn.ui.res.routine_weeks_from
 import app.ouilearn.ui.theme.Spacing
@@ -137,9 +139,9 @@ internal fun weekStart(week: CourseWeek): String? {
     return week.start?.let { stringResource(Res.string.routine_week_from, write(LocalDate.fromEpochDays(it))) }
 }
 
-/** The weeks of [course], each with how many steps it has. [leftOut] says how many lines each is without, and [shown] is the one beside the list. */
+/** The weeks of [course], each with how many steps it has. [leftOut] says how many lines each is without, [unfinished] how many lessons and texts are left in the weeks gone by, and [shown] is the one beside the list. */
 @Composable
-internal fun Weeks(course: Course, today: Long, inUse: Int?, modifier: Modifier = Modifier, leftOut: Map<Int, Int> = emptyMap(), shown: Int? = null, onOpen: ((Int) -> Unit)?) {
+internal fun Weeks(course: Course, today: Long, inUse: Int?, modifier: Modifier = Modifier, leftOut: Map<Int, Int> = emptyMap(), unfinished: Map<Int, Int> = emptyMap(), shown: Int? = null, onOpen: ((Int) -> Unit)?) {
     val now = course.weeksOff.at(today) ?: course.weekAt(today)?.number
     val write = rememberShortDayAndMonth()
     Column(modifier.bleed(PLACE_INSET)) {
@@ -151,6 +153,7 @@ internal fun Weeks(course: Course, today: Long, inUse: Int?, modifier: Modifier 
                 val count = listOfNotNull(
                     if (steps == 0 && left == 0) stringResource(Res.string.routine_week_off) else pluralStringResource(Res.plurals.routine_steps_count, steps, steps),
                     if (left > 0) pluralStringResource(Res.plurals.routine_lines_left, left, left) else null,
+                    unfinished[week.number]?.let { pluralStringResource(Res.plurals.routine_week_unfinished, it, it) },
                 ).joinToString(", ")
                 val from = week.start?.let { stringResource(Res.string.routine_week_from, write(LocalDate.fromEpochDays(it))) }
                 val tag = if (week.number == inUse) Res.string.routine_in_use else if (week.number == now) Res.string.routine_this_week else null
@@ -204,8 +207,8 @@ internal fun noteScrolls(): Boolean = readingScale() >= NOTE_SCROLLS
 
 private const val NOTE_SCROLLS = 1.5f
 
-/** From this text size on, a tag beside the name of a week would break its words. */
-private const val TAG_UNDER = 1.5f
+/** From this text size on, a tag beside a week would leave its name and date too little room on a phone. */
+private const val TAG_UNDER = 1.3f
 
 /** What the learner has to do with a routine in weeks: the week of it in use, and the one to use next. */
 internal class CourseStanding(val inUse: Int?, val next: CourseWeek?)
@@ -223,10 +226,13 @@ internal fun List<KeptCourse>.hold(routine: Routine): Boolean {
 
 /** The one that has the name of [course]. */
 internal fun List<KeptCourse>.like(course: Course): KeptCourse? {
-    // A message has a slash for a stroke in the name, which would end it there.
+    return firstOrNull { isSameName(it.course.name, course.name) }
+}
+
+/** Whether two routines go by one name. A message has a slash for a stroke in it, which would end it there. */
+internal fun isSameName(one: String?, other: String?): Boolean {
     fun plain(name: String) = ReadingLibrary.normalise(name.replace('|', '/'))
-    val name = plain(course.name ?: return null)
-    return firstOrNull { kept -> kept.course.name?.let(::plain) == name }
+    return one != null && other != null && plain(one) == plain(other)
 }
 
 /** Why each line of a pasted routine can't be used. The names it could have meant have their titles in the language of the app. */
@@ -248,6 +254,7 @@ private fun reason(problem: RoutineProblem): String = when (problem) {
             RoutineKind.NamedLesson -> Res.string.routine_error_lesson
             RoutineKind.NamedText -> Res.string.routine_error_text
             RoutineKind.Topic -> Res.string.routine_error_topic
+            RoutineKind.SmallWords -> Res.string.routine_error_words
             else -> Res.string.routine_error_tense
         }
         val close = problem.close.size

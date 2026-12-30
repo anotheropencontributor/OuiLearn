@@ -12,7 +12,11 @@ To report a mistake without fixing it yourself, see [Card corrections](../CONTRI
 | A topic | `tools/topics/` | [topics.json](#topicsjson) |
 | A lesson or a grammar point | `tools/lessons/` | [lessons.json](#lessonsjson), [points.json](#pointsjson) |
 | A reading text | `tools/reading/` | [reading.json](#readingjson) |
+| A text about culture, a joke, or a tongue twister | `tools/reading/culture.py`, `tools/reading/jokes.py` | [Culture](#culture) |
 | A common mistake, a gender ending, a small word, or a line on two words often mixed up | The deck file | [mistakes.json](#mistakesjson), [gender.json](#genderjson), [grammar.json](#grammarjson), [differences.json](#differencesjson) |
+| Where a card comes among new ones | `tools/card_order/` | [Order of new cards](#order-of-new-cards) |
+| A sentence under the word on the front of a card | `tools/card_fronts.tsv` | [Format](#format) |
+| A question of Small words | `tools/small_words.tsv`, `tools/small_words_reasons.tsv`, `tools/small_words_picked.tsv` | [small_words.json](#small_wordsjson) |
 | What a tap on a word opens | `tools/forms_kept.tsv`, `tools/build_forms.py`, `TapExceptions.kt` | [forms.json](#formsjson) |
 
 A card's `id` tells which file it is in, and a report from the app gives that `id`:
@@ -22,6 +26,7 @@ A card's `id` tells which file it is in, and a report from the app gives that `i
 | `lx-` | `frequency.json`, the word list |
 | `tp-` | `topics.json` |
 | `ls-` or `mk-` | `sentences.json`, made from the lessons and the common mistakes |
+| `mot-` | `core.json`, a small word that `grammar.json` also has |
 | Anything else | `core.json`, or `tools/idioms/data.py` if it has a row there |
 
 ## Format
@@ -132,6 +137,13 @@ Each wording of a verb's meaning has its own "to": "to finish, to end", not "to 
 - Leave out explanations, dated senses, senses used only outside France and Québec, the meaning of a look-alike word (*inclination* for *inclinaison*), and crude slang, which goes in `tools/explicit_meanings.tsv`.
 - `check_repo.py` fails on an ID no deck has, a row that isn't applied, a row that holds two answers, and a slang answer. `BundledDeckTest` fails on an answer the card's meanings already take, so an answer that a reworded meaning now covers has to leave the table.
 
+`frontExample` puts the card's first example under its word on the front of the French to English card, because the word alone has two right answers or none: *avec* for “with it”, *une bonne* for a maid, *clin* in *un clin d'œil*.
+
+- The cards are listed in `tools/card_fronts.tsv`, and `tools/apply_card_fronts.py` marks them. A card belongs there when its word is spelled like a more common one, or lives only in a phrase.
+- The first example has to show the first meaning, in a form of the word that is easy to know again. To put another one first, order the card's rows in `tools/own_examples.tsv`.
+- The front shows the French only. The English stays on the back.
+- `check_repo.py` fails on an ID no deck has, a word that isn't the card's, a card without an example, and a card that isn't marked. `DeckRepositoryTest` fails when the example has no form of the word.
+
 ### One way to write a card
 
 Cards come from several sources and were written at different times, so each habit has one rule. `tools/card_standards.py` checks most of them, and `check_repo.py` runs it on every card. The reasons are in [DESIGN.md](DESIGN.md#one-way-to-write-a-card).
@@ -145,13 +157,16 @@ Meanings:
 | An infinitive beside other wordings, on a card that is no verb | A meaning of its own, since "to" makes the app read the meaning as a verb's | "in short" and "to sum up" on *en résumé* |
 | A label | First, in brackets: the region, the tone, *dated*, then the French form it goes with | "(Québec, informal, se brancher) to make up one's mind" |
 | A label that every meaning would have | The card's `register` or `region`, and not the meanings | |
+| A meaning of one region | Labelled at its front, (France) or (Québec), wherever it stands in the list. The app puts the learner's own before the other region's | "(France) dinner", "(Québec) lunch" |
 | A field | "in law", "in sport", "in computing" | "(in computing) server" |
 | The French form of a reflexive | First, and a meaning of its own beside other meanings | "(se reposer) to rest" |
 | A preposition | First if the verb has the meaning only with it, last if its English needs none | "(compter sur) to count on", "to give up (renoncer à)" |
 | French that would change with the English spelling | In guillemets, so that "honorable" stays as it is | "(« un score honorable »: a decent score)" |
-| A British and an American word side by side | Each marked, unless both countries use it | "lorry (UK), truck (US)", "nail polish, nail varnish (UK)" |
+| A British and an American word side by side | Each marked, unless both countries use it. One word with two spellings is given once, in British spelling, since the app converts it | "lorry (UK), truck (US)", "nail polish, nail varnish (UK)" |
+| What Canadians say | *US* covers Canada too. Canada is named where it says something else, or what the UK says | "washroom (Canada)", "bill (UK, Canada), check (US)" |
+| A regional word that means something else, or nothing, to other learners | A short note in words everyone knows, inside the last (UK) or (US), or beside the one word that needs it. Two brackets never follow each other, and a French form with a meaning of its own is a separate meaning | "set square (UK), triangle (US, geometry tool)", "tit (UK, bird), chickadee (US)" |
 | Who or what the verb acts on | In brackets, unless the words left would mean something else | "to get on (someone's) nerves", but "to stand someone up" |
-| A question or an exclamation | Each wording has its own mark, also before a comma | "how's things?, all good?" |
+| A question or an exclamation | Each wording has its own mark, also before a comma. Screens show a slash for that comma (`Punctuation.english`) | "how's things?, all good?" |
 
 A proverb and a wording with a comma of its own stay whole, each a meaning. A card of `frequency.json` has at most four meanings, so two of a verb's French forms sometimes share one: "(charger de) to put in charge of, (se charger de) to take care of".
 
@@ -188,6 +203,7 @@ A card teaches one word or expression, the same one in both regions. When France
 - A word the rules can't be sure of (*affaires*, whose card is *affaire*, or *plein de*, on the card *plein*) has a row in `AlternativeLinks.kt`, which names the card a tap opens. A word whose card teaches only another sense (*soleil*, the sunflower, whose card is the sun) goes in `AlternativeCards.OTHER_SENSES` and opens nothing until its card has the sense.
 - A word of `grammar.json` opens its own page (*dès que*). A phrase that isn't worth a card (*je suis ravi pour toi*) shows like an example: each of its words opens its sheet.
 - So a synonym never needs to be a dead end, and a card isn't written only to avoid one. Take off a word that is hardly used, a definition, or a technical name, or give it a card. A word too rare to study can have an unlisted card marked `rare` ([Unlisted words](#unlisted-words)).
+- A noun on another noun's card is shown with the article of the card it opens, so the deck has it without one. One that has no card needs its `gender`, or a row in `WITHOUT_CARD` in `LinkedNouns.kt` when it comes with an article other than un, une, or des. `BundledDeckTest.noNounIsListedWithoutItsArticleByMistake` fails without either. No test sees a noun meant in another sense than its card's title, so check each new one. *Franchise* on *honnêteté* is *la franchise*, where its card is *une franchise*, and *fer* on *fer à repasser* is *un fer*, where its card is *du fer*. Such a noun gets a row in `IN_THIS_SENSE` in the same file.
 - The link is worked out when the page opens and isn't written to the entry, so it changes neither how an answer is marked nor which cards start on the same day.
 - A typed answer that is a variant with a card counts as another way to say it. One without is taken as the card's own word, so only another form of the word goes there without a card (*à plus* on *à plus tard*, *à coup de* on *à coups de*). In a text, such a form of a phrase opens the card too. Any other word that has no card goes under `synonyms`, where a typed answer counts as another way to say it.
 - The page of the named card shows the regional word even without a link back, with the variant's `note` and, when the variant is more than that card's word, its wording (*être furax* on the page of *furax*). So write a note that reads well on both pages.
@@ -221,7 +237,7 @@ The meanings live in `tools/explicit_meanings.tsv`, one a row, and `apply_explic
 
 Decks are plain JSON in the app, and progress lives in its database and points at cards by `id`. So a content update is a data change and a release, with no code involved:
 
-1. Edit the source: a file in `tools/`, or one of the decks written by hand (`core.json` apart from the cards of `tools/idioms/data.py`, `grammar.json`, `situations.json`, `mistakes.json`, `gender.json`, and `differences.json`).
+1. Edit the source: a file in `tools/`, or one of the decks written by hand (`core.json` apart from the cards of `tools/idioms/data.py` and `tools/countries.tsv`, `grammar.json`, `situations.json`, `mistakes.json`, `gender.json`, and `differences.json`).
 2. Run `python3 tools/build_decks.py` before you commit. It builds the other files again in the right order. Each file that differs from the last commit, a hand-written one included, gets a higher `version`, in `index.json` too, and the app installs a deck again only when its version goes up. `check_repo.py` fails while a file is out of date. It can't tell for `forms.json`, `homophones.json`, and what `frequency.json` takes from Wiktionary, which need the downloads: there, `tools/deck_lock/` holds the reviewed values.
 3. Read what it lists. It records new IDs in `tools/known_ids.txt` and names any ID that left the content without an entry in `ids.json` (see below). It also names the reviewed values that changed, which `python3 tools/lock_deck.py --update` accepts.
 4. Run `./gradlew :core:jvmTest`. It fails on duplicate IDs, blank fields, topics pointing at missing cards, a version mismatch, or IDs that left without being renamed or retired.
@@ -247,7 +263,7 @@ A new deck file needs one line in `index.json`. If it should be optional, it als
 
 ### core.json
 
-Hand-written: expressions, constructions, idioms, regional pairs, beginner essentials, and the entries behind **Situations**. Edit it directly, except for the idioms below, which the build replaces.
+Hand-written: expressions, constructions, idioms, regional pairs, beginner essentials, and the entries behind **Situations**. Edit it directly, except for the idioms and the countries below, which the build replaces.
 
 #### Numbers
 
@@ -255,7 +271,26 @@ The numbers are word cards here too: *un* to *vingt*, the tens up to *quatre-vin
 
 #### The first cards
 
-The first 58 A1 cards have a `rank`, which here is a place in line and not a frequency: the numbers in counting order, taking turns with the phrases a beginner needs first (*bonjour*, *un*, *merci*, *deux*). A ranked core card comes before the unranked ones of its level among new cards, so a rank on the numbers alone would hold every phrase back until the last number has been started.
+The first 58 A1 cards have a `rank`, which here is a place in line and not a frequency: the numbers in counting order, taking turns with the phrases a beginner needs first (*bonjour*, *un*, *merci*, *deux*). The [small words](#grammarjson) come next, with ranks 59 to 90. These ranks count for a learner who takes the most common words first. The [recommended order](#order-of-new-cards) has its own list. A ranked core card comes before the unranked ones of its level among new cards, so a rank on the numbers alone would hold every phrase back until the last number has been started.
+
+#### Countries and nationalities
+
+`tools/countries.tsv` has a row for each country and continent, and `build_countries.py` makes the cards. The table has the members of the United Nations, its two observer states (Palestine and Vatican City), Kosovo, and Taiwan, with Québec, England, Scotland, Wales, Northern Ireland, and the continents where people live. The list says which names a learner meets, not what anyone recognises.
+
+A card gives the name, its gender, the preposition (*en*, *au*, *aux*, or *à*), and the nationality, and nothing about the place. The examples are the same everywhere: *Mon cousin vient du Sénégal*, *Ma cousine habite au Sénégal*, and *Ma cousine est sénégalaise* on the card of the nationality. Don't write others, even for a card that teaches the language too. That one keeps a sentence about the language beside it.
+
+The level follows from these rules, and a new row takes the first that fits:
+
+- A1 is France, its neighbours with more than 5 million people, Canada, the United States, Québec, England, and Europe.
+- A2 is a country that borders France, that is in Europe with more than 10 million people, or that has more than 80 million people, more than 4 million French speakers, or more than 5 million people whose first language is mostly English. Scotland, Wales, Northern Ireland, and the other continents are A2 too.
+- B1 is any other country with more than 5 million people.
+- B2 is the rest.
+
+The populations are those of the United Nations for 2023, and the French speakers those the Organisation internationale de la Francophonie counted in 2022.
+
+A nationality has the level of its country, or of the first of them when it goes with two (*congolais*). Where the frequency deck has its card, the level is a row in `cefr_overrides.tsv` and the example one in `own_examples.tsv`; `check_repo.py` fails when they disagree with the table. A nationality of a B2 country that no deck had is `rare` in `tools/unlisted.tsv`, so it is found by a search, and the country's card names it.
+
+Names, genders, and prepositions follow the list of the Office québécois de la langue française and the official list of the French government. Where the two differ, the card has the form most used in both, and its note or `other_names` has the other (*la Biélorussie*, *le Bélarus*). A name in `other_names` is a right answer when typed. In English, the short name the country asks for comes first, and the examples use it: *Türkiye*, then *Turkey*; *Czechia*, then *the Czech Republic*. That is the short name the United Nations uses, in its everyday form (*Vietnam*, *Russia*). A search and a typed answer take either. A country with no article is also in `NO_ARTICLE` in `Articles.kt`, and every country is in the `words` of the common mistake `places`.
 
 #### Idioms and families
 
@@ -269,7 +304,7 @@ Every expression and construction of `core.json`, `topics.json`, and `frequency.
 - `proverbs` also makes a typed answer be read whole, commas included, so keep it for sayings that are full sentences.
 - The names are stored on learners' phones and are never renamed. What the app calls them is in the string resources (`family_…`). A new family goes in `PhraseFamily` and in the script, in the same place in both.
 
-Write each term the way it can be found in a sentence. Words that depend on the sentence go in brackets (*donner un coup de main (à qqn)*), because a card with *qqn* or *qqch* outside brackets is never matched in a text. A shorter card can claim the start of a longer one, as *d'un coup* would in *d'un coup de baguette*. In that case, write the longer one from that start, or leave the shorter one out, because a text is matched left to right, longest expression first. Don't add a card that repeats a grammar word (*être en train de* is in `grammar.json`).
+Write each term the way it can be found in a sentence. Words that depend on the sentence go in brackets (*donner un coup de main (à qqn)*), because a card with *qqn* or *qqch* outside brackets is never matched in a text. A shorter card can claim the start of a longer one, as *d'un coup* would in *d'un coup de baguette*. In that case, write the longer one from that start, or leave the shorter one out, because a text is matched left to right, longest expression first. Don't add a card that repeats a grammar word (*être en train de* is in `grammar.json`), unless it is one of the [small words](#grammarjson) that have a card.
 
 ### frequency.json
 
@@ -356,15 +391,31 @@ A card spelled like a word of `grammar.json` or a number of `core.json` says so 
 
 Levels start from the frequency rank. The 800 most frequent words are A1, then come A2 up to rank 2,000, B1 to 3,500, B2 to 5,500, C1 to 12,000, and C2 above that. The levels are OuiLearn's own estimate, not an official CEFR list, because no free list of French words by CEFR level can be used here (FLELex, the best known, is CC BY-NC-SA).
 
-Lexique's ranks come from film subtitles. Subtitles make crime and fantasy words (*parier*, *capitaine*, *victime*, *vampire*) look far more common than they are, and everyday words (weekdays, food, clothes, the house, shops, school, nationalities) far rarer. So the first three levels are sorted by hand, by what a learner at that level needs and not by rank alone, and the everyday vocabulary at higher levels has been checked too.
+Lexique's ranks come from film subtitles. Subtitles make crime and fantasy words (*parier*, *capitaine*, *victime*, *vampire*) look far more common than they are, and everyday words (weekdays, food, clothes, the house, shops, school, nationalities) far rarer. So the first four levels are sorted by hand, by what a learner at that level needs and not by rank alone, and the everyday vocabulary at C1 and C2 has been checked too.
 
 - A1 is what a beginner needs to talk about themselves and their day (family, home, food and drink, clothes, the body, colours, the time and the date, the weather, the town, transport, and school), the commonest verbs and adverbs, and the words the A1 lessons use.
 - A2 is everyday life more widely (travel, health, shopping, work and studies, hobbies, and feelings), and the common general words a beginner can wait for (*devenir*, *façon*, *cas*).
+- The words of a French course sit where a course uses them and not where films do. The names of what a beginner is taught (*verbe*, *adjectif*, *pluriel*, *conjugaison*) and the first instructions (*cocher*, *relier*, *souligner*) are A1. Other school and grammar words are A2 when A1 and A2 courses, exams, or word lists use them (*consigne*, *terminaison*, *participe*, *trimestre*). Terms that only a grammar book needs stay higher.
 - B1 has abstract and formal words (*subir*, *procédure*), familiar ones (*mec*, *boulot*), and what a learner needs to follow a film or the news. The jargon of crime series (*homicide*, *munition*) is B2.
+- B2 has the words of an argument, a report, and working life (*critère*, *privilégier*, *partenariat*), and what is still everyday in French but late in a course (*grignoter*, *bouder*, *glaçage*). A word that only a novel, a law, or a trade needs is C1 or C2.
 - Words that belong together sit at the same level or next to each other: a pair of opposites (*régulier*, *irrégulier*), a set (nationalities, ordinals, sports, instruments), the words of one family (*manifester*, *manifestation*, *manifestant*), and the France and the Québec word for one thing (*vide-grenier*, *vente-débarras*). An exception needs a reason, such as a member few people use.
-- A card for a rarer part of speech of a common word (*nouveau* as a newcomer) sits where its own meaning belongs. So does a card whose rank comes from another word (*are*, the unit of area, is counted with the English word in subtitles).
+- A card for a rarer part of speech of a common word (*nouveau* as a newcomer) sits where its own meaning belongs. The first meaning on the card decides: *le dessus*, the top, is B1, though *avoir le dessus* is harder. One that is dated, literary, or tied to a single phrase (*une bonne*, a maid; *filer doux*) is C1 or C2, so that it doesn't come soon after the basic word it looks like. So does a card whose rank comes from another word (*are*, the unit of area, is counted with the English word in subtitles).
 
-When a lesson, a text, or a topic for the first levels uses a word, check the word's level against it. Each change is a line in `tools/cefr_overrides.tsv` (`entry_id`, level, and the term with its old level). A level change keeps the learner's progress, since cards are stored by ID.
+When a lesson, a text, or a topic for the first levels uses a word, check the word's level against it, and its place in the level. Each change is a line in `tools/cefr_overrides.tsv` (`entry_id`, level, and the term with its old level). A level change keeps the learner's progress, since cards are stored by ID.
+
+#### Order of new cards
+
+New cards come in the recommended order unless the learner picks another one in Settings (**New card order**). It is written down in `tools/card_order/`, with two lists for each level: `B1-words.txt` for the cards of `frequency.json` and `topics.json`, and `B1-phrases.txt` for those of `core.json`. A list has one card id a line, in the order the cards come. `tools/apply_card_order.py` counts those lines and gives each card its `place`, which goes into the deck with the next build. The app takes from both lists in turn ([STUDYING.md](STUDYING.md#the-order-of-new-cards)). The `rank` of a word stays its frequency, which the other order and several pages use.
+
+- A new card needs a line where it should come. A card that changes level moves to the other level's list. The build stops and names the card when a line is missing, is there twice, or is in the wrong list.
+- A level opens with about 150 cards picked one by one: the words and phrases a learner who has just reached it meets first, some of them spoken and some for things you can picture.
+- After those, A1 to B2 go from the most useful cards to those that can wait. Words that mostly come from films (*lieutenant*, *flingue*), slang, and rare things are near the end.
+- C1 and C2 go on by frequency, with the words that came up from an easier level spread among the others. The single words of the core deck come after its expressions there.
+- Words on one theme, words that look alike (*un rose*, *une rose*), and the countries are spread out, so that no two days are all about the police or all about nationalities. The countries don't come in the first third of a level.
+- A word for France and its Québec partner are close together in the list. A learner meets their own region's word at that place and the other one at the end of the level, unless they don't study the other region. An informal word can come later than the neutral one.
+- The small words (*je*, *avec*) come from the ninth card of the A1 expressions on, in turn with the numbers and the phrases a beginner needs first. They share every second card at first, so a small word put early pushes *deux* or *je voudrais* back. *Tu* and *vous* are well before *tu / vous*, which compares them.
+- *Vingt* comes before *dix-sept*, *dix-huit*, and *dix-neuf*, which a learner who knows *dix* can work out. *Cent* comes before *soixante-dix* and the tens after it.
+- A lesson's words come at about the time of the lesson. *L'addition* comes early at A1, since ordering at a café is one of the first lessons.
 
 #### Adding words
 
@@ -386,11 +437,32 @@ Built from `tools/topics/data.py`. Each topic has two lists:
 - `words` names entries that already exist in `core.json` or `frequency.json`, by term (add `:nom`, `:verbe`, `:adjectif` to pick a part of speech) or by ID with a `#` prefix. A `#tp-…` ID can point at an entry that another topic defines, so a card shared by two topics is written once.
 - `entries` are new cards that exist only in the topics deck.
 
-`tools/topics/words.tsv` lists more cards of the other decks for a topic, one to a line (topic, ID, term). They come after the topic's own, and `build_topics.py` refuses a line whose ID has no card, is unlisted, or is in the topic already. A word belongs in a topic when someone learning that theme would expect it there. Rare words stay out, so few of them are C1 and almost none C2.
+`tools/topics/words.tsv` lists more cards of the other decks for a topic, one to a line (topic, ID, term). They come after the topic's own, and `build_topics.py` refuses a line whose ID has no card, is unlisted, or is in the topic already. A word belongs in a topic when someone learning that theme would expect it there. Rare words stay out, so few of them are C1 and almost none C2. The topic `countries` takes its countries and nationalities from `tools/countries.tsv`, and `places` has the cards of `tools/topics/places.tsv`.
 
 The script refuses to add a card whose term already exists elsewhere, and one that repeats a hand-written expression from `core.json` written slightly differently (« en avoir marre » next to « en avoir marre (de) », « bon appétit » next to « bon appétit ! »), so nothing is learned twice. List the core entry by its id instead.
 
 Cards from the topics deck are only studied when their topic is focused, or in a session started from that topic.
+
+#### Places in France and Québec
+
+`tools/topics/places.tsv` has a row for each place, 38 in France and 38 in Québec. A place is there because its name teaches some French: an article (*la Seine*, *les Laurentides*), a preposition (*en Bretagne*, *au Havre*, *dans Charlevoix*, *sur la Côte-Nord*), or a word for its people that can't be guessed (*trifluvien*, *malouin*). Being famous isn't enough. A few large cities are A1 or A2, and most of the rest are B1 or B2. Keep the two halves the same size.
+
+| Column | What goes in it |
+|---|---|
+| `region`, `kind` | `fr` or `qc`, then city, region, island, river, mountain, or landmark. They aren't on the card |
+| `id`, `term`, `level` | The ID without its `tp-`, and the name without its article, unless the article is part of it (*Le Havre*) |
+| `gender` | `m`, `f`, `mpl`, or `fpl`. Empty for a name French uses with no article, such as a town |
+| `where`, `from` | How French says *in* and *from* it: *au Havre*, *du Havre*. The build makes the examples and the first note from them |
+| `also` | Other ways to say either that are right as well, separated by `; `. They aren't on the card |
+| `english` | Its names in English, separated by `; `, with *the* where a sentence needs it |
+| `note` | The word for its people, and what is worth knowing about the name |
+| `example`, `example_english` | Only for a river, a mountain, or a landmark, which nobody lives in |
+
+The examples of a place are those of a country, *Mon cousin vient de la Gaspésie* and *Ma cousine habite en Gaspésie*, and say nothing about it. Write the same way of a place of the First Nations or the Inuit, with the name its people use (*wendat*).
+
+The gender of a town varies in French (*Montréal est beau*, *Montréal est belle*), so its card has none and shows the name alone. A name and a common noun spelled alike are two words, *la Manche* and *une manche*: a tap goes by the capital, and by the words around it where learners write a capital too many or leave it out (*du bon Champagne*, *à paris*) or the name is a person's (*Dr Laval*). In a text all in capitals, *LA RÉUNION*, *MANCHE*, and *CHAMPAGNE* are the ordinary words, since the place is the rarer one there. *Le Havre* is found in *au Havre* too.
+
+Prepositions follow the Office québécois de la langue française for Québec. Its pages, Usito, and Wiktionnaire give the words for the people. The city of Québec has no card of its own, because the country card `quebec` has both.
 
 #### Slang and texting
 
@@ -409,7 +481,7 @@ Common mistakes for English speakers, written by hand. Each mistake has:
 - a `category`, one of the `categories` at the top of the file: calques (*said the English way*), verbs and their prepositions, false friends, grammar traps, and words that sound alike (*a* or *à*, *ces* or *ses*, *conjecture* or *conjoncture*)
 - some `examples`, each with `wrong`, `right`, and `en`. An example the summary doesn't fit also has a `note`, which its sentence card shows instead.
 - at least two `drills`. A drill with `choices` is multiple choice. Without them it is typed, and `accept` lists other correct answers. `why` is required. It is shown after every answer and should say why the answer is right and, for multiple choice, why the other choices are wrong.
-- an optional `practice` (`tenses`, as `VerbTense` names, and `gender`), which adds a **Practise it** row that opens Conjugation in those tenses or Le or la, as for lessons below
+- an optional `practice` (`tenses`, as `VerbTense` names, `gender`, `small_words`, and `topics`), which adds a **Practise it** row that opens Conjugation in those tenses, Le or la, Small words (`small_words`), or the words of a topic, as for lessons below. The page of a topic named there leads to the mistake.
 - `words`, the IDs of the cards it is about, and `grammarWords`, the grammar words it is about by their terms. The pages of those words lead to the mistake.
 - `"verbatim": true` if its examples must not be re-spaced for the learner's region (the punctuation lesson)
 
@@ -431,7 +503,19 @@ Endings are matched longest first, on the first word of a noun. In a hyphenated 
 
 Le or la asks the masculine and feminine word cards. It leaves out slang and vulgar words, nouns whose note says the other gender is also accepted (*interview*), nouns for a person listed in `PERSON_NOUNS` (*un serveur*, *une serveuse*), and a masculine noun spelled like an adjective with its own feminine (*un ouvrier*, *une ouvrière*), since that noun names a person of either sex. `THING_NOUNS` in `GenderTrainer` lists the ones that name a thing (*le plan*, *le feu*), which are asked (*le décolleté*, *le sous-entendu*). A feminine noun spelled like an adjective (*la rose*) and a noun spelled like a verb or an adverb (*le dîner*, *le bien*) are asked too, apart from `SKIPPED_NOUNS`: grammar words that are rarely nouns (*le peu*, *le tout*), a literary sense (*la superbe*), and verlan (*la reum*).
 
-The practice rounds draw everyday nouns from the decks, plus about four exceptions and two doubles. The nouns are masculine or feminine words at the learner's levels, without those of the other region. They are the nouns the paragraph above says Le or la asks. Missed words are remembered on the device and come back first in the next round.
+The practice rounds draw everyday nouns from the decks, plus about four exceptions and two doubles. The nouns are masculine or feminine words at the learner's levels, without those of the other region. They are the nouns the paragraph above says Le or la asks. From B1 most of the nouns and exceptions are near the learner's level, by the level of their cards. Missed words are remembered on the device and come back first in the next round.
+
+### small_words.json
+
+Built by `build_small_words.py` from three tables. `tools/small_words.tsv` has the questions, one to a line: the group, the level, the sentence with `___` for the gap, the right answer (two with ` ; ` between them, and `-` when no word belongs there), the reason, what the reason is about, and the English. `tools/small_words_reasons.tsv` has the reasons in English and French, with `{x}`, `{y}`, and `{a}` for the words of the question and its answer. `tools/small_words_picked.tsv` says what each word is for, and a learner who picked it by mistake sees that under the reason. A note there is true whatever the sentence was, and where a word has two uses, the column `for` names the answers or reasons that each note goes with. In the group `order` the word is the wrong tile, and `for` can also name whole sentences, for a tile that makes good French there with another meaning (*Ne vous y faites pas*). Such a sentence must not be right for the English. A line of the group `order` is a whole sentence with a wrong tile. Its answer is empty, or has the other right orders of the words (*Demain, je vais lui parler*). The app makes every hyphen a tile of its own and starts the first word with a small letter, so the wrong tile has neither, and no sentence starts with a name.
+
+- The words around the gap have to be known at the level of the line, and the rule has to be the one its group has taught by then.
+- Only the answers given may be right. Where another choice makes good French, add it as a second answer, or let the English or another word settle it.
+- The first answer is the usual one, which the sentence shows afterwards.
+- The choices come from the script (`CHOICES`), by group and reason. They take the form the next sound asks for, so *me* is offered as *m'* before a vowel.
+- A sentence can't be in a lesson or a common mistake already.
+
+The script stops at a line that breaks one of these it can see: an answer that isn't among the choices, a sentence that is there twice, a reason without a text, a wrong tile that neither its reason nor a note explains, or a group that no lesson and no common mistake leads to. The questions on countries aren't in the table. They come from `tools/countries.tsv`, through `places.json`.
 
 ### lessons.json
 
@@ -460,6 +544,7 @@ The app shows multiple-choice answers in a shuffled order, different on each try
 - `TENSES` opens Conjugation with those tenses for that visit, and leaves the learner's own tenses as they were.
 - `GENDER` opens a round of Le or la, for a lesson whose words follow the noun's gender.
 - `PHRASES` names expression, construction, and linking-word cards by their exact term in `core.json`. The build sorts them by trainer, and that trainer asks them first. A trainer needs at least three (`MIN_PHRASES`), or the build fails.
+- `SMALL_WORDS` opens Small words on a group (`y-en`), or on the part of it that the lesson teaches: some of its answers (`qui-que/qui/que/où`) or some of its reasons (`order/command`).
 - `TOPICS` names topics whose words go with the lesson.
 
 `TEACHES` lists the words from `grammar.json` that a lesson is about, so a grammar word's page can list **Lessons that teach it** before the lessons and texts that only use it. Link a phrase card or a grammar word only where the lesson teaches it or practises the same point.
@@ -534,6 +619,7 @@ Built by `build_reading.py` from the files in `tools/reading/`:
 - `retold.py`, `retold_more.py`, and `retold_women.py`: retellings in simple French, written for OuiLearn after public-domain stories.
 - `written.py`: everyday texts written for OuiLearn (notes, messages, small ads, menus, notices, conversations, letters, and short accounts), credited to OuiLearn.
 - `written_more.py`: more texts written for OuiLearn, credited the same way: short stories at A1 and A2, and today's French from B2 to C2 (emails, articles, a review, an opinion piece, an interview, a podcast, a story, and an essay).
+- `culture.py`: short texts about life in France and Québec and what people there grew up with, credited to OuiLearn (see [Culture](#culture)).
 - `authors.py`: the one sentence on an author's record that ends the note of each of their texts (see the end of this section).
 - `glossary_cards.py`: the card a glossary word opens, by text, where the app can't tell it from the meanings (see the glossary below).
 - `glossary_forms.py`: how a text writes a glossary entry that the app can't find by its term, such as an expression with a conjugated verb.
@@ -544,13 +630,14 @@ Each text has these fields:
 - `kind`: `original`, `retold`, or `written`
 - `author`, `work`, and `year`
 - `form`: fable, tale, story, novel, poem, song, play, letter, speech, essay, law, press (articles, reviews, opinion, interviews, and podcasts), or everyday
-- `theme`: `literature`, `ideas`, `rights`, or `everyday`
+- `theme`: `literature`, `ideas`, `rights`, `everyday`, or `culture`
+- for a text about culture, `culture` (`life` or `classics`) and `hook`, the line in English on its card
 - an optional `region`: `fr` or `qc`. The library files texts without one under France.
 - `licence`, left out for the public domain
 - an optional `note`
 - `paragraphs` and a `glossary`
 - `lessons` that practise what the text uses, and `topics` (Arts and culture by default). `tools/reading/topics.py` gives most texts their topics, and a topic's page leads to its texts. List a topic only when the text uses a good number of its words or is about it.
-- `questions`
+- `questions`, which a text about culture can leave out
 
 The library filters on kind, form, theme, region, and length, and searches the titles and the author. Its sort by author reads the last name from `author`, after a title such as *Madame* or *Comtesse de*. Some authors need to be listed in `ReadingLibrary` (`SURNAMES`, `NOT_A_PERSON`): one whose last name is several words (*Leprince de Beaumont*), one who is known by a whole name (*Marie de France*), or one that is not a person (*République française*). A pen name is credited with the real name in brackets after it, *Fadette (Henriette Dessaulles)*, and sorts by the pen name.
 
@@ -587,6 +674,18 @@ The build adds it to the glossary item as `card`. It refuses a term the text's g
 
 Comprehension questions sit with each text under `questions` (for the first texts, in `tools/reading/questions.py`, by ID). Each has `question` in French and `question_en`, three `choices`, the `answer`, and a `why` that quotes or points to the line that answers it. A short text has two or three. A long read has up to two a page, each with the `page` (counted from 0) it is asked after. From A1 to B1 the questions use *est-ce que* and the text's own words. One wrong choice is about as long as the right one and comes from the text, so that nobody can answer by length alone. `ReadingTest` and `LessonsTest` fail if the right answer is the longest too often. The build checks the choices and the pages.
 
+#### Culture
+
+**Culture**, in Reading, has the texts of `tools/reading/culture.py`, two from `written.py`, and the jokes of `tools/reading/jokes.py`. They are for people who want something fun to read, so they teach through what happens in them.
+
+- A text tells one small scene or story with people in it, in about 100 to 250 words, and ends on something to smile at. It runs from A1 to B2. The facts go in the `note`, and each is looked up before it is written.
+- `life` is what people do, eat, and celebrate. `classics` is the books, films, songs, and programmes they grew up with. Each has texts from France and from Québec.
+- The people in a text are themselves, not examples of the French or of Quebecers. A habit is what many people do, and the text or its note says so when others don't.
+- A song, a film, or a book that is still protected is told about in our own words, without its lines.
+- The `hook` says in English what the text is about, without giving its end away.
+
+`jokes.json` is built by `build_jokes.py`. A joke has `ask`, `answer`, their English, and `why`, which says what makes it funny, mostly a word heard two ways. A tongue twister has only the line and its English. Leave out jokes about a people, a region, a body, or a religion, and those that need more than a sentence to explain. A learner gets the jokes up to their level, and at A1 those of A2 too.
+
 The texts of a level ship as a path through it, and the library's suggested order follows it. Texts written or retold for learners come first, then the originals, each group shortest first, and long reads last.
 
 Retellings go from A1 to B2, and written texts from A1 to C2. Originals start at B2, apart from songs and pieces of 160 words or fewer at B1 (`ReadingTest` checks this). Every level has at least nine texts.
@@ -607,7 +706,7 @@ The `note` gives a text's significance and context in a few plain sentences: whe
 
 ### grammar.json
 
-The small words that are taught in lessons rather than as cards: articles, pronouns, possessives, relatives, conjunctions, negation, quantifiers, prepositions (and phrases such as *à cause de*), and a few interjections. The numbers are cards of `core.json`, apart from *un* and *une*, which are here as the article. Each has a `term`, its meaning in `en` (with a short French example where the word has several uses), optional other spellings in `forms` (*d'* for *de*), and an optional `note` on how it is used. Tapping one of these words in a lesson, a situation, or a story shows this meaning instead of a card. The file is written by hand. Keep meanings short and write examples in France style.
+The small words of the language, which a tap explains: articles, pronouns, possessives, relatives, conjunctions, negation, quantifiers, prepositions (and phrases such as *à cause de*), and a few interjections. The numbers are cards of `core.json`, apart from *un* and *une*, which are here as the article. Each has a `term`, its meaning in `en` (with a short French example where the word has several uses), optional other spellings in `forms` (*d'* for *de*), an optional `note` on how it is used, and an optional `card`. Most of these words are taught in lessons rather than as cards. The 32 that a beginner needs to say anything at all (*je*, *avec*, *où*, *chez*) also have a card in `core.json`, whose ID starts with `mot-`, and `card` names it. *Mon* and *ma* name the same one. *Le*, *de*, *à*, *y*, and *en* have none, because no single English word says what they do. Tapping one of these words in a lesson, a situation, or a story shows this meaning instead of a card. The file is written by hand. Keep meanings short and write examples in France style.
 
 ### forms.json
 

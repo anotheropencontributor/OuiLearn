@@ -236,6 +236,18 @@ class BackupFormatTest {
         assertEquals(bytes("2.1.1.ouilearn").decodeToString(), BackupFile.encodeJson(backup))
     }
 
+    /** With the right answers in Small words, and that the cards for them were marked for a learner past A1. */
+    @Test
+    fun backupsFrom230HoldSmallWordsAndFinishedLevels() {
+        val backup = read("2.3.0.ouilearn")
+        assertEquals(setOf("mot-je", "mot-chez"), backup.cards.map { it.entryId }.filter { it.startsWith("mot-") }.toSet())
+        val activity = assertNotNull(backup.activity)
+        assertEquals(6, activity.smallWordsRight)
+        assertTrue(activity.smallWordsKnown)
+        assertEquals(listOf("true", "A1", "true"), listOf("share_phrases", "finished_levels", "culture_open").map { backup.settings[it] })
+        assertEquals(bytes("2.3.0.ouilearn").decodeToString(), BackupFile.encodeJson(backup))
+    }
+
     /** One without free notes keeps the format that every version since 0.1.0 reads. */
     @Test
     fun onlyFreeNotesRaiseTheVersion() {
@@ -350,9 +362,9 @@ class BackupFormatTest {
     @Test
     fun phraseTrainerCountsAreWrittenOnlyOnceThereAreAny() {
         val backup = read("1.0.0-rc.12.ouilearn")
-        val activity = assertNotNull(backup.activity).copy(expressionsRight = 4, linkingRight = 21)
+        val activity = assertNotNull(backup.activity).copy(expressionsRight = 4, linkingRight = 21, smallWordsRight = 6)
         val json = BackupFile.encodeJson(backup.copy(activity = activity))
-        assertTrue("\"expressionsRight\":4" in json && "\"linkingRight\":21" in json && "constructionsRight" !in json, json)
+        assertTrue("\"expressionsRight\":4" in json && "\"linkingRight\":21" in json && "\"smallWordsRight\":6" in json && "constructionsRight" !in json, json)
         assertEquals(activity, BackupFile.decodeJson(json).activity)
     }
 
@@ -387,6 +399,16 @@ class BackupFormatTest {
         assertTrue("asksRaised" !in BackupFile.encodeJson(backup))
         val json = BackupFile.encodeJson(backup.copy(activity = activity.copy(asksRaised = true)))
         assertEquals(true, BackupFile.decodeJson(json).activity?.asksRaised)
+    }
+
+    /** A backup without it has no cards for small words, so a learner past A1 has them marked known. */
+    @Test
+    fun knownSmallWordsAreNotedOnlyOnceTheyAreMarked() {
+        val backup = read("2.1.1.ouilearn")
+        val activity = assertNotNull(backup.activity)
+        assertEquals(false, activity.smallWordsKnown)
+        val json = BackupFile.encodeJson(backup.copy(activity = activity.copy(smallWordsKnown = true)))
+        assertEquals(true, BackupFile.decodeJson(json).activity?.smallWordsKnown)
     }
 
     /** When the format gains a field, add a backup from that version and point this test at it. */

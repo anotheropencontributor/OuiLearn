@@ -137,11 +137,11 @@ class StudyRepositoryTest {
         val regions = plenty.regionsToStudy.map { it.name }
         assertTrue(repo.buildQueue(plenty).none { it.entryId == "s1" })
         assertEquals(20, freshCount(plenty))
-        assertEquals(20, db.cards().observeLevelProgress(regions).first().single { it.level == "A2" }.total)
+        assertEquals(20, db.cards().observeLevelProgress(StudyScope(plenty)).first().single { it.level == "A2" }.total)
 
         repo.prioritise("s1")
         assertEquals("s1", repo.buildQueue(plenty).first().entryId)
-        assertEquals(21, db.cards().observeLevelProgress(regions).first().single { it.level == "A2" }.total)
+        assertEquals(21, db.cards().observeLevelProgress(StudyScope(plenty)).first().single { it.level == "A2" }.total)
     }
 
     @Test
@@ -162,7 +162,7 @@ class StudyRepositoryTest {
         assertEquals(setOf("ls-a2-time-1", "ls-a2-time-2"), repo.buildQueue(plenty).map { it.entryId }.filter { it.startsWith("ls-") }.toSet())
         // Once started, a sentence is a card in the queue but never a word of its level.
         makeReview("ls-a2-time-1", Direction.Recognition, noon - day)
-        assertEquals(20, db.cards().observeLevelProgress(regions).first().single { it.level == "A2" }.total)
+        assertEquals(20, db.cards().observeLevelProgress(StudyScope(plenty)).first().single { it.level == "A2" }.total)
         // A lesson passed again adds nothing twice.
         assertEquals(0, repo.addLessonSentences(listOf("a2-time")))
     }
@@ -289,7 +289,7 @@ class StudyRepositoryTest {
         installFrequency(
             words("f", Level.A1, 300) + opening.mapIndexed { n, id -> Entry(id = id, type = EntryType.Word, level = Level.A1, term = id, en = listOf(id), rank = 1_000 - n) },
         )
-        val a1 = settings.copy(newPerDay = 20)
+        val a1 = settings.copy(newPerDay = 20, newCardOrder = NewCardOrder.ByFrequency)
         val first = repo.buildQueue(a1, now = noon).map { it.entryId }
         assertEquals(opening.take(first.size), first)
         assertTrue("no level above", repo.buildQueue(a1.copy(startLevel = Level.B1, mixEasierWords = false), now = noon).none { it.entryId in opening })
@@ -427,13 +427,13 @@ class StudyRepositoryTest {
     fun oneNewCardInFiveIsAnExpression() = runBlocking {
         // setUp's twenty entries are in the core deck, the expressions and idioms.
         installFrequent()
-        val queue = repo.buildQueue(settings.copy(newPerDay = 10), now = noon).map { it.entryId }
+        val queue = repo.buildQueue(settings.copy(newPerDay = 10, sharePhrases = false), now = noon).map { it.entryId }
         assertEquals(listOf("f1", "f2", "f3", "f4"), queue.take(4))
         assertTrue(queue[4].startsWith("w"))
         assertEquals(listOf("f5", "f6", "f7", "f8"), queue.subList(5, 9))
         assertTrue(queue[9].startsWith("w"))
 
-        val oneInThree = repo.buildQueue(settings.copy(newPerDay = 6, phraseEvery = 3), now = noon).map { it.entryId.take(1) }
+        val oneInThree = repo.buildQueue(settings.copy(newPerDay = 6, sharePhrases = false, phraseEvery = 3), now = noon).map { it.entryId.take(1) }
         assertEquals(listOf("f", "f", "w", "f", "f", "w"), oneInThree)
     }
 
@@ -442,10 +442,59 @@ class StudyRepositoryTest {
         installFrequent()
         // Two words started on an earlier day: the next phrase comes after two more words, not four.
         listOf("f1", "f2").forEach { makeReview(it, Direction.Recognition, noon + 30 * day) }
-        val queue = repo.buildQueue(settings.copy(directions = StudyDirections.FrenchToEnglish), now = noon).map { it.entryId }
+        val queue = repo.buildQueue(settings.copy(directions = StudyDirections.FrenchToEnglish, sharePhrases = false), now = noon).map { it.entryId }
         assertEquals(listOf("f3", "f4"), queue.take(2))
         assertTrue(queue[2].startsWith("w"))
         assertEquals(listOf("f5", "f6"), queue.subList(3, 5))
+    }
+
+    /** Sixty words and the core deck's twenty: one new card in four, day after day, until both end together. */
+    @Test
+    fun aLevelsExpressionsAreSharedOutOverIt() = runBlocking {
+        installFrequent(count = 60)
+        val learner = settings.copy(newPerDay = 10, directions = StudyDirections.FrenchToEnglish)
+        val kinds: List<Pair<Int, Int>> = (0..7).map { d ->
+            val today = noon + d * day
+            val new = repo.buildQueue(learner, now = today).filter { it.state == CardState.New }
+            new.forEach { repo.grade(it, Rating.Easy, learner, 1_000, today) }
+            new.count { it.entryId.startsWith("w") } to new.size
+        }
+        assertEquals(80, kinds.sumOf { it.second })
+        assertTrue("$kinds", kinds.all { it.first in 2..3 })
+        // Expressions turned off leave the words alone, and nothing waits for them.
+        val wordsOnly = repo.buildQueue(learner.copy(decks = setOf("frequency")), now = noon + 9 * day)
+        assertTrue(wordsOnly.none { it.state == CardState.New })
+    }
+
+    /**
+     * With both directions, a word comes back a day after it was met. Those cards take no turn of the words not met yet, or
+     * days of expressions alone would follow days of words alone. A session left halfway goes on with the same cards.
+     */
+    @Test
+    fun wordsThatComeBackLeaveTheExpressionsSharedOut() = runBlocking {
+        installFrequent(count = 60)
+        for (staggered in listOf(true, false)) {
+            db.cards().upsertAll(db.cards().all().map { CardEntity(entryId = it.entryId, direction = it.direction) })
+            val learner = settings.copy(newPerDay = 10, staggerDirections = staggered)
+            // Words met long ago in French only, more than a day has room for.
+            val before = if (staggered) (1..12).map { "f$it" } + (1..4).map { "w$it" } else emptyList()
+            suspend fun start(card: CardEntity, at: Long) =
+                db.cards().upsert(card.copy(state = CardState.Review, introducedAt = at, lastReview = at, due = at + 900 * day, reps = 1, stability = 60.0, difficulty = 5.0))
+            for (id in before) start(card(id, Direction.Recognition), noon - 9 * day)
+            val met = before.toHashSet()
+            val order = StringBuilder()
+            for (d in 0..20) {
+                val today = noon + d * day
+                suspend fun new() = repo.buildQueue(learner, now = today).filter { it.state == CardState.New }
+                val all = new()
+                all.take(4).forEach { start(it, today) }
+                assertEquals("day $d, staggered $staggered", all.drop(4).map { it.entryId }.toSet(), new().map { it.entryId }.toSet())
+                all.drop(4).forEach { start(it, today) }
+                all.filter { met.add(it.entryId) }.forEach { order.append(it.entryId.first()) }
+            }
+            assertEquals(80 - before.size, order.length)
+            assertEquals("staggered $staggered", "fffw".repeat(12), order.take(48).toString())
+        }
     }
 
     @Test
@@ -459,8 +508,8 @@ class StudyRepositoryTest {
     fun randomOrderStaysWithinTheLevel() = runBlocking {
         installFrequent(Level.B1)
         repeat(5) {
-            val queue = repo.buildQueue(settings.copy(newCardOrder = NewCardOrder.Random), now = noon)
-            assertTrue(queue.all { it.entryId.startsWith("w") })
+            val queue = repo.buildQueue(settings.copy(newCardOrder = NewCardOrder.Random), now = noon + it * day)
+            assertTrue(queue.all { card -> card.entryId.startsWith("w") })
         }
     }
 
@@ -479,6 +528,7 @@ class StudyRepositoryTest {
         dayStart = StudyDay(s.dayStartHour).start(now),
         dayEnd = StudyDay(s.dayStartHour).end(now),
         dueBefore = 0,
+        stepsBefore = 0,
         includeMastered = s.reviewMastered,
         sentences = s.lessonCards,
         limit = Int.MAX_VALUE,

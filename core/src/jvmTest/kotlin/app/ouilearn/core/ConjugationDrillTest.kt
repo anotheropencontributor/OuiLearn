@@ -436,6 +436,12 @@ class ConjugationDrillTest {
     }
 
     @Test
+    fun aCountryDoesNotNarrowAMeaning() {
+        val wordings = VerbSenses.wordings(listOf("to correct", "to mark (UK, Canada), to grade (US, schoolwork)"), "corriger", Region.All)
+        assertEquals(listOf("to grade (US, schoolwork)"), wordings.filter { it.narrowed }.map { it.english })
+    }
+
+    @Test
     fun aMeaningGivenForTheNegativeIsNotAsked() {
         // « il en démord » is the opposite of "he sticks to his guns".
         assertEquals(null, ConjugationVerb.glossFor(listOf("(ne pas en démordre) to stick to one's guns"), "démordre"))

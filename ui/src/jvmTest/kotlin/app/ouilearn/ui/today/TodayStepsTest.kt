@@ -18,6 +18,7 @@ import app.ouilearn.core.lessons.GrammarPointFile
 import app.ouilearn.core.lessons.GrammarPoints
 import app.ouilearn.core.lessons.Lesson
 import app.ouilearn.core.lessons.Practice
+import app.ouilearn.core.reading.CultureGroup
 import app.ouilearn.core.reading.KnownWords
 import app.ouilearn.core.reading.ReadingKind
 import app.ouilearn.core.reading.ReadingParagraph
@@ -120,6 +121,23 @@ class TodayStepsTest {
         // What the learner picks instead and what the app asks still go first.
         assertEquals("food", assertIs<Step.ToLesson>(next(left(RoutineKind.LeOuLa, 10), ui = ui(chosen = LastActivity(ActivityKind.Lesson, "food")))).lesson.id)
         assertIs<Step.Offered>(next(left(RoutineKind.LeOuLa, 10), ui = ui(offer = Offer.HigherLevel(NextLevel(Level.A1, Level.A2, 90)))))
+    }
+
+    @Test
+    fun aStepForCultureOpensATextAboutIt() {
+        val culture = listOf("snow", "bread").map { text(it).copy(culture = CultureGroup.Life) }
+        val plan = DayPlan(left = listOf(left(RoutineKind.Culture)))
+        fun next(ui: StepsUi) = todaySteps(ui.copy(texts = texts + culture), wide = true, plan = plan)
+        val first = next(ui())
+        assertEquals("snow", assertIs<Step.ToText>(first.next).text.id)
+        assertEquals(first.next, first.fitting[RoutineKind.Culture])
+        assertEquals("bread", assertIs<Step.ToText>(next(ui(read = setOf("snow"))).next).text.id)
+        assertEquals("bread", assertIs<Step.ToText>(next(ui(unfinished = listOf("tale", "bread"))).next).text.id)
+        // Once all are read they come round again, a new one each day.
+        val again = (0L..1L).map { assertIs<Step.ToText>(next(ui(day = it, read = setOf("snow", "bread"))).next).text.id }
+        assertEquals(setOf("snow", "bread"), again.toSet())
+        // After one of them, the day has had its text.
+        assertIs<Step.ToLesson>(todaySteps(ui(day = TEXT_DAY), wide = true, plan = DayPlan(done = setOf(RoutineKind.Culture))).next)
     }
 
     /** Study has the cards beside it, so they are never what comes next. */
@@ -506,6 +524,16 @@ class TodayStepsTest {
         assertNull(button(StudyState.FirstWords, due = 0, fresh = 15))
         assertNull(button(StudyState.Ready, due = 0, fresh = 15), "Study has the same cards")
         assertNull(button(StudyState.StepsLeft, due = 0, more = 5), "its own button has them")
+    }
+
+    /** Eight new cards answered Good are eight reviews of a goal of fifteen, and their second step gives the rest. */
+    @Test
+    fun cardsInTheirFirstStepsAreOfferedWhileTheGoalIsOpen() {
+        fun offered(ui: StudyUi) = stepsForGoal(studyState(ui), ui.today)
+        assertTrue(offered(study(waiting = 8, beyond = 5)))
+        assertFalse(offered(study(waiting = 8, beyond = 5, met = true)), "then a few more new ones come first, as before")
+        assertFalse(offered(study(waiting = 8, due = 3)))
+        assertFalse(offered(study(beyond = 5)))
     }
 
     @Test

@@ -51,12 +51,12 @@ object PhraseItems {
         val words = grammar.mapNotNull { g ->
             val (level, functions) = LinkingWords.grammar[g.term] ?: return@mapNotNull null
             PhraseItem(
-                id = GrammarWords.PREFIX + g.term,
+                id = g.card ?: (GrammarWords.PREFIX + g.term),
                 term = g.term,
                 meanings = listOf(g.en.replace(BRACKETS, "").replace(SPACES, " ").trim().trimEnd(',', ';')),
                 level = level,
                 functions = functions,
-                card = false,
+                card = g.card != null,
                 shape = PhraseShape.of(g.term, pos = null, kind),
                 note = g.note,
             )

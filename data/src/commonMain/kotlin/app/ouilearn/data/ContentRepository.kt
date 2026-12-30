@@ -27,9 +27,14 @@ import app.ouilearn.core.mistakes.MistakeFile
 import app.ouilearn.core.mistakes.Mistakes
 import app.ouilearn.core.placement.VocabularyCheck
 import app.ouilearn.core.placement.VocabularyCheckFile
+import app.ouilearn.core.places.PlaceTrainer
+import app.ouilearn.core.places.PlacesFile
 import app.ouilearn.core.progress.IdChanges
+import app.ouilearn.core.reading.Culture
+import app.ouilearn.core.reading.JokeFile
 import app.ouilearn.core.reading.Reading
 import app.ouilearn.core.reading.ReadingFile
+import app.ouilearn.core.smallwords.SmallWords
 import app.ouilearn.core.text.Homophones
 import app.ouilearn.core.text.WordForms
 import kotlin.concurrent.Volatile
@@ -115,10 +120,32 @@ class ContentRepository(private val assets: AssetLoader) {
     }
 
     @Volatile
+    private var jokeCache: JokeFile? = null
+
+    suspend fun jokes(): JokeFile = jokeCache ?: withContext(Dispatchers.IO) {
+        Culture.parseJokes(englishAsset(JOKES_ASSET, JOKE_KEYS)).also { jokeCache = it }
+    }
+
+    @Volatile
     private var genderCache: GenderFile? = null
 
     suspend fun genderFile(): GenderFile = genderCache ?: withContext(Dispatchers.IO) {
         GenderTrainer.parse(englishAsset(GENDER_ASSET, GENDER_KEYS)).also { genderCache = it }
+    }
+
+    @Volatile
+    private var placesCache: PlacesFile? = null
+
+    /** deck/places.json: the only English in it is names, which every spelling writes alike. */
+    suspend fun places(): PlacesFile = placesCache ?: withContext(Dispatchers.IO) {
+        PlaceTrainer.parse(assets.read(PLACES_ASSET)).also { placesCache = it }
+    }
+
+    @Volatile
+    private var smallWordsCache: SmallWords? = null
+
+    suspend fun smallWords(): SmallWords = smallWordsCache ?: withContext(Dispatchers.IO) {
+        SmallWords(SmallWords.parse(englishAsset(SMALL_WORDS_ASSET, SMALL_WORD_KEYS)), places().places).also { smallWordsCache = it }
     }
 
     @Volatile
@@ -155,7 +182,9 @@ class ContentRepository(private val assets: AssetLoader) {
         lessonCache = null
         pointCache = null
         readingCache = null
+        jokeCache = null
         genderCache = null
+        smallWordsCache = null
         topicCache = null
     }
 
@@ -166,9 +195,12 @@ class ContentRepository(private val assets: AssetLoader) {
         const val MISTAKES_ASSET = "deck/mistakes.json"
         const val DIFFERENCES_ASSET = "deck/differences.json"
         const val GENDER_ASSET = "deck/gender.json"
+        const val PLACES_ASSET = "deck/places.json"
+        const val SMALL_WORDS_ASSET = "deck/small_words.json"
         const val LESSONS_ASSET = "deck/lessons.json"
         const val POINTS_ASSET = "deck/points.json"
         const val READING_ASSET = "deck/reading.json"
+        const val JOKES_ASSET = "deck/jokes.json"
         const val IDS_ASSET = "deck/ids.json"
         const val FORMS_ASSET = "deck/forms.json"
         const val GRAMMAR_ASSET = "deck/grammar.json"
@@ -179,12 +211,14 @@ class ContentRepository(private val assets: AssetLoader) {
         // French, or French mixed with English (a mistake's prompt), are left out.
         private val LESSON_KEYS = setOf("title", "goal", "tip", "en", "note", "text", "why", "line_en")
         private val POINT_KEYS = setOf("title", "name_en", "hint")
-        private val READING_KEYS = setOf("title_en", "note", "en")
+        private val READING_KEYS = setOf("title_en", "note", "hook", "en")
+        private val JOKE_KEYS = setOf("ask_en", "answer_en", "why")
         private val SITUATION_KEYS = setOf("title", "prompt")
         private val MISTAKE_KEYS = setOf("title", "summary", "explanation", "en", "why")
         private val DIFFERENCE_KEYS = setOf("text")
         private val GENDER_KEYS = setOf("en")
         private val GRAMMAR_KEYS = setOf("en", "note")
+        private val SMALL_WORD_KEYS = setOf("en")
         private val TOPIC_KEYS = setOf("en", "notes", "note", "title", "summary")
     }
 }

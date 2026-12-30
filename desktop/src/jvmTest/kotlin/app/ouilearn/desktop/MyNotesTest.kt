@@ -109,6 +109,7 @@ class MyNotesTest {
         runDesktopComposeUiTest(width = 1440, height = 900) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             click("Learn")
+            click("Lessons")
             click("Introduce yourself")
             click("Note")
             waitFor("New note")
@@ -135,6 +136,7 @@ class MyNotesTest {
         runDesktopComposeUiTest(width = 412, height = 915) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             click("Learn")
+            click("Lessons")
             click("Introduce yourself")
             click("Note")
             waitFor("Write or paste anything")
@@ -234,6 +236,7 @@ class MyNotesTest {
         runDesktopComposeUiTest(width = 412, height = 915) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             click("Learn")
+            click("Lessons")
             click("Introduce yourself")
             app.withSavesHeld {
                 click("Note")
@@ -336,6 +339,7 @@ class MyNotesTest {
         runDesktopComposeUiTest(width = 1440, height = 900) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             click("Learn")
+            click("Lessons")
             click("Introduce yourself")
             click("Note")
             waitFor("New note")
@@ -371,6 +375,7 @@ class MyNotesTest {
         runDesktopComposeUiTest(width = 1440, height = 900) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             click("Learn")
+            click("Lessons")
             click("Introduce yourself")
             click("Note")
             waitFor("un accord")
@@ -698,6 +703,7 @@ class MyNotesTest {
         runDesktopComposeUiTest(width = 412, height = 915) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             click("Learn")
+            click("Lessons")
             click("Introduce yourself")
             click("Note")
             field().performTextInput("bonjour")

@@ -7,7 +7,7 @@ Constitution is reused under the Licence Ouverte 2.0, and the Canadian Charter i
 Canada's Reproduction of Federal Law Order.
 
 core.json, topics.json, situations.json, mistakes.json, gender.json, lessons.json, points.json,
-grammar.json, differences.json, sentences.json, index.json, ids.json
+grammar.json, differences.json, sentences.json, places.json, small_words.json, index.json, ids.json
   Written for OuiLearn by Adil Amarsi and OuiLearn contributors.
 
 reading.json
@@ -21,6 +21,10 @@ reading.json
   from the Justice Laws Website, reproduced under the Reproduction of Federal Law Order (SI/97-5).
   It is not an official version and is not covered by CC BY-SA 4.0.
   Authors, works and editions are listed in NOTICE.md at the project root.
+
+jokes.json
+  Jokes and tongue twisters that are told all over France and Québec and have no known author. The wording,
+  the English, and the explanations were written for OuiLearn (CC BY-SA 4.0).
 
 frequency.json
   Adapted from Lexique 4.15 (B. New, C. Pallier et al., http://www.lexique.org, CC BY-SA 4.0)

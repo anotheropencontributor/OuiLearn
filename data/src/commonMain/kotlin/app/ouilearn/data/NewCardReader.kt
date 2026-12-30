@@ -26,6 +26,7 @@ import app.ouilearn.data.db.PART_ALL
 import app.ouilearn.data.db.PART_PHRASES
 import app.ouilearn.data.db.PART_SENTENCES
 import app.ouilearn.data.db.PART_WORDS
+import app.ouilearn.data.db.StartedCount
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 
@@ -49,7 +50,7 @@ internal class NewCardReader(
     private val met: Set<String>,
 ) {
     private val directions = scope.directions
-    private val random = settings.newCardOrder == NewCardOrder.Random
+    private val order = settings.newCardOrder
 
     /** A word can have a new card in every direction studied, and one that is busy in all but one. */
     private val limit = maxOf(directions.size, 2).let { each -> (places + spare) * each + busy.size * (each - 1) }
@@ -60,14 +61,14 @@ internal class NewCardReader(
      * in its own order, and mixed level by level.
      */
     suspend fun read(topic: String?): List<CardEntity> {
-        if (random) return part(PART_ALL, topic)
+        if (order == NewCardOrder.Random) return part(PART_ALL, topic)
         // Each goes through every new card. Both at once is most of what a learner waits for when a session opens.
         val (first, phrases) = coroutineScope {
             val phrases = async { part(PART_PHRASES, topic) }
             part(PART_WORDS, topic) to phrases.await()
         }
         val words = openingFirst(first, topic)
-        return if (words.isEmpty() || phrases.isEmpty()) words + phrases else mixed(words, phrases)
+        return if (words.isEmpty() || phrases.isEmpty()) words + phrases else mixed(words, phrases, topic)
     }
 
     /**
@@ -76,7 +77,7 @@ internal class NewCardReader(
      */
     private suspend fun part(part: Int, topic: String?): List<CardEntity> {
         suspend fun fresh(sentences: Boolean, among: List<String> = directions) =
-            db.cards().fresh(scope, dayStart, dayEnd, limit, random, part, topic, among, sentences)
+            db.cards().fresh(scope, dayStart, dayEnd, limit, order, part, topic, among, sentences)
         val rows = fresh(scope.sentences)
         val full = rows.size >= limit
         // Sentences queued by lessons sort ahead of ordinary words, and only a share of them is taken each day.
@@ -103,17 +104,18 @@ internal class NewCardReader(
 
     /** The first sentences that wait, whatever stands before them in [read]. */
     suspend fun sentences(): List<CardEntity> =
-        db.cards().fresh(scope, dayStart, dayEnd, limit, random, PART_SENTENCES).filter { it.entryId !in busy }.distinctBy { it.entryId }
+        db.cards().fresh(scope, dayStart, dayEnd, limit, order, PART_SENTENCES).filter { it.entryId !in busy }.distinctBy { it.entryId }
 
     private suspend fun holdSentences(cards: List<CardEntity>): Boolean =
         cards.map { it.entryId }.chunked(QUERY_CHUNK).any { db.entries().sentencesAmong(it).isNotEmpty() }
 
     /**
-     * [words] with those of [OPENING_WORDS] before the ordinary ones. The most frequent words are nearly all
+     * By frequency, [words] with those of [OPENING_WORDS] before the ordinary ones. The most frequent words are nearly all
      * verbs and small words. A beginner's first forty have people, food, and places among them, and then the
-     * words go on by frequency.
+     * words go on by frequency. The recommended order starts with people, food, and places on its own.
      */
     private suspend fun openingFirst(words: List<CardEntity>, topic: String?): List<CardEntity> {
+        if (order != NewCardOrder.ByFrequency) return words
         if (settings.startLevel != Level.A1 || Level.A1 !in settings.levels || EntryType.Word !in settings.types) return words
         if (topic != null || settings.topics.isNotEmpty() || FREQUENCY_DECK !in settings.decks) return words
         if ((started()[Level.A1.name]?.words ?: 0) >= OPENING_WORDS.size) return words
@@ -127,26 +129,52 @@ internal class NewCardReader(
             card.direction != Direction.Listening && card.direction.name in directions && (!turns.staggered || card.isFirstOfWord)
 
     /** [words] and [phrases] of each level mixed, going on from what the learner has started ([mixPhrases]). */
-    private suspend fun mixed(words: List<CardEntity>, phrases: List<CardEntity>): List<CardEntity> {
-        val entries = db.entries().getAll((words + phrases).map { it.entryId }).associateBy { it.id }
+    private suspend fun mixed(words: List<CardEntity>, phrases: List<CardEntity>, topic: String?): List<CardEntity> {
+        val cards = words + phrases
+        val entries = db.entries().getAll(cards.map { it.entryId }).associateBy { it.id }
         val counts = started()
+        // A topic's words and those asked for are lists of their own, far from the numbers of a whole level.
+        val shares = settings.sharesPhrases && topic == null
+        // A word that comes back in its other direction is no longer among those left. It would take the turn of one that is.
+        val back = if (shares) cards.map { it.entryId }.chunked(QUERY_CHUNK).flatMapTo(HashSet()) { db.cards().touchedAmong(it) } else emptySet()
+        val groups = cards.associateWith { group(it, entries[it.entryId], comesBack = it.entryId in back) }
+        val left = if (shares) left(groups.values.filter { it >= ORDINARY_CARDS }.toSet()) else emptyMap()
         // A beginner's first cards are « bonjour » and « merci », not « être » and « pas ».
-        val firstCards = if (settings.startLevel == Level.A1) ORDINARY_CARDS + Level.A1.ordinal else null
+        val firstCards = if (settings.startLevel == Level.A1) ORDINARY_CARDS + NOT_MET else null
         return mixPhrases(
-            words, phrases, settings.phraseEvery, { group(it, entries[it.entryId]) },
+            words.sortedBy(groups::getValue), phrases.sortedBy(groups::getValue), settings.phraseEvery, groups::getValue,
             opening = { if (it == firstCards) OPENING_PHRASES else 0 },
-        ) { counts[Level.entries.getOrNull(it % 10)?.name] ?: Started(0, 0) }
+            early = { if (levelOf(it) == Level.A1 && it % 2 == NOT_MET) EARLY_CARDS else 0 },
+            left = left::get,
+        ) { counts[levelOf(it)?.name] ?: Started(0, 0) }
     }
 
-    /** The place of [card] in the mix, lower first: asked for, with a list, or neither; the learner's own; from their level up; its level. */
-    private fun group(card: CardEntity, entry: EntryEntity?): Int {
+    /**
+     * The place of [card] in the mix, lower first: asked for, with a list, or neither; the learner's own; from their
+     * level up; its level; and in it, a word that [comesBack] before one not met yet.
+     */
+    private fun group(card: CardEntity, entry: EntryEntity?, comesBack: Boolean): Int {
         val level = Level.entries.indexOfFirst { it.name == entry?.level }.let { if (it < 0) Level.entries.size else it }
         val asked = when {
             card.priority >= ASKED -> 0
             card.priority > 0 -> 1000
             else -> 2000
         }
-        return asked + (if (entry?.custom == true) 0 else 100) + (if (level < settings.startLevel.ordinal) 10 else 0) + level
+        return asked + (if (entry?.custom == true) 0 else 100) + (if (level < settings.startLevel.ordinal) 20 else 0) + 2 * level + (if (comesBack && card.priority == 0) 0 else NOT_MET)
+    }
+
+    private fun levelOf(group: Int): Level? = Level.entries.getOrNull(group % 20 / 2)
+
+    /** What each of the [groups] of ordinary cards still has for the learner. */
+    private suspend fun left(groups: Set<Int>): Map<Int, Left> {
+        val (unmet, back) = groups.partition { it % 2 == NOT_MET }
+        fun of(groups: List<Int>, rows: List<StartedCount>) = groups.associateWith { group ->
+            val (phrases, words) = rows.filter { it.level == levelOf(group)?.name }.partition { it.phrase }
+            Left(words = words.sumOf { it.count }, phrases = phrases.sumOf { it.count })
+        }
+        fun List<Int>.levels() = mapNotNull { levelOf(it)?.name }
+        return of(unmet, db.cards().leftByLevel(scope, unmet.levels())) +
+            if (back.isEmpty()) emptyMap() else of(back, db.cards().comingBackByLevel(scope, back.levels(), dayStart, dayEnd))
     }
 
     private var started: Map<String, Started>? = null
@@ -160,7 +188,13 @@ internal class NewCardReader(
         /** How many of the core deck's cards, phrases and numbers in turn, a new beginner meets before the first frequency word. */
         const val OPENING_PHRASES = 8
 
-        /** The first words of a new beginner, after which they come by frequency. */
+        /**
+         * How many of the A1 cards have a phrase, number, or small word in every two. After ten days or so, a beginner has the
+         * numbers to ten and « où sont les toilettes ? ».
+         */
+        const val EARLY_CARDS = 150
+
+        /** The first words of a new beginner who takes the most frequent words first ([NewCardOrder.ByFrequency]). */
         val OPENING_WORDS = listOf(
             "etre-verb", "avoir-verb", "homme-noun", "femme-noun", "aller-verb", "maison-noun", "vouloir-verb", "eau-noun", "enfant-noun", "faire-verb",
             "ami-noun", "pain-noun", "manger-verb", "cafe-noun", "boire-verb", "oui-adv", "non-adv", "famille-noun", "ville-noun", "pere-noun",
@@ -170,5 +204,8 @@ internal class NewCardReader(
 
         /** The place in the mix of cards that are neither asked for nor the learner's own, before their level is added. */
         private const val ORDINARY_CARDS = 2100
+
+        /** Added to the place of a card whose word the learner hasn't met. */
+        private const val NOT_MET = 1
     }
 }

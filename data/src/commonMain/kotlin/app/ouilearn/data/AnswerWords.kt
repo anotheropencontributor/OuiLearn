@@ -18,8 +18,10 @@ import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.PartOfSpeech
+import app.ouilearn.core.deck.Region
 import app.ouilearn.core.english.EnglishSpelling
 import app.ouilearn.core.mistakes.Mistake
+import app.ouilearn.core.text.GrammarWords
 import app.ouilearn.core.text.Homophones
 import app.ouilearn.core.text.Inflection
 import app.ouilearn.core.text.Inflections
@@ -39,6 +41,25 @@ import kotlinx.coroutines.withContext
  */
 data class TypedWord(val term: String, val meanings: List<String>, val difference: String?)
 
+/** An example of a word, with the [forms] of the word that are in it. */
+data class WordInContext(val sentence: String, val forms: Set<String>) {
+    /** Where the word stands in [shown], the sentence as the learner's region spaces it. */
+    fun places(shown: String): List<IntRange> = words(shown).filter { it.value.lowercase() in forms }.map { it.range }
+
+    internal data class Word(val value: String, val range: IntRange)
+
+    companion object {
+        private val LETTERS = Regex("\\p{L}+(?:-\\p{L}+)*")
+
+        /** The words of [text], those with a hyphen whole and in their parts: « rentre-dedans », « référez-vous ». */
+        internal fun words(text: String): List<Word> = LETTERS.findAll(text).flatMap { match ->
+            var at = match.range.first
+            val parts = match.value.split('-').map { part -> Word(part, at..<at + part.length).also { at += part.length + 1 } }
+            if (parts.size == 1) parts else parts + Word(match.value, match.range)
+        }.toList()
+    }
+}
+
 /** What learners often get wrong with a word, for the end of a session that missed it. */
 sealed interface Pitfall {
     /** The word is easily taken for [others], and [text] tells them apart. */
@@ -48,9 +69,10 @@ sealed interface Pitfall {
 }
 
 /** What a learner's typed answer can be, besides the card's own word: another word with its meaning, a form, or a word like it. */
-class AnswerWords internal constructor(private val db: OuiDatabase, private val content: ContentRepository, kept: KeptLists) {
+class AnswerWords internal constructor(private val db: OuiDatabase, private val content: ContentRepository, private val own: OwnMeanings, kept: KeptLists) {
     private val meanings = kept.list<Index>()
     private val oppositeOf = kept.list<Map<String, Set<String>>>()
+    private val grammar = kept.list<Map<String, GrammarMeaning>>()
 
     /**
      * Other French words whose first English meaning matches one of this entry's meanings, so a
@@ -110,8 +132,11 @@ class AnswerWords internal constructor(private val db: OuiDatabase, private val 
 
     private fun sameKind(a: WordKind?, b: WordKind?): Boolean = a == null || b == null || a == b
 
-    private suspend fun index(): Index = meanings.get(context = Dispatchers.IO) {
-        val rows = db.entries().glosses()
+    private suspend fun index(): Index = meanings.get(own.region(), Dispatchers.IO) {
+        val rows = db.entries().glosses().let { rows ->
+            val first = own.first(rows, { it.id }, { it.gloss })
+            rows.map { row -> first[row.id]?.let { row.copy(gloss = it) } ?: row }
+        }
         Index(
             byMeaning = rows.mapNotNull { row ->
                 val first = EnglishMeaning.of(row.gloss).firstOrNull()?.takeUnless { EnglishMeaning.isOfPhrase(row.gloss, row.term, first = true) } ?: return@mapNotNull null
@@ -121,13 +146,23 @@ class AnswerWords internal constructor(private val db: OuiDatabase, private val 
         )
     }
 
+    /** The first meaning of a grammar word, or null for one too short to compare: « ne », « un ». */
+    private class GrammarMeaning(val meaning: String?, val card: String?)
+
+    private suspend fun grammarWords(): Map<String, GrammarMeaning> = grammar.get(context = Dispatchers.IO) {
+        GrammarWords.parse(content.grammarJson()).associate { it.term to GrammarMeaning(EnglishMeaning.of(it.en.substringBefore(';')).firstOrNull()?.word, it.card) }
+    }
+
     private fun kindOf(entry: Entry): WordKind? = if (entry.id.startsWith(CUSTOM_PREFIX)) null else WordKind.of(entry)
 
     private suspend fun cards(ids: Collection<String>): List<Entry> = decoded { getAll(ids.toList()) }
 
     /** The cards that [read] finds, decoded off the main thread, where the answer is opening meanwhile. */
     private suspend fun decoded(read: suspend EntryDao.() -> List<EntryEntity>): List<Entry> =
-        withContext(Dispatchers.Default) { db.entries().read().map { decodeEntry(it.json) } }
+        withContext(Dispatchers.Default) {
+            val region = own.region()
+            db.entries().read().map { decodeEntry(it.json, region) }
+        }
 
     /** The cards whose headword is the answer [typed] but for its accents, with or without its article. */
     private suspend fun cardsOf(typed: String): List<Entry> {
@@ -211,8 +246,8 @@ class AnswerWords internal constructor(private val db: OuiDatabase, private val 
      */
     suspend fun pitfall(entry: Entry): Pitfall? {
         differences(entry).firstOrNull { it.second.isNotEmpty() }?.let { (text, others) -> return Pitfall.MixedUp(text, others) }
-        val own = entry.id.startsWith(CUSTOM_PREFIX)
-        return content.mistakes().mistakes.filter { entry.id in it.words || own && entry.term in it.grammarWords }.minByOrNull { it.words.size }?.let(Pitfall::Common)
+        val small = if (entry.id.startsWith(CUSTOM_PREFIX)) setOf(entry.term) else grammarWords().filterValues { it.card == entry.id }.keys
+        return content.mistakes().mistakes.filter { entry.id in it.words || small.any(it.grammarWords::contains) }.minByOrNull { it.words.size }?.let(Pitfall::Common)
     }
 
     /**
@@ -290,15 +325,35 @@ class AnswerWords internal constructor(private val db: OuiDatabase, private val 
     }
 
     /**
-     * Of [entries], the ids of those that another listed card is spelled like: « avoir » the noun
-     * beside the verb. Heard alone, the two can't be told apart.
+     * Of [entries], the ids of those that another listed card or a grammar word is spelled like: « avoir »
+     * the noun beside the verb, « le ton » beside « ton ». Heard alone, the two can't be told apart. A
+     * grammar word with the card's own meaning is the same word, as « quand » is.
      */
     suspend fun spelledLikeAnother(entries: Collection<Entry>): Set<String> = withContext(Dispatchers.Default) {
         val idsByTerm = entries.map { it.term }.distinct().chunked(QUERY_CHUNK)
             .flatMap { db.entries().withTerms(it) }
-            .filterNot { decodeEntry(it.json).unlisted }
+            .filterNot { DeckParser.decodeEntry(it.json).unlisted }
             .groupBy({ it.term }, { it.id })
-        entries.filter { entry -> idsByTerm[entry.term].orEmpty().any { it != entry.id } }.mapTo(HashSet()) { it.id }
+        val grammar = grammarWords()
+        entries.filter { entry ->
+            idsByTerm[entry.term].orEmpty().any { it != entry.id } ||
+                grammar[entry.term]?.takeIf { it.card != entry.id }?.let { word -> EnglishMeaning.of(entry).none { it.word == word.meaning } } == true
+        }.mapTo(HashSet()) { it.id }
+    }
+
+    /**
+     * The example that the front of [entry]'s French to English card shows under the word, of those a
+     * learner in [region] sees. Null for the many cards whose word is clear by itself.
+     */
+    suspend fun inContext(entry: Entry, region: Region, includeOther: Boolean): WordInContext? {
+        if (!entry.frontExample) return null
+        val example = entry.examplesFor(region, includeOther).firstOrNull() ?: return null
+        val own = (listOf(entry.term) + entry.feminine).map { it.removePrefix("se ").removePrefix("s'").lowercase() }
+        val spelled = (own + own.map { it + "s" }).toSet()
+        val words = WordInContext.words(example.fr).map { it.value.lowercase() }
+        // Most sentences have the word as it is spelled on the card. The others need forms.json, too large to read before a first card.
+        val found = words.filter { it in spelled }.ifEmpty { formsOf().let { forms -> words.filter { entry.id in forms(it) } } }
+        return WordInContext(example.fr, found.toSet())
     }
 
     private companion object {

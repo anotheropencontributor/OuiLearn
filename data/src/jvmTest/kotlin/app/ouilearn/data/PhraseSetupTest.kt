@@ -115,8 +115,8 @@ class PhraseSetupTest {
         val linking = PhraseChoices.defaults(PhraseKind.LinkingWords)
         assertTrue(PhraseExercise.Function in linking.forLevel(PhraseKind.LinkingWords, Level.B1).exercises)
         assertFalse(PhraseExercise.Function in linking.forLevel(PhraseKind.LinkingWords, Level.B2).exercises)
-        assertFalse(linking.forLevel(PhraseKind.LinkingWords, Level.B1).typeGaps)
-        assertTrue(linking.forLevel(PhraseKind.LinkingWords, Level.B2).typeGaps)
+        assertFalse(linking.forLevel(PhraseKind.LinkingWords, Level.A2).typeGaps)
+        assertTrue(linking.forLevel(PhraseKind.LinkingWords, Level.B1).typeGaps)
         assertFalse(PhraseExercise.Function in PhraseChoices.defaults(PhraseKind.Expressions).forLevel(PhraseKind.Expressions, Level.A1).exercises)
     }
 

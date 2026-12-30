@@ -19,6 +19,9 @@ import kotlinx.serialization.Serializable
 /** Where things went in 2.0.0. It opens over Today once, and [again] from Settings. */
 @Serializable data class MovedRoute(val again: Boolean = false)
 
+/** Says once that the words of [levels], their names joined by commas, are finished. It opens over Today. */
+@Serializable data class LevelFinishedRoute(val levels: String)
+
 @Serializable object BrowseRoute
 
 /** The one search, over words, grammar, lessons, practice, situations, texts, and pages. */
@@ -43,9 +46,10 @@ import kotlinx.serialization.Serializable
 
 /**
  * [words], ids joined by commas, makes the session free practice of those words. After a break a session
- * holds as many cards as the daily goal at a time, unless it is the [whole] day's.
+ * holds as many cards as the daily goal at a time, unless it is the [whole] day's. With [ahead] it doesn't
+ * wait for the cards in their first steps.
  */
-@Serializable data class StudyRoute(val topic: String? = null, val mode: String = app.ouilearn.data.StudyMode.All.name, val more: Boolean = false, val words: String? = null, val whole: Boolean = false)
+@Serializable data class StudyRoute(val topic: String? = null, val mode: String = app.ouilearn.data.StudyMode.All.name, val more: Boolean = false, val words: String? = null, val whole: Boolean = false, val direction: String? = null, val practise: Boolean = false, val ahead: Boolean = false)
 
 @Serializable object TopicsRoute
 @Serializable data class TopicRoute(val id: String)
@@ -53,6 +57,7 @@ import kotlinx.serialization.Serializable
 @Serializable data class MistakeRoute(val id: String)
 @Serializable data class DrillRoute(val mistakeId: String? = null)
 @Serializable object GenderRoute
+@Serializable object SmallWordsRoute
 
 /** [tenses] (from Practice.tenseKey) starts one round with those tenses, leaving the learner's own choice alone. [verb] asks only about that infinitive. */
 @Serializable data class ConjugationRoute(val tenses: String? = null, val verb: String? = null)
@@ -61,6 +66,9 @@ import kotlinx.serialization.Serializable
 @Serializable data class PhraseRoute(val kind: String, val focus: String? = null, val family: String? = null)
 
 @Serializable data class GenderDrillRoute(val infinite: Boolean = true, val endingsMode: Boolean = false)
+
+/** A round of Small words, or one that goes on. [words] are [WordChoice][app.ouilearn.core.smallwords.WordChoice]s, or null for the groups the learner has ticked. */
+@Serializable data class SmallWordsDrillRoute(val words: String? = null, val endless: Boolean = false)
 @Serializable object AboutRoute
 @Serializable object RoutineRoute
 
@@ -120,6 +128,9 @@ import kotlinx.serialization.Serializable
 
 /** The texts, to pick one to listen to. */
 @Serializable object ListenRoute
+
+/** The texts about how people live and what they grew up with, and the day's joke. */
+@Serializable object CultureRoute
 @Serializable data class EntryRoute(val id: String)
 @Serializable data class GrammarWordRoute(val term: String)
 /** The form for a card of the learner's own, new or [id]'s. [sentence] opens it at the example, to add one. */

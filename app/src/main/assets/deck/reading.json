@@ -1,5 +1,5 @@
 {
- "version": 32,
+ "version": 38,
  "texts": [
   {
    "id": "texto-de-montreal",
@@ -1219,6 +1219,136 @@
    ]
   },
   {
+   "id": "culture-chalet",
+   "level": "A1",
+   "kind": "written",
+   "title": "Une fin de semaine au chalet",
+   "title_en": "A Weekend at the Cottage",
+   "author": "OuiLearn",
+   "work": "Textes sur la culture",
+   "year": 2026,
+   "form": "everyday",
+   "theme": "culture",
+   "region": "qc",
+   "culture": "life",
+   "hook": "Rain, cards, and no internet",
+   "note": "In Québec, « un chalet » is a cottage in the country, often by a lake, and many families rent or share one. « Fin de semaine » is the usual word there for the weekend, and « auto » for a car.",
+   "paragraphs": [
+    {
+     "fr": "Vendredi soir, Julie, Marc et les enfants vont au chalet. C'est une petite maison en bois, au bord d'un lac.",
+     "en": "On Friday evening, Julie, Marc, and the children go to the cottage. It's a small wooden house by a lake."
+    },
+    {
+     "fr": "« Il y a Internet ? demande Zoé.\n– Non, dit Julie.\n– Il y a une télé ?\n– Non plus. »\nZoé a treize ans. Elle n'est pas contente.",
+     "en": "\"Is there any internet?\" asks Zoé.\n\"No,\" says Julie.\n\"Is there a TV?\"\n\"Not that either.\"\nZoé is thirteen. She isn't happy."
+    },
+    {
+     "fr": "Samedi, il pleut. On joue aux cartes toute la journée. Le soir, Marc fait un feu et on mange des hot-dogs. Zoé gagne dix fois. Elle rit beaucoup.",
+     "en": "On Saturday, it rains. They play cards all day. In the evening, Marc makes a fire and they eat hot dogs. Zoé wins ten times. She laughs a lot."
+    },
+    {
+     "fr": "Dimanche matin, il fait très beau. Le lac est bleu. Mais dimanche, c'est fini : il faut rentrer.",
+     "en": "On Sunday morning, the weather is lovely. The lake is blue. But on Sunday, it's over: they have to go home."
+    },
+    {
+     "fr": "Dans l'auto, Zoé regarde son téléphone. Puis elle demande :\n« On revient quand ? »",
+     "en": "In the car, Zoé looks at her phone. Then she asks,\n\"When are we coming back?\""
+    }
+   ],
+   "glossary": [
+    {
+     "term": "en bois",
+     "en": "made of wood"
+    },
+    {
+     "term": "chalet",
+     "en": "country cottage"
+    },
+    {
+     "term": "auto",
+     "en": "car"
+    },
+    {
+     "term": "hot-dogs",
+     "en": "hot dogs"
+    }
+   ],
+   "lessons": [
+    "a1-days",
+    "a1-weather"
+   ],
+   "topics": [
+    "leisure",
+    "housing"
+   ],
+   "questions": []
+  },
+  {
+   "id": "culture-boulangerie",
+   "level": "A1",
+   "kind": "written",
+   "title": "Dimanche à la boulangerie",
+   "title_en": "Sunday at the Baker's",
+   "author": "OuiLearn",
+   "work": "Textes sur la culture",
+   "year": 2026,
+   "form": "everyday",
+   "theme": "culture",
+   "region": "fr",
+   "culture": "life",
+   "hook": "Who ate the end of the bread?",
+   "note": "« Une tradition » is short for « une baguette de tradition française », whose recipe is set by law: flour, water, salt, and yeast or a starter, with no additives. The baker may ask how you like it: « bien cuite » is dark and crisp. Many people eat the end on the way home. It has several names, such as « le croûton » and « le quignon », depending on the region.",
+   "paragraphs": [
+    {
+     "fr": "Il est dix heures. Devant la boulangerie, il y a déjà huit personnes. Hugo attend.",
+     "en": "It's ten o'clock. Outside the bakery, there are already eight people. Hugo is waiting."
+    },
+    {
+     "fr": "« Bonjour, monsieur !\n– Bonjour ! Une tradition, s'il vous plaît.\n– Bien cuite ?\n– Pas trop cuite, merci.\n– Et avec ça ?\n– Une tarte aux pommes pour quatre personnes. »",
+     "en": "\"Good morning!\"\n\"Good morning! A tradition, please.\"\n\"Well baked?\"\n\"Not too dark, thanks.\"\n\"Anything else?\"\n\"An apple tart for four.\""
+    },
+    {
+     "fr": "Dans la rue, le pain est chaud et il sent très bon. Hugo a faim. Il mange le bout de la baguette. Puis il mange encore un petit morceau.",
+     "en": "In the street, the bread is warm and it smells very good. Hugo is hungry. He eats the end of the baguette. Then he eats another little piece."
+    },
+    {
+     "fr": "À la maison, sa femme regarde le pain.\n« Il est petit, ce pain !\n– Oui, dit Hugo. Il y a une souris dans le quartier.\n– Une souris ? Avec un pull bleu ? »",
+     "en": "At home, his wife looks at the bread.\n\"That's a small loaf!\"\n\"Yes,\" says Hugo. \"There's a mouse in the neighbourhood.\"\n\"A mouse? In a blue jumper?\""
+    },
+    {
+     "fr": "Hugo regarde son pull bleu. Il y a du pain partout.",
+     "en": "Hugo looks at his blue jumper. There's bread all over it."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "tradition",
+     "en": "short for baguette de tradition, a traditional baguette"
+    },
+    {
+     "term": "cuite",
+     "en": "baked, cooked"
+    },
+    {
+     "term": "bout",
+     "en": "end"
+    },
+    {
+     "term": "baguette",
+     "en": "long thin loaf of bread"
+    }
+   ],
+   "lessons": [
+    "a1-cafe",
+    "a1-market"
+   ],
+   "topics": [
+    "food",
+    "shopping"
+   ],
+   "questions": []
+  },
+  {
    "id": "ardoise-du-cafe",
    "level": "A1",
    "kind": "written",
@@ -1334,6 +1464,144 @@
      "why": "It's under « Desserts : 5 euros »."
     }
    ]
+  },
+  {
+   "id": "culture-galette",
+   "level": "A1",
+   "kind": "written",
+   "title": "La galette des rois",
+   "title_en": "The Kings' Cake",
+   "author": "OuiLearn",
+   "work": "Textes sur la culture",
+   "year": 2026,
+   "form": "everyday",
+   "theme": "culture",
+   "region": "fr",
+   "culture": "life",
+   "hook": "Why someone is sitting under the table",
+   "note": "In France, people share this cake in January, around Epiphany (6 January). The youngest person goes under the table and says who gets each slice, so nobody can cheat. The « fève » was once a real bean. Today it's a small figure, and whoever finds it wears the paper crown. « Papi » is what many children in France call their grandfather.",
+   "paragraphs": [
+    {
+     "fr": "Un dimanche de janvier, toute la famille est chez Nadia. Sur la table, il y a une grande galette.",
+     "en": "On a Sunday in January, the whole family is at Nadia's. On the table, there's a big cake."
+    },
+    {
+     "fr": "Léo a cinq ans. C'est le plus jeune. Alors, il va sous la table !",
+     "en": "Léo is five. He's the youngest. So he goes under the table!"
+    },
+    {
+     "fr": "Sa mère coupe la galette.\n« Cette part, c'est pour qui ?\n– Pour papi ! dit Léo.\n– Et cette part ?\n– Pour moi ! »",
+     "en": "His mother cuts the cake.\n\"Who is this slice for?\"\n\"For Grandpa!\" says Léo.\n\"And this slice?\"\n\"For me!\""
+    },
+    {
+     "fr": "Tout le monde mange doucement, parce qu'il y a une fève dans la galette.\n« Aïe ! » dit papi. Il a la fève dans la bouche.",
+     "en": "Everyone eats slowly, because there's a charm in the cake.\n\"Ouch!\" says Grandpa. He has the charm in his mouth."
+    },
+    {
+     "fr": "Papi met la couronne sur sa tête. C'est le roi ! Mais Léo est triste.",
+     "en": "Grandpa puts the crown on his head. He's the king! But Léo is sad."
+    },
+    {
+     "fr": "« Un roi cherche toujours une reine ou un prince », dit papi. Et il donne la fève à Léo.",
+     "en": "\"A king is always looking for a queen or a prince,\" says Grandpa. And he gives the charm to Léo."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "galette",
+     "en": "flat round cake, here of puff pastry"
+    },
+    {
+     "term": "part",
+     "en": "slice"
+    },
+    {
+     "term": "papi",
+     "en": "Grandpa"
+    },
+    {
+     "term": "fève",
+     "en": "charm baked in the cake"
+    },
+    {
+     "term": "aïe",
+     "en": "ouch"
+    },
+    {
+     "term": "couronne",
+     "en": "crown"
+    }
+   ],
+   "lessons": [
+    "a1-family",
+    "a1-ce-cette"
+   ],
+   "topics": [
+    "food",
+    "people"
+   ],
+   "questions": []
+  },
+  {
+   "id": "culture-depanneur",
+   "level": "A1",
+   "kind": "written",
+   "title": "Le dépanneur",
+   "title_en": "The Dépanneur",
+   "author": "OuiLearn",
+   "work": "Textes sur la culture",
+   "year": 2026,
+   "form": "everyday",
+   "theme": "culture",
+   "region": "qc",
+   "culture": "life",
+   "hook": "Milk at eleven at night, and some confusion",
+   "note": "« Dépanner » is to help someone out, or to get a broken-down car going again. In Québec, « un dépanneur » is a corner shop that helps you out when the others are closed, and many people call it « le dép ». In France, « un dépanneur » is a breakdown mechanic.",
+   "paragraphs": [
+    {
+     "fr": "Paul est français. Il est à Montréal pour un mois, chez son amie Maude.",
+     "en": "Paul is French. He's in Montréal for a month, at his friend Maude's."
+    },
+    {
+     "fr": "Il est onze heures du soir. Maude ouvre le frigo.\n« Oh non ! Il n'y a pas de lait. Paul, va au dépanneur, s'il te plaît !",
+     "en": "It's eleven at night. Maude opens the fridge.\n\"Oh no! There's no milk. Paul, go to the dépanneur, please!\""
+    },
+    {
+     "fr": "– Au dépanneur ? Mais ma voiture marche très bien !\n– Ta voiture ? Non, pour du lait !\n– Du lait pour la voiture ? »",
+     "en": "\"To the dépanneur? But my car is running fine!\"\n\"Your car? No, for some milk!\"\n\"Milk for the car?\""
+    },
+    {
+     "fr": "Maude rit. En France, un dépanneur répare les voitures. Au Québec, un dépanneur, c'est un petit magasin. Il est ouvert le soir et le dimanche.",
+     "en": "Maude laughs. In France, a « dépanneur » repairs cars. In Québec, a « dépanneur » is a small shop. It's open in the evening and on Sundays."
+    },
+    {
+     "fr": "Paul va au dépanneur, au coin de la rue. Il achète du lait, du pain et des chips. Il est content.\n« J'adore ce garage ! » dit-il.",
+     "en": "Paul goes to the dépanneur, on the corner. He buys milk, bread, and crisps. He's happy.\n\"I love this garage!\" he says."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "chips",
+     "en": "crisps (UK), chips (US)"
+    },
+    {
+     "term": "dépanneur",
+     "en": "in Québec, a corner shop; in France, a breakdown mechanic"
+    },
+    {
+     "term": "garage",
+     "en": "garage"
+    }
+   ],
+   "lessons": [
+    "a1-au-du",
+    "a1-imperative"
+   ],
+   "topics": [
+    "shopping",
+    "food"
+   ],
+   "questions": []
   },
   {
    "id": "poupee-cire-simple",
@@ -1526,6 +1794,79 @@
    ]
   },
   {
+   "id": "culture-halloween",
+   "level": "A1",
+   "kind": "written",
+   "title": "Un gros fantôme",
+   "title_en": "A Big, Round Ghost",
+   "author": "OuiLearn",
+   "work": "Textes sur la culture",
+   "year": 2026,
+   "form": "everyday",
+   "theme": "culture",
+   "region": "qc",
+   "culture": "life",
+   "hook": "Halloween, when it's freezing outside",
+   "note": "Halloween is a big evening for children in Québec, much more than in France. « Passer l'Halloween » is to go from door to door for sweets. At the end of October it can be freezing already, so the coat often goes under the costume, and some parents buy the costume a size too big.",
+   "paragraphs": [
+    {
+     "fr": "C'est le 31 octobre. Félix a sept ans, et il est très content : ce soir, il passe l'Halloween avec sa sœur Rose.",
+     "en": "It's the 31st of October. Félix is seven, and he's very happy: this evening, he's going trick-or-treating with his sister Rose."
+    },
+    {
+     "fr": "Félix est un fantôme. Il a un grand drap blanc sur la tête.\n« Il fait zéro degré, dit son père. Mets ton manteau !\n– Mais papa ! Un fantôme n'a pas de manteau ! »",
+     "en": "Félix is a ghost. He has a big white sheet on his head.\n\"It's zero degrees,\" says his father. \"Put your coat on!\"\n\"But Dad! A ghost doesn't have a coat!\""
+    },
+    {
+     "fr": "Alors, le manteau va sous le costume. Et un chandail. Et des bottes. Maintenant, Félix est un très gros fantôme.",
+     "en": "So the coat goes under the costume. And a jumper. And boots. Now Félix is a very big, round ghost."
+    },
+    {
+     "fr": "Les enfants vont de maison en maison.\n« Joyeuse Halloween !\n– Oh, un beau bonhomme de neige ! dit une dame.\n– Je suis un fantôme ! » dit Félix.",
+     "en": "The children go from house to house.\n\"Happy Halloween!\"\n\"Oh, what a nice snowman!\" says a lady.\n\"I'm a ghost!\" says Félix."
+    },
+    {
+     "fr": "La dame lui donne deux chocolats : un pour le fantôme et un pour le bonhomme de neige.",
+     "en": "The lady gives him two chocolates: one for the ghost and one for the snowman."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "fantôme",
+     "en": "ghost"
+    },
+    {
+     "term": "passe l'Halloween",
+     "en": "goes trick-or-treating (passer l'Halloween)"
+    },
+    {
+     "term": "Halloween",
+     "en": "Halloween"
+    },
+    {
+     "term": "drap",
+     "en": "sheet"
+    },
+    {
+     "term": "costume",
+     "en": "costume"
+    },
+    {
+     "term": "bonhomme de neige",
+     "en": "snowman"
+    }
+   ],
+   "lessons": [
+    "a1-weather",
+    "a1-moi-toi"
+   ],
+   "topics": [
+    "dates",
+    "weather"
+   ],
+   "questions": []
+  },
+  {
    "id": "chemin-de-la-maison",
    "level": "A1",
    "kind": "written",
@@ -1641,6 +1982,140 @@
      "why": "« La maison a un escalier dehors et une porte rouge. » Orange is the metro line."
     }
    ]
+  },
+  {
+   "id": "culture-muguet",
+   "level": "A1",
+   "kind": "written",
+   "title": "Un brin de muguet",
+   "title_en": "A Sprig of Lily of the Valley",
+   "author": "OuiLearn",
+   "work": "Textes sur la culture",
+   "year": 2026,
+   "form": "everyday",
+   "theme": "culture",
+   "region": "fr",
+   "culture": "life",
+   "hook": "Small white flowers, given for luck",
+   "note": "On 1 May, people in France give each other a sprig of « muguet » for luck. Legend has it that King Charles IX began the custom in 1561, though that's probably untrue. The day is also « la fête du Travail », a public holiday.",
+   "paragraphs": [
+    {
+     "fr": "C'est le premier mai. En France, c'est un jour férié. Beaucoup de magasins sont fermés, mais il y a des fleurs dans la rue.",
+     "en": "It's the first of May. In France, it's a public holiday. Many shops are closed, but there are flowers in the street."
+    },
+    {
+     "fr": "Une petite fille et son père sont derrière une table. Sur la table, il y a des petites fleurs blanches.\n« Bonjour ! C'est du muguet, dit la petite fille. Ça porte bonheur !",
+     "en": "A little girl and her father are behind a table. On the table, there are small white flowers.\n\"Hello! It's lily of the valley,\" says the little girl. \"It brings good luck!\""
+    },
+    {
+     "fr": "– C'est combien ?\n– Deux euros. »\nThomas prend un brin de muguet pour sa voisine, madame Morel.",
+     "en": "\"How much is it?\"\n\"Two euros.\"\nThomas takes a sprig of lily of the valley for his neighbour, Madame Morel."
+    },
+    {
+     "fr": "Madame Morel ouvre la porte. Dans sa cuisine, il y a déjà trois brins de muguet : un de sa fille, un du voisin et un de son ami Paul.",
+     "en": "Madame Morel opens the door. In her kitchen, there are already three sprigs of lily of the valley: one from her daughter, one from the neighbour, and one from her friend Paul."
+    },
+    {
+     "fr": "« Encore du muguet ? demande Thomas.\n– Oui ! dit madame Morel. Et j'ai beaucoup de chance : j'ai des amis. »",
+     "en": "\"More lily of the valley?\" asks Thomas.\n\"Yes!\" says Madame Morel. \"And I'm very lucky: I have friends.\""
+    }
+   ],
+   "glossary": [
+    {
+     "term": "brin",
+     "en": "sprig"
+    },
+    {
+     "term": "muguet",
+     "en": "lily of the valley"
+    },
+    {
+     "term": "jour férié",
+     "en": "public holiday"
+    },
+    {
+     "term": "porte bonheur",
+     "en": "brings good luck (porter bonheur)"
+    }
+   ],
+   "lessons": [
+    "a1-days",
+    "a1-numbers"
+   ],
+   "topics": [
+    "dates",
+    "people"
+   ],
+   "questions": []
+  },
+  {
+   "id": "culture-bottes",
+   "level": "A1",
+   "kind": "written",
+   "title": "On enlève ses bottes",
+   "title_en": "Boots Off at the Door",
+   "author": "OuiLearn",
+   "work": "Textes sur la culture",
+   "year": 2026,
+   "form": "everyday",
+   "theme": "culture",
+   "region": "qc",
+   "culture": "life",
+   "hook": "Thirty boots, and a hole in a sock",
+   "note": "In Québec, snow and road salt make floors wet and white, so guests take their boots off in the hall and walk about in socks. Some people bring a pair of shoes or slippers. It's polite to take them off without being asked.",
+   "paragraphs": [
+    {
+     "fr": "C'est le mois de janvier, à Québec. Dehors, il y a beaucoup de neige. Emma va à une fête chez Sophie.",
+     "en": "It's January, in Québec City. Outside, there's a lot of snow. Emma is going to a party at Sophie's."
+    },
+    {
+     "fr": "Dans l'entrée, il y a trente bottes. Elles sont noires, grandes et mouillées. Ici, l'hiver, on enlève toujours ses bottes près de la porte.",
+     "en": "In the hall, there are thirty boots. They're black, big, and wet. Here, in winter, you always take your boots off at the door."
+    },
+    {
+     "fr": "Emma enlève sa botte gauche. Oh non ! Elle a un trou dans sa chaussette. On voit son gros orteil !",
+     "en": "Emma takes off her left boot. Oh no! She has a hole in her sock. You can see her big toe!"
+    },
+    {
+     "fr": "Elle entre dans le salon. Elle est toute rouge. Puis elle regarde les pieds de Sophie : une chaussette verte et une chaussette jaune. Et les pieds de Louis : il a deux trous !",
+     "en": "She goes into the living room. She's bright red. Then she looks at Sophie's feet: one green sock and one yellow sock. And at Louis's feet: he has two holes!"
+    },
+    {
+     "fr": "La fête est super. À minuit, Emma cherche ses bottes. Elle trouve une botte noire, et une autre botte noire. Mais il y a un problème : ce sont deux bottes gauches.",
+     "en": "The party is great. At midnight, Emma looks for her boots. She finds a black boot, and another black boot. But there's a problem: they're both left boots."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "bottes",
+     "en": "boots (botte)"
+    },
+    {
+     "term": "mouillées",
+     "en": "wet (mouillé)"
+    },
+    {
+     "term": "trou",
+     "en": "hole"
+    },
+    {
+     "term": "chaussette",
+     "en": "sock"
+    },
+    {
+     "term": "orteil",
+     "en": "toe"
+    }
+   ],
+   "lessons": [
+    "a1-home",
+    "a2-possessives"
+   ],
+   "topics": [
+    "weather",
+    "housing"
+   ],
+   "questions": []
   },
   {
    "id": "un-chat-quatre-noms",
@@ -2085,7 +2560,8 @@
    "topics": [
     "travel",
     "weather",
-    "leisure"
+    "leisure",
+    "places"
    ],
    "questions": [
     {
@@ -2295,8 +2771,10 @@
    "work": "Textes de tous les jours",
    "year": 2026,
    "form": "everyday",
-   "theme": "everyday",
+   "theme": "culture",
    "region": "qc",
+   "culture": "life",
+   "hook": "Soup, ham, pancakes, and maple syrup on all of it",
    "note": "Every spring, when nights are still freezing and days are warmer, Quebecers go to a sugar shack in the countryside to eat and taste the new maple syrup. Québec produces most of the world's maple syrup. « Fèves au lard » is the Québec name for baked beans.",
    "paragraphs": [
     {
@@ -2332,6 +2810,10 @@
     {
      "term": "érable",
      "en": "maple tree"
+    },
+    {
+     "term": "sirop d'érable",
+     "en": "maple syrup"
     },
     {
      "term": "soupe aux pois",
@@ -2680,6 +3162,432 @@
    ]
   },
   {
+   "id": "culture-fete-musique",
+   "level": "A2",
+   "kind": "written",
+   "title": "La Fête de la musique",
+   "title_en": "World Music Day",
+   "author": "OuiLearn",
+   "work": "Textes sur la culture",
+   "year": 2026,
+   "form": "everyday",
+   "theme": "culture",
+   "region": "fr",
+   "culture": "life",
+   "hook": "One night a year, everyone may play in the street",
+   "note": "The French Ministry of Culture started la Fête de la musique in 1982, and many other countries have taken it up since. The name also sounds like « Faites de la musique ! », make music, which was its slogan. « Chanter faux » is to sing out of tune.",
+   "paragraphs": [
+    {
+     "fr": "Le 21 juin, c'est le premier jour de l'été, ou presque. En France, c'est aussi la Fête de la musique. Ce soir-là, on peut jouer dans la rue, et les concerts sont gratuits.",
+     "en": "The 21st of June is the first day of summer, or nearly. In France, it's also World Music Day. That evening, you can play in the street, and the concerts are free."
+    },
+    {
+     "fr": "À Rennes, Julie descend de chez elle à vingt heures. Devant la poste, un groupe joue du rock, très fort. Au coin de la rue, une chorale chante du Mozart, très doucement. On ne l'entend pas : elle est trop près du groupe.",
+     "en": "In Rennes, Julie goes out at eight. Outside the post office, a band is playing rock, very loudly. On the corner, a choir is singing Mozart, very softly. You can't hear it: it's too close to the band."
+    },
+    {
+     "fr": "Plus loin, un vieux monsieur joue de l'accordéon et des jeunes dansent. Personne ne connaît les pas, mais tout le monde rit.",
+     "en": "Further on, an old man is playing the accordion and some young people are dancing. Nobody knows the steps, but everyone is laughing."
+    },
+    {
+     "fr": "Julie voit son dentiste. Il a une guitare et des lunettes de soleil. Il chante faux.\n« Alors, c'était comment ? demande-t-il après.\n– Ça ne m'a pas fait mal du tout ! » répond Julie.",
+     "en": "Julie sees her dentist. He has a guitar and sunglasses. He's singing out of tune.\n\"So, how was it?\" he asks afterwards.\n\"It didn't hurt at all!\" replies Julie."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "groupe",
+     "en": "here, band"
+    },
+    {
+     "term": "fait mal",
+     "en": "hurt (faire mal)"
+    },
+    {
+     "term": "la poste",
+     "en": "the post office"
+    },
+    {
+     "term": "Rennes",
+     "en": "Rennes, a city in Brittany"
+    },
+    {
+     "term": "chorale",
+     "en": "choir"
+    },
+    {
+     "term": "accordéon",
+     "en": "accordion"
+    },
+    {
+     "term": "chante faux",
+     "en": "sings out of tune (chanter faux)"
+    }
+   ],
+   "lessons": [
+    "a1-free-time",
+    "a2-adverbs"
+   ],
+   "topics": [
+    "leisure",
+    "culture"
+   ],
+   "questions": []
+  },
+  {
+   "id": "culture-apero",
+   "level": "A2",
+   "kind": "written",
+   "title": "L'apéro",
+   "title_en": "The Apéro",
+   "author": "OuiLearn",
+   "work": "Textes sur la culture",
+   "year": 2026,
+   "form": "everyday",
+   "theme": "culture",
+   "region": "fr",
+   "culture": "life",
+   "hook": "Is it a drink, a snack, or a whole evening?",
+   "note": "« Apéro » is short for « apéritif ». Clinking glasses goes with « Santé ! », « À la tienne ! », or « Tchin ! ». If the invitation says « apéro dînatoire », it replaces dinner.",
+   "paragraphs": [
+    {
+     "fr": "« Tu viens prendre l'apéro samedi ? » Attention, ce n'est pas une invitation à dîner !",
+     "en": "\"Are you coming for an apéro on Saturday?\" Careful, that isn't a dinner invitation!"
+    },
+    {
+     "fr": "L'apéro, c'est le moment avant le repas. On prend un verre, avec ou sans alcool, et on mange des olives, des chips ou du saucisson. Surtout, on parle.",
+     "en": "The apéro is the time before the meal. You have a drink, with or without alcohol, and eat olives, crisps, or dry sausage. Above all, you talk."
+    },
+    {
+     "fr": "Samedi, Karim arrive chez Léa à dix-neuf heures. Il n'a pas mangé, et il a très faim. Il regarde la table : il y a six olives et un petit bol de chips.",
+     "en": "On Saturday, Karim arrives at Léa's at seven. He hasn't eaten, and he's very hungry. He looks at the table: there are six olives and a small bowl of crisps."
+    },
+    {
+     "fr": "« Santé ! dit Karim.\n– Tchin ! » répond Léa.\nÀ vingt et une heures, ils sont encore là. Karim a mangé toutes les chips.",
+     "en": "\"Cheers!\" says Karim.\n\"Chin-chin!\" replies Léa.\nAt nine, they're still there. Karim has eaten all the crisps."
+    },
+    {
+     "fr": "La semaine suivante, Léa envoie un message : « Samedi, apéro dînatoire chez moi ! » Karim est content. Un apéro dînatoire, c'est un apéro avec beaucoup de choses à manger. Après, on n'a plus besoin de dîner.",
+     "en": "The next week, Léa sends a message: \"Saturday, apéro dînatoire at mine!\" Karim is happy. An apéro dînatoire is an apéro with lots of things to eat. Afterwards, you don't need dinner any more."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "chips",
+     "en": "crisps (UK), chips (US)"
+    },
+    {
+     "term": "apéro",
+     "en": "drinks and snacks before a meal (short for apéritif)"
+    },
+    {
+     "term": "tchin",
+     "en": "chin-chin, cheers"
+    },
+    {
+     "term": "saucisson",
+     "en": "dry sausage"
+    },
+    {
+     "term": "dînatoire",
+     "en": "that takes the place of dinner"
+    }
+   ],
+   "lessons": [
+    "a2-invite",
+    "a1-messages"
+   ],
+   "topics": [
+    "food",
+    "people"
+   ],
+   "questions": []
+  },
+  {
+   "id": "culture-carnaval",
+   "level": "A2",
+   "kind": "written",
+   "title": "Le Bonhomme a froid ?",
+   "title_en": "Is Bonhomme Cold?",
+   "author": "OuiLearn",
+   "work": "Textes sur la culture",
+   "year": 2026,
+   "form": "everyday",
+   "theme": "culture",
+   "region": "qc",
+   "culture": "life",
+   "hook": "A snowman everyone in Québec City knows",
+   "note": "The city of Québec has held its winter carnival every year since 1955, and its first big one was in 1894. The long woven belt that Bonhomme wears is « une ceinture fléchée », a traditional sash of French Canadians and the Métis.",
+   "paragraphs": [
+    {
+     "fr": "En février, à Québec, il fait très froid. On pourrait rester à la maison. Mais c'est le moment du Carnaval, et tout le monde est dehors.",
+     "en": "In February, in Québec City, it's very cold. You could stay at home. But it's Carnival time, and everyone is outside."
+    },
+    {
+     "fr": "Il y a de la musique, des sculptures de neige et des jeux. Pour avoir chaud, on danse. Et surtout, on cherche le Bonhomme.",
+     "en": "There's music, snow sculptures, and games. To keep warm, people dance. And above all, they look for Bonhomme."
+    },
+    {
+     "fr": "Le Bonhomme Carnaval est un grand bonhomme de neige. Il porte une tuque rouge et une ceinture de toutes les couleurs. Il parle, il danse et il lève la jambe très haut. Il est là depuis 1955.",
+     "en": "Bonhomme Carnaval is a big snowman. He wears a red woolly hat and a belt of many colours. He talks, he dances, and he kicks his leg very high. He's been around since 1955."
+    },
+    {
+     "fr": "William a quatre ans. Il attend depuis une heure pour lui parler. Enfin, c'est son tour. Il regarde le Bonhomme, et il ne dit rien.",
+     "en": "William is four. He's been waiting for an hour to talk to him. At last, it's his turn. He looks at Bonhomme, and says nothing."
+    },
+    {
+     "fr": "« Tu as une question pour moi ? » demande le Bonhomme.\nWilliam enlève une de ses mitaines et la lui donne.\n« Tu as froid ? »",
+     "en": "\"Do you have a question for me?\" asks Bonhomme.\nWilliam takes off one of his mittens and gives it to him.\n\"Are you cold?\""
+    }
+   ],
+   "glossary": [
+    {
+     "term": "carnaval",
+     "en": "carnival"
+    },
+    {
+     "term": "bonhomme",
+     "en": "here, snowman; Bonhomme is his name"
+    },
+    {
+     "term": "tuque",
+     "en": "woolly hat"
+    },
+    {
+     "term": "sculptures",
+     "en": "sculptures"
+    },
+    {
+     "term": "mitaines",
+     "en": "mittens (mitaine)"
+    }
+   ],
+   "lessons": [
+    "a2-describe-people",
+    "a2-object-pronouns"
+   ],
+   "topics": [
+    "weather",
+    "leisure"
+   ],
+   "questions": []
+  },
+  {
+   "id": "culture-petit-nicolas",
+   "level": "A2",
+   "kind": "written",
+   "title": "Le Petit Nicolas",
+   "title_en": "Little Nicolas",
+   "author": "OuiLearn",
+   "work": "Textes sur la culture",
+   "year": 2026,
+   "form": "everyday",
+   "theme": "culture",
+   "region": "fr",
+   "culture": "classics",
+   "hook": "A boy explains the adults, and gets it all wrong",
+   "note": "René Goscinny, who also wrote Asterix, wrote the stories, and Jean-Jacques Sempé drew them. The first appeared in a newspaper in 1959. They're set in a France of short trousers and strict teachers, and are often among the first books that learners of French read.",
+   "paragraphs": [
+    {
+     "fr": "Nicolas va à l'école, il a beaucoup de copains et il raconte sa vie. Dans ses histoires, il y a toujours un problème. Mais Nicolas ne comprend jamais pourquoi.",
+     "en": "Nicolas goes to school, he has lots of friends, and he tells us about his life. In his stories, there's always trouble. But Nicolas never understands why."
+    },
+    {
+     "fr": "Il a un copain qui mange tout le temps, Alceste. Il en a un autre qui a un papa très riche, Geoffroy. Et il y a Agnan, le premier de la classe. Les autres ne l'aiment pas beaucoup, mais ses lunettes le protègent.",
+     "en": "He has a friend who eats all the time, Alceste. He has another with a very rich dad, Geoffroy. And there's Agnan, who comes top of the class. The others don't like him much, but his glasses protect him."
+    },
+    {
+     "fr": "Un jour, un photographe vient à l'école. Tout le monde est propre, et la maîtresse est contente. Dix minutes plus tard, les enfants sont sales, certains pleurent, et le photographe est parti.",
+     "en": "One day, a photographer comes to the school. Everyone is clean, and the teacher is happy. Ten minutes later, the children are dirty, some are crying, and the photographer has gone."
+    },
+    {
+     "fr": "Les enfants aiment ces livres parce que Nicolas parle comme eux, avec de très longues phrases. Les adultes les aiment parce qu'ils comprennent tout ce que Nicolas ne comprend pas.",
+     "en": "Children like these books because Nicolas talks as they do, in very long sentences. Adults like them because they understand everything that Nicolas doesn't."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "propre",
+     "en": "clean"
+    },
+    {
+     "term": "copains",
+     "en": "friends (copain)"
+    },
+    {
+     "term": "maîtresse",
+     "en": "primary school teacher"
+    },
+    {
+     "term": "photographe",
+     "en": "photographer"
+    }
+   ],
+   "lessons": [
+    "a2-relatives",
+    "b1-childhood"
+   ],
+   "topics": [
+    "culture",
+    "education"
+   ],
+   "questions": []
+  },
+  {
+   "id": "culture-soiree-hockey",
+   "level": "A2",
+   "kind": "written",
+   "title": "La Soirée du hockey",
+   "title_en": "Hockey Night",
+   "author": "OuiLearn",
+   "work": "Textes sur la culture",
+   "year": 2026,
+   "form": "everyday",
+   "theme": "culture",
+   "region": "qc",
+   "culture": "classics",
+   "hook": "When Saturday evening belonged to one team",
+   "note": "The programme was on Radio-Canada on Saturdays from 1952 to 2004. Its best-known voice was René Lecavalier, who found French words for a game that people had mostly described in English. In Québec, « compter un but » is to score a goal, where France says « marquer un but ».",
+   "paragraphs": [
+    {
+     "fr": "Ma grand-mère raconte souvent ses samedis soir. Elle habitait à Trois-Rivières avec ses parents et ses six frères. Après le souper, tout le monde était devant la télé. C'était l'heure du hockey.",
+     "en": "My grandmother often talks about her Saturday evenings. She lived in Trois-Rivières with her parents and her six brothers. After dinner, everyone was in front of the TV. It was time for the hockey."
+    },
+    {
+     "fr": "L'émission s'appelait La Soirée du hockey. Elle a commencé en 1952 et elle a duré plus de cinquante ans. On regardait surtout les Canadiens de Montréal.",
+     "en": "The programme was called La Soirée du hockey. It began in 1952 and lasted for more than fifty years. People mostly watched the Montréal Canadiens."
+    },
+    {
+     "fr": "« Il y avait une seule télé dans la rue, dit ma grand-mère. Alors, les voisins venaient aussi. On était vingt dans le salon ! Personne ne parlait. Mon père n'entendait même pas le téléphone. »",
+     "en": "\"There was only one TV in the street,\" says my grandmother. \"So the neighbours came too. There were twenty of us in the living room! Nobody spoke. My father didn't even hear the telephone.\""
+    },
+    {
+     "fr": "À la télé, un homme racontait la partie. Quand un joueur marquait, il disait : « Il lance… et compte ! » Et vingt personnes criaient.",
+     "en": "On TV, a man described the game. When a player scored, he said, « Il lance… et compte ! », he shoots, he scores! And twenty people shouted."
+    },
+    {
+     "fr": "« Et toi, tu aimais le hockey ?\n– Pas du tout, répond ma grand-mère. Mais le voisin avait un fils. »\nLe fils du voisin, c'est mon grand-père.",
+     "en": "\"And you, did you like hockey?\"\n\"Not at all,\" replies my grandmother. \"But the neighbour had a son.\"\nThe neighbour's son is my grandfather."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "Trois-Rivières",
+     "en": "a city between Montréal and Québec City"
+    },
+    {
+     "term": "souper",
+     "en": "dinner, the evening meal, in Québec"
+    },
+    {
+     "term": "marquait",
+     "en": "scored (marquer)"
+    },
+    {
+     "term": "partie",
+     "en": "game"
+    },
+    {
+     "term": "hockey",
+     "en": "ice hockey"
+    },
+    {
+     "term": "joueur",
+     "en": "player"
+    },
+    {
+     "term": "compte",
+     "en": "here, scores (compter)"
+    },
+    {
+     "term": "lance",
+     "en": "here, shoots (lancer)"
+    },
+    {
+     "term": "Canadiens",
+     "en": "Montréal's hockey team"
+    }
+   ],
+   "lessons": [
+    "b1-childhood",
+    "a2-times-dates"
+   ],
+   "topics": [
+    "culture",
+    "leisure"
+   ],
+   "questions": []
+  },
+  {
+   "id": "culture-cine-cadeau",
+   "level": "A2",
+   "kind": "written",
+   "title": "Ciné-cadeau",
+   "title_en": "Ciné-cadeau",
+   "author": "OuiLearn",
+   "work": "Textes sur la culture",
+   "year": 2026,
+   "form": "everyday",
+   "theme": "culture",
+   "region": "qc",
+   "culture": "classics",
+   "hook": "Pyjamas, cartoons, and the same films every December",
+   "note": "Ciné-cadeau has been part of Christmas in Québec for decades. « Le temps des Fêtes », often with a capital F, is what people there call the weeks around Christmas and New Year.",
+   "paragraphs": [
+    {
+     "fr": "En décembre, au Québec, beaucoup de familles attendent une émission. Elle s'appelle Ciné-cadeau. Tous les jours, jusqu'au début de janvier, Télé-Québec montre des films pour les enfants.",
+     "en": "In December, in Québec, many families wait for a programme. It's called Ciné-cadeau. Every day, until the beginning of January, Télé-Québec shows films for children."
+    },
+    {
+     "fr": "Ce sont souvent des dessins animés. Astérix, Tintin et Lucky Luke reviennent chaque année. Ce n'est pas une surprise, et c'est justement ça qui est bien.",
+     "en": "They're often cartoons. Asterix, Tintin, and Lucky Luke come back every year. It's no surprise, and that's exactly what's good about it."
+    },
+    {
+     "fr": "Chez Mélanie, il y a des règles. Il faut être en pyjama. Il faut avoir un chocolat chaud. Et il est interdit de raconter la suite. C'est difficile, parce que tout le monde la connaît.",
+     "en": "At Mélanie's, there are rules. You have to be in pyjamas. You have to have a hot chocolate. And it's forbidden to say what happens next. That's hard, because everyone knows."
+    },
+    {
+     "fr": "Cette année, son fils Arthur a quinze ans. « Je suis trop vieux pour ça », dit-il. Il reste dans sa chambre avec son téléphone.",
+     "en": "This year, her son Arthur is fifteen. \"I'm too old for that,\" he says. He stays in his room with his phone."
+    },
+    {
+     "fr": "Dix minutes plus tard, il est debout derrière le divan. Il est en pyjama, avec une tasse de chocolat chaud.\n« Je passais juste », dit-il. Puis il s'assoit.",
+     "en": "Ten minutes later, he's standing behind the sofa. He's in his pyjamas, with a cup of hot chocolate.\n\"I was just passing,\" he says. Then he sits down."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "dessins animés",
+     "en": "cartoons (dessin animé)"
+    },
+    {
+     "term": "pyjama",
+     "en": "pyjamas"
+    },
+    {
+     "term": "divan",
+     "en": "sofa"
+    },
+    {
+     "term": "juste",
+     "en": "just"
+    },
+    {
+     "term": "la suite",
+     "en": "what happens next"
+    }
+   ],
+   "lessons": [
+    "a2-obligation",
+    "a2-routine"
+   ],
+   "topics": [
+    "culture",
+    "leisure"
+   ],
+   "questions": []
+  },
+  {
    "id": "renart-anguilles-simple",
    "level": "A2",
    "kind": "retold",
@@ -2780,6 +3688,237 @@
    ]
   },
   {
+   "id": "culture-epluchette",
+   "level": "A2",
+   "kind": "written",
+   "title": "L'épluchette de blé d'Inde",
+   "title_en": "The Corn Roast",
+   "author": "OuiLearn",
+   "work": "Textes sur la culture",
+   "year": 2026,
+   "form": "everyday",
+   "theme": "culture",
+   "region": "qc",
+   "culture": "life",
+   "hook": "The more you peel, the more you eat",
+   "note": "Corn is ripe in Québec in August and September, and neighbours, families, and whole villages hold these parties. « Éplucher » is to peel. « Blé d'Inde » is literally wheat of the Indies, which is what Europeans called America at first.",
+   "paragraphs": [
+    {
+     "fr": "À la fin du mois d'août, les voisins de la rue des Pins font une épluchette. Une épluchette, c'est une fête, et on y mange surtout une chose : du maïs. Au Québec, on dit aussi du blé d'Inde.",
+     "en": "At the end of August, the neighbours in the rue des Pins have an « épluchette ». An « épluchette » is a party, and people mostly eat one thing there: corn. In Québec, they also say « blé d'Inde »."
+    },
+    {
+     "fr": "D'abord, il faut travailler. On s'assoit en cercle et on enlève les feuilles des épis. Il y en a deux cents. Les mains travaillent, et les bouches parlent. À la fin, on sait tout sur tout le monde.",
+     "en": "First, there's work to do. Everyone sits in a circle and pulls the leaves off the ears of corn. There are two hundred of them. Hands work, and mouths talk. By the end, everyone knows everything about everyone."
+    },
+    {
+     "fr": "Ensuite, on met les épis dans une grande marmite d'eau chaude. Quelques minutes plus tard, on les mange avec du beurre et du sel. Avec les doigts, bien sûr.",
+     "en": "Then the corn goes into a big pot of hot water. A few minutes later, people eat it with butter and salt. With their fingers, of course."
+    },
+    {
+     "fr": "Le nouveau voisin, Omar, mange son premier épi très proprement. Au deuxième, il a du beurre sur le menton. Au quatrième, il en a sur sa chemise.\n« Maintenant, tu es un vrai voisin ! » lui dit une dame.",
+     "en": "The new neighbour, Omar, eats his first ear of corn very neatly. By the second, he has butter on his chin. By the fourth, he has some on his shirt.\n\"Now you're a real neighbour!\" a lady tells him."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "épluchette",
+     "en": "corn-husking party"
+    },
+    {
+     "term": "blé d'Inde",
+     "en": "corn, maize"
+    },
+    {
+     "term": "épis",
+     "en": "ears of corn (épi)"
+    },
+    {
+     "term": "marmite",
+     "en": "large cooking pot"
+    },
+    {
+     "term": "menton",
+     "en": "chin"
+    },
+    {
+     "term": "proprement",
+     "en": "neatly"
+    },
+    {
+     "term": "cercle",
+     "en": "circle"
+    }
+   ],
+   "lessons": [
+    "a2-obligation",
+    "b1-quebec"
+   ],
+   "topics": [
+    "food",
+    "people"
+   ],
+   "questions": []
+  },
+  {
+   "id": "culture-bise",
+   "level": "A2",
+   "kind": "written",
+   "title": "Combien de bises ?",
+   "title_en": "How Many Kisses?",
+   "author": "OuiLearn",
+   "work": "Textes sur la culture",
+   "year": 2026,
+   "form": "everyday",
+   "theme": "culture",
+   "region": "fr",
+   "culture": "life",
+   "hook": "One, two, three, or four, and which cheek first?",
+   "note": "A survey of thousands of people showed that two is the most common number in France. One is usual at the western tip of Brittany, three in part of the south, and four can still be met in the north. If you'd rather not, hold out your hand first: people will follow.",
+   "paragraphs": [
+    {
+     "fr": "Tom vient d'arriver à Lyon. Ce soir, il va à une fête chez Inès. Il y a douze personnes, et il ne connaît presque personne.",
+     "en": "Tom has just arrived in Lyon. This evening, he's going to a party at Inès's. There are twelve people, and he hardly knows anyone."
+    },
+    {
+     "fr": "Inès ouvre la porte et tend la joue. Tom comprend : il faut faire la bise. On ne donne pas vraiment un baiser. On pose sa joue contre la joue de l'autre personne, et on fait un petit bruit avec la bouche.",
+     "en": "Inès opens the door and holds out her cheek. Tom understands: he has to do « la bise ». You don't really give a kiss. You put your cheek against the other person's cheek, and you make a little sound with your mouth."
+    },
+    {
+     "fr": "Combien de bises ? Souvent deux. Mais dans certaines régions, c'est une, trois ou quatre. Et on commence à droite ou à gauche ? Là aussi, ça dépend.",
+     "en": "How many? Often two. But in some regions, it's one, three, or four. And do you start on the right or on the left? That depends too."
+    },
+    {
+     "fr": "Tout le monde ne fait pas la bise. On peut aussi serrer la main, ou dire simplement « bonjour ». Au travail, c'est souvent plus facile.",
+     "en": "Not everyone does « la bise ». You can also shake hands, or simply say hello. At work, that's often easier."
+    },
+    {
+     "fr": "Tom fait deux bises à Inès, puis deux bises à onze personnes. Ça fait vingt-quatre bises. À la fin, il se retourne. Un nouvel invité arrive, avec ses trois enfants.",
+     "en": "Tom gives Inès two, then he gives eleven people two each. That makes twenty-four. When he's done, he turns round. A new guest is arriving, with their three children."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "se retourne",
+     "en": "turns round (se retourner)"
+    },
+    {
+     "term": "tend",
+     "en": "holds out (tendre)"
+    },
+    {
+     "term": "bise",
+     "en": "kiss on the cheek, as a greeting"
+    },
+    {
+     "term": "baiser",
+     "en": "kiss"
+    },
+    {
+     "term": "joue",
+     "en": "cheek"
+    }
+   ],
+   "lessons": [
+    "a1-greetings",
+    "b1-y-en"
+   ],
+   "topics": [
+    "people",
+    "daily"
+   ],
+   "questions": []
+  },
+  {
+   "id": "culture-petanque",
+   "level": "A2",
+   "kind": "written",
+   "title": "Une partie de pétanque",
+   "title_en": "A Game of Pétanque",
+   "author": "OuiLearn",
+   "work": "Textes sur la culture",
+   "year": 2026,
+   "form": "everyday",
+   "theme": "culture",
+   "region": "fr",
+   "culture": "life",
+   "hook": "Two serious adults on their knees with a tape measure",
+   "note": "Pétanque began in La Ciotat, near Marseille, in 1907. A player of another ball game, Jules Hugues, had rheumatism and couldn't run up to throw any more, so he drew a circle and played standing still. The name comes from Provençal words for feet and fixed to the ground.",
+   "paragraphs": [
+    {
+     "fr": "C'est un soir d'été, dans le sud de la France. Sur la place, il y a des arbres, un café et quatre personnes qui regardent le sol.",
+     "en": "It's a summer evening in the south of France. In the square, there are trees, a café, and four people looking at the ground."
+    },
+    {
+     "fr": "Ils jouent à la pétanque. La règle est simple : on lance une petite boule en bois, le cochonnet. Ensuite, on lance de grosses boules en métal. Il faut être le plus près possible du cochonnet.",
+     "en": "They're playing pétanque. The rule is simple: you throw a small wooden ball, the jack. Then you throw big metal balls. You have to be as close to the jack as possible."
+    },
+    {
+     "fr": "« Tu tires ou tu pointes ? » demande Annie. Pointer, c'est mettre sa boule près du cochonnet. Tirer, c'est chasser la boule de l'autre équipe. René réfléchit. Il réfléchit longtemps.",
+     "en": "\"Are you shooting or pointing?\" asks Annie. To point is to put your ball near the jack. To shoot is to knock the other team's ball away. René thinks. He thinks for a long time."
+    },
+    {
+     "fr": "Enfin, il lance.\n« C'est moi ! dit René.\n– Non, c'est moi ! » dit Annie.\nLes deux boules sont à la même distance. Alors ils se mettent à genoux par terre, et René sort un mètre de sa poche.",
+     "en": "At last, he throws.\n\"It's mine!\" says René.\n\"No, it's mine!\" says Annie.\nThe two balls are the same distance away. So they get down on their knees, and René takes a tape measure out of his pocket."
+    },
+    {
+     "fr": "Un touriste demande au serveur :\n« Ils ont perdu quelque chose ?\n– Non, monsieur, répond le serveur. Mais dans deux minutes, quelqu'un va perdre. »",
+     "en": "A tourist asks the waiter,\n\"Have they lost something?\"\n\"No, sir,\" replies the waiter. \"But in two minutes, someone is going to lose.\""
+    }
+   ],
+   "glossary": [
+    {
+     "term": "la place",
+     "en": "the square"
+    },
+    {
+     "term": "en bois",
+     "en": "made of wood"
+    },
+    {
+     "term": "René",
+     "en": "René, a man's name"
+    },
+    {
+     "term": "pétanque",
+     "en": "game played with metal balls"
+    },
+    {
+     "term": "boule",
+     "en": "ball, here a metal one"
+    },
+    {
+     "term": "cochonnet",
+     "en": "jack, the small ball to aim at (literally, piglet)"
+    },
+    {
+     "term": "tires",
+     "en": "shoot, knock a ball away (tirer)"
+    },
+    {
+     "term": "pointes",
+     "en": "point, place your ball near the jack (pointer)"
+    },
+    {
+     "term": "à genoux",
+     "en": "on one's knees"
+    },
+    {
+     "term": "mètre",
+     "en": "tape measure"
+    }
+   ],
+   "lessons": [
+    "a2-compare",
+    "a2-obligation"
+   ],
+   "topics": [
+    "leisure",
+    "town"
+   ],
+   "questions": []
+  },
+  {
    "id": "petits-poissons-simple",
    "level": "A2",
    "kind": "retold",
@@ -2877,6 +4016,172 @@
      "why": "Her mother thinks it was Simon and says « Demain, il va partir », so Sophie owns up."
     }
    ]
+  },
+  {
+   "id": "culture-arena",
+   "level": "A2",
+   "kind": "written",
+   "title": "Samedi matin à l'aréna",
+   "title_en": "Saturday Morning at the Rink",
+   "author": "OuiLearn",
+   "work": "Textes sur la culture",
+   "year": 2026,
+   "form": "everyday",
+   "theme": "culture",
+   "region": "qc",
+   "culture": "life",
+   "hook": "Hockey at six in the morning, for the love of a six-year-old",
+   "note": "In Québec, « un aréna » is an ice rink, and it's masculine. Children start hockey young, and teams share the ice, so some games are very early. The puck is « la rondelle » there, and « le palet » in France. « Une tuque » is a woolly hat.",
+   "paragraphs": [
+    {
+     "fr": "Il est cinq heures et demie du matin. Il fait noir et il fait moins vingt. Dans son auto, Simon boit un café et se demande pourquoi il n'est pas dans son lit.",
+     "en": "It's half past five in the morning. It's dark and it's minus twenty. In his car, Simon is drinking a coffee and wondering why he isn't in bed."
+    },
+    {
+     "fr": "Derrière lui, il y a la réponse. Elle s'appelle Alice, elle a six ans et elle joue au hockey. Elle chante depuis dix minutes.",
+     "en": "Behind him is the answer. Her name is Alice, she's six, and she plays hockey. She's been singing for ten minutes."
+    },
+    {
+     "fr": "À l'aréna, il fait presque aussi froid que dehors. Les parents ont des tuques, des mitaines et des couvertures. Ils ne se connaissaient pas en septembre. Maintenant, ils partagent leur café et leurs biscuits.",
+     "en": "At the rink, it's almost as cold as outside. The parents have woolly hats, mittens, and blankets. They didn't know each other in September. Now they share their coffee and biscuits."
+    },
+    {
+     "fr": "La partie commence. Dix enfants courent après la rondelle en même temps. Alice tombe, se relève et tombe encore. Puis elle s'arrête au milieu de la glace et salue son père de la main. La rondelle passe entre ses jambes.",
+     "en": "The game begins. Ten children chase the puck at the same time. Alice falls, gets up, and falls again. Then she stops in the middle of the ice and waves to her father. The puck goes between her legs."
+    },
+    {
+     "fr": "« On a gagné ? demande Alice après.\n– Non, vous avez perdu huit à zéro.\n– C'était la plus belle partie de ma vie ! » dit-elle.",
+     "en": "\"Did we win?\" asks Alice afterwards.\n\"No, you lost eight-nil.\"\n\"It was the best game of my life!\" she says."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "se relève",
+     "en": "gets up again (se relever)"
+    },
+    {
+     "term": "glace",
+     "en": "ice"
+    },
+    {
+     "term": "partie",
+     "en": "game"
+    },
+    {
+     "term": "aréna",
+     "en": "ice rink"
+    },
+    {
+     "term": "tuques",
+     "en": "woolly hats (tuque)"
+    },
+    {
+     "term": "mitaines",
+     "en": "mittens (mitaine)"
+    },
+    {
+     "term": "rondelle",
+     "en": "puck"
+    },
+    {
+     "term": "hockey",
+     "en": "ice hockey"
+    },
+    {
+     "term": "couvertures",
+     "en": "blankets (couverture)"
+    }
+   ],
+   "lessons": [
+    "a2-routine",
+    "a2-how-long"
+   ],
+   "topics": [
+    "leisure",
+    "weather"
+   ],
+   "questions": []
+  },
+  {
+   "id": "culture-guerre-tuques",
+   "level": "A2",
+   "kind": "written",
+   "title": "La Guerre des tuques",
+   "title_en": "The Dog Who Stopped the War",
+   "author": "OuiLearn",
+   "work": "Textes sur la culture",
+   "year": 2026,
+   "form": "everyday",
+   "theme": "culture",
+   "region": "qc",
+   "culture": "classics",
+   "hook": "Two armies, one snow fort, and a dog",
+   "note": "André Melançon directed the film, which was shot around Baie-Saint-Paul. It was the first of a series of films for families, Contes pour tous. There's also an animated version from 2015. In France, a tuque is « un bonnet ».",
+   "paragraphs": [
+    {
+     "fr": "Ce sont les vacances de Noël dans un petit village du Québec. Il y a de la neige partout, et les enfants s'ennuient. Alors, ils décident de faire la guerre.",
+     "en": "It's the Christmas holidays in a small village in Québec. There's snow everywhere, and the children are bored. So they decide to have a war."
+    },
+    {
+     "fr": "Bien sûr, c'est une guerre pour rire. Il y a deux équipes. La première construit un fort de neige, grand comme une maison. La deuxième doit le prendre avant la fin des vacances. On se bat avec des boules de neige.",
+     "en": "Of course, it's a war for fun. There are two sides. The first builds a snow fort, as big as a house. The second has to take it before the end of the holidays. They fight with snowballs."
+    },
+    {
+     "fr": "C'est l'histoire d'un film de 1984, La Guerre des tuques. Une tuque, c'est le bonnet qu'on porte l'hiver au Québec. Il y a aussi une grosse chienne, Cléo, qui est l'amie de tout le monde.",
+     "en": "That's the story of a film from 1984, La Guerre des tuques. A « tuque » is the woolly hat people wear in winter in Québec. There's also a big dog, Cléo, who is everyone's friend."
+    },
+    {
+     "fr": "Au début, on rit beaucoup. Mais petit à petit, le jeu devient trop sérieux. On ne va pas vous raconter la fin. Préparez seulement un mouchoir.",
+     "en": "At first, it's great fun. But little by little, the game becomes too serious. We won't tell you the ending. Just have a tissue ready."
+    },
+    {
+     "fr": "Beaucoup d'enfants de 1984 sont maintenant des parents. Quand il neige beaucoup, ils sortent avec leurs enfants et ils disent : « On fait un fort ? »",
+     "en": "Many of the children of 1984 are parents now. When it snows a lot, they go out with their children and say, \"Shall we build a fort?\""
+    }
+   ],
+   "glossary": [
+    {
+     "term": "s'ennuient",
+     "en": "are bored (s'ennuyer)"
+    },
+    {
+     "term": "sortent",
+     "en": "go out (sortir)"
+    },
+    {
+     "term": "se bat",
+     "en": "fight (se battre)"
+    },
+    {
+     "term": "tuques",
+     "en": "woolly hats (tuque)"
+    },
+    {
+     "term": "fort",
+     "en": "fort"
+    },
+    {
+     "term": "boules de neige",
+     "en": "snowballs"
+    },
+    {
+     "term": "mouchoir",
+     "en": "tissue, handkerchief"
+    },
+    {
+     "term": "pour rire",
+     "en": "for fun"
+    }
+   ],
+   "lessons": [
+    "b1-recommend",
+    "a2-obligation"
+   ],
+   "topics": [
+    "culture",
+    "weather"
+   ],
+   "questions": []
   },
   {
    "id": "souhaits-ridicules-simple",
@@ -3088,6 +4393,91 @@
      "why": "« J'ai mangé toutes ses salades et tous ses choux. »"
     }
    ]
+  },
+  {
+   "id": "culture-asterix",
+   "level": "A2",
+   "kind": "written",
+   "title": "Astérix",
+   "title_en": "Asterix",
+   "author": "OuiLearn",
+   "work": "Textes sur la culture",
+   "year": 2026,
+   "form": "everyday",
+   "theme": "culture",
+   "region": "fr",
+   "culture": "classics",
+   "hook": "The small village that says no to the Romans",
+   "note": "René Goscinny wrote the stories and Albert Uderzo drew them. There are more than forty albums, in over a hundred languages and dialects, and new ones still come out. « Tomber dedans quand on était petit » is now a way to say that you've loved something since childhood. In English, Agecanonix is Geriatrix, and Idéfix is Dogmatix.",
+   "paragraphs": [
+    {
+     "fr": "L'histoire se passe en Gaule, cinquante ans avant Jésus-Christ. Les Romains ont pris tout le pays, sauf un petit village au bord de la mer. Là, les Gaulois disent non.",
+     "en": "The story takes place in Gaul, fifty years before Jesus Christ. The Romans have taken the whole country, except for a small village by the sea. There, the Gauls say no."
+    },
+    {
+     "fr": "C'est l'histoire d'Astérix, une bande dessinée née en 1959. Astérix est petit et intelligent. Son ami Obélix est grand et très fort. Il porte d'énormes pierres sur son dos, et il aime les sangliers, surtout dans son assiette.",
+     "en": "This is the story of Asterix, a comic born in 1959. Asterix is small and clever. His friend Obelix is big and very strong. He carries huge stones on his back, and he loves wild boar, above all on his plate."
+    },
+    {
+     "fr": "Le village a un secret : une potion magique. Avec elle, on devient très fort pendant quelques minutes. Obélix n'a pas le droit d'en boire. Il est tombé dedans quand il était petit !",
+     "en": "The village has a secret: a magic potion. With it, you become very strong for a few minutes. Obelix isn't allowed to drink any. He fell in it when he was little!"
+    },
+    {
+     "fr": "Les noms sont des blagues. Le vieux monsieur s'appelle Agecanonix : « un âge canonique », c'est un âge très avancé. Le chien s'appelle Idéfix, comme « une idée fixe ». Les enfants lisent l'histoire. Les parents rient des noms.",
+     "en": "The names are jokes. The old man is called Agecanonix: « un âge canonique » is a ripe old age. The dog is called Idéfix, like « une idée fixe », an obsession. The children read the story. The parents laugh at the names."
+    },
+    {
+     "fr": "Dans beaucoup de familles, il y a une pile d'Astérix à la maison des vacances. Il manque toujours une page.",
+     "en": "In many families, there's a pile of Asterix books in the holiday home. There's always a page missing."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "Jésus-Christ",
+     "en": "Jesus Christ; avant Jésus-Christ is BC"
+    },
+    {
+     "term": "Gaule",
+     "en": "Gaul, roughly today's France"
+    },
+    {
+     "term": "Gaulois",
+     "en": "Gauls"
+    },
+    {
+     "term": "Romains",
+     "en": "Romans"
+    },
+    {
+     "term": "sangliers",
+     "en": "wild boar (sanglier)"
+    },
+    {
+     "term": "potion",
+     "en": "potion"
+    },
+    {
+     "term": "canonique",
+     "en": "in un âge canonique, a ripe old age"
+    },
+    {
+     "term": "bande dessinée",
+     "en": "comic"
+    },
+    {
+     "term": "pile",
+     "en": "pile"
+    }
+   ],
+   "lessons": [
+    "a2-describe-people",
+    "a2-compare"
+   ],
+   "topics": [
+    "culture",
+    "leisure"
+   ],
+   "questions": []
   },
   {
    "id": "hugo-est-malade",
@@ -4301,7 +5691,8 @@
    ],
    "topics": [
     "travel",
-    "people"
+    "people",
+    "places"
    ],
    "questions": [
     {
@@ -4498,6 +5889,79 @@
    ]
   },
   {
+   "id": "culture-passe-partout",
+   "level": "B1",
+   "kind": "written",
+   "title": "Passe-Partout",
+   "title_en": "Passe-Partout",
+   "author": "OuiLearn",
+   "work": "Textes sur la culture",
+   "year": 2026,
+   "form": "everyday",
+   "theme": "culture",
+   "region": "qc",
+   "culture": "classics",
+   "hook": "The children's show that 85,000 people fought for",
+   "note": "The show is named after one of its characters, Passe-Partout, whose friends are Passe-Carreau and Passe-Montagne. « Un passe-partout » is a master key, one that opens every door. It was made for the Québec government, to get children ready for school.",
+   "paragraphs": [
+    {
+     "fr": "Au Québec, si quelqu'un vous parle de Passe-Partout, il ne parle sans doute pas d'une clé.",
+     "en": "In Québec, if someone mentions Passe-Partout, they probably don't mean a master key."
+    },
+    {
+     "fr": "C'est une émission de télévision pour les tout-petits, avec des comédiens et des marionnettes. Elle a commencé en novembre 1977. On y apprenait à compter, à attendre son tour et à dire ce qu'on ressentait. Beaucoup de gens savent encore chanter les chansons, même s'ils ont cinquante ans et une cravate.",
+     "en": "It's a television programme for very young children, with actors and puppets. It began in November 1977. It taught you to count, to wait your turn, and to say how you felt. Many people can still sing the songs, even if they're fifty and wearing a tie."
+    },
+    {
+     "fr": "Un jour, on a annoncé qu'il n'y aurait plus de nouveaux épisodes. Des parents ont protesté, et 85 000 personnes ont signé une pétition. Pour une émission dont les fans ne savaient pas encore écrire le nom, c'était beaucoup. En 1983, elle est revenue.",
+     "en": "One day, it was announced that there would be no more new episodes. Parents protested, and 85,000 people signed a petition. For a show whose fans couldn't write its name yet, that was a lot. In 1983, it came back."
+    },
+    {
+     "fr": "Une nouvelle version est arrivée en 2019, avec d'autres comédiens. Des parents se sont assis à côté de leurs enfants, juste pour voir. Au bout de deux minutes, les enfants regardaient l'écran, et les parents avaient les yeux mouillés.",
+     "en": "A new version arrived in 2019, with other actors. Parents sat down next to their children, just to have a look. After two minutes, the children were watching the screen, and the parents had tears in their eyes."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "tout-petits",
+     "en": "very young children"
+    },
+    {
+     "term": "marionnettes",
+     "en": "puppets (marionnette)"
+    },
+    {
+     "term": "comédiens",
+     "en": "actors (comédien)"
+    },
+    {
+     "term": "pétition",
+     "en": "petition"
+    },
+    {
+     "term": "mouillés",
+     "en": "wet (mouillé)"
+    },
+    {
+     "term": "fans",
+     "en": "fans"
+    },
+    {
+     "term": "épisodes",
+     "en": "episodes (épisode)"
+    }
+   ],
+   "lessons": [
+    "b1-childhood",
+    "b1-quebec"
+   ],
+   "topics": [
+    "culture",
+    "education"
+   ],
+   "questions": []
+  },
+  {
    "id": "chene-roseau-simple",
    "level": "B1",
    "kind": "retold",
@@ -4599,6 +6063,83 @@
      "why": "The reed bends to the ground and stands up again; the oak is torn out with its roots."
     }
    ]
+  },
+  {
+   "id": "culture-petit-papa-noel",
+   "level": "B1",
+   "kind": "written",
+   "title": "Petit Papa Noël",
+   "title_en": "Petit Papa Noël",
+   "author": "OuiLearn",
+   "work": "Textes sur la culture",
+   "year": 2026,
+   "form": "everyday",
+   "theme": "culture",
+   "region": "fr",
+   "culture": "classics",
+   "hook": "The Christmas song that nobody can escape",
+   "note": "The song has words by Raymond Vincy and music by Henri Martinet, and it's one of the best-selling singles ever in France. It's well known in Québec too. The words are still protected, so they aren't given here, but they're easy to find and simple enough to sing along to.",
+   "paragraphs": [
+    {
+     "fr": "Vers la fin du mois de novembre, on l'entend une première fois au supermarché. En décembre, elle est partout : à la radio, dans les ascenseurs, à l'école. C'est « Petit Papa Noël ».",
+     "en": "Towards the end of November, you hear it for the first time in the supermarket. In December, it's everywhere: on the radio, in lifts, at school. It's « Petit Papa Noël »."
+    },
+    {
+     "fr": "Un enfant y parle au père Noël. Il pense aux cadeaux, bien sûr, mais il s'inquiète aussi pour le père Noël, qui va voyager toute la nuit en plein hiver. C'est peut-être cette gentillesse qui touche encore les adultes.",
+     "en": "In it, a child talks to Father Christmas. They're thinking about the presents, of course, but they're also worried about Father Christmas, who will be travelling all night in the middle of winter. Perhaps it's this kindness that still moves adults."
+    },
+    {
+     "fr": "Tino Rossi, un chanteur corse très célèbre à l'époque, a enregistré la chanson en 1946. La guerre venait de finir et beaucoup de choses manquaient encore. Une chanson sur des jouets, cela faisait du bien. Depuis, des millions de disques ont été vendus.",
+     "en": "Tino Rossi, a Corsican singer who was very famous at the time, recorded the song in 1946. The war had just ended and many things were still in short supply. A song about toys did people good. Millions of records have been sold since."
+    },
+    {
+     "fr": "Chaque année, dans les écoles, des enfants la chantent devant leurs parents. Ils connaissent très bien le début. Au deuxième couplet, on n'entend plus que la maîtresse. Puis le refrain revient, et trente voix crient de nouveau.",
+     "en": "Every year, in schools, children sing it for their parents. They know the beginning very well. In the second verse, you can hear only the teacher. Then the chorus comes back, and thirty voices are shouting again."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "corse",
+     "en": "Corsican"
+    },
+    {
+     "term": "couplet",
+     "en": "verse"
+    },
+    {
+     "term": "refrain",
+     "en": "chorus"
+    },
+    {
+     "term": "enregistré",
+     "en": "recorded (enregistrer)"
+    },
+    {
+     "term": "gentillesse",
+     "en": "kindness"
+    },
+    {
+     "term": "père Noël",
+     "en": "Father Christmas"
+    },
+    {
+     "term": "Papa Noël",
+     "en": "Father Christmas, as a child says it"
+    },
+    {
+     "term": "disques",
+     "en": "records (disque)"
+    }
+   ],
+   "lessons": [
+    "b1-feelings",
+    "a2-celebrations"
+   ],
+   "topics": [
+    "culture",
+    "dates"
+   ],
+   "questions": []
   },
   {
    "id": "cite-des-dames-simple",
@@ -4849,6 +6390,399 @@
    ]
   },
   {
+   "id": "culture-chrysanthemes",
+   "level": "B1",
+   "kind": "written",
+   "title": "Les mauvaises fleurs",
+   "title_en": "The Wrong Flowers",
+   "author": "OuiLearn",
+   "work": "Textes sur la culture",
+   "year": 2026,
+   "form": "everyday",
+   "theme": "culture",
+   "region": "fr",
+   "culture": "life",
+   "hook": "A beautiful bouquet, and a silence at the door",
+   "note": "All Saints' Day, « la Toussaint », is a public holiday in France. People visit family graves, and since the end of the First World War the flower for it has been the chrysanthemum. Most other flowers are a fine gift for your hosts. The expression at the end belongs to this family only.",
+   "paragraphs": [
+    {
+     "fr": "Fin octobre, Megan est invitée à dîner chez les parents de son ami Baptiste. Elle veut faire bonne impression. Chez le fleuriste, elle trouve de grosses fleurs jaunes, magnifiques et pas chères. Il y en a partout devant le magasin.",
+     "en": "At the end of October, Megan is invited to dinner by the parents of her friend Baptiste. She wants to make a good impression. At the florist's, she finds big yellow flowers, gorgeous and not expensive. They're all over the front of the shop."
+    },
+    {
+     "fr": "Quand la mère de Baptiste ouvre la porte, elle regarde les fleurs, puis Megan, puis encore les fleurs.\n« Oh… Comme c'est… gentil », dit-elle.",
+     "en": "When Baptiste's mother opens the door, she looks at the flowers, then at Megan, then at the flowers again.\n\"Oh… How… kind,\" she says."
+    },
+    {
+     "fr": "Baptiste devient tout rouge. En France, explique-t-il à voix basse, ce sont des chrysanthèmes. Le premier novembre, à la Toussaint, les familles en mettent sur les tombes. C'est pour ça qu'on en voit partout à cette période. On n'en offre jamais à quelqu'un qui est encore vivant.",
+     "en": "Baptiste goes bright red. In France, he explains in a low voice, those are chrysanthemums. On the first of November, All Saints' Day, families put them on graves. That's why you see them everywhere at this time of year. You never give them to someone who's still alive."
+    },
+    {
+     "fr": "Megan voudrait disparaître. Mais la grand-mère de Baptiste, qui a quatre-vingt-neuf ans, éclate de rire.\n« Donnez-les-moi, dit-elle. Comme ça, je les aurai en avance ! »",
+     "en": "Megan wishes she could vanish. But Baptiste's grandmother, who is eighty-nine, bursts out laughing.\n\"Give them to me,\" she says. \"That way, I'll have them early!\""
+    },
+    {
+     "fr": "Le bouquet est resté sur la table toute la soirée. Depuis, dans cette famille, quand quelqu'un se trompe, on dit qu'il apporte des fleurs jaunes.",
+     "en": "The bouquet stayed on the table all evening. Since then, in that family, when someone gets something wrong, they say that person is bringing yellow flowers."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "en avance",
+     "en": "early, ahead of time"
+    },
+    {
+     "term": "se trompe",
+     "en": "gets it wrong (se tromper)"
+    },
+    {
+     "term": "fleuriste",
+     "en": "florist"
+    },
+    {
+     "term": "chrysanthèmes",
+     "en": "chrysanthemums (chrysanthème)"
+    },
+    {
+     "term": "Toussaint",
+     "en": "All Saints' Day"
+    },
+    {
+     "term": "tombes",
+     "en": "graves (tombe)"
+    },
+    {
+     "term": "éclate de rire",
+     "en": "bursts out laughing (éclater de rire)"
+    },
+    {
+     "term": "impression",
+     "en": "impression"
+    }
+   ],
+   "lessons": [
+    "b1-y-en",
+    "a2-celebrations"
+   ],
+   "topics": [
+    "dates",
+    "people"
+   ],
+   "questions": []
+  },
+  {
+   "id": "culture-petite-vie",
+   "level": "B1",
+   "kind": "written",
+   "title": "La Petite Vie",
+   "title_en": "La Petite Vie",
+   "author": "OuiLearn",
+   "work": "Textes sur la culture",
+   "year": 2026,
+   "form": "everyday",
+   "theme": "culture",
+   "region": "qc",
+   "culture": "classics",
+   "hook": "A comedy that half of Québec watched on the same night",
+   "note": "Claude Meunier wrote the series and played Popa, and Serge Thériault played Moman. It was on Radio-Canada from 1993 to 1998, and a few new episodes came in 2023. It's hard to follow at first, even for people from France, so subtitles help.",
+   "paragraphs": [
+    {
+     "fr": "Un lundi soir de 1995, plus de quatre millions de personnes ont regardé la même émission. Le Québec comptait alors un peu plus de sept millions d'habitants. Ce n'était ni un match ni une élection : c'était La Petite Vie.",
+     "en": "One Monday evening in 1995, more than four million people watched the same programme. Québec then had a little over seven million inhabitants. It wasn't a match or an election: it was La Petite Vie."
+    },
+    {
+     "fr": "On y suit un vieux couple, Popa et Moman. Popa est passionné par ses sacs-poubelle, qu'il range avec amour. Moman, jouée par un homme, vit pour sa dinde. Leurs quatre enfants viennent souvent à la maison, avec des problèmes absurdes que personne ne sait résoudre.",
+     "en": "It follows an old couple, Popa and Moman. Popa is passionate about his bin bags, which he tidies with love. Moman, played by a man, lives for her turkey. Their four children often come over, with absurd problems that nobody can solve."
+    },
+    {
+     "fr": "Le soir, Popa et Moman parlent dans leur lit. À l'écran, le lit est debout contre le mur, et on a l'impression de les voir du plafond. C'est bizarre pendant cinq secondes. Ensuite, on n'y pense plus.",
+     "en": "At night, Popa and Moman talk in bed. On screen, the bed stands upright against the wall, and you feel as if you're seeing them from the ceiling. It's odd for five seconds. After that, you stop thinking about it."
+    },
+    {
+     "fr": "L'humour est rapide, et la langue est celle de la maison : « popa » et « moman », c'est « papa » et « maman », écrits comme on les entend. On cite encore des phrases de l'émission, surtout au moment de servir la dinde.",
+     "en": "The humour is fast, and the language is what people speak at home: « popa » and « moman » are « papa » and « maman », written as they sound. People still quote lines from the show, especially when it's time to serve the turkey."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "cite",
+     "en": "quotes (citer)"
+    },
+    {
+     "term": "comptait",
+     "en": "had, numbered (compter)"
+    },
+    {
+     "term": "écrits",
+     "en": "written (écrire)"
+    },
+    {
+     "term": "vit",
+     "en": "lives (vivre)"
+    },
+    {
+     "term": "popa",
+     "en": "dad, as it sounds in Québec"
+    },
+    {
+     "term": "moman",
+     "en": "mum, as it sounds in Québec"
+    },
+    {
+     "term": "sacs-poubelle",
+     "en": "bin bags (sac-poubelle)"
+    },
+    {
+     "term": "dinde",
+     "en": "turkey"
+    },
+    {
+     "term": "plafond",
+     "en": "ceiling"
+    },
+    {
+     "term": "humour",
+     "en": "humour"
+    },
+    {
+     "term": "passionné",
+     "en": "passionate"
+    }
+   ],
+   "lessons": [
+    "b1-quebec",
+    "b2-casual"
+   ],
+   "topics": [
+    "culture",
+    "people"
+   ],
+   "questions": []
+  },
+  {
+   "id": "culture-saint-jean",
+   "level": "B1",
+   "kind": "written",
+   "title": "La Saint-Jean",
+   "title_en": "Québec's National Holiday",
+   "author": "OuiLearn",
+   "work": "Textes sur la culture",
+   "year": 2026,
+   "form": "everyday",
+   "theme": "culture",
+   "region": "qc",
+   "culture": "life",
+   "hook": "A bonfire, a guitar, and a song everyone knows",
+   "note": "24 June has been the feast of French Canadians since 1834, a public holiday in Québec since 1925, and officially la Fête nationale since 1977. There are concerts, parades, and bonfires, often on the evening of the 23rd. The fleur-de-lis is on Québec's flag.",
+   "paragraphs": [
+    {
+     "fr": "Le 24 juin, le Québec est en congé. Officiellement, c'est la Fête nationale. Mais à peu près tout le monde dit « la Saint-Jean », parce que c'était d'abord la fête de saint Jean-Baptiste.",
+     "en": "On the 24th of June, Québec has the day off. Officially, it's the National Holiday. But just about everyone says « la Saint-Jean », because it was first the feast of Saint John the Baptist."
+    },
+    {
+     "fr": "La veille au soir, dans un village près de Rimouski, on a préparé un grand feu sur la plage. Les gens arrivent avec des chaises, des couvertures et des drapeaux bleu et blanc. Certains ont une fleur de lys peinte sur la joue.",
+     "en": "The evening before, in a village near Rimouski, people have built a big bonfire on the beach. They arrive with chairs, blankets, and blue and white flags. Some have a fleur-de-lis painted on their cheek."
+    },
+    {
+     "fr": "Hana habite au Québec depuis huit mois. Elle suit des cours de français et comprend presque tout, sauf quand les gens chantent. Or, ce soir, tout le monde chante. Un homme joue de la guitare, et cent personnes connaissent les paroles par cœur.",
+     "en": "Hana has been living in Québec for eight months. She's taking French classes and understands nearly everything, except when people sing. And this evening, everyone is singing. A man is playing the guitar, and a hundred people know the words by heart."
+    },
+    {
+     "fr": "« Je ne connais pas la chanson, dit-elle à sa voisine.\n– Chante quand même ! Au refrain, fais “la la la”. C'est ce que fait mon mari depuis trente ans. »",
+     "en": "\"I don't know the song,\" she says to the woman next to her.\n\"Sing anyway! For the chorus, go 'la la la'. It's what my husband has been doing for thirty years.\""
+    },
+    {
+     "fr": "Hana chante donc « la la la », de plus en plus fort. Quand le feu baisse, elle se rend compte qu'elle connaît le refrain.",
+     "en": "So Hana sings \"la la la\", louder and louder. By the time the fire has burned low, she realises that she knows the chorus."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "saint Jean-Baptiste",
+     "en": "Saint John the Baptist"
+    },
+    {
+     "term": "Saint-Jean",
+     "en": "24 June, Québec's national holiday"
+    },
+    {
+     "term": "en congé",
+     "en": "off, on holiday"
+    },
+    {
+     "term": "fleur de lys",
+     "en": "fleur-de-lis"
+    },
+    {
+     "term": "refrain",
+     "en": "chorus"
+    },
+    {
+     "term": "drapeaux",
+     "en": "flags (drapeau)"
+    },
+    {
+     "term": "la veille au soir",
+     "en": "the evening before"
+    }
+   ],
+   "lessons": [
+    "a2-how-long",
+    "b1-quebec"
+   ],
+   "topics": [
+    "dates",
+    "leisure"
+   ],
+   "questions": []
+  },
+  {
+   "id": "culture-petit-prince",
+   "level": "B1",
+   "kind": "written",
+   "title": "Le Petit Prince",
+   "title_en": "The Little Prince",
+   "author": "OuiLearn",
+   "work": "Textes sur la culture",
+   "year": 2026,
+   "form": "everyday",
+   "theme": "culture",
+   "region": "fr",
+   "culture": "classics",
+   "hook": "A children's book that adults read again in secret",
+   "note": "The book came out in New York in 1943 and in France in 1946. It has been translated into more than six hundred languages and dialects. The French is simple and beautiful, so it's a good first whole book from about B1. Much of it is in the passé simple, the past tense of written stories.",
+   "paragraphs": [
+    {
+     "fr": "Un pilote est tombé en panne au milieu du désert. Il est seul, il a peu d'eau et il doit réparer son avion. Et voilà qu'un enfant apparaît et lui demande… un dessin.",
+     "en": "A pilot has broken down in the middle of the desert. He's alone, he has little water, and he has to repair his plane. And now a child appears and asks him for… a drawing."
+    },
+    {
+     "fr": "Le pilote dessine mal, et l'enfant est difficile. Pourtant, ils deviennent amis. Peu à peu, le pilote découvre d'où vient ce petit prince et pourquoi il a quitté sa planète.",
+     "en": "The pilot draws badly, and the child is hard to please. Yet they become friends. Little by little, the pilot finds out where this little prince comes from and why he left his planet."
+    },
+    {
+     "fr": "Là-bas, il y a une rose qu'il aime et qu'il ne comprend pas. En voyageant, il a rencontré des adultes étranges, comme un homme d'affaires qui compte les étoiles parce qu'il croit qu'elles sont à lui.",
+     "en": "There, he has a rose that he loves and doesn't understand. On his travels, he has met strange adults, such as a businessman who counts the stars because he believes they belong to him."
+    },
+    {
+     "fr": "Antoine de Saint-Exupéry était lui-même pilote, et il avait vraiment eu un accident dans le désert. Il a écrit le livre à New York, pendant la guerre. Il est mort en 1944, dans son avion, avant de le voir publié en France.",
+     "en": "Antoine de Saint-Exupéry was a pilot himself, and he really had crashed in the desert. He wrote the book in New York, during the war. He died in 1944, in his plane, before he could see it published in France."
+    },
+    {
+     "fr": "À dix ans, on lit l'histoire d'un enfant qui voyage. À quarante ans, on ouvre le même livre et on s'aperçoit que l'on est devenu l'homme qui compte les étoiles.",
+     "en": "At ten, you read the story of a child who travels. At forty, you open the same book and realise that you've become the man who counts the stars."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "tombé en panne",
+     "en": "broken down (tomber en panne)"
+    },
+    {
+     "term": "difficile",
+     "en": "here, hard to please"
+    },
+    {
+     "term": "homme d'affaires",
+     "en": "businessman"
+    },
+    {
+     "term": "planète",
+     "en": "planet"
+    }
+   ],
+   "lessons": [
+    "b1-story",
+    "b1-gerund"
+   ],
+   "topics": [
+    "culture",
+    "travel"
+   ],
+   "questions": []
+  },
+  {
+   "id": "culture-tour-de-france",
+   "level": "B1",
+   "kind": "written",
+   "title": "Vingt secondes de Tour de France",
+   "title_en": "Twenty Seconds of the Tour de France",
+   "author": "OuiLearn",
+   "work": "Textes sur la culture",
+   "year": 2026,
+   "form": "everyday",
+   "theme": "culture",
+   "region": "fr",
+   "culture": "life",
+   "hook": "Five hours by the road for twenty seconds of cycling",
+   "note": "The race began in 1903, to sell a newspaper. The overall leader wears « le maillot jaune », and the race is also called « la Grande Boucle », the big loop. The caravan of sponsors passes about two hours before the riders, and for many families it's the best part. There's a Tour for women too, le Tour de France Femmes.",
+   "paragraphs": [
+    {
+     "fr": "Chaque année, en juillet, le Tour de France passe tout près de chez quelqu'un. L'été dernier, il est passé devant la maison de mes grands-parents.",
+     "en": "Every year, in July, the Tour de France goes right past someone's home. Last summer, it went past my grandparents' house."
+    },
+    {
+     "fr": "Dès neuf heures du matin, mon grand-père a installé des chaises pliantes, une glacière et un parasol au bord de la route. Les coureurs devaient arriver à quatorze heures. « Il faut avoir une bonne place », a-t-il expliqué. Nous étions seuls.",
+     "en": "From nine in the morning, my grandfather set up folding chairs, a cool box, and a sunshade at the side of the road. The riders were due at two in the afternoon. \"You have to get a good spot,\" he explained. We were on our own."
+    },
+    {
+     "fr": "À midi, il y avait déjà cent personnes. Les voisins partageaient des tomates, du melon et des histoires. Tout le monde avait un avis sur la course, même ceux qui ne connaissaient aucun coureur.",
+     "en": "By noon, there were already a hundred people. The neighbours were sharing tomatoes, melon, and stories. Everyone had an opinion about the race, even those who couldn't name a single rider."
+    },
+    {
+     "fr": "Puis la caravane est arrivée : des dizaines de voitures décorées, avec de la musique et des gens qui lançaient des cadeaux. Ma grand-mère, qui a soixante-seize ans, a couru plus vite que moi. Elle a attrapé trois porte-clés et un chapeau.",
+     "en": "Then the caravan arrived: dozens of decorated cars, with music and people throwing out gifts. My grandmother, who is seventy-six, ran faster than me. She caught three key rings and a hat."
+    },
+    {
+     "fr": "Et les coureurs ? Un bruit d'hélicoptère, un cri, un coup de vent plein de couleurs… et c'était fini.",
+     "en": "And the riders? The sound of a helicopter, a shout, a gust of wind full of colours… and it was over."
+    },
+    {
+     "fr": "« Vous avez vu le maillot jaune ? » a demandé mon grand-père. Personne ne l'avait vu. Alors nous sommes rentrés regarder la course à la télévision.",
+     "en": "\"Did you see the yellow jersey?\" asked my grandfather. No one had. So we went inside to watch the race on television."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "pliantes",
+     "en": "folding (pliant)"
+    },
+    {
+     "term": "glacière",
+     "en": "cool box"
+    },
+    {
+     "term": "parasol",
+     "en": "sunshade"
+    },
+    {
+     "term": "caravane",
+     "en": "procession of sponsors' vehicles"
+    },
+    {
+     "term": "porte-clés",
+     "en": "key ring"
+    },
+    {
+     "term": "maillot",
+     "en": "jersey"
+    },
+    {
+     "term": "coureur",
+     "en": "rider, racing cyclist"
+    }
+   ],
+   "lessons": [
+    "b1-story",
+    "b1-plus-que-parfait"
+   ],
+   "topics": [
+    "leisure",
+    "travel"
+   ],
+   "questions": []
+  },
+  {
    "id": "loup-chien-simple",
    "level": "B1",
    "kind": "retold",
@@ -4936,6 +6870,75 @@
      "why": "The worn neck shows the dog is tied up, and the wolf won't eat « à ce prix »."
     }
    ]
+  },
+  {
+   "id": "culture-pause-midi",
+   "level": "B1",
+   "kind": "written",
+   "title": "La pause de midi",
+   "title_en": "The Lunch Break",
+   "author": "OuiLearn",
+   "work": "Textes sur la culture",
+   "year": 2026,
+   "form": "everyday",
+   "theme": "culture",
+   "region": "fr",
+   "culture": "life",
+   "hook": "Why nobody answers at half past twelve",
+   "note": "In France, many shops and offices still close or slow down between noon and two. « Le plat du jour » is the dish of the day, often written on a slate. In Québec, the midday meal is usually called « le dîner ».",
+   "paragraphs": [
+    {
+     "fr": "Kate vient de commencer un nouveau travail à Nantes. Le premier jour, à midi et demi, elle sort un sandwich de son sac et continue à répondre à ses messages.",
+     "en": "Kate has just started a new job in Nantes. On the first day, at half past twelve, she takes a sandwich out of her bag and goes on answering her messages."
+    },
+    {
+     "fr": "Son collègue Damien s'arrête devant son bureau. Il a l'air inquiet.\n« Tu es malade ?\n– Non, pourquoi ?\n– Tu manges toute seule ! »",
+     "en": "Her colleague Damien stops at her desk. He looks worried.\n\"Are you ill?\"\n\"No, why?\"\n\"You're eating all alone!\""
+    },
+    {
+     "fr": "Cinq minutes plus tard, Kate est assise au restaurant du coin avec six personnes. Sur l'ardoise, il y a un plat du jour. On parle du film de la veille, des enfants, de la meilleure façon de faire la mayonnaise. Quand Kate pose une question sur un client, il y a un petit silence.",
+     "en": "Five minutes later, Kate is sitting in the local restaurant with six people. There's a dish of the day on the board. They talk about last night's film, the children, and the best way to make mayonnaise. When Kate asks a question about a client, there's a short silence."
+    },
+    {
+     "fr": "« On en parlera à deux heures », dit Damien gentiment.",
+     "en": "\"We'll talk about it at two,\" says Damien kindly."
+    },
+    {
+     "fr": "Bien sûr, tout le monde n'a pas le temps de déjeuner comme ça. Beaucoup de gens mangent vite, et certains préfèrent être tranquilles. Mais dans le bureau de Kate, le repas compte autant que les réunions. C'est même là qu'elle a appris qui était qui.",
+     "en": "Of course, not everyone has time for a lunch like that. Many people eat quickly, and some would rather be left in peace. But in Kate's office, the meal matters as much as the meetings. It's even where she learned who was who."
+    },
+    {
+     "fr": "Aujourd'hui, Kate travaille à Nantes depuis un an. Hier, un stagiaire a sorti un sandwich à midi et demi. Elle s'est arrêtée devant son bureau. Elle avait l'air inquiet.",
+     "en": "Kate has now been working in Nantes for a year. Yesterday, an intern took out a sandwich at half past twelve. She stopped at their desk. She looked worried."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "compte",
+     "en": "matters (compter)"
+    },
+    {
+     "term": "ardoise",
+     "en": "slate, board with the menu"
+    },
+    {
+     "term": "plat du jour",
+     "en": "dish of the day"
+    },
+    {
+     "term": "mayonnaise",
+     "en": "mayonnaise"
+    }
+   ],
+   "lessons": [
+    "a2-work-studies",
+    "b1-story"
+   ],
+   "topics": [
+    "work",
+    "food"
+   ],
+   "questions": []
   },
   {
    "id": "chevre-seguin-simple",
@@ -5038,6 +7041,91 @@
    ]
   },
   {
+   "id": "culture-reveillon",
+   "level": "B1",
+   "kind": "written",
+   "title": "Le réveillon",
+   "title_en": "Christmas Eve Supper",
+   "author": "OuiLearn",
+   "work": "Textes sur la culture",
+   "year": 2026,
+   "form": "everyday",
+   "theme": "culture",
+   "region": "qc",
+   "culture": "life",
+   "hook": "Meat pie and presents in the middle of the night",
+   "note": "« Réveillon » comes from « réveiller »: it's the meal you stay awake for. France has one too, at Christmas and on New Year's Eve. In Québec, « tourtière » is a pie of minced meat, except around Saguenay and Lac-Saint-Jean, where it's deep and made with cubes of meat and potatoes, and the other kind is called « pâté à la viande ».",
+   "paragraphs": [
+    {
+     "fr": "Le 24 décembre, chez les Tremblay, personne ne dort. Autrefois, la famille allait à la messe de minuit. Au retour, on mangeait, on dansait et on ouvrait les cadeaux jusqu'au matin. C'était le réveillon.",
+     "en": "On the 24th of December, at the Tremblays', nobody sleeps. In the old days, the family used to go to midnight Mass. When they got back, they would eat, dance, and open presents until morning. That was the « réveillon »."
+    },
+    {
+     "fr": "Aujourd'hui, il n'y a plus de messe pour la plupart d'entre eux, mais le reste n'a pas changé. À vingt-trois heures, la maison est pleine. Les manteaux forment une montagne sur le lit des parents. Juste à côté, un bébé dort.",
+     "en": "Today, most of them no longer go to Mass, but the rest hasn't changed. At eleven at night, the house is full. The coats form a mountain on the parents' bed. Right beside it, a baby is asleep."
+    },
+    {
+     "fr": "Dans la cuisine, on discute de choses sérieuses. La tourtière de tante Louise est faite avec du porc. Celle d'oncle Gilles vient du Saguenay : elle est haute, avec des morceaux de viande et des pommes de terre. Laquelle est la vraie ? On pose la question tous les ans. Personne n'a jamais changé d'avis, mais tout le monde mange des deux.",
+     "en": "In the kitchen, they're discussing serious matters. Aunt Louise's meat pie is made with pork. Uncle Gilles's comes from the Saguenay: it's deep, with chunks of meat and potatoes. Which one is the real one? They ask every year. Nobody has ever changed their mind, but everyone eats some of both."
+    },
+    {
+     "fr": "À minuit, on ouvre les cadeaux. Les enfants crient, le chien mange le papier, et grand-maman pleure un peu, comme d'habitude, parce qu'elle est heureuse.",
+     "en": "At midnight, they open the presents. The children shout, the dog eats the paper, and Grandma cries a little, as usual, because she's happy."
+    },
+    {
+     "fr": "Vers deux heures, il reste de la dinde pour une semaine. Quelqu'un propose de rentrer. Alors quelqu'un d'autre sort un violon, et tout recommence.",
+     "en": "Around two, there's enough turkey left for a week. Someone suggests going home. Then someone else gets out a fiddle, and it all starts again."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "forment",
+     "en": "make up (former)"
+    },
+    {
+     "term": "à côté",
+     "en": "next to it"
+    },
+    {
+     "term": "réveillon",
+     "en": "late meal and party on Christmas Eve"
+    },
+    {
+     "term": "messe",
+     "en": "Mass"
+    },
+    {
+     "term": "tourtière",
+     "en": "Québec meat pie"
+    },
+    {
+     "term": "dinde",
+     "en": "turkey"
+    },
+    {
+     "term": "grand-maman",
+     "en": "Grandma"
+    },
+    {
+     "term": "violon",
+     "en": "violin, fiddle"
+    },
+    {
+     "term": "tante",
+     "en": "aunt"
+    }
+   ],
+   "lessons": [
+    "b1-childhood",
+    "b1-lequel-celui"
+   ],
+   "topics": [
+    "food",
+    "dates"
+   ],
+   "questions": []
+  },
+  {
    "id": "premier-juillet",
    "level": "B1",
    "kind": "written",
@@ -5047,8 +7135,10 @@
    "work": "Textes de tous les jours",
    "year": 2026,
    "form": "everyday",
-   "theme": "everyday",
+   "theme": "culture",
    "region": "qc",
+   "culture": "life",
+   "hook": "The day when half the street changes homes",
    "note": "Moving Day is a Québec custom that surprises visitors: more than a hundred thousand households move on or around the same day. Notice « divan », the usual Québec word for a sofa, « bail » (plural « baux ») for a lease, and the outdoor staircases typical of Montréal's older streets.",
    "paragraphs": [
     {
@@ -5266,6 +7356,111 @@
      "why": "« lui a embrassé le pied, comme un homme »"
     }
    ]
+  },
+  {
+   "id": "culture-grande-vadrouille",
+   "level": "B1",
+   "kind": "written",
+   "title": "La Grande Vadrouille",
+   "title_en": "La Grande Vadrouille",
+   "author": "OuiLearn",
+   "work": "Textes sur la culture",
+   "year": 2026,
+   "form": "everyday",
+   "theme": "culture",
+   "region": "fr",
+   "culture": "classics",
+   "hook": "Two Frenchmen, three airmen, and a very long chase",
+   "note": "Gérard Oury directed the film, with two of France's best-loved comic actors: Bourvil as the painter and Louis de Funès as the conductor. « Une vadrouille » is a ramble. In Québec, it's also a mop. The film's English title is Don't Look Now… We're Being Shot At!",
+   "paragraphs": [
+    {
+     "fr": "Demandez à une famille française quel film elle a vu trop de fois. Il y a de bonnes chances qu'on vous réponde : La Grande Vadrouille.",
+     "en": "Ask a French family which film they've seen too many times. There's a good chance that they'll answer La Grande Vadrouille."
+    },
+    {
+     "fr": "L'histoire se passe pendant la guerre. Un avion anglais est abattu au-dessus de Paris, et trois aviateurs descendent en parachute. L'un d'eux tombe sur la nacelle d'un peintre en bâtiment, le long d'un mur. Un autre atterrit sur le toit de l'Opéra, chez un chef d'orchestre colérique.",
+     "en": "The story takes place during the war. An English plane is shot down over Paris, and three airmen come down by parachute. One of them lands on the hanging platform of a house painter, against a wall. Another comes down on the roof of the Opéra, home to a hot-tempered conductor."
+    },
+    {
+     "fr": "Les deux Français ne se connaissent pas, parlent très mal anglais et ne sont pas des héros. Pourtant, ils doivent aider les aviateurs à traverser le pays. Ils voyagent en train, en camion, à pied et même en planeur, avec des soldats allemands derrière eux.",
+     "en": "The two Frenchmen don't know each other, speak very poor English, and aren't heroes. Yet they have to help the airmen cross the country. They travel by train, by lorry, on foot, and even by glider, with German soldiers behind them."
+    },
+    {
+     "fr": "Le film est sorti en 1966, une vingtaine d'années après la guerre. Pour des gens qui avaient connu cette époque, en rire ensemble n'était pas si simple. Plus de dix-sept millions de billets ont été vendus, et pendant plus de trente ans, aucun film n'a fait mieux en France.",
+     "en": "The film came out in 1966, some twenty years after the war. For people who had lived through that time, laughing about it together wasn't so simple. More than seventeen million tickets were sold, and for more than thirty years, no film did better in France."
+    },
+    {
+     "fr": "Il repasse souvent à la télévision, surtout pendant les fêtes. Les grands-parents disent les répliques avant les acteurs. Les enfants lèvent les yeux au ciel, puis ils restent jusqu'à la fin.",
+     "en": "It's often shown again on television, especially during the holidays. Grandparents say the lines before the actors do. Children roll their eyes, then stay until the end."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "repasse",
+     "en": "is shown again (repasser)"
+    },
+    {
+     "term": "vadrouille",
+     "en": "ramble, wandering about"
+    },
+    {
+     "term": "abattu",
+     "en": "shot down (abattre)"
+    },
+    {
+     "term": "aviateurs",
+     "en": "airmen (aviateur)"
+    },
+    {
+     "term": "parachute",
+     "en": "parachute"
+    },
+    {
+     "term": "nacelle",
+     "en": "hanging platform for work on a wall"
+    },
+    {
+     "term": "peintre en bâtiment",
+     "en": "house painter"
+    },
+    {
+     "term": "atterrit",
+     "en": "lands (atterrir)"
+    },
+    {
+     "term": "chef d'orchestre",
+     "en": "conductor"
+    },
+    {
+     "term": "colérique",
+     "en": "hot-tempered"
+    },
+    {
+     "term": "planeur",
+     "en": "glider"
+    },
+    {
+     "term": "répliques",
+     "en": "lines of a film or play (réplique)"
+    },
+    {
+     "term": "Opéra",
+     "en": "the Paris opera house"
+    },
+    {
+     "term": "lèvent les yeux au ciel",
+     "en": "roll their eyes (lever les yeux au ciel)"
+    }
+   ],
+   "lessons": [
+    "b1-recommend",
+    "b1-story"
+   ],
+   "topics": [
+    "culture",
+    "leisure"
+   ],
+   "questions": []
   },
   {
    "id": "chat-botte-simple",
@@ -6340,7 +8535,8 @@
    ],
    "topics": [
     "travel",
-    "culture"
+    "culture",
+    "countries"
    ],
    "questions": [
     {
@@ -6589,7 +8785,8 @@
    ],
    "topics": [
     "travel",
-    "culture"
+    "culture",
+    "places"
    ],
    "questions": [
     {
@@ -7177,6 +9374,491 @@
      "why": "« Pour un bouquet de roses / Que je lui refusai. »"
     }
    ]
+  },
+  {
+   "id": "culture-chiffres-lettres",
+   "level": "B2",
+   "kind": "written",
+   "title": "Des chiffres et des lettres",
+   "title_en": "Numbers and Letters",
+   "author": "OuiLearn",
+   "work": "Textes sur la culture",
+   "year": 2026,
+   "form": "everyday",
+   "theme": "culture",
+   "region": "fr",
+   "culture": "classics",
+   "hook": "The quiz show that grandparents always won",
+   "note": "Armand Jammot created the show. It began in 1965 as « Le mot le plus long », took its name in 1972, and reached more than thirteen thousand episodes. Countdown, on British television, is its English cousin. To play it yourself, take ten letters and look for the longest word: it's a good French exercise.",
+   "paragraphs": [
+    {
+     "fr": "Pendant plus d'un demi-siècle, à l'heure du goûter ou du dîner selon les années, des millions de Français ont essayé de battre leur télévision. L'émission s'appelait Des chiffres et des lettres. Elle n'offrait ni voiture ni voyage aux téléspectateurs, seulement l'occasion de se sentir intelligent.",
+     "en": "For more than half a century, at teatime or dinner time depending on the year, millions of French people tried to beat their television. The programme was called Des chiffres et des lettres. It offered viewers neither a car nor a trip, only the chance to feel clever."
+    },
+    {
+     "fr": "Le principe tenait en deux lignes. Avec des lettres tirées au hasard, il fallait former le mot le plus long possible. Avec six nombres, il fallait en atteindre un septième, plus grand, en additionnant, en multipliant et en priant un peu.",
+     "en": "The idea fitted into two lines. With letters drawn at random, you had to make the longest word you could. With six numbers, you had to reach a seventh, bigger one, by adding, multiplying, and praying a little."
+    },
+    {
+     "fr": "Chez moi, c'était ma grand-mère qui gagnait. Elle épluchait des carottes, le dos tourné à l'écran, et lançait un mot de neuf lettres avant que le candidat ait fini d'écrire. Mon grand-père contestait systématiquement. On sortait alors le dictionnaire, qui lui donnait tort, et on passait à table en silence.",
+     "en": "In our house, it was my grandmother who won. She'd be peeling carrots, with her back to the screen, and would call out a nine-letter word before the contestant had finished writing. My grandfather would object every time. Then out came the dictionary, which proved him wrong, and we would sit down to eat in silence."
+    },
+    {
+     "fr": "L'émission était née dans les années 1960 et avait survécu à tout, y compris à la mode. On s'en moquait volontiers : trop lente, trop scolaire, trop vieille. Quand la chaîne a annoncé qu'elle s'arrêterait en 2024, ceux qui ne la regardaient plus depuis vingt ans ont été les premiers à protester.",
+     "en": "The programme was born in the 1960s and had survived everything, fashion included. People were happy to make fun of it: too slow, too much like school, too old. When the channel announced that it would end in 2024, those who hadn't watched it in twenty years were the first to protest."
+    },
+    {
+     "fr": "Il en reste une phrase, que l'on prononce encore quand une addition tombe juste ou qu'une valise ferme enfin : « Le compte est bon ! »",
+     "en": "One phrase of it remains, which people still say when a bill adds up or a suitcase finally closes: « Le compte est bon ! », the sum is right!"
+    }
+   ],
+   "glossary": [
+    {
+     "term": "former",
+     "en": "form, make"
+    },
+    {
+     "term": "tenait en",
+     "en": "fitted into (tenir en)"
+    },
+    {
+     "term": "compte",
+     "en": "here, sum, total"
+    },
+    {
+     "term": "chaîne",
+     "en": "television channel"
+    },
+    {
+     "term": "goûter",
+     "en": "afternoon snack"
+    },
+    {
+     "term": "téléspectateurs",
+     "en": "viewers (téléspectateur)"
+    },
+    {
+     "term": "tirées au hasard",
+     "en": "drawn at random"
+    },
+    {
+     "term": "additionnant",
+     "en": "adding (additionner)"
+    },
+    {
+     "term": "multipliant",
+     "en": "multiplying (multiplier)"
+    },
+    {
+     "term": "priant",
+     "en": "praying (prier)"
+    },
+    {
+     "term": "épluchait",
+     "en": "was peeling (éplucher)"
+    },
+    {
+     "term": "contestait",
+     "en": "objected (contester)"
+    },
+    {
+     "term": "tombe juste",
+     "en": "comes out right (tomber juste)"
+    },
+    {
+     "term": "systématiquement",
+     "en": "every time"
+    }
+   ],
+   "lessons": [
+    "b2-anecdote",
+    "b1-numbers"
+   ],
+   "topics": [
+    "culture",
+    "leisure"
+   ],
+   "questions": []
+  },
+  {
+   "id": "culture-cinq-a-sept",
+   "level": "B2",
+   "kind": "written",
+   "title": "Le cinq à sept",
+   "title_en": "The Five-to-Seven",
+   "author": "OuiLearn",
+   "work": "Textes sur la culture",
+   "year": 2026,
+   "form": "everyday",
+   "theme": "culture",
+   "region": "qc",
+   "culture": "life",
+   "hook": "An invitation that doesn't mean the same thing in Paris",
+   "note": "The Québec sense is in the dictionaries of the Office québécois de la langue française, which writes it in words, « un cinq à sept », though posters often say « 5 à 7 ». It's a common way to get to know colleagues.",
+   "paragraphs": [
+    {
+     "fr": "Quand sa collègue de Montréal lui a proposé un cinq à sept, Antoine, qui arrivait tout juste de Paris, a renversé son café. Il était marié. Elle aussi. Et elle avait posé la question devant toute l'équipe.",
+     "en": "When his colleague in Montréal suggested a « cinq à sept », Antoine, who had only just arrived from Paris, spilled his coffee. He was married. So was she. And she had asked in front of the whole team."
+    },
+    {
+     "fr": "« Tout le monde vient, a-t-elle ajouté. Même le patron. »\nCette précision ne l'a pas rassuré.",
+     "en": "\"Everyone's coming,\" she added. \"Even the boss.\"\nThat detail did not reassure him."
+    },
+    {
+     "fr": "Il faut dire que l'expression a deux vies. En France, elle évoque depuis longtemps un rendez-vous amoureux discret, après le bureau et avant le dîner, avec quelqu'un qui n'est pas forcément son époux. Au Québec, elle désigne simplement les deux heures qui suivent le travail, passées entre collègues ou amis autour d'un verre. On en organise pour un départ à la retraite, un lancement de livre ou parce que c'est jeudi.",
+     "en": "The expression, it must be said, has two lives. In France, it has long suggested a discreet romantic meeting, after the office and before dinner, with someone who isn't necessarily your spouse. In Québec, it simply means the two hours after work, spent with colleagues or friends over a drink. People hold them for a retirement, a book launch, or because it's Thursday."
+    },
+    {
+     "fr": "Antoine y est allé, un peu méfiant. Il y a trouvé des fromages, une bière brassée à deux rues de là et un patron qui tutoyait tout le monde. Vers dix-neuf heures, il s'attendait à ce que l'on commande enfin à manger. Les gens ont mis leur manteau et sont rentrés chez eux.",
+     "en": "Antoine went, a little wary. There he found cheese, a beer brewed two streets away, and a boss who said « tu » to everyone. Around seven, he expected them to order some food at last. Everyone put on their coats and went home."
+    },
+    {
+     "fr": "Depuis, il est devenu un habitué. Il a seulement dû expliquer la chose à sa femme, restée à Paris pour quelques semaines, et à qui il avait écrit sans réfléchir : « Ne m'appelle pas ce soir, j'ai un cinq à sept. »",
+     "en": "Since then, he's become a regular. He only had to explain the matter to his wife, who had stayed in Paris for a few weeks, and to whom he'd written without thinking, \"Don't call me this evening, I have a « cinq à sept ».\""
+    }
+   ],
+   "glossary": [
+    {
+     "term": "cinq à sept",
+     "en": "in Québec, drinks after work; in France, a lovers' meeting"
+    },
+    {
+     "term": "méfiant",
+     "en": "wary"
+    },
+    {
+     "term": "brassée",
+     "en": "brewed (brasser)"
+    },
+    {
+     "term": "lancement",
+     "en": "launch"
+    },
+    {
+     "term": "tutoyait",
+     "en": "said tu to (tutoyer)"
+    },
+    {
+     "term": "habitué",
+     "en": "regular"
+    },
+    {
+     "term": "époux",
+     "en": "spouse"
+    },
+    {
+     "term": "évoque",
+     "en": "suggests, brings to mind (évoquer)"
+    }
+   ],
+   "lessons": [
+    "b2-quebec-speech",
+    "b1-indirect-questions"
+   ],
+   "topics": [
+    "work",
+    "leisure"
+   ],
+   "questions": []
+  },
+  {
+   "id": "culture-bac-philo",
+   "level": "B2",
+   "kind": "written",
+   "title": "Quatre heures de philosophie",
+   "title_en": "Four Hours of Philosophy",
+   "author": "OuiLearn",
+   "work": "Textes sur la culture",
+   "year": 2026,
+   "form": "everyday",
+   "theme": "culture",
+   "region": "fr",
+   "culture": "life",
+   "hook": "The exam that a whole country discusses over lunch",
+   "note": "In France, everyone preparing for the general or technological bac studies philosophy in the last year of lycée. Marks are out of twenty, and ten is a pass. Notice « passer un examen »: it means to sit an exam, not to pass it, which is « réussir » or « avoir ».",
+   "paragraphs": [
+    {
+     "fr": "Un matin de juin, à huit heures, des centaines de milliers d'élèves de dix-sept ou dix-huit ans retournent la même feuille. Ils ont quatre heures pour répondre à une question que l'humanité n'a pas résolue en deux mille ans.",
+     "en": "One morning in June, at eight o'clock, hundreds of thousands of pupils aged seventeen or eighteen turn over the same paper. They have four hours to answer a question that humanity hasn't settled in two thousand years."
+    },
+    {
+     "fr": "C'est l'épreuve de philosophie du baccalauréat, le bac, l'examen de fin de lycée. On choisit entre des sujets de dissertation et un texte à expliquer. Il n'y a pas de bonne réponse, ce qui rend l'exercice à la fois passionnant et désespérant.",
+     "en": "This is the philosophy paper of the baccalauréat, le bac, the exam at the end of secondary school. You choose between essay questions and a text to explain. There's no right answer, which makes the exercise both fascinating and maddening."
+    },
+    {
+     "fr": "À midi, les élèves sortent. Les sujets, eux, sont déjà partout. À la radio, un philosophe invité donne sa réponse en trois minutes. Au bureau, un comptable et une informaticienne se demandent si l'on peut être libre sans le savoir. Chacun raconte sa propre épreuve, le sujet, la note, l'injustice de la note.",
+     "en": "At noon, the pupils come out. The questions are already everywhere. On the radio, a guest philosopher gives an answer in three minutes. At the office, an accountant and an IT specialist wonder whether you can be free without knowing it. Everyone tells the story of their own exam: the question, the mark, the unfairness of the mark."
+    },
+    {
+     "fr": "« J'ai eu six sur vingt », avoue Marc, cinquante ans, qui dirige aujourd'hui une librairie. « J'avais écrit que le temps n'existait pas. Le professeur a noté dans la marge : dommage, il vous en restait deux heures. »",
+     "en": "\"I got six out of twenty,\" admits Marc, who is fifty and now runs a bookshop. \"I'd written that time didn't exist. The teacher wrote in the margin: a pity, you had two hours of it left.\""
+    },
+    {
+     "fr": "Le bac remonte à 1808, sous Napoléon. Depuis, il a été réformé si souvent que chaque génération est persuadée d'avoir passé le vrai, le dernier qui avait de la valeur. Quant aux élèves de cette année, ils ont déjà choisi leur camp : dans trente ans, ils diront la même chose.",
+     "en": "The bac goes back to 1808, under Napoleon. It has been reformed so often since then that each generation is convinced it sat the real one, the last that was worth anything. As for this year's pupils, they've already picked their side: in thirty years, they'll be saying the same thing."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "feuille",
+     "en": "sheet of paper"
+    },
+    {
+     "term": "passé",
+     "en": "here, sat, for an exam (passer)"
+    },
+    {
+     "term": "le vrai",
+     "en": "the real one"
+    },
+    {
+     "term": "rend",
+     "en": "makes (rendre)"
+    },
+    {
+     "term": "remonte à",
+     "en": "dates back to (remonter à)"
+    },
+    {
+     "term": "informaticienne",
+     "en": "IT specialist, a woman"
+    },
+    {
+     "term": "réformé",
+     "en": "reformed (réformer)"
+    },
+    {
+     "term": "baccalauréat",
+     "en": "French exam at the end of secondary school"
+    },
+    {
+     "term": "bac",
+     "en": "short for baccalauréat"
+    },
+    {
+     "term": "dissertation",
+     "en": "essay"
+    },
+    {
+     "term": "marge",
+     "en": "margin"
+    },
+    {
+     "term": "comptable",
+     "en": "accountant"
+    },
+    {
+     "term": "désespérant",
+     "en": "maddening, enough to make you despair"
+    }
+   ],
+   "lessons": [
+    "b2-debate",
+    "b2-passive"
+   ],
+   "topics": [
+    "education",
+    "culture"
+   ],
+   "questions": []
+  },
+  {
+   "id": "culture-belles-soeurs",
+   "level": "B2",
+   "kind": "written",
+   "title": "Les Belles-sœurs",
+   "title_en": "Les Belles-sœurs",
+   "author": "OuiLearn",
+   "work": "Textes sur la culture",
+   "year": 2026,
+   "form": "everyday",
+   "theme": "culture",
+   "region": "qc",
+   "culture": "classics",
+   "hook": "Fifteen women, a million stamps, and a scandal",
+   "note": "Shops used to give trading stamps with each purchase, to be swapped for goods. « Joual » is a way of saying « cheval » in the speech it names. The play has fifteen characters, all of them women. A musical came in 2010, and a film, Nos belles-sœurs, in 2024.",
+   "paragraphs": [
+    {
+     "fr": "Germaine Lauzon vient de gagner un million de timbres-primes. Il suffit de les coller dans des carnets pour obtenir gratuitement des meubles, des rideaux, une cuisine entière. Mais un million, c'est beaucoup. Elle invite donc ses sœurs, ses voisines et ses amies à venir les coller avec elle.",
+     "en": "Germaine Lauzon has just won a million trading stamps. All she has to do is stick them into booklets to get furniture, curtains, and a whole kitchen for free. But a million is a lot. So she invites her sisters, neighbours, and friends to come and stick them in with her."
+    },
+    {
+     "fr": "C'est une soirée entre femmes, dans une cuisine d'un quartier ouvrier de Montréal. On parle, on rit, on se plaint. Et, peu à peu, chacune se demande pourquoi c'est Germaine qui a gagné. Les timbres commencent à disparaître dans les sacs à main.",
+     "en": "It's an evening among women, in a kitchen in a working-class part of Montréal. They talk, they laugh, they complain. And, little by little, each of them wonders why it's Germaine who won. The stamps begin to disappear into handbags."
+    },
+    {
+     "fr": "Michel Tremblay a écrit cette pièce en 1965. Il a fallu attendre 1968 pour la voir sur scène, et le public a été partagé. Ce n'était pas l'histoire qui choquait, mais la langue. Pour la première fois ou presque, des personnages de théâtre parlaient joual, le français populaire de Montréal, celui de la rue et de la cuisine.",
+     "en": "Michel Tremblay wrote the play in 1965. It took until 1968 for it to reach the stage, and the audience was divided. It wasn't the story that shocked people, but the language. For the first time, or nearly, characters in a play were speaking joual, the working-class French of Montréal, that of the street and the kitchen."
+    },
+    {
+     "fr": "Certains critiques y ont vu une langue pauvre, dont il fallait avoir honte. D'autres ont entendu leur mère. La question dépassait largement le théâtre : avait-on le droit d'écrire comme on parlait ?",
+     "en": "Some critics saw in it an impoverished language to be ashamed of. Others heard their mothers. The question went far beyond the theatre: did you have the right to write the way you spoke?"
+    },
+    {
+     "fr": "Depuis, la pièce a été jouée dans le monde entier et traduite dans de nombreuses langues, dont le yiddish et le scots. On l'étudie à l'école. Quant aux timbres, personne n'en colle plus, mais tout le monde comprend encore pourquoi on aurait envie d'en voler un carnet.",
+     "en": "Since then, the play has been performed all over the world and translated into many languages, Yiddish and Scots among them. It's studied at school. As for the stamps, nobody sticks them any more, but everyone still understands why you'd be tempted to steal a booklet."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "se plaint",
+     "en": "complains (se plaindre)"
+    },
+    {
+     "term": "pièce",
+     "en": "play"
+    },
+    {
+     "term": "voler",
+     "en": "steal"
+    },
+    {
+     "term": "Germaine",
+     "en": "Germaine, a woman's name"
+    },
+    {
+     "term": "timbres-primes",
+     "en": "trading stamps (timbre-prime)"
+    },
+    {
+     "term": "coller",
+     "en": "stick"
+    },
+    {
+     "term": "ouvrier",
+     "en": "working-class"
+    },
+    {
+     "term": "joual",
+     "en": "working-class French of Montréal"
+    },
+    {
+     "term": "yiddish",
+     "en": "Yiddish"
+    },
+    {
+     "term": "scots",
+     "en": "Scots, a language of Scotland"
+    },
+    {
+     "term": "critiques",
+     "en": "critics (critique)"
+    },
+    {
+     "term": "sacs à main",
+     "en": "handbags (sac à main)"
+    },
+    {
+     "term": "carnets",
+     "en": "booklets (carnet)"
+    },
+    {
+     "term": "rideaux",
+     "en": "curtains (rideau)"
+    },
+    {
+     "term": "largement",
+     "en": "far, by a long way"
+    },
+    {
+     "term": "populaire",
+     "en": "here, of ordinary working people"
+    }
+   ],
+   "lessons": [
+    "b2-quebec-speech",
+    "b2-passive"
+   ],
+   "topics": [
+    "culture",
+    "people"
+   ],
+   "questions": []
+  },
+  {
+   "id": "culture-grandes-vacances",
+   "level": "B2",
+   "kind": "written",
+   "title": "Juillet ou août ?",
+   "title_en": "July or August?",
+   "author": "OuiLearn",
+   "work": "Textes sur la culture",
+   "year": 2026,
+   "form": "everyday",
+   "theme": "culture",
+   "region": "fr",
+   "culture": "life",
+   "hook": "The question that divides offices, families, and motorways",
+   "note": "Employees in France have at least five weeks of paid holiday a year, and schools close for about eight weeks in summer. « Bison Futé », the state traffic service, rates each day of departures from green to black.",
+   "paragraphs": [
+    {
+     "fr": "Il existe en France une question plus délicate que l'argent ou la politique : partez-vous en juillet ou en août ? Ceux qui partent en juillet s'appellent les juillettistes. Les autres sont les aoûtiens. On passe rarement d'un camp à l'autre sans raison grave.",
+     "en": "There is a question in France that is more delicate than money or politics: do you go away in July or in August? Those who leave in July are called juillettistes. The others are aoûtiens. You seldom switch sides without a serious reason."
+    },
+    {
+     "fr": "Les juillettistes ont leurs arguments. Les journées sont plus longues, les fruits meilleurs, et l'on revient dans une ville à moitié vide, où l'on trouve enfin une place pour se garer. « En août, au bureau, personne ne me demande rien », se réjouit Sandrine, comptable à Dijon.",
+     "en": "The juillettistes have their arguments. The days are longer, the fruit is better, and you come back to a half-empty city, where at last you can find somewhere to park. \"In August, at the office, nobody asks me for anything,\" says Sandrine, an accountant in Dijon, delighted."
+    },
+    {
+     "fr": "Les aoûtiens, eux, les plaignent. Quel intérêt de rentrer quand tout le monde s'en va ? La boulangerie est fermée, le médecin est absent, et le collègue dont on attend la réponse a laissé un message automatique jusqu'au 25.",
+     "en": "The aoûtiens feel sorry for them. What's the point of coming back when everyone is leaving? The bakery is closed, the doctor is away, and the colleague whose answer you're waiting for has left an automatic message until the 25th."
+    },
+    {
+     "fr": "Un week-end par an, les deux camps se croisent. Fin juillet ou début août, les uns rentrent pendant que les autres partent : c'est le fameux chassé-croisé. À la radio, on annonce un samedi « noir », c'est-à-dire extrêmement difficile sur les routes. On conseille de partir tôt. Tout le monde suit ce conseil, et l'embouteillage commence donc à cinq heures du matin.",
+     "en": "One weekend a year, the two sides pass each other. At the end of July or the beginning of August, some come home while the others leave: it's the famous chassé-croisé. On the radio, they announce a \"black\" Saturday, meaning an extremely difficult one on the roads. People are advised to leave early. Everyone follows this advice, and so the traffic jam begins at five in the morning."
+    },
+    {
+     "fr": "Reste une troisième espèce, plus discrète : ceux qui partent en septembre. Ils ont la plage pour eux, l'eau est encore bonne et les prix ont baissé. Ils n'en parlent pas trop. Ils savent qu'un secret partagé finit toujours dans un embouteillage.",
+     "en": "There remains a third kind, more discreet: those who go away in September. They have the beach to themselves, the water is still warm, and prices have come down. They don't talk about it too much. They know that a shared secret always ends up in a traffic jam."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "les uns",
+     "en": "some, the ones"
+    },
+    {
+     "term": "les autres",
+     "en": "the others"
+    },
+    {
+     "term": "juillettistes",
+     "en": "people who take their holiday in July"
+    },
+    {
+     "term": "aoûtiens",
+     "en": "people who take their holiday in August (aoûtien)"
+    },
+    {
+     "term": "chassé-croisé",
+     "en": "crossing of those who leave and those who come home"
+    },
+    {
+     "term": "comptable",
+     "en": "accountant"
+    },
+    {
+     "term": "se croisent",
+     "en": "pass each other (se croiser)"
+    },
+    {
+     "term": "camp",
+     "en": "side, camp"
+    },
+    {
+     "term": "fameux",
+     "en": "famous, much talked about"
+    }
+   ],
+   "lessons": [
+    "b2-debate",
+    "b2-concession"
+   ],
+   "topics": [
+    "travel",
+    "leisure"
+   ],
+   "questions": []
   },
   {
    "id": "micromegas-simple",
@@ -12540,7 +15222,8 @@
    ],
    "topics": [
     "animals",
-    "culture"
+    "culture",
+    "places"
    ],
    "questions": [
     {

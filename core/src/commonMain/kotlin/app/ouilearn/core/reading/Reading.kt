@@ -67,6 +67,9 @@ enum class ReadingTheme {
 
     /** Messages, notices and accounts of daily life. */
     @SerialName("everyday") Everyday,
+
+    /** How people live in France and Québec, and what they grew up with. */
+    @SerialName("culture") Culture,
 }
 
 /** Under what terms OuiLearn ships a text, which its credit line says. Stored names. */
@@ -106,6 +109,10 @@ data class ReadingText(
     /** Where a licensed text was taken from and the date of its version, as its licence asks to credit. */
     val source: String? = null,
     val note: String? = null,
+    /** For a text about culture: its group on the Culture page. */
+    val culture: CultureGroup? = null,
+    /** For a text about culture: a line in English that says what is in it for the reader. */
+    val hook: String? = null,
     /** For an original: the printed edition the text was checked against (as transcribed on Wikisource). */
     val edition: String? = null,
     val paragraphs: List<ReadingParagraph>,
@@ -114,7 +121,7 @@ data class ReadingText(
     val lessons: List<String> = emptyList(),
     /** Topic lists whose words go with the text. */
     val topics: List<String> = emptyList(),
-    /** Two or three questions to check the text was understood, answered after reading it. */
+    /** Two or three questions to check the text was understood, answered after reading it. Most texts about culture have none. */
     val questions: List<ReadingQuestion> = emptyList(),
     /** Set for a text the learner added, which is never in the app's own file: see [OwnText.asReading]. */
     @Transient val own: OwnText? = null,

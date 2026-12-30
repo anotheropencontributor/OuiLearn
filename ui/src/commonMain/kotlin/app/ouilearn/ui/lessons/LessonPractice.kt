@@ -44,7 +44,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.answer.Choices
 import app.ouilearn.core.deck.Level
@@ -61,10 +66,13 @@ import app.ouilearn.ui.components.AnswerLink
 import app.ouilearn.ui.components.AnswerPanel
 import app.ouilearn.ui.components.Ask
 import app.ouilearn.ui.components.CentredLine
+import app.ouilearn.ui.components.ChoiceKeyHint
 import app.ouilearn.ui.components.EqualButtons
 import app.ouilearn.ui.components.FrenchText
+import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.Overview
+import app.ouilearn.ui.components.isPlainPress
 import app.ouilearn.ui.components.QuestionPage
 import app.ouilearn.ui.components.RoundOverview
 import app.ouilearn.ui.components.RuleLink
@@ -83,7 +91,11 @@ import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.conj_again_badge
 import app.ouilearn.ui.res.conj_count_right
 import app.ouilearn.ui.res.lesson_build_clear
+import app.ouilearn.ui.res.lesson_build_hyphen
+import app.ouilearn.ui.res.lesson_build_more
 import app.ouilearn.ui.res.lesson_build_prompt
+import app.ouilearn.ui.res.lesson_build_prompt_extra
+import app.ouilearn.ui.res.lesson_build_prompt_some
 import app.ouilearn.ui.res.lesson_build_tap
 import app.ouilearn.ui.res.lesson_gap_prompt
 import app.ouilearn.ui.res.lesson_reply_prompt
@@ -92,6 +104,7 @@ import app.ouilearn.ui.res.lesson_translate_prompt
 import app.ouilearn.ui.res.mistakes_accent
 import app.ouilearn.ui.res.mistakes_correct
 import app.ouilearn.ui.res.mistakes_incorrect
+import app.ouilearn.ui.res.mistakes_incorrect_accents
 import app.ouilearn.ui.res.mistakes_type_here
 import app.ouilearn.ui.res.mistakes_you_answered
 import app.ouilearn.ui.res.phrase_comes_back
@@ -101,6 +114,7 @@ import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
 import kotlin.random.Random
 import org.jetbrains.compose.resources.pluralStringResource
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -149,6 +163,8 @@ internal fun ExerciseCard(
     onNext: () -> Unit,
     onSpeak: (String) -> Unit,
     rule: RuleLink? = null,
+    aboutExtra: String? = null,
+    comesBack: StringResource = Res.string.phrase_comes_back,
 ) {
     var result by rememberSaveable(key) { mutableStateOf<DrillResult?>(null) }
     var picked by rememberSaveable(key) { mutableStateOf<String?>(null) }
@@ -157,6 +173,7 @@ internal fun ExerciseCard(
     val tiles = remember(key) { if (exercise.type == ExerciseType.Build) Lessons.shuffledTiles(exercise, Random(key.hashCode())) else emptyList() }
     val choices = remember(key) { Choices.order(exercise.choices, key) }
     val chosenIdx = chosen.split(',').mapNotNull { it.toIntOrNull() }
+    val toGo = Lessons.tilesToGo(exercise, chosenIdx.size)
     val haptics = rememberHaptics(settings.haptics)
 
     fun answer(given: String, r: DrillResult) {
@@ -168,13 +185,43 @@ internal fun ExerciseCard(
         if (r != DrillResult.Wrong && settings.autoplay != Autoplay.Never) onSpeak(exercise.sentence)
     }
 
+    /** Checks the sentence that the tiles make. */
+    fun check() {
+        if (toGo > 0) return
+        val words = chosenIdx.map { tiles[it] }
+        answer((listOf(Lessons.joined(exercise, words)) + Lessons.ending(exercise.answer)).joinToString(" ").trim().replace(" .", "."), if (Lessons.checkTiles(exercise, words)) DrillResult.Correct else DrillResult.Wrong)
+    }
+
+    // Where the focus goes as a tile that had it moves: its position, or CHECK.
+    var goTo by remember(key) { mutableStateOf<Int?>(null) }
+    val pageKeys = LocalPageKeys.current
+    val focusNow = LocalFocusManager.current
+
+    /** Changes the sentence from the number keys. No tile keeps the focus then, or Enter would press it. */
+    fun put(to: List<Int>) {
+        goTo = null
+        if (pageKeys?.idle != true) focusNow.clearFocus()
+        chosen = to.joinToString(",")
+    }
+
     val picks = (exercise.type == ExerciseType.Gap || exercise.type == ExerciseType.Reply) && !typedGap
     AnswerKeys(
-        count = if (picks) choices.size else 0,
+        count = if (picks) choices.size else tiles.size,
         choosing = result == null,
-        onChoose = { val choice = choices[it]; answer(choice, Lessons.check(exercise, choice)) },
+        onChoose = {
+            if (picks) {
+                val choice = choices[it]
+                answer(choice, Lessons.check(exercise, choice))
+            } else if (it !in chosenIdx) {
+                put(chosenIdx + it)
+            }
+        },
         onNext = onNext,
+        onCheck = ::check,
     )
+    KeyHandler(enabled = result == null && chosenIdx.isNotEmpty()) { event ->
+        (event.key == Key.Backspace && event.isPlainPress()).also { if (it) put(chosenIdx.dropLast(1)) }
+    }
     QuestionPage(
         key = key,
         answered = result != null,
@@ -182,7 +229,8 @@ internal fun ExerciseCard(
         feedback = {
             result?.let { r ->
                 Feedback(
-                    r, exercise, picked, typedGap, comesBack = !repeat, rule = rule, onSpeak = onSpeak, onNext = onNext,
+                    r, exercise, picked, typedGap, comesBack = comesBack.takeUnless { repeat }, rule = rule,
+                    aboutExtra = aboutExtra.takeIf { chosenIdx.any { tiles.getOrNull(it) == exercise.extra.firstOrNull() } }, onSpeak = onSpeak, onNext = onNext,
                     onCountRight = {
                         result = DrillResult.Correct
                         onOverruled()
@@ -205,7 +253,11 @@ internal fun ExerciseCard(
                     when (exercise.type) {
                         ExerciseType.Gap -> Res.string.lesson_gap_prompt
                         ExerciseType.Reply -> Res.string.lesson_reply_prompt
-                        ExerciseType.Build -> Res.string.lesson_build_prompt
+                        ExerciseType.Build -> when (exercise.extra.size) {
+                            0 -> Res.string.lesson_build_prompt
+                            1 -> Res.string.lesson_build_prompt_extra
+                            else -> Res.string.lesson_build_prompt_some
+                        }
                         ExerciseType.Translate -> Res.string.lesson_translate_prompt
                     },
                 ),
@@ -245,11 +297,9 @@ internal fun ExerciseCard(
                 val ending = Lessons.ending(exercise.answer)
                 // With the keyboard, a word that goes up into the sentence takes the focus along, and Tab
                 // would start again from the top of the page. It goes on to the word beside it instead.
-                val keys = LocalPageKeys.current
                 val focus = remember(key) { FocusRequester() }
-                var goTo by remember(key) { mutableStateOf<Int?>(null) }
                 fun change(to: List<Int>, next: Int) {
-                    goTo = next.takeIf { keys?.byKeys == true }
+                    goTo = next.takeIf { pageKeys?.byKeys == true }
                     chosen = to.joinToString(",")
                 }
                 LaunchedEffect(key, chosen) { if (goTo != null && result == null) { val _ = runCatching { focus.requestFocus() } } }
@@ -289,7 +339,7 @@ internal fun ExerciseCard(
                         tiles.forEachIndexed { i, tile ->
                             // A chosen tile leaves its place empty, so the others stay under the finger.
                             val taken = i in chosenIdx
-                            WordTile(fr(tile), enabled = !taken, modifier = if (taken) Modifier.alpha(0f).clearAndSetSemantics {} else Modifier.nextStop(i)) {
+                            WordTile(fr(tile), enabled = !taken, modifier = if (taken) Modifier.alpha(0f).clearAndSetSemantics {} else Modifier.nextStop(i), number = i) {
                                 val left = tiles.indices - chosenIdx.toSet() - i
                                 change(chosenIdx + i, left.firstOrNull { it > i } ?: left.lastOrNull() ?: CHECK)
                             }
@@ -300,14 +350,21 @@ internal fun ExerciseCard(
                             Text(stringResource(Res.string.lesson_build_clear))
                         }
                         Button(
-                            onClick = {
-                                val words = chosenIdx.map { tiles[it] }
-                                answer((words + ending).joinToString(" ").trim().replace(" .", "."), if (Lessons.checkTiles(exercise, words)) DrillResult.Correct else DrillResult.Wrong)
-                            },
+                            onClick = ::check,
                             shapes = pressShapes(),
-                            enabled = chosenIdx.isNotEmpty(),
+                            enabled = toGo == 0,
                             modifier = Modifier.heightIn(min = 52.dp).nextStop(CHECK),
                         ) { Text(stringResource(Res.string.study_check)) }
+                    }
+                    // Under the buttons, so they stay in place when it goes.
+                    if (chosenIdx.isNotEmpty() && toGo > 0) {
+                        Text(
+                            pluralStringResource(Res.plurals.lesson_build_more, toGo, toGo),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
                     }
                 }
             }
@@ -320,8 +377,12 @@ internal fun ExerciseCard(
     }
 }
 
+/** How many tiles have a number key. */
+private const val NUMBERED = 9
+
 @Composable
-private fun WordTile(text: String, enabled: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
+private fun WordTile(text: String, enabled: Boolean, modifier: Modifier = Modifier, number: Int? = null, onClick: () -> Unit) {
+    val hyphen = if (text == "-") stringResource(Res.string.lesson_build_hyphen) else null
     OutlinedButton(
         onClick = onClick,
         modifier = modifier,
@@ -329,7 +390,10 @@ private fun WordTile(text: String, enabled: Boolean, modifier: Modifier = Modifi
         contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
         shapes = pressShapes(MaterialTheme.shapes.small),
     ) {
-        Text(saidInFrench(text), style = MaterialTheme.typography.bodyLarge.copy(fontFamily = LocalCardFont.current))
+        // A screen reader would pass over the sign.
+        val named = if (hyphen == null) Modifier else Modifier.clearAndSetSemantics { contentDescription = hyphen }
+        if (number != null && number < NUMBERED) ChoiceKeyHint(number, Modifier.padding(end = 8.dp))
+        Text(saidInFrench(text), named, style = MaterialTheme.typography.bodyLarge.copy(fontFamily = LocalCardFont.current))
     }
 }
 
@@ -354,8 +418,9 @@ private fun Feedback(
     exercise: Exercise,
     picked: String?,
     typed: Boolean,
-    comesBack: Boolean,
+    comesBack: StringResource?,
     rule: RuleLink?,
+    aboutExtra: String?,
     onSpeak: (String) -> Unit,
     onNext: () -> Unit,
     onCountRight: () -> Unit,
@@ -364,10 +429,11 @@ private fun Feedback(
     // A typed translation or word can be right in a way the lesson didn't list.
     val unlisted = !picked.isNullOrBlank() && (exercise.type == ExerciseType.Translate || (typed && !Lessons.isWrongChoice(exercise, picked)))
     val overrule = if (!good && unlisted) AnswerLink(stringResource(Res.string.conj_count_right), onClick = onCountRight) else null
+    val accentsOnly = !good && picked != null && (typed || !exercise.isChoice) && Lessons.accentsOnly(exercise, picked)
     AnswerPanel(
         good = good,
         onNext = onNext,
-        title = stringResource(
+        title = if (accentsOnly) stringResource(Res.string.mistakes_incorrect_accents) else stringResource(
             when (result) {
                 DrillResult.Correct -> Res.string.mistakes_correct
                 DrillResult.AccentSlip -> Res.string.mistakes_accent
@@ -384,10 +450,11 @@ private fun Feedback(
         }
         if (exercise.type == ExerciseType.Reply) Text(en(exercise.en), style = MaterialTheme.typography.bodySmall)
         exercise.why?.let { Text(fr(it), style = MaterialTheme.typography.bodyMedium) }
+        if (!good && aboutExtra != null) Text(aboutExtra, style = MaterialTheme.typography.bodyMedium)
         if (typed || !exercise.isChoice) AlsoRight(exercise.accept.map { fr(it) })
         if (!good && !picked.isNullOrBlank() && (typed || !exercise.isChoice)) {
             Text(stringResource(Res.string.mistakes_you_answered, fr(picked)), style = MaterialTheme.typography.bodySmall)
         }
-        if (!good && comesBack) Text(stringResource(Res.string.phrase_comes_back), style = MaterialTheme.typography.bodySmall)
+        if (!good && comesBack != null) Text(stringResource(comesBack), style = MaterialTheme.typography.bodySmall)
     }
 }

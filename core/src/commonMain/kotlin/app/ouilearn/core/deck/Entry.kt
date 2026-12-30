@@ -60,6 +60,9 @@ fun Set<EntryType>.idiomsFollowExpressions(): Set<EntryType> =
 @Serializable
 enum class Level { A1, A2, B1, B2, C1, C2 }
 
+/** This level and the one below it: what a learner at this level still gets wrong, without what they have known for years. */
+val Level.near: Set<Level> get() = setOf(this, Level.entries[maxOf(ordinal - 1, 0)])
+
 @Serializable
 enum class Register {
     @SerialName("soutenu") Formal,
@@ -135,6 +138,13 @@ data class Entry(
     val uses: List<String> = emptyList(),
     val rank: Int? = null,
     /**
+     * The card's place in the recommended order of new cards, from 1 within its level. The core deck
+     * is counted apart from the other decks, because the app takes from both in turn. Only bundled
+     * cards that come on their own have one, and it is written only then.
+     */
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val place: Int? = null,
+    /**
      * Kept out of every list the app picks words from (new cards, levels, topics, Le or la), so a
      * learner only meets it by searching Browse and adding it. Used for profanity and for entries
      * that aren't words to learn, such as the letter a. Written only when true, so backups and the
@@ -183,6 +193,13 @@ data class Entry(
      */
     @EncodeDefault(EncodeDefault.Mode.NEVER)
     val accept: List<String> = emptyList(),
+    /**
+     * Whether the front of a French to English card shows an example under the word: one spelled like a
+     * more common word (« avec » for "with it"), or that lives only in a phrase (« clin »). Without it,
+     * the front has two right answers, or none. Written only when true, like [unlisted].
+     */
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val frontExample: Boolean = false,
 ) {
     /** What the word means, with its [explicit] meanings last when they are to be [shown][showExplicit]. */
     fun meanings(showExplicit: Boolean): List<String> = if (showExplicit) en + explicit else en
@@ -263,6 +280,10 @@ data class Situation(
     fun title(french: Boolean): String = if (french) titleFr ?: title else title
     fun prompt(french: Boolean): String = if (french) promptFr ?: prompt else prompt
 }
+
+/** The situations with [least] of their expressions or more near [level], or all of them when none has. */
+fun Map<Situation, List<Entry>>.near(level: Level, least: Int): Set<Situation> =
+    filterValues { entries -> entries.count { it.level in level.near } >= least }.keys.ifEmpty { keys }
 
 @Serializable
 data class SituationGroup(

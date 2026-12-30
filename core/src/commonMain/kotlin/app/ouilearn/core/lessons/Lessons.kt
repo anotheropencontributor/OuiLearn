@@ -117,6 +117,13 @@ data class Exercise(
     val accept: List<String> = emptyList(),
     val extra: List<String> = emptyList(),
     val why: String? = null,
+    /**
+     * For an exercise on the order of small words: words joined by a hyphen or an apostrophe are tiles of their own, and so is the
+     * hyphen. The first has a small letter, or it would give its place away: « donne », « - », « le », « - », « moi ». So
+     * the sentence can't start with a name.
+     * A comma isn't asked for: « Demain, je vais lui parler » has the same tiles as « Je vais lui parler demain ».
+     */
+    val apart: Boolean = false,
 ) {
     val isChoice: Boolean get() = type == ExerciseType.Gap || type == ExerciseType.Reply
 
@@ -216,12 +223,18 @@ object Lessons {
         return if (result == DrillResult.AccentSlip && isWrongChoice(exercise, given)) DrillResult.Wrong else result
     }
 
+    /** Whether a wrong typed answer has the letters of a right one and only its accents are off: « a bientôt » for « à bientôt ». */
+    fun accentsOnly(exercise: Exercise, given: String): Boolean = Mistakes.sameLetters(listOf(exercise.answer) + exercise.accept, given)
+
     /** Whether [given] is one of the exercise's own wrong choices. */
     fun isWrongChoice(exercise: Exercise, given: String): Boolean =
         exercise.choices.any { it != exercise.answer && Mistakes.check(Drill(prompt = exercise.en, answer = it), given, strictAccents = true) == DrillResult.Correct }
 
     private val closing = Regex("""\s*([?!.…]+)$""")
     private val whitespace = Regex("""\s+""")
+    private val JOINED = Regex("(?<=['-])(?<!aujourd')|(?=-)")
+
+    private val BY_HYPHEN = Regex(" ?- ?")
 
     /** The punctuation that ends [sentence], shown after the tiles rather than as a tile of its own. */
     fun ending(sentence: String): String = closing.find(sentence.trim())?.groupValues?.get(1).orEmpty()
@@ -246,18 +259,34 @@ object Lessons {
         return out
     }
 
-    /** The tiles in a random order that is never the right one, plus any distractors. */
+    /** The tiles in a random order that is never a right one, plus any distractors. */
     fun shuffledTiles(exercise: Exercise, random: Random): List<String> {
-        val tiles = tiles(exercise.answer)
+        val tiles = tiles(exercise)
         val all = tiles + exercise.extra
         if (tiles.isEmpty() || all.toSet().size < 2) return all
         var shuffled: List<String>
-        do shuffled = all.shuffled(random) while (shuffled.take(tiles.size) == tiles)
+        var tries = 0
+        do shuffled = all.shuffled(random) while (shuffled.take(tiles.size) == tiles || (checkTiles(exercise, shuffled.take(tiles.size)) && ++tries < 20))
         return shuffled
     }
 
+    /** How many tiles the whole sentence still needs when [picked] are in it. Until there are none, it isn't an answer yet. */
+    fun tilesToGo(exercise: Exercise, picked: Int): Int = (tiles(exercise).size.coerceAtLeast(1) - picked).coerceAtLeast(0)
+
     fun checkTiles(exercise: Exercise, picked: List<String>): Boolean =
-        (listOf(exercise.answer) + exercise.accept).any { picked == tiles(it) }
+        (listOf(exercise.answer) + exercise.accept).any { picked == tiles(it, exercise.apart) }
+
+    /** The tiles that put [exercise] together again. */
+    fun tiles(exercise: Exercise): List<String> = tiles(exercise.answer, exercise.apart)
+
+    private fun tiles(sentence: String, apart: Boolean): List<String> =
+        if (apart) tiles(sentence.replace(",", "").replaceFirstChar(Char::lowercase)).flatMap { it.split(JOINED) } else tiles(sentence)
+
+    /** The [tiles] picked for [exercise] as a sentence, with the ones that are [Exercise.apart] joined again. */
+    fun joined(exercise: Exercise, tiles: List<String>): String {
+        val sentence = tiles.joinToString(" ")
+        return if (exercise.apart) sentence.replace("' ", "'").replace(BY_HYPHEN, "-").replaceFirstChar(Char::uppercase) else sentence
+    }
 
     /**
      * A practice round: the lesson's own exercises in their written order, which goes from

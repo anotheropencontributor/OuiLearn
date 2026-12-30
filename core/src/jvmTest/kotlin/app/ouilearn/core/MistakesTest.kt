@@ -12,11 +12,14 @@
 package app.ouilearn.core
 
 import app.ouilearn.core.deck.DeckParser
+import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.near
 import app.ouilearn.core.mistakes.Drill
 import app.ouilearn.core.mistakes.DrillResult
 import app.ouilearn.core.mistakes.Mistakes
 import app.ouilearn.core.text.GrammarWords
 import java.io.File
+import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -30,6 +33,33 @@ class MistakesTest {
     private val data = Mistakes.parse(file.readText())
 
     private fun bundled(name: String): String = File(file.parentFile, name).readText()
+
+    @Test
+    fun aMixKeepsNearTheLevel() {
+        for (level in Level.entries) {
+            val mixed = Mistakes.toMix(data.mistakes, level)
+            assertTrue(mixed.all { it.level in level.near })
+            assertTrue(mixed.sumOf { it.drills.size } >= 36, "$level has too few questions for a few mixes")
+        }
+        val easy = data.mistakes.filter { it.level == Level.A1 }
+        assertEquals(easy, Mistakes.toMix(easy, Level.C2))
+    }
+
+    @Test
+    fun anotherMixBringsQuestionsNotAskedYet() {
+        for (level in Level.entries) {
+            val asked = ArrayList<String>()
+            val all = Mistakes.drills(Mistakes.toMix(data.mistakes, level)).size
+            repeat(6) { round ->
+                val mix = Mistakes.mix(data.mistakes, level, asked, 12, Random(round))
+                assertEquals(12, mix.map { it.key }.toSet().size, "$level")
+                assertTrue(mix.all { it.mistake.level in level.near })
+                assertEquals(minOf(12, all - asked.toSet().size), mix.count { it.key !in asked }, "$level repeats a question too soon")
+                if (round == 0) assertEquals(12, mix.map { it.mistake.id }.toSet().size, "$level asks about one mistake twice")
+                asked += mix.map { it.key }
+            }
+        }
+    }
 
     @Test
     fun bundledMistakesAreWellFormed() {

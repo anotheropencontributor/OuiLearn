@@ -16,6 +16,7 @@
     <string name="reminder_title">C’est l’heure du français</string>
     <string name="routine_kind_conjugation">Conjugaison, bonnes réponses</string>
     <string name="routine_kind_constructions">Constructions, bonnes réponses</string>
+    <string name="routine_kind_culture">Textes sur la culture lus</string>
     <string name="routine_kind_expressions">Expressions, bonnes réponses</string>
     <string name="routine_kind_gender">Le ou la, bonnes réponses</string>
     <string name="routine_kind_lessons">Leçons terminées</string>
@@ -27,6 +28,7 @@
     <string name="routine_kind_readings">Textes lus</string>
     <string name="routine_kind_reviews">Révisions de cartes</string>
     <string name="routine_kind_situations">Phrases de situations travaillées</string>
+    <string name="routine_kind_small_words">Petits mots, bonnes réponses</string>
     <string name="routine_kind_topic">Mots d’un thème travaillés</string>
     <string name="routine_line_lesson">la leçon «\u00a0%1$s\u00a0»</string>
     <string name="routine_line_text">le texte «\u00a0%1$s\u00a0»</string>

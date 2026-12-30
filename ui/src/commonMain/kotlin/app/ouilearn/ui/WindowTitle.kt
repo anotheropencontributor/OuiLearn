@@ -19,6 +19,7 @@ import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.toRoute
 import app.ouilearn.ui.platform.commandIsMeta
+import app.ouilearn.ui.res.culture_title
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.about_title
 import app.ouilearn.ui.res.browse_all_words
@@ -44,6 +45,7 @@ import app.ouilearn.ui.res.phrase_constructions_title
 import app.ouilearn.ui.res.phrase_expressions_title
 import app.ouilearn.ui.res.phrase_linking_title
 import app.ouilearn.ui.res.pick_title
+import app.ouilearn.ui.res.small_words_title
 import app.ouilearn.ui.res.practice_situations
 import app.ouilearn.ui.res.routine_screen_title
 import app.ouilearn.ui.res.settings_cards
@@ -77,9 +79,11 @@ internal fun windowTitle(destination: NavDestination?): String {
         destination.hasRoute<TopicsRoute>() || destination.hasRoute<TopicRoute>() -> Res.string.topics_title
         destination.hasRoute<MistakesRoute>() || destination.hasRoute<MistakeRoute>() || destination.hasRoute<DrillRoute>() -> Res.string.mistakes_title
         destination.hasRoute<GenderRoute>() || destination.hasRoute<GenderDrillRoute>() -> Res.string.gender_title
+        destination.hasRoute<SmallWordsRoute>() || destination.hasRoute<SmallWordsDrillRoute>() -> Res.string.small_words_title
         destination.hasRoute<ConjugationRoute>() -> Res.string.conj_title
         destination.hasRoute<LessonRoute>() -> Res.string.info_lessons_title
         destination.hasRoute<ListenRoute>() -> Res.string.listen_to_text
+        destination.hasRoute<CultureRoute>() -> Res.string.culture_title
         destination.hasRoute<ReadingRoute>() -> Res.string.info_reading_title
         destination.hasRoute<SituationsRoute>() || destination.hasRoute<SituationRoute>() -> Res.string.info_situations_title
         destination.hasRoute<PractiseRoute>() -> Res.string.practice_situations

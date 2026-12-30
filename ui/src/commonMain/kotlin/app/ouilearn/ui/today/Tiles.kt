@@ -45,6 +45,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -111,23 +112,27 @@ import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.components.nameBesideIcon
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberHaptics
+import app.ouilearn.ui.components.tenseHint
 import app.ouilearn.ui.components.tenseLabel
+import app.ouilearn.ui.components.tenseLabelWithHint
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.notes.shortName
 import app.ouilearn.ui.platform.pointsWithMouse
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.conj_card_level
+import app.ouilearn.ui.res.culture_joke
 import app.ouilearn.ui.res.today_add
 import app.ouilearn.ui.res.today_count_of
-import app.ouilearn.ui.res.today_short_text
 import app.ouilearn.ui.res.today_move_earlier
 import app.ouilearn.ui.res.today_move_later
+import app.ouilearn.ui.res.today_short_text
 import app.ouilearn.ui.res.today_take_off
 import app.ouilearn.ui.res.today_tile_easier
 import app.ouilearn.ui.res.today_tile_expressions
 import app.ouilearn.ui.res.today_tile_gender
 import app.ouilearn.ui.res.today_tile_listening
 import app.ouilearn.ui.res.today_tile_notes
+import app.ouilearn.ui.res.today_tile_small_words
 import app.ouilearn.ui.res.today_tile_say
 import app.ouilearn.ui.res.today_tile_situations
 import app.ouilearn.ui.res.today_tile_tenses
@@ -166,6 +171,7 @@ data class TileTenses(val tenses: Set<VerbTense>, val fromLesson: Boolean, val l
 internal val TodayTile.place: SearchPlace
     get() = when (this) {
         TodayTile.Gender -> SearchPlace.Gender
+        TodayTile.SmallWords -> SearchPlace.SmallWords
         TodayTile.Conjugation -> SearchPlace.Conjugation
         TodayTile.Expressions -> SearchPlace.Expressions
         TodayTile.Constructions -> SearchPlace.Constructions
@@ -177,6 +183,7 @@ internal val TodayTile.place: SearchPlace
         TodayTile.ShortText -> SearchPlace.Reading
         TodayTile.Listening -> SearchPlace.Listening
         TodayTile.SituationDrill -> SearchPlace.SituationDrill
+        TodayTile.Culture -> SearchPlace.Culture
     }
 
 /** Its name on the tile and wherever the tile is spoken of: the page's own title, shortened where a tile has no room for it. */
@@ -203,10 +210,13 @@ internal fun TodayTile.shown(ui: TilesUi, onOpen: (Any) -> Unit): Tile {
 @Composable
 private fun TodayTile.line(ui: TilesUi): String? = when (this) {
     TodayTile.Gender -> stringResource(Res.string.today_tile_gender)
+    TodayTile.SmallWords -> stringResource(Res.string.today_tile_small_words)
     TodayTile.Conjugation -> {
         val tenses = ui.tenses.tenses
         val level = ui.tenses.level
         if (level != null && tenses.size > 1) stringResource(Res.string.conj_card_level, level.name)
+        // « Présent » alone says little to a beginner. A longer hint wouldn't fit.
+        else if (tenses.size == 1 && (tenseHint(tenses.first())?.length ?: SHORT_HINT) < SHORT_HINT) tenseLabelWithHint(tenses.first())
         else if (tenses.size <= NAMED_TENSES) tenses.map { tenseLabel(it) }.joinToString(", ")
         else tenseCount(ui)
     }
@@ -225,9 +235,13 @@ private fun TodayTile.line(ui: TilesUi): String? = when (this) {
     TodayTile.ShortText -> ui.text?.let { fr(it.title) }
     TodayTile.Listening -> stringResource(Res.string.today_tile_listening)
     TodayTile.SituationDrill -> stringResource(Res.string.today_tile_situations)
+    TodayTile.Culture -> ui.culture?.let { fr(it.title) } ?: stringResource(Res.string.culture_joke)
 }
 
 private const val NAMED_TENSES = 2
+
+/** A tense's English hint with fewer letters than this stands beside its name on the tile: "Présent · present". */
+private const val SHORT_HINT = 13
 
 /** There can be thousands of easier words to check, so the tile asks for a few at a time. */
 private const val FEW_WORDS = 10
@@ -242,11 +256,11 @@ private fun levels(ui: TilesUi, kind: PhraseKind): String {
     return if (run) "${levels.first().name}–${levels.last().name}" else inWords(levels.map { it.name })
 }
 
-/** What the learner is doing with the tiles: whether they move, and the one held. */
+/** What the learner is doing with the tiles: whether they move, which the navigation around Today ends too, and the one held. */
 @Stable
-internal class TileBoardState {
+internal class TileBoardState(moving: MutableState<Boolean> = mutableStateOf(false)) {
     /** The tiles can be moved, taken off, and added. */
-    var moving by mutableStateOf(false)
+    var moving by moving
 
     /** The order while a tile is held, before it is saved; null otherwise. */
     var order by mutableStateOf<List<TodayTile>?>(null)

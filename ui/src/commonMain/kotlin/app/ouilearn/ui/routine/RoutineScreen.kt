@@ -93,6 +93,7 @@ import app.ouilearn.data.Settings
 import app.ouilearn.data.hasRoomToUse
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.Chevron
+import app.ouilearn.ui.components.ClosesSide
 import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.ComingBar
 import app.ouilearn.ui.components.EndOrUnder
@@ -113,12 +114,15 @@ import app.ouilearn.ui.components.RowDivider
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.TWO_PANE_WIDTH
 import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.TitledMargins
 import app.ouilearn.ui.components.arrowsMove
 import app.ouilearn.ui.components.balancedLines
 import app.ouilearn.ui.components.bleed
+import app.ouilearn.ui.components.fillPage
 import app.ouilearn.ui.components.formatReminderTime
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.keepsTyped
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberFoldColumns
@@ -180,6 +184,8 @@ data class RoutineLinks(
     val all: () -> Unit,
     /** The routine in weeks with this ID, which the one in use is a week of. */
     val course: (String) -> Unit,
+    /** The lesson or text that a step asks for. */
+    val named: (RoutineStep) -> Unit,
 )
 
 /**
@@ -208,12 +214,13 @@ fun RoutineScreen(onBack: () -> Unit, open: RoutineLinks, start: RoutineStep? = 
             }
             return@BoxWithConstraints
         }
+        ClosesSide(open = step != null) { key = null }
         PageColumn(if (beside) WIDEST else ReadableWidth) {
             val snackbar = remember { SnackbarHostState() }
             PageScaffold(
                 topBar = {
                     BackBar(stringResource(Res.string.routine_screen_title), onBack) {
-                        if (!beside && !under && settings?.routine?.items?.isNotEmpty() == true) {
+                        if ((if (beside) step != null else !under) && settings?.routine?.items?.isNotEmpty() == true) {
                             val share = stringResource(Res.string.routine_share)
                             BarButton(share, "square.and.arrow.up", onClick = open.share) {
                                 Tip(share) { IconButton(onClick = open.share) { Icon(Icons.Outlined.Share, contentDescription = share) } }
@@ -237,7 +244,7 @@ fun RoutineScreen(onBack: () -> Unit, open: RoutineLinks, start: RoutineStep? = 
                         // Each side scrolls by itself, so a step from the end of a long routine opens in sight.
                         Scrolling((if (sides.meetAtFold) Modifier.weight(sides.second) else Modifier.width(SIDE_WIDTH)).fillMaxHeight(), start = 0.dp) {
                             if (step == null) SharePanel(s.routine, snackbar, Modifier.fillMaxWidth())
-                            else key(step.key) { StepPanel(s, step, vm, onPick = { picking = true }, onClose = { key = null }) }
+                            else key(step.key) { StepPanel(s, step, vm, open.named, onPick = { picking = true }, onClose = { key = null }) }
                         }
                     }
                 }
@@ -251,7 +258,7 @@ fun RoutineScreen(onBack: () -> Unit, open: RoutineLinks, start: RoutineStep? = 
 fun RoutineStepPage(step: RoutineStep, onBack: () -> Unit, open: RoutineLinks) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
         if (LocalWideLayout.current && maxWidth >= TWO_PANE_WIDTH) RoutineScreen(onBack, open, start = step)
-        else PageColumn(ReadableWidth) { RoutineStepScreen(step, onBack) }
+        else PageColumn(ReadableWidth) { RoutineStepScreen(step, onBack, onOpen = open.named) }
     }
 }
 
@@ -260,7 +267,7 @@ fun RoutineStepPage(step: RoutineStep, onBack: () -> Unit, open: RoutineLinks) {
 internal fun Scrolling(modifier: Modifier, start: Dp = Spacing.l, content: @Composable ColumnScope.() -> Unit) {
     val scroll = rememberScrollState()
     ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = modifier) {
-        Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(start = start, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl), content = content)
+        Column(Modifier.fillPage().verticalScroll(scroll).padding(start = start, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl), content = content)
     }
 }
 
@@ -391,7 +398,7 @@ internal fun InUsePanel(content: @Composable RowScope.() -> Unit) {
         colors = CardDefaults.cardColors(scheme.primaryContainer, scheme.onPrimaryContainer),
         border = panelOutline(),
     ) {
-        Row(Modifier.padding(start = Spacing.l, end = Spacing.xs, top = Spacing.m, bottom = Spacing.m), verticalAlignment = Alignment.CenterVertically, content = content)
+        Row(Modifier.padding(start = Spacing.l, end = Spacing.xs, top = 10.dp, bottom = 14.dp), verticalAlignment = Alignment.CenterVertically, content = content)
     }
 }
 
@@ -430,6 +437,7 @@ internal fun RenameDialog(
     AlertDialog(
         modifier = Modifier.arrowsMove(),
         onDismissRequest = onDismiss,
+        properties = keepsTyped(typed.text != name),
         title = { Text(title) },
         text = {
             OutlinedTextField(
@@ -469,7 +477,7 @@ private fun UseNextWeek(s: Settings, kept: KeptCourse, week: CourseWeek, vm: Rou
 @Composable
 private fun WeekStarted(s: Settings, kept: KeptCourse, week: CourseWeek, vm: RoutineViewModel) {
     Panel(Modifier.fillMaxWidth().padding(top = Spacing.m)) {
-        Column(Modifier.padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+        Column(Modifier.padding(TitledMargins), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(stringResource(Res.string.routine_week_started, week.number), style = MaterialTheme.typography.titleMedium)
                 week.about?.let { Quiet(fr(it)) }

@@ -65,9 +65,9 @@ import app.ouilearn.core.routine.ReadCourse
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.data.ArrivingCourse
 import app.ouilearn.data.hasRoomToUse
-import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.ErrorButtons
 import app.ouilearn.ui.components.GroupHeading
+import app.ouilearn.ui.components.LocalPageWindow
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.MOST_LINES
 import app.ouilearn.ui.components.MessageHost
@@ -81,6 +81,8 @@ import app.ouilearn.ui.components.SideBySideOrStacked
 import app.ouilearn.ui.components.TWO_PANE_WIDTH
 import app.ouilearn.ui.components.errorButtonsStack
 import app.ouilearn.ui.components.errorsAsText
+import app.ouilearn.ui.components.fillPage
+import app.ouilearn.ui.components.fillsPage
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.rememberFoldColumns
@@ -91,7 +93,6 @@ import app.ouilearn.ui.reading.Foot
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.errors_count
 import app.ouilearn.ui.res.errors_paste_again
-import app.ouilearn.ui.res.own_keep_both
 import app.ouilearn.ui.res.routine_check_again
 import app.ouilearn.ui.res.routine_errors_copy
 import app.ouilearn.ui.res.routine_errors_copy_end
@@ -112,6 +113,9 @@ import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
+/** Whether lines of it are wrong, and the learner hasn't left them out. */
+internal fun ArrivingCourse.hasErrors(message: RoutineMessage): Boolean = read.errors.isNotEmpty() && !(message.isLeftOut && read.course != null)
+
 /**
  * A routine in weeks that someone sent: what is wrong with it, or its weeks with the ways to use or keep
  * it. [onOpen] opens a week of it once it is kept, with its ID.
@@ -119,7 +123,7 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 internal fun CourseGet(message: RoutineMessage, got: ArrivingCourse, vm: RoutineViewModel, onClose: () -> Unit, onDone: () -> Unit, onSaved: () -> Unit, onOpen: (String, Int) -> Unit) {
     val read = got.read
-    if (read.errors.isEmpty() || (message.isLeftOut && read.course != null)) {
+    if (!got.hasErrors(message)) {
         read.course?.let { course -> PageColumn(ReadableWidth) { CoursePreview(course, got.texts, read.leftOut, vm, onClose, onDone, onSaved, onOpen) } }
         return
     }
@@ -129,7 +133,7 @@ internal fun CourseGet(message: RoutineMessage, got: ArrivingCourse, vm: Routine
     val snackbar = remember { SnackbarHostState() }
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val scale = readingScale()
-        val beside = LocalWideLayout.current && maxWidth >= TWO_PANE_WIDTH * scale
+        val beside = (LocalWideLayout.current || LocalPageWindow.current != null) && maxWidth >= TWO_PANE_WIDTH * scale
         // Three buttons one above the other leave a small screen too little for the errors with a note under them.
         val noteBelow = noteScrolls() || errorButtonsStack(maxWidth)
         val columns = beside && maxWidth >= THREE_PANE_WIDTH * scale
@@ -242,22 +246,16 @@ private fun CoursePreview(
                 if (same && onto != null) onOpen(onto.id, number) else scope.launch { onOpen(vm.saveSent(sent, texts, onto?.id, notes), number) }
             }
         }
-        Column(Modifier.padding(padding).fillMaxSize()) {
-            Scrolling(Modifier.weight(1f).fillMaxWidth()) {
+        Column(Modifier.padding(padding).fillPage()) {
+            Scrolling(Modifier.weight(1f, fill = fillsPage).fillMaxWidth()) {
                 CourseHeading(course)
+                if (here != null && !same) SameName(Res.string.routine_weeks_have, both, Modifier.padding(top = Spacing.m)) { both = !both }
                 Weeks(course, day, inUse, Modifier.padding(top = Spacing.m), leftOut, onOpen = open)
                 if (!same) ScrolledNote(stringResource(Res.string.routine_weeks_stay))
                 Column(Modifier.padding(top = Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
                     if (texts.isNotEmpty()) Quiet(pluralStringResource(Res.plurals.routine_texts_come, texts.size, texts.size))
                     if (same) {
                         Text(stringResource(Res.string.routine_weeks_same), style = MaterialTheme.typography.bodyLarge)
-                    } else if (here != null) {
-                        Panel(Modifier.fillMaxWidth()) {
-                            Column(Modifier.padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                                Text(stringResource(Res.string.routine_weeks_have), style = MaterialTheme.typography.bodyMedium)
-                                ChoiceChip(selected = both, onClick = { both = !both }, label = { Text(stringResource(Res.string.own_keep_both)) }, tick = true)
-                            }
-                        }
                     }
                 }
             }

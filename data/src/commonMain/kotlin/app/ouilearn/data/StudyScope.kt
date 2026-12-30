@@ -11,6 +11,7 @@
 
 package app.ouilearn.data
 
+import app.ouilearn.core.deck.Level
 import app.ouilearn.data.db.AMONG_HAND_WRITTEN
 import app.ouilearn.data.db.AMONG_LEVELS
 import app.ouilearn.data.db.AMONG_MET
@@ -22,6 +23,7 @@ import app.ouilearn.data.db.LevelCount
 import app.ouilearn.data.db.LevelProgress
 import app.ouilearn.data.db.PART_PHRASES
 import app.ouilearn.data.db.PART_SENTENCES
+import app.ouilearn.data.db.StartedCount
 import kotlinx.coroutines.flow.Flow
 
 /**
@@ -50,17 +52,17 @@ class StudyScope(settings: Settings) {
     val sentences: Boolean = settings.lessonCards
 }
 
-suspend fun CardDao.learning(scope: StudyScope, until: Long, topic: String? = null): List<CardEntity> =
-    learning(until, scope.directions, scope.regions, scope.includeMastered, topic)
+suspend fun CardDao.learning(scope: StudyScope, until: Long, dayStart: Long, topic: String? = null): List<CardEntity> =
+    learning(until, dayStart, scope.directions, scope.regions, scope.includeMastered, topic)
 
 suspend fun CardDao.due(scope: StudyScope, until: Long, dayStart: Long, limit: Int, topic: String? = null): List<CardEntity> =
     due(until, dayStart, scope.directions, scope.regions, scope.includeMastered, topic, limit)
 
-fun CardDao.observeLearningCount(scope: StudyScope, until: Long): Flow<Int> =
-    observeLearningCount(until, scope.directions, scope.regions, scope.includeMastered)
+fun CardDao.observeLearningCount(scope: StudyScope, until: Long, dayStart: Long): Flow<Int> =
+    observeLearningCount(until, dayStart, scope.directions, scope.regions, scope.includeMastered)
 
-fun CardDao.observeLearningDue(scope: StudyScope, until: Long): Flow<List<Long>> =
-    observeLearningDue(until, scope.directions, scope.regions, scope.includeMastered)
+fun CardDao.observeLearningDue(scope: StudyScope, until: Long, dayStart: Long): Flow<List<Long>> =
+    observeLearningDue(until, dayStart, scope.directions, scope.regions, scope.includeMastered)
 
 fun CardDao.observeDueWordCount(scope: StudyScope, until: Long, dayStart: Long): Flow<Int> =
     observeDueWordCount(until, dayStart, scope.directions, scope.regions, scope.includeMastered)
@@ -79,7 +81,7 @@ suspend fun CardDao.fresh(
     dayStart: Long,
     dayEnd: Long,
     limit: Int,
-    random: Boolean,
+    order: NewCardOrder,
     part: Int,
     topic: String? = null,
     directions: List<String> = scope.directions,
@@ -100,7 +102,8 @@ suspend fun CardDao.fresh(
         staggered = scope.staggered,
         dayStart = dayStart,
         dayEnd = dayEnd,
-        random = random,
+        random = order == NewCardOrder.Random,
+        recommended = order == NewCardOrder.ByLevel,
         part = part,
         limit = limit,
         sentences = sentences,
@@ -118,23 +121,25 @@ suspend fun CardDao.fresh(
 
 /**
  * How many words a session could start on the day from [dayStart] to [dayEnd], counted up to [limit].
- * With [besideReviews], those with a card to review that day are left out, as in a session that has both.
+ * With [besideReviews], those with a card to review that day are left out, as in a session that has both, and
+ * those with a card in its learning steps always are.
  */
 fun CardDao.observeFreshCount(scope: StudyScope, dayStart: Long, dayEnd: Long, limit: Int, besideReviews: Boolean): Flow<Int> =
-    observeFreshCount(scope, dayStart, dayEnd, dueBefore = if (besideReviews) dayEnd else 0, limit, scope.staggered)
+    observeFreshCount(scope, dayStart, dayEnd, dueBefore = if (besideReviews) dayEnd else 0, stepsBefore = dayEnd, limit, scope.staggered)
 
 /**
  * 1 while any new card is left at all, else 0: the one direction of a word a day, and the second
  * direction coming a day after the first, only hold cards back until tomorrow.
  */
 fun CardDao.observeAnyFresh(scope: StudyScope): Flow<Int> =
-    observeFreshCount(scope, dayStart = Long.MAX_VALUE, dayEnd = Long.MAX_VALUE, dueBefore = 0, limit = 1, staggered = false)
+    observeFreshCount(scope, dayStart = Long.MAX_VALUE, dayEnd = Long.MAX_VALUE, dueBefore = 0, stepsBefore = 0, limit = 1, staggered = false)
 
 private fun CardDao.observeFreshCount(
     scope: StudyScope,
     dayStart: Long,
     dayEnd: Long,
     dueBefore: Long,
+    stepsBefore: Long,
     limit: Int,
     staggered: Boolean,
 ): Flow<Int> = observeFreshCount(
@@ -148,6 +153,7 @@ private fun CardDao.observeFreshCount(
     dayStart = dayStart,
     dayEnd = dayEnd,
     dueBefore = dueBefore,
+    stepsBefore = stepsBefore,
     includeMastered = scope.includeMastered,
     sentences = scope.sentences,
     limit = limit,
@@ -156,8 +162,22 @@ private fun CardDao.observeFreshCount(
 suspend fun CardDao.practice(scope: StudyScope, topic: String, limit: Int): List<CardEntity> =
     practice(topic, scope.directions, scope.regions, limit)
 
-suspend fun CardDao.untriaged(scope: StudyScope, limit: Int): List<String> =
-    untriaged(scope.startLevel, scope.decks, scope.topics, scope.regions, scope.region, limit)
+suspend fun CardDao.practiceKnown(scope: StudyScope, direction: Direction, justSince: Long, dayStart: Long, until: Long, limit: Int): List<CardEntity> =
+    practiceKnown(direction.name, scope.directions, scope.regions, scope.includeMastered, justSince, dayStart, until, limit)
+
+/**
+ * Easier words not sorted yet, the likeliest gaps first: the level just below, starting with its
+ * rarest words ([Triage.inTurn]). Someone who knows those knows « bonjour » too.
+ */
+suspend fun CardDao.untriaged(scope: StudyScope, limit: Int): List<String> {
+    val found = mutableListOf<String>()
+    for (level in Level.entries.map { it.name }.filter { it < scope.startLevel }.sortedDescending()) {
+        if (found.size >= limit) break
+        val words = easierWords(level, scope.decks, scope.topics, scope.regions, scope.region)
+        Triage.inTurn(words).filter { it.untouched }.mapTo(found) { it.id }
+    }
+    return found.take(limit)
+}
 
 suspend fun CardDao.untriagedWords(scope: StudyScope): List<EasyWord> =
     untriagedWords(scope.startLevel, scope.decks, scope.topics, scope.regions)
@@ -165,6 +185,12 @@ suspend fun CardDao.untriagedWords(scope: StudyScope): List<EasyWord> =
 fun CardDao.observeUntriaged(scope: StudyScope): Flow<Int> =
     observeUntriaged(scope.startLevel, scope.decks, scope.topics, scope.regions)
 
-suspend fun CardDao.levelStarted(scope: StudyScope, level: String): LevelCount = levelStarted(level, scope.regions)
+suspend fun CardDao.leftByLevel(scope: StudyScope, levels: List<String>): List<StartedCount> =
+    leftByLevel(levels, scope.types, scope.regions, scope.decks, scope.topics)
 
-fun CardDao.observeLevelProgress(scope: StudyScope): Flow<List<LevelProgress>> = observeLevelProgress(scope.regions)
+suspend fun CardDao.comingBackByLevel(scope: StudyScope, levels: List<String>, dayStart: Long, dayEnd: Long): List<StartedCount> =
+    comingBackByLevel(levels, scope.directions, scope.types, scope.regions, scope.decks, scope.topics, dayStart, dayEnd)
+
+suspend fun CardDao.levelStarted(scope: StudyScope, level: String): LevelCount = levelStarted(level, scope.regions, scope.types, scope.decks)
+
+fun CardDao.observeLevelProgress(scope: StudyScope): Flow<List<LevelProgress>> = observeLevelProgress(scope.regions, scope.types, scope.decks)

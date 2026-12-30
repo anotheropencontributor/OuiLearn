@@ -72,15 +72,20 @@ import app.ouilearn.data.Settings
 import app.ouilearn.data.Streak
 import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.LevelProgress
+import app.ouilearn.data.isFinished
 import app.ouilearn.ui.WordsRoute
 import app.ouilearn.ui.browse.WordGroup
 import app.ouilearn.ui.components.Chevron
+import app.ouilearn.ui.components.ChipRows
 import app.ouilearn.ui.components.EndOrUnder
+import app.ouilearn.ui.components.MoveUpDialog
 import app.ouilearn.ui.components.Panel
+import app.ouilearn.ui.components.TitledMargins
 import app.ouilearn.ui.components.Unfold
 import app.ouilearn.ui.components.WordMenu
 import app.ouilearn.ui.components.WordMenuState
 import app.ouilearn.ui.components.bleed
+import app.ouilearn.ui.components.chipHeight
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.listedFor
@@ -100,6 +105,9 @@ import app.ouilearn.ui.platform.today
 import app.ouilearn.ui.platform.weekStart
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.browse_slipping
+import app.ouilearn.ui.res.level_finished_most
+import app.ouilearn.ui.res.level_finished_title
+import app.ouilearn.ui.res.offer_level_move
 import app.ouilearn.ui.res.progress_key_known
 import app.ouilearn.ui.res.progress_key_learning
 import app.ouilearn.ui.res.progress_lately
@@ -114,6 +122,7 @@ import app.ouilearn.ui.res.progress_rule_mark
 import app.ouilearn.ui.res.progress_rule_not_yet
 import app.ouilearn.ui.res.progress_share
 import app.ouilearn.ui.res.progress_slipping_help
+import app.ouilearn.ui.res.progress_small_words
 import app.ouilearn.ui.res.progress_streak
 import app.ouilearn.ui.res.progress_streak_best
 import app.ouilearn.ui.res.progress_streak_none
@@ -136,11 +145,6 @@ import kotlinx.datetime.plus
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
-/** How much of a level is known before its line folds away with the finished ones. */
-private const val DONE_SHARE = 0.95f
-
-internal val LevelProgress.finished: Boolean get() = total > 0 && known >= total * DONE_SHARE
-
 /**
  * The levels worth a line of their own: those the learner has words in, and [startLevel], which a new
  * learner has none in yet.
@@ -148,16 +152,30 @@ internal val LevelProgress.finished: Boolean get() = total > 0 && known >= total
 internal fun levelsUnderWay(levels: List<LevelProgress>, startLevel: Level): List<LevelProgress> =
     levels.filter { it.known + it.learning + it.unsure > 0 || it.level == startLevel.name }
 
-/** The words the learner knows, how that is moving, and each level's share. The number and the levels open the words they count. */
+/**
+ * The words the learner knows, how that is moving, and each level's share. The number and the levels open
+ * the words they count. A level [noted] as finished stays so. Once the learner's own is, their way up to
+ * [next] stands here for as long as they stay.
+ */
 @Composable
-internal fun KnownPanel(o: Overview, startLevel: Level, onOpenWords: (WordsRoute) -> Unit, modifier: Modifier = Modifier) {
+internal fun KnownPanel(
+    o: Overview,
+    startLevel: Level,
+    noted: Set<Level>,
+    next: Level?,
+    onOpenWords: (WordsRoute) -> Unit,
+    onMoveUp: (Level) -> Unit,
+    onStay: (Level) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val growth = rememberGrowth(durationMs = 800)
     var showDone by rememberSaveable { mutableStateOf(false) }
     var showRule by rememberSaveable { mutableStateOf(false) }
     val learning = o.levels.sumOf { it.learning + it.unsure }
-    val marked = o.levels.sumOf { it.marked }
+    val smallWords = o.levels.sumOf { it.smallWords }
+    val marked = o.levels.sumOf { it.marked } - smallWords
     val lines = levelsUnderWay(o.levels, startLevel)
-    val finished = lines.filter { it.finished }
+    val finished = lines.filter { it.isFinished(noted) }
     // One or two finished levels keep their rows, and only three or more fold away.
     val done = finished.drop(shownAtFirst(finished.size, 0))
     val underWay = lines - done.toSet()
@@ -167,7 +185,7 @@ internal fun KnownPanel(o: Overview, startLevel: Level, onOpenWords: (WordsRoute
         LevelRow(l.level, l.known, begun, l.total, room, onOpen = { onOpenWords(WordsRoute(level = l.level, started = l.known + begun > 0)) }, grown)
     }
     Panel(modifier.fillMaxWidth()) {
-        Column(Modifier.padding(start = 16.dp, end = 16.dp, top = Spacing.m, bottom = Spacing.xs)) {
+        Column(Modifier.padding(start = 16.dp, end = 16.dp, top = Spacing.xs, bottom = Spacing.xs)) {
             Beside(
                 main = {
                     val opens = if (o.wordsKnown == 0) Modifier else Modifier.bleed(Spacing.s).clickable(role = Role.Button) { onOpenWords(WordsRoute(show = WordGroup.Known.name)) }.padding(horizontal = Spacing.s)
@@ -180,12 +198,9 @@ internal fun KnownPanel(o: Overview, startLevel: Level, onOpenWords: (WordsRoute
                     }
                 },
                 note = {
-                    if (marked > 0) {
-                        Text(
-                            pluralStringResource(Res.plurals.progress_marked, marked, grouped(marked)),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+                    val lines = listOf(marked to Res.plurals.progress_marked, smallWords to Res.plurals.progress_small_words).filter { it.first > 0 }
+                    if (lines.isNotEmpty()) Column {
+                        for ((counted, line) in lines) Text(fr(pluralStringResource(line, counted, grouped(counted))), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 },
             ) {
@@ -200,6 +215,7 @@ internal fun KnownPanel(o: Overview, startLevel: Level, onOpenWords: (WordsRoute
                 underWay.forEach { level(it) { growth.value } }
                 if (underWay.any { it.learning + it.unsure > 0 }) BarKey()
             }
+            if (next != null) StepUpLine(startLevel, next, lines.any { it.level == startLevel.name && it.known == it.total }, onMoveUp, onStay)
             if (done.isNotEmpty()) {
                 TextLink(pluralStringResource(Res.plurals.progress_levels_done, done.size, inWords(done.map { it.level })), showDone) { showDone = !showDone }
                 Unfold(showDone) {
@@ -218,6 +234,20 @@ internal fun KnownPanel(o: Overview, startLevel: Level, onOpenWords: (WordsRoute
             }
         }
     }
+}
+
+/** Says that the words of [level] are finished, [whole] or nearly, with the way up to [next] beside it. */
+@Composable
+private fun StepUpLine(level: Level, next: Level, whole: Boolean, onMoveUp: (Level) -> Unit, onStay: (Level) -> Unit) {
+    var asking by rememberSaveable { mutableStateOf(false) }
+    EndOrUnder(
+        end = { TextButton(onClick = { asking = true }, shapes = pressShapes()) { Text(stringResource(Res.string.offer_level_move, next.name)) } },
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+        reach = 12.dp,
+    ) {
+        Text(pluralStringResource(if (whole) Res.plurals.level_finished_title else Res.plurals.level_finished_most, 1, level.name), style = MaterialTheme.typography.bodyMedium)
+    }
+    if (asking) MoveUpDialog(level, next, onMoveUp = { onMoveUp(next) }, onStay = { onStay(next) }, onClose = { asking = false })
 }
 
 /**
@@ -343,18 +373,17 @@ private fun BarKey() = FlowRow(Modifier.clearAndSetSemantics {}, horizontalArran
 @Composable
 internal fun SlippingPanel(words: List<Entry>, settings: Settings, onOpen: (String) -> Unit, onPractise: () -> Unit, modifier: Modifier = Modifier) {
     Panel(modifier.fillMaxWidth()) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+        Column(Modifier.padding(TitledMargins), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(stringResource(Res.string.browse_slipping), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
                 Text(stringResource(Res.string.progress_slipping_help), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            // Each chip takes 48 dp to touch, which already sets the lines apart.
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+            ChipRows {
                 words.forEach { word ->
                     val term = fr(word.listedFor(settings))
                     // Forgotten often, so studied already: nothing to add, but it can be set aside.
                     WordMenu(word = { WordMenuState(word.id, term, canAdd = false, flag = Flag.None) }, onOpen = { onOpen(word.id) }) {
-                        AssistChip(onClick = { onOpen(word.id) }, label = { Text(saidInFrench(term), style = ExampleStyle.copy(fontFamily = LocalCardFont.current), modifier = Modifier.padding(vertical = 4.dp)) })
+                        AssistChip(onClick = { onOpen(word.id) }, modifier = Modifier.chipHeight(ExampleStyle.lineHeight, over = 4.dp), label = { Text(saidInFrench(term), style = ExampleStyle.copy(fontFamily = LocalCardFont.current), modifier = Modifier.padding(vertical = 4.dp)) })
                     }
                 }
             }

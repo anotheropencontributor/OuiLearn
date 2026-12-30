@@ -236,6 +236,8 @@ class EnglishSpellingTest {
         assertEquals("behavioral, unfavorable, amphitheater, disheveled, to enthrall", us("behavioural, unfavourable, amphitheatre, dishevelled, to enthral"))
         assertEquals("behavioural, unfavourable, amphitheatre, dishevelled, to enthral", uk("behavioral, unfavorable, amphitheater, disheveled, to enthrall"))
         assertEquals("arbour, arborist", uk("arbor, arborist"))
+        assertEquals("supercenter", us("supercentre"))
+        assertEquals("supercentre", uk("supercenter"))
         // French verbs end the same way.
         assertEquals("(se volatiliser) to vanish", us("(se volatiliser) to vanish"))
         assertEquals("s'organiser", us("s'organiser"))
@@ -271,7 +273,7 @@ class EnglishSpellingTest {
         val FRENCH = Regex("«[^»]*»")
         val WORD = Regex("\\p{L}+")
         val ENDING = Regex("i[sz](e|es|ed|ing|ation|ations|er|ers|able)$")
-        val ALWAYS_Z = "assizes capsize capsized maize oversized prize prized prizes resize resized seize seized seizes seizing size sizes sizing".split(' ')
+        val ALWAYS_Z = "assizes belize capsize capsized maize oversized prize prized prizes resize resized seize seized seizes seizing size sizes sizing".split(' ')
 
         /** The French ones are quoted in a note without « ». */
         val ALWAYS_S = """
@@ -280,14 +282,14 @@ class EnglishSpellingTest {
             comprised comprises compromise compromised compromising concise cruise cruising demise despise despised
             despises devise devised devises devising disable disguise disguised disguises disguising enterprise
             enterprising excise exercise exercised exercises exercising exorcise expertise franchise guise imprecise
-            improvisation improvise improvised improvising incise likewise louise malaise marquise mayonnaise
-            merchandise merchandising noise otherwise paradise porpoise praise praised praises praising precise
+            improvisation improvise improvised improvising incise likewise louise malaise marquise mauvaises
+            mayonnaise merchandise merchandising noise otherwise paradise porpoise praise praised praises praising precise
             premise premises promise promised promises promising raise raised raises raising revise revised revises
             revising rise rises rising sunrise supervise supervised supervises supervising surmise surprise surprised
             surprises surprising televise televised tortoise treatise turquoise uncompromising unwise uprising vise
             wise
-            aise bêtises chaise contredise crise crises emprise française françoise gourmandises grise insoumise marseillaise
-            mauvaise mise mises mouise prise prises reprise reprises siamoises signalisation valise églises
+            aise bises bêtises chaise contredise crise crises emprise française françoise gourmandises grise insoumise marseillaise
+            mauvaise mauvaises mise mises mouise prise prises reprise reprises siamoises signalisation valise églises
         """.trim().split(Regex("\\s+")).toSet()
     }
 }

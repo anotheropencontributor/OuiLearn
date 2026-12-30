@@ -141,6 +141,7 @@ fun TopicsScreen(onBack: () -> Unit, onOpen: (String) -> Unit, pane: @Composable
 private fun TopicTiles(topics: List<Topic>, ui: TopicsUi, at: MutableIntState, onOpen: (String) -> Unit) {
     val names = topics.map { fr(it.title(frenchUi())) }
     val chosen = if (topics.any { it.id in ui.inFocus }) listOf(stringResource(Res.string.topics_focused)) else emptyList()
+    val bars = ui.anyStarted
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val fit = tileFit(names, chosen, maxWidth - Spacing.l * 2, columns = (maxWidth / TILE_WIDTH).toInt().coerceIn(2, 4), TOPIC_LINES)
         val columns = fit?.columns ?: 1
@@ -155,7 +156,7 @@ private fun TopicTiles(topics: List<Topic>, ui: TopicsUi, at: MutableIntState, o
         ScrollToTopOnReselect(list)
         TabPageList(list, PaddingValues(start = Spacing.l, end = Spacing.l, bottom = tabPageBottom(Spacing.xl)), Arrangement.spacedBy(TILE_GAP)) {
             item { Text(stringResource(Res.string.topics_intro), Modifier.padding(bottom = Spacing.l - TILE_GAP), style = MaterialTheme.typography.bodyMedium) }
-            items(topics.chunked(columns), key = { it.first().id }) { row -> TileGridRow(row.map { topicTile(it, ui, onOpen) }, fit) }
+            items(topics.chunked(columns), key = { it.first().id }) { row -> TileGridRow(row.map { topicTile(it, ui, onOpen) }, fit, bars) }
         }
     }
 }
@@ -196,8 +197,7 @@ private fun TopicRows(topics: List<Topic>, ui: TopicsUi, open: String, at: Mutab
     val list = rememberLazyListState(at.intValue)
     LaunchedEffect(list) { snapshotFlow { list.firstVisibleItemIndex }.collect { at.intValue = it } }
     ScrollToTopOnReselect(list)
-    // Once one topic has a bar, the others keep the room of one, so that the rows are even.
-    val bars = ui.counts.values.any { it.progress != null }
+    val bars = ui.anyStarted
     TabPageList(
         state = list,
         contentPadding = PaddingValues(start = Spacing.l - PLACE_INSET, end = Spacing.l - PLACE_INSET, bottom = tabPageBottom(Spacing.xl)),
@@ -234,11 +234,15 @@ private fun TopicRow(topic: Topic, count: TopicCount?, bars: Boolean, inFocus: B
                 )
             }
         }
-        if (bars) StartedBar(count?.progress, chosen = open)
+        if (bars) StartedBar(count?.progress ?: 0f, chosen = open)
     }
 }
 
-/** How far the learner is, or null before the first word: an empty bar under every topic would say nothing. */
+/** Once one topic has a bar, the others have an empty one, so that the rows are even. */
+private val TopicsUi.anyStarted: Boolean
+    get() = counts.values.any { it.progress != null }
+
+/** How far the learner is, or null before the first word: while none has one, an empty bar under every topic would say nothing. */
 internal val TopicCount.progress: Float?
     get() = if (started == 0 || total == 0) null else started.toFloat() / total
 

@@ -38,6 +38,7 @@ import androidx.compose.material.icons.automirrored.outlined.StickyNote2
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.AutoStories
 import androidx.compose.material.icons.outlined.ErrorOutline
+import androidx.compose.material.icons.outlined.JoinInner
 import androidx.compose.material.icons.outlined.QuestionAnswer
 import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.Spellcheck
@@ -148,10 +149,10 @@ import app.ouilearn.ui.lookedup.LookedUpViewModel
 import app.ouilearn.ui.notes.NoteLine
 import app.ouilearn.ui.notes.noteLines
 import app.ouilearn.ui.res.Res
-import app.ouilearn.ui.res.browse_pick_word
 import app.ouilearn.ui.res.action_back
 import app.ouilearn.ui.res.browse_home_search
 import app.ouilearn.ui.res.browse_loading
+import app.ouilearn.ui.res.browse_pick_word
 import app.ouilearn.ui.res.grammar_title
 import app.ouilearn.ui.res.links_conjugation_tenses
 import app.ouilearn.ui.res.notes_title
@@ -173,6 +174,9 @@ import app.ouilearn.ui.res.search_pick
 import app.ouilearn.ui.res.search_show_all
 import app.ouilearn.ui.res.sidebar_search
 import app.ouilearn.ui.res.topics_title
+import app.ouilearn.ui.res.words_link
+import app.ouilearn.ui.smallwords.help
+import app.ouilearn.ui.smallwords.title
 import app.ouilearn.ui.theme.Spacing
 import app.ouilearn.ui.topics.topicIcon
 import app.ouilearn.ui.wordInPane
@@ -304,7 +308,17 @@ class SearchViewModel(
         val typed = BrowseSearch(query)
         val onlyMentioned = nearest != null && !typed.isExactly(nearest.displayTerm) ||
             (results.items.firstOrNull() as? BrowseItem.Grammar)?.word?.let { !typed.matchesText("${it.term} ${it.gloss.replace(HINT, " ")}") } == true
-        val pointsFirst = onlyMentioned && content.points.any { it.isNamed(query) }
+        // The card for the word itself only says what the subjunctive is called.
+        val isTerm = (results.items.firstOrNull() as? BrowseItem.Entry)?.let { entries[it.browseRow.row.id] }?.tags?.contains(GRAMMAR_TERM) == true
+        // « Plus-que-parfait » and "if clauses" are nothing but grammar, though the letters are in « plaire » and « if ».
+        // « Connaitre » is « connaître », with or without its accent.
+        fun plain(text: String) = BrowseSearch.normalize(text, strictAccents = false)
+        val unaccented = BrowseSearch(plain(query))
+        val isWord = results.items.take(WORDS).any { unaccented.isExactly(plain(it.displayTerm)) || typed.meaningMatch(it.meaning) < 2 }
+        // "Feelings" and "colours" are words too, which a point is only looked up by. "Questions" is the title of one.
+        val isPlural = ' ' !in query.trim() && results.items.take(WORDS).any { typed.isExactly("${it.displayTerm}s") || typed.formMatch(it.meaning) < 2 }
+        val pointsFirst = (onlyMentioned || isTerm) && content.points.any { it.isNamed(query) } ||
+            !isWord && content.points.firstOrNull()?.isCalled(query, byTitle = isPlural) == true
         return SearchUi(query, closest.map(::hit), expressions.map(::hit), results.counts, nearest != null, pointsFirst, verb(query, settings), content, library.points, number = results.number)
     }
 
@@ -316,11 +330,21 @@ class SearchViewModel(
         return VerbHit(verb.infinitive, forms.map { it.spoken }.filter { it.isNotBlank() }.take(3).joinToString(", "))
     }
 
+    private val BrowseItem.meaning: String
+        get() = when (this) {
+            is BrowseItem.Entry -> browseRow.gloss
+            is BrowseItem.Grammar -> word.gloss
+            is BrowseItem.VerbForm -> gloss
+        }
+
     companion object {
         /** The most words, and the most expressions, that the page shows itself. */
         private const val WORDS = SearchUi.FEW_ALONE + 2
 
         private val INFINITIVE_ENDINGS = listOf("er", "ir", "re")
+
+        /** The tag of the cards for words about grammar, « subjonctif » and « infinitif ». */
+        private const val GRAMMAR_TERM = "grammar"
 
         /** What a meaning says in brackets about using the word. */
         private val HINT = Regex("\\([^)]*\\)")
@@ -329,6 +353,12 @@ class SearchViewModel(
         private fun GrammarPoint.isNamed(query: String): Boolean {
             val typed = BrowseSearch.normalize(query, strictAccents = false).trim()
             return names.any { "${BrowseSearch.normalize(it, strictAccents = false)} ".startsWith("$typed ") }
+        }
+
+        /** Whether [query] is one of its names, whole. With [byTitle], only one its page has as its title counts. */
+        private fun GrammarPoint.isCalled(query: String, byTitle: Boolean): Boolean {
+            fun plain(text: String) = BrowseSearch.normalize(text, strictAccents = false).replace('-', ' ').trim()
+            return plain(query).let { typed -> (if (byTitle) listOfNotNull(name, nameEn) else names).any { plain(it) == typed } }
         }
     }
 }
@@ -712,6 +742,12 @@ private fun Results(
                                 { hit.open(onOpenLink, onOpenPlace) },
                                 lines = 4,
                             )
+                            is PracticeHit.Words -> PlaceRow(
+                                Icons.Outlined.JoinInner,
+                                stringResource(Res.string.words_link, stringResource(hit.group.title)),
+                                stringResource(hit.group.help),
+                                { hit.open(onOpenLink, onOpenPlace) },
+                            )
                             is PracticeHit.Slip -> PlaceRow(
                                 Icons.Outlined.ErrorOutline,
                                 hit.mistake.shownTitle(),
@@ -765,12 +801,14 @@ private val PracticeHit.key: String
     get() = when (this) {
         is PracticeHit.Trainer -> place.name
         is PracticeHit.Tense -> tense.name
+        is PracticeHit.Words -> group.id
         is PracticeHit.Slip -> mistake.id
     }
 
 private fun PracticeHit.open(onOpenLink: (AppLink) -> Unit, onOpenPlace: (SearchPlace) -> Unit) = when (this) {
     is PracticeHit.Trainer -> onOpenPlace(place)
     is PracticeHit.Tense -> onOpenLink(AppLink(LinkKind.Conjugation, Practice.tenseKey(listOf(tense)), ""))
+    is PracticeHit.Words -> onOpenLink(AppLink(LinkKind.SmallWords, group.id, ""))
     is PracticeHit.Slip -> onOpenLink(AppLink(LinkKind.Mistake, mistake.id, mistake.title))
 }
 

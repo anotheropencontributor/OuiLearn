@@ -38,6 +38,8 @@ BRITISH_AMERICAN = {
     ("to tick", "to check off"), ("to post", "to mail"), ("nail varnish", "=nail polish"), ("rucksack", "=backpack"),
     ("estate car", "station wagon"), ("beetroot", "beet"), ("broad bean", "fava bean"), ("sledge", "sled"), ("gherkin", "pickle"),
     ("telly", "=TV"), ("plait", "=braid"), ("to plait", "=to braid"), ("to do the washing-up", "=to do the dishes"),
+    ("set square", "triangle"), ("cot", "crib"), ("hypermarket", "supercentre"), ("bonnet", "hood"), ("waistcoat", "vest"),
+    ("resit", "makeup exam"), ("standard lamp", "=floor lamp"), ("Stanley knife", "=box cutter"),
 }
 # Letters said one by one with no French words behind them, or none that anyone would know.
 NO_FULL_FORM = {"dm", "wc"}
@@ -72,6 +74,8 @@ def meaning_faults(entry: dict) -> list[str]:
     for meaning in meanings:
         if ";" in meaning:
             faults.append(f"« {meaning} » has a semicolon: a comma parts two wordings, and another sense is a meaning of its own")
+        if ") (" in meaning:
+            faults.append(f"« {meaning} » has two brackets in a row: a note goes inside the last (UK) or (US), and a French form is a meaning of its own")
         for bracket in BRACKET.finditer(meaning):
             items = [x.strip() for x in bracket[1].split(",")]
             for item in items:

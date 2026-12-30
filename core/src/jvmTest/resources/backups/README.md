@@ -22,3 +22,8 @@ use, which are free notes of the kinds `Text` and `Course`. It is plain JSON too
 `2.1.1.ouilearn` has the cards of « avoir chaud » and « avoir froid », and says that cards of two
 phrases have been split (`pairsSplit`). It also holds what 2.1.0 added: `asksRaised` and the settings
 `show_explicit_meanings`, `easier_follows_pace`, and `follow_fold`. It is plain JSON.
+
+`2.3.0.ouilearn` has cards for small words (« je », « chez »), and says that they were marked for a
+learner past A1 (`smallWordsKnown`). It also holds the right answers in Small words
+(`smallWordsRight`) and the settings `share_phrases`, `finished_levels`, and `culture_open`. It is
+plain JSON.

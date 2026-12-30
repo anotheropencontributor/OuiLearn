@@ -14,13 +14,22 @@ package app.ouilearn.ui.study
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Keyboard
+import androidx.compose.material.icons.outlined.Style
 import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
@@ -48,6 +57,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.intl.LocaleList
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.answer.DiffWord
 import app.ouilearn.core.answer.SentenceDiff
@@ -56,6 +66,8 @@ import app.ouilearn.core.deck.Region
 import app.ouilearn.data.TypedWord
 import app.ouilearn.data.db.Direction
 import app.ouilearn.ui.components.SideBySideOrStacked
+import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.TonalIconButton
 import app.ouilearn.ui.components.VerdictIcon
 import app.ouilearn.ui.components.WithoutWordsOffered
 import app.ouilearn.ui.components.en
@@ -73,9 +85,11 @@ import app.ouilearn.ui.components.verdictInk
 import app.ouilearn.ui.components.within
 import app.ouilearn.ui.platform.pointsWithMouse
 import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.answer_flip
 import app.ouilearn.ui.res.mistakes_you_answered
 import app.ouilearn.ui.res.study_check
 import app.ouilearn.ui.res.study_show_answer
+import app.ouilearn.ui.res.study_type_answers
 import app.ouilearn.ui.res.study_type_english
 import app.ouilearn.ui.res.study_type_french
 import app.ouilearn.ui.res.study_type_heard
@@ -109,8 +123,7 @@ internal fun rememberTypedCardAnswer(state: StudyUiState): TypedCardAnswer {
     val typed = remember(state.card?.entryId, state.card?.direction, state.cardToken) {
         TypedCardAnswer().apply { field = TextFieldValue(state.typed, TextRange(state.typed.length)) }
     }
-    // The menu that turns typing on still has the window as the field comes in, and Android opens the
-    // keyboard only for the window in front.
+    // Android opens the keyboard only for the window in front, which can still be a menu's as the field comes in.
     val inFront = LocalWindowInfo.current.isWindowFocused
     // Each new card puts the cursor in the answer field, so the keyboard is ready without a tap.
     var ready by remember(typed, fold) { mutableStateOf(false) }
@@ -189,18 +202,48 @@ internal fun TypedKeys(typed: TypedCardAnswer, state: StudyUiState, vm: StudyVie
         }
     }
     val check = @Composable {
-        Button(
-            onClick = {
-                keyboard?.hide()
-                vm.check()
-            },
-            shapes = pressShapes(),
-            enabled = state.typed.isNotBlank(),
-        ) {
-            Text(stringResource(Res.string.study_check))
+        BesideTyping(state, vm, least = 48.dp, fill = !oneRow) { place ->
+            Button(
+                onClick = {
+                    keyboard?.hide()
+                    vm.check()
+                },
+                shapes = pressShapes(),
+                enabled = state.typed.isNotBlank(),
+                modifier = place,
+            ) {
+                Text(stringResource(Res.string.study_check))
+            }
         }
     }
     KeysAndButtons(accents.takeIf { state.typesFrench }, show, check, inView?.end() ?: Modifier, oneRow)
+}
+
+/**
+ * The [button] that goes on with a card, and to its right a round one as tall that goes over to typing the answers,
+ * or back to turning the cards over, for the next cards too. Its icon and its name say which of them it leads to. With large text it grows in height alone, so the
+ * [button] keeps its words. A card whose answer can't be typed has the first alone.
+ */
+@Composable
+internal fun BesideTyping(state: StudyUiState, vm: StudyViewModel, least: Dp, fill: Boolean = true, button: @Composable (Modifier) -> Unit) {
+    val keyboard = LocalSoftwareKeyboardController.current
+    Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        button((if (fill) Modifier.weight(1f) else Modifier).fillMaxHeight().heightIn(min = least))
+        if (state.canType) {
+            val label = stringResource(if (state.typing) Res.string.answer_flip else Res.string.study_type_answers)
+            Tip(label) {
+                TonalIconButton(
+                    onClick = {
+                        if (state.typing) keyboard?.hide()
+                        vm.setTyping(!state.typing)
+                    },
+                    modifier = Modifier.width(least).fillMaxHeight(),
+                ) {
+                    Icon(if (state.typing) Icons.Outlined.Style else Icons.Outlined.Keyboard, contentDescription = label)
+                }
+            }
+        }
+    }
 }
 
 @Composable

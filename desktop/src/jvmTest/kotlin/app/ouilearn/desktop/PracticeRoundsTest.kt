@@ -23,6 +23,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
@@ -33,6 +34,8 @@ import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.Region
+import app.ouilearn.core.deck.near
 import app.ouilearn.core.gender.GenderTrainer
 import app.ouilearn.core.gender.NounGender
 import app.ouilearn.core.mistakes.Drill
@@ -45,12 +48,14 @@ import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.data.ActivityKind
 import app.ouilearn.data.Choosing
 import app.ouilearn.data.LastActivity
+import app.ouilearn.data.StudyDay
 import app.ouilearn.data.Trainer
 import app.ouilearn.ui.conjugation.ConjugationScreen
 import app.ouilearn.ui.entry.ReportButton
 import app.ouilearn.ui.gender.GenderDrillScreen
 import app.ouilearn.ui.gender.GenderScreen
 import app.ouilearn.ui.mistakes.DrillScreen
+import app.ouilearn.ui.phrasebook.PractiseScreen
 import app.ouilearn.ui.phrases.PhraseScreen
 import app.ouilearn.ui.reading.ReadingScreen
 import app.ouilearn.ui.res.Res
@@ -389,6 +394,23 @@ class PracticeRoundsTest : RoundTests() {
         }
     }
 
+    @Test
+    fun aRoundFromALessonStartsWithoutTheTrainersFirstPage() {
+        val phrases = runBlocking { container.content.lessons().lessons }.map { it.practice.phrases(PhraseKind.Expressions).toSet() }.first { it.size > 3 }
+        play({ PhraseScreen(PhraseKind.Expressions, onBack = {}, focus = phrases) }) {
+            waitUntil(timeoutMillis = 30_000) {
+                assertFalse(shows("Change"), "${texts()}")
+                shows("1 of 10")
+            }
+            // Nor does it show before a round that Android put away with the app.
+            leaveAndComeBack(closed = true)
+            waitUntil(timeoutMillis = 30_000) {
+                assertFalse(shows("Change"), "${texts()}")
+                shows("1 of 10")
+            }
+        }
+    }
+
     /** Le or la asks for the learner's own nouns too, and a report is a public issue. */
     @Test
     fun aQuestionOnACardOfOnesOwnHasNoReport() {
@@ -605,6 +627,133 @@ class PracticeRoundsTest : RoundTests() {
         val irregular = runBlocking { container.deck.trainers.conjugationVerbs(container.settings.current()) }
             .filter { it.level == Level.B1 && FrenchConjugator.isIrregular(it.infinitive) }.map { plain(it.infinitive) }
         assertTrue(texts().any { it in irregular }, "${texts()}")
+    }
+
+    /** -elle is news at A1 and not at B2, so what stands under the ending is near the learner's level. */
+    @Test
+    fun theEndingShownFollowsTheLevel() = play({ GenderScreen(onBack = {}, onPractise = { _, _ -> }) }) {
+        val bundled = runBlocking { container.content.genderFile() }
+        val levels = runBlocking { container.deck.trainers.nounLevels(bundled.endings.flatMap { rule -> rule.exceptions.map { it.term } }) }
+        for (level in listOf(Level.A1, Level.B2, Level.C1)) {
+            runBlocking { container.settings.update { it.copy(startLevel = level) } }
+            leaveAndComeBack()
+            fun expected() = GenderTrainer.endingOfTheDay(
+                bundled.withExceptions(advanced = level >= Level.C1), StudyDay(runBlocking { container.settings.current() }.dayStartHour).dayNumber(System.currentTimeMillis()), level, levels,
+            )!!
+            waitUntil(timeoutMillis = 60_000) {
+                val ending = expected()
+                val listed = plain(ending.rule.exceptions.joinToString(", ") { GenderTrainer.withArticle(it.term, it.gender) })
+                texts().any { it == listed } && shows(if (ending.all) "Exceptions" else "Some exceptions")
+            }
+        }
+    }
+
+    @Test
+    fun aMixAsksAboutMistakesNearTheLevel() {
+        runBlocking { container.settings.update { it.copy(startLevel = Level.C1) } }
+        val near = runBlocking { container.content.mistakes().mistakes }.filter { it.level in setOf(Level.B2, Level.C1) }.flatMap { it.drills }.map { plain(it.prompt) }.toSet()
+        play({ DrillScreen(null, onBack = {}, onOpenMistake = {}) }) {
+            waitUntil(timeoutMillis = 60_000) { shows("1 of 12") }
+            assertTrue(texts().any { it in near }, "${texts()}")
+        }
+    }
+
+    /** Settings is a shortcut away from any page, and the level can change there while a round waits behind it. */
+    @Test
+    fun aRoundThatWaitsKeepsItsQuestionsWhenTheLevelChanges() {
+        val prompts = runBlocking { container.content.mistakes().mistakes }.flatMap { it.drills }.map { plain(it.prompt) }.toSet()
+        play({ DrillScreen(null, onBack = {}, onOpenMistake = {}) }) {
+            waitUntil(timeoutMillis = 60_000) { shows("1 of 12") }
+            val asked = texts().filter { it in prompts }
+            assertTrue(asked.isNotEmpty(), "${texts()}")
+            leaveAndComeBack { container.settings.update { it.copy(startLevel = Level.C2) } }
+            waitUntil(timeoutMillis = 60_000) { shows("1 of 12") }
+            assertEquals(asked, texts().filter { it in prompts })
+        }
+    }
+
+    /** The exceptions at C1 and C2 go with the level, and a round picked with them still asks them after a change to B2. */
+    @Test
+    fun aRoundWithRarerExceptionsWaitsThroughALowerLevel() {
+        val rare = runBlocking {
+            container.settings.update { it.copy(startLevel = Level.C1) }
+            GenderTrainer.specials(container.content.genderFile(), english = true).filter { it.id in setOf("x:apogée", "x:scarabée", "x:mausolée") }
+        }
+        assertEquals(3, rare.size)
+        rare.forEach { container.genderHistory.record(it.id, correct = false) }
+        play({ GenderDrillScreen(onBack = {}, infinite = false) }) {
+            waitUntil(timeoutMillis = 60_000) { shows("1 of 20") }
+            press("Masculine")
+            waitForIdle()
+            press("Next")
+            waitForIdle()
+            val place = texts().first { Regex("2 of \\d+").matches(it) }
+            leaveAndComeBack { container.settings.update { it.copy(startLevel = Level.B2) } }
+            waitUntil(timeoutMillis = 30_000) { shows("Masculine") }
+            assertTrue(shows(place), "${texts()}")
+            val terms = rare.map { plain(it.term) }
+            val asked = HashSet<String>()
+            while (!shows("Another round")) {
+                texts().filterTo(asked) { it in terms }
+                press("Masculine")
+                waitForIdle()
+                press("Next")
+                waitForIdle()
+            }
+            // The first question of the round can be one of the three.
+            assertTrue(asked.size >= 2, "$asked")
+        }
+    }
+
+    @Test
+    fun endingsKeepTheirOrderWhenTheLevelChanges() = play({ GenderDrillScreen(onBack = {}, infinite = false, endingsMode = true) }) {
+        val size = runBlocking { container.content.genderFile().endings.size }
+        waitUntil(timeoutMillis = 60_000) { shows("1 of $size") }
+        val asked = ArrayList<String>()
+        for (level in listOf(Level.C1, Level.A1, Level.B1, Level.B2)) repeat(5) {
+            val ending = texts().first { it.startsWith("-") }
+            leaveAndComeBack { container.settings.update { it.copy(startLevel = level) } }
+            waitUntil(timeoutMillis = 60_000) { shows("Masculine") }
+            assertEquals(ending, texts().first { it.startsWith("-") })
+            asked += ending
+            press("Masculine")
+            waitForIdle()
+            press("Next")
+            waitForIdle()
+        }
+        assertEquals(asked.size, asked.toSet().size, "$asked")
+    }
+
+    @Test
+    fun everySituationNearA1ComesUpBeforeOneIsBack() = situations(Level.A1)
+
+    /** « Saying hello » isn't one of C2's, and still comes first from its own page. */
+    @Test
+    fun everySituationNearC2ComesUpBeforeOneIsBack() = situations(Level.C2)
+
+    private fun situations(level: Level) {
+        val titles = runBlocking {
+            container.settings.update { it.copy(startLevel = level, region = Region.Quebec, showOtherRegion = false) }
+            val entries = container.deck.trainers.situationEntries().filter { it.region == Region.All || it.region == Region.Quebec }
+            container.content.situations().associateWith { s -> entries.filter { s.id in it.uses } }.near(level, least = 2).map { plain(it.title(false)) }.toSet()
+        }
+        play({ PractiseScreen("greet", onBack = {}) }) {
+            waitUntil(timeoutMillis = 60_000) { shows("Show expressions") }
+            val asked = ArrayList<String>()
+            repeat(titles.size * 2 + 1) {
+                asked += texts().first { it in titles || it == "Saying hello" }
+                press("Show expressions")
+                waitForIdle()
+                // Under forty expressions at the most.
+                onNodeWithText("Next situation").performScrollTo()
+                press("Next situation")
+                waitForIdle()
+            }
+            assertEquals("Saying hello", asked.first())
+            val near = if (asked.first() in titles) asked else asked.drop(1)
+            for (turn in near.chunked(titles.size).take(2)) assertEquals(titles, turn.toSet(), "$level $asked")
+            assertTrue(asked.zipWithNext().none { (one, next) -> one == next }, "$asked")
+        }
     }
 
     private fun pastThePresent(page: @Composable () -> Unit, test: DesktopComposeUiTest.() -> Unit) {

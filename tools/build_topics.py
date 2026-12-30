@@ -8,7 +8,7 @@
 # Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
 # the GPL allows.
 
-"""Build app/src/main/assets/deck/topics.json from tools/topics/data.py and words.tsv.
+"""Build app/src/main/assets/deck/topics.json from tools/topics/data.py, words.tsv, and places.tsv.
 
 Topic words that already exist in the core or frequency decks are referenced by
 id, so a word is never learned twice. Everything else becomes a card in the
@@ -24,9 +24,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DECK_DIR = ROOT / "app/src/main/assets/deck"
 WORDS = ROOT / "tools/topics/words.tsv"
+PLACES = ROOT / "tools/topics/places.tsv"
+PLACE_COLUMNS = ("region", "kind", "id", "term", "level", "gender", "where", "from", "also", "english", "note", "example",
+                 "example_english")
 sys.path.insert(0, str(Path(__file__).resolve().parent / "topics"))
 from apply_unlisted import read_list  # noqa: E402
-from data import TOPICS  # noqa: E402
+from build_countries import rows as countries  # noqa: E402
+from data import TOPICS, W, X  # noqa: E402
 
 
 ARTICLES = ("un ", "une ", "le ", "la ", "les ", "des ", "l'", "l’")
@@ -71,8 +75,32 @@ def same_expression(term):
     return keys
 
 
+def places():
+    lines = [line for line in PLACES.read_text(encoding="utf-8").splitlines() if line and not line.startswith("#")]
+    return [dict(zip(PLACE_COLUMNS, line.split("\t"), strict=True)) for line in lines]
+
+
+def place_card(row):
+    """A place's card. The table gives how French says "in" and "from" it, and the rest follows."""
+    names = [name.strip() for name in row["english"].split(";")]
+    sentence = names[0].split(" (")[0]
+    notes = [row["note"]] if row["note"] else []
+    if row["where"]:
+        examples = [X(f"Mon cousin vient {row['from']}.", f"My cousin is from {sentence}."),
+                    X(f"Ma cousine habite {row['where']}.", f"My cousin lives {'on' if row['where'].startswith('sur ') else 'in'} {sentence}.")]
+        notes.insert(0, f"« {row['where'][0].upper()}{row['where'][1:]} » is both {'on' if row['where'].startswith('sur ') else 'in'} and to {sentence}.")
+    else:
+        examples = [X(row["example"], row["example_english"])]
+    return W(row["id"], row["term"], row["level"], [name.removeprefix("the ") for name in names], row["gender"] or None, "nom",
+             examples, notes=" ".join(notes))
+
+
+def is_name(term):
+    return term[0].isupper()
+
+
 def read_words(problems):
-    """The rows of words.tsv: the ids each topic has besides those in data.py."""
+    """The ids each topic has besides those in data.py: the rows of words.tsv and countries.tsv."""
     more = {topic["id"]: [] for topic in TOPICS}
     for line in WORDS.read_text(encoding="utf-8").splitlines():
         if not line or line.startswith("#"):
@@ -82,6 +110,10 @@ def read_words(problems):
             more[topic].append(entry_id)
         else:
             problems.append(f"words.tsv: no topic {topic}")
+    # Each country with its nationality after it, unless the nationality is only found by a search.
+    unlisted = read_list()
+    cards = dict.fromkeys(i for row in countries() for i in (row["id"], row["nationality_id"]) if i and i not in unlisted)
+    more["countries"] += cards
     return more
 
 
@@ -96,6 +128,7 @@ def main(version):
         for key in same_expression(entry["term"]):
             expressions.setdefault(key, entry["id"])
 
+    next(topic for topic in TOPICS if topic["id"] == "places")["entries"][:0] = map(place_card, places())
     entries, topics, problems = [], [], []
     seen, unlisted = set(), read_list()
     # A topic can also list a card that another topic defines, by its tp- id.
@@ -125,13 +158,16 @@ def main(version):
             entry = without_articles(entry)
             if entry["id"] in seen:
                 problems.append(f"duplicate id {entry['id']}")
-            # Another part of speech is another word: the noun clocher beside the verb.
-            twins = [e for e in existing.get(entry["term"].lower(), []) if not entry.get("pos") or e.get("pos") in (None, entry.get("pos"))]
+            # Another part of speech is another word: the noun clocher beside the verb. So is a name: la Manche beside la manche.
+            twins = [e for e in existing.get(entry["term"].lower(), []) if (not entry.get("pos") or e.get("pos") in (None, entry.get("pos")))
+                     and is_name(e["term"]) == is_name(entry["term"])]
             if twins:
                 problems.append(f"{topic['id']}: '{entry['term']}' already exists as {twins[0]['id']}; "
                                 f"list it under words instead")
             for key in same_expression(entry["term"]) & expressions.keys():
                 if entry.get("pos") and by_id[expressions[key]].get("pos") not in (None, entry["pos"]):
+                    continue
+                if is_name(entry["term"]) != is_name(by_id[expressions[key]]["term"]):
                     continue
                 problems.append(f"{topic['id']}: '{entry['term']}' is already the core entry {expressions[key]}; "
                                 f"list it under words as #{expressions[key]} instead")

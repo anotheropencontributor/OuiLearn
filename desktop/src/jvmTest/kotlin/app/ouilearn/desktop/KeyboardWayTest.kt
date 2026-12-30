@@ -27,6 +27,7 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.onFirst
@@ -59,7 +60,7 @@ class KeyboardWayTest {
         waitFor("Conjugation")
         tabTo("Conjugation")
         press(Key.Enter)
-        waitFor("The A1 tenses")
+        waitFor("Recommended\u00A0for\u00A0A1")
         waitFor("Start")
         escape()
         waitUntilFocused("Conjugation")
@@ -200,6 +201,8 @@ class KeyboardWayTest {
         tabTo("Saying hello")
         press(Key.Enter)
         waitUntil("the page beside", timeoutMillis = 30_000) { "Saying hello" !in focused() }
+        // Tab would go past the button and through the list while the page is still being read.
+        waitForRow("new expressions to my cards")
         tabTo("new expressions to my cards")
         press(Key.Enter)
         waitUntil("the button to go", timeoutMillis = 30_000) { focused().isEmpty() }
@@ -208,17 +211,41 @@ class KeyboardWayTest {
     }
 
     @Test
+    fun theCultureBarAndItsPageKeepThePlace() = inApp {
+        click("Learn")
+        click("Reading")
+        waitForRow("and a joke")
+        tabTo("and a joke")
+        press(Key.Enter)
+        waitFor("See all")
+        assertContains(focused(), "Culture")
+        tabTo("See all")
+        press(Key.Enter)
+        waitFor("How people live")
+        tabTo("Add to Today")
+        press(Key.Enter)
+        waitFor("Added to Today")
+        // Each button goes once it is pressed, and the keyboard goes on to what comes after it.
+        waitUntilFocused("Add to your routine")
+        press(Key.Enter)
+        waitFor("Added to your routine")
+        waitUntilFocused("Show answer")
+        escape()
+        waitUntilFocused("See all")
+    }
+
+    @Test
     fun theWordsOfASentenceArePickedWithoutLosingThePlace() = inApp {
         click("Start the lesson")
         click("Practise (9 questions)")
         repeat(9) {
-            waitUntil("a question", timeoutMillis = 30_000) { shows("Fill the gap") || shows("Pick the best answer") || shows("Put the words in order") }
-            if (!shows("Put the words in order")) {
+            waitUntil("a question", timeoutMillis = 30_000) { shows("Fill the gap") || shows("Pick the best answer") || shows(EXTRA_WORD) }
+            if (!shows(EXTRA_WORD)) {
                 press(Key.One)
                 press(Key.Enter)
             }
         }
-        waitFor("Put the words in order")
+        waitFor(EXTRA_WORD)
         tabTo("More options")
         press(Key.Tab)
         val words = mutableListOf(focused())
@@ -249,7 +276,7 @@ class KeyboardWayTest {
     @Test
     fun shiftTabGoesFromTheTopOfAPageToItsEnd() = inApp {
         click("Conjugation")
-        waitFor("The A1 tenses")
+        waitFor("Recommended\u00A0for\u00A0A1")
         tabTo("Back")
         press(Key.Tab, Key.ShiftLeft)
         press(Key.Tab, Key.ShiftLeft)
@@ -293,7 +320,7 @@ class KeyboardWayTest {
         press(Key.DirectionRight)
         waitUntilFocused("Conjugation")
         press(Key.Enter)
-        waitFor("The A1 tenses")
+        waitFor("Recommended\u00A0for\u00A0A1")
         waitFor("Start")
         escape()
         waitUntilFocused("Conjugation")
@@ -406,6 +433,104 @@ class KeyboardWayTest {
         waitUntil("the grades", timeoutMillis = 30_000) { !shows("Show answer") }
     }
 
+    /** A button clicked with the mouse keeps the focus without a frame, and Space used to press it again. */
+    @Test
+    fun spaceAfterAClickOnUndoShowsTheAnswer() = inApp(Launch.Study) {
+        repeat(2) { gradeByKey() }
+        click("Undo")
+        waitFor("Show answer")
+        assertTrue(canUndo(), "one of the two answers is left")
+        showAnswer()
+        assertTrue(canUndo())
+        // Nor does it press Undo on the card's other side.
+        click("Undo")
+        waitFor("Show answer")
+        assertTrue(!canUndo())
+    }
+
+    @Test
+    fun spaceOnlyShowsTheAnswerAfterAClickOnAGrade() = inApp(Launch.Study) {
+        waitFor("Show answer")
+        click("Show answer")
+        waitForGrades()
+        onNode(hasContentDescription("Good", substring = true) and hasClickAction()).performClick()
+        waitForIdle()
+        waitFor("Show answer")
+        press(Key.Spacebar)
+        waitForGrades()
+        repeat(2) { press(Key.Spacebar) }
+        press(Key.Enter)
+        assertTrue(!shows("Show answer"), "neither key grades")
+        click("Listen")
+        press(Key.Spacebar)
+        assertTrue(!shows("Show answer"))
+    }
+
+    @Test
+    fun undoReachedWithTheKeyboardIsPressedWithSpace() = inApp(Launch.Study) {
+        repeat(2) { gradeByKey() }
+        // Also after a click.
+        click("Undo")
+        waitFor("Show answer")
+        assertTrue(canUndo())
+        press(Key.Tab, Key.ShiftLeft)
+        tabTo("Undo")
+        press(Key.Spacebar)
+        waitUntil("the first card again", timeoutMillis = 30_000) { !canUndo() }
+        assertTrue(shows("Show answer"))
+    }
+
+    /** The keys gave the tile its frame, so the click made on the page in between has no say. */
+    @Test
+    fun aFrameThatComesBackAfterAClickKeepsEnter() = inApp {
+        waitFor("Conjugation")
+        tabTo("Conjugation")
+        press(Key.Enter)
+        waitFor("Recommended\u00A0for\u00A0A1")
+        waitFor("Start")
+        clickAt(860f, 890f)
+        escape()
+        waitUntilFocused("Conjugation")
+        press(Key.Enter)
+        waitUntil("the tile's page or the cards", timeoutMillis = 30_000) { shows("Look one up") || shows("Show answer") }
+        assertTrue(shows("Look one up"), "Enter opens what has the frame")
+    }
+
+    @Test
+    fun enterStartsTheCardsAfterAClickOnToday() = inApp {
+        waitFor("Conjugation")
+        click("Browse")
+        click("Today")
+        waitFor("Conjugation")
+        press(Key.Enter)
+        waitFor("Show answer")
+    }
+
+    @Test
+    fun theNumberPadOpensThePages() = inApp {
+        waitFor("Conjugation")
+        press(Key.NumPad5, commandKey)
+        waitFor("Appearance")
+        press(Key.NumPad1, commandKey)
+        waitFor("Conjugation")
+    }
+
+    private fun DesktopComposeUiTest.gradeByKey() {
+        waitFor("Show answer")
+        showAnswer()
+        press(Key.Three)
+        waitFor("Show answer")
+    }
+
+    private fun DesktopComposeUiTest.showAnswer() {
+        press(Key.Spacebar)
+        waitForGrades()
+    }
+
+    private fun DesktopComposeUiTest.waitForGrades() = waitUntil("the grades", timeoutMillis = 30_000) { !shows("Show answer") }
+
+    private fun DesktopComposeUiTest.canUndo() = onAllNodes(hasContentDescription("Undo") and isEnabled()).fetchSemanticsNodes().isNotEmpty()
+
     private fun inApp(launch: Launch? = null, width: Int = 1440, tour: Boolean = false, tabs: RailSide = RailSide.Left, test: DesktopComposeUiTest.() -> Unit) = withDesktopApp({ pastSetup(it).copy(firstDays = false, tutorialSeen = !tour, railSide = tabs) }, EnglishChoice.UK) { app ->
         runDesktopComposeUiTest(width = width, height = 900) {
             setContent {
@@ -469,3 +594,5 @@ class KeyboardWayTest {
         waitForIdle()
     }
 }
+
+private const val EXTRA_WORD = "Put the words in order. One word is extra."

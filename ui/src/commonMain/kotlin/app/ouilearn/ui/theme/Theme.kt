@@ -38,6 +38,7 @@ import app.ouilearn.data.CardFont
 import app.ouilearn.data.Palette
 import app.ouilearn.data.Settings
 import app.ouilearn.data.ThemeMode
+import app.ouilearn.ui.platform.letDialogsMove
 import kotlin.math.roundToInt
 
 private val ClassicLight = lightColorScheme(
@@ -174,6 +175,7 @@ fun OuiLearnTheme(settings: Settings, systemDark: Boolean = isSystemInDarkTheme(
 
     val density = LocalDensity.current
     val animations = settings.animations && systemAnimations()
+    letDialogsMove(animations)
     // The size can come from a computer's backup, where it goes further.
     val textScale = zoom?.text ?: settings.uiTextScale.coerceAtMost(LARGEST_TEXT)
     CompositionLocalProvider(

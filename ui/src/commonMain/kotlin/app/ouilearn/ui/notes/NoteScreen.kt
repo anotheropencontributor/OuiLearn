@@ -16,8 +16,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.consumeWindowInsets
@@ -37,7 +35,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
@@ -51,6 +48,7 @@ import app.ouilearn.ui.EntryRoute
 import app.ouilearn.ui.NoteRoute
 import app.ouilearn.ui.StudyRoute
 import app.ouilearn.ui.components.BesideListWidth
+import app.ouilearn.ui.components.ChipRows
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.MenuItem
@@ -60,6 +58,7 @@ import app.ouilearn.ui.components.PlaceDivider
 import app.ouilearn.ui.components.PlaceRow
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
+import app.ouilearn.ui.components.chipHeight
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
@@ -182,7 +181,6 @@ private fun rememberAboutNote(id: String, except: NotePage?): About {
     return remember(names, words) { About(names, words) }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ColumnScope.AboutNote(editor: NoteEditor, about: About, onOpen: (Any) -> Unit) {
     Column(Modifier.padding(top = Spacing.m, bottom = Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
@@ -200,10 +198,11 @@ private fun ColumnScope.AboutNote(editor: NoteEditor, about: About, onOpen: (Any
         if (about.words.isNotEmpty()) {
             Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
                 GroupHeading(stringResource(Res.string.note_words))
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.xs), itemVerticalAlignment = Alignment.CenterVertically) {
+                ChipRows {
                     about.words.forEach { (id, term) ->
                         AssistChip(
                             onClick = { onOpen(EntryRoute(id)) },
+                            modifier = Modifier.chipHeight(MaterialTheme.typography.bodyLarge.lineHeight, over = 6.dp),
                             label = { Text(saidInFrench(fr(term)), style = MaterialTheme.typography.bodyLarge.copy(fontFamily = LocalCardFont.current), modifier = Modifier.padding(vertical = 6.dp)) },
                         )
                     }

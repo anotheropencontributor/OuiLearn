@@ -405,7 +405,7 @@ class RoutineTest {
     fun readyMadeRoutinesHoldWhatTheyAreNamedFor() {
         for (level in Level.entries) {
             val all = ReadyMade.of(level).map { it.routine(level, it.name) }
-            assertEquals(3, all.distinctBy { it.items }.size)
+            assertEquals(4, all.distinctBy { it.items }.size)
             for (r in all) {
                 assertEquals(r, r.sanitized())
                 assertEquals(SharedRoutine.Read(r, 0), RoutineCode.read(RoutineCode.write(r)))

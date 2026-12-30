@@ -19,6 +19,7 @@ import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.lessons.NextStep
 import app.ouilearn.core.reading.Reading
 import app.ouilearn.core.reading.ReadingLibrary
+import app.ouilearn.core.reading.ReadingText
 import app.ouilearn.core.text.VerbTense
 import java.io.File
 import java.time.LocalDate
@@ -79,6 +80,7 @@ class FirstWeeksTest {
         val conjugation = RoutineKind.Conjugation to VerbTense.Present.name
         assertEquals(listOf(RoutineKind.LeOuLa to null, RoutineKind.Expressions to null), practice(plan(Level.A1)))
         assertEquals(listOf(RoutineKind.LeOuLa to null, conjugation), practice(plan(Level.A1, done = setOf(present))))
+        assertEquals(listOf(RoutineKind.Conjugation to null, RoutineKind.SmallWords to null), practice(plan(Level.A2)))
         val inTheFirstWeek = generateSequence(emptySet<String>()) { done -> done + NextStep.lesson(lessons, Level.A1, done) { 0f }!!.id }
             .map { plan(Level.A1, done = it) }.first { course -> course.weeks.first().items.any { it.of == present } }
         assertEquals(conjugation, practice(inTheFirstWeek).last())
@@ -86,6 +88,17 @@ class FirstWeeksTest {
             val named = plan(level).weeks.flatMap { it.items }
             assertTrue(named.filter { it.kind == RoutineKind.NamedText }.all { item -> texts.single { it.id == item.of }.let { it.level == level && !it.paged } }, "$level")
             assertTrue(named.filter { it.kind == RoutineKind.NamedLesson }.all { item -> lessons.single { it.id == item.of }.level == level }, "$level")
+        }
+    }
+
+    @Test
+    fun oneTextAWeekIsAboutCulture() {
+        for (level in Level.entries - Level.C1 - Level.C2) for (region in listOf(Region.France, Region.Quebec)) {
+            val perWeek = plan(level, region = region).weeks.map { week -> week.items.filter { it.kind == RoutineKind.NamedText }.map { item -> texts.single { it.id == item.of } } }
+            // The first text a beginner is asked to read is one of the shortest.
+            val (easy, withCulture) = if (level == Level.A1) perWeek.take(1) to perWeek.drop(1) else emptyList<List<ReadingText>>() to perWeek
+            assertTrue(easy.flatten().all { it.culture == null && it.minutes <= 1 }, "$level, $region")
+            assertTrue(withCulture.all { week -> week.last().culture != null && ReadingLibrary.suits(week.last(), region) }, "$level, $region")
         }
     }
 

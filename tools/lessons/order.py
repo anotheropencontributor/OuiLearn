@@ -26,8 +26,8 @@ COURSE = {
     "A1": [
         "a1-greetings", "a1-introduce", "a1-understand", "a1-counting", "a1-silent-letters", "a1-articles",
         "a1-cafe", "a1-verbs", "a1-likes", "a1-modals", "a1-family", "a1-questions", "a1-numbers",
-        "a1-nasal-vowels", "a1-time", "a1-adjectives", "a1-days", "a1-plurals", "a1-au-du", "a1-directions",
-        "a1-ir-re-verbs", "a1-home", "a1-ce-cette", "a1-market", "a1-moi-toi", "a1-weather", "a2-possessives",
+        "a1-nasal-vowels", "a1-time", "a1-ir-re-verbs", "a1-adjectives", "a1-days", "a1-weather", "a1-plurals",
+        "a1-au-du", "a1-directions", "a1-home", "a1-ce-cette", "a1-market", "a1-moi-toi", "a2-possessives",
         "a1-free-time", "a2-plans", "a1-imperative", "a1-messages",
     ],
     "A2": [

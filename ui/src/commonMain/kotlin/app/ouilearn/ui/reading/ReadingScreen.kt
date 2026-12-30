@@ -166,6 +166,7 @@ import app.ouilearn.ui.components.WordAndMeaning
 import app.ouilearn.ui.components.WordMarks
 import app.ouilearn.ui.components.WordPanel
 import app.ouilearn.ui.components.WordSheetHost
+import app.ouilearn.ui.components.coversWords
 import app.ouilearn.ui.components.WordTools
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.belowFold
@@ -205,6 +206,7 @@ import app.ouilearn.ui.platform.rememberIsRecreated
 import app.ouilearn.ui.platform.screenReaderOn
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_listen
+import app.ouilearn.ui.res.culture_title
 import app.ouilearn.ui.res.lesson_next
 import app.ouilearn.ui.res.links_go_further
 import app.ouilearn.ui.res.mistakes_correct
@@ -435,6 +437,7 @@ private fun ReadingPage(
     var answeredQuestions by rememberSaveable(id, visit) { mutableStateOf("") }
     val french = frenchUi()
     val points = ui.points.map { AppLink(LinkKind.Grammar, it.id, it.title(french)) }
+    val culture = if (ui.text?.culture == null) emptyList() else listOf(AppLink(LinkKind.Culture, "", stringResource(Res.string.culture_title), asWritten = true))
     // Opened at a sentence, a text is only looked at: it keeps the place the learner was reading at
     // and isn't marked read, until they turn a page, or read on from its start with no place kept.
     var reading by rememberSaveable(id) { mutableStateOf(paragraph == null) }
@@ -472,7 +475,7 @@ private fun ReadingPage(
             finished = true
             positions.forget(id)
             if (container.settings.current().autoMarkReadings && !unmarkedHere) container.activityProgress.markReading(id, true)
-            container.activityProgress.countReading(id)
+            container.activityProgress.countReading(id, culture = vm.state.value.text?.culture != null)
             toQuestions = true
         }
     }
@@ -800,7 +803,7 @@ private fun ReadingPage(
                         derivedStateOf { cueList.layoutInfo.totalItemsCount > 0 && !cueList.canScrollForward }
                     }
                     androidx.compose.runtime.LaunchedEffect(endShown, last, reading, following || atVoice) {
-                        if (last && endShown && reading && !following && (!atVoice || !cueList.canScrollBackward)) container.activityProgress.countReading(id)
+                        if (last && endShown && reading && !following && (!atVoice || !cueList.canScrollBackward)) container.activityProgress.countReading(id, culture = ui.text?.culture != null)
                     }
                     // The paragraph being read stays in view, below the top so the one before it shows too.
                     val above = with(density) { 72.dp.roundToPx() }
@@ -852,7 +855,7 @@ private fun ReadingPage(
                             LazyColumn(
                                 Modifier.fillMaxSize(), state = cueList,
                                 contentPadding = PaddingValues(start = 20.dp, end = if (facing) rightPage + foldMargin else 20.dp, top = if (beside) 8.dp else 4.dp, bottom = if (paged && !panel && heard == null) 32.dp + PAGE_BAR_ROOM else 32.dp),
-                                verticalArrangement = Arrangement.spacedBy(16.dp),
+                                verticalArrangement = Arrangement.spacedBy(PARAGRAPHS_APART),
                             ) {
                                 // The overview has the way to listen at its foot; without it the page has it at its top.
                                 val listenTop: @Composable ColumnScope.() -> Unit = {
@@ -944,7 +947,8 @@ private fun ReadingPage(
                                         next = if (text.own != null) null else nextUnread(ui.levelTexts, id, totals.readingsDone),
                                         links = ui.lessons.map { AppLink(LinkKind.Lesson, it.id, it.title(french)) } +
                                             points +
-                                            ui.topics.map { AppLink(LinkKind.Topic, it.id, it.title(french)) },
+                                            ui.topics.map { AppLink(LinkKind.Topic, it.id, it.title(french)) } +
+                                            culture,
                                         onMarkRead = ::markRead,
                                         onOpenReading = onOpenReading,
                                         onOpenLink = onOpenLink,
@@ -998,6 +1002,7 @@ private fun ReadingPage(
                         .align(if (facing) Alignment.BottomStart else Alignment.BottomCenter)
                         .then(if (facing && line != null) Modifier.width(with(density) { line.pixels.toDp() }).wrapContentWidth() else Modifier)
                         .padding(bottom = PILL_GAP_BELOW)
+                        .coversWords()
                         .graphicsLayer {
                             translationY = away * (size.height + PILL_GAP_BELOW.toPx())
                             alpha = 1f - away
@@ -1140,7 +1145,7 @@ private fun TextHead(text: ReadingText) {
     SelectableText {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
-                "${text.level.name} · ${levelTitle(text.level)}",
+                listOfNotNull(text.level.name, levelTitle(text.level), text.place?.let { stringResource(it) }).joinToString(" · "),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary,
             )
@@ -1307,7 +1312,8 @@ private fun AboutText(note: String, modifier: Modifier = Modifier) {
 
 /**
  * Text with a button at its end, the button level with the text's first line however many lines
- * follow. A single line is centred in the button's height. What is [facing] it starts level with it on
+ * follow. The button reaches into the space between two paragraphs, so that a paragraph of one line
+ * stands no further from the next than a longer one does. What is [facing] it starts level with it on
  * the other side of the fold, a [gap] beyond the row's own width.
  */
 @Composable
@@ -1320,7 +1326,7 @@ private fun FirstLineRow(line: TextUnit, text: @Composable () -> Unit, button: @
         val side = measurables[1].measure(Constraints())
         val body = measurables[0].measure(Constraints(maxWidth = (constraints.maxWidth - side.width).coerceAtLeast(0)))
         val across = measurables.getOrNull(2)?.measure(Constraints())
-        val own = maxOf(body.height, side.height)
+        val own = maxOf(body.height, side.height - PARAGRAPHS_APART.roundToPx())
         val top = (own - body.height) / 2
         val height = maxOf(own, top + (across?.height ?: 0))
         val buttonTop = top + (line.roundToPx() - side.height) / 2
@@ -1331,6 +1337,8 @@ private fun FirstLineRow(line: TextUnit, text: @Composable () -> Unit, button: @
         }
     }
 }
+
+private val PARAGRAPHS_APART = HEARD_ABOVE * 2
 
 @Composable
 private fun Glossary(text: ReadingText) {

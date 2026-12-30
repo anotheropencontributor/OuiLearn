@@ -5,19 +5,20 @@ Chaque mot appris devient une carte. Elle revient au moment où vous risquez de 
 Au départ, OuiLearn vous demande votre niveau et vous apprend un premier mot. Si vous hésitez, un petit test de 18 mots au plus vous propose un niveau. Vous pouvez ensuite parcourir la liste des mots plus faciles et marquer ceux que vous connaissez, pour n’étudier que les autres.
 
 Mots et expressions
-• Environ 21 000 mots, les plus courants d’abord. Presque tous ont une phrase d’exemple traduite, et beaucoup renvoient à leurs synonymes et à leurs contraires. Un bouton vous ramène ensuite à votre point de départ
+• Environ 21 000 mots, les plus utiles d’abord. Presque tous ont une phrase d’exemple traduite, et beaucoup renvoient à leurs synonymes et à leurs contraires. Un bouton vous ramène ensuite à votre point de départ
 • Plus de 1 400 expressions, comme « tomber dans les pommes », classées par famille : nourriture, animaux, sentiments… Vous pouvez lire ou travailler une seule famille à la fois
 • Des constructions comme « il vaut mieux » et des mots de liaison comme « pourtant »
 • Le français de France ou celui du Québec, au choix. Les mots de votre région viennent d’abord, ceux de l’autre sont signalés
-• 25 thèmes, des achats et de la santé à l’argot et aux textos. Avant un voyage ou un nouvel emploi, faites passer un thème en premier
+• 27 thèmes, des achats et de la santé à l’argot et aux textos. Avant un voyage ou un nouvel emploi, faites passer un thème en premier
 
 Leçons et lecture
 • Plus de 150 leçons. La plupart partent de ce qu’on veut dire : commander au café, raconter une histoire, exprimer poliment son désaccord. D’autres portent sur la grammaire ou les expressions. Chacune a des exemples, une conversation et des exercices corrigés et expliqués
 • Plus de 150 textes avec des questions. D’abord des messages du quotidien et des histoires en français simple, puis, à partir du B2, surtout des textes originaux, de Molière, Voltaire, Hugo, George Sand, Colette ou Proust, et d’auteurs québécois comme Émile Nelligan. On y trouve aussi un peu de philosophie et de droit. Les longs récits s’ouvrent là où vous vous étiez arrêté
+• De courts textes sur la vie en France et au Québec, et des blagues avec l’explication de ce qui les rend drôles
 • Chaque texte peut être lu à voix haute, en entier ou un paragraphe à la fois, à la vitesse de votre choix. Un clic sur la barre ramène à une phrase
 • Cliquez sur un mot dans une leçon ou un texte pour voir son sens, son genre et son registre, et l’ajouter à vos cartes. Les mots consultés depuis une semaine restent dans une liste
 • Une page par point de grammaire, avec ses leçons, ses exercices, les erreurs fréquentes et des phrases tirées des textes
-• Des exercices sur la conjugaison, les expressions et plus de 100 erreurs fréquentes des anglophones, comme « je suis 20 ans ». « Le ou la ? » apprend à reconnaître le genre d’un nom à sa terminaison
+• Des exercices sur la conjugaison, les expressions, les petits mots comme « en » et « y », et plus de 100 erreurs fréquentes des anglophones, comme « je suis 20 ans ». « Le ou la ? » apprend à reconnaître le genre d’un nom à sa terminaison
 • Plusieurs façons de remercier, d’exprimer un désaccord ou de changer de sujet, de la plus soutenue à la plus familière
 
 Pour un cours, ou à votre façon

@@ -69,10 +69,7 @@ class LessonRoundsTest : RoundTests() {
             ExerciseType.Gap, ExerciseType.Reply -> press(if (right) exercise.answer else exercise.choices.first { it != exercise.answer })
             ExerciseType.Build -> {
                 val words = Lessons.tiles(exercise.answer)
-                (if (right) words else words.take(1)).forEach {
-                    press(it)
-                    waitForIdle()
-                }
+                place(if (right) words else words.reversed())
                 press("Check")
             }
             ExerciseType.Translate -> if (right) {
@@ -81,6 +78,20 @@ class LessonRoundsTest : RoundTests() {
             } else {
                 press("Show answer")
             }
+        }
+    }
+
+    /** Answers the longer round that comes after the lesson's own, the first [missed] questions wrong. */
+    private fun DesktopComposeUiTest.longerRound(lesson: Lesson, missed: Int = 0) {
+        val built = lesson.examples.map { Exercise(ExerciseType.Build, en = it.en, answer = it.fr) }
+        var answered = 0
+        while (!texts().any { " out of " in it }) {
+            val on = texts().toSet()
+            val asked = (lesson.exercises + built).first { e -> if (e.isChoice) e.choices.all { plain(it) in on } else plain(e.en) in on }
+            answer(asked, right = answered++ >= missed)
+            waitForIdle()
+            press("Next")
+            waitForIdle()
         }
     }
 
@@ -113,6 +124,32 @@ class LessonRoundsTest : RoundTests() {
             leaveAndComeBack(closed = true)
             waitUntil(timeoutMillis = 30_000) { shows("Practise what you missed") }
             assertEquals(1, texts().count { it == "You asked for the answer" })
+        }
+    }
+
+    @Test
+    fun anotherRoundNamesOnlyThePointsItAdds() {
+        val lesson = lesson(plainLesson)
+        fun points() = container.lessonProgress.records.value.getValue(lesson.id).points
+        play({ LessonScreen(lesson.id, onBack = {}, onOpenLesson = {}) }) {
+            practise(lesson, missed = setOf(0, 1, 2, 3))
+            val first = points()
+            assertTrue(texts().any { it.endsWith("\n+$first points") }, "${texts()}")
+
+            // One no better adds nothing to what the lesson counts for.
+            press("Another round")
+            waitForIdle()
+            longerRound(lesson, missed = 8)
+            assertEquals(first, points())
+            assertFalse(texts().any { Regex("\\+\\d+ point") in it }, "${texts()}")
+
+            press("Another round")
+            waitForIdle()
+            longerRound(lesson, missed = 1)
+            val added = "\n+${points() - first} points · New best"
+            assertTrue(texts().any { it.endsWith(added) }, "${texts()}")
+            leaveAndComeBack(closed = true)
+            waitUntil(timeoutMillis = 30_000) { texts().any { it.endsWith(added) } }
         }
     }
 
@@ -151,15 +188,7 @@ class LessonRoundsTest : RoundTests() {
             waitForIdle()
             assertEquals(record, container.lessonProgress.records.value.getValue(lesson.id))
             assertEquals(activity, container.activityProgress.export())
-            while (!texts().any { " out of " in it }) {
-                val built = lesson.examples.map { Exercise(ExerciseType.Build, en = it.en, answer = it.fr) }
-                val on = texts().toSet()
-                val asked = (lesson.exercises + built).first { e -> if (e.isChoice) e.choices.all { plain(it) in on } else plain(e.en) in on }
-                answer(asked, right = true)
-                waitForIdle()
-                press("Next")
-                waitForIdle()
-            }
+            longerRound(lesson)
             assertTrue(container.lessonProgress.records.value.getValue(lesson.id).let { it.runs == record.runs + 1 && it.passed })
         }
     }

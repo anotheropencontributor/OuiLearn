@@ -147,7 +147,6 @@ import app.ouilearn.ui.res.mistakes_incorrect
 import app.ouilearn.ui.res.mistakes_you_answered
 import app.ouilearn.ui.res.phrase_results_all_right
 import app.ouilearn.ui.res.report_title_question
-import app.ouilearn.ui.res.round_comes_back_here
 import app.ouilearn.ui.res.round_first_try
 import app.ouilearn.ui.res.round_question_of
 import app.ouilearn.ui.res.word_add
@@ -385,7 +384,7 @@ private fun Drill(vm: ConjugationViewModel, settings: Settings, onOpenEntry: (St
                         AnswerLink(if (cardMade) stringResource(Res.string.conj_form_added) else stringResource(Res.string.conj_add_form, fr(q.french)), done = cardMade) { vm.makeCard(q, note) },
                     ),
                     rule = lesson?.let { found ->
-                        RuleLink(stringResource(Res.string.conj_tense_lesson), stringResource(Res.string.round_comes_back_here)) { onOpenLesson(found.id) }
+                        RuleLink(stringResource(Res.string.conj_tense_lesson)) { onOpenLesson(found.id) }
                     },
                     onNext = vm::next,
                 )

@@ -21,14 +21,14 @@ import androidx.compose.animation.core.VisibilityThreshold
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.calculateEndPadding
@@ -52,6 +52,7 @@ import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.outlined.Flag
+import androidx.compose.material.icons.outlined.FormatQuote
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -99,10 +100,12 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalViewConfiguration
-import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
@@ -119,11 +122,15 @@ import app.ouilearn.core.notes.NoteLimits
 import app.ouilearn.core.srs.Rating
 import app.ouilearn.core.text.SoundsLike
 import app.ouilearn.data.Settings
+import app.ouilearn.data.WordInContext
+import app.ouilearn.data.WordsNamed
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
 import app.ouilearn.ui.components.AnswerInView
+import app.ouilearn.ui.components.AppShortcuts
 import app.ouilearn.ui.components.CardTags
 import app.ouilearn.ui.components.CentredLine
+import app.ouilearn.ui.components.ChipRows
 import app.ouilearn.ui.components.EntryDetails
 import app.ouilearn.ui.components.Fold
 import app.ouilearn.ui.components.FoldHalves
@@ -135,9 +142,11 @@ import app.ouilearn.ui.components.Headword
 import app.ouilearn.ui.components.KeyHint
 import app.ouilearn.ui.components.LARGER_WORD_GAP
 import app.ouilearn.ui.components.MOST_LINES
+import app.ouilearn.ui.components.ShortcutAction
 import app.ouilearn.ui.components.TonalIconButton
 import app.ouilearn.ui.components.WORD_GAP
 import app.ouilearn.ui.components.arrowsMove
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.asTallAsLetters
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
@@ -149,11 +158,14 @@ import app.ouilearn.ui.components.LocalFold
 import app.ouilearn.ui.components.LocalShowShortcuts
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.TagRow
+import app.ouilearn.ui.components.chipHeight
 import app.ouilearn.ui.components.cornerOverview
 import app.ouilearn.ui.components.entrance
 import app.ouilearn.ui.components.formatInterval
+import app.ouilearn.ui.components.isNextKey
 import app.ouilearn.ui.components.isPlainPress
 import app.ouilearn.ui.components.keepingWhole
+import app.ouilearn.ui.components.keepsTyped
 import app.ouilearn.ui.components.keyboardFillsHalf
 import app.ouilearn.ui.components.pageFoot
 import app.ouilearn.ui.components.panelOutline
@@ -168,9 +180,9 @@ import app.ouilearn.ui.components.registerShown
 import app.ouilearn.ui.components.rememberArrival
 import app.ouilearn.ui.components.sharedLabelSize
 import app.ouilearn.ui.components.tabLeavesField
+import app.ouilearn.ui.components.wordsNamed
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.notes.NoteTooLong
-import app.ouilearn.ui.platform.hasHardwareKeyboard
 import app.ouilearn.ui.platform.setText
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_cancel
@@ -197,6 +209,7 @@ import app.ouilearn.ui.res.study_easier_label
 import app.ouilearn.ui.res.study_easier_stop
 import app.ouilearn.ui.res.study_easier_title
 import app.ouilearn.ui.res.study_edit_note
+import app.ouilearn.ui.res.study_in_context
 import app.ouilearn.ui.res.study_in_french
 import app.ouilearn.ui.res.study_listening_play
 import app.ouilearn.ui.res.study_listening_homophone
@@ -205,8 +218,10 @@ import app.ouilearn.ui.res.study_listening_show_word
 import app.ouilearn.ui.res.study_practice_label
 import app.ouilearn.ui.res.study_show_answer
 import app.ouilearn.ui.res.study_sounds_like
+import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalAnimationSpeed
 import app.ouilearn.ui.theme.LocalAnimations
+import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
 import app.ouilearn.ui.theme.screenSpring
 import kotlin.math.roundToInt
@@ -256,12 +271,19 @@ internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, 
     // With a keyboard, Space or Enter shows the answer and 1 to 4 grade it. While an answer is being
     // typed the keys stay in the field.
     KeyHandler { event ->
+        // Ctrl T is the keyboard button. It works from the answer's field too, where a letter alone would be typed.
+        if (!state.revealed && state.canType && AppShortcuts.match(event, listOf(ShortcutAction.TypeAnswers)) != null) {
+            vm.setTyping(!state.typing)
+            return@KeyHandler true
+        }
         if (!event.isPlainPress()) return@KeyHandler false
         if (!state.revealed) {
-            val show = !state.asksTyping && (event.key == Key.Spacebar || event.key == Key.Enter || event.key == Key.NumPadEnter)
+            val show = !state.asksTyping && event.isNextKey()
             if (show) vm.reveal()
             return@KeyHandler show
         }
+        // Nothing for them to do, but a button clicked before, which shows no frame, would take them.
+        if (event.isNextKey()) return@KeyHandler true
         val rating = when (event.key) {
             Key.One, Key.NumPad1 -> Rating.Again
             Key.Two, Key.NumPad2 -> Rating.Hard
@@ -308,7 +330,9 @@ internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, 
     val openEntry by rememberUpdatedState(onOpenEntry)
     val openGrammar by rememberUpdatedState(onOpenGrammar)
     val front = remember(vm) { movableContentOf<StudyUiState, Boolean> { shown, larger -> CardFront(shown, vm, inView, larger) } }
-    val back = remember(vm, state.cardToken) { movableContentOf<StudyUiState> { shown -> CardBack(shown, vm, { openEntry(it) }, { openGrammar(it) }) } }
+    // Read while the question is up, so that the words stand as they stay once the card is turned.
+    val named by rememberUpdatedState(state.entry?.let { wordsNamed(it) })
+    val back = remember(vm, state.cardToken) { movableContentOf<StudyUiState> { shown -> CardBack(shown, named, vm, { openEntry(it) }, { openGrammar(it) }) } }
 
     val fold = LocalFold.current
     if (fold != null) {
@@ -407,7 +431,25 @@ private fun CardFront(state: StudyUiState, vm: StudyViewModel, inView: AnswerInV
         Spacer(inView.question())
         val new = state.isNew()
         when (card.direction) {
-            Direction.Recognition -> Headword(entry, settings, vm::speak, new = new, larger = larger)
+            Direction.Recognition -> {
+                Headword(entry, settings, vm::speak, new = new, larger = larger)
+                val animate = LocalAnimations.current
+                val speed = LocalAnimationSpeed.current
+                // One for each card, like the answer: a sentence still closing would show the next card's.
+                key(state.cardToken) {
+                    state.inContext?.let {
+                        // The back has the example with its English, so there the front's copy gives way to it,
+                        // at the pace the answer opens.
+                        AnimatedVisibility(
+                            visible = !state.revealed || !settings.showExamples,
+                            enter = EnterTransition.None,
+                            exit = if (animate) fadeOut(MaterialTheme.motionScheme.fastEffectsSpec()) + shrinkVertically(screenSpring(speed, IntSize.VisibilityThreshold), shrinkTowards = Alignment.Top) else ExitTransition.None,
+                        ) {
+                            InContext(it, settings, Modifier.padding(top = if (larger) Spacing.l else Spacing.xl))
+                        }
+                    }
+                }
+            }
             Direction.Production -> ProductionPrompt(entry, settings, state.revealed, new, larger)
             Direction.Listening -> ListeningPrompt(
                 key = "${card.entryId}/${state.cardToken}",
@@ -423,9 +465,36 @@ private fun CardFront(state: StudyUiState, vm: StudyViewModel, inView: AnswerInV
     }
 }
 
+/**
+ * The example under a word that isn't clear by itself, with a line that says to go by it. Its words don't
+ * open anything: the card is still asking what this one means.
+ */
+@Composable
+private fun InContext(example: WordInContext, settings: Settings, modifier: Modifier) {
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        val accent = MaterialTheme.colorScheme.primary
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Icon(Icons.Outlined.FormatQuote, contentDescription = null, tint = accent, modifier = Modifier.size(20.dp))
+            Text(stringResource(Res.string.study_in_context), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        val style = ExampleStyle.copy(
+            fontFamily = LocalCardFont.current,
+            fontSize = ExampleStyle.fontSize * settings.cardTextScale,
+            lineHeight = ExampleStyle.lineHeight * settings.cardTextScale,
+        )
+        val shown = fr(example.sentence)
+        val said = saidInFrench(shown)
+        val sentence = buildAnnotatedString {
+            append(said)
+            for (word in example.places(shown)) addStyle(SpanStyle(color = accent, fontWeight = FontWeight.SemiBold), word.first, word.last + 1)
+        }
+        Text(sentence, style = style, textAlign = TextAlign.Center)
+    }
+}
+
 /** The answer: how a typed one did, and everything there is on the word. */
 @Composable
-private fun CardBack(state: StudyUiState, vm: StudyViewModel, onOpenEntry: (String) -> Unit, onOpenGrammar: (String) -> Unit) {
+private fun CardBack(state: StudyUiState, named: WordsNamed?, vm: StudyViewModel, onOpenEntry: (String) -> Unit, onOpenGrammar: (String) -> Unit) {
     val entry = state.entry ?: return
     val settings = state.settings
     val production = state.card?.direction == Direction.Production
@@ -450,6 +519,7 @@ private fun CardBack(state: StudyUiState, vm: StudyViewModel, onOpenEntry: (Stri
             onOpenEntry = { id, _ -> onOpenEntry(id) },
             onOpenGrammar = onOpenGrammar,
             ownPage = false,
+            named = named,
         )
         val notes = LocalOpenNotes.current
         NoteButton(state.note, entry.id) { text -> vm.saveNote(text) { undo -> notes?.say(Res.string.note_deleted, undo) } }
@@ -462,9 +532,11 @@ private fun CardBack(state: StudyUiState, vm: StudyViewModel, onOpenEntry: (Stri
 private fun CardButtons(state: StudyUiState, vm: StudyViewModel, haptics: Haptics) {
     Box(Modifier.pageFoot()) {
         if (!state.revealed) {
-            Button(onClick = vm::reveal, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
-                Text(stringResource(Res.string.study_show_answer))
-                KeyHint(stringResource(Res.string.key_space), Modifier.padding(start = 12.dp))
+            BesideTyping(state, vm, least = 56.dp) { place ->
+                Button(onClick = vm::reveal, shapes = pressShapes(), modifier = place) {
+                    Text(stringResource(Res.string.study_show_answer), textAlign = TextAlign.Center)
+                    KeyHint(stringResource(Res.string.key_space), Modifier.padding(start = 12.dp))
+                }
             }
         } else {
             RatingBar(state) { rating ->
@@ -584,6 +656,7 @@ private fun NoteButton(note: String?, entryId: String, onSave: (String) -> Unit)
         androidx.compose.material3.AlertDialog(
             modifier = Modifier.arrowsMove(),
             onDismissRequest = { open = false },
+            properties = keepsTyped(draft != note.orEmpty()),
             title = { Text(stringResource(Res.string.section_my_note)) },
             text = {
                 OutlinedTextField(
@@ -625,7 +698,6 @@ private fun StudyUiState.isNew(): Boolean = newWord && !easier
  * button. Without sound (no French voice, or somewhere quiet) the learner can read the word instead;
  * the meaning still waits for the answer. Once answered, the written word takes the button's place.
  */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ListeningPrompt(
     key: String,
@@ -840,9 +912,10 @@ private val FOOT_MARGIN_SHORT = 12.dp
 @Composable
 private fun EasierWordLabel(onKnown: () -> Unit, onStop: () -> Unit) {
     var open by rememberSaveable { mutableStateOf(false) }
-    androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)) {
+    ChipRows(side = Alignment.CenterHorizontally) {
         androidx.compose.material3.AssistChip(
             onClick = { open = true },
+            modifier = Modifier.chipHeight(),
             label = { Text(stringResource(Res.string.study_easier_label)) },
             leadingIcon = {
                 Icon(
@@ -855,6 +928,7 @@ private fun EasierWordLabel(onKnown: () -> Unit, onStop: () -> Unit) {
         // Settles the word in both directions with one tap, without turning the card.
         androidx.compose.material3.AssistChip(
             onClick = onKnown,
+            modifier = Modifier.chipHeight(),
             label = { Text(stringResource(Res.string.flag_mastered_action)) },
             leadingIcon = {
                 Icon(

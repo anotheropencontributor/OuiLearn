@@ -46,8 +46,8 @@ class FamiliesTest {
             waitFor("Family: Animals")
             waitFor("Lessons on this")
             click("Practice")
-            waitFor("10 expressions")
-            assertTrue(shows("Animals · "))
+            waitFor("10\u00A0expressions")
+            assertTrue(shows("Animals\u00A0· "))
             click("Change")
             waitFor("Your choice lasts for this visit")
             assertTrue(shows("Family: Animals"))
@@ -55,8 +55,8 @@ class FamiliesTest {
             click("All families")
             waitFor("Family: All families")
             click("Back")
-            waitFor("10 expressions")
-            assertFalse(shows("Animals · "))
+            waitFor("10\u00A0expressions")
+            assertFalse(shows("Animals\u00A0· "))
         }
         assertEquals(before, app.container.phraseSetup.choices.value)
     }

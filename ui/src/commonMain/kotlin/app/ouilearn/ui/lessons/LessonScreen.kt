@@ -16,8 +16,6 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -94,6 +92,7 @@ import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.ArrowsScroll
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.CentredOverviewFrame
+import app.ouilearn.ui.components.ChipRows
 import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.ComingBar
 import app.ouilearn.ui.components.Confetti
@@ -145,6 +144,7 @@ import app.ouilearn.ui.components.WordSheetHost
 import app.ouilearn.ui.components.answerStyle
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
+import app.ouilearn.ui.components.chipHeight
 import app.ouilearn.ui.components.collectOnceInPlace
 import app.ouilearn.ui.components.detailLine
 import app.ouilearn.ui.components.en
@@ -407,7 +407,6 @@ private fun LessonPage(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun LearnPage(
     lesson: Lesson,
@@ -533,10 +532,11 @@ private fun LearnPage(
                                 )
                             }
                             val studied = stringResource(Res.string.lesson_word_studied)
-                            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            ChipRows {
                                 ui.words.forEach { w ->
                                     AssistChip(
                                         onClick = { onWordChip(w.id) },
+                                        modifier = Modifier.chipHeight(over = 6.dp),
                                         label = { Text(saidInFrench(fr(w.term)), modifier = Modifier.padding(vertical = 6.dp)) },
                                         leadingIcon = if (w.started) {
                                             {
@@ -613,7 +613,7 @@ private fun LessonLinks(ui: LessonUi, french: Boolean, onOpenLink: (AppLink) -> 
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         RelatedLinks(stringResource(Res.string.links_go_further), further, onOpenLink)
         ui.lesson?.practice?.takeIf { it != Practice() && (!few || further.isEmpty()) }?.let {
-            val links = practiceLinks(it).filterNot { link -> link.kind == without?.kind }
+            val links = practiceLinks(it).filterNot { link -> link.kind == without?.kind && link.id == without.id }
             RelatedLinks(stringResource(Res.string.links_practise), links, onOpenLink)
         }
     }
@@ -786,7 +786,7 @@ private fun FinishedPage(
     val perfect = score.correct >= score.total
     val next = ui.next
     val step = ui.lesson?.practice?.takeIf { passed }?.let { practiceStep(it) }
-    val points = "+" + pluralStringResource(Res.plurals.lessons_points, score.points, grouped(score.points))
+    val points = "+" + pluralStringResource(Res.plurals.lessons_points, ui.earned, grouped(ui.earned))
     val said = listOfNotNull(
         stringResource(
             when {
@@ -798,7 +798,7 @@ private fun FinishedPage(
             },
         ),
         if (ui.whole != null && !passed && !ui.done) stringResource(Res.string.lesson_not_done_whole) else null,
-        if (!rewards || score.points == 0) null else if (ui.newBest) points + " · " + stringResource(Res.string.lesson_new_best) else points,
+        if (rewards) listOfNotNull(points.takeIf { ui.earned > 0 }, if (ui.newBest) stringResource(Res.string.lesson_new_best) else null).joinToString(" · ").ifEmpty { null } else null,
     )
     Box(Modifier.fillMaxSize()) {
         EndPage(

@@ -14,4 +14,5 @@
     <include domain="sharedpref" path="conjugation_practice.xml" />
     <include domain="sharedpref" path="phrase_practice.xml" />
     <include domain="sharedpref" path="gender_practice.xml" />
+    <include domain="sharedpref" path="small_words_practice.xml" />
 </full-backup-content>

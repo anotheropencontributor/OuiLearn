@@ -13,10 +13,13 @@ package app.ouilearn.ui.routine
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Category
+import androidx.compose.material.icons.outlined.Celebration
 import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.Extension
 import androidx.compose.material.icons.outlined.FormatQuote
+import androidx.compose.material.icons.outlined.JoinInner
 import androidx.compose.material.icons.outlined.Link
+import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material.icons.outlined.QuestionAnswer
 import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material.icons.outlined.Translate
@@ -25,20 +28,24 @@ import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.data.StudyMode
 import app.ouilearn.ui.ConjugationRoute
+import app.ouilearn.ui.CultureRoute
 import app.ouilearn.ui.GenderRoute
 import app.ouilearn.ui.MistakesRoute
 import app.ouilearn.ui.PhraseRoute
 import app.ouilearn.ui.SituationsRoute
+import app.ouilearn.ui.SmallWordsRoute
 import app.ouilearn.ui.StudyRoute
 import app.ouilearn.ui.TopicsRoute
 import app.ouilearn.ui.phrasebook.LearnSection
 import app.ouilearn.ui.phrases.title
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.conj_title
+import app.ouilearn.ui.res.culture_title
 import app.ouilearn.ui.res.gender_title
 import app.ouilearn.ui.res.mistakes_title
 import app.ouilearn.ui.res.routine_kind_conjugation
 import app.ouilearn.ui.res.routine_kind_constructions
+import app.ouilearn.ui.res.routine_kind_culture
 import app.ouilearn.ui.res.routine_kind_expressions
 import app.ouilearn.ui.res.routine_kind_gender
 import app.ouilearn.ui.res.routine_kind_lessons
@@ -50,8 +57,10 @@ import app.ouilearn.ui.res.routine_kind_new_words
 import app.ouilearn.ui.res.routine_kind_readings
 import app.ouilearn.ui.res.routine_kind_reviews
 import app.ouilearn.ui.res.routine_kind_situations
+import app.ouilearn.ui.res.routine_kind_small_words
 import app.ouilearn.ui.res.routine_kind_topic
 import app.ouilearn.ui.res.sayit_tab_situations
+import app.ouilearn.ui.res.small_words_title
 import app.ouilearn.ui.res.topics_title
 import org.jetbrains.compose.resources.StringResource
 
@@ -77,6 +86,8 @@ val RoutineKind.activity: Activity
             Activity(Res.string.routine_kind_new_words, Res.string.routine_kind_new_words, null, StudyRoute(mode = StudyMode.NewOnly.name))
         RoutineKind.LeOuLa ->
             Activity(Res.string.gender_title, Res.string.routine_kind_gender, Icons.Outlined.SwapHoriz, GenderRoute)
+        RoutineKind.SmallWords ->
+            Activity(Res.string.small_words_title, Res.string.routine_kind_small_words, Icons.Outlined.JoinInner, SmallWordsRoute)
         RoutineKind.Conjugation ->
             Activity(Res.string.conj_title, Res.string.routine_kind_conjugation, Icons.Outlined.Translate, ConjugationRoute())
         RoutineKind.Expressions ->
@@ -87,6 +98,8 @@ val RoutineKind.activity: Activity
             phrases(PhraseKind.LinkingWords, Res.string.routine_kind_linking, Icons.Outlined.Link)
         RoutineKind.Lessons -> learn(LearnSection.Lessons, Res.string.routine_kind_lessons)
         RoutineKind.Readings -> learn(LearnSection.Reading, Res.string.routine_kind_readings)
+        RoutineKind.Culture ->
+            Activity(Res.string.culture_title, Res.string.routine_kind_culture, Icons.Outlined.Celebration, CultureRoute)
         RoutineKind.Mistakes ->
             Activity(Res.string.mistakes_title, Res.string.routine_kind_mistakes, Icons.Outlined.ErrorOutline, MistakesRoute)
         RoutineKind.Situations ->

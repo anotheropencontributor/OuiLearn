@@ -203,7 +203,7 @@ class SituationViewModel(
             val situation = content.situations().firstOrNull { it.id == id } ?: return@launch
             val all = deck.trainers.situationEntries().filter { id in it.uses }
             val lessons = content.lessons().lessons.filter { id in it.situations }
-            val beside = all.associate { it.id to deck.namedBeside(it) }
+            val beside = all.associate { it.id to deck.namedBeside(it).targets }
             combine(settingsRepo.settings, visits) { settings, _ -> settings }.collect { settings ->
                 val entries = all
                     .filter { settings.showOtherRegion || it.region == Region.All || it.region == settings.region }
@@ -355,7 +355,8 @@ private fun ExpressionCard(entry: Entry, s: SituationUi, vm: SituationViewModel,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
                 itemVerticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.weight(1f).padding(top = 12.dp),
+                // The room under it is for tags on a line of their own: under one line the speaker leaves more.
+                modifier = Modifier.weight(1f).padding(top = 12.dp, bottom = 6.dp),
             ) {
                 // Tags describe the word shown, which may be the learner's regional variant.
                 Text(saidInFrench(fr(entry.term)), style = ExampleStyle.copy(fontFamily = LocalCardFont.current), modifier = Modifier.flowItem(width?.minus(16.dp + 4.dp + 48.dp)))
@@ -375,17 +376,20 @@ private fun ExpressionCard(entry: Entry, s: SituationUi, vm: SituationViewModel,
             val more = alternatives(entry, s.settings)
             if (more.isNotEmpty()) {
                 val room = width?.minus(32.dp)
+                val targets = more.map { alt -> alt.card?.let(AlternativeTarget::Card) ?: s.beside[entry.id]?.get(alt.term) }
+                // Where one can be pressed, every line is as high as that one, so that they stand evenly.
+                val high = if (targets.any { it is AlternativeTarget.Card || it is AlternativeTarget.Grammar }) 48.dp else 26.dp
                 // Those without an arrow between them have only the gap to keep them from reading as one sentence.
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(24.dp), verticalArrangement = Arrangement.spacedBy(4.dp), itemVerticalAlignment = Alignment.CenterVertically) {
-                    more.forEach { alt ->
-                        val target = alt.card?.let(AlternativeTarget::Card) ?: s.beside[entry.id]?.get(alt.term)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(24.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+                    more.forEachIndexed { i, alt ->
+                        val target = targets[i]
                         val open: (() -> Unit)? = when (target) {
                             is AlternativeTarget.Card -> ({ onOpenEntry(target.id) })
                             is AlternativeTarget.Grammar -> ({ onOpenGrammar(target.term) })
                             else -> null
                         }
-                        val opens = if (open == null) Modifier else Modifier.clip(MaterialTheme.shapes.small).clickable(role = Role.Button, onClick = open).heightIn(min = 48.dp)
-                        Row(opens.flowItem(room), verticalAlignment = Alignment.CenterVertically) {
+                        val opens = if (open == null) Modifier else Modifier.clip(MaterialTheme.shapes.small).clickable(role = Role.Button, onClick = open)
+                        Row(opens.heightIn(min = high).flowItem(room), verticalAlignment = Alignment.CenterVertically) {
                             // Its tags go to the next line with it.
                             FlowRow(Modifier.weight(1f, fill = false), horizontalArrangement = Arrangement.spacedBy(6.dp), itemVerticalAlignment = Alignment.CenterVertically) {
                                 MarkedText(

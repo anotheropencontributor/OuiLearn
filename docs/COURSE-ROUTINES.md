@@ -55,13 +55,22 @@ from Tue | lesson | a2-weekend | Tell what you did
 - Words of a topic: `Tue Thu | topic | food | 10`. The number is words, 5 to 20.
 - One lesson: `from Tue | lesson | a2-went | Say where you went`.
 - One text: `from Thu | text | cabane-a-sucre | À la cabane à sucre`.
+- Any text about culture: `Fri | culture | 1`. Texts, 1 or 2. Each student gets one at their level. To choose which, use `text` with one that says “about culture” in the list.
 - A text of the teacher's own: `from Thu | my text | Une fin de semaine à Québec`. Use this only for a text the teacher says they have added to OuiLearn, with exactly the title they give. Don't ask about it if they haven't mentioned one.
 - Noun genders: `Tue Thu | le or la | 10`. Right answers, 5 to 30.
 - Expressions and idioms: `Tue | expressions | 10`. Right answers, 5 to 20.
 - Constructions, such as *avoir beau*: `Tue | constructions | 10`. Right answers, 5 to 20.
 - Linking words: `Tue | linking words | 10`. Right answers, 5 to 20.
+- Small words, such as *y* and *en* or the order of pronouns: `Mon Wed | small words | y-en | 10`. The name in the middle is a group from the list below. Without it, `Mon Wed | small words | 10`, any group counts. Right answers, 5 to 30.
+- Any lesson: `Mon | lessons | 1`. Lessons, 1 or 2. Each student does the next one for their level.
+- Any text: `Sat | texts | 1`. Texts, 1 or 2. Each student gets one at their level.
+- New cards: `every day | new words`. Flashcards already include them, so this is only for a course that asks for new cards each day. The student's own setting says how many, so there is no number.
 - Common mistakes: `Wed | common mistakes | 1`. Rounds, 1 or 2.
-- Phrases for situations: `Wed | situations | 3`. Phrases, 1 to 5.
+- Phrases for situations, which the app calls **What to say**: `Wed | situations | 3`. Phrases, 1 to 5.
+
+The amounts above suit most classes. The app takes higher ones too, so go over them only if the teacher asks.
+
+Steps for small words and culture, texts that say “about culture”, and the topics `countries` and `places` need OuiLearn 2.3.0 or later. An earlier version can't read a line it doesn't know, so if you use one, tell the teacher after the block that students should update first.
 
 The title after a lesson or a text is there for people to read. The app goes by the name before it.
 
@@ -153,7 +162,7 @@ Look here first for a point of grammar in the outline. Each line has the point, 
 - A2 | c'est ou il est (c'est or il est) | it is, he is, she is | also: c'est vs il est, ce sont, elle est, présentatif, c'est un, il est + profession | lesson b1-cest-il-est
 - A2 | pronoms COD (direct object pronouns) | le, la, les: him, her, it, them | also: complément d'objet direct, complément direct, pronoms compléments, le la les, me te nous vous, personal pronouns, pronoms personnels | lesson a2-object-pronouns
 - A2 | pronoms COI (indirect object pronouns) | lui, leur: to him, to her, to them | also: complément d'objet indirect, complément indirect, pronoms compléments, lui leur, verbs with à, personal pronouns, pronoms personnels | lesson a2-phone
-- A2 | pronoms relatifs qui, que, où (relative pronouns) | who, that, where: qui, que, où | also: propositions relatives, subordonnée relative, relative clauses, ce qui, ce que, which, whom | lesson a2-relatives
+- A2 | pronoms relatifs qui, que, où (relative pronouns) | who, that, where: qui, que, où | also: qui que, propositions relatives, subordonnée relative, relative clauses, ce qui, ce que, which, whom | lesson a2-relatives
 - A2 | pronoms y et en (y and en) | there, some, of it | also: pronoms adverbiaux, j'y vais, j'en ai, some of them, il y en a | lesson b1-y-en
 - B1 | ordre des pronoms (pronoun order) | two pronouns together: je te le donne | also: double pronoms, doubles pronoms, double object pronouns, place des pronoms, je le lui, object pronouns, double pronouns, order of pronouns | lesson b1-pronoun-order
 - B1 | pronoms relatifs dont, lequel (dont and lequel) | whose, of which, on which | also: pronoms relatifs composés, relative pronouns, auquel, duquel, laquelle, avec qui, ce dont | lesson b2-dont-lequel
@@ -214,9 +223,32 @@ Look here first for a point of grammar in the outline. Each line has the point, 
 - `SubjonctifImparfait` | subjonctif imparfait | imperfect subjunctive, in literary writing
 - `SubjonctifPlusQueParfait` | subjonctif plus-que-parfait | pluperfect subjunctive, in literary writing
 
+## Groups of small words, for `small words`
+
+Each has the level it starts at.
+
+- `countries-in` | A1 | En or au | In or to a country: en Italie, au Sénégal
+- `countries-from` | A1 | From a country | D’Italie, du Sénégal, des États-Unis
+- `du-de` | A1 | Du or de | Some, no, and a lot of: du pain, pas de pain
+- `me-te-se` | A1 | Me, te, se | Reflexive verbs: je me lève, lève-toi
+- `ce-cet` | A1 | Ce, cet, cette | This, that, and it’s: cet arbre, c’est, ça, celui-ci
+- `quel` | A1 | Quel, quelle | Which and what: quelle heure, quels livres
+- `le-lui` | A2 | Le or lui | Him, her, it, and them: je le vois, je lui parle
+- `y-en` | A2 | Y or en | There, and some of it: j’y vais, j’en veux
+- `a-de` | A2 | À or de | Between two verbs: apprendre à nager, décider de partir
+- `qui-que` | A2 | Qui or que | Who, that, where, and whose: qui, que, où, dont
+- `order` | A2 | Order of pronouns | Je le lui donne, donne-le-moi
+- `bon-bien` | A2 | Bon or bien | Good, well, better: un bon film, il joue mieux
+- `tout` | A2 | Tout, tous, toutes | All, every, and everything: toute la nuit, tous les jours
+- `dans-en` | A2 | Dans or en | Time, places, and transport: dans une heure, en ville
+- `lequel` | B1 | Lequel | Which one: lequel, avec laquelle, auquel, duquel
+- `ce-qui` | B1 | Ce qui or ce que | What, inside a sentence: dis-moi ce que tu veux
+
 ## Topics, for `topic`
 
-- `people` | Introducing yourself and others | Names, age, nationality, family, looks, and personality.
+- `people` | Introducing yourself and others | Names, age, family, looks, and personality.
+- `countries` | Countries and nationalities | Countries, continents, nationalities, and « en », « au », or « aux ».
+- `places` | Places in France and Québec | Cities, regions, rivers, and landmarks, with « à », « en », « dans », or « sur ».
 - `daily` | Daily life and routine | The time of day, the week, getting up, chores, and habits.
 - `dates` | Dates, numbers, and measures | Months, years, counting, amounts, weights, and sizes.
 - `colours` | Colours and shapes | Colours, light and dark shades, shapes, and sizes.
@@ -263,17 +295,17 @@ Each has its title and what it teaches. A lesson can hold more than its line say
 - `a1-numbers` | Numbers and prices | Ask how much something costs and understand the answer.
 - `a1-nasal-vowels` | Say on, an, in, and u | Tell « bon » from « bonne », « cinq » from « cent », and « tu » from « tout ».
 - `a1-time` | Ask the time | Ask what time it is and say when things happen.
+- `a1-ir-re-verbs` | More verbs in the présent | Conjugate finir, attendre, prendre, venir, and dire in the présent (present tense).
 - `a1-adjectives` | Adjectives: agreement and place | Make an adjective agree with its noun and put it in the right place.
 - `a1-days` | Days and plans | Name the days and arrange when to meet.
+- `a1-weather` | Talk about the weather | Say what the weather is like and react to it.
 - `a1-plurals` | One cake, two cakes: the plural | Talk about several things, and hear when there is more than one.
 - `a1-au-du` | Au, du, aux | Join à and de with le and les: au cinéma, du bureau, aux États-Unis.
 - `a1-directions` | Find your way | Ask where a place is and follow simple directions.
-- `a1-ir-re-verbs` | More verbs in the présent | Conjugate finir, attendre, prendre, venir, and dire in the présent (present tense).
 - `a1-home` | Describe your home | Say where you live and what's in your home.
 - `a1-ce-cette` | This, that, these, those | Point to things and people with ce, cet, cette, and ces.
 - `a1-market` | Shop at the market | Ask for a kilo of tomatoes or a bottle of water, and pay.
 - `a1-moi-toi` | Moi, toi, lui, eux | Say with me, at your place, me too, and it's him.
-- `a1-weather` | Talk about the weather | Say what the weather is like and react to it.
 - `a2-possessives` | Say whose it is | Say my, your, his, her, our, and their, and tell ces from ses.
 - `a1-free-time` | Talk about your free time | Say what you do in your free time and how often.
 - `a2-plans` | Talk about your plans | Say what you're going to do, with aller and an infinitive.
@@ -440,27 +472,46 @@ Each has its title, its author, and its number of words. Some name the topics th
 - `lion-rat-simple` | Le lion et le rat | Jean de La Fontaine, retold | 100 | goes with animals
 - `poule-oeufs-or-simple` | La poule aux œufs d'or | Jean de La Fontaine, retold | 100 | goes with animals, money
 - `renard-bouc-simple` | Le renard et le bouc | Jean de La Fontaine, retold | 110 | goes with animals
+- `culture-chalet` | Une fin de semaine au chalet | OuiLearn | 110 | Québec | about culture | goes with leisure, housing
+- `culture-boulangerie` | Dimanche à la boulangerie | OuiLearn | 110 | France | about culture | goes with food, shopping
 - `ardoise-du-cafe` | Le menu du Café de la Gare | OuiLearn | 110 | France | goes with food
+- `culture-galette` | La galette des rois | OuiLearn | 110 | France | about culture | goes with food, people
+- `culture-depanneur` | Le dépanneur | OuiLearn | 110 | Québec | about culture | goes with shopping, food
 - `poupee-cire-simple` | La poupée de cire | Comtesse de Ségur, retold | 110 | goes with weather
 - `semaine-centre-sportif` | La semaine au centre sportif | OuiLearn | 120 | France | goes with leisure
+- `culture-halloween` | Un gros fantôme | OuiLearn | 120 | Québec | about culture | goes with dates, weather
 - `chemin-de-la-maison` | Pour venir chez nous | OuiLearn | 120 | Québec | goes with town
+- `culture-muguet` | Un brin de muguet | OuiLearn | 120 | France | about culture | goes with dates, people
+- `culture-bottes` | On enlève ses bottes | OuiLearn | 130 | Québec | about culture | goes with weather, housing
 - `un-chat-quatre-noms` | Un chat, quatre noms | OuiLearn | 190 | France | goes with animals, food
 - `ou-est-le-gateau` | Où est le gâteau ? | OuiLearn | 230 | Québec | goes with food, people
 
 ### A2 texts
 
 - `courriel-proprietaire` | Un courriel au propriétaire | OuiLearn | 80 | France | goes with housing
-- `carte-postale-bretagne` | Une carte postale de Bretagne | OuiLearn | 90 | France | goes with travel, weather, leisure
+- `carte-postale-bretagne` | Une carte postale de Bretagne | OuiLearn | 90 | France | goes with travel, weather, leisure, places
 - `lievre-tortue-simple` | Le lièvre et la tortue | Jean de La Fontaine, retold | 110 | goes with animals
 - `rat-ville-champs-simple` | Le rat de ville et le rat des champs | Jean de La Fontaine, retold | 110 | goes with animals, food, town
-- `cabane-a-sucre` | À la cabane à sucre | OuiLearn | 120 | Québec | goes with food, leisure, weather
+- `cabane-a-sucre` | À la cabane à sucre | OuiLearn | 120 | Québec | about culture | goes with food, leisure, weather
 - `laboureur-enfants-simple` | Le laboureur et ses enfants | Jean de La Fontaine, retold | 120 | goes with work, money
 - `renard-cigogne-simple` | Le renard et la cigogne | Jean de La Fontaine, retold | 130 | goes with animals, food
 - `meunier-ane-simple` | Le meunier, son fils et l'âne | Jean de La Fontaine, retold | 130 | goes with animals, people
+- `culture-fete-musique` | La Fête de la musique | OuiLearn | 140 | France | about culture | goes with leisure
+- `culture-apero` | L'apéro | OuiLearn | 140 | France | about culture | goes with food, people
+- `culture-carnaval` | Le Bonhomme a froid ? | OuiLearn | 140 | Québec | about culture | goes with weather, leisure
+- `culture-petit-nicolas` | Le Petit Nicolas | OuiLearn | 140 | France | about culture | goes with education
+- `culture-soiree-hockey` | La Soirée du hockey | OuiLearn | 150 | Québec | about culture | goes with leisure
+- `culture-cine-cadeau` | Ciné-cadeau | OuiLearn | 150 | Québec | about culture | goes with leisure
 - `renart-anguilles-simple` | Renart et les anguilles | Anonyme, retold | 150 | goes with animals, food
+- `culture-epluchette` | L'épluchette de blé d'Inde | OuiLearn | 150 | Québec | about culture | goes with food, people
+- `culture-bise` | Combien de bises ? | OuiLearn | 150 | France | about culture | goes with people, daily
+- `culture-petanque` | Une partie de pétanque | OuiLearn | 160 | France | about culture | goes with leisure, town
 - `petits-poissons-simple` | Les petits poissons | Comtesse de Ségur, retold | 160 | goes with animals, food, emotions
+- `culture-arena` | Samedi matin à l'aréna | OuiLearn | 160 | Québec | about culture | goes with leisure, weather
+- `culture-guerre-tuques` | La Guerre des tuques | OuiLearn | 160 | Québec | about culture | goes with weather
 - `souhaits-ridicules-simple` | Les souhaits ridicules | Charles Perrault, retold | 170
 - `cadichon-simple` | Cadichon au marché | Comtesse de Ségur, retold | 170 | goes with animals, food, shopping
+- `culture-asterix` | Astérix | OuiLearn | 170 | France | about culture | goes with leisure
 - `hugo-est-malade` | Hugo est malade | OuiLearn | 180 | France | goes with health
 - `chandail-trop-petit` | Le chandail trop petit | OuiLearn | 190 | Québec | goes with shopping, money
 - `belle-bois-dormant-simple` | La Belle au bois dormant | Charles Perrault, retold | 190
@@ -470,18 +521,28 @@ Each has its title, its author, and its number of words. Some name the topics th
 - `appartement-a-visiter` | Un appartement à visiter | OuiLearn | 210 | France | goes with housing
 - `prince-desir-simple` | Le Prince Désir | Jeanne-Marie Leprince de Beaumont, retold | 230 | goes with emotions
 - `perroquet-madame-gagnon` | Le perroquet de madame Gagnon | OuiLearn | 300 | Québec | goes with animals, texting
-- `la-valise-grise` | La valise grise | OuiLearn | 740 | France | goes with travel, people
+- `la-valise-grise` | La valise grise | OuiLearn | 740 | France | goes with travel, people, places
 
 ### B1 texts
 
 - `loup-agneau-simple` | Le loup et l'agneau | Jean de La Fontaine, retold | 140 | goes with animals, law
+- `culture-passe-partout` | Passe-Partout | OuiLearn | 160 | Québec | about culture | goes with education
 - `chene-roseau-simple` | Le chêne et le roseau | Jean de La Fontaine, retold | 160 | goes with environment, weather
+- `culture-petit-papa-noel` | Petit Papa Noël | OuiLearn | 160 | France | about culture | goes with dates
 - `cite-des-dames-simple` | La Cité des dames | Christine de Pizan, retold | 160 | goes with politics
 - `voitures-centre-ville` | Faut-il interdire les voitures en centre-ville ? | OuiLearn | 160 | France | goes with town, environment
+- `culture-chrysanthemes` | Les mauvaises fleurs | OuiLearn | 180 | France | about culture | goes with dates, people
+- `culture-petite-vie` | La Petite Vie | OuiLearn | 170 | Québec | about culture | goes with people
+- `culture-saint-jean` | La Saint-Jean | OuiLearn | 180 | Québec | about culture | goes with dates, leisure
+- `culture-petit-prince` | Le Petit Prince | OuiLearn | 190 | France | about culture | goes with travel
+- `culture-tour-de-france` | Vingt secondes de Tour de France | OuiLearn | 200 | France | about culture | goes with leisure, travel
 - `loup-chien-simple` | Le loup et le chien | Jean de La Fontaine, retold | 200 | goes with animals
+- `culture-pause-midi` | La pause de midi | OuiLearn | 200 | France | about culture | goes with work, food
 - `chevre-seguin-simple` | La chèvre de monsieur Seguin | Alphonse Daudet, retold | 200 | goes with animals
-- `premier-juillet` | Le 1er juillet, jour du déménagement | OuiLearn | 200 | Québec | goes with housing, town
+- `culture-reveillon` | Le réveillon | OuiLearn | 200 | Québec | about culture | goes with food, dates
+- `premier-juillet` | Le 1er juillet, jour du déménagement | OuiLearn | 200 | Québec | about culture | goes with housing, town
 - `bisclavret-simple` | Bisclavret | Marie de France, retold | 210 | goes with emotions, animals
+- `culture-grande-vadrouille` | La Grande Vadrouille | OuiLearn | 210 | France | about culture | goes with leisure
 - `chat-botte-simple` | Le Chat botté | Charles Perrault, retold | 220 | goes with animals
 - `eveque-chandeliers-simple` | Les chandeliers de l'évêque | Victor Hugo, retold | 220 | goes with law
 - `ourson-simple` | Ourson | Comtesse de Ségur, retold | 220
@@ -490,9 +551,9 @@ Each has its title, its author, and its number of words. Some name the topics th
 - `affiche-poubelles` | L'affiche du local à poubelles | OuiLearn | 240 | France | goes with environment, housing
 - `cendrillon-simple` | Cendrillon | Charles Perrault, retold | 240 | goes with housing, emotions
 - `oiseau-bleu-simple` | L'Oiseau bleu | Madame d'Aulnoy, retold | 250 | goes with animals, emotions
-- `tour-du-monde-simple` | Le Tour du monde en quatre-vingts jours | Jules Verne, retold | 260 | goes with travel
+- `tour-du-monde-simple` | Le Tour du monde en quatre-vingts jours | Jules Verne, retold | 260 | goes with travel, countries
 - `fees-simple` | Les fées | Charles Perrault, retold | 260
-- `chasse-galerie-simple` | La chasse-galerie | Honoré Beaugrand, retold | 260 | Québec | goes with travel
+- `chasse-galerie-simple` | La chasse-galerie | Honoré Beaugrand, retold | 260 | Québec | goes with travel, places
 - `belle-bete-simple` | La Belle et la Bête | Jeanne-Marie Leprince de Beaumont, retold | 270 | goes with emotions
 - `semaine-sans-cellulaire` | Une semaine sans cellulaire | OuiLearn | 300 | Québec | goes with tech, daily
 - `au-clair-de-la-lune` | Au clair de la lune | Chanson populaire | 70 | France
@@ -501,6 +562,11 @@ Each has its title, its author, and its number of words. Some name the topics th
 
 ### B2 texts
 
+- `culture-chiffres-lettres` | Des chiffres et des lettres | OuiLearn | 230 | France | about culture | goes with leisure
+- `culture-cinq-a-sept` | Le cinq à sept | OuiLearn | 230 | Québec | about culture | goes with work, leisure
+- `culture-bac-philo` | Quatre heures de philosophie | OuiLearn | 240 | France | about culture | goes with education
+- `culture-belles-soeurs` | Les Belles-sœurs | OuiLearn | 240 | Québec | about culture | goes with people
+- `culture-grandes-vacances` | Juillet ou août ? | OuiLearn | 240 | France | about culture | goes with travel, leisure
 - `micromegas-simple` | Micromégas | Voltaire, retold | 270
 - `trois-mousquetaires-simple` | Trois duels pour un seul jour | Alexandre Dumas, retold | 280
 - `lupin-arrestation-simple` | L'arrestation d'Arsène Lupin | Maurice Leblanc, retold | 280 | goes with travel, law
@@ -536,7 +602,7 @@ Each has its title, its author, and its number of words. Some name the topics th
 - `belle-bete-souper` | Le souper de la Belle et de la Bête | Jeanne-Marie Leprince de Beaumont | 320 | goes with emotions
 - `sous-la-pluie` | Sous la pluie | Alain | 360 | France | goes with emotions, weather
 - `universite-laval` | Quand l'université Laval en fera-t-elle autant ? | Robertine Barry (Françoise) | 380 | Québec | goes with education, politics
-- `chevre-de-monsieur-seguin` | La Chèvre de M. Seguin | Alphonse Daudet | 2080 | goes with animals
+- `chevre-de-monsieur-seguin` | La Chèvre de M. Seguin | Alphonse Daudet | 2080 | goes with animals, places
 
 ### C1 texts
 

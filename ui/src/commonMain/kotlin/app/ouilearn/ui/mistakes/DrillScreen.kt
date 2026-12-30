@@ -32,6 +32,7 @@ import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.mistakes.Drill
 import app.ouilearn.core.mistakes.DrillResult
 import app.ouilearn.core.mistakes.Mistake
+import app.ouilearn.core.mistakes.MistakeDrill
 import app.ouilearn.core.mistakes.Mistakes
 import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.core.practice.Round
@@ -95,7 +96,6 @@ import app.ouilearn.ui.res.mistakes_you_answered
 import app.ouilearn.ui.res.phrase_comes_back
 import app.ouilearn.ui.res.phrase_results_all_right
 import app.ouilearn.ui.res.report_title_question
-import app.ouilearn.ui.res.round_comes_back_here
 import app.ouilearn.ui.res.round_first_try
 import app.ouilearn.ui.res.round_question_of
 import app.ouilearn.ui.theme.ExampleStyle
@@ -106,10 +106,7 @@ import org.jetbrains.compose.resources.stringResource
 
 internal const val MIX_SIZE = 12
 
-/** One of a mistake's questions, and the key it is found by. */
-private data class MistakeDrill(val mistake: Mistake, val drill: Drill, val key: String)
-
-/** Drills for one mistake, or a shuffled mix across all of them when [mistakeId] is null. */
+/** Drills for one mistake, or a shuffled mix of those near the learner's level when [mistakeId] is null. */
 @Composable
 fun DrillScreen(mistakeId: String?, onBack: () -> Unit, onOpenMistake: (String) -> Unit) {
     val file = mistakeFile()
@@ -118,13 +115,20 @@ fun DrillScreen(mistakeId: String?, onBack: () -> Unit, onOpenMistake: (String) 
     QuietAfterwards()
     val rounds = rememberRounds()
     val seed by rememberSaveable(rounds.number) { mutableIntStateOf(Random.nextInt()) }
-    val drills = remember(file, rounds.number, seed) {
-        val all = file?.mistakes.orEmpty().filter { mistakeId == null || it.id == mistakeId }.flatMap { m -> m.drills.mapIndexed { i, drill -> MistakeDrill(m, drill, "${m.id}-$i") } }
-        when {
-            rounds.ofMissed -> all.associateBy { it.key }.let { byKey -> rounds.only.mapNotNull(byKey::get) }
-            mistakeId != null -> all.shuffled(Random(seed))
-            else -> all.shuffled(Random(seed)).take(MIX_SIZE)
+    val level = settings?.startLevel
+    // The questions of the rounds before, so that another mix starts with those it hasn't asked.
+    var asked by rememberSaveable { mutableStateOf("") }
+    val drills = if (file == null || level == null) emptyList() else {
+        // Picked once and kept by key: the level can change in Settings while a round waits behind it.
+        val keys = rememberSaveable(rounds.number) {
+            val picked = when {
+                rounds.ofMissed -> rounds.only
+                mistakeId != null -> Mistakes.drills(file.mistakes.filter { it.id == mistakeId }).shuffled(Random(seed)).map { it.key }
+                else -> Mistakes.mix(file.mistakes, level, asked.split("\n"), MIX_SIZE, Random(seed)).map { it.key }
+            }
+            picked.joinToString("\n")
         }
+        remember(file, keys) { Mistakes.drills(file.mistakes).associateBy { it.key }.let { byKey -> keys.split("\n").mapNotNull(byKey::get) } }
     }
     val held = if (drills.isEmpty()) null else rememberRound(rounds.number, drills.size, Round.AT_THE_END)
     // What was answered at first to each question missed, or null where the learner asked for the answer.
@@ -132,7 +136,7 @@ fun DrillScreen(mistakeId: String?, onBack: () -> Unit, onOpenMistake: (String) 
     val taught by produceState<Set<String>?>(null) { value = container.content.lessons().lessons.flatMapTo(HashSet()) { it.mistakes } }
     val title = if (mistakeId == null) stringResource(Res.string.mistakes_mix_title) else file?.mistakes?.firstOrNull { it.id == mistakeId }?.shownTitle().orEmpty()
 
-    ComeInWith(ready = file != null)
+    ComeInWith(ready = file != null && settings != null)
     PageScaffold(
         topBar = {
             val report = held?.value?.current?.let(drills::getOrNull)?.let { (mistake, drill) ->
@@ -154,6 +158,7 @@ fun DrillScreen(mistakeId: String?, onBack: () -> Unit, onOpenMistake: (String) 
                 RoundOverview(stringResource(Res.string.round_question_of, turns.index + 1, turns.length), progress = turns.index.toFloat() / turns.length)
             } },
             halves = true,
+            pairs = turns.done,
         ) {
             val question = turns.current
             if (question == null) {
@@ -165,8 +170,14 @@ fun DrillScreen(mistakeId: String?, onBack: () -> Unit, onOpenMistake: (String) 
                 Finished(
                     turns.right, turns.size, missed,
                     onListen = { text -> settings?.let { container.speaker.speak(text, it) } },
-                    onMissed = { rounds.practise(turns.missed.map { drills[it].key }) },
-                    onAgain = rounds::again,
+                    onMissed = {
+                        asked += drills.joinToString("") { it.key + "\n" }
+                        rounds.practise(turns.missed.map { drills[it].key })
+                    },
+                    onAgain = {
+                        asked += drills.joinToString("") { it.key + "\n" }
+                        rounds.again()
+                    },
                     onDone = onBack,
                 )
             } else {
@@ -181,7 +192,6 @@ fun DrillScreen(mistakeId: String?, onBack: () -> Unit, onOpenMistake: (String) 
                     repeat = turns.isRepeat,
                     rule = RuleLink(
                         stringResource(if (taught?.contains(mistake.id) == false) Res.string.mistake_rule else Res.string.mistake_rule_lesson),
-                        stringResource(Res.string.round_comes_back_here),
                     ) { onOpenMistake(mistake.id) },
                     onAnswered = { correct, answered ->
                         if (!correct && !turns.isRepeat) given = given + (question to answered)

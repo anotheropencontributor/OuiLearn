@@ -48,6 +48,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -96,6 +97,7 @@ import app.ouilearn.ui.components.ScrollToTopOnReselect
 import app.ouilearn.ui.components.SearchDoor
 import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.Tag
+import app.ouilearn.ui.components.TitledMargins
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.bleed
@@ -226,7 +228,8 @@ fun LessonsList(onSearch: () -> Unit, onOpen: (String) -> Unit, contentPadding: 
     val french = frenchUi()
     val next = data.next
     // A new level of the learner's shows its own lessons, not the ones looked at before.
-    var picked by rememberSaveable(data.settings.startLevel) { mutableStateOf<String?>(null) }
+    // Under a key, since what was saved comes back whatever its inputs are.
+    var picked by key(data.settings.startLevel) { rememberSaveable { mutableStateOf<String?>(null) } }
     val level = picked?.let(Level::valueOf) ?: next?.level ?: data.settings.startLevel
     var doneShown by rememberSaveable { mutableStateOf(false) }
     val atLevel = data.lessons.filter { it.level == level }
@@ -341,7 +344,7 @@ private fun DoneFold(count: Int, open: Boolean, modifier: Modifier, onToggle: ()
 private fun NextLesson(lesson: Lesson, data: LessonsUi, french: Boolean, modifier: Modifier, onOpen: (String) -> Unit) {
     val colors = MaterialTheme.colorScheme
     Surface(color = colors.primaryContainer, contentColor = colors.onPrimaryContainer, shape = MaterialTheme.shapes.large, border = panelOutline(), modifier = modifier) {
-        Column(Modifier.fillMaxWidth().padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Column(Modifier.fillMaxWidth().padding(TitledMargins), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(stringResource(Res.string.lessons_next), style = MaterialTheme.typography.labelLarge)
             Text(fr(lesson.title(french)), style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
             Text(fr(lesson.goal(french)), style = MaterialTheme.typography.bodyLarge)
@@ -365,13 +368,18 @@ private fun LessonCard(lesson: Lesson, data: LessonsUi, french: Boolean, onOpen:
     val done = lesson.id in data.done
     val colors = MaterialTheme.colorScheme
     Panel(onClick = { onOpen(lesson.id) }, modifier = modifier) {
-        Row(Modifier.padding(Spacing.l), horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(fr(lesson.title(french)), style = MaterialTheme.typography.titleMedium)
-                Text(fr(lesson.goal(french)), style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
-                data.points.beside(lesson.id, french)?.let { GrammarTag(it, colors.secondaryContainer, colors.onSecondaryContainer) }
-                val stars = data.records[lesson.id]?.stars
-                if (stars != null && data.settings.lessonRewards) Stars(stars, Modifier.padding(top = 2.dp), size = 16.dp)
+        Row(Modifier.padding(TitledMargins).fillMaxHeight(), horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
+            // The tags of cards side by side stand level, at the foot of each.
+            Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.SpaceBetween) {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(fr(lesson.title(french)), style = MaterialTheme.typography.titleMedium)
+                    Text(fr(lesson.goal(french)), style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
+                }
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    data.points.beside(lesson.id, french)?.let { Box(Modifier.padding(top = 4.dp)) { GrammarTag(it, colors.secondaryContainer, colors.onSecondaryContainer) } }
+                    val stars = data.records[lesson.id]?.stars
+                    if (stars != null && data.settings.lessonRewards) Stars(stars, Modifier.padding(top = 6.dp), size = 16.dp)
+                }
             }
             if (done) Icon(Icons.Filled.CheckCircle, contentDescription = stringResource(Res.string.lessons_done), tint = colors.primary)
         }

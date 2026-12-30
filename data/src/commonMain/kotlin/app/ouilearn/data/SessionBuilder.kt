@@ -17,6 +17,7 @@ import app.ouilearn.data.StudyRepository.Session
 import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.OuiDatabase
+import kotlin.random.Random
 
 /**
  * Puts together one session, in the steps of [build] and [newCards]. Each step decides one thing, and gets
@@ -34,6 +35,8 @@ internal class SessionBuilder(
     private val now: Long,
     private val extra: Extra,
     private val due: Due?,
+    /** The one direction to ask, of those studied. The cards of the others stay as they are, for another session. */
+    private val only: Direction? = null,
 ) {
     private val day = StudyDay(settings.dayStartHour)
     private val dayStart = day.start(now)
@@ -46,9 +49,13 @@ internal class SessionBuilder(
     private val onBreak = due?.onBreak == true
 
     suspend fun build(): Session {
-        val learning = learning()
-        val reviews = reviews(learning.ids())
-        val new = if (mode == StudyMode.ReviewsOnly) NewCards() else newCards(busy = learning.ids() + reviews.ids())
+        val steps = db.cards().learning(scope, until = dayEnd, dayStart = dayStart, topic = topic)
+        // A session of new cards alone leaves them out, but their words are still busy.
+        val learning = if (mode == StudyMode.NewOnly) emptyList() else steps.filter(::isAsked)
+        // A word in its steps in another direction is busy too.
+        val inSteps = if (only == null) learning.ids() else steps.ids()
+        val reviews = reviews(inSteps)
+        val new = if (mode == StudyMode.ReviewsOnly) NewCards() else newCards(busy = steps.ids() + reviews.ids() + otherReviews(inSteps)).asked()
         return Session(
             cards = learning + AfterBreak.order(reviews, interleave(new.cards, new.easier), firstCards(learning.size)),
             easier = new.easier.ids(),
@@ -56,26 +63,29 @@ internal class SessionBuilder(
         )
     }
 
-    /** The cards in their learning steps, which no limit holds back. */
-    private suspend fun learning(): List<CardEntity> =
-        if (mode == StudyMode.NewOnly) emptyList() else db.cards().learning(scope, until = dayEnd, topic)
+    private fun isAsked(card: CardEntity) = only == null || card.direction == only
+
+    /** The words with a review in a direction left out of this session. A new card doesn't take their place, as it wouldn't in the whole one. */
+    private suspend fun otherReviews(inSteps: Set<String>): Set<String> = if (only == null) emptySet() else reviews(inSteps, only = null).ids()
 
     /**
      * The day's reviews besides the words [inSteps], one direction of a word per day: « chat » just before
      * "cat" would give the answer away. The query skips a card whose other direction was already studied today,
      * and distinctBy keeps one of the directions that are due together. The other ones come up on a later day.
      */
-    private suspend fun reviews(inSteps: Set<String>): List<CardEntity> {
+    private suspend fun reviews(inSteps: Set<String>, only: Direction? = this.only): List<CardEntity> {
         val places = reviewPlaces()
         if (places == 0) return emptyList()
         // So the query reads up to one card per direction studied for each review left. After a break
         // it reads them all, since the likeliest to be remembered are picked from everything that waits.
-        val limit = if (onBreak) NO_LIMIT else places * directions.size + inSteps.size
-        val waiting = db.cards().due(scope, until = dayEnd, dayStart = dayStart, limit = limit, topic = topic).filter { it.entryId !in inSteps }
-        val inOrder =
-            if (onBreak) waiting.shuffled().sortedByDescending { fsrs.retrievability(it.memory(), now) }.distinctBy { it.entryId }
-            else waiting.distinctBy { it.entryId }.shuffled()
-        return inOrder.take(places)
+        // For one direction too, since the cards of the other are among them.
+        val limit = if (onBreak || only != null) NO_LIMIT else places * directions.size + inSteps.size
+        val waiting = db.cards().due(scope, until = dayEnd, dayStart = dayStart, limit = limit, topic = topic)
+            .filter { it.entryId !in inSteps && (only == null || it.direction == only) }
+        if (onBreak) return waiting.shuffled().sortedByDescending { fsrs.retrievability(it.memory(), now) }.distinctBy { it.entryId }.take(places)
+        // Over the maximum, the same ones are taken each time. They decide which new cards wait, so another draw could give the
+        // session another number of cards than was counted for it.
+        return waiting.distinctBy { it.entryId }.shuffled(Random(today)).take(places).shuffled()
     }
 
     /**
@@ -91,22 +101,24 @@ internal class SessionBuilder(
     /** New [cards], and the [easier] words that go between them. */
     private class NewCards(val cards: List<CardEntity> = emptyList(), val easier: List<CardEntity> = emptyList())
 
+    /** The day's new cards are chosen as for the whole session, so asking one direction neither adds to them nor changes their order. */
+    private fun NewCards.asked() = if (only == null) this else NewCards(cards.filter(::isAsked), easier.filter(::isAsked))
+
     /**
-     * The new cards of the session. Easier words and sentences come off the top, each up to its share of the
-     * day. The places left go to words asked for, then to the topics put first, and then to the usual order.
+     * The new cards of the session. Sentences come off the top, up to their share of the day. The other places go to words
+     * asked for, then to easier words up to their share, to the topics put first, and to the usual order.
      */
     private suspend fun newCards(busy: Set<String>): NewCards {
         val introduced = db.cards().introducedSince(dayStart, dayEnd)
         val places = newPlaces(introduced)
         if (places == 0) return NewCards()
-        // What a new word is kept apart from: the cards above, and what was answered earlier today.
-        val met = pairs.met(busy + db.cards().metSince(dayStart, dayEnd))
+        val met = pairs.starting(dayStart, dayEnd)
         val easierWords = easierWords(places, introduced)
 
         val otherPlaces = places - easierWords.places
         val reader = NewCardReader(
             db, settings, scope, dayStart, dayEnd,
-            places = otherPlaces, turns = turns(otherPlaces), spare = easierWords.read, busy = busy, met = met.ids,
+            places = otherPlaces, turns = turns(otherPlaces), spare = easierWords.read, busy = busy, met = busy + db.cards().metSince(dayStart, dayEnd),
         )
         val waiting = if (otherPlaces == 0) emptyList() else reader.read(topic)
         val sentences = sentences(reader, waiting, otherPlaces, ofDay = introduced - easierWords.before + otherPlaces)
@@ -147,12 +159,12 @@ internal class SessionBuilder(
 
     /**
      * Easier words the learner hasn't sorted yet can take a few of today's new-card slots, so
-     * they get checked a little at a time instead of in one long sorting session.
+     * they get checked a little at a time instead of in one long sorting session. They leave the slots that words asked for need.
      */
     private suspend fun easierWords(places: Int, introduced: Int): EasierWords {
         if (topic != null || !settings.mixEasierWords) return EasierWords()
         val before = db.cards().introducedBelowSince(dayStart, dayEnd, scope.startLevel)
-        val share = minOf(places, (settings.mostEasier(introduced + places, today) - before).coerceAtLeast(0))
+        val share = minOf(places - neededByAsked(places, ofDay = introduced - before + places), settings.mostEasier(introduced + places, today) - before).coerceAtLeast(0)
         if (share == 0) return EasierWords(before = before)
         val ids = db.cards().untriaged(scope, share * 2)
         val byEntry = if (ids.isEmpty()) emptyMap() else db.cards().forEntries(ids).groupBy { it.entryId }
@@ -162,6 +174,18 @@ internal class SessionBuilder(
             studied.firstOrNull { it.isFirstOfWord } ?: studied.firstOrNull()
         }
         return EasierWords(cards, places = minOf(share, cards.size), read = ids.size, before = before)
+    }
+
+    /**
+     * How many of the [places] the words asked for and not met yet need, with the sentences and the words that come back between
+     * them. None once all of those are met: moving up a level asks for the other direction of hundreds of words.
+     */
+    private suspend fun neededByAsked(places: Int, ofDay: Int): Int {
+        val asked = db.cards().askedFor(directions, dayStart, dayEnd)
+        if (asked.unmet == 0) return 0
+        val sentences = if (!scope.sentences) 0 else (sentenceShare(ofDay, today, directions.size) - db.cards().introducedSentencesSince(dayStart, dayEnd)).coerceIn(0, asked.sentences)
+        val back = if (scope.staggered) minOf(asked.back, asked.unmet * (directions.size - 1), turns(places).forMet) else asked.back
+        return minOf(places, sentences + asked.unmet + back)
     }
 
     /** The easier words that come. One gives way to a word [asked] for that says the same. */

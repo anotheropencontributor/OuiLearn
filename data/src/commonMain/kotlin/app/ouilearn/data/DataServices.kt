@@ -41,6 +41,9 @@ interface DataServices {
     /** The routines that change from week to week. */
     val courses: Courses
     val study: StudyRepository
+
+    /** The levels whose words the learner has finished, to tell them about. */
+    val finishedLevels: FinishedLevels
     val stats: StatsRepository
     val activityProgress: ActivityProgress
     val lessonProgress: LessonProgress
@@ -81,6 +84,7 @@ interface DataServices {
     val conjugationSetup: ConjugationSetup
     val phraseSetup: PhraseSetup
     val genderSetup: GenderSetup
+    val smallWordsSetup: SmallWordsSetup
 
     /** Backups and exports, to files named the way the platform names them, as text: a content URI on Android. */
     val backups: BackupManager<String>

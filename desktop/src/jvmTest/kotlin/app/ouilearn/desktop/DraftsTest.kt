@@ -59,8 +59,8 @@ class DraftsTest {
 
     private fun DesktopComposeUiTest.click(name: String) {
         val button = (hasText(name) or hasContentDescription(name)) and hasClickAction() and !hasSetTextAction()
-        waitUntil("$name to press", 30_000) { onAllNodes(button).fetchSemanticsNodes().isNotEmpty() }
-        onAllNodes(button).onFirst().performClick()
+        waitUntil("$name to press", 30_000) { inFront(button).fetchSemanticsNodes().isNotEmpty() }
+        inFront(button).onFirst().performClick()
         waitForIdle()
     }
 
@@ -241,7 +241,7 @@ class DraftsTest {
             click("Change")
             click("Paste a routine")
             write("The message", "Voici la routine de la semaine")
-            click("Back")
+            click("Close")
             waitFor("Draft kept")
             click("Paste a routine")
             waitFor("Not saved yet")

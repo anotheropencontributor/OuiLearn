@@ -152,6 +152,8 @@ class CoursePagesTest {
                 click("French 102")
                 click("Week 1: Daily life")
                 click(page)
+                // The message stands on the page, under the window.
+                if (page == "Add a step") click("Close")
                 click("Undo")
                 waitFor("Paste a routine")
                 assertEquals(emptyList(), app.courses)
@@ -229,6 +231,36 @@ class CoursePagesTest {
         }
     }
 
+    /** On a wide page with a step beside its week, Esc closes the step first, and only then leaves the weeks. */
+    @Test
+    fun escClosesTheStepBesideAWeekFirst() = withApp { app ->
+        runBlocking { app.container.courses.arriving(message)!!.let { app.container.courses.keep(it.read.course!!) } }
+        runDesktopComposeUiTest(width = 1440, height = 1000) {
+            val back = DirectNavigationEventInput()
+            setContent {
+                val dispatcher = LocalNavigationEventDispatcherOwner.current!!.navigationEventDispatcher
+                DisposableEffect(dispatcher) {
+                    dispatcher.addInput(back)
+                    onDispose { dispatcher.removeInput(back) }
+                }
+                Screens(app, launch = null, onLaunchHandled = {})
+            }
+            click("Settings")
+            click("Routine")
+            click("Change")
+            click("French 102")
+            click("Week 1: Daily life")
+            click("Describe your day")
+            fun open() = onAllNodes(hasContentDescription("Remove this step")).fetchSemanticsNodes().isNotEmpty()
+            waitFor { open() }
+            runOnIdle { back.backCompleted() }
+            waitFor { !open() }
+            waitFor("Week 2: The past")
+            runOnIdle { back.backCompleted() }
+            waitFor { !shows("Week 2: The past") }
+        }
+    }
+
     /** Strict accents is about typed answers, and the search has a setting of its own. */
     @Test
     fun theSearchForAStepFollowsTheSearchsOwnAccents() = withApp { app ->
@@ -296,7 +328,7 @@ class CoursePagesTest {
             assertTrue(sent.startsWith("French 102\nWeek 1: Mornings\n"), sent)
             for (line in listOf("week 1 | Mornings", "from Fri | lesson | a2-routine | Describe your day | again", ":end")) assertTrue(line in sent, sent)
             assertTrue("week 2" !in sent, sent)
-            click("Back")
+            click("Close")
             click("Back")
             waitFor("3 weeks. Open a week to see its steps or change them.")
             waitFor("In use")
@@ -357,6 +389,37 @@ class CoursePagesTest {
             assertEquals(2, app.settings.routine.week)
             click("Undo")
             waitFor { app.courses.size == 1 }
+        }
+    }
+
+    @Test
+    fun todayOffersTheNewWeekAndTheWeeksSayWhatIsLeft() = withApp { app ->
+        val monday = runBlocking { app.container.routine.now()!!.today }.let { it - Routine.isoDayOf(it) + 1 }
+        val lesson = RoutineItem(RoutineKind.NamedLesson, of = "a2-went")
+        val week = CourseWeek(1, monday - 7, "Before", listOf(RoutineItem(RoutineKind.LeOuLa, 5, days = Routine.ALL_DAYS), lesson))
+        val course = Course("French 102", listOf(week, week.copy(number = 2, start = monday, about = "Now", items = week.items.take(1))))
+        for (width in listOf(360, 1_440)) {
+            runBlocking { app.container.routines.use(week.toUse(course.name, app.container.courses.keep(course, onto = app.courses.firstOrNull()?.id).id)) }
+            runDesktopComposeUiTest(width = width, height = 1000) {
+                setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+                waitFor("Week 2 has started")
+                waitFor("Week 1: Before")
+                assertEquals(1, app.settings.routine.week)
+                // Next for you has it on a wide window, so nothing there starts a step of the old week.
+                assertEquals(1, onAllNodes(hasText("Use week 2") or hasContentDescription("Use week 2")).fetchSemanticsNodes().size)
+                waitFor { "Practise" !in texts() }
+                click("Use week 2")
+                waitFor { app.settings.routine.week == 2 }
+                waitFor("Week 2: Now")
+                click("Undo")
+                waitFor { app.settings.routine.week == 1 }
+                click("Use week 2")
+                waitFor { app.settings.routine.week == 2 }
+                click("Settings")
+                click("Routine")
+                click("Week 2: Now")
+                waitFor { texts().any { it.endsWith("1 lesson or text to finish") } }
+            }
         }
     }
 
@@ -494,8 +557,8 @@ class CoursePagesTest {
 
     private fun DesktopComposeUiTest.click(name: String) {
         val button = (hasContentDescription(name) or hasText(name)) and hasClickAction() and !hasSetTextAction()
-        waitUntil("“$name” can be clicked", 30_000) { onAllNodes(button).fetchSemanticsNodes().isNotEmpty() }
-        onAllNodes(button).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+        waitUntil("“$name” can be clicked", 30_000) { inFront(button).fetchSemanticsNodes().isNotEmpty() }
+        inFront(button).onFirst().performSemanticsAction(SemanticsActions.OnClick)
         waitForIdle()
     }
 

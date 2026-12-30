@@ -13,6 +13,8 @@ package app.ouilearn.ui.components
 
 import app.ouilearn.ui.platform.pointsWithMouse
 import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.info_culture_body
+import app.ouilearn.ui.res.info_culture_body_click
 import app.ouilearn.ui.res.info_lessons_body
 import app.ouilearn.ui.res.info_lessons_body_click
 import app.ouilearn.ui.res.info_reading_body
@@ -73,6 +75,7 @@ internal val clickWording: Map<StringResource, StringResource> by lazy {
         Res.string.settings_mark_words_summary to Res.string.settings_mark_words_summary_click,
         Res.string.info_lessons_body to Res.string.info_lessons_body_click,
         Res.string.info_situations_body to Res.string.info_situations_body_click,
+        Res.string.info_culture_body to Res.string.info_culture_body_click,
         Res.string.info_reading_body to Res.string.info_reading_body_click,
         Res.string.note_word_hint to Res.string.note_word_hint_click,
         Res.string.reading_tap_hint to Res.string.reading_tap_hint_click,

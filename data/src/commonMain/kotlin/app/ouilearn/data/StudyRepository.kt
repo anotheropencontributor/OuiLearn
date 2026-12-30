@@ -111,7 +111,11 @@ sealed interface Offer {
     val answers: List<String> get() = listOf(key)
 
     data class HigherLevel(val next: NextLevel) : Offer {
-        override val key get() = "level-${next.to.name}"
+        override val key get() = key(next.to)
+
+        companion object {
+            fun key(to: Level) = "level-${to.name}"
+        }
     }
 
     data class KnownWords(val known: KnownLevel) : Offer {
@@ -172,7 +176,7 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
 
     /**
      * The cards to study at [now]: all of today's, or those of one [topic], and only reviews or new cards in
-     * some [mode]s. [SessionBuilder] has the rules.
+     * some [mode]s. With [only], they are those of the whole session in that direction. [SessionBuilder] has the rules.
      */
     suspend fun buildSession(
         settings: Settings,
@@ -180,28 +184,73 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         mode: StudyMode = StudyMode.All,
         now: Long = nowMillis(),
         extra: Extra = Extra(),
+        only: Direction? = null,
     ): Session {
         val due = if (topic == null) observeDue(settings, now).first() else null
-        return SessionBuilder(db, settings, scheduler(settings), topic, mode, now, extra, due).build()
+        return SessionBuilder(db, settings, scheduler(settings), topic, mode, now, extra, due, only).build()
+    }
+
+    /** How many cards the day's [mode] session shows at first when it asks [only] one direction, or all those studied for null. */
+    suspend fun sessionSize(settings: Settings, only: Direction?, mode: StudyMode = StudyMode.All, now: Long = nowMillis()): Int {
+        if (only != null && only !in settings.studyDirections) return 0
+        val session = buildSession(settings, mode = mode, now = now, only = only)
+        // Reviews or new cards alone aren't offered in batches.
+        return if (session.inBatches && mode == StudyMode.All) minOf(session.cards.size, settings.dailyGoal) else session.cards.size
+    }
+
+    /**
+     * Cards for practising known words freely in one [direction], one the learner has turned off included: up to
+     * [PRACTICE_WORDS], without the words that still come up today and those answered in the last ten
+     * minutes. As in [practiceSession], nothing is written.
+     */
+    suspend fun practiceDirection(settings: Settings, direction: Direction, now: Long = nowMillis()): List<CardEntity> {
+        val day = StudyDay(settings.dayStartHour)
+        // The query leaves out the words with a review or a step today. A known word can also have a new card today, its first in
+        // that direction. After a session in a single direction the rest of the day goes further down the list of new cards, and
+        // expressions can move up in it, so three times as many as are left are looked at. Easier words and sentences would only
+        // take places from the words to look for. A session of new cards alone can have others than the whole one, since it isn't
+        // paused and doesn't keep words apart from those to review.
+        val left = (settings.newPerDay - db.cards().introducedSince(day.start(now), day.end(now))).coerceAtLeast(0)
+        val wordsAlone = settings.copy(mixEasierWords = false, lessonCards = false)
+        suspend fun coming(mode: StudyMode) = buildSession(wordsAlone, mode = mode, now = now, extra = Extra(fresh = 2 * left)).cards
+        val words = (coming(StudyMode.All) + coming(StudyMode.NewOnly)).mapTo(HashSet()) { it.entryId }
+        return db.cards().practiceKnown(
+            StudyScope(settings), direction,
+            justSince = now - JUST_ANSWERED_MS, dayStart = day.start(now), until = day.end(now), limit = PRACTICE_WORDS + words.size,
+        ).filter { it.entryId !in words }.take(PRACTICE_WORDS)
     }
 
     /**
      * Cards for practising [topic] freely: up to [PRACTICE_WORDS] of its words, one direction each,
-     * started words before new ones. Nothing here or in the session is written to the database.
+     * started words before new ones. A word not started comes in the direction it would be met in: in French first
+     * unless the learner chose otherwise, and never by ear. Nothing here or in the session is written to the database.
      */
-    suspend fun practiceSession(settings: Settings, topic: String): List<CardEntity> =
-        db.cards().practice(StudyScope(settings), topic, limit = PRACTICE_WORDS * 2).distinctBy { it.entryId }.take(PRACTICE_WORDS)
+    suspend fun practiceSession(settings: Settings, topic: String): List<CardEntity> {
+        val scope = StudyScope(settings)
+        val cards = db.cards().practice(scope, topic, limit = PRACTICE_WORDS * scope.directions.size).distinctBy { it.entryId }.take(PRACTICE_WORDS)
+        val unmet = db.cards().forEntries(cards.filter { it.state == CardState.New }.map { it.entryId })
+            .filter { it.direction in settings.studyDirections }.groupBy { it.entryId }
+        return cards.map { card -> unmet[card.entryId]?.toMeet(scope) ?: card }
+    }
 
     /**
-     * Cards for practising [words] freely, such as those that keep slipping: one direction each, the
-     * one forgotten most, in the order given. As in [practiceSession], nothing is written.
+     * Cards for practising [words] freely, such as those that keep slipping or those of a list, shuffled. Each comes in
+     * the direction forgotten most, and one not started in the direction it would be met in, as in [practiceSession].
+     * Nothing is written here either.
      */
     suspend fun practiceWords(settings: Settings, words: List<String>): List<CardEntity> {
-        val directions = settings.studyDirections
-        val cards = words.distinct().chunked(QUERY_CHUNK).flatMap { db.cards().forEntries(it) }
-            .filter { it.flag != Flag.Ignored && it.direction in directions }
-            .groupBy { it.entryId }
-        return words.distinct().mapNotNull { id -> cards[id]?.maxByOrNull { it.lapses } }
+        val scope = StudyScope(settings)
+        return words.distinct().chunked(QUERY_CHUNK).flatMap { db.cards().forEntries(it) }
+            .filter { it.flag != Flag.Ignored && it.direction in settings.studyDirections }
+            .groupBy { it.entryId }.values
+            .map { cards -> if (cards.all { it.state == CardState.New }) cards.toMeet(scope) else cards.maxWith(compareBy({ it.lapses }, { it.state != CardState.New })) }
+            .shuffled()
+    }
+
+    /** The one of these cards of a word not started yet that free practice asks: never by ear, unless there is no other. */
+    private fun List<CardEntity>.toMeet(scope: StudyScope): CardEntity {
+        val ways = filter { it.direction != Direction.Listening }
+        return (if (scope.staggered) ways.firstOrNull { it.isFirstOfWord } else ways.randomOrNull()) ?: first()
     }
 
     /**
@@ -216,7 +265,7 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
      * the widget, and the reminder use it, so the number they show is the number a session holds.
      */
     fun observeDue(settings: Settings, now: Long = nowMillis()): Flow<Due> = combine(
-        db.cards().observeLearningCount(StudyScope(settings), until = StudyDay(settings.dayStartHour).end(now)),
+        StudyDay(settings.dayStartHour).let { day -> db.cards().observeLearningCount(StudyScope(settings), until = day.end(now), dayStart = day.start(now)) },
         observeReviewLoad(settings, now),
         observeReturn(settings, now),
     ) { learning, reviews, back ->
@@ -342,7 +391,7 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
     @OptIn(ExperimentalCoroutinesApi::class)
     fun observeStepsWaiting(settings: Settings, now: Long = nowMillis(), clock: () -> Long = { nowMillis() }): Flow<StepsWaiting> {
         val day = StudyDay(settings.dayStartHour)
-        return db.cards().observeLearningDue(StudyScope(settings), until = day.end(now)).transformLatest { dues ->
+        return db.cards().observeLearningDue(StudyScope(settings), until = day.end(now), dayStart = day.start(now)).transformLatest { dues ->
             while (true) {
                 val at = clock()
                 val later = dues.filter { it > at }
@@ -426,6 +475,15 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         return Undo(before = card, after = updated, reviewId)
     }
 
+    /** Whether the word of [card], one of [all] its cards, was answered in another direction today and later than [card] was. */
+    suspend fun answeredOtherWay(card: CardEntity, all: List<CardEntity>, settings: Settings, now: Long = nowMillis()): Boolean {
+        val last = card.lastReview ?: 0
+        val day = StudyDay(settings.dayStartHour)
+        val since = day.start(now)
+        if (all.none { it.direction != card.direction && (it.lastReview ?: 0).let { other -> other > last && other >= since } }) return false
+        return db.reviews().answeredOtherWay(card.entryId, card.direction, after = last, since = since, until = day.end(now))
+    }
+
     /**
      * Takes an answer back. False, with nothing changed, when the card is no longer as the answer
      * left it: marked, reset, deleted or answered somewhere else since, which this would lose.
@@ -494,6 +552,12 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
                 for (entryId in entryIds) flagCards(entryId, flag, fsrs, now)
             }
         }
+    }
+
+    /** Marks [entryIds] known in the transaction under way. It doesn't go through [saver], which that transaction would hold up for good. */
+    internal suspend fun markKnownWithin(entryIds: Collection<String>, settings: Settings, now: Long = nowMillis()) {
+        val fsrs = scheduler(settings)
+        for (entryId in entryIds) flagCards(entryId, Flag.Mastered, fsrs, now)
     }
 
     private suspend fun flagCards(entryId: String, flag: Flag, fsrs: Fsrs, now: Long) {
@@ -604,14 +668,19 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
      * one with plenty left, so a learner who never changed the setting is asked once, not level by level.
      */
     suspend fun nextLevel(settings: Settings): NextLevel? {
-        val scope = StudyScope(settings)
-        suspend fun count(level: Level) = db.cards().levelStarted(scope, level.name)
-        fun mostlyStarted(count: LevelCount) = count.total > 0 && count.started >= count.total * MOST_OF_A_LEVEL
-        val now = count(settings.startLevel)
-        if (!mostlyStarted(now)) return null
-        val to = Level.entries.firstOrNull { it > settings.startLevel && !mostlyStarted(count(it)) } ?: return null
+        val now = db.cards().levelStarted(StudyScope(settings), settings.startLevel.name)
+        if (!now.mostlyStarted) return null
+        val to = levelAfter(settings) ?: return null
         return NextLevel(settings.startLevel, to, percent = 100 * now.started / now.total)
     }
+
+    /** The first level above the learner's with plenty of words left to start, or null when there is none. */
+    suspend fun levelAfter(settings: Settings): Level? {
+        val scope = StudyScope(settings)
+        return Level.entries.firstOrNull { level -> level > settings.startLevel && db.cards().levelStarted(scope, level.name).let { it.total > 0 && !it.mostlyStarted } }
+    }
+
+    private val LevelCount.mostlyStarted: Boolean get() = total > 0 && started >= total * MOST_OF_A_LEVEL
 
     /**
      * An easier level the learner seems to know: they knew each of the last [KNOWN_RUN] words of it at
@@ -629,6 +698,21 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         fun Offer.open() = takeIf { it.key !in settings.declinedOffers }
         return nextLevel(settings)?.let { Offer.HigherLevel(it).open() } ?: knownLevel(settings)?.let { Offer.KnownWords(it).open() }
     }
+
+    /**
+     * Moves the learner up to [to], in the levels they study as well: with it left out there, as after
+     * choosing only a few in Settings, no new word of it would come. A learner who is there already, or
+     * further, stays where they are.
+     */
+    suspend fun moveUp(settings: SettingsRepository, to: Level) {
+        val from = settings.current().startLevel
+        if (to <= from) return
+        levelChanged(from, to)
+        settings.update { it.copy(startLevel = to, levels = it.levels + to) }
+    }
+
+    /** Keeps the learner at their level, so that [to] isn't offered again ([Offer.HigherLevel]). */
+    suspend fun stay(settings: SettingsRepository, to: Level) = settings.update { it.copy(declinedOffers = it.declinedOffers + Offer.HigherLevel.key(to)) }
 
     /**
      * To call when the learner's level goes from [from] to [to], by an offer or in Settings. Words they
@@ -683,6 +767,9 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         const val SHAKY_SPREAD_DAYS = 3
         const val MASTERED_STABILITY = 180.0
         const val PRACTICE_WORDS = 20
+
+        /** For this long after an answer, its word would still be fresh in the other direction. */
+        const val JUST_ANSWERED_MS = 10 * 60_000L
 
         /** The share of a level's words to have started before the next level is offered. */
         const val MOST_OF_A_LEVEL = 0.8

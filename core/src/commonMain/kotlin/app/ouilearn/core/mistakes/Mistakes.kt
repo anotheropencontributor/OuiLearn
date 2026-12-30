@@ -15,7 +15,9 @@ import app.ouilearn.core.answer.AnswerChecker
 import app.ouilearn.core.answer.ReformSpelling
 import app.ouilearn.core.answer.Verdict
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.near
 import app.ouilearn.core.lessons.Practice
+import kotlin.random.Random
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
@@ -67,10 +69,31 @@ data class Drill(
 
 enum class DrillResult { Correct, AccentSlip, Wrong }
 
+/** One of a mistake's questions, and the key it is found by. */
+data class MistakeDrill(val mistake: Mistake, val drill: Drill, val key: String)
+
 object Mistakes {
     private val json = Json { ignoreUnknownKeys = true }
 
     fun parse(text: String): MistakeFile = json.decodeFromString(MistakeFile.serializer(), text)
+
+    /** The mistakes a mix for a learner at [level] draws on. */
+    fun toMix(mistakes: List<Mistake>, level: Level): List<Mistake> = mistakes.filter { it.level in level.near }.ifEmpty { mistakes }
+
+    /** Every question about [mistakes]. */
+    fun drills(mistakes: List<Mistake>): List<MistakeDrill> =
+        mistakes.flatMap { m -> m.drills.mapIndexed { i, drill -> MistakeDrill(m, drill, "${m.id}-$i") } }
+
+    /**
+     * [size] questions for a learner at [level], from as many mistakes as there are. Those [asked] before, by key and
+     * in order, come back only once the others run out, the oldest first.
+     */
+    fun mix(mistakes: List<Mistake>, level: Level, asked: List<String>, size: Int, random: Random): List<MistakeDrill> {
+        val turn = drills(toMix(mistakes, level)).shuffled(random).groupBy { asked.lastIndexOf(it.key) }
+        val fresh = turn[-1].orEmpty().groupBy { it.mistake.id }.values.flatMap { it.withIndex() }.sortedBy { it.index }.map { it.value }
+        val again = (turn - -1).entries.sortedBy { it.key }.flatMap { it.value }
+        return (fresh + again).take(size).shuffled(random)
+    }
 
     /**
      * A typed answer, with accents counted as in study: a missing one is a slip unless [strictAccents],
@@ -93,6 +116,10 @@ object Mistakes {
             else -> DrillResult.Wrong
         }
     }
+
+    /** Whether [given] is one of [options] once accents, case, and punctuation are left out. */
+    fun sameLetters(options: List<String>, given: String): Boolean =
+        clean(AnswerChecker.tidy(given), accents = false).let { letters -> letters.isNotEmpty() && options.any { clean(it, accents = false) == letters } }
 
     private val punctuation = Regex("[«»\"“”.!?,;:—–…-]")
 

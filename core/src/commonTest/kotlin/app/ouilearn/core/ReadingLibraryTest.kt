@@ -13,6 +13,7 @@ package app.ouilearn.core
 
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
+import app.ouilearn.core.reading.CultureGroup
 import app.ouilearn.core.reading.KnownWords
 import app.ouilearn.core.reading.ReadingFilter
 import app.ouilearn.core.reading.ReadingForm
@@ -72,6 +73,14 @@ class ReadingLibraryTest {
         // Nothing higher is left, so the level starts over.
         assertEquals(listOf("poeme", "charte", "essai"), daily(Level.B2, "poeme", "charte", "essai"))
         assertEquals(emptyList(), daily(Level.C2))
+    }
+
+    /** A text about culture comes to Today by its tile or its step, never as the text of the day. */
+    @Test
+    fun todaysTextsAreNeverAboutCulture() {
+        val withCulture = texts + texts.first { it.id == "fable" }.copy(id = "apero", culture = CultureGroup.Life)
+        assertEquals(listOf("fable"), ReadingLibrary.daily(withCulture, Level.A1, emptySet()).map { it.id })
+        assertEquals(ReadingLibrary.daily(texts, Level.A1, setOf("fable")), ReadingLibrary.daily(withCulture, Level.A1, setOf("fable")))
     }
 
     @Test
@@ -159,6 +168,23 @@ class ReadingLibraryTest {
         // Knowing much of the other region's text is no reason to start with one they hardly know.
         assertEquals(emptyList(), first(Level.A1, Region.France, mapOf("texto" to KnownWords(40, 50), "fable" to KnownWords(3, 50))))
         assertEquals(emptyList(), first(Level.B2, Region.France, texts.associate { it.id to KnownWords(9, 10) }))
+    }
+
+    @Test
+    fun textsToHearAreShortAndTheUnreadComeFirst() {
+        val a1 = listOf(
+            text("texto", Level.A1, ReadingKind.Written, region = Region.Quebec),
+            text("frigo", Level.A1, ReadingKind.Written, region = Region.France),
+            text("fable", Level.A1, ReadingKind.Retold),
+            text("long", Level.A1, ReadingKind.Retold, pages = 3),
+            text("conte", Level.A2, ReadingKind.Retold),
+        )
+        fun order(region: Region, vararg read: String) = ReadingLibrary.toHear(a1, Level.A1, read.toSet(), region).map { it.id }
+        assertEquals(listOf("frigo", "fable", "texto"), order(Region.France))
+        assertEquals(listOf("texto", "fable", "frigo"), order(Region.Quebec))
+        assertEquals(listOf("fable", "texto", "frigo"), order(Region.France, "frigo"))
+        val withCulture = a1 + a1.first().copy(id = "apero", culture = CultureGroup.Life)
+        assertEquals(order(Region.France), ReadingLibrary.toHear(withCulture, Level.A1, emptySet(), Region.France).map { it.id })
     }
 
     @Test

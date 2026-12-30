@@ -66,8 +66,8 @@ internal fun TextLayoutResult.splitsWord(text: String): Boolean =
 /** The spaces no line ends on unless what they hold together is wider than the line. */
 private const val NO_BREAK = "\u00A0\u202F"
 
-/** What stands with the word before it: a sign, or in France the no-break space in front of one. */
-private const val BOUND = "?!:;.,…»$NO_BREAK"
+/** What stands with the word before it: a sign, a closing bracket, or in France the no-break space in front of a sign. */
+private const val BOUND = "?!:;.,…»)$NO_BREAK"
 
 /** Lines as close as in the full size when the text shrinks to fit. A line height in sp stays that of the full size. */
 internal fun TextStyle.linesToSize(): TextStyle =

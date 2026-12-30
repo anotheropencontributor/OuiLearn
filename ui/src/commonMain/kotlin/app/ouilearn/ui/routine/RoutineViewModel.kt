@@ -234,9 +234,9 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null)
     /** [kept] as a message to send, or one [week] of it, with the learner's own texts it asks for. */
     suspend fun message(kept: Course): Pair<String, List<OwnText>> = withContext(Dispatchers.Default) { data.courses.message(kept) }
 
-    /** Uses [plan], with the [texts] that came with it. */
-    fun use(plan: Routine, again: Set<RoutineStep>, notes: OpenNotes?, texts: Map<RoutineStep, OwnText> = emptyMap()) = take(plan, texts, notes, Res.string.routine_used) { new ->
-        data.routines.use(new, again)?.let { before -> { data.routines.undo(before) } }
+    /** Uses [plan], with the [texts] that came with it. A newer version of the routine in use [replaces] it. */
+    fun use(plan: Routine, again: Set<RoutineStep>, notes: OpenNotes?, texts: Map<RoutineStep, OwnText> = emptyMap(), replaces: Boolean = false) = take(plan, texts, notes, Res.string.routine_used) { new ->
+        data.routines.use(new, again, replaces)?.let { before -> { data.routines.undo(before) } }
     }
 
     fun save(plan: Routine, notes: OpenNotes?, texts: Map<RoutineStep, OwnText> = emptyMap()) = take(plan, texts, notes, Res.string.routine_saved) { new ->
@@ -315,8 +315,8 @@ internal data class Stepper(val min: Int, val max: Int, val by: Int) {
 internal fun stepper(kind: RoutineKind) = when (kind) {
     RoutineKind.NewWords -> Stepper(0, 60, 5)
     RoutineKind.Reviews, RoutineKind.LeOuLa, RoutineKind.Conjugation -> Stepper(5, 200, 5)
-    RoutineKind.Expressions, RoutineKind.Constructions, RoutineKind.LinkingWords, RoutineKind.Topic -> Stepper(5, 100, 5)
-    RoutineKind.Lessons, RoutineKind.Readings, RoutineKind.Mistakes, RoutineKind.Situations -> Stepper(1, 10, 1)
+    RoutineKind.SmallWords, RoutineKind.Expressions, RoutineKind.Constructions, RoutineKind.LinkingWords, RoutineKind.Topic -> Stepper(5, 100, 5)
+    RoutineKind.Lessons, RoutineKind.Readings, RoutineKind.Culture, RoutineKind.Mistakes, RoutineKind.Situations -> Stepper(1, 10, 1)
     RoutineKind.NamedLesson, RoutineKind.NamedText -> Stepper(1, 1, 1)
 }
 

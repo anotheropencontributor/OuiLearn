@@ -20,7 +20,7 @@ When you open it, choose your language, France or Québec French, and your level
 
 1. Finish setup first.
 2. Copy your teacher's whole message.
-3. In OuiLearn, open **Your routine** on Today, and choose **Change**, then **Paste a routine**. If you already have a routine, open the card with its name.
+3. In OuiLearn, choose **Add** beside **Your routine** on Today, then **Paste a routine**. If you already have a routine, open the card with its name instead, and choose **Change**, then **Paste a routine**.
 4. Paste the message and choose **Show the routine**.
 5. Look through it, then choose **Use this routine**. If it has several weeks and dates, the button names the week you are in, such as **Use week 3**. To use another week, open it first.
 
@@ -29,6 +29,10 @@ On Android, you can also share the message to OuiLearn from the app it came in. 
 <img src="images/guides/weeks-phone.png" width="260" alt="A pasted routine with twelve weeks on a phone. Week 3 is marked This week, and the button says Use week 3">
 
 If the app can't read the message, copy it again from the first line to the last. If it still doesn't work, update OuiLearn, or tell your teacher what the app says. You need version 2.0.0 or later.
+
+If it says that steps are left out, your version doesn't have them yet. Update OuiLearn, then paste the message again, since the missing steps don't come by themselves. Small words and texts about culture need version 2.3.0 or later. **About OuiLearn**, in Settings, shows which one you have.
+
+If your teacher sends a routine again with the same name, the new one takes the place of the old one. Choose **Keep both** if you want the old one as well.
 
 ## Each day
 
@@ -45,11 +49,11 @@ Open Today. Do your flashcards first, then the steps of your routine. Some come 
 - When you meet a word you don't know in a text, tap it and add it to your cards.
 - **Listen** reads a text aloud. Tap the speed there to make it slower or faster, or the speaker beside a paragraph to hear only that one.
 
-When a new week starts, Today says so. Open your routine there and choose the button to use the new week. If your teacher wants you on another week, open the list of weeks there and choose it.
+When a new week starts, Today says so. Nothing changes until you choose the button there, such as **Use week 4**. If your teacher wants you on another week, open your routine and choose it in the list of weeks. The list also shows which earlier weeks have a lesson or text you haven't finished.
 
 Your teacher may also send you a text to read. In Learn, open **Reading**, choose **Add a text**, and paste the whole message. It stays under **Your texts**.
 
-If your teacher sends a list of words, open Browse, choose **Add a card**, then **Make cards from a list**, and paste it. You see the card each word gives before you add them. You need version 2.1.0 or later.
+If your teacher sends a list of words, open Browse, choose **Add a card**, then **Make cards from a list**, and paste it. You see the card each word gives before you add them. The list then stays in **My notes**, where **Practise these** goes through its words. You need version 2.1.0 or later.
 
 ## Your progress is yours
 

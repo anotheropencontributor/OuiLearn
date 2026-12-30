@@ -32,10 +32,12 @@ import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StatsRepository
 import app.ouilearn.data.StudyDay
+import app.ouilearn.data.StudyDirections
 import app.ouilearn.data.StudyMode
 import app.ouilearn.data.StudyRepository
 import app.ouilearn.data.TodayProgress
 import app.ouilearn.data.TypedWord
+import app.ouilearn.data.WordInContext
 import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
@@ -70,6 +72,8 @@ data class StudyUiState(
     val typedWord: TypedWord? = null,
     val intervals: Map<Rating, Duration> = emptyMap(),
     val remaining: Int = 0,
+    /** Of [remaining], the new cards. */
+    val newLeft: Int = 0,
     val reviewed: Int = 0,
     val canUndo: Boolean = false,
     val finished: Boolean = false,
@@ -89,10 +93,14 @@ data class StudyUiState(
     val soundsLike: SoundsLike? = null,
     /** On a listening card, another listed card is spelled the same, so it sounds the same too. */
     val sameSpelling: Boolean = false,
+    /** An example for the front of a French to English card whose word isn't clear by itself. */
+    val inContext: WordInContext? = null,
     /** The learner asked for more cards and none came, so the session stops offering them. */
     val noMore: Boolean = false,
     /** Set when no card is left to show: the words met for the first time in this session. */
     val metWords: List<Entry> = emptyList(),
+    /** Set with [metWords]: the words known before whose card in another direction was new. The day counts those as new cards too. */
+    val turnedWords: List<Entry> = emptyList(),
     /** And the ones already known that were answered Again. */
     val slippedWords: List<Entry> = emptyList(),
     /** What to look out for with some of [slippedWords], by their ids. */
@@ -109,11 +117,17 @@ data class StudyUiState(
     val typing get() = settings.answerMode == AnswerMode.Type
 
     /**
-     * Whether this card asks for a typed answer. A lesson sentence shown in French is turned over
+     * Whether this card's answer can be typed. A lesson sentence shown in French is turned over
      * instead: an English sentence has too many right wordings to check by letters.
      */
-    val asksTyping get() = typing && !(entry?.type == EntryType.Sentence && card?.direction == Direction.Recognition)
+    val canType get() = !(entry?.type == EntryType.Sentence && card?.direction == Direction.Recognition)
+
+    /** Whether this card asks for a typed answer. */
+    val asksTyping get() = typing && canType
 }
+
+/** What the Card direction menu offers: the size of the session in each direction, null being all of them, of the reviews or new cards alone if it holds only those, and how many words there are to practise. */
+data class DirectionCounts(val cards: Map<Direction?, Int>, val practice: Int)
 
 data class Celebration(val streak: Int, val record: Boolean)
 
@@ -135,6 +149,12 @@ class StudyViewModel(
     private val words: List<String> = emptyList(),
     /** After a break, all of the day's cards rather than as many as the daily goal at a time. */
     private val whole: Boolean = false,
+    /** The one direction this session asks, or null for those of the settings. */
+    val direction: Direction? = null,
+    /** Free practice of known words in [direction] instead of the day's cards. */
+    val practisesDirection: Boolean = false,
+    /** Opened to go through the cards in their first steps now: when no other is ready, the session doesn't wait for them. */
+    private val startAhead: Boolean = false,
     private val clock: AnswerClock = AnswerClock(),
     /** Told of each of the topic's words the first time it is answered in free practice, and of one taken back (-1). */
     private val onPractised: (topic: String, words: Int) -> Unit = { _, _ -> },
@@ -142,6 +162,12 @@ class StudyViewModel(
     private val repo = study
     private val _state = MutableStateFlow(StudyUiState())
     val state: StateFlow<StudyUiState> = _state.asStateFlow()
+
+    private val _directions = MutableStateFlow<DirectionCounts?>(null)
+
+    /** For the Card direction menu. Null until [countDirections] has counted. */
+    val directions: StateFlow<DirectionCounts?> = _directions.asStateFlow()
+    private var directionsJob: Job? = null
 
     /** The day's counts as the page last showed them. */
     internal var countsSeen: TodayProgress? = null
@@ -158,16 +184,17 @@ class StudyViewModel(
     /** Words that sound like other words, for listening cards; read only when the session has some. */
     private var homophones: Homophones? = null
     private val spelledLikeAnother = HashSet<String>()
+    private val inContext = HashMap<String, WordInContext>()
 
     /**
-     * Free practice of [topic] or of [words]: their cards in any state, graded only in memory. Again brings a
+     * Free practice of [topic], of [words], or of a [direction]: their cards in any state, graded only in memory. Again brings a
      * card back a few cards later. Ratings write no reviews, so when each word comes up stays the
      * same; marks from the menu and notes still save.
      */
     private var practice = false
 
     /** Whether the session is the day's cards, and not those of a topic or chosen words. */
-    val ofTheDay: Boolean get() = topic == null && words.isEmpty()
+    val ofTheDay: Boolean get() = topic == null && words.isEmpty() && !practisesDirection
 
     /** The words answered in free practice so far, one for each answer. */
     private val practised = mutableListOf<String>()
@@ -175,6 +202,12 @@ class StudyViewModel(
     /** False once the session's words are gone over again, which have counted towards the topic already. */
     private var countsForTopic = true
     private var shownAt = 0L
+
+    /** Whether the page is on screen. It isn't under a word's page, nor once the learner went to another tab, where the session goes on waiting. */
+    private var onScreen = false
+
+    /** The card on screen now came while the page wasn't. */
+    private var cameUnseen = false
     private var cardCounter = 0L
     private var saving = false
     private var goalPending = false
@@ -184,6 +217,9 @@ class StudyViewModel(
     private var watchJob: Job? = null
     private var countJob: Job? = null
 
+    /** The check of a typed answer that is still under way. */
+    private var checking: Job? = null
+
     init {
         viewModelScope.launch {
             deckReady.first { it }
@@ -191,15 +227,17 @@ class StudyViewModel(
             val today = stats.today().first()
             countFrom(today)
             val settings = settingsRepo.current()
-            practice = words.isNotEmpty() || topic != null && (practiceChoice ?: !settings.topicPracticeCounts)
+            practice = words.isNotEmpty() || practisesDirection || topic != null && (practiceChoice ?: !settings.topicPracticeCounts)
             _state.update { it.copy(settings = settings, practice = practice) }
             cards = SessionCards(practice)
             val first = if (words.isNotEmpty()) {
                 repo.practiceWords(settings, words)
+            } else if (practisesDirection && direction != null) {
+                repo.practiceDirection(settings, direction)
             } else if (practice && topic != null) {
                 repo.practiceSession(settings, topic)
             } else {
-                val session = repo.buildSession(settings, topic, mode)
+                val session = repo.buildSession(settings, topic, mode, only = direction)
                 easierIds += session.easier
                 val batch = session.inBatches && !whole && topic == null && mode == StudyMode.All
                 _state.update { it.copy(batch = batch) }
@@ -207,6 +245,7 @@ class StudyViewModel(
             }
             admit(first)
             if (startWithMore && !cards.hasReady(nowMillis())) admit(nextBatch())
+            if (startAhead && !cards.hasReady(nowMillis())) cards.studyAhead()
             showNext()
             // The first answer shows its word's forms from a large file, and would move once they are read.
             _state.value.entry?.let { deck.answers.inflection(it) }
@@ -230,6 +269,11 @@ class StudyViewModel(
         if (homophones == null && added.any { it.direction == Direction.Listening }) homophones = deck.answers.homophones()
         val heard = added.filter { it.direction == Direction.Listening }.mapNotNull { entries[it.entryId] }
         if (heard.isNotEmpty()) spelledLikeAnother += deck.answers.spelledLikeAnother(heard)
+        val settings = settingsRepo.current()
+        for (card in added) {
+            val entry = entries[card.entryId]?.takeIf { card.direction == Direction.Recognition } ?: continue
+            deck.answers.inContext(entry, settings.region, settings.showOtherRegion)?.let { inContext[entry.id] = it }
+        }
         val shown = added.filter { it.entryId in entries }
         cards.add(shown)
         return shown.size
@@ -239,10 +283,10 @@ class StudyViewModel(
      * The next cards: after a break as many as the daily goal again, or all that is left once the break is
      * over, and otherwise the day's own while there are any ([restOfDay]). Then those past the day's limits,
      * from the same queue in the same order: reviews the daily maximum held back, or else a few new cards.
-     * Empty when the day has nothing more to give.
+     * Empty when the day has nothing more to give, and for a session in one [direction], which leads to the whole one instead.
      */
     private suspend fun nextBatch(): List<CardEntity> {
-        if (practice || topic != null) return emptyList()
+        if (practice || topic != null || direction != null) return emptyList()
         val today = stats.today().first()
         // Fewer answers than the session has counted: a new study day has begun.
         if (today.untouched(mode) || today.reviewedToday < reviewedBefore + _state.value.reviewed) countFrom(today)
@@ -305,11 +349,27 @@ class StudyViewModel(
         }
     }
 
+    /** Counts the day's cards in each direction, or its reviews or new cards in a session of those, and the words to practise in the one [practiceDirection] names. */
+    fun countDirections() {
+        directionsJob?.cancel()
+        directionsJob = viewModelScope.launch {
+            repo.settle()
+            val settings = settingsRepo.current()
+            val cards = listOf(null, Direction.Recognition, Direction.Production).associateWith { repo.sessionSize(settings, it, mode) }
+            _directions.value = DirectionCounts(cards, repo.practiceDirection(settings, practiceDirection(settings)).size)
+        }
+    }
+
+    /** The direction there is practice for: this session's own, or else the harder one, unless it is the only one studied. */
+    fun practiceDirection(settings: Settings): Direction =
+        direction ?: if (settings.directions == StudyDirections.EnglishToFrench) Direction.Recognition else Direction.Production
+
     fun onTyped(text: String) = _state.update { it.copy(typed = text) }
 
     /** Switches between flipping the card and typing the answer, for this session and the next. */
     fun setTyping(on: Boolean) {
         val mode = if (on) AnswerMode.Type else AnswerMode.Flip
+        checking?.cancel()
         _state.update { it.copy(settings = it.settings.copy(answerMode = mode), typed = "") }
         viewModelScope.launch {
             settingsRepo.update { it.copy(answerMode = mode) }
@@ -332,7 +392,7 @@ class StudyViewModel(
         viewModelScope.launch { settingsRepo.update { it.copy(mixEasierWords = on) } }
         if (!on) {
             cards.removeNew(easierIds)
-            _state.update { s -> if (s.card == null) s else s.copy(remaining = cards.left + 1) }
+            _state.update { s -> if (s.card == null) s else s.copy(remaining = cards.left + 1, newLeft = cards.newLeft) }
         }
     }
 
@@ -342,7 +402,8 @@ class StudyViewModel(
         if (s.revealed || s.typed.isBlank()) return
         val entry = s.entry ?: return
         val card = s.card ?: return
-        viewModelScope.launch {
+        checking?.cancel()
+        checking = viewModelScope.launch {
             val checker = AnswerChecker(
                 strictAccents = s.settings.strictAccents,
                 // Dictation asks for the article only when it was heard.
@@ -369,7 +430,8 @@ class StudyViewModel(
                 else -> false
             } && card.direction != Direction.Recognition && entry.type != EntryType.Sentence
             val typedWord = if (another) deck.answers.typedWord(s.typed, entry) else null
-            if (_state.value.card != card || _state.value.revealed) return@launch
+            // The card can change, or its answer be shown, while the first check reads its files.
+            if (_state.value.card != card || _state.value.revealed || _state.value.typed.isBlank()) return@launch
             _state.update { it.copy(answer = result, typedWord = typedWord) }
             if (result.verdict.countsAsRight()) sounds.play(Sound.Correct, s.settings)
             reveal()
@@ -427,7 +489,7 @@ class StudyViewModel(
         val (met, slipped) = cards.words(newWords)
         // « savoir » and « connaître » both missed say it once.
         val told = slipped.mapNotNull { id -> foundPitfalls[id]?.let { id to it } }.distinctBy { (_, it) -> if (it is Pitfall.MixedUp) it.text else it }.toMap()
-        return copy(metWords = met.mapNotNull(entries::get), slippedWords = slipped.mapNotNull(entries::get), pitfalls = told, cardsDone = cards.answered, answeredWords = cards.answeredWords)
+        return copy(metWords = met.mapNotNull(entries::get), slippedWords = slipped.mapNotNull(entries::get), turnedWords = if (practice) emptyList() else cards.askedAnew(newWords).mapNotNull(entries::get), pitfalls = told, cardsDone = cards.answered, answeredWords = cards.answeredWords)
     }
 
     private suspend fun checkGoal() {
@@ -555,7 +617,7 @@ class StudyViewModel(
     private fun pause(change: (StudyUiState) -> StudyUiState) {
         countJob?.cancel()
         _state.update {
-            change(it).copy(loading = false, card = null, entry = null, canUndo = cards.canUndo, remaining = cards.left, counted = null).withWords()
+            change(it).copy(loading = false, card = null, entry = null, canUndo = cards.canUndo, remaining = cards.left, newLeft = cards.newLeft, counted = null).withWords()
         }
         if (ofTheDay) countJob = viewModelScope.launch {
             val today = stats.today().first()
@@ -595,19 +657,41 @@ class StudyViewModel(
                 typedWord = null,
                 intervals = if (practice) emptyMap() else repo.preview(card, settings).mapValues { (_, v) -> v.interval },
                 remaining = cards.left + 1,
+                newLeft = cards.newLeft,
                 canUndo = cards.canUndo,
                 cardToken = token,
                 easier = card.entryId in easierIds && card.state == CardState.New,
                 newWord = card.entryId in newWords && card.state == CardState.New,
                 soundsLike = if (card.direction == Direction.Listening) soundsLike(entry, settings) else null,
                 sameSpelling = card.direction == Direction.Listening && card.entryId in spelledLikeAnother,
+                inContext = if (card.direction == Direction.Recognition) inContext[card.entryId] else null,
             )
         }
-        // A listening card is its sound, so it plays whatever the autoplay setting says.
-        if (card.direction == Direction.Listening || (card.direction == Direction.Recognition && settings.autoplay == Autoplay.WhenShown)) {
-            speak(entry.headwordFor(settings))
-        }
+        cameUnseen = !onScreen
+        if (onScreen) speakQuestion()
         watch(card)
+    }
+
+    private fun speakQuestion() {
+        val s = _state.value
+        val entry = s.entry ?: return
+        // A listening card is its sound, so it plays whatever the autoplay setting says.
+        if (s.card?.direction == Direction.Listening || (s.card?.direction == Direction.Recognition && s.settings.autoplay == Autoplay.WhenShown)) {
+            speak(entry.headwordFor(s.settings))
+        }
+    }
+
+    /**
+     * The page has come on screen or left it. A card can take its turn while the page is away, when its
+     * learning step ends or its word is marked elsewhere, and is read aloud and timed once it can be seen.
+     */
+    fun onScreen(shown: Boolean) {
+        onScreen = shown
+        if (!shown || !cameUnseen) return
+        cameUnseen = false
+        if (_state.value.card == null) return
+        shownAt = clock.now()
+        speakQuestion()
     }
 
     /** The words [entry] could be taken for by ear: with its article, « un marché », only other nouns. */
@@ -630,7 +714,7 @@ class StudyViewModel(
         }
     }
 
-    private fun changed(watched: CardEntity, all: List<CardEntity>, entry: Entry?, note: String?) {
+    private suspend fun changed(watched: CardEntity, all: List<CardEntity>, entry: Entry?, note: String?) {
         val shown = _state.value.card ?: return
         if (shown.entryId != watched.entryId || shown.direction != watched.direction) return
         val id = shown.entryId
@@ -654,6 +738,11 @@ class StudyViewModel(
             showNext()
             return
         }
+        // So was its other direction, and one direction of a word comes a day. That one keeps its steps in this session.
+        if (!practice && repo.answeredOtherWay(latest, all, settings)) {
+            showNext()
+            return
+        }
         entries[id] = entry
         if (note != null) notes[id] = note else notes.remove(id)
         cards.refresh(latest, all)
@@ -666,6 +755,7 @@ class StudyViewModel(
                 typedWord = if (entry != it.entry) null else it.typedWord,
                 intervals = if (latest == shown || practice) it.intervals else repo.preview(latest, settings).mapValues { (_, v) -> v.interval },
                 canUndo = cards.canUndo,
+                newLeft = cards.newLeft,
             )
         }
     }

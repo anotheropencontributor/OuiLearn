@@ -159,16 +159,13 @@ def check_strings(errors: list[tuple[str, str]]) -> None:
 
 # A synonym whose label is meant to differ from the one on its own card, and why.
 OTHER_LABELS: dict[tuple[str, str], str] = {
-    ("bonjour", "allô"): "a greeting between friends in Québec; everyone says it on the phone",
     ("cuisiniere", "poêle"): "Québec's word for the appliance; the card has the frying pan and the stove that heats",
     ("lx-tank-noun", "char"): "said everywhere for the army's char; the card's own label is for the car",
     ("lx-babiller-verb", "jaser"): "said everywhere for babbling; the card's own label is for chatting",
     ("tp-planter", "geler"): "only for a computer; the card is for ice and for being cold",
     ("lx-parking-noun", "stationnement"): "the act of parking has no region, the place is Québec's word",
-    ("fr-citron-vert", "lime"): "Québec's everyday word for the fruit; the card is the tool, a lime everywhere",
     ("lx-cabillaud-noun", "morue"): "in France morue is mostly the salted fish, in Québec it is the fresh one too",
     ("lx-hypotheque-noun", "prêt immobilier"): "France's word for the loan, which Québec calls an hypothèque",
-    ("salut", "allô"): "a greeting between friends in Québec; everyone says it on the phone",
     ("stationnement", "parking"): "France's word beside Québec's, though Québec's media use it",
     ("tp-emploi-du-temps", "horaire"): "in France an horaire is for trains and shops, not for school",
     ("tp-pret-immobilier", "hypothèque"): "in France it is the charge on the home, not the loan",
@@ -268,11 +265,11 @@ def check_decks(errors: list[tuple[str, str]]) -> None:
 
     # Check grammar.json does not duplicate core.json terms (unless it adds elided forms not in forms.json, e.g. puisqu').
     grammar = json.loads((DECK_DIR / "grammar.json").read_text(encoding="utf-8"))
-    # « un » is the article, and the number one has a card of its own.
+    # « un » is the article, and the number one has a card of its own. A word with a `card` says which card teaches it.
     also_a_card = {"un"}
     for g in grammar.get("words", []):
         norm = g["term"].strip().lower().replace("’", "'")
-        if norm in core_terms and not g.get("forms") and norm not in also_a_card:
+        if norm in core_terms and not g.get("forms") and norm not in also_a_card and "card" not in g:
             errors.append(("Grammar duplicate", f"grammar.json duplicates core.json entry « {g['term']} »"))
 
     # Check reading.json English text has no em dashes.
@@ -418,6 +415,18 @@ def check_decks(errors: list[tuple[str, str]]) -> None:
                 errors.append(("CEFR overrides", f"tools/cefr_overrides.tsv:{lineno}: {eid} is {entry.get('level')} in deck, expected {level} (run build_decks.py)"))
 
 
+    # The table of countries agrees with the cards of the nationalities and with the common mistake on their prepositions.
+    import build_countries
+    errors += [("Countries", f"tools/countries.tsv: {fault}") for fault in build_countries.faults(all_entries)]
+    places = next(m for m in json.loads((DECK_DIR / "mistakes.json").read_text(encoding="utf-8"))["mistakes"] if m["id"] == "places")["words"]
+    for row in build_countries.rows():
+        if row["id"] not in places:
+            errors.append(("Countries", f"mistakes.json: {row['id']} is missing from the words of places"))
+
+    # Every question of Small words has one answer among its choices, a reason, and a sentence found nowhere else.
+    import build_small_words
+    errors += [("Small words", f"tools/small_words.tsv: {fault}") for fault in build_small_words.faults()]
+
     # Unlisted entries (tools/unlisted.tsv) must be marked in the decks and kept out of topics.
     unlisted_path = ROOT / "tools/unlisted.tsv"
     if unlisted_path.exists():
@@ -469,6 +478,14 @@ def check_decks(errors: list[tuple[str, str]]) -> None:
             for answer in entry.get("accept", []):
                 if SLANG_MEANING.search(answer):
                     errors.append(("Accepted answers", f"{eid} takes the slang answer « {answer} »; take it out of tools/accepted_answers.tsv"))
+        # A card whose front shows its first example (tools/card_fronts.tsv).
+        import apply_card_fronts
+        fronts = apply_card_fronts.read_list()
+        for message in apply_card_fronts.problems(all_entries, fronts):
+            errors.append(("Card fronts", message))
+        for eid, entry in all_entries.items():
+            if apply_card_fronts.apply(copy.deepcopy(entry), fronts):
+                errors.append(("Card fronts", f"{eid} doesn't show what tools/card_fronts.tsv says on its front (run build_decks.py)"))
         # Every swear word on tools/profanity_terms.txt has to be unlisted, so a rebuilt or bigger deck
         # can't bring one into new cards, levels or partial searches.
         terms_path = ROOT / "tools/profanity_terms.txt"

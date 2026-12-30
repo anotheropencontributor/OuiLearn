@@ -14,6 +14,7 @@ package app.ouilearn.ui.browse
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.room.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
+import app.ouilearn.core.deck.Region
 import app.ouilearn.data.AssetLoader
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
@@ -24,6 +25,7 @@ import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.ui.MainThread
 import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.platform.SpeechEnd
+import app.ouilearn.ui.search.SearchViewModel
 import java.io.File
 import java.nio.file.Files
 import kotlinx.coroutines.Dispatchers
@@ -31,6 +33,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.After
@@ -48,7 +51,7 @@ class BundledSearchTest {
     val main = MainThread()
 
     private lateinit var db: OuiDatabase
-    private lateinit var settings: SettingsRepository
+    private lateinit var prefs: SettingsRepository
     private lateinit var deck: DeckRepository
 
     private object NoSpeech : Speaker {
@@ -74,8 +77,8 @@ class BundledSearchTest {
             .setQueryCoroutineContext(Dispatchers.IO)
             .build()
         val folder = Files.createTempDirectory("ouilearn").toFile().apply { deleteOnExit() }
-        settings = SettingsRepository(PreferenceDataStoreFactory.create(produceFile = { File(folder, "settings.preferences_pb") }))
-        deck = DeckRepository(db, settings, ContentRepository(SourceAssets))
+        prefs = SettingsRepository(PreferenceDataStoreFactory.create(produceFile = { File(folder, "settings.preferences_pb") }))
+        deck = DeckRepository(db, prefs, ContentRepository(SourceAssets))
         deck.installBundledDecks()
         // A search made before these are read is made again with them.
         val _ = deck.search.answers()
@@ -88,7 +91,7 @@ class BundledSearchTest {
     }
 
     private fun search(test: suspend BrowseViewModel.() -> Unit) = runBlocking(Dispatchers.Main) {
-        main.model(BrowseViewModel(deck, MutableStateFlow(true), settings, NoSpeech, StudyRepository(db))).test()
+        main.model(BrowseViewModel(deck, MutableStateFlow(true), prefs, NoSpeech, StudyRepository(db))).test()
     }
 
     private suspend fun BrowseViewModel.results(typed: String): BrowseResults {
@@ -97,6 +100,37 @@ class BundledSearchTest {
     }
 
     private suspend fun BrowseViewModel.found(typed: String): List<String> = results(typed).items.map { it.displayTerm }
+
+    @Test
+    fun theLearnersOwnFrenchComesFirst() {
+        // A page for each region: one that is open makes its list again a moment after the region changes.
+        fun studying(region: Region, test: suspend BrowseViewModel.() -> Unit) {
+            runBlocking { prefs.update { it.copy(region = region) } }
+            search(test)
+        }
+        studying(Region.Quebec) {
+            assertEquals("déjeuner", found("breakfast").first())
+            assertEquals("dépanneur", found("corner store").first())
+            assertEquals("dépanneur", found("convenience store").first())
+            assertEquals("souper", found("dinner").first())
+        }
+        studying(Region.France) {
+            assertEquals("petit-déjeuner", found("breakfast").first())
+            assertEquals("dîner", found("dinner").first())
+        }
+    }
+
+    /** The page of the search puts the point of grammar before the words that only have its letters. */
+    @Test
+    fun theNameOfAPointOfGrammarComesBeforeWordsWithItsLetters() = search {
+        val page = main.model(SearchViewModel(results, ContentRepository(SourceAssets), deck, prefs, flowOf(emptyList()), flowOf(emptyList())))
+        suspend fun pointFirst(typed: String): Boolean {
+            query(typed)
+            return withTimeout(30_000) { page.state.filterNotNull().first { it.query == typed } }.pointsFirst
+        }
+        for (typed in listOf("plus-que-parfait", "plus que parfait", "pluperfect", "if clauses", "reported speech", "questions")) assertTrue(typed, pointFirst(typed))
+        for (typed in listOf("if", "si", "when", "as soon as", "condition", "feelings", "colours", "countries", "sentiments", "villes", "connaitre")) assertFalse(typed, pointFirst(typed))
+    }
 
     @Test
     fun figuresFindTheCardOfTheNumber() = search {
@@ -130,6 +164,22 @@ class BundledSearchTest {
         // What the card shows comes before what it only takes as an answer.
         val shown = found("corner shop")
         assertTrue(shown.indexOf("dépanneur") in 0..<shown.indexOf("épicerie"))
+    }
+
+    @Test
+    fun aCountryComesBeforeTheVerbSpelledLikeItsEnglish() = search {
+        // « Il china » and « il usa ».
+        assertEquals("Chine", found("china").first())
+        assertEquals("États-Unis", found("usa").first())
+        assertEquals("dinde", found("turkey").first())
+        assertEquals("river", found("river").first())
+    }
+
+    @Test
+    fun saintCanBeShort() = search {
+        for (typed in listOf("st laurent", "St-Laurent", "st. laurent", "st. lawrence")) assertEquals(typed, "Saint-Laurent", found(typed).first())
+        assertEquals("Lac-Saint-Jean", found("lac st jean").first())
+        assertEquals("Mont-Saint-Michel", found("mont st michel").first())
     }
 
     @Test
@@ -244,6 +294,16 @@ class BundledSearchTest {
         }
     }
 
+    /** Its card is listed once, in the place the grammar word had. */
+    @Test
+    fun aSmallWordIsFoundByItsCard() = search {
+        for ((typed, word) in listOf("je" to "je", "avec" to "avec", "with" to "avec", "because" to "parce que", "ma" to "mon", "quels" to "quel", "on" to "on", "where" to "où", "sous" to "sous", "tu" to "tu", "ton" to "ton")) {
+            assertEquals(typed, word, found(typed).first().substringBefore(" / "))
+        }
+        assertEquals(1, found("chez").count { it == "chez" })
+        assertTrue("je" in found("je mange"))
+    }
+
     @Test
     fun aFrenchWordThatIsEnglishTooComesFirst() = search {
         for ((typed, word) in listOf("series" to "série", "naive" to "naïf", "genie" to "génie", "scene" to "scène", "consequences" to "conséquence", "bee" to "abeille")) {
@@ -310,5 +370,20 @@ class BundledSearchTest {
         assertTrue("me" in found("from me"))
         // « On a invité » and « il a hérité », on their way.
         for (typed in listOf("on a in", "il a her", "il a", "tu as mangé", "a été mangé")) assertTrue(typed, found(typed).any { it == "avoir" || it == "manger" })
+    }
+
+    /** The card of a small word has its first meaning only, and the word's own page has every use. */
+    @Test
+    fun anotherUseOfASmallWordFindsIt() = search {
+        for ((typed, term) in listOf("which" to "qui", "when" to "où", "yourself" to "vous", "out of" to "sur", "each other" to "nous")) {
+            val word = results(typed).items.filterIsInstance<BrowseItem.Grammar>().map { it.word.term }
+            assertTrue("« $term » for $typed among $word", term in word)
+        }
+        // Listed once where its card is.
+        for (typed in listOf("where", "avec", "whom", "qui")) {
+            val small = results(typed).items.filterIsInstance<BrowseItem.Grammar>().map { it.word.card }
+            assertTrue("$typed: $small", small.none { it in setOf("mot-ou-where", "mot-avec", "mot-qui") })
+        }
+        assertTrue(results("").items.none { it is BrowseItem.Grammar && it.word.card != null })
     }
 }

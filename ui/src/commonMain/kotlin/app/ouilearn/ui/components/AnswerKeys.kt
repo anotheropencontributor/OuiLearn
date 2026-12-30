@@ -46,6 +46,9 @@ private val NUMBER_KEYS = listOf(
     Key.Seven to Key.NumPad7, Key.Eight to Key.NumPad8, Key.Nine to Key.NumPad9,
 )
 
+/** The key of the number pad with the digit of [key] on the number row, from 1 to 9. */
+internal fun padKey(key: Key): Key? = NUMBER_KEYS.firstOrNull { (row, _) -> row == key }?.second
+
 /** Which choice, from 0, a number key from 1 to [count] picks, or null for any other key. */
 fun KeyEvent.choiceNumber(count: Int): Int? {
     if (!isPlainPress()) return null
@@ -59,11 +62,12 @@ fun KeyEvent.isNextKey(): Boolean =
 
 /**
  * Keys for a question answered by picking: while [choosing], 1 to [count] pick a choice, on the
- * number row or the keypad; once answered, Space or Enter go on with [onNext]. A text field with
- * the focus keeps the keys it types.
+ * number row or the keypad; once answered, Space or Enter go on with [onNext]. Where several are
+ * picked before the answer is checked, Enter checks them with [onCheck]. A text field with the focus
+ * keeps the keys it types.
  */
 @Composable
-fun AnswerKeys(count: Int, choosing: Boolean, onChoose: (Int) -> Unit, onNext: (() -> Unit)?, enabled: Boolean = true) {
+fun AnswerKeys(count: Int, choosing: Boolean, onChoose: (Int) -> Unit, onNext: (() -> Unit)?, enabled: Boolean = true, onCheck: (() -> Unit)? = null) {
     // A choice clicked with the mouse, or reached with Tab, keeps the keyboard focus and would take
     // Space and Enter for itself. Once the question is answered, those keys belong to Next.
     val focus = LocalFocusManager.current
@@ -71,7 +75,8 @@ fun AnswerKeys(count: Int, choosing: Boolean, onChoose: (Int) -> Unit, onNext: (
     LaunchedEffect(letGo) { if (letGo) focus.clearFocus() }
     KeyHandler(enabled = enabled) { event ->
         if (choosing) {
-            val picked = event.choiceNumber(count) ?: return@KeyHandler false
+            // Space and Enter have nothing to do yet, but Undo or Listen clicked before would take them, without a frame.
+            val picked = event.choiceNumber(count) ?: return@KeyHandler (count > 0 && event.isNextKey()).also { if (it && event.key != Key.Spacebar) onCheck?.invoke() }
             onChoose(picked)
             true
         } else if (onNext != null && event.isNextKey()) {

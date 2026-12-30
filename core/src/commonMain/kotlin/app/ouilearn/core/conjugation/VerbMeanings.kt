@@ -35,7 +35,7 @@ object VerbSenses {
     private val VERB_MEANING = Regex("""^(to |can\b|must\b|not to )""", RegexOption.IGNORE_CASE)
     private val LABELS = setOf(
         "informal", "very informal", "slang", "coarse", "vulgar", "humorous", "literary", "formal", "old", "dated",
-        "rare", "figurative", "law", "in law", "sport", "climbing", "cosmetics", "wound", "québec", "france", "uk", "us",
+        "rare", "figurative", "law", "in law", "sport", "climbing", "cosmetics", "wound", "québec", "france", "uk", "us", "canada",
     )
 
     /** "(of the sun) to rise": who or what the English is about. */

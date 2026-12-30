@@ -1,6 +1,6 @@
 {
  "id": "sentences",
- "version": 26,
+ "version": 28,
  "name": "OuiLearn sentences from lessons and Common mistakes",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -1525,6 +1525,96 @@
    "unlisted": true
   },
   {
+   "id": "ls-a1-ir-re-verbs-je-finis-a-six-heures",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Je finis à six heures.",
+   "en": [
+    "I finish at six."
+   ],
+   "tags": [
+    "a1-ir-re-verbs"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-ir-re-verbs-j-attends-le-bus",
+   "type": "sentence",
+   "level": "A1",
+   "term": "J'attends le bus.",
+   "en": [
+    "I'm waiting for the bus."
+   ],
+   "notes": "« Attendre » is 'to wait for', so nothing goes between it and « le bus ».",
+   "tags": [
+    "a1-ir-re-verbs"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-ir-re-verbs-vous-prenez-du-sucre",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Vous prenez du sucre ?",
+   "en": [
+    "Do you take sugar?"
+   ],
+   "synonyms": [
+    {
+     "term": "Tu prends du sucre ?"
+    }
+   ],
+   "tags": [
+    "a1-ir-re-verbs"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-ir-re-verbs-ils-viennent-de-montreal",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Ils viennent de Montréal.",
+   "en": [
+    "They come from Montréal."
+   ],
+   "tags": [
+    "a1-ir-re-verbs"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-ir-re-verbs-qu-est-ce-que-tu-dis",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Qu'est-ce que tu dis ?",
+   "en": [
+    "What are you saying?"
+   ],
+   "synonyms": [
+    {
+     "term": "Qu'est-ce que vous dites ?"
+    }
+   ],
+   "tags": [
+    "a1-ir-re-verbs"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-ir-re-verbs-elle-apprend-le-francais",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Elle apprend le français.",
+   "en": [
+    "She's learning French."
+   ],
+   "notes": "« Apprendre » and « comprendre » go like « prendre ».",
+   "tags": [
+    "a1-ir-re-verbs"
+   ],
+   "unlisted": true
+  },
+  {
    "id": "ls-a1-adjectives-il-a-une-petite-maison",
    "type": "sentence",
    "level": "A1",
@@ -1690,6 +1780,84 @@
    ],
    "tags": [
     "a1-days"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-weather-il-fait-beau-aujourd-hui",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Il fait beau aujourd'hui.",
+   "en": [
+    "The weather's nice today."
+   ],
+   "tags": [
+    "a1-weather"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-weather-il-fait-tres-froid-ce-matin",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Il fait très froid ce matin.",
+   "en": [
+    "It's very cold this morning."
+   ],
+   "tags": [
+    "a1-weather"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-weather-il-pleut-depuis-hier",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Il pleut depuis hier.",
+   "en": [
+    "It's been raining since yesterday."
+   ],
+   "tags": [
+    "a1-weather"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-weather-il-neige-en-montagne",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Il neige en montagne.",
+   "en": [
+    "It's snowing in the mountains."
+   ],
+   "tags": [
+    "a1-weather"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-weather-quel-temps-fait-il-a-montreal",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Quel temps fait-il à Montréal ?",
+   "en": [
+    "What's the weather like in Montréal?"
+   ],
+   "tags": [
+    "a1-weather"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-weather-il-y-a-du-soleil",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Il y a du soleil.",
+   "en": [
+    "It's sunny."
+   ],
+   "tags": [
+    "a1-weather"
    ],
    "unlisted": true
   },
@@ -1988,96 +2156,6 @@
    "accept": [
     "I'm looking for Victor Hugo Street."
    ]
-  },
-  {
-   "id": "ls-a1-ir-re-verbs-je-finis-a-six-heures",
-   "type": "sentence",
-   "level": "A1",
-   "term": "Je finis à six heures.",
-   "en": [
-    "I finish at six."
-   ],
-   "tags": [
-    "a1-ir-re-verbs"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-a1-ir-re-verbs-j-attends-le-bus",
-   "type": "sentence",
-   "level": "A1",
-   "term": "J'attends le bus.",
-   "en": [
-    "I'm waiting for the bus."
-   ],
-   "notes": "« Attendre » is 'to wait for', so nothing goes between it and « le bus ».",
-   "tags": [
-    "a1-ir-re-verbs"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-a1-ir-re-verbs-vous-prenez-du-sucre",
-   "type": "sentence",
-   "level": "A1",
-   "term": "Vous prenez du sucre ?",
-   "en": [
-    "Do you take sugar?"
-   ],
-   "synonyms": [
-    {
-     "term": "Tu prends du sucre ?"
-    }
-   ],
-   "tags": [
-    "a1-ir-re-verbs"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-a1-ir-re-verbs-ils-viennent-de-montreal",
-   "type": "sentence",
-   "level": "A1",
-   "term": "Ils viennent de Montréal.",
-   "en": [
-    "They come from Montréal."
-   ],
-   "tags": [
-    "a1-ir-re-verbs"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-a1-ir-re-verbs-qu-est-ce-que-tu-dis",
-   "type": "sentence",
-   "level": "A1",
-   "term": "Qu'est-ce que tu dis ?",
-   "en": [
-    "What are you saying?"
-   ],
-   "synonyms": [
-    {
-     "term": "Qu'est-ce que vous dites ?"
-    }
-   ],
-   "tags": [
-    "a1-ir-re-verbs"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-a1-ir-re-verbs-elle-apprend-le-francais",
-   "type": "sentence",
-   "level": "A1",
-   "term": "Elle apprend le français.",
-   "en": [
-    "She's learning French."
-   ],
-   "notes": "« Apprendre » and « comprendre » go like « prendre ».",
-   "tags": [
-    "a1-ir-re-verbs"
-   ],
-   "unlisted": true
   },
   {
    "id": "ls-a1-home-j-habite-dans-un-appartement",
@@ -2494,84 +2572,6 @@
    "notes": "« Eux » is for men or a mixed group. For women only, it's « elles ».",
    "tags": [
     "a1-moi-toi"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-a1-weather-il-fait-beau-aujourd-hui",
-   "type": "sentence",
-   "level": "A1",
-   "term": "Il fait beau aujourd'hui.",
-   "en": [
-    "The weather's nice today."
-   ],
-   "tags": [
-    "a1-weather"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-a1-weather-il-fait-tres-froid-ce-matin",
-   "type": "sentence",
-   "level": "A1",
-   "term": "Il fait très froid ce matin.",
-   "en": [
-    "It's very cold this morning."
-   ],
-   "tags": [
-    "a1-weather"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-a1-weather-il-pleut-depuis-hier",
-   "type": "sentence",
-   "level": "A1",
-   "term": "Il pleut depuis hier.",
-   "en": [
-    "It's been raining since yesterday."
-   ],
-   "tags": [
-    "a1-weather"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-a1-weather-il-neige-en-montagne",
-   "type": "sentence",
-   "level": "A1",
-   "term": "Il neige en montagne.",
-   "en": [
-    "It's snowing in the mountains."
-   ],
-   "tags": [
-    "a1-weather"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-a1-weather-quel-temps-fait-il-a-montreal",
-   "type": "sentence",
-   "level": "A1",
-   "term": "Quel temps fait-il à Montréal ?",
-   "en": [
-    "What's the weather like in Montréal?"
-   ],
-   "tags": [
-    "a1-weather"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-a1-weather-il-y-a-du-soleil",
-   "type": "sentence",
-   "level": "A1",
-   "term": "Il y a du soleil.",
-   "en": [
-    "It's sunny."
-   ],
-   "tags": [
-    "a1-weather"
    ],
    "unlisted": true
   },
@@ -13135,7 +13135,7 @@
    "level": "C1",
    "term": "Nous avons de bons amis à Québec.",
    "en": [
-    "We have good friends in Quebec City."
+    "We have good friends in Québec City."
    ],
    "synonyms": [
     {
@@ -15672,7 +15672,7 @@
    "level": "C2",
    "term": "Québec, capitale de la province, a été fondée en 1608.",
    "en": [
-    "Quebec City, the capital of the province, was founded in 1608."
+    "Québec City, the capital of the province, was founded in 1608."
    ],
    "synonyms": [
     {

@@ -95,10 +95,10 @@ object ReadingLibrary {
     /**
      * The first text at [level] not yet read, in the suggested order. An everyday text from the
      * other region is there for words the learner's [region] doesn't say, so it waits until the
-     * rest have been read.
+     * rest have been read. Those about culture have a place of their own ([Culture.next]).
      */
     fun next(texts: List<ReadingText>, level: Level, read: Set<String>, region: Region): ReadingText? {
-        val unread = texts.filter { it.level == level && it.id !in read }
+        val unread = texts.filter { it.level == level && it.culture == null && it.id !in read }
         return unread.firstOrNull { suits(it, region) } ?: unread.firstOrNull()
     }
 
@@ -111,7 +111,7 @@ object ReadingLibrary {
     fun mostKnown(texts: List<ReadingText>, level: Level, read: Set<String>, region: Region, known: Map<String, KnownWords>): List<ReadingText> {
         if (!goesByKnownWords(level)) return emptyList()
         fun share(text: ReadingText) = known[text.id]?.share ?: 0f
-        val unread = texts.filter { it.level == level && !it.paged && it.id !in read }
+        val unread = texts.filter { it.level == level && it.culture == null && !it.paged && it.id !in read }
             .sortedWith(compareBy<ReadingText> { !suits(it, region) }.thenByDescending(::share))
         return unread.takeIf { ordered -> ordered.isNotEmpty() && share(ordered.first()) >= ENOUGH }.orEmpty()
     }
@@ -125,12 +125,21 @@ object ReadingLibrary {
     fun suits(text: ReadingText, region: Region): Boolean = text.kind != ReadingKind.Written || text.region == null || text.region == region
 
     /**
+     * The short texts at [level] to listen to, in the suggested order, those not yet in [read] first.
+     * One about the other region than the learner's [region] comes after the rest. Those about culture
+     * have a place of their own ([Culture.next]).
+     */
+    fun toHear(texts: List<ReadingText>, level: Level, read: Set<String>, region: Region): List<ReadingText> =
+        texts.filter { it.level == level && !it.paged && it.culture == null }.sortedWith(compareBy({ it.id in read }, { !suits(it, region) }))
+
+    /**
      * The short texts Today picks from, one for each study day: those at [level] not yet in [read],
      * then those of the next level that has some. With nothing higher left, all of the level's come
-     * round again. A text with pages is a longer sit-down read, which the library offers instead.
+     * round again. A text with pages is a longer sit-down read, which the library offers instead, and
+     * those about culture come only where the learner put them ([Culture.next]).
      */
     fun daily(texts: List<ReadingText>, level: Level, read: Set<String>): List<ReadingText> {
-        val short = texts.filter { !it.paged }
+        val short = texts.filter { !it.paged && it.culture == null }
         val unread = short.filter { it.level >= level && it.id !in read }
         val nearest = unread.minOfOrNull { it.level }
         return unread.filter { it.level == nearest }

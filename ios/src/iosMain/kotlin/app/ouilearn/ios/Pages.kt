@@ -118,6 +118,8 @@ import app.ouilearn.ui.linkedPlace
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.notes.OpenNotes
 import app.ouilearn.ui.pageMaxWidth
+import app.ouilearn.ui.phrasebook.keepLearnTab
+import app.ouilearn.ui.phrasebook.learnTab
 import app.ouilearn.ui.platform.LocalAppServices
 import app.ouilearn.ui.platform.LocalOpenedBackup
 import app.ouilearn.ui.platform.OpenedBackup
@@ -327,6 +329,7 @@ class Page internal constructor(
         override fun open(route: Any) {
             if (route.isLinkedPage && route == this@Page.route) return
             val host = pages.host ?: return
+            pages.stopMovingTiles()
             // SwiftUI can't show a task over a page that still shows a sheet, such as a word's,
             // so the task waits until the sheet has gone.
             if (isTaskRoute(route)) return closePresented { host.open(this@Page, Page(route, pages, linkedPlace(route, linked), this@Page)) }
@@ -374,7 +377,11 @@ class Page internal constructor(
             pages.deliver()
         }
 
-        override fun restart() = pages.host?.restart() ?: Unit
+        override fun restart() {
+            // A backup restored in setup brings its own section.
+            pages.pickedLearnTab = null
+            pages.host?.restart()
+        }
     }
 
     /** The page's view controller, made the first time Swift asks for it. */
@@ -392,6 +399,7 @@ class Page internal constructor(
     /** The page's tab was tapped while showing it: back to its top, as each tab does. */
     fun reselect() {
         reselectTick++
+        pages.stopMovingTiles()
         if (route == SettingsRoute) {
             pages.settingsFolder = null
             pages.settingsResetTick++
@@ -507,9 +515,11 @@ class QuickAction internal constructor(val place: String, val title: String, val
 class Pages internal constructor(private val services: IosContainer) {
     internal var host: PageHost? = null
     private val scope = MainScope()
-    private var learnTab by mutableIntStateOf(0)
+    /** The section of Learn picked since the app opened. Before that it is the stored one, which is still being read when this is made. */
+    internal var pickedLearnTab by mutableStateOf<Int?>(null)
     internal var settingsResetTick by mutableIntStateOf(0)
     internal var settingsFolder by mutableStateOf<String?>(null)
+    private val tilesMoving = mutableStateOf(false)
     private var fresh by mutableIntStateOf(0)
 
     /** One for all pages, so a note stays open beside them from page to page. */
@@ -648,13 +658,18 @@ class Pages internal constructor(private val services: IosContainer) {
         front.closePresented()
         // The tour's card goes along to the tab asked for.
         if (touring) tourPage.intValue = tourPageAbout(tab, tourPage.intValue, tabBarOrder)
+        // Asked for while it shows, Today keeps its tab, and Swift has nothing to say.
+        stopMovingTiles()
         host.showTab(tab)
     }
 
     /** The search with the cursor in its field, over whatever is open, so that going back returns there. */
     private fun openSearch(host: PageHost, front: Page) {
         front.closePresented()
-        if (front.isSearch) front.focusSearch() else host.open(front, Page(SearchRoute, this))
+        if (front.isSearch) front.focusSearch() else {
+            stopMovingTiles()
+            host.open(front, Page(SearchRoute, this))
+        }
     }
 
     /** The same shortcuts from a keyboard, for the keys the menu bar doesn't list, such as ⌘F beside ⌘K. */
@@ -763,6 +778,7 @@ class Pages internal constructor(private val services: IosContainer) {
         // A message is handed over beside its route, so a second one has the same.
         if ((there == route && launch !is Launch.Received) || (there is StudyRoute && route is StudyRoute) || (there is GenderDrillRoute && route == GenderRoute)) return
         front.closePresented {
+            stopMovingTiles()
             if ((there is LookUpRoute && route is LookUpRoute) || (there is RoutineGetRoute && route is RoutineGetRoute)) host.replace(front, Page(route, this)) else host.open(front, Page(route, this))
         }
     }
@@ -813,6 +829,7 @@ class Pages internal constructor(private val services: IosContainer) {
                 services.waitingTexts.remove(next)
             } else if (waits && !movedOpened) {
                 movedOpened = true
+                stopMovingTiles()
                 host.open(page, Page(MovedRoute(), this@Pages))
             }
         }
@@ -868,6 +885,11 @@ class Pages internal constructor(private val services: IosContainer) {
                 )
             }
         }
+    }
+
+    /** Today is left, or its tab was tapped again. Every tab's page stays as it is meanwhile, so Swift says when another one shows. */
+    fun stopMovingTiles() {
+        tilesMoving.value = false
     }
 
     @Composable
@@ -971,7 +993,13 @@ class Pages internal constructor(private val services: IosContainer) {
                 onDispose { setupShows = false }
             }
         }
-        val tabs = TabState(learnTab, { learnTab = it }, settingsResetTick, settingsFolder)
+        // Only Learn follows the settings here, or every page would compose again with each of them.
+        val shown = if (page.route == PhrasebookRoute) pickedLearnTab ?: learnTab(services.settingsState.collectAsState().value) else 0
+        val pickLearnTab = { tab: Int ->
+            pickedLearnTab = tab
+            services.keepLearnTab(tab)
+        }
+        val tabs = TabState(shown, pickLearnTab, settingsResetTick, settingsFolder, tilesMoving = tilesMoving)
         RouteScreen(page.route, page.navigator, tabs)
     }
 

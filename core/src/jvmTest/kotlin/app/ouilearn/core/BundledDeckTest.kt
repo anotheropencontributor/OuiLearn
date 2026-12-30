@@ -27,10 +27,14 @@ import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.LINKS
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.LinkedNoun
+import app.ouilearn.core.deck.LinkedNouns
 import app.ouilearn.core.deck.NounsWithoutUn
 import app.ouilearn.core.deck.PartOfSpeech
 import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.core.deck.Region
+import app.ouilearn.core.deck.Register
+import app.ouilearn.core.deck.near
 import app.ouilearn.core.deck.otherForms
 import app.ouilearn.core.english.EnglishSpelling
 import app.ouilearn.core.english.EnglishVariant
@@ -72,6 +76,37 @@ class BundledDeckTest {
     private val decks = index.map { DeckParser.parse(File(dir, it.file).readText()) }
     private val written = decks.filter { it.id == "core" || it.id == "topics" }.flatMap { it.entries }
     private val all = decks.flatMap { it.entries }
+    /** The rows of tools/countries.tsv, which build_countries.py makes the cards of the countries from. */
+    private val countries = File(dir, "../../../../../tools/countries.tsv").readLines()
+        .filter { it.isNotBlank() && !it.startsWith("#") }.map { it.split('\t') }
+        .map { Country(it[1], it[2], it[3], it[4], it[6].split(";").filter(String::isNotBlank).map { name -> name.substringBefore(':').trim() }) }
+
+    /** The rows of tools/topics/places.tsv, which build_topics.py makes the cards of the places from. */
+    private val places = File(dir, "../../../../../tools/topics/places.tsv").readLines()
+        .filter { it.isNotBlank() && !it.startsWith("#") }.map { it.split('\t') }
+        .map { Place("tp-${it[2]}", it[3], it[5], it[6], it[7]) }
+
+    private class Place(val id: String, val name: String, val gender: String, val where: String, val from: String) {
+        val shown get() = when {
+            gender.isEmpty() -> null
+            gender.endsWith("pl") -> "les $name"
+            foldAccents(name).first().lowercaseChar() in "aeiou" -> "l'$name"
+            gender == "m" -> "le $name"
+            else -> "la $name"
+        }
+    }
+
+    private class Country(val id: String, val name: String, val gender: String, val preposition: String, val otherNames: List<String>) {
+        /** « À Cuba », and « en Israël » and « en Haïti », which have no article either. */
+        val hasArticle = preposition != "à" && id != "israel" && id != "haiti"
+        val shown get() = when {
+            gender.endsWith("pl") -> "les $name"
+            foldAccents(name).first() in "AEIOU" -> "l'$name"
+            gender == "m" -> "le $name"
+            else -> "la $name"
+        }
+    }
+
     private val situations = DeckParser.parseSituations(File(dir, "situations.json").readText())
 
     /**
@@ -109,7 +144,7 @@ class BundledDeckTest {
         // what was written under it without any error.
         val entryKeys = setOf(
             "id", "type", "level", "term", "en", "gender", "pos", "register", "region", "definition", "examples", "variants",
-            "synonyms", "antonyms", "notes", "tags", "uses", "rank", "unlisted", "rare", "feminine", "explicit", "explicitWarning", "explicitAnswers", "accept",
+            "synonyms", "antonyms", "notes", "tags", "uses", "rank", "place", "unlisted", "rare", "feminine", "explicit", "explicitWarning", "explicitAnswers", "accept", "frontExample",
         )
         val exampleKeys = setOf("fr", "en", "region")
         val alternativeKeys = setOf("term", "register", "region", "note", "gender", "card")
@@ -476,6 +511,84 @@ class BundledDeckTest {
         assertEquals("lx-planter-verb", opened("lx-gourer-verb")["se planter"])
     }
 
+    private val cardsById by lazy { all.associateBy { it.id } }
+
+    /** What a tap on [alt] opens on [entry]'s page, when that is a card. */
+    private fun cardBeside(entry: Entry, alt: Alternative): Entry? =
+        (AlternativeCards.opens(alt, entry, candidates(alt.term), emptyMap()) as? AlternativeTarget.Card)?.let { cardsById.getValue(it.id) }
+
+    /** How [id]'s page shows [term], one of its synonyms or opposites. */
+    private fun listed(id: String, term: String): LinkedNoun? {
+        val entry = cardsById.getValue(id)
+        val alt = (entry.variants + entry.synonyms + entry.antonyms).first { it.term == term }
+        return LinkedNouns.shown(alt, entry, cardBeside(entry, alt))
+    }
+
+    @Test
+    fun aNounsPageListsOtherNounsWithTheirArticle() {
+        val shown = mapOf(
+            ("lx-grand-noun" to "petit") to "un petit / une petite",
+            ("lx-hypermarche-noun" to "grande surface") to "une grande surface",
+            ("lx-bon-noun" to "coupon") to "un coupon",
+            // Only the woman, or only the man.
+            ("blonde" to "copine") to "une copine",
+            ("blonde" to "petite amie") to "une petite amie",
+            ("chum" to "petit ami") to "un petit ami",
+            // Another form of the card's word.
+            ("qc-gougounes" to "tongs") to "des tongs",
+            ("tp-paperasse" to "papiers") to "des papiers",
+            ("lx-malchance-noun" to "manque de chance") to "un manque de chance",
+            ("lx-menstruation-noun" to "règles") to "les règles",
+            // Another sense than the card's title.
+            ("fer-a-repasser" to "fer") to "un fer",
+            ("lx-honnetete-noun" to "franchise") to "la franchise",
+            ("tp-especes" to "liquide") to "du liquide",
+            ("lx-ville-noun" to "campagne") to "la campagne",
+            ("lx-passe-partout-noun" to "passe") to "un passe",
+            ("lx-bouquin-noun" to "livre") to "un livre",
+            ("lx-tranquillite-noun" to "calme") to "le calme",
+            ("haute-mer" to "large") to "le large",
+            // Without a card.
+            ("lx-carafe-noun" to "pot à eau") to "un pot à eau",
+            ("lx-guerre-noun" to "paix") to "la paix",
+        )
+        assertEquals(shown, shown.mapValues { (word, _) -> listed(word.first, word.second)?.text })
+        assertEquals(LinkedNoun("l'audace", Gender.Feminine), listed("hardiesse", "audace"), "the article hides the gender")
+        assertEquals(LinkedNoun("l'adresse", Gender.Feminine), listed("lx-habilete-noun", "adresse"), "and so does the one of this sense")
+        assertNull(listed("lx-midi-noun", "minuit"), "its card has no article")
+        assertNull(listed("coloc", "colocataire"), "its card has both genders in one word and no article")
+        assertNull(listed("lx-gagnant-noun", "victorieux"), "its card is the adjective")
+        // On an adjective's page nothing is a noun, whatever the card is.
+        assertNull(listed("lx-grand-adj", "petit"))
+        assertNull(listed("lx-dingue-adj", "cinglé"))
+    }
+
+    /** A noun left bare among others with an article looks like an adjective. The ones here have no article to show. */
+    @Test
+    fun noNounIsListedWithoutItsArticleByMistake() {
+        val bare = mutableSetOf<String>()
+        val used = mutableSetOf<String>()
+        for (entry in all.filter { it.pos == "nom" }) for (alt in entry.variants + entry.synonyms + entry.antonyms) {
+            val card = cardBeside(entry, alt)
+            val noun = LinkedNouns.shown(alt, entry, card)
+            if (noun != null) {
+                assertTrue(noun.text.contains(alt.term, ignoreCase = true), "${entry.id}: ${noun.text}")
+                assertFalse(noun.text.startsWith("de le"), "${entry.id}: ${noun.text}")
+            }
+            if (entry.id to alt.term in LinkedNouns.IN_THIS_SENSE) {
+                if (noun?.text != LinkedNouns.byRule(alt, card)?.text) used += "${entry.id}: ${alt.term}"
+                assertEquals(noun?.text.orEmpty().startsWith("l'"), noun?.gender != null, "${entry.id}: ${alt.term}")
+            }
+            if (card == null && alt.gender == null && alt.term in LinkedNouns.WITHOUT_CARD) used += alt.term
+            if (card != null && alt.term in LinkedNouns.PLURALS_WITH_LES) used += "les ${alt.term}"
+            if (noun == null && card == null) bare += alt.term
+            if (noun == null && card?.pos == "nom" && card.term == alt.term) assertNull(Articles.withArticle(card), "${entry.id}: ${alt.term}")
+        }
+        assertEquals(setOf("COVID-19", "cinquante ans", "la plupart"), bare, "These nouns stand without an article and open no card. Give each its gender where its card is written, or a row in LinkedNouns.WITHOUT_CARD")
+        val rows = LinkedNouns.IN_THIS_SENSE.keys.map { (id, term) -> "$id: $term" } + LinkedNouns.WITHOUT_CARD.keys + LinkedNouns.PLURALS_WITH_LES.map { "les $it" }
+        assertEquals(emptySet(), rows.toSet() - used, "No card needs these rows of LinkedNouns any more")
+    }
+
     private val LABEL = Regex("""\([^)]*\)""")
 
     private val grammarWords by lazy { GrammarWords.parse(File(dir, "grammar.json").readText()) }
@@ -516,7 +629,9 @@ class BundledDeckTest {
             }.map { "${e.id}: ${it.term}" }
         }.toSet()
         val waiting = testResource("waiting-alternatives.txt").decodeToString().lines().filter { it.isNotBlank() && !it.startsWith("#") }.toSet()
-        assertEquals(emptySet(), dead - waiting, "A tap on these does nothing. Give the word a card, name its card in AlternativeLinks.kt, or take it off")
+        // « Le Bélarus » is another name of the country whose page is open, which its note explains.
+        val names = countries.flatMap { country -> country.otherNames.map { "${country.id}: $it" } }.toSet()
+        assertEquals(emptySet(), dead - waiting - names, "A tap on these does nothing. Give the word a card, name its card in AlternativeLinks.kt, or take it off")
         assertEquals(emptySet(), waiting - dead, "These open something now. Remove them from waiting-alternatives.txt")
         // A card that isn't listed opens only from a page that isn't either (« cul » from « faux-cul »).
         val crude = all.filterNot { it.unlisted }.flatMap { e ->
@@ -642,13 +757,16 @@ class BundledDeckTest {
             "fr-chambre-d-hotes: chambre d'hôte", "tp-centre-d-achats: centre d'achat", "porte-cles: porte-clé", "compte-minute: compte-minutes",
         )
         val regional = setOf(
-            "char: caisse", "piasse: balle", "qc-poudrerie: chasse-neige", "qc-tourtiere: tourte à la viande",
+            "char: caisse", "piasse: balle", "qc-poudrerie: chasse-neige", "qc-tourtiere: tourte à la viande", "qc-souffleuse: fraise à neige",
+            "qc-educatrice: éducatrice de jeunes enfants",
             "s-en-mordre-les-doigts: s'en mordre les pouces",
             // The card for « poêle » is the frying pan, « la poêle ».
             "cuisiniere: poêle",
         )
+        // « Le Bélarus » is « la Biélorussie », and « la RDC » is short for its full name.
+        val names = countries.flatMap { country -> country.otherNames.map { "${country.id}: $it" } }
         val found = written.flatMap { e -> e.variants.filter { it.card == null }.map { "${e.id}: ${it.term}" } }.toSet()
-        assertEquals(same + regional, found)
+        assertEquals(same + regional + names, found)
     }
 
     @Test
@@ -673,11 +791,7 @@ class BundledDeckTest {
                 "tp-assemblee-nationale", "tp-senat", "tp-chambre-des-communes", "tp-premier-ministre", "tp-49-3", "tp-moyen-age",
                 "nouvel-an", "saint-valentin", "toussaint", "saint-jean", "mardi-gras", "chandeleur", "aid", "qc-action-de-grace", "pentecote",
                 "coupe-du-monde", "jeux-olympiques",
-                "france", "quebec", "canada", "belgique", "suisse-pays", "luxembourg", "angleterre", "ecosse", "irlande", "royaume-uni",
-                "etats-unis", "allemagne", "espagne", "italie", "portugal", "pays-bas", "grece", "pologne", "russie", "ukraine", "turquie", "japon",
-                "chine", "inde", "mexique", "bresil", "maroc", "algerie", "tunisie", "senegal", "australie", "europe", "afrique", "asie",
-                "amerique",
-            ),
+            ) + countries.filter { it.hasArticle && Articles.isName(it.name) }.map { it.id } + places.filter { it.shown != null && Articles.isName(it.name) }.map { it.id },
             names,
             "A new noun starting with a capital or a number is shown with le, la or l'; add it here if it is a name",
         )
@@ -694,15 +808,62 @@ class BundledDeckTest {
         assertEquals(Verdict.MissingArticle, checker.checkFrench("Noël", noel, Region.France).verdict)
     }
 
+    /** The app takes words from two decks and expressions from the core deck in turn, so each has places of its own, with none missing or shared. */
+    @Test
+    fun everyListedCardHasItsPlaceInTheRecommendedOrder() {
+        for ((core, cards) in decks.flatMap { deck -> deck.entries.map { (deck.id == "core") to it } }.groupBy({ it.first }, { it.second })) {
+            val (listed, others) = cards.partition { !it.unlisted && it.type != EntryType.Sentence }
+            assertEquals(emptyList(), others.filter { it.place != null }.map { it.id })
+            for ((level, atLevel) in listed.groupBy { it.level }) {
+                assertEquals((1..atLevel.size).toList(), atLevel.mapNotNull { it.place }.sorted(), "$level, core $core")
+            }
+        }
+    }
+
+    /** A beginner's first cards name people, food, and places, and no level opens with a country, a rare word, or an informal one. */
+    @Test
+    fun theRecommendedOrderOpensWithUsefulCards() {
+        val a1 = all.filter { it.level == Level.A1 && it.place != null }.partition { it.id.startsWith("lx-") }
+        assertEquals("bonjour", a1.second.filter { it.rank != null }.minBy { it.place!! }.id)
+        assertEquals(listOf("oui", "non", "être", "avoir"), a1.first.sortedBy { it.place }.take(4).map { it.term })
+        for (level in Level.entries) {
+            val opening = all.filter { it.level == level && (it.place ?: Int.MAX_VALUE) <= 100 && it.id.startsWith("lx-") }
+            assertEquals(emptyList(), opening.filter { it.register in setOf(Register.Vulgar, Register.Slang) || it.region != Region.All }.map { it.id }, "$level")
+        }
+    }
+
     /** Ranked core cards come first among new ones, so ranks on the numbers alone would hold « bonjour » back for weeks. */
     @Test
     fun theNumbersTakeTurnsWithTheFirstPhrases() {
-        val first = all.filter { it.level == Level.A1 && it.rank != null && !it.id.startsWith("lx-") }.sortedBy { it.rank }
-        assertEquals((1..first.size).toList(), first.map { it.rank })
+        val ranked = all.filter { it.level == Level.A1 && it.rank != null && !it.id.startsWith("lx-") }.sortedBy { it.rank }
+        assertEquals((1..ranked.size).toList(), ranked.map { it.rank })
+        val first = ranked.take(58)
+        assertEquals(grammarWords.mapNotNull { it.card }.toSet(), ranked.drop(58).map { it.id }.toSet(), "the small words come next")
         val (numbers, phrases) = first.partition { it.pos == PartOfSpeech.Numeral.french }
         assertEquals(numbers, first.filterIndexed { i, _ -> i % 2 == 1 })
         assertEquals(listOf("bonjour", "merci"), phrases.take(2).map { it.id })
         assertEquals((1..20) + (30..100 step 10) + 1000, numbers.map { n -> n.accept.first { it.all(Char::isDigit) }.toInt() })
+    }
+
+    /** A small word's sheet and page lead to its card, and a search for the word finds the card alone. */
+    @Test
+    fun aSmallWordLeadsToTheCardThatTeachesIt() {
+        val taught = grammarWords.filter { it.card != null }.groupBy { it.card }
+        val cards = all.filter { it.id in taught }
+        assertEquals(taught.keys, cards.map { it.id }.toSet<String?>())
+        for (card in cards) {
+            assertEquals(Level.A1 to EntryType.Word, card.level to card.type, card.id)
+            val spellings = taught.getValue(card.id).flatMap { listOf(it.term) + it.forms }
+            assertTrue(card.term.split(" / ").all(spellings::contains), "${card.id} is not $spellings")
+        }
+        val marker = WordMarker(all.map { MarkWord(it.id, it.term, it.en.first(), it.level, it.pos) }, WordForms.parse(File(dir, "forms.json").readText()), GrammarWords.markWords(grammarWords))
+        for ((spelled, id) in listOf("avec" to "mot-avec", "ma" to "mot-mon", "où" to "mot-ou-where", "tu" to "mot-tu", "parce qu'" to "mot-parce-que")) {
+            val word = marker.tappable("$spelled ").first().word
+            assertTrue(word != null && word.grammar && word.card == id, "« $spelled » opens $word")
+            assertTrue(marker.lookup(spelled).entries.any { it.id == id }, spelled)
+        }
+        assertEquals("mot-avec", marker.lookup("avec").entries.first().id, "before the adverb")
+        assertEquals("mot-sous", marker.word("mot-sous")?.id)
     }
 
     @Test
@@ -740,9 +901,52 @@ class BundledDeckTest {
     }
 
     @Test
+    fun everyCountryIsShownWithItsArticle() {
+        val byId = all.associateBy { it.id }
+        assertTrue(countries.size > 200)
+        assertEquals(
+            countries.associate { it.id to it.shown.takeIf { _ -> it.hasArticle } },
+            countries.associate { it.id to Articles.withArticle(byId.getValue(it.id)) },
+        )
+        // « Vient du Sénégal » and « habite au Sénégal » have to agree with « le Sénégal ».
+        for (country in countries) {
+            val examples = byId.getValue(country.id).examples.map { it.fr }
+            assertEquals("Ma cousine habite ${country.preposition} ${country.name}.", examples[1])
+            val from = when (country.preposition) {
+                "au" -> "du "
+                "aux" -> "des "
+                "à la" -> "de la "
+                else -> if (country.shown.startsWith("l'") || country.id == "haiti") "d'" else if (country.name.startsWith("République")) "de la " else "de "
+            }
+            assertEquals("Mon cousin vient $from${country.name}.", examples[0])
+        }
+    }
+
+    @Test
+    fun everyPlaceIsShownWithItsArticle() {
+        val byId = all.associateBy { it.id }
+        assertTrue(places.size > 70)
+        assertEquals(places.associate { it.id to it.shown }, places.associate { it.id to Articles.withArticle(byId.getValue(it.id)) })
+        for (place in places.filter { it.where.isNotEmpty() }) {
+            val examples = byId.getValue(place.id).examples.map { it.fr }
+            assertEquals(listOf("Mon cousin vient ${place.from}.", "Ma cousine habite ${place.where}."), examples, place.id)
+            // « Au Havre » and « du Havre » hold the « Le » of the name.
+            val name = place.name.removePrefix("Le ")
+            assertTrue(place.where.endsWith(name) && place.from.endsWith(name), place.id)
+            // « Dans les », « aux », and « des » go with a plural, and « au » and « du » with a masculine or a « Le ».
+            val plural = place.gender.endsWith("pl")
+            assertEquals(plural, Regex("^(aux|dans les|sur les) ").containsMatchIn(place.where), place.id)
+            if (plural) assertTrue(place.from.startsWith("des "), place.id)
+            if (Regex("^(au|dans le) ").containsMatchIn(place.where)) assertTrue(place.gender == "m" || place.name.startsWith("Le "), place.id)
+            if (place.from.startsWith("du ")) assertTrue(place.gender == "m" || place.name.startsWith("Le "), place.id)
+        }
+    }
+
+    @Test
     fun nounsShownWithTheDefiniteArticleExist() {
         // The longer list has a test of its own, below.
-        val definite = all.filter { Articles.takesDefinite(it) && it.id !in NounsWithoutUn.WITH_LE }
+        val names = (countries.map { it.id } + places.map { it.id }).toSet()
+        val definite = all.filter { Articles.takesDefinite(it) && it.id !in NounsWithoutUn.WITH_LE && it.id !in names }
         val shown = definite.associate { it.id to Articles.withArticle(it) }
         assertEquals(
             mapOf(
@@ -779,41 +983,6 @@ class BundledDeckTest {
                 "fete-des-peres" to "la fête des Pères",
                 "pere-noel" to "le père Noël",
                 "eau-du-robinet" to "l'eau du robinet",
-                "france" to "la France",
-                "quebec" to "le Québec",
-                "canada" to "le Canada",
-                "belgique" to "la Belgique",
-                "suisse-pays" to "la Suisse",
-                "luxembourg" to "le Luxembourg",
-                "angleterre" to "l'Angleterre",
-                "ecosse" to "l'Écosse",
-                "irlande" to "l'Irlande",
-                "royaume-uni" to "le Royaume-Uni",
-                "etats-unis" to "les États-Unis",
-                "allemagne" to "l'Allemagne",
-                "espagne" to "l'Espagne",
-                "italie" to "l'Italie",
-                "portugal" to "le Portugal",
-                "pays-bas" to "les Pays-Bas",
-                "grece" to "la Grèce",
-                "pologne" to "la Pologne",
-                "russie" to "la Russie",
-                "ukraine" to "l'Ukraine",
-                "turquie" to "la Turquie",
-                "japon" to "le Japon",
-                "chine" to "la Chine",
-                "inde" to "l'Inde",
-                "mexique" to "le Mexique",
-                "bresil" to "le Brésil",
-                "maroc" to "le Maroc",
-                "algerie" to "l'Algérie",
-                "tunisie" to "la Tunisie",
-                "senegal" to "le Sénégal",
-                "australie" to "l'Australie",
-                "europe" to "l'Europe",
-                "afrique" to "l'Afrique",
-                "asie" to "l'Asie",
-                "amerique" to "l'Amérique",
                 "lx-nord-noun" to "le nord",
                 "lx-sud-noun" to "le sud",
                 "lx-est-noun" to "l'est",
@@ -998,11 +1167,14 @@ class BundledDeckTest {
         val others = listOf(
             "midi", "minuit", "bâbord", "tribord", "cache-cache", "colin-maillard", "internet", "antan", "berne", "cesse", "confesse",
             "conteste", "encombre", "guise", "main-forte", "partance", "passe-passe", "venant", "verse", "vrac",
-            "Pâques", "Halloween", "Haïti", "Hanoukka",
+            "Pâques", "Halloween", "Hanoukka",
+            "madame", "mademoiselle",
             "amont", "aval", "surnombre", "perpette", "roche-papier-ciseaux", "pierre-feuille-ciseaux",
         )
         val alone = all.filter { Articles.takesNone(it) }
-        assertEquals((months + others).sorted(), alone.map { it.term }.sorted())
+        val countries = countries.filterNot { it.hasArticle }.map { it.name }
+        val towns = places.filter { it.shown == null }.map { it.name }
+        assertEquals((months + others + countries + towns).sorted(), alone.map { it.term }.sorted())
         for (entry in alone) {
             assertEquals(null, Articles.withArticle(entry), entry.id)
             assertFalse(GenderTrainer.asks(entry, Region.France, emptySet()), "${entry.id} in Le or la")
@@ -1025,6 +1197,8 @@ class BundledDeckTest {
             val articles = when (entry.gender) {
                 Gender.Masculine -> listOf("", "un ", "le ", "du ")
                 Gender.Feminine -> listOf("", "une ", "la ", "de la ")
+                // « Le Havre » has its article already.
+                null -> if (Articles.takesNone(entry) && ' ' in entry.term) listOf("") else listOf("", "des ", "les ")
                 else -> listOf("", "des ", "les ")
             }
             for (article in articles + listOf("l'", "de l'").filter { Articles.hidesGender(entry) }) {
@@ -1047,9 +1221,11 @@ class BundledDeckTest {
 
     @Test
     fun noWordIsInTwoDecks() {
-        // « Le Japon » is the country, « un japon » its porcelain.
+        // « Le Japon » is the country, « un japon » its porcelain, as « une grenade » is no island and « une manche » no sea.
+        val names = (countries.map { it.id } + places.map { it.id }).toSet()
         // « Écœurant » is sickening everywhere, and high praise in Québec: a card for each, linked in differences.json.
-        val byTerm = all.filter { it.type == EntryType.Word && it.id != "lx-japon-noun" && it.id != "qc-ecoeurant" }
+        // So are « un box », a stall, and « la box », the router, and « une lime », a file and the fruit.
+        val byTerm = all.filter { it.type == EntryType.Word && it.id !in names && it.id !in setOf("qc-ecoeurant", "box-internet", "qc-lime") }
             .groupBy { "${it.term.lowercase()}|${it.pos}" }.filterValues { it.size > 1 }
         assertTrue(byTerm.isEmpty(), "Same word in several entries: ${byTerm.values.map { g -> g.map { it.id } }}")
     }
@@ -1079,7 +1255,7 @@ class BundledDeckTest {
         val repeats = decks.first { it.id == "topics" }.entries
             .flatMap { e ->
                 keys(e.term).mapNotNull { k ->
-                    core[k]?.takeIf { it.pos == null || e.pos == null || it.pos == e.pos }?.let { "${e.id} = ${it.id}" }
+                    core[k]?.takeIf { it.pos == null || e.pos == null || it.pos == e.pos }?.takeIf { Articles.isName(it.term) == Articles.isName(e.term) }?.let { "${e.id} = ${it.id}" }
                 }
             }
         assertTrue(repeats.isEmpty(), "Topic cards that repeat a core entry: $repeats")
@@ -1270,6 +1446,17 @@ class BundledDeckTest {
         }
     }
 
+    /** **What would you say?** asks about these, so each level needs enough for a different one each time. */
+    @Test
+    fun everyLevelHasSituationsNearIt() {
+        val pool = situations.associateWith { s -> written.filter { s.id in it.uses } }
+        for (level in Level.entries) assertTrue(pool.near(level, least = 2).size >= 10, "$level: ${pool.near(level, least = 2).map { it.id }}")
+        assertTrue(pool.near(Level.C1, least = 2).none { it.id == "greet" || it.id == "goodbye" })
+        assertTrue(pool.near(Level.A1, least = 2).none { it.id == "concede" })
+        val greetings = pool.filterKeys { it.id == "greet" }
+        assertTrue(greetings.near(Level.C2, least = 2) == greetings.keys)
+    }
+
     @Test
     fun everySituationIsInAFolder() {
         val groups = DeckParser.parseSituationList(File(dir, "situations.json").readText()).groups
@@ -1392,8 +1579,23 @@ class BundledDeckTest {
         }
         assertTrue(changed.isEmpty(), "put « » around the French: $changed")
     }
+
+    /** "Draught (UK), draft (US)" would read "draft (UK), draft (US)" in American spelling: one word that is only spelt two ways is given once. */
+    @Test
+    fun aMeaningNeverGivesOneWordTwiceInAnySpelling() {
+        val repeated = all.flatMap { entry ->
+            entry.en.flatMap { meaning ->
+                EnglishVariant.entries.map { EnglishSpelling.convert(meaning, it) }.filter { shown ->
+                    val words = shown.replace(IN_BRACKETS, "").split(',').map { it.trim() }
+                    words.distinct().size < words.size
+                }
+            }.map { "${entry.id}: $it" }
+        }
+        assertTrue(repeated.isEmpty(), "give the word once: $repeated")
+    }
 }
 
+private val IN_BRACKETS = Regex("\\([^()]*\\)")
 private val LEADING_LABEL = Regex("^\\(([^()]*)\\)")
 private val NAMED_BEFORE_COLON = Regex("\\(([^():]*):")
 private const val MISTAKE = "mistake:"

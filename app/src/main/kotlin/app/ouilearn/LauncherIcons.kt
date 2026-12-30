@@ -15,6 +15,8 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
+import app.ouilearn.ui.AppLanguage
+import app.ouilearn.ui.now
 import app.ouilearn.ui.platform.LauncherIcon
 import app.ouilearn.ui.platform.LauncherIcons
 
@@ -48,7 +50,7 @@ class AndroidLauncherIcons(private val context: Context) : LauncherIcons {
         }
         // The long-press shortcuts belong to the icon they were published under, and Android drops them
         // with it. Publishing them again puts them under the new one without waiting for the next start.
-        Shortcuts.publish(context)
+        Shortcuts.publish(AppLanguage.now(context))
     }
 
     private fun enabled(icon: LauncherIcon): Boolean =

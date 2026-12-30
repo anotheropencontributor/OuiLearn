@@ -26,6 +26,7 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
+import app.ouilearn.data.Settings
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.BarTitle
 import app.ouilearn.ui.components.ChangingContent
@@ -41,6 +42,7 @@ import app.ouilearn.ui.components.sideStep
 import app.ouilearn.ui.components.sideSwipe
 import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.lessons.LessonsList
+import app.ouilearn.ui.platform.AppServices
 import app.ouilearn.ui.reading.ReadingList
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.nav_phrasebook
@@ -51,6 +53,7 @@ import app.ouilearn.ui.theme.LocalAnimationSpeed
 import app.ouilearn.ui.theme.LocalAnimations
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -63,6 +66,7 @@ fun PhrasebookScreen(
     onOpenLesson: (String) -> Unit,
     onOpenReading: (String) -> Unit = {},
     onAddReading: () -> Unit = {},
+    onCulture: () -> Unit = {},
     tab: Int = 0,
     onTab: (Int) -> Unit = {},
 ) {
@@ -103,22 +107,34 @@ fun PhrasebookScreen(
                 .fillMaxSize(),
         ) { shown ->
             // Each list keeps its place and its level while another one is shown.
-            stateHolder.SaveableStateProvider("learn-$shown") {
+            stateHolder.SaveableStateProvider("learn-${LearnSection.entries[shown].name}") {
             when (LearnSection.entries[shown]) {
+                LearnSection.Practice -> PracticeList(onSearch, onOpen, onOpenLink, contentPadding = listPadding())
                 LearnSection.Lessons -> LessonsList(onSearch, onOpen = onOpenLesson, contentPadding = listPadding(), modifier = Modifier.fillMaxSize())
-                LearnSection.Reading -> ReadingList(onSearch, onOpen = onOpenReading, contentPadding = listPadding(), modifier = Modifier.fillMaxSize(), onAdd = onAddReading)
-                LearnSection.Practice -> PracticeList(onOpen, onOpenLink, contentPadding = listPadding())
+                LearnSection.Reading -> ReadingList(onSearch, onOpen = onOpenReading, contentPadding = listPadding(), modifier = Modifier.fillMaxSize(), onAdd = onAddReading, onCulture = onCulture)
             }
             }
         }
     }
 }
 
-/** The Learn tab's own sections, in the order they are shown. [PhrasebookScreen]'s `tab` is the ordinal. */
+/**
+ * The Learn tab's own sections, in the order they are shown. [PhrasebookScreen]'s `tab` is the ordinal. The
+ * one opened last is stored by its name, which never changes.
+ */
 enum class LearnSection(val label: StringResource, val icon: ImageVector, val info: FeatureInfo) {
+    Practice(Res.string.sayit_tab_practice, Icons.Outlined.FitnessCenter, FeatureInfo.Practice),
     Lessons(Res.string.sayit_tab_lessons, Icons.Outlined.School, FeatureInfo.Lessons),
     Reading(Res.string.sayit_tab_reading, Icons.Outlined.AutoStories, FeatureInfo.Reading),
-    Practice(Res.string.sayit_tab_practice, Icons.Outlined.FitnessCenter, FeatureInfo.Practice),
+}
+
+/** The section Learn was left on, also before the app was closed, or its first. */
+fun learnTab(settings: Settings?): Int = LearnSection.entries.firstOrNull { it.name == settings?.learnSection }?.ordinal ?: 0
+
+/** Has Learn open on this section again. */
+fun AppServices.keepLearnTab(tab: Int) {
+    val name = LearnSection.entries[tab].name
+    scope.launch { settings.update { it.copy(learnSection = name) } }
 }
 
 /** Learn's sections as a connected button group, read out as tabs. */

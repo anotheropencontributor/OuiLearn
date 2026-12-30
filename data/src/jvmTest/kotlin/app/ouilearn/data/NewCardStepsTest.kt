@@ -58,7 +58,7 @@ class NewCardStepsTest {
     private suspend fun atOnce(scope: StudyScope, part: Int, directions: List<String>) = db.cards().fresh(
         directions = directions, levels = scope.levels, types = scope.types, regions = scope.regions, region = scope.region, decks = scope.decks,
         topics = scope.topics, topic = null, startLevel = scope.startLevel, among = AMONG_LEVELS, near = Level.entries.map { it.name },
-        staggered = scope.staggered, dayStart = today, dayEnd = today + day, random = false, part = part, limit = 10_000, sentences = scope.sentences,
+        staggered = scope.staggered, dayStart = today, dayEnd = today + day, random = false, recommended = true, part = part, limit = 10_000, sentences = scope.sentences,
     )
 
     @Test
@@ -91,7 +91,7 @@ class NewCardStepsTest {
             val all = atOnce(scope, part, directions)
             if (all.isNotEmpty() && Direction.Recognition.name !in directions && scope.staggered) met++
             for (limit in listOf(1, 3, 15, 60, 1000)) {
-                val some = db.cards().fresh(scope, today, today + day, limit, random = false, part = part, directions = directions)
+                val some = db.cards().fresh(scope, today, today + day, limit, NewCardOrder.ByLevel, part = part, directions = directions)
                 assertEquals("$limit of ${scope.levels} from ${scope.startLevel}, part $part, $directions", all.take(limit), some)
             }
         }
@@ -103,7 +103,7 @@ class NewCardStepsTest {
         add("frequency", entry("lx-a1", Level.A1, rank = 9), entry("lx-a2", Level.A2, rank = 8), entry("lx-c1", Level.C1, rank = 1))
         change("lx-c1", Direction.Production) { it.copy(priority = 1) }
         val scope = StudyScope(Settings(directions = StudyDirections.Both, staggerDirections = false))
-        val first = db.cards().fresh(scope, today, today + day, limit = 4, random = false, part = PART_WORDS)
+        val first = db.cards().fresh(scope, today, today + day, limit = 4, order = NewCardOrder.ByLevel, part = PART_WORDS)
         assertEquals(listOf("lx-c1", "lx-a1", "lx-a1", "lx-a2"), first.map { it.entryId })
     }
 

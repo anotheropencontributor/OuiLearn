@@ -68,7 +68,6 @@ import app.ouilearn.ui.res.mistake_rule
 import app.ouilearn.ui.res.phrase_another_round
 import app.ouilearn.ui.res.phrase_results_all_right
 import app.ouilearn.ui.res.report_title_question
-import app.ouilearn.ui.res.round_comes_back_here
 import app.ouilearn.ui.res.round_first_try
 import app.ouilearn.ui.res.round_question_of
 import kotlin.random.Random
@@ -133,6 +132,7 @@ fun PointPracticeScreen(id: String, onBack: () -> Unit, onOpenMistake: (String) 
                 RoundOverview(stringResource(Res.string.round_question_of, turns.index + 1, turns.length), progress = turns.index.toFloat() / turns.length)
             } },
             halves = true,
+            pairs = turns.done,
         ) {
             val at = turns.current
             if (at == null) {
@@ -189,7 +189,7 @@ fun PointPracticeScreen(id: String, onBack: () -> Unit, onOpenMistake: (String) 
                     haptics = chosen.haptics,
                     strictAccents = chosen.strictAccents,
                     repeat = turns.isRepeat,
-                    rule = RuleLink(stringResource(Res.string.mistake_rule), stringResource(Res.string.round_comes_back_here)) { onOpenMistake(question.mistake.id) },
+                    rule = RuleLink(stringResource(Res.string.mistake_rule)) { onOpenMistake(question.mistake.id) },
                     onAnswered = answered,
                     onOverruled = overruled,
                     onNext = next,
@@ -201,7 +201,7 @@ fun PointPracticeScreen(id: String, onBack: () -> Unit, onOpenMistake: (String) 
                     streak = 0,
                     repeat = turns.isRepeat,
                     typedGap = Lessons.typesGap(question.exercise, question.lesson.level, chosen.lessonTypedGaps),
-                    rule = RuleLink(stringResource(Res.string.mistake_rule), stringResource(Res.string.round_comes_back_here)) { onOpenLesson(question.lesson.id) },
+                    rule = RuleLink(stringResource(Res.string.mistake_rule)) { onOpenLesson(question.lesson.id) },
                     onAnswered = answered,
                     onOverruled = overruled,
                     onNext = next,

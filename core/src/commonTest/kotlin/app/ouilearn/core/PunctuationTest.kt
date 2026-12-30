@@ -99,6 +99,12 @@ class PunctuationTest {
     }
 
     @Test
+    fun frenchQuotedInEnglishStaysWithItsQuotationMarks() {
+        assertEquals("«\u00A0un score honorable\u00A0»: ‘a decent score’", Punctuation.english("« un score honorable »: 'a decent score'"))
+        assertEquals("Is it 10:30? Yes; it’s late.", Punctuation.english("Is it 10:30? Yes; it's late."))
+    }
+
+    @Test
     fun aSlashBetweenSingleWordsHasNoSpaces() {
         assertEquals("ami/amie", Punctuation.slashes("ami / amie"))
         assertEquals("auteur/autrice (auteure)", Punctuation.slashes("auteur / autrice (auteure)"))

@@ -55,13 +55,22 @@ from Tue | lesson | a2-weekend | Tell what you did
 - Words of a topic: `Tue Thu | topic | food | 10`. The number is words, 5 to 20.
 - One lesson: `from Tue | lesson | a2-went | Say where you went`.
 - One text: `from Thu | text | cabane-a-sucre | À la cabane à sucre`.
+- Any text about culture: `Fri | culture | 1`. Texts, 1 or 2. Each student gets one at their level. To choose which, use `text` with one that says “about culture” in the list.
 - A text of the teacher's own: `from Thu | my text | Une fin de semaine à Québec`. Use this only for a text the teacher says they have added to OuiLearn, with exactly the title they give. Don't ask about it if they haven't mentioned one.
 - Noun genders: `Tue Thu | le or la | 10`. Right answers, 5 to 30.
 - Expressions and idioms: `Tue | expressions | 10`. Right answers, 5 to 20.
 - Constructions, such as *avoir beau*: `Tue | constructions | 10`. Right answers, 5 to 20.
 - Linking words: `Tue | linking words | 10`. Right answers, 5 to 20.
+- Small words, such as *y* and *en* or the order of pronouns: `Mon Wed | small words | y-en | 10`. The name in the middle is a group from the list below. Without it, `Mon Wed | small words | 10`, any group counts. Right answers, 5 to 30.
+- Any lesson: `Mon | lessons | 1`. Lessons, 1 or 2. Each student does the next one for their level.
+- Any text: `Sat | texts | 1`. Texts, 1 or 2. Each student gets one at their level.
+- New cards: `every day | new words`. Flashcards already include them, so this is only for a course that asks for new cards each day. The student's own setting says how many, so there is no number.
 - Common mistakes: `Wed | common mistakes | 1`. Rounds, 1 or 2.
-- Phrases for situations: `Wed | situations | 3`. Phrases, 1 to 5.
+- Phrases for situations, which the app calls **What to say**: `Wed | situations | 3`. Phrases, 1 to 5.
+
+The amounts above suit most classes. The app takes higher ones too, so go over them only if the teacher asks.
+
+Steps for small words and culture, texts that say “about culture”, and the topics `countries` and `places` need OuiLearn 2.3.0 or later. An earlier version can't read a line it doesn't know, so if you use one, tell the teacher after the block that students should update first.
 
 The title after a lesson or a text is there for people to read. The app goes by the name before it.
 

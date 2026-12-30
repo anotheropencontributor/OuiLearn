@@ -50,6 +50,7 @@ import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
+import app.ouilearn.core.smallwords.WordGroup
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.data.Settings
 import app.ouilearn.ui.components.BarButton
@@ -71,6 +72,7 @@ import app.ouilearn.ui.platform.dayName
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_close
 import app.ouilearn.ui.res.routine_about_answers
+import app.ouilearn.ui.res.routine_about_culture
 import app.ouilearn.ui.res.routine_about_lesson
 import app.ouilearn.ui.res.routine_about_lessons
 import app.ouilearn.ui.res.routine_about_phrases
@@ -80,8 +82,11 @@ import app.ouilearn.ui.res.routine_about_text
 import app.ouilearn.ui.res.routine_about_text_check
 import app.ouilearn.ui.res.routine_about_texts
 import app.ouilearn.ui.res.routine_about_topic
+import app.ouilearn.ui.res.routine_about_words
 import app.ouilearn.ui.res.routine_all_tenses
 import app.ouilearn.ui.res.routine_all_tenses_detail
+import app.ouilearn.ui.res.routine_all_words
+import app.ouilearn.ui.res.routine_all_words_detail
 import app.ouilearn.ui.res.routine_cards_hint
 import app.ouilearn.ui.res.routine_change
 import app.ouilearn.ui.res.routine_days
@@ -97,6 +102,8 @@ import app.ouilearn.ui.res.routine_label_phrases
 import app.ouilearn.ui.res.routine_label_rounds
 import app.ouilearn.ui.res.routine_label_words
 import app.ouilearn.ui.res.routine_lesson_finished
+import app.ouilearn.ui.res.routine_open_lesson
+import app.ouilearn.ui.res.routine_open_text
 import app.ouilearn.ui.res.routine_right_away
 import app.ouilearn.ui.res.routine_step_in
 import app.ouilearn.ui.res.routine_step_in_unnamed
@@ -112,18 +119,21 @@ import app.ouilearn.ui.res.routine_week_again_lesson
 import app.ouilearn.ui.res.routine_week_again_text
 import app.ouilearn.ui.res.routine_week_cards
 import app.ouilearn.ui.res.routine_week_first_none
+import app.ouilearn.ui.res.routine_words
 import app.ouilearn.ui.res.settings_daily_goal
 import app.ouilearn.ui.res.settings_new_per_day
 import app.ouilearn.ui.res.today_lesson
 import app.ouilearn.ui.res.today_text
+import app.ouilearn.ui.smallwords.help
+import app.ouilearn.ui.smallwords.title
 import app.ouilearn.ui.theme.Spacing
 import kotlinx.datetime.DayOfWeek
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
-/** One step of the routine, or of a [week] that is kept: what it asks for, how much of it, and what counts. */
+/** One step of the routine, or of a [week] that is kept: what it asks for, how much of it, and what counts. [onOpen] opens its lesson or text. */
 @Composable
-fun RoutineStepScreen(start: RoutineStep, onBack: () -> Unit, week: WeekOf? = null) {
+fun RoutineStepScreen(start: RoutineStep, onBack: () -> Unit, week: WeekOf? = null, onOpen: (RoutineStep) -> Unit) {
     val vm = routineViewModel(week)
     // Choosing another tense or lesson makes it another step, on the same page.
     var key by rememberSaveable { mutableStateOf(start.key) }
@@ -162,7 +172,7 @@ fun RoutineStepScreen(start: RoutineStep, onBack: () -> Unit, week: WeekOf? = nu
                 verticalArrangement = Arrangement.spacedBy(Spacing.xl),
             ) {
                 Quiet(stepPlace(s.routine.name, week))
-                StepParts(s, step, vm, inPanel = false) { picking = true }
+                StepParts(s, step, vm, inPanel = false, onOpen) { picking = true }
             }
         }
     }
@@ -178,7 +188,7 @@ private fun stepPlace(name: String?, week: WeekOf?): String = when {
 
 /** The step that is open beside the routine on a wide page. */
 @Composable
-internal fun StepPanel(s: Settings, step: RoutineStep, vm: RoutineViewModel, onPick: () -> Unit, onClose: () -> Unit) {
+internal fun StepPanel(s: Settings, step: RoutineStep, vm: RoutineViewModel, onOpen: (RoutineStep) -> Unit, onPick: () -> Unit, onClose: () -> Unit) {
     val notes = LocalOpenNotes.current
     val title = stepTitle(s, step)
     Panel(Modifier.fillMaxWidth().semantics { paneTitle = title }) {
@@ -195,7 +205,7 @@ internal fun StepPanel(s: Settings, step: RoutineStep, vm: RoutineViewModel, onP
                 Tip(close) { IconButton(onClick = onClose) { Icon(Icons.Outlined.Close, contentDescription = close) } }
             }
             vm.week?.let { Quiet(stepPlace(s.routine.name, it)) }
-            StepParts(s, step, vm, inPanel = true, onPick)
+            StepParts(s, step, vm, inPanel = true, onOpen, onPick)
         }
     }
 }
@@ -225,7 +235,7 @@ private fun stepTitle(s: Settings, step: RoutineStep): String =
     stepName(step, rememberNamed(Routine(items = listOf(itemOf(s, step)))).orEmpty().mapValues { it.value.title }).title
 
 @Composable
-private fun StepParts(s: Settings, step: RoutineStep, vm: RoutineViewModel, inPanel: Boolean, onPick: () -> Unit) {
+private fun StepParts(s: Settings, step: RoutineStep, vm: RoutineViewModel, inPanel: Boolean, onOpen: (RoutineStep) -> Unit, onPick: () -> Unit) {
     val done by vm.done.collectAsStateWithLifecycle()
     val today by vm.today.collectAsStateWithLifecycle()
     // What was just taken out keeps its numbers and days too, or they would jump back to where they began.
@@ -233,8 +243,8 @@ private fun StepParts(s: Settings, step: RoutineStep, vm: RoutineViewModel, inPa
     val there = s.routine.items.any { it.step == step }
     val (item, days) = last[0]?.takeUnless { there } ?: itemOf(s, step).let { it to s.routine.daysOf(it) }.also { last[0] = it }
     val named = rememberNamed(Routine(items = listOf(item)))
-    if (step.kind == RoutineKind.Conjugation || step.kind.needsOf) {
-        What(step, named?.get(step), finished = vm.week == null && done?.let { step in it && !item.again } == true, inPanel, onChange = onPick)
+    if (step.kind.takesOf || step.kind.needsOf) {
+        What(step, named?.get(step), finished = vm.week == null && done?.let { step in it && !item.again } == true, inPanel, onOpen = { onOpen(step) }, onChange = onPick)
     }
     // The daily goal and the new cards a day are the learner's own, whatever the week.
     val theirs = vm.week != null && step.kind.linked
@@ -298,14 +308,18 @@ private fun DaysPart(title: StringResource, reset: StringResource?, onReset: () 
     }
 }
 
-/** The tense, topic, lesson, or text of [step], and **Change**. */
+/** The tense, group of small words, topic, lesson, or text of [step], and **Change**. A lesson or text can be opened from here too. */
 @Composable
-private fun What(step: RoutineStep, named: Named?, finished: Boolean, inPanel: Boolean, onChange: () -> Unit) {
+private fun What(step: RoutineStep, named: Named?, finished: Boolean, inPanel: Boolean, onOpen: () -> Unit, onChange: () -> Unit) {
     val lesson = step.kind == RoutineKind.NamedLesson
     val (heading, title, detail) = when (step.kind) {
         RoutineKind.Conjugation -> {
             val tense = VerbTense.entries.firstOrNull { it.name == step.of }
             Triple(Res.string.routine_tense, tense?.let { tenseLabel(it) } ?: stringResource(Res.string.routine_all_tenses), if (tense == null) stringResource(Res.string.routine_all_tenses_detail) else tenseHint(tense)?.let { detailLine(it) })
+        }
+        RoutineKind.SmallWords -> {
+            val group = WordGroup.of(step.of)
+            Triple(Res.string.routine_words, stringResource(group?.title ?: Res.string.routine_all_words), stringResource(group?.help ?: Res.string.routine_all_words_detail))
         }
         RoutineKind.Topic -> Triple(Res.string.routine_topic, named?.title ?: kindLabel(step.kind), null)
         else -> Triple(
@@ -325,12 +339,18 @@ private fun What(step: RoutineStep, named: Named?, finished: Boolean, inPanel: B
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
         GroupHeading(stringResource(heading))
         Part(inPanel) {
-            Row(Modifier.padding(start = Spacing.l, end = Spacing.xs, top = Spacing.m, bottom = Spacing.m), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text(title, style = MaterialTheme.typography.titleMedium)
-                    if (detail != null) Quiet(detail)
+            Column {
+                Row(Modifier.padding(start = Spacing.l, end = Spacing.xs, top = Spacing.m, bottom = Spacing.m), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(title, style = MaterialTheme.typography.titleMedium)
+                        if (detail != null) Quiet(detail)
+                    }
+                    TextButton(onClick = onChange, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.routine_change)) }
                 }
-                TextButton(onClick = onChange, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.routine_change)) }
+                // A text whose name isn't known is gone, such as one of the learner's own that was deleted.
+                if (step.kind.named && named != null) {
+                    PaleButton(stringResource(if (lesson) Res.string.routine_open_lesson else Res.string.routine_open_text), Modifier.padding(start = Spacing.l, end = Spacing.l, bottom = Spacing.l), onClick = onOpen)
+                }
             }
         }
     }
@@ -343,7 +363,7 @@ private fun amountLabel(kind: RoutineKind): String = when (kind) {
     RoutineKind.Topic -> stringResource(Res.string.routine_label_words)
     RoutineKind.Mistakes -> stringResource(Res.string.routine_label_rounds)
     RoutineKind.Situations -> stringResource(Res.string.routine_label_phrases)
-    RoutineKind.Lessons, RoutineKind.Readings, RoutineKind.NamedLesson, RoutineKind.NamedText -> kindLabel(kind)
+    RoutineKind.Lessons, RoutineKind.Readings, RoutineKind.Culture, RoutineKind.NamedLesson, RoutineKind.NamedText -> kindLabel(kind)
     else -> stringResource(Res.string.routine_label_answers)
 }
 
@@ -351,10 +371,12 @@ private fun amountLabel(kind: RoutineKind): String = when (kind) {
 private fun about(step: RoutineStep, marksTexts: Boolean): StringResource = when (step.kind) {
     RoutineKind.Reviews, RoutineKind.NewWords -> Res.string.routine_cards_hint
     RoutineKind.Conjugation -> if (step.of == null) Res.string.routine_about_answers else Res.string.routine_about_tense
+    RoutineKind.SmallWords -> if (step.of == null) Res.string.routine_about_answers else Res.string.routine_about_words
     RoutineKind.LeOuLa, RoutineKind.Expressions, RoutineKind.Constructions, RoutineKind.LinkingWords -> Res.string.routine_about_answers
     RoutineKind.Topic -> Res.string.routine_about_topic
     RoutineKind.Lessons -> Res.string.routine_about_lessons
     RoutineKind.Readings -> Res.string.routine_about_texts
+    RoutineKind.Culture -> Res.string.routine_about_culture
     RoutineKind.Mistakes -> Res.string.routine_about_rounds
     RoutineKind.Situations -> Res.string.routine_about_phrases
     RoutineKind.NamedLesson -> Res.string.routine_about_lesson

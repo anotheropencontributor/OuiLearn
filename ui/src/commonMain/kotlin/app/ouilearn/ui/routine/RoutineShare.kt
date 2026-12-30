@@ -36,17 +36,23 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.reading.OwnTextForm
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineCode
+import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.text.VerbTense
+import app.ouilearn.ui.about.SOURCE_URL
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.MessageHost
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.SideBySideOrStacked
+import app.ouilearn.ui.components.fillPage
+import app.ouilearn.ui.components.fillsPage
+import app.ouilearn.ui.components.pageFootRoom
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.selectableTextStop
 import app.ouilearn.ui.components.tenseLabel
+import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.platform.rememberShareText
 import app.ouilearn.ui.platform.setText
@@ -60,15 +66,19 @@ import app.ouilearn.ui.res.routine_share
 import app.ouilearn.ui.res.routine_share_body
 import app.ouilearn.ui.res.routine_share_copied
 import app.ouilearn.ui.res.routine_share_copy
+import app.ouilearn.ui.res.routine_share_get
 import app.ouilearn.ui.res.routine_share_how
 import app.ouilearn.ui.res.routine_share_long
 import app.ouilearn.ui.res.routine_share_none
 import app.ouilearn.ui.res.routine_share_privacy
+import app.ouilearn.ui.res.routine_share_since
 import app.ouilearn.ui.res.routine_share_texts
 import app.ouilearn.ui.res.routine_share_unnamed
 import app.ouilearn.ui.res.share_send
+import app.ouilearn.ui.res.words_link
 import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -100,6 +110,7 @@ private fun shareMessage(whole: Routine): ShareMessage? {
             RoutineKind.NamedLesson -> stringResource(Res.string.routine_line_lesson, title)
             RoutineKind.NamedText -> stringResource(Res.string.routine_line_text, title)
             RoutineKind.Reviews, RoutineKind.NewWords -> stepName(item.step, emptyMap()).title
+            RoutineKind.SmallWords -> listOfNotNull(stepName(item.step, emptyMap()).let { name -> if (name.detail == null) name.title else stringResource(Res.string.words_link, name.detail) }, amountText(item.kind, item.target)).joinToString(", ")
             else -> listOfNotNull(stepName(item.step, emptyMap()).title, VerbTense.entries.firstOrNull { it.name == item.of }?.let { tenseLabel(it).replaceFirstChar(Char::lowercase) }, amountText(item.kind, item.target)).joinToString(", ")
         }
         "• " + when {
@@ -109,12 +120,24 @@ private fun shareMessage(whole: Routine): ShareMessage? {
         }
     }
     val name = routine.name ?: stringResource(Res.string.routine_share_unnamed)
-    val how = stringResource(Res.string.routine_share_how)
+    val how = howToUse(routine.items, Res.string.routine_share_how)
     val code = remember(routine, today) { RoutineCode.write(routine.sentOn(today)) }
     // Days that are the same for every step are said once, under the name.
     val heading = listOfNotNull(name, days.singleOrNull()?.let { stepDays(it) }).joinToString("\n")
     val texts = routine.items.mapNotNull { named[it.step]?.own }
     return ShareMessage((listOf(heading, lines.joinToString("\n"), how, code) + texts.map(OwnTextForm::write)).joinToString("\n\n"), texts.size)
+}
+
+/** Under the steps of a message: which version some of [items] need, where the app is, and [how] the message gets into it. */
+@Composable
+internal fun howToUse(items: List<RoutineItem>, how: StringResource): String {
+    val since = items.mapNotNull { it.step.since }.maxOrNull()
+    val install = "$SOURCE_URL/blob/main/docs/" + if (frenchUi()) "INSTALL.fr.md" else "INSTALL.md"
+    return listOfNotNull(
+        stringResource(how),
+        since?.let { stringResource(Res.string.routine_share_since, it) },
+        stringResource(Res.string.routine_share_get, install),
+    ).joinToString("\n\n")
 }
 
 /** The routine as a message to send, on a phone. */
@@ -144,10 +167,10 @@ internal fun SharePage(title: String, body: String, shared: ShareMessage?, onBac
     PageScaffold(topBar = { BackBar(title, onBack) }, snackbarHost = { MessageHost(snackbar) }) { padding ->
         val message = shared ?: return@PageScaffold
         val scroll = rememberScrollState()
-        Column(Modifier.padding(padding).fillMaxSize()) {
-            ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.weight(1f).fillMaxWidth()) {
+        Column(Modifier.padding(padding).fillPage()) {
+            ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.weight(1f, fill = fillsPage).fillMaxWidth()) {
                 Column(
-                    Modifier.fillMaxSize().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl),
+                    Modifier.fillPage().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl),
                     verticalArrangement = Arrangement.spacedBy(Spacing.l),
                 ) {
                     Text(body, style = MaterialTheme.typography.bodyLarge)
@@ -156,7 +179,7 @@ internal fun SharePage(title: String, body: String, shared: ShareMessage?, onBac
                     notices(message)
                 }
             }
-            SendButtons(message, snackbar, Modifier.fillMaxWidth().padding(horizontal = Spacing.l, vertical = Spacing.m))
+            SendButtons(message, snackbar, Modifier.fillMaxWidth().padding(start = Spacing.l, end = Spacing.l, top = Spacing.m, bottom = pageFootRoom))
         }
     }
 }

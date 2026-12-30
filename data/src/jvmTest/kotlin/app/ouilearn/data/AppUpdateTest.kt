@@ -49,6 +49,9 @@ class AppUpdateTest {
         "1.2.0" to mapOf("core" to 38, "frequency" to 48, "topics" to 29, "sentences" to 16),
         "2.0.0" to mapOf("core" to 40, "frequency" to 50, "topics" to 31, "sentences" to 17),
         "2.0.1" to mapOf("core" to 40, "frequency" to 52, "topics" to 32, "sentences" to 18),
+        "2.1.0" to mapOf("core" to 49, "frequency" to 62, "topics" to 40, "sentences" to 24),
+        "2.1.1" to mapOf("core" to 59, "frequency" to 68, "topics" to 49, "sentences" to 26),
+        "2.2.0" to mapOf("core" to 61, "frequency" to 68, "topics" to 51, "sentences" to 26),
     )
     /** The words the split gives a card of their own: new until then. */
     private val splitTo = setOf("week-end", "lx-voiture-noun", "tp-copain-copine")
@@ -75,6 +78,28 @@ class AppUpdateTest {
     @Test
     fun from2_0_1() = update("2.0.1") { before, after ->
         sameCardsAndNotes(before, after)
+    }
+
+    @Test
+    fun from2_1_0() = update("2.1.0", copiedTo = setOf("avoir-froid")) { before, after ->
+        sameCardsAndNotes(before, after)
+        // « Avoir chaud / avoir froid » was one card until 2.1.1.
+        for (column in listOf(2, 4, 5, 7)) assertEquals("avoir-froid, $column", before.card("avoir-chaud")[column], after.card("avoir-froid")[column])
+        assertEquals("a word of a list", "$LISTED", after.card("lx-rencard-noun").last())
+    }
+
+    @Test
+    fun from2_1_1() = update("2.1.1") { before, after ->
+        sameCardsAndNotes(before, after)
+        assertEquals("a word of a list", "$LISTED", after.card("lx-rencard-noun").last())
+    }
+
+    @Test
+    fun from2_2_0() = update("2.2.0") { before, after ->
+        sameCardsAndNotes(before, after)
+        assertEquals("a word of a list", "$LISTED", after.card("lx-rencard-noun").last())
+        // It brings the first cards that have a place in the recommended order.
+        assertTrue(after.table("entries").single { it[0] == "week-end" }.last() != null)
     }
 
     /** Copied once, by 2.0.0 itself, so the update has nothing left to copy. */
@@ -164,14 +189,15 @@ class AppUpdateTest {
         store = { name -> FileKeyValueStore(File(file.parentFile, "$name.json").path) }, log = { message, _ -> log(message) },
     )
 
-    private fun update(version: String, more: (before: Tables, after: Tables) -> Unit) = runBlocking {
+    private fun update(version: String, copiedTo: Set<String> = splitTo, more: (before: Tables, after: Tables) -> Unit) = runBlocking {
         val file = saved(version)
         val before = read(file)
         val settings = settings(version)
         start(file, settings)
         val after = read(file)
+        val raises = before.table("activity_counts").none { it[0] == "asks_raised" }
         // Every card as it was, but for the place of those asked for, and everything the learner answered and wrote.
-        assertEquals(emptySet<Any>(), before.table("cards").filter { it[0] !in splitTo }.map(::asked).toSet() - after.table("cards").toSet())
+        assertEquals(emptySet<Any>(), before.table("cards").filter { it[0] !in copiedTo }.map { if (raises) asked(it) else it }.toSet() - after.table("cards").toSet())
         assertEquals(before.table("reviews"), after.table("reviews"))
         for (table in listOf("notes", "goal_days", "routine_days", "gender_missed")) {
             assertTrue(table, after.table(table).containsAll(before.table(table)))
@@ -185,7 +211,9 @@ class AppUpdateTest {
 
         // The words say what today's decks say, down to each synonym and example.
         val own = before.table("entries").map { it.first()!! }.single { it.startsWith(DeckRepository.CUSTOM_PREFIX) }
-        assertEquals(before.table("entries").single { it[0] == own }, after.table("entries").single { it[0] == own })
+        val ownRow = before.table("entries").single { it[0] == own }
+        // A version before 2.3.0 has no place column, and a card of the learner's own has no place.
+        assertEquals(ownRow + List(after.table("entries").first().size - ownRow.size) { null }, after.table("entries").single { it[0] == own })
         val says = after.table("entries").associate { row -> row[0] to row.single { it?.startsWith("{") == true } }
         for (id in before.table("entries").map { it.first()!! } - own) assertEquals(id, DeckParser.encodeEntry(today.getValue(id)), says[id])
         more(before, after)

@@ -61,6 +61,16 @@ class ActivityProgressTest {
     }
 
     @Test
+    fun aTextAboutCultureCountsForBothSteps() {
+        activity.countReading("a")
+        activity.countReading("b", culture = true)
+        activity.countReading("b", culture = true)
+        assertEquals(2, readingsToday())
+        assertEquals(1, activity.daily.value.on(day)[RoutineStep(RoutineKind.Culture)])
+        assertEquals(1, reopen().daily.value.on(day)[RoutineStep(RoutineKind.Culture)])
+    }
+
+    @Test
     fun yesterdaysTextCountsAgainAfterAnotherActivity() {
         activity.countReading("a")
         day++

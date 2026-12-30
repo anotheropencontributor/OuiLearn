@@ -60,40 +60,49 @@
    "en": "I",
    "forms": [
     "j'"
-   ]
+   ],
+   "card": "mot-je"
   },
   {
    "term": "tu",
    "en": "you (one person you know well)",
-   "note": "In everyday Québec French, -tu after a verb also turns a sentence into a yes or no question: c'est-tu loin, is it far."
+   "note": "In everyday Québec French, -tu after a verb also turns a sentence into a yes or no question: c'est-tu loin, is it far.",
+   "card": "mot-tu"
   },
   {
    "term": "il",
-   "en": "he, it; also it or there in set phrases: il y a (there is), il faut (you have to), il pleut (it's raining)"
+   "en": "he, it; also it or there in set phrases: il y a (there is), il faut (you have to), il pleut (it's raining)",
+   "card": "mot-il"
   },
   {
    "term": "elle",
-   "en": "she, it; her (after a preposition: avec elle, with her)"
+   "en": "she, it; her (after a preposition: avec elle, with her)",
+   "card": "mot-elle"
   },
   {
    "term": "on",
-   "en": "we (in everyday speech); one, you, people; someone"
+   "en": "we (in everyday speech); one, you, people; someone",
+   "card": "mot-on"
   },
   {
    "term": "nous",
-   "en": "we, us; to us; ourselves, each other"
+   "en": "we, us; to us; ourselves, each other",
+   "card": "mot-nous"
   },
   {
    "term": "vous",
-   "en": "you (polite, or more than one person); to you; yourself, yourselves"
+   "en": "you (polite, or more than one person); to you; yourself, yourselves",
+   "card": "mot-vous"
   },
   {
    "term": "ils",
-   "en": "they (men, a mixed group, or masculine things)"
+   "en": "they (men, a mixed group, or masculine things)",
+   "card": "mot-ils"
   },
   {
    "term": "elles",
-   "en": "they (women, or feminine things); them (after a preposition)"
+   "en": "they (women, or feminine things); them (after a preposition)",
+   "card": "mot-elles"
   },
   {
    "term": "me",
@@ -140,11 +149,13 @@
   },
   {
    "term": "moi",
-   "en": "me, I (stressed: moi aussi, me too; avec moi, with me)"
+   "en": "me, I (stressed: moi aussi, me too; avec moi, with me)",
+   "card": "mot-moi"
   },
   {
    "term": "toi",
-   "en": "you (stressed: c'est toi, it's you; avec toi, with you)"
+   "en": "you (stressed: c'est toi, it's you; avec toi, with you)",
+   "card": "mot-toi"
   },
   {
    "term": "soi",
@@ -160,15 +171,18 @@
    "forms": [
     "c'",
     "ç'"
-   ]
+   ],
+   "card": "mot-ce"
   },
   {
    "term": "cet",
-   "en": "this, that (before a masculine noun starting with a vowel or a silent h)"
+   "en": "this, that (before a masculine noun starting with a vowel or a silent h)",
+   "card": "mot-ce"
   },
   {
    "term": "cette",
-   "en": "this, that (before a feminine noun)"
+   "en": "this, that (before a feminine noun)",
+   "card": "mot-ce"
   },
   {
    "term": "ces",
@@ -176,7 +190,8 @@
   },
   {
    "term": "ça",
-   "en": "that, this, it (everyday speech)"
+   "en": "that, this, it (everyday speech)",
+   "card": "mot-ca"
   },
   {
    "term": "cela",
@@ -205,11 +220,13 @@
   },
   {
    "term": "mon",
-   "en": "my (before a masculine noun, or a feminine one starting with a vowel or a silent h)"
+   "en": "my (before a masculine noun, or a feminine one starting with a vowel or a silent h)",
+   "card": "mot-mon"
   },
   {
    "term": "ma",
-   "en": "my (before a feminine noun)"
+   "en": "my (before a feminine noun)",
+   "card": "mot-mon"
   },
   {
    "term": "mes",
@@ -217,11 +234,13 @@
   },
   {
    "term": "ton",
-   "en": "your, for one person you know well (before a masculine noun, or a feminine one starting with a vowel or a silent h)"
+   "en": "your, for one person you know well (before a masculine noun, or a feminine one starting with a vowel or a silent h)",
+   "card": "mot-ton"
   },
   {
    "term": "ta",
-   "en": "your, for one person you know well (before a feminine noun)"
+   "en": "your, for one person you know well (before a feminine noun)",
+   "card": "mot-ton"
   },
   {
    "term": "tes",
@@ -298,7 +317,8 @@
   },
   {
    "term": "qui",
-   "en": "who, whom; which, that (as the subject: le train qui part, the train that's leaving)"
+   "en": "who, whom; which, that (as the subject: le train qui part, the train that's leaving)",
+   "card": "mot-qui"
   },
   {
    "term": "que",
@@ -313,7 +333,8 @@
    "en": "what (on its own, or after a preposition: de quoi, à quoi)",
    "forms": [
     "koi"
-   ]
+   ],
+   "card": "mot-quoi"
   },
   {
    "term": "dont",
@@ -321,7 +342,8 @@
   },
   {
    "term": "où",
-   "en": "where; when (le jour où, the day when)"
+   "en": "where; when (le jour où, the day when)",
+   "card": "mot-ou-where"
   },
   {
    "term": "quel",
@@ -330,7 +352,8 @@
     "quelle",
     "quels",
     "quelles"
-   ]
+   ],
+   "card": "mot-quel"
   },
   {
    "term": "lequel",
@@ -357,15 +380,18 @@
   },
   {
    "term": "et",
-   "en": "and"
+   "en": "and",
+   "card": "mot-et"
   },
   {
    "term": "ou",
-   "en": "or (ou bien, or else)"
+   "en": "or (ou bien, or else)",
+   "card": "mot-ou-or"
   },
   {
    "term": "mais",
-   "en": "but"
+   "en": "but",
+   "card": "mot-mais"
   },
   {
    "term": "donc",
@@ -405,7 +431,8 @@
    "en": "because",
    "forms": [
     "parce qu'"
-   ]
+   ],
+   "card": "mot-parce-que"
   },
   {
    "term": "pendant que",
@@ -680,19 +707,23 @@
   },
   {
    "term": "dans",
-   "en": "in, inside; in (ahead in time: dans deux jours, in two days)"
+   "en": "in, inside; in (ahead in time: dans deux jours, in two days)",
+   "card": "mot-dans"
   },
   {
    "term": "sur",
-   "en": "on, onto; about (un livre sur Paris, a book about Paris); out of (un sur dix, one in ten)"
+   "en": "on, onto; about (un livre sur Paris, a book about Paris); out of (un sur dix, one in ten)",
+   "card": "mot-sur"
   },
   {
    "term": "sous",
-   "en": "under, beneath"
+   "en": "under, beneath",
+   "card": "mot-sous"
   },
   {
    "term": "pour",
-   "en": "for; to, in order to (before a verb)"
+   "en": "for; to, in order to (before a verb)",
+   "card": "mot-pour"
   },
   {
    "term": "par",
@@ -700,15 +731,18 @@
   },
   {
    "term": "avec",
-   "en": "with"
+   "en": "with",
+   "card": "mot-avec"
   },
   {
    "term": "sans",
-   "en": "without"
+   "en": "without",
+   "card": "mot-sans"
   },
   {
    "term": "chez",
-   "en": "at the home of, at (chez moi, at my place; chez le médecin, at the doctor's)"
+   "en": "at the home of, at (chez moi, at my place; chez le médecin, at the doctor's)",
+   "card": "mot-chez"
   },
   {
    "term": "vers",
@@ -792,11 +826,13 @@
   },
   {
    "term": "voici",
-   "en": "here is, here are"
+   "en": "here is, here are",
+   "card": "mot-voici"
   },
   {
    "term": "voilà",
-   "en": "there is, there are; here you are; that's it"
+   "en": "there is, there are; here you are; that's it",
+   "card": "mot-voila"
   },
   {
    "term": "outre",

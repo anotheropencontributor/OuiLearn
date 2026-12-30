@@ -10,7 +10,7 @@ OuiLearn runs on Android, Linux, Windows, and macOS. A backup file moves your pr
 
 ### Words and expressions
 
-- The decks hold about 21,000 words, the most common first. Each card has translations, examples, synonyms, opposites, and a formality label (register). Hand-written cards cover expressions, idioms, linking words, and constructions such as *avoir beau* and *quitte à*.
+- The decks hold about 21,000 words, the most useful of each level first. Each card has translations, examples, synonyms, opposites, and a formality label (register). Hand-written cards cover expressions, idioms, linking words, and constructions such as *avoir beau* and *quitte à*.
 - Study French to English, English to French, or both. Flip the card and grade yourself, or type the answer and have its gender and accents checked. Optional listening cards play a word or sentence you've met, and you say what it means or type what you hear.
 - Your region's French comes first. A word that only France or only Québec uses has a card of its own with a label, and you decide whether to study the other region's. French is read aloud in a France or Québec voice where the device has one.
 - Tap a word in any lesson, text, or situation to see its meaning, gender, and formality, and to add it to your cards. On Android you can also look up a word you select or share in another app, such as a browser or an e-book. If the decks don't have it, make a card of your own.
@@ -21,17 +21,18 @@ OuiLearn runs on Android, Linux, Windows, and macOS. A backup file moves your pr
 ### Reading, lessons, and practice
 
 - There are 150+ texts to read. The early ones are everyday notes and messages, and famous stories retold in simple French, from La Fontaine and Perrault to Québec legends and Verne. From B2 most are originals, by authors such as Molière, Baudelaire, Colette, Proust, and Émile Nelligan, with some philosophy, politics, and law. Each has the English on request, a glossary, a background note, and questions. It can be read aloud, whole or one paragraph at a time, at a speed you choose. You can add texts of your own.
+- **Culture**, in Reading, has short pieces about life in France and Québec, the books, films, songs, and shows people grew up with, and jokes and tongue twisters with what makes them funny.
 - Most of the 150+ lessons teach you to say something: order at a café, talk about last weekend, disagree politely. About 50 teach a point of grammar or how French sounds. Each has key phrases with audio, examples, a short conversation, and exercises with every answer explained. All of them are open from the start, and the app suggests one that fits your level.
 - Each point of grammar has a page with its lessons, common mistakes, practice, and sentences from the texts. One search finds words, lessons, grammar, situations, and texts, in French or English.
-- Conjugation drills the tenses you pick. Other trainers drill expressions, constructions, and linking words. You can practise one family of expressions at a time, such as animals or feelings. **Le or la?** teaches the endings that give away a noun's gender. The 100+ common mistakes English speakers make are each explained and drilled.
-- **Situations** teaches ways to thank someone, disagree, or change the subject, from formal to casual. The 25 topics run from shopping, health, and work to slang and texting. Focus on one to bring its words into your new cards.
+- Conjugation drills the tenses you pick. Other trainers drill expressions, constructions, and linking words. You can practise one family of expressions at a time, such as animals or feelings. **Small words** drills en and au, du and de, y and en, qui and que, the order of pronouns, and more, one group at a time or several mixed. **Le or la?** teaches the endings that give away a noun's gender. The 100+ common mistakes English speakers make are each explained and drilled.
+- **Situations** teaches ways to thank someone, disagree, or change the subject, from formal to casual. The 27 topics run from shopping, health, and work to slang and texting. Focus on one to bring its words into your new cards.
 - Write a note beside a lesson, a text, or a word, such as a rule from class or a sentence you heard.
 
 ### Your plan and progress
 
 - Setup asks for your level, or suggests one after a quick check of up to 18 words. Above A1, **Easier words** lets you sort the words below your level, so you only learn the ones you don't know.
 - Today shows your cards, about how long they take, and one lesson, text, or exercise to do next. On a wide window your routine stands beside them. A daily limit keeps reviews manageable, and after a break you start again with a small number of cards.
-- Plan flashcards, a tense, a topic, a lesson, or a text for the days you choose, with rest days. If you are new, a ready-made routine adds a little practice to your first two weeks. A routine can last several weeks, and you can send it to someone as a message.
+- Plan flashcards, a tense, a group of small words, a topic, a lesson, or a text for the days you choose, with rest days. If you are new, a ready-made routine adds a little practice to your first two weeks. A routine can last several weeks, and you can send it to someone as a message.
 - See how many words you know at each level, practise the ones you keep forgetting, and set long-term goals. There are streaks, a study calendar, reminders, and a home-screen widget on Android.
 
 ### Your data, and how the app looks
@@ -135,7 +136,7 @@ Contributing and maintaining:
 OuiLearn is written and maintained by **Adil Amarsi**. Copyright © 2026 Adil Amarsi.
 
 - App code: [GNU GPL v3](LICENSE), with an [additional permission](APP-STORE-PERMISSION.md) for Apple's App Store and TestFlight. Each of our source files starts with a copyright and licence notice. The notice reserves text and data mining in the EU, except as the GPL allows.
-- Card content: [CC BY-SA 4.0](app/src/main/assets/deck/LICENSE). The lessons, expressions, common mistakes, and many of the example sentences were written for OuiLearn. The word list is adapted from Lexique 4.15 and Wiktionary.
+- Card content: [CC BY-SA 4.0](app/src/main/assets/deck/LICENSE). The lessons, expressions, common mistakes, questions of the Small words trainer, and many of the example sentences were written for OuiLearn. The word list is adapted from Lexique 4.15 and Wiktionary.
 - Reading texts: the original texts are in the public domain, with two exceptions. The French Constitution is reused under the Licence Ouverte 2.0. The Canadian Charter of Rights and Freedoms is reproduced in both official languages under Canada's Reproduction of Federal Law Order.
 - Third-party credits: [NOTICE.md](NOTICE.md)
 

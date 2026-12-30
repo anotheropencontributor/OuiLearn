@@ -19,6 +19,7 @@ import app.ouilearn.core.reading.Reading
 import app.ouilearn.core.search.ContentSearch
 import app.ouilearn.core.search.PracticeHit
 import app.ouilearn.core.search.SearchPlace
+import app.ouilearn.core.smallwords.WordGroup
 import app.ouilearn.core.text.VerbTense
 import java.io.File
 import kotlin.test.Test
@@ -84,6 +85,13 @@ class ContentSearchTest {
     }
 
     @Test
+    fun smallWordsAreFoundByWhatAClassCallsThem() {
+        fun groups(query: String) = search.search(query).practice.filterIsInstance<PracticeHit.Words>().map { it.group }
+        for (query in listOf("y or en", "y and en", "y et en")) assertContains(groups(query), WordGroup.YEn, query)
+        for (query in listOf("pronoun order", "double pronouns", "doubles pronoms")) assertContains(groups(query), WordGroup.Order, query)
+    }
+
+    @Test
     fun everyTenseIsFoundByItsName() {
         for (tense in VerbTense.entries) {
             val name = tense.name.replace(Regex("(?<=[a-z])(?=[A-Z])"), " ").replace("Plus Que Parfait", "plus-que-parfait")
@@ -100,7 +108,7 @@ class ContentSearchTest {
                 assertTrue(found, "$name doesn't find $place")
             }
         }
-        assertEquals(listOf(SearchPlace.Routine), placesFor("routine"))
+        assertEquals(listOf(SearchPlace.Routine, SearchPlace.PasteRoutine), placesFor("routine"))
         assertEquals(listOf(SearchPlace.Proverbs), placesFor("proverbs"))
         assertEquals(emptyList(), placesFor("backup"), "Settings has a search of its own")
     }

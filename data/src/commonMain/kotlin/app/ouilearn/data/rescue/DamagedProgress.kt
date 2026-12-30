@@ -79,6 +79,9 @@ internal class DamagedProgress(pages: Pages, private val fsrs: Fsrs, private val
     private val own = LinkedHashMap<String, Entry>()
     private val sentences = HashSet<String>()
 
+    /** Whether the decks of 2.3.0 or later were installed. A card of the learner's own can be written before they are. */
+    private var isSincePlaces = false
+
     /** The cards with progress, and every sentence's: one the learner took out has a card without any. */
     private val cards = LinkedHashMap<Pair<String, Direction>, CardEntity>()
     private val cutNotes = HashSet<String>()
@@ -105,6 +108,7 @@ internal class DamagedProgress(pages: Pages, private val fsrs: Fsrs, private val
         var badEntries = 0
         val entries = file.read(Tables.entries, { _, key -> Tables.isOwn(key[0]) }) { entry, _, _ ->
             if (entry.deck == DeckRepository.SENTENCES_DECK) sentences += entry.id
+            if (entry.hasPlace && !Tables.isOwn(entry.id)) isSincePlaces = true
             if (entry.json != null && Tables.isOwn(entry.id)) {
                 val card = try {
                     DeckParser.decodeEntry(entry.json)
@@ -317,6 +321,7 @@ internal class DamagedProgress(pages: Pages, private val fsrs: Fsrs, private val
         )
         // What is done once to the cards of an older version was done to those of this one, unless the database is older.
         val done = !counts.reach.isWhole && file.mayHave(Tables.restDays)
+        val doneSincePlaces = !counts.reach.isWhole && isSincePlaces
         return state.copy(
             totals = state.totals.copy(readingDates = readings.rows.mapNotNull { r -> r.doneAt?.let { r.readingId to it } }.toMap()),
             goalDays = goalDays.rows.mapTo(HashSet()) { it.day },
@@ -326,12 +331,17 @@ internal class DamagedProgress(pages: Pages, private val fsrs: Fsrs, private val
             restChecked = if (restDays.reach.isWhole) state.restChecked else Long.MIN_VALUE,
             cardsSplit = state.cardsSplit || done,
             asksRaised = state.asksRaised || done,
+            smallWordsKnown = state.smallWordsKnown || doneSincePlaces,
+            pairsSplit = if (doneSincePlaces) maxOf(state.pairsSplit, PAIRS_BEFORE_PLACES) else state.pairsSplit,
         )
     }
 
     private companion object {
         /** Android 11 and older allow at most 999 values in one query. */
         const val CHUNK = 500
+
+        /** How many of `IdChanges.pairs` there were by 2.3.0. */
+        const val PAIRS_BEFORE_PLACES = 5
 
         /** Reviews saved in one transaction. All of them in one would need the room for them twice. */
         const val AT_ONCE = 20_000

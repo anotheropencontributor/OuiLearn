@@ -23,10 +23,12 @@ data class MarkWord(
     val pos: String? = null,
     /** Only used in France or only in Québec: never takes a spelling that an everyday word already has. */
     val regional: Boolean = false,
-    /** A small grammar word from `grammar.json` (de, que, pendant): explained when tapped, never a card. */
+    /** A small grammar word from `grammar.json` (de, que, pendant): explained when tapped. */
     val grammar: Boolean = false,
     /** For a grammar word: how it is used, beyond the gloss. */
     val note: String? = null,
+    /** For a grammar word: the id of the deck's card for it. Most have none. */
+    val card: String? = null,
     /** The feminines of a noun of several words, « femme d'affaires » for « homme d'affaires »: `forms.json` has those of single words. */
     val feminine: List<String> = emptyList(),
     /** The same words written another way, « à coup de » for « à coups de »: see [app.ouilearn.core.deck.otherForms]. */

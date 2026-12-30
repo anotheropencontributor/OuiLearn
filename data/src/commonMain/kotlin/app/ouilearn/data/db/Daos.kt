@@ -256,6 +256,12 @@ private const val UNLISTED = """e.json LIKE '%"unlisted":true%'"""
 const val ASKED = 2
 const val LISTED = 1
 
+/**
+ * True for an entry `e` of a card type or set the learner studies. Plain words and the frequent ones count
+ * even while they are turned off: a level is mostly those, and would be finished without them.
+ */
+private const val OF_STUDIED_KIND = "((e.type = 'Word' OR e.type IN (:types)) AND (e.deck != 'core' OR e.deck IN (:decks)))"
+
 /** What [CardDao.fresh] returns: every new card, only the core deck's expressions and idioms, only the others, or only sentences. */
 const val PART_ALL = 0
 const val PART_PHRASES = 1
@@ -277,13 +283,52 @@ private const val MET = "state IN ('Learning', 'Review', 'Relearning')"
 private const val FRESH_FLAG = "(c.flag = 'None' OR (c.flag = 'Shaky' AND c.direction = 'Listening'))"
 
 /**
- * True when the other direction of card `c`'s word, in a direction being studied, is in its learning
- * steps or was reviewed since `:dayStart`. A direction the learner doesn't study never holds a card back,
- * nor does an answer dated after the day ends at `:until`, from a clock that was ahead.
+ * A number for card `c` whose square gives its place in a shuffle, by its row number and the study day. The shuffle stays the
+ * same all day, so every session of the day, and every count of one, goes on from the same order. SQLite's RANDOM() takes no seed.
+ */
+private const val SHUFFLED = "((c.rowid * 48271 + :dayStart / 60000 * 69621) % 2147483647)"
+
+/** True when card `s`, of the same word as an `e` beside it, isn't kept out by its mark, its direction, or its region. */
+private const val STUDIED = """(s.direction IN (:directions) AND s.flag != 'Ignored' AND (:includeMastered OR s.flag != 'Mastered')
+    AND ((e.region IN (:regions) AND NOT ($UNLISTED)) OR s.priority > 0))"""
+
+/** True when card `s` is in learning steps that a session of the day ending at `:until` goes on with. */
+private const val STEPS_COME = "(s.state IN ('Learning', 'Relearning') AND s.due < :until AND $STUDIED)"
+
+/** True when card `s` was answered on the study day. Its last review can also be the time of a mark, which gives nothing away. */
+private const val ANSWERED = """
+    SELECT 1 FROM reviews r WHERE r.entryId = s.entryId AND r.direction = s.direction AND r.reviewedAt >= :dayStart AND r.reviewedAt < :until
+"""
+
+/**
+ * True when another direction of card `c`'s word was reviewed since `:dayStart` or is in its learning
+ * steps. An answer holds the word for the day even in a direction that has been turned off since, or changing
+ * the setting would ask the day's words again the other way round. Steps only do while a session goes on
+ * with them, since they would hold it for good otherwise. An answer dated after the day ends at `:until`, from a clock
+ * that was ahead, holds nothing, but one given earlier that day still does.
  */
 private const val SIBLING_BUSY = """
-    SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.direction != c.direction AND s.direction IN (:directions)
-        AND (s.state IN ('Learning', 'Relearning') OR (s.lastReview >= :dayStart AND s.lastReview < :until))
+    SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.direction != c.direction
+        AND ((s.lastReview >= :dayStart AND ((s.lastReview < :until AND s.direction IN (:directions)) OR EXISTS ($ANSWERED))) OR $STEPS_COME)
+"""
+
+/**
+ * True when card `s` was started, answered, or marked on the study day from `:dayStart` to `:dayEnd`. A later date, from a
+ * clock that was ahead, doesn't hide an answer given that day.
+ */
+private const val MET_THAT_DAY = """((s.introducedAt >= :dayStart AND s.introducedAt < :dayEnd)
+    OR (s.lastReview >= :dayStart AND (s.lastReview < :dayEnd OR EXISTS (
+        SELECT 1 FROM reviews r WHERE r.entryId = s.entryId AND r.direction = s.direction AND r.reviewedAt >= :dayStart AND r.reviewedAt < :dayEnd))))"""
+
+/**
+ * True when card `c` is in its learning steps and another direction of its word goes first: one answered
+ * later the same day, or of two left from earlier days the one that has waited longer. Two devices joined, or a
+ * direction studied alone for a while, can leave both in their steps.
+ */
+private const val SIBLING_FIRST = """
+    SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.direction != c.direction
+        AND (EXISTS ($ANSWERED AND r.reviewedAt > COALESCE(c.lastReview, 0))
+            OR (COALESCE(c.lastReview, 0) < :dayStart AND $STEPS_COME AND (s.due < c.due OR (s.due = c.due AND s.direction < c.direction))))
 """
 
 @Dao
@@ -334,6 +379,33 @@ interface CardDao {
         """,
     )
     suspend fun metSince(since: Long, until: Long): List<String>
+
+    /**
+     * The words that are still new to the learner on the study day from [since] to [until]: those with a card started
+     * that day, and those in the steps of a card started from [recent] on. A word in its steps for longer isn't among them.
+     */
+    @Query(
+        """
+        SELECT entryId FROM cards WHERE introducedAt >= :since AND introducedAt < :until
+        UNION SELECT entryId FROM cards WHERE state = 'Learning' AND COALESCE(introducedAt, lastReview) >= :recent AND COALESCE(introducedAt, lastReview) < :until
+        """,
+    )
+    suspend fun startingSince(since: Long, until: Long, recent: Long): List<String>
+
+    /** What the learner asked for and has yet to come, in the [directions] studied, without the words answered from [since] up to [until]. */
+    @Query(
+        """
+        SELECT COALESCE(SUM(NOT sentence AND NOT met), 0) AS unmet, COALESCE(SUM(NOT sentence AND met), 0) AS back, COALESCE(SUM(sentence), 0) AS sentences
+        FROM (
+            SELECT e.type = 'Sentence' AS sentence, EXISTS (SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.state != 'New') AS met
+            FROM cards c JOIN entries e ON e.id = c.entryId
+            WHERE c.priority > 0 AND +c.state = 'New' AND $FRESH_FLAG AND c.direction IN (:directions)
+                AND NOT EXISTS (SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND COALESCE(s.lastReview, s.introducedAt) >= :since AND COALESCE(s.lastReview, s.introducedAt) < :until)
+            GROUP BY c.entryId
+        )
+        """,
+    )
+    suspend fun askedFor(directions: List<String>, since: Long, until: Long): AskedCount
 
     /** Of the words the learner asked for, those first met from [since] up to, but not at, [until]. */
     @Query(
@@ -431,7 +503,7 @@ interface CardDao {
     @Query("SELECT DISTINCT c.entryId FROM cards c WHERE $STARTED")
     fun observeStartedIds(): Flow<List<String>>
 
-    /** Every easier word not sorted yet, light enough to list them all and pick by hand. */
+    /** Every easier word not sorted yet, light enough to list them all and pick by hand: level by level, in the recommended order of new cards. */
     @Query(
         """
         SELECT e.id AS id, e.term AS term, e.gloss AS gloss, e.level AS level FROM entries e
@@ -439,28 +511,28 @@ interface CardDao {
             AND (e.deck != 'topics' OR EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic IN (:topics)))
             AND NOT EXISTS (SELECT 1 FROM cards c WHERE c.entryId = e.id AND (c.state != 'New' OR c.flag != 'None' OR c.priority != 0))
             AND NOT ($UNLISTED)
-        ORDER BY e.level, e.deck != 'core', COALESCE(e.rank, 999999), e.id
+        ORDER BY e.level, COALESCE(e.place, 999999), COALESCE(e.rank, 999999), e.id
         """
     )
     suspend fun untriagedWords(below: String, decks: List<String>, topics: List<String>, regions: List<String>): List<EasyWord>
 
     /**
-     * Easier words not sorted yet, the likeliest gaps first: the level just below, starting with its
-     * rarest words. Someone who knows those knows « bonjour » too. As among new cards, a level's words of
-     * the other region come after the learner's own [region]'s and the shared ones.
+     * The words of an easier [level], the rarest first, for [app.ouilearn.data.untriaged]. Those the learner has
+     * sorted or started are there too: they hold the places of the others.
      */
     @Query(
         """
-        SELECT e.id FROM entries e
-        WHERE e.level < :below AND e.deck IN (:decks) AND e.region IN (:regions)
+        SELECT e.id AS id, e.region NOT IN ('All', :region) AS elsewhere, e.deck = 'core' AS phrase,
+            (SELECT MIN(t.topic) FROM entry_topics t WHERE t.entryId = e.id) AS topic,
+            NOT EXISTS (SELECT 1 FROM cards c WHERE c.entryId = e.id AND (c.state != 'New' OR c.flag != 'None' OR c.priority != 0)) AS untouched
+        FROM entries e
+        WHERE e.level = :level AND e.deck IN (:decks) AND e.region IN (:regions)
             AND (e.deck != 'topics' OR EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic IN (:topics)))
-            AND NOT EXISTS (SELECT 1 FROM cards c WHERE c.entryId = e.id AND (c.state != 'New' OR c.flag != 'None' OR c.priority != 0))
             AND NOT ($UNLISTED)
-        ORDER BY e.level DESC, e.region NOT IN ('All', :region), e.deck = 'core', COALESCE(e.rank, 999999) DESC, e.id
-        LIMIT :limit
+        ORDER BY COALESCE(e.rank, 999999) DESC, e.id
         """
     )
-    suspend fun untriaged(below: String, decks: List<String>, topics: List<String>, regions: List<String>, region: String, limit: Int): List<String>
+    suspend fun easierWords(level: String, decks: List<String>, topics: List<String>, regions: List<String>, region: String): List<EasierWord>
 
     @Query(
         """
@@ -476,13 +548,14 @@ interface CardDao {
     /**
      * Of the last [limit] words of [level] that were started or sorted, how many the learner knew at
      * once: marked as known, or never rated below Easy. A card that [CardSplitter] made has its reviews on
-     * the card it was copied from, so it says nothing here.
+     * the card it was copied from, so it says nothing here. Neither do the cards for small words, as an
+     * update can have marked them all at once ([app.ouilearn.data.KnownSmallWords]).
      */
     @Query(
         """
         SELECT COUNT(*) FROM (
             SELECT c.entryId AS id, c.flag AS flag FROM cards c JOIN entries e ON e.id = c.entryId
-            WHERE e.level = :level AND e.type != 'Sentence' AND c.direction = 'Recognition' AND c.state != 'New'
+            WHERE e.level = :level AND e.type != 'Sentence' AND e.id NOT GLOB 'mot-*' AND c.direction = 'Recognition' AND c.state != 'New'
                 AND (c.flag = 'Mastered' OR c.introducedAt IS NOT NULL OR c.reps = 0 OR EXISTS (SELECT 1 FROM reviews r WHERE r.entryId = c.entryId))
             ORDER BY COALESCE(c.introducedAt, c.lastReview) DESC, c.entryId
             LIMIT :limit
@@ -554,18 +627,20 @@ interface CardDao {
 
     /**
      * Cards in their learning or relearning steps that are due before [until]. Never limited: a card
-     * left halfway through its steps would otherwise wait until tomorrow.
+     * left halfway through its steps would otherwise wait until tomorrow. Only one direction of a word comes,
+     * as in [due].
      */
     @Query(
         """
         SELECT c.* FROM cards c JOIN entries e ON e.id = c.entryId
         WHERE c.state IN ('Learning', 'Relearning') AND c.flag != 'Ignored' AND (:includeMastered OR c.flag != 'Mastered')
             AND c.direction IN (:directions) AND c.due < :until AND ((e.region IN (:regions) AND NOT ($UNLISTED)) OR c.priority > 0)
+            AND NOT EXISTS ($SIBLING_FIRST)
             AND (:topic IS NULL OR EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic = :topic))
         ORDER BY c.due
         """
     )
-    suspend fun learning(until: Long, directions: List<String>, regions: List<String>, includeMastered: Boolean, topic: String?): List<CardEntity>
+    suspend fun learning(until: Long, dayStart: Long, directions: List<String>, regions: List<String>, includeMastered: Boolean, topic: String?): List<CardEntity>
 
     /**
      * A topic's cards for free practice, whatever their state or due date: started words first, then
@@ -583,15 +658,50 @@ interface CardDao {
     )
     suspend fun practice(topic: String, directions: List<String>, regions: List<String>, limit: Int): List<CardEntity>
 
+    /**
+     * Cards of known words for free practice in one [direction], studied or not, in random order. Left out are the
+     * words that still come up today in one of the [directions] studied, since practice would give the answer away,
+     * and those answered after [justSince]. A review that waits because its word was answered earlier in the
+     * day doesn't count as one that comes. Sentences are for lessons, and are left out too.
+     */
+    @Query(
+        """
+        SELECT c.* FROM cards c JOIN entries e ON e.id = c.entryId
+        WHERE c.direction = :direction AND c.flag != 'Ignored' AND e.type != 'Sentence'
+            AND ((e.region IN (:regions) AND NOT ($UNLISTED)) OR EXISTS (SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.priority > 0))
+            AND EXISTS (SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND (s.flag = 'Mastered' OR (s.flag = 'None' AND s.state = 'Review' AND s.reps > 0)))
+            AND NOT EXISTS (SELECT 1 FROM reviews r WHERE r.entryId = c.entryId AND r.reviewedAt > :justSince AND r.reviewedAt < :until)
+            AND NOT EXISTS (
+                SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.state != 'New' AND s.due < :until AND $STUDIED
+                    AND (s.state != 'Review' OR NOT EXISTS (
+                        SELECT 1 FROM reviews r WHERE r.entryId = c.entryId AND r.reviewedAt >= :dayStart AND r.reviewedAt < :until
+                    ))
+            )
+        ORDER BY RANDOM()
+        LIMIT :limit
+        """
+    )
+    suspend fun practiceKnown(
+        direction: String,
+        directions: List<String>,
+        regions: List<String>,
+        includeMastered: Boolean,
+        justSince: Long,
+        dayStart: Long,
+        until: Long,
+        limit: Int,
+    ): List<CardEntity>
+
     /** How many cards [learning] would return. */
     @Query(
         """
         SELECT COUNT(*) FROM cards c JOIN entries e ON e.id = c.entryId
         WHERE c.state IN ('Learning', 'Relearning') AND c.flag != 'Ignored' AND (:includeMastered OR c.flag != 'Mastered')
             AND c.direction IN (:directions) AND c.due < :until AND ((e.region IN (:regions) AND NOT ($UNLISTED)) OR c.priority > 0)
+            AND NOT EXISTS ($SIBLING_FIRST)
         """
     )
-    fun observeLearningCount(until: Long, directions: List<String>, regions: List<String>, includeMastered: Boolean): Flow<Int>
+    fun observeLearningCount(until: Long, dayStart: Long, directions: List<String>, regions: List<String>, includeMastered: Boolean): Flow<Int>
 
     /**
      * When each card [learning] would return is due, soonest first, so a screen can tell the cards
@@ -602,10 +712,11 @@ interface CardDao {
         SELECT c.due FROM cards c JOIN entries e ON e.id = c.entryId
         WHERE c.state IN ('Learning', 'Relearning') AND c.flag != 'Ignored' AND (:includeMastered OR c.flag != 'Mastered')
             AND c.direction IN (:directions) AND c.due < :until AND ((e.region IN (:regions) AND NOT ($UNLISTED)) OR c.priority > 0)
+            AND NOT EXISTS ($SIBLING_FIRST)
         ORDER BY c.due
         """
     )
-    fun observeLearningDue(until: Long, directions: List<String>, regions: List<String>, includeMastered: Boolean): Flow<List<Long>>
+    fun observeLearningDue(until: Long, dayStart: Long, directions: List<String>, regions: List<String>, includeMastered: Boolean): Flow<List<Long>>
 
     /**
      * New cards for a session. A word the learner added on purpose (from a lesson, a text, a
@@ -615,11 +726,11 @@ interface CardDao {
      *
      * [part] keeps only the expressions and idioms of the core deck ([PART_PHRASES]), only the
      * other words ([PART_WORDS]), only the sentences ([PART_SENTENCES]), or everything ([PART_ALL]).
-     * Within a level, ranked words come by frequency and the rest in a fixed shuffled order (a hash of
-     * the row number), so the core deck's « à » phrases don't all come first. At C1 and C2, the core deck's
-     * words are rare ones and come after its expressions, except those of one region. With [random], each level
-     * is shuffled instead. Either way the words of the other region come after the learner's own
-     * [region]'s and the shared ones.
+     * Within a level, cards come by their place when the order is the [recommended] one. Otherwise ranked words
+     * come by frequency and the rest in a fixed shuffled order (a hash of the row number), so the core deck's « à »
+     * phrases don't all come first. At C1 and C2, the core deck's words are rare ones and then come after its
+     * expressions, except those of one region. With [random], each level is shuffled instead, anew each
+     * study day. In all three the words of the other region come after the learner's own [region]'s and the shared ones.
      *
      * A [Direction.Listening] card waits until another direction of its word, with no mark, was
      * started on an earlier day: hearing a word is practice for one already met. A word sorted as Not
@@ -664,15 +775,15 @@ interface CardDao {
                     AND (c.direction != 'Listening' OR s.flag = 'None')
                     AND s.state != 'New' AND NOT (COALESCE(s.introducedAt, s.lastReview) >= :dayStart AND COALESCE(s.introducedAt, s.lastReview) < :dayEnd)))
             AND NOT EXISTS (
-                SELECT 1 FROM cards s WHERE s.entryId = e.id AND s.direction != c.direction
-                    AND ((s.introducedAt >= :dayStart AND s.introducedAt < :dayEnd) OR (s.lastReview >= :dayStart AND s.lastReview < :dayEnd)))
+                SELECT 1 FROM cards s WHERE s.entryId = e.id AND s.direction != c.direction AND $MET_THAT_DAY)
             AND (:part = $PART_ALL OR (:part = $PART_PHRASES) = (e.deck = 'core'))
             AND (:part != $PART_SENTENCES OR e.type = 'Sentence')
             AND (:sentences OR e.type != 'Sentence')
         ORDER BY c.priority DESC, e.custom DESC, e.level < :startLevel,
             e.level, NOT EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic IN (:topics)),
             e.region NOT IN ('All', :region),
-            CASE WHEN :random THEN RANDOM() ELSE 0 END,
+            CASE WHEN :random THEN $SHUFFLED * $SHUFFLED % 2147483647 ELSE 0 END,
+            CASE WHEN :recommended THEN COALESCE(e.place, 999999) ELSE 0 END,
             e.deck != 'core', e.deck = 'core' AND e.type = 'Word' AND e.region = 'All' AND e.level IN ('C1', 'C2'), COALESCE(e.rank, 999999),
             CASE WHEN e.rank IS NULL THEN (e.rowid * 2654435761) % 4294967296 ELSE 0 END, e.id, c.direction
         LIMIT :limit
@@ -694,6 +805,7 @@ interface CardDao {
         dayStart: Long,
         dayEnd: Long,
         random: Boolean,
+        recommended: Boolean,
         part: Int,
         limit: Int,
         sentences: Boolean,
@@ -711,6 +823,51 @@ interface CardDao {
     suspend fun startedByLevel(): List<StartedCount>
 
     /**
+     * How many words, and how many expressions and idioms, of these [levels] could still come on their own: those the learner
+     * studies, with no card started, marked, or asked for.
+     */
+    @Query(
+        """
+        SELECT e.level AS level, e.deck = 'core' AS phrase, COUNT(*) AS count
+        FROM entries e
+        WHERE e.level IN (:levels) AND NOT e.custom AND e.type IN (:types) AND e.type != 'Sentence' AND e.region IN (:regions) AND e.deck IN (:decks)
+            AND (e.deck != 'topics' OR EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic IN (:topics)))
+            AND NOT ($UNLISTED)
+            AND NOT EXISTS (SELECT 1 FROM cards s WHERE s.entryId = e.id AND (s.state != 'New' OR s.introducedAt IS NOT NULL OR s.flag != 'None' OR s.priority > 0))
+        GROUP BY e.level, e.deck = 'core'
+        """
+    )
+    suspend fun leftByLevel(levels: List<String>, types: List<String>, regions: List<String>, decks: List<String>, topics: List<String>): List<StartedCount>
+
+    /**
+     * Those of [leftByLevel]'s kinds that were met before the study day from [dayStart] to [dayEnd] and still have a new card
+     * in one of the [directions], with none answered that day.
+     */
+    @Query(
+        """
+        SELECT e.level AS level, e.deck = 'core' AS phrase, COUNT(*) AS count
+        FROM entries e
+        WHERE e.id IN (SELECT entryId FROM cards WHERE $MET)
+            AND e.level IN (:levels) AND NOT e.custom AND e.type IN (:types) AND e.type != 'Sentence' AND e.region IN (:regions) AND e.deck IN (:decks)
+            AND (e.deck != 'topics' OR EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic IN (:topics)))
+            AND NOT ($UNLISTED)
+            AND EXISTS (SELECT 1 FROM cards c WHERE c.entryId = e.id AND +c.state = 'New' AND $FRESH_FLAG AND c.priority = 0 AND +c.direction IN (:directions))
+            AND NOT EXISTS (SELECT 1 FROM cards s WHERE s.entryId = e.id AND $MET_THAT_DAY)
+        GROUP BY e.level, e.deck = 'core'
+        """
+    )
+    suspend fun comingBackByLevel(
+        levels: List<String>,
+        directions: List<String>,
+        types: List<String>,
+        regions: List<String>,
+        decks: List<String>,
+        topics: List<String>,
+        dayStart: Long,
+        dayEnd: Long,
+    ): List<StartedCount>
+
+    /**
      * How many words [fresh] could introduce today, by the same rules, so Today and the widget never
      * offer new cards that a session then can't find. A word counts once, as a session takes one
      * direction of it a day.
@@ -720,7 +877,8 @@ interface CardDao {
      * slowest part of keeping Today up to date.
      *
      * A word with a card to review before [dueBefore] is left out, since a session that has the review
-     * leaves the word's new card for another day. With 0, none is.
+     * leaves the word's new card for another day. With 0, none is. [stepsBefore] is the same for a word with a
+     * card in its learning steps, which even a session of new cards alone leaves out.
      */
     @Query(
         """
@@ -735,11 +893,10 @@ interface CardDao {
                     AND (c.direction != 'Listening' OR s.flag = 'None')
                     AND s.state != 'New' AND NOT (COALESCE(s.introducedAt, s.lastReview) >= :dayStart AND COALESCE(s.introducedAt, s.lastReview) < :dayEnd)))
             AND NOT EXISTS (
-                SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.direction != c.direction
-                    AND ((s.introducedAt >= :dayStart AND s.introducedAt < :dayEnd) OR (s.lastReview >= :dayStart AND s.lastReview < :dayEnd)))
+                SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.direction != c.direction AND $MET_THAT_DAY)
             AND NOT EXISTS (
-                SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.direction IN (:directions) AND s.state != 'New'
-                    AND s.due < :dueBefore AND s.flag != 'Ignored' AND (:includeMastered OR s.flag != 'Mastered'))
+                SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.state != 'New'
+                    AND (s.due < :dueBefore OR (s.state IN ('Learning', 'Relearning') AND s.due < :stepsBefore)) AND $STUDIED)
             AND (:sentences OR e.type != 'Sentence')
         LIMIT :limit)
         """
@@ -755,6 +912,7 @@ interface CardDao {
         dayStart: Long,
         dayEnd: Long,
         dueBefore: Long,
+        stepsBefore: Long,
         includeMastered: Boolean,
         sentences: Boolean,
         limit: Int,
@@ -806,21 +964,23 @@ interface CardDao {
 
     /**
      * The words of each level for Progress: those of the learner's lists, and any other they have
-     * started or asked for, such as a topic's word or one from the other region.
+     * started or asked for, such as a topic's word or one from the other region. Those they ignore are
+     * counted apart from the total.
      */
     @Query(
         """
-        SELECT e.level AS level, COUNT(*) AS total, COALESCE(SUM($LEARNED), 0) AS learned, COALESCE(SUM($MARKED), 0) AS marked,
+        SELECT e.level AS level, SUM(COALESCE(a.flagRank, 0) != 3) AS total, COALESCE(SUM($LEARNED), 0) AS learned, COALESCE(SUM($MARKED), 0) AS marked,
             COALESCE(SUM(a.flagRank = 0 AND a.learnedCards = 0 AND a.newCards < a.totalCards), 0) AS learning,
-            COALESCE(SUM(a.flagRank = 1), 0) AS unsure
+            COALESCE(SUM(a.flagRank = 1), 0) AS unsure, COALESCE(SUM(a.flagRank = 3), 0) AS ignored,
+            COALESCE(SUM($MARKED AND e.id GLOB 'mot-*'), 0) AS smallWords
         FROM entries e LEFT JOIN ($SUMMED_CARDS WHERE $SAYS_MORE GROUP BY entryId) a ON a.entryId = e.id
         WHERE e.type != 'Sentence' AND NOT (e.custom = 1 AND e.term LIKE '-%')
-            AND ((e.region IN (:regions) AND e.deck != 'topics' AND NOT ($UNLISTED)) OR a.newCards < a.totalCards OR a.flagRank = 2 OR a.priority > 0)
+            AND ((e.region IN (:regions) AND e.deck != 'topics' AND $OF_STUDIED_KIND AND NOT ($UNLISTED)) OR a.newCards < a.totalCards OR a.flagRank = 2 OR a.priority > 0)
         GROUP BY e.level
         ORDER BY e.level
         """
     )
-    fun observeLevelProgress(regions: List<String>): Flow<List<LevelProgress>>
+    fun observeLevelProgress(regions: List<String>, types: List<String>, decks: List<String>): Flow<List<LevelProgress>>
 
     /**
      * The learner's words for the top of Browse, each counted as its list shows it: no sentences, and Le
@@ -885,7 +1045,7 @@ interface CardDao {
     )
     fun observeLearned(since: Long, until: Long): Flow<List<LearnedAt>>
 
-    /** How many words of [level], in the learner's lists, they have started. This decides when to offer the next level. */
+    /** How many words of [level], in the learner's lists and not ignored, they have started. This decides when to offer the next level. */
     @Query(
         """
         SELECT :level AS level, COUNT(DISTINCT e.id) AS total,
@@ -893,10 +1053,11 @@ interface CardDao {
         FROM entries e
         LEFT JOIN cards c ON c.entryId = e.id
         WHERE e.level = :level AND e.region IN (:regions) AND e.deck != 'topics' AND e.type != 'Sentence'
-            AND (NOT ($UNLISTED) OR EXISTS (SELECT 1 FROM cards s WHERE s.entryId = e.id AND (s.state != 'New' OR s.flag = 'Mastered' OR s.priority > 0)))
+            AND NOT EXISTS (SELECT 1 FROM cards s WHERE s.entryId = e.id AND s.flag = 'Ignored')
+            AND (($OF_STUDIED_KIND AND NOT ($UNLISTED)) OR EXISTS (SELECT 1 FROM cards s WHERE s.entryId = e.id AND (s.state != 'New' OR s.flag = 'Mastered' OR s.priority > 0)))
         """
     )
-    suspend fun levelStarted(level: String, regions: List<String>): LevelCount
+    suspend fun levelStarted(level: String, regions: List<String>, types: List<String>, decks: List<String>): LevelCount
 }
 
 data class CardMaturity(val state: String, val flag: String, val settled: Boolean, val cards: Int)
@@ -905,6 +1066,15 @@ data class CardMaturity(val state: String, val flag: String, val settled: Boolea
 interface ReviewDao {
     @Insert
     suspend fun insert(review: ReviewEntity): Long
+
+    /** Whether word [entryId] was answered in another direction than [direction] later than [after], from [since] up to, but not at, [until]. */
+    @Query(
+        """
+        SELECT EXISTS (SELECT 1 FROM reviews WHERE entryId = :entryId AND direction != :direction
+            AND reviewedAt > :after AND reviewedAt >= :since AND reviewedAt < :until)
+        """
+    )
+    suspend fun answeredOtherWay(entryId: String, direction: Direction, after: Long, since: Long, until: Long): Boolean
 
     @Query("SELECT id FROM reviews WHERE entryId = :entryId AND direction = :direction AND reviewedAt = :reviewedAt")
     suspend fun idOf(entryId: String, direction: Direction, reviewedAt: Long): Long?

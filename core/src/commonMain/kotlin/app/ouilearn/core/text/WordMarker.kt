@@ -11,6 +11,8 @@
 
 package app.ouilearn.core.text
 
+import app.ouilearn.core.deck.Articles
+
 /**
  * Finds deck words and grammar words in French sentences, so the learner can tap any word for its
  * meaning and the app can underline the ones worth noticing.
@@ -40,7 +42,12 @@ class WordMarker(
     /** Off for a text's glossary, which spells its words as the text does: looking for other spellings takes most of the time there. */
     otherSpellings: Boolean = true,
 ) {
-    private val words = WordIndex(words, forms, grammar, otherSpellings)
+    /**
+     * The cards of grammar words, by id: « je », « avec ». A text finds the grammar word, whose meaning has
+     * every use, and its sheet and page lead to the card. A search finds the card.
+     */
+    private val small: Map<String, MarkWord> = grammar.mapNotNullTo(HashSet()) { it.second.card }.let { cards -> words.filter { it.id in cards } }.associateBy { it.id }
+    private val words = WordIndex(if (small.isEmpty()) words else words.filter { it.id !in small }, forms, grammar, otherSpellings)
     private val expressions = Expressions(this.words)
     private val senses = WordSenses(this.words, exceptions)
     private val pasted = PastedWords(this.words)
@@ -56,13 +63,38 @@ class WordMarker(
     fun prepareLookup() = lookup.prepare()
 
     /** The deck word with this [id], or null if the decks have none. */
-    fun word(id: String): MarkWord? = words.byId[id]
+    fun word(id: String): MarkWord? = words.byId[id] ?: small[id]
 
-    /** Whether [surface] is a name that is spelled like a word in the decks: « Martin », « Avenant ». */
-    fun isName(surface: String): Boolean = surface.firstOrNull()?.isUpperCase() == true && surface.lowercase() in NAMES
+    /** Whether [surface] is a name with no card that is spelled like a word in the decks: « Martin », « Avenant ». */
+    fun isName(surface: String): Boolean = surface.firstOrNull()?.isUpperCase() == true && surface.lowercase().let { word ->
+        word in NAMES && words.listed(word).none { Articles.isName(it.term) }
+    }
+
+    /** Whether token [i] is spelled like a place and is the last name of someone: « M. Laval », « Dr Paris », « Sophie Champagne ». */
+    private fun isSomeone(text: String, tokens: List<Token>, i: Int): Boolean {
+        val before = tokens.getOrNull(i - 1) ?: return false
+        if (!text[tokens[i].start].isUpperCase() || words.listed(tokens[i].text).none { Articles.isName(it.term) }) return false
+        return when (text.substring(before.end, tokens[i].start).replace('\u00a0', ' ')) {
+            " " -> before.text in TITLES || isShortTitle(text, before) || (text[before.start].isUpperCase() && isFirstName(text, before))
+            ". " -> isShortTitle(text, before)
+            else -> false
+        }
+    }
+
+    /** « La Nouvelle-Écosse », « la Nouvelle-France », « le Nouveau-Brunswick »: a place of its own, neither new nor Scotland. */
+    private fun isNewPlace(text: String, token: Token): Boolean =
+        NEW_PLACE.matchesAt(text.substring(token.start, token.end), 0)
+
+    /** « M », « Dr », and « Me », but not « me » or the initials « DR ». */
+    private fun isShortTitle(text: String, token: Token): Boolean =
+        token.text in SHORT_TITLES && text[token.start].isUpperCase() && (token.text == "m" || text[token.end - 1].isLowerCase())
+
+    /** « Pierre », « Sophie », and « François-Philippe ». */
+    private fun isFirstName(text: String, token: Token): Boolean =
+        token.text.split('-').all { it in FIRST_NAMES } || (skipNames && isName(text.substring(token.start, token.end)))
 
     /** Every deck word there is, for what reads their meanings. */
-    internal val deckWords: Collection<MarkWord> get() = words.byId.values
+    internal val deckWords: Collection<MarkWord> get() = words.byId.values + small.values
 
     /** Every distinct grammar word known to the marker (e.g. « à », « de », « le », « ne... que »). */
     fun allGrammarWords(): List<MarkWord> =
@@ -94,7 +126,10 @@ class WordMarker(
      * found only with the accents typed: « ete » doesn't find « été », nor « etes » « être ».
      */
     fun lookup(query: String, suggestions: Boolean = true, strictAccents: Boolean = false): LookupMatches =
-        lookup.matches(query, suggestions, strictAccents)
+        lookup.matches(query, suggestions, strictAccents).let { found ->
+            val cards = found.grammar.mapNotNull { g -> small[g.card]?.copy(surface = g.surface) }.distinctBy { it.id }
+            if (cards.isEmpty()) found else found.copy(entries = if (found.singleWord) cards + found.entries else found.entries + cards)
+        }
 
     /**
      * [query] in lower case with the apostrophes that were left out of it: « s'il vous plait » for « sil vous plait »,
@@ -161,7 +196,7 @@ class WordMarker(
                 i++
                 continue
             }
-            // « Paris », « Marc », « Mme Forestier »: a name spelled like a word in the decks.
+            // « Boston », « Marc », « Mme Forestier »: a name spelled like a word in the decks.
             if (skipNames && isName(text.substring(token.start, token.end))) {
                 out += TextWord(token.start, token.end, token.text, null)
                 i++
@@ -172,6 +207,7 @@ class WordMarker(
             // « Mets-en ! » agrees in Québec, but « mets-en deux dans le sac » puts some there.
             val puts = token.text == "mets-en" && i < tokens.lastIndex && joinable(text, tokens, i, 2)
             val word = if (goes || puts) null else senses.pick(text, tokens, i)?.let { senses.nameOrNot(text, tokens, i, it) }?.let { senses.withoutNames(text, token, it) }
+                ?.let { senses.heroine(tokens, i, it) }?.takeUnless { isSomeone(text, tokens, i) }
             if (word != null || '-' !in token.text) {
                 out += TextWord(token.start, token.end, token.text, word, word?.let { senses.other(text, tokens, i, it) })
             } else {
@@ -179,7 +215,9 @@ class WordMarker(
                 // « tout-à-fait », as older texts write « tout à fait ». « Par-ci, par-là » is here and there, not « par là ».
                 val hereAndThere = token.text == "par-là" && tokens.getOrNull(i - 1)?.text?.endsWith("ci") == true
                 val joined = if (hereAndThere) null else words.lookupExpression(token.text.replace('-', ' '))
-                if (reflImp != null) {
+                if (joined == null && isNewPlace(text, token)) {
+                    out += TextWord(token.start, token.end, token.text, null)
+                } else if (reflImp != null) {
                     out += TextWord(token.start, token.end, token.text, reflImp)
                 } else if (joined != null) {
                     out += TextWord(token.start, token.end, token.text, joined)
@@ -196,12 +234,19 @@ class WordMarker(
                             val meaning = when {
                                 // « à mi-chemin », « lèse-majesté »: a prefix (half, an offence against), not the note E or « léser ».
                                 p == 0 && part in HYPHEN_PREFIXES -> null
+                                // « Le lac Saint-Jean », « le boulevard Saint-Laurent »: the name, not jeans or « laurer ».
+                                skipNames && isName(text.substring(at, at + part.length)) -> null
                                 // « toi-même », « eux-mêmes »: the adjective (-self), not the adverb « even ».
                                 p > 0 && part in MEME -> words.candidates(part).firstOrNull { it.isAdjective() } ?: senses.alone(part)
                                 // « aide-moi », « prête-moi », « visite-t-on »: before a pronoun, the verb of an order or a question.
                                 p == 0 && parts.getOrNull(1) in HYPHEN_PRONOUNS ->
                                     words.candidates(part).firstOrNull { it.isVerb() && !it.isInfinitive(part) } ?: senses.alone(part)
-                                else -> senses.alone(part)
+                                // « ce livre-là », « cet été-là », « cette porte-ci »: what is pointed at is a noun.
+                                p == 0 && parts.size == 2 && parts[1] in HERE_THERE && senses.pointedAt(text, tokens, i, part) != null ->
+                                    senses.pointedAt(text, tokens, i, part)
+                                // « La Colombie-Britannique » isn't in Colombia.
+                                part == "colombie" && parts.getOrNull(p + 1) == "britannique" -> null
+                                else -> senses.partOfName(part, parts.getOrNull(p - 1), text[at].isUpperCase(), senses.alone(part))
                             }
                             out += TextWord(at, at + part.length, part, meaning)
                         }
@@ -274,6 +319,7 @@ class WordMarker(
 
     private companion object {
         private val NE = setOf("ne", "n")
+        private val NEW_PLACE = Regex("Nouve(?:lle|au)-\\p{Lu}.*")
         private const val APOSTROPHES = "'’"
         /** Letters French only writes before an apostrophe as words (« m' », « l' », « s' »). */
         private val LONE_LETTERS = setOf("m", "l", "s", "t", "d", "n", "j", "c")
@@ -281,12 +327,26 @@ class WordMarker(
         private val DICTIONARY_FRAME = Regex("""^(se |s['’])|( (de|à|en|sur))$""")
         /**
          * Names spelled like a word in the decks. Written with a capital they are the name (« à Paris », « Mme
-         * Forestier »), so a tap says it isn't in the word lists rather than opening « pari » or « forestier ».
+         * Forestier »), so a tap opens the name's own card, or says it isn't in the word lists, rather than opening
+         * « pari » or « forestier ».
          */
         private val NAMES = setOf(
             "paris", "bordeaux", "boston", "tours", "digne", "claire", "marc", "martin", "marie", "jean", "jeanne",
             "julien", "pierre", "rose", "roux", "forestier", "billot", "félicité", "passepartout", "lac-saint-jean", "palais-royal",
-            "racine", "avenant", "charmant", "rageuse", "violette", "cabriole", "baptiste", "cana", "suez", "fontaine",
+            "racine", "avenant", "charmant", "rageuse", "violette", "cabriole", "baptiste", "cana", "suez", "fontaine", "laurent", "madeleine", "percé", "ré",
+        )
+        private val TITLES = setOf(
+            "mme", "mlle", "madame", "mademoiselle", "monsieur", "docteur", "docteure", "professeur", "professeure", "maître",
+        )
+        /** Titles that are only read with a capital: « M. », and « Me » for « maître ». */
+        private val SHORT_TITLES = setOf("m", "mr", "dr", "me", "pr", "mme", "mlle")
+        /** First names that often stand before a last name spelled like a place, those of [NAMES] included. */
+        private val FIRST_NAMES = setOf(
+            "alain", "alice", "andré", "andrée", "anne", "antoine", "camille", "catherine", "charles", "claude", "daniel", "david",
+            "dominique", "édouard", "émilie", "éric", "françois", "françoise", "guy", "hélène", "henri", "isabelle", "jacques", "jean",
+            "jeanne", "jérôme", "julie", "léa", "louis", "louise", "luc", "lucas", "lucie", "marc", "marie", "maxime", "michel",
+            "michelle", "monique", "nathalie", "nicolas", "olivier", "patrick", "paul", "philippe", "pierre", "robert", "simon",
+            "sophie", "sylvie", "thérèse", "thomas", "valérie",
         )
         private val SPLIT_NEGATIONS = setOf(
             GrammarWords.PREFIX + "ne... que",
@@ -298,6 +358,7 @@ class WordMarker(
         )
         /** Prefixes written with a hyphen that are no word of their own: « mi-temps », « lèse-majesté ». */
         private val HYPHEN_PREFIXES = setOf("mi", "lèse")
+        private val HERE_THERE = setOf("ci", "là")
         /** Pronouns joined to a verb by a hyphen in an order or a question: « aide-moi », « dit-il », « visite-t-on ». */
         private val HYPHEN_PRONOUNS = setOf(
             "moi", "toi", "nous", "vous", "le", "la", "les", "lui", "leur", "y", "en", "t",

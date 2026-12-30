@@ -112,7 +112,7 @@ class PointerInputTest {
         var opened = 0
         setContent {
             SelectableText {
-                AppSheet(onDismissRequest = {}) {
+                AppSheet(onDismissRequest = {}, title = "A sheet") {
                     BasicText("On the sheet")
                     BasicText("A row", Modifier.clickable { opened++ }.padding(16.dp))
                 }

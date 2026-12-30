@@ -109,7 +109,7 @@ class LookedUpViewModel(private val data: AppServices) : ViewModel() {
             when (word.kind) {
                 LookedUpKind.Card -> null
                 LookedUpKind.Glossary -> LookedUpRow(listOf(word), word.word, word.gloss.orEmpty())
-                LookedUpKind.Grammar -> grammar[word.word]?.let { LookedUpRow(listOf(word), it.term, it.gloss, added = own[spelling(it.term)]?.id in queue, grammar = it) }
+                LookedUpKind.Grammar -> grammar[word.word]?.let { LookedUpRow(listOf(word), it.term, it.gloss, added = (own[spelling(it.term)]?.id ?: it.card) in queue, grammar = it) }
             }
         }
         return rows.groupBy { it.key }.values.map { same -> same.first().copy(words = same.flatMap { it.words }) }

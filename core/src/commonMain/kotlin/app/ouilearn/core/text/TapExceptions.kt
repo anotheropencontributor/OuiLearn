@@ -125,10 +125,6 @@ val TAP_EXCEPTIONS: List<TapException> = listOf(
         "« leur » is read as a determiner, which makes « fait » the noun « fact ». Here « leur » is a pronoun (them) and « fait arpenter » the verb.",
     ),
     TapException(
-        "la [nouvelle] Norvège", "lx-nouveau-adj", "Je suis la nouvelle Norvège d'où les blonds ciels s'en sont allés.",
-        "After an article and before a name, « nouvelle » is read as the noun (a piece of news). Here it is the adjective: the new Norway.",
-    ),
-    TapException(
         "la Sarre [gelée]", "lx-gele-adj", "Il regrettait le temps perdu à glisser sur la Sarre gelée.",
         "A river's name is not a noun the rules know, so « gelée » stays the noun (frost). After the name it is the adjective: the frozen Saar.",
     ),

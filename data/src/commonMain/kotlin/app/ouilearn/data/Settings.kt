@@ -35,10 +35,11 @@ enum class ThemeMode { System, Light, Dark }
 
 /**
  * How new cards are picked within the learner's levels. Stored by name, so never rename one.
- * [ByLevel] takes the most frequent words first and puts an expression or idiom after every few
+ * [ByLevel] is the recommended order, chosen by hand ([app.ouilearn.core.deck.Entry.place]), and
+ * [ByFrequency] takes the most frequent words first. Both put an expression or idiom after every few
  * words ([Settings.phraseEvery]). [Random] shuffles the cards of each level.
  */
-enum class NewCardOrder { ByLevel, Random }
+enum class NewCardOrder { ByLevel, ByFrequency, Random }
 
 enum class CardFont { Serif, Sans }
 
@@ -70,8 +71,13 @@ data class Settings(
     val startLevel: Level = Level.A1,
     val types: Set<EntryType> = EntryType.studied,
     val newCardOrder: NewCardOrder = NewCardOrder.ByLevel,
-    /** With [NewCardOrder.ByLevel], one new card in this many is an expression or idiom. */
-    val phraseEvery: Int = 5,
+    /** Except with [NewCardOrder.Random], one new card in this many is an expression or idiom. */
+    val phraseEvery: Int = PHRASE_EVERY,
+    /**
+     * Share a level's expressions and idioms out over its new cards, instead of one in [phraseEvery]. Null until the
+     * learner chooses: those who had chosen their own [phraseEvery] before there was this keep it ([sharesPhrases]).
+     */
+    val sharePhrases: Boolean? = null,
     val reviewMastered: Boolean = true,
     /** Let a few unsorted easier words take some of each day's new-card slots. */
     val mixEasierWords: Boolean = true,
@@ -164,14 +170,20 @@ data class Settings(
     val movedSeen: Boolean = true,
     /** The learner, whose tiles on Today are their own, has been offered one for My notes. It is offered once. */
     val notesTileOffered: Boolean = false,
+    /** The section of Learn opened last, by its name, or null before the first. Learn opens on it again; Settings has no row for it. */
+    val learnSection: String? = null,
     /** On a wide screen, the overview beside a study card is folded down to the day's goal. Set by the arrow on it; Settings has no row for it. */
     val studyOverviewFolded: Boolean = false,
+    /** The Culture bar on Reading was left open. Set by the bar itself; Settings has no row for it. */
+    val cultureOpen: Boolean = false,
     /** A dashed underline under words at or above the learner's level, in lessons, reading and situations. */
     val markHardWords: Boolean = true,
     /** Focused topics whose words come before any other new card until they have all been started. Always among [topics]. */
     val firstTopics: Set<String> = emptySet(),
     /** The offers already answered, such as the next level, the plan for the first weeks, fewer new cards, or rating the app, so each is made once. */
     val declinedOffers: Set<String> = emptySet(),
+    /** The levels whose words the learner has finished, which they stay when an update adds words to them ([FinishedLevels]). */
+    val finishedLevels: Set<Level> = emptySet(),
     val autoplay: Autoplay = Autoplay.WhenShown,
     val voiceAccent: VoiceAccent = VoiceAccent.FollowRegion,
     /** On Linux, reads with this computer's voice instead of the one the app brings. It stays with the device. */
@@ -240,6 +252,13 @@ data class Settings(
     val studyDirections: List<Direction>
         get() = if (listeningCards) directions.directions + Direction.Listening else directions.directions
 
+    /** Whether a level's expressions and idioms are shared out over its new cards ([sharePhrases]). */
+    val sharesPhrases: Boolean
+        get() = sharePhrases ?: (phraseEvery == PHRASE_EVERY)
+
+    /** The learner's own [phraseEvery]. It is their choice even when it is the usual one, which would otherwise turn [sharesPhrases] on. */
+    fun withPhraseEvery(every: Int): Settings = copy(phraseEvery = every, sharePhrases = false)
+
     /** Whether Le or la includes the C1 and C2 exceptions: as set, or from C1 when never set. */
     val genderAdvancedExceptionsOn: Boolean
         get() = genderAdvancedExceptions ?: (startLevel >= Level.C1)
@@ -296,7 +315,9 @@ data class Settings(
         smallTabs = DEFAULTS.smallTabs,
         keyHints = DEFAULTS.keyHints,
         tabsFollowTextSize = DEFAULTS.tabsFollowTextSize,
+        learnSection = DEFAULTS.learnSection,
         studyOverviewFolded = DEFAULTS.studyOverviewFolded,
+        cultureOpen = DEFAULTS.cultureOpen,
         autoplay = DEFAULTS.autoplay,
         voiceAccent = DEFAULTS.voiceAccent,
         computerVoice = DEFAULTS.computerVoice,
@@ -408,3 +429,6 @@ object TextSpeeds {
     /** The stop nearest to [speed]. */
     fun nearest(speed: Float): Float = ALL.minBy { abs(it - speed) }
 }
+
+/** The usual [Settings.phraseEvery]. Another one was chosen by the learner. */
+internal const val PHRASE_EVERY = 5

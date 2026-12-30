@@ -97,6 +97,7 @@ class TodayAndReadingTest {
                 waitFor("Not finished yet", "Something else")
             }
             click("Learn")
+            click("Lessons")
             click("Show the finished lesson")
             click(finished.title)
             click("Back")
@@ -145,7 +146,7 @@ class TodayAndReadingTest {
             click("Search")
             search("practice")
             click("Practice")
-            waitFor("A text read aloud, one paragraph at a time")
+            waitFor("agreeing, inviting…")
 
             // A half-written card is still there, though.
             click("Search")

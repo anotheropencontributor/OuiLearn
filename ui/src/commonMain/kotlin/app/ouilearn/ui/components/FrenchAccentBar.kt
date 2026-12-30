@@ -36,7 +36,7 @@ import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.constrainWidth
 import androidx.compose.ui.unit.dp
 
-private val FRENCH_ACCENTS = listOf("é", "è", "ê", "à", "â", "ç", "ù", "û", "ô", "î", "ï", "ë", "œ")
+internal val FRENCH_ACCENTS = listOf("é", "è", "ê", "à", "â", "ç", "ù", "û", "ô", "î", "ï", "ë", "œ")
 
 /** The keys under a note: the same letters with ü, and the quotation marks. */
 internal val NOTE_LETTERS = FRENCH_ACCENTS + listOf("ü", "«", "»")
@@ -53,13 +53,12 @@ fun insertAccent(value: TextFieldValue, accent: String): TextFieldValue {
  * scrolls, or with [wrap] makes equal rows, since scrolling sideways is awkward with a mouse.
  */
 @Composable
-fun FrenchAccentBar(onInsert: (String) -> Unit, modifier: Modifier = Modifier, wrap: Boolean = false) {
-    val gaps = Arrangement.spacedBy(6.dp)
+fun FrenchAccentBar(onInsert: (String) -> Unit, modifier: Modifier = Modifier, wrap: Boolean = false, letters: List<String> = FRENCH_ACCENTS) {
     if (wrap) {
-        EvenRows(modifier) { FRENCH_ACCENTS.forEach { AccentKey(it, onInsert) } }
+        EvenRows(modifier) { letters.forEach { AccentKey(it, onInsert) } }
     } else {
         val row = rememberLazyListState()
-        LazyRow(modifier.fadingEnds(row), row, horizontalArrangement = gaps) { items(FRENCH_ACCENTS) { AccentKey(it, onInsert) } }
+        LazyRow(modifier.fadingEnds(row), row, horizontalArrangement = Arrangement.spacedBy(KEY_GAP)) { items(letters) { AccentKey(it, onInsert) } }
     }
 }
 
@@ -68,7 +67,9 @@ fun FrenchAccentBar(onInsert: (String) -> Unit, modifier: Modifier = Modifier, w
 private fun EvenRows(modifier: Modifier, keys: @Composable () -> Unit) {
     Layout(keys, modifier) { measurables, room ->
         val gap = KEY_GAP.roundToPx()
-        val least = maxOf(KEY_WIDTH.roundToPx(), measurables.maxOf { it.maxIntrinsicWidth(Constraints.Infinity) })
+        // Up to 48 dp it is only the room to touch, which the gaps beside a key leave it anyway.
+        val natural = measurables.maxOf { it.maxIntrinsicWidth(Constraints.Infinity) }
+        val least = if (natural > TOUCH_SIZE.roundToPx()) natural else KEY_WIDTH.roundToPx()
         val fit = if (room.hasBoundedWidth) ((room.maxWidth + gap) / (least + gap)).coerceIn(1, measurables.size) else measurables.size
         val rows = (measurables.size + fit - 1) / fit
         val inRow = (measurables.size + rows - 1) / rows
@@ -82,10 +83,10 @@ private fun EvenRows(modifier: Modifier, keys: @Composable () -> Unit) {
 }
 
 private val KEY_WIDTH = 44.dp
-private val KEY_GAP = 4.dp
+private val KEY_GAP = CHIP_GAP
 
 /** Wide enough for the rows to end where the field above them does, unless the window is very wide. */
-private val KEY_WIDEST = 96.dp
+private val KEY_WIDEST = 160.dp
 
 /** Fades the row at the ends where more of it is out of sight, since a key cut off exactly at its edge looks like the last one. */
 private fun Modifier.fadingEnds(row: LazyListState): Modifier = graphicsLayer(compositingStrategy = CompositingStrategy.Offscreen).drawWithContent {
@@ -98,4 +99,4 @@ private fun Modifier.fadingEnds(row: LazyListState): Modifier = graphicsLayer(co
 private val END_FADE = 24.dp
 
 @Composable
-private fun AccentKey(accent: String, onInsert: (String) -> Unit) = SuggestionChip(onClick = { onInsert(accent) }, label = { Text(accent, Modifier.fillMaxWidth(), textAlign = TextAlign.Center) })
+private fun AccentKey(accent: String, onInsert: (String) -> Unit) = SuggestionChip(onClick = { onInsert(accent) }, modifier = Modifier.chipHeight(), label = { Text(accent, Modifier.fillMaxWidth(), textAlign = TextAlign.Center) })

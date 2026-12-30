@@ -17,6 +17,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -72,6 +73,13 @@ fun Panel(onClick: () -> Unit, modifier: Modifier = Modifier, open: Boolean = fa
         CompositionLocalProvider(LocalRowPresses provides presses) { column.content() }
     }
 }
+
+/**
+ * The margins of a panel that starts with a title or French and ends in a button, a bar, a tag, or
+ * small print. A line of text has room of its own over its capitals, so with the same margin all
+ * round the space at the top looks the larger one.
+ */
+val TitledMargins = PaddingValues(start = Spacing.l, end = Spacing.l, top = Spacing.m, bottom = Spacing.l)
 
 /** A row of a [Panel] that opens something when pressed. A [Chevron] in it moves with the press. */
 @Composable

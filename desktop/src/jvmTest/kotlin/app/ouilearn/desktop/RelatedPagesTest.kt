@@ -19,12 +19,14 @@ import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.lessons.ExerciseType
@@ -34,21 +36,25 @@ import app.ouilearn.core.lessons.PointPractice
 import app.ouilearn.core.lessons.PointQuestion
 import app.ouilearn.data.ActivityKind
 import app.ouilearn.data.db.Flag
+import app.ouilearn.ui.CultureRoute
 import app.ouilearn.ui.EntryRoute
 import app.ouilearn.ui.GrammarWordRoute
 import app.ouilearn.ui.LessonRoute
 import app.ouilearn.ui.Navigator
 import app.ouilearn.ui.PractiseRoute
+import app.ouilearn.ui.ReadingRoute
 import app.ouilearn.ui.RouteScreen
 import app.ouilearn.ui.SituationRoute
 import app.ouilearn.ui.StudyRoute
 import app.ouilearn.ui.TabState
+import app.ouilearn.ui.TopicRoute
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.entry.EntryScreen
 import app.ouilearn.ui.grammar.GrammarPointScreen
 import app.ouilearn.ui.grammar.PointPracticeScreen
 import app.ouilearn.ui.linkOpener
+import app.ouilearn.ui.mistakes.MistakeScreen
 import app.ouilearn.ui.study.StudyScreen
 import app.ouilearn.ui.topics.TopicScreen
 import kotlin.test.Test
@@ -93,6 +99,30 @@ class RelatedPagesTest : RoundTests() {
         assertTrue(texts().size - before >= count - 4, "$count: ${texts()}")
         press("perdre la tête")
         assertEquals(LinkKind.Word, opened.single().kind)
+    }
+
+    /** Small words asks for « bon », « bien », and what compares them, so their pages lead there. The nouns are other words. */
+    @Test
+    fun bonAndBienLeadToTheirPracticeButTheNounsDoNot() {
+        val link = "Small words: Bon or bien"
+        for (id in listOf("lx-bon-adj", "lx-bien-adv", "lx-bien-adj", "meilleur-better", "lx-mieux-adv", "lx-mauvais-adj", "lx-mal-adv", "lx-mal-adj", "lx-pire-adj")) {
+            opened.clear()
+            play({ EntryScreen(id, onBack = {}, onEdit = {}, onOpenLink = { opened += it }) }) {
+                waitUntil(id, 30_000) { shows(link) }
+                assertTrue(shows("Practise it"))
+                onAllNodesWithText(link).onFirst().performScrollTo()
+                press(link)
+                assertEquals(LinkKind.SmallWords to "bon-bien", opened.single().let { it.kind to it.id })
+            }
+        }
+        for (id in listOf("lx-bien-noun", "lx-mal-noun", "lx-bon-noun", "lx-mieux-noun", "lx-meilleur-noun")) {
+            play({ EntryScreen(id, onBack = {}, onEdit = {}, onOpenLink = {}) }) {
+                // The links come together, and the synonyms or the topics of a noun with them.
+                waitUntil(id, 30_000) { shows("Examples") || shows("Synonyms") }
+                waitForIdle()
+                assertFalse(shows(link), id)
+            }
+        }
     }
 
     /** A common verb's page goes on for several screens, so its conjugations aren't left for the end. */
@@ -235,8 +265,8 @@ class RelatedPagesTest : RoundTests() {
         play(page(GrammarWordRoute("dont"))) {
             waitFor("Add to my cards")
             press("Add to my cards")
-            waitFor("Open my card")
-            press("Open my card")
+            waitFor("Open the card")
+            press("Open the card")
         }
         val card = routes.single() as EntryRoute
         routes.clear()
@@ -306,6 +336,82 @@ class RelatedPagesTest : RoundTests() {
         assertEquals(listOf(lessons.first().id, texts.first().id), opened.map { it.id })
     }
 
+    /** « En France, au Canada » is practised with the countries, so each leads to the other. */
+    @Test
+    fun theCountriesLeadToTheMistakeOnTheirPrepositions() = play({ TopicScreen("countries", onBack = {}, onPractise = {}, onOpenEntry = {}, onOpenLink = { opened += it }) }) {
+        waitFor("1 common mistake")
+        press("1 common mistake")
+        waitForIdle()
+        press("En France, au Canada, à Paris")
+        assertEquals(LinkKind.Mistake to "places", opened.single().let { it.kind to it.id })
+    }
+
+    /** The mistake is about two hundred countries, so its page names their topic and the one of the places, and lists none of them. */
+    @Test
+    fun theMistakeOnPrepositionsLeadsToTheCountries() = play({ MistakeScreen("places", onBack = {}, onPractise = {}, onOpenLink = { opened += it }) }) {
+        waitFor("Countries and nationalities")
+        assertFalse(texts().any { it == "Allemagne" || it == "Zimbabwe" || it == "Paris" })
+        assertTrue("Places in France and Québec" in texts())
+        onAllNodesWithText("Countries and nationalities").onFirst().performScrollTo()
+        press("Countries and nationalities")
+        assertEquals(LinkKind.Topic to "countries", opened.single().let { it.kind to it.id })
+    }
+
+    /** The same mistake is about regions and towns, so their topic leads to it too. */
+    @Test
+    fun thePlacesLeadToTheMistakeOnTheirPrepositions() = play({ TopicScreen("places", onBack = {}, onPractise = {}, onOpenEntry = {}, onOpenLink = { opened += it }) }) {
+        waitFor("1 common mistake")
+        press("1 common mistake")
+        waitForIdle()
+        press("En France, au Canada, à Paris")
+        assertEquals(LinkKind.Mistake to "places", opened.single().let { it.kind to it.id })
+    }
+
+    @Test
+    fun theCountriesLeadToTheirDrill() = play({ TopicScreen("countries", onBack = {}, onPractise = {}, onOpenEntry = {}, onOpenLink = { opened += it }) }) {
+        waitFor("Small words: En or au")
+        press("Small words: En or au")
+        assertEquals(LinkKind.SmallWords to "countries-in,countries-from", opened.single().let { it.kind to it.id })
+    }
+
+    /** The page of a country leads to the trainer that asks which small word goes with it. */
+    @Test
+    fun aCountryLeadsToItsSmallWords() = play({ EntryScreen("senegal", onBack = {}, onEdit = {}, onOpenLink = { opened += it }) }) {
+        waitFor("Small words: En or au")
+        assertTrue(shows("Small words: From a country"))
+        onAllNodesWithText("Small words: En or au").onFirst().performScrollTo()
+        press("Small words: En or au")
+        assertEquals(LinkKind.SmallWords to "countries-in", opened.single().let { it.kind to it.id })
+    }
+
+    /** So does the card of a small word, as the word's own page does. */
+    @Test
+    fun theCardOfASmallWordLeadsToItsGroup() = play({ EntryScreen("mot-dans", onBack = {}, onEdit = {}, onOpenLink = { opened += it }) }) {
+        waitFor("Small words: Dans or en")
+        onAllNodesWithText("Small words: Dans or en").onFirst().performScrollTo()
+        press("Small words: Dans or en")
+        assertEquals(LinkKind.SmallWords to "dans-en", opened.single().let { it.kind to it.id })
+    }
+
+    @Test
+    fun theTopicOfTheArtsLeadsToCulture() = play(page(TopicRoute("culture"))) {
+        waitFor("Life in France and Québec, and jokes")
+        press("Culture")
+        assertEquals(CultureRoute, routes.single())
+    }
+
+    /** At the end of a text about culture, the others are one press away. */
+    @Test
+    fun aTextAboutCultureLeadsToTheOthers() = play(page(ReadingRoute("culture-chalet"))) {
+        val link = hasText("Culture") and hasClickAction()
+        waitUntil("the text is there", timeoutMillis = 30_000) { onAllNodes(hasScrollToIndexAction()).fetchSemanticsNodes().isNotEmpty() }
+        waitUntil("the link to Culture", timeoutMillis = 30_000) {
+            runCatching { onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(link) }.isSuccess
+        }
+        press("Culture")
+        assertEquals(CultureRoute, routes.single())
+    }
+
     /** A whole round leaves the lessons' scores and everything a backup keeps of practice as they were. */
     @Test
     fun practisingAPointKeepsNothing() {
@@ -322,7 +428,7 @@ class RelatedPagesTest : RoundTests() {
                 is PointQuestion.OfMistake -> it.drill.choices to it.drill.answer
             }.takeIf { (all, _) -> all.isNotEmpty() }
         }
-        val tiles = questions.mapNotNull { (it as? PointQuestion.OfLesson)?.exercise?.takeIf { e -> e.type == ExerciseType.Build }?.answer }.flatMap(Lessons::tiles).toSet()
+        val built = questions.mapNotNull { (it as? PointQuestion.OfLesson)?.exercise?.takeIf { e -> e.type == ExerciseType.Build } }.associateBy { plain(it.en) }
         val lessons = container.lessonProgress.export()
         val activity = container.activityProgress.export()
         play({ PointPracticeScreen("passe-compose", onBack = {}, onOpenMistake = {}, onOpenLesson = {}, onOpenLink = { opened += it }) }) {
@@ -338,8 +444,7 @@ class RelatedPagesTest : RoundTests() {
                         shows("Show answer") -> press("Show answer")
                         choice != null -> press(choice.second)
                         else -> {
-                            press(tiles.first { plain(it) in shown })
-                            waitForIdle()
+                            place(Lessons.tiles(built.getValue(shown.first { it in built })).reversed())
                             press("Check")
                         }
                     }

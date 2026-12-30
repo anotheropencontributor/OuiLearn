@@ -451,7 +451,7 @@ GROUPS = [
                      ("fees-simple", "La jeune fille lui a donné de l'eau avec gentillesse.")]),
         point("relatifs", "pronoms relatifs qui, que, où", "relative pronouns",
               hint="who, that, where: qui, que, où",
-              search=["pronoms relatifs", "propositions relatives", "subordonnée relative", "relative clauses", "ce qui", "ce que", "who", "which",
+              search=["pronoms relatifs", "qui que", "propositions relatives", "subordonnée relative", "relative clauses", "ce qui", "ce que", "who", "which",
                       "that", "whom"],
               lessons=["a2-relatives"], also=["b2-dont-lequel", "b2-agreement"], mistakes=["preposition-relative"],
               texts=[("chaperon-rouge-simple", "Il était une fois une petite fille qui habitait dans un village."),

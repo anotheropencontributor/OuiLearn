@@ -55,14 +55,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: setup and tabs
+          - name: tabs
             long: only
           - name: everything else
             long: skip
     env:
-      # The two tests that take as long as all the others together. One job runs only these and the other
-      # skips only these, so a new test is run without being named here.
-      LONG_TESTS: OuiLearnScreens/ScreensTests/testSetup OuiLearnScreens/ScreensTests/testTabs
+      # The longest test. One job runs only this one and the other skips only this one, so a new test is run
+      # without being named here.
+      LONG_TEST: OuiLearnScreens/ScreensTests/testTabs
     runs-on: macos-26
     timeout-minutes: 90
     steps:
@@ -97,9 +97,7 @@ jobs:
         env:
           LONG: ${{ matrix.long }}
         run: |
-          selection=(-skip-testing:OuiLearnScreens/LayoutTests)
-          for test in $LONG_TESTS; do selection+=("-$LONG-testing:$test"); done
-          python3 .github/scripts/run_ios_tests.py iPhone "${selection[@]}"
+          python3 .github/scripts/run_ios_tests.py iPhone -skip-testing:OuiLearnScreens/LayoutTests "-$LONG-testing:$LONG_TEST"
 
       - name: Summarise errors
         if: failure()

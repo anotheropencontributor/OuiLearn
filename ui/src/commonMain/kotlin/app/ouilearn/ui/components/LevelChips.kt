@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -70,7 +69,7 @@ private fun LevelButtons(on: (Level) -> Boolean, role: Role, onPick: (Level) -> 
         val oneLine = labelsFit(levels.map { it.name }, share - LEVEL_PADDING * 2, style, min = style.fontSize)
         val inHalves = (this.maxWidth - LEVEL_GAP * (levels.size / 2 - 1)) / (levels.size / 2)
         val showTick = tick && labelsFit(levels.map { it.name }, (if (oneLine) share else inHalves) - LEVEL_PADDING * 2 - TICK, style, min = style.fontSize)
-        Column(group, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Column(group) {
             levels.chunked(if (oneLine) levels.size else levels.size / 2).forEach { line ->
                 Row(horizontalArrangement = Arrangement.spacedBy(LEVEL_GAP), verticalAlignment = Alignment.CenterVertically) {
                     line.forEach { LevelChip(it, on(it), role, showTick, onPick, Modifier.weight(1f)) }
@@ -100,7 +99,7 @@ private fun LevelChip(level: Level, on: Boolean, kind: Role, tick: Boolean, onPi
         colors = ButtonDefaults.outlinedButtonColors(containerColor = container, contentColor = content),
         border = if (on) BorderStroke(CHOSEN_OUTLINE, colors.primary) else BorderStroke(1.dp, colors.outlineVariant),
         contentPadding = PaddingValues(0.dp),
-        modifier = modifier.heightIn(min = 32.dp).semantics {
+        modifier = modifier.chipHeight().semantics {
             role = kind
             selected = on
         }.then(if (kind == Role.Checkbox) Modifier.heardAsTicked(on) else Modifier),

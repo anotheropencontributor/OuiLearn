@@ -85,7 +85,9 @@ actual fun SelectableText(parts: Boolean, copy: String?, content: @Composable ()
     ContextMenuDataProvider({ all }) { SelectionContainer(Modifier.selectableTextStop(parts), content = content) }
 }
 
-private val ScrollbarModifier = Modifier.fillMaxHeight().padding(vertical = 4.dp, horizontal = 2.dp)
+/** In a window it ends over the round corner at the window's foot, which would cut its last part away. */
+private val ScrollbarModifier: Modifier
+    @Composable get() = Modifier.fillMaxHeight().padding(start = 2.dp, top = 4.dp, end = 2.dp, bottom = if (LocalInWindow.current) 16.dp else 4.dp)
 
 /**
  * Lays the bar over the box without taking part in its size: a bar that filled the height itself

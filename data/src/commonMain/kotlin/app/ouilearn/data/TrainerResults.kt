@@ -17,6 +17,7 @@ import app.ouilearn.core.phrases.PhraseKind
 enum class Trainer {
     Conjugation,
     Gender,
+    SmallWords,
     Expressions,
     Constructions,
     LinkingWords,

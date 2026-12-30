@@ -79,6 +79,7 @@ import app.ouilearn.ui.components.Ask
 import app.ouilearn.ui.components.CentredColumn
 import app.ouilearn.ui.components.CentredLine
 import app.ouilearn.ui.components.CheckRow
+import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.EndChoices
 import app.ouilearn.ui.components.EndPage
 import app.ouilearn.ui.components.EndScore
@@ -103,6 +104,7 @@ import app.ouilearn.ui.components.RoundOverview
 import app.ouilearn.ui.components.RoundPlace
 import app.ouilearn.ui.components.SetupPage
 import app.ouilearn.ui.components.SetupTitle
+import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.TrainerCard
 import app.ouilearn.ui.components.TrainerChoice
@@ -115,7 +117,6 @@ import app.ouilearn.ui.components.TypedAnswer
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.asTallAsLetters
-import app.ouilearn.ui.components.choiceLabel
 import app.ouilearn.ui.components.detailLine
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.familyLabel
@@ -320,7 +321,7 @@ class PhraseViewModel(
     private var pressed: PhraseExercise? = null
 
     private val _own = MutableStateFlow<Set<String>>(emptySet())
-    /** The small words, by id, that the learner has made a card for. The decks have none for them. */
+    /** The small words, by id, that the learner has made a card for, of those the decks have none for. */
     val own: StateFlow<Set<String>> = _own.asStateFlow()
     /** Held while such cards are read or made: a second tap finds the first one's card, and a slow read can't hide it. */
     private val ownCards = Mutex()
@@ -331,6 +332,13 @@ class PhraseViewModel(
     private var plan: RoundPlan? = null
     /** A round Android put away with the app, until the phrases it asks about are loaded. */
     private var kept: List<String>? = null
+        set(value) {
+            field = value
+            _comingBack.value = value != null
+        }
+    private val _comingBack = MutableStateFlow(false)
+    /** Whether such a round is still to come back. */
+    val comingBack: StateFlow<Boolean> = _comingBack.asStateFlow()
     private var questions: List<PhraseQuestion> = emptyList()
     private val _round = MutableStateFlow(Round(0))
     /** Where the learner is in the round. */
@@ -546,8 +554,8 @@ class PhraseViewModel(
     }
 
     /**
-     * Puts the phrases first among the new cards. A small word gets a card of its own, since the decks
-     * have none, or its card back if the learner had ignored it.
+     * Puts the phrases first among the new cards. A small word the decks have no card for gets
+     * one of its own, or its card back if the learner had ignored it.
      */
     fun add(items: Collection<PhraseItem>) {
         appScope.launch {
@@ -607,6 +615,10 @@ fun PhraseScreen(
             vm.startFocused(focus)
         }
     }
+    // The page stays empty until a round that starts by itself is there: its first page would only flash by.
+    val comingBack by vm.comingBack.collectAsStateWithLifecycle()
+    val starting = !started && (comingBack || focus.isNotEmpty() && !focusUsed)
+    ComeInWith(ready = !starting)
 
     val leave = {
         when {
@@ -623,7 +635,7 @@ fun PhraseScreen(
         changing = true
     }
 
-    TrainerColumn(starts = !started && !changing) {
+    TrainerColumn(starts = !started && !changing && !starting) {
         PageScaffold(
             topBar = {
                 if (started) {
@@ -649,6 +661,7 @@ fun PhraseScreen(
             },
         ) { padding ->
             val s = settings ?: return@PageScaffold
+            if (starting) return@PageScaffold StillReading(padding)
             if (!started && !changing) {
                 Start(vm, kind, padding, s, onChange = { changing = true }, open)
                 return@PageScaffold
@@ -746,7 +759,6 @@ private fun Start(vm: PhraseViewModel, kind: PhraseKind, padding: PaddingValues,
                     },
                     if (choices.typeGaps && PhraseExercise.Gap in choices.exercises) stringResource(Res.string.phrase_card_typed) else null,
                 )),
-                label = choiceLabel(practised = result != null || totals.right(kind) > 0 || saved != PhraseChoices.defaults(kind)),
                 onStart = { vm.start() },
                 onChange = onChange,
                 result = result,

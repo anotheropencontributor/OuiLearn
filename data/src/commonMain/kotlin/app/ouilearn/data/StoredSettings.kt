@@ -19,6 +19,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
+import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.withIdiomsMerged
 import app.ouilearn.core.routine.Routine
 
@@ -73,6 +74,7 @@ internal val STORED_SETTINGS: List<StoredSetting<*>> = listOf(
     choices("types", { types }) { copy(types = it.withIdiomsMerged()) },
     choice("new_card_order", { newCardOrder }) { copy(newCardOrder = it) },
     number("phrase_every", { phraseEvery }) { copy(phraseEvery = it) },
+    flag("share_phrases", { sharePhrases }) { copy(sharePhrases = it) },
     flag("review_mastered", { reviewMastered }) { copy(reviewMastered = it) },
     flag("mix_easier_words", { mixEasierWords }) { copy(mixEasierWords = it) },
     number("easier_per_day", { easierPerDay }) { copy(easierPerDay = it) },
@@ -100,9 +102,12 @@ internal val STORED_SETTINGS: List<StoredSetting<*>> = listOf(
     flag("key_hints", { keyHints }) { copy(keyHints = it) },
     flag("tabs_follow_text_size", { tabsFollowTextSize }) { copy(tabsFollowTextSize = it) },
     flag("study_overview_folded", { studyOverviewFolded }) { copy(studyOverviewFolded = it) },
+    StoredSetting(stringPreferencesKey("learn_section"), { it }, { learnSection }) { copy(learnSection = it) },
+    flag("culture_open", { cultureOpen }) { copy(cultureOpen = it) },
     flag("mark_hard_words", { markHardWords }) { copy(markHardWords = it) },
     names("first_topics", { firstTopics }) { copy(firstTopics = it) },
     names("declined_offers", { declinedOffers }) { copy(declinedOffers = it) },
+    names("finished_levels", { finishedLevels.mapTo(LinkedHashSet()) { it.name } }) { copy(finishedLevels = it.mapNotNullTo(LinkedHashSet()) { name -> enumOrNull<Level>(name) }) },
     choice("autoplay", { autoplay }) { copy(autoplay = it) },
     choice("voice_accent", { voiceAccent }) { copy(voiceAccent = it) },
     decimal("speech_rate", { speechRate }) { copy(speechRate = it) },

@@ -1,5 +1,5 @@
 {
- "version": 20,
+ "version": 29,
  "categories": [
   {
    "id": "calques",
@@ -151,6 +151,7 @@
     "lx-tort-noun",
     "lx-sommeil-noun",
     "j-ai-faim",
+    "avoir-soif",
     "avoir-raison",
     "avoir-tort",
     "avoir-sommeil",
@@ -179,7 +180,7 @@
    ],
    "drills": [
     {
-     "prompt": "I'm hot, I'm taking my jumper off. → ___ chaud, j'enlève mon pull.",
+     "prompt": "I'm hot, I'm taking my sweater off. → ___ chaud, j'enlève mon pull.",
      "choices": [
       "Je suis",
       "J'ai",
@@ -213,7 +214,11 @@
     "lx-chaud-adj",
     "lx-froid-adj",
     "lx-chaud-noun",
-    "lx-froid-noun"
+    "lx-froid-noun",
+    "avoir-chaud",
+    "avoir-froid",
+    "il-fait-chaud",
+    "il-fait-froid"
    ]
   },
   {
@@ -557,6 +562,11 @@
      "why": "Écouter already means 'to listen to', so the pronoun attaches directly: écoute-moi. There's no « à »."
     }
    ],
+   "practice": {
+    "small_words": [
+     "le-lui"
+    ]
+   },
    "words": [
     "lx-chercher-verb",
     "lx-attendre-verb",
@@ -622,6 +632,11 @@
      "why": "Ressembler always takes à: elle ressemble à sa sœur. Without à the sentence is incomplete, and de is the wrong preposition."
     }
    ],
+   "practice": {
+    "small_words": [
+     "le-lui"
+    ]
+   },
    "words": [
     "lx-telephoner-verb",
     "lx-repondre-verb",
@@ -1010,6 +1025,11 @@
      "why": "A demand is stronger than a request, so it's exiger. « Demande » would only say that the union is asking for a rise."
     }
    ],
+   "practice": {
+    "small_words": [
+     "a-de"
+    ]
+   },
    "words": [
     "lx-demander-verb"
    ]
@@ -1367,7 +1387,12 @@
    ],
    "grammarWords": [
     "depuis"
-   ]
+   ],
+   "practice": {
+    "small_words": [
+     "dans-en/since/over"
+    ]
+   }
   },
   {
    "id": "pendant-pour",
@@ -1424,7 +1449,12 @@
     "pendant",
     "depuis",
     "pour"
-   ]
+   ],
+   "practice": {
+    "small_words": [
+     "dans-en/since/over/planned"
+    ]
+   }
   },
   {
    "id": "places",
@@ -1432,7 +1462,7 @@
    "level": "A2",
    "title": "En France, au Canada, à Paris",
    "summary": "Which preposition goes with which place.",
-   "explanation": "Cities take à (à Paris, à Montréal). Feminine countries and continents take en (en France, en Italie, en Europe). Most of them end in -e. Masculine countries take au (au Canada, au Japon, and au Mexique, which is masculine despite its -e), or en if they start with a vowel (en Iran). Plural countries take aux (aux États-Unis). The same rule covers Québec: « au Québec » for the province, « à Québec » for the city.",
+   "explanation": "Cities take à (à Paris, à Montréal). Feminine countries and continents take en (en France, en Italie, en Europe). Most of them end in -e. Masculine countries take au (au Canada, au Japon, and au Mexique, which is masculine despite its -e), or en if they start with a vowel (en Iran). Plural countries take aux (aux États-Unis). A few countries, most of them islands or named after a city, have no article and take à (à Cuba, à Monaco). Regions work in much the same way: en Bretagne, en Gaspésie, but often dans le for a masculine one (dans le Bas-Saint-Laurent). A city with Le in its name takes au (au Havre). The same rule covers Québec: « au Québec » for the province, « à Québec » for the city.",
    "examples": [
     {
      "wrong": "Je vais à la France.",
@@ -1481,6 +1511,56 @@
      "why": "L'Italie is feminine, so it's en Italie. Most countries ending in -e are feminine and take en."
     },
     {
+     "prompt": "in the Philippines",
+     "choices": [
+      "en Philippines",
+      "aux Philippines",
+      "à Philippines"
+     ],
+     "answer": "aux Philippines",
+     "why": "Les Philippines is plural, so it's aux Philippines, like aux États-Unis. En and à are for countries in the singular."
+    },
+    {
+     "prompt": "in Angola",
+     "choices": [
+      "en Angola",
+      "au Angola",
+      "à Angola"
+     ],
+     "answer": "en Angola",
+     "why": "L'Angola is masculine, but it starts with a vowel, so it takes en. Au only comes before a consonant, and à is for cities and countries without an article."
+    },
+    {
+     "prompt": "in Cuba",
+     "choices": [
+      "en Cuba",
+      "au Cuba",
+      "à Cuba"
+     ],
+     "answer": "à Cuba",
+     "why": "Cuba has no article in French, so it takes à, like a city. En and au are for countries that have an article."
+    },
+    {
+     "prompt": "in Gaspésie",
+     "choices": [
+      "en Gaspésie",
+      "à Gaspésie",
+      "au Gaspésie"
+     ],
+     "answer": "en Gaspésie",
+     "why": "La Gaspésie is a feminine region, and most of those take en, like feminine countries: en Bretagne, en Estrie. À is for cities, and au for masculine names."
+    },
+    {
+     "prompt": "in Le Havre (a city)",
+     "choices": [
+      "à Le Havre",
+      "au Havre",
+      "en Le Havre"
+     ],
+     "answer": "au Havre",
+     "why": "A city takes à, and à joins with the Le of the name: au Havre, and du Havre with de. La doesn't change: à La Rochelle. En is for countries and regions."
+    },
+    {
      "prompt": "I live in Québec City.",
      "answer": "J'habite à Québec.",
      "accept": [
@@ -1490,8 +1570,300 @@
      "why": "Québec the city takes à; the province takes au."
     }
    ],
+   "practice": {
+    "small_words": [
+     "countries-in"
+    ],
+    "topics": [
+     "countries",
+     "places"
+    ]
+   },
    "words": [
-    "lx-pays-noun"
+    "lx-pays-noun",
+    "allemagne",
+    "angleterre",
+    "belgique",
+    "canada",
+    "espagne",
+    "etats-unis",
+    "europe",
+    "france",
+    "italie",
+    "quebec",
+    "suisse-pays",
+    "afrique",
+    "algerie",
+    "amerique",
+    "andorre",
+    "asie",
+    "australie",
+    "bangladesh",
+    "benin",
+    "bresil",
+    "burkina-faso",
+    "cameroun",
+    "chine",
+    "cote-d-ivoire",
+    "ecosse",
+    "egypte",
+    "ethiopie",
+    "grece",
+    "haiti",
+    "inde",
+    "indonesie",
+    "iran",
+    "irlande",
+    "irlande-du-nord",
+    "japon",
+    "luxembourg",
+    "madagascar",
+    "maroc",
+    "mexique",
+    "monaco",
+    "nigeria",
+    "nouvelle-zelande",
+    "oceanie",
+    "pakistan",
+    "pays-bas",
+    "pays-de-galles",
+    "philippines",
+    "pologne",
+    "portugal",
+    "republique-democratique-du-congo",
+    "republique-tcheque",
+    "roumanie",
+    "royaume-uni",
+    "russie",
+    "senegal",
+    "suede",
+    "tunisie",
+    "turquie",
+    "ukraine",
+    "vietnam",
+    "afghanistan",
+    "afrique-du-sud",
+    "angola",
+    "arabie-saoudite",
+    "argentine",
+    "autriche",
+    "azerbaidjan",
+    "bielorussie",
+    "birmanie",
+    "bolivie",
+    "bulgarie",
+    "burundi",
+    "cambodge",
+    "centrafrique",
+    "chili",
+    "colombie",
+    "congo",
+    "coree-du-nord",
+    "coree-du-sud",
+    "costa-rica",
+    "cuba",
+    "danemark",
+    "emirats-arabes-unis",
+    "equateur",
+    "finlande",
+    "ghana",
+    "guatemala",
+    "guinee",
+    "honduras",
+    "hongrie",
+    "irak",
+    "israel",
+    "jordanie",
+    "kazakhstan",
+    "kenya",
+    "kirghizistan",
+    "laos",
+    "liban",
+    "liberia",
+    "libye",
+    "malaisie",
+    "malawi",
+    "mali",
+    "mauritanie",
+    "mozambique",
+    "nepal",
+    "nicaragua",
+    "niger",
+    "norvege",
+    "oman",
+    "ouganda",
+    "ouzbekistan",
+    "palestine",
+    "papouasie-nouvelle-guinee",
+    "paraguay",
+    "perou",
+    "republique-dominicaine",
+    "rwanda",
+    "salvador",
+    "serbie",
+    "sierra-leone",
+    "singapour",
+    "slovaquie",
+    "somalie",
+    "soudan",
+    "soudan-du-sud",
+    "sri-lanka",
+    "syrie",
+    "tadjikistan",
+    "taiwan",
+    "tanzanie",
+    "tchad",
+    "thailande",
+    "togo",
+    "turkmenistan",
+    "venezuela",
+    "yemen",
+    "zambie",
+    "zimbabwe",
+    "albanie",
+    "antigua-et-barbuda",
+    "armenie",
+    "bahamas",
+    "bahrein",
+    "barbade",
+    "belize",
+    "bhoutan",
+    "bosnie-herzegovine",
+    "botswana",
+    "brunei",
+    "cap-vert",
+    "chypre",
+    "comores",
+    "croatie",
+    "djibouti",
+    "dominique",
+    "erythree",
+    "estonie",
+    "eswatini",
+    "fidji",
+    "gabon",
+    "gambie",
+    "georgie",
+    "grenade",
+    "guinee-bissau",
+    "guinee-equatoriale",
+    "guyana",
+    "iles-marshall",
+    "iles-salomon",
+    "islande",
+    "jamaique",
+    "kiribati",
+    "kosovo",
+    "koweit",
+    "lesotho",
+    "lettonie",
+    "liechtenstein",
+    "lituanie",
+    "macedoine-du-nord",
+    "maldives",
+    "malte",
+    "maurice",
+    "micronesie",
+    "moldavie",
+    "mongolie",
+    "montenegro",
+    "namibie",
+    "nauru",
+    "palaos",
+    "panama",
+    "qatar",
+    "saint-kitts-et-nevis",
+    "saint-marin",
+    "saint-vincent-et-les-grenadines",
+    "sainte-lucie",
+    "samoa",
+    "sao-tome-et-principe",
+    "seychelles",
+    "slovenie",
+    "suriname",
+    "timor-oriental",
+    "tonga",
+    "trinite-et-tobago",
+    "tuvalu",
+    "uruguay",
+    "vanuatu",
+    "vatican",
+    "tp-paris",
+    "tp-lyon",
+    "tp-marseille",
+    "tp-nice",
+    "tp-bordeaux",
+    "tp-toulouse",
+    "tp-strasbourg",
+    "tp-lille",
+    "tp-nantes",
+    "tp-le-havre",
+    "tp-la-rochelle",
+    "tp-saint-malo",
+    "tp-bretagne",
+    "tp-normandie",
+    "tp-provence",
+    "tp-corse",
+    "tp-alsace",
+    "tp-cote-d-azur",
+    "tp-ile-de-france",
+    "tp-pays-basque",
+    "tp-champagne",
+    "tp-bourgogne",
+    "tp-beauce",
+    "tp-la-reunion",
+    "tp-martinique",
+    "tp-guadeloupe",
+    "tp-guyane",
+    "tp-mayotte",
+    "tp-seine",
+    "tp-loire",
+    "tp-alpes",
+    "tp-pyrenees",
+    "tp-mont-blanc",
+    "tp-la-manche",
+    "tp-tour-eiffel",
+    "tp-louvre",
+    "tp-champs-elysees",
+    "tp-notre-dame",
+    "tp-mont-saint-michel",
+    "tp-montreal",
+    "tp-laval",
+    "tp-gatineau",
+    "tp-sherbrooke",
+    "tp-trois-rivieres",
+    "tp-longueuil",
+    "tp-saguenay",
+    "tp-rimouski",
+    "tp-sept-iles",
+    "tp-val-d-or",
+    "tp-la-malbaie",
+    "tp-tadoussac",
+    "tp-wendake",
+    "tp-kuujjuaq",
+    "tp-laurentides",
+    "tp-gaspesie",
+    "tp-estrie",
+    "tp-cantons-de-l-est",
+    "tp-mauricie",
+    "tp-lac-saint-jean",
+    "tp-bas-saint-laurent",
+    "tp-cote-nord",
+    "tp-charlevoix",
+    "tp-iles-de-la-madeleine",
+    "tp-lanaudiere",
+    "tp-monteregie",
+    "tp-outaouais",
+    "tp-abitibi",
+    "tp-nunavik",
+    "tp-saint-laurent",
+    "tp-mont-royal",
+    "tp-ile-d-orleans",
+    "tp-rocher-perce",
+    "tp-vieux-quebec",
+    "tp-vieux-montreal",
+    "tp-chateau-frontenac",
+    "tp-plaines-d-abraham"
    ]
   },
   {
@@ -1543,6 +1915,11 @@
      "why": "When 'it' refers to an idea or a whole situation rather than a noun, use c'est."
     }
    ],
+   "practice": {
+    "small_words": [
+     "ce-cet/noun/job/person/clock"
+    ]
+   },
    "grammarWords": [
     "ce"
    ]
@@ -1742,6 +2119,11 @@
      "why": "With a number, French needs en to stand for 'of them': j'en ai quatre. « Je les ai quatre » doesn't work."
     }
    ],
+   "practice": {
+    "small_words": [
+     "y-en"
+    ]
+   },
    "grammarWords": [
     "en",
     "y"
@@ -1796,6 +2178,11 @@
      "why": "After être, nothing changes: « c'est de l'eau », « ce n'est pas de l'eau »."
     }
    ],
+   "practice": {
+    "small_words": [
+     "du-de"
+    ]
+   },
    "words": [
     "lx-pas-adv"
    ]
@@ -1848,6 +2235,11 @@
      "why": "C'est bien gives a judgement on a situation or an action: well done. C'est bon is about taste, or means 'that's fine, enough'."
     }
    ],
+   "practice": {
+    "small_words": [
+     "bon-bien/good/well"
+    ]
+   },
    "words": [
     "lx-bon-adj",
     "lx-bien-adv"
@@ -2457,6 +2849,11 @@
      "why": "Avoir peur de, so ce dont."
     }
    ],
+   "practice": {
+    "small_words": [
+     "ce-qui"
+    ]
+   },
    "words": [
     "lx-besoin-noun",
     "avoir-besoin-de"
@@ -3384,6 +3781,11 @@
      "why": "« Leur » before the verb, without -s."
     }
    ],
+   "practice": {
+    "small_words": [
+     "le-lui"
+    ]
+   },
    "grammarWords": [
     "leur",
     "leurs"
@@ -3502,7 +3904,12 @@
    "grammarWords": [
     "dans",
     "en"
-   ]
+   ],
+   "practice": {
+    "small_words": [
+     "dans-en/later/takes"
+    ]
+   }
   },
   {
    "id": "superlatif-de",
@@ -3618,6 +4025,11 @@
      "why": "The TV as a medium takes « à »."
     }
    ],
+   "practice": {
+    "small_words": [
+     "dans-en/inside/ride/on_foot/bare"
+    ]
+   },
    "words": [
     "lx-bus-noun",
     "lx-autobus-noun",
@@ -4061,6 +4473,11 @@
      "why": "« Parler à quelqu'un »: à qui."
     }
    ],
+   "practice": {
+    "small_words": [
+     "lequel"
+    ]
+   },
    "grammarWords": [
     "qui",
     "lequel"
@@ -4342,6 +4759,11 @@
      "why": "Inside a sentence, « ce que », shortened before « il »."
     }
    ],
+   "practice": {
+    "small_words": [
+     "ce-qui"
+    ]
+   },
    "words": [
     "ce-qui-ce-que"
    ],
@@ -4461,6 +4883,11 @@
      "why": "Pointing at them: « ces »."
     }
    ],
+   "practice": {
+    "small_words": [
+     "ce-cet/sounds"
+    ]
+   },
    "grammarWords": [
     "ces",
     "ses"
@@ -4512,7 +4939,12 @@
      ],
      "why": "Se faire mal in the passé composé: « s'est »."
     }
-   ]
+   ],
+   "practice": {
+    "small_words": [
+     "ce-cet/sounds"
+    ]
+   }
   },
   {
    "id": "accord-cod",

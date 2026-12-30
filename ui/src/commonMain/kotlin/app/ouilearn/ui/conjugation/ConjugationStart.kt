@@ -47,7 +47,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
@@ -91,12 +90,14 @@ import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.PressRow
 import app.ouilearn.ui.components.SetupPage
 import app.ouilearn.ui.components.SetupTitle
+import app.ouilearn.ui.components.SheetTitle
 import app.ouilearn.ui.components.SwitchOption
 import app.ouilearn.ui.components.TrainerCard
 import app.ouilearn.ui.components.TrainerHeading
 import app.ouilearn.ui.components.TrainerLayout
 import app.ouilearn.ui.components.TrainerPage
 import app.ouilearn.ui.components.WholeText
+import app.ouilearn.ui.components.WindowSize
 import app.ouilearn.ui.components.answerStyle
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.collectOnceInPlace
@@ -125,7 +126,6 @@ import app.ouilearn.ui.res.conj_card_common
 import app.ouilearn.ui.res.conj_card_endless
 import app.ouilearn.ui.res.conj_card_every_tense
 import app.ouilearn.ui.res.conj_card_flip
-import app.ouilearn.ui.res.conj_card_level
 import app.ouilearn.ui.res.conj_card_levels
 import app.ouilearn.ui.res.conj_card_more
 import app.ouilearn.ui.res.conj_card_three
@@ -159,8 +159,7 @@ import app.ouilearn.ui.res.phrase_round_size
 import app.ouilearn.ui.res.phrase_round_title
 import app.ouilearn.ui.res.round_keep_going
 import app.ouilearn.ui.res.round_keep_going_help
-import app.ouilearn.ui.res.trainer_at_level
-import app.ouilearn.ui.res.trainer_last_choice
+import app.ouilearn.ui.res.trainer_recommended
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
@@ -187,20 +186,17 @@ internal fun ConjugationStart(vm: ConjugationViewModel, verbs: List<ConjugationV
     val mostSpare = with(LocalDensity.current) { MOST_SPARE.roundToPx() }
     LaunchedEffect(verbs, level, day) { if (verbs != null) vm.writeVerb(day) }
 
-    // A level with one tense so far is named by it.
-    val named = choices.tensesPicked || tenses.size == 1
     TrainerPage(
         padding,
         card = {
             TrainerCard(
-                title = if (named) tenseNames(tenses) else stringResource(Res.string.conj_card_level, level.name),
-                lines = listOfNotNull(if (named) null else tenseNames(tenses), detailLine(
+                title = tenseNames(tenses),
+                lines = listOfNotNull(if (choices.tensesPicked) null else stringResource(Res.string.trainer_recommended, level.name), detailLine(
                     if (choices.mode == ConjugationMode.Translate) directionName(choices.direction) else null,
                     stringResource(if (choices.commonVerbsFirst(level)) Res.string.conj_card_common else Res.string.conj_card_levels),
                     stringResource(if (!choices.typing) Res.string.conj_card_flip else if (vm.choosesFirst) Res.string.conj_card_choose else Res.string.conj_card_typed),
                     lengthName(vm.length),
                 )),
-                label = if (choices.tensesPicked) Res.string.trainer_last_choice else Res.string.trainer_at_level,
                 onStart = { vm.start() },
                 onChange = onChange,
                 result = settings.trainerResults[Trainer.Conjugation],
@@ -418,9 +414,9 @@ private fun VerbSheet(verbs: List<ConjugationVerb>, onDismiss: () -> Unit, onOpe
     val list = rememberLazyListState()
     // What is found first stays in view as the search changes.
     LaunchedEffect(query) { list.scrollToItem(0) }
-    AppSheet(onDismissRequest = onDismiss, fullHeight = true) {
+    AppSheet(onDismissRequest = onDismiss, title = stringResource(Res.string.conj_look_up), fullHeight = true, size = WindowSize.Compact, typed = query.isNotEmpty(), margin = 20.dp) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-            Text(stringResource(Res.string.conj_look_up), style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+            SheetTitle()
             OutlinedTextField(
                 value = query,
                 onValueChange = { query = it.within(query) },

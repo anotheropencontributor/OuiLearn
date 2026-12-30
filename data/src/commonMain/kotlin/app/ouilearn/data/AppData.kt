@@ -80,6 +80,7 @@ class AppData(
     override val texts = OwnTexts(deck.notes, settings)
     override val courses = Courses(deck.notes, texts, content, settings)
     override val study = StudyRepository(database, writer)
+    override val finishedLevels = FinishedLevels(database, settings, study)
     override val stats = StatsRepository(database, settings)
     override val triageHistory = TriageHistory(store(TRIAGE))
 
@@ -96,6 +97,9 @@ class AppData(
     /** Whether the database had no words yet as it opened: a new one, or one made from what a damaged one still held. */
     private var hadNoDecks = false
 
+    /** Whether the database had no cards either, so nobody has learned anything here. */
+    private var isNew = false
+
     init {
         // Read once here, before the routine follows it, so every screen has progress from its
         // first frame and the routine never sees an empty day that then fills up.
@@ -107,6 +111,7 @@ class AppData(
                 // Before any page reads the settings, or a restore made in setup would ask for everything again.
                 restoreFinished = finishRestore()
                 hadNoDecks = !database.entries().hasDecks()
+                isNew = hadNoDecks && database.cards().count() == 0
             }
         } catch (e: Exception) {
             // Nothing else has read the database yet, so it can close, and be opened again later.
@@ -123,6 +128,7 @@ class AppData(
     override val conjugationSetup = ConjugationSetup(store(CONJUGATION))
     override val phraseSetup = PhraseSetup(store(PHRASES))
     override val genderSetup = GenderSetup(store(GENDER))
+    override val smallWordsSetup = SmallWordsSetup(store(SMALL_WORDS))
     override val lastActivity = LastActivityStore(store(LAST_ACTIVITY), today)
     override val readingPositions = ReadingPositions(store(READING_POSITIONS), today)
     override val waitingTexts = WaitingTexts(store(WAITING_TEXTS))
@@ -163,6 +169,9 @@ class AppData(
     /** Puts the words asked for before 2.1.0 before those of a list; see [EarlierAsks]. */
     private val earlierAsks = EarlierAsks(database, progress)
 
+    /** Marks the cards for small words known for a learner who was past them; see [KnownSmallWords]. */
+    private val knownSmallWords by lazy { KnownSmallWords(database, settings, progress, study, content) }
+
     /**
      * Moves progress to renamed IDs, then installs or updates the bundled decks. Either can fail
      * without keeping the app from opening; both run again on the next start. Progress moves first,
@@ -172,6 +181,11 @@ class AppData(
      */
     fun start(): Job = scope.launch {
         tried("keep the backups of a lost database") { if (!database.entries().hasDecks()) settings.keepBackupsSoFar() }
+        // Before the decks: setup can save a higher level while they are being installed.
+        tried("leave the small words of a new app as they are") {
+            if (isNew) knownSmallWords.skip()
+            isNew = false
+        }
         try {
             moveProgress()
         } catch (e: Exception) {
@@ -190,6 +204,7 @@ class AppData(
         // The cards are split by the region in the settings, so a restore that still misses its own comes first.
         if (finishRestore()) settingsCameLate()
         tried("copy progress to the cards that were split") { if (settings.isRestoring()) finishRestoreLater() else splitter.run() }
+        tried("mark the small words known") { if (!settings.isRestoring()) knownSmallWords.run() }
         tried("take deleted cards off the words looked up") { forgetGoneLookUps() }
         tried("drop the drafts of deleted cards and texts") { forms.forgetGone { kind, id -> if (kind == FormKind.Text) texts.get(id) != null else deck.get(id) != null } }
         deckReady.value = true
@@ -263,12 +278,13 @@ class AppData(
             val raised = tried("put the words asked for first") { earlierAsks.run() }
             // One from before 2.0.0 has two words on one card.
             val split = tried("copy progress to the cards that were split") { splitter.run() }
+            val marked = tried("mark the small words known") { knownSmallWords.run() }
             val added = tried("add the sentences of passed lessons") { addPassedLessonSentences() }
             // A backup made before the days the goal was met were kept has them worked out from its reviews.
             tried("work out the days the daily goal was met") { routine.catchUpDays() }
             // The learner's own cards are the backup's now.
             tried("take deleted cards off the words looked up") { forgetGoneLookUps() }
-            moved && raised && split && added
+            moved && raised && split && marked && added
         }
 
     /** Takes the settings of a restore that was closed after its cards were in. Returns whether there were any. */
@@ -341,6 +357,7 @@ class AppData(
         conjugationSetup.clear()
         phraseSetup.clear()
         genderSetup.clear()
+        smallWordsSetup.clear()
         waitingTexts.clear()
         forms.clear()
         lookUps.clear()
@@ -390,6 +407,7 @@ class AppData(
         const val CONJUGATION = "conjugation_practice"
         const val PHRASES = "phrase_practice"
         const val GENDER = "gender_practice"
+        const val SMALL_WORDS = "small_words_practice"
         const val LAST_ACTIVITY = "last_activity"
         const val READING_POSITIONS = "reading_positions"
         const val WAITING_TEXTS = "waiting_texts"

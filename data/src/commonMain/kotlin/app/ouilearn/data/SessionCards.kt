@@ -50,6 +50,9 @@ class SessionCards(private val practice: Boolean = false) {
     /** How many cards are left after the one on screen. */
     val left: Int get() = queue.size + learning.size
 
+    /** How many of the cards still to come, the one on screen included, are new. */
+    val newLeft: Int get() = queue.count { it.state == CardState.New } + if (current?.state == CardState.New) 1 else 0
+
     /**
      * How many cards were answered. One asked again after its step is still one card, and one whose word
      * was marked as known since was still answered.
@@ -239,6 +242,12 @@ class SessionCards(private val practice: Boolean = false) {
         val counted = answers.filterNot { it.forgotten }
         val met = counted.map { it.id }.filterTo(LinkedHashSet()) { it in new }
         return met to counted.filter { it.again }.mapTo(LinkedHashSet()) { it.id } - met
+    }
+
+    /** The words known before that a card asked in a direction new to them, without those in [new] and those answered Again. */
+    fun askedAnew(new: Set<String>): Set<String> {
+        val (_, missed) = words(new)
+        return answers.filter { it.card.state == CardState.New && !it.forgotten }.mapTo(LinkedHashSet()) { it.id } - new - missed
     }
 
     /** The cards of the words answered Again, without those in [new], for going over them once more. */

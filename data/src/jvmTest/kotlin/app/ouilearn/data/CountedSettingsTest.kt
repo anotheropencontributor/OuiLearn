@@ -62,6 +62,7 @@ class CountedSettingsTest {
         value is List<*> -> value + "x"
         value is Map<*, *> -> value + ("x" to "x")
         value is Routine -> value.copy(enabled = !value.enabled)
+        type == String::class.java -> "x"
         type == java.lang.Integer::class.java -> 1
         type == java.lang.Long::class.java -> 1L
         type == java.lang.Float::class.java -> 1.2f
@@ -87,7 +88,7 @@ class CountedSettingsTest {
         }
         assertEquals(
             setOf(
-                "reportButtons", "wideLayout", "railSide", "followFold", "hideTabsOnScroll", "smallTabs", "keyHints", "tabsFollowTextSize", "studyOverviewFolded",
+                "reportButtons", "wideLayout", "railSide", "followFold", "hideTabsOnScroll", "smallTabs", "keyHints", "tabsFollowTextSize", "learnSection", "studyOverviewFolded", "cultureOpen",
                 "autoplay", "voiceAccent", "computerVoice", "speechRate", "textRate", "slowerAtFirst", "cardTextScale", "theme", "dynamicColor", "palette", "pureBlack", "highContrast",
                 "uiTextScale", "cardFont", "animations", "animationSpeed", "celebrations", "haptics", "soundEffects", "soundVolume",
                 "swipeGestures", "keepScreenOn",

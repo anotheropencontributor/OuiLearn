@@ -86,7 +86,7 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 internal fun Figure(label: String, value: String, modifier: Modifier = Modifier, onClick: (() -> Unit)? = null) {
     val content: @Composable () -> Unit = {
-        Column(Modifier.padding(12.dp)) {
+        Column(Modifier.padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 14.dp)) {
             Text(value, style = MaterialTheme.typography.headlineSmall, maxLines = 1, autoSize = TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = MaterialTheme.typography.headlineSmall.fontSize))
             Text(
                 label,

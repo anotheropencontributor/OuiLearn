@@ -44,6 +44,7 @@ import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.Topic
 import app.ouilearn.core.lessons.GrammarPoint
 import app.ouilearn.core.lessons.Lesson
+import app.ouilearn.core.lessons.Practice
 import app.ouilearn.core.mistakes.Mistake
 import app.ouilearn.core.text.MarkWord
 import app.ouilearn.data.SentenceSource
@@ -57,11 +58,14 @@ import app.ouilearn.ui.components.LinkChips
 import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.RelatedLinks
 import app.ouilearn.ui.components.ScrollCueBox
+import app.ouilearn.ui.components.SheetTitle
+import app.ouilearn.ui.components.WindowSize
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.sheetEnd
 import app.ouilearn.ui.components.shownAtFirst
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.res.Res
@@ -84,8 +88,8 @@ import org.jetbrains.compose.resources.stringResource
 /**
  * Where else a word leads. [meetings] and [situations] are for **Where you'll meet it**, [topics] are the lists
  * it is in, [lessons] those that practise a phrase, and [points] the grammar of those. [phrases] are the
- * constructions and expressions that use it, [words] what an expression is made of, and [mistakes] the common
- * mistakes about it.
+ * constructions and expressions that use it, [words] what an expression is made of, [mistakes] the common
+ * mistakes about it, and [practice] the trainers that ask for it.
  */
 data class EntryPlaces(
     val meetings: WordMeetings,
@@ -96,6 +100,7 @@ data class EntryPlaces(
     val phrases: List<Entry> = emptyList(),
     val words: List<MarkWord> = emptyList(),
     val mistakes: List<Mistake> = emptyList(),
+    val practice: Practice = Practice(),
 ) {
     /** Whether anything but its own examples uses the word. */
     val hasMeetings: Boolean get() = meetings.sources.isNotEmpty() || situations.isNotEmpty()
@@ -238,11 +243,12 @@ internal fun emphasised(shown: String, sentence: WordSentence, word: String): An
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun PlacesSheet(links: List<AppLink>, onDismiss: () -> Unit, onOpen: (AppLink) -> Unit) {
-    AppSheet(onDismissRequest = onDismiss) {
+    AppSheet(onDismissRequest = onDismiss, title = stringResource(Res.string.word_meet_everywhere), size = WindowSize.Regular) {
         val scroll = rememberScrollState()
         ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
-            Column(Modifier.fillMaxWidth().verticalScroll(scroll).padding(start = 24.dp, end = 24.dp, bottom = 32.dp)) {
-                RelatedLinks(stringResource(Res.string.word_meet_everywhere), links, onOpen)
+            Column(Modifier.fillMaxWidth().verticalScroll(scroll).padding(start = 24.dp, end = 24.dp, bottom = sheetEnd())) {
+                SheetTitle(Modifier.padding(bottom = Spacing.s))
+                LinkChips(links, onOpen)
             }
         }
     }

@@ -1,5 +1,5 @@
 {
- "version": 16,
+ "version": 27,
  "lessons": [
   {
    "id": "a1-greetings",
@@ -495,8 +495,13 @@
     "a1-greetings"
    ],
    "practice": {
+    "small_words": [
+     "countries-in"
+    ],
     "topics": [
-     "people"
+     "people",
+     "countries",
+     "places"
     ]
    }
   },
@@ -1484,7 +1489,10 @@
     "a1-introduce"
    ],
    "practice": {
-    "gender": true
+    "gender": true,
+    "small_words": [
+     "du-de"
+    ]
    },
    "teaches": [
     "le",
@@ -2838,7 +2846,7 @@
     {
      "type": "gap",
      "fr": "___ coûte ce pull ?",
-     "en": "How much is this jumper?",
+     "en": "How much is this sweater?",
      "choices": [
       "Combien",
       "Comment",
@@ -2932,6 +2940,9 @@
     "a1-verbs"
    ],
    "practice": {
+    "small_words": [
+     "quel"
+    ],
     "expressions": [
      "comment-ca-va",
      "ou-est",
@@ -3826,6 +3837,314 @@
    }
   },
   {
+   "id": "a1-ir-re-verbs",
+   "level": "A1",
+   "title": "More verbs in the présent",
+   "title_fr": "D'autres verbes au présent",
+   "goal": "Conjugate finir, attendre, prendre, venir, and dire in the présent (present tense).",
+   "goal_fr": "Conjuguer finir, attendre, prendre, venir et dire au présent.",
+   "tip": "After the -er verbs come two smaller groups. For verbs like « finir », drop -ir and add -is, -is, -it, -issons, -issez, -issent. For verbs like « attendre », drop -re and add -s, -s, nothing, -ons, -ez, -ent. « Prendre », « venir », and « dire » don't follow either pattern, and you'll use them every day.",
+   "words": [
+    "lx-finir-verb",
+    "lx-choisir-verb",
+    "lx-attendre-verb",
+    "lx-repondre-verb",
+    "lx-prendre-verb",
+    "lx-comprendre-verb",
+    "lx-apprendre-verb",
+    "lx-venir-verb",
+    "lx-dire-verb",
+    "lx-partir-verb",
+    "lx-sortir-verb",
+    "lx-dormir-verb"
+   ],
+   "phrases": [
+    {
+     "fr": "Je finis à six heures.",
+     "en": "I finish at six."
+    },
+    {
+     "fr": "J'attends le bus.",
+     "en": "I'm waiting for the bus.",
+     "note": "« Attendre » is 'to wait for', so nothing goes between it and « le bus »."
+    },
+    {
+     "fr": "Vous prenez du sucre ?",
+     "en": "Do you take sugar?"
+    },
+    {
+     "fr": "Ils viennent de Montréal.",
+     "en": "They come from Montréal."
+    },
+    {
+     "fr": "Qu'est-ce que tu dis ?",
+     "en": "What are you saying?"
+    },
+    {
+     "fr": "Elle apprend le français.",
+     "en": "She's learning French.",
+     "note": "« Apprendre » and « comprendre » go like « prendre »."
+    }
+   ],
+   "sections": [
+    {
+     "title": "Finir and verbs like it",
+     "title_fr": "Finir, choisir, réussir",
+     "text": "Je finis, tu finis, il finit, nous finissons, vous finissez, ils finissent. « Choisir » (to choose), « réussir » (to succeed), « remplir » (to fill), and « grandir » (to grow) go the same way. The singular forms all sound alike, and you hear the ss only in the plural.",
+     "examples": [
+      {
+       "fr": "Le film finit à dix heures.",
+       "en": "The film finishes at ten."
+      },
+      {
+       "fr": "Nous choisissons un cadeau pour Léa.",
+       "en": "We're choosing a present for Léa."
+      },
+      {
+       "fr": "Vous choisissez un dessert ?",
+       "en": "Are you choosing a dessert?"
+      },
+      {
+       "fr": "Les cours finissent à midi.",
+       "en": "Classes finish at noon."
+      }
+     ]
+    },
+    {
+     "title": "Partir, sortir, dormir",
+     "title_fr": "Partir, sortir, dormir",
+     "text": "These common -ir verbs have no -iss-. The singular loses the consonant before -ir, and the plural keeps it: je pars, tu pars, il part, nous partons, vous partez, ils partent. In the same way, je sors and nous sortons, je dors and nous dormons. « Ouvrir » (to open) takes the endings of -er verbs: « j'ouvre ».",
+     "examples": [
+      {
+       "fr": "Le train part à huit heures.",
+       "en": "The train leaves at eight."
+      },
+      {
+       "fr": "On sort ce soir ?",
+       "en": "Shall we go out tonight?"
+      },
+      {
+       "fr": "Vous dormez bien ?",
+       "en": "Do you sleep well?"
+      },
+      {
+       "fr": "Mes voisins partent en vacances demain.",
+       "en": "My neighbours are going on holiday tomorrow.",
+       "accept": [
+        "Mes voisins partent demain en vacances."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Attendre and verbs like it",
+     "title_fr": "Attendre, répondre, vendre",
+     "text": "J'attends, tu attends, il attend, nous attendons, vous attendez, ils attendent. « Répondre » (to answer), « entendre » (to hear), « vendre » (to sell), « descendre » (to go down, to get off), and « perdre » (to lose) go the same way. The d is silent in the singular, and you hear it in the plural.",
+     "examples": [
+      {
+       "fr": "Elle attend sa sœur devant la gare.",
+       "en": "She's waiting for her sister outside the station."
+      },
+      {
+       "fr": "Tu ne réponds pas ?",
+       "en": "Aren't you going to answer?"
+      },
+      {
+       "fr": "Je descends à la prochaine station.",
+       "en": "I'm getting off at the next station."
+      },
+      {
+       "fr": "Ils vendent des fruits au marché.",
+       "en": "They sell fruit at the market."
+      }
+     ]
+    },
+    {
+     "title": "Prendre, venir, dire",
+     "title_fr": "Prendre, venir, dire",
+     "text": "Prendre (to take): je prends, tu prends, il prend, nous prenons, vous prenez, ils prennent. Venir (to come): je viens, tu viens, il vient, nous venons, vous venez, ils viennent. Dire (to say): je dis, tu dis, il dit, nous disons, vous dites, ils disent. « Ils prennent » and « ils viennent » end in an n sound, and « il prend » and « il vient » don't. « Revenir » (to come back) goes like « venir ». Only three common verbs end in -tes with « vous »: vous êtes, vous faites, vous dites.",
+     "examples": [
+      {
+       "fr": "Ils prennent le train de huit heures.",
+       "en": "They're taking the eight o'clock train."
+      },
+      {
+       "fr": "Nous apprenons beaucoup de mots.",
+       "en": "We're learning lots of words."
+      },
+      {
+       "fr": "Vous venez avec nous ?",
+       "en": "Are you coming with us?"
+      },
+      {
+       "fr": "Vous dites oui ou non ?",
+       "en": "Are you saying yes or no?"
+      }
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Zoé",
+     "fr": "Tu finis à quelle heure ce soir ?",
+     "en": "What time do you finish tonight?",
+     "accept": [
+      "Tu finis ce soir à quelle heure ?"
+     ]
+    },
+    {
+     "speaker": "Adam",
+     "fr": "Je finis à six heures. Pourquoi ?",
+     "en": "I finish at six. Why?"
+    },
+    {
+     "speaker": "Zoé",
+     "fr": "Karim et Julie viennent manger à la maison.",
+     "en": "Karim and Julie are coming to eat at our place."
+    },
+    {
+     "speaker": "Adam",
+     "fr": "Super ! Ils viennent à quelle heure ?",
+     "en": "Great! What time are they coming?"
+    },
+    {
+     "speaker": "Zoé",
+     "fr": "Ils disent sept heures, mais ils arrivent toujours en retard.",
+     "en": "They say seven, but they always arrive late."
+    },
+    {
+     "speaker": "Adam",
+     "fr": "Parfait ! Je prends un gâteau à la boulangerie.",
+     "en": "Perfect! I'll get a cake from the bakery."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "gap",
+     "fr": "Nous ___ à cinq heures.",
+     "en": "We finish at five.",
+     "choices": [
+      "finissons",
+      "finons",
+      "finissez"
+     ],
+     "answer": "finissons",
+     "why": "« Finir » takes -issons with « nous ». « Finissez » goes with « vous », and « finons » doesn't exist."
+    },
+    {
+     "type": "gap",
+     "fr": "Ils ___ le train.",
+     "en": "They're taking the train.",
+     "choices": [
+      "prennent",
+      "prendent",
+      "prend"
+     ],
+     "answer": "prennent",
+     "why": "« Prendre » loses its d in the plural: nous prenons, vous prenez, ils prennent. « Prend » is for « il » or « elle »."
+    },
+    {
+     "type": "gap",
+     "fr": "Elle ___ le bus.",
+     "en": "She's waiting for the bus.",
+     "choices": [
+      "attend",
+      "attends",
+      "attendent"
+     ],
+     "answer": "attend",
+     "why": "Verbs like « attendre » add nothing with « il », « elle », or « on ». « Attends » goes with « je » and « tu ». It sounds the same."
+    },
+    {
+     "type": "gap",
+     "fr": "Qu'est-ce que vous ___ ?",
+     "en": "What are you saying?",
+     "choices": [
+      "dites",
+      "disez",
+      "dit"
+     ],
+     "answer": "dites",
+     "why": "« Dire » is irregular with « vous »: « vous dites », never « disez »."
+    },
+    {
+     "type": "gap",
+     "fr": "Mes parents ___ dimanche.",
+     "en": "My parents are coming on Sunday.",
+     "choices": [
+      "viennent",
+      "vient",
+      "venons"
+     ],
+     "answer": "viennent",
+     "why": "« Mes parents » is several people, so « viennent », with nn. « Vient » is for one person, and « venons » goes with « nous »."
+    },
+    {
+     "type": "reply",
+     "line": "Tu viens au cinéma avec nous ?",
+     "line_en": "Are you coming to the cinema with us?",
+     "choices": [
+      "Oui, je viens !",
+      "Oui, il vient !",
+      "Oui, je viens de Nantes."
+     ],
+     "answer": "Oui, je viens !",
+     "en": "Yes, I'm coming!",
+     "why": "The question says « tu », so you answer with « je viens ». « Je viens de Nantes » says where you're from."
+    },
+    {
+     "type": "build",
+     "en": "The train leaves at eight.",
+     "answer": "Le train part à huit heures.",
+     "extra": [
+      "pars"
+     ],
+     "why": "« Partir » with « il » or « elle » ends in -t: « le train part ». « Pars » goes with « je » and « tu »."
+    },
+    {
+     "type": "build",
+     "en": "I'm waiting for the bus.",
+     "answer": "J'attends le bus.",
+     "extra": [
+      "pour"
+     ],
+     "why": "'For' is already part of « attendre », so French says 'I wait the bus'."
+    },
+    {
+     "type": "translate",
+     "en": "I don't understand the question.",
+     "answer": "Je ne comprends pas la question.",
+     "why": "« Comprendre » goes like « prendre »: je prends, je comprends. « Ne » and « pas » go around the verb."
+    },
+    {
+     "type": "translate",
+     "en": "They're coming tomorrow.",
+     "answer": "Ils viennent demain.",
+     "accept": [
+      "Elles viennent demain.",
+      "Demain, ils viennent.",
+      "Demain, elles viennent.",
+      "Ils vont venir demain.",
+      "Elles vont venir demain.",
+      "Ils arrivent demain.",
+      "Elles arrivent demain."
+     ],
+     "why": "The présent is enough for a plan, as in English. « Venir » with « ils » is « ils viennent »."
+    }
+   ],
+   "mistakes": [
+    "no-preposition"
+   ],
+   "after": [
+    "a1-verbs"
+   ],
+   "practice": {
+    "tenses": [
+     "Present"
+    ]
+   }
+  },
+  {
    "id": "a1-adjectives",
    "level": "A1",
    "title": "Adjectives: agreement and place",
@@ -4376,6 +4695,220 @@
    }
   },
   {
+   "id": "a1-weather",
+   "level": "A1",
+   "title": "Talk about the weather",
+   "title_fr": "Parler de la météo",
+   "goal": "Say what the weather is like and react to it.",
+   "goal_fr": "Dire le temps qu'il fait et réagir.",
+   "tip": "Weather is mostly « il fait » + adjective: il fait beau, il fait froid. English says 'it is', but « il est froid » is about a thing, not the weather. Rain and snow have their own verbs: « il pleut », « il neige ». « Le temps » is the weather; « la météo » is the forecast, and in everyday French often the weather too.",
+   "words": [
+    "lx-pleuvoir-verb",
+    "lx-neiger-verb",
+    "lx-soleil-noun",
+    "lx-froid-adj",
+    "lx-chaud-adj",
+    "lx-neige-noun"
+   ],
+   "phrases": [
+    {
+     "fr": "Il fait beau aujourd'hui.",
+     "en": "The weather's nice today."
+    },
+    {
+     "fr": "Il fait très froid ce matin.",
+     "en": "It's very cold this morning."
+    },
+    {
+     "fr": "Il pleut depuis hier.",
+     "en": "It's been raining since yesterday."
+    },
+    {
+     "fr": "Il neige en montagne.",
+     "en": "It's snowing in the mountains."
+    },
+    {
+     "fr": "Quel temps fait-il à Montréal ?",
+     "en": "What's the weather like in Montréal?"
+    },
+    {
+     "fr": "Il y a du soleil.",
+     "en": "It's sunny."
+    }
+   ],
+   "sections": [
+    {
+     "title": "The seasons and the forecast",
+     "title_fr": "Les saisons et la météo",
+     "text": "« Il va faire » talks about the weather to come: « demain, il va faire chaud ». « Il y a du vent » (it's windy) and « il y a des nuages » (it's cloudy) use « il y a ».",
+     "examples": [
+      {
+       "fr": "Demain, il va pleuvoir.",
+       "en": "Tomorrow it's going to rain."
+      },
+      {
+       "fr": "Il y a du vent aujourd'hui.",
+       "en": "It's windy today."
+      },
+      {
+       "fr": "Il y a des nuages, mais il ne pleut pas.",
+       "en": "It's cloudy, but it's not raining."
+      },
+      {
+       "fr": "Il fait moins dix !",
+       "en": "It's minus ten!"
+      }
+     ]
+    },
+    {
+     "title": "How you feel",
+     "title_fr": "Ce qu'on ressent",
+     "text": "For your body, use « avoir »: « j'ai froid », « j'ai chaud ». « Je suis chaud » means something else in casual French: in France, I'm up for it (or worse); in Québec, I'm tipsy.",
+     "examples": [
+      {
+       "fr": "J'ai froid, tu peux fermer la fenêtre ?",
+       "en": "I'm cold, can you close the window?"
+      },
+      {
+       "fr": "On a chaud dans ce bureau.",
+       "en": "We're hot in this office."
+      },
+      {
+       "fr": "Tu n'as pas froid ?",
+       "en": "Aren't you cold?"
+      }
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Anne",
+     "fr": "Quel temps fait-il à Montréal ?",
+     "en": "What's the weather like in Montréal?"
+    },
+    {
+     "speaker": "Tom",
+     "fr": "Il neige ! Et chez toi, à Nice ?",
+     "en": "It's snowing! What about you, in Nice?"
+    },
+    {
+     "speaker": "Anne",
+     "fr": "Il fait beau. On mange dehors.",
+     "en": "It's lovely. We're eating outside."
+    },
+    {
+     "speaker": "Tom",
+     "fr": "Tu as de la chance ! Ici, il fait moins dix.",
+     "en": "Lucky you! It's minus ten here."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "gap",
+     "fr": "Il ___ chaud en été.",
+     "en": "It's hot in summer.",
+     "choices": [
+      "fait",
+      "est",
+      "a"
+     ],
+     "answer": "fait",
+     "why": "Weather with an adjective uses « il fait », where English says 'it is'."
+    },
+    {
+     "type": "gap",
+     "fr": "Prends un parapluie, il ___.",
+     "en": "Take an umbrella, it's raining.",
+     "choices": [
+      "pleut",
+      "fait pluie",
+      "est pluvieux"
+     ],
+     "answer": "pleut",
+     "why": "Rain has its own verb: « il pleut ». It needs neither « fait » nor « est »."
+    },
+    {
+     "type": "reply",
+     "line": "Quel temps fait-il ?",
+     "line_en": "What's the weather like?",
+     "choices": [
+      "Il fait froid.",
+      "Il est froid.",
+      "J'ai froid."
+     ],
+     "answer": "Il fait froid.",
+     "en": "It's cold.",
+     "why": "Weather uses « il fait ». « J'ai froid » is how you feel, « il est froid » describes an object."
+    },
+    {
+     "type": "build",
+     "en": "It's very cold this morning.",
+     "answer": "Il fait très froid ce matin.",
+     "extra": [
+      "est"
+     ],
+     "why": "Weather takes « il fait », where English says 'it is'. « Il est froid » would describe a thing you touch."
+    },
+    {
+     "type": "build",
+     "en": "It's sunny.",
+     "answer": "Il y a du soleil.",
+     "extra": [
+      "est"
+     ],
+     "why": "French says 'there is some sun': « il y a du soleil ». « Il est » isn't used here."
+    },
+    {
+     "type": "translate",
+     "en": "It's snowing.",
+     "answer": "Il neige.",
+     "why": "Snow has its own verb, « neiger ». « Il neige » means both 'it snows' and 'it's snowing'."
+    },
+    {
+     "type": "gap",
+     "fr": "___ chaud, j'ouvre la fenêtre.",
+     "en": "I'm hot, I'm opening the window.",
+     "choices": [
+      "J'ai",
+      "Je suis",
+      "Je fais"
+     ],
+     "answer": "J'ai",
+     "why": "How your body feels takes « avoir »: « j'ai chaud ». « Je suis chaud » means something else, and « il fait chaud » is the weather."
+    },
+    {
+     "type": "gap",
+     "fr": "Demain, il ___ pleuvoir.",
+     "en": "Tomorrow it's going to rain.",
+     "choices": [
+      "va",
+      "fait",
+      "est"
+     ],
+     "answer": "va",
+     "why": "« Il va » + infinitive talks about what's coming."
+    },
+    {
+     "type": "build",
+     "en": "It's windy today.",
+     "answer": "Il y a du vent aujourd'hui.",
+     "extra": [
+      "est"
+     ],
+     "why": "French says 'there is some wind': « il y a du vent », with « du » and no « est »."
+    }
+   ],
+   "mistakes": [
+    "chaud-froid",
+    "il-y-a"
+   ],
+   "practice": {
+    "topics": [
+     "weather"
+    ]
+   }
+  },
+  {
    "id": "a1-plurals",
    "level": "A1",
    "title": "One cake, two cakes: the plural",
@@ -4769,7 +5302,7 @@
     {
      "speaker": "Inès",
      "fr": "Tu passes à la pharmacie aussi ?",
-     "en": "Are you stopping at the chemist's too?",
+     "en": "Are you stopping at the pharmacy too?",
      "accept": [
       "Tu passes aussi à la pharmacie ?"
      ]
@@ -4782,7 +5315,7 @@
     {
      "speaker": "Inès",
      "fr": "Alors moi, je vais à la pharmacie !",
-     "en": "Then I'll go to the chemist's!"
+     "en": "Then I'll go to the pharmacy!"
     }
    ],
    "exercises": [
@@ -4885,8 +5418,14 @@
    ],
    "practice": {
     "gender": true,
+    "small_words": [
+     "countries-in",
+     "countries-from"
+    ],
     "topics": [
-     "town"
+     "town",
+     "countries",
+     "places"
     ]
    },
    "teaches": [
@@ -5135,314 +5674,6 @@
    "practice": {
     "topics": [
      "town"
-    ]
-   }
-  },
-  {
-   "id": "a1-ir-re-verbs",
-   "level": "A1",
-   "title": "More verbs in the présent",
-   "title_fr": "D'autres verbes au présent",
-   "goal": "Conjugate finir, attendre, prendre, venir, and dire in the présent (present tense).",
-   "goal_fr": "Conjuguer finir, attendre, prendre, venir et dire au présent.",
-   "tip": "After the -er verbs come two smaller groups. For verbs like « finir », drop -ir and add -is, -is, -it, -issons, -issez, -issent. For verbs like « attendre », drop -re and add -s, -s, nothing, -ons, -ez, -ent. « Prendre », « venir », and « dire » don't follow either pattern, and you'll use them every day.",
-   "words": [
-    "lx-finir-verb",
-    "lx-choisir-verb",
-    "lx-attendre-verb",
-    "lx-repondre-verb",
-    "lx-prendre-verb",
-    "lx-comprendre-verb",
-    "lx-apprendre-verb",
-    "lx-venir-verb",
-    "lx-dire-verb",
-    "lx-partir-verb",
-    "lx-sortir-verb",
-    "lx-dormir-verb"
-   ],
-   "phrases": [
-    {
-     "fr": "Je finis à six heures.",
-     "en": "I finish at six."
-    },
-    {
-     "fr": "J'attends le bus.",
-     "en": "I'm waiting for the bus.",
-     "note": "« Attendre » is 'to wait for', so nothing goes between it and « le bus »."
-    },
-    {
-     "fr": "Vous prenez du sucre ?",
-     "en": "Do you take sugar?"
-    },
-    {
-     "fr": "Ils viennent de Montréal.",
-     "en": "They come from Montréal."
-    },
-    {
-     "fr": "Qu'est-ce que tu dis ?",
-     "en": "What are you saying?"
-    },
-    {
-     "fr": "Elle apprend le français.",
-     "en": "She's learning French.",
-     "note": "« Apprendre » and « comprendre » go like « prendre »."
-    }
-   ],
-   "sections": [
-    {
-     "title": "Finir and verbs like it",
-     "title_fr": "Finir, choisir, réussir",
-     "text": "Je finis, tu finis, il finit, nous finissons, vous finissez, ils finissent. « Choisir » (to choose), « réussir » (to succeed), « remplir » (to fill), and « grandir » (to grow) go the same way. The singular forms all sound alike, and you hear the ss only in the plural.",
-     "examples": [
-      {
-       "fr": "Le film finit à dix heures.",
-       "en": "The film finishes at ten."
-      },
-      {
-       "fr": "Nous choisissons un cadeau pour Léa.",
-       "en": "We're choosing a present for Léa."
-      },
-      {
-       "fr": "Vous choisissez un dessert ?",
-       "en": "Are you choosing a dessert?"
-      },
-      {
-       "fr": "Les cours finissent à midi.",
-       "en": "Classes finish at noon."
-      }
-     ]
-    },
-    {
-     "title": "Partir, sortir, dormir",
-     "title_fr": "Partir, sortir, dormir",
-     "text": "These common -ir verbs have no -iss-. The singular loses the consonant before -ir, and the plural keeps it: je pars, tu pars, il part, nous partons, vous partez, ils partent. In the same way, je sors and nous sortons, je dors and nous dormons. « Ouvrir » (to open) takes the endings of -er verbs: « j'ouvre ».",
-     "examples": [
-      {
-       "fr": "Le train part à huit heures.",
-       "en": "The train leaves at eight."
-      },
-      {
-       "fr": "On sort ce soir ?",
-       "en": "Shall we go out tonight?"
-      },
-      {
-       "fr": "Vous dormez bien ?",
-       "en": "Do you sleep well?"
-      },
-      {
-       "fr": "Mes voisins partent en vacances demain.",
-       "en": "My neighbours are going on holiday tomorrow.",
-       "accept": [
-        "Mes voisins partent demain en vacances."
-       ]
-      }
-     ]
-    },
-    {
-     "title": "Attendre and verbs like it",
-     "title_fr": "Attendre, répondre, vendre",
-     "text": "J'attends, tu attends, il attend, nous attendons, vous attendez, ils attendent. « Répondre » (to answer), « entendre » (to hear), « vendre » (to sell), « descendre » (to go down, to get off), and « perdre » (to lose) go the same way. The d is silent in the singular, and you hear it in the plural.",
-     "examples": [
-      {
-       "fr": "Elle attend sa sœur devant la gare.",
-       "en": "She's waiting for her sister outside the station."
-      },
-      {
-       "fr": "Tu ne réponds pas ?",
-       "en": "Aren't you going to answer?"
-      },
-      {
-       "fr": "Je descends à la prochaine station.",
-       "en": "I'm getting off at the next station."
-      },
-      {
-       "fr": "Ils vendent des fruits au marché.",
-       "en": "They sell fruit at the market."
-      }
-     ]
-    },
-    {
-     "title": "Prendre, venir, dire",
-     "title_fr": "Prendre, venir, dire",
-     "text": "Prendre (to take): je prends, tu prends, il prend, nous prenons, vous prenez, ils prennent. Venir (to come): je viens, tu viens, il vient, nous venons, vous venez, ils viennent. Dire (to say): je dis, tu dis, il dit, nous disons, vous dites, ils disent. « Ils prennent » and « ils viennent » end in an n sound, and « il prend » and « il vient » don't. « Revenir » (to come back) goes like « venir ». Only three common verbs end in -tes with « vous »: vous êtes, vous faites, vous dites.",
-     "examples": [
-      {
-       "fr": "Ils prennent le train de huit heures.",
-       "en": "They're taking the eight o'clock train."
-      },
-      {
-       "fr": "Nous apprenons beaucoup de mots.",
-       "en": "We're learning lots of words."
-      },
-      {
-       "fr": "Vous venez avec nous ?",
-       "en": "Are you coming with us?"
-      },
-      {
-       "fr": "Vous dites oui ou non ?",
-       "en": "Are you saying yes or no?"
-      }
-     ]
-    }
-   ],
-   "dialogue": [
-    {
-     "speaker": "Zoé",
-     "fr": "Tu finis à quelle heure ce soir ?",
-     "en": "What time do you finish tonight?",
-     "accept": [
-      "Tu finis ce soir à quelle heure ?"
-     ]
-    },
-    {
-     "speaker": "Adam",
-     "fr": "Je finis à six heures. Pourquoi ?",
-     "en": "I finish at six. Why?"
-    },
-    {
-     "speaker": "Zoé",
-     "fr": "Karim et Julie viennent manger à la maison.",
-     "en": "Karim and Julie are coming to eat at our place."
-    },
-    {
-     "speaker": "Adam",
-     "fr": "Super ! Ils viennent à quelle heure ?",
-     "en": "Great! What time are they coming?"
-    },
-    {
-     "speaker": "Zoé",
-     "fr": "Ils disent sept heures, mais ils arrivent toujours en retard.",
-     "en": "They say seven, but they always arrive late."
-    },
-    {
-     "speaker": "Adam",
-     "fr": "Parfait ! Je prends un gâteau à la boulangerie.",
-     "en": "Perfect! I'll get a cake from the bakery."
-    }
-   ],
-   "exercises": [
-    {
-     "type": "gap",
-     "fr": "Nous ___ à cinq heures.",
-     "en": "We finish at five.",
-     "choices": [
-      "finissons",
-      "finons",
-      "finissez"
-     ],
-     "answer": "finissons",
-     "why": "« Finir » takes -issons with « nous ». « Finissez » goes with « vous », and « finons » doesn't exist."
-    },
-    {
-     "type": "gap",
-     "fr": "Ils ___ le train.",
-     "en": "They're taking the train.",
-     "choices": [
-      "prennent",
-      "prendent",
-      "prend"
-     ],
-     "answer": "prennent",
-     "why": "« Prendre » loses its d in the plural: nous prenons, vous prenez, ils prennent. « Prend » is for « il » or « elle »."
-    },
-    {
-     "type": "gap",
-     "fr": "Elle ___ le bus.",
-     "en": "She's waiting for the bus.",
-     "choices": [
-      "attend",
-      "attends",
-      "attendent"
-     ],
-     "answer": "attend",
-     "why": "Verbs like « attendre » add nothing with « il », « elle », or « on ». « Attends » goes with « je » and « tu ». It sounds the same."
-    },
-    {
-     "type": "gap",
-     "fr": "Qu'est-ce que vous ___ ?",
-     "en": "What are you saying?",
-     "choices": [
-      "dites",
-      "disez",
-      "dit"
-     ],
-     "answer": "dites",
-     "why": "« Dire » is irregular with « vous »: « vous dites », never « disez »."
-    },
-    {
-     "type": "gap",
-     "fr": "Mes parents ___ dimanche.",
-     "en": "My parents are coming on Sunday.",
-     "choices": [
-      "viennent",
-      "vient",
-      "venons"
-     ],
-     "answer": "viennent",
-     "why": "« Mes parents » is several people, so « viennent », with nn. « Vient » is for one person, and « venons » goes with « nous »."
-    },
-    {
-     "type": "reply",
-     "line": "Tu viens au cinéma avec nous ?",
-     "line_en": "Are you coming to the cinema with us?",
-     "choices": [
-      "Oui, je viens !",
-      "Oui, il vient !",
-      "Oui, je viens de Nantes."
-     ],
-     "answer": "Oui, je viens !",
-     "en": "Yes, I'm coming!",
-     "why": "The question says « tu », so you answer with « je viens ». « Je viens de Nantes » says where you're from."
-    },
-    {
-     "type": "build",
-     "en": "The train leaves at eight.",
-     "answer": "Le train part à huit heures.",
-     "extra": [
-      "pars"
-     ],
-     "why": "« Partir » with « il » or « elle » ends in -t: « le train part ». « Pars » goes with « je » and « tu »."
-    },
-    {
-     "type": "build",
-     "en": "I'm waiting for the bus.",
-     "answer": "J'attends le bus.",
-     "extra": [
-      "pour"
-     ],
-     "why": "'For' is already part of « attendre », so French says 'I wait the bus'."
-    },
-    {
-     "type": "translate",
-     "en": "I don't understand the question.",
-     "answer": "Je ne comprends pas la question.",
-     "why": "« Comprendre » goes like « prendre »: je prends, je comprends. « Ne » and « pas » go around the verb."
-    },
-    {
-     "type": "translate",
-     "en": "They're coming tomorrow.",
-     "answer": "Ils viennent demain.",
-     "accept": [
-      "Elles viennent demain.",
-      "Demain, ils viennent.",
-      "Demain, elles viennent.",
-      "Ils vont venir demain.",
-      "Elles vont venir demain.",
-      "Ils arrivent demain.",
-      "Elles arrivent demain."
-     ],
-     "why": "The présent is enough for a plan, as in English. « Venir » with « ils » is « ils viennent »."
-    }
-   ],
-   "mistakes": [
-    "no-preposition"
-   ],
-   "after": [
-    "a1-verbs"
-   ],
-   "practice": {
-    "tenses": [
-     "Present"
     ]
    }
   },
@@ -5953,7 +6184,10 @@
     "a1-articles"
    ],
    "practice": {
-    "gender": true
+    "gender": true,
+    "small_words": [
+     "ce-cet/this/that"
+    ]
    },
    "teaches": [
     "ce",
@@ -6209,6 +6443,9 @@
     "a1-ce-cette"
    ],
    "practice": {
+    "small_words": [
+     "du-de"
+    ],
     "topics": [
      "shopping",
      "food"
@@ -6515,220 +6752,6 @@
     "elles",
     "chez"
    ]
-  },
-  {
-   "id": "a1-weather",
-   "level": "A1",
-   "title": "Talk about the weather",
-   "title_fr": "Parler de la météo",
-   "goal": "Say what the weather is like and react to it.",
-   "goal_fr": "Dire le temps qu'il fait et réagir.",
-   "tip": "Weather is mostly « il fait » + adjective: il fait beau, il fait froid. English says 'it is', but « il est froid » is about a thing, not the weather. Rain and snow have their own verbs: « il pleut », « il neige ». « Le temps » is the weather; « la météo » is the forecast, and in everyday French often the weather too.",
-   "words": [
-    "lx-pleuvoir-verb",
-    "lx-neiger-verb",
-    "lx-soleil-noun",
-    "lx-froid-adj",
-    "lx-chaud-adj",
-    "lx-neige-noun"
-   ],
-   "phrases": [
-    {
-     "fr": "Il fait beau aujourd'hui.",
-     "en": "The weather's nice today."
-    },
-    {
-     "fr": "Il fait très froid ce matin.",
-     "en": "It's very cold this morning."
-    },
-    {
-     "fr": "Il pleut depuis hier.",
-     "en": "It's been raining since yesterday."
-    },
-    {
-     "fr": "Il neige en montagne.",
-     "en": "It's snowing in the mountains."
-    },
-    {
-     "fr": "Quel temps fait-il à Montréal ?",
-     "en": "What's the weather like in Montréal?"
-    },
-    {
-     "fr": "Il y a du soleil.",
-     "en": "It's sunny."
-    }
-   ],
-   "sections": [
-    {
-     "title": "The seasons and the forecast",
-     "title_fr": "Les saisons et la météo",
-     "text": "« Il va faire » talks about the weather to come: « demain, il va faire chaud ». « Il y a du vent » (it's windy) and « il y a des nuages » (it's cloudy) use « il y a ».",
-     "examples": [
-      {
-       "fr": "Demain, il va pleuvoir.",
-       "en": "Tomorrow it's going to rain."
-      },
-      {
-       "fr": "Il y a du vent aujourd'hui.",
-       "en": "It's windy today."
-      },
-      {
-       "fr": "Il y a des nuages, mais il ne pleut pas.",
-       "en": "It's cloudy, but it's not raining."
-      },
-      {
-       "fr": "Il fait moins dix !",
-       "en": "It's minus ten!"
-      }
-     ]
-    },
-    {
-     "title": "How you feel",
-     "title_fr": "Ce qu'on ressent",
-     "text": "For your body, use « avoir »: « j'ai froid », « j'ai chaud ». « Je suis chaud » means something else in casual French: in France, I'm up for it (or worse); in Québec, I'm tipsy.",
-     "examples": [
-      {
-       "fr": "J'ai froid, tu peux fermer la fenêtre ?",
-       "en": "I'm cold, can you close the window?"
-      },
-      {
-       "fr": "On a chaud dans ce bureau.",
-       "en": "We're hot in this office."
-      },
-      {
-       "fr": "Tu n'as pas froid ?",
-       "en": "Aren't you cold?"
-      }
-     ]
-    }
-   ],
-   "dialogue": [
-    {
-     "speaker": "Anne",
-     "fr": "Quel temps fait-il à Montréal ?",
-     "en": "What's the weather like in Montréal?"
-    },
-    {
-     "speaker": "Tom",
-     "fr": "Il neige ! Et chez toi, à Nice ?",
-     "en": "It's snowing! What about you, in Nice?"
-    },
-    {
-     "speaker": "Anne",
-     "fr": "Il fait beau. On mange dehors.",
-     "en": "It's lovely. We're eating outside."
-    },
-    {
-     "speaker": "Tom",
-     "fr": "Tu as de la chance ! Ici, il fait moins dix.",
-     "en": "Lucky you! It's minus ten here."
-    }
-   ],
-   "exercises": [
-    {
-     "type": "gap",
-     "fr": "Il ___ chaud en été.",
-     "en": "It's hot in summer.",
-     "choices": [
-      "fait",
-      "est",
-      "a"
-     ],
-     "answer": "fait",
-     "why": "Weather with an adjective uses « il fait », where English says 'it is'."
-    },
-    {
-     "type": "gap",
-     "fr": "Prends un parapluie, il ___.",
-     "en": "Take an umbrella, it's raining.",
-     "choices": [
-      "pleut",
-      "fait pluie",
-      "est pluvieux"
-     ],
-     "answer": "pleut",
-     "why": "Rain has its own verb: « il pleut ». It needs neither « fait » nor « est »."
-    },
-    {
-     "type": "reply",
-     "line": "Quel temps fait-il ?",
-     "line_en": "What's the weather like?",
-     "choices": [
-      "Il fait froid.",
-      "Il est froid.",
-      "J'ai froid."
-     ],
-     "answer": "Il fait froid.",
-     "en": "It's cold.",
-     "why": "Weather uses « il fait ». « J'ai froid » is how you feel, « il est froid » describes an object."
-    },
-    {
-     "type": "build",
-     "en": "It's very cold this morning.",
-     "answer": "Il fait très froid ce matin.",
-     "extra": [
-      "est"
-     ],
-     "why": "Weather takes « il fait », where English says 'it is'. « Il est froid » would describe a thing you touch."
-    },
-    {
-     "type": "build",
-     "en": "It's sunny.",
-     "answer": "Il y a du soleil.",
-     "extra": [
-      "est"
-     ],
-     "why": "French says 'there is some sun': « il y a du soleil ». « Il est » isn't used here."
-    },
-    {
-     "type": "translate",
-     "en": "It's snowing.",
-     "answer": "Il neige.",
-     "why": "Snow has its own verb, « neiger ». « Il neige » means both 'it snows' and 'it's snowing'."
-    },
-    {
-     "type": "gap",
-     "fr": "___ chaud, j'ouvre la fenêtre.",
-     "en": "I'm hot, I'm opening the window.",
-     "choices": [
-      "J'ai",
-      "Je suis",
-      "Je fais"
-     ],
-     "answer": "J'ai",
-     "why": "How your body feels takes « avoir »: « j'ai chaud ». « Je suis chaud » means something else, and « il fait chaud » is the weather."
-    },
-    {
-     "type": "gap",
-     "fr": "Demain, il ___ pleuvoir.",
-     "en": "Tomorrow it's going to rain.",
-     "choices": [
-      "va",
-      "fait",
-      "est"
-     ],
-     "answer": "va",
-     "why": "« Il va » + infinitive talks about what's coming."
-    },
-    {
-     "type": "build",
-     "en": "It's windy today.",
-     "answer": "Il y a du vent aujourd'hui.",
-     "extra": [
-      "est"
-     ],
-     "why": "French says 'there is some wind': « il y a du vent », with « du » and no « est »."
-    }
-   ],
-   "mistakes": [
-    "chaud-froid",
-    "il-y-a"
-   ],
-   "practice": {
-    "topics": [
-     "weather"
-    ]
-   }
   },
   {
    "id": "a2-possessives",
@@ -7680,6 +7703,9 @@
    "practice": {
     "tenses": [
      "Imperatif"
+    ],
+    "small_words": [
+     "order/command/command_moi/command_s/not_command"
     ]
    }
   },
@@ -7906,7 +7932,7 @@
    "title": "Tell what you did",
    "title_fr": "Raconter ce qu'on a fait",
    "goal": "Talk about your weekend and what happened.",
-   "goal_fr": "Parler de son week-end et de ce qui s'est passé.",
+   "goal_fr": "Parler de samedi et dimanche, et de ce qui s'est passé.",
    "tip": "The passé composé is the everyday past tense: « avoir » in the présent (present tense) + a past participle. -er verbs end in -é (j'ai mangé), many -ir verbs in -i (j'ai fini), and verbs like attendre in -u (j'ai attendu). Common irregular ones are worth learning by heart: fait, vu, pris, bu, lu, eu, été.",
    "words": [
     "week-end",
@@ -8579,6 +8605,9 @@
     "tenses": [
      "Present",
      "PasseCompose"
+    ],
+    "small_words": [
+     "me-te-se"
     ],
     "topics": [
      "daily"
@@ -9343,6 +9372,12 @@
    "after": [
     "a2-weekend"
    ],
+   "practice": {
+    "small_words": [
+     "le-lui",
+     "order/before/negative/past/infinitive"
+    ]
+   },
    "teaches": [
     "le",
     "la",
@@ -9429,7 +9464,7 @@
       },
       {
        "fr": "Je voudrais échanger ce pull.",
-       "en": "I'd like to exchange this jumper.",
+       "en": "I'd like to exchange this sweater.",
        "note": "In Québec: ce chandail."
       },
       {
@@ -9448,7 +9483,7 @@
     {
      "speaker": "Léna",
      "fr": "Oui, je cherche un pull. Vous avez celui-ci en bleu ?",
-     "en": "Yes, I'm looking for a jumper. Do you have this one in blue?"
+     "en": "Yes, I'm looking for a sweater. Do you have this one in blue?"
     },
     {
      "speaker": "Vendeur",
@@ -10052,6 +10087,9 @@
     "a2-object-pronouns"
    ],
    "practice": {
+    "small_words": [
+     "le-lui"
+    ],
     "topics": [
      "texting"
     ]
@@ -10165,7 +10203,7 @@
     {
      "speaker": "Malik",
      "fr": "Ce n'est pas vrai, j'ai fait la vaisselle hier.",
-     "en": "That's not true, I did the washing-up yesterday.",
+     "en": "That's not true, I did the dishes yesterday.",
      "accept": [
       "Ce n'est pas vrai, hier j'ai fait la vaisselle."
      ]
@@ -10173,7 +10211,7 @@
     {
      "speaker": "Zoé",
      "fr": "Une fois ! Tu ne la fais qu'une fois par mois.",
-     "en": "Once! You only do it once a month."
+     "en": "Once! You only do them once a month."
     }
    ],
    "exercises": [
@@ -10867,6 +10905,9 @@
     "a2-negation"
    ],
    "practice": {
+    "small_words": [
+     "tout"
+    ],
     "expressions": [
      "tous-les-jours",
      "tout-le-temps",
@@ -11338,6 +11379,9 @@
     "a2-object-pronouns"
    ],
    "practice": {
+    "small_words": [
+     "dans-en/later/takes/since/over/planned"
+    ],
     "topics": [
      "dates"
     ]
@@ -11426,7 +11470,7 @@
       },
       {
        "fr": "Il faut aller aux urgences.",
-       "en": "We need to go to A&E.",
+       "en": "We need to go to the emergency department.",
        "note": "In Québec: aller à l'urgence."
       },
       {
@@ -11763,6 +11807,9 @@
     "a1-adjectives"
    ],
    "practice": {
+    "small_words": [
+     "bon-bien/best/better/worse"
+    ],
     "constructions": [
      "plus-que",
      "moins-que",
@@ -12074,7 +12121,12 @@
    "after": [
     "a1-adjectives",
     "a2-compare"
-   ]
+   ],
+   "practice": {
+    "small_words": [
+     "bon-bien/good/well/bad/badly"
+    ]
+   }
   },
   {
    "id": "a2-describe-people",
@@ -13246,6 +13298,9 @@
     "a2-phone"
    ],
    "practice": {
+    "small_words": [
+     "a-de"
+    ],
     "constructions": [
      "commencer-a",
      "apprendre-a",
@@ -14139,6 +14194,9 @@
     "a2-phone"
    ],
    "practice": {
+    "small_words": [
+     "y-en"
+    ],
     "constructions": [
      "avoir-besoin-de",
      "avoir-envie-de",
@@ -14523,7 +14581,7 @@
     {
      "type": "gap",
      "fr": "Le pull ___ tu portes est joli.",
-     "en": "The jumper you're wearing is nice.",
+     "en": "The sweater you're wearing is nice.",
      "choices": [
       "que",
       "qui",
@@ -14591,6 +14649,11 @@
    "after": [
     "a2-object-pronouns"
    ],
+   "practice": {
+    "small_words": [
+     "qui-que/qui/que/où"
+    ]
+   },
    "teaches": [
     "qui",
     "que",
@@ -14819,6 +14882,11 @@
    "after": [
     "a1-adjectives"
    ],
+   "practice": {
+    "small_words": [
+     "ce-cet/noun/job/person/clock"
+    ]
+   },
    "teaches": [
     "ce"
    ]
@@ -19543,6 +19611,11 @@
     "a2-object-pronouns",
     "b1-y-en"
    ],
+   "practice": {
+    "small_words": [
+     "order"
+    ]
+   },
    "teaches": [
     "y",
     "en",
@@ -19612,7 +19685,7 @@
       },
       {
        "fr": "J'ai passé une nuit blanche à réviser.",
-       "en": "I stayed up all night revising."
+       "en": "I stayed up all night studying."
       },
       {
        "fr": "Arrête de broyer du noir, sortons un peu.",
@@ -20488,7 +20561,7 @@
     {
      "type": "gap",
      "fr": "Je n'aime pas le pull noir, je préfère ___.",
-     "en": "I don't like the black jumper. I prefer the blue one.",
+     "en": "I don't like the black sweater. I prefer the blue one.",
      "choices": [
       "le bleu",
       "celui bleu",
@@ -20560,6 +20633,12 @@
     "a1-questions",
     "a2-relatives"
    ],
+   "practice": {
+    "small_words": [
+     "lequel/ask/thing/person",
+     "ce-cet/one"
+    ]
+   },
    "teaches": [
     "lequel",
     "celui"
@@ -21466,6 +21545,10 @@
     "b1-lequel-celui"
    ],
    "practice": {
+    "small_words": [
+     "qui-que",
+     "lequel"
+    ],
     "constructions": [
      "avoir-besoin-de",
      "avoir-envie-de",
@@ -21827,7 +21910,7 @@
       },
       {
        "fr": "Savez-vous si la pharmacie est ouverte le dimanche ?",
-       "en": "Do you know if the chemist's is open on Sundays?",
+       "en": "Do you know if the pharmacy is open on Sundays?",
        "accept": [
         "Savez-vous si le dimanche la pharmacie est ouverte ?"
        ]
@@ -21977,7 +22060,12 @@
    ],
    "after": [
     "a1-questions"
-   ]
+   ],
+   "practice": {
+    "small_words": [
+     "ce-qui"
+    ]
+   }
   },
   {
    "id": "b2-reported",
@@ -24590,6 +24678,9 @@
     "a2-relatives"
    ],
    "practice": {
+    "small_words": [
+     "ce-qui"
+    ],
     "constructions": [
      "c-est-qui-c-est-que",
      "ce-qui-ce-que",
@@ -25914,14 +26005,14 @@
     {
      "type": "gap",
      "fr": "Une fois que tu ___ la vaisselle, tu pourras sortir.",
-     "en": "Once you've done the washing-up, you can go out.",
+     "en": "Once you've done the dishes, you can go out.",
      "choices": [
       "auras fait",
       "as fait",
       "feras"
      ],
      "answer": "auras fait",
-     "why": "The washing-up is done first, and both are in the future: « tu auras fait ». « As fait » copies the English, and « feras » doesn't show that it is finished.",
+     "why": "The dishes are done first, and both are in the future: « tu auras fait ». « As fait » copies the English, and « feras » doesn't show that it is finished.",
      "accept": [
       "auras fini",
       "auras terminé",
@@ -31165,7 +31256,7 @@
     },
     {
      "fr": "Nous avons de bons amis à Québec.",
-     "en": "We have good friends in Quebec City."
+     "en": "We have good friends in Québec City."
     },
     {
      "fr": "C'est une simple formalité.",
@@ -34139,7 +34230,7 @@
     {
      "type": "reply",
      "line": "À Québec, le serveur répond « bienvenue » à mon merci. Pourquoi ?",
-     "line_en": "In Quebec City, the waiter answers « bienvenue » when I say thank you. Why?",
+     "line_en": "In Québec City, the waiter answers « bienvenue » when I say thank you. Why?",
      "choices": [
       "Ça veut dire « de rien ».",
       "Il te souhaite la bienvenue dans son restaurant et dans sa ville.",
@@ -36849,7 +36940,7 @@
     },
     {
      "fr": "Québec, capitale de la province, a été fondée en 1608.",
-     "en": "Quebec City, the capital of the province, was founded in 1608."
+     "en": "Québec City, the capital of the province, was founded in 1608."
     },
     {
      "fr": "Il a pris congé sans dire un mot.",

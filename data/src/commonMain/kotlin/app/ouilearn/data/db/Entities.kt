@@ -49,6 +49,8 @@ data class EntryEntity(
     val json: String,
     val custom: Boolean,
     val updatedAt: Long,
+    /** Where the card comes in the recommended order of new cards ([app.ouilearn.core.deck.Entry.place]). */
+    val place: Int? = null,
 )
 
 @Entity(
@@ -136,6 +138,12 @@ data class WordCounts(val learning: Int, val known: Int, val unsure: Int, val ow
 /** An easier word in the list the learner picks from. */
 data class EasyWord(val id: String, val term: String, val gloss: String, val level: String)
 
+/**
+ * A word of an easier level, for the order they are sorted in. [elsewhere] is true for a word of the region the
+ * learner doesn't study first, and [phrase] for a card of the core deck.
+ */
+data class EasierWord(val id: String, val elsewhere: Boolean, val phrase: Boolean, val topic: String?, val untouched: Boolean)
+
 /** An entry's id and its full json, for work that reads one field of every entry. */
 data class EntryJson(val id: String, val json: String)
 
@@ -153,17 +161,21 @@ data class AnswerTime(val entryId: String, val direction: Direction, val reviewe
 /** How many [words] of [topic] were answered. */
 data class TopicWords(val topic: String, val words: Int)
 
-/** Entries started at a CEFR level, counting the core deck's expressions and idioms ([phrase]) apart from other words. */
+/** Entries of a CEFR level that are started, or left to start, counting the core deck's expressions and idioms ([phrase]) apart from other words. */
 data class StartedCount(val level: String, val phrase: Boolean, val count: Int)
+
+/** What the learner asked for and has yet to come: words not met yet ([unmet]), words that come [back] in another direction, and [sentences]. */
+data class AskedCount(val unmet: Int, val back: Int, val sentences: Int)
 
 /** Words started out of total words at a CEFR level. */
 data class LevelCount(val level: String, val total: Int, val started: Int)
 
 /**
  * The words of a CEFR level: those [learned] in study, those [marked] I know it, those in their first
- * steps ([learning]), and those marked Not sure ([unsure]).
+ * steps ([learning]), and those marked Not sure ([unsure]). Those [ignored] aren't in the [total]. Of the [marked] ones, [smallWords] are
+ * cards for « je », « avec », and the like, which an update can have marked ([app.ouilearn.data.KnownSmallWords]).
  */
-data class LevelProgress(val level: String, val total: Int, val learned: Int, val marked: Int, val learning: Int, val unsure: Int) {
+data class LevelProgress(val level: String, val total: Int, val learned: Int, val marked: Int, val learning: Int, val unsure: Int, val ignored: Int, val smallWords: Int = 0) {
     val known: Int get() = learned + marked
 }
 

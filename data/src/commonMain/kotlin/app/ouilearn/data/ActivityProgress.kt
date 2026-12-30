@@ -19,6 +19,7 @@ import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.routine.WeeksOff
+import app.ouilearn.core.smallwords.WordGroup
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.data.db.ActivityCountEntity
 import app.ouilearn.data.db.GoalDayEntity
@@ -40,6 +41,7 @@ data class ActivityTotals(
     val expressionsRight: Int = 0,
     val constructionsRight: Int = 0,
     val linkingRight: Int = 0,
+    val smallWordsRight: Int = 0,
     /** When each of [readingsDone] was marked as read, apart from those read before the app kept the date. */
     val readingDates: Map<String, Long> = emptyMap(),
 ) {
@@ -55,14 +57,14 @@ data class ActivityTotals(
 
     /** Points earned from non-lesson, non-FSRS practice activities. */
     val practicePoints: Int
-        get() = readingsDone.size * 25 + genderRight * 2 + mistakeDrills * 20 + situationDrills * 20 + conjugationRight * 2 + phrasesRight * 2
+        get() = readingsDone.size * 25 + (genderRight + smallWordsRight) * 2 + mistakeDrills * 20 + situationDrills * 20 + conjugationRight * 2 + phrasesRight * 2
 
     /**
      * Stars earned from Reading and completed drill rounds (1 star per passage or drill round), and
      * one per 20 right answers in the endless drills.
      */
     val practiceStars: Int
-        get() = readingsDone.size + mistakeDrills + situationDrills + (genderRight / 20) + (conjugationRight / 20) +
+        get() = readingsDone.size + mistakeDrills + situationDrills + (genderRight / 20) + (smallWordsRight / 20) + (conjugationRight / 20) +
             PhraseKind.entries.sumOf { right(it) / 20 }
 }
 
@@ -117,6 +119,8 @@ class ActivityProgress(
         val cardsSplit: Boolean = false,
         /** Whether [EarlierAsks] has been through the cards, saved and restored in the same way. */
         val asksRaised: Boolean = false,
+        /** Whether [KnownSmallWords] has been through the cards, saved and restored in the same way. */
+        val smallWordsKnown: Boolean = false,
         /** How many of `IdChanges.pairs` [PairSplitter] has been through, saved and restored in the same way. */
         val pairsSplit: Int = 0,
         /** The last restore whose cards are here, by the time it began; see [SettingsRepository.finishRestore]. */
@@ -144,6 +148,7 @@ class ActivityProgress(
                     expressionsRight = a.expressionsRight + b.expressionsRight,
                     constructionsRight = a.constructionsRight + b.constructionsRight,
                     linkingRight = a.linkingRight + b.linkingRight,
+                    smallWordsRight = a.smallWordsRight + b.smallWordsRight,
                 ),
                 daily = if (later.daily.day >= daily.day) later.daily else daily,
                 routineDays = routineDays + later.routineDays,
@@ -314,7 +319,8 @@ class ActivityProgress(
         change { it.copy(daily = DailyActivity(day, now + (step to next))) }
     }
 
-    fun countReading(id: String): Unit = locked(this) {
+    /** [culture] is a text about culture, which a routine can ask for by itself. */
+    fun countReading(id: String, culture: Boolean = false): Unit = locked(this) {
         if (id.isBlank()) return@locked
         // Each text opened counts once a day for the routine. Whether it is read is [markReading].
         // The list has a day of its own: the routine's day moves on with any activity, and would make
@@ -325,7 +331,10 @@ class ActivityProgress(
         if (id in state.totals.readingsDone && again !in state.daily.on(day)) change { doneToday(it, again) }
         val todayIds = if (state.readTodayDay == day) state.readToday else emptySet()
         if (id in todayIds) return@locked
-        change { counted(it, RoutineKind.Readings, day).copy(readToday = todayIds + id, readTodayDay = day) }
+        change { s ->
+            val texts = counted(s, RoutineKind.Readings, day)
+            (if (culture) counted(texts, RoutineKind.Culture, day) else texts).copy(readToday = todayIds + id, readTodayDay = day)
+        }
     }
 
     /** Marks a text as read or not read, by hand or on reaching its end. It counts once for the points and stars. */
@@ -354,6 +363,13 @@ class ActivityProgress(
     fun recordGenderRight() = locked(this) {
         change {
             counted(it, RoutineKind.LeOuLa).let { s -> s.copy(totals = s.totals.copy(genderRight = s.totals.genderRight + 1)) }
+        }
+    }
+
+    /** A right answer on the first try in Small words, on [group]. */
+    fun recordSmallWordsRight(group: WordGroup) = locked(this) {
+        change {
+            counted(it, RoutineKind.SmallWords, of = group.id).let { s -> s.copy(totals = s.totals.copy(smallWordsRight = s.totals.smallWordsRight + 1)) }
         }
     }
 
@@ -398,6 +414,7 @@ class ActivityProgress(
             expressionsRight = it.expressionsRight,
             constructionsRight = it.constructionsRight,
             linkingRight = it.linkingRight,
+            smallWordsRight = it.smallWordsRight,
             // Left out until there is something to say, so a backup of an app that has never been
             // through its reviews is read like one from an earlier version.
             goalDays = now.goalDays.sorted().takeUnless { it.isEmpty() && now.goalChecked == Long.MIN_VALUE },
@@ -407,6 +424,7 @@ class ActivityProgress(
             readingDates = it.readingDates,
             cardsSplit = now.cardsSplit,
             asksRaised = now.asksRaised,
+            smallWordsKnown = now.smallWordsKnown,
             pairsSplit = now.pairsSplit,
         )
     }
@@ -425,6 +443,12 @@ class ActivityProgress(
 
     /** Notes that [EarlierAsks] is done, in the database only; see [replace]. */
     internal suspend fun markAsksRaised() = save(read().copy(asksRaised = true))
+
+    /** Whether [KnownSmallWords] has nothing left to do, from the database. */
+    internal suspend fun smallWordsKnown(): Boolean = db.progress().activityCounts().any { it.name == SMALL_WORDS_KNOWN }
+
+    /** Notes that [KnownSmallWords] is done, in the database only; see [replace]. */
+    internal suspend fun markSmallWordsKnown() = save(read().copy(smallWordsKnown = true))
 
     /** How many pairs [PairSplitter] has done, from the database. */
     internal suspend fun pairsSplit(): Int = read().pairsSplit
@@ -451,6 +475,7 @@ class ActivityProgress(
             restChecked = backup?.restDaysThrough?.takeIf { restDays != null && it >= 0 } ?: Long.MIN_VALUE,
             cardsSplit = backup?.cardsSplit == true,
             asksRaised = backup?.asksRaised == true,
+            smallWordsKnown = backup?.smallWordsKnown == true,
             pairsSplit = backup?.pairsSplit?.coerceAtLeast(0) ?: 0,
             restored = restore,
         )
@@ -467,6 +492,7 @@ class ActivityProgress(
                     expressionsRight = backup.expressionsRight.coerceAtLeast(0),
                     constructionsRight = backup.constructionsRight.coerceAtLeast(0),
                     linkingRight = backup.linkingRight.coerceAtLeast(0),
+                    smallWordsRight = backup.smallWordsRight.coerceAtLeast(0),
                 ),
                 routineDays = backup.routineDays.toSet(),
             ),
@@ -498,9 +524,9 @@ class ActivityProgress(
 
     /**
      * Clears everything, in the database only; see [replace]. The cards are new again, so none is left to
-     * split or to raise, not even of the [pairs] there are.
+     * split, to raise, or to mark, not even of the [pairs] there are.
      */
-    suspend fun clear(pairs: Int) = save(State(cardsSplit = true, asksRaised = true, pairsSplit = pairs))
+    suspend fun clear(pairs: Int) = save(State(cardsSplit = true, asksRaised = true, smallWordsKnown = true, pairsSplit = pairs))
 
     /** One more of [kind] today, and of the one tense, topic, lesson, or text [of] when given. */
     private fun counted(s: State, kind: RoutineKind, day: Long = today(), of: String? = null): State {
@@ -547,6 +573,7 @@ class ActivityProgress(
         const val EXPRESSIONS = "expressions_right"
         const val CONSTRUCTIONS = "constructions_right"
         const val LINKING = "linking_right"
+        const val SMALL_WORDS = "small_words_right"
         const val DAY = "day"
         const val DAY_PREFIX = "day_"
         const val READ_TODAY_DAY = "read_today_day"
@@ -558,13 +585,14 @@ class ActivityProgress(
         const val REST_CHECKED = "rest_checked"
         const val CARDS_SPLIT = "cards_split"
         const val ASKS_RAISED = "asks_raised"
+        const val SMALL_WORDS_KNOWN = "small_words_known"
         const val PAIRS_SPLIT = "pairs_split"
         const val RESTORED = "restored"
 
         /** All of them, apart from those that begin with [DAY_PREFIX]. */
         internal val COUNTS = setOf(
-            GENDER, MISTAKES, SITUATIONS, CONJUGATION, EXPRESSIONS, CONSTRUCTIONS, LINKING, DAY, READ_TODAY_DAY,
-            CELEBRATED, GOAL_CHECKED, REST_CHECKED, CARDS_SPLIT, ASKS_RAISED, PAIRS_SPLIT, RESTORED,
+            GENDER, MISTAKES, SITUATIONS, CONJUGATION, EXPRESSIONS, CONSTRUCTIONS, LINKING, SMALL_WORDS, DAY, READ_TODAY_DAY,
+            CELEBRATED, GOAL_CHECKED, REST_CHECKED, CARDS_SPLIT, ASKS_RAISED, SMALL_WORDS_KNOWN, PAIRS_SPLIT, RESTORED,
         )
 
         internal suspend fun save(db: OuiDatabase, s: State) {
@@ -602,6 +630,7 @@ class ActivityProgress(
             put(EXPRESSIONS, s.totals.expressionsRight.toLong())
             put(CONSTRUCTIONS, s.totals.constructionsRight.toLong())
             put(LINKING, s.totals.linkingRight.toLong())
+            put(SMALL_WORDS, s.totals.smallWordsRight.toLong())
             if (s.daily.day != Long.MIN_VALUE) {
                 put(DAY, s.daily.day)
                 s.daily.counts.forEach { (step, n) -> if (n > 0) put(DAY_PREFIX + step.key, n.toLong()) }
@@ -612,6 +641,7 @@ class ActivityProgress(
             if (s.restChecked != Long.MIN_VALUE) put(REST_CHECKED, s.restChecked)
             if (s.cardsSplit) put(CARDS_SPLIT, 1)
             if (s.asksRaised) put(ASKS_RAISED, 1)
+            if (s.smallWordsKnown) put(SMALL_WORDS_KNOWN, 1)
             if (s.pairsSplit > 0) put(PAIRS_SPLIT, s.pairsSplit.toLong())
             if (s.restored != Long.MIN_VALUE) put(RESTORED, s.restored)
         }
@@ -628,6 +658,7 @@ class ActivityProgress(
                     expressionsRight = int(EXPRESSIONS),
                     constructionsRight = int(CONSTRUCTIONS),
                     linkingRight = int(LINKING),
+                    smallWordsRight = int(SMALL_WORDS),
                 ),
                 daily = DailyActivity(
                     counts[DAY] ?: Long.MIN_VALUE,
@@ -643,6 +674,7 @@ class ActivityProgress(
                 restChecked = counts[REST_CHECKED] ?: Long.MIN_VALUE,
                 cardsSplit = CARDS_SPLIT in counts,
                 asksRaised = ASKS_RAISED in counts,
+                smallWordsKnown = SMALL_WORDS_KNOWN in counts,
                 pairsSplit = int(PAIRS_SPLIT),
                 restored = counts[RESTORED] ?: Long.MIN_VALUE,
             )

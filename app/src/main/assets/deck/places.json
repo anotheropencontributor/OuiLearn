@@ -1,0 +1,2171 @@
+{
+ "version": 2,
+ "license": "CC BY-SA 4.0",
+ "places": [
+  {
+   "id": "allemagne",
+   "name": "Allemagne",
+   "article": "l'",
+   "gender": "f",
+   "level": "A1",
+   "in": "en",
+   "from": "d'",
+   "en": "Germany"
+  },
+  {
+   "id": "angleterre",
+   "name": "Angleterre",
+   "article": "l'",
+   "gender": "f",
+   "level": "A1",
+   "in": "en",
+   "from": "d'",
+   "en": "England"
+  },
+  {
+   "id": "belgique",
+   "name": "Belgique",
+   "article": "la",
+   "gender": "f",
+   "level": "A1",
+   "in": "en",
+   "from": "de",
+   "en": "Belgium"
+  },
+  {
+   "id": "canada",
+   "name": "Canada",
+   "article": "le",
+   "gender": "m",
+   "level": "A1",
+   "in": "au",
+   "from": "du",
+   "en": "Canada"
+  },
+  {
+   "id": "espagne",
+   "name": "Espagne",
+   "article": "l'",
+   "gender": "f",
+   "level": "A1",
+   "in": "en",
+   "from": "d'",
+   "en": "Spain"
+  },
+  {
+   "id": "etats-unis",
+   "name": "États-Unis",
+   "article": "les",
+   "gender": "m",
+   "level": "A1",
+   "in": "aux",
+   "from": "des",
+   "en": "the United States"
+  },
+  {
+   "id": "europe",
+   "name": "Europe",
+   "article": "l'",
+   "gender": "f",
+   "level": "A1",
+   "in": "en",
+   "from": "d'",
+   "en": "Europe"
+  },
+  {
+   "id": "france",
+   "name": "France",
+   "article": "la",
+   "gender": "f",
+   "level": "A1",
+   "in": "en",
+   "from": "de",
+   "en": "France"
+  },
+  {
+   "id": "italie",
+   "name": "Italie",
+   "article": "l'",
+   "gender": "f",
+   "level": "A1",
+   "in": "en",
+   "from": "d'",
+   "en": "Italy"
+  },
+  {
+   "id": "quebec",
+   "name": "Québec",
+   "article": "le",
+   "gender": "m",
+   "level": "A1",
+   "in": "au",
+   "from": "du",
+   "en": "Québec (the province)",
+   "city": true
+  },
+  {
+   "id": "suisse-pays",
+   "name": "Suisse",
+   "article": "la",
+   "gender": "f",
+   "level": "A1",
+   "in": "en",
+   "from": "de",
+   "en": "Switzerland"
+  },
+  {
+   "id": "afrique",
+   "name": "Afrique",
+   "article": "l'",
+   "gender": "f",
+   "level": "A2",
+   "in": "en",
+   "from": "d'",
+   "en": "Africa"
+  },
+  {
+   "id": "algerie",
+   "name": "Algérie",
+   "article": "l'",
+   "gender": "f",
+   "level": "A2",
+   "in": "en",
+   "from": "d'",
+   "en": "Algeria"
+  },
+  {
+   "id": "amerique",
+   "name": "Amérique",
+   "article": "l'",
+   "gender": "f",
+   "level": "A2",
+   "in": "en",
+   "from": "d'",
+   "en": "America"
+  },
+  {
+   "id": "andorre",
+   "name": "Andorre",
+   "article": "l'",
+   "gender": "f",
+   "level": "A2",
+   "in": "en",
+   "from": "d'",
+   "also_in": [
+    "à"
+   ],
+   "en": "Andorra"
+  },
+  {
+   "id": "asie",
+   "name": "Asie",
+   "article": "l'",
+   "gender": "f",
+   "level": "A2",
+   "in": "en",
+   "from": "d'",
+   "en": "Asia"
+  },
+  {
+   "id": "australie",
+   "name": "Australie",
+   "article": "l'",
+   "gender": "f",
+   "level": "A2",
+   "in": "en",
+   "from": "d'",
+   "en": "Australia"
+  },
+  {
+   "id": "bangladesh",
+   "name": "Bangladesh",
+   "article": "le",
+   "gender": "m",
+   "level": "A2",
+   "in": "au",
+   "from": "du",
+   "en": "Bangladesh"
+  },
+  {
+   "id": "benin",
+   "name": "Bénin",
+   "article": "le",
+   "gender": "m",
+   "level": "A2",
+   "in": "au",
+   "from": "du",
+   "en": "Benin"
+  },
+  {
+   "id": "bresil",
+   "name": "Brésil",
+   "article": "le",
+   "gender": "m",
+   "level": "A2",
+   "in": "au",
+   "from": "du",
+   "en": "Brazil"
+  },
+  {
+   "id": "burkina-faso",
+   "name": "Burkina Faso",
+   "article": "le",
+   "gender": "m",
+   "level": "A2",
+   "in": "au",
+   "from": "du",
+   "en": "Burkina Faso"
+  },
+  {
+   "id": "cameroun",
+   "name": "Cameroun",
+   "article": "le",
+   "gender": "m",
+   "level": "A2",
+   "in": "au",
+   "from": "du",
+   "en": "Cameroon"
+  },
+  {
+   "id": "chine",
+   "name": "Chine",
+   "article": "la",
+   "gender": "f",
+   "level": "A2",
+   "in": "en",
+   "from": "de",
+   "en": "China"
+  },
+  {
+   "id": "cote-d-ivoire",
+   "name": "Côte d'Ivoire",
+   "article": "la",
+   "gender": "f",
+   "level": "A2",
+   "in": "en",
+   "from": "de",
+   "en": "Côte d'Ivoire"
+  },
+  {
+   "id": "ecosse",
+   "name": "Écosse",
+   "article": "l'",
+   "gender": "f",
+   "level": "A2",
+   "in": "en",
+   "from": "d'",
+   "en": "Scotland"
+  },
+  {
+   "id": "egypte",
+   "name": "Égypte",
+   "article": "l'",
+   "gender": "f",
+   "level": "A2",
+   "in": "en",
+   "from": "d'",
+   "en": "Egypt"
+  },
+  {
+   "id": "ethiopie",
+   "name": "Éthiopie",
+   "article": "l'",
+   "gender": "f",
+   "level": "A2",
+   "in": "en",
+   "from": "d'",
+   "en": "Ethiopia"
+  },
+  {
+   "id": "grece",
+   "name": "Grèce",
+   "article": "la",
+   "gender": "f",
+   "level": "A2",
+   "in": "en",
+   "from": "de",
+   "en": "Greece"
+  },
+  {
+   "id": "haiti",
+   "name": "Haïti",
+   "gender": "m",
+   "level": "A2",
+   "in": "en",
+   "from": "d'",
+   "also_in": [
+    "à"
+   ],
+   "also_from": [
+    "de"
+   ],
+   "en": "Haiti"
+  },
+  {
+   "id": "inde",
+   "name": "Inde",
+   "article": "l'",
+   "gender": "f",
+   "level": "A2",
+   "in": "en",
+   "from": "d'",
+   "en": "India"
+  },
+  {
+   "id": "indonesie",
+   "name": "Indonésie",
+   "article": "l'",
+   "gender": "f",
+   "level": "A2",
+   "in": "en",
+   "from": "d'",
+   "en": "Indonesia"
+  },
+  {
+   "id": "iran",
+   "name": "Iran",
+   "article": "l'",
+   "gender": "m",
+   "level": "A2",
+   "in": "en",
+   "from": "d'",
+   "en": "Iran"
+  },
+  {
+   "id": "irlande",
+   "name": "Irlande",
+   "article": "l'",
+   "gender": "f",
+   "level": "A2",
+   "in": "en",
+   "from": "d'",
+   "en": "Ireland"
+  },
+  {
+   "id": "irlande-du-nord",
+   "name": "Irlande du Nord",
+   "article": "l'",
+   "gender": "f",
+   "level": "A2",
+   "in": "en",
+   "from": "d'",
+   "en": "Northern Ireland"
+  },
+  {
+   "id": "japon",
+   "name": "Japon",
+   "article": "le",
+   "gender": "m",
+   "level": "A2",
+   "in": "au",
+   "from": "du",
+   "en": "Japan"
+  },
+  {
+   "id": "luxembourg",
+   "name": "Luxembourg",
+   "article": "le",
+   "gender": "m",
+   "level": "A2",
+   "in": "au",
+   "from": "du",
+   "en": "Luxembourg (the country)",
+   "city": true
+  },
+  {
+   "id": "madagascar",
+   "name": "Madagascar",
+   "gender": "f",
+   "level": "A2",
+   "in": "à",
+   "from": "de",
+   "en": "Madagascar"
+  },
+  {
+   "id": "maroc",
+   "name": "Maroc",
+   "article": "le",
+   "gender": "m",
+   "level": "A2",
+   "in": "au",
+   "from": "du",
+   "en": "Morocco"
+  },
+  {
+   "id": "mexique",
+   "name": "Mexique",
+   "article": "le",
+   "gender": "m",
+   "level": "A2",
+   "in": "au",
+   "from": "du",
+   "en": "Mexico"
+  },
+  {
+   "id": "monaco",
+   "name": "Monaco",
+   "gender": "m",
+   "level": "A2",
+   "in": "à",
+   "from": "de",
+   "en": "Monaco"
+  },
+  {
+   "id": "nigeria",
+   "name": "Nigeria",
+   "article": "le",
+   "gender": "m",
+   "level": "A2",
+   "in": "au",
+   "from": "du",
+   "en": "Nigeria"
+  },
+  {
+   "id": "nouvelle-zelande",
+   "name": "Nouvelle-Zélande",
+   "article": "la",
+   "gender": "f",
+   "level": "A2",
+   "in": "en",
+   "from": "de",
+   "en": "New Zealand"
+  },
+  {
+   "id": "oceanie",
+   "name": "Océanie",
+   "article": "l'",
+   "gender": "f",
+   "level": "A2",
+   "in": "en",
+   "from": "d'",
+   "en": "Oceania"
+  },
+  {
+   "id": "pakistan",
+   "name": "Pakistan",
+   "article": "le",
+   "gender": "m",
+   "level": "A2",
+   "in": "au",
+   "from": "du",
+   "en": "Pakistan"
+  },
+  {
+   "id": "pays-bas",
+   "name": "Pays-Bas",
+   "article": "les",
+   "gender": "m",
+   "level": "A2",
+   "in": "aux",
+   "from": "des",
+   "en": "the Netherlands"
+  },
+  {
+   "id": "pays-de-galles",
+   "name": "pays de Galles",
+   "article": "le",
+   "gender": "m",
+   "level": "A2",
+   "in": "au",
+   "from": "du",
+   "en": "Wales"
+  },
+  {
+   "id": "philippines",
+   "name": "Philippines",
+   "article": "les",
+   "gender": "f",
+   "level": "A2",
+   "in": "aux",
+   "from": "des",
+   "en": "the Philippines"
+  },
+  {
+   "id": "pologne",
+   "name": "Pologne",
+   "article": "la",
+   "gender": "f",
+   "level": "A2",
+   "in": "en",
+   "from": "de",
+   "en": "Poland"
+  },
+  {
+   "id": "portugal",
+   "name": "Portugal",
+   "article": "le",
+   "gender": "m",
+   "level": "A2",
+   "in": "au",
+   "from": "du",
+   "en": "Portugal"
+  },
+  {
+   "id": "republique-democratique-du-congo",
+   "name": "République démocratique du Congo",
+   "article": "la",
+   "gender": "f",
+   "level": "A2",
+   "in": "en",
+   "from": "de la",
+   "also_from": [
+    "de"
+   ],
+   "en": "the Democratic Republic of the Congo"
+  },
+  {
+   "id": "republique-tcheque",
+   "name": "République tchèque",
+   "article": "la",
+   "gender": "f",
+   "level": "A2",
+   "in": "en",
+   "from": "de la",
+   "also_from": [
+    "de"
+   ],
+   "en": "Czechia"
+  },
+  {
+   "id": "roumanie",
+   "name": "Roumanie",
+   "article": "la",
+   "gender": "f",
+   "level": "A2",
+   "in": "en",
+   "from": "de",
+   "en": "Romania"
+  },
+  {
+   "id": "royaume-uni",
+   "name": "Royaume-Uni",
+   "article": "le",
+   "gender": "m",
+   "level": "A2",
+   "in": "au",
+   "from": "du",
+   "en": "the United Kingdom"
+  },
+  {
+   "id": "russie",
+   "name": "Russie",
+   "article": "la",
+   "gender": "f",
+   "level": "A2",
+   "in": "en",
+   "from": "de",
+   "en": "Russia"
+  },
+  {
+   "id": "senegal",
+   "name": "Sénégal",
+   "article": "le",
+   "gender": "m",
+   "level": "A2",
+   "in": "au",
+   "from": "du",
+   "en": "Senegal"
+  },
+  {
+   "id": "suede",
+   "name": "Suède",
+   "article": "la",
+   "gender": "f",
+   "level": "A2",
+   "in": "en",
+   "from": "de",
+   "en": "Sweden"
+  },
+  {
+   "id": "tunisie",
+   "name": "Tunisie",
+   "article": "la",
+   "gender": "f",
+   "level": "A2",
+   "in": "en",
+   "from": "de",
+   "en": "Tunisia"
+  },
+  {
+   "id": "turquie",
+   "name": "Turquie",
+   "article": "la",
+   "gender": "f",
+   "level": "A2",
+   "in": "en",
+   "from": "de",
+   "en": "Türkiye"
+  },
+  {
+   "id": "ukraine",
+   "name": "Ukraine",
+   "article": "l'",
+   "gender": "f",
+   "level": "A2",
+   "in": "en",
+   "from": "d'",
+   "en": "Ukraine"
+  },
+  {
+   "id": "vietnam",
+   "name": "Vietnam",
+   "article": "le",
+   "gender": "m",
+   "level": "A2",
+   "in": "au",
+   "from": "du",
+   "en": "Vietnam"
+  },
+  {
+   "id": "afghanistan",
+   "name": "Afghanistan",
+   "article": "l'",
+   "gender": "m",
+   "level": "B1",
+   "in": "en",
+   "from": "d'",
+   "en": "Afghanistan"
+  },
+  {
+   "id": "afrique-du-sud",
+   "name": "Afrique du Sud",
+   "article": "l'",
+   "gender": "f",
+   "level": "B1",
+   "in": "en",
+   "from": "d'",
+   "en": "South Africa"
+  },
+  {
+   "id": "angola",
+   "name": "Angola",
+   "article": "l'",
+   "gender": "m",
+   "level": "B1",
+   "in": "en",
+   "from": "d'",
+   "en": "Angola"
+  },
+  {
+   "id": "arabie-saoudite",
+   "name": "Arabie saoudite",
+   "article": "l'",
+   "gender": "f",
+   "level": "B1",
+   "in": "en",
+   "from": "d'",
+   "en": "Saudi Arabia"
+  },
+  {
+   "id": "argentine",
+   "name": "Argentine",
+   "article": "l'",
+   "gender": "f",
+   "level": "B1",
+   "in": "en",
+   "from": "d'",
+   "en": "Argentina"
+  },
+  {
+   "id": "autriche",
+   "name": "Autriche",
+   "article": "l'",
+   "gender": "f",
+   "level": "B1",
+   "in": "en",
+   "from": "d'",
+   "en": "Austria"
+  },
+  {
+   "id": "azerbaidjan",
+   "name": "Azerbaïdjan",
+   "article": "l'",
+   "gender": "m",
+   "level": "B1",
+   "in": "en",
+   "from": "d'",
+   "en": "Azerbaijan"
+  },
+  {
+   "id": "bielorussie",
+   "name": "Biélorussie",
+   "article": "la",
+   "gender": "f",
+   "level": "B1",
+   "in": "en",
+   "from": "de",
+   "en": "Belarus"
+  },
+  {
+   "id": "birmanie",
+   "name": "Birmanie",
+   "article": "la",
+   "gender": "f",
+   "level": "B1",
+   "in": "en",
+   "from": "de",
+   "en": "Myanmar"
+  },
+  {
+   "id": "bolivie",
+   "name": "Bolivie",
+   "article": "la",
+   "gender": "f",
+   "level": "B1",
+   "in": "en",
+   "from": "de",
+   "en": "Bolivia"
+  },
+  {
+   "id": "bulgarie",
+   "name": "Bulgarie",
+   "article": "la",
+   "gender": "f",
+   "level": "B1",
+   "in": "en",
+   "from": "de",
+   "en": "Bulgaria"
+  },
+  {
+   "id": "burundi",
+   "name": "Burundi",
+   "article": "le",
+   "gender": "m",
+   "level": "B1",
+   "in": "au",
+   "from": "du",
+   "en": "Burundi"
+  },
+  {
+   "id": "cambodge",
+   "name": "Cambodge",
+   "article": "le",
+   "gender": "m",
+   "level": "B1",
+   "in": "au",
+   "from": "du",
+   "en": "Cambodia"
+  },
+  {
+   "id": "centrafrique",
+   "name": "Centrafrique",
+   "article": "la",
+   "gender": "f",
+   "level": "B1",
+   "in": "en",
+   "from": "de",
+   "en": "the Central African Republic"
+  },
+  {
+   "id": "chili",
+   "name": "Chili",
+   "article": "le",
+   "gender": "m",
+   "level": "B1",
+   "in": "au",
+   "from": "du",
+   "en": "Chile"
+  },
+  {
+   "id": "colombie",
+   "name": "Colombie",
+   "article": "la",
+   "gender": "f",
+   "level": "B1",
+   "in": "en",
+   "from": "de",
+   "en": "Colombia"
+  },
+  {
+   "id": "congo",
+   "name": "Congo",
+   "article": "le",
+   "gender": "m",
+   "level": "B1",
+   "in": "au",
+   "from": "du",
+   "en": "Congo"
+  },
+  {
+   "id": "coree-du-nord",
+   "name": "Corée du Nord",
+   "article": "la",
+   "gender": "f",
+   "level": "B1",
+   "in": "en",
+   "from": "de",
+   "en": "North Korea"
+  },
+  {
+   "id": "coree-du-sud",
+   "name": "Corée du Sud",
+   "article": "la",
+   "gender": "f",
+   "level": "B1",
+   "in": "en",
+   "from": "de",
+   "en": "South Korea"
+  },
+  {
+   "id": "costa-rica",
+   "name": "Costa Rica",
+   "article": "le",
+   "gender": "m",
+   "level": "B1",
+   "in": "au",
+   "from": "du",
+   "en": "Costa Rica"
+  },
+  {
+   "id": "cuba",
+   "name": "Cuba",
+   "gender": "f",
+   "level": "B1",
+   "in": "à",
+   "from": "de",
+   "en": "Cuba"
+  },
+  {
+   "id": "danemark",
+   "name": "Danemark",
+   "article": "le",
+   "gender": "m",
+   "level": "B1",
+   "in": "au",
+   "from": "du",
+   "en": "Denmark"
+  },
+  {
+   "id": "emirats-arabes-unis",
+   "name": "Émirats arabes unis",
+   "article": "les",
+   "gender": "m",
+   "level": "B1",
+   "in": "aux",
+   "from": "des",
+   "en": "the United Arab Emirates"
+  },
+  {
+   "id": "equateur",
+   "name": "Équateur",
+   "article": "l'",
+   "gender": "m",
+   "level": "B1",
+   "in": "en",
+   "from": "d'",
+   "en": "Ecuador"
+  },
+  {
+   "id": "finlande",
+   "name": "Finlande",
+   "article": "la",
+   "gender": "f",
+   "level": "B1",
+   "in": "en",
+   "from": "de",
+   "en": "Finland"
+  },
+  {
+   "id": "ghana",
+   "name": "Ghana",
+   "article": "le",
+   "gender": "m",
+   "level": "B1",
+   "in": "au",
+   "from": "du",
+   "en": "Ghana"
+  },
+  {
+   "id": "guatemala",
+   "name": "Guatemala",
+   "article": "le",
+   "gender": "m",
+   "level": "B1",
+   "in": "au",
+   "from": "du",
+   "en": "Guatemala (the country)",
+   "city": true
+  },
+  {
+   "id": "guinee",
+   "name": "Guinée",
+   "article": "la",
+   "gender": "f",
+   "level": "B1",
+   "in": "en",
+   "from": "de",
+   "en": "Guinea"
+  },
+  {
+   "id": "honduras",
+   "name": "Honduras",
+   "article": "le",
+   "gender": "m",
+   "level": "B1",
+   "in": "au",
+   "from": "du",
+   "en": "Honduras"
+  },
+  {
+   "id": "hongrie",
+   "name": "Hongrie",
+   "article": "la",
+   "gender": "f",
+   "level": "B1",
+   "in": "en",
+   "from": "de",
+   "en": "Hungary"
+  },
+  {
+   "id": "irak",
+   "name": "Irak",
+   "article": "l'",
+   "gender": "m",
+   "level": "B1",
+   "in": "en",
+   "from": "d'",
+   "en": "Iraq"
+  },
+  {
+   "id": "israel",
+   "name": "Israël",
+   "gender": "m",
+   "level": "B1",
+   "in": "en",
+   "from": "d'",
+   "en": "Israel"
+  },
+  {
+   "id": "jordanie",
+   "name": "Jordanie",
+   "article": "la",
+   "gender": "f",
+   "level": "B1",
+   "in": "en",
+   "from": "de",
+   "en": "Jordan"
+  },
+  {
+   "id": "kazakhstan",
+   "name": "Kazakhstan",
+   "article": "le",
+   "gender": "m",
+   "level": "B1",
+   "in": "au",
+   "from": "du",
+   "en": "Kazakhstan"
+  },
+  {
+   "id": "kenya",
+   "name": "Kenya",
+   "article": "le",
+   "gender": "m",
+   "level": "B1",
+   "in": "au",
+   "from": "du",
+   "en": "Kenya"
+  },
+  {
+   "id": "kirghizistan",
+   "name": "Kirghizistan",
+   "article": "le",
+   "gender": "m",
+   "level": "B1",
+   "in": "au",
+   "from": "du",
+   "en": "Kyrgyzstan"
+  },
+  {
+   "id": "laos",
+   "name": "Laos",
+   "article": "le",
+   "gender": "m",
+   "level": "B1",
+   "in": "au",
+   "from": "du",
+   "en": "Laos"
+  },
+  {
+   "id": "liban",
+   "name": "Liban",
+   "article": "le",
+   "gender": "m",
+   "level": "B1",
+   "in": "au",
+   "from": "du",
+   "en": "Lebanon"
+  },
+  {
+   "id": "liberia",
+   "name": "Liberia",
+   "article": "le",
+   "gender": "m",
+   "level": "B1",
+   "in": "au",
+   "from": "du",
+   "en": "Liberia"
+  },
+  {
+   "id": "libye",
+   "name": "Libye",
+   "article": "la",
+   "gender": "f",
+   "level": "B1",
+   "in": "en",
+   "from": "de",
+   "en": "Libya"
+  },
+  {
+   "id": "malaisie",
+   "name": "Malaisie",
+   "article": "la",
+   "gender": "f",
+   "level": "B1",
+   "in": "en",
+   "from": "de",
+   "en": "Malaysia"
+  },
+  {
+   "id": "malawi",
+   "name": "Malawi",
+   "article": "le",
+   "gender": "m",
+   "level": "B1",
+   "in": "au",
+   "from": "du",
+   "en": "Malawi"
+  },
+  {
+   "id": "mali",
+   "name": "Mali",
+   "article": "le",
+   "gender": "m",
+   "level": "B1",
+   "in": "au",
+   "from": "du",
+   "en": "Mali"
+  },
+  {
+   "id": "mauritanie",
+   "name": "Mauritanie",
+   "article": "la",
+   "gender": "f",
+   "level": "B1",
+   "in": "en",
+   "from": "de",
+   "en": "Mauritania"
+  },
+  {
+   "id": "mozambique",
+   "name": "Mozambique",
+   "article": "le",
+   "gender": "m",
+   "level": "B1",
+   "in": "au",
+   "from": "du",
+   "en": "Mozambique"
+  },
+  {
+   "id": "nepal",
+   "name": "Népal",
+   "article": "le",
+   "gender": "m",
+   "level": "B1",
+   "in": "au",
+   "from": "du",
+   "en": "Nepal"
+  },
+  {
+   "id": "nicaragua",
+   "name": "Nicaragua",
+   "article": "le",
+   "gender": "m",
+   "level": "B1",
+   "in": "au",
+   "from": "du",
+   "en": "Nicaragua"
+  },
+  {
+   "id": "niger",
+   "name": "Niger",
+   "article": "le",
+   "gender": "m",
+   "level": "B1",
+   "in": "au",
+   "from": "du",
+   "en": "Niger"
+  },
+  {
+   "id": "norvege",
+   "name": "Norvège",
+   "article": "la",
+   "gender": "f",
+   "level": "B1",
+   "in": "en",
+   "from": "de",
+   "en": "Norway"
+  },
+  {
+   "id": "oman",
+   "name": "Oman",
+   "gender": "m",
+   "level": "B1",
+   "in": "à",
+   "from": "d'",
+   "also_in": [
+    "en"
+   ],
+   "en": "Oman"
+  },
+  {
+   "id": "ouganda",
+   "name": "Ouganda",
+   "article": "l'",
+   "gender": "m",
+   "level": "B1",
+   "in": "en",
+   "from": "d'",
+   "en": "Uganda"
+  },
+  {
+   "id": "ouzbekistan",
+   "name": "Ouzbékistan",
+   "article": "l'",
+   "gender": "m",
+   "level": "B1",
+   "in": "en",
+   "from": "d'",
+   "en": "Uzbekistan"
+  },
+  {
+   "id": "palestine",
+   "name": "Palestine",
+   "article": "la",
+   "gender": "f",
+   "level": "B1",
+   "in": "en",
+   "from": "de",
+   "en": "Palestine"
+  },
+  {
+   "id": "papouasie-nouvelle-guinee",
+   "name": "Papouasie-Nouvelle-Guinée",
+   "article": "la",
+   "gender": "f",
+   "level": "B1",
+   "in": "en",
+   "from": "de",
+   "en": "Papua New Guinea"
+  },
+  {
+   "id": "paraguay",
+   "name": "Paraguay",
+   "article": "le",
+   "gender": "m",
+   "level": "B1",
+   "in": "au",
+   "from": "du",
+   "en": "Paraguay"
+  },
+  {
+   "id": "perou",
+   "name": "Pérou",
+   "article": "le",
+   "gender": "m",
+   "level": "B1",
+   "in": "au",
+   "from": "du",
+   "en": "Peru"
+  },
+  {
+   "id": "republique-dominicaine",
+   "name": "République dominicaine",
+   "article": "la",
+   "gender": "f",
+   "level": "B1",
+   "in": "en",
+   "from": "de la",
+   "also_from": [
+    "de"
+   ],
+   "en": "the Dominican Republic"
+  },
+  {
+   "id": "rwanda",
+   "name": "Rwanda",
+   "article": "le",
+   "gender": "m",
+   "level": "B1",
+   "in": "au",
+   "from": "du",
+   "en": "Rwanda"
+  },
+  {
+   "id": "salvador",
+   "name": "Salvador",
+   "article": "le",
+   "gender": "m",
+   "level": "B1",
+   "in": "au",
+   "from": "du",
+   "en": "El Salvador"
+  },
+  {
+   "id": "serbie",
+   "name": "Serbie",
+   "article": "la",
+   "gender": "f",
+   "level": "B1",
+   "in": "en",
+   "from": "de",
+   "en": "Serbia"
+  },
+  {
+   "id": "sierra-leone",
+   "name": "Sierra Leone",
+   "article": "la",
+   "gender": "f",
+   "level": "B1",
+   "in": "en",
+   "from": "de",
+   "en": "Sierra Leone"
+  },
+  {
+   "id": "singapour",
+   "name": "Singapour",
+   "gender": "f",
+   "level": "B1",
+   "in": "à",
+   "from": "de",
+   "en": "Singapore"
+  },
+  {
+   "id": "slovaquie",
+   "name": "Slovaquie",
+   "article": "la",
+   "gender": "f",
+   "level": "B1",
+   "in": "en",
+   "from": "de",
+   "en": "Slovakia"
+  },
+  {
+   "id": "somalie",
+   "name": "Somalie",
+   "article": "la",
+   "gender": "f",
+   "level": "B1",
+   "in": "en",
+   "from": "de",
+   "en": "Somalia"
+  },
+  {
+   "id": "soudan",
+   "name": "Soudan",
+   "article": "le",
+   "gender": "m",
+   "level": "B1",
+   "in": "au",
+   "from": "du",
+   "en": "Sudan"
+  },
+  {
+   "id": "soudan-du-sud",
+   "name": "Soudan du Sud",
+   "article": "le",
+   "gender": "m",
+   "level": "B1",
+   "in": "au",
+   "from": "du",
+   "en": "South Sudan"
+  },
+  {
+   "id": "sri-lanka",
+   "name": "Sri Lanka",
+   "article": "le",
+   "gender": "m",
+   "level": "B1",
+   "in": "au",
+   "from": "du",
+   "en": "Sri Lanka"
+  },
+  {
+   "id": "syrie",
+   "name": "Syrie",
+   "article": "la",
+   "gender": "f",
+   "level": "B1",
+   "in": "en",
+   "from": "de",
+   "en": "Syria"
+  },
+  {
+   "id": "tadjikistan",
+   "name": "Tadjikistan",
+   "article": "le",
+   "gender": "m",
+   "level": "B1",
+   "in": "au",
+   "from": "du",
+   "en": "Tajikistan"
+  },
+  {
+   "id": "taiwan",
+   "name": "Taïwan",
+   "gender": "m",
+   "level": "B1",
+   "in": "à",
+   "from": "de",
+   "en": "Taiwan"
+  },
+  {
+   "id": "tanzanie",
+   "name": "Tanzanie",
+   "article": "la",
+   "gender": "f",
+   "level": "B1",
+   "in": "en",
+   "from": "de",
+   "en": "Tanzania"
+  },
+  {
+   "id": "tchad",
+   "name": "Tchad",
+   "article": "le",
+   "gender": "m",
+   "level": "B1",
+   "in": "au",
+   "from": "du",
+   "en": "Chad"
+  },
+  {
+   "id": "thailande",
+   "name": "Thaïlande",
+   "article": "la",
+   "gender": "f",
+   "level": "B1",
+   "in": "en",
+   "from": "de",
+   "en": "Thailand"
+  },
+  {
+   "id": "togo",
+   "name": "Togo",
+   "article": "le",
+   "gender": "m",
+   "level": "B1",
+   "in": "au",
+   "from": "du",
+   "en": "Togo"
+  },
+  {
+   "id": "turkmenistan",
+   "name": "Turkménistan",
+   "article": "le",
+   "gender": "m",
+   "level": "B1",
+   "in": "au",
+   "from": "du",
+   "en": "Turkmenistan"
+  },
+  {
+   "id": "venezuela",
+   "name": "Venezuela",
+   "article": "le",
+   "gender": "m",
+   "level": "B1",
+   "in": "au",
+   "from": "du",
+   "en": "Venezuela"
+  },
+  {
+   "id": "yemen",
+   "name": "Yémen",
+   "article": "l'",
+   "gender": "m",
+   "level": "B1",
+   "in": "au",
+   "from": "du",
+   "en": "Yemen"
+  },
+  {
+   "id": "zambie",
+   "name": "Zambie",
+   "article": "la",
+   "gender": "f",
+   "level": "B1",
+   "in": "en",
+   "from": "de",
+   "en": "Zambia"
+  },
+  {
+   "id": "zimbabwe",
+   "name": "Zimbabwe",
+   "article": "le",
+   "gender": "m",
+   "level": "B1",
+   "in": "au",
+   "from": "du",
+   "en": "Zimbabwe"
+  },
+  {
+   "id": "albanie",
+   "name": "Albanie",
+   "article": "l'",
+   "gender": "f",
+   "level": "B2",
+   "in": "en",
+   "from": "d'",
+   "en": "Albania"
+  },
+  {
+   "id": "antigua-et-barbuda",
+   "name": "Antigua-et-Barbuda",
+   "gender": "f",
+   "level": "B2",
+   "in": "à",
+   "from": "d'",
+   "also_in": [
+    "en"
+   ],
+   "en": "Antigua and Barbuda"
+  },
+  {
+   "id": "armenie",
+   "name": "Arménie",
+   "article": "l'",
+   "gender": "f",
+   "level": "B2",
+   "in": "en",
+   "from": "d'",
+   "en": "Armenia"
+  },
+  {
+   "id": "bahamas",
+   "name": "Bahamas",
+   "article": "les",
+   "gender": "f",
+   "level": "B2",
+   "in": "aux",
+   "from": "des",
+   "en": "the Bahamas"
+  },
+  {
+   "id": "bahrein",
+   "name": "Bahreïn",
+   "gender": "m",
+   "level": "B2",
+   "in": "à",
+   "from": "de",
+   "also_in": [
+    "au"
+   ],
+   "also_from": [
+    "du"
+   ],
+   "en": "Bahrain"
+  },
+  {
+   "id": "barbade",
+   "name": "Barbade",
+   "article": "la",
+   "gender": "f",
+   "level": "B2",
+   "in": "à la",
+   "from": "de la",
+   "also_in": [
+    "en"
+   ],
+   "also_from": [
+    "de"
+   ],
+   "en": "Barbados"
+  },
+  {
+   "id": "belize",
+   "name": "Belize",
+   "article": "le",
+   "gender": "m",
+   "level": "B2",
+   "in": "au",
+   "from": "du",
+   "en": "Belize"
+  },
+  {
+   "id": "bhoutan",
+   "name": "Bhoutan",
+   "article": "le",
+   "gender": "m",
+   "level": "B2",
+   "in": "au",
+   "from": "du",
+   "en": "Bhutan"
+  },
+  {
+   "id": "bosnie-herzegovine",
+   "name": "Bosnie-Herzégovine",
+   "article": "la",
+   "gender": "f",
+   "level": "B2",
+   "in": "en",
+   "from": "de",
+   "en": "Bosnia and Herzegovina"
+  },
+  {
+   "id": "botswana",
+   "name": "Botswana",
+   "article": "le",
+   "gender": "m",
+   "level": "B2",
+   "in": "au",
+   "from": "du",
+   "en": "Botswana"
+  },
+  {
+   "id": "brunei",
+   "name": "Brunei",
+   "article": "le",
+   "gender": "m",
+   "level": "B2",
+   "in": "au",
+   "from": "du",
+   "also_in": [
+    "à"
+   ],
+   "also_from": [
+    "de"
+   ],
+   "en": "Brunei"
+  },
+  {
+   "id": "cap-vert",
+   "name": "Cap-Vert",
+   "article": "le",
+   "gender": "m",
+   "level": "B2",
+   "in": "au",
+   "from": "du",
+   "en": "Cabo Verde"
+  },
+  {
+   "id": "chypre",
+   "name": "Chypre",
+   "gender": "f",
+   "level": "B2",
+   "in": "à",
+   "from": "de",
+   "en": "Cyprus"
+  },
+  {
+   "id": "comores",
+   "name": "Comores",
+   "article": "les",
+   "gender": "f",
+   "level": "B2",
+   "in": "aux",
+   "from": "des",
+   "en": "the Comoros"
+  },
+  {
+   "id": "croatie",
+   "name": "Croatie",
+   "article": "la",
+   "gender": "f",
+   "level": "B2",
+   "in": "en",
+   "from": "de",
+   "en": "Croatia"
+  },
+  {
+   "id": "djibouti",
+   "name": "Djibouti",
+   "gender": "m",
+   "level": "B2",
+   "in": "à",
+   "from": "de",
+   "en": "Djibouti"
+  },
+  {
+   "id": "dominique",
+   "name": "Dominique",
+   "article": "la",
+   "gender": "f",
+   "level": "B2",
+   "in": "à la",
+   "from": "de la",
+   "also_in": [
+    "en"
+   ],
+   "also_from": [
+    "de"
+   ],
+   "en": "Dominica"
+  },
+  {
+   "id": "erythree",
+   "name": "Érythrée",
+   "article": "l'",
+   "gender": "f",
+   "level": "B2",
+   "in": "en",
+   "from": "d'",
+   "en": "Eritrea"
+  },
+  {
+   "id": "estonie",
+   "name": "Estonie",
+   "article": "l'",
+   "gender": "f",
+   "level": "B2",
+   "in": "en",
+   "from": "d'",
+   "en": "Estonia"
+  },
+  {
+   "id": "eswatini",
+   "name": "Eswatini",
+   "article": "l'",
+   "gender": "m",
+   "level": "B2",
+   "in": "en",
+   "from": "d'",
+   "en": "Eswatini"
+  },
+  {
+   "id": "fidji",
+   "name": "Fidji",
+   "article": "les",
+   "gender": "f",
+   "level": "B2",
+   "in": "aux",
+   "from": "des",
+   "also_in": [
+    "à"
+   ],
+   "also_from": [
+    "de"
+   ],
+   "en": "Fiji"
+  },
+  {
+   "id": "gabon",
+   "name": "Gabon",
+   "article": "le",
+   "gender": "m",
+   "level": "B2",
+   "in": "au",
+   "from": "du",
+   "en": "Gabon"
+  },
+  {
+   "id": "gambie",
+   "name": "Gambie",
+   "article": "la",
+   "gender": "f",
+   "level": "B2",
+   "in": "en",
+   "from": "de",
+   "en": "the Gambia"
+  },
+  {
+   "id": "georgie",
+   "name": "Géorgie",
+   "article": "la",
+   "gender": "f",
+   "level": "B2",
+   "in": "en",
+   "from": "de",
+   "en": "Georgia"
+  },
+  {
+   "id": "grenade",
+   "name": "Grenade",
+   "article": "la",
+   "gender": "f",
+   "level": "B2",
+   "in": "à la",
+   "from": "de la",
+   "also_in": [
+    "en"
+   ],
+   "also_from": [
+    "de"
+   ],
+   "en": "Grenada"
+  },
+  {
+   "id": "guinee-bissau",
+   "name": "Guinée-Bissau",
+   "article": "la",
+   "gender": "f",
+   "level": "B2",
+   "in": "en",
+   "from": "de",
+   "en": "Guinea-Bissau"
+  },
+  {
+   "id": "guinee-equatoriale",
+   "name": "Guinée équatoriale",
+   "article": "la",
+   "gender": "f",
+   "level": "B2",
+   "in": "en",
+   "from": "de",
+   "en": "Equatorial Guinea"
+  },
+  {
+   "id": "guyana",
+   "name": "Guyana",
+   "article": "le",
+   "gender": "m",
+   "level": "B2",
+   "in": "au",
+   "from": "du",
+   "en": "Guyana"
+  },
+  {
+   "id": "iles-marshall",
+   "name": "Îles Marshall",
+   "article": "les",
+   "gender": "f",
+   "level": "B2",
+   "in": "aux",
+   "from": "des",
+   "en": "the Marshall Islands"
+  },
+  {
+   "id": "iles-salomon",
+   "name": "Îles Salomon",
+   "article": "les",
+   "gender": "f",
+   "level": "B2",
+   "in": "aux",
+   "from": "des",
+   "en": "the Solomon Islands"
+  },
+  {
+   "id": "islande",
+   "name": "Islande",
+   "article": "l'",
+   "gender": "f",
+   "level": "B2",
+   "in": "en",
+   "from": "d'",
+   "en": "Iceland"
+  },
+  {
+   "id": "jamaique",
+   "name": "Jamaïque",
+   "article": "la",
+   "gender": "f",
+   "level": "B2",
+   "in": "en",
+   "from": "de",
+   "also_in": [
+    "à la"
+   ],
+   "also_from": [
+    "de la"
+   ],
+   "en": "Jamaica"
+  },
+  {
+   "id": "kiribati",
+   "name": "Kiribati",
+   "gender": "f",
+   "level": "B2",
+   "in": "à",
+   "from": "de",
+   "also_in": [
+    "aux"
+   ],
+   "also_from": [
+    "des"
+   ],
+   "en": "Kiribati"
+  },
+  {
+   "id": "kosovo",
+   "name": "Kosovo",
+   "article": "le",
+   "gender": "m",
+   "level": "B2",
+   "in": "au",
+   "from": "du",
+   "en": "Kosovo"
+  },
+  {
+   "id": "koweit",
+   "name": "Koweït",
+   "article": "le",
+   "gender": "m",
+   "level": "B2",
+   "in": "au",
+   "from": "du",
+   "en": "Kuwait (the country)",
+   "city": true
+  },
+  {
+   "id": "lesotho",
+   "name": "Lesotho",
+   "article": "le",
+   "gender": "m",
+   "level": "B2",
+   "in": "au",
+   "from": "du",
+   "en": "Lesotho"
+  },
+  {
+   "id": "lettonie",
+   "name": "Lettonie",
+   "article": "la",
+   "gender": "f",
+   "level": "B2",
+   "in": "en",
+   "from": "de",
+   "en": "Latvia"
+  },
+  {
+   "id": "liechtenstein",
+   "name": "Liechtenstein",
+   "article": "le",
+   "gender": "m",
+   "level": "B2",
+   "in": "au",
+   "from": "du",
+   "en": "Liechtenstein"
+  },
+  {
+   "id": "lituanie",
+   "name": "Lituanie",
+   "article": "la",
+   "gender": "f",
+   "level": "B2",
+   "in": "en",
+   "from": "de",
+   "en": "Lithuania"
+  },
+  {
+   "id": "macedoine-du-nord",
+   "name": "Macédoine du Nord",
+   "article": "la",
+   "gender": "f",
+   "level": "B2",
+   "in": "en",
+   "from": "de",
+   "en": "North Macedonia"
+  },
+  {
+   "id": "maldives",
+   "name": "Maldives",
+   "article": "les",
+   "gender": "f",
+   "level": "B2",
+   "in": "aux",
+   "from": "des",
+   "en": "the Maldives"
+  },
+  {
+   "id": "malte",
+   "name": "Malte",
+   "gender": "f",
+   "level": "B2",
+   "in": "à",
+   "from": "de",
+   "en": "Malta"
+  },
+  {
+   "id": "maurice",
+   "name": "Maurice",
+   "gender": "f",
+   "level": "B2",
+   "in": "à",
+   "from": "de",
+   "en": "Mauritius"
+  },
+  {
+   "id": "micronesie",
+   "name": "Micronésie",
+   "article": "la",
+   "gender": "f",
+   "level": "B2",
+   "in": "en",
+   "from": "de",
+   "en": "Micronesia"
+  },
+  {
+   "id": "moldavie",
+   "name": "Moldavie",
+   "article": "la",
+   "gender": "f",
+   "level": "B2",
+   "in": "en",
+   "from": "de",
+   "en": "Moldova"
+  },
+  {
+   "id": "mongolie",
+   "name": "Mongolie",
+   "article": "la",
+   "gender": "f",
+   "level": "B2",
+   "in": "en",
+   "from": "de",
+   "en": "Mongolia"
+  },
+  {
+   "id": "montenegro",
+   "name": "Monténégro",
+   "article": "le",
+   "gender": "m",
+   "level": "B2",
+   "in": "au",
+   "from": "du",
+   "en": "Montenegro"
+  },
+  {
+   "id": "namibie",
+   "name": "Namibie",
+   "article": "la",
+   "gender": "f",
+   "level": "B2",
+   "in": "en",
+   "from": "de",
+   "en": "Namibia"
+  },
+  {
+   "id": "nauru",
+   "name": "Nauru",
+   "gender": "f",
+   "level": "B2",
+   "in": "à",
+   "from": "de",
+   "en": "Nauru"
+  },
+  {
+   "id": "palaos",
+   "name": "Palaos",
+   "article": "les",
+   "gender": "f",
+   "level": "B2",
+   "in": "aux",
+   "from": "des",
+   "also_in": [
+    "à"
+   ],
+   "also_from": [
+    "de"
+   ],
+   "en": "Palau"
+  },
+  {
+   "id": "panama",
+   "name": "Panama",
+   "article": "le",
+   "gender": "m",
+   "level": "B2",
+   "in": "au",
+   "from": "du",
+   "en": "Panama (the country)",
+   "city": true
+  },
+  {
+   "id": "qatar",
+   "name": "Qatar",
+   "article": "le",
+   "gender": "m",
+   "level": "B2",
+   "in": "au",
+   "from": "du",
+   "en": "Qatar"
+  },
+  {
+   "id": "saint-kitts-et-nevis",
+   "name": "Saint-Kitts-et-Nevis",
+   "gender": "m",
+   "level": "B2",
+   "in": "à",
+   "from": "de",
+   "en": "Saint Kitts and Nevis"
+  },
+  {
+   "id": "saint-marin",
+   "name": "Saint-Marin",
+   "gender": "m",
+   "level": "B2",
+   "in": "à",
+   "from": "de",
+   "en": "San Marino"
+  },
+  {
+   "id": "saint-vincent-et-les-grenadines",
+   "name": "Saint-Vincent-et-les-Grenadines",
+   "gender": "m",
+   "level": "B2",
+   "in": "à",
+   "from": "de",
+   "en": "Saint Vincent and the Grenadines"
+  },
+  {
+   "id": "sainte-lucie",
+   "name": "Sainte-Lucie",
+   "gender": "f",
+   "level": "B2",
+   "in": "à",
+   "from": "de",
+   "en": "Saint Lucia"
+  },
+  {
+   "id": "samoa",
+   "name": "Samoa",
+   "article": "les",
+   "gender": "f",
+   "level": "B2",
+   "in": "aux",
+   "from": "des",
+   "also_in": [
+    "au",
+    "à"
+   ],
+   "also_from": [
+    "du",
+    "de"
+   ],
+   "en": "Samoa"
+  },
+  {
+   "id": "sao-tome-et-principe",
+   "name": "Sao Tomé-et-Principe",
+   "gender": "m",
+   "level": "B2",
+   "in": "à",
+   "from": "de",
+   "en": "São Tomé and Príncipe"
+  },
+  {
+   "id": "seychelles",
+   "name": "Seychelles",
+   "article": "les",
+   "gender": "f",
+   "level": "B2",
+   "in": "aux",
+   "from": "des",
+   "en": "the Seychelles"
+  },
+  {
+   "id": "slovenie",
+   "name": "Slovénie",
+   "article": "la",
+   "gender": "f",
+   "level": "B2",
+   "in": "en",
+   "from": "de",
+   "en": "Slovenia"
+  },
+  {
+   "id": "suriname",
+   "name": "Suriname",
+   "article": "le",
+   "gender": "m",
+   "level": "B2",
+   "in": "au",
+   "from": "du",
+   "en": "Suriname"
+  },
+  {
+   "id": "timor-oriental",
+   "name": "Timor oriental",
+   "article": "le",
+   "gender": "m",
+   "level": "B2",
+   "in": "au",
+   "from": "du",
+   "en": "Timor-Leste"
+  },
+  {
+   "id": "tonga",
+   "name": "Tonga",
+   "article": "les",
+   "gender": "f",
+   "level": "B2",
+   "in": "aux",
+   "from": "des",
+   "also_in": [
+    "à",
+    "au"
+   ],
+   "also_from": [
+    "de",
+    "du"
+   ],
+   "en": "Tonga"
+  },
+  {
+   "id": "trinite-et-tobago",
+   "name": "Trinité-et-Tobago",
+   "gender": "f",
+   "level": "B2",
+   "in": "à",
+   "from": "de",
+   "also_in": [
+    "à la"
+   ],
+   "also_from": [
+    "de la"
+   ],
+   "en": "Trinidad and Tobago"
+  },
+  {
+   "id": "tuvalu",
+   "name": "Tuvalu",
+   "article": "les",
+   "gender": "f",
+   "level": "B2",
+   "in": "aux",
+   "from": "des",
+   "also_in": [
+    "à"
+   ],
+   "also_from": [
+    "d'"
+   ],
+   "en": "Tuvalu"
+  },
+  {
+   "id": "uruguay",
+   "name": "Uruguay",
+   "article": "l'",
+   "gender": "m",
+   "level": "B2",
+   "in": "en",
+   "from": "d'",
+   "en": "Uruguay"
+  },
+  {
+   "id": "vanuatu",
+   "name": "Vanuatu",
+   "article": "le",
+   "gender": "m",
+   "level": "B2",
+   "in": "au",
+   "from": "du",
+   "also_in": [
+    "à"
+   ],
+   "also_from": [
+    "de"
+   ],
+   "en": "Vanuatu"
+  },
+  {
+   "id": "vatican",
+   "name": "Vatican",
+   "article": "le",
+   "gender": "m",
+   "level": "B2",
+   "in": "au",
+   "from": "du",
+   "en": "Vatican City"
+  }
+ ]
+}

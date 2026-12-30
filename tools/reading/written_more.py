@@ -159,7 +159,7 @@ MORE_WRITTEN = [
         form="story",
         theme="literature",
         region="fr",
-        topics=["travel", "people"],
+        topics=["travel", "people", "places"],
         paragraphs=[
             ("C'était un vendredi d'octobre. J'étais dans le train de Saint-Malo, où habite ma grand-mère. Deux jours plus tard, c'était son anniversaire : quatre-vingts ans !",
              "It was a Friday in October. I was on the train to Saint-Malo, where my grandmother lives. Her birthday was two days later: she would be eighty!", "La photo"),

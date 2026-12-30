@@ -73,7 +73,10 @@ import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.Topic
 import app.ouilearn.core.lessons.Lesson
+import app.ouilearn.core.mistakes.Mistake
 import app.ouilearn.core.reading.ReadingText
+import app.ouilearn.core.smallwords.WordChoice
+import app.ouilearn.core.smallwords.WordGroup
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.Settings
@@ -98,6 +101,7 @@ import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.PanelButtons
+import app.ouilearn.ui.components.PageRow
 import app.ouilearn.ui.components.RowDivider
 import app.ouilearn.ui.components.StartedBar
 import app.ouilearn.ui.components.StillReading
@@ -118,6 +122,7 @@ import app.ouilearn.ui.components.regionLabel
 import app.ouilearn.ui.components.regional
 import app.ouilearn.ui.components.rowKey
 import app.ouilearn.ui.components.saidInFrench
+import app.ouilearn.ui.components.shownTitle
 import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.entry.ReportButton
 import app.ouilearn.ui.feedback.CardProblem
@@ -125,6 +130,8 @@ import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_cancel
+import app.ouilearn.ui.res.culture_line
+import app.ouilearn.ui.res.culture_title
 import app.ouilearn.ui.res.entry_include
 import app.ouilearn.ui.res.entry_include_word_named
 import app.ouilearn.ui.res.gender_add_to_fsrs
@@ -142,6 +149,7 @@ import app.ouilearn.ui.res.topics_in_focus_first
 import app.ouilearn.ui.res.topics_in_focus_mixed
 import app.ouilearn.ui.res.topics_known
 import app.ouilearn.ui.res.topics_lessons
+import app.ouilearn.ui.res.topics_mistakes
 import app.ouilearn.ui.res.topics_mixed
 import app.ouilearn.ui.res.topics_mixed_help
 import app.ouilearn.ui.res.topics_practice_counts
@@ -156,6 +164,9 @@ import app.ouilearn.ui.res.topics_word_known
 import app.ouilearn.ui.routine.activity
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
+import app.ouilearn.ui.res.words_link
+import app.ouilearn.ui.smallwords.help
+import app.ouilearn.ui.smallwords.title
 import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -190,6 +201,7 @@ data class TopicUi(
     val words: List<TopicWord>,
     val settings: Settings,
     val lessons: List<Lesson> = emptyList(),
+    val mistakes: List<Mistake> = emptyList(),
     val texts: List<ReadingText> = emptyList(),
 ) {
     val known: Int = words.count { it.row.known && !it.excluded }
@@ -220,7 +232,14 @@ class TopicViewModel(
     /** The topic, and what teaches and uses its words, read together so that nothing on the page moves when it comes. */
     private val topic = flow {
         val topic = content.topics().firstOrNull { it.id == id } ?: return@flow
-        emit(TopicUi(topic, null, emptyList(), settingsRepo.current(), content.lessons().lessons.filter { id in it.practice.topics }, content.reading().texts.filter { id in it.topics }))
+        emit(
+            TopicUi(
+                topic, null, emptyList(), settingsRepo.current(),
+                lessons = content.lessons().lessons.filter { id in it.practice.topics },
+                mistakes = content.mistakes().mistakes.filter { id in it.practice.topics },
+                texts = content.reading().texts.filter { id in it.topics },
+            ),
+        )
     }
 
     val state: StateFlow<TopicUi?> = combine(
@@ -299,7 +318,7 @@ fun TopicScreen(id: String, onBack: (() -> Unit)?, onPractise: () -> Unit, onOpe
                     item(key = "head") {
                         TopicHead(shown, titled = onBack == null, onPractise, onFocus = { choosing = true }, onCounts = { vm.setPracticeCounts(it) })
                     }
-                    if (shown.lessons.isNotEmpty() || shown.texts.isNotEmpty()) item(key = "beyond") { TopicBeyond(shown, french, onOpenLink) }
+                    if (shown.topic.id == COUNTRIES || shown.lessons.isNotEmpty() || shown.mistakes.isNotEmpty() || shown.texts.isNotEmpty()) item(key = "beyond") { TopicBeyond(shown, french, onOpenLink) }
                     val (words, expressions) = parts
                     listOf(Res.string.search_words to words, Res.string.search_expressions to expressions).forEach { (title, part) ->
                         if (part.isEmpty()) return@forEach
@@ -396,8 +415,11 @@ private fun TopicHead(ui: TopicUi, titled: Boolean, onPractise: () -> Unit, onFo
             Row(
                 Modifier
                     .fillMaxWidth()
+                    .bleed(Spacing.s)
+                    .clip(MaterialTheme.shapes.medium)
                     .heightIn(min = 48.dp)
-                    .toggleable(value = ui.settings.topicPracticeCounts, role = Role.Switch, onValueChange = onCounts),
+                    .toggleable(value = ui.settings.topicPracticeCounts, role = Role.Switch, onValueChange = onCounts)
+                    .padding(horizontal = Spacing.s),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(Spacing.m),
             ) {
@@ -415,19 +437,41 @@ private fun TopicHead(ui: TopicUi, titled: Boolean, onPractise: () -> Unit, onFo
     }
 }
 
-/** The lessons and the texts of the topic, folded so that its words stay close to the top. */
+/** The topic whose words Small words asks about. */
+internal const val COUNTRIES = "countries"
+private val COUNTRY_WORDS = WordChoice.write(WordGroup.entries.filter { it.countries }.map(::WordChoice))
+
+/** The topic that leads to the Culture page. */
+private const val CULTURE = "culture"
+
+/** The lessons, the common mistakes, and the texts of the topic, folded so that its words stay close to the top. */
 @Composable
 private fun TopicBeyond(ui: TopicUi, french: Boolean, onOpenLink: (AppLink) -> Unit) {
     var lessons by rememberSaveable { mutableStateOf(false) }
+    var mistakes by rememberSaveable { mutableStateOf(false) }
     var texts by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.fillMaxWidth().padding(top = Spacing.m)) {
+        if (ui.topic.id == COUNTRIES) {
+            PageRow(requireNotNull(LinkKind.SmallWords.routine?.activity?.icon), stringResource(Res.string.words_link, stringResource(WordGroup.CountriesIn.title)), onClick = { onOpenLink(AppLink(LinkKind.SmallWords, COUNTRY_WORDS, "")) }, detail = stringResource(WordGroup.CountriesIn.help))
+            if (ui.lessons.isNotEmpty()) RowDivider()
+        }
+        if (ui.topic.id == CULTURE) {
+            PageRow(requireNotNull(LinkKind.Culture.routine?.activity?.icon), stringResource(Res.string.culture_title), onClick = { onOpenLink(AppLink(LinkKind.Culture, "", "")) }, detail = stringResource(Res.string.culture_line))
+            if (ui.lessons.isNotEmpty() || ui.mistakes.isNotEmpty() || ui.texts.isNotEmpty()) RowDivider()
+        }
         if (ui.lessons.isNotEmpty()) {
             FoldRow(requireNotNull(LinkKind.Lesson.routine?.activity?.icon), pluralStringResource(Res.plurals.topics_lessons, ui.lessons.size, ui.lessons.size), lessons, { lessons = !lessons }) {
                 LinkChips(ui.lessons.map { AppLink(LinkKind.Lesson, it.id, it.title(french)) }, onOpenLink)
             }
         }
-        if (ui.texts.isNotEmpty()) {
+        if (ui.mistakes.isNotEmpty()) {
             if (ui.lessons.isNotEmpty()) RowDivider()
+            FoldRow(requireNotNull(LinkKind.Mistake.routine?.activity?.icon), pluralStringResource(Res.plurals.topics_mistakes, ui.mistakes.size, ui.mistakes.size), mistakes, { mistakes = !mistakes }) {
+                LinkChips(ui.mistakes.map { AppLink(LinkKind.Mistake, it.id, it.shownTitle(), asWritten = true) }, onOpenLink)
+            }
+        }
+        if (ui.texts.isNotEmpty()) {
+            if (ui.lessons.isNotEmpty() || ui.mistakes.isNotEmpty()) RowDivider()
             FoldRow(requireNotNull(LinkKind.Reading.routine?.activity?.icon), pluralStringResource(Res.plurals.topics_texts, ui.texts.size, ui.texts.size), texts, { texts = !texts }) {
                 LinkChips(ui.texts.map { AppLink(LinkKind.Reading, it.id, "${it.title} · ${it.level.name}") }, onOpenLink)
             }
@@ -549,9 +593,10 @@ private fun FocusOption(title: String, summary: String, selected: Boolean, onCli
     Row(
         Modifier
             .fillMaxWidth()
+            .bleed(Spacing.s)
             .clip(MaterialTheme.shapes.medium)
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
-            .padding(vertical = 8.dp),
+            .padding(Spacing.s),
         verticalAlignment = Alignment.Top,
     ) {
         RadioButton(selected = selected, onClick = null)

@@ -44,6 +44,7 @@ VERSION = re.compile(r'"version": \d+')
 def steps(versions, lexique=None, kaikki=None, words=()):
     """The scripts to run with their arguments. Each reads what the ones before it wrote."""
     yield "build_idioms.py",
+    yield "build_countries.py",
     if kaikki:
         yield "build_frequency_deck.py", lexique, kaikki, "--version", versions["frequency.json"], *words
     yield "apply_cefr_overrides.py",
@@ -62,15 +63,21 @@ def steps(versions, lexique=None, kaikki=None, words=()):
     # These two name meanings, so the meanings have to be final.
     yield "apply_explicit_meanings.py",
     yield "apply_accepted_answers.py",
+    yield "apply_card_fronts.py",
     yield "build_lessons.py", versions["lessons.json"]
     # A card left without an example takes one from the lessons.
     yield "fit_examples.py",
     yield "build_reading.py", versions["reading.json"]
+    yield "build_jokes.py", versions["jokes.json"]
     # The grammar points name lessons, common mistakes, and words from the texts.
     yield "build_points.py", versions["points.json"]
+    # The questions of Small words name a grammar point, and repeat no sentence of a lesson or a common mistake.
+    yield "build_small_words.py",
     yield "build_sentences.py", versions["sentences.json"]
     if lexique:
         yield "build_homophones.py", lexique
+    # The levels and the unlisted marks have to be final.
+    yield "apply_card_order.py",
     yield "build_vocabulary_check.py", versions["vocabulary_check.json"]
 
 

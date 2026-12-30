@@ -197,6 +197,9 @@ data class BackupActivity(
     /** Right answers in the Linking words trainer, first try only. */
     @EncodeDefault(EncodeDefault.Mode.NEVER)
     val linkingRight: Int = 0,
+    /** Right answers in Small words, first try only. */
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val smallWordsRight: Int = 0,
     /**
      * Study days (epoch days) on which the daily goal was met, as they happened. Null in a backup
      * made by 1.0.0 or earlier, whose days are worked out from its reviews after a restore.
@@ -226,6 +229,12 @@ data class BackupActivity(
      */
     @EncodeDefault(EncodeDefault.Mode.NEVER)
     val asksRaised: Boolean = false,
+    /**
+     * Whether the cards for small words (« je », « avec ») have been marked known for a learner above A1.
+     * False in every backup made before 2.3.0, which has none of them, so a restore marks them then.
+     */
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val smallWordsKnown: Boolean = false,
     /**
      * How many of the cards that taught two phrases have had their progress copied to the card of the
      * second one (`IdChanges.pairs`). 0 in every backup made before 2.1.1, so a restore copies it then.

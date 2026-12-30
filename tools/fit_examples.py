@@ -37,11 +37,14 @@ FILL_LEVELS = {"A1", "A2", "B1"}
 REGIONAL_LESSONS = {"b1-quebec", "c1-slang", "b2-casual"}
 # Examples to keep although their English doesn't repeat the gloss: the meaning is plainly the card's.
 KEEP = {
+    # « Ma grande », "my dear", is its third meaning.
+    ("grand", "Ça va, ma grande ?"),
     ("essayer", "J'ai essayé d'apprendre le piano."),
     ("aussi", "Mon fils est devenu aussi grand que moi."),
     ("aussi", "Il est aussi grand que moi."),
     ("chômage", "Il est au chômage depuis un an."),
     ("crochet", "On a fait un crochet par Lyon."),
+    ("hypermarché", "L'hypermarché est à la sortie de la ville."),
     ("guise", "J'utilise ce pot en guise de vase."),
     ("maudit", "Mario est un maudit bon joueur."),
     ("rancune", "Sans rancune !"),

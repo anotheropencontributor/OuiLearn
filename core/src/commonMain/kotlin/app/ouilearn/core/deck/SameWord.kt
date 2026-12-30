@@ -45,6 +45,8 @@ object SameWord {
         val one = same.singleOrNull()
             ?: same.filter { card -> own.en.any { mine -> card.en.any { it.equals(mine, ignoreCase = true) } } }.singleOrNull()
             ?: same.singleOrNull { it.term == TypedNoun.read(own.term).word }
+            // « Ce » is on the card « ce / cet / cette » as it is, and only a part of « ce qui / ce que ».
+            ?: same.singleOrNull { TypedNoun.read(own.term).word in it.term.split(SLASH) }
         return one?.takeIf { !it.unlisted }
     }
 
@@ -72,7 +74,9 @@ object SameWord {
         Gender.Feminine, Gender.FemininePlural -> true
     }
 
-    private fun says(card: Entry, meaning: String) = right(card, meaning) || parts(meaning).any { right(card, it) }
+    /** A note in brackets doesn't have to be the card's: "my (before a feminine noun)" is the "my" of « mon / ma ». */
+    private fun says(card: Entry, meaning: String) =
+        listOf(meaning, meaning.replace(BRACKET, " ").trim()).distinct().filter { it.isNotEmpty() }.any { said -> right(card, said) || parts(said).any { right(card, it) } }
 
     private fun parts(meaning: String) = meaning.split(',', '/', ';').map { it.trim() }.filter { it.isNotEmpty() }
 
@@ -81,5 +85,6 @@ object SameWord {
         checker.checkEnglish(meaning, card.copy(explicit = emptyList(), explicitAnswers = emptyList())).verdict !in NOT_RIGHT
 
     private val NOT_RIGHT = setOf(Verdict.Wrong, Verdict.Close)
+    private val BRACKET = Regex("""\s*\([^)]*\)\s*""")
     private const val SLASH = " / "
 }

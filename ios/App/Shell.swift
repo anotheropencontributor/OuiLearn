@@ -87,7 +87,7 @@ final class Shell: NSObject, ObservableObject, PageHost {
     @Published private(set) var opened = false
     @Published private(set) var ready = false
     @Published private(set) var onboarded = false
-    @Published var tab = 0
+    @Published var tab = 0 { didSet { if tab != oldValue { pages.stopMovingTiles() } } }
     /** The tab names, then the words for Close and Back. */
     @Published private(set) var labels: [String] = []
     /** The iPad menu bar's own menu: its name and its lines. */

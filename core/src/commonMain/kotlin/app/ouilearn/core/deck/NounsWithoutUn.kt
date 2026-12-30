@@ -60,7 +60,8 @@ internal object NounsWithoutUn {
     private val MATERIALS = ids("""
         alcool-de-bois amiante argent-de-poche cristal-de-roche eau-de-javel
         ecran-solaire epate essence-gaz ethene fil-dentaire
-        film-alimentaire fr-fioul fr-papier-toilette fr-sopalin fr-taf glycerol liquide-vaisselle lx-acajou-noun
+        film-alimentaire fr-fioul fr-papier-toilette fr-sopalin fr-taf glycerol heroine-drug liquide-vaisselle
+        lx-acajou-noun
         lx-acetate-noun lx-acetone-noun lx-acetylene-noun lx-acier-noun lx-acrylique-noun lx-adenosine-noun
         lx-adrenaline-noun lx-albatre-noun lx-alpaga-noun lx-aluminium-noun lx-ambre-noun lx-amidon-noun
         lx-ammoniac-noun lx-ammonium-noun lx-antigel-noun lx-argent-noun lx-argenterie-noun lx-argile-noun
@@ -454,24 +455,24 @@ internal object NounsWithoutUn {
     private val OTHERS = ids("""
         discorde fr-garde-alternee fr-petite-souris fr-tri-selectif intelligence-artificielle lx-affut-noun
         lx-antimatiere-noun lx-apocalypse-noun lx-argot-noun lx-arrache-noun lx-autodefense-noun lx-avant-garde-noun
-        lx-bac-noun lx-baille-noun lx-bien-fonde-noun lx-catharsis-noun lx-celibat-noun lx-change-noun
+        lx-bac-noun lx-baille-noun lx-bien-fonde-noun lx-catharsis-noun lx-celibat-noun lx-change-noun lx-chaud-noun
         lx-concorde-noun lx-contagion-noun lx-contraire-noun lx-cuisson-noun lx-debauche-noun lx-declin-noun
         lx-deni-noun lx-depose-noun lx-detente-noun lx-discipline-noun lx-donne-noun lx-drague-noun lx-ecoute-noun
         lx-entraide-noun lx-epargne-noun lx-essor-noun lx-euthanasie-noun lx-eveil-noun lx-exil-noun lx-faite-noun
         lx-fonte-noun lx-foulee-noun lx-franc-jeu-noun lx-frime-noun lx-fumette-noun lx-genese-noun lx-giron-noun
         lx-gouverne-noun lx-gros-noun lx-hate-noun lx-house-noun lx-imparfait-noun lx-incognito-noun
-        lx-indicatif-noun lx-intox-noun lx-inverse-noun lx-kabuki-noun lx-karma-noun lx-laisser-aller-noun
+        lx-indicatif-noun lx-intox-noun lx-inverse-noun lx-kabuki-noun lx-karma-noun lx-laisser-aller-noun lx-large-noun
         lx-leadership-noun lx-loose-noun lx-maintien-noun lx-malbouffe-noun lx-manger-noun lx-martyre-noun
         lx-mieux-noun lx-mitard-noun lx-moi-noun lx-monte-noun lx-necessaire-noun lx-non-respect-noun
         lx-opprobre-noun lx-ordinaire-noun lx-plonge-noun lx-positif-noun lx-pret-a-porter-noun lx-principal-noun
         lx-quotidien-noun lx-ras-le-bol-noun lx-recel-noun lx-recherche-noun lx-recup-noun lx-renommee-noun
         lx-restant-noun lx-reste-noun lx-revente-noun lx-ridicule-noun lx-rigolade-noun lx-risee-noun lx-roussi-noun
-        lx-sellette-noun lx-sex-appeal-noun lx-sort-noun lx-sous-effectif-noun lx-steno-noun lx-succion-noun
+        lx-sellette-noun lx-sex-appeal-noun lx-sort-noun lx-sous-effectif-noun lx-steno-noun lx-succion-noun lx-superbe-noun
         lx-tombee-noun lx-trafic-noun lx-train-train-noun lx-transit-noun lx-trefonds-noun lx-trepas-noun
         lx-triche-noun lx-troc-noun lx-turbin-noun lx-unisson-noun lx-vaisselle-noun lx-vape-noun lx-vecu-noun
         lx-venue-noun lx-vogue-noun marche-arriere maternelle
         mode-avion pension-complete qc-fee-des-dents qc-garde-partagee
-        qu-en-dira-t-on restauration-rapide service-apres-vente toilette-soins tp-interim tp-plat-du-jour tutelle
+        qu-en-dira-t-on restauration-rapide service-apres-vente terminale toilette-soins tp-interim tp-plat-du-jour tutelle
     """)
 
     /** Food, drinks, and materials, shown with du, de la, or de l'. */

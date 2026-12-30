@@ -39,6 +39,8 @@ import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performTextInput
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.lessons.Practice
+import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.reading.OwnParagraph
 import app.ouilearn.core.reading.OwnText
 import app.ouilearn.core.routine.GoalKind
@@ -60,6 +62,7 @@ import app.ouilearn.ui.ListenRoute
 import app.ouilearn.ui.MistakeRoute
 import app.ouilearn.ui.Navigator
 import app.ouilearn.ui.OwnTextRoute
+import app.ouilearn.ui.PhraseRoute
 import app.ouilearn.ui.PhrasebookRoute
 import app.ouilearn.ui.ProgressPartRoute
 import app.ouilearn.ui.ReadingRoute
@@ -348,7 +351,7 @@ class WhilePagesLoadTest : RoundTests() {
         whileLoading(
             page(EntryRoute("lx-voiture-noun")),
             before = {},
-            loaded = { shows("une voiture").also { if (it) assertTrue("char" in texts()) } },
+            loaded = { shows("une voiture").also { if (it) assertTrue(listOf("un char", "une bagnole").all { word -> word in texts() }) } },
             after = {},
         )
     }
@@ -490,9 +493,9 @@ class WhilePagesLoadTest : RoundTests() {
         .flatMap { it.config[SemanticsProperties.Text] }.map { it.text }.takeWhile { !it.startsWith("You earn these") }.filter { it.matches(Regex("[\\d,]+ points")) }
 
     /** On Android the slide waits for a page that is being read, which would otherwise be built half-way through it. */
-    private fun comesInWhole(route: Any, shown: String) {
+    private fun comesInWhole(route: Any, shown: String, learnTab: Int = 0) {
         whileLoading(
-            page(route),
+            page(route, learnTab = learnTab),
             before = { assertTrue(PagesReading.any, "the page asks the slide to wait") },
             loaded = { shows(shown) },
             after = { assertFalse(PagesReading.any) },
@@ -515,7 +518,16 @@ class WhilePagesLoadTest : RoundTests() {
     }
 
     @Test
-    fun theLessonsComeInWhole() = comesInWhole(PhrasebookRoute, "Next lesson")
+    fun theLessonsComeInWhole() = comesInWhole(PhrasebookRoute, "Next lesson", learnTab = LearnSection.Lessons.ordinal)
+
+    @Test
+    fun practiceComesInWhole() = comesInWhole(PhrasebookRoute, "All practice", learnTab = LearnSection.Practice.ordinal)
+
+    @Test
+    fun aLessonsRoundOfPhrasesComesInWithItsFirstQuestion() {
+        val phrases = runBlocking { container.content.lessons().lessons }.map { it.practice.phrases(PhraseKind.Expressions) }.first { it.size > 3 }
+        comesInWhole(PhraseRoute(PhraseKind.Expressions.name, Practice.idKey(phrases)), "1 of 10")
+    }
 
     @Test
     fun aWordToSortComesInWithItsPage() {

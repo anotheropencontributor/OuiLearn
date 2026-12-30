@@ -15,6 +15,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.answer.AnswerChecker
 import app.ouilearn.core.deck.AlsoListedAs
+import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.core.deck.Level
@@ -131,7 +132,7 @@ data class BrowseFilter(
     fun sortedBy(picked: BrowseSort): BrowseFilter = copy(sort = picked.takeIf { it != autoSort })
 
     /**
-     * Grammar words (de, que, neuf as nine) are listed like any other word, but they are not cards:
+     * Grammar words (de, que) are listed like any other word unless they have a card, but they are not cards:
      * they have no progress, aren't the learner's own, and belong to every region.
      */
     val hidesGrammarWords: Boolean
@@ -321,15 +322,16 @@ class BrowseViewModel(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     /** What the lists add to the rows: [terms] with their feminine, as on their cards, the [explicit] meanings while they are shown, and the [families]. */
-    private class Extras(val terms: Map<String, String>, val explicit: Map<String, ExplicitMeanings>, val families: Map<String, Set<PhraseFamily>>)
+    private class Extras(val terms: Map<String, String>, val explicit: Map<String, ExplicitMeanings>, val families: Map<String, Set<PhraseFamily>>, val region: Region)
 
     // Read again when a card is made or edited: a new one has forms to be found by, and may have a feminine.
-    private val extras = combine(settingsRepo.settings.map { it.showExplicit }.distinctUntilChanged(), deck.cardChanges) { explicit, _ -> explicit }.mapLatest { explicit ->
+    private val extras = combine(settingsRepo.settings.map { it.showExplicit to it.region }.distinctUntilChanged(), deck.cardChanges) { shown, _ -> shown }.mapLatest { (explicit, region) ->
         deckReady.first { it }
-        Extras(deck.shownTerms(), if (explicit) deck.search.explicit() else emptyMap(), deck.families())
+        Extras(deck.shownTerms(), if (explicit) deck.search.explicit() else emptyMap(), deck.families(), region)
     }
 
-    private val wordMarker = deck.cardChanges.mapLatest {
+    // Its meanings are in the order of the learner's region. One for the region before would stay in memory beside the new one.
+    private val wordMarker = combine(settingsRepo.settings.map { it.region }.distinctUntilChanged(), deck.cardChanges) { _, _ -> }.mapLatest {
         deckReady.first { it }
         deck.finder.wordMarker()
     }
@@ -601,6 +603,8 @@ class BrowseViewModel(
         val answeredByPlural = if (search.isEmpty || figures != null || hasAccents || answered.isNotEmpty()) emptySet() else input.answers?.ofPlural(query).orEmpty()
         val formRank = HashMap<String, Pair<Int, String?>>(lookup.entries.size)
         lookup.entries.forEachIndexed { i, w -> formRank[w.id] = i to w.surface }
+        // The cards of the grammar words typed, which take the place those have.
+        val small = lookup.grammar.mapNotNullTo(HashSet()) { it.card }
 
         // A Le or la ending rule made into a card (« -ence ») isn't a word: it shows only under My cards.
         fun matchesFilters(row: EntryRow): Boolean =
@@ -702,6 +706,7 @@ class BrowseViewModel(
                     }
                     val byForm = when {
                         form == null -> Int.MAX_VALUE
+                        row.id in small -> if (lookup.singleWord) PLACE_GRAMMAR_WORD else PLACE_GRAMMAR_IN_PHRASE
                         row.id in lookup.partial -> PLACE_FORM_START
                         lookup.singleWord -> PLACE_FORM
                         else -> PLACE_WORD_IN_PHRASE
@@ -757,9 +762,21 @@ class BrowseViewModel(
             }
         }
 
+        // "China" is the country before « il china », and "USA" before « il usa ».
+        fun isPlaceMeant(hit: Hit) = Articles.isName(hit.row.term) && hit.place in PLACE_FIRST_MEANING..PLACE_ANSWER &&
+            (hit.row.id in answered || search.isWhole(textOf(hit.row)))
+        if (order == BrowseSort.BestMatch && lookup.singleWord && found.any(::isPlaceMeant)) {
+            for ((i, hit) in found.withIndex()) {
+                if (hit.place == PLACE_FORM && !search.isAMeaning(textOf(hit.row))) found[i] = Hit(hit.row, hit.sortKey, PLACE_ANSWER, 1)
+            }
+        }
+
+        // "Breakfast" is « déjeuner » before « petit-déjeuner » for someone who learns the French of Québec.
+        fun isOfTheOtherRegion(hit: Hit) = hit.row.region != Region.All.name && hit.row.region != input.extras.region.name
+
         // Best match goes by place (see bestMatchPlace). Rows that match equally stay in the database's
         // order, by level and then frequency. The other orders are applied to the whole list below.
-        if (order == BrowseSort.BestMatch) found.sortWith(compareBy({ it.place }, { it.tieBreak }))
+        if (order == BrowseSort.BestMatch) found.sortWith(compareBy({ it.place }, { it.tieBreak }, ::isOfTheOtherRegion))
         context.ensureActive()
 
         val entryItems = found.map { hit ->
@@ -771,6 +788,7 @@ class BrowseViewModel(
             BrowseItem.Entry(BrowseRow(hit.row, if (showForm) surface else null, meaning, said), hit.sortKey)
         }
 
+        val listed = found.mapTo(HashSet(found.size)) { it.row.id }
         val grammarWords = when {
             f.hidesGrammarWords -> emptyList()
             figures != null -> emptyList()
@@ -780,7 +798,8 @@ class BrowseViewModel(
             else -> marker.allGrammarWords()
         }.filter { g ->
             (f.levels.isEmpty() || g.level in f.levels) &&
-                idx.sameWord(g.term) !in idx.deckTerms
+                // The card of « où » has only "where", so a search for "when" finds the word itself, whose page leads to the card.
+                if (g.card != null) !search.isEmpty && g.card !in listed else idx.sameWord(g.term) !in idx.deckTerms
         }
         words += grammarWords.size
         // Linking words and Constructions also list the grammar words of that kind (« et », « ne… que »), which have no family.
@@ -829,11 +848,11 @@ class BrowseViewModel(
                     }
                 }
                 // « mais », "but", before « sauf », "except, but", and « parce que », "because", before « car », "because, for".
-                val small = grammarItems
+                val grammarRows = grammarItems
                     .sortedWith(compareBy({ search.meaningMatch(firstSense(it.word).substringBefore(',')) }, { firstSense(it.word).count { c -> c == ',' } }))
                     .map { it to placed(it.word) }
                     .sortedWith(compareBy({ it.second.first }, { it.second.second }))
-                val merged = ArrayList<BrowseItem>(small.size + entryItems.size + verbFormItems.size)
+                val merged = ArrayList<BrowseItem>(grammarRows.size + entryItems.size + verbFormItems.size)
                 var next = 0
                 // Among equal matches the cards go by level. A grammar word goes after those of its own level, so
                 // "well" is « bien » before « bah », and before the rest, so "so" is « donc » before « tellement ».
@@ -842,14 +861,14 @@ class BrowseViewModel(
                     return when {
                         place.first != hit.place -> place.first < hit.place
                         place.second != hit.tieBreak -> place.second < hit.tieBreak
-                        else -> word.levelOrdinal < entryItems[i].levelOrdinal
+                        else -> word.levelOrdinal < entryItems[i].levelOrdinal || isOfTheOtherRegion(hit)
                     }
                 }
                 for (i in entryItems.indices) {
-                    while (next < small.size && comesBefore(small[next].first, small[next].second, i)) merged += small[next++].first
+                    while (next < grammarRows.size && comesBefore(grammarRows[next].first, grammarRows[next].second, i)) merged += grammarRows[next++].first
                     merged += entryItems[i]
                 }
-                while (next < small.size) merged += small[next++].first
+                while (next < grammarRows.size) merged += grammarRows[next++].first
                 merged += verbFormItems
                 merged
             }

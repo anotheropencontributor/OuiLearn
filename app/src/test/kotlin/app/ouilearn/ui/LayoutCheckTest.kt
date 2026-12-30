@@ -51,7 +51,7 @@ import app.ouilearn.ui.res.action_continue
 import app.ouilearn.ui.res.action_discard
 import app.ouilearn.ui.res.action_done
 import app.ouilearn.ui.res.action_listen
-import app.ouilearn.ui.res.browse_all_words
+import app.ouilearn.ui.res.browse_every_word
 import app.ouilearn.ui.res.browse_find_by
 import app.ouilearn.ui.res.browse_home_search
 import app.ouilearn.ui.res.conj_show_answer
@@ -90,7 +90,6 @@ import app.ouilearn.ui.res.notes_new
 import app.ouilearn.ui.res.notes_title
 import app.ouilearn.ui.res.phrase_levels_title
 import app.ouilearn.ui.res.phrase_linking_title
-import app.ouilearn.ui.res.practice_phrases
 import app.ouilearn.ui.res.practice_situations
 import app.ouilearn.ui.res.practise_reveal
 import app.ouilearn.ui.res.progress_history
@@ -642,7 +641,7 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         capture("entry")
         scrollCapture("entry", 4)
         backUntil(Res.string.browse_find_by)
-        click(Res.string.browse_all_words)
+        click(Res.string.browse_every_word)
         waitFor(Res.string.search_words)
         // Meanings keep to one line in this list, so the words shown are some with short ones.
         compose.onAllNodes(hasSetTextAction()).onFirst().performTextInput("bientôt")
@@ -715,15 +714,22 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
     private fun topics() {
         click(Res.string.nav_browse)
         waitFor(Res.string.browse_home_search)
-        click(Res.string.topics_title)
-        // A wide window has the first topic open beside the list, and no line above the list.
-        compose.waitUntil(20_000) { exists(Res.string.topics_intro) || exists(Res.string.topics_practice_counts) }
+        waitFor(Res.string.topics_title)
+        val health = hasText(if (language.startsWith("fr")) "Santé" else "Health", substring = true) and hasClickAction()
+        // A tablet on its side shows the topics on Browse itself, so no tile leads to their list.
+        val list = compose.onAllNodes(named(Res.string.topics_title) and hasClickAction()).fetchSemanticsNodes().isNotEmpty()
+        if (list) {
+            click(Res.string.topics_title)
+            // A wide window has the first topic open beside the list, and no line above the list.
+            compose.waitUntil(20_000) { exists(Res.string.topics_intro) || exists(Res.string.topics_practice_counts) }
+        }
         val wide = !exists(Res.string.topics_intro)
         capture("topics")
-        val health = hasText(if (language.startsWith("fr")) "Santé" else "Health", substring = true) and hasClickAction()
-        // Large text leaves it below the screen, where it isn't built yet.
-        compose.onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(health)
-        idle()
+        if (list) {
+            // Large text leaves it below the screen, where it isn't built yet.
+            compose.onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(health)
+            idle()
+        }
         compose.onAllNodes(health).onFirst().performSemanticsAction(SemanticsActions.OnClick)
         idle()
         waitFor(Res.string.topics_practice_counts)
@@ -785,7 +791,7 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         // Back from an exercise lands on the lesson's page first: go back until the tabs show.
         backUntil(Res.string.sayit_tab_practice)
         click(Res.string.sayit_tab_practice)
-        waitFor(Res.string.practice_phrases)
+        waitFor(Res.string.mistakes_title)
         capture("practice")
         click(Res.string.listen_to_text)
         waitFor(Res.string.action_listen)
@@ -794,7 +800,7 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         // With no voice here, the page can say so instead.
         compose.waitUntil(20_000) { exists(Res.string.listen_stop) || exists(Res.string.listen_no_voice) }
         capture("listening")
-        backUntil(Res.string.practice_phrases)
+        backUntil(Res.string.mistakes_title)
         click(Res.string.mistakes_title)
         waitFor(Res.string.trainer_start)
         capture("mistakes")

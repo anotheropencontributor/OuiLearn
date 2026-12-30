@@ -13,8 +13,6 @@ package app.ouilearn.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -175,7 +173,6 @@ fun FamilyChip(picked: FamilyChoice?, families: List<PhraseFamily>, counts: Map<
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun FamilySheet(
     picked: FamilyChoice?,
@@ -185,15 +182,15 @@ private fun FamilySheet(
     onDismiss: () -> Unit,
     onPick: (FamilyChoice?) -> Unit,
 ) {
-    AppSheet(onDismissRequest = onDismiss, fullHeight = true) {
+    AppSheet(onDismissRequest = onDismiss, title = stringResource(Res.string.family_title), fullHeight = true, size = WindowSize.Roomy, margin = 20.dp) {
         val scroll = rememberScrollState()
         ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
             Column(
-                Modifier.fillMaxWidth().verticalScroll(scroll).padding(start = 20.dp, end = 20.dp, bottom = 28.dp),
+                Modifier.fillMaxWidth().verticalScroll(scroll).padding(start = 20.dp, end = 20.dp, bottom = sheetEnd(20.dp)),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(stringResource(Res.string.family_title), style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+                    SheetTitle()
                     Text(help, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     ChoiceChip(selected = picked == null, onClick = { onPick(null) }, label = { Text(label(null)) }, modifier = Modifier.semantics { role = Role.RadioButton })
                 }
@@ -206,8 +203,7 @@ private fun FamilySheet(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.semantics { heading() },
                         )
-                        // With large text a chip of two lines fills all its height, so the rows need a gap of their own.
-                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        ChipRows {
                             (ofGroup.map(::FamilyChoice) + listOfNotNull(own.takeIf { group == families.last().group })).forEach { choice ->
                                 val count = counts?.let { it[choice] ?: 0 }
                                 val name = label(choice)

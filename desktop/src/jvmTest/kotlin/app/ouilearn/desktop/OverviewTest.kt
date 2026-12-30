@@ -60,6 +60,7 @@ class OverviewTest {
     private val panel = "Show the overview"
     private val aim = "Greet people and take your leave politely."
     private val answer = "Show answer"
+    private val typing = "Type the answers"
     private val goal = "Daily goal"
     private val fold = "Show only the daily goal"
     private val round = "Question 1 of 20"
@@ -170,13 +171,16 @@ class OverviewTest {
             click("Study", substring = true)
             waitFor(answer)
             waitFor(goal)
-            // The card's column is as far from the page's right edge as from the tabs on its left.
+            // The card's column is as far from the page's right edge as from the tabs on its left. The button that goes
+            // over to typing ends it.
             val page = onNode(hasContentDescription("Close")).fetchSemanticsNode().boundsInRoot.left
+            val end = hasContentDescription(typing) and hasClickAction()
             val button = bounds(answer)
-            assertEquals(button.left - page, 1440f - button.right, 20f)
+            val right = onNode(end).fetchSemanticsNode().boundsInRoot.right
+            assertEquals(button.left - page, 1440f - right, 20f)
             // The panel stands in the room to the right of the column, down in the corner.
             val session = bounds(goal)
-            assertTrue(session.left > button.right && session.top > 405f, "the overview is in the bottom right corner: $session")
+            assertTrue(session.left > right && session.top > 405f, "the overview is in the bottom right corner: $session")
             // It keeps the page's 20 dp margin at the window's edge, as at its foot: its arrow is centred
             // in the 24 dp at the end of the panel's 20 dp padding.
             val arrow = onNode(hasContentDescription(fold)).fetchSemanticsNode().boundsInRoot
@@ -191,8 +195,9 @@ class OverviewTest {
             waitUntil(timeoutMillis = 30_000) { bounds(answer).width > button.width }
             waitFor(goal)
             val grown = bounds(answer)
-            assertEquals(grown.left - page, 1440f - grown.right, 20f)
-            assertTrue(bounds(goal).left > grown.right, "the overview stays clear of the card")
+            val grownRight = onNode(end).fetchSemanticsNode().boundsInRoot.right
+            assertEquals(grown.left - page, 1440f - grownRight, 20f)
+            assertTrue(bounds(goal).left > grownRight, "the overview stays clear of the card")
         }
     }
 
@@ -387,6 +392,7 @@ class OverviewTest {
             runDesktopComposeUiTest(width = width, height = 3600) {
                 setContent { Screens(app, launch = null, onLaunchHandled = {}) }
                 click("Learn")
+                click("Lessons")
                 openLesson()
                 // A lesson links to its situations once it is done.
                 click("Mark as done")
@@ -450,7 +456,7 @@ class OverviewTest {
         onAllNodes(button).onFirst().performClick()
     }
 
-    /** Learn opens on Lessons; Reading lists the texts at the learner's level, A1 for a new one. */
+    /** Reading lists the texts at the learner's level, A1 for a new one. */
     private fun DesktopComposeUiTest.openText() {
         click("Learn")
         click("Reading")

@@ -192,7 +192,7 @@ A1 = [
         [
             gap("___ tu as faim ?", "Are you hungry?", ["Est-ce que", "Qu'est-ce que", "Quel"], "Est-ce que",
                 "A yes or no question starts with « est-ce que ». « Qu'est-ce que » asks what."),
-            gap("___ coûte ce pull ?", "How much is this jumper?", ["Combien", "Comment", "Quand"], "Combien",
+            gap("___ coûte ce pull ?", "How much is this sweater?", ["Combien", "Comment", "Quand"], "Combien",
                 "« Combien » asks how much or how many."),
             gap("Tu prends ___ bus ?", "Which bus are you taking?", ["quel", "quelle", "qu'est-ce que"], "quel",
                 "Before a noun, which is « quel », and it agrees with the noun: bus is masculine."),
@@ -466,10 +466,10 @@ A1 = [
         [
             ("Inès", "Tu vas où ?", "Where are you going?"),
             ("Paul", "Au marché, puis à la boulangerie.", "To the market, then to the bakery."),
-            ("Inès", "Tu passes à la pharmacie aussi ?", "Are you stopping at the chemist's too?",
+            ("Inès", "Tu passes à la pharmacie aussi ?", "Are you stopping at the pharmacy too?",
              ["Tu passes aussi à la pharmacie ?"]),
             ("Paul", "Non, après, je vais au bureau.", "No, after that I'm going to the office."),
-            ("Inès", "Alors moi, je vais à la pharmacie !", "Then I'll go to the chemist's!"),
+            ("Inès", "Alors moi, je vais à la pharmacie !", "Then I'll go to the pharmacy!"),
         ],
         [
             gap("Je vais ___ cinéma.", "I'm going to the cinema.", ["au", "à le", "à la"], "au",
@@ -877,7 +877,7 @@ A1 = [
         "In « bon », the n isn't said as an n. It tells you to let the vowel out through your nose as well as your mouth, and to stop before your tongue goes up for an n. "
         "These are the nasal vowels. Three do most of the work: « on » as in « bon », « an » or « en » as in « blanc » and « cent », and « in » or « ain » as in « vin » "
         "and « pain ». Order « un bon vin blanc » and you have said them all.",
-        "vin pain vent oncle tante cousin maman temps bon blanc",
+        "vin pain vent oncle tante cousin maman temps bon:adjectif blanc",
         [
             ("Un bon vin blanc, s'il vous plaît.", "A good white wine, please.", "Four nasal vowels in a row, one in each of the first four words."),
             ("Mon oncle a cinquante ans.", "My uncle is fifty.", "« Mon » and « oncle » have the same vowel, and you hear an n between them."),
@@ -1333,7 +1333,7 @@ A2 = [
             gap("C'est le restaurant ___ on a mangé samedi.", "That's the restaurant where we ate on Saturday.", ["où", "qu'", "qui"], "où",
                 "A place where something happened takes « où ». « Que » (« qu' » before a vowel or a silent h) would be the object of a verb (« le "
                 "restaurant que j'aime »), and « qui » its subject (« le restaurant qui ferme »)."),
-            gap("Le pull ___ tu portes est joli.", "The jumper you're wearing is nice.", ["que", "qui", "où"], "que",
+            gap("Le pull ___ tu portes est joli.", "The sweater you're wearing is nice.", ["que", "qui", "où"], "que",
                 "A subject (tu) comes next, so « que »."),
             gap("Dis-moi ___ tu penses.", "Tell me what you think.", ["ce que", "ce qui", "que"], "ce que",
                 "What in the middle of a sentence, before a subject (tu), is « ce que »."),
@@ -1387,9 +1387,9 @@ A2 = [
             ("Zoé", "Tu as fait les courses ?", "Did you do the shopping?"),
             ("Malik", "Non, je n'ai rien acheté. Je n'ai plus d'argent.", "No, I didn't buy anything. I've got no money left."),
             ("Zoé", "Tu ne fais jamais rien !", "You never do anything!"),
-            ("Malik", "Ce n'est pas vrai, j'ai fait la vaisselle hier.", "That's not true, I did the washing-up yesterday.",
+            ("Malik", "Ce n'est pas vrai, j'ai fait la vaisselle hier.", "That's not true, I did the dishes yesterday.",
              ["Ce n'est pas vrai, hier j'ai fait la vaisselle."]),
-            ("Zoé", "Une fois ! Tu ne la fais qu'une fois par mois.", "Once! You only do it once a month."),
+            ("Zoé", "Une fois ! Tu ne la fais qu'une fois par mois.", "Once! You only do them once a month."),
         ],
         [
             gap("Je ne vais ___ au cinéma, je préfère la télé.", "I never go to the cinema, I prefer TV.",
@@ -2193,7 +2193,7 @@ B1 = [
                     "savoir… ». It's how people ask strangers and staff for information.",
                     [
                         ("Pourriez-vous me dire où sont les toilettes ?", "Could you tell me where the toilets are?"),
-                        ("Savez-vous si la pharmacie est ouverte le dimanche ?", "Do you know if the chemist's is open on Sundays?",
+                        ("Savez-vous si la pharmacie est ouverte le dimanche ?", "Do you know if the pharmacy is open on Sundays?",
                          ["Savez-vous si le dimanche la pharmacie est ouverte ?"]),
                         ("Je voudrais savoir pourquoi ma commande n'est pas arrivée.", "I'd like to know why my order hasn't arrived."),
                     ]),
@@ -2409,7 +2409,7 @@ B1 = [
                 "« Chaussures » is feminine plural, so it's « celles de Zoé ». « Ceux » is masculine, and « -là » isn't added before « de »."),
             gap("Je voudrais ce gâteau, ___ est au fond.", "I'd like that cake, the one at the back.", ["celui qui", "celui que", "celui"], "celui qui",
                 "A verb (est) comes next, so « celui qui ». « Que » would need a subject after it, and « celui » can't stand alone."),
-            gap("Je n'aime pas le pull noir, je préfère ___.", "I don't like the black jumper. I prefer the blue one.", ["le bleu", "celui bleu", "ce bleu"],
+            gap("Je n'aime pas le pull noir, je préfère ___.", "I don't like the black sweater. I prefer the blue one.", ["le bleu", "celui bleu", "ce bleu"],
                 "le bleu",
                 "With a colour or a size, 'the … one' is just the article and the adjective: « le bleu », « la petite ». « Celui » never comes "
                 "straight before an adjective like these, and « ce bleu » would be 'this blue', the colour itself."),
@@ -2718,8 +2718,8 @@ B2 = [
             gap("À 20 heures, elle ___ partie.", "By 8 p.m., she'll have left.", ["sera", "aura", "est"], "sera",
                 "« Partir » takes « être », so the futur antérieur is « elle sera partie ». « Elle est partie » says 'she left' "
                 "or 'she has left'."),
-            gap("Une fois que tu ___ la vaisselle, tu pourras sortir.", "Once you've done the washing-up, you can go out.",
-                ["auras fait", "as fait", "feras"], "auras fait", "The washing-up is done first, and both are in the future: « tu auras fait ». « As fait » copies the English, and « feras » "
+            gap("Une fois que tu ___ la vaisselle, tu pourras sortir.", "Once you've done the dishes, you can go out.",
+                ["auras fait", "as fait", "feras"], "auras fait", "The dishes are done first, and both are in the future: « tu auras fait ». « As fait » copies the English, and « feras » "
                                                                   "doesn't show that it is finished.",
                 accept=["auras fini", "auras terminé", "auras lavé"]),
             gap("Il ne répond pas ? Il ___ son téléphone chez lui.", "He's not answering? He must have left his phone at home.",

@@ -17,7 +17,8 @@ tools/reading/originals.py and originals_more.py, philosophy, ethics and law in 
 texts read a page at a time in long_reads.py, and texts of every kind by women writers in
 originals_women.py. Retellings (retold.py, retold_more.py, retold_women.py) are simple versions
 written for OuiLearn after public-domain stories; written texts (written.py, written_more.py) are
-everyday and press texts and stories written for OuiLearn. Every text carries its author, work, year and licence, and the app
+everyday and press texts and stories written for OuiLearn, and culture.py holds the texts on how people
+live in France and Québec and what they grew up with. Every text carries its author, work, year and licence, and the app
 shows them with the text. A text's questions sit with it under "questions", or, for the first
 texts, in tools/reading/questions.py. tools/reading/glossary_cards.py names the card a glossary
 word opens where the reader can't tell it from the meanings, and glossary_forms.py how the text
@@ -55,11 +56,13 @@ from glossary_forms import GLOSSARY_FORMS  # noqa: E402
 from topics import TOPICS  # noqa: E402
 from written import WRITTEN  # noqa: E402
 from written_more import MORE_WRITTEN  # noqa: E402
+from culture import CULTURE_TEXTS  # noqa: E402
 
 DECK_DIR = ROOT / "app/src/main/assets/deck"
 LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"]
 FORMS = ["fable", "tale", "story", "novel", "poem", "song", "play", "letter", "speech", "essay", "law", "press", "everyday"]
-THEMES = ["literature", "ideas", "rights", "everyday"]
+THEMES = ["literature", "ideas", "rights", "everyday", "culture"]
+CULTURE = ["life", "classics"]
 LICENCES = ["public-domain", "canada-federal-law", "licence-ouverte-2.0"]
 REGIONS = ["fr", "qc"]
 
@@ -91,7 +94,7 @@ def main(version):
     sources = (
         ("retold", RETOLD + MORE_RETOLD + WOMEN_RETOLD),
         ("original", ORIGINALS + MORE_ORIGINALS + IDEAS + LONG_READS + WOMEN_ORIGINALS),
-        ("written", WRITTEN + MORE_WRITTEN),
+        ("written", WRITTEN + MORE_WRITTEN + CULTURE_TEXTS),
     )
     for kind, source in sources:
         for t in source:
@@ -128,7 +131,7 @@ def main(version):
                 problems.append(f"{tid}: a page takes more than 10 minutes; cut it into pages")
             questions = t.get("questions") or QUESTIONS.get(tid, [])
             pages = len(starts) - 1
-            if not 2 <= len(questions) <= max(3, 2 * pages):
+            if not (t.get("culture") and not questions) and not 2 <= len(questions) <= max(3, 2 * pages):
                 problems.append(f"{tid}: needs two or three questions (two a page for a long read)")
             if t.get("questions") and tid in QUESTIONS:
                 problems.append(f"{tid}: questions both with the text and in tools/reading/questions.py")
@@ -145,6 +148,9 @@ def main(version):
             licence, region = t.get("licence", "public-domain"), t.get("region")
             if form not in FORMS or theme not in THEMES or licence not in LICENCES or region not in REGIONS + [None]:
                 problems.append(f"{tid}: unknown form, theme, licence or region")
+            culture = t.get("culture")
+            if (culture is not None) != (theme == "culture") or culture not in CULTURE + [None] or bool(culture) != bool(t.get("hook")):
+                problems.append(f"{tid}: a culture text has the theme, a group, and a hook")
             cards = GLOSSARY_CARDS.get(tid, {})
             in_this_text = GLOSSARY_FORMS.get(tid, {})
             glossary = []
@@ -183,6 +189,7 @@ def main(version):
                 "form": form,
                 "theme": theme,
                 **({"region": region} if region else {}),
+                **({"culture": culture, "hook": t["hook"]} if culture else {}),
                 **({"licence": licence} if licence != "public-domain" else {}),
                 **({"source": t["source"]} if t.get("source") else {}),
                 **({"note": note} if note else {}),

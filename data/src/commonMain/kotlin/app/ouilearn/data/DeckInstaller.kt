@@ -112,4 +112,5 @@ fun Entry.toEntity(deck: String, custom: Boolean, now: Long) = EntryEntity(
     json = DeckParser.encodeEntry(this),
     custom = custom,
     updatedAt = now,
+    place = place,
 )

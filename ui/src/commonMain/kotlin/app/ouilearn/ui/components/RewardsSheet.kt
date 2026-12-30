@@ -41,8 +41,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.phrases.PhraseKind
@@ -124,18 +122,14 @@ fun RewardsBreakdownSheet(onDismiss: () -> Unit) {
     val totalPoints = reviews.all * 2 + lessonPoints + activity.practicePoints
     val totalStars = lessonStars + activity.practiceStars
 
-    AppSheet(onDismissRequest = onDismiss, fullHeight = true) {
+    AppSheet(onDismissRequest = onDismiss, title = stringResource(Res.string.stats_rewards_title), fullHeight = true, size = WindowSize.Compact, selectable = true) {
         val cueScroll = rememberScrollState()
         ScrollCueBox(state = cueScroll, fadeColor = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
             Column(
-                Modifier.fillMaxWidth().verticalScroll(cueScroll).padding(start = 24.dp, end = 24.dp, bottom = 32.dp),
+                Modifier.fillMaxWidth().verticalScroll(cueScroll).padding(start = 24.dp, end = 24.dp, bottom = sheetEnd()),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Text(
-                    stringResource(Res.string.stats_rewards_title),
-                    style = MaterialTheme.typography.titleLarge,
-                    modifier = Modifier.semantics { heading() },
-                )
+                SheetTitle()
                 Card(
                     Modifier.fillMaxWidth(),
                     colors = CardDefaults.cardColors(
@@ -204,6 +198,12 @@ fun RewardsBreakdownSheet(onDismiss: () -> Unit) {
                     detail = pluralStringResource(Res.plurals.rewards_count_gender, activity.genderRight, grouped(activity.genderRight)),
                     points = activity.genderRight * 2,
                     stars = activity.genderRight / 20,
+                )
+                RewardRow(
+                    label = stringResource(RoutineKind.SmallWords.activity.title),
+                    detail = pluralStringResource(Res.plurals.rewards_count_gender, activity.smallWordsRight, grouped(activity.smallWordsRight)),
+                    points = activity.smallWordsRight * 2,
+                    stars = activity.smallWordsRight / 20,
                 )
                 RewardRow(
                     label = stringResource(RoutineKind.Conjugation.activity.title),

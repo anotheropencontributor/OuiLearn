@@ -33,6 +33,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -57,7 +58,7 @@ fun SetupPage(ready: Boolean, onStart: () -> Unit, problem: String? = null, cont
                 content = content,
             )
         }
-        Column(Modifier.padding(horizontal = 20.dp, vertical = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        Column(Modifier.pageFoot().padding(horizontal = 20.dp, vertical = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
             if (problem != null) Text(problem, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
             Button(onClick = onStart, shapes = pressShapes(), enabled = ready, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
                 Text(stringResource(Res.string.conj_start))
@@ -105,7 +106,7 @@ fun SwitchOption(title: String, summary: String, checked: Boolean, onChange: (Bo
 @Composable
 private fun SetupRow(press: Modifier, content: @Composable RowScope.() -> Unit) {
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 48.dp).then(press).padding(vertical = 4.dp),
+        Modifier.fillMaxWidth().bleed(Spacing.s).clip(MaterialTheme.shapes.medium).heightIn(min = 48.dp).then(press).padding(horizontal = Spacing.s, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
         content = content,
     )

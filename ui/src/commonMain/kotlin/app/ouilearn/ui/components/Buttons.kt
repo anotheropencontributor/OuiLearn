@@ -122,6 +122,7 @@ fun AnswerButton(
     wrong: Boolean,
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues = ButtonDefaults.ContentPadding,
+    shape: Shape = ButtonDefaults.shape,
     content: @Composable RowScope.() -> Unit,
 ) {
     val scheme = MaterialTheme.colorScheme
@@ -146,7 +147,7 @@ fun AnswerButton(
     OutlinedButton(
         onClick = onClick,
         // The dashes are drawn round the button's usual shape, so it keeps that while pressed.
-        shapes = if (dashed) ButtonDefaults.shapes(ButtonDefaults.shape, ButtonDefaults.shape) else pressShapes(),
+        shapes = if (dashed) ButtonDefaults.shapes(shape, shape) else pressShapes(shape),
         colors = ButtonDefaults.outlinedButtonColors(containerColor = container, contentColor = ink),
         border = when {
             dashed -> null
@@ -155,7 +156,7 @@ fun AnswerButton(
             else -> ButtonDefaults.outlinedButtonBorder(enabled = true)
         },
         contentPadding = contentPadding,
-        modifier = modifier.then(if (dashed) Modifier.dashedOutline(scheme.error, ButtonDefaults.shape) else Modifier),
+        modifier = modifier.then(if (dashed) Modifier.dashedOutline(scheme.error, shape) else Modifier),
         content = content,
     )
 }

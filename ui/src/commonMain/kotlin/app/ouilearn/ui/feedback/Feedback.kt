@@ -74,6 +74,7 @@ enum class CardProblem(val label: StringResource, val english: String) {
         val forTopics = listOf(WrongWord, MissingWord, Translation, Other)
 
         /** What can be wrong with a Le or la question or rule. */
+        val forSmallWords = listOf(WrongAnswer, Translation, Explanation, Other)
         val forGenderQuestions = listOf(Gender, WrongAnswer, Translation, Explanation, Other)
     }
 }

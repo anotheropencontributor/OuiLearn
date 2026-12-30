@@ -30,11 +30,11 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -48,10 +48,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.takeOrElse
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -84,6 +86,7 @@ import app.ouilearn.core.reading.GlossaryItem
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.core.text.MarkWord
 import app.ouilearn.core.text.Punctuation
+import app.ouilearn.core.text.SentencePairs
 import app.ouilearn.core.text.TextWord
 import app.ouilearn.core.text.WordMark
 import app.ouilearn.core.text.WordMarker
@@ -405,7 +408,7 @@ enum class TextPart {
  */
 internal class Found(val word: FoundWord, val always: Boolean, val name: Boolean = false)
 
-/** Where a tapped word stands for the learner. [Grammar] words are taught in lessons, never as cards; [Unknown] ones aren't in the word lists. */
+/** Where a tapped word stands for the learner. [Grammar] words are taught in lessons and have no card; [Unknown] ones aren't in the word lists. */
 enum class WordStatus { New, Queued, Learning, Mastered, Ignored, NotInDeck, Grammar, Unknown }
 
 data class WordSheetUi(
@@ -417,6 +420,8 @@ data class WordSheetUi(
     val added: Boolean = false,
     /** For a grammar word: how it is used, beyond the meaning. */
     val note: String? = null,
+    /** For a grammar word: the id of the deck's card for it, which the sheet adds. The sheet still leads to the page of the word. */
+    val card: String? = null,
     /** The form as written in the sentence when it differs from the dictionary headword. */
     val surface: String? = null,
     /** What the word means in the text being read, when its glossary says so. */
@@ -484,11 +489,16 @@ class WordTools(
         text.value = OpenText(glossary, lines)
     }
 
+    /** How many words have been opened here. */
+    internal var opened = 0
+        private set
+
     fun open(word: MarkWord) {
+        opened++
         val sheet = when {
             word.id.startsWith(WordMarks.GLOSSARY_PREFIX) -> WordSheetUi(null, word.term, word.gloss, surface = word.surface)
             word.id.startsWith(WordMarks.UNKNOWN_PREFIX) -> WordSheetUi(null, word.term, "", status = WordStatus.Unknown)
-            word.grammar -> WordSheetUi(null, word.term, word.gloss, status = WordStatus.Grammar, note = word.note, surface = word.surface)
+            word.grammar -> WordSheetUi(null, word.term, word.gloss, status = WordStatus.Grammar, note = word.note, card = word.card, surface = word.surface)
             else -> {
                 openEntry(word.id, word.surface, textNote = word.note, other = word.other)
                 return
@@ -499,7 +509,7 @@ class WordTools(
             // The words were found as the text opened, so a card made from one since isn't among them.
             // Offering to add the word again would make a second card of it.
             when (val own = deck.own.idForTerm(word.term)) {
-                null -> _sheet.value = sheet
+                null -> _sheet.value = word.card?.let { sheet.copy(status = statusOf(study.cards(it))) } ?: sheet
                 else -> showEntry(own, word.surface, textNote = word.gloss)
             }
         }
@@ -547,14 +557,14 @@ class WordTools(
     fun learn() {
         val current = _sheet.value ?: return
         if (current.added) return
-        val id = current.id
+        val id = current.id ?: current.card
         if (id != null) {
             if (learningId == id) return
             learningId = id
             scope.launch {
                 try {
                     study.prioritise(id)
-                    _sheet.update { if (it?.id == id) it.copy(status = WordStatus.Queued, added = true) else it }
+                    _sheet.update { if (it != null && (it.id ?: it.card) == id) it.copy(status = WordStatus.Queued, added = true) else it }
                     onLearned(id)
                 } finally {
                     if (learningId == id) learningId = null
@@ -640,36 +650,56 @@ fun MarkedText(
 ) {
     val found = remember(text, words) { words?.find(text.text).orEmpty() }
     val tap by rememberUpdatedState(onWord)
-    val textColor = color.takeOrElse { style.color.takeOrElse { LocalContentColor.current } }
+    var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
+    val place = remember { PlacedText() }
+    val pressedWord = LocalPressedWord.current
+    val open = remember(pressedWord) {
+        { f: FoundWord ->
+            val word = f.tapped()
+            pressedWord.set(word.surface ?: word.term, place.of(layout, f.start, f.end), place.at)
+            tap(word)
+        }
+    }
+    val shown by rememberUpdatedState(found)
+    DisposableEffect(pressedWord) {
+        val words = object : WordsOnPage {
+            override val at get() = place.at
+            override fun wordAt(there: Offset) = place.offsetOf(layout, there)?.let { i -> shown.firstOrNull { i in it.start until it.end } }?.let { f -> { open(f) } }
+        }
+        pressedWord.add(words)
+        onDispose { pressedWord.remove(words) }
+    }
     val pressed = MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)
-    val annotated: AnnotatedString = if (found.isEmpty()) (if (french) saidInFrench(text) else text) else remember(text, found, textColor, pressed) {
+    val annotated: AnnotatedString = if (found.isEmpty()) (if (french) saidInFrench(text) else text) else remember(text, found, pressed) {
         // Styles of our own, so Material doesn't paint every word as a blue, underlined link.
         val styles = TextLinkStyles(
-            style = SpanStyle(color = textColor, textDecoration = TextDecoration.None),
+            style = SpanStyle(textDecoration = TextDecoration.None),
             focusedStyle = SpanStyle(background = pressed),
             hoveredStyle = SpanStyle(background = pressed),
             pressedStyle = SpanStyle(background = pressed),
         )
         buildAnnotatedString {
             append(text)
-            found.forEach { f -> addLink(LinkAnnotation.Clickable("word", styles) { tap(f.tapped()) }, f.start, f.end) }
+            // What stands out in the sentence keeps its colour, also where it is a part of what opens: « en » in « est en retard ».
+            // The link stays whole, or the keyboard and a screen reader would stop at each part.
+            found.forEach { f -> addLink(LinkAnnotation.Clickable("word", styles) { open(f) }, f.start, f.end) }
         }
     }
     val underlined = remember(found) { found.filter { it.underline } }
     val lineColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.8f)
-    var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
     val meaningOf = stringResource(Res.string.word_action_meaning)
     val spoken = if (french) saidInFrench(text.text) else text
     val actions = remember(found, meaningOf) {
         found.sortedWith(compareBy({ !it.underline }, { it.word == null || it.word.grammar }, { it.word == null }, { it.start }))
             .distinctBy { it.tapped().id }
-            .map { f -> CustomAccessibilityAction(meaningOf.replace("%1\$s", f.surface)) { tap(f.tapped()); true } }
+            .map { f -> CustomAccessibilityAction(meaningOf.replace("%1\$s", f.surface)) { open(f); true } }
     }
     // The words can come a moment after the page. The text has to stay the same Text then: one that is
     // being selected when another takes its place ends the app.
     Text(
         annotated,
         if (found.isEmpty()) modifier else modifier
+            .onPlaced { place.at = it }
             .clearAndSetSemantics {
                 this.text = spoken
                 getTextLayoutResult { results -> layout?.let { results += it; true } ?: false }
@@ -701,6 +731,31 @@ fun MarkedText(
     )
 }
 
+/** Where a text stands in the app's window. */
+private class PlacedText {
+    var at: LayoutCoordinates? = null
+
+    /** The letter of [text] at [there] in the app's window. */
+    fun offsetOf(text: TextLayoutResult?, there: Offset): Int? {
+        val on = at?.takeIf { it.isAttached } ?: return null
+        val here = on.windowToLocal(there)
+        val line = (0 until (text ?: return null).lineCount).firstOrNull { here.y >= text.getLineTop(it) && here.y < text.getLineBottom(it) } ?: return null
+        val near = text.getOffsetForPosition(here)
+        // A place between two letters counts for the nearer one, which can be the one after.
+        return listOf(near, near - 1).firstOrNull { i -> i in text.layoutInput.text.indices && text.getLineForOffset(i) == line && text.getBoundingBox(i).let { here.x >= it.left && here.x < it.right } }
+    }
+
+    fun of(text: TextLayoutResult?, start: Int, end: Int): PressedPlace? {
+        val on = at?.takeIf { it.isAttached } ?: return null
+        val all = text?.layoutInput?.text?.text ?: return null
+        if (end > all.length) return null
+        fun place(from: Int, to: Int) = text.getPathForRange(from, to).getBounds().let { Rect(on.localToWindow(it.topLeft), on.localToWindow(it.bottomRight)) }
+        val starts = SentencePairs.starts(all)
+        val first = starts.last { it <= start }
+        return PressedPlace(place(start, end), place(first, starts.firstOrNull { it >= end } ?: all.length), place(0, all.length))
+    }
+}
+
 /** What a tapped word means, how it is used, and a way to add it to the new cards. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -714,9 +769,60 @@ fun WordSheet(
     onMakeOwn: ((String) -> Unit)?,
     onOpenGrammar: ((String) -> Unit)? = null,
     onOpenOther: () -> Unit = {},
+    /** Whether a click outside, on what a text opens there, has opened that word here. */
+    opensHere: (() -> Unit) -> Boolean = { false },
 ) {
-    AppSheet(onDismissRequest = onDismiss, fullHeight = true) {
+    val pressed = LocalPressedWord.current
+    val taken = remember { arrayOf(pressed.take(ui.surface, ui.term)) }
+    // Another word of the text was clicked, or this one elsewhere. Until its meaning is here, the window stays where it is.
+    val place = remember(pressed.count, ui.surface, ui.term) {
+        if (pressed.isOneOf(ui.surface, ui.term)) taken[0] = pressed.take(ui.surface, ui.term)
+        taken[0]
+    }
+    AppSheet(
+        onDismissRequest = onDismiss,
+        title = ui.term,
+        heading = { WordHeading(ui, onSpeak) },
+        fullHeight = true,
+        size = WindowSize.Word,
+        beside = place,
+        onOutside = { at -> place != null && !place.word.contains(at) && pressed.wordAt(at)?.let(opensHere) == true },
+        selectable = true,
+    ) {
         WordMeaning(ui, region, onLearn, onSpeak, onOpenEntry, onMakeOwn, onOpenGrammar, onOpenOther)
+    }
+}
+
+/** The word of a [WordSheet], under the form it has in the text, with the button to hear it and one to [close] its panel. */
+@Composable
+private fun WordHeading(ui: WordSheetUi, onSpeak: (String) -> Unit, close: (@Composable () -> Unit)? = null) {
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        // The text shows typographic apostrophes and the card's term has typed ones: « aujourd’hui » is not another form.
+        // Nor is « amie » on the card « ami / amie », which shows it already.
+        val shownForms = ui.entry?.takeIf { it.feminine.isNotEmpty() && ui.term != it.term }?.let { listOf(it.term) + it.feminine } ?: listOf(ui.term)
+        val formInText = ui.surface?.trim()?.takeIf { surface ->
+            surface.isNotEmpty() && shownForms.none { surface.equals(Punctuation.typographic(it.trim()), ignoreCase = true) }
+        }
+        if (formInText != null) {
+            Text(
+                stringResource(Res.string.word_form_in_text, formInText),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                saidInFrench(fr(ui.term)),
+                style = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current),
+                modifier = Modifier.weight(1f),
+            )
+            Tip(stringResource(Res.string.action_listen)) {
+                IconButton(onClick = { onSpeak(ui.term) }, modifier = if (close == null && LocalSheetHeading.current != null) Modifier.pastEnd(Spacing.m) else Modifier) {
+                    Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = stringResource(Res.string.action_listen))
+                }
+            }
+            close?.invoke()
+        }
     }
 }
 
@@ -738,35 +844,10 @@ private fun WordMeaning(
     val cueScroll = androidx.compose.foundation.rememberScrollState()
     ScrollCueBox(state = cueScroll, fadeColor = MaterialTheme.colorScheme.surfaceContainerLow, modifier = modifier.fillMaxWidth()) {
         Column(
-            Modifier.fillMaxWidth().verticalScroll(cueScroll).padding(start = 24.dp, end = 24.dp, bottom = 32.dp),
+            Modifier.fillMaxWidth().verticalScroll(cueScroll).padding(start = 24.dp, end = 24.dp, bottom = sheetEnd()),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            // The text shows typographic apostrophes and the card's term has typed ones: « aujourd’hui » is not another form.
-            // Nor is « amie » on the card « ami / amie », which shows it already.
-            val shownForms = ui.entry?.takeIf { it.feminine.isNotEmpty() && ui.term != it.term }?.let { listOf(it.term) + it.feminine } ?: listOf(ui.term)
-            val formInText = ui.surface?.trim()?.takeIf { surface ->
-                surface.isNotEmpty() && shownForms.none { surface.equals(Punctuation.typographic(it.trim()), ignoreCase = true) }
-            }
-            if (formInText != null) {
-                Text(
-                    stringResource(Res.string.word_form_in_text, formInText),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.primary,
-                )
-            }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    saidInFrench(fr(ui.term)),
-                    style = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current),
-                    modifier = Modifier.weight(1f),
-                )
-                Tip(stringResource(Res.string.action_listen)) {
-                    IconButton(onClick = { onSpeak(ui.term) }, modifier = if (close == null) Modifier.pastEnd(Spacing.m) else Modifier) {
-                        Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = stringResource(Res.string.action_listen))
-                    }
-                }
-                close?.invoke()
-            }
+            if (close == null) SheetTitle() else WordHeading(ui, onSpeak, close)
             // What it means here comes before what it can mean elsewhere.
             ui.textNote?.let { Text(stringResource(Res.string.word_in_this_text, en(it)), style = MaterialTheme.typography.titleMedium) }
             if (ui.gloss.isNotBlank()) Text(en(ui.gloss), style = MaterialTheme.typography.bodyLarge)
@@ -813,14 +894,15 @@ private fun WordMeaning(
             if (canQuickAdd) {
                 Button(onClick = onLearn, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(Res.string.word_add)) }
             }
-            // A small word has no card, but a page with the lessons and the rules about it.
-            val open = if (ui.id != null) onOpenEntry?.let { go -> { go(ui.id) } } else if (ui.status == WordStatus.Grammar) onOpenGrammar?.let { go -> { go(ui.term) } } else null
+            // A small word has a page with the lessons and the rules about it, which leads to its card.
+            val small = ui.card != null || ui.status == WordStatus.Grammar
+            val open = if (ui.id != null) onOpenEntry?.let { go -> { go(ui.id) } } else if (small) onOpenGrammar?.let { go -> { go(ui.term) } } else null
             if (open != null) {
                 OutlinedButton(onClick = open, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                     Text(stringResource(Res.string.word_open))
                 }
             }
-            if (ui.id == null && ui.status != WordStatus.Grammar && !canQuickAdd && !ui.added && onMakeOwn != null) {
+            if (ui.id == null && !small && !canQuickAdd && !ui.added && onMakeOwn != null) {
                 Button(onClick = { onMakeOwn(ui.term) }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                     Text(stringResource(Res.string.word_make_own))
                 }
@@ -868,7 +950,7 @@ private fun WordSheetUi.lookedUp(): LookedUp? = when {
     entry != null -> LookedUp(LookedUpKind.Card, entry.id)
     // The learner has just made a card of it here, and it is in the list already.
     id != null -> null
-    status == WordStatus.Grammar -> LookedUp(LookedUpKind.Grammar, term)
+    card != null || status == WordStatus.Grammar -> LookedUp(LookedUpKind.Grammar, term)
     status == WordStatus.NotInDeck && gloss.isNotBlank() -> LookedUp(LookedUpKind.Glossary, term, gloss)
     else -> null
 }
@@ -899,6 +981,7 @@ fun WordSheetHost(
         onMakeOwn = tools.closing(onMakeOwn),
         onOpenGrammar = tools.closing(onOpenGrammar),
         onOpenOther = tools::openOther,
+        opensHere = { open -> tools.opened.let { before -> open(); tools.opened != before } },
     )
 }
 

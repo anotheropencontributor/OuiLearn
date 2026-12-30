@@ -83,14 +83,36 @@ fun rememberFullDay(): (LocalDate) -> String {
 
 /** True when the device shows times on a 24-hour clock. */
 @Composable
-expect fun is24HourClock(): Boolean
+internal expect fun deviceIs24HourClock(): Boolean
+
+/**
+ * Whether times are written on a 24-hour clock: as the device does, but always in French, where
+ * « 7:00 p.m. » is English. Many people in Québec have a computer in English and the app in French.
+ */
+@Composable
+fun is24HourClock(): Boolean = deviceIs24HourClock() || interfaceLocale().language == "fr"
+
+/** Writes a time of day by the platform's own patterns, which write « 07 h 00 » in Québec. */
+@Composable
+internal expect fun rememberTimePattern(is24Hour: Boolean): (minutes: Int) -> String
 
 /**
  * Writes a time of day, given in minutes after midnight, on the clock [is24Hour] asks for ("7:30 PM"
  * or "19:30"); remembered, so a slider's label can use it.
  */
 @Composable
-expect fun rememberTimeFormatter(is24Hour: Boolean): (minutes: Int) -> String
+fun rememberTimeFormatter(is24Hour: Boolean): (minutes: Int) -> String {
+    val write = rememberTimePattern(is24Hour)
+    val quebec = is24Hour && interfaceLocale().let { it.language == "fr" && it.region == "CA" }
+    return if (quebec) ::quebecTime else write
+}
+
+/** « 19 h », « 7 h 30 », « 17 h 05 »: as the OQLF writes times, with spaces that don't break. */
+internal fun quebecTime(minutes: Int): String {
+    val hour = (minutes / 60).coerceIn(0, 23)
+    val minute = (minutes % 60).coerceIn(0, 59)
+    return if (minute == 0) "$hour\u00a0h" else "$hour\u00a0h\u00a0${minute.toString().padStart(2, '0')}"
+}
 
 /** A time of day, [minutes] after midnight, on the clock [is24Hour] asks for. */
 @Composable

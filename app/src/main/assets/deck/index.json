@@ -3,22 +3,22 @@
   {
    "id": "core",
    "file": "core.json",
-   "version": 61
+   "version": 84
   },
   {
    "id": "frequency",
    "file": "frequency.json",
-   "version": 68
+   "version": 88
   },
   {
    "id": "topics",
    "file": "topics.json",
-   "version": 51
+   "version": 69
   },
   {
    "id": "sentences",
    "file": "sentences.json",
-   "version": 26
+   "version": 28
   }
  ]
 }

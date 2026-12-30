@@ -38,6 +38,7 @@ import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.test.withKeyDown
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.IntSize
@@ -50,6 +51,7 @@ import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.srs.Rating
+import app.ouilearn.core.text.Punctuation
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.core.today.TodayTile
 import app.ouilearn.data.ActivityKind
@@ -115,6 +117,45 @@ class TodayTest {
             waitUntil(timeoutMillis = 30_000) { tiles(app).last() == "LinkingWords" }
             click("Done")
             waitFor("Edit")
+        }
+    }
+
+    /** The tiles stop moving when Today's tab is tapped again and when another page takes its place, however soon the learner is back. */
+    @Test
+    fun editEndsWhenTodayIsLeftOrItsTabIsTappedAgain() = withApp({ it.copy(firstDays = false, animations = true) }) { app ->
+        runDesktopComposeUiTest(width = 1280, height = 867) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            fun edit() {
+                click("Edit")
+                assertTrue(shows("Done") && !shows("Edit"))
+            }
+            fun ended(by: String) = assertTrue(shows("Edit") && !shows("Done"), "the tiles still move after $by")
+            fun tab(name: String) = onAllNodes(named(name) and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+            fun keys(key: Key) = onAllNodes(isRoot()).onFirst().performKeyInput { withKeyDown(commandKey) { pressKey(key) } }
+
+            edit()
+            click("Take Conjugation off Today")
+            waitUntil(timeoutMillis = 30_000) { tiles(app).isNotEmpty() && "Conjugation" !in tiles(app) }
+            click("Today")
+            ended("a tap on its tab")
+            assertFalse("Conjugation" in tiles(app), "a tile taken off stays off")
+
+            for ((way, there, back) in listOf<Triple<String, () -> Unit, () -> Unit>>(
+                Triple("the tabs", { val _ = tab("Browse") }, { val _ = tab("Today") }),
+                Triple("the shortcuts", { keys(Key.Two) }, { keys(Key.One) }),
+                Triple("the search", { keys(Key.K) }, { keys(Key.One) }),
+            )) {
+                edit()
+                // Today is still sliding away when it is asked for again.
+                mainClock.autoAdvance = false
+                there()
+                repeat(6) { mainClock.advanceTimeByFrame() }
+                back()
+                mainClock.autoAdvance = true
+                waitForIdle()
+                waitFor("Edit", "Done")
+                ended(way)
+            }
         }
     }
 
@@ -271,6 +312,32 @@ class TodayTest {
             click("Change this")
             waitFor("New cards per day")
             assertFalse(shows("AI disclosure"))
+        }
+    }
+
+    /** One answer can reach the day's goal and end the routine. The two notes would lie over each other. */
+    @Test
+    fun theNoteAboutTheRoutineWaitsForTheOneAboutTheGoal() = goalThenRoutine(Routine(), "Routine done for today!")
+
+    /** A lesson on the list doesn't hold up the day, and the second note says that it is still there. */
+    @Test
+    fun theNoteAboutTheRoutineNamesWhatIsLeftAfterTheGoal() = goalThenRoutine(
+        Routine(items = Routine().items + RoutineItem(RoutineKind.NamedLesson, 1, of = "b1-if")), "Done for today! A lesson or text is still on your list.",
+    )
+
+    private fun goalThenRoutine(steps: Routine, routine: String) = withApp({ it.copy(firstDays = false, dailyGoal = 1, newPerDay = 5, routine = steps) }) { app ->
+        runDesktopComposeUiTest(width = 412, height = 867) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Study")
+            click("Show answer")
+            waitFor("Easy", substring = true)
+            onAllNodes(named("Easy", substring = true) and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+            val goal = "Daily goal reached"
+            waitFor(goal)
+            waitUntil(timeoutMillis = 30_000) {
+                assertFalse(shows(goal) && shows(routine))
+                shows(routine)
+            }
         }
     }
 
@@ -518,7 +585,7 @@ class TodayTest {
             val now = nowMillis()
             app.container.study.buildQueue(settings, now = now).forEach { app.container.study.grade(it, Rating.Again, settings, 5_000, now) }
         }
-        fits(AppLanguage.French, "Quand vous avez une minute", listOf(360 to 720, 412 to 820))
+        french.forEach { fits(it, "Quand vous avez une minute", listOf(360 to 720, 412 to 820)) }
     }
 
     /** What the page leaves goes to its gaps, so it ends just above the tabs and nothing stands close for no reason. */
@@ -575,7 +642,7 @@ class TodayTest {
                 waitForIdle()
                 assertEquals(count > 0, shows("Expressions at your level"), "$width by $height")
                 assertEquals(count, onAllNodes(hasClickAction() and SemanticsMatcher("an expression") { node ->
-                    expressions.any { item -> node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { it.text == item.meanings.first().replace('\'', '’') } }
+                    expressions.any { item -> node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { it.text == Punctuation.english(item.meanings.first()) } }
                 }).fetchSemanticsNodes().size, "$width by $height")
                 assertEquals(0f, scrollRoom(), "$width by $height")
             }
@@ -708,7 +775,7 @@ class TodayTest {
             val today = LocalDate.fromEpochDays(StudyDay(settings.dayStartHour).dayNumber(nowMillis()))
             val last = d.stats.learned(today.minus(7, DateTimeUnit.DAY), today).first().takeLast(8).map { it.id }
             val entries = d.deck.getAll(last)
-            last.map { id -> entries.getValue(id).let { Articles.withArticle(it) ?: it.term } }
+            last.map { id -> entries.getValue(id).let { Articles.inList(it) ?: it.term }.replace('\'', '’') }
         }
         assertEquals(8, names.size)
         runDesktopComposeUiTest(width = 1280, height = 720) {
@@ -1030,8 +1097,9 @@ class TodayTest {
     private fun DesktopComposeUiTest.waitFor(vararg texts: String, substring: Boolean = false) = waitUntil(timeoutMillis = 60_000) { texts.any { shows(it, substring) } }
 
     private fun DesktopComposeUiTest.click(text: String) {
-        waitFor(text)
-        onAllNodes(named(text) and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+        val button = named(text) and hasClickAction()
+        waitUntil(timeoutMillis = 60_000) { inFront(button).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty() }
+        inFront(button).onFirst().performSemanticsAction(SemanticsActions.OnClick)
         waitForIdle()
     }
 

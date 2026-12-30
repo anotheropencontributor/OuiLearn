@@ -67,11 +67,14 @@ import app.ouilearn.core.conjugation.ConjugationVerb
 import app.ouilearn.core.conjugation.VerbSenses
 import app.ouilearn.core.deck.AlternativeTarget
 import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.PartOfSpeech
 import app.ouilearn.core.lessons.Lessons
+import app.ouilearn.core.lessons.Practice
 import app.ouilearn.core.notes.NoteLimits
 import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.core.notes.noteFirstLine
 import app.ouilearn.core.progress.IdTable
+import app.ouilearn.core.smallwords.WordGroup
 import app.ouilearn.core.text.FrenchConjugator
 import app.ouilearn.core.text.ParticipleWords
 import app.ouilearn.data.ContentRepository
@@ -86,6 +89,7 @@ import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StudyRepository
 import app.ouilearn.data.WordBeside
+import app.ouilearn.data.WordsNamed
 import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.FreeNoteEntity
@@ -126,6 +130,7 @@ import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.overviewRoom
 import app.ouilearn.ui.components.overviewShown
 import app.ouilearn.ui.components.panelOutline
+import app.ouilearn.ui.components.practiceLinks
 import app.ouilearn.ui.components.tabLeavesField
 import app.ouilearn.ui.feedback.rememberFeedback
 import app.ouilearn.ui.frenchUi
@@ -156,6 +161,7 @@ import app.ouilearn.ui.res.entry_reset_title
 import app.ouilearn.ui.res.family_title
 import app.ouilearn.ui.res.grammar_title
 import app.ouilearn.ui.res.links_lessons
+import app.ouilearn.ui.res.links_practise
 import app.ouilearn.ui.res.note_from_word
 import app.ouilearn.ui.res.note_hint
 import app.ouilearn.ui.res.notes_on_page
@@ -166,6 +172,7 @@ import app.ouilearn.ui.res.study_add_note
 import app.ouilearn.ui.res.study_edit_note
 import app.ouilearn.ui.res.topics_title
 import app.ouilearn.ui.theme.Spacing
+import app.ouilearn.ui.topics.COUNTRIES
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
@@ -193,8 +200,8 @@ data class WordNotes(val from: List<FreeNoteEntity> = emptyList(), val beside: L
     val isEmpty: Boolean get() = from.isEmpty() && beside.isEmpty()
 }
 
-/** The regional words [taught] beside a word, and the cards that the words [named] on its page open. */
-data class WordsBeside(val taught: List<WordBeside>, val named: Map<String, AlternativeTarget>)
+/** The regional words [taught] beside a word, and what is known of the words [named] on its page. */
+data class WordsBeside(val taught: List<WordBeside>, val named: WordsNamed)
 
 data class EntryUi(
     val entry: Entry?,
@@ -303,24 +310,34 @@ class EntryViewModel(
             _participleLink.value = participleLink(entry)
             val level = settingsRepo.current().startLevel
             _places.value = withContext(Dispatchers.Default) {
+                // A card for a small word has what the word's own page says about it. « mon / ma » is the card of two.
+                val small = marker.allGrammarWords().filter { if (custom) it.term == entry.term else it.card == id }
                 // Read beside the expressions: the first page after a start waits for both to be worked out.
-                val meetings = async { deck.finder.sentences.of(id, level) }
+                val meetings = async { deck.finder.sentences.of(small.firstOrNull { it.card == id }?.id ?: id, level) }
                 val expressions = deck.finder.expressionWords()
                 val using = expressions.using(id)
                 val phrases = deck.getAll(using)
                 val all = content.lessons().lessons
-                // A card made from a small word keeps what the word's own page says about it.
-                val small = if (custom) marker.allGrammarWords().firstOrNull { it.term == entry.term }?.term else null
-                val lessons = if (small != null) all.filter { small in it.teaches } else Lessons.practising(id, all)
+                val lessons = if (small.isNotEmpty()) all.filter { l -> small.any { it.term in l.teaches } } else Lessons.practising(id, all)
+                val topics = content.topics().filter { id in it.entries }
+                // Small words asks for a small word itself, and which one goes with a country.
+                val groups = when {
+                    small.isNotEmpty() -> content.smallWords().let { words -> small.flatMap { words.groupsWith(it.term) }.distinct() }
+                    topics.any { it.id == COUNTRIES } && content.places().places.any { it.name == entry.term } -> WordGroup.entries.filter { it.countries }
+                    // « Bon », « bien », and the words that compare them. The nouns written like them are other words: « le bien et le mal ».
+                    entry.pos in listOf(PartOfSpeech.Adjective.french, PartOfSpeech.Adverb.french) && WordGroup.BonBien in content.smallWords().groupsWith(entry.term) -> listOf(WordGroup.BonBien)
+                    else -> emptyList()
+                }
                 EntryPlaces(
                     meetings = meetings.await(),
                     situations = situations,
-                    topics = content.topics().filter { id in it.entries },
+                    topics = topics,
                     lessons = lessons,
                     points = if (lessons.isEmpty()) emptyList() else content.grammarPoints().let { points -> lessons.mapNotNull { points.of(it.id) }.distinct() },
                     phrases = using.mapNotNull { phrases[it] },
                     words = expressions.of(id),
-                    mistakes = content.mistakes().mistakes.filter { id in it.words || small != null && small in it.grammarWords },
+                    mistakes = content.mistakes().mistakes.filter { id in it.words || small.any { s -> s.term in it.grammarWords } },
+                    practice = Practice(smallWords = groups.map { it.id }),
                 )
             }
             _askedAs.value = if (!isVerb) null else {
@@ -667,6 +684,7 @@ private fun EntryPage(
                                 places?.points.orEmpty().map { AppLink(LinkKind.Grammar, it.id, it.title(french)) },
                                 onOpenLink,
                             )
+                            RelatedLinks(stringResource(Res.string.links_practise), practiceLinks(ready?.practice ?: Practice()), onOpenLink)
                             RelatedLinks(stringResource(Res.string.family_title), familyLinks(entry.tags), onOpenLink)
                             if (verbHomographs.isNotEmpty()) VerbForms(verbHomographs) { onOpenLink(AppLink(LinkKind.Word, it.id, it.term)) }
                             participleLink?.let { link -> ParticipleRow(link) { onOpenLink(AppLink(LinkKind.Word, link.linkId, link.term)) } }

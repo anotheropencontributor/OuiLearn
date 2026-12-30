@@ -30,7 +30,7 @@ View models don't read platform resources. A message for the screen is an enum, 
 | File | What it is | Made by |
 | --- | --- | --- |
 | `index.json` | List of decks and their versions | by hand |
-| `core.json` | Expressions (idioms among them), constructions, linking words, and beginner essentials | by hand, and `tools/build_idioms.py` from `tools/idioms/data.py` |
+| `core.json` | Expressions (idioms among them), constructions, linking words, and beginner essentials | by hand, `tools/build_idioms.py` from `tools/idioms/data.py`, and `tools/build_countries.py` from `tools/countries.tsv` |
 | `frequency.json` | The word list: about 19,700 cards for the most frequent lemmas of Lexique | `tools/build_frequency_deck.py` |
 | `sentences.json` | Lesson key phrases and corrected Common mistakes examples, as cards | `tools/build_sentences.py` |
 | `topics.json` | Topic lists and topic-only cards | `tools/build_topics.py` from `tools/topics/` |
@@ -38,11 +38,14 @@ View models don't read platform resources. A message for the screen is an enum, 
 | `lessons.json` | Lessons for **Learn** → **Lessons** | `tools/build_lessons.py` from `tools/lessons/` |
 | `points.json` | Grammar points for **Browse** → **Grammar**, each with its names, lessons, common mistakes, tenses, and sentences from the texts | `tools/build_points.py` from `tools/lessons/points.py` |
 | `reading.json` | The texts of **Learn** → **Reading**, with their notes, glossaries, and questions | `tools/build_reading.py` from `tools/reading/` |
+| `jokes.json` | The jokes and tongue twisters of **Culture** | `tools/build_jokes.py` from `tools/reading/jokes.py` |
 | `grammar.json` | Meanings of the small grammar words, shown when one is tapped | by hand |
 | `forms.json` | Inflected forms of the deck words, so any word in a sentence can be tapped | `tools/build_forms.py` from Lexique |
 | `homophones.json` | Deck words that sound like other words, for listening cards | `tools/build_homophones.py` from Lexique |
 | `differences.json` | One line on what tells words with the same English apart | by hand |
 | `mistakes.json` | Common mistakes, their explanations and drills | by hand |
+| `small_words.json` | The questions of Small words, why each answer is right, and what a word picked by mistake is for | `tools/build_small_words.py` from `tools/small_words.tsv`, `tools/small_words_reasons.tsv`, and `tools/small_words_picked.tsv` |
+| `places.json` | Countries with their prepositions, for the questions of Small words on countries | `tools/build_countries.py` from `tools/countries.tsv` |
 | `gender.json` | Endings, exceptions, and words that change meaning, for Le or la | by hand |
 | `vocabulary_check.json` | The words of the vocabulary check in setup | `tools/build_vocabulary_check.py` |
 | `ids.json` | Content IDs that were renamed or retired, cards that became two, and cards that an update gave to one region | by hand |
@@ -57,10 +60,11 @@ The format and the build steps are in [CONTENT.md](CONTENT.md).
 2. `DeckRepository.installBundledDecks()` installs or updates the decks. If that fails, on a full disk for example, the cards already there stay in use and the next start tries again.
 3. A restore that was cut short is finished ([DATA.md](DATA.md#restoring-and-taking-only-the-notes)).
 4. `CardSplitter` copies progress to the cards that were split by region, once ([DATA.md](DATA.md#cards-split-by-region)).
-5. Words whose card is gone leave the history of looked-up words.
-6. `deckReady` turns true, and the screens that wait for the cards show them.
-7. `OwnCards.refreshSearchTexts()` rewrites the search text of the learner's own cards where an earlier version normalised it another way.
-8. If the sentences deck changed, its new sentences join the cards of the lessons already passed.
+5. `KnownSmallWords` marks the cards for *je*, *avec*, and the other small words known for a learner who was past A1 before 2.3.0, once ([DESIGN.md](DESIGN.md#small-words-with-a-card)).
+6. Words whose card is gone leave the history of looked-up words.
+7. `deckReady` turns true, and the screens that wait for the cards show them.
+8. `OwnCards.refreshSearchTexts()` rewrites the search text of the learner's own cards where an earlier version normalised it another way.
+9. If the sentences deck changed, its new sentences join the cards of the lessons already passed.
 
 `OuiLearnApp` calls it on Android, and `DesktopContainer` and `IosContainer` on the others. On a device too full to open the database, a page says so and the start waits ([DATA.md](DATA.md#when-there-is-no-room-to-open-the-database)).
 
@@ -83,7 +87,7 @@ Progress points at content by ID, so an ID that has shipped keeps its meaning fo
 
 | Table | Key | Holds |
 | --- | --- | --- |
-| `entries` | `id` | One row per entry, with the columns queries filter on (deck, type, level, region, rank) and the full entry as JSON |
+| `entries` | `id` | One row per entry, with the columns queries filter on (deck, type, level, region, rank, place) and the full entry as JSON |
 | `cards` | `entryId`, `direction` | FSRS state (stability, difficulty, due, state, step), flag (none, shaky, mastered, ignored), priority |
 | `reviews` | a number of its own | Every review: rating, time taken, state before, and resulting interval |
 | `entry_topics` | `topic`, `entryId` | Which entries belong to which topic, across all decks |
@@ -102,7 +106,7 @@ What matters only on one device, such as the choices in a trainer, places in tex
 
 `ProgressWriter` is also the `Saver` that `StudyRepository`, `DeckRepository`, and `SettingsRepository` save the learner's changes through. It keeps a change that can't be saved and tries it again ([DATA.md](DATA.md#when-a-change-cant-be-saved)). A new kind of change goes through `saver.save` too. Its block may run a second time, so one that adds a row first looks whether it is there. What the app notes for itself, such as the time of the last backup, uses `SettingsRepository.record`, which fails at once instead.
 
-A restore, a reset, `IdUpdater`, `PairSplitter`, or `CardSplitter` writes the stores' tables inside its own transaction through `Progress.replacing`. That waits for earlier saves and reads the stores back afterwards.
+A restore, a reset, `IdUpdater`, `PairSplitter`, `CardSplitter`, or `KnownSmallWords` writes the stores' tables inside its own transaction through `Progress.replacing`. That waits for earlier saves and reads the stores back afterwards.
 
 `RouteScreen` shows every page under `UnsavedNotice`, on every platform. The notice reads `DataServices.unsaved`, and its **Try again** calls `retryUnsaved`.
 
@@ -156,6 +160,7 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 | [Today](FEATURES.md#today) | `ui/today`, `ui/components/Offer.kt`, `core/today`, `data/CardPace.kt` |
 | [A word's page](FEATURES.md#a-words-page) | `ui/entry`, `ui/components/EntryDetails.kt`, `data/WordSentences.kt` |
 | [Le or la](FEATURES.md#le-or-la) | `ui/gender`, `core/gender` |
+| [Small words](FEATURES.md#small-words) | `ui/smallwords`, `core/smallwords`, `core/places`, `data/SmallWordsSetup.kt` |
 | [Conjugation](FEATURES.md#conjugation) | `ui/conjugation`, `core/conjugation` |
 | [Phrase trainers](FEATURES.md#phrase-trainers) | `ui/phrases`, `core/phrases` |
 | [Common mistakes](FEATURES.md#common-mistakes) | `ui/mistakes`, `core/mistakes` |
@@ -182,7 +187,7 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 | [Buttons and rows](FEATURES.md#buttons-and-rows) | `ui/components/Buttons.kt`, `ui/components/Chevron.kt` |
 | [Motion and gestures](FEATURES.md#motion-and-gestures) | `ui/OuiLearnNavHost.kt`, `ui/components/Gestures.kt` |
 | [Vibration and sounds](FEATURES.md#vibration-and-sounds) | `ui/components/Haptics.kt`, `ui/platform/Sounds.kt`, `sound/Sounds.kt` in the app |
-| [Wide screens](FEATURES.md#wide-screens) | `ui/components/WideLayout.kt`, `ui/Tabs.kt`, and `ui/components/Fold.kt` and `HalfOpen.kt` for phones that fold |
+| [Wide screens](FEATURES.md#wide-screens) | `ui/components/WideLayout.kt`, `ui/Tabs.kt`, `ui/components/AppSheet.kt`, `AppWindow.kt`, and `PageWindow.kt` for windows over a page, and `ui/components/Fold.kt` and `HalfOpen.kt` for phones that fold |
 | [Keyboard](FEATURES.md#keyboard) | `ui/components/Shortcuts.kt` |
 | [Mouse](FEATURES.md#mouse) | `ui/components/PointerInput.kt`, with `android` and `jvm` versions |
 | [Setup and tour](FEATURES.md#setup-and-tour) | `ui/onboarding`, `ui/tutorial` |

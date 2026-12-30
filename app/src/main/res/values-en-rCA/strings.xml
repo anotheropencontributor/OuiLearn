@@ -14,6 +14,7 @@
     <string name="reminder_title">Time for French</string>
     <string name="routine_kind_conjugation">Conjugation, right answers</string>
     <string name="routine_kind_constructions">Constructions, right answers</string>
+    <string name="routine_kind_culture">Culture texts read</string>
     <string name="routine_kind_expressions">Expressions and idioms, right answers</string>
     <string name="routine_kind_gender">Le or la, right answers</string>
     <string name="routine_kind_lessons">Lessons finished</string>
@@ -25,6 +26,7 @@
     <string name="routine_kind_readings">Texts read</string>
     <string name="routine_kind_reviews">Flashcard reviews</string>
     <string name="routine_kind_situations">Situation phrases practised</string>
+    <string name="routine_kind_small_words">Small words, right answers</string>
     <string name="routine_kind_topic">Topic words practised</string>
     <string name="routine_line_lesson">the lesson “%1$s”</string>
     <string name="routine_line_text">the text “%1$s”</string>

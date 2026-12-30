@@ -4,11 +4,11 @@
 
 <p><b>Words and expressions</b></p>
 <ul>
-<li>About 21,000 words, most common first. Nearly all have a translated example sentence, and many have synonyms and opposites that open with a tap</li>
+<li>About 21,000 words, most useful first. Nearly all have a translated example sentence, and many have synonyms and opposites that open with a tap</li>
 <li>1,400+ expressions, such as <i>tomber dans les pommes</i> (to faint, literally “to fall in the apples”), sorted into families such as food, animals, and feelings</li>
 <li>Sentence patterns such as <i>il vaut mieux</i> (it’s better to), and linking words such as <i>pourtant</i> (and yet)</li>
 <li>The French of France or of Québec, as you choose. Your region’s words come first, and words from the other region are marked</li>
-<li>25 topics, from shopping and health to slang and texting</li>
+<li>27 topics, from shopping and health to slang and texting</li>
 </ul>
 
 <p><b>Lessons and reading</b></p>
@@ -17,7 +17,7 @@
 <li>150+ texts with questions. Listen to them at your own speed. Early ones are everyday notes and stories retold in simple French. From level B2, most are originals, by authors such as Molière, Hugo, George Sand, and Colette</li>
 <li>Tap any word in a lesson or a text to see what it means, whether it is masculine or feminine, and how formal it is. One more tap adds it to your cards. In another app, select or share a French word to look it up</li>
 <li>A page for each point of grammar, with its lessons, exercises, and common mistakes</li>
-<li>Practice on verb tenses, expressions, the gender of nouns, and 100+ mistakes English speakers make, such as <i>je suis 20 ans</i> for “I’m 20”</li>
+<li>Practice on verb tenses, expressions, gender, small words, and 100+ mistakes English speakers make, such as <i>je suis 20 ans</i> for “I’m 20”</li>
 </ul>
 
 <p><b>For your class, or your own plan</b></p>

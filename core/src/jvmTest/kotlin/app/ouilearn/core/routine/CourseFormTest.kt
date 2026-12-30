@@ -159,7 +159,7 @@ class CourseFormTest {
         val topic = problem("Tue Thu Sat | topic | restaurants | 10") as RoutineProblem.NoSuchName
         assertEquals("food", topic.close.first().id)
         assertEquals("Food and cooking", topic.close.first().title)
-        assertEquals(RoutineProblem.NoSuchName(RoutineKind.NamedText, "le-petit-prince", emptyList()), problem("from Thu | text | le-petit-prince | Le Petit Prince"))
+        assertEquals(RoutineProblem.NoSuchName(RoutineKind.NamedText, "bonjour-tristesse", emptyList()), problem("from Thu | text | bonjour-tristesse | Bonjour tristesse"))
     }
 
     @Test
@@ -656,7 +656,7 @@ class CourseFormTest {
         // The steps it explains, each with the least and the most it asks for.
         val explained = Regex("- [^`\n]*: `([^`\n]+)`\\.(.*)").findAll(file.substringAfter("### What\n").substringBefore("## What makes")).toList()
         val own = names(mapOf("Une fin de semaine à Québec" to "note-1"))
-        assertEquals(12, explained.size)
+        assertEquals(17, explained.size)
         for ((line, note) in explained.map { it.destructured }) {
             assertEquals(emptyList(), read("week 1", line, names = own).errors, line)
             val (least, most) = Regex("(\\d+) (?:to|or) (\\d+)").find(note)?.destructured?.let { (a, b) -> a.toInt() to b.toInt() } ?: continue
@@ -683,5 +683,22 @@ class CourseFormTest {
         val text = assertNotNull(read.text)
         assertEquals("Une fin de semaine à Québec", text.title)
         assertEquals(2, text.paragraphs.count { it.en != null })
+    }
+
+    @Test
+    fun aRoutineKnowsWhatIsLeftOfItsWeeksAndWhenItIsOver() {
+        val lesson = RoutineItem(RoutineKind.NamedLesson, of = "a2-went")
+        val week = CourseWeek(1, 20_461, items = listOf(RoutineItem(RoutineKind.LeOuLa, 5), lesson, RoutineItem(RoutineKind.NamedText, of = "candide")))
+        val course = Course("French 102", listOf(week, week.copy(number = 2, start = 20_468, items = listOf(lesson)), week.copy(number = 3, start = 20_475)))
+        assertEquals(mapOf(1 to 2, 2 to 1), course.unfinished(3, emptySet()))
+        assertEquals(mapOf(1 to 1), course.unfinished(3, setOf(lesson.step)))
+        assertEquals(emptyMap(), course.unfinished(1, emptySet()))
+        assertEquals(listOf(false, true), listOf(20_481L, 20_482L).map { course.isOver(it, 3) })
+        assertEquals(false, course.isOver(20_482, 2))
+        // A week off at the end is never in use, and the course lasts until it has passed.
+        val off = course.copy(weeks = course.weeks + CourseWeek(4, 20_482))
+        assertEquals(listOf(false, true), listOf(20_488L, 20_489L).map { off.isOver(it, 3) })
+        assertEquals(false, off.isOver(20_489, 2))
+        assertEquals(false, Course(null, listOf(week.copy(start = null))).isOver(30_000, 1))
     }
 }

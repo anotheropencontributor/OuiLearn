@@ -46,6 +46,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.lessons.GrammarPoint
+import app.ouilearn.core.lessons.Practice
 import app.ouilearn.core.mistakes.Mistake
 import app.ouilearn.core.text.MarkWord
 import app.ouilearn.data.ContentRepository
@@ -75,6 +76,7 @@ import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.collectOnceInPlace
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.practiceLinks
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.shownTitle
 import app.ouilearn.ui.feedback.CardProblem
@@ -87,6 +89,7 @@ import app.ouilearn.ui.res.action_back
 import app.ouilearn.ui.res.grammar_title
 import app.ouilearn.ui.res.grammar_word_open_card
 import app.ouilearn.ui.res.grammar_word_tag
+import app.ouilearn.ui.res.links_practise
 import app.ouilearn.ui.res.links_taught_in
 import app.ouilearn.ui.res.mistakes_title
 import app.ouilearn.ui.res.report_title_word
@@ -107,22 +110,31 @@ data class GrammarWordUi(
     /** The points of grammar those lessons teach. */
     val points: List<GrammarPoint> = emptyList(),
     val mistakes: List<Mistake> = emptyList(),
+    /** What Small words asks about this word. */
+    val practice: Practice = Practice(),
     /** Where it is met, null until that is known. */
     val places: EntryPlaces? = null,
     val settings: Settings = Settings(),
-    /** The learner's own card for this word, once they added one. */
-    val ownCardId: String? = null,
+    /** The card for this word: the deck's, or one the learner made. */
+    val cardId: String? = null,
 )
 
-/** Makes a grammar word one of the learner's own cards, first among the new ones, and returns the card's id. */
+/** The card for a grammar word: one the learner made, which can be older than the deck's, or else the deck's. */
+internal suspend fun cardFor(word: MarkWord, deck: DeckRepository): String? = deck.own.idForTerm(word.term) ?: word.card
+
+/**
+ * Puts a grammar word first among the new cards, and returns the card's id. One that the deck has no card
+ * for becomes one of the learner's own.
+ */
 internal suspend fun addGrammarWord(word: MarkWord, deck: DeckRepository, study: StudyRepository): String =
-    // A grammar word is one of the first words anyone learns, whatever their level.
-    addOwnWord(word.term, word.gloss, word.note, Level.A1, deck, study)
+    cardFor(word, deck)?.also { study.prioritise(it) }
+        // A grammar word is one of the first words anyone learns, whatever their level.
+        ?: addOwnWord(word.term, word.gloss, word.note, Level.A1, deck, study)
 
 /**
  * A grammar word (de, à, pendant) on a page of its own, as Browse opens any other word: what it
- * means, how it is used, and where the learner will meet it. Grammar words aren't cards, so there is
- * no progress here; **Add to my cards** makes one of the learner's own cards from it.
+ * means, how it is used, and where the learner will meet it. There is no progress here. The page leads to
+ * the word's card, or, for the many that have none, **Add to my cards** makes one of the learner's own.
  */
 class GrammarWordViewModel(
     private val content: ContentRepository,
@@ -141,25 +153,26 @@ class GrammarWordViewModel(
             deckReady.first { it }
             val marker = deck.finder.wordMarker()
             val word = marker.allGrammarWords().firstOrNull { it.term == term } ?: return@launch
-            _state.value = GrammarWordUi(word, ownCardId = deck.own.idForTerm(term))
+            _state.value = GrammarWordUi(word, cardId = cardFor(word, deck))
             val lessons = content.lessons().lessons
             val taught = lessons.filter { term in it.teaches }
             val settings = settingsRepo.current()
             val meetings = deck.finder.sentences.of(word.id, settings.startLevel)
             val grammar = content.grammarPoints()
             val points = taught.mapNotNull { grammar.of(it.id) }.distinct()
+            val practice = Practice(smallWords = content.smallWords().groupsWith(term).map { it.id })
             val mistakes = content.mistakes().mistakes.filter { term in it.grammarWords }
             _state.update { ui ->
-                ui?.copy(taught = taught.map { EntryLink(LinkKind.Lesson, it.id, it.title, it.titleFr) }, points = points, mistakes = mistakes, places = EntryPlaces(meetings, situations = emptyList()), settings = settings)
+                ui?.copy(taught = taught.map { EntryLink(LinkKind.Lesson, it.id, it.title, it.titleFr) }, points = points, mistakes = mistakes, practice = practice, places = EntryPlaces(meetings, situations = emptyList()), settings = settings)
             }
         }
     }
 
     /** Read again each time the page shows: its card can be deleted on the card's own page. */
-    fun refreshOwnCard() = viewModelScope.launch {
-        if (_state.value == null) return@launch
-        val id = deck.own.idForTerm(term)
-        _state.update { it?.copy(ownCardId = id) }
+    fun refreshCard() = viewModelScope.launch {
+        val word = _state.value?.word ?: return@launch
+        val id = cardFor(word, deck)
+        _state.update { it?.copy(cardId = id) }
     }
 
     private var adding = false
@@ -167,7 +180,7 @@ class GrammarWordViewModel(
     /** Makes the grammar word one of the learner's own cards, at the front of the new cards. */
     fun learn() {
         val current = _state.value ?: return
-        if (adding || current.ownCardId != null) return
+        if (adding || current.cardId != null) return
         adding = true
         viewModelScope.launch {
             try {
@@ -180,7 +193,7 @@ class GrammarWordViewModel(
 
     private suspend fun add(w: MarkWord) {
         val id = addGrammarWord(w, deck, study)
-        _state.update { it?.copy(ownCardId = id) }
+        _state.update { it?.copy(cardId = id) }
     }
 
     fun speak(text: String) = viewModelScope.launch {
@@ -203,7 +216,7 @@ fun GrammarWordScreen(
 ) {
     val vm = appViewModel(key = "grammar:$term") { GrammarWordViewModel(it.content, it.deck, it.deckReady, it.settings, it.speaker, it.study, term) }
     val ui by vm.state.collectOnceInPlace { it != null }
-    LaunchedEffect(Unit) { vm.refreshOwnCard() }
+    LaunchedEffect(Unit) { vm.refreshCard() }
     val french = frenchUi()
     val feedback = rememberFeedback()
     var reportOpen by rememberSaveable { mutableStateOf(false) }
@@ -264,26 +277,27 @@ fun GrammarWordScreen(
                 }
                 // A note is English with French in it, so it is spaced as French is.
                 word.note?.let { Text(fr(it), style = MaterialTheme.typography.bodyLarge, color = colors.onSurfaceVariant) }
-                val own = state.ownCardId
-                if (own == null) {
+                val card = state.cardId
+                if (card == null) {
                     Text(stringResource(Res.string.word_grammar), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                     Button(onClick = { vm.learn() }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                         Text(stringResource(Res.string.word_add))
                     }
                 } else {
                     androidx.compose.material3.OutlinedButton(
-                        onClick = { onOpenEntry(own) },
+                        onClick = { onOpenEntry(card) },
                         shapes = pressShapes(),
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                     ) { Text(stringResource(Res.string.grammar_word_open_card)) }
                 }
-                if (state.taught.isNotEmpty() || state.mistakes.isNotEmpty() || state.places?.meetings?.sources?.isNotEmpty() == true) HorizontalDivider()
+                if (state.taught.isNotEmpty() || state.practice.hasTrainer || state.mistakes.isNotEmpty() || state.places?.meetings?.sources?.isNotEmpty() == true) HorizontalDivider()
                 RelatedLinks(
                     stringResource(Res.string.links_taught_in),
                     state.taught.map { AppLink(it.kind, it.id, if (french) it.titleFr ?: it.title else it.title) },
                     onOpenLink,
                 )
                 RelatedLinks(stringResource(Res.string.grammar_title), state.points.map { AppLink(LinkKind.Grammar, it.id, it.title(french)) }, onOpenLink)
+                RelatedLinks(stringResource(Res.string.links_practise), practiceLinks(state.practice), onOpenLink)
                 RelatedLinks(
                     stringResource(Res.string.mistakes_title),
                     state.mistakes.map { AppLink(LinkKind.Mistake, it.id, it.shownTitle(), asWritten = true) },

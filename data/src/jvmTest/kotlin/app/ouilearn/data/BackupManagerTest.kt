@@ -690,6 +690,9 @@ class BackupManagerTest {
             "show_explicit_meanings", "easier_follows_pace", "follow_fold",
             // 2.2.0
             "slower_at_first",
+            // 2.3.0
+            "finished_levels",
+            "culture_open",
         )
         assertEquals(names, settings.export().keys)
         // 2.0.0, and only there after a break.
@@ -713,6 +716,23 @@ class BackupManagerTest {
         assertEquals(null, settings.current().textRate)
         settings.import(export)
         assertEquals(0.8f, settings.current().textRate)
+    }
+
+    /** Before 2.3.0 there was only a number to choose, one in five at first. A learner who chose another one keeps it. */
+    @Test
+    fun expressionsAreSharedOutUnlessTheLearnerHadChosen() = runBlocking {
+        settings.import(mapOf("phrase_every" to "5"))
+        assertTrue(settings.current().sharesPhrases)
+        assertTrue("share_phrases" !in settings.export())
+        settings.import(mapOf("phrase_every" to "8"))
+        assertFalse(settings.current().sharesPhrases)
+        // One in five is a choice too, and the slider stays where it was set.
+        settings.update { it.withPhraseEvery(5) }
+        assertFalse(settings.current().sharesPhrases)
+        assertEquals(5, settings.current().phraseEvery)
+        settings.update { it.copy(sharePhrases = true) }
+        assertTrue(settings.current().sharesPhrases)
+        assertEquals("true", settings.export()["share_phrases"])
     }
 
     /** Le or la's C1 and C2 exceptions follow the level until the learner picks, so only a choice is stored. */

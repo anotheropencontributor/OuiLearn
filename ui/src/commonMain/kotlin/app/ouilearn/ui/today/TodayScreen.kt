@@ -46,6 +46,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
@@ -63,6 +64,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.today.TodayTile
@@ -70,9 +73,11 @@ import app.ouilearn.core.today.TodayTiles
 import app.ouilearn.data.Offer
 import app.ouilearn.data.Settings
 import app.ouilearn.data.StudyMode
+import app.ouilearn.data.hasRoomToUse
 import app.ouilearn.ui.EditRoute
 import app.ouilearn.ui.EntryRoute
 import app.ouilearn.ui.FirstWeeksRoute
+import app.ouilearn.ui.LevelFinishedRoute
 import app.ouilearn.ui.PickWordsRoute
 import app.ouilearn.ui.RoutineAddRoute
 import app.ouilearn.ui.RoutineRoute
@@ -126,6 +131,8 @@ import app.ouilearn.ui.res.today_spread_stopped
 import app.ouilearn.ui.res.today_taken_off
 import app.ouilearn.ui.res.today_your_words
 import app.ouilearn.ui.routine.FirstWeeksQuestion
+import app.ouilearn.ui.routine.hold
+import app.ouilearn.ui.routine.routineViewModel
 import app.ouilearn.ui.sayDiscarded
 import app.ouilearn.ui.settings.SettingsFolder
 import app.ouilearn.ui.stats.RoutineWeek
@@ -152,8 +159,8 @@ private enum class TodayLayout {
     Wide,
 }
 
-/** What Today asks on a visit: an offer under Next for you, or one of the two questions over the page. */
-private enum class Asked { Offer, Plan, FewerNew }
+/** What Today asks on a visit: about a finished level on a page of its own, an offer under Next for you, or one of the two questions over the page. */
+private enum class Asked { Level, Offer, Plan, FewerNew }
 
 /**
  * The first page: today's cards, one thing to do next, and practice. It lays out four panels that
@@ -166,6 +173,8 @@ internal fun TodayScreen(
     onLearn: (LearnSection) -> Unit,
     onSettings: (SettingsFolder) -> Unit,
     onRoutineStep: (RoutineStep) -> Unit,
+    /** Whether the practice tiles can be moved. */
+    tilesMoving: MutableState<Boolean>,
 ) {
     val container = appContainer()
     val vm = appViewModel { TodayViewModel(it) }
@@ -177,13 +186,16 @@ internal fun TodayScreen(
     val slipping by vm.slipping.collectAsStateWithLifecycle()
     val words by vm.words.collectAsStateWithLifecycle()
     val routine by container.routine.today.collectAsStateWithLifecycle()
+    val routines = routineViewModel()
     val inWeeks = routine?.routine?.course != null
     val notes = LocalOpenNotes.current
     val courses by remember(inWeeks) { if (inWeeks) container.courses.observe() else flowOf(emptyList()) }.collectAsStateWithLifecycle(emptyList())
-    LaunchedEffect(Unit) { vm.refresh() }
+    // Also when the page about a finished level is answered in a window over this one, which stays composed then.
+    val level by container.settingsState.collectAsStateWithLifecycle()
+    LaunchedEffect(level?.startLevel, level?.declinedOffers) { vm.refresh() }
     TodayQuestion(vm, study?.settings, steps?.offer, onOpen)
 
-    val board = remember { TileBoardState() }
+    val board = remember(tilesMoving) { TileBoardState(tilesMoving) }
     BackHandler(enabled = board.moving) { board.moving = false }
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -193,6 +205,7 @@ internal fun TodayScreen(
         study = { onOpen(StudyRoute()) },
         studyAll = { onOpen(StudyRoute(whole = true)) },
         studyNew = { more -> onOpen(StudyRoute(mode = StudyMode.NewOnly.name, more = more)) },
+        studyAhead = { onOpen(StudyRoute(ahead = true)) },
         more = { onOpen(StudyRoute(mode = StudyMode.All.name, more = true)) },
         practise = { onOpen(StudyRoute(words = it.joinToString(","))) },
         openWord = { onOpen(EntryRoute(it)) },
@@ -260,6 +273,9 @@ internal fun TodayScreen(
 
                 val resumes = layout == TodayLayout.Wide || layout == TodayLayout.Tall
                 val chosen = steps?.let { todaySteps(it, wide = resumes, back = studying.today.back, plan = dayPlan(routine, routineNow)) }
+                // Beside the routine, the card with the large button has the new week instead of a step of the old one.
+                val started = routine?.let { startedWeek(it, courses) }
+                val offered = if (three) chosen?.offering(started, chose = steps?.chosen != null) else chosen
                 val early = studying.firstDays != null
                 // The steps left today are what comes next. Only a question the app asks goes before them.
                 // They stand in their place from the start, though what else there is takes longer to read.
@@ -307,6 +323,11 @@ internal fun TodayScreen(
                         tight = tight,
                     )
                 }
+                val useWeek = { new: StartedWeek ->
+                    // Without room to keep the routine in use, its page says so.
+                    val room = studying.settings.hasRoomToUse(new.week.toUse(new.kept.course.name, new.kept.id), courses.hold(studying.settings.routine))
+                    if (room) routines.useWeek(new.kept, new.week, notes) else onOpen(RoutineRoute)
+                }
                 val nextPanel: @Composable (TodaySteps?, Modifier) -> Unit = { picked, modifier ->
                     val ui = steps
                     val next = picked?.next
@@ -317,6 +338,7 @@ internal fun TodayScreen(
                                 onOpen = onOpen,
                                 onKnownWords = { onOpen(PickWordsRoute(known = it)) },
                                 onChoose = { step -> step.activity?.let(vm::choose) },
+                                onUseWeek = useWeek,
                                 onDiscard = { draft ->
                                     container.forms.remove(draft)
                                     notes?.sayDiscarded { container.forms.putBack(draft) }
@@ -340,9 +362,11 @@ internal fun TodayScreen(
                                 RoutinePanel(
                                     today.routine, routineNow, listed = stepsListed,
                                     width = if (three) third else if (columnsBelow || beside && stepsFirst) half else room,
-                                    RoutineActions(open = { onOpen(RoutineRoute) }, openStep = { step -> (if (three) chosen?.fitting?.get(step.kind)?.route else null)?.let(onOpen) ?: onRoutineStep(step) }, add = { onOpen(RoutineAddRoute()) }),
+                                    RoutineActions(open = { onOpen(RoutineRoute) }, openStep = { step -> (if (three) chosen?.fitting?.get(step.kind)?.route else null)?.let(onOpen) ?: onRoutineStep(step) }, add = { onOpen(RoutineAddRoute()) }, useWeek = useWeek),
                                     panel,
-                                    started = startedWeek(today, courses),
+                                    started = started.takeIf { offered?.next !is Step.NewWeek },
+                                    inUse = weekInUse(today.routine, courses),
+                                    over = lastWeekIsOver(today, courses),
                                     inset = inset,
                                     week = if (!three) null else {
                                         { key -> days?.let { RoutineWeek(today, it, Modifier.padding(horizontal = inset), key) } }
@@ -489,7 +513,7 @@ internal fun TodayScreen(
                                 Row(Modifier.onSizeChanged { over[0] = it.height }.heightIn(min = cardsHigh).height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(if (three) Spacing.l else columnGap)) {
                                     studyPanel(Modifier.weight(1f).fillMaxHeight())
                                     if (stepsFirst && !three) routineCard(Modifier.weight(1f).fillMaxHeight())
-                                    else if (steps == null || three && routineNow == null) Spacer(Modifier.weight(1f)) else nextPanel(chosen, Modifier.weight(1f).fillMaxHeight())
+                                    else if (steps == null || three && routineNow == null) Spacer(Modifier.weight(1f)) else nextPanel(offered, Modifier.weight(1f).fillMaxHeight())
                                     if (three) if (routineNow == null) Spacer(Modifier.weight(1f)) else routineCard(Modifier.weight(1f).fillMaxHeight())
                                 }
                             } else {
@@ -630,22 +654,30 @@ internal fun TodayScreen(
     }
 }
 
-/** Asks one of the two questions Today has, when it is time for one and nothing is offered under Next for you. */
+/** Opens the page about a finished level, or asks one of the two questions Today has, when it is time for one and nothing is offered under Next for you. */
 @Composable
 private fun TodayQuestion(vm: TodayViewModel, settings: Settings?, offer: Offer?, onOpen: (Any) -> Unit) {
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { vm.lookForFinished() }
     val offersPlan by vm.offersPlan.collectAsStateWithLifecycle()
     // One question a visit: when the page has asked one, the others wait until the learner is back on it.
-    // An offer that comes late takes the place of a question, which would otherwise follow its answer.
+    // An offer or a finished level that comes late takes the place of a question, which would otherwise follow its answer.
     var asked by remember { mutableStateOf<Asked?>(null) }
     val fewerNew by vm.fewerNew.collectAsStateWithLifecycle()
+    val finished by vm.finished.collectAsStateWithLifecycle()
     val asks = when {
+        // A question would otherwise flash up before the page that takes its place. An offer is there already, and may be answered by then.
+        finished == null -> Asked.Offer.takeIf { offer != null }
+        !finished.isNullOrEmpty() -> Asked.Level
         offer != null -> Asked.Offer
         offersPlan -> Asked.Plan
         fewerNew != null -> Asked.FewerNew
         else -> null
     }
-    LaunchedEffect(asks) { if (asked == null || asks == Asked.Offer) asked = asks }
+    LaunchedEffect(asks) { if (asked == null || asks == Asked.Offer || asks == Asked.Level) asked = asks }
     if (settings == null) return
+    // Only while Today is in front, so it never comes over a card for someone who was quicker.
+    val opens = !finished.isNullOrEmpty() && nothingElseAsks(settings)
+    LaunchedEffect(opens) { if (opens) onOpen(LevelFinishedRoute(vm.takeFinished().joinToString(",") { it.name })) }
     FirstWeeksQuestion(settings, offersPlan && offer == null && asked == Asked.Plan, onShow = { onOpen(FirstWeeksRoute) }, onAnswer = vm::answerPlan)
     FewerNewQuestion(settings, fewerNew.takeIf { offer == null && asked == Asked.FewerNew }, onAnswer = vm::answerFewerNew)
 }
@@ -850,7 +882,7 @@ private val SECTION_GAP = 12.dp
 
 /** Before a heading on a phone, whose line has room of its own. */
 private val PHONE_HEADING_GAP = 4.dp
-private val COLUMN_GAP = 28.dp
+private val COLUMN_GAP = 16.dp
 
 /** The room on each side of a text button's label. */
 private val BUTTON_SIDE = 12.dp

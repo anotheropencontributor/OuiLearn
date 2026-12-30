@@ -44,7 +44,7 @@ class RegionalWordsTest {
             click("fin de semaine")
             // The card is the word it teaches, also where the learner's own word is another.
             waitFor("une fin de semaine")
-            click("week-end")
+            click("un week-end")
             waitFor("un week-end")
             waitFor("Qu’est-ce que tu fais ce week-end")
             click("Back")
@@ -59,8 +59,9 @@ class RegionalWordsTest {
             click("voiture")
             waitFor("une voiture")
             waitFor("Synonyms")
-            assertTrue(top("char") < top("bagnole"), "The word of the learner's own region comes first")
-            click("char")
+            waitFor("une bagnole")
+            assertTrue(top("un char") < top("une bagnole"), "The word of the learner's own region comes first")
+            click("un char")
             waitFor("un char")
         }
     }
@@ -88,9 +89,9 @@ class RegionalWordsTest {
             setContent { Screens(app, launch = Launch.LookUp("pelle"), onLaunchHandled = {}) }
             click("pelle")
             waitFor("Synonyms")
-            waitFor("porte-poussière")
+            waitFor("un porte-poussière")
             waitFor("For « pelle à poussière »")
-            click("porte-poussière")
+            click("un porte-poussière")
             waitFor("dustpan")
         }
     }

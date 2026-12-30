@@ -66,6 +66,7 @@ import app.ouilearn.ui.components.RowDivider
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.TonalIconButton
+import app.ouilearn.ui.components.fillPage
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pastEnd
@@ -109,8 +110,8 @@ fun RoutinePartScreen(part: RoutinePart, onBack: () -> Unit) {
     PageScaffold(topBar = { BackBar(stringResource(title), onBack) }, snackbarHost = { MessageHost(snackbar) }) { padding ->
         val s = settings ?: return@PageScaffold
         val scroll = rememberScrollState()
-        ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.padding(padding).fillMaxSize()) {
-            Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl)) {
+        ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.padding(padding).fillPage()) {
+            Column(Modifier.fillPage().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl)) {
                 when (part) {
                     RoutinePart.Goals -> Goals(s.routine, vm)
                     RoutinePart.Reminder -> Reminder(s, vm, snackbar)
@@ -221,6 +222,7 @@ private fun Reminder(s: Settings, vm: RoutineViewModel, snackbar: SnackbarHostSt
             onEdit = { editing = it },
             onRemove = { i -> vm.update { now -> now.withReminderTimes(now.reminderTimes.filterIndexed { at, _ -> at != i }) } },
             onAdd = { editing = -1 },
+            modifier = Modifier.padding(top = Spacing.s),
         )
         SwitchRow(stringResource(Res.string.routine_remind_routine_days), s.routine.remindOnRoutineDaysOnly) { on -> vm.routine { it.copy(remindOnRoutineDaysOnly = on) } }
     }

@@ -1,5 +1,5 @@
 Flashcards that come back just before you’d forget them (spaced repetition with FSRS)
-About 21,000 words, most common first, nearly all with an example sentence
+About 21,000 words, most useful first, nearly all with an example sentence
 1,400+ expressions sorted into families such as food, animals, and feelings
 The French of France or of Québec, with your region’s words first
 150+ lessons, from ordering at a café to reading a contract, with every answer explained
@@ -8,7 +8,7 @@ Texts read aloud, whole or one paragraph at a time, at a speed you choose
 Click any word in a lesson or a text to see what it means and add it to your cards
 Synonyms and opposites that open with a click
 A page for each point of grammar, with its lessons, exercises, and common mistakes
-Practice on verb tenses, expressions, and the endings that show a noun’s gender
+Practice on verb tenses, expressions, small words such as “en” and “y”, and the endings that show a noun’s gender
 100+ mistakes English speakers make, explained and practised
 A word list from class turned into cards, which you see before they are added
 Texts of your own, and notes beside any lesson, text, or word

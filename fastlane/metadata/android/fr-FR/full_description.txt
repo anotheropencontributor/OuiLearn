@@ -4,11 +4,11 @@
 
 <p><b>Mots et expressions</b></p>
 <ul>
-<li>Environ 21 000 mots, les plus courants d’abord. Presque tous ont une phrase d’exemple traduite, et beaucoup renvoient à leurs synonymes et contraires</li>
+<li>Environ 21 000 mots, les plus utiles d’abord. Presque tous ont une phrase d’exemple traduite, et beaucoup renvoient à leurs synonymes et contraires</li>
 <li>Plus de 1 400 expressions, comme <i>tomber dans les pommes</i>, classées par famille : nourriture, animaux, sentiments…</li>
 <li>Des constructions comme <i>il vaut mieux</i> et des mots de liaison comme <i>pourtant</i></li>
 <li>Le français de France ou celui du Québec, au choix. Les mots de votre région viennent d’abord, ceux de l’autre sont signalés</li>
-<li>25 thèmes, des achats et de la santé à l’argot et aux textos</li>
+<li>27 thèmes, des achats et de la santé à l’argot et aux textos</li>
 </ul>
 
 <p><b>Leçons et lecture</b></p>
@@ -16,8 +16,8 @@
 <li>Plus de 150 leçons. La plupart partent de ce qu’on veut dire : commander au café ou exprimer poliment son désaccord. D’autres portent sur la grammaire ou les expressions. Chacune a des exemples, une conversation et des exercices corrigés et expliqués</li>
 <li>Plus de 150 textes avec des questions, à lire ou à écouter. D’abord des messages du quotidien et des histoires en français simple, puis, dès le B2, surtout des originaux de Molière, Hugo, George Sand ou Colette</li>
 <li>Touchez un mot dans une leçon ou un texte pour voir son sens, son genre et son registre, et l’ajouter à vos cartes. Cherchez aussi un mot depuis une autre application</li>
-<li>Une page par point de grammaire, avec ses leçons, ses exercices et les erreurs fréquentes</li>
-<li>Des exercices sur la conjugaison, les expressions, le genre des noms et plus de 100 erreurs fréquentes des anglophones, comme <i>je suis 20 ans</i></li>
+<li>Une page par point de grammaire, avec leçons, exercices et erreurs fréquentes</li>
+<li>Des exercices sur la conjugaison, les expressions, le genre, les petits mots et plus de 100 erreurs fréquentes des anglophones, comme <i>je suis 20 ans</i></li>
 </ul>
 
 <p><b>Pour un cours, ou à votre façon</b></p>

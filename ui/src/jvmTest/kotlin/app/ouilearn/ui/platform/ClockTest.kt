@@ -47,6 +47,14 @@ class ClockTest {
     }
 
     @Test
+    fun quebecWritesAWholeHourWithoutZeros() {
+        assertEquals("19\u00a0h", quebecTime(19 * 60))
+        assertEquals("19\u00a0h\u00a030", quebecTime(19 * 60 + 30))
+        assertEquals("7\u00a0h\u00a005", quebecTime(7 * 60 + 5))
+        assertEquals("0\u00a0h", quebecTime(0))
+    }
+
+    @Test
     fun theSystemRegionComesFromWhatJavaFoundAtStart() {
         val saved = listOf("user.language", "user.country", "user.language.format", "user.country.format").associateWith { System.getProperty(it) }
         try {

@@ -174,7 +174,7 @@ class SessionRulesTest {
 
         // Two of its words come as easier ones already, and the places of the topic go to two others.
         val easy = b1.copy(newPerDay = 4, topics = setOf("easy"), firstTopics = setOf("easy"), mixEasierWords = true, easierPerDay = 2, easierFollowsPace = false)
-        repeat(10) { assertTrue(fresh(easy.copy(newCardOrder = NewCardOrder.Random)).all { it.startsWith("e") }) }
+        repeat(10) { d -> assertTrue(fresh(easy.copy(newCardOrder = NewCardOrder.Random), noon + d * day).all { it.startsWith("e") }) }
 
         repo.prioritise("h1")
         val health = b1.copy(newPerDay = 3, topics = setOf("health"), firstTopics = setOf("health"))
@@ -309,19 +309,39 @@ class SessionRulesTest {
         assertEquals("fefefefff", fresh(s).joinToString("") { it.take(1) })
     }
 
-    /** An easier word gives way only to a word asked for that comes with it. */
+    /** Easier words have the places that words asked for leave, and one gives way to a word asked for that says the same. */
     @Test
-    fun anEasierWordDoesNotWaitForAPairFarDownAList() = runBlocking {
-        install("frequency", words("f", Level.B1, 5) + entry("fin", Level.B1, rank = 6, same = "week-end") + entry("week-end", Level.A2, rank = 2) + entry("jour", Level.A2, rank = 1))
+    fun easierWordsGiveWayToWordsAskedFor() = runBlocking {
+        install("frequency", words("f", Level.B1, 9) + entry("fin", Level.B1, rank = 10, same = "week-end") + entry("week-end", Level.A2, rank = 2) + entry("jour", Level.A2, rank = 1))
         repo.prioritiseAll((1..5).map { "f$it" } + "fin")
-        val s = settings.copy(startLevel = Level.B1, newPerDay = 4, mixEasierWords = true, easierPerDay = 1)
-        assertEquals(setOf("week-end"), session(s).easier)
+        val s = settings.copy(startLevel = Level.B1, newPerDay = 4, mixEasierWords = true, easierPerDay = 2)
+        val full = session(s)
+        assertEquals(emptySet<String>(), full.easier)
+        assertEquals(listOf("f1", "f2", "f3", "f4"), full.cards.ids().sorted())
+
+        val more = s.copy(newPerDay = 8, easierPerDay = 1)
+        val roomy = session(more)
+        assertEquals(setOf("jour"), roomy.easier)
+        assertEquals(listOf("f1", "f2", "f3", "f4", "f5", "f6", "fin", "jour"), roomy.cards.ids().sorted())
+        assertEquals(8, repo.sessionSize(more, only = null, now = noon))
+    }
+
+    /** Moving up a level asks for the other direction of many words at once, which is no reason to stop easier ones. */
+    @Test
+    fun easierWordsStayBesideAskedWordsThatOnlyComeBack() = runBlocking {
+        install("frequency", words("f", Level.B1, 20) + words("e", Level.A2, 20))
+        for (n in 1..12) start("f$n")
+        repo.prioritiseAll((1..12).map { "f$it" })
+        val s = settings.copy(startLevel = Level.B1, newPerDay = 6, mixEasierWords = true, easierPerDay = 2, easierFollowsPace = false)
+        assertEquals(2, session(s).easier.size)
+        repo.prioritiseAll((13..18).map { "f$it" })
+        assertEquals(0, session(s).easier.size)
     }
 
     // Words for one thing
 
     @Test
-    fun aNewWordWaitsWhileItsPairIsReviewedOrComesAsAnEasierWord() = runBlocking {
+    fun aNewWordWaitsWhileItsPairStartsOrComesAsAnEasierWord() = runBlocking {
         install("frequency", listOf(entry("fin", Level.B1, rank = 0, same = "week-end"), entry("week-end", Level.A2, rank = 1)) + words("f", Level.B1, 9))
         val s = settings.copy(startLevel = Level.B1, newPerDay = 3)
         assertEquals("fin", fresh(s).first())
@@ -332,7 +352,27 @@ class SessionRulesTest {
         start("week-end", at = noon - 9 * day, due = noon - day)
         val reviewed = session(s)
         assertTrue(reviewed.cards.any { it.entryId == "week-end" && it.state == CardState.Review })
-        assertEquals(listOf("f1", "f2", "f3"), reviewed.cards.fresh().ids())
+        assertEquals("a review keeps nothing back", listOf("fin", "f1", "f2"), reviewed.cards.fresh().ids())
+
+        for ((from, waits) in listOf(noon - day to true, noon - 9 * day to false)) {
+            db.cards().upsert(card("week-end").copy(state = CardState.Learning, introducedAt = from, lastReview = from, due = noon - day))
+            assertEquals("in its first steps since $from", waits, "fin" !in fresh(s))
+        }
+    }
+
+    /** « salut » is linked to « bonjour », « au revoir », and « ciao », and one of them has a review on most days. */
+    @Test
+    fun aWordWithManyPartnersComesWhileTheyAreReviewed() = runBlocking {
+        val partners = listOf("bonjour", "au revoir", "ciao")
+        install(
+            "frequency",
+            partners.mapIndexed { n, id -> entry(id, Level.A2, rank = n) } + words("f", Level.A2, 9) +
+                Entry(id = "salut", type = EntryType.Word, level = Level.A2, term = "salut", en = listOf("hi"), rank = 0, variants = partners.map { Alternative(it, card = it) }),
+        )
+        for (id in partners) start(id, at = noon - 9 * day, due = noon - day)
+        assertTrue("salut" in fresh(settings))
+        db.cards().upsert(card("ciao").copy(lastReview = noon, due = noon + 9 * day))
+        assertTrue("and once one was answered today", "salut" in fresh(now = noon + 60_000))
     }
 
     // Directions
@@ -377,7 +417,7 @@ class SessionRulesTest {
         passLesson(4)
         val s = settings.copy(newPerDay = 12, staggerDirections = false)
         repeat(10) {
-            val random = fresh(s.copy(newCardOrder = NewCardOrder.Random, topics = setOf("health"), firstTopics = setOf("health")))
+            val random = fresh(s.copy(newCardOrder = NewCardOrder.Random, topics = setOf("health"), firstTopics = setOf("health")), noon + it * day)
             assertEquals(12, random.size)
             assertEquals(random.distinct(), random)
         }
@@ -548,7 +588,7 @@ class SessionRulesTest {
         installOpening()
         install("core", phrases("p", Level.A2, 30))
         install("topics", emptyList(), mapOf("few" to (1..20).map { "f$it" }))
-        val a1 = settings.copy(startLevel = Level.A1)
+        val a1 = settings.copy(startLevel = Level.A1, newCardOrder = NewCardOrder.ByFrequency)
         suspend fun among(s: Settings, topic: String? = null) = fresh(s, topic = topic).count { it in opening }
         assertEquals(5, among(a1))
         assertEquals("without the level", 0, among(a1.copy(levels = setOf(Level.A2))))
@@ -556,6 +596,7 @@ class SessionRulesTest {
         assertEquals("without the deck", 0, among(a1.copy(decks = setOf("core"))))
         assertEquals("with a topic in focus", 0, among(a1.copy(topics = setOf("few"))))
         assertEquals("in a topic", 0, among(a1, topic = "few"))
+        assertEquals("in the recommended order", 0, among(a1.copy(newCardOrder = NewCardOrder.ByLevel)))
     }
 
     @Test
@@ -566,7 +607,7 @@ class SessionRulesTest {
         repo.setFlag(opening[1], Flag.Ignored, settings, now = noon)
         // Answered today in its other direction alone, as a word with that card copied from a shared one.
         start(opening[2], at = noon, direction = Direction.Production)
-        val a1 = settings.copy(startLevel = Level.A1, newPerDay = 6)
+        val a1 = settings.copy(startLevel = Level.A1, newPerDay = 6, newCardOrder = NewCardOrder.ByFrequency)
         for (directions in StudyDirections.entries) {
             val cards = session(a1.copy(directions = directions, listeningCards = true, staggerDirections = false)).cards
             assertTrue("$directions", cards.all { it.state == CardState.New })
@@ -582,7 +623,7 @@ class SessionRulesTest {
         db.entries().upsert(listOf(entry("user-1", Level.C1).toEntity(DeckRepository.CUSTOM_DECK, custom = true, now = 1)))
         db.cards().insertIfMissing(DeckInstaller.newCards("user-1"))
         repo.prioritise("g9")
-        assertEquals(listOf("g9", "user-1") + opening.take(3), fresh(settings.copy(startLevel = Level.A1)))
+        assertEquals(listOf("g9", "user-1") + opening.take(3), fresh(settings.copy(startLevel = Level.A1, newCardOrder = NewCardOrder.ByFrequency)))
     }
 
     /** Eight expressions are lent from the mix of one in five, so the ninth comes after 36 words. */
@@ -590,11 +631,49 @@ class SessionRulesTest {
     fun aBeginnerOpensWithExpressions() = runBlocking {
         installOpening()
         install("core", phrases("p", Level.A1, 30))
-        val first = fresh(settings.copy(startLevel = Level.A1, newPerDay = 45))
+        val first = fresh(settings.copy(startLevel = Level.A1, newPerDay = 45, sharePhrases = false))
         assertEquals((1..8).map { "p$it" }, first.take(8))
         assertEquals("p9", first[44])
         assertTrue(first.subList(8, 44).none { it.startsWith("p") })
         assertEquals("A2", listOf("g1", "g2", "g3", "g4"), fresh(settings).take(4))
+    }
+
+    /** Then every other card is one until card 150, and what is left is shared out over the rest of the level. */
+    @Test
+    fun aBeginnersFirstCardsHaveAnExpressionInEveryTwo() = runBlocking {
+        installOpening()
+        install("core", phrases("p", Level.A1, 130))
+        val first = fresh(settings.copy(startLevel = Level.A1, newPerDay = 180)).map { it.startsWith("p") }
+        assertEquals(8 + 71, first.take(150).count { it })
+        assertTrue(first.take(8).all { it })
+        assertTrue(first.subList(8, 150).chunked(2).all { it.count { p -> p } == 1 })
+        assertTrue("$first", first.drop(150).count { it } in 5..6)
+    }
+
+    /**
+     * The places run apart from the frequency, and a word of the other region or of an easier level still waits.
+     * An entry with no place, as before an update's decks are in, comes after those with one, by frequency.
+     */
+    @Test
+    fun theRecommendedOrderGoesByPlace() = runBlocking {
+        fun placed(id: String, rank: Int, place: Int?, region: Region = Region.All, level: Level = Level.B1) =
+            entry(id, level, rank = rank, region = region).copy(place = place)
+        install(
+            "frequency",
+            listOf(
+                placed("third", 1, 3), placed("first", 900, 1), placed("second", 50, 2), placed("later", 7, null), placed("last", 8, null),
+                placed("quebec", 2, 1, Region.Quebec), placed("easy", 1, 1, level = Level.A2),
+            ),
+        )
+        install("core", listOf("d", "c", "b", "a").mapIndexed { n, id -> entry(id, Level.B1, type = EntryType.Expression).copy(place = 4 - n) })
+        val b1 = settings.copy(startLevel = Level.B1, phraseEvery = 2, newPerDay = 20)
+        val words = setOf("first", "second", "third", "later", "last", "quebec", "easy")
+        assertEquals(listOf("first", "second", "third", "later", "last", "quebec", "easy"), fresh(b1).filter { it in words })
+        assertEquals(listOf("a", "b", "c", "d"), fresh(b1).filter { it !in words })
+        assertEquals(
+            listOf("third", "later", "last", "second", "first", "quebec", "easy"),
+            fresh(b1.copy(newCardOrder = NewCardOrder.ByFrequency)).filter { it in words },
+        )
     }
 
     /** At C1 a word without a rank is rare, so it waits for the level's expressions. At B1 it's an everyday one and comes among them. */
@@ -604,7 +683,7 @@ class SessionRulesTest {
         install("frequency", words("c", Level.C1, 60) + words("b", Level.B1, 60))
         install("core", core(Level.C1) + core(Level.B1))
         suspend fun fromCore(level: Level) = fresh(settings.copy(startLevel = level, newPerDay = 50)).filter { it.startsWith("$level-") }.map { it[3] }
-        assertEquals(List(10) { 'x' }, fromCore(Level.C1))
-        assertTrue('w' in fromCore(Level.B1))
+        assertEquals(List(10) { 'x' }, fromCore(Level.C1).take(10))
+        assertTrue('w' in fromCore(Level.B1).take(10))
     }
 }

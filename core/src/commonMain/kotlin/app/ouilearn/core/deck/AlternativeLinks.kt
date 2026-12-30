@@ -118,7 +118,6 @@ internal val LINKS: Map<String, String> = mapOf(
     "regretter de + infinitif" to "lx-regretter-verb",
     "réparti" to "repartir-share",
     "reproduit" to "lx-reproduire-verb",
-    "riche" to "lx-riche-adj",
     "rusé" to "lx-ruse-adj",
     "s'apercevoir de / que" to "lx-apercevoir-verb",
     "s'engager à + infinitif" to "lx-engager-verb",

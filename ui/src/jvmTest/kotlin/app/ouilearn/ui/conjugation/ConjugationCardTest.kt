@@ -62,6 +62,7 @@ class ConjugationCardTest {
     private lateinit var vm: ConjugationViewModel
     private lateinit var open: suspend () -> ConjugationViewModel
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val deckReady = MutableStateFlow(true)
     private var finished = 0
     private var kept = 0
 
@@ -85,7 +86,7 @@ class ConjugationCardTest {
         val activity = Progress(db, scope).activity
         val setup = ConjugationSetup(FileKeyValueStore(File(folder, "conjugation.json").path))
         open = {
-            main.model(ConjugationViewModel(activity, setup, deck, MutableStateFlow(true), scope, StudyRepository(db), { finished++ }) { _, _ -> kept++ }).also {
+            main.model(ConjugationViewModel(activity, setup, deck, deckReady, scope, StudyRepository(db), { finished++ }) { _, _ -> kept++ }).also {
                 it.loadVerbs(settings.current())
                 withTimeout(30_000) { it.ready.first { ready -> ready } }
             }
@@ -135,9 +136,12 @@ class ConjugationCardTest {
     @Test
     fun aRoundWaitsForTheVerbsUnlessItIsCalledOff() = runBlocking(Dispatchers.Main) {
         val settings = Settings(levels = setOf(Level.A2), startLevel = Level.A1)
+        // So few verbs could all be read before the round is asked for.
+        deckReady.value = false
         vm.loadVerbs(settings)
         vm.start()
         assertEquals(false, vm.started.value)
+        deckReady.value = true
         vm.started.settled { it }
         vm.stop()
         vm.loadVerbs(settings.copy(levels = setOf(Level.A2, Level.B1)))

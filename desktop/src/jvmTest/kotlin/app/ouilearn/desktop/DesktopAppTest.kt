@@ -146,6 +146,9 @@ class DesktopAppTest {
                 setContent { Screens(app, launch = null, onLaunchHandled = {}) }
                 waitUntil(timeoutMillis = 30_000) { onAllNodes(hasContentDescription("Learn") or hasText("Learn")).fetchSemanticsNodes().isNotEmpty() }
                 onAllNodes((hasContentDescription("Learn") or hasText("Learn")) and hasClickAction()).onFirst().performClick()
+                val lessons = (hasContentDescription("Lessons") or hasText("Lessons")) and hasClickAction()
+                waitUntil(timeoutMillis = 30_000) { onAllNodes(lessons).fetchSemanticsNodes().isNotEmpty() }
+                onAllNodes(lessons).onFirst().performClick()
                 val lesson = "Say hello and goodbye"
                 waitUntil(timeoutMillis = 30_000) { onAllNodesWithText(lesson).fetchSemanticsNodes().isNotEmpty() }
                 runOnIdle { app.languages.setLanguage(AppLanguage.French) }

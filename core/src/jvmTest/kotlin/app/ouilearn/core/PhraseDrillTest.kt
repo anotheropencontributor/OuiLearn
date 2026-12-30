@@ -331,6 +331,11 @@ class PhraseDrillTest {
             Triple(PhraseKind.Constructions, "il faut que + subjonctif", "avoir à + infinitif"),
             Triple(PhraseKind.Constructions, "avoir tout pour + infinitif", "avoir de quoi + infinitif"),
             Triple(PhraseKind.Constructions, "de là à + infinitif", "(ne…) pas pour autant"),
+            Triple(PhraseKind.Expressions, "mettre au monde", "donner naissance (à)"),
+            Triple(PhraseKind.Expressions, "fauché comme les blés", "sans le sou"),
+            Triple(PhraseKind.Expressions, "ne pas se sentir bien", "ne pas être dans son assiette"),
+            Triple(PhraseKind.LinkingWords, "somme toute", "au demeurant"),
+            Triple(PhraseKind.Constructions, "beaucoup de", "des tonnes de"),
         )
         for ((kind, a, b) in pairs) {
             assertTrue(PhraseDrill.clashes(item(kind, Region.France, a), item(kind, Region.France, b)), "$a and $b")
@@ -339,6 +344,8 @@ class PhraseDrillTest {
         for ((a, b) in listOf("il pleut des cordes" to "il mouille", "d'accord" to "c'est correct")) {
             assertTrue(PhraseDrill.clashes(item(PhraseKind.Expressions, Region.Quebec, a), item(PhraseKind.Expressions, Region.Quebec, b)), "$a and $b")
         }
+        // Losing one's temper and letting one's hair down are good wrong choices for each other.
+        assertFalse(PhraseDrill.clashes(item(PhraseKind.Expressions, Region.Quebec, "péter un câble"), item(PhraseKind.Expressions, Region.Quebec, "lâcher son fou")))
         // Neighbours of one phrase are not each other's: « sinon » can still be wrong for « d'ailleurs ».
         assertFalse(PhraseDrill.clashes(item(PhraseKind.LinkingWords, Region.France, "sinon"), item(PhraseKind.LinkingWords, Region.France, "d'ailleurs")))
     }

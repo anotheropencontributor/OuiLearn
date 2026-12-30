@@ -41,7 +41,7 @@ class PagesReadingTest {
                 back(page)
             }
             open("Topics")
-            open("Health and medicine")
+            open("Daily life and routine")
             back("Topics")
         }
     }

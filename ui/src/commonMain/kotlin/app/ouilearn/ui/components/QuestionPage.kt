@@ -106,6 +106,9 @@ private const val FEEDBACK_SHARE = 0.62f
 /** The same in the half of a page that has no question over it. */
 private const val FOLDED_FEEDBACK_SHARE = 0.66f
 
+/** About how tall a question and its feedback are together. A third of what a wide window has beyond that goes over them. */
+private val TOGETHER = 600.dp
+
 /** True for a question that has a half of the page to itself, where a word on its own is drawn larger. */
 private val LocalAloneInHalf = compositionLocalOf { false }
 
@@ -116,7 +119,8 @@ private val LocalRightAnswer = staticCompositionLocalOf<(LayoutCoordinates) -> U
  * One question of a drill, a trainer, or a lesson: the question and its answers in a page that
  * scrolls, and once it is [answered] the [feedback] at the foot, an [AnswerPanel] whose Next stands
  * in the same place every time. The panel takes room from the question instead of covering it, and
- * the page then scrolls to the right answer if that has gone out of sight. [key] names the
+ * the page then scrolls to the right answer if that has gone out of sight. In a wide
+ * window the feedback comes right under the answers and not at the foot of a page that is mostly empty. [key] names the
  * question. Once answered, a swipe to the left is the same as Next.
  *
  * What the question asks is in [ask], and what answers it in [content]. While a device stands half
@@ -185,9 +189,12 @@ fun QuestionPage(
     }
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val most = maxHeight * FEEDBACK_SHARE
-        Column(Modifier.fillMaxSize().then(swipes)) {
-            ScrollCueBox(scroll, MaterialTheme.colorScheme.background, Modifier.weight(1f).fillMaxWidth()) {
-                Box(Modifier.fillMaxSize().verticalScroll(scroll)) {
+        val wide = LocalWideLayout.current
+        // The room over a question is the same before and after it is answered.
+        val over = if (wide) ((maxHeight - TOGETHER * readingScale()) / 3).coerceAtLeast(0.dp) else 0.dp
+        Column(Modifier.fillMaxSize().then(swipes).padding(top = over)) {
+            ScrollCueBox(scroll, MaterialTheme.colorScheme.background, Modifier.weight(1f, fill = !wide).fillMaxWidth()) {
+                Box((if (wide) Modifier.fillMaxWidth() else Modifier.fillMaxSize()).verticalScroll(scroll)) {
                     Column(
                         Modifier.fillMaxWidth().entrance(rememberArrival(key), rise = 16.dp, inPlace = true).onGloballyPositioned { page = it }.padding(QUESTION_PADDING),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -260,8 +267,8 @@ fun AnswerMark(right: Boolean) {
 /** Something to do with an answer besides going on, such as studying its word. One that is [done] is ticked and can't be pressed. */
 class AnswerLink(val label: String, val done: Boolean = false, val onClick: () -> Unit)
 
-/** Where the [label] rule behind a missed question is explained, with a [note] under it on what Back does. */
-class RuleLink(val label: String, val note: String, val onClick: () -> Unit)
+/** Where the [label] rule behind a missed question is explained. */
+class RuleLink(val label: String, val onClick: () -> Unit)
 
 /** How many of an answer's links stand in the panel. The rest are in its menu. */
 private const val LINKS_SHOWN = 2
@@ -394,7 +401,7 @@ fun VerdictTitle(good: Boolean?, title: String, tags: (@Composable () -> Unit)? 
 @Composable
 fun AlsoRight(answers: List<String>) {
     if (answers.isEmpty()) return
-    val shown = answers.take(2).joinToString(" / ") { it.removeSuffix(".") }
+    val shown = answers.take(2).joinToString(" / ")
     Text(stringResource(Res.string.mistakes_also, shown), style = MaterialTheme.typography.bodySmall)
 }
 
@@ -410,15 +417,12 @@ private fun RuleRow(rule: RuleLink, modifier: Modifier) {
         modifier = modifier.fillMaxWidth().semantics { role = Role.Button },
     ) {
         Row(
-            Modifier.heightIn(min = 56.dp).padding(horizontal = 14.dp, vertical = 8.dp),
+            Modifier.heightIn(min = 48.dp).padding(horizontal = 14.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             Icon(OpenBook, contentDescription = null, tint = colors.primary)
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(rule.label, style = MaterialTheme.typography.titleSmall)
-                Text(rule.note, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
-            }
+            Text(rule.label, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
             Chevron()
         }
     }

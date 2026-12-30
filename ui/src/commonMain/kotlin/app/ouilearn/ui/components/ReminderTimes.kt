@@ -13,8 +13,6 @@ package app.ouilearn.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
@@ -66,7 +64,6 @@ fun formatReminderTime(minutes: Int): String = timeOfDay(minutes)
  * Displays one or more daily reminder time chips (tap a chip to change its time, tap × to remove
  * when more than one is set) plus an Add button up to [MAX_REMINDER_TIMES].
  */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ReminderTimesRow(
     times: List<Int>,
@@ -81,16 +78,14 @@ fun ReminderTimesRow(
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
+        ChipRows {
             times.forEachIndexed { index, minutes ->
                 val formatted = formatReminderTime(minutes)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     InputChip(
                         selected = false,
                         onClick = { onEdit(index) },
+                        modifier = Modifier.chipHeight(),
                         label = { Text(formatted) },
                         leadingIcon = {
                             Icon(
@@ -113,6 +108,7 @@ fun ReminderTimesRow(
             if (times.size < MAX_REMINDER_TIMES) {
                 AssistChip(
                     onClick = onAdd,
+                    modifier = Modifier.chipHeight(),
                     label = { Text(stringResource(Res.string.reminder_add)) },
                     leadingIcon = {
                         Icon(
@@ -146,6 +142,7 @@ fun ReminderTimeDialog(
     AlertDialog(
         modifier = Modifier.arrowsMove(),
         onDismissRequest = onDismiss,
+        properties = keepsTyped(state.hour * 60 + state.minute != initialMinutes),
         title = {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(

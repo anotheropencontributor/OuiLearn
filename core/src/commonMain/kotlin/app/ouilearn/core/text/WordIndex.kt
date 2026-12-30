@@ -49,6 +49,10 @@ internal class WordIndex(
             if (word.otherForms.isEmpty() || (' ' !in word.term && '-' !in word.term)) continue
             for (form in word.otherForms.flatMap(::dictionaryForms).mapNotNull { key(it) }) if (form !in index) put(form, word)
         }
+        for ((spelling, id) in PLACES_WRITTEN_OTHERWISE) {
+            val word = byId[id] ?: continue
+            key(spelling)?.let { if (it !in index) put(it, word) }
+        }
         for ((spelling, word) in grammar) {
             val k = key(spelling, keepElided = true) ?: continue
             if (k !in this.grammar) this.grammar[k] = word
@@ -221,6 +225,13 @@ internal class WordIndex(
             .distinct()
 
     private companion object {
+        /** The islands and the rock that these places are named after, an abbreviation, and a capital with no accent. */
+        val PLACES_WRITTEN_OTHERWISE = mapOf(
+            "îles de la Madeleine" to "tp-iles-de-la-madeleine",
+            "mont Saint-Michel" to "tp-mont-saint-michel",
+            "St-Laurent" to "tp-saint-laurent",
+            "Champs-Elysées" to "tp-champs-elysees",
+        )
         val BY_LEVEL = compareBy<MarkWord>({ it.level }, { it.term.length })
         val CONTRACTIONS = mapOf("du" to "de", "des" to "de", "au" to "à", "aux" to "à")
     }

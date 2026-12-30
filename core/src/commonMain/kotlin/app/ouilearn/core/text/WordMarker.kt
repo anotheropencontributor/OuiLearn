@@ -70,6 +70,17 @@ class WordMarker(
         word in NAMES && words.listed(word).none { Articles.isName(it.term) }
     }
 
+    /** Whether token [i] is spelled like a place and is the last name of someone: « M. Laval », « Mme Paris », « Pierre Laval ». */
+    private fun isSomeone(text: String, tokens: List<Token>, i: Int): Boolean {
+        val before = tokens.getOrNull(i - 1) ?: return false
+        if (!text[tokens[i].start].isUpperCase() || words.listed(tokens[i].text).none { Articles.isName(it.term) }) return false
+        return when (text.substring(before.end, tokens[i].start).replace('\u00a0', ' ')) {
+            " " -> before.text in TITLES || (skipNames && isName(text.substring(before.start, before.end)))
+            ". " -> before.text == "m" && text[before.start] == 'M'
+            else -> false
+        }
+    }
+
     /** Every deck word there is, for what reads their meanings. */
     internal val deckWords: Collection<MarkWord> get() = words.byId.values + small.values
 
@@ -184,6 +195,7 @@ class WordMarker(
             // « Mets-en ! » agrees in Québec, but « mets-en deux dans le sac » puts some there.
             val puts = token.text == "mets-en" && i < tokens.lastIndex && joinable(text, tokens, i, 2)
             val word = if (goes || puts) null else senses.pick(text, tokens, i)?.let { senses.nameOrNot(text, tokens, i, it) }?.let { senses.withoutNames(text, token, it) }
+                ?.takeUnless { isSomeone(text, tokens, i) }
             if (word != null || '-' !in token.text) {
                 out += TextWord(token.start, token.end, token.text, word, word?.let { senses.other(text, tokens, i, it) })
             } else {
@@ -215,7 +227,7 @@ class WordMarker(
                                 // « aide-moi », « prête-moi », « visite-t-on »: before a pronoun, the verb of an order or a question.
                                 p == 0 && parts.getOrNull(1) in HYPHEN_PRONOUNS ->
                                     words.candidates(part).firstOrNull { it.isVerb() && !it.isInfinitive(part) } ?: senses.alone(part)
-                                else -> senses.alone(part)
+                                else -> senses.partOfName(part, parts.getOrNull(p - 1), text[at].isUpperCase(), senses.alone(part))
                             }
                             out += TextWord(at, at + part.length, part, meaning)
                         }
@@ -301,8 +313,9 @@ class WordMarker(
         private val NAMES = setOf(
             "paris", "bordeaux", "boston", "tours", "digne", "claire", "marc", "martin", "marie", "jean", "jeanne",
             "julien", "pierre", "rose", "roux", "forestier", "billot", "félicité", "passepartout", "lac-saint-jean", "palais-royal",
-            "racine", "avenant", "charmant", "rageuse", "violette", "cabriole", "baptiste", "cana", "suez", "fontaine", "laurent",
+            "racine", "avenant", "charmant", "rageuse", "violette", "cabriole", "baptiste", "cana", "suez", "fontaine", "laurent", "madeleine", "percé",
         )
+        private val TITLES = setOf("mme", "mlle", "madame", "mademoiselle", "monsieur")
         private val SPLIT_NEGATIONS = setOf(
             GrammarWords.PREFIX + "ne... que",
             GrammarWords.PREFIX + "ne... plus",

@@ -2192,6 +2192,39 @@ class WordMarkerTest {
             Triple("Elle habite à Saint-Laurent.", "Saint-Laurent", null),
             Triple("Elle habite à Saint-Laurent.", "Laurent", null),
             Triple("Elle habite à Laval.", "Laval", "tp-laval"),
+            Triple("L'université Laval est à Québec.", "Laval", "tp-laval"),
+            // Someone with the name of a town.
+            Triple("M. Laval est arrivé.", "Laval", null),
+            Triple("M. Champagne est arrivé.", "Champagne", null),
+            Triple("Mme Paris est arrivée.", "Paris", null),
+            Triple("Pierre Laval est arrivé.", "Laval", null),
+            // The wine and the person, though a learner gives them a capital.
+            Triple("On boit du Champagne.", "Champagne", "lx-champagne-noun"),
+            Triple("On a ouvert une bouteille de Champagne.", "Champagne", "lx-champagne-noun"),
+            Triple("Un vin de Champagne.", "Champagne", "tp-champagne"),
+            Triple("Je préfère le Bordeaux.", "Bordeaux", "lx-bordeaux-noun"),
+            Triple("Il vient de Bourgogne.", "Bourgogne", "tp-bourgogne"),
+            Triple("Ce Corse est drôle.", "Corse", "corse"),
+            Triple("Un café corse.", "corse", "corse"),
+            Triple("Le chef corse la sauce.", "corse", "lx-corser-verb"),
+            // Longer names.
+            Triple("Elle vit en Grande-Bretagne.", "Bretagne", null),
+            Triple("Elle vit en Champagne-Ardenne.", "Champagne", "tp-champagne"),
+            Triple("Elle vit en Corse-du-Sud.", "Corse", "tp-corse"),
+            Triple("Une demi-manche.", "manche", "le-la-manche"),
+            Triple("Un rocher percé par la mer.", "rocher", "lx-rocher-noun"),
+            Triple("On voit le rocher Percé.", "rocher Percé", "tp-rocher-perce"),
+            Triple("Elle habite à Percé.", "Percé", null),
+            Triple("Les monts blancs de neige.", "monts", "lx-mont-noun"),
+            // Written another way, or typed with no capital.
+            Triple("J'habite à paris.", "paris", "tp-paris"),
+            Triple("J'habite à nice.", "nice", "tp-nice"),
+            Triple("Les bords de la seine.", "seine", "tp-seine"),
+            Triple("Un t-shirt à manche longue.", "manche", "le-la-manche"),
+            Triple("Les îles de la Madeleine.", "îles de la Madeleine", "tp-iles-de-la-madeleine"),
+            Triple("Le mont Saint-Michel est beau.", "mont Saint-Michel", "tp-mont-saint-michel"),
+            Triple("Le St-Laurent est large.", "St-Laurent", "tp-saint-laurent"),
+            Triple("Sur les Champs-Elysées.", "Champs-Elysées", "tp-champs-elysees"),
         )
         assertEquals(opened, opened.map { (text, word, _) -> Triple(text, word, id(text, word)) })
     }

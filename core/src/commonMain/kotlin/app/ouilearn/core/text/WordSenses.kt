@@ -103,7 +103,8 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
      * « une montre suisse », « des japons anciens ». « Un Suisse », « le Suisse », « les Suisses », and « il est Suisse »
      * speak of people.
      * Null for a feast that is someone's name or a place, « le lac Saint-Jean », and for a person or a town with the name
-     * of a country or a river: « Maurice », « Dominique », « à Saint-Laurent ». Null too for « nice » and « seine » with no capital.
+     * of a country or a river: « Maurice », « Dominique », « à Saint-Laurent ». Null too for « nice » and « seine » with no
+     * capital, and for « Bretagne » in « la Grande-Bretagne ».
      */
     fun nameOrNot(text: String, tokens: List<Token>, i: Int, word: MarkWord): MarkWord? {
         val token = tokens[i]
@@ -112,14 +113,21 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
         // « Toussaint Louverture ».
         if (word.term in FEASTS && before != "la" && tokens.getOrNull(i + 1)?.let { text[it.start].isUpperCase() && joinable(text, tokens, i, 2) } == true) return null
         if (PEOPLE_TOO[word.term]?.let { before !in it } == true) return null
+        if (word.term == "Bretagne" && before == "grande") return null
         // « Au Havre », « du Havre »: the « Le » of the name is in « au » and « du ».
         if ((before == "au" || before == "du") && text[token.start].isUpperCase()) {
             words.lookupExpression("le ${token.text}")?.takeIf { Articles.isName(it.term) }?.let { return it }
         }
         val capital = text[token.start].isUpperCase()
         // « C'est nice », as in English, and « une seine », a fishing net, have no card.
-        if (!capital && word.term in ONLY_WITH_CAPITAL) return null
+        if (!capital && word.term in ONLY_WITH_CAPITAL && before !in BEFORE_SMALL_NAME[word.term].orEmpty()) return null
         val listed = words.listed(token.text).filter { !it.grammar }
+        // « J'habite à paris », typed with no capital, isn't about bets.
+        if (!capital) listed.firstOrNull { before in BEFORE_SMALL_NAME[it.term].orEmpty() }?.let { return it }
+        // « Un café corse » is « corse », and « il corse le plat » is « corser ».
+        if (!capital && word.term == "corser" && afterNounOrAlone(before) && !isBeforeArticle(text, tokens, i)) {
+            listed.firstOrNull { it.isAdjective() }?.let { return it }
+        }
         if (listed.size < 2) return word
         // « Un Corse » is « corse », not a form of « corser ».
         val others = listed.filterNot { Articles.isName(it.term) }
@@ -130,10 +138,31 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
             name == null -> if (Articles.isName(word.term)) other else word
             // « Champagne ! » and « Manche longue » begin with the ordinary word: the place would have its article.
             name.term in NEEDS_ARTICLE && startsSentence(text, token.start) -> other
-            before == "un" || before == "une" || before in ETRE_AUX || (before == "le" && name.term == "Suisse") -> other
+            // « Le Champagne », « du Bordeaux », « ce Corse »: the wine or the person, since the place is feminine or has no article.
+            before in MASCULINE_BEFORE && name.term in NEVER_MASCULINE -> others.firstOrNull { it.isNoun() } ?: other
+            // « Une bouteille de Champagne », but « un vin de Champagne ».
+            before == "de" && name.term in WINES && tokens.getOrNull(i - 2)?.text in GLASSES -> others.firstOrNull { it.isNoun() } ?: other
+            before == "un" || before == "une" || before in ETRE_AUX -> other
             else -> name
         }
     }
+
+    /**
+     * The same for a part of a hyphenated name, after the part [before]: « Champagne-Ardenne » and « Corse-du-Sud » are places,
+     * and « demi-manche » is not. Null for « Grande-Bretagne », which isn't « Bretagne ».
+     */
+    fun partOfName(part: String, before: String?, capital: Boolean, word: MarkWord?): MarkWord? {
+        if (word == null || (word.term == "Bretagne" && before == "grande")) return null
+        if (!capital && word.term in ONLY_WITH_CAPITAL) return null
+        val listed = words.listed(part).filter { !it.grammar && it.term.equals(part, ignoreCase = true) }
+        if (listed.none { Articles.isName(it.term) }) return word
+        return listed.firstOrNull { Articles.isName(it.term) == capital } ?: word
+    }
+
+    private fun afterNounOrAlone(before: String?): Boolean = before == null || words.candidates(before).firstOrNull()?.isNoun() == true
+
+    private fun isBeforeArticle(text: String, tokens: List<Token>, i: Int): Boolean =
+        tokens.getOrNull(i + 1)?.let { it.text in DETERMINERS && joinable(text, tokens, i, 2) } == true
 
     /**
      * « Douai », « Privas »: inside a sentence, a capital on a word that no list gives is a name, not a
@@ -660,6 +689,13 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
         private val FEASTS = setOf("Saint-Jean", "Saint-Valentin", "Toussaint")
         /** Places whose name is a word with no card when it has no capital. */
         private val ONLY_WITH_CAPITAL = setOf("Nice", "Seine")
+        /** What comes before a place that is typed with no capital, and never before the word spelled like it. */
+        private val BEFORE_SMALL_NAME = mapOf("Paris" to setOf("à"), "Nice" to setOf("à"), "Seine" to setOf("la"))
+        private val MASCULINE_BEFORE = setOf("un", "le", "du", "au", "ce")
+        /** Places that « le » never comes before, spelled like a wine, a handle, or a word for a person. */
+        private val NEVER_MASCULINE = setOf("Bordeaux", "Bourgogne", "Champagne", "Corse", "Manche", "Suisse")
+        private val WINES = setOf("Bordeaux", "Bourgogne", "Champagne")
+        private val GLASSES = setOf("verre", "verres", "bouteille", "bouteilles", "coupe", "coupes", "flûte", "flûtes")
         /** Places with an article, spelled like a word that can begin a sentence without one. */
         private val NEEDS_ARTICLE = setOf("Bourgogne", "Champagne", "Manche")
         /** Countries that are also first names, and a river that is also a town, with the words that tell them: « à la Dominique », « l'île Maurice ». */

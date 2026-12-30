@@ -389,6 +389,8 @@ internal class Expressions(private val words: WordIndex) {
         if (n == 2 && (word.term.startsWith("La ") || word.term.startsWith("Le ")) && !hasCapital(text, tokens[i + 1]) &&
             words.candidates(last).isNotEmpty()
         ) return false
+        // « Un rocher percé par la mer » is any rock with a hole, and « les monts blancs » are any white mountains.
+        if ((word.term == "rocher Percé" || (word.term == "mont Blanc" && tokens[i].text == "monts")) && !hasCapital(text, tokens[i + n - 1])) return false
         // « De plus, … » is « moreover », but « rien de plus » is « nothing more ».
         // « triste de même qu'aujourd'hui » is « just as » all the same.
         val sameAs = word.term == "de même" && tokens.getOrNull(i + n)?.text.let { it == "que" || it == "qu" }

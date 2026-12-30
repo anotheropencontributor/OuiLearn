@@ -31,7 +31,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -56,6 +55,8 @@ import app.ouilearn.ui.components.Ask
 import app.ouilearn.ui.components.CardTags
 import app.ouilearn.ui.components.CentredLine
 import app.ouilearn.ui.components.ComeInWith
+import app.ouilearn.ui.components.EndButton
+import app.ouilearn.ui.components.EndLinks
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.FoldHalves
 import app.ouilearn.ui.components.FrenchText
@@ -85,10 +86,10 @@ import app.ouilearn.ui.phrases.title
 import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_listen
+import app.ouilearn.ui.res.action_next
 import app.ouilearn.ui.res.key_space
 import app.ouilearn.ui.res.practice_situations
 import app.ouilearn.ui.res.practise_hint
-import app.ouilearn.ui.res.practise_next
 import app.ouilearn.ui.res.practise_open
 import app.ouilearn.ui.res.practise_question
 import app.ouilearn.ui.res.practise_register_formal
@@ -294,12 +295,13 @@ private fun SituationAnswers(d: Drill, vm: PractiseViewModel, onOpenSituation: (
                 }
             }
         }
-        Button(onClick = vm::next, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-            Text(stringResource(Res.string.practise_next))
-            NextKeyHint(Modifier.padding(start = 10.dp))
-        }
-        TextButton(onClick = { onOpenSituation(d.situation.id) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-            Text(stringResource(Res.string.practise_open), textAlign = TextAlign.Center)
+        // As the ways on at the end of a round, with as much room above the pair as the page has under it.
+        Column(Modifier.padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            EndButton(vm::next) {
+                Text(stringResource(Res.string.action_next))
+                NextKeyHint(Modifier.padding(start = 10.dp))
+            }
+            EndLinks(stringResource(Res.string.practise_open) to { onOpenSituation(d.situation.id) })
         }
         return
     }

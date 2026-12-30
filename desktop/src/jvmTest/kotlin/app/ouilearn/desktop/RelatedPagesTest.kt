@@ -305,8 +305,8 @@ class RelatedPagesTest : RoundTests() {
         press("Show expressions")
         waitForIdle()
         // It is under a list that can be longer than the window.
-        onAllNodesWithText("Next situation").onFirst().performScrollTo()
-        press("Next situation")
+        onAllNodesWithText("Next").onFirst().performScrollTo()
+        press("Next")
         waitForIdle()
         assertFalse(shows("Thanking, and replying to thanks"), texts().toString())
     }
@@ -315,11 +315,11 @@ class RelatedPagesTest : RoundTests() {
     @Test
     fun whatWouldYouSayLeadsToTheSituation() = play(page(PractiseRoute("thank"))) {
         waitFor("Show expressions")
-        assertFalse(shows("Open this situation"))
+        assertFalse(shows("Learn these expressions"))
         press("Show expressions")
         waitForIdle()
-        onAllNodesWithText("Open this situation").onFirst().performScrollTo()
-        press("Open this situation")
+        onAllNodesWithText("Learn these expressions").onFirst().performScrollTo()
+        press("Learn these expressions")
         assertEquals(SituationRoute("thank"), routes.single())
     }
 

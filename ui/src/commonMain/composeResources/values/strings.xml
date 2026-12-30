@@ -1408,9 +1408,8 @@
     <string name="practise_register_literary">a literary way</string>
     <string name="practise_register_technical">a technical way</string>
     <string name="practise_reveal">Show expressions</string>
-    <string name="practise_next">Next situation</string>
     <string name="practise_hint">Say your answer out loud before you look.</string>
-    <string name="practise_open">Open this situation</string>
+    <string name="practise_open">Learn these expressions</string>
 
     <string name="report_title">Report a problem with this card</string>
     <string name="report_comment">What should it say? (optional)</string>

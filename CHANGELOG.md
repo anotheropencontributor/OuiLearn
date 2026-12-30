@@ -77,7 +77,7 @@ This version adds more than 400 cards and brings new cards in an order put toget
 
 - **Le or la?** suits your level better. From B1, a round has fewer of the easiest nouns, and **Endings only** starts with the endings that mislead most. Nouns you missed still come back first.
 - The mix in **Common mistakes** and the situations in **What would you say?** are now near your level. You can still open any of them from its list.
-- After the answers in **What would you say?**, **Open this situation** leads to its page, where you can add its expressions to your cards.
+- After the answers in **What would you say?**, **Learn these expressions** leads to the situation's page, where you can add them to your cards.
 - From B1, the gaps in **Expressions**, **Constructions**, and **Linking words** start typed. They used to start typed from B2. If you chose how to answer them, that stays. A wrong choice there is less often a phrase that could be right too.
 - In **Conjugation**, the verb written out on the first page from B1 is an irregular one near your level, such as « résoudre » or « craindre ».
 

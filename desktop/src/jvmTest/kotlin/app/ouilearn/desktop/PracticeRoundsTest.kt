@@ -745,8 +745,8 @@ class PracticeRoundsTest : RoundTests() {
                 press("Show expressions")
                 waitForIdle()
                 // Under forty expressions at the most.
-                onNodeWithText("Next situation").performScrollTo()
-                press("Next situation")
+                onNodeWithText("Next").performScrollTo()
+                press("Next")
                 waitForIdle()
             }
             assertEquals("Saying hello", asked.first())

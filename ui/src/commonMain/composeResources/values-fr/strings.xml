@@ -1415,9 +1415,8 @@
     <string name="practise_register_literary">une tournure littéraire</string>
     <string name="practise_register_technical">une tournure technique</string>
     <string name="practise_reveal">Voir les expressions</string>
-    <string name="practise_next">Situation suivante</string>
     <string name="practise_hint">Dites votre réponse à voix haute avant de regarder.</string>
-    <string name="practise_open">Ouvrir cette situation</string>
+    <string name="practise_open">Apprendre ces expressions</string>
 
     <string name="report_title">Signaler un problème sur cette carte</string>
     <string name="report_comment">Que faudrait-il changer ? (facultatif)</string>

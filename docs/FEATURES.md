@@ -484,7 +484,7 @@ The tab's first page (`BrowseScreen`) has the way into the search, four counts o
 
 - The counts come from `StatsRepository.wordCounts`, one query. Each opens the word list on the filter in `WordGroup`, and `BrowseSortTest` checks that the list holds as many words as the count.
 - **Still slipping** shows the first of Progress's hardest words: six as buttons on a phone, or eight with their meanings on a wide page.
-- Situations (`SituationsScreen` in `ui/phrasebook`) are grouped into folders (`groups` in `situations.json`, and each situation's `group`), shown collapsed. Each situation lists its entries from their `uses` field, sorted from formal to casual. The drill above the folders asks for a register. It picks a situation with at least two expressions at the learner's level or the one below, and a register that one of those has. None comes back before the others have had their turn. Opened from a situation, it starts with that one. Under the answers, **Open this situation** leads to its page.
+- Situations (`SituationsScreen` in `ui/phrasebook`) are grouped into folders (`groups` in `situations.json`, and each situation's `group`), shown collapsed. Each situation lists its entries from their `uses` field, sorted from formal to casual. The drill above the folders asks for a register. It picks a situation with at least two expressions at the learner's level or the one below, and a register that one of those has. None comes back before the others have had their turn. Opened from a situation, it starts with that one. Under the answers, **Learn these expressions** leads to its page.
 
 #### The word list
 

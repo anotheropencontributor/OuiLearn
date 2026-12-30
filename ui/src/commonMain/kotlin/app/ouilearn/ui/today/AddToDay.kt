@@ -11,9 +11,10 @@
 
 package app.ouilearn.ui.today
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -38,6 +39,7 @@ import app.ouilearn.data.DataServices
 import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.appContainer
+import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.res.Res
@@ -65,7 +67,7 @@ fun AddToDay(tile: TodayTile, kind: RoutineKind, modifier: Modifier = Modifier) 
     val items = s.routine.items
     val toRoutine = !s.routine.enabled || items.none { it.kind == kind } && items.size < Routine.MAX_ITEMS
     if (!toToday && !toRoutine) return
-    FlowRow(modifier, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+    FlowRow(modifier.fillMaxWidth().bleed(ADD_INSET)) {
         if (toToday) AddButton(stringResource(Res.string.notes_add_tile)) {
             data.scope.launch {
                 val before = data.addTile(tile, wide)
@@ -90,12 +92,15 @@ private fun AddButton(label: String, onClick: () -> Unit) {
         if (keys?.byKeys == true) focus.moveFocus(FocusDirection.Next)
         onClick()
     }
-    TextButton(onClick = press, modifier = Modifier.heightIn(min = 48.dp), shapes = pressShapes()) {
+    TextButton(onClick = press, modifier = Modifier.heightIn(min = 48.dp), shapes = pressShapes(), contentPadding = PaddingValues(horizontal = ADD_INSET)) {
         Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(18.dp))
-        Spacer(Modifier.width(Spacing.s))
+        Spacer(Modifier.width(Spacing.xs))
         Text(label)
     }
 }
+
+/** Little enough for both buttons to stand in one row on a phone. */
+private val ADD_INSET = 10.dp
 
 /**
  * Puts [tile] after the tiles that Today shows, which become the learner's own. A [wide] window shows more

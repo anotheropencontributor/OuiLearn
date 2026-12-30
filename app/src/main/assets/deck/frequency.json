@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 89,
+ "version": 90,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Adapted from Lexique 4.15 (New, Pallier et al.; frequencies and genders) and from English and French Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen; glosses, examples, synonyms, and opposites), with corrections and additions by OuiLearn, among them many examples. See docs/LICENSING.md.",
  "entries": [
@@ -502342,7 +502342,8 @@
     "chips",
     "crisps",
     "potato crisp"
-   ]
+   ],
+   "notes": "Mostly in the plural: des croustilles. « Chips » is said in Québec too."
   },
   {
    "id": "lx-debouche-noun",

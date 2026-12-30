@@ -3908,6 +3908,7 @@ WARNING_NOTES = {
 # Notes on one card of a word that has several, such as the adjective « marron » beside the noun.
 CARD_NOTES = {
     ("das", "nom"): "Short for « débit d'absorption spécifique ».",
+    ("croustille", "nom"): "Mostly in the plural: des croustilles. « Chips » is said in Québec too.",
     ("bogue", "nom"): "« Un bogue » is a bug in a computer or a program.",
     ("hébreu", "nom"): "The adjective has no feminine of its own. French uses « hébraïque » instead: la langue hébraïque.",
     ("crêpe", "nom"): "« Le crêpe » is a light fabric with a crinkled surface.",

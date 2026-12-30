@@ -2141,6 +2141,23 @@ class WordMarkerTest {
         .map { File(it, "app/src/main/assets/deck") }
         .first { File(it, "lessons.json").isFile }
 
+    /** « Bienvenue » answers « merci » in Québec, and « t'sé » is « tsé » with another spelling. */
+    @Test
+    fun aReplyToThanksAndTheOtherSpellingOfTseOpenTheirCards() {
+        val marker = bundledMarker()
+        fun opens(text: String, surface: String) = marker.tappable(text).filter { text.substring(it.start, it.end) == surface }.map { it.word?.id }
+        for (reply in listOf("— Merci ! — Bienvenue !", "Merci beaucoup. Bienvenue !", "Merci, madame.\n– Bienvenue.")) {
+            assertEquals(listOf("bienvenue-qc"), opens(reply, "Bienvenue"), reply)
+        }
+        for (welcome in listOf("Bienvenue !", "Merci. Bienvenue à bord !", "Merci et bienvenue !", "Bonjour ! Bienvenue !")) {
+            val word = if ("Bienvenue" in welcome) "Bienvenue" else "bienvenue"
+            assertTrue(opens(welcome, word).single() != "bienvenue-qc", welcome)
+        }
+        assertEquals(listOf("qc-tse"), opens("C'est long, t'sé.", "t'sé"))
+        assertEquals(listOf("qc-tse"), opens("C'est long, t’sé.", "t’sé"))
+        assertEquals(listOf("qc-tse"), opens("C'est long, tsé.", "tsé"))
+    }
+
     private fun bundledMarker(exceptions: List<TapException> = TAP_EXCEPTIONS, topics: Boolean = false): WordMarker {
         val deckDir = deckDir()
         val words = (listOf("core.json", "frequency.json") + if (topics) listOf("topics.json") else emptyList()).flatMap { name ->

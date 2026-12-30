@@ -12,8 +12,10 @@
 package app.ouilearn.desktop
 
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToIndexAction
@@ -52,6 +54,34 @@ class CultureTest {
             waitFor("See all")
             click("See all")
             waitFor("How people live")
+        }
+    }
+
+    /** The rows under the bar keep to its edge at every moment of its opening and closing, and never lie over it. */
+    @Test
+    fun theRowsUnderTheBarMoveWithIt() = withApp(animations = true) { app ->
+        runDesktopComposeUiTest(width = 1366, height = 768) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Learn")
+            click("Reading")
+            waitFor(BAR)
+            mainClock.advanceTimeBy(2_000)
+            waitForIdle()
+            val bar = hasText("Culture") and SemanticsMatcher.keyIsDefined(SemanticsProperties.StateDescription)
+            fun top() = onAllNodes(hasText("Your texts")).onFirst().fetchSemanticsNode().boundsInRoot.top
+            fun inBar() = onAllNodes(hasText("Show answer") or hasText("See all")).fetchSemanticsNodes().filter { it.boundsInRoot.height > 0 }.maxOfOrNull { it.boundsInRoot.bottom } ?: 0f
+            mainClock.autoAdvance = false
+            for (open in listOf(true, false)) {
+                val before = top()
+                onAllNodes(bar).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+                waitUntil("the fold is saved", timeoutMillis = 30_000) { settings(app).cultureOpen == open }
+                repeat(60) {
+                    mainClock.advanceTimeByFrame()
+                    assertTrue(inBar() <= top(), "frame $it, ${inBar()} is under ${top()}")
+                }
+                assertTrue(if (open) top() > before else top() < before)
+            }
+            mainClock.autoAdvance = true
         }
     }
 
@@ -98,7 +128,7 @@ class CultureTest {
         waitForIdle()
     }
 
-    private fun withApp(test: (DesktopApp) -> Unit) = withDesktopApp({ pastSetup(it).copy(firstDays = false) }, test = test)
+    private fun withApp(animations: Boolean = false, test: (DesktopApp) -> Unit) = withDesktopApp({ pastSetup(it).copy(firstDays = false, animations = animations) }, test = test)
 
     private companion object {
         const val BAR = "and a joke"

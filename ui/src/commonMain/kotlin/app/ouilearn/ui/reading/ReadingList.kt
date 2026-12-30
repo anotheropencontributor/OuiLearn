@@ -61,16 +61,19 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.Placeable
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -204,9 +207,11 @@ import app.ouilearn.ui.res.sidebar_search
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
 import app.ouilearn.ui.today.knownWhy
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -332,7 +337,15 @@ fun ReadingList(onSearch: () -> Unit, onOpen: (String) -> Unit, contentPadding: 
             ScrollToTopOnReselect(listState)
             // A filter or a level moves the texts that stay and fades the rest, as in Browse, rather
             // than swapping the whole list in one frame.
-            val motion = rememberRowMotion()
+            var barHeight by remember { mutableIntStateOf(0) }
+            var barMoves by remember { mutableStateOf(false) }
+            LaunchedEffect(Unit) {
+                snapshotFlow { barHeight }.collectLatest {
+                    delay(BAR_SETTLES_MS)
+                    barMoves = false
+                }
+            }
+            val motion = rememberRowMotion()?.let { if (barMoves) it.riding else it }
             LazyGridScrollCueBox(
                 state = listState,
                 fadeColor = MaterialTheme.colorScheme.background,
@@ -383,7 +396,10 @@ fun ReadingList(onSearch: () -> Unit, onOpen: (String) -> Unit, contentPadding: 
                         }
                     }
                     if (browsing && onCulture != null) {
-                        item(key = CULTURE_ROW, span = FullLine) { CulturePart(culture, jokes, ui.cultureOpen, vm::openCulture, onOpen, onCulture, moving(motion)) }
+                        item(key = CULTURE_ROW, span = FullLine) { CulturePart(culture, jokes, ui.cultureOpen, vm::openCulture, onOpen, onCulture, moving(motion).onSizeChanged {
+                            if (barHeight != 0) barMoves = true
+                            barHeight = it.height
+                        }) }
                     }
                     if (browsing && (own.isNotEmpty() || onAdd != null)) {
                         item(key = OWN_ROW, span = FullLine) { OwnHeader(ui.own.isEmpty(), onAdd, moving(motion)) }
@@ -414,6 +430,9 @@ private const val UNFINISHED_ROWS = 2
 /** The narrowest a text's card gets in the grid on a wide layout. */
 private val CARD_MIN_WIDTH = 300.dp
 private val CARD_GAP = 12.dp
+
+/** Once the bar about culture has kept its height this long, it is done opening or closing. */
+private const val BAR_SETTLES_MS = 100L
 
 /** From this width the filters stay open in a column beside the texts. */
 private val SIDE_FILTERS_FROM = 960.dp

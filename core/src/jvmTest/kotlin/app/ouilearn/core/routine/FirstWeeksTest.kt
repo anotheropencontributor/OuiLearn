@@ -19,6 +19,7 @@ import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.lessons.NextStep
 import app.ouilearn.core.reading.Reading
 import app.ouilearn.core.reading.ReadingLibrary
+import app.ouilearn.core.reading.ReadingText
 import app.ouilearn.core.text.VerbTense
 import java.io.File
 import java.time.LocalDate
@@ -93,7 +94,10 @@ class FirstWeeksTest {
     fun oneTextAWeekIsAboutCulture() {
         for (level in Level.entries - Level.C1 - Level.C2) for (region in listOf(Region.France, Region.Quebec)) {
             val perWeek = plan(level, region = region).weeks.map { week -> week.items.filter { it.kind == RoutineKind.NamedText }.map { item -> texts.single { it.id == item.of } } }
-            assertTrue(perWeek.all { week -> week.last().culture != null && ReadingLibrary.suits(week.last(), region) }, "$level, $region")
+            // The first text a beginner is asked to read is one of the shortest.
+            val (easy, withCulture) = if (level == Level.A1) perWeek.take(1) to perWeek.drop(1) else emptyList<List<ReadingText>>() to perWeek
+            assertTrue(easy.flatten().all { it.culture == null && it.minutes <= 1 }, "$level, $region")
+            assertTrue(withCulture.all { week -> week.last().culture != null && ReadingLibrary.suits(week.last(), region) }, "$level, $region")
         }
     }
 

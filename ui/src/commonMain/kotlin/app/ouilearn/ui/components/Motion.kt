@@ -250,7 +250,10 @@ fun Modifier.easesHeight(): Modifier =
  * How the rows of a list make room for one another: those that stay slide to their new places, new ones
  * fade in once those that go have faded away, so no two texts lie over each other.
  */
-class RowMotion internal constructor(internal val comes: FiniteAnimationSpec<Float>, internal val goes: FiniteAnimationSpec<Float>, internal val moves: FiniteAnimationSpec<IntOffset>)
+class RowMotion internal constructor(internal val comes: FiniteAnimationSpec<Float>, internal val goes: FiniteAnimationSpec<Float>, internal val moves: FiniteAnimationSpec<IntOffset>?) {
+    /** For rows under one whose height is changing: they keep to its edge, where a slide of their own would lag behind and lie over it. */
+    internal val riding: RowMotion by lazy { RowMotion(comes, goes, null) }
+}
 
 /** The [RowMotion] at the learner's animation speed, or null with animations off. */
 @Composable

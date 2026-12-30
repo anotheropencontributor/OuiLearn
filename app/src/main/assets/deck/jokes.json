@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "jokes": [
   {
    "id": "terieur",
@@ -332,7 +332,7 @@
    "ask_en": "What's green and moves underwater?",
    "answer": "Un chou marin.",
    "answer_en": "A sea cabbage.",
-   "why": "« Un chou » is a cabbage, and « chou marin » sounds like « sous-marin », a submarine."
+   "why": "« Un chou » is a cabbage, and « chou marin » sounds almost like « sous-marin », a submarine."
   },
   {
    "id": "dindon",

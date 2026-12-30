@@ -469,8 +469,8 @@ Each has its title, its author, and its number of words. Some name the topics th
 - `culture-fete-musique` | La Fête de la musique | OuiLearn | 140 | France | about culture | goes with leisure
 - `culture-apero` | L'apéro | OuiLearn | 140 | France | about culture | goes with food, people
 - `culture-carnaval` | Le Bonhomme a froid ? | OuiLearn | 140 | Québec | about culture | goes with weather, leisure
-- `culture-cine-cadeau` | Ciné-cadeau | OuiLearn | 140 | Québec | about culture | goes with leisure
 - `culture-petit-nicolas` | Le Petit Nicolas | OuiLearn | 140 | France | about culture | goes with education
+- `culture-cine-cadeau` | Ciné-cadeau | OuiLearn | 140 | Québec | about culture | goes with leisure
 - `culture-soiree-hockey` | La Soirée du hockey | OuiLearn | 150 | Québec | about culture | goes with leisure
 - `renart-anguilles-simple` | Renart et les anguilles | Anonyme, retold | 150 | goes with animals, food
 - `culture-bise` | Combien de bises ? | OuiLearn | 150 | France | about culture | goes with people, daily
@@ -478,10 +478,10 @@ Each has its title, its author, and its number of words. Some name the topics th
 - `culture-petanque` | Une partie de pétanque | OuiLearn | 160 | France | about culture | goes with leisure, town
 - `petits-poissons-simple` | Les petits poissons | Comtesse de Ségur, retold | 160 | goes with animals, food, emotions
 - `culture-arena` | Samedi matin à l'aréna | OuiLearn | 160 | Québec | about culture | goes with leisure, weather
-- `culture-asterix` | Astérix | OuiLearn | 160 | France | about culture | goes with leisure
 - `culture-guerre-tuques` | La Guerre des tuques | OuiLearn | 160 | Québec | about culture | goes with weather
 - `souhaits-ridicules-simple` | Les souhaits ridicules | Charles Perrault, retold | 170
 - `cadichon-simple` | Cadichon au marché | Comtesse de Ségur, retold | 170 | goes with animals, food, shopping
+- `culture-asterix` | Astérix | OuiLearn | 170 | France | about culture | goes with leisure
 - `hugo-est-malade` | Hugo est malade | OuiLearn | 180 | France | goes with health
 - `chandail-trop-petit` | Le chandail trop petit | OuiLearn | 190 | Québec | goes with shopping, money
 - `belle-bois-dormant-simple` | La Belle au bois dormant | Charles Perrault, retold | 190
@@ -496,10 +496,10 @@ Each has its title, its author, and its number of words. Some name the topics th
 ### B1 texts
 
 - `loup-agneau-simple` | Le loup et l'agneau | Jean de La Fontaine, retold | 140 | goes with animals, law
+- `culture-petit-papa-noel` | Petit Papa Noël | OuiLearn | 160 | France | about culture | goes with dates
 - `culture-passe-partout` | Passe-Partout | OuiLearn | 160 | Québec | about culture | goes with education
 - `chene-roseau-simple` | Le chêne et le roseau | Jean de La Fontaine, retold | 160 | goes with environment, weather
 - `cite-des-dames-simple` | La Cité des dames | Christine de Pizan, retold | 160 | goes with politics
-- `culture-petit-papa-noel` | Petit Papa Noël | OuiLearn | 160 | France | about culture | goes with dates
 - `voitures-centre-ville` | Faut-il interdire les voitures en centre-ville ? | OuiLearn | 160 | France | goes with town, environment
 - `culture-chrysanthemes` | Les mauvaises fleurs | OuiLearn | 180 | France | about culture | goes with dates, people
 - `culture-petite-vie` | La Petite Vie | OuiLearn | 170 | Québec | about culture | goes with people
@@ -508,11 +508,11 @@ Each has its title, its author, and its number of words. Some name the topics th
 - `loup-chien-simple` | Le loup et le chien | Jean de La Fontaine, retold | 200 | goes with animals
 - `culture-pause-midi` | La pause de midi | OuiLearn | 190 | France | about culture | goes with work, food
 - `chevre-seguin-simple` | La chèvre de monsieur Seguin | Alphonse Daudet, retold | 200 | goes with animals
-- `premier-juillet` | Le 1er juillet, jour du déménagement | OuiLearn | 200 | Québec | about culture | goes with housing, town
 - `culture-reveillon` | Le réveillon | OuiLearn | 200 | Québec | about culture | goes with food, dates
-- `culture-grande-vadrouille` | La Grande Vadrouille | OuiLearn | 200 | France | about culture | goes with leisure
+- `premier-juillet` | Le 1er juillet, jour du déménagement | OuiLearn | 200 | Québec | about culture | goes with housing, town
 - `bisclavret-simple` | Bisclavret | Marie de France, retold | 210 | goes with emotions, animals
 - `culture-petit-prince` | Le Petit Prince | OuiLearn | 210 | France | about culture | goes with travel
+- `culture-grande-vadrouille` | La Grande Vadrouille | OuiLearn | 210 | France | about culture | goes with leisure
 - `chat-botte-simple` | Le Chat botté | Charles Perrault, retold | 220 | goes with animals
 - `eveque-chandeliers-simple` | Les chandeliers de l'évêque | Victor Hugo, retold | 220 | goes with law
 - `ourson-simple` | Ourson | Comtesse de Ségur, retold | 220

@@ -87,7 +87,7 @@ JOKES = [
      "Être dans le pétrin.", "To be in a mess.",
      "« Le pétrin » is the trough where a baker kneads dough. « Être dans le pétrin » is to be in trouble."),
     ("sous-marin", "B1", "Qu'est-ce qui est vert et qui se déplace sous l'eau ?", "What's green and moves underwater?",
-     "Un chou marin.", "A sea cabbage.", "« Un chou » is a cabbage, and « chou marin » sounds like « sous-marin », a submarine."),
+     "Un chou marin.", "A sea cabbage.", "« Un chou » is a cabbage, and « chou marin » sounds almost like « sous-marin », a submarine."),
 ]
 
 TWISTERS = [

@@ -41,8 +41,9 @@ class FirstWeeks(
     fun startingOn(today: Long, name: String, about: List<String>): Course {
         val lessons = lessonsInOrder().iterator()
         val practices = practice()
-        val culture = culture().take(WEEKS).toList()
-        val texts = textsInOrder(culture).iterator()
+        val aboutCulture = culture().take(days().sumOf { week -> week.count { it == CULTURE } }).toList()
+        val culture = aboutCulture.iterator()
+        val texts = textsInOrder(aboutCulture).iterator()
         return Course(
             name,
             days().mapIndexed { week, days ->
@@ -54,7 +55,7 @@ class FirstWeeks(
                     when (what) {
                         LESSON -> lessons.nextOrNull()?.let { RoutineItem(RoutineKind.NamedLesson, of = it, days = day) }
                         TEXT -> texts.nextOrNull()?.let { RoutineItem(RoutineKind.NamedText, of = it, days = day) }
-                        CULTURE -> (culture.getOrNull(week) ?: texts.nextOrNull())?.let { RoutineItem(RoutineKind.NamedText, of = it, days = day) }
+                        CULTURE -> (culture.nextOrNull() ?: texts.nextOrNull())?.let { RoutineItem(RoutineKind.NamedText, of = it, days = day) }
                         PRACTICE -> practice
                         else -> null
                     }
@@ -66,8 +67,16 @@ class FirstWeeks(
 
     private fun Iterator<String>.nextOrNull(): String? = if (hasNext()) next() else null
 
-    /** What each day of the two weeks adds to the cards. One text a week is about culture. Grammar comes first for a beginner. From B2 on, more of what is new is in the texts. */
-    private fun days(): List<String> = if (level < Level.B2) listOf("LPLPLC-", "LPLTLPC") else listOf("TPLPCL-", "TPLTPLC")
+    /**
+     * What each day of the two weeks adds to the cards. Grammar comes first below B2. From B2 on, more of what is
+     * new is in the texts. One text a week is about culture, but at A1 the first week keeps its very short text,
+     * half as long as those about culture.
+     */
+    private fun days(): List<String> = when {
+        level == Level.A1 -> listOf("LPLPLT-", "LPLTLPC")
+        level < Level.B2 -> listOf("LPLPLC-", "LPLTLPC")
+        else -> listOf("TPLPCL-", "TPLTPLC")
+    }
 
     /** The practice of each week, a kind for each so that neither gets dull. */
     private fun practice(): List<RoutineItem> = when (level) {
@@ -120,7 +129,6 @@ class FirstWeeks(
         const val PRACTICE = 'P'
         const val TEXT = 'T'
         const val CULTURE = 'C'
-        const val WEEKS = 2
 
         /** Right answers for a day of practice, which is a few minutes. */
         const val ANSWERS = 10

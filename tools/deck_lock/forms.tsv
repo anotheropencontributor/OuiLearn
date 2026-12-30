@@ -5835,6 +5835,7 @@ méthode
 méthodes	lx-methode-noun
 métier	
 métiers	lx-metier-noun
+métis	
 métro	
 météo	
 mêle	lx-meler-verb
@@ -5844,6 +5845,7 @@ même	lx-meme-adv lx-meme-adj *
 mêmes	lx-meme-adj *
 mûres	lx-mur-adj mure-blackberry
 mœurs	
+nacelle	
 nage	lx-nage-noun lx-nager-verb
 nageait	lx-nager-verb
 nager	
@@ -7649,6 +7651,7 @@ reluire
 reluisaient	lx-reluire-verb
 reluisantes	lx-reluisant-adj
 relut	lx-relire-verb
+relève	lx-relever-verb releve-relief
 remarié	lx-remarier-verb
 remarqua	lx-remarquer-verb
 remarquable	
@@ -7885,6 +7888,7 @@ retour
 retourna	lx-retourner-verb
 retournait	lx-retourner-verb
 retourne	lx-retourner-verb
+retournent	lx-retourner-verb
 retourner	
 retournez	lx-retourner-verb
 retourné	lx-retourner-verb
@@ -9166,7 +9170,6 @@ tiré	lx-tirer-verb
 tirée	lx-tirer-verb
 tirées	lx-tirer-verb
 tirés	lx-tirer-verb
-tissu	
 titre	lx-titre-noun lx-titrer-verb
 titres	lx-titre-noun lx-titrer-verb
 tiède	
@@ -9909,7 +9912,6 @@ zéro
 échauffera	lx-echauffer-verb
 échec	
 échecs	lx-echec-noun
-échelle	
 échelles	lx-echelle-noun
 écho	
 échoir	
@@ -9937,7 +9939,6 @@ zéro
 économistes	lx-economiste-noun
 écorche	lx-ecorcher-verb
 écorcher	
-écossais	
 écouta	lx-ecouter-verb
 écoutaient	lx-ecouter-verb
 écoutais	lx-ecouter-verb

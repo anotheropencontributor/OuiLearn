@@ -454,6 +454,22 @@ class KeyboardWayTest {
         assertTrue(shows("Show answer"))
     }
 
+    /** The keys gave the tile its frame, so the click made on the page in between has no say. */
+    @Test
+    fun aFrameThatComesBackAfterAClickKeepsEnter() = inApp {
+        waitFor("Conjugation")
+        tabTo("Conjugation")
+        press(Key.Enter)
+        waitFor("The A1 tenses")
+        waitFor("Start")
+        clickAt(860f, 890f)
+        escape()
+        waitUntilFocused("Conjugation")
+        press(Key.Enter)
+        waitUntil("the tile's page or the cards", timeoutMillis = 30_000) { shows("Look one up") || shows("Show answer") }
+        assertTrue(shows("Look one up"), "Enter opens what has the frame")
+    }
+
     @Test
     fun enterStartsTheCardsAfterAClickOnToday() = inApp {
         waitFor("Conjugation")

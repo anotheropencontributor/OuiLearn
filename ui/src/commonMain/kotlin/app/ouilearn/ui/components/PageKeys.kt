@@ -184,7 +184,7 @@ class PageKeys {
      */
     private var fromClick = false
 
-    /** Something was given the focus for the keyboard, though a click asked for it, and keeps Space and Enter. */
+    /** Something was given the focus for the keyboard, though a click came before, and keeps Space and Enter. */
     internal fun focusGiven() {
         fromClick = false
     }

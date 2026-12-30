@@ -111,7 +111,7 @@ internal fun FocusComesBack(kept: KeptFocus, keys: PageKeys? = LocalPageKeys.cur
     LaunchedEffect(kept) {
         if (keys?.byKeys != true) return@LaunchedEffect
         val before = keys.presses
-        kept.giveBack { keys.presses == before }
+        if (kept.giveBack { keys.presses == before } && keys.presses == before) keys.focusGiven()
         kept.forget()
     }
 }

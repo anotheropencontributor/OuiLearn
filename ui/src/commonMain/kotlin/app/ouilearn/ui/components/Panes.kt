@@ -69,15 +69,14 @@ class Panes internal constructor(private val scope: CoroutineScope, private val 
         scope.launch {
             // What was pressed can have put another page there.
             repeat(2) { withFrameNanos {} }
-            val _ = page.takeFocus()
+            if (page.takeFocus()) keys?.focusGiven()
         }
     }
 
     internal fun toList() {
         lastInPage = false
         scope.launch {
-            if (row.giveBack(tries = 3) || openRow.takeFocus()) return@launch
-            val _ = list.takeFocus()
+            if (row.giveBack(tries = 3) || openRow.takeFocus() || list.takeFocus()) keys?.focusGiven()
         }
     }
 }

@@ -49,6 +49,9 @@ import app.ouilearn.ui.components.SquareTiles
 import app.ouilearn.ui.components.Tile
 import app.ouilearn.ui.phrasebook.LearnSection
 import app.ouilearn.ui.phrasebook.learnTab
+import app.ouilearn.ui.platform.LocalOpenDialog
+import java.io.File
+import java.nio.file.Files
 import kotlin.math.abs
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -100,6 +103,34 @@ class LearnSectionsTest {
             click("Learn")
             waitForSelected("Lessons")
         }
+    }
+
+    /** Setup after a reset can restore one too, in the same window where a section was picked before. */
+    @Test
+    fun learnOpensOnTheSectionOfABackupRestoredAfterAReset() = withDesktopApp({ pastSetup(it) }) { app ->
+        val backup = File(Files.createTempDirectory("ouilearn-backup").toFile(), "mine.ouilearn")
+        runBlocking {
+            app.container.settings.update { it.copy(learnSection = "Lessons") }
+            app.container.backups.export(backup.path, null)
+        }
+        runDesktopComposeUiTest(width = 412, height = 900) {
+            setContent { CompositionLocalProvider(LocalOpenDialog provides { backup.path }) { Screens(app, launch = null, onLaunchHandled = {}) } }
+            click("Learn")
+            click("Reading")
+            waitForSelected("Reading")
+            click("Settings")
+            click("Backups and data")
+            waitFor("Reset OuiLearn")
+            onNode(hasText("Reset OuiLearn") and hasClickAction()).performScrollTo().performClick()
+            click("I understand this can’t be undone")
+            click("Erase everything")
+            waitFor("I have a backup")
+            assertEquals(null, runBlocking { app.container.settings.current() }.learnSection)
+            click("I have a backup")
+            click("Learn")
+            waitForSelected("Lessons")
+        }
+        backup.parentFile.deleteRecursively()
     }
 
     @Test

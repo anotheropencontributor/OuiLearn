@@ -728,7 +728,6 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
             onTutorial = { nav.showTab(TAB_TODAY) },
             onMoved = { nav.open(MovedRoute(again = true)) },
             onResetDone = {
-                tabs.onLearnTab(LearnSection.entries.first().ordinal)
                 openNotes?.forget()
                 nav.restart()
             },

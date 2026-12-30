@@ -499,6 +499,8 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         override fun finishSetup() = nav.navigate(TodayRoute) { popUpTo<OnboardingRoute> { inclusive = true } }
 
         override fun restart() {
+            // A backup restored in setup brings its own section.
+            pickedLearnTab = null
             tabs.forEach { nav.clearBackStack(it.route) }
             nav.navigate(OnboardingRoute) {
                 popUpTo(nav.graph.id) { inclusive = true }

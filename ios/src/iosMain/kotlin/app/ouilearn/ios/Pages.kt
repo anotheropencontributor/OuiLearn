@@ -377,7 +377,11 @@ class Page internal constructor(
             pages.deliver()
         }
 
-        override fun restart() = pages.host?.restart() ?: Unit
+        override fun restart() {
+            // A backup restored in setup brings its own section.
+            pages.pickedLearnTab = null
+            pages.host?.restart()
+        }
     }
 
     /** The page's view controller, made the first time Swift asks for it. */
@@ -512,7 +516,7 @@ class Pages internal constructor(private val services: IosContainer) {
     internal var host: PageHost? = null
     private val scope = MainScope()
     /** The section of Learn picked since the app opened. Before that it is the stored one, which is still being read when this is made. */
-    private var pickedLearnTab by mutableStateOf<Int?>(null)
+    internal var pickedLearnTab by mutableStateOf<Int?>(null)
     internal var settingsResetTick by mutableIntStateOf(0)
     internal var settingsFolder by mutableStateOf<String?>(null)
     private val tilesMoving = mutableStateOf(false)

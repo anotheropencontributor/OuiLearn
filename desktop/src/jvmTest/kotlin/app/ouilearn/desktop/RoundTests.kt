@@ -111,9 +111,9 @@ abstract class RoundTests {
         press(button)
     }
 
-    /** A text from the decks and the same text on a page, in one form: pages have typographic quotes and their own spaces. */
+    /** A text from the decks and the same text on a page, in one form: pages have typographic quotes, their own spaces, and a slash for a comma after ? or !. */
     protected fun plain(text: String) =
-        Punctuation.typographic(text).filter { it.category != CharCategory.FORMAT }.replace(Regex("[\\u00A0\\u202F]"), " ").replace(" / ", "/")
+        Punctuation.typographic(text).filter { it.category != CharCategory.FORMAT }.replace(Regex("[\\u00A0\\u202F]"), " ").replace(Regex("(?<=[?!]), "), "/").replace(" / ", "/")
 
     /** Every text on the page. */
     protected fun DesktopComposeUiTest.texts(): List<String> =

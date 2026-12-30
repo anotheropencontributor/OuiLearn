@@ -99,29 +99,35 @@ class HalfFoldedTest : RoundTests() {
 
     private fun DesktopComposeUiTest.placeOf(matcher: SemanticsMatcher) = onAllNodes(matcher).onFirst().fetchSemanticsNode().boundsInRoot
 
+    /** A word not met yet is asked from French to English first, unless the learner only studies the other way. */
+    private fun englishFirst() = runBlocking { container.settings.update { it.copy(directions = StudyDirections.EnglishToFrench) } }
+
     private fun button(text: String) = hasText(text) and hasClickAction()
 
     @Test
-    fun aCardAsksAboveTheFoldAndAnswersBelowIt() = folded(400, { StudyScreen(topic = null, words = "lx-lancer-verb", onClose = {}, onOpenEntry = {}) }) {
-        fold(ACROSS)
-        waitUntil(timeoutMillis = 60_000) { shows("Show answer") }
-        val question = hasText("to throw", substring = true)
-        assertTrue(placeOf(question).bottom < 450f, "${texts()}")
-        assertTrue(placeOf(button("Show answer")).top > 450f)
-        press("Show answer")
-        waitForIdle()
-        for (way in listOf(ACROSS, null, DOWN, ACROSS)) {
-            fold(way)
-            assertTrue(shows("Synonyms"), "the answer closed at $way")
+    fun aCardAsksAboveTheFoldAndAnswersBelowIt() {
+        englishFirst()
+        folded(400, { StudyScreen(topic = null, words = "lx-lancer-verb", onClose = {}, onOpenEntry = {}) }) {
+            fold(ACROSS)
+            waitUntil(timeoutMillis = 60_000) { shows("Show answer") }
+            val question = hasText("to throw", substring = true)
+            assertTrue(placeOf(question).bottom < 450f, "${texts()}")
+            assertTrue(placeOf(button("Show answer")).top > 450f)
+            press("Show answer")
+            waitForIdle()
+            for (way in listOf(ACROSS, null, DOWN, ACROSS)) {
+                fold(way)
+                assertTrue(shows("Synonyms"), "the answer closed at $way")
+            }
+            assertTrue(placeOf(hasText("lancer") and hasClickAction().not()).top > 450f)
+            assertTrue(placeOf(question).bottom < 450f)
+            assertTrue(placeOf(hasContentDescription("Good", substring = true) and hasClickAction()).top > 450f)
         }
-        assertTrue(placeOf(hasText("lancer") and hasClickAction().not()).top > 450f)
-        assertTrue(placeOf(question).bottom < 450f)
-        assertTrue(placeOf(hasContentDescription("Good", substring = true) and hasClickAction()).top > 450f)
     }
 
     @Test
     fun aTypedAnswerStaysWithItsCursorAsThePhoneIsFolded() {
-        runBlocking { container.settings.update { it.copy(answerMode = AnswerMode.Type) } }
+        runBlocking { container.settings.update { it.copy(answerMode = AnswerMode.Type, directions = StudyDirections.EnglishToFrench) } }
         folded(400, { StudyScreen(topic = null, words = "lx-lancer-verb", onClose = {}, onOpenEntry = {}) }) {
             fold(ACROSS)
             waitUntil(timeoutMillis = 60_000) { shows("Check") }
@@ -238,6 +244,7 @@ class HalfFoldedTest : RoundTests() {
             onAllNodes(hasText(text)).onFirst().fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action!!(found)
             return found.first()
         }
+        englishFirst()
         folded(400, { StudyScreen(topic = null, words = "lx-inconditionnellement-adv", onClose = {}, onOpenEntry = {}) }) {
             waitUntil(timeoutMillis = 60_000) { shows("Show answer") }
             val usual = layout("unconditionally").layoutInput.style.fontSize.value

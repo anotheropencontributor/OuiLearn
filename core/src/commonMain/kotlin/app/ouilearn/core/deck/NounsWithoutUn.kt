@@ -455,19 +455,19 @@ internal object NounsWithoutUn {
     private val OTHERS = ids("""
         discorde fr-garde-alternee fr-petite-souris fr-tri-selectif intelligence-artificielle lx-affut-noun
         lx-antimatiere-noun lx-apocalypse-noun lx-argot-noun lx-arrache-noun lx-autodefense-noun lx-avant-garde-noun
-        lx-bac-noun lx-baille-noun lx-bien-fonde-noun lx-catharsis-noun lx-celibat-noun lx-change-noun
+        lx-bac-noun lx-baille-noun lx-bien-fonde-noun lx-catharsis-noun lx-celibat-noun lx-change-noun lx-chaud-noun
         lx-concorde-noun lx-contagion-noun lx-contraire-noun lx-cuisson-noun lx-debauche-noun lx-declin-noun
         lx-deni-noun lx-depose-noun lx-detente-noun lx-discipline-noun lx-donne-noun lx-drague-noun lx-ecoute-noun
         lx-entraide-noun lx-epargne-noun lx-essor-noun lx-euthanasie-noun lx-eveil-noun lx-exil-noun lx-faite-noun
         lx-fonte-noun lx-foulee-noun lx-franc-jeu-noun lx-frime-noun lx-fumette-noun lx-genese-noun lx-giron-noun
         lx-gouverne-noun lx-gros-noun lx-hate-noun lx-house-noun lx-imparfait-noun lx-incognito-noun
-        lx-indicatif-noun lx-intox-noun lx-inverse-noun lx-kabuki-noun lx-karma-noun lx-laisser-aller-noun
+        lx-indicatif-noun lx-intox-noun lx-inverse-noun lx-kabuki-noun lx-karma-noun lx-laisser-aller-noun lx-large-noun
         lx-leadership-noun lx-loose-noun lx-maintien-noun lx-malbouffe-noun lx-manger-noun lx-martyre-noun
         lx-mieux-noun lx-mitard-noun lx-moi-noun lx-monte-noun lx-necessaire-noun lx-non-respect-noun
         lx-opprobre-noun lx-ordinaire-noun lx-plonge-noun lx-positif-noun lx-pret-a-porter-noun lx-principal-noun
         lx-quotidien-noun lx-ras-le-bol-noun lx-recel-noun lx-recherche-noun lx-recup-noun lx-renommee-noun
         lx-restant-noun lx-reste-noun lx-revente-noun lx-ridicule-noun lx-rigolade-noun lx-risee-noun lx-roussi-noun
-        lx-sellette-noun lx-sex-appeal-noun lx-sort-noun lx-sous-effectif-noun lx-steno-noun lx-succion-noun
+        lx-sellette-noun lx-sex-appeal-noun lx-sort-noun lx-sous-effectif-noun lx-steno-noun lx-succion-noun lx-superbe-noun
         lx-tombee-noun lx-trafic-noun lx-train-train-noun lx-transit-noun lx-trefonds-noun lx-trepas-noun
         lx-triche-noun lx-troc-noun lx-turbin-noun lx-unisson-noun lx-vaisselle-noun lx-vape-noun lx-vecu-noun
         lx-venue-noun lx-vogue-noun marche-arriere maternelle

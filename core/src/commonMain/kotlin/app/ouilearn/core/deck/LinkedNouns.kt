@@ -22,9 +22,12 @@ data class LinkedNoun(val text: String, val gender: Gender? = null)
  * has it. This is for the eye and the voice only: search and answers go by [Alternative.term].
  */
 object LinkedNouns {
+    private val ARTICLE = Regex("^(une? |les? |la |l'|du |de la )")
+
     /**
      * [alt] on [entry]'s page, where [card] is what a tap on it opens. Null where it stands as it is written: on the
-     * page of a word that is no noun, where the card is no noun, and where the card's own title has no article.
+     * page of a word that is no noun, where the card is no noun, and where the card's own title has no article. What
+     * the noun means here can call for another article than its card's: [IN_THIS_SENSE].
      *
      * A pair is shown whole, « un nouveau / une nouvelle », unless the list means only one of the two: « une
      * copine » on « une blonde ». A word that the card writes another way has the article that goes with it, « des
@@ -32,7 +35,12 @@ object LinkedNouns {
      */
     fun shown(alt: Alternative, entry: Entry, card: Entry?): LinkedNoun? {
         if (!Articles.isNoun(entry)) return null
-        if (alt.term in COUNTED[entry.id].orEmpty()) return card?.let { noun(alt.term, it.gender) }
+        val text = IN_THIS_SENSE[entry.id to alt.term] ?: return byRule(alt, card)
+        return LinkedNoun(text, if (text.startsWith("l'")) card?.gender else null)
+    }
+
+    /** The same without [IN_THIS_SENSE]. */
+    internal fun byRule(alt: Alternative, card: Entry?): LinkedNoun? {
         val given = alt.gender?.takeIf { it != Gender.Both }
         if (card != null && Articles.isNoun(card)) {
             fun form(gender: Gender?) = named(card.copy(term = alt.term, gender = gender, feminine = emptyList()))
@@ -58,24 +66,120 @@ object LinkedNouns {
         named(Entry(id = "", type = EntryType.Word, level = Level.A1, term = term, en = emptyList(), gender = gender, pos = "nom"))
 
     /**
-     * Nouns meant in a sense that is counted, where the card's title has another in front, by the ID of the card
-     * that names them: the « fer » of « un fer à repasser » is « un fer », and its card is « du fer ».
+     * How a noun stands on the card that names it, by that card's ID and the noun, where the rules above would give
+     * the article of another sense: the « fer » of « un fer à repasser » is « un fer », and its card is « du fer ».
      */
-    internal val COUNTED: Map<String, Set<String>> = mapOf(
-        "fer-a-repasser" to setOf("fer"),
-        "fr-bureau-de-tabac" to setOf("tabac"),
-        "lx-branchie-noun" to setOf("ouïe"),
-        "lx-chaussette-noun" to setOf("bas"),
-        "lx-desagrement-noun" to setOf("ennui"),
-        "lx-embetement-noun" to setOf("ennui"),
-        "lx-emmerde-noun" to setOf("ennui"),
-        "lx-flatulence-noun" to setOf("gaz"),
-        "lx-fusible-noun" to setOf("plomb"),
-        "lx-malefice-noun" to setOf("sort"),
-        "lx-tournesol-noun" to setOf("soleil"),
-        "lx-vacherie-noun" to setOf("crasse"),
-        "qc-brassee" to setOf("lessive"),
-    )
+    internal val IN_THIS_SENSE: Map<Pair<String, String>, String> = buildMap {
+        fun listed(text: String, vararg ids: String, term: String = text.removePrefix(ARTICLE.find(text)!!.value)) = ids.forEach { put(it to term, text) }
+        // Counted here, or the masculine of two words with one spelling: « un passe » opens a door, « une passe » is in football.
+        listed("un aide", "lx-second-noun")
+        listed("un bas", "lx-chaussette-noun")
+        listed("un beigne", "lx-beignet-noun", "lx-donut-noun")
+        listed("un ennui", "lx-desagrement-noun", "lx-embetement-noun", "lx-emmerde-noun")
+        listed("un fer", "fer-a-repasser")
+        listed("un finale", "lx-final-noun")
+        listed("un gaz", "lx-flatulence-noun")
+        listed("un livre", "lx-bouquin-noun", "lx-ouvrage-noun")
+        listed("un motorisé", "lx-camping-car-noun")
+        listed("un passe", "lx-passe-partout-noun")
+        listed("un plomb", "lx-fusible-noun")
+        listed("un portable", "ordinateur-portable")
+        listed("un positif", "lx-negatif-noun")
+        listed("un soleil", "lx-tournesol-noun")
+        listed("un sort", "lx-malefice-noun")
+        listed("un tabac", "fr-bureau-de-tabac")
+        listed("une crasse", "lx-vacherie-noun")
+        listed("une critique", "lx-flatterie-noun", "lx-louange-noun")
+        listed("une demie", "lx-demi-finale-noun")
+        listed("une lessive", "qc-brassee")
+        listed("une manche", "lx-set-noun")
+        listed("une minuscule", "lx-capitale-noun", "lx-majuscule-noun")
+        listed("une ouïe", "lx-branchie-noun")
+        listed("une tour", "lx-building-noun")
+        // The thing in general, where un or une names one of another kind: « la franchise » is frankness, « une franchise » an excess.
+        listed("le baby-foot", "qc-soccer-de-table")
+        listed("le baccalauréat", "lx-bac-noun")
+        listed("le biais", "truchement")
+        listed("le bien", "lx-mal-noun")
+        listed("le bleu", "lx-azur-noun")
+        listed("le cafard", "lx-melancolie-noun")
+        listed("le calcul", "lx-arithmetique-noun")
+        listed("le calme", "lx-anxiete-noun", "lx-quietude-noun", "lx-tranquillite-noun")
+        listed("le catéchisme", "cate")
+        listed("le champignon", "lx-accelerateur-noun")
+        listed("le cinéma", "lx-cine-noun")
+        listed("le courant", "lx-electricite-noun")
+        listed("le fast-food", "restauration-rapide")
+        listed("le jogging", "lx-running-noun")
+        listed("le jugement", "lx-discernement-noun")
+        listed("le mal", "lx-bien-noun")
+        listed("le morpion", "qc-tic-tac-toe")
+        listed("le nuage", "lx-cloud-noun")
+        listed("le panache", "flamboyance")
+        listed("le peuple", "lx-aristocratie-noun", "lx-plebe-noun")
+        listed("le secret", "lx-clandestinite-noun")
+        listed("le snowboard", "surf-des-neiges")
+        listed("le soccer sur table", "qc-soccer-de-table")
+        listed("le stop", "lx-auto-stop-noun")
+        listed("le vélo", "lx-cyclisme-noun")
+        listed("la cachette", "lx-cache-cache-noun")
+        listed("la campagne", "lx-ville-noun")
+        listed("la célébrité", "lx-renommee-noun")
+        listed("la chasse-neige", "qc-poudrerie")
+        listed("la comédie", "lx-chique-noun")
+        listed("la compagnie", "lx-solitude-noun")
+        listed("la connaissance", "lx-ignorance-noun", "lx-savoir-noun")
+        listed("la côte", "lx-littoral-noun")
+        listed("la crosse", "lx-lacrosse-noun")
+        listed("la défense", "lx-attaque-noun", "lx-protection-noun")
+        listed("la distraction", "lx-inattention-noun")
+        listed("la faveur", "lx-disgrace-noun")
+        listed("la fortune", "lx-destin-noun")
+        listed("la franchise", "lx-duplicite-noun", "lx-fourberie-noun", "lx-franc-parler-noun", "lx-honnetete-noun", "lx-hypocrisie-noun", "lx-sincerite-noun")
+        listed("la fusion", "lx-fission-noun")
+        listed("la gerbe", "lx-vomi-noun")
+        listed("la lutte", "lx-catch-noun")
+        listed("la maternité", "lx-paternite-noun")
+        listed("la matière", "lx-antimatiere-noun")
+        listed("la mesure", "lx-moderation-noun")
+        listed("la mousse", "lx-ecume-noun")
+        listed("la peine", "lx-chagrin-noun", "lx-joie-noun", "lx-tristesse-noun")
+        listed("la pose", "lx-depose-noun")
+        listed("la prétention", "lx-suffisance-noun")
+        listed("la raison", "lx-tort-noun")
+        listed("la ruse", "lx-candeur-noun", "lx-fourberie-noun")
+        listed("la variété", "lx-diversite-noun", "lx-monotonie-noun")
+        listed("la veine", "lx-guigne-noun")
+        listed("la vérité", "lx-mensonge-noun", "lx-veracite-noun")
+        listed("la vertu", "lx-depravation-noun")
+        listed("la vue", "lx-cecite-noun", "lx-vision-noun")
+        listed("les convenances", "lx-bienseance-noun", term = "convenance")
+        listed("les vacances d'été", "fr-grandes-vacances")
+        listed("les vacances d'hiver", "qc-semaine-de-relache")
+        listed("l'abattement", "lx-euphorie-noun", "lx-exaltation-noun")
+        listed("l'action", "lx-inaction-noun")
+        listed("l'activité", "lx-inactivite-noun", "lx-oisivete-noun")
+        listed("l'adresse", "lx-dexterite-noun", "lx-habilete-noun")
+        listed("l'affection", "lx-attachement-noun", "lx-tendresse-noun")
+        listed("l'allure", "lx-prestance-noun")
+        listed("l'apparition", "lx-emergence-noun")
+        listed("l'arrêt", "lx-cessation-noun")
+        listed("l'assurance", "confiance-en-soi", "lx-aplomb-noun", "lx-certitude-noun")
+        listed("l'audition", "lx-ouie-noun")
+        listed("l'éclat", "lx-brillance-noun")
+        listed("l'emploi", "lx-usage-noun", "lx-utilisation-noun")
+        listed("l'entente", "lx-concorde-noun", "lx-zizanie-noun")
+        listed("l'entretien", "lx-maintenance-noun")
+        listed("l'expérience", "lx-inexperience-noun")
+        listed("l'intérêt", "lx-indifference-noun")
+        listed("l'ordre", "lx-anarchie-noun", "lx-chaos-noun", "lx-desordre-noun", "lx-fouillis-noun", "lx-pagaille-noun")
+        listed("l'unité", "lx-cohesion-noun")
+        listed("l'urgence", "tp-urgences")
+        listed("du liquide", "qc-argent-comptant", "tp-especes")
+        listed("du scotch", "ruban-adhesif")
+        listed("du vernis", "vernis-a-ongles")
+        listed("de la morue", "lx-cabillaud-noun")
+    }
 
     /** Plurals that are met with les in the sense they are listed for: « les règles » on « la menstruation ». */
     internal val PLURALS_WITH_LES = setOf("affaires", "règles")

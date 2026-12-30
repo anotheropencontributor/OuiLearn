@@ -508,15 +508,23 @@ class BundledDeckTest {
             ("lx-menstruation-noun" to "règles") to "les règles",
             // Another sense than the card's title.
             ("fer-a-repasser" to "fer") to "un fer",
+            ("lx-honnetete-noun" to "franchise") to "la franchise",
+            ("tp-especes" to "liquide") to "du liquide",
+            ("lx-ville-noun" to "campagne") to "la campagne",
+            ("lx-passe-partout-noun" to "passe") to "un passe",
+            ("lx-bouquin-noun" to "livre") to "un livre",
+            ("lx-tranquillite-noun" to "calme") to "le calme",
+            ("haute-mer" to "large") to "le large",
             // Without a card.
             ("lx-carafe-noun" to "pot à eau") to "un pot à eau",
             ("lx-guerre-noun" to "paix") to "la paix",
         )
         assertEquals(shown, shown.mapValues { (word, _) -> listed(word.first, word.second)?.text })
         assertEquals(LinkedNoun("l'audace", Gender.Feminine), listed("hardiesse", "audace"), "the article hides the gender")
+        assertEquals(LinkedNoun("l'adresse", Gender.Feminine), listed("lx-habilete-noun", "adresse"), "and so does the one of this sense")
         assertNull(listed("lx-midi-noun", "minuit"), "its card has no article")
         assertNull(listed("coloc", "colocataire"), "its card has both genders in one word and no article")
-        assertNull(listed("lx-tranquillite-noun", "calme"), "its card is the adjective")
+        assertNull(listed("lx-gagnant-noun", "victorieux"), "its card is the adjective")
         // On an adjective's page nothing is a noun, whatever the card is.
         assertNull(listed("lx-grand-adj", "petit"))
         assertNull(listed("lx-dingue-adj", "cinglé"))
@@ -534,14 +542,17 @@ class BundledDeckTest {
                 assertTrue(noun.text.contains(alt.term, ignoreCase = true), "${entry.id}: ${noun.text}")
                 assertFalse(noun.text.startsWith("de le"), "${entry.id}: ${noun.text}")
             }
-            if (alt.term in LinkedNouns.COUNTED[entry.id].orEmpty()) used += "${entry.id}: ${alt.term}"
+            if (entry.id to alt.term in LinkedNouns.IN_THIS_SENSE) {
+                if (noun?.text != LinkedNouns.byRule(alt, card)?.text) used += "${entry.id}: ${alt.term}"
+                assertEquals(noun?.text.orEmpty().startsWith("l'"), noun?.gender != null, "${entry.id}: ${alt.term}")
+            }
             if (card == null && alt.gender == null && alt.term in LinkedNouns.WITHOUT_CARD) used += alt.term
             if (card != null && alt.term in LinkedNouns.PLURALS_WITH_LES) used += "les ${alt.term}"
             if (noun == null && card == null) bare += alt.term
             if (noun == null && card?.pos == "nom" && card.term == alt.term) assertNull(Articles.withArticle(card), "${entry.id}: ${alt.term}")
         }
-        assertEquals(setOf("COVID-19", "cinquante ans", "la plupart"), bare, "Give these a gender in the deck, or add them to LinkedNouns.WITHOUT_CARD")
-        val rows = LinkedNouns.COUNTED.flatMap { (id, terms) -> terms.map { "$id: $it" } } + LinkedNouns.WITHOUT_CARD.keys + LinkedNouns.PLURALS_WITH_LES.map { "les $it" }
+        assertEquals(setOf("COVID-19", "cinquante ans", "la plupart"), bare, "These nouns stand without an article and open no card. Give each its gender where its card is written, or a row in LinkedNouns.WITHOUT_CARD")
+        val rows = LinkedNouns.IN_THIS_SENSE.keys.map { (id, term) -> "$id: $term" } + LinkedNouns.WITHOUT_CARD.keys + LinkedNouns.PLURALS_WITH_LES.map { "les $it" }
         assertEquals(emptySet(), rows.toSet() - used, "No card needs these rows of LinkedNouns any more")
     }
 

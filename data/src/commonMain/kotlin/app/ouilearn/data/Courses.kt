@@ -145,9 +145,9 @@ class Courses internal constructor(
         val named = course.copy(weeks = course.weeks.map { week -> week.copy(items = week.items.map { item -> added[item.of]?.let { item.copy(of = it) } ?: item }) })
         val before = onto?.let { id -> get(id)?.let { id to it } }
         val id = if (before == null) notes.add(named.name.orEmpty(), CourseForm.saved(named, names()), NoteKind.Course) else before.first.also { replace(it, named) }
-        // Whoever keeps one that has started was asked just now whether to use it.
+        // Whoever keeps one that has started was asked just now whether to use it, except in a week off, which can't be used.
         val today = StudyDay(settings.current().dayStartHour).dayNumber(clock())
-        val asked = if (named.start.let { it != null && it <= today }) answerStart(id) else null
+        val asked = if (named.start.let { it != null && it <= today } && named.next(today, inUse = null)?.items.orEmpty().isNotEmpty()) answerStart(id) else null
         return Kept(id, named) {
             asked?.invoke()
             if (before == null) notes.delete(setOf(id)) else if (get(id) == named) replace(id, before.second)

@@ -468,6 +468,19 @@ class CoursesTest {
         assertEquals(1 to monday + 2, routine().week to from())
     }
 
+    /** A holiday has no week to use, so nobody was asked whether to use the routine. The next week offers it. */
+    @Test
+    fun aRoutineKeptInAWeekOffIsOfferedOnceItGoesOn() = runBlocking {
+        today = monday + 15
+        val id = courses.keep(sent).id
+        assertEquals(id, courses.all().startsNow(settings.current(), monday + 21)?.id)
+        today = monday + 21
+        use(id, 4)
+        courses.answerStart(id)
+        routines.use(mine)
+        assertNull("used and left", courses.all().startsNow(settings.current(), today))
+    }
+
     /** Kept before the term and forgotten: Today offers it when it starts, until the learner answers, and again for another start. */
     @Test
     fun aRoutineKeptForLaterIsOfferedWhenItStarts() = runBlocking {

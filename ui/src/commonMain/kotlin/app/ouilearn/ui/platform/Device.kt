@@ -132,7 +132,7 @@ expect fun deviceInDarkTheme(): Boolean
 /** A dialog that fills the window, drawn edge to edge where the platform allows it. */
 expect fun fullWindowDialog(): DialogProperties
 
-/** The same with nothing drawn behind it, for a dialog that fades the page under it itself. */
+/** The same with nothing drawn behind it, for a dialog that fades the page under it itself. It comes and goes without a movement of its own. */
 expect fun clearWindowDialog(): DialogProperties
 
 /** Handles the system's back gesture or button while [enabled]. */
@@ -153,3 +153,6 @@ expect fun phoneInCanada(): Boolean
 /** One of the languages the interface is using is for Canada. */
 @Composable
 expect fun interfaceInCanada(): Boolean
+
+/** Whether the platform's own dialogs fade in and out. Compose has them do so for every setting unless it is told. */
+expect fun letDialogsMove(move: Boolean)

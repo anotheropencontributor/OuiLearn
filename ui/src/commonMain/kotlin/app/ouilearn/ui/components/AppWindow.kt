@@ -38,10 +38,13 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
@@ -146,14 +149,23 @@ private val LOW_PAGE = 640.dp
 private const val FADE_IN = 120
 private const val FADE_OUT = 90
 
-/** How far a window has faded in, and its way out. */
+/** How many frames a window may stay out of sight while the page in it reads what it shows. */
+private const val MOST_WAITED = 18
+
+/** How far a window has faded in, and its way out. One with a page in it [waits] until the page has something to show, as it has no height before that. */
 @Stable
-internal class WindowFade(private val scope: CoroutineScope, private val animate: Boolean, private val fadeIn: Int, private val fadeOut: Int) {
+internal class WindowFade(private val scope: CoroutineScope, private val animate: Boolean, private val fadeIn: Int, private val fadeOut: Int, waits: Boolean) {
     private val shown = Animatable(if (animate) 0f else 1f)
     private var closing = false
-    val alpha: Float get() = shown.value
+    private var built by mutableStateOf(!waits)
+    val alpha: Float get() = if (built) shown.value else 0f
 
     suspend fun open() {
+        if (!built) {
+            var waited = 0
+            while (PagesReading.any && waited++ < MOST_WAITED) withFrameNanos {}
+            built = true
+        }
         if (!closing) shown.animateTo(1f, tween(fadeIn))
     }
 
@@ -170,12 +182,12 @@ internal class WindowFade(private val scope: CoroutineScope, private val animate
 }
 
 @Composable
-internal fun rememberWindowFade(): WindowFade {
+internal fun rememberWindowFade(waits: Boolean = false): WindowFade {
     val scope = rememberCoroutineScope()
     val animate = LocalAnimations.current
     val fadeIn = animMs(FADE_IN)
     val fadeOut = animMs(FADE_OUT)
-    return remember { WindowFade(scope, animate, fadeIn, fadeOut) }
+    return remember { WindowFade(scope, animate, fadeIn, fadeOut, waits) }
 }
 
 /** The window of an [AppSheet]. It fades in and out where it stands. */

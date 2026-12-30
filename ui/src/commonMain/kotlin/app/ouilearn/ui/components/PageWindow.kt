@@ -82,7 +82,7 @@ internal fun InWindow(typed: Boolean = false, inner: Boolean = false, size: Wind
 @Composable
 internal fun PageInWindow(size: WindowSize, onClose: () -> Unit, page: @Composable () -> Unit) {
     val leave by rememberUpdatedState(onClose)
-    val fade = rememberWindowFade()
+    val fade = rememberWindowFade(waits = true)
     val window = remember(fade) { PageWindow(fade, size) { leave() } }
     val keys = LocalKeyHandlers.current
     val pageKeys = LocalPageKeys.current

@@ -203,6 +203,9 @@ actual fun fullWindowDialog(): DialogProperties =
 // The window dims nothing once DialogScrim has said so.
 actual fun clearWindowDialog(): DialogProperties = fullWindowDialog()
 
+// Android's own animation setting decides for its dialogs.
+actual fun letDialogsMove(move: Boolean) = Unit
+
 @Composable
 actual fun BackHandler(enabled: Boolean, onBack: () -> Unit) = androidx.activity.compose.BackHandler(enabled, onBack)
 

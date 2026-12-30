@@ -82,6 +82,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.zIndex
+import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.deck.Level
 import app.ouilearn.data.StudyMode
@@ -186,6 +187,10 @@ fun StudyScreen(
         StudyViewModel(it.deck, it.deckReady, it.settings, it.sounds, it.speaker, it.stats, it.study, topic, mode, startWithMore = more, onPractised = it.activityProgress::recordTopicPractised, words = words?.split(',').orEmpty(), whole = whole, clock = it.answerClock)
     }
     val state by vm.state.collectAsStateWithLifecycle()
+    LifecycleStartEffect(vm) {
+        vm.onScreen(true)
+        onStopOrDispose { vm.onScreen(false) }
+    }
     val container = appContainer()
     // Which text uses which word takes a while to work out on a slow phone: it is ready by the end of the session this way.
     // The cards may still be on their way in after an update, and the word finder is kept as it was first built.

@@ -12,6 +12,10 @@ Your progress stays as it is.
 - On a phone held half open like a book, pages with two columns, such as **Browse** and **Progress**, meet at the fold.
 - In **Easier words** with large text, the four choices stay in sight on a phone that is half open.
 
+### Study
+
+- A study session you left for another page no longer reads its next card aloud from there. That happened when a card's wait of a few minutes ended, or when you marked its word on the word's page. The card is read once you're back in the session, or once you open the window again if it was minimised.
+
 ### Routine
 
 - When you remove the last step of your routine, the page stays as it is and says that there are no steps yet. On a wide window it used to stretch and look as if the routine had been reset.

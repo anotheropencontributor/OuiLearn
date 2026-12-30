@@ -179,6 +179,12 @@ class StudyViewModel(
     /** False once the session's words are gone over again, which have counted towards the topic already. */
     private var countsForTopic = true
     private var shownAt = 0L
+
+    /** Whether the page is on screen. It isn't under a word's page, nor once the learner went to another tab, where the session goes on waiting. */
+    private var onScreen = false
+
+    /** The card on screen now came while the page wasn't. */
+    private var cameUnseen = false
     private var cardCounter = 0L
     private var saving = false
     private var goalPending = false
@@ -613,11 +619,31 @@ class StudyViewModel(
                 inContext = if (card.direction == Direction.Recognition) inContext[card.entryId] else null,
             )
         }
-        // A listening card is its sound, so it plays whatever the autoplay setting says.
-        if (card.direction == Direction.Listening || (card.direction == Direction.Recognition && settings.autoplay == Autoplay.WhenShown)) {
-            speak(entry.headwordFor(settings))
-        }
+        cameUnseen = !onScreen
+        if (onScreen) speakQuestion()
         watch(card)
+    }
+
+    private fun speakQuestion() {
+        val s = _state.value
+        val entry = s.entry ?: return
+        // A listening card is its sound, so it plays whatever the autoplay setting says.
+        if (s.card?.direction == Direction.Listening || (s.card?.direction == Direction.Recognition && s.settings.autoplay == Autoplay.WhenShown)) {
+            speak(entry.headwordFor(s.settings))
+        }
+    }
+
+    /**
+     * The page has come on screen or left it. A card can take its turn while the page is away, when its
+     * learning step ends or its word is marked elsewhere, and is read aloud and timed once it can be seen.
+     */
+    fun onScreen(shown: Boolean) {
+        onScreen = shown
+        if (!shown || !cameUnseen) return
+        cameUnseen = false
+        if (_state.value.card == null) return
+        shownAt = clock.now()
+        speakQuestion()
     }
 
     /** The words [entry] could be taken for by ear: with its article, « un marché », only other nouns. */

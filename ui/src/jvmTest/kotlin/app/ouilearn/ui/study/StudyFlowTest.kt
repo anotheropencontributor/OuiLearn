@@ -92,7 +92,7 @@ class StudyFlowTest {
         override fun preview(volume: Float) = Unit
     }
 
-    private object NoSpeech : Speaker {
+    private open class Quiet : Speaker {
         override val speaking: StateFlow<String?> = MutableStateFlow(null)
 
         override fun say(text: String, settings: Settings) = Unit
@@ -100,6 +100,16 @@ class StudyFlowTest {
         override suspend fun read(texts: List<String>, settings: Settings, onStart: (Int) -> Unit) = SpeechEnd.NoVoice
 
         override fun stop() = Unit
+    }
+
+    private object NoSpeech : Quiet()
+
+    private class Heard : Quiet() {
+        val words = mutableListOf<String>()
+
+        override fun say(text: String, settings: Settings) {
+            words += text
+        }
     }
 
     private object NoAssets : AssetLoader {
@@ -133,8 +143,8 @@ class StudyFlowTest {
         db.close()
     }
 
-    private fun viewModel(study: StudyRepository = StudyRepository(db), more: Boolean = false, whole: Boolean = false) =
-        main.model(StudyViewModel(deck, MutableStateFlow(true), settings, NoSounds, NoSpeech, StatsRepository(db, settings), study, startWithMore = more, whole = whole))
+    private fun viewModel(study: StudyRepository = StudyRepository(db), more: Boolean = false, whole: Boolean = false, speaker: Speaker = NoSpeech) =
+        main.model(StudyViewModel(deck, MutableStateFlow(true), settings, NoSounds, speaker, StatsRepository(db, settings), study, startWithMore = more, whole = whole))
 
     private suspend fun open(more: Boolean = false, whole: Boolean = false): StudyViewModel = viewModel(more = more, whole = whole).also { vm -> vm.settled { !it.loading } }
 
@@ -741,6 +751,55 @@ class StudyFlowTest {
             assertEquals(NEW_PER_DAY - 1, batch?.cards)
             vm.more()
             assertEquals(CardState.New, vm.settled { it.card != null }.card?.state)
+        } finally {
+            appClock = Clock.System
+        }
+    }
+
+    /** A session under another page goes on, and what it read aloud was heard over that page. */
+    @Test
+    fun aCardThatComesWhileThePageIsAwayIsReadOnceItIsBack() = runBlocking(Dispatchers.Main) {
+        val heard = Heard()
+        val vm = viewModel(speaker = heard)
+        val first = vm.settled { !it.loading }
+        assertEquals(emptyList<String>(), heard.words)
+        vm.onScreen(true)
+        assertEquals(listOf(first.entry?.term), heard.words)
+        vm.onScreen(false)
+        vm.onScreen(true)
+        assertEquals("a card seen before isn't read again", 1, heard.words.size)
+
+        vm.onScreen(false)
+        StudyRepository(db).mark(first.card!!.entryId, Flag.Mastered, settings.current())
+        val second = vm.settled { it.entry != null && it.entry != first.entry }
+        assertEquals("nothing is read while the page is away", 1, heard.words.size)
+        vm.onScreen(true)
+        assertEquals(listOf(first.entry?.term, second.entry?.term), heard.words)
+        val third = vm.answer(Rating.Easy)
+        assertEquals("a card that comes on screen is read at once", third.entry?.term, heard.words.last())
+        assertEquals(3, heard.words.size)
+    }
+
+    /** The end of a learning step brings its card by itself, also in a session left for another page. */
+    @Test
+    fun aCardWhoseStepEndsWhileThePageIsAwayIsReadOnceItIsBack() = runBlocking(Dispatchers.Main) {
+        val heard = Heard()
+        val vm = viewModel(speaker = heard)
+        vm.onScreen(true)
+        vm.settled { !it.loading }
+        repeat(NEW_PER_DAY - 1) { vm.answer(Rating.Easy) }
+        assertNotNull(vm.answer(Rating.Good).waitingUntil)
+        vm.onScreen(false)
+        val before = heard.words.size
+        try {
+            appClock = object : Clock {
+                override fun now() = Clock.System.now() + 11.minutes
+            }
+            val back = vm.settled { it.card != null }
+            assertEquals("nothing is read while the page is away", before, heard.words.size)
+            vm.onScreen(true)
+            assertEquals(back.entry?.term, heard.words.last())
+            assertEquals(before + 1, heard.words.size)
         } finally {
             appClock = Clock.System
         }

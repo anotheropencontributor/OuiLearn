@@ -79,6 +79,7 @@ import app.ouilearn.ui.components.Ask
 import app.ouilearn.ui.components.CentredColumn
 import app.ouilearn.ui.components.CentredLine
 import app.ouilearn.ui.components.CheckRow
+import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.EndChoices
 import app.ouilearn.ui.components.EndPage
 import app.ouilearn.ui.components.EndScore
@@ -617,6 +618,7 @@ fun PhraseScreen(
     // The page stays empty until a round that starts by itself is there: its first page would only flash by.
     val comingBack by vm.comingBack.collectAsStateWithLifecycle()
     val starting = !started && (comingBack || focus.isNotEmpty() && !focusUsed)
+    ComeInWith(ready = !starting)
 
     val leave = {
         when {

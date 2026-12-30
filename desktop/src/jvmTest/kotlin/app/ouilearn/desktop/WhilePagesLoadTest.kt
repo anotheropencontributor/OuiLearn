@@ -39,6 +39,8 @@ import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performTextInput
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.lessons.Practice
+import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.reading.OwnParagraph
 import app.ouilearn.core.reading.OwnText
 import app.ouilearn.core.routine.GoalKind
@@ -60,6 +62,7 @@ import app.ouilearn.ui.ListenRoute
 import app.ouilearn.ui.MistakeRoute
 import app.ouilearn.ui.Navigator
 import app.ouilearn.ui.OwnTextRoute
+import app.ouilearn.ui.PhraseRoute
 import app.ouilearn.ui.PhrasebookRoute
 import app.ouilearn.ui.ProgressPartRoute
 import app.ouilearn.ui.ReadingRoute
@@ -519,6 +522,12 @@ class WhilePagesLoadTest : RoundTests() {
 
     @Test
     fun practiceComesInWhole() = comesInWhole(PhrasebookRoute, "All practice", learnTab = LearnSection.Practice.ordinal)
+
+    @Test
+    fun aLessonsRoundOfPhrasesComesInWithItsFirstQuestion() {
+        val phrases = runBlocking { container.content.lessons().lessons }.map { it.practice.phrases(PhraseKind.Expressions) }.first { it.size > 3 }
+        comesInWhole(PhraseRoute(PhraseKind.Expressions.name, Practice.idKey(phrases)), "1 of 10")
+    }
 
     @Test
     fun aWordToSortComesInWithItsPage() {

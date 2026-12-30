@@ -1357,6 +1357,11 @@
         <item quantity="many">%1$d leçons sur ce thème</item>
         <item quantity="other">%1$d leçons sur ce thème</item>
     </plurals>
+    <plurals name="topics_mistakes">
+        <item quantity="one">%1$d erreur fréquente</item>
+        <item quantity="many">%1$d erreurs fréquentes</item>
+        <item quantity="other">%1$d erreurs fréquentes</item>
+    </plurals>
     <plurals name="topics_texts">
         <item quantity="one">%1$d texte à lire</item>
         <item quantity="many">%1$d textes à lire</item>

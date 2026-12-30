@@ -306,6 +306,16 @@ class RelatedPagesTest : RoundTests() {
         assertEquals(listOf(lessons.first().id, texts.first().id), opened.map { it.id })
     }
 
+    /** « En France, au Canada » is practised with the countries, so each leads to the other. */
+    @Test
+    fun theCountriesLeadToTheMistakeOnTheirPrepositions() = play({ TopicScreen("countries", onBack = {}, onPractise = {}, onOpenEntry = {}, onOpenLink = { opened += it }) }) {
+        waitFor("1 common mistake")
+        press("1 common mistake")
+        waitForIdle()
+        press("En France, au Canada, à Paris")
+        assertEquals(LinkKind.Mistake to "places", opened.single().let { it.kind to it.id })
+    }
+
     /** A whole round leaves the lessons' scores and everything a backup keeps of practice as they were. */
     @Test
     fun practisingAPointKeepsNothing() {

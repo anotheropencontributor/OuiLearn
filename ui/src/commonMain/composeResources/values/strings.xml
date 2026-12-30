@@ -1348,6 +1348,10 @@
         <item quantity="one">%1$d lesson on this</item>
         <item quantity="other">%1$d lessons on this</item>
     </plurals>
+    <plurals name="topics_mistakes">
+        <item quantity="one">%1$d common mistake</item>
+        <item quantity="other">%1$d common mistakes</item>
+    </plurals>
     <plurals name="topics_texts">
         <item quantity="one">%1$d text to read</item>
         <item quantity="other">%1$d texts to read</item>

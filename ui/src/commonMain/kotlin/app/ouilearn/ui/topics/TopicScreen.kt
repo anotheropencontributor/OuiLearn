@@ -73,6 +73,7 @@ import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.Topic
 import app.ouilearn.core.lessons.Lesson
+import app.ouilearn.core.mistakes.Mistake
 import app.ouilearn.core.reading.ReadingText
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
@@ -118,6 +119,7 @@ import app.ouilearn.ui.components.regionLabel
 import app.ouilearn.ui.components.regional
 import app.ouilearn.ui.components.rowKey
 import app.ouilearn.ui.components.saidInFrench
+import app.ouilearn.ui.components.shownTitle
 import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.entry.ReportButton
 import app.ouilearn.ui.feedback.CardProblem
@@ -142,6 +144,7 @@ import app.ouilearn.ui.res.topics_in_focus_first
 import app.ouilearn.ui.res.topics_in_focus_mixed
 import app.ouilearn.ui.res.topics_known
 import app.ouilearn.ui.res.topics_lessons
+import app.ouilearn.ui.res.topics_mistakes
 import app.ouilearn.ui.res.topics_mixed
 import app.ouilearn.ui.res.topics_mixed_help
 import app.ouilearn.ui.res.topics_practice_counts
@@ -190,6 +193,7 @@ data class TopicUi(
     val words: List<TopicWord>,
     val settings: Settings,
     val lessons: List<Lesson> = emptyList(),
+    val mistakes: List<Mistake> = emptyList(),
     val texts: List<ReadingText> = emptyList(),
 ) {
     val known: Int = words.count { it.row.known && !it.excluded }
@@ -220,7 +224,14 @@ class TopicViewModel(
     /** The topic, and what teaches and uses its words, read together so that nothing on the page moves when it comes. */
     private val topic = flow {
         val topic = content.topics().firstOrNull { it.id == id } ?: return@flow
-        emit(TopicUi(topic, null, emptyList(), settingsRepo.current(), content.lessons().lessons.filter { id in it.practice.topics }, content.reading().texts.filter { id in it.topics }))
+        emit(
+            TopicUi(
+                topic, null, emptyList(), settingsRepo.current(),
+                lessons = content.lessons().lessons.filter { id in it.practice.topics },
+                mistakes = content.mistakes().mistakes.filter { id in it.practice.topics },
+                texts = content.reading().texts.filter { id in it.topics },
+            ),
+        )
     }
 
     val state: StateFlow<TopicUi?> = combine(
@@ -299,7 +310,7 @@ fun TopicScreen(id: String, onBack: (() -> Unit)?, onPractise: () -> Unit, onOpe
                     item(key = "head") {
                         TopicHead(shown, titled = onBack == null, onPractise, onFocus = { choosing = true }, onCounts = { vm.setPracticeCounts(it) })
                     }
-                    if (shown.lessons.isNotEmpty() || shown.texts.isNotEmpty()) item(key = "beyond") { TopicBeyond(shown, french, onOpenLink) }
+                    if (shown.lessons.isNotEmpty() || shown.mistakes.isNotEmpty() || shown.texts.isNotEmpty()) item(key = "beyond") { TopicBeyond(shown, french, onOpenLink) }
                     val (words, expressions) = parts
                     listOf(Res.string.search_words to words, Res.string.search_expressions to expressions).forEach { (title, part) ->
                         if (part.isEmpty()) return@forEach
@@ -415,10 +426,11 @@ private fun TopicHead(ui: TopicUi, titled: Boolean, onPractise: () -> Unit, onFo
     }
 }
 
-/** The lessons and the texts of the topic, folded so that its words stay close to the top. */
+/** The lessons, the common mistakes, and the texts of the topic, folded so that its words stay close to the top. */
 @Composable
 private fun TopicBeyond(ui: TopicUi, french: Boolean, onOpenLink: (AppLink) -> Unit) {
     var lessons by rememberSaveable { mutableStateOf(false) }
+    var mistakes by rememberSaveable { mutableStateOf(false) }
     var texts by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.fillMaxWidth().padding(top = Spacing.m)) {
         if (ui.lessons.isNotEmpty()) {
@@ -426,8 +438,14 @@ private fun TopicBeyond(ui: TopicUi, french: Boolean, onOpenLink: (AppLink) -> U
                 LinkChips(ui.lessons.map { AppLink(LinkKind.Lesson, it.id, it.title(french)) }, onOpenLink)
             }
         }
-        if (ui.texts.isNotEmpty()) {
+        if (ui.mistakes.isNotEmpty()) {
             if (ui.lessons.isNotEmpty()) RowDivider()
+            FoldRow(requireNotNull(LinkKind.Mistake.routine?.activity?.icon), pluralStringResource(Res.plurals.topics_mistakes, ui.mistakes.size, ui.mistakes.size), mistakes, { mistakes = !mistakes }) {
+                LinkChips(ui.mistakes.map { AppLink(LinkKind.Mistake, it.id, it.shownTitle(), asWritten = true) }, onOpenLink)
+            }
+        }
+        if (ui.texts.isNotEmpty()) {
+            if (ui.lessons.isNotEmpty() || ui.mistakes.isNotEmpty()) RowDivider()
             FoldRow(requireNotNull(LinkKind.Reading.routine?.activity?.icon), pluralStringResource(Res.plurals.topics_texts, ui.texts.size, ui.texts.size), texts, { texts = !texts }) {
                 LinkChips(ui.texts.map { AppLink(LinkKind.Reading, it.id, "${it.title} · ${it.level.name}") }, onOpenLink)
             }

@@ -110,6 +110,7 @@ import app.ouilearn.ui.components.TrainerHeading
 import app.ouilearn.ui.components.TrainerLayout
 import app.ouilearn.ui.components.TrainerPage
 import app.ouilearn.ui.components.WindowSize
+import app.ouilearn.ui.components.WrappingRow
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
@@ -555,7 +556,7 @@ private fun RuleRow(rule: EndingRule, modifier: Modifier, onClick: () -> Unit) {
         ) {
             // From the top in a card that the one beside it makes taller, with the arrows level.
             Column(Modifier.weight(1f).align(Alignment.Top), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                FlowRow(itemVerticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                WrappingRow(gap = 12.dp, between = 0.dp) {
                     Text(saidInFrench("-${rule.ending}"), style = MaterialTheme.typography.titleLarge.copy(fontFamily = LocalCardFont.current), fontWeight = FontWeight.Medium)
                     Text(
                         stringResource(if (rule.strength == Strength.Always) Res.string.gender_always else Res.string.gender_usually),

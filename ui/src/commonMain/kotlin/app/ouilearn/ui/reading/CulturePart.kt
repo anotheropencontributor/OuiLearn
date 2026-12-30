@@ -62,6 +62,7 @@ import app.ouilearn.ui.components.PlaceRow
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.TitledMargins
 import app.ouilearn.ui.components.Unfold
+import app.ouilearn.ui.components.WrappingRow
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.en
@@ -209,7 +210,7 @@ internal fun CultureCard(text: ReadingText, read: Boolean, modifier: Modifier, o
                     Text(saidInFrench(fr(text.title)), style = MaterialTheme.typography.titleMedium.copy(fontFamily = LocalCardFont.current))
                     text.hook?.let { Text(en(it), style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant) }
                 }
-                TagsAndMeta(Modifier.padding(top = 8.dp)) {
+                WrappingRow(Modifier.padding(top = 8.dp)) {
                     Tag(stringResource(text.from.placeName), colors.secondaryContainer, colors.onSecondaryContainer)
                     Tag(text.level.name, colors.surfaceContainerHighest, colors.onSurfaceVariant)
                     Text(stringResource(Res.string.reading_card_written, text.minutes), style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)

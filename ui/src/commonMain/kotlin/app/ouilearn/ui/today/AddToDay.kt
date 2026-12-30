@@ -11,7 +11,6 @@
 
 package app.ouilearn.ui.today
 
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -38,6 +37,7 @@ import app.ouilearn.core.today.TodayTiles
 import app.ouilearn.data.DataServices
 import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.LocalWideLayout
+import app.ouilearn.ui.components.WrappingRow
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.pressShapes
@@ -67,7 +67,7 @@ fun AddToDay(tile: TodayTile, kind: RoutineKind, modifier: Modifier = Modifier) 
     val items = s.routine.items
     val toRoutine = !s.routine.enabled || items.none { it.kind == kind } && items.size < Routine.MAX_ITEMS
     if (!toToday && !toRoutine) return
-    FlowRow(modifier.fillMaxWidth().bleed(ADD_INSET, vertical = ADD_ROOM)) {
+    WrappingRow(modifier.fillMaxWidth().bleed(ADD_INSET, vertical = ADD_ROOM), gap = 0.dp, between = 0.dp) {
         if (toToday) AddButton(stringResource(Res.string.notes_add_tile)) {
             data.scope.launch {
                 val before = data.addTile(tile, wide)

@@ -52,6 +52,7 @@ Your progress stays as it is.
 - Small words have cards at A1: « je », « tu », « avec », « dans », « où », « chez », « mon / ma », « parce que », and 24 more. They used to be only in lessons. If you've moved past A1, they are marked as known. At A1 they come among your new cards.
 - Tapping one of these words in a text, or opening its page, leads to its card. The card's page shows the word in sentences from lessons and texts.
 - Added eight cards for talking about French: « préposition », « infinitif », « subjonctif », « accent aigu », « accent grave », « accent circonflexe », « cédille », and « comment ça s'écrit ? ».
+- Added four everyday expressions: « à lundi », « il fait mauvais », « date de péremption », and « lettre recommandée ».
 - About 300 more words from beginner to upper-intermediate (A1–B2) changed level after another reading of the whole list. Everyday ones, such as « obligatoire », « typique », « critère », and « grignoter », come earlier, and a few that looked easier than they are come later, such as « river » and « mets ». Words you've started keep their progress.
 - The first beginner words (A1), such as « boire », « dormir », and « bus », have shorter examples in the present tense, since the past comes at A2.
 

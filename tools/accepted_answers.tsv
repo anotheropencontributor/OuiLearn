@@ -304,6 +304,11 @@ a-la-verite	to be truthful
 a-la-verite	to tell you the truth
 a-long-terme	in the long run
 a-louer	for hire
+a-lundi	till Monday
+a-lundi	until Monday
+a-lundi	I'll see you on Monday
+a-lundi	see ya Monday
+a-lundi	talk to you on Monday
 a-ma-connaissance	to the best of my knowledge
 a-merveille	marvellously
 a-merveille	beautifully
@@ -2646,6 +2651,9 @@ dans-un-premier-temps	initially
 dans-un-premier-temps	as a first step
 dans-un-premier-temps	first
 dans-un-premier-temps	in the beginning
+date-de-peremption	use-by date
+date-de-peremption	sell-by date
+date-de-peremption	best-before date
 de-bon-coeur	heartily
 de-bon-coeur	wholeheartedly
 de-bon-coeur	with pleasure
@@ -4833,6 +4841,12 @@ il-fait-chaud	the weather is warm
 il-fait-froid	it's cold out
 il-fait-froid	it's cold outside
 il-fait-froid	the weather is cold
+il-fait-mauvais	it's bad weather
+il-fait-mauvais	the weather is awful
+il-fait-mauvais	the weather is terrible
+il-fait-mauvais	the weather is horrible
+il-fait-mauvais	it's nasty out
+il-fait-mauvais	it's horrible out
 il-fait-nuit	it gets dark
 il-fait-nuit	it's dark outside
 il-fait-nuit	it is night
@@ -5509,6 +5523,9 @@ letton	from Latvia
 lettre-adj	educated
 lettre-adj	literate
 lettre-adj	cultivated
+lettre-recommandee	recorded delivery letter
+lettre-recommandee	certified letter
+lettre-recommandee	letter sent by registered post
 lever-de-soleil	sun-up
 lever-du-jour	sunrise
 lever-du-jour	break of day

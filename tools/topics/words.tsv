@@ -434,6 +434,7 @@ shopping	lx-bouton-noun	# bouton
 shopping	lx-carton-noun	# carton
 shopping	lx-choix-noun	# choix
 shopping	lx-courrier-noun	# courrier
+shopping	lettre-recommandee	# lettre recommandée
 shopping	lx-emballer-verb	# emballer
 shopping	lx-marque-noun	# marque
 shopping	lx-paire-noun	# paire
@@ -520,6 +521,7 @@ shopping	petite-annonce	# petite annonce
 shopping	service-apres-vente	# service après-vente
 weather	il-fait-chaud	# il fait chaud
 weather	il-fait-froid	# il fait froid
+weather	il-fait-mauvais	# il fait mauvais
 weather	lx-mouille-adj	# mouillé
 weather	coup-de-soleil	# un coup de soleil
 weather	lx-arc-en-ciel-noun	# arc-en-ciel
@@ -2864,6 +2866,7 @@ food	plat-principal	# plat principal
 food	chaise-haute	# chaise haute
 shopping	grand-magasin	# grand magasin
 shopping	fr-ticket-de-caisse	# ticket de caisse
+shopping	date-de-peremption	# date de péremption
 shopping	fr-liste-de-courses	# liste de courses
 food	fr-liste-de-courses	# liste de courses
 shopping	qc-liste-d-epicerie	# liste d'épicerie

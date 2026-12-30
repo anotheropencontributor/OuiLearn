@@ -266,6 +266,7 @@ TOPICS = [
             E("il-fait-beau", "il fait beau", "A1", ["the weather is nice"],
               [X("Il fait beau aujourd'hui, on mange dehors ?", "The weather's nice today, shall we eat outside?"),
                X("Il a fait beau toute la semaine.", "The weather was nice all week.")],
+              antonyms=[A("il fait mauvais")],
               notes="Weather uses il fait: il fait chaud, froid, mauvais, il fait 20 degrés. But il pleut, il neige, il y a du vent."),
             W("lunettes-de-soleil", "lunettes de soleil", "A2", ["sunglasses"], "fpl", "nom",
               [X("Mets tes lunettes de soleil, la lumière est très forte.", "Put your sunglasses on, the light is very bright.")],

@@ -113,6 +113,7 @@ et-quart
 soixante
 j-ai-faim
 il-fait-chaud
+il-fait-mauvais
 beaucoup-de
 moins-le-quart
 qu-est-ce-que-c-est
@@ -154,6 +155,7 @@ bonne-fin-de-semaine
 bye
 tous-les-jours
 a-demain
+a-lundi
 on-y-va
 cet-apres-midi
 singulier-noun

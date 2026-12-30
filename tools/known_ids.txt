@@ -94,6 +94,7 @@ entry a-la-va-vite
 entry a-la-verite
 entry a-long-terme
 entry a-louer
+entry a-lundi
 entry a-ma-connaissance
 entry a-merveille
 entry a-mesure-que
@@ -912,6 +913,7 @@ entry dans-le-doute
 entry dans-le-pire-des-cas
 entry dans-tous-les-sens
 entry dans-un-premier-temps
+entry date-de-peremption
 entry de-bon-coeur
 entry de-bon-gre
 entry de-bonne-foi
@@ -1797,6 +1799,7 @@ entry il-est-temps-de
 entry il-fait-bon
 entry il-fait-chaud
 entry il-fait-froid
+entry il-fait-mauvais
 entry il-fait-nuit
 entry il-faut-infinitif
 entry il-faut-que
@@ -2063,6 +2066,7 @@ entry letton
 entry lettonie
 entry lettre-adj
 entry lettre-d-information
+entry lettre-recommandee
 entry lever-de-soleil
 entry lever-du-jour
 entry lever-le-camp

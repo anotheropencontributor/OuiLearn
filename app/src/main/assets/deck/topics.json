@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 64,
+ "version": 65,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -871,6 +871,11 @@
     {
      "fr": "Il a fait beau toute la semaine.",
      "en": "The weather was nice all week."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "il fait mauvais"
     }
    ],
    "notes": "Weather uses il fait: il fait chaud, froid, mauvais, il fait 20 degrés. But il pleut, il neige, il y a du vent.",
@@ -12246,6 +12251,7 @@
     "lx-carton-noun",
     "lx-choix-noun",
     "lx-courrier-noun",
+    "lettre-recommandee",
     "lx-emballer-verb",
     "lx-marque-noun",
     "lx-paire-noun",
@@ -12333,6 +12339,7 @@
     "legging",
     "grand-magasin",
     "fr-ticket-de-caisse",
+    "date-de-peremption",
     "fr-liste-de-courses",
     "qc-liste-d-epicerie",
     "heures-d-ouverture",
@@ -12411,6 +12418,7 @@
     "tp-coucher-de-soleil",
     "il-fait-chaud",
     "il-fait-froid",
+    "il-fait-mauvais",
     "lx-mouille-adj",
     "coup-de-soleil",
     "lx-arc-en-ciel-noun",

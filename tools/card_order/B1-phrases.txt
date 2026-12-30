@@ -185,6 +185,7 @@ du-coup
 gagner-du-temps
 assister-a
 sensible
+date-de-peremption
 en-participe-present
 c-est-n-importe-quoi
 a-deux-pas
@@ -265,6 +266,7 @@ sans-cesse
 si-jamais
 faire-du-bien
 il-s-agit-de
+lettre-recommandee
 formidable
 bonne-affaire
 mettre-du-temps-a

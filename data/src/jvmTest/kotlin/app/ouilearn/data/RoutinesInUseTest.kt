@@ -239,4 +239,28 @@ class RoutinesInUseTest {
         routines.pause(0)
         assertTrue(tracker().now()!!.isWeekOff())
     }
+
+    @Test
+    fun anotherIsPutFirst() = runBlocking {
+        routines.useBeside(french)
+        routines.useBeside(history)
+        routines.putFirst(2)
+        val after = settings.current()
+        assertEquals(listOf("Québec", "Mine", "French 102"), names())
+        assertEquals(mine.goals to false, after.routine.goals to after.routine.confetti)
+        assertEquals("each keeps a number of its own", 2, after.besideRoutines.mapNotNullTo(HashSet()) { it.beside }.size)
+        assertEquals(emptyList<Routine>(), after.savedRoutines)
+        routines.putFirst(0)
+        assertEquals(after, settings.current())
+    }
+
+    @Test
+    fun aRoutineGoesBesideStepsAndNotBesideFlashcards() = runBlocking {
+        assertTrue(settings.current().goesBeside(french))
+        assertTrue("turned off", !settings.current().copy(routine = mine.copy(enabled = false)).goesBeside(french))
+        assertTrue(!settings.current().copy(routine = Routine(items = listOf(RoutineItem(RoutineKind.Reviews)))).goesBeside(french))
+        routines.useBeside(french)
+        assertTrue("another week takes the place of the one in use", !settings.current().goesBeside(french.copy(week = 4)))
+        assertEquals("French 102", settings.current().replacedBy(french.copy(week = 4)).name)
+    }
 }

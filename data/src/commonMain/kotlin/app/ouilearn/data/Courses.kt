@@ -47,7 +47,7 @@ data class KeptCourse(val id: String, val course: Course) {
  * use or was, and none the learner has said not now to.
  */
 fun List<KeptCourse>.startsNow(settings: Settings, today: Long): KeptCourse? = filter { kept ->
-    kept.id != settings.routine.course && kept.course.start.let { it != null && it <= today } && today <= kept.course.end!! && kept.startAnswer !in settings.declinedOffers
+    settings.routinesInUse.none { it.course == kept.id } && kept.course.start.let { it != null && it <= today } && today <= kept.course.end!! && kept.startAnswer !in settings.declinedOffers
 }.minByOrNull { it.course.start!! }
 
 /**
@@ -190,13 +190,15 @@ class Courses internal constructor(
         val changed = change(before) ?: return null
         save(id, changed.course)
         var alone = emptyList<Routine>()
-        var was = Routine()
-        var now = Routine()
+        var was = emptyList<Routine>()
+        var now = emptyList<Routine>()
         settings.update { s ->
-            alone = (s.savedRoutines + s.routine).filter { it.course == id && it.week !in changed.numbers }
-            was = s.routine
+            alone = (s.savedRoutines + s.routinesInUse).filter { it.course == id && it.week !in changed.numbers }
+            was = s.routinesInUse
             val today = StudyDay(s.dayStartHour).dayNumber(clock())
-            s.renumbered(id) { changed.numbers[it] }.let { it.copy(routine = it.routine.waitingFrom(was, before, changed.course, today)) }.also { now = it.routine }
+            val moved = s.renumbered(id) { changed.numbers[it] }
+            now = moved.routinesInUse.zip(was) { new, old -> new.waitingFrom(old, before, changed.course, today) }
+            moved.copy(routine = now.first(), besideRoutines = now.drop(1))
         }
         Rearranged(changed) {
             writing.withLock {
@@ -207,7 +209,8 @@ class Courses internal constructor(
                     fun Routine.again() = alone.firstOrNull { course == null && it.samePlanAs(this) }?.let { copy(course = id, week = it.week) } ?: this
                     settings.update { s ->
                         val old = s.renumbered(id) { numbers[it] }
-                        old.copy(routine = if (s.routine == now) was else old.routine.again(), savedRoutines = old.savedRoutines.map { it.again() })
+                        val inUse = s.routinesInUse.zip(old.routinesInUse) { here, back -> was.getOrNull(now.indexOf(here)) ?: back.again() }
+                        old.copy(routine = inUse.first(), besideRoutines = inUse.drop(1), savedRoutines = old.savedRoutines.map { it.again() })
                     }
                 }
             }
@@ -222,9 +225,9 @@ class Courses internal constructor(
         val before = get(id) ?: return null
         val after = before.startingOn(day).let { it.copy(ofClass = ofClass ?: it.ofClass) }
         if (after == before) return null
-        val was = settings.current().routine
+        val was = settings.current()
         put(id, before, after)
-        val now = settings.current().routine
+        val now = settings.current().routinesInUse
         suspend {
             writing.withLock {
                 val here = get(id)
@@ -233,7 +236,7 @@ class Courses internal constructor(
                     ?.let { course -> course.copy(weeks = course.weeks.zip(before.weeks) { week, old -> week.copy(start = old.start) }, ofClass = before.ofClass) }
                 if (here != null && back != null) {
                     save(id, back)
-                    if (settings.current().routine == now) settings.update { it.copy(routine = was) } else follow(id, here, back)
+                    if (settings.current().routinesInUse == now) settings.update { it.copy(routine = was.routine, besideRoutines = was.besideRoutines) } else follow(id, here, back)
                 }
             }
         }
@@ -266,7 +269,7 @@ class Courses internal constructor(
     /** These settings with every week of the course [id] under the number it has now, and those that are gone as routines of their own. */
     private fun Settings.renumbered(id: String, now: (Int) -> Int?): Settings {
         fun Routine.moved(): Routine = if (course != id) this else week?.let(now).let { copy(course = id.takeIf { _ -> it != null }, week = it) }
-        return copy(routine = routine.moved(), savedRoutines = savedRoutines.map { it.moved() })
+        return changingInUse { it.moved() }.copy(savedRoutines = savedRoutines.map { it.moved() })
     }
 
     suspend fun rename(id: String, name: String): Unit = writing.withLock {
@@ -286,14 +289,11 @@ class Courses internal constructor(
         settings.update { s ->
             val today = StudyDay(s.dayStartHour).dayNumber(clock())
             // One in use needs no offer at its new start either, should the learner go back to another routine.
-            val answer = KeptCourse(id, after).startAnswer?.takeIf { s.routine.course == id }
-            s.renumbered(id) { numbers[it] ?: it }.changingInUse(s) { it.followed(id, before, after, numbers, today) }
+            val answer = KeptCourse(id, after).startAnswer?.takeIf { s.routinesInUse.any { it.course == id } }
+            s.changingInUse { it.followed(id, before, after, numbers, today) }.copy(savedRoutines = s.renumbered(id) { numbers[it] ?: it }.savedRoutines)
                 .let { if (answer == null) it else it.copy(declinedOffers = it.declinedOffers + answer) }
         }
     }
-
-    /** These settings with the routine in use as [change] makes it from what it was in [old]. */
-    private fun Settings.changingInUse(old: Settings = this, change: (Routine) -> Routine): Settings = copy(routine = change(old.routine))
 
     /** This routine once the course [id] has gone from [before] to [after], where its weeks have the [numbers] they are given there. */
     private fun Routine.followed(id: String, before: Course, after: Course, numbers: Map<Int, Int>, today: Long): Routine {

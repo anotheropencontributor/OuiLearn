@@ -47,7 +47,8 @@ fun together(routines: List<Routine>): Routine {
  */
 fun List<RoutineInUse>.status(counts: Map<RoutineStep, Int>, isoDay: Int, done: Set<RoutineStep> = emptySet(), day: Long = Long.MAX_VALUE): RoutineStatus {
     val on = first().routine.enabled
-    val each = map { it to it.routine.copy(enabled = on).status(counts, isoDay, done, day, off = it.isOff(day)) }
+    // One without steps yet has nothing to wait for.
+    val each = filter { it.routine.items.isNotEmpty() }.ifEmpty { this }.map { it to it.routine.copy(enabled = on).status(counts, isoDay, done, day, off = it.isOff(day)) }
     each.singleOrNull()?.let { return it.second }
     val shown = (each.filter { it.second.reminds }.ifEmpty { each.filterNot { it.first.isOff(day) } }.ifEmpty { each }).map { it.second }
     val steps = shown.flatMap { it.items }.groupBy { it.item.step }.values.map { same ->

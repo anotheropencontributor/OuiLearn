@@ -116,4 +116,11 @@ class RoutinesInUseTest {
         assertEquals(emptyList(), Routine.decodeAll("""[{"name":"New","items":[{"kind":"Dictation"}],"beside":2}]"""))
         assertEquals(emptyList(), Routine.decodeAll("""[{"name":"New","items":[]}]"""))
     }
+
+    @Test
+    fun oneWithoutStepsYetKeepsNothingOpen() {
+        val both = listOf(use(), use(RoutineItem(RoutineKind.LeOuLa, 10, days = setOf(1))))
+        assertTrue(both.on(monday, gender to 10).complete)
+        assertFalse(both.on(monday + 1).reminds)
+    }
 }

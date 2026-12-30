@@ -552,4 +552,33 @@ class CoursesTest {
         val now = Course("Vieux", listOf(CourseWeek(1, items = listOf(RoutineItem(RoutineKind.Topic, 10, "food", Routine.ALL_DAYS)))))
         assertEquals(now to now, courses.get(id) to courses.all().single().course)
     }
+
+    /** The learner's own routine is first here, and the course goes along beside it as it does alone. */
+    @Test
+    fun aCourseBesideTheLearnersOwnGoesAlong() = runBlocking {
+        val id = courses.keep(sent).id
+        routines.useBeside(sent.week(1)!!.toUse(sent.name, id))
+        suspend fun beside() = settings.current().besideRoutines.single()
+        assertNull("in use, so it isn't offered", courses.all().startsNow(settings.current(), monday))
+
+        courses.rename(id, "French 102 B")
+        courses.change(id, 1) { it.copy(items = it.items.filterNot { item -> item.kind == RoutineKind.NamedLesson }) }
+        assertEquals("French 102 B" to listOf(gender.step), beside().let { it.name to it.items.map { item -> item.step } })
+
+        val moved = courses.rearrange(id) { it.moving(1, later = true) }!!
+        assertEquals(2, beside().week)
+        moved.undo()
+        assertEquals(1, beside().week)
+        val gone = courses.rearrange(id) { it.removing(1, monday) }!!
+        assertEquals(null to null, beside().let { it.course to it.week })
+        gone.undo()
+        assertEquals(id to 1, beside().let { it.course to it.week })
+
+        val before = settings.current()
+        val back = courses.start(id, monday + 7)!!
+        assertTrue(beside() != before.besideRoutines.single() || courses.get(id)!!.start == monday + 7)
+        back()
+        assertEquals(before.routinesInUse, settings.current().routinesInUse)
+        assertEquals("the learner's own is never touched", mine.items, routine().items)
+    }
 }

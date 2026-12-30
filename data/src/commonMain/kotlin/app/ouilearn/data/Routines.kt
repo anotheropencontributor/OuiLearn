@@ -64,6 +64,9 @@ class Routines(
         return before
     }
 
+    /** Puts the routine at [at] among [Settings.routinesInUse] before the others, so that its steps come first. */
+    suspend fun putFirst(at: Int) = settings.update { it.puttingFirst(at) }
+
     /** Changes the routine in use that has the number [beside], or the first one. */
     suspend fun change(beside: Int?, change: (Routine) -> Routine) = settings.update { it.changing(beside, change) }
 
@@ -191,6 +194,12 @@ internal fun Settings.pausing(at: Int, held: Boolean = false): Settings? {
     else copy(besideRoutines = besideRoutines.filterIndexed { i, _ -> i != at - 1 }, savedRoutines = saved)
 }
 
+/** These settings with the routine [at] this place before the others in use. The goals and the switches are for all of them, and stay. */
+internal fun Settings.puttingFirst(at: Int): Settings {
+    val new = besideRoutines.getOrNull(at - 1) ?: return this
+    return copy(routine = routine.using(new).copy(enabled = routine.enabled), besideRoutines = listOf(routine.plan().copy(beside = new.beside)) + (besideRoutines - new))
+}
+
 /** These settings with each routine in use changed. */
 internal fun Settings.changingInUse(change: (Routine) -> Routine): Settings =
     copy(routine = change(routine), besideRoutines = besideRoutines.map { change(it).copy(beside = it.beside) })
@@ -201,10 +210,20 @@ internal fun Settings.changing(beside: Int?, change: (Routine) -> Routine): Sett
     else copy(besideRoutines = besideRoutines.map { if (it.beside == beside) change(it).copy(beside = beside) else it })
 
 /** Where among those in use the course is that [plan] is a week of. It is in use once at most. */
-private fun Settings.placeOfCourse(plan: Routine): Int? = plan.course?.let { course -> routinesInUse.indexOfFirst { it.course == course } }?.takeIf { it >= 0 }
+internal fun Settings.placeOfCourse(plan: Routine): Int? = plan.course?.let { course -> routinesInUse.indexOfFirst { it.course == course } }?.takeIf { it >= 0 }
 
 /** The routine that the learner's own steps go into: the first one in use that isn't a week of a course, or else the first. */
 val Settings.ownRoutine: Routine get() = routinesInUse.firstOrNull { it.course == null } ?: routine
+
+/** The routine whose place [plan] takes: the week in use of the same course, or else the first one. */
+fun Settings.replacedBy(plan: Routine): Routine = routinesInUse[placeOfCourse(plan) ?: 0]
+
+/** The routine in use that is a week of the course [id]. */
+fun Settings.weekInUse(id: String?): Routine? = id?.let { routinesInUse.firstOrNull { it.course == id } }
+
+/** Whether the learner has something else in use that [plan] can go beside. Flashcards alone are no routine to keep. */
+fun Settings.goesBeside(plan: Routine): Boolean =
+    placeOfCourse(plan) == null && routinesInUse.none { it.samePlanAs(plan) } && (besideRoutines.isNotEmpty() || routine.enabled && !routine.onlyFlashcards)
 
 /** Whether [plan] can take the place of the routine in use, which is kept too unless its course holds it. */
 fun Settings.hasRoomToUse(plan: Routine, held: Boolean = false, at: Int = 0): Boolean = usingRoutine(plan, held, placeOfCourse(plan) ?: at) != null

@@ -247,7 +247,7 @@ private fun CoursePreview(
         val options = buildMap {
             put(Dates.Its, arrived)
             if (here != null && !both) here.course.datesKeptIn(arrived)?.let { put(Dates.Mine, it) }
-            else if (!isKept && arrived.isUnderWay(day)) put(Dates.FromNow, arrived.startingOn(Routine.mondayFor(day)))
+            else if (!isKept && arrived.isUnderWay(day)) put(Dates.FromNow, arrived.startingOn(Routine.mondayFor(day)).copy(ofClass = false))
         }
         val course = options[dates] ?: arrived
         val whole = here?.course?.let { if (isWhole) it.replacedBy(course) else it.updatedBy(course) }
@@ -256,7 +256,7 @@ private fun CoursePreview(
         val onto = here?.takeUnless { both && !same }
         val sent = if (onto == null) course else whole ?: course
         val inUse = s.routine.week?.takeIf { s.routine.enabled && s.routine.course == onto?.id }?.let { number -> onto?.course?.numbersIn(sent)?.get(number) ?: number }
-        val next = course.nextFor(day, inUse)?.takeIf { it.items.isNotEmpty() }
+        val next = course.nextFor(day, inUse, onto?.course)?.takeIf { it.items.isNotEmpty() }
         val open: (Int) -> Unit = { number ->
             if (!pressed) {
                 pressed = true

@@ -450,6 +450,24 @@ class CoursesTest {
         assertFalse(routine().items.last().waits(monday - 30))
     }
 
+    /** A week used before it starts goes on waiting for its days when another is put in or taken out before it. */
+    @Test
+    fun aWeekUsedEarlyKeepsWaitingWhenItsDateMoves() = runBlocking {
+        val late = sent.with(sent.week(2)!!.let { it.copy(items = it.items + lesson) })
+        val id = courses.keep(late).id
+        use(id, 2)
+        fun from() = runBlocking { routine() }.items.last().from
+        assertEquals(monday + 9, from())
+        val before = settings.current()
+        val added = courses.rearrange(id) { it.adding(1) }!!
+        assertEquals("past the week off", 4 to monday + 23, routine().week to from())
+        assertTrue(routines.isHeld(routine()))
+        added.undo()
+        assertEquals(before to late, settings.current() to courses.get(id))
+        courses.rearrange(id) { it.removing(1, today) }
+        assertEquals(1 to monday + 2, routine().week to from())
+    }
+
     /** Kept before the term and forgotten: Today offers it when it starts, until the learner answers, and again for another start. */
     @Test
     fun aRoutineKeptForLaterIsOfferedWhenItStarts() = runBlocking {

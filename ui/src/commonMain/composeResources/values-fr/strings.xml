@@ -2833,7 +2833,7 @@
     <string name="routine_class_switch_note">Toute personne qui reçoit cette routine en est avertie avant de les changer.</string>
     <string name="routine_dates">Dates</string>
     <string name="routine_dates_its">Les dates reçues</string>
-    <string name="routine_dates_now">Dès la semaine %1$d, à mon rythme</string>
+    <string name="routine_dates_now">À partir de la semaine %1$d, à mon rythme</string>
     <string name="routine_dates_mine">Mes dates actuelles</string>
     <string name="routine_dates_from">Semaine %1$d : %2$s</string>
     <string name="routine_start_date">Date de début</string>

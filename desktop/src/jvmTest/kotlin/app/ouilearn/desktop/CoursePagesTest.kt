@@ -563,7 +563,7 @@ class CoursePagesTest {
             click("Use week 1")
             waitFor { app.settings.routine.week == 1 }
             assertEquals("2026-03-02", java.time.LocalDate.ofEpochDay(app.course.start!!).toString())
-            assertTrue(app.course.ofClass)
+            assertTrue(!app.course.ofClass, "the learner chose these")
         }
         val mine = app.course
         open(dated.replace("The past", "The future")) {
@@ -571,7 +571,8 @@ class CoursePagesTest {
             click("The dates I have now")
             click("Use week 1")
             waitFor { app.course.weeks[1].about == "The future" }
-            assertEquals(mine.weeks.map { it.start }, app.course.weeks.map { it.start })
+            assertEquals(mine.weeks.map { it.start } to false, app.course.weeks.map { it.start } to app.course.ofClass)
+            runBlocking { app.container.courses.start(app.courses.single().id, mine.start, ofClass = true) }
             waitFor("3 weeks · Started Monday 2 March")
             click("Week 1: Daily life")
             click("Started Monday 2 March")

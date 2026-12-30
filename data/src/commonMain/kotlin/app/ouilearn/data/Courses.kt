@@ -181,7 +181,7 @@ class Courses internal constructor(
 
     /**
      * Adds a week to the course [id], moves one, or takes one out, as [change] says. The learner goes on
-     * with the week they use, whatever its number is now. One that is taken out while it is in use stays as
+     * with the week they use, whatever its number is now, and one used before it starts waits for its new days. One that is taken out while it is in use stays as
      * a routine of its own, as after [delete]. Returns what it did and what takes it back, or null when
      * nothing changed.
      */
@@ -190,9 +190,13 @@ class Courses internal constructor(
         val changed = change(before) ?: return null
         save(id, changed.course)
         var alone = emptyList<Routine>()
+        var was = Routine()
+        var now = Routine()
         settings.update { s ->
             alone = (s.savedRoutines + s.routine).filter { it.course == id && it.week !in changed.numbers }
-            s.renumbered(id) { changed.numbers[it] }
+            was = s.routine
+            val today = StudyDay(s.dayStartHour).dayNumber(clock())
+            s.renumbered(id) { changed.numbers[it] }.let { it.copy(routine = it.routine.waitingFrom(was, before, changed.course, today)) }.also { now = it.routine }
         }
         Rearranged(changed) {
             writing.withLock {
@@ -202,8 +206,8 @@ class Courses internal constructor(
                     val numbers = changed.numbers.entries.associate { (old, new) -> new to old }
                     fun Routine.again() = alone.firstOrNull { course == null && it.samePlanAs(this) }?.let { copy(course = id, week = it.week) } ?: this
                     settings.update { s ->
-                        val now = s.renumbered(id) { numbers[it] }
-                        now.copy(routine = now.routine.again(), savedRoutines = now.savedRoutines.map { it.again() })
+                        val old = s.renumbered(id) { numbers[it] }
+                        old.copy(routine = if (s.routine == now) was else old.routine.again(), savedRoutines = old.savedRoutines.map { it.again() })
                     }
                 }
             }
@@ -244,6 +248,16 @@ class Courses internal constructor(
         if (answer in settings.current().declinedOffers) return {}
         settings.update { it.copy(declinedOffers = it.declinedOffers + answer) }
         return { settings.update { it.copy(declinedOffers = it.declinedOffers - answer) } }
+    }
+
+    /**
+     * This routine, which [was] a week of [before] that starts after [today], with its lessons and texts waiting
+     * for the days that week has in [after]. A week that has begun goes on as it is.
+     */
+    private fun Routine.waitingFrom(was: Routine, before: Course, after: Course, today: Long): Routine {
+        val old = was.week?.let(before::week)?.start?.takeIf { course != null && was.course == course && it > today } ?: return this
+        val by = (week?.let(after::week)?.start ?: return this) - old
+        return copy(items = items.map { item -> if (item.waits(today, ofCourse = true)) item.copy(from = maxOf(today, item.from!! + by)) else item })
     }
 
     /** What [rearrange] did, and what takes it back. */

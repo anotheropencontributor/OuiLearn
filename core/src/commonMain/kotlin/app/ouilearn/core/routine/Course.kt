@@ -93,11 +93,13 @@ data class Course(
     fun replacedBy(newer: Course): Course = Course(newer.name ?: name, newer.weeks, later, newer.ofClass)
 
     /**
-     * The week to use of this, a newer copy of the routine in use, on [today]. Whoever is in a later week
-     * than the calendar has gone ahead, and stays there.
+     * The week to use of this, a newer copy of [before], on [today]. Whoever is in a later week than the
+     * calendar has gone ahead, and stays there, unless this only starts once [before] has ended, as when a
+     * course is taught again.
      */
-    fun nextFor(today: Long, inUse: Int?): CourseWeek? {
+    fun nextFor(today: Long, inUse: Int?, before: Course? = null): CourseWeek? {
         val next = next(today, inUse) ?: return null
+        if (before?.end.let { it != null && start.let { new -> new != null && new > it } }) return next
         return inUse?.takeIf { next.start != null && it > next.number }?.let(::week)?.takeIf { it.items.isNotEmpty() } ?: next
     }
 

@@ -48,6 +48,7 @@ import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.text.PastedError
 import app.ouilearn.data.KeptCourse
 import app.ouilearn.ui.components.Chevron
+import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.PLACE_INSET
 import app.ouilearn.ui.components.PlaceDivider
 import app.ouilearn.ui.components.ShownError
@@ -211,12 +212,19 @@ internal fun WeekRow(week: CourseWeek, detail: String, tag: String?, modifier: M
     ) {
         start?.invoke()
         val label = @Composable { if (tag != null) Tag(tag, if (shown) scheme.surface else scheme.secondaryContainer, if (shown) scheme.onSurface else scheme.onSecondaryContainer) }
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(weekTitle(week), style = MaterialTheme.typography.titleMedium)
-            Text(detail, style = MaterialTheme.typography.bodyMedium, color = if (shown) scheme.onSecondaryContainer else scheme.onSurfaceVariant)
-            if (under) label()
+        val words = @Composable { modifier: Modifier ->
+            Column(modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(weekTitle(week), style = MaterialTheme.typography.titleMedium)
+                Text(detail, style = MaterialTheme.typography.bodyMedium, color = if (shown) scheme.onSecondaryContainer else scheme.onSurfaceVariant)
+                if (under) label()
+            }
         }
-        if (!under) label()
+        // The handle takes room too, and with the tag beside it a long week was five lines high on a small phone.
+        if (start != null && !under) EndOrUnder(end = label, modifier = Modifier.weight(1f), oneLine = true) { words(Modifier) }
+        else {
+            words(Modifier.weight(1f))
+            if (!under) label()
+        }
         end()
     }
 }

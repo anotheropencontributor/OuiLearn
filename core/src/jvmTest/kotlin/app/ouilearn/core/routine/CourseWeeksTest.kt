@@ -238,6 +238,9 @@ class CourseWeeksTest {
         assertEquals(null, theirs.datesKeptIn(theirs))
         assertEquals(theirs.startingOn(null), theirs.startingOn(null).datesKeptIn(theirs))
         assertEquals(null, mine.datesKeptIn(theirs.startingOn(null)))
+        // The dates are the learner's own, so they aren't those of a class.
+        assertEquals(mine, mine.datesKeptIn(theirs.copy(ofClass = true)))
+        assertEquals(theirs.startingOn(null), theirs.startingOn(null).datesKeptIn(theirs.copy(ofClass = true)))
     }
 
     /** A teacher whose class has begun can send only the weeks to come. */
@@ -259,6 +262,10 @@ class CourseWeeksTest {
         assertEquals(3, dated.nextFor(monday + 1, inUse = 3)?.number)
         assertEquals(2, dated.nextFor(monday + 8, inUse = 1)?.number)
         assertEquals(2, dated.startingOn(null).nextFor(monday, inUse = 1)?.number)
+        // The course is taught again a year later, or only begins a week late.
+        val again = dated.startingOn(monday + 364)
+        for (day in listOf(monday + 1, monday + 350, monday + 364)) assertEquals(1, again.nextFor(day, inUse = 3, before = dated)?.number)
+        assertEquals(3, dated.startingOn(monday + 7).nextFor(monday + 1, inUse = 3, before = dated)?.number)
         assertEquals(listOf(false, false, true, true), listOf(monday - 1, monday + 5, monday + 6, monday + 100).map { dated.isUnderWay(it) })
         assertEquals(listOf(monday, monday, monday + 7), listOf(monday, monday + 5, monday + 6).map(Routine::mondayFor))
     }

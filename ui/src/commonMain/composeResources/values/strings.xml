@@ -1464,6 +1464,14 @@
         <item quantity="other">A text to read, with %1$d of the words you’ve just studied</item>
     </plurals>
     <string name="study_practise_slipped_note">This practice saves no review.</string>
+    <string name="study_direction_note">For this session only. The other cards stay due.</string>
+    <string name="study_direction_off">%1$s is off in Settings, under Card direction. You can still practise it here.</string>
+    <string name="study_practise_direction">Practise %1$s</string>
+    <plurals name="study_practise_direction_note">
+        <item quantity="one">%1$d word you know. This practice saves no review.</item>
+        <item quantity="other">%1$d words you know. This practice saves no review.</item>
+    </plurals>
+    <string name="study_practise_direction_empty">There are no words to practise right now. Those that still come up today are left out, and so are those you’ve just answered.</string>
     <string name="study_easier_label">Easier word</string>
     <string name="study_easier_title">An easier word</string>
     <string name="study_easier_body">This word is below your level. A few are mixed into your new cards each day, so you can check you know them. “I know it” marks it as known straight away. You can stop easier words here, from the menu during review, or in Settings.</string>

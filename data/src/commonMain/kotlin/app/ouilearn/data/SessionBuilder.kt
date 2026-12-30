@@ -34,6 +34,8 @@ internal class SessionBuilder(
     private val now: Long,
     private val extra: Extra,
     private val due: Due?,
+    /** The one direction to ask, of those studied. The cards of the others stay as they are, for another session. */
+    private val only: Direction? = null,
 ) {
     private val day = StudyDay(settings.dayStartHour)
     private val dayStart = day.start(now)
@@ -48,9 +50,11 @@ internal class SessionBuilder(
     suspend fun build(): Session {
         val steps = db.cards().learning(scope, until = dayEnd, dayStart = dayStart, topic = topic)
         // A session of new cards alone leaves them out, but their words are still busy.
-        val learning = if (mode == StudyMode.NewOnly) emptyList() else steps
-        val reviews = reviews(learning.ids())
-        val new = if (mode == StudyMode.ReviewsOnly) NewCards() else newCards(busy = steps.ids() + reviews.ids())
+        val learning = if (mode == StudyMode.NewOnly) emptyList() else steps.filter(::isAsked)
+        // A word in its steps in another direction is busy too.
+        val inSteps = if (only == null) learning.ids() else steps.ids()
+        val reviews = reviews(inSteps)
+        val new = if (mode == StudyMode.ReviewsOnly) NewCards() else newCards(busy = steps.ids() + reviews.ids() + otherReviews(inSteps)).asked()
         return Session(
             cards = learning + AfterBreak.order(reviews, interleave(new.cards, new.easier), firstCards(learning.size)),
             easier = new.easier.ids(),
@@ -58,18 +62,25 @@ internal class SessionBuilder(
         )
     }
 
+    private fun isAsked(card: CardEntity) = only == null || card.direction == only
+
+    /** The words with a review in a direction left out of this session. A new card doesn't take their place, as it wouldn't in the whole one. */
+    private suspend fun otherReviews(inSteps: Set<String>): Set<String> = if (only == null) emptySet() else reviews(inSteps, only = null).ids()
+
     /**
      * The day's reviews besides the words [inSteps], one direction of a word per day: « chat » just before
      * "cat" would give the answer away. The query skips a card whose other direction was already studied today,
      * and distinctBy keeps one of the directions that are due together. The other ones come up on a later day.
      */
-    private suspend fun reviews(inSteps: Set<String>): List<CardEntity> {
+    private suspend fun reviews(inSteps: Set<String>, only: Direction? = this.only): List<CardEntity> {
         val places = reviewPlaces()
         if (places == 0) return emptyList()
         // So the query reads up to one card per direction studied for each review left. After a break
         // it reads them all, since the likeliest to be remembered are picked from everything that waits.
-        val limit = if (onBreak) NO_LIMIT else places * directions.size + inSteps.size
-        val waiting = db.cards().due(scope, until = dayEnd, dayStart = dayStart, limit = limit, topic = topic).filter { it.entryId !in inSteps }
+        // For one direction too, since the cards of the other are among them.
+        val limit = if (onBreak || only != null) NO_LIMIT else places * directions.size + inSteps.size
+        val waiting = db.cards().due(scope, until = dayEnd, dayStart = dayStart, limit = limit, topic = topic)
+            .filter { it.entryId !in inSteps && (only == null || it.direction == only) }
         val inOrder =
             if (onBreak) waiting.shuffled().sortedByDescending { fsrs.retrievability(it.memory(), now) }.distinctBy { it.entryId }
             else waiting.distinctBy { it.entryId }.shuffled()
@@ -88,6 +99,9 @@ internal class SessionBuilder(
 
     /** New [cards], and the [easier] words that go between them. */
     private class NewCards(val cards: List<CardEntity> = emptyList(), val easier: List<CardEntity> = emptyList())
+
+    /** The day's new cards are chosen as for the whole session, so asking one direction neither adds to them nor changes their order. */
+    private fun NewCards.asked() = if (only == null) this else NewCards(cards.filter(::isAsked), easier.filter(::isAsked))
 
     /**
      * The new cards of the session. Easier words and sentences come off the top, each up to its share of the

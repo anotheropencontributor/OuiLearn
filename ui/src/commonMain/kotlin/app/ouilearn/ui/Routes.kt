@@ -48,7 +48,7 @@ import kotlinx.serialization.Serializable
  * [words], ids joined by commas, makes the session free practice of those words. After a break a session
  * holds as many cards as the daily goal at a time, unless it is the [whole] day's.
  */
-@Serializable data class StudyRoute(val topic: String? = null, val mode: String = app.ouilearn.data.StudyMode.All.name, val more: Boolean = false, val words: String? = null, val whole: Boolean = false)
+@Serializable data class StudyRoute(val topic: String? = null, val mode: String = app.ouilearn.data.StudyMode.All.name, val more: Boolean = false, val words: String? = null, val whole: Boolean = false, val direction: String? = null, val practise: Boolean = false)
 
 @Serializable object TopicsRoute
 @Serializable data class TopicRoute(val id: String)

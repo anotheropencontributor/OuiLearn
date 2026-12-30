@@ -32,6 +32,7 @@ import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StatsRepository
 import app.ouilearn.data.StudyDay
+import app.ouilearn.data.StudyDirections
 import app.ouilearn.data.StudyMode
 import app.ouilearn.data.StudyRepository
 import app.ouilearn.data.TodayProgress
@@ -123,6 +124,9 @@ data class StudyUiState(
     val asksTyping get() = typing && canType
 }
 
+/** What the Card direction menu offers: the size of the day's session in each direction, null being all of them, and how many words there are to practise. */
+data class DirectionCounts(val cards: Map<Direction?, Int>, val practice: Int)
+
 data class Celebration(val streak: Int, val record: Boolean)
 
 class StudyViewModel(
@@ -143,6 +147,10 @@ class StudyViewModel(
     private val words: List<String> = emptyList(),
     /** After a break, all of the day's cards rather than as many as the daily goal at a time. */
     private val whole: Boolean = false,
+    /** The one direction this session asks, or null for those of the settings. */
+    val direction: Direction? = null,
+    /** Free practice of known words in [direction] instead of the day's cards. */
+    val practisesDirection: Boolean = false,
     private val clock: AnswerClock = AnswerClock(),
     /** Told of each of the topic's words the first time it is answered in free practice, and of one taken back (-1). */
     private val onPractised: (topic: String, words: Int) -> Unit = { _, _ -> },
@@ -150,6 +158,12 @@ class StudyViewModel(
     private val repo = study
     private val _state = MutableStateFlow(StudyUiState())
     val state: StateFlow<StudyUiState> = _state.asStateFlow()
+
+    private val _directions = MutableStateFlow<DirectionCounts?>(null)
+
+    /** For the Card direction menu. Null until [countDirections] has counted. */
+    val directions: StateFlow<DirectionCounts?> = _directions.asStateFlow()
+    private var directionsJob: Job? = null
 
     /** The day's counts as the page last showed them. */
     internal var countsSeen: TodayProgress? = null
@@ -169,14 +183,14 @@ class StudyViewModel(
     private val inContext = HashMap<String, WordInContext>()
 
     /**
-     * Free practice of [topic] or of [words]: their cards in any state, graded only in memory. Again brings a
+     * Free practice of [topic], of [words], or of a [direction]: their cards in any state, graded only in memory. Again brings a
      * card back a few cards later. Ratings write no reviews, so when each word comes up stays the
      * same; marks from the menu and notes still save.
      */
     private var practice = false
 
     /** Whether the session is the day's cards, and not those of a topic or chosen words. */
-    val ofTheDay: Boolean get() = topic == null && words.isEmpty()
+    val ofTheDay: Boolean get() = topic == null && words.isEmpty() && !practisesDirection
 
     /** The words answered in free practice so far, one for each answer. */
     private val practised = mutableListOf<String>()
@@ -206,15 +220,17 @@ class StudyViewModel(
             val today = stats.today().first()
             countFrom(today)
             val settings = settingsRepo.current()
-            practice = words.isNotEmpty() || topic != null && (practiceChoice ?: !settings.topicPracticeCounts)
+            practice = words.isNotEmpty() || practisesDirection || topic != null && (practiceChoice ?: !settings.topicPracticeCounts)
             _state.update { it.copy(settings = settings, practice = practice) }
             cards = SessionCards(practice)
             val first = if (words.isNotEmpty()) {
                 repo.practiceWords(settings, words)
+            } else if (practisesDirection && direction != null) {
+                repo.practiceDirection(settings, direction)
             } else if (practice && topic != null) {
                 repo.practiceSession(settings, topic)
             } else {
-                val session = repo.buildSession(settings, topic, mode)
+                val session = repo.buildSession(settings, topic, mode, only = direction)
                 easierIds += session.easier
                 val batch = session.inBatches && !whole && topic == null && mode == StudyMode.All
                 _state.update { it.copy(batch = batch) }
@@ -259,10 +275,10 @@ class StudyViewModel(
      * The next cards: after a break as many as the daily goal again, or all that is left once the break is
      * over, and otherwise the day's own while there are any ([restOfDay]). Then those past the day's limits,
      * from the same queue in the same order: reviews the daily maximum held back, or else a few new cards.
-     * Empty when the day has nothing more to give.
+     * Empty when the day has nothing more to give, and for a session in one [direction], which leads to the whole one instead.
      */
     private suspend fun nextBatch(): List<CardEntity> {
-        if (practice || topic != null) return emptyList()
+        if (practice || topic != null || direction != null) return emptyList()
         val today = stats.today().first()
         // Fewer answers than the session has counted: a new study day has begun.
         if (today.untouched(mode) || today.reviewedToday < reviewedBefore + _state.value.reviewed) countFrom(today)
@@ -324,6 +340,21 @@ class StudyViewModel(
             showNext()
         }
     }
+
+    /** Counts the day's cards in each direction, and the words to practise in the one [practiceDirection] names. */
+    fun countDirections() {
+        directionsJob?.cancel()
+        directionsJob = viewModelScope.launch {
+            repo.settle()
+            val settings = settingsRepo.current()
+            val cards = listOf(null, Direction.Recognition, Direction.Production).associateWith { repo.sessionSize(settings, it) }
+            _directions.value = DirectionCounts(cards, repo.practiceDirection(settings, practiceDirection(settings)).size)
+        }
+    }
+
+    /** The direction there is practice for: this session's own, or else the harder one, unless it is the only one studied. */
+    fun practiceDirection(settings: Settings): Direction =
+        direction ?: if (settings.directions == StudyDirections.EnglishToFrench) Direction.Recognition else Direction.Production
 
     fun onTyped(text: String) = _state.update { it.copy(typed = text) }
 

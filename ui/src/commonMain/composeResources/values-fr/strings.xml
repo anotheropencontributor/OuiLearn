@@ -1482,6 +1482,15 @@
         <item quantity="other">Un texte à lire, avec %1$d des mots que vous venez d’étudier</item>
     </plurals>
     <string name="study_practise_slipped_note">Cet entraînement n’enregistre aucune révision.</string>
+    <string name="study_direction_note">Pour cette séance seulement. Les autres cartes restent à revoir.</string>
+    <string name="study_direction_off">«\u00a0%1$s\u00a0» est désactivé dans les réglages, sous «\u00a0Sens des cartes\u00a0». Vous pouvez quand même vous y entraîner ici.</string>
+    <string name="study_practise_direction">S’entraîner\u00a0: %1$s</string>
+    <plurals name="study_practise_direction_note">
+        <item quantity="one">%1$d mot que vous connaissez. Cet entraînement n’enregistre aucune révision.</item>
+        <item quantity="many">%1$d mots que vous connaissez. Cet entraînement n’enregistre aucune révision.</item>
+        <item quantity="other">%1$d mots que vous connaissez. Cet entraînement n’enregistre aucune révision.</item>
+    </plurals>
+    <string name="study_practise_direction_empty">Il n’y a aucun mot à travailler pour le moment. Ceux qui doivent encore venir aujourd’hui sont laissés de côté, comme ceux que vous venez de voir.</string>
     <string name="study_easier_label">Mot plus facile</string>
     <string name="study_easier_title">Un mot plus facile</string>
     <string name="study_easier_body">Ce mot est sous votre niveau. Quelques-uns sont mêlés chaque jour à vos nouvelles cartes, pour vérifier que vous les connaissez. « Je connais » le marque tout de suite comme connu. Vous pouvez arrêter les mots plus faciles ici, depuis le menu pendant la révision ou dans les réglages.</string>

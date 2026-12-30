@@ -18,6 +18,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
@@ -69,6 +70,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.key
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -77,6 +79,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.isSpecified
@@ -86,6 +89,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.deck.Level
 import app.ouilearn.data.StudyMode
 import app.ouilearn.data.TodayProgress
+import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.BarButton
@@ -117,7 +121,6 @@ import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.centredPage
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.isCommandPress
-import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.components.lowWindow
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.springProgress
@@ -139,6 +142,7 @@ import app.ouilearn.ui.res.flag_shaky_action
 import app.ouilearn.ui.res.nav_today
 import app.ouilearn.ui.res.report_title
 import app.ouilearn.ui.res.settings_daily_goal
+import app.ouilearn.ui.res.settings_directions
 import app.ouilearn.ui.res.settings_mix_easier
 import app.ouilearn.ui.res.shortcut_study
 import app.ouilearn.ui.res.study_goal_folded
@@ -162,6 +166,9 @@ import org.jetbrains.compose.resources.stringResource
 /** How far into a session the texts are read: once the first card is on screen and answered. */
 private const val TEXTS_AFTER_MS = 5_000L
 
+/** A shorter line than this says nothing of how far the session is. */
+private val SHORTEST_LINE = 40.dp
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun StudyScreen(
@@ -180,9 +187,15 @@ fun StudyScreen(
     words: String? = null,
     /** After a break, all of the day's cards rather than as many as the daily goal at a time. */
     whole: Boolean = false,
+    /** The one direction to ask, or null for those of the settings. */
+    direction: Direction? = null,
+    /** Practises known words freely in [direction] instead of studying the day's cards. */
+    practise: Boolean = false,
+    /** Opens a session in one direction, or in those of the settings for null, in this one's place; true for free practice. */
+    onDirection: (Direction?, Boolean) -> Unit = { _, _ -> },
 ) {
-    val vm = appViewModel(key = "study-$topic-${mode.name}-$more-${words.orEmpty()}-$whole") {
-        StudyViewModel(it.deck, it.deckReady, it.settings, it.sounds, it.speaker, it.stats, it.study, topic, mode, startWithMore = more, onPractised = it.activityProgress::recordTopicPractised, words = words?.split(',').orEmpty(), whole = whole, clock = it.answerClock)
+    val vm = appViewModel(key = "study-$topic-${mode.name}-$more-${words.orEmpty()}-$whole-$direction-$practise") {
+        StudyViewModel(it.deck, it.deckReady, it.settings, it.sounds, it.speaker, it.stats, it.study, topic, mode, startWithMore = more, onPractised = it.activityProgress::recordTopicPractised, words = words?.split(',').orEmpty(), whole = whole, direction = direction, practisesDirection = practise, clock = it.answerClock)
     }
     val state by vm.state.collectAsStateWithLifecycle()
     LifecycleStartEffect(vm) {
@@ -200,7 +213,7 @@ fun StudyScreen(
     // A card has the session's overview beside it. The end of a session and the wait for a
     // learning step are pages of their own, with nothing to put there.
     CentredOverviewFrame(FocusWidth, overview = !state.finished && state.waitingUntil == null) { beside, column ->
-        StudyPage(vm, topic, mode, beside, column, onClose, onOpenEntry, onOpenText, onOpenLesson, onOpenLink, onStudyMode)
+        StudyPage(vm, topic, mode, beside, column, onClose, onOpenEntry, onOpenText, onOpenLesson, onOpenLink, onStudyMode, onDirection)
     }
 }
 
@@ -218,6 +231,7 @@ private fun StudyPage(
     onOpenLesson: (String) -> Unit,
     onOpenLink: (AppLink) -> Unit,
     onStudyMode: (StudyMode, Boolean) -> Unit,
+    onDirection: (Direction?, Boolean) -> Unit,
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
     var menuOpen by remember { mutableStateOf(false) }
@@ -247,7 +261,9 @@ private fun StudyPage(
     // it moved the card and its buttons.
     var switchSeen by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(both) { if (both) switchSeen = true }
-    val switchShown = topic == null && !state.practice && !state.batch && !state.finished && !state.loading && state.waitingUntil == null &&
+    val directionShown = vm.ofTheDay || vm.practisesDirection
+    val directionCounts by vm.directions.collectAsStateWithLifecycle()
+    val switchShown = topic == null && vm.direction == null && !state.practice && !state.batch && !state.finished && !state.loading && state.waitingUntil == null &&
         counts != null && (both || switchSeen || mode != app.ouilearn.data.StudyMode.All)
     var finishes by rememberSaveable { mutableIntStateOf(0) }
     // Folded, the overview keeps the day's goal only. Free practice doesn't count towards the goal
@@ -270,7 +286,7 @@ private fun StudyPage(
         topBar = { Column {
             val left = pluralStringResource(Res.plurals.cards_left, state.remaining, grouped(state.remaining))
             // With the switch below the bar, the mode is already on screen, and a free practice's cards say so themselves.
-            val prefix = if (state.practice) (if (slim) null else stringResource(Res.string.study_mode_practice)) else if (switchShown && !slim) null else when (mode) {
+            val prefix = if (state.practice) (if (slim) null else stringResource(Res.string.study_mode_practice)) else if (vm.direction != null) stringResource(vm.direction.label) else if (switchShown && !slim) null else when (mode) {
                 app.ouilearn.data.StudyMode.ReviewsOnly -> stringResource(Res.string.study_mode_reviews)
                 app.ouilearn.data.StudyMode.NewOnly -> stringResource(Res.string.study_mode_new)
                 app.ouilearn.data.StudyMode.All -> null
@@ -291,7 +307,19 @@ private fun StudyPage(
             val reports = reportButtonsOn() && state.entry?.isOwn != true
             // While an answer waits to be saved, on a full device say, nothing here can change it.
             val canUndo = state.canUndo && !state.saving
+            val directions = if (directionShown) directionChoices(state.settings, vm.direction, vm.practisesDirection, state.remaining, directionCounts) else emptyList()
+            val practice = vm.practiceDirection(state.settings)
+            val ownBar = LocalNativeBar.current != null
+            val directionMenu = if (directionShown && ownBar) directionButtons(directions, practice, vm.practisesDirection, directionCounts, onDirection) else emptyList()
+            // A menu the platform draws says nothing when it opens, so its counts are taken with each card.
+            if (directionShown && ownBar) LaunchedEffect(state.cardToken) { if (state.card != null) vm.countDirections() }
             val actions: @Composable RowScope.() -> Unit = {
+                // The iPhone's bar has no room for a third button, and its menu has these.
+                if (directionShown && (state.card != null || state.loading) && !(ownBar && fewButtons)) {
+                    BarButton(stringResource(Res.string.settings_directions), "arrow.left.arrow.right", {}, enabled = state.card != null, menu = directionMenu) {
+                        DirectionButton(state.settings, directions, practice, vm.practisesDirection, directionCounts, enabled = state.card != null && !state.saving, onOpen = vm::countDirections, onDirection = onDirection)
+                    }
+                }
                 BarButton(stringResource(Res.string.action_undo), "arrow.uturn.backward", vm::undo, enabled = canUndo) {
                     Tip(stringResource(Res.string.action_undo)) {
                         IconButton(onClick = vm::undo, enabled = canUndo) {
@@ -321,6 +349,7 @@ private fun StudyPage(
                         emptyList()
                     }
                     val menu = buildList {
+                        if (fewButtons) addAll(directionMenu)
                         sessions.forEach { add(NativeBarButton(it.label, "", it.enabled, it.chosen, it.onChoose)) }
                         add(NativeBarButton(stringResource(Res.string.flag_mastered_action), "checkmark.seal", !state.saving, false, { vm.flag(Flag.Mastered) }))
                         add(NativeBarButton(stringResource(Res.string.flag_shaky_action), "exclamationmark.triangle", !state.saving, false, { vm.flag(Flag.Shaky) }))
@@ -381,7 +410,7 @@ private fun StudyPage(
                 TopAppBar(
                     title = {
                         if (slim) {
-                            if (showCard) SessionLine(done, state.remaining, title)
+                            if (showCard) SessionLine(done, title, left, grouped(state.remaining))
                             return@TopAppBar
                         }
                         // The page's name and the count of cards change places as the overview opens and folds.
@@ -437,7 +466,7 @@ private fun StudyPage(
                 // What the end of the day's cards offers: the rest of them in another session, or a few past
                 // the day's limits. Topic sessions and chosen words end as they are.
                 val plain = vm.ofTheDay
-                val onward = if (plain && today != null && counted != null) onwardFrom(mode, today, state.noMore, state.batch, state.settings.dailyGoal, waiting = !state.finished) else Onward()
+                val onward = if (vm.direction != null && today != null && (counted != null || state.practice)) onwardFromDirection(today, state.settings.dailyGoal) else if (plain && today != null && counted != null) onwardFrom(mode, today, state.noMore, state.batch, state.settings.dailyGoal, waiting = !state.finished) else Onward()
                 val onMore: () -> Unit = {
                     val elsewhere = onward.extraIn
                     if (elsewhere != null) onStudyMode(elsewhere, true) else vm.more()
@@ -448,7 +477,10 @@ private fun StudyPage(
                     state.finished -> {
                         // Confetti for the first finish only: each batch asked for after it ends quietly.
                         val first = remember { finishes == 0 }
-                        LaunchedEffect(Unit) { finishes++ }
+                        LaunchedEffect(Unit) {
+                            finishes++
+                            if (vm.direction != null && !state.practice) vm.countDirections()
+                        }
                         Finished(
                             state.reviewed,
                             state.cardsDone,
@@ -465,6 +497,8 @@ private fun StudyPage(
                             onMore = onMore,
                             slipped = state.slippedWords.size,
                             onPractise = vm::practiseSlipped,
+                            direction = vm.direction,
+                            practiseDirection = vm.direction?.takeIf { !state.practice && (directionCounts?.practice ?: 0) > 0 }?.let { { onDirection(it, true) } },
                             words = {
                                 SessionWords(state, onOpenEntry, onOpenLink)
                                 WhatNext(state, onOpenText, onOpenLesson)
@@ -554,9 +588,16 @@ private fun MenuCheck(label: String, on: Boolean, onToggle: () -> Unit) {
     )
 }
 
-/** How far the session is, in the top bar of a narrow page: a bar and how many cards are [left]. With large text the number stands alone, since the bar has no room for a second line. */
+/**
+ * How far the session is, in the top bar of a narrow page: a bar and how many cards are left. It says that in the
+ * longest way that leaves the bar some room, [title] or [words] or, with large text say, [count] alone.
+ */
 @Composable
-private fun SessionLine(done: Float, left: Int, words: String) {
+private fun SessionLine(done: Float, title: String, words: String, count: String) = BoxWithConstraints {
+    val style = MaterialTheme.typography.labelLarge
+    val measurer = rememberTextMeasurer()
+    val room = constraints.maxWidth - with(LocalDensity.current) { (SHORTEST_LINE + Spacing.m).roundToPx() }
+    val text = listOf(title, words).firstOrNull { measurer.measure(it, style, softWrap = false, maxLines = 1).size.width <= room } ?: count
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
         LinearProgressIndicator(
             progress = springProgress(done),
@@ -565,11 +606,11 @@ private fun SessionLine(done: Float, left: Int, words: String) {
             drawStopIndicator = {},
         )
         Text(
-            if (largeText()) grouped(left) else words,
-            style = MaterialTheme.typography.labelLarge,
-            maxLines = 2,
+            text,
+            style = style,
+            maxLines = 1,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.semantics { contentDescription = words },
+            modifier = Modifier.semantics { contentDescription = title },
         )
     }
 }

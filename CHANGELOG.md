@@ -22,6 +22,8 @@ Your progress stays as it is.
 ### Study
 
 - A round keyboard button to the right of **Show answer** goes over to typing your answers, and the one beside **Check** goes back. On a phone this was in the ⋮ menu, and on a wide window in the top bar. With a keyboard, Ctrl T does the same (⌘T on a Mac).
+- The ⇄ button at the top of Study goes over to English → French cards alone, to French → English alone, or back to both. It's for that session only: the other cards stay due, and **Card direction** in Settings stays as it is.
+- Under those choices, **Practise English → French** takes up to 20 words you know and saves no review. It leaves out the words that still come up today and those you answered in the last ten minutes. If you study French → English only, you can try the other direction there too.
 - A study session you left for another page no longer reads its next card aloud from there. That happened when a card's wait of a few minutes ended, or when you marked its word on the word's page. The card is read once you're back in the session, or once you open the app again if it was minimised or in the background.
 - Space after a click on **Undo** shows the answer. It used to press **Undo** again, although nothing showed that the button was still selected. The same goes for other buttons clicked with the mouse, and for the pages that ask questions.
 - When you take more cards than the day has, the numbers beside the card count them too. "11 left" could stand over "All 9" and "New 0" while a new card was on screen.

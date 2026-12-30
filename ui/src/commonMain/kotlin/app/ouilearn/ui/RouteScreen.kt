@@ -34,6 +34,7 @@ import app.ouilearn.data.LookUps
 import app.ouilearn.data.LookedUp
 import app.ouilearn.data.LookedUpKind
 import app.ouilearn.data.StudyMode
+import app.ouilearn.data.db.Direction
 import app.ouilearn.ui.about.AboutScreen
 import app.ouilearn.ui.browse.BrowseScreen
 import app.ouilearn.ui.browse.ListPart
@@ -750,6 +751,9 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
                     onStudyMode = { next, more -> nav.replace(StudyRoute(route.topic, next.name, more, whole = !more)) },
                     words = route.words,
                     whole = route.whole,
+                    direction = Direction.entries.firstOrNull { it.name == route.direction },
+                    practise = route.practise,
+                    onDirection = { direction, practise -> nav.replace(StudyRoute(direction = direction?.name, practise = practise)) },
                 )
             }
         }

@@ -30,6 +30,9 @@
         <item quantity="one">Practice this one</item>
         <item quantity="other">Practice these %1$d</item>
     </plurals>
+    <string name="study_direction_off">%1$s is off in Settings, under Card direction. You can still practice it here.</string>
+    <string name="study_practise_direction">Practice %1$s</string>
+    <string name="study_practise_direction_empty">There are no words to practice right now. Those that still come up today are left out, and so are those you’ve just answered.</string>
     <string name="settings_folder_appearance">Theme, colors, text size, fonts, and tabs</string>
     <string name="settings_folder_about">What’s new, feedback, the tour, what has moved, licenses, and credits</string>
     <string name="settings_colours">Colors</string>

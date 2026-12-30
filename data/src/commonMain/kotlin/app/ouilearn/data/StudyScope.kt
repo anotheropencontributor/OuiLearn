@@ -159,6 +159,9 @@ private fun CardDao.observeFreshCount(
 suspend fun CardDao.practice(scope: StudyScope, topic: String, limit: Int): List<CardEntity> =
     practice(topic, scope.directions, scope.regions, limit)
 
+suspend fun CardDao.practiceKnown(scope: StudyScope, direction: Direction, justSince: Long, dayStart: Long, until: Long, limit: Int): List<CardEntity> =
+    practiceKnown(direction.name, scope.directions, scope.regions, scope.includeMastered, justSince, dayStart, until, limit)
+
 suspend fun CardDao.untriaged(scope: StudyScope, limit: Int): List<String> =
     untriaged(scope.startLevel, scope.decks, scope.topics, scope.regions, scope.region, limit)
 

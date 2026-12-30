@@ -62,6 +62,7 @@ import app.ouilearn.data.Pitfall
 import app.ouilearn.data.StudyMode
 import app.ouilearn.data.SuggestedText
 import app.ouilearn.data.TodayProgress
+import app.ouilearn.data.db.Direction
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.Confetti
 import app.ouilearn.ui.components.EndButton
@@ -115,6 +116,8 @@ import app.ouilearn.ui.res.study_next_reviews
 import app.ouilearn.ui.res.study_nothing_due
 import app.ouilearn.ui.res.study_practice_done_body
 import app.ouilearn.ui.res.study_practice_empty
+import app.ouilearn.ui.res.study_practise_direction
+import app.ouilearn.ui.res.study_practise_direction_empty
 import app.ouilearn.ui.res.study_practise_slipped
 import app.ouilearn.ui.res.study_practise_slipped_note
 import app.ouilearn.ui.res.study_text_words
@@ -237,6 +240,20 @@ internal fun onwardFrom(mode: StudyMode, today: TodayProgress, noMore: Boolean, 
         if (!all.none) return Onward(extra = all, extraIn = StudyMode.All, spread = spread)
     }
     return Onward()
+}
+
+/**
+ * What follows a session in one direction, or practice of one: the day's other cards, in a session of everything.
+ * After a break those are as many as the daily goal at a time.
+ */
+internal fun onwardFromDirection(today: TodayProgress, dailyGoal: Int): Onward {
+    val ready = today.dueReady + today.newAvailable
+    if (ready <= 0) return Onward()
+    val back = today.back.inBatches
+    return Onward(
+        batch = Batch(if (back) minOf(ready, dailyGoal.coerceAtLeast(1)) else ready, left = if (back) today.dueNow + today.reviewsHeld + today.newAvailable else ready),
+        extraIn = StudyMode.All,
+    )
 }
 
 /**
@@ -460,6 +477,9 @@ internal fun Finished(
     /** How many words slipped, which [onPractise] goes over once more. */
     slipped: Int,
     onPractise: () -> Unit,
+    /** The one direction the session asked, and the way to practise it freely where there are words for that. */
+    direction: Direction? = null,
+    practiseDirection: (() -> Unit)? = null,
     words: @Composable () -> Unit,
 ) {
     // A check mark that springs into place beside the summary, with confetti when cards were completed.
@@ -493,9 +513,10 @@ internal fun Finished(
             foot = {
                 EndButton(stringResource(Res.string.action_done), onClose)
                 val practise = if (slipped > 0) pluralStringResource(Res.plurals.study_practise_slipped, slipped, slipped) to onPractise else null
-                val links = listOfNotNull(practise) + onwardLinks(onward, onNext, onMore)
+                val way = if (direction != null && practiseDirection != null) stringResource(Res.string.study_practise_direction, stringResource(direction.label)) to practiseDirection else null
+                val links = listOfNotNull(practise) + onwardLinks(onward, onNext, onMore) + listOfNotNull(way)
                 if (links.isNotEmpty()) EndLinks(*links.toTypedArray())
-                if (practise != null) EndNote(stringResource(Res.string.study_practise_slipped_note))
+                if (practise != null || way != null) EndNote(stringResource(Res.string.study_practise_slipped_note))
                 OnwardNote(onward)
             },
         ) {
@@ -504,7 +525,7 @@ internal fun Finished(
                     if (batch != null && cardsDone > 0) pluralStringResource(Res.plurals.study_batch_done, cardsDone, grouped(cardsDone)) else stringResource(titleRes),
                     when {
                         batch != null -> pluralStringResource(Res.plurals.study_batch_rest, batch.left, grouped(batch.left))
-                        practice && reviewed == 0 -> stringResource(Res.string.study_practice_empty)
+                        practice && reviewed == 0 -> stringResource(if (direction != null) Res.string.study_practise_direction_empty else Res.string.study_practice_empty)
                         practice -> pluralStringResource(Res.plurals.study_practice_done_body, reviewed, reviewed)
                         reviewed == 0 -> stringResource(Res.string.study_nothing_due)
                         else -> pluralStringResource(Res.plurals.study_done_body, reviewed, grouped(reviewed))

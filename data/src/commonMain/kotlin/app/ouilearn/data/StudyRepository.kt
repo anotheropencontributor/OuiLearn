@@ -176,7 +176,7 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
 
     /**
      * The cards to study at [now]: all of today's, or those of one [topic], and only reviews or new cards in
-     * some [mode]s. [SessionBuilder] has the rules.
+     * some [mode]s. With [only], they are those of the whole session in that direction. [SessionBuilder] has the rules.
      */
     suspend fun buildSession(
         settings: Settings,
@@ -184,9 +184,27 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         mode: StudyMode = StudyMode.All,
         now: Long = nowMillis(),
         extra: Extra = Extra(),
+        only: Direction? = null,
     ): Session {
         val due = if (topic == null) observeDue(settings, now).first() else null
-        return SessionBuilder(db, settings, scheduler(settings), topic, mode, now, extra, due).build()
+        return SessionBuilder(db, settings, scheduler(settings), topic, mode, now, extra, due, only).build()
+    }
+
+    /** How many cards the day's session shows at first when it asks [only] one direction, or all those studied for null. */
+    suspend fun sessionSize(settings: Settings, only: Direction?, now: Long = nowMillis()): Int {
+        if (only != null && only !in settings.studyDirections) return 0
+        val session = buildSession(settings, now = now, only = only)
+        return if (session.inBatches) minOf(session.cards.size, settings.dailyGoal) else session.cards.size
+    }
+
+    /**
+     * Cards for practising known words freely in one [direction], one the learner has turned off included: up to
+     * [PRACTICE_WORDS], without the words that still come up today and those answered in the last ten
+     * minutes. As in [practiceSession], nothing is written.
+     */
+    suspend fun practiceDirection(settings: Settings, direction: Direction, now: Long = nowMillis()): List<CardEntity> {
+        val day = StudyDay(settings.dayStartHour)
+        return db.cards().practiceKnown(StudyScope(settings), direction, justSince = now - JUST_ANSWERED_MS, dayStart = day.start(now), until = day.end(now), limit = PRACTICE_WORDS)
     }
 
     /**
@@ -725,6 +743,9 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         const val SHAKY_SPREAD_DAYS = 3
         const val MASTERED_STABILITY = 180.0
         const val PRACTICE_WORDS = 20
+
+        /** For this long after an answer, its word would still be fresh in the other direction. */
+        const val JUST_ANSWERED_MS = 10 * 60_000L
 
         /** The share of a level's words to have started before the next level is offered. */
         const val MOST_OF_A_LEVEL = 0.8

@@ -338,11 +338,13 @@ private fun EndingsFlashcardScreen(
 ) {
     val container = appContainer()
     val rounds = rememberRounds()
-    val seed by rememberSaveable(rounds.number) { mutableIntStateOf(Random.nextInt()) }
     val level = settings?.startLevel
-    val rules = remember(file, levels, level, rounds.number, seed) {
-        if (file == null || levels == null || level == null) return@remember emptyList()
-        GenderTrainer.inOrder(file, level, levels, Random(seed)).filter { !rounds.ofMissed || it.ending in rounds.only }
+    val rules = if (file == null || levels == null || level == null) emptyList() else {
+        // Kept for the round: the order goes by the level, which can change in Settings while the round waits.
+        val order = rememberSaveable(rounds.number) {
+            GenderTrainer.inOrder(file, level, levels, Random.Default).map { it.ending }.filter { !rounds.ofMissed || it in rounds.only }.joinToString("\n")
+        }
+        remember(file, order) { file.endings.associateBy { it.ending }.let { byEnding -> order.split("\n").mapNotNull(byEnding::get) } }
     }
     val held = if (rules.isEmpty()) null else rememberRound(rounds.number, rules.size)
     var answered by rememberSaveable { mutableIntStateOf(0) }

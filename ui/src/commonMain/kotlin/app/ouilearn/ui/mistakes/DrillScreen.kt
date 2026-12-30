@@ -32,6 +32,7 @@ import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.mistakes.Drill
 import app.ouilearn.core.mistakes.DrillResult
 import app.ouilearn.core.mistakes.Mistake
+import app.ouilearn.core.mistakes.MistakeDrill
 import app.ouilearn.core.mistakes.Mistakes
 import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.core.practice.Round
@@ -106,9 +107,6 @@ import org.jetbrains.compose.resources.stringResource
 
 internal const val MIX_SIZE = 12
 
-/** One of a mistake's questions, and the key it is found by. */
-private data class MistakeDrill(val mistake: Mistake, val drill: Drill, val key: String)
-
 /** Drills for one mistake, or a shuffled mix of those near the learner's level when [mistakeId] is null. */
 @Composable
 fun DrillScreen(mistakeId: String?, onBack: () -> Unit, onOpenMistake: (String) -> Unit) {
@@ -119,18 +117,19 @@ fun DrillScreen(mistakeId: String?, onBack: () -> Unit, onOpenMistake: (String) 
     val rounds = rememberRounds()
     val seed by rememberSaveable(rounds.number) { mutableIntStateOf(Random.nextInt()) }
     val level = settings?.startLevel
-    val drills = remember(file, level, rounds.number, seed) {
-        val asked = when {
-            file == null || level == null -> emptyList()
-            mistakeId != null -> file.mistakes.filter { it.id == mistakeId }
-            else -> Mistakes.toMix(file.mistakes, level)
+    // The questions of the rounds before, so that another mix starts with those it hasn't asked.
+    var asked by rememberSaveable { mutableStateOf("") }
+    val drills = if (file == null || level == null) emptyList() else {
+        // Picked once and kept by key: the level can change in Settings while a round waits behind it.
+        val keys = rememberSaveable(rounds.number) {
+            val picked = when {
+                rounds.ofMissed -> rounds.only
+                mistakeId != null -> Mistakes.drills(file.mistakes.filter { it.id == mistakeId }).shuffled(Random(seed)).map { it.key }
+                else -> Mistakes.mix(file.mistakes, level, asked.split("\n"), MIX_SIZE, Random(seed)).map { it.key }
+            }
+            picked.joinToString("\n")
         }
-        val all = asked.flatMap { m -> m.drills.mapIndexed { i, drill -> MistakeDrill(m, drill, "${m.id}-$i") } }
-        when {
-            rounds.ofMissed -> all.associateBy { it.key }.let { byKey -> rounds.only.mapNotNull(byKey::get) }
-            mistakeId != null -> all.shuffled(Random(seed))
-            else -> all.shuffled(Random(seed)).take(MIX_SIZE)
-        }
+        remember(file, keys) { Mistakes.drills(file.mistakes).associateBy { it.key }.let { byKey -> keys.split("\n").mapNotNull(byKey::get) } }
     }
     val held = if (drills.isEmpty()) null else rememberRound(rounds.number, drills.size, Round.AT_THE_END)
     // What was answered at first to each question missed, or null where the learner asked for the answer.
@@ -171,8 +170,14 @@ fun DrillScreen(mistakeId: String?, onBack: () -> Unit, onOpenMistake: (String) 
                 Finished(
                     turns.right, turns.size, missed,
                     onListen = { text -> settings?.let { container.speaker.speak(text, it) } },
-                    onMissed = { rounds.practise(turns.missed.map { drills[it].key }) },
-                    onAgain = rounds::again,
+                    onMissed = {
+                        asked += drills.joinToString("") { it.key + "\n" }
+                        rounds.practise(turns.missed.map { drills[it].key })
+                    },
+                    onAgain = {
+                        asked += drills.joinToString("") { it.key + "\n" }
+                        rounds.again()
+                    },
                     onDone = onBack,
                 )
             } else {

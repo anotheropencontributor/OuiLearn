@@ -85,6 +85,7 @@ Your progress stays as it is.
 - In **Le or la?**, the ending on the first page suits your level, and so do its exceptions. At B2 it is one that still misleads, such as -té with « le comité » and « le traité », and no longer -elle. All the endings are still listed below it.
 - From B1, a round of **Le or la?** has fewer of the easiest nouns, and **Endings only** starts with the endings that mislead most. Nouns you missed still come back first.
 - The mix in **Common mistakes** and the situations in **What would you say?** are now near your level. They used to come from every level. You can still open and practise any of them from its list.
+- Another mix brings questions you haven't had yet, and a situation comes back only after all the others.
 
 ## 2.2.0 (versionCode 32)
 

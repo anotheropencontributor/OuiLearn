@@ -133,6 +133,9 @@ class PractiseViewModel(
 
     /** Those of [pool] a next situation comes from. */
     private var suited: Set<Situation> = emptySet()
+
+    /** Those asked since all of [suited] last had their turn. */
+    private val asked = mutableSetOf<Situation>()
     private var settings = Settings()
 
     init {
@@ -145,19 +148,20 @@ class PractiseViewModel(
                 .associateWith { s -> entries.filter { s.id in it.uses } }
                 .filterValues { it.size >= LEAST }
             suited = pool.near(settings.startLevel, LEAST)
-            ask(pool.entries.firstOrNull { it.key.id == first } ?: return@launch next())
+            ask(pool.keys.firstOrNull { it.id == first } ?: return@launch next())
         }
     }
 
     fun next() {
-        // A different situation each time, when there is more than one.
+        // None comes back before the others have had their turn, nor twice in a row when there is more than one.
         val previous = _state.value?.situation
-        val near = pool.entries.filter { it.key in suited }
-        ask(near.filter { it.key != previous }.randomOrNull() ?: near.randomOrNull() ?: return)
+        if (asked.containsAll(suited)) asked.clear()
+        ask((suited - asked - setOfNotNull(previous)).randomOrNull() ?: suited.randomOrNull() ?: return)
     }
 
-    private fun ask(asked: Map.Entry<Situation, List<Entry>>) {
-        val (situation, entries) = asked
+    private fun ask(situation: Situation) {
+        val entries = pool.getValue(situation)
+        asked += situation
         // A register whose only expressions are far from the learner's level would ask for one they can't know.
         val near = settings.startLevel.near
         val registers = entries.filter { it.level in near }.ifEmpty { entries }.map { it.register }.distinct()

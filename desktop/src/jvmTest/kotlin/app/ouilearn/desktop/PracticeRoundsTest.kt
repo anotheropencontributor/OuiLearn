@@ -23,6 +23,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
@@ -33,6 +34,8 @@ import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.Region
+import app.ouilearn.core.deck.near
 import app.ouilearn.core.gender.GenderTrainer
 import app.ouilearn.core.gender.NounGender
 import app.ouilearn.core.mistakes.Drill
@@ -52,6 +55,7 @@ import app.ouilearn.ui.entry.ReportButton
 import app.ouilearn.ui.gender.GenderDrillScreen
 import app.ouilearn.ui.gender.GenderScreen
 import app.ouilearn.ui.mistakes.DrillScreen
+import app.ouilearn.ui.phrasebook.PractiseScreen
 import app.ouilearn.ui.phrases.PhraseScreen
 import app.ouilearn.ui.reading.ReadingScreen
 import app.ouilearn.ui.res.Res
@@ -634,6 +638,71 @@ class PracticeRoundsTest : RoundTests() {
         play({ DrillScreen(null, onBack = {}, onOpenMistake = {}) }) {
             waitUntil(timeoutMillis = 60_000) { shows("1 of 12") }
             assertTrue(texts().any { it in near }, "${texts()}")
+        }
+    }
+
+    /** Settings is a shortcut away from any page, and the level can change there while a round waits behind it. */
+    @Test
+    fun aRoundThatWaitsKeepsItsQuestionsWhenTheLevelChanges() {
+        val prompts = runBlocking { container.content.mistakes().mistakes }.flatMap { it.drills }.map { plain(it.prompt) }.toSet()
+        play({ DrillScreen(null, onBack = {}, onOpenMistake = {}) }) {
+            waitUntil(timeoutMillis = 60_000) { shows("1 of 12") }
+            val asked = texts().filter { it in prompts }
+            assertTrue(asked.isNotEmpty(), "${texts()}")
+            leaveAndComeBack { container.settings.update { it.copy(startLevel = Level.C2) } }
+            waitUntil(timeoutMillis = 60_000) { shows("1 of 12") }
+            assertEquals(asked, texts().filter { it in prompts })
+        }
+    }
+
+    @Test
+    fun endingsKeepTheirOrderWhenTheLevelChanges() = play({ GenderDrillScreen(onBack = {}, infinite = false, endingsMode = true) }) {
+        val size = runBlocking { container.content.genderFile().endings.size }
+        waitUntil(timeoutMillis = 60_000) { shows("1 of $size") }
+        val asked = ArrayList<String>()
+        for (level in listOf(Level.C1, Level.A1, Level.B1, Level.B2)) repeat(5) {
+            val ending = texts().first { it.startsWith("-") }
+            leaveAndComeBack { container.settings.update { it.copy(startLevel = level) } }
+            waitUntil(timeoutMillis = 60_000) { shows("Masculine") }
+            assertEquals(ending, texts().first { it.startsWith("-") })
+            asked += ending
+            press("Masculine")
+            waitForIdle()
+            press("Next")
+            waitForIdle()
+        }
+        assertEquals(asked.size, asked.toSet().size, "$asked")
+    }
+
+    @Test
+    fun everySituationNearA1ComesUpBeforeOneIsBack() = situations(Level.A1)
+
+    /** « Saying hello » isn't one of C2's, and still comes first from its own page. */
+    @Test
+    fun everySituationNearC2ComesUpBeforeOneIsBack() = situations(Level.C2)
+
+    private fun situations(level: Level) {
+        val titles = runBlocking {
+            container.settings.update { it.copy(startLevel = level, region = Region.Quebec, showOtherRegion = false) }
+            val entries = container.deck.trainers.situationEntries().filter { it.region == Region.All || it.region == Region.Quebec }
+            container.content.situations().associateWith { s -> entries.filter { s.id in it.uses } }.near(level, least = 2).map { plain(it.title(false)) }.toSet()
+        }
+        play({ PractiseScreen("greet", onBack = {}) }) {
+            waitUntil(timeoutMillis = 60_000) { shows("Show expressions") }
+            val asked = ArrayList<String>()
+            repeat(titles.size * 2 + 1) {
+                asked += texts().first { it in titles || it == "Saying hello" }
+                press("Show expressions")
+                waitForIdle()
+                // Under forty expressions at the most.
+                onNodeWithText("Next situation").performScrollTo()
+                press("Next situation")
+                waitForIdle()
+            }
+            assertEquals("Saying hello", asked.first())
+            val near = if (asked.first() in titles) asked else asked.drop(1)
+            for (turn in near.chunked(titles.size).take(2)) assertEquals(titles, turn.toSet(), "$level $asked")
+            assertTrue(asked.zipWithNext().none { (one, next) -> one == next }, "$asked")
         }
     }
 

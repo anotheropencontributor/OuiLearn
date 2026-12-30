@@ -38,11 +38,30 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.LocalDate
 
-/** The parts of the picture that can be left out. */
-enum class SharePart { Words, Lessons, Texts, Keep }
+/** The parts of the picture that can be left out. [OutOf] says how many lessons and texts a routine in weeks has. */
+enum class SharePart { Words, Lessons, Texts, OutOf, Keep }
 
 /** A title in both interface languages. */
 data class SharedTitle(val english: String, val french: String)
+
+/** The words on the cards of a picture, and the one on its note. */
+data class PlacedWords(val shown: List<SharedWord>, val keep: SharedWord?) {
+    /** Puts [word] in the place [slot] of the cards, or on the note with null. A word already on the picture changes places with it. */
+    fun with(slot: Int?, word: SharedWord): PlacedWords {
+        val cards = shown.toMutableList()
+        val other = cards.indexOfFirst { it.id == word.id }
+        if (slot == null) {
+            if (other < 0 || keep == null || cards.any { it.id == keep.id }) return copy(keep = word)
+            cards[other] = keep
+            return PlacedWords(cards, word)
+        }
+        if (slot !in cards.indices) return this
+        val note = if (word.id == keep?.id && other < 0) cards[slot] else keep
+        if (other >= 0) cards[other] = cards[slot]
+        cards[slot] = word
+        return PlacedWords(cards, note)
+    }
+}
 
 /** What a period holds, before the learner changes the picture. */
 data class SharedPeriod(
@@ -122,35 +141,15 @@ class ShareViewModel(
 
     fun toggle(part: SharePart) = _state.update { it.copy(parts = if (part in it.parts) it.parts - part else it.parts + part) }
 
-    /** Puts [word] in the place [slot] of the cards, or on the note with null. A word already on the picture changes places with it. */
+    /** Changes a word of the picture: see [PlacedWords.with]. */
     fun choose(slot: Int?, word: SharedWord) = _state.update { s ->
         val now = s.content ?: return@update s
-        val cards = now.shown.toMutableList()
-        val other = cards.indexOfFirst { it.id == word.id }
-        if (slot == null) {
-            val before = now.keep
-            if (other < 0 || before == null || cards.any { it.id == before.id }) return@update s.copy(content = now.copy(keep = word))
-            cards[other] = before
-            return@update s.copy(content = now.copy(shown = cards, keep = word, seasons = false))
-        }
-        if (slot !in cards.indices) return@update s
-        val keep = if (word.id == now.keep?.id && other < 0) cards[slot] else now.keep
-        if (other >= 0) cards[other] = cards[slot]
-        cards[slot] = word
+        val placed = PlacedWords(now.shown, now.keep).with(slot, word)
         // A year's words stop being one from each season once the learner picks another.
-        s.copy(content = now.copy(shown = cards, keep = keep, seasons = now.seasons && other == slot))
+        s.copy(content = now.copy(shown = placed.shown, keep = placed.keep, seasons = now.seasons && placed.shown == now.shown))
     }
 
-    /** Writes [png] to [file], and says whether it is where the learner wants it. */
-    suspend fun save(file: String, png: ByteArray): HandedOver = withContext(Dispatchers.IO) {
-        try {
-            files.write(file, png)
-            files.handOver(file)
-        } catch (e: Exception) {
-            if (e is CancellationException) throw e
-            HandedOver.Failed
-        }
-    }
+    suspend fun save(file: String, png: ByteArray): HandedOver = files.keep(file, png)
 
     private fun open(span: ShareSpan, index: Int) {
         val all = periods[span].orEmpty()
@@ -174,8 +173,7 @@ class ShareViewModel(
         val words = if (quiet) stats.keptWords(period.from, period.to).map { LearnedWord(it, period.to) } + fresh else fresh
         val pool = SharedWords.pool(words.distinctBy { it.id }, period)
         val days = pool.associate { it.id to it.day }
-        val heavy = content.topics().filter { it.id in SharedWords.HEAVY_TOPICS }.flatMapTo(HashSet()) { it.entries }
-        val read = shared(pool.map { it.id }, heavy)
+        val read = deck.shared(pool.map { it.id }, content.heavy())
         val fromDeck = read.filterNot { it.own }
         val bySeason = fromDeck.groupBy { SharedWords.season(days.getValue(it.id)) }
         val seasons = period.span == ShareSpan.Year && !quiet && bySeason.size == 4
@@ -194,21 +192,32 @@ class ShareViewModel(
             keeping = quiet && (known != null || chosen.isNotEmpty()),
             known = known,
             shown = chosen,
-            keep = left.firstOrNull { !it.spare && it.meaning.length <= SHORT_MEANING } ?: left.firstOrNull { !it.spare } ?: chosen.lastOrNull(),
+            keep = SharedWords.keep(left, chosen),
             choices = fromDeck.sortedBy { it.french.substringAfter(' ') } + read.filter { it.own },
             lessons = history.lessonsIn(period).mapNotNull { id -> lessons[id]?.let { SharedTitle(it.title, it.titleFr ?: it.title) } },
             texts = history.textsIn(period).mapNotNull { id -> texts[id]?.let { SharedTitle(it.title, it.title) } },
             seasons = seasons,
         )
     }
+}
 
-    private suspend fun shared(ids: List<String>, heavy: Set<String>): List<SharedWord> {
-        val entries = deck.getAll(ids)
-        return ids.mapNotNull { id -> entries[id]?.let { SharedWords.of(it, heavy) } }
-    }
+/** The words of the cards [ids] that can go on a picture, in their order. */
+internal suspend fun DeckRepository.shared(ids: List<String>, heavy: Set<String>): List<SharedWord> {
+    val entries = getAll(ids)
+    return ids.mapNotNull { id -> entries[id]?.let { SharedWords.of(it, heavy) } }
+}
 
-    private companion object {
-        /** A meaning this short stands beside its word on the note. */
-        const val SHORT_MEANING = 18
+/** The cards of the topics whose words wait until there are no others. */
+internal suspend fun ContentRepository.heavy(): Set<String> =
+    topics().filter { it.id in SharedWords.HEAVY_TOPICS }.flatMapTo(HashSet()) { it.entries }
+
+/** Writes [png] to [file], and says whether it is where the learner wants it. */
+internal suspend fun DocumentFiles<String>.keep(file: String, png: ByteArray): HandedOver = withContext(Dispatchers.IO) {
+    try {
+        write(file, png)
+        handOver(file)
+    } catch (e: Exception) {
+        if (e is CancellationException) throw e
+        HandedOver.Failed
     }
 }

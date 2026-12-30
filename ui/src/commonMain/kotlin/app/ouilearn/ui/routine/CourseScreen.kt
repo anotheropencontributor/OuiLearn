@@ -129,12 +129,15 @@ import app.ouilearn.ui.res.routine_weeks_share_how
 import app.ouilearn.ui.res.routine_weeks_stay
 import app.ouilearn.ui.res.routines_full
 import app.ouilearn.ui.res.routines_unnamed
+import app.ouilearn.ui.share.ShareCourseProgress
+import app.ouilearn.ui.share.ShareWeekProgress
+import app.ouilearn.ui.share.routineOf
 import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 
-/** Where the pages of a routine in weeks lead. Each has the number of a week, and [share] none for all of them. [named] is the lesson or text that a step asks for. */
-data class CourseLinks(val week: (Int) -> Unit, val step: (Int, RoutineStep) -> Unit, val add: (Int) -> Unit, val share: (Int?) -> Unit, val named: (RoutineStep) -> Unit)
+/** Where the pages of a routine in weeks lead. Each has the number of a week, and [share] none for all of them. [progress] is the picture of what the learner has done, with the same number. [named] is the lesson or text that a step asks for. */
+data class CourseLinks(val week: (Int) -> Unit, val step: (Int, RoutineStep) -> Unit, val add: (Int) -> Unit, val share: (Int?) -> Unit, val progress: (Int?) -> Unit, val named: (RoutineStep) -> Unit)
 
 /**
  * The routine in weeks kept under [id]: its weeks, and the one to use now. A wide page has one of them
@@ -218,6 +221,7 @@ private fun CoursePages(id: String, onBack: () -> Unit, open: CourseLinks, namin
                     val scroll = rememberScrollState()
                     Scrolling(Modifier.weight(sides.first), scroll = scroll) {
                         StartRow(course, day) { naming.start = true }
+                        ShareProgressIn(kept, null, s, vm, open.progress, Modifier)
                         WithEdit(course, moving, { moving = it }) { GroupHeading(courseText(course, today = null)) }
                         if (moving) MovingHint(course)
                         WeeksToOpen(course, day, at.inUse, unfinishedIn(course, at.inUse, vm), scroll, s.haptics, changes.takeIf { moving }, shown = week.number) {
@@ -234,6 +238,7 @@ private fun CoursePages(id: String, onBack: () -> Unit, open: CourseLinks, namin
                             }
                         }
                         WeekSteps(weekVm, dated = week.start != null, shown = step, onStep = { if (beside) key = it.key else open.step(week.number, it) }, onAdd = { adding = true })
+                        ShareProgressIn(kept, week.number, s, vm, open.progress, Modifier.padding(top = Spacing.s))
                         Column(Modifier.padding(top = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.m)) { UseWeek(kept, week, s, courses.orEmpty(), vm, Modifier) }
                         Quiet(stringResource(Res.string.routine_week_changes), Modifier.padding(top = Spacing.m))
                     }
@@ -292,6 +297,7 @@ private fun WeeksPage(
                 Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl)) {
                     CourseName(kept.course)
                     StartRow(kept.course, today, Modifier.padding(top = Spacing.xs)) { naming.start = true }
+                    ShareProgressIn(kept, null, s, vm, open.progress, Modifier)
                     WithEdit(kept.course, moving, onMoving) { Quiet(courseText(kept.course, today = null)) }
                     if (moving) MovingHint(kept.course) else Quiet(stringResource(Res.string.routine_weeks_open), Modifier.padding(bottom = Spacing.s))
                     WeeksToOpen(kept.course, today, at.inUse, unfinishedIn(kept.course, at.inUse, vm), scroll, s.haptics, stays.takeIf { moving }, shown = null, open.week)
@@ -315,6 +321,14 @@ private fun WeeksPage(
 private fun unfinishedIn(course: Course, inUse: Int?, vm: RoutineViewModel): Map<Int, Int> {
     val done = vm.done.collectAsStateWithLifecycle().value
     return if (inUse == null || done == null) emptyMap() else course.unfinished(inUse, done)
+}
+
+/** The way to the picture of what the learner has done in [kept], or in one [week] of it. */
+@Composable
+private fun ShareProgressIn(kept: KeptCourse, week: Int?, s: Settings, vm: RoutineViewModel, onOpen: (Int?) -> Unit, modifier: Modifier) {
+    val done = vm.done.collectAsStateWithLifecycle().value
+    if (week == null) ShareCourseProgress(kept, s.routineOf(kept.id), done, { onOpen(null) }, modifier)
+    else ShareWeekProgress(kept, week, s.routineOf(kept.id), done, { onOpen(week) }, modifier)
 }
 
 /** The name of a routine in weeks, how many there are, and that they open, when each [opens]. */
@@ -414,6 +428,7 @@ private fun WeekPage(id: String, number: Int, onBack: () -> Unit, open: CourseLi
                     val under = listOfNotNull(name.takeIf { week.about != null }, weekStart(week)).joinToString(" · ")
                     if (under.isNotEmpty()) Quiet(under, Modifier.padding(top = Spacing.xs))
                     WeekSteps(routineViewModel(WeekOf(id, number)), dated = week.start != null, shown = null, removed = week.takeIf { removed != null }?.routine(kept.course.name), onStep = { open.step(number, it) }, onAdd = { open.add(number) })
+                    ShareProgressIn(kept, number, s, vm, open.progress, Modifier.padding(top = Spacing.s))
                     ScrolledNote(stringResource(Res.string.routine_week_changes))
                 }
             }

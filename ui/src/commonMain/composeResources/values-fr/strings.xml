@@ -921,6 +921,41 @@
     <string name="share_failed">Impossible de partager l’image. Enregistrez-la plutôt.</string>
     <string name="share_empty_title">Rien à partager pour l’instant</string>
     <string name="share_empty_body">Apprenez quelques mots, ou terminez une leçon ou un texte : leur image s’affichera ici.</string>
+    <string name="share_course_line">Une image de ce que vous avez fait dans cette routine</string>
+    <string name="share_course_unnamed">Ma routine de français</string>
+    <string name="share_course_week">Semaine %1$d sur %2$d</string>
+    <string name="share_course_week_title">Partager mes progrès de la semaine %1$d</string>
+    <string name="share_course_week_line">Une image de ce que vous avez fait cette semaine-là</string>
+    <plurals name="share_course_lessons">
+        <item quantity="one">leçon terminée</item>
+        <item quantity="many">leçons terminées</item>
+        <item quantity="other">leçons terminées</item>
+    </plurals>
+    <plurals name="share_course_texts">
+        <item quantity="one">texte lu</item>
+        <item quantity="many">textes lus</item>
+        <item quantity="other">textes lus</item>
+    </plurals>
+    <plurals name="share_course_lessons_of">
+        <item quantity="one">leçon sur %1$s</item>
+        <item quantity="many">leçons sur %1$s</item>
+        <item quantity="other">leçons sur %1$s</item>
+    </plurals>
+    <plurals name="share_course_texts_of">
+        <item quantity="one">texte sur %1$s</item>
+        <item quantity="many">textes sur %1$s</item>
+        <item quantity="other">textes sur %1$s</item>
+    </plurals>
+    <plurals name="share_course_words">
+        <item quantity="one">mot connu dans ses thèmes</item>
+        <item quantity="many">mots connus dans ses thèmes</item>
+        <item quantity="other">mots connus dans ses thèmes</item>
+    </plurals>
+    <string name="share_course_count">%1$s %2$s</string>
+    <string name="share_course_some_words">Quelques-uns de ses mots</string>
+    <string name="share_chip_words">Mots</string>
+    <string name="share_chip_out_of">Nombre total</string>
+    <string name="share_course_empty">Terminez une leçon ou un texte de cette routine, ou apprenez un mot de ses thèmes\u00a0: leur image s’affichera ici.</string>
     <string name="list_two">%1$s et %2$s</string>
     <string name="list_more">%1$s, %2$s</string>
     <string name="list_last">%1$s et %2$s</string>

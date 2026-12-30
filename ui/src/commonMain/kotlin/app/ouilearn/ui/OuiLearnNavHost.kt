@@ -886,6 +886,7 @@ private fun NavGraphBuilder.appPages(
     composable<ProgressRoute> { back -> TabBox(frame(), reselected()[3]) { shown(ProgressRoute, back) } }
     screen<ProgressPartRoute>(fullWidth = true) { back -> shown(back.toRoute<ProgressPartRoute>(), back) }
     screen<ShareProgressRoute>(fullWidth = true) { back -> shown(ShareProgressRoute, back) }
+    screen<CourseProgressRoute>(fullWidth = true) { back -> shown(back.toRoute<CourseProgressRoute>(), back) }
     composable<SettingsRoute> { back -> TabBox(frame(), reselected()[4]) { shown(SettingsRoute, back) } }
     screen<CardSettingsRoute> { back -> shown(CardSettingsRoute, back) }
     screen<AboutRoute>(width = LargePageWidth) { back -> shown(AboutRoute, back) }

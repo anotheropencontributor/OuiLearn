@@ -85,6 +85,9 @@ import kotlinx.serialization.Serializable
 /** The message that shares it, or one [week] of it. */
 @Serializable data class ShareCourseRoute(val id: String, val week: Int? = null)
 
+/** The picture of what the learner has done in the routine in weeks with this [id], or first in one [week] of it. */
+@Serializable data class CourseProgressRoute(val id: String, val week: Int? = null)
+
 /** [part] is the name of a `RoutinePart`: the goals or the reminder. */
 @Serializable data class RoutinePartRoute(val part: String)
 @Serializable object RoutineShareRoute

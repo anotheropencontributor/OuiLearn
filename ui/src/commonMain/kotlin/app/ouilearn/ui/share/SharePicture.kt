@@ -13,6 +13,7 @@ package app.ouilearn.ui.share
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.School
+import androidx.compose.material.icons.outlined.Style
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -78,11 +79,15 @@ data class ShareContent(
     val keep: KeptWord? = null,
     /** The [date] inside a sentence, without its capital where it has one only for starting a line. */
     val dateInText: String = date,
+    /** What the [words] are, where they aren't those the [number] counts. */
+    val wordsLabel: String? = null,
 )
 
-/** A line under the number, such as a lesson, with the book of a text or the cap of a lesson. */
+/** A line under the number, such as a lesson, with the [icon] of what it counts. */
 @Immutable
-data class ShareLine(val text: String, val book: Boolean)
+data class ShareLine(val text: String, val icon: ShareIcon)
+
+enum class ShareIcon { Lesson, Text, Words }
 
 /** The word on the yellow note. */
 @Immutable
@@ -121,11 +126,13 @@ class SharePicture internal constructor(
     private val date = oneLine(content.date, fonts.sans(FontWeight.Medium), 40f, GOLD, room = 760f)
     private val places = PLACES.getValue(content.words.size.coerceIn(0, 5))
     private val words = content.words.take(5).map { oneLine(it, fonts.word, 58f, INK, room = CARD_ROOM) }
+    /** A long title takes two rows where few lines share the room under the curve. */
+    private val lineRows = if (content.lines.size > if (content.keep == null) 2 else 1) 1 else 2
     private val lines = content.lines.map { line ->
-        line to measurer.measure(line.text, fonts.sans(FontWeight.Medium).copy(fontSize = 42.sp, lineHeight = 52.sp, color = CREAM), TextOverflow.Ellipsis, maxLines = 2, constraints = Constraints(maxWidth = LINE_ROOM))
+        line to measurer.measure(line.text, fonts.sans(FontWeight.Medium).copy(fontSize = 42.sp, lineHeight = 52.sp, color = CREAM), TextOverflow.Ellipsis, maxLines = lineRows, constraints = Constraints(maxWidth = LINE_ROOM))
     }
     private val number = content.number?.let { oneLine(it, fonts.title, 138f, CREAM, room = 700f) }
-    private val label = content.number?.let { oneLine(content.numberLabel, fonts.title.copy(fontWeight = FontWeight.Medium), 58f, CREAM, room = 880f - number!!.size.width) }
+    private val label = content.number?.let { oneLine(content.numberLabel, fonts.title.copy(fontWeight = FontWeight.Medium), 58f, CREAM, room = 790f - number!!.size.width) }
     private val keepLabel = content.keep?.let { oneLine(it.label, fonts.sans(FontWeight.Medium), 32f, NOTE_LABEL, room = NOTE_ROOM) }
     private val keepWord = content.keep?.let { keep ->
         val text = buildAnnotatedString {
@@ -183,7 +190,7 @@ class SharePicture internal constructor(
         }
         var y = linesTop
         for ((line, text) in lines) {
-            val painter = if (line.book) icons.book else icons.cap
+            val painter = icons.of(line.icon)
             translate(LEFT, y) { with(painter) { draw(Size(52f, 52f), colorFilter = ColorFilter.tint(GOLD)) } }
             drawText(text, topLeft = Offset(LEFT + 82f, y))
             y += text.size.height + LINE_GAP
@@ -347,7 +354,13 @@ internal class ShareFonts(serif: FontFamily, private val sansFamily: FontFamily,
     fun sans(weight: FontWeight) = TextStyle(fontFamily = sansFamily, fontWeight = weight)
 }
 
-internal class ShareIcons(val cap: Painter, val book: Painter)
+internal class ShareIcons(private val cap: Painter, private val book: Painter, private val cards: Painter) {
+    fun of(icon: ShareIcon): Painter = when (icon) {
+        ShareIcon.Lesson -> cap
+        ShareIcon.Text -> book
+        ShareIcon.Words -> cards
+    }
+}
 
 /** The picture's colours for the learner's colour set, or for the wallpaper's where they chose it. */
 @Composable
@@ -367,7 +380,7 @@ fun rememberSharePicture(content: ShareContent, colors: ShareColors): SharePictu
     val card = LocalCardFont.current
     val resolver = LocalFontFamilyResolver.current
     val languages = LocalLocaleList.current
-    val icons = ShareIcons(rememberVectorPainter(Icons.Outlined.School), rememberVectorPainter(OpenBook))
+    val icons = ShareIcons(rememberVectorPainter(Icons.Outlined.School), rememberVectorPainter(OpenBook), rememberVectorPainter(Icons.Outlined.Style))
     return remember(content, colors, type, card, resolver, languages) {
         // Its own density, so the text size and the screen of the learner don't change the picture.
         val measurer = TextMeasurer(resolver, languages, Density(1f), LayoutDirection.Ltr, cacheSize = 0)

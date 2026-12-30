@@ -111,6 +111,7 @@ import app.ouilearn.ui.search.look
 import app.ouilearn.ui.settings.CardSettingsScreen
 import app.ouilearn.ui.settings.SettingsFolder
 import app.ouilearn.ui.settings.SettingsScreen
+import app.ouilearn.ui.share.ShareCourseProgressScreen
 import app.ouilearn.ui.share.ShareProgressScreen
 import app.ouilearn.ui.stats.ProgressPart
 import app.ouilearn.ui.stats.ProgressPartScreen
@@ -209,7 +210,7 @@ internal fun staysOn(route: Any): Boolean = when (route) {
  * or null for a page that lays itself out for the width.
  */
 fun pageMaxWidth(route: Any, wide: Boolean): Dp? = when (route) {
-    OnboardingRoute, TodayRoute, is MovedRoute, is LevelFinishedRoute, ProgressRoute, SettingsRoute, GenderRoute, SmallWordsRoute, is ProgressPartRoute, ShareProgressRoute -> null
+    OnboardingRoute, TodayRoute, is MovedRoute, is LevelFinishedRoute, ProgressRoute, SettingsRoute, GenderRoute, SmallWordsRoute, is ProgressPartRoute, ShareProgressRoute, is CourseProgressRoute -> null
     // A page that is read frames itself, with its overview beside it when there is room (OverviewFrame).
     // So does a page that asks one thing at a time, such as a card or a trainer's question. Its
     // column keeps to the middle of the page (CentredOverviewFrame).
@@ -257,6 +258,7 @@ private fun courseLinks(id: String, nav: Navigator) = CourseLinks(
     step = { week, step -> nav.open(RoutineStepRoute(step.key, id, week)) },
     add = { nav.open(RoutineAddRoute(id, it)) },
     share = { nav.open(ShareCourseRoute(id, it)) },
+    progress = { nav.open(CourseProgressRoute(id, it)) },
     named = { nav.openNamed(it) },
 )
 
@@ -727,6 +729,7 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
             )
         }
         ShareProgressRoute -> swipe(true) { ShareProgressScreen(onBack = { nav.close() }) }
+        is CourseProgressRoute -> swipe(true) { ShareCourseProgressScreen(route.id, route.week, onBack = { nav.close() }) }
         SettingsRoute -> SettingsScreen(
             onAbout = { nav.open(AboutRoute) },
             onRoutine = { nav.open(RoutineRoute) },

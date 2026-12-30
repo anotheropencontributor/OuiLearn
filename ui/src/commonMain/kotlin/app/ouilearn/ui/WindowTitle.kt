@@ -93,7 +93,7 @@ internal fun windowTitle(destination: NavDestination?): String {
             destination.hasRoute<FirstWeeksRoute>() -> Res.string.routine_screen_title
         destination.hasRoute<ProgressPartRoute>() -> Res.string.nav_progress
         destination.hasRoute<CardSettingsRoute>() -> Res.string.settings_cards
-        destination.hasRoute<ShareProgressRoute>() -> Res.string.share_title
+        destination.hasRoute<ShareProgressRoute>() || destination.hasRoute<CourseProgressRoute>() -> Res.string.share_title
         destination.hasRoute<TriageRoute>() -> Res.string.triage_title
         destination.hasRoute<PickWordsRoute>() -> Res.string.pick_title
         destination.hasRoute<LookUpRoute>() -> Res.string.lookup_title

@@ -914,6 +914,36 @@
     <string name="share_failed">The picture couldn’t be shared. Save it instead.</string>
     <string name="share_empty_title">Nothing to share yet</string>
     <string name="share_empty_body">Learn a few words, or finish a lesson or a text, and a picture of them will be here.</string>
+    <string name="share_course_line">A picture of what you’ve done in this routine</string>
+    <string name="share_course_unnamed">My French routine</string>
+    <string name="share_course_week">Week %1$d of %2$d</string>
+    <string name="share_course_week_title">Share my progress in week %1$d</string>
+    <string name="share_course_week_line">A picture of what you’ve done in it</string>
+    <plurals name="share_course_lessons">
+        <item quantity="one">lesson done</item>
+        <item quantity="other">lessons done</item>
+    </plurals>
+    <plurals name="share_course_texts">
+        <item quantity="one">text read</item>
+        <item quantity="other">texts read</item>
+    </plurals>
+    <plurals name="share_course_lessons_of">
+        <item quantity="one">of %1$s lesson</item>
+        <item quantity="other">of %1$s lessons</item>
+    </plurals>
+    <plurals name="share_course_texts_of">
+        <item quantity="one">of %1$s text</item>
+        <item quantity="other">of %1$s texts</item>
+    </plurals>
+    <plurals name="share_course_words">
+        <item quantity="one">word known from its topics</item>
+        <item quantity="other">words known from its topics</item>
+    </plurals>
+    <string name="share_course_count">%1$s %2$s</string>
+    <string name="share_course_some_words">Some of its words</string>
+    <string name="share_chip_words">Words</string>
+    <string name="share_chip_out_of">Out of how many</string>
+    <string name="share_course_empty">Finish a lesson or a text of this routine, or learn a word from its topics, and a picture of them will be here.</string>
     <string name="list_two">%1$s and %2$s</string>
     <string name="list_more">%1$s, %2$s</string>
     <string name="list_last">%1$s, and %2$s</string>

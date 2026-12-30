@@ -230,6 +230,7 @@ A routine with no errors is one the app can read. That doesn't make it right for
 - texts of a length they can manage
 - the right dates, with holidays left empty
 - little or nothing new in an exam week
+- a day's work that fits the time your students have, with the flashcards counted in: about 5 minutes at **Light**, and about 15 at **Steady**
 
 To change a step, open it. You can look at its lesson or text, pick another lesson, text, topic, or tense, change the days or the amount, or remove the step. **Add a step** is under the others. Your changes are saved as you make them.
 
@@ -284,6 +285,7 @@ A week runs from Monday to Sunday. If your class meets on Wednesday, give what p
 | You want something lighter for a Friday | Add **Any texts about culture** to the routine. Each student gets a short piece at their level about life in France or Québec. To discuss one in class, choose it by name with **One text**. Search the list for "culture" to find them |
 | A student has two courses | They paste both routines and choose **Use it beside …** for the second. Up to three can be in use at once. Today has the steps of all of them, a step that two routines ask for is done once, and each routine keeps its own weeks and weeks off. A student can have more to do in a day than either teacher planned, so the page says how many steps the fullest day has before they choose. Before version 2.3.0, only one routine is in use at a time |
 | There is a holiday | Leave the week without steps, and give it its date. One line is enough for a holiday of several weeks, which lasts until the date of the next line. Its days are rest days: they neither break nor add to the days in a row that a student has done the routine, and reminders of the routine stay quiet. This needs OuiLearn 2.1.0 or later |
+| One day of a week is off | In that week, take the day out of every step that has it, the flashcards too. It is then a rest day. The other days stay as they are |
 | A week turns out to be off after it has begun | Take its steps out and share the week again. It counts as off from the day a student pastes it, and a day missed before that stays missed |
 | The course starts late, or you teach it again next year | Open the routine, press the line with the start date, and choose the new Monday. Look at the weeks off, then share the whole routine again |
 

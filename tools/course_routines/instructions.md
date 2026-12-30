@@ -46,6 +46,7 @@ from Tue | lesson | a2-weekend | Tell what you did
 
 - `every day` for a step that comes back daily.
 - `Mon Wed Fri` for a step that comes back on those days.
+- `every day` asks for the step on a holiday too. When one day of a week is off, such as a Monday, name the other days on every line of that week that has it: `Tue Wed Thu Fri Sat Sun | flashcards`. A day without a step is a rest day, and students keep their streak.
 - `from Tue` for a lesson or a text. It is asked for from that day until it is done.
 
 ### What
@@ -75,12 +76,14 @@ Steps for small words, for which tense, and for culture, texts that say “about
 
 The title after a lesson or a text is there for people to read. The app goes by the name before it.
 
-A lesson or a text that was in an earlier week counts as done. To ask for it again, before an exam for example, add `again` at the end: `from Mon | lesson | a2-went | Say where you went | again`.
+A lesson or a text that the student has done in an earlier week isn't asked for a second time. To ask for it again, before an exam for example, add `again` at the end: `from Mon | lesson | a2-went | Say where you went | again`.
 
 ## What makes a good week
 
-- Keep it small: flashcards every day, one or two things that come back, and one or two lessons and texts in all, never more. If a week of the outline has more in it, choose what matters most and name the rest after the block. Students have homework as well.
+- Keep it small: flashcards every day if there is time for them, one or two things that come back, and one or two lessons and texts in all, never more. If a week of the outline has more in it, choose what matters most and name the rest after the block. Students have homework as well.
+- Go by the time the teacher gives, and count the flashcards in it: about 5 minutes a day at the pace called **Light** in the app, and about 15 at **Steady**. Ten right answers take a few minutes more, and so does a lesson or a text. When the time is for the whole week, or students can't practise every day, put the flashcards on two or three days instead of every day. After the block, tell the teacher which pace you counted on.
 - Put a lesson on the day of the class that teaches it, or the day after. Put a text a day or two later.
+- When the class is on a Saturday or Sunday, write its lesson in that week and once more in the next, `from Mon` and without `again`. A new week starts on Monday, and what wasn't finished then leaves the student's list. The second line brings it back for those who still have it to do, and nobody else sees it, so it doesn't count towards the two lessons and texts of that week.
 - Bring a tense back in the weeks after it is taught, with fewer days.
 - Give an exam week fewer steps, and nothing new. Leave a holiday without steps, but keep the line of its week.
 - Texts have their number of words beside them. At A1 and A2, stay under 200.

@@ -209,7 +209,7 @@ class Courses internal constructor(
                     fun Routine.again() = alone.firstOrNull { course == null && it.samePlanAs(this) }?.let { copy(course = id, week = it.week) } ?: this
                     settings.update { s ->
                         val old = s.renumbered(id) { numbers[it] }
-                        val inUse = s.routinesInUse.zip(old.routinesInUse) { here, back -> was.getOrNull(now.indexOf(here)) ?: back.again() }
+                        val inUse = s.routinesInUse.zip(old.routinesInUse) { here, back -> back.again().let { one -> was.getOrNull(now.indexOfFirst { it.samePlanAs(here) })?.let { one.copy(items = it.items) } ?: one } }
                         old.copy(routine = inUse.first(), besideRoutines = inUse.drop(1), savedRoutines = old.savedRoutines.map { it.again() })
                     }
                 }

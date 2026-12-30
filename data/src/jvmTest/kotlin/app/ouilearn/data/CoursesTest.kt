@@ -581,4 +581,27 @@ class CoursesTest {
         assertEquals(before.routinesInUse, settings.current().routinesInUse)
         assertEquals("the learner's own is never touched", mine.items, routine().items)
     }
+
+    /** The same for a routine beside another, also when that one was put first before the change is taken back. */
+    @Test
+    fun aWeekUsedEarlyBesideAnotherWaitsForItsNewDays() = runBlocking {
+        val late = sent.with(sent.week(2)!!.let { it.copy(items = it.items + lesson) })
+        val id = courses.keep(late).id
+        routines.useBeside(late.week(2)!!.toUse(late.name, id))
+        suspend fun used() = settings.current().routinesInUse.single { it.course == id }.let { it.week to it.items.last().from }
+        val before = settings.current()
+        assertEquals(2 to monday + 9, used())
+        val added = courses.rearrange(id) { it.adding(1) }!!
+        assertEquals(4 to monday + 23, used())
+        assertEquals(before.routine, settings.current().routine)
+        added.undo()
+        assertEquals(before.routinesInUse, settings.current().routinesInUse)
+
+        val again = courses.rearrange(id) { it.adding(1) }!!
+        routines.putFirst(1)
+        again.undo()
+        assertEquals(2 to monday + 9, used())
+        assertEquals(id, routine().course)
+        assertEquals(mine.items, settings.current().besideRoutines.single().items)
+    }
 }

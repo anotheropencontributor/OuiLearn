@@ -562,7 +562,9 @@ A class falls behind, or a week turns out to be too full, so the weeks can be mo
 
 The start of a routine is a line in words, *Starts Monday 11 January*, because a date beside a number of weeks doesn't say whether it is still to come. The same line opens the dates. Only Mondays can be chosen, since a message has no other start, and a list of four or five is quicker to read than a calendar with six days in seven crossed out. A new start moves holidays too. The app can't know which weeks off are fixed by the calendar when a whole term moves to another year, so it says to check them.
 
-Before its first day, the week can be used all the same. Someone who is early may want to practise, and whoever doesn't can keep the routine they have. Today offers it on the first day, because a student who saved it weeks ago has no reason to look for it. The offer stands in the routine card and not in a window, since it can wait. It goes after two weeks: by then it would only say how much was missed.
+Before its first day, the week can be used all the same. Someone who is early may want to practise, and whoever doesn't can keep the routine they have. Today offers it on the first day, because a student who saved it weeks ago has no reason to look for it. The offer stands in the routine card and not in a window, since it can wait. It stays until the course is over, because it names the week the class is in and never how many were missed.
+
+A class keeps one schedule and a learner alone keeps their own, and the app can't tell which it has. So whoever comes late chooses, with the dates of the class first. A teacher can mark the dates as those of a class. That is a warning and not a lock: a student who was ill, or repeats the course, has good reasons to move them, and a lock on their own device would only make them copy the routine under another name.
 
 Removing a week doesn't ask first, because **Undo** brings it back with everything in it. A learner who is in that week keeps its steps. The plan can lose a week, but what someone is doing today doesn't disappear under them.
 

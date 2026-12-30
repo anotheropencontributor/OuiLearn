@@ -2755,6 +2755,15 @@
     <string name="routine_named_started">%1$s has started</string>
     <string name="routine_not_now">Not now</string>
     <string name="routine_kept_for_later">It stays in My routines</string>
+    <string name="routine_class_dates">These are the dates of a class.</string>
+    <string name="routine_class_moved">These are the dates of a class. If you change them, your weeks no longer match those of the class.</string>
+    <string name="routine_class_switch">The dates of a class</string>
+    <string name="routine_class_switch_note">Whoever gets this routine is told so before they change them.</string>
+    <string name="routine_dates">Dates</string>
+    <string name="routine_dates_its">The dates it came with</string>
+    <string name="routine_dates_now">From week %1$d, at my own pace</string>
+    <string name="routine_dates_mine">The dates I have now</string>
+    <string name="routine_dates_from">Week %1$d starts on %2$s</string>
     <string name="routine_start_date">Start date</string>
     <string name="routine_start_none">No dates</string>
     <string name="routine_start_ends">The last week ends on %1$s.</string>

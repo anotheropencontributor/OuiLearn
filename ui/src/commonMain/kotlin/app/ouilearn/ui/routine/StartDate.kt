@@ -49,6 +49,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.routine.Course
 import app.ouilearn.core.routine.startingOn
+import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.PageRow
 import app.ouilearn.ui.components.PlainRow
 import app.ouilearn.ui.components.RowDivider
@@ -60,6 +61,15 @@ import app.ouilearn.ui.platform.rememberDateFormatter
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_cancel
 import app.ouilearn.ui.res.action_save
+import app.ouilearn.ui.res.routine_class_dates
+import app.ouilearn.ui.res.routine_class_moved
+import app.ouilearn.ui.res.routine_class_switch
+import app.ouilearn.ui.res.routine_class_switch_note
+import app.ouilearn.ui.res.routine_dates
+import app.ouilearn.ui.res.routine_dates_from
+import app.ouilearn.ui.res.routine_dates_its
+import app.ouilearn.ui.res.routine_dates_mine
+import app.ouilearn.ui.res.routine_dates_now
 import app.ouilearn.ui.res.routine_ended_note
 import app.ouilearn.ui.res.routine_ended_on
 import app.ouilearn.ui.res.routine_no_start
@@ -126,16 +136,18 @@ private fun startNote(course: Course, today: Long): String? {
 @Composable
 internal fun StartRow(course: Course, today: Long, modifier: Modifier = Modifier, onChange: (() -> Unit)? = null) {
     val title = startText(course, today) ?: stringResource(Res.string.routine_no_start)
-    val note = startNote(course, today)
+    val note = listOfNotNull(startNote(course, today), if (course.ofClass && course.start != null) stringResource(Res.string.routine_class_dates) else null).joinToString(" ").ifEmpty { null }
     if (onChange == null) PlainRow(Icons.Outlined.CalendarMonth, title, modifier, note) else PageRow(Icons.Outlined.CalendarMonth, title, onChange, modifier, note)
 }
 
-/** The Mondays that [course] can start on, a month at a time, and no dates at all. [onSave] gets the epoch day, or null. */
+/** The Mondays that [course] can start on, a month at a time, and no dates at all, and whether they are those of a class. [onSave] gets the epoch day, or null. */
 @Composable
-internal fun StartDialog(course: Course, today: Long, onDismiss: () -> Unit, onSave: (Long?) -> Unit) {
+internal fun StartDialog(course: Course, today: Long, onDismiss: () -> Unit, onSave: (Long?, ofClass: Boolean) -> Unit) {
     // A plan that began on another day of the week has no Monday of its own to show as chosen.
     val before = course.start
     var chosen by rememberSaveable { mutableStateOf(before) }
+    var ofClass by rememberSaveable { mutableStateOf(course.ofClass) }
+    val changed = chosen != before || ofClass != course.ofClass
     val opened = LocalDate.fromEpochDays(before?.takeIf { it >= today } ?: today).let { it.year * 12 + it.month.ordinal }
     var month by rememberSaveable { mutableIntStateOf(opened) }
     val first = LocalDate(month / 12, month % 12 + 1, 1)
@@ -144,7 +156,7 @@ internal fun StartDialog(course: Course, today: Long, onDismiss: () -> Unit, onS
     AlertDialog(
         modifier = Modifier.arrowsMove(),
         onDismissRequest = onDismiss,
-        properties = keepsTyped(chosen != before),
+        properties = keepsTyped(changed),
         title = { Text(stringResource(Res.string.routine_start_date)) },
         text = {
             val scroll = rememberScrollState()
@@ -168,23 +180,57 @@ internal fun StartDialog(course: Course, today: Long, onDismiss: () -> Unit, onS
                         RowDivider()
                         Choice(stringResource(Res.string.routine_start_none), chosen == null) { chosen = null }
                     }
-                    Column(Modifier.padding(top = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) { Outcome(course, chosen, write) }
+                    Column(Modifier.padding(top = Spacing.m, bottom = Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                        if (course.ofClass && chosen != before) Text(stringResource(Res.string.routine_class_moved), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
+                        Outcome(course, chosen, write)
+                    }
+                    if (chosen != null) {
+                        RowDivider()
+                        SwitchRow(stringResource(Res.string.routine_class_switch), ofClass, stringResource(Res.string.routine_class_switch_note)) { ofClass = it }
+                    }
                 }
             }
         },
-        confirmButton = { TextButton(onClick = { onSave(chosen) }, enabled = chosen != before) { Text(stringResource(Res.string.action_save)) } },
+        confirmButton = { TextButton(onClick = { onSave(chosen, ofClass && chosen != null) }, enabled = changed) { Text(stringResource(Res.string.action_save)) } },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(Res.string.action_cancel)) } },
     )
 }
 
 @Composable
-private fun Choice(label: String, selected: Boolean, onSelect: () -> Unit) = Row(
+private fun Choice(label: String, selected: Boolean, note: String? = null, onSelect: () -> Unit) = Row(
     Modifier.fillMaxWidth().clip(MaterialTheme.shapes.small).selectable(selected, role = Role.RadioButton, onClick = onSelect).heightIn(min = 48.dp).padding(horizontal = Spacing.m),
     verticalAlignment = Alignment.CenterVertically,
     horizontalArrangement = Arrangement.spacedBy(Spacing.m),
 ) {
     RadioButton(selected = selected, onClick = null)
-    Text(label, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
+    Column(Modifier.padding(vertical = Spacing.xs)) {
+        Text(label, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
+        note?.let { Quiet(it) }
+    }
+}
+
+/** The dates that a routine can be kept with when it arrives. */
+internal enum class Dates { Its, FromNow, Mine }
+
+/** Which dates to keep a routine with, each with the course as it is then. Nothing to choose from is not shown. */
+@Composable
+internal fun DatesChoice(options: Map<Dates, Course>, chosen: Dates, today: Long, modifier: Modifier = Modifier, onChoose: (Dates) -> Unit) {
+    if (options.size < 2) return
+    val write = rememberDay(today)
+    Column(modifier) {
+        GroupHeading(stringResource(Res.string.routine_dates))
+        Column(Modifier.padding(top = Spacing.xs).selectableGroup()) {
+            for ((dates, course) in options) {
+                val label = when (dates) {
+                    Dates.Its -> stringResource(Res.string.routine_dates_its)
+                    Dates.FromNow -> stringResource(Res.string.routine_dates_now, course.weeks.first().number)
+                    Dates.Mine -> stringResource(Res.string.routine_dates_mine)
+                }
+                val first = course.weeks.firstOrNull { it.start != null }
+                Choice(label, chosen == dates, first?.start?.let { stringResource(Res.string.routine_dates_from, first.number, write(it)) } ?: stringResource(Res.string.routine_no_start)) { onChoose(dates) }
+            }
+        }
+    }
 }
 
 /** What becomes of the weeks of [course] when it starts on the day [chosen]. */

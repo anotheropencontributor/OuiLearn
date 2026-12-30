@@ -268,8 +268,8 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null)
     }
 
     /** Has the routine [id] start on the Monday [day], or on none, with a line that can take it back. */
-    fun startCourse(id: String, day: Long?, notes: OpenNotes?) {
-        data.scope.launch { data.courses.start(id, day)?.let { notes?.say(Res.string.routine_start_changed, it) } }
+    fun startCourse(id: String, day: Long?, ofClass: Boolean, notes: OpenNotes?) {
+        data.scope.launch { data.courses.start(id, day, ofClass)?.let { notes?.say(Res.string.routine_start_changed, it) } }
     }
 
     /** Saves [change] also when the page closes meanwhile, and returns once the pages show it. */

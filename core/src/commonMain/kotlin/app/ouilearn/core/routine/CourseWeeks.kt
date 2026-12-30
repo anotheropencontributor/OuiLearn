@@ -150,6 +150,19 @@ fun Course.startingOn(day: Long?): Course {
     )
 }
 
+/** Whether it began in a week before that of [today], so that whoever gets it now has missed some. */
+fun Course.isUnderWay(today: Long): Boolean = start.let { it != null && it < Routine.mondayFor(today) } && weeks.size > 1
+
+/**
+ * [newer] with its weeks as far from its own dates as those here are, for a learner who has moved them. It is
+ * null when the dates are the same or can't be compared. One week that both have is enough to tell.
+ */
+fun Course.datesKeptIn(newer: Course): Course? {
+    if (start == null) return if (newer.start == null) null else newer.startingOn(null)
+    val by = newer.weeks.firstNotNullOfOrNull { week -> week.start?.let { new -> week(week.number)?.start?.minus(new) } } ?: return null
+    return if (by == 0L) null else newer.startingOn(newer.start!! + by)
+}
+
 /** The number that each week of this has in [newer], for a course without dates, where only what a week holds can tell. With dates, a number is a week of the calendar. */
 fun Course.numbersIn(newer: Course): Map<Int, Int> {
     val dated = (weeks + newer.weeks).any { it.start != null }

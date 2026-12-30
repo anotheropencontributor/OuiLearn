@@ -209,4 +209,57 @@ class CourseWeeksTest {
         assertEquals("abcd", course.updatedBy(course("abc")).said())
         assertEquals("French 102", course.replacedBy(course("a").copy(name = null)).name)
     }
+
+    /** A teacher can say that the dates are the class's. It goes with the message and stays in the note. */
+    @Test
+    fun datesCanBelongToAClass() {
+        val names = RoutineNames(emptyList(), GrammarPoints(GrammarPointFile(1, emptyList(), emptyList())), emptyList(), emptyList())
+        val course = Course("A", listOf(CourseWeek(1, 20_465L, "One", listOf(RoutineItem(RoutineKind.Reviews, days = Routine.ALL_DAYS))), CourseWeek(2, 20_472L, "Two")), ofClass = true)
+        val message = CourseForm.write(course, names, whole = true)
+        assertTrue(message.endsWith("\n:end\n+ weeks | 2\n+ dates | class"))
+        for (sent in listOf(message, message.prependIndent("> "), message.replace("\n", "\r\n"), message.replace("+ dates", "+ Dates"), "$message\n\nSee you Monday!")) {
+            assertEquals(ReadCourse(course, whole = true), CourseForm.read(sent, names), sent)
+        }
+        assertEquals(course, CourseForm.read(CourseForm.write(course, names), names)!!.course)
+        assertEquals(course.copy(later = listOf("+ x | y")), CourseForm.ofSaved("A", CourseForm.saved(course.copy(later = listOf("+ x | y")), names)))
+        assertEquals(false, CourseForm.read(CourseForm.write(course.startingOn(null), names), names)!!.course!!.ofClass)
+        // One week of it that comes later says nothing else about the rest, and the whole of it does.
+        assertTrue(course.updatedBy(course.copy(ofClass = false)).ofClass)
+        assertEquals(false, course.replacedBy(course.copy(ofClass = false)).ofClass)
+    }
+
+    @Test
+    fun aNewerCopyCanKeepTheDatesOfTheLearner() {
+        val monday = 20_465L
+        val theirs = course("abc").startingOn(monday)
+        val mine = theirs.startingOn(monday + 21)
+        assertEquals(mine, mine.datesKeptIn(theirs))
+        assertEquals(listOf(monday + 28), mine.datesKeptIn(theirs.copy(weeks = theirs.weeks.subList(1, 2)))!!.weeks.map { it.start })
+        assertEquals(null, theirs.datesKeptIn(theirs))
+        assertEquals(theirs.startingOn(null), theirs.startingOn(null).datesKeptIn(theirs))
+        assertEquals(null, mine.datesKeptIn(theirs.startingOn(null)))
+    }
+
+    /** A teacher whose class has begun can send only the weeks to come. */
+    @Test
+    fun aCourseCanBeginAtALaterWeek() {
+        val monday = 20_465L
+        val late = course("abc").let { it.copy(weeks = it.weeks.map { week -> week.copy(number = week.number + 4) }) }
+        val dated = late.startingOn(monday)
+        assertEquals(listOf(5 to monday, 6 to monday + 7, 7 to monday + 14), dated.weeks.map { it.number to it.start })
+        assertTrue(dated.isUnderWay(monday + 8))
+        assertEquals(listOf(5 to monday + 7, 6 to monday + 14, 7 to monday + 21), dated.startingOn(Routine.mondayFor(monday + 8)).weeks.map { it.number to it.start })
+        assertEquals(false, dated.copy(weeks = dated.weeks.take(1)).isUnderWay(monday + 8))
+    }
+
+    @Test
+    fun whoeverHasGoneAheadStaysThere() {
+        val monday = 20_465L
+        val dated = course("abc").startingOn(monday)
+        assertEquals(3, dated.nextFor(monday + 1, inUse = 3)?.number)
+        assertEquals(2, dated.nextFor(monday + 8, inUse = 1)?.number)
+        assertEquals(2, dated.startingOn(null).nextFor(monday, inUse = 1)?.number)
+        assertEquals(listOf(false, false, true, true), listOf(monday - 1, monday + 5, monday + 6, monday + 100).map { dated.isUnderWay(it) })
+        assertEquals(listOf(monday, monday, monday + 7), listOf(monday, monday + 5, monday + 6).map(Routine::mondayFor))
+    }
 }

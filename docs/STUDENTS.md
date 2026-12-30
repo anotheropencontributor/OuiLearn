@@ -25,6 +25,8 @@ When you open it, choose your language, France or Québec French, and your level
 4. Paste the message and choose **Show the routine**.
 5. Look through it, then choose **Use this routine**. If it has several weeks and dates, the button names the week you are in, such as **Use week 3**. To use another week, open it first. A routine that hasn't started yet says so, such as **Starts Monday 11 January**. You can use its first week before then, and its lessons and texts wait for their days. If you choose **Save for later** instead, Today offers it when it starts.
 
+   If the routine is already under way, you can begin at the week your class is in, or choose **From week 1, at my own pace** if you learn alone. To work ahead, open a later week and do its lessons and texts. They count when that week comes.
+
 On Android, you can also share the message to OuiLearn from the app it came in. If you do that before setup is finished, the routine opens once you are done.
 
 <img src="images/guides/weeks-phone.png" width="260" alt="A pasted routine with twelve weeks on a phone. Week 3 is marked This week, and the button says Use week 3">

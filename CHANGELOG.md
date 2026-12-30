@@ -116,6 +116,8 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - You can add, duplicate, move, and remove the weeks of a routine. **Edit**, above the list of weeks, lets you drag them or use a menu. The dates follow the order, holidays keep theirs, and each change can be undone.
 - A routine in weeks says when it starts, such as **Starts Monday 11 January**, on its page, in **My routines**, when you paste it, and on **Today**. Press that line to choose another Monday, and every week moves with it. You can also give dates to a routine that has none, or take them away.
 - When a routine you saved for later starts, **Today** offers it, with **Use week 1** and **Not now**. Your own routine stays in use until you choose.
+- When you paste a routine that is already under way, you can keep its dates or begin at its first week now. When you paste a newer copy of one whose dates you have moved, you can keep yours.
+- Teachers can mark the dates of a routine as those of a class. Students are told so before they change them.
 - If you use a week before it starts, its lessons and texts now wait for their days, however far off. They used to be asked for at once when the week was more than a few days away.
 - When you share a routine again after removing a week, that week also goes from the routine of whoever pastes the message. Their app needs this version for that.
 - The message for a routine you share has a link to install OuiLearn, and says when a step needs a newer version. If your version leaves out some steps, update the app and paste the message again.

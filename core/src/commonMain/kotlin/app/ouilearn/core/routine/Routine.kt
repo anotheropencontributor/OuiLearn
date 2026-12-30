@@ -510,6 +510,9 @@ data class Routine(
 
         /** ISO day of the week of an epoch day: 1970-01-01 was a Thursday. */
         fun isoDayOf(epochDay: Long): Int = (((epochDay + 3) % 7 + 7) % 7).toInt() + 1
+
+        /** The Monday of the week to begin with on [today], which on a Sunday is the next one. */
+        fun mondayFor(today: Long): Long = isoDayOf(today).let { if (it == 7) today + 1 else today - it + 1 }
     }
 }
 

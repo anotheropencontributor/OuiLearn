@@ -517,9 +517,9 @@ private fun NamingDialog(id: String, naming: Naming) {
     val day = vm.today.collectAsStateWithLifecycle().value?.today
     if (naming.start && day != null) {
         val notes = LocalOpenNotes.current
-        StartDialog(kept.course, day, onDismiss = { naming.start = false }) { start ->
+        StartDialog(kept.course, day, onDismiss = { naming.start = false }) { start, ofClass ->
             naming.start = false
-            vm.startCourse(kept.id, start, notes)
+            vm.startCourse(kept.id, start, ofClass, notes)
         }
     }
     naming.week?.let(kept.course::week)?.let { week -> DescribeDialog(kept, week, vm) { naming.week = null } }

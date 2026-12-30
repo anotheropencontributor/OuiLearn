@@ -547,6 +547,43 @@ class CoursePagesTest {
         }
     }
 
+    /** Someone who learns alone begins at the first week of a class that is in its third, and keeps those dates when the class sends it again. */
+    @Test
+    fun aRoutineUnderWayCanBeginAtItsFirstWeek() = withApp { app ->
+        // Today is Wednesday 4 March 2026.
+        val dated = message.replace("week 1 |", "week 1 | 2026-02-23").replace("week 2 |", "week 2 | 2026-03-02").replace("week 3 |", "week 3 | 2026-03-09") + "\n+ weeks | 3\n+ dates | class"
+        fun open(sent: String, test: suspend DesktopComposeUiTest.() -> Unit) = runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = Launch.Received(sent), onLaunchHandled = {}) }
+            test()
+        }
+        open(dated) {
+            waitFor("It’s week 2 now. These are the dates of a class.")
+            waitFor("Use week 2")
+            click("From week 1, at my own pace")
+            click("Use week 1")
+            waitFor { app.settings.routine.week == 1 }
+            assertEquals("2026-03-02", java.time.LocalDate.ofEpochDay(app.course.start!!).toString())
+            assertTrue(app.course.ofClass)
+        }
+        val mine = app.course
+        open(dated.replace("The past", "The future")) {
+            waitFor("Week 1 starts on Monday 23 February")
+            click("The dates I have now")
+            click("Use week 1")
+            waitFor { app.course.weeks[1].about == "The future" }
+            assertEquals(mine.weeks.map { it.start }, app.course.weeks.map { it.start })
+            waitFor("3 weeks · Started Monday 2 March")
+            click("Week 1: Daily life")
+            click("Started Monday 2 March")
+            click("Next month")
+            click("Monday 6 April")
+            waitFor("These are the dates of a class. If you change them, your weeks no longer match those of the class.")
+            click("The dates of a class")
+            click("Save")
+            waitFor { !app.course.ofClass }
+        }
+    }
+
     @Test
     fun todayOffersARoutineSavedForLaterWhenItStarts() = withApp { app ->
         val own = app.settings.routine

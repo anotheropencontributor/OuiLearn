@@ -458,7 +458,7 @@ class CoursesTest {
         val id = courses.keep(sent).id
         today = monday
         suspend fun offered(day: Long) = courses.all().startsNow(settings.current(), day)?.id
-        assertEquals(listOf(null, id, id, null), listOf(monday - 1, monday, monday + 13, monday + 14).map { offered(it) })
+        assertEquals(listOf(null, id, id, null), listOf(monday - 1, monday, monday + 27, monday + 28).map { offered(it) })
         val undo = courses.answerStart(id)!!
         assertNull(offered(monday))
         undo()
@@ -475,6 +475,8 @@ class CoursesTest {
         courses.start(id, monday + 371)
         routines.use(mine)
         assertNull("moved while it was in use", offered(monday + 371))
+        courses.start(id, monday, ofClass = true)!!()
+        assertEquals(false, courses.get(id)!!.ofClass)
         courses.start(id, null)
         assertNull(courses.answerStart(id))
         assertNull(offered(monday))

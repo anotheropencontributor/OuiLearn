@@ -222,11 +222,19 @@ Week 1's date is the start of the routine, and every page that shows the routine
 | When | What a student sees |
 | --- | --- |
 | Before the start | **Starts Monday 11 January**, on the page where they paste it, in **My routines**, and on Today once they use it. They can use week 1 early. Its lessons and texts wait for their days, and its other steps begin at once |
-| In the middle | **Started Monday 11 January**, with the week it is now. The button offers that week |
-| After the last week | **Ended Sunday 4 April**. They can still use the weeks, or give the routine a new start date |
+| In the middle | **Started Monday 11 January**, with the week it is now. The button offers that week, and the earlier ones stay open. Someone who learns alone can choose **From week 1, at my own pace** instead, and week 1 then starts this week |
+| After the last week | **Ended Sunday 4 April**. They can still use the weeks, or choose **From week 1, at my own pace** |
 | The routine has no dates | **No start date**. They go from week to week at their own pace |
 
-Students who paste it early can choose **Use week 1** at once, or **Save for later** and keep the routine they have. On the first day, Today then says that yours starts, with **Use week 1** and **Not now**. It says so for two weeks, or until they choose. Nothing changes by itself, and after **Not now** the routine stays in **My routines**. Someone who has turned routines off isn't told.
+Students who paste it early can choose **Use week 1** at once, or **Save for later** and keep the routine they have. On the first day, Today then says that yours starts, with **Use week 1** and **Not now**. It says so until they choose, or until the last week is over, and always names the week your class is in. Nothing changes by itself, and after **Not now** the routine stays in **My routines**. Someone who has turned routines off isn't told.
+
+### One schedule, or each at their own pace
+
+Students can move the dates of a routine on their own device, and the app can't stop them. If your class keeps to the same dates, open the routine, press the line with the start date, and turn on **The dates of a class** before you share it. The routine then says that its dates are those of a class, and warns a student who is about to change them. This needs version 2.3.0. Earlier versions read the routine without the warning.
+
+If everyone can go at their own pace, choose **No dates**. The next week is then offered once the lessons and texts of a week are done.
+
+A week runs from Monday to Sunday. If your class meets on Wednesday, give what prepares for it `from Mon`, and what follows it `from Wed` or `from Thu`.
 
 ## During the term
 
@@ -236,6 +244,9 @@ Students who paste it early can choose **Use week 1** at once, or **Save for lat
 | You change the steps of a week | Change them in **My routines**, and choose **Share this week** in the week's menu (⋮). When students paste it, it replaces that week and leaves the others. Keep the routine's name the same, since the app goes by it |
 | The class falls behind | Tell students which week to use. If it stays a week behind, open the routine, choose **Edit**, and add a week after the one you are in, or duplicate that one. The later weeks move on by a week. Then share the whole routine again |
 | You move, add, or remove a week | Choose **Share this routine** in the list of weeks, so that students get all the new dates in one message. It takes the place of the routine they have. A student in a week that is no longer there keeps its steps until they choose another. A version before 2.3.0 replaces the weeks too, but keeps a last week that you removed |
+| A student wants to work ahead | They open a later week from the routine and do its lessons and texts, which then count as done when that week comes. The week in use stays the same. If they choose **Use week 6** early, its lessons and texts wait for their days on Today, and the app leaves them there when you send a newer copy |
+| A student has moved the dates, and you send the routine again | They choose between **The dates it came with** and **The dates I have now**. Either way they get your weeks. Changes they made to the steps of those weeks are replaced, and the app says so. **Keep both** leaves theirs as it is |
+| A student moves to another group | Send them the routine of that group. If it has the same name, it takes the place of the old one, with the new dates. What they have done stays done |
 | The last week is over | Today says so, and its steps go on until a student changes the routine |
 | A student joins late | Send the same message |
 | You want something lighter for a Friday | Add **Any texts about culture** to the routine. Each student gets a short piece at their level about life in France or Québec. To discuss one in class, choose it by name with **One text**. Search the list for "culture" to find them |

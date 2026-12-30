@@ -143,7 +143,7 @@ data class ReadCourse(val course: Course?, val errors: List<PastedError<RoutineP
  *
  * A message with every week of a routine says so under its end, as `+ weeks | 12`, since one can also have
  * only the weeks that changed. Versions before 2.3.0 pass over that line there, and would name it as wrong
- * above the end.
+ * above the end. Dates that belong to a class are said there too, as `+ dates | class`.
  */
 object CourseForm {
     private const val START = "OuiLearn-routine:"
@@ -152,6 +152,7 @@ object CourseForm {
     internal const val FORM = "2"
     private const val END = ":end"
     private const val AGAIN = "again"
+    private const val OF_CLASS = "+ dates | class"
     private const val EVERY_DAY = "every day"
     private const val OWN_TEXT = "my text"
 
@@ -188,7 +189,7 @@ object CourseForm {
 
     /** [course] as a message to send, with titles from [names], and whether it is [whole] or only some of the weeks. */
     fun write(course: Course, names: RoutineNames, whole: Boolean = false): String =
-        "$START$FORM:\n${lines(course, names, saved = false)}\n$END" + if (whole) "\n+ weeks | ${course.weeks.size}" else ""
+        "$START$FORM:\n${lines(course, names, saved = false)}\n$END" + (if (whole) "\n+ weeks | ${course.weeks.size}" else "") + if (course.isOfClass) "\n$OF_CLASS" else ""
 
     /** [course] as it is saved in a note. The learner's own texts go by their IDs there, as two can have one title. */
     fun saved(course: Course, names: RoutineNames): String = lines(course, names, saved = true)
@@ -199,7 +200,10 @@ object CourseForm {
             add(listOfNotNull("week ${week.number}", week.start?.let(::dateText) ?: "".takeIf { week.about?.let(::looksLikeDate) == true }, week.about?.asPart()).joinToString(" | "))
             week.items.mapTo(this) { line(it, names, saved) }
         }
-        if (saved) addAll(course.later)
+        if (saved) {
+            if (course.ofClass) add(OF_CLASS)
+            addAll(course.later)
+        }
     }.joinToString("\n")
 
     private fun line(item: RoutineItem, names: RoutineNames, saved: Boolean): String {
@@ -251,7 +255,7 @@ object CourseForm {
         // Without an end, what a person or a program wrote under the routine isn't a part of it.
         val read = Reader(if (end >= 0) lines else lines.dropLastWhile { !isStart(it.text) }, names)
         val errors = read.errors.toMutableList()
-        val course = Course(read.name, read.weeks)
+        val course = Course(read.name, read.weeks, ofClass = end >= 0 && all.drop(end + 1).any(::saysClass) && read.weeks.any { it.start != null })
         if (!read.named) errors += PastedError(1, all.first(), RoutineProblem.NoName)
         if (end < 0) {
             val last = lines.lastOrNull { isStart(it.text) } ?: Line(1, all.first())
@@ -267,6 +271,10 @@ object CourseForm {
         val whole = end >= 0 && all.drop(end + 1).firstNotNullOfOrNull { WHOLE.matchEntire(spaced(it))?.groupValues?.get(1)?.toIntOrNull() } == course.weeks.size
         return ReadCourse(course.takeIf { it.weeks.isNotEmpty() }, named + more, read.leftOut, whole && course.weeks.isNotEmpty())
     }
+
+    private val Course.isOfClass get() = ofClass && start != null
+
+    private fun saysClass(line: String) = CLASS.matches(spaced(line))
 
     private fun isEnd(line: String) = isEndLine(line.trim('|', ' '))
 
@@ -332,7 +340,7 @@ object CourseForm {
      */
     fun ofSaved(name: String, lines: String): Course =
         pastedLines(lines).partition(LATER::containsMatchIn).let { (later, known) ->
-            Course(name.ifBlank { null }, Reader(whole(known, names = null), names = null).weeks, later)
+            Course(name.ifBlank { null }, Reader(whole(known, names = null), names = null).weeks, later.filterNot(::saysClass), later.any(::saysClass))
         }
 
     private class Line(val number: Int, val text: String)
@@ -614,6 +622,7 @@ object CourseForm {
     private const val MOST_READ = 100_000
 
     private val WHOLE = Regex("""\s*\+ ?weeks ?\| ?(\d{1,2})\s*""", RegexOption.IGNORE_CASE)
+    private val CLASS = Regex("""\s*\+ ?dates ?\| ?class\s*""", RegexOption.IGNORE_CASE)
     private val LATER = Regex("""^\+\s?\p{L}[^|]*\|""")
 
     private const val SPACE = """\s\u00A0\u202F"""

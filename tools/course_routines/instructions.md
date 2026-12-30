@@ -35,9 +35,9 @@ from Tue | lesson | a2-weekend | Tell what you did
 :end
 ```
 
-- The first line and the last are always these. A routine copied from the app can have one more under them, such as `+ weeks | 12`. The app writes it for itself, so leave it out.
+- The first line and the last are always these. A routine copied from the app can have one more under them, such as `+ weeks | 12`. The app writes it for itself, so leave it out. If the teacher says that the whole class keeps to the same dates, write `+ dates | class` on the line under `:end`. The app then tells students so before they change the dates. It needs version 2.3.0, and older ones skip it.
 - `course` gives the course a name, up to 40 characters. Keep the same name in every version, since the app goes by it when a week changes.
-- `week` starts a week: its number, the date it starts, and what it is about, up to 40 characters. The date is the Monday, as year-month-day. Leave the date out of every week if the class doesn't follow a calendar: `week 1 | Daily life`. The date of the first week is the start of the routine. The teacher can move it in the app later, and every other week moves with it.
+- `week` starts a week: its number, the date it starts, and what it is about, up to 40 characters. The date is the Monday, as year-month-day. Leave the date out of every week if the class doesn't follow a calendar: `week 1 | Daily life`. Each student then begins week 1 on the day they choose it, and goes on to the next week at their own pace. A week runs from Monday to Sunday, whichever day the class meets, so its date can be a day or more before the first lesson. The date of the first week is the start of the routine. The teacher can move it in the app later, and every other week moves with it.
 - The lines under a week are its steps, one on each line, 12 at most. A week lasts until the next one starts.
 - A week with no steps is a week off. Write its line all the same, with its date if the other weeks have one: `week 7 | 2027-02-22 | Reading week`. The app goes by that date to count its days as rest days, so students who take the week off keep their streak.
 - Every line has its parts in this order, with `|` between them: when, what, which one, how much.

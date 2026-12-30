@@ -63,7 +63,10 @@ import app.ouilearn.core.routine.Course
 import app.ouilearn.core.routine.CourseForm
 import app.ouilearn.core.routine.ReadCourse
 import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.datesKeptIn
+import app.ouilearn.core.routine.isUnderWay
 import app.ouilearn.core.routine.numbersIn
+import app.ouilearn.core.routine.startingOn
 import app.ouilearn.data.ArrivingCourse
 import app.ouilearn.data.hasRoomToUse
 import app.ouilearn.ui.components.ErrorButtons
@@ -214,7 +217,7 @@ private fun RestNamed(read: ReadCourse, vm: RoutineViewModel, modifier: Modifier
 
 @Composable
 private fun CoursePreview(
-    course: Course,
+    arrived: Course,
     isWhole: Boolean,
     texts: Map<String, OwnText>,
     leftOut: Map<Int, Int>,
@@ -230,6 +233,7 @@ private fun CoursePreview(
     val notes = LocalOpenNotes.current
     val scope = rememberCoroutineScope()
     var both by rememberSaveable { mutableStateOf(false) }
+    var dates by rememberSaveable { mutableStateOf(Dates.Its) }
     // One press keeps it, however quickly another follows.
     var pressed by remember { mutableStateOf(false) }
     PageScaffold(topBar = { CloseBar(stringResource(Res.string.routine_new), onClose) }) { padding ->
@@ -237,14 +241,22 @@ private fun CoursePreview(
         val all = courses ?: return@PageScaffold
         val day = today?.today ?: return@PageScaffold
         // The one that is here stays as it was found, also while this page closes after keeping a new one.
-        val here = remember(course) { all.like(course) }
+        val here = remember(arrived) { all.like(arrived) }
+        val isKept = here?.course?.let { it.isSameAs(if (isWhole) it.replacedBy(arrived) else it.updatedBy(arrived)) } == true
+        // Whoever has it may have moved its dates, and whoever comes late may be learning alone.
+        val options = buildMap {
+            put(Dates.Its, arrived)
+            if (here != null && !both) here.course.datesKeptIn(arrived)?.let { put(Dates.Mine, it) }
+            else if (!isKept && arrived.isUnderWay(day)) put(Dates.FromNow, arrived.startingOn(Routine.mondayFor(day)))
+        }
+        val course = options[dates] ?: arrived
         val whole = here?.course?.let { if (isWhole) it.replacedBy(course) else it.updatedBy(course) }
         val gone = here?.course?.weeks.orEmpty().count { whole?.week(it.number) == null }
         val same = here != null && whole != null && whole.isSameAs(here.course)
         val onto = here?.takeUnless { both && !same }
         val sent = if (onto == null) course else whole ?: course
         val inUse = s.routine.week?.takeIf { s.routine.enabled && s.routine.course == onto?.id }?.let { number -> onto?.course?.numbersIn(sent)?.get(number) ?: number }
-        val next = course.next(day, inUse)?.takeIf { it.items.isNotEmpty() }
+        val next = course.nextFor(day, inUse)?.takeIf { it.items.isNotEmpty() }
         val open: (Int) -> Unit = { number ->
             if (!pressed) {
                 pressed = true
@@ -259,6 +271,7 @@ private fun CoursePreview(
                     val said = if (gone == 0) stringResource(Res.string.routine_weeks_have) else pluralStringResource(Res.plurals.routine_weeks_whole, gone, gone)
                     SameName(said, both, Modifier.padding(top = Spacing.m)) { both = !both }
                 }
+                DatesChoice(options, if (dates in options) dates else Dates.Its, day, Modifier.padding(top = Spacing.m)) { dates = it }
                 Weeks(course, day, inUse, Modifier.padding(top = Spacing.m), leftOut, onOpen = open)
                 if (!same) ScrolledNote(stringResource(Res.string.routine_weeks_stay))
                 Column(Modifier.padding(top = Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
@@ -272,27 +285,29 @@ private fun CoursePreview(
             if (uses || !same) {
                 Foot {
                     val room = next == null || s.hasRoomToUse(next.toUse(sent.name, onto?.id.orEmpty()), all.hold(s.routine))
-                    if (uses) {
-                        Button(
-                            onClick = {
+                    SideBySideOrStacked(Modifier.fillMaxWidth()) {
+                        if (uses) {
+                            Button(
+                                onClick = {
+                                    if (!pressed) {
+                                        pressed = true
+                                        vm.useSent(sent, texts, onto?.id, next.number, notes)
+                                        onDone()
+                                    }
+                                },
+                                enabled = room,
+                                shapes = pressShapes(),
+                                modifier = Modifier.heightIn(min = 48.dp),
+                            ) { Text(stringResource(Res.string.routine_use_week, next.number), textAlign = TextAlign.Center) }
+                        }
+                        if (!same) {
+                            PaleButton(stringResource(Res.string.routine_save_later)) {
                                 if (!pressed) {
                                     pressed = true
-                                    vm.useSent(sent, texts, onto?.id, next.number, notes)
-                                    onDone()
-                                }
-                            },
-                            enabled = room,
-                            shapes = pressShapes(),
-                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                        ) { Text(stringResource(Res.string.routine_use_week, next.number), textAlign = TextAlign.Center) }
-                    }
-                    if (!same) {
-                        PaleButton(stringResource(Res.string.routine_save_later), Modifier.fillMaxWidth()) {
-                            if (!pressed) {
-                                pressed = true
-                                scope.launch {
-                                    vm.saveSent(sent, texts, onto?.id, notes)
-                                    onSaved()
+                                    scope.launch {
+                                        vm.saveSent(sent, texts, onto?.id, notes)
+                                        onSaved()
+                                    }
                                 }
                             }
                         }

@@ -43,11 +43,11 @@ data class KeptCourse(val id: String, val course: Course) {
 }
 
 /**
- * The course that was kept for later and started within the last two weeks, for Today to offer once. None that
- * is in use or was, and none the learner has said not now to. A later week than that would say how far behind they are.
+ * The course that was kept for later and has started, for Today to offer until its last week is over. None that is in
+ * use or was, and none the learner has said not now to.
  */
 fun List<KeptCourse>.startsNow(settings: Settings, today: Long): KeptCourse? = filter { kept ->
-    kept.id != settings.routine.course && kept.course.start.let { it != null && today - it in 0..13 } && kept.startAnswer !in settings.declinedOffers
+    kept.id != settings.routine.course && kept.course.start.let { it != null && it <= today } && today <= kept.course.end!! && kept.startAnswer !in settings.declinedOffers
 }.minByOrNull { it.course.start!! }
 
 /**
@@ -214,9 +214,9 @@ class Courses internal constructor(
      * Has the course [id] start on the Monday [day], or on none. The lessons and texts of the week in use wait
      * for their new days, unless they are done. Returns what takes it back, or null when nothing changed.
      */
-    suspend fun start(id: String, day: Long?): (suspend () -> Unit)? = writing.withLock {
+    suspend fun start(id: String, day: Long?, ofClass: Boolean? = null): (suspend () -> Unit)? = writing.withLock {
         val before = get(id) ?: return null
-        val after = before.startingOn(day)
+        val after = before.startingOn(day).let { it.copy(ofClass = ofClass ?: it.ofClass) }
         if (after == before) return null
         val was = settings.current().routine
         put(id, before, after)
@@ -226,7 +226,7 @@ class Courses internal constructor(
                 val here = get(id)
                 // A step that was changed since stays as it is.
                 val back = if (here == after) before else here?.takeIf { course -> course.weeks.map { it.number } == before.weeks.map { it.number } }
-                    ?.let { course -> course.copy(weeks = course.weeks.zip(before.weeks) { week, old -> week.copy(start = old.start) }) }
+                    ?.let { course -> course.copy(weeks = course.weeks.zip(before.weeks) { week, old -> week.copy(start = old.start) }, ofClass = before.ofClass) }
                 if (here != null && back != null) {
                     save(id, back)
                     if (settings.current().routine == now) settings.update { it.copy(routine = was) } else follow(id, here, back)

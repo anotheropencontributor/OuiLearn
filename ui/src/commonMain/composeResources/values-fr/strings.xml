@@ -2827,6 +2827,15 @@
     <string name="routine_named_started">%1$s a commencé</string>
     <string name="routine_not_now">Plus tard</string>
     <string name="routine_kept_for_later">Elle reste dans Mes routines</string>
+    <string name="routine_class_dates">Ce sont les dates d’un cours.</string>
+    <string name="routine_class_moved">Ce sont les dates d’un cours. Si vous les changez, vos semaines ne correspondront plus à celles du cours.</string>
+    <string name="routine_class_switch">Dates d’un cours</string>
+    <string name="routine_class_switch_note">Toute personne qui reçoit cette routine en est avertie avant de les changer.</string>
+    <string name="routine_dates">Dates</string>
+    <string name="routine_dates_its">Les dates reçues</string>
+    <string name="routine_dates_now">Dès la semaine %1$d, à mon rythme</string>
+    <string name="routine_dates_mine">Mes dates actuelles</string>
+    <string name="routine_dates_from">Semaine %1$d : %2$s</string>
     <string name="routine_start_date">Date de début</string>
     <string name="routine_start_none">Sans dates</string>
     <string name="routine_start_ends">La dernière semaine se termine le %1$s.</string>

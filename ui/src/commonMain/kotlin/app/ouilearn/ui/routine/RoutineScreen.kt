@@ -600,10 +600,10 @@ internal fun SwitchRow(label: String, checked: Boolean, line: String? = null, on
         horizontalArrangement = Arrangement.spacedBy(Spacing.l),
     ) {
         if (line == null) {
-            Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+            Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
         } else {
             Column(Modifier.weight(1f).padding(vertical = Spacing.s), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(label, style = MaterialTheme.typography.bodyLarge)
+                Text(label, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
                 Quiet(line)
             }
         }

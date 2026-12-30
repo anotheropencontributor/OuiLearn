@@ -20,6 +20,8 @@ data class Course(
     val weeks: List<CourseWeek>,
     /** Lines that a later version of the app saved with it. This one can only keep them. */
     val later: List<String> = emptyList(),
+    /** Whether its dates are those of a class, so that a learner who moves them is told so. */
+    val ofClass: Boolean = false,
 ) {
     /** Whether it is [other], apart from what only a later version of the app knows of. */
     fun isSameAs(other: Course): Boolean = copy(later = other.later) == other
@@ -84,11 +86,20 @@ data class Course(
     /** This with the weeks of [newer], a later message of the same course that can have only some of them. */
     fun updatedBy(newer: Course): Course {
         val changed = newer.weeks.associateBy { it.number }
-        return Course(newer.name ?: name, (weeks.filter { it.number !in changed } + newer.weeks).sortedBy { it.number }.take(MAX_WEEKS), later)
+        return Course(newer.name ?: name, (weeks.filter { it.number !in changed } + newer.weeks).sortedBy { it.number }.take(MAX_WEEKS), later, ofClass || newer.ofClass)
     }
 
     /** [newer] in the place of this, for a later message that has every week there is now. */
-    fun replacedBy(newer: Course): Course = Course(newer.name ?: name, newer.weeks, later)
+    fun replacedBy(newer: Course): Course = Course(newer.name ?: name, newer.weeks, later, newer.ofClass)
+
+    /**
+     * The week to use of this, a newer copy of the routine in use, on [today]. Whoever is in a later week
+     * than the calendar has gone ahead, and stays there.
+     */
+    fun nextFor(today: Long, inUse: Int?): CourseWeek? {
+        val next = next(today, inUse) ?: return null
+        return inUse?.takeIf { next.start != null && it > next.number }?.let(::week)?.takeIf { it.items.isNotEmpty() } ?: next
+    }
 
     /** This without [step] in any week. */
     fun without(step: RoutineStep): Course = copy(weeks = weeks.map { week -> week.copy(items = week.items.filterNot { it.step == step }) })

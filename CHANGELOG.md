@@ -4,7 +4,55 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 ## 2.3.0 (versionCode 33)
 
-Your progress stays as it is.
+This version adds more than 400 cards and brings new cards in an order put together for each level. A new trainer practises small words such as « en », « y », and « du », and **Reading** has short pieces about life in France and Québec. **Practice** now comes first in **Learn**. Your progress stays as it is, though the totals on **Progress** can go down a little.
+
+### New cards and their order
+
+- New cards come in a recommended order. A level starts with about 150 words and expressions picked one by one, and from beginner to upper-intermediate (A1–B2), the rest goes from the most useful to what can wait. The order used to go by how common a word is in films and books, so words from crime films came early and some everyday ones late.
+- The order starts with your next new card, also if you've used the app for a while. If you had the common words first, you now have the recommended order, and shuffled cards stay shuffled. The former order is still there, as **Most common words first**, under **Settings > New card order**.
+- A level's expressions and idioms now come evenly among its words, about one new card in four. It used to be one in five at every level, and the end of B1 and B2 was about 400 expressions in a row. If you had set your own number under **Expressions and idioms among new cards**, it stays. To set one, turn off **Share out expressions over the level**.
+- At A1, every other card is a phrase, a number, or a small word for the first 150 cards, so « deux », « je voudrais », and « combien ça coûte ? » come within the first ninety.
+- About 300 words from beginner to upper-intermediate (A1–B2) changed level after another reading of the whole list. Everyday ones, such as « obligatoire », « typique », « critère », and « grignoter », come earlier, and a few that looked easier than they are come later, such as « river » and « mets ». Words you've started keep their progress.
+- Classroom and grammar words, such as « conjugaison », « adjectif », « cocher », and « consigne », come at the level where a French course uses them, mostly A1 or A2.
+- Everyday words that came late, such as « le dessus », « un grand », « la mémoire », and « une bulle », come earlier. Dated or rare ones that look like a basic word, such as « une bonne » (a maid), come later.
+
+### Words and expressions
+
+- Small words have cards at A1: « je », « tu », « avec », « dans », « où », « chez », « mon / ma », « parce que », and 24 more. They used to be only in lessons. If you've moved past A1, they are marked as known. Tapping one in a text, or opening its page, leads to its card, which shows the word in sentences from lessons and texts.
+- Added eight cards for talking about French, such as « infinitif », « accent aigu », « cédille », and « comment ça s'écrit ? », and four everyday expressions: « à lundi », « il fait mauvais », « date de péremption », and « lettre recommandée ».
+- Added 11 more: « bon » to start a sentence, « calculatrice », « une mûre », « un commercial », « la box », « terminale », « une contrainte », « une louche », « l'héroïne », and « une souffleuse » and « une lime » in Québec.
+- Many everyday words have the meanings they lacked, such as « les nouvelles » for the news, « le journal » for the news on TV, « ma puce » for sweetie, and « mon grand, ma grande » said to a child.
+- About 300 cards have clearer English for learners on both sides of the Atlantic. A British word now has the American one beside it, and the other way round, such as "hypermarket (UK), supercentre (US)". A short note explains words that could mean something else, such as "triangle (US, geometry tool)". Many example sentences use English that is common in both. The answers you could type before still count.
+- Short notes explain what a word is in another setting, such as « en sixième » at a French school, « une tarte maison » on a menu, or « avoir de la température ».
+- More pairs that look alike are told apart, such as « un bon » and « une bonne », « un moyen » and « une moyenne », and « attendre » and « s'attendre à ».
+- The first beginner words (A1), such as « boire », « dormir », and « bus », have shorter examples in the present tense, since the past comes at A2. More words from class instructions have an example of that use, such as « Entourez la bonne réponse » and « Reliez chaque mot à son image ».
+- Tapping « baskets » in a text opens the shoes. It used to open basketball.
+
+### Countries and places
+
+- **Countries and nationalities** is a new topic. Every country has a card, with « en », « au », « aux », or « à », its nationality, and plain examples: « Mon cousin vient du Sénégal. », « Ma cousine habite au Sénégal. » The countries that had a card keep it.
+- The topic leads to its lessons and to the common mistake on « en », « au », and « à », which has three more questions. The countries were in **Travel and transport**, and the nationalities in **Introducing yourself and others**.
+- A nationality comes at the level of its country, so « néerlandais » and « vietnamien » come earlier.
+- **Places in France and Québec** is a new topic too, with 76 cities, regions, islands, rivers, mountains, and landmarks, half in France and half in Québec. The cards teach the article, if there is one, and « à », « en », « dans », or « sur »: « au Havre », « en Bretagne », « dans les Laurentides », « sur la Côte-Nord ». They give the word for the people as well, such as « malouin » for Saint-Malo and « trifluvien » for Trois-Rivières.
+- You learn the cards for places only if you put the topic in focus or practise it.
+- In a text, a tap on « Paris » or « la Manche » opens the place, and one on « des paris » or « une manche » the ordinary word. « Du bon Champagne » opens the wine, even with a capital, and « LA RÉUNION COMMENCE » the meeting. The name of a person, such as « Dr Laval » or « Sophie Champagne », opens no place.
+- A tap on « Jean » in « Jean-Marc » or « le lac Saint-Jean » no longer opens the word for jeans, and one on « corse » in « un café corse » opens "Corsican", not the verb « corser ».
+
+### Study
+
+- When a word could be taken for another, the front of the card shows it in a sentence, under **Read it in context**. About 360 cards have one, such as « avec » for "with it" and « une bonne » for a maid.
+- A round keyboard button to the right of **Show answer** goes over to typing your answers, and in its place beside **Check** a button with cards on it goes back. On a phone this was in the ⋮ menu, and on a wide window in the top bar. With a keyboard, Ctrl T does the same (⌘T on a Mac).
+- The ⇄ button at the top goes over to English → French cards alone, to French → English alone, or back to both. It's for that session only: the other cards stay due, and **Card direction** in Settings stays as it is.
+- Under those choices, **Practise English → French** takes up to 20 words you know and saves no review. It leaves out the words that still come up today and those you answered in the last ten minutes. If you study French → English only, you can try the other direction there too.
+- A listening card says that another word sounds the same for small words too, such as « le ton » and « ton ».
+- On a noun's page and study card, the nouns under **Synonyms** and **Opposites** have their article, on the screen and when read aloud: « un grand » has the opposite « un petit / une petite », where « petit » looked like the adjective. **Nouns with their article** in Settings turns it off here too.
+- A word is asked in only one direction a day, and that now holds in a few cases where it didn't: after you change **Card direction** during the day, in a session of new cards alone while the word's first card is still being learned, and in a session left open while you answer the word somewhere else. The help under **See the French first** says so too.
+- With new cards in random order, a session you leave and open again goes on with the same new cards that day. Others used to come each time.
+- A topic's free practice shows a word you haven't met in French first, as your daily cards do, and never as a listening card.
+- When you take more cards than the day has, the numbers beside the card count them too. "11 left" could stand over "All 9" and "New 0" while a new card was on screen.
+- A session you left for another page no longer reads its next card aloud from there. The card is read once you're back in the session.
+- Space after a click on **Undo** shows the answer. It used to press **Undo** again, although nothing showed that the button was still selected. The same goes for other buttons clicked with the mouse, and for the pages that ask questions.
+- With large text on a small phone, a long synonym or opposite gets a little smaller instead of breaking inside a word.
 
 ### Levels
 
@@ -13,52 +61,28 @@ Your progress stays as it is.
 - Words you ignore no longer count in a level's total on **Progress**, and neither do card types or the expressions you turned off in Settings. The total can go down, and the words you know stay as they are. The offer to move up goes by the same words, so it can come sooner.
 - Moving up to a level you had left out under **Levels to study** now adds it there. Before, none of its words came.
 
-### Phones that fold
+### Learn
 
-- The iPhone app has a layout for iPhone Duo: it fills the open screen, and half open, cards, questions, and texts split at the fold. It hasn't been tried yet, on the phone or in a simulator.
-- On a phone held half open like a book, pages with two columns, such as **Browse** and **Progress**, meet at the fold.
-- In **Easier words** with large text, the four choices stay in sight on a phone that is half open.
+- The sections are now in the order **Practice**, **Lessons**, **Reading**, and Learn opens on **Practice** the first time. After that it opens on the section you left it on, also when you've closed the app in between.
+- **Practice** shows its exercises as tiles, with how much you've practised in each, or a few examples until you have. A card above them has the next one to do, and the search is there too, as in the other two sections. In a wide window they stand in groups, with three texts at your level to listen to.
+- At A1, the lessons **More verbs in the présent** and **Talk about the weather** come earlier, closer to when their words come up in your cards. Lessons you've done stay done, and routines keep their lessons.
 
-### New card order
+### Small words
 
-- New cards come in a recommended order, put together for each level. A level starts with about 150 words and expressions picked one by one, and from beginner to upper-intermediate (A1–B2), the rest goes from the most useful to what can wait. The order used to go by how common a word is in films and books, so words from crime films came early and some everyday ones late.
-- The order starts with your next new card. If you had the common words first, you now have the recommended order. Shuffled cards stay shuffled.
-- The former order is still there, as **Most common words first**, under **Settings > New card order**.
-- A level's expressions and idioms now come evenly among its words, about one new card in four. It used to be one in five at every level, and the end of B1 and B2 was about 400 expressions in a row. If you had set your own number under **Expressions and idioms among new cards**, it stays. To set one, turn off **Share out expressions over the level**.
-- At A1, every other card is a phrase, a number, or a small word for the first 150 cards, so « deux », « je voudrais », and « combien ça coûte ? » come within the first ninety.
+- **Small words**, in **Practice**, is a new trainer for the words that hold a sentence together: « en » or « au » with a country, « du » or « de », « y » or « en », « qui » or « que », « ce » and « cet », « lequel », « bon » or « bien », « tout » and « tous », and others. It has 16 groups with 1,700+ questions, and each answer comes with its reason. After a wrong one, the page also says what the word you picked is for.
+- The order of pronouns is one of the groups, also in commands: « Donne-le-moi. », « Vas-y. » You build the sentence from tiles, and each hyphen is one of them.
+- Four groups that matter at your level are ticked at first. Tick others to mix them, or all of them, or start one alone. You pick the word from a list up to A2, and type it from B1. **Change** has both.
+- Lessons, grammar points, and common mistakes lead to the group they are about, and sentences you missed can be pinned to **My notes** at the end of a round.
+- It can be a tile on Today or a step of your routine, with one group or any. The plan for the first two weeks has some at A2, and there is a ready-made routine with it. A device with an earlier version leaves such a step out of a routine you share.
 
-### Study
+### Other practice
 
-- A round keyboard button to the right of **Show answer** goes over to typing your answers, and in its place beside **Check** a button with cards on it goes back. On a phone this was in the ⋮ menu, and on a wide window in the top bar. With a keyboard, Ctrl T does the same (⌘T on a Mac).
-- The ⇄ button at the top of Study goes over to English → French cards alone, to French → English alone, or back to both. It's for that session only: the other cards stay due, and **Card direction** in Settings stays as it is.
-- Under those choices, **Practise English → French** takes up to 20 words you know and saves no review. It leaves out the words that still come up today and those you answered in the last ten minutes. If you study French → English only, you can try the other direction there too.
-- A study session you left for another page no longer reads its next card aloud from there. That happened when a card's wait of a few minutes ended, or when you marked its word on the word's page. The card is read once you're back in the session, or once you open the app again if it was minimised or in the background.
-- Space after a click on **Undo** shows the answer. It used to press **Undo** again, although nothing showed that the button was still selected. The same goes for other buttons clicked with the mouse, and for the pages that ask questions.
-- When you take more cards than the day has, the numbers beside the card count them too. "11 left" could stand over "All 9" and "New 0" while a new card was on screen.
-- A word is asked in only one direction a day, and that now holds in a few cases where it didn't: after you change **Card direction** during the day, in a session of new cards alone while the word's first card is still being learned, and in a session left open while you answer the word somewhere else.
-- With new cards in random order, a session you leave and open again goes on with the same new cards that day. Others used to come each time.
-- A topic's free practice shows a word you haven't met in French first, as your daily cards do, and never as a listening card.
-- The help under **See the French first** says that a word comes in one direction a day even with this off.
-
-### Routine
-
-- When you remove the last step of your routine, the page stays as it is and says that there are no steps yet. On a wide window it used to stretch and look as if the routine had been reset.
-- While a routine has no steps, its days are rest days, so your routine streak carries on, and reminders go by your cards. Its days used to count as missed, and no reminder came.
-
-### Words
-
-- Classroom and grammar words, such as « conjugaison », « adjectif », « cocher », and « consigne », now come at the level where a French course uses them, mostly A1 or A2. Words you've started keep their progress.
-- Everyday words that came late, such as « le dessus », « un grand », « la mémoire », and « une bulle », now come earlier. Dated or rare ones that look like a basic word, such as « une bonne » (a maid), come later.
-- Small words have cards at A1: « je », « tu », « avec », « dans », « où », « chez », « mon / ma », « parce que », and 24 more. They used to be only in lessons. If you've moved past A1, they are marked as known. At A1 they come among your new cards.
-- Tapping one of these words in a text, or opening its page, leads to its card. The card's page shows the word in sentences from lessons and texts.
-- Added eight cards for talking about French: « préposition », « infinitif », « subjonctif », « accent aigu », « accent grave », « accent circonflexe », « cédille », and « comment ça s'écrit ? ».
-- Added four everyday expressions: « à lundi », « il fait mauvais », « date de péremption », and « lettre recommandée ».
-- About 300 more words from beginner to upper-intermediate (A1–B2) changed level after another reading of the whole list. Everyday ones, such as « obligatoire », « typique », « critère », and « grignoter », come earlier, and a few that looked easier than they are come later, such as « river » and « mets ». Words you've started keep their progress.
-- The first beginner words (A1), such as « boire », « dormir », and « bus », have shorter examples in the present tense, since the past comes at A2.
-
-### Today
-
-- **Edit** on the practice tiles ends when you tap **Today** again or go to another page. The tiles you moved, added, or took off stay that way.
+- In **Le or la?**, the ending on the first page suits your level, and so do its exceptions. At B2 it is one that still misleads, such as -té with « le comité » and « le traité », and no longer -elle. All the endings are still listed below it.
+- From B1, a round of **Le or la?** has fewer of the easiest nouns, and **Endings only** starts with the endings that mislead most. Nouns you missed still come back first. A round goes on where it was when you lower your level from C1 or C2 in the middle.
+- The mix in **Common mistakes** and the situations in **What would you say?** are now near your level. They used to come from every level. Another mix brings questions you haven't had yet, and a situation comes back only after all the others. You can still open and practise any of them from its list.
+- From B1, the gaps in **Expressions**, **Constructions**, and **Linking words** start typed. They used to start typed from B2. If you chose how to answer them, or saved a routine step with its own settings, that stays.
+- In **Conjugation**, the verb written out on the first page from B1 is an irregular one near your level, such as « résoudre » or « craindre ». It used to be a common one, such as « devoir », until you had verbs among your cards. It comes from your own cards once you've started seven such verbs. The name of a tense comes first on its tile, with the example under it.
+- The first page of each trainer says less on its card. In a wide window, the explanation of an answer comes right under the question, and the sentences you missed stand in two columns at the end of a round.
 
 ### Culture
 
@@ -66,102 +90,30 @@ Your progress stays as it is.
 - A routine can ask for a text about culture, any or one you choose. **Three texts a week** and the plan for the first two weeks have some too. The routine you have doesn't change.
 - **Culture** can be a tile on Today. Add it there, or with **Add to Today** on the page.
 
-### Learn
-
-- The sections are now in the order **Practice**, **Lessons**, **Reading**, and Learn opens on **Practice** the first time. After that it opens on the section you left it on, also when you've closed the app in between.
-- **Practice** shows its exercises as tiles, with how much you've practised in each, or a few examples until you have. A card above them has the next one to do, and the search is there too, as in the other two sections. In a wide window they stand in groups, with three texts at your level to listen to.
-
-### Browse and search
+### Browse
 
 - **Browse** fits on a phone's screen until words keep slipping. The ways to find something, such as **Topics** and **Grammar**, are tiles, and **Known**, **My notes**, and **History** take less room. On a large window **My notes** is one of the tiles, and most laptops now show the topics themselves too.
 - The list of every word is called **All words** there.
 
-### Lessons
+### Today and your routine
 
-- At A1, **More verbs in the présent** and **Talk about the weather** come earlier, closer to when their words come up in your cards. Lessons you've done stay done, and routines keep their lessons.
+- **Edit** on the practice tiles ends when you tap **Today** again or go to another page. The tiles you moved, added, or took off stay that way.
+- When you remove the last step of your routine, the page stays as it is and says that there are no steps yet. On a wide window it used to stretch and look as if the routine had been reset.
+- While a routine has no steps, its days are rest days, so your routine streak carries on, and reminders go by your cards. Its days used to count as missed, and no reminder came.
 
-### Windows on a computer
+### On a computer
 
 - Explanations, filters, and lists such as the endings of **Le or la?** open in a window over the page, with a title and a ✕. They used to slide up from the bottom as on a phone. Tablets have the windows too.
 - A word you click in a text is explained beside the text, so its sentence stays in sight.
 - Adding a step to your routine, long-term goals, reminders, pasting a routine, sharing a routine or a text, and the page for a finished level are windows as well. They used to take the whole page.
 - ✕, Esc, or a click outside closes a window. Once you have typed or pasted something, a click outside leaves it open. The same goes for reporting a mistake, giving feedback, and the other dialogs you type in.
-
-### Keyboard
-
 - Ctrl 1 to Ctrl 5 (⌘1 to ⌘5 on a Mac) open the five pages from the number pad as well.
-
-### Countries
-
-- Every country has a card, with « en », « au », « aux », or « à », its nationality, and plain examples: « Mon cousin vient du Sénégal. », « Ma cousine habite au Sénégal. » The countries that had a card keep it, with the same examples.
-- **Countries and nationalities** is a new topic. The countries were in **Travel and transport**, and the nationalities in **Introducing yourself and others**.
-- The topic leads to the common mistake on « en », « au », and « à », which has three more questions, and to its lessons.
-- A nationality comes at the level of its country, so « néerlandais » and « vietnamien » come earlier.
-
-### Places
-
-- **Places in France and Québec** is a new topic, with 76 cities, regions, islands, rivers, mountains, and landmarks, half in France and half in Québec. The cards teach the article, if there is one, and « à », « en », « dans », or « sur »: « au Havre », « en Bretagne », « dans les Laurentides », « sur la Côte-Nord ».
-- The cards give the word for the people too, such as « malouin » for Saint-Malo and « trifluvien » for Trois-Rivières.
-- You learn these cards only if you put the topic in focus or practise it.
-- In a text, a tap on « Paris » or « la Manche » opens the place, and one on « des paris » or « une manche » the ordinary word. « Du bon Champagne » opens the wine, even with a capital, and « LA RÉUNION COMMENCE » the meeting. The name of a person, such as « Dr Laval » or « Sophie Champagne », opens no place.
-- A tap on « Jean » in « Jean-Marc » or « le lac Saint-Jean » no longer opens the word for jeans, and one on « corse » in « un café corse » opens “Corsican”, not the verb « corser ».
-
-### Small words
-
-- **Small words**, in **Practice**, is a new trainer for the words that hold a sentence together: « en » or « au » with a country, « du » or « de », « y » or « en », « qui » or « que », « ce » and « cet », « lequel », « bon » or « bien », « tout » and « tous », and others. It has 16 groups with 1,700+ questions, and each answer comes with its reason. After a wrong one, the page also says what the word you picked is for.
-- The order of pronouns is one of the groups, also in commands: « Donne-le-moi. », « Vas-y. » You build the sentence from tiles, and each hyphen is one of them.
-- Four groups that matter at your level are ticked at first. Tick others to mix them, or all of them, or start one alone.
-- You pick the word from a list up to A2, and type it from B1. **Change** has both.
-- Lessons, grammar points, and common mistakes lead to the group they are about.
-- A step of your routine can be **Small words**, with one group or any. The plan for the first two weeks has some at A2, and there is a ready-made routine with it. A device with an earlier version leaves such a step out of a routine you share.
-- You can add Small words to your tiles on Today.
-- Sentences you missed can be pinned to **My notes** at the end of a round.
-
-### Trainers
-
-- In a wide window, the explanation of an answer comes right under the question, and the sentences you missed stand in two columns at the end of a round.
-- In **Conjugation**, the name of a tense comes first on its tile, with the example under it.
-- The first page of each trainer says less on its card. Conjugation names the tenses and the level they are recommended for.
-
-### Expressions, constructions, and linking words
-
-- From B1, the gaps in **Expressions**, **Constructions**, and **Linking words** start typed. They used to start typed from B2. If you chose how to answer them, or saved a routine step with its own settings, that stays.
-
-### Conjugation
-
-- From B1, the verb written out on the first page is an irregular one near your level, such as « résoudre » or « craindre ». It used to be a common one, such as « devoir », until you had verbs among your cards. It comes from your own cards once you've started seven such verbs.
-
-### Words and expressions
-
-- About 300 cards have clearer English for learners on both sides of the Atlantic. A British word now has the American one beside it, and the other way round, such as "hypermarket (UK), supercentre (US)". A short note explains words that could mean something else, such as "triangle (US, geometry tool)".
-- Many example sentences now use English that is common in both. The answers you could type before still count.
-- Many everyday words have the meanings they lacked, such as « les nouvelles » for the news, « le journal » for the news on TV, « ma puce » for sweetie, and « mon grand, ma grande » said to a child.
-- Short notes explain what a word is in another setting, such as « en sixième » at a French school, « une tarte maison » on a menu, or « avoir de la température ».
-- Added 11 cards: « bon » to start a sentence, « calculatrice », « une mûre », « un commercial », « la box », « terminale », « une contrainte », « une louche », « l'héroïne », and « une souffleuse » and « une lime » in Québec.
-- More pairs that look alike are told apart, such as « un bon » and « une bonne », « un moyen » and « une moyenne », and « attendre » and « s'attendre à ».
-- More words from class instructions have an example of that use, such as « Entourez la bonne réponse » and « Reliez chaque mot à son image ».
-- Tapping « baskets » in a text opens the shoes. It used to open basketball.
-
-### Cards
-
-- When a word could be taken for another, the front of the card shows it in a sentence, under **Read it in context**. About 360 cards have one, such as « avec » for "with it" and « une bonne » for a maid.
-- A listening card says that another word sounds the same for small words too, such as « le ton » and « ton ».
-- On a noun's page and study card, the nouns under **Synonyms** and **Opposites** have their article, on the screen and when read aloud: « un grand » has the opposite « un petit / une petite », where « petit » looked like the adjective. **Nouns with their article** in Settings turns it off here too.
-- With large text on a small phone, a long synonym or opposite gets a little smaller instead of breaking inside a word.
-
-### Practice
-
-- In **Le or la?**, the ending on the first page suits your level, and so do its exceptions. At B2 it is one that still misleads, such as -té with « le comité » and « le traité », and no longer -elle. All the endings are still listed below it.
-- From B1, a round of **Le or la?** has fewer of the easiest nouns, and **Endings only** starts with the endings that mislead most. Nouns you missed still come back first.
-- The mix in **Common mistakes** and the situations in **What would you say?** are now near your level. They used to come from every level. You can still open and practise any of them from its list.
-- Another mix brings questions you haven't had yet, and a situation comes back only after all the others.
-- A round of **Le or la?** goes on where it was when you lower your level from C1 or C2 in the middle. It used to start again.
 
 ### Look
 
 - Spacing is more even. The space at the top of cards and tiles matches the space at the bottom better, and the grammar tags of lessons side by side line up. The small buttons for filters, levels, and related pages are a little taller, and stand as far apart down as across.
-- In **Topics**, once you have started one topic, all the others show an empty bar, so that they line up.
-- In a situation, the other ways to say something stand evenly under each other.
+- In **Topics**, once you have started one topic, all the others show an empty bar, so that they line up. In a situation, the other ways to say something stand evenly under each other.
+- On a phone held half open like a book, pages with two columns, such as **Browse** and **Progress**, meet at the fold. In **Easier words** with large text, the four choices stay in sight.
 
 ## 2.2.0 (versionCode 32)
 

@@ -326,7 +326,7 @@ LESSONS = [
                     "« Au secours ! » means help!",
                     [
                         ("Appelez une ambulance !", "Call an ambulance!"),
-                        ("Il faut aller aux urgences.", "We need to go to A&E.", "In Québec: aller à l'urgence."),
+                        ("Il faut aller aux urgences.", "We need to go to the emergency department.", "In Québec: aller à l'urgence."),
                         ("Je me suis coupé le doigt.", "I've cut my finger."),
                     ]),
         ],

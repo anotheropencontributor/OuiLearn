@@ -1,5 +1,5 @@
 {
- "version": 18,
+ "version": 19,
  "lessons": [
   {
    "id": "a1-greetings",
@@ -11426,7 +11426,7 @@
       },
       {
        "fr": "Il faut aller aux urgences.",
-       "en": "We need to go to A&E.",
+       "en": "We need to go to the emergency department.",
        "note": "In Québec: aller à l'urgence."
       },
       {

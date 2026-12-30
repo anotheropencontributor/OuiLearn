@@ -10624,7 +10624,7 @@ lx-intermittent-adj	Des pluies intermittentes sont prévues demain.	Intermittent
 lx-internat-noun	Elle a passé trois ans dans un internat.	She spent three years at a boarding school.
 lx-internaute-noun	Des internautes ont critiqué la vidéo.	Internet users criticised the video.
 lx-interne-adj	C'est un document interne.	It's an internal document.
-lx-interne-noun	L'interne a travaillé toute la nuit aux urgences.	The junior doctor worked all night in A&E.
+lx-interne-noun	L'interne a travaillé toute la nuit aux urgences.	The junior doctor worked all night in the emergency department.
 lx-internement-noun	L'internement de ces familles a duré trois ans.	The internment of these families lasted three years.
 lx-interner-verb	Pendant la guerre, on interna ces étrangers dans un camp.	During the war, these foreigners were interned in a camp.
 lx-internet-noun	Je l'ai trouvé sur internet.	I found it on the internet.
@@ -19474,7 +19474,7 @@ lx-urbain-adj	La vie urbaine ne me plaît plus.	I don't like urban life any more
 lx-urbanisme-noun	Elle travaille au service d'urbanisme de la ville.	She works in the city's urban planning department.
 lx-uretre-noun	L'urètre relie la vessie à l'extérieur.	The urethra links the bladder to the outside.
 lx-urgence-noun	C'est une urgence !	It's an emergency!
-lx-urgence-noun	Elle a passé la nuit à l'urgence.	She spent the night in A&E.	qc
+lx-urgence-noun	Elle a passé la nuit à l'urgence.	She spent the night in the emergency department.	qc
 lx-urgent-adj	C'est urgent, appelle-moi !	It's urgent, call me!
 lx-urgentiste-noun	L'urgentiste a examiné trente patients cette nuit.	The emergency doctor examined thirty patients last night.
 lx-urinaire-adj	Buvez beaucoup d'eau pour éviter les infections urinaires.	Drink plenty of water to avoid urinary infections.

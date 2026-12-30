@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 68,
+ "version": 69,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -10279,9 +10279,7 @@
    "level": "B1",
    "term": "tuque",
    "en": [
-    "beanie",
-    "toque",
-    "wool hat"
+    "toque (Canada), beanie, wool hat"
    ],
    "region": "qc",
    "gender": "f",
@@ -63215,7 +63213,8 @@
    "accept": [
     "person of age",
     "grown-up"
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "professionnel-noun",
@@ -63345,7 +63344,8 @@
     "old girl",
     "elder",
     "old-timer"
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "consequent-noun",
@@ -63721,7 +63721,8 @@
     "high-handed",
     "casual",
     "disrespectful"
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lettre-adj",
@@ -63855,7 +63856,8 @@
    "accept": [
     "greeting",
     "rescue"
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "couard-adj",
@@ -63921,7 +63923,8 @@
    "accept": [
     "rising",
     "ascending"
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "croyant-noun",
@@ -63983,7 +63986,8 @@
    "accept": [
     "half hour",
     "semi"
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "emporte-adj",
@@ -72633,7 +72637,7 @@
    "pos": "nom",
    "gender": "fpl",
    "en": [
-    "dark glasses, tinted glasses"
+    "sunglasses, dark glasses, tinted glasses"
    ],
    "synonyms": [
     {
@@ -72644,12 +72648,11 @@
    "examples": [
     {
      "fr": "Il porte des lunettes fumées même en hiver.",
-     "en": "He wears dark glasses even in winter."
+     "en": "He wears sunglasses even in winter."
     }
    ],
    "notes": "Always plural for one pair: mes lunettes fumées.",
    "accept": [
-    "sunglasses",
     "shades"
    ]
   },

@@ -39,7 +39,7 @@ Your progress stays as it is.
 
 ### Cards
 
-- When a word could be taken for another, the front of the card shows it in a sentence, under **Read it in context**. About 300 cards have one, such as « avec » for "with it" and « une bonne » for a maid.
+- When a word could be taken for another, the front of the card shows it in a sentence, under **Read it in context**. About 360 cards have one, such as « avec » for "with it" and « une bonne » for a maid.
 - A listening card says that another word sounds the same for small words too, such as « le ton » and « ton ».
 
 ## 2.2.0 (versionCode 32)

@@ -675,6 +675,8 @@ Code: `core/english/EnglishSpelling.kt`, `ui/EnglishChoice.kt`.
 
 US, Canadian, or UK spelling for the English text.
 
+It changes the spelling, not the words: a card still gives both, such as "lorry (UK), truck (US)". *US* covers Canada unless Canada is named, and the setting's help says so.
+
 - `EnglishSpelling` converts English text between the three word by word. It keeps case and leaves French alone: text inside « », and a word right after a French article. `canonical` and `sameAnswer` let `AnswerChecker.checkEnglish`, `ConjugationDrill`, and `BrowseSearch` accept any spelling, and the regional words for one thing (truck, lorry).
 - `EnglishChoice` (Default, US, Canada, or UK) sets `Spelling.variant`, which is in the data module so the repositories can read it. The choice is kept in the `app_language` preferences file, so it is known before the first screen.
 - Default takes an English locale's country. Otherwise it takes Canada when `PhoneCountry.inCanada` sees a Canadian locale or time zone, so a French phone in Québec gets Canadian spelling, and failing that the first locale's country. Pickers offer only US, Canada, and UK, with the one Default resolves to selected (`EnglishChoice.shown`). Reset sets it back to Default.

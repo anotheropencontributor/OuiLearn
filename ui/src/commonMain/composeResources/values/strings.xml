@@ -1008,7 +1008,7 @@
     <string name="language_french_ca" translatable="false">Français (Québec)</string>
     <string name="onboarding_language">Interface language · Langue de l’interface</string>
     <string name="settings_english">English spelling</string>
-    <string name="settings_english_help">For meanings, lessons, texts, and the app when it is in English. Typed answers count in any spelling.</string>
+    <string name="settings_english_help">For meanings, lessons, texts, and the app when it is in English. Typed answers count in any spelling. In a meaning, (US) is for Canada too, unless Canada is named.</string>
     <string name="english_us">English (US)</string>
     <string name="english_ca">English (Canada)</string>
     <string name="english_uk">English (UK)</string>

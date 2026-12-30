@@ -1018,7 +1018,7 @@
     <string name="settings_language">Langue de l’interface</string>
     <string name="onboarding_language">Langue de l’interface · Interface language</string>
     <string name="settings_english">Orthographe anglaise</string>
-    <string name="settings_english_help">Pour les sens, les leçons, les textes et l’application quand elle est en anglais. Les réponses tapées sont acceptées dans toutes les orthographes.</string>
+    <string name="settings_english_help">Pour les sens, les leçons, les textes et l’application quand elle est en anglais. Les réponses tapées sont acceptées dans toutes les orthographes. Dans un sens, (US) vaut aussi pour le Canada, sauf si le Canada est nommé.</string>
     <string name="english_us">Anglais (États-Unis)</string>
     <string name="english_ca">Anglais (Canada)</string>
     <string name="english_uk">Anglais (Royaume-Uni)</string>

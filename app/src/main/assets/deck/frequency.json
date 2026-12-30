@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 75,
+ "version": 76,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Adapted from Lexique 4.15 (New, Pallier et al.; frequencies and genders) and from English and French Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen; glosses, examples, synonyms, and opposites), with corrections and additions by OuiLearn, among them many examples. See docs/LICENSING.md.",
  "entries": [
@@ -6146,7 +6146,8 @@
      "fr": "Le tout coûte cinquante euros.",
      "en": "The whole lot costs fifty euros."
     }
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-endroit-noun",
@@ -12677,7 +12678,8 @@
    "accept": [
     "little kid",
     "small child"
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-premier-noun",
@@ -16882,7 +16884,8 @@
     {
      "term": "se moquer de"
     }
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-dangereux-adj",
@@ -17272,7 +17275,8 @@
    ],
    "feminine": [
     "vieille"
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-absolument-adv",
@@ -22533,7 +22537,7 @@
     },
     {
      "fr": "Elle a passé la nuit à l'urgence.",
-     "en": "She spent the night in A&E.",
+     "en": "She spent the night in the emergency department.",
      "region": "qc"
     }
    ],
@@ -23796,7 +23800,8 @@
      "fr": "Le dessus de la table est en verre.",
      "en": "The top of the table is made of glass."
     }
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-regretter-verb",
@@ -48651,7 +48656,8 @@
      "fr": "Elle fait semblant de dormir.",
      "en": "She's pretending to be asleep."
     }
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-magazine-noun",
@@ -51481,7 +51487,8 @@
     {
      "term": "retour"
     }
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-patte-noun",
@@ -52720,7 +52727,8 @@
    ],
    "accept": [
     "slim"
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-boiter-verb",
@@ -53203,7 +53211,8 @@
      "fr": "À la fin du film, le méchant perd.",
      "en": "At the end of the film, the bad guy loses."
     }
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-placard-noun",
@@ -57161,7 +57170,8 @@
    "accept": [
     "charges",
     "cost"
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-invitation-noun",
@@ -60342,7 +60352,8 @@
      "fr": "Il joue les durs, mais il pleure au cinéma.",
      "en": "He acts the tough guy, but he cries at the cinema."
     }
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-enfoncer-verb",
@@ -64227,7 +64238,8 @@
      "fr": "Il pleut sans cesse depuis lundi.",
      "en": "It's been raining constantly since Monday."
     }
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-adaptation-noun",
@@ -64280,7 +64292,8 @@
    "accept": [
     "underwear",
     "lingerie"
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-fauteuil-noun",
@@ -65288,7 +65301,8 @@
      "fr": "Un bruit venu du dehors m'a réveillé.",
      "en": "A noise from the outside woke me up."
     }
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-sous-sol-noun",
@@ -66549,7 +66563,8 @@
    ],
    "accept": [
     "live"
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-defaut-noun",
@@ -66908,7 +66923,8 @@
    "feminine": [
     "feue"
    ],
-   "register": "soutenu"
+   "register": "soutenu",
+   "frontExample": true
   },
   {
    "id": "lx-repandre-verb",
@@ -68535,7 +68551,8 @@
      "fr": "Ces animaux marins vivent en eau profonde.",
      "en": "These marine animals live in deep water."
     }
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-pourri-adj",
@@ -70637,7 +70654,8 @@
      "fr": "J'ai acheté ce vélo à un particulier.",
      "en": "I bought this bike from a private individual."
     }
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-cabane-noun",
@@ -71397,7 +71415,8 @@
    ],
    "feminine": [
     "directrice"
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-septembre-noun",
@@ -71735,7 +71754,8 @@
      "fr": "Elle est partie depuis une heure.",
      "en": "She's been gone for an hour."
     }
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-autopsie-noun",
@@ -71861,7 +71881,8 @@
     "family member",
     "loved ones",
     "relative"
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-assumer-verb",
@@ -79311,7 +79332,8 @@
      "fr": "Tu as oublié le moins devant le chiffre.",
      "en": "You forgot the minus sign in front of the number."
     }
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-acier-noun",
@@ -86500,7 +86522,8 @@
      "fr": "Le français et l'italien sont des langues parentes.",
      "en": "French and Italian are related languages."
     }
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-poete-noun",
@@ -88911,7 +88934,8 @@
    ],
    "accept": [
     "second"
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-evasion-noun",
@@ -89973,7 +89997,8 @@
    ],
    "accept": [
     "goody"
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-fleuve-noun",
@@ -95171,7 +95196,8 @@
      "fr": "Pendant tout le repas, il n'a pas pipé mot.",
      "en": "He didn't say a word during the whole meal."
     }
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-chiot-noun",
@@ -100459,7 +100485,8 @@
     "behind",
     "bum",
     "butt"
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-aussitot-adv",
@@ -105694,7 +105721,7 @@
    "examples": [
     {
      "fr": "L'interne a travaillé toute la nuit aux urgences.",
-     "en": "The junior doctor worked all night in A&E."
+     "en": "The junior doctor worked all night in the emergency department."
     }
    ],
    "frontExample": true
@@ -106705,7 +106732,8 @@
      "fr": "Son attitude à l'égard des clients a changé.",
      "en": "His attitude towards customers has changed."
     }
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-conduit-noun",
@@ -107371,7 +107399,8 @@
      "fr": "Regarde ce magnifique coucher de soleil !",
      "en": "Look at this magnificent sunset!"
     }
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-cambrioler-verb",
@@ -110051,7 +110080,8 @@
      "fr": "Nous avons admiré le feu d'artifice depuis le pont.",
      "en": "We admired the fireworks from the bridge."
     }
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-bluffer-verb",
@@ -119656,7 +119686,8 @@
      "fr": "Un rien la fait rire.",
      "en": "Any little thing makes her laugh."
     }
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-tank-noun",
@@ -120008,7 +120039,8 @@
    ],
    "feminine": [
     "capitale"
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-reglo-adj",
@@ -128571,7 +128603,8 @@
      "fr": "Pose le tapis sur une surface plane.",
      "en": "Put the mat on a flat surface."
     }
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-vaurien-noun",
@@ -134892,7 +134925,8 @@
      "fr": "Le dedans de la boîte est rouge.",
      "en": "The inside of the box is red."
     }
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-intermediaire-noun",
@@ -136335,7 +136369,8 @@
      "fr": "Ce tableau est un faux.",
      "en": "This painting is a fake."
     }
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-ignoble-adj",
@@ -136810,7 +136845,8 @@
      "fr": "Le devant de la maison est couvert de fleurs.",
      "en": "The front of the house is covered in flowers."
     }
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-divulguer-verb",
@@ -138152,7 +138188,8 @@
      "fr": "C'est un secteur porteur pour les jeunes diplômés.",
      "en": "It's a promising sector for young graduates."
     }
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-approbation-noun",
@@ -139186,7 +139223,8 @@
      "fr": "Elle joue un rôle moteur dans ce projet.",
      "en": "She plays a driving role in this project."
     }
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-farine-noun",
@@ -147038,7 +147076,8 @@
      "fr": "Ses avoirs ont été bloqués par la banque.",
      "en": "Her assets have been frozen by the bank."
     }
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-emprunt-noun",
@@ -147438,7 +147477,8 @@
      "fr": "Ce n'est qu'une douleur passagère.",
      "en": "It's only a passing pain."
     }
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-masturber-verb",
@@ -159043,7 +159083,8 @@
    ],
    "feminine": [
     "ouvrière"
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-serre-noun",
@@ -162153,7 +162194,8 @@
      "fr": "C'est une élève sérieuse et travailleuse.",
      "en": "She's a serious and hard-working pupil."
     }
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-eteint-adj",
@@ -163252,7 +163294,8 @@
     {
      "term": "dénombrable"
     }
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-furax-adj",
@@ -163702,7 +163745,8 @@
      "fr": "Il céda aux prières instantes de sa mère.",
      "en": "He gave in to his mother's pressing entreaties."
     }
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-joker-noun",
@@ -172188,7 +172232,8 @@
      "fr": "Quelle est la valeur marchande de ce tableau ?",
      "en": "What is the market value of this painting?"
     }
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-phoque-noun",
@@ -191685,7 +191730,8 @@
      "fr": "On achète toujours un poulet fermier au marché.",
      "en": "We always buy a free-range chicken at the market."
     }
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-jument-noun",
@@ -193414,7 +193460,8 @@
    ],
    "feminine": [
     "paire"
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-perfusion-noun",
@@ -232866,7 +232913,8 @@
      "fr": "Prends la nationale, l'autoroute est fermée.",
      "en": "Take the main road, the motorway is closed."
     }
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-californien-adj",
@@ -290671,7 +290719,8 @@
      "fr": "Notre appartement donne sur une rue passante.",
      "en": "Our flat overlooks a busy street."
     }
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-prieur-noun",
@@ -342964,7 +343013,8 @@
      "fr": "La hotte aspirante fait trop de bruit.",
      "en": "The extractor hood makes too much noise."
     }
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-attache-case-noun",
@@ -368043,7 +368093,8 @@
      "fr": "C'est une élève intelligente mais brouillonne.",
      "en": "She's a bright but disorganised pupil."
     }
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-cocorico-noun",
@@ -392237,7 +392288,8 @@
      "fr": "Les voyageurs arrivèrent recrus de fatigue.",
      "en": "The travellers arrived worn out with tiredness."
     }
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-transpirant-adj",
@@ -417587,7 +417639,8 @@
      "fr": "Notre équipe a gagné à l'arraché.",
      "en": "Our team won by the skin of its teeth."
     }
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "lx-arracheur-noun",

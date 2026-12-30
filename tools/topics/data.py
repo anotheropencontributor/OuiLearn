@@ -464,7 +464,7 @@ TOPICS = [
             thermomètre bandage pommade sparadrap paracétamol crampe bronchite acné surpoids massage thérapie coma""",
         "entries": [
             E("urgences", "les urgences", "A2", ["A&E (UK), emergency room (US)"],
-              [X("On l'a emmené aux urgences cette nuit.", "They took him to A&E last night.")],
+              [X("On l'a emmené aux urgences cette nuit.", "They took him to the emergency department last night.")],
               type="word", gender="fpl", pos="nom", variants=[A("urgence", region="qc", gender="f", card="lx-urgence-noun")],
               notes="In Québec it is often singular: « aller à l'urgence »."),
             E("prendre-rendez-vous", "prendre rendez-vous", "A2", ["to make an appointment"],

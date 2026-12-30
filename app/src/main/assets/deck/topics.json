@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 55,
+ "version": 56,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -2104,7 +2104,7 @@
    "examples": [
     {
      "fr": "On l'a emmené aux urgences cette nuit.",
-     "en": "They took him to A&E last night."
+     "en": "They took him to the emergency department last night."
     }
    ],
    "gender": "fpl",

@@ -890,14 +890,14 @@ private fun NavGraphBuilder.appPages(
     composable<SettingsRoute> { back -> TabBox(frame(), reselected()[4]) { shown(SettingsRoute, back) } }
     screen<CardSettingsRoute> { back -> shown(CardSettingsRoute, back) }
     screen<AboutRoute>(width = LargePageWidth) { back -> shown(AboutRoute, back) }
-    screen<RoutineRoute>(fullWidth = wide) { back -> shown(RoutineRoute, back) }
+    screen<RoutineRoute>(fullWidth = wide) { back -> shown(back.toRoute<RoutineRoute>(), back) }
     screen<RoutineStepRoute>(fullWidth = wide) { back -> shown(back.toRoute<RoutineStepRoute>(), back) }
     task<RoutineAddRoute>(mouse, width = LargePageWidth) { back -> shown(back.toRoute<RoutineAddRoute>(), back) }
     screen<CourseRoute>(fullWidth = wide) { back -> shown(back.toRoute<CourseRoute>(), back) }
     screen<CourseWeekRoute>(fullWidth = wide) { back -> shown(back.toRoute<CourseWeekRoute>(), back) }
     task<ShareCourseRoute>(mouse) { back -> shown(back.toRoute<ShareCourseRoute>(), back) }
     task<RoutinePartRoute>(mouse) { back -> shown(back.toRoute<RoutinePartRoute>(), back) }
-    task<RoutineShareRoute>(mouse) { back -> shown(RoutineShareRoute, back) }
+    task<RoutineShareRoute>(mouse) { back -> shown(back.toRoute<RoutineShareRoute>(), back) }
     task<RoutineGetRoute>(mouse, fullWidth = wide) { back -> shown(back.toRoute<RoutineGetRoute>(), back) }
     screen<RoutinesRoute> { back -> shown(RoutinesRoute, back) }
     screen<FirstWeeksRoute>(fullWidth = wide) { back -> shown(FirstWeeksRoute, back) }

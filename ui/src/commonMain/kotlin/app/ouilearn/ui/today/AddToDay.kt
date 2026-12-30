@@ -35,6 +35,7 @@ import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.today.TodayTile
 import app.ouilearn.core.today.TodayTiles
 import app.ouilearn.data.DataServices
+import app.ouilearn.data.ownRoutine
 import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.WrappingRow
@@ -64,8 +65,8 @@ fun AddToDay(tile: TodayTile, kind: RoutineKind, modifier: Modifier = Modifier) 
     val settings by data.settingsState.collectAsStateWithLifecycle()
     val s = settings ?: return
     val toToday = tile !in TodayTiles.own(s.todayTiles)
-    val items = s.routine.items
-    val toRoutine = !s.routine.enabled || items.none { it.kind == kind } && items.size < Routine.MAX_ITEMS
+    val own = s.ownRoutine
+    val toRoutine = !s.routine.enabled || s.routinesInUse.none { it.items.any { item -> item.kind == kind } } && own.items.size < Routine.MAX_ITEMS
     if (!toToday && !toRoutine) return
     WrappingRow(modifier.fillMaxWidth().bleed(ADD_INSET, vertical = ADD_ROOM), gap = 0.dp, between = 0.dp) {
         if (toToday) AddButton(stringResource(Res.string.notes_add_tile)) {
@@ -76,7 +77,7 @@ fun AddToDay(tile: TodayTile, kind: RoutineKind, modifier: Modifier = Modifier) 
         }
         if (toRoutine) AddButton(stringResource(Res.string.today_add_routine)) {
             data.scope.launch {
-                val before = data.routines.add(Routine(days = s.routine.days, items = listOf(RoutineItem(kind, kind.suggested))))
+                val before = data.routines.add(Routine(days = own.days, items = listOf(RoutineItem(kind, kind.suggested))))
                 notes?.say(Res.string.today_added_routine) { data.routines.undo(before) }
             }
         }

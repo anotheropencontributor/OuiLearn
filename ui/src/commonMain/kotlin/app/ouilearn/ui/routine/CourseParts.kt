@@ -47,6 +47,11 @@ import app.ouilearn.core.routine.RoutineProblem
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.text.PastedError
 import app.ouilearn.data.KeptCourse
+import app.ouilearn.data.Settings
+import app.ouilearn.data.hasRoomToUse
+import app.ouilearn.data.replacedBy
+import app.ouilearn.data.usingBeside
+import app.ouilearn.data.weekInUse
 import app.ouilearn.ui.components.Chevron
 import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.PLACE_INSET
@@ -258,8 +263,8 @@ private val BESIDE_A_WEEK = 60.dp
 /** What the learner has to do with a routine in weeks: the week of it in use, and the one to use next. */
 internal class CourseStanding(val inUse: Int?, val next: CourseWeek?)
 
-internal fun standing(kept: KeptCourse, routine: Routine, today: Long): CourseStanding {
-    val inUse = routine.week.takeIf { routine.enabled && routine.course == kept.id }
+internal fun standing(kept: KeptCourse, s: Settings, today: Long): CourseStanding {
+    val inUse = s.weekInUse(kept.id)?.week.takeIf { s.routine.enabled }
     return CourseStanding(inUse, kept.course.next(today, inUse))
 }
 
@@ -268,6 +273,10 @@ internal fun List<KeptCourse>.hold(routine: Routine): Boolean {
     val week = routine.week ?: return false
     return firstOrNull { it.id == routine.course }?.course?.week(week)?.has(routine) == true
 }
+
+/** Whether [plan] can be used [beside] what is in use, or else in the place of one that is then kept. */
+internal fun List<KeptCourse>.haveRoom(s: Settings, plan: Routine, beside: Boolean): Boolean =
+    if (beside) s.usingBeside(plan) != null else s.hasRoomToUse(plan, hold(s.replacedBy(plan)))
 
 /** The one that has the name of [course]. */
 internal fun List<KeptCourse>.like(course: Course): KeptCourse? {

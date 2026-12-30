@@ -21,12 +21,10 @@ import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.SnackbarHostState
@@ -55,7 +53,6 @@ import androidx.compose.ui.text.input.OffsetMapping
 import androidx.compose.ui.text.input.TransformedText
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.rememberTextMeasurer
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.reading.OwnText
@@ -68,7 +65,7 @@ import app.ouilearn.core.routine.isUnderWay
 import app.ouilearn.core.routine.numbersIn
 import app.ouilearn.core.routine.startingOn
 import app.ouilearn.data.ArrivingCourse
-import app.ouilearn.data.hasRoomToUse
+import app.ouilearn.data.weekInUse
 import app.ouilearn.ui.components.ErrorButtons
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LocalPageWindow
@@ -77,7 +74,6 @@ import app.ouilearn.ui.components.MOST_LINES
 import app.ouilearn.ui.components.MessageHost
 import app.ouilearn.ui.components.PageColumn
 import app.ouilearn.ui.components.PageScaffold
-import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.PastedErrors
 import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.ShownError
@@ -87,7 +83,6 @@ import app.ouilearn.ui.components.errorButtonsStack
 import app.ouilearn.ui.components.errorsAsText
 import app.ouilearn.ui.components.fillPage
 import app.ouilearn.ui.components.fillsPage
-import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.rememberFoldColumns
 import app.ouilearn.ui.components.tabLeavesField
@@ -108,12 +103,10 @@ import app.ouilearn.ui.res.routine_paste_field
 import app.ouilearn.ui.res.routine_save_later
 import app.ouilearn.ui.res.routine_start_offered
 import app.ouilearn.ui.res.routine_texts_come
-import app.ouilearn.ui.res.routine_use_week
 import app.ouilearn.ui.res.routine_weeks_have
 import app.ouilearn.ui.res.routine_weeks_same
 import app.ouilearn.ui.res.routine_weeks_stay
 import app.ouilearn.ui.res.routine_weeks_whole
-import app.ouilearn.ui.res.routines_full
 import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.pluralStringResource
@@ -230,6 +223,7 @@ private fun CoursePreview(
     val own by vm.own.collectAsStateWithLifecycle()
     val courses by vm.courses.collectAsStateWithLifecycle()
     val today by vm.today.collectAsStateWithLifecycle()
+    val done by vm.done.collectAsStateWithLifecycle()
     val notes = LocalOpenNotes.current
     val scope = rememberCoroutineScope()
     var both by rememberSaveable { mutableStateOf(false) }
@@ -255,7 +249,8 @@ private fun CoursePreview(
         val same = here != null && whole != null && whole.isSameAs(here.course)
         val onto = here?.takeUnless { both && !same }
         val sent = if (onto == null) course else whole ?: course
-        val inUse = s.routine.week?.takeIf { s.routine.enabled && s.routine.course == onto?.id }?.let { number -> onto?.course?.numbersIn(sent)?.get(number) ?: number }
+        val used = s.weekInUse(onto?.id)?.takeIf { s.routine.enabled }
+        val inUse = used?.week?.let { number -> onto?.course?.numbersIn(sent)?.get(number) ?: number }
         val next = course.nextFor(day, inUse, onto?.course)?.takeIf { it.items.isNotEmpty() }
         val open: (Int) -> Unit = { number ->
             if (!pressed) {
@@ -281,39 +276,32 @@ private fun CoursePreview(
                     }
                 }
             }
-            val uses = next != null && !(same && next.number == inUse && next.has(s.routine))
+            val uses = next != null && !(same && next.number == inUse && used != null && next.has(used))
             if (uses || !same) {
                 Foot {
-                    val room = next == null || s.hasRoomToUse(next.toUse(sent.name, onto?.id.orEmpty()), all.hold(s.routine))
-                    SideBySideOrStacked(Modifier.fillMaxWidth()) {
-                        if (uses) {
-                            Button(
-                                onClick = {
-                                    if (!pressed) {
-                                        pressed = true
-                                        vm.useSent(sent, texts, onto?.id, next.number, notes)
-                                        onDone()
-                                    }
-                                },
-                                enabled = room,
-                                shapes = pressShapes(),
-                                modifier = Modifier.heightIn(min = 48.dp),
-                            ) { Text(stringResource(Res.string.routine_use_week, next.number), textAlign = TextAlign.Center) }
-                        }
-                        if (!same) {
-                            PaleButton(stringResource(Res.string.routine_save_later)) {
-                                if (!pressed) {
-                                    pressed = true
-                                    scope.launch {
-                                        vm.saveSent(sent, texts, onto?.id, notes)
-                                        onSaved()
-                                    }
+                    val later: @Composable () -> Unit = {
+                        PaleButton(stringResource(Res.string.routine_save_later), Modifier.fillMaxWidth()) {
+                            if (!pressed) {
+                                pressed = true
+                                scope.launch {
+                                    vm.saveSent(sent, texts, onto?.id, notes)
+                                    onSaved()
                                 }
                             }
                         }
                     }
                     val early = !same && inUse == null && course.start.let { it != null && it > day }
-                    if (room) FootNote(stringResource(if (early) Res.string.routine_start_offered else Res.string.routine_weeks_stay)) else Quiet(stringResource(Res.string.routines_full, Routine.MAX_SAVED), align = TextAlign.Center)
+                    val note = stringResource(if (early) Res.string.routine_start_offered else Res.string.routine_weeks_stay)
+                    if (uses) UseButtons(s, next.toUse(sent.name, onto?.id.orEmpty()), all, done.orEmpty(), note, next.number, more = if (same) emptyList() else listOf(later)) { beside ->
+                        if (!pressed) {
+                            pressed = true
+                            vm.useSent(sent, texts, onto?.id, next.number, notes, beside)
+                            onDone()
+                        }
+                    } else {
+                        later()
+                        FootNote(note)
+                    }
                 }
             }
         }

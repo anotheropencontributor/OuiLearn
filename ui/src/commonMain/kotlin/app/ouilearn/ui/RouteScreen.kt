@@ -217,7 +217,7 @@ fun pageMaxWidth(route: Any, wide: Boolean): Dp? = when (route) {
     is ReadingRoute, is LessonRoute, is SituationRoute, is MistakeRoute, is EntryRoute, is StudyRoute -> null
     is DrillRoute, is PointPracticeRoute, is GenderDrillRoute, is SmallWordsDrillRoute, is ConjugationRoute, is PhraseRoute, is PractiseRoute, TriageRoute -> null
     // Browse and its pages show what is open beside their list.
-    BrowseRoute, SearchRoute, is WordsRoute, GrammarRoute, SituationsRoute, TopicsRoute, NotesRoute, LookedUpRoute, ListenRoute, is LookUpRoute, RoutineRoute, is RoutineStepRoute, is CourseRoute, is CourseWeekRoute, is RoutineGetRoute, FirstWeeksRoute -> if (wide) null else ReadableWidth
+    BrowseRoute, SearchRoute, is WordsRoute, GrammarRoute, SituationsRoute, TopicsRoute, NotesRoute, LookedUpRoute, ListenRoute, is LookUpRoute, is RoutineRoute, is RoutineStepRoute, is CourseRoute, is CourseWeekRoute, is RoutineGetRoute, FirstWeeksRoute -> if (wide) null else ReadableWidth
     // These have more columns the wider the window.
     PhrasebookRoute, MistakesRoute, is PickWordsRoute, is TopicRoute, is RoutineAddRoute, AboutRoute, CultureRoute -> LargePageWidth
     // The forms for a card, a text, and a list have two columns.
@@ -240,10 +240,10 @@ fun receivedRoute(message: String, notes: OpenNotes?): Any {
 }
 
 private fun routineLinks(nav: Navigator) = RoutineLinks(
-    step = { nav.open(RoutineStepRoute(it.key)) },
-    add = { nav.open(RoutineAddRoute()) },
+    step = { step, beside -> nav.open(RoutineStepRoute(step.key, beside = beside)) },
+    add = { nav.open(RoutineAddRoute(beside = it)) },
     part = { nav.open(RoutinePartRoute(it.name)) },
-    share = { nav.open(RoutineShareRoute) },
+    share = { nav.open(RoutineShareRoute(it)) },
     paste = { nav.open(RoutineGetRoute()) },
     all = { nav.open(RoutinesRoute) },
     course = { nav.open(CourseRoute(it)) },
@@ -713,7 +713,7 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
         ProgressRoute -> StatsScreen(
             onOpenEntry = { nav.open(EntryRoute(it)) },
             onOpenWords = { nav.open(it) },
-            onEditRoutine = { nav.open(RoutineRoute) },
+            onEditRoutine = { nav.open(RoutineRoute()) },
             onAddStep = { nav.open(RoutineAddRoute()) },
             onFirstWeeks = { nav.open(FirstWeeksRoute) },
             onOpenStep = { openStep(it) },
@@ -732,7 +732,7 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
         is CourseProgressRoute -> swipe(true) { ShareCourseProgressScreen(route.id, route.week, onBack = { nav.close() }) }
         SettingsRoute -> SettingsScreen(
             onAbout = { nav.open(AboutRoute) },
-            onRoutine = { nav.open(RoutineRoute) },
+            onRoutine = { nav.open(RoutineRoute()) },
             onPasteRoutine = { nav.open(RoutineGetRoute()) },
             onTriage = { nav.open(TriageRoute) },
             onTopics = { nav.open(TopicsRoute) },
@@ -747,17 +747,18 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
         )
         CardSettingsRoute -> swipe(true) { CardSettingsScreen(onBack = { nav.close() }) }
         AboutRoute -> swipe(true) { AboutScreen(onBack = { nav.close() }) }
-        RoutineRoute -> swipe(true) { RoutineScreen(onBack = { nav.close() }, open = routineLinks(nav)) }
+        is RoutineRoute -> swipe(true) { RoutineScreen(onBack = { nav.close() }, open = routineLinks(nav), number = route.beside) }
         is RoutineStepRoute -> swipe(true) {
             val step = RoutineStep.ofKey(route.step) ?: return@swipe
-            if (route.course == null || route.week == null) RoutineStepPage(step, onBack = { nav.close() }, open = routineLinks(nav))
+            if (route.course == null || route.week == null) RoutineStepPage(step, route.beside, onBack = { nav.close() }, open = routineLinks(nav))
             else CourseWeekScreen(route.course, route.week, onBack = { nav.close() }, onClose = { nav.close() }, open = courseLinks(route.course, nav), step = step)
         }
         is RoutineAddRoute -> swipe(true) {
             AddStepScreen(
                 onBack = { nav.close() },
-                onAdded = { nav.replace(RoutineStepRoute(it.key, route.course, route.week)) },
+                onAdded = { nav.replace(RoutineStepRoute(it.key, route.course, route.week, route.beside)) },
                 week = route.course?.let { id -> route.week?.let { WeekOf(id, it) } },
+                beside = route.beside,
                 onPaste = { nav.replace(RoutineGetRoute()) },
             )
         }
@@ -773,14 +774,14 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
         }
         is ShareCourseRoute -> swipe(true) { ShareCourseScreen(route.id, route.week, onBack = { nav.close() }) }
         is RoutinePartRoute -> swipe(true) { RoutinePartScreen(RoutinePart.valueOf(route.part), onBack = { nav.close() }) }
-        RoutineShareRoute -> swipe(true) { ShareRoutineScreen(onBack = { nav.close() }) }
+        is RoutineShareRoute -> swipe(true) { ShareRoutineScreen(route.beside, onBack = { nav.close() }) }
         is RoutineGetRoute -> swipe(true) {
             // From a shared text the learner hasn't seen the routine's page yet, so what they chose shows there.
             val shared = route.code != null && !route.listed
             RoutineGetScreen(
                 route.code,
                 onBack = { nav.close() },
-                onDone = { if (shared) nav.replace(RoutineRoute) else nav.close() },
+                onDone = { if (shared) nav.replace(RoutineRoute()) else nav.close() },
                 onSaved = { if (shared) nav.replace(RoutinesRoute) else nav.close() },
                 received = route.received,
                 listed = route.listed,
@@ -789,7 +790,7 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
             )
         }
         RoutinesRoute -> swipe(true) {
-            RoutinesScreen(onBack = { nav.close() }, onOpen = { nav.open(RoutineGetRoute(it, listed = true)) }, onCourse = { nav.open(CourseRoute(it)) }, onPaste = { nav.open(RoutineGetRoute()) }, onFirstWeeks = { nav.open(FirstWeeksRoute) })
+            RoutinesScreen(onBack = { nav.close() }, onOpen = { nav.open(RoutineGetRoute(it, listed = true)) }, onCourse = { nav.open(CourseRoute(it)) }, onPaste = { nav.open(RoutineGetRoute()) }, onFirstWeeks = { nav.open(FirstWeeksRoute) }, onInUse = { nav.open(RoutineRoute(it)) })
         }
         FirstWeeksRoute -> swipe(true) { FirstWeeksScreen(onClose = { nav.close() }) }
         is StudyRoute -> {

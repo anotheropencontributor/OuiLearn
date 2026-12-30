@@ -967,7 +967,7 @@ internal fun Modifier.noWidthOfItsOwn(): Modifier = this then object : LayoutMod
 
 /** The texts the routine asks for on a later day, which are left for that day. */
 private val StepsUi.textsForLater: Set<String>
-    get() = lessons.settings.routine.items.filter { it.kind == RoutineKind.NamedText && it.waits(day, lessons.settings.routine.course != null) }.mapNotNullTo(HashSet()) { it.of }
+    get() = lessons.settings.routinesInUse.flatMapTo(HashSet()) { routine -> routine.items.filter { it.kind == RoutineKind.NamedText && it.waits(day, routine.course != null) }.mapNotNull { it.of } }
 
 /** The very short text of the first days: the one a beginner knows most of, or else one of the shortest they haven't started, another each day. */
 internal fun shortText(texts: List<ReadingText>, ui: StepsUi, shown: Step?): ReadingText? {

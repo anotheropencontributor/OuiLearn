@@ -19,6 +19,8 @@ import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.routine.WeeksOff
+import app.ouilearn.core.routine.status
+import app.ouilearn.core.routine.together
 import app.ouilearn.data.KeptCourse
 import app.ouilearn.data.RoutineToday
 import kotlin.test.Test
@@ -136,5 +138,57 @@ class RoutineStateTest {
         assertEquals(listOf(RoutineKind.Conjugation), left(done = setOf(lesson.step)))
         assertEquals(listOf(RoutineKind.NamedLesson), left(today = 1))
         assertEquals(emptyList(), left(enabled = false))
+    }
+
+    /** Several in use on [today], counted as the app does. */
+    private fun several(vararg routines: Routine, today: Long = 0, counts: Map<RoutineStep, Int> = emptyMap(), done: Set<RoutineStep> = emptySet()): RoutineToday {
+        val inUse = routines.map { RoutineInUse(it) }
+        val day = Routine.isoDayOf(today)
+        return RoutineToday(together(routines.toList()), inUse.status(counts, day, done, today), today, day, emptySet(), 0, done = done, inUse = inUse)
+    }
+
+    @Test
+    fun oneRoutineSaysNothingOfWhoseItsStepsAre() {
+        assertNull(assertIs<RoutineState.StepsLeft>(state(Routine(items = listOf(cards, verbs)))).whose)
+    }
+
+    @Test
+    fun theFirstStepsShownAreOneOfEachRoutineInUse() {
+        val expressions = RoutineItem(RoutineKind.Expressions)
+        val today = several(Routine(items = listOf(cards, verbs, gender, expressions)), Routine(name = "French 102", items = listOf(cards, lesson, gender.copy(target = 20))))
+        val state = assertIs<RoutineState.StepsLeft>(routineState(today))
+        assertEquals(listOf(verbs.step, lesson.step, gender.step), state.shown().map { it.item.step })
+        val whose = state.whose!!
+        assertEquals(listOf(null, "French 102"), whose.names)
+        assertEquals(listOf(0, 1), whose.asked[gender.step])
+        assertEquals(listOf(1), whose.asked[lesson.step])
+        // The larger of the two amounts, once.
+        assertEquals(20, state.steps.single { it.item.step == gender.step }.item.target)
+        // Next for you goes in the same order.
+        assertEquals(listOf(verbs.step, lesson.step), dayPlan(today, state).left.take(2).map { it.item.step })
+    }
+
+    @Test
+    fun aRestDayIsOneOnlyWhenEveryRoutineRests() {
+        // Day 0 is a Thursday.
+        val own = Routine(items = listOf(cards, verbs), days = setOf(1))
+        assertEquals(listOf<String?>("French 102"), assertIs<RoutineState.StepsLeft>(routineState(several(own, Routine(name = "French 102", items = listOf(gender))))).whose!!.names)
+        assertEquals(RoutineState.NoSteps(cards = false, verbs.step, 1), routineState(several(own, Routine(name = "French 102", items = listOf(gender), days = setOf(2)))))
+    }
+
+    @Test
+    fun eachRoutineInUseHasItsOwnNewWeek() {
+        fun course(name: String) = Course(name, listOf(CourseWeek(1, -10, "", listOf(gender)), CourseWeek(2, -3, "", listOf(verbs))))
+        val kept = listOf(KeptCourse("a", course("A")), KeptCourse("b", course("B")))
+        fun day(a: Int, b: Int, today: Long = 0) = several(Routine(items = listOf(cards, lesson)), course("A").week(a)!!.toUse("A", "a"), course("B").week(b)!!.toUse("B", "b"), today = today)
+        assertEquals("a", startedWeek(day(1, 1), kept)?.kept?.id)
+        assertEquals("b", startedWeek(day(2, 1), kept)?.kept?.id)
+        assertNull(startedWeek(day(2, 2), kept))
+        // What is left once it is used has the steps of the other routines too.
+        val before = day(2, 1)
+        assertEquals(setOf(lesson.step, verbs.step), startedWeek(before, kept)!!.left(before, emptyMap(), emptySet()).mapTo(HashSet()) { it.item.step })
+        assertNull(endedRoutine(day(2, 2, today = 3), kept))
+        assertEquals("a", endedRoutine(day(2, 2, today = 4), kept)?.course)
+        assertEquals("b", endedRoutine(day(1, 2, today = 4), kept)?.course)
     }
 }

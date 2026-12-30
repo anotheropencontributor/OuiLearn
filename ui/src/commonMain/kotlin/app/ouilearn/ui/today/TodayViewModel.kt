@@ -20,6 +20,7 @@ import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.reading.Culture
 import app.ouilearn.core.reading.KnownWords
 import app.ouilearn.core.reading.ReadingText
+import app.ouilearn.core.routine.ItemStatus
 import app.ouilearn.core.today.TodayTile
 import app.ouilearn.core.today.TodayTiles
 import app.ouilearn.data.ActivityTotals
@@ -281,6 +282,9 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
         if (wanted == null) ui
         else wanted.let { (level, region, read) -> ui.copy(culture = Culture.next(data.content.reading().texts, level, read, region)) }
     }.shared()
+
+    /** What the routine asks for today once the new week that waits is used. */
+    val leftWithNewWeek: StateFlow<List<ItemStatus>?> = data.leftWithNewWeek().shared()
 
     /** For the routine's week, which a page wide enough for three cards shows. */
     val daysStudied: StateFlow<DaysStudied?> = data.stats.daysStudied().shared()

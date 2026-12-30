@@ -135,8 +135,8 @@ import org.jetbrains.compose.resources.stringResource
  * first until it has steps besides the flashcards.
  */
 @Composable
-fun AddStepScreen(onBack: () -> Unit, onAdded: (RoutineStep) -> Unit, week: WeekOf? = null, onPaste: () -> Unit = {}) {
-    val vm = routineViewModel(week)
+fun AddStepScreen(onBack: () -> Unit, onAdded: (RoutineStep) -> Unit, week: WeekOf? = null, beside: Int? = null, onPaste: () -> Unit = {}) {
+    val vm = routineViewModel(week, beside)
     val settings by vm.settings.collectAsStateWithLifecycle()
     val done by vm.done.collectAsStateWithLifecycle()
     var picking by rememberSaveable { mutableStateOf<RoutineKind?>(null) }

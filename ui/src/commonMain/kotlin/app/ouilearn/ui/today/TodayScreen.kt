@@ -73,7 +73,7 @@ import app.ouilearn.core.today.TodayTiles
 import app.ouilearn.data.Offer
 import app.ouilearn.data.Settings
 import app.ouilearn.data.StudyMode
-import app.ouilearn.data.hasRoomToUse
+import app.ouilearn.data.goesBeside
 import app.ouilearn.ui.EditRoute
 import app.ouilearn.ui.EntryRoute
 import app.ouilearn.ui.FirstWeeksRoute
@@ -81,6 +81,7 @@ import app.ouilearn.ui.LevelFinishedRoute
 import app.ouilearn.ui.PickWordsRoute
 import app.ouilearn.ui.RoutineAddRoute
 import app.ouilearn.ui.RoutineRoute
+import app.ouilearn.ui.RoutinesRoute
 import app.ouilearn.ui.StudyRoute
 import app.ouilearn.ui.browse.SlippingWord
 import app.ouilearn.ui.components.BarButton
@@ -106,6 +107,7 @@ import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.easesHeight
 import app.ouilearn.ui.components.entrance
 import app.ouilearn.ui.components.followsTabs
+import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.isPlainPress
 import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.components.pressShapes
@@ -121,6 +123,9 @@ import app.ouilearn.ui.res.action_add_card
 import app.ouilearn.ui.res.action_done
 import app.ouilearn.ui.res.action_undo
 import app.ouilearn.ui.res.nav_today
+import app.ouilearn.ui.res.routine_kept_for_later
+import app.ouilearn.ui.res.routines_unnamed
+import app.ouilearn.ui.res.routines_week_off
 import app.ouilearn.ui.res.today_continue
 import app.ouilearn.ui.res.today_edit
 import app.ouilearn.ui.res.today_expressions
@@ -131,7 +136,7 @@ import app.ouilearn.ui.res.today_spread_stopped
 import app.ouilearn.ui.res.today_taken_off
 import app.ouilearn.ui.res.today_your_words
 import app.ouilearn.ui.routine.FirstWeeksQuestion
-import app.ouilearn.ui.routine.hold
+import app.ouilearn.ui.routine.haveRoom
 import app.ouilearn.ui.routine.routineViewModel
 import app.ouilearn.ui.routine.startText
 import app.ouilearn.ui.sayDiscarded
@@ -186,6 +191,7 @@ internal fun TodayScreen(
     val slipping by vm.slipping.collectAsStateWithLifecycle()
     val words by vm.words.collectAsStateWithLifecycle()
     val routine by container.routine.today.collectAsStateWithLifecycle()
+    val leftWithNewWeek by vm.leftWithNewWeek.collectAsStateWithLifecycle()
     val routines = routineViewModel()
     val notes = LocalOpenNotes.current
     val courses by remember { container.courses.observe() }.collectAsStateWithLifecycle(emptyList())
@@ -271,7 +277,7 @@ internal fun TodayScreen(
                 val cardsHigh = if (three) (window / 3).coerceIn(LOWEST_CARDS, HIGHEST_CARDS) else 0.dp
 
                 val resumes = layout == TodayLayout.Wide || layout == TodayLayout.Tall
-                val chosen = steps?.let { todaySteps(it, wide = resumes, back = studying.today.back, plan = dayPlan(routine, routineNow)) }
+                val chosen = steps?.let { todaySteps(it, wide = resumes, back = studying.today.back, plan = dayPlan(routine, routineNow, leftWithNewWeek)) }
                 // Beside the routine, the card with the large button has the new week instead of a step of the old one.
                 val started = routine?.let { startedWeek(it, courses) }
                 val offered = if (three) chosen?.offering(started, chose = steps?.chosen != null) else chosen
@@ -323,9 +329,10 @@ internal fun TodayScreen(
                     )
                 }
                 val useWeek = { new: StartedWeek ->
-                    // Without room to keep the routine in use, its page says so.
-                    val room = studying.settings.hasRoomToUse(new.week.toUse(new.kept.course.name, new.kept.id), courses.hold(studying.settings.routine))
-                    if (room) routines.useWeek(new.kept, new.week, notes) else onOpen(RoutineRoute)
+                    val s = studying.settings
+                    val plan = new.week.toUse(new.kept.course.name, new.kept.id)
+                    // Without room for it, or to keep the one in use, My routines says so.
+                    if (courses.haveRoom(s, plan, beside = s.goesBeside(plan))) routines.useWeek(new.kept, new.week, notes) else onOpen(RoutinesRoute)
                 }
                 val nextPanel: @Composable (TodaySteps?, Modifier) -> Unit = { picked, modifier ->
                     val ui = steps
@@ -357,17 +364,28 @@ internal fun TodayScreen(
                 val routineCard: @Composable (Modifier) -> Unit = { modifier ->
                     routine?.let { today ->
                         if (routineNow != null) {
+                            val several = today.inUse.size > 1
+                            // One offer at a time. The next comes once this one is answered.
+                            val waiting = waitingStart(today, courses, studying.settings).takeIf { started == null }
+                            val begins = notBegun(today, courses)
+                            val resting = today.inUse.firstOrNull { it.isOff(today.today) }?.routine?.takeIf { several && routineNow != RoutineState.WeekOff }
+                            val aside = when {
+                                begins != null -> startText(begins, today.today).let { if (several) fr(begins.name ?: stringResource(Res.string.routines_unnamed)) + " · " + it else it }
+                                resting != null -> stringResource(Res.string.routines_week_off, fr(resting.name ?: stringResource(Res.string.routines_unnamed)))
+                                else -> null
+                            }
                             Eased(modifier.entrance(rememberEntrance(1)), eases = !beside) { panel ->
                                 RoutinePanel(
                                     today.routine, routineNow, listed = stepsListed,
                                     width = if (three) third else if (columnsBelow || beside && stepsFirst) half else room,
-                                    RoutineActions(open = { onOpen(RoutineRoute) }, openStep = { step -> (if (three) chosen?.fitting?.get(step.kind)?.route else null)?.let(onOpen) ?: onRoutineStep(step) }, add = { onOpen(RoutineAddRoute()) }, useWeek = useWeek, notNow = { routines.notNow(it.kept.id, notes) }),
+                                    RoutineActions(open = { onOpen(RoutineRoute()) }, openStep = { step -> (if (three) chosen?.fitting?.get(step.kind)?.route else null)?.let(onOpen) ?: onRoutineStep(step) }, add = { onOpen(RoutineAddRoute()) }, useWeek = useWeek, notNow = { routines.notNow(it.kept.id, notes) }, putAway = { routines.pause(it, notes, Res.string.routine_kept_for_later) }),
                                     panel,
+                                    several = several,
                                     started = started.takeIf { offered?.next !is Step.NewWeek },
                                     inUse = weekInUse(today.routine, courses),
-                                    over = lastWeekIsOver(today, courses),
-                                    starts = notBegun(today, courses)?.let { startText(it, today.today) },
-                                    waiting = waitingStart(today, courses, studying.settings).takeIf { started == null },
+                                    ended = endedRoutine(today, courses).takeIf { !several || started == null && waiting == null },
+                                    aside = aside,
+                                    waiting = waiting,
                                     inset = inset,
                                     week = if (!three) null else {
                                         { key -> days?.let { RoutineWeek(today, it, Modifier.padding(horizontal = inset), key) } }

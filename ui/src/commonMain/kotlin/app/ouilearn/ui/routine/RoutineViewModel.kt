@@ -40,16 +40,21 @@ import app.ouilearn.data.Overview
 import app.ouilearn.data.RoutineToday
 import app.ouilearn.data.Settings
 import app.ouilearn.data.firstWeeks
+import app.ouilearn.data.goesBeside
+import app.ouilearn.data.usedAs
+import app.ouilearn.data.weekInUse
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.notes.OpenNotes
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.routine_added
 import app.ouilearn.ui.res.routine_deleted
 import app.ouilearn.ui.res.routine_kept_for_later
+import app.ouilearn.ui.res.routine_paused
 import app.ouilearn.ui.res.routine_saved
 import app.ouilearn.ui.res.routine_start_changed
 import app.ouilearn.ui.res.routine_step_removed
 import app.ouilearn.ui.res.routine_used
+import app.ouilearn.ui.res.routine_used_beside
 import app.ouilearn.ui.res.routine_week_added
 import app.ouilearn.ui.res.routine_week_moved
 import app.ouilearn.ui.res.routine_week_removed
@@ -79,10 +84,11 @@ data class WeekOf(val course: String, val week: Int)
 
 /**
  * The routine's pages: they show [settings] and change them, each change saved at once. With a [week]
- * the same pages show and change that week, which stands in [settings] as the routine.
+ * the same pages show and change that week, which stands in [settings] as the routine. With several routines in
+ * use, the one with the number [beside] stands there, or the first without one, with the goals and switches they share.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
-class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null) : ViewModel() {
+class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null, val beside: Int? = null) : ViewModel() {
     /** The learner's own settings, whichever week the page is about. */
     val own: StateFlow<Settings?> = data.settings.settings
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
@@ -91,7 +97,9 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null)
     val courses: StateFlow<List<KeptCourse>?> = data.courses.observe()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
-    val settings: StateFlow<Settings?> = if (week == null) own else combine(data.settings.settings, data.courses.observe()) { s, all ->
+    val settings: StateFlow<Settings?> = if (week == null) data.settings.settings.map { s -> s.copy(routine = s.usedAs(beside) ?: s.routine) }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+    else combine(data.settings.settings, data.courses.observe()) { s, all ->
         all.firstOrNull { it.id == week.course }?.course?.let { course -> course.week(week.week)?.let { s.copy(routine = it.routine(course.name)) } }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
@@ -123,7 +131,7 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null)
     }
 
     private suspend fun change(transform: (Routine) -> Routine) {
-        if (week == null) data.settings.update { it.copy(routine = transform(it.routine)) } else data.courses.change(week.course, week.week, transform)
+        if (week == null) data.routines.change(beside, transform) else data.courses.change(week.course, week.week, transform)
     }
 
     /** One more or one less of what [step] asks for. Reviews and new cards are the daily goal and new cards a day. */
@@ -150,7 +158,7 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null)
         // Whoever uses a week has done other lessons than the one who writes it.
         if (week != null) return routine { it.plusSteps(Routine(days = it.days, items = listOf(RoutineItem(step.kind, of = step.of)))) }
         val again = step in done.value.orEmpty()
-        data.scope.launch { data.routines.add(step, again) }
+        data.scope.launch { data.routines.add(step, again, beside) }
     }
 
     /** Has the step [old] ask for [new] instead, in the same place, as often and on the same days. */
@@ -187,25 +195,43 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null)
     /** Asks for a lesson or text from the next [day] on, or right away without one. */
     fun startOn(step: RoutineStep, day: Int?) {
         if (week != null) return item(step) { it.copy(days = day?.let(::setOf)) }
-        data.scope.launch { data.routines.startOn(step, day) }
+        data.scope.launch { data.routines.startOn(step, day, beside) }
     }
 
     /** Whether a week asks for the lesson or text [step] also of someone who has done it. */
     fun again(step: RoutineStep, on: Boolean) = item(step) { it.copy(again = on) }
 
-    /** Uses [week] of [kept]. */
-    fun useWeek(kept: KeptCourse, week: CourseWeek, notes: OpenNotes?) {
-        data.scope.launch { start(kept.id, kept.course.name, week)?.let { undo -> notes?.say(Res.string.routine_used, undo) } }
+    /** Uses [week] of [kept] [beside] what is in use, or in its place. Without a choice it goes beside another routine and never takes its place. */
+    fun useWeek(kept: KeptCourse, week: CourseWeek, notes: OpenNotes?, beside: Boolean? = null) {
+        data.scope.launch {
+            val joins = beside ?: data.settings.current().goesBeside(week.toUse(kept.course.name, kept.id))
+            start(kept.id, kept.course.name, week, joins)?.let { undo -> notes?.say(usedText(joins), undo) }
+        }
     }
+
+    private fun usedText(beside: Boolean) = if (beside) Res.string.routine_used_beside else Res.string.routine_used
+
+    /** Stops using [routine] while the others go on. It says [said], with a way back. */
+    fun pause(routine: Routine, notes: OpenNotes?, said: StringResource = Res.string.routine_paused) {
+        data.scope.launch { data.routines.pause(placeOf(routine))?.let { before -> notes?.say(said) { data.routines.undo(before) } } }
+    }
+
+    /** Has the steps of [routine] come before those of the others in use. */
+    fun putFirst(routine: Routine) {
+        data.scope.launch { data.routines.putFirst(placeOf(routine)) }
+    }
+
+    private suspend fun placeOf(routine: Routine) = data.settings.current().routinesInUse.indexOfFirst { it.beside == routine.beside }
 
     /** Leaves the routine [id] in My routines and no longer offers it on Today. */
     fun notNow(id: String, notes: OpenNotes?) {
         data.scope.launch { data.courses.answerStart(id)?.let { notes?.say(Res.string.routine_kept_for_later, it) } }
     }
 
-    private suspend fun start(id: String, name: String?, week: CourseWeek): (suspend () -> Unit)? {
+    private suspend fun start(id: String, name: String?, week: CourseWeek, beside: Boolean): (suspend () -> Unit)? {
         val plan = week.toUse(name, id)
-        val before = data.routines.use(plan, plan.items.filter { it.again }.mapTo(HashSet()) { it.step }) ?: return null
+        val again = plan.items.filter { it.again }.mapTo(HashSet()) { it.step }
+        val before = (if (beside) data.routines.useBeside(plan, again) else data.routines.use(plan, again)) ?: return null
         val asked = data.courses.answerStart(id)
         return {
             data.routines.undo(before)
@@ -216,14 +242,14 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null)
     /** The plan for the first two weeks from [today] on, called [name], with what each week is [about]. */
     suspend fun firstWeeks(today: Long, name: String, about: List<String>): Course = withContext(Dispatchers.Default) { data.firstWeeks(today, name, about) }
 
-    /** Keeps [course] with the [texts] it came with, in place of the one [onto], and uses the week [number] of it. */
-    fun useSent(course: Course, texts: Map<String, OwnText>, onto: String?, number: Int, notes: OpenNotes?) {
+    /** Keeps [course] with the [texts] it came with, in place of the one [onto], and uses the week [number] of it, [beside] what is in use or in its place. */
+    fun useSent(course: Course, texts: Map<String, OwnText>, onto: String?, number: Int, notes: OpenNotes?, beside: Boolean = false) {
         data.scope.launch {
             val kept = data.courses.keep(course, texts, onto)
             // What came can have fewer steps than the week it is put into.
             val week = kept.course.week(number)
-            val back = week?.let { start(kept.id, kept.course.name, it) }
-            notes?.say(if (back == null) Res.string.routine_saved else Res.string.routine_used) {
+            val back = week?.let { start(kept.id, kept.course.name, it, beside) }
+            notes?.say(if (back == null) Res.string.routine_saved else usedText(beside)) {
                 back?.invoke()
                 kept.undo()
             }
@@ -258,7 +284,7 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null)
     suspend fun removeWeek(id: String, number: Int, notes: OpenNotes?): Boolean {
         val day = today.value?.today ?: data.routine.now()?.today ?: return false
         return rearrange(id, notes, { own ->
-            if (own.routine.course == id && own.routine.week == number) Res.string.routine_week_removed_used else Res.string.routine_week_removed
+            if (own.weekInUse(id)?.week == number) Res.string.routine_week_removed_used else Res.string.routine_week_removed
         }) { it.removing(number, day) } != null
     }
 
@@ -292,9 +318,12 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null)
     /** [kept] as a message to send, the [whole] of it or one week, with the learner's own texts it asks for. */
     suspend fun message(kept: Course, whole: Boolean): Pair<String, List<OwnText>> = withContext(Dispatchers.Default) { data.courses.message(kept, whole) }
 
-    /** Uses [plan], with the [texts] that came with it. A newer version of the routine in use [replaces] it. */
-    fun use(plan: Routine, again: Set<RoutineStep>, notes: OpenNotes?, texts: Map<RoutineStep, OwnText> = emptyMap(), replaces: Boolean = false) = take(plan, texts, notes, Res.string.routine_used) { new ->
-        data.routines.use(new, again, replaces)?.let { before -> { data.routines.undo(before) } }
+    /**
+     * Uses [plan], with the [texts] that came with it, [beside] what is in use or in the place [at] among [Settings.routinesInUse].
+     * A newer version of the one there [replaces] it.
+     */
+    fun use(plan: Routine, again: Set<RoutineStep>, notes: OpenNotes?, texts: Map<RoutineStep, OwnText> = emptyMap(), replaces: Boolean = false, at: Int = 0, beside: Boolean = false) = take(plan, texts, notes, usedText(beside)) { new ->
+        (if (beside) data.routines.useBeside(new, again) else data.routines.use(new, again, replaces, at))?.let { before -> { data.routines.undo(before) } }
     }
 
     fun save(plan: Routine, notes: OpenNotes?, texts: Map<RoutineStep, OwnText> = emptyMap()) = take(plan, texts, notes, Res.string.routine_saved) { new ->
@@ -307,6 +336,11 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null)
 
     fun rename(saved: Routine, name: String) {
         data.scope.launch { data.routines.rename(saved, name) }
+    }
+
+    /** Calls [used], a routine in use, by another [name]. */
+    fun renameInUse(used: Routine, name: String) {
+        data.scope.launch { data.routines.change(used.beside) { it.copy(name = name) } }
     }
 
     fun delete(saved: Routine, notes: OpenNotes?) {
@@ -322,7 +356,7 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null)
     }
 
     fun carryOn() {
-        data.scope.launch { data.routines.carryOn(done.value.orEmpty()) }
+        data.scope.launch { data.routines.carryOn(done.value.orEmpty(), beside) }
     }
 
     /** What [text] holds, with its steps under their current IDs, and the texts that came with it. */
@@ -348,8 +382,8 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null)
 class GotRoutine(val shared: SharedRoutine, val texts: Map<RoutineStep, OwnText> = emptyMap(), val missing: Int = 0, val course: ArrivingCourse? = null)
 
 @Composable
-internal fun routineViewModel(week: WeekOf? = null): RoutineViewModel =
-    if (week == null) appViewModel { RoutineViewModel(it) } else appViewModel(key = "week-${week.week}-${week.course}") { RoutineViewModel(it, week) }
+internal fun routineViewModel(week: WeekOf? = null, beside: Int? = null): RoutineViewModel =
+    if (week == null) appViewModel(key = beside?.let { "beside-$it" }) { RoutineViewModel(it, beside = beside) } else appViewModel(key = "week-${week.week}-${week.course}") { RoutineViewModel(it, week) }
 
 /** How far each kind of long-term goal is. */
 internal fun goalValues(o: Overview, lessonsDone: Int, textsRead: Int, routineDays: Int): Map<GoalKind, Int> = mapOf(

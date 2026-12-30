@@ -133,8 +133,8 @@ import org.jetbrains.compose.resources.stringResource
 
 /** One step of the routine, or of a [week] that is kept: what it asks for, how much of it, and what counts. [onOpen] opens its lesson or text. */
 @Composable
-fun RoutineStepScreen(start: RoutineStep, onBack: () -> Unit, week: WeekOf? = null, onOpen: (RoutineStep) -> Unit) {
-    val vm = routineViewModel(week)
+fun RoutineStepScreen(start: RoutineStep, onBack: () -> Unit, week: WeekOf? = null, beside: Int? = null, onOpen: (RoutineStep) -> Unit) {
+    val vm = routineViewModel(week, beside)
     // Choosing another tense or lesson makes it another step, on the same page.
     var key by rememberSaveable { mutableStateOf(start.key) }
     var picking by rememberSaveable { mutableStateOf(false) }

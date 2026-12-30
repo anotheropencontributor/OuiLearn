@@ -261,7 +261,7 @@ class WhilePagesLoadTest : RoundTests() {
     fun theMessageThatSharesARoutineWaitsForTheStepsOverIt() {
         runBlocking { container.settings.update { it.copy(routine = Routine(items = listOf(RoutineItem(RoutineKind.NamedLesson, 1, of = "b1-if")))) } }
         whileLoading(
-            page(RoutineRoute, wide = true),
+            page(RoutineRoute(), wide = true),
             width = 700,
             before = { assertFalse(shows("Share this routine")) },
             loaded = { shows("If I were…") },

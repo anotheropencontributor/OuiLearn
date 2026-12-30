@@ -1,0 +1,256 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.desktop
+
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.DesktopComposeUiTest
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import app.ouilearn.core.routine.Course
+import app.ouilearn.core.routine.CourseWeek
+import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.RoutineCode
+import app.ouilearn.core.routine.RoutineItem
+import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.ui.EnglishChoice
+import app.ouilearn.ui.Launch
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+import kotlinx.coroutines.runBlocking
+
+/** The learner's own routine and those of their classes, in use at the same time in the whole app. */
+@OptIn(ExperimentalTestApi::class)
+class SeveralRoutinesTest {
+    private val DesktopApp.settings get() = runBlocking { container.settings.current() }
+    private val DesktopApp.today get() = runBlocking { container.routine.now()!!.today }
+
+    private fun item(kind: RoutineKind, target: Int = 5, of: String? = null) = RoutineItem(kind, target, of)
+    private val own = Routine(items = listOf(RoutineItem(RoutineKind.Reviews), item(RoutineKind.LeOuLa, 10), item(RoutineKind.Expressions)))
+    private val club = Routine(name = "Club", items = listOf(item(RoutineKind.LeOuLa, 15), item(RoutineKind.SmallWords)))
+
+    /** Two weeks that began seven days ago, or [ahead] days later than that. */
+    private fun evening(app: DesktopApp, ahead: Int = 0) = (app.today - 7 + ahead).let { start ->
+        Course("Evenings", listOf(CourseWeek(1, start, "Food", listOf(item(RoutineKind.LinkingWords))), CourseWeek(2, start + 7, "Travel", listOf(item(RoutineKind.LinkingWords), item(RoutineKind.LeOuLa, 20)))))
+    }
+
+    private fun DesktopApp.uses(vararg beside: Routine) = runBlocking {
+        container.settings.update { it.copy(routine = own) }
+        for (routine in beside) checkNotNull(container.routines.useBeside(routine))
+    }
+
+    private fun DesktopApp.usesWeek(course: Course, week: Int) = runBlocking { checkNotNull(container.routines.useBeside(course.week(week)!!.toUse(course.name, container.courses.keep(course).id))) }
+
+    @Test
+    fun aMessageGoesBesideTheRoutineInUse() = withApp { app ->
+        app.uses()
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = Launch.Received(RoutineCode.write(club)), onLaunchHandled = {}) }
+            waitFor("Use it instead of your routine")
+            waitFor("Side by side, your fullest day has 3 steps besides flashcards.")
+            click("Use it beside your routine")
+            waitFor("Now in use")
+            waitFor { app.settings.routinesInUse.map { it.name } == listOf(null, "Club") }
+            click("Undo")
+            waitFor { app.settings.besideRoutines.isEmpty() }
+            assertEquals(own.items, app.settings.routine.items)
+            assertEquals(emptyList(), app.settings.savedRoutines)
+        }
+    }
+
+    @Test
+    fun aFourthRoutineWaitsUntilOneIsPaused() = withApp { app ->
+        app.uses(club, Routine(name = "Verbs", items = listOf(item(RoutineKind.Conjugation))))
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = Launch.Received(RoutineCode.write(Routine(name = "Fourth", items = listOf(item(RoutineKind.Constructions))))), onLaunchHandled = {}) }
+            waitFor("You’re using 3 routines, the most there can be. Pause one in My routines to use this one.")
+            onAllNodes(hasText("Use it beside your routines")).onFirst().assertIsNotEnabled()
+            assertTrue(texts().none { "instead of" in it })
+            click("Save for later")
+            waitFor { app.settings.savedRoutines.any { it.name == "Fourth" } }
+            assertEquals(3, app.settings.routinesInUse.size)
+        }
+    }
+
+    /** What one asks for counts for the others, each step stands there once, and the card says whose it is. */
+    @Test
+    fun theCardOnTodayHasTheStepsOfAll() = withApp { app ->
+        app.uses(club)
+        runBlocking { repeat(12) { app.container.activityProgress.recordGenderRight() } }
+        for (width in listOf(412, 1440)) runDesktopComposeUiTest(width = width, height = 1000) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("Your routines")
+            waitFor { texts().any { "12 of 15" in it } }
+            waitFor { texts().any { "Both your routines" in it || "Your routine and Club" in it } }
+            assertTrue(texts().any { it == "0 of 3 done" }, "${texts()}")
+        }
+    }
+
+    @Test
+    fun theRoutinePageShowsOneAtATimeAndChangesOnlyThatOne() = withApp { app ->
+        app.uses(club)
+        for (width in listOf(412, 1440)) runDesktopComposeUiTest(width = width, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            waitFor("For all your routines")
+            waitFor { texts().any { "also in Club" in it } }
+            assertTrue(!shows("Small words"))
+            click("Club")
+            waitFor("Small words")
+            waitFor { texts().any { "also in your own routine" in it } }
+            click("Small words")
+            click("Remove this step")
+            waitFor { app.settings.besideRoutines.single().items.map { it.kind } == listOf(RoutineKind.LeOuLa) }
+            assertEquals(own.items, app.settings.routine.items)
+            click("Undo")
+            waitFor { app.settings.besideRoutines.single().items.size == 2 }
+        }
+    }
+
+    @Test
+    fun oneIsPutFirstRenamedPausedAndTakenBack() = withApp { app ->
+        app.uses(club)
+        fun names() = app.settings.routinesInUse.map { it.name }
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            click("Change")
+            waitFor("In use")
+            click("More for Club")
+            click("Put first")
+            waitFor { names() == listOf("Club", null) }
+            click("More for Club")
+            click("Rename")
+            onAllNodes(hasSetTextAction()).onFirst().performTextReplacement("Library")
+            click("Save")
+            waitFor { names() == listOf("Library", null) }
+            click("More for Library")
+            click("Pause")
+            waitFor("Paused, and kept in My routines")
+            waitFor { names() == listOf(null) }
+            assertEquals(listOf<String?>("Library"), app.settings.savedRoutines.map { it.name })
+            click("Undo")
+            waitFor { names() == listOf("Library", null) }
+            assertEquals(emptyList(), app.settings.savedRoutines)
+        }
+    }
+
+    @Test
+    fun aNewWeekTakesThePlaceOfItsOwnLastOne() = withApp { app ->
+        app.uses(club)
+        app.usesWeek(evening(app), 1)
+        for (width in listOf(360, 1440)) runDesktopComposeUiTest(width = width, height = 1000) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("Week 2 has started")
+            waitFor { texts().any { "Evenings" in it } }
+            assertEquals(1, onAllNodes(hasText("Use week 2") or hasContentDescription("Use week 2")).fetchSemanticsNodes().size)
+            click("Use week 2")
+            waitFor { app.settings.besideRoutines.map { it.week } == listOf(null, 2) }
+            assertEquals(own.items, app.settings.routine.items)
+            click("Undo")
+            waitFor { app.settings.besideRoutines.map { it.week } == listOf(null, 1) }
+        }
+    }
+
+    /** The teacher sends the plan again, and it takes the place of the one it was, wherever that is. */
+    @Test
+    fun aNewerCopyOfOneTakesItsPlaceAndLeavesTheOthers() = withApp { app ->
+        app.uses(club)
+        val course = evening(app).let { it.copy(weeks = it.weeks.map { week -> week.copy(start = Routine.mondayFor(app.today) + 7 * (week.number - 2)) }) }
+        app.usesWeek(course, 1)
+        val newer = course.copy(weeks = course.weeks.map { it.copy(items = it.items + item(RoutineKind.Mistakes)) })
+        val message = runBlocking { app.container.courses.message(newer, whole = true) }.first
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = Launch.Received(message), onLaunchHandled = {}) }
+            waitFor("Use week 2")
+            assertTrue(texts().none { "beside" in it || "instead of" in it }, "${texts()}")
+            click("Use week 2")
+            waitFor { app.settings.besideRoutines.map { it.week } == listOf(null, 2) }
+            assertEquals(RoutineKind.Mistakes, app.settings.besideRoutines.last().items.last().kind)
+            assertEquals(own.items, app.settings.routine.items)
+            assertEquals(1, runBlocking { app.container.courses.all() }.size)
+        }
+    }
+
+    /** Kept while it is still to come, it is offered on its first day and goes beside the others. */
+    @Test
+    fun aRoutineThatStartsGoesBesideTheOthers() = withApp { app ->
+        app.uses(club)
+        val id = runBlocking { app.container.courses.keep(evening(app, ahead = 8)).id }
+        runBlocking { app.container.courses.start(id, app.today) }
+        runDesktopComposeUiTest(width = 412, height = 1000) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("Evenings starts today")
+            click("Use week 1")
+            waitFor("Now in use")
+            waitFor { app.settings.routinesInUse.map { it.name } == listOf(null, "Club", "Evenings") }
+            assertTrue(!shows("Evenings starts today"))
+        }
+    }
+
+    @Test
+    fun aRoutineWhoseLastWeekIsOverIsPutAway() = withApp { app ->
+        app.uses()
+        app.usesWeek(evening(app, ahead = -7), 2)
+        for (width in listOf(412, 1440)) runDesktopComposeUiTest(width = width, height = 1000) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("The last week is over")
+            click("Put away")
+            waitFor { app.settings.besideRoutines.isEmpty() }
+            assertEquals(1, runBlocking { app.container.courses.all() }.size)
+            waitFor("Your routine")
+            click("Undo")
+            waitFor { app.settings.besideRoutines.map { it.week } == listOf(2) }
+        }
+    }
+
+    private fun DesktopComposeUiTest.texts(): List<String> =
+        onAllNodes(hasText("", substring = true)).fetchSemanticsNodes().flatMap { it.config.getOrNull(SemanticsProperties.Text).orEmpty().map { text -> text.text.replace('\u00A0', ' ') } }
+
+    private fun DesktopComposeUiTest.waitFor(text: String) =
+        try {
+            waitUntil("“$text” shows", 30_000) { shows(text) }
+        } catch (e: Throwable) {
+            throw AssertionError("“$text” doesn’t show. Shown: ${texts()}", e)
+        }
+
+    private fun DesktopComposeUiTest.shows(text: String): Boolean =
+        onAllNodes(hasText(text) or hasContentDescription(text)).fetchSemanticsNodes().isNotEmpty()
+
+    private fun DesktopComposeUiTest.waitFor(condition: () -> Boolean) =
+        try {
+            waitUntil(timeoutMillis = 30_000, condition = condition)
+        } catch (e: Throwable) {
+            throw AssertionError("Shown: ${texts()}", e)
+        }
+
+    private fun DesktopComposeUiTest.click(name: String) {
+        val button = (hasContentDescription(name) or hasText(name)) and hasClickAction() and !hasSetTextAction()
+        waitUntil("“$name” can be clicked", 30_000) { inFront(button).fetchSemanticsNodes().isNotEmpty() }
+        inFront(button).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+        waitForIdle()
+    }
+
+    private fun withApp(test: (DesktopApp) -> Unit) = withDesktopApp({ pastSetup(it).copy(firstDays = false) }, EnglishChoice.UK, test = test)
+}

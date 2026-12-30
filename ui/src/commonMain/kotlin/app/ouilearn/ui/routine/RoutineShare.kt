@@ -140,10 +140,10 @@ internal fun howToUse(items: List<RoutineItem>, how: StringResource): String {
     ).joinToString("\n\n")
 }
 
-/** The routine as a message to send, on a phone. */
+/** The routine in use with the number [beside] as a message to send, on a phone. */
 @Composable
-fun ShareRoutineScreen(onBack: () -> Unit) {
-    val settings by routineViewModel().settings.collectAsStateWithLifecycle()
+fun ShareRoutineScreen(beside: Int?, onBack: () -> Unit) {
+    val settings by routineViewModel(beside = beside).settings.collectAsStateWithLifecycle()
     SharePage(stringResource(Res.string.routine_share), stringResource(Res.string.routine_share_body), settings?.let { shareMessage(it.routine) }, onBack, before = { TextsNotice(it) }) { Notices(it) }
 }
 

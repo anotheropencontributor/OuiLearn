@@ -173,7 +173,7 @@ val SearchPlace.look: PlaceLook
         SearchPlace.Calendar ->
             PlaceLook(Icons.Outlined.CalendarMonth, Res.string.progress_history, null, ProgressPartRoute(ProgressPart.History.name))
         SearchPlace.Share -> PlaceLook(Icons.Outlined.Share, Res.string.share_title, null, ShareProgressRoute)
-        SearchPlace.Routine -> PlaceLook(Icons.Outlined.EventRepeat, Res.string.routine_screen_title, null, RoutineRoute)
+        SearchPlace.Routine -> PlaceLook(Icons.Outlined.EventRepeat, Res.string.routine_screen_title, null, RoutineRoute())
         SearchPlace.PasteRoutine -> PlaceLook(Icons.Outlined.ContentPaste, Res.string.routine_paste, Res.string.routine_paste_line, RoutineGetRoute())
         SearchPlace.Settings -> PlaceLook(Icons.Outlined.Settings, Res.string.nav_settings, null, TAB_SETTINGS)
         SearchPlace.GeneralSettings -> settings(SettingsFolder.General)

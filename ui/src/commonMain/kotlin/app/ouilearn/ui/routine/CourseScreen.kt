@@ -72,7 +72,7 @@ import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.data.KeptCourse
 import app.ouilearn.data.Settings
-import app.ouilearn.data.hasRoomToUse
+import app.ouilearn.data.weekInUse
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.Chevron
 import app.ouilearn.ui.components.ClosesSide
@@ -109,7 +109,6 @@ import app.ouilearn.ui.res.routine_screen_title
 import app.ouilearn.ui.res.routine_share
 import app.ouilearn.ui.res.routine_share_body
 import app.ouilearn.ui.res.routine_share_unnamed
-import app.ouilearn.ui.res.routine_use_week
 import app.ouilearn.ui.res.routine_week
 import app.ouilearn.ui.res.routine_week_add
 import app.ouilearn.ui.res.routine_week_changes
@@ -127,7 +126,6 @@ import app.ouilearn.ui.res.routine_weeks_move
 import app.ouilearn.ui.res.routine_weeks_open
 import app.ouilearn.ui.res.routine_weeks_share_how
 import app.ouilearn.ui.res.routine_weeks_stay
-import app.ouilearn.ui.res.routines_full
 import app.ouilearn.ui.res.routines_unnamed
 import app.ouilearn.ui.share.ShareCourseProgress
 import app.ouilearn.ui.share.ShareWeekProgress
@@ -173,7 +171,7 @@ private fun CoursePages(id: String, onBack: () -> Unit, open: CourseLinks, namin
             return@BoxWithConstraints
         }
         val course = kept.course
-        val at = standing(kept, s.routine, day)
+        val at = standing(kept, s, day)
         if (!isWide()) {
             PageColumn(ReadableWidth) { WeeksPage(kept, at, s, courses.orEmpty(), day, vm, onBack, open, naming, moving) { moving = it } }
             return@BoxWithConstraints
@@ -260,7 +258,7 @@ fun CourseWeekScreen(id: String, number: Int, onBack: () -> Unit, onClose: () ->
     val naming = rememberNaming()
     BoxWithConstraints(Modifier.fillMaxSize()) {
         if (isWide()) CoursePages(id, onClose, open, naming, number, step)
-        else PageColumn(ReadableWidth) { if (step == null) WeekPage(id, number, onBack, open, naming) else RoutineStepScreen(step, onBack, WeekOf(id, number), open.named) }
+        else PageColumn(ReadableWidth) { if (step == null) WeekPage(id, number, onBack, open, naming) else RoutineStepScreen(step, onBack, WeekOf(id, number), onOpen = open.named) }
     }
     NamingDialog(id, naming)
 }
@@ -308,8 +306,7 @@ private fun WeeksPage(
             val next = at.next
             if (next != null && (next.items.isNotEmpty() || next.number == at.inUse)) {
                 Foot {
-                    UseWeek(kept, next, s, courses, vm, Modifier.fillMaxWidth())
-                    FootNote(stringResource(Res.string.routine_weeks_stay))
+                    UseWeek(kept, next, s, courses, vm, Modifier.fillMaxWidth(), stringResource(Res.string.routine_weeks_stay))
                 }
             }
         }
@@ -470,17 +467,15 @@ private fun WeekSteps(vm: RoutineViewModel, dated: Boolean, shown: RoutineStep?,
 
 /** **Use week 3**, or that it is the one in use. A week off has nothing to use. */
 @Composable
-private fun UseWeek(kept: KeptCourse, week: CourseWeek, s: Settings, courses: List<KeptCourse>, vm: RoutineViewModel, modifier: Modifier) {
+private fun UseWeek(kept: KeptCourse, week: CourseWeek, s: Settings, courses: List<KeptCourse>, vm: RoutineViewModel, modifier: Modifier, note: String? = null) {
     val notes = LocalOpenNotes.current
-    val inUse = s.routine.enabled && s.routine.course == kept.id && s.routine.week == week.number
-    if (inUse && week.has(s.routine)) {
+    val done by vm.done.collectAsStateWithLifecycle()
+    val used = s.weekInUse(kept.id)?.takeIf { s.routine.enabled && it.week == week.number }
+    if (used != null && week.has(used)) {
         Text(stringResource(Res.string.routine_week_used, week.number), modifier, style = MaterialTheme.typography.titleMedium, textAlign = if (modifier == Modifier) null else TextAlign.Center)
+        if (note != null) FootNote(note)
     } else if (week.items.isNotEmpty()) {
-        val room = s.hasRoomToUse(week.toUse(kept.course.name, kept.id), courses.hold(s.routine))
-        Button(onClick = { vm.useWeek(kept, week, notes) }, enabled = room, shapes = pressShapes(), modifier = modifier.heightIn(min = 48.dp)) {
-            Text(stringResource(Res.string.routine_use_week, week.number), textAlign = TextAlign.Center)
-        }
-        if (!room) Quiet(stringResource(Res.string.routines_full, Routine.MAX_SAVED), align = if (modifier == Modifier) null else TextAlign.Center)
+        UseButtons(s, week.toUse(kept.course.name, kept.id), courses, done.orEmpty(), note, week.number, fill = modifier != Modifier) { beside -> vm.useWeek(kept, week, notes, beside) }
     }
 }
 

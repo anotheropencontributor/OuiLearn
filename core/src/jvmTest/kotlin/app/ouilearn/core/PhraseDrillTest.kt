@@ -331,6 +331,11 @@ class PhraseDrillTest {
             Triple(PhraseKind.Constructions, "il faut que + subjonctif", "avoir à + infinitif"),
             Triple(PhraseKind.Constructions, "avoir tout pour + infinitif", "avoir de quoi + infinitif"),
             Triple(PhraseKind.Constructions, "de là à + infinitif", "(ne…) pas pour autant"),
+            Triple(PhraseKind.Expressions, "mettre au monde", "donner naissance (à)"),
+            Triple(PhraseKind.Expressions, "fauché comme les blés", "sans le sou"),
+            Triple(PhraseKind.Expressions, "ne pas se sentir bien", "ne pas être dans son assiette"),
+            Triple(PhraseKind.LinkingWords, "somme toute", "au demeurant"),
+            Triple(PhraseKind.Constructions, "beaucoup de", "des tonnes de"),
         )
         for ((kind, a, b) in pairs) {
             assertTrue(PhraseDrill.clashes(item(kind, Region.France, a), item(kind, Region.France, b)), "$a and $b")

@@ -83,6 +83,7 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - The mix in **Common mistakes** and the situations in **What would you say?** are now near your level. They used to come from every level. Another mix brings questions you haven't had yet, and a situation comes back only after all the others. You can still open and practise any of them from its list.
 - From B1, the gaps in **Expressions**, **Constructions**, and **Linking words** start typed. They used to start typed from B2. If you chose how to answer them, or saved a routine step with its own settings, that stays.
 - In **Conjugation**, the verb written out on the first page from B1 is an irregular one near your level, such as « résoudre » or « craindre ». It used to be a common one, such as « devoir », until you had verbs among your cards. It comes from your own cards once you've started seven such verbs. The name of a tense comes first on its tile, with the example under it.
+- In **Expressions**, **Constructions**, and **Linking words**, a wrong choice is less often a phrase that could be right too, such as « mettre au monde » beside « donner naissance (à) ».
 - A round of expressions started from a lesson opens on its first question. The trainer's first page used to flash by before it.
 - The first page of each trainer says less on its card. In a wide window, the explanation of an answer comes right under the question, and the sentences you missed stand in two columns at the end of a round.
 

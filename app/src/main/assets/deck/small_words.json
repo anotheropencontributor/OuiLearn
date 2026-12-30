@@ -1,5 +1,5 @@
 {
- "version": 8,
+ "version": 9,
  "license": "CC BY-SA 4.0",
  "reasons": {
   "du-de:masculine": {
@@ -1573,8 +1573,8 @@
     "command",
     "not_command"
    ],
-   "en": "Lui stands for à and one person: parler à Paul, je lui parle. This verb takes no à.",
-   "fr": "Lui remplace à et une personne : parler à Paul, je lui parle. Ce verbe se construit sans à."
+   "en": "Lui stands for à and one person: parler à Paul, je lui parle. Here the person or thing has no à before it.",
+   "fr": "Lui remplace à et une personne : parler à Paul, je lui parle. Ici, la personne ou la chose se construit sans à."
   },
   {
    "group": "order",
@@ -1624,8 +1624,8 @@
     "command",
     "not_command"
    ],
-   "en": "Leur stands for à and several people: parler à mes amis, je leur parle. This verb takes no à.",
-   "fr": "Leur remplace à et plusieurs personnes : parler à mes amis, je leur parle. Ce verbe se construit sans à."
+   "en": "Leur stands for à and several people: parler à mes amis, je leur parle. Here the person or thing has no à before it.",
+   "fr": "Leur remplace à et plusieurs personnes : parler à mes amis, je leur parle. Ici, la personne ou la chose se construit sans à."
   },
   {
    "group": "order",
@@ -1643,8 +1643,8 @@
    "for": [
     "Il y est allé en bus."
    ],
-   "en": "Leur stands for à and several people. A place is y.",
-   "fr": "Leur remplace à et plusieurs personnes. Un lieu, c'est y."
+   "en": "Leur stands for à and several people. The place you go to is y.",
+   "fr": "Leur remplace à et plusieurs personnes. Le lieu où l'on va, c'est y."
   },
   {
    "group": "order",
@@ -1720,8 +1720,8 @@
   {
    "group": "order",
    "word": "en",
-   "en": "En stands for de and a thing, or for what is counted: j'en ai deux. A place, or à and a thing, is y.",
-   "fr": "En remplace de et une chose, ou ce que l'on compte : j'en ai deux. Un lieu, ou à et une chose, c'est y."
+   "en": "En stands for de and a thing, or for what is counted: j'en ai deux. The place where you are or go, or à and a thing, is y.",
+   "fr": "En remplace de et une chose, ou ce que l'on compte : j'en ai deux. Le lieu où l'on est ou où l'on va, ou à et une chose, c'est y."
   },
   {
    "group": "order",
@@ -1785,8 +1785,8 @@
     "Allez-vous-en maintenant !",
     "Allez-vous-en avant la nuit."
    ],
-   "en": "« Allez-y » means go there, or go ahead. To leave is s'en aller, always with en.",
-   "fr": "« Allez-y » veut dire allez à cet endroit, ou commencez. Partir, c'est s'en aller, toujours avec en."
+   "en": "With y, it's « Allez-y », without vous: go there, or go ahead. To leave is s'en aller, always with en.",
+   "fr": "Avec y, on dit « Allez-y », sans vous : allez à cet endroit, ou commencez. Partir, c'est s'en aller, toujours avec en."
   },
   {
    "group": "order",

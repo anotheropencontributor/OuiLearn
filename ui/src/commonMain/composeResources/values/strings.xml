@@ -1958,6 +1958,10 @@
     <string name="lesson_build_prompt">Put the words in order</string>
     <string name="lesson_build_prompt_extra">Put the words in order. One word is extra.</string>
     <string name="lesson_build_prompt_some">Put the words in order. You won’t need them all.</string>
+    <plurals name="lesson_build_more">
+        <item quantity="one">Place %1$d more tile to check the sentence.</item>
+        <item quantity="other">Place %1$d more tiles to check the sentence.</item>
+    </plurals>
     <string name="lesson_translate_prompt">Say it in French</string>
     <string name="lesson_build_tap">Tap the words below to build the sentence.</string>
     <string name="lesson_build_clear">Start again</string>

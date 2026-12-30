@@ -270,8 +270,8 @@ object Lessons {
         return shuffled
     }
 
-    /** Whether [picked] tiles are enough for the whole sentence. Fewer aren't an answer yet. */
-    fun enoughTiles(exercise: Exercise, picked: Int): Boolean = picked >= tiles(exercise).size.coerceAtLeast(1)
+    /** How many tiles the whole sentence still needs when [picked] are in it. Until there are none, it isn't an answer yet. */
+    fun tilesToGo(exercise: Exercise, picked: Int): Int = (tiles(exercise).size.coerceAtLeast(1) - picked).coerceAtLeast(0)
 
     fun checkTiles(exercise: Exercise, picked: List<String>): Boolean =
         (listOf(exercise.answer) + exercise.accept).any { picked == tiles(it, exercise.apart) }

@@ -12,6 +12,7 @@
 package app.ouilearn.core
 
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.lessons.ExerciseType
 import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.mistakes.DrillResult
 import app.ouilearn.core.mistakes.Mistakes
@@ -121,7 +122,7 @@ class SmallWordsTest {
     fun aWrongTileSaysWhatItWouldMean() {
         val orders = all(WordGroup.Order).filterIsInstance<SmallWordQuestion.ToOrder>()
         fun about(sentence: String) = words.aboutExtra(orders.first { it.sentence == sentence })?.en
-        assertTrue(about("Allez-vous-en avant la nuit.").orEmpty().startsWith("« Allez-y » means go there"))
+        assertTrue(about("Allez-vous-en avant la nuit.").orEmpty().startsWith("With y, it's « Allez-y », without vous"))
         // The sentence's own note, that of its reason, and that of the word.
         assertTrue("get used" in about("Ne vous en faites pas.").orEmpty())
         assertTrue(about("Je te le donne.").orEmpty().startsWith("Lui is for him or her"))
@@ -130,11 +131,23 @@ class SmallWordsTest {
         assertEquals(null, about("Vas-y tout de suite."))
     }
 
+    /** Another right order never has fewer tiles than the answer, or **Check** would stay off for it. */
+    @Test
+    fun everyRightOrderCanBeChecked() {
+        val lessons = Lessons.parse(File(dir, "lessons.json").readText()).lessons
+        val built = all(WordGroup.Order).map { (it as SmallWordQuestion.ToOrder).exercise } +
+            lessons.flatMap { it.exercises }.filter { it.type == ExerciseType.Build }
+        for (exercise in built) for (other in exercise.accept) {
+            assertEquals(0, Lessons.tilesToGo(exercise, Lessons.tiles(exercise.copy(answer = other)).size), other)
+        }
+    }
+
     @Test
     fun aSentenceIsCheckedOnceItIsWhole() {
         val exercise = all(WordGroup.Order).filterIsInstance<SmallWordQuestion.ToOrder>().first { it.sentence == "Allez-vous-en avant la nuit." }.exercise
-        assertFalse(Lessons.enoughTiles(exercise, listOf("allez", "-", "y", "avant", "la", "nuit").size))
-        assertTrue(Lessons.enoughTiles(exercise, Lessons.tiles(exercise).size))
+        assertEquals(2, Lessons.tilesToGo(exercise, listOf("allez", "-", "y", "avant", "la", "nuit").size))
+        assertEquals(0, Lessons.tilesToGo(exercise, Lessons.tiles(exercise).size))
+        assertEquals(0, Lessons.tilesToGo(exercise, Lessons.tiles(exercise).size + 1))
     }
 
     @Test

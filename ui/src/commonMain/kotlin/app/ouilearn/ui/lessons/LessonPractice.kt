@@ -49,6 +49,7 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.answer.Choices
 import app.ouilearn.core.deck.Level
@@ -91,6 +92,7 @@ import app.ouilearn.ui.res.conj_again_badge
 import app.ouilearn.ui.res.conj_count_right
 import app.ouilearn.ui.res.lesson_build_clear
 import app.ouilearn.ui.res.lesson_build_hyphen
+import app.ouilearn.ui.res.lesson_build_more
 import app.ouilearn.ui.res.lesson_build_prompt
 import app.ouilearn.ui.res.lesson_build_prompt_extra
 import app.ouilearn.ui.res.lesson_build_prompt_some
@@ -171,7 +173,7 @@ internal fun ExerciseCard(
     val tiles = remember(key) { if (exercise.type == ExerciseType.Build) Lessons.shuffledTiles(exercise, Random(key.hashCode())) else emptyList() }
     val choices = remember(key) { Choices.order(exercise.choices, key) }
     val chosenIdx = chosen.split(',').mapNotNull { it.toIntOrNull() }
-    val enough = Lessons.enoughTiles(exercise, chosenIdx.size)
+    val toGo = Lessons.tilesToGo(exercise, chosenIdx.size)
     val haptics = rememberHaptics(settings.haptics)
 
     fun answer(given: String, r: DrillResult) {
@@ -185,7 +187,7 @@ internal fun ExerciseCard(
 
     /** Checks the sentence that the tiles make. */
     fun check() {
-        if (!enough) return
+        if (toGo > 0) return
         val words = chosenIdx.map { tiles[it] }
         answer((listOf(Lessons.joined(exercise, words)) + Lessons.ending(exercise.answer)).joinToString(" ").trim().replace(" .", "."), if (Lessons.checkTiles(exercise, words)) DrillResult.Correct else DrillResult.Wrong)
     }
@@ -350,9 +352,19 @@ internal fun ExerciseCard(
                         Button(
                             onClick = ::check,
                             shapes = pressShapes(),
-                            enabled = enough,
+                            enabled = toGo == 0,
                             modifier = Modifier.heightIn(min = 52.dp).nextStop(CHECK),
                         ) { Text(stringResource(Res.string.study_check)) }
+                    }
+                    // Under the buttons, so they stay in place when it goes.
+                    if (chosenIdx.isNotEmpty() && toGo > 0) {
+                        Text(
+                            pluralStringResource(Res.plurals.lesson_build_more, toGo, toGo),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
                     }
                 }
             }

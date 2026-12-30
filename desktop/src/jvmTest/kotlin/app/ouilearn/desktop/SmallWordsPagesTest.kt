@@ -285,7 +285,7 @@ class SmallWordsPagesTest : RoundTests() {
 
     /** Taps [tiles] in turn. Those left to pick are under the sentence, so the next hyphen is the last one on the page. */
     private fun DesktopComposeUiTest.build(tiles: List<String>) = tiles.forEach { tile ->
-        if (tile == "-") onAllNodesWithContentDescription("hyphen").onLast().performClick() else press(tile)
+        if (tile == "-") onAllNodesWithContentDescription("hyphen").onLast().performClick() else place(listOf(tile))
         waitForIdle()
     }
 
@@ -300,6 +300,7 @@ class SmallWordsPagesTest : RoundTests() {
             val tiles = Lessons.tiles(question.exercise)
             build(tiles.drop(1))
             onNodeWithText("Check").assertIsNotEnabled()
+            assertTrue(shows("Place 1 more tile to check the sentence."), "${texts()}")
             build(listOf(question.row.extra!!))
             press("Check")
             waitForIdle()

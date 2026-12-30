@@ -94,8 +94,12 @@ class OwnTexts internal constructor(private val notes: Notes, private val settin
             notes.undo(change)
             courses.zip(without).forEach { (old, new) -> if (notes.get(old.id)?.text == new.text) notes.edit(old.id, old.title, old.text) }
             settings.update { now ->
-                now.changing(null) { it.withAgain(step, before.routine) }.copy(
-                    besideRoutines = now.besideRoutines.map { r -> before.besideRoutines.firstOrNull { it.beside == r.beside && it.name == r.name && it.course == r.course }?.let { r.withAgain(step, it) } ?: r },
+                // Another can have been put first since, which gives both another number.
+                fun Routine.was(): Routine? {
+                    val same = before.routinesInUse.filter { it.name == name && it.course == course }
+                    return same.firstOrNull { it.beside == beside } ?: same.firstOrNull() ?: before.routine.takeIf { now.besideRoutines.isEmpty() }
+                }
+                now.changingInUse { r -> r.was()?.let { r.withAgain(step, it) } ?: r }.copy(
                     savedRoutines = if (now.savedRoutines == after.savedRoutines) before.savedRoutines else now.savedRoutines.withAgain(step, before.savedRoutines),
                 )
             }

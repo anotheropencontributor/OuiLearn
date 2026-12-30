@@ -403,7 +403,10 @@ data class Settings(
         val fallbackMinutes = reminderMinutes.coerceIn(0, 24 * 60 - 1)
         val cleanTimes = reminderTimes.map { it.coerceIn(0, 24 * 60 - 1) }.distinct().sorted().take(5)
             .ifEmpty { listOf(fallbackMinutes) }
-        val besides = besideRoutines.map { it.sanitized() }.filter { it.beside != null }.distinctBy { it.beside }.take(Routine.MAX_IN_USE - 1)
+        val used = besideRoutines.map { it.sanitized() }
+        // A course is in use once. Undo can bring back a week of one that has another in use since.
+        val besides = used.filter { it.beside != null && (it.course == null || it.course != routine.course) }.distinctBy { it.beside }
+            .let { all -> all.filterIndexed { i, one -> one.course == null || all.take(i).none { it.course == one.course } } }.take(Routine.MAX_IN_USE - 1)
         return copy(
             newPerDay = newPerDay.coerceIn(0, 1_000),
             maxReviewsPerDay = maxReviewsPerDay.coerceIn(0, 10_000),
@@ -411,8 +414,8 @@ data class Settings(
             spreadPerDay = spreadPerDay?.coerceIn(1, 10_000),
             routine = routine.sanitized(),
             besideRoutines = besides,
-            // One too many to be in use is still saved.
-            savedRoutines = (savedRoutines + besideRoutines.filter { one -> besides.none { it.beside == one.beside } }).map { it.sanitized().plan() }
+            // One too many to be in use is still saved, before the others, and so is a second one with the same number.
+            savedRoutines = (used.filter { one -> besides.none { it === one } } + savedRoutines).map { it.sanitized().plan() }
                 .filter { it.items.isNotEmpty() }.take(Routine.MAX_SAVED - besides.size),
             desiredRetention = desiredRetention.clamp(0.7f, 0.99f, d.desiredRetention),
             easierPerDay = easierPerDay.coerceIn(0, 100),

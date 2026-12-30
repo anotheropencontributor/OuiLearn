@@ -75,6 +75,8 @@ data class RoutineToday(
     val end: Long = 0,
     /** Each routine in use, the learner's first one first. */
     val inUse: List<RoutineInUse> = listOf(RoutineInUse(routine)),
+    /** The lessons and texts to do once more that have been, also those of a routine that rests today while another goes on. */
+    val doneAgain: Set<RoutineStep> = emptySet(),
 ) {
     /** Today's reviews have reached the daily goal. */
     val goalMet: Boolean get() = reviewed >= goal
@@ -92,8 +94,11 @@ data class RoutineToday(
     fun isRoutineDay(day: Long): Boolean =
         if (day < today) !restDays.isRest(day, routine) else inUse.any { it.asksOn(day) }
 
-    /** Whether [day], today or later, is in a week off, and no other routine asks for anything then. */
-    fun isWeekOff(day: Long = today): Boolean = inUse.any { it.isOff(day) } && inUse.none { it.asksOn(day) }
+    /** Whether [day], today or later, is in a week off, and no other routine asks for anything then, not even a lesson or text. */
+    fun isWeekOff(day: Long = today): Boolean = inUse.any { it.isOff(day) } && inUse.none { it.hasStepsOn(day) }
+
+    private fun RoutineInUse.hasStepsOn(day: Long): Boolean =
+        routine.copy(enabled = true).status(emptyMap(), Routine.isoDayOf(day), done, day, off = isOff(day)).let { it.reminds && !it.finished }
 }
 
 /**
@@ -191,6 +196,7 @@ class RoutineTracker(
                 start = start,
                 end = end,
                 inUse = linked,
+                doneAgain = linked.flatMap { it.routine.status(counts, iso, done, day, off = it.isOff(day)).items }.filter { it.item.again && it.complete }.mapTo(HashSet()) { it.item.step },
             )
         }
     }
@@ -302,7 +308,7 @@ class RoutineTracker(
 
     /** Takes [RoutineItem.again] off a lesson or text that has now been done again, so it stays done tomorrow. */
     private suspend fun doneAgain(t: RoutineToday) {
-        val done = t.status.items.filter { it.item.again && it.complete }.mapTo(HashSet()) { it.item.step }
+        val done = t.doneAgain
         if (done.isEmpty()) return
         try {
             settings.record { s -> s.changingInUse { r -> r.copy(items = r.items.map { if (it.step in done) it.copy(again = false) else it }) } }

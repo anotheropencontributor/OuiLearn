@@ -23,6 +23,8 @@ import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.routine.WeeksOff
 import app.ouilearn.core.routine.routineStreak
+import app.ouilearn.core.routine.status
+import app.ouilearn.core.routine.together
 import app.ouilearn.data.db.OuiDatabase
 import kotlin.random.Random
 import kotlinx.coroutines.CoroutineScope
@@ -262,5 +264,87 @@ class RoutinesInUseTest {
         routines.useBeside(french)
         assertTrue("another week takes the place of the one in use", !settings.current().goesBeside(french.copy(week = 4)))
         assertEquals("French 102", settings.current().replacedBy(french.copy(week = 4)).name)
+    }
+
+    /** The one with the lesson rests today, so its steps aren't on the list, but the lesson is done all the same. */
+    @Test
+    fun aLessonDoneAgainOnARestDayOfItsRoutineIsDone() = runBlocking {
+        val tomorrow = Routine.isoDayOf(today() + 1)
+        routines.useBeside(Routine(name = "Rests", items = listOf(RoutineItem(RoutineKind.Mistakes, 1, days = setOf(tomorrow)), RoutineItem(RoutineKind.NamedLesson, of = lesson.of))), setOf(lesson))
+        progress.lessons.mark(lesson.of!!, true)
+        val tracker = tracker()
+        withTimeout(10_000) { tracker.today.first { it != null } }
+        assertEquals(listOf(RoutineKind.LeOuLa), tracker.now()!!.status.items.map { it.item.kind })
+        progress.activity.recordPassed(lesson.of!!)
+        withTimeout(10_000) { settings.settings.first { s -> s.routinesInUse.all { r -> r.items.none { it.again } } } }
+        Unit
+    }
+
+    @Test
+    fun aWeekOffLeavesTheLessonOfAnother() = runBlocking {
+        val day = today()
+        val off = RoutineInUse(french.copy(items = listOf(RoutineItem(RoutineKind.LeOuLa, 10))), WeeksOff(mapOf(day..day + 6 to 3)))
+        val named = Routine(items = listOf(RoutineItem(RoutineKind.NamedLesson, of = lesson.of)))
+        fun standing(other: Routine, done: Set<RoutineStep> = emptySet()) = listOf(RoutineInUse(other), off).let { all ->
+            RoutineToday(together(all.map { it.routine }), all.status(emptyMap(), Routine.isoDayOf(day), done, day), day, Routine.isoDayOf(day), emptySet(), 0, 0, 25, done, inUse = all)
+        }
+        assertTrue(!standing(named).isWeekOff())
+        assertTrue("nothing is left", standing(named, setOf(lesson)).isWeekOff())
+        assertTrue("without steps", standing(Routine(items = emptyList())).isWeekOff())
+    }
+
+    @Test
+    fun oddNumbersLoseNoRoutine() {
+        fun used(name: String, number: Int, course: String? = null) = Routine(name = name, items = mine.items, course = course, week = course?.let { 1 }, beside = number)
+        fun read(vararg used: Routine) = Settings(routine = french, besideRoutines = used.toList()).sanitized().also { assertEquals(it, it.sanitized()) }
+            .let { s -> s.besideRoutines.map { it.name } to s.savedRoutines.map { it.name } }
+        assertEquals("one number twice", listOf("a", "c") to listOf("b"), read(used("a", 1), used("b", 1), used("c", 2)))
+        assertEquals("no number", listOf("b") to listOf("a"), read(used("a", 0), used("b", 9)))
+        assertEquals("one course twice", listOf("b") to listOf("a", "c"), read(used("a", 1, "note-1"), used("b", 2, "note-2"), used("c", 3, "note-2")))
+    }
+
+    /** Every routine is where a plain list of names has it, whatever is done in whatever order. */
+    @Test
+    fun noneIsLostInAnyOrderOfChanges() = runBlocking {
+        for (seed in 1..15) {
+            val random = Random(seed)
+            var made = 0
+            fun name() = "R${made++}"
+            fun plan() = Routine(name = name(), items = listOf(RoutineItem(RoutineKind.LeOuLa, 1 + random.nextInt(40)), RoutineItem(RoutineKind.NamedLesson, of = lesson.of)))
+            settings.update { s -> s.copy(routine = s.routine.using(plan()), besideRoutines = emptyList(), savedRoutines = emptyList()) }
+            var used = names()
+            var saved = emptyList<String?>()
+            var undo: Triple<Settings, List<String?>, List<String?>>? = null
+            repeat(100) { step ->
+                val was = settings.current()
+                val at = random.nextInt(Routine.MAX_IN_USE)
+                val new = was.savedRoutines.randomOrNull(random)?.takeIf { random.nextBoolean() } ?: plan()
+                val others = saved - new.name
+                val before = Triple(was, used, saved)
+                fun check(happens: Boolean, now: Settings?, change: () -> Unit) {
+                    assertEquals("$seed, $step", happens, now != null)
+                    if (happens) {
+                        undo = before
+                        change()
+                    }
+                }
+                when (random.nextInt(8)) {
+                    0, 1 -> check(used.size < Routine.MAX_IN_USE && others.size + used.size <= Routine.MAX_SAVED, routines.useBeside(new)) { used = used + new.name; saved = others }
+                    2 -> check(at < used.size && others.size + used.size <= Routine.MAX_SAVED, routines.use(new, at = at)) {
+                        saved = listOf(used[at]) + others
+                        used = used.mapIndexed { i, it -> if (i == at) new.name else it }
+                    }
+                    3 -> check(used.size > 1 && at < used.size, routines.pause(at)) { saved = listOf(used[at]) + saved; used = used - used[at] }
+                    4 -> routines.putFirst(at).also { if (at < used.size) used = listOf(used[at]) + (used - used[at]) }
+                    5 -> undo?.let { (settings, u, s) -> routines.undo(settings); used = u; saved = s; undo = null }
+                    6 -> was.routinesInUse.getOrNull(at)?.let { one -> name().let { called -> routines.change(one.beside) { it.copy(name = called) }; used = used.map { if (it == one.name) called else it } } }
+                    7 -> settings.export().let { backup -> settings.update { it.copy(routine = Routine(), besideRoutines = emptyList(), savedRoutines = emptyList()) }; settings.import(backup) }
+                }
+                val now = settings.current()
+                assertEquals("$seed, $step", used to saved, now.routinesInUse.map { it.name } to now.savedRoutines.map { it.name })
+                assertEquals(mine.goals to false, now.routine.goals to now.routine.confetti)
+                assertEquals(now.besideRoutines.size, now.besideRoutines.mapNotNullTo(HashSet()) { it.beside }.size)
+            }
+        }
     }
 }

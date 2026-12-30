@@ -604,4 +604,27 @@ class CoursesTest {
         assertEquals(id, routine().course)
         assertEquals(mine.items, settings.current().besideRoutines.single().items)
     }
+
+    /** The week that was taken out comes back into use, and the one used since is saved. */
+    @Test
+    fun undoLeavesACourseInUseOnce() = runBlocking {
+        val id = courses.keep(sent).id
+        routines.useBeside(sent.week(2)!!.toUse(sent.name, id))
+        val gone = courses.rearrange(id) { it.removing(2, monday) }!!
+        routines.useBeside(courses.get(id)!!.week(1)!!.toUse(sent.name, id))
+        gone.undo()
+        assertEquals(listOf(null, 2), settings.current().routinesInUse.map { it.week })
+        assertEquals(listOf(id to 1), saved().map { it.course to it.week })
+    }
+
+    @Test
+    fun aDeletedTextComesBackToItsOwnRoutineAfterAnotherIsPutFirst() = runBlocking {
+        val text = texts.add(OwnText("Le marché", listOf(OwnParagraph("Bonjour."))))
+        settings.update { it.copy(routine = mine.copy(items = mine.items + RoutineItem(RoutineKind.NamedText, of = text))) }
+        routines.useBeside(Routine(name = "Autre", items = listOf(gender)))
+        val undo = texts.delete(text)
+        routines.putFirst(1)
+        undo()
+        assertEquals(listOf("Autre" to 1, "Moi" to 3), settings.current().routinesInUse.map { it.name to it.items.size })
+    }
 }

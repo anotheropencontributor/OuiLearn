@@ -154,8 +154,8 @@ internal sealed interface RoutineState {
     data object Finished : RoutineState
 }
 
-/** The names of the routines that ask for something today, which of them ask for each step, and the steps still to do in [turns], one of each routine at a time. */
-internal data class Whose(val names: List<String?>, val asked: Map<RoutineStep, List<Int>>, val turns: List<RoutineStep>)
+/** The names of the routines that ask for something today, out of [inUse] in all, which of them ask for each step, and the steps still to do in [turns], one of each routine at a time. */
+internal data class Whose(val names: List<String?>, val inUse: Int, val asked: Map<RoutineStep, List<Int>>, val turns: List<RoutineStep>)
 
 private const val MOST_STEPS = 3
 
@@ -190,7 +190,7 @@ private fun whose(today: RoutineToday, steps: List<ItemStatus>): Whose? {
         .filter { (_, status) -> status.reminds }.map { (routine, status) -> routine.copy(items = status.items.map { it.item }) }
     val left = steps.filterNot { it.complete }.map { it.item.step }
     val each = now.map { routine -> routine.items.map { it.step }.filter { it in left } }
-    return Whose(now.map { it.name }, now.askedBy(), (0..left.size).flatMap { n -> each.mapNotNull { it.getOrNull(n) } }.distinct())
+    return Whose(now.map { it.name }, today.inUse.size, now.askedBy(), (0..left.size).flatMap { n -> each.mapNotNull { it.getOrNull(n) } }.distinct())
 }
 
 /**
@@ -573,18 +573,21 @@ private fun StepText(status: ItemStatus, titles: Map<RoutineStep, String>?, modi
                 Text(name.title, style = MaterialTheme.typography.titleSmall, color = if (status.complete) quiet else MaterialTheme.colorScheme.onSurface, maxLines = if (largeText()) 4 else most, overflow = TextOverflow.Ellipsis)
                 // A lesson or text takes two lines once its name is there.
                 if (whose == null) Detail(name.detail ?: name.title.takeIf { nameless && status.item.kind.named }, count)
-                else WhoseLine(listOfNotNull(name.detail.takeUnless { status.item.kind.named }?.let { fr(it) }, count), whose, whose.asked[status.item.step].orEmpty())
+                else WhoseLine(listOfNotNull(name.detail.takeUnless { status.item.kind.named }?.let { fr(it) }, count), whose, whose.asked[status.item.step].orEmpty(), under = most > 1)
             }
         }
     }
 }
 
-/** [parts] and whose the step is, on one line: by the names of the routines [asking] for it where they fit, or else by how many they are. */
+/**
+ * [parts] and whose the step is, on one line: by the names of the routines [asking] for it where they fit, or else by how many they are.
+ * Where even that is too long, as beside **Start**, whose it is goes [under] the rest.
+ */
 @Composable
-private fun WhoseLine(parts: List<String>, whose: Whose, asking: List<Int>) {
+private fun WhoseLine(parts: List<String>, whose: Whose, asking: List<Int>, under: Boolean) {
     val own = stringResource(Res.string.routine_title)
     val names = asking.map { at -> whose.names[at]?.let { fr(it) } ?: own }
-    val many = stringResource(if (whose.names.size > 2) Res.string.routines_two else Res.string.routines_both)
+    val many = stringResource(if (whose.inUse > 2) Res.string.routines_two else Res.string.routines_both)
     val said = when (names.size) {
         0 -> emptyList()
         1 -> names
@@ -595,11 +598,20 @@ private fun WhoseLine(parts: List<String>, whose: Whose, asking: List<Int>) {
     if (lines.first().isEmpty()) return
     // A screen reader says the names, also where they have no room.
     Layout(content = {
-        lines.forEach { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+        (lines + if (under && parts.isNotEmpty() && said.isNotEmpty()) listOf(parts.joinToString(" · "), said.last()) else emptyList())
+            .forEach { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis) }
     }, modifier = Modifier.noWidthOfItsOwn().clearAndSetSemantics { text = AnnotatedString(lines.first()) }) { measurables, constraints ->
-        val fits = measurables.firstOrNull { it.maxIntrinsicWidth(constraints.maxHeight) <= constraints.maxWidth } ?: measurables.last()
-        val line = fits.measure(constraints.copy(minWidth = 0, minHeight = 0))
-        layout(line.width, line.height) { line.placeRelative(0, 0) }
+        val whole = measurables.take(lines.size)
+        val fits = whole.firstOrNull { it.maxIntrinsicWidth(constraints.maxHeight) <= constraints.maxWidth }
+        val shown = (if (fits != null) listOf(fits) else measurables.drop(lines.size).ifEmpty { listOf(whole.last()) })
+            .map { it.measure(constraints.copy(minWidth = 0, minHeight = 0)) }
+        layout(shown.maxOf { it.width }, shown.sumOf { it.height }) {
+            var y = 0
+            for (line in shown) {
+                line.placeRelative(0, y)
+                y += line.height
+            }
+        }
     }
 }
 

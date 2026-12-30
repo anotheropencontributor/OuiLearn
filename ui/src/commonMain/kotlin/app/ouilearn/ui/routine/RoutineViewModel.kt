@@ -179,7 +179,13 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null,
             // With its days written out, as the days of the routine can be fewer without it.
             val removed = before.items[at].let { if (it.kind.named) it else it.copy(days = before.daysOf(it)) }
             notes?.say(Res.string.routine_step_removed) {
-                change { r -> if (r.items.any { it.step == step }) r else r.copy(items = r.items.take(at) + removed + r.items.drop(at)) }
+                val putBack = { r: Routine -> if (r.items.any { it.step == step }) r else r.copy(items = r.items.take(at) + removed + r.items.drop(at)) }
+                if (week != null) return@say change(putBack)
+                // Put first or paused meanwhile, it no longer has its number, and another routine can.
+                val inUse = data.settings.current().routinesInUse
+                val left = before.copy(items = before.items.filterNot { it.step == step })
+                val now = inUse.firstOrNull { it.samePlanAs(left) } ?: inUse.firstOrNull { it.beside == beside && it.name == before.name } ?: return@say
+                data.routines.change(now.beside, putBack)
             }
         }
     }
@@ -221,7 +227,7 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null,
         data.scope.launch { data.routines.putFirst(placeOf(routine)) }
     }
 
-    private suspend fun placeOf(routine: Routine) = data.settings.current().routinesInUse.indexOfFirst { it.beside == routine.beside }
+    private suspend fun placeOf(routine: Routine) = data.settings.current().routinesInUse.indexOfFirst { it.beside == routine.beside && it.samePlanAs(routine) }
 
     /** Leaves the routine [id] in My routines and no longer offers it on Today. */
     fun notNow(id: String, notes: OpenNotes?) {

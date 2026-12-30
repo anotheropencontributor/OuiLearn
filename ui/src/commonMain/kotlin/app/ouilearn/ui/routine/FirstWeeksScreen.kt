@@ -132,6 +132,7 @@ fun FirstWeeksScreen(onClose: () -> Unit) {
                             course.weeks.forEach { WeekPlan(it, titles, Modifier.padding(top = Spacing.xl)) }
                         }
                         ScrolledNote(stringResource(Res.string.routine_first_weeks_note))
+                        ScrolledFullestDay(s, course.weeks.first().toUse(name, here.orEmpty()), emptySet())
                     }
                     Foot {
                         val start = { beside: Boolean ->

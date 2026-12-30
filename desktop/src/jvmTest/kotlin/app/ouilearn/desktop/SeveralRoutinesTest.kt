@@ -66,7 +66,7 @@ class SeveralRoutinesTest {
         runDesktopComposeUiTest(width = 412, height = 1600) {
             setContent { Screens(app, launch = Launch.Received(RoutineCode.write(club)), onLaunchHandled = {}) }
             waitFor("Use it instead of your routine")
-            waitFor("Side by side, your fullest day has 3 steps besides flashcards.")
+            waitFor("With all of them, your fullest day has 3 steps, not counting flashcards.")
             click("Use it beside your routine")
             waitFor("Now in use")
             waitFor { app.settings.routinesInUse.map { it.name } == listOf(null, "Club") }
@@ -153,6 +153,50 @@ class SeveralRoutinesTest {
             click("Undo")
             waitFor { names() == listOf("Library", null) }
             assertEquals(emptyList(), app.settings.savedRoutines)
+        }
+    }
+
+    /** The routine page has a way back to fewer, and My routines says why there can't be a new one. */
+    @Test
+    fun oneIsPausedFromItsOwnPage() = withApp { app ->
+        app.uses(club, Routine(name = "Verbs", items = listOf(item(RoutineKind.Conjugation))))
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            click("Change")
+            waitFor("You’re using 3 routines, the most there can be. Pause one to use another.")
+            onAllNodes(hasText("New routine") and hasClickAction()).onFirst().assertIsNotEnabled()
+            click("Back")
+            click("Club")
+            waitFor("Small words")
+            click("More options")
+            click("Pause")
+            waitFor("Paused, and kept in My routines")
+            waitFor { app.settings.routinesInUse.map { it.name } == listOf(null, "Verbs") }
+            waitFor { shows("Expressions and idioms") }
+            click("Undo")
+            waitFor { app.settings.routinesInUse.map { it.name } == listOf(null, "Club", "Verbs") }
+        }
+    }
+
+    /** A step that is put back goes into the routine it was in, whatever its number is by then. */
+    @Test
+    fun aStepComesBackIntoItsOwnRoutine() = withApp { app ->
+        app.uses(club)
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            click("Club")
+            click("Small words")
+            click("Remove this step")
+            waitFor { app.settings.besideRoutines.single().items.size == 1 }
+            runBlocking { app.container.routines.putFirst(1) }
+            click("Undo")
+            waitFor { app.settings.routine.items.size == 2 }
+            assertEquals(club.items.map { it.step }, app.settings.routine.items.map { it.step })
+            assertEquals(own.items.map { it.step }, app.settings.besideRoutines.single().items.map { it.step })
         }
     }
 

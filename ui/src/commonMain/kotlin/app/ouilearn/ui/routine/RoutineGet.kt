@@ -66,6 +66,8 @@ import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.routine.SharedRoutine
 import app.ouilearn.core.text.withLineEnds
 import app.ouilearn.data.FormKind
+import app.ouilearn.data.freeNumber
+import app.ouilearn.data.goesBeside
 import app.ouilearn.data.ownRoutine
 import app.ouilearn.ui.DraftBar
 import app.ouilearn.ui.FormKeeper
@@ -95,6 +97,7 @@ import app.ouilearn.ui.components.fillPage
 import app.ouilearn.ui.components.fillsPage
 import app.ouilearn.ui.components.focusedWithKeyboard
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.pageFoot
 import app.ouilearn.ui.components.pageFootRoom
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.tabLeavesField
@@ -241,15 +244,16 @@ class RoutineMessage(message: String?) : ViewModel() {
  * A routine someone sent. With a [code], which came as a shared text, it is shown at once, and [received]
  * says that its whole message was handed over too, and [listed] that it is one of those on the page of
  * routines. Without one the learner pastes the message first.
- * [onDone] leaves once the routine is used or its steps are added, [onOpen] opens a week of one in weeks
- * that was kept, and [onText] opens a message that holds a text for Reading and no routine.
+ * [onDone] leaves once the routine is used or its steps are added, with the number of the routine in use
+ * that has them, [onOpen] opens a week of one in weeks that was kept, and [onText] opens a message that
+ * holds a text for Reading and no routine.
  */
 @Composable
 fun RoutineGetScreen(
     code: String?,
     onBack: () -> Unit,
-    onDone: () -> Unit,
-    onSaved: () -> Unit = onDone,
+    onDone: (beside: Int?) -> Unit,
+    onSaved: () -> Unit = { onDone(null) },
     received: Boolean = false,
     listed: Boolean = false,
     onOpen: (id: String, week: Int) -> Unit = { _, _ -> },
@@ -270,9 +274,9 @@ fun RoutineGetScreen(
         leave()
         onBack()
     }
-    val done = {
+    val done = { beside: Int? ->
         keeper.done()
-        onDone()
+        onDone(beside)
     }
     val saved = {
         keeper.done()
@@ -388,7 +392,7 @@ private fun PasteScreen(text: String, onText: (String) -> Unit, problem: StringR
 }
 
 @Composable
-private fun Preview(shared: SharedRoutine.Read, texts: Map<RoutineStep, OwnText>, missing: Int, sent: Boolean, vm: RoutineViewModel, onClose: () -> Unit, onDone: () -> Unit, onSaved: () -> Unit) {
+private fun Preview(shared: SharedRoutine.Read, texts: Map<RoutineStep, OwnText>, missing: Int, sent: Boolean, vm: RoutineViewModel, onClose: () -> Unit, onDone: (Int?) -> Unit, onSaved: () -> Unit) {
     val settings by vm.settings.collectAsStateWithLifecycle()
     val done by vm.done.collectAsStateWithLifecycle()
     val today by vm.today.collectAsStateWithLifecycle()
@@ -480,10 +484,13 @@ private fun Preview(shared: SharedRoutine.Read, texts: Map<RoutineStep, OwnText>
                             Panel(Modifier.fillMaxWidth()) { Text(stringResource(Res.string.routine_get_note), Modifier.padding(Spacing.l), style = MaterialTheme.typography.bodyMedium) }
                         }
                     }
+                    if (!same && !replaces && plan.items.isNotEmpty()) {
+                        if (s.goesBeside(plan)) ScrolledFullestDay(s, plan, finished) else ScrolledNote(stringResource(Res.string.routine_kept))
+                    }
                 }
             }
             if (!same && plan.items.isNotEmpty()) {
-                Column(Modifier.padding(start = Spacing.l, end = Spacing.l, top = Spacing.m, bottom = pageFootRoom), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                Column(Modifier.pageFoot().padding(start = Spacing.l, end = Spacing.l, top = Spacing.m, bottom = pageFootRoom), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
                     val adds = new > 0 && room > 0
                     val saves = saved == null && s.savedRoutines.size + s.besideRoutines.size < Routine.MAX_SAVED
                     UseButtons(
@@ -493,7 +500,7 @@ private fun Preview(shared: SharedRoutine.Read, texts: Map<RoutineStep, OwnText>
                                 {
                                     PaleButton(stringResource(Res.string.routine_add_to_mine)) {
                                         vm.addAll(plan, repeats, notes, texts)
-                                        onDone()
+                                        onDone(mine.beside)
                                     }
                                 }
                             },
@@ -508,7 +515,7 @@ private fun Preview(shared: SharedRoutine.Read, texts: Map<RoutineStep, OwnText>
                         ),
                     ) { beside ->
                         vm.use(plan, repeats, notes, texts, replaces, at = if (replaces) older else 0, beside = beside)
-                        onDone()
+                        onDone(if (beside) s.freeNumber else if (replaces) s.routinesInUse[older].beside else null)
                     }
                     if (new > room) Quiet(if (room > 0) pluralStringResource(Res.plurals.routine_room, room, room) else stringResource(Res.string.routine_full, Routine.MAX_ITEMS))
                 }

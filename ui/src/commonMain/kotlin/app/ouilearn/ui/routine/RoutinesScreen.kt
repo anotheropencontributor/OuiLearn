@@ -113,6 +113,7 @@ import app.ouilearn.ui.res.routine_week
 import app.ouilearn.ui.res.routines_full
 import app.ouilearn.ui.res.routines_in_use
 import app.ouilearn.ui.res.routines_more
+import app.ouilearn.ui.res.routines_most_mine
 import app.ouilearn.ui.res.routines_none
 import app.ouilearn.ui.res.routines_none_saved
 import app.ouilearn.ui.res.routines_note
@@ -221,7 +222,7 @@ private fun SeveralInUse(s: Settings, titles: Map<RoutineStep, String>, vm: Rout
             inUse.forEachIndexed { at, one -> OneInUse(one, at, titles, vm, columns, Modifier.fillMaxWidth(), { onOpen(one.beside) }) { onRename(one) } }
         }
     }
-    Quiet(stringResource(Res.string.routines_together, Routine.MAX_IN_USE), Modifier.padding(top = Spacing.m))
+    Quiet(stringResource(if (inUse.size < Routine.MAX_IN_USE) Res.string.routines_together else Res.string.routines_most_mine, Routine.MAX_IN_USE), Modifier.padding(top = Spacing.m))
 }
 
 /** One of several routines in use, the one [at] this place among them: a press opens it, and the menu puts it first, pauses, or renames it. */

@@ -65,6 +65,7 @@ import app.ouilearn.core.routine.isUnderWay
 import app.ouilearn.core.routine.numbersIn
 import app.ouilearn.core.routine.startingOn
 import app.ouilearn.data.ArrivingCourse
+import app.ouilearn.data.freeNumber
 import app.ouilearn.data.weekInUse
 import app.ouilearn.ui.components.ErrorButtons
 import app.ouilearn.ui.components.GroupHeading
@@ -120,7 +121,7 @@ internal fun ArrivingCourse.hasErrors(message: RoutineMessage): Boolean = read.e
  * it. [onOpen] opens a week of it once it is kept, with its ID.
  */
 @Composable
-internal fun CourseGet(message: RoutineMessage, got: ArrivingCourse, vm: RoutineViewModel, onClose: () -> Unit, onDone: () -> Unit, onSaved: () -> Unit, onOpen: (String, Int) -> Unit) {
+internal fun CourseGet(message: RoutineMessage, got: ArrivingCourse, vm: RoutineViewModel, onClose: () -> Unit, onDone: (Int?) -> Unit, onSaved: () -> Unit, onOpen: (String, Int) -> Unit) {
     val read = got.read
     if (!got.hasErrors(message)) {
         read.course?.let { course -> PageColumn(ReadableWidth) { CoursePreview(course, read.whole, got.texts, read.leftOut, vm, onClose, onDone, onSaved, onOpen) } }
@@ -216,7 +217,7 @@ private fun CoursePreview(
     leftOut: Map<Int, Int>,
     vm: RoutineViewModel,
     onClose: () -> Unit,
-    onDone: () -> Unit,
+    onDone: (Int?) -> Unit,
     onSaved: () -> Unit,
     onOpen: (String, Int) -> Unit,
 ) {
@@ -269,6 +270,7 @@ private fun CoursePreview(
                 DatesChoice(options, if (dates in options) dates else Dates.Its, day, Modifier.padding(top = Spacing.m)) { dates = it }
                 Weeks(course, day, inUse, Modifier.padding(top = Spacing.m), leftOut, onOpen = open)
                 if (!same) ScrolledNote(stringResource(Res.string.routine_weeks_stay))
+                if (next != null) ScrolledFullestDay(s, next.toUse(sent.name, onto?.id.orEmpty()), done.orEmpty())
                 Column(Modifier.padding(top = Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
                     if (texts.isNotEmpty()) Quiet(pluralStringResource(Res.plurals.routine_texts_come, texts.size, texts.size))
                     if (same) {
@@ -296,7 +298,7 @@ private fun CoursePreview(
                         if (!pressed) {
                             pressed = true
                             vm.useSent(sent, texts, onto?.id, next.number, notes, beside)
-                            onDone()
+                            onDone(if (beside) s.freeNumber else used?.beside)
                         }
                     } else {
                         later()

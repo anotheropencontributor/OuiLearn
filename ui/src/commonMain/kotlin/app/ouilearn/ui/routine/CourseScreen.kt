@@ -290,6 +290,7 @@ private fun WeeksPage(
     EndsMoving(moving) { onMoving(false) }
     PageScaffold(topBar = { BackBar(stringResource(Res.string.routine_screen_title), onBack) { CourseActions(kept, null, vm, naming, open.share) } }) { padding ->
         val scroll = rememberScrollState()
+        val done by vm.done.collectAsStateWithLifecycle()
         Column(Modifier.padding(padding).fillMaxSize()) {
             ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.weight(1f).fillMaxWidth()) {
                 Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl)) {
@@ -301,6 +302,7 @@ private fun WeeksPage(
                     WeeksToOpen(kept.course, today, at.inUse, unfinishedIn(kept.course, at.inUse, vm), scroll, s.haptics, stays.takeIf { moving }, shown = null, open.week)
                     AddWeek(kept.course) { (if (moving) stays else changes).add(kept.course.weeks.last().number, false) }
                     ScrolledNote(stringResource(Res.string.routine_weeks_stay))
+                    at.next?.takeIf { it.items.isNotEmpty() }?.let { ScrolledFullestDay(s, it.toUse(kept.course.name, kept.id), done.orEmpty()) }
                 }
             }
             val next = at.next
@@ -427,6 +429,7 @@ private fun WeekPage(id: String, number: Int, onBack: () -> Unit, open: CourseLi
                     WeekSteps(routineViewModel(WeekOf(id, number)), dated = week.start != null, shown = null, removed = week.takeIf { removed != null }?.routine(kept.course.name), onStep = { open.step(number, it) }, onAdd = { open.add(number) })
                     ShareProgressIn(kept, number, s, vm, open.progress, Modifier.padding(top = Spacing.s))
                     ScrolledNote(stringResource(Res.string.routine_week_changes))
+                    if (week.items.isNotEmpty()) ScrolledFullestDay(s, week.toUse(kept.course.name, kept.id), vm.done.collectAsStateWithLifecycle().value.orEmpty())
                 }
             }
             Foot {

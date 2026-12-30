@@ -781,7 +781,7 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
             RoutineGetScreen(
                 route.code,
                 onBack = { nav.close() },
-                onDone = { if (shared) nav.replace(RoutineRoute()) else nav.close() },
+                onDone = { if (shared) nav.replace(RoutineRoute(it)) else nav.close() },
                 onSaved = { if (shared) nav.replace(RoutinesRoute) else nav.close() },
                 received = route.received,
                 listed = route.listed,

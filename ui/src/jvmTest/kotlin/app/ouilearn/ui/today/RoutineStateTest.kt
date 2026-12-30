@@ -175,6 +175,9 @@ class RoutineStateTest {
         // Day 0 is a Thursday.
         val own = Routine(items = listOf(cards, verbs), days = setOf(1))
         assertEquals(listOf<String?>("French 102"), assertIs<RoutineState.StepsLeft>(routineState(several(own, Routine(name = "French 102", items = listOf(gender))))).whose!!.names)
+        // Two of three ask for something, so “both” would be wrong.
+        val three = several(own, Routine(name = "French 102", items = listOf(gender))).let { it.copy(inUse = it.inUse + it.inUse.last()) }
+        assertEquals(2 to 3, assertIs<RoutineState.StepsLeft>(routineState(three)).whose!!.let { it.names.size to it.inUse })
         assertEquals(RoutineState.NoSteps(cards = false, verbs.step, 1), routineState(several(own, Routine(name = "French 102", items = listOf(gender), days = setOf(2)))))
     }
 

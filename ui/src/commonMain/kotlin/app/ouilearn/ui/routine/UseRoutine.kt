@@ -107,11 +107,21 @@ internal fun UseButtons(
         joins && s.routinesInUse.size >= Routine.MAX_IN_USE -> Quiet(stringResource(Res.string.routines_most, Routine.MAX_IN_USE), align = align)
         !room -> Quiet(stringResource(Res.string.routines_full, Routine.MAX_SAVED), align = align)
         else -> {
-            val line = if (!joins) note else fullestDay(s.routinesInUse + plan, done).let { pluralStringResource(Res.plurals.routines_fullest_day, it, it) }
+            val line = if (joins) fullestDayText(s, plan, done) else note
             if (line != null) if (fill) FootNote(line) else Quiet(line)
         }
     }
 }
+
+/** What [UseButtons] says of a [plan] that goes beside others, where a page scrolls in very large text and the buttons leave it out. */
+@Composable
+internal fun ScrolledFullestDay(s: Settings, plan: Routine, done: Set<RoutineStep>) {
+    if (s.goesBeside(plan) && s.routinesInUse.size < Routine.MAX_IN_USE) ScrolledNote(fullestDayText(s, plan, done))
+}
+
+@Composable
+private fun fullestDayText(s: Settings, plan: Routine, done: Set<RoutineStep>): String =
+    fullestDay(s.routinesInUse + plan, done).let { pluralStringResource(Res.plurals.routines_fullest_day, it, it) }
 
 /** [whole], or [ofWeek] with the number of the [week], and the [name] of the routine in use where they have one. */
 @Composable

@@ -2762,6 +2762,7 @@
     <string name="routines_enabled">Show my routines</string>
     <string name="routines_together">You can use up to %1$d routines at once. What you do for one counts for the others too.</string>
     <string name="routines_most">You’re using %1$d routines, the most there can be. Pause one in My routines to use this one.</string>
+    <string name="routines_most_mine">You’re using %1$d routines, the most there can be. Pause one to use another.</string>
     <string name="routines_none_saved">None yet. A routine you pause is kept here.</string>
     <string name="routine_pause">Pause</string>
     <string name="routine_paused">Paused, and kept in My routines</string>
@@ -2779,8 +2780,8 @@
     <string name="routine_use_week_instead">Use week %1$d instead of “%2$s”</string>
     <string name="routine_use_week_instead_own">Use week %1$d instead of your routine</string>
     <plurals name="routines_fullest_day">
-        <item quantity="one">Side by side, your fullest day has %1$d step besides flashcards.</item>
-        <item quantity="other">Side by side, your fullest day has %1$d steps besides flashcards.</item>
+        <item quantity="one">With all of them, your fullest day has %1$d step, not counting flashcards.</item>
+        <item quantity="other">With all of them, your fullest day has %1$d steps, not counting flashcards.</item>
     </plurals>
     <string name="routine_ready_verbs">Verbs every day</string>
     <string name="routine_ready_texts">Three texts a week</string>

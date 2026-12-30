@@ -2836,12 +2836,13 @@
     <string name="routines_enabled">Afficher mes routines</string>
     <string name="routines_together">Vous pouvez utiliser jusqu’à %1$d routines à la fois. Ce que vous faites pour l’une compte aussi pour les autres.</string>
     <string name="routines_most">Vous utilisez %1$d routines, le maximum. Mettez-en une en pause dans Mes routines pour utiliser celle-ci.</string>
+    <string name="routines_most_mine">Vous utilisez %1$d routines, le maximum. Mettez-en une en pause pour en utiliser une autre.</string>
     <string name="routines_none_saved">Aucune pour l’instant. Une routine mise en pause est gardée ici.</string>
     <string name="routine_pause">Mettre en pause</string>
     <string name="routine_paused">En pause, et gardée dans Mes routines</string>
     <string name="routine_put_first">Mettre en premier</string>
     <string name="routine_put_away">Ranger</string>
-    <string name="routine_used_beside">Maintenant utilisée</string>
+    <string name="routine_used_beside">Utilisée dès maintenant</string>
     <string name="routine_use_beside">L’utiliser en plus de «\u00a0%1$s\u00a0»</string>
     <string name="routine_use_beside_own">L’utiliser en plus de votre routine</string>
     <string name="routine_use_beside_others">L’utiliser en plus de vos routines</string>
@@ -2853,9 +2854,9 @@
     <string name="routine_use_week_instead">Utiliser la semaine %1$d à la place de «\u00a0%2$s\u00a0»</string>
     <string name="routine_use_week_instead_own">Utiliser la semaine %1$d à la place de votre routine</string>
     <plurals name="routines_fullest_day">
-        <item quantity="one">Avec toutes ces routines, votre journée la plus chargée a %1$d étape, sans compter les cartes.</item>
-        <item quantity="many">Avec toutes ces routines, votre journée la plus chargée a %1$d étapes, sans compter les cartes.</item>
-        <item quantity="other">Avec toutes ces routines, votre journée la plus chargée a %1$d étapes, sans compter les cartes.</item>
+        <item quantity="one">Avec toutes ces routines, votre journée la plus chargée comporte %1$d étape, sans compter les cartes.</item>
+        <item quantity="many">Avec toutes ces routines, votre journée la plus chargée comporte %1$d étapes, sans compter les cartes.</item>
+        <item quantity="other">Avec toutes ces routines, votre journée la plus chargée comporte %1$d étapes, sans compter les cartes.</item>
     </plurals>
     <string name="routine_ready_verbs">Des verbes tous les jours</string>
     <string name="routine_ready_texts">Trois textes par semaine</string>

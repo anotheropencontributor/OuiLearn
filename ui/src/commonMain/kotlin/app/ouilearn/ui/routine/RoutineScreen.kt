@@ -32,6 +32,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardActions
@@ -94,6 +95,7 @@ import app.ouilearn.data.KeptCourse
 import app.ouilearn.data.Settings
 import app.ouilearn.data.usedAs
 import app.ouilearn.ui.components.BarButton
+import app.ouilearn.ui.components.CHIP_GAP
 import app.ouilearn.ui.components.Chevron
 import app.ouilearn.ui.components.ChipRows
 import app.ouilearn.ui.components.ChoiceChip
@@ -159,6 +161,7 @@ import app.ouilearn.ui.res.routine_named_done
 import app.ouilearn.ui.res.routine_named_done_week
 import app.ouilearn.ui.res.routine_off
 import app.ouilearn.ui.res.routine_paste
+import app.ouilearn.ui.res.routine_pause
 import app.ouilearn.ui.res.routine_reminder_at
 import app.ouilearn.ui.res.routine_reminder_days
 import app.ouilearn.ui.res.routine_reminder_every
@@ -240,7 +243,7 @@ fun RoutineScreen(onBack: () -> Unit, open: RoutineLinks, number: Int? = null, s
                                 Tip(share) { IconButton(onClick = { open.share(shown) }) { Icon(Icons.Outlined.Share, contentDescription = share) } }
                             }
                         }
-                        settings?.let { RoutineMenu(it, vm, open.paste) }
+                        settings?.let { RoutineMenu(it, vm, open.paste, several = own?.besideRoutines.orEmpty().isNotEmpty()) }
                     }
                 },
                 snackbarHost = { MessageHost(snackbar) },
@@ -367,7 +370,7 @@ private fun RoutineBody(s: Settings, vm: RoutineViewModel, open: RoutineLinks, p
     }
 }
 
-/** The routines in use, to choose which one the page shows. Names that don't fit in a line on a phone are cut short, so that they take only one. */
+/** The routines in use, to choose which one the page shows. On a phone a long name is cut short at half of the width, so that a short one beside it stays whole. */
 @Composable
 private fun RoutineChips(inUse: List<Routine>, shown: Int?, onChoose: (Int?) -> Unit) {
     val own = stringResource(Res.string.routine_title)
@@ -377,12 +380,12 @@ private fun RoutineChips(inUse: List<Routine>, shown: Int?, onChoose: (Int?) -> 
     val chip = @Composable { at: Int, modifier: Modifier, lines: Int ->
         ChoiceChip(inUse[at].beside == shown, { onChoose(inUse[at].beside) }, { Text(names[at], maxLines = lines, overflow = TextOverflow.Ellipsis) }, modifier, tick = wide)
     }
-    if (wide || largeText() || names.sumOf { it.length } <= SHORT_NAMES) ChipRows(within) { names.indices.forEach { chip(it, Modifier, 2) } }
-    else Row(within, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) { names.indices.forEach { chip(it, Modifier.weight(1f, fill = false), 1) } }
+    if (wide || largeText()) ChipRows(within) { names.indices.forEach { chip(it, Modifier, 2) } }
+    else BoxWithConstraints(within) {
+        val half = (maxWidth - CHIP_GAP) / 2
+        ChipRows { names.indices.forEach { chip(it, Modifier.widthIn(max = half), 1) } }
+    }
 }
-
-/** About as many letters as the chips have room for in one line of a phone. */
-private const val SHORT_NAMES = 27
 
 /** Which [others] in use ask for [step] too, so that it is clear why a step is done already. */
 @Composable
@@ -453,13 +456,15 @@ internal fun InUsePanel(content: @Composable RowScope.() -> Unit) {
     }
 }
 
-/** **Rename** and **Paste a routine**, in the bar. */
+/** **Rename**, **Pause** for one of [several] in use, and **Paste a routine**, in the bar. */
 @Composable
-private fun RoutineMenu(s: Settings, vm: RoutineViewModel, onPaste: () -> Unit) {
+private fun RoutineMenu(s: Settings, vm: RoutineViewModel, onPaste: () -> Unit, several: Boolean) {
+    val notes = LocalOpenNotes.current
     var naming by rememberSaveable { mutableStateOf(false) }
     MoreButton(
-        listOf(
+        listOfNotNull(
             MenuItem(stringResource(Res.string.routine_rename), "pencil") { naming = true },
+            if (several) MenuItem(stringResource(Res.string.routine_pause), "pause") { vm.pause(s.routine, notes) } else null,
             MenuItem(stringResource(Res.string.routine_paste), "doc.on.clipboard", onPaste),
         ),
     )

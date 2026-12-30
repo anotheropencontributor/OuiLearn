@@ -53,6 +53,7 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - The end of a session also lists the words you knew that were asked in a new direction, so every new card has its name there.
 - On a noun's page and study card, the nouns under **Synonyms** and **Opposites** have their article: « un grand » has the opposite « un petit / une petite ». **Nouns with their article** in Settings turns it off here too.
 - « Madame » and « mademoiselle » are shown without « une ».
+- **Easier word** and **I know it** no longer sit tight against the word below them.
 - In an English interface, « soutenu », « courant », « familier », and « populaire » have a short English word beside them.
 - A topic's free practice shows a word you haven't met in French first, as your daily cards do. So does **Practise these** on a list, which now shuffles the words.
 - A word is asked in only one direction a day, and that now holds after you change **Card direction** during the day as well.

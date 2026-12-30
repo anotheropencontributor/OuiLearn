@@ -134,7 +134,6 @@ import app.ouilearn.ui.res.mistakes_correct
 import app.ouilearn.ui.res.mistakes_incorrect
 import app.ouilearn.ui.res.mistakes_type_here
 import app.ouilearn.ui.res.mistakes_you_answered
-import app.ouilearn.ui.res.words_comes_back
 import app.ouilearn.ui.res.phrase_results_all_right
 import app.ouilearn.ui.res.places_also
 import app.ouilearn.ui.res.places_city
@@ -158,13 +157,13 @@ import app.ouilearn.ui.res.places_why_masculine_e
 import app.ouilearn.ui.res.places_why_plural
 import app.ouilearn.ui.res.places_why_vowel
 import app.ouilearn.ui.res.report_title_question
-import app.ouilearn.ui.res.round_comes_back_here
 import app.ouilearn.ui.res.round_first_try
 import app.ouilearn.ui.res.round_question_of
 import app.ouilearn.ui.res.small_words_title
 import app.ouilearn.ui.res.word_add
 import app.ouilearn.ui.res.words_among
 import app.ouilearn.ui.res.words_choose_instead
+import app.ouilearn.ui.res.words_comes_back
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
 import kotlin.random.Random
@@ -267,6 +266,7 @@ fun SmallWordsDrillScreen(
             padding,
             overview = if (turns.done) null else { { RoundStatus(endless, correct, answered, turns) } },
             halves = true,
+            pairs = turns.done,
         ) {
             val current = turns.current
             if (current == null) {
@@ -294,7 +294,7 @@ fun SmallWordsDrillScreen(
                 val index = turns.index
                 val question = questions[current]
                 val key = "${rounds.number}-$index"
-                val rule = question.rule?.let { RuleLink(stringResource(Res.string.mistake_rule), stringResource(Res.string.round_comes_back_here)) { onOpenLink(it) } }
+                val rule = question.rule?.let { RuleLink(stringResource(Res.string.mistake_rule)) { onOpenLink(it) } }
                 val onAnswered = { right: Boolean, said: String? ->
                     if (!turns.isRepeat) {
                         if (!right) wrong = wrong + (current to said)

@@ -117,6 +117,11 @@ Your progress stays as it is.
 - You can add Small words to your tiles on Today.
 - Sentences you missed can be pinned to **My notes** at the end of a round.
 
+### Trainers
+
+- In a wide window, the explanation of an answer comes right under the question, and the sentences you missed stand in two columns at the end of a round.
+- The first page of each trainer says less on its card. Conjugation names the tenses and the level they are recommended for.
+
 ### Expressions, constructions, and linking words
 
 - From B1, the gaps in **Expressions**, **Constructions**, and **Linking words** start typed. They used to start typed from B2. If you chose how to answer them, or saved a routine step with its own settings, that stays.

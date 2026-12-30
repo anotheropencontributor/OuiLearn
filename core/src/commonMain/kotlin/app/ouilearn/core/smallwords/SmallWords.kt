@@ -350,13 +350,22 @@ class SmallWords(private val file: SmallWordsFile, private val places: List<Plac
         else written[group].orEmpty().count { it is SmallWordQuestion.OfSentence && whole(it.answer) == word } >= ENOUGH
     }
 
-    /** The sentence of [day] for a learner at [level], from the groups up to that level. */
-    fun ofTheDay(level: Level, day: Long): SmallWordQuestion? = round(WordGroup.upTo(level).map(::WordChoice), level, 1, Random(day)).firstOrNull()
+    /** The sentences of [day] for a learner at [level], from one of the groups up to that level and each with another word: « du beurre », « de l’ail ». */
+    fun ofTheDay(level: Level, day: Long, count: Int = 1): List<SmallWordQuestion> {
+        val random = Random(day)
+        val first = round(WordGroup.upTo(level).map(::WordChoice), level, 1, random).firstOrNull() ?: return emptyList()
+        val others = round(listOf(WordChoice(first.group)), level, SENTENCES, random).filter { it.sentence != first.sentence }
+        fun word(question: SmallWordQuestion) = (question as? SmallWordQuestion.Gap)?.let { whole(it.answer) }
+        return (listOf(first) + others.sortedBy { word(it) == word(first) }).distinctBy { it.sentence }.take(count)
+    }
 
     companion object {
         private val json = Json { ignoreUnknownKeys = true }
 
         fun parse(text: String): SmallWordsFile = json.decodeFromString(SmallWordsFile.serializer(), text)
+
+        /** Enough sentences of a group for one of them to have another word. */
+        private const val SENTENCES = 12
 
         /** How often a group asks for a word before the word's page names it. */
         private const val ENOUGH = 3

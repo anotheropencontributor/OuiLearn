@@ -96,7 +96,6 @@ import app.ouilearn.ui.res.mistakes_you_answered
 import app.ouilearn.ui.res.phrase_comes_back
 import app.ouilearn.ui.res.phrase_results_all_right
 import app.ouilearn.ui.res.report_title_question
-import app.ouilearn.ui.res.round_comes_back_here
 import app.ouilearn.ui.res.round_first_try
 import app.ouilearn.ui.res.round_question_of
 import app.ouilearn.ui.theme.ExampleStyle
@@ -159,6 +158,7 @@ fun DrillScreen(mistakeId: String?, onBack: () -> Unit, onOpenMistake: (String) 
                 RoundOverview(stringResource(Res.string.round_question_of, turns.index + 1, turns.length), progress = turns.index.toFloat() / turns.length)
             } },
             halves = true,
+            pairs = turns.done,
         ) {
             val question = turns.current
             if (question == null) {
@@ -192,7 +192,6 @@ fun DrillScreen(mistakeId: String?, onBack: () -> Unit, onOpenMistake: (String) 
                     repeat = turns.isRepeat,
                     rule = RuleLink(
                         stringResource(if (taught?.contains(mistake.id) == false) Res.string.mistake_rule else Res.string.mistake_rule_lesson),
-                        stringResource(Res.string.round_comes_back_here),
                     ) { onOpenMistake(mistake.id) },
                     onAnswered = { correct, answered ->
                         if (!correct && !turns.isRepeat) given = given + (question to answered)

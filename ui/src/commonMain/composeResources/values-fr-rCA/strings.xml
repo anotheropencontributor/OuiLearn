@@ -43,7 +43,6 @@
     <string name="gender_ending_prompt">Cette terminaison est-elle masculine ou féminine?</string>
     <string name="gender_double_question">Quel genre donne ce sens?</string>
     <string name="gender_question">Masculin ou féminin?</string>
-    <string name="words_tout_rule">Tout s’accorde avec son nom : tout le gâteau, toute la nuit, tous les jours, toutes les deux heures. Le s de tous ne s’entend pas dans ce cas, ni dans tous les deux. Il se prononce quand tous représente à lui seul des personnes ou des choses : ils sont tous là. Employé seul, tout désigne l’ensemble des choses : j’ai tout compris. Il peut aussi vouloir dire « très »; il ne s’accorde alors que devant un mot féminin qui commence par un son de consonne : toute seule, mais tout étonnée.</string>
     <string name="places_what">Que pratiquer?</string>
     <string name="places_how_many">Combien de questions?</string>
     <string name="places_question">Quel mot manque-t-il?</string>

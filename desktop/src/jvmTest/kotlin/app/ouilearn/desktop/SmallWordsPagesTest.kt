@@ -54,6 +54,7 @@ import app.ouilearn.data.TrainerResult
 import app.ouilearn.ui.components.KeyHandlers
 import app.ouilearn.ui.components.LocalKeyHandlers
 import app.ouilearn.ui.components.LocalPageKeys
+import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.PageKeys
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.notes.OpenNotes
@@ -205,7 +206,7 @@ class SmallWordsPagesTest : RoundTests() {
         val started = ArrayList<Pair<String?, Boolean>>()
         runBlocking { container.settings.update { it.copy(startLevel = Level.A1) } }
         play({ SmallWordsScreen(onBack = {}, onPractise = { words, endless -> started += words to endless }, onOpenLink = {}) }, height = 4000) {
-            waitUntil(timeoutMillis = 60_000) { texts().any { it.replace('\u00A0', ' ') == "En or au · Du or de · Me, te, se · Ce, cet, cette" } && shows("The groups for A1") }
+            waitUntil(timeoutMillis = 60_000) { texts().any { it.replace('\u00A0', ' ') == "En or au · Du or de · Me, te, se · Ce, cet, cette" } && shows("Recommended for A1") }
             press("All 16")
             waitForIdle()
             press("Lequel")
@@ -217,7 +218,7 @@ class SmallWordsPagesTest : RoundTests() {
             press("Tick all the groups")
             waitForIdle()
             assertEquals(WordGroup.entries.toSet(), container.smallWordsSetup.practice.value?.groups)
-            press("Use the groups for A1")
+            press("Use the groups recommended for A1")
             waitForIdle()
             listOf("Du or de", "Me, te, se", "Ce, cet, cette", "En or au").forEach { press(it); waitForIdle() }
             // The last one stays ticked.
@@ -227,6 +228,21 @@ class SmallWordsPagesTest : RoundTests() {
             press("Start practising")
             assertEquals(null to true, started.last())
             assertEquals(SmallWordsPractice(setOf(WordGroup.CountriesIn), endless = true), container.smallWordsSetup.practice.value)
+        }
+    }
+
+    @Test
+    fun aWideWindowHasEveryGroupAndItsRuleBesideIt() {
+        val started = ArrayList<String?>()
+        play({ CompositionLocalProvider(LocalWideLayout provides true) { SmallWordsScreen(onBack = {}, onPractise = { words, _ -> started += words }, onOpenLink = {}) } }, width = 1440, height = 900) {
+            waitUntil(timeoutMillis = 60_000) { shows("Ce qui or ce que") }
+            assertTrue(!shows("All 16") && !shows("How each one works"), "${texts()}")
+            onNodeWithContentDescription("How Quel, quelle works").performClick()
+            waitUntil(timeoutMillis = 30_000) { shows("quelles villes") }
+            press("Practise these words")
+            waitForIdle()
+            assertEquals(listOf<String?>("quel"), started)
+            assertTrue(!shows("quelles villes"), "${texts()}")
         }
     }
 

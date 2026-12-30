@@ -111,7 +111,6 @@ import app.ouilearn.ui.components.TrainerLayout
 import app.ouilearn.ui.components.TrainerPage
 import app.ouilearn.ui.components.WindowSize
 import app.ouilearn.ui.components.appContainer
-import app.ouilearn.ui.components.choiceLabel
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
@@ -334,7 +333,6 @@ fun GenderScreen(
                 card = {
                     TrainerCard(
                         practiceName(practice), listOf(practiceHelp(practice)),
-                        choiceLabel(practised),
                         onStart = startChosen,
                         onChange = { changing = true },
                         result = s.trainerResults[Trainer.Gender],

@@ -95,7 +95,6 @@ import app.ouilearn.ui.components.TrainerCard
 import app.ouilearn.ui.components.TrainerChoice
 import app.ouilearn.ui.components.TrainerChoices
 import app.ouilearn.ui.components.appContainer
-import app.ouilearn.ui.components.choiceLabel
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.keyAtTop
@@ -224,7 +223,6 @@ private fun MistakesTop(settings: Settings?, columns: Int, onPractiseMix: () -> 
         TrainerCard(
             pluralStringResource(Res.plurals.mistakes_card, MIX_SIZE, MIX_SIZE),
             listOf(stringResource(Res.string.mistakes_card_line)),
-            choiceLabel(practised = false),
             onStart = onPractiseMix,
             onChange = null,
             result = settings?.trainerResults?.get(Trainer.Mistakes),

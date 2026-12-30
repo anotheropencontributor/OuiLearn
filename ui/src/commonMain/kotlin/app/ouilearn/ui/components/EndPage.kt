@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -60,6 +61,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
@@ -144,9 +146,10 @@ private fun BoxWithConstraintsScope.EndColumn(foot: @Composable ColumnScope.() -
     var page by remember { mutableIntStateOf(0) }
     var footHeight by remember { mutableIntStateOf(0) }
     val scrollsAlong = footHeight > page * MOST_FOOT
-    val end = @Composable {
+    val end: @Composable ColumnScope.() -> Unit = {
         Column(
-            Modifier.fillMaxWidth().onSizeChanged { footHeight = it.height }.padding(start = 20.dp, end = 20.dp, top = Spacing.m, bottom = Spacing.xl),
+            // Buttons across a page of two columns would be too wide to take in at once.
+            Modifier.align(Alignment.CenterHorizontally).widthIn(max = FocusWidth * readingScale()).fillMaxWidth().onSizeChanged { footHeight = it.height }.padding(start = 20.dp, end = 20.dp, top = Spacing.m, bottom = Spacing.xl),
             verticalArrangement = Arrangement.spacedBy(Spacing.m),
             content = foot,
         )
@@ -286,29 +289,67 @@ class MissedSentence(
     val onRule: (() -> Unit)? = null,
 )
 
-/** [sentences] on a yellow panel each, those put right after the others. */
+/** [sentences] on a yellow panel each, those put right after the others. A page with room for it has them two by two. */
 @Composable
 fun MissedSentences(sentences: List<MissedSentence>, onListen: (String) -> Unit) {
     if (sentences.isEmpty()) return
     EndHeading(missedHeading(sentences.size))
-    sentences.sortedBy { it.putRight }.forEach { missed ->
-        NotePanel(french = { Text(missed.french) }, onListen = missed.spoken?.let { { onListen(it) } }, pin = pin(missed)) {
-            missed.reason?.let { Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-            Text(
-                if (missed.answered == null) stringResource(Res.string.asked_for_answer) else stringResource(Res.string.mistakes_you_answered, missed.answered),
-                style = MaterialTheme.typography.bodySmall,
-            )
-            if (missed.putRight) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                    Icon(Icons.Outlined.Check, contentDescription = null, modifier = Modifier.size(16.dp))
-                    Text(stringResource(Res.string.missed_put_right), style = MaterialTheme.typography.bodySmall)
+    val sorted = sentences.sortedBy { it.putRight }
+    BoxWithConstraints {
+        val across = if (LocalWideLayout.current && maxWidth >= MISSED_WIDTH * 2 * readingScale() && sorted.size > 1) 2 else 1
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+            sorted.chunked(across).forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
+                    row.forEach { Missed(it, onListen, Modifier.weight(1f)) }
+                    repeat(across - row.size) { Spacer(Modifier.weight(1f)) }
                 }
-            }
-            missed.onRule?.let { open ->
-                TextButton(onClick = open, contentPadding = PaddingValues(0.dp), modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.mistake_rule)) }
             }
         }
     }
+}
+
+/** The narrowest a missed sentence gets beside another. */
+private val MISSED_WIDTH = 360.dp
+
+@Composable
+private fun Missed(missed: MissedSentence, onListen: (String) -> Unit, modifier: Modifier) {
+    NotePanel(french = { Text(missed.french) }, modifier = modifier, onListen = missed.spoken?.let { { onListen(it) } }, pin = pin(missed)) {
+        missed.reason?.let { Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        val answer = @Composable {
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                Text(
+                    if (missed.answered == null) stringResource(Res.string.asked_for_answer) else stringResource(Res.string.mistakes_you_answered, missed.answered),
+                    style = MaterialTheme.typography.bodySmall,
+                )
+                if (missed.putRight) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                        Icon(Icons.Outlined.Check, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Text(stringResource(Res.string.missed_put_right), style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+            }
+        }
+        val open = missed.onRule
+        if (open == null) answer() else {
+            EndOrUnder(
+                end = { TextButton(onClick = open, contentPadding = PaddingValues(horizontal = Spacing.s), modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.mistake_rule)) } },
+                // The room over and under the words of a button counts as the panel's own.
+                modifier = Modifier.fillMaxWidth().bleedDown(BUTTON_ROOM),
+                under = 0.dp,
+                oneLine = true,
+                reach = Spacing.s,
+                main = answer,
+            )
+        }
+    }
+}
+
+private val BUTTON_ROOM = 14.dp
+
+/** Takes [by] less room at the top and at the bottom than it needs. */
+private fun Modifier.bleedDown(by: Dp): Modifier = layout { measurable, constraints ->
+    val placeable = measurable.measure(constraints.copy(minHeight = 0))
+    layout(placeable.width, (placeable.height - 2 * by.roundToPx()).coerceAtLeast(0)) { placeable.place(0, -by.roundToPx()) }
 }
 
 private fun pin(missed: MissedSentence): (@Composable () -> Unit)? {

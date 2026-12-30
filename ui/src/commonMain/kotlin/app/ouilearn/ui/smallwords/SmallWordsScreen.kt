@@ -12,13 +12,21 @@
 package app.ouilearn.ui.smallwords
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -54,10 +62,12 @@ import app.ouilearn.data.Settings
 import app.ouilearn.data.SmallWordsPractice
 import app.ouilearn.data.Trainer
 import app.ouilearn.ui.components.AppLink
+import app.ouilearn.ui.components.AppSheet
 import app.ouilearn.ui.components.CentredColumn
 import app.ouilearn.ui.components.CheckRow
 import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.ExampleTile
+import app.ouilearn.ui.components.ExampleTileGrid
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.FlowColumns
 import app.ouilearn.ui.components.FoldRow
@@ -66,27 +76,33 @@ import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.LinkChips
 import app.ouilearn.ui.components.LinkKind
+import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.NotePanel
 import app.ouilearn.ui.components.NotePanelToCome
-import app.ouilearn.ui.components.OneAtATime
 import app.ouilearn.ui.components.OptionRow
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.RewardsButton
+import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.SetupPage
 import app.ouilearn.ui.components.SetupTitle
+import app.ouilearn.ui.components.SheetTitle
+import app.ouilearn.ui.components.TileAbout
 import app.ouilearn.ui.components.TrainerCard
 import app.ouilearn.ui.components.TrainerColumn
 import app.ouilearn.ui.components.TrainerHeading
 import app.ouilearn.ui.components.TrainerLayout
 import app.ouilearn.ui.components.TrainerPage
 import app.ouilearn.ui.components.appContainer
-import app.ouilearn.ui.components.choiceLabel
 import app.ouilearn.ui.components.detailLine
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.keepsScrollArrowOff
+import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readWhole
+import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.saidInFrench
+import app.ouilearn.ui.components.sheetEnd
 import app.ouilearn.ui.components.shownTitle
 import app.ouilearn.ui.components.studyToday
 import app.ouilearn.ui.frenchUi
@@ -96,6 +112,7 @@ import app.ouilearn.ui.platform.BackHandler
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.conj_all_tenses
 import app.ouilearn.ui.res.conj_answer_title
+import app.ouilearn.ui.res.conj_fewer_tenses
 import app.ouilearn.ui.res.gender_mode_infinite
 import app.ouilearn.ui.res.places_cities
 import app.ouilearn.ui.res.places_cities_body
@@ -114,17 +131,17 @@ import app.ouilearn.ui.res.places_two_ways
 import app.ouilearn.ui.res.places_two_ways_body
 import app.ouilearn.ui.res.places_what
 import app.ouilearn.ui.res.small_words_title
+import app.ouilearn.ui.res.trainer_recommended
 import app.ouilearn.ui.res.words_all
-import app.ouilearn.ui.res.words_all_line
 import app.ouilearn.ui.res.words_answer_choose
 import app.ouilearn.ui.res.words_answer_choose_help
 import app.ouilearn.ui.res.words_answer_typing
 import app.ouilearn.ui.res.words_answer_typing_help
-import app.ouilearn.ui.res.words_for_level
 import app.ouilearn.ui.res.words_mixed
 import app.ouilearn.ui.res.words_or_one
+import app.ouilearn.ui.res.words_practise
+import app.ouilearn.ui.res.words_rule_of
 import app.ouilearn.ui.res.words_rules
-import app.ouilearn.ui.res.words_today
 import app.ouilearn.ui.res.words_use_level
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
@@ -154,6 +171,9 @@ fun SmallWordsScreen(onBack: () -> Unit, onPractise: (words: String?, endless: B
     val practice = chosen ?: SmallWordsPractice()
     var changing by rememberSaveable { mutableStateOf(false) }
     var allGroups by rememberSaveable { mutableStateOf(false) }
+    var explained by rememberSaveable { mutableStateOf<WordGroup?>(null) }
+    // A phone has no room for a button in each tile, so there the rules are a list of their own.
+    val wide = LocalWideLayout.current
     val startChosen = {
         container.smallWordsSetup.choose(practice)
         onPractise(null, practice.endless)
@@ -185,41 +205,55 @@ fun SmallWordsScreen(onBack: () -> Unit, onPractise: (words: String?, endless: B
                     TrainerCard(
                         if (groups.size <= NAMED) groups.map { unbroken(stringResource(it.title)) }.joinToString("\u00A0· ") else stringResource(Res.string.words_mixed, groups.size),
                         listOfNotNull(
-                            stringResource(Res.string.words_for_level, s.startLevel.name).takeIf { groups == WordGroup.startingAt(s.startLevel) },
+                            stringResource(Res.string.trainer_recommended, s.startLevel.name).takeIf { groups == WordGroup.startingAt(s.startLevel) },
                             detailLine(typing, lengthName(practice.endless).replaceFirstChar(Char::lowercase)),
                         ),
-                        choiceLabel(chosen != null),
                         onStart = startChosen,
                         onChange = { changing = true },
                         result = s.trainerResults[Trainer.SmallWords],
+                        more = { AddToDay(TodayTile.SmallWords, RoutineKind.SmallWords) },
                     )
-                    AddToDay(TodayTile.SmallWords, RoutineKind.SmallWords, Modifier.padding(top = Spacing.xs))
                 },
+                across = true,
                 choices = { layout ->
                     val order = remember(s.startLevel) { WordGroup.order(s.startLevel) }
-                    OneAtATime(
-                        stringResource(Res.string.words_or_one),
-                        order.map { group ->
+                    val shown = if (wide || allGroups) order else order.take(ON_A_PHONE)
+                    val all = if (allGroups) stringResource(Res.string.conj_fewer_tenses) else stringResource(Res.string.conj_all_tenses, order.size)
+                    TrainerHeading(stringResource(Res.string.words_or_one), all.takeUnless { wide }, top = Spacing.m) { allGroups = !allGroups }
+                    ExampleTileGrid(
+                        shown.map { group ->
                             val (french, english) = group.example
-                            ExampleTile(fr(french), en(english), stringResource(group.title)) { onPractise(group.id, practice.endless) }
+                            val name = stringResource(group.title)
+                            val about = if (wide) TileAbout(stringResource(Res.string.words_rule_of, name)) { explained = group } else null
+                            ExampleTile(fr(french), en(english), name, about) { onPractise(group.id, practice.endless) }
                         },
-                        layout,
-                        allGroups,
-                        { allGroups = !allGroups },
-                        all = stringResource(Res.string.conj_all_tenses, order.size),
-                        what = stringResource(Res.string.words_all_line),
-                        wide = GROUPS_WIDE,
-                        across = GROUPS_ACROSS,
+                        columns = if (layout == TrainerLayout.One) 2 else ACROSS,
                     )
                 },
-                worth = {
+                worth = { layout ->
                     val today = studyToday()
-                    val question = remember(words, today, s.startLevel) { words?.ofTheDay(s.startLevel, today) }
-                    TrainerHeading(stringResource(Res.string.words_today))
-                    if (words != null && question != null) SentencePanel(words, question, s) else NotePanelToCome(SENTENCE_HEIGHT)
+                    val beside = layout != TrainerLayout.One
+                    // Beside the card there is room for two, with a different word each.
+                    val questions = remember(words, today, s.startLevel, beside) { words?.ofTheDay(s.startLevel, today, if (beside) 2 else 1) }
+                    if (!beside) Spacer(Modifier.height(Spacing.l))
+                    if (words == null || questions == null) {
+                        NotePanelToCome(SENTENCE_HEIGHT)
+                    } else {
+                        questions.forEachIndexed { i, question ->
+                            if (i > 0) Spacer(Modifier.height(Spacing.m))
+                            SentencePanel(words, question, s, if (beside) Modifier.weight(1f) else Modifier)
+                        }
+                    }
                 },
-                rest = { layout -> if (file != null && words != null) HowItWorks(file.places, words, layout, onOpenLink) },
+                rest = { if (!wide && file != null && words != null) HowItWorks(file.places, words, onOpenLink) },
             )
+            val group = explained
+            if (group != null && file != null && words != null) {
+                RuleSheet(group, file.places, words, onDismiss = { explained = null }, onOpenLink = { explained = null; onOpenLink(it) }) {
+                    explained = null
+                    onPractise(group.id, practice.endless)
+                }
+            }
         }
     }
     BackHandler(enabled = changing) { leave() }
@@ -233,9 +267,10 @@ private const val SHORT_NAME = 12
 /** How many groups the card names. A longer list would be read by nobody. */
 private const val NAMED = 4
 
-/** With the way to the rest they fill two columns, about as high as the card and the sentence beside them. */
-private const val GROUPS_WIDE = 5
-private const val GROUPS_ACROSS = 4
+private const val ON_A_PHONE = 4
+
+/** A wide window has every group at once, in rows that all come out full. */
+private const val ACROSS = 4
 
 /** The groups that go together, in the order of the page. */
 private val BY_KIND = WordKind.entries.map { kind -> kind to WordGroup.entries.filter { it.kind == kind } }
@@ -288,10 +323,11 @@ private val SENTENCE_HEIGHT = 112.dp
 
 /** One sentence, what it means, and why its small word is the right one. */
 @Composable
-private fun SentencePanel(words: SmallWords, question: SmallWordQuestion, settings: Settings) {
+private fun SentencePanel(words: SmallWords, question: SmallWordQuestion, settings: Settings, modifier: Modifier) {
     val container = appContainer()
     val page = notePages(words)(question)
     NotePanel(
+        modifier = modifier,
         french = { FrenchText(marked(question), ExampleStyle.copy(fontFamily = LocalCardFont.current), answered = true) },
         onListen = { container.speaker.speak(question.sentence, settings) },
         pin = if (page == null) null else { { PinButton(question.sentence, en(question.english) + "\n" + whyOf(words, question), page) } },
@@ -307,45 +343,81 @@ private fun marked(question: SmallWordQuestion): AnnotatedString =
     if (question is SmallWordQuestion.Gap) filledSentence(question, question.answer) else AnnotatedString(fr(question.sentence))
 
 /** How many sentences show what a group is about. */
-private const val SENTENCES = 5
+private const val SENTENCES = 3
 
 /** How to choose the word in each group, folded, with sentences and the pages that say more. */
 @Composable
-private fun HowItWorks(places: List<Place>, words: SmallWords, layout: TrainerLayout, onOpenLink: (AppLink) -> Unit) {
+private fun ColumnScope.HowItWorks(places: List<Place>, words: SmallWords, onOpenLink: (AppLink) -> Unit) {
     val pages = pagesOn()
     // The two groups on countries have one rule between them.
     val sorted = remember { WordGroup.entries.groupBy { it.rule }.values.sortedBy { it.first().kind } }
-    // Halves that stay as they are, so that a group opened in one moves nothing to the other.
-    val columns = if (layout == TrainerLayout.One) listOf(sorted) else sorted.chunked((sorted.size + 1) / 2)
-    Column(Modifier.padding(top = Spacing.xl)) {
-        GroupHeading(stringResource(Res.string.words_rules))
-        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xxl)) {
-            columns.forEach { column ->
-                Column(Modifier.weight(1f)) {
-                    column.forEach { groups -> HowOneWorks(groups, places, words, groups.flatMap { pages[it].orEmpty() }.distinct(), onOpenLink) }
-                }
-            }
+    Spacer(Modifier.height(Spacing.xl))
+    GroupHeading(stringResource(Res.string.words_rules))
+    sorted.forEach { groups ->
+        val group = groups.first()
+        var open by rememberSaveable { mutableStateOf(false) }
+        FoldRow(null, stringResource(group.title), open, { open = !open }, detail = stringResource(group.help)) {
+            HowOneWorks(group, places, words, groups.flatMap { pages[it].orEmpty() }.distinct(), onOpenLink)
         }
     }
 }
 
 @Composable
-private fun HowOneWorks(groups: List<WordGroup>, places: List<Place>, words: SmallWords, links: List<AppLink>, onOpenLink: (AppLink) -> Unit) {
-    val group = groups.first()
-    var open by rememberSaveable { mutableStateOf(false) }
-    FoldRow(null, stringResource(group.title), open, { open = !open }, detail = stringResource(group.help)) {
-        if (group.countries) {
-            Rules(places)
-        } else {
-            Text(stringResource(group.rule), style = MaterialTheme.typography.bodyLarge)
-            words.examples(group, SENTENCES).forEach { example ->
-                Column {
-                    FrenchText(marked(example), ExampleStyle.copy(fontFamily = LocalCardFont.current), answered = true)
-                    Text(en(example.english), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
+private fun HowOneWorks(group: WordGroup, places: List<Place>, words: SmallWords, links: List<AppLink>, onOpenLink: (AppLink) -> Unit) {
+    if (group.countries) {
+        Rules(places)
+    } else {
+        RuleLines(stringResource(group.rule))
+        words.examples(group, SENTENCES).forEach { example ->
+            Column {
+                FrenchText(marked(example), ExampleStyle.copy(fontFamily = LocalCardFont.current), answered = true)
+                Text(en(example.english), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
-        if (links.isNotEmpty()) LinkChips(links, onOpenLink)
+    }
+    if (links.isNotEmpty()) LinkChips(links, onOpenLink)
+}
+
+/** The lines of a [rule], each of which says when a word is used and, after a bar, shows it. */
+@Composable
+private fun RuleLines(rule: String) = BoxWithConstraints(Modifier.fillMaxWidth()) {
+    val beside = maxWidth >= LINE_WIDTH * readingScale()
+    Column(verticalArrangement = Arrangement.spacedBy(if (beside) Spacing.s else Spacing.m)) {
+        rule.lines().forEach { line ->
+            val says = @Composable { Text(line.substringBefore('|'), style = MaterialTheme.typography.bodyMedium) }
+            val shows = @Composable { FrenchText(line.substringAfter('|'), ExampleStyle.copy(fontFamily = LocalCardFont.current), answered = true) }
+            if (beside) {
+                Row(horizontalArrangement = Arrangement.spacedBy(Spacing.l)) {
+                    Box(Modifier.weight(1f).alignByBaseline()) { says() }
+                    Box(Modifier.weight(1f).alignByBaseline()) { shows() }
+                }
+            } else {
+                Column { says(); shows() }
+            }
+        }
+    }
+}
+
+/** From this width an example stands beside what it shows. */
+private val LINE_WIDTH = 480.dp
+
+/** How to choose the word in one [group], over the page. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun RuleSheet(group: WordGroup, places: List<Place>, words: SmallWords, onDismiss: () -> Unit, onOpenLink: (AppLink) -> Unit, onPractise: () -> Unit) {
+    val scroll = rememberScrollState()
+    val links = pagesOn()[group].orEmpty()
+    AppSheet(onDismissRequest = onDismiss, title = stringResource(group.title), fullHeight = true) {
+        ScrollCueBox(scroll, MaterialTheme.colorScheme.surfaceContainerLow, Modifier.fillMaxWidth()) {
+            Column(
+                Modifier.fillMaxWidth().verticalScroll(scroll).padding(start = Spacing.xl, end = Spacing.xl, bottom = sheetEnd()),
+                verticalArrangement = Arrangement.spacedBy(Spacing.m),
+            ) {
+                SheetTitle()
+                HowOneWorks(group, places, words, links, onOpenLink)
+                Button(onPractise, modifier = Modifier.heightIn(min = 48.dp).keepsScrollArrowOff(), shapes = pressShapes()) { Text(stringResource(Res.string.words_practise)) }
+            }
+        }
     }
 }
 

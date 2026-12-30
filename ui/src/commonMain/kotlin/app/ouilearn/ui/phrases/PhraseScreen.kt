@@ -115,7 +115,6 @@ import app.ouilearn.ui.components.TypedAnswer
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.asTallAsLetters
-import app.ouilearn.ui.components.choiceLabel
 import app.ouilearn.ui.components.detailLine
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.familyLabel
@@ -746,7 +745,6 @@ private fun Start(vm: PhraseViewModel, kind: PhraseKind, padding: PaddingValues,
                     },
                     if (choices.typeGaps && PhraseExercise.Gap in choices.exercises) stringResource(Res.string.phrase_card_typed) else null,
                 )),
-                label = choiceLabel(practised = result != null || totals.right(kind) > 0 || saved != PhraseChoices.defaults(kind)),
                 onStart = { vm.start() },
                 onChange = onChange,
                 result = result,

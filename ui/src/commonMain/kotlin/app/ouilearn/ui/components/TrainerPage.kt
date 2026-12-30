@@ -12,13 +12,17 @@
 package app.ouilearn.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
@@ -38,9 +42,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -55,18 +57,14 @@ import app.ouilearn.ui.platform.DateStyle
 import app.ouilearn.ui.platform.nowMillis
 import app.ouilearn.ui.platform.rememberDateFormatter
 import app.ouilearn.ui.res.Res
-import app.ouilearn.ui.res.conj_fewer_tenses
 import app.ouilearn.ui.res.phrase_loading
 import app.ouilearn.ui.res.trainer_change
-import app.ouilearn.ui.res.trainer_first_choice
-import app.ouilearn.ui.res.trainer_last_choice
 import app.ouilearn.ui.res.trainer_last_result
 import app.ouilearn.ui.res.trainer_last_result_today
 import app.ouilearn.ui.res.trainer_start
 import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
-import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
 /** From this width, a trainer's first page has its card and its yellow panel in one column and the single choices in another. */
@@ -84,7 +82,9 @@ enum class TrainerLayout { One, Two, Large }
 /**
  * A trainer's first page: the [card] that says what will be asked, single [choices] to start at once,
  * and French [worth] keeping. On a wide page the choices stand beside the other two, and [onHeights]
- * is told how tall the two columns are. [rest] comes under them all. [padding] is the Scaffold's.
+ * is told how tall the two columns are. With [across], the card and what is worth keeping stand side by
+ * side there, equally tall, and the choices have the whole width under them. [rest] comes under them
+ * all. [padding] is the Scaffold's.
  */
 @Composable
 fun TrainerPage(
@@ -93,6 +93,7 @@ fun TrainerPage(
     choices: @Composable ColumnScope.(TrainerLayout) -> Unit,
     worth: @Composable ColumnScope.(TrainerLayout) -> Unit,
     rest: (@Composable ColumnScope.(TrainerLayout) -> Unit)? = null,
+    across: Boolean = false,
     onHeights: (left: Int, right: Int) -> Unit = { _, _ -> },
 ) {
     QuietAfterwards()
@@ -110,7 +111,17 @@ fun TrainerPage(
         }
         ScrollCueBox(scroll, MaterialTheme.colorScheme.background, Modifier.fillMaxSize()) {
             Column(Modifier.fillMaxSize().verticalScroll(scroll), horizontalAlignment = Alignment.CenterHorizontally) {
-                if (shape != TrainerLayout.One) {
+                if (shape != TrainerLayout.One && across) {
+                    val columns = rememberFoldColumns(Spacing.l)
+                    Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = Spacing.s, bottom = Spacing.xl)) {
+                        Row(Modifier.fillMaxWidth().then(columns.modifier).height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(columns.gap)) {
+                            Box(Modifier.weight(columns.first).fillMaxHeight(), propagateMinConstraints = true) { card() }
+                            Column(Modifier.weight(columns.second).fillMaxHeight()) { worth(shape) }
+                        }
+                        choices(shape)
+                        rest?.invoke(this, shape)
+                    }
+                } else if (shape != TrainerLayout.One) {
                     val columns = rememberFoldColumns(Spacing.xl, second = if (shape == TrainerLayout.Large) LARGE_SHARE else 1f)
                     Row(
                         Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = Spacing.s).then(columns.modifier),
@@ -155,24 +166,23 @@ fun QuietAfterwards() {
 
 /**
  * What a trainer asks when **Start** is pressed: its [title], the rest under it in [lines], and how the
- * last round went. [label] says where the choice comes from. **Change** leads to every choice.
+ * last round went. **Change** leads to every choice, and [more] is what else the page offers.
  */
 @Composable
 fun TrainerCard(
     title: String,
     lines: List<String>,
-    label: StringResource,
     onStart: () -> Unit,
     onChange: (() -> Unit)?,
     result: TrainerResult? = null,
     ready: Boolean = true,
     loading: Boolean = false,
     problem: String? = null,
+    more: (@Composable () -> Unit)? = null,
 ) {
     val colors = MaterialTheme.colorScheme
     Surface(Modifier.fillMaxWidth(), MaterialTheme.shapes.large, colors.primaryContainer, colors.onPrimaryContainer, border = panelOutline()) {
         Column(Modifier.padding(TitledMargins), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(stringResource(label), style = MaterialTheme.typography.labelLarge)
             Text(
                 title,
                 style = MaterialTheme.typography.headlineSmall.linesToSize(),
@@ -190,6 +200,7 @@ fun TrainerCard(
                     TextButton(onClick = onChange, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.trainer_change)) }
                 }
             }
+            more?.invoke()
         }
     }
 }
@@ -261,49 +272,5 @@ fun TrainerChoices(choices: List<TrainerChoice>) {
     }
 }
 
-/** What the card says over a choice, until the learner has [practised] with the trainer and after that. */
-fun choiceLabel(practised: Boolean): StringResource = if (practised) Res.string.trainer_last_choice else Res.string.trainer_first_choice
-
 /** The words of a line such as « Common verbs · typed · 10 questions », which starts with a capital. */
 fun detailLine(vararg parts: String?): String = parts.filterNotNull().joinToString(" · ").replaceFirstChar { it.uppercase() }
-
-/**
- * Single things to practise under [title], each started from its tile: four on a phone, as many as [wide] says where
- * there is room, and the rest once they are [asked] for. [all] names the way to them, and [what] says what
- * they are. A large window has them all at once, [across] to a row.
- */
-@Composable
-fun OneAtATime(
-    title: String,
-    tiles: List<ExampleTile>,
-    layout: TrainerLayout,
-    asked: Boolean,
-    onAll: () -> Unit,
-    all: String,
-    what: String,
-    wide: Int,
-    across: Int,
-) {
-    val roomy = LocalWideLayout.current
-    val large = layout == TrainerLayout.Large
-    val columns = layout != TrainerLayout.One
-    val shown = if (asked || large) tiles else tiles.take(if (roomy) wide else NARROW)
-    val more = if (asked || large) stringResource(Res.string.conj_fewer_tenses) else all
-    // In two columns the odd place at the end of the grid holds it instead.
-    TrainerHeading(title, more.takeUnless { columns }, top = if (columns) 0.dp else Spacing.m, onLink = onAll)
-    ExampleTileGrid(
-        shown,
-        columns = if (large) across else if (columns || !roomy) 2 else 3,
-        minHeight = if (columns) 124.dp else 116.dp,
-        last = if (!columns || large) null else { place ->
-            Panel(onAll, place.semantics { role = Role.Button }) {
-                Column(Modifier.weight(1f).padding(Spacing.l), verticalArrangement = Arrangement.Center) {
-                    Text(more, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
-                    Text(what, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-            }
-        },
-    )
-}
-
-private const val NARROW = 4

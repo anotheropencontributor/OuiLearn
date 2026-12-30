@@ -234,6 +234,10 @@ class SmallWordsTest {
     fun aSentenceForEachDay() {
         val days = (0L until 60).map { words.ofTheDay(Level.A2, 20_000 + it) }
         assertEquals(days, (0L until 60).map { words.ofTheDay(Level.A2, 20_000 + it) })
-        assertTrue(days.toSet().size > 40 && days.all { it != null && it.group.level <= Level.A2 })
+        assertTrue(days.toSet().size > 40 && days.all { it.single().group.level <= Level.A2 })
+        (0L until 60).map { words.ofTheDay(Level.B2, 20_000 + it, count = 2) }.forEach { (first, second) ->
+            assertEquals(first.group, second.group)
+            if (first is SmallWordQuestion.Gap && second is SmallWordQuestion.Gap) assertTrue(first.answer != second.answer, first.sentence)
+        }
     }
 }

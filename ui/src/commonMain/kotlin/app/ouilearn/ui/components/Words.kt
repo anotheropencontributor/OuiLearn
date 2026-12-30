@@ -52,6 +52,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onPlaced
@@ -660,15 +661,23 @@ fun MarkedText(
     val pressed = MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)
     val annotated: AnnotatedString = if (found.isEmpty()) (if (french) saidInFrench(text) else text) else remember(text, found, textColor, pressed) {
         // Styles of our own, so Material doesn't paint every word as a blue, underlined link.
-        val styles = TextLinkStyles(
-            style = SpanStyle(color = textColor, textDecoration = TextDecoration.None),
+        fun styles(color: Color) = TextLinkStyles(
+            style = SpanStyle(color = color, textDecoration = TextDecoration.None),
             focusedStyle = SpanStyle(background = pressed),
             hoveredStyle = SpanStyle(background = pressed),
             pressedStyle = SpanStyle(background = pressed),
         )
         buildAnnotatedString {
             append(text)
-            found.forEach { f -> addLink(LinkAnnotation.Clickable("word", styles) { open(f) }, f.start, f.end) }
+            found.forEach { f ->
+                // What stands out in the sentence keeps its colour, also where it is a part of a word: « l’ » in « l’ail ».
+                val coloured = text.spanStyles.filter { it.item.color.isSpecified && it.start < f.end && it.end > f.start }
+                val cuts = (listOf(f.start, f.end) + coloured.flatMap { listOf(it.start, it.end) }).filter { it in f.start..f.end }.distinct().sorted()
+                cuts.zipWithNext { start, end ->
+                    val color = coloured.lastOrNull { it.start <= start && end <= it.end }?.item?.color ?: textColor
+                    addLink(LinkAnnotation.Clickable("word", styles(color)) { open(f) }, start, end)
+                }
+            }
         }
     }
     val underlined = remember(found) { found.filter { it.underline } }

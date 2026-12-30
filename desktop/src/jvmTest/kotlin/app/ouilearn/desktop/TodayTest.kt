@@ -101,7 +101,7 @@ class TodayTest {
             assertTrue(shows("Done"), "the tiles can still be moved")
 
             // The same without dragging, as a screen reader and a keyboard have it.
-            action("My notes", "Move My notes earlier")
+            action("My notes", "Move “My notes” earlier")
             waitUntil(timeoutMillis = 30_000) { tiles(app).last() == "Gender" }
             // Undo puts back what the page showed, so the page has to show the move first.
             waitUntil(timeoutMillis = 30_000) { place("My notes").x < place("Le or la?").x }

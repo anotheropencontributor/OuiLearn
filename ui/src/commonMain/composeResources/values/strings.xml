@@ -192,8 +192,8 @@
     <string name="today_practice">Practice</string>
     <string name="today_edit">Edit</string>
     <string name="today_add">Add</string>
-    <string name="today_move_earlier">Move %1$s earlier</string>
-    <string name="today_move_later">Move %1$s later</string>
+    <string name="today_move_earlier">Move “%1$s” earlier</string>
+    <string name="today_move_later">Move “%1$s” later</string>
     <string name="today_take_off">Take %1$s off Today</string>
     <string name="today_taken_off">%1$s is off Today</string>
     <string name="today_tile_gender">Guess the gender</string>

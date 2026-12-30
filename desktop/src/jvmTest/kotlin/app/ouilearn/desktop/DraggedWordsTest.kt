@@ -260,7 +260,7 @@ class DraggedWordsTest : RoundTests() {
         assertEquals("${right.size} of ${right.size}", onAllNodes(isFocused()).onFirst().fetchSemanticsNode().config[SemanticsProperties.StateDescription])
         assertTrue(shows("To move a tile, go to it with the arrow keys, then press Shift and an arrow."), "${texts()}")
         fun actions(at: Int) = onAllNodes(hasStateDescription("$at of ${right.size}")).onFirst().fetchSemanticsNode().config[SemanticsActions.CustomActions]
-        assertEquals(listOf("Move $word earlier"), actions(right.size).map { plain(it.label) })
+        assertEquals(listOf("Move “$word” earlier"), actions(right.size).map { plain(it.label) })
         assertEquals(1, actions(1).size)
         assertEquals(2, actions(2).size)
         runOnIdle { actions(right.size).single().action() }

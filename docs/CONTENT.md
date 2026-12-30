@@ -563,7 +563,7 @@ Four tables have the lines a learner reads. The script finds the most exact one 
 - The hint is a word that stands in the story. It is shown after the answer and never before.
 - Tenses keep their French names in both languages.
 
-`compare_story.txt` is the story of **Compare the tenses**, with each verb between asterisks. `compare.tsv` has its tenses: the part of the page, the tense, a dot or a line on the line of time, an example, what it says, and the words it often goes with.
+`compare_story.txt` is the story of **Compare the tenses**, with each verb between asterisks. `compare.tsv` has its tenses: the part of the page, the tense, a dot or a line on the timeline, an example, what it says, and the words it often goes with.
 
 The script stops at a gap without a usual answer or a wrong one, a form that is there twice, a reason or a line that is missing or never used, a hint that isn't in the story, and a group that no lesson and no common mistake leads to.
 

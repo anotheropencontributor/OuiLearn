@@ -93,7 +93,7 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - After each answer, you read why that tense fits, and which words of the story point to it, such as « depuis » or « tout à coup ». A wrong tense also gets a line on what it would say there.
 - The groups that matter at your level are ticked at first. **Conditionnel passé** and **Subjonctif passé** wait until you tick them. Up to A2 you choose the form from a list. At B1 and B2 you type it once you do well in a group, and from C1 you type it from the start. **Change** has every choice.
 - What you miss comes up more often, and stories you've had wait until there are no others.
-- **Compare the tenses**, in **Grammar**, has one story with a tense for each moment in it, on a line of time. Press a tense to see what it says, the words it often goes with, and your notes on it.
+- **Compare the tenses**, in **Grammar**, has one story with a tense for each moment in it, on a timeline. Press a tense to see what it says, the words it often goes with, and your notes on it.
 - **Conjugation** and **Which tense?** lead to each other, one for the forms and one for when to use them. Lessons, grammar points, and common mistakes lead to the group they are about, and each group can have notes.
 - It can be a tile on Today or a step of your routine, for one group or for any.
 

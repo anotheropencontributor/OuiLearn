@@ -128,7 +128,7 @@ private const val SI = "si"
 private const val MOODS = "subjonctif"
 
 /**
- * The tenses side by side: one story with a verb in each, the line of time it follows, and what each tense
+ * The tenses side by side: one story with a verb in each, the timeline it follows, and what each tense
  * says. A tense opens the words it goes with, its forms, its group in Which tense?, and the learner's notes on it.
  */
 @Composable
@@ -181,7 +181,7 @@ fun CompareTensesScreen(onBack: () -> Unit, onOpenLink: (AppLink) -> Unit, onOpe
     }
 }
 
-/** From this width the line of time goes across, beside the story. */
+/** From this width the timeline goes across, beside the story. */
 private val ACROSS_WIDTH = 940.dp
 
 @Composable
@@ -247,7 +247,7 @@ private fun meaning(row: TenseRow): String = fr(if (frenchUi()) row.means else r
 private val TenseRow.toCome: Boolean get() = tense == StoryTense.FuturProche || tense == StoryTense.FuturSimple || tense == StoryTense.FuturAnterieur
 
 /**
- * The line of time down the page of a phone, with a row for each tense that opens it, and where now is. What
+ * The timeline down the page of a phone, with a row for each tense that opens it, and where now is. What
  * lasts is a bar beside the line, along everything that happened meanwhile.
  */
 @Composable
@@ -319,7 +319,7 @@ private const val NOW = 0.58f
 private infix fun TenseRow.within(other: TenseRow): Boolean = tense == other.tense || PLACES[tense]?.start?.let { it in PLACES.getValue(other.tense) } == true
 
 /**
- * The line of time across a wide page: a picture of what the tiles under it say. What happens once is a point
+ * The timeline across a wide page: a picture of what the tiles under it say. What happens once is a point
  * on the line, with its name over it. What lasts is a bar under the line, with its name under that.
  */
 @Composable

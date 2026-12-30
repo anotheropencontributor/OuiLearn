@@ -87,7 +87,7 @@ Every lesson, text, and exercise is open from the start, whatever level a studen
 - **Topics** has word lists such as health, travel, and texting. Each can be practised on its own.
 - **Small words** has 1,700+ questions in 16 groups: en or au with countries, du or de, y or en, qui or que, the order of pronouns, and others. Each answer says why it is right. A student can practise one group or mix several. The table below has the groups that go with a lesson.
 - **Which tense?** has 1,400+ questions in short stories, in 16 groups: imparfait or passé composé, plus-que-parfait, futur proche or futur simple, si, subjonctif or indicatif, and others. Where two tenses are right, both count, and the answer says how the meaning changes. Conditionnel passé and subjonctif passé are there for those who tick them.
-- **Compare the tenses**, in **Grammar**, sets the tenses of one story on a line of time, with what each one says. It fits on a projector.
+- **Compare the tenses**, in **Grammar**, sets the tenses of one story on a timeline, with what each one says. It fits on a projector.
 - **Conjugation** asks only the tenses that are picked. The practice for expressions, constructions, and linking words can be set to any levels.
 
 ### Lessons that go with small words

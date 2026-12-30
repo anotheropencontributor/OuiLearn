@@ -171,7 +171,7 @@ data class TenseStory(
     val size: Int get() = if (which.isEmpty()) gaps.size else 1
 }
 
-/** A tense on the page Compare the tenses. [shape] is how the line of time draws it: a dot for one point, a line for what lasts, and nothing when it isn't on it. */
+/** A tense on the page Compare the tenses. [shape] is how the timeline draws it: a dot for one point, a line for what lasts, and nothing when it isn't on it. */
 @Serializable
 data class TenseRow(val part: String, val tense: StoryTense, val fr: String, val english: String, val en: String, val means: String, val words: List<String> = emptyList(), val shape: String? = null)
 

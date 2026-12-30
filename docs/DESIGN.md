@@ -210,7 +210,7 @@ Up to A2 the form is chosen from a list, because a beginner is still learning th
 
 The trainer keeps the last 20 answers of each group. They decide what comes up more often and when typing starts. They aren't shown, and say nothing about what the learner knows: FSRS is the one place for that.
 
-**Compare the tenses** is a page of Grammar and not part of the trainer, since it is read and not answered. One story has every tense, because ten sentences about ten things show the forms and not how the tenses differ. The line of time holds only the tenses that have a place on it. What lasts has a bar of its own beside the line, since the bus passed while it was raining, and two things drawn on the same spot can't be told apart. *Quand j'aurai fini* reads like the past in English, *when I've finished*, so the line says where the future begins and which of the two comes first. *Si* and the subjonctif are about whether something is real or wished for, not when, so they stand under it.
+**Compare the tenses** is a page of Grammar and not part of the trainer, since it is read and not answered. One story has every tense, because ten sentences about ten things show the forms and not how the tenses differ. The timeline holds only the tenses that have a place on it. What lasts has a bar of its own beside the line, since the bus passed while it was raining, and two things drawn on the same spot can't be told apart. *Quand j'aurai fini* reads like the past in English, *when I've finished*, so the line says where the future begins and which of the two comes first. *Si* and the subjonctif are about whether something is real or wished for, not when, so they stand under it.
 
 ### Conjugation practice
 

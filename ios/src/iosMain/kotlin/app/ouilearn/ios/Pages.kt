@@ -651,6 +651,8 @@ class Pages internal constructor(private val services: IosContainer) {
         front.closePresented()
         // The tour's card goes along to the tab asked for.
         if (touring) tourPage.intValue = tourPageAbout(tab, tourPage.intValue, tabBarOrder)
+        // Asked for while it shows, Today keeps its tab, and Swift has nothing to say.
+        stopMovingTiles()
         host.showTab(tab)
     }
 
@@ -820,6 +822,7 @@ class Pages internal constructor(private val services: IosContainer) {
                 services.waitingTexts.remove(next)
             } else if (waits && !movedOpened) {
                 movedOpened = true
+                stopMovingTiles()
                 host.open(page, Page(MovedRoute(), this@Pages))
             }
         }

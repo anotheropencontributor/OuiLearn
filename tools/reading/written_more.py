@@ -87,7 +87,9 @@ MORE_WRITTEN = [
             ("Elle ne me regarde pas. Moi, je suis à table, avec mon cahier, et je ne parle pas. J'écris cette histoire.\nIl y a un peu de chocolat sur la page.",
              "She isn't looking at me. I'm sitting at the table with my notebook, and I'm not talking. I'm writing this story.\nThere's a little chocolate on the page."),
         ],
-        note="A family in Québec, where « fête » is the everyday word for a birthday. In France, people say « anniversaire ». « Tarte au sucre » is a favourite dessert in Québec, and « Patate » (potato) is a good name for a small dog. Notice « et toi ? » and « moi, je déteste… »: « toi » and « moi » put a person in the spotlight.",
+        note="A family in Québec, where « fête » is the everyday word for a birthday. In France, people say « anniversaire ». « Tarte au sucre » is "
+        "a favourite dessert in Québec. The dog's name, « Patate », means potato. Notice « et toi ? » and « moi, je déteste… »: « toi » and « moi » "
+        "stress who you're talking about.",
         glossary=[("fête", "birthday (Québec)"), ("frigo", "fridge (informal)"), ("grand-papa", "Grandpa (Québec)"), ("grand-maman", "Grandma (Québec)"), ("policière", "police officer (woman)"),
                   ("tarte au sucre", "sugar pie (Québec)"), ("patate", "potato (informal), here a dog's name"), ("bizarre", "strange, odd"), ("cahier", "notebook, exercise book")],
         lessons=["a1-likes", "a1-questions", "a1-family"],
@@ -198,7 +200,10 @@ MORE_WRITTEN = [
             ("« C'est Émile, a dit ma grand-mère. Il est en retard. Il était toujours en retard. »",
              "\"It's Émile,\" said my grandmother. \"He's late. He was always late.\""),
         ],
-        note="A mystery in five short parts. Saint-Malo is a port in Brittany, with a railway station and old stone walls beside the sea. « Mamie » is what many children in France call their grandmother, and they go on saying it as adults. Watch the two past tenses: the passé composé moves the story on (« j'ai ouvert la valise »), and the imparfait paints what was there (« il pleuvait »). Some things that people say, or don't say, are clues.",
+        note="A mystery in five short parts. Saint-Malo is a port in Brittany, with a railway station and old stone walls beside the sea. « Mamie » "
+        "is what many children in France call their grandmother, and they go on saying it as adults. Notice the two past tenses: the passé composé "
+        "tells what happened (« j'ai ouvert la valise »), and the imparfait describes how things were (« il pleuvait »). Some things that people "
+        "say, or don't say, are clues.",
         glossary=[("mamie", "Grandma"), ("blague", "joke"), ("costume", "suit"), ("rouge à lèvres", "lipstick"), ("exprès", "on purpose"),
                   ("pendule", "clock (on a wall or a shelf)"), ("frapper", "to knock (on a door)")],
         lessons=["a2-went", "a2-train", "a2-negation", "b1-story"],
@@ -274,7 +279,10 @@ MORE_WRITTEN = [
             ("De : Thierry Lemoine\nÀ : tout le personnel\n10 h 06", "From: Thierry Lemoine\nTo: all staff\n10.06 a.m."),
             ("Nadège, au secours.", "Nadège, help."),
         ],
-        note="A morning in a French company, seen through its emails. Office French has two voices, and here they collide: the polite one, meant for everyone (« je compte sur la bonne volonté de chacun », « sauf erreur de ma part », « merci de ne pas tenir compte de »), and the one people use between friends (« elle est gonflée », « on déjeune dehors ? »). Look at how each message ends as well. « Bien à vous » is courteous, and when a sender who used it at nine o'clock signs with a name alone at a quarter to ten, something has changed.",
+        note="A morning in a French company, seen through its emails. The emails mix two registers: the formal one, for messages to everyone (« je "
+        "compte sur la bonne volonté de chacun », « sauf erreur de ma part », « merci de ne pas tenir compte de »), and the casual one people use "
+        "between friends (« elle est gonflée », « on déjeune dehors ? »). Look at how each message ends as well. « Bien à vous » is courteous, but "
+        "the sender who used it at nine o'clock signs with only a name at a quarter to ten, because she's annoyed.",
         glossary=[("objet", "subject (of an email)"), ("services généraux", "facilities, the department that looks after the building"),
                   ("bien à vous", "best wishes (to end an email)"), ("être gonflé", "to have a nerve (informal)"), ("quant à", "as for"), ("hareng", "herring"),
                   ("prêter à confusion", "to be confusing, to cause confusion"), ("sauf erreur de ma part", "unless I am mistaken"), ("étiqueté", "labelled"),
@@ -286,7 +294,8 @@ MORE_WRITTEN = [
              "The first was meant for Nadège alone. The second is for everyone, about a message « qui ne vous était pas destiné »."),
             ("Que reproche l'entrepôt de Dijon à la direction, sans le dire ?", "What does the Dijon warehouse hold against management, without saying so?",
              ["de n'avoir jamais répondu à sa demande", "de lui envoyer trop de messages inutiles", "de manger du poisson au bureau"], "de n'avoir jamais répondu à sa demande",
-             "« Nous en avons pourtant demandé un il y a deux ans. » The « pourtant » does the complaining, and Martine's « Trois ans » finishes it."),
+             "« Nous en avons pourtant demandé un il y a deux ans. » « Pourtant » (and yet) shows that he is complaining, and Martine says that it "
+             "was even longer ago: « Trois ans. »"),
             ("Qu'y a-t-il de drôle dans le dernier message de Thierry ?", "What is funny about Thierry's last message?",
              ["Il accepte l'invitation sans avoir lu le menu.", "Il remercie Nadège au lieu du directeur.", "Il appelle à l'aide devant toute l'entreprise."], "Il appelle à l'aide devant toute l'entreprise.",
              "His cry for help is addressed to Nadège, but the line above says « À : tout le personnel »."),
@@ -371,7 +380,10 @@ MORE_WRITTEN = [
             ("Interrogée, l'ancienne pharmacienne nie tout. Elle ne lit jamais les livres des autres, elle ne fait que ranger. Elle remet une encyclopédie droite, boutonne son manteau, puis se retourne.\n« Il en est où, le petit ? »",
              "When asked, the retired pharmacist denies everything. She never reads other people's books, she only tidies up. She straightens an encyclopaedia, buttons her coat, then turns round.\n\"How far has the boy got?\""),
         ],
-        note="A feature article of the kind that French local papers print at weekends. Valbrune and its people are invented, but book boxes are found all over France, often in old phone boxes, and the arguments about people who empty them to sell the books are real. Notice the tools of the trade: a short opening paragraph that sums up the subject (« le chapeau »), scenes in the present tense, and a different verb almost every time somebody is quoted (« assure », « reconnaît », « résume »), with « nie » for what she won't admit.",
+        note="A feature article of the kind that French local papers print at weekends. Valbrune and its people are invented, but book boxes are "
+        "found all over France, often in old phone boxes, and the arguments about people who empty them to sell the books are real. Notice what is "
+        "typical of such an article: a short opening paragraph that sums up the subject (« le chapeau »), scenes in the present tense, and a "
+        "different verb almost every time somebody is quoted (« assure », « reconnaît », « résume »), with « nie » for what she won't admit.",
         glossary=[("boîte à livres", "book box, little free library"), ("cabine téléphonique", "phone box"), ("grince", "creaks (grincer)"),
                   ("cassettes", "cassettes, tapes"), ("redresse", "straightens (redresser)"), ("remarquez", "mind you"), ("en dire long sur", "to say a lot about"),
                   ("codes-barres", "barcodes"), ("tenir en", "to come down to, to fit in"), ("tamponner", "to stamp"), ("tampons", "stamps"),
@@ -421,7 +433,7 @@ MORE_WRITTEN = [
             ("Germination lente, menu unique à 95 euros, hors boissons. Fermé le dimanche et le lundi. Le galet est à rendre en partant.",
              "Germination lente, single set menu at 95 euros, drinks not included. Closed on Sundays and Mondays. The pebble must be returned on leaving."),
         ],
-        note="A restaurant review. The place is invented, and so is the critic, who speaks of himself or herself as « nous », as French critics often do. Very little here is said straight out. « Elle n'est pas mauvaise » is faint praise, « des gigots se sont plaints pour moins que cela » plays on what people say of a small offence (« on s'est fâché pour moins que ça », people have got angry over less), and « entrée » means two things here. The compliments are sincere, which is why they are precise.",
+        note="A restaurant review. The place is invented, and so is the critic, who speaks of himself or herself as « nous », as French critics often do. Much of the criticism is indirect. « Elle n'est pas mauvaise » is faint praise, « des gigots se sont plaints pour moins que cela » plays on what people say of a small offence (« on s'est fâché pour moins que ça », people have got angry over less), and « entrée » means two things here. The compliments are sincere.",
         glossary=[("manifestement", "clearly, obviously"), ("galet", "pebble"), ("lin", "linen"), ("notaire", "solicitor who handles wills and property"),
                   ("gigots", "legs of lamb"), ("d'autant que", "especially as"), ("dé à coudre", "thimble"), ("mie", "crumb, the soft part of bread"),
                   ("à force de", "by dint of, by doing something so much"), ("dispenser de", "to spare, to excuse from"), ("entamer", "to start on"),
@@ -470,7 +482,7 @@ MORE_WRITTEN = [
             ("Au fond, nous demandons la même chose : que le mot soit choisi, et non imposé. Gardez donc votre « vous ». Il est beau, et j'ai fini par m'y attacher. Laissez-moi simplement mon « tu », qui n'a jamais voulu dire « je ne vous respecte pas », mais « entre, il fait froid dehors ».\nAu plaisir de vous lire et, qui sait, un jour, de te lire.\nJosée Lavoie, Nantes",
              "In the end, we are asking for the same thing: that the word be chosen, and not imposed. So keep your \"vous\". It is beautiful, and I have grown attached to it. Just leave me my \"tu\", which has never meant \"I don't respect you\", but \"come in, it's cold outside\".\nI look forward to reading you again and, who knows, one day, to reading you as \"tu\".\nJosée Lavoie, Nantes"),
         ],
-        note="An opinion piece (« une tribune ») and a reader's answer, in an invented newspaper. When to say « tu » is a real and endless subject in France, where many brands and employers have taken it up. In Québec, « tu » comes sooner between strangers, though many people still begin with « vous ». « Nous n'avons pas gardé les cochons ensemble » (we didn't keep pigs together) is what a French person says, or thinks, when somebody is too familiar. Both writers argue with pictures as much as with reasons: follow the door from one letter to the other.",
+        note="An opinion piece (« une tribune ») and a reader's answer, in an invented newspaper. When to say « tu » is often debated in France, where many brands and employers now use it. In Québec, « tu » comes sooner between strangers, though many people still begin with « vous ». « Nous n'avons pas gardé les cochons ensemble » (we didn't keep pigs together) is what a French person says, or thinks, when somebody is too familiar. The first writer compares « tu » to a door, and the reader's answer takes up the same comparison.",
         glossary=[("tutoyer", "to say « tu » to"), ("relevé", "(bank) statement"), ("crédit immobilier", "mortgage"), ("tutoiement", "saying « tu »"),
                   ("d'office", "automatically, without asking"), ("enfoncer", "to break down (a door)"), ("stagiaire", "trainee, intern"),
                   ("licencier", "to dismiss, to make redundant"), ("recul", "distance, stepping back"), ("tribune", "opinion piece (in a newspaper)"),
@@ -579,7 +591,10 @@ MORE_WRITTEN = [
             ("Elle ne se retourna pas. Mais sa main quitta le bras du fauteuil, fit quelques pas sur la couverture et trouva la mienne.\n« Te voilà, dit-elle. Tu as fait bonne route ? »",
              "She didn't turn round. But her hand left the arm of the chair, took a few steps across the blanket, and found mine.\n\"There you are,\" she said. \"Did you have a good trip?\""),
         ],
-        note="A short story set in Québec, told in the passé simple, as literary French still does today. « Un préposé » is short for « préposé aux bénéficiaires », someone who helps residents and patients in their daily care, and « stationnement » is the Québec word for a car park. The narrator hardly ever names what she feels. Watch what she says instead: a verb that would suit a lamp, a nod, a number of trips. The story never explains its title, but every « quatrième étage » in it is said in a different way.",
+        note="A short story set in Québec, told in the passé simple, as literary French still does today. « Un préposé » is short for « préposé aux "
+        "bénéficiaires », someone who helps residents and patients in their daily care, and « stationnement » is the Québec word for a car park. "
+        "The narrator hardly ever says what she feels, but details show it, such as the number of trips she and her mother make in the lift. "
+        "« Quatrième étage » is said more than once in the story, and not in the same way each time.",
         glossary=[("diction", "speech, elocution"), ("il m'arrivait de", "I would sometimes"), ("résidence", "home (for older people)"),
                   ("en vouloir à", "to hold it against"), ("radiographie", "X-ray"), ("cabine", "lift car, inside of a lift"),
                   ("préposé", "orderly, care assistant (Québec)"), ("fredonner", "to hum"), ("jadis", "long ago (literary)"), ("fit", "said (faire, literary)"),
@@ -626,7 +641,10 @@ MORE_WRITTEN = [
             ("Aussi me suis-je imposé une règle, dont je ne fais pas une morale : je laisse le téléphone au fond du sac, et j'attends. Hier, l'homme qui me précédait s'est retourné. Il ne tenait qu'un paquet de sel. « Passez donc, m'a-t-il dit, je ne suis pas pressé. » Je ne l'étais pas davantage, et je le lui ai dit. Il a insisté. J'ai protesté. Nous nous sommes fait des politesses si longues que la dame suivante nous a dépassés tous les deux.\nC'était justice : nous avions cessé d'attendre.",
              "And so I have set myself a rule, though I do not make a moral of it: I leave my phone at the bottom of my bag, and I wait. Yesterday, the man in front of me turned round. He was holding nothing but a packet of salt. \"Do go ahead,\" he said to me, \"I'm in no hurry.\" I was in no more of a hurry than he was, and I told him so. He insisted. I protested. We exchanged courtesies for so long that the lady behind went past us both.\nIt was only fair: we had stopped waiting."),
         ],
-        note="An essay in the French tradition that began with Montaigne, whose chapters have titles such as « De l'oisiveté » and « De l'amitié »: a small subject, looked at from every side, in the first person. The philosopher in the forests is a wink at Rousseau, who imagined human beings before society living there alone. The calculation about the tills is right. Notice « que n'ont-ils attendu », a literary way to express a regret (if only they had), where « ne » stands without « pas ».",
+        note="An essay in the French tradition that began with Montaigne, whose chapters have titles such as « De l'oisiveté » and « De l'amitié »: "
+        "a small subject, looked at from every side, in the first person. The philosopher in the forests is a reference to Rousseau, who imagined "
+        "human beings before society living there alone. The calculation about the tills is right. Notice « que n'ont-ils attendu », a literary way "
+        "to express a regret (if only they had), where « ne » stands without « pas ».",
         glossary=[("prendre goût à", "to acquire a taste for"), ("raclement de gorge", "clearing one's throat"), ("que n'ont-ils", "if only they had (literary)"),
                   ("se gâter", "to go wrong, to turn sour"), ("faire commerce de", "to trade in"), ("tenir registre de", "to keep a record of"),
                   ("songer à", "to think of"), ("force est de", "one has to"), ("il est des", "there are (literary)"), ("naguère", "not so long ago (literary)"),
@@ -639,7 +657,8 @@ MORE_WRITTEN = [
              "« la vraie distinction n'est pas entre les premiers et les derniers : elle est entre ceux qui font la queue et ceux qui ne la font jamais »"),
             ("Pourquoi avons-nous l'impression que l'autre file va plus vite ?", "Why do we feel that the other queue moves faster?",
              ["Nous regardons les autres au lieu d'avancer à notre tour.", "Nous choisissons mal, faute d'observer assez longtemps.", "Nous oublions les jours où la nôtre a gagné."], "Nous oublions les jours où la nôtre a gagné.",
-             "« nous ne tenons registre que de nos défaites ». Chance does the rest: with three tills, the best queue is somebody else's two times out of three."),
+             "« nous ne tenons registre que de nos défaites ». The other reason is chance: with three tills, the best queue is somebody else's two "
+             "times out of three."),
             ("Comment comprendre la dernière phrase ?", "How should the last sentence be understood?",
              ["La dame, plus pressée qu'eux, méritait de passer la première.", "Occupés à se parler, ils ne faisaient plus vraiment la queue.", "Celui qui cède sa place est toujours puni de sa politesse."], "Occupés à se parler, ils ne faisaient plus vraiment la queue.",
              "The queue's one law is to wait one's turn. They had begun to look at each other instead, which is what the essay wished for."),

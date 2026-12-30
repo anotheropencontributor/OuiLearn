@@ -165,7 +165,9 @@ MORE_ORIGINALS = [
                   ("s'évertuer", "to strive, do one's utmost"), ("se hâter", "to hurry"), ("gageure", "wager"),
                   ("il y va de", "what is at stake is"), ("carrière", "here: racecourse"), ("comme un trait", "like an arrow"),
                   ("élan", "leap, burst of speed"), ("l'emporter", "to win"), ("lièvre", "hare")],
-        note="The first line is a proverb in French today. « Avais-je pas raison ? » leaves out the « ne », which was normal in verse in La Fontaine's day. Ellébore is the joke in the middle: the plant was believed to cure madness, so the hare is calling the tortoise mad. The A2 retelling tells the same story in simpler French.",
+        note="The first line is a proverb in French today. « Avais-je pas raison ? » leaves out the « ne », which was normal in verse in La "
+        "Fontaine's day. The mention of « ellébore » is a joke: the plant was believed to cure madness, so the hare is calling the tortoise mad. "
+        "The A2 retelling tells the same story in simpler French.",
         edition="Fables, Bernardin-Béchet, 1874",
         lessons=["b2-anecdote", "c1-passe-simple"],
         questions=[
@@ -199,7 +201,8 @@ MORE_ORIGINALS = [
                   ("arbuste", "shrub, small plant"), ("naturel", "here: nature, character"), ("redoutable", "fearsome"), ("rompre", "to break"),
                   ("épouvantable", "dreadful"), ("accourir", "to rush up"), ("flanc", "side, flank (here: womb)"), ("tenir bon", "to hold firm"),
                   ("déraciner", "to uproot")],
-        note="A proud oak pities a reed, and then the wind rises. The reed's answer to the oak is still quoted today. The B1 retelling tells the same fable in simpler French.",
+        note="A proud oak pities a reed because the wind bends it, until a storm comes. The reed's answer to the oak is still quoted today. The B1 "
+        "retelling tells the same fable in simpler French.",
         edition="Fables, Bernardin-Béchet, 1874",
         lessons=["b1-if", "c1-passe-simple"],
         questions=[
@@ -423,7 +426,7 @@ MORE_ORIGINALS = [
                   ("rapport", "here: connection"), ("piano", "softly (a musical term)"), ("enveloppe", "wraps round (envelopper)")],
         # Dates of the play, not of Rossini's opera: first night 23 February 1775, second performance on the 26th.
         # The opera's first night in Rome (20 February 1816) also went badly, and it succeeded the next evening.
-        note="Doctor Bartholo keeps his young ward Rosine shut up at home so he can marry her; Count Almaviva, who loves her, has come to town. Basile, her music teacher, suggests ruining the Count with gossip, and explains how slander does its work. Beaumarchais knew the subject well: in 1773 and 1774 he had fought a bitter lawsuit, the Goëzman affair, partly through pamphlets. The play flopped on its first night in 1775. Beaumarchais cut it from five acts to four, and three days after that first night it was a hit. Rossini made an opera of it in 1816, and Basile's aria, « La calunnia è un venticello » (slander is a little breeze), follows this speech closely.",
+        note="Doctor Bartholo keeps his young ward Rosine shut up at home so he can marry her; Count Almaviva, who loves her, has come to town. Basile, her music teacher, suggests ruining the Count with gossip, and explains how slander spreads. Beaumarchais knew the subject well: in 1773 and 1774 he had fought a bitter lawsuit, the Goëzman affair, partly through pamphlets. The play flopped on its first night in 1775. Beaumarchais cut it from five acts to four, and three days after that first night it was a hit. Rossini made an opera of it in 1816, and Basile's aria, « La calunnia è un venticello » (slander is a little breeze), follows this speech closely.",
         edition="Le Barbier de Séville, Œuvres complètes, éd. Édouard Fournier, Laplace, 1876",
         lessons=["c1-irony"],
         topics=["culture"],
@@ -525,7 +528,7 @@ MORE_ORIGINALS = [
                   ("avoir part à", "to have a hand in"), ("commissaire", "police officer"), ("archer", "here: police guard"),
                   ("prévôt", "provost, an officer of justice"), ("gênes", "instruments of torture (old)"), ("potence", "gallows"),
                   ("bourreau", "executioner"), ("pendre", "to hang")],
-        note="Harpagon, a rich old miser, has just found that the box of gold he buried in his garden is gone. Molière played the part himself in 1668 and borrowed the idea from the Roman playwright Plautus; the comedy is in prose, which some audiences of the time found odd. When Harpagon talks to the audience as if they were the suspects, the theatre itself becomes part of the joke. His name is now a common noun: « un harpagon » is a miser.",
+        note="Harpagon, a rich old miser, has just found that the box of gold he buried in his garden is gone. Molière played the part himself in 1668 and borrowed the idea from the Roman playwright Plautus; the comedy is in prose, which some audiences of the time found odd. At one point Harpagon talks to the audience as if they were the suspects. His name is now a common noun: « un harpagon » is a miser.",
         edition="Œuvres complètes de Molière, éd. Charles Louandre, Charpentier, 1910",
         lessons=["c2-figures", "c2-older-french"],
         questions=[
@@ -599,7 +602,9 @@ MORE_ORIGINALS = [
                   ("sans trêve", "without respite"), ("vertu", "virtue"), ("à votre guise", "as you please"), ("fossé", "ditch"),
                   ("morne", "dreary, gloomy"), ("ivresse", "drunkenness, intoxication"), ("fuit", "flees, slips away (fuir)"),
                   ("gémit", "moans (gémir)"), ("esclave", "slave"), ("martyrisé", "tormented, martyred")],
-        note="Drunkenness here isn't only a matter of alcohol: it is any passion strong enough to carry us away. Baudelaire, who also wrote about hashish and opium in Les Paradis artificiels (1860), is often read as praising escape; others read the poem as a call to live intensely. It is one of the most quoted French prose poems.",
+        note="« S'enivrer » is to get drunk, and here also to be carried away by a passion, such as poetry or virtue. Baudelaire, who also wrote "
+        "about hashish and opium in Les Paradis artificiels (1860), is often read as praising escape; others read the poem as a call to live "
+        "intensely. It is one of the most quoted French prose poems.",
         edition="Petits Poèmes en prose, Michel Lévy frères, 1869",
         lessons=["a2-obligation", "a1-imperative"],
         questions=[

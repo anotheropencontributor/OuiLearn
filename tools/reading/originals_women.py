@@ -805,7 +805,10 @@ WOMEN_ORIGINALS = [
                   ("dénouait", "was untying (dénouer)"), ("rameau", "sprig, small branch"), ("rompu", "broken"),
                   ("rebouté", "set (like a broken bone, rebouter)"), ("étayé", "propped up (étayer)"), ("éclisse", "splint"),
                   ("frémir", "to tremble, quiver"), ("scellé", "sealed"), ("une fois que", "here: one time when")],
-        note="Colette (Sidonie-Gabrielle Colette, 1873-1954) grew up in Saint-Sauveur-en-Puisaye, a Burgundy village, and became one of the great French writers of the 20th century, the first woman to head the Académie Goncourt and the first French woman given a state funeral. Sido (1930) is a portrait of her mother, Sidonie Landoy, who died in 1912. The book is famous for its senses: smells, colours, and the garden. The text is at C2 because Colette's French is full of rare words and long, carefully built sentences.",
+        note="Colette (Sidonie-Gabrielle Colette, 1873-1954) grew up in Saint-Sauveur-en-Puisaye, a Burgundy village, and became one of the great "
+        "French writers of the 20th century, the first woman to head the Académie Goncourt and the first French woman given a state funeral. Sido "
+        "(1930) is a portrait of her mother, Sidonie Landoy, who died in 1912. The book is famous for its descriptions of smells, colours, and the "
+        "garden. The text is at C2 because Colette's French is full of rare words and long, carefully built sentences.",
         edition="Sido, Hachette, Le Livre de Poche, 1961",
         lessons=["c1-passe-simple", "b1-childhood"],
         topics=["people", "culture"],

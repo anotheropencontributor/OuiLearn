@@ -101,7 +101,9 @@ IDEAS = [
                   ("représentans", "representatives (1791 spelling of représentants)"), ("admissible", "eligible"),
                   ("inquiéter", "here: to trouble, harass"), ("échafaud", "scaffold (for executions)"),
                   ("Tribune", "rostrum, where speakers address the Assembly"), ("pourvu que", "provided that"), ("nul", "no one (nul ne: nobody)")],
-        note="Olympe de Gouges rewrote the 1789 Declaration article by article to include women and addressed it to Queen Marie-Antoinette; the Assembly never discussed it. Two years later she was guillotined for her political writings, which gives article 10 its weight. French women gained the right to vote in 1944.",
+        note="Olympe de Gouges rewrote the 1789 Declaration article by article to include women and addressed it to Queen Marie-Antoinette; the "
+        "Assembly never discussed it. Olympe de Gouges was guillotined two years later for her political writings. Article 10 mentions the "
+        "scaffold. French women gained the right to vote in 1944.",
         edition="Les Droits de la femme. À la reine, 1791",
         lessons=["b2-passive", "c2-legal"],
         topics=["law", "politics"],
@@ -686,7 +688,8 @@ IDEAS = [
              ["tout, sauf ce qui touche à quelque chose d'important", "des pièces de théâtre, si les censeurs les lisent",
               "tout ce qu'il veut, car il n'y a plus de censeurs"],
              "tout, sauf ce qui touche à quelque chose d'important",
-             "He may print anything « pourvu que je ne parle […] ni de l'autorité, ni du culte, ni de la politique […] ni de personne qui tienne à quelque chose »: an ironic freedom."),
+             "He may print anything « pourvu que je ne parle […] ni de l'autorité, ni du culte, ni de la politique […] ni de personne qui tienne à "
+             "quelque chose ». He is being ironic."),
         ],
     ),
     dict(
@@ -731,7 +734,10 @@ IDEAS = [
                   ("délit", "offence"), ("diffamation", "libel, defamation"), ("rancune", "grudge"), ("entité", "entity"),
                   ("malfaisance", "harm, wrongdoing"), ("hâter", "to hasten"), ("enflammé", "fiery, passionate"),
                   ("traduire en cour d'assises", "to bring before a criminal court"), ("au grand jour", "in broad daylight, openly")],
-        note="In 1894 Alfred Dreyfus, a Jewish army captain, was convicted of spying for Germany on secret evidence and sent to Devil's Island. When the real spy, Major Esterhazy, was acquitted in January 1898, the novelist Zola published this open letter on the front page of L'Aurore; Clemenceau chose the headline. Zola was convicted of libel, as he expected, and fled to England. The Affair split France and laid bare its antisemitism; Dreyfus was cleared only in 1906.",
+        note="In 1894 Alfred Dreyfus, a Jewish army captain, was convicted of spying for Germany on secret evidence and sent to Devil's Island. "
+        "When the real spy, Major Esterhazy, was acquitted in January 1898, the novelist Zola published this open letter on the front page of "
+        "L'Aurore; Clemenceau chose the headline. Zola was convicted of libel, as he expected, and fled to England. The Affair divided France and "
+        "showed how strong antisemitism was there; Dreyfus was cleared only in 1906.",
         edition="L'Aurore, 13 janvier 1898",
         lessons=["c1-persuade", "c1-emphasis"],
         topics=["politics", "law"],

@@ -76,7 +76,7 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - A typed answer in a lesson that is wrong only because of its accents says so. Putting words in order says when one is extra, and **Check** waits until the sentence has enough words. A line under it says how many are left to place.
 - At A1, the lessons **More verbs in the présent** and **Talk about the weather** come earlier. Lessons you've done stay done, and routines keep their lessons.
 - Lessons explain the imparfait with the words a course uses: a description, a habit, or an action that was going on.
-- The explanations in many lessons and common mistakes are in plainer words, and some lessons have a clearer title.
+- The explanations in many lessons and common mistakes and some notes on the reading texts are in plainer words, and a few lessons have a clearer title.
 
 ### Small words
 

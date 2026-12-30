@@ -1,5 +1,5 @@
 {
- "version": 39,
+ "version": 41,
  "texts": [
   {
    "id": "texto-de-montreal",
@@ -1231,7 +1231,7 @@
    "theme": "culture",
    "region": "qc",
    "culture": "life",
-   "hook": "Rain, cards, and no internet",
+   "hook": "A rainy weekend at a cottage with no internet",
    "note": "In Québec, « un chalet » is a cottage in the country, often by a lake, and many families rent or share one. « Fin de semaine » is the usual word there for the weekend, and « auto » for a car.",
    "paragraphs": [
     {
@@ -1555,7 +1555,7 @@
    "theme": "culture",
    "region": "qc",
    "culture": "life",
-   "hook": "Milk at eleven at night, and some confusion",
+   "hook": "What « dépanneur » means in Québec and in France",
    "note": "« Dépanner » is to help someone out, or to get a broken-down car going again. In Québec, « un dépanneur » is a corner shop that helps you out when the others are closed, and many people call it « le dép ». In France, « un dépanneur » is a breakdown mechanic.",
    "paragraphs": [
     {
@@ -2061,7 +2061,7 @@
    "theme": "culture",
    "region": "qc",
    "culture": "life",
-   "hook": "Thirty boots, and a hole in a sock",
+   "hook": "Taking your boots off at a party in Québec",
    "note": "In Québec, snow and road salt make floors wet and white, so guests take their boots off in the hall and walk about in socks. Some people bring a pair of shoes or slippers. It's polite to take them off without being asked.",
    "paragraphs": [
     {
@@ -2255,7 +2255,7 @@
    "form": "story",
    "theme": "everyday",
    "region": "qc",
-   "note": "A family in Québec, where « fête » is the everyday word for a birthday. In France, people say « anniversaire ». « Tarte au sucre » is a favourite dessert in Québec, and « Patate » (potato) is a good name for a small dog. Notice « et toi ? » and « moi, je déteste… »: « toi » and « moi » put a person in the spotlight.",
+   "note": "A family in Québec, where « fête » is the everyday word for a birthday. In France, people say « anniversaire ». « Tarte au sucre » is a favourite dessert in Québec. The dog's name, « Patate », means potato. Notice « et toi ? » and « moi, je déteste… »: « toi » and « moi » stress who you're talking about.",
    "paragraphs": [
     {
      "fr": "Samedi, quatre heures. C'est la fête de grand-papa. Il a soixante-dix ans aujourd'hui, et toute la famille est chez nous.",
@@ -3446,7 +3446,7 @@
    "theme": "culture",
    "region": "qc",
    "culture": "classics",
-   "hook": "When Saturday evening belonged to one team",
+   "hook": "Saturday evenings watching hockey on TV",
    "note": "The programme was on Radio-Canada on Saturdays from 1952 to 2004. Its best-known voice was René Lecavalier, who found French words for a game that people had mostly described in English. In Québec, « compter un but » is to score a goal, where France says « marquer un but ».",
    "paragraphs": [
     {
@@ -3531,7 +3531,7 @@
    "theme": "culture",
    "region": "qc",
    "culture": "classics",
-   "hook": "Pyjamas, cartoons, and the same films every December",
+   "hook": "The children's films shown every December in Québec",
    "note": "Ciné-cadeau has been part of Christmas in Québec for decades. « Le temps des Fêtes », often with a capital F, is what people there call the weeks around Christmas and New Year.",
    "paragraphs": [
     {
@@ -4030,7 +4030,7 @@
    "theme": "culture",
    "region": "qc",
    "culture": "life",
-   "hook": "Hockey at six in the morning, for the love of a six-year-old",
+   "hook": "A six-year-old's hockey game, very early in the morning",
    "note": "In Québec, « un aréna » is an ice rink, and it's masculine. Children start hockey young, and teams share the ice, so some games are very early. The puck is « la rondelle » there, and « le palet » in France. « Une tuque » is a woolly hat.",
    "paragraphs": [
     {
@@ -4115,7 +4115,7 @@
    "theme": "culture",
    "region": "qc",
    "culture": "classics",
-   "hook": "Two armies, one snow fort, and a dog",
+   "hook": "A 1984 film about children who have a snowball war",
    "note": "André Melançon directed the film, which was shot around Baie-Saint-Paul. It was the first of a series of films for families, Contes pour tous. There's also an animated version from 2015. In France, a tuque is « un bonnet ».",
    "paragraphs": [
     {
@@ -5572,7 +5572,7 @@
    "form": "story",
    "theme": "literature",
    "region": "fr",
-   "note": "A mystery in five short parts. Saint-Malo is a port in Brittany, with a railway station and old stone walls beside the sea. « Mamie » is what many children in France call their grandmother, and they go on saying it as adults. Watch the two past tenses: the passé composé moves the story on (« j'ai ouvert la valise »), and the imparfait paints what was there (« il pleuvait »). Some things that people say, or don't say, are clues.",
+   "note": "A mystery in five short parts. Saint-Malo is a port in Brittany, with a railway station and old stone walls beside the sea. « Mamie » is what many children in France call their grandmother, and they go on saying it as adults. Notice the two past tenses: the passé composé tells what happened (« j'ai ouvert la valise »), and the imparfait describes how things were (« il pleuvait »). Some things that people say, or don't say, are clues.",
    "paragraphs": [
     {
      "fr": "C'était un vendredi d'octobre. J'étais dans le train de Saint-Malo, où habite ma grand-mère. Deux jours plus tard, c'était son anniversaire : quatre-vingts ans !",
@@ -6077,7 +6077,7 @@
    "theme": "culture",
    "region": "fr",
    "culture": "classics",
-   "hook": "The Christmas song that nobody can escape",
+   "hook": "A Christmas song you hear everywhere in December",
    "note": "The song has words by Raymond Vincy and music by Henri Martinet, and it's one of the best-selling singles ever in France. It's well known in Québec too. The words are still protected, so they aren't given here, but they're easy to find and simple enough to sing along to.",
    "paragraphs": [
     {
@@ -6402,7 +6402,7 @@
    "theme": "culture",
    "region": "fr",
    "culture": "life",
-   "hook": "A beautiful bouquet, and a silence at the door",
+   "hook": "Flowers you don't take to dinner in France",
    "note": "All Saints' Day, « la Toussaint », is a public holiday in France. People visit family graves, and since the end of the First World War the flower for it has been the chrysanthemum. Most other flowers are a fine gift for your hosts. The expression at the end belongs to this family only.",
    "paragraphs": [
     {
@@ -6572,7 +6572,7 @@
    "theme": "culture",
    "region": "qc",
    "culture": "life",
-   "hook": "A bonfire, a guitar, and a song everyone knows",
+   "hook": "A bonfire the evening before Québec's national holiday",
    "note": "24 June has been the feast of French Canadians since 1834, a public holiday in Québec since 1925, and officially la Fête nationale since 1977. There are concerts, parades, and bonfires, often on the evening of the 23rd. The fleur-de-lis is on Québec's flag.",
    "paragraphs": [
     {
@@ -6649,8 +6649,8 @@
    "theme": "culture",
    "region": "fr",
    "culture": "classics",
-   "hook": "A children's book that adults read again in secret",
-   "note": "The book came out in New York in 1943 and in France in 1946. It has been translated into more than six hundred languages and dialects. The French is simple and beautiful, so it's a good first whole book from about B1. Much of it is in the passé simple, the past tense of written stories.",
+   "hook": "A children's book that adults read again",
+   "note": "The book came out in New York in 1943 and in France in 1946. It has been translated into more than six hundred languages and dialects. The French is fairly simple, so it's a good first whole book from about B1. Much of it is in the passé simple, the past tense of written stories.",
    "paragraphs": [
     {
      "fr": "Un pilote est tombé en panne au milieu du désert. Il est seul, il a peu d'eau et il doit réparer son avion. Et voilà qu'un enfant apparaît et lui demande… un dessin.",
@@ -7139,7 +7139,7 @@
    "region": "qc",
    "culture": "life",
    "hook": "The day when half the street changes homes",
-   "note": "Moving Day is a Québec custom that surprises visitors: more than a hundred thousand households move on or around the same day. Notice « divan », the usual Québec word for a sofa, « bail » (plural « baux ») for a lease, and the outdoor staircases typical of Montréal's older streets.",
+   "note": "Moving Day is a Québec custom: more than a hundred thousand households move on or around the same day. Notice « divan », the usual Québec word for a sofa, « bail » (plural « baux ») for a lease, and the outdoor staircases typical of Montréal's older streets.",
    "paragraphs": [
     {
      "fr": "Au Québec, le 1er juillet, ce n'est pas seulement la fête du Canada. C'est aussi le jour où des centaines de milliers de personnes déménagent en même temps, parce que la plupart des baux se terminent le 30 juin.",
@@ -7370,7 +7370,7 @@
    "theme": "culture",
    "region": "fr",
    "culture": "classics",
-   "hook": "Two Frenchmen, three airmen, and a very long chase",
+   "hook": "A 1966 comedy set in wartime France",
    "note": "Gérard Oury directed the film, with two of France's best-loved comic actors: Bourvil as the painter and Louis de Funès as the conductor. « Une vadrouille » is a ramble. In Québec, it's also a mop. The film's English title is Don't Look Now… We're Being Shot At!",
    "paragraphs": [
     {
@@ -8067,7 +8067,7 @@
    "form": "everyday",
    "theme": "everyday",
    "region": "fr",
-   "note": "A notice in a block of flats in France, and what the neighbours wrote under it. Paper and packaging go together in the yellow bin, and glass goes in containers in the street in many towns. The rules and the colours change a little from one town to another. The notice is polite on the surface: « je me permets de », « vous remercient », and « est prié de » are ways to tell people off without saying so. The answers show three ways to give an opinion: « je suis d'accord, mais… », « à mon avis », and « je trouve que ».",
+   "note": "A notice in a block of flats in France, and what the neighbours wrote under it. Paper and packaging go together in the yellow bin, and glass goes in containers in the street in many towns. The rules and the colours change a little from one town to another. The notice sounds polite, but « je me permets de », « vous remercient », and « est prié de » are used here to tell people off. The answers show three ways to give an opinion: « je suis d'accord, mais… », « à mon avis », and « je trouve que ».",
    "paragraphs": [
     {
      "fr": "Chers voisins,",
@@ -8934,7 +8934,7 @@
    "form": "everyday",
    "theme": "everyday",
    "region": "qc",
-   "note": "Pages from a diary in Montréal. Notice how the tenses share the work: the passé composé for what happened, the imparfait for what was going on, and the plus-que-parfait (« que j'avais commencé ») for what came before. Québec words: « cellulaire » for a mobile phone, « cadran », an informal word for an alarm clock, and « manquer l'autobus », where people in France usually say « rater le bus ».",
+   "note": "Pages from a diary in Montréal. Notice the tenses: the passé composé for what happened, the imparfait for what was going on, and the plus-que-parfait (« que j'avais commencé ») for what came before. Québec words: « cellulaire » for a mobile phone, « cadran », an informal word for an alarm clock, and « manquer l'autobus », where people in France usually say « rater le bus ».",
    "paragraphs": [
     {
      "fr": "Lundi\nHier soir, mon cellulaire est tombé dans l'évier pendant que je faisais la vaisselle. À la boutique, on m'a dit que la réparation prendrait une semaine. Une semaine ! J'ai ri, puis j'ai compris que ce n'était pas une blague.",
@@ -9574,7 +9574,7 @@
    "theme": "culture",
    "region": "fr",
    "culture": "life",
-   "hook": "The exam that a whole country discusses over lunch",
+   "hook": "The philosophy exam at the end of lycée",
    "note": "In France, everyone preparing for the general or technological bac studies philosophy in the last year of lycée. Marks are out of twenty, and ten is a pass. Notice « passer un examen »: it means to sit an exam, not to pass it, which is « réussir » or « avoir ».",
    "paragraphs": [
     {
@@ -9675,7 +9675,7 @@
    "theme": "culture",
    "region": "qc",
    "culture": "classics",
-   "hook": "Fifteen women, a million stamps, and a scandal",
+   "hook": "A 1968 play whose language shocked people",
    "note": "Shops used to give trading stamps with each purchase, to be swapped for goods. « Joual » is a way of saying « cheval » in the speech it names. The play has fifteen characters, all of them women. A musical came in 2010, and a film, Nos belles-sœurs, in 2024.",
    "paragraphs": [
     {
@@ -9788,7 +9788,7 @@
    "theme": "culture",
    "region": "fr",
    "culture": "life",
-   "hook": "The question that divides offices, families, and motorways",
+   "hook": "When should you take your summer holiday?",
    "note": "Employees in France have at least five weeks of paid holiday a year, and schools close for about eight weeks in summer. « Bison Futé », the state traffic service, rates each day of departures from green to black.",
    "paragraphs": [
     {
@@ -10561,7 +10561,7 @@
    "form": "everyday",
    "theme": "everyday",
    "region": "fr",
-   "note": "A morning in a French company, seen through its emails. Office French has two voices, and here they collide: the polite one, meant for everyone (« je compte sur la bonne volonté de chacun », « sauf erreur de ma part », « merci de ne pas tenir compte de »), and the one people use between friends (« elle est gonflée », « on déjeune dehors ? »). Look at how each message ends as well. « Bien à vous » is courteous, and when a sender who used it at nine o'clock signs with a name alone at a quarter to ten, something has changed.",
+   "note": "A morning in a French company, seen through its emails. The emails mix two registers: the formal one, for messages to everyone (« je compte sur la bonne volonté de chacun », « sauf erreur de ma part », « merci de ne pas tenir compte de »), and the casual one people use between friends (« elle est gonflée », « on déjeune dehors ? »). Look at how each message ends as well. « Bien à vous » is courteous, but the sender who used it at nine o'clock signs with only a name at a quarter to ten, because she's annoyed.",
    "paragraphs": [
     {
      "fr": "De : Sandrine Vasselot\nÀ : tout le personnel\nObjet : cuisine du troisième étage\nLundi, 9 h 02",
@@ -10743,7 +10743,7 @@
       "de manger du poisson au bureau"
      ],
      "answer": "de n'avoir jamais répondu à sa demande",
-     "why": "« Nous en avons pourtant demandé un il y a deux ans. » The « pourtant » does the complaining, and Martine's « Trois ans » finishes it."
+     "why": "« Nous en avons pourtant demandé un il y a deux ans. » « Pourtant » (and yet) shows that he is complaining, and Martine says that it was even longer ago: « Trois ans. »"
     },
     {
      "question": "Qu'y a-t-il de drôle dans le dernier message de Thierry ?",
@@ -10770,7 +10770,7 @@
    "form": "press",
    "theme": "everyday",
    "region": "fr",
-   "note": "A feature article of the kind that French local papers print at weekends. Valbrune and its people are invented, but book boxes are found all over France, often in old phone boxes, and the arguments about people who empty them to sell the books are real. Notice the tools of the trade: a short opening paragraph that sums up the subject (« le chapeau »), scenes in the present tense, and a different verb almost every time somebody is quoted (« assure », « reconnaît », « résume »), with « nie » for what she won't admit.",
+   "note": "A feature article of the kind that French local papers print at weekends. Valbrune and its people are invented, but book boxes are found all over France, often in old phone boxes, and the arguments about people who empty them to sell the books are real. Notice what is typical of such an article: a short opening paragraph that sums up the subject (« le chapeau »), scenes in the present tense, and a different verb almost every time somebody is quoted (« assure », « reconnaît », « résume »), with « nie » for what she won't admit.",
    "paragraphs": [
     {
      "fr": "Chacun peut y prendre un livre, chacun peut en laisser un. À Valbrune, l'ancienne cabine téléphonique de la place du marché est devenue une boîte à livres : une bibliothèque sans carte, sans horaires et sans gardien. Nous y avons passé une semaine. Elle est moins tranquille qu'elle n'en a l'air.",
@@ -11759,7 +11759,7 @@
    "year": 1870,
    "form": "novel",
    "theme": "literature",
-   "note": "The opening of the novel that introduced Captain Nemo and the Nautilus, published in 1869 and 1870. Verne writes like a newspaper dispatch, piling up real maritime titles to make the mysterious thing feel real. Author controversy: Some of Verne's novels contain antisemitic caricatures, and he took the anti-Dreyfus side in the Dreyfus Affair.",
+   "note": "The opening of the novel that introduced Captain Nemo and the Nautilus, published in 1869 and 1870. Verne writes as if for a newspaper and lists real maritime titles, which makes the mystery more believable. Author controversy: Some of Verne's novels contain antisemitic caricatures, and he took the anti-Dreyfus side in the Dreyfus Affair.",
    "edition": "Vingt mille lieues sous les mers, J. Hetzel, 1870",
    "paragraphs": [
     {
@@ -12503,7 +12503,7 @@
    "form": "law",
    "theme": "rights",
    "region": "fr",
-   "note": "Olympe de Gouges rewrote the 1789 Declaration article by article to include women and addressed it to Queen Marie-Antoinette; the Assembly never discussed it. Two years later she was guillotined for her political writings, which gives article 10 its weight. French women gained the right to vote in 1944.",
+   "note": "Olympe de Gouges rewrote the 1789 Declaration article by article to include women and addressed it to Queen Marie-Antoinette; the Assembly never discussed it. Olympe de Gouges was guillotined two years later for her political writings. Article 10 mentions the scaffold. French women gained the right to vote in 1944.",
    "edition": "Les Droits de la femme. À la reine, 1791",
    "paragraphs": [
     {
@@ -13431,7 +13431,7 @@
    "year": 1668,
    "form": "fable",
    "theme": "literature",
-   "note": "A proud oak pities a reed, and then the wind rises. The reed's answer to the oak is still quoted today. The B1 retelling tells the same fable in simpler French.",
+   "note": "A proud oak pities a reed because the wind bends it, until a storm comes. The reed's answer to the oak is still quoted today. The B1 retelling tells the same fable in simpler French.",
    "edition": "Fables, Bernardin-Béchet, 1874",
    "paragraphs": [
     {
@@ -13587,7 +13587,7 @@
    "year": 1668,
    "form": "fable",
    "theme": "literature",
-   "note": "The first line is a proverb in French today. « Avais-je pas raison ? » leaves out the « ne », which was normal in verse in La Fontaine's day. Ellébore is the joke in the middle: the plant was believed to cure madness, so the hare is calling the tortoise mad. The A2 retelling tells the same story in simpler French.",
+   "note": "The first line is a proverb in French today. « Avais-je pas raison ? » leaves out the « ne », which was normal in verse in La Fontaine's day. The mention of « ellébore » is a joke: the plant was believed to cure madness, so the hare is calling the tortoise mad. The A2 retelling tells the same story in simpler French.",
    "edition": "Fables, Bernardin-Béchet, 1874",
    "paragraphs": [
     {
@@ -15334,7 +15334,7 @@
    "form": "press",
    "theme": "everyday",
    "region": "fr",
-   "note": "A restaurant review. The place is invented, and so is the critic, who speaks of himself or herself as « nous », as French critics often do. Very little here is said straight out. « Elle n'est pas mauvaise » is faint praise, « des gigots se sont plaints pour moins que cela » plays on what people say of a small offence (« on s'est fâché pour moins que ça », people have got angry over less), and « entrée » means two things here. The compliments are sincere, which is why they are precise.",
+   "note": "A restaurant review. The place is invented, and so is the critic, who speaks of himself or herself as « nous », as French critics often do. Much of the criticism is indirect. « Elle n'est pas mauvaise » is faint praise, « des gigots se sont plaints pour moins que cela » plays on what people say of a small offence (« on s'est fâché pour moins que ça », people have got angry over less), and « entrée » means two things here. The compliments are sincere.",
    "paragraphs": [
     {
      "fr": "Il faut réserver trois semaines à l'avance chez Germination lente, ce qui laisse le temps d'avoir faim. C'est une sage précaution.",
@@ -15498,7 +15498,7 @@
    "form": "press",
    "theme": "ideas",
    "region": "fr",
-   "note": "An opinion piece (« une tribune ») and a reader's answer, in an invented newspaper. When to say « tu » is a real and endless subject in France, where many brands and employers have taken it up. In Québec, « tu » comes sooner between strangers, though many people still begin with « vous ». « Nous n'avons pas gardé les cochons ensemble » (we didn't keep pigs together) is what a French person says, or thinks, when somebody is too familiar. Both writers argue with pictures as much as with reasons: follow the door from one letter to the other.",
+   "note": "An opinion piece (« une tribune ») and a reader's answer, in an invented newspaper. When to say « tu » is often debated in France, where many brands and employers now use it. In Québec, « tu » comes sooner between strangers, though many people still begin with « vous ». « Nous n'avons pas gardé les cochons ensemble » (we didn't keep pigs together) is what a French person says, or thinks, when somebody is too familiar. The first writer compares « tu » to a door, and the reader's answer takes up the same comparison.",
    "paragraphs": [
     {
      "fr": "Samedi, une banque m'a tutoyé. « Ton relevé est disponible, Bertrand ! » Le lendemain, ce fut une marque de chaussettes, qui voulait savoir si j'étais « prêt pour l'aventure ». J'ai cinquante-huit ans, un crédit immobilier et des pieds ordinaires. Je ne me souviens pas d'avoir gardé les cochons avec ces gens-là.",
@@ -15868,7 +15868,7 @@
    "year": 1747,
    "form": "novel",
    "theme": "ideas",
-   "note": "Near the end of Zadig (1747), the angel Jesrad explains that every apparent evil serves a hidden order. Does Voltaire agree with him? Look closely at one small word of Zadig's. Author controversy: Several of Voltaire's works contain hostile passages about Jewish people.",
+   "note": "Near the end of Zadig (1747), the angel Jesrad explains that every apparent evil serves a hidden order. Voltaire doesn't say whether he agrees, but notice Zadig's last word, « mais ». Author controversy: Several of Voltaire's works contain hostile passages about Jewish people.",
    "edition": "Œuvres complètes de Voltaire, tome 21, Garnier, 1879",
    "paragraphs": [
     {
@@ -16268,7 +16268,7 @@
    "year": 1870,
    "form": "poem",
    "theme": "literature",
-   "note": "Written in October 1870, during the Franco-Prussian War, the month Rimbaud turned sixteen, and first published in 1888. Read it once to the end before looking up words: the last line changes everything before it.",
+   "note": "Written in October 1870, during the Franco-Prussian War, the month Rimbaud turned sixteen, and first published in 1888. Read it once to the end before looking up words: the last line changes the meaning of the whole poem.",
    "edition": "Poésies complètes, Vanier, 1895",
    "paragraphs": [
     {
@@ -16896,7 +16896,7 @@
    "year": 1869,
    "form": "poem",
    "theme": "literature",
-   "note": "Drunkenness here isn't only a matter of alcohol: it is any passion strong enough to carry us away. Baudelaire, who also wrote about hashish and opium in Les Paradis artificiels (1860), is often read as praising escape; others read the poem as a call to live intensely. It is one of the most quoted French prose poems.",
+   "note": "« S'enivrer » is to get drunk, and here also to be carried away by a passion, such as poetry or virtue. Baudelaire, who also wrote about hashish and opium in Les Paradis artificiels (1860), is often read as praising escape; others read the poem as a call to live intensely. It is one of the most quoted French prose poems.",
    "edition": "Petits Poèmes en prose, Michel Lévy frères, 1869",
    "paragraphs": [
     {
@@ -17698,7 +17698,7 @@
    "year": 1885,
    "form": "novel",
    "theme": "literature",
-   "note": "The opening of Zola's 1885 novel about coal miners in northern France. Notice how Zola turns a flat northern plain into a dark ocean: « rafales », « mer », « jetée », « embrun ».",
+   "note": "The opening of Zola's 1885 novel about coal miners in northern France. Zola describes a flat northern plain as if it were a stormy sea: « rafales », « mer », « jetée », « embrun ».",
    "edition": "Germinal, G. Charpentier, 1885",
    "paragraphs": [
     {
@@ -18139,7 +18139,7 @@
    "form": "play",
    "theme": "literature",
    "region": "fr",
-   "note": "Doctor Bartholo keeps his young ward Rosine shut up at home so he can marry her; Count Almaviva, who loves her, has come to town. Basile, her music teacher, suggests ruining the Count with gossip, and explains how slander does its work. Beaumarchais knew the subject well: in 1773 and 1774 he had fought a bitter lawsuit, the Goëzman affair, partly through pamphlets. The play flopped on its first night in 1775. Beaumarchais cut it from five acts to four, and three days after that first night it was a hit. Rossini made an opera of it in 1816, and Basile's aria, « La calunnia è un venticello » (slander is a little breeze), follows this speech closely.",
+   "note": "Doctor Bartholo keeps his young ward Rosine shut up at home so he can marry her; Count Almaviva, who loves her, has come to town. Basile, her music teacher, suggests ruining the Count with gossip, and explains how slander spreads. Beaumarchais knew the subject well: in 1773 and 1774 he had fought a bitter lawsuit, the Goëzman affair, partly through pamphlets. The play flopped on its first night in 1775. Beaumarchais cut it from five acts to four, and three days after that first night it was a hit. Rossini made an opera of it in 1816, and Basile's aria, « La calunnia è un venticello » (slander is a little breeze), follows this speech closely.",
    "edition": "Le Barbier de Séville, Œuvres complètes, éd. Édouard Fournier, Laplace, 1876",
    "paragraphs": [
     {
@@ -19127,7 +19127,7 @@
       "tout ce qu'il veut, car il n'y a plus de censeurs"
      ],
      "answer": "tout, sauf ce qui touche à quelque chose d'important",
-     "why": "He may print anything « pourvu que je ne parle […] ni de l'autorité, ni du culte, ni de la politique […] ni de personne qui tienne à quelque chose »: an ironic freedom."
+     "why": "He may print anything « pourvu que je ne parle […] ni de l'autorité, ni du culte, ni de la politique […] ni de personne qui tienne à quelque chose ». He is being ironic."
     }
    ]
   },
@@ -19760,7 +19760,7 @@
    "form": "letter",
    "theme": "ideas",
    "region": "fr",
-   "note": "In 1894 Alfred Dreyfus, a Jewish army captain, was convicted of spying for Germany on secret evidence and sent to Devil's Island. When the real spy, Major Esterhazy, was acquitted in January 1898, the novelist Zola published this open letter on the front page of L'Aurore; Clemenceau chose the headline. Zola was convicted of libel, as he expected, and fled to England. The Affair split France and laid bare its antisemitism; Dreyfus was cleared only in 1906.",
+   "note": "In 1894 Alfred Dreyfus, a Jewish army captain, was convicted of spying for Germany on secret evidence and sent to Devil's Island. When the real spy, Major Esterhazy, was acquitted in January 1898, the novelist Zola published this open letter on the front page of L'Aurore; Clemenceau chose the headline. Zola was convicted of libel, as he expected, and fled to England. The Affair divided France and showed how strong antisemitism was there; Dreyfus was cleared only in 1906.",
    "edition": "L'Aurore, 13 janvier 1898",
    "paragraphs": [
     {
@@ -19993,7 +19993,7 @@
    "year": 1668,
    "form": "play",
    "theme": "literature",
-   "note": "Harpagon, a rich old miser, has just found that the box of gold he buried in his garden is gone. Molière played the part himself in 1668 and borrowed the idea from the Roman playwright Plautus; the comedy is in prose, which some audiences of the time found odd. When Harpagon talks to the audience as if they were the suspects, the theatre itself becomes part of the joke. His name is now a common noun: « un harpagon » is a miser.",
+   "note": "Harpagon, a rich old miser, has just found that the box of gold he buried in his garden is gone. Molière played the part himself in 1668 and borrowed the idea from the Roman playwright Plautus; the comedy is in prose, which some audiences of the time found odd. At one point Harpagon talks to the audience as if they were the suspects. His name is now a common noun: « un harpagon » is a miser.",
    "edition": "Œuvres complètes de Molière, éd. Charles Louandre, Charpentier, 1910",
    "paragraphs": [
     {
@@ -21803,7 +21803,7 @@
    "year": 1884,
    "form": "story",
    "theme": "literature",
-   "note": "One of the best-known short stories in French. It first appeared in the newspaper Le Gaulois on 17 February 1884. Maupassant had spent years as a poorly paid clerk, first at the Navy Ministry and then at the Ministry of Public Instruction, so he knew the world of the Loisels from the inside. The story is long enough to read a page at a time. It has been read as a lesson about vanity, and also as a picture of how little room a woman without money had in Paris at the time. Keep the last line for the end.",
+   "note": "One of the best-known short stories in French. It first appeared in the newspaper Le Gaulois on 17 February 1884. Maupassant had spent years as a poorly paid clerk, first at the Navy Ministry and then at the Ministry of Public Instruction, so he knew the kind of life the Loisels lead. The story is long enough to read a page at a time. It has been read as a lesson about vanity, and also as a picture of how little room a woman without money had in Paris at the time. Don't look at the last line before you get there.",
    "edition": "Contes du jour et de la nuit, C. Marpon et E. Flammarion, 1885",
    "paragraphs": [
     {
@@ -23597,7 +23597,7 @@
    "form": "essay",
    "theme": "ideas",
    "region": "fr",
-   "note": "An essay in the French tradition that began with Montaigne, whose chapters have titles such as « De l'oisiveté » and « De l'amitié »: a small subject, looked at from every side, in the first person. The philosopher in the forests is a wink at Rousseau, who imagined human beings before society living there alone. The calculation about the tills is right. Notice « que n'ont-ils attendu », a literary way to express a regret (if only they had), where « ne » stands without « pas ».",
+   "note": "An essay in the French tradition that began with Montaigne, whose chapters have titles such as « De l'oisiveté » and « De l'amitié »: a small subject, looked at from every side, in the first person. The philosopher in the forests is a reference to Rousseau, who imagined human beings before society living there alone. The calculation about the tills is right. Notice « que n'ont-ils attendu », a literary way to express a regret (if only they had), where « ne » stands without « pas ».",
    "paragraphs": [
     {
      "fr": "Il n'est guère de lieu où l'on pense aussi mal, et aussi longtemps, que dans une file d'attente. J'ai pourtant fini par y prendre goût. C'est peut-être le dernier endroit public où personne ne nous demande notre avis.",
@@ -23740,7 +23740,7 @@
       "Nous oublions les jours où la nôtre a gagné."
      ],
      "answer": "Nous oublions les jours où la nôtre a gagné.",
-     "why": "« nous ne tenons registre que de nos défaites ». Chance does the rest: with three tills, the best queue is somebody else's two times out of three."
+     "why": "« nous ne tenons registre que de nos défaites ». The other reason is chance: with three tills, the best queue is somebody else's two times out of three."
     },
     {
      "question": "Comment comprendre la dernière phrase ?",
@@ -23767,7 +23767,7 @@
    "form": "story",
    "theme": "literature",
    "region": "qc",
-   "note": "A short story set in Québec, told in the passé simple, as literary French still does today. « Un préposé » is short for « préposé aux bénéficiaires », someone who helps residents and patients in their daily care, and « stationnement » is the Québec word for a car park. The narrator hardly ever names what she feels. Watch what she says instead: a verb that would suit a lamp, a nod, a number of trips. The story never explains its title, but every « quatrième étage » in it is said in a different way.",
+   "note": "A short story set in Québec, told in the passé simple, as literary French still does today. « Un préposé » is short for « préposé aux bénéficiaires », someone who helps residents and patients in their daily care, and « stationnement » is the Québec word for a car park. The narrator hardly ever says what she feels, but details show it, such as the number of trips she and her mother make in the lift. « Quatrième étage » is said more than once in the story, and not in the same way each time.",
    "paragraphs": [
     {
      "fr": "On m'avait payée cent dollars pour une matinée. J'avais vingt-six ans, un loyer en retard et une voix qu'un professeur de diction avait déclarée « neutre, mais qui sourit ». Dans un studio grand comme un placard, j'avais lu des étages, du premier au quarantième, puis « sous-sol », « rez-de-chaussée », « attention à la fermeture des portes ». L'ingénieur du son m'avait fait recommencer le quatrième : je le disais, paraît-il, comme une mauvaise nouvelle.",
@@ -24158,7 +24158,7 @@
    "year": 1913,
    "form": "novel",
    "theme": "literature",
-   "note": "The first lines of À la recherche du temps perdu (1913). For a habit you would expect the imparfait, but Proust writes « je me suis couché »: with « longtemps », the passé composé shows that whole time of his life as over. The imparfait then takes over for what used to happen night after night.",
+   "note": "The first lines of À la recherche du temps perdu (1913). For a habit you would expect the imparfait, but Proust writes « je me suis couché »: with « longtemps », the passé composé shows that whole time of his life as over. The imparfait then describes what used to happen night after night.",
    "edition": "Du côté de chez Swann, Gallimard, 1946",
    "paragraphs": [
     {
@@ -24885,7 +24885,7 @@
    "form": "story",
    "theme": "literature",
    "region": "fr",
-   "note": "Colette (Sidonie-Gabrielle Colette, 1873-1954) grew up in Saint-Sauveur-en-Puisaye, a Burgundy village, and became one of the great French writers of the 20th century, the first woman to head the Académie Goncourt and the first French woman given a state funeral. Sido (1930) is a portrait of her mother, Sidonie Landoy, who died in 1912. The book is famous for its senses: smells, colours, and the garden. The text is at C2 because Colette's French is full of rare words and long, carefully built sentences.",
+   "note": "Colette (Sidonie-Gabrielle Colette, 1873-1954) grew up in Saint-Sauveur-en-Puisaye, a Burgundy village, and became one of the great French writers of the 20th century, the first woman to head the Académie Goncourt and the first French woman given a state funeral. Sido (1930) is a portrait of her mother, Sidonie Landoy, who died in 1912. The book is famous for its descriptions of smells, colours, and the garden. The text is at C2 because Colette's French is full of rare words and long, carefully built sentences.",
    "edition": "Sido, Hachette, Le Livre de Poche, 1961",
    "paragraphs": [
     {

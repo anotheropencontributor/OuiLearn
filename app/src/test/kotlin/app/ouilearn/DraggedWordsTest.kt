@@ -171,6 +171,8 @@ class DraggedWordsTest {
         Robolectric.buildActivity(OuiLearnActivity::class.java, Intent(Intent.ACTION_MAIN).setClass(app, OuiLearnActivity::class.java)).use { controller ->
             val _ = controller.setup()
             tap("Learn")
+            // Learn opens on the section it was left on, also by a test before this one.
+            tap("Practice")
             tap("Small words")
             tap("Start")
             compose.waitUntil(60_000) { shows(startAgain) }

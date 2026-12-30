@@ -298,6 +298,11 @@ data class Routine(
     /** The ID of the [Course] whose [week] this is, or null for any other routine. */
     val course: String? = null,
     val week: Int? = null,
+    /**
+     * The number of this routine while it is in use beside the learner's first one, or null for that one and for
+     * a routine that is only saved. An earlier version skips it, and has the routine among the saved ones.
+     */
+    val beside: Int? = null,
 ) {
     /**
      * Whether a step that repeats falls on this day, which makes it count for the streak. Any other
@@ -399,6 +404,7 @@ data class Routine(
         name = name?.let(::plainName),
         course = course.takeIf { isOfCourse },
         week = week.takeIf { isOfCourse },
+        beside = beside?.takeIf { it > 0 },
     ).settled()
 
     /**
@@ -450,8 +456,11 @@ data class Routine(
         const val MAX_NAME = 40
         private const val MAX_COURSE_ID = 100
 
-        /** How many routines are kept besides the one in use. */
+        /** How many routines are kept besides the first one in use, with those in use [beside] it. */
         const val MAX_SAVED = 20
+
+        /** How many can be in use at once: the learner's own and two courses. Today has a line for the next step of each. */
+        const val MAX_IN_USE = 3
 
         private val json = Json { ignoreUnknownKeys = true; encodeDefaults = false }
 
@@ -475,10 +484,10 @@ data class Routine(
             if (text.isNullOrBlank()) return emptyList()
             val saved = runCatching { json.parseToJsonElement(text) as? JsonArray }.getOrNull() ?: return emptyList()
             return saved.mapNotNull { one ->
-                val kept = ((one as? JsonObject)?.get("items") as? JsonArray)?.filter { it.kind() in ITEM_KINDS }
-                // Without the field it is the usual step, which isn't written.
-                if (kept != null && kept.isEmpty()) return@mapNotNull null
-                runCatching { json.decodeFromJsonElement(serializer(), knownKindsOnly(one)) }.getOrNull()?.sanitized()?.plan()?.takeIf { it.items.isNotEmpty() }
+                val items = (one as? JsonObject)?.get("items") as? JsonArray
+                // Without the field it is the usual step, which isn't written. One in use can have no steps yet.
+                if (items != null && items.none { it.kind() in ITEM_KINDS } && (items.isNotEmpty() || "beside" !in one)) return@mapNotNull null
+                runCatching { json.decodeFromJsonElement(serializer(), knownKindsOnly(one)) }.getOrNull()?.sanitized()?.let { it.plan().copy(beside = it.beside) }?.takeIf { it.items.isNotEmpty() || it.beside != null }
             }
         }
 

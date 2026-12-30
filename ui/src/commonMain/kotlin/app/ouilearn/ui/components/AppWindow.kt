@@ -117,8 +117,12 @@ internal class PressedWord {
         this.at = at
     }
 
-    /** The place of the last word, if it is one of [words]: a word can also open from a list or a link. */
-    fun placeOf(vararg words: String?): PressedPlace? = at.takeIf { surface in words }
+    /** The place of the last word, once, if it is one of [words]: the same word can open next from a list or a link. */
+    fun take(vararg words: String?): PressedPlace? {
+        val place = at.takeIf { surface in words }
+        set("", null)
+        return place
+    }
 }
 
 internal val LocalPressedWord = staticCompositionLocalOf { PressedWord() }

@@ -746,7 +746,7 @@ fun WordSheet(
     onOpenGrammar: ((String) -> Unit)? = null,
     onOpenOther: () -> Unit = {},
 ) {
-    val place = LocalPressedWord.current.let { pressed -> remember { pressed.placeOf(ui.surface, ui.term) } }
+    val place = LocalPressedWord.current.let { pressed -> remember { pressed.take(ui.surface, ui.term) } }
     AppSheet(onDismissRequest = onDismiss, title = ui.term, heading = { WordHeading(ui, onSpeak) }, fullHeight = true, size = WindowSize.Word, beside = place, selectable = true) {
         WordMeaning(ui, region, onLearn, onSpeak, onOpenEntry, onMakeOwn, onOpenGrammar, onOpenOther)
     }

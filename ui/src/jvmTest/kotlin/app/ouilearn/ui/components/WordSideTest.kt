@@ -17,6 +17,7 @@ import androidx.compose.ui.unit.IntSize
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /** Where the window of a word stands, in a room of 1400 by 850. */
@@ -65,5 +66,17 @@ class WordSideTest {
         val after = place(pressed, IntSize(400, 240), side)
         assertEquals(before.top, after.top)
         assertEquals(before.left, after.left)
+    }
+
+    @Test
+    fun aWordOpenedFromAListLaterDoesNotStandWhereItWasClickedBefore() {
+        val pressed = lines(100f, 900f)
+        val words = PressedWord()
+        words.set("lève", pressed)
+        assertEquals(pressed, words.take("lève", "se lever"))
+        assertNull(words.take("lève", "se lever"))
+        words.set("lève", pressed)
+        assertNull(words.take("café", "un café"))
+        assertNull(words.take("lève", "se lever"))
     }
 }

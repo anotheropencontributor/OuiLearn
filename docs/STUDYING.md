@@ -39,8 +39,10 @@ The rules of a study session, sorting easier words, and what the app offers next
 
 Only one direction of a word is studied per day, so one card doesn't give away the other's answer:
 
-- A review card waits while the word's other direction is in its learning steps, or if that direction was already reviewed that day, even in an earlier session. If both are due, one is picked and the other comes on a later day.
-- A word isn't introduced if its other direction is already in the session, or was introduced or reviewed earlier that day.
+- A review card waits while the word's other direction is in its learning steps, or if that direction was already reviewed that day, even in an earlier session or in a direction that has been turned off since. If both are due, one is picked and the other comes on a later day. A card left in its steps in a direction the learner no longer studies holds nothing after that day, since nothing would bring it out of them.
+- If both directions are in their steps, as after joining the progress of two devices, one comes and the other waits a day.
+- A word isn't introduced if its other direction is already in the session, is in its learning steps, or was introduced or reviewed earlier that day.
+- A session that was left open drops a card when its turn comes if the word was answered in another direction elsewhere that day (`StudyViewModel.changed`).
 - When both directions are studied, new cards take turns: a word already met in the other direction, then a word not met yet. Neither waits behind a long list of the other. With one new card a day, each gets a day in turn.
 
 Two cards that name each other's word (`card` on a variant or synonym, such as *week-end* and *fin de semaine*) don't start on one day, nor does one start on a day the other was studied. The second goes behind the day's other new cards, so the day has as many new cards as before. A word the learner asked for keeps its place, unless they asked for both, as with the words of a lesson that teaches the pair. Easier words mixed into a session follow the same rule, and give way to a word asked for.

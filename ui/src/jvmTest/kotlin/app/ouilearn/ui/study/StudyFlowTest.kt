@@ -504,6 +504,22 @@ class StudyFlowTest {
         assertEquals(NEW_PER_DAY, db.reviews().all().size)
     }
 
+    /** As when the learner changed the card direction there: one direction of a word comes a day. */
+    @Test
+    fun aWordAnsweredTheOtherWayRoundInAnotherSessionIsNotAsked() = runBlocking(Dispatchers.Main) {
+        settings.update { it.copy(newPerDay = 0) }
+        due("w1", "w2", "w3")
+        val vm = open()
+        assertEquals(3, vm.state.value.remaining)
+        val study = StudyRepository(db)
+        for (word in setOf("w1", "w2", "w3") - vm.state.value.card!!.entryId + vm.state.value.card!!.entryId) {
+            val other = db.cards().forEntry(word).first { it.direction == Direction.Production }
+            study.grade(other, Rating.Good, settings.current(), durationMs = 1000)
+        }
+        assertEquals(0, vm.settled { it.finished }.reviewed)
+        assertEquals(3, db.reviews().all().size)
+    }
+
     @Test
     fun cardsLeftInTheirStepsByAnotherSessionWaitForTheirStep() = runBlocking(Dispatchers.Main) {
         val first = open()

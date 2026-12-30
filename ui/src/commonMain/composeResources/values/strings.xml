@@ -930,7 +930,7 @@
     <string name="settings_study">Study</string>
     <string name="settings_directions">Card direction</string>
     <string name="settings_stagger">See the French first</string>
-    <string name="settings_stagger_help">A word’s English → French card waits until the day after you first see it in French</string>
+    <string name="settings_stagger_help">A word’s English → French card comes on a later day than its French → English card. With this off, either can come first, but still only one of them a day.</string>
     <string name="settings_listening_cards">Listening cards</string>
     <string name="settings_listening_cards_help">Hear a word or sentence you’ve already met, then think of what it means, or type what you hear if you answer by typing. A word’s listening card comes on a later day than its first card. Needs a French voice on this device.</string>
     <string name="settings_answer_mode">Answer style</string>

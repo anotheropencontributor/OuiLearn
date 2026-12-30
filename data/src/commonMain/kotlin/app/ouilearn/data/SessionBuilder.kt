@@ -46,19 +46,17 @@ internal class SessionBuilder(
     private val onBreak = due?.onBreak == true
 
     suspend fun build(): Session {
-        val learning = learning()
+        val steps = db.cards().learning(scope, until = dayEnd, dayStart = dayStart, topic = topic)
+        // A session of new cards alone leaves them out, but their words are still busy.
+        val learning = if (mode == StudyMode.NewOnly) emptyList() else steps
         val reviews = reviews(learning.ids())
-        val new = if (mode == StudyMode.ReviewsOnly) NewCards() else newCards(busy = learning.ids() + reviews.ids())
+        val new = if (mode == StudyMode.ReviewsOnly) NewCards() else newCards(busy = steps.ids() + reviews.ids())
         return Session(
             cards = learning + AfterBreak.order(reviews, interleave(new.cards, new.easier), firstCards(learning.size)),
             easier = new.easier.ids(),
             inBatches = onBreak && due?.spread == null,
         )
     }
-
-    /** The cards in their learning steps, which no limit holds back. */
-    private suspend fun learning(): List<CardEntity> =
-        if (mode == StudyMode.NewOnly) emptyList() else db.cards().learning(scope, until = dayEnd, topic)
 
     /**
      * The day's reviews besides the words [inSteps], one direction of a word per day: « chat » just before

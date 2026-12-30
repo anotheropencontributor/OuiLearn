@@ -479,6 +479,7 @@ class StudyRepositoryTest {
         dayStart = StudyDay(s.dayStartHour).start(now),
         dayEnd = StudyDay(s.dayStartHour).end(now),
         dueBefore = 0,
+        stepsBefore = 0,
         includeMastered = s.reviewMastered,
         sentences = s.lessonCards,
         limit = Int.MAX_VALUE,

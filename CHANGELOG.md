@@ -25,6 +25,10 @@ Your progress stays as it is.
 - Space after a click on **Undo** shows the answer. It used to press **Undo** again, although nothing showed that the button was still selected. The same goes for other buttons clicked with the mouse, and for the pages that ask questions.
 - When you take more cards than the day has, the numbers beside the card count them too. "11 left" could stand over "All 9" and "New 0" while a new card was on screen.
 
+- A word is asked in only one direction a day, and that now holds in a few cases where it didn't: after you change **Card direction** during the day, in a session of new cards alone while the word's first card is still being learned, and in a session left open while you answer the word somewhere else.
+- A topic's free practice shows a word you haven't met in French first, as your daily cards do, and never as a listening card.
+- The help under **See the French first** says that a word comes in one direction a day even with this off.
+
 ### Routine
 
 - When you remove the last step of your routine, the page stays as it is and says that there are no steps yet. On a wide window it used to stretch and look as if the routine had been reset.

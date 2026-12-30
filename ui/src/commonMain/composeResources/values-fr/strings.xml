@@ -944,7 +944,7 @@
     <string name="settings_study">Étude</string>
     <string name="settings_directions">Sens des cartes</string>
     <string name="settings_stagger">Voir le français d’abord</string>
-    <string name="settings_stagger_help">La carte anglais → français d’un mot n’arrive que le lendemain du jour où vous avez vu ce mot en français pour la première fois</string>
+    <string name="settings_stagger_help">La carte anglais → français d’un mot arrive un autre jour que sa carte français → anglais, et après elle. Sans ce réglage, l’une ou l’autre peut venir en premier, mais toujours une seule par jour.</string>
     <string name="settings_listening_cards">Cartes d’écoute</string>
     <string name="settings_listening_cards_help">Écoutez un mot ou une phrase déjà rencontrés, puis retrouvez leur sens, ou écrivez ce que vous entendez si vous répondez en tapant. La carte d’écoute d’un mot arrive un autre jour que sa première carte. Il faut une voix française sur l’appareil.</string>
     <string name="settings_answer_mode">Façon de répondre</string>

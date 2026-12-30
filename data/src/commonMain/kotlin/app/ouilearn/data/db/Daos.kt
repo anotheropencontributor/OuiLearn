@@ -282,14 +282,30 @@ private const val MET = "state IN ('Learning', 'Review', 'Relearning')"
  */
 private const val FRESH_FLAG = "(c.flag = 'None' OR (c.flag = 'Shaky' AND c.direction = 'Listening'))"
 
+/** True when card `s`, of the same word as an `e` beside it, is in learning steps that a session would go on with. */
+private const val STEPS_COME = "(s.state IN ('Learning', 'Relearning') AND s.direction IN (:directions) AND ((e.region IN (:regions) AND NOT ($UNLISTED)) OR s.priority > 0))"
+
 /**
- * True when the other direction of card `c`'s word, in a direction being studied, is in its learning
- * steps or was reviewed since `:dayStart`. A direction the learner doesn't study never holds a card back,
- * nor does an answer dated after the day ends at `:until`, from a clock that was ahead.
+ * True when another direction of card `c`'s word was reviewed since `:dayStart` or is in its learning
+ * steps. An answer holds the word for the day even in a direction that has been turned off since, or changing
+ * the setting would ask the day's words again the other way round. Steps only do while a session goes on
+ * with them, since they would hold it for good otherwise. An answer dated after the day ends at `:until`, from a clock
+ * that was ahead, holds nothing.
  */
 private const val SIBLING_BUSY = """
-    SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.direction != c.direction AND s.direction IN (:directions)
-        AND (s.state IN ('Learning', 'Relearning') OR (s.lastReview >= :dayStart AND s.lastReview < :until))
+    SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.direction != c.direction
+        AND ((s.lastReview >= :dayStart AND s.lastReview < :until) OR $STEPS_COME)
+"""
+
+/**
+ * True when card `c` is in its learning steps and another direction of its word goes first: one answered
+ * later the same day, or of two left from earlier days the one that has waited longer. Two devices joined, or a
+ * direction studied alone for a while, can leave both in their steps. A mark isn't an answer.
+ */
+private const val SIBLING_FIRST = """
+    SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.direction != c.direction
+        AND ((s.reps > 0 AND s.lastReview >= :dayStart AND s.lastReview < :until AND s.lastReview > COALESCE(c.lastReview, 0))
+            OR (COALESCE(c.lastReview, 0) < :dayStart AND $STEPS_COME AND (s.due < c.due OR (s.due = c.due AND s.direction < c.direction))))
 """
 
 @Dao
@@ -560,18 +576,20 @@ interface CardDao {
 
     /**
      * Cards in their learning or relearning steps that are due before [until]. Never limited: a card
-     * left halfway through its steps would otherwise wait until tomorrow.
+     * left halfway through its steps would otherwise wait until tomorrow. Only one direction of a word comes,
+     * as in [due].
      */
     @Query(
         """
         SELECT c.* FROM cards c JOIN entries e ON e.id = c.entryId
         WHERE c.state IN ('Learning', 'Relearning') AND c.flag != 'Ignored' AND (:includeMastered OR c.flag != 'Mastered')
             AND c.direction IN (:directions) AND c.due < :until AND ((e.region IN (:regions) AND NOT ($UNLISTED)) OR c.priority > 0)
+            AND NOT EXISTS ($SIBLING_FIRST)
             AND (:topic IS NULL OR EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic = :topic))
         ORDER BY c.due
         """
     )
-    suspend fun learning(until: Long, directions: List<String>, regions: List<String>, includeMastered: Boolean, topic: String?): List<CardEntity>
+    suspend fun learning(until: Long, dayStart: Long, directions: List<String>, regions: List<String>, includeMastered: Boolean, topic: String?): List<CardEntity>
 
     /**
      * A topic's cards for free practice, whatever their state or due date: started words first, then
@@ -595,9 +613,10 @@ interface CardDao {
         SELECT COUNT(*) FROM cards c JOIN entries e ON e.id = c.entryId
         WHERE c.state IN ('Learning', 'Relearning') AND c.flag != 'Ignored' AND (:includeMastered OR c.flag != 'Mastered')
             AND c.direction IN (:directions) AND c.due < :until AND ((e.region IN (:regions) AND NOT ($UNLISTED)) OR c.priority > 0)
+            AND NOT EXISTS ($SIBLING_FIRST)
         """
     )
-    fun observeLearningCount(until: Long, directions: List<String>, regions: List<String>, includeMastered: Boolean): Flow<Int>
+    fun observeLearningCount(until: Long, dayStart: Long, directions: List<String>, regions: List<String>, includeMastered: Boolean): Flow<Int>
 
     /**
      * When each card [learning] would return is due, soonest first, so a screen can tell the cards
@@ -608,10 +627,11 @@ interface CardDao {
         SELECT c.due FROM cards c JOIN entries e ON e.id = c.entryId
         WHERE c.state IN ('Learning', 'Relearning') AND c.flag != 'Ignored' AND (:includeMastered OR c.flag != 'Mastered')
             AND c.direction IN (:directions) AND c.due < :until AND ((e.region IN (:regions) AND NOT ($UNLISTED)) OR c.priority > 0)
+            AND NOT EXISTS ($SIBLING_FIRST)
         ORDER BY c.due
         """
     )
-    fun observeLearningDue(until: Long, directions: List<String>, regions: List<String>, includeMastered: Boolean): Flow<List<Long>>
+    fun observeLearningDue(until: Long, dayStart: Long, directions: List<String>, regions: List<String>, includeMastered: Boolean): Flow<List<Long>>
 
     /**
      * New cards for a session. A word the learner added on purpose (from a lesson, a text, a
@@ -726,7 +746,8 @@ interface CardDao {
      * slowest part of keeping Today up to date.
      *
      * A word with a card to review before [dueBefore] is left out, since a session that has the review
-     * leaves the word's new card for another day. With 0, none is.
+     * leaves the word's new card for another day. With 0, none is. [stepsBefore] is the same for a word with a
+     * card in its learning steps, which even a session of new cards alone leaves out.
      */
     @Query(
         """
@@ -745,7 +766,8 @@ interface CardDao {
                     AND ((s.introducedAt >= :dayStart AND s.introducedAt < :dayEnd) OR (s.lastReview >= :dayStart AND s.lastReview < :dayEnd)))
             AND NOT EXISTS (
                 SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.direction IN (:directions) AND s.state != 'New'
-                    AND s.due < :dueBefore AND s.flag != 'Ignored' AND (:includeMastered OR s.flag != 'Mastered'))
+                    AND (s.due < :dueBefore OR (s.state IN ('Learning', 'Relearning') AND s.due < :stepsBefore))
+                    AND s.flag != 'Ignored' AND (:includeMastered OR s.flag != 'Mastered'))
             AND (:sentences OR e.type != 'Sentence')
         LIMIT :limit)
         """
@@ -761,6 +783,7 @@ interface CardDao {
         dayStart: Long,
         dayEnd: Long,
         dueBefore: Long,
+        stepsBefore: Long,
         includeMastered: Boolean,
         sentences: Boolean,
         limit: Int,

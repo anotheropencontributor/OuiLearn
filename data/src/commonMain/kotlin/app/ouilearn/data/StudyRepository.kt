@@ -191,10 +191,19 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
 
     /**
      * Cards for practising [topic] freely: up to [PRACTICE_WORDS] of its words, one direction each,
-     * started words before new ones. Nothing here or in the session is written to the database.
+     * started words before new ones. A word not started comes in the direction it would be met in: in French first
+     * unless the learner chose otherwise, and never by ear. Nothing here or in the session is written to the database.
      */
-    suspend fun practiceSession(settings: Settings, topic: String): List<CardEntity> =
-        db.cards().practice(StudyScope(settings), topic, limit = PRACTICE_WORDS * 2).distinctBy { it.entryId }.take(PRACTICE_WORDS)
+    suspend fun practiceSession(settings: Settings, topic: String): List<CardEntity> {
+        val scope = StudyScope(settings)
+        val cards = db.cards().practice(scope, topic, limit = PRACTICE_WORDS * scope.directions.size).distinctBy { it.entryId }.take(PRACTICE_WORDS)
+        val unmet = db.cards().forEntries(cards.filter { it.state == CardState.New }.map { it.entryId })
+            .filter { it.direction in settings.studyDirections && it.direction != Direction.Listening }.groupBy { it.entryId }
+        return cards.map { card ->
+            val ways = unmet[card.entryId].orEmpty()
+            (if (scope.staggered) ways.firstOrNull { it.isFirstOfWord } else ways.randomOrNull()) ?: card
+        }
+    }
 
     /**
      * Cards for practising [words] freely, such as those that keep slipping: one direction each, the
@@ -220,7 +229,7 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
      * the widget, and the reminder use it, so the number they show is the number a session holds.
      */
     fun observeDue(settings: Settings, now: Long = nowMillis()): Flow<Due> = combine(
-        db.cards().observeLearningCount(StudyScope(settings), until = StudyDay(settings.dayStartHour).end(now)),
+        StudyDay(settings.dayStartHour).let { day -> db.cards().observeLearningCount(StudyScope(settings), until = day.end(now), dayStart = day.start(now)) },
         observeReviewLoad(settings, now),
         observeReturn(settings, now),
     ) { learning, reviews, back ->
@@ -346,7 +355,7 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
     @OptIn(ExperimentalCoroutinesApi::class)
     fun observeStepsWaiting(settings: Settings, now: Long = nowMillis(), clock: () -> Long = { nowMillis() }): Flow<StepsWaiting> {
         val day = StudyDay(settings.dayStartHour)
-        return db.cards().observeLearningDue(StudyScope(settings), until = day.end(now)).transformLatest { dues ->
+        return db.cards().observeLearningDue(StudyScope(settings), until = day.end(now), dayStart = day.start(now)).transformLatest { dues ->
             while (true) {
                 val at = clock()
                 val later = dues.filter { it > at }

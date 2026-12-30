@@ -693,6 +693,12 @@ class StudyViewModel(
             showNext()
             return
         }
+        // So was its other direction, and one direction of a word comes a day.
+        if (!practice && all.any { it.direction != shown.direction && it.reps > 0 && answeredToday(it) && (it.lastReview ?: 0) > (latest.lastReview ?: 0) }) {
+            cards.remove(id, forget = false)
+            showNext()
+            return
+        }
         entries[id] = entry
         if (note != null) notes[id] = note else notes.remove(id)
         cards.refresh(latest, all)
@@ -718,6 +724,12 @@ class StudyViewModel(
     }
 
     private fun dueToday(card: CardEntity) = card.due < StudyDay(_state.value.settings.dayStartHour).end(nowMillis())
+
+    private fun answeredToday(card: CardEntity): Boolean {
+        val day = StudyDay(_state.value.settings.dayStartHour)
+        val now = nowMillis()
+        return card.lastReview?.let { it >= day.start(now) && it < day.end(now) } == true
+    }
 
     override fun onCleared() {
         speaker.stop()

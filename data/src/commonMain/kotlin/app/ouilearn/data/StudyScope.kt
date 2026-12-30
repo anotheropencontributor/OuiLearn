@@ -50,17 +50,17 @@ class StudyScope(settings: Settings) {
     val sentences: Boolean = settings.lessonCards
 }
 
-suspend fun CardDao.learning(scope: StudyScope, until: Long, topic: String? = null): List<CardEntity> =
-    learning(until, scope.directions, scope.regions, scope.includeMastered, topic)
+suspend fun CardDao.learning(scope: StudyScope, until: Long, dayStart: Long, topic: String? = null): List<CardEntity> =
+    learning(until, dayStart, scope.directions, scope.regions, scope.includeMastered, topic)
 
 suspend fun CardDao.due(scope: StudyScope, until: Long, dayStart: Long, limit: Int, topic: String? = null): List<CardEntity> =
     due(until, dayStart, scope.directions, scope.regions, scope.includeMastered, topic, limit)
 
-fun CardDao.observeLearningCount(scope: StudyScope, until: Long): Flow<Int> =
-    observeLearningCount(until, scope.directions, scope.regions, scope.includeMastered)
+fun CardDao.observeLearningCount(scope: StudyScope, until: Long, dayStart: Long): Flow<Int> =
+    observeLearningCount(until, dayStart, scope.directions, scope.regions, scope.includeMastered)
 
-fun CardDao.observeLearningDue(scope: StudyScope, until: Long): Flow<List<Long>> =
-    observeLearningDue(until, scope.directions, scope.regions, scope.includeMastered)
+fun CardDao.observeLearningDue(scope: StudyScope, until: Long, dayStart: Long): Flow<List<Long>> =
+    observeLearningDue(until, dayStart, scope.directions, scope.regions, scope.includeMastered)
 
 fun CardDao.observeDueWordCount(scope: StudyScope, until: Long, dayStart: Long): Flow<Int> =
     observeDueWordCount(until, dayStart, scope.directions, scope.regions, scope.includeMastered)
@@ -118,23 +118,25 @@ suspend fun CardDao.fresh(
 
 /**
  * How many words a session could start on the day from [dayStart] to [dayEnd], counted up to [limit].
- * With [besideReviews], those with a card to review that day are left out, as in a session that has both.
+ * With [besideReviews], those with a card to review that day are left out, as in a session that has both, and
+ * those with a card in its learning steps always are.
  */
 fun CardDao.observeFreshCount(scope: StudyScope, dayStart: Long, dayEnd: Long, limit: Int, besideReviews: Boolean): Flow<Int> =
-    observeFreshCount(scope, dayStart, dayEnd, dueBefore = if (besideReviews) dayEnd else 0, limit, scope.staggered)
+    observeFreshCount(scope, dayStart, dayEnd, dueBefore = if (besideReviews) dayEnd else 0, stepsBefore = dayEnd, limit, scope.staggered)
 
 /**
  * 1 while any new card is left at all, else 0: the one direction of a word a day, and the second
  * direction coming a day after the first, only hold cards back until tomorrow.
  */
 fun CardDao.observeAnyFresh(scope: StudyScope): Flow<Int> =
-    observeFreshCount(scope, dayStart = Long.MAX_VALUE, dayEnd = Long.MAX_VALUE, dueBefore = 0, limit = 1, staggered = false)
+    observeFreshCount(scope, dayStart = Long.MAX_VALUE, dayEnd = Long.MAX_VALUE, dueBefore = 0, stepsBefore = 0, limit = 1, staggered = false)
 
 private fun CardDao.observeFreshCount(
     scope: StudyScope,
     dayStart: Long,
     dayEnd: Long,
     dueBefore: Long,
+    stepsBefore: Long,
     limit: Int,
     staggered: Boolean,
 ): Flow<Int> = observeFreshCount(
@@ -148,6 +150,7 @@ private fun CardDao.observeFreshCount(
     dayStart = dayStart,
     dayEnd = dayEnd,
     dueBefore = dueBefore,
+    stepsBefore = stepsBefore,
     includeMastered = scope.includeMastered,
     sentences = scope.sentences,
     limit = limit,

@@ -136,6 +136,18 @@ class WhichTensePagesTest : RoundTests() {
         container.whichTenseSetup.choose(WhichTensePractice(setOf(TenseGroup.Si), TenseAnswering.Choose))
     }
 
+    /** A phone on its side has no room for the reason under the question, so it stands beside it. */
+    @Test
+    fun theReasonShowsOnAPhoneOnItsSide() = play({ Drill(TenseGroup.ImparfaitPasseCompose.id, endless = true) }, width = 640, height = 360) {
+        val all = verbs(TenseGroup.ImparfaitPasseCompose)
+        waitUntil(timeoutMillis = 60_000) { question(all) != null || shows("These are all good French. Which one says this?") }
+        pick(question(all)?.answer?.form)
+        waitUntil(timeoutMillis = 10_000) { shows("Next") }
+        waitForIdle()
+        val reason = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.LiveRegion)).fetchSemanticsNodes().maxOf { it.boundsInRoot.height }
+        assertTrue(reason > 60f, "$reason of the reason shows")
+    }
+
     @Test
     fun aRoundWithAMiss() = play({ Drill(null) }) {
         val chosen = container.lastActivity.chosen

@@ -114,6 +114,9 @@ private val TOGETHER = 600.dp
 /** From this width, a question that is a text to read has its answers and its feedback beside it. */
 private val APART_WIDTH = 840.dp
 
+/** From this width, a low window has the feedback beside the question, since it would have no room under it. */
+private val BESIDE_WIDTH = 480.dp
+
 /** True for a question that has a half of the page to itself, where a word on its own is drawn larger. */
 private val LocalAloneInHalf = compositionLocalOf { false }
 
@@ -135,7 +138,8 @@ private val LocalRightAnswer = staticCompositionLocalOf<(LayoutCoordinates) -> U
  * open, the two and the feedback go to the halves on either side of its fold. A question answered
  * at the keyboard ([typed]) stays above a fold across the page, since the keyboard covers what is
  * below, all but the accents and buttons next to the fold. [apart] is for a question that is a text to read: a
- * wide window has the text on the left, and the answers and the feedback on the right.
+ * wide window has the text on the left, and the answers and the feedback on the right. On a phone on its side,
+ * the feedback has the right half to itself.
  */
 @Composable
 fun QuestionPage(
@@ -202,7 +206,8 @@ fun QuestionPage(
         val wide = LocalWideLayout.current
         // The room over a question is the same before and after it is answered.
         val over = if (wide) ((maxHeight - TOGETHER * readingScale()) / 3).coerceAtLeast(0.dp) else 0.dp
-        if (apart && wide && maxWidth >= APART_WIDTH * readingScale()) {
+        val beside = answered && lowWindow() && maxWidth >= BESIDE_WIDTH
+        if (apart && wide && !beside && maxWidth >= APART_WIDTH * readingScale()) {
             val arrival = rememberArrival(key)
             Row(Modifier.fillMaxSize().then(swipes).padding(top = over)) {
                 val told = rememberScrollState()
@@ -226,8 +231,8 @@ fun QuestionPage(
             }
             return@BoxWithConstraints
         }
-        Column(Modifier.fillMaxSize().then(swipes).padding(top = over)) {
-            ScrollCueBox(scroll, MaterialTheme.colorScheme.background, Modifier.weight(1f, fill = !wide).fillMaxWidth()) {
+        val question: @Composable (Modifier) -> Unit = { modifier ->
+            ScrollCueBox(scroll, MaterialTheme.colorScheme.background, modifier) {
                 Box((if (wide) Modifier.fillMaxWidth() else Modifier.fillMaxSize()).verticalScroll(scroll)) {
                     Column(
                         Modifier.fillMaxWidth().entrance(rememberArrival(key), rise = 16.dp, inPlace = true).onGloballyPositioned { page = it }.padding(QUESTION_PADDING),
@@ -238,6 +243,16 @@ fun QuestionPage(
                     }
                 }
             }
+        }
+        if (beside) {
+            Row(Modifier.fillMaxSize().then(swipes)) {
+                question(Modifier.weight(1f).fillMaxHeight())
+                Box(Modifier.weight(1f).align(Alignment.Bottom)) { feedback() }
+            }
+            return@BoxWithConstraints
+        }
+        Column(Modifier.fillMaxSize().then(swipes).padding(top = over)) {
+            question(Modifier.weight(1f, fill = !wide).fillMaxWidth())
             if (answered) Box(Modifier.heightIn(max = most).pageFoot()) { feedback() }
         }
     }

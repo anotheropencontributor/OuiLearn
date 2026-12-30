@@ -281,8 +281,8 @@ class PageKeys {
     private var held: Key? = null
     private var heldAt = TimeSource.Monotonic.markNow()
 
-    /** Notes each key before anything uses it. */
-    val watch: Modifier = Modifier.onPreviewKeyEvent { event ->
+    /** Notes whether [event] is an Enter, a Space, or a T that is still held down. A window over the page calls it too, as its keys don't pass here. */
+    internal fun noteHeld(event: KeyEvent) {
         if (event.key == Key.Enter || event.key == Key.NumPadEnter || event.key == Key.Spacebar || event.key == Key.T) {
             val down = event.type == KeyEventType.KeyDown
             repeats = down && event.key == held && heldAt.elapsedNow() < LONGEST_REPEAT
@@ -291,6 +291,11 @@ class PageKeys {
         } else {
             repeats = false
         }
+    }
+
+    /** Notes each key before anything uses it. */
+    val watch: Modifier = Modifier.onPreviewKeyEvent { event ->
+        noteHeld(event)
         leaves = event.type == KeyEventType.KeyDown && (event.key == Key.Back || event.key == Key.Escape)
         if (event.type == KeyEventType.KeyDown) {
             presses++

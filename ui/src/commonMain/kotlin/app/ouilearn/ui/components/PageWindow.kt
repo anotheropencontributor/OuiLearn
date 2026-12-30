@@ -39,6 +39,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
@@ -84,6 +85,7 @@ internal fun PageInWindow(size: WindowSize, onClose: () -> Unit, page: @Composab
     val fade = rememberWindowFade()
     val window = remember(fade) { PageWindow(fade, size) { leave() } }
     val keys = LocalKeyHandlers.current
+    val pageKeys = LocalPageKeys.current
     // Esc. A page that has a step to go back from hears it first.
     BackHandler { window.close() }
     WindowFrame(
@@ -93,8 +95,11 @@ internal fun PageInWindow(size: WindowSize, onClose: () -> Unit, page: @Composab
         MaterialTheme.colorScheme.background,
         onClose = { window.close() },
         held = window.step?.typed == true,
-        // The app's root passes keys on to the page in front, but hears none while a dialog is open.
-        keys = Modifier.onKeyEvent { keys?.handle(it) == true },
+        // The app's root passes keys on to the page in front, but hears none while a dialog is open. An Enter
+        // that is still held down from the page before is no answer here either.
+        keys = Modifier
+            .onPreviewKeyEvent { event -> pageKeys?.noteHeld(event); false }
+            .onKeyEvent { pageKeys?.repeats == true || keys?.handle(it) == true },
     ) {
         CompositionLocalProvider(
             LocalPageWindow provides window,

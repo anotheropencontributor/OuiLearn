@@ -18,8 +18,11 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.InternalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEvent
+import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.WindowInfo
 import androidx.compose.ui.semantics.SemanticsActions
@@ -34,6 +37,7 @@ import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.performKeyPress
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.runDesktopComposeUiTest
@@ -45,6 +49,7 @@ import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import app.ouilearn.core.deck.Level
 import app.ouilearn.data.Settings
 import app.ouilearn.data.db.Flag
+import app.ouilearn.ui.Launch
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -52,7 +57,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 
 /** The page that says a level's words are finished, and the way up it leaves on Progress, in the whole app. */
-@OptIn(ExperimentalTestApi::class)
+@OptIn(ExperimentalTestApi::class, InternalComposeUiApi::class)
 class LevelFinishedTest {
     private val title = "You’ve finished most of the A2 words"
     private val up = "Move up to B1"
@@ -190,7 +195,29 @@ class LevelFinishedTest {
         assertEquals(Level.C2, app.settings.startLevel)
     }
 
-    private fun window(width: Int, height: Int, change: (Settings) -> Settings = { it }, finished: Level? = Level.A2, test: DesktopComposeUiTest.(DesktopApp, (Int, Int) -> Unit) -> Unit) =
+    /** The Enter that ends a session is often still down when Today opens the window, and mustn't close it unread. */
+    @Test
+    fun anEnterStillHeldDownDoesNotCloseIt() = window(1280, 800, { it.copy(startLevel = Level.C2) }, Level.C2, Launch.About) { _, _ ->
+        val end = "You’ve finished most of the C2 words"
+        fun send(type: KeyEventType) = onAllNodes(isRoot()).onLast().performKeyPress(KeyEvent(Key.Enter, type))
+        waitFor("About OuiLearn")
+        send(KeyEventType.KeyDown)
+        runOnIdle { back.backCompleted() }
+        waitUntil(timeoutMillis = 40_000) {
+            send(KeyEventType.KeyDown)
+            shows(end)
+        }
+        repeat(5) {
+            send(KeyEventType.KeyDown)
+            waitForIdle()
+        }
+        assertEquals(true, shows(end))
+        send(KeyEventType.KeyUp)
+        press(Key.Enter)
+        waitUntil(timeoutMillis = 30_000) { !shows(end) }
+    }
+
+    private fun window(width: Int, height: Int, change: (Settings) -> Settings = { it }, finished: Level? = Level.A2, launch: Launch? = null, test: DesktopComposeUiTest.(DesktopApp, (Int, Int) -> Unit) -> Unit) =
         withDesktopApp({ change(pastSetup(it).copy(firstDays = false, startLevel = Level.A2)) }) { app ->
             finished?.let { app.finish(it) }
             var size by mutableStateOf(DpSize(width.dp, height.dp))
@@ -207,7 +234,7 @@ class LevelFinishedTest {
                         onDispose { dispatcher.removeInput(back) }
                     }
                     CompositionLocalProvider(LocalWindowInfo provides info) {
-                        Box(Modifier.size(size)) { Screens(app, launch = null, onLaunchHandled = {}) }
+                        Box(Modifier.size(size)) { Screens(app, launch = launch, onLaunchHandled = {}) }
                     }
                 }
                 test(app) { w, h ->

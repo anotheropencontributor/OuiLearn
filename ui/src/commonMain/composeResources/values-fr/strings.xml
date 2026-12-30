@@ -1817,6 +1817,7 @@
         <item quantity="other">Masquer les %1$d leçons terminées</item>
     </plurals>
     <string name="sayit_tab_practice">S’entraîner</string>
+    <string name="practice_next">Prochain exercice</string>
     <string name="practice_from_lesson">De la leçon « %1$s »</string>
     <string name="practice_gender_examples">le musée, la plage…</string>
     <string name="practice_small_words_examples">j’y vais, du pain…</string>

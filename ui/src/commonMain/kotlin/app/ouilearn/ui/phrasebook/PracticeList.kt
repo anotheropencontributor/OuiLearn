@@ -87,12 +87,12 @@ import app.ouilearn.ui.res.practice_gender_examples
 import app.ouilearn.ui.res.practice_listening
 import app.ouilearn.ui.res.practice_listening_examples
 import app.ouilearn.ui.res.practice_mistakes_examples
+import app.ouilearn.ui.res.practice_next
 import app.ouilearn.ui.res.practice_phrases
 import app.ouilearn.ui.res.practice_situations_examples
 import app.ouilearn.ui.res.practice_small_words_examples
 import app.ouilearn.ui.res.rewards_count_gender
 import app.ouilearn.ui.res.rewards_count_rounds
-import app.ouilearn.ui.res.today_next
 import app.ouilearn.ui.res.trainer_start
 import app.ouilearn.ui.search.look
 import app.ouilearn.ui.theme.LocalCardFont
@@ -238,7 +238,7 @@ private fun NextPractice(lesson: Lesson?, onOpen: (Any) -> Unit, onOpenLink: (Ap
     val link = lesson?.let { practiceLinks(it.practice).first() }
     val say = @Composable { modifier: Modifier ->
         Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(stringResource(Res.string.today_next), style = MaterialTheme.typography.labelLarge)
+            Text(stringResource(Res.string.practice_next), style = MaterialTheme.typography.labelLarge)
             Text(
                 link?.label ?: stringResource(Res.string.gender_title),
                 style = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current),

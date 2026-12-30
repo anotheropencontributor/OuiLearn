@@ -109,6 +109,7 @@ import app.ouilearn.ui.search.SearchScreen
 import app.ouilearn.ui.search.SearchStart
 import app.ouilearn.ui.search.look
 import app.ouilearn.ui.settings.CardSettingsScreen
+import app.ouilearn.ui.settings.SettingsFolder
 import app.ouilearn.ui.settings.SettingsScreen
 import app.ouilearn.ui.share.ShareProgressScreen
 import app.ouilearn.ui.stats.ProgressPart
@@ -437,6 +438,7 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
     fun openPlace(place: SearchPlace) = when (val to = place.look.opens) {
         is LearnSection -> showLearn(to)
         is Int -> nav.showTab(to)
+        is SettingsFolder -> nav.openSettings(to.name)
         else -> nav.open(to)
     }
     // Browse, the search, and Look up keep the whole width: with room, the word opens beside the list.

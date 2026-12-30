@@ -110,7 +110,21 @@ class ContentSearchTest {
         }
         assertEquals(listOf(SearchPlace.Routine, SearchPlace.PasteRoutine), placesFor("routine"))
         assertEquals(listOf(SearchPlace.Proverbs), placesFor("proverbs"))
-        assertEquals(emptyList(), placesFor("backup"), "Settings has a search of its own")
+    }
+
+    @Test
+    fun aSettingIsFoundByWhatItIsCalled() {
+        for ((query, place) in listOf(
+            "backup" to SearchPlace.DataSettings, "sauvegarde" to SearchPlace.DataSettings, "backups" to SearchPlace.DataSettings,
+            "dark mode" to SearchPlace.AppearanceSettings, "text size" to SearchPlace.AppearanceSettings,
+            "voice" to SearchPlace.SoundSettings, "daily goal" to SearchPlace.StudySettings, "vibrations" to SearchPlace.MotionSettings,
+        )) {
+            assertEquals(listOf(place), placesFor(query), query)
+        }
+        // A look at a word or a page shouldn't bring settings along.
+        for (query in listOf("lesson", "français", "word", "topic", "reading")) {
+            assertTrue(placesFor(query).none { it.name.endsWith("Settings") && it != SearchPlace.Settings }, "$query: ${placesFor(query)}")
+        }
     }
 
     @Test

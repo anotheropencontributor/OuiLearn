@@ -44,6 +44,7 @@ import app.ouilearn.ui.Navigator
 import app.ouilearn.ui.PractiseRoute
 import app.ouilearn.ui.ReadingRoute
 import app.ouilearn.ui.RouteScreen
+import app.ouilearn.ui.SearchRoute
 import app.ouilearn.ui.SituationRoute
 import app.ouilearn.ui.StudyRoute
 import app.ouilearn.ui.TabState
@@ -76,7 +77,7 @@ class RelatedPagesTest : RoundTests() {
         override fun close() = true
         override fun replace(route: Any) { routes += route }
         override fun showTab(index: Int) = Unit
-        override fun openSettings(folder: String) = Unit
+        override fun openSettings(folder: String) { routes += folder }
         override fun finishSetup() = Unit
         override fun restart() = Unit
     }
@@ -320,6 +321,15 @@ class RelatedPagesTest : RoundTests() {
         onAllNodesWithText("Open this situation").onFirst().performScrollTo()
         press("Open this situation")
         assertEquals(SituationRoute("thank"), routes.single())
+    }
+
+    @Test
+    fun theSearchLeadsIntoSettings() = play(page(SearchRoute)) {
+        waitUntil(timeoutMillis = 30_000) { onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty() }
+        onAllNodes(hasSetTextAction()).onFirst().performTextInput("text size")
+        waitFor("Appearance")
+        press("Appearance")
+        assertEquals("Appearance", routes.single())
     }
 
     @Test

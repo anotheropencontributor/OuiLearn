@@ -90,6 +90,7 @@ This version adds more than 400 cards and brings new cards in an order put toget
 
 - **Browse** fits on a phone's screen until words keep slipping. The ways to find something, such as **Topics** and **Grammar**, are tiles, and the list of every word is called **All words** there.
 - The search puts the point of grammar first for "plus-que-parfait" and "if clauses", and "double pronouns" and "y and en" find their group in **Small words**.
+- The search finds the parts of **Settings** by what is in them, such as "backup", "dark mode", or "daily goal".
 - In **Cards from a list**, « il vaut mieux que » finds its card, a word one letter away from a card, such as « gramaire », is offered it, and a line such as "This week's words:" above the list is skipped.
 - When you change your level in **Settings**, **Lessons** and **Reading** go to it.
 

@@ -126,12 +126,13 @@ import app.ouilearn.ui.res.share_title
 import app.ouilearn.ui.res.small_words_title
 import app.ouilearn.ui.res.topics_title
 import app.ouilearn.ui.res.triage_title
+import app.ouilearn.ui.settings.SettingsFolder
 import app.ouilearn.ui.stats.ProgressPart
 import org.jetbrains.compose.resources.StringResource
 
 /**
  * How a [SearchPlace] looks in a list, in the search and among Learn's practice alike, and where it
- * [opens]: a route, one of Learn's sections, or a tab by its index.
+ * [opens]: a route, one of Learn's sections, a tab by its index, or a folder of Settings.
  */
 class PlaceLook(val icon: ImageVector, val title: StringResource, val line: StringResource?, val opens: Any)
 
@@ -175,5 +176,17 @@ val SearchPlace.look: PlaceLook
         SearchPlace.Routine -> PlaceLook(Icons.Outlined.EventRepeat, Res.string.routine_screen_title, null, RoutineRoute)
         SearchPlace.PasteRoutine -> PlaceLook(Icons.Outlined.ContentPaste, Res.string.routine_paste, Res.string.routine_paste_line, RoutineGetRoute())
         SearchPlace.Settings -> PlaceLook(Icons.Outlined.Settings, Res.string.nav_settings, null, TAB_SETTINGS)
+        SearchPlace.GeneralSettings -> settings(SettingsFolder.General)
+        SearchPlace.StudySettings -> settings(SettingsFolder.Study)
+        SearchPlace.ContentSettings -> settings(SettingsFolder.Content)
+        SearchPlace.CardSettings -> settings(SettingsFolder.Cards)
+        SearchPlace.SoundSettings -> settings(SettingsFolder.Pronunciation)
+        SearchPlace.AppearanceSettings -> settings(SettingsFolder.Appearance)
+        SearchPlace.MotionSettings -> settings(SettingsFolder.Effects)
+        SearchPlace.DataSettings -> settings(SettingsFolder.Data)
+        SearchPlace.HelpSettings -> settings(SettingsFolder.About)
         SearchPlace.About -> PlaceLook(Icons.Outlined.Info, Res.string.about_title, null, AboutRoute)
     }
+
+/** The gear says that it is a part of Settings, since the names of some folders don't. */
+private fun settings(folder: SettingsFolder) = PlaceLook(Icons.Outlined.Settings, folder.title, folder.summary, folder)

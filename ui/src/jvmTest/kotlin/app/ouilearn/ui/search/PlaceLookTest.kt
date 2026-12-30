@@ -18,6 +18,7 @@ import app.ouilearn.ui.TAB_SETTINGS
 import app.ouilearn.ui.TAB_TODAY
 import app.ouilearn.ui.phrasebook.LearnSection
 import app.ouilearn.ui.routine.activity
+import app.ouilearn.ui.settings.SettingsFolder
 import java.io.File
 import kotlin.test.assertContains
 import kotlin.test.assertEquals
@@ -33,6 +34,7 @@ class PlaceLookTest {
     private fun opensAPage(place: Any): Boolean = when (place) {
         is LearnSection -> true
         is Int -> place in TAB_TODAY..TAB_SETTINGS
+        is SettingsFolder -> true
         else -> "<${place::class.simpleName}>" in navHost
     }
 
@@ -41,6 +43,11 @@ class PlaceLookTest {
         for (place in SearchPlace.entries) assertTrue(opensAPage(place.look.opens), "$place")
         assertEquals(SearchPlace.entries.size, SearchPlace.entries.map { it.look.opens }.distinct().size)
         assertEquals(SearchPlace.entries.size, SearchPlace.entries.map { it.look.title }.distinct().size)
+    }
+
+    @Test
+    fun everyFolderOfSettingsIsFound() {
+        assertEquals(SettingsFolder.entries.toSet(), SearchPlace.entries.map { it.look.opens }.filterIsInstance<SettingsFolder>().toSet())
     }
 
     @Test

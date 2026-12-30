@@ -206,6 +206,8 @@ object Articles {
         "lx-babord-noun", "lx-tribord-noun",
         "lx-cache-cache-noun", "lx-colin-maillard-noun",
         "lx-internet-noun",
+        // « Bonjour, madame. » A lady is « une dame »: « une madame » is a child's word or a joke.
+        "lx-madame-noun", "lx-mademoiselle-noun",
         "paques", "halloween",
         "antigua-et-barbuda", "bahrein", "chypre", "cuba", "djibouti", "haiti", "israel", "kiribati", "madagascar", "malte",
         "maurice", "monaco", "nauru", "oman", "saint-kitts-et-nevis", "saint-marin", "saint-vincent-et-les-grenadines",

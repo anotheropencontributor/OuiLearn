@@ -8,7 +8,7 @@
    "id": "lx-etre-verb",
    "type": "word",
    "level": "A1",
-   "place": 1,
+   "place": 3,
    "term": "être",
    "en": [
     "to be",
@@ -68,7 +68,7 @@
    "id": "lx-avoir-verb",
    "type": "word",
    "level": "A1",
-   "place": 2,
+   "place": 4,
    "term": "avoir",
    "en": [
     "to have, to own",
@@ -99,7 +99,7 @@
    "id": "lx-aller-verb",
    "type": "word",
    "level": "A1",
-   "place": 5,
+   "place": 7,
    "term": "aller",
    "en": [
     "to go",
@@ -126,7 +126,7 @@
    "id": "lx-faire-verb",
    "type": "word",
    "level": "A1",
-   "place": 10,
+   "place": 12,
    "term": "faire",
    "en": [
     "to do",
@@ -212,7 +212,7 @@
    "id": "lx-vouloir-verb",
    "type": "word",
    "level": "A1",
-   "place": 7,
+   "place": 9,
    "term": "vouloir",
    "en": [
     "to want, to wish"
@@ -312,7 +312,7 @@
    "id": "lx-non-adv",
    "type": "word",
    "level": "A1",
-   "place": 17,
+   "place": 2,
    "term": "non",
    "en": [
     "no"
@@ -431,7 +431,7 @@
    "id": "lx-oui-adv",
    "type": "word",
    "level": "A1",
-   "place": 16,
+   "place": 1,
    "term": "oui",
    "en": [
     "yes"
@@ -1506,7 +1506,7 @@
    "id": "lx-homme-noun",
    "type": "word",
    "level": "A1",
-   "place": 3,
+   "place": 5,
    "term": "homme",
    "en": [
     "man",
@@ -2498,7 +2498,7 @@
    "id": "lx-ami-noun",
    "type": "word",
    "level": "A1",
-   "place": 11,
+   "place": 13,
    "term": "ami",
    "en": [
     "friend"
@@ -2644,7 +2644,7 @@
    "id": "lx-femme-noun",
    "type": "word",
    "level": "A1",
-   "place": 4,
+   "place": 6,
    "term": "femme",
    "en": [
     "woman",
@@ -2738,7 +2738,7 @@
    "id": "lx-enfant-noun",
    "type": "word",
    "level": "A1",
-   "place": 9,
+   "place": 11,
    "term": "enfant",
    "en": [
     "child"
@@ -2837,7 +2837,7 @@
    "id": "lx-maison-noun",
    "type": "word",
    "level": "A1",
-   "place": 6,
+   "place": 8,
    "term": "maison",
    "en": [
     "house",
@@ -4749,7 +4749,7 @@
    "id": "lx-manger-verb",
    "type": "word",
    "level": "A1",
-   "place": 13,
+   "place": 15,
    "term": "manger",
    "en": [
     "to eat"
@@ -6790,7 +6790,7 @@
    "id": "lx-boire-verb",
    "type": "word",
    "level": "A1",
-   "place": 15,
+   "place": 17,
    "term": "boire",
    "en": [
     "to drink"
@@ -7573,7 +7573,7 @@
    "id": "lx-eau-noun",
    "type": "word",
    "level": "A1",
-   "place": 8,
+   "place": 10,
    "term": "eau",
    "en": [
     "water"
@@ -13623,7 +13623,7 @@
    "id": "lx-cafe-noun",
    "type": "word",
    "level": "A1",
-   "place": 14,
+   "place": 16,
    "term": "café",
    "en": [
     "coffee",
@@ -34938,7 +34938,7 @@
    "id": "lx-pain-noun",
    "type": "word",
    "level": "A1",
-   "place": 12,
+   "place": 14,
    "term": "pain",
    "en": [
     "bread",

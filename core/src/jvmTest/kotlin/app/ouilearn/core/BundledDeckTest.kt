@@ -825,7 +825,7 @@ class BundledDeckTest {
     fun theRecommendedOrderOpensWithUsefulCards() {
         val a1 = all.filter { it.level == Level.A1 && it.place != null }.partition { it.id.startsWith("lx-") }
         assertEquals("bonjour", a1.second.filter { it.rank != null }.minBy { it.place!! }.id)
-        assertEquals(listOf("être", "avoir", "homme", "femme"), a1.first.sortedBy { it.place }.take(4).map { it.term })
+        assertEquals(listOf("oui", "non", "être", "avoir"), a1.first.sortedBy { it.place }.take(4).map { it.term })
         for (level in Level.entries) {
             val opening = all.filter { it.level == level && (it.place ?: Int.MAX_VALUE) <= 100 && it.id.startsWith("lx-") }
             assertEquals(emptyList(), opening.filter { it.register in setOf(Register.Vulgar, Register.Slang) || it.region != Region.All }.map { it.id }, "$level")
@@ -1168,6 +1168,7 @@ class BundledDeckTest {
             "midi", "minuit", "bâbord", "tribord", "cache-cache", "colin-maillard", "internet", "antan", "berne", "cesse", "confesse",
             "conteste", "encombre", "guise", "main-forte", "partance", "passe-passe", "venant", "verse", "vrac",
             "Pâques", "Halloween", "Hanoukka",
+            "madame", "mademoiselle",
             "amont", "aval", "surnombre", "perpette", "roche-papier-ciseaux", "pierre-feuille-ciseaux",
         )
         val alone = all.filter { Articles.takesNone(it) }

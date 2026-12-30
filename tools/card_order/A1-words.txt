@@ -4,6 +4,8 @@
 # Material for OuiLearn's decks, some of it adapted from Lexique and Wiktionary (credits in
 # NOTICE.md). Licensed CC BY-SA 4.0, like the decks (docs/LICENSING.md).
 
+lx-oui-adv
+lx-non-adv
 lx-etre-verb
 lx-avoir-verb
 lx-homme-noun
@@ -19,8 +21,6 @@ lx-pain-noun
 lx-manger-verb
 lx-cafe-noun
 lx-boire-verb
-lx-oui-adv
-lx-non-adv
 lx-famille-noun
 lx-ville-noun
 lx-pere-noun

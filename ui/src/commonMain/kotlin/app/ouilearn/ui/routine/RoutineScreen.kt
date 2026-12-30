@@ -293,7 +293,7 @@ private fun RoutineBody(s: Settings, vm: RoutineViewModel, open: RoutineLinks, p
         val week = weekInUse(s, courses.orEmpty(), today?.today)
         if (!AllDone(s, finished, week, vm)) week?.started?.let { WeekStarted(s, week.kept, it, vm) }
         if (week != null) {
-            PageRow(Icons.Outlined.CalendarMonth, weekTitle(week.week), onClick = { open.course(week.kept.id) }, Modifier.padding(top = Spacing.m), detail = weeksText(week.kept.course))
+            PageRow(Icons.Outlined.CalendarMonth, weekTitle(week.week), onClick = { open.course(week.kept.id) }, Modifier.padding(top = Spacing.m), detail = courseText(week.kept.course, today?.today))
         }
         GroupHeading(stringResource(Res.string.routine_steps), Modifier.padding(top = Spacing.xl, bottom = Spacing.xs))
         if (routine.items.isEmpty()) {
@@ -308,7 +308,7 @@ private fun RoutineBody(s: Settings, vm: RoutineViewModel, open: RoutineLinks, p
                     val presses = remember { MutableInteractionSource() }
                     val isDone = item.step in finished && !item.again
                     // The day of a lesson or text says nothing any more once it has come.
-                    val first = today?.let { item.waitsFor(it.today) }?.takeUnless { isDone }
+                    val first = today?.let { item.waitsFor(it.today, routine.course != null) }?.takeUnless { isDone }
                     StepLine(
                         item.kind.stepIcon,
                         stepName(item.step, names.mapValues { it.value.title }).title,

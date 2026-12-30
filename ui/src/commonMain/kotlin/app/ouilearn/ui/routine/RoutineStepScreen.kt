@@ -261,7 +261,7 @@ private fun StepParts(s: Settings, step: RoutineStep, vm: RoutineViewModel, inPa
         val again = if (step.kind == RoutineKind.NamedLesson) Res.string.routine_week_again_lesson else Res.string.routine_week_again_text
         SwitchRow(stringResource(again), item.again) { vm.again(step, it) }
     } else if (item.again || step !in done.orEmpty()) {
-        FirstDay(today?.let { item.waitsFor(it.today) }, Res.string.routine_first_day_none) { vm.startOn(step, it) }
+        FirstDay(today?.let { item.waitsFor(it.today, s.routine.course != null) }, Res.string.routine_first_day_none) { vm.startOn(step, it) }
     }
     Part(inPanel) { Text(stringResource(if (theirs) Res.string.routine_week_cards else about(step, s.autoMarkReadings)), Modifier.padding(Spacing.l), style = MaterialTheme.typography.bodyLarge) }
 }

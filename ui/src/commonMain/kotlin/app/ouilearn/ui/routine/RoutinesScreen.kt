@@ -287,7 +287,7 @@ private fun SavedCourse(kept: KeptCourse, panel: Boolean, vm: RoutineViewModel, 
     val at = own?.let { s -> today?.let { standing(kept, s.routine, it.today) } }
     val week = at?.inUse?.let(kept.course::week) ?: at?.next
     val name = kept.course.name?.let { fr(it) } ?: stringResource(Res.string.routines_unnamed)
-    InWeeks(name, listOfNotNull(weeksText(kept.course), week?.let { weekTitle(it) }), panel, onOpen) {
+    InWeeks(name, listOfNotNull(courseText(kept.course, today?.today), week?.let { weekTitle(it) }), panel, onOpen) {
         SavedMenu(kept.course.name, onRename, onDelete = { vm.deleteCourse(kept.id, notes) })
     }
 }

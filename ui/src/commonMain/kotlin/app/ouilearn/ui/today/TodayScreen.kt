@@ -133,13 +133,13 @@ import app.ouilearn.ui.res.today_your_words
 import app.ouilearn.ui.routine.FirstWeeksQuestion
 import app.ouilearn.ui.routine.hold
 import app.ouilearn.ui.routine.routineViewModel
+import app.ouilearn.ui.routine.startText
 import app.ouilearn.ui.sayDiscarded
 import app.ouilearn.ui.settings.SettingsFolder
 import app.ouilearn.ui.stats.RoutineWeek
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
@@ -187,9 +187,8 @@ internal fun TodayScreen(
     val words by vm.words.collectAsStateWithLifecycle()
     val routine by container.routine.today.collectAsStateWithLifecycle()
     val routines = routineViewModel()
-    val inWeeks = routine?.routine?.course != null
     val notes = LocalOpenNotes.current
-    val courses by remember(inWeeks) { if (inWeeks) container.courses.observe() else flowOf(emptyList()) }.collectAsStateWithLifecycle(emptyList())
+    val courses by remember { container.courses.observe() }.collectAsStateWithLifecycle(emptyList())
     // Also when the page about a finished level is answered in a window over this one, which stays composed then.
     val level by container.settingsState.collectAsStateWithLifecycle()
     LaunchedEffect(level?.startLevel, level?.declinedOffers) { vm.refresh() }
@@ -362,11 +361,13 @@ internal fun TodayScreen(
                                 RoutinePanel(
                                     today.routine, routineNow, listed = stepsListed,
                                     width = if (three) third else if (columnsBelow || beside && stepsFirst) half else room,
-                                    RoutineActions(open = { onOpen(RoutineRoute) }, openStep = { step -> (if (three) chosen?.fitting?.get(step.kind)?.route else null)?.let(onOpen) ?: onRoutineStep(step) }, add = { onOpen(RoutineAddRoute()) }, useWeek = useWeek),
+                                    RoutineActions(open = { onOpen(RoutineRoute) }, openStep = { step -> (if (three) chosen?.fitting?.get(step.kind)?.route else null)?.let(onOpen) ?: onRoutineStep(step) }, add = { onOpen(RoutineAddRoute()) }, useWeek = useWeek, notNow = { routines.notNow(it.kept.id, notes) }),
                                     panel,
                                     started = started.takeIf { offered?.next !is Step.NewWeek },
                                     inUse = weekInUse(today.routine, courses),
                                     over = lastWeekIsOver(today, courses),
+                                    starts = notBegun(today, courses)?.let { startText(it, today.today) },
+                                    waiting = waitingStart(today, courses, studying.settings).takeIf { started == null },
                                     inset = inset,
                                     week = if (!three) null else {
                                         { key -> days?.let { RoutineWeek(today, it, Modifier.padding(horizontal = inset), key) } }

@@ -70,6 +70,12 @@ data class Course(
             },
         )
 
+    /** The day it starts on, or null without dates. */
+    val start: Long? get() = weeks.firstNotNullOfOrNull { it.start }
+
+    /** The last day of its last week, or null without dates. */
+    val end: Long? get() = weeks.mapNotNull { it.start }.maxOrNull()?.plus(6)
+
     fun week(number: Int): CourseWeek? = weeks.firstOrNull { it.number == number }
 
     /** This with [week] in the place of the one with its number. */

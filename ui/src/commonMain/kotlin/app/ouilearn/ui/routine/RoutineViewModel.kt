@@ -45,7 +45,9 @@ import app.ouilearn.ui.notes.OpenNotes
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.routine_added
 import app.ouilearn.ui.res.routine_deleted
+import app.ouilearn.ui.res.routine_kept_for_later
 import app.ouilearn.ui.res.routine_saved
+import app.ouilearn.ui.res.routine_start_changed
 import app.ouilearn.ui.res.routine_step_removed
 import app.ouilearn.ui.res.routine_used
 import app.ouilearn.ui.res.routine_week_added
@@ -196,10 +198,19 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null)
         data.scope.launch { start(kept.id, kept.course.name, week)?.let { undo -> notes?.say(Res.string.routine_used, undo) } }
     }
 
+    /** Leaves the routine [id] in My routines and no longer offers it on Today. */
+    fun notNow(id: String, notes: OpenNotes?) {
+        data.scope.launch { data.courses.answerStart(id)?.let { notes?.say(Res.string.routine_kept_for_later, it) } }
+    }
+
     private suspend fun start(id: String, name: String?, week: CourseWeek): (suspend () -> Unit)? {
         val plan = week.toUse(name, id)
         val before = data.routines.use(plan, plan.items.filter { it.again }.mapTo(HashSet()) { it.step }) ?: return null
-        return { data.routines.undo(before) }
+        val asked = data.courses.answerStart(id)
+        return {
+            data.routines.undo(before)
+            asked?.invoke()
+        }
     }
 
     /** The plan for the first two weeks from [today] on, called [name], with what each week is [about]. */
@@ -254,6 +265,11 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null)
     /** The same for a page that closes with its week. */
     fun removeWeekLater(id: String, number: Int, notes: OpenNotes?) {
         data.scope.launch { removeWeek(id, number, notes) }
+    }
+
+    /** Has the routine [id] start on the Monday [day], or on none, with a line that can take it back. */
+    fun startCourse(id: String, day: Long?, notes: OpenNotes?) {
+        data.scope.launch { data.courses.start(id, day)?.let { notes?.say(Res.string.routine_start_changed, it) } }
     }
 
     /** Saves [change] also when the page closes meanwhile, and returns once the pages show it. */

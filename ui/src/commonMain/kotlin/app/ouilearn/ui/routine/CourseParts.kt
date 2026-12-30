@@ -134,6 +134,11 @@ internal fun weeksText(course: Course): String {
     else pluralStringResource(Res.plurals.routine_weeks_from, count, count, write(LocalDate.fromEpochDays(start)))
 }
 
+/** "12 weeks", and with [today] known also when [course] starts. */
+@Composable
+internal fun courseText(course: Course, today: Long?): String =
+    listOfNotNull(pluralStringResource(Res.plurals.routine_weeks_count, course.weeks.size, course.weeks.size), today?.let { startText(course, it) }).joinToString(" · ")
+
 /** "From January 25", for a week with a date. */
 @Composable
 internal fun weekStart(week: CourseWeek): String? {

@@ -26,6 +26,7 @@ import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineNames
 import app.ouilearn.core.routine.numbersIn
+import app.ouilearn.core.routine.startingOn
 import app.ouilearn.data.db.FreeNoteEntity
 import kotlin.concurrent.Volatile
 import kotlinx.coroutines.flow.Flow
@@ -36,7 +37,18 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
 /** A [course] that is kept under this [id]. */
-data class KeptCourse(val id: String, val course: Course)
+data class KeptCourse(val id: String, val course: Course) {
+    /** The answer to the offer of this course at its start, in [Settings.declinedOffers]. The day is in it, so a new start asks again. */
+    internal val startAnswer: String? get() = course.start?.let { "start:$id@$it" }
+}
+
+/**
+ * The course that was kept for later and started within the last two weeks, for Today to offer once. None that
+ * is in use or was, and none the learner has said not now to. A later week than that would say how far behind they are.
+ */
+fun List<KeptCourse>.startsNow(settings: Settings, today: Long): KeptCourse? = filter { kept ->
+    kept.id != settings.routine.course && kept.course.start.let { it != null && today - it in 0..13 } && kept.startAnswer !in settings.declinedOffers
+}.minByOrNull { it.course.start!! }
 
 /**
  * What a message says of a routine in weeks. Its steps name the learner's texts by their IDs, and those
@@ -133,7 +145,11 @@ class Courses internal constructor(
         val named = course.copy(weeks = course.weeks.map { week -> week.copy(items = week.items.map { item -> added[item.of]?.let { item.copy(of = it) } ?: item }) })
         val before = onto?.let { id -> get(id)?.let { id to it } }
         val id = if (before == null) notes.add(named.name.orEmpty(), CourseForm.saved(named, names()), NoteKind.Course) else before.first.also { replace(it, named) }
+        // Whoever keeps one that has started was asked just now whether to use it.
+        val today = StudyDay(settings.current().dayStartHour).dayNumber(clock())
+        val asked = if (named.start.let { it != null && it <= today }) answerStart(id) else null
         return Kept(id, named) {
+            asked?.invoke()
             if (before == null) notes.delete(setOf(id)) else if (get(id) == named) replace(id, before.second)
             added.values.forEach { texts.delete(it) }
         }
@@ -194,6 +210,42 @@ class Courses internal constructor(
         }
     }
 
+    /**
+     * Has the course [id] start on the Monday [day], or on none. The lessons and texts of the week in use wait
+     * for their new days, unless they are done. Returns what takes it back, or null when nothing changed.
+     */
+    suspend fun start(id: String, day: Long?): (suspend () -> Unit)? = writing.withLock {
+        val before = get(id) ?: return null
+        val after = before.startingOn(day)
+        if (after == before) return null
+        val was = settings.current().routine
+        put(id, before, after)
+        val now = settings.current().routine
+        suspend {
+            writing.withLock {
+                val here = get(id)
+                // A step that was changed since stays as it is.
+                val back = if (here == after) before else here?.takeIf { course -> course.weeks.map { it.number } == before.weeks.map { it.number } }
+                    ?.let { course -> course.copy(weeks = course.weeks.zip(before.weeks) { week, old -> week.copy(start = old.start) }) }
+                if (here != null && back != null) {
+                    save(id, back)
+                    if (settings.current().routine == now) settings.update { it.copy(routine = was) } else follow(id, here, back)
+                }
+            }
+        }
+    }
+
+    /**
+     * Leaves the course [id] out of what Today offers when it starts ([startsNow]), because the learner used it
+     * or said not now. Another start is offered again. Returns what takes that back, or null without dates.
+     */
+    suspend fun answerStart(id: String): (suspend () -> Unit)? {
+        val answer = get(id)?.let { KeptCourse(id, it).startAnswer } ?: return null
+        if (answer in settings.current().declinedOffers) return {}
+        settings.update { it.copy(declinedOffers = it.declinedOffers + answer) }
+        return { settings.update { it.copy(declinedOffers = it.declinedOffers - answer) } }
+    }
+
     /** What [rearrange] did, and what takes it back. */
     class Rearranged(val weeks: ChangedWeeks, val undo: suspend () -> Unit)
 
@@ -207,7 +259,7 @@ class Courses internal constructor(
         val before = get(id) ?: return
         val named = before.copy(name = Routine.plainName(name) ?: return)
         save(id, named)
-        settings.update { s -> if (s.routine.course == id && s.routine.name == before.name) s.copy(routine = s.routine.copy(name = named.name)) else s }
+        settings.update { s -> s.changingInUse { if (it.course == id && it.name == before.name) it.copy(name = named.name) else it } }
     }
 
     private suspend fun put(id: String, before: Course, after: Course) {
@@ -217,14 +269,25 @@ class Courses internal constructor(
 
     private suspend fun follow(id: String, before: Course, after: Course) {
         val numbers = before.numbersIn(after)
-        settings.update { settings ->
-            val used = settings.routine.week?.takeIf { settings.routine.course == id }
-            val s = settings.renumbered(id) { numbers[it] ?: it }
-            val old = used?.let(before::week) ?: return@update s
-            val new = s.routine.week?.let(after::week)?.takeIf { it.items.isNotEmpty() } ?: return@update s
-            if (!old.has(s.routine)) return@update s
-            s.copy(routine = s.routine.following(old, new, new.toUse(after.name, id), StudyDay(s.dayStartHour).dayNumber(clock())))
+        settings.update { s ->
+            val today = StudyDay(s.dayStartHour).dayNumber(clock())
+            // One in use needs no offer at its new start either, should the learner go back to another routine.
+            val answer = KeptCourse(id, after).startAnswer?.takeIf { s.routine.course == id }
+            s.renumbered(id) { numbers[it] ?: it }.changingInUse(s) { it.followed(id, before, after, numbers, today) }
+                .let { if (answer == null) it else it.copy(declinedOffers = it.declinedOffers + answer) }
         }
+    }
+
+    /** These settings with the routine in use as [change] makes it from what it was in [old]. */
+    private fun Settings.changingInUse(old: Settings = this, change: (Routine) -> Routine): Settings = copy(routine = change(old.routine))
+
+    /** This routine once the course [id] has gone from [before] to [after], where its weeks have the [numbers] they are given there. */
+    private fun Routine.followed(id: String, before: Course, after: Course, numbers: Map<Int, Int>, today: Long): Routine {
+        val used = week?.takeIf { course == id } ?: return this
+        val moved = copy(week = numbers[used] ?: used)
+        val old = before.week(used)?.takeIf { it.has(this) } ?: return moved
+        val new = moved.week?.let(after::week)?.takeIf { it.items.isNotEmpty() } ?: return moved
+        return moved.following(old, new, new.toUse(after.name, id), today)
     }
 
     /** The routine in use, once [old] has become [new], with what the learner did of it left as it was. */
@@ -236,7 +299,7 @@ class Courses internal constructor(
             // What the learner took out doesn't come back, whether a lesson was done or a step was too much.
             if (item.step in was && item.step !in mine) null
             else if (item.step in same && item.kind.named) mine[item.step]
-            else item.acceptedOn(today)
+            else item.acceptedOn(today, ofCourse = true)
         }
         return if (items.isEmpty()) this else copy(items = items, days = plan.days, name = plan.name)
     }

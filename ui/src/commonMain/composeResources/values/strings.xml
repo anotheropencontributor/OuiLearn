@@ -2741,6 +2741,27 @@
         <item quantity="one">%1$d week</item>
         <item quantity="other">%1$d weeks</item>
     </plurals>
+    <string name="routine_starts">Starts %1$s</string>
+    <string name="routine_starts_today">Starts today</string>
+    <string name="routine_started_on">Started %1$s</string>
+    <string name="routine_ended_on">Ended %1$s</string>
+    <string name="routine_no_start">No start date</string>
+    <string name="routine_starts_note">You can use week %1$d before then. Its lessons and texts wait for their days, and its other steps begin at once.</string>
+    <string name="routine_started_note">It’s week %1$d now.</string>
+    <string name="routine_ended_note">You can still use its weeks. A new start date lets you go through it again.</string>
+    <string name="routine_no_start_note">Go at your own pace. The next week is offered once you’ve finished the lessons and texts of this one.</string>
+    <string name="routine_start_offered">If you save it for later, Today offers it when it starts.</string>
+    <string name="routine_named_starts">%1$s starts today</string>
+    <string name="routine_named_started">%1$s has started</string>
+    <string name="routine_not_now">Not now</string>
+    <string name="routine_kept_for_later">It stays in My routines</string>
+    <string name="routine_start_date">Start date</string>
+    <string name="routine_start_none">No dates</string>
+    <string name="routine_start_ends">The last week ends on %1$s.</string>
+    <string name="routine_start_gives">Each week begins on the Monday after the one before.</string>
+    <string name="routine_start_moves">Every week moves by as much.</string>
+    <string name="routine_start_moves_off">Every week moves by as much, weeks off too. Check that they still fall in your holidays.</string>
+    <string name="routine_start_changed">Start date changed</string>
     <string name="routine_weeks_open">Open a week to see its steps or change them.</string>
     <string name="routine_week">Week %1$d</string>
     <string name="routine_week_about">Week %1$d: %2$s</string>

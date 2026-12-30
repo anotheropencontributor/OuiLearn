@@ -103,6 +103,7 @@ import app.ouilearn.ui.res.routine_errors_send_or
 import app.ouilearn.ui.res.routine_new
 import app.ouilearn.ui.res.routine_paste_field
 import app.ouilearn.ui.res.routine_save_later
+import app.ouilearn.ui.res.routine_start_offered
 import app.ouilearn.ui.res.routine_texts_come
 import app.ouilearn.ui.res.routine_use_week
 import app.ouilearn.ui.res.routine_weeks_have
@@ -253,6 +254,7 @@ private fun CoursePreview(
         Column(Modifier.padding(padding).fillPage()) {
             Scrolling(Modifier.weight(1f, fill = fillsPage).fillMaxWidth()) {
                 CourseHeading(course)
+                StartRow(course, day, Modifier.padding(top = Spacing.xs))
                 if (here != null && !same) {
                     val said = if (gone == 0) stringResource(Res.string.routine_weeks_have) else pluralStringResource(Res.plurals.routine_weeks_whole, gone, gone)
                     SameName(said, both, Modifier.padding(top = Spacing.m)) { both = !both }
@@ -295,7 +297,8 @@ private fun CoursePreview(
                             }
                         }
                     }
-                    if (room) FootNote(stringResource(Res.string.routine_weeks_stay)) else Quiet(stringResource(Res.string.routines_full, Routine.MAX_SAVED), align = TextAlign.Center)
+                    val early = !same && inUse == null && course.start.let { it != null && it > day }
+                    if (room) FootNote(stringResource(if (early) Res.string.routine_start_offered else Res.string.routine_weeks_stay)) else Quiet(stringResource(Res.string.routines_full, Routine.MAX_SAVED), align = TextAlign.Center)
                 }
             }
         }

@@ -499,6 +499,79 @@ class CoursePagesTest {
         }
     }
 
+    /** Whoever gets the routine early sees when it starts on every page, and can move it. */
+    @Test
+    fun aRoutineSaysWhenItStartsAndTheDayCanBeChanged() = withApp { app ->
+        // Today is Wednesday 4 March 2026.
+        val dated = message.replace("week 1 |", "week 1 | 2026-03-16").replace("week 2 |", "week 2 | 2026-03-23").replace("week 3 |", "week 3 | 2026-03-30")
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = Launch.Received(dated), onLaunchHandled = {}) }
+            waitFor("Starts Monday 16 March")
+            click("Use week 1")
+            waitFor { app.settings.routine.week == 1 }
+            waitFor("3 weeks · Starts Monday 16 March")
+            click("Week 1: Daily life")
+            val before = app.course to app.settings.routine
+            click("Starts Monday 16 March")
+            waitFor("The last week ends on Sunday 5 April.")
+            click("Next month")
+            click("Monday 6 April")
+            waitFor("The last week ends on Sunday 26 April.")
+            click("Save")
+            waitFor("Start date changed")
+            waitFor("Starts Monday 6 April")
+            waitFor("From 6 Apr · 3 steps")
+            waitFor { app.settings.routine.items.last().from == before.second.items.last().from!! + 21 }
+            click("Undo")
+            waitFor { app.course == before.first && app.settings.routine == before.second }
+            click("Starts Monday 16 March")
+            click("No dates")
+            click("Save")
+            waitFor("No start date")
+            waitFor { app.course.weeks.all { it.start == null } }
+            click("No start date")
+            click("Monday 2 March")
+            click("Save")
+            waitFor("Started Monday 2 March")
+            waitFor("It’s week 1 now.")
+        }
+        runBlocking {
+            app.container.courses.start(app.courses.single().id, app.settings.routine.items.last().from!! + 19)
+        }
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("Starts Monday 23 March")
+            waitFor("French 102")
+            // The lesson waits for its Tuesday.
+            assertTrue("Lesson" !in texts() && !shows("Describe your day"), texts().toString())
+        }
+    }
+
+    @Test
+    fun todayOffersARoutineSavedForLaterWhenItStarts() = withApp { app ->
+        val own = app.settings.routine
+        runBlocking {
+            val id = app.container.courses.keep(app.container.courses.arriving(message)!!.read.course!!).id
+            app.container.courses.start(id, app.container.routine.now()!!.today - 2)
+        }
+        for (width in listOf(412, 1440)) runDesktopComposeUiTest(width = width, height = 1000) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("French 102 has started")
+            waitFor("Week 1: Daily life")
+            click("Not now")
+            waitFor("It stays in My routines")
+            waitFor { !shows("French 102 has started") }
+            assertEquals(own, app.settings.routine)
+            click("Undo")
+            click("Use week 1")
+            waitFor { app.settings.routine.week == 1 }
+            waitFor("Routine changed")
+            assertTrue(!shows("French 102 has started"))
+            click("Undo")
+            waitFor("French 102 has started")
+        }
+    }
+
     /** A teacher who takes the last week out and shares the routine again has it gone everywhere. */
     @Test
     fun aShorterRoutineTakesTheWholeOfTheOldOnesPlace() = withApp { app ->

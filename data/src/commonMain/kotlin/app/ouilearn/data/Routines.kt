@@ -119,7 +119,7 @@ class Routines(
         val left = (s.savedRoutines + s.routine).firstOrNull { it.samePlanAs(this) }?.items.orEmpty().associateBy { it.step }
         activity.forgetToday(again.filterNotTo(HashSet()) { left[it]?.again == true })
         val today = today(s)
-        return copy(items = items.map { it.resumedOn(today, left[it.step]).copy(again = it.again || it.step in again) })
+        return copy(items = items.map { it.resumedOn(today, left[it.step], ofCourse = course != null).copy(again = it.again || it.step in again) })
     }
 }
 

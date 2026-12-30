@@ -51,6 +51,10 @@ fun PageRow(icon: ImageVector, title: String, onClick: () -> Unit, modifier: Mod
     }
 }
 
+/** What a [PageRow] looks like when it leads nowhere. */
+@Composable
+fun PlainRow(icon: ImageVector, title: String, modifier: Modifier = Modifier, detail: String? = null) = RowBody(icon, title, detail, modifier) {}
+
 /** A [PageRow] that unfolds [content] in its place instead of leaving the page. In a list where every [icon] would be the same, it has none. */
 @Composable
 fun FoldRow(

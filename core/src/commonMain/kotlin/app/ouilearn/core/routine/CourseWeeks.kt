@@ -132,6 +132,24 @@ fun Course.moving(number: Int, by: Int): ChangedWeeks? {
     return now
 }
 
+/**
+ * This from the Monday [day] on, or without dates when it is null. Every week moves by as much, those off too.
+ * One without dates gets a week of the calendar for each number.
+ */
+fun Course.startingOn(day: Long?): Course {
+    val first = start
+    return copy(
+        weeks = weeks.map { week ->
+            when {
+                day == null -> week.toSend().copy(start = null)
+                // The plan for the first weeks can start on any day. Its lessons keep their order from Monday on.
+                first != null -> week.toSend().copy(start = week.start?.let { it + day - first })
+                else -> week.copy(start = day + WEEK * (week.number - weeks.first().number))
+            }
+        },
+    )
+}
+
 /** The number that each week of this has in [newer], for a course without dates, where only what a week holds can tell. With dates, a number is a week of the calendar. */
 fun Course.numbersIn(newer: Course): Map<Int, Int> {
     val dated = (weeks + newer.weeks).any { it.start != null }

@@ -167,11 +167,14 @@ data class RoutineItem(
 ) {
     val step: RoutineStep get() = RoutineStep(kind, of)
 
-    /** Whether this lesson or text isn't asked for yet on [day]. One more than a week away was set by a clock that was wrong. */
-    fun waits(day: Long): Boolean = from != null && from - day in 1..7
+    /**
+     * Whether this lesson or text isn't asked for yet on [day]. One more than a week away was set by a clock
+     * that was wrong, unless it has the date of a week [ofCourse], which can be used long before it starts.
+     */
+    fun waits(day: Long, ofCourse: Boolean = false): Boolean = from != null && from - day in 1..(if (ofCourse) A_YEAR else 7)
 
     /** The day of the week that this lesson or text [waits] for on [day], from 1 for Monday. */
-    fun waitsFor(day: Long): Int? = days?.singleOrNull()?.takeIf { waits(day) }
+    fun waitsFor(day: Long, ofCourse: Boolean = false): Int? = days?.singleOrNull()?.takeIf { waits(day, ofCourse) }
 
     /** This lesson or text from the next [isoDay] on, which can be [today], or from now on without one. */
     fun startingOn(isoDay: Int?, today: Long): RoutineItem {
@@ -186,26 +189,26 @@ data class RoutineItem(
      * passed this week means at once too. Sunday counts with the week after it, as a routine that
      * arrives then is for that one.
      */
-    fun acceptedOn(today: Long): RoutineItem {
+    fun acceptedOn(today: Long, ofCourse: Boolean = false): RoutineItem {
         val day = days?.singleOrNull()?.takeIf { kind.named } ?: return copy(from = null)
         val now = Routine.isoDayOf(today)
         return when {
-            isAhead(today) -> this
+            isAhead(today, ofCourse) -> this
             from != null && from <= today -> copy(from = today)
             now == 7 || day > now -> startingOn(day, today)
             else -> copy(from = today)
         }
     }
 
-    /** Whether [from] is a day still to come that can be right: within a week, and the day of the week that [days] says. */
-    private fun isAhead(today: Long): Boolean = from != null && waits(today) && days == setOf(Routine.isoDayOf(from))
+    /** Whether [from] is a day still to come that can be right: one that it [waits] for, and the day of the week that [days] says. */
+    private fun isAhead(today: Long, ofCourse: Boolean): Boolean = from != null && waits(today, ofCourse) && days == setOf(Routine.isoDayOf(from))
 
     /**
      * This step in a routine that the learner comes back to on [today], still asked for from the day it
      * was in [left], unless it comes in a message with a new date.
      */
-    fun resumedOn(today: Long, left: RoutineItem?): RoutineItem =
-        if (left?.from != null && left.from - today <= 7 && !isAhead(today)) copy(from = left.from) else acceptedOn(today)
+    fun resumedOn(today: Long, left: RoutineItem?, ofCourse: Boolean = false): RoutineItem =
+        if (left?.from != null && left.from - today <= 7 && !isAhead(today, ofCourse)) copy(from = left.from) else acceptedOn(today, ofCourse)
 
     /** In range, or null for a step that asks for nothing this version can count. */
     fun sanitized(): RoutineItem? {
@@ -225,6 +228,10 @@ data class RoutineItem(
             again && kind.named,
             from.takeIf { kind.named && own != null },
         )
+    }
+
+    private companion object {
+        const val A_YEAR = 366
     }
 }
 
@@ -407,8 +414,8 @@ data class Routine(
     fun status(counts: Map<RoutineStep, Int>, isoDay: Int, done: Set<RoutineStep> = emptySet(), day: Long = Long.MAX_VALUE, off: Boolean = false): RoutineStatus {
         val (named, repeating) = items.partition { it.kind.named }
         val routineDay = enabled && !off && isRoutineDay(isoDay)
-        fun isDone(item: RoutineItem) = item.step in done && (!item.again || ((counts[item.step] ?: 0) > 0 && !item.waits(day)))
-        fun isListed(item: RoutineItem) = if (isDone(item)) (counts[item.step] ?: 0) > 0 else !item.waits(day)
+        fun isDone(item: RoutineItem) = item.step in done && (!item.again || ((counts[item.step] ?: 0) > 0 && !item.waits(day, course != null)))
+        fun isListed(item: RoutineItem) = if (isDone(item)) (counts[item.step] ?: 0) > 0 else !item.waits(day, course != null)
         val namedToday = named.any { (isoDay in it.days.orEmpty() || it.from == day) && isListed(it) }
         // On a rest day the steps still show for whoever wants to do them anyway, unless they have days of
         // their own or the day has a lesson or text to do.
@@ -426,7 +433,7 @@ data class Routine(
             routineDay = routineDay,
             // Named steps have no streak to make a day of, so they go by the days of the routine. A day
             // when all that are left still wait is like a rest day.
-            reminds = routineDay || (enabled && !off && namedToday) || (enabled && !off && repeating.isEmpty() && isoDay in days && (namedDone || named.any { !isDone(it) && !it.waits(day) } || items.isEmpty())),
+            reminds = routineDay || (enabled && !off && namedToday) || (enabled && !off && repeating.isEmpty() && isoDay in days && (namedDone || named.any { !isDone(it) && !it.waits(day, course != null) } || items.isEmpty())),
             finished = enabled && repeating.isEmpty() && (namedDone || named.isEmpty()),
             namedDone = namedDone,
         )

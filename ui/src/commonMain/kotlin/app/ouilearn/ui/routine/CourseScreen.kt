@@ -217,7 +217,8 @@ private fun CoursePages(id: String, onBack: () -> Unit, open: CourseLinks, namin
                 Row(Modifier.padding(padding).fillMaxSize().then(sides.modifier), horizontalArrangement = Arrangement.spacedBy(sides.gap)) {
                     val scroll = rememberScrollState()
                     Scrolling(Modifier.weight(sides.first), scroll = scroll) {
-                        WithEdit(course, moving, { moving = it }) { GroupHeading(weeksText(course)) }
+                        StartRow(course, day) { naming.start = true }
+                        WithEdit(course, moving, { moving = it }) { GroupHeading(courseText(course, today = null)) }
                         if (moving) MovingHint(course)
                         WeeksToOpen(course, day, at.inUse, unfinishedIn(course, at.inUse, vm), scroll, s.haptics, changes.takeIf { moving }, shown = week.number) {
                             opened = it
@@ -290,7 +291,8 @@ private fun WeeksPage(
             ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.weight(1f).fillMaxWidth()) {
                 Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl)) {
                     CourseName(kept.course)
-                    WithEdit(kept.course, moving, onMoving) { Quiet(weeksText(kept.course)) }
+                    StartRow(kept.course, today, Modifier.padding(top = Spacing.xs)) { naming.start = true }
+                    WithEdit(kept.course, moving, onMoving) { Quiet(courseText(kept.course, today = null)) }
                     if (moving) MovingHint(kept.course) else Quiet(stringResource(Res.string.routine_weeks_open), Modifier.padding(bottom = Spacing.s))
                     WeeksToOpen(kept.course, today, at.inUse, unfinishedIn(kept.course, at.inUse, vm), scroll, s.haptics, stays.takeIf { moving }, shown = null, open.week)
                     AddWeek(kept.course) { (if (moving) stays else changes).add(kept.course.weeks.last().number, false) }
@@ -319,7 +321,7 @@ private fun unfinishedIn(course: Course, inUse: Int?, vm: RoutineViewModel): Map
 @Composable
 internal fun CourseHeading(course: Course, opens: Boolean = true) {
     CourseName(course)
-    Quiet(if (opens) weeksText(course) + ". " + stringResource(Res.string.routine_weeks_open) else weeksText(course), Modifier.padding(top = Spacing.xs))
+    Quiet(if (opens) courseText(course, today = null) + ". " + stringResource(Res.string.routine_weeks_open) else weeksText(course), Modifier.padding(top = Spacing.xs))
 }
 
 @Composable
@@ -485,8 +487,9 @@ private fun CourseActions(kept: KeptCourse, week: CourseWeek?, vm: RoutineViewMo
 @Composable
 private fun WeekActions(course: Course, week: CourseWeek, naming: Naming, onShare: (Int?) -> Unit, changes: WeekChanges) = MoreButton(weekItems(course, week, onShare, changes) { naming.week = week.number })
 
-/** What the learner is giving words to: the name of the routine in weeks, or the subject of one [week]. */
-private class Naming(course: MutableState<Boolean>, week: MutableState<Int?>) {
+/** What the learner is giving words to: the name of the routine in weeks, or the subject of one [week]. And whether they choose its [start]. */
+private class Naming(course: MutableState<Boolean>, week: MutableState<Int?>, start: MutableState<Boolean>) {
+    var start by start
     var course by course
     var week by week
 }
@@ -495,7 +498,8 @@ private class Naming(course: MutableState<Boolean>, week: MutableState<Int?>) {
 private fun rememberNaming(): Naming {
     val course = rememberSaveable { mutableStateOf(false) }
     val week = rememberSaveable { mutableStateOf<Int?>(null) }
-    return remember { Naming(course, week) }
+    val start = rememberSaveable { mutableStateOf(false) }
+    return remember { Naming(course, week, start) }
 }
 
 /** The dialog for [naming]. It stands outside the pages, which change with the width, so that a phone can be turned while it is open. */
@@ -508,6 +512,14 @@ private fun NamingDialog(id: String, naming: Naming) {
         RenameDialog(kept.course.name.orEmpty(), onDismiss = { naming.course = false }) { name ->
             naming.course = false
             vm.renameCourse(kept.id, name)
+        }
+    }
+    val day = vm.today.collectAsStateWithLifecycle().value?.today
+    if (naming.start && day != null) {
+        val notes = LocalOpenNotes.current
+        StartDialog(kept.course, day, onDismiss = { naming.start = false }) { start ->
+            naming.start = false
+            vm.startCourse(kept.id, start, notes)
         }
     }
     naming.week?.let(kept.course::week)?.let { week -> DescribeDialog(kept, week, vm) { naming.week = null } }

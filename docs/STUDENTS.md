@@ -23,7 +23,7 @@ When you open it, choose your language, France or Québec French, and your level
 2. Copy your teacher's whole message.
 3. In OuiLearn, choose **Add** beside **Your routine** on Today, then **Paste a routine**. If you already have a routine, open the card with its name instead, and choose **Change**, then **Paste a routine**.
 4. Paste the message and choose **Show the routine**.
-5. Look through it, then choose **Use this routine**. If it has several weeks and dates, the button names the week you are in, such as **Use week 3**. To use another week, open it first.
+5. Look through it, then choose **Use this routine**. If it has several weeks and dates, the button names the week you are in, such as **Use week 3**. To use another week, open it first. A routine that hasn't started yet says so, such as **Starts Monday 11 January**. You can use its first week before then, and its lessons and texts wait for their days. If you choose **Save for later** instead, Today offers it when it starts.
 
 On Android, you can also share the message to OuiLearn from the app it came in. If you do that before setup is finished, the routine opens once you are done.
 

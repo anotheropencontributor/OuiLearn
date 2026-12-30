@@ -560,6 +560,10 @@ These routines are written in plain lines and not in a code, because people writ
 
 A class falls behind, or a week turns out to be too full, so the weeks can be moved, added, and removed in the app. The dates belong to the places and not to the weeks: whoever puts a week in wants the rest of the term a week later. A holiday is the exception, since the calendar sets it and not the class. Dragging is part of **Edit** and not of the list itself, where a slip of the thumb would change the dates of a whole term. The menu does the same for anyone who can't drag or would rather not.
 
+The start of a routine is a line in words, *Starts Monday 11 January*, because a date beside a number of weeks doesn't say whether it is still to come. The same line opens the dates. Only Mondays can be chosen, since a message has no other start, and a list of four or five is quicker to read than a calendar with six days in seven crossed out. A new start moves holidays too. The app can't know which weeks off are fixed by the calendar when a whole term moves to another year, so it says to check them.
+
+Before its first day, the week can be used all the same. Someone who is early may want to practise, and whoever doesn't can keep the routine they have. Today offers it on the first day, because a student who saved it weeks ago has no reason to look for it. The offer stands in the routine card and not in a window, since it can wait. It goes after two weeks: by then it would only say how much was missed.
+
 Removing a week doesn't ask first, because **Undo** brings it back with everything in it. A learner who is in that week keeps its steps. The plan can lose a week, but what someone is doing today doesn't disappear under them.
 
 A week off is a rest the plan asked for, so its days don't end the streak. They don't add to it either, since the streak counts the days that were practised. Whoever goes on to the next week early has chosen to practise, and those days count.

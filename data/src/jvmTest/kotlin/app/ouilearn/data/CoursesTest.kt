@@ -28,6 +28,7 @@ import app.ouilearn.core.routine.adding
 import app.ouilearn.core.routine.moving
 import app.ouilearn.core.routine.removing
 import app.ouilearn.core.routine.routineStreak
+import app.ouilearn.core.routine.startingOn
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -399,6 +400,100 @@ class CoursesTest {
         use(dated, 2)
         courses.keep(sent.updatedBy(sent.adding(1)!!.course), onto = dated)
         assertEquals(2, routine().week)
+    }
+
+    /** The lessons and texts wait for their new days, and one that is done stays done. */
+    @Test
+    fun aNewStartTakesTheWeekInUseAlong() = runBlocking {
+        val id = courses.keep(sent.with(sent.week(1)!!.let { it.copy(items = it.items + RoutineItem(RoutineKind.NamedText, of = "candide", days = setOf(4))) })).id
+        val kept = courses.get(id)!!
+        use(id, 1)
+        routines.carryOn(setOf(RoutineStep(RoutineKind.NamedText, "candide")))
+        val before = routine()
+        assertNull("the day it starts on already", courses.start(id, monday))
+        val undo = courses.start(id, monday + 14)!!
+        assertEquals(listOf(14L, 21L, 28L, 35L), courses.get(id)!!.weeks.map { it.start!! - monday })
+        assertEquals(id to 1, routine().let { it.course to it.week })
+        assertEquals(listOf(RoutineKind.LeOuLa to null, RoutineKind.NamedLesson to monday + 16), routine().items.map { it.kind to it.from })
+        assertTrue(routines.isHeld(routine()))
+        undo()
+        assertEquals(before to kept, routine() to courses.get(id))
+
+        val none = courses.start(id, null)!!
+        assertEquals(listOf<Long?>(null), courses.get(id)!!.weeks.map { it.start }.distinct())
+        courses.change(id, 2) { it.copy(items = it.items.take(1)) }
+        none()
+        assertEquals("a step that was changed since", kept.weeks.map { it.start } to 1, courses.get(id)!!.let { course -> course.weeks.map { it.start } to course.week(2)!!.items.size })
+        // What the learner made their own stays as it is.
+        settings.update { it.copy(routine = it.routine.plusSteps(Routine(items = listOf(RoutineItem(RoutineKind.Expressions))))) }
+        val own = routine()
+        courses.start(id, monday + 7)
+        assertEquals(own, routine())
+        assertNull(courses.start("note-gone", monday))
+    }
+
+    /** Whoever uses the first week long before it starts has its lessons wait for their day all the same. */
+    @Test
+    fun aWeekUsedEarlyWaitsForItsLessons() = runBlocking {
+        today = monday - 30
+        val id = courses.keep(sent).id
+        use(id, 1)
+        assertEquals(listOf(null, monday + 2), routine().items.map { it.from })
+        fun steps(day: Long) = runBlocking { routine() }.status(emptyMap(), Routine.isoDayOf(day), day = day).items.map { it.item.kind }
+        assertEquals(listOf(RoutineKind.LeOuLa), steps(monday - 28))
+        assertEquals(listOf(RoutineKind.LeOuLa, RoutineKind.NamedLesson), steps(monday + 2))
+        // Left for another and used again, it still waits.
+        use(id, 2)
+        use(id, 1)
+        assertEquals(monday + 2, routine().items.last().from)
+        // A date that far off in a routine without weeks comes from a clock that was wrong.
+        assertFalse(routine().items.last().waits(monday - 30))
+    }
+
+    /** Kept before the term and forgotten: Today offers it when it starts, until the learner answers, and again for another start. */
+    @Test
+    fun aRoutineKeptForLaterIsOfferedWhenItStarts() = runBlocking {
+        assertNull("kept once it had started", courses.keep(sent).let { kept -> courses.all().startsNow(settings.current(), monday).also { kept.undo() } })
+        today = monday - 30
+        val id = courses.keep(sent).id
+        today = monday
+        suspend fun offered(day: Long) = courses.all().startsNow(settings.current(), day)?.id
+        assertEquals(listOf(null, id, id, null), listOf(monday - 1, monday, monday + 13, monday + 14).map { offered(it) })
+        val undo = courses.answerStart(id)!!
+        assertNull(offered(monday))
+        undo()
+        assertEquals(id, offered(monday))
+        use(id, 1)
+        assertNull("in use", offered(monday))
+        routines.use(mine)
+        courses.answerStart(id)
+        assertNull(offered(monday))
+        courses.start(id, monday + 364)
+        assertNull(offered(monday))
+        assertEquals("the next year", id, offered(monday + 364))
+        use(id, 1)
+        courses.start(id, monday + 371)
+        routines.use(mine)
+        assertNull("moved while it was in use", offered(monday + 371))
+        courses.start(id, null)
+        assertNull(courses.answerStart(id))
+        assertNull(offered(monday))
+    }
+
+    /** Someone who has the routine pastes it with a new start, or without dates. */
+    @Test
+    fun aMessageWithANewStartReplacesTheDates() = runBlocking {
+        val id = courses.keep(sent).id
+        use(id, 1)
+        for (day in listOf(monday + 7, null)) {
+            val message = courses.message(sent.startingOn(day), whole = true).first
+            val read = courses.arriving(message)!!.read
+            assertTrue(read.whole && read.errors.isEmpty())
+            courses.keep(courses.get(id)!!.replacedBy(read.course!!), onto = id)
+            assertEquals(day, courses.get(id)!!.start)
+            assertEquals(id to 1, routine().let { it.course to it.week })
+            assertEquals(2, routine().items.size)
+        }
     }
 
     /** A teacher ended the course sooner. Whoever is in the week that went keeps it, and it is back with Undo. */

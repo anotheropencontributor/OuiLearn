@@ -159,6 +159,33 @@ class CourseWeeksTest {
     }
 
     @Test
+    fun aNewStartMovesEveryWeekByAsMuch() {
+        val course = course("ab.d")
+        val later = course.startingOn(monday + 357)
+        assertEquals(listOf(357L, 364L, 371L, 378L), later.weeks.map { it.start!! - monday })
+        assertEquals(monday + 357 to monday + 384, later.start to later.end)
+        assertEquals(course, later.startingOn(monday))
+        val plain = course("ab.d", dated = false)
+        assertEquals(plain, course.startingOn(null))
+        assertEquals(course, plain.startingOn(monday))
+        assertEquals(null to null, plain.start to plain.end)
+        assertEquals(course("ab  d").weeks.map { it.start }, course("ab  d", dated = false).startingOn(monday).weeks.map { it.start }, "a number that is left out is a week")
+        // A holiday of two weeks stays that long.
+        val long = course("abc").let { it.copy(weeks = it.weeks.map { week -> if (week.number == 3) week.copy(start = monday + 28) else week }) }
+        assertEquals(listOf(7L, 14L, 35L), long.startingOn(monday + 7).weeks.map { it.start!! - monday })
+    }
+
+    /** The plan for the first weeks starts on the day the learner begins, and its lessons come in their order. */
+    @Test
+    fun aPlanFromTheMiddleOfAWeekCanMoveToAMonday() {
+        fun lesson(name: String, day: Int) = RoutineItem(RoutineKind.NamedLesson, of = name, days = setOf(day))
+        val plan = Course("A", listOf(CourseWeek(1, monday + 3, items = listOf(lesson("first", 4), lesson("second", 1))), CourseWeek(2, monday + 10)))
+        val moved = plan.startingOn(monday + 7)
+        assertEquals(listOf(monday + 7, monday + 14), moved.weeks.map { it.start })
+        assertEquals(listOf("first" to setOf(1), "second" to setOf(4)), moved.weeks[0].items.map { it.of to it.days })
+    }
+
+    @Test
     fun aMessageSaysWhetherItHasEveryWeek() {
         val names = RoutineNames(emptyList(), GrammarPoints(GrammarPointFile(1, emptyList(), emptyList())), emptyList(), emptyList())
         val course = Course("A", listOf(CourseWeek(1, about = "One", items = listOf(RoutineItem(RoutineKind.Reviews, days = Routine.ALL_DAYS))), CourseWeek(2, about = "Two")))

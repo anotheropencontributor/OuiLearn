@@ -2813,6 +2813,27 @@
         <item quantity="many">%1$d semaines</item>
         <item quantity="other">%1$d semaines</item>
     </plurals>
+    <string name="routine_starts">Commence le %1$s</string>
+    <string name="routine_starts_today">Commence aujourd’hui</string>
+    <string name="routine_started_on">A commencé le %1$s</string>
+    <string name="routine_ended_on">S’est terminée le %1$s</string>
+    <string name="routine_no_start">Pas de date de début</string>
+    <string name="routine_starts_note">Vous pouvez utiliser la semaine %1$d avant cette date. Ses leçons et ses textes attendent leur jour, et ses autres étapes commencent tout de suite.</string>
+    <string name="routine_started_note">C’est maintenant la semaine %1$d.</string>
+    <string name="routine_ended_note">Vous pouvez encore utiliser ses semaines. Une nouvelle date de début permet de la recommencer.</string>
+    <string name="routine_no_start_note">Avancez à votre rythme. La semaine suivante vous est proposée quand vous avez terminé les leçons et les textes de celle-ci.</string>
+    <string name="routine_start_offered">Si vous la gardez pour plus tard, elle vous est proposée dans Aujourd’hui quand elle commence.</string>
+    <string name="routine_named_starts">%1$s commence aujourd’hui</string>
+    <string name="routine_named_started">%1$s a commencé</string>
+    <string name="routine_not_now">Plus tard</string>
+    <string name="routine_kept_for_later">Elle reste dans Mes routines</string>
+    <string name="routine_start_date">Date de début</string>
+    <string name="routine_start_none">Sans dates</string>
+    <string name="routine_start_ends">La dernière semaine se termine le %1$s.</string>
+    <string name="routine_start_gives">Chaque semaine commence le lundi qui suit la précédente.</string>
+    <string name="routine_start_moves">Toutes les semaines sont décalées d’autant.</string>
+    <string name="routine_start_moves_off">Toutes les semaines sont décalées d’autant, y compris celles de pause. Vérifiez qu’elles tombent toujours pendant vos congés.</string>
+    <string name="routine_start_changed">Date de début modifiée</string>
     <string name="routine_weeks_open">Ouvrez une semaine pour voir ses étapes ou les modifier.</string>
     <string name="routine_week">Semaine %1$d</string>
     <string name="routine_week_about">Semaine %1$d\u00a0: %2$s</string>

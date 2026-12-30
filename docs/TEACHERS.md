@@ -25,13 +25,14 @@ Nothing comes back to you: [you can't see who did what](#what-comes-back-to-you)
 3. [Finding what you teach](#finding-what-you-teach)
 4. [A routine for one week](#a-routine-for-one-week)
 5. [Routines from your course outline](#routines-from-your-course-outline)
-6. [During the term](#during-the-term)
-7. [Adding your own texts](#adding-your-own-texts)
-8. [Sending a list of words](#sending-a-list-of-words)
-9. [What comes back to you](#what-comes-back-to-you)
-10. [Accessibility](#accessibility)
-11. [Using the content in class](#using-the-content-in-class)
-12. [What to send your students](#what-to-send-your-students)
+6. [When the routine starts](#when-the-routine-starts)
+7. [During the term](#during-the-term)
+8. [Adding your own texts](#adding-your-own-texts)
+9. [Sending a list of words](#sending-a-list-of-words)
+10. [What comes back to you](#what-comes-back-to-you)
+11. [Accessibility](#accessibility)
+12. [Using the content in class](#using-the-content-in-class)
+13. [What to send your students](#what-to-send-your-students)
 
 ## What OuiLearn is
 
@@ -205,6 +206,7 @@ To change the weeks themselves, start from the list of weeks:
 - **Add a week** puts an empty one at the end. Open it to add its steps, and choose **Change the subject** in the menu (⋮) there.
 - **Edit** gives each week a handle to drag it by. Its menu moves it earlier or later too, adds a week after it, duplicates it, and removes it. A week's own page can duplicate and remove it as well.
 - The dates follow the order. When a week goes in, those after it start a week later, and when one goes out, they start a week sooner. A week off with a date keeps it, so your holidays stay where they are.
+- The line at the top says when the routine starts, such as **Starts Monday 11 January**. Press it to choose another Monday. Every week moves by as much, and so do the weeks off, so check that they still fall in your holidays. **No dates** takes the dates out, for a class that goes at its own pace.
 - **Undo** stands at the bottom for a moment after each change.
 
 ![Week 3 of a course on a computer, with the weeks on the left, the steps of week 3 in the middle, and the tense, the amount, and the days of one step on the right](images/guides/change-a-step-computer.png)
@@ -212,6 +214,19 @@ To change the weeks themselves, start from the list of weeks:
 ### 5. Share it
 
 Open the routine and choose **Share this routine** at the top. The message has your changes in it. You don't have to use the routine yourself.
+
+## When the routine starts
+
+Week 1's date is the start of the routine, and every page that shows the routine says so. What a student sees depends on when they paste the message:
+
+| When | What a student sees |
+| --- | --- |
+| Before the start | **Starts Monday 11 January**, on the page where they paste it, in **My routines**, and on Today once they use it. They can use week 1 early. Its lessons and texts wait for their days, and its other steps begin at once |
+| In the middle | **Started Monday 11 January**, with the week it is now. The button offers that week |
+| After the last week | **Ended Sunday 4 April**. They can still use the weeks, or give the routine a new start date |
+| The routine has no dates | **No start date**. They go from week to week at their own pace |
+
+Students who paste it early can choose **Use week 1** at once, or **Save for later** and keep the routine they have. On the first day, Today then says that yours starts, with **Use week 1** and **Not now**. It says so for two weeks, or until they choose. Nothing changes by itself, and after **Not now** the routine stays in **My routines**. Someone who has turned routines off isn't told.
 
 ## During the term
 
@@ -227,7 +242,7 @@ Open the routine and choose **Share this routine** at the top. The message has y
 | A student has two courses | They use the routine of one, and add the most important steps of the other to it. One routine is in use at a time |
 | There is a holiday | Leave the week without steps, and give it its date. One line is enough for a holiday of several weeks, which lasts until the date of the next line. Its days are rest days: they neither break nor add to the days in a row that a student has done the routine, and reminders of the routine stay quiet. This needs OuiLearn 2.1.0 or later |
 | A week turns out to be off after it has begun | Take its steps out and share the week again. It counts as off from the day a student pastes it, and a day missed before that stays missed |
-| You teach the course again next year | Ask for the same routines with new dates |
+| The course starts late, or you teach it again next year | Open the routine, press the line with the start date, and choose the new Monday. Look at the weeks off, then share the whole routine again |
 
 A routine stays a suggestion. A student's level, daily goal, and new cards a day don't change, and their earlier routine is kept. Lessons and texts they have already done are marked as done. Each student sees the steps in the language of their own app.
 

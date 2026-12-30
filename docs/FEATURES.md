@@ -625,7 +625,7 @@ Code: `core/routine`, `data/RoutineTracker`, `data/Routines`, `ui/routine`.
 
 #### Routines in weeks
 
-Code: `core/routine/Course.kt`, `core/routine/CourseWeeks.kt`, `core/routine/CourseForm.kt`, `data/Courses.kt`, `ui/routine/CourseScreen.kt`, `ui/routine/MovingWeeks.kt`, `ui/routine/CourseGet.kt`.
+Code: `core/routine/Course.kt`, `core/routine/CourseWeeks.kt`, `core/routine/CourseForm.kt`, `data/Courses.kt`, `ui/routine/CourseScreen.kt`, `ui/routine/MovingWeeks.kt`, `ui/routine/StartDate.kt`, `ui/routine/CourseGet.kt`.
 
 A `Course` has a name and up to 40 weeks. Each `CourseWeek` has a number, up to 12 steps, and maybe the day it starts on, which is a Monday in every message, and what it is about. A week without steps is a week off. The code says course, and the app always says routine.
 
@@ -634,6 +634,7 @@ Using a week:
 - **Use week 3** makes that week the routine in use like any other, with the ID of its course and its number (`Routine.course`, `Routine.week`). A week off can't be used, so the routine stays as it was, and [its days are rest days](#counting-and-the-routines-streak).
 - The next week takes the place of the one in use, which isn't added to the 20 saved routines, since its course still has it. Only a week the learner changed on the routine page is saved, and only the last such week of each course (`Settings.usingRoutine`). A saved week that gets a name of its own counts as any saved routine from then on.
 - `Course.next` picks the week that the pages offer. With dates it is the week of today, or else the next to come, and a Sunday counts with the week after it. Without dates, or after the last one, it is the week after the one in use.
+- A week can be used long before it starts. A lesson or text of it waits for its day up to a year ahead (`RoutineItem.waits`), and until the first day the routine card on Today says when that is (`notBegun`). In a routine without weeks, a date more than a week ahead comes from a clock that was wrong and is passed over.
 - The week never changes by itself. When one with a date has started and an earlier one is in use (`Course.started`), the routine card on Today says so and the routine page offers the new week. Without dates, it offers the next once the lessons and texts of this one are done.
 - A course stands first under **Saved** in **My routines** and opens on its weeks (`CourseScreen`). The steps of a week are changed on the same pages as those of a routine, and each change is saved at once. Changing the week in use changes the routine as well, unless the learner had changed that. A week before the one in use says how many of its lessons and texts are still to finish (`Course.unfinished`). **In use** and **This week** stand beside a week's date, or under it in every week when one of them would leave the date too little room.
 
@@ -643,6 +644,9 @@ Changing the weeks:
 - `Course.adding`, `Course.moving`, and `Course.removing` say what becomes of the numbers and the dates. A week with steps takes the number and the date of the place it goes to. A week off with a date keeps both, and the others go around it. Without dates, a week off moves like any other.
 - A week that is over by its date leaves its place empty when it is removed, since the weeks after it have their time already. The only week can't be removed, and a routine can't go past 40.
 - The learner goes on with the week they use, under its new number, and nothing in it changes (`Courses.rearrange`). When that week is removed, it stays in use as a routine of its own, as after **Delete**.
+- `StartRow` says when the routine starts, started, or ended (`startText`), and what that means for someone who begins today. On the routine's own page it opens `StartDialog`, with the Mondays of a month and **No dates**. `Course.startingOn` moves every week by as much, weeks off too. A routine without dates gets a week of the calendar for each number.
+- A routine that was saved for later is offered on Today once it starts (`startsNow`, `RoutineStarts` in `ui/today/RoutinePanel.kt`), in the routine card, for two weeks. A new week of the routine in use comes first. **Use week 1** uses the week of that day, and **Not now** leaves the routine in **My routines**. Either answer is kept as `start:<id>@<day>` in `Settings.declinedOffers`, so another start is offered again. A routine used before it started isn't offered, nor is one that had started when it was saved.
+- The week in use goes along with a new start (`Courses.start`): its lessons and texts wait for their new days, and those that are done stay done. A routine the learner had changed stays as it is.
 - Every change is saved at once and has **Undo**, which keeps what was changed inside the weeks since then (`ChangedWeeks.undone`).
 
 Reading a message:

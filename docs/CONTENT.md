@@ -13,6 +13,7 @@ To report a mistake without fixing it yourself, see [Card corrections](../CONTRI
 | A lesson or a grammar point | `tools/lessons/` | [lessons.json](#lessonsjson), [points.json](#pointsjson) |
 | A reading text | `tools/reading/` | [reading.json](#readingjson) |
 | A common mistake, a gender ending, a small word, or a line on two words often mixed up | The deck file | [mistakes.json](#mistakesjson), [gender.json](#genderjson), [grammar.json](#grammarjson), [differences.json](#differencesjson) |
+| A sentence under the word on the front of a card | `tools/card_fronts.tsv` | [Format](#format) |
 | What a tap on a word opens | `tools/forms_kept.tsv`, `tools/build_forms.py`, `TapExceptions.kt` | [forms.json](#formsjson) |
 
 A card's `id` tells which file it is in, and a report from the app gives that `id`:
@@ -131,6 +132,13 @@ Each wording of a verb's meaning has its own "to": "to finish, to end", not "to 
 - The answers live in `tools/accepted_answers.tsv`, one a row and written as a meaning is written (British spelling, a verb with *to*, a noun without an article). The row of an expression is one answer whole, its commas and its *or* included. American spellings and words, *that's* for *it's* on « c'est », and a compound written another way are taken without a row (`EnglishForms`). A sentence card takes another translation of its whole sentence.
 - Leave out explanations, dated senses, senses used only outside France and Québec, the meaning of a look-alike word (*inclination* for *inclinaison*), and crude slang, which goes in `tools/explicit_meanings.tsv`.
 - `check_repo.py` fails on an ID no deck has, a row that isn't applied, a row that holds two answers, and a slang answer. `BundledDeckTest` fails on an answer the card's meanings already take, so an answer that a reworded meaning now covers has to leave the table.
+
+`frontExample` puts the card's first example under its word on the front of the French to English card, because the word alone has two right answers or none: *avec* for “with it”, *une bonne* for a maid, *clin* in *un clin d'œil*.
+
+- The cards are listed in `tools/card_fronts.tsv`, and `tools/apply_card_fronts.py` marks them. A card belongs there when its word is spelled like a more common one, or lives only in a phrase.
+- The first example has to show the first meaning, in a form of the word that is easy to know again. To put another one first, order the card's rows in `tools/own_examples.tsv`.
+- The front shows the French only. The English stays on the back.
+- `check_repo.py` fails on an ID no deck has, a word that isn't the card's, a card without an example, and a card that isn't marked. `DeckRepositoryTest` fails when the example has no form of the word.
 
 ### One way to write a card
 

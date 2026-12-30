@@ -314,6 +314,47 @@ class DeckRepositoryTest {
     }
 
     @Test
+    fun aWordSpelledLikeAGrammarWordIsFoundToo() = runBlocking {
+        fun adverb(id: String, term: String, en: String) = Entry(id = id, type = EntryType.Word, level = Level.B2, term = term, en = listOf(en), pos = "adverbe")
+        val tone = Entry(id = "ton", type = EntryType.Word, level = Level.B1, term = "ton", en = listOf("tone"), pos = "nom", gender = Gender.Masculine)
+        val words = listOf(tone, adverb("avec", "avec", "with it, with them"), adverb("quand", "quand", "when (at what time)"))
+        // « Quand » the card is « quand » the grammar word, so there is nothing to tell apart.
+        assertEquals(setOf("ton", "avec"), deck.answers.spelledLikeAnother(words))
+    }
+
+    @Test
+    fun aListedCardShowsItsWordInTheFirstExampleTheLearnerSees() = runBlocking {
+        val maid = Entry(
+            id = "maid", type = EntryType.Word, level = Level.C1, term = "bonne", en = listOf("maid"), pos = "nom", gender = Gender.Feminine, frontExample = true,
+            examples = listOf(Example("Les bonnes du château parlaient au rez-de-chaussée !", "The maids were talking.", Region.France), Example("La bonne sert le thé.", "The maid serves the tea.")),
+        )
+        val shown = deck.answers.inContext(maid, Region.France, includeOther = false)!!
+        assertEquals("Les bonnes du château parlaient au rez-de-chaussée !", shown.sentence)
+        assertEquals(listOf(4..9), shown.places(shown.sentence))
+        assertEquals("La bonne sert le thé.", deck.answers.inContext(maid, Region.Quebec, includeOther = false)!!.sentence)
+        assertNull(deck.answers.inContext(maid.copy(frontExample = false), Region.France, includeOther = false))
+        assertNull(deck.answers.inContext(maid.copy(examples = emptyList()), Region.France, includeOther = false))
+        // A word with a hyphen is found whole, and in its parts.
+        val tough = maid.copy(id = "tough", term = "rentre-dedans", examples = listOf(Example("Il est très rentre-dedans.", "He is very pushy.")))
+        val pushy = deck.answers.inContext(tough, Region.France, includeOther = false)!!
+        assertEquals(listOf(12..24), pushy.places(pushy.sentence))
+    }
+
+    @Test
+    fun everyCardWithASentenceOnItsFrontHasItsWordInIt() = runBlocking {
+        val assets = SourceAssets()
+        val content = ContentRepository(assets)
+        val listed = content.bundledDecks().flatMap { DeckParser.parse(content.deckJson(it)).entries }.filter { it.frontExample }
+        assertTrue(listed.size > 250)
+        for (region in listOf(Region.France, Region.Quebec)) {
+            for (entry in listed) {
+                val shown = deck.answers.inContext(entry, region, includeOther = true)
+                assertTrue("${entry.id} doesn't have « ${entry.term} » in « ${shown?.sentence} »", shown != null && shown.places(shown.sentence).isNotEmpty())
+            }
+        }
+    }
+
+    @Test
     fun aListShowsAPersonNounWithItsFeminine() = runBlocking {
         val friend = Entry(
             id = "ami", type = EntryType.Word, level = Level.A1, term = "ami", en = listOf("friend"), pos = "nom",

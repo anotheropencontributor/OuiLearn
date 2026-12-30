@@ -183,6 +183,13 @@ data class Entry(
      */
     @EncodeDefault(EncodeDefault.Mode.NEVER)
     val accept: List<String> = emptyList(),
+    /**
+     * Whether the front of a French to English card shows an example under the word: one spelled like a
+     * more common word (« avec » for "with it"), or that lives only in a phrase (« clin »). Without it,
+     * the front has two right answers, or none. Written only when true, like [unlisted].
+     */
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val frontExample: Boolean = false,
 ) {
     /** What the word means, with its [explicit] meanings last when they are to be [shown][showExplicit]. */
     fun meanings(showExplicit: Boolean): List<String> = if (showExplicit) en + explicit else en

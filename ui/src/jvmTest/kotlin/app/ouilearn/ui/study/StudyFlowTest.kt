@@ -204,6 +204,7 @@ class StudyFlowTest {
         val assets = object : AssetLoader {
             override fun read(path: String) = when (path) {
                 ContentRepository.HOMOPHONES_ASSET -> """{"words":{"market":{"like":["marcher"],"bare":["marcher"]}}}"""
+                ContentRepository.GRAMMAR_ASSET -> """{"format":1,"words":[]}"""
                 else -> """{"format":1,"forms":{}}"""
             }
         }

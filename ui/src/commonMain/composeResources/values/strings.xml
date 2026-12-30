@@ -307,6 +307,7 @@
         <item quantity="other">%1$d left</item>
     </plurals>
     <string name="study_show_answer">Show answer</string>
+    <string name="study_in_context">Read it in context</string>
     <string name="study_check">Check</string>
     <string name="study_in_french">How do you say it in French?</string>
     <string name="study_type_french">Your answer in French</string>

@@ -21,6 +21,8 @@ import androidx.compose.animation.core.VisibilityThreshold
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -52,6 +54,7 @@ import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.outlined.Flag
+import androidx.compose.material.icons.outlined.FormatQuote
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -102,7 +105,10 @@ import androidx.compose.ui.platform.LocalViewConfiguration
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
@@ -119,6 +125,7 @@ import app.ouilearn.core.notes.NoteLimits
 import app.ouilearn.core.srs.Rating
 import app.ouilearn.core.text.SoundsLike
 import app.ouilearn.data.Settings
+import app.ouilearn.data.WordInContext
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
 import app.ouilearn.ui.components.AnswerInView
@@ -138,6 +145,7 @@ import app.ouilearn.ui.components.MOST_LINES
 import app.ouilearn.ui.components.TonalIconButton
 import app.ouilearn.ui.components.WORD_GAP
 import app.ouilearn.ui.components.arrowsMove
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.asTallAsLetters
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
@@ -197,6 +205,7 @@ import app.ouilearn.ui.res.study_easier_label
 import app.ouilearn.ui.res.study_easier_stop
 import app.ouilearn.ui.res.study_easier_title
 import app.ouilearn.ui.res.study_edit_note
+import app.ouilearn.ui.res.study_in_context
 import app.ouilearn.ui.res.study_in_french
 import app.ouilearn.ui.res.study_listening_play
 import app.ouilearn.ui.res.study_listening_homophone
@@ -205,8 +214,10 @@ import app.ouilearn.ui.res.study_listening_show_word
 import app.ouilearn.ui.res.study_practice_label
 import app.ouilearn.ui.res.study_show_answer
 import app.ouilearn.ui.res.study_sounds_like
+import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalAnimationSpeed
 import app.ouilearn.ui.theme.LocalAnimations
+import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
 import app.ouilearn.ui.theme.screenSpring
 import kotlin.math.roundToInt
@@ -407,7 +418,25 @@ private fun CardFront(state: StudyUiState, vm: StudyViewModel, inView: AnswerInV
         Spacer(inView.question())
         val new = state.isNew()
         when (card.direction) {
-            Direction.Recognition -> Headword(entry, settings, vm::speak, new = new, larger = larger)
+            Direction.Recognition -> {
+                Headword(entry, settings, vm::speak, new = new, larger = larger)
+                val animate = LocalAnimations.current
+                val speed = LocalAnimationSpeed.current
+                // One for each card, like the answer: a sentence still closing would show the next card's.
+                key(state.cardToken) {
+                    state.inContext?.let {
+                        // The back has the example with its English, so there the front's copy gives way to it,
+                        // at the pace the answer opens.
+                        AnimatedVisibility(
+                            visible = !state.revealed || !settings.showExamples,
+                            enter = EnterTransition.None,
+                            exit = if (animate) fadeOut(MaterialTheme.motionScheme.fastEffectsSpec()) + shrinkVertically(screenSpring(speed, IntSize.VisibilityThreshold), shrinkTowards = Alignment.Top) else ExitTransition.None,
+                        ) {
+                            InContext(it, settings, Modifier.padding(top = if (larger) Spacing.l else Spacing.xl))
+                        }
+                    }
+                }
+            }
             Direction.Production -> ProductionPrompt(entry, settings, state.revealed, new, larger)
             Direction.Listening -> ListeningPrompt(
                 key = "${card.entryId}/${state.cardToken}",
@@ -420,6 +449,33 @@ private fun CardFront(state: StudyUiState, vm: StudyViewModel, inView: AnswerInV
                 new = new,
             )
         }
+    }
+}
+
+/**
+ * The example under a word that isn't clear by itself, with a line that says to go by it. Its words don't
+ * open anything: the card is still asking what this one means.
+ */
+@Composable
+private fun InContext(example: WordInContext, settings: Settings, modifier: Modifier) {
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        val accent = MaterialTheme.colorScheme.primary
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Icon(Icons.Outlined.FormatQuote, contentDescription = null, tint = accent, modifier = Modifier.size(20.dp))
+            Text(stringResource(Res.string.study_in_context), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        val style = ExampleStyle.copy(
+            fontFamily = LocalCardFont.current,
+            fontSize = ExampleStyle.fontSize * settings.cardTextScale,
+            lineHeight = ExampleStyle.lineHeight * settings.cardTextScale,
+        )
+        val shown = fr(example.sentence)
+        val said = saidInFrench(shown)
+        val sentence = buildAnnotatedString {
+            append(said)
+            for (word in example.places(shown)) addStyle(SpanStyle(color = accent, fontWeight = FontWeight.SemiBold), word.first, word.last + 1)
+        }
+        Text(sentence, style = style, textAlign = TextAlign.Center)
     }
 }
 

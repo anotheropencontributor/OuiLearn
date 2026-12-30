@@ -357,6 +357,7 @@
         <item quantity="other">%1$d restantes</item>
     </plurals>
     <string name="study_show_answer">Voir la réponse</string>
+    <string name="study_in_context">À lire en contexte</string>
     <string name="study_check">Vérifier</string>
     <string name="study_in_french">Comment le dit-on en français ?</string>
     <string name="study_type_french">Votre réponse en français</string>

@@ -62,6 +62,7 @@ def steps(versions, lexique=None, kaikki=None, words=()):
     # These two name meanings, so the meanings have to be final.
     yield "apply_explicit_meanings.py",
     yield "apply_accepted_answers.py",
+    yield "apply_card_fronts.py",
     yield "build_lessons.py", versions["lessons.json"]
     # A card left without an example takes one from the lessons.
     yield "fit_examples.py",

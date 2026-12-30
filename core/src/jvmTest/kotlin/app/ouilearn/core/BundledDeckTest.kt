@@ -109,7 +109,7 @@ class BundledDeckTest {
         // what was written under it without any error.
         val entryKeys = setOf(
             "id", "type", "level", "term", "en", "gender", "pos", "register", "region", "definition", "examples", "variants",
-            "synonyms", "antonyms", "notes", "tags", "uses", "rank", "unlisted", "rare", "feminine", "explicit", "explicitWarning", "explicitAnswers", "accept",
+            "synonyms", "antonyms", "notes", "tags", "uses", "rank", "unlisted", "rare", "feminine", "explicit", "explicitWarning", "explicitAnswers", "accept", "frontExample",
         )
         val exampleKeys = setOf("fr", "en", "region")
         val alternativeKeys = setOf("term", "register", "region", "note", "gender", "card")

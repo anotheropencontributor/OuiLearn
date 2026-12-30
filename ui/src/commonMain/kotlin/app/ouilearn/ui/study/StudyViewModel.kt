@@ -36,6 +36,7 @@ import app.ouilearn.data.StudyMode
 import app.ouilearn.data.StudyRepository
 import app.ouilearn.data.TodayProgress
 import app.ouilearn.data.TypedWord
+import app.ouilearn.data.WordInContext
 import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
@@ -89,6 +90,8 @@ data class StudyUiState(
     val soundsLike: SoundsLike? = null,
     /** On a listening card, another listed card is spelled the same, so it sounds the same too. */
     val sameSpelling: Boolean = false,
+    /** An example for the front of a French to English card whose word isn't clear by itself. */
+    val inContext: WordInContext? = null,
     /** The learner asked for more cards and none came, so the session stops offering them. */
     val noMore: Boolean = false,
     /** Set when no card is left to show: the words met for the first time in this session. */
@@ -158,6 +161,7 @@ class StudyViewModel(
     /** Words that sound like other words, for listening cards; read only when the session has some. */
     private var homophones: Homophones? = null
     private val spelledLikeAnother = HashSet<String>()
+    private val inContext = HashMap<String, WordInContext>()
 
     /**
      * Free practice of [topic] or of [words]: their cards in any state, graded only in memory. Again brings a
@@ -230,6 +234,11 @@ class StudyViewModel(
         if (homophones == null && added.any { it.direction == Direction.Listening }) homophones = deck.answers.homophones()
         val heard = added.filter { it.direction == Direction.Listening }.mapNotNull { entries[it.entryId] }
         if (heard.isNotEmpty()) spelledLikeAnother += deck.answers.spelledLikeAnother(heard)
+        val settings = settingsRepo.current()
+        for (card in added) {
+            val entry = entries[card.entryId]?.takeIf { card.direction == Direction.Recognition } ?: continue
+            deck.answers.inContext(entry, settings.region, settings.showOtherRegion)?.let { inContext[entry.id] = it }
+        }
         val shown = added.filter { it.entryId in entries }
         cards.add(shown)
         return shown.size
@@ -601,6 +610,7 @@ class StudyViewModel(
                 newWord = card.entryId in newWords && card.state == CardState.New,
                 soundsLike = if (card.direction == Direction.Listening) soundsLike(entry, settings) else null,
                 sameSpelling = card.direction == Direction.Listening && card.entryId in spelledLikeAnother,
+                inContext = if (card.direction == Direction.Recognition) inContext[card.entryId] else null,
             )
         }
         // A listening card is its sound, so it plays whatever the autoplay setting says.

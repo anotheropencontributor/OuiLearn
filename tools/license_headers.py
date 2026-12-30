@@ -78,6 +78,7 @@ CONTENT = {
     "tools/reading/topics.py": WRITTEN,
     "tools/reading/written.py": WRITTEN,
     "tools/reading/written_more.py": WRITTEN,
+    "tools/card_fronts.tsv": WRITTEN,
     "tools/sentence_address.tsv": WRITTEN,
     "tools/sentence_gender.tsv": WRITTEN,
     "tools/sentence_numbers.tsv": WRITTEN,

@@ -37,6 +37,11 @@ Your progress stays as it is.
 - More words from class instructions have an example of that use, such as « Entourez la bonne réponse » and « Reliez chaque mot à son image ».
 - Tapping « baskets » in a text opens the shoes. It used to open basketball.
 
+### Cards
+
+- When a word could be taken for another, the front of the card shows it in a sentence, under **Read it in context**. About 300 cards have one, such as « avec » for "with it" and « une bonne » for a maid.
+- A listening card says that another word sounds the same for small words too, such as « le ton » and « ton ».
+
 ## 2.2.0 (versionCode 32)
 
 This version adds 370 cards for everyday phrases and words, lets you choose how fast texts are read aloud, and keeps a copy of your progress before a backup is restored. On a computer it moves more smoothly, the arrow keys work on every page, and Windows has a version that brings its own French voice. Your progress stays as it is.

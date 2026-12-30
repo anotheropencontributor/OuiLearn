@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 54,
+ "version": 55,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -7421,7 +7421,8 @@
    "notes": "Verlan of « fou ». Very common with people under forty; « ouf ! » on its own is also the ordinary word for 'phew'.",
    "accept": [
     "mad"
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "tp-relou",

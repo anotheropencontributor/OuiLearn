@@ -63,7 +63,9 @@ Each entry has a recognition card (French → English) and a production card (En
 
 A third direction, listening, is off by default. It plays the French and asks for the meaning, or for what was heard when the learner types. It is a card of the same entry in the same queue, not a separate listening mode. It only starts once another direction of the word has started on an earlier day, because hearing a word is practice for a word already met, not a way to meet it.
 
-When another common word sounds the same (*vert*, *verre*, *vers*), the card says so and shows the part of speech, and typing the other word counts as hearing right. It does the same when another card has the same spelling (*avoir* the verb and the noun), so the learner knows which is asked. Typing asks for the article only when it is spoken. Listening cards are made for every entry when the setting is turned on. Turning it off keeps them and their progress, so switching back loses nothing.
+Some words can't be answered from the word alone: *avec* on a card for “with it” reads as “with”, and *clin* means nothing outside *un clin d'œil*. The front of those French to English cards has the card's own example under the word, with a line that says to read it in context. About 300 cards have it. On the others a sentence would give the answer away, so they keep the word by itself. The sentence is French only, and its words don't open anything until the answer is shown.
+
+When another common word sounds the same (*vert*, *verre*, *vers*), the card says so and shows the part of speech, and typing the other word counts as hearing right. It does the same when another card or a small grammar word has the same spelling (*avoir* the verb and the noun, *ton* the tone and “your”), so the learner knows which is asked. Typing asks for the article only when it is spoken. Listening cards are made for every entry when the setting is turned on. Turning it off keeps them and their progress, so switching back loses nothing.
 
 ### Where the content comes from
 

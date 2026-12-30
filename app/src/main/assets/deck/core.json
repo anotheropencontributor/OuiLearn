@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 67,
+ "version": 68,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -1580,7 +1580,8 @@
    "accept": [
     "however",
     "but now"
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "d-ailleurs",
@@ -5377,7 +5378,8 @@
    ],
    "tags": [
     "greetings"
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "achaler",
@@ -11616,7 +11618,8 @@
     "daft",
     "dumb",
     "foolish"
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "enceinte-pregnant",
@@ -11832,7 +11835,8 @@
    "notes": "The f sounds like a v in neuf ans and neuf heures. « Neuf » is also an adjective, new: un vélo neuf.",
    "accept": [
     "9"
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "dix",
@@ -17322,7 +17326,8 @@
    "accept": [
     "hoover",
     "vacuum"
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "qc-soya",
@@ -17671,7 +17676,8 @@
    "feminine": [
     "écœurante"
    ],
-   "notes": "The tone says which one is meant. In Québec, it is often praise."
+   "notes": "The tone says which one is meant. In Québec, it is often praise.",
+   "frontExample": true
   },
   {
    "id": "qc-parler-a-travers-son-chapeau",
@@ -45063,7 +45069,8 @@
     "gas cooker",
     "kitchen stove",
     "range"
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "je-ne-sais-pas",
@@ -48900,7 +48907,8 @@
      "en": "He tripped me up in the playground.",
      "region": "qc"
     }
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "qc-gossant",
@@ -59288,7 +59296,8 @@
    "accept": [
     "via",
     "by way of"
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "videoclip",
@@ -63140,7 +63149,8 @@
     "elegant",
     "smart",
     "chic"
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "excepte",
@@ -63478,7 +63488,8 @@
     "hopeless",
     "ham-fisted",
     "cack-handed"
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "manquer-de-infinitif",
@@ -63613,7 +63624,8 @@
    "accept": [
     "tedious",
     "dreary"
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "routier-noun",
@@ -63811,7 +63823,8 @@
    ],
    "accept": [
     "passive"
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "salut-salvation",
@@ -64034,7 +64047,8 @@
      "term": "meuble"
     }
    ],
-   "notes": "The everyday word is « immobilier »."
+   "notes": "The everyday word is « immobilier ».",
+   "frontExample": true
   },
   {
    "id": "meuble-adj",
@@ -64066,7 +64080,8 @@
     "soft",
     "crumbly",
     "easy to work"
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "jaune-noun",
@@ -64123,7 +64138,8 @@
     "marquee",
     "glass canopy",
     "porch"
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "micro",
@@ -64206,7 +64222,8 @@
    ],
    "accept": [
     "so-called"
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "abaque",
@@ -98256,6 +98273,7 @@
     }
    ],
    "notes": "Plural: des commerciaux. False friend: a commercial on TV is « une publicité ».",
+   "frontExample": true,
    "feminine": [
     "commerciale"
    ]
@@ -98292,7 +98310,8 @@
      "fr": "Sers la soupe avec la louche.",
      "en": "Serve the soup with the ladle."
     }
-   ]
+   ],
+   "frontExample": true
   },
   {
    "id": "terminale",
@@ -98357,7 +98376,8 @@
      "en": "He came off heroin ten years ago."
     }
    ],
-   "notes": "« L'héroïne » is also the heroine of a story: the feminine of « héros »."
+   "notes": "« L'héroïne » is also the heroine of a story: the feminine of « héros ».",
+   "frontExample": true
   },
   {
    "id": "box-internet",
@@ -98377,7 +98397,8 @@
      "region": "fr"
     }
    ],
-   "notes": "The router that an internet provider gives you. « Un box » is a stall for a horse, or a garage."
+   "notes": "The router that an internet provider gives you. « Un box » is a stall for a horse, or a garage.",
+   "frontExample": true
   },
   {
    "id": "bon-interjection",
@@ -98394,7 +98415,8 @@
      "en": "Right, shall we go?"
     }
    ],
-   "notes": "Said to move on, to start, or to end something."
+   "notes": "Said to move on, to start, or to end something.",
+   "frontExample": true
   },
   {
    "id": "qc-lime",
@@ -98422,7 +98444,8 @@
      "card": "fr-citron-vert"
     }
    ],
-   "notes": "Everywhere, « une lime » is also a file, the tool."
+   "notes": "Everywhere, « une lime » is also a file, the tool.",
+   "frontExample": true
   }
  ]
 }

@@ -468,6 +468,14 @@ def check_decks(errors: list[tuple[str, str]]) -> None:
             for answer in entry.get("accept", []):
                 if SLANG_MEANING.search(answer):
                     errors.append(("Accepted answers", f"{eid} takes the slang answer « {answer} »; take it out of tools/accepted_answers.tsv"))
+        # A card whose front shows its first example (tools/card_fronts.tsv).
+        import apply_card_fronts
+        fronts = apply_card_fronts.read_list()
+        for message in apply_card_fronts.problems(all_entries, fronts):
+            errors.append(("Card fronts", message))
+        for eid, entry in all_entries.items():
+            if apply_card_fronts.apply(copy.deepcopy(entry), fronts):
+                errors.append(("Card fronts", f"{eid} doesn't show what tools/card_fronts.tsv says on its front (run build_decks.py)"))
         # Every swear word on tools/profanity_terms.txt has to be unlisted, so a rebuilt or bigger deck
         # can't bring one into new cards, levels or partial searches.
         terms_path = ROOT / "tools/profanity_terms.txt"

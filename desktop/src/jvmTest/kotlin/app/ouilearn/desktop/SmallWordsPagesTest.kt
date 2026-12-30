@@ -338,7 +338,7 @@ class SmallWordsPagesTest : RoundTests() {
                     press("Check")
                 } else {
                     // Only a miss has the button.
-                    if (question is SmallWordQuestion.Gap) press(question.choices.first { it.any(Char::isLetter) && !question.accepts(it) })
+                    if (question is SmallWordQuestion.Gap) press(question.choices.first { !question.accepts(it) }.let { if (it == SmallWordQuestion.NO_WORD) "no word" else it })
                     else choices().let { those -> press(those.first { !asked().accepts(PlaceWord.entries.first { word -> word.text == it }) }) }
                 }
                 waitUntil("an answer to a question of ${group.id}", 30_000) { shows("See the rule") }

@@ -288,7 +288,7 @@ class EnglishSpellingTest {
             revising rise rises rising sunrise supervise supervised supervises supervising surmise surprise surprised
             surprises surprising televise televised tortoise treatise turquoise uncompromising unwise uprising vise
             wise
-            aise bises bêtises chaise contredise crise crises emprise française françoise gourmandises grise insoumise marseillaise
+            aise bises bêtises chaise contredise crise crises emprise entreprise française françoise gourmandises grise insoumise marseillaise
             mauvaise mauvaises mise mises mouise prise prises reprise reprises siamoises signalisation valise églises
         """.trim().split(Regex("\\s+")).toSet()
     }

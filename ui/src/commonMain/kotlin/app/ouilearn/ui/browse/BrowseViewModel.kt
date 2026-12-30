@@ -15,6 +15,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.answer.AnswerChecker
 import app.ouilearn.core.deck.AlsoListedAs
+import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.core.deck.Level
@@ -757,6 +758,15 @@ class BrowseViewModel(
                 ) {
                     found[i] = Hit(hit.row, hit.sortKey, PLACE_FIRST_MEANING_LEAD, 1 + hit.place)
                 }
+            }
+        }
+
+        // "China" is the country before « il china », and "USA" before « il usa ».
+        fun isPlaceMeant(hit: Hit) = Articles.isName(hit.row.term) && hit.place in PLACE_FIRST_MEANING..PLACE_ANSWER &&
+            (hit.row.id in answered || search.isWhole(textOf(hit.row)))
+        if (order == BrowseSort.BestMatch && lookup.singleWord && found.any(::isPlaceMeant)) {
+            for ((i, hit) in found.withIndex()) {
+                if (hit.place == PLACE_FORM && !search.isAMeaning(textOf(hit.row))) found[i] = Hit(hit.row, hit.sortKey, PLACE_ANSWER, 1)
             }
         }
 

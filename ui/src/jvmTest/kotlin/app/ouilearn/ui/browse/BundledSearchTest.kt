@@ -133,6 +133,22 @@ class BundledSearchTest {
     }
 
     @Test
+    fun aCountryComesBeforeTheVerbSpelledLikeItsEnglish() = search {
+        // « Il china » and « il usa ».
+        assertEquals("Chine", found("china").first())
+        assertEquals("États-Unis", found("usa").first())
+        assertEquals("dinde", found("turkey").first())
+        assertEquals("river", found("river").first())
+    }
+
+    @Test
+    fun saintCanBeShort() = search {
+        for (typed in listOf("st laurent", "St-Laurent", "st. laurent", "st. lawrence")) assertEquals(typed, "Saint-Laurent", found(typed).first())
+        assertEquals("Lac-Saint-Jean", found("lac st jean").first())
+        assertEquals("Mont-Saint-Michel", found("mont st michel").first())
+    }
+
+    @Test
     fun anAnswerWithToIsFoundAsItIsWritten() = search {
         for ((typed, term) in listOf("to no avail" to "en vain", "to end with" to "pour finir", "to your health" to "santé !", "to imprint" to "empreindre", "copter" to "hélico")) {
             assertEquals(typed, term, found(typed).first())

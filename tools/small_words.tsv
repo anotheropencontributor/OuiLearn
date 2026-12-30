@@ -816,7 +816,7 @@ y-en	B1	Il a renoncé à son voyage ? Oui, il ___ a renoncé.	y		verb_a	renoncer
 y-en	B1	Ce fil est dangereux. N'___ touche pas !	y		verb_a	toucher	That wire is dangerous. Don't touch it!
 y-en	B1	Tu te sers de cet ordinateur ? Non, je ne m'___ sers plus.	en		verb_de	se servir	“Do you use this computer?” “No, I don't use it any more.”
 y-en	B1	Il a gagné et il ___ est fier.	en		verb_de	être fier	He won and he's proud of it.
-y-en	B1	Ce gâteau a l'air bon. J'___ ai envie.	en		verb_de	avoir envie	That cake looks good. I fancy some.
+y-en	B1	Ce gâteau a l'air bon. J'___ ai envie.	en		verb_de	avoir envie	That cake looks good. I feel like having some.
 y-en	B1	Il a changé d'avis ? Je m'___ doutais.	en		verb_de	se douter	He's changed his mind? I suspected as much.
 y-en	B1	Tu es sûr de ta réponse ? Oui, j'___ suis sûr.	en		verb_de	être sûr	“Are you sure of your answer?” “Yes, I'm sure of it.”
 y-en	B1	Elle a une nouvelle moto et elle ___ parle sans arrêt.	en		verb_de	parler	She has a new motorbike and she talks about it non-stop.
@@ -913,7 +913,7 @@ a-de	A2	Tu as envie ___ aller au cinéma ?	d'		takes_de_vowel	avoir envie	Do you
 a-de	A2	Elle a arrêté ___ étudier.	d'		takes_de_vowel	arrêter	She has stopped studying.
 a-de	A2	J'ai besoin ___ acheter des chaussures.	d'		takes_de_vowel	avoir besoin	I need to buy some shoes.
 a-de	A2	Nous sommes heureux ___ habiter ici.	d'		takes_de_vowel	être heureux	We're happy to live here.
-a-de	B1	J'hésite ___ accepter.	à		takes_a	hésiter	I'm hesitating to accept.
+a-de	B1	J'hésite ___ accepter.	à		takes_a	hésiter	I'm not sure whether to accept.
 a-de	B1	Je tiens ___ vous remercier.	à		takes_a	tenir	I'd really like to thank you.
 a-de	B1	Elle s'habitue ___ vivre seule.	à		takes_a	s'habituer	She's getting used to living alone.
 a-de	B1	Ils se sont mis ___ rire.	à		takes_a	se mettre	They started laughing.
@@ -1175,7 +1175,7 @@ order	A2	Je voudrais les essayer.		leur	infinitive		I'd like to try them on.
 order	A2	Il ne veut pas me répondre.		moi	infinitive		He doesn't want to answer me.
 order	A2	On peut y aller à pied.		en	infinitive		We can walk there.
 order	A2	Manges-en un peu.		mange	command_s	manges-en	Eat a little of it.
-order	A2	Restes-y encore un peu.		reste	command_s	restes-y	Stay there a bit longer.
+order	A2	Restes-y encore un peu.	Restes-y un peu encore.	reste	command_s	restes-y	Stay there a bit longer.
 order	A2	Réponds-leur aujourd'hui.	Aujourd'hui, réponds-leur.	les	command		Answer them today.
 order	A2	Ne lui dis rien.		la	not_command		Don't tell him anything.
 order	A2	Ne les achetez pas ici.		leur	not_command		Don't buy them here.
@@ -1230,7 +1230,7 @@ order	B1	Vous vous y attendiez ?		en	y_last		Were you expecting it?
 order	B1	Dites-le-moi franchement.		me	two_command_moi	dites-moi-le	Tell me frankly.
 order	B1	Rends-les-moi tout de suite.		me	two_command_moi	rends-moi-les	Give them back to me right away.
 order	B1	Dis-le-lui demain.	Demain, dis-le-lui.	leur	two_command		Tell him tomorrow.
-order	B1	Expliquez-la-leur encore une fois.		lui	two_command		Explain it to them once more.
+order	B1	Expliquez-la-leur encore une fois.	Encore une fois, expliquez-la-leur. ; Expliquez-la-leur une fois encore.	lui	two_command		Explain it to them once more.
 order	B1	Achète-m'en trois.		moi	moi_en	achète-moi-z-en	Buy me three of them.
 order	B1	Donnez-lui-en deux.		y	command_en		Give him two of them.
 order	B1	Ne me le dis pas.		moi	two_not_command		Don't tell me.
@@ -1255,8 +1255,8 @@ order	B2	Rappelez-le-leur avant la réunion.	Avant la réunion, rappelez-le-leur
 order	B2	Rendez-les-nous avant la fin du mois.	Avant la fin du mois, rendez-les-nous.	leur	two_command_moi	rendez-nous-les	Give them back to us before the end of the month.
 order	B2	Souviens-t'en la prochaine fois.	La prochaine fois, souviens-t'en.	toi	toi_en		Remember it next time.
 order	B2	Allez-vous-en avant la nuit.	Avant la nuit, allez-vous-en.	y	command_en		Leave before nightfall.
-order	B2	Ne vous en faites pas pour lui.		y	two_not_command		Don't worry about him.
-order	B2	Ne le leur répétez surtout pas.	Surtout, ne le leur répétez pas.	lui	two_not_command		Whatever you do, don't repeat it to them.
+order	B2	Ne vous en faites pas pour lui.	Pour lui, ne vous en faites pas.	y	two_not_command		Don't worry about him.
+order	B2	Ne le leur répétez surtout pas.	Surtout, ne le leur répétez pas. ; Ne le leur répétez pas, surtout.	lui	two_not_command		Whatever you do, don't repeat it to them.
 order	B2	Ne t'y fie pas trop.		toi	two_not_command		Don't rely on it too much.
 order	C1	Je ne saurais vous le garantir.		leur	me_first		I couldn't guarantee it to you.
 order	C1	Encore faudrait-il le lui permettre.		leur	le_first		But he would have to be allowed to.
@@ -1265,7 +1265,7 @@ order	C1	Il ne m'en a point tenu rigueur.		y	en_last		He didn't hold it against 
 order	C1	Libre à vous de le leur rappeler.		lui	le_first		You are free to remind them of it.
 order	C1	Il ne saurait y en avoir deux.		les	y_en		There cannot be two of them.
 order	C1	Je m'y serais volontiers opposé.	Je m'y serais opposé volontiers.	en	y_last		I would gladly have opposed it.
-order	C1	Gardez-vous-en à tout prix.		y	command_en		Beware of it at all costs.
+order	C1	Gardez-vous-en à tout prix.	À tout prix, gardez-vous-en.	y	command_en		Beware of it at all costs.
 order	C1	Ne vous y méprenez pas.		en	two_not_command		Make no mistake about it.
 
 lequel	B1	Il y a deux bus. Vous prenez ___ ?	lequel		ask_m	bus	There are two buses. Which one are you taking?
@@ -1447,7 +1447,7 @@ ce-qui	C1	L'auteur montre ___ sous-tend ce discours.	ce qui		subject	sous-tend	T
 ce-qui	C1	Reste à établir ___ relève du mythe.	ce qui		subject	relève	It remains to be established what belongs to myth.
 ce-qui	C1	Elle dénonce ___ la presse passe sous silence.	ce que		object	la presse	She condemns what the press keeps quiet about.
 ce-qui	C1	Il feint d'ignorer ___ tous savent.	ce que		object	tous	He pretends not to know what everyone knows.
-ce-qui	C1	On mesure ___ une telle réforme suppose.	ce qu'		object_vowel	une réforme	One can see what such a reform involves.
+ce-qui	C1	On mesure ___ une telle réforme suppose.	ce qu'		object_vowel	une telle réforme	One can see what such a reform involves.
 ce-qui	C1	Nul ne sait ___ il adviendra de lui.	ce qu'		object_vowel	il	No one knows what will become of him.
 ce-qui	C1	C'est là ___ elle s'enorgueillit le plus.	ce dont		verb_de	s'enorgueillir	That is what she prides herself on most.
 ce-qui	C1	Il a échoué, ___ ses rivaux se réjouissent.	ce dont		verb_de	se réjouir	He failed, which delights his rivals.
@@ -1484,7 +1484,7 @@ bon-bien	A2	Il a de ___ amis à Lille.	bons		good_mp	amis	He has good friends in
 bon-bien	A2	C'est une très ___ soupe.	bonne		good_f	soupe	It's a very good soup.
 bon-bien	A2	Elle fait de très ___ gâteaux.	bons		good_mp	gâteaux	She makes very good cakes.
 bon-bien	A2	Nous avons passé une ___ soirée.	bonne		good_f	soirée	We had a good evening.
-bon-bien	A2	Tu peux me recommander un ___ dentiste ?	bon		good_m	dentiste	Can you recommend me a good dentist?
+bon-bien	A2	Tu peux me recommander un ___ dentiste ?	bon		good_m	dentiste	Can you recommend a good dentist?
 bon-bien	A2	Ces pommes sont ___ à manger.	bonnes		good_fp	pommes	These apples are good to eat.
 bon-bien	A2	Mon frère nage ___.	bien		well	nager	My brother swims well.
 bon-bien	A2	Tu as ___ dormi ?	bien		well	dormir	Did you sleep well?
@@ -1495,11 +1495,11 @@ bon-bien	A2	Ils ont ___ joué samedi.	bien		well	jouer	They played well on Satur
 bon-bien	A2	Cette veste te va ___.	bien		well	aller	That jacket suits you.
 bon-bien	A2	On mange ___ chez ta mère.	bien		well	manger	You eat well at your mother's.
 bon-bien	A2	Ferme ___ la porte, s'il te plaît.	bien		well	fermer	Close the door properly, please.
-bon-bien	A2	Paul est ___ que moi en maths.	meilleur		best_m	Paul	Paul is better than me at maths.
+bon-bien	A2	Mon frère est ___ que moi en maths.	meilleur		best_m	frère	My brother is better than me at maths.
 bon-bien	A2	Ils font une ___ pizza ici.	meilleure		best_f	pizza	They make a better pizza here.
 bon-bien	A2	Marie est ma ___ amie.	meilleure		best_f	amie	Marie is my best friend.
 bon-bien	A2	On trouve de ___ tomates en été.	meilleures		best_fp	tomates	You can find better tomatoes in summer.
-bon-bien	A2	Il a fait de ___ films avant.	meilleurs		best_mp	films	He made better films before.
+bon-bien	A2	Il faisait de ___ films avant.	meilleurs		best_mp	films	He used to make better films.
 bon-bien	A2	C'est le ___ café du quartier.	meilleur		best_m	café	It's the best café in the area.
 bon-bien	A2	Elle chante ___ que moi.	mieux		better	chanter	She sings better than me.
 bon-bien	A2	Je vais ___ aujourd'hui.	mieux		better	aller	I'm better today.
@@ -1691,7 +1691,7 @@ dans-en	A2	Mon avion part ___ dix minutes.	dans		later	dix minutes	My plane leav
 dans-en	A2	Je te rappelle ___ une heure.	dans		later	une heure	I'll call you back in an hour.
 dans-en	A2	Elle aura vingt ans ___ trois mois.	dans		later	trois mois	She'll be twenty in three months.
 dans-en	A2	Nous déménageons ___ deux semaines.	dans		later	deux semaines	We're moving in two weeks.
-dans-en	A2	Il fait ses devoirs ___ une heure.	en		takes	une heure	He does his homework in an hour.
+dans-en	A2	Il a fait ses devoirs ___ une heure.	en		takes	une heure	He did his homework in an hour.
 dans-en	A2	J'ai rangé ma chambre ___ vingt minutes.	en		takes	vingt minutes	I tidied my room in twenty minutes.
 dans-en	A2	On va à Lyon ___ deux heures.	en		takes	deux heures	It takes us two hours to get to Lyon.
 dans-en	A2	Je travaille ici ___ deux ans.	depuis		since	deux ans	I've been working here for two years.
@@ -1779,7 +1779,7 @@ dans-en	B2	Le prix change ___ fonction de la saison.	en		set_en	en fonction de	T
 dans-en	B2	C'est, ___ l'ensemble, un bon film.	dans		set_dans	dans l'ensemble	It is, on the whole, a good film.
 dans-en	B2	Les Français dorment ___ moyenne sept heures.	en		set_en	en moyenne	French people sleep seven hours on average.
 dans-en	C1	La décision sera rendue ___ un délai de deux mois.	dans		set_dans	dans un délai de	The decision will be given within two months.
-dans-en	C1	Le quartier a changé ___ l'espace de dix ans.	en		set_en	en l'espace de	The area has changed in the space of ten years.
+dans-en	C1	Le quartier a changé ___ l'espace de dix ans.	en ; dans		set_en	en l'espace de	The area has changed in the space of ten years.
 dans-en	C1	Nous restons ___ l'attente de votre réponse.	dans		set_dans	dans l'attente de	We look forward to your reply.
 dans-en	C1	Le dossier a été traité ___ mon absence.	en		set_en	en mon absence	The file was dealt with in my absence.
 dans-en	C1	Ces mesures s'inscrivent ___ le cadre d'une réforme plus large.	dans		set_dans	dans le cadre de	These measures are part of a wider reform.

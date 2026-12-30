@@ -1,5 +1,5 @@
 {
- "version": 5,
+ "version": 6,
  "license": "CC BY-SA 4.0",
  "reasons": {
   "du-de:masculine": {
@@ -16269,7 +16269,7 @@
    "group": "y-en",
    "level": "B1",
    "fr": "Ce gâteau a l'air bon. J'___ ai envie.",
-   "en": "That cake looks good. I fancy some.",
+   "en": "That cake looks good. I feel like having some.",
    "reason": "y-en:verb_de",
    "point": "y-en",
    "about": [
@@ -17859,7 +17859,7 @@
    "group": "a-de",
    "level": "B1",
    "fr": "J'hésite ___ accepter.",
-   "en": "I'm hesitating to accept.",
+   "en": "I'm not sure whether to accept.",
    "reason": "a-de:takes_a",
    "point": "verbes-a-de",
    "about": [
@@ -21955,7 +21955,10 @@
    "about": [
     "restes-y"
    ],
-   "extra": "reste"
+   "extra": "reste",
+   "also": [
+    "Restes-y un peu encore."
+   ]
   },
   {
    "group": "order",
@@ -22516,7 +22519,11 @@
    "en": "Explain it to them once more.",
    "reason": "order:two_command",
    "point": "ordre-pronoms",
-   "extra": "lui"
+   "extra": "lui",
+   "also": [
+    "Encore une fois, expliquez-la-leur.",
+    "Expliquez-la-leur une fois encore."
+   ]
   },
   {
    "group": "order",
@@ -22768,7 +22775,10 @@
    "en": "Don't worry about him.",
    "reason": "order:two_not_command",
    "point": "ordre-pronoms",
-   "extra": "y"
+   "extra": "y",
+   "also": [
+    "Pour lui, ne vous en faites pas."
+   ]
   },
   {
    "group": "order",
@@ -22779,7 +22789,8 @@
    "point": "ordre-pronoms",
    "extra": "lui",
    "also": [
-    "Surtout, ne le leur répétez pas."
+    "Surtout, ne le leur répétez pas.",
+    "Ne le leur répétez pas, surtout."
    ]
   },
   {
@@ -22867,7 +22878,10 @@
    "en": "Beware of it at all costs.",
    "reason": "order:command_en",
    "point": "ordre-pronoms",
-   "extra": "y"
+   "extra": "y",
+   "also": [
+    "À tout prix, gardez-vous-en."
+   ]
   },
   {
    "group": "order",
@@ -26217,7 +26231,7 @@
    "reason": "ce-qui:object_vowel",
    "point": "interrogation-indirecte",
    "about": [
-    "une réforme"
+    "une telle réforme"
    ],
    "answer": "ce qu'",
    "choices": [
@@ -26839,7 +26853,7 @@
    "group": "bon-bien",
    "level": "A2",
    "fr": "Tu peux me recommander un ___ dentiste ?",
-   "en": "Can you recommend me a good dentist?",
+   "en": "Can you recommend a good dentist?",
    "reason": "bon-bien:good_m",
    "point": "adverbes",
    "about": [
@@ -27038,12 +27052,12 @@
   {
    "group": "bon-bien",
    "level": "A2",
-   "fr": "Paul est ___ que moi en maths.",
-   "en": "Paul is better than me at maths.",
+   "fr": "Mon frère est ___ que moi en maths.",
+   "en": "My brother is better than me at maths.",
    "reason": "bon-bien:best_m",
    "point": "comparatif",
    "about": [
-    "Paul"
+    "frère"
    ],
    "answer": "meilleur",
    "choices": [
@@ -27114,8 +27128,8 @@
   {
    "group": "bon-bien",
    "level": "A2",
-   "fr": "Il a fait de ___ films avant.",
-   "en": "He made better films before.",
+   "fr": "Il faisait de ___ films avant.",
+   "en": "He used to make better films.",
    "reason": "bon-bien:best_mp",
    "point": "comparatif",
    "about": [
@@ -30544,8 +30558,8 @@
   {
    "group": "dans-en",
    "level": "A2",
-   "fr": "Il fait ses devoirs ___ une heure.",
-   "en": "He does his homework in an hour.",
+   "fr": "Il a fait ses devoirs ___ une heure.",
+   "en": "He did his homework in an hour.",
    "reason": "dans-en:takes",
    "point": "duree",
    "about": [
@@ -32168,6 +32182,9 @@
     "en l'espace de"
    ],
    "answer": "en",
+   "also": [
+    "dans"
+   ],
    "choices": [
     "en",
     "dans",

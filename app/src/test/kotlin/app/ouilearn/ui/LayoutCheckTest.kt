@@ -90,7 +90,6 @@ import app.ouilearn.ui.res.notes_new
 import app.ouilearn.ui.res.notes_title
 import app.ouilearn.ui.res.phrase_levels_title
 import app.ouilearn.ui.res.phrase_linking_title
-import app.ouilearn.ui.res.practice_all
 import app.ouilearn.ui.res.practice_situations
 import app.ouilearn.ui.res.practise_reveal
 import app.ouilearn.ui.res.progress_history
@@ -785,7 +784,7 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         // Back from an exercise lands on the lesson's page first: go back until the tabs show.
         backUntil(Res.string.sayit_tab_practice)
         click(Res.string.sayit_tab_practice)
-        waitFor(Res.string.practice_all)
+        waitFor(Res.string.mistakes_title)
         capture("practice")
         click(Res.string.listen_to_text)
         waitFor(Res.string.action_listen)
@@ -794,7 +793,7 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         // With no voice here, the page can say so instead.
         compose.waitUntil(20_000) { exists(Res.string.listen_stop) || exists(Res.string.listen_no_voice) }
         capture("listening")
-        backUntil(Res.string.practice_all)
+        backUntil(Res.string.mistakes_title)
         click(Res.string.mistakes_title)
         waitFor(Res.string.trainer_start)
         capture("mistakes")

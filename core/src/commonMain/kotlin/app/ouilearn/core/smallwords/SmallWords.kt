@@ -144,11 +144,12 @@ data class WordSentence(
 )
 
 /**
- * What [word] is for in [group], for a learner who picked it where another was right: one of the answers or reasons in
- * [only], or any when there are none. In a sentence to put together, [word] is the wrong tile, and [only] can have whole sentences.
+ * Why [word] is wrong in [group], for a learner who picked it, or put it in a sentence as the wrong tile. [only] names what it is
+ * said for: whole sentences, what they are about, their reasons, or their answers, and any when there are none. With no text, the
+ * reason of the question says it already.
  */
 @Serializable
-data class PickedWord(val group: String, val word: String, @SerialName("for") val only: List<String> = emptyList(), val en: String, val fr: String)
+data class PickedWord(val group: String, val word: String, @SerialName("for") val only: List<String> = emptyList(), val en: String = "", val fr: String = "")
 
 @Serializable
 data class SmallWordsFile(val version: Int, val reasons: Map<String, WordReason>, val questions: List<WordSentence>, val picked: List<PickedWord> = emptyList())
@@ -190,10 +191,11 @@ sealed interface SmallWordQuestion {
             return result.takeIf { known.any { AnswerChecker.normalize(it, accents = false) == letters } }
         }
 
-        /** The one of the [choices] that was [typed], as it is written there, or null for another word. */
+        /** The one of the [choices] that was [typed], as it is written there, or null for another word. « Me » is « m' » where only that is offered. */
         fun choice(typed: String): String? {
             fun letters(text: String, accents: Boolean) = AnswerChecker.normalize(text, accents = accents)
             return choices.firstOrNull { letters(it, true) == letters(typed, true) } ?: choices.firstOrNull { letters(it, false) == letters(typed, false) }
+                ?: choices.firstOrNull { letters(SmallWords.whole(it), true) == letters(typed, true) }
         }
 
         /** The right answer that [typed] stands for, as it is written in the sentence: « du » for "Du ", « où » for "ou". */
@@ -258,26 +260,44 @@ class SmallWords(private val file: SmallWordsFile, private val places: List<Plac
     }
 
     /** Why the answer of [row] is right, in English and in French. */
-    fun reason(row: WordSentence): WordReason? {
-        val reason = file.reasons[row.reason] ?: return null
-        fun filled(text: String) = text.replace("{x}", row.about.getOrElse(0) { "" }).replace("{y}", row.about.getOrElse(1) { "" }).replace("{a}", row.answer.orEmpty())
-        return WordReason(filled(reason.en), filled(reason.fr))
+    fun reason(row: WordSentence): WordReason? = file.reasons[row.reason]?.let { filled(it.en, it.fr, row) }
+
+    private fun filled(en: String, fr: String, row: WordSentence?): WordReason {
+        fun put(text: String) = text.replace("{x}", row?.about?.getOrNull(0).orEmpty()).replace("{y}", row?.about?.getOrNull(1).orEmpty()).replace("{a}", row?.answer.orEmpty())
+        return WordReason(put(en), put(fr))
     }
 
-    /** What [word] is for, when it was picked for [question] and is wrong. Null where the reason says it all. */
+    /**
+     * The note on [word] that says most: the one for the sentence, or else for what it is about, for its reason, for its answer, or
+     * for any question. An elided word has that of the whole one, unless it has its own. tools/build_small_words.py checks that each
+     * wrong choice has one.
+     */
+    private fun note(group: WordGroup, word: String, names: List<String?>): PickedWord? {
+        val those = file.picked.filter { it.group == group.id && (it.word == word || it.word == whole(word)) }
+        val tiers = names.map { name -> those.filter { name != null && name in it.only } } + listOf(those.filter { it.only.isEmpty() })
+        return tiers.firstOrNull { it.isNotEmpty() }?.let { notes -> notes.firstOrNull { it.word == word } ?: notes.first() }
+    }
+
+    /** Why [word] is wrong in [question]. Null where the reason says it already, and for a word that is right. */
     fun aboutPicked(question: SmallWordQuestion.Gap, word: String): WordReason? {
-        val reason = (question as? SmallWordQuestion.OfSentence)?.row?.reason?.substringAfter(':')
-        val said = word.replace('’', '\'')
-        fun note(name: String) = file.picked.firstOrNull { it.group == question.group.id && it.word == name && (it.only.isEmpty() || question.answer in it.only || reason in it.only) }
-        return (note(said) ?: note(whole(said)))?.let { WordReason(it.en, it.fr) }
+        if (question.accepts(word)) return null
+        val row = (question as? SmallWordQuestion.OfSentence)?.row
+        val reason = row?.reason?.substringAfter(':') ?: (question as? SmallWordQuestion.OfCountry)?.let { PlaceTrainer.reason(it.place.place).name }
+        val names = listOf(row?.fr, row?.about?.firstOrNull(), reason, question.answer, whole(question.answer).takeIf { it != question.answer })
+        return note(question.group, word.replace('’', '\''), names)?.takeIf { it.en.isNotEmpty() }?.let { filled(it.en, it.fr, row) }
     }
 
-    /** Why the wrong tile of [question] doesn't belong in it, for a learner who used it. Null where the reason says it all. */
+    /** Why the word that was [typed] for [question] and isn't among its choices doesn't go there, for the usual ones. */
+    fun aboutTyped(question: SmallWordQuestion.Gap, typed: String): WordReason? {
+        val letters = AnswerChecker.normalize(typed, accents = true)
+        val word = file.picked.firstOrNull { it.group == question.group.id && AnswerChecker.normalize(it.word, accents = true) == letters }?.word
+        return word?.let { aboutPicked(question, it) }
+    }
+
+    /** Why the wrong tile of [question] doesn't belong in it, for a learner who used it. Null where the reason says it already. */
     fun aboutExtra(question: SmallWordQuestion.ToOrder): WordReason? {
         val row = question.row
-        val notes = file.picked.filter { it.group == row.group && it.word == row.extra }
-        val note = notes.firstOrNull { row.fr in it.only } ?: notes.firstOrNull { row.reason.substringAfter(':') in it.only } ?: notes.firstOrNull { it.only.isEmpty() }
-        return note?.let { WordReason(it.en, it.fr) }
+        return note(question.group, row.extra ?: return null, listOf(row.fr, row.about.firstOrNull(), row.reason.substringAfter(':')))?.takeIf { it.en.isNotEmpty() }?.let { filled(it.en, it.fr, row) }
     }
 
     /** Whether [choice] asks [question]. */

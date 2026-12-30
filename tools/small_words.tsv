@@ -1040,7 +1040,7 @@ qui-que	A2	La lettre ___ tu attends est arrivée.	que		object	tu	The letter you'
 qui-que	A2	Montre-moi le livre ___ elle t'a prêté.	qu'		object_vowel	elle	Show me the book she lent you.
 qui-que	A2	Les voisins ___ on entend sont gentils.	qu'		object_vowel	on	The neighbours we can hear are nice.
 qui-que	A2	Je connais un parc ___ il y a des canards.	où		place		I know a park where there are ducks.
-qui-que	A2	C'est la rue ___ j'habite.	où		place		It's the street where I live.
+qui-que	A2	C'est la rue ___ j'habite.	où; que		place		It's the street where I live.
 qui-que	A2	Le magasin ___ elle travaille ferme à midi.	où		place		The shop where she works closes at noon.
 qui-que	A2	La ville ___ nous allons est près de la mer.	où		place		The town we're going to is near the sea.
 qui-que	A2	Lundi, c'est le jour ___ je fais les courses.	où		time		Monday is the day I do the shopping.
@@ -1121,7 +1121,7 @@ qui-que	C1	La famille ___ elle est issue était pauvre.	dont		verb_de	être issu
 qui-que	C1	La rigueur ___ il fait preuve force le respect.	dont		verb_de	faire preuve	The rigour he shows commands respect.
 qui-que	C1	À l'heure ___ j'écris, rien n'est décidé.	où		time		As I write, nothing has been decided.
 qui-que	C1	Dans la mesure ___ elle accepte, tout est réglé.	où		state	la mesure	Insofar as she agrees, everything is settled.
-qui-que	C1	Au train ___ vont les choses, nous finirons demain.	où		state	le train	At the rate things are going, we'll finish tomorrow.
+qui-que	C1	Au train ___ vont les choses, nous finirons demain.	où; dont		state	le train	At the rate things are going, we'll finish tomorrow.
 
 order	A1	Attendez-moi ici.		me	command_moi		Wait for me here.
 order	A1	Écoute-moi bien.		me	command_moi		Listen to me carefully.
@@ -1637,7 +1637,7 @@ tout	B1	Ses mains sont ___ froides.	toutes		very_fp	froides	Her hands are very c
 tout	B1	Ils habitent ___ près de la gare.	tout		very_m	près	They live very near the station.
 tout	B1	Il s'est arrêté ___ à coup.	tout		set	tout à coup	He stopped all of a sudden.
 tout	B1	Vous avez ___ à fait raison.	tout		set	tout à fait	You're quite right.
-tout	B1	En ___ cas, je t'appelle demain.	tout		set	en tout cas	In any case, I'll call you tomorrow.
+tout	B1	En ___ cas, je t'appelle demain.	tout; tous		set	en tout cas	In any case, I'll call you tomorrow.
 tout	B1	De ___ façon, il est trop tard.	toute		set	de toute façon	Anyway, it's too late.
 tout	B1	Elle marche ___ seule depuis hier.	toute		very_f	seule	She has been walking on her own since yesterday.
 tout	B1	On vend ___ sortes de fruits ici.	toutes		set	toutes sortes de	They sell all kinds of fruit here.

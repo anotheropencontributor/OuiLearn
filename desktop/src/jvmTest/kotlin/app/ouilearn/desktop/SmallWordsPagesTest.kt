@@ -34,6 +34,7 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
@@ -41,6 +42,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.pressKey
@@ -197,6 +199,20 @@ class SmallWordsPagesTest : RoundTests() {
             press("Pick from a list instead")
             waitForIdle()
             assertTrue(shows("Type the answers instead") && onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isEmpty(), "${texts()}")
+        }
+    }
+
+    /** « Qui » isn't among the choices for « ce qui », but it is what a learner would try. */
+    @Test
+    fun aUsualWordOutsideTheChoicesIsExplained() {
+        runBlocking { container.settings.update { it.copy(startLevel = Level.B1) } }
+        val asked = written("ce-qui")
+        play({ Drill("ce-qui") }) {
+            waitUntil(timeoutMillis = 60_000) { texts().any { it in asked } }
+            val question = asked.getValue(texts().first { it in asked }) as SmallWordQuestion.Gap
+            type("qui")
+            val note = runBlocking { container.content.smallWords() }.aboutTyped(question, "qui")!!.en
+            assertTrue(texts().any { it.startsWith(plain(note)) && "The answer is one of these:" in it } && !shows("Not quite"), "${texts()}")
         }
     }
 
@@ -373,7 +389,10 @@ class SmallWordsPagesTest : RoundTests() {
                 // The page of its grammar point is still a press away, and the way back leads to the question.
                 if (!group.countries) {
                     waitUntil("its grammar point", 30_000) { texts().any { it in points } }
-                    press(texts().first { it in points })
+                    // A long rule has it further down.
+                    val point = texts().first { it in points }
+                    onAllNodes(hasClickAction() and SemanticsMatcher("shows $point") { node -> node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { plain(it.text) == point } }).onFirst().performScrollTo()
+                    press(point)
                     waitForIdle()
                     assertEquals(LinkKind.Grammar, opened.single().kind)
                     assertTrue(shows("See the rule") && !shows(rule), "$group: ${texts()}")

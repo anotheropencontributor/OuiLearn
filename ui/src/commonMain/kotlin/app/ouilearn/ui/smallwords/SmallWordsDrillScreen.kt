@@ -332,6 +332,7 @@ fun SmallWordsDrillScreen(
                             question,
                             why = whyOf(asking, question),
                             about = { word -> asking.aboutPicked(question, word) },
+                            aboutTyped = { word -> asking.aboutTyped(question, word) },
                             key = key,
                             settings = s,
                             typing = question.typable && (typingNow ?: practice.typesFor(s.startLevel)),
@@ -422,6 +423,7 @@ private fun Question(
     question: SmallWordQuestion.Gap,
     why: String,
     about: (String) -> WordReason?,
+    aboutTyped: (String) -> WordReason?,
     key: String,
     settings: Settings,
     typing: Boolean,
@@ -437,7 +439,7 @@ private fun Question(
     var result by rememberSaveable(key) { mutableStateOf<DrillResult?>(null) }
     var picked by rememberSaveable(key) { mutableStateOf<String?>(null) }
     // Typed, and good French perhaps, but not one of the words that are asked about.
-    var stray by rememberSaveable(key) { mutableStateOf(false) }
+    var stray by rememberSaveable(key) { mutableStateOf<String?>(null) }
     val haptics = rememberHaptics(settings.haptics)
     val words = question.choices
     val good = result != null && result != DrillResult.Wrong
@@ -457,7 +459,7 @@ private fun Question(
     fun pick(word: String) = answer(word, if (question.accepts(word)) DrillResult.Correct else DrillResult.Wrong)
     fun check(typed: String) {
         val worth = question.check(typed, settings.strictAccents)
-        stray = worth == null
+        stray = typed.takeIf { worth == null }
         if (worth != null) answer(if (worth == DrillResult.Wrong) typed.trim() else question.meant(typed), worth)
     }
 
@@ -486,7 +488,7 @@ private fun Question(
                 ) {
                     FrenchText(filledSentence(question, shown), ExampleStyle.copy(fontFamily = LocalCardFont.current), answered = true)
                     Text(why, style = MaterialTheme.typography.bodyMedium)
-                    // Beside why the right word fits, what the other one is for.
+                    // Beside why the right word fits, why the other one doesn't.
                     val other = picked?.takeIf { !good }?.let { word -> question.choice(word) }?.let(about)
                     if (other != null) Text(said(other), style = MaterialTheme.typography.bodyMedium)
                     val others = (listOf(question.answer) + question.also) - shown
@@ -520,9 +522,10 @@ private fun Question(
         },
     ) {
         if (typing) {
-            if (stray && result == null) {
+            val other = stray?.takeIf { result == null }
+            if (other != null) {
                 Text(
-                    stringResource(Res.string.words_among, words.map { wordLabel(it) }.joinToString(", ")),
+                    listOfNotNull(aboutTyped(other)?.let { said(it) }, stringResource(Res.string.words_among, words.map { wordLabel(it) }.joinToString(", "))).joinToString("\n"),
                     style = MaterialTheme.typography.bodyMedium,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },

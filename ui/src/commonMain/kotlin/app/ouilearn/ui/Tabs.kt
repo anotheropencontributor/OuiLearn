@@ -12,9 +12,9 @@
 package app.ouilearn.ui
 
 import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.core.VisibilityThreshold
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.snap
-import androidx.compose.animation.core.VisibilityThreshold
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,9 +27,9 @@ import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -37,8 +37,10 @@ import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.GridView
@@ -54,14 +56,16 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationDrawerItem
+import androidx.compose.material3.NavigationRail
+import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.derivedStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -91,13 +95,13 @@ import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
 import app.ouilearn.ui.components.LocalPagePlace
-import app.ouilearn.ui.components.OpenBook
-import app.ouilearn.ui.components.ShortcutAction
 import app.ouilearn.ui.components.LocalTabBarClearance
-import app.ouilearn.ui.components.PageColumn
-import app.ouilearn.ui.components.ShortcutHint
 import app.ouilearn.ui.components.LocalTabScrollRoom
+import app.ouilearn.ui.components.OpenBook
+import app.ouilearn.ui.components.PageColumn
 import app.ouilearn.ui.components.PagePlace
+import app.ouilearn.ui.components.ShortcutAction
+import app.ouilearn.ui.components.ShortcutHint
 import app.ouilearn.ui.components.TabScrollRoom
 import app.ouilearn.ui.components.TabsPlace
 import app.ouilearn.ui.components.Tip
@@ -161,6 +165,36 @@ internal fun TabLabel(tab: Tab) {
             maxFontSize = MaterialTheme.typography.labelMedium.fontSize,
         ),
     )
+}
+
+/** The tabs down the side of a tablet, or of a phone on its side, with the one at [marked] picked out. */
+@Composable
+internal fun TabRail(right: Boolean, marked: Int, onTab: (Tab) -> Unit, modifier: Modifier = Modifier) {
+    val place = remember(right) { TabsPlace(if (right) FocusDirection.Right else FocusDirection.Left) }
+    NavigationRail(
+        windowInsets = WindowInsets.systemBars.only(
+            WindowInsetsSides.Vertical + if (right) WindowInsetsSides.Right else WindowInsetsSides.Left,
+        ),
+        modifier = Modifier.arrowTabs(place).fillMaxHeight().then(modifier),
+    ) {
+        // scroll-cue: the five tabs fit but in the lowest of windows, where the last one is cut in the middle and says so itself.
+        Column(
+            Modifier.weight(1f).verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            tabs.forEachIndexed { i, tab ->
+                val selected = i == marked
+                NavigationRailItem(
+                    selected = selected,
+                    onClick = { onTab(tab) },
+                    icon = { Icon(if (selected) tab.selectedIcon else tab.icon, contentDescription = null) },
+                    label = { TabLabel(tab) },
+                    modifier = if (i == marked.coerceAtLeast(0)) Modifier.focusSpot(place.open) else Modifier,
+                )
+            }
+        }
+    }
 }
 
 /** Room for the folded sidebar on a screen that isn't one of the five pages. */

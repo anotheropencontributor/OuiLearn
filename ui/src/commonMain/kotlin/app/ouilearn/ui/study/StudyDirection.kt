@@ -49,6 +49,7 @@ import app.ouilearn.ui.res.direction_en_fr
 import app.ouilearn.ui.res.direction_fr_en
 import app.ouilearn.ui.res.directions_both
 import app.ouilearn.ui.res.settings_directions
+import app.ouilearn.ui.res.study_direction_later
 import app.ouilearn.ui.res.study_direction_note
 import app.ouilearn.ui.res.study_direction_off
 import app.ouilearn.ui.res.study_practise_direction
@@ -87,6 +88,10 @@ internal fun directionChoices(settings: Settings, open: Direction?, practising: 
         StudyDirections.EnglishToFrench -> listOf(choice(null, Res.string.direction_en_fr))
     }
 }
+
+/** Whether English → French is empty while each word's French comes first, as on a learner's first day. */
+private fun frenchWaits(settings: Settings, choices: List<DirectionChoice>): Boolean =
+    settings.staggerDirections && choices.any { it.direction == Direction.Production && !it.chosen && it.count == 0 }
 
 /** The same menu for a bar that the platform draws, which has no room for the notes. */
 @Composable
@@ -137,7 +142,7 @@ internal fun DirectionButton(
                 }
             }
             MenuNote(
-                if (settings.directions == StudyDirections.Both) stringResource(Res.string.study_direction_note)
+                if (settings.directions == StudyDirections.Both) stringResource(if (frenchWaits(settings, choices)) Res.string.study_direction_later else Res.string.study_direction_note)
                 else stringResource(Res.string.study_direction_off, stringResource((if (settings.directions == StudyDirections.FrenchToEnglish) Direction.Production else Direction.Recognition).label)),
             )
             HorizontalDivider(Modifier.padding(vertical = Spacing.xs))

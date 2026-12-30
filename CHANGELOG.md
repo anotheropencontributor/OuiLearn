@@ -39,7 +39,7 @@ This version adds more than 400 cards and brings new cards in an order put toget
 
 - When a word could be taken for another, the front of the card shows it in a sentence, under **Read it in context**. About 360 cards have one, such as « avec » for "with it".
 - A round button beside **Show answer** goes over to typing your answers, and one beside **Check** goes back. On a phone this was in the ⋮ menu. With a keyboard, Ctrl T does the same (⌘T on a Mac).
-- The ⇄ button at the top goes over to English → French cards alone, to French → English alone, or back to both, for that session only. Under those choices, **Practise English → French** takes up to 20 words you know and saves no review.
+- The ⇄ button at the top goes over to English → French cards alone, to French → English alone, or back to both, for that session only. Under those choices, **Practise English → French** takes up to 20 words you know and saves no review. On your first day, when there is no English → French card yet, a line there says when they start.
 - When your new cards are done and the day's goal isn't, **Today** offers **Study them now** for the cards that come back in a few minutes.
 - The end of a session also lists the words you knew that were asked in a new direction, so every new card has its name there.
 - On a noun's page and study card, the nouns under **Synonyms** and **Opposites** have their article: « un grand » has the opposite « un petit / une petite ». **Nouns with their article** in Settings turns it off here too.

@@ -1485,6 +1485,7 @@
         <item quantity="other">A text to read, with %1$d of the words you’ve just studied</item>
     </plurals>
     <string name="study_practise_slipped_note">This practice saves no review.</string>
+    <string name="study_direction_later">A word’s English → French card comes at the earliest the day after you first see it in French. To change that, turn off “See the French first” in Settings, under Study.</string>
     <string name="study_direction_note">For this session only. The other cards stay due.</string>
     <string name="study_direction_off">%1$s is off in Settings, under Card direction. You can still practise it here.</string>
     <string name="study_practise_direction">Practise %1$s</string>

@@ -108,6 +108,23 @@ class CardDirectionMenuTest {
         onNode(practise).assertIsEnabled()
     }
 
+    /** Every word is new on the first day, so there is nothing to ask from English until its French has been seen. */
+    @Test
+    fun theFirstDaySaysWhenEnglishToFrenchStarts() = study(newPerDay = 15, known = false) {
+        open("no words to practise")
+        onNode(way("English → French · 0")).assertIsNotEnabled()
+        waitFor(LATER)
+    }
+
+    @Test
+    fun withoutSeeingTheFrenchFirstBothDirectionsStartOnTheFirstDay() = study(newPerDay = 15, known = false, frenchFirst = false) {
+        open("no words to practise")
+        onNode(way("English → French")).assertIsEnabled()
+        assertTrue(onAllNodes(hasText(LATER)).fetchSemanticsNodes().isEmpty())
+        choose(way("English → French"))
+        waitFor("How do you say it in French?")
+    }
+
     @Test
     fun theBarKeepsItsLineOnASmallPhoneWithLargeText() = study(width = 320, height = 568, font = 2f) {
         val left = onNode(hasContentDescription(" left", substring = true)).fetchSemanticsNode()
@@ -121,9 +138,9 @@ class CardDirectionMenuTest {
 
     private fun answers(app: DesktopApp) = runBlocking { app.container.stats.today().first().reviewedToday }
 
-    private fun DesktopComposeUiTest.open() {
+    private fun DesktopComposeUiTest.open(counted: String = "This practice saves no review.") {
         onNode(button).performSemanticsAction(SemanticsActions.OnClick)
-        waitUntil("the counts", 30_000) { onAllNodes(hasText("This practice saves no review.", substring = true)).fetchSemanticsNodes().isNotEmpty() }
+        waitUntil("the counts", 30_000) { onAllNodes(hasText(counted, substring = true)).fetchSemanticsNodes().isNotEmpty() }
         waitForIdle()
     }
 
@@ -143,9 +160,9 @@ class CardDirectionMenuTest {
 
     private fun DesktopComposeUiTest.waitFor(text: String) = waitUntil(text, 30_000) { onAllNodes(hasText(text)).fetchSemanticsNodes().isNotEmpty() }
 
-    private fun study(directions: StudyDirections = StudyDirections.Both, width: Int = 360, height: Int = 740, font: Float = 1f, newPerDay: Int = 0, test: DesktopComposeUiTest.(DesktopApp) -> Unit) =
-        withDesktopApp({ pastSetup(it).copy(directions = directions, newPerDay = newPerDay) }, english = EnglishChoice.UK) { app ->
-            seed(app)
+    private fun study(directions: StudyDirections = StudyDirections.Both, width: Int = 360, height: Int = 740, font: Float = 1f, newPerDay: Int = 0, known: Boolean = true, frenchFirst: Boolean = true, test: DesktopComposeUiTest.(DesktopApp) -> Unit) =
+        withDesktopApp({ pastSetup(it).copy(directions = directions, newPerDay = newPerDay, staggerDirections = frenchFirst) }, english = EnglishChoice.UK) { app ->
+            if (known) seed(app)
             runDesktopComposeUiTest(width = width, height = height) {
                 setContent { CompositionLocalProvider(LocalDensity provides Density(1f, fontScale = font)) { Screens(app, launch = Launch.Study, onLaunchHandled = {}) } }
                 waitUntil("the first card", 60_000) { onAllNodes(show).fetchSemanticsNodes().isNotEmpty() }
@@ -173,5 +190,6 @@ class CardDirectionMenuTest {
 
     private companion object {
         const val DAY = 86_400_000L
+        const val LATER = "A word’s English → French card comes at the earliest the day after you first see it in French. To change that, turn off “See the French first” in Settings, under Study."
     }
 }

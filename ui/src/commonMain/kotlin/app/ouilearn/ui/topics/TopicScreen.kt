@@ -41,7 +41,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.KeyboardArrowDown
-import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
@@ -131,6 +130,8 @@ import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_cancel
+import app.ouilearn.ui.res.culture_line
+import app.ouilearn.ui.res.culture_title
 import app.ouilearn.ui.res.entry_include
 import app.ouilearn.ui.res.entry_include_word_named
 import app.ouilearn.ui.res.gender_add_to_fsrs
@@ -434,8 +435,11 @@ private fun TopicHead(ui: TopicUi, titled: Boolean, onPractise: () -> Unit, onFo
 }
 
 /** The topic whose words Small words asks about. */
-private const val COUNTRIES = "countries"
+internal const val COUNTRIES = "countries"
 private val COUNTRY_WORDS = WordChoice.write(WordGroup.entries.filter { it.countries }.map(::WordChoice))
+
+/** The topic that leads to the Culture page. */
+private const val CULTURE = "culture"
 
 /** The lessons, the common mistakes, and the texts of the topic, folded so that its words stay close to the top. */
 @Composable
@@ -445,8 +449,12 @@ private fun TopicBeyond(ui: TopicUi, french: Boolean, onOpenLink: (AppLink) -> U
     var texts by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.fillMaxWidth().padding(top = Spacing.m)) {
         if (ui.topic.id == COUNTRIES) {
-            PageRow(Icons.Outlined.Public, stringResource(Res.string.words_link, stringResource(WordGroup.CountriesIn.title)), onClick = { onOpenLink(AppLink(LinkKind.SmallWords, COUNTRY_WORDS, "")) }, detail = stringResource(WordGroup.CountriesIn.help))
+            PageRow(requireNotNull(LinkKind.SmallWords.routine?.activity?.icon), stringResource(Res.string.words_link, stringResource(WordGroup.CountriesIn.title)), onClick = { onOpenLink(AppLink(LinkKind.SmallWords, COUNTRY_WORDS, "")) }, detail = stringResource(WordGroup.CountriesIn.help))
             if (ui.lessons.isNotEmpty()) RowDivider()
+        }
+        if (ui.topic.id == CULTURE) {
+            PageRow(requireNotNull(LinkKind.Culture.routine?.activity?.icon), stringResource(Res.string.culture_title), onClick = { onOpenLink(AppLink(LinkKind.Culture, "", "")) }, detail = stringResource(Res.string.culture_line))
+            if (ui.lessons.isNotEmpty() || ui.mistakes.isNotEmpty() || ui.texts.isNotEmpty()) RowDivider()
         }
         if (ui.lessons.isNotEmpty()) {
             FoldRow(requireNotNull(LinkKind.Lesson.routine?.activity?.icon), pluralStringResource(Res.plurals.topics_lessons, ui.lessons.size, ui.lessons.size), lessons, { lessons = !lessons }) {

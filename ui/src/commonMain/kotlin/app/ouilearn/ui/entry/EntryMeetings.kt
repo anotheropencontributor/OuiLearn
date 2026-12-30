@@ -44,6 +44,7 @@ import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.Topic
 import app.ouilearn.core.lessons.GrammarPoint
 import app.ouilearn.core.lessons.Lesson
+import app.ouilearn.core.lessons.Practice
 import app.ouilearn.core.mistakes.Mistake
 import app.ouilearn.core.text.MarkWord
 import app.ouilearn.data.SentenceSource
@@ -87,8 +88,8 @@ import org.jetbrains.compose.resources.stringResource
 /**
  * Where else a word leads. [meetings] and [situations] are for **Where you'll meet it**, [topics] are the lists
  * it is in, [lessons] those that practise a phrase, and [points] the grammar of those. [phrases] are the
- * constructions and expressions that use it, [words] what an expression is made of, and [mistakes] the common
- * mistakes about it.
+ * constructions and expressions that use it, [words] what an expression is made of, [mistakes] the common
+ * mistakes about it, and [practice] the trainers that ask for it.
  */
 data class EntryPlaces(
     val meetings: WordMeetings,
@@ -99,6 +100,7 @@ data class EntryPlaces(
     val phrases: List<Entry> = emptyList(),
     val words: List<MarkWord> = emptyList(),
     val mistakes: List<Mistake> = emptyList(),
+    val practice: Practice = Practice(),
 ) {
     /** Whether anything but its own examples uses the word. */
     val hasMeetings: Boolean get() = meetings.sources.isNotEmpty() || situations.isNotEmpty()

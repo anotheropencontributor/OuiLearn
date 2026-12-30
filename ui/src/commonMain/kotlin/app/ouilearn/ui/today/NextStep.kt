@@ -124,6 +124,7 @@ import app.ouilearn.ui.reading.label
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_continue
 import app.ouilearn.ui.res.action_discard
+import app.ouilearn.ui.res.culture_title
 import app.ouilearn.ui.res.draft_waiting
 import app.ouilearn.ui.res.edit_new_title
 import app.ouilearn.ui.res.edit_title
@@ -523,7 +524,7 @@ private fun stepText(step: Step, ui: StepsUi, brief: Boolean = false, short: Boo
             )
             StepText(
                 Icons.Outlined.AutoStories,
-                listOfNotNull(stringResource(Res.string.today_text), form, fr(text.author).takeIf { !short && step.at == null && text.kind != ReadingKind.Written }).joinToString(" · "),
+                listOfNotNull(stringResource(if (text.culture == null) Res.string.today_text else Res.string.culture_title), if (text.culture == null) form else text.level.name, fr(text.author).takeIf { !short && step.at == null && text.kind != ReadingKind.Written }).joinToString(" · "),
                 fr(text.title),
                 // The title in English says most about a text. In a French app it is French already.
                 listOfNotNull(text.titleEn.takeIf { !french && it != text.title && it.isNotEmpty() }, minutes).joinToString(" · ").takeIf { !short },
@@ -538,7 +539,7 @@ private fun stepText(step: Step, ui: StepsUi, brief: Boolean = false, short: Boo
                 stringResource(activity.title),
                 listOfNotNull(
                     // The routine asks for right answers, however many rounds they take.
-                    drillLine(step.drill).takeIf { step.left == null || step.drill.kind !in setOf(RoutineKind.LeOuLa, RoutineKind.SmallWords) },
+                    drillLine(step.drill).takeIf { step.left == null || step.drill.tenses.isNotEmpty() || step.drill.words.isNotEmpty() },
                     step.left?.let { amountText(step.drill.kind, it) },
                 ).joinToString(" · ").ifEmpty { null },
             )

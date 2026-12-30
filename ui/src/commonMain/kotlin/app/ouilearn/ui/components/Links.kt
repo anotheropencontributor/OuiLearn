@@ -161,6 +161,8 @@ enum class LinkKind(val routine: RoutineKind? = null) {
     Situation(RoutineKind.Situations),
     Mistake(RoutineKind.Mistakes),
     Reading(RoutineKind.Readings),
+    /** The page of the texts about culture. */
+    Culture(RoutineKind.Culture),
     /** A topic's page. */
     Topic,
     Grammar,

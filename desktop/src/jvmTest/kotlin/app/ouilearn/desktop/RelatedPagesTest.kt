@@ -19,12 +19,14 @@ import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.lessons.ExerciseType
@@ -34,15 +36,18 @@ import app.ouilearn.core.lessons.PointPractice
 import app.ouilearn.core.lessons.PointQuestion
 import app.ouilearn.data.ActivityKind
 import app.ouilearn.data.db.Flag
+import app.ouilearn.ui.CultureRoute
 import app.ouilearn.ui.EntryRoute
 import app.ouilearn.ui.GrammarWordRoute
 import app.ouilearn.ui.LessonRoute
 import app.ouilearn.ui.Navigator
 import app.ouilearn.ui.PractiseRoute
+import app.ouilearn.ui.ReadingRoute
 import app.ouilearn.ui.RouteScreen
 import app.ouilearn.ui.SituationRoute
 import app.ouilearn.ui.StudyRoute
 import app.ouilearn.ui.TabState
+import app.ouilearn.ui.TopicRoute
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.entry.EntryScreen
@@ -343,6 +348,44 @@ class RelatedPagesTest : RoundTests() {
         waitFor("Small words: En or au")
         press("Small words: En or au")
         assertEquals(LinkKind.SmallWords to "countries-in,countries-from", opened.single().let { it.kind to it.id })
+    }
+
+    /** The page of a country leads to the trainer that asks which small word goes with it. */
+    @Test
+    fun aCountryLeadsToItsSmallWords() = play({ EntryScreen("senegal", onBack = {}, onEdit = {}, onOpenLink = { opened += it }) }) {
+        waitFor("Small words: En or au")
+        assertTrue(shows("Small words: From a country"))
+        onAllNodesWithText("Small words: En or au").onFirst().performScrollTo()
+        press("Small words: En or au")
+        assertEquals(LinkKind.SmallWords to "countries-in", opened.single().let { it.kind to it.id })
+    }
+
+    /** So does the card of a small word, as the word's own page does. */
+    @Test
+    fun theCardOfASmallWordLeadsToItsGroup() = play({ EntryScreen("mot-dans", onBack = {}, onEdit = {}, onOpenLink = { opened += it }) }) {
+        waitFor("Small words: Dans or en")
+        onAllNodesWithText("Small words: Dans or en").onFirst().performScrollTo()
+        press("Small words: Dans or en")
+        assertEquals(LinkKind.SmallWords to "dans-en", opened.single().let { it.kind to it.id })
+    }
+
+    @Test
+    fun theTopicOfTheArtsLeadsToCulture() = play(page(TopicRoute("culture"))) {
+        waitFor("Life in France and Québec, and jokes")
+        press("Culture")
+        assertEquals(CultureRoute, routes.single())
+    }
+
+    /** At the end of a text about culture, the others are one press away. */
+    @Test
+    fun aTextAboutCultureLeadsToTheOthers() = play(page(ReadingRoute("culture-chalet"))) {
+        val link = hasText("Culture") and hasClickAction()
+        waitUntil("the text is there", timeoutMillis = 30_000) { onAllNodes(hasScrollToIndexAction()).fetchSemanticsNodes().isNotEmpty() }
+        waitUntil("the link to Culture", timeoutMillis = 30_000) {
+            runCatching { onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(link) }.isSuccess
+        }
+        press("Culture")
+        assertEquals(CultureRoute, routes.single())
     }
 
     /** A whole round leaves the lessons' scores and everything a backup keeps of practice as they were. */

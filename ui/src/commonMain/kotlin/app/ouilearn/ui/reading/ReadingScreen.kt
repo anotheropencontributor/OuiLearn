@@ -205,6 +205,7 @@ import app.ouilearn.ui.platform.rememberIsRecreated
 import app.ouilearn.ui.platform.screenReaderOn
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_listen
+import app.ouilearn.ui.res.culture_title
 import app.ouilearn.ui.res.lesson_next
 import app.ouilearn.ui.res.links_go_further
 import app.ouilearn.ui.res.mistakes_correct
@@ -435,6 +436,7 @@ private fun ReadingPage(
     var answeredQuestions by rememberSaveable(id, visit) { mutableStateOf("") }
     val french = frenchUi()
     val points = ui.points.map { AppLink(LinkKind.Grammar, it.id, it.title(french)) }
+    val culture = if (ui.text?.culture == null) emptyList() else listOf(AppLink(LinkKind.Culture, "", stringResource(Res.string.culture_title), asWritten = true))
     // Opened at a sentence, a text is only looked at: it keeps the place the learner was reading at
     // and isn't marked read, until they turn a page, or read on from its start with no place kept.
     var reading by rememberSaveable(id) { mutableStateOf(paragraph == null) }
@@ -944,7 +946,8 @@ private fun ReadingPage(
                                         next = if (text.own != null) null else nextUnread(ui.levelTexts, id, totals.readingsDone),
                                         links = ui.lessons.map { AppLink(LinkKind.Lesson, it.id, it.title(french)) } +
                                             points +
-                                            ui.topics.map { AppLink(LinkKind.Topic, it.id, it.title(french)) },
+                                            ui.topics.map { AppLink(LinkKind.Topic, it.id, it.title(french)) } +
+                                            culture,
                                         onMarkRead = ::markRead,
                                         onOpenReading = onOpenReading,
                                         onOpenLink = onOpenLink,

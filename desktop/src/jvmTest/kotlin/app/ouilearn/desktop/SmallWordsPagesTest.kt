@@ -31,6 +31,7 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -38,9 +39,11 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.requestFocus
+import androidx.compose.ui.test.runDesktopComposeUiTest
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLayoutResult
@@ -55,6 +58,9 @@ import app.ouilearn.core.places.PlaceQuestion
 import app.ouilearn.core.places.PlaceSentence
 import app.ouilearn.core.places.PlaceTrainer
 import app.ouilearn.core.places.PlaceWord
+import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.RoutineItem
+import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.smallwords.SmallWordQuestion
 import app.ouilearn.core.smallwords.WordChoice
 import app.ouilearn.core.smallwords.WordGroup
@@ -343,6 +349,19 @@ class SmallWordsPagesTest : RoundTests() {
         runBlocking { container.settings.update { it.copy(trainerResults = mapOf(Trainer.SmallWords to TrainerResult(7, 10, 20_000))) } }
         play({ SmallWordsScreen(onBack = {}, onPractise = { _, _ -> }, onOpenLink = {}) }, height = 2400) {
             waitUntil(timeoutMillis = 60_000) { texts().any { "7 out of 10" in it || "7/10" in it || "7 of 10" in it } }
+        }
+    }
+
+    /** A step for one group is named by it on Today, in the routine and in the next thing to do, and opens its questions. */
+    @Test
+    fun aStepForOneGroupOpensThatGroup() = withDesktopApp({ pastSetup(it).copy(firstDays = false, startLevel = Level.A2, routine = Routine(items = listOf(RoutineItem(RoutineKind.SmallWords, 10, of = "y-en")))) }) { app ->
+        runDesktopComposeUiTest(width = 1440, height = 900) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            val step = hasText("Small words: Y or en") and hasClickAction()
+            waitUntil("the step in the routine", 30_000) { onAllNodes(step).fetchSemanticsNodes().isNotEmpty() }
+            waitUntil("the group in what comes next", 30_000) { onAllNodes(hasText("Y or en · 10 right answers", substring = true)).fetchSemanticsNodes().isNotEmpty() }
+            onNode(step).performSemanticsAction(SemanticsActions.OnClick)
+            waitUntil("its questions", 30_000) { onAllNodes(hasText("1 of 10", substring = true)).fetchSemanticsNodes().isNotEmpty() }
         }
     }
 

@@ -265,6 +265,7 @@ fun linkOpener(nav: Navigator): (AppLink) -> Unit = { link ->
             LinkKind.Situation -> SituationRoute(link.id)
             LinkKind.Mistake -> MistakeRoute(link.id)
             LinkKind.Reading -> ReadingRoute(link.id)
+            LinkKind.Culture -> CultureRoute
             LinkKind.Topic -> TopicRoute(link.id)
             LinkKind.Grammar -> GrammarPointRoute(link.id)
             LinkKind.Conjugation -> ConjugationRoute(link.id)
@@ -393,6 +394,7 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
         when {
             of == null -> openActivity(step.kind)
             step.kind == RoutineKind.Conjugation -> nav.open(ConjugationRoute(of))
+            step.kind == RoutineKind.SmallWords -> nav.open(SmallWordsDrillRoute(of))
             step.kind == RoutineKind.Topic -> nav.open(StudyRoute(of))
             step.kind == RoutineKind.NamedLesson -> nav.open(LessonRoute(of))
             step.kind == RoutineKind.NamedText -> nav.open(ReadingRoute(of))

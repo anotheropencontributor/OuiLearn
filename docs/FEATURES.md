@@ -125,7 +125,7 @@ Practice of the words that hold a sentence together, in groups (`WordGroup`) und
 - A typed word that isn't among the choices may be good French too, so it isn't called wrong. The page shows the choices and the learner tries again (`Gap.check`).
 - `SmallWords.round` spreads a round evenly over the groups, and in each group over its answers, so that « du » doesn't crowd out « de l' ». The first question of each group is of the learner's level, or of the hardest there is below it, so a round of several groups is mostly of that level. Questions asked in the rounds before wait until a group has no others (`asked`), or come sooner where one answer would fill more than half of its questions. A question missed comes back three questions later (`Round`).
 - Each question has its reason, with the noun or verb of the sentence in it, and a link to the grammar point.
-- A lesson, a grammar point, a common mistake, a grammar word, or a routine step opens the trainer on a selection (`WordChoice`): a whole group, or the part of it that the lesson teaches, such as `qui-que/qui/que/où` or `order/command`. That round leaves the learner's own ticks and last result as they were. Where a part has too few questions up to the learner's level, the round goes on to the levels above.
+- A lesson, a grammar point, a common mistake, a small word, a country's card, the topic of the countries, or a routine step opens the trainer on a selection (`WordChoice`): a whole group, or the part of it that the lesson teaches, such as `qui-que/qui/que/où` or `order/command`. That round leaves the learner's own ticks and last result as they were. Where a part has too few questions up to the learner's level, the round goes on to the levels above.
 - A right answer on the first try goes to `ActivityProgress.recordSmallWordsRight`, for the points, the stars, and the routine step.
 
 ### Conjugation
@@ -291,6 +291,7 @@ Texts with a `culture` are short pieces about life in France and Québec, or abo
 - `Culture.next` picks the piece: an unread one at the learner's level or the nearest to it, from their region first. The text that **Next at your level** suggests from B1 on, and the one by known words at A1 and A2, are never about culture, so the two don't name the same one. Neither is the text that Today suggests or gives for the step for texts (`ReadingLibrary.daily`): on Today they come only with the tile or the step that asks for them.
 - `Culture.jokes` gives the jokes of `jokes.json` that the learner can follow, starting with another one each day. The answer waits for **Show answer**, and the reason it is funny comes with it. A tongue twister can be listened to.
 - The tile on Today names the next piece, and opens the page. The learner adds it there, or with **Add to Today** on the page.
+- The page of a text about culture and the topic *Arts and culture* link to it (`LinkKind.Culture`).
 - **Add to your routine** adds a step for one text about culture a day. `AddToDay` draws both buttons, for any tile and kind of step, and stands in the card of the next text. Each is gone once the learner has what it adds.
 
 #### A text's page
@@ -462,14 +463,14 @@ Code: `ui/components/Links.kt`.
 | --- | --- |
 | A lesson | Its situations, mistakes, and families of expressions and constructions (`tools/lessons/related.py`), and its grammar point |
 | A common mistake | Its grammar points (`GrammarPoints.forMistake`), its topics (`Practice.topics`), and those of its words that no such topic has |
-| A text | Its lessons and topics, and up to three of the grammar points that quote it |
+| A text | Its lessons and topics, and up to three of the grammar points that quote it. A text about culture also leads to the Culture page |
 | A word | Its topics, the common mistakes about it, and every lesson and text that uses it |
 | A topic | Its lessons, common mistakes, and texts |
 | A verb's conjugation | Questions on that verb. A verb whose card only has a meaning with *se* is asked that way (`ConjugationVerb.of`): the page of *gorger* leads to *se gorger* |
 | Another way to say an expression, in a situation | Its card, when it has one (`DeckRepository.namedBeside`) |
 
 - The reverse links are worked out when a screen opens. For a word's lessons and texts (`WordFinder.lessonUses()` and `textUses()`), everything is read with the word finder once, on the first page that needs it, and the result is kept with that finder.
-- A lesson's or a mistake's `Practice` (`core/lessons/Practice.kt`) becomes a **Practise it** row (`practiceLinks`). A lesson or a mistake has its topics beside them, and each opens the topic's page (`LinkKind.Topic`).
+- A lesson's or a mistake's `Practice` (`core/lessons/Practice.kt`) becomes a **Practise it** row (`practiceLinks`). The page of a small word or a country has one for Small words, made from its groups when the page opens (`EntryPlaces.practice`). A lesson or a mistake has its topics beside them, and each opens the topic's page (`LinkKind.Topic`).
 - A Conjugation link carries its tenses in `ConjugationRoute(tenses)`, or one verb in `ConjugationRoute(verb)`, and starts one session with them. A phrase trainer link carries its cards in `PhraseRoute(kind, focus)` and starts one round with them asked first (`PhraseViewModel.startFocused`), even at a level the learner leaves out. Neither is saved as the learner's choice, and going back to the setup shows their own.
 - `InfoButton` opens a sheet, or [a window on a computer](#windows-over-a-page), for a `FeatureInfo`, which names its text and the `InfoSetting`s it can change in place.
 

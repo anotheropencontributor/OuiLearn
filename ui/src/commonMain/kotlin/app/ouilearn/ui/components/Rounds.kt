@@ -22,7 +22,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import app.ouilearn.core.practice.Aside
+import app.ouilearn.core.practice.Mixed
 import app.ouilearn.core.practice.Round
+
+/** The places in this round of the questions from the level above, which [Round.next] keeps from coming right after a miss. */
+internal val List<Aside?>.harder: Set<Int> get() = indices.filterTo(HashSet()) { this[it]?.harder == true }
 
 /** The rounds played one after another on a page that keeps them on the screen. */
 @Stable
@@ -31,7 +36,7 @@ internal class Rounds(number: Int = 0, only: List<String> = emptyList()) {
     var number by mutableIntStateOf(number)
         private set
 
-    /** The keys of the questions to ask, in a round of what the one before got wrong. Empty in a whole round. */
+    /** The questions to ask, in a round of what the one before got wrong: their keys, or lines of [Mixed.write]. Empty in a whole round. */
     var only by mutableStateOf(only)
         private set
 

@@ -14,6 +14,7 @@ package app.ouilearn.data
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
+import app.ouilearn.core.practice.LevelMix
 import app.ouilearn.core.progress.IdChanges
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.data.db.Direction
@@ -118,6 +119,8 @@ data class Settings(
      * follows [startLevel]: on from C1. Read it through [genderAdvancedExceptionsOn].
      */
     val genderAdvancedExceptions: Boolean? = null,
+    /** At B1 and B2, the trainers ask a question from the level below or above now and then. Read it through [mixesAt]. */
+    val mixLevels: Boolean = true,
     /** Stars, points and a celebration in lessons. On by default; can be turned off in Settings or on Lessons. */
     val lessonRewards: Boolean = true,
     /** The English under each line of a lesson. Off, a tap on a line shows it. */
@@ -262,6 +265,14 @@ data class Settings(
     /** Whether Le or la includes the C1 and C2 exceptions: as set, or from C1 when never set. */
     val genderAdvancedExceptionsOn: Boolean
         get() = genderAdvancedExceptions ?: (startLevel >= Level.C1)
+
+    /** The learner's level while the trainers mix easier and harder questions into it, or null while they don't. */
+    val mixesAt: Level?
+        get() = startLevel.takeIf { mixLevels && LevelMix.appliesTo(it) }
+
+    /** Whether the learner has finished the level they are at, which brings more questions from beside it. */
+    val levelDone: Boolean
+        get() = startLevel in finishedLevels
 
     /** How fast a whole text is read, which is harder to follow than a word: as chosen, or by the level at first. */
     val textSpeed: Float

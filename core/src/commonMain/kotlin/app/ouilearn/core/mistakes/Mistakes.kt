@@ -17,6 +17,8 @@ import app.ouilearn.core.answer.Verdict
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.near
 import app.ouilearn.core.lessons.Practice
+import app.ouilearn.core.practice.LevelMix
+import app.ouilearn.core.practice.Mixed
 import kotlin.random.Random
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -88,11 +90,29 @@ object Mistakes {
      * [size] questions for a learner at [level], from as many mistakes as there are. Those [asked] before, by key and
      * in order, come back only once the others run out, the oldest first.
      */
-    fun mix(mistakes: List<Mistake>, level: Level, asked: List<String>, size: Int, random: Random): List<MistakeDrill> {
-        val turn = drills(toMix(mistakes, level)).shuffled(random).groupBy { asked.lastIndexOf(it.key) }
+    fun mix(mistakes: List<Mistake>, level: Level, asked: List<String>, size: Int, random: Random): List<MistakeDrill> =
+        inTurn(toMix(mistakes, level), asked, random).take(size).shuffled(random)
+
+    /**
+     * The same from the mistakes of the learner's own [level] alone, but for a question now and then from the one
+     * below or above it ([LevelMix]). It is [done] once every question of their level has been asked.
+     */
+    fun mixed(mistakes: List<Mistake>, level: Level, asked: List<String>, size: Int, done: Boolean, random: Random): List<Mixed<MistakeDrill>> {
+        fun at(level: Level) = inTurn(mistakes.filter { it.level == level }, asked, random)
+        return LevelMix.round(at(level), at(LevelMix.easier(level)), at(LevelMix.harder(level)), level, size, done || hasAskedAll(mistakes, level, asked), random)
+    }
+
+    private fun hasAskedAll(mistakes: List<Mistake>, level: Level, asked: List<String>): Boolean {
+        val keys = asked.toHashSet()
+        return drills(mistakes.filter { it.level == level }).all { it.key in keys }
+    }
+
+    /** The questions about [mistakes], those to ask first at the front. */
+    private fun inTurn(mistakes: List<Mistake>, asked: List<String>, random: Random): List<MistakeDrill> {
+        val turn = drills(mistakes).shuffled(random).groupBy { asked.lastIndexOf(it.key) }
         val fresh = turn[-1].orEmpty().groupBy { it.mistake.id }.values.flatMap { it.withIndex() }.sortedBy { it.index }.map { it.value }
         val again = (turn - -1).entries.sortedBy { it.key }.flatMap { it.value }
-        return (fresh + again).take(size).shuffled(random)
+        return fresh + again
     }
 
     /**

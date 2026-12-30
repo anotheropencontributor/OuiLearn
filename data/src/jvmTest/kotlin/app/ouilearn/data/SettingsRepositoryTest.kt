@@ -145,6 +145,7 @@ class SettingsRepositoryTest {
             pauseNewWhenBehind = false,
             topicPracticeCounts = false,
             genderAdvancedExceptions = true,
+            mixLevels = false,
             lessonRewards = false,
             lessonTranslations = false,
             lessonTypedGaps = true,

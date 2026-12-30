@@ -138,6 +138,7 @@ class AppData(
     override val readingPositions = ReadingPositions(store(READING_POSITIONS), today)
     override val waitingTexts = WaitingTexts(store(WAITING_TEXTS))
     override val told = Told(store(TOLD))
+    override val askedQuestions = AskedQuestions(store(ASKED_QUESTIONS))
     override val forms = FormDrafts(store(FORM_DRAFTS), scope)
 
     init {
@@ -339,6 +340,7 @@ class AppData(
         lastActivity.clear()
         readingPositions.clear()
         told.clear()
+        askedQuestions.clear()
     }
 
     /** A looked-up word whose card is gone can't be shown, so it couldn't be removed or cleared either. */
@@ -431,6 +433,7 @@ class AppData(
         const val READING_POSITIONS = "reading_positions"
         const val WAITING_TEXTS = "waiting_texts"
         const val TOLD = "told"
+        const val ASKED_QUESTIONS = "asked_questions"
         const val LOOKED_UP = "looked_up"
         const val FORM_DRAFTS = "form_drafts"
 

@@ -1438,6 +1438,8 @@
     <string name="settings_topic_practice_counts_help">Quand c’est désactivé, l’entraînement sur un thème est libre : vos réponses ne changent ni le retour des mots, ni votre objectif du jour, ni votre série. Ce que vous marquez depuis le menu ⋮ et vos notes sont bien enregistrés.</string>
     <string name="settings_gender_advanced">Exceptions de genre plus rares (C1–C2)</string>
     <string name="settings_gender_advanced_help">Ajoute à la leçon et aux exercices « Le ou la ? » les exceptions plus rares aux terminaisons, comme le trampoline et la brebis, et montre les noms C1 et C2 sous chaque terminaison. Activé à partir du niveau C1, sauf si vous le changez.</string>
+    <string name="settings_mix_levels">Mêler des questions plus faciles et plus difficiles</string>
+    <string name="settings_mix_levels_help">Aux niveaux B1 et B2, les exercices posent parfois une question du niveau au-dessous ou au-dessus du vôtre, et l’indiquent. Il y en a davantage quand vous avez terminé votre niveau. Si vous choisissez vous-même les niveaux, les temps ou un seul groupe, vous n’aurez que ceux-là.</string>
     <string name="today_triage_title">Mots plus faciles</string>
 
     <string name="phrasebook_intro">Choisissez une situation pour voir les expressions qui conviennent, du soutenu au familier.</string>
@@ -2490,6 +2492,9 @@
     <string name="conj_slip_avoir">Ce verbe se conjugue avec avoir aux temps composés.</string>
     <string name="conj_slip_avoir_movement">Ici, ce verbe se conjugue avec avoir. Pour un déplacement, il prend aussi être : je suis repassé par là.</string>
     <string name="conj_again_badge">À revoir</string>
+    <string name="aside_harder">Un peu plus difficile · %1$s</string>
+    <string name="aside_easier">Plus facile · %1$s</string>
+    <string name="aside_harder_missed">Niveau %1$s, au-dessus du vôtre.</string>
     <string name="conj_add_form">Créer une carte « %1$s »</string>
     <string name="conj_form_added">Carte créée</string>
     <string name="conj_none_left">Plus de questions avec ces temps. Essayez-en d’autres.</string>
@@ -3002,6 +3007,7 @@
     <string name="phrase_gaps_type_help">Écrivez-les comme la phrase le demande : les formes des verbes et les accords comptent. Un synonyme de la carte compte aussi. Choisi à partir du B1, sauf si vous le changez.</string>
     <string name="phrase_levels_title">Niveaux</string>
     <string name="phrase_levels_help">Choisissez-en au moins un. Tant que vous n’y touchez pas, ils suivent votre niveau : le vôtre et celui d’en dessous.</string>
+    <string name="phrase_levels_help_mixed">Choisissez-en au moins un. Tant que vous n’y touchez pas, vous travaillez votre niveau, avec parfois une expression plus facile ou plus difficile.</string>
     <string name="phrase_levels_for">Reprendre les niveaux de %1$s</string>
     <string name="phrase_loading">Chargement…</string>
     <string name="phrase_not_enough">Ces choix ne donnent pas assez de questions pour une série. Ajoutez un niveau ou un autre type de question.</string>

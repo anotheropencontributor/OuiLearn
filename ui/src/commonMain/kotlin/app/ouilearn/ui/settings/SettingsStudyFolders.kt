@@ -101,6 +101,8 @@ import app.ouilearn.ui.res.settings_mark_words_summary
 import app.ouilearn.ui.res.settings_max_reviews
 import app.ouilearn.ui.res.settings_mix_easier
 import app.ouilearn.ui.res.settings_mix_easier_help
+import app.ouilearn.ui.res.settings_mix_levels
+import app.ouilearn.ui.res.settings_mix_levels_help
 import app.ouilearn.ui.res.settings_new_per_day
 import app.ouilearn.ui.res.settings_new_wait
 import app.ouilearn.ui.res.settings_new_wait_help
@@ -415,6 +417,12 @@ internal fun ContentFolder(
         s.genderAdvancedExceptionsOn,
         { v -> vm.update { it.copy(genderAdvancedExceptions = v) } },
         stringResource(Res.string.settings_gender_advanced_help),
+    )
+    SwitchRow(
+        stringResource(Res.string.settings_mix_levels),
+        s.mixLevels,
+        { v -> vm.update { it.copy(mixLevels = v) } },
+        stringResource(Res.string.settings_mix_levels_help),
     )
     if (s.startLevel > Level.A1) {
         ActionRow(stringResource(Res.string.today_triage_title), stringResource(Res.string.settings_triage_summary), onTriage)

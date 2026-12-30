@@ -72,14 +72,14 @@ import app.ouilearn.ui.platform.percent
 import app.ouilearn.ui.platform.pointsWithMouse
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.conj_card_two
+import app.ouilearn.ui.res.culture_title
 import app.ouilearn.ui.res.gender_title
 import app.ouilearn.ui.res.grammar_title
-import app.ouilearn.ui.res.culture_title
-import app.ouilearn.ui.res.info_culture_body
 import app.ouilearn.ui.res.info_about
 import app.ouilearn.ui.res.info_conj_body
 import app.ouilearn.ui.res.info_conj_title
 import app.ouilearn.ui.res.info_constructions_body
+import app.ouilearn.ui.res.info_culture_body
 import app.ouilearn.ui.res.info_easier_body
 import app.ouilearn.ui.res.info_easier_title
 import app.ouilearn.ui.res.info_expressions_body
@@ -123,6 +123,8 @@ import app.ouilearn.ui.res.settings_mark_words
 import app.ouilearn.ui.res.settings_mark_words_summary
 import app.ouilearn.ui.res.settings_mix_easier
 import app.ouilearn.ui.res.settings_mix_easier_help
+import app.ouilearn.ui.res.settings_mix_levels
+import app.ouilearn.ui.res.settings_mix_levels_help
 import app.ouilearn.ui.res.settings_show_other_region
 import app.ouilearn.ui.res.settings_show_other_region_help
 import app.ouilearn.ui.res.settings_show_register
@@ -283,6 +285,7 @@ enum class InfoSetting(val title: StringResource, val summary: StringResource, v
     AutoMarkReadings(Res.string.settings_auto_mark_readings, Res.string.settings_auto_mark_readings_help, { it.autoMarkReadings }, { s, v -> s.copy(autoMarkReadings = v) }),
     TopicPracticeCounts(Res.string.settings_topic_practice_counts, Res.string.settings_topic_practice_counts_help, { it.topicPracticeCounts }, { s, v -> s.copy(topicPracticeCounts = v) }),
     GenderAdvancedExceptions(Res.string.settings_gender_advanced, Res.string.settings_gender_advanced_help, { it.genderAdvancedExceptionsOn }, { s, v -> s.copy(genderAdvancedExceptions = v) }),
+    MixLevels(Res.string.settings_mix_levels, Res.string.settings_mix_levels_help, { it.mixLevels }, { s, v -> s.copy(mixLevels = v) }),
 }
 
 /** A continuous setting (slider) that can be adjusted right from a feature's info sheet. */
@@ -349,14 +352,14 @@ enum class FeatureInfo(
     ),
     Culture(Res.string.culture_title, Res.string.info_culture_body, listOf(InfoSetting.MarkWords), listOf(InfoSlider.SpeechRate)),
     EasierWords(Res.string.info_easier_title, Res.string.info_easier_body, listOf(InfoSetting.MixEasier)),
-    Mistakes(Res.string.info_mistakes_title, Res.string.info_mistakes_body, listOf(InfoSetting.StrictAccents, InfoSetting.SoundEffects)),
-    SmallWords(Res.string.info_small_words_title, Res.string.info_small_words_body, listOf(InfoSetting.StrictAccents, InfoSetting.SoundEffects)),
-    Gender(Res.string.info_gender_title, Res.string.info_gender_body, listOf(InfoSetting.GenderAdvancedExceptions, InfoSetting.SoundEffects, InfoSetting.OtherRegion)),
+    Mistakes(Res.string.info_mistakes_title, Res.string.info_mistakes_body, listOf(InfoSetting.MixLevels, InfoSetting.StrictAccents, InfoSetting.SoundEffects)),
+    SmallWords(Res.string.info_small_words_title, Res.string.info_small_words_body, listOf(InfoSetting.MixLevels, InfoSetting.StrictAccents, InfoSetting.SoundEffects)),
+    Gender(Res.string.info_gender_title, Res.string.info_gender_body, listOf(InfoSetting.GenderAdvancedExceptions, InfoSetting.MixLevels, InfoSetting.SoundEffects, InfoSetting.OtherRegion)),
     Topics(Res.string.info_topics_title, Res.string.info_topics_body, listOf(InfoSetting.TopicPracticeCounts, InfoSetting.OtherRegion)),
-    Conjugation(Res.string.info_conj_title, Res.string.info_conj_body, listOf(InfoSetting.StrictAccents, InfoSetting.SoundEffects)),
-    Expressions(Res.string.phrase_expressions_title, Res.string.info_expressions_body, listOf(InfoSetting.StrictAccents, InfoSetting.SoundEffects)),
-    Constructions(Res.string.phrase_constructions_title, Res.string.info_constructions_body, listOf(InfoSetting.StrictAccents, InfoSetting.SoundEffects)),
-    LinkingWords(Res.string.phrase_linking_title, Res.string.info_linking_body, listOf(InfoSetting.StrictAccents, InfoSetting.SoundEffects)),
+    Conjugation(Res.string.info_conj_title, Res.string.info_conj_body, listOf(InfoSetting.MixLevels, InfoSetting.StrictAccents, InfoSetting.SoundEffects)),
+    Expressions(Res.string.phrase_expressions_title, Res.string.info_expressions_body, listOf(InfoSetting.MixLevels, InfoSetting.StrictAccents, InfoSetting.SoundEffects)),
+    Constructions(Res.string.phrase_constructions_title, Res.string.info_constructions_body, listOf(InfoSetting.MixLevels, InfoSetting.StrictAccents, InfoSetting.SoundEffects)),
+    LinkingWords(Res.string.phrase_linking_title, Res.string.info_linking_body, listOf(InfoSetting.MixLevels, InfoSetting.StrictAccents, InfoSetting.SoundEffects)),
 }
 
 class InfoViewModel(private val settingsRepo: SettingsRepository) : ViewModel() {

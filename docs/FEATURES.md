@@ -91,6 +91,27 @@ Code: `ui/components`, `core/practice`, `TrainerResults` and the setup classes i
 - Lists that fold use `shownAtFirst` (`ui/components/Few.kt`), so a button for the rest never hides only one or two rows.
 - `AppServices.keepResult` stores the last round of each trainer (`Trainer`) in `Settings.trainerResults` (key `trainer_results`). Only a round the card started is stored. A single tense, a single kind of question, one verb from the search, a link from a lesson, and one mistake's own drills leave both the result and the choice alone.
 
+#### Easier and harder questions
+
+At B1 and B2 the trainers ask a question from the level below or above now and then (`LevelMix`), unless `Settings.mixLevels` (key `mix_levels`) is off. `Settings.mixesAt` gives the level, or null when nothing is mixed in.
+
+- One question in ten is from beside the learner's level, and three in ten once their level is done, two of those three harder. The first and the last question of a round never are, nor two in a row (`LevelMix.places`). The others are all of the learner's own level. Where it has too few, the levels beside it fill the round.
+- `Round.next` keeps a harder question from coming right after a miss: another one takes its place. In Conjugation, which has its own rounds, it waits for a later place.
+- A level is done once it is in `Settings.finishedLevels`. It also is for a phrase trainer when 98% of its phrases at that level have a card the learner has started, and for Small words and the mix of common mistakes when all their questions at that level have been asked (`AskedQuestions`, `asked_questions.xml`).
+- Each question carries its mark (`Mixed`, `Aside`) through a round, a round of what was missed, and a page Android closed (`Mixed.write`). A trainer puts it in `LocalAside`. `Ask` draws it over the question (`AsideTag`), and `AnswerPanel` names the level when a harder one is missed.
+- A harder question is chosen and not typed, unless the learner picked typing under **Change** or on the question. In Conjugation it is for as long as the tense is new to them.
+- What the learner picked is asked as it is: ticked levels or tenses, a single group, a family, a lesson's practice, a routine's step for one group, and one mistake's own drills.
+
+| Trainer | What goes by the level |
+| --- | --- |
+| Le or la | the noun's card. A noun missed before comes back whatever its level, and is marked if it is harder. **Endings only** has no levels, and nothing is mixed in when the learner's level is unticked in Settings |
+| Small words | the sentence or the country, in the ticked groups |
+| Conjugation | the tense (`TensesBeside`): at B1 présent, futur proche, passé récent, and impératif are easier, and futur antérieur, conditionnel passé, and subjonctif passé are harder. At B2 passé composé, imparfait, and futur simple are easier, and passé simple is harder |
+| Phrase trainers | the phrase's card |
+| Common mistakes, the mix | the mistake. A missed one from the level above brings no sentence cards |
+
+**What would you say?** has none, since its situations have no level.
+
 ### Le or la
 
 Code: `ui/gender`, `core/gender`.
@@ -99,7 +120,7 @@ The endings, and practice of the nouns or of the endings themselves: until the l
 
 - The ending on the first page (`GenderTrainer.endingOfTheDay`) is one that at least 50 of the nouns have (`COMMON_ENDINGS`, which `GenderTrainerTest` checks against the decks), with an exception at the learner's level or the one below (`Level.near`), or two from B1. The levels are those of the exceptions' cards (`TrainerWords.nounLevels`). It shows up to six of those exceptions, and others the next time the ending comes round. Where fewer than seven endings are left, easier exceptions count too. Under it are the endings, the exceptions, and the words that change meaning, from `gender.json`.
 - Exceptions at C1 and C2 carry a `level` in `gender.json`. They stay out of the lesson, the rounds, and an ending's sheet (`GenderFile.withExceptions`) unless `Settings.genderAdvancedExceptions` (key `gender_advanced_exceptions`) is on. The key is stored only once the learner sets it. Until then, `genderAdvancedExceptionsOn` follows the level and is on from C1.
-- `GenderTrainer.round` puts missed words, exceptions, and words that change meaning first. Half of what is left comes from every noun up to one level above the learner's, and the rest from the most frequent nouns. From B1 it is three in four, from the level below the learner's to the one above, and all but one of the exceptions that weren't missed before are from there too.
+- `GenderTrainer.round` puts missed words, exceptions, and words that change meaning first. Half of what is left comes from every noun up to one level above the learner's, and the rest from the most frequent nouns. From B1 it is three in four, from the level below the learner's to the one above, and all but one of the exceptions that weren't missed before are from there too. At B1 and B2 it is `GenderTrainer.mixed` while [easier and harder questions](#easier-and-harder-questions) are on.
 - **Endings only** asks every ending (`GenderTrainer.inOrder`): first those many nouns have, or from B1 those that mislead at the learner's level, and last those without exceptions.
 - After each answer the trainer explains the ending rule, with the ending's `note` where it has one (-eur, where meaning splits the words better than counting does). For a word that changes meaning with its gender, the meaning asked about stands out, and the sentence for the right gender is in bold (`boldPart`). Where l' hides the gender, it shows the word with un or une.
 - **Add this ending to my cards** saves the rule as one of the learner's own cards, with a fixed ID for each ending (`DeckRepository.endingRuleId`), so adding it twice keeps one card. Those cards start with a hyphen (*-ence*). Browse leaves them out unless the **My own cards** filter is on, and word taps never match them.
@@ -216,7 +237,7 @@ Code: `ui/phrases`, `core/phrases`.
 
 #### Levels and families
 
-- Until the learner ticks or unticks a level, the levels are their own and the one below (`PhraseDrill.defaultLevels`). The questions and typed gaps follow the level the same way (`PhraseChoices.forLevel`). Gaps start typed from B1, and What it does starts unticked from B2. The choices are kept for each trainer in `PhraseSetup` (`phrase_practice.xml`).
+- Until the learner ticks or unticks a level, the levels are their own and the one below (`PhraseDrill.defaultLevels`), or their own alone while [easier and harder questions](#easier-and-harder-questions) are mixed in. The questions and typed gaps follow the level the same way (`PhraseChoices.forLevel`). Gaps start typed from B1, and What it does starts unticked from B2. The choices are kept for each trainer in `PhraseSetup` (`phrase_practice.xml`).
 - **Family**, under **Change**, asks only about one family (`PhraseFamily`), for this visit. **Practise** in Browse opens the trainer on the family listed there (`PhraseRoute.family`). `PhrasePool` takes the family's phrases at the learner's levels and, when there are fewer than 10, those of the nearest levels. Wrong choices come from the family first (`PhraseDrill.near`). Such a round isn't kept as the trainer's last result.
 - The number of questions on the card is worked out only up to a round (`PhraseDrill.askable`), as trying every phrase would hold up the page.
 
@@ -224,7 +245,7 @@ Code: `ui/phrases`, `core/phrases`.
 
 Code: `ui/mistakes`, `core/mistakes`.
 
-Reads `mistakes.json`, shows the explanation and examples, and runs drills: a fixed set for one mistake, or a random mix of 12 from the mistakes at the learner's level and the one below (`Mistakes.mix`). A mix asks about as many different mistakes as it can, and another one started from its end brings the questions not asked yet. `Mistakes.check` checks the answers. Every drill has a `why`, shown after a right answer as well as a wrong one, and `MistakesTest` fails if one is missing.
+Reads `mistakes.json`, shows the explanation and examples, and runs drills: a fixed set for one mistake, or a random mix of 12 from the mistakes at the learner's level and the one below (`Mistakes.mix`). At B1 and B2, it is their level with [easier and harder questions](#easier-and-harder-questions) (`Mistakes.mixed`). A mix asks about as many different mistakes as it can, and another one started from its end brings the questions not asked yet. `Mistakes.check` checks the answers. Every drill has a `why`, shown after a right answer as well as a wrong one, and `MistakesTest` fails if one is missing.
 
 `Mistake.words` and `Mistake.grammarWords` name the cards and grammar words a mistake is about. The mistake's page links to them, and their pages link back.
 

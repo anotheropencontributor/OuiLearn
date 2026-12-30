@@ -85,6 +85,7 @@ internal val STORED_SETTINGS: List<StoredSetting<*>> = listOf(
     flag("topic_practice_counts", { topicPracticeCounts }) { copy(topicPracticeCounts = it) },
     // Unset follows the level, so it is only stored once the learner picks.
     flag("gender_advanced_exceptions", { genderAdvancedExceptions }) { copy(genderAdvancedExceptions = it) },
+    flag("mix_levels", { mixLevels }) { copy(mixLevels = it) },
     flag("lesson_rewards", { lessonRewards }) { copy(lessonRewards = it) },
     flag("lesson_translations", { lessonTranslations }) { copy(lessonTranslations = it) },
     flag("lesson_typed_gaps", { lessonTypedGaps }) { copy(lessonTypedGaps = it) },

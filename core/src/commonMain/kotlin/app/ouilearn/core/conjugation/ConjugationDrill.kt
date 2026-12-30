@@ -18,6 +18,8 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.english.EnglishSpelling
 import app.ouilearn.core.english.EnglishVariant
+import app.ouilearn.core.practice.Aside
+import app.ouilearn.core.practice.LevelMix
 import app.ouilearn.core.text.BrowseSearch
 import app.ouilearn.core.text.EnglishVerbGloss
 import app.ouilearn.core.text.FrenchConjugator
@@ -108,6 +110,24 @@ sealed interface ConjugationSlip {
 }
 
 /**
+ * The tenses of the levels below and above a learner at [level], for a question now and then ([LevelMix]). It goes by
+ * the tense and not by the verb, since the tense is what a level adds here. [done] is whether the learner has done
+ * what their level has.
+ */
+data class TensesBeside(val level: Level, val done: Boolean) {
+    private val own = ConjugationDrill.defaultTenses(level)
+    val easier: Set<VerbTense> = ConjugationDrill.defaultTenses(LevelMix.easier(level)) - own
+    val harder: Set<VerbTense> = ConjugationDrill.defaultTenses(LevelMix.harder(level)) - own
+
+    /** The mark of a question in [tense], or null for one of the learner's own level. */
+    fun aside(tense: VerbTense): Aside? = when (tense) {
+        in easier -> Aside(false, LevelMix.easier(level))
+        in harder -> Aside(true, LevelMix.harder(level))
+        else -> null
+    }
+}
+
+/**
  * Builds questions for conjugation practice from the learner's verbs and the tenses they
  * picked, and checks answers. Nothing here is saved: the drill is practice beside FSRS, not a second
  * review queue.
@@ -120,6 +140,8 @@ class ConjugationDrill(
     private val commonVerbsFirst: Boolean = false,
     private val english: EnglishVariant = EnglishVariant.UK,
     private val meanings: VerbMeanings = VerbMeanings.NONE,
+    /** The tenses of the levels beside the learner's, which come up now and then. Null for a drill without them. */
+    val beside: TensesBeside? = null,
 ) {
     private val tenses = (tenses.ifEmpty { DEFAULT_TENSES }).let { chosen -> VerbTense.entries.filter { it in chosen } }
     private val pool = verbs.distinctBy { it.id }.toMutableList()
@@ -138,8 +160,9 @@ class ConjugationDrill(
      * most of what people say, so they are worth far more practice than the thousands of rare ones.
      *
      * A question whose [ConjugationQuestion.key] is in [asked] is only asked again when others are hard to find.
+     * [among] asks in other tenses than the drill's own.
      */
-    fun next(random: Random, recent: Set<String> = emptySet(), asked: Set<String> = emptySet()): ConjugationQuestion? {
+    fun next(random: Random, recent: Set<String> = emptySet(), asked: Set<String> = emptySet(), among: Collection<VerbTense> = tenses): ConjugationQuestion? {
         val topTurn = commonVerbsFirst && picks % COMMON_EVERY == 0
         picks++
         repeat(MAX_TRIES) { tries ->
@@ -157,7 +180,7 @@ class ConjugationDrill(
                 pool.remove(verb)
                 return@repeat
             }
-            val available = tensesOf(verb, table)
+            val available = tensesOf(verb, table, among)
             if (available.isEmpty()) return@repeat
             val tense = available[random.nextInt(available.size)]
             val lines = table.tenses.getValue(tense)
@@ -186,14 +209,14 @@ class ConjugationDrill(
         }
     }
 
-    /** The tenses ticked that [verb] has. */
-    private fun tensesOf(verb: ConjugationVerb, table: VerbConjugation): List<VerbTense> {
+    /** Those of [among], the tenses ticked, that [verb] has. */
+    private fun tensesOf(verb: ConjugationVerb, table: VerbConjugation, among: Collection<VerbTense> = tenses): List<VerbTense> {
         // « advenir » and « résulter » have no je, tu, nous or vous, and no imperative.
         val thirdOnly = thirdPersonOnly(verb)
         // « je suis rené » is hardly used any more.
         val noCompound = FrenchConjugator.compoundTensesUnused(verb.infinitive)
         val noRecent = verb.infinitive in HARDLY_JUST_DONE
-        return tenses.filter {
+        return among.filter {
             !table.tenses[it].isNullOrEmpty() && !(thirdOnly && it == VerbTense.Imperatif) && !(noCompound && it in COMPOUND) &&
                 !(noRecent && it == VerbTense.PasseRecent)
         }
@@ -611,6 +634,10 @@ class ConjugationSession(
     var current: SessionQuestion? = null
         private set
 
+    /** The questions still to come from another level, by their place among the new ones, and whether each is a harder one ([LevelMix]). */
+    private val fromBeside = mutableMapOf<Int, Boolean>()
+    private var lastMissed = false
+
     /** The questions answered wrong the first time, in order. */
     val missed: List<ConjugationQuestion> get() = misses
     private val misses = mutableListOf<ConjugationQuestion>()
@@ -632,7 +659,7 @@ class ConjugationSession(
             }
             complete -> null
             given.isNotEmpty() -> SessionQuestion(given[asked], firstTry = true)
-            else -> drill.next(random, recentVerbs.toSet(), askedKeys)?.let { SessionQuestion(it, firstTry = true) }
+            else -> fresh()?.let { SessionQuestion(it, firstTry = true) }
         }
         current?.takeIf { it.firstTry }?.let {
             asked++
@@ -641,9 +668,24 @@ class ConjugationSession(
         return current
     }
 
+    /** A new question, now and then in a tense of the level below or above. A harder one that would follow a miss waits for the next place. */
+    private fun fresh(): ConjugationQuestion? {
+        fun ask(among: Collection<VerbTense>?) =
+            if (among == null) drill.next(random, recentVerbs.toSet(), askedKeys) else drill.next(random, recentVerbs.toSet(), askedKeys, among)
+        val beside = drill.beside ?: return ask(null)
+        if (asked % BLOCK == 0) LevelMix.places(minOf(BLOCK, (length ?: Int.MAX_VALUE) - asked), beside.done, random).forEach { (place, harder) -> fromBeside[asked + place] = harder }
+        val harder = fromBeside.remove(asked) ?: return ask(null)
+        if (harder && lastMissed) {
+            if (asked + 2 != length) fromBeside.getOrPut(asked + 1) { true }
+            return ask(null)
+        }
+        return ask(if (harder) beside.harder else beside.easier) ?: ask(null)
+    }
+
     /** A question that came back counts as answered but adds no point, and doesn't come back again. */
     fun record(question: SessionQuestion, correct: Boolean) {
         answered++
+        lastMissed = !correct
         if (correct && question.firstTry) right++
         if (!correct && question.firstTry) {
             misses += question.question
@@ -662,6 +704,7 @@ class ConjugationSession(
         comeBack.removeAt(at)
         misses.removeAt(misses.lastIndexOf(question.question))
         right++
+        lastMissed = false
     }
 
     fun saved(): List<String> = listOf(
@@ -672,16 +715,20 @@ class ConjugationSession(
         recentVerbs.joinToString("\n"),
         askedKeys.joinToString("\n"),
         given.joinToString("\n") { it.saved },
+        "$lastMissed," + fromBeside.entries.joinToString(",") { (place, harder) -> if (harder) "+$place" else "-$place" },
     )
 
     companion object {
         private const val COME_BACK_AFTER = 3
         private const val RECENT = 4
 
+        /** Over how many new questions the share of [LevelMix] is kept, also in a round without an end. */
+        private const val BLOCK = 10
+
         /** The session [saved] kept, or null when [drill] can't ask its question any more. */
         fun restore(drill: ConjugationDrill, saved: List<String>, random: Random = Random.Default): ConjugationSession? {
-            // A round kept by a version before 2.1.0 has no list of given questions.
-            if (saved.size !in 6..7) return null
+            // A round kept by a version before 2.1.0 has no list of given questions, and before 2.3.0 none from another level.
+            if (saved.size !in 6..8) return null
             val counts = saved[0].split(',').mapNotNull { it.toIntOrNull() }.takeIf { it.size == 4 } ?: return null
             fun lines(text: String) = text.split('\n').filter { it.isNotEmpty() }
             val asGiven = lines(saved.getOrElse(6) { "" })
@@ -701,6 +748,10 @@ class ConjugationSession(
                 lines(saved[3]).mapNotNullTo(misses) { drill.question(it) }
                 recentVerbs.addAll(lines(saved[4]))
                 askedKeys.addAll(lines(saved[5]))
+                saved.getOrNull(7)?.split(',')?.let { beside ->
+                    lastMissed = beside.first().toBoolean()
+                    beside.drop(1).forEach { one -> one.drop(1).toIntOrNull()?.let { fromBeside[it] = one.startsWith('+') } }
+                }
             }
         }
     }

@@ -1426,6 +1426,8 @@
     <string name="settings_topic_practice_counts_help">When this is off, topic practice is free: your answers don’t change when words come back, your daily goal, or your streak. What you mark from the ⋮ menu and your notes are still saved.</string>
     <string name="settings_gender_advanced">Rarer gender exceptions (C1–C2)</string>
     <string name="settings_gender_advanced_help">Adds the rarer exceptions to the endings, such as le trampoline and la brebis, to the “Le or la?” lesson and practice, and shows the C1 and C2 nouns under each ending. On from level C1 unless you change it.</string>
+    <string name="settings_mix_levels">Mix in easier and harder questions</string>
+    <string name="settings_mix_levels_help">At B1 and B2, practice sometimes asks a question from the level below or above yours, and marks it as easier or harder. You get more of them once you’ve finished your level. If you pick the levels, the tenses, or a single group yourself, you only get those.</string>
     <string name="today_triage_title">Easier words</string>
 
     <string name="phrasebook_intro">Pick a situation to see the expressions that fit it, from formal to casual.</string>
@@ -2429,6 +2431,10 @@
     <string name="conj_slip_avoir">This verb takes avoir in compound tenses.</string>
     <string name="conj_slip_avoir_movement">This verb takes avoir here. For movement, it can also take être: je suis repassé par là.</string>
     <string name="conj_again_badge">Again</string>
+    <!-- Over a question from the level above or below the learner’s; %1$s is that level, such as C1 -->
+    <string name="aside_harder">A little harder · %1$s</string>
+    <string name="aside_easier">Easier · %1$s</string>
+    <string name="aside_harder_missed">Level %1$s, above yours.</string>
     <string name="conj_add_form">Make a card for “%1$s”</string>
     <string name="conj_form_added">Card made</string>
     <string name="conj_none_left">No more questions with these tenses. Try other tenses.</string>
@@ -2920,6 +2926,7 @@
     <string name="phrase_gaps_type_help">Write them as the sentence needs them, so verb forms and agreement count. A synonym from the card counts too. On from B1 unless you change it.</string>
     <string name="phrase_levels_title">Levels</string>
     <string name="phrase_levels_help">Pick at least one. Until you change them, they follow your level: yours and the one below.</string>
+    <string name="phrase_levels_help_mixed">Pick at least one. Until you change them, you practise your own level, with an easier or harder phrase now and then.</string>
     <string name="phrase_levels_for">Use the levels for %1$s</string>
     <string name="phrase_loading">Loading…</string>
     <string name="phrase_not_enough">Too few phrases with these choices to make a round. Add a level or another kind of question.</string>

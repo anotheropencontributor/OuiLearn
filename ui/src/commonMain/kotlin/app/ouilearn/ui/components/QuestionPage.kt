@@ -86,6 +86,7 @@ import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_listen
 import app.ouilearn.ui.res.action_more
 import app.ouilearn.ui.res.action_next
+import app.ouilearn.ui.res.aside_harder_missed
 import app.ouilearn.ui.res.mistakes_also
 import app.ouilearn.ui.res.mistakes_correct
 import app.ouilearn.ui.res.mistakes_incorrect
@@ -330,8 +331,11 @@ fun AnswerPanel(
                     Column(
                         Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
                         verticalArrangement = Arrangement.spacedBy(6.dp),
-                        content = content,
-                    )
+                    ) {
+                        content()
+                        val aside = LocalAside.current
+                        if (!good && aside?.harder == true) Text(stringResource(Res.string.aside_harder_missed, aside.level.name), style = MaterialTheme.typography.bodySmall)
+                    }
                     if (rule != null) RuleRow(rule, Modifier.padding(top = Spacing.m))
                     if (links.isNotEmpty() && !inOneRow) {
                         SideBySideOrStacked(Modifier.fillMaxWidth().padding(top = Spacing.m), uneven = true) {
@@ -485,11 +489,12 @@ private const val HEADWORD_LETTERS = 20
 
 /**
  * What a question asks, in the middle of the page: a small [line] such as "What does it mean?" with
- * its [tags] over it, and under it the word or sentence, large, which [content] draws in the style it
+ * its [tags] and the mark of [LocalAside] over it, and under it the word or sentence, large, which [content] draws in the style it
  * is given, small enough for the longest word of [asked]. [onListen] reads it aloud. A word taken in
  * at a [glance] is larger where it has half of a folded page to itself, and what isn't is no larger than a
  * sentence. A sentence with a gap gives [filled], the same with its answer, so that both have their lines broken alike.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun Ask(
     line: String?,
@@ -512,7 +517,17 @@ fun Ask(
         verticalArrangement = Arrangement.spacedBy(gap),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        if (tags != null) Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalAlignment = Alignment.CenterVertically) { tags() }
+        val aside = LocalAside.current
+        if (tags != null || aside != null) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(Spacing.s, Alignment.CenterHorizontally),
+                verticalArrangement = Arrangement.spacedBy(Spacing.xs),
+                itemVerticalAlignment = Alignment.CenterVertically,
+            ) {
+                tags?.invoke()
+                aside?.let { AsideTag(it) }
+            }
+        }
         if (line != null) CentredLine(line, MaterialTheme.typography.bodyMedium)
         BoxWithConstraints(contentAlignment = Alignment.Center) {
             val full = if (larger) usual.largerInHalf(asked, maxWidth) else usual

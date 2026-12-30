@@ -33,8 +33,9 @@ data class PhraseChoices(
     val exercisesPicked: Boolean = false,
     val typeGapsPicked: Boolean = false,
 ) {
-    fun levelsFor(level: Level, available: Set<Level>): Set<Level> =
-        if (levelsPicked && levels.isNotEmpty()) levels else PhraseDrill.defaultLevels(level, available)
+    /** With [mixed], those of the levels beside theirs come up now and then instead ([Settings.mixesAt]). */
+    fun levelsFor(level: Level, available: Set<Level>, mixed: Boolean = false): Set<Level> =
+        if (levelsPicked && levels.isNotEmpty()) levels else PhraseDrill.defaultLevels(level, available, mixed)
 
     /**
      * The choices as they apply to a learner at [level]: what they ticked themselves, and the

@@ -19,6 +19,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -29,9 +30,12 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.PartOfSpeech
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.Register
+import app.ouilearn.core.practice.Aside
 import app.ouilearn.data.db.EntryRow
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.aside_easier
+import app.ouilearn.ui.res.aside_harder
 import app.ouilearn.ui.res.gender_f
 import app.ouilearn.ui.res.gender_fpl
 import app.ouilearn.ui.res.gender_m
@@ -106,6 +110,19 @@ fun Tag(text: String, container: Color, content: Color, modifier: Modifier = Mod
         icon?.invoke()
         Text(text, style = MaterialTheme.typography.labelMedium, color = content)
     }
+}
+
+/** Where the question on the page comes from when it isn't of the learner's level. [Ask] marks it, and [AnswerPanel] says so when a harder one is missed. */
+val LocalAside = compositionLocalOf<Aside?> { null }
+
+/** The mark of a question from the level below or above, in words and in the grey of the other tags: neither is good or bad. */
+@Composable
+fun AsideTag(aside: Aside) {
+    Tag(
+        stringResource(if (aside.harder) Res.string.aside_harder else Res.string.aside_easier, aside.level.name),
+        MaterialTheme.colorScheme.surfaceContainerHighest,
+        MaterialTheme.colorScheme.onSurfaceVariant,
+    )
 }
 
 /**

@@ -28,6 +28,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -77,6 +78,7 @@ import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.KeepRound
 import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.KeyHint
+import app.ouilearn.ui.components.LocalAside
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.QuestionPage
 import app.ouilearn.ui.components.QuietAfterwards
@@ -179,7 +181,7 @@ fun ConjugationScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, on
     var changing by rememberSaveable { mutableStateOf(false) }
     QuietAfterwards()
     KeepRound(vm::saved, vm::restore)
-    LaunchedEffect(settings?.levels, settings?.region) { settings?.let { vm.loadVerbs(it) } }
+    LaunchedEffect(settings?.levels, settings?.region, settings?.startLevel, settings?.mixLevels, settings?.finishedLevels) { settings?.let { vm.loadVerbs(it) } }
     // Opened from a "Practise it" link or from the search: start at once with its tenses or its verb, the first time only.
     var presetUsed by rememberSaveable { mutableStateOf(false) }
     // The page stays empty until then: its first page would only flash by.
@@ -362,7 +364,7 @@ private fun Drill(vm: ConjugationViewModel, settings: Settings, onOpenEntry: (St
         }
     }
 
-    QuestionPage(
+    CompositionLocalProvider(LocalAside provides current.aside) { QuestionPage(
         key = key,
         answered = answer != null,
         onNext = vm::next,
@@ -436,7 +438,7 @@ private fun Drill(vm: ConjugationViewModel, settings: Settings, onOpenEntry: (St
                 }
             }
         }
-    }
+    } }
 }
 
 @Composable

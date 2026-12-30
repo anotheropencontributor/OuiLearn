@@ -21,6 +21,8 @@ import app.ouilearn.core.places.Place
 import app.ouilearn.core.places.PlaceQuestion
 import app.ouilearn.core.places.PlaceTrainer
 import app.ouilearn.core.places.PlaceWord
+import app.ouilearn.core.practice.LevelMix
+import app.ouilearn.core.practice.Mixed
 import kotlin.random.Random
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -334,10 +336,32 @@ class SmallWords(private val file: SmallWordsFile, private val places: List<Plac
      * those of the rounds before with the latest at the end, wait until there are no others, and come again in that order.
      * They come sooner where one answer would otherwise fill more than half of a group's questions.
      */
-    fun round(choices: List<WordChoice>, level: Level, size: Int, random: Random, asked: List<String> = emptyList()): List<SmallWordQuestion> {
+    fun round(choices: List<WordChoice>, level: Level, size: Int, random: Random, asked: List<String> = emptyList()): List<SmallWordQuestion> =
+        round(choices, level, size, random, asked, alone = false)
+
+    /**
+     * A round of the learner's own [level] alone but for a question now and then from the one below or above it
+     * ([LevelMix]). [done] is whether they have done what their level has.
+     */
+    fun mixed(choices: List<WordChoice>, level: Level, size: Int, random: Random, asked: List<String>, done: Boolean): List<Mixed<SmallWordQuestion>> {
+        fun at(level: Level) = round(choices, level, size, random, asked, alone = true)
+        return LevelMix.round(at(level), at(LevelMix.easier(level)), at(LevelMix.harder(level)), level, size, done, random)
+    }
+
+    /** Whether every question of [choices] at [level] is among those [asked], or for a country, one about it. */
+    fun hasAskedAll(choices: List<WordChoice>, level: Level, asked: Collection<String>): Boolean {
+        val keys = asked.toHashSet()
+        val places = asked.mapTo(HashSet()) { it.substringBeforeLast(':') }
+        return choices.all { choice ->
+            if (choice.group.countries) this.places.none { it.level == level && "${choice.group.id}:${it.id}" !in places }
+            else pool(choice, level).none { levelOf(it) == level && it.key !in keys }
+        }
+    }
+
+    private fun round(choices: List<WordChoice>, level: Level, size: Int, random: Random, asked: List<String>, alone: Boolean): List<SmallWordQuestion> {
         val groups = choices.distinctBy { it.group }.shuffled(random)
         if (groups.isEmpty()) return emptyList()
-        val picked = groups.map { choice -> pick(choice, level, size, random, asked) }
+        val picked = groups.map { choice -> pick(choice, level, size, random, asked, alone) }
         // One from each group in turn, which also fills a round where a group has fewer than its share.
         // « Je vais en Italie » and « Mon cousin vient d’Italie » don't stand in one round.
         return (0 until size).flatMap { i -> picked.mapNotNull { it.getOrNull(i) } }
@@ -345,14 +369,14 @@ class SmallWords(private val file: SmallWordsFile, private val places: List<Plac
             .take(size).shuffled(random)
     }
 
-    /** Up to [size] questions of one group, the ones to ask first at the front. */
-    private fun pick(choice: WordChoice, level: Level, size: Int, random: Random, asked: List<String>): List<SmallWordQuestion> {
+    /** Up to [size] questions of one group, the ones to ask first at the front. [alone] leaves out every other level. */
+    private fun pick(choice: WordChoice, level: Level, size: Int, random: Random, asked: List<String>, alone: Boolean): List<SmallWordQuestion> {
         if (choice.group.countries) {
             val before = asked.filter { WordGroup.of(it.substringBefore(':'))?.countries == true }.map { it.split(':')[1] }
-            return PlaceTrainer.round(places, level, choice.group == WordGroup.CountriesIn, size, random, before).map(SmallWordQuestion::OfCountry)
+            return PlaceTrainer.round(if (alone) places.filter { it.level == level } else places, level, choice.group == WordGroup.CountriesIn, size, random, before).map(SmallWordQuestion::OfCountry)
         }
         // A lesson above the learner's level can teach a part that has little or nothing to ask up to it.
-        val pool = Level.entries.asSequence().filter { it >= level }.map { pool(choice, it) }.firstOrNull { choice.only.isEmpty() || it.size >= size } ?: pool(choice, Level.entries.last())
+        val pool = if (alone) pool(choice, level).filter { levelOf(it) == level } else Level.entries.asSequence().filter { it >= level }.map { pool(choice, it) }.firstOrNull { choice.only.isEmpty() || it.size >= size } ?: pool(choice, Level.entries.last())
         val own = minOf(level, pool.maxOfOrNull(::levelOf) ?: level)
         // Where each question stands among those asked, and -1 for one that hasn't been.
         val turns = asked.withIndex().associate { (at, key) -> key to at }

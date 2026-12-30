@@ -15,8 +15,10 @@ import app.ouilearn.core.answer.AnswerChecker
 import app.ouilearn.core.answer.ReformSpelling
 import app.ouilearn.core.answer.Verdict
 import app.ouilearn.core.deck.EntryType
-import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.PhraseFamily
+import app.ouilearn.core.practice.LevelMix
+import app.ouilearn.core.practice.Mixed
 import kotlin.math.abs
 import kotlin.random.Random
 
@@ -226,7 +228,18 @@ class PhrasePool(all: List<PhraseItem>, levels: Set<Level>, family: PhraseFamily
 
     private val items = all.filter { it.level in levels || it.id in extra || asked != null && it.id in asked }
 
-    fun drill(exercises: Set<PhraseExercise>, typeGaps: Boolean) = PhraseDrill(items, exercises, typeGaps, near = asked.orEmpty())
+    /**
+     * A round of the learner's own [level] alone but for a phrase now and then from the one below or above it
+     * ([LevelMix]). This pool has all three, and [drill] is made from it. [done] is whether the learner has done what
+     * their level has.
+     */
+    fun mixed(drill: PhraseDrill, level: Level, size: Int, done: Boolean, random: Random): List<Mixed<PhraseQuestion>> {
+        fun at(level: Level) = drill.round(size, random, only = items.filter { it.level == level }.mapTo(HashSet()) { it.id })
+        return LevelMix.round(at(level), at(LevelMix.easier(level)), at(LevelMix.harder(level)), level, size, done, random)
+    }
+
+    fun drill(exercises: Set<PhraseExercise>, typeGaps: Boolean, typeUpTo: Level = Level.entries.last()) =
+        PhraseDrill(items, exercises, typeGaps, near = asked.orEmpty(), typeUpTo)
 
     companion object {
         /**
@@ -253,13 +266,15 @@ class PhrasePool(all: List<PhraseItem>, levels: Set<Level>, family: PhraseFamily
  * Nothing here is saved: the trainers are practice beside FSRS, like Conjugation.
  *
  * Phrases in [near] come first as wrong choices. In a round on one family they are the rest of it:
- * a single animal among four choices would give the answer away.
+ * a single animal among four choices would give the answer away. With [typeGaps], the gap of a phrase above
+ * [typeUpTo] is still chosen.
  */
 class PhraseDrill(
     items: List<PhraseItem>,
     exercises: Set<PhraseExercise>,
     private val typeGaps: Boolean = false,
     private val near: Set<String> = emptySet(),
+    private val typeUpTo: Level = Level.entries.last(),
 ) {
     private val pool: List<PhraseItem> = items.distinctBy { key(it.term) }
     private val exercises: List<PhraseExercise> = PhraseExercise.entries.filter { it in exercises }.ifEmpty { listOf(PhraseExercise.Meaning) }
@@ -297,6 +312,8 @@ class PhraseDrill(
             .toList()
     }
 
+    private fun types(item: PhraseItem) = typeGaps && item.level <= typeUpTo
+
     /** A question about [item] of the kind [exercise], or null when it can't be asked that way. */
     fun question(item: PhraseItem, exercise: PhraseExercise, random: Random): PhraseQuestion? {
         if (!canAsk(item, exercise)) return null
@@ -313,7 +330,7 @@ class PhraseDrill(
             }
             PhraseExercise.Gap -> {
                 val example = item.examples.filter { it.hasGap }.random(random)
-                if (typeGaps) {
+                if (types(item)) {
                     PhraseQuestion(item, exercise, example, emptyList(), setOf(example.missing), typedSynonyms(item, example))
                 } else {
                     val wrong = distractors(item, random, byShape = true)
@@ -397,7 +414,7 @@ class PhraseDrill(
 
     private fun canAsk(item: PhraseItem, exercise: PhraseExercise): Boolean = when (exercise) {
         PhraseExercise.Function -> item.functions.isNotEmpty() && LinkFunction.entries.size - item.functions.size >= CHOICES - 1
-        PhraseExercise.Gap -> item.examples.any { it.hasGap } && (typeGaps || enoughDistractors(item))
+        PhraseExercise.Gap -> item.examples.any { it.hasGap } && (types(item) || enoughDistractors(item))
         PhraseExercise.Meaning, PhraseExercise.InFrench -> item.meanings.isNotEmpty() && enoughDistractors(item)
     }
 
@@ -435,8 +452,10 @@ class PhraseDrill(
          * The levels ticked at first for a learner at [level]: theirs and the one below, so a B2
          * learner isn't asked « bonjour ». A level with nothing to ask at is skipped for the nearest
          * ones that have something, so the trainer never starts empty.
+         * With [mixed], a B1 or B2 learner has their own level alone, since [LevelMix] brings in the others.
          */
-        fun defaultLevels(level: Level, available: Set<Level>): Set<Level> {
+        fun defaultLevels(level: Level, available: Set<Level>, mixed: Boolean = false): Set<Level> {
+            if (mixed && LevelMix.appliesTo(level) && level in available) return setOf(level)
             val wanted = setOfNotNull(level, Level.entries.getOrNull(level.ordinal - 1))
             val found = wanted intersect available
             if (found.isNotEmpty() || available.isEmpty()) return found.ifEmpty { wanted }

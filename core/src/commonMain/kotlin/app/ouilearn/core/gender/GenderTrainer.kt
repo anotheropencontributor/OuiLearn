@@ -19,6 +19,8 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.Register
 import app.ouilearn.core.deck.near
+import app.ouilearn.core.practice.LevelMix
+import app.ouilearn.core.practice.Mixed
 import kotlin.random.Random
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -330,6 +332,55 @@ object GenderTrainer {
         english: Boolean = true,
         level: Level? = null,
         levels: Map<Pair<String, NounGender>, Level> = emptyMap(),
+    ): List<GenderQuestion> = inTurn(file, pool, missed, size, random, english, level, levels, alone = false).shuffled(random)
+
+    /**
+     * A round of the learner's own [level] alone but for a noun now and then from the one below or above it
+     * ([LevelMix]), taken from the more frequent ones there. What was missed before comes back whatever its level, and is
+     * marked when it is a harder one. Words that change meaning with their gender have no level. [done] is whether
+     * the learner has done what their level has.
+     */
+    fun mixed(
+        file: GenderFile,
+        pool: List<GenderQuestion>,
+        missed: Set<String>,
+        size: Int,
+        random: Random,
+        english: Boolean,
+        level: Level,
+        levels: Map<Pair<String, NounGender>, Level>,
+        done: Boolean,
+    ): List<Mixed<GenderQuestion>> {
+        fun levelOf(question: GenderQuestion) = if (question.kind == GenderQuestion.Kind.Exception) levels[question.term to question.gender] else question.level
+        val own = inTurn(file, pool.filter { it.level == level || it.id in missed }, missed, size, random, english, level, levels, alone = true)
+        val taken = own.mapTo(HashSet()) { it.term.lowercase() } + file.doubles.map { it.term.lowercase() }
+        val exceptions = specials(file, english).filter { it.kind == GenderQuestion.Kind.Exception }
+        fun at(level: Level): List<GenderQuestion> {
+            val known = exceptions.filter { levelOf(it) == level }
+            val terms = known.mapTo(HashSet()) { it.term.lowercase() }
+            val nouns = pool.filter { it.level == level && it.term.lowercase() !in terms }.take(NOUNS_BESIDE)
+            return (known + nouns).filter { it.term.lowercase() !in taken && it.id !in missed }.shuffled(random).take(size)
+        }
+        return LevelMix.round(own, at(LevelMix.easier(level)), at(LevelMix.harder(level)), level, size, done, random).map { (question, aside) ->
+            val back = levelOf(question).takeIf { question.kind != GenderQuestion.Kind.Double && question.id in missed }
+            Mixed(question, aside ?: back?.takeIf { it > level }?.let { LevelMix.aside(it, level) })
+        }
+    }
+
+    /** How many of the most frequent nouns of the level below or above a mixed round draws from. */
+    private const val NOUNS_BESIDE = 300
+
+    /** The questions of a round, those that matter most at the front. [alone] keeps to [level] but for what was [missed]. */
+    private fun inTurn(
+        file: GenderFile,
+        pool: List<GenderQuestion>,
+        missed: Set<String>,
+        size: Int,
+        random: Random,
+        english: Boolean,
+        level: Level?,
+        levels: Map<Pair<String, NounGender>, Level>,
+        alone: Boolean,
     ): List<GenderQuestion> {
         val specials = specials(file, english)
         val exceptions = specials.filter { it.kind == GenderQuestion.Kind.Exception }
@@ -338,9 +389,11 @@ object GenderTrainer {
         fun add(items: List<GenderQuestion>, limit: Int) = items.filter { it.id !in picked }.take(limit.coerceAtLeast(0)).forEach { picked[it.id] = it }
 
         add(exceptions.filter { it.id in missed }.shuffled(random), size / 5)
-        val reach = level?.let { (if (it >= Level.B1) it.near.min() else Level.A1)..Level.entries[minOf(it.ordinal + 1, Level.entries.lastIndex)] }
-        if (reach != null) add(exceptions.filter { levels[it.term to it.gender]?.let(reach::contains) == true }.shuffled(random), size / 5 - picked.size - 1)
-        add(exceptions.shuffled(random), size / 5 - picked.size)
+        val reach = level?.let {
+            if (alone) it..it else (if (it >= Level.B1) it.near.min() else Level.A1)..Level.entries[minOf(it.ordinal + 1, Level.entries.lastIndex)]
+        }
+        if (reach != null) add(exceptions.filter { levels[it.term to it.gender]?.let(reach::contains) == true }.shuffled(random), size / 5 - picked.size - if (alone) 0 else 1)
+        if (!alone) add(exceptions.shuffled(random), size / 5 - picked.size)
         // « la mort » is an exception and changes meaning with its gender: once in a round is enough.
         val other = doubles.filter { d -> picked.values.none { it.term == d.term } }
         add(other.filter { it.id in missed }.shuffled(random), if (size >= 10) 2 else 0)
@@ -370,6 +423,6 @@ object GenderTrainer {
             val pick = candidates[random.nextInt(candidates.size)]
             picked[pick.id] = pick
         }
-        return picked.values.shuffled(random)
+        return picked.values.toList()
     }
 }

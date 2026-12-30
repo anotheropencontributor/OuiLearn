@@ -34,6 +34,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -68,6 +69,7 @@ import app.ouilearn.core.places.PlaceReason
 import app.ouilearn.core.places.PlaceSentence
 import app.ouilearn.core.places.PlaceTrainer
 import app.ouilearn.core.places.PlaceWord
+import app.ouilearn.core.practice.Mixed
 import app.ouilearn.core.practice.Round
 import app.ouilearn.core.smallwords.SmallWordQuestion
 import app.ouilearn.core.smallwords.SmallWords
@@ -95,6 +97,7 @@ import app.ouilearn.ui.components.EndScore
 import app.ouilearn.ui.components.EndSound
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.FrenchText
+import app.ouilearn.ui.components.LocalAside
 import app.ouilearn.ui.components.MissedSentence
 import app.ouilearn.ui.components.MissedSentences
 import app.ouilearn.ui.components.PageScaffold
@@ -110,6 +113,7 @@ import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.arrowsStartHere
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.harder
 import app.ouilearn.ui.components.infoItem
 import app.ouilearn.ui.components.keepResult
 import app.ouilearn.ui.components.labelsFit
@@ -217,22 +221,38 @@ fun SmallWordsDrillScreen(
     }
 
     val rounds = rememberRounds()
+    // Two groups or more, or none picked: a round about a single one stays as it was asked for.
+    val mixesAt = settings?.mixesAt
+    val mixed = mixesAt != null && given.isEmpty() && practice.groups.size != 1
     // The questions of the rounds so far, latest at the end.
     var asked by rememberSaveable { mutableStateOf("") }
     val first = if (trainer == null || level == null) null else {
         val choices = remember(given) { given.ifEmpty { practice.groupsFor(level).map(::WordChoice) } }
         // Picked once and kept by key, so that a rotation or another level doesn't change the round.
         val keys = rememberSaveable(rounds.number) {
-            rounds.only.ifEmpty { trainer.round(choices, level, ROUND_SIZE, Random.Default, asked.split("\n")).map { it.key } }.joinToString("\n")
+            if (rounds.ofMissed) return@rememberSaveable rounds.only.joinToString("\n")
+            val round = if (mixed) {
+                val before = container.askedQuestions.of(Trainer.SmallWords)
+                val done = settings?.levelDone == true || trainer.hasAskedAll(choices, level, before)
+                trainer.mixed(choices, level, ROUND_SIZE, Random.Default, before, done)
+            } else {
+                trainer.round(choices, level, ROUND_SIZE, Random.Default, asked.split("\n")).map { Mixed(it) }
+            }
+            Mixed.write(round.map { it.with(it.question.key) })
         }
-        remember(keys, trainer) { trainer.questions(keys.split("\n"), given) }
+        remember(keys, trainer) {
+            val round = Mixed.read(keys)
+            val asides = round.associate { it.question to it.aside }
+            trainer.questions(round.map { it.question }, given).map { Mixed(it, asides[it.key]) }
+        }
     }
+    val harder = remember(first) { first.orEmpty().map { it.aside }.harder }
     // What was answered at first to each question missed, or null where the learner asked for the answer.
     var wrong by rememberSaveable(rounds.number, stateSaver = GIVEN) { mutableStateOf(emptyMap<Int, String?>()) }
     val notePage = notePages(trainer)
     val held = first?.let { rememberRound(rounds.number, it.size, COME_BACK_AFTER) }
     fun keepAsked() {
-        val now = first.orEmpty().map { it.key }
+        val now = first.orEmpty().map { it.question.key }
         asked = ((asked.split("\n") - now.toSet()) + now).takeLast(REMEMBERED).joinToString("\n")
     }
     fun again() {
@@ -256,7 +276,7 @@ fun SmallWordsDrillScreen(
     var explained by rememberSaveable(rounds.number) { mutableStateOf<Int?>(null) }
     val places = placesFile()?.places
     val end = held?.value?.done == true
-    val shown = first?.let { questions -> held?.value?.current?.let(questions::getOrNull) }
+    val shown = first?.let { questions -> held?.value?.current?.let(questions::getOrNull)?.question }
 
     ComeInWith(ready = settings != null && first != null)
     PageScaffold(
@@ -288,7 +308,7 @@ fun SmallWordsDrillScreen(
                 Finished(
                     turns.right, turns.size,
                     turns.missed.map { at ->
-                        val q = questions[at]
+                        val q = questions[at].question
                         MissedSentence(
                             french = if (q is SmallWordQuestion.Gap) filledSentence(q, q.answer) else AnnotatedString(fr(q.sentence)),
                             spoken = q.sentence,
@@ -302,18 +322,19 @@ fun SmallWordsDrillScreen(
                     onListen = { container.speaker.speak(it, s) },
                     onMissed = {
                         keepAsked()
-                        rounds.practise(turns.missed.map { questions[it].key })
+                        rounds.practise(turns.missed.map { at -> Mixed.write(listOf(questions[at].let { it.with(it.question.key) })) })
                     },
                     onAgain = ::again,
                     onDone = onBack,
                 )
             } else key(turns.size) {
                 val index = turns.index
-                val question = questions[current]
+                val (question, aside) = questions[current]
                 val key = "${rounds.number}-$index"
                 val rule = RuleLink(stringResource(Res.string.mistake_rule)) { explained = current }
                 val onAnswered = { right: Boolean, said: String? ->
                     if (!turns.isRepeat) {
+                        if (mixesAt != null) container.askedQuestions.add(Trainer.SmallWords, listOf(question.key))
                         if (!right) wrong = wrong + (current to said)
                         answered++
                         if (right) {
@@ -326,13 +347,13 @@ fun SmallWordsDrillScreen(
                 }
                 val onNext = {
                     if (turns.index == index) {
-                        turns = turns.next()
+                        turns = turns.next(harder)
                         if (turns.done) {
                             if (endless) again() else keep(turns.right, turns.size, !rounds.ofMissed)
                         }
                     }
                 }
-                when (question) {
+                CompositionLocalProvider(LocalAside provides aside) { when (question) {
                     is SmallWordQuestion.Gap -> {
                         val place = (question as? SmallWordQuestion.OfCountry)?.place?.place
                         Question(
@@ -342,7 +363,8 @@ fun SmallWordsDrillScreen(
                             aboutTyped = { word -> asking.aboutTyped(question, word) },
                             key = key,
                             settings = s,
-                            typing = question.typable && (typingNow ?: practice.typesFor(s.startLevel)),
+                            // A harder one is chosen, unless the learner said that they want to type.
+                            typing = question.typable && (typingNow ?: practice.typing ?: (aside?.harder != true && practice.typesFor(s.startLevel))),
                             cameBack = turns.isRepeat,
                             links = if (place == null) emptyList() else listOf(
                                 AnswerLink(stringResource(if (place.id in inQueue) Res.string.gender_in_fsrs else Res.string.word_add), done = place.id in inQueue) { add(place) },
@@ -374,10 +396,10 @@ fun SmallWordsDrillScreen(
                             aboutExtra = remember(question) { asking.aboutExtra(question) }?.let { said(it) },
                         )
                     }
-                }
+                } }
             }
         }
-        explained?.let(questions::getOrNull)?.let { question ->
+        explained?.let(questions::getOrNull)?.question?.let { question ->
             if (places != null) RuleSheet(question.group, places, asking, onDismiss = { explained = null }, onOpenLink = { explained = null; onOpenLink(it) }, point = question.point)
         }
     }

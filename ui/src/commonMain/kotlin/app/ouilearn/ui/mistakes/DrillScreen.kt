@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -35,6 +36,7 @@ import app.ouilearn.core.mistakes.Mistake
 import app.ouilearn.core.mistakes.MistakeDrill
 import app.ouilearn.core.mistakes.Mistakes
 import app.ouilearn.core.notes.NoteLinkKind
+import app.ouilearn.core.practice.Mixed
 import app.ouilearn.core.practice.Round
 import app.ouilearn.data.NotePage
 import app.ouilearn.data.Trainer
@@ -53,6 +55,7 @@ import app.ouilearn.ui.components.EndScore
 import app.ouilearn.ui.components.EndSound
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.FrenchText
+import app.ouilearn.ui.components.LocalAside
 import app.ouilearn.ui.components.MissedSentence
 import app.ouilearn.ui.components.MissedSentences
 import app.ouilearn.ui.components.PageScaffold
@@ -70,6 +73,7 @@ import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.filledIn
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.harder
 import app.ouilearn.ui.components.infoItem
 import app.ouilearn.ui.components.keepResult
 import app.ouilearn.ui.components.rememberHaptics
@@ -121,15 +125,21 @@ fun DrillScreen(mistakeId: String?, onBack: () -> Unit, onOpenMistake: (String) 
     val drills = if (file == null || level == null) emptyList() else {
         // Picked once and kept by key: the level can change in Settings while a round waits behind it.
         val keys = rememberSaveable(rounds.number) {
+            val mixesAt = settings?.mixesAt
             val picked = when {
-                rounds.ofMissed -> rounds.only
-                mistakeId != null -> Mistakes.drills(file.mistakes.filter { it.id == mistakeId }).shuffled(Random(seed)).map { it.key }
-                else -> Mistakes.mix(file.mistakes, level, asked.split("\n"), MIX_SIZE, Random(seed)).map { it.key }
+                rounds.ofMissed -> return@rememberSaveable rounds.only.joinToString("\n")
+                mistakeId != null -> Mistakes.drills(file.mistakes.filter { it.id == mistakeId }).shuffled(Random(seed)).map { Mixed(it) }
+                mixesAt != null -> Mistakes.mixed(file.mistakes, mixesAt, container.askedQuestions.of(Trainer.Mistakes), MIX_SIZE, settings?.levelDone == true, Random(seed))
+                else -> Mistakes.mix(file.mistakes, level, asked.split("\n"), MIX_SIZE, Random(seed)).map { Mixed(it) }
             }
-            picked.joinToString("\n")
+            Mixed.write(picked.map { it.with(it.question.key) })
         }
-        remember(file, keys) { Mistakes.drills(file.mistakes).associateBy { it.key }.let { byKey -> keys.split("\n").mapNotNull(byKey::get) } }
+        remember(file, keys) {
+            val byKey = Mistakes.drills(file.mistakes).associateBy { it.key }
+            Mixed.read(keys).mapNotNull { one -> byKey[one.question]?.let(one::with) }
+        }
     }
+    val harder = remember(drills) { drills.map { it.aside }.harder }
     val held = if (drills.isEmpty()) null else rememberRound(rounds.number, drills.size, Round.AT_THE_END)
     // What was answered at first to each question missed, or null where the learner asked for the answer.
     var given by rememberSaveable(rounds.number, stateSaver = GIVEN) { mutableStateOf(emptyMap<Int, String?>()) }
@@ -139,7 +149,7 @@ fun DrillScreen(mistakeId: String?, onBack: () -> Unit, onOpenMistake: (String) 
     ComeInWith(ready = file != null && settings != null)
     PageScaffold(
         topBar = {
-            val report = held?.value?.current?.let(drills::getOrNull)?.let { (mistake, drill) ->
+            val report = held?.value?.current?.let(drills::getOrNull)?.question?.let { (mistake, drill) ->
                 reportItem("Common mistake question", drill.prompt, mistake.id, Res.string.report_title_question, CardProblem.forQuestions)
             }
             RoundBar(
@@ -164,26 +174,27 @@ fun DrillScreen(mistakeId: String?, onBack: () -> Unit, onOpenMistake: (String) 
             if (question == null) {
                 settings?.let { EndSound(it) }
                 val missed = turns.missed.map { at ->
-                    val (mistake, drill) = drills[at]
+                    val (mistake, drill) = drills[at].question
                     missedSentence(mistake, drill, given[at], putRight = at in turns.putRight, onRule = if (mistakeId == null) ({ onOpenMistake(mistake.id) }) else null)
                 }
                 Finished(
                     turns.right, turns.size, missed,
                     onListen = { text -> settings?.let { container.speaker.speak(text, it) } },
                     onMissed = {
-                        asked += drills.joinToString("") { it.key + "\n" }
-                        rounds.practise(turns.missed.map { drills[it].key })
+                        asked += drills.joinToString("") { it.question.key + "\n" }
+                        rounds.practise(turns.missed.map { at -> Mixed.write(listOf(drills[at].let { it.with(it.question.key) })) })
                     },
                     onAgain = {
-                        asked += drills.joinToString("") { it.key + "\n" }
+                        asked += drills.joinToString("") { it.question.key + "\n" }
                         rounds.again()
                     },
                     onDone = onBack,
                 )
             } else {
-                val (mistake, drill) = drills[question]
+                val (now, aside) = drills[question]
+                val (mistake, drill) = now
                 val index = turns.index
-                DrillCard(
+                CompositionLocalProvider(LocalAside provides aside) { DrillCard(
                     mistake = mistake,
                     drill = drill,
                     key = "$seed-${rounds.number}-$index",
@@ -194,6 +205,7 @@ fun DrillScreen(mistakeId: String?, onBack: () -> Unit, onOpenMistake: (String) 
                         stringResource(if (taught?.contains(mistake.id) == false) Res.string.mistake_rule else Res.string.mistake_rule_lesson),
                     ) { onOpenMistake(mistake.id) },
                     onAnswered = { correct, answered ->
+                        if (settings?.mixesAt != null && !turns.isRepeat) container.askedQuestions.add(Trainer.Mistakes, listOf(now.key))
                         if (!correct && !turns.isRepeat) given = given + (question to answered)
                         turns = turns.answer(correct)
                         if (correct) settings?.let { container.sounds.play(Sound.Correct, it) }
@@ -201,11 +213,11 @@ fun DrillScreen(mistakeId: String?, onBack: () -> Unit, onOpenMistake: (String) 
                     onOverruled = { turns = turns.overrule() },
                     onNext = {
                         if (turns.index != index) return@DrillCard
-                        // A mistake the learner makes brings its right sentences into the new cards.
-                        if (question in turns.missed && !turns.isRepeat && settings?.lessonCards == true) {
+                        // A mistake the learner makes brings its right sentences into the new cards, unless it is from the level above.
+                        if (question in turns.missed && !turns.isRepeat && aside?.harder != true && settings?.lessonCards == true) {
                             container.scope.launch { container.study.addMistakeSentences(listOf(mistake.id)) }
                         }
-                        turns = turns.next()
+                        turns = turns.next(harder)
                         // What was missed belongs to the round it was missed in, which has counted already.
                         if (turns.done && !rounds.ofMissed) {
                             container.activityProgress.recordMistakeDrill()
@@ -213,7 +225,7 @@ fun DrillScreen(mistakeId: String?, onBack: () -> Unit, onOpenMistake: (String) 
                             if (mistakeId == null) container.keepResult(Trainer.Mistakes, turns.right, turns.size)
                         }
                     },
-                )
+                ) }
             }
         }
     }

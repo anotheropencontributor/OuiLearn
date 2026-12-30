@@ -64,7 +64,21 @@ data class Round(
         return copy(right = right + 1, missed = missed - question, order = order.filterIndexed { i, q -> q != question || i <= index })
     }
 
-    fun next(): Round = if (done) this else copy(index = index + 1)
+    /** The question on screen was answered wrong just now, also as one that came back. */
+    private val justMissed: Boolean get() = current?.let { it in missed && !(isRepeat && it in putRight) } == true
+
+    /**
+     * On to the next question. One of the [harder] ones doesn't follow a miss: another takes its place, and it comes
+     * after that. Only where nothing else is left to ask does it come at once.
+     */
+    fun next(harder: Set<Int> = emptySet()): Round {
+        if (done) return this
+        val next = index + 1
+        if (!justMissed || order.getOrNull(next) !in harder) return copy(index = next)
+        val others = (next + 1..order.lastIndex).filter { order[it] !in harder && order[it] != current }
+        val at = others.firstOrNull { order.indexOf(order[it]) == it } ?: others.firstOrNull() ?: return copy(index = next)
+        return copy(index = next, order = order.take(next) + order[at] + (order.drop(next).filterIndexed { i, _ -> i != at - next }))
+    }
 
     companion object {
         /** [comeBackAfter] for a miss that waits until every other question has been asked. */

@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -53,6 +54,7 @@ import app.ouilearn.core.gender.GenderQuestion
 import app.ouilearn.core.gender.GenderTrainer
 import app.ouilearn.core.gender.NounGender
 import app.ouilearn.core.gender.Strength
+import app.ouilearn.core.practice.Mixed
 import app.ouilearn.core.practice.Round
 import app.ouilearn.data.ActivityKind
 import app.ouilearn.data.Autoplay
@@ -77,6 +79,7 @@ import app.ouilearn.ui.components.EndScore
 import app.ouilearn.ui.components.EndSound
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.FrenchText
+import app.ouilearn.ui.components.LocalAside
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.QuestionPage
 import app.ouilearn.ui.components.ReviewItem
@@ -91,6 +94,7 @@ import app.ouilearn.ui.components.arrowsStartHere
 import app.ouilearn.ui.components.detailLine
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.harder
 import app.ouilearn.ui.components.infoItem
 import app.ouilearn.ui.components.keepResult
 import app.ouilearn.ui.components.labelsFit
@@ -124,8 +128,8 @@ import app.ouilearn.ui.res.gender_in_fsrs
 import app.ouilearn.ui.res.gender_masculine
 import app.ouilearn.ui.res.gender_mode_endings
 import app.ouilearn.ui.res.gender_mode_infinite
-import app.ouilearn.ui.res.gender_no_rule
 import app.ouilearn.ui.res.gender_no_card
+import app.ouilearn.ui.res.gender_no_rule
 import app.ouilearn.ui.res.gender_pick_f
 import app.ouilearn.ui.res.gender_pick_m
 import app.ouilearn.ui.res.gender_question
@@ -209,10 +213,20 @@ fun GenderDrillScreen(
         // Picked once and kept by id: the missed words change with every answer, and the nouns with a
         // new card or another level, so picking again after a rotation would give other questions.
         val ids = rememberSaveable(rounds.number) {
-            rounds.only.ifEmpty { GenderTrainer.round(file, words, container.genderHistory.missed(), ROUND_SIZE, Random.Default, english, settings?.startLevel, levels).map { it.id } }.joinToString("\n")
+            if (rounds.ofMissed) return@rememberSaveable rounds.only.joinToString("\n")
+            val missed = container.genderHistory.missed()
+            // Someone who has unticked their own level in Settings has chosen what comes up.
+            val mixesAt = settings?.let { s -> s.mixesAt?.takeIf { it in s.levels } }
+            val round = if (mixesAt != null) {
+                GenderTrainer.mixed(file, words, missed, ROUND_SIZE, Random.Default, english, mixesAt, levels, done = settings?.levelDone == true)
+            } else {
+                GenderTrainer.round(file, words, missed, ROUND_SIZE, Random.Default, english, settings?.startLevel, levels).map { Mixed(it) }
+            }
+            Mixed.write(round.map { it.with(it.question.id) })
         }
-        remember(ids, all) { ids.split("\n").mapNotNull(all::get) }
+        remember(ids, all) { Mixed.read(ids).mapNotNull { one -> all[one.question]?.let(one::with) } }
     }
+    val harder = remember(first) { first.orEmpty().map { it.aside }.harder }
     val held = first?.takeIf { it.isNotEmpty() }?.let { rememberRound(rounds.number, it.size, COME_BACK_AFTER) }
     var totalAnswered by rememberSaveable { mutableIntStateOf(0) }
     var totalCorrect by rememberSaveable { mutableIntStateOf(0) }
@@ -232,7 +246,7 @@ fun GenderDrillScreen(
         }
     }
     val end = held?.value?.done == true
-    val shown = first?.let { questions -> held?.value?.current?.let(questions::getOrNull) }
+    val shown = first?.let { questions -> held?.value?.current?.let(questions::getOrNull)?.question }
 
     ComeInWith(ready = settings != null && first != null)
     PageScaffold(
@@ -271,7 +285,7 @@ fun GenderDrillScreen(
                 EndSound(s)
                 Finished(
                     turns.right, turns.size,
-                    turns.missed.map { questions[it] }.map { q ->
+                    turns.missed.map { questions[it].question }.map { q ->
                         val id = if (q.kind == GenderQuestion.Kind.Word) q.id else nounCards[q.term to q.gender]
                         ReviewItem(
                             AnnotatedString(GenderTrainer.withArticle(q.term, q.gender)),
@@ -281,20 +295,21 @@ fun GenderDrillScreen(
                             end = { AddButton(q.id in added || (id != null && id in inQueue)) { add(q, id) } },
                         )
                     },
-                    onMissed = { rounds.practise(turns.missed.map { questions[it].id }) },
+                    onMissed = { rounds.practise(turns.missed.map { at -> Mixed.write(listOf(questions[at].let { it.with(it.question.id) })) }) },
                     onAgain = rounds::again,
                     onDone = onBack,
                 )
             } else key(turns.size) {
                 val index = turns.index
-                val question = questions[current]
+                val (question, aside) = questions[current]
                 val deckEntryId = when (question.kind) {
                     GenderQuestion.Kind.Word -> question.id
                     else -> nounCards[question.term to question.gender]
                 }
                 val isQueued = question.id in added || (deckEntryId != null && deckEntryId in inQueue)
-                Question(
-                    file = file ?: return@CentredColumn,
+                val asking = file ?: return@CentredColumn
+                CompositionLocalProvider(LocalAside provides aside) { Question(
+                    file = asking,
                     question = question,
                     key = "${rounds.number}-$index",
                     settings = s,
@@ -316,12 +331,12 @@ fun GenderDrillScreen(
                     },
                     onNext = {
                         if (turns.index != index) return@Question
-                        turns = turns.next()
+                        turns = turns.next(harder)
                         if (turns.done) {
                             if (infinite) rounds.again() else keep(turns.right, turns.size, !rounds.ofMissed)
                         }
                     },
-                )
+                ) }
             }
         }
     }

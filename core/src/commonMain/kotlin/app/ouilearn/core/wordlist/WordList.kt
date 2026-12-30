@@ -84,6 +84,8 @@ class WordList private constructor(
                     englishFirst = heading(first, others[0])
                     if (englishFirst != null) continue
                 }
+                // « Here are this week’s words: » stands over them.
+                if (others.isEmpty() && mark == null && size > 1 && line.trimEnd().endsWith(':')) continue
                 val long = listOfNotNull(first, others.firstOrNull())
                 when {
                     first.none { it.isLetterOrDigit() } -> errors += PastedError(i + 1, plainLine(line).take(SHOWN), ListProblem.NoFrench)

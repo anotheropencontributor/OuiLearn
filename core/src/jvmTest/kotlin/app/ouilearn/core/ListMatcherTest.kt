@@ -201,4 +201,11 @@ class ListMatcherTest {
         fun matcher(all: Collection<Entry>) =
             ListMatcher(WordMarker(all.map { MarkWord(it.id, it.term, it.en.first(), it.level, it.pos, regional = it.region != Region.All, otherForms = it.variants.otherForms) }, forms))
     }
+
+    @Test
+    fun theLineThatIntroducesAListIsNoWord() {
+        assertEquals(listOf("une valise", "le guichet"), WordList.read("Hi everyone, here are this week’s words:\nune valise = suitcase\n\nThe station:\nle guichet = ticket office").lines.map { it.first })
+        assertEquals(1, WordList.read("bonjour:").lines.size)
+        assertEquals("hello", WordList.read("bonjour: hello\nsalut: hi").lines.first().second)
+    }
 }

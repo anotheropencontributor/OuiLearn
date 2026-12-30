@@ -693,9 +693,8 @@ class StudyViewModel(
             showNext()
             return
         }
-        // So was its other direction, and one direction of a word comes a day.
+        // So was its other direction, and one direction of a word comes a day. That one keeps its steps in this session.
         if (!practice && repo.answeredOtherWay(latest, all, settings)) {
-            cards.remove(id, forget = false)
             showNext()
             return
         }

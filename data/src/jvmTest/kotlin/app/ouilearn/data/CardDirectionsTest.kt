@@ -23,6 +23,7 @@ import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.OuiDatabase
+import app.ouilearn.data.db.ReviewEntity
 import java.time.LocalDate
 import java.time.ZoneId
 import kotlinx.coroutines.flow.first
@@ -166,6 +167,29 @@ class CardDirectionsTest {
         db.cards().upsert(card("w2", Direction.Recognition).copy(flag = Flag.Ignored))
         for (word in listOf("w1", "w2")) assertEquals(word, listOf(Direction.Production), asked(word))
         assertEquals(2, due(both, noon))
+    }
+
+    /** A word answered again while the clock was a day ahead has a later date, which mustn't hide the answer of today. */
+    @Test
+    fun aClockPutBackDoesntFreeTheWordsOfTheDay() = runBlocking {
+        for (word in listOf("w1", "w2")) started(word, Direction.Recognition)
+        started("w1", Direction.Production)
+        db.cards().upsert(card("w2", Direction.Production).copy(priority = 2))
+        for (word in listOf("w1", "w2")) for (now in listOf(noon, noon + day)) answer(word, Direction.Recognition, Rating.Again, now)
+        val later = noon + 60_000
+        for (word in listOf("w1", "w2")) assertEquals(word, emptyList<Direction>(), asked(word, now = later))
+        assertEquals(0, due(both, later))
+        assertEquals(18, repo.observeFreshCount(both, later, limit = 100, besideReviews = true).first())
+    }
+
+    /** As after a restore that was finished late: the reviews made meanwhile are there, but the card is as it was before them. */
+    @Test
+    fun anOpenSessionKeepsTheCardsItWasGiven() = runBlocking {
+        started("w1", Direction.Recognition, last = noon - 3 * day, due = noon + 9 * day)
+        started("w1", Direction.Production)
+        db.reviews().insert(ReviewEntity(entryId = "w1", direction = Direction.Recognition, reviewedAt = noon - 1_000, rating = 3, stateBefore = CardState.Review, intervalMinutes = 1_440, durationMs = 1_000))
+        val asked = repo.buildQueue(both, now = noon).first { it.entryId == "w1" }
+        assertEquals(false, repo.answeredOtherWay(asked, repo.cards("w1"), both, noon))
     }
 
     /** Only the card asked for comes when its region is left out, so the other one in its steps takes nothing from the count. */

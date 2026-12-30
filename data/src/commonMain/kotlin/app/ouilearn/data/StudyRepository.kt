@@ -442,9 +442,10 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
     /** Whether the word of [card], one of [all] its cards, was answered in another direction today and later than [card] was. */
     suspend fun answeredOtherWay(card: CardEntity, all: List<CardEntity>, settings: Settings, now: Long = nowMillis()): Boolean {
         val last = card.lastReview ?: 0
-        if (all.none { it.direction != card.direction && (it.lastReview ?: 0) > last }) return false
         val day = StudyDay(settings.dayStartHour)
-        return db.reviews().answeredOtherWay(card.entryId, card.direction, after = last, since = day.start(now), until = day.end(now))
+        val since = day.start(now)
+        if (all.none { it.direction != card.direction && (it.lastReview ?: 0).let { other -> other > last && other >= since } }) return false
+        return db.reviews().answeredOtherWay(card.entryId, card.direction, after = last, since = since, until = day.end(now))
     }
 
     /**

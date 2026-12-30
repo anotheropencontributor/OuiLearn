@@ -299,12 +299,20 @@ private const val ANSWERED = """
  * steps. An answer holds the word for the day even in a direction that has been turned off since, or changing
  * the setting would ask the day's words again the other way round. Steps only do while a session goes on
  * with them, since they would hold it for good otherwise. An answer dated after the day ends at `:until`, from a clock
- * that was ahead, holds nothing.
+ * that was ahead, holds nothing, but one given earlier that day still does.
  */
 private const val SIBLING_BUSY = """
     SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.direction != c.direction
-        AND ((s.lastReview >= :dayStart AND s.lastReview < :until AND (s.direction IN (:directions) OR EXISTS ($ANSWERED))) OR $STEPS_COME)
+        AND ((s.lastReview >= :dayStart AND ((s.lastReview < :until AND s.direction IN (:directions)) OR EXISTS ($ANSWERED))) OR $STEPS_COME)
 """
+
+/**
+ * True when card `s` was started, answered, or marked on the study day from `:dayStart` to `:dayEnd`. A later date, from a
+ * clock that was ahead, doesn't hide an answer given that day.
+ */
+private const val MET_THAT_DAY = """((s.introducedAt >= :dayStart AND s.introducedAt < :dayEnd)
+    OR (s.lastReview >= :dayStart AND (s.lastReview < :dayEnd OR EXISTS (
+        SELECT 1 FROM reviews r WHERE r.entryId = s.entryId AND r.direction = s.direction AND r.reviewedAt >= :dayStart AND r.reviewedAt < :dayEnd))))"""
 
 /**
  * True when card `c` is in its learning steps and another direction of its word goes first: one answered
@@ -699,8 +707,7 @@ interface CardDao {
                     AND (c.direction != 'Listening' OR s.flag = 'None')
                     AND s.state != 'New' AND NOT (COALESCE(s.introducedAt, s.lastReview) >= :dayStart AND COALESCE(s.introducedAt, s.lastReview) < :dayEnd)))
             AND NOT EXISTS (
-                SELECT 1 FROM cards s WHERE s.entryId = e.id AND s.direction != c.direction
-                    AND ((s.introducedAt >= :dayStart AND s.introducedAt < :dayEnd) OR (s.lastReview >= :dayStart AND s.lastReview < :dayEnd)))
+                SELECT 1 FROM cards s WHERE s.entryId = e.id AND s.direction != c.direction AND $MET_THAT_DAY)
             AND (:part = $PART_ALL OR (:part = $PART_PHRASES) = (e.deck = 'core'))
             AND (:part != $PART_SENTENCES OR e.type = 'Sentence')
             AND (:sentences OR e.type != 'Sentence')
@@ -771,8 +778,7 @@ interface CardDao {
                     AND (c.direction != 'Listening' OR s.flag = 'None')
                     AND s.state != 'New' AND NOT (COALESCE(s.introducedAt, s.lastReview) >= :dayStart AND COALESCE(s.introducedAt, s.lastReview) < :dayEnd)))
             AND NOT EXISTS (
-                SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.direction != c.direction
-                    AND ((s.introducedAt >= :dayStart AND s.introducedAt < :dayEnd) OR (s.lastReview >= :dayStart AND s.lastReview < :dayEnd)))
+                SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.direction != c.direction AND $MET_THAT_DAY)
             AND NOT EXISTS (
                 SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.state != 'New'
                     AND (s.due < :dueBefore OR (s.state IN ('Learning', 'Relearning') AND s.due < :stepsBefore)) AND $STUDIED)

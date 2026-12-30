@@ -577,6 +577,26 @@ class StudyFlowTest {
         assertEquals(2, db.reviews().all().size)
     }
 
+    /** Joined into the deck's word, the session holds that word both ways. The one answered first keeps its steps. */
+    @Test
+    fun aCardThatGivesWayLeavesTheOtherDirectionItsSteps() = runBlocking(Dispatchers.Main) {
+        val id = ownCardDue(ago = 60)
+        settings.update { it.copy(newPerDay = 0) }
+        val other = db.cards().forEntry("w1").first { it.direction == Direction.Production }
+        db.cards().upsert(other.copy(state = CardState.Review, due = 1, stability = 5.0, difficulty = 5.0, reps = 3, lastReview = 1))
+        var session = open()
+        while (session.state.value.card?.entryId != id) session = open()
+
+        deck.joiner.join(deck.observeSame(id).first()!!)
+        assertEquals(Direction.Production, session.settled { it.card?.entryId == "w1" }.card?.direction)
+        session.reveal()
+        session.grade(Rating.Again)
+        val state = session.settled { it.card == null }
+        assertNotNull(state.waitingUntil)
+        assertEquals(1, state.remaining)
+        assertEquals(2, db.reviews().all().size)
+    }
+
     @Test
     fun theDecksCardOnScreenStaysWhenItTakesOverAReviewStillDue() = runBlocking(Dispatchers.Main) {
         StudyRepository(db).prioritise("w1")

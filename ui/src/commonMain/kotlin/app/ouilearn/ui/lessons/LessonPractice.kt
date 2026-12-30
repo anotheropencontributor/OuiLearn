@@ -44,6 +44,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.dp
@@ -62,10 +65,13 @@ import app.ouilearn.ui.components.AnswerLink
 import app.ouilearn.ui.components.AnswerPanel
 import app.ouilearn.ui.components.Ask
 import app.ouilearn.ui.components.CentredLine
+import app.ouilearn.ui.components.ChoiceKeyHint
 import app.ouilearn.ui.components.EqualButtons
 import app.ouilearn.ui.components.FrenchText
+import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.Overview
+import app.ouilearn.ui.components.isPlainPress
 import app.ouilearn.ui.components.QuestionPage
 import app.ouilearn.ui.components.RoundOverview
 import app.ouilearn.ui.components.RuleLink
@@ -172,13 +178,43 @@ internal fun ExerciseCard(
         if (r != DrillResult.Wrong && settings.autoplay != Autoplay.Never) onSpeak(exercise.sentence)
     }
 
+    /** Checks the sentence that the tiles make so far. */
+    fun check() {
+        if (chosenIdx.isEmpty()) return
+        val words = chosenIdx.map { tiles[it] }
+        answer((listOf(Lessons.joined(exercise, words)) + Lessons.ending(exercise.answer)).joinToString(" ").trim().replace(" .", "."), if (Lessons.checkTiles(exercise, words)) DrillResult.Correct else DrillResult.Wrong)
+    }
+
+    // Where the focus goes as a tile that had it moves: its position, or CHECK.
+    var goTo by remember(key) { mutableStateOf<Int?>(null) }
+    val pageKeys = LocalPageKeys.current
+    val focusNow = LocalFocusManager.current
+
+    /** Changes the sentence from the number keys. No tile keeps the focus then, or Enter would press it. */
+    fun put(to: List<Int>) {
+        goTo = null
+        if (pageKeys?.idle != true) focusNow.clearFocus()
+        chosen = to.joinToString(",")
+    }
+
     val picks = (exercise.type == ExerciseType.Gap || exercise.type == ExerciseType.Reply) && !typedGap
     AnswerKeys(
-        count = if (picks) choices.size else 0,
+        count = if (picks) choices.size else tiles.size,
         choosing = result == null,
-        onChoose = { val choice = choices[it]; answer(choice, Lessons.check(exercise, choice)) },
+        onChoose = {
+            if (picks) {
+                val choice = choices[it]
+                answer(choice, Lessons.check(exercise, choice))
+            } else if (it !in chosenIdx) {
+                put(chosenIdx + it)
+            }
+        },
         onNext = onNext,
+        onCheck = ::check,
     )
+    KeyHandler(enabled = result == null && chosenIdx.isNotEmpty()) { event ->
+        (event.key == Key.Backspace && event.isPlainPress()).also { if (it) put(chosenIdx.dropLast(1)) }
+    }
     QuestionPage(
         key = key,
         answered = result != null,
@@ -249,11 +285,9 @@ internal fun ExerciseCard(
                 val ending = Lessons.ending(exercise.answer)
                 // With the keyboard, a word that goes up into the sentence takes the focus along, and Tab
                 // would start again from the top of the page. It goes on to the word beside it instead.
-                val keys = LocalPageKeys.current
                 val focus = remember(key) { FocusRequester() }
-                var goTo by remember(key) { mutableStateOf<Int?>(null) }
                 fun change(to: List<Int>, next: Int) {
-                    goTo = next.takeIf { keys?.byKeys == true }
+                    goTo = next.takeIf { pageKeys?.byKeys == true }
                     chosen = to.joinToString(",")
                 }
                 LaunchedEffect(key, chosen) { if (goTo != null && result == null) { val _ = runCatching { focus.requestFocus() } } }
@@ -293,7 +327,7 @@ internal fun ExerciseCard(
                         tiles.forEachIndexed { i, tile ->
                             // A chosen tile leaves its place empty, so the others stay under the finger.
                             val taken = i in chosenIdx
-                            WordTile(fr(tile), enabled = !taken, modifier = if (taken) Modifier.alpha(0f).clearAndSetSemantics {} else Modifier.nextStop(i)) {
+                            WordTile(fr(tile), enabled = !taken, modifier = if (taken) Modifier.alpha(0f).clearAndSetSemantics {} else Modifier.nextStop(i), number = i) {
                                 val left = tiles.indices - chosenIdx.toSet() - i
                                 change(chosenIdx + i, left.firstOrNull { it > i } ?: left.lastOrNull() ?: CHECK)
                             }
@@ -304,10 +338,7 @@ internal fun ExerciseCard(
                             Text(stringResource(Res.string.lesson_build_clear))
                         }
                         Button(
-                            onClick = {
-                                val words = chosenIdx.map { tiles[it] }
-                                answer((listOf(Lessons.joined(exercise, words)) + ending).joinToString(" ").trim().replace(" .", "."), if (Lessons.checkTiles(exercise, words)) DrillResult.Correct else DrillResult.Wrong)
-                            },
+                            onClick = ::check,
                             shapes = pressShapes(),
                             enabled = chosenIdx.isNotEmpty(),
                             modifier = Modifier.heightIn(min = 52.dp).nextStop(CHECK),
@@ -324,8 +355,11 @@ internal fun ExerciseCard(
     }
 }
 
+/** How many tiles have a number key. */
+private const val NUMBERED = 9
+
 @Composable
-private fun WordTile(text: String, enabled: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
+private fun WordTile(text: String, enabled: Boolean, modifier: Modifier = Modifier, number: Int? = null, onClick: () -> Unit) {
     val hyphen = if (text == "-") stringResource(Res.string.lesson_build_hyphen) else null
     OutlinedButton(
         onClick = onClick,
@@ -336,6 +370,7 @@ private fun WordTile(text: String, enabled: Boolean, modifier: Modifier = Modifi
     ) {
         // A screen reader would pass over the sign.
         val named = if (hyphen == null) Modifier else Modifier.clearAndSetSemantics { contentDescription = hyphen }
+        if (number != null && number < NUMBERED) ChoiceKeyHint(number, Modifier.padding(end = 8.dp))
         Text(saidInFrench(text), named, style = MaterialTheme.typography.bodyLarge.copy(fontFamily = LocalCardFont.current))
     }
 }

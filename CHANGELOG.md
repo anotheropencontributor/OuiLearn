@@ -115,6 +115,8 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - A word you click in a text is explained beside the text, so its sentence stays in sight. A click on another word shows that one at once.
 - Adding a step to your routine, long-term goals, reminders, pasting a routine, sharing a routine or a text, and the page for a finished level are windows as well. They used to take the whole page.
 - ✕, Esc, or a click outside closes a window. Once you have typed or pasted something, a click outside leaves it open. The same goes for reporting a mistake, giving feedback, and the other dialogs you type in.
+- When you build a sentence from tiles, in a lesson or in the order of pronouns, the number keys pick the tiles, Backspace takes the last one back, and Enter checks the sentence.
+- With a step open beside your routine, or beside a week of it, Esc closes the step. It used to leave the page. The same goes for a keyboard on a tablet.
 - Ctrl 1 to Ctrl 5 (⌘1 to ⌘5 on a Mac) open the five pages from the number pad as well.
 - With **Animations** off, the app's small windows open and close at once. They used to fade and grow all the same.
 

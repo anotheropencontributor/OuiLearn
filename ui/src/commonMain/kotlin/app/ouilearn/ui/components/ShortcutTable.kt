@@ -206,7 +206,7 @@ object AppShortcuts {
         ShortcutGroup(
             Res.string.shortcuts_practice,
             listOf(
-                Shortcut(ShortcutAction.PickAnswer, Res.string.shortcuts_pick_answer, listOf(plain(Key.One, "1 – 4"))),
+                Shortcut(ShortcutAction.PickAnswer, Res.string.shortcuts_pick_answer, listOf(plain(Key.One, "1 – 9"))),
                 Shortcut(ShortcutAction.NextQuestion, Res.string.shortcuts_next_question, listOf(KeyCombo(Key.Enter, nameRes = Res.string.key_enter), KeyCombo(Key.Spacebar, nameRes = Res.string.key_space))),
             ),
         ),

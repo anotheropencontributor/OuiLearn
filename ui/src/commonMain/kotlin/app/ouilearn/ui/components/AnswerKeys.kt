@@ -62,11 +62,12 @@ fun KeyEvent.isNextKey(): Boolean =
 
 /**
  * Keys for a question answered by picking: while [choosing], 1 to [count] pick a choice, on the
- * number row or the keypad; once answered, Space or Enter go on with [onNext]. A text field with
- * the focus keeps the keys it types.
+ * number row or the keypad; once answered, Space or Enter go on with [onNext]. Where several are
+ * picked before the answer is checked, Enter checks them with [onCheck]. A text field with the focus
+ * keeps the keys it types.
  */
 @Composable
-fun AnswerKeys(count: Int, choosing: Boolean, onChoose: (Int) -> Unit, onNext: (() -> Unit)?, enabled: Boolean = true) {
+fun AnswerKeys(count: Int, choosing: Boolean, onChoose: (Int) -> Unit, onNext: (() -> Unit)?, enabled: Boolean = true, onCheck: (() -> Unit)? = null) {
     // A choice clicked with the mouse, or reached with Tab, keeps the keyboard focus and would take
     // Space and Enter for itself. Once the question is answered, those keys belong to Next.
     val focus = LocalFocusManager.current
@@ -75,7 +76,7 @@ fun AnswerKeys(count: Int, choosing: Boolean, onChoose: (Int) -> Unit, onNext: (
     KeyHandler(enabled = enabled) { event ->
         if (choosing) {
             // Space and Enter have nothing to do yet, but Undo or Listen clicked before would take them, without a frame.
-            val picked = event.choiceNumber(count) ?: return@KeyHandler count > 0 && event.isNextKey()
+            val picked = event.choiceNumber(count) ?: return@KeyHandler (count > 0 && event.isNextKey()).also { if (it && event.key != Key.Spacebar) onCheck?.invoke() }
             onChoose(picked)
             true
         } else if (onNext != null && event.isNextKey()) {

@@ -14,6 +14,7 @@ package app.ouilearn.desktop
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -22,9 +23,14 @@ import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.click
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.isDialog
+import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performMouseInput
+import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.text.TextLayoutResult
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.reading.ReadingScreen
@@ -59,6 +65,26 @@ class WordAfterWordTest : RoundTests() {
         at(Offset(text.boundsInRoot.left + 4f, text.boundsInRoot.bottom + 8f))
         waitUntil("no word", 10_000) { windows().isEmpty() }
     }
+
+    /** The next word takes the place of what had the focus, and the keys still go to the window. */
+    @Test
+    fun theKeysStayWithTheWindow() = reading {
+        clickOn("grenouille", "Une petite")
+        waitUntil("the first word", 30_000) { windows().size == 1 }
+        press(Key.Tab)
+        waitUntil("the focus", 10_000) { isFocusInside() }
+        clickOn("dangereux")
+        waitUntil("the next word", 30_000) { open()?.startsWith("dangereux") == true }
+        press(Key.Tab)
+        waitUntil("the focus again", 10_000) { isFocusInside() }
+    }
+
+    private fun DesktopComposeUiTest.press(key: Key) {
+        onAllNodes(isRoot()).onLast().performKeyInput { pressKey(key) }
+        waitForIdle()
+    }
+
+    private fun DesktopComposeUiTest.isFocusInside() = onAllNodes(isFocused() and hasAnyAncestor(isDialog())).fetchSemanticsNodes().isNotEmpty()
 
     private fun reading(test: DesktopComposeUiTest.() -> Unit) {
         val text = runBlocking { container.content.reading() }.texts.first { it.title == "La grenouille et le bœuf" }

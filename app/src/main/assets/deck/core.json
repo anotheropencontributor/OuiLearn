@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 63,
+ "version": 64,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -55911,7 +55911,7 @@
   {
    "id": "qc-aiguisoir",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "aiguisoir",
    "pos": "nom",
    "gender": "m",

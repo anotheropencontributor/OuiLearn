@@ -1,5 +1,5 @@
 {
- "version": 23,
+ "version": 24,
  "words": [
   {
    "id": "lx-penser-verb",
@@ -87,8 +87,8 @@
    "level": "A1"
   },
   {
-   "id": "lx-legume-noun",
-   "term": "légume",
+   "id": "lx-gris-adj",
+   "term": "gris",
    "level": "A1"
   },
   {
@@ -222,8 +222,8 @@
    "level": "B1"
   },
   {
-   "id": "lx-secouer-verb",
-   "term": "secouer",
+   "id": "lx-fumee-noun",
+   "term": "fumée",
    "level": "B1"
   },
   {
@@ -252,38 +252,38 @@
    "level": "B1"
   },
   {
-   "id": "lx-defaire-verb",
-   "term": "défaire",
+   "id": "lx-longueur-noun",
+   "term": "longueur",
    "level": "B1"
   },
   {
-   "id": "lx-delai-noun",
-   "term": "délai",
+   "id": "lx-tournoi-noun",
+   "term": "tournoi",
    "level": "B1"
   },
   {
-   "id": "lx-piqure-noun",
-   "term": "piqûre",
+   "id": "lx-colocataire-noun",
+   "term": "colocataire",
    "level": "B1"
   },
   {
-   "id": "lx-chomage-noun",
-   "term": "chômage",
+   "id": "lx-cueillir-verb",
+   "term": "cueillir",
    "level": "B1"
   },
   {
-   "id": "lx-inquietant-adj",
-   "term": "inquiétant",
+   "id": "lx-allume-adj",
+   "term": "allumé",
    "level": "B1"
   },
   {
-   "id": "lx-annuaire-noun",
-   "term": "annuaire",
+   "id": "lx-bavard-adj",
+   "term": "bavard",
    "level": "B1"
   },
   {
-   "id": "lx-couteux-adj",
-   "term": "coûteux",
+   "id": "lx-detendu-adj",
+   "term": "détendu",
    "level": "B1"
   },
   {
@@ -317,8 +317,8 @@
    "level": "B2"
   },
   {
-   "id": "lx-borne-noun",
-   "term": "borne",
+   "id": "lx-applaudissement-noun",
+   "term": "applaudissements",
    "level": "B2"
   },
   {
@@ -327,63 +327,63 @@
    "level": "B2"
   },
   {
-   "id": "lx-dirigeant-noun",
-   "term": "dirigeant",
+   "id": "lx-surgir-verb",
+   "term": "surgir",
    "level": "B2"
   },
   {
-   "id": "lx-cibler-verb",
-   "term": "cibler",
+   "id": "lx-paille-noun",
+   "term": "paille",
    "level": "B2"
   },
   {
-   "id": "lx-trafiquant-noun",
-   "term": "trafiquant",
+   "id": "lx-aime-adj",
+   "term": "aimé",
    "level": "B2"
   },
   {
-   "id": "lx-saignement-noun",
-   "term": "saignement",
+   "id": "lx-fosse-noun",
+   "term": "fosse",
    "level": "B2"
   },
   {
-   "id": "lx-sanglant-adj",
-   "term": "sanglant",
+   "id": "lx-replier-verb",
+   "term": "replier",
    "level": "B2"
   },
   {
-   "id": "lx-virage-noun",
-   "term": "virage",
+   "id": "lx-greffe-noun",
+   "term": "greffe",
    "level": "B2"
   },
   {
-   "id": "lx-rouvrir-verb",
-   "term": "rouvrir",
+   "id": "lx-carreau-noun",
+   "term": "carreau",
    "level": "B2"
   },
   {
-   "id": "lx-souler-verb",
-   "term": "soûler",
+   "id": "lx-poteau-noun",
+   "term": "poteau",
    "level": "B2"
   },
   {
-   "id": "lx-bidon-noun",
-   "term": "bidon",
+   "id": "lx-taquiner-verb",
+   "term": "taquiner",
    "level": "B2"
   },
   {
-   "id": "lx-deballer-verb",
-   "term": "déballer",
+   "id": "lx-contrebande-noun",
+   "term": "contrebande",
    "level": "B2"
   },
   {
-   "id": "lx-rabaisser-verb",
-   "term": "rabaisser",
+   "id": "lx-caoutchouc-noun",
+   "term": "caoutchouc",
    "level": "B2"
   },
   {
-   "id": "lx-manege-noun",
-   "term": "manège",
+   "id": "lx-etirer-verb",
+   "term": "étirer",
    "level": "B2"
   },
   {
@@ -412,13 +412,13 @@
    "level": "C1"
   },
   {
-   "id": "lx-sucette-noun",
-   "term": "sucette",
+   "id": "lx-ferraille-noun",
+   "term": "ferraille",
    "level": "C1"
   },
   {
-   "id": "lx-bouillie-noun",
-   "term": "bouillie",
+   "id": "lx-relache-noun",
+   "term": "relâche",
    "level": "C1"
   },
   {
@@ -427,38 +427,38 @@
    "level": "C1"
   },
   {
-   "id": "lx-assignation-noun",
-   "term": "assignation",
+   "id": "lx-bouillant-adj",
+   "term": "bouillant",
    "level": "C1"
   },
   {
-   "id": "lx-harceleur-noun",
-   "term": "harceleur",
+   "id": "lx-rasseoir-verb",
+   "term": "rasseoir",
    "level": "C1"
   },
   {
-   "id": "lx-affichage-noun",
-   "term": "affichage",
+   "id": "lx-moite-adj",
+   "term": "moite",
    "level": "C1"
   },
   {
-   "id": "lx-enflure-noun",
-   "term": "enflure",
+   "id": "lx-rabattre-verb",
+   "term": "rabattre",
    "level": "C1"
   },
   {
-   "id": "lx-loulou-noun",
-   "term": "loulou",
+   "id": "lx-justesse-noun",
+   "term": "justesse",
    "level": "C1"
   },
   {
-   "id": "lx-avancement-noun",
-   "term": "avancement",
+   "id": "lx-begayer-verb",
+   "term": "bégayer",
    "level": "C1"
   },
   {
-   "id": "lx-divertissant-adj",
-   "term": "divertissant",
+   "id": "lx-eclore-verb",
+   "term": "éclore",
    "level": "C1"
   },
   {
@@ -467,18 +467,18 @@
    "level": "C1"
   },
   {
-   "id": "lx-inexplique-adj",
-   "term": "inexpliqué",
+   "id": "lx-perimer-verb",
+   "term": "périmer",
    "level": "C1"
   },
   {
-   "id": "lx-penseur-noun",
-   "term": "penseur",
+   "id": "lx-rade-noun",
+   "term": "rade",
    "level": "C1"
   },
   {
-   "id": "lx-acculer-verb",
-   "term": "acculer",
+   "id": "lx-carlin-noun",
+   "term": "carlin",
    "level": "C1"
   },
   {
@@ -497,8 +497,8 @@
    "level": "C1"
   },
   {
-   "id": "lx-scintillant-adj",
-   "term": "scintillant",
+   "id": "lx-affaler-verb",
+   "term": "affaler",
    "level": "C1"
   },
   {
@@ -532,8 +532,8 @@
    "level": "C2"
   },
   {
-   "id": "lx-eclaircissement-noun",
-   "term": "éclaircissement",
+   "id": "lx-faiblement-adv",
+   "term": "faiblement",
    "level": "C2"
   },
   {
@@ -557,8 +557,8 @@
    "level": "C2"
   },
   {
-   "id": "lx-conque-noun",
-   "term": "conque",
+   "id": "lx-accalmie-noun",
+   "term": "accalmie",
    "level": "C2"
   },
   {

@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 70,
+ "version": 71,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Adapted from Lexique 4.15 (New, Pallier et al.; frequencies and genders) and from English and French Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen; glosses, examples, synonyms, and opposites), with corrections and additions by OuiLearn, among them many examples. See docs/LICENSING.md.",
  "entries": [
@@ -134659,7 +134659,7 @@
   {
    "id": "lx-dedans-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "dedans",
    "en": [
     "interior, inside (of an object)"
@@ -147311,7 +147311,7 @@
   {
    "id": "lx-previsible-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "prévisible",
    "en": [
     "foreseeable, predictable"
@@ -157098,7 +157098,7 @@
   {
    "id": "lx-parle-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "parlé",
    "en": [
     "spoken (la langue parlée)"
@@ -160205,7 +160205,7 @@
   {
    "id": "lx-glacial-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "glacial",
    "en": [
     "freezing, ice-cold",
@@ -160237,7 +160237,7 @@
   {
    "id": "lx-rassurant-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "rassurant",
    "en": [
     "reassuring"
@@ -161930,7 +161930,7 @@
   {
    "id": "lx-eteint-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "éteint",
    "en": [
     "off, out (light, fire)",
@@ -164360,7 +164360,7 @@
   {
    "id": "lx-agacant-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "agaçant",
    "en": [
     "annoying"
@@ -188240,7 +188240,7 @@
   {
    "id": "lx-klaxonner-verb",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "klaxonner",
    "en": [
     "to honk (sound a horn)"
@@ -189056,7 +189056,7 @@
   {
    "id": "lx-deboucher-verb",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "déboucher",
    "en": [
     "to unblock, to clear",
@@ -242669,7 +242669,7 @@
   {
    "id": "lx-bouche-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "bouché",
    "en": [
     "blocked, stuffy, clogged (nose, pipe, road)",
@@ -273031,7 +273031,7 @@
   {
    "id": "lx-joyeusement-adv",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "joyeusement",
    "en": [
     "joyfully, joyously"
@@ -354180,7 +354180,7 @@
   {
    "id": "lx-numeroter-verb",
    "type": "word",
-   "level": "C2",
+   "level": "B1",
    "term": "numéroter",
    "en": [
     "to number"
@@ -403433,7 +403433,7 @@
   {
    "id": "lx-auto-ecole-noun",
    "type": "word",
-   "level": "C2",
+   "level": "B2",
    "term": "auto-école",
    "en": [
     "driving school"

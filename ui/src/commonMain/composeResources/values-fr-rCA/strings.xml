@@ -43,7 +43,6 @@
     <string name="gender_ending_prompt">Cette terminaison est-elle masculine ou féminine?</string>
     <string name="gender_double_question">Quel genre donne ce sens?</string>
     <string name="gender_question">Masculin ou féminin?</string>
-    <string name="places_what">Que pratiquer?</string>
     <string name="places_how_many">Combien de questions?</string>
     <string name="places_question">Quel mot manque-t-il?</string>
     <string name="practice_situations">Que diriez-vous?</string>

@@ -1719,7 +1719,7 @@
     <string name="words_kind_noun">Devant un nom</string>
     <string name="words_kind_pronouns">Les pronoms</string>
     <string name="words_kind_joining">Pour relier deux parties d’une phrase</string>
-    <string name="words_kind_quality">Bon, bien et mieux</string>
+    <string name="words_kind_quality">Les adjectifs et les adverbes</string>
     <string name="words_mixed">%1$s groupes mélangés</string>
     <string name="words_all">Cocher tous les groupes</string>
     <string name="words_use_level">Reprendre les groupes recommandés pour le niveau %1$s</string>
@@ -1736,7 +1736,6 @@
     <string name="words_rule_of">La règle : %1$s</string>
     <string name="words_practise">S’entraîner sur ces mots</string>
     <string name="words_link">Petits mots : %1$s</string>
-    <string name="places_what">Que pratiquer ?</string>
     <string name="places_how_many">Combien de questions ?</string>
     <string name="places_round">Une série de 10</string>
     <string name="places_round_help">10 questions, avec votre score à la fin</string>

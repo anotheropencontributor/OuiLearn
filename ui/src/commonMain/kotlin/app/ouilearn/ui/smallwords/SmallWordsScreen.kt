@@ -129,7 +129,6 @@ import app.ouilearn.ui.res.places_rule_aux
 import app.ouilearn.ui.res.places_rule_en
 import app.ouilearn.ui.res.places_two_ways
 import app.ouilearn.ui.res.places_two_ways_body
-import app.ouilearn.ui.res.places_what
 import app.ouilearn.ui.res.small_words_title
 import app.ouilearn.ui.res.trainer_recommended
 import app.ouilearn.ui.res.words_all
@@ -279,7 +278,6 @@ private val BY_KIND = WordKind.entries.map { kind -> kind to WordGroup.entries.f
 @Composable
 private fun ColumnScope.Setup(practice: SmallWordsPractice, level: Level, onChoose: (SmallWordsPractice) -> Unit) {
     val groups = practice.groupsFor(level)
-    SetupTitle(stringResource(Res.string.places_what))
     BY_KIND.forEach { (kind, those) ->
         Text(stringResource(kind.title), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = Spacing.s).semantics { heading() })
         those.forEach { group ->

@@ -172,6 +172,9 @@ import org.jetbrains.compose.resources.stringResource
 
 private const val ROUND_SIZE = 10
 
+/** How many questions back a new round looks, so that they don't come again soon. */
+private const val REMEMBERED = 200
+
 /** A wrong answer comes back this many questions later, once. */
 private const val COME_BACK_AFTER = 3
 
@@ -211,12 +214,13 @@ fun SmallWordsDrillScreen(
     }
 
     val rounds = rememberRounds()
-    var last by rememberSaveable { mutableStateOf("") }
+    // The questions of the rounds so far, latest at the end.
+    var asked by rememberSaveable { mutableStateOf("") }
     val first = if (trainer == null || level == null) null else {
         val choices = remember(given) { given.ifEmpty { practice.groupsFor(level).map(::WordChoice) } }
         // Picked once and kept by key, so that a rotation or another level doesn't change the round.
         val keys = rememberSaveable(rounds.number) {
-            rounds.only.ifEmpty { trainer.round(choices, level, ROUND_SIZE, Random.Default, last.split("\n").toSet()).map { it.key } }.joinToString("\n")
+            rounds.only.ifEmpty { trainer.round(choices, level, ROUND_SIZE, Random.Default, asked.split("\n")).map { it.key } }.joinToString("\n")
         }
         remember(keys, trainer) { trainer.questions(keys.split("\n"), given) }
     }
@@ -225,7 +229,8 @@ fun SmallWordsDrillScreen(
     val notePage = notePages(trainer)
     val held = first?.let { rememberRound(rounds.number, it.size, COME_BACK_AFTER) }
     fun again() {
-        last = first.orEmpty().joinToString("\n") { it.key }
+        val now = first.orEmpty().map { it.key }
+        asked = ((asked.split("\n") - now.toSet()) + now).takeLast(REMEMBERED).joinToString("\n")
         rounds.again()
     }
     // Chosen on the question itself, for the rest of the round.
@@ -472,7 +477,7 @@ private fun Question(
                     FrenchText(filledSentence(question, shown), ExampleStyle.copy(fontFamily = LocalCardFont.current), answered = true)
                     Text(why, style = MaterialTheme.typography.bodyMedium)
                     // Beside why the right word fits, what the other one is for.
-                    val other = picked?.takeIf { !good }?.let { word -> question.choices.firstOrNull { it.equals(word, ignoreCase = true) } }?.let(about)
+                    val other = picked?.takeIf { !good }?.let { word -> question.choice(word) }?.let(about)
                     if (other != null) Text(said(other), style = MaterialTheme.typography.bodyMedium)
                     val others = (listOf(question.answer) + question.also) - shown
                     if (others.isNotEmpty()) {

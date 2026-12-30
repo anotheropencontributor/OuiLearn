@@ -38,6 +38,11 @@ class SmallWordsTest {
     private val written = WordGroup.entries.filterNot { it.countries }
 
     private fun all(group: WordGroup) = words.pool(WordChoice(group), Level.C2)
+    private fun levelOf(question: SmallWordQuestion) = when (question) {
+        is SmallWordQuestion.OfCountry -> question.place.place.level
+        is SmallWordQuestion.OfSentence -> question.row.level
+        is SmallWordQuestion.ToOrder -> question.row.level
+    }
     private fun gaps() = written.flatMap(::all).filterIsInstance<SmallWordQuestion.Gap>()
     private fun gap(sentence: String) = gaps().first { it.text == sentence }
 
@@ -91,6 +96,10 @@ class SmallWordsTest {
             assertEquals(Lessons.tiles(question.exercise).sorted(), Lessons.tiles(question.exercise.copy(answer = other)).sorted(), other)
         }
         assertTrue(orders.count { it.row.also.isNotEmpty() } > 30)
+        for (question in orders) repeat(50) { seed ->
+            val shown = Lessons.shuffledTiles(question.exercise, Random(seed)).take(Lessons.tiles(question.exercise).size)
+            assertFalse(Lessons.checkTiles(question.exercise, shown), question.sentence)
+        }
     }
 
     @Test
@@ -145,9 +154,32 @@ class SmallWordsTest {
     @Test
     fun theNextRoundAsksOtherQuestions() {
         for (group in WordGroup.entries) {
-            val first = words.round(listOf(WordChoice(group)), Level.C2, 10, Random(1)).map { it.key }.toSet()
-            val next = words.round(listOf(WordChoice(group)), Level.C2, 10, Random(2), last = first).map { it.key }
+            val first = words.round(listOf(WordChoice(group)), Level.C2, 10, Random(1)).map { it.key }
+            val next = words.round(listOf(WordChoice(group)), Level.C2, 10, Random(2), asked = first).map { it.key }
             assertTrue(next.none { it in first }, group.id)
+        }
+    }
+
+    /** The groups go up to C1, so at C2 the hardest there is counts as the learner's level. */
+    @Test
+    fun theFirstRoundIsMostlyOfTheLevel() {
+        for (level in Level.entries) {
+            val choices = WordGroup.startingAt(level).map(::WordChoice)
+            val levels = (1..50).flatMap { words.round(choices, level, 10, Random(it)) }.map(::levelOf)
+            assertTrue(levels.count { it == minOf(level, Level.C1) } > levels.size * 0.6, "$level ${levels.groupingBy { it }.eachCount()}")
+        }
+    }
+
+    @Test
+    fun aGroupIsGoneThroughBeforeAQuestionComesAgain() {
+        for (group in WordGroup.entries) {
+            val size = words.pool(WordChoice(group), Level.C1).size
+            var asked = emptyList<String>()
+            for (seed in 1..size / 20) {
+                val round = words.round(listOf(WordChoice(group)), Level.C1, 10, Random(seed), asked).map { it.key }
+                assertTrue(round.none { it in asked }, "${group.id} $seed")
+                asked = asked + round
+            }
         }
     }
 
@@ -232,6 +264,14 @@ class SmallWordsTest {
             for (wrong in question.choices.filterNot(question::accepts)) assertEquals(DrillResult.Wrong, question.check(wrong), "${question.text} $wrong")
             assertNull(question.check("parce"), question.text)
         }
+    }
+
+    /** A phone's keyboard writes a curly apostrophe, and the note on the word picked has to be found all the same. */
+    @Test
+    fun aTypedWordIsFoundAmongTheChoices() {
+        val question = gaps().first { "l'" in it.choices }
+        assertEquals("l'", question.choice(" L’ "))
+        assertNull(question.choice("bonjour"))
     }
 
     @Test

@@ -316,7 +316,8 @@ private fun Missed(missed: MissedSentence, onListen: (String) -> Unit, modifier:
     NotePanel(french = { Text(missed.french) }, modifier = modifier, onListen = missed.spoken?.let { { onListen(it) } }, pin = pin(missed)) {
         missed.reason?.let { Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant) }
         val answer = @Composable {
-            Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+            // Two lines are as tall as the button, and would lose the room it gives up.
+            Column(Modifier.padding(vertical = if (missed.onRule == null) 0.dp else BUTTON_ROOM), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                 Text(
                     if (missed.answered == null) stringResource(Res.string.asked_for_answer) else stringResource(Res.string.mistakes_you_answered, missed.answered),
                     style = MaterialTheme.typography.bodySmall,
@@ -335,7 +336,7 @@ private fun Missed(missed: MissedSentence, onListen: (String) -> Unit, modifier:
                 end = { TextButton(onClick = open, contentPadding = PaddingValues(horizontal = Spacing.s), modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.mistake_rule)) } },
                 // The room over and under the words of a button counts as the panel's own.
                 modifier = Modifier.fillMaxWidth().bleedDown(BUTTON_ROOM),
-                under = 0.dp,
+                under = -BUTTON_ROOM,
                 oneLine = true,
                 reach = Spacing.s,
                 main = answer,

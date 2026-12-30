@@ -347,7 +347,7 @@ enum class FeatureInfo(
     Culture(Res.string.culture_title, Res.string.info_culture_body, listOf(InfoSetting.MarkWords), listOf(InfoSlider.SpeechRate)),
     EasierWords(Res.string.info_easier_title, Res.string.info_easier_body, listOf(InfoSetting.MixEasier)),
     Mistakes(Res.string.info_mistakes_title, Res.string.info_mistakes_body, listOf(InfoSetting.StrictAccents, InfoSetting.SoundEffects)),
-    SmallWords(Res.string.info_small_words_title, Res.string.info_small_words_body, listOf(InfoSetting.SoundEffects)),
+    SmallWords(Res.string.info_small_words_title, Res.string.info_small_words_body, listOf(InfoSetting.StrictAccents, InfoSetting.SoundEffects)),
     Gender(Res.string.info_gender_title, Res.string.info_gender_body, listOf(InfoSetting.GenderAdvancedExceptions, InfoSetting.SoundEffects, InfoSetting.OtherRegion)),
     Topics(Res.string.info_topics_title, Res.string.info_topics_body, listOf(InfoSetting.TopicPracticeCounts, InfoSetting.OtherRegion)),
     Conjugation(Res.string.info_conj_title, Res.string.info_conj_body, listOf(InfoSetting.StrictAccents, InfoSetting.SoundEffects)),

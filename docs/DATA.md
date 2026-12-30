@@ -443,7 +443,7 @@ The database and settings store the Kotlin names of these enums, and backups sto
 | The learner's own texts (`free_notes.text`, backups, and shared messages) | `OuiLearn-text:1:` and `:end` around a message, and the words before the strokes: `title`, `title in English`, `level`, `from`, `fr`, and `en` (`OwnTextForm`). `OwnTextFormTest` pins them |
 | Routine items and goals (the `routine` and `saved_routines` settings, backups) | The names of `RoutineKind` and `GoalKind`, such as `LeOuLa`, `StreakDays`, and, from 2.3.0, `Culture` and `SmallWords`. From 2.0.0 an item can also have `of` (a `VerbTense`, an ID, or from 2.3.0 a `WordGroup.id` for the kind `SmallWords`), `days`, `again` (a lesson or text to do once more), and `from` (the epoch day a lesson or text is asked for), and the routine a `name`. From 2.0.0-beta.2 it can also have `course` and `week`. Earlier versions skip those, and leave out items and goals of a kind they don't know |
 | Practice choices kept on the device, and what Today offers to continue | The names of `ConjugationMode`, `TranslationDirection`, `VerbTense`, `PhraseKind`, `PhraseExercise`, `GenderPractice`, and `ActivityKind`, and `WordGroup.id` |
-| Trainers in `trainer_results` (settings, backups) | The names of `Trainer`: `Conjugation`, `Gender`, `Expressions`, `Constructions`, `LinkingWords`, and `Mistakes` |
+| Trainers in `trainer_results` (settings, backups) | The names of `Trainer`: `Conjugation`, `Gender`, `Expressions`, `Constructions`, `LinkingWords`, `Mistakes`, and, from 2.3.0, `SmallWords` |
 
 To rename one anyway, keep reading the old name, and convert stored rows with a database migration.
 

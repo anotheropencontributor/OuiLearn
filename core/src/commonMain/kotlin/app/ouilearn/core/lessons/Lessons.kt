@@ -256,13 +256,14 @@ object Lessons {
         return out
     }
 
-    /** The tiles in a random order that is never the right one, plus any distractors. */
+    /** The tiles in a random order that is never a right one, plus any distractors. */
     fun shuffledTiles(exercise: Exercise, random: Random): List<String> {
         val tiles = tiles(exercise)
         val all = tiles + exercise.extra
         if (tiles.isEmpty() || all.toSet().size < 2) return all
         var shuffled: List<String>
-        do shuffled = all.shuffled(random) while (shuffled.take(tiles.size) == tiles)
+        var tries = 0
+        do shuffled = all.shuffled(random) while (shuffled.take(tiles.size) == tiles || (checkTiles(exercise, shuffled.take(tiles.size)) && ++tries < 20))
         return shuffled
     }
 

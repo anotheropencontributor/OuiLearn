@@ -97,7 +97,7 @@ class PlaceTrainerTest {
         repeat(200) { seed ->
             for (level in Level.entries) {
                 val round = PlaceTrainer.round(places, level, going = true, 10, Random(seed))
-                assertEquals(10, round.map { it.place.id }.toSet().size)
+                assertEquals(10, round.map { it.place.id }.size)
                 assertTrue(round.all { it.place.level <= maxOf(level, Level.A2) && it.going })
                 val words = round.map { it.answer }.toSet()
                 assertTrue(PlaceWord.En in words && PlaceWord.Au in words && PlaceWord.Aux in words, "$level $words")
@@ -105,6 +105,12 @@ class PlaceTrainerTest {
                 assertTrue(round.count { it.answer == PlaceWord.En } <= 6, "$level ${round.map { it.sentence() }}")
             }
         }
+    }
+
+    @Test
+    fun aboveTheHardestPlacesTheHardestAreAsked() {
+        fun hard(level: Level) = (1..50).sumOf { seed -> PlaceTrainer.round(places, level, going = true, 10, Random(seed)).count { it.place.level == places.maxOf { place -> place.level } } }
+        assertTrue(hard(Level.C2) > hard(Level.B1) && hard(Level.C2) > 150, "${hard(Level.C2)}")
     }
 
     @Test
@@ -116,8 +122,8 @@ class PlaceTrainerTest {
     fun theNextRoundAsksAboutOtherPlacesWhereThereAreSome() {
         repeat(50) { seed ->
             val random = Random(seed)
-            val first = PlaceTrainer.round(places, Level.B2, going = true, 10, random).map { it.place.id }.toSet()
-            val next = PlaceTrainer.round(places, Level.B2, going = true, 10, random, last = first).map { it.place.id }
+            val first = PlaceTrainer.round(places, Level.B2, going = true, 10, random).map { it.place.id }
+            val next = PlaceTrainer.round(places, Level.B2, going = true, 10, random, asked = first).map { it.place.id }
             assertTrue(next.none { it in first })
         }
     }

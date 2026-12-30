@@ -187,6 +187,12 @@ sealed interface SmallWordQuestion {
             return result.takeIf { known.any { AnswerChecker.normalize(it, accents = false) == letters } }
         }
 
+        /** The one of the [choices] that was [typed], as it is written there, or null for another word. */
+        fun choice(typed: String): String? {
+            fun letters(text: String, accents: Boolean) = AnswerChecker.normalize(text, accents = accents)
+            return choices.firstOrNull { letters(it, true) == letters(typed, true) } ?: choices.firstOrNull { letters(it, false) == letters(typed, false) }
+        }
+
         /** The right answer that [typed] stands for, as it is written in the sentence: « du » for "Du ", « où » for "ou". */
         fun meant(typed: String): String {
             fun letters(text: String, accents: Boolean) = AnswerChecker.normalize(text, accents = accents)
@@ -283,14 +289,15 @@ class SmallWords(private val file: SmallWordsFile, private val places: List<Plac
 
     /**
      * A round of [size] questions, spread evenly over [choices]. In each group every answer gets its turn,
-     * so that a common one doesn't crowd out the rest, and half of the questions are of the learner's own
-     * [level] where there are enough. The questions in [last], the round before, wait until there are no
-     * others.
+     * so that a common one doesn't crowd out the rest. Its first question is of the learner's own [level], or of
+     * the hardest there is below it, and an answer with none of those comes in between. So a round of several
+     * groups is mostly of their level, and one group alone goes over easier ones too. The questions in [asked],
+     * those of the rounds before with the latest at the end, wait until there are no others, and come again in that order.
      */
-    fun round(choices: List<WordChoice>, level: Level, size: Int, random: Random, last: Set<String> = emptySet()): List<SmallWordQuestion> {
+    fun round(choices: List<WordChoice>, level: Level, size: Int, random: Random, asked: List<String> = emptyList()): List<SmallWordQuestion> {
         val groups = choices.distinctBy { it.group }.shuffled(random)
         if (groups.isEmpty()) return emptyList()
-        val picked = groups.map { choice -> pick(choice, level, size, random, last) }
+        val picked = groups.map { choice -> pick(choice, level, size, random, asked) }
         // One from each group in turn, which also fills a round where a group has fewer than its share.
         // « Je vais en Italie » and « Mon cousin vient d’Italie » don't stand in one round.
         return (0 until size).flatMap { i -> picked.mapNotNull { it.getOrNull(i) } }
@@ -299,21 +306,28 @@ class SmallWords(private val file: SmallWordsFile, private val places: List<Plac
     }
 
     /** Up to [size] questions of one group, the ones to ask first at the front. */
-    private fun pick(choice: WordChoice, level: Level, size: Int, random: Random, last: Set<String>): List<SmallWordQuestion> {
+    private fun pick(choice: WordChoice, level: Level, size: Int, random: Random, asked: List<String>): List<SmallWordQuestion> {
         if (choice.group.countries) {
-            val before = last.filter { WordGroup.of(it.substringBefore(':'))?.countries == true }.mapTo(HashSet()) { it.split(':')[1] }
+            val before = asked.filter { WordGroup.of(it.substringBefore(':'))?.countries == true }.map { it.split(':')[1] }
             return PlaceTrainer.round(places, level, choice.group == WordGroup.CountriesIn, size, random, before).map(SmallWordQuestion::OfCountry)
         }
         // A lesson above the learner's level can teach a part that has little or nothing to ask up to it.
         val pool = Level.entries.asSequence().filter { it >= level }.map { pool(choice, it) }.firstOrNull { choice.only.isEmpty() || it.size >= size } ?: pool(choice, Level.entries.last())
-        val answers = pool.groupBy(::turnOf).values.shuffled(random).map { same ->
-            val (own, others) = same.shuffled(random).partition { levelOf(it) == level }
-            val mixed = (0 until maxOf(own.size, others.size)).flatMap { i -> listOfNotNull(own.getOrNull(i), others.getOrNull(i)) }
-            mixed.sortedBy { it.key in last }
-        }
+        val own = minOf(level, pool.maxOfOrNull(::levelOf) ?: level)
+        // Where each question stands among those asked, and -1 for one that hasn't been.
+        val turns = asked.withIndex().associate { (at, key) -> key to at }
+        fun wait(question: SmallWordQuestion) = turns[question.key] ?: -1
+        val (atLevel, below) = pool.groupBy(::turnOf).values.shuffled(random).map { same ->
+            val (hard, others) = same.shuffled(random).partition { levelOf(it) == own }
+            alternate(hard, others).sortedBy(::wait)
+        }.partition { same -> same.any { levelOf(it) == own } }
+        val answers = alternate(atLevel, below)
         val inTurn = (0 until (answers.maxOfOrNull { it.size } ?: 0)).flatMap { i -> answers.mapNotNull { it.getOrNull(i) } }
-        return inTurn.sortedBy { it.key in last }.take(size)
+        return inTurn.sortedBy(::wait).take(size)
     }
+
+    private fun <T> alternate(first: List<T>, second: List<T>): List<T> =
+        (0 until maxOf(first.size, second.size)).flatMap { i -> listOfNotNull(first.getOrNull(i), second.getOrNull(i)) }
 
     /** What takes turns in a group: the answers, or for the order of pronouns the rules. */
     private fun turnOf(question: SmallWordQuestion): String = when (question) {

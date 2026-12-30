@@ -18,9 +18,11 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.DesktopComposeUiTest
@@ -38,6 +40,11 @@ import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.requestFocus
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.places.Place
@@ -51,11 +58,13 @@ import app.ouilearn.core.smallwords.WordGroup
 import app.ouilearn.data.SmallWordsPractice
 import app.ouilearn.data.Trainer
 import app.ouilearn.data.TrainerResult
+import app.ouilearn.ui.components.FrenchText
 import app.ouilearn.ui.components.KeyHandlers
 import app.ouilearn.ui.components.LocalKeyHandlers
 import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.PageKeys
+import app.ouilearn.ui.components.TapWords
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.notes.OpenNotes
 import app.ouilearn.ui.smallwords.SmallWordsDrillScreen
@@ -113,6 +122,10 @@ class SmallWordsPagesTest : RoundTests() {
             assertEquals(9, container.activityProgress.totals.value.smallWordsRight)
             val result = runBlocking { withTimeout(10_000) { container.settings.settings.first { Trainer.SmallWords in it.trainerResults } } }.trainerResults[Trainer.SmallWords]
             assertEquals(9 to 10, result?.let { it.right to it.asked })
+            // With the button of the rule beside them, the two lines on the answer once ran into the reason above.
+            val lines = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.Text), useUnmergedTree = true).fetchSemanticsNodes()
+            val answered = lines.first { node -> node.config[SemanticsProperties.Text].any { it.text.startsWith("You answered:") } }
+            assertTrue(lines.none { it.id != answered.id && it.boundsInRoot.overlaps(answered.boundsInRoot) }, "${texts()}")
             // What was missed can be kept in My notes.
             onNodeWithContentDescription("Keep in My notes").performClick()
             waitUntil(timeoutMillis = 10_000) { onAllNodesWithContentDescription("Take out of My notes").fetchSemanticsNodes().isNotEmpty() }
@@ -171,6 +184,49 @@ class SmallWordsPagesTest : RoundTests() {
             waitForIdle()
             assertTrue(shows("Type the answers instead") && onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isEmpty(), "${texts()}")
         }
+    }
+
+    /** « Est en retard » is one phrase to tap, and one stop for the keyboard, also where only « en » stands out. */
+    @Test
+    fun aWordPartlyInColourIsOneLink() {
+        val sentence = buildAnnotatedString {
+            append("Il est ")
+            withStyle(SpanStyle(Color.Red)) { append("en") }
+            append(" retard.")
+        }
+        play({ TapWords({}, {}, {}) { FrenchText(sentence, TextStyle.Default, answered = true) } }) {
+            var links = emptyList<String>()
+            waitUntil(timeoutMillis = 60_000) {
+                val layouts = ArrayList<TextLayoutResult>()
+                onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult)).fetchSemanticsNodes()
+                    .forEach { it.config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts) }
+                links = layouts.map { it.layoutInput.text }.flatMap { text -> text.getLinkAnnotations(0, text.length).map { text.substring(it.start, it.end) } }
+                links.isNotEmpty()
+            }
+            assertEquals(listOf("Il", "est en retard"), links)
+        }
+    }
+
+    @Test
+    fun severalRoundsAskEachQuestionOnce() {
+        runBlocking { container.settings.update { it.copy(startLevel = Level.C1) } }
+        val questions = written("lequel")
+        val asked = ArrayList<String>()
+        play({ Drill("lequel") }) {
+            repeat(3) {
+                repeat(10) {
+                    waitUntil(timeoutMillis = 60_000) { texts().any { it in questions } }
+                    val text = texts().first { it in questions }
+                    asked += text
+                    type((questions.getValue(text) as SmallWordQuestion.Gap).answer)
+                    press("Next")
+                    waitForIdle()
+                }
+                press("Another round")
+                waitForIdle()
+            }
+        }
+        assertEquals(30, asked.toSet().size)
     }
 
     @Test

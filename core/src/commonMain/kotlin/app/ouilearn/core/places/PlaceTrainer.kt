@@ -136,15 +136,17 @@ object PlaceTrainer {
     /**
      * A round of [size] questions, each about another place: [going] to it, or coming from it. En would be right for most of them if they
      * were drawn at random, so each reason gets its share, and half of a share comes from the
-     * learner's own [level] when there are enough. The places in [last], the round before, wait until
-     * there are no others.
+     * learner's own [level] when there are enough, or from the hardest there is below it. The places in [asked], those
+     * of the rounds before with the latest at the end, wait until there are no others.
      */
-    fun round(places: List<Place>, level: Level, going: Boolean, size: Int, random: Random, last: Set<String> = emptySet()): List<PlaceQuestion> {
-        val pool = pool(places, level).shuffled(random).sortedBy { it.id in last }
+    fun round(places: List<Place>, level: Level, going: Boolean, size: Int, random: Random, asked: List<String> = emptyList()): List<PlaceQuestion> {
+        val turns = asked.withIndex().associate { (at, id) -> id to at }
+        val pool = pool(places, level).shuffled(random).sortedBy { turns[it.id] ?: -1 }
+        val hardest = minOf(level, pool.maxOfOrNull { it.level } ?: level)
         val picked = LinkedHashSet<Place>()
         fun take(from: List<Place>, count: Int) {
             val left = from.filter { it !in picked }
-            val own = left.filter { it.level == level && it.id !in last }.take((count + 1) / 2)
+            val own = left.filter { it.level == hardest && it.id !in turns }.take((count + 1) / 2)
             picked += (own + (left - own.toSet())).take(count)
         }
         SHARES.forEach { (reasons, share) -> take(pool.filter { reason(it) in reasons }, share * size / 10) }

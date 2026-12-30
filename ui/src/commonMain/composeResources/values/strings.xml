@@ -1695,7 +1695,7 @@
     <string name="words_kind_noun">Before a noun</string>
     <string name="words_kind_pronouns">Pronouns</string>
     <string name="words_kind_joining">Joining two parts of a sentence</string>
-    <string name="words_kind_quality">Good, well, and better</string>
+    <string name="words_kind_quality">Adjectives and adverbs</string>
     <string name="words_mixed">%1$s groups, mixed</string>
     <string name="words_all">Tick all the groups</string>
     <string name="words_use_level">Use the groups recommended for %1$s</string>
@@ -1712,7 +1712,6 @@
     <string name="words_rule_of">How %1$s works</string>
     <string name="words_practise">Practise these words</string>
     <string name="words_link">Small words: %1$s</string>
-    <string name="places_what">What to practise</string>
     <string name="places_how_many">How many questions</string>
     <string name="places_round">A round of 10</string>
     <string name="places_round_help">10 questions, with your score at the end</string>

@@ -127,7 +127,7 @@ A routine is a plan for the week. Each step says what to practise, how much, and
 
 If your class has other homework, keep the amounts low. A new step starts on every day, at an amount meant for someone learning alone, so choose two or three days. For verbs and small words the amount is right answers, not questions, and 5 is enough for a group that is new. Students set the number of new cards a day themselves: suggest **Light** in setup, which is 8.
 
-1. Open your routine from Today or Progress, and choose **Change**, then **New routine**. The one you had stays in **My routines**, which keeps up to 20.
+1. Open your routine from Today or Progress, and choose **Change**, then **New routine**. The one you had stays in **My routines**, which keeps up to 20. If you are using a week of a course, that goes on beside the new one.
 2. Choose **Add a step** for each thing you want. A lesson or a text can wait for a day, so it comes up on the Thursday you want it read. **Open the lesson** and **Open the text** let you look at it first.
 3. To name the routine, choose **Rename** in the menu at the top (⋮).
 4. Choose **Share this routine**, and send the message the way you usually write to your students. On a computer, choose **Copy the message** first.
@@ -226,7 +226,7 @@ Week 1's date is the start of the routine, and every page that shows the routine
 | After the last week | **Ended Sunday 4 April**. They can still use the weeks, or choose **From week 1, at my own pace** |
 | The routine has no dates | **No start date**. They go from week to week at their own pace |
 
-Students who paste it early can use week 1 at once, or choose **Save for later**. If they have a routine with steps, the button asks whether to use yours beside it or instead of it. On the first day, Today then says that yours starts, with **Use week 1** and **Not now**. It says so until they choose, or until the last week is over, and always names the week your class is in. Nothing changes by itself, and after **Not now** the routine stays in **My routines**. Someone who has turned routines off isn't told.
+Students who paste it early can use week 1 at once, or choose **Save for later**. If they have a routine with steps, they choose between using yours beside it and using it instead. On the first day, Today then says that yours starts, with **Use week 1** and **Not now**. It says so until they choose, or until the last week is over, and always names the week your class is in. Nothing changes by itself, and after **Not now** the routine stays in **My routines**. Someone who has turned routines off isn't told.
 
 ### One schedule, or each at their own pace
 

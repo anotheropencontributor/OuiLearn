@@ -31,7 +31,7 @@ This version adds more than 400 cards and brings new cards in an order put toget
 ### Countries and places
 
 - **Countries and nationalities** is a new topic. Every country has a card, with « en », « au », « aux », or « à », its nationality, and plain examples: « Mon cousin vient du Sénégal. », « Ma cousine habite au Sénégal. » The countries that had a card keep it.
-- The topic leads to its lessons and to the common mistake on « en », « au », and « à », which has three more questions. The countries were in **Travel and transport**, and the nationalities in **Introducing yourself and others**.
+- The topic leads to its lessons and to the common mistake on « en », « au », and « à », which has five more questions. The countries were in **Travel and transport**, and the nationalities in **Introducing yourself and others**.
 - A nationality comes at the level of its country, so « néerlandais » and « vietnamien » come earlier.
 - **Places in France and Québec** is a new topic too, with 76 cities, regions, islands, rivers, mountains, and landmarks, half in France and half in Québec. The cards teach the article, if there is one, and « à », « en », « dans », or « sur »: « au Havre », « en Bretagne », « dans les Laurentides », « sur la Côte-Nord ». They give the word for the people as well, such as « malouin » for Saint-Malo and « trifluvien » for Trois-Rivières.
 - You learn the cards for places only if you put the topic in focus or practise it.
@@ -64,7 +64,7 @@ This version adds more than 400 cards and brings new cards in an order put toget
 ### Learn
 
 - The sections are now in the order **Practice**, **Lessons**, **Reading**, and Learn opens on **Practice** the first time. After that it opens on the section you left it on, also when you've closed the app in between.
-- **Practice** shows its exercises as tiles, with how much you've practised in each, or a few examples until you have. A card above them has the next one to do, and the search is there too, as in the other two sections. In a wide window they stand in groups, with three texts at your level to listen to.
+- **Practice** shows its exercises as tiles, with how much you've practised in each, or a few examples until you have. A card above them, **Next practice**, has the one to do next, and the search is there too, as in the other two sections. In a wide window they stand in groups, with three texts at your level to listen to.
 - At A1, the lessons **More verbs in the présent** and **Talk about the weather** come earlier, closer to when their words come up in your cards. Lessons you've done stay done, and routines keep their lessons.
 
 ### Small words
@@ -72,7 +72,7 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - **Small words**, in **Practice**, is a new trainer for the words that hold a sentence together: « en » or « au » with a country, « du » or « de », « y » or « en », « qui » or « que », « ce » and « cet », « lequel », « bon » or « bien », « tout » and « tous », and others. It has 16 groups with 1,700+ questions, and each answer comes with its reason. After a wrong one, the page also says what the word you picked is for.
 - The order of pronouns is one of the groups, also in commands: « Donne-le-moi. », « Vas-y. » You build the sentence from tiles, and each hyphen is one of them.
 - Four groups that matter at your level are ticked at first. Tick others to mix them, or all of them, or start one alone. You pick the word from a list up to A2, and type it from B1. **Change** has both.
-- Lessons, grammar points, and common mistakes lead to the group they are about, and sentences you missed can be pinned to **My notes** at the end of a round.
+- Lessons, grammar points, common mistakes, and the pages of countries and small words lead to the group they are about, and sentences you missed can be pinned to **My notes** at the end of a round.
 - It can be a tile on Today or a step of your routine, with one group or any. The plan for the first two weeks has some at A2, and there is a ready-made routine with it. A device with an earlier version leaves such a step out of a routine you share.
 
 ### Other practice
@@ -88,7 +88,7 @@ This version adds more than 400 cards and brings new cards in an order put toget
 
 - **Reading** has a **Culture** bar. It opens to a short piece about life in France or Québec, or about the books, films, songs, and shows people grew up with, and a joke. **See all** has 36 pieces from A1 to B2, such as the apéro, the sugar shack, *Astérix*, and *Passe-Partout*, and 40 jokes and tongue twisters with what makes them funny.
 - A routine can ask for a text about culture, any or one you choose. **Three texts a week** and the plan for the first two weeks have some too. The routine you have doesn't change.
-- **Culture** can be a tile on Today. Add it there, or with **Add to Today** on the page.
+- **Culture** can be a tile on Today. Add it there, or with **Add to Today** on the page. A text about culture and the topic **Arts and culture** lead to the page too.
 
 ### Browse
 

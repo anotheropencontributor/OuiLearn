@@ -1,5 +1,5 @@
 {
- "version": 25,
+ "version": 26,
  "lessons": [
   {
    "id": "a1-greetings",
@@ -11379,6 +11379,9 @@
     "a2-object-pronouns"
    ],
    "practice": {
+    "small_words": [
+     "dans-en/later/takes/since/over/planned"
+    ],
     "topics": [
      "dates"
     ]

@@ -80,6 +80,7 @@ SMALL_WORDS = {
     "a2-compare": ["bon-bien/best/better/worse"],
     "a2-adverbs": ["bon-bien/good/well/bad/badly"],
     "a2-tout": ["tout"],
+    "a2-how-long": ["dans-en/later/takes/since/over/planned"],
     "b1-y-en": ["y-en"],
     "a2-relatives": ["qui-que/qui/que/où"],
     "b1-cest-il-est": ["ce-cet/noun/job/person/clock"],

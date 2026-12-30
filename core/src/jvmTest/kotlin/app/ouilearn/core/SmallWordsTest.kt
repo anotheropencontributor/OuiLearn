@@ -82,7 +82,10 @@ class SmallWordsTest {
 
     @Test
     fun aWrongWordSaysWhatItIsFor() {
+        fun about(sentence: String, word: String) = words.aboutPicked(gap(sentence), word)?.en
         assertEquals("Lui stands for à and one person: parler à Paul, je lui parle.", gaps().first { it.group == WordGroup.LeLui && it.answer == "le" }.let { words.aboutPicked(it, "lui")?.en })
+        // Dans is about time in one of these and about places in the other.
+        assertTrue("two hours" !in about("Elle habite ___ ville.", "dans").orEmpty() && "happen" in about("On va à Lyon ___ deux heures.", "dans").orEmpty())
         // An elided word has the note of the whole one.
         assertTrue(gaps().first { it.group == WordGroup.MeTeSe && "t'" in it.choices && it.answer == "s'" }.let { words.aboutPicked(it, "t'") }?.en.orEmpty().startsWith("Te goes"))
         val places = PlaceTrainer.parse(File(dir, "places.json").readText()).places

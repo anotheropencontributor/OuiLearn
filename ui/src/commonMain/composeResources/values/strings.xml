@@ -1682,6 +1682,9 @@
     <string name="words_tout">Tout, tous, toutes</string>
     <string name="words_tout_help">All, every, and everything: toute la nuit, tous les jours</string>
     <string name="words_tout_rule">Tout agrees with its noun: tout le gâteau, toute la nuit, tous les jours, toutes les deux heures. The s of tous is silent there, and in tous les deux. You say it when tous stands alone for people or things: ils sont tous là. Tout on its own means “everything”: j’ai tout compris. It can also mean “very” or “all”, and then agrees only before a feminine word that starts with a consonant sound: toute seule, but tout étonnée.</string>
+    <string name="words_dans_en">Dans or en</string>
+    <string name="words_dans_en_help">Time, places, and transport: dans une heure, en ville</string>
+    <string name="words_dans_en_rule">For time, dans is when something will happen, and en is how long it takes: dans une heure, en une heure. Depuis is for what is still going on, pendant for a time that has its end, and pour for a length planned ahead. For places and transport, en stands right before the noun, and dans before an article or another small word: en ville, en train, but dans la rue, dans mon sac.</string>
     <string name="words_lequel">Lequel</string>
     <string name="words_lequel_help">Which one: lequel, avec laquelle, auquel, duquel</string>
     <string name="words_lequel_rule">It agrees with the noun it stands for: lequel, laquelle, lesquels, lesquelles. À and de join it, except before laquelle: auquel, auxquelles, duquel, desquels, but à laquelle and de laquelle.</string>

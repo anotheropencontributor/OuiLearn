@@ -1706,6 +1706,9 @@
     <string name="words_tout">Tout, tous, toutes</string>
     <string name="words_tout_help">Toute la nuit, tous les jours, ils sont tous là</string>
     <string name="words_tout_rule">Tout s’accorde avec son nom : tout le gâteau, toute la nuit, tous les jours, toutes les deux heures. Le s de tous ne s’entend pas dans ce cas, ni dans tous les deux. Il se prononce quand tous représente à lui seul des personnes ou des choses : ils sont tous là. Employé seul, tout désigne l’ensemble des choses : j’ai tout compris. Il peut aussi vouloir dire « très » ; il ne s’accorde alors que devant un mot féminin qui commence par un son de consonne : toute seule, mais tout étonnée.</string>
+    <string name="words_dans_en">Dans ou en</string>
+    <string name="words_dans_en_help">Dans une heure, en une heure, en ville, dans la rue</string>
+    <string name="words_dans_en_rule">Pour le temps, dans dit quand une chose arrivera, et en combien de temps elle prend : dans une heure, en une heure. Depuis s’emploie pour ce qui dure encore, pendant pour une période qui a une fin et pour quand la durée est prévue d’avance. Pour les lieux et les transports, en précède directement le nom, et dans un article ou un autre petit mot : en ville, en train, mais dans la rue, dans mon sac.</string>
     <string name="words_lequel">Lequel</string>
     <string name="words_lequel_help">Lequel, avec laquelle, auquel, duquel</string>
     <string name="words_lequel_rule">Il s’accorde avec le nom qu’il remplace : lequel, laquelle, lesquels, lesquelles. À et de se soudent à lui, sauf devant laquelle : auquel, auxquelles, duquel, desquels, mais à laquelle et de laquelle.</string>

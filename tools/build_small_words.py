@@ -64,6 +64,11 @@ CHOICES = {
         "set": "bon, bien, meilleur, mieux", "set_bad": "mauvais, mauvaise, mal, pire",
     },
     "tout": {"": "tout, toute, tous, toutes"},
+    "dans-en": {
+        "": "en, dans, à, sur", **dict.fromkeys(("later", "takes", "since", "over", "planned"), "en, dans, depuis, pendant, pour"),
+        "since_that": "depuis, pendant, pour, avant", "while": "depuis, pendant, pour, avant",
+        **dict.fromkeys(("month", "spring", "decade", "region", "part", "set_en", "set_dans", "set_au"), "en, dans, au, sur"),
+    },
     "order": {},
 }
 
@@ -86,6 +91,7 @@ POINTS = {
     "ce-qui": {"": "interrogation-indirecte"},
     "bon-bien": {"": "adverbes", "best": "comparatif", "better": "comparatif", "worse": "comparatif"},
     "tout": {"": "tout"},
+    "dans-en": {"": "lieu", **dict.fromkeys(("later", "takes", "since", "over", "planned", "while"), "duree"), **dict.fromkeys(("month", "spring", "decade"), "dates"), "region": "pays"},
 }
 
 

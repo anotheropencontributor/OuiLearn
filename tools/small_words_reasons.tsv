@@ -171,3 +171,27 @@ tout	very_vowel	It means “completely” here. Before a feminine word that star
 tout	very_f	It means “very” or “completely”. Before a feminine word that starts with a consonant sound, it agrees: « toute {x} ».	Il veut dire « très » ou « entièrement ». Devant un mot féminin qui commence par un son de consonne, il s'accorde : « toute {x} ».
 tout	very_fp	It means “very” or “completely”. Before a feminine plural that starts with a consonant sound, it agrees: « toutes {x} ».	Il veut dire « très » ou « entièrement ». Devant un féminin pluriel qui commence par un son de consonne, il s'accorde : « toutes {x} ».
 tout	set	A set phrase to learn whole: « {x} ».	Une expression à retenir en entier : « {x} ».
+
+dans-en	later	Dans counts from now: it happens at the end of « {x} ».	Dans compte à partir de maintenant : cela arrive au bout de « {x} ».
+dans-en	takes	En is how long something takes: « {x} » from start to finish.	En indique le temps nécessaire : « {x} » du début à la fin.
+dans-en	since	It started in the past and isn't over: depuis « {x} ».	Cela a commencé dans le passé et dure encore : depuis « {x} ».
+dans-en	over	The whole length of a time that has its end: pendant « {x} ».	Toute la durée d'une période qui a une fin : pendant « {x} ».
+dans-en	planned	A length of time that is planned ahead: pour « {x} ».	Une durée prévue d'avance : pour « {x} ».
+dans-en	since_that	From the moment when: depuis que, with a verb after it.	À partir du moment où : depuis que, suivi d'un verbe.
+dans-en	while	At the same time as: pendant que, with a verb after it.	En même temps que : pendant que, suivi d'un verbe.
+dans-en	month	Months, years, and seasons take en: « en {x} ». Only spring takes au.	Les mois, les années et les saisons prennent en : « en {x} ». Seul le printemps prend au.
+dans-en	spring	Spring is the one season with au: au printemps, but en été, en automne, en hiver.	Le printemps est la seule saison avec au : au printemps, mais en été, en automne, en hiver.
+dans-en	decade	Dans goes before « les années »: « dans {x} ».	Dans précède « les années » : « dans {x} ».
+dans-en	ride	The way you travel, with no article: « en {x} ».	Le moyen de transport, sans article : « en {x} ».
+dans-en	on_foot	On your own feet: « {x} ». You're in a car or a train, so those take en.	Avec ses propres pieds : « {x} ». On est à l'intérieur d'une voiture ou d'un train, d'où en.
+dans-en	bike	You sit on a bike and not in it: à vélo. En vélo is common too.	On est sur un vélo, et non dedans : à vélo. En vélo est courant aussi.
+dans-en	inside	Inside a place or a thing that has its article or another small word: « {x} ».	À l'intérieur d'un lieu ou d'une chose, avec un article ou un autre petit mot : « {x} ».
+dans-en	bare	En goes straight before the noun, with no article: « en {x} ».	En précède directement le nom, sans article : « en {x} ».
+dans-en	language	Languages take en, with no article: « en {x} ».	Les langues prennent en, sans article : « en {x} ».
+dans-en	made_of	What something is made of: « en {x} ».	La matière : « en {x} ».
+dans-en	region	« {x} » is a feminine region, so it takes en, as a feminine country does.	« {x} » est une région au nom féminin, donc en, comme pour un pays féminin.
+dans-en	part	Dans goes before mountains, compass points, and other parts of a country that keep their article: « dans {x} ».	Dans précède les montagnes, les points cardinaux et les autres parties d'un pays qui gardent leur article : « dans {x} ».
+dans-en	into	What something becomes, or the parts it makes: « en {x} ».	Ce que devient une chose, ou les parties qu'elle forme : « en {x} ».
+dans-en	set_en	A set phrase to learn whole: « {x} ».	Une expression à retenir en entier : « {x} ».
+dans-en	set_dans	A set phrase to learn whole: « {x} ».	Une expression à retenir en entier : « {x} ».
+dans-en	set_au	A set phrase to learn whole: « {x} ».	Une expression à retenir en entier : « {x} ».

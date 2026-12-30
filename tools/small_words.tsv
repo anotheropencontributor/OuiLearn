@@ -1684,3 +1684,111 @@ tout	C1	Les conditions sont réunies, ___ choses égales par ailleurs.	toutes		s
 tout	C1	Elle a, ___ compte fait, pris la bonne décision.	tout		set	tout compte fait	All things considered, she made the right decision.
 tout	C1	Un audit est mené ___ les cinq ans.	tous		gap_m	ans	An audit is carried out every five years.
 tout	C1	Il se méfie de ___ ce qui vient d'en haut.	tout		thing		He distrusts everything that comes from above.
+dans-en	A2	Mon avion part ___ dix minutes.	dans		later	dix minutes	My plane leaves in ten minutes.
+dans-en	A2	Je te rappelle ___ une heure.	dans		later	une heure	I'll call you back in an hour.
+dans-en	A2	Elle aura vingt ans ___ trois mois.	dans		later	trois mois	She'll be twenty in three months.
+dans-en	A2	Nous déménageons ___ deux semaines.	dans		later	deux semaines	We're moving in two weeks.
+dans-en	A2	Il fait ses devoirs ___ une heure.	en		takes	une heure	He does his homework in an hour.
+dans-en	A2	J'ai rangé ma chambre ___ vingt minutes.	en		takes	vingt minutes	I tidied my room in twenty minutes.
+dans-en	A2	On va à Lyon ___ deux heures.	en		takes	deux heures	It takes us two hours to get to Lyon.
+dans-en	A2	Je travaille ici ___ deux ans.	depuis		since	deux ans	I've been working here for two years.
+dans-en	A2	Il pleut ___ ce matin.	depuis		since	ce matin	It has been raining since this morning.
+dans-en	A2	Elle est malade ___ jeudi.	depuis		since	jeudi	She has been ill since Thursday.
+dans-en	A2	J'ai dormi ___ huit heures.	pendant		over	huit heures	I slept for eight hours.
+dans-en	A2	Nous avons marché ___ trois heures.	pendant		over	trois heures	We walked for three hours.
+dans-en	A2	Il fait chaud ici ___ été.	en		month	été	It's hot here in summer.
+dans-en	A2	Mon anniversaire est ___ mars.	en		month	mars	My birthday is in March.
+dans-en	A2	Je suis né ___ 1998.	en		month	1998	I was born in 1998.
+dans-en	A2	Les feuilles tombent ___ automne.	en		month	automne	The leaves fall in autumn.
+dans-en	A2	Les arbres fleurissent ___ printemps.	au		spring		The trees blossom in spring.
+dans-en	A2	Je vais au travail ___ voiture.	en		ride	voiture	I go to work by car.
+dans-en	A2	Elle voyage souvent ___ train.	en		ride	train	She often travels by train.
+dans-en	A2	Nous allons en Corse ___ bateau.	en		ride	bateau	We're going to Corsica by boat.
+dans-en	A2	Je rentre ___ pied ce soir.	à		on_foot	à pied	I'm walking home this evening.
+dans-en	A2	Il va à l'école ___ vélo.	à; en		bike		He goes to school by bike.
+dans-en	A2	Le lait est ___ le frigo.	dans		inside	frigo	The milk is in the fridge.
+dans-en	A2	Tes clés sont ___ mon sac.	dans		inside	sac	Your keys are in my bag.
+dans-en	A2	Les enfants jouent ___ le jardin.	dans		inside	jardin	The children are playing in the garden.
+dans-en	A2	Il y a dix personnes ___ la salle.	dans		inside	salle	There are ten people in the room.
+dans-en	A2	Ton parapluie est ___ le train.	dans		inside	train	Your umbrella is on the train.
+dans-en	A2	Elle habite ___ ville.	en		bare	ville	She lives in town.
+dans-en	A2	Ma sœur est ___ vacances.	en		bare	vacances	My sister is on holiday.
+dans-en	A2	Les élèves sont ___ classe.	en		bare	classe	The pupils are in class.
+dans-en	A2	Vous êtes ___ retard !	en		bare	retard	You're late!
+dans-en	A2	Vous savez compter ___ italien ?	en		language	italien	Can you count in Italian?
+dans-en	A2	Il a écrit la lettre ___ français.	en		language	français	He wrote the letter in French.
+dans-en	A2	C'est une table ___ bois.	en		made_of	bois	It's a wooden table.
+dans-en	B1	Le résultat sera connu ___ quelques jours.	dans		later	quelques jours	The result will be known in a few days.
+dans-en	B1	On se retrouve ___ un quart d'heure ?	dans		later	un quart d'heure	Shall we meet in a quarter of an hour?
+dans-en	B1	Elle finira ses études ___ un an.	dans		later	un an	She'll finish her studies in a year.
+dans-en	B1	Ils ont construit la maison ___ six mois.	en		takes	six mois	They built the house in six months.
+dans-en	B1	Elle a appris le russe ___ deux ans.	en		takes	deux ans	She learnt Russian in two years.
+dans-en	B1	Tu peux le faire ___ cinq minutes.	en		takes	cinq minutes	You can do it in five minutes.
+dans-en	B1	Nous sommes mariés ___ dix ans.	depuis		since	dix ans	We've been married for ten years.
+dans-en	B1	Je ne l'ai pas vue ___ Noël.	depuis		since	Noël	I haven't seen her since Christmas.
+dans-en	B1	Il apprend le piano ___ l'âge de six ans.	depuis		since	l'âge de six ans	He has been learning the piano since he was six.
+dans-en	B1	Elle a vécu au Japon ___ cinq ans.	pendant		over	cinq ans	She lived in Japan for five years.
+dans-en	B1	Il a parlé ___ toute la réunion.	pendant		over	toute la réunion	He talked throughout the meeting.
+dans-en	B1	Ne me dérange pas ___ le film.	pendant		over	le film	Don't disturb me during the film.
+dans-en	B1	Nous partons ___ quinze jours.	pour		planned	quinze jours	We're going away for two weeks.
+dans-en	B1	Elle vient à Paris ___ trois mois.	pour		planned	trois mois	She's coming to Paris for three months.
+dans-en	B1	Je suis là ___ une semaine encore.	pour		planned	une semaine	I'm here for another week.
+dans-en	B1	Il a commencé ___ septembre dernier.	en		month	septembre	He started last September.
+dans-en	B1	Cette chanson était célèbre ___ les années 80.	dans		decade	les années 80	This song was famous in the eighties.
+dans-en	B1	Nous passons Noël ___ Provence.	en		region	Provence	We spend Christmas in Provence.
+dans-en	B1	Ils ont une maison ___ Normandie.	en		region	Normandie	They have a house in Normandy.
+dans-en	B1	Il fait plus chaud ___ le sud du pays.	dans		part	le sud	It's warmer in the south of the country.
+dans-en	B1	On fait du ski ___ les Alpes.	dans		part	les Alpes	We ski in the Alps.
+dans-en	B1	Il y a des loups ___ le Jura.	dans		part	le Jura	There are wolves in the Jura.
+dans-en	B1	Je suis monté ___ un taxi.	dans		inside	un taxi	I got into a taxi.
+dans-en	B1	Elle est entrée ___ la banque.	dans		inside	la banque	She went into the bank.
+dans-en	B1	J'ai lu ça ___ le journal.	dans		inside	le journal	I read that in the paper.
+dans-en	B1	Je l'ai rencontré ___ la rue.	dans		inside	la rue	I met him in the street.
+dans-en	B1	Ma voiture est ___ panne.	en		bare	panne	My car has broken down.
+dans-en	B1	Pourquoi es-tu ___ colère ?	en		bare	colère	Why are you angry?
+dans-en	B1	Nous sommes arrivés ___ avance.	en		bare	avance	We arrived early.
+dans-en	B1	Il est resté deux ans ___ prison.	en		bare	prison	He spent two years in prison.
+dans-en	B1	Elle portait une veste ___ cuir.	en		made_of	cuir	She was wearing a leather jacket.
+dans-en	B1	Coupe la tarte ___ six.	en		into	six	Cut the tart into six.
+dans-en	B2	Les travaux commenceront ___ une quinzaine de jours.	dans		later	une quinzaine de jours	The work will begin in about two weeks.
+dans-en	B2	La ville a doublé ___ trente ans.	en		takes	trente ans	The town has doubled in size in thirty years.
+dans-en	B2	Les ventes ont baissé de moitié ___ un an.	en		takes	un an	Sales fell by half in a year.
+dans-en	B2	Il n'a pas dit un mot ___ le début du repas.	depuis		since	le début du repas	He hasn't said a word since the start of the meal.
+dans-en	B2	Tout va mieux ___ qu'elle est là.	depuis		since_that		Everything has been better since she came.
+dans-en	B2	Range la cuisine ___ que je fais les courses.	pendant		while		Tidy the kitchen while I do the shopping.
+dans-en	B2	Elle a dirigé l'entreprise ___ vingt ans.	pendant		over	vingt ans	She ran the company for twenty years.
+dans-en	B2	On l'a engagé ___ un an.	pour		planned	un an	He has been taken on for a year.
+dans-en	B2	Il vivait à Berlin ___ les années 1920.	dans		decade	les années 1920	He lived in Berlin in the 1920s.
+dans-en	B2	Le vin est produit ___ Bourgogne.	en		region	Bourgogne	The wine is produced in Burgundy.
+dans-en	B2	Le refuge se trouve ___ les Pyrénées.	dans		part	les Pyrénées	The mountain hut is in the Pyrenees.
+dans-en	B2	Il a grandi ___ le nord de l'Italie.	dans		part	le nord	He grew up in the north of Italy.
+dans-en	B2	La statue est ___ marbre.	en		made_of	marbre	The statue is made of marble.
+dans-en	B2	Traduisez ce texte ___ anglais.	en		language	anglais	Translate this text into English.
+dans-en	B2	Le roman est divisé ___ trois parties.	en		into	trois parties	The novel is divided into three parts.
+dans-en	B2	L'eau se transforme ___ glace.	en		into	glace	The water turns into ice.
+dans-en	B2	Le pays est ___ crise.	en		bare	crise	The country is in crisis.
+dans-en	B2	Les produits sont ___ vente dès lundi.	en		bare	vente	The products are on sale from Monday.
+dans-en	B2	Elle travaille ___ tant que traductrice.	en		set_en	en tant que	She works as a translator.
+dans-en	B2	Il a agi ___ l'intérêt de tous.	dans		set_dans	dans l'intérêt de	He acted in everyone's interest.
+dans-en	B2	Le vol est annulé ___ raison de la grève.	en		set_en	en raison de	The flight is cancelled because of the strike.
+dans-en	B2	Je t'aiderai ___ la mesure du possible.	dans		set_dans	dans la mesure du possible	I'll help you as far as possible.
+dans-en	B2	Le prix change ___ fonction de la saison.	en		set_en	en fonction de	The price changes according to the season.
+dans-en	B2	C'est, ___ l'ensemble, un bon film.	dans		set_dans	dans l'ensemble	It is, on the whole, a good film.
+dans-en	B2	Les Français dorment ___ moyenne sept heures.	en		set_en	en moyenne	French people sleep seven hours on average.
+dans-en	C1	La décision sera rendue ___ un délai de deux mois.	dans		set_dans	dans un délai de	The decision will be given within two months.
+dans-en	C1	Le quartier a changé ___ l'espace de dix ans.	en		set_en	en l'espace de	The area has changed in the space of ten years.
+dans-en	C1	Nous restons ___ l'attente de votre réponse.	dans		set_dans	dans l'attente de	We look forward to your reply.
+dans-en	C1	Le dossier a été traité ___ mon absence.	en		set_en	en mon absence	The file was dealt with in my absence.
+dans-en	C1	Ces mesures s'inscrivent ___ le cadre d'une réforme plus large.	dans		set_dans	dans le cadre de	These measures are part of a wider reform.
+dans-en	C1	Il s'entraîne ___ vue du championnat.	en		set_en	en vue de	He's training with the championship in mind.
+dans-en	C1	Elle a pris la parole ___ nom de ses collègues.	au		set_au	au nom de	She spoke on behalf of her colleagues.
+dans-en	C1	L'enquête est toujours ___ cours.	en		bare	cours	The investigation is still under way.
+dans-en	C1	Le texte est resté ___ vigueur jusqu'en 2010.	en		bare	vigueur	The text remained in force until 2010.
+dans-en	C1	Le traité a été négocié ___ secret.	en		bare	secret	The treaty was negotiated in secret.
+dans-en	C1	L'accord a été conclu ___ moins de vingt-quatre heures.	en		takes	moins de vingt-quatre heures	The agreement was reached in less than twenty-four hours.
+dans-en	C1	La question se posera de nouveau ___ une génération.	dans		later	une génération	The question will come up again in a generation.
+dans-en	C1	Les prix n'ont cessé d'augmenter ___ la réforme.	depuis		since	la réforme	Prices have kept rising since the reform.
+dans-en	C1	Le pouvoir a changé de mains ___ la guerre.	pendant		over	la guerre	Power changed hands during the war.
+dans-en	C1	Le contrat est reconduit ___ trois ans.	pour		planned	trois ans	The contract is renewed for three years.
+dans-en	C1	Cet usage s'est répandu ___ les années d'après-guerre.	dans		decade	les années d'après-guerre	This usage spread in the post-war years.
+dans-en	C1	Il a changé d'avis ___ le but de plaire.	dans		set_dans	dans le but de	He changed his mind in order to please.

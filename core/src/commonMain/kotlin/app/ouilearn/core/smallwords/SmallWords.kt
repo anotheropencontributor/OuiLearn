@@ -47,6 +47,7 @@ enum class WordGroup(val id: String, val level: Level, val kind: WordKind) {
     Order("order", Level.A2, WordKind.Pronouns),
     BonBien("bon-bien", Level.A2, WordKind.Quality),
     Tout("tout", Level.A2, WordKind.BeforeNoun),
+    DansEn("dans-en", Level.A2, WordKind.Prepositions),
     Lequel("lequel", Level.B1, WordKind.Joining),
     CeQui("ce-qui", Level.B1, WordKind.Joining),
     ;
@@ -67,6 +68,7 @@ enum class WordGroup(val id: String, val level: Level, val kind: WordKind) {
             Order -> "donne-le-moi" to "give it to me"
             BonBien -> "il va mieux" to "he’s better"
             Tout -> "tous les jours" to "every day"
+            DansEn -> "dans une heure" to "in an hour"
             Lequel -> "lequel ?" to "which one?"
             CeQui -> "ce qui compte" to "what matters"
         }
@@ -83,7 +85,7 @@ enum class WordGroup(val id: String, val level: Level, val kind: WordKind) {
          */
         fun startingAt(level: Level): Set<WordGroup> = when (level) {
             Level.A1 -> setOf(CountriesIn, DuDe, MeTeSe, CeCet)
-            Level.A2 -> setOf(LeLui, YEn, ADe, QuiQue)
+            Level.A2 -> setOf(LeLui, YEn, QuiQue, DansEn)
             else -> setOf(ADe, Order, Lequel, CeQui)
         }
 

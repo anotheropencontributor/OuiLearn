@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "license": "CC BY-SA 4.0",
  "reasons": {
   "du-de:masculine": {
@@ -607,6 +607,98 @@
    "fr": "Il veut dire « très » ou « entièrement ». Devant un féminin pluriel qui commence par un son de consonne, il s'accorde : « toutes {x} »."
   },
   "tout:set": {
+   "en": "A set phrase to learn whole: « {x} ».",
+   "fr": "Une expression à retenir en entier : « {x} »."
+  },
+  "dans-en:later": {
+   "en": "Dans counts from now: it happens at the end of « {x} ».",
+   "fr": "Dans compte à partir de maintenant : cela arrive au bout de « {x} »."
+  },
+  "dans-en:takes": {
+   "en": "En is how long something takes: « {x} » from start to finish.",
+   "fr": "En indique le temps nécessaire : « {x} » du début à la fin."
+  },
+  "dans-en:since": {
+   "en": "It started in the past and isn't over: depuis « {x} ».",
+   "fr": "Cela a commencé dans le passé et dure encore : depuis « {x} »."
+  },
+  "dans-en:over": {
+   "en": "The whole length of a time that has its end: pendant « {x} ».",
+   "fr": "Toute la durée d'une période qui a une fin : pendant « {x} »."
+  },
+  "dans-en:planned": {
+   "en": "A length of time that is planned ahead: pour « {x} ».",
+   "fr": "Une durée prévue d'avance : pour « {x} »."
+  },
+  "dans-en:since_that": {
+   "en": "From the moment when: depuis que, with a verb after it.",
+   "fr": "À partir du moment où : depuis que, suivi d'un verbe."
+  },
+  "dans-en:while": {
+   "en": "At the same time as: pendant que, with a verb after it.",
+   "fr": "En même temps que : pendant que, suivi d'un verbe."
+  },
+  "dans-en:month": {
+   "en": "Months, years, and seasons take en: « en {x} ». Only spring takes au.",
+   "fr": "Les mois, les années et les saisons prennent en : « en {x} ». Seul le printemps prend au."
+  },
+  "dans-en:spring": {
+   "en": "Spring is the one season with au: au printemps, but en été, en automne, en hiver.",
+   "fr": "Le printemps est la seule saison avec au : au printemps, mais en été, en automne, en hiver."
+  },
+  "dans-en:decade": {
+   "en": "Dans goes before « les années »: « dans {x} ».",
+   "fr": "Dans précède « les années » : « dans {x} »."
+  },
+  "dans-en:ride": {
+   "en": "The way you travel, with no article: « en {x} ».",
+   "fr": "Le moyen de transport, sans article : « en {x} »."
+  },
+  "dans-en:on_foot": {
+   "en": "On your own feet: « {x} ». You're in a car or a train, so those take en.",
+   "fr": "Avec ses propres pieds : « {x} ». On est à l'intérieur d'une voiture ou d'un train, d'où en."
+  },
+  "dans-en:bike": {
+   "en": "You sit on a bike and not in it: à vélo. En vélo is common too.",
+   "fr": "On est sur un vélo, et non dedans : à vélo. En vélo est courant aussi."
+  },
+  "dans-en:inside": {
+   "en": "Inside a place or a thing that has its article or another small word: « {x} ».",
+   "fr": "À l'intérieur d'un lieu ou d'une chose, avec un article ou un autre petit mot : « {x} »."
+  },
+  "dans-en:bare": {
+   "en": "En goes straight before the noun, with no article: « en {x} ».",
+   "fr": "En précède directement le nom, sans article : « en {x} »."
+  },
+  "dans-en:language": {
+   "en": "Languages take en, with no article: « en {x} ».",
+   "fr": "Les langues prennent en, sans article : « en {x} »."
+  },
+  "dans-en:made_of": {
+   "en": "What something is made of: « en {x} ».",
+   "fr": "La matière : « en {x} »."
+  },
+  "dans-en:region": {
+   "en": "« {x} » is a feminine region, so it takes en, as a feminine country does.",
+   "fr": "« {x} » est une région au nom féminin, donc en, comme pour un pays féminin."
+  },
+  "dans-en:part": {
+   "en": "Dans goes before mountains, compass points, and other parts of a country that keep their article: « dans {x} ».",
+   "fr": "Dans précède les montagnes, les points cardinaux et les autres parties d'un pays qui gardent leur article : « dans {x} »."
+  },
+  "dans-en:into": {
+   "en": "What something becomes, or the parts it makes: « en {x} ».",
+   "fr": "Ce que devient une chose, ou les parties qu'elle forme : « en {x} »."
+  },
+  "dans-en:set_en": {
+   "en": "A set phrase to learn whole: « {x} ».",
+   "fr": "Une expression à retenir en entier : « {x} »."
+  },
+  "dans-en:set_dans": {
+   "en": "A set phrase to learn whole: « {x} ».",
+   "fr": "Une expression à retenir en entier : « {x} »."
+  },
+  "dans-en:set_au": {
    "en": "A set phrase to learn whole: « {x} ».",
    "fr": "Une expression à retenir en entier : « {x} »."
   }
@@ -1330,6 +1422,108 @@
    "word": "toutes",
    "en": "Toutes is feminine plural: toutes les semaines.",
    "fr": "Toutes est au féminin pluriel : toutes les semaines."
+  },
+  {
+   "group": "dans-en",
+   "word": "en",
+   "for": [
+    "later",
+    "since",
+    "over",
+    "planned"
+   ],
+   "en": "With a length of time, en says how long something takes: en deux heures.",
+   "fr": "Avec une durée, en indique le temps qu'il faut : en deux heures."
+  },
+  {
+   "group": "dans-en",
+   "word": "en",
+   "for": [
+    "inside",
+    "part",
+    "decade",
+    "spring",
+    "on_foot",
+    "bike",
+    "set_dans",
+    "set_au"
+   ],
+   "en": "En usually comes right before its noun, with no article: en ville, en 1998.",
+   "fr": "En vient d'habitude juste devant le nom, sans article : en ville, en 1998."
+  },
+  {
+   "group": "dans-en",
+   "word": "dans",
+   "for": [
+    "ride",
+    "bare",
+    "language",
+    "made_of",
+    "into",
+    "month",
+    "spring",
+    "region",
+    "on_foot",
+    "bike",
+    "set_en",
+    "set_au"
+   ],
+   "en": "Dans is inside, and an article or a word such as mon follows it: dans la ville, dans mon sac.",
+   "fr": "Dans veut dire à l'intérieur, et un déterminant le suit : dans la ville, dans mon sac."
+  },
+  {
+   "group": "dans-en",
+   "word": "dans",
+   "for": [
+    "takes",
+    "since",
+    "over",
+    "planned"
+   ],
+   "en": "With a length of time, dans says when something will happen: dans deux heures.",
+   "fr": "Avec une durée, dans indique quand cela arrivera : dans deux heures."
+  },
+  {
+   "group": "dans-en",
+   "word": "depuis",
+   "en": "Depuis is for what began earlier and still goes on: j'habite ici depuis un an.",
+   "fr": "Depuis s'emploie pour ce qui a commencé et continue : j'habite ici depuis un an."
+  },
+  {
+   "group": "dans-en",
+   "word": "pendant",
+   "en": "Pendant says how long something goes on: j'ai dormi pendant deux heures.",
+   "fr": "Pendant indique combien de temps cela dure : j'ai dormi pendant deux heures."
+  },
+  {
+   "group": "dans-en",
+   "word": "pour",
+   "en": "With a length of time, pour is for one that is planned: je pars pour une semaine.",
+   "fr": "Avec une durée, pour indique ce qui est prévu : je pars pour une semaine."
+  },
+  {
+   "group": "dans-en",
+   "word": "sur",
+   "en": "Sur is on top of something: sur la table.",
+   "fr": "Sur veut dire au-dessus, en contact : sur la table."
+  },
+  {
+   "group": "dans-en",
+   "word": "avant",
+   "en": "Avant is before: avant midi.",
+   "fr": "Avant indique ce qui vient plus tôt : avant midi."
+  },
+  {
+   "group": "dans-en",
+   "word": "à",
+   "en": "À is for a town or a point: à Paris, à midi.",
+   "fr": "À va avec une ville ou un point précis : à Paris, à midi."
+  },
+  {
+   "group": "dans-en",
+   "word": "au",
+   "en": "Au is à and le: au marché, au printemps.",
+   "fr": "Au réunit à et le : au marché, au printemps."
   }
  ],
  "questions": [
@@ -30082,6 +30276,1979 @@
     "toute",
     "tous",
     "toutes"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "A2",
+   "fr": "Mon avion part ___ dix minutes.",
+   "en": "My plane leaves in ten minutes.",
+   "reason": "dans-en:later",
+   "point": "duree",
+   "about": [
+    "dix minutes"
+   ],
+   "answer": "dans",
+   "choices": [
+    "en",
+    "dans",
+    "depuis",
+    "pendant",
+    "pour"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "A2",
+   "fr": "Je te rappelle ___ une heure.",
+   "en": "I'll call you back in an hour.",
+   "reason": "dans-en:later",
+   "point": "duree",
+   "about": [
+    "une heure"
+   ],
+   "answer": "dans",
+   "choices": [
+    "en",
+    "dans",
+    "depuis",
+    "pendant",
+    "pour"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "A2",
+   "fr": "Elle aura vingt ans ___ trois mois.",
+   "en": "She'll be twenty in three months.",
+   "reason": "dans-en:later",
+   "point": "duree",
+   "about": [
+    "trois mois"
+   ],
+   "answer": "dans",
+   "choices": [
+    "en",
+    "dans",
+    "depuis",
+    "pendant",
+    "pour"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "A2",
+   "fr": "Nous déménageons ___ deux semaines.",
+   "en": "We're moving in two weeks.",
+   "reason": "dans-en:later",
+   "point": "duree",
+   "about": [
+    "deux semaines"
+   ],
+   "answer": "dans",
+   "choices": [
+    "en",
+    "dans",
+    "depuis",
+    "pendant",
+    "pour"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "A2",
+   "fr": "Il fait ses devoirs ___ une heure.",
+   "en": "He does his homework in an hour.",
+   "reason": "dans-en:takes",
+   "point": "duree",
+   "about": [
+    "une heure"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "depuis",
+    "pendant",
+    "pour"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "A2",
+   "fr": "J'ai rangé ma chambre ___ vingt minutes.",
+   "en": "I tidied my room in twenty minutes.",
+   "reason": "dans-en:takes",
+   "point": "duree",
+   "about": [
+    "vingt minutes"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "depuis",
+    "pendant",
+    "pour"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "A2",
+   "fr": "On va à Lyon ___ deux heures.",
+   "en": "It takes us two hours to get to Lyon.",
+   "reason": "dans-en:takes",
+   "point": "duree",
+   "about": [
+    "deux heures"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "depuis",
+    "pendant",
+    "pour"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "A2",
+   "fr": "Je travaille ici ___ deux ans.",
+   "en": "I've been working here for two years.",
+   "reason": "dans-en:since",
+   "point": "duree",
+   "about": [
+    "deux ans"
+   ],
+   "answer": "depuis",
+   "choices": [
+    "en",
+    "dans",
+    "depuis",
+    "pendant",
+    "pour"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "A2",
+   "fr": "Il pleut ___ ce matin.",
+   "en": "It has been raining since this morning.",
+   "reason": "dans-en:since",
+   "point": "duree",
+   "about": [
+    "ce matin"
+   ],
+   "answer": "depuis",
+   "choices": [
+    "en",
+    "dans",
+    "depuis",
+    "pendant",
+    "pour"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "A2",
+   "fr": "Elle est malade ___ jeudi.",
+   "en": "She has been ill since Thursday.",
+   "reason": "dans-en:since",
+   "point": "duree",
+   "about": [
+    "jeudi"
+   ],
+   "answer": "depuis",
+   "choices": [
+    "en",
+    "dans",
+    "depuis",
+    "pendant",
+    "pour"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "A2",
+   "fr": "J'ai dormi ___ huit heures.",
+   "en": "I slept for eight hours.",
+   "reason": "dans-en:over",
+   "point": "duree",
+   "about": [
+    "huit heures"
+   ],
+   "answer": "pendant",
+   "choices": [
+    "en",
+    "dans",
+    "depuis",
+    "pendant",
+    "pour"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "A2",
+   "fr": "Nous avons marché ___ trois heures.",
+   "en": "We walked for three hours.",
+   "reason": "dans-en:over",
+   "point": "duree",
+   "about": [
+    "trois heures"
+   ],
+   "answer": "pendant",
+   "choices": [
+    "en",
+    "dans",
+    "depuis",
+    "pendant",
+    "pour"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "A2",
+   "fr": "Il fait chaud ici ___ été.",
+   "en": "It's hot here in summer.",
+   "reason": "dans-en:month",
+   "point": "dates",
+   "about": [
+    "été"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "au",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "A2",
+   "fr": "Mon anniversaire est ___ mars.",
+   "en": "My birthday is in March.",
+   "reason": "dans-en:month",
+   "point": "dates",
+   "about": [
+    "mars"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "au",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "A2",
+   "fr": "Je suis né ___ 1998.",
+   "en": "I was born in 1998.",
+   "reason": "dans-en:month",
+   "point": "dates",
+   "about": [
+    "1998"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "au",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "A2",
+   "fr": "Les feuilles tombent ___ automne.",
+   "en": "The leaves fall in autumn.",
+   "reason": "dans-en:month",
+   "point": "dates",
+   "about": [
+    "automne"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "au",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "A2",
+   "fr": "Les arbres fleurissent ___ printemps.",
+   "en": "The trees blossom in spring.",
+   "reason": "dans-en:spring",
+   "point": "dates",
+   "answer": "au",
+   "choices": [
+    "en",
+    "dans",
+    "au",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "A2",
+   "fr": "Je vais au travail ___ voiture.",
+   "en": "I go to work by car.",
+   "reason": "dans-en:ride",
+   "point": "lieu",
+   "about": [
+    "voiture"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "à",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "A2",
+   "fr": "Elle voyage souvent ___ train.",
+   "en": "She often travels by train.",
+   "reason": "dans-en:ride",
+   "point": "lieu",
+   "about": [
+    "train"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "à",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "A2",
+   "fr": "Nous allons en Corse ___ bateau.",
+   "en": "We're going to Corsica by boat.",
+   "reason": "dans-en:ride",
+   "point": "lieu",
+   "about": [
+    "bateau"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "à",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "A2",
+   "fr": "Je rentre ___ pied ce soir.",
+   "en": "I'm walking home this evening.",
+   "reason": "dans-en:on_foot",
+   "point": "lieu",
+   "about": [
+    "à pied"
+   ],
+   "answer": "à",
+   "choices": [
+    "en",
+    "dans",
+    "à",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "A2",
+   "fr": "Il va à l'école ___ vélo.",
+   "en": "He goes to school by bike.",
+   "reason": "dans-en:bike",
+   "point": "lieu",
+   "answer": "à",
+   "also": [
+    "en"
+   ],
+   "choices": [
+    "en",
+    "dans",
+    "à",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "A2",
+   "fr": "Le lait est ___ le frigo.",
+   "en": "The milk is in the fridge.",
+   "reason": "dans-en:inside",
+   "point": "lieu",
+   "about": [
+    "frigo"
+   ],
+   "answer": "dans",
+   "choices": [
+    "en",
+    "dans",
+    "à",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "A2",
+   "fr": "Tes clés sont ___ mon sac.",
+   "en": "Your keys are in my bag.",
+   "reason": "dans-en:inside",
+   "point": "lieu",
+   "about": [
+    "sac"
+   ],
+   "answer": "dans",
+   "choices": [
+    "en",
+    "dans",
+    "à",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "A2",
+   "fr": "Les enfants jouent ___ le jardin.",
+   "en": "The children are playing in the garden.",
+   "reason": "dans-en:inside",
+   "point": "lieu",
+   "about": [
+    "jardin"
+   ],
+   "answer": "dans",
+   "choices": [
+    "en",
+    "dans",
+    "à",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "A2",
+   "fr": "Il y a dix personnes ___ la salle.",
+   "en": "There are ten people in the room.",
+   "reason": "dans-en:inside",
+   "point": "lieu",
+   "about": [
+    "salle"
+   ],
+   "answer": "dans",
+   "choices": [
+    "en",
+    "dans",
+    "à",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "A2",
+   "fr": "Ton parapluie est ___ le train.",
+   "en": "Your umbrella is on the train.",
+   "reason": "dans-en:inside",
+   "point": "lieu",
+   "about": [
+    "train"
+   ],
+   "answer": "dans",
+   "choices": [
+    "en",
+    "dans",
+    "à",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "A2",
+   "fr": "Elle habite ___ ville.",
+   "en": "She lives in town.",
+   "reason": "dans-en:bare",
+   "point": "lieu",
+   "about": [
+    "ville"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "à",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "A2",
+   "fr": "Ma sœur est ___ vacances.",
+   "en": "My sister is on holiday.",
+   "reason": "dans-en:bare",
+   "point": "lieu",
+   "about": [
+    "vacances"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "à",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "A2",
+   "fr": "Les élèves sont ___ classe.",
+   "en": "The pupils are in class.",
+   "reason": "dans-en:bare",
+   "point": "lieu",
+   "about": [
+    "classe"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "à",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "A2",
+   "fr": "Vous êtes ___ retard !",
+   "en": "You're late!",
+   "reason": "dans-en:bare",
+   "point": "lieu",
+   "about": [
+    "retard"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "à",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "A2",
+   "fr": "Vous savez compter ___ italien ?",
+   "en": "Can you count in Italian?",
+   "reason": "dans-en:language",
+   "point": "lieu",
+   "about": [
+    "italien"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "à",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "A2",
+   "fr": "Il a écrit la lettre ___ français.",
+   "en": "He wrote the letter in French.",
+   "reason": "dans-en:language",
+   "point": "lieu",
+   "about": [
+    "français"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "à",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "A2",
+   "fr": "C'est une table ___ bois.",
+   "en": "It's a wooden table.",
+   "reason": "dans-en:made_of",
+   "point": "lieu",
+   "about": [
+    "bois"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "à",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B1",
+   "fr": "Le résultat sera connu ___ quelques jours.",
+   "en": "The result will be known in a few days.",
+   "reason": "dans-en:later",
+   "point": "duree",
+   "about": [
+    "quelques jours"
+   ],
+   "answer": "dans",
+   "choices": [
+    "en",
+    "dans",
+    "depuis",
+    "pendant",
+    "pour"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B1",
+   "fr": "On se retrouve ___ un quart d'heure ?",
+   "en": "Shall we meet in a quarter of an hour?",
+   "reason": "dans-en:later",
+   "point": "duree",
+   "about": [
+    "un quart d'heure"
+   ],
+   "answer": "dans",
+   "choices": [
+    "en",
+    "dans",
+    "depuis",
+    "pendant",
+    "pour"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B1",
+   "fr": "Elle finira ses études ___ un an.",
+   "en": "She'll finish her studies in a year.",
+   "reason": "dans-en:later",
+   "point": "duree",
+   "about": [
+    "un an"
+   ],
+   "answer": "dans",
+   "choices": [
+    "en",
+    "dans",
+    "depuis",
+    "pendant",
+    "pour"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B1",
+   "fr": "Ils ont construit la maison ___ six mois.",
+   "en": "They built the house in six months.",
+   "reason": "dans-en:takes",
+   "point": "duree",
+   "about": [
+    "six mois"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "depuis",
+    "pendant",
+    "pour"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B1",
+   "fr": "Elle a appris le russe ___ deux ans.",
+   "en": "She learnt Russian in two years.",
+   "reason": "dans-en:takes",
+   "point": "duree",
+   "about": [
+    "deux ans"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "depuis",
+    "pendant",
+    "pour"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B1",
+   "fr": "Tu peux le faire ___ cinq minutes.",
+   "en": "You can do it in five minutes.",
+   "reason": "dans-en:takes",
+   "point": "duree",
+   "about": [
+    "cinq minutes"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "depuis",
+    "pendant",
+    "pour"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B1",
+   "fr": "Nous sommes mariés ___ dix ans.",
+   "en": "We've been married for ten years.",
+   "reason": "dans-en:since",
+   "point": "duree",
+   "about": [
+    "dix ans"
+   ],
+   "answer": "depuis",
+   "choices": [
+    "en",
+    "dans",
+    "depuis",
+    "pendant",
+    "pour"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B1",
+   "fr": "Je ne l'ai pas vue ___ Noël.",
+   "en": "I haven't seen her since Christmas.",
+   "reason": "dans-en:since",
+   "point": "duree",
+   "about": [
+    "Noël"
+   ],
+   "answer": "depuis",
+   "choices": [
+    "en",
+    "dans",
+    "depuis",
+    "pendant",
+    "pour"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B1",
+   "fr": "Il apprend le piano ___ l'âge de six ans.",
+   "en": "He has been learning the piano since he was six.",
+   "reason": "dans-en:since",
+   "point": "duree",
+   "about": [
+    "l'âge de six ans"
+   ],
+   "answer": "depuis",
+   "choices": [
+    "en",
+    "dans",
+    "depuis",
+    "pendant",
+    "pour"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B1",
+   "fr": "Elle a vécu au Japon ___ cinq ans.",
+   "en": "She lived in Japan for five years.",
+   "reason": "dans-en:over",
+   "point": "duree",
+   "about": [
+    "cinq ans"
+   ],
+   "answer": "pendant",
+   "choices": [
+    "en",
+    "dans",
+    "depuis",
+    "pendant",
+    "pour"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B1",
+   "fr": "Il a parlé ___ toute la réunion.",
+   "en": "He talked throughout the meeting.",
+   "reason": "dans-en:over",
+   "point": "duree",
+   "about": [
+    "toute la réunion"
+   ],
+   "answer": "pendant",
+   "choices": [
+    "en",
+    "dans",
+    "depuis",
+    "pendant",
+    "pour"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B1",
+   "fr": "Ne me dérange pas ___ le film.",
+   "en": "Don't disturb me during the film.",
+   "reason": "dans-en:over",
+   "point": "duree",
+   "about": [
+    "le film"
+   ],
+   "answer": "pendant",
+   "choices": [
+    "en",
+    "dans",
+    "depuis",
+    "pendant",
+    "pour"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B1",
+   "fr": "Nous partons ___ quinze jours.",
+   "en": "We're going away for two weeks.",
+   "reason": "dans-en:planned",
+   "point": "duree",
+   "about": [
+    "quinze jours"
+   ],
+   "answer": "pour",
+   "choices": [
+    "en",
+    "dans",
+    "depuis",
+    "pendant",
+    "pour"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B1",
+   "fr": "Elle vient à Paris ___ trois mois.",
+   "en": "She's coming to Paris for three months.",
+   "reason": "dans-en:planned",
+   "point": "duree",
+   "about": [
+    "trois mois"
+   ],
+   "answer": "pour",
+   "choices": [
+    "en",
+    "dans",
+    "depuis",
+    "pendant",
+    "pour"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B1",
+   "fr": "Je suis là ___ une semaine encore.",
+   "en": "I'm here for another week.",
+   "reason": "dans-en:planned",
+   "point": "duree",
+   "about": [
+    "une semaine"
+   ],
+   "answer": "pour",
+   "choices": [
+    "en",
+    "dans",
+    "depuis",
+    "pendant",
+    "pour"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B1",
+   "fr": "Il a commencé ___ septembre dernier.",
+   "en": "He started last September.",
+   "reason": "dans-en:month",
+   "point": "dates",
+   "about": [
+    "septembre"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "au",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B1",
+   "fr": "Cette chanson était célèbre ___ les années 80.",
+   "en": "This song was famous in the eighties.",
+   "reason": "dans-en:decade",
+   "point": "dates",
+   "about": [
+    "les années 80"
+   ],
+   "answer": "dans",
+   "choices": [
+    "en",
+    "dans",
+    "au",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B1",
+   "fr": "Nous passons Noël ___ Provence.",
+   "en": "We spend Christmas in Provence.",
+   "reason": "dans-en:region",
+   "point": "pays",
+   "about": [
+    "Provence"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "au",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B1",
+   "fr": "Ils ont une maison ___ Normandie.",
+   "en": "They have a house in Normandy.",
+   "reason": "dans-en:region",
+   "point": "pays",
+   "about": [
+    "Normandie"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "au",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B1",
+   "fr": "Il fait plus chaud ___ le sud du pays.",
+   "en": "It's warmer in the south of the country.",
+   "reason": "dans-en:part",
+   "point": "lieu",
+   "about": [
+    "le sud"
+   ],
+   "answer": "dans",
+   "choices": [
+    "en",
+    "dans",
+    "au",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B1",
+   "fr": "On fait du ski ___ les Alpes.",
+   "en": "We ski in the Alps.",
+   "reason": "dans-en:part",
+   "point": "lieu",
+   "about": [
+    "les Alpes"
+   ],
+   "answer": "dans",
+   "choices": [
+    "en",
+    "dans",
+    "au",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B1",
+   "fr": "Il y a des loups ___ le Jura.",
+   "en": "There are wolves in the Jura.",
+   "reason": "dans-en:part",
+   "point": "lieu",
+   "about": [
+    "le Jura"
+   ],
+   "answer": "dans",
+   "choices": [
+    "en",
+    "dans",
+    "au",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B1",
+   "fr": "Je suis monté ___ un taxi.",
+   "en": "I got into a taxi.",
+   "reason": "dans-en:inside",
+   "point": "lieu",
+   "about": [
+    "un taxi"
+   ],
+   "answer": "dans",
+   "choices": [
+    "en",
+    "dans",
+    "à",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B1",
+   "fr": "Elle est entrée ___ la banque.",
+   "en": "She went into the bank.",
+   "reason": "dans-en:inside",
+   "point": "lieu",
+   "about": [
+    "la banque"
+   ],
+   "answer": "dans",
+   "choices": [
+    "en",
+    "dans",
+    "à",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B1",
+   "fr": "J'ai lu ça ___ le journal.",
+   "en": "I read that in the paper.",
+   "reason": "dans-en:inside",
+   "point": "lieu",
+   "about": [
+    "le journal"
+   ],
+   "answer": "dans",
+   "choices": [
+    "en",
+    "dans",
+    "à",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B1",
+   "fr": "Je l'ai rencontré ___ la rue.",
+   "en": "I met him in the street.",
+   "reason": "dans-en:inside",
+   "point": "lieu",
+   "about": [
+    "la rue"
+   ],
+   "answer": "dans",
+   "choices": [
+    "en",
+    "dans",
+    "à",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B1",
+   "fr": "Ma voiture est ___ panne.",
+   "en": "My car has broken down.",
+   "reason": "dans-en:bare",
+   "point": "lieu",
+   "about": [
+    "panne"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "à",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B1",
+   "fr": "Pourquoi es-tu ___ colère ?",
+   "en": "Why are you angry?",
+   "reason": "dans-en:bare",
+   "point": "lieu",
+   "about": [
+    "colère"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "à",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B1",
+   "fr": "Nous sommes arrivés ___ avance.",
+   "en": "We arrived early.",
+   "reason": "dans-en:bare",
+   "point": "lieu",
+   "about": [
+    "avance"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "à",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B1",
+   "fr": "Il est resté deux ans ___ prison.",
+   "en": "He spent two years in prison.",
+   "reason": "dans-en:bare",
+   "point": "lieu",
+   "about": [
+    "prison"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "à",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B1",
+   "fr": "Elle portait une veste ___ cuir.",
+   "en": "She was wearing a leather jacket.",
+   "reason": "dans-en:made_of",
+   "point": "lieu",
+   "about": [
+    "cuir"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "à",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B1",
+   "fr": "Coupe la tarte ___ six.",
+   "en": "Cut the tart into six.",
+   "reason": "dans-en:into",
+   "point": "lieu",
+   "about": [
+    "six"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "à",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B2",
+   "fr": "Les travaux commenceront ___ une quinzaine de jours.",
+   "en": "The work will begin in about two weeks.",
+   "reason": "dans-en:later",
+   "point": "duree",
+   "about": [
+    "une quinzaine de jours"
+   ],
+   "answer": "dans",
+   "choices": [
+    "en",
+    "dans",
+    "depuis",
+    "pendant",
+    "pour"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B2",
+   "fr": "La ville a doublé ___ trente ans.",
+   "en": "The town has doubled in size in thirty years.",
+   "reason": "dans-en:takes",
+   "point": "duree",
+   "about": [
+    "trente ans"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "depuis",
+    "pendant",
+    "pour"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B2",
+   "fr": "Les ventes ont baissé de moitié ___ un an.",
+   "en": "Sales fell by half in a year.",
+   "reason": "dans-en:takes",
+   "point": "duree",
+   "about": [
+    "un an"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "depuis",
+    "pendant",
+    "pour"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B2",
+   "fr": "Il n'a pas dit un mot ___ le début du repas.",
+   "en": "He hasn't said a word since the start of the meal.",
+   "reason": "dans-en:since",
+   "point": "duree",
+   "about": [
+    "le début du repas"
+   ],
+   "answer": "depuis",
+   "choices": [
+    "en",
+    "dans",
+    "depuis",
+    "pendant",
+    "pour"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B2",
+   "fr": "Tout va mieux ___ qu'elle est là.",
+   "en": "Everything has been better since she came.",
+   "reason": "dans-en:since_that",
+   "point": "duree",
+   "answer": "depuis",
+   "choices": [
+    "depuis",
+    "pendant",
+    "pour",
+    "avant"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B2",
+   "fr": "Range la cuisine ___ que je fais les courses.",
+   "en": "Tidy the kitchen while I do the shopping.",
+   "reason": "dans-en:while",
+   "point": "duree",
+   "answer": "pendant",
+   "choices": [
+    "depuis",
+    "pendant",
+    "pour",
+    "avant"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B2",
+   "fr": "Elle a dirigé l'entreprise ___ vingt ans.",
+   "en": "She ran the company for twenty years.",
+   "reason": "dans-en:over",
+   "point": "duree",
+   "about": [
+    "vingt ans"
+   ],
+   "answer": "pendant",
+   "choices": [
+    "en",
+    "dans",
+    "depuis",
+    "pendant",
+    "pour"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B2",
+   "fr": "On l'a engagé ___ un an.",
+   "en": "He has been taken on for a year.",
+   "reason": "dans-en:planned",
+   "point": "duree",
+   "about": [
+    "un an"
+   ],
+   "answer": "pour",
+   "choices": [
+    "en",
+    "dans",
+    "depuis",
+    "pendant",
+    "pour"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B2",
+   "fr": "Il vivait à Berlin ___ les années 1920.",
+   "en": "He lived in Berlin in the 1920s.",
+   "reason": "dans-en:decade",
+   "point": "dates",
+   "about": [
+    "les années 1920"
+   ],
+   "answer": "dans",
+   "choices": [
+    "en",
+    "dans",
+    "au",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B2",
+   "fr": "Le vin est produit ___ Bourgogne.",
+   "en": "The wine is produced in Burgundy.",
+   "reason": "dans-en:region",
+   "point": "pays",
+   "about": [
+    "Bourgogne"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "au",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B2",
+   "fr": "Le refuge se trouve ___ les Pyrénées.",
+   "en": "The mountain hut is in the Pyrenees.",
+   "reason": "dans-en:part",
+   "point": "lieu",
+   "about": [
+    "les Pyrénées"
+   ],
+   "answer": "dans",
+   "choices": [
+    "en",
+    "dans",
+    "au",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B2",
+   "fr": "Il a grandi ___ le nord de l'Italie.",
+   "en": "He grew up in the north of Italy.",
+   "reason": "dans-en:part",
+   "point": "lieu",
+   "about": [
+    "le nord"
+   ],
+   "answer": "dans",
+   "choices": [
+    "en",
+    "dans",
+    "au",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B2",
+   "fr": "La statue est ___ marbre.",
+   "en": "The statue is made of marble.",
+   "reason": "dans-en:made_of",
+   "point": "lieu",
+   "about": [
+    "marbre"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "à",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B2",
+   "fr": "Traduisez ce texte ___ anglais.",
+   "en": "Translate this text into English.",
+   "reason": "dans-en:language",
+   "point": "lieu",
+   "about": [
+    "anglais"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "à",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B2",
+   "fr": "Le roman est divisé ___ trois parties.",
+   "en": "The novel is divided into three parts.",
+   "reason": "dans-en:into",
+   "point": "lieu",
+   "about": [
+    "trois parties"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "à",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B2",
+   "fr": "L'eau se transforme ___ glace.",
+   "en": "The water turns into ice.",
+   "reason": "dans-en:into",
+   "point": "lieu",
+   "about": [
+    "glace"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "à",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B2",
+   "fr": "Le pays est ___ crise.",
+   "en": "The country is in crisis.",
+   "reason": "dans-en:bare",
+   "point": "lieu",
+   "about": [
+    "crise"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "à",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B2",
+   "fr": "Les produits sont ___ vente dès lundi.",
+   "en": "The products are on sale from Monday.",
+   "reason": "dans-en:bare",
+   "point": "lieu",
+   "about": [
+    "vente"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "à",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B2",
+   "fr": "Elle travaille ___ tant que traductrice.",
+   "en": "She works as a translator.",
+   "reason": "dans-en:set_en",
+   "point": "lieu",
+   "about": [
+    "en tant que"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "au",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B2",
+   "fr": "Il a agi ___ l'intérêt de tous.",
+   "en": "He acted in everyone's interest.",
+   "reason": "dans-en:set_dans",
+   "point": "lieu",
+   "about": [
+    "dans l'intérêt de"
+   ],
+   "answer": "dans",
+   "choices": [
+    "en",
+    "dans",
+    "au",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B2",
+   "fr": "Le vol est annulé ___ raison de la grève.",
+   "en": "The flight is cancelled because of the strike.",
+   "reason": "dans-en:set_en",
+   "point": "lieu",
+   "about": [
+    "en raison de"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "au",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B2",
+   "fr": "Je t'aiderai ___ la mesure du possible.",
+   "en": "I'll help you as far as possible.",
+   "reason": "dans-en:set_dans",
+   "point": "lieu",
+   "about": [
+    "dans la mesure du possible"
+   ],
+   "answer": "dans",
+   "choices": [
+    "en",
+    "dans",
+    "au",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B2",
+   "fr": "Le prix change ___ fonction de la saison.",
+   "en": "The price changes according to the season.",
+   "reason": "dans-en:set_en",
+   "point": "lieu",
+   "about": [
+    "en fonction de"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "au",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B2",
+   "fr": "C'est, ___ l'ensemble, un bon film.",
+   "en": "It is, on the whole, a good film.",
+   "reason": "dans-en:set_dans",
+   "point": "lieu",
+   "about": [
+    "dans l'ensemble"
+   ],
+   "answer": "dans",
+   "choices": [
+    "en",
+    "dans",
+    "au",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "B2",
+   "fr": "Les Français dorment ___ moyenne sept heures.",
+   "en": "French people sleep seven hours on average.",
+   "reason": "dans-en:set_en",
+   "point": "lieu",
+   "about": [
+    "en moyenne"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "au",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "C1",
+   "fr": "La décision sera rendue ___ un délai de deux mois.",
+   "en": "The decision will be given within two months.",
+   "reason": "dans-en:set_dans",
+   "point": "lieu",
+   "about": [
+    "dans un délai de"
+   ],
+   "answer": "dans",
+   "choices": [
+    "en",
+    "dans",
+    "au",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "C1",
+   "fr": "Le quartier a changé ___ l'espace de dix ans.",
+   "en": "The area has changed in the space of ten years.",
+   "reason": "dans-en:set_en",
+   "point": "lieu",
+   "about": [
+    "en l'espace de"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "au",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "C1",
+   "fr": "Nous restons ___ l'attente de votre réponse.",
+   "en": "We look forward to your reply.",
+   "reason": "dans-en:set_dans",
+   "point": "lieu",
+   "about": [
+    "dans l'attente de"
+   ],
+   "answer": "dans",
+   "choices": [
+    "en",
+    "dans",
+    "au",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "C1",
+   "fr": "Le dossier a été traité ___ mon absence.",
+   "en": "The file was dealt with in my absence.",
+   "reason": "dans-en:set_en",
+   "point": "lieu",
+   "about": [
+    "en mon absence"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "au",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "C1",
+   "fr": "Ces mesures s'inscrivent ___ le cadre d'une réforme plus large.",
+   "en": "These measures are part of a wider reform.",
+   "reason": "dans-en:set_dans",
+   "point": "lieu",
+   "about": [
+    "dans le cadre de"
+   ],
+   "answer": "dans",
+   "choices": [
+    "en",
+    "dans",
+    "au",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "C1",
+   "fr": "Il s'entraîne ___ vue du championnat.",
+   "en": "He's training with the championship in mind.",
+   "reason": "dans-en:set_en",
+   "point": "lieu",
+   "about": [
+    "en vue de"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "au",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "C1",
+   "fr": "Elle a pris la parole ___ nom de ses collègues.",
+   "en": "She spoke on behalf of her colleagues.",
+   "reason": "dans-en:set_au",
+   "point": "lieu",
+   "about": [
+    "au nom de"
+   ],
+   "answer": "au",
+   "choices": [
+    "en",
+    "dans",
+    "au",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "C1",
+   "fr": "L'enquête est toujours ___ cours.",
+   "en": "The investigation is still under way.",
+   "reason": "dans-en:bare",
+   "point": "lieu",
+   "about": [
+    "cours"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "à",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "C1",
+   "fr": "Le texte est resté ___ vigueur jusqu'en 2010.",
+   "en": "The text remained in force until 2010.",
+   "reason": "dans-en:bare",
+   "point": "lieu",
+   "about": [
+    "vigueur"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "à",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "C1",
+   "fr": "Le traité a été négocié ___ secret.",
+   "en": "The treaty was negotiated in secret.",
+   "reason": "dans-en:bare",
+   "point": "lieu",
+   "about": [
+    "secret"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "à",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "C1",
+   "fr": "L'accord a été conclu ___ moins de vingt-quatre heures.",
+   "en": "The agreement was reached in less than twenty-four hours.",
+   "reason": "dans-en:takes",
+   "point": "duree",
+   "about": [
+    "moins de vingt-quatre heures"
+   ],
+   "answer": "en",
+   "choices": [
+    "en",
+    "dans",
+    "depuis",
+    "pendant",
+    "pour"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "C1",
+   "fr": "La question se posera de nouveau ___ une génération.",
+   "en": "The question will come up again in a generation.",
+   "reason": "dans-en:later",
+   "point": "duree",
+   "about": [
+    "une génération"
+   ],
+   "answer": "dans",
+   "choices": [
+    "en",
+    "dans",
+    "depuis",
+    "pendant",
+    "pour"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "C1",
+   "fr": "Les prix n'ont cessé d'augmenter ___ la réforme.",
+   "en": "Prices have kept rising since the reform.",
+   "reason": "dans-en:since",
+   "point": "duree",
+   "about": [
+    "la réforme"
+   ],
+   "answer": "depuis",
+   "choices": [
+    "en",
+    "dans",
+    "depuis",
+    "pendant",
+    "pour"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "C1",
+   "fr": "Le pouvoir a changé de mains ___ la guerre.",
+   "en": "Power changed hands during the war.",
+   "reason": "dans-en:over",
+   "point": "duree",
+   "about": [
+    "la guerre"
+   ],
+   "answer": "pendant",
+   "choices": [
+    "en",
+    "dans",
+    "depuis",
+    "pendant",
+    "pour"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "C1",
+   "fr": "Le contrat est reconduit ___ trois ans.",
+   "en": "The contract is renewed for three years.",
+   "reason": "dans-en:planned",
+   "point": "duree",
+   "about": [
+    "trois ans"
+   ],
+   "answer": "pour",
+   "choices": [
+    "en",
+    "dans",
+    "depuis",
+    "pendant",
+    "pour"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "C1",
+   "fr": "Cet usage s'est répandu ___ les années d'après-guerre.",
+   "en": "This usage spread in the post-war years.",
+   "reason": "dans-en:decade",
+   "point": "dates",
+   "about": [
+    "les années d'après-guerre"
+   ],
+   "answer": "dans",
+   "choices": [
+    "en",
+    "dans",
+    "au",
+    "sur"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "level": "C1",
+   "fr": "Il a changé d'avis ___ le but de plaire.",
+   "en": "He changed his mind in order to please.",
+   "reason": "dans-en:set_dans",
+   "point": "lieu",
+   "about": [
+    "dans le but de"
+   ],
+   "answer": "dans",
+   "choices": [
+    "en",
+    "dans",
+    "au",
+    "sur"
    ]
   }
  ]

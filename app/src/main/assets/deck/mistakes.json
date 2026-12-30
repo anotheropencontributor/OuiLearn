@@ -1,5 +1,5 @@
 {
- "version": 28,
+ "version": 29,
  "categories": [
   {
    "id": "calques",
@@ -1387,7 +1387,12 @@
    ],
    "grammarWords": [
     "depuis"
-   ]
+   ],
+   "practice": {
+    "small_words": [
+     "dans-en/since/over"
+    ]
+   }
   },
   {
    "id": "pendant-pour",
@@ -1444,7 +1449,12 @@
     "pendant",
     "depuis",
     "pour"
-   ]
+   ],
+   "practice": {
+    "small_words": [
+     "dans-en/since/over/planned"
+    ]
+   }
   },
   {
    "id": "places",
@@ -3894,7 +3904,12 @@
    "grammarWords": [
     "dans",
     "en"
-   ]
+   ],
+   "practice": {
+    "small_words": [
+     "dans-en/later/takes"
+    ]
+   }
   },
   {
    "id": "superlatif-de",
@@ -4010,6 +4025,11 @@
      "why": "The TV as a medium takes « à »."
     }
    ],
+   "practice": {
+    "small_words": [
+     "dans-en/inside/ride/on_foot/bare"
+    ]
+   },
    "words": [
     "lx-bus-noun",
     "lx-autobus-noun",

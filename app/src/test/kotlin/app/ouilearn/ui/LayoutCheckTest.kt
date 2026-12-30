@@ -714,15 +714,22 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
     private fun topics() {
         click(Res.string.nav_browse)
         waitFor(Res.string.browse_home_search)
-        click(Res.string.topics_title)
-        // A wide window has the first topic open beside the list, and no line above the list.
-        compose.waitUntil(20_000) { exists(Res.string.topics_intro) || exists(Res.string.topics_practice_counts) }
+        waitFor(Res.string.topics_title)
+        val health = hasText(if (language.startsWith("fr")) "Santé" else "Health", substring = true) and hasClickAction()
+        // A tablet on its side shows the topics on Browse itself, so no tile leads to their list.
+        val list = compose.onAllNodes(named(Res.string.topics_title) and hasClickAction()).fetchSemanticsNodes().isNotEmpty()
+        if (list) {
+            click(Res.string.topics_title)
+            // A wide window has the first topic open beside the list, and no line above the list.
+            compose.waitUntil(20_000) { exists(Res.string.topics_intro) || exists(Res.string.topics_practice_counts) }
+        }
         val wide = !exists(Res.string.topics_intro)
         capture("topics")
-        val health = hasText(if (language.startsWith("fr")) "Santé" else "Health", substring = true) and hasClickAction()
-        // Large text leaves it below the screen, where it isn't built yet.
-        compose.onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(health)
-        idle()
+        if (list) {
+            // Large text leaves it below the screen, where it isn't built yet.
+            compose.onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(health)
+            idle()
+        }
         compose.onAllNodes(health).onFirst().performSemanticsAction(SemanticsActions.OnClick)
         idle()
         waitFor(Res.string.topics_practice_counts)

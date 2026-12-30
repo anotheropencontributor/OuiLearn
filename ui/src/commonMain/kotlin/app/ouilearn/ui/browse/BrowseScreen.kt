@@ -284,6 +284,7 @@ fun BrowseScreen(
                             // A large window has the room for every topic, so nothing leads to them.
                             val places = places(topics = topicsUi == null)
                             if (large && !learned) {
+                                if (shown.lookedUp) YourWords(shown, notes = false, onOpen)
                                 FindBy(places, onOpen)
                             } else if (twoColumns && learned && (!large || shown.slipping.isNotEmpty())) {
                                 val three = large
@@ -319,7 +320,7 @@ fun BrowseScreen(
 }
 
 /** From this width the topics show on the page itself, each of them at least [TOPIC_WIDTH] wide. */
-private val LARGE = 1160.dp
+private val LARGE = 1000.dp
 private val TOPIC_WIDTH = 180.dp
 private val COLUMN_GAP = 40.dp
 private val LIST_HEIGHT = 480.dp
@@ -386,8 +387,10 @@ private fun Slipping(words: List<SlippingWord>, meanings: Boolean, onOpenEntry: 
 }
 
 /** A low tile with its icon and [name] on one line, and [count] in brackets after it. */
-private class Way(val icon: ImageVector, val name: String, val route: Any, val count: String? = null) {
-    val label = if (count == null) name else "$name ($count)"
+private class Way(val icon: ImageVector, val name: String, val route: Any, count: String? = null) {
+    /** With large text it goes to the next line as a whole. */
+    val count = count?.let { " (${it.replace(' ', '\u00A0')})" }
+    val label = name + this.count.orEmpty()
 }
 
 /** The way to the words of this group, with how many there are. */
@@ -432,7 +435,7 @@ private fun WayTile(way: Way, modifier: Modifier, onClick: () -> Unit) {
             Text(
                 buildAnnotatedString {
                     append(way.name)
-                    if (way.count != null) withStyle(SpanStyle(color = quiet, fontWeight = FontWeight.Normal)) { append(" (${way.count})") }
+                    if (way.count != null) withStyle(SpanStyle(color = quiet, fontWeight = FontWeight.Normal)) { append(way.count) }
                 },
                 style = MaterialTheme.typography.titleSmall,
                 modifier = Modifier.weight(1f),

@@ -803,7 +803,7 @@ Code: `ui/components/WideLayout.kt`, `ui/Tabs.kt`, `ui/components/Overview.kt`, 
 | 840 dp | A list and the page opened from it stand side by side, Settings shows its folders beside the open one, and Today, Progress, setup, and a trainer's first page have two columns |
 | 900 dp of page | Today has the routine as a third card at the top (`THREE_CARDS`) |
 | 940 dp of page | A page that is read has its overview in a panel beside it (`OverviewPageWidth`) |
-| 1160 dp, and 480 dp high | Browse shows the topics themselves as tiles, in place of the tile that leads to them |
+| 1000 dp of page, and 480 dp high | Browse shows the topics themselves as tiles, in place of the tile that leads to them |
 | 1200 dp | The rail becomes the sidebar (`SIDEBAR_SCREEN_DP`) |
 | 1280 dp | Progress has three columns |
 | 1400 dp | Conjugation shows all its tenses, the phrase trainers eight phrases, and **Le or la?** four columns of endings |

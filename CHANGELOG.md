@@ -73,7 +73,7 @@ Your progress stays as it is.
 
 ### Browse and search
 
-- **Browse** fits on a phone's screen until words keep slipping. The ways to find something, such as **Topics** and **Grammar**, are tiles, and **Known**, **My notes**, and **History** take less room. On a large window **My notes** is one of the tiles.
+- **Browse** fits on a phone's screen until words keep slipping. The ways to find something, such as **Topics** and **Grammar**, are tiles, and **Known**, **My notes**, and **History** take less room. On a large window **My notes** is one of the tiles, and most laptops now show the topics themselves too.
 - The list of every word is called **All words** there.
 
 ### Lessons

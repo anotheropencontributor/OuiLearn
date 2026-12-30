@@ -233,7 +233,8 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     var hasPages by rememberSaveable { mutableStateOf(false) }
     var openedAtStart by remember { mutableStateOf(start is LookUpRoute && !hasPages) }
     LaunchedEffect(Unit) { hasPages = true }
-    var learnTab by remember { mutableIntStateOf(learnTab(container.settingsState.value)) }
+    // The section of Learn picked since the app opened. Before that it is the stored one, which a backup restored during setup can still change.
+    var pickedLearnTab by remember { mutableStateOf<Int?>(null) }
     var settingsResetTick by rememberSaveable { mutableIntStateOf(0) }
     var settingsFolder by rememberSaveable { mutableStateOf<String?>(null) }
     // Kept here, since Today can't tell being left for another page from the app going to the background, which doesn't end it.
@@ -522,9 +523,9 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 val learn = route == PhrasebookRoute
                 val settings = route == SettingsRoute
                 TabState(
-                    learnTab = if (learn) learnTab else 0,
+                    learnTab = if (learn) pickedLearnTab ?: learnTab(layoutSettings) else 0,
                     onLearnTab = {
-                        learnTab = it
+                        pickedLearnTab = it
                         container.keepLearnTab(it)
                     },
                     settingsResetTick = if (settings) settingsResetTick else 0,

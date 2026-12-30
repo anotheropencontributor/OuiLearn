@@ -126,10 +126,11 @@ object ReadingLibrary {
 
     /**
      * The short texts at [level] to listen to, in the suggested order, those not yet in [read] first.
-     * One about the other region than the learner's [region] comes after the rest.
+     * One about the other region than the learner's [region] comes after the rest. Those about culture
+     * have a place of their own ([Culture.next]).
      */
     fun toHear(texts: List<ReadingText>, level: Level, read: Set<String>, region: Region): List<ReadingText> =
-        texts.filter { it.level == level && !it.paged }.sortedWith(compareBy({ it.id in read }, { !suits(it, region) }))
+        texts.filter { it.level == level && !it.paged && it.culture == null }.sortedWith(compareBy({ it.id in read }, { !suits(it, region) }))
 
     /**
      * The short texts Today picks from, one for each study day: those at [level] not yet in [read],

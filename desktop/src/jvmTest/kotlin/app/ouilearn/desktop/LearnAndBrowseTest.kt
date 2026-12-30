@@ -594,8 +594,8 @@ class LearnAndBrowseTest {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             fun width(text: String) = onAllNodes(hasText(text) and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot.width
             click("Browse")
-            waitFor("Learning (1 word)")
-            assertEquals(width("My notes"), width("Learning (1 word)"))
+            waitFor("Learning (1\u00A0word)")
+            assertEquals(width("My notes"), width("Learning (1\u00A0word)"))
             runBlocking {
                 val settings = app.container.settings.current()
                 app.container.study.setFlag(known, Flag.Mastered, settings)
@@ -615,6 +615,20 @@ class LearnAndBrowseTest {
         }
     }
 
+    /** Looking words up comes before learning any, and a large window has its history then too. */
+    @Test
+    fun aLaptopShowsTheTopicsAndTheHistoryBeforeAnyWordIsLearned() = withApp { app ->
+        runBlocking { app.container.lookUps.record(LookedUp(LookedUpKind.Card, "lx-chien-noun")).join() }
+        for (width in listOf(1280, 1440)) runDesktopComposeUiTest(width = width, height = 800) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Browse")
+            waitFor("Food and cooking")
+            assertTrue(onAllNodes(hasText("Topics") and hasClickAction()).fetchSemanticsNodes().isEmpty())
+            click("History")
+            waitFor("Back")
+        }
+    }
+
     /** On an ordinary phone everything on Browse shows at once, down to the last tile, and nothing lies behind the tabs. */
     @Test
     fun browseFitsAPhone() = withApp { app ->
@@ -626,7 +640,7 @@ class LearnAndBrowseTest {
         runDesktopComposeUiTest(width = 360, height = 740) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             click("Browse")
-            waitFor("Known (1 word)")
+            waitFor("Known (1\u00A0word)")
             waitForIdle()
             fun box(text: String) = onNode((hasText(text) or hasContentDescription(text)) and hasClickAction()).fetchSemanticsNode().boundsInRoot
             assertEquals(box("My notes").top, box("History").top)

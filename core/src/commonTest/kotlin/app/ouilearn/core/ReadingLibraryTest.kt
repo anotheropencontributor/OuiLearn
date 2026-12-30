@@ -183,6 +183,8 @@ class ReadingLibraryTest {
         assertEquals(listOf("frigo", "fable", "texto"), order(Region.France))
         assertEquals(listOf("texto", "fable", "frigo"), order(Region.Quebec))
         assertEquals(listOf("fable", "texto", "frigo"), order(Region.France, "frigo"))
+        val withCulture = a1 + a1.first().copy(id = "apero", culture = CultureGroup.Life)
+        assertEquals(order(Region.France), ReadingLibrary.toHear(withCulture, Level.A1, emptySet(), Region.France).map { it.id })
     }
 
     @Test

@@ -52,7 +52,7 @@ class WindowsTest {
     fun anExplanationIsAWindowThatClosesInEveryWay() = app { _ ->
         click("Learn")
         for (close in listOf<() -> Unit>({ click("Close") }, { esc() }, { clickOutside() })) {
-            click("About Lessons")
+            click("About Practice")
             waitFor { isOpen() }
             val window = window()
             assertTrue(window.left >= 24 && window.top >= 24 && window.right <= WIDTH - 24 && window.bottom <= HEIGHT - 24, "$window")
@@ -67,7 +67,7 @@ class WindowsTest {
     @Test
     fun theFocusGoesInAndComesBack() = app { _ ->
         click("Learn")
-        val button = hasContentDescription("About Lessons") and hasClickAction()
+        val button = hasContentDescription("About Practice") and hasClickAction()
         waitFor { onAllNodes(button).fetchSemanticsNodes().isNotEmpty() }
         press(Key.DirectionDown)
         onAllNodes(button).onFirst().performSemanticsAction(SemanticsActions.RequestFocus)

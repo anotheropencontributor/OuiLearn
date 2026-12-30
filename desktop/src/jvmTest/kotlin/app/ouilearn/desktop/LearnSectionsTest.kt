@@ -20,25 +20,30 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.data.Settings
 import app.ouilearn.ui.components.SquareTiles
 import app.ouilearn.ui.components.Tile
@@ -82,6 +87,50 @@ class LearnSectionsTest {
                 waitForSelected("Lessons")
                 waitFor("Next lesson")
             }
+        }
+    }
+
+    /** A backup restored during setup brings the section with it, after the pages were made. */
+    @Test
+    fun learnOpensOnTheSectionOfARestoredBackup() = withDesktopApp({ pastSetup(it) }) { app ->
+        open(412, app) {
+            waitFor("Learn")
+            runBlocking { app.container.settings.update { it.copy(learnSection = "Lessons") } }
+            waitUntil("it is read", 30_000) { app.container.settingsState.value?.learnSection == "Lessons" }
+            click("Learn")
+            waitForSelected("Lessons")
+        }
+    }
+
+    @Test
+    fun everyTileOpensItsPageAndBackLeadsToTheSamePlace() = withDesktopApp({ pastSetup(it) }) { app ->
+        for (width in listOf(412, 1440)) open(width, app) {
+            click("Learn")
+            for (name in NAMES) {
+                val tile = onAllNodes(hasText(name) and hasClickAction() and hasAnyAncestor(hasScrollAction())).also { waitUntil(name, 30_000) { it.fetchSemanticsNodes().isNotEmpty() } }.onLast()
+                tile.performScrollTo()
+                waitForIdle()
+                val place = tile.fetchSemanticsNode().positionInRoot
+                // The floating tabs may lie over its middle.
+                tile.performSemanticsAction(SemanticsActions.OnClick)
+                // What to say begins at once, as a round that is closed.
+                click(if (name == "What to say") "Close" else "Back")
+                waitForSelected("Practice")
+                waitFor("Search words, lessons, and texts")
+                waitForIdle()
+                assertEquals(place, tile.fetchSemanticsNode().positionInRoot, "$name at $width")
+            }
+        }
+    }
+
+    /** Counts are longer than the examples before them. */
+    @Test
+    fun aLaptopKeepsFourAcrossOnceThereAreCounts() = withDesktopApp({ pastSetup(it) }) { app ->
+        repeat(1_000) { app.container.activityProgress.recordPhraseRight(PhraseKind.Expressions) }
+        open(1280, app) {
+            click("Learn")
+            waitFor("1,000 correct answers")
+            assertEquals(listOf(4), rows(NAMES.subList(3, 7)).map { it.size })
         }
     }
 

@@ -164,7 +164,10 @@ fun SquareTiles(tiles: List<Tile>, height: Dp, alike: List<Tile> = tiles) {
         val large = nameBesideIcon()
         val largeLine = MaterialTheme.typography.bodyMedium
         val across = listOf(4, 3).filter { tiles.size % it == 0 }.flatMap { count ->
-            (1..3).map { SquareFit(count, Spacing.l, large, largeLine, beside = true, names = it) } + SquareFit(count, Spacing.l, small, line, beside = true)
+            (1..3).map { SquareFit(count, Spacing.l, large, largeLine, beside = true, names = it) } +
+                // A count is longer than the examples it takes the place of, and shouldn't double the rows on a laptop.
+                (1..3).map { SquareFit(count, Spacing.l, large, line, beside = true, names = it) }.filter { wide(count) >= BESIDE_WIDTH } +
+                SquareFit(count, Spacing.l, small, line, beside = true)
         } +
             listOfNotNull(
                 SquareFit(2, Spacing.l, large, largeLine, beside = true, names = 2).takeIf { wide(2) >= BESIDE_WIDTH },
@@ -224,7 +227,7 @@ private val SQUARE_ICON = 32.dp
 private val BESIDE_ICON = 40.dp
 private val ICON_MARGIN = 3.dp
 
-/** Two across this wide have the icon beside the name as well. */
+/** A tile this wide has the icon beside the name with two across as well, and room for it with more. */
 private val BESIDE_WIDTH = 240.dp
 
 /** Taller than this, a tile is mostly empty. */

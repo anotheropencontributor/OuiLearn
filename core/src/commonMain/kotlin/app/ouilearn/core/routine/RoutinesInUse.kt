@@ -68,3 +68,10 @@ fun List<RoutineInUse>.status(counts: Map<RoutineStep, Int>, isoDay: Int, done: 
 /** Which of these routines ask for each step, by their place in the list. */
 fun List<Routine>.askedBy(): Map<RoutineStep, List<Int>> =
     flatMapIndexed { at, routine -> routine.items.map { it.step to at } }.groupBy({ it.first }, { it.second })
+
+/** The most steps besides flashcards and new words that a day of the week has with these [routines] in use. A lesson or text that isn't [done] can be on any day. */
+fun fullestDay(routines: List<Routine>, done: Set<RoutineStep>): Int {
+    val all = together(routines)
+    val steps = all.items.filterNot { it.kind.linked || it.kind.named && !it.again && it.step in done }
+    return (1..7).maxOf { day -> steps.count { it.kind.named || day in all.daysOf(it) } }
+}

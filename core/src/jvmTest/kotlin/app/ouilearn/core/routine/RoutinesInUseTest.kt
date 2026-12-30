@@ -123,4 +123,13 @@ class RoutinesInUseTest {
         assertTrue(both.on(monday, gender to 10).complete)
         assertFalse(both.on(monday + 1).reminds)
     }
+
+    @Test
+    fun theFullestDayCountsAStepTheyShareOnce() {
+        val mine = Routine(items = listOf(cards, RoutineItem(RoutineKind.LeOuLa, 10), RoutineItem(RoutineKind.Conjugation, 5, days = setOf(1))))
+        val course = Routine(items = listOf(cards, RoutineItem(RoutineKind.LeOuLa, 15, days = setOf(2)), RoutineItem(RoutineKind.Mistakes, 1, days = setOf(2)), RoutineItem(RoutineKind.NamedLesson, of = "a1-cafe")))
+        assertEquals(2, fullestDay(listOf(mine), emptySet()))
+        assertEquals(3, fullestDay(listOf(mine, course), emptySet()))
+        assertEquals(2, fullestDay(listOf(mine, course), setOf(lesson)))
+    }
 }

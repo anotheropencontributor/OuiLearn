@@ -182,9 +182,11 @@ fun Settings.usingBeside(plan: Routine): Settings? {
     if (routinesInUse.size >= Routine.MAX_IN_USE || routinesInUse.any { it.samePlanAs(plan) }) return null
     val saved = savedRoutines.filterNot { it.samePlanAs(plan) }
     if (saved.size + besideRoutines.size >= Routine.MAX_SAVED) return null
-    val number = (1..Routine.MAX_IN_USE).first { n -> besideRoutines.none { it.beside == n } }
-    return copy(routine = routine.copy(enabled = true), besideRoutines = besideRoutines + plan.sanitized().plan().copy(beside = number), savedRoutines = saved)
+    return copy(routine = routine.copy(enabled = true), besideRoutines = besideRoutines + plan.sanitized().plan().copy(beside = freeNumber), savedRoutines = saved)
 }
+
+/** The number that the next routine gets beside the others in use. */
+val Settings.freeNumber: Int get() = (1..Routine.MAX_IN_USE).first { n -> besideRoutines.none { it.beside == n } }
 
 /** These settings without the routine [at] this place among those in use. It is the first of the saved ones then, unless it is [held] by its course. The only one in use stays. */
 internal fun Settings.pausing(at: Int, held: Boolean = false): Settings? {
@@ -204,10 +206,19 @@ internal fun Settings.puttingFirst(at: Int): Settings {
 internal fun Settings.changingInUse(change: (Routine) -> Routine): Settings =
     copy(routine = change(routine), besideRoutines = besideRoutines.map { change(it).copy(beside = it.beside) })
 
-/** These settings with the routine in use changed that has the number [beside], or the first one without a number. */
-internal fun Settings.changing(beside: Int?, change: (Routine) -> Routine): Settings =
-    if (beside == null) copy(routine = change(routine))
-    else copy(besideRoutines = besideRoutines.map { if (it.beside == beside) change(it).copy(beside = beside) else it })
+/** These settings with the routine in use changed that has the number [beside], or the first one without a number. Its goals and switches are those of the first. */
+internal fun Settings.changing(beside: Int?, change: (Routine) -> Routine): Settings {
+    if (beside == null) return copy(routine = change(routine))
+    val new = change(usedAs(beside) ?: return this)
+    return copy(
+        routine = routine.copy(enabled = new.enabled, goals = new.goals, remindOnRoutineDaysOnly = new.remindOnRoutineDaysOnly, confetti = new.confetti),
+        besideRoutines = besideRoutines.map { if (it.beside == beside) new.plan().copy(beside = beside) else it },
+    )
+}
+
+/** The routine in use that has the number [beside], or the first one without a number, with the goals and switches they share. */
+fun Settings.usedAs(beside: Int?): Routine? =
+    if (beside == null) routine else besideRoutines.firstOrNull { it.beside == beside }?.let { routine.using(it).copy(enabled = routine.enabled, beside = beside) }
 
 /** Where among those in use the course is that [plan] is a week of. It is in use once at most. */
 internal fun Settings.placeOfCourse(plan: Routine): Int? = plan.course?.let { course -> routinesInUse.indexOfFirst { it.course == course } }?.takeIf { it >= 0 }

@@ -8,7 +8,7 @@ Des textes lus à voix haute, en entier ou un paragraphe à la fois, à la vites
 Un clic sur un mot d’une leçon ou d’un texte pour voir son sens et l’ajouter à vos cartes
 Des synonymes et des contraires qui s’ouvrent d’un clic
 Une page par point de grammaire, avec ses leçons, ses exercices et les erreurs fréquentes
-Des exercices sur la conjugaison, les expressions et les terminaisons qui indiquent le genre d’un nom
+Des exercices sur la conjugaison, les expressions, les petits mots comme « en » et « y », et les terminaisons qui indiquent le genre d’un nom
 Plus de 100 erreurs fréquentes des anglophones, expliquées et travaillées
 La liste de vocabulaire du cours transformée en cartes, que vous voyez avant de les ajouter
 Vos propres textes, et des notes à côté de chaque leçon, texte ou mot

@@ -107,6 +107,26 @@ class OwnTextPagesTest {
         }
     }
 
+    /** The place and the wine are spelled alike: each adds its own card. */
+    @Test
+    fun aWordTappedInATextAddsTheCardItOpened() = withApp { app ->
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            openReading()
+            click("Add a text")
+            write("The text", "Marc boit du Champagne.\n\nElle habite en Champagne.")
+            click("Add to Reading")
+            fun asked(id: String) = runBlocking { app.container.study.cards(id) }.any { it.priority > 0 }
+            tap("Champagne", "Elle habite en Champagne.")
+            click("Add to my cards")
+            waitFor { asked("tp-champagne") }
+            assertTrue(!asked("lx-champagne-noun"))
+            tap("Champagne", "Marc boit du Champagne.")
+            click("Add to my cards")
+            waitFor { asked("lx-champagne-noun") }
+        }
+    }
+
     @Test
     fun whatIsWrittenIsNotLostByAccident() = withApp { app ->
         runDesktopComposeUiTest(width = 412, height = 1600) {
@@ -318,6 +338,15 @@ class OwnTextPagesTest {
         onAllNodes(hasText(text) or hasContentDescription(text)).fetchSemanticsNodes().isNotEmpty()
 
     private fun DesktopComposeUiTest.waitFor(condition: () -> Boolean) = waitUntil(timeoutMillis = 30_000, condition = condition)
+
+    /** Opens [word] in the paragraph [text], as a screen reader does. */
+    private fun DesktopComposeUiTest.tap(word: String, text: String) {
+        fun meaning() = onAllNodes(hasText(text)).fetchSemanticsNodes().flatMap { it.config.getOrNull(SemanticsActions.CustomActions).orEmpty() }
+            .firstOrNull { it.label == "Meaning of $word" }
+        waitUntil("“$word” can be tapped", 30_000) { meaning() != null }
+        runOnIdle { meaning()!!.action() }
+        waitForIdle()
+    }
 
     private fun DesktopComposeUiTest.click(name: String) {
         val button = (hasContentDescription(name) or hasText(name)) and hasClickAction() and !hasSetTextAction()

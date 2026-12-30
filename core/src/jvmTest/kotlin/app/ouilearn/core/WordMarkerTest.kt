@@ -2225,6 +2225,46 @@ class WordMarkerTest {
             Triple("Le mont Saint-Michel est beau.", "mont Saint-Michel", "tp-mont-saint-michel"),
             Triple("Le St-Laurent est large.", "St-Laurent", "tp-saint-laurent"),
             Triple("Sur les Champs-Elysées.", "Champs-Elysées", "tp-champs-elysees"),
+            Triple("Sur les Champs Élysées.", "Champs Élysées", "tp-champs-elysees"),
+            Triple("Elle habite à St-Malo.", "St-Malo", "tp-saint-malo"),
+            Triple("Le Mont Saint Michel est beau.", "Mont Saint Michel", "tp-mont-saint-michel"),
+            // Other titles and first names, and what only looks like them.
+            Triple("Le Dr Laval est arrivé.", "Laval", null),
+            Triple("Dr. Laval est arrivé.", "Laval", null),
+            Triple("Le professeur Laval est arrivé.", "Laval", null),
+            Triple("Me Laval est arrivé.", "Laval", null),
+            Triple("Sophie Champagne est arrivée.", "Champagne", null),
+            Triple("Claude Champagne était compositeur.", "Champagne", null),
+            Triple("François-Philippe Champagne est arrivé.", "Champagne", null),
+            Triple("Avec Sophie, Paris est belle.", "Paris", "tp-paris"),
+            Triple("DR Congo", "Congo", "congo"),
+            // More wines, and the city after « venir de ».
+            Triple("Un vieux Bordeaux.", "Bordeaux", "lx-bordeaux-noun"),
+            Triple("Le vieux Bordeaux.", "Bordeaux", "tp-bordeaux"),
+            Triple("Du bon Champagne.", "Champagne", "lx-champagne-noun"),
+            Triple("Mon Champagne préféré.", "Champagne", "lx-champagne-noun"),
+            Triple("Deux Champagne, s'il vous plaît.", "Champagne", "lx-champagne-noun"),
+            Triple("Un peu de Bordeaux.", "Bordeaux", "lx-bordeaux-noun"),
+            Triple("Je ne viens pas de Bordeaux.", "Bordeaux", "tp-bordeaux"),
+            // « Corse » after an adjective or a verb, and « corser » with its object.
+            Triple("Un chant traditionnel corse.", "corse", "corse"),
+            Triple("Il parle corse.", "corse", "corse"),
+            Triple("La loi corse du 13 mai.", "corse", "corse"),
+            Triple("Le fromage corse le plus connu.", "corse", "corse"),
+            Triple("L'affaire se corse.", "corse", "lx-corser-verb"),
+            Triple("La sauce corse le plat.", "corse", "lx-corser-verb"),
+            Triple("Un Paris populaire.", "Paris", "tp-paris"),
+            Triple("Elle est Argentine.", "Argentine", "lx-argentin-adj"),
+            Triple("Dijon (Bourgogne)", "Bourgogne", "tp-bourgogne"),
+            Triple("La Nouvelle-Bretagne.", "Bretagne", null),
+            Triple("Le vignoble de Lavaux.", "Lavaux", null),
+            // All in capitals.
+            Triple("LA RÉUNION COMMENCE.", "RÉUNION", "lx-reunion-noun"),
+            Triple("L'ÎLE DE LA RÉUNION.", "LA RÉUNION", "tp-la-reunion"),
+            Triple("LA PREMIÈRE MANCHE.", "MANCHE", "le-la-manche"),
+            Triple("UN MAGNUM DE CHAMPAGNE.", "CHAMPAGNE", "lx-champagne-noun"),
+            Triple("ELLE VIT EN CHAMPAGNE.", "CHAMPAGNE", "tp-champagne"),
+            Triple("ELLE VIT À PARIS.", "PARIS", "tp-paris"),
         )
         assertEquals(opened, opened.map { (text, word, _) -> Triple(text, word, id(text, word)) })
     }
@@ -2282,6 +2322,18 @@ class WordMarkerTest {
         assertEquals("lx-sac-noun", apart["sac"])
         assertEquals("lx-machine-noun", apart["machine"])
         assertTrue(marker.tappable("Je l'ai vu quelque part.").any { it.word?.id == "grammar:quelque part" })
+    }
+
+    @Test
+    fun aHeroineIsNoDrug() {
+        val marker = bundledMarker()
+        fun opened(text: String) = marker.tappable(text).first { text.substring(it.start, it.end).lowercase().startsWith("héroïne") }.word?.id
+        for (text in listOf("Non, c'est son héroïne.", "L'héroïne déplace les objets par télékinésie.", "C'est l'héroïne du film.", "Les héroïnes du roman sont sœurs.")) {
+            assertEquals("lx-heros-noun", opened(text), text)
+        }
+        for (text in listOf("Il a arrêté l'héroïne il y a dix ans.", "Il est accro à l'héroïne.", "La police a trouvé dix kilos d'héroïne.", "l'héroïne")) {
+            assertEquals("heroine-drug", opened(text), text)
+        }
     }
 
     @Test

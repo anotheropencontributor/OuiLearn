@@ -41,6 +41,9 @@ internal fun digitFollows(text: String, from: Int): Boolean {
     return false
 }
 
+/** Whether [text] is a title or a message all in capitals, where a capital marks no name. */
+internal fun inCapitals(text: String): Boolean = text.none { it.isLowerCase() }
+
 /** Whether the word at [start] opens the text, a line, a sentence, a quotation or a line of dialogue. */
 internal fun startsSentence(text: String, start: Int): Boolean {
     var i = start - 1

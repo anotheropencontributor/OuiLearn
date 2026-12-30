@@ -225,12 +225,16 @@ internal class WordIndex(
             .distinct()
 
     private companion object {
-        /** The islands and the rock that these places are named after, an abbreviation, and a capital with no accent. */
+        /** The islands and the rock that these places are named after, abbreviations, a capital with no accent, and hyphens left out. */
         val PLACES_WRITTEN_OTHERWISE = mapOf(
             "îles de la Madeleine" to "tp-iles-de-la-madeleine",
             "mont Saint-Michel" to "tp-mont-saint-michel",
             "St-Laurent" to "tp-saint-laurent",
+            "St-Malo" to "tp-saint-malo",
+            "Mont Saint Michel" to "tp-mont-saint-michel",
             "Champs-Elysées" to "tp-champs-elysees",
+            "Champs Élysées" to "tp-champs-elysees",
+            "Champs Elysées" to "tp-champs-elysees",
         )
         val BY_LEVEL = compareBy<MarkWord>({ it.level }, { it.term.length })
         val CONTRACTIONS = mapOf("du" to "de", "des" to "de", "au" to "à", "aux" to "à")

@@ -40,6 +40,8 @@ internal val NEVER_GENERATED = setOf(
     "bois", "boit", "mouche", "tente", "sois", "soit", "voie", "voies", "vers", "fils", "peux",
     "pas", "plus", "tous", "toutes", "sous", "cours", "courses", "vacances", "mesure", "suis", "suit",
     "dans",
+    // The vineyards of Lavaux, in Switzerland, are no plural of Laval.
+    "lavaux",
 )
 
 // A whole word followed by a space, or an elided one: « le chat », « l'eau », never the « la » of « lame ».

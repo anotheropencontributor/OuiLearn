@@ -70,16 +70,24 @@ class WordMarker(
         word in NAMES && words.listed(word).none { Articles.isName(it.term) }
     }
 
-    /** Whether token [i] is spelled like a place and is the last name of someone: « M. Laval », « Mme Paris », « Pierre Laval ». */
+    /** Whether token [i] is spelled like a place and is the last name of someone: « M. Laval », « Dr Paris », « Sophie Champagne ». */
     private fun isSomeone(text: String, tokens: List<Token>, i: Int): Boolean {
         val before = tokens.getOrNull(i - 1) ?: return false
         if (!text[tokens[i].start].isUpperCase() || words.listed(tokens[i].text).none { Articles.isName(it.term) }) return false
         return when (text.substring(before.end, tokens[i].start).replace('\u00a0', ' ')) {
-            " " -> before.text in TITLES || (skipNames && isName(text.substring(before.start, before.end)))
-            ". " -> before.text == "m" && text[before.start] == 'M'
+            " " -> before.text in TITLES || isShortTitle(text, before) || (text[before.start].isUpperCase() && isFirstName(text, before))
+            ". " -> isShortTitle(text, before)
             else -> false
         }
     }
+
+    /** « M », « Dr », and « Me », but not « me » or the initials « DR ». */
+    private fun isShortTitle(text: String, token: Token): Boolean =
+        token.text in SHORT_TITLES && text[token.start].isUpperCase() && (token.text == "m" || text[token.end - 1].isLowerCase())
+
+    /** « Pierre », « Sophie », and « François-Philippe ». */
+    private fun isFirstName(text: String, token: Token): Boolean =
+        token.text.split('-').all { it in FIRST_NAMES } || (skipNames && isName(text.substring(token.start, token.end)))
 
     /** Every deck word there is, for what reads their meanings. */
     internal val deckWords: Collection<MarkWord> get() = words.byId.values + small.values
@@ -195,7 +203,7 @@ class WordMarker(
             // « Mets-en ! » agrees in Québec, but « mets-en deux dans le sac » puts some there.
             val puts = token.text == "mets-en" && i < tokens.lastIndex && joinable(text, tokens, i, 2)
             val word = if (goes || puts) null else senses.pick(text, tokens, i)?.let { senses.nameOrNot(text, tokens, i, it) }?.let { senses.withoutNames(text, token, it) }
-                ?.takeUnless { isSomeone(text, tokens, i) }
+                ?.let { senses.heroine(tokens, i, it) }?.takeUnless { isSomeone(text, tokens, i) }
             if (word != null || '-' !in token.text) {
                 out += TextWord(token.start, token.end, token.text, word, word?.let { senses.other(text, tokens, i, it) })
             } else {
@@ -315,7 +323,19 @@ class WordMarker(
             "julien", "pierre", "rose", "roux", "forestier", "billot", "félicité", "passepartout", "lac-saint-jean", "palais-royal",
             "racine", "avenant", "charmant", "rageuse", "violette", "cabriole", "baptiste", "cana", "suez", "fontaine", "laurent", "madeleine", "percé",
         )
-        private val TITLES = setOf("mme", "mlle", "madame", "mademoiselle", "monsieur")
+        private val TITLES = setOf(
+            "mme", "mlle", "madame", "mademoiselle", "monsieur", "docteur", "docteure", "professeur", "professeure", "maître",
+        )
+        /** Titles that are only read with a capital: « M. », and « Me » for « maître ». */
+        private val SHORT_TITLES = setOf("m", "mr", "dr", "me", "pr", "mme", "mlle")
+        /** First names that often stand before a last name spelled like a place, those of [NAMES] included. */
+        private val FIRST_NAMES = setOf(
+            "alain", "alice", "andré", "andrée", "anne", "antoine", "camille", "catherine", "charles", "claude", "daniel", "david",
+            "dominique", "édouard", "émilie", "éric", "françois", "françoise", "guy", "hélène", "henri", "isabelle", "jacques", "jean",
+            "jeanne", "jérôme", "julie", "léa", "louis", "louise", "luc", "lucas", "lucie", "marc", "marie", "maxime", "michel",
+            "michelle", "monique", "nathalie", "nicolas", "olivier", "patrick", "paul", "philippe", "pierre", "robert", "simon",
+            "sophie", "sylvie", "thérèse", "thomas", "valérie",
+        )
         private val SPLIT_NEGATIONS = setOf(
             GrammarWords.PREFIX + "ne... que",
             GrammarWords.PREFIX + "ne... plus",

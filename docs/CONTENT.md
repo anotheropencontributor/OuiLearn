@@ -458,7 +458,7 @@ Cards from the topics deck are only studied when their topic is focused, or in a
 
 The examples of a place are those of a country, *Mon cousin vient de la Gaspésie* and *Ma cousine habite en Gaspésie*, and say nothing about it. Write the same way of a place of the First Nations or the Inuit, with the name its people use (*wendat*).
 
-The gender of a town varies in French (*Montréal est beau*, *Montréal est belle*), so its card has none and shows the name alone. A name and a common noun spelled alike are two words, *la Manche* and *une manche*: a tap goes by the capital, and by the words around it where learners write a capital too many or leave it out (*du Champagne*, *à paris*, *M. Laval*). *Le Havre* is found in *au Havre* too.
+The gender of a town varies in French (*Montréal est beau*, *Montréal est belle*), so its card has none and shows the name alone. A name and a common noun spelled alike are two words, *la Manche* and *une manche*: a tap goes by the capital, and by the words around it where learners write a capital too many or leave it out (*du bon Champagne*, *à paris*) or the name is a person's (*Dr Laval*). In a text all in capitals, *LA RÉUNION*, *MANCHE*, and *CHAMPAGNE* are the ordinary words, since the place is the rarer one there. *Le Havre* is found in *au Havre* too.
 
 Prepositions follow the Office québécois de la langue française for Québec. Its pages, Usito, and Wiktionnaire give the words for the people. The city of Québec has no card of its own, because the country card `quebec` has both.
 

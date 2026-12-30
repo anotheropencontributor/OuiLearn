@@ -389,6 +389,8 @@ internal class Expressions(private val words: WordIndex) {
         if (n == 2 && (word.term.startsWith("La ") || word.term.startsWith("Le ")) && !hasCapital(text, tokens[i + 1]) &&
             words.candidates(last).isNotEmpty()
         ) return false
+        // « LA RÉUNION COMMENCE » is a meeting too: where all is in capitals, they say nothing. « L'ÎLE DE LA RÉUNION » is the island.
+        if (word.term == "La Réunion" && inCapitals(text) && tokens.getOrNull(i - 2)?.text != "île") return false
         // « Un rocher percé par la mer » is any rock with a hole, and « les monts blancs » are any white mountains.
         if ((word.term == "rocher Percé" || (word.term == "mont Blanc" && tokens[i].text == "monts")) && !hasCapital(text, tokens[i + n - 1])) return false
         // « De plus, … » is « moreover », but « rien de plus » is « nothing more ».

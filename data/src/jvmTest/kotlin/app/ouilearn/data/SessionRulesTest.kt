@@ -611,6 +611,22 @@ class SessionRulesTest {
         assertEquals("after the learner's own", listOf("f9", "user-1", "merci"), fresh(a1.copy(topics = setOf("health"), directions = StudyDirections.FrenchToEnglish)).take(3))
     }
 
+    /** With a topic put first, « bonjour » in English comes once the other first words are met, and not after the whole topic. */
+    @Test
+    fun aFirstWordComesBackInEnglishBeforeALongTopicEnds() = runBlocking {
+        val said = NewCardReader.FIRST_WORDS
+        install("core", said.map { entry(it, Level.A1, type = EntryType.Expression) })
+        install("topics", words("h", Level.A1, 90), mapOf("health" to (1..90).map { "h$it" }))
+        val first = settings.copy(newPerDay = 6, startLevel = Level.A1, topics = setOf("health"), firstTopics = setOf("health"))
+        suspend fun greetings(s: Settings = first) = session(s).cards.fresh().filter { it.entryId in said }.map { it.entryId to it.direction }
+        for (id in said.dropLast(1)) start(id)
+        assertEquals(listOf(said.last() to Direction.Recognition, said[0] to Direction.Production, said[1] to Direction.Production), greetings())
+        assertEquals("without English to French", listOf(said.last() to Direction.Recognition), greetings(first.copy(directions = StudyDirections.FrenchToEnglish)))
+        start(said.last(), at = noon)
+        start(said[0], at = noon)
+        assertEquals("met today", listOf(said[1], said[2]), greetings().map { it.first })
+    }
+
     /** Setup teaches « oui », which is then started. A learner who skipped it has it right after « bonjour ». */
     @Test
     fun ouiComesAfterBonjourUnlessSetupTaughtIt() = runBlocking {

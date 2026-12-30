@@ -1,5 +1,5 @@
 {
- "version": 30,
+ "version": 31,
  "words": [
   {
    "id": "lx-penser-verb",
@@ -67,13 +67,13 @@
    "level": "A1"
   },
   {
-   "id": "lx-pantalon-noun",
-   "term": "pantalon",
+   "id": "lx-prefere-adj",
+   "term": "préféré",
    "level": "A1"
   },
   {
-   "id": "lx-telephoner-verb",
-   "term": "téléphoner",
+   "id": "lx-droit-adv",
+   "term": "droit",
    "level": "A1"
   },
   {
@@ -82,8 +82,8 @@
    "level": "A1"
   },
   {
-   "id": "lx-celibataire-adj",
-   "term": "célibataire",
+   "id": "lx-souris-noun",
+   "term": "souris",
    "level": "A1"
   },
   {
@@ -92,8 +92,8 @@
    "level": "A1"
   },
   {
-   "id": "lx-fevrier-noun",
-   "term": "février",
+   "id": "lx-jambon-noun",
+   "term": "jambon",
    "level": "A1"
   },
   {
@@ -347,8 +347,8 @@
    "level": "B2"
   },
   {
-   "id": "lx-raisonner-verb",
-   "term": "raisonner",
+   "id": "lx-audacieux-adj",
+   "term": "audacieux",
    "level": "B2"
   },
   {
@@ -412,8 +412,8 @@
    "level": "C1"
   },
   {
-   "id": "lx-devouement-noun",
-   "term": "dévouement",
+   "id": "lx-crapule-noun",
+   "term": "crapule",
    "level": "C1"
   },
   {

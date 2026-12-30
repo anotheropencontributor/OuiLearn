@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 86,
+ "version": 87,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -110324,7 +110324,7 @@
      "region": "qc"
     }
    ],
-   "notes": "Short for « tu sais », and only for people you say « tu » to. Mostly spoken, or in messages. Also spelt « t'sé »."
+   "notes": "Short for « tu sais », so mostly for people you say « tu » to. It's spoken, or written in messages. Also spelt « t'sé »."
   }
  ]
 }

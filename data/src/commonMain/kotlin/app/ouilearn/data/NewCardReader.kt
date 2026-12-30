@@ -126,19 +126,24 @@ internal class NewCardReader(
 
     /**
      * The [FIRST_WORDS] a beginner with topics in focus hasn't met, one card a word. The words of those topics come before all
-     * others, so « bonjour » would wait until a long topic has been started. Random order keeps to chance.
+     * others, so « bonjour » would wait until a long topic has been started. Behind these come the ones met on an earlier day, in
+     * their other direction, which would wait as long. Random order keeps to chance.
      */
     suspend fun firstWords(): List<CardEntity> {
         if (settings.topics.isEmpty() || order == NewCardOrder.Random) return emptyList()
         if (settings.startLevel != Level.A1 || Level.A1 !in settings.levels) return emptyList()
         val studied = db.entries().getAll(FIRST_WORDS).filter { it.deck in scope.decks && it.type in scope.types && it.region in scope.regions }.mapTo(HashSet()) { it.id }
-        return db.cards().forEntries(FIRST_WORDS).filter { it.entryId in studied && it.entryId !in busy && canOpen(it) }
-            .sortedWith(compareBy({ FIRST_WORDS.indexOf(it.entryId) }, { it.direction })).distinctBy { it.entryId }
+        val cards = db.cards().forEntries(FIRST_WORDS).filter { it.entryId in studied }
+        val started = cards.filter { it.isFirstOfWord && it.introducedAt != null }.mapTo(HashSet()) { it.entryId }
+        return cards.filter { it.entryId !in busy && if (turns.staggered && it.entryId in started) isNew(it) else canOpen(it) }
+            .sortedWith(compareBy({ it.entryId in started }, { FIRST_WORDS.indexOf(it.entryId) }, { it.direction })).distinctBy { it.entryId }
     }
 
-    private fun canOpen(card: CardEntity): Boolean =
+    private fun canOpen(card: CardEntity): Boolean = isNew(card) && (!turns.staggered || card.isFirstOfWord)
+
+    private fun isNew(card: CardEntity): Boolean =
         card.state == CardState.New && card.flag == Flag.None && card.priority == 0 && card.entryId !in met &&
-            card.direction != Direction.Listening && card.direction.name in directions && (!turns.staggered || card.isFirstOfWord)
+            card.direction != Direction.Listening && card.direction.name in directions
 
     /** [words] and [phrases] of each level mixed, going on from what the learner has started ([mixPhrases]). */
     private suspend fun mixed(allWords: List<CardEntity>, corePhrases: List<CardEntity>, topic: String?): List<CardEntity> {

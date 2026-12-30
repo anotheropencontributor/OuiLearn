@@ -21,6 +21,7 @@ Your progress stays as it is.
 
 ### Study
 
+- A round keyboard button to the right of **Show answer** goes over to typing your answers, and the one beside **Check** goes back. On a phone this was in the ⋮ menu, and on a wide window in the top bar. With a keyboard, Ctrl T does the same (⌘T on a Mac).
 - A study session you left for another page no longer reads its next card aloud from there. That happened when a card's wait of a few minutes ended, or when you marked its word on the word's page. The card is read once you're back in the session, or once you open the app again if it was minimised or in the background.
 - Space after a click on **Undo** shows the answer. It used to press **Undo** again, although nothing showed that the button was still selected. The same goes for other buttons clicked with the mouse, and for the pages that ask questions.
 - When you take more cards than the day has, the numbers beside the card count them too. "11 left" could stand over "All 9" and "New 0" while a new card was on screen.

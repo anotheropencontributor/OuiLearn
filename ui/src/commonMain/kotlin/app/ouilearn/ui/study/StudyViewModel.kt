@@ -114,10 +114,13 @@ data class StudyUiState(
     val typing get() = settings.answerMode == AnswerMode.Type
 
     /**
-     * Whether this card asks for a typed answer. A lesson sentence shown in French is turned over
+     * Whether this card's answer can be typed. A lesson sentence shown in French is turned over
      * instead: an English sentence has too many right wordings to check by letters.
      */
-    val asksTyping get() = typing && !(entry?.type == EntryType.Sentence && card?.direction == Direction.Recognition)
+    val canType get() = !(entry?.type == EntryType.Sentence && card?.direction == Direction.Recognition)
+
+    /** Whether this card asks for a typed answer. */
+    val asksTyping get() = typing && canType
 }
 
 data class Celebration(val streak: Int, val record: Boolean)

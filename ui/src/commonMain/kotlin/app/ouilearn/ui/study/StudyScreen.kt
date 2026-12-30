@@ -39,7 +39,6 @@ import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.Flag
-import androidx.compose.material.icons.outlined.Keyboard
 import androidx.compose.material.icons.outlined.LocalFireDepartment
 import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.outlined.Replay
@@ -149,7 +148,6 @@ import app.ouilearn.ui.res.study_mode_new_short
 import app.ouilearn.ui.res.study_mode_practice
 import app.ouilearn.ui.res.study_mode_reviews
 import app.ouilearn.ui.res.study_overview_fold
-import app.ouilearn.ui.res.study_type_answers
 import app.ouilearn.ui.res.today_due
 import app.ouilearn.ui.res.today_goal_met
 import app.ouilearn.ui.res.today_goal_progress
@@ -294,17 +292,6 @@ private fun StudyPage(
             // While an answer waits to be saved, on a full device say, nothing here can change it.
             val canUndo = state.canUndo && !state.saving
             val actions: @Composable RowScope.() -> Unit = {
-                // One tap between flipping the card and typing the answer, saved for next time too.
-                if (!fewButtons) BarButton(stringResource(Res.string.study_type_answers), if (state.typing) "keyboard.fill" else "keyboard", { vm.setTyping(!state.typing) }, on = state.typing) {
-                    Tip(stringResource(Res.string.study_type_answers)) {
-                        androidx.compose.material3.IconToggleButton(
-                            checked = state.typing,
-                            onCheckedChange = vm::setTyping,
-                        ) {
-                            Icon(Icons.Outlined.Keyboard, contentDescription = stringResource(Res.string.study_type_answers))
-                        }
-                    }
-                }
                 BarButton(stringResource(Res.string.action_undo), "arrow.uturn.backward", vm::undo, enabled = canUndo) {
                     Tip(stringResource(Res.string.action_undo)) {
                         IconButton(onClick = vm::undo, enabled = canUndo) {
@@ -335,9 +322,6 @@ private fun StudyPage(
                     }
                     val menu = buildList {
                         sessions.forEach { add(NativeBarButton(it.label, "", it.enabled, it.chosen, it.onChoose)) }
-                        if (fewButtons) {
-                            add(NativeBarButton(stringResource(Res.string.study_type_answers), "keyboard", true, state.typing, { vm.setTyping(!state.typing) }))
-                        }
                         add(NativeBarButton(stringResource(Res.string.flag_mastered_action), "checkmark.seal", !state.saving, false, { vm.flag(Flag.Mastered) }))
                         add(NativeBarButton(stringResource(Res.string.flag_shaky_action), "exclamationmark.triangle", !state.saving, false, { vm.flag(Flag.Shaky) }))
                         add(NativeBarButton(stringResource(Res.string.flag_ignored_action), "eye.slash", !state.saving, false, { vm.flag(Flag.Ignored) }))
@@ -374,13 +358,10 @@ private fun StudyPage(
                                     }
                                     HorizontalDivider(Modifier.padding(vertical = Spacing.xs))
                                 }
-                                if (fewButtons) {
-                                    MenuCheck(stringResource(Res.string.study_type_answers), state.typing) { menuOpen = false; vm.setTyping(!state.typing) }
-                                }
                                 if (mixShown) {
                                     MenuCheck(stringResource(Res.string.settings_mix_easier), mix) { menuOpen = false; vm.setMixEasier(!mix) }
                                 }
-                                if (fewButtons || mixShown) HorizontalDivider(Modifier.padding(vertical = Spacing.xs))
+                                if (mixShown) HorizontalDivider(Modifier.padding(vertical = Spacing.xs))
                                 listOf(Res.string.flag_mastered_action to Flag.Mastered, Res.string.flag_shaky_action to Flag.Shaky, Res.string.flag_ignored_action to Flag.Ignored).forEach { (label, flag) ->
                                     DropdownMenuItem(text = { Text(stringResource(label)) }, enabled = !state.saving, onClick = { menuOpen = false; vm.flag(flag) })
                                 }
@@ -406,7 +387,7 @@ private fun StudyPage(
                         // The page's name and the count of cards change places as the overview opens and folds.
                         val effects = MaterialTheme.motionScheme
                         ChangingContent(panel, label = "study title", change = { fadeIn(effects.defaultEffectsSpec()) togetherWith fadeOut(effects.fastEffectsSpec()) }) { whole ->
-                            // A smaller style than a screen title: the bar also holds four buttons, and at
+                            // A smaller style than a screen title: the bar also holds three buttons, and at
                             // large text a title-sized count broke mid-word.
                             val text = titleWith(whole)
                             if (text.isNotEmpty()) Text(text, style = MaterialTheme.typography.titleMedium, maxLines = 2)

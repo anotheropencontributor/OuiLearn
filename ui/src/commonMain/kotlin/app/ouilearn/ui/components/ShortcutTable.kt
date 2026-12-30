@@ -78,6 +78,7 @@ import app.ouilearn.ui.res.shortcuts_to_top
 import app.ouilearn.ui.res.shortcuts_window
 import app.ouilearn.ui.res.sidebar_search
 import app.ouilearn.ui.res.study_show_answer
+import app.ouilearn.ui.res.study_type_answers
 import app.ouilearn.ui.res.today_study_button
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -86,7 +87,7 @@ import org.jetbrains.compose.resources.stringResource
 enum class ShortcutAction {
     StudyNow, Search, Today, Learn, Browse, Progress, Settings, Back, Shortcuts, StartCards,
     TextBigger, TextSmaller, TextDefault, FullScreen, Minimize, CloseWindow, Quit,
-    ShowAnswer, Again, Hard, Good, Easy, Undo, PickAnswer, NextQuestion, NextWord, PreviousWord, OtherSide,
+    ShowAnswer, Again, Hard, Good, Easy, Undo, TypeAnswers, PickAnswer, NextQuestion, NextWord, PreviousWord, OtherSide,
     NextPage, PreviousPage, ReadOn, ReadBack, Listen, ScreenDown, ScreenUp, ToTop, ToEnd,
 }
 
@@ -197,6 +198,7 @@ object AppShortcuts {
                 Shortcut(ShortcutAction.Good, Res.string.rate_good, listOf(plain(Key.Three, "3"))),
                 Shortcut(ShortcutAction.Easy, Res.string.rate_easy, listOf(plain(Key.Four, "4"))),
                 Shortcut(ShortcutAction.Undo, Res.string.action_undo, listOf(cmd(Key.Z, "Z"))),
+                Shortcut(ShortcutAction.TypeAnswers, Res.string.study_type_answers, listOf(cmd(Key.T, "T"))),
             ),
         ),
         // The same keys as studying, on the screens that ask a question with choices: Le or la, the

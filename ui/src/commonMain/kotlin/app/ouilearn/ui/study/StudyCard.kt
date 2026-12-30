@@ -130,6 +130,7 @@ import app.ouilearn.data.WordsNamed
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
 import app.ouilearn.ui.components.AnswerInView
+import app.ouilearn.ui.components.AppShortcuts
 import app.ouilearn.ui.components.CardTags
 import app.ouilearn.ui.components.CentredLine
 import app.ouilearn.ui.components.EntryDetails
@@ -143,6 +144,7 @@ import app.ouilearn.ui.components.Headword
 import app.ouilearn.ui.components.KeyHint
 import app.ouilearn.ui.components.LARGER_WORD_GAP
 import app.ouilearn.ui.components.MOST_LINES
+import app.ouilearn.ui.components.ShortcutAction
 import app.ouilearn.ui.components.TonalIconButton
 import app.ouilearn.ui.components.WORD_GAP
 import app.ouilearn.ui.components.arrowsMove
@@ -270,6 +272,11 @@ internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, 
     // With a keyboard, Space or Enter shows the answer and 1 to 4 grade it. While an answer is being
     // typed the keys stay in the field.
     KeyHandler { event ->
+        // Ctrl T is the keyboard button. It works from the answer's field too, where a letter alone would be typed.
+        if (!state.revealed && state.canType && AppShortcuts.match(event, listOf(ShortcutAction.TypeAnswers)) != null) {
+            vm.setTyping(!state.typing)
+            return@KeyHandler true
+        }
         if (!event.isPlainPress()) return@KeyHandler false
         if (!state.revealed) {
             val show = !state.asksTyping && event.isNextKey()
@@ -526,9 +533,11 @@ private fun CardBack(state: StudyUiState, named: WordsNamed?, vm: StudyViewModel
 private fun CardButtons(state: StudyUiState, vm: StudyViewModel, haptics: Haptics) {
     Box(Modifier.pageFoot()) {
         if (!state.revealed) {
-            Button(onClick = vm::reveal, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
-                Text(stringResource(Res.string.study_show_answer))
-                KeyHint(stringResource(Res.string.key_space), Modifier.padding(start = 12.dp))
+            BesideTyping(state, vm, least = 56.dp) { place ->
+                Button(onClick = vm::reveal, shapes = pressShapes(), modifier = place) {
+                    Text(stringResource(Res.string.study_show_answer), textAlign = TextAlign.Center)
+                    KeyHint(stringResource(Res.string.key_space), Modifier.padding(start = 12.dp))
+                }
             }
         } else {
             RatingBar(state) { rating ->

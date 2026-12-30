@@ -37,6 +37,7 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedIconButton
+import androidx.compose.material3.OutlinedIconToggleButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonDefaults
@@ -102,6 +103,25 @@ fun TonalIconButton(onClick: () -> Unit, modifier: Modifier = Modifier, enabled:
         enabled = enabled,
         colors = IconButtonDefaults.filledTonalIconButtonColors(),
         border = if (enabled) panelOutline() else null,
+        content = icon,
+    )
+}
+
+/** A [TonalIconButton] that is on or off, and darker while it is on. */
+@Composable
+fun TonalToggleButton(checked: Boolean, onCheckedChange: (Boolean) -> Unit, modifier: Modifier = Modifier, icon: @Composable () -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    OutlinedIconToggleButton(
+        checked = checked,
+        onCheckedChange = onCheckedChange,
+        modifier = modifier,
+        colors = IconButtonDefaults.filledTonalIconToggleButtonColors(
+            containerColor = scheme.secondaryContainer,
+            contentColor = scheme.onSecondaryContainer,
+            checkedContainerColor = scheme.secondary,
+            checkedContentColor = scheme.onSecondary,
+        ),
+        border = if (checked) null else panelOutline(),
         content = icon,
     )
 }

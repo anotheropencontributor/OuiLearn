@@ -47,6 +47,9 @@ Your progress stays as it is.
 
 - Classroom and grammar words, such as « conjugaison », « adjectif », « cocher », and « consigne », now come at the level where a French course uses them, mostly A1 or A2. Words you've started keep their progress.
 - Everyday words that came late, such as « le dessus », « un grand », « la mémoire », and « une bulle », now come earlier. Dated or rare ones that look like a basic word, such as « une bonne » (a maid), come later.
+- Small words have cards at A1: « je », « tu », « avec », « dans », « où », « chez », « mon / ma », « parce que », and 24 more. They used to be only in lessons. If you've moved past A1, they are marked as known. At A1 they come among your new cards.
+- Tapping one of these words in a text, or opening its page, leads to its card. The card's page shows the word in sentences from lessons and texts.
+- Added eight cards for talking about French: « préposition », « infinitif », « subjonctif », « accent aigu », « accent grave », « accent circonflexe », « cédille », and « comment ça s'écrit ? ».
 - About 300 more words from beginner to upper-intermediate (A1–B2) changed level after another reading of the whole list. Everyday ones, such as « obligatoire », « typique », « critère », and « grignoter », come earlier, and a few that looked easier than they are come later, such as « river » and « mets ». Words you've started keep their progress.
 - The first beginner words (A1), such as « boire », « dormir », and « bus », have shorter examples in the present tense, since the past comes at A2.
 

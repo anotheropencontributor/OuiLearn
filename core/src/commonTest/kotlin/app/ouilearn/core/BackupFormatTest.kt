@@ -389,6 +389,16 @@ class BackupFormatTest {
         assertEquals(true, BackupFile.decodeJson(json).activity?.asksRaised)
     }
 
+    /** A backup without it has no cards for small words, so a learner past A1 has them marked known. */
+    @Test
+    fun knownSmallWordsAreNotedOnlyOnceTheyAreMarked() {
+        val backup = read("2.1.1.ouilearn")
+        val activity = assertNotNull(backup.activity)
+        assertEquals(false, activity.smallWordsKnown)
+        val json = BackupFile.encodeJson(backup.copy(activity = activity.copy(smallWordsKnown = true)))
+        assertEquals(true, BackupFile.decodeJson(json).activity?.smallWordsKnown)
+    }
+
     /** When the format gains a field, add a backup from that version and point this test at it. */
     @Test
     fun theAppWritesTheNewestFormat() {

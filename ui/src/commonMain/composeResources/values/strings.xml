@@ -527,6 +527,8 @@
     <string name="pos_pronominal_verb_hint" translatable="false">reflexive verb</string>
     <string name="pos_adverb_hint" translatable="false">adverb</string>
     <string name="pos_numeral_hint" translatable="false">number</string>
+    <string name="pos_pronoun_hint" translatable="false">pronoun</string>
+    <string name="pos_determiner_hint" translatable="false">determiner</string>
     <string name="pos_preposition_hint" translatable="false">preposition</string>
     <string name="pos_conjunction_hint" translatable="false">conjunction</string>
     <string name="pos_abbreviation_hint" translatable="false">abbreviation</string>
@@ -1928,7 +1930,7 @@
     <string name="settings_auto_mark_readings">Mark texts as read at the end</string>
     <string name="settings_auto_mark_readings_help">A text counts as read once you scroll to the bottom of it. Turn this off to mark texts as read yourself.</string>
     <string name="grammar_word_tag">Grammar word</string>
-    <string name="grammar_word_open_card">Open my card</string>
+    <string name="grammar_word_open_card">Open the card</string>
     <string name="word_add">Add to my cards</string>
     <plurals name="situation_add_all">
         <item quantity="one">Add %1$d new expression to my cards</item>

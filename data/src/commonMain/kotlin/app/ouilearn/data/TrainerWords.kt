@@ -161,12 +161,12 @@ class TrainerWords internal constructor(
     private suspend fun readPhrases(kind: PhraseKind, region: Region): List<PhraseItem> {
         val terms = if (kind == PhraseKind.LinkingWords) LinkingWords.words.keys.toList() else listOf("")
         val rows = withContext(Dispatchers.IO) { db.entries().phrases(kind.types.map { it.name }, terms) }
+        val marker = finder.wordMarker()
         val grammar = if (kind == PhraseKind.LinkingWords) {
-            GrammarWords.parse(withContext(Dispatchers.IO) { content.grammarJson() })
+            GrammarWords.withCards(GrammarWords.parse(withContext(Dispatchers.IO) { content.grammarJson() })) { marker.word(it) != null }
         } else {
             emptyList()
         }
-        val marker = finder.wordMarker()
         return withContext(Dispatchers.Default) {
             val (wordList, handWritten) = rows.partition { it.deck == FREQUENCY_DECK }
             PhraseItems.build(kind, region, handWritten.map { decodeEntry(it.json) }, wordList.map { decodeEntry(it.json) }, grammar, marker)

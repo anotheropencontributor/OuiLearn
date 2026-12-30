@@ -40,7 +40,12 @@ class WordMarker(
     /** Off for a text's glossary, which spells its words as the text does: looking for other spellings takes most of the time there. */
     otherSpellings: Boolean = true,
 ) {
-    private val words = WordIndex(words, forms, grammar, otherSpellings)
+    /**
+     * The cards of grammar words, by id: « je », « avec ». A text finds the grammar word, whose meaning has
+     * every use, and its sheet and page lead to the card. A search finds the card.
+     */
+    private val small: Map<String, MarkWord> = grammar.mapNotNullTo(HashSet()) { it.second.card }.let { cards -> words.filter { it.id in cards } }.associateBy { it.id }
+    private val words = WordIndex(if (small.isEmpty()) words else words.filter { it.id !in small }, forms, grammar, otherSpellings)
     private val expressions = Expressions(this.words)
     private val senses = WordSenses(this.words, exceptions)
     private val pasted = PastedWords(this.words)
@@ -56,13 +61,13 @@ class WordMarker(
     fun prepareLookup() = lookup.prepare()
 
     /** The deck word with this [id], or null if the decks have none. */
-    fun word(id: String): MarkWord? = words.byId[id]
+    fun word(id: String): MarkWord? = words.byId[id] ?: small[id]
 
     /** Whether [surface] is a name that is spelled like a word in the decks: « Martin », « Avenant ». */
     fun isName(surface: String): Boolean = surface.firstOrNull()?.isUpperCase() == true && surface.lowercase() in NAMES
 
     /** Every deck word there is, for what reads their meanings. */
-    internal val deckWords: Collection<MarkWord> get() = words.byId.values
+    internal val deckWords: Collection<MarkWord> get() = words.byId.values + small.values
 
     /** Every distinct grammar word known to the marker (e.g. « à », « de », « le », « ne... que »). */
     fun allGrammarWords(): List<MarkWord> =
@@ -94,7 +99,10 @@ class WordMarker(
      * found only with the accents typed: « ete » doesn't find « été », nor « etes » « être ».
      */
     fun lookup(query: String, suggestions: Boolean = true, strictAccents: Boolean = false): LookupMatches =
-        lookup.matches(query, suggestions, strictAccents)
+        lookup.matches(query, suggestions, strictAccents).let { found ->
+            val cards = found.grammar.mapNotNull { g -> small[g.card]?.copy(surface = g.surface) }.distinctBy { it.id }
+            if (cards.isEmpty()) found else found.copy(entries = if (found.singleWord) cards + found.entries else found.entries + cards)
+        }
 
     /**
      * [query] in lower case with the apostrophes that were left out of it: « s'il vous plait » for « sil vous plait »,

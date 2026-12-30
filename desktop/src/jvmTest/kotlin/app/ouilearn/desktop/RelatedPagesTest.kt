@@ -236,8 +236,8 @@ class RelatedPagesTest : RoundTests() {
         play(page(GrammarWordRoute("dont"))) {
             waitFor("Add to my cards")
             press("Add to my cards")
-            waitFor("Open my card")
-            press("Open my card")
+            waitFor("Open the card")
+            press("Open the card")
         }
         val card = routes.single() as EntryRoute
         routes.clear()

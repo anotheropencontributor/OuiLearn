@@ -91,6 +91,14 @@ A learner sees thousands of cards, and soon reads their form as well as their wo
 
 Some differences are kept. Proverbs keep each English version whole. A title keeps both forms where people say both (*sain et sauf / saine et sauve*).
 
+### Small words with a card
+
+Small words are learned in sentences, so most of them have a page and no card. A beginner still has to know *je*, *avec*, and *où* before any sentence makes sense, and lessons alone don't bring a word back when it's due. So 32 of them have a card at A1. *Le*, *de*, *à*, *y*, and *en* have none: what they do depends on the words around them, and a card with "of, from" on it would teach little.
+
+A tap in a text still opens the grammar word, because its meaning has every use (*qui* is *who* in a question and *that* in *le train qui part*), and the card has only the first one. The button there adds the card.
+
+The cards came in 2.3.0. A learner who was at A2 or above by then would have found thirty words to sort that they had read for months, so theirs were marked **I know it** by the update. Beginners get them as new cards, spread over the first weeks.
+
 ### Homograph genders
 
 Lexique marks words like *poêle* or *poste* as epicene because it does not separate homographs. Showing "m/f" for *la banque* would teach the wrong thing. So the frequency builder takes the gender from Wiktionary's headword line, picks the entry with the most senses as the main one, and adds a note for the other meaning (*la poêle* is a pan, *le poêle* a stove). A short override list in the builder handles the few words where that guess is wrong.

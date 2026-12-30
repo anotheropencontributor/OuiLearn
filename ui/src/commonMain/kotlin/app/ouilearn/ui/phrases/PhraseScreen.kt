@@ -320,7 +320,7 @@ class PhraseViewModel(
     private var pressed: PhraseExercise? = null
 
     private val _own = MutableStateFlow<Set<String>>(emptySet())
-    /** The small words, by id, that the learner has made a card for. The decks have none for them. */
+    /** The small words, by id, that the learner has made a card for, of those the decks have none for. */
     val own: StateFlow<Set<String>> = _own.asStateFlow()
     /** Held while such cards are read or made: a second tap finds the first one's card, and a slow read can't hide it. */
     private val ownCards = Mutex()
@@ -546,8 +546,8 @@ class PhraseViewModel(
     }
 
     /**
-     * Puts the phrases first among the new cards. A small word gets a card of its own, since the decks
-     * have none, or its card back if the learner had ignored it.
+     * Puts the phrases first among the new cards. A small word the decks have no card for gets
+     * one of its own, or its card back if the learner had ignored it.
      */
     fun add(items: Collection<PhraseItem>) {
         appScope.launch {

@@ -1617,6 +1617,7 @@ chevaliers	lx-chevalier-noun
 chevaux	lx-cheval-noun
 cheveu	
 cheveux	lx-cheveu-noun
+chez	
 chic	lx-chic-adj *
 chicaner	
 chien	
@@ -2487,6 +2488,7 @@ danger
 dangereuse	lx-dangereux-adj
 dangereux	
 dangers	lx-danger-noun
+dans	
 dansaient	lx-danser-verb
 dansais	lx-danser-verb
 dansait	lx-danser-verb
@@ -3200,6 +3202,8 @@ efforts	lx-effort-noun
 effraction	
 effrayé	lx-effrayer-verb lx-effraye-adj
 effroyable	
+elle	
+elles	
 email	
 emails	lx-email-noun
 emballage	
@@ -3521,6 +3525,7 @@ estime	lx-estime-noun lx-estimer-verb
 estimer	
 estonie	
 eswatini	
+et	
 ethnique	
 eu	lx-avoir-verb
 euphémisme	
@@ -4519,11 +4524,13 @@ ignorant	lx-ignorer-verb lx-ignorant-adj
 ignore	lx-ignorer-verb
 ignorent	lx-ignorer-verb
 ignorer	
+il	
 illuminait	lx-illuminer-verb
 illusion	
 illusions	lx-illusion-noun
 illusoire	
 illégalité	
+ils	
 image	lx-image-noun lx-imager-verb
 images	lx-image-noun lx-imager-verb
 imaginaire	
@@ -4653,6 +4660,7 @@ infidélité
 infini	lx-infini-noun lx-infini-adj
 infinie	lx-infini-adj
 infiniment	
+infinitif	
 infirme	lx-infirme-adj lx-infirmer-verb
 infirmier	
 infirmière	lx-infirmier-noun
@@ -4875,6 +4883,7 @@ jaser
 jaune	lx-jaune-adj jaune-noun
 jaunes	lx-jaune-adj jaune-noun
 jazz	
+je	
 jean	
 jeans	lx-jean-noun
 jersey	
@@ -5318,6 +5327,7 @@ maintenu	lx-maintenir-verb
 maire	
 mairesse	lx-maire-noun
 mairie	
+mais	
 maison	
 maisonnette	
 maisons	lx-maison-noun
@@ -5968,6 +5978,7 @@ noté	lx-noter-verb
 nourri	lx-nourrir-verb lx-nourri-adj
 nourrir	
 nourriture	
+nous	
 nouveau	lx-nouveau-adj lx-nouveau-noun
 nouveaux	lx-nouveau-adj lx-nouveau-noun
 nouvel	lx-nouveau-adj
@@ -6117,6 +6128,7 @@ ombrages	lx-ombrage-noun
 ombre	lx-ombre-noun lx-ombrer-verb
 ombres	lx-ombre-noun lx-ombrer-verb
 omelette	
+on	
 once	
 oncle	
 onde	
@@ -6193,6 +6205,7 @@ osait	lx-oser-verb
 ose	lx-oser-verb
 oser	
 oses	lx-oser-verb
+ou	
 ouailles	
 oubli	
 oubliai	lx-oublier-verb
@@ -6234,6 +6247,7 @@ ouvrira	lx-ouvrir-verb
 ouvrit	lx-ouvrir-verb
 ouvrière	lx-ouvrier-adj lx-ouvriere-noun lx-ouvrier-noun
 oxymore	
+où	
 pacifique	
 pacte	
 page	
@@ -6923,6 +6937,7 @@ poules	lx-poule-noun
 poulet	
 poulets	lx-poulet-noun
 poupée	
+pour	
 pourboire	
 pourcentage	
 pourcentages	lx-pourcentage-noun
@@ -7222,6 +7237,8 @@ préparer
 préparez	lx-preparer-verb
 préparé	lx-preparer-verb
 préparés	lx-preparer-verb
+préposition	
+prépositions	preposition
 préposé	lx-prepose-noun lx-preposer-verb
 présence	
 présent	lx-present-noun lx-present-adj
@@ -7380,6 +7397,7 @@ question
 questions	lx-question-noun
 queue	
 queues	lx-queue-noun
+qui	
 quick	
 quignon	
 quint	
@@ -7398,6 +7416,7 @@ quitté	lx-quitter-verb
 quittées	lx-quitter-verb
 quittés	lx-quitter-verb
 quiz	
+quoi	
 quotidien	lx-quotidien-noun lx-quotidien-adj
 québec	
 québécois	
@@ -8321,6 +8340,7 @@ sanglier
 sangliers	lx-sanglier-noun
 sanglot	
 sanglots	lx-sanglot-noun
+sans	
 santé	
 saoudite	
 saoulant	lx-saouler-verb
@@ -8872,6 +8892,7 @@ su	lx-savoir-verb
 subi	lx-subir-verb
 subissez	lx-subir-verb
 subitement	
+subjonctif	
 sublime	lx-sublime-adj lx-sublimer-verb
 sublimes	lx-sublime-adj lx-sublimer-verb
 submergé	lx-submerger-verb
@@ -8953,6 +8974,7 @@ supputations	supputation
 suprême	
 supérieure	lx-superieur-adj lx-superieur-noun
 supériorité	
+sur	
 sur-le-champ	
 surchargé	lx-surcharger-verb
 surchargée	lx-surcharger-verb
@@ -9174,6 +9196,7 @@ titres	lx-titre-noun lx-titrer-verb
 tiède	
 toast	
 togo	
+toi	
 toile	
 toilette	lx-toilette-noun toilette-soins lx-toiletter-verb
 toilettes	lx-toilette-noun toilette-soins lx-toiletter-verb
@@ -9755,12 +9778,14 @@ vivrais	lx-vivre-verb
 vivre	
 vocale	lx-vocal-adj
 vodka	
+voici	
 voie	lx-voie-noun lx-voir-verb
 voient	lx-voir-verb
 voies	lx-voie-noun lx-voir-verb
 voila	lx-voiler-verb
 voile	le-la-voile lx-voiler-verb
 voiles	le-la-voile lx-voiler-verb
+voilà	
 voir	
 voire	
 vois	lx-voir-verb
@@ -9818,6 +9843,7 @@ voulons	lx-vouloir-verb
 voulu	lx-vouloir-verb
 voulus	lx-vouloir-verb
 voulut	lx-vouloir-verb
+vous	
 vouvoie	vouvoyer
 vouvoyer	
 voyage	lx-voyage-noun lx-voyager-verb
@@ -9892,6 +9918,7 @@ zéro
 âne	
 ânes	lx-ane-noun
 âtre	
+ça	
 ère	
 éboueurs	lx-eboueur-noun
 ébranler	

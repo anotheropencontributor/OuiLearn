@@ -304,7 +304,9 @@ class SearchViewModel(
         val typed = BrowseSearch(query)
         val onlyMentioned = nearest != null && !typed.isExactly(nearest.displayTerm) ||
             (results.items.firstOrNull() as? BrowseItem.Grammar)?.word?.let { !typed.matchesText("${it.term} ${it.gloss.replace(HINT, " ")}") } == true
-        val pointsFirst = onlyMentioned && content.points.any { it.isNamed(query) }
+        // The card for the word itself only says what the subjunctive is called.
+        val isTerm = (results.items.firstOrNull() as? BrowseItem.Entry)?.let { entries[it.browseRow.row.id] }?.tags?.contains(GRAMMAR_TERM) == true
+        val pointsFirst = (onlyMentioned || isTerm) && content.points.any { it.isNamed(query) }
         return SearchUi(query, closest.map(::hit), expressions.map(::hit), results.counts, nearest != null, pointsFirst, verb(query, settings), content, library.points, number = results.number)
     }
 
@@ -321,6 +323,9 @@ class SearchViewModel(
         private const val WORDS = SearchUi.FEW_ALONE + 2
 
         private val INFINITIVE_ENDINGS = listOf("er", "ir", "re")
+
+        /** The tag of the cards for words about grammar, « subjonctif » and « infinitif ». */
+        private const val GRAMMAR_TERM = "grammar"
 
         /** What a meaning says in brackets about using the word. */
         private val HINT = Regex("\\([^)]*\\)")

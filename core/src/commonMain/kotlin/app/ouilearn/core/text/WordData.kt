@@ -73,8 +73,9 @@ class WordForms(val forms: Map<String, List<String>>) {
 
 /**
  * A small grammar word, explained when tapped: articles, pronouns, prepositions, conjunctions and
- * the like, which the word list leaves out because they are learned in sentences rather than as
- * cards. [forms] are the other spellings it takes (« d » for « de » before a vowel, « du », « des »).
+ * the like, most of which the word list leaves out because they are learned in sentences rather than
+ * as cards. [forms] are the other spellings it takes (« d » for « de » before a vowel, « du », « des »).
+ * [card] is the id of the card for one that a beginner needs first (« je », « avec »).
  */
 @Serializable
 data class GrammarWord(
@@ -82,6 +83,7 @@ data class GrammarWord(
     val en: String,
     val forms: List<String> = emptyList(),
     val note: String? = null,
+    val card: String? = null,
 )
 
 object GrammarWords {
@@ -99,9 +101,13 @@ object GrammarWords {
         return file.words
     }
 
+    /** [words] with only the cards that are [there]: a deck update that failed leaves a word without its new card. */
+    fun withCards(words: List<GrammarWord>, there: (String) -> Boolean): List<GrammarWord> =
+        words.map { if (it.card == null || there(it.card)) it else it.copy(card = null) }
+
     /** One finder word per spelling, all pointing back at the headword. */
     fun markWords(words: List<GrammarWord>): List<Pair<String, MarkWord>> = words.flatMap { g ->
-        val word = MarkWord(PREFIX + g.term, g.term, g.en, Level.A1, grammar = true, note = g.note)
+        val word = MarkWord(PREFIX + g.term, g.term, g.en, Level.A1, grammar = true, note = g.note, card = g.card)
         (listOf(g.term) + g.forms).map { it to word }
     }
 

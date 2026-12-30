@@ -164,6 +164,9 @@ class AppData(
     /** Puts the words asked for before 2.1.0 before those of a list; see [EarlierAsks]. */
     private val earlierAsks = EarlierAsks(database, progress)
 
+    /** Marks the cards for small words known for a learner who was past them; see [KnownSmallWords]. */
+    private val knownSmallWords by lazy { KnownSmallWords(database, settings, progress, study, content) }
+
     /**
      * Moves progress to renamed IDs, then installs or updates the bundled decks. Either can fail
      * without keeping the app from opening; both run again on the next start. Progress moves first,
@@ -191,6 +194,7 @@ class AppData(
         // The cards are split by the region in the settings, so a restore that still misses its own comes first.
         if (finishRestore()) settingsCameLate()
         tried("copy progress to the cards that were split") { if (settings.isRestoring()) finishRestoreLater() else splitter.run() }
+        tried("mark the small words known") { if (!settings.isRestoring()) knownSmallWords.run() }
         tried("take deleted cards off the words looked up") { forgetGoneLookUps() }
         tried("drop the drafts of deleted cards and texts") { forms.forgetGone { kind, id -> if (kind == FormKind.Text) texts.get(id) != null else deck.get(id) != null } }
         deckReady.value = true
@@ -264,12 +268,13 @@ class AppData(
             val raised = tried("put the words asked for first") { earlierAsks.run() }
             // One from before 2.0.0 has two words on one card.
             val split = tried("copy progress to the cards that were split") { splitter.run() }
+            val marked = tried("mark the small words known") { knownSmallWords.run() }
             val added = tried("add the sentences of passed lessons") { addPassedLessonSentences() }
             // A backup made before the days the goal was met were kept has them worked out from its reviews.
             tried("work out the days the daily goal was met") { routine.catchUpDays() }
             // The learner's own cards are the backup's now.
             tried("take deleted cards off the words looked up") { forgetGoneLookUps() }
-            moved && raised && split && added
+            moved && raised && split && marked && added
         }
 
     /** Takes the settings of a restore that was closed after its cards were in. Returns whether there were any. */

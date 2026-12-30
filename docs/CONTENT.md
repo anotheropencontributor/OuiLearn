@@ -25,6 +25,7 @@ A card's `id` tells which file it is in, and a report from the app gives that `i
 | `lx-` | `frequency.json`, the word list |
 | `tp-` | `topics.json` |
 | `ls-` or `mk-` | `sentences.json`, made from the lessons and the common mistakes |
+| `mot-` | `core.json`, a small word that `grammar.json` also has |
 | Anything else | `core.json`, or `tools/idioms/data.py` if it has a row there |
 
 ## Format
@@ -268,7 +269,7 @@ The numbers are word cards here too: *un* to *vingt*, the tens up to *quatre-vin
 
 #### The first cards
 
-The first 58 A1 cards have a `rank`, which here is a place in line and not a frequency: the numbers in counting order, taking turns with the phrases a beginner needs first (*bonjour*, *un*, *merci*, *deux*). It counts for a learner who takes the most common words first. The [recommended order](#order-of-new-cards) has its own list. A ranked core card comes before the unranked ones of its level among new cards, so a rank on the numbers alone would hold every phrase back until the last number has been started.
+The first 58 A1 cards have a `rank`, which here is a place in line and not a frequency: the numbers in counting order, taking turns with the phrases a beginner needs first (*bonjour*, *un*, *merci*, *deux*). The [small words](#grammarjson) come next, with ranks 59 to 90. These ranks count for a learner who takes the most common words first. The [recommended order](#order-of-new-cards) has its own list. A ranked core card comes before the unranked ones of its level among new cards, so a rank on the numbers alone would hold every phrase back until the last number has been started.
 
 #### Countries and nationalities
 
@@ -301,7 +302,7 @@ Every expression and construction of `core.json`, `topics.json`, and `frequency.
 - `proverbs` also makes a typed answer be read whole, commas included, so keep it for sayings that are full sentences.
 - The names are stored on learners' phones and are never renamed. What the app calls them is in the string resources (`family_…`). A new family goes in `PhraseFamily` and in the script, in the same place in both.
 
-Write each term the way it can be found in a sentence. Words that depend on the sentence go in brackets (*donner un coup de main (à qqn)*), because a card with *qqn* or *qqch* outside brackets is never matched in a text. A shorter card can claim the start of a longer one, as *d'un coup* would in *d'un coup de baguette*. In that case, write the longer one from that start, or leave the shorter one out, because a text is matched left to right, longest expression first. Don't add a card that repeats a grammar word (*être en train de* is in `grammar.json`).
+Write each term the way it can be found in a sentence. Words that depend on the sentence go in brackets (*donner un coup de main (à qqn)*), because a card with *qqn* or *qqch* outside brackets is never matched in a text. A shorter card can claim the start of a longer one, as *d'un coup* would in *d'un coup de baguette*. In that case, write the longer one from that start, or leave the shorter one out, because a text is matched left to right, longest expression first. Don't add a card that repeats a grammar word (*être en train de* is in `grammar.json`), unless it is one of the [small words](#grammarjson) that have a card.
 
 ### frequency.json
 
@@ -410,6 +411,7 @@ New cards come in the recommended order unless the learner picks another one in 
 - C1 and C2 go on by frequency, with the words that came up from an easier level spread among the others. The single words of the core deck come after its expressions there.
 - Words on one theme, words that look alike (*un rose*, *une rose*), and the countries are spread out, so that no two days are all about the police or all about nationalities. The countries don't come in the first third of a level.
 - A word for France and its Québec partner come close together. An informal one can come later than the neutral word.
+- The small words (*je*, *avec*) come from the ninth card of the A1 expressions on, two for each phrase at first and then one for each. *Tu* and *vous* are well before *tu / vous*, which compares them.
 - A lesson's words come at about the time of the lesson. *L'addition* comes early at A1, since ordering at a café is one of the first lessons.
 
 #### Adding words
@@ -667,7 +669,7 @@ The `note` gives a text's significance and context in a few plain sentences: whe
 
 ### grammar.json
 
-The small words that are taught in lessons rather than as cards: articles, pronouns, possessives, relatives, conjunctions, negation, quantifiers, prepositions (and phrases such as *à cause de*), and a few interjections. The numbers are cards of `core.json`, apart from *un* and *une*, which are here as the article. Each has a `term`, its meaning in `en` (with a short French example where the word has several uses), optional other spellings in `forms` (*d'* for *de*), and an optional `note` on how it is used. Tapping one of these words in a lesson, a situation, or a story shows this meaning instead of a card. The file is written by hand. Keep meanings short and write examples in France style.
+The small words of the language, which a tap explains: articles, pronouns, possessives, relatives, conjunctions, negation, quantifiers, prepositions (and phrases such as *à cause de*), and a few interjections. The numbers are cards of `core.json`, apart from *un* and *une*, which are here as the article. Each has a `term`, its meaning in `en` (with a short French example where the word has several uses), optional other spellings in `forms` (*d'* for *de*), an optional `note` on how it is used, and an optional `card`. Most of these words are taught in lessons rather than as cards. The 32 that a beginner needs to say anything at all (*je*, *avec*, *où*, *chez*) also have a card in `core.json`, whose ID starts with `mot-`, and `card` names it. *Mon* and *ma* name the same one. *Le*, *de*, *à*, *y*, and *en* have none, because no single English word says what they do. Tapping one of these words in a lesson, a situation, or a story shows this meaning instead of a card. The file is written by hand. Keep meanings short and write examples in France style.
 
 ### forms.json
 

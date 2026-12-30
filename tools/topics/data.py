@@ -1230,6 +1230,7 @@ TOPICS = [
             écolier lycéen collégien grammaire orthographe pluriel:nom préfixe ponctuation majuscule apostrophe tiret
             paragraphe dissertation révision baccalauréat craie équerre instituteur réfectoire scolarité trimestre
             prononciation abréviation argot résumé:nom questionnaire définition brouillon:nom
+            #preposition #infinitif #subjonctif #accent-aigu #accent-grave #accent-circonflexe #cedille
             #qc-sac-d-ecole""",
         "entries": [
             W("agrafeuse", "agrafeuse", "B1", ["stapler"], "f", "nom",

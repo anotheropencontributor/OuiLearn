@@ -304,15 +304,15 @@ class EntryViewModel(
             _participleLink.value = participleLink(entry)
             val level = settingsRepo.current().startLevel
             _places.value = withContext(Dispatchers.Default) {
+                // A card for a small word has what the word's own page says about it. « mon / ma » is the card of two.
+                val small = marker.allGrammarWords().filter { if (custom) it.term == entry.term else it.card == id }
                 // Read beside the expressions: the first page after a start waits for both to be worked out.
-                val meetings = async { deck.finder.sentences.of(id, level) }
+                val meetings = async { deck.finder.sentences.of(small.firstOrNull { it.card == id }?.id ?: id, level) }
                 val expressions = deck.finder.expressionWords()
                 val using = expressions.using(id)
                 val phrases = deck.getAll(using)
                 val all = content.lessons().lessons
-                // A card made from a small word keeps what the word's own page says about it.
-                val small = if (custom) marker.allGrammarWords().firstOrNull { it.term == entry.term }?.term else null
-                val lessons = if (small != null) all.filter { small in it.teaches } else Lessons.practising(id, all)
+                val lessons = if (small.isNotEmpty()) all.filter { l -> small.any { it.term in l.teaches } } else Lessons.practising(id, all)
                 EntryPlaces(
                     meetings = meetings.await(),
                     situations = situations,
@@ -321,7 +321,7 @@ class EntryViewModel(
                     points = if (lessons.isEmpty()) emptyList() else content.grammarPoints().let { points -> lessons.mapNotNull { points.of(it.id) }.distinct() },
                     phrases = using.mapNotNull { phrases[it] },
                     words = expressions.of(id),
-                    mistakes = content.mistakes().mistakes.filter { id in it.words || small != null && small in it.grammarWords },
+                    mistakes = content.mistakes().mistakes.filter { id in it.words || small.any { s -> s.term in it.grammarWords } },
                 )
             }
             _askedAs.value = if (!isVerb) null else {

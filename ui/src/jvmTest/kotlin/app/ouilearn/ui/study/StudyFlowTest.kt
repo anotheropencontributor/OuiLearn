@@ -119,6 +119,7 @@ class StudyFlowTest {
             ContentRepository.DIFFERENCES_ASSET -> """{"differences":[{"words":["w11","w12"],"text":"One is eleven, the other twelve."}]}"""
             ContentRepository.MISTAKES_ASSET ->
                 """{"version":1,"categories":[],"mistakes":[{"id":"ten","category":"c","level":"A1","title":"Ten","summary":"","explanation":"","words":["w10","w12"]}]}"""
+            ContentRepository.GRAMMAR_ASSET -> """{"format":1,"words":[]}"""
             else -> error("not used: $path")
         }
     }

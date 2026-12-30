@@ -58,6 +58,7 @@ import app.ouilearn.ui.res.pos_concession_hint
 import app.ouilearn.ui.res.pos_conjunction_hint
 import app.ouilearn.ui.res.pos_conjunction_phrase_hint
 import app.ouilearn.ui.res.pos_correlation_hint
+import app.ouilearn.ui.res.pos_determiner_hint
 import app.ouilearn.ui.res.pos_impersonal_phrase_hint
 import app.ouilearn.ui.res.pos_negation_hint
 import app.ouilearn.ui.res.pos_noun_hint
@@ -66,6 +67,7 @@ import app.ouilearn.ui.res.pos_phrase_hint
 import app.ouilearn.ui.res.pos_preposition_hint
 import app.ouilearn.ui.res.pos_preposition_phrase_hint
 import app.ouilearn.ui.res.pos_pronominal_verb_hint
+import app.ouilearn.ui.res.pos_pronoun_hint
 import app.ouilearn.ui.res.pos_set_phrase_hint
 import app.ouilearn.ui.res.pos_structure_hint
 import app.ouilearn.ui.res.pos_verb_hint
@@ -147,6 +149,8 @@ private fun posHint(pos: String): String? {
         PartOfSpeech.PronominalVerb -> Res.string.pos_pronominal_verb_hint
         PartOfSpeech.Adverb -> Res.string.pos_adverb_hint
         PartOfSpeech.Numeral -> Res.string.pos_numeral_hint
+        PartOfSpeech.Pronoun -> Res.string.pos_pronoun_hint
+        PartOfSpeech.Determiner -> Res.string.pos_determiner_hint
         PartOfSpeech.Preposition -> Res.string.pos_preposition_hint
         PartOfSpeech.Conjunction -> Res.string.pos_conjunction_hint
         // The same word in English.

@@ -748,7 +748,7 @@ class TodayTest {
             val today = LocalDate.fromEpochDays(StudyDay(settings.dayStartHour).dayNumber(nowMillis()))
             val last = d.stats.learned(today.minus(7, DateTimeUnit.DAY), today).first().takeLast(8).map { it.id }
             val entries = d.deck.getAll(last)
-            last.map { id -> entries.getValue(id).let { Articles.withArticle(it) ?: it.term } }
+            last.map { id -> entries.getValue(id).let { Articles.inList(it) ?: it.term }.replace('\'', '’') }
         }
         assertEquals(8, names.size)
         runDesktopComposeUiTest(width = 1280, height = 720) {

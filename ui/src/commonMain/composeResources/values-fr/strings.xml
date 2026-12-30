@@ -1977,7 +1977,7 @@
     <string name="settings_auto_mark_readings">Marquer les textes comme lus à la fin</string>
     <string name="settings_auto_mark_readings_help">Un texte compte comme lu dès que vous arrivez en bas. Désactivez cette option pour les marquer vous-même avec la coche.</string>
     <string name="grammar_word_tag">Mot grammatical</string>
-    <string name="grammar_word_open_card">Ouvrir ma carte</string>
+    <string name="grammar_word_open_card">Ouvrir la carte</string>
     <string name="word_add">Ajouter à mes cartes</string>
     <plurals name="situation_add_all">
         <item quantity="one">Ajouter %1$d nouvelle expression à mes cartes</item>

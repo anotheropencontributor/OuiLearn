@@ -131,7 +131,7 @@ data class BrowseFilter(
     fun sortedBy(picked: BrowseSort): BrowseFilter = copy(sort = picked.takeIf { it != autoSort })
 
     /**
-     * Grammar words (de, que, neuf as nine) are listed like any other word, but they are not cards:
+     * Grammar words (de, que) are listed like any other word unless they have a card, but they are not cards:
      * they have no progress, aren't the learner's own, and belong to every region.
      */
     val hidesGrammarWords: Boolean
@@ -601,6 +601,8 @@ class BrowseViewModel(
         val answeredByPlural = if (search.isEmpty || figures != null || hasAccents || answered.isNotEmpty()) emptySet() else input.answers?.ofPlural(query).orEmpty()
         val formRank = HashMap<String, Pair<Int, String?>>(lookup.entries.size)
         lookup.entries.forEachIndexed { i, w -> formRank[w.id] = i to w.surface }
+        // The cards of the grammar words typed, which take the place those have.
+        val small = lookup.grammar.mapNotNullTo(HashSet()) { it.card }
 
         // A Le or la ending rule made into a card (« -ence ») isn't a word: it shows only under My cards.
         fun matchesFilters(row: EntryRow): Boolean =
@@ -702,6 +704,7 @@ class BrowseViewModel(
                     }
                     val byForm = when {
                         form == null -> Int.MAX_VALUE
+                        row.id in small -> if (lookup.singleWord) PLACE_GRAMMAR_WORD else PLACE_GRAMMAR_IN_PHRASE
                         row.id in lookup.partial -> PLACE_FORM_START
                         lookup.singleWord -> PLACE_FORM
                         else -> PLACE_WORD_IN_PHRASE
@@ -780,7 +783,7 @@ class BrowseViewModel(
             else -> marker.allGrammarWords()
         }.filter { g ->
             (f.levels.isEmpty() || g.level in f.levels) &&
-                idx.sameWord(g.term) !in idx.deckTerms
+                g.card == null && idx.sameWord(g.term) !in idx.deckTerms
         }
         words += grammarWords.size
         // Linking words and Constructions also list the grammar words of that kind (« et », « ne… que »), which have no family.
@@ -829,11 +832,11 @@ class BrowseViewModel(
                     }
                 }
                 // « mais », "but", before « sauf », "except, but", and « parce que », "because", before « car », "because, for".
-                val small = grammarItems
+                val grammarRows = grammarItems
                     .sortedWith(compareBy({ search.meaningMatch(firstSense(it.word).substringBefore(',')) }, { firstSense(it.word).count { c -> c == ',' } }))
                     .map { it to placed(it.word) }
                     .sortedWith(compareBy({ it.second.first }, { it.second.second }))
-                val merged = ArrayList<BrowseItem>(small.size + entryItems.size + verbFormItems.size)
+                val merged = ArrayList<BrowseItem>(grammarRows.size + entryItems.size + verbFormItems.size)
                 var next = 0
                 // Among equal matches the cards go by level. A grammar word goes after those of its own level, so
                 // "well" is « bien » before « bah », and before the rest, so "so" is « donc » before « tellement ».
@@ -846,10 +849,10 @@ class BrowseViewModel(
                     }
                 }
                 for (i in entryItems.indices) {
-                    while (next < small.size && comesBefore(small[next].first, small[next].second, i)) merged += small[next++].first
+                    while (next < grammarRows.size && comesBefore(grammarRows[next].first, grammarRows[next].second, i)) merged += grammarRows[next++].first
                     merged += entryItems[i]
                 }
-                while (next < small.size) merged += small[next++].first
+                while (next < grammarRows.size) merged += grammarRows[next++].first
                 merged += verbFormItems
                 merged
             }

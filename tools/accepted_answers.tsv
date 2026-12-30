@@ -492,6 +492,7 @@ a-vue-d-oeil	right before one's eyes
 a-vue-d-oeil	noticeably
 a-vue-d-oeil	before one's very eyes
 a-vue-d-oeil	in front of one's eyes
+accent-circonflexe	circumflex
 accessibilite	access
 accessibilite	ease of access
 accrocher-ses-patins	to call it quits
@@ -2097,6 +2098,16 @@ commencer-par	to begin by doing
 commencer-par	to start off with
 commencer-par	to start off by doing
 commencer-par	to start with doing
+comment-ca-s-ecrit	how do you spell that
+comment-ca-s-ecrit	how is it spelled
+comment-ca-s-ecrit	how is it spelt
+comment-ca-s-ecrit	how is that spelled
+comment-ca-s-ecrit	how is that spelt
+comment-ca-s-ecrit	how do you write it
+comment-ca-s-ecrit	how do you write that
+comment-ca-s-ecrit	how's it spelled
+comment-ca-s-ecrit	how's it spelt
+comment-ca-s-ecrit	how is that written
 comment-ca-va	how are things
 comment-ca-va	how goes it
 comment-ca-va	how's everything
@@ -12385,6 +12396,35 @@ montrealais	Montrealer
 montrealais	Montreal
 mot-a-mot	literally
 mot-a-mot	verbatim
+mot-ca	this
+mot-chez	at the home of
+mot-chez	at the house of
+mot-chez	at someone's place
+mot-chez	at someone's house
+mot-chez	to someone's place
+mot-chez	to someone's house
+mot-chez	at someone's home
+mot-chez	to someone's home
+mot-elle	her
+mot-on	you
+mot-on	they
+mot-on	someone
+mot-parce-que	as
+mot-parce-que	since
+mot-qui	whom
+mot-sous	beneath
+mot-sous	underneath
+mot-sous	below
+mot-sur	onto
+mot-sur	on top of
+mot-sur	about
+mot-voici	this is
+mot-voici	these are
+mot-voila	here is
+mot-voila	here are
+mot-voila	there it is
+mot-voila	that's it
+mot-vous	you all
 moyen-de-transport	mode of transport
 moyen-de-transport	form of transport
 moyen-de-transport	means of transportation

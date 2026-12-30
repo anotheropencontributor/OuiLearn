@@ -549,6 +549,12 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         }
     }
 
+    /** Marks [entryIds] known in the transaction under way. It doesn't go through [saver], which that transaction would hold up for good. */
+    internal suspend fun markKnownWithin(entryIds: Collection<String>, settings: Settings, now: Long = nowMillis()) {
+        val fsrs = scheduler(settings)
+        for (entryId in entryIds) flagCards(entryId, Flag.Mastered, fsrs, now)
+    }
+
     private suspend fun flagCards(entryId: String, flag: Flag, fsrs: Fsrs, now: Long) {
         val cards = db.cards().forEntry(entryId)
         val updated = cards.map { card ->

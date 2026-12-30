@@ -69,6 +69,7 @@ class FullDiskTest {
         assets = object : AssetLoader {
             override fun read(path: String) = when (path) {
                 "deck/ids.json" -> """{"format": 1}"""
+                "deck/grammar.json" -> """{"format": 1, "words": []}"""
                 "deck/differences.json" -> """{"differences": []}"""
                 else -> error("No $path here")
             }

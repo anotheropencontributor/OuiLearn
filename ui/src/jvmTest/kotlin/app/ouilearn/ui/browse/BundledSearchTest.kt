@@ -244,6 +244,16 @@ class BundledSearchTest {
         }
     }
 
+    /** Its card is listed once, in the place the grammar word had. */
+    @Test
+    fun aSmallWordIsFoundByItsCard() = search {
+        for ((typed, word) in listOf("je" to "je", "avec" to "avec", "with" to "avec", "because" to "parce que", "ma" to "mon", "quels" to "quel", "on" to "on", "where" to "où", "sous" to "sous", "tu" to "tu", "ton" to "ton")) {
+            assertEquals(typed, word, found(typed).first().substringBefore(" / "))
+        }
+        assertEquals(1, found("chez").count { it == "chez" })
+        assertTrue("je" in found("je mange"))
+    }
+
     @Test
     fun aFrenchWordThatIsEnglishTooComesFirst() = search {
         for ((typed, word) in listOf("series" to "série", "naive" to "naïf", "genie" to "génie", "scene" to "scène", "consequences" to "conséquence", "bee" to "abeille")) {

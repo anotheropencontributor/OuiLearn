@@ -72,7 +72,8 @@ class WordFinder internal constructor(private val db: OuiDatabase, private val c
                 )
             }
         }
-        WordMarker(words, forms, GrammarWords.markWords(GrammarWords.parse(grammarJson)))
+        val ids = words.mapTo(HashSet(words.size)) { it.id }
+        WordMarker(words, forms, GrammarWords.markWords(GrammarWords.withCards(GrammarWords.parse(grammarJson), ids::contains)))
     }
 
     /** Finds the word at the cursor in a note, with the [wordMarker]. */

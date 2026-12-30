@@ -405,7 +405,7 @@ enum class TextPart {
  */
 internal class Found(val word: FoundWord, val always: Boolean, val name: Boolean = false)
 
-/** Where a tapped word stands for the learner. [Grammar] words are taught in lessons, never as cards; [Unknown] ones aren't in the word lists. */
+/** Where a tapped word stands for the learner. [Grammar] words are taught in lessons and have no card; [Unknown] ones aren't in the word lists. */
 enum class WordStatus { New, Queued, Learning, Mastered, Ignored, NotInDeck, Grammar, Unknown }
 
 data class WordSheetUi(
@@ -417,6 +417,8 @@ data class WordSheetUi(
     val added: Boolean = false,
     /** For a grammar word: how it is used, beyond the meaning. */
     val note: String? = null,
+    /** For a grammar word: the id of the deck's card for it, which the sheet adds. The sheet still leads to the page of the word. */
+    val card: String? = null,
     /** The form as written in the sentence when it differs from the dictionary headword. */
     val surface: String? = null,
     /** What the word means in the text being read, when its glossary says so. */
@@ -488,7 +490,7 @@ class WordTools(
         val sheet = when {
             word.id.startsWith(WordMarks.GLOSSARY_PREFIX) -> WordSheetUi(null, word.term, word.gloss, surface = word.surface)
             word.id.startsWith(WordMarks.UNKNOWN_PREFIX) -> WordSheetUi(null, word.term, "", status = WordStatus.Unknown)
-            word.grammar -> WordSheetUi(null, word.term, word.gloss, status = WordStatus.Grammar, note = word.note, surface = word.surface)
+            word.grammar -> WordSheetUi(null, word.term, word.gloss, status = WordStatus.Grammar, note = word.note, card = word.card, surface = word.surface)
             else -> {
                 openEntry(word.id, word.surface, textNote = word.note, other = word.other)
                 return
@@ -499,7 +501,7 @@ class WordTools(
             // The words were found as the text opened, so a card made from one since isn't among them.
             // Offering to add the word again would make a second card of it.
             when (val own = deck.own.idForTerm(word.term)) {
-                null -> _sheet.value = sheet
+                null -> _sheet.value = word.card?.let { sheet.copy(status = statusOf(study.cards(it))) } ?: sheet
                 else -> showEntry(own, word.surface, textNote = word.gloss)
             }
         }
@@ -547,14 +549,14 @@ class WordTools(
     fun learn() {
         val current = _sheet.value ?: return
         if (current.added) return
-        val id = current.id
+        val id = current.id ?: current.card
         if (id != null) {
             if (learningId == id) return
             learningId = id
             scope.launch {
                 try {
                     study.prioritise(id)
-                    _sheet.update { if (it?.id == id) it.copy(status = WordStatus.Queued, added = true) else it }
+                    _sheet.update { if (it != null && (it.id ?: it.card) == id) it.copy(status = WordStatus.Queued, added = true) else it }
                     onLearned(id)
                 } finally {
                     if (learningId == id) learningId = null
@@ -813,14 +815,15 @@ private fun WordMeaning(
             if (canQuickAdd) {
                 Button(onClick = onLearn, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(Res.string.word_add)) }
             }
-            // A small word has no card, but a page with the lessons and the rules about it.
-            val open = if (ui.id != null) onOpenEntry?.let { go -> { go(ui.id) } } else if (ui.status == WordStatus.Grammar) onOpenGrammar?.let { go -> { go(ui.term) } } else null
+            // A small word has a page with the lessons and the rules about it, which leads to its card.
+            val small = ui.card != null || ui.status == WordStatus.Grammar
+            val open = if (ui.id != null) onOpenEntry?.let { go -> { go(ui.id) } } else if (small) onOpenGrammar?.let { go -> { go(ui.term) } } else null
             if (open != null) {
                 OutlinedButton(onClick = open, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                     Text(stringResource(Res.string.word_open))
                 }
             }
-            if (ui.id == null && ui.status != WordStatus.Grammar && !canQuickAdd && !ui.added && onMakeOwn != null) {
+            if (ui.id == null && !small && !canQuickAdd && !ui.added && onMakeOwn != null) {
                 Button(onClick = { onMakeOwn(ui.term) }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                     Text(stringResource(Res.string.word_make_own))
                 }
@@ -868,7 +871,7 @@ private fun WordSheetUi.lookedUp(): LookedUp? = when {
     entry != null -> LookedUp(LookedUpKind.Card, entry.id)
     // The learner has just made a card of it here, and it is in the list already.
     id != null -> null
-    status == WordStatus.Grammar -> LookedUp(LookedUpKind.Grammar, term)
+    card != null || status == WordStatus.Grammar -> LookedUp(LookedUpKind.Grammar, term)
     status == WordStatus.NotInDeck && gloss.isNotBlank() -> LookedUp(LookedUpKind.Glossary, term, gloss)
     else -> null
 }

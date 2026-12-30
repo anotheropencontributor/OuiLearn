@@ -819,12 +819,35 @@ class BundledDeckTest {
     /** Ranked core cards come first among new ones, so ranks on the numbers alone would hold « bonjour » back for weeks. */
     @Test
     fun theNumbersTakeTurnsWithTheFirstPhrases() {
-        val first = all.filter { it.level == Level.A1 && it.rank != null && !it.id.startsWith("lx-") }.sortedBy { it.rank }
-        assertEquals((1..first.size).toList(), first.map { it.rank })
+        val ranked = all.filter { it.level == Level.A1 && it.rank != null && !it.id.startsWith("lx-") }.sortedBy { it.rank }
+        assertEquals((1..ranked.size).toList(), ranked.map { it.rank })
+        val first = ranked.take(58)
+        assertEquals(grammarWords.mapNotNull { it.card }.toSet(), ranked.drop(58).map { it.id }.toSet(), "the small words come next")
         val (numbers, phrases) = first.partition { it.pos == PartOfSpeech.Numeral.french }
         assertEquals(numbers, first.filterIndexed { i, _ -> i % 2 == 1 })
         assertEquals(listOf("bonjour", "merci"), phrases.take(2).map { it.id })
         assertEquals((1..20) + (30..100 step 10) + 1000, numbers.map { n -> n.accept.first { it.all(Char::isDigit) }.toInt() })
+    }
+
+    /** A small word's sheet and page lead to its card, and a search for the word finds the card alone. */
+    @Test
+    fun aSmallWordLeadsToTheCardThatTeachesIt() {
+        val taught = grammarWords.filter { it.card != null }.groupBy { it.card }
+        val cards = all.filter { it.id in taught }
+        assertEquals(taught.keys, cards.map { it.id }.toSet<String?>())
+        for (card in cards) {
+            assertEquals(Level.A1 to EntryType.Word, card.level to card.type, card.id)
+            val spellings = taught.getValue(card.id).flatMap { listOf(it.term) + it.forms }
+            assertTrue(card.term.split(" / ").all(spellings::contains), "${card.id} is not $spellings")
+        }
+        val marker = WordMarker(all.map { MarkWord(it.id, it.term, it.en.first(), it.level, it.pos) }, WordForms.parse(File(dir, "forms.json").readText()), GrammarWords.markWords(grammarWords))
+        for ((spelled, id) in listOf("avec" to "mot-avec", "ma" to "mot-mon", "où" to "mot-ou-where", "tu" to "mot-tu", "parce qu'" to "mot-parce-que")) {
+            val word = marker.tappable("$spelled ").first().word
+            assertTrue(word != null && word.grammar && word.card == id, "« $spelled » opens $word")
+            assertTrue(marker.lookup(spelled).entries.any { it.id == id }, spelled)
+        }
+        assertEquals("mot-avec", marker.lookup("avec").entries.first().id, "before the adverb")
+        assertEquals("mot-sous", marker.word("mot-sous")?.id)
     }
 
     @Test

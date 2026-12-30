@@ -144,10 +144,10 @@ class AnswerWords internal constructor(private val db: OuiDatabase, private val 
     }
 
     /** The first meaning of a grammar word, or null for one too short to compare: « ne », « un ». */
-    private class GrammarMeaning(val meaning: String?)
+    private class GrammarMeaning(val meaning: String?, val card: String?)
 
     private suspend fun grammarWords(): Map<String, GrammarMeaning> = grammar.get(context = Dispatchers.IO) {
-        GrammarWords.parse(content.grammarJson()).associate { it.term to GrammarMeaning(EnglishMeaning.of(it.en.substringBefore(';')).firstOrNull()?.word) }
+        GrammarWords.parse(content.grammarJson()).associate { it.term to GrammarMeaning(EnglishMeaning.of(it.en.substringBefore(';')).firstOrNull()?.word, it.card) }
     }
 
     private fun kindOf(entry: Entry): WordKind? = if (entry.id.startsWith(CUSTOM_PREFIX)) null else WordKind.of(entry)
@@ -240,8 +240,8 @@ class AnswerWords internal constructor(private val db: OuiDatabase, private val 
      */
     suspend fun pitfall(entry: Entry): Pitfall? {
         differences(entry).firstOrNull { it.second.isNotEmpty() }?.let { (text, others) -> return Pitfall.MixedUp(text, others) }
-        val own = entry.id.startsWith(CUSTOM_PREFIX)
-        return content.mistakes().mistakes.filter { entry.id in it.words || own && entry.term in it.grammarWords }.minByOrNull { it.words.size }?.let(Pitfall::Common)
+        val small = if (entry.id.startsWith(CUSTOM_PREFIX)) setOf(entry.term) else grammarWords().filterValues { it.card == entry.id }.keys
+        return content.mistakes().mistakes.filter { entry.id in it.words || small.any(it.grammarWords::contains) }.minByOrNull { it.words.size }?.let(Pitfall::Common)
     }
 
     /**
@@ -331,7 +331,7 @@ class AnswerWords internal constructor(private val db: OuiDatabase, private val 
         val grammar = grammarWords()
         entries.filter { entry ->
             idsByTerm[entry.term].orEmpty().any { it != entry.id } ||
-                grammar[entry.term]?.let { word -> EnglishMeaning.of(entry).none { it.word == word.meaning } } == true
+                grammar[entry.term]?.takeIf { it.card != entry.id }?.let { word -> EnglishMeaning.of(entry).none { it.word == word.meaning } } == true
         }.mapTo(HashSet()) { it.id }
     }
 

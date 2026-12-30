@@ -14,12 +14,14 @@ package app.ouilearn.ui.components
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.room.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
+import app.ouilearn.core.deck.Deck
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.text.MarkWord
 import app.ouilearn.data.AssetLoader
 import app.ouilearn.data.ContentRepository
+import app.ouilearn.data.DeckInstaller
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
@@ -42,6 +44,7 @@ import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
@@ -104,6 +107,20 @@ class WordToolsTest {
         assertEquals(WordStatus.Queued, again.status)
         tools.learn()
         assertEquals(1, runBlocking { db.entries().custom() }.size)
+    }
+
+    /** « Avec » has a card in the deck, so adding it asks for that one. The sheet still leads to the page of the word. */
+    @Test
+    fun aSmallWordWithACardAddsThatCard() {
+        val card = Entry(id = "mot-avec", type = EntryType.Word, term = "avec", en = listOf("with"), level = Level.A1, pos = "préposition")
+        runBlocking { DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = listOf(card))) }
+        tools.open(MarkWord("grammar:avec", "avec", "with", Level.A1, grammar = true, card = card.id))
+        val sheet = sheet()
+        assertEquals(WordStatus.New to null, sheet.status to sheet.id)
+        tools.learn()
+        assertEquals(WordStatus.Queued, sheet { it.added }.status)
+        assertTrue(runBlocking { db.entries().custom() }.isEmpty())
+        assertTrue(runBlocking { db.cards().forEntry(card.id) }.any { it.priority > 0 })
     }
 
     @Test

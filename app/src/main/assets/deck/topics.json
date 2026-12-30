@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 61,
+ "version": 62,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -16135,6 +16135,13 @@
     "lx-questionnaire-noun",
     "lx-definition-noun",
     "lx-brouillon-noun",
+    "preposition",
+    "infinitif",
+    "subjonctif",
+    "accent-aigu",
+    "accent-grave",
+    "accent-circonflexe",
+    "cedille",
     "qc-sac-d-ecole",
     "tp-agrafeuse",
     "tp-devoirs",

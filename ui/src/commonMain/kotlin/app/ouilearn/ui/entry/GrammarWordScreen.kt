@@ -110,19 +110,26 @@ data class GrammarWordUi(
     /** Where it is met, null until that is known. */
     val places: EntryPlaces? = null,
     val settings: Settings = Settings(),
-    /** The learner's own card for this word, once they added one. */
-    val ownCardId: String? = null,
+    /** The card for this word: the deck's, or one the learner made. */
+    val cardId: String? = null,
 )
 
-/** Makes a grammar word one of the learner's own cards, first among the new ones, and returns the card's id. */
+/** The card for a grammar word: one the learner made, which can be older than the deck's, or else the deck's. */
+internal suspend fun cardFor(word: MarkWord, deck: DeckRepository): String? = deck.own.idForTerm(word.term) ?: word.card
+
+/**
+ * Puts a grammar word first among the new cards, and returns the card's id. One that the deck has no card
+ * for becomes one of the learner's own.
+ */
 internal suspend fun addGrammarWord(word: MarkWord, deck: DeckRepository, study: StudyRepository): String =
-    // A grammar word is one of the first words anyone learns, whatever their level.
-    addOwnWord(word.term, word.gloss, word.note, Level.A1, deck, study)
+    cardFor(word, deck)?.also { study.prioritise(it) }
+        // A grammar word is one of the first words anyone learns, whatever their level.
+        ?: addOwnWord(word.term, word.gloss, word.note, Level.A1, deck, study)
 
 /**
  * A grammar word (de, à, pendant) on a page of its own, as Browse opens any other word: what it
- * means, how it is used, and where the learner will meet it. Grammar words aren't cards, so there is
- * no progress here; **Add to my cards** makes one of the learner's own cards from it.
+ * means, how it is used, and where the learner will meet it. There is no progress here. The page leads to
+ * the word's card, or, for the many that have none, **Add to my cards** makes one of the learner's own.
  */
 class GrammarWordViewModel(
     private val content: ContentRepository,
@@ -141,7 +148,7 @@ class GrammarWordViewModel(
             deckReady.first { it }
             val marker = deck.finder.wordMarker()
             val word = marker.allGrammarWords().firstOrNull { it.term == term } ?: return@launch
-            _state.value = GrammarWordUi(word, ownCardId = deck.own.idForTerm(term))
+            _state.value = GrammarWordUi(word, cardId = cardFor(word, deck))
             val lessons = content.lessons().lessons
             val taught = lessons.filter { term in it.teaches }
             val settings = settingsRepo.current()
@@ -156,10 +163,10 @@ class GrammarWordViewModel(
     }
 
     /** Read again each time the page shows: its card can be deleted on the card's own page. */
-    fun refreshOwnCard() = viewModelScope.launch {
-        if (_state.value == null) return@launch
-        val id = deck.own.idForTerm(term)
-        _state.update { it?.copy(ownCardId = id) }
+    fun refreshCard() = viewModelScope.launch {
+        val word = _state.value?.word ?: return@launch
+        val id = cardFor(word, deck)
+        _state.update { it?.copy(cardId = id) }
     }
 
     private var adding = false
@@ -167,7 +174,7 @@ class GrammarWordViewModel(
     /** Makes the grammar word one of the learner's own cards, at the front of the new cards. */
     fun learn() {
         val current = _state.value ?: return
-        if (adding || current.ownCardId != null) return
+        if (adding || current.cardId != null) return
         adding = true
         viewModelScope.launch {
             try {
@@ -180,7 +187,7 @@ class GrammarWordViewModel(
 
     private suspend fun add(w: MarkWord) {
         val id = addGrammarWord(w, deck, study)
-        _state.update { it?.copy(ownCardId = id) }
+        _state.update { it?.copy(cardId = id) }
     }
 
     fun speak(text: String) = viewModelScope.launch {
@@ -203,7 +210,7 @@ fun GrammarWordScreen(
 ) {
     val vm = appViewModel(key = "grammar:$term") { GrammarWordViewModel(it.content, it.deck, it.deckReady, it.settings, it.speaker, it.study, term) }
     val ui by vm.state.collectOnceInPlace { it != null }
-    LaunchedEffect(Unit) { vm.refreshOwnCard() }
+    LaunchedEffect(Unit) { vm.refreshCard() }
     val french = frenchUi()
     val feedback = rememberFeedback()
     var reportOpen by rememberSaveable { mutableStateOf(false) }
@@ -264,15 +271,15 @@ fun GrammarWordScreen(
                 }
                 // A note is English with French in it, so it is spaced as French is.
                 word.note?.let { Text(fr(it), style = MaterialTheme.typography.bodyLarge, color = colors.onSurfaceVariant) }
-                val own = state.ownCardId
-                if (own == null) {
+                val card = state.cardId
+                if (card == null) {
                     Text(stringResource(Res.string.word_grammar), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                     Button(onClick = { vm.learn() }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                         Text(stringResource(Res.string.word_add))
                     }
                 } else {
                     androidx.compose.material3.OutlinedButton(
-                        onClick = { onOpenEntry(own) },
+                        onClick = { onOpenEntry(card) },
                         shapes = pressShapes(),
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                     ) { Text(stringResource(Res.string.grammar_word_open_card)) }

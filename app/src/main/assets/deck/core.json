@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 62,
+ "version": 63,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -11256,7 +11256,7 @@
   {
    "id": "le-la-mode",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "mode",
    "en": [
     "(le) mode, way, (grammar) mood",
@@ -11283,7 +11283,7 @@
   {
    "id": "le-la-memoire",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "mémoire",
    "en": [
     "(le) dissertation, thesis",
@@ -49970,7 +49970,7 @@
   {
    "id": "patere",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "patère",
    "pos": "nom",
    "gender": "f",
@@ -56205,7 +56205,7 @@
   {
    "id": "incorrectement",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "incorrectement",
    "pos": "adverbe",
    "en": [
@@ -57253,7 +57253,7 @@
   {
    "id": "brunette",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "brunette",
    "pos": "nom",
    "gender": "f",
@@ -63122,7 +63122,7 @@
   {
    "id": "classe-adj",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "classe",
    "en": [
     "classy, stylish"
@@ -63623,7 +63623,7 @@
   {
    "id": "routier-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "routier",
    "en": [
     "lorry driver (UK), truck driver (US)"
@@ -63952,7 +63952,7 @@
   {
    "id": "demie-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "demie",
    "en": [
     "(la demie) half past",
@@ -64076,7 +64076,7 @@
   {
    "id": "jaune-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "jaune",
    "en": [
     "yellow (the colour)",
@@ -67486,7 +67486,7 @@
   {
    "id": "inconfortablement",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "inconfortablement",
    "en": [
     "uncomfortably"
@@ -89188,7 +89188,7 @@
   {
    "id": "vacance-poste",
    "type": "word",
-   "level": "B2",
+   "level": "C1",
    "term": "vacance",
    "pos": "nom",
    "gender": "f",
@@ -89312,7 +89312,7 @@
   {
    "id": "habit-tenue",
    "type": "word",
-   "level": "B2",
+   "level": "C1",
    "term": "habit",
    "pos": "nom",
    "gender": "m",

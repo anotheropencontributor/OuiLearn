@@ -44,15 +44,17 @@ ENDINGS = (("iquement", "ically"), ("ement", "ly"), ("ment", "ly"), ("ique", "ic
 # Words an English speaker reads at sight that the spelling tests above don't catch, and false
 # friends they would wrongly say they know. « sucer » is out for its crude sense.
 LOOKALIKES = {
-    "agriculteur", "atelier", "bale", "bipeur", "blocage", "boxe", "came", "cavalier", "champ", "commode",
-    "conscient", "contenir", "convenable", "disloquer", "embarquement", "facile", "fatigant", "français",
-    "fusionner", "gogo", "générique", "honnêteté", "imbécillité", "impressionnant", "infraction", "intenter",
-    "intègre", "japonais", "lacs", "laquais", "mademoiselle", "magnifier", "maltraitance", "monte",
-    "narcotrafiquant", "novateur", "obtenir", "paternité", "perturbation", "plomber", "potage", "poésie",
-    "progéniture", "promiscuité", "purificateur", "radiophonique", "rapprochement", "rimer", "réfléchissant",
-    "réfrigérer", "santal", "silencieux", "somnolent", "stressant", "subvention", "sucer", "surcharge",
-    "susceptible", "sympathique", "séculaire", "timbre", "transpirer", "ultérieurement", "vagabonder",
-    "violoncelle", "éduquer",
+    "agriculteur", "alimentation", "atelier", "aviser", "bale", "bandeau", "bipeur", "blocage", "boxe",
+    "came", "cavalier", "champ", "commode", "communautaire", "conscient", "contenir", "convenable",
+    "corrompu", "crèche", "disloquer", "délivrer", "embarquement", "entretenir", "facile", "fatigant",
+    "français", "fusionner", "gogo", "générique", "honnêteté", "imbécillité", "impressionnant",
+    "infraction", "intenter", "intègre", "japonais", "lacs", "laquais", "mademoiselle", "magnifier",
+    "malaise", "maltraitance", "monte", "narcotrafiquant", "noire", "novateur", "obtenir", "paternité",
+    "perturbation", "plomber", "posséder", "potage", "poésie", "progéniture", "promiscuité", "préciser",
+    "purificateur", "radiophonique", "rapprochement", "rimer", "réfléchissant", "réfrigérer", "réparation",
+    "santal", "schtroumpf", "silencieux", "somnolent", "stressant", "subvention", "sucer", "suffoquer",
+    "surcharge", "susceptible", "sympathique", "séculaire", "timbre", "transpirer", "ultérieurement",
+    "vagabonder", "violoncelle", "éduquer", "éventuel",
 }
 
 

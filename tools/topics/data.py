@@ -992,7 +992,7 @@ TOPICS = [
             lune étoile colline sable continent côte champ pierre:nom sol univers fleuve vallée grotte rocher racine
             graine branche chêne pin:nom sapin tulipe ortie verger jungle galaxie foudre arc-en-ciel boue poussière""",
         "entries": [
-            W("secheresse", "sécheresse", "B2", ["drought"], "f", "nom",
+            W("secheresse", "sécheresse", "B1", ["drought"], "f", "nom",
               [X("La sécheresse menace les récoltes.", "The drought is threatening the harvest.")]),
             E("rechauffement-climatique", "le réchauffement climatique", "B1", ["global warming"],
               [X("Le réchauffement climatique accélère la fonte des glaciers.", "Global warming is speeding up the melting of glaciers.")],

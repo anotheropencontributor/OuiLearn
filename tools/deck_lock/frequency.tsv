@@ -126,7 +126,7 @@ lx-accelere-noun	accéléré	nom	C2	m					fast motion, time-lapse (en accélér�
 lx-accelerer-verb	accélérer	verbe	B1						to speed up, to accelerate	prendre de la vitesse	décélérer | ralentir | freiner	
 lx-accent-noun	accent	nom	A1	m					accent | stress, emphasis			
 lx-accentuer-verb	accentuer	verbe	C1						to accentuate, to emphasise | to increase, to heighten | (s'accentuer) to become more marked	souligner	atténuer	
-lx-acceptable-adj	acceptable	adjectif	B2						acceptable		inacceptable	
+lx-acceptable-adj	acceptable	adjectif	B1						acceptable		inacceptable	
 lx-acceptation-noun	acceptation	nom	C1	f					acceptance | approval		refus	
 lx-accepter-verb	accepter	verbe	A2						to accept		refuser	
 lx-acces-noun	accès	nom	B1	m					access | attack, sudden fit, bout			
@@ -136,7 +136,7 @@ lx-accessoirement-adv	accessoirement	adverbe	C2						incidentally | secondarily
 lx-accessoiriste-noun	accessoiriste	nom	C2	mf					props person, property master			
 lx-accident-noun	accident	nom	A2	m					accident			
 lx-accidente-adj	accidenté	adjectif	C2		accidentée				uneven, hilly, rough (ground) | damaged, injured (in an accident) | eventful	inégal	plat	
-lx-accidentel-adj	accidentel	adjectif	C1		accidentelle				accidental (happening by chance)		volontaire	
+lx-accidentel-adj	accidentel	adjectif	B2		accidentelle				accidental (happening by chance)		volontaire	
 lx-accidentellement-adv	accidentellement	adverbe	B2						accidentally		volontairement	
 lx-accidenter-verb	accidenter	verbe	C2						to damage, to injure (in an accident)			
 lx-acclamation-noun	acclamation	nom	C1	f					(les acclamations) cheers, cheering | (par acclamation) by acclamation, unopposed			
@@ -395,7 +395,7 @@ lx-afghan-adj	afghan	adjectif	B2		afghane				Afghan
 lx-africain-adj	africain	adjectif	A2		africaine				African			
 lx-afro-americain-adj	afro-américain	adjectif	C1		afro-américaine				African American, Afro-American			
 lx-agacant-adj	agaçant	adjectif	C1		agaçante				annoying	énervant | achalant (region: qc; register: familier)		
-lx-agacer-verb	agacer	verbe	B2						to annoy, to irritate	casser les pieds (register: familier) | énerver | ennuyer | irriter		
+lx-agacer-verb	agacer	verbe	B1						to annoy, to irritate	casser les pieds (register: familier) | énerver | ennuyer | irriter		
 lx-agave-noun	agave	nom	C2	m					agave			
 lx-age-adj	âgé	adjectif	A2		âgée				old, elderly		jeune	
 lx-age-noun	âge	nom	A1	m					age			
@@ -577,7 +577,7 @@ lx-allocution-noun	allocution	nom	C2	f					speech, address	discours
 lx-allonger-verb	allonger	verbe	A2						to lengthen, to extend, to make longer | to stretch out | (s'allonger) to lie down	rallonger	raccourcir	
 lx-allouer-verb	allouer	verbe	C2						to allocate, to allot	attribuer | octroyer		
 lx-allumage-noun	allumage	nom	C1	m					ignition (of an engine) | lighting, switching on		extinction	
-lx-allume-adj	allumé	adjectif	B2		allumée				lit, on, switched on | (informal) crazy		éteint	
+lx-allume-adj	allumé	adjectif	B1		allumée				lit, on, switched on | (informal) crazy		éteint	
 lx-allumer-verb	allumer	verbe	A2						to light | to turn on, to switch on (a light, a device)	mettre en route | mettre en marche	éteindre	
 lx-allumette-noun	allumette	nom	B1	f					match (for lighting a fire)			
 lx-allumeur-noun	allumeur	nom	C1	m					igniter, ignition distributor			
@@ -644,7 +644,7 @@ lx-ambivalent-adj	ambivalent	adjectif	C2		ambivalente				ambivalent
 lx-ambre-noun	ambre	nom	C2	m					amber (fossil resin)			
 lx-ambroisie-noun	ambroisie	nom	C2	f					ambrosia | ragweed			
 lx-ambulance-noun	ambulance	nom	A2	f					ambulance			
-lx-ambulancier-noun	ambulancier	nom	C1	mf	ambulancière				ambulance driver, paramedic			
+lx-ambulancier-noun	ambulancier	nom	B1	mf	ambulancière				ambulance driver, paramedic			
 lx-ambulant-adj	ambulant	adjectif	C1		ambulante				travelling, itinerant, mobile (vendeur ambulant)			
 lx-ame-noun	âme	nom	B1	f					soul			
 lx-amelioration-noun	amélioration	nom	B1	f					improvement		dégradation	
@@ -730,7 +730,7 @@ lx-amulette-noun	amulette	nom	C1	f					amulet	gri-gri | porte-bonheur | talisman
 lx-amusant-adj	amusant	adjectif	A2		amusante				amusing, funny | fun	comique | cocasse | drôle | marrant (register: familier)	ennuyeux	
 lx-amuse-bouche-noun	amuse-bouche	nom	C2	m					appetiser, amuse-bouche	amuse-gueule		
 lx-amuse-gueule-noun	amuse-gueule	nom	C1	m					appetiser, nibble (served with drinks)	amuse-bouche		
-lx-amusement-noun	amusement	nom	C1	m					amusement, fun	divertissement	ennui	
+lx-amusement-noun	amusement	nom	B2	m					amusement, fun	divertissement	ennui	
 lx-amuser-verb	amuser	verbe	A2						to amuse, to entertain | (s'amuser) to have fun, to enjoy oneself	divertir	ennuyer	
 lx-amuseur-noun	amuseur	nom	C2	mf	amuseuse				entertainer			
 lx-amygdale-noun	amygdale	nom	C1	f					tonsil			
@@ -824,7 +824,7 @@ lx-annoter-verb	annoter	verbe	C2						to annotate
 lx-annuaire-noun	annuaire	nom	B1	m					directory, phone book | yearbook			
 lx-annuel-adj	annuel	adjectif	B1		annuelle				annual, yearly			
 lx-annulaire-noun	annulaire	nom	C2	m					ring finger			
-lx-annulation-noun	annulation	nom	B2	f					cancellation, revocation			
+lx-annulation-noun	annulation	nom	B1	f					cancellation, revocation			
 lx-annuler-verb	annuler	verbe	A2						to cancel, to invalidate, to annul			
 lx-anoblir-verb	anoblir	verbe	C2						to ennoble			
 lx-anodin-adj	anodin	adjectif	C1		anodine				harmless, innocuous | trivial, insignificant	insignifiant		
@@ -1110,7 +1110,7 @@ lx-arrangement-noun	arrangement	nom	B1	m					arrangement
 lx-arranger-verb	arranger	verbe	B1						to arrange | to suit, to be convenient | to sort out, to fix | (s'arranger) to work out, to manage			
 lx-arrestation-noun	arrestation	nom	B1	f					arrest		libération	
 lx-arret-noun	arrêt	nom	A2	m					stop (bus or tram stop) | (Québec) stop sign | stopping, halt | (in law) judgement, ruling, arrest (mandat d'arrêt)			
-lx-arrete-adj	arrêté	adjectif	B2		arrêtée				firm, fixed (of ideas)			
+lx-arrete-adj	arrêté	adjectif	C1		arrêtée				firm, fixed (of ideas)			
 lx-arreter-verb	arrêter	verbe	A1						to stop (someone or something), to halt | to stop, to cease (an activity) | to arrest | (s'arrêter) to stop, to come to a standstill		continuer	
 lx-arrhes-noun	arrhes	nom	C2	fpl					deposit, down payment			
 lx-arriere-adj	arrière	adjectif	B1						back (near the rear)			
@@ -1166,7 +1166,7 @@ lx-artisan-noun	artisan	nom	B1	mf	artisane				craftsman, craftsperson, artisan |
 lx-artisanal-adj	artisanal	adjectif	C1		artisanale				craft, handmade, traditional, small-scale		industriel	
 lx-artisanat-noun	artisanat	nom	B2	m					crafts, craft industry | craftspeople			
 lx-artiste-noun	artiste	nom	A2	mf					artist			
-lx-artistique-adj	artistique	adjectif	B2						artistic			
+lx-artistique-adj	artistique	adjectif	B1						artistic			
 lx-aryen-adj	aryen	adjectif	C1		aryenne				Aryan			
 lx-arythmie-noun	arythmie	nom	C1	f					arrhythmia			
 lx-as-noun	as	nom	B2	m					ace (card) | ace (expert)			
@@ -1350,7 +1350,7 @@ lx-attouchement-noun	attouchement	nom	C2	m					touch, touching | (les attoucheme
 lx-attractif-adj	attractif	adjectif	C2		attractive				attractive	attirant	repoussant	
 lx-attraction-noun	attraction	nom	B2	f					attraction, ride (at a theme park)		répulsion	
 lx-attrait-noun	attrait	nom	C1	m					appeal, attraction, charm			
-lx-attrape-noun	attrape	nom	B2	f					(farces et attrapes) jokes and novelties | practical joke			
+lx-attrape-noun	attrape	nom	C1	f					(farces et attrapes) jokes and novelties | practical joke			
 lx-attraper-verb	attraper	verbe	A2						to catch	saisir	lancer	
 lx-attrapeur-noun	attrapeur	nom	C2	mf	attrapeuse				catcher			
 lx-attrayant-adj	attrayant	adjectif	C1		attrayante				attractive, appealing	attirant	repoussant	
@@ -1470,20 +1470,20 @@ lx-aval-noun	aval	nom	C1	m					(en aval) downstream | approval, backing (donner 
 lx-avalanche-noun	avalanche	nom	C1	f					avalanche			
 lx-avaler-verb	avaler	verbe	A2						to swallow | (informal) to believe, to swallow (a story)			
 lx-avaleur-noun	avaleur	nom	C2	mf	avaleuse				(avaleur de sabres) sword swallower			
-lx-avance-adj	avancé	adjectif	B2		avancée				advanced			
+lx-avance-adj	avancé	adjectif	B1		avancée				advanced			
 lx-avance-noun	avance	nom	A2	f					advance, progress | lead (in a race) | (en avance) early		retard	
 lx-avancee-noun	avancée	nom	C1	f					advance, progress, breakthrough	progrès	recul	
 lx-avancement-noun	avancement	nom	C1	m					promotion (at work) | progress	promotion		
 lx-avancer-verb	avancer	verbe	A2						to move forward, to advance | to bring forward | to make progress		reculer	
 lx-avant-adv	avant	adverbe	A1						before, earlier, beforehand	auparavant	après	
-lx-avant-bras-noun	avant-bras	nom	C1	m					forearm			
+lx-avant-bras-noun	avant-bras	nom	B2	m					forearm			
 lx-avant-coureur-adj	avant-coureur	adjectif	C2						(signe avant-coureur) early warning sign, precursory sign	prémonitoire | annonciateur		
 lx-avant-dernier-adj	avant-dernier	adjectif	C2		avant-dernière				penultimate, second-to-last, last but one	pénultième (register: soutenu)		
 lx-avant-garde-noun	avant-garde	nom	C1	f					avant-garde | vanguard		arrière-garde	
 lx-avant-gout-noun	avant-goût	nom	C1	m					foretaste			
 lx-avant-guerre-noun	avant-guerre	nom	C2	mf					pre-war period		après-guerre	
 lx-avant-hier-adv	avant-hier	adverbe	A2						the day before yesterday, two days ago		après-demain	
-lx-avant-noun	avant	nom	B2	m					front | forward (in sport)			Also the grammar word « avant »: before.
+lx-avant-noun	avant	nom	B1	m					front | forward (in sport)			Also the grammar word « avant »: before.
 lx-avant-poste-noun	avant-poste	nom	C1	m					outpost			
 lx-avant-premiere-noun	avant-première	nom	C1	f					preview, advance screening			
 lx-avantage-noun	avantage	nom	A2	m					advantage, benefit, perk		inconvénient | désavantage	
@@ -1602,14 +1602,14 @@ lx-baguette-noun	baguette	nom	A1	f					baguette, French stick | stick, wand | ch
 lx-bahut-noun	bahut	nom	C1	m					(informal) school | sideboard, chest | (informal) lorry, big car			
 lx-bai-adj	bai	adjectif	C1		baie				bay (colour of a horse)			
 lx-baie-noun	baie	nom	B2	f					bay | berry			
-lx-baignade-noun	baignade	nom	B2	f					swimming, bathing | (baignade interdite) no swimming			
+lx-baignade-noun	baignade	nom	B1	f					swimming, bathing | (baignade interdite) no swimming			
 lx-baigner-verb	baigner	verbe	B1						to bathe | (se baigner) to go for a swim			
 lx-baigneur-noun	baigneur	nom	C2	mf	baigneuse				bather, swimmer | (France, le) baby doll	nageur		
 lx-baignoire-noun	baignoire	nom	A2	f					bath (UK), bathtub, tub			
 lx-bail-noun	bail	nom	A2	m					lease (contract) | (slang) thing, stuff			
 lx-baille-noun	baille	nom	C2	f					(nautical slang, la baille) the water, the drink | tub			
 lx-baillement-noun	bâillement	nom	C2	m					yawn			
-lx-bailler-verb	bâiller	verbe	C2						to yawn			
+lx-bailler-verb	bâiller	verbe	B2						to yawn			
 lx-bailleur-noun	bailleur	nom	C2	mf	bailleresse				lessor, landlord | (bailleur de fonds) financial backer	propriétaire	locataire	
 lx-baillon-noun	bâillon	nom	C2	m					gag (over the mouth)			
 lx-baillonner-verb	bâillonner	verbe	C1						to gag | to muzzle, to silence			
@@ -1685,7 +1685,7 @@ lx-bancaire-adj	bancaire	adjectif	B1						bank, banking
 lx-bancal-adj	bancal	adjectif	C1		bancale				wobbly, rickety | shaky, unsound (argument, plan)	boiteux	stable	
 lx-bandage-noun	bandage	nom	B1	m					bandage	pansement		
 lx-bande-adj	bandé	adjectif	C1		bandée				bandaged | drawn, taut (of a bow)			
-lx-bande-annonce-noun	bande-annonce	nom	C2	f					trailer			
+lx-bande-annonce-noun	bande-annonce	nom	B1	f					trailer			
 lx-bande-noun	bande	nom	B1	f					gang, group (of friends) | band, strip | tape			
 lx-bandeau-noun	bandeau	nom	C1	m					headband | blindfold | banner (on a page or screen)			
 lx-bandelette-noun	bandelette	nom	C2	f					strip (of cloth, paper), small bandage			
@@ -1773,7 +1773,7 @@ lx-bas-adj	bas	adjectif	A2		basse				low | bass		haut
 lx-bas-adv	bas	adverbe	B1						low		haut	
 lx-bas-cote-noun	bas-côté	nom	C2	m					aisle (in a church) | verge, shoulder (along a road), roadside			
 lx-bas-fond-noun	bas-fond	nom	C1	m					shallows | (les bas-fonds) seedy areas, the underworld			
-lx-bas-noun	bas	nom	B1	m					bottom, lower part | stocking | (Québec) sock		haut	
+lx-bas-noun	bas	nom	A2	m					bottom, lower part | stocking | (Québec) sock		haut	
 lx-bas-ventre-noun	bas-ventre	nom	C2	m					lower abdomen | groin			
 lx-basane-adj	basané	adjectif	C2		basanée				tanned, swarthy, dark-skinned		pâle	
 lx-bascule-noun	bascule	nom	C1	f					seesaw | weighing machine, scales | (à bascule) rocking (fauteuil à bascule: rocking chair)			
@@ -2080,7 +2080,7 @@ lx-bison-noun	bison	nom	C1	m					bison, buffalo
 lx-bisou-noun	bisou	nom	A2	m		familier			kiss (friendly kiss) | lots of love	baiser | bise		
 lx-bisque-noun	bisque	nom	C2	f					bisque (shellfish soup)			
 lx-bistouri-noun	bistouri	nom	C1	m					scalpel, surgical knife	scalpel		
-lx-bistro-noun	bistro	nom	C2	m					bistro, café, bar	café | bistrot		
+lx-bistro-noun	bistro	nom	B1	m					bistro, café, bar	café | bistrot		
 lx-bistrot-noun	bistrot	nom	B1	m					bistro, café, small restaurant	bistro		
 lx-bit-noun	bit	nom	C1	m					bit (unit of data)			
 lx-bite-noun	bite	nom	A2	f		vulgaire		yes	knob, cock, dick	pénis		
@@ -2110,7 +2110,7 @@ lx-blame-noun	blâme	nom	C1	m					blame, criticism | official reprimand	réprima
 lx-blamer-verb	blâmer	verbe	B1						to blame | to criticise, to reprimand			
 lx-blanc-adj	blanc	adjectif	A1		blanche				white | blank		noir	
 lx-blanc-noun	blanc	nom	A1	m					white (colour) | blank, gap (on a page, a form) | egg white (blanc d'œuf), chicken breast (blanc de poulet) | silence (in a conversation)			
-lx-blanche-noun	blanche	nom	B2	f					minim (UK), half note (US)			
+lx-blanche-noun	blanche	nom	C1	f					minim (UK), half note (US)			
 lx-blancheur-noun	blancheur	nom	C2	f					whiteness		noirceur	
 lx-blanchiment-noun	blanchiment	nom	C1	m					laundering (of money) | bleaching, whitening			
 lx-blanchir-verb	blanchir	verbe	B2						to whiten | to turn white | to launder (money) | to blanch		noircir	
@@ -2203,7 +2203,7 @@ lx-bombe-adj	bombé	adjectif	C2		bombée				rounded, domed, bulging		creux
 lx-bombe-noun	bombe	nom	B1	f					bomb | aerosol, spray can | (informal) bombshell			
 lx-bomber-verb	bomber	verbe	C1						to bulge, to swell | (bomber le torse) to stick out one's chest | (France) to spray-paint (graffiti) | (informal) to speed along			
 lx-bon-adj	bon	adjectif	A1		bonne				good | right, correct, appropriate | generous, agreeable, nice, fine		mauvais | faux | incorrect	
-lx-bon-noun	bon	nom	B2	m					voucher, coupon | form, slip	coupon		
+lx-bon-noun	bon	nom	B1	m					voucher, coupon | form, slip	coupon		
 lx-bonbon-noun	bonbon	nom	A2	m					sweet (UK), candy (US)			
 lx-bond-noun	bond	nom	C1	m					jump, bound, leap | bounce			
 lx-bonde-adj	bondé	adjectif	B2		bondée				crowded, packed		vide	
@@ -2216,7 +2216,7 @@ lx-bonhomme-noun	bonhomme	nom	B2	m					fellow, chap | figure, little man (drawin
 lx-bonifier-verb	bonifier	verbe	C2						to improve | (se bonifier) to improve (with age)	améliorer		
 lx-boniment-noun	boniment	nom	C2	m					sales patter, spiel | (informal) tall story			
 lx-bonimenteur-noun	bonimenteur	nom	C2	mf	bonimenteuse				smooth talker, huckster, barker			
-lx-bonne-noun	bonne	nom	B2	f					(dated) maid			
+lx-bonne-noun	bonne	nom	C1	f					(dated) maid			
 lx-bonnement-adv	bonnement	adverbe	C2						(tout bonnement) quite simply, purely and simply			
 lx-bonnet-noun	bonnet	nom	B1	m					woolly hat, beanie | cap | cup (of a bra)	tuque (region: qc)		
 lx-bonniche-noun	bonniche	nom	C2	f		familier	fr		(pejorative) skivvy, maid	bonne		
@@ -2273,9 +2273,9 @@ lx-boucanier-noun	boucanier	nom	C2	m					buccaneer
 lx-bouche-a-bouche-noun	bouche-à-bouche	nom	C2	m					mouth-to-mouth resuscitation, mouth-to-mouth, kiss of life			
 lx-bouche-adj	bouché	adjectif	C1		bouchée				blocked, stuffy, clogged (nose, pipe, road) | (informal) thick, dense			
 lx-bouche-noun	bouche	nom	A1	f					mouth			
-lx-bouchee-noun	bouchée	nom	B2	f					mouthful, bite | (bouchée à la reine) vol-au-vent			
+lx-bouchee-noun	bouchée	nom	B1	f					mouthful, bite | (bouchée à la reine) vol-au-vent			
 lx-boucher-noun	boucher	nom	A2	m					butcher			
-lx-boucher-verb	boucher	verbe	B2						to block, to clog | to cork, to plug		déboucher	
+lx-boucher-verb	boucher	verbe	B1						to block, to clog | to cork, to plug		déboucher	
 lx-bouchere-noun	bouchère	nom	A2	f					butcher (woman) | butcher's wife			
 lx-boucherie-noun	boucherie	nom	A2	f					butcher's (shop) | slaughter, bloodbath			
 lx-bouchon-noun	bouchon	nom	B1	m					cork, stopper, cap | traffic jam | float (in angling)	embouteillage		
@@ -2547,16 +2547,16 @@ lx-bruire-verb	bruire	verbe	C2						to rustle, to murmur, to hum
 lx-bruissement-noun	bruissement	nom	C2	m					rustle, murmur	froissement		
 lx-bruit-noun	bruit	nom	A2	m					noise, sound | rumour, report	boucan (register: familier)	silence	
 lx-bruitage-noun	bruitage	nom	C2	m					sound effects			
-lx-brulant-adj	brûlant	adjectif	B2		brûlante				burning hot, scalding | burning (of an issue)		glacé	
-lx-brule-adj	brûlé	adjectif	B2		brûlée				burnt, burned			
+lx-brulant-adj	brûlant	adjectif	B1		brûlante				burning hot, scalding | burning (of an issue)		glacé	
+lx-brule-adj	brûlé	adjectif	B1		brûlée				burnt, burned			
 lx-bruler-verb	brûler	verbe	A2						to burn | (se brûler) to burn oneself | to go through (a red light)	cramer (region: fr; register: familier)		
 lx-bruleur-noun	brûleur	nom	C2	m					burner			
-lx-brulure-noun	brûlure	nom	B2	f					burn (to the skin)			
+lx-brulure-noun	brûlure	nom	B1	f					burn (to the skin)			
 lx-brume-noun	brume	nom	C1	f					mist, haze, fog			
 lx-brumeux-adj	brumeux	adjectif	B2		brumeuse				misty, hazy, foggy			
 lx-brun-adj	brun	adjectif	A2		brune				brown | dark-haired, dark	marron		
 lx-brunch-noun	brunch	nom	B1	m					brunch			
-lx-brune-noun	brune	nom	C1	f					brunette | brown ale, dark beer	brunette		
+lx-brune-noun	brune	nom	B1	f					brunette | brown ale, dark beer	brunette		
 lx-brushing-noun	brushing	nom	C2	m					blow-dry			
 lx-brusque-adj	brusque	adjectif	C1						abrupt (sudden or hasty) | curt	abrupt | brutal		
 lx-brusquement-adv	brusquement	adverbe	C1						suddenly | sharply, jerkily | brusquely, abruptly, bluntly	soudainement | subitement		
@@ -2591,7 +2591,7 @@ lx-bulbe-noun	bulbe	nom	C2	m					bulb (of a plant) | onion dome	oignon
 lx-bulgare-adj	bulgare	adjectif	B2						Bulgarian | (le bulgare) Bulgarian (language)			
 lx-bull-noun	bull	nom	C1	m		familier			bulldozer	bulldozer		
 lx-bulldozer-noun	bulldozer	nom	C1	m					bulldozer	bull (register: familier)		
-lx-bulle-noun	bulle	nom	B2	f					bubble | speech bubble, thought bubble			
+lx-bulle-noun	bulle	nom	B1	f					bubble | speech bubble, thought bubble			
 lx-buller-verb	buller	verbe	C2						(informal) to laze about, to chill out | to bubble			
 lx-bulletin-noun	bulletin	nom	A2	m					school report, report card | bulletin | newsletter			
 lx-bungalow-noun	bungalow	nom	C1	m					bungalow (house on one floor) | holiday chalet, cabin (at a campsite)			
@@ -2683,7 +2683,7 @@ lx-cadreur-noun	cadreur	nom	C2	mf	cadreuse				camera operator
 lx-caduc-adj	caduc	adjectif	C2		caduque				obsolete, lapsed, null and void | deciduous	périmé		
 lx-cafard-noun	cafard	nom	B2	m					cockroach | (avoir le cafard) to feel down, to have the blues | (France, informal) sneak, telltale	blatte		
 lx-cafarder-verb	cafarder	verbe	C2			familier	fr		to tell tales, to sneak | to feel down	moucharder (register: familier)		
-lx-cafe-adj	café	adjectif	B2						coffee-coloured, coffee			
+lx-cafe-adj	café	adjectif	C1						coffee-coloured, coffee			
 lx-cafe-noun	café	nom	A1	m					coffee | café	petit noir (register: familier)		
 lx-cafeine-noun	caféine	nom	C1	f					caffeine			
 lx-cafeteria-noun	cafétéria	nom	A2	f					cafeteria			
@@ -2749,7 +2749,7 @@ lx-caller-verb	caller	verbe	C2				qc		(informal) to call game (in hunting) | (in
 lx-calleux-adj	calleux	adjectif	C2		calleuse				calloused		doux	
 lx-calligraphie-noun	calligraphie	nom	C2	f					calligraphy			
 lx-callosite-noun	callosité	nom	C2	f					callus			
-lx-calmant-noun	calmant	nom	C1	m					sedative, tranquilliser | painkiller | (as an adjective) calming, soothing	sédatif		
+lx-calmant-noun	calmant	nom	B2	m					sedative, tranquilliser | painkiller | (as an adjective) calming, soothing	sédatif		
 lx-calmar-noun	calmar	nom	C2	m					squid	calamar		
 lx-calme-adj	calme	adjectif	A1						calm | quiet, peaceful | (le calme) calm, quiet, peace	paisible | serein | tranquille	agité | turbulent	
 lx-calmement-adv	calmement	adverbe	B1						calmly	tranquillement		
@@ -2789,7 +2789,7 @@ lx-camescope-noun	caméscope	nom	C1	m					camcorder
 lx-camion-citerne-noun	camion-citerne	nom	C2	m					tanker (lorry)			
 lx-camion-noun	camion	nom	A2	m					lorry (UK), truck (US)	truck (region: qc; register: familier)		
 lx-camionnette-noun	camionnette	nom	B1	f					van | pick-up truck	fourgonnette		
-lx-camionneur-noun	camionneur	nom	B2	mf	camionneuse				lorry driver (UK), truck driver (US)	routier | truckeur (region: qc; register: familier)		
+lx-camionneur-noun	camionneur	nom	B1	mf	camionneuse				lorry driver (UK), truck driver (US)	routier | truckeur (region: qc; register: familier)		
 lx-camisole-noun	camisole	nom	C1	f					(camisole de force) straitjacket | (Québec) vest (UK), undershirt (US)	débardeur (region: fr)		
 lx-camomille-noun	camomille	nom	C1	f					camomile (plant)			
 lx-camouflage-noun	camouflage	nom	C1	m					camouflage			
@@ -2919,7 +2919,7 @@ lx-carbonate-noun	carbonate	nom	C2	m					carbonate
 lx-carbone-noun	carbone	nom	B2	m					carbon			
 lx-carbonique-adj	carbonique	adjectif	C2						carbonic			
 lx-carboniser-verb	carboniser	verbe	C1						to char, to burn to a cinder	calciner		
-lx-carburant-noun	carburant	nom	B2	m					fuel (for an engine)			
+lx-carburant-noun	carburant	nom	B1	m					fuel (for an engine)			
 lx-carburateur-noun	carburateur	nom	C1	m					carburettor			
 lx-carbure-noun	carbure	nom	C2	m					carbide			
 lx-carburer-verb	carburer	verbe	C2			familier			(carburer à) to run on, to live on (coffee) | to go flat out, to work hard			
@@ -3008,7 +3008,7 @@ lx-casse-croute-noun	casse-croûte	nom	B2	m					snack, bite to eat | (Québec) s
 lx-casse-noisette-noun	casse-noisette	nom	C2	m					nutcracker	casse-noix		
 lx-casse-noun	casse	nom	B2	f					breakage, damage | (France) scrapyard | (informal) trouble, violence | (France, informal, le casse) break-in, heist			
 lx-casse-pipe-noun	casse-pipe	nom	C2	m		familier	fr		(aller au casse-pipe) to head for disaster, to go to certain death			
-lx-casse-tete-noun	casse-tête	nom	C1	m					puzzle, brainteaser | headache, conundrum | (Québec) jigsaw puzzle			
+lx-casse-tete-noun	casse-tête	nom	B2	m					puzzle, brainteaser | headache, conundrum | (Québec) jigsaw puzzle			
 lx-casser-verb	casser	verbe	A2						to break | (informal, se casser) to leave, to clear off	briser | rompre	réparer	
 lx-casserole-noun	casserole	nom	A2	f					saucepan			
 lx-cassette-noun	cassette	nom	B1	f					cassette (tape) | casket, money box	coffret		
@@ -3085,7 +3085,7 @@ lx-cedre-noun	cèdre	nom	C2	m					cedar | (Québec) thuja, white cedar (une haie
 lx-ceinture-noun	ceinture	nom	A2	f					belt			
 lx-ceinturer-verb	ceinturer	verbe	C2						to grab round the waist, to tackle | to surround, to encircle			
 lx-ceinturon-noun	ceinturon	nom	C2	m					(wide) belt (especially of a uniform)	ceinture		
-lx-celebration-noun	célébration	nom	B2	f					celebration			
+lx-celebration-noun	célébration	nom	B1	f					celebration			
 lx-celebre-adj	célèbre	adjectif	A2						famous	connu		
 lx-celebrer-verb	célébrer	verbe	B1						to celebrate | to observe (a holiday, event, etc.) | to perform, to officiate at	fêter		
 lx-celebrite-noun	célébrité	nom	B1	f					celebrity | fame	vedette	inconnu	
@@ -3310,7 +3310,7 @@ lx-chatrer-verb	châtrer	verbe	C2						to castrate	castrer | émasculer
 lx-chatte-noun	chatte	nom	C1	f					she-cat, female cat			« Un chat » is the usual word for any cat.
 lx-chatterton-noun	chatterton	nom	C2	m					insulating tape			
 lx-chaud-adj	chaud	adjectif	A1		chaude				warm, hot | heated, fierce | (informal) keen, eager | (Québec, informal) drunk		froid	
-lx-chaud-noun	chaud	nom	B2	m					heat, warmth		froid	
+lx-chaud-noun	chaud	nom	A2	m					heat, warmth		froid	
 lx-chaudement-adv	chaudement	adverbe	C2						warmly, heartily	vivement		
 lx-chaudiere-noun	chaudière	nom	C1	f					boiler | (Québec) bucket, pail	seau		
 lx-chaudron-noun	chaudron	nom	C1	m					cauldron | (Québec) pot, saucepan	marmite		
@@ -3438,7 +3438,7 @@ lx-chlorhydrique-adj	chlorhydrique	adjectif	C2						hydrochloric
 lx-chloroforme-noun	chloroforme	nom	C1	m					chloroform			
 lx-chlorure-noun	chlorure	nom	C2	m					chloride			
 lx-choc-noun	choc	nom	A2	m					shock | impact, blow			
-lx-chocolat-adj	chocolat	adjectif	B2						chocolate, chocolate-coloured			
+lx-chocolat-adj	chocolat	adjectif	C1						chocolate, chocolate-coloured			
 lx-chocolat-noun	chocolat	nom	A1	m					chocolate | hot chocolate			
 lx-chocolate-adj	chocolaté	adjectif	C1		chocolatée				chocolate, chocolate-flavoured			
 lx-chocolaterie-noun	chocolaterie	nom	C2	f					chocolate shop | chocolate factory			
@@ -3526,7 +3526,7 @@ lx-ciment-noun	ciment	nom	C1	m					cement
 lx-cimenter-verb	cimenter	verbe	C2						to cement			
 lx-cimetiere-noun	cimetière	nom	B1	m					cemetery, graveyard			
 lx-cine-noun	ciné	nom	A2	m		familier			cinema	cinéma		
-lx-cineaste-noun	cinéaste	nom	C1	mf					filmmaker	réalisateur		
+lx-cineaste-noun	cinéaste	nom	B1	mf					filmmaker	réalisateur		
 lx-cinema-noun	cinéma	nom	A1	m					cinema (UK), movie theater (US) | film-making	ciné (register: familier)		
 lx-cinematographique-adj	cinématographique	adjectif	C1						film, cinema (l'industrie cinématographique: the film industry), cinematographic			
 lx-cinephile-noun	cinéphile	nom	C2	mf					film buff, film lover, cinephile			
@@ -3746,7 +3746,7 @@ lx-coiffeur-noun	coiffeur	nom	A2	mf	coiffeuse				hairdresser
 lx-coiffure-noun	coiffure	nom	B1	f					hairstyle | hairdressing | headwear			
 lx-coin-coin-noun	coin-coin	nom	C2	m					quack (sound made by a duck)			
 lx-coin-noun	coin	nom	A1	m					corner | area, spot (le coin: the neighbourhood) | wedge			
-lx-coince-adj	coincé	adjectif	B2		coincée				stuck, jammed | (informal) uptight			
+lx-coince-adj	coincé	adjectif	B1		coincée				stuck, jammed | (informal) uptight			
 lx-coincer-verb	coincer	verbe	B1						to jam, to wedge | to trap, to corner | to catch out | (se coincer) to get stuck			
 lx-coincidence-noun	coïncidence	nom	B1	f					coincidence			
 lx-coincider-verb	coïncider	verbe	C1						to coincide			
@@ -3768,10 +3768,10 @@ lx-collaboration-noun	collaboration	nom	C1	f					collaboration
 lx-collaborer-verb	collaborer	verbe	B2						to collaborate	coopérer		
 lx-collage-noun	collage	nom	C2	m					sticking, gluing | collage			
 lx-collagene-noun	collagène	nom	C2	m					collagen			
-lx-collant-adj	collant	adjectif	C1		collante				sticky, gluey, clammy | clingy, hard to shake off | skintight, close-fitting			
+lx-collant-adj	collant	adjectif	B2		collante				sticky, gluey, clammy | clingy, hard to shake off | skintight, close-fitting			
 lx-collant-noun	collant	nom	B1	m					tights (UK), pantyhose (US) | leotard, body stocking | (Québec) sticker	bas-culotte (region: qc)		
 lx-collateral-adj	collatéral	adjectif	C1		collatérale				collateral			
-lx-collation-noun	collation	nom	B2	f					snack, light meal | conferring (of a degree)	en-cas		
+lx-collation-noun	collation	nom	B1	f					snack, light meal | conferring (of a degree)	en-cas		
 lx-colle-noun	colle	nom	A2	f					glue | (informal) tricky question, poser | (informal) detention (at school)			
 lx-collecte-noun	collecte	nom	B2	f					collection			
 lx-collecter-verb	collecter	verbe	B2						to collect, to gather			
@@ -3858,7 +3858,7 @@ lx-commando-noun	commando	nom	C1	m					commando (troop, trooper)
 lx-commemoratif-adj	commémoratif	adjectif	C1		commémorative				commemorative			
 lx-commemoration-noun	commémoration	nom	C1	f					commemoration			
 lx-commemorer-verb	commémorer	verbe	C1						to commemorate			
-lx-commencement-noun	commencement	nom	B2	m					beginning, start	début	fin	
+lx-commencement-noun	commencement	nom	B1	m					beginning, start	début	fin	
 lx-commencer-verb	commencer	verbe	A1						to begin, to start	débuter	finir | terminer	
 lx-comment-adv	comment	adverbe	A1						how			
 lx-commentaire-noun	commentaire	nom	B1	m					comment, remark | commentary	remarque		
@@ -3991,7 +3991,7 @@ lx-compte-noun	compte	nom	A2	m					account (bank or user account) | count (the a
 lx-compter-verb	compter	verbe	A1						to count | to intend to | (compter sur) to count on, to rely on | to matter			
 lx-compteur-noun	compteur	nom	B2	m					meter | speedometer | counter			
 lx-comptine-noun	comptine	nom	C2	f					nursery rhyme			
-lx-comptoir-noun	comptoir	nom	B2	m					counter, bar (in a café or a shop) | trading post | (Québec) worktop (UK), counter (US) (in a kitchen)			
+lx-comptoir-noun	comptoir	nom	B1	m					counter, bar (in a café or a shop) | trading post | (Québec) worktop (UK), counter (US) (in a kitchen)			
 lx-compulsif-adj	compulsif	adjectif	C1		compulsive				compulsive			
 lx-compulsion-noun	compulsion	nom	C2	f					compulsion			
 lx-comte-noun	comte	nom	B2	mf	comtesse				count, earl | (comtesse) countess			
@@ -4033,7 +4033,7 @@ lx-concorder-verb	concorder	verbe	C1						to tally, to match, to agree	coïncide
 lx-concourir-verb	concourir	verbe	C1						to compete | (concourir à) to contribute to, to work towards			
 lx-concours-noun	concours	nom	A2	m					competition, contest | competitive examination			
 lx-concret-adj	concret	adjectif	B2		concrète				concrete, real, existing | specific	réel	abstrait | imaginaire | irréel	
-lx-concretement-adv	concrètement	adverbe	C2						in concrete terms, in practice		théoriquement	
+lx-concretement-adv	concrètement	adverbe	B2						in concrete terms, in practice		théoriquement	
 lx-concretiser-verb	concrétiser	verbe	C1						to make real, to bring to fruition | (se concrétiser) to materialise, to take shape | to score, to convert (in sport)	réaliser		
 lx-concubin-noun	concubin	nom	C1	mf	concubine				partner (one lives with without being married), cohabitant	conjoint | conjoint de fait (region: qc)		
 lx-concubinage-noun	concubinage	nom	C2	m					cohabitation, living together (unmarried)			
@@ -4095,7 +4095,7 @@ lx-confine-adj	confiné	adjectif	C2		confinée				confined | stale (air)
 lx-confinement-noun	confinement	nom	C1	m					lockdown | confinement | quarantine	mise en quarantaine	déconfinement	
 lx-confiner-verb	confiner	verbe	C1						to confine | (confiner à) to border on, to verge on			
 lx-confins-noun	confins	nom	C1	mpl					(aux confins de) on the borders of, at the far edge of			
-lx-confirmation-noun	confirmation	nom	B2	f					confirmation			
+lx-confirmation-noun	confirmation	nom	B1	f					confirmation			
 lx-confirmer-verb	confirmer	verbe	A2						to confirm		démentir	
 lx-confiscation-noun	confiscation	nom	C2	f					confiscation		restitution	
 lx-confiserie-noun	confiserie	nom	C1	f					confectionery, sweets | sweet shop	sucreries		
@@ -4114,7 +4114,7 @@ lx-conformiste-adj	conformiste	adjectif	C2						conformist
 lx-conformite-noun	conformité	nom	C2	f					conformity, compliance			
 lx-confort-noun	confort	nom	B1	m					comfort		inconfort	
 lx-confortable-adj	confortable	adjectif	A2						comfortable		inconfortable	
-lx-confortablement-adv	confortablement	adverbe	C1						comfortably		inconfortablement	
+lx-confortablement-adv	confortablement	adverbe	B1						comfortably		inconfortablement	
 lx-conforter-verb	conforter	verbe	C2						to strengthen, to reinforce (conforter qqn dans: to confirm someone in an opinion)	renforcer | consolider	affaiblir	
 lx-confrere-noun	confrère	nom	C1	mf	consœur				colleague, fellow member (of a profession)	collègue		
 lx-confrerie-noun	confrérie	nom	C1	f					brotherhood, fraternity			
@@ -4423,7 +4423,7 @@ lx-coqueluche-noun	coqueluche	nom	C2	f					whooping cough | darling, idol (la co
 lx-coquet-adj	coquet	adjectif	C1		coquette				concerned with one's appearance, vain | pretty, charming | (informal, une coquette somme) a tidy sum			
 lx-coquette-noun	coquette	nom	C2	f					coquette, flirt			
 lx-coquetterie-noun	coquetterie	nom	C2	f					concern for one's appearance, smartness | coquetry, flirtatiousness			
-lx-coquillage-noun	coquillage	nom	B2	m					seashell | shellfish			
+lx-coquillage-noun	coquillage	nom	B1	m					seashell | shellfish			
 lx-coquille-noun	coquille	nom	B2	f					shell | typo, misprint | (coquille Saint-Jacques) scallop			
 lx-coquin-adj	coquin	adjectif	C1		coquine				mischievous | naughty, risqué	espiègle		
 lx-coquin-noun	coquin	nom	C1	mf	coquine				rascal, little monkey | scoundrel | (informal) lucky dog			
@@ -4537,7 +4537,7 @@ lx-couche-noun	couche	nom	B1	f					layer, coat (of paint) | nappy (UK), diaper (
 lx-coucher-noun	coucher	nom	B1	m					(coucher de soleil) sunset | bedtime		lever	
 lx-coucher-verb	coucher	verbe	A1						to put to bed | (se coucher) to go to bed | (coucher avec) to sleep with		se lever	
 lx-coucherie-noun	coucherie	nom	C2	f		familier			(pejorative) casual sex, sleeping around			
-lx-couchette-noun	couchette	nom	C1	f					berth, couchette, bunk			
+lx-couchette-noun	couchette	nom	B2	f					berth, couchette, bunk			
 lx-couci-couca-adv	couci-couça	adverbe	C2			familier			so-so			
 lx-coucou-noun	coucou	nom	B1	m					cuckoo (bird) | cuckoo clock			
 lx-coude-noun	coude	nom	A2	m					elbow			
@@ -4832,7 +4832,7 @@ lx-crucifix-noun	crucifix	nom	C1	m					crucifix
 lx-crucifixion-noun	crucifixion	nom	C2	f					crucifixion | torture, torment, ordeal	supplice		
 lx-cruciforme-adj	cruciforme	adjectif	C2						cruciform, cross-shaped			
 lx-crudite-noun	crudités	nom	B2	fpl					raw vegetables (as a starter) | (la crudité) rawness | (la crudité) crudeness			
-lx-crue-noun	crue	nom	C2	f					rise in the water level, flood (of a river: en crue: in spate)	inondation		
+lx-crue-noun	crue	nom	C1	f					rise in the water level, flood (of a river: en crue: in spate)	inondation		
 lx-cruel-adj	cruel	adjectif	B1		cruelle				cruel | hard, painful	féroce		
 lx-cruellement-adv	cruellement	adverbe	C1						cruelly | sorely, badly (manquer cruellement de: to be sorely lacking in)			
 lx-cruiser-noun	cruiser	nom	C2	m					cruiser (pleasure boat) | cruiser (bicycle, motorcycle)			
@@ -5043,7 +5043,7 @@ lx-debride-adj	débridé	adjectif	C2		débridée				unrestrained, unbridled	effr
 lx-debrider-verb	débrider	verbe	C2						to derestrict (an engine) | to jailbreak (a phone) | to unbridle		brider	
 lx-debriefer-verb	débriefer	verbe	C2						to debrief			
 lx-debris-noun	débris	nom	B2	m					debris, fragments | (les débris) wreckage, remains			
-lx-debrouillard-adj	débrouillard	adjectif	C2		débrouillarde	familier			resourceful			
+lx-debrouillard-adj	débrouillard	adjectif	B2		débrouillarde	familier			resourceful			
 lx-debrouiller-verb	débrouiller	verbe	B1						(se débrouiller) to manage, to get by | to untangle	se dépatouiller (register: familier)	embrouiller | emmêler	
 lx-debusquer-verb	débusquer	verbe	C1						to flush out, to drive out			
 lx-debut-noun	début	nom	A2	m					start, beginning	commencement	fin	
@@ -5163,7 +5163,7 @@ lx-decouler-verb	découler	verbe	C1						(découler de) to follow from, to resul
 lx-decoupage-noun	découpage	nom	C2	m					cutting up, carving | division (into areas, scenes) | decoupage			
 lx-decoupe-noun	découpe	nom	C2	f					cutting out, cutting | cutout, cut-out	découpage		
 lx-decouper-verb	découper	verbe	B1						to cut up, to carve | to cut out			
-lx-decourageant-adj	décourageant	adjectif	B2		décourageante				discouraging, depressing		encourageant	
+lx-decourageant-adj	décourageant	adjectif	B1		décourageante				discouraging, depressing		encourageant	
 lx-decouragement-noun	découragement	nom	C2	m					discouragement			
 lx-decourager-verb	décourager	verbe	B1						to discourage | (se décourager) to lose heart		encourager	
 lx-decousu-adj	décousu	adjectif	C2		décousue				disjointed, rambling | unstitched	incohérent	cohérent	
@@ -5194,7 +5194,7 @@ lx-dedaigneux-adj	dédaigneux	adjectif	C2		dédaigneuse				scornful, disdainful,
 lx-dedain-noun	dédain	nom	C2	m					contempt, scorn, disdain	mépris	admiration | respect	
 lx-dedale-noun	dédale	nom	C2	m					maze, labyrinth	labyrinthe		
 lx-dedans-adv	dedans	adverbe	A2						inside, in (it) | indoors		dehors	
-lx-dedans-noun	dedans	nom	B2	m					interior, inside (of an object)	intérieur	dehors | extérieur	
+lx-dedans-noun	dedans	nom	C1	m					interior, inside (of an object)	intérieur	dehors | extérieur	
 lx-dedicace-adj	dédicacé	adjectif	C2		dédicacée				signed, inscribed			
 lx-dedicace-noun	dédicace	nom	C1	f					dedication, inscription (in a book) | signing (séance de dédicace)			
 lx-dedicacer-verb	dédicacer	verbe	C1						to sign, to inscribe (a book, a photo) | to dedicate			
@@ -5382,7 +5382,7 @@ lx-demembrement-noun	démembrement	nom	C2	m					dismemberment
 lx-demembrer-verb	démembrer	verbe	C1						to dismember | to break up, to carve up	écarteler		
 lx-demenagement-noun	déménagement	nom	B1	m					move, house move		emménagement	
 lx-demenager-verb	déménager	verbe	A2						to move, to move house, to move out		emménager	
-lx-demenageur-noun	déménageur	nom	C1	mf	déménageuse				mover, house mover			
+lx-demenageur-noun	déménageur	nom	B2	mf	déménageuse				mover, house mover			
 lx-demence-noun	démence	nom	C1	f					dementia | madness, insanity			
 lx-demener-verb	se démener	verbe	C1						to go to a lot of trouble, to work hard | to thrash about			
 lx-dement-adj	dément	adjectif	C1		démente				demented, insane | (informal) unbelievable, incredible	fou		
@@ -5397,13 +5397,13 @@ lx-demi-adj	demi	adjectif	A1		demie				half			Before a noun, it never changes: u
 lx-demi-bouteille-noun	demi-bouteille	nom	C2	f					half-size bottle			
 lx-demi-dieu-noun	demi-dieu	nom	C2	m					demigod			
 lx-demi-douzaine-noun	demi-douzaine	nom	C1	f					half dozen			
-lx-demi-finale-noun	demi-finale	nom	C2	f					semi-final	demie (register: familier)		
+lx-demi-finale-noun	demi-finale	nom	B1	f					semi-final	demie (register: familier)		
 lx-demi-frere-noun	demi-frère	nom	B1	m					half-brother			
 lx-demi-journee-noun	demi-journée	nom	C1	f					half day			
 lx-demi-litre-noun	demi-litre	nom	C2	m					half-litre (500 ml)			
 lx-demi-lune-noun	demi-lune	nom	C2	f					half-moon, crescent (shape)			
 lx-demi-mesure-noun	demi-mesure	nom	C2	f					half measure			
-lx-demi-noun	demi	nom	C1	m					half | (France, un demi) a glass of beer (25 cl) | half-back (in sport)			
+lx-demi-noun	demi	nom	B1	m					half | (France, un demi) a glass of beer (25 cl) | half-back (in sport)			
 lx-demi-portion-noun	demi-portion	nom	C2	f		familier			(informal) half-pint, weakling | half portion	gringalet (register: familier)		
 lx-demi-siecle-noun	demi-siècle	nom	C2	m					half-century (period of fifty years)	cinquantaine d'années | cinquante ans		
 lx-demi-soeur-noun	demi-sœur	nom	B1	f					half-sister			
@@ -5488,7 +5488,7 @@ lx-depassement-noun	dépassement	nom	C2	m					overtaking | exceeding, overrun | 
 lx-depasser-verb	dépasser	verbe	A2						to exceed | to overtake, to go past | to surpass	surpasser		
 lx-depayser-verb	dépayser	verbe	C2						to give a change of scene to | to disorient	déraciner | désorienter | dérouter		
 lx-depecer-verb	dépecer	verbe	C1						to cut up, to carve up (an animal, a territory)	découper		
-lx-depeche-noun	dépêche	nom	B2	f					dispatch (news agency report) | telegram			
+lx-depeche-noun	dépêche	nom	C1	f					dispatch (news agency report) | telegram			
 lx-depecher-verb	dépêcher	verbe	A2						(se dépêcher) to hurry | to dispatch	se hâter | se presser		
 lx-depeindre-verb	dépeindre	verbe	C1						to depict, to portray	décrire		
 lx-dependance-noun	dépendance	nom	C1	f					dependence, reliance | addiction, dependency (a habit or practice) | outbuilding	addiction	indépendance	
@@ -5506,13 +5506,13 @@ lx-depister-verb	dépister	verbe	C2						to screen for, to detect (a disease) | 
 lx-depit-noun	dépit	nom	B2	m					spite, resentment			
 lx-depite-adj	dépité	adjectif	C2		dépitée				piqued, crestfallen, greatly vexed	contrarié | déconfit | désenchanté | vexé		
 lx-deplace-adj	déplacé	adjectif	C1		déplacée				inappropriate, uncalled-for | rude, offensive	inapproprié		
-lx-deplacement-noun	déplacement	nom	B2	m					trip, journey | movement, moving			
+lx-deplacement-noun	déplacement	nom	B1	m					trip, journey | movement, moving			
 lx-deplacer-verb	déplacer	verbe	A2						to move, to shift | (se déplacer) to move around, to get around, to travel | to relocate			
 lx-deplaire-verb	déplaire	verbe	B2						(déplaire à) to displease, to be disliked by | (se déplaire) to be unhappy somewhere, to dislike it there		plaire	
 lx-deplaisant-adj	déplaisant	adjectif	C1		déplaisante				unpleasant	désagréable	agréable | plaisant	
 lx-deplaisir-noun	déplaisir	nom	C2	m					displeasure	mécontentement	plaisir	
 lx-depliant-noun	dépliant	nom	C2	m					leaflet, folder (that unfolds)	brochure | prospectus		
-lx-deplier-verb	déplier	verbe	C2						to unfold		plier | replier	
+lx-deplier-verb	déplier	verbe	B2						to unfold		plier | replier	
 lx-deploiement-noun	déploiement	nom	C1	m					deployment, deploying			
 lx-deplorable-adj	déplorable	adjectif	C1						deplorable, lamentable, regrettable	lamentable		
 lx-deplorer-verb	déplorer	verbe	C1						to deplore, to rue, to lament	regretter		
@@ -5586,7 +5586,7 @@ lx-deroute-noun	déroute	nom	C2	f					rout, collapse (mettre en déroute: to rou
 lx-derouter-verb	dérouter	verbe	C1						to divert, to reroute | to disconcert, to throw	dévier		
 lx-derrick-noun	derrick	nom	C1	m					derrick			
 lx-derriere-adv	derrière	adverbe	A1						behind	à l'arrière | en arrière	devant	
-lx-derriere-noun	derrière	nom	B2	m					back, rear | bottom, backside		devant	Also the grammar word « derrière »: behind.
+lx-derriere-noun	derrière	nom	B1	m					back, rear | bottom, backside		devant	Also the grammar word « derrière »: behind.
 lx-derviche-noun	derviche	nom	C2	m					dervish			
 lx-desaccord-noun	désaccord	nom	B1	m					disagreement, discord		accord	
 lx-desaccorder-verb	désaccorder	verbe	C2						to put out of tune		accorder	
@@ -5612,7 +5612,7 @@ lx-desarticuler-verb	désarticuler	verbe	C2						to dislocate	déboîter
 lx-desassembler-verb	désassembler	verbe	C2						to take apart, to disassemble	démonter	assembler	
 lx-desastre-noun	désastre	nom	B1	m					disaster	catastrophe		
 lx-desastreux-adj	désastreux	adjectif	C1		désastreuse				disastrous, calamitous	catastrophique		
-lx-desavantage-noun	désavantage	nom	B2	m					drawback, disadvantage, handicap	inconvénient	avantage	
+lx-desavantage-noun	désavantage	nom	B1	m					drawback, disadvantage, handicap	inconvénient	avantage	
 lx-desavantager-verb	désavantager	verbe	C2						to disadvantage, to put at a disadvantage		avantager	
 lx-desavouer-verb	désavouer	verbe	C2						to disown | to disavow, to repudiate	renier	reconnaître	
 lx-desceller-verb	desceller	verbe	C2						to work loose, to pull free (something set in masonry) | to unseal			
@@ -5629,7 +5629,7 @@ lx-desensibiliser-verb	désensibiliser	verbe	C2						to desensitise
 lx-desequilibre-adj	déséquilibré	adjectif	C2		déséquilibrée				unbalanced			
 lx-desequilibre-noun	déséquilibre	nom	C1	m					imbalance, unevenness		équilibre	
 lx-desequilibrer-verb	déséquilibrer	verbe	C2						to unbalance, to throw off balance		équilibrer	
-lx-desert-adj	désert	adjectif	B2		déserte				deserted			
+lx-desert-adj	désert	adjectif	B1		déserte				deserted			
 lx-desert-noun	désert	nom	A2	m					desert			
 lx-deserter-verb	déserter	verbe	C1						to desert, to abandon	abandonner		
 lx-deserteur-noun	déserteur	nom	C1	mf	déserteuse				deserter			
@@ -5710,7 +5710,7 @@ lx-dessouler-verb	dessoûler	verbe	C1						to sober up	dessaouler
 lx-dessous-adv	dessous	adverbe	B1						underneath, beneath		dessus	
 lx-dessous-noun	dessous	nom	B1	m					underside, bottom | (les dessous) women's underwear | (avoir le dessous) to get the worst of it		dessus	
 lx-dessus-adv	dessus	adverbe	A2						on (it) | on top (of it), over (it)		dessous	
-lx-dessus-noun	dessus	nom	B2	m					top, upper side | (avoir le dessus) to have the upper hand		dessous	
+lx-dessus-noun	dessus	nom	B1	m					top, upper side | (avoir le dessus) to have the upper hand		dessous	
 lx-destabilisant-adj	déstabilisant	adjectif	C2		déstabilisante				unsettling, disorienting, troubling	déroutant	rassurant	
 lx-destabiliser-verb	déstabiliser	verbe	C1						to destabilise		stabiliser	
 lx-destin-noun	destin	nom	B1	m					destiny, fate	fortune | sort | destinée		
@@ -5732,7 +5732,7 @@ lx-detachement-noun	détachement	nom	C1	m					detachment | secondment (of an emp
 lx-detacher-verb	détacher	verbe	B1						to untie, to detach | to remove the stains from		attacher	
 lx-detail-noun	détail	nom	A2	m					detail			
 lx-detaillant-noun	détaillant	nom	C2	mf	détaillante				retailer		grossiste	
-lx-detaille-adj	détaillé	adjectif	C1		détaillée				detailed, itemised, elaborate		sommaire	
+lx-detaille-adj	détaillé	adjectif	B2		détaillée				detailed, itemised, elaborate		sommaire	
 lx-detailler-verb	détailler	verbe	C1						to detail, to explain in detail | to look over, to scrutinise | to sell retail		résumer	
 lx-detaler-verb	détaler	verbe	C1			familier			to bolt, to scarper	filer		
 lx-detartrage-noun	détartrage	nom	C2	m					descaling | scaling (of teeth)			
@@ -5743,9 +5743,9 @@ lx-detection-noun	détection	nom	C1	f					detection
 lx-detective-noun	détective	nom	B1	mf					detective	enquêteur		
 lx-deteindre-verb	déteindre	verbe	C1						to fade, to run (of a colour) | (déteindre sur) to rub off on			
 lx-detendre-verb	détendre	verbe	A2						to relax, to ease | (se détendre) to relax | to loosen, to slacken	relaxer	stresser	
-lx-detendu-adj	détendu	adjectif	C1		détendue				relaxed | loose, slack	calme | décontracté | relax (register: familier) | serein	énervé | stressé | tendu	
+lx-detendu-adj	détendu	adjectif	B1		détendue				relaxed | loose, slack	calme | décontracté | relax (register: familier) | serein	énervé | stressé | tendu	
 lx-detenir-verb	détenir	verbe	B2						to hold, to have, to possess | to detain (a prisoner)	avoir | posséder		
-lx-detente-noun	détente	nom	B2	f					relaxation | trigger (of a gun) | spring (ability to jump)			
+lx-detente-noun	détente	nom	B1	f					relaxation | trigger (of a gun) | spring (ability to jump)			
 lx-detenteur-noun	détenteur	nom	C2	mf	détentrice				holder (of a record, a title, a permit)			
 lx-detention-noun	détention	nom	B2	f					detention, custody | possession			
 lx-detenu-noun	détenu	nom	B2	mf	détenue				detainee, prisoner, inmate	prisonnier		
@@ -5789,7 +5789,7 @@ lx-devaloriser-verb	dévaloriser	verbe	C2						to devalue, to belittle | to redu
 lx-devaluer-verb	dévaluer	verbe	C2						to devalue	déprécier	réévaluer	
 lx-devancer-verb	devancer	verbe	C1						to get ahead of, to outstrip | to arrive before | to anticipate (a wish, an objection)	dépasser		
 lx-devant-adv	devant	adverbe	A1						in front, at the front		derrière	With a noun or a pronoun after it, « devant » is the grammar word: in front of.
-lx-devant-noun	devant	nom	B2	m					front		derrière | arrière	Also the grammar word « devant »: in front of.
+lx-devant-noun	devant	nom	B1	m					front		derrière | arrière	Also the grammar word « devant »: in front of.
 lx-devanture-noun	devanture	nom	C2	f					shop front | shop window, window display	vitrine		
 lx-devastateur-adj	dévastateur	adjectif	C1		dévastatrice				devastating	destructeur		
 lx-devastation-noun	dévastation	nom	C2	f					devastation, destruction			
@@ -5815,7 +5815,7 @@ lx-deviation-noun	déviation	nom	C1	f					diversion (UK), detour (US) | deviatio
 lx-devier-verb	dévier	verbe	B2						to deviate, to swerve | to divert, to deflect			
 lx-devin-noun	devin	nom	C1	mf	devineresse				seer, soothsayer			
 lx-deviner-verb	deviner	verbe	A2						to guess, to work out, to figure out | to sense, to perceive			
-lx-devinette-noun	devinette	nom	C1	f					riddle	énigme		
+lx-devinette-noun	devinette	nom	B1	f					riddle	énigme		
 lx-devis-noun	devis	nom	C1	m					estimate, quote	estimation		
 lx-devisager-verb	dévisager	verbe	C1						to stare at	fixer		
 lx-devise-noun	devise	nom	B2	f					motto | (les devises) foreign currency			
@@ -6212,7 +6212,7 @@ lx-douter-verb	douter	verbe	A2						to doubt (douter de) | (se douter) to suspec
 lx-douteux-adj	douteux	adjectif	B2		douteuse				doubtful, uncertain | dubious, questionable	incertain	certain	
 lx-douve-noun	douve	nom	C2	f					moat | stave (of a barrel)	fossé		
 lx-doux-adj	doux	adjectif	A2		douce				soft | mild (weather) | gentle | sweet		rugueux	
-lx-doux-adv	doux	adverbe	B2						(filer doux) to toe the line			
+lx-doux-adv	doux	adverbe	C1						(filer doux) to toe the line			
 lx-douzaine-noun	douzaine	nom	A2	f					dozen | about twelve			
 lx-douzieme-adj	douzième	adjectif	A2						twelfth			
 lx-doyen-noun	doyen	nom	B2	mf	doyenne				dean | oldest member			
@@ -6256,7 +6256,7 @@ lx-droit-adj	droit	adjectif	A2		droite				straight | right (on the right-hand si
 lx-droit-adv	droit	adverbe	A1						straight | (tout droit) straight on, straight ahead | upright			
 lx-droit-noun	droit	nom	A2	m					right (entitlement) | law (study of law)		devoir	
 lx-droite-noun	droite	nom	A1	f					right, right-hand side | the right (in politics) | straight line		gauche	
-lx-droitier-adj	droitier	adjectif	C1		droitière				right-handed		gaucher	
+lx-droitier-adj	droitier	adjectif	B1		droitière				right-handed		gaucher	
 lx-droiture-noun	droiture	nom	C2	f					rectitude, uprightness, honesty	honnêteté | intégrité	malhonnêteté	
 lx-drole-adj	drôle	adjectif	A1						funny, amusing | strange, odd (un drôle de type)	comique | marrant (register: familier) | rigolo (register: familier)		
 lx-drole-noun	drôle	nom	C1	m					(dated) rascal, rogue | (south-west France) kid, child			
@@ -6783,8 +6783,8 @@ lx-encombre-adj	encombré	adjectif	C2		encombrée				cluttered | congested, busy
 lx-encombre-noun	encombre	nom	C2	m					(sans encombre) without a hitch, safely			
 lx-encombrer-verb	encombrer	verbe	C1						to clutter, to obstruct, to block | to burden, to encumber		débarrasser	
 lx-encore-adv	encore	adverbe	A1						still | more | again	toujours | à nouveau		
-lx-encourageant-adj	encourageant	adjectif	B2		encourageante				encouraging (providing encouragement)		décourageant	
-lx-encouragement-noun	encouragement	nom	B2	m					encouragement		découragement	
+lx-encourageant-adj	encourageant	adjectif	B1		encourageante				encouraging (providing encouragement)		décourageant	
+lx-encouragement-noun	encouragement	nom	B1	m					encouragement		découragement	
 lx-encourager-verb	encourager	verbe	B1						to encourage		décourager	
 lx-encourir-verb	encourir	verbe	C1						to incur, to run (the risk of), to bring upon oneself			
 lx-encre-noun	encre	nom	B2	f					ink			
@@ -6818,7 +6818,7 @@ lx-endurcir-verb	endurcir	verbe	C1						to harden, to toughen | (s'endurcir) to 
 lx-endurer-verb	endurer	verbe	B2						to endure, to bear	supporter | souffrir		
 lx-energetique-adj	énergétique	adjectif	C1						energy (needs, policy) | energy-giving			
 lx-energie-noun	énergie	nom	A2	f					energy			
-lx-energique-adj	énergique	adjectif	C1						energetic, lively, vigorous	dynamique	mou	
+lx-energique-adj	énergique	adjectif	B1						energetic, lively, vigorous	dynamique	mou	
 lx-energiquement-adv	énergiquement	adverbe	C2						energetically, vigorously, strongly, firmly	vigoureusement		
 lx-energisant-adj	énergisant	adjectif	C2		énergisante				energising			
 lx-energumene-noun	énergumène	nom	C2	mf					wild character, crank, raving fanatic	forcené		
@@ -7336,10 +7336,10 @@ lx-etoile-adj	étoilé	adjectif	C1		étoilée				starry | starred (chef, restaur
 lx-etoile-noun	étoile	nom	A1	f					star			
 lx-etoiler-verb	étoiler	verbe	C2						to stud with stars	consteller (register: littéraire)		
 lx-etole-noun	étole	nom	C2	f					stole (shawl)			
-lx-etonnamment-adv	étonnamment	adverbe	C1						surprisingly			
+lx-etonnamment-adv	étonnamment	adverbe	B2						surprisingly			
 lx-etonnant-adj	étonnant	adjectif	B1		étonnante				amazing, surprising, astonishing	surprenant		
 lx-etonne-adj	étonné	adjectif	B1		étonnée				surprised	surpris		
-lx-etonnement-noun	étonnement	nom	C1	m					astonishment, amazement	surprise		
+lx-etonnement-noun	étonnement	nom	B2	m					astonishment, amazement	surprise		
 lx-etonner-verb	étonner	verbe	A2						to surprise, to astonish, to amaze	surprendre		
 lx-etouffant-adj	étouffant	adjectif	C1		étouffante				oppressive, sultry, stifling, stuffy	suffocant | accablant		
 lx-etouffee-noun	étouffée	nom	C2	f					(à l'étouffée) braised, steamed (in a covered pan)			
@@ -7358,7 +7358,7 @@ lx-etrangete-noun	étrangeté	nom	C2	f					strangeness	bizarrerie	banalité
 lx-etranglement-noun	étranglement	nom	C1	m					strangulation, strangling | narrowing, bottleneck (goulet d'étranglement)			
 lx-etrangler-verb	étrangler	verbe	B2						to strangle | (s'étrangler) to choke			
 lx-etrangleur-noun	étrangleur	nom	C1	mf	étrangleuse				strangler			
-lx-etre-noun	être	nom	B2	m					being			
+lx-etre-noun	être	nom	B1	m					being			
 lx-etre-verb	être	verbe	A1						to be | to be located	se situer | se trouver		
 lx-etreindre-verb	étreindre	verbe	C1						to embrace, to hug | to grip, to clutch	enlacer		
 lx-etreinte-noun	étreinte	nom	C1	f					embrace, hug			
@@ -7426,7 +7426,7 @@ lx-evocation-noun	évocation	nom	C2	f					evocation, conjuring up | mention (à 
 lx-evolue-adj	évolué	adjectif	C1		évoluée				advanced, sophisticated | evolved | broad-minded			
 lx-evoluer-verb	évoluer	verbe	B1						to change, to develop, to evolve | to move about | (in sport) to play (for a team)			
 lx-evolutif-adj	évolutif	adjectif	C2		évolutive				evolving, progressive | upgradable, scalable			
-lx-evolution-noun	évolution	nom	B2	f					development, change, evolution | evolution (of a species)			
+lx-evolution-noun	évolution	nom	B1	f					development, change, evolution | evolution (of a species)			
 lx-evoquer-verb	évoquer	verbe	B1						to evoke, to bring to mind | to mention			
 lx-ex-femme-noun	ex-femme	nom	B1	f					ex-wife		ex-mari	
 lx-ex-mari-noun	ex-mari	nom	B1	m					ex-husband		ex-femme	
@@ -8155,7 +8155,7 @@ lx-fonction-noun	fonction	nom	B1	f					function | role
 lx-fonctionnaire-noun	fonctionnaire	nom	B1	mf					civil servant, official	agent de l'État		
 lx-fonctionnalite-noun	fonctionnalité	nom	C2	f					feature, function (of software, of a device) | functionality			
 lx-fonctionnel-adj	fonctionnel	adjectif	C1		fonctionnelle				functional | practical	pratique		
-lx-fonctionnement-noun	fonctionnement	nom	C1	m					working, functioning, operation			
+lx-fonctionnement-noun	fonctionnement	nom	B2	m					working, functioning, operation			
 lx-fonctionner-verb	fonctionner	verbe	A2						to function, to work			
 lx-fond-noun	fond	nom	B1	m					back | bottom | background | content, substance		surface	
 lx-fondamental-adj	fondamental	adjectif	C1		fondamentale				fundamental	essentiel		
@@ -8429,7 +8429,7 @@ lx-frivole-adj	frivole	adjectif	C1						frivolous, shallow	futile	sérieux
 lx-frivolite-noun	frivolité	nom	C2	f					frivolity	futilité | légèreté		
 lx-froc-noun	froc	nom	B2	m					(France, informal) trousers (UK), pants (US) | habit (of a monk)	pantalon		
 lx-froid-adj	froid	adjectif	A1		froide				cold (temperature) | distant, unfriendly	frette (region: qc; register: familier)	chaud	
-lx-froid-noun	froid	nom	B1	m					cold, chill | distance, strain		chaleur | chaud	
+lx-froid-noun	froid	nom	A2	m					cold, chill | distance, strain		chaleur | chaud	
 lx-froidement-adv	froidement	adverbe	C2						coldly		chaleureusement	
 lx-froideur-noun	froideur	nom	C2	f					coldness		chaleur	
 lx-froisse-adj	froissé	adjectif	C2		froissée				crumpled, rumpled, creased			
@@ -8631,7 +8631,7 @@ lx-garrot-noun	garrot	nom	C1	m					tourniquet | withers (of a horse) | garrotte
 lx-gars-noun	gars	nom	B1	m		familier			lad, guy	type (register: familier)		
 lx-gasoil-noun	gasoil	nom	B1	m					diesel fuel	gazole (region: fr)		
 lx-gaspacho-noun	gaspacho	nom	C2	m					gazpacho			
-lx-gaspillage-noun	gaspillage	nom	B2	m					waste	gâchis		
+lx-gaspillage-noun	gaspillage	nom	B1	m					waste	gâchis		
 lx-gaspiller-verb	gaspiller	verbe	B1						to waste		économiser	
 lx-gastrique-adj	gastrique	adjectif	C1						gastric			
 lx-gastro-intestinal-adj	gastro-intestinal	adjectif	C2		gastro-intestinale				gastrointestinal			
@@ -8644,7 +8644,7 @@ lx-gaterie-noun	gâterie	nom	C1	f					little treat
 lx-gateux-adj	gâteux	adjectif	C2		gâteuse				senile, doddering | (être gâteux de) to dote on	sénile	lucide	
 lx-gauche-adj	gauche	adjectif	A2						left | awkward, gawky, clumsy		droit	
 lx-gauche-noun	gauche	nom	A1	f					left, left-hand side | the left (in politics)		droite	
-lx-gaucher-adj	gaucher	adjectif	C1		gauchère				left-handed		droitier	
+lx-gaucher-adj	gaucher	adjectif	B1		gauchère				left-handed		droitier	
 lx-gaucho-noun	gaucho	nom	C2	m					gaucho (Argentine cowboy)			
 lx-gaufre-noun	gaufre	nom	A2	f					waffle | honeycomb			
 lx-gaufrette-noun	gaufrette	nom	C2	f					wafer			
@@ -8709,7 +8709,7 @@ lx-generer-verb	générer	verbe	B2						to generate	engendrer
 lx-genereusement-adv	généreusement	adverbe	C1						generously			
 lx-genereux-adj	généreux	adjectif	A2		généreuse				generous, kind		avare | égoïste	
 lx-generique-noun	générique	nom	C1	m					credits (of a film, a programme) | generic (drug)			
-lx-generosite-noun	générosité	nom	B2	f					generosity		égoïsme	
+lx-generosite-noun	générosité	nom	B1	f					generosity		égoïsme	
 lx-genese-noun	genèse	nom	C2	f					genesis, origin	origine		
 lx-geneticien-noun	généticien	nom	C2	mf	généticienne				geneticist			
 lx-genetique-adj	génétique	adjectif	B1						genetic			
@@ -8731,7 +8731,7 @@ lx-genre-noun	genre	nom	A2	m					kind, sort | style, type | genre (of film, of m
 lx-gens-noun	gens	nom	A1	mpl					people			
 lx-gent-noun	gent	nom	C2	f					(la gent féminine) womankind | (la gent animale) the animal kingdom			
 lx-gentil-adj	gentil	adjectif	A1		gentille				kind, sweet, pleasant, amiable, nice | well behaved, good	sage | aimable | smatte (region: qc; register: familier)	méchant	
-lx-gentil-noun	gentil	nom	C2	m					goodie, good guy (in a story) | gentile			
+lx-gentil-noun	gentil	nom	B1	m					goodie, good guy (in a story) | gentile			
 lx-gentilhomme-noun	gentilhomme	nom	C1	m					nobleman | (literary) gentleman			
 lx-gentillesse-noun	gentillesse	nom	B1	f					kindness, niceness	bonté	méchanceté	
 lx-gentiment-adv	gentiment	adverbe	B1						kindly, nicely		méchamment	
@@ -8956,14 +8956,14 @@ lx-gramophone-noun	gramophone	nom	C2	m					gramophone	phonographe
 lx-grand-adj	grand	adjectif	A1		grande				big, large | tall | grown up | (before the noun) great		petit	
 lx-grand-duc-noun	grand-duc	nom	C2	m					grand duke | eagle owl			
 lx-grand-mere-noun	grand-mère	nom	A1	f					grandmother	mamie (register: familier)		
-lx-grand-noun	grand	nom	B2	m					grown-up | big kid		petit	
+lx-grand-noun	grand	nom	A2	m					grown-up | big kid		petit	
 lx-grand-oncle-noun	grand-oncle	nom	C2	m					great-uncle			
 lx-grand-papa-noun	grand-papa	nom	B1	m					grandpa, grandad	papi (register: familier)		
 lx-grand-pere-noun	grand-père	nom	A1	m					grandfather	aïeul (register: littéraire) | papi (register: familier)		
 lx-grand-rue-noun	grand-rue	nom	C2	f					main street			
 lx-grand-tante-noun	grand-tante	nom	C2	f					great-aunt			
 lx-grandement-adv	grandement	adverbe	C1						greatly, largely, deeply	considérablement		
-lx-grandeur-noun	grandeur	nom	B2	f					size | greatness	taille		
+lx-grandeur-noun	grandeur	nom	B1	f					size | greatness	taille		
 lx-grandiose-adj	grandiose	adjectif	C1						magnificent, imposing, grand			
 lx-grandir-verb	grandir	verbe	A2						to grow, to get bigger | to grow up			
 lx-grandissant-adj	grandissant	adjectif	C1		grandissante				growing, increasing		décroissant	
@@ -8991,14 +8991,14 @@ lx-gratis-adv	gratis	adverbe	C1			familier			free, without charge, gratis	gratui
 lx-gratitude-noun	gratitude	nom	B2	f					gratitude	reconnaissance	ingratitude	
 lx-gratos-adv	gratos	adverbe	C1			familier			for free	gratis (register: familier)		
 lx-grattage-noun	grattage	nom	C2	m					scratching, scraping (jeu de grattage: scratch card)			
-lx-gratte-ciel-noun	gratte-ciel	nom	B2	m					skyscraper			
+lx-gratte-ciel-noun	gratte-ciel	nom	B1	m					skyscraper			
 lx-gratte-noun	gratte	nom	C2	f		familier	fr		guitar	guitare		
 lx-gratter-verb	gratter	verbe	B1						to scratch | (informal) to itch, to be itchy | to scrape, to scrape off			
 lx-gratuit-adj	gratuit	adjectif	A2		gratuite				free (of charge) | gratuitous, for no reason		payant	
 lx-gratuitement-adv	gratuitement	adverbe	A2						free, for free, free of charge | without cause, gratuitously	gratis (register: familier)		
 lx-gravats-noun	gravats	nom	C2	mpl					rubble	décombres		
 lx-grave-adj	grave	adjectif	A2						serious | solemn | low-pitched	sérieux	aigu	
-lx-gravement-adv	gravement	adverbe	B2						seriously, badly	grièvement		
+lx-gravement-adv	gravement	adverbe	B1						seriously, badly	grièvement		
 lx-graver-verb	graver	verbe	B2						to engrave, to carve | to burn (a CD)			
 lx-graveur-noun	graveur	nom	C2	mf	graveuse				engraver | (le) burner (CD or DVD)			
 lx-gravier-noun	gravier	nom	C1	m					gravel			
@@ -9125,7 +9125,7 @@ lx-guere-adv	guère	adverbe	B2						(ne … guère) hardly, scarcely, not much
 lx-guerilla-noun	guérilla	nom	C1	f					guerrilla warfare, guerrilla war | guerrilla group			
 lx-guerillero-noun	guérillero	nom	C2	mf	guérillera				guerrilla (fighter)			
 lx-guerir-verb	guérir	verbe	A2						to cure, to heal | to recover, to get better			
-lx-guerison-noun	guérison	nom	B2	f					recovery, healing	rétablissement		
+lx-guerison-noun	guérison	nom	B1	f					recovery, healing	rétablissement		
 lx-guerisseur-noun	guérisseur	nom	C1	mf	guérisseuse				healer			
 lx-guerre-noun	guerre	nom	A2	f					war	conflit	paix	
 lx-guerrier-adj	guerrier	adjectif	B2		guerrière				warlike, belligerent		pacifique	
@@ -9356,7 +9356,7 @@ lx-herpes-noun	herpès	nom	C1	m					herpes
 lx-herse-noun	herse	nom	C2	f					harrow | portcullis | spike strip			
 lx-hertz-noun	hertz	nom	C2	m					hertz			
 lx-hesitant-adj	hésitant	adjectif	C1		hésitante				hesitant, unsure		assuré	
-lx-hesitation-noun	hésitation	nom	C1	f					hesitation			
+lx-hesitation-noun	hésitation	nom	B2	f					hesitation			
 lx-hesiter-verb	hésiter	verbe	A2						to hesitate			
 lx-hetero-adj	hétéro	adjectif	B2			familier			straight, heterosexual	hétérosexuel	homo (register: familier)	
 lx-heteroclite-adj	hétéroclite	adjectif	C2						motley, ill-assorted, miscellaneous	disparate	homogène	
@@ -9435,7 +9435,7 @@ lx-homosexuel-adj	homosexuel	adjectif	B2		homosexuelle				homosexual		hétérose
 lx-hongrois-adj	hongrois	adjectif	B1		hongroise				Hungarian | (le hongrois) Hungarian (language)			
 lx-honnete-adj	honnête	adjectif	A2						honest | decent, acceptable		malhonnête	
 lx-honnetement-adv	honnêtement	adverbe	A2						honestly (in an honest way)	sincèrement		
-lx-honnetete-noun	honnêteté	nom	B2	f					honesty	franchise	malhonnêteté	
+lx-honnetete-noun	honnêteté	nom	B1	f					honesty	franchise	malhonnêteté	
 lx-honneur-noun	honneur	nom	B1	m					honour		honte | déshonneur	
 lx-honorable-adj	honorable	adjectif	B2						honourable | respectable, decent (« un score honorable »: a decent score)			
 lx-honorablement-adv	honorablement	adverbe	C2						honourably	dignement	honteusement	
@@ -9530,7 +9530,7 @@ lx-humeur-noun	humeur	nom	A2	f					mood | temper
 lx-humide-adj	humide	adjectif	A2						damp, humid, moist, wet		sec	
 lx-humidificateur-noun	humidificateur	nom	C2	m					humidifier		déshumidificateur	
 lx-humidifier-verb	humidifier	verbe	C2						to moisten, to dampen, to humidify	humecter | mouiller	déshumidifier | sécher	
-lx-humidite-noun	humidité	nom	B2	f					humidity, moisture, wetness, dampness			
+lx-humidite-noun	humidité	nom	B1	f					humidity, moisture, wetness, dampness			
 lx-humiliant-adj	humiliant	adjectif	B2		humiliante				humiliating	avilissant		
 lx-humiliation-noun	humiliation	nom	B2	f					humiliation			
 lx-humilier-verb	humilier	verbe	B1						to humiliate			
@@ -9666,7 +9666,7 @@ lx-image-noun	image	nom	A2	f					picture, image
 lx-imager-verb	imager	verbe	C2						to illustrate with images	illustrer		
 lx-imagerie-noun	imagerie	nom	C1	f					imaging (imagerie médicale) | imagery			
 lx-imaginable-adj	imaginable	adjectif	C1						imaginable	concevable	inimaginable	
-lx-imaginaire-adj	imaginaire	adjectif	B2						imaginary		réel	
+lx-imaginaire-adj	imaginaire	adjectif	B1						imaginary		réel	
 lx-imaginatif-adj	imaginatif	adjectif	C2		imaginative				imaginative	inventif | créatif		
 lx-imagination-noun	imagination	nom	B1	f					imagination			
 lx-imaginer-verb	imaginer	verbe	A2						to imagine			
@@ -9779,7 +9779,7 @@ lx-implorer-verb	implorer	verbe	B2						to beg, to plead, to implore	supplier
 lx-imploser-verb	imploser	verbe	C1						to implode		exploser	
 lx-implosion-noun	implosion	nom	C2	f					implosion		explosion	
 lx-impoli-adj	impoli	adjectif	A2		impolie				rude, impolite (bad-mannered)	malpoli	poli	
-lx-impolitesse-noun	impolitesse	nom	B2	f					impoliteness, rudeness		politesse	
+lx-impolitesse-noun	impolitesse	nom	B1	f					impoliteness, rudeness		politesse	
 lx-impopulaire-adj	impopulaire	adjectif	C2						unpopular		populaire	
 lx-import-export-noun	import-export	nom	C2	m					import-export, international trade			
 lx-import-noun	import	nom	C2	m					import	importation	export	
@@ -9843,7 +9843,7 @@ lx-impunite-noun	impunité	nom	C2	f					impunity
 lx-impur-adj	impur	adjectif	C1		impure				impure		pur	
 lx-impurete-noun	impureté	nom	C2	f					impurity		pureté	
 lx-imputer-verb	imputer	verbe	C2						(imputer à) to attribute to, to put down to | to charge to (an account)	attribuer		
-lx-inacceptable-adj	inacceptable	adjectif	B2						unacceptable	inadmissible	acceptable	
+lx-inacceptable-adj	inacceptable	adjectif	B1						unacceptable	inadmissible	acceptable	
 lx-inaccessible-adj	inaccessible	adjectif	B2						inaccessible		accessible	
 lx-inacheve-adj	inachevé	adjectif	C1		inachevée				unfinished, uncompleted			
 lx-inactif-adj	inactif	adjectif	B2		inactive				inactive		actif	
@@ -9861,7 +9861,7 @@ lx-inapte-adj	inapte	adjectif	C1						unfit (inapte à), unsuitable		apte
 lx-inaptitude-noun	inaptitude	nom	C2	f					unfitness, incapacity, inaptitude	incapacité	aptitude	
 lx-inassouvi-adj	inassouvi	adjectif	C2		inassouvie				unsatisfied, unfulfilled	insatisfait		
 lx-inattaquable-adj	inattaquable	adjectif	C2						irrefutable, watertight | unassailable, impregnable	irréfutable		
-lx-inattendu-adj	inattendu	adjectif	B2		inattendue				unexpected	imprévu	prévisible	
+lx-inattendu-adj	inattendu	adjectif	B1		inattendue				unexpected	imprévu	prévisible	
 lx-inattention-noun	inattention	nom	C2	f					inattention	distraction	attention	
 lx-inaudible-adj	inaudible	adjectif	C1						inaudible		audible	
 lx-inaugural-adj	inaugural	adjectif	C2		inaugurale				inaugural			
@@ -9885,7 +9885,7 @@ lx-incendiaire-adj	incendiaire	adjectif	C1						incendiary | inflammatory (speec
 lx-incendiaire-noun	incendiaire	nom	C1	mf					arsonist	pyromane		
 lx-incendie-noun	incendie	nom	A2	m					fire, blaze (that spreads and does damage)	feu		
 lx-incendier-verb	incendier	verbe	B2						to set fire to, to burn down | (informal) to lay into, to give hell to			
-lx-incertain-adj	incertain	adjectif	B2		incertaine				uncertain, unsure	douteux	certain	
+lx-incertain-adj	incertain	adjectif	B1		incertaine				uncertain, unsure	douteux	certain	
 lx-incertitude-noun	incertitude	nom	B2	f					uncertainty		certitude	
 lx-incessamment-adv	incessamment	adverbe	C2						very shortly, any time now	imminemment		
 lx-incessant-adj	incessant	adjectif	C1		incessante				incessant, unremitting, constant, non-stop	continuel		
@@ -9946,7 +9946,7 @@ lx-incontestablement-adv	incontestablement	adverbe	C2						undeniably	indéniabl
 lx-inconteste-adj	incontesté	adjectif	C2		incontestée				undisputed, uncontested			
 lx-incontinence-noun	incontinence	nom	C2	f					incontinence			
 lx-incontinent-adj	incontinent	adjectif	C2		incontinente				incontinent			
-lx-incontournable-adj	incontournable	adjectif	C2						unavoidable, essential | not to be missed	inévitable		
+lx-incontournable-adj	incontournable	adjectif	B2						unavoidable, essential | not to be missed	inévitable		
 lx-incontrolable-adj	incontrôlable	adjectif	B2						uncontrollable		contrôlable	
 lx-incontrole-adj	incontrôlé	adjectif	C2		incontrôlée				uncontrolled, unchecked | out of control			
 lx-inconvenance-noun	inconvenance	nom	C2	f					impropriety			
@@ -10028,7 +10028,7 @@ lx-indignite-noun	indignité	nom	C2	f					unworthiness | disgraceful act, indign
 lx-indigo-noun	indigo	nom	C2	m					indigo			
 lx-indique-adj	indiqué	adjectif	C1		indiquée				advisable, appropriate, recommended | indicated, stated	recommandé		
 lx-indiquer-verb	indiquer	verbe	A2						to show, to indicate, to point out			
-lx-indirect-adj	indirect	adjectif	B2		indirecte				indirect		direct	
+lx-indirect-adj	indirect	adjectif	B1		indirecte				indirect		direct	
 lx-indirectement-adv	indirectement	adverbe	B2						indirectly		directement	
 lx-indiscipline-adj	indiscipliné	adjectif	C2		indisciplinée				undisciplined	dissipé	discipliné	
 lx-indiscipline-noun	indiscipline	nom	C2	f					indiscipline, lack of discipline		discipline	
@@ -10037,7 +10037,7 @@ lx-indiscretion-noun	indiscrétion	nom	C1	f					indiscretion, lack of tact | nos
 lx-indiscutable-adj	indiscutable	adjectif	C2						indisputable, unquestionable, undeniable	indéniable | incontestable	discutable | contestable	
 lx-indiscutablement-adv	indiscutablement	adverbe	C2						indisputably, unquestionably	incontestablement		
 lx-indispensable-adj	indispensable	adjectif	B1						essential, indispensable	essentiel	superflu	
-lx-indisponible-adj	indisponible	adjectif	B2						unavailable		disponible	
+lx-indisponible-adj	indisponible	adjectif	B1						unavailable		disponible	
 lx-indispose-adj	indisposé	adjectif	C2		indisposée				unwell, indisposed | on one's period, at that time of the month	souffrant		
 lx-indisposer-verb	indisposer	verbe	C2						to annoy, to put off | to make unwell	agacer		
 lx-indissociable-adj	indissociable	adjectif	C2						indissociable, inseparable, inextricably linked	inséparable		
@@ -10241,7 +10241,7 @@ lx-inoxydable-adj	inoxydable	adjectif	C2						stainless (steel), rustproof
 lx-input-noun	input	nom	C2	m					input			
 lx-inqualifiable-adj	inqualifiable	adjectif	C2						unspeakable, beyond words			
 lx-inquiet-adj	inquiet	adjectif	A2		inquiète				worried, anxious	anxieux		
-lx-inquietant-adj	inquiétant	adjectif	B2		inquiétante				worrying, disturbing, disquieting	préoccupant | troublant | perturbant	rassurant	
+lx-inquietant-adj	inquiétant	adjectif	B1		inquiétante				worrying, disturbing, disquieting	préoccupant | troublant | perturbant	rassurant	
 lx-inquieter-verb	inquiéter	verbe	A2						to worry (someone) | (s'inquiéter) to worry, to be worried		rassurer	
 lx-inquietude-noun	inquiétude	nom	B1	f					worry, concern, trepidation			
 lx-inquisiteur-adj	inquisiteur	adjectif	C2		inquisitrice				inquisitive, prying, searching (look)	curieux	discret	
@@ -10300,7 +10300,7 @@ lx-inspirer-verb	inspirer	verbe	A2						to breathe in | to inspire		expirer
 lx-instabilite-noun	instabilité	nom	C1	f					instability		stabilité	
 lx-instable-adj	instable	adjectif	B2						unstable		stable	
 lx-installateur-noun	installateur	nom	C2	mf	installatrice				fitter, installer			
-lx-installation-noun	installation	nom	B2	f					installation, fitting | moving in, settling in | (les installations) facilities			
+lx-installation-noun	installation	nom	B1	f					installation, fitting | moving in, settling in | (les installations) facilities			
 lx-installer-verb	installer	verbe	A2						to install | to place | (s'installer) to settle, to settle in			
 lx-instamment-adv	instamment	adverbe	C2			littéraire			insistently, earnestly (prier instamment: to urge)			
 lx-instance-noun	instance	nom	C1	f					authority, body | (en instance) pending | (avec instance) insistently			
@@ -10491,7 +10491,7 @@ lx-intuitif-adj	intuitif	adjectif	C2		intuitive				intuitive		contre-intuitif
 lx-intuition-noun	intuition	nom	B1	f					intuition, hunch			
 lx-inusite-adj	inusité	adjectif	C2		inusitée				uncommon, rarely used (of a word) | unusual		usité	
 lx-inutile-adj	inutile	adjectif	A2						useless, unnecessary, pointless	superflu | vain	utile | nécessaire | indispensable	
-lx-inutilement-adv	inutilement	adverbe	C1						uselessly, unnecessarily			
+lx-inutilement-adv	inutilement	adverbe	B2						uselessly, unnecessarily			
 lx-inutilisable-adj	inutilisable	adjectif	C1						unusable		utilisable	
 lx-inutilise-adj	inutilisé	adjectif	C2		inutilisée				unused, not used		utilisé	
 lx-inutilite-noun	inutilité	nom	C2	f					uselessness, pointlessness		utilité	
@@ -10570,10 +10570,10 @@ lx-irreprochable-adj	irréprochable	adjectif	C1						irreproachable, impeccable,
 lx-irresistible-adj	irrésistible	adjectif	C1						irresistible			
 lx-irresolu-adj	irrésolu	adjectif	C2		irrésolue				indecisive | unresolved	incertain | indécis	résolu | décidé | déterminé	
 lx-irrespect-noun	irrespect	nom	C2	m					disrespect	insolence	respect	
-lx-irrespectueux-adj	irrespectueux	adjectif	C1		irrespectueuse				disrespectful	insolent	respectueux	
+lx-irrespectueux-adj	irrespectueux	adjectif	B2		irrespectueuse				disrespectful	insolent	respectueux	
 lx-irrespirable-adj	irrespirable	adjectif	C2						unbreathable, suffocating			
 lx-irresponsabilite-noun	irresponsabilité	nom	C2	f					irresponsibility		responsabilité	
-lx-irresponsable-adj	irresponsable	adjectif	B2						irresponsible		responsable	
+lx-irresponsable-adj	irresponsable	adjectif	B1						irresponsible		responsable	
 lx-irreversible-adj	irréversible	adjectif	C1						irreversible		réversible	
 lx-irrevocable-adj	irrévocable	adjectif	C2						irrevocable	définitif		
 lx-irrigation-noun	irrigation	nom	C1	f					irrigation			
@@ -10711,7 +10711,7 @@ lx-jour-noun	jour	nom	A1	m					day | daylight, light		nuit
 lx-journal-noun	journal	nom	A1	m					newspaper | diary			
 lx-journalier-adj	journalier	adjectif	C1		journalière				daily	quotidien		
 lx-journalier-noun	journalier	nom	C2	mf	journalière				(France) day labourer (on a farm) | (Québec) labourer, unskilled worker			
-lx-journalisme-noun	journalisme	nom	B2	m					journalism			
+lx-journalisme-noun	journalisme	nom	B1	m					journalism			
 lx-journaliste-noun	journaliste	nom	A2	mf					journalist, reporter	reporter		
 lx-journalistique-adj	journalistique	adjectif	C2						journalistic			
 lx-journee-noun	journée	nom	A1	f					day, daytime			
@@ -10840,7 +10840,7 @@ lx-kirsch-noun	kirsch	nom	C2	m					kirsch
 lx-kit-noun	kit	nom	B1	m					kit (to assemble)			
 lx-kitsch-adj	kitsch	adjectif	C2						kitsch | tacky (low quality)	quétaine (region: qc; register: familier)		
 lx-kiwi-noun	kiwi	nom	B1	m					kiwi, kiwi fruit | kiwi (bird)			
-lx-klaxon-noun	klaxon	nom	B2	m					horn (of a car)			
+lx-klaxon-noun	klaxon	nom	B1	m					horn (of a car)			
 lx-klaxonner-verb	klaxonner	verbe	C1						to honk (sound a horn)			
 lx-klingon-noun	klingon	nom	C2	m					Klingon (language) | (as an adjective) Klingon			
 lx-koala-noun	koala	nom	C2	m					koala			
@@ -10908,7 +10908,7 @@ lx-lait-noun	lait	nom	A1	m					milk
 lx-laitage-noun	laitage	nom	C2	m					dairy product			
 lx-laiterie-noun	laiterie	nom	C2	f					dairy	crémerie		
 lx-laiteux-adj	laiteux	adjectif	C2		laiteuse				milky			
-lx-laitier-adj	laitier	adjectif	C1		laitière				dairy, milk-related			
+lx-laitier-adj	laitier	adjectif	B1		laitière				dairy, milk-related			
 lx-laitier-noun	laitier	nom	C1	mf	laitière				milkman | dairy farmer, dairyman			
 lx-laiton-noun	laiton	nom	C2	m					brass (the alloy)			
 lx-laitue-noun	laitue	nom	A2	f					lettuce			
@@ -11066,7 +11066,7 @@ lx-lendemain-noun	lendemain	nom	A2	m					the day after, the next day		veille
 lx-lent-adj	lent	adjectif	A1		lente				slow		rapide	
 lx-lente-noun	lente	nom	C2	f					nit			
 lx-lentement-adv	lentement	adverbe	A1						slowly		rapidement | vite	
-lx-lenteur-noun	lenteur	nom	B2	f					slowness		rapidité | promptitude (register: soutenu) | vitesse	
+lx-lenteur-noun	lenteur	nom	B1	f					slowness		rapidité | promptitude (register: soutenu) | vitesse	
 lx-lentille-noun	lentille	nom	B1	f					lentil | lens | contact lens			
 lx-leopard-noun	léopard	nom	A2	m					leopard			
 lx-lepre-noun	lèpre	nom	C2	f					leprosy			
@@ -11096,7 +11096,7 @@ lx-levain-noun	levain	nom	C2	m					leaven, sourdough starter
 lx-levant-adj	levant	adjectif	C2		levante				rising (sun)		couchant	
 lx-leve-tot-noun	lève-tôt	nom	C2	mf					early riser			
 lx-levee-noun	levée	nom	C1	f					lifting (of a ban, sanctions) | collection (of mail) | trick (in cards) | levee, embankment	suppression		
-lx-lever-noun	lever	nom	B2	m					getting up | (lever du soleil) sunrise		coucher	
+lx-lever-noun	lever	nom	B1	m					getting up | (lever du soleil) sunrise		coucher	
 lx-lever-verb	lever	verbe	A1						to raise, to lift | (se lever) to get up, to stand up | (se lever) to rise (of the sun)		baisser | se coucher	
 lx-levier-noun	levier	nom	C1	m					lever			
 lx-levitation-noun	lévitation	nom	C2	f					levitation			
@@ -11126,7 +11126,7 @@ lx-libido-noun	libido	nom	C1	f					sex drive, libido
 lx-libraire-noun	libraire	nom	B1	mf					bookseller			
 lx-libre-adj	libre	adjectif	A1						free | vacant, available	disponible	occupé	
 lx-libre-echange-noun	libre-échange	nom	C2	m					free trade			
-lx-librement-adv	librement	adverbe	B2						freely			
+lx-librement-adv	librement	adverbe	B1						freely			
 lx-libyen-adj	libyen	adjectif	C2		libyenne				Libyan			
 lx-lice-noun	lice	nom	C2	f					(entrer en lice) to enter the lists, to join the contest | lists, arena			
 lx-licence-noun	licence	nom	B1	f					bachelor's degree (in France, three years) | licence, permit			
@@ -11263,7 +11263,7 @@ lx-logistique-noun	logistique	nom	C1	f					logistics
 lx-logo-noun	logo	nom	B1	m					logo			
 lx-loi-noun	loi	nom	B1	f					law			
 lx-loin-adv	loin	adverbe	A1						far, distant		près	
-lx-lointain-adj	lointain	adjectif	B2		lointaine				distant, faraway	distant | éloigné	proche	
+lx-lointain-adj	lointain	adjectif	B1		lointaine				distant, faraway	distant | éloigné	proche	
 lx-loir-noun	loir	nom	C2	m					dormouse			
 lx-loisir-noun	loisir	nom	A1	m					leisure, spare time | hobby, leisure activity	passe-temps		
 lx-lolo-noun	lolo	nom	C1	m					(child's word) milk			
@@ -11271,7 +11271,7 @@ lx-lombaire-adj	lombaire	adjectif	C1						lumbar
 lx-lombric-noun	lombric	nom	C2	m					earthworm	ver de terre		
 lx-londonien-adj	londonien	adjectif	C1		londonienne				London, of London			
 lx-long-adj	long	adjectif	A1		longue				long		court	
-lx-long-noun	long	nom	B2	m					length | (le long de) along			
+lx-long-noun	long	nom	B1	m					length | (le long de) along			
 lx-longer-verb	longer	verbe	C1						to walk along, to run along			
 lx-longevite-noun	longévité	nom	C2	f					longevity | lifespan			
 lx-longitude-noun	longitude	nom	C1	f					longitude		latitude	
@@ -11505,7 +11505,7 @@ lx-majoritairement-adv	majoritairement	adverbe	C2						mostly, chiefly, predomin
 lx-majorite-noun	majorité	nom	B1	f					majority | adulthood, age of majority	la plupart	minorité	
 lx-majuscule-noun	majuscule	nom	A2	f					capital letter, uppercase letter		minuscule	
 lx-maki-noun	maki	nom	C1	m					maki (sushi) | lemur (maki catta: ring-tailed lemur)			
-lx-mal-adj	mal	adjectif	B2						wrong, bad | (pas mal) not bad, quite good	mauvais		
+lx-mal-adj	mal	adjectif	B1						wrong, bad | (pas mal) not bad, quite good	mauvais		
 lx-mal-adv	mal	adverbe	A1						badly		bien	
 lx-mal-aime-noun	mal-aimé	nom	C2	mf	mal-aimée				unloved person | outcast			
 lx-mal-noun	mal	nom	A1	m					pain, ache | harm | evil | trouble		bien	
@@ -11523,7 +11523,7 @@ lx-malaria-noun	malaria	nom	C1	f					malaria	paludisme
 lx-malavise-adj	malavisé	adjectif	C2		malavisée				ill-advised, unwise	imprudent		
 lx-malaxer-verb	malaxer	verbe	C2						to knead, to mix, to work	pétrir		
 lx-malbouffe-noun	malbouffe	nom	C2	f					junk food			
-lx-malchance-noun	malchance	nom	B2	f					bad luck, misfortune	manque de chance	chance	
+lx-malchance-noun	malchance	nom	B1	f					bad luck, misfortune	manque de chance	chance	
 lx-malchanceux-adj	malchanceux	adjectif	B1		malchanceuse				unlucky, unfortunate		chanceux	
 lx-male-noun	mâle	nom	B2	m					male		femelle	
 lx-malediction-noun	malédiction	nom	B2	f					curse, spell		bénédiction	
@@ -12067,13 +12067,13 @@ lx-mezzanine-noun	mezzanine	nom	C2	f					mezzanine, raised floor in a room
 lx-mi-noun	mi	nom	C2	m					E (musical note), mi			
 lx-mi-temps-noun	mi-temps	nom	B1	f					half-time | half (of a match)			« Un mi-temps » is a part-time job. Travailler à mi-temps: to work part-time.
 lx-miaulement-noun	miaulement	nom	C2	m					miaow, mewing			
-lx-miauler-verb	miauler	verbe	C2						to meow, to mew			
+lx-miauler-verb	miauler	verbe	B2						to meow, to mew			
 lx-mica-noun	mica	nom	C2	m					mica			
 lx-miche-noun	miche	nom	C1	f					round loaf			
 lx-micmac-noun	micmac	nom	C2	m		familier			shenanigans, funny business, muddle			
 lx-micro-onde-noun	micro-onde	nom	C2	f					microwave			The oven is « le micro-ondes », also spelt « le micro-onde ».
 lx-micro-organisme-noun	micro-organisme	nom	C2	m					microorganism			
-lx-microbe-noun	microbe	nom	C1	m					microbe, germ			
+lx-microbe-noun	microbe	nom	B1	m					microbe, germ			
 lx-microcosme-noun	microcosme	nom	C2	m					microcosm			
 lx-microfilm-noun	microfilm	nom	C2	m					microfilm			
 lx-microgramme-noun	microgramme	nom	C2	m					microgram, microgramme			
@@ -12090,10 +12090,10 @@ lx-miel-noun	miel	nom	A2	m					honey
 lx-mielleux-adj	mielleux	adjectif	C2		mielleuse				smooth, honeyed, unctuous	doucereux		
 lx-miette-noun	miette	nom	B2	f					crumb			
 lx-mieux-adv	mieux	adverbe	A1						better | (le mieux) best			
-lx-mieux-noun	mieux	nom	B2	m					the best | improvement			
+lx-mieux-noun	mieux	nom	B1	m					the best | improvement			
 lx-mievre-adj	mièvre	adjectif	C2						soppy, insipid, sickly sweet			
 lx-mignon-adj	mignon	adjectif	A2		mignonne				cute | sweet, kind	joli		
-lx-mignon-noun	mignon	nom	B2	mf	mignonne				cutie, darling (mon mignon)			
+lx-mignon-noun	mignon	nom	C1	mf	mignonne				cutie, darling (mon mignon)			
 lx-migraine-noun	migraine	nom	B1	f					migraine			
 lx-migrateur-adj	migrateur	adjectif	C2		migratrice				migratory			
 lx-migration-noun	migration	nom	C1	f					migration (of animals) | migration (of people)			
@@ -12170,7 +12170,7 @@ lx-minuscule-adj	minuscule	adjectif	B1						tiny, minute | lower-case (of a lett
 lx-minute-noun	minute	nom	A1	f					minute			
 lx-minuter-verb	minuter	verbe	C1						to time (carefully)	chronométrer		
 lx-minuterie-noun	minuterie	nom	C1	f					time switch, timer			
-lx-minuteur-noun	minuteur	nom	C1	m					timer	compte-minute		
+lx-minuteur-noun	minuteur	nom	B2	m					timer	compte-minute		
 lx-minutie-noun	minutie	nom	C2	f					meticulousness, close attention to detail			
 lx-minutieusement-adv	minutieusement	adverbe	C1						meticulously, in careful detail, elaborately	soigneusement	négligemment	
 lx-minutieux-adj	minutieux	adjectif	C1		minutieuse				meticulous, thorough, painstaking, detailed	méticuleux	négligé	
@@ -12266,7 +12266,7 @@ lx-moignon-noun	moignon	nom	C2	m					stump (of a limb), stub (of a tail)
 lx-moine-noun	moine	nom	B1	m					monk			
 lx-moineau-noun	moineau	nom	B1	m					sparrow | (Québec, informal) shuttlecock	piaf (region: fr; register: familier)		
 lx-moins-adv	moins	adverbe	A1						less, fewer | (le moins) least | minus		plus	
-lx-moins-noun	moins	nom	B2	m					minus sign		plus	
+lx-moins-noun	moins	nom	B1	m					minus sign		plus	
 lx-mois-noun	mois	nom	A1	m					month			
 lx-moisi-adj	moisi	adjectif	C2		moisie				mouldy			
 lx-moisi-noun	moisi	nom	C2	m					mould, mustiness (sentir le moisi: to smell musty)			
@@ -12343,7 +12343,7 @@ lx-montage-noun	montage	nom	B2	m					assembly, set-up | editing (of a film)
 lx-montagnard-noun	montagnard	nom	C2	mf	montagnarde				mountain-dweller			
 lx-montagne-noun	montagne	nom	A1	f					mountain | (la montagne) the mountains			
 lx-montagneux-adj	montagneux	adjectif	C2		montagneuse				mountainous		plat	
-lx-montant-noun	montant	nom	B2	m					amount, sum | upright, post			
+lx-montant-noun	montant	nom	B1	m					amount, sum | upright, post			
 lx-monte-adj	monté	adjectif	B2		montée				assembled, put together | mounted, on horseback (la police montée: mounted police)			
 lx-monte-charge-noun	monte-charge	nom	C2	m					goods lift (UK), freight elevator (US)			
 lx-monte-noun	monte	nom	C2	f					riding, horsemanship | covering, mating (of animals)			
@@ -12421,7 +12421,7 @@ lx-motivation-noun	motivation	nom	B1	f					motivation
 lx-motiver-verb	motiver	verbe	B1						to motivate | to justify		décourager	
 lx-moto-noun	moto	nom	A2	f					motorbike, motorcycle	motocyclette		
 lx-motocyclette-noun	motocyclette	nom	C2	f					motorcycle	moto		
-lx-motoneige-noun	motoneige	nom	C1	f					snowmobile	Ski-Doo (region: qc; register: familier)		
+lx-motoneige-noun	motoneige	nom	B1	f					snowmobile	Ski-Doo (region: qc; register: familier)		
 lx-motorise-adj	motorisé	adjectif	C2		motorisée				motorised | (Québec, un motorisé) motorhome	camping-car (card: lx-camping-car-noun; region: fr)		
 lx-motricite-noun	motricité	nom	C2	f					motor skills, motor function			
 lx-motte-noun	motte	nom	C2	f					clod (of earth) | block, pat (of butter) | motte			
@@ -12429,7 +12429,7 @@ lx-mou-adj	mou	adjectif	B1		molle				soft | limp, weak | slack, lazy		dur | ferm
 lx-mouchard-noun	mouchard	nom	B2	mf	moucharde	familier			informer, snitch | (le mouchard) bug (hidden microphone), tracking device	indic (register: populaire) | cafteur (register: familier) | cafard (region: fr; register: familier)		
 lx-moucharder-verb	moucharder	verbe	C1			familier			to tell tales, to sneak, to inform on	dénoncer		
 lx-mouche-noun	mouche	nom	A2	f					fly (insect) | bullseye			
-lx-moucher-verb	moucher	verbe	B2						to wipe the nose of | (se moucher) to blow one's nose | (informal) to put in one's place			
+lx-moucher-verb	moucher	verbe	B1						to wipe the nose of | (se moucher) to blow one's nose | (informal) to put in one's place			
 lx-moucheron-noun	moucheron	nom	C2	m					gnat, midge | (informal) kid, nipper			
 lx-mouchete-adj	moucheté	adjectif	C2		mouchetée				speckled, flecked, mottled			
 lx-mouchoir-noun	mouchoir	nom	A2	m					handkerchief, tissue			
@@ -12633,7 +12633,7 @@ lx-natte-noun	natte	nom	C1	f					plait (UK), braid (US) | mat	tresse
 lx-naturalisation-noun	naturalisation	nom	C2	f					naturalisation			
 lx-naturaliser-verb	naturaliser	verbe	C2						to naturalise | to stuff, to mount (an animal)			
 lx-naturaliste-noun	naturaliste	nom	C2	mf					naturalist			
-lx-nature-adj	nature	adjectif	B2						plain (yoghurt, omelette, tea) | natural, unaffected			
+lx-nature-adj	nature	adjectif	B1						plain (yoghurt, omelette, tea) | natural, unaffected			
 lx-nature-noun	nature	nom	A2	f					nature | kind, sort			
 lx-naturel-adj	naturel	adjectif	A2		naturelle				natural		artificiel	
 lx-naturellement-adv	naturellement	adverbe	B1						naturally			
@@ -12802,7 +12802,7 @@ lx-nommer-verb	nommer	verbe	B1						to name, to call | to appoint, to nominate |
 lx-non-adv	non	adverbe	A1						no		oui	
 lx-non-dit-noun	non-dit	nom	C2	m					thing left unsaid, unacknowledged fact			
 lx-non-lieu-noun	non-lieu	nom	C1	m					(in law) dismissal of the case (bénéficier d'un non-lieu)			
-lx-non-noun	non	nom	B2	m					no			
+lx-non-noun	non	nom	B1	m					no			
 lx-non-respect-noun	non-respect	nom	C2	m					failure to comply with, non-compliance		respect	
 lx-non-sens-noun	non-sens	nom	C1	m					nonsense, absurdity	absurdité | bêtise		
 lx-non-violence-noun	non-violence	nom	C2	f					nonviolence		violence	
@@ -12829,7 +12829,7 @@ lx-nostalgie-noun	nostalgie	nom	B1	f					nostalgia
 lx-nostalgique-adj	nostalgique	adjectif	C1						nostalgic			
 lx-notable-adj	notable	adjectif	C2						notable	remarquable	négligeable	
 lx-notaire-noun	notaire	nom	B1	mf					notary | solicitor			
-lx-notamment-adv	notamment	adverbe	B2						especially, in particular, not least | for example, for instance			
+lx-notamment-adv	notamment	adverbe	B1						especially, in particular, not least | for example, for instance			
 lx-notation-noun	notation	nom	C2	f					notation | marking, grading | rating			
 lx-note-noun	note	nom	A2	f					mark, grade | note | bill (UK), check (US)			
 lx-noter-verb	noter	verbe	A2						to note | to notice (become aware) | to mark (UK), to grade (US)			
@@ -12856,7 +12856,7 @@ lx-nourrisson-noun	nourrisson	nom	C1	m					infant, baby (up to about two years)	
 lx-nourriture-noun	nourriture	nom	A2	f					food	alimentation | bouffe (register: familier)		
 lx-nouveau-adj	nouveau	adjectif	A1		nouvelle				new, novel		ancien	
 lx-nouveau-ne-noun	nouveau-né	nom	B1	mf	nouveau-née				newborn			
-lx-nouveau-noun	nouveau	nom	B2	mf	nouvelle				newcomer		ancien	
+lx-nouveau-noun	nouveau	nom	B1	mf	nouvelle				newcomer		ancien	
 lx-nouveaute-noun	nouveauté	nom	B1	f					novelty, newness | new thing, new release			
 lx-nouvelle-noun	nouvelle	nom	A2	f					news, a piece of information | novella, short story			
 lx-nouvellement-adv	nouvellement	adverbe	C2						newly, recently	récemment		
@@ -12885,7 +12885,7 @@ lx-nuisible-adj	nuisible	adjectif	C1						harmful (animaux nuisibles: pests, ver
 lx-nuisible-noun	nuisible	nom	C2	m					pest, vermin			
 lx-nuit-noun	nuit	nom	A1	f					night		jour	
 lx-nul-adj	nul	adjectif	A2		nulle				rubbish, lousy | (nul en) hopeless at, bad at			Also the grammar word « nul »: no, not one.
-lx-nul-noun	nul	nom	B2	m		familier			loser, useless person			Also the grammar word « nul »: no, not one.
+lx-nul-noun	nul	nom	B1	m		familier			loser, useless person			Also the grammar word « nul »: no, not one.
 lx-nullite-noun	nullité	nom	C2	f					nullity, invalidity | uselessness | (informal) useless person, dead loss		validité	
 lx-nullos-adj	nullos	adjectif	C2			populaire			useless, rubbish			
 lx-numeration-noun	numération	nom	C2	f					number system, numeration | (numération sanguine) blood count			
@@ -12978,7 +12978,7 @@ lx-occulter-verb	occulter	verbe	C1						to obscure, to hide | to gloss over	cach
 lx-occultisme-noun	occultisme	nom	C2	m					occultism, the occult			
 lx-occupant-adj	occupant	adjectif	C2		occupante				occupying			
 lx-occupant-noun	occupant	nom	C1	mf	occupante				occupant, occupier | (l'occupant) the occupying forces			
-lx-occupation-noun	occupation	nom	B2	f					occupation, activity | occupation (of a country, a building)	activité | passe-temps		
+lx-occupation-noun	occupation	nom	B1	f					occupation, activity | occupation (of a country, a building)	activité | passe-temps		
 lx-occupe-adj	occupé	adjectif	A1		occupée				busy | taken, occupied		libre	
 lx-occuper-verb	occuper	verbe	A2						to occupy, to take up | (s'occuper de) to take care of, to deal with | (s'occuper) to keep busy			
 lx-occurrence-noun	occurrence	nom	C1	f					occurrence, instance (en l'occurrence: in this case)			
@@ -13460,7 +13460,7 @@ lx-parcelle-noun	parcelle	nom	C1	f					plot (of land) | fragment, particle
 lx-parchemin-noun	parchemin	nom	C1	m					parchment (material)			
 lx-parcmetre-noun	parcmètre	nom	B1	m			fr		parking meter	parcomètre (region: qc)		
 lx-parcourir-verb	parcourir	verbe	B1						to travel through, to cover (a distance) | to skim through			
-lx-parcours-noun	parcours	nom	B2	m					route, course | career, journey			
+lx-parcours-noun	parcours	nom	B1	m					route, course | career, journey			
 lx-pardessus-noun	pardessus	nom	C2	m					overcoat (garment)			
 lx-pardon-noun	pardon	nom	A2	m					pardon, forgiveness			
 lx-pardonner-verb	pardonner	verbe	A2						to forgive, to pardon, to excuse	excuser		
@@ -13478,12 +13478,12 @@ lx-parental-adj	parental	adjectif	C1		parentale				parental
 lx-parente-noun	parenté	nom	C1	f					kinship | relatives, kin			
 lx-parenthese-noun	parenthèse	nom	B1	f					bracket, parenthesis (entre parenthèses: in brackets, incidentally) | digression, interlude			
 lx-parer-verb	parer	verbe	C1						to ward off, to parry | to adorn			
-lx-paresse-noun	paresse	nom	B2	f					laziness	flemme (region: fr; register: familier)		
+lx-paresse-noun	paresse	nom	B1	f					laziness	flemme (region: fr; register: familier)		
 lx-paresser-verb	paresser	verbe	C2						to laze about			
 lx-paresseux-adj	paresseux	adjectif	A2		paresseuse				lazy		travailleur	
 lx-parfaire-verb	parfaire	verbe	C1						to perfect, to complete, to round off	parachever		
 lx-parfait-adj	parfait	adjectif	A1		parfaite				perfect (exactly right)		imparfait	
-lx-parfait-noun	parfait	nom	B2	m					perfect tense | parfait (frozen dessert)			
+lx-parfait-noun	parfait	nom	C1	m					perfect tense | parfait (frozen dessert)			
 lx-parfaitement-adv	parfaitement	adverbe	A2						perfectly			
 lx-parfois-adv	parfois	adverbe	A1						sometimes	quelquefois | des fois (register: familier)		
 lx-parfum-noun	parfum	nom	B1	m					perfume | scent, fragrance | flavour (of ice cream, of yoghurt)			
@@ -14025,7 +14025,7 @@ lx-physionomie-noun	physionomie	nom	C2	f					face, facial features | look, appea
 lx-physiotherapie-noun	physiothérapie	nom	C2	f			qc		physiotherapy (UK), physical therapy (US)	kinésithérapie (region: fr)		In France, the usual word is « kinésithérapie », or « kiné » for short.
 lx-physique-adj	physique	adjectif	A2						physical		mental	
 lx-physique-noun	physique	nom	A2	mf					(le) looks, build, physique | (la) physics			
-lx-physiquement-adv	physiquement	adverbe	B2						physically		mentalement	
+lx-physiquement-adv	physiquement	adverbe	B1						physically		mentalement	
 lx-pi-noun	pi	nom	C1	m					pi			
 lx-piaf-noun	piaf	nom	C2	m		familier	fr		sparrow, bird	moineau		
 lx-piaillement-noun	piaillement	nom	C2	m					cheeping, squawking | squealing			
@@ -14204,7 +14204,7 @@ lx-plan-adj	plan	adjectif	C1		plane				flat, plane
 lx-plan-noun	plan	nom	A2	m					plan | map | shot (film)	projet		
 lx-planant-adj	planant	adjectif	C2		planante	familier			mellow, trippy (of music)			
 lx-planche-noun	planche	nom	B1	f					board, plank | (planche à voile) windsurfing board			
-lx-plancher-noun	plancher	nom	B2	m					floor | lower limit		plafond	
+lx-plancher-noun	plancher	nom	B1	m					floor | lower limit		plafond	
 lx-plancton-noun	plancton	nom	C2	m					plankton			
 lx-planer-verb	planer	verbe	B2						to glide, to hover | (informal) to have one's head in the clouds, to be high			
 lx-planetaire-adj	planétaire	adjectif	C1						planetary | worldwide, global	mondial	local	
@@ -14258,7 +14258,7 @@ lx-playboy-noun	playboy	nom	C1	m					playboy	play-boy
 lx-playlist-noun	playlist	nom	C2	f					playlist			
 lx-plebe-noun	plèbe	nom	C2	f					(pejorative) plebs, common people | plebeians	peuple	noblesse	
 lx-plein-adj	plein	adjectif	A2		pleine				full, full up | (plein de) lots of, full of | solid | (informal) drunk	rempli	vide	
-lx-plein-noun	plein	nom	B2	m					(faire le plein) to fill up (with petrol) | (en plein) right in the middle of			
+lx-plein-noun	plein	nom	B1	m					(faire le plein) to fill up (with petrol) | (en plein) right in the middle of			
 lx-pleinement-adv	pleinement	adverbe	C1						fully, completely	entièrement	partiellement	
 lx-plenitude-noun	plénitude	nom	C2	f					fullness, plenitude | fulfilment			
 lx-pleur-noun	pleurs	nom	B2	mpl					tears, crying | (en pleurs) in tears		rire	
@@ -14304,7 +14304,7 @@ lx-plumeau-noun	plumeau	nom	C2	m					feather duster
 lx-plumer-verb	plumer	verbe	C1						to pluck (a bird) | (informal) to fleece, to swindle | (Québec, informal) to peel			
 lx-pluriel-noun	pluriel	nom	A1	m					plural		singulier	
 lx-plus-adv	plus	adverbe	A1						more | most | (ne… plus) no longer, no more		moins	
-lx-plus-noun	plus	nom	B2	m					plus (the symbol +) | advantage, bonus (un plus)		moins	
+lx-plus-noun	plus	nom	B1	m					plus (the symbol +) | advantage, bonus (un plus)		moins	
 lx-plus-value-noun	plus-value	nom	C2	f					capital gain | increase in value | added value		moins-value	
 lx-plutonium-noun	plutonium	nom	C1	m					plutonium			
 lx-plutot-adv	plutôt	adverbe	A2						rather, instead | pretty, kind of			
@@ -14340,7 +14340,7 @@ lx-poilu-adj	poilu	adjectif	C1		poilue				hairy	velu	glabre
 lx-poincon-noun	poinçon	nom	C2	m					punch, awl | hallmark | stamp, die			
 lx-poindre-verb	poindre	verbe	C2			littéraire			to dawn, to break (of day) | to appear, to come up			
 lx-poing-noun	poing	nom	B1	m					fist			
-lx-point-adv	point	adverbe	B2			littéraire			(ne… point) not	pas		
+lx-point-adv	point	adverbe	C1			littéraire			(ne… point) not	pas		
 lx-point-noun	point	nom	A2	m					point | dot | full stop (UK), period (US) | stitch			
 lx-pointage-noun	pointage	nom	C2	m					clocking in | ticking off, checking | (Québec) score | aiming (of a gun)			
 lx-pointe-adj	pointé	adjectif	C2		pointée				dotted			
@@ -14349,7 +14349,7 @@ lx-pointer-verb	pointer	verbe	B1						to point | to clock in, to clock out | (in
 lx-pointeur-noun	pointeur	nom	C2	m					(in computing) pointer | (pétanque) pointer, player who rolls close | gun layer			
 lx-pointille-noun	pointillé	nom	C2	m					dotted line | perforation			
 lx-pointilleux-adj	pointilleux	adjectif	C1		pointilleuse				fussy, finicky, pernickety	vétilleux (register: littéraire) | tatillon		
-lx-pointu-adj	pointu	adjectif	B2		pointue				pointed, sharp | highly specialised | shrill	aigu		
+lx-pointu-adj	pointu	adjectif	B1		pointue				pointed, sharp | highly specialised | shrill	aigu		
 lx-pointure-noun	pointure	nom	A2	f					shoe size | (informal) big name, expert	taille		
 lx-poire-noun	poire	nom	A2	f					pear | (informal) mug, sucker, soft touch | (informal) face			
 lx-poireau-noun	poireau	nom	B1	m					leek			
@@ -14365,7 +14365,7 @@ lx-poissonnerie-noun	poissonnerie	nom	A2	f					fishmonger's, fishmarket
 lx-poissonnier-noun	poissonnier	nom	C2	mf	poissonnière				fishmonger			
 lx-poitrine-noun	poitrine	nom	A2	f					chest | breasts, bosom | breast (of poultry)	thorax | buste | torse | sein		
 lx-poivre-noun	poivre	nom	A1	m					pepper (spice)			
-lx-poivrer-verb	poivrer	verbe	B2						to pepper (to season with pepper)			
+lx-poivrer-verb	poivrer	verbe	B1						to pepper (to season with pepper)			
 lx-poivron-noun	poivron	nom	B1	m					sweet pepper, bell pepper	piment (region: qc)		
 lx-poker-noun	poker	nom	B1	m					poker			
 lx-polaire-adj	polaire	adjectif	C1						polar			
@@ -14470,7 +14470,7 @@ lx-porridge-noun	porridge	nom	C1	m			fr		porridge	gruau (region: qc)
 lx-port-noun	port	nom	A2	m					port, harbour | wearing (of a helmet, a uniform)			
 lx-portable-adj	portable	adjectif	A2						portable | (France, un portable) mobile phone (UK), cell phone (US) | (un portable) laptop	portatif		
 lx-portail-noun	portail	nom	B1	m					gate | portal (of a church) | (web) portal			
-lx-portant-adj	portant	adjectif	B2		portante				(bien portant) in good health | (à bout portant) at point-blank range			
+lx-portant-adj	portant	adjectif	C1		portante				(bien portant) in good health | (à bout portant) at point-blank range			
 lx-portatif-adj	portatif	adjectif	C2		portative				portable	portable		
 lx-porte-avions-noun	porte-avions	nom	C1	m					aircraft carrier			
 lx-porte-bonheur-noun	porte-bonheur	nom	B2	m					lucky charm		porte-malheur	
@@ -14482,13 +14482,13 @@ lx-porte-parole-noun	porte-parole	nom	C1	mf					spokesperson, spokesman, spokesw
 lx-porte-voix-noun	porte-voix	nom	C2	m					megaphone, loudhailer | mouthpiece (spokesperson)	mégaphone		
 lx-portee-noun	portée	nom	B1	f					reach, range | scope, significance | litter (of animals)			
 lx-portefeuille-noun	portefeuille	nom	A2	m					wallet | folder | portfolio (investments)			
-lx-portemanteau-noun	portemanteau	nom	C2	m					coat rack, coat stand | coat hanger	patère (region: qc)		
+lx-portemanteau-noun	portemanteau	nom	B2	m					coat rack, coat stand | coat hanger	patère (region: qc)		
 lx-porter-verb	porter	verbe	A1						to carry | to wear | to support, to bear			
 lx-porteur-adj	porteur	adjectif	B2		porteuse				promising, buoyant (of a market)	prometteur		
 lx-porteur-noun	porteur	nom	B2	mf	porteuse				carrier, bearer | porter			
 lx-portfolio-noun	portfolio	nom	C2	m					portfolio			
 lx-portier-noun	portier	nom	B2	m					doorman, porter | goalkeeper	gardien de but		
-lx-portiere-noun	portière	nom	B2	f					door (of a car, of a train)			
+lx-portiere-noun	portière	nom	B1	f					door (of a car, of a train)			
 lx-portillon-noun	portillon	nom	C2	m					gate, barrier (in the métro)			
 lx-portion-noun	portion	nom	C1	f					portion			
 lx-portique-noun	portique	nom	C2	m					portico | gantry, swing frame | security scanner | (Québec) entrance hall, vestibule			
@@ -14522,7 +14522,7 @@ lx-possiblement-adv	possiblement	adverbe	C2						possibly	peut-être | éventuel
 lx-post-it-noun	post-it	nom	C1	m					post-it note, post-it			
 lx-post-noun	post	nom	B1	m					post (message on a blog, etc.)			
 lx-post-traumatique-adj	post-traumatique	adjectif	C1						post-traumatic			
-lx-postal-adj	postal	adjectif	B2		postale				postal			
+lx-postal-adj	postal	adjectif	B1		postale				postal			
 lx-poster-noun	poster	nom	B1	m					poster	affiche		
 lx-poster-verb	poster	verbe	A2						to post (UK), to mail (US) | to post (online)			
 lx-posterieur-adj	postérieur	adjectif	C1		postérieure				later, subsequent (postérieur à: after) | rear, back, posterior	ultérieur	antérieur	
@@ -14648,7 +14648,7 @@ lx-precipitation-noun	précipitation	nom	C1	f					haste, hurry, rush | (précipi
 lx-precipiter-verb	précipiter	verbe	B1						(se précipiter) to rush, to dash | to hasten, to speed up | to throw down, to hurl			
 lx-precis-adj	précis	adjectif	A2		précise				precise, exact | specific | sharp	exact	vague | imprécis	
 lx-precisement-adv	précisément	adverbe	B1						precisely, exactly | specifically	exactement	vaguement	
-lx-preciser-verb	préciser	verbe	B2						to specify, to clarify | to point out	spécifier | clarifier | éclaircir		
+lx-preciser-verb	préciser	verbe	B1						to specify, to clarify | to point out	spécifier | clarifier | éclaircir		
 lx-precision-noun	précision	nom	B2	f					precision | clarification, extra detail	exactitude | justesse		
 lx-precoce-adj	précoce	adjectif	C1						early (season, fruit) | precocious (child)		tardif	
 lx-preconcu-adj	préconçu	adjectif	C2		préconçue				preconceived			
@@ -14667,7 +14667,7 @@ lx-predisposition-noun	prédisposition	nom	C2	f					predisposition
 lx-preexistant-adj	préexistant	adjectif	C2		préexistante				pre-existing			
 lx-prefabrique-adj	préfabriqué	adjectif	C2		préfabriquée				prefabricated			
 lx-preface-noun	préface	nom	C2	f					preface			
-lx-preferable-adj	préférable	adjectif	B2						preferable			
+lx-preferable-adj	préférable	adjectif	B1						preferable			
 lx-prefere-adj	préféré	adjectif	A1		préférée				favourite	favori		
 lx-preference-noun	préférence	nom	B1	f					preference			
 lx-preferentiel-adj	préférentiel	adjectif	C2		préférentielle				preferential			
@@ -14817,7 +14817,7 @@ lx-prince-noun	prince	nom	A2	m					prince
 lx-princesse-noun	princesse	nom	A2	f					princess			
 lx-princier-adj	princier	adjectif	C2		princière				princely			
 lx-principal-adj	principal	adjectif	A2		principale				main, key, principal		secondaire	
-lx-principal-noun	principal	nom	B2	m					(le principal) the main thing | headteacher (of a collège) | principal (of a loan)			
+lx-principal-noun	principal	nom	B1	m					(le principal) the main thing | headteacher (of a collège) | principal (of a loan)			
 lx-principalement-adv	principalement	adverbe	B1						mainly, principally	essentiellement | surtout		
 lx-principaute-noun	principauté	nom	C2	f					principality			
 lx-principe-noun	principe	nom	B1	m					principle | (en principe) in principle, as a rule			
@@ -14861,7 +14861,7 @@ lx-procession-noun	procession	nom	C1	f					procession	cortège
 lx-processus-noun	processus	nom	B1	m					process			
 lx-prochain-adj	prochain	adjectif	A1		prochaine				next, upcoming			
 lx-prochain-noun	prochain	nom	C1	m		littéraire			fellow man, fellow human being, neighbour			
-lx-prochainement-adv	prochainement	adverbe	C1						soon	bientôt		
+lx-prochainement-adv	prochainement	adverbe	B1						soon	bientôt		
 lx-proche-adj	proche	adjectif	A2						close, near, nearby		éloigné | lointain	
 lx-proche-noun	proche	nom	B1	mf					loved one, close relative			
 lx-proclamation-noun	proclamation	nom	C2	f					proclamation, announcement	annonce		
@@ -14979,7 +14979,7 @@ lx-proposer-verb	proposer	verbe	A2						to suggest, to propose | to offer
 lx-proposition-noun	proposition	nom	A2	f					suggestion, proposal | clause (in grammar)	suggestion		
 lx-propre-adj	propre	adjectif	A2						(before the noun) own | clean | toilet-trained | (au sens propre) literal		sale	
 lx-proprement-adv	proprement	adverbe	C1						cleanly, neatly | properly | (à proprement parler) strictly speaking		salement	
-lx-proprete-noun	propreté	nom	C1	f					cleanliness, cleanness		saleté	
+lx-proprete-noun	propreté	nom	B1	f					cleanliness, cleanness		saleté	
 lx-proprietaire-noun	propriétaire	nom	A2	mf					owner | landlord, landlady	proprio (register: familier)	locataire	
 lx-propriete-noun	propriété	nom	A2	f					property | ownership | characteristic (of a substance, an object)			
 lx-proprio-noun	proprio	nom	B2	mf		familier			landlord, owner	propriétaire	locataire	
@@ -15209,7 +15209,7 @@ lx-quereller-verb	se quereller	verbe	C1						to quarrel, to squabble		se réconc
 lx-question-noun	question	nom	A1	f					question | issue, matter, topic, problem		réponse	
 lx-questionnaire-noun	questionnaire	nom	A2	m					questionnaire			
 lx-questionnement-noun	questionnement	nom	C2	m					questioning			
-lx-questionner-verb	questionner	verbe	B2						to question	interroger		
+lx-questionner-verb	questionner	verbe	B1						to question	interroger		
 lx-quete-noun	quête	nom	B2	f					quest, search | collection (in church, for charity)	recherche		
 lx-queter-verb	quêter	verbe	C2						to collect money (for a cause) | to seek, to beg for			
 lx-queue-noun	queue	nom	A2	f					tail | queue (UK), line (US) | cue (in billiards) | handle (of a pan), stalk (of a fruit)	file d'attente		
@@ -15362,7 +15362,7 @@ lx-ralliement-noun	ralliement	nom	C2	m					rallying (point de ralliement: rallyi
 lx-rallier-verb	rallier	verbe	C1						to rally, to win over | to rejoin, to get back to			
 lx-rallonge-noun	rallonge	nom	C1	f					extension lead, extension cable | leaf (of a table) | (informal) extension (of time, of money)	rallonge électrique | câble de rallonge		
 lx-rallonger-verb	rallonger	verbe	C1						to lengthen, to extend | to get longer (les jours rallongent)	allonger	raccourcir	
-lx-rallumer-verb	rallumer	verbe	C1						to relight | to rekindle, to revive		éteindre	
+lx-rallumer-verb	rallumer	verbe	B2						to relight | to rekindle, to revive		éteindre	
 lx-rallye-noun	rallye	nom	C1	m					rally (motor race) | series of society dances for young people			
 lx-ramadan-noun	ramadan	nom	B2	m					Ramadan			
 lx-ramassage-noun	ramassage	nom	C1	m					collection, picking up, gathering | (France, ramassage scolaire) school bus service	collecte		
@@ -15399,9 +15399,9 @@ lx-randonner-verb	randonner	verbe	C2						to hike, to go walking
 lx-randonneur-noun	randonneur	nom	B1	mf	randonneuse				hiker, rambler, walker			
 lx-rang-noun	rang	nom	B1	m					row, line | rank	rangée		
 lx-range-adj	rangé	adjectif	C1		rangée				tidy, put away | settled, quiet, well-ordered (life, person)			
-lx-rangee-noun	rangée	nom	B2	f					row, line			
+lx-rangee-noun	rangée	nom	B1	f					row, line			
 lx-rangement-noun	rangement	nom	B1	m					tidying up | storage (space)			
-lx-ranger-noun	ranger	nom	B2	m					ranger (in a park)			
+lx-ranger-noun	ranger	nom	C1	m					ranger (in a park)			
 lx-ranger-verb	ranger	verbe	A2						to tidy (up) | to put away | to park (a car) | (se ranger) to settle down			
 lx-ranimer-verb	ranimer	verbe	C1						to revive, to bring round | to rekindle (a fire, a feeling) | to rally (troops)	réanimer		
 lx-rap-noun	rap	nom	B1	m					rap, rap music			
@@ -15416,9 +15416,9 @@ lx-rapetisser-verb	rapetisser	verbe	C2						to shrink, to get smaller, to shorte
 lx-rapide-adj	rapide	adjectif	A1						fast, quick, rapid		lent	
 lx-rapide-noun	rapide	nom	C1	m					rapid (stretch of river) | express (fast train)			
 lx-rapidement-adv	rapidement	adverbe	A2						quickly, fast	vite	lentement	
-lx-rapidite-noun	rapidité	nom	C1	f					speed, rapidity, swiftness, quickness	promptitude (register: soutenu) | vitesse	lenteur	
+lx-rapidite-noun	rapidité	nom	B2	f					speed, rapidity, swiftness, quickness	promptitude (register: soutenu) | vitesse	lenteur	
 lx-rapiecer-verb	rapiécer	verbe	C2						to patch	raccommoder		
-lx-rappel-noun	rappel	nom	B2	m					reminder | booster (injection) | encore, curtain call			
+lx-rappel-noun	rappel	nom	B1	m					reminder | booster (injection) | encore, curtain call			
 lx-rappeler-verb	rappeler	verbe	A2						to call back, to call again | to remind | (se rappeler) to recall, to remember			
 lx-rapper-verb	rapper	verbe	C1						to rap			
 lx-rappeur-noun	rappeur	nom	C1	mf	rappeuse				rapper			
@@ -15525,7 +15525,7 @@ lx-realisateur-noun	réalisateur	nom	B1	mf	réalisatrice				director (of a film,
 lx-realisation-noun	réalisation	nom	C1	f					carrying out, achievement | fulfilment (of a dream) | direction, production (of a film)	exécution		
 lx-realiser-verb	réaliser	verbe	A2						to carry out, to achieve | to direct (a film) | to realise | (se réaliser) to come true	se rendre compte | accomplir		
 lx-realisme-noun	réalisme	nom	C2	m					realism			
-lx-realiste-adj	réaliste	adjectif	B2						realistic		irréaliste	
+lx-realiste-adj	réaliste	adjectif	B1						realistic		irréaliste	
 lx-realite-noun	réalité	nom	A2	f					reality		rêve	
 lx-reamenagement-noun	réaménagement	nom	C2	m					redevelopment, refitting | rescheduling (of a debt)			
 lx-reamenager-verb	réaménager	verbe	C2						to redevelop, to refit, to rearrange			
@@ -15642,7 +15642,7 @@ lx-reconsiderer-verb	reconsidérer	verbe	C1						to reconsider
 lx-reconstituer-verb	reconstituer	verbe	C1						to reconstruct, to piece together | to recreate | to re-form (a group)			
 lx-reconstitution-noun	reconstitution	nom	C1	f					reconstruction (of a crime, an event) | re-enactment | rebuilding			
 lx-reconstruction-noun	reconstruction	nom	B2	f					reconstruction			
-lx-reconstruire-verb	reconstruire	verbe	B2						to rebuild, to build again	rebâtir	détruire	
+lx-reconstruire-verb	reconstruire	verbe	B1						to rebuild, to build again	rebâtir	détruire	
 lx-recontacter-verb	recontacter	verbe	C1						to contact again, to get back in touch with			
 lx-reconversion-noun	reconversion	nom	C2	f					retraining, career change | conversion, redevelopment	réorientation		
 lx-reconvertir-verb	reconvertir	verbe	C2						to convert (to a new use), to reconvert | (se reconvertir) to change careers, to retrain	transformer		
@@ -15702,7 +15702,7 @@ lx-redaction-noun	rédaction	nom	B1	f					writing, drafting | editorial staff | 
 lx-reddition-noun	reddition	nom	C1	f					surrender, capitulation | (reddition de comptes) accountability	capitulation		
 lx-redecouvrir-verb	redécouvrir	verbe	B2						to rediscover			
 lx-redefinir-verb	redéfinir	verbe	C2						to redefine			
-lx-redemander-verb	redemander	verbe	B2						to ask again | to ask for more			
+lx-redemander-verb	redemander	verbe	B1						to ask again | to ask for more			
 lx-redemarrage-noun	redémarrage	nom	C2	m					restart, restarting | recovery (of the economy)		arrêt	
 lx-redemarrer-verb	redémarrer	verbe	B1						to restart, to reboot			
 lx-redempteur-noun	rédempteur	nom	C2	mf	rédemptrice				redeemer			
@@ -15763,7 +15763,7 @@ lx-reference-noun	référence	nom	B1	f					reference | gold standard
 lx-referencer-verb	référencer	verbe	C2						to list, to stock (a product) | to reference			
 lx-referent-noun	référent	nom	C2	mf	référente				contact person, lead (person in charge) | (le) referent (in linguistics)			
 lx-referer-verb	référer	verbe	C1						(se référer à) to refer to | (en référer à) to refer the matter to			
-lx-refermer-verb	refermer	verbe	B2						to close again | (se refermer) to close up, to heal (of a wound)		rouvrir	
+lx-refermer-verb	refermer	verbe	B1						to close again | (se refermer) to close up, to heal (of a wound)		rouvrir	
 lx-refiler-verb	refiler	verbe	B2			familier			to pass on, to slip | to palm off	refourguer (register: familier)		
 lx-reflechi-adj	réfléchi	adjectif	B1		réfléchie				thoughtful | (in grammar) reflexive		irréfléchi	
 lx-reflechir-verb	réfléchir	verbe	A2						to think (about), to reflect (réfléchir à)			
@@ -15875,7 +15875,7 @@ lx-rejet-noun	rejet	nom	C1	m					rejection | discharge (of waste) | shoot (of a 
 lx-rejeter-verb	rejeter	verbe	B1						to reject	refuser	accepter	
 lx-rejeton-noun	rejeton	nom	C2	m					(informal) kid, offspring | shoot (of a plant)			
 lx-rejoindre-verb	rejoindre	verbe	B1						to join, to meet up with | to reach (a destination) | to get back to			
-lx-rejouer-verb	rejouer	verbe	C1						to replay			
+lx-rejouer-verb	rejouer	verbe	B2						to replay			
 lx-rejouir-verb	réjouir	verbe	B1						to delight, to please | (se réjouir) to be delighted, to rejoice		attrister	
 lx-rejouissance-noun	réjouissance	nom	C2	f					rejoicing | festivities	liesse	tristesse	
 lx-rejouissant-adj	réjouissant	adjectif	C2		réjouissante				cheering, heartening, delightful		triste	
@@ -15946,7 +15946,7 @@ lx-rembourser-verb	rembourser	verbe	A2						to pay back, to refund, to reimburse
 lx-remede-noun	remède	nom	B1	m					remedy, cure			
 lx-remedier-verb	remédier	verbe	C1						to remedy, to cure, to fix (remédier à)			
 lx-rememorer-verb	se remémorer	verbe	C1						to recall, to remember			
-lx-remerciement-noun	remerciement	nom	B2	m					(les remerciements) thanks | acknowledgements			
+lx-remerciement-noun	remerciement	nom	B1	m					(les remerciements) thanks | acknowledgements			
 lx-remercier-verb	remercier	verbe	A2						to thank (someone) | to fire (an employee)			
 lx-remettre-verb	remettre	verbe	B1						to put back, to put back on (clothes) | to hand in, to hand over | to postpone, to put off | (se remettre) to recover, to get over			
 lx-reminiscence-noun	réminiscence	nom	C2	f					vague recollection, reminiscence	souvenir		
@@ -15973,7 +15973,7 @@ lx-remous-noun	remous	nom	C2	m					eddy, swirl, backwash | stir, turmoil	tourbil
 lx-rempart-noun	rempart	nom	C1	m					rampart, city wall | bulwark, defence (against)			
 lx-rempiler-verb	rempiler	verbe	C2						to re-enlist, to sign up again			
 lx-remplacable-adj	remplaçable	adjectif	C2						replaceable		irremplaçable	
-lx-remplacant-noun	remplaçant	nom	B2	mf	remplaçante				replacement, substitute			
+lx-remplacant-noun	remplaçant	nom	B1	mf	remplaçante				replacement, substitute			
 lx-remplacement-noun	remplacement	nom	B1	m					replacement | (faire des remplacements) to do supply work, to do temporary work			
 lx-remplacer-verb	remplacer	verbe	A2						to replace			
 lx-rempli-adj	rempli	adjectif	B1		remplie				filled	plein	vide	
@@ -16069,7 +16069,7 @@ lx-repayer-verb	repayer	verbe	C2						to pay again
 lx-repechage-noun	repêchage	nom	C2	m					recovery (from water) | resit, second chance (exam) | (Québec, in sport) draft			
 lx-repecher-verb	repêcher	verbe	C1						to fish out | to recover (a body from the water) | (France) to let through (a candidate who just failed) | (Québec, in sport) to draft			
 lx-repeigner-verb	repeigner	verbe	C2						to comb again			
-lx-repeindre-verb	repeindre	verbe	C1						to repaint			
+lx-repeindre-verb	repeindre	verbe	B1						to repaint			
 lx-rependre-verb	rependre	verbe	C2						to hang again		décrocher	
 lx-repenser-verb	repenser	verbe	B1						to rethink, to reconsider | (repenser à) to think about again, to think back to			
 lx-repentance-noun	repentance	nom	C2	f					repentance	repentir		
@@ -16085,7 +16085,7 @@ lx-reperer-verb	repérer	verbe	B1						to spot, to locate | (se repérer) to fin
 lx-repertoire-noun	répertoire	nom	C1	m					repertoire | directory, address book, contacts list | index			
 lx-repertorier-verb	répertorier	verbe	C1						to list, to catalogue, to index	inventorier | recenser		
 lx-repeter-verb	répéter	verbe	A1						to repeat | to rehearse, to practise			
-lx-repetitif-adj	répétitif	adjectif	C2		répétitive				repetitive		varié	
+lx-repetitif-adj	répétitif	adjectif	B2		répétitive				repetitive		varié	
 lx-repetition-noun	répétition	nom	B1	f					repetition | rehearsal			
 lx-repeupler-verb	repeupler	verbe	C2						to repopulate | to restock (with fish, game) | to replant (a forest)			
 lx-repiquer-verb	repiquer	verbe	C2						to plant out, to transplant | to copy (a recording) | (informal) to go back, to have another go			
@@ -16103,10 +16103,10 @@ lx-repondre-verb	répondre	verbe	A1						to reply, to answer (répondre à) | (r
 lx-reponse-noun	réponse	nom	A1	f					answer, reply | response, reaction		question	
 lx-report-noun	report	nom	C1	m					postponement, deferment | carrying forward (of a sum, of votes)	ajournement		
 lx-reportage-noun	reportage	nom	B1	m					report, story (in the media) | reporting			
-lx-reporter-noun	reporter	nom	B2	mf					reporter, journalist	correspondant | journaliste		
+lx-reporter-noun	reporter	nom	B1	mf					reporter, journalist	correspondant | journaliste		
 lx-reporter-verb	reporter	verbe	B1						to postpone, to put off | to transfer, to carry over	repousser		
 lx-repos-noun	repos	nom	A2	m					rest (from work, from effort)			
-lx-reposant-adj	reposant	adjectif	C2		reposante				relaxing, restful	relaxant	fatigant	
+lx-reposant-adj	reposant	adjectif	B1		reposante				relaxing, restful	relaxant	fatigant	
 lx-reposer-verb	reposer	verbe	A2						(se reposer) to rest | to put back down			
 lx-repositionner-verb	repositionner	verbe	C2						to reposition			
 lx-repoussant-adj	repoussant	adjectif	C1		repoussante				repulsive, repellent	rebutant | révulsant | dégoûtant	appétissant | ragoûtant | attirant	
@@ -16173,7 +16173,7 @@ lx-residu-noun	résidu	nom	B2	m					residue
 lx-residuel-adj	résiduel	adjectif	C1		résiduelle				residual			
 lx-resignation-noun	résignation	nom	C2	f					resignation	soumission	révolte	
 lx-resigner-verb	résigner	verbe	C1						(se résigner) to resign oneself (to) | to relinquish, to give up	se faire une raison		
-lx-resilier-verb	résilier	verbe	C2						to terminate, to cancel (a contract, a subscription)	annuler	souscrire	
+lx-resilier-verb	résilier	verbe	B2						to terminate, to cancel (a contract, a subscription)	annuler	souscrire	
 lx-resille-noun	résille	nom	C2	f					net, netting | hairnet | (bas résille) fishnet stockings			
 lx-resine-noun	résine	nom	C1	f					resin			
 lx-resistance-noun	résistance	nom	B1	f					resistance			
@@ -16194,7 +16194,7 @@ lx-respecter-verb	respecter	verbe	A2						to respect | to meet (deadline) | to c
 lx-respectif-adj	respectif	adjectif	C1		respective				respective			
 lx-respectivement-adv	respectivement	adverbe	C2						respectively			
 lx-respectueusement-adv	respectueusement	adverbe	C1						respectfully		irrespectueusement	
-lx-respectueux-adj	respectueux	adjectif	B2		respectueuse				respectful		irrespectueux	
+lx-respectueux-adj	respectueux	adjectif	B1		respectueuse				respectful		irrespectueux	
 lx-respirable-adj	respirable	adjectif	C2						breathable, respirable		irrespirable	
 lx-respirateur-noun	respirateur	nom	C1	m					ventilator, respirator			
 lx-respiration-noun	respiration	nom	B1	f					breathing, respiration			
@@ -16211,8 +16211,8 @@ lx-resquilleur-noun	resquilleur	nom	C2	mf	resquilleuse	familier			fare dodger | 
 lx-ressaisir-verb	ressaisir	verbe	B2						to seize again, to regain, to recover | (se ressaisir) to pull oneself together, to regain one's composure	récupérer		
 lx-ressasser-verb	ressasser	verbe	C1						to brood over, to keep going over | to keep repeating	remâcher | rabâcher (register: familier) | répéter		
 lx-ressayer-verb	ressayer	verbe	C2						to try again	retenter | réessayer		
-lx-ressemblance-noun	ressemblance	nom	C1	f					resemblance, similarity	similitude	différence	
-lx-ressemblant-adj	ressemblant	adjectif	C1		ressemblante				lifelike, true to life, a good likeness			
+lx-ressemblance-noun	ressemblance	nom	B1	f					resemblance, similarity	similitude	différence	
+lx-ressemblant-adj	ressemblant	adjectif	B2		ressemblante				lifelike, true to life, a good likeness			
 lx-ressembler-verb	ressembler	verbe	A2						to look like, to resemble (ressembler à) | (se ressembler) to look alike, to be similar	tenir de | avoir l'air de (card: avoir-l-air)		
 lx-ressentiment-noun	ressentiment	nom	C1	m					resentment	rancune | rancœur		
 lx-ressentir-verb	ressentir	verbe	B1						to feel | (se ressentir de) to suffer from the effects of	éprouver		
@@ -16351,7 +16351,7 @@ lx-reverser-verb	reverser	verbe	C2						to pour again, to pour back | to pay ove
 lx-reversible-adj	réversible	adjectif	C2						reversible		irréversible	
 lx-revetement-noun	revêtement	nom	C1	m					surface, coating | covering (of a floor, a wall)			
 lx-revetir-verb	revêtir	verbe	C1						to take on (importance, a form) | to put on (a garment) | to cover, to coat			
-lx-reveur-noun	rêveur	nom	C1	mf	rêveuse				dreamer, idealist | (as an adjective) dreamy	songeur		
+lx-reveur-noun	rêveur	nom	B2	mf	rêveuse				dreamer, idealist | (as an adjective) dreamy	songeur		
 lx-revigorant-adj	revigorant	adjectif	C2		revigorante				invigorating	vivifiant		
 lx-revigorer-verb	revigorer	verbe	C2						to reinvigorate	ravigoter (register: familier)	fatiguer | affaiblir	
 lx-revirement-noun	revirement	nom	C1	m					sudden change, reversal, about-turn (un revirement de situation, d'opinion)	volte-face		
@@ -16511,7 +16511,7 @@ lx-ronfler-verb	ronfler	verbe	B1						to snore
 lx-ronger-verb	ronger	verbe	B2						to gnaw | to erode, to eat at			
 lx-rongeur-noun	rongeur	nom	C1	m					rodent			
 lx-ronronnement-noun	ronronnement	nom	C2	m					purr, purring	ronron		
-lx-ronronner-verb	ronronner	verbe	C1						to purr			
+lx-ronronner-verb	ronronner	verbe	B2						to purr			
 lx-root-noun	root	nom	C2	m					root (user account in computing)			
 lx-roque-noun	roque	nom	C2	m					castling (in chess)			
 lx-roquefort-noun	roquefort	nom	C2	m					Roquefort (cheese)			
@@ -16568,7 +16568,7 @@ lx-roupiller-verb	roupiller	verbe	C1			familier			to sleep, to snooze	dormir
 lx-roupillon-noun	roupillon	nom	C2	m		familier			nap, snooze	sieste		
 lx-rouquin-noun	rouquin	nom	C1	mf	rouquine	familier			redhead | (as an adjective) red-haired, ginger			
 lx-rouspeter-verb	rouspéter	verbe	C2			familier			to grumble, to moan	râler (register: familier) | ronchonner (register: familier)		
-lx-rousse-noun	rousse	nom	C2	f					redhead (woman) | (slang, dated, la rousse) the cops			
+lx-rousse-noun	rousse	nom	B1	f					redhead (woman) | (slang, dated, la rousse) the cops			
 lx-rousseur-noun	rousseur	nom	C1	f					redness (of hair), ginger colour (tache de rousseur: freckle)			
 lx-roussi-noun	roussi	nom	C2	m					smell of burning | (ça sent le roussi) there's trouble brewing			
 lx-rouste-noun	rouste	nom	C2	f		familier	fr		thrashing, hiding	branlée (register: familier) | dérouillée (region: fr; register: familier) | raclée (register: familier)		
@@ -16817,7 +16817,7 @@ lx-sauna-noun	sauna	nom	C1	m					sauna
 lx-saupoudrer-verb	saupoudrer	verbe	C2						to sprinkle, to dust (saupoudrer de)			
 lx-saurer-verb	saurer	verbe	C2						to smoke (food etc.)			
 lx-saut-noun	saut	nom	B1	m					jump | vault (in gymnastics)	bond		
-lx-saute-noun	saute	nom	B2	f					(saute d'humeur) mood swing			
+lx-saute-noun	saute	nom	C1	f					(saute d'humeur) mood swing			
 lx-sauter-verb	sauter	verbe	A2						to jump, to leap | to skip (a meal, a page) | to blow up, to explode			
 lx-sauterelle-noun	sauterelle	nom	C1	f					grasshopper | locust	locuste		
 lx-sauterie-noun	sauterie	nom	C2	f					(humorous, dated) party, do			
@@ -16952,7 +16952,7 @@ lx-secret-adj	secret	adjectif	A2		secrète				secret
 lx-secret-noun	secret	nom	A2	m					secret | secrecy			
 lx-secretaire-noun	secrétaire	nom	A2	mf					secretary | (le) writing desk, secretaire			
 lx-secretariat-noun	secrétariat	nom	B2	m					secretary's office, secretariat | secretarial work			
-lx-secretement-adv	secrètement	adverbe	C1						secretly, in secret		ouvertement	
+lx-secretement-adv	secrètement	adverbe	B2						secretly, in secret		ouvertement	
 lx-secreter-verb	secréter	verbe	C2						to carrot (treat fur in felt-making) | (often written for sécréter) to secrete			
 lx-secretion-noun	sécrétion	nom	C2	f					secretion			
 lx-sectaire-adj	sectaire	adjectif	C2						bigoted, intolerant, sectarian	intolérant	tolérant	
@@ -17095,7 +17095,7 @@ lx-serrure-noun	serrure	nom	B1	f					lock
 lx-serrurier-noun	serrurier	nom	C1	mf	serrurière				locksmith			
 lx-sertir-verb	sertir	verbe	C2						to set (a stone) | to crimp			
 lx-serum-noun	sérum	nom	B2	m					serum			
-lx-servant-noun	servant	nom	B2	mf	servante				(servante) servant, maid | (servant) altar server			
+lx-servant-noun	servant	nom	C1	mf	servante				(servante) servant, maid | (servant) altar server			
 lx-serveur-noun	serveur	nom	A1	m					waiter, server (US) | (in computing) server	garçon de café		
 lx-serveuse-noun	serveuse	nom	A1	f					waitress | barmaid			
 lx-serviable-adj	serviable	adjectif	B1						helpful, obliging			
@@ -17250,7 +17250,7 @@ lx-situation-noun	situation	nom	A2	f					situation
 lx-situer-verb	situer	verbe	B1						to locate, to place | (se situer) to be located			
 lx-sixieme-adj	sixième	adjectif	A2						sixth			
 lx-skate-noun	skate	nom	A2	m					skateboard | skateboarding	skateboard		
-lx-skateboard-noun	skateboard	nom	C1	m					skateboard | skateboarding	skate | planche à roulettes | planche de skate		
+lx-skateboard-noun	skateboard	nom	B1	m					skateboard | skateboarding	skate | planche à roulettes | planche de skate		
 lx-skateur-noun	skateur	nom	C2	mf	skateuse				skateboarder			
 lx-sketch-noun	sketch	nom	C1	m					sketch, skit (short comic work)			
 lx-ski-noun	ski	nom	A2	m					ski | skiing (sport)			
@@ -17412,7 +17412,7 @@ lx-sortant-adj	sortant	adjectif	C1		sortante				outgoing		entrant
 lx-sorte-noun	sorte	nom	A2	f					sort, kind, type | way, manner	genre | type		
 lx-sortie-noun	sortie	nom	A2	f					exit, way out | outing, trip out | release (of a film, a book)		entrée	
 lx-sortilege-noun	sortilège	nom	C1	m					spell, magic spell			
-lx-sortir-noun	sortir	nom	B2	m					(au sortir de) at the end of, on leaving			
+lx-sortir-noun	sortir	nom	C1	m					(au sortir de) at the end of, on leaving			
 lx-sortir-verb	sortir	verbe	A1						to go out, to come out | to take out | to release (a film, a record)		entrer	
 lx-sosie-noun	sosie	nom	C1	m					lookalike			
 lx-sot-adj	sot	adjectif	C1		sotte				silly, foolish, stupid	bête | stupide	intelligent	
@@ -17469,7 +17469,7 @@ lx-soupconner-verb	soupçonner	verbe	B1						to suspect (have a suspicion)	suspe
 lx-soupconneux-adj	soupçonneux	adjectif	C2		soupçonneuse				suspicious (tending to suspect)	suspicieux | méfiant	confiant	
 lx-soupe-noun	soupe	nom	A1	f					soup			
 lx-souper-noun	souper	nom	A2	m					(Québec) supper, evening meal | (France) late supper, after a show			
-lx-souper-verb	souper	verbe	B1						(Québec) to have dinner, to have supper | (France) to have a late supper			
+lx-souper-verb	souper	verbe	A2						(Québec) to have dinner, to have supper | (France) to have a late supper			
 lx-soupeser-verb	soupeser	verbe	C2						to feel the weight of | to weigh up			
 lx-soupiere-noun	soupière	nom	C2	f					tureen			
 lx-soupir-noun	soupir	nom	B1	m					sigh			
@@ -17745,7 +17745,7 @@ lx-stupefier-verb	stupéfier	verbe	C2						to astound, to stun	abasourdir | sid�
 lx-stupeur-noun	stupeur	nom	C2	f					astonishment, amazement | stupor	stupéfaction		
 lx-stupide-adj	stupide	adjectif	A2						stupid	bête	intelligent	
 lx-stupidement-adv	stupidement	adverbe	C2						stupidly	bêtement	intelligemment	
-lx-stupidite-noun	stupidité	nom	C1	f					stupidity	bêtise	intelligence	
+lx-stupidite-noun	stupidité	nom	B2	f					stupidity	bêtise	intelligence	
 lx-style-noun	style	nom	A2	m					style	manière | genre		
 lx-styler-verb	styler	verbe	C2						to train, to school (staff)	former		
 lx-stylisme-noun	stylisme	nom	C2	m					fashion design			
@@ -17804,8 +17804,8 @@ lx-suceur-noun	suceur	nom	C1	m					sucker (insect, animal)
 lx-sucon-noun	suçon	nom	C1	m					(France, informal) love bite, hickey | (Québec) lollipop	sucette (region: fr)		
 lx-sucre-adj	sucré	adjectif	A2		sucrée				sweet | sugared		salé | amer	
 lx-sucre-noun	sucre	nom	A1	m					sugar | (Québec, les sucres) sugaring-off season, maple syrup season			
-lx-sucrer-verb	sucrer	verbe	B2						to sugar, to sweeten | (informal) to cut, to take away (a bonus, a scene)			
-lx-sucrerie-noun	sucreries	nom	C1	fpl					sweets (UK), candy (US) | (une sucrerie) sugar refinery | (Québec, une sucrerie) maple sugar house	friandise		
+lx-sucrer-verb	sucrer	verbe	B1						to sugar, to sweeten | (informal) to cut, to take away (a bonus, a scene)			
+lx-sucrerie-noun	sucreries	nom	B1	fpl					sweets (UK), candy (US) | (une sucrerie) sugar refinery | (Québec, une sucrerie) maple sugar house	friandise		
 lx-sucrette-noun	sucrette	nom	C2	f					sweetener (tablet)			
 lx-sud-africain-adj	sud-africain	adjectif	C2		sud-africaine				South African			
 lx-sud-americain-adj	sud-américain	adjectif	C2		sud-américaine				South American			
@@ -17839,7 +17839,7 @@ lx-suinter-verb	suinter	verbe	C2						to ooze
 lx-suisse-adj	suisse	adjectif	A2						Swiss | (Québec, un suisse) chipmunk			
 lx-suite-noun	suite	nom	A2	f					rest, continuation | sequel | result, consequence		début	
 lx-suivant-adj	suivant	adjectif	A2		suivante				next, following		précédent	
-lx-suivant-noun	suivant	nom	C1	mf	suivante				next one, next person (au suivant !) | (dated, suivante) lady's maid, attendant			
+lx-suivant-noun	suivant	nom	B1	mf	suivante				next one, next person (au suivant !) | (dated, suivante) lady's maid, attendant			
 lx-suiveur-noun	suiveur	nom	C2	mf	suiveuse				follower		meneur	
 lx-suivi-noun	suivi	nom	C1	m					follow-up, monitoring | ongoing care, ongoing treatment (medical) | tracking (of an order)			
 lx-suivre-verb	suivre	verbe	A2						to follow | to take (a course)		précéder	
@@ -17854,12 +17854,12 @@ lx-sumerien-adj	sumérien	adjectif	C2		sumérienne				Sumerian
 lx-summum-noun	summum	nom	C2	m					height, peak (le summum de)	comble | apogée		
 lx-sumo-noun	sumo	nom	C2	m					sumo (wrestling) | sumo wrestler			
 lx-super-adj	super	adjectif	A1			familier			superb, great	génial		
-lx-super-heros-noun	super-héros	nom	C1	m					superhero			
+lx-super-heros-noun	super-héros	nom	B1	m					superhero			
 lx-superbe-adj	superbe	adjectif	A2						superb, excellent, impressive | (literary) haughty	magnifique | splendide	affreux	
 lx-superbe-noun	superbe	nom	C2	f		littéraire			pride, arrogance, haughtiness	orgueil | arrogance		
 lx-superbement-adv	superbement	adverbe	C2						superbly	magnifiquement		
 lx-supercherie-noun	supercherie	nom	C1	f					deception, hoax, trick	tromperie		
-lx-superette-noun	supérette	nom	B2	f			fr		mini-market, small supermarket			
+lx-superette-noun	supérette	nom	B1	f			fr		mini-market, small supermarket			
 lx-superficie-noun	superficie	nom	C2	f					area, surface area	surface | aire		
 lx-superficiel-adj	superficiel	adjectif	B2		superficielle				superficial, shallow		profond	
 lx-superflu-adj	superflu	adjectif	C1		superflue				superfluous, unnecessary	inutile	nécessaire	
@@ -18186,7 +18186,7 @@ lx-tartarin-noun	tartarin	nom	C2	m		familier			(dated) braggart	vantard
 lx-tarte-noun	tarte	nom	A2	f					tart, pie | (France, informal) slap			
 lx-tartelette-noun	tartelette	nom	C2	f					tartlet (small tart)			
 lx-tartine-noun	tartine	nom	B1	f					slice of bread and butter (or jam) | (informal) screed, long-winded piece of writing			
-lx-tartiner-verb	tartiner	verbe	C2						to spread (on bread, etc.)			
+lx-tartiner-verb	tartiner	verbe	B2						to spread (on bread, etc.)			
 lx-tas-noun	tas	nom	B1	m					heap, pile | (informal, un tas de) lots of, loads of	amas | monceau		
 lx-taser-noun	taser	nom	C1	m					Taser, stun gun	pistolet à impulsion électrique		
 lx-tasse-noun	tasse	nom	A1	f					cup | cupful			
@@ -18461,7 +18461,7 @@ lx-timbre-noun	timbre	nom	A2	m					stamp, postage stamp | tone (of voice) | smal
 lx-timbrer-verb	timbrer	verbe	C1						to stamp, to put a stamp on	affranchir		
 lx-timide-adj	timide	adjectif	A2						shy, timid	gêné (region: qc)		
 lx-timidement-adv	timidement	adverbe	C2						timidly, shyly		hardiment	
-lx-timidite-noun	timidité	nom	B2	f					shyness			
+lx-timidite-noun	timidité	nom	B1	f					shyness			
 lx-timing-noun	timing	nom	B2	m					timing			
 lx-timonier-noun	timonier	nom	C2	mf	timonière				helmsman | coxswain			
 lx-timore-adj	timoré	adjectif	C2		timorée				timorous, timid, fearful	craintif | timide	audacieux	
@@ -18718,7 +18718,7 @@ lx-tranquille-adj	tranquille	adjectif	A2						calm, quiet, peaceful	calme | sere
 lx-tranquillement-adv	tranquillement	adverbe	A2						calmly, quietly, peacefully	calmement		
 lx-tranquillisant-noun	tranquillisant	nom	C1	m					tranquilliser	sédatif | calmant		
 lx-tranquilliser-verb	tranquilliser	verbe	C2						to calm, to reassure	rassurer	inquiéter	
-lx-tranquillite-noun	tranquillité	nom	C1	f					peace, calm, peace and quiet	calme | repos | sérénité	agitation	
+lx-tranquillite-noun	tranquillité	nom	B2	f					peace, calm, peace and quiet	calme | repos | sérénité	agitation	
 lx-trans-adj	trans	adjectif	C2						trans			
 lx-transaction-noun	transaction	nom	B2	f					transaction, deal			
 lx-transat-noun	transat	nom	C2	m					deckchair			
@@ -18791,14 +18791,14 @@ lx-traumatologie-noun	traumatologie	nom	C2	f					traumatology
 lx-travail-noun	travail	nom	A1	m					work, labour | job | workplace	boulot (register: familier) | taf (region: fr; register: familier) | job (register: familier)		
 lx-travaille-adj	travaillé	adjectif	C2		travaillée				elaborate, finely worked, polished	soigné		
 lx-travailler-verb	travailler	verbe	A1						to work | to study	bosser (region: fr; register: familier)		
-lx-travailleur-adj	travailleur	adjectif	C1		travailleuse				hard-working, diligent		paresseux	
+lx-travailleur-adj	travailleur	adjectif	B1		travailleuse				hard-working, diligent		paresseux	
 lx-travailleur-noun	travailleur	nom	B1	mf	travailleuse				worker			
 lx-travailliste-adj	travailliste	adjectif	C2						Labour (of a Labour Party)			
 lx-travelling-noun	travelling	nom	C2	m					tracking shot | dolly (for a camera)			
 lx-travelo-noun	travelo	nom	C1	m		familier		yes	(offensive slur) transvestite			
 lx-travers-noun	travers	nom	B2	m					quirk, failing | width, breadth (de travers: crooked, wrong)			
 lx-traverse-noun	traverse	nom	C1	f					sleeper (UK), tie (US) (of a railway track) | crossbar | (chemin de traverse) shortcut, side path | (Québec) ferry crossing			
-lx-traversee-noun	traversée	nom	B2	f					crossing			
+lx-traversee-noun	traversée	nom	B1	f					crossing			
 lx-traverser-verb	traverser	verbe	A1						to cross, to go across			
 lx-travesti-noun	travesti	nom	C1	m					drag artist | cross-dresser | (dated) transvestite			
 lx-travestir-verb	travestir	verbe	C2						to dress up (as), to disguise | to misrepresent, to distort	déguiser		
@@ -18850,10 +18850,10 @@ lx-tribun-noun	tribun	nom	C2	m					tribune (in ancient Rome) | powerful public s
 lx-tribunal-noun	tribunal	nom	B1	m					court, court of law, tribunal	cour		
 lx-tribune-noun	tribune	nom	C1	f					platform, rostrum | stand, grandstand | opinion piece (in a newspaper)	estrade		
 lx-tribut-noun	tribut	nom	C1	m					tribute			
-lx-triche-noun	triche	nom	C1	f					cheating	tricherie		
+lx-triche-noun	triche	nom	B2	f					cheating	tricherie		
 lx-tricher-verb	tricher	verbe	A2						to cheat			
-lx-tricherie-noun	tricherie	nom	C1	f					cheating, trickery	triche		
-lx-tricheur-noun	tricheur	nom	C1	mf	tricheuse				cheat, cheater			
+lx-tricherie-noun	tricherie	nom	B2	f					cheating, trickery	triche		
+lx-tricheur-noun	tricheur	nom	B1	mf	tricheuse				cheat, cheater			
 lx-tricolore-adj	tricolore	adjectif	C2						tricolour, three-coloured | French (of the French flag, of a French team)			
 lx-tricoter-verb	tricoter	verbe	B1						to knit			
 lx-tricycle-noun	tricycle	nom	C2	m					tricycle			
@@ -18886,7 +18886,7 @@ lx-tripoter-verb	tripoter	verbe	B2			familier			to fiddle with | to grope
 lx-trique-noun	trique	nom	C1	f		familier			cudgel, stick	gourdin		
 lx-trisomique-adj	trisomique	adjectif	C2						with Down's syndrome			
 lx-triste-adj	triste	adjectif	A1						sad		content | heureux | gai	
-lx-tristement-adv	tristement	adverbe	B2						sadly, gloomily, sorrowfully, miserably		joyeusement	
+lx-tristement-adv	tristement	adverbe	B1						sadly, gloomily, sorrowfully, miserably		joyeusement	
 lx-tristesse-noun	tristesse	nom	B1	f					sadness	chagrin | peine	joie | bonheur	
 lx-tristounet-adj	tristounet	adjectif	C2		tristounette	familier			a bit sad, glum	maussade		
 lx-triton-noun	triton	nom	C2	m					newt | tritone (in music)			
@@ -18912,7 +18912,7 @@ lx-troncon-noun	tronçon	nom	C2	m					section, stretch (of road, of line)	portio
 lx-trone-noun	trône	nom	B2	m					throne			
 lx-trop-adv	trop	adverbe	A1						too | too much | (informal) very, really, so			
 lx-trophee-noun	trophée	nom	B1	m					trophy			
-lx-tropical-adj	tropical	adjectif	C1		tropicale				tropical			
+lx-tropical-adj	tropical	adjectif	B1		tropicale				tropical			
 lx-tropique-noun	tropique	nom	C1	m					tropic			
 lx-troquer-verb	troquer	verbe	C1						to swap, to barter, to trade (troquer contre)	échanger		
 lx-troquet-noun	troquet	nom	C2	m		familier	fr		small café, bar	bistrot		
@@ -19108,7 +19108,7 @@ lx-vagabondage-noun	vagabondage	nom	C2	m					vagrancy | wandering, roaming
 lx-vagabonder-verb	vagabonder	verbe	C1						to roam, to wander	errer		
 lx-vagin-noun	vagin	nom	B2	m					vagina			
 lx-vaginal-adj	vaginal	adjectif	C1		vaginale				vaginal			
-lx-vague-adj	vague	adjectif	B2						vague		précis	
+lx-vague-adj	vague	adjectif	B1						vague		précis	
 lx-vague-noun	vague	nom	A2	f					wave (in the sea)			Also masculine: le vague means 'vagueness'.
 lx-vaguement-adv	vaguement	adverbe	C1						vaguely		précisément	
 lx-vaillamment-adv	vaillamment	adverbe	C2						bravely, valiantly	bravement | courageusement	lâchement	
@@ -19216,7 +19216,7 @@ lx-vendeur-noun	vendeur	nom	A1	mf	vendeuse				salesperson, shop assistant | sell
 lx-vendre-verb	vendre	verbe	A1						to sell | to sell out (betray)		acheter	
 lx-vendredi-noun	vendredi	nom	A1	m					Friday			
 lx-vendu-adj	vendu	adjectif	C1		vendue				sold | (pejorative) corrupt, sold out			
-lx-vendu-noun	vendu	nom	B2	mf	vendue				sellout, traitor	traître		
+lx-vendu-noun	vendu	nom	C1	mf	vendue				sellout, traitor	traître		
 lx-veneneux-adj	vénéneux	adjectif	C1		vénéneuse				poisonous (of plants, mushrooms)	toxique	comestible	
 lx-venerable-adj	vénérable	adjectif	C2						venerable			
 lx-veneration-noun	vénération	nom	C2	f					veneration, reverence		mépris	

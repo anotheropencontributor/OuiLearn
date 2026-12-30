@@ -2,6 +2,22 @@
 
 This guide is for people who teach French. It says what OuiLearn can add to a class, how to plan a routine for one week or a whole course, and what to send your students.
 
+## If you have ten minutes
+
+1. [Install OuiLearn](#installing-it) on your own device. In setup, choose the level you teach. The app's suggestions and its ready-made routines go by it.
+2. On Today, open your routine and choose **Change**. **My routines** has some ready to use for that level, such as **Verbs every day** and **Three texts a week**. Choose one, then **Use this routine**. To [make one yourself](#a-routine-for-one-week), choose **New routine** and add two or three steps.
+3. To send it, choose **Share this routine**. The message has the steps in words, a link to install the app, and a code that students paste.
+4. Send that message to your class with a few lines of your own. These have what the app can't know. Change the level, the kind of French, and the last sentence to suit your class:
+
+```
+We'll use OuiLearn, a free app, to practise between classes. How to install it and add our routine:
+https://github.com/anotheropencontributor/OuiLearn/blob/main/docs/STUDENTS.md
+In setup, choose A2, Québec French, and Light. Then copy the whole message below into the app.
+It isn't homework, but ten minutes a day will help. If you only have an iPhone or iPad, tell me, since the app isn't available there.
+```
+
+Nothing comes back to you: [you can't see who did what](#what-comes-back-to-you). The rest of this guide is there for when you need it.
+
 ## Contents
 
 1. [What OuiLearn is](#what-ouilearn-is)
@@ -49,7 +65,15 @@ It isn't a way to assess anyone. It has no class list, and it doesn't correct fr
 
 [INSTALL.md](INSTALL.md) has the steps for each one, also [in French](INSTALL.fr.md). On school computers, ask the people who look after them first. On Windows, the portable version runs without being installed.
 
-Routines and texts that you send need OuiLearn 2.0.0 or later. **About OuiLearn**, in Settings, shows which version a device has.
+**About OuiLearn**, in Settings, shows which version a device has. What you send needs this one or later:
+
+| What you send | Version |
+| --- | --- |
+| Routines and texts | 2.0.0 |
+| A list of words, or a routine with a holiday | 2.1.0 |
+| A routine with **Small words**, a text about culture, or the topics **Countries and nationalities** and **Places in France and Québec** | 2.3.0 |
+
+An earlier version keeps the rest of a routine and leaves out the steps it doesn't have. In a routine in weeks it names them as lines it can't use, and **Leave them out** goes on without them. Updating doesn't bring them back, so a student has to update and then paste the message again. The message says so itself when one of its steps needs a newer version.
 
 Before you plan homework around the app, ask who in the class has only an iPhone.
 
@@ -58,10 +82,38 @@ Before you plan homework around the app, ask who in the class has only an iPhone
 Every lesson, text, and exercise is open from the start, whatever level a student picked. The app's own suggestions go by that level, so they may not follow the order of your course. A routine can name the lessons you want.
 
 - **Grammar**, in Browse, lists points of grammar from all levels. Each has a page with the lessons that teach it and, where there are any, common mistakes, practice, and sentences from the texts. Tenses have their French names.
-- The search at the top of Learn and Browse finds lessons, texts, authors, and grammar as well as words. It takes "object pronouns" as well as "COD" or "imparfait".
+- The search at the top of Learn and Browse finds lessons, texts, authors, and grammar as well as words. It takes "object pronouns" as well as "COD" or "imparfait". So does the list you choose a lesson from in a routine, which has the point of grammar under each title.
 - **Topics** has word lists such as health, travel, and texting. Each can be practised on its own.
-- **Small words** has 1,700+ questions in 16 groups: en or au with countries, du or de, y or en, qui or que, the order of pronouns, and others. Each answer says why it is right. A student can practise one group or mix several.
+- **Small words** has 1,700+ questions in 16 groups: en or au with countries, du or de, y or en, qui or que, the order of pronouns, and others. Each answer says why it is right. A student can practise one group or mix several. The table below has the groups that go with a lesson.
 - **Conjugation** asks only the tenses that are picked. The practice for expressions, constructions, and linking words can be set to any levels.
+
+### Lessons that go with small words
+
+A lesson explains a point, and its group of small words then drills it for a week or two. The two make a good pair of steps in a routine.
+
+| You teach | Lesson | Group in Small words |
+| --- | --- | --- |
+| En, au, aux with countries (prépositions devant les pays) | **Introduce yourself** (A1) | **En or au** |
+| Du, de la, des (articles) | **A, the, and some** (A1) | **Du or de** |
+| Au, du, aux (articles contractés) | **Au, du, aux** (A1) | **En or au**, **From a country** |
+| Quel, quelle (interrogation) | **Ask questions** (A1) | **Quel, quelle** |
+| Ce, cet, cette (adjectifs démonstratifs) | **This, that, these, those** (A1) | **Ce, cet, cette** |
+| Reflexive verbs (verbes pronominaux) | **Describe your day** (A2) | **Me, te, se** |
+| Le, la, les (pronoms COD) | **Use le, la, and les** (A2) | **Le or lui** |
+| Lui, leur (pronoms COI) | **Make a phone call** (A2) | **Le or lui** |
+| Y and en | **Use y and en** (A2) | **Y or en** |
+| Two pronouns together (ordre des pronoms) | **Put two pronouns together** (B1) | **Order of pronouns** |
+| Verbs with à or de | **Start to, try to: verbs with à or de** (A2) | **À or de** |
+| Qui, que, où (pronoms relatifs) | **Link ideas with qui, que, and où** (A2) | **Qui or que** |
+| Dont, lequel (pronoms relatifs) | **Use dont and lequel** (B1) | **Qui or que**, **Lequel** |
+| Bien, mieux, meilleur (adverbes, comparatif) | **Say how: bien, vite, lentement** (A2), **Compare things** (A2) | **Bon or bien** |
+| Tout, toute, tous, toutes | **All, every, everything** (A2) | **Tout, tous, toutes** |
+| Depuis, il y a, pendant, dans, en | **How long: depuis, il y a, pendant, en, dans** (A2) | **Dans or en** |
+| C'est or il est | **C'est or il est?** (A2) | **Ce, cet, cette** |
+| Lequel and celui | **Which one? This one** (B1) | **Lequel**, **Ce, cet, cette** |
+| Ce qui, ce que (interrogation indirecte) | **Asking indirectly** (B1) | **Ce qui or ce que** |
+
+The groups follow the levels too. On its first page, **Small words** ticks the ones that suit a student's level, and **Or one group** lists them all.
 
 In texts, the English stays hidden until a student asks for it. Lessons show it under each French sentence, unless the student turns off **English under lesson sentences** in Settings. Each text has questions, a glossary, and a note about where it comes from, and the app can read it aloud.
 
@@ -71,22 +123,24 @@ In texts, the English stays hidden until a student asks for it. Lessons show it 
 
 A routine is a plan for the week. Each step says what to practise, how much, and on which days. A step can be flashcards, one tense, one group of small words, one topic, one lesson, or one text, among others. A routine can hold up to 12 steps, but three or four are enough beside homework.
 
+If your class has other homework, keep the amounts low. A new step starts on every day, at an amount meant for someone learning alone, so choose two or three days. For verbs and small words the amount is right answers, not questions, and 5 is enough for a group that is new. Students set the number of new cards a day themselves: suggest **Light** in setup, which is 8.
+
 1. Open your routine from Today or Progress, and choose **Change**, then **New routine**. The one you had stays in **My routines**, which keeps up to 20.
-2. Choose **Add a step** for each thing you want. A lesson or a text can wait for a day, so it comes up on the Thursday you want it read.
+2. Choose **Add a step** for each thing you want. A lesson or a text can wait for a day, so it comes up on the Thursday you want it read. **Open the lesson** and **Open the text** let you look at it first.
 3. To name the routine, choose **Rename** in the menu at the top (⋮).
 4. Choose **Share this routine**, and send the message the way you usually write to your students. On a computer, choose **Copy the message** first.
 
 <img src="images/guides/routine-phone.png" width="300" alt="A routine named Before the quiz on a phone, with four steps: flashcards every day, the passé composé on three days, a lesson, and a text from Thursday">
 
-The message lists the steps in plain words, with a code at its end. The code holds the routine, so changing the words doesn't change it. Share it again after a change. It has none of your own progress, goals, or notes in it.
+The message lists the steps in plain words, with a code at its end. The code holds the routine, so changing the words doesn't change it. It has none of your own progress, goals, or notes in it.
+
+After a change, share it again under the same name. When a student uses the new message, it takes the place of the routine with that name, unless they choose **Keep both**. A plan that changes every week is less work as [a routine in weeks](#routines-from-your-course-outline), which students paste once.
 
 ### One group of small words for a week
 
-Suppose the class has just met « y » and « en ». Choose **Add a step**, then **Small words**, and pick the group **Y or en**. Set 10 right answers, on Monday, Wednesday, and Friday. With the flashcards and one short text, that is a full week beside homework.
+Suppose the class has just met « y » and « en ». Choose **Add a step**, then **Small words**, and pick the group **Y or en**. Set 5 right answers while it is new, on Monday, Wednesday, and Friday. With the flashcards and one short text, that is a full week beside homework.
 
-The step opens the trainer on that group alone, and leaves whatever groups the student had ticked as they were. Ten questions take a few minutes. Below B1 students pick the word from a list, and from B1 they type it, unless they chose otherwise. The next week, change the group to **Order of pronouns** and share the routine again.
-
-A step for small words needs OuiLearn 2.3.0 or later. An earlier version leaves it out and keeps the rest.
+The step opens the trainer on that group alone, and leaves whatever groups the student had ticked as they were. Five right answers take a few minutes, since only those right on the first try count. Below B1 students pick the word from a list, and from B1 they type it, unless they chose otherwise. The next week, change the group to **Order of pronouns** and share the routine again.
 
 ## Routines from your course outline
 
@@ -143,7 +197,7 @@ A routine with no errors is one the app can read. That doesn't make it right for
 - the right dates, with holidays left empty
 - little or nothing new in an exam week
 
-To change a step, open it. You can pick another lesson, text, topic, or tense, change the days or the amount, or remove the step. **Add a step** is under the others. Your changes are saved as you make them.
+To change a step, open it. You can look at its lesson or text, pick another lesson, text, topic, or tense, change the days or the amount, or remove the step. **Add a step** is under the others. Your changes are saved as you make them.
 
 ![Week 3 of a course on a computer, with the weeks on the left, the steps of week 3 in the middle, and the tense, the amount, and the days of one step on the right](images/guides/change-a-step-computer.png)
 
@@ -155,11 +209,12 @@ Open the routine and choose **Share this routine** at the top. The message has y
 
 | What happens | What to do |
 | --- | --- |
-| A new week starts | Today says so. Students open their routine there and choose **Use week 4**. The steps of the week before then leave their list, done or not, and they can go back to that week in **My routines** |
+| A new week starts | Today says so, with a button such as **Use week 4**. Nothing changes until a student chooses it. The steps of the week before then leave their list, done or not. The list of weeks shows how many lessons and texts are left in each earlier week, and they can go back to it |
 | You change a week | Change it in **My routines**, and choose **Share this week** in the menu (⋮). When students paste it, it replaces that week and leaves the others. Keep the routine's name the same, since the app goes by it |
-| The class falls behind | Tell students which week to use. Nothing changes until they choose it |
+| The class falls behind | Tell students which week to use. If it stays a week behind, ask the assistant for the same routine with the later dates, and send it under the same name. Its weeks replace the ones students have |
+| The last week is over | Today says so, and its steps go on until a student changes the routine |
 | A student joins late | Send the same message |
-| You want something lighter for a Friday | Add **Any texts about culture** to the routine. Each student gets a short piece at their level about life in France or Québec. To discuss one in class, choose it by name with **One text** |
+| You want something lighter for a Friday | Add **Any texts about culture** to the routine. Each student gets a short piece at their level about life in France or Québec. To discuss one in class, choose it by name with **One text**. Search the list for "culture" to find them |
 | A student has two courses | They use the routine of one, and add the most important steps of the other to it. One routine is in use at a time |
 | There is a holiday | Leave the week without steps, and give it its date. One line is enough for a holiday of several weeks, which lasts until the date of the next line. Its days are rest days: they neither break nor add to the days in a row that a student has done the routine, and reminders of the routine stay quiet. This needs OuiLearn 2.1.0 or later |
 | A week turns out to be off after it has begun | Take its steps out and share the week again. It counts as off from the day a student pastes it, and a day missed before that stays missed |
@@ -190,7 +245,7 @@ An AI assistant can add an English translation, or write a short text around the
 
 ## Sending a list of words
 
-Students can turn the vocabulary of a unit into cards. Send them the words in a message, one to a line, with the English after an equals sign:
+Students can turn the vocabulary of a unit into cards. Send them the words in a message of their own, one to a line, with the English after an equals sign:
 
 ```
 une valise = suitcase
@@ -198,7 +253,7 @@ le guichet = ticket office
 rater le train = to miss the train
 ```
 
-Two columns copied from a spreadsheet, French and then English, work too, and so does a CSV file. A list can have up to 500 words.
+Two columns copied from a spreadsheet, French and then English, work too, and so does a CSV file. A list can have up to 500 words. If you write a line above the words, end it with a colon, and the app skips it.
 
 In Browse, students choose **Add a card**, then **Make cards from a list**, and paste the message. Most words have a card in OuiLearn already, with a gender and examples, and the student gets that one. The others become cards of their own, with your English. The words come before other new words, at the number of new cards a day each student has set.
 
@@ -234,8 +289,9 @@ If you find a mistake, use the report button on the card, lesson, or text, or [o
 
 ## What to send your students
 
-Send [the students' guide](STUDENTS.md), which is one page, together with the message for your routine. Ask them to finish setup before they add the routine. Tell them three things the guide can't know:
+Send [the students' guide](STUDENTS.md), which is one page, together with the message for your routine. [If you have ten minutes](#if-you-have-ten-minutes) has a message to copy. Ask students to finish setup before they add the routine. Tell them four things the guide can't know:
 
 - the level to choose at setup
 - whether to choose France or Québec French
+- the pace, such as **Light** for a class with other homework
 - whether the routine is homework or a suggestion

@@ -83,13 +83,13 @@ internal actual fun rememberDatePattern(style: DateStyle): (LocalDate) -> String
 }
 
 @Composable
-actual fun is24HourClock(): Boolean = remember {
+internal actual fun deviceIs24HourClock(): Boolean = remember {
     // The device's own clock setting: a 12-hour clock puts an AM or PM marker in the hour template.
     NSDateFormatter.dateFormatFromTemplate("j", 0uL, NSLocale.currentLocale)?.contains('a') != true
 }
 
 @Composable
-actual fun rememberTimeFormatter(is24Hour: Boolean): (minutes: Int) -> String {
+internal actual fun rememberTimePattern(is24Hour: Boolean): (minutes: Int) -> String {
     val locale = locale()
     return remember(is24Hour, locale) {
         val formatter = NSDateFormatter()

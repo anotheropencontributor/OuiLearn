@@ -71,10 +71,10 @@ internal fun javaFormatter(style: DateStyle, locale: Locale): (LocalDate) -> Str
 }
 
 @Composable
-actual fun is24HourClock(): Boolean = DateFormat.is24HourFormat(LocalContext.current)
+internal actual fun deviceIs24HourClock(): Boolean = DateFormat.is24HourFormat(LocalContext.current)
 
 @Composable
-actual fun rememberTimeFormatter(is24Hour: Boolean): (minutes: Int) -> String {
+internal actual fun rememberTimePattern(is24Hour: Boolean): (minutes: Int) -> String {
     val locale = locale()
     return remember(is24Hour, locale) {
         // Android's own pattern for the locale, so the clock follows the 24-hour setting rather

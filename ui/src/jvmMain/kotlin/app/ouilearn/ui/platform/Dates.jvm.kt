@@ -82,7 +82,7 @@ private fun dayMonthPattern(locale: Locale, month: String = "MMM"): String {
  * interface language, so the region is the one Java found at start, left in the system properties.
  */
 @Composable
-actual fun is24HourClock(): Boolean {
+internal actual fun deviceIs24HourClock(): Boolean {
     val region = remember { !usesTwelveHourClock(systemFormatLocale()) }
     return SystemClock.twentyFourHour ?: region
 }
@@ -93,7 +93,7 @@ object SystemClock {
 }
 
 @Composable
-actual fun rememberTimeFormatter(is24Hour: Boolean): (minutes: Int) -> String {
+internal actual fun rememberTimePattern(is24Hour: Boolean): (minutes: Int) -> String {
     val locale = locale()
     return remember(is24Hour, locale) {
         val format = DateTimeFormatter.ofPattern(timePattern(locale, is24Hour), locale)

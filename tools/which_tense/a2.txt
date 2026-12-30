@@ -1,0 +1,244 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Written for OuiLearn and licensed CC BY-SA 4.0, like the decks it goes into (docs/LICENSING.md).
+
+@ imparfait-passe-compose-a2-01
+Hier matin, il {faire | =imp faisait | ~pc a fait | -pres fait | scene} beau et le ciel {être | =imp était | ~pc a été | -pres est | scene} tout bleu. {Je prendre | =pc J’ai pris | -imp Je prenais | happened} mon vélo et {je aller | =pc je suis allé | -imp j’allais | then} au marché. J’ai rempli mon panier de cerises.
+= Yesterday morning, the weather was lovely and the sky was completely blue. I took my bike and went to the market. I filled my basket with cherries.
+
+@ imparfait-passe-compose-a2-02
+Quand {je être | =imp j’étais | -pc j’ai été | state} petite, nous {habiter | =imp habitions | ~pc avons habité | -pres habitons | scene} à la campagne. Tous les soirs, mon grand-père {raconter | =imp racontait | -pc a raconté | habit | tous les soirs} une histoire. Un soir, il {oublier | =pc a oublié | -imp oubliait | once | un soir} la fin, et tout le monde {rire | =pc a ri | ~imp riait | -pres rit | then}.
+= When I was little, we lived in the country. Every evening, my grandfather would tell a story. One evening, he forgot the end, and everyone laughed.
+
+@ imparfait-passe-compose-a2-03
+{Je dormir | =imp Je dormais | -pc J’ai dormi | ongoing | quand} quand le téléphone {sonner | =pc a sonné | -imp sonnait | cut_in | quand}. Il {être | =imp était | -pc a été | scene} trois heures du matin. {Je répondre | =pc J’ai répondu | -imp Je répondais | then}, mais il {y avoir | =imp n’y avait | ~pc n’y a eu | -fs n’y aura | scene} personne au bout du fil.
+= I was asleep when the phone rang. It was three in the morning. I answered, but there was nobody on the line.
+
+@ imparfait-passe-compose-a2-04
+Samedi, Clara {perdre | =pc a perdu | -imp perdait | happened | samedi} ses clés dans le parc. Elle {chercher | =pc a cherché | -imp cherchait | length | pendant une heure} pendant une heure. Enfin, un petit garçon {trouver | =pc a trouvé | -imp trouvait | then | enfin} les clés sous un banc. Il {porter | =imp portait | -pc a porté | scene} un pull rouge et il {avoir | =imp avait | ~pc a eu | -pres a | scene} l’air très fier.
+= On Saturday, Clara lost her keys in the park. She looked for an hour. At last, a little boy found the keys under a bench. He was wearing a red jumper and looked very proud.
+
+@ imparfait-passe-compose-a2-05
+L’été dernier, nous {visiter | =pc avons visité | ~imp visitions | -fs visiterons | happened | l’été dernier} l’île d’Orléans. Nous {rester | =pc sommes restés | -imp restions | length | trois jours} trois jours dans une petite auberge. La dame de l’auberge {faire | =imp faisait | ~pc a fait | -pres fait | habit | chaque matin} des crêpes chaque matin. Elles {être | =imp étaient | ~pc ont été | -fs seront | scene} délicieuses.
+= Last summer, we visited Île d’Orléans. We stayed three days in a little inn. The lady at the inn made pancakes every morning. They were delicious.
+
+@ imparfait-passe-compose-a2-06
+Avant, Hugo {fumer | =imp fumait | -pc a fumé | habit | avant} beaucoup. Il {acheter | =imp achetait | -pres achète | habit | toujours} toujours ses cigarettes au même bureau de tabac. Et puis, un jour, il {arrêter | =pc a arrêté | -imp arrêtait | once | un jour}. Il {jeter | =pc a jeté | -imp jetait | then} son dernier paquet dans la Seine.
+= Hugo used to smoke a lot. He always bought his cigarettes at the same tobacconist’s. And then, one day, he stopped. He threw his last packet into the Seine.
+
+@ imparfait-passe-compose-a2-07
+Dans le métro, une vieille dame {chercher | =imp cherchait | ~pc a cherché | -pres cherche | ongoing} une place. Personne {bouger | =imp ne bougeait | ~pc n’a bougé | -pres ne bouge | scene}. Soudain, un jeune homme {se lever | =pc s’est levé | -imp se levait | cut_in | soudain} et il {donner | =pc a donné | -imp donnait | then} sa place à la dame. Elle {dire | =pc a dit | ~imp disait | -fs dira | then} : « Merci, mon grand ! »
+= On the metro, an old lady was looking for a seat. Nobody was moving. Suddenly, a young man got up and gave the lady his seat. She said: “Thank you, dear!”
+
+@ imparfait-passe-compose-a2-08
+Hier soir, {je vouloir | =imp je voulais | ~pc j’ai voulu | -pres je veux | state} regarder un film, mais {je être | =imp j’étais | -pres je suis | state} trop fatigué. {Je éteindre | =pc J’ai éteint | -imp J’éteignais | happened} la télé et {je se coucher | =pc je me suis couché | -imp je me couchais | then} à neuf heures. Je n’ai même pas mangé !
+= Last night, I wanted to watch a film, but I was too tired. I turned off the TV and went to bed at nine. I didn’t even eat!
+
+@ imparfait-passe-compose-a2-09
+Nous {marcher | =imp marchions | -pc avons marché | ongoing | quand} dans la forêt quand nous {voir | =pc avons vu | -imp voyions | cut_in | quand} un orignal. Il {boire | =imp buvait | ~pc a bu | -pres boit | ongoing} tranquillement dans le lac. Il {lever | =pc a levé | -imp levait | then} la tête, puis il {partir | =pc est parti | -imp partait | then | puis} entre les arbres.
+= We were walking in the forest when we saw a moose. It was calmly drinking from the lake. It raised its head, then went off between the trees.
+
+@ imparfait-passe-compose-a2-10
+En 2015, {je travailler | =imp je travaillais | ~pc j’ai travaillé | -pres je travaille | scene} dans une boulangerie à Lille. {Je commencer | =imp Je commençais | ~pc J’ai commencé | -pres Je commence | habit | tous les jours} à cinq heures tous les jours. Un matin, {je rencontrer | =pc j’ai rencontré | -imp je rencontrais | once | un matin} Sophie : elle {attendre | =imp attendait | ~pc a attendu | -pres attend | ongoing} devant la porte, sous la pluie. Elle est devenue ma femme !
+= In 2015, I was working in a bakery in Lille. I started at five every day. One morning, I met Sophie: she was waiting outside the door, in the rain. She became my wife!
+
+@ imparfait-passe-compose-a2-11
+Le chien {dormir | =imp dormait | ~pc a dormi | -pres dort | scene} devant la cheminée. Dehors, il {neiger | =imp neigeait | ~pc a neigé | -pres neige | scene}. Tout à coup, on {entendre | =pc a entendu | -fs entendra | cut_in | tout à coup} un grand bruit dans le jardin. Le chien {courir | =pc a couru | ~imp courait | -pres court | then} vers la porte. {être | =imp C’était | -pc Ç’a été | scene} seulement le voisin avec sa pelle.
+= The dog was sleeping in front of the fireplace. Outside, it was snowing. All of a sudden, we heard a loud noise in the garden. The dog ran to the door. It was only the neighbour with his shovel.
+
+@ imparfait-passe-compose-a2-12
+{Je aller | =pc Je suis allé | -imp J’allais | times | trois fois} trois fois à Rome dans ma vie. La première fois, {je avoir | =imp j’avais | -pc j’ai eu | age} dix-huit ans et {je voyager | =imp je voyageais | ~pc j’ai voyagé | -pres je voyage | scene} avec un sac à dos. La dernière fois, {je dormir | =pc j’ai dormi | -imp je dormais | length} deux nuits dans un hôtel chic.
+= I’ve been to Rome three times in my life. The first time, I was eighteen and I was travelling with a backpack. The last time, I slept two nights in a smart hotel.
+
+@ imparfait-passe-compose-a2-13
+Marie et Paul {dîner | =imp dînaient | ~pc ont dîné | -pres dînent | scene}, et pendant que Marie {parler | =imp parlait | -pres parle | at_once | pendant que}, Paul {regarder | =imp regardait | ~pc a regardé | -pres regarde | at_once} son téléphone. Alors elle {se lever | =pc s’est levée | -imp se levait | then | alors} et elle {prendre | =pc a pris | -imp prenait | then} le téléphone. Paul n’a rien dit.
+= Marie and Paul were having dinner, and while Marie was talking, Paul was looking at his phone. So she stood up and took the phone. Paul said nothing.
+
+@ imparfait-passe-compose-a2-14
+Au Moyen Âge, les gens {laver | =imp lavaient | -fs laveront | habit} leurs vêtements à la rivière. Ils {ne pas avoir | =imp n’avaient pas | -pc n’ont pas eu | scene} d’eau à la maison. Notre lavoir date de 1850. Un jour, la ville {acheter | =pc a acheté | -imp achetait | once | un jour} des machines, et le lendemain, le lavoir {fermer | =pc a fermé | ~imp:narr fermait | -pr vient de fermer | then | le lendemain}.
+= In the Middle Ages, people washed their clothes in the river. They had no water at home. Our wash house dates from 1850. Then one day, the town bought machines, and the next day, the wash house closed.
+
+@ imparfait-passe-compose-a2-15
+D’habitude, mon père {conduire | =imp conduisait | -pc a conduit | habit | d’habitude} lentement. Mais ce jour-là, nous {être | =imp étions | ~pc avons été | -pres sommes | scene} en retard, et il {rouler | =imp roulait | ~pc a roulé | -pres roule | scene} très vite. Un policier {arrêter | =pc a arrêté | -imp arrêtait | happened} la voiture. Mon père a payé deux cents dollars.
+= Usually, my father drove slowly. But that day, we were late, and he was driving very fast. A police officer stopped the car. My father paid two hundred dollars.
+
+@@ imparfait-passe-compose-a2-16
+a: imp | Quand Léa est arrivée, on mangeait. | You were already eating when Léa came. | Vous étiez déjà à table quand Léa est arrivée.
+b: pc | Quand Léa est arrivée, on a mangé. | Léa came, and then you ate. | Léa est arrivée, et ensuite vous avez mangé.
+
+@@ imparfait-passe-compose-a2-17
+a: imp | Le samedi, je jouais au tennis. | You used to play every Saturday. | Vous jouiez chaque samedi.
+b: pc | Samedi, j’ai joué au tennis. | You played once, last Saturday. | Vous avez joué une fois, samedi dernier.
+
+@@ imparfait-passe-compose-a2-18
+a: imp | Quand il est sorti, il pleuvait. | The rain was already falling when he went out. | La pluie tombait déjà quand il est sorti.
+b: pc | Quand il est sorti, il s’est mis à pleuvoir. | He went out, and the rain came after. | Il est sorti, et la pluie est venue après.
+
+@ imparfait-passe-compose-a2-19
+{Je ne pas aimer | =imp Je n’aimais pas | -pc Je n’ai pas aimé | state | avant} le poisson, avant. À la cantine, {je donner | =imp je donnais | ~pc j’ai donné | -pres je donne | habit | chaque vendredi} le mien à Samuel chaque vendredi. Et puis, en Bretagne, {je goûter | =pc j’ai goûté | -imp je goûtais | happened} une sole au beurre. {Je finir | =pc J’ai fini | -imp Je finissais | then} l’assiette en cinq minutes !
+= I didn’t like fish before. At the canteen, I used to give mine to Samuel every Friday. And then, in Brittany, I tasted a sole in butter. I finished the plate in five minutes!
+
+@ depuis-a2-01
+{Je vivre | =pres Je vis | -pc J’ai vécu | -imp Je vivais | since | depuis} à Trois-Rivières depuis deux ans. {Je arriver | =pc Je suis arrivé | -pres J’arrive | -fs J’arriverai | ago | il y a deux ans} ici il y a deux ans, en plein hiver. Depuis, {je apprendre | =pres j’apprends | -imp j’apprenais | since | depuis} à patiner, et je tombe encore beaucoup !
+= I’ve lived in Trois-Rivières for two years. I arrived here two years ago, in the middle of winter. Since then, I’ve been learning to skate, and I still fall a lot!
+
+@ depuis-a2-02
+— Vous {attendre | =pres attendez | -pc avez attendu | -fp allez attendre | since | depuis} depuis longtemps ? — Non, {je être | =pres je suis | -pc j’ai été | -imp j’étais | since | depuis} là depuis cinq minutes. Le docteur {commencer | =pc a commencé | -pres commence | -fp va commencer | ago | il y a une heure} il y a une heure, et il est déjà en retard.
+= “Have you been waiting long?” “No, I’ve been here for five minutes. The doctor started an hour ago, and he’s already running late.”
+
+@ depuis-a2-03
+Mon frère {jouer | =pres joue | -pc a joué | -imp jouait | since | depuis} du piano depuis l’âge de six ans. Il {prendre | =pc a pris | -pres prend | length | pendant dix ans} des cours pendant dix ans, avec une prof très sévère. Maintenant, il {donner | =pres donne | -pc a donné | -imp donnait | true_now | maintenant} lui-même des cours.
+= My brother has played the piano since he was six. He took lessons for ten years, with a very strict teacher. Now, he gives lessons himself.
+
+@ depuis-a2-04
+{Je attendre | =imp J’attendais | -pres J’attends | -pc J’ai attendu | since_past | depuis} le bus depuis une demi-heure quand Malik {passer | =pc est passé | -pres passe | -imp passait | cut_in | quand} en voiture. Il m’a emmené au travail. Le soir, on m’a expliqué : le bus {être | =imp était | -pc a été | -fp va être | since_past | depuis} en panne depuis le matin.
+= I’d been waiting for the bus for half an hour when Malik drove past. He took me to work. In the evening, someone explained: the bus had been broken down since the morning.
+
+@ depuis-a2-05
+Lucie et Omar {se connaître | =pres se connaissent | -pc se sont connus | -fs se connaîtront | since | depuis} depuis l’école. Ils {se marier | =pc se sont mariés | -pres se marient | -fp vont se marier | ago | il y a trois ans} il y a trois ans, à Nantes. Ils {vivre | =pc ont vécu | -pres vivent | length | pendant un an} à Lyon pendant un an, et maintenant ils {avoir | =pres ont | -pc ont eu | -imp avaient | true_now | maintenant} une maison à Angers.
+= Lucie and Omar have known each other since school. They got married three years ago, in Nantes. They lived in Lyon for a year, and now they have a house in Angers.
+
+@ depuis-a2-06
+Ma grand-mère {avoir | =pres a | -pc a eu | -fp va avoir | since | depuis} ce téléphone depuis 2009. Elle {acheter | =pc a acheté | -pres achète | -fp va acheter | ago | il y a longtemps} le téléphone il y a longtemps, mais il {marcher | =pres marche | -imp marchait | true_now} encore très bien. Mes trois téléphones, eux, sont tous morts.
+= My grandmother has had this phone since 2009. She bought the phone a long time ago, but it still works very well. My three phones, on the other hand, are all dead.
+
+@ depuis-a2-07
+{Je ne pas voir | =pc Je n’ai pas vu | -fp Je ne vais pas voir | -imp Je ne voyais pas | since_not | depuis} Antoine depuis Noël. Il {travailler | =pres travaille | -pc a travaillé | -imp travaillait | true_now | maintenant} à Genève, maintenant. On {s’écrire | =pres s’écrit | ~pc s’est écrit | ~fp va s’écrire | -pr vient de s’écrire | habit_now | chaque semaine} chaque semaine, et il {venir | =fp va venir | -pc est venu | -imp venait | next | en mai prochain} en mai prochain.
+= I haven’t seen Antoine since Christmas. He works in Geneva now. We write to each other every week, and he’s going to come next May.
+
+@ depuis-a2-08
+Le magasin {être | =pres est | -fp va être | -pr vient d’être | since | depuis} fermé depuis lundi. Le patron {partir | =pc est parti | -pres part | -fp va partir | ago | il y a trois jours} en vacances il y a trois jours, sans rien dire. Avant, il {laisser | =imp laissait | -fp va laisser | habit | avant} toujours un mot sur la porte.
+= The shop has been closed since Monday. The owner left on holiday three days ago, without saying anything. Before, he always left a note on the door.
+
+@ depuis-a2-09
+Nous {habiter | =imp habitions | -pres habitons | -pc avons habité | since_past | depuis} à Dakar depuis un mois quand ma sœur {naître | =pc est née | -pres naît | -imp naissait | cut_in | quand}. Aujourd’hui, elle a trente ans et elle {parler | =pres parle | -fp va parler | -imp parlait | since | depuis} wolof depuis toujours. Moi, en quelques années, {je oublier | =pc j’ai oublié | -pres j’oublie | -fp je vais oublier | length | en quelques années} presque tout : je ne comprends plus rien.
+= We’d been living in Dakar for a month when my sister was born. Today, she’s thirty and she has always spoken Wolof. As for me, in a few years, I forgot almost everything: I can’t understand a word any more.
+
+@@ depuis-a2-10
+a: pres | Il travaille ici depuis un an. | He still works here now. | Il travaille encore ici maintenant.
+b: pc | Il a travaillé ici pendant un an. | He worked here once, and has left. | Il a travaillé ici, puis il est parti.
+
+@@ depuis-a2-11
+a: pres | Je suis à Paris depuis lundi. | You got there on Monday, and you’re still there. | Vous êtes arrivé lundi, et vous y êtes encore.
+b: pc | Je suis allé à Paris lundi. | You went on Monday, and it’s over. | Vous y êtes allé lundi, et c’est fini.
+
+@ depuis-a2-12
+Mon chat {dormir | =pres dort | -pc a dormi | -fp va dormir | since | depuis} sur mon ordinateur depuis midi. Je dois écrire à mon patron ! Ce matin aussi, il {dormir | =pc a dormi | -pres dort | -fp va dormir | length | pendant deux heures} pendant deux heures sur mes papiers.
+= My cat has been sleeping on my computer since noon. I have to write to my boss! This morning too, he slept for two hours on my papers.
+
+@ depuis-a2-13
+Il {pleuvoir | =pres pleut | -fs pleuvra | -fp va pleuvoir | since | depuis} depuis ce matin. Regarde le jardin : c’est un lac ! Hier aussi, il {pleuvoir | =pc a plu | -pres pleut | -fp va pleuvoir | length | toute la journée} toute la journée. Demain, il {faire | =fp va faire | -imp faisait | -pc a fait | next | demain} beau, enfin.
+= It’s been raining since this morning. Look at the garden: it’s a lake! Yesterday too, it rained all day. Tomorrow, it’s going to be fine, at last.
+
+@ depuis-a2-14
+Notre équipe {gagner | =pres gagne | -fp va gagner | since | depuis} depuis le début du match, 3 à 0. Le gardien {arrêter | =pc a déjà arrêté | -pres arrête déjà | -imp arrêtait déjà | times | cinq} cinq ballons. L’an dernier, contre la même équipe, nous {perdre | =pc avons perdu | -pres perdons | -fp allons perdre | happened | l’an dernier}.
+= Our team has been winning since the start of the match, 3-0. The goalkeeper has already stopped five balls. Last year, against the same team, we lost.
+
+@ etre-avoir-a2-01
+Dimanche, Zoé {se lever | =pce s’est levée | -pca a levé | etre_self} tard. Elle {boire | =pca a bu | -pce est bue | avoir_usual} un thé et elle {sortir | =pce est sortie | -pca a sorti | etre_move} dans le jardin. Son chien {suivre | =pca a suivi | -pce est suivi | avoir_usual} Zoé partout.
+= On Sunday, Zoé got up late. She had a cup of tea and went out into the garden. Her dog followed Zoé everywhere.
+
+@ etre-avoir-a2-02
+Nous {arriver | =pce sommes arrivés | -pca avons arrivé | etre_go} à l’hôtel à minuit. Nous {monter | =pca avons monté | -pce sommes montés | avoir_object | les valises} les valises au quatrième étage, sans ascenseur ! Mon mari {descendre | =pce est descendu | -pca a descendu | etre_move} pour chercher de l’eau, et il {tomber | =pce est tombé | -pca a tombé | etre_move} dans l’escalier.
+= We arrived at the hotel at midnight. We took the suitcases up to the fourth floor, with no lift! My husband went down to get some water, and he fell on the stairs.
+
+@ etre-avoir-a2-03
+Victor Hugo {naître | =pce est né | -pca a né | etre_life} à Besançon en 1802. Il {écrire | =pca a écrit | -pce est écrit | avoir_usual} Les Misérables. Il {vivre | =pca a vécu | -pce est vécu | avoir_usual} longtemps loin de la France, puis il {revenir | =pce est revenu | -pca a revenu | etre_go} à Paris, et il {mourir | =pce est mort | -pca a mort | etre_life} en 1885.
+= Victor Hugo was born in Besançon in 1802. He wrote Les Misérables. He lived a long time away from France, then he came back to Paris, and he died in 1885.
+
+@ etre-avoir-a2-04
+Hier, ma mère {sortir | =pca a sorti | -pce est sortie | avoir_object | la voiture} la voiture du garage, et le chat {sortir | =pce est sorti | -pca a sorti | etre_move} avec elle. Il {courir | =pca a couru | -pce est couru | avoir_go} dans la rue. Nous {passer | =pca avons passé | -pce sommes passés | avoir_object | deux heures} deux heures à l’appeler. Il {rentrer | =pce est rentré | -pca a rentré | etre_move} tout seul, pour manger.
+= Yesterday, my mother got the car out of the garage, and the cat went out with her. It ran into the street. We spent two hours calling it. It came home by itself, to eat.
+
+@ etre-avoir-a2-05
+Les garçons {se laver | =pce se sont lavés | -pca ont lavé | etre_self}, puis ils {mettre | =pca ont mis | -pce sont mis | avoir_usual} leurs pyjamas. À huit heures, ils {monter | =pce sont montés | -pca ont monté | etre_move} dans leur chambre. Leur père {lire | =pca a lu | -pce est lu | avoir_usual} une histoire, et il {s’endormir | =pce s’est endormi | -pca a endormi | etre_self} avant eux.
+= The boys washed, then they put on their pyjamas. At eight o’clock, they went up to their room. Their father read a story, and he fell asleep before them.
+
+@ etre-avoir-a2-06
+Marie {partir | =pce est partie | -pca a parti | etre_go} de Québec à sept heures. Elle {rouler | =pca a roulé | -pce est roulée | avoir_go} jusqu’à Tadoussac. Là, elle {prendre | =pca a pris | -pce est prise | avoir_usual} un bateau et elle {voir | =pca a vu | -pce est vue | avoir_usual} des baleines. Elle {rester | =pce est restée | -pca a resté | etre_life} trois heures sur l’eau, et elle {rentrer | =pce est rentrée | -pca a rentré | etre_move} gelée.
+= Marie left Québec City at seven. She drove as far as Tadoussac. There, she took a boat and saw some whales. She stayed on the water for three hours, and came home frozen.
+
+@ etre-avoir-a2-07
+Il {commencer | =pca a commencé | -pce est commencé | avoir_usual} à pleuvoir. {Je rentrer | =pca J’ai rentré | -pce Je suis rentré | avoir_object | le linge} le linge et {je fermer | =pca j’ai fermé | -pce je suis fermé | avoir_usual} les fenêtres. Mes enfants {aller | =pce sont allés | -pca ont allé | etre_go} jouer sous la pluie. Ils {revenir | =pce sont revenus | -pca ont revenu | etre_go} couverts de boue.
+= It started to rain. I brought the washing in and closed the windows. My children went to play in the rain. They came back covered in mud.
+
+@ etre-avoir-a2-08
+Mon oncle {devenir | =pce est devenu | -pca a devenu | etre_life} boulanger à quarante ans. Avant, il {travailler | =pca a travaillé | -pce est travaillé | avoir_usual} vingt ans dans une banque. Un matin, il {descendre | =pce est descendu | -pca a descendu | etre_move} acheter du pain, et il {parler | =pca a parlé | -pce est parlé | avoir_usual} avec le boulanger. Il {ne jamais retourner | =pce n’est jamais retourné | -pca n’a jamais retourné | etre_move} à la banque.
+= My uncle became a baker at forty. Before that, he worked in a bank for twenty years. One morning, he went down to buy some bread, and he talked with the baker. He never went back to the bank.
+
+@ etre-avoir-a2-09
+— Tu {passer | =pca as passé | -pce es passé | avoir_object | de bonnes vacances} de bonnes vacances ? — Oui ! Nous {aller | =pce sommes allés | -pca avons allé | etre_go} en Corse. {Je nager | =pca J’ai nagé | -pce Je suis nagé | avoir_go} tous les jours. Et mes amis {venir | =pce sont venus | -pca ont venu | etre_go} aussi. — Et tu {se reposer | =pce t’es reposé | -pca as reposé | etre_self} ? — Pas du tout !
+= “Did you have a good holiday?” “Yes! We went to Corsica. I swam every day. And my friends came too.” “And did you rest?” “Not at all!”
+
+@@ etre-avoir-a2-10
+a: pce | Elle est sortie. | She went out. | Elle est allée dehors.
+b: pca | Elle l’a sorti. | She took it out. | Elle a mis quelque chose dehors.
+
+@ futur-proche-simple-a2-01
+— Attention, le vase est au bord de la table ! Il {tomber | =fp va tomber | -fs tombera | -pc est tombé | about_to}. Vite, attrape-le ! Trop tard… — Ce n’est pas grave. {Je ramasser | =fp Je vais ramasser | ~fs Je ramasserai | -pc J’ai ramassé | right_now} les morceaux tout de suite, et demain, {je acheter | =fp je vais acheter | ~fs j’achèterai | -pc j’ai acheté | plan | demain} un vase en plastique.
+= “Careful, the vase is on the edge of the table! It’s going to fall. Quick, catch it! Too late…” “It doesn’t matter. I’ll pick up the pieces right away, and tomorrow, I’ll buy a plastic vase.”
+
+@ futur-proche-simple-a2-02
+— Allô, maman ? On est à la gare, le train arrive ! On {monter | =fp va monter | -fs montera | -pc est monté | right_now}. {Je appeler | =fs J’appellerai | ~fp Je vais appeler | -pc J’ai appelé | promise | ce soir} ce soir, promis. — D’accord. Quand tu seras grande, tu {comprendre | =fs comprendras | -pc as compris | -pres comprends | far} pourquoi je m’inquiète !
+= “Hello, Mum? We’re at the station, the train’s coming! We’re about to get on. I’ll call tonight, I promise.” “All right. When you’re grown up, you’ll understand why I worry!”
+
+@ futur-proche-simple-a2-03
+— {Je acheter | =fp Je vais acheter | -fs J’achèterai | -pc J’ai acheté | right_now} du pain, je mets mon manteau. Tu as besoin de quelque chose ? — Oui, du lait. Et prends le parapluie : regarde le ciel, il {pleuvoir | =fp va pleuvoir | -fs pleuvra | -pc a plu | about_to} !
+= “I’m going to buy some bread, I’m putting my coat on. Do you need anything?” “Yes, some milk. And take the umbrella: look at the sky, it’s going to rain!”
+
+@ futur-proche-simple-a2-04
+Voici la météo de demain. Le matin, il {neiger | =fs neigera | ~fp va neiger | -pc a neigé | forecast | demain} sur Montréal. L’après-midi, le soleil {revenir | =fs reviendra | ~fp va revenir | -pc est revenu | forecast}, mais il {faire | =fs fera | ~fp va faire | -pc a fait | forecast} très froid. Couvrez-vous bien !
+= Here’s tomorrow’s weather. In the morning, it’ll snow in Montréal. In the afternoon, the sun will come back, but it’ll be very cold. Wrap up warm!
+
+@ futur-proche-simple-a2-05
+Ma sœur est enceinte. Elle {avoir | =fp va avoir | ~fs aura | -pc a eu | plan} un bébé en juin ! Mes parents {être | =fp vont être | ~fs seront | -pc ont été | next} grands-parents. Et moi, {je apprendre | =fs j’apprendrai | ~fp je vais apprendre | -imp j’apprenais | promise} à changer une couche. Enfin, peut-être.
+= My sister is pregnant. She’s going to have a baby in June! My parents will be grandparents. And I’ll learn to change a nappy. Well, maybe.
+
+@ futur-proche-simple-a2-06
+Un jour, {je être | =fs je serai | ~fp je vais être | -pc j’ai été | far | un jour} pilote. {Je voir | =fs Je verrai | ~fp Je vais voir | -pc J’ai vu | far} le monde entier, du Pérou au Japon. Mais là, tout de suite, {je faire | =fp je vais faire | -fs je ferai | -pc j’ai fait | right_now | tout de suite} mes devoirs de maths, parce que papa me regarde.
+= One day, I’ll be a pilot. I’ll see the whole world, from Peru to Japan. But right now, I’m going to do my maths homework, because Dad’s looking at me.
+
+@ futur-proche-simple-a2-07
+— Chut ! La lumière s’éteint, les musiciens entrent. Le concert {commencer | =fp va commencer | -fs commencera | -imp commençait | about_to}. — Et après, on {rentrer | =fp va rentrer | ~fs rentrera | -pc est rentré | plan | après} en taxi ? — Non, on {marcher | =fp va marcher | ~fs marchera | -pc a marché | plan}. Il fait si doux ce soir !
+= “Shh! The lights are going out, the musicians are coming on. The concert’s about to start.” “And afterwards, are we going to take a taxi home?” “No, we’ll walk. It’s so mild tonight!”
+
+@ futur-proche-simple-a2-08
+— Prenez ce médicament, monsieur. Vous {prendre | =fs prendrez | ~fp allez prendre | -pc avez pris | order} un comprimé le matin et un le soir. Dans trois jours, vous {aller | =fs irez | ~fp allez aller | -pc êtes allé | forecast | dans trois jours} mieux. — Merci, docteur. {Je rentrer | =fp Je vais rentrer | -fs Je rentrerai | -pc Je suis rentré | right_now} chez moi maintenant, je tombe de fatigue.
+= “Take this medicine, sir. You’ll take one tablet in the morning and one in the evening. In three days, you’ll be better.” “Thank you, doctor. I’m going to go home now, I’m dead tired.”
+
+@ futur-proche-simple-a2-09
+— Tu es tout vert ! Tu {être | =fp vas être | ~pc as été | -fs seras | about_to} malade ? — Oui, arrête la voiture ! — D’accord, {je s’arrêter | =fp je vais m’arrêter | ~fs je m’arrêterai | -pc je me suis arrêté | right_now} là, devant l’église. La prochaine fois, nous {prendre | =fs prendrons | ~fp allons prendre | -pc avons pris | plan | la prochaine fois} le train.
+= “You look all green! Are you going to be sick?” “Yes, stop the car!” “OK, I’m going to stop there, in front of the church. Next time, we’ll take the train.”
+
+@@ futur-proche-simple-a2-10
+a: fp | Attends, je vais t’aider. | You’re about to help, right now. | Vous allez aider maintenant.
+b: fs | Demain, je t’aiderai. | You promise your help for later. | Vous promettez votre aide pour plus tard.
+
+@@ futur-proche-simple-a2-11
+a: fp | Attention, tu vas tomber ! | The danger is there now. | Le danger est là, maintenant.
+b: fs | Tu tomberas souvent au début. | It’s what to expect in the days to come. | C’est ce qui arrivera les premiers jours.
+
+@@ futur-proche-simple-a2-12
+a: fp | Elle va avoir un bébé. | She’s already pregnant. | Elle est déjà enceinte.
+b: fs | Un jour, elle aura un bébé. | It’s something for later, and nothing is certain yet. | C’est pour plus tard, et rien n’est encore sûr.
+
+@@ futur-proche-simple-a2-13
+a: fp | On va manger, viens ! | The meal is ready. | Le repas est prêt.
+b: fs | On mangera après le film. | The meal is for later. | Le repas est pour plus tard.
+
+@ futur-proche-simple-a2-14
+Les bagages sont dans la voiture, le chat est chez la voisine. Monte vite, nous {partir | =fp allons partir | -fs partirons | -imp partions | right_now} ! Ce soir, nous {dormir | =fp allons dormir | ~fs dormirons | -pc avons dormi | plan | ce soir} à Brest. Et dans une semaine, nous {connaître | =fs connaîtrons | ~fp allons connaître | -pc avons connu | forecast | dans une semaine} toutes les plages de Bretagne.
+= The luggage is in the car, the cat’s at the neighbour’s. Get in quick, we’re about to leave! Tonight, we’ll sleep in Brest. And in a week, we’ll know all the beaches in Brittany.
+
+@ futur-proche-simple-a2-15
+Donne-moi la main, on {traverser | =fp va traverser | -fs traversera | -pc a traversé | right_now}. Voilà. Cette rue est dangereuse. Dans deux ans, il {ne plus y avoir | =fs n’y aura plus | ~fp ne va plus y avoir | -pc n’y a plus eu | forecast | dans deux ans} de voitures ici, seulement des vélos. Le maire l’a dit !
+= Give me your hand, we’re going to cross. There. This street is dangerous. In two years, there won’t be any more cars here, only bikes. The mayor said so!
+
+@ futur-proche-simple-a2-16
+— Qu’est-ce que tu {faire | =fp vas faire | -fs feras | right_now}, là, avec cette échelle ? — L’ampoule est cassée. {Je changer | =fp Je vais changer | -fs Je changerai | -pc J’ai changé | right_now} ça. Tiens l’échelle, s’il te plaît, elle bouge. {Je tomber | =fp Je vais tomber | -fs Je tomberai | -pc Je suis tombé | about_to} ! — Descends ! Nous {appeler | =fp allons appeler | ~fs appellerons | -imp appelions | plan} quelqu’un. Et l’an prochain, nous {acheter | =fs achèterons | ~fp allons acheter | -pc avons acheté | plan | l’an prochain} une vraie échelle.
+= “What are you going to do with that ladder?” “The bulb’s gone. I’m going to change it. Hold the ladder, please, it’s moving. I’m going to fall!” “Come down! We’ll call someone. And next year, we’ll buy a proper ladder.”
+
+@ futur-proche-simple-a2-17
+Regarde, le bébé {pleurer | =fp va pleurer | -fs pleurera | -pc a pleuré | about_to} : il fait déjà la grimace. Donne-lui son ours, il {se calmer | =fp va se calmer | ~fs se calmera | -pc s’est calmé | next}. 
+= Look, the baby’s going to cry: he’s already pulling a face. Give him his bear, he’ll calm down.

@@ -1,0 +1,142 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Written for OuiLearn and licensed CC BY-SA 4.0, like the decks it goes into (docs/LICENSING.md).
+
+key	en	fr
+just	It happened a very short time ago. Venir de with the infinitif says so: the passé récent.	C’est arrivé il y a très peu de temps. On le dit avec venir de et l’infinitif : le passé récent.
+next	It hasn’t happened yet, but it’s coming. Aller with the infinitif says so: the futur proche.	Ce n’est pas encore arrivé, mais ça va arriver. On le dit avec aller et l’infinitif : le futur proche.
+now_on	It’s happening at this moment, so it takes the présent. French doesn’t need a special form for “is doing”.	Cela se passe en ce moment : on met le présent.
+true_now	It’s true or going on now: the présent.	C’est vrai ou en cours maintenant : le présent.
+habit_now	It’s a habit in the present, or something that happens regularly: the présent.	C’est une habitude d’aujourd’hui, ou une chose qui revient : le présent.
+ago	It happened once and is over. « Il y a » with a length of time counts back from today, and takes the passé composé.	C’est arrivé, et c’est fini. « Il y a » et une durée comptent à partir d’aujourd’hui : on met le passé composé.
+happened	It’s a finished event, seen as a whole: the passé composé.	C’est un fait terminé, vu en entier : le passé composé.
+then	It’s the next thing that happened, and it moves the story on: the passé composé.	C’est l’événement suivant, qui fait avancer l’histoire : le passé composé.
+once	It happened on one occasion, at a moment the story names: the passé composé.	C’est arrivé une fois, à un moment donné : le passé composé.
+length	The story says how long it lasted, from start to finish. A length that’s over takes the passé composé.	L’histoire dit combien de temps cela a duré, du début à la fin. Une durée finie demande le passé composé.
+times	The story counts how many times, or how many. A total that’s over takes the passé composé.	L’histoire compte les fois ou les choses. Un total terminé demande le passé composé.
+change	Something changed at that point. A change is an event: the passé composé.	Quelque chose a changé à ce moment-là. Un changement est un événement : le passé composé.
+cut_in	One thing was going on when another cut in. What was going on takes the imparfait, and what cut in takes the passé composé.	Une action était en cours quand une autre l’a coupée. La première se met à l’imparfait, la seconde au passé composé.
+scene	It sets the scene: what there was, and what things were like. That’s the imparfait.	C’est le décor : ce qu’il y avait, et comment c’était. On met l’imparfait.
+ongoing	It was already going on at that moment, and we don’t see its start or its end: the imparfait.	C’était en cours à ce moment-là, sans qu’on voie le début ni la fin : l’imparfait.
+habit	It used to happen again and again: the imparfait.	Cela se répétait, c’était une habitude : l’imparfait.
+state	It’s how someone was, or what they felt, knew, or wanted at the time. That state takes the imparfait.	C’est un état : ce qu’on était, ce qu’on sentait, savait ou voulait alors. On met l’imparfait.
+age	Your age in a story about the past takes avoir in the imparfait.	L’âge, dans un récit au passé, se dit avec avoir à l’imparfait.
+at_once	Two things were going on side by side. What was in progress takes the imparfait.	Deux actions se déroulaient en même temps. Ce qui était en cours se met à l’imparfait.
+since	It started in the past and is still true. French uses the présent here, where English says “has been”.	Cela a commencé dans le passé et c’est encore vrai : on met le présent.
+since_past	It had started earlier and was still going on at that moment. French uses the imparfait here, where English says “had been”.	Cela avait commencé avant et durait encore à ce moment-là : on met l’imparfait.
+since_not	It’s about something that hasn’t happened in all that time. With a negative, « depuis » and « cela fait… que » can take a compound past.	On parle de ce qui n’est pas arrivé pendant tout ce temps. Avec une négation, « depuis » et « cela fait… que » peuvent aller avec un temps composé.
+told_before	What was said, known, or noticed was about something even earlier: the plus-que-parfait.	Ce qu’on a dit, su ou remarqué parlait d’un fait encore plus ancien : le plus-que-parfait.
+before	It had already happened before the moment the story is at. A step further back takes the plus-que-parfait.	C’était déjà arrivé avant le moment du récit. Pour remonter plus loin, on met le plus-que-parfait.
+before_habit	Each time, this came first and the habit followed. The first step takes the plus-que-parfait.	Chaque fois, ceci arrivait d’abord, puis venait l’habitude. La première étape se met au plus-que-parfait.
+if_only	« Si seulement » with the plus-que-parfait is a regret: it’s too late to change it.	« Si seulement » avec le plus-que-parfait exprime un regret : il est trop tard.
+etre_either	This verb goes with avoir or être. Avoir shows the event, and is more usual.	Ce verbe va avec avoir ou être. Avoir montre l’événement, et c’est le plus courant.
+said_imp	Someone said, thought, or knew something that was true at that same moment. After a verb in the past, that takes the imparfait.	On a dit, pensé ou su une chose vraie au même moment. Après un verbe au passé, on met l’imparfait.
+had_to	It was necessary, and it was done: devoir in the passé composé.	C’était nécessaire, et cela a été fait : devoir au passé composé.
+polite_imp	A past tense makes a request softer. It’s about now, but it sounds less direct.	Un temps du passé adoucit la demande. On parle bien de maintenant, mais de façon moins directe.
+etre_move	Verbs such as monter, descendre, sortir, and rentrer take être when nothing follows them directly.	Monter, descendre, sortir et rentrer, par exemple, se conjuguent avec être quand ils n’ont pas de complément direct.
+etre_self	A verb with se always takes être.	Un verbe avec se prend toujours être.
+etre_life	Naître, mourir, devenir, and rester take être.	Naître, mourir, devenir et rester se conjuguent avec être.
+avoir_object	With something directly after it, a verb such as monter, sortir, or passer takes avoir: you do it to that thing.	Avec un complément direct, un verbe comme monter, sortir ou passer prend avoir.
+avoir_usual	Most verbs take avoir, and this is one of them.	La plupart des verbes prennent avoir, et celui-ci aussi.
+avoir_go	It’s a verb of movement, but the verb itself says how you move, and not that you arrive. Those take avoir: marcher, courir, rouler.	C’est un verbe de mouvement, mais il dit comment on se déplace, et non qu’on arrive : marcher, courir et rouler prennent avoir.
+about_to	You can already see it coming. For something that starts from the present moment, use the futur proche.	On le voit déjà venir. Pour ce qui part du moment présent, on met le futur proche.
+right_now	You’ve decided, and you’re starting now. The futur proche ties it to this moment.	C’est décidé, et on s’y met. Le futur proche rattache l’action au moment présent.
+plan	It’s a plan for later. The futur simple and the futur proche both work for plans.	C’est un projet. Le futur simple et le futur proche conviennent tous les deux.
+promise	It’s a promise or an offer for later, which often takes the futur simple.	C’est une promesse ou une offre pour plus tard, souvent au futur simple.
+forecast	It says what the future will be like. That’s what the futur simple does, above all in writing.	On dit comment sera l’avenir. C’est le rôle du futur simple, surtout à l’écrit.
+far	It’s set at a point later on, cut off from the present moment: the futur simple.	On le place plus tard, sans lien avec le moment présent : le futur simple.
+order	The futur simple can give an instruction. It’s a little softer than the impératif.	Le futur simple peut donner une consigne. Il est un peu plus doux que l’impératif.
+saying	It’s a set phrase, and it’s nearly always in the futur simple.	C’est une expression figée, presque toujours au futur simple.
+quand_fut	It’s about the future, so the verb after « quand », « dès que », or « tant que » is in the future too. English uses the present here: “when I get there”.	On parle de l’avenir : après « quand », « dès que » ou « tant que », le verbe se met aussi au futur.
+quand_habit	It happens each time, so it’s a habit: both verbs are usually in the présent, after « quand » and after « chaque fois que ».	Cela se répète, c’est une habitude : les deux verbes sont le plus souvent au présent, après « quand » comme après « chaque fois que ».
+by_then	It’s how things will be at a point in the future: the futur simple.	C’est l’état des choses à un moment de l’avenir : le futur simple.
+fa_first	Of two things in the future, this one will be finished first: the futur antérieur.	De deux faits à venir, celui-ci sera terminé le premier : le futur antérieur.
+fa_by	By that point in the future, it will be over and done: the futur antérieur.	À ce moment de l’avenir, ce sera déjà fait : le futur antérieur.
+guess_fa	It’s a guess about something in the past. The futur antérieur can mean “must have”.	C’est une supposition sur un fait passé. Le futur antérieur peut vouloir dire « sans doute ».
+sum_up	The futur antérieur can look back and sum something up, as if from the end of the story.	Le futur antérieur peut servir à faire un bilan, comme si l’on regardait depuis la fin.
+fut_past	Seen from a moment in the past, it was still to come. The future seen from the past is the conditionnel.	Vu d’un moment du passé, c’était encore à venir. Le futur vu du passé, c’est le conditionnel.
+fut_now	The verb before it is about now, and this is still to come: the futur simple.	Le premier verbe parle de maintenant, et ceci est à venir : le futur simple.
+polite	The conditionnel makes a request or an offer polite.	Le conditionnel rend une demande ou une offre polie.
+advice	It’s advice. Devoir in the conditionnel means “should”.	C’est un conseil. Devoir au conditionnel est moins fort que « il faut ».
+dream	It’s something imagined, with a condition behind it, said or not: the conditionnel.	C’est une chose imaginée, avec une condition dite ou non : le conditionnel.
+news	It’s a report nobody has confirmed. The conditionnel keeps it at arm’s length. You’ll meet it in the news.	C’est une information non confirmée. Le conditionnel garde ses distances. On le trouve dans la presse.
+news_past	It’s a report about something already done, and nobody has confirmed it: the conditionnel passé.	C’est une information sur un fait passé, et elle n’est pas confirmée : le conditionnel passé.
+seemed	« On aurait dit » means it looked just like that. It’s the past of « on dirait ».	« On aurait dit » veut dire que cela y ressemblait. C’est le passé de « on dirait ».
+wish	It’s a wish that didn’t come true: the conditionnel passé.	C’est un souhait qui ne s’est pas réalisé : le conditionnel passé.
+si_real_if	It could well happen. After this « si », use the présent, never the future.	Cela peut très bien arriver. Après ce « si », on met le présent, jamais le futur.
+si_real_then	The « si » part is in the présent, so what follows from it is in the future.	La partie avec « si » est au présent : la suite se met au futur.
+si_unreal_if	It’s imagined, or not likely. After this « si », use the imparfait, never the conditionnel.	C’est imaginé, ou peu probable. Après ce « si », on met l’imparfait, jamais le conditionnel.
+si_unreal_then	It’s what would happen if things were different: the conditionnel.	C’est ce qui arriverait si les choses étaient différentes : le conditionnel.
+si_past_if	It didn’t happen, and it’s too late. After this « si », use the plus-que-parfait.	Cela n’est pas arrivé, et il est trop tard. Après ce « si », on met le plus-que-parfait.
+si_past_then	It’s what would have happened in a past that never was: the conditionnel passé.	C’est ce qui serait arrivé dans un passé qui n’a pas existé : le conditionnel passé.
+si_mixed	A different past would change how things are today. The result is about now, so it takes the conditionnel.	Un autre passé changerait la situation d’aujourd’hui. Le résultat parle de maintenant : le conditionnel.
+si_habit	Here « si » means “whenever”. Both verbs are usually in the présent.	Ici, « si » veut dire « chaque fois que ». Les deux verbes sont d’habitude au présent.
+si_idea	« Et si » with the imparfait makes a suggestion.	« Et si » avec l’imparfait sert à proposer quelque chose.
+si_ask	Here « si » means “whether”. It asks something, so any tense that fits can follow, the future included.	Ici, « si » introduit une question. Le temps qui convient peut suivre, même le futur.
+si_done_if	The « si » part is about something that may already be done. That takes the passé composé.	La partie avec « si » parle d’une chose peut-être déjà faite : le passé composé.
+regret	Devoir, falloir, or pouvoir in the conditionnel passé says what should or could have been done, and wasn’t.	Devoir, falloir ou pouvoir au conditionnel passé dit ce qu’il fallait ou pouvait faire, et qui n’a pas été fait.
+would_have	It didn’t happen. It’s what would have happened in other circumstances: the conditionnel passé.	Cela n’est pas arrivé. C’est ce qui serait arrivé dans d’autres circonstances : le conditionnel passé.
+reproach	It’s a reproach: the person could or should have done it, and didn’t. That’s the conditionnel passé.	C’est un reproche : on pouvait ou on devait le faire, et on ne l’a pas fait. On met le conditionnel passé.
+s_want	One person wants, asks for, or allows something, and someone else has to do it. What’s wanted takes the subjonctif.	Quelqu’un veut, demande ou permet une chose, et un autre doit la faire. Cette chose se met au subjonctif.
+s_must	It says what has to be done, and by whom. That takes the subjonctif.	On dit ce qui est nécessaire, et qui doit le faire. On met le subjonctif.
+s_feel	The first part is a feeling, and « que » brings in what it’s about. That takes the subjonctif.	La première partie est un sentiment, et « que » en donne la raison. On met le subjonctif.
+s_fear	A fear takes the subjonctif. In careful French, a small ne can stand before the verb. It isn’t a negative.	Une crainte demande le subjonctif. Dans un français soigné, un petit ne peut précéder le verbe. Ce n’est pas une négation.
+s_although	« Bien que » and « quoique » take the subjonctif, even for something true.	« Bien que » et « quoique » demandent le subjonctif, même pour un fait vrai.
+s_until	The first part waits for the second, which hasn’t come yet. That takes the subjonctif.	La première action attend la seconde, qui n’est pas encore là. On met le subjonctif.
+s_purpose	It says what the aim is. An aim takes the subjonctif.	On dit quel est le but. Un but demande le subjonctif.
+s_not_think	With a negative or a question, a verb of thinking leaves room for doubt, and usually takes the subjonctif.	À la forme négative ou interrogative, un verbe d’opinion laisse un doute. On met le plus souvent le subjonctif.
+s_possible	It’s only possible, so it takes the subjonctif.	Ce n’est que possible : on met le subjonctif.
+s_before	« Avant que » takes the subjonctif: at that point, it hasn’t happened.	« Avant que » demande le subjonctif : à ce moment-là, ce n’est pas encore arrivé.
+s_unless	It sets a condition or an exception with « que ». Those take the subjonctif.	On pose une condition ou une exception avec « que ». On met le subjonctif.
+s_doubt	The first part doubts it or denies it, so it takes the subjonctif.	La première partie en doute ou le nie : on met le subjonctif.
+s_judge	The first part gives an opinion on it: good, strange, normal, a pity. What’s judged takes the subjonctif.	La première partie porte un jugement : c’est bien, étrange, normal, dommage. Ce qu’on juge se met au subjonctif.
+s_other	« Que » brings in a different person or thing, and what stands before it calls for the subjonctif.	« Que » introduit un autre sujet, et ce qui précède demande le subjonctif.
+s_whatever	It means “whatever”, “wherever”, or “whether or not”. All of these take the subjonctif.	Cela veut dire que peu importe quoi, où ou si. On met le subjonctif.
+s_expect	You’re waiting for it to happen. « S’attendre à ce que » takes the subjonctif.	On pense que cela va arriver. « S’attendre à ce que » demande le subjonctif.
+s_front	When a part with « que » is put first, or set aside with « non que », it takes the subjonctif.	Une partie avec « que » placée en tête, ou écartée par « non que », se met au subjonctif.
+s_look	You’re looking for it and don’t know if it exists. A quality you only wish for takes the subjonctif.	On le cherche sans savoir si cela existe. Une qualité seulement souhaitée se met au subjonctif.
+s_exists	The sentence says there’s none, or asks if there is one. That takes the subjonctif.	La phrase dit qu’il n’y en a pas, ou demande s’il y en a. On met le subjonctif.
+s_order	The verb passes on an order or a demand here, and not a fact. An order takes the subjonctif.	Ici, le verbe transmet un ordre ou une exigence, et non un fait. Un ordre se met au subjonctif.
+s_aim	It’s done on purpose, to get that result. An aim takes the subjonctif.	C’est fait exprès, pour obtenir ce résultat. Un but se met au subjonctif.
+s_suppose	You’re supposing it, to see what follows, or limiting what you say. That takes the subjonctif.	On le suppose, pour voir la suite, ou on limite ce qu’on dit. On met le subjonctif.
+s_seems	« Il semble que » reports an appearance and usually takes the subjonctif. « Il me semble que » is an opinion and takes the indicatif.	« Il semble que » parle d’une apparence et demande souvent le subjonctif. « Il me semble que » donne un avis et demande l’indicatif.
+s_fact	« Le fait que » usually takes the subjonctif, even when the thing is true.	« Le fait que » demande le plus souvent le subjonctif, même si la chose est vraie.
+i_think	It’s what someone believes. Penser, croire, and trouver take the indicatif when they aren’t negative.	C’est ce que quelqu’un croit. Penser, croire et trouver demandent l’indicatif à la forme affirmative.
+i_say	The first verb reports what’s said or stated. A statement takes the indicatif.	Le premier verbe rapporte des paroles ou une affirmation. On met l’indicatif.
+i_hope	Espérer takes the indicatif, unlike vouloir and souhaiter.	Espérer demande l’indicatif, à la différence de vouloir et de souhaiter.
+i_fact	It’s given as a fact, so it takes the indicatif.	On le présente comme un fait : on met l’indicatif.
+i_sure	The first part says it’s certain. A certainty takes the indicatif.	La première partie dit que c’est certain. Une certitude demande l’indicatif.
+i_time	It says when something happens, at a time that’s real. It takes the indicatif.	On dit quand cela se passe, à un moment réel. On met l’indicatif.
+i_probable	« Il est probable que » is close to certain, and usually takes the indicatif. « Il est possible que » takes the subjonctif.	« Il est probable que » est proche de la certitude et demande d’habitude l’indicatif. « Il est possible que » demande le subjonctif.
+i_seems_me	« Il me semble que » gives your own opinion, like « je crois que », and takes the indicatif.	« Il me semble que » donne votre avis, comme « je crois que », et demande l’indicatif.
+i_even_if	« Même si » takes the indicatif, unlike « bien que ».	« Même si » demande l’indicatif, à la différence de « bien que ».
+i_after	« Après que » is about something that’s done by then, and takes the indicatif. You’ll often hear the subjonctif, which many people see as a mistake.	« Après que » parle d’une chose déjà faite et demande l’indicatif. On entend souvent le subjonctif, que beaucoup critiquent.
+i_exists	You know which one you’re talking about, and it’s real. That takes the indicatif.	On sait de qui ou de quoi on parle, et cela existe. On met l’indicatif.
+i_result	It’s what really came of it. A result takes the indicatif.	C’est ce qui en est vraiment résulté. Une conséquence se met à l’indicatif.
+inf_same	The same person does both things, so French uses the infinitif and leaves « que » out.	La même personne fait les deux actions : on met l’infinitif, sans « que ».
+inf_general	It’s true for everyone, and nobody in particular is named: the infinitif.	C’est vrai pour tout le monde, et on ne nomme personne : l’infinitif.
+inf_after	« Après » takes avoir or être in the infinitif, with the past participle, when the same person does both things.	« Après » est suivi d’avoir ou être à l’infinitif et du participe passé, si la même personne fait les deux actions.
+inf_order	With conseiller, demander, or proposer, the person is already named, so « de » and the infinitif are enough.	Avec conseiller, demander ou proposer, la personne est déjà nommée : « de » et l’infinitif suffisent.
+sp_done	The first part calls for the subjonctif, and this is already done: the subjonctif passé.	La première partie demande le subjonctif, et la chose est déjà faite : le subjonctif passé.
+sp_by	The first part calls for the subjonctif, and it has to be finished by then: the subjonctif passé.	La première partie demande le subjonctif, et la chose doit être finie à ce moment-là : le subjonctif passé.
+sp_superl	After “the best”, “the only”, or “the first”, French often uses the subjonctif, since it’s a personal judgement.	Après « le plus beau », « le seul » ou « le premier », on met souvent le subjonctif, car c’est un jugement personnel.
+ps_event	It’s a finished event in a written story, seen as a whole: the passé simple. Aloud, you’d use the passé composé.	C’est un fait terminé dans un récit écrit, vu en entier : le passé simple. À l’oral, on dirait le passé composé.
+ps_chain	It’s the next event in a written story. A chain of events takes the passé simple.	C’est l’événement suivant d’un récit écrit. Une suite d’événements se met au passé simple.
+ps_length	The story says how long it lasted, and it’s over. In writing, that takes the passé simple.	Le récit dit combien de temps cela a duré, et c’est fini. À l’écrit, on met le passé simple.
+ps_change	Something changed at that point in a written story: the passé simple.	Quelque chose a changé à ce moment d’un récit écrit : le passé simple.
+cut_in_ps	One thing was going on when another cut in. In a written story, what cut in takes the passé simple.	Une action était en cours quand une autre l’a coupée. Dans un récit écrit, la seconde se met au passé simple.
+speech_pc	These are someone’s own words, spoken or written. The passé simple would sound like a book, so it’s the passé composé.	Ce sont les mots d’une personne, dits ou écrits. Le passé simple ferait livre : on met le passé composé.
+pa_first	In a story told in the passé simple, what was finished just before takes the passé antérieur, after « quand », « dès que », or « à peine ».	Dans un récit au passé simple, ce qui vient de se terminer se met au passé antérieur, après « quand », « dès que » ou « à peine ».
+lit_subi	It’s literary French, told in the past. The subjonctif imparfait stands here, where people now say the subjonctif présent.	C’est un texte littéraire, au passé. On y trouve le subjonctif imparfait, là où l’on dit aujourd’hui le subjonctif présent.
+lit_subpp	It’s literary French, about something earlier in the past: the subjonctif plus-que-parfait. Today, people say the subjonctif passé.	C’est un texte littéraire, sur un fait antérieur : le subjonctif plus-que-parfait. On dit aujourd’hui le subjonctif passé.
+wait_see	« On verra bien » leaves it open until later. It’s usually in the futur simple.	« On verra bien » remet la réponse à plus tard. On le dit surtout au futur simple.
+etre_go	Aller, venir, arriver, and partir always take être, and so does revenir.	Aller, venir, arriver et partir se conjuguent toujours avec être, et revenir aussi.
+ongoing_when	It was already going on when something else happened. That takes the imparfait.	C’était déjà en cours quand autre chose est arrivé. On met l’imparfait.
+nearly	It nearly happened. After words such as « une minute de plus, et… », the imparfait shows it as if it had.	Cela a failli arriver. Après « une minute de plus, et… », l’imparfait le montre comme si c’était fait.
+sp_wish	It’s a wish about something that’s already over: the subjonctif passé.	C’est un souhait sur une chose déjà passée : le subjonctif passé.
+i_realise	Here, comprendre means realising that something is so. It takes the indicatif.	Ici, comprendre veut dire se rendre compte de quelque chose. On met l’indicatif.
+s_far	The speaker pushes the idea away: the subjonctif.	On repousse l’idée : on met le subjonctif.
+s_nier	Nier usually takes the subjonctif, even in the negative.	Nier demande d’habitude le subjonctif, même à la forme négative.
+s_let	« Que » with the subjonctif gives an order, or leave to do something, to someone you aren’t speaking to.	« Que » et le subjonctif donnent un ordre ou une permission à une personne à qui l’on ne parle pas.
+s_needs	When a plan or an idea supposes something, it needs that thing to be so. That takes the subjonctif.	Quand un plan ou une idée suppose une chose, il faut que cette chose soit vraie. On met le subjonctif.

@@ -438,6 +438,10 @@ def check_decks(errors: list[tuple[str, str]]) -> None:
     import build_small_words
     errors += [("Small words", f"tools/small_words.tsv: {fault}") for fault in build_small_words.faults()]
 
+    # Every gap of Which tense? has a usual answer, wrong choices, and a line for each of them.
+    import build_which_tense
+    errors += [("Which tense?", f"tools/which_tense: {fault}") for fault in build_which_tense.faults()]
+
     # Unlisted entries (tools/unlisted.tsv) must be marked in the decks and kept out of topics.
     unlisted_path = ROOT / "tools/unlisted.tsv"
     if unlisted_path.exists():

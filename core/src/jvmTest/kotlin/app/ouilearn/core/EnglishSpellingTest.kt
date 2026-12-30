@@ -286,7 +286,7 @@ class EnglishSpellingTest {
             mayonnaise merchandise merchandising noise otherwise paradise porpoise praise praised praises praising precise
             premise premises promise promised promises promising raise raised raises raising revise revised revises
             revising rise rises rising sunrise supervise supervised supervises supervising surmise surprise surprised
-            surprises surprising televise televised tortoise treatise turquoise uncompromising unwise uprising vise
+            surprises surprising televise televised tortoise treatise treatises turquoise uncompromising unwise uprising vise
             wise
             aise bises bêtises chaise contredise crise crises emprise entreprise française françoise gourmandises grise insoumise marseillaise
             mauvaise mauvaises mise mises mouise prise prises reprise reprises siamoises signalisation valise églises

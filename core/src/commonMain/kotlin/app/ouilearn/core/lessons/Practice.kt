@@ -14,6 +14,7 @@ package app.ouilearn.core.lessons
 import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.smallwords.WordChoice
 import app.ouilearn.core.text.VerbTense
+import app.ouilearn.core.whichtense.TenseGroup
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -29,6 +30,8 @@ data class Practice(
     val gender: Boolean = false,
     /** Small words asks about these, each as [WordChoice] writes it. */
     @SerialName("small_words") val smallWords: List<String> = emptyList(),
+    /** Which tense? asks about these contrasts, by the IDs of their [TenseGroup]s. */
+    @SerialName("which_tense") val whichTense: List<String> = emptyList(),
     /** Cards each phrase trainer asks first, by deck id. */
     val expressions: List<String> = emptyList(),
     val constructions: List<String> = emptyList(),
@@ -42,8 +45,11 @@ data class Practice(
     /** The groups of Small words, without those this version doesn't know. */
     val wordChoices: List<WordChoice> get() = smallWords.flatMap(WordChoice::parse)
 
+    /** The contrasts of Which tense?, without those this version doesn't know. */
+    val tenseGroups: List<TenseGroup> get() = whichTense.mapNotNull(TenseGroup::of)
+
     /** Whether a trainer asks about it, not only a topic. */
-    val hasTrainer: Boolean get() = verbTenses.isNotEmpty() || gender || wordChoices.isNotEmpty() || PhraseKind.entries.any { phrases(it).isNotEmpty() }
+    val hasTrainer: Boolean get() = verbTenses.isNotEmpty() || gender || wordChoices.isNotEmpty() || tenseGroups.isNotEmpty() || PhraseKind.entries.any { phrases(it).isNotEmpty() }
 
     fun phrases(kind: PhraseKind): List<String> = when (kind) {
         PhraseKind.Expressions -> expressions

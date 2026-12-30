@@ -91,6 +91,7 @@ CONTENT = {
     "tools/small_words.tsv": WRITTEN,
     "tools/small_words_picked.tsv": WRITTEN,
     "tools/small_words_reasons.tsv": WRITTEN,
+    **{f"tools/which_tense/{name}": WRITTEN for name in ("a1.txt", "a2.txt", "b1.txt", "b2.txt", "c1.txt", "c2.txt", "compare_story.txt", "compare.tsv", "cues.tsv", "meanings.tsv", "picked.tsv", "reasons.tsv")},
     "tools/accepted_answers.tsv": ADAPTED,
     "tools/cefr_overrides.tsv": ADAPTED,
     **{f"tools/card_order/{level}-{kind}.txt": ADAPTED for level in ("A1", "A2", "B1", "B2", "C1", "C2") for kind in ("words", "phrases")},

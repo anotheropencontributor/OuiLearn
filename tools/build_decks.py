@@ -75,6 +75,8 @@ def steps(versions, lexique=None, kaikki=None, words=()):
     yield "build_points.py", versions["points.json"]
     # The questions of Small words name a grammar point, and repeat no sentence of a lesson or a common mistake.
     yield "build_small_words.py",
+    # Those of Which tense? name grammar points too.
+    yield "build_which_tense.py",
     yield "build_sentences.py", versions["sentences.json"]
     if lexique:
         yield "build_homophones.py", lexique

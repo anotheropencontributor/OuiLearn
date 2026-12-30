@@ -1,5 +1,5 @@
 {
- "version": 30,
+ "version": 31,
  "categories": [
   {
    "id": "calques",
@@ -1391,6 +1391,9 @@
    "practice": {
     "small_words": [
      "dans-en/since/over"
+    ],
+    "which_tense": [
+     "depuis"
     ]
    }
   },
@@ -1986,6 +1989,9 @@
    "practice": {
     "tenses": [
      "PasseCompose"
+    ],
+    "which_tense": [
+     "etre-avoir"
     ]
    },
    "words": [
@@ -2060,6 +2066,9 @@
    "practice": {
     "tenses": [
      "Subjonctif"
+    ],
+    "which_tense": [
+     "subjonctif-indicatif"
     ]
    },
    "words": [
@@ -2366,6 +2375,9 @@
     "tenses": [
      "Imparfait",
      "Conditionnel"
+    ],
+    "which_tense": [
+     "si"
     ]
    },
    "words": [
@@ -2431,6 +2443,9 @@
    "practice": {
     "tenses": [
      "FuturSimple"
+    ],
+    "which_tense": [
+     "quand-futur"
     ]
    },
    "grammarWords": [
@@ -3002,6 +3017,9 @@
    "practice": {
     "tenses": [
      "Subjonctif"
+    ],
+    "which_tense": [
+     "subjonctif-indicatif"
     ]
    },
    "words": [
@@ -5170,6 +5188,9 @@
    "practice": {
     "tenses": [
      "Subjonctif"
+    ],
+    "which_tense": [
+     "subjonctif-indicatif"
     ]
    },
    "words": [

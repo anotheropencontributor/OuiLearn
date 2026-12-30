@@ -1,0 +1,136 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Written for OuiLearn and licensed CC BY-SA 4.0, like the decks it goes into (docs/LICENSING.md).
+
+@ passe-recent-a1-01
+Allô, Tom ? Non, je ne suis pas dans le bus. {Je arriver | =pr Je viens d’arriver | -fp Je vais arriver | just} à la gare, je suis devant la porte. Je n’ai pas encore de café. Attends, {je acheter | =fp je vais acheter | -pr je viens d’acheter | -pc j’ai acheté | next} un café. Dans dix minutes, {je être | =fp je vais être | -pr je viens d’être | -pc j’ai été | next | dans dix minutes} chez toi.
+= Hello, Tom? No, I’m not on the bus. I’ve just arrived at the station, I’m outside the door. I don’t have a coffee yet. Hang on, I’m going to buy one. In ten minutes, I’ll be at your place.
+
+@ passe-recent-a1-02
+Je n’ai pas faim, merci. {Je manger | =pr Je viens de manger | -fp Je vais manger | just}. Mais ce soir, on {dîner | =fp va dîner | -pr vient de dîner | -pc a dîné | next | ce soir} au restaurant avec ma sœur. Elle {adorer | =pres adore | -pr vient d’adorer | -pc a adoré | true_now} la cuisine italienne.
+= I’m not hungry, thanks. I’ve just eaten. But tonight, we’re going to have dinner at a restaurant with my sister. She loves Italian food.
+
+@ passe-recent-a1-03
+Chut ! Le bébé {dormir | =pres dort | -pr vient de dormir | -pc a dormi | now_on}. Il {boire | =pr vient de boire | -fp va boire | just} son lait : le biberon est vide. Dans une heure, il {se réveiller | =fp va se réveiller | -pr vient de se réveiller | -pc s’est réveillé | next | dans une heure} et il {vouloir | =fp va vouloir | -pr vient de vouloir | -pc a voulu | next} jouer.
+= Shh! The baby’s asleep. He’s just drunk his milk: the bottle’s empty. In an hour, he’s going to wake up and he’s going to want to play.
+
+@ passe-recent-a1-04
+Le train de Lyon {partir | =pr vient de partir | -fp va partir | just}. Regardez, il est déjà loin ! Le prochain train {partir | =fp va partir | -pr vient de partir | -pc est parti | next | dans une heure} dans une heure. Alors, on {attendre | =fp va attendre | -pr vient d’attendre | -pc a attendu | next} au café.
+= The Lyon train has just left. Look, it’s already far away! The next train is going to leave in an hour. So we’re going to wait at the café.
+
+@ passe-recent-a1-05
+Regarde ces gros nuages noirs. Il ne pleut pas encore, mais il {pleuvoir | =fp va pleuvoir | -pr vient de pleuvoir | -pc a plu | next}. Moi, {je laver | =pr je viens de laver | -fp je vais laver | just} la voiture, elle est encore mouillée. C’est toujours comme ça !
+= Look at those big black clouds. It isn’t raining yet, but it’s going to rain. And I’ve just washed the car, it’s still wet. It’s always like that!
+
+@ passe-recent-a1-06
+Maman est au téléphone. Elle {parler | =pres parle | -pr vient de parler | -fp va parler | now_on | en ce moment} avec mamie en ce moment. Papa {rentrer | =pr vient de rentrer | -fp va rentrer | just} du travail : son manteau est encore froid. Après, il {préparer | =fp va préparer | -pr vient de préparer | -pc a préparé | next | après} le repas.
+= Mum’s on the phone. She’s talking to Grandma right now. Dad’s just got home from work: his coat is still cold. Afterwards, he’s going to make the meal.
+
+@ passe-recent-a1-07
+Montréal, samedi matin. Il {neiger | =pres neige | -pr vient de neiger | -fp va neiger | now_on | en ce moment} en ce moment : on ne voit plus la rue. Ma fille {mettre | =pr vient de mettre | -fp va mettre | just} ses bottes : elle les a aux pieds. Cet après-midi, nous {faire | =fp allons faire | -pr venons de faire | -pc avons fait | next | cet après-midi} un bonhomme de neige.
+= Montréal, Saturday morning. It’s snowing at the moment: we can’t see the street any more. My daughter has just put her boots on: they’re on her feet. This afternoon, we’re going to make a snowman.
+
+@ passe-recent-a1-08
+Le film {commencer | =fp va commencer | -pr vient de commencer | -pc a commencé | next | dans deux minutes} dans deux minutes. Éteins ton téléphone ! Paul {acheter | =pr vient d’acheter | -fp va acheter | just} des bonbons : il a le paquet à la main. En ce moment, il {attendre | =pres attend | -pr vient d’attendre | -pc a attendu | now_on | en ce moment} à l’entrée, je le vois.
+= The film’s going to start in two minutes. Turn your phone off! Paul has just bought some sweets: he has the packet in his hand. Right now, he’s waiting at the entrance, I can see him.
+
+@ passe-recent-a1-09
+Entrez, entrez ! Le gâteau {sortir | =pr vient de sortir | -fp va sortir | just} du four. Il est sur la table, mais attention, il est très chaud. Alors, on {attendre | =fp va attendre | -pr vient d’attendre | next} encore un peu. Dans cinq minutes, nous {manger | =fp allons manger | -pr venons de manger | next | dans cinq minutes} le gâteau ensemble.
+= Come in, come in! The cake has just come out of the oven. It’s on the table, but careful, it’s very hot. So we’re going to wait a little longer. In five minutes, we’re going to eat the cake together.
+
+@ passe-recent-a1-10
+Julie est très contente. Elle {avoir | =pr vient d’avoir | -fp va avoir | just} vingt ans : son anniversaire, c’était hier ! Demain soir, ses amis {venir | =fp vont venir | -pr viennent de venir | -pc sont venus | next | demain soir} chez elle. En ce moment, elle {choisir | =pres choisit | -pr vient de choisir | -fp va choisir | now_on | en ce moment} la musique.
+= Julie is very happy. She’s just turned twenty: her birthday was yesterday! Tomorrow night, her friends are going to come to her place. Right now, she’s choosing the music.
+
+@ passe-recent-a1-11
+{Je trouver | =pr Je viens de trouver | -fp Je vais trouver | just} un appartement à Québec, voici les clés ! {Je visiter | =pc J’ai visité | -fp Je vais visiter | -pr Je viens de visiter | once | hier} l’appartement hier. La semaine prochaine, {je acheter | =fp je vais acheter | -pr je viens d’acheter | -pc j’ai acheté | next | la semaine prochaine} un lit et une table.
+= I’ve just found a flat in Québec City, here are the keys! I visited the flat yesterday. Next week, I’m going to buy a bed and a table.
+
+@ passe-recent-a1-12
+Tous les matins, Karim {arriver | =pres arrive | -pr vient d’arriver | -fp va arriver | habit_now | tous les matins} au bureau à huit heures. Mais aujourd’hui, il est huit heures moins dix, et il boit son café en pyjama. Il {se lever | =pr vient de se lever | -fp va se lever | just}. Il {être | =fp va être | -pr vient d’être | -pc a été | next} en retard !
+= Every morning, Karim gets to the office at eight o’clock. But today, it’s ten to eight, and he’s drinking his coffee in his pyjamas. He’s just got up. He’s going to be late!
+
+@ passe-recent-a1-13
+— Où est le chat ? — Il {manger | =pres mange | -pr vient de manger | -pc a mangé | now_on | en ce moment} dans la cuisine en ce moment. — Encore ? Mais il {manger | =pr vient de manger | -fp va manger | just} dans le salon, et il a tout fini ! — Oui, et après ce repas, il {dormir | =fp va dormir | -pr vient de dormir | -pc a dormi | next | après ce repas} sur ton lit.
+= “Where’s the cat?” “He’s eating in the kitchen at the moment.” “Again? But he’s just eaten in the living room, and he finished everything!” “Yes, and after this meal, he’s going to sleep on your bed.”
+
+@ passe-recent-a1-14
+Mes parents {habiter | =pres habitent | -fp vont habiter | -pr viennent d’habiter | since | depuis} à Bordeaux depuis vingt ans. Demain, ils {prendre | =fp vont prendre | -pr viennent de prendre | -pc ont pris | next | demain} le train pour Paris. Ma mère {appeler | =pr vient d’appeler | -fp va appeler | just} : on a parlé dix minutes. Elle a les billets.
+= My parents have lived in Bordeaux for twenty years. Tomorrow, they’re going to take the train to Paris. My mother has just called: we talked for ten minutes. She has the tickets.
+
+@ passe-recent-a1-15
+Le magasin {fermer | =pr vient de fermer | -fp va fermer | just}. La porte ne s’ouvre plus, et il est dix-neuf heures une. Tant pis ! Nous {revenir | =fp allons revenir | -pr venons de revenir | -pc sommes revenus | next | demain} demain matin. Le samedi, ils {ouvrir | =pres ouvrent | -pr viennent d’ouvrir | -pc ont ouvert | habit_now | le samedi} à neuf heures.
+= The shop has just closed. The door won’t open any more, and it’s one minute past seven. Too bad! We’re going to come back tomorrow morning. On Saturdays, they open at nine.
+
+@ passe-recent-a1-16
+Bonjour, {je s’appeler | =pres je m’appelle | -pr je viens de m’appeler | -fp je vais m’appeler | true_now} Ana. {Je arriver | =pr Je viens d’arriver | -fp Je vais arriver | just} en France : c’est mon premier jour ! Demain, {je commencer | =fp je vais commencer | -pr je viens de commencer | -pc j’ai commencé | next | demain} un cours de français. {Je parler | =pres Je parle | -pr Je viens de parler | -fp Je vais parler | true_now} déjà un peu.
+= Hello, my name’s Ana. I’ve just arrived in France: it’s my first day! Tomorrow, I’m going to start a French course. I already speak a little.
+
+@ passe-recent-a1-17
+Vite, le bus arrive ! Non, trop tard : il {passer | =pr vient de passer | -fp va passer | just}. Il {falloir | =fp va falloir | -pc a fallu | next} marcher. En général, le bus {passer | =pres passe | -pr vient de passer | -pc est passé | habit_now | en général} toutes les dix minutes, mais pas le dimanche.
+= Quick, the bus is coming! No, too late: it’s just gone by. We’re going to have to walk. In general, the bus comes by every ten minutes, but not on Sundays.
+
+@ passe-recent-a1-18
+— Félicitations, Nadia ! Tu {gagner | =pr viens de gagner | -fp vas gagner | just} le match ! Qu’est-ce que tu {faire | =fp vas faire | -pr viens de faire | -pc as fait | next | demain} demain ? — {Je dormir | =fp Je vais dormir | -pr Je viens de dormir | -pc J’ai dormi | next} ! Je suis très fatiguée.
+= “Congratulations, Nadia! You’ve just won the match! What are you going to do tomorrow?” “I’m going to sleep! I’m very tired.”
+
+@ passe-recent-a1-19
+Il est midi. Les enfants {finir | =pr viennent de finir | -fp vont finir | just} l’école : ils sont déjà dans la rue. Ils {rentrer | =pres rentrent | -pr viennent de rentrer | habit_now | toujours} toujours à pied. Cet après-midi, ils {aller | =fp vont aller | -pr viennent d’aller | -pc sont allés | next | cet après-midi} à la piscine.
+= It’s noon. The children have just finished school: they’re already in the street. They always walk home. This afternoon, they’re going to go to the swimming pool.
+
+@ passe-recent-a1-20
+Ne marche pas dans la cuisine ! {Je nettoyer | =pr Je viens de nettoyer | -fp Je vais nettoyer | just} le sol, il est encore mouillé. Dans une heure, il {être | =fp va être | -pr vient d’être | -pc a été | next | dans une heure} sec. Va dans le jardin, ton frère {jouer | =pres joue | -pr vient de jouer | -pc a joué | now_on | en ce moment} au ballon là-bas en ce moment.
+= Don’t walk in the kitchen! I’ve just cleaned the floor, it’s still wet. In an hour, it’s going to be dry. Go into the garden, your brother’s playing ball there right now.
+
+@ passe-recent-a1-21
+Léo et Emma {se marier | =pr viennent de se marier | -fp vont se marier | just} ! Voilà la photo : ils sortent de la mairie. Demain, ils {partir | =fp vont partir | -pr viennent de partir | -pc sont partis | next | demain} en Gaspésie. Leurs amis {chanter | =pres chantent | -pr viennent de chanter | -pc ont chanté | now_on | maintenant} maintenant dans la rue.
+= Léo and Emma have just got married! Here’s the photo: they’re coming out of the town hall. Tomorrow, they’re going to leave for the Gaspé Peninsula. Their friends are singing in the street now.
+
+@ passe-recent-a1-22
+Zut, {je casser | =pr je viens de casser | -fp je vais casser | just} un verre ! Il y en a partout. Attends, {je balayer | =fp je vais balayer | -pr je viens de balayer | -pc j’ai balayé | next}. Toi, reste là, et mets tes chaussures, sinon tu {se couper | =fp vas te couper | -pr viens de te couper | -pc t’es coupé | next} !
+= Oh no, I’ve just broken a glass! It’s everywhere. Wait, I’m going to sweep up. You stay there, and put your shoes on, or you’re going to cut yourself!
+
+@ passe-recent-a1-23
+Ma sœur {travailler | =pres travaille | -pr vient de travailler | -fp va travailler | since | depuis} dans un hôpital à Sherbrooke depuis trois ans. Elle est infirmière. Elle {finir | =pr vient de finir | -fp va finir | just} sa nuit et elle est fatiguée. Elle est encore dans le bus. À la maison, elle {prendre | =fp va prendre | -pr vient de prendre | -pc a pris | next} une douche, et après, elle {dormir | =fp va dormir | -pr vient de dormir | -pc a dormi | next | après}.
+= My sister has worked in a hospital in Sherbrooke for three years. She’s a nurse. She’s just finished her night shift and she’s tired. She’s still on the bus. At home, she’s going to have a shower, and after that, she’s going to sleep.
+
+@ passe-recent-a1-24
+— Toc, toc, toc ! — Tu entends ? Quelqu’un {frapper | =pr vient de frapper | -fp va frapper | just} à la porte. C’est sûrement le facteur. J’ouvre ! — Bonjour, madame. Vous {recevoir | =pr venez de recevoir | -fp allez recevoir | just} un gros paquet, le voilà. — Merci ! C’est le vélo de mon fils. Il {être | =fp va être | -pr vient d’être | -pc a été | next} content !
+= “Knock, knock!” “Do you hear that? Someone’s just knocked at the door. It must be the postman. I’ll get it!” “Good morning, madam. You’ve just received a big parcel, here it is.” “Thank you! It’s my son’s bike. He’s going to be happy!”
+
+@ passe-recent-a1-25
+Hier, Marc {travailler | =pc a travaillé | -fp va travailler | -pr vient de travailler | length | toute la journée} toute la journée. Aujourd’hui, il {se reposer | =pres se repose | -pr vient de se reposer | now_on | aujourd’hui} : il lit un livre au soleil. Demain, il {jouer | =fp va jouer | -pr vient de jouer | -pc a joué | next | demain} au tennis avec Inès.
+= Yesterday, Marc worked all day. Today, he’s resting: he’s reading a book in the sun. Tomorrow, he’s going to play tennis with Inès.
+
+@ passe-recent-a1-26
+— Le téléphone est chaud : tu {parler | =pr viens de parler | -fp vas parler | just} pendant deux heures ! À qui ? — À ma cousine. Elle {habiter | =pres habite | -fp va habiter | -pr vient d’habiter | since | depuis} à Marseille depuis un an. En août prochain, {je passer | =fp je vais passer | -pr je viens de passer | -pc j’ai passé | next | en août prochain} une semaine chez elle.
+= “The phone’s warm: you’ve just talked for two hours! Who to?” “To my cousin. She’s lived in Marseille for a year. Next August, I’m going to spend a week at her place.”
+
+@ passe-recent-a1-27
+Le musée {ouvrir | =fp va ouvrir | -pr vient d’ouvrir | -pc a ouvert | next | dans cinq minutes} dans cinq minutes. Il y a déjà cent personnes devant la porte ! Une dame {donner | =pr vient de donner | -fp va donner | just} deux billets à mon ami : il les a dans la main. En ce moment, nous {avoir | =pres avons | -pr venons d’avoir | -fp allons avoir | now_on | en ce moment} de la chance !
+= The museum’s going to open in five minutes. There are already a hundred people outside the door! A lady has just given my friend two tickets: he has them in his hand. We’re having good luck at the moment!
+
+@ passe-recent-a1-28
+Aujourd’hui, c’est lundi. Le lundi, {je faire | =pres je fais | -pr je viens de faire | -pc j’ai fait | habit_now | le lundi} les courses. Mais ce lundi, le frigo est plein : mon mari {faire | =pr vient de faire | -fp va faire | just} les courses. Alors, maintenant, {je lire | =fp je vais lire | -pr je viens de lire | -pc j’ai lu | next | maintenant} un peu dans le jardin.
+= Today is Monday. On Mondays, I do the shopping. But this Monday, the fridge is full: my husband has just done the shopping. So now I’m going to read a little in the garden.
+
+@ passe-recent-a1-29
+— Vous voulez un café ? — Non merci, je sors du bureau et {je boire | =pr je viens de boire | -fp je vais boire | just} deux cafés. — Un verre d’eau, alors ? — Oui, merci. Et dans une heure, {je prendre | =fp je vais prendre | -pr je viens de prendre | -pc j’ai pris | next | dans une heure} un thé avec vous.
+= “Would you like a coffee?” “No thanks, I’ve just come from the office and I’ve just drunk two coffees.” “A glass of water, then?” “Yes, thank you. And in an hour, I’m going to have tea with you.”
+
+@ passe-recent-a1-30
+On ne traverse plus : le feu {passer | =pr vient de passer | -fp va passer | just} au rouge, et les voitures roulent déjà ! Tu {s’arrêter | =pres t’arrêtes | -pr viens de t’arrêter | habit_now | toujours} toujours au feu rouge, d’accord ? Maintenant, il est vert. Nous {traverser | =fp allons traverser | -pr venons de traverser | -pc avons traversé | next} la rue ensemble.
+= We can’t cross any more: the light’s just turned red, and the cars are already moving! You always stop at a red light, all right? Now it’s green. We’re going to cross the street together.
+
+@ passe-recent-a1-31
+Regarde la photo de mon fils. Ici, c’est un bébé : il {dormir | =pres dort | -pr vient de dormir | -pc a dormi | now_on}, ses yeux sont fermés. Et regarde celle-là : il {tomber | =pr vient de tomber | -fp va tomber | just} dans l’eau, il est tout mouillé et il pleure. Maintenant, il {adorer | =pres adore | -pr vient d’adorer | -pc a adoré | true_now | maintenant} l’eau ! Le mois prochain, il {avoir | =fp va avoir | -pr vient d’avoir | -pc a eu | next | le mois prochain} douze ans. Le temps passe vite !
+= Look at the photo of my son. Here, he’s a baby: he’s asleep, his eyes are closed. And look at this one: he’s just fallen into the water, he’s all wet and he’s crying. Now he loves the water! Next month, he’s going to be twelve. Time goes by quickly!
+
+@ passe-recent-a1-32
+Nous sommes à l’aréna, à Montréal. Les joueurs {entrer | =pr viennent d’entrer | -fp vont entrer | just} : ils sont sur la glace. Le match {commencer | =fp va commencer | -pr vient de commencer | -pc a commencé | next | dans une minute} dans une minute. Mon père {regarder | =pres regarde | -pr vient de regarder | -pc a regardé | habit_now | d’habitude} le hockey à la télé, d’habitude.
+= We’re at the arena, in Montréal. The players have just come in: they’re on the ice. The match is going to start in a minute. My father watches hockey on TV, usually.
+
+@ passe-recent-a1-33
+{Je lire | =pr Je viens de lire | -fp Je vais lire | just} ton message. Oui, {je t’aider | =fp je vais t’aider | -pr je viens de t’aider | -pc je t’ai aidé | next | samedi prochain} samedi prochain ! Tu as beaucoup de cartons ?
+= I’ve just read your message. Yes, I’m going to help you next Saturday! Do you have lots of boxes?

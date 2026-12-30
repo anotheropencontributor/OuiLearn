@@ -1,5 +1,5 @@
 {
- "version": 27,
+ "version": 28,
  "lessons": [
   {
    "id": "a1-greetings",
@@ -7449,6 +7449,10 @@
     "tenses": [
      "FuturProche",
      "PasseRecent"
+    ],
+    "which_tense": [
+     "passe-recent",
+     "futur-proche-simple"
     ]
    },
    "teaches": [
@@ -8147,6 +8151,10 @@
    "practice": {
     "tenses": [
      "PasseCompose"
+    ],
+    "which_tense": [
+     "passe-recent",
+     "imparfait-passe-compose"
     ]
    }
   },
@@ -8395,6 +8403,9 @@
    "practice": {
     "tenses": [
      "PasseCompose"
+    ],
+    "which_tense": [
+     "etre-avoir"
     ]
    }
   },
@@ -11382,6 +11393,9 @@
     "small_words": [
      "dans-en/later/takes/since/over/planned"
     ],
+    "which_tense": [
+     "depuis"
+    ],
     "topics": [
      "dates"
     ]
@@ -12549,6 +12563,9 @@
    "practice": {
     "tenses": [
      "Imparfait"
+    ],
+    "which_tense": [
+     "imparfait-passe-compose"
     ]
    }
   },
@@ -13760,6 +13777,10 @@
    "practice": {
     "tenses": [
      "FuturSimple"
+    ],
+    "which_tense": [
+     "futur-proche-simple",
+     "quand-futur"
     ]
    }
   },
@@ -15369,6 +15390,9 @@
      "Imparfait",
      "PasseCompose"
     ],
+    "which_tense": [
+     "imparfait-passe-compose"
+    ],
     "linking": [
      "d-abord-ensuite",
      "pendant-ce-temps",
@@ -15790,6 +15814,9 @@
    "practice": {
     "tenses": [
      "PlusQueParfait"
+    ],
+    "which_tense": [
+     "plus-que-parfait"
     ]
    }
   },
@@ -16272,6 +16299,10 @@
     "tenses": [
      "Subjonctif"
     ],
+    "which_tense": [
+     "subjonctif-indicatif",
+     "subjonctif-infinitif"
+    ],
     "constructions": [
      "il-faut-que",
      "vouloir-que",
@@ -16511,6 +16542,9 @@
     "b1-subjunctive"
    ],
    "practice": {
+    "which_tense": [
+     "subjonctif-indicatif"
+    ],
     "expressions": [
      "a-mon-avis",
      "je-suis-d-accord",
@@ -18025,6 +18059,10 @@
     "tenses": [
      "Subjonctif"
     ],
+    "which_tense": [
+     "subjonctif-indicatif",
+     "subjonctif-infinitif"
+    ],
     "constructions": [
      "etre-content-de",
      "avoir-peur-de",
@@ -18258,6 +18296,9 @@
     "tenses": [
      "Imparfait",
      "Conditionnel"
+    ],
+    "which_tense": [
+     "si"
     ],
     "linking": [
      "si-jamais",
@@ -22278,6 +22319,10 @@
      "Imparfait",
      "PlusQueParfait",
      "Conditionnel"
+    ],
+    "which_tense": [
+     "futur-conditionnel",
+     "plus-que-parfait"
     ]
    }
   },
@@ -22754,6 +22799,9 @@
     "tenses": [
      "ConditionnelPasse",
      "PlusQueParfait"
+    ],
+    "which_tense": [
+     "conditionnel-passe"
     ]
    }
   },
@@ -23237,6 +23285,10 @@
     "tenses": [
      "Subjonctif"
     ],
+    "which_tense": [
+     "subjonctif-indicatif",
+     "subjonctif-sens"
+    ],
     "constructions": [
      "il-se-peut-que",
      "il-me-semble",
@@ -23709,6 +23761,9 @@
    "practice": {
     "tenses": [
      "SubjonctifPasse"
+    ],
+    "which_tense": [
+     "subjonctif-passe"
     ]
    }
   },
@@ -24178,6 +24233,9 @@
    "practice": {
     "tenses": [
      "Subjonctif"
+    ],
+    "which_tense": [
+     "subjonctif-indicatif"
     ],
     "linking": [
      "bien-que",
@@ -24908,6 +24966,10 @@
      "Imparfait",
      "PlusQueParfait"
     ],
+    "which_tense": [
+     "imparfait-passe-compose",
+     "plus-que-parfait"
+    ],
     "linking": [
      "d-abord-ensuite",
      "au-moment-ou",
@@ -25142,6 +25204,10 @@
    "practice": {
     "tenses": [
      "Subjonctif"
+    ],
+    "which_tense": [
+     "subjonctif-infinitif",
+     "subjonctif-sens"
     ],
     "linking": [
      "afin-de",
@@ -26111,6 +26177,9 @@
    "practice": {
     "tenses": [
      "FuturAnterieur"
+    ],
+    "which_tense": [
+     "futur-anterieur"
     ]
    },
    "teaches": [
@@ -27071,6 +27140,9 @@
     "tenses": [
      "Conditionnel",
      "ConditionnelPasse"
+    ],
+    "which_tense": [
+     "futur-conditionnel"
     ],
     "topics": [
      "news"
@@ -28494,6 +28566,9 @@
    "practice": {
     "tenses": [
      "PasseSimple"
+    ],
+    "which_tense": [
+     "passe-simple"
     ]
    }
   },
@@ -29492,6 +29567,9 @@
    "practice": {
     "tenses": [
      "Subjonctif"
+    ],
+    "which_tense": [
+     "subjonctif-sens"
     ],
     "constructions": [
      "quoi-que-subjonctif",
@@ -33517,6 +33595,10 @@
     "tenses": [
      "Subjonctif",
      "FuturAnterieur"
+    ],
+    "which_tense": [
+     "futur-anterieur",
+     "subjonctif-infinitif"
     ],
     "linking": [
      "d-ici-a-ce-que",

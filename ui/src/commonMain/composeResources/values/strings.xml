@@ -1814,6 +1814,8 @@
     <string name="which_tense_line">Imparfait or passé composé, si, subjonctif, in short stories</string>
     <string name="compare_tenses_title">Compare the tenses</string>
     <string name="compare_tenses_line">One story, and what each tense says in it</string>
+    <string name="compare_tenses_first">first</string>
+    <string name="compare_tenses_then">then</string>
     <string name="compare_tenses_now">now</string>
     <string name="compare_tenses_si">Si and the conditionnel</string>
     <string name="compare_tenses_moods">Indicatif, subjonctif, or infinitif</string>

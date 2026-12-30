@@ -181,7 +181,7 @@ Practice of choosing a tense, in short stories with their verbs left out. The qu
 
 `CompareTensesScreen` opens from **Browse** → **Grammar**, from the groups of Which tense?, from the search, and on a wide page from Practice. It has one story with a verb in each tense, the line of time it follows, and then the tenses after si and the moods.
 
-- On a wide page the line of time goes across beside the story (`TimeAcross`), with a tile for each tense under it. On a phone it goes down (`TimeDown`), and each tense on it is a row. A dot is a single event, and a line is something that lasts.
+- On a wide page the line of time goes across beside the story (`TimeAcross`), with a tile for each tense under it. What happens once is a point with its name over the line, and what lasts is a bar under it. An arrow with **first** and **then** goes from the futur antérieur to the futur simple. On a phone the line goes down (`TimeDown`), each tense is a row, and a bar runs beside everything that happened meanwhile.
 - A tense opens a sheet with what it says, the words it often goes with, its forms (**Practise the forms**), its groups in Which tense?, and the learner's notes on it. Those are the notes that the tense has in Conjugation too. The page has notes of its own (`COMPARE_NOTES`).
 
 ### Conjugation

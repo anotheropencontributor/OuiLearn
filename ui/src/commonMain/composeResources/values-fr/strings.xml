@@ -1840,6 +1840,8 @@
     <string name="which_tense_line">Imparfait ou passé composé, si, subjonctif, dans de petites histoires</string>
     <string name="compare_tenses_title">Comparer les temps</string>
     <string name="compare_tenses_line">Une histoire, et ce que chaque temps y dit</string>
+    <string name="compare_tenses_first">d’abord</string>
+    <string name="compare_tenses_then">ensuite</string>
     <string name="compare_tenses_now">maintenant</string>
     <string name="compare_tenses_si">Si et le conditionnel</string>
     <string name="compare_tenses_moods">Indicatif, subjonctif ou infinitif</string>

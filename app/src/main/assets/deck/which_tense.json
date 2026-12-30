@@ -35725,8 +35725,8 @@
     "part": "time",
     "fr": "quand j’aurai fini",
     "english": "when I’ve finished",
-    "en": "What will be over before something else in the future.",
-    "means": "Ce qui sera terminé avant autre chose dans l’avenir.",
+    "en": "Still to come, but over before something else: first I finish, then I call.",
+    "means": "Encore à venir, mais terminé avant autre chose : je finis d’abord, puis j’appelle.",
     "tense": "FuturAnterieur",
     "words": [
      "quand",

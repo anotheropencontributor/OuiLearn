@@ -39,6 +39,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -46,6 +47,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
@@ -99,14 +101,18 @@ import app.ouilearn.ui.notes.NotesOnPage
 import app.ouilearn.ui.notes.PinButton
 import app.ouilearn.ui.notes.WriteNoteButton
 import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.compare_tenses_first
 import app.ouilearn.ui.res.compare_tenses_moods
 import app.ouilearn.ui.res.compare_tenses_now
 import app.ouilearn.ui.res.compare_tenses_practise
 import app.ouilearn.ui.res.compare_tenses_si
+import app.ouilearn.ui.res.compare_tenses_then
 import app.ouilearn.ui.res.compare_tenses_timeline
 import app.ouilearn.ui.res.compare_tenses_title
 import app.ouilearn.ui.res.compare_tenses_words
 import app.ouilearn.ui.res.info_compare_tenses_body
+import app.ouilearn.ui.res.which_tense_kind_future
+import app.ouilearn.ui.res.which_tense_kind_past
 import app.ouilearn.ui.res.which_tense_link
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
@@ -176,7 +182,7 @@ fun CompareTensesScreen(onBack: () -> Unit, onOpenLink: (AppLink) -> Unit, onOpe
 }
 
 /** From this width the line of time goes across, beside the story. */
-private val ACROSS_WIDTH = 900.dp
+private val ACROSS_WIDTH = 940.dp
 
 @Composable
 private fun Part(title: String, content: @Composable () -> Unit) = Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
@@ -240,34 +246,44 @@ private fun meaning(row: TenseRow): String = fr(if (frenchUi()) row.means else r
 /** Whether the story has this moment still to come. */
 private val TenseRow.toCome: Boolean get() = tense == StoryTense.FuturProche || tense == StoryTense.FuturSimple || tense == StoryTense.FuturAnterieur
 
-/** The line of time down the page of a phone, with a row for each tense that opens it, and where now is. */
+/**
+ * The line of time down the page of a phone, with a row for each tense that opens it, and where now is. What
+ * lasts is a bar beside the line, along everything that happened meanwhile.
+ */
 @Composable
 private fun TimeDown(rows: List<TenseRow>, onOpen: (TenseRow) -> Unit) = Column(Modifier.fillMaxWidth()) {
     val colors = MaterialTheme.colorScheme
     val now = rows.indexOfFirst { it.toCome }
+    fun DrawScope.line(top: Float, bottom: Float) = drawLine(colors.outline, Offset(LINE.toPx(), top), Offset(LINE.toPx(), bottom), 2.dp.toPx())
     rows.forEachIndexed { i, row ->
         if (i == now) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(Res.string.compare_tenses_now), Modifier.padding(end = Spacing.m), style = MaterialTheme.typography.labelLarge)
+            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
+                Box(Modifier.width(RAIL).fillMaxHeight().drawBehind { line(0f, size.height) })
+                Text(stringResource(Res.string.compare_tenses_now), style = MaterialTheme.typography.labelLarge)
                 Canvas(Modifier.weight(1f).height(2.dp)) {
                     drawLine(colors.onSurface, Offset(0f, center.y), Offset(size.width, center.y), 2.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 4.dp.toPx())))
                 }
             }
         }
-        PressRow({ onOpen(row) }, side = 0.dp, above = 0.dp) {
+        // The bar that this row is beside, and whether it starts or ends here.
+        val bar = rows.firstOrNull { it.lasts && row within it }
+        val starts = bar != null && rows.getOrNull(i - 1)?.within(bar) != true
+        val ends = bar != null && rows.getOrNull(i + 1)?.within(bar) != true
+        PressRow({ onOpen(row) }, Modifier.height(IntrinsicSize.Min), side = 0.dp, above = 0.dp) {
             Box(
-                Modifier.width(RAIL).fillMaxHeight().drawBehind {
-                    val top = if (i == 0) size.height / 2 else 0f
-                    val bottom = if (i == rows.lastIndex) size.height / 2 else size.height
-                    drawLine(colors.outline, Offset(center.x, top), Offset(center.x, bottom), 2.dp.toPx())
-                    if (row.lasts) {
-                        val wide = 14.dp.toPx()
+                Modifier.width(RAIL).fillMaxHeight().clipToBounds().drawBehind {
+                    line(if (i == 0) center.y else 0f, if (i == rows.lastIndex) center.y else size.height)
+                    if (bar != null) {
+                        val wide = BAR.toPx()
                         val inset = 10.dp.toPx()
-                        drawRoundRect(colors.primaryContainer, Offset(center.x - wide / 2, inset), Size(wide, size.height - inset * 2), CornerRadius(wide / 2))
-                        drawRoundRect(colors.primary, Offset(center.x - wide / 2, inset), Size(wide, size.height - inset * 2), CornerRadius(wide / 2), style = Stroke(1.5.dp.toPx()))
-                    } else {
-                        drawCircle(colors.primary, 6.dp.toPx())
+                        // An end that isn't in this row is drawn past its edge, where it is cut off.
+                        val top = if (starts) inset else -wide
+                        val bottom = if (ends) size.height - inset else size.height + wide
+                        val at = Offset(size.width - wide - 1.dp.toPx(), top)
+                        drawRoundRect(colors.primaryContainer, at, Size(wide, bottom - top), CornerRadius(wide / 2))
+                        drawRoundRect(colors.primary, at, Size(wide, bottom - top), CornerRadius(wide / 2), style = Stroke(1.5.dp.toPx()))
                     }
+                    if (!row.lasts) drawCircle(colors.primary, 6.dp.toPx(), Offset(LINE.toPx(), center.y))
                 },
             )
             Column(Modifier.weight(1f).padding(vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -279,24 +295,33 @@ private fun TimeDown(rows: List<TenseRow>, onOpen: (TenseRow) -> Unit) = Column(
     }
 }
 
-private val RAIL = 24.dp
+private val RAIL = 32.dp
+
+/** Where the line stands in the rail. The bars are at its other side. */
+private val LINE = 6.dp
 
 private val TenseRow.lasts: Boolean get() = shape == "line"
 
 /** Where each tense of the story stands on the line across, from 0 to 1: a point, or from where to where it lasts. */
 private val PLACES: Map<StoryTense, ClosedFloatingPointRange<Float>> = mapOf(
     StoryTense.PlusQueParfait to 0.06f..0.06f,
-    StoryTense.Imparfait to 0.15f..0.42f,
-    StoryTense.PasseCompose to 0.29f..0.29f,
-    StoryTense.PasseRecent to 0.52f..0.52f,
-    StoryTense.Present to 0.45f..0.62f,
-    StoryTense.FuturProche to 0.7f..0.7f,
-    StoryTense.FuturAnterieur to 0.82f..0.82f,
-    StoryTense.FuturSimple to 0.93f..0.93f,
+    StoryTense.Imparfait to 0.13f..0.37f,
+    StoryTense.PasseCompose to 0.26f..0.26f,
+    StoryTense.PasseRecent to 0.5f..0.5f,
+    StoryTense.Present to 0.42f..0.58f,
+    StoryTense.FuturProche to 0.64f..0.64f,
+    StoryTense.FuturAnterieur to 0.76f..0.76f,
+    StoryTense.FuturSimple to 0.9f..0.9f,
 )
-private const val NOW = 0.62f
+private const val NOW = 0.58f
 
-/** The line of time across a wide page: a picture of what the tiles under it say. */
+/** Whether this happened while [other] lasted, or is [other] itself. */
+private infix fun TenseRow.within(other: TenseRow): Boolean = tense == other.tense || PLACES[tense]?.start?.let { it in PLACES.getValue(other.tense) } == true
+
+/**
+ * The line of time across a wide page: a picture of what the tiles under it say. What happens once is a point
+ * on the line, with its name over it. What lasts is a bar under the line, with its name under that.
+ */
 @Composable
 private fun TimeAcross(rows: List<TenseRow>, modifier: Modifier) {
     val colors = MaterialTheme.colorScheme
@@ -304,66 +329,92 @@ private fun TimeAcross(rows: List<TenseRow>, modifier: Modifier) {
     val style = MaterialTheme.typography.bodyMedium.copy(fontFamily = LocalCardFont.current, color = colors.onSurface)
     val labels = rows.filter { it.tense in PLACES }.map { it to fr(it.fr) }
     val now = stringResource(Res.string.compare_tenses_now)
+    val past = stringResource(Res.string.which_tense_kind_past).lowercase()
+    val future = stringResource(Res.string.which_tense_kind_future).lowercase()
+    val first = stringResource(Res.string.compare_tenses_first)
+    val then = stringResource(Res.string.compare_tenses_then)
     val nowStyle = MaterialTheme.typography.labelLarge.copy(color = colors.onSurface)
+    val aside = MaterialTheme.typography.labelLarge.copy(color = colors.primary)
     val told = stringResource(Res.string.compare_tenses_timeline) + ": " + labels.joinToString(", ") { it.second }
-    BoxWithConstraints(modifier) {
-        val lineHeight = measurerHeight(style)
-        val step = lineHeight + 6.dp
-        Canvas(Modifier.fillMaxWidth().height(step * (LEVELS * 2) + 40.dp).clearAndSetSemantics { contentDescription = told; role = Role.Image }) {
-            val y = size.height / 2
-            val gap = step.toPx()
-            val taken = Array(LEVELS * 2) { ArrayList<ClosedFloatingPointRange<Float>>() }
-            // Where a short line goes from a name down, or up, to the line of time.
-            val stems = Array(LEVELS * 2) { ArrayList<Float>() }
-            drawLine(colors.outline, Offset(0f, y), Offset(size.width, y), 2.dp.toPx())
-            val head = 6.dp.toPx()
-            drawPath(Path().apply { moveTo(size.width, y); lineTo(size.width - head * 1.5f, y - head); lineTo(size.width - head * 1.5f, y + head); close() }, colors.outline)
-            val nowX = NOW * size.width
-            drawLine(colors.onSurface, Offset(nowX, gap), Offset(nowX, size.height - gap), 1.5.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 4.dp.toPx())))
-            val nowText = measurer.measure(now, nowStyle)
-            val pad = 8.dp.toPx()
-            drawText(nowText, topLeft = Offset(nowX - nowText.size.width / 2, gap - nowText.size.height))
-            // It stands on the highest of the lines of names.
-            taken[LEVELS - 1] += (nowX - nowText.size.width / 2 - pad)..(nowX + nowText.size.width / 2 + pad)
-            // What lasts goes under the points that fall within it. The shortest names come nearest the line, where they are least in the way of the others.
-            labels.map { (row, label) -> row to measurer.measure(label, style) }.sortedWith(compareBy({ !it.first.lasts }, { it.second.size.width })).forEach { (row, text) ->
-                val place = PLACES.getValue(row.tense)
-                val from = place.start * size.width
-                val to = place.endInclusive * size.width
-                val middle = (from + to) / 2
-                if (row.lasts) {
-                    drawLine(colors.primaryContainer, Offset(from, y), Offset(to, y), 16.dp.toPx(), StrokeCap.Round)
-                    drawLine(colors.primary, Offset(from, y), Offset(to, y), 3.dp.toPx(), StrokeCap.Round)
-                } else {
-                    drawCircle(colors.primary, 6.dp.toPx(), Offset(middle, y))
-                }
-                // A name stays on its own side of now.
-                val (first, last) = if (middle < nowX) 0f to nowX - pad else nowX + pad to size.width
-                val left = (middle - text.size.width / 2).coerceIn(first, (last - text.size.width).coerceAtLeast(first))
-                val span = (left - pad)..(left + text.size.width + pad)
-                // What lasts is named under the line and what happens once over it: a line further, or on the other side, where another name is in the way.
-                val sides = if (row.lasts) UNDER + OVER else OVER + UNDER
-                fun nearer(level: Int) = level - level % LEVELS until level
-                fun free(level: Int) = taken[level].none { it.start < span.endInclusive && span.start < it.endInclusive } && stems[level].none { it in span } && nearer(level).none { near -> taken[near].any { middle in it } }
-                val level = sides.firstOrNull(::free) ?: sides[LEVELS - 1]
-                taken[level] += span
-                nearer(level).forEach { stems[it] += middle }
-                val away = 14.dp.toPx() + gap * (level % LEVELS)
-                val top = if (level < LEVELS) y - away - text.size.height else y + away
-                if (level % LEVELS > 0) drawLine(colors.outline, Offset(middle, if (level < LEVELS) top + text.size.height else top), Offset(middle, if (level < LEVELS) y - 6.dp.toPx() else y + 8.dp.toPx()), 1.dp.toPx())
-                drawText(text, topLeft = Offset(left, top))
-            }
+    val step = measurerHeight(style) + 6.dp
+    Canvas(modifier.height(STEM + step * (LEVELS + 1) + BAR_AWAY + BAR + step).clearAndSetSemantics { contentDescription = told; role = Role.Image }) {
+        val gap = step.toPx()
+        val y = STEM.toPx() + gap * (LEVELS + 1)
+        val pad = 8.dp.toPx()
+        val nowX = NOW * size.width
+        val (lasting, points) = labels.map { (row, label) -> PLACES.getValue(row.tense) to measurer.measure(label, style) }.partition { it.first.start < it.first.endInclusive }
+
+        val barTop = y + BAR_AWAY.toPx()
+        val barEnd = barTop + BAR.toPx()
+        lasting.forEach { (place, text) ->
+            val from = place.start * size.width
+            val wide = place.endInclusive * size.width - from
+            drawRoundRect(colors.primaryContainer, Offset(from, barTop), Size(wide, BAR.toPx()), CornerRadius(BAR.toPx() / 2))
+            drawRoundRect(colors.primary, Offset(from, barTop), Size(wide, BAR.toPx()), CornerRadius(BAR.toPx() / 2), style = Stroke(1.5.dp.toPx()))
+            // A name longer than its bar has the bar over its middle.
+            val left = if (text.size.width < wide) from + 2.dp.toPx() else from + (wide - text.size.width) / 2
+            drawText(text, topLeft = Offset(left, barEnd + 4.dp.toPx()))
         }
+
+        drawLine(colors.outline, Offset(0f, y), Offset(size.width, y), 2.dp.toPx())
+        val head = 6.dp.toPx()
+        drawPath(Path().apply { moveTo(size.width, y); lineTo(size.width - head * 1.5f, y - head); lineTo(size.width - head * 1.5f, y + head); close() }, colors.outline)
+
+        val taken = Array(LEVELS) { ArrayList<ClosedFloatingPointRange<Float>>() }
+        // Where a short line goes from a name down to its point.
+        val stems = Array(LEVELS) { ArrayList<Float>() }
+        var highest = 0
+        // The shortest names come nearest the line, where they are least in the way of the others.
+        points.sortedBy { it.second.size.width }.forEach { (place, text) ->
+            val x = place.start * size.width
+            // A name starts at its point, so that no other's line has to cross it, and stays on its own side of now.
+            val (least, most) = if (x < nowX) 0f to nowX - pad else nowX + pad to size.width
+            val left = (x - 3.dp.toPx()).coerceIn(least, (most - text.size.width).coerceAtLeast(least))
+            val span = (left - pad)..(left + text.size.width + pad)
+            fun free(level: Int) = taken[level].none { it.start < span.endInclusive && span.start < it.endInclusive } && stems[level].none { it in span } && (0 until level).none { near -> taken[near].any { x in it } }
+            val level = (0 until LEVELS).firstOrNull(::free) ?: (LEVELS - 1)
+            highest = maxOf(highest, level)
+            taken[level] += span
+            (0 until level).forEach { stems[it] += x }
+            val end = y - STEM.toPx() - gap * level
+            drawLine(colors.outline, Offset(x, end), Offset(x, y), 1.dp.toPx())
+            drawCircle(colors.primary, 6.dp.toPx(), Offset(x, y))
+            drawText(text, topLeft = Offset(left, end - text.size.height))
+        }
+
+        // The futur antérieur is over before the futur simple comes, which its place alone doesn't say.
+        val over = PLACES.getValue(StoryTense.FuturAnterieur).start * size.width
+        val next = PLACES.getValue(StoryTense.FuturSimple).start * size.width
+        val lane = barTop + BAR.toPx() / 2
+        val tip = 5.dp.toPx()
+        drawPath(Path().apply { moveTo(over, y + 8.dp.toPx()); lineTo(over, lane); lineTo(next, lane); lineTo(next, y + 9.dp.toPx()) }, colors.primary, style = Stroke(1.5.dp.toPx()))
+        drawPath(Path().apply { moveTo(next - tip, y + 9.dp.toPx() + tip); lineTo(next, y + 9.dp.toPx()); lineTo(next + tip, y + 9.dp.toPx() + tip) }, colors.primary, style = Stroke(1.5.dp.toPx()))
+        listOf(first to over, then to next).forEach { (word, x) ->
+            val text = measurer.measure(word, aside)
+            drawText(text, topLeft = Offset((x - text.size.width / 2).coerceAtMost(size.width - text.size.width), barEnd + 4.dp.toPx()))
+        }
+
+        val nowText = measurer.measure(now, nowStyle)
+        val nowEnd = y - STEM.toPx() - gap * (highest + 1)
+        drawText(nowText, topLeft = Offset(nowX - nowText.size.width / 2, nowEnd - nowText.size.height))
+        val pastText = measurer.measure(past, aside)
+        val besideNow = nowText.size.width / 2 + 20.dp.toPx()
+        drawText(pastText, topLeft = Offset(nowX - besideNow - pastText.size.width, nowEnd - pastText.size.height))
+        drawText(measurer.measure(future, aside), topLeft = Offset(nowX + besideNow, nowEnd - pastText.size.height))
+        drawLine(colors.onSurface, Offset(nowX, nowEnd), Offset(nowX, barEnd), 1.5.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 4.dp.toPx())))
     }
 }
 
 @Composable
 private fun measurerHeight(style: TextStyle): Dp = with(LocalDensity.current) { style.lineHeight.toDp() }
 
-/** How many lines of names there can be on either side. */
+/** How many lines of names there can be over the points. */
 private const val LEVELS = 3
-private val OVER = listOf(0, 1, 2)
-private val UNDER = listOf(3, 4, 5)
+
+/** From the line to the names nearest it, and to the bars, and how thick those are. */
+private val STEM = 14.dp
+private val BAR_AWAY = 14.dp
+private val BAR = 14.dp
 
 /** The group of Which tense? that asks about what this row shows. */
 internal val TenseRow.group: TenseGroup?

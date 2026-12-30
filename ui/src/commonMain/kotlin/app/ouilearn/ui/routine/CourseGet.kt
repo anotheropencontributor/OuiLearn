@@ -63,6 +63,7 @@ import app.ouilearn.core.routine.Course
 import app.ouilearn.core.routine.CourseForm
 import app.ouilearn.core.routine.ReadCourse
 import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.numbersIn
 import app.ouilearn.data.ArrivingCourse
 import app.ouilearn.data.hasRoomToUse
 import app.ouilearn.ui.components.ErrorButtons
@@ -107,6 +108,7 @@ import app.ouilearn.ui.res.routine_use_week
 import app.ouilearn.ui.res.routine_weeks_have
 import app.ouilearn.ui.res.routine_weeks_same
 import app.ouilearn.ui.res.routine_weeks_stay
+import app.ouilearn.ui.res.routine_weeks_whole
 import app.ouilearn.ui.res.routines_full
 import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.launch
@@ -124,7 +126,7 @@ internal fun ArrivingCourse.hasErrors(message: RoutineMessage): Boolean = read.e
 internal fun CourseGet(message: RoutineMessage, got: ArrivingCourse, vm: RoutineViewModel, onClose: () -> Unit, onDone: () -> Unit, onSaved: () -> Unit, onOpen: (String, Int) -> Unit) {
     val read = got.read
     if (!got.hasErrors(message)) {
-        read.course?.let { course -> PageColumn(ReadableWidth) { CoursePreview(course, got.texts, read.leftOut, vm, onClose, onDone, onSaved, onOpen) } }
+        read.course?.let { course -> PageColumn(ReadableWidth) { CoursePreview(course, read.whole, got.texts, read.leftOut, vm, onClose, onDone, onSaved, onOpen) } }
         return
     }
     val errors = shownErrors(read.errors)
@@ -212,6 +214,7 @@ private fun RestNamed(read: ReadCourse, vm: RoutineViewModel, modifier: Modifier
 @Composable
 private fun CoursePreview(
     course: Course,
+    isWhole: Boolean,
     texts: Map<String, OwnText>,
     leftOut: Map<Int, Int>,
     vm: RoutineViewModel,
@@ -234,11 +237,12 @@ private fun CoursePreview(
         val day = today?.today ?: return@PageScaffold
         // The one that is here stays as it was found, also while this page closes after keeping a new one.
         val here = remember(course) { all.like(course) }
-        val whole = here?.course?.updatedBy(course)
+        val whole = here?.course?.let { if (isWhole) it.replacedBy(course) else it.updatedBy(course) }
+        val gone = here?.course?.weeks.orEmpty().count { whole?.week(it.number) == null }
         val same = here != null && whole != null && whole.isSameAs(here.course)
         val onto = here?.takeUnless { both && !same }
         val sent = if (onto == null) course else whole ?: course
-        val inUse = s.routine.week.takeIf { onto != null && s.routine.enabled && s.routine.course == onto.id }
+        val inUse = s.routine.week?.takeIf { s.routine.enabled && s.routine.course == onto?.id }?.let { number -> onto?.course?.numbersIn(sent)?.get(number) ?: number }
         val next = course.next(day, inUse)?.takeIf { it.items.isNotEmpty() }
         val open: (Int) -> Unit = { number ->
             if (!pressed) {
@@ -249,7 +253,10 @@ private fun CoursePreview(
         Column(Modifier.padding(padding).fillPage()) {
             Scrolling(Modifier.weight(1f, fill = fillsPage).fillMaxWidth()) {
                 CourseHeading(course)
-                if (here != null && !same) SameName(Res.string.routine_weeks_have, both, Modifier.padding(top = Spacing.m)) { both = !both }
+                if (here != null && !same) {
+                    val said = if (gone == 0) stringResource(Res.string.routine_weeks_have) else pluralStringResource(Res.plurals.routine_weeks_whole, gone, gone)
+                    SameName(said, both, Modifier.padding(top = Spacing.m)) { both = !both }
+                }
                 Weeks(course, day, inUse, Modifier.padding(top = Spacing.m), leftOut, onOpen = open)
                 if (!same) ScrolledNote(stringResource(Res.string.routine_weeks_stay))
                 Column(Modifier.padding(top = Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {

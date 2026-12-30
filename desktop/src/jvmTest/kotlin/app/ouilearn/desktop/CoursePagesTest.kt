@@ -13,6 +13,7 @@ package app.ouilearn.desktop
 
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsActions
@@ -26,8 +27,10 @@ import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.unit.Density
 import androidx.navigationevent.DirectNavigationEventInput
@@ -134,7 +137,7 @@ class CoursePagesTest {
             click("Week 2: The past")
             waitFor("The past")
             click("Back")
-            waitFor("3 weeks. Open a week to see its steps or change them.")
+            waitFor("Open a week to see its steps or change them.")
         }
     }
 
@@ -332,7 +335,7 @@ class CoursePagesTest {
             assertTrue("week 2" !in sent, sent)
             click("Close")
             click("Back")
-            waitFor("3 weeks. Open a week to see its steps or change them.")
+            waitFor("Open a week to see its steps or change them.")
             waitFor("In use")
         }
     }
@@ -360,6 +363,156 @@ class CoursePagesTest {
             click("Save for later")
             waitFor { app.courses.size == 2 }
             waitFor("My routines")
+        }
+    }
+
+    /** The message above as it is kept, with the learner in its week [number]. */
+    private fun keep(app: DesktopApp, number: Int) = runBlocking {
+        val id = app.container.courses.arriving(message)!!.let { app.container.courses.keep(it.read.course!!).id }
+        app.container.routines.use(app.course.week(number)!!.toUse(app.course.name, id))
+    }
+
+    private val DesktopApp.abouts get() = course.weeks.map { it.about }
+
+    @Test
+    fun weeksAreAddedMovedAndRemovedOnAPhone() = withApp { app ->
+        keep(app, 2)
+        val kept = app.course
+        val routine = app.settings.routine
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            click("Week 2: The past")
+            // A new week opens, ready for its first step.
+            waitFor("Add a week")
+            click("Add a week")
+            waitFor("Week 4")
+            waitFor("Add a step")
+            click("Back")
+            click("Undo")
+            waitFor { app.course == kept }
+
+            click("Edit")
+            click("Week 1: Daily life")
+            assertTrue(!shows("Move week 1 earlier"), "nowhere to go")
+            click("Move week 1 later")
+            waitFor("Week moved")
+            waitFor { app.abouts == listOf("The past", "Daily life", "A week off") }
+            waitFor("Week 1: The past")
+            assertEquals(routine.copy(week = 1), app.settings.routine)
+            click("Undo")
+            waitFor { app.course == kept && app.settings.routine == routine }
+            waitFor("Week 1: Daily life")
+
+            click("Week 1: Daily life")
+            click("Duplicate this week")
+            waitFor { app.abouts == listOf("Daily life", "Daily life", "The past", "A week off") }
+            waitFor("Week 2: Daily life")
+            click("Week 2: Daily life")
+            click("Remove this week")
+            waitFor("Week removed")
+            waitFor { app.course == kept && app.settings.routine == routine }
+            click("Done")
+            waitFor("Open a week to see its steps or change them.")
+
+            // The page of the week in use closes with it, and its steps stay.
+            click("Week 2: The past")
+            waitFor("Week 2 is in use.")
+            click("More options")
+            click("Remove this week")
+            waitFor("Week removed. Its steps stay in your routine.")
+            waitFor { app.settings.routine == routine.copy(course = null, week = null) }
+            assertEquals(listOf(1, 2), app.course.weeks.map { it.number })
+            click("Undo")
+            waitFor { app.course == kept && app.settings.routine == routine }
+        }
+    }
+
+    @Test
+    fun aWeekIsDraggedByItsHandle() = withApp { app ->
+        keep(app, 1)
+        val kept = app.course
+        runDesktopComposeUiTest(width = 412, height = 900) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            click("Week 1: Daily life")
+            click("Edit")
+            fun drag(from: String, x: Float, to: String) {
+                fun bounds(text: String) = onAllNodes(hasText(text) and hasClickAction()).fetchSemanticsNodes().first().boundsInRoot
+                val start = bounds(from)
+                val way = bounds(to).center.y - start.center.y
+                onRoot().performTouchInput {
+                    down(Offset(start.left + x, start.center.y))
+                    repeat(20) { moveBy(Offset(0f, way * 1.1f / 20)) }
+                    up()
+                }
+            }
+            waitFor("Done")
+            // A finger on the rest of the row scrolls the page.
+            drag("Week 1: Daily life", 150f, "Week 3: A week off")
+            waitForIdle()
+            assertEquals(kept, app.course)
+            drag("Week 1: Daily life", 20f, "Week 3: A week off")
+            waitFor { app.abouts == listOf("The past", "A week off", "Daily life") }
+            waitFor { app.settings.routine.week == 3 }
+            waitFor("Week 3: Daily life")
+            drag("Week 3: Daily life", 20f, "Week 2: A week off")
+            waitFor { app.abouts == listOf("The past", "Daily life", "A week off") }
+        }
+    }
+
+    @Test
+    fun aWidePageStaysWithTheWeekItShows() = withApp { app ->
+        keep(app, 1)
+        val kept = app.course
+        runDesktopComposeUiTest(width = 1440, height = 1000) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            fun shown() = texts().count { it == "The past" || it == "Week 2: The past" || it == "Week 1: The past" || it == "Week 3: The past" }
+            click("Settings")
+            click("Routine")
+            click("Week 1: Daily life")
+            click("Week 2: The past")
+            waitFor("Food and cooking")
+            click("Edit")
+            click("Week 1: Daily life")
+            click("Add a week after this one")
+            waitFor { app.abouts == listOf("Daily life", null, "The past", "A week off") }
+            // The new week is the one to fill now.
+            waitFor { !shows("Food and cooking") && shows("Week 2") }
+            click("Undo")
+            waitFor { app.course == kept }
+            click("Week 2: The past")
+            click("Move week 2 earlier")
+            waitFor { app.abouts == listOf("The past", "Daily life", "A week off") }
+            click("Done")
+            click("Week 1: The past")
+            waitFor("Food and cooking")
+            assertTrue(shown() >= 2)
+            click("More options")
+            click("Remove this week")
+            waitFor { app.abouts == listOf("Daily life", "A week off") }
+            waitFor("Describe your day")
+            click("Undo")
+            waitFor { app.abouts == listOf("The past", "Daily life", "A week off") }
+        }
+    }
+
+    /** A teacher who takes the last week out and shares the routine again has it gone everywhere. */
+    @Test
+    fun aShorterRoutineTakesTheWholeOfTheOldOnesPlace() = withApp { app ->
+        keep(app, 1)
+        val shorter = message.replace("week 3 | | A week off\n", "") + "\n+ weeks | 2"
+        val before = app.settings.routine
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = Launch.Received(shorter), onLaunchHandled = {}) }
+            waitFor("You already have a routine with this name. This one takes its place. 1 week isn’t in it any more and will be removed.")
+            click("Save for later")
+            waitFor { app.course.weeks.map { it.number } == listOf(1, 2) }
+            assertEquals(before, app.settings.routine)
+            click("Undo")
+            waitFor { app.course.weeks.size == 3 }
         }
     }
 

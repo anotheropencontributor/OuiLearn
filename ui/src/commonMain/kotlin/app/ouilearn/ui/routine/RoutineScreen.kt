@@ -31,6 +31,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardActions
@@ -264,8 +265,7 @@ fun RoutineStepPage(step: RoutineStep, onBack: () -> Unit, open: RoutineLinks) {
 
 /** A column that scrolls by itself, with the hint that it goes on. */
 @Composable
-internal fun Scrolling(modifier: Modifier, start: Dp = Spacing.l, content: @Composable ColumnScope.() -> Unit) {
-    val scroll = rememberScrollState()
+internal fun Scrolling(modifier: Modifier, start: Dp = Spacing.l, scroll: ScrollState = rememberScrollState(), content: @Composable ColumnScope.() -> Unit) {
     ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = modifier) {
         Column(Modifier.fillPage().verticalScroll(scroll).padding(start = start, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl), content = content)
     }
@@ -349,13 +349,16 @@ private fun RoutineBody(s: Settings, vm: RoutineViewModel, open: RoutineLinks, p
 /** **Add a step**, under the steps of [routine], or that it has as many as it can. */
 @Composable
 internal fun AddStep(routine: Routine, onAdd: () -> Unit) {
-    if (routine.items.size < Routine.MAX_ITEMS) {
-        TextButton(onClick = onAdd, shapes = pressShapes(), contentPadding = PaddingValues(horizontal = PLACE_INSET), modifier = Modifier.bleed(PLACE_INSET).padding(vertical = Spacing.xs).heightIn(min = 48.dp)) {
-            Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(24.dp))
-            Text(stringResource(Res.string.routine_add_step), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(start = Spacing.m))
-        }
-    } else {
-        Quiet(stringResource(Res.string.routine_full, Routine.MAX_ITEMS), Modifier.padding(vertical = Spacing.m))
+    if (routine.items.size < Routine.MAX_ITEMS) AddRow(stringResource(Res.string.routine_add_step), onAdd)
+    else Quiet(stringResource(Res.string.routine_full, Routine.MAX_ITEMS), Modifier.padding(vertical = Spacing.m))
+}
+
+/** The last row of a list, which adds one more to it. */
+@Composable
+internal fun AddRow(label: String, onAdd: () -> Unit) {
+    TextButton(onClick = onAdd, shapes = pressShapes(), contentPadding = PaddingValues(horizontal = PLACE_INSET), modifier = Modifier.bleed(PLACE_INSET).padding(vertical = Spacing.xs).heightIn(min = 48.dp)) {
+        Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(24.dp))
+        Text(label, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(start = Spacing.m))
     }
 }
 

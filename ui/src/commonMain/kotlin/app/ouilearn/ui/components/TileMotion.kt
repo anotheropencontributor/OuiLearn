@@ -21,7 +21,7 @@ import androidx.compose.ui.unit.IntOffset
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
-/** Where a tile is on its way to its place among the others. */
+/** Where a tile, or a row of a list that can be put in order, is on its way to its place. */
 internal class TileMotion {
     var target by mutableStateOf(IntOffset.Zero)
     private var way: Animatable<IntOffset, AnimationVector2D>? by mutableStateOf(null)

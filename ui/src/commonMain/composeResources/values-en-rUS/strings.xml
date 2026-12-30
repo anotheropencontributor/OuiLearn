@@ -60,6 +60,10 @@
     <string name="routine_all_tenses_detail">Every tense you practice counts</string>
     <string name="routine_all_words_detail">Every group you practice counts</string>
     <string name="routine_about_topic">The topic’s words count in Study and when you practice the topic on its own.</string>
+    <plurals name="routine_weeks_whole">
+        <item quantity="one">You already have a routine with this name. This one takes its place. %1$d week isn’t in it anymore and will be removed.</item>
+        <item quantity="other">You already have a routine with this name. This one takes its place. %1$d weeks aren’t in it anymore and will be removed.</item>
+    </plurals>
     <string name="phrase_practise_missed">Practice what you missed</string>
     <string name="info_expressions_body">Practice the idioms and set phrases in your cards: what they mean, how to say them, and where they fit. An idiom’s meaning isn’t in its words (poser un lapin, to stand someone up). Change lets you pick one family, such as animals or feelings. What you miss comes back, and nothing here changes your reviews. Every 20 right answers on the first try earn a star.</string>
     <string name="info_constructions_body">Constructions are patterns you complete, such as avoir beau + infinitive (however much…) or il vaut mieux + infinitive (it’s better to). Typing the gaps practices the forms they need. Change lets you pick one family, such as comparing. What you miss comes back, and nothing here changes your reviews. Every 20 right answers on the first try earn a star.</string>

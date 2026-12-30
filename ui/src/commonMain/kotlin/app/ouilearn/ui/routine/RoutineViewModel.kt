@@ -15,6 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.reading.OwnText
+import app.ouilearn.core.routine.ChangedWeeks
 import app.ouilearn.core.routine.Course
 import app.ouilearn.core.routine.CourseWeek
 import app.ouilearn.core.routine.GoalKind
@@ -25,7 +26,10 @@ import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.routine.SharedRoutine
+import app.ouilearn.core.routine.adding
 import app.ouilearn.core.routine.goalProgress
+import app.ouilearn.core.routine.moving
+import app.ouilearn.core.routine.removing
 import app.ouilearn.data.ArrivingCourse
 import app.ouilearn.data.DataServices
 import app.ouilearn.data.FewerNew
@@ -44,14 +48,20 @@ import app.ouilearn.ui.res.routine_deleted
 import app.ouilearn.ui.res.routine_saved
 import app.ouilearn.ui.res.routine_step_removed
 import app.ouilearn.ui.res.routine_used
+import app.ouilearn.ui.res.routine_week_added
+import app.ouilearn.ui.res.routine_week_moved
+import app.ouilearn.ui.res.routine_week_removed
+import app.ouilearn.ui.res.routine_week_removed_used
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
@@ -59,6 +69,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import org.jetbrains.compose.resources.StringResource
 
 /** One [week] of the routine in weeks that is kept under the ID [course]. */
@@ -224,6 +235,37 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null)
         data.scope.launch { data.courses.describe(week.course, week.week, about) }
     }
 
+    /** Adds a week to the routine [id] after the week [after], a [copy] of that one or one without steps. Gives its number. */
+    suspend fun addWeek(id: String, after: Int, copy: Boolean, notes: OpenNotes?): Int? =
+        rearrange(id, notes, { Res.string.routine_week_added }) { it.adding(after, copy) }?.added
+
+    /** Moves the week [number] of the routine [id] by as many places as [by] says. Gives where every week is now. */
+    suspend fun moveWeek(id: String, number: Int, by: Int, notes: OpenNotes?): Map<Int, Int>? =
+        rearrange(id, notes, { Res.string.routine_week_moved }) { it.moving(number, by) }?.numbers
+
+    /** Takes the week [number] out of the routine [id], with a line that can put it back. */
+    suspend fun removeWeek(id: String, number: Int, notes: OpenNotes?): Boolean {
+        val day = today.value?.today ?: data.routine.now()?.today ?: return false
+        return rearrange(id, notes, { own ->
+            if (own.routine.course == id && own.routine.week == number) Res.string.routine_week_removed_used else Res.string.routine_week_removed
+        }) { it.removing(number, day) } != null
+    }
+
+    /** The same for a page that closes with its week. */
+    fun removeWeekLater(id: String, number: Int, notes: OpenNotes?) {
+        data.scope.launch { removeWeek(id, number, notes) }
+    }
+
+    /** Saves [change] also when the page closes meanwhile, and returns once the pages show it. */
+    private suspend fun rearrange(id: String, notes: OpenNotes?, said: (Settings) -> StringResource, change: (Course) -> ChangedWeeks?): ChangedWeeks? {
+        val done = data.scope.async {
+            val before = data.settings.current()
+            data.courses.rearrange(id, change)?.also { notes?.say(said(before), it.undo) }?.weeks
+        }.await() ?: return null
+        withTimeoutOrNull(1_000) { courses.first { all -> all?.firstOrNull { it.id == id }?.course == done.course } }
+        return done
+    }
+
     fun deleteCourse(id: String, notes: OpenNotes?) {
         data.scope.launch {
             val undo = data.courses.delete(id)
@@ -231,8 +273,8 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null)
         }
     }
 
-    /** [kept] as a message to send, or one [week] of it, with the learner's own texts it asks for. */
-    suspend fun message(kept: Course): Pair<String, List<OwnText>> = withContext(Dispatchers.Default) { data.courses.message(kept) }
+    /** [kept] as a message to send, the [whole] of it or one week, with the learner's own texts it asks for. */
+    suspend fun message(kept: Course, whole: Boolean): Pair<String, List<OwnText>> = withContext(Dispatchers.Default) { data.courses.message(kept, whole) }
 
     /** Uses [plan], with the [texts] that came with it. A newer version of the routine in use [replaces] it. */
     fun use(plan: Routine, again: Set<RoutineStep>, notes: OpenNotes?, texts: Map<RoutineStep, OwnText> = emptyMap(), replaces: Boolean = false) = take(plan, texts, notes, Res.string.routine_used) { new ->

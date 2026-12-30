@@ -12,10 +12,12 @@
 package app.ouilearn.ui.routine
 
 import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Column
@@ -34,6 +36,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
@@ -42,9 +45,11 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -72,6 +77,7 @@ import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.Chevron
 import app.ouilearn.ui.components.ClosesSide
 import app.ouilearn.ui.components.ComeInWith
+import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.MenuItem
@@ -96,6 +102,8 @@ import app.ouilearn.ui.platform.BackHandler
 import app.ouilearn.ui.reading.Foot
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_delete
+import app.ouilearn.ui.res.action_done
+import app.ouilearn.ui.res.action_edit
 import app.ouilearn.ui.res.routine_rename
 import app.ouilearn.ui.res.routine_screen_title
 import app.ouilearn.ui.res.routine_share
@@ -103,19 +111,26 @@ import app.ouilearn.ui.res.routine_share_body
 import app.ouilearn.ui.res.routine_share_unnamed
 import app.ouilearn.ui.res.routine_use_week
 import app.ouilearn.ui.res.routine_week
+import app.ouilearn.ui.res.routine_week_add
 import app.ouilearn.ui.res.routine_week_changes
+import app.ouilearn.ui.res.routine_week_duplicate
 import app.ouilearn.ui.res.routine_week_off
 import app.ouilearn.ui.res.routine_week_off_rest
+import app.ouilearn.ui.res.routine_week_remove
 import app.ouilearn.ui.res.routine_week_share
 import app.ouilearn.ui.res.routine_week_subject
 import app.ouilearn.ui.res.routine_week_subject_field
 import app.ouilearn.ui.res.routine_week_used
+import app.ouilearn.ui.res.routine_weeks_dates
+import app.ouilearn.ui.res.routine_weeks_full
+import app.ouilearn.ui.res.routine_weeks_move
 import app.ouilearn.ui.res.routine_weeks_open
 import app.ouilearn.ui.res.routine_weeks_share_how
 import app.ouilearn.ui.res.routine_weeks_stay
 import app.ouilearn.ui.res.routines_full
 import app.ouilearn.ui.res.routines_unnamed
 import app.ouilearn.ui.theme.Spacing
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 
 /** Where the pages of a routine in weeks lead. Each has the number of a week, and [share] none for all of them. [named] is the lesson or text that a step asks for. */
@@ -144,6 +159,7 @@ private fun CoursePages(id: String, onBack: () -> Unit, open: CourseLinks, namin
     var key by rememberSaveable { mutableStateOf(startStep?.key) }
     var picking by rememberSaveable { mutableStateOf(false) }
     var adding by rememberSaveable { mutableStateOf(false) }
+    var moving by remember { mutableStateOf(false) }
     BackWhenGone(courses != null && kept == null, onBack)
     ComeInWith(ready = kept != null && own != null && today != null)
     BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -156,7 +172,7 @@ private fun CoursePages(id: String, onBack: () -> Unit, open: CourseLinks, namin
         val course = kept.course
         val at = standing(kept, s.routine, day)
         if (!isWide()) {
-            PageColumn(ReadableWidth) { WeeksPage(kept, at, s, courses.orEmpty(), day, vm, onBack, open, naming) }
+            PageColumn(ReadableWidth) { WeeksPage(kept, at, s, courses.orEmpty(), day, vm, onBack, open, naming, moving) { moving = it } }
             return@BoxWithConstraints
         }
         val week = opened?.let(course::week) ?: at.next ?: course.weeks.first()
@@ -185,16 +201,29 @@ private fun CoursePages(id: String, onBack: () -> Unit, open: CourseLinks, namin
             return@BoxWithConstraints
         }
         ClosesSide(open = step != null) { key = null }
+        val changes = weekChanges(kept, vm, onMoved = { numbers -> opened = numbers[week.number] }, onAdded = {
+            opened = it
+            key = null
+        }, onRemoved = { number ->
+            // The next one has its number now, and after the last there is only the one before.
+            val left = course.weeks.map { it.number } - number
+            opened = if (week.number > number) left.lastOrNull { it < week.number } else if (week.number == number && left.none { it > number }) left.last() else week.number
+            if (week.number == number) key = null
+        })
+        EndsMoving(moving) { moving = false }
         PageColumn(WIDEST) {
-            PageScaffold(topBar = { BackBar(course.name?.let { fr(it) } ?: stringResource(Res.string.routines_unnamed), onBack) { CourseActions(kept, week, vm, naming, open.share) } }) { padding ->
+            PageScaffold(topBar = { BackBar(course.name?.let { fr(it) } ?: stringResource(Res.string.routines_unnamed), onBack) { CourseActions(kept, week, vm, naming, open.share, changes) } }) { padding ->
                 val sides = rememberFoldColumns(0.dp)
                 Row(Modifier.padding(padding).fillMaxSize().then(sides.modifier), horizontalArrangement = Arrangement.spacedBy(sides.gap)) {
-                    Scrolling(Modifier.weight(sides.first)) {
-                        GroupHeading(weeksText(course), Modifier.padding(bottom = Spacing.xs))
-                        Weeks(course, day, at.inUse, unfinished = unfinishedIn(course, at.inUse, vm), shown = week.number) {
+                    val scroll = rememberScrollState()
+                    Scrolling(Modifier.weight(sides.first), scroll = scroll) {
+                        WithEdit(course, moving, { moving = it }) { GroupHeading(weeksText(course)) }
+                        if (moving) MovingHint(course)
+                        WeeksToOpen(course, day, at.inUse, unfinishedIn(course, at.inUse, vm), scroll, s.haptics, changes.takeIf { moving }, shown = week.number) {
                             opened = it
                             key = null
                         }
+                        AddWeek(course) { changes.add(course.weeks.last().number, false) }
                     }
                     Scrolling(Modifier.weight(sides.second), start = Spacing.s) {
                         InUsePanel {
@@ -248,14 +277,23 @@ internal fun BackWhenGone(vm: RoutineViewModel, week: WeekOf, onBack: () -> Unit
 }
 
 @Composable
-private fun WeeksPage(kept: KeptCourse, at: CourseStanding, s: Settings, courses: List<KeptCourse>, today: Long, vm: RoutineViewModel, onBack: () -> Unit, open: CourseLinks, naming: Naming) {
+private fun WeeksPage(
+    kept: KeptCourse, at: CourseStanding, s: Settings, courses: List<KeptCourse>, today: Long, vm: RoutineViewModel, onBack: () -> Unit, open: CourseLinks, naming: Naming,
+    moving: Boolean, onMoving: (Boolean) -> Unit,
+) {
+    val stays = weekChanges(kept, vm)
+    val changes = weekChanges(kept, vm, onAdded = open.week)
+    EndsMoving(moving) { onMoving(false) }
     PageScaffold(topBar = { BackBar(stringResource(Res.string.routine_screen_title), onBack) { CourseActions(kept, null, vm, naming, open.share) } }) { padding ->
         val scroll = rememberScrollState()
         Column(Modifier.padding(padding).fillMaxSize()) {
             ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.weight(1f).fillMaxWidth()) {
                 Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl)) {
-                    CourseHeading(kept.course)
-                    Weeks(kept.course, today, at.inUse, Modifier.padding(top = Spacing.m), unfinished = unfinishedIn(kept.course, at.inUse, vm), onOpen = open.week)
+                    CourseName(kept.course)
+                    WithEdit(kept.course, moving, onMoving) { Quiet(weeksText(kept.course)) }
+                    if (moving) MovingHint(kept.course) else Quiet(stringResource(Res.string.routine_weeks_open), Modifier.padding(bottom = Spacing.s))
+                    WeeksToOpen(kept.course, today, at.inUse, unfinishedIn(kept.course, at.inUse, vm), scroll, s.haptics, stays.takeIf { moving }, shown = null, open.week)
+                    AddWeek(kept.course) { (if (moving) stays else changes).add(kept.course.weeks.last().number, false) }
                     ScrolledNote(stringResource(Res.string.routine_weeks_stay))
                 }
             }
@@ -280,8 +318,65 @@ private fun unfinishedIn(course: Course, inUse: Int?, vm: RoutineViewModel): Map
 /** The name of a routine in weeks, how many there are, and that they open, when each [opens]. */
 @Composable
 internal fun CourseHeading(course: Course, opens: Boolean = true) {
-    Text(course.name?.let { fr(it) } ?: stringResource(Res.string.routine_share_unnamed), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
+    CourseName(course)
     Quiet(if (opens) weeksText(course) + ". " + stringResource(Res.string.routine_weeks_open) else weeksText(course), Modifier.padding(top = Spacing.xs))
+}
+
+@Composable
+private fun CourseName(course: Course) =
+    Text(course.name?.let { fr(it) } ?: stringResource(Res.string.routine_share_unnamed), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
+
+/** [main] with **Edit** at its end, or **Done** while the weeks are [moving]. One week alone has nothing to move. */
+@Composable
+private fun WithEdit(course: Course, moving: Boolean, onMoving: (Boolean) -> Unit, main: @Composable () -> Unit) {
+    if (course.weeks.size < 2 && !moving) return Box(Modifier.heightIn(min = 48.dp), contentAlignment = Alignment.CenterStart) { main() }
+    // The last word ends where the rows do.
+    EndOrUnder(
+        end = { TextButton(onClick = { onMoving(!moving) }, shapes = pressShapes()) { Text(stringResource(if (moving) Res.string.action_done else Res.string.action_edit)) } },
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+        under = 0.dp,
+        reach = 12.dp,
+        main = main,
+    )
+}
+
+/** How the weeks are moved, and what becomes of the dates when there are any. */
+@Composable
+private fun MovingHint(course: Course) = Quiet(
+    listOfNotNull(Res.string.routine_weeks_move, Res.string.routine_weeks_dates.takeIf { course.weeks.any { it.start != null } }).map { stringResource(it) }.joinToString(" "),
+    Modifier.padding(bottom = Spacing.s),
+)
+
+/** The weeks, to open one of them, or to move them while there are [changes] to make. */
+@Composable
+private fun WeeksToOpen(course: Course, today: Long, inUse: Int?, unfinished: Map<Int, Int>, scroll: ScrollState, haptics: Boolean, changes: WeekChanges?, shown: Int?, onOpen: (Int) -> Unit) {
+    if (changes == null) Weeks(course, today, inUse, unfinished = unfinished, shown = shown, onOpen = onOpen)
+    else MovingWeeks(course, today, inUse, scroll, haptics, shown, changes)
+}
+
+@Composable
+private fun AddWeek(course: Course, onAdd: () -> Unit) {
+    if (course.weeks.size < Course.MAX_WEEKS) AddRow(stringResource(Res.string.routine_week_add), onAdd)
+    else Quiet(stringResource(Res.string.routine_weeks_full, Course.MAX_WEEKS), Modifier.padding(vertical = Spacing.m))
+}
+
+/** Back ends moving the weeks before it leaves the page. */
+@Composable
+private fun EndsMoving(moving: Boolean, onEnd: () -> Unit) {
+    val resumed = LocalLifecycleOwner.current.lifecycle.currentStateAsState().value.isAtLeast(Lifecycle.State.RESUMED)
+    BackHandler(enabled = moving && resumed, onBack = onEnd)
+}
+
+/** The changes to the weeks of [kept], each saved at once. A page that shows one of them follows with [onMoved], [onAdded], and [onRemoved]. */
+@Composable
+private fun weekChanges(kept: KeptCourse, vm: RoutineViewModel, onMoved: (Map<Int, Int>) -> Unit = {}, onAdded: (Int) -> Unit = {}, onRemoved: (Int) -> Unit = {}): WeekChanges {
+    val notes = LocalOpenNotes.current
+    val scope = rememberCoroutineScope()
+    return WeekChanges(
+        move = { number, by -> vm.moveWeek(kept.id, number, by, notes)?.also(onMoved) != null },
+        add = { after, copy -> scope.launch { vm.addWeek(kept.id, after, copy, notes)?.let(onAdded) } },
+        remove = { number -> scope.launch { if (vm.removeWeek(kept.id, number, notes)) onRemoved(number) } },
+    )
 }
 
 @Composable
@@ -289,11 +384,23 @@ private fun WeekPage(id: String, number: Int, onBack: () -> Unit, open: CourseLi
     val vm = routineViewModel()
     val courses by vm.courses.collectAsStateWithLifecycle()
     val own by vm.own.collectAsStateWithLifecycle()
-    val kept = courses?.firstOrNull { it.id == id }
+    // What is removed stays on the page while that closes, since the next week has its number by then.
+    var removed by remember { mutableStateOf<KeptCourse?>(null) }
+    val kept = removed ?: courses?.firstOrNull { it.id == id }
     val week = kept?.course?.week(number)
+    val notes = LocalOpenNotes.current
     BackWhenGone(courses != null && week == null, onBack)
     ComeInWith(ready = kept != null && own != null)
-    PageScaffold(topBar = { BackBar(stringResource(Res.string.routine_week, number), onBack) { if (kept != null && week != null) WeekActions(week, naming, open.share) } }) { padding ->
+    PageScaffold(topBar = { BackBar(stringResource(Res.string.routine_week, number), onBack) {
+        if (kept != null && week != null) {
+            val changes = weekChanges(kept, vm, onAdded = open.week)
+            WeekActions(kept.course, week, naming, open.share, WeekChanges(changes.move, changes.add) {
+                removed = kept
+                vm.removeWeekLater(id, number, notes)
+                onBack()
+            })
+        }
+    } }) { padding ->
         val s = own ?: return@PageScaffold
         if (kept == null || week == null) return@PageScaffold StillReading(padding)
         val scroll = rememberScrollState()
@@ -304,7 +411,7 @@ private fun WeekPage(id: String, number: Int, onBack: () -> Unit, open: CourseLi
                     Text(week.about?.let { fr(it) } ?: name ?: stringResource(Res.string.routine_week, number), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
                     val under = listOfNotNull(name.takeIf { week.about != null }, weekStart(week)).joinToString(" · ")
                     if (under.isNotEmpty()) Quiet(under, Modifier.padding(top = Spacing.xs))
-                    WeekSteps(routineViewModel(WeekOf(id, number)), dated = week.start != null, shown = null, onStep = { open.step(number, it) }, onAdd = { open.add(number) })
+                    WeekSteps(routineViewModel(WeekOf(id, number)), dated = week.start != null, shown = null, removed = week.takeIf { removed != null }?.routine(kept.course.name), onStep = { open.step(number, it) }, onAdd = { open.add(number) })
                     ScrolledNote(stringResource(Res.string.routine_week_changes))
                 }
             }
@@ -318,10 +425,10 @@ private fun WeekPage(id: String, number: Int, onBack: () -> Unit, open: CourseLi
 
 /** The steps of the week that [vm] is about, and **Add a step**. Only a week off that is [dated] is known to the streak. */
 @Composable
-private fun WeekSteps(vm: RoutineViewModel, dated: Boolean, shown: RoutineStep?, onStep: (RoutineStep) -> Unit, onAdd: () -> Unit) {
+private fun WeekSteps(vm: RoutineViewModel, dated: Boolean, shown: RoutineStep?, removed: Routine? = null, onStep: (RoutineStep) -> Unit, onAdd: () -> Unit) {
     val settings by vm.settings.collectAsStateWithLifecycle()
     val done by vm.done.collectAsStateWithLifecycle()
-    val routine = settings?.routine ?: return
+    val routine = removed ?: settings?.routine ?: return
     val names = rememberNamed(routine) ?: return
     val finished = done ?: return
     if (routine.items.isEmpty()) Quiet(stringResource(if (dated) Res.string.routine_week_off_rest else Res.string.routine_week_off), Modifier.padding(top = Spacing.l))
@@ -362,21 +469,21 @@ private fun UseWeek(kept: KeptCourse, week: CourseWeek, s: Settings, courses: Li
 
 /** **Share this routine**, and what else can be done with [kept], and on a wide page with the [week] beside its weeks. */
 @Composable
-private fun CourseActions(kept: KeptCourse, week: CourseWeek?, vm: RoutineViewModel, naming: Naming, onShare: (Int?) -> Unit) {
+private fun CourseActions(kept: KeptCourse, week: CourseWeek?, vm: RoutineViewModel, naming: Naming, onShare: (Int?) -> Unit, changes: WeekChanges? = null) {
     val notes = LocalOpenNotes.current
     val share = stringResource(Res.string.routine_share)
     BarButton(share, "square.and.arrow.up", onClick = { onShare(null) }) {
         Tip(share) { IconButton(onClick = { onShare(null) }) { Icon(Icons.Outlined.Share, contentDescription = share) } }
     }
     MoreButton(
-        (if (week == null) emptyList() else weekItems(week, onShare) { naming.week = week.number }) +
+        (if (week == null || changes == null) emptyList() else weekItems(kept.course, week, onShare, changes) { naming.week = week.number }) +
             MenuItem(stringResource(Res.string.routine_rename), "pencil") { naming.course = true } +
             MenuItem(stringResource(Res.string.action_delete), "trash") { vm.deleteCourse(kept.id, notes) },
     )
 }
 
 @Composable
-private fun WeekActions(week: CourseWeek, naming: Naming, onShare: (Int?) -> Unit) = MoreButton(weekItems(week, onShare) { naming.week = week.number })
+private fun WeekActions(course: Course, week: CourseWeek, naming: Naming, onShare: (Int?) -> Unit, changes: WeekChanges) = MoreButton(weekItems(course, week, onShare, changes) { naming.week = week.number })
 
 /** What the learner is giving words to: the name of the routine in weeks, or the subject of one [week]. */
 private class Naming(course: MutableState<Boolean>, week: MutableState<Int?>) {
@@ -407,9 +514,12 @@ private fun NamingDialog(id: String, naming: Naming) {
 }
 
 @Composable
-private fun weekItems(week: CourseWeek, onShare: (Int?) -> Unit, onDescribe: () -> Unit): List<MenuItem> = listOf(
+private fun weekItems(course: Course, week: CourseWeek, onShare: (Int?) -> Unit, changes: WeekChanges, onDescribe: () -> Unit): List<MenuItem> = listOfNotNull(
     MenuItem(stringResource(Res.string.routine_week_share), "square.and.arrow.up") { onShare(week.number) },
     MenuItem(stringResource(Res.string.routine_week_subject), "pencil", onDescribe),
+    MenuItem(stringResource(Res.string.routine_week_duplicate), "plus.square.on.square") { changes.add(week.number, true) }.takeIf { course.weeks.size < Course.MAX_WEEKS },
+    // The only one goes with the routine.
+    MenuItem(stringResource(Res.string.routine_week_remove), "minus.circle") { changes.remove(week.number) }.takeIf { course.weeks.size > 1 },
 )
 
 @Composable
@@ -427,7 +537,7 @@ fun ShareCourseScreen(id: String, week: Int?, onBack: () -> Unit) {
     val whole = courses?.firstOrNull { it.id == id }?.course
     BackWhenGone(courses != null && whole == null, onBack)
     val sent = whole?.let { course -> week?.let { number -> course.copy(weeks = course.weeks.filter { it.number == number }) } ?: course }?.takeIf { it.weeks.isNotEmpty() }
-    val lines by produceState<Pair<String, List<OwnText>>?>(null, sent) { value = sent?.let { vm.message(it) } }
+    val lines by produceState<Pair<String, List<OwnText>>?>(null, sent) { value = sent?.let { vm.message(it, whole = week == null) } }
     val message = lines?.let { (code, texts) ->
         val name = sent?.name ?: stringResource(Res.string.routine_share_unnamed)
         val about = sent?.let { course -> course.weeks.singleOrNull()?.let { weekTitle(it) } ?: weeksText(course) }.orEmpty()

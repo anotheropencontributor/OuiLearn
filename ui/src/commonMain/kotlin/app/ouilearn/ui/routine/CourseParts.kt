@@ -144,63 +144,75 @@ internal fun weekStart(week: CourseWeek): String? {
 /** The weeks of [course], each with how many steps it has. [leftOut] says how many lines each is without, [unfinished] how many lessons and texts are left in the weeks gone by, and [shown] is the one beside the list. */
 @Composable
 internal fun Weeks(course: Course, today: Long, inUse: Int?, modifier: Modifier = Modifier, leftOut: Map<Int, Int> = emptyMap(), unfinished: Map<Int, Int> = emptyMap(), shown: Int? = null, onOpen: ((Int) -> Unit)?) {
-    val now = course.weeksOff.at(today) ?: course.weekAt(today)?.number
-    val write = rememberShortDayAndMonth()
-    val details = course.weeks.map { week ->
-        val steps = week.items.size
-        val left = leftOut[week.number] ?: 0
-        val count = listOfNotNull(
-            if (steps == 0 && left == 0) stringResource(Res.string.routine_week_off) else pluralStringResource(Res.plurals.routine_steps_count, steps, steps),
-            if (left > 0) pluralStringResource(Res.plurals.routine_lines_left, left, left) else null,
-            unfinished[week.number]?.let { pluralStringResource(Res.plurals.routine_week_unfinished, it, it) },
-        ).joinToString(", ")
-        val from = week.start?.let { stringResource(Res.string.routine_week_from, write(LocalDate.fromEpochDays(it))) }
-        listOfNotNull(from, count).joinToString(" · ")
-    }
-    val tags = course.weeks.map { week ->
-        if (week.number == inUse) stringResource(Res.string.routine_in_use) else if (week.number == now) stringResource(Res.string.routine_this_week) else null
-    }
+    val now = weekNow(course, today)
+    val details = course.weeks.map { weekDetail(it, leftOut[it.number] ?: 0, unfinished[it.number] ?: 0) }
+    val tags = course.weeks.map { weekTag(it, now, inUse) }
     BoxWithConstraints(modifier.bleed(PLACE_INSET)) {
         val tagged = course.weeks.indices.filter { tags[it] != null }
         val lines = labelWidths(tagged.map { details[it] }, MaterialTheme.typography.bodyMedium)
         val labels = labelWidths(tagged.map { tags[it].orEmpty() }, MaterialTheme.typography.labelMedium)
         val room = maxWidth - PLACE_INSET * 2 - BESIDE_A_WEEK
         // Under the date in every week, once one of them has no room for it beside.
-        val under = readingScale() >= TAG_UNDER || tagged.indices.any { lines[it] + labels[it] > room }
+        val under = tagsUnder() || tagged.indices.any { lines[it] + labels[it] > room }
         Column {
             course.weeks.forEachIndexed { i, week ->
                 if (i > 0) PlaceDivider()
                 key(week.number) {
-                    WeekRow(weekTitle(week), details[i], tags[i], under, week.number == shown, shown != null, onOpen?.let { { it(week.number) } })
+                    val presses = remember { MutableInteractionSource() }
+                    val isShown = week.number == shown
+                    val open = if (onOpen == null) Modifier else {
+                        Modifier.clip(MaterialTheme.shapes.medium)
+                            .background(if (isShown) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent)
+                            .clickable(presses, LocalIndication.current, role = Role.Button) { onOpen(week.number) }
+                            .semantics { if (shown != null) selected = isShown }
+                    }
+                    WeekRow(week, details[i], tags[i], open, isShown, under) { if (onOpen != null) Chevron(presses = presses) }
                 }
             }
         }
     }
 }
 
+/** The number of the week of [course] that [today] is in. */
+internal fun weekNow(course: Course, today: Long): Int? = course.weeksOff.at(today) ?: course.weekAt(today)?.number
+
+/** What the row of [week] says at its end: that it is the one [inUse], or the one it is [now]. */
 @Composable
-private fun WeekRow(title: String, detail: String, tag: String?, under: Boolean, shown: Boolean, picks: Boolean, onOpen: (() -> Unit)?) {
+internal fun weekTag(week: CourseWeek, now: Int?, inUse: Int?): String? =
+    (if (week.number == inUse) Res.string.routine_in_use else if (week.number == now) Res.string.routine_this_week else null)?.let { stringResource(it) }
+
+/** The line under the title of [week]: the day it starts, and how many steps it has. */
+@Composable
+internal fun weekDetail(week: CourseWeek, leftOut: Int = 0, unfinished: Int = 0): String {
+    val write = rememberShortDayAndMonth()
+    val steps = week.items.size
+    val count = listOfNotNull(
+        if (steps == 0 && leftOut == 0) stringResource(Res.string.routine_week_off) else pluralStringResource(Res.plurals.routine_steps_count, steps, steps),
+        if (leftOut > 0) pluralStringResource(Res.plurals.routine_lines_left, leftOut, leftOut) else null,
+        if (unfinished > 0) pluralStringResource(Res.plurals.routine_week_unfinished, unfinished, unfinished) else null,
+    ).joinToString(", ")
+    val from = week.start?.let { stringResource(Res.string.routine_week_from, write(LocalDate.fromEpochDays(it))) }
+    return listOfNotNull(from, count).joinToString(" · ")
+}
+
+/** A week in a list of them, with its [detail], its [tag], which can stand [under] that, and what a press does at its [end], and before it what [start] draws. */
+@Composable
+internal fun WeekRow(week: CourseWeek, detail: String, tag: String?, modifier: Modifier, shown: Boolean = false, under: Boolean = tagsUnder(), start: (@Composable () -> Unit)? = null, end: @Composable () -> Unit) {
     val scheme = MaterialTheme.colorScheme
-    val presses = remember { MutableInteractionSource() }
-    val open = if (onOpen == null) Modifier else {
-        Modifier.clip(MaterialTheme.shapes.medium)
-            .background(if (shown) scheme.secondaryContainer else Color.Transparent)
-            .clickable(presses, LocalIndication.current, role = Role.Button, onClick = onOpen)
-            .semantics { if (picks) selected = shown }
-    }
     Row(
-        open.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = PLACE_INSET, vertical = 10.dp),
+        modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = PLACE_INSET, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
+        start?.invoke()
         val label = @Composable { if (tag != null) Tag(tag, if (shown) scheme.surface else scheme.secondaryContainer, if (shown) scheme.onSurface else scheme.onSecondaryContainer) }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(title, style = MaterialTheme.typography.titleMedium)
+            Text(weekTitle(week), style = MaterialTheme.typography.titleMedium)
             Text(detail, style = MaterialTheme.typography.bodyMedium, color = if (shown) scheme.onSecondaryContainer else scheme.onSurfaceVariant)
             if (under) label()
         }
         if (!under) label()
-        if (onOpen != null) Chevron(presses = presses)
+        end()
     }
 }
 
@@ -223,6 +235,9 @@ private const val NOTE_SCROLLS = 1.5f
 
 /** From this text size on, a tag beside a week would leave its name and date too little room on a phone. */
 private const val TAG_UNDER = 1.3f
+
+@Composable
+private fun tagsUnder(): Boolean = readingScale() >= TAG_UNDER
 
 /** What stands beside the text of a week besides the words of its tag: the tag's own margins, the arrow, and the gaps. */
 private val BESIDE_A_WEEK = 60.dp

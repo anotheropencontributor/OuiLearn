@@ -442,7 +442,7 @@ private fun Preview(shared: SharedRoutine.Read, texts: Map<RoutineStep, OwnText>
             ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.weight(1f, fill = fillsPage).fillMaxWidth()) {
                 Column(Modifier.fillPage().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl)) {
                     Text(plan.name ?: stringResource(Res.string.routine_share_unnamed), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.semantics { heading() })
-                    if (newer) SameName(Res.string.routine_have, both, Modifier.padding(top = Spacing.m)) { both = !both }
+                    if (newer) SameName(stringResource(Res.string.routine_have), both, Modifier.padding(top = Spacing.m)) { both = !both }
                     Column(Modifier.bleed(PLACE_INSET).padding(top = Spacing.m)) {
                         plan.items.forEachIndexed { i, item ->
                             if (i > 0) PlaceDivider()
@@ -523,10 +523,10 @@ private fun Preview(shared: SharedRoutine.Read, texts: Map<RoutineStep, OwnText>
 
 /** That the learner already has a routine of this name, which the one that came replaces, and **Keep both**. */
 @Composable
-internal fun SameName(note: StringResource, both: Boolean, modifier: Modifier = Modifier, onBoth: () -> Unit) {
+internal fun SameName(note: String, both: Boolean, modifier: Modifier = Modifier, onBoth: () -> Unit) {
     Panel(modifier.fillMaxWidth()) {
         Column(Modifier.padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-            Text(stringResource(note), style = MaterialTheme.typography.bodyMedium)
+            Text(note, style = MaterialTheme.typography.bodyMedium)
             ChoiceChip(selected = both, onClick = onBoth, label = { Text(stringResource(Res.string.own_keep_both)) }, tick = true)
         }
     }

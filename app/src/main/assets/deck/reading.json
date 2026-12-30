@@ -1,5 +1,5 @@
 {
- "version": 35,
+ "version": 36,
  "texts": [
   {
    "id": "texto-de-montreal",
@@ -1555,7 +1555,7 @@
    "theme": "culture",
    "region": "qc",
    "culture": "life",
-   "hook": "Milk at eleven at night, and a small mix-up",
+   "hook": "Milk at eleven at night, and some confusion",
    "note": "« Dépanner » is to help someone out, or to get a broken-down car going again. In Québec, « un dépanneur » is a corner shop that helps you out when the others are closed, and many people call it « le dep ». In France, « un dépanneur » is a breakdown mechanic.",
    "paragraphs": [
     {
@@ -1798,7 +1798,7 @@
    "level": "A1",
    "kind": "written",
    "title": "Un gros fantôme",
-   "title_en": "A Fat Ghost",
+   "title_en": "A Big, Round Ghost",
    "author": "OuiLearn",
    "work": "Textes sur la culture",
    "year": 2026,
@@ -1807,7 +1807,7 @@
    "region": "qc",
    "culture": "life",
    "hook": "Halloween, when it's freezing outside",
-   "note": "Halloween is a big evening for children in Québec, much more than in France. « Passer l'Halloween » is to go from door to door for sweets. At the end of October it can be freezing already, so the coat often goes under the costume, and some parents buy it a size too big.",
+   "note": "Halloween is a big evening for children in Québec, much more than in France. « Passer l'Halloween » is to go from door to door for sweets. At the end of October it can be freezing already, so the coat often goes under the costume, and some parents buy the costume a size too big.",
    "paragraphs": [
     {
      "fr": "C'est le 31 octobre. Félix a sept ans, et il est très content : ce soir, il passe l'Halloween avec sa sœur Rose.",
@@ -1819,7 +1819,7 @@
     },
     {
      "fr": "Alors, le manteau va sous le costume. Et un pull. Et des bottes. Maintenant, Félix est un très gros fantôme.",
-     "en": "So the coat goes under the costume. And a jumper. And boots. Now Félix is a very fat ghost."
+     "en": "So the coat goes under the costume. And a jumper. And boots. Now Félix is a very big, round ghost."
     },
     {
      "fr": "Les enfants vont de maison en maison.\n« Joyeuse Halloween !\n– Oh, un beau bonhomme de neige ! dit une dame.\n– Je suis un fantôme ! » dit Félix.",
@@ -1834,6 +1834,10 @@
     {
      "term": "fantôme",
      "en": "ghost"
+    },
+    {
+     "term": "passe l'Halloween",
+     "en": "goes trick-or-treating (passer l'Halloween)"
     },
     {
      "term": "Halloween",
@@ -2807,6 +2811,10 @@
      "en": "maple tree"
     },
     {
+     "term": "sirop d'érable",
+     "en": "maple syrup"
+    },
+    {
      "term": "soupe aux pois",
      "en": "pea soup"
     },
@@ -3187,6 +3195,14 @@
    ],
    "glossary": [
     {
+     "term": "groupe",
+     "en": "here, band"
+    },
+    {
+     "term": "fait mal",
+     "en": "hurt (faire mal)"
+    },
+    {
      "term": "la poste",
      "en": "the post office"
     },
@@ -3455,6 +3471,10 @@
    ],
    "glossary": [
     {
+     "term": "Trois-Rivières",
+     "en": "a city between Montréal and Québec City"
+    },
+    {
      "term": "souper",
      "en": "dinner, the evening meal, in Québec"
     },
@@ -3546,6 +3566,10 @@
     {
      "term": "divan",
      "en": "sofa"
+    },
+    {
+     "term": "juste",
+     "en": "just"
     },
     {
      "term": "la suite",
@@ -3663,71 +3687,6 @@
    ]
   },
   {
-   "id": "culture-bise",
-   "level": "A2",
-   "kind": "written",
-   "title": "Combien de bises ?",
-   "title_en": "How Many Kisses?",
-   "author": "OuiLearn",
-   "work": "Textes sur la culture",
-   "year": 2026,
-   "form": "everyday",
-   "theme": "culture",
-   "region": "fr",
-   "culture": "life",
-   "hook": "One, two, three, or four, and which cheek first?",
-   "note": "A survey of thousands of people showed that two is the most common number in France. One is usual at the western tip of Brittany, three in part of the south, and four can still be met in the north. If you'd rather not, hold out your hand first: people will follow.",
-   "paragraphs": [
-    {
-     "fr": "Tom vient d'arriver à Lyon. Ce soir, il va à une fête chez Inès. Il y a douze personnes, et il ne connaît personne.",
-     "en": "Tom has just arrived in Lyon. This evening, he's going to a party at Inès's. There are twelve people, and he doesn't know anyone."
-    },
-    {
-     "fr": "Inès ouvre la porte et tend la joue. Tom comprend : il faut faire la bise. On ne donne pas vraiment un baiser. On pose sa joue contre l'autre joue, et on fait un petit bruit avec la bouche.",
-     "en": "Inès opens the door and holds out her cheek. Tom understands: he has to do « la bise ». You don't really give a kiss. You put your cheek against the other cheek, and you make a little sound with your mouth."
-    },
-    {
-     "fr": "Combien de bises ? Souvent deux. Mais dans certaines régions, c'est une, trois ou quatre. Et on commence à droite ou à gauche ? Là aussi, ça dépend.",
-     "en": "How many? Often two. But in some regions, it's one, three, or four. And do you start on the right or on the left? That depends too."
-    },
-    {
-     "fr": "Tout le monde ne fait pas la bise. On peut aussi serrer la main, ou dire simplement « bonjour ». Au travail, c'est souvent plus facile.",
-     "en": "Not everyone does « la bise ». You can also shake hands, or simply say hello. At work, that's often easier."
-    },
-    {
-     "fr": "Tom fait deux bises à Inès, puis deux bises à onze personnes. Ça fait vingt-quatre bises. À la fin, il se retourne. Un nouvel invité arrive, avec ses trois enfants.",
-     "en": "Tom gives Inès two, then he gives eleven people two each. That makes twenty-four. When he's done, he turns round. A new guest is arriving, with their three children."
-    }
-   ],
-   "glossary": [
-    {
-     "term": "tend",
-     "en": "holds out (tendre)"
-    },
-    {
-     "term": "bise",
-     "en": "kiss on the cheek, as a greeting"
-    },
-    {
-     "term": "baiser",
-     "en": "kiss"
-    },
-    {
-     "term": "joue",
-     "en": "cheek"
-    }
-   ],
-   "lessons": [
-    "a1-greetings",
-    "b1-y-en"
-   ],
-   "topics": [
-    "people",
-    "daily"
-   ],
-   "questions": []
-  },
-  {
    "id": "culture-epluchette",
    "level": "A2",
    "kind": "written",
@@ -3741,7 +3700,7 @@
    "region": "qc",
    "culture": "life",
    "hook": "The more you peel, the more you eat",
-   "note": "Corn is ripe in Québec in August and September, and neighbours, families, and whole villages hold these parties. « Éplucher » is to peel. « Blé d'Inde » is literally wheat of the Indies. The first Europeans in America thought that they had reached the Indies, and named several plants and animals after them. That's also where « la dinde », the turkey, gets its name: it was « la poule d'Inde ».",
+   "note": "Corn is ripe in Québec in August and September, and neighbours, families, and whole villages hold these parties. « Éplucher » is to peel. « Blé d'Inde » is literally wheat of the Indies, which is what Europeans called America at first.",
    "paragraphs": [
     {
      "fr": "À la fin du mois d'août, les voisins de la rue des Pins font une épluchette. Une épluchette, c'est une fête, et on y mange surtout une chose : du maïs. Au Québec, on dit aussi du blé d'Inde.",
@@ -3756,8 +3715,8 @@
      "en": "Then the corn goes into a big pot of hot water. A few minutes later, people eat it with butter and salt. With their fingers, of course."
     },
     {
-     "fr": "Le nouveau voisin, Omar, mange son premier épi très proprement. Pour le deuxième, il a du beurre sur le menton. Au quatrième, il en a sur sa chemise.\n« Maintenant, tu es un vrai voisin ! » lui dit une dame.",
-     "en": "The new neighbour, Omar, eats his first ear of corn very neatly. With the second, he has butter on his chin. By the fourth, he has some on his shirt.\n\"Now you're a real neighbour!\" a lady tells him."
+     "fr": "Le nouveau voisin, Omar, mange son premier épi très proprement. Au deuxième, il a du beurre sur le menton. Au quatrième, il en a sur sa chemise.\n« Maintenant, tu es un vrai voisin ! » lui dit une dame.",
+     "en": "The new neighbour, Omar, eats his first ear of corn very neatly. By the second, he has butter on his chin. By the fourth, he has some on his shirt.\n\"Now you're a real neighbour!\" a lady tells him."
     }
    ],
    "glossary": [
@@ -3797,6 +3756,75 @@
    "topics": [
     "food",
     "people"
+   ],
+   "questions": []
+  },
+  {
+   "id": "culture-bise",
+   "level": "A2",
+   "kind": "written",
+   "title": "Combien de bises ?",
+   "title_en": "How Many Kisses?",
+   "author": "OuiLearn",
+   "work": "Textes sur la culture",
+   "year": 2026,
+   "form": "everyday",
+   "theme": "culture",
+   "region": "fr",
+   "culture": "life",
+   "hook": "One, two, three, or four, and which cheek first?",
+   "note": "A survey of thousands of people showed that two is the most common number in France. One is usual at the western tip of Brittany, three in part of the south, and four can still be met in the north. If you'd rather not, hold out your hand first: people will follow.",
+   "paragraphs": [
+    {
+     "fr": "Tom vient d'arriver à Lyon. Ce soir, il va à une fête chez Inès. Il y a douze personnes, et il ne connaît presque personne.",
+     "en": "Tom has just arrived in Lyon. This evening, he's going to a party at Inès's. There are twelve people, and he hardly knows anyone."
+    },
+    {
+     "fr": "Inès ouvre la porte et tend la joue. Tom comprend : il faut faire la bise. On ne donne pas vraiment un baiser. On pose sa joue contre la joue de l'autre personne, et on fait un petit bruit avec la bouche.",
+     "en": "Inès opens the door and holds out her cheek. Tom understands: he has to do « la bise ». You don't really give a kiss. You put your cheek against the other person's cheek, and you make a little sound with your mouth."
+    },
+    {
+     "fr": "Combien de bises ? Souvent deux. Mais dans certaines régions, c'est une, trois ou quatre. Et on commence à droite ou à gauche ? Là aussi, ça dépend.",
+     "en": "How many? Often two. But in some regions, it's one, three, or four. And do you start on the right or on the left? That depends too."
+    },
+    {
+     "fr": "Tout le monde ne fait pas la bise. On peut aussi serrer la main, ou dire simplement « bonjour ». Au travail, c'est souvent plus facile.",
+     "en": "Not everyone does « la bise ». You can also shake hands, or simply say hello. At work, that's often easier."
+    },
+    {
+     "fr": "Tom fait deux bises à Inès, puis deux bises à onze personnes. Ça fait vingt-quatre bises. À la fin, il se retourne. Un nouvel invité arrive, avec ses trois enfants.",
+     "en": "Tom gives Inès two, then he gives eleven people two each. That makes twenty-four. When he's done, he turns round. A new guest is arriving, with their three children."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "se retourne",
+     "en": "turns round (se retourner)"
+    },
+    {
+     "term": "tend",
+     "en": "holds out (tendre)"
+    },
+    {
+     "term": "bise",
+     "en": "kiss on the cheek, as a greeting"
+    },
+    {
+     "term": "baiser",
+     "en": "kiss"
+    },
+    {
+     "term": "joue",
+     "en": "cheek"
+    }
+   ],
+   "lessons": [
+    "a1-greetings",
+    "b1-y-en"
+   ],
+   "topics": [
+    "people",
+    "daily"
    ],
    "questions": []
   },
@@ -6398,6 +6426,10 @@
    ],
    "glossary": [
     {
+     "term": "en avance",
+     "en": "early, ahead of time"
+    },
+    {
      "term": "se trompe",
      "en": "gets it wrong (se tromper)"
     },
@@ -6465,14 +6497,22 @@
      "en": "At night, Popa and Moman talk in bed. On screen, the bed stands upright against the wall, and you feel as if you're seeing them from the ceiling. It's odd for five seconds. After that, you stop thinking about it."
     },
     {
-     "fr": "L'humour est rapide, et la langue est celle de la maison : « popa » et « moman », c'est « papa » et « maman », écrits comme on les entend. Des gens s'en servent encore dans la conversation, surtout au moment de servir la dinde.",
-     "en": "The humour is fast, and the language is what people speak at home: « popa » and « moman » are « papa » and « maman », written as they sound. People still quote the show in conversation, especially when it's time to serve the turkey."
+     "fr": "L'humour est rapide, et la langue est celle de la maison : « popa » et « moman », c'est « papa » et « maman », écrits comme on les entend. On cite encore des phrases de l'émission, surtout au moment de servir la dinde.",
+     "en": "The humour is fast, and the language is what people speak at home: « popa » and « moman » are « papa » and « maman », written as they sound. People still quote lines from the show, especially when it's time to serve the turkey."
     }
    ],
    "glossary": [
     {
-     "term": "s'en servent",
-     "en": "use them (se servir de)"
+     "term": "cite",
+     "en": "quotes (citer)"
+    },
+    {
+     "term": "comptait",
+     "en": "had, numbered (compter)"
+    },
+    {
+     "term": "écrits",
+     "en": "written (écrire)"
     },
     {
      "term": "vit",
@@ -7039,6 +7079,10 @@
     {
      "term": "forment",
      "en": "make up (former)"
+    },
+    {
+     "term": "à côté",
+     "en": "next to it"
     },
     {
      "term": "réveillon",
@@ -9371,6 +9415,10 @@
      "en": "form, make"
     },
     {
+     "term": "tenait en",
+     "en": "fitted into (tenir en)"
+    },
+    {
      "term": "compte",
      "en": "here, sum, total"
     },
@@ -9551,6 +9599,14 @@
     {
      "term": "feuille",
      "en": "sheet of paper"
+    },
+    {
+     "term": "passé",
+     "en": "here, sat, for an exam (passer)"
+    },
+    {
+     "term": "le vrai",
+     "en": "the real one"
     },
     {
      "term": "rend",

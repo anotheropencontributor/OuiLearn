@@ -41,9 +41,8 @@ class FirstWeeks(
     fun startingOn(today: Long, name: String, about: List<String>): Course {
         val lessons = lessonsInOrder().iterator()
         val practices = practice()
-        val aboutCulture = culture().take(days().sumOf { week -> week.count { it == CULTURE } }).toList()
-        val culture = aboutCulture.iterator()
-        val texts = textsInOrder(aboutCulture).iterator()
+        val culture = culture().iterator()
+        val texts = textsInOrder().iterator()
         return Course(
             name,
             days().mapIndexed { week, days ->
@@ -107,8 +106,8 @@ class FirstWeeks(
     }
 
     /** Short texts not read yet, those that suit the learner's region first. */
-    private fun textsInOrder(without: List<String>): Sequence<String> = sequence {
-        val read = (textsRead + without).toMutableSet()
+    private fun textsInOrder(): Sequence<String> = sequence {
+        val read = textsRead.toMutableSet()
         while (true) {
             val unread = ReadingLibrary.daily(texts, level, read).filter { it.id !in read }
             val next = unread.firstOrNull { ReadingLibrary.suits(it, region) } ?: unread.firstOrNull() ?: return@sequence

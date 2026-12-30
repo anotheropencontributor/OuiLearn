@@ -473,8 +473,8 @@ Each has its title, its author, and its number of words. Some name the topics th
 - `culture-soiree-hockey` | La Soirée du hockey | OuiLearn | 150 | Québec | about culture | goes with leisure
 - `culture-cine-cadeau` | Ciné-cadeau | OuiLearn | 150 | Québec | about culture | goes with leisure
 - `renart-anguilles-simple` | Renart et les anguilles | Anonyme, retold | 150 | goes with animals, food
-- `culture-bise` | Combien de bises ? | OuiLearn | 150 | France | about culture | goes with people, daily
 - `culture-epluchette` | L'épluchette de blé d'Inde | OuiLearn | 150 | Québec | about culture | goes with food, people
+- `culture-bise` | Combien de bises ? | OuiLearn | 150 | France | about culture | goes with people, daily
 - `culture-petanque` | Une partie de pétanque | OuiLearn | 160 | France | about culture | goes with leisure, town
 - `petits-poissons-simple` | Les petits poissons | Comtesse de Ségur, retold | 160 | goes with animals, food, emotions
 - `culture-arena` | Samedi matin à l'aréna | OuiLearn | 160 | Québec | about culture | goes with leisure, weather

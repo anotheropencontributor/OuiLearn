@@ -167,7 +167,7 @@ WRITTEN = [
              "In the evening I wasn't hungry at all any more. But I'm going back next year, that's for sure!"),
         ],
         note="Every spring, when nights are still freezing and days are warmer, Quebecers go to a sugar shack in the countryside to eat and taste the new maple syrup. Québec produces most of the world's maple syrup. « Fèves au lard » is the Québec name for baked beans.",
-        glossary=[("cabane à sucre", "sugar shack"), ("récolte", "collects, harvests (récolter)"), ("sève", "sap"), ("érable", "maple tree"),
+        glossary=[("cabane à sucre", "sugar shack"), ("récolte", "collects, harvests (récolter)"), ("sève", "sap"), ("érable", "maple tree"), ("sirop d'érable", "maple syrup"),
                   ("soupe aux pois", "pea soup"), ("fèves au lard", "baked beans (Québec)"), ("tire", "maple taffy (Québec)"), ("verse", "pours (verser)"),
                   ("bâton", "stick"), ("sucré", "sweet")],
         lessons=["a2-went", "b1-quebec"],

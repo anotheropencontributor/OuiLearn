@@ -133,6 +133,36 @@ class LearnSectionsTest {
         backup.parentFile.deleteRecursively()
     }
 
+    /** Tiles that grow to fill a large window have about as much room over their text as beside their icon. */
+    @Test
+    fun aGrownTileHasEvenMargins() = withDesktopApp({ pastSetup(it) }) { app ->
+        for (width in listOf(1440, 1920)) open(width, app) {
+            click("Learn")
+            waitFor("Listening")
+            for (name in NAMES) {
+                val tile = onAllNodes(hasText(name) and hasClickAction() and hasAnyAncestor(hasScrollAction())).onLast().fetchSemanticsNode().boundsInRoot
+                val texts = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.Text), useUnmergedTree = true)
+                    .fetchSemanticsNodes().map { it.boundsInRoot }.filter { tile.contains(it.center) }
+                val over = texts.minOf { it.top } - tile.top
+                // The icon is 40 dp wide, with 16 between it and the text.
+                val beside = texts.minOf { it.left } - tile.left - 56
+                assertTrue(abs(over - beside) <= 6, "$name at $width: $over over, $beside beside")
+                assertEquals(96f, tile.height, "$name at $width")
+            }
+        }
+    }
+
+    /** Between the two, more room at the sides would break a name that fits on one line. */
+    @Test
+    fun aGrownTileKeepsItsNameOnOneLine() = withDesktopApp({ pastSetup(it) }) { app ->
+        for (width in listOf(1366, 1400, 1440)) open(width, app) {
+            click("Learn")
+            waitFor("Listening")
+            val name = onAllNodes(hasText("Common mistakes"), useUnmergedTree = true).onFirst().fetchSemanticsNode()
+            assertTrue(name.size.height <= 24, "at $width: ${name.size.height}")
+        }
+    }
+
     @Test
     fun everyTileOpensItsPageAndBackLeadsToTheSamePlace() = withDesktopApp({ pastSetup(it) }) { app ->
         for (width in listOf(412, 1440)) open(width, app) {

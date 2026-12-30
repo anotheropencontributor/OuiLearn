@@ -185,8 +185,20 @@ fun SquareTiles(tiles: List<Tile>, height: Dp, alike: List<Tile> = tiles) {
         val line = MaterialTheme.typography.bodySmall
         val large = nameBesideIcon()
         val largeLine = MaterialTheme.typography.bodyMedium
+        fun tall(rows: Int, highest: Dp) = ((height - TILE_GAP * (rows - 1)) / rows).coerceIn(0.dp, highest)
+        fun beside(columns: Int, inset: Dp) = wide(columns) - inset * 2 - BESIDE_ICON - Spacing.l
+        // Every group on the page has the same room at the sides, so the narrowest tiles decide. No name takes one more line for it.
+        val roomForMore = labelsFit(alike.mapNotNull { it.line }, beside(4, Spacing.xl), largeLine, min = largeLine.fontSize) &&
+            alike.none { tile ->
+                (1..2).any { lines ->
+                    labelsFit(listOf(tile.name), beside(4, Spacing.l), large, min = large.fontSize, lines = lines) &&
+                        !labelsFit(listOf(tile.name), beside(4, Spacing.xl), large, min = large.fontSize, lines = lines)
+                }
+            }
         val across = listOf(4, 3).filter { tiles.size % it == 0 }.flatMap { count ->
-            (1..3).map { SquareFit(count, Spacing.l, large, largeLine, beside = true, names = it) } +
+            // A tile that grows past what it holds gets about the same room at its sides.
+            val grown = roomForMore && tall(tiles.size / count, HIGHEST_BESIDE) >= ROOMY_BESIDE
+            (1..3).map { SquareFit(count, if (grown) Spacing.xl else Spacing.l, large, largeLine, beside = true, names = it) } +
                 // A count is longer than the examples it takes the place of, and shouldn't double the rows on a laptop.
                 (1..3).map { SquareFit(count, Spacing.l, large, line, beside = true, names = it) }.filter { wide(count) >= BESIDE_WIDTH } +
                 SquareFit(count, Spacing.l, small, line, beside = true)
@@ -199,14 +211,14 @@ fun SquareTiles(tiles: List<Tile>, height: Dp, alike: List<Tile> = tiles) {
                 SquareFit(2, Spacing.m, small, line, names = 2, lines = 2),
             )
         val fit = across.firstOrNull { fit ->
-            val room = wide(fit.columns) - fit.inset * 2 - if (fit.beside) BESIDE_ICON + Spacing.l else 0.dp
+            val room = if (fit.beside) beside(fit.columns, fit.inset) else wide(fit.columns) - fit.inset * 2
             labelsFit(alike.map { it.name }, room, fit.name, min = fit.name.fontSize, lines = fit.names) &&
                 labelsFit(alike.mapNotNull { it.line }, room, fit.line, min = fit.line.fontSize, lines = fit.lines)
         }
         Column(verticalArrangement = Arrangement.spacedBy(TILE_GAP)) {
             if (fit == null) return@Column tiles.forEach { TileInRow(it) }
             val rows = tiles.chunked(fit.columns)
-            val tall = ((height - TILE_GAP * (rows.size - 1)) / rows.size).coerceIn(0.dp, HIGHEST_SQUARE)
+            val tall = tall(rows.size, if (fit.beside) HIGHEST_BESIDE else HIGHEST_SQUARE)
             rows.forEach { row ->
                 Row(Modifier.heightIn(min = tall).height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(TILE_GAP)) {
                     row.forEach { SquareTile(it, fit, fit.beside || row.size < fit.columns, Modifier.weight(1f).fillMaxHeight()) }
@@ -219,7 +231,7 @@ fun SquareTiles(tiles: List<Tile>, height: Dp, alike: List<Tile> = tiles) {
 /** One way to stand [SquareTiles]: with the icon [beside] the name or over it, and how many lines the text may take. */
 private class SquareFit(val columns: Int, val inset: Dp, val name: TextStyle, val line: TextStyle, val beside: Boolean = false, val names: Int = 1, val lines: Int = 1)
 
-/** The same room on every side of what [tile] says. */
+/** About the same room on every side of what [tile] says. */
 @Composable
 private fun SquareTile(tile: Tile, fit: SquareFit, beside: Boolean, modifier: Modifier) {
     val icon = @Composable { place: Modifier -> Icon(tile.icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = place) }
@@ -231,7 +243,9 @@ private fun SquareTile(tile: Tile, fit: SquareFit, beside: Boolean, modifier: Mo
     }
     Panel(tile.onClick, modifier.semantics { role = Role.Button }) {
         if (beside) {
-            Row(Modifier.weight(1f).padding(fit.inset), horizontalArrangement = Arrangement.spacedBy(Spacing.l), verticalAlignment = Alignment.CenterVertically) {
+            // A grown tile has the height for a name of two lines, so it stays as tall as the others.
+            val over = if (fit.inset > Spacing.l) Spacing.m else fit.inset
+            Row(Modifier.weight(1f).padding(horizontal = fit.inset, vertical = over), horizontalArrangement = Arrangement.spacedBy(Spacing.l), verticalAlignment = Alignment.CenterVertically) {
                 icon(Modifier.size(BESIDE_ICON))
                 text()
             }
@@ -254,6 +268,12 @@ private val BESIDE_WIDTH = 240.dp
 
 /** Taller than this, a tile is mostly empty. */
 private val HIGHEST_SQUARE = 112.dp
+
+/** The same with the icon beside the name, which leaves about [Spacing.xl] over and under them. */
+private val HIGHEST_BESIDE = 96.dp
+
+/** From this height the room over and under them is nearer to that than to [Spacing.l]. */
+private val ROOMY_BESIDE = 88.dp
 
 /** How [TileGrid]'s tiles stand beside each other: the room at their edges and the size of their names. */
 @Immutable

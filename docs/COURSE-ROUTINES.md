@@ -249,6 +249,7 @@ Each has the level it starts at.
 - `people` | Introducing yourself and others | Names, age, family, looks, and personality.
 - `countries` | Countries and nationalities | Countries, continents, nationalities, and « en », « au », or « aux ».
 - `places` | Places in France and Québec | Cities, regions, rivers, and landmarks, with « à », « en », « dans », or « sur ».
+- `everyday-quebec` | Everyday words in Québec | Work, shops, meals, the house, and the winter, in the words people use in Québec.
 - `daily` | Daily life and routine | The time of day, the week, getting up, chores, and habits.
 - `dates` | Dates, numbers, and measures | Months, years, counting, amounts, weights, and sizes.
 - `colours` | Colours and shapes | Colours, light and dark shades, shapes, and sizes.

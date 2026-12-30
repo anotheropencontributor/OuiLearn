@@ -1363,7 +1363,7 @@ lx-au-dehors-adv	au-dehors	adverbe	C2						outside	en dehors | dehors	au-dedans 
 lx-au-dela-noun	au-delà	nom	C1	m					the afterlife			Also the grammar word « au-delà »: beyond.
 lx-au-dessus-adv	au-dessus	adverbe	A2						above			
 lx-au-devant-adv	au-devant	adverbe	C2						(aller au-devant de) to go to meet | to anticipate			
-lx-aubaine-noun	aubaine	nom	C1	f					godsend, windfall | (Québec) bargain	pain bénit (card: c-est-pain-benit; region: fr; register: familier) | don du ciel | bonne affaire		
+lx-aubaine-noun	aubaine	nom	B2	f					godsend, windfall | (Québec) bargain	pain bénit (card: c-est-pain-benit; region: fr; register: familier) | don du ciel | bonne affaire		
 lx-aube-noun	aube	nom	B1	f					dawn, daybreak | beginning	aurore | point du jour (register: littéraire) | lever du jour	crépuscule	
 lx-auberge-noun	auberge	nom	B1	f					inn | (auberge de jeunesse) youth hostel			
 lx-aubergine-noun	aubergine	nom	B1	f					aubergine (UK), eggplant (US)			
@@ -2676,7 +2676,7 @@ lx-cadi-noun	cadi	nom	C2	m					qadi (Muslim judge)
 lx-cadmium-noun	cadmium	nom	C2	m					cadmium			
 lx-cador-noun	cador	nom	C2	m		familier			big shot, ace | dog, mutt	caïd (register: familier)		
 lx-cadrage-noun	cadrage	nom	C2	m					framing (of a shot) | guidance, guidelines			
-lx-cadran-noun	cadran	nom	C1	m					dial, face (of a clock) | (Québec, informal) alarm clock			
+lx-cadran-noun	cadran	nom	B2	m					dial, face (of a clock) | (Québec, informal) alarm clock			
 lx-cadre-noun	cadre	nom	B1	m					executive, manager (in a company) | setting, surroundings | frame (of a door or picture)			
 lx-cadrer-verb	cadrer	verbe	C1						to frame, to centre (a shot) | (cadrer avec) to fit with, to tally with | to give a framework to			
 lx-cadreur-noun	cadreur	nom	C2	mf	cadreuse				camera operator			
@@ -3312,7 +3312,7 @@ lx-chatterton-noun	chatterton	nom	C2	m					insulating tape
 lx-chaud-adj	chaud	adjectif	A1		chaude				warm, hot | heated, fierce | (informal) keen, eager | (Québec, informal) drunk		froid	
 lx-chaud-noun	chaud	nom	A2	m					heat, warmth		froid	
 lx-chaudement-adv	chaudement	adverbe	C2						warmly, heartily	vivement		
-lx-chaudiere-noun	chaudière	nom	C1	f					boiler | (Québec) bucket, pail	seau		
+lx-chaudiere-noun	chaudière	nom	B2	f					boiler | (Québec) bucket, pail	seau		
 lx-chaudron-noun	chaudron	nom	C1	m					cauldron | (Québec) pot, saucepan	marmite		
 lx-chauffage-noun	chauffage	nom	A2	m					heating		climatisation	
 lx-chauffant-adj	chauffant	adjectif	C2		chauffante				heating, heated			
@@ -8992,7 +8992,7 @@ lx-gratitude-noun	gratitude	nom	B2	f					gratitude	reconnaissance	ingratitude
 lx-gratos-adv	gratos	adverbe	C1			familier			for free	gratis (register: familier)		
 lx-grattage-noun	grattage	nom	C2	m					scratching, scraping (jeu de grattage: scratch card)			
 lx-gratte-ciel-noun	gratte-ciel	nom	B1	m					skyscraper			
-lx-gratte-noun	gratte	nom	C2	f		familier	fr		guitar	guitare		
+lx-gratte-noun	gratte	nom	B2	f		familier			(France) guitar | (Québec) snowplough (UK), snowplow (US)	guitare		
 lx-gratter-verb	gratter	verbe	B1						to scratch | (informal) to itch, to be itchy | to scrape, to scrape off			
 lx-gratuit-adj	gratuit	adjectif	A2		gratuite				free (of charge) | gratuitous, for no reason		payant	
 lx-gratuitement-adv	gratuitement	adverbe	A2						free, for free, free of charge | without cause, gratuitously	gratis (register: familier)		
@@ -11194,7 +11194,7 @@ lx-lion-noun	lion	nom	A2	mf	lionne				lion, lioness | lion (brave person)
 lx-lionceau-noun	lionceau	nom	C2	m					lion cub			
 lx-liposuccion-noun	liposuccion	nom	C2	f					liposuction			
 lx-liquefier-verb	liquéfier	verbe	C2						to liquefy		solidifier	
-lx-liqueur-noun	liqueur	nom	C1	f					liqueur | (Québec, informal) soft drink, pop			
+lx-liqueur-noun	liqueur	nom	B2	f					liqueur | (Québec, informal) soft drink, pop			
 lx-liquidation-noun	liquidation	nom	C2	f					liquidation (of a company), winding up | clearance sale | settlement			
 lx-liquide-noun	liquide	nom	B1	m					liquid | cash		solide	
 lx-liquider-verb	liquider	verbe	B2						to clear, to sell off | to settle, to liquidate | (informal) to kill, to bump off			
@@ -11349,7 +11349,7 @@ lx-lumineux-adj	lumineux	adjectif	B2		lumineuse				bright, luminous		sombre
 lx-luminosite-noun	luminosité	nom	C2	f					brightness | luminosity	clarté		
 lx-lunaire-adj	lunaire	adjectif	C1						lunar | (informal) surreal, out of this world			
 lx-lunatique-adj	lunatique	adjectif	C1						moody, temperamental | (Québec) absent-minded			
-lx-lunch-noun	lunch	nom	C1	m					(France) buffet (at a reception: lunch de mariage) | (Québec) lunch, packed lunch	buffet		
+lx-lunch-noun	lunch	nom	B1	m					(France) buffet (at a reception: lunch de mariage) | (Québec) lunch, packed lunch	buffet		
 lx-lundi-noun	lundi	nom	A1	m					Monday			
 lx-lune-adj	luné	adjectif	C2		lunée	familier			(bien luné) in a good mood | (mal luné) in a bad mood			
 lx-lune-noun	lune	nom	A1	f					moon			
@@ -18143,7 +18143,7 @@ lx-tanneur-noun	tanneur	nom	C2	mf	tanneuse				tanner
 lx-tant-adv	tant	adverbe	A2						so much, so many			
 lx-tante-noun	tante	nom	A1	f					aunt	tata (region: fr; register: familier) | matante (region: qc; register: familier)		
 lx-tantine-noun	tantine	nom	C2	f			fr		auntie	matante (region: qc; register: familier)		
-lx-tantot-adv	tantôt	adverbe	C1						(tantôt… tantôt…) sometimes… sometimes… | (Québec) a little while ago, in a little while | (France, regional) this afternoon	parfois | quelquefois		
+lx-tantot-adv	tantôt	adverbe	B1						(tantôt… tantôt…) sometimes… sometimes… | (Québec) a little while ago, in a little while | (France, regional) this afternoon	parfois | quelquefois		
 lx-tantrique-adj	tantrique	adjectif	C2						tantric			
 lx-tapage-noun	tapage	nom	C1	m					din, racket (tapage nocturne: disturbing the peace at night) | fuss, stir	vacarme	silence	
 lx-tapageur-adj	tapageur	adjectif	C2		tapageuse				rowdy, noisy | flashy, showy	criard | voyant | bruyant	discret	

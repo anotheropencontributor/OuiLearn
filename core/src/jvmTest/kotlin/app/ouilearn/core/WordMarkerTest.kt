@@ -302,7 +302,7 @@ class WordMarkerTest {
         assertEquals("le-la-poste", id("La banque est en face de la poste.", "poste"))
         assertEquals("lx-pouvoir-noun", id("L'armée a pris le pouvoir.", "pouvoir"))
         assertEquals("lx-mal-noun", id("Le mal est fait.", "mal"))
-        assertEquals("lx-mal-noun", id("J'ai mal à la tête.", "mal"))
+        assertEquals("tp-avoir-mal-a", id("J'ai mal à la tête.", "ai mal à"))
         assertEquals("pas-mal", id("Ce n'est pas mal du tout.", "pas mal"))
         assertEquals("lx-meme-adj", id("Au même moment, elle est entrée.", "même"))
         assertEquals("lx-passe-noun", id("Il pense au passé.", "passé"))
@@ -2225,7 +2225,12 @@ class WordMarkerTest {
             Triple("Elle habite à Saint-Laurent.", "Saint-Laurent", null),
             Triple("Elle habite à Saint-Laurent.", "Laurent", null),
             Triple("Elle habite à Laval.", "Laval", "tp-laval"),
-            Triple("L'université Laval est à Québec.", "Laval", "tp-laval"),
+            // The university and the streets have the name of a person.
+            Triple("L'université Laval est à Québec.", "Laval", null),
+            Triple("Elle étudie à l’Université Laval.", "Laval", null),
+            Triple("L'université de Laval.", "Laval", "tp-laval"),
+            Triple("Le magasin est rue Sherbrooke.", "Sherbrooke", null),
+            Triple("La rue de Paris.", "Paris", "tp-paris"),
             // Someone with the name of a town.
             Triple("M. Laval est arrivé.", "Laval", null),
             Triple("M. Champagne est arrivé.", "Champagne", null),

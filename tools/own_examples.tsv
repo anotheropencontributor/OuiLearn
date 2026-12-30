@@ -1392,6 +1392,7 @@ lx-au-dehors-adv	Il fait plus frais au-dehors.	It's cooler outside.
 lx-au-dessus-adv	Mon nom est écrit au-dessus.	My name is written above.
 lx-au-devant-adv	Elle est allée au-devant de ses invités.	She went to meet her guests.
 lx-aubaine-noun	Cet emploi près de chez moi, c'est une aubaine.	This job close to home is a godsend.
+lx-aubaine-noun	Il y a de belles aubaines cette semaine.	There are some good bargains this week.	qc
 lx-aube-noun	Les pêcheurs se lèvent avant l'aube.	Fishermen get up before dawn.
 lx-auberge-noun	Nous avons dormi dans une petite auberge.	We slept in a small inn.
 lx-aubergine-noun	Faites cuire l'aubergine au four.	Bake the aubergine in the oven.
@@ -2733,6 +2734,7 @@ lx-cadmium-noun	Certaines piles rechargeables contiennent du cadmium.	Some recha
 lx-cador-noun	Il se prend pour un cador.	He thinks he's a big shot.
 lx-cadrage-noun	Le cadrage de cette photo est parfait.	The framing of this photo is perfect.
 lx-cadran-noun	Le cadran de ma montre est fissuré.	The face of my watch is cracked.
+lx-cadran-noun	Mon cadran n'a pas sonné ce matin.	My alarm clock didn't go off this morning.	qc
 lx-cadre-noun	Mon père est cadre dans une banque.	My father is an executive at a bank.
 lx-cadrer-verb	Elle cadre toujours ses photos avec soin.	She always frames her photos carefully.
 lx-cadreur-noun	Le cadreur suit l'actrice dans l'escalier.	The camera operator follows the actress up the stairs.
@@ -3386,6 +3388,7 @@ lx-chaud-adj	Attention, la poêle est chaude !	Careful, the pan is hot!
 lx-chaud-noun	Cette plante supporte mieux le chaud que l'humidité.	This plant copes better with heat than with damp.
 lx-chaudement-adv	Je vous recommande chaudement ce restaurant.	I heartily recommend this restaurant.
 lx-chaudiere-noun	La chaudière est tombée en panne en plein hiver.	The boiler broke down in the middle of winter.
+lx-chaudiere-noun	Il a rempli la chaudière d'eau.	He filled the bucket with water.	qc
 lx-chaudron-noun	La sorcière remue la soupe dans son chaudron.	The witch stirs the soup in her cauldron.
 lx-chauffage-noun	Tu peux allumer le chauffage ?	Can you turn on the heating?
 lx-chauffant-adj	Une couverture chauffante, c'est parfait en hiver.	A heated blanket is perfect in winter.
@@ -9202,7 +9205,8 @@ lx-gratitude-noun	Je tiens à vous exprimer ma gratitude.	I want to express my g
 lx-gratos-adv	On est entrés gratos au concert !	We got into the concert for free!
 lx-grattage-noun	On entendait un léger grattage derrière la porte.	We could hear a faint scratching behind the door.
 lx-gratte-ciel-noun	Son bureau est en haut d'un gratte-ciel.	Her office is at the top of a skyscraper.
-lx-gratte-noun	Il a sorti sa gratte près du feu.	He got out his guitar by the fire.
+lx-gratte-noun	Il a sorti sa gratte près du feu.	He got out his guitar by the fire.	fr
+lx-gratte-noun	La gratte est passée cette nuit.	The snowplough came by last night.	qc
 lx-gratter-verb	Arrête de te gratter, ça va empirer.	Stop scratching, it'll get worse.
 lx-gratter-verb	Ce pull me gratte.	This sweater makes me itch.
 lx-gratuit-adj	L'entrée est gratuite.	Admission is free of charge.
@@ -11437,6 +11441,7 @@ lx-lionceau-noun	Deux lionceaux jouent près de leur mère.	Two lion cubs are pl
 lx-liposuccion-noun	La liposuccion est une opération délicate.	Liposuction is a delicate operation.
 lx-liquefier-verb	La chaleur a liquéfié le chocolat.	The heat has liquefied the chocolate.
 lx-liqueur-noun	Il nous a offert une liqueur de poire.	He offered us a pear liqueur.
+lx-liqueur-noun	Veux-tu une liqueur avec ta pizza ?	Do you want a soft drink with your pizza?	qc
 lx-liquidation-noun	Le tribunal a ordonné la liquidation de l'entreprise.	The court ordered the liquidation of the company.
 lx-liquide-noun	Quel est ce liquide bleu ?	What's this blue liquid?
 lx-liquider-verb	Le magasin liquide ses stocks avant de fermer.	The shop is selling off its stock before closing down.

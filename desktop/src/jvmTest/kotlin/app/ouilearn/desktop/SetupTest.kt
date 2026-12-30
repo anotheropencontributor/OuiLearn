@@ -680,9 +680,10 @@ class SetupTest {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             click("Québec")
             click("Continue")
+            click("The basics")
             click("Try a first card")
             click("Show answer")
-            waitFor("Bonjour madame, comment allez-vous?")
+            waitFor("On partage le dessert?")
         }
     }
 

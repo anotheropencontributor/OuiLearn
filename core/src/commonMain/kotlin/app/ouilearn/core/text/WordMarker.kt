@@ -70,12 +70,15 @@ class WordMarker(
         word in NAMES && words.listed(word).none { Articles.isName(it.term) }
     }
 
-    /** Whether token [i] is spelled like a place and is the last name of someone: « M. Laval », « Dr Paris », « Sophie Champagne ». */
+    /**
+     * Whether token [i] is spelled like a place and is the last name of someone: « M. Laval », « Dr Paris », « Sophie Champagne ».
+     * « L'université Laval » and « la rue Sherbrooke » have the name of a person too. A street named after a city has « de »: « la rue de Paris ».
+     */
     private fun isSomeone(text: String, tokens: List<Token>, i: Int): Boolean {
         val before = tokens.getOrNull(i - 1) ?: return false
         if (!text[tokens[i].start].isUpperCase() || words.listed(tokens[i].text).none { Articles.isName(it.term) }) return false
         return when (text.substring(before.end, tokens[i].start).replace('\u00a0', ' ')) {
-            " " -> before.text in TITLES || isShortTitle(text, before) || (text[before.start].isUpperCase() && isFirstName(text, before))
+            " " -> before.text in TITLES || before.text in STREETS || (before.text == "université" && tokens[i].text == "laval") || isShortTitle(text, before) || (text[before.start].isUpperCase() && isFirstName(text, before))
             ". " -> isShortTitle(text, before)
             else -> false
         }
@@ -207,7 +210,7 @@ class WordMarker(
             // « Mets-en ! » agrees in Québec, but « mets-en deux dans le sac » puts some there.
             val puts = token.text == "mets-en" && i < tokens.lastIndex && joinable(text, tokens, i, 2)
             val word = if (goes || puts) null else senses.pick(text, tokens, i)?.let { senses.nameOrNot(text, tokens, i, it) }?.let { senses.withoutNames(text, token, it) }
-                ?.let { senses.heroine(tokens, i, it) }?.takeUnless { isSomeone(text, tokens, i) }
+                ?.let { senses.heroine(tokens, i, it) }?.takeUnless { skipNames && isSomeone(text, tokens, i) }
             if (word != null || '-' !in token.text) {
                 out += TextWord(token.start, token.end, token.text, word, word?.let { senses.other(text, tokens, i, it) })
             } else {
@@ -338,6 +341,7 @@ class WordMarker(
         private val TITLES = setOf(
             "mme", "mlle", "madame", "mademoiselle", "monsieur", "docteur", "docteure", "professeur", "professeure", "maître",
         )
+        private val STREETS = setOf("rue", "avenue", "boulevard", "pavillon")
         /** Titles that are only read with a capital: « M. », and « Me » for « maître ». */
         private val SHORT_TITLES = setOf("m", "mr", "dr", "me", "pr", "mme", "mlle")
         /** First names that often stand before a last name spelled like a place, those of [NAMES] included. */

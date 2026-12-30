@@ -24,7 +24,7 @@ A card's `id` tells which file it is in, and a report from the app gives that `i
 | The `id` starts with | The card is in |
 | --- | --- |
 | `lx-` | `frequency.json`, the word list |
-| `tp-` | `topics.json` |
+| `tp-` | `topics.json`, or `core.json` for a card that moved there and kept its ID |
 | `ls-` or `mk-` | `sentences.json`, made from the lessons and the common mistakes |
 | `mot-` | `core.json`, a small word that `grammar.json` also has |
 | Anything else | `core.json`, or `tools/idioms/data.py` if it has a row there |
@@ -343,6 +343,7 @@ Generated from Lexique 4.15 (frequencies, lemmas, and genders) and the Kaikki.or
 | A capital, or the spelling before 1990 | `CAPITALISED`, `RESPELLED` | *Noël*; *traîne*, *boîtier* |
 | A meaning that should keep its capital (rebuild) | `PLAIN_FIRST_WORDS` | "Monday", but "a mental representation" |
 | The level | `tools/cefr_overrides.tsv` | |
+| The rank of a word that Lexique counts under another word or another spelling | `RANKS` | *quand* (a conjunction there), *princesse* (under *prince*), *tee-shirt* (beside *t-shirt*) |
 | The feminine | `tools/feminine.tsv` | *amie* on *ami* |
 
 Some of these need a closer look:
@@ -412,7 +413,7 @@ New cards come in the recommended order unless the learner picks another one in 
 - After those, A1 to B2 go from the most useful cards to those that can wait. Words that mostly come from films (*lieutenant*, *flingue*), slang, and rare things are near the end.
 - C1 and C2 go on by frequency, with the words that came up from an easier level spread among the others. The single words of the core deck come after its expressions there.
 - Words on one theme, words that look alike (*un rose*, *une rose*), and the countries are spread out, so that no two days are all about the police or all about nationalities. The countries don't come in the first third of a level.
-- A word for France and its Québec partner are close together in the list. A learner meets their own region's word at that place and the other one at the end of the level, unless they don't study the other region. An informal word can come later than the neutral one.
+- A word for France and its Québec partner are close together in the list. A learner meets their own region's word at that place and the other one at the end of the level, unless they don't study the other region. An informal word can come later than the neutral one. The everyday words of Québec (*dépanneur*, *laveuse*, *magasinage*) can come well before their partner: from A2 to B2, about one in six of the first expressions is one. A learner of France's French isn't affected, since those come at the end of the level.
 - The small words (*je*, *avec*) come from the ninth card of the A1 expressions on, in turn with the numbers and the phrases a beginner needs first. They share every second card at first, so a small word put early pushes *deux* or *je voudrais* back. *Tu* and *vous* are well before *tu / vous*, which compares them.
 - *Vingt* comes before *dix-sept*, *dix-huit*, and *dix-neuf*, which a learner who knows *dix* can work out. *Cent* comes before *soixante-dix* and the tens after it.
 - A lesson's words come at about the time of the lesson. *L'addition* comes early at A1, since ordering at a café is one of the first lessons.
@@ -441,7 +442,9 @@ Built from `tools/topics/data.py`. Each topic has two lists:
 
 The script refuses to add a card whose term already exists elsewhere, and one that repeats a hand-written expression from `core.json` written slightly differently (« en avoir marre » next to « en avoir marre (de) », « bon appétit » next to « bon appétit ! »), so nothing is learned twice. List the core entry by its id instead.
 
-Cards from the topics deck are only studied when their topic is focused, or in a session started from that topic.
+Cards from the topics deck are only studied when their topic is focused, or in a session started from that topic. So a card that every beginner needs doesn't stay there: the A1 cards of the topics (*avoir … ans*, *il fait beau*, *numéro de téléphone*) are in `core.json`, and their topic lists them by ID. Only places are left at A1. A card moves with its ID, and the learner's progress goes with it.
+
+The topic `everyday-quebec` has no cards of its own. It gathers the everyday words of Québec from the other decks, for work, shops, meals, the house, and the winter, with about twenty that both regions use.
 
 #### Places in France and Québec
 
@@ -460,7 +463,7 @@ Cards from the topics deck are only studied when their topic is focused, or in a
 
 The examples of a place are those of a country, *Mon cousin vient de la Gaspésie* and *Ma cousine habite en Gaspésie*, and say nothing about it. Write the same way of a place of the First Nations or the Inuit, with the name its people use (*wendat*).
 
-The gender of a town varies in French (*Montréal est beau*, *Montréal est belle*), so its card has none and shows the name alone. A name and a common noun spelled alike are two words, *la Manche* and *une manche*: a tap goes by the capital, and by the words around it where learners write a capital too many or leave it out (*du bon Champagne*, *à paris*) or the name is a person's (*Dr Laval*). In a text all in capitals, *LA RÉUNION*, *MANCHE*, and *CHAMPAGNE* are the ordinary words, since the place is the rarer one there. *Le Havre* is found in *au Havre* too.
+The gender of a town varies in French (*Montréal est beau*, *Montréal est belle*), so its card has none and shows the name alone. A name and a common noun spelled alike are two words, *la Manche* and *une manche*: a tap goes by the capital, and by the words around it where learners write a capital too many or leave it out (*du bon Champagne*, *à paris*) or the name is a person's (*Dr Laval*, *l'université Laval*, *la rue Sherbrooke*). In a text all in capitals, *LA RÉUNION*, *MANCHE*, and *CHAMPAGNE* are the ordinary words, since the place is the rarer one there. *Le Havre* is found in *au Havre* too.
 
 Prepositions follow the Office québécois de la langue française for Québec. Its pages, Usito, and Wiktionnaire give the words for the people. The city of Québec has no card of its own, because the country card `quebec` has both.
 

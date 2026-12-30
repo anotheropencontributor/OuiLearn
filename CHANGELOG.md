@@ -12,12 +12,17 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - The order starts with your next new card, also if you've used the app for a while. Shuffled cards stay shuffled. The former order is still there, as **Most common words first**, under **Settings > New card order**.
 - Expressions and idioms now come evenly among a level's words, about one new card in four. At the start of A1, every other card is a phrase, a number, or a small word, so « oui », « deux », and « je voudrais » come early. If you had set your own number of expressions, it stays.
 - About 600 words changed level, most of them to an easier one. Everyday ones, such as « obligatoire » and « grignoter », come earlier, and classroom words, such as « conjugaison » and « consigne », come when a French course uses them. Words you've started keep their progress.
+- « J'ai vingt ans », « il fait beau », « numéro de téléphone », « tout droit », and 20 other basic phrases and words come at A1 for everyone. They used to come only with their topic in focus.
+- If you're a beginner and put a topic in focus, « bonjour », « oui », « merci », and seven more words now come in turn with the topic's, in the first days.
+- If you learn the French of Québec, its everyday words, such as « dépanneur », « magasinage », « tuque », and « laveuse », come sooner: at A2, about one in every six expressions near the start.
+- « Quand » counted as a rare word and came first in **Easier words**. That is corrected, and so are 14 others such as « princesse » and « tee-shirt ». The vocabulary check in setup has some other words as a result.
 - « Salut » and other words with a common partner, such as « bonjour » and « au revoir », come within days. They could wait for weeks.
 - Words you asked for or put in a list come before easier words, so a class list is learned sooner.
 - **Easier words** mixes its topics, also in the words that join your new cards. Nationalities used to come almost in a row at the start. **Pick from a list** shows the most useful words of each level first.
 
 ### Words and expressions
 
+- **Everyday words in Québec** is a new topic with 80 words and expressions for work, shops, meals, the house, and the winter. Six cards are new: « canceller », « céduler », « cédule », « shift », « cute », and « tsé ». They say what to write instead. « Gratte » now has its Québec meaning, a snowplough.
 - Small words have cards at A1: « je », « tu », « avec », « dans », « où », « chez », « mon / ma », « parce que », and 24 more. They used to be only in lessons. If you've moved past A1, they are marked as known.
 - There are new cards for talking about French, such as « accent aigu » and « comment ça s'écrit ? », and for everyday words and expressions, such as « à lundi », « il fait mauvais », « calculatrice », and « jusqu'à ce que ».
 - Many everyday words have the meanings they lacked, such as « les nouvelles » for the news and « ma puce » for sweetie.
@@ -33,6 +38,7 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - **Countries and nationalities** is a new topic. Every country has a card, with « en », « au », « aux », or « à », its nationality, and plain examples: « Mon cousin vient du Sénégal. » The countries that had a card keep it. They were in **Travel and transport**, and the nationalities in **Introducing yourself and others**.
 - **Places in France and Québec** is a new topic too, with 76 cities, regions, islands, rivers, mountains, and landmarks, half in France and half in Québec. The cards teach the article and « à », « en », « dans », or « sur »: « au Havre », « en Bretagne », « dans les Laurentides ». They give the word for the people as well, such as « malouin » for Saint-Malo. These cards come only if you put the topic in focus or practise it.
 - In a text, a tap on « Paris » or « la Manche » opens the place, and one on « des paris » or « une manche » the ordinary word.
+- A tap on « l'université Laval » or « la rue Sherbrooke » no longer opens the city.
 - The search finds « le Mont-Saint-Michel » when you type "mont st michel".
 
 ### Study

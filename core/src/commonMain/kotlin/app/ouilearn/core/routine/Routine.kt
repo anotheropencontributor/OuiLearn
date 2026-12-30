@@ -134,7 +134,7 @@ data class RoutineStep(val kind: RoutineKind, val of: String? = null) {
         get() = when {
             kind == RoutineKind.SmallWords || kind == RoutineKind.Culture -> "2.3.0"
             kind == RoutineKind.NamedText && of.orEmpty().startsWith("culture-") -> "2.3.0"
-            kind == RoutineKind.Topic && (of == "countries" || of == "places") -> "2.3.0"
+            kind == RoutineKind.Topic && of in setOf("countries", "places", "everyday-quebec") -> "2.3.0"
             else -> null
         }
 

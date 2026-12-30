@@ -25,7 +25,7 @@ OuiLearn runs on Android, Linux, Windows, and macOS. A backup file moves your pr
 - Most of the 150+ lessons teach you to say something: order at a café, talk about last weekend, disagree politely. About 50 teach a point of grammar or how French sounds. Each has key phrases with audio, examples, a short conversation, and exercises with every answer explained. All of them are open from the start, and the app suggests one that fits your level.
 - Each point of grammar has a page with its lessons, common mistakes, practice, and sentences from the texts. One search finds words, lessons, grammar, situations, and texts, in French or English.
 - Conjugation drills the tenses you pick. Other trainers drill expressions, constructions, and linking words. You can practise one family of expressions at a time, such as animals or feelings. **Small words** drills en and au, du and de, y and en, qui and que, the order of pronouns, and more, one group at a time or several mixed. **Le or la?** teaches the endings that give away a noun's gender. The 100+ common mistakes English speakers make are each explained and drilled.
-- **Situations** teaches ways to thank someone, disagree, or change the subject, from formal to casual. The 27 topics run from shopping, health, and work to slang and texting. Focus on one to bring its words into your new cards.
+- **Situations** teaches ways to thank someone, disagree, or change the subject, from formal to casual. The 28 topics run from shopping, health, and work to slang and texting. Focus on one to bring its words into your new cards.
 - Write a note beside a lesson, a text, or a word, such as a rule from class or a sentence you heard.
 
 ### Your plan and progress

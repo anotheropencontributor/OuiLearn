@@ -167,6 +167,9 @@ GLOSSARY_CARDS = {
     "zadig-destinee": {
         "pêcheur": "lx-pecheur-noun",
     },
+    "universite-laval": {
+        "Laval": "",
+    },
     "vaisseau-d-or": {
         "massif": "lx-massif-adj",
         "proue": "lx-proue-noun",

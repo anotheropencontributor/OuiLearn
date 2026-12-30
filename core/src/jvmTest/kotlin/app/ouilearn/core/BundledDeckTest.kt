@@ -1436,6 +1436,23 @@ class BundledDeckTest {
         assertTrue(orphans.isEmpty(), "Topic cards that belong to no topic: $orphans")
     }
 
+    /** A card of the topics deck comes only with its topic, so what every beginner needs is in the core deck. */
+    @Test
+    fun onlyPlacesAreLeftToATopicAtA1() {
+        val topics = decks.first { it.id == "topics" }
+        val places = topics.topics.first { it.id == "places" }.entries.toSet()
+        assertEquals(emptyList(), topics.entries.filter { it.level == Level.A1 && it.id !in places }.map { it.id })
+    }
+
+    /** Someone who studies France's French alone finds words in the topic too. */
+    @Test
+    fun theTopicOfQuebecHasWordsOfBothRegions() {
+        val byId = all.associateBy { it.id }
+        val regions = decks.flatMap { it.topics }.first { it.id == "everyday-quebec" }.entries.map { byId.getValue(it).region }
+        assertTrue(regions.count { it == Region.Quebec } >= 50 && regions.count { it == Region.All } >= 10, "$regions")
+        assertTrue(regions.none { it == Region.France })
+    }
+
     @Test
     fun navigationHasFrenchTitles() {
         decks.flatMap { it.topics }.forEach { t ->

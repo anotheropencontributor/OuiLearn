@@ -24019,6 +24019,7 @@ entry qc-brunante
 entry qc-cabane-a-sucre
 entry qc-calorifere
 entry qc-camp-de-jour
+entry qc-canceller
 entry qc-capotant
 entry qc-carcajou
 entry qc-carre-de-sable
@@ -24026,6 +24027,8 @@ entry qc-carreaute
 entry qc-carte-de-debit
 entry qc-carte-soleil
 entry qc-casse-comme-un-clou
+entry qc-cedule
+entry qc-ceduler
 entry qc-cegep
 entry qc-centre-de-la-petite-enfance
 entry qc-chaise-bercante
@@ -24051,6 +24054,7 @@ entry qc-creme-sure
 entry qc-cretons
 entry qc-croustade
 entry qc-cuillere-a-the
+entry qc-cute
 entry qc-debarbouillette
 entry qc-debarrer
 entry qc-diachylon
@@ -24178,6 +24182,7 @@ entry qc-se-mettre-les-pieds-dans-les-plats
 entry qc-secheuse
 entry qc-semaine-de-relache
 entry qc-service-au-volant
+entry qc-shift
 entry qc-siege-d-auto
 entry qc-ski-doo
 entry qc-sloche
@@ -24212,6 +24217,7 @@ entry qc-travailleur-social
 entry qc-traversier
 entry qc-tripper
 entry qc-truckeur
+entry qc-tse
 entry qc-urgentologue
 entry qc-velo-de-montagne
 entry qc-vente-de-garage
@@ -25960,6 +25966,7 @@ topic dates
 topic education
 topic emotions
 topic environment
+topic everyday-quebec
 topic food
 topic health
 topic housing

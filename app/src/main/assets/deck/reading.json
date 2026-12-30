@@ -1,5 +1,5 @@
 {
- "version": 38,
+ "version": 39,
  "texts": [
   {
    "id": "texto-de-montreal",
@@ -14374,8 +14374,7 @@
     },
     {
      "term": "instruction",
-     "en": "education, schooling",
-     "card": "lx-instruction-noun"
+     "en": "education, schooling"
     },
     {
      "term": "revient",
@@ -14383,18 +14382,15 @@
     },
     {
      "term": "insensée",
-     "en": "mad, senseless",
-     "card": "lx-insense-adj"
+     "en": "mad, senseless"
     },
     {
      "term": "bornes",
-     "en": "bounds, limits",
-     "card": "lx-borne-noun"
+     "en": "bounds, limits"
     },
     {
      "term": "se plaire à",
-     "en": "to take pleasure in",
-     "card": "lx-plaire-verb"
+     "en": "to take pleasure in"
     },
     {
      "term": "restreintes",
@@ -14418,18 +14414,20 @@
     },
     {
      "term": "précédent",
-     "en": "precedent",
-     "card": "lx-precedent-noun"
+     "en": "precedent"
     },
     {
      "term": "entrevue",
-     "en": "conversation, meeting",
-     "card": "lx-entrevue-noun"
+     "en": "conversation, meeting"
     },
     {
      "term": "solliciter",
-     "en": "to ask for, apply for",
-     "card": "lx-solliciter-verb"
+     "en": "to ask for, apply for"
+    },
+    {
+     "term": "Laval",
+     "en": "Laval University, in the city of Québec, and not the city of Laval",
+     "card": ""
     }
    ],
    "lessons": [

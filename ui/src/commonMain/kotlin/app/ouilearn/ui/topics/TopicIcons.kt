@@ -12,6 +12,7 @@
 package app.ouilearn.ui.topics
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.AcUnit
 import androidx.compose.material.icons.outlined.AccountBalance
 import androidx.compose.material.icons.outlined.Backpack
 import androidx.compose.material.icons.outlined.Bedtime
@@ -47,6 +48,7 @@ internal fun topicIcon(id: String): ImageVector = when (id) {
     "people" -> Icons.Outlined.WavingHand
     "countries" -> Icons.Outlined.Public
     "places" -> Icons.Outlined.Place
+    "everyday-quebec" -> Icons.Outlined.AcUnit
     "daily" -> Icons.Outlined.Bedtime
     "dates" -> Icons.Outlined.CalendarMonth
     "colours" -> Icons.Outlined.Palette

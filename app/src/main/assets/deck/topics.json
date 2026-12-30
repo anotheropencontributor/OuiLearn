@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 69,
+ "version": 70,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -8,7 +8,7 @@
    "id": "tp-marraine",
    "type": "word",
    "level": "B1",
-   "place": 2144,
+   "place": 2147,
    "term": "marraine",
    "en": [
     "godmother"
@@ -24,100 +24,10 @@
    "notes": "The godfather is le parrain."
   },
   {
-   "id": "tp-ne",
-   "type": "word",
-   "level": "A1",
-   "place": 602,
-   "term": "né",
-   "en": [
-    "born"
-   ],
-   "pos": "adjectif",
-   "examples": [
-    {
-     "fr": "Je suis né à Lyon en 1998.",
-     "en": "I was born in Lyon in 1998."
-    }
-   ],
-   "notes": "From naître. Être né is used for the date and place of birth.",
-   "feminine": [
-    "née"
-   ]
-  },
-  {
-   "id": "tp-divorce-adj",
-   "type": "word",
-   "level": "A1",
-   "place": 546,
-   "term": "divorcé",
-   "en": [
-    "divorced"
-   ],
-   "pos": "adjectif",
-   "examples": [
-    {
-     "fr": "Ses parents sont divorcés depuis longtemps.",
-     "en": "Her parents have been divorced for a long time."
-    }
-   ],
-   "antonyms": [
-    {
-     "term": "marié"
-    }
-   ],
-   "feminine": [
-    "divorcée"
-   ]
-  },
-  {
-   "id": "tp-avoir-ans",
-   "type": "construction",
-   "level": "A1",
-   "place": 66,
-   "term": "avoir … ans",
-   "en": [
-    "to be … years old"
-   ],
-   "examples": [
-    {
-     "fr": "J'ai vingt-cinq ans.",
-     "en": "I'm twenty-five."
-    },
-    {
-     "fr": "Elle va avoir dix ans en mai.",
-     "en": "She's turning ten in May."
-    }
-   ],
-   "notes": "French uses avoir, not être, for age: not « je suis vingt-cinq ».",
-   "pos": "loc. verbale",
-   "tags": [
-    "everyday basics"
-   ]
-  },
-  {
-   "id": "tp-grands-parents",
-   "type": "word",
-   "level": "A1",
-   "place": 263,
-   "term": "grands-parents",
-   "en": [
-    "grandparents"
-   ],
-   "gender": "mpl",
-   "pos": "nom",
-   "examples": [
-    {
-     "fr": "Mes grands-parents habitent à la campagne.",
-     "en": "My grandparents live in the country."
-    }
-   ],
-   "notes": "Grand-père and grand-mère together. Mes grands-parents maternels are my mother's parents."
-  },
-  {
    "id": "tp-personne-agee",
    "type": "word",
    "level": "B1",
-   "place": 248,
+   "place": 250,
    "term": "personne âgée",
    "en": [
     "elderly person, older person"
@@ -138,76 +48,10 @@
    ]
   },
   {
-   "id": "tp-nom-de-famille",
-   "type": "word",
-   "level": "A1",
-   "place": 155,
-   "term": "nom de famille",
-   "en": [
-    "surname, last name, family name"
-   ],
-   "gender": "m",
-   "pos": "nom",
-   "examples": [
-    {
-     "fr": "Quel est votre nom de famille ?",
-     "en": "What's your surname?"
-    }
-   ],
-   "antonyms": [
-    {
-     "term": "prénom",
-     "gender": "m"
-    }
-   ],
-   "notes": "On a form, just « nom » usually means the surname. Plural: des noms de famille."
-  },
-  {
-   "id": "tp-date-de-naissance",
-   "type": "word",
-   "level": "A1",
-   "place": 358,
-   "term": "date de naissance",
-   "en": [
-    "date of birth"
-   ],
-   "gender": "f",
-   "pos": "nom",
-   "examples": [
-    {
-     "fr": "Écrivez ici votre date de naissance.",
-     "en": "Write your date of birth here."
-    }
-   ],
-   "notes": "Written day, month, year in France: 14/07/1998. On forms in Québec, it's often year, month, day: 1998-07-14. Plural: des dates de naissance.",
-   "accept": [
-    "birth date"
-   ]
-  },
-  {
-   "id": "tp-numero-de-telephone",
-   "type": "word",
-   "level": "A1",
-   "place": 266,
-   "term": "numéro de téléphone",
-   "en": [
-    "phone number, telephone number"
-   ],
-   "gender": "m",
-   "pos": "nom",
-   "examples": [
-    {
-     "fr": "Tu peux me donner ton numéro de téléphone ?",
-     "en": "Can you give me your phone number?"
-    }
-   ],
-   "notes": "Often just « ton numéro ». In France a number is read out in pairs (06 12 34 56 78), in Québec mostly digit by digit. Plural: des numéros de téléphone."
-  },
-  {
    "id": "tp-point-commun",
    "type": "word",
    "level": "B1",
-   "place": 252,
+   "place": 254,
    "term": "point commun",
    "en": [
     "thing in common"
@@ -230,7 +74,7 @@
    "id": "tp-paris",
    "type": "word",
    "level": "A1",
-   "place": 433,
+   "place": 419,
    "term": "Paris",
    "en": [
     "Paris"
@@ -277,7 +121,7 @@
    "id": "tp-marseille",
    "type": "word",
    "level": "A2",
-   "place": 682,
+   "place": 683,
    "term": "Marseille",
    "en": [
     "Marseille"
@@ -324,7 +168,7 @@
    "id": "tp-bordeaux",
    "type": "word",
    "level": "B1",
-   "place": 1026,
+   "place": 1031,
    "term": "Bordeaux",
    "en": [
     "Bordeaux"
@@ -346,7 +190,7 @@
    "id": "tp-toulouse",
    "type": "word",
    "level": "B1",
-   "place": 1292,
+   "place": 1297,
    "term": "Toulouse",
    "en": [
     "Toulouse"
@@ -368,7 +212,7 @@
    "id": "tp-strasbourg",
    "type": "word",
    "level": "B1",
-   "place": 1482,
+   "place": 1486,
    "term": "Strasbourg",
    "en": [
     "Strasbourg"
@@ -390,7 +234,7 @@
    "id": "tp-lille",
    "type": "word",
    "level": "B1",
-   "place": 1900,
+   "place": 1904,
    "term": "Lille",
    "en": [
     "Lille"
@@ -412,7 +256,7 @@
    "id": "tp-nantes",
    "type": "word",
    "level": "B1",
-   "place": 2127,
+   "place": 2130,
    "term": "Nantes",
    "en": [
     "Nantes"
@@ -434,7 +278,7 @@
    "id": "tp-le-havre",
    "type": "word",
    "level": "B1",
-   "place": 2545,
+   "place": 2547,
    "term": "Le Havre",
    "en": [
     "Le Havre"
@@ -456,7 +300,7 @@
    "id": "tp-la-rochelle",
    "type": "word",
    "level": "B1",
-   "place": 2507,
+   "place": 2509,
    "term": "La Rochelle",
    "en": [
     "La Rochelle"
@@ -478,7 +322,7 @@
    "id": "tp-saint-malo",
    "type": "word",
    "level": "B2",
-   "place": 1316,
+   "place": 1321,
    "term": "Saint-Malo",
    "en": [
     "Saint-Malo"
@@ -500,7 +344,7 @@
    "id": "tp-bretagne",
    "type": "word",
    "level": "A2",
-   "place": 902,
+   "place": 903,
    "term": "Bretagne",
    "en": [
     "Brittany"
@@ -569,7 +413,7 @@
    "id": "tp-corse",
    "type": "word",
    "level": "B1",
-   "place": 1102,
+   "place": 1107,
    "term": "Corse",
    "en": [
     "Corsica"
@@ -592,7 +436,7 @@
    "id": "tp-alsace",
    "type": "word",
    "level": "B1",
-   "place": 1748,
+   "place": 1752,
    "term": "Alsace",
    "en": [
     "Alsace"
@@ -615,7 +459,7 @@
    "id": "tp-bourgogne",
    "type": "word",
    "level": "B1",
-   "place": 2431,
+   "place": 2434,
    "term": "Bourgogne",
    "en": [
     "Burgundy"
@@ -638,7 +482,7 @@
    "id": "tp-cote-d-azur",
    "type": "word",
    "level": "B1",
-   "place": 1406,
+   "place": 1410,
    "term": "Côte d'Azur",
    "en": [
     "French Riviera",
@@ -662,7 +506,7 @@
    "id": "tp-ile-de-france",
    "type": "word",
    "level": "B1",
-   "place": 1976,
+   "place": 1979,
    "term": "Île-de-France",
    "en": [
     "Île-de-France (the region around Paris)"
@@ -685,7 +529,7 @@
    "id": "tp-pays-basque",
    "type": "word",
    "level": "B2",
-   "place": 824,
+   "place": 830,
    "term": "Pays basque",
    "en": [
     "Basque Country"
@@ -708,7 +552,7 @@
    "id": "tp-champagne",
    "type": "word",
    "level": "B2",
-   "place": 988,
+   "place": 994,
    "term": "Champagne",
    "en": [
     "Champagne (region)"
@@ -731,7 +575,7 @@
    "id": "tp-la-reunion",
    "type": "word",
    "level": "B1",
-   "place": 1558,
+   "place": 1562,
    "term": "La Réunion",
    "en": [
     "Réunion (island)"
@@ -756,7 +600,7 @@
    "id": "tp-martinique",
    "type": "word",
    "level": "B1",
-   "place": 2203,
+   "place": 2206,
    "term": "Martinique",
    "en": [
     "Martinique"
@@ -779,7 +623,7 @@
    "id": "tp-guadeloupe",
    "type": "word",
    "level": "B1",
-   "place": 2393,
+   "place": 2396,
    "term": "Guadeloupe",
    "en": [
     "Guadeloupe"
@@ -802,7 +646,7 @@
    "id": "tp-guyane",
    "type": "word",
    "level": "B2",
-   "place": 1152,
+   "place": 1158,
    "term": "Guyane",
    "en": [
     "French Guiana"
@@ -825,7 +669,7 @@
    "id": "tp-mayotte",
    "type": "word",
    "level": "B2",
-   "place": 1562,
+   "place": 1567,
    "term": "Mayotte",
    "en": [
     "Mayotte"
@@ -847,7 +691,7 @@
    "id": "tp-seine",
    "type": "word",
    "level": "A2",
-   "place": 1012,
+   "place": 1013,
    "term": "Seine",
    "en": [
     "Seine (river)"
@@ -866,7 +710,7 @@
    "id": "tp-loire",
    "type": "word",
    "level": "B1",
-   "place": 1824,
+   "place": 1828,
    "term": "Loire",
    "en": [
     "Loire (river)"
@@ -885,7 +729,7 @@
    "id": "tp-alpes",
    "type": "word",
    "level": "A2",
-   "place": 792,
+   "place": 793,
    "term": "Alpes",
    "en": [
     "Alps"
@@ -904,7 +748,7 @@
    "id": "tp-pyrenees",
    "type": "word",
    "level": "B1",
-   "place": 2052,
+   "place": 2055,
    "term": "Pyrénées",
    "en": [
     "Pyrenees"
@@ -923,7 +767,7 @@
    "id": "tp-mont-blanc",
    "type": "word",
    "level": "B1",
-   "place": 1178,
+   "place": 1183,
    "term": "mont Blanc",
    "en": [
     "Mont Blanc"
@@ -942,7 +786,7 @@
    "id": "tp-la-manche",
    "type": "word",
    "level": "B1",
-   "place": 950,
+   "place": 956,
    "term": "Manche",
    "en": [
     "English Channel, Channel"
@@ -961,7 +805,7 @@
    "id": "tp-tour-eiffel",
    "type": "word",
    "level": "A1",
-   "place": 628,
+   "place": 607,
    "term": "tour Eiffel",
    "en": [
     "Eiffel Tower"
@@ -1018,7 +862,7 @@
    "id": "tp-notre-dame",
    "type": "word",
    "level": "B1",
-   "place": 1634,
+   "place": 1638,
    "term": "Notre-Dame",
    "en": [
     "Notre-Dame (cathedral)"
@@ -1036,7 +880,7 @@
    "id": "tp-mont-saint-michel",
    "type": "word",
    "level": "B1",
-   "place": 2317,
+   "place": 2320,
    "term": "Mont-Saint-Michel",
    "en": [
     "Mont-Saint-Michel"
@@ -1055,7 +899,7 @@
    "id": "tp-montreal",
    "type": "word",
    "level": "A1",
-   "place": 239,
+   "place": 233,
    "term": "Montréal",
    "en": [
     "Montréal"
@@ -1077,7 +921,7 @@
    "id": "tp-laval",
    "type": "word",
    "level": "A2",
-   "place": 737,
+   "place": 738,
    "term": "Laval",
    "en": [
     "Laval"
@@ -1165,7 +1009,7 @@
    "id": "tp-longueuil",
    "type": "word",
    "level": "B1",
-   "place": 1596,
+   "place": 1600,
    "term": "Longueuil",
    "en": [
     "Longueuil"
@@ -1187,7 +1031,7 @@
    "id": "tp-saguenay",
    "type": "word",
    "level": "B1",
-   "place": 1140,
+   "place": 1145,
    "term": "Saguenay",
    "en": [
     "Saguenay"
@@ -1209,7 +1053,7 @@
    "id": "tp-rimouski",
    "type": "word",
    "level": "B1",
-   "place": 988,
+   "place": 994,
    "term": "Rimouski",
    "en": [
     "Rimouski"
@@ -1231,7 +1075,7 @@
    "id": "tp-sept-iles",
    "type": "word",
    "level": "B1",
-   "place": 2355,
+   "place": 2358,
    "term": "Sept-Îles",
    "en": [
     "Sept-Îles"
@@ -1253,7 +1097,7 @@
    "id": "tp-val-d-or",
    "type": "word",
    "level": "B1",
-   "place": 2469,
+   "place": 2471,
    "term": "Val-d'Or",
    "en": [
     "Val-d'Or"
@@ -1275,7 +1119,7 @@
    "id": "tp-la-malbaie",
    "type": "word",
    "level": "B2",
-   "place": 1971,
+   "place": 1976,
    "term": "La Malbaie",
    "en": [
     "La Malbaie"
@@ -1297,7 +1141,7 @@
    "id": "tp-tadoussac",
    "type": "word",
    "level": "B2",
-   "place": 1889,
+   "place": 1894,
    "term": "Tadoussac",
    "en": [
     "Tadoussac"
@@ -1319,7 +1163,7 @@
    "id": "tp-wendake",
    "type": "word",
    "level": "B2",
-   "place": 1070,
+   "place": 1076,
    "term": "Wendake",
    "en": [
     "Wendake"
@@ -1341,7 +1185,7 @@
    "id": "tp-kuujjuaq",
    "type": "word",
    "level": "B2",
-   "place": 1234,
+   "place": 1240,
    "term": "Kuujjuaq",
    "en": [
     "Kuujjuaq"
@@ -1386,7 +1230,7 @@
    "id": "tp-gaspesie",
    "type": "word",
    "level": "A2",
-   "place": 957,
+   "place": 958,
    "term": "Gaspésie",
    "en": [
     "Gaspé Peninsula",
@@ -1413,7 +1257,7 @@
    "id": "tp-estrie",
    "type": "word",
    "level": "B1",
-   "place": 1216,
+   "place": 1221,
    "term": "Estrie",
    "en": [
     "Estrie",
@@ -1437,7 +1281,7 @@
    "id": "tp-cantons-de-l-est",
    "type": "word",
    "level": "B1",
-   "place": 1254,
+   "place": 1259,
    "term": "Cantons-de-l'Est",
    "en": [
     "Eastern Townships"
@@ -1460,7 +1304,7 @@
    "id": "tp-mauricie",
    "type": "word",
    "level": "B1",
-   "place": 2014,
+   "place": 2017,
    "term": "Mauricie",
    "en": [
     "Mauricie"
@@ -1483,7 +1327,7 @@
    "id": "tp-beauce",
    "type": "word",
    "level": "B1",
-   "place": 2090,
+   "place": 2093,
    "term": "Beauce",
    "en": [
     "Beauce"
@@ -1506,7 +1350,7 @@
    "id": "tp-lac-saint-jean",
    "type": "word",
    "level": "B1",
-   "place": 1330,
+   "place": 1335,
    "term": "Lac-Saint-Jean",
    "en": [
     "Lac-Saint-Jean"
@@ -1529,7 +1373,7 @@
    "id": "tp-bas-saint-laurent",
    "type": "word",
    "level": "B1",
-   "place": 2279,
+   "place": 2282,
    "term": "Bas-Saint-Laurent",
    "en": [
     "Lower St. Lawrence",
@@ -1557,7 +1401,7 @@
    "id": "tp-cote-nord",
    "type": "word",
    "level": "B1",
-   "place": 1710,
+   "place": 1714,
    "term": "Côte-Nord",
    "en": [
     "Côte-Nord",
@@ -1581,7 +1425,7 @@
    "id": "tp-charlevoix",
    "type": "word",
    "level": "B1",
-   "place": 1444,
+   "place": 1448,
    "term": "Charlevoix",
    "en": [
     "Charlevoix"
@@ -1603,7 +1447,7 @@
    "id": "tp-iles-de-la-madeleine",
    "type": "word",
    "level": "B1",
-   "place": 1786,
+   "place": 1790,
    "term": "Îles-de-la-Madeleine",
    "en": [
     "Magdalen Islands",
@@ -1627,7 +1471,7 @@
    "id": "tp-lanaudiere",
    "type": "word",
    "level": "B2",
-   "place": 1725,
+   "place": 1730,
    "term": "Lanaudière",
    "en": [
     "Lanaudière"
@@ -1649,7 +1493,7 @@
    "id": "tp-monteregie",
    "type": "word",
    "level": "B2",
-   "place": 1398,
+   "place": 1403,
    "term": "Montérégie",
    "en": [
     "Montérégie"
@@ -1672,7 +1516,7 @@
    "id": "tp-outaouais",
    "type": "word",
    "level": "B2",
-   "place": 906,
+   "place": 912,
    "term": "Outaouais",
    "en": [
     "Outaouais"
@@ -1695,7 +1539,7 @@
    "id": "tp-abitibi",
    "type": "word",
    "level": "B2",
-   "place": 1644,
+   "place": 1649,
    "term": "Abitibi",
    "en": [
     "Abitibi"
@@ -1718,7 +1562,7 @@
    "id": "tp-nunavik",
    "type": "word",
    "level": "B2",
-   "place": 743,
+   "place": 749,
    "term": "Nunavik",
    "en": [
     "Nunavik"
@@ -1741,7 +1585,7 @@
    "id": "tp-saint-laurent",
    "type": "word",
    "level": "A2",
-   "place": 627,
+   "place": 628,
    "term": "Saint-Laurent",
    "en": [
     "St. Lawrence (river)"
@@ -1787,7 +1631,7 @@
    "id": "tp-ile-d-orleans",
    "type": "word",
    "level": "B1",
-   "place": 1520,
+   "place": 1524,
    "term": "île d'Orléans",
    "en": [
     "Île d'Orléans"
@@ -1810,7 +1654,7 @@
    "id": "tp-rocher-perce",
    "type": "word",
    "level": "B1",
-   "place": 2165,
+   "place": 2168,
    "term": "rocher Percé",
    "en": [
     "Percé Rock"
@@ -1851,7 +1695,7 @@
    "id": "tp-vieux-montreal",
    "type": "word",
    "level": "A2",
-   "place": 847,
+   "place": 848,
    "term": "Vieux-Montréal",
    "en": [
     "Old Montréal"
@@ -1870,7 +1714,7 @@
    "id": "tp-chateau-frontenac",
    "type": "word",
    "level": "B1",
-   "place": 1064,
+   "place": 1069,
    "term": "Château Frontenac",
    "en": [
     "Château Frontenac"
@@ -1889,7 +1733,7 @@
    "id": "tp-plaines-d-abraham",
    "type": "word",
    "level": "B1",
-   "place": 1862,
+   "place": 1866,
    "term": "plaines d'Abraham",
    "en": [
     "Plains of Abraham"
@@ -1908,7 +1752,7 @@
    "id": "tp-lyonnais",
    "type": "word",
    "level": "B1",
-   "place": 1368,
+   "place": 1372,
    "term": "lyonnais",
    "en": [
     "from Lyon"
@@ -1931,7 +1775,7 @@
    "id": "tp-marseillais",
    "type": "word",
    "level": "B1",
-   "place": 1672,
+   "place": 1676,
    "term": "marseillais",
    "en": [
     "from Marseille"
@@ -1952,7 +1796,7 @@
    "id": "tp-provencal",
    "type": "word",
    "level": "B1",
-   "place": 2241,
+   "place": 2244,
    "term": "provençal",
    "en": [
     "from Provence, Provençal"
@@ -1972,7 +1816,7 @@
    "id": "tp-gaspesien",
    "type": "word",
    "level": "B1",
-   "place": 1938,
+   "place": 1941,
    "term": "gaspésien",
    "en": [
     "from the Gaspé Peninsula"
@@ -1992,7 +1836,7 @@
    "id": "tp-trifluvien",
    "type": "word",
    "level": "B2",
-   "place": 1480,
+   "place": 1485,
    "term": "trifluvien",
    "en": [
     "from Trois-Rivières"
@@ -2013,7 +1857,7 @@
    "id": "tp-madelinot",
    "type": "word",
    "level": "B2",
-   "place": 1807,
+   "place": 1812,
    "term": "madelinot",
    "en": [
     "from the Magdalen Islands"
@@ -2029,30 +1873,6 @@
    "feminine": [
     "madelinienne",
     "madelinote"
-   ]
-  },
-  {
-   "id": "tp-demi-heure",
-   "type": "word",
-   "level": "A1",
-   "place": 484,
-   "term": "demi-heure",
-   "en": [
-    "half an hour"
-   ],
-   "gender": "f",
-   "pos": "nom",
-   "examples": [
-    {
-     "fr": "Le bus passe toutes les demi-heures.",
-     "en": "The bus comes every half hour."
-    }
-   ],
-   "notes": "Une demi-heure, but une heure et demie: demi only agrees when it comes after the noun.",
-   "accept": [
-    "30 minutes",
-    "half hour",
-    "thirty minutes"
    ]
   },
   {
@@ -2078,7 +1898,7 @@
    "id": "tp-rouge-a-levres",
    "type": "word",
    "level": "B1",
-   "place": 2281,
+   "place": 2284,
    "term": "rouge à lèvres",
    "en": [
     "lipstick"
@@ -2097,7 +1917,7 @@
    "id": "tp-clocher",
    "type": "word",
    "level": "B1",
-   "place": 2662,
+   "place": 2664,
    "term": "clocher",
    "en": [
     "bell tower, steeple"
@@ -2236,7 +2056,7 @@
    "id": "tp-cordonnier",
    "type": "word",
    "level": "B1",
-   "place": 2671,
+   "place": 2673,
    "term": "cordonnier",
    "en": [
     "shoe repairer, cobbler"
@@ -2254,50 +2074,6 @@
    ],
    "accept": [
     "shoemaker"
-   ]
-  },
-  {
-   "id": "tp-ca-fait-combien",
-   "type": "expression",
-   "level": "A1",
-   "place": 154,
-   "term": "ça fait combien ?",
-   "en": [
-    "how much is that?, how much does that come to?"
-   ],
-   "examples": [
-    {
-     "fr": "Bonjour, ça fait combien pour les deux ?",
-     "en": "Hello, how much is it for both?"
-    }
-   ],
-   "synonyms": [
-    {
-     "term": "c'est combien ?",
-     "register": "familier"
-    },
-    {
-     "term": "combien je vous dois ?"
-    }
-   ],
-   "tags": [
-    "work and money",
-    "daily life"
-   ],
-   "uses": [
-    "order"
-   ],
-   "accept": [
-    "how much",
-    "how much does it come to",
-    "how much does it cost",
-    "how much is it",
-    "what does that come to",
-    "what does it come to",
-    "how much is it all together",
-    "how much does that make",
-    "how much do I owe you",
-    "how much does it make"
    ]
   },
   {
@@ -2363,7 +2139,7 @@
    "id": "tp-centre-commercial",
    "type": "word",
    "level": "A2",
-   "place": 504,
+   "place": 505,
    "term": "centre commercial",
    "en": [
     "shopping centre, shopping mall"
@@ -2393,7 +2169,7 @@
    "id": "tp-centre-d-achats",
    "type": "word",
    "level": "A2",
-   "place": 455,
+   "place": 456,
    "term": "centre d'achats",
    "en": [
     "shopping centre, shopping mall"
@@ -2459,7 +2235,7 @@
    "id": "tp-boucle-d-oreille",
    "type": "word",
    "level": "B1",
-   "place": 1041,
+   "place": 1046,
    "term": "boucle d'oreille",
    "en": [
     "earring"
@@ -2478,7 +2254,7 @@
    "id": "tp-grele",
    "type": "word",
    "level": "B1",
-   "place": 2667,
+   "place": 2669,
    "term": "grêle",
    "en": [
     "hail"
@@ -2497,7 +2273,7 @@
    "id": "tp-verglas",
    "type": "word",
    "level": "B1",
-   "place": 1810,
+   "place": 1814,
    "term": "verglas",
    "en": [
     "black ice, glaze"
@@ -2556,7 +2332,7 @@
    "id": "tp-ensoleille",
    "type": "word",
    "level": "A2",
-   "place": 339,
+   "place": 340,
    "term": "ensoleillé",
    "en": [
     "sunny"
@@ -2581,7 +2357,7 @@
    "id": "tp-nuageux",
    "type": "word",
    "level": "A2",
-   "place": 617,
+   "place": 618,
    "term": "nuageux",
    "en": [
     "cloudy"
@@ -2621,7 +2397,7 @@
    "id": "tp-averse",
    "type": "word",
    "level": "B1",
-   "place": 2383,
+   "place": 2386,
    "term": "averse",
    "en": [
     "shower (of rain)"
@@ -2643,7 +2419,7 @@
    "id": "tp-orageux",
    "type": "word",
    "level": "B1",
-   "place": 2091,
+   "place": 2094,
    "term": "orageux",
    "en": [
     "stormy, thundery"
@@ -2660,54 +2436,10 @@
    ]
   },
   {
-   "id": "tp-il-fait-beau",
-   "type": "expression",
-   "level": "A1",
-   "place": 150,
-   "term": "il fait beau",
-   "en": [
-    "the weather is nice"
-   ],
-   "examples": [
-    {
-     "fr": "Il fait beau aujourd'hui, on mange dehors ?",
-     "en": "The weather's nice today, shall we eat outside?"
-    },
-    {
-     "fr": "Il a fait beau toute la semaine.",
-     "en": "The weather was nice all week."
-    }
-   ],
-   "antonyms": [
-    {
-     "term": "il fait mauvais"
-    }
-   ],
-   "notes": "Weather uses il fait: il fait chaud, froid, mauvais, il fait 20 degrés. But il pleut, il neige, il y a du vent.",
-   "tags": [
-    "weather and colour idioms"
-   ],
-   "accept": [
-    "it's a nice day",
-    "it's beautiful out",
-    "it's nice",
-    "it's nice out",
-    "it's nice outside",
-    "it's nice weather",
-    "the weather is beautiful",
-    "the weather is fine",
-    "the weather is good",
-    "it's nice weather outside",
-    "the weather is lovely",
-    "it's a beautiful day",
-    "it's lovely weather"
-   ]
-  },
-  {
    "id": "tp-lunettes-de-soleil",
    "type": "word",
    "level": "A2",
-   "place": 668,
+   "place": 669,
    "term": "lunettes de soleil",
    "en": [
     "sunglasses"
@@ -2797,7 +2529,7 @@
    "id": "tp-bricolage",
    "type": "word",
    "level": "B1",
-   "place": 499,
+   "place": 503,
    "term": "bricolage",
    "en": [
     "DIY, odd jobs around the house"
@@ -2816,7 +2548,7 @@
    "id": "tp-musculation",
    "type": "word",
    "level": "B1",
-   "place": 1838,
+   "place": 1842,
    "term": "musculation",
    "en": [
     "weight training, bodybuilding"
@@ -2845,7 +2577,7 @@
    "id": "tp-tricot",
    "type": "word",
    "level": "B1",
-   "place": 2613,
+   "place": 2615,
    "term": "tricot",
    "en": [
     "knitting",
@@ -2865,48 +2597,10 @@
    ]
   },
   {
-   "id": "tp-faire-du-sport",
-   "type": "expression",
-   "level": "A1",
-   "place": 422,
-   "term": "faire du sport",
-   "en": [
-    "to do sport, to exercise"
-   ],
-   "examples": [
-    {
-     "fr": "Je fais du sport tous les matins.",
-     "en": "I exercise every morning."
-    },
-    {
-     "fr": "Tu fais du sport ?",
-     "en": "Do you do any sport?"
-    }
-   ],
-   "notes": "Faire de + a sport (faire du vélo, de la natation); jouer à + a game (jouer au foot, aux cartes); jouer de + an instrument (jouer du piano).",
-   "tags": [
-    "daily life"
-   ],
-   "accept": [
-    "to do exercise",
-    "to do some sport",
-    "to do sports",
-    "to play sport",
-    "to play sports",
-    "to work out",
-    "to do some exercise",
-    "to play a sport",
-    "to practise sports",
-    "to practise a sport",
-    "to get some exercise",
-    "to do a sport"
-   ]
-  },
-  {
    "id": "tp-supporter",
    "type": "word",
    "level": "B1",
-   "place": 1869,
+   "place": 1873,
    "term": "supporter",
    "en": [
     "supporter, fan (of a team)"
@@ -2938,7 +2632,7 @@
    "id": "tp-flipper",
    "type": "word",
    "level": "B2",
-   "place": 2064,
+   "place": 2069,
    "term": "flipper",
    "en": [
     "pinball machine",
@@ -2954,32 +2648,10 @@
    ]
   },
   {
-   "id": "tp-jeu-video",
-   "type": "word",
-   "level": "A1",
-   "place": 650,
-   "term": "jeu vidéo",
-   "en": [
-    "video game"
-   ],
-   "gender": "m",
-   "pos": "nom",
-   "examples": [
-    {
-     "fr": "Mon frère joue à un jeu vidéo.",
-     "en": "My brother is playing a video game."
-    }
-   ],
-   "notes": "Plural: des jeux vidéo, also des jeux vidéos. « Jouer aux jeux vidéo » is to play video games.",
-   "accept": [
-    "computer game"
-   ]
-  },
-  {
    "id": "tp-appareil-photo",
    "type": "word",
    "level": "A2",
-   "place": 681,
+   "place": 682,
    "term": "appareil photo",
    "en": [
     "camera (for photos)"
@@ -2998,7 +2670,7 @@
    "id": "tp-boite-de-nuit",
    "type": "word",
    "level": "B1",
-   "place": 1039,
+   "place": 1044,
    "term": "boîte de nuit",
    "en": [
     "nightclub, club"
@@ -3026,7 +2698,7 @@
    "id": "tp-maillot-de-bain",
    "type": "word",
    "level": "A2",
-   "place": 859,
+   "place": 860,
    "term": "maillot de bain",
    "en": [
     "swimsuit, swimming costume (UK)",
@@ -3071,7 +2743,7 @@
    "id": "tp-costume-de-bain",
    "type": "word",
    "level": "A2",
-   "place": 840,
+   "place": 841,
    "term": "costume de bain",
    "en": [
     "swimsuit, bathing suit",
@@ -3130,7 +2802,7 @@
    "id": "tp-salarie",
    "type": "word",
    "level": "B1",
-   "place": 762,
+   "place": 767,
    "term": "salarié",
    "en": [
     "employee",
@@ -3161,7 +2833,7 @@
    "id": "tp-cv",
    "type": "word",
    "level": "A2",
-   "place": 482,
+   "place": 483,
    "term": "CV",
    "en": [
     "CV (UK), résumé (US)"
@@ -3209,7 +2881,7 @@
    "id": "tp-echeance",
    "type": "word",
    "level": "B2",
-   "place": 204,
+   "place": 205,
    "term": "échéance",
    "en": [
     "deadline",
@@ -3236,7 +2908,7 @@
    "id": "tp-lettre-de-motivation",
    "type": "word",
    "level": "B1",
-   "place": 251,
+   "place": 253,
    "term": "lettre de motivation",
    "en": [
     "cover letter, covering letter (UK)"
@@ -3266,7 +2938,7 @@
    "id": "tp-teletravail",
    "type": "word",
    "level": "B1",
-   "place": 242,
+   "place": 244,
    "term": "télétravail",
    "en": [
     "working from home",
@@ -3293,7 +2965,7 @@
    "id": "tp-faire-des-heures-sup",
    "type": "expression",
    "level": "B1",
-   "place": 994,
+   "place": 1000,
    "term": "faire des heures sup",
    "en": [
     "to work overtime"
@@ -3327,7 +2999,7 @@
    "id": "tp-poser-un-conge",
    "type": "expression",
    "level": "B1",
-   "place": 649,
+   "place": 654,
    "term": "poser un jour de congé",
    "en": [
     "to take a day off, to book a day off"
@@ -3361,7 +3033,7 @@
    "id": "tp-etre-debordee",
    "type": "expression",
    "level": "B1",
-   "place": 233,
+   "place": 234,
    "term": "être débordé",
    "en": [
     "to be swamped, to be snowed under"
@@ -3413,7 +3085,7 @@
    "id": "tp-faire-le-point",
    "type": "expression",
    "level": "B1",
-   "place": 1320,
+   "place": 1325,
    "term": "faire le point",
    "en": [
     "to take stock",
@@ -3443,7 +3115,7 @@
    "id": "tp-ordre-du-jour",
    "type": "word",
    "level": "B2",
-   "place": 409,
+   "place": 412,
    "term": "ordre du jour",
    "en": [
     "agenda (of a meeting)"
@@ -3462,7 +3134,7 @@
    "id": "tp-je-me-permets-de-vous-relancer",
    "type": "expression",
    "level": "B2",
-   "place": 823,
+   "place": 829,
    "term": "je me permets de vous relancer",
    "en": [
     "I'm following up on my previous message, just a gentle reminder"
@@ -3495,7 +3167,7 @@
    "id": "tp-cordialement",
    "type": "expression",
    "level": "A2",
-   "place": 855,
+   "place": 856,
    "term": "cordialement",
    "en": [
     "kind regards, best regards"
@@ -3534,7 +3206,7 @@
    "id": "tp-poser-sa-candidature",
    "type": "expression",
    "level": "B1",
-   "place": 501,
+   "place": 505,
    "term": "poser sa candidature",
    "en": [
     "to apply (for a job), to put oneself forward"
@@ -3564,7 +3236,7 @@
    "id": "tp-entretien-d-embauche",
    "type": "word",
    "level": "B1",
-   "place": 255,
+   "place": 257,
    "term": "entretien d'embauche",
    "en": [
     "job interview"
@@ -3592,7 +3264,7 @@
    "id": "tp-compte-rendu",
    "type": "word",
    "level": "B1",
-   "place": 1576,
+   "place": 1580,
    "term": "compte rendu",
    "en": [
     "report",
@@ -3617,7 +3289,7 @@
    "id": "tp-remuneration",
    "type": "word",
    "level": "B2",
-   "place": 822,
+   "place": 828,
    "term": "rémunération",
    "en": [
     "pay",
@@ -3636,7 +3308,7 @@
    "id": "tp-filiale",
    "type": "word",
    "level": "B2",
-   "place": 1668,
+   "place": 1673,
    "term": "filiale",
    "en": [
     "subsidiary (company)"
@@ -3654,7 +3326,7 @@
    "id": "tp-interim",
    "type": "word",
    "level": "B2",
-   "place": 1223,
+   "place": 1229,
    "term": "intérim",
    "en": [
     "temping, temporary agency work",
@@ -3677,7 +3349,7 @@
    "id": "tp-alternance",
    "type": "word",
    "level": "B2",
-   "place": 1600,
+   "place": 1605,
    "term": "alternance",
    "en": [
     "work-study (alternating between school and a company)"
@@ -3721,7 +3393,7 @@
    "id": "tp-polyvalent",
    "type": "word",
    "level": "B2",
-   "place": 1450,
+   "place": 1455,
    "term": "polyvalent",
    "en": [
     "versatile",
@@ -3742,7 +3414,7 @@
    "id": "tp-deleguer",
    "type": "word",
    "level": "B2",
-   "place": 1325,
+   "place": 1330,
    "term": "déléguer",
    "en": [
     "to delegate"
@@ -3759,7 +3431,7 @@
    "id": "tp-anciennete",
    "type": "word",
    "level": "B2",
-   "place": 1528,
+   "place": 1533,
    "term": "ancienneté",
    "en": [
     "seniority, length of service"
@@ -3777,7 +3449,7 @@
    "id": "tp-retraite-personne",
    "type": "word",
    "level": "B1",
-   "place": 687,
+   "place": 692,
    "term": "retraité",
    "en": [
     "retired person, retiree",
@@ -3803,7 +3475,7 @@
    "id": "tp-cotisation",
    "type": "word",
    "level": "B2",
-   "place": 1087,
+   "place": 1093,
    "term": "cotisation",
    "en": [
     "contribution (to social security or a pension)",
@@ -3849,7 +3521,7 @@
    "id": "tp-photocopieuse",
    "type": "word",
    "level": "B1",
-   "place": 2415,
+   "place": 2418,
    "term": "photocopieuse",
    "en": [
     "photocopier"
@@ -3880,7 +3552,7 @@
    "id": "tp-homme-d-affaires",
    "type": "word",
    "level": "B1",
-   "place": 1815,
+   "place": 1819,
    "term": "homme d'affaires",
    "en": [
     "businessman, businesswoman"
@@ -3909,7 +3581,7 @@
    "id": "tp-heures-supplementaires",
    "type": "word",
    "level": "B1",
-   "place": 723,
+   "place": 728,
    "term": "heures supplémentaires",
    "en": [
     "overtime"
@@ -3939,7 +3611,7 @@
    "id": "tp-offre-d-emploi",
    "type": "word",
    "level": "B1",
-   "place": 483,
+   "place": 487,
    "term": "offre d'emploi",
    "en": [
     "job advert (UK), job posting (US)",
@@ -3969,7 +3641,7 @@
    "id": "tp-chiffre-d-affaires",
    "type": "word",
    "level": "B2",
-   "place": 1026,
+   "place": 1032,
    "term": "chiffre d'affaires",
    "en": [
     "turnover (UK), revenue (US)"
@@ -3991,7 +3663,7 @@
    "id": "tp-urgences",
    "type": "word",
    "level": "A2",
-   "place": 845,
+   "place": 846,
    "term": "urgences",
    "en": [
     "A&E (UK), emergency room (US)"
@@ -4055,48 +3727,6 @@
    ]
   },
   {
-   "id": "tp-avoir-mal-a",
-   "type": "construction",
-   "level": "A1",
-   "place": 205,
-   "term": "avoir mal à…",
-   "en": [
-    "to have a pain in…",
-    "…hurts"
-   ],
-   "examples": [
-    {
-     "fr": "J'ai mal à la tête depuis ce matin.",
-     "en": "I've had a headache since this morning."
-    },
-    {
-     "fr": "Elle a mal au dos.",
-     "en": "Her back hurts."
-    }
-   ],
-   "notes": "« À » and « le » become « au », and « à » and « les » become « aux »: j'ai mal au ventre, aux dents.",
-   "pos": "loc. verbale",
-   "tags": [
-    "everyday basics"
-   ],
-   "uses": [
-    "unwell"
-   ],
-   "accept": [
-    "to ache",
-    "to be in pain",
-    "to have a pain",
-    "to have a sore",
-    "to have an ache",
-    "to hurt",
-    "to have pain in",
-    "to have an ache in",
-    "to feel pain in",
-    "to be hurting",
-    "to feel pain"
-   ]
-  },
-  {
    "id": "tp-se-sentir-mal",
    "type": "expression",
    "level": "A2",
@@ -4151,7 +3781,7 @@
    "id": "tp-arret-maladie",
    "type": "word",
    "level": "B1",
-   "place": 1303,
+   "place": 1308,
    "term": "arrêt maladie",
    "en": [
     "sick leave",
@@ -4180,7 +3810,7 @@
    "id": "tp-conge-de-maladie",
    "type": "word",
    "level": "B1",
-   "place": 1285,
+   "place": 1290,
    "term": "congé de maladie",
    "en": [
     "sick leave"
@@ -4207,7 +3837,7 @@
    "id": "tp-generaliste",
    "type": "word",
    "level": "B1",
-   "place": 447,
+   "place": 451,
    "term": "médecin généraliste",
    "en": [
     "GP, general practitioner, family doctor"
@@ -4238,7 +3868,7 @@
    "id": "tp-medecin-de-famille",
    "type": "word",
    "level": "B1",
-   "place": 392,
+   "place": 395,
    "term": "médecin de famille",
    "en": [
     "family doctor, GP"
@@ -4268,7 +3898,7 @@
    "id": "tp-carte-vitale",
    "type": "word",
    "level": "B1",
-   "place": 485,
+   "place": 489,
    "term": "carte Vitale",
    "en": [
     "health insurance card"
@@ -4307,7 +3937,7 @@
    "id": "tp-carte-d-assurance-maladie",
    "type": "word",
    "level": "B1",
-   "place": 506,
+   "place": 510,
    "term": "carte d'assurance maladie",
    "en": [
     "health insurance card"
@@ -4348,7 +3978,7 @@
    "id": "tp-attraper-froid",
    "type": "expression",
    "level": "A2",
-   "place": 500,
+   "place": 501,
    "term": "attraper froid",
    "en": [
     "to catch a cold, to catch a chill"
@@ -4383,7 +4013,7 @@
    "id": "tp-se-faire-vacciner",
    "type": "expression",
    "level": "B1",
-   "place": 759,
+   "place": 764,
    "term": "se faire vacciner",
    "en": [
     "to get vaccinated"
@@ -4413,7 +4043,7 @@
    "id": "tp-prise-de-sang",
    "type": "word",
    "level": "B1",
-   "place": 1025,
+   "place": 1030,
    "term": "prise de sang",
    "en": [
     "blood test"
@@ -4473,7 +4103,7 @@
    "id": "tp-angine",
    "type": "word",
    "level": "B1",
-   "place": 2154,
+   "place": 2157,
    "term": "angine",
    "en": [
     "throat infection, tonsillitis, strep throat"
@@ -4492,7 +4122,7 @@
    "id": "tp-entorse",
    "type": "word",
    "level": "B1",
-   "place": 2123,
+   "place": 2126,
    "term": "entorse",
    "en": [
     "sprain"
@@ -4515,7 +4145,7 @@
    "id": "tp-mutuelle",
    "type": "word",
    "level": "B1",
-   "place": 953,
+   "place": 959,
    "term": "mutuelle",
    "en": [
     "top-up health insurance"
@@ -4540,7 +4170,7 @@
    "id": "tp-sage-femme",
    "type": "word",
    "level": "B1",
-   "place": 2158,
+   "place": 2161,
    "term": "sage-femme",
    "en": [
     "midwife"
@@ -4559,7 +4189,7 @@
    "id": "tp-radiographie",
    "type": "word",
    "level": "B1",
-   "place": 1598,
+   "place": 1602,
    "term": "radiographie",
    "en": [
     "X-ray (the exam or the image)"
@@ -4581,7 +4211,7 @@
    "id": "tp-kinesitherapeute",
    "type": "word",
    "level": "B1",
-   "place": 1876,
+   "place": 1880,
    "term": "kinésithérapeute",
    "en": [
     "physiotherapist, physical therapist"
@@ -4612,7 +4242,7 @@
    "id": "tp-ophtalmologue",
    "type": "word",
    "level": "B1",
-   "place": 2417,
+   "place": 2420,
    "term": "ophtalmologue",
    "en": [
     "eye doctor, ophthalmologist"
@@ -4634,7 +4264,7 @@
    "id": "tp-tension-arterielle",
    "type": "word",
    "level": "B2",
-   "place": 1491,
+   "place": 1496,
    "term": "tension artérielle",
    "en": [
     "blood pressure"
@@ -4672,7 +4302,7 @@
    "id": "tp-salle-d-attente",
    "type": "word",
    "level": "A2",
-   "place": 669,
+   "place": 670,
    "term": "salle d'attente",
    "en": [
     "waiting room"
@@ -4691,7 +4321,7 @@
    "id": "tp-crise-cardiaque",
    "type": "word",
    "level": "B1",
-   "place": 989,
+   "place": 995,
    "term": "crise cardiaque",
    "en": [
     "heart attack"
@@ -4717,7 +4347,7 @@
    "id": "tp-effet-secondaire",
    "type": "word",
    "level": "B1",
-   "place": 1583,
+   "place": 1587,
    "term": "effet secondaire",
    "en": [
     "side effect"
@@ -4742,7 +4372,7 @@
    "id": "tp-fauteuil-roulant",
    "type": "word",
    "level": "B1",
-   "place": 1612,
+   "place": 1616,
    "term": "fauteuil roulant",
    "en": [
     "wheelchair"
@@ -4761,7 +4391,7 @@
    "id": "tp-hebergement",
    "type": "word",
    "level": "B1",
-   "place": 476,
+   "place": 480,
    "term": "hébergement",
    "en": [
     "accommodation, lodging",
@@ -4790,7 +4420,7 @@
    "id": "tp-composter",
    "type": "expression",
    "level": "B1",
-   "place": 2579,
+   "place": 2581,
    "term": "composter son billet",
    "en": [
     "to validate one's ticket"
@@ -4825,7 +4455,7 @@
    "id": "tp-rater-le-train",
    "type": "expression",
    "level": "A2",
-   "place": 483,
+   "place": 484,
    "term": "rater son train",
    "en": [
     "to miss one's train"
@@ -4859,7 +4489,7 @@
    "id": "tp-faire-escale",
    "type": "expression",
    "level": "B1",
-   "place": 2365,
+   "place": 2368,
    "term": "faire escale",
    "en": [
     "to stop over, to have a layover"
@@ -4886,7 +4516,7 @@
    "id": "tp-enregistrer-bagages",
    "type": "expression",
    "level": "B1",
-   "place": 1853,
+   "place": 1857,
    "term": "enregistrer ses bagages",
    "en": [
     "to check in one's luggage"
@@ -4917,7 +4547,7 @@
    "id": "tp-faire-du-stop",
    "type": "expression",
    "level": "B1",
-   "place": 2407,
+   "place": 2410,
    "term": "faire du stop",
    "en": [
     "to hitchhike"
@@ -4956,76 +4586,10 @@
    ]
   },
   {
-   "id": "tp-c-est-par-ou",
-   "type": "expression",
-   "level": "A1",
-   "place": 206,
-   "term": "c'est par où ?",
-   "en": [
-    "which way is it?"
-   ],
-   "examples": [
-    {
-     "fr": "Excusez-moi, la gare, c'est par où ?",
-     "en": "Excuse me, which way is the station?"
-    }
-   ],
-   "register": "familier",
-   "synonyms": [
-    {
-     "term": "pourriez-vous m'indiquer… ?",
-     "register": "soutenu"
-    }
-   ],
-   "uses": [
-    "help"
-   ],
-   "tags": [
-    "daily life"
-   ],
-   "accept": [
-    "which way",
-    "which way is that",
-    "which direction is it",
-    "which direction",
-    "which way do I go"
-   ]
-  },
-  {
-   "id": "tp-tout-droit",
-   "type": "expression",
-   "level": "A1",
-   "place": 322,
-   "term": "tout droit",
-   "en": [
-    "straight ahead, straight on"
-   ],
-   "examples": [
-    {
-     "fr": "Continuez tout droit, puis tournez à gauche.",
-     "en": "Keep going straight, then turn left."
-    }
-   ],
-   "pos": "loc. adverbiale",
-   "tags": [
-    "daily life",
-    "adverb phrases"
-   ],
-   "accept": [
-    "straight",
-    "straight forward",
-    "directly ahead",
-    "straight along",
-    "straight on ahead",
-    "keep straight on",
-    "go straight"
-   ]
-  },
-  {
    "id": "tp-heure-de-pointe",
    "type": "word",
    "level": "B1",
-   "place": 254,
+   "place": 256,
    "term": "heure de pointe",
    "en": [
     "rush hour"
@@ -5050,7 +4614,7 @@
    "id": "tp-escale",
    "type": "word",
    "level": "B1",
-   "place": 1568,
+   "place": 1572,
    "term": "escale",
    "en": [
     "stopover, layover"
@@ -5072,7 +4636,7 @@
    "id": "tp-tramway",
    "type": "word",
    "level": "A2",
-   "place": 1029,
+   "place": 1030,
    "term": "tramway",
    "en": [
     "tram (UK), streetcar (US)"
@@ -5096,7 +4660,7 @@
    "id": "tp-peage",
    "type": "word",
    "level": "B1",
-   "place": 1326,
+   "place": 1331,
    "term": "péage",
    "en": [
     "toll",
@@ -5136,7 +4700,7 @@
    "id": "tp-rond-point",
    "type": "word",
    "level": "A2",
-   "place": 959,
+   "place": 960,
    "term": "rond-point",
    "en": [
     "roundabout (UK), traffic circle (US)"
@@ -5154,7 +4718,7 @@
    "id": "tp-sac-a-dos",
    "type": "word",
    "level": "A2",
-   "place": 822,
+   "place": 823,
    "term": "sac à dos",
    "en": [
     "backpack, rucksack (UK)"
@@ -5176,7 +4740,7 @@
    "id": "tp-creme-solaire",
    "type": "word",
    "level": "A2",
-   "place": 1026,
+   "place": 1027,
    "term": "crème solaire",
    "en": [
     "sun cream, sunscreen"
@@ -5206,7 +4770,7 @@
    "id": "tp-carte-postale",
    "type": "word",
    "level": "A2",
-   "place": 633,
+   "place": 634,
    "term": "carte postale",
    "en": [
     "postcard"
@@ -5225,7 +4789,7 @@
    "id": "tp-permis-de-conduire",
    "type": "word",
    "level": "A2",
-   "place": 664,
+   "place": 665,
    "term": "permis de conduire",
    "en": [
     "driving licence, driver's licence"
@@ -5244,7 +4808,7 @@
    "id": "tp-transport-en-commun",
    "type": "word",
    "level": "A2",
-   "place": 501,
+   "place": 502,
    "term": "transport en commun",
    "en": [
     "public transport (UK), public transit (US)"
@@ -5267,7 +4831,7 @@
    "id": "tp-aller-simple",
    "type": "word",
    "level": "A2",
-   "place": 330,
+   "place": 331,
    "term": "aller simple",
    "en": [
     "single ticket (UK), one-way ticket"
@@ -5400,7 +4964,7 @@
    "id": "tp-chemin-de-fer",
    "type": "word",
    "level": "B1",
-   "place": 2674,
+   "place": 2676,
    "term": "chemin de fer",
    "en": [
     "railway (UK), railroad (US)"
@@ -5422,7 +4986,7 @@
    "id": "tp-ceinture-de-securite",
    "type": "word",
    "level": "B1",
-   "place": 756,
+   "place": 761,
    "term": "ceinture de sécurité",
    "en": [
     "seat belt"
@@ -5444,7 +5008,7 @@
    "id": "tp-chips",
    "type": "word",
    "level": "A2",
-   "place": 863,
+   "place": 864,
    "term": "chips",
    "en": [
     "crisps (UK), potato chips (US)"
@@ -5525,52 +5089,10 @@
    ]
   },
   {
-   "id": "tp-faire-les-courses",
-   "type": "expression",
-   "level": "A1",
-   "place": 265,
-   "term": "faire les courses",
-   "en": [
-    "to do the shopping, to go grocery shopping"
-   ],
-   "examples": [
-    {
-     "fr": "Je fais les courses le samedi matin.",
-     "en": "I do the shopping on Saturday mornings."
-    }
-   ],
-   "variants": [
-    {
-     "term": "faire l'épicerie",
-     "region": "qc",
-     "card": "qc-faire-l-epicerie"
-    }
-   ],
-   "tags": [
-    "daily life"
-   ],
-   "accept": [
-    "to buy groceries",
-    "to do some shopping",
-    "to do the food shopping",
-    "to do the groceries",
-    "to do the grocery shopping",
-    "to get groceries",
-    "to go shopping",
-    "to run errands",
-    "to shop",
-    "to do one's shopping",
-    "to shop for groceries",
-    "to buy food",
-    "to shop for food",
-    "to go food shopping"
-   ]
-  },
-  {
    "id": "tp-avoir-un-petit-creux",
    "type": "expression",
    "level": "B1",
-   "place": 1038,
+   "place": 1043,
    "term": "avoir un petit creux",
    "en": [
     "to feel a bit peckish (UK), to feel a bit hungry"
@@ -5606,7 +5128,7 @@
    "id": "tp-faire-revenir",
    "type": "expression",
    "level": "B2",
-   "place": 1248,
+   "place": 1254,
    "term": "faire revenir",
    "en": [
     "to brown",
@@ -5722,7 +5244,7 @@
    "id": "tp-se-regaler",
    "type": "expression",
    "level": "B1",
-   "place": 1263,
+   "place": 1268,
    "term": "se régaler",
    "en": [
     "to really enjoy one's food",
@@ -5836,28 +5358,6 @@
    ]
   },
   {
-   "id": "tp-cuillere",
-   "type": "word",
-   "level": "A1",
-   "place": 440,
-   "term": "cuillère",
-   "en": [
-    "spoon"
-   ],
-   "gender": "f",
-   "pos": "nom",
-   "examples": [
-    {
-     "fr": "Il me faut une cuillère pour la soupe.",
-     "en": "I need a spoon for the soup."
-    }
-   ],
-   "notes": "Also spelt cuiller. Une cuillère à soupe: a tablespoon.",
-   "explicit": [
-    "(la position de la cuillère) spooning (sex position)"
-   ]
-  },
-  {
    "id": "tp-petits-pois",
    "type": "word",
    "level": "A2",
@@ -5903,7 +5403,7 @@
    "id": "tp-vegan",
    "type": "word",
    "level": "B1",
-   "place": 1314,
+   "place": 1319,
    "term": "végan",
    "en": [
     "vegan"
@@ -5922,37 +5422,6 @@
    ],
    "feminine": [
     "végane"
-   ]
-  },
-  {
-   "id": "tp-pomme-de-terre",
-   "type": "word",
-   "level": "A1",
-   "place": 551,
-   "term": "pomme de terre",
-   "en": [
-    "potato"
-   ],
-   "gender": "f",
-   "pos": "nom",
-   "examples": [
-    {
-     "fr": "Je voudrais un kilo de pommes de terre.",
-     "en": "I'd like a kilo of potatoes."
-    }
-   ],
-   "synonyms": [
-    {
-     "term": "patate",
-     "gender": "f",
-     "register": "familier",
-     "note": "Very common in Québec."
-    }
-   ],
-   "notes": "Plural: des pommes de terre.",
-   "accept": [
-    "potatoes",
-    "spud"
    ]
   },
   {
@@ -5991,7 +5460,7 @@
    "id": "tp-plat-du-jour",
    "type": "word",
    "level": "A2",
-   "place": 332,
+   "place": 333,
    "term": "plat du jour",
    "en": [
     "dish of the day, today's special"
@@ -6038,7 +5507,7 @@
    "id": "tp-beurre-d-arachide",
    "type": "word",
    "level": "B1",
-   "place": 1564,
+   "place": 1568,
    "term": "beurre d'arachide",
    "en": [
     "peanut butter"
@@ -6066,7 +5535,7 @@
    "id": "tp-beurre-de-cacahuete",
    "type": "word",
    "level": "B1",
-   "place": 1582,
+   "place": 1586,
    "term": "beurre de cacahuète",
    "en": [
     "peanut butter"
@@ -6111,35 +5580,10 @@
    "notes": "Short for un four à micro-ondes. The plural doesn't change: des micro-ondes."
   },
   {
-   "id": "tp-salle-de-bains",
-   "type": "word",
-   "level": "A1",
-   "place": 423,
-   "term": "salle de bains",
-   "en": [
-    "bathroom"
-   ],
-   "gender": "f",
-   "pos": "nom",
-   "examples": [
-    {
-     "fr": "La salle de bains est au fond du couloir.",
-     "en": "The bathroom is at the end of the corridor."
-    }
-   ],
-   "variants": [
-    {
-     "term": "salle de bain",
-     "gender": "f"
-    }
-   ],
-   "notes": "Also spelt salle de bain. In France the toilet is often in a separate room: les toilettes, les WC. Plural: des salles de bains."
-  },
-  {
    "id": "tp-meuble",
    "type": "word",
    "level": "B1",
-   "place": 1033,
+   "place": 1038,
    "term": "meublé",
    "en": [
     "furnished"
@@ -6159,7 +5603,7 @@
    "id": "tp-travaux",
    "type": "word",
    "level": "B1",
-   "place": 493,
+   "place": 497,
    "term": "travaux",
    "en": [
     "building work, renovations",
@@ -6185,7 +5629,7 @@
    "id": "tp-charges",
    "type": "word",
    "level": "B1",
-   "place": 1003,
+   "place": 1009,
    "term": "charges",
    "en": [
     "service charges",
@@ -6204,7 +5648,7 @@
    "id": "tp-colocation",
    "type": "word",
    "level": "B1",
-   "place": 230,
+   "place": 231,
    "term": "colocation",
    "en": [
     "flatshare (UK), house share (UK), shared apartment, shared house"
@@ -6232,7 +5676,7 @@
    "id": "tp-etat-des-lieux",
    "type": "word",
    "level": "B2",
-   "place": 987,
+   "place": 993,
    "term": "état des lieux",
    "en": [
     "inventory (inspection of a rented home on moving in or out)",
@@ -6259,7 +5703,7 @@
    "id": "tp-trois-pieces",
    "type": "word",
    "level": "B1",
-   "place": 1571,
+   "place": 1575,
    "term": "trois-pièces",
    "en": [
     "two-bedroom flat (UK), two-bedroom apartment (three main rooms)"
@@ -6292,7 +5736,7 @@
    "id": "tp-quatre-et-demie",
    "type": "word",
    "level": "B1",
-   "place": 1470,
+   "place": 1474,
    "term": "quatre et demie",
    "en": [
     "two-bedroom flat (UK), two-bedroom apartment"
@@ -6359,7 +5803,7 @@
    "id": "tp-se-sentir-chez-soi",
    "type": "expression",
    "level": "B1",
-   "place": 246,
+   "place": 248,
    "term": "se sentir chez soi",
    "en": [
     "to feel at home"
@@ -6427,29 +5871,10 @@
    ]
   },
   {
-   "id": "tp-salle-a-manger",
-   "type": "word",
-   "level": "A1",
-   "place": 653,
-   "term": "salle à manger",
-   "en": [
-    "dining room"
-   ],
-   "gender": "f",
-   "pos": "nom",
-   "examples": [
-    {
-     "fr": "Le dimanche, nous mangeons dans la salle à manger.",
-     "en": "On Sundays, we eat in the dining room."
-    }
-   ],
-   "notes": "Plural: des salles à manger."
-  },
-  {
    "id": "tp-boite-aux-lettres",
    "type": "word",
    "level": "A2",
-   "place": 1013,
+   "place": 1014,
    "term": "boîte aux lettres",
    "en": [
     "letterbox (UK), mailbox (US, at home)",
@@ -6515,7 +5940,7 @@
    "id": "tp-femme-de-menage",
    "type": "word",
    "level": "B1",
-   "place": 1019,
+   "place": 1024,
    "term": "femme de ménage",
    "en": [
     "cleaner (UK), cleaning lady"
@@ -6538,7 +5963,7 @@
    "id": "tp-mode-d-emploi",
    "type": "word",
    "level": "B1",
-   "place": 767,
+   "place": 772,
    "term": "mode d'emploi",
    "en": [
     "instructions for use, instructions, user manual"
@@ -6565,7 +5990,7 @@
    "id": "tp-lampe-de-poche",
    "type": "word",
    "level": "B1",
-   "place": 1322,
+   "place": 1327,
    "term": "lampe de poche",
    "en": [
     "torch (UK), flashlight (US)"
@@ -6625,7 +6050,7 @@
    "id": "tp-especes",
    "type": "word",
    "level": "B1",
-   "place": 751,
+   "place": 756,
    "term": "espèces",
    "en": [
     "cash"
@@ -6661,7 +6086,7 @@
    "id": "tp-virement",
    "type": "word",
    "level": "B1",
-   "place": 1313,
+   "place": 1318,
    "term": "virement",
    "en": [
     "bank transfer"
@@ -6685,7 +6110,7 @@
    "id": "tp-fin-du-mois",
    "type": "expression",
    "level": "B2",
-   "place": 1499,
+   "place": 1504,
    "term": "avoir du mal à boucler les fins de mois",
    "en": [
     "to struggle to make ends meet"
@@ -6757,7 +6182,7 @@
    "id": "tp-pret-immobilier",
    "type": "word",
    "level": "B2",
-   "place": 562,
+   "place": 567,
    "term": "prêt immobilier",
    "en": [
     "mortgage, home loan"
@@ -6788,7 +6213,7 @@
    "id": "tp-decouvert",
    "type": "expression",
    "level": "B2",
-   "place": 1042,
+   "place": 1048,
    "term": "être à découvert",
    "en": [
     "to be overdrawn"
@@ -6823,7 +6248,7 @@
    "id": "tp-rib",
    "type": "word",
    "level": "B1",
-   "place": 2425,
+   "place": 2428,
    "term": "RIB",
    "en": [
     "bank details (account and IBAN)"
@@ -6844,7 +6269,7 @@
    "id": "tp-trente-sous",
    "type": "word",
    "level": "B1",
-   "place": 2625,
+   "place": 2627,
    "term": "trente-sous",
    "en": [
     "quarter (25-cent coin)"
@@ -6894,7 +6319,7 @@
    "id": "tp-guichet-automatique",
    "type": "word",
    "level": "B1",
-   "place": 822,
+   "place": 827,
    "term": "guichet automatique",
    "en": [
     "cash machine (UK), ATM (US)"
@@ -6928,7 +6353,7 @@
    "id": "tp-justificatif",
    "type": "word",
    "level": "B2",
-   "place": 407,
+   "place": 410,
    "term": "justificatif",
    "en": [
     "supporting document",
@@ -6955,7 +6380,7 @@
    "id": "tp-prefecture",
    "type": "word",
    "level": "B2",
-   "place": 577,
+   "place": 582,
    "term": "préfecture",
    "en": [
     "prefecture (the state's office in a département)"
@@ -6974,7 +6399,7 @@
    "id": "tp-porter-plainte",
    "type": "expression",
    "level": "B2",
-   "place": 579,
+   "place": 584,
    "term": "porter plainte",
    "en": [
     "to press charges, to file a complaint (with the police)"
@@ -7003,7 +6428,7 @@
    "id": "tp-piece-d-identite",
    "type": "word",
    "level": "A2",
-   "place": 684,
+   "place": 685,
    "term": "pièce d'identité",
    "en": [
     "ID",
@@ -7029,7 +6454,7 @@
    "id": "tp-titre-de-sejour",
    "type": "word",
    "level": "B2",
-   "place": 469,
+   "place": 473,
    "term": "titre de séjour",
    "en": [
     "residence permit"
@@ -7053,7 +6478,7 @@
    "id": "tp-remplir-un-formulaire",
    "type": "expression",
    "level": "A2",
-   "place": 508,
+   "place": 509,
    "term": "remplir un formulaire",
    "en": [
     "to fill in a form"
@@ -7081,7 +6506,7 @@
    "id": "tp-paperasse",
    "type": "word",
    "level": "B2",
-   "place": 810,
+   "place": 816,
    "term": "paperasse",
    "en": [
     "paperwork",
@@ -7154,7 +6579,7 @@
    "id": "tp-en-vigueur",
    "type": "expression",
    "level": "B2",
-   "place": 206,
+   "place": 207,
    "term": "en vigueur",
    "en": [
     "in force, in effect"
@@ -7180,7 +6605,7 @@
    "id": "tp-delai-de-retractation",
    "type": "word",
    "level": "C1",
-   "place": 2065,
+   "place": 2062,
    "term": "délai de rétractation",
    "en": [
     "cooling-off period"
@@ -7197,33 +6622,10 @@
    "notes": "Plural: des délais de rétractation."
   },
   {
-   "id": "tp-nationalite",
-   "type": "word",
-   "level": "A1",
-   "place": 376,
-   "term": "nationalité",
-   "en": [
-    "nationality, citizenship"
-   ],
-   "gender": "f",
-   "pos": "nom",
-   "examples": [
-    {
-     "fr": "Elle a la double nationalité.",
-     "en": "She has dual citizenship."
-    }
-   ],
-   "synonyms": [
-    {
-     "term": "citoyenneté"
-    }
-   ]
-  },
-  {
    "id": "tp-attestation",
    "type": "word",
    "level": "B1",
-   "place": 669,
+   "place": 674,
    "term": "attestation",
    "en": [
     "certificate, written proof",
@@ -7266,7 +6668,7 @@
    "id": "tp-date-limite",
    "type": "word",
    "level": "B1",
-   "place": 241,
+   "place": 243,
    "term": "date limite",
    "en": [
     "deadline, closing date"
@@ -7296,7 +6698,7 @@
    "id": "tp-mot-de-passe",
    "type": "word",
    "level": "A2",
-   "place": 474,
+   "place": 475,
    "term": "mot de passe",
    "en": [
     "password"
@@ -7315,7 +6717,7 @@
    "id": "tp-mise-a-jour",
    "type": "word",
    "level": "B1",
-   "place": 480,
+   "place": 484,
    "term": "mise à jour",
    "en": [
     "update"
@@ -7337,7 +6739,7 @@
    "id": "tp-piece-jointe",
    "type": "word",
    "level": "B1",
-   "place": 504,
+   "place": 508,
    "term": "pièce jointe",
    "en": [
     "attachment"
@@ -7360,7 +6762,7 @@
    "id": "tp-navigateur",
    "type": "word",
    "level": "B2",
-   "place": 200,
+   "place": 201,
    "term": "navigateur",
    "en": [
     "browser"
@@ -7378,7 +6780,7 @@
    "id": "tp-reseaux-sociaux",
    "type": "word",
    "level": "A2",
-   "place": 849,
+   "place": 850,
    "term": "réseaux sociaux",
    "en": [
     "social media"
@@ -7400,7 +6802,7 @@
    "id": "tp-en-ligne",
    "type": "expression",
    "level": "A2",
-   "place": 340,
+   "place": 341,
    "term": "en ligne",
    "en": [
     "online"
@@ -7430,7 +6832,7 @@
    "id": "tp-planter",
    "type": "word",
    "level": "B1",
-   "place": 2095,
+   "place": 2098,
    "term": "planter (ordinateur, appli)",
    "en": [
     "to crash (computer, app)"
@@ -7463,7 +6865,7 @@
    "id": "tp-cliquer-sur",
    "type": "construction",
    "level": "A2",
-   "place": 1030,
+   "place": 1031,
    "term": "cliquer sur",
    "en": [
     "to click on"
@@ -7483,29 +6885,10 @@
    ]
   },
   {
-   "id": "tp-wifi",
-   "type": "word",
-   "level": "A1",
-   "place": 601,
-   "term": "wifi",
-   "en": [
-    "Wi-Fi"
-   ],
-   "gender": "m",
-   "pos": "nom",
-   "examples": [
-    {
-     "fr": "Quel est le mot de passe du wifi ?",
-     "en": "What's the Wi-Fi password?"
-    }
-   ],
-   "notes": "Also spelt wi-fi."
-  },
-  {
    "id": "tp-identifiant",
    "type": "word",
    "level": "B1",
-   "place": 728,
+   "place": 733,
    "term": "identifiant",
    "en": [
     "username, login"
@@ -7527,7 +6910,7 @@
    "id": "tp-informaticien",
    "type": "word",
    "level": "B1",
-   "place": 1015,
+   "place": 1020,
    "term": "informaticien",
    "en": [
     "IT specialist, computer scientist"
@@ -7572,7 +6955,7 @@
    "id": "tp-mettre-a-jour",
    "type": "word",
    "level": "B1",
-   "place": 237,
+   "place": 238,
    "term": "mettre à jour",
    "en": [
     "to update"
@@ -7595,7 +6978,7 @@
    "id": "tp-moteur-de-recherche",
    "type": "word",
    "level": "B1",
-   "place": 1255,
+   "place": 1260,
    "term": "moteur de recherche",
    "en": [
     "search engine"
@@ -7614,7 +6997,7 @@
    "id": "tp-secheresse",
    "type": "word",
    "level": "B1",
-   "place": 1846,
+   "place": 1850,
    "term": "sécheresse",
    "en": [
     "drought"
@@ -7632,7 +7015,7 @@
    "id": "tp-rechauffement-climatique",
    "type": "word",
    "level": "B1",
-   "place": 449,
+   "place": 453,
    "term": "réchauffement climatique",
    "en": [
     "global warming"
@@ -7655,7 +7038,7 @@
    "id": "tp-gaz-a-effet-de-serre",
    "type": "word",
    "level": "B2",
-   "place": 796,
+   "place": 802,
    "term": "gaz à effet de serre",
    "en": [
     "greenhouse gases"
@@ -7673,7 +7056,7 @@
    "id": "tp-trier-ses-dechets",
    "type": "expression",
    "level": "B1",
-   "place": 249,
+   "place": 251,
    "term": "trier ses déchets",
    "en": [
     "to sort one's rubbish (UK), to sort one's trash (US, for recycling)"
@@ -7704,7 +7087,7 @@
    "id": "tp-energies-renouvelables",
    "type": "word",
    "level": "B2",
-   "place": 308,
+   "place": 310,
    "term": "énergies renouvelables",
    "en": [
     "renewable energy"
@@ -7731,7 +7114,7 @@
    "id": "tp-empreinte-carbone",
    "type": "word",
    "level": "B2",
-   "place": 1159,
+   "place": 1165,
    "term": "empreinte carbone",
    "en": [
     "carbon footprint"
@@ -7750,7 +7133,7 @@
    "id": "tp-transition-ecologique",
    "type": "word",
    "level": "B2",
-   "place": 755,
+   "place": 761,
    "term": "transition écologique",
    "en": [
     "green transition, ecological transition"
@@ -7768,7 +7151,7 @@
    "id": "tp-canicule",
    "type": "word",
    "level": "B1",
-   "place": 508,
+   "place": 512,
    "term": "canicule",
    "en": [
     "heatwave"
@@ -7791,7 +7174,7 @@
    "id": "tp-noyer",
    "type": "word",
    "level": "B2",
-   "place": 1912,
+   "place": 1917,
    "term": "noyer",
    "en": [
     "walnut tree",
@@ -7810,7 +7193,7 @@
    "id": "tp-pecher",
    "type": "word",
    "level": "B2",
-   "place": 2016,
+   "place": 2021,
    "term": "pêcher",
    "en": [
     "peach tree"
@@ -7829,7 +7212,7 @@
    "id": "tp-recyclage",
    "type": "word",
    "level": "B1",
-   "place": 696,
+   "place": 701,
    "term": "recyclage",
    "en": [
     "recycling"
@@ -7847,7 +7230,7 @@
    "id": "tp-ecologie",
    "type": "word",
    "level": "B1",
-   "place": 395,
+   "place": 398,
    "term": "écologie",
    "en": [
     "ecology",
@@ -7866,7 +7249,7 @@
    "id": "tp-ecologique",
    "type": "word",
    "level": "B1",
-   "place": 486,
+   "place": 490,
    "term": "écologique",
    "en": [
     "ecological",
@@ -7884,7 +7267,7 @@
    "id": "tp-tremblement-de-terre",
    "type": "word",
    "level": "B1",
-   "place": 1042,
+   "place": 1047,
    "term": "tremblement de terre",
    "en": [
     "earthquake"
@@ -7912,7 +7295,7 @@
    "id": "tp-eau-potable",
    "type": "word",
    "level": "B1",
-   "place": 1319,
+   "place": 1324,
    "term": "eau potable",
    "en": [
     "drinking water"
@@ -7935,7 +7318,7 @@
    "id": "tp-developpement-durable",
    "type": "word",
    "level": "B2",
-   "place": 201,
+   "place": 202,
    "term": "développement durable",
    "en": [
     "sustainable development"
@@ -7953,7 +7336,7 @@
    "id": "tp-animal-de-compagnie",
    "type": "word",
    "level": "A2",
-   "place": 649,
+   "place": 650,
    "term": "animal de compagnie",
    "en": [
     "pet"
@@ -7976,7 +7359,7 @@
    "id": "tp-inegalite",
    "type": "word",
    "level": "B2",
-   "place": 405,
+   "place": 408,
    "term": "inégalité",
    "en": [
     "inequality"
@@ -7999,7 +7382,7 @@
    "id": "tp-la-gauche",
    "type": "word",
    "level": "B1",
-   "place": 1885,
+   "place": 1889,
    "term": "gauche (politique)",
    "en": [
     "the left (politics)"
@@ -8025,7 +7408,7 @@
    "id": "tp-la-droite",
    "type": "word",
    "level": "B1",
-   "place": 2403,
+   "place": 2406,
    "term": "droite (politique)",
    "en": [
     "the right (politics)"
@@ -8051,7 +7434,7 @@
    "id": "tp-mener-campagne",
    "type": "expression",
    "level": "B2",
-   "place": 946,
+   "place": 952,
    "term": "faire campagne",
    "en": [
     "to campaign"
@@ -8078,7 +7461,7 @@
    "id": "tp-se-presenter",
    "type": "expression",
    "level": "B2",
-   "place": 614,
+   "place": 619,
    "term": "se présenter (à une élection)",
    "en": [
     "to run (for office), to stand (in an election)"
@@ -8107,7 +7490,7 @@
    "id": "tp-prendre-position",
    "type": "expression",
    "level": "B2",
-   "place": 1039,
+   "place": 1045,
    "term": "prendre position",
    "en": [
     "to take a stand"
@@ -8136,7 +7519,7 @@
    "id": "tp-descendre-dans-la-rue",
    "type": "expression",
    "level": "B2",
-   "place": 1557,
+   "place": 1562,
    "term": "descendre dans la rue",
    "en": [
     "to take to the streets"
@@ -8162,7 +7545,7 @@
    "id": "tp-langue-de-bois",
    "type": "word",
    "level": "C1",
-   "place": 2064,
+   "place": 2061,
    "term": "langue de bois",
    "en": [
     "political doublespeak",
@@ -8189,7 +7572,7 @@
    "id": "tp-faire-la-une",
    "type": "expression",
    "level": "B2",
-   "place": 1500,
+   "place": 1505,
    "term": "faire la une",
    "en": [
     "to make the headlines"
@@ -8218,7 +7601,7 @@
    "id": "tp-abstention",
    "type": "word",
    "level": "B2",
-   "place": 1682,
+   "place": 1687,
    "term": "abstention",
    "en": [
     "abstention",
@@ -8242,7 +7625,7 @@
    "id": "tp-assemblee-nationale",
    "type": "word",
    "level": "B2",
-   "place": 1265,
+   "place": 1270,
    "term": "Assemblée nationale",
    "en": [
     "National Assembly"
@@ -8261,7 +7644,7 @@
    "id": "tp-senat",
    "type": "word",
    "level": "B2",
-   "place": 1592,
+   "place": 1597,
    "term": "Sénat",
    "en": [
     "Senate"
@@ -8280,7 +7663,7 @@
    "id": "tp-chambre-des-communes",
    "type": "word",
    "level": "B2",
-   "place": 1177,
+   "place": 1183,
    "term": "Chambre des communes",
    "en": [
     "House of Commons (Canada)"
@@ -8310,7 +7693,7 @@
    "id": "tp-circonscription",
    "type": "word",
    "level": "B2",
-   "place": 1661,
+   "place": 1666,
    "term": "circonscription",
    "en": [
     "constituency (UK), electoral district (US), riding (Canada)"
@@ -8339,7 +7722,7 @@
    "id": "tp-premier-ministre",
    "type": "word",
    "level": "B1",
-   "place": 1268,
+   "place": 1273,
    "term": "Premier ministre",
    "en": [
     "Prime Minister",
@@ -8362,7 +7745,7 @@
    "id": "tp-president-republique",
    "type": "word",
    "level": "B1",
-   "place": 1888,
+   "place": 1892,
    "term": "président de la République",
    "en": [
     "President (of France)"
@@ -8386,7 +7769,7 @@
    "id": "tp-projet-de-loi",
    "type": "word",
    "level": "B2",
-   "place": 359,
+   "place": 362,
    "term": "projet de loi",
    "en": [
     "bill (draft law)"
@@ -8405,7 +7788,7 @@
    "id": "tp-adopter-une-loi",
    "type": "expression",
    "level": "B2",
-   "place": 568,
+   "place": 573,
    "term": "adopter une loi",
    "en": [
     "to pass a law"
@@ -8443,7 +7826,7 @@
    "id": "tp-49-3",
    "type": "word",
    "level": "C1",
-   "place": 2575,
+   "place": 2572,
    "term": "49.3",
    "en": [
     "Article 49.3 (passing a bill without a vote)"
@@ -8464,7 +7847,7 @@
    "id": "tp-motion-de-censure",
    "type": "word",
    "level": "C1",
-   "place": 4648,
+   "place": 4643,
    "term": "motion de censure",
    "en": [
     "motion of no confidence",
@@ -8484,7 +7867,7 @@
    "id": "tp-scrutin",
    "type": "word",
    "level": "B2",
-   "place": 1090,
+   "place": 1096,
    "term": "scrutin",
    "en": [
     "ballot, vote",
@@ -8504,7 +7887,7 @@
    "id": "tp-legislatives",
    "type": "word",
    "level": "B2",
-   "place": 1627,
+   "place": 1632,
    "term": "législatives",
    "en": [
     "parliamentary elections"
@@ -8545,7 +7928,7 @@
    "id": "tp-gouvernement-minoritaire",
    "type": "word",
    "level": "C1",
-   "place": 4647,
+   "place": 4642,
    "term": "gouvernement minoritaire",
    "en": [
     "minority government"
@@ -8564,7 +7947,7 @@
    "id": "tp-remaniement",
    "type": "word",
    "level": "C1",
-   "place": 3610,
+   "place": 3606,
    "term": "remaniement ministériel",
    "en": [
     "cabinet reshuffle"
@@ -8582,7 +7965,7 @@
    "id": "tp-fonction-publique",
    "type": "word",
    "level": "B2",
-   "place": 404,
+   "place": 407,
    "term": "fonction publique",
    "en": [
     "civil service",
@@ -8601,7 +7984,7 @@
    "id": "tp-referendum",
    "type": "word",
    "level": "B2",
-   "place": 1009,
+   "place": 1015,
    "term": "référendum",
    "en": [
     "referendum"
@@ -8619,7 +8002,7 @@
    "id": "tp-souverainiste",
    "type": "word",
    "level": "B2",
-   "place": 1853,
+   "place": 1858,
    "term": "souverainiste",
    "en": [
     "sovereigntist (in favour of Québec independence)"
@@ -8684,7 +8067,7 @@
    "id": "tp-droits-de-l-homme",
    "type": "word",
    "level": "B2",
-   "place": 406,
+   "place": 409,
    "term": "droits de l'homme",
    "en": [
     "human rights"
@@ -8717,7 +8100,7 @@
    "id": "tp-soulage",
    "type": "word",
    "level": "B2",
-   "place": 408,
+   "place": 411,
    "term": "soulagé",
    "en": [
     "relieved"
@@ -8737,7 +8120,7 @@
    "id": "tp-emu",
    "type": "word",
    "level": "B2",
-   "place": 202,
+   "place": 203,
    "term": "ému",
    "en": [
     "moved",
@@ -8763,7 +8146,7 @@
    "id": "tp-s-entendre-bien",
    "type": "construction",
    "level": "B1",
-   "place": 253,
+   "place": 255,
    "term": "bien s'entendre avec",
    "en": [
     "to get on well with"
@@ -8804,7 +8187,7 @@
    "id": "tp-se-faire-du-souci",
    "type": "expression",
    "level": "B1",
-   "place": 505,
+   "place": 509,
    "term": "se faire du souci",
    "en": [
     "to worry"
@@ -8843,7 +8226,7 @@
    "id": "tp-se-reconcilier",
    "type": "expression",
    "level": "B2",
-   "place": 1279,
+   "place": 1284,
    "term": "se réconcilier",
    "en": [
     "to make up, to be reconciled"
@@ -8997,7 +8380,7 @@
    "id": "tp-grand-maman",
    "type": "word",
    "level": "B1",
-   "place": 1269,
+   "place": 1274,
    "term": "grand-maman",
    "en": [
     "grandma, granny"
@@ -9021,7 +8404,7 @@
    "id": "tp-agrafeuse",
    "type": "word",
    "level": "B1",
-   "place": 2159,
+   "place": 2162,
    "term": "agrafeuse",
    "en": [
     "stapler"
@@ -9044,31 +8427,10 @@
    ]
   },
   {
-   "id": "tp-devoirs",
-   "type": "word",
-   "level": "A1",
-   "place": 492,
-   "term": "devoirs",
-   "en": [
-    "homework"
-   ],
-   "gender": "mpl",
-   "pos": "nom",
-   "examples": [
-    {
-     "fr": "Tu as fini tes devoirs ?",
-     "en": "Have you finished your homework?"
-    }
-   ],
-   "accept": [
-    "assignment"
-   ]
-  },
-  {
    "id": "tp-passer-un-examen",
    "type": "expression",
    "level": "A2",
-   "place": 334,
+   "place": 335,
    "term": "passer un examen",
    "en": [
     "to take an exam, to sit an exam (UK)"
@@ -9099,7 +8461,7 @@
    "id": "tp-secher-un-cours",
    "type": "expression",
    "level": "B1",
-   "place": 2149,
+   "place": 2152,
    "term": "sécher un cours",
    "en": [
     "to skip a class, to bunk off (UK)"
@@ -9145,7 +8507,7 @@
    "id": "tp-foxer-un-cours",
    "type": "expression",
    "level": "B1",
-   "place": 1983,
+   "place": 1986,
    "term": "foxer un cours",
    "en": [
     "to skip a class, to bunk off (UK)"
@@ -9186,7 +8548,7 @@
    "id": "tp-prendre-des-notes",
    "type": "expression",
    "level": "A2",
-   "place": 865,
+   "place": 866,
    "term": "prendre des notes",
    "en": [
     "to take notes"
@@ -9216,7 +8578,7 @@
    "id": "tp-bachoter",
    "type": "word",
    "level": "C1",
-   "place": 3609,
+   "place": 3605,
    "term": "bachoter",
    "en": [
     "to cram (for an exam)"
@@ -9240,7 +8602,7 @@
    "id": "tp-avoir-la-moyenne",
    "type": "expression",
    "level": "B1",
-   "place": 1600,
+   "place": 1604,
    "term": "avoir la moyenne",
    "en": [
     "to get a pass mark (UK), to get a passing grade (US)"
@@ -9263,25 +8625,6 @@
     "to get the passing grade",
     "to get a passing mark"
    ]
-  },
-  {
-   "id": "tp-maths",
-   "type": "word",
-   "level": "A1",
-   "place": 547,
-   "term": "maths",
-   "en": [
-    "maths (UK), math (US)"
-   ],
-   "gender": "fpl",
-   "pos": "nom",
-   "examples": [
-    {
-     "fr": "J'ai un contrôle de maths demain.",
-     "en": "I have a maths test tomorrow."
-    }
-   ],
-   "notes": "Short for les mathématiques."
   },
   {
    "id": "tp-geographie",
@@ -9365,7 +8708,7 @@
    "id": "tp-emploi-du-temps",
    "type": "word",
    "level": "A2",
-   "place": 507,
+   "place": 508,
    "term": "emploi du temps",
    "en": [
     "timetable, schedule"
@@ -9391,7 +8734,7 @@
    "id": "tp-ecole-primaire",
    "type": "word",
    "level": "A2",
-   "place": 866,
+   "place": 867,
    "term": "école primaire",
    "en": [
     "primary school, elementary school (US)"
@@ -9444,7 +8787,7 @@
    "id": "tp-langue-maternelle",
    "type": "word",
    "level": "B1",
-   "place": 717,
+   "place": 722,
    "term": "langue maternelle",
    "en": [
     "mother tongue, first language, native language"
@@ -9467,7 +8810,7 @@
    "id": "tp-verlan",
    "type": "word",
    "level": "B2",
-   "place": 1849,
+   "place": 1854,
    "term": "verlan",
    "en": [
     "back slang (French slang that swaps syllables)"
@@ -9487,7 +8830,7 @@
    "id": "tp-ouf",
    "type": "word",
    "level": "B1",
-   "place": 2419,
+   "place": 2422,
    "term": "ouf",
    "en": [
     "crazy, insane",
@@ -9530,7 +8873,7 @@
    "id": "tp-relou",
    "type": "word",
    "level": "B1",
-   "place": 2661,
+   "place": 2663,
    "term": "relou",
    "en": [
     "annoying, a pain"
@@ -9571,7 +8914,7 @@
    "id": "tp-chelou",
    "type": "word",
    "level": "B1",
-   "place": 2162,
+   "place": 2165,
    "term": "chelou",
    "en": [
     "weird, sketchy, dodgy (UK)"
@@ -9603,7 +8946,7 @@
    "id": "tp-venere",
    "type": "word",
    "level": "B2",
-   "place": 1841,
+   "place": 1846,
    "term": "vénère",
    "en": [
     "really annoyed, really angry"
@@ -9638,7 +8981,7 @@
    "id": "tp-deg",
    "type": "word",
    "level": "B2",
-   "place": 1984,
+   "place": 1989,
    "term": "dég",
    "en": [
     "really disappointed, gutted (UK)",
@@ -9674,7 +9017,7 @@
    "id": "tp-style",
    "type": "word",
    "level": "B1",
-   "place": 2356,
+   "place": 2359,
    "term": "stylé",
    "en": [
     "cool, stylish"
@@ -9706,7 +9049,7 @@
    "id": "tp-chiller",
    "type": "word",
    "level": "B1",
-   "place": 1615,
+   "place": 1619,
    "term": "chiller",
    "en": [
     "to chill (out)"
@@ -9741,7 +9084,7 @@
    "id": "tp-ghoster",
    "type": "word",
    "level": "B2",
-   "place": 1867,
+   "place": 1872,
    "term": "ghoster",
    "en": [
     "to ghost (stop replying without explanation)"
@@ -9760,7 +9103,7 @@
    "id": "tp-cringe",
    "type": "word",
    "level": "B2",
-   "place": 2048,
+   "place": 2053,
    "term": "cringe",
    "en": [
     "cringey, cringeworthy"
@@ -9787,7 +9130,7 @@
    "id": "tp-avoir-le-seum",
    "type": "expression",
    "level": "B2",
-   "place": 1859,
+   "place": 1864,
    "term": "avoir le seum",
    "en": [
     "to be bitter, to be sore, to be gutted (UK, about a setback)"
@@ -9829,7 +9172,7 @@
    "id": "tp-c-est-chaud",
    "type": "expression",
    "level": "B1",
-   "place": 1613,
+   "place": 1617,
    "term": "c'est chaud",
    "en": [
     "it's tough, it's tricky",
@@ -9871,7 +9214,7 @@
    "id": "tp-c-est-mort",
    "type": "expression",
    "level": "B2",
-   "place": 1470,
+   "place": 1475,
    "term": "c'est mort",
    "en": [
     "no way, it's not happening, it's a lost cause"
@@ -9909,7 +9252,7 @@
    "id": "tp-trop-bien",
    "type": "expression",
    "level": "A2",
-   "place": 683,
+   "place": 684,
    "term": "c'est trop bien",
    "en": [
     "it's so good, it's great"
@@ -9952,7 +9295,7 @@
    "id": "tp-grave",
    "type": "word",
    "level": "B1",
-   "place": 2676,
+   "place": 2678,
    "term": "grave (« carrément »)",
    "en": [
     "totally",
@@ -9988,7 +9331,7 @@
    "id": "tp-genre",
    "type": "expression",
    "level": "B1",
-   "place": 1887,
+   "place": 1891,
    "term": "genre (tic de langage)",
    "en": [
     "like (as a filler or before a quote)"
@@ -10015,7 +9358,7 @@
    "id": "tp-en-mode",
    "type": "construction",
    "level": "B2",
-   "place": 1502,
+   "place": 1507,
    "term": "en mode…",
    "en": [
     "in … mode",
@@ -10049,7 +9392,7 @@
    "id": "tp-j-avoue",
    "type": "expression",
    "level": "B1",
-   "place": 770,
+   "place": 775,
    "term": "j'avoue",
    "en": [
     "true, fair point",
@@ -10096,7 +9439,7 @@
    "id": "tp-ca-passe-creme",
    "type": "expression",
    "level": "B2",
-   "place": 1833,
+   "place": 1838,
    "term": "ça passe crème",
    "en": [
     "it goes smoothly",
@@ -10133,7 +9476,7 @@
    "id": "tp-etre-en-pls",
    "type": "expression",
    "level": "B2",
-   "place": 2024,
+   "place": 2029,
    "term": "être en PLS",
    "en": [
     "to be wrecked, to be in a state"
@@ -10163,7 +9506,7 @@
    "id": "tp-wesh",
    "type": "expression",
    "level": "C1",
-   "place": 1076,
+   "place": 1075,
    "term": "wesh",
    "en": [
     "hey, yo",
@@ -10201,7 +9544,7 @@
    "id": "tp-c-est-malade",
    "type": "expression",
    "level": "B1",
-   "place": 2418,
+   "place": 2421,
    "term": "c'est malade",
    "en": [
     "it's sick, it's amazing"
@@ -10247,7 +9590,7 @@
    "id": "tp-full",
    "type": "word",
    "level": "B1",
-   "place": 2542,
+   "place": 2544,
    "term": "full (« très, beaucoup »)",
    "en": [
     "really, very",
@@ -10292,7 +9635,7 @@
    "id": "tp-c-est-le-fun",
    "type": "expression",
    "level": "B1",
-   "place": 1327,
+   "place": 1332,
    "term": "c'est le fun",
    "en": [
     "it's fun"
@@ -10338,7 +9681,7 @@
    "id": "tp-avoir-de-la-misere",
    "type": "construction",
    "level": "B1",
-   "place": 965,
+   "place": 971,
    "term": "avoir de la misère à + infinitif",
    "en": [
     "to have trouble (doing)"
@@ -10379,7 +9722,7 @@
    "id": "tp-etre-brule",
    "type": "expression",
    "level": "B1",
-   "place": 2128,
+   "place": 2131,
    "term": "être brûlé",
    "en": [
     "to be exhausted, to be burned out"
@@ -10423,7 +9766,7 @@
    "id": "tp-checker",
    "type": "word",
    "level": "B1",
-   "place": 2068,
+   "place": 2071,
    "term": "checker",
    "en": [
     "to check, to have a look at"
@@ -10457,7 +9800,7 @@
    "id": "tp-pogner",
    "type": "word",
    "level": "B2",
-   "place": 1498,
+   "place": 1503,
    "term": "pogner",
    "en": [
     "to grab, to catch",
@@ -10502,7 +9845,7 @@
    "id": "tp-tiguidou",
    "type": "word",
    "level": "B2",
-   "place": 2070,
+   "place": 2075,
    "term": "tiguidou",
    "en": [
     "perfect, all good"
@@ -10558,7 +9901,7 @@
    "id": "tp-ptdr",
    "type": "word",
    "level": "B1",
-   "place": 2664,
+   "place": 2666,
    "term": "ptdr",
    "en": [
     "ROFL, dying of laughter"
@@ -10586,7 +9929,7 @@
    "id": "tp-stp-svp",
    "type": "word",
    "level": "A2",
-   "place": 862,
+   "place": 863,
    "term": "stp / svp",
    "en": [
     "please (informal / polite)"
@@ -10609,7 +9952,7 @@
    "id": "tp-jsp",
    "type": "word",
    "level": "B1",
-   "place": 2088,
+   "place": 2091,
    "term": "jsp",
    "en": [
     "dunno, IDK"
@@ -10629,7 +9972,7 @@
    "id": "tp-tkt",
    "type": "word",
    "level": "B1",
-   "place": 1722,
+   "place": 1726,
    "term": "tkt",
    "en": [
     "don't worry, no worries"
@@ -10794,7 +10137,7 @@
    "id": "tp-jpp",
    "type": "word",
    "level": "B2",
-   "place": 2073,
+   "place": 2078,
    "term": "jpp",
    "en": [
     "I can't even, I can't take it any more"
@@ -10839,7 +10182,7 @@
    "id": "tp-qqn-qqch",
    "type": "word",
    "level": "B1",
-   "place": 765,
+   "place": 770,
    "term": "qqn / qqch",
    "en": [
     "someone / something"
@@ -10858,7 +10201,7 @@
    "id": "tp-bg",
    "type": "word",
    "level": "B2",
-   "place": 2006,
+   "place": 2011,
    "term": "bg",
    "en": [
     "good-looking guy",
@@ -10880,7 +10223,7 @@
    "id": "tp-rdv",
    "type": "word",
    "level": "A2",
-   "place": 671,
+   "place": 672,
    "term": "RDV",
    "en": [
     "appointment",
@@ -10901,7 +10244,7 @@
    "id": "tp-bd",
    "type": "word",
    "level": "A2",
-   "place": 509,
+   "place": 510,
    "term": "BD",
    "en": [
     "comic, comic book, graphic novel"
@@ -11029,7 +10372,7 @@
    "id": "tp-appli",
    "type": "word",
    "level": "A2",
-   "place": 385,
+   "place": 386,
    "term": "appli",
    "en": [
     "app"
@@ -11129,7 +10472,7 @@
    "id": "tp-ia",
    "type": "word",
    "level": "B1",
-   "place": 194,
+   "place": 195,
    "term": "IA",
    "en": [
     "AI, artificial intelligence"
@@ -11148,7 +10491,7 @@
    "id": "tp-liker",
    "type": "word",
    "level": "B1",
-   "place": 1616,
+   "place": 1620,
    "term": "liker",
    "en": [
     "to like (a post)"
@@ -11171,7 +10514,7 @@
    "id": "tp-scroller",
    "type": "word",
    "level": "B1",
-   "place": 2152,
+   "place": 2155,
    "term": "scroller",
    "en": [
     "to scroll"
@@ -11197,7 +10540,7 @@
    "id": "tp-abonne",
    "type": "word",
    "level": "B1",
-   "place": 1324,
+   "place": 1329,
    "term": "abonné",
    "en": [
     "follower",
@@ -11220,7 +10563,7 @@
    "id": "tp-influenceur",
    "type": "word",
    "level": "B1",
-   "place": 2018,
+   "place": 2021,
    "term": "influenceur",
    "en": [
     "influencer"
@@ -11241,7 +10584,7 @@
    "id": "tp-mp",
    "type": "word",
    "level": "B1",
-   "place": 2392,
+   "place": 2395,
    "term": "MP",
    "en": [
     "DM, private message"
@@ -11267,7 +10610,7 @@
    "id": "tp-hashtag",
    "type": "word",
    "level": "B1",
-   "place": 1854,
+   "place": 1858,
    "term": "hashtag",
    "en": [
     "hashtag"
@@ -11304,7 +10647,7 @@
    "id": "tp-podcast",
    "type": "word",
    "level": "B1",
-   "place": 740,
+   "place": 745,
    "term": "podcast",
    "en": [
     "podcast"
@@ -11331,7 +10674,7 @@
    "id": "tp-balado",
    "type": "word",
    "level": "B1",
-   "place": 604,
+   "place": 608,
    "term": "balado",
    "en": [
     "podcast"
@@ -11386,7 +10729,7 @@
    "id": "tp-spoiler",
    "type": "word",
    "level": "B1",
-   "place": 2107,
+   "place": 2110,
    "term": "spoiler",
    "en": [
     "to spoil (a plot)",
@@ -11413,7 +10756,7 @@
    "id": "tp-inflation",
    "type": "word",
    "level": "B2",
-   "place": 171,
+   "place": 172,
    "term": "inflation",
    "en": [
     "inflation"
@@ -11451,7 +10794,7 @@
    "id": "tp-cout-de-la-vie",
    "type": "word",
    "level": "B1",
-   "place": 239,
+   "place": 241,
    "term": "coût de la vie",
    "en": [
     "cost of living"
@@ -11469,7 +10812,7 @@
    "id": "tp-menages",
    "type": "word",
    "level": "B2",
-   "place": 775,
+   "place": 781,
    "term": "ménages",
    "en": [
     "households"
@@ -11488,7 +10831,7 @@
    "id": "tp-flambee-des-prix",
    "type": "word",
    "level": "C1",
-   "place": 4128,
+   "place": 4123,
    "term": "flambée des prix",
    "en": [
     "surge in prices, soaring prices"
@@ -11513,7 +10856,7 @@
    "id": "tp-recession",
    "type": "word",
    "level": "B2",
-   "place": 808,
+   "place": 814,
    "term": "récession",
    "en": [
     "recession"
@@ -11531,7 +10874,7 @@
    "id": "tp-taux-d-interet",
    "type": "word",
    "level": "B2",
-   "place": 559,
+   "place": 564,
    "term": "taux d'intérêt",
    "en": [
     "interest rate"
@@ -11553,7 +10896,7 @@
    "id": "tp-pib",
    "type": "word",
    "level": "B2",
-   "place": 1172,
+   "place": 1178,
    "term": "PIB",
    "en": [
     "GDP"
@@ -11572,7 +10915,7 @@
    "id": "tp-deficit",
    "type": "word",
    "level": "B2",
-   "place": 1053,
+   "place": 1059,
    "term": "déficit",
    "en": [
     "deficit"
@@ -11590,7 +10933,7 @@
    "id": "tp-crise-du-logement",
    "type": "word",
    "level": "B2",
-   "place": 455,
+   "place": 459,
    "term": "crise du logement",
    "en": [
     "housing crisis"
@@ -11608,7 +10951,7 @@
    "id": "tp-salaire-minimum",
    "type": "word",
    "level": "B1",
-   "place": 1035,
+   "place": 1040,
    "term": "salaire minimum",
    "en": [
     "minimum wage"
@@ -11639,7 +10982,7 @@
    "id": "tp-penurie-main-d-oeuvre",
    "type": "word",
    "level": "C1",
-   "place": 3092,
+   "place": 3088,
    "term": "pénurie de main-d'œuvre",
    "en": [
     "labour shortage"
@@ -11657,7 +11000,7 @@
    "id": "tp-reforme-des-retraites",
    "type": "word",
    "level": "B2",
-   "place": 1276,
+   "place": 1281,
    "term": "réforme des retraites",
    "en": [
     "pension reform"
@@ -11677,7 +11020,7 @@
    "id": "tp-systeme-de-sante",
    "type": "word",
    "level": "B2",
-   "place": 365,
+   "place": 368,
    "term": "système de santé",
    "en": [
     "healthcare system"
@@ -11699,7 +11042,7 @@
    "id": "tp-temps-d-attente",
    "type": "word",
    "level": "B1",
-   "place": 733,
+   "place": 738,
    "term": "temps d'attente",
    "en": [
     "waiting time"
@@ -11718,7 +11061,7 @@
    "id": "tp-deserts-medicaux",
    "type": "word",
    "level": "C1",
-   "place": 3611,
+   "place": 3607,
    "term": "déserts médicaux",
    "en": [
     "areas with too few doctors"
@@ -11739,7 +11082,7 @@
    "id": "tp-sante-mentale",
    "type": "word",
    "level": "B2",
-   "place": 203,
+   "place": 204,
    "term": "santé mentale",
    "en": [
     "mental health"
@@ -11757,7 +11100,7 @@
    "id": "tp-pandemie",
    "type": "word",
    "level": "B2",
-   "place": 811,
+   "place": 817,
    "term": "pandémie",
    "en": [
     "pandemic"
@@ -11775,7 +11118,7 @@
    "id": "tp-covid",
    "type": "word",
    "level": "B1",
-   "place": 1256,
+   "place": 1261,
    "term": "COVID",
    "en": [
     "COVID, COVID-19"
@@ -11802,7 +11145,7 @@
    "id": "tp-demandeur-d-asile",
    "type": "word",
    "level": "B2",
-   "place": 974,
+   "place": 980,
    "term": "demandeur d'asile",
    "en": [
     "asylum seeker"
@@ -11824,7 +11167,7 @@
    "id": "tp-sans-papiers",
    "type": "word",
    "level": "C1",
-   "place": 5166,
+   "place": 5160,
    "term": "sans-papiers",
    "en": [
     "undocumented migrant"
@@ -11843,7 +11186,7 @@
    "id": "tp-integration",
    "type": "word",
    "level": "B2",
-   "place": 205,
+   "place": 206,
    "term": "intégration",
    "en": [
     "integration"
@@ -11861,7 +11204,7 @@
    "id": "tp-neutralite-carbone",
    "type": "word",
    "level": "C1",
-   "place": 1077,
+   "place": 1076,
    "term": "neutralité carbone",
    "en": [
     "carbon neutrality",
@@ -11881,7 +11224,7 @@
    "id": "tp-transition-energetique",
    "type": "word",
    "level": "C1",
-   "place": 1565,
+   "place": 1563,
    "term": "transition énergétique",
    "en": [
     "energy transition"
@@ -11899,7 +11242,7 @@
    "id": "tp-feux-de-foret",
    "type": "word",
    "level": "B1",
-   "place": 2124,
+   "place": 2127,
    "term": "feux de forêt",
    "en": [
     "forest fires, wildfires"
@@ -11939,7 +11282,7 @@
    "id": "tp-ia-generative",
    "type": "word",
    "level": "B2",
-   "place": 1501,
+   "place": 1506,
    "term": "IA générative",
    "en": [
     "generative AI"
@@ -11957,7 +11300,7 @@
    "id": "tp-desinformation",
    "type": "word",
    "level": "B2",
-   "place": 825,
+   "place": 831,
    "term": "désinformation",
    "en": [
     "disinformation"
@@ -11976,7 +11319,7 @@
    "id": "tp-donnees-personnelles",
    "type": "word",
    "level": "B2",
-   "place": 199,
+   "place": 200,
    "term": "données personnelles",
    "en": [
     "personal data"
@@ -11995,7 +11338,7 @@
    "id": "tp-cyberattaque",
    "type": "word",
    "level": "B2",
-   "place": 1683,
+   "place": 1688,
    "term": "cyberattaque",
    "en": [
     "cyberattack"
@@ -12036,7 +11379,7 @@
    "id": "tp-polemique",
    "type": "word",
    "level": "B2",
-   "place": 827,
+   "place": 833,
    "term": "polémique",
    "en": [
     "controversy, heated argument"
@@ -12062,7 +11405,7 @@
    "id": "tp-levee-de-boucliers",
    "type": "word",
    "level": "C1",
-   "place": 2576,
+   "place": 2573,
    "term": "levée de boucliers",
    "en": [
     "outcry, storm of protest"
@@ -12087,7 +11430,7 @@
    "id": "tp-bras-de-fer",
    "type": "word",
    "level": "C1",
-   "place": 1564,
+   "place": 1562,
    "term": "bras de fer",
    "en": [
     "standoff, tug of war",
@@ -12115,7 +11458,7 @@
    "id": "tp-monter-au-creneau",
    "type": "expression",
    "level": "C1",
-   "place": 4129,
+   "place": 4124,
    "term": "monter au créneau",
    "en": [
     "to step up (to defend or attack a position)"
@@ -12141,7 +11484,7 @@
    "id": "tp-selon-nos-informations",
    "type": "expression",
    "level": "B2",
-   "place": 1040,
+   "place": 1046,
    "term": "selon nos informations",
    "en": [
     "according to our sources"
@@ -12169,7 +11512,7 @@
    "id": "tp-a-l-heure-ou",
    "type": "connector",
    "level": "C1",
-   "place": 5167,
+   "place": 5161,
    "term": "à l'heure où",
    "en": [
     "at a time when"
@@ -12201,7 +11544,7 @@
    "id": "tp-oeuvre",
    "type": "word",
    "level": "B1",
-   "place": 1318,
+   "place": 1323,
    "term": "œuvre",
    "en": [
     "work (of art or literature)"
@@ -12225,7 +11568,7 @@
    "id": "tp-chef-d-oeuvre",
    "type": "word",
    "level": "B1",
-   "place": 1604,
+   "place": 1608,
    "term": "chef-d'œuvre",
    "en": [
     "masterpiece"
@@ -12244,7 +11587,7 @@
    "id": "tp-patrimoine",
    "type": "word",
    "level": "B2",
-   "place": 615,
+   "place": 620,
    "term": "patrimoine",
    "en": [
     "heritage",
@@ -12263,7 +11606,7 @@
    "id": "tp-sculpteur",
    "type": "word",
    "level": "B2",
-   "place": 1860,
+   "place": 1865,
    "term": "sculpteur",
    "en": [
     "sculptor"
@@ -12285,7 +11628,7 @@
    "id": "tp-romancier",
    "type": "word",
    "level": "B1",
-   "place": 1812,
+   "place": 1816,
    "term": "romancier",
    "en": [
     "novelist"
@@ -12306,7 +11649,7 @@
    "id": "tp-fable",
    "type": "word",
    "level": "B1",
-   "place": 2597,
+   "place": 2599,
    "term": "fable",
    "en": [
     "fable"
@@ -12324,7 +11667,7 @@
    "id": "tp-strophe",
    "type": "word",
    "level": "B2",
-   "place": 1803,
+   "place": 1808,
    "term": "strophe",
    "en": [
     "stanza, verse"
@@ -12343,7 +11686,7 @@
    "id": "tp-bande-dessinee",
    "type": "word",
    "level": "A2",
-   "place": 816,
+   "place": 817,
    "term": "bande dessinée",
    "en": [
     "comic book, graphic novel"
@@ -12373,7 +11716,7 @@
    "id": "tp-mise-en-scene",
    "type": "word",
    "level": "B2",
-   "place": 1030,
+   "place": 1036,
    "term": "mise en scène",
    "en": [
     "direction, staging (of a play or film)"
@@ -12395,7 +11738,7 @@
    "id": "tp-metteur-en-scene",
    "type": "word",
    "level": "B2",
-   "place": 1271,
+   "place": 1276,
    "term": "metteur en scène",
    "en": [
     "director (theatre, also film)"
@@ -12421,7 +11764,7 @@
    "id": "tp-vernissage",
    "type": "word",
    "level": "C1",
-   "place": 2066,
+   "place": 2063,
    "term": "vernissage",
    "en": [
     "private view, opening (of an exhibition)"
@@ -12466,7 +11809,7 @@
    "id": "tp-conte-de-fees",
    "type": "word",
    "level": "B1",
-   "place": 2376,
+   "place": 2379,
    "term": "conte de fées",
    "en": [
     "fairy tale"
@@ -12488,7 +11831,7 @@
    "id": "tp-a-l-affiche",
    "type": "expression",
    "level": "B1",
-   "place": 1231,
+   "place": 1236,
    "term": "à l'affiche",
    "en": [
     "showing, on (at the cinema or theatre)"
@@ -12520,7 +11863,7 @@
    "id": "tp-faire-un-tabac",
    "type": "expression",
    "level": "B2",
-   "place": 1862,
+   "place": 1867,
    "term": "faire un tabac",
    "en": [
     "to be a huge hit"
@@ -12550,7 +11893,7 @@
    "id": "tp-rentree-litteraire",
    "type": "word",
    "level": "C1",
-   "place": 3093,
+   "place": 3089,
    "term": "rentrée littéraire",
    "en": [
     "the autumn publishing season"
@@ -12577,7 +11920,7 @@
    "id": "tp-dessin-anime",
    "type": "word",
    "level": "A2",
-   "place": 1031,
+   "place": 1032,
    "term": "dessin animé",
    "en": [
     "cartoon"
@@ -12601,7 +11944,7 @@
    "id": "tp-moyen-age",
    "type": "word",
    "level": "B1",
-   "place": 1608,
+   "place": 1612,
    "term": "Moyen Âge",
    "en": [
     "Middle Ages"
@@ -12716,15 +12059,15 @@
     "lx-gendre-noun",
     "lx-fiance-noun",
     "lx-surnom-noun",
-    "tp-marraine",
     "tp-ne",
     "tp-divorce-adj",
     "tp-avoir-ans",
     "tp-grands-parents",
-    "tp-personne-agee",
     "tp-nom-de-famille",
     "tp-date-de-naissance",
     "tp-numero-de-telephone",
+    "tp-marraine",
+    "tp-personne-agee",
     "tp-point-commun",
     "lx-connaitre-verb",
     "lx-fort-adj",
@@ -13397,6 +12740,95 @@
    ],
    "title_fr": "Lieux de France et du Québec",
    "summary_fr": "Villes, régions, fleuves et monuments, avec « à », « en », « dans » ou « sur »."
+  },
+  {
+   "id": "everyday-quebec",
+   "title": "Everyday words in Québec",
+   "summary": "Work, shops, meals, the house, and the winter, in the words people use in Québec.",
+   "entries": [
+    "qc-shift",
+    "qc-quart-de-travail",
+    "qc-cedule",
+    "qc-ceduler",
+    "qc-canceller",
+    "qc-entrevue-d-emploi",
+    "qc-talon-de-paie",
+    "qc-etre-dans-le-jus",
+    "qc-boite-a-lunch",
+    "lx-lunch-noun",
+    "qc-numero-d-assurance-sociale",
+    "bienvenue-qc",
+    "faire-la-file",
+    "c-est-correct",
+    "qc-magasinage",
+    "magasiner",
+    "depanneur",
+    "qc-faire-l-epicerie",
+    "qc-liste-d-epicerie",
+    "tp-centre-d-achats",
+    "lx-aubaine-noun",
+    "qc-dispendieux",
+    "qc-carte-de-debit",
+    "tp-guichet-automatique",
+    "qc-argent-comptant",
+    "lx-change-noun",
+    "piasse",
+    "tp-pour-emporter",
+    "lx-dejeuner-noun",
+    "lx-diner-noun",
+    "lx-souper-noun",
+    "qc-breuvage",
+    "lx-liqueur-noun",
+    "qc-rotie",
+    "qc-ble-d-inde",
+    "qc-creme-glacee",
+    "lx-croustille-noun",
+    "tp-beurre-d-arachide",
+    "qc-poutine",
+    "qc-laveuse",
+    "qc-secheuse",
+    "qc-balayeuse",
+    "qc-linge-a-vaisselle",
+    "qc-papier-de-toilette",
+    "qc-debarbouillette",
+    "qc-pate-a-dents",
+    "qc-barrer-la-porte",
+    "lx-cadran-noun",
+    "lx-chaudiere-noun",
+    "tp-quatre-et-demie",
+    "qc-chandail",
+    "tuque",
+    "mitaine",
+    "qc-habit-de-neige",
+    "deneigement",
+    "qc-banc-de-neige",
+    "lx-gratte-noun",
+    "qc-frette",
+    "qc-glace-noire",
+    "fin-de-semaine",
+    "qc-avant-midi",
+    "lx-tantot-adv",
+    "cellulaire",
+    "qc-message-texte",
+    "chum",
+    "blonde",
+    "char",
+    "lx-garderie-noun",
+    "qc-educatrice",
+    "qc-autobus-scolaire",
+    "tp-carte-d-assurance-maladie",
+    "jaser",
+    "pas-pire",
+    "faque",
+    "qc-tse",
+    "qc-cute",
+    "c-est-plate",
+    "tp-c-est-le-fun",
+    "etre-tanne",
+    "pantoute"
+   ],
+   "title_fr": "Le quotidien au Québec",
+   "summary_fr": "Le travail, les magasins, les repas, la maison et l’hiver, avec les mots du Québec."
   },
   {
    "id": "daily",
@@ -14140,11 +13572,11 @@
     "lx-paquet-noun",
     "lx-emballage-noun",
     "lx-sachet-noun",
+    "tp-ca-fait-combien",
     "tp-soldes",
     "tp-baskets",
     "tp-sandale",
     "tp-cordonnier",
-    "tp-ca-fait-combien",
     "tp-quelle-taille",
     "tp-sac-a-main",
     "tp-centre-commercial",
@@ -14319,6 +13751,7 @@
     "qc-banc-de-neige",
     "ca-caille",
     "qc-frette",
+    "tp-il-fait-beau",
     "tp-grele",
     "tp-verglas",
     "tp-impermeable",
@@ -14327,7 +13760,6 @@
     "tp-pluvieux",
     "tp-averse",
     "tp-orageux",
-    "tp-il-fait-beau",
     "tp-lunettes-de-soleil",
     "tp-coucher-de-soleil",
     "il-fait-chaud",
@@ -14514,15 +13946,15 @@
     "lx-carnaval-noun",
     "lx-ballet-noun",
     "lx-pianiste-noun",
+    "tp-faire-du-sport",
+    "tp-jeu-video",
     "tp-echecs",
     "tp-jardinage",
     "tp-bricolage",
     "tp-musculation",
     "tp-tricot",
-    "tp-faire-du-sport",
     "tp-supporter",
     "tp-flipper",
-    "tp-jeu-video",
     "tp-appareil-photo",
     "tp-boite-de-nuit",
     "tp-maillot-de-bain",
@@ -15239,9 +14671,9 @@
     "lx-massage-noun",
     "lx-therapie-noun",
     "lx-coma-noun",
+    "tp-avoir-mal-a",
     "tp-urgences",
     "tp-prendre-rendez-vous",
-    "tp-avoir-mal-a",
     "tp-se-sentir-mal",
     "tp-arret-maladie",
     "tp-conge-de-maladie",
@@ -15550,14 +14982,14 @@
     "lx-automobiliste-noun",
     "lx-station-service-noun",
     "lx-gasoil-noun",
+    "tp-c-est-par-ou",
+    "tp-tout-droit",
     "tp-hebergement",
     "tp-composter",
     "tp-rater-le-train",
     "tp-faire-escale",
     "tp-enregistrer-bagages",
     "tp-faire-du-stop",
-    "tp-c-est-par-ou",
-    "tp-tout-droit",
     "tp-heure-de-pointe",
     "tp-escale",
     "tp-tramway",
@@ -15968,10 +15400,12 @@
     "lx-couvercle-noun",
     "lx-mixeur-noun",
     "lx-melangeur-noun",
+    "tp-faire-les-courses",
+    "tp-cuillere",
+    "tp-pomme-de-terre",
     "tp-chips",
     "tp-cafetiere",
     "tp-a-point",
-    "tp-faire-les-courses",
     "tp-avoir-un-petit-creux",
     "tp-faire-revenir",
     "tp-a-emporter",
@@ -15980,11 +15414,9 @@
     "tp-carte-menu",
     "tp-saucisson",
     "tp-sale",
-    "tp-cuillere",
     "tp-petits-pois",
     "tp-peche-fruit",
     "tp-vegan",
-    "tp-pomme-de-terre",
     "tp-haricot-vert",
     "tp-plat-du-jour",
     "tp-fruits-de-mer",
@@ -16356,8 +15788,9 @@
     "lx-pelouse-noun",
     "lx-potager-noun",
     "lx-rateau-noun",
-    "tp-micro-ondes",
     "tp-salle-de-bains",
+    "tp-salle-a-manger",
+    "tp-micro-ondes",
     "tp-meuble",
     "tp-travaux",
     "tp-charges",
@@ -16369,7 +15802,6 @@
     "tp-se-sentir-chez-soi",
     "tp-etagere",
     "tp-electricien",
-    "tp-salle-a-manger",
     "tp-boite-aux-lettres",
     "tp-machine-a-laver",
     "tp-femme-de-menage",
@@ -16759,6 +16191,7 @@
     "lx-bandit-noun",
     "lx-cambriolage-noun",
     "flic",
+    "tp-nationalite",
     "tp-justificatif",
     "tp-prefecture",
     "tp-porter-plainte",
@@ -16769,7 +16202,6 @@
     "tp-avoir-le-droit-de",
     "tp-en-vigueur",
     "tp-delai-de-retractation",
-    "tp-nationalite",
     "tp-attestation",
     "tp-carte-d-identite",
     "tp-date-limite",
@@ -16962,6 +16394,7 @@
     "lx-utilisateur-noun",
     "lx-messagerie-noun",
     "lx-ecouteur-noun",
+    "tp-wifi",
     "tp-mot-de-passe",
     "tp-mise-a-jour",
     "tp-piece-jointe",
@@ -16970,7 +16403,6 @@
     "tp-en-ligne",
     "tp-planter",
     "tp-cliquer-sur",
-    "tp-wifi",
     "tp-identifiant",
     "tp-informaticien",
     "tp-cle-usb",
@@ -18065,15 +17497,15 @@
     "accent-circonflexe",
     "cedille",
     "qc-sac-d-ecole",
-    "tp-agrafeuse",
     "tp-devoirs",
+    "tp-maths",
+    "tp-agrafeuse",
     "tp-passer-un-examen",
     "tp-secher-un-cours",
     "tp-foxer-un-cours",
     "tp-prendre-des-notes",
     "tp-bachoter",
     "tp-avoir-la-moyenne",
-    "tp-maths",
     "tp-geographie",
     "tp-recreation",
     "tp-cartable",

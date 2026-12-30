@@ -46,7 +46,7 @@ OuiLearn is a free app for English speakers learning French, from beginner to ad
 | --- | --- |
 | Today | The cards to review, the student's routine, and practice |
 | Learn | Practice for verbs, small words, genders, listening, and expressions, 150+ short lessons, and 150+ texts to read |
-| Browse | The dictionary, 27 topics, and more than 80 points of grammar |
+| Browse | The dictionary, 28 topics, and more than 80 points of grammar |
 | Progress | Words known, days studied, and finished lessons and texts |
 | Settings | The language of the app, the French to learn, reminders, and accessibility |
 

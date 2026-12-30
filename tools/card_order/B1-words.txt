@@ -183,6 +183,7 @@ lx-deposer-verb
 lx-justement-adv
 lx-progresser-verb
 lx-insister-verb
+lx-party-noun
 lx-gener-verb
 lx-evident-adj
 lx-conditionnel-adj
@@ -242,6 +243,7 @@ lx-bio-adj
 lx-passionnant-adj
 tp-mettre-a-jour
 lx-actualite-noun
+lx-lunch-noun
 tp-cout-de-la-vie
 lx-actif-adj
 tp-date-limite
@@ -331,6 +333,7 @@ lx-accelerer-verb
 lx-pile-noun
 lx-fonction-noun
 lx-impatient-adj
+lx-garderie-noun
 lx-principe-noun
 lx-original-adj
 lx-impot-noun
@@ -420,6 +423,7 @@ lx-recu-noun
 lx-evoluer-verb
 lx-reporter-verb
 lx-baigner-verb
+lx-tantot-adv
 lx-debat-noun
 lx-reserve-adj
 lx-soudainement-adv
@@ -619,6 +623,7 @@ lx-panique-noun
 lx-garantir-verb
 lx-envisager-verb
 lx-fortune-noun
+lx-croustille-noun
 lx-couche-noun
 lx-bas-adv
 lx-final-adj
@@ -899,6 +904,7 @@ lx-colombien-adj
 lx-habille-adj
 lx-identique-adj
 lx-faciliter-verb
+lx-piastre-noun
 lx-armee-noun
 lx-risque-adj
 lx-honnetete-noun
@@ -1011,7 +1017,6 @@ lx-accessible-adj
 lx-laine-noun
 lx-demarche-noun
 lx-lave-linge-noun
-lx-garderie-noun
 lx-glissant-adj
 lx-petit-enfant-noun
 lx-introduction-noun
@@ -1360,7 +1365,6 @@ lx-surveillance-noun
 lx-particulier-noun
 lx-ruiner-verb
 lx-pointer-verb
-lx-party-noun
 lx-explosion-noun
 lx-pendre-verb
 lx-meurtre-noun
@@ -1913,7 +1917,6 @@ lx-mechant-noun
 lx-venger-verb
 lx-auxiliaire-adj
 lx-marge-noun
-lx-croustille-noun
 lx-loyaute-noun
 lx-lingette-noun
 lx-fesse-noun
@@ -2458,7 +2461,6 @@ lx-noisette-noun
 lx-crabe-noun
 lx-spatial-adj
 lx-traversee-noun
-lx-piastre-noun
 lx-styliste-noun
 lx-compas-noun
 lx-taupe-noun

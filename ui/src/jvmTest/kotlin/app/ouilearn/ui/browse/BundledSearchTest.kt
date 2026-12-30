@@ -121,8 +121,8 @@ class BundledSearchTest {
             query(typed)
             return withTimeout(30_000) { page.state.filterNotNull().first { it.query == typed } }.pointsFirst
         }
-        for (typed in listOf("plus-que-parfait", "plus que parfait", "pluperfect", "if clauses", "reported speech")) assertTrue(typed, pointFirst(typed))
-        for (typed in listOf("if", "si", "when", "as soon as", "condition")) assertFalse(typed, pointFirst(typed))
+        for (typed in listOf("plus-que-parfait", "plus que parfait", "pluperfect", "if clauses", "reported speech", "questions")) assertTrue(typed, pointFirst(typed))
+        for (typed in listOf("if", "si", "when", "as soon as", "condition", "feelings", "colours", "countries", "sentiments", "villes", "connaitre")) assertFalse(typed, pointFirst(typed))
     }
 
     @Test

@@ -311,8 +311,14 @@ class SearchViewModel(
         // The card for the word itself only says what the subjunctive is called.
         val isTerm = (results.items.firstOrNull() as? BrowseItem.Entry)?.let { entries[it.browseRow.row.id] }?.tags?.contains(GRAMMAR_TERM) == true
         // « Plus-que-parfait » and "if clauses" are nothing but grammar, though the letters are in « plaire » and « if ».
-        val isWord = results.items.take(WORDS).any { typed.isExactly(it.displayTerm) || typed.meaningMatch(it.meaning) < 2 }
-        val pointsFirst = (onlyMentioned || isTerm) && content.points.any { it.isNamed(query) } || !isWord && content.points.firstOrNull()?.isCalled(query) == true
+        // « Connaitre » is « connaître », with or without its accent.
+        fun plain(text: String) = BrowseSearch.normalize(text, strictAccents = false)
+        val unaccented = BrowseSearch(plain(query))
+        val isWord = results.items.take(WORDS).any { unaccented.isExactly(plain(it.displayTerm)) || typed.meaningMatch(it.meaning) < 2 }
+        // "Feelings" and "colours" are words too, which a point is only looked up by. "Questions" is the title of one.
+        val isPlural = ' ' !in query.trim() && results.items.take(WORDS).any { typed.isExactly("${it.displayTerm}s") || typed.formMatch(it.meaning) < 2 }
+        val pointsFirst = (onlyMentioned || isTerm) && content.points.any { it.isNamed(query) } ||
+            !isWord && content.points.firstOrNull()?.isCalled(query, byTitle = isPlural) == true
         return SearchUi(query, closest.map(::hit), expressions.map(::hit), results.counts, nearest != null, pointsFirst, verb(query, settings), content, library.points, number = results.number)
     }
 
@@ -349,10 +355,10 @@ class SearchViewModel(
             return names.any { "${BrowseSearch.normalize(it, strictAccents = false)} ".startsWith("$typed ") }
         }
 
-        /** Whether [query] is one of its names, whole. */
-        private fun GrammarPoint.isCalled(query: String): Boolean {
+        /** Whether [query] is one of its names, whole. With [byTitle], only one its page has as its title counts. */
+        private fun GrammarPoint.isCalled(query: String, byTitle: Boolean): Boolean {
             fun plain(text: String) = BrowseSearch.normalize(text, strictAccents = false).replace('-', ' ').trim()
-            return plain(query).let { typed -> names.any { plain(it) == typed } }
+            return plain(query).let { typed -> (if (byTitle) listOfNotNull(name, nameEn) else names).any { plain(it) == typed } }
         }
     }
 }

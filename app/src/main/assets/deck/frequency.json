@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 81,
+ "version": 82,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Adapted from Lexique 4.15 (New, Pallier et al.; frequencies and genders) and from English and French Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen; glosses, examples, synonyms, and opposites), with corrections and additions by OuiLearn, among them many examples. See docs/LICENSING.md.",
  "entries": [
@@ -279,7 +279,7 @@
    "id": "lx-bien-adv",
    "type": "word",
    "level": "A1",
-   "place": 118,
+   "place": 139,
    "term": "bien",
    "en": [
     "well",
@@ -1110,7 +1110,7 @@
    "id": "lx-attendre-verb",
    "type": "word",
    "level": "A1",
-   "place": 111,
+   "place": 126,
    "term": "attendre",
    "en": [
     "to wait for, to await",
@@ -1142,7 +1142,7 @@
    "id": "lx-arriver-verb",
    "type": "word",
    "level": "A1",
-   "place": 105,
+   "place": 102,
    "term": "arriver",
    "en": [
     "to arrive",
@@ -1222,7 +1222,7 @@
    "id": "lx-falloir-verb",
    "type": "word",
    "level": "A1",
-   "place": 161,
+   "place": 162,
    "term": "falloir",
    "en": [
     "(il faut) to be necessary, must",
@@ -1252,7 +1252,7 @@
    "id": "lx-appeler-verb",
    "type": "word",
    "level": "A1",
-   "place": 108,
+   "place": 114,
    "term": "appeler",
    "en": [
     "to call",
@@ -1384,7 +1384,7 @@
    "id": "lx-regarder-verb",
    "type": "word",
    "level": "A1",
-   "place": 162,
+   "place": 163,
    "term": "regarder",
    "en": [
     "to look at",
@@ -1446,7 +1446,7 @@
    "id": "lx-besoin-noun",
    "type": "word",
    "level": "A1",
-   "place": 163,
+   "place": 164,
    "term": "besoin",
    "en": [
     "need"
@@ -1468,7 +1468,7 @@
    "id": "lx-encore-adv",
    "type": "word",
    "level": "A1",
-   "place": 166,
+   "place": 167,
    "term": "encore",
    "en": [
     "still",
@@ -1534,7 +1534,7 @@
    "id": "lx-partir-verb",
    "type": "word",
    "level": "A1",
-   "place": 104,
+   "place": 113,
    "term": "partir",
    "en": [
     "to leave, to go away, to depart",
@@ -1586,7 +1586,7 @@
    "id": "lx-vie-noun",
    "type": "word",
    "level": "A1",
-   "place": 167,
+   "place": 168,
    "term": "vie",
    "en": [
     "life",
@@ -1618,7 +1618,7 @@
    "id": "lx-sur-adj",
    "type": "word",
    "level": "A1",
-   "place": 205,
+   "place": 208,
    "term": "sûr",
    "en": [
     "sure, certain",
@@ -1654,7 +1654,7 @@
    "id": "lx-arreter-verb",
    "type": "word",
    "level": "A1",
-   "place": 168,
+   "place": 169,
    "term": "arrêter",
    "en": [
     "to stop (someone or something), to halt",
@@ -1687,7 +1687,7 @@
    "id": "lx-accord-noun",
    "type": "word",
    "level": "A1",
-   "place": 320,
+   "place": 322,
    "term": "accord",
    "en": [
     "agreement",
@@ -1744,7 +1744,7 @@
    "id": "lx-peut-etre-adv",
    "type": "word",
    "level": "A1",
-   "place": 169,
+   "place": 170,
    "term": "peut-être",
    "en": [
     "maybe, perhaps"
@@ -1804,7 +1804,7 @@
    "id": "lx-fois-noun",
    "type": "word",
    "level": "A1",
-   "place": 165,
+   "place": 166,
    "term": "fois",
    "en": [
     "time (occasion)",
@@ -1827,7 +1827,7 @@
    "id": "lx-mettre-verb",
    "type": "word",
    "level": "A1",
-   "place": 170,
+   "place": 171,
    "term": "mettre",
    "en": [
     "to put, to place",
@@ -1861,7 +1861,7 @@
    "id": "lx-tout-adv",
    "type": "word",
    "level": "A1",
-   "place": 171,
+   "place": 172,
    "term": "tout",
    "en": [
     "all",
@@ -1912,7 +1912,7 @@
    "id": "lx-demander-verb",
    "type": "word",
    "level": "A1",
-   "place": 109,
+   "place": 103,
    "term": "demander",
    "en": [
     "to ask, to ask for",
@@ -1940,7 +1940,7 @@
    "id": "lx-rester-verb",
    "type": "word",
    "level": "A1",
-   "place": 173,
+   "place": 174,
    "term": "rester",
    "en": [
     "to stay, to remain",
@@ -1977,7 +1977,7 @@
    "id": "lx-sortir-verb",
    "type": "word",
    "level": "A1",
-   "place": 174,
+   "place": 176,
    "term": "sortir",
    "en": [
     "to go out, to come out",
@@ -2043,7 +2043,7 @@
    "id": "lx-monde-noun",
    "type": "word",
    "level": "A1",
-   "place": 206,
+   "place": 209,
    "term": "monde",
    "en": [
     "world",
@@ -2096,7 +2096,7 @@
    "id": "lx-peu-noun",
    "type": "word",
    "level": "A1",
-   "place": 175,
+   "place": 177,
    "term": "peu",
    "en": [
     "a little, a bit (un peu)",
@@ -2126,7 +2126,7 @@
    "id": "lx-connaitre-verb",
    "type": "word",
    "level": "A1",
-   "place": 177,
+   "place": 179,
    "term": "connaître",
    "en": [
     "to know (a person, a place)",
@@ -2156,7 +2156,7 @@
    "id": "lx-essayer-verb",
    "type": "word",
    "level": "A1",
-   "place": 179,
+   "place": 181,
    "term": "essayer",
    "en": [
     "to try",
@@ -2298,7 +2298,7 @@
    "id": "lx-vrai-adj",
    "type": "word",
    "level": "A1",
-   "place": 207,
+   "place": 210,
    "term": "vrai",
    "en": [
     "true",
@@ -2344,7 +2344,7 @@
    "id": "lx-autre-adj",
    "type": "word",
    "level": "A1",
-   "place": 208,
+   "place": 211,
    "term": "autre",
    "en": [
     "other",
@@ -2366,7 +2366,7 @@
    "id": "lx-an-noun",
    "type": "word",
    "level": "A1",
-   "place": 176,
+   "place": 178,
    "term": "an",
    "en": [
     "year"
@@ -2388,7 +2388,7 @@
    "id": "lx-seul-adj",
    "type": "word",
    "level": "A1",
-   "place": 262,
+   "place": 266,
    "term": "seul",
    "en": [
     "alone",
@@ -2441,7 +2441,7 @@
    "id": "lx-aider-verb",
    "type": "word",
    "level": "A1",
-   "place": 110,
+   "place": 137,
    "term": "aider",
    "en": [
     "to help"
@@ -2544,7 +2544,7 @@
    "id": "lx-entendre-verb",
    "type": "word",
    "level": "A1",
-   "place": 209,
+   "place": 212,
    "term": "entendre",
    "en": [
     "to hear",
@@ -2775,7 +2775,7 @@
    "id": "lx-gens-noun",
    "type": "word",
    "level": "A1",
-   "place": 178,
+   "place": 180,
    "term": "gens",
    "en": [
     "people"
@@ -2858,7 +2858,7 @@
    "id": "lx-probleme-noun",
    "type": "word",
    "level": "A1",
-   "place": 180,
+   "place": 182,
    "term": "problème",
    "en": [
     "problem, trouble"
@@ -2885,7 +2885,7 @@
    "id": "lx-revenir-verb",
    "type": "word",
    "level": "A1",
-   "place": 213,
+   "place": 216,
    "term": "revenir",
    "en": [
     "to come back, to return",
@@ -2912,7 +2912,7 @@
    "id": "lx-mieux-adv",
    "type": "word",
    "level": "A1",
-   "place": 214,
+   "place": 217,
    "term": "mieux",
    "en": [
     "better",
@@ -2960,7 +2960,7 @@
    "id": "lx-fille-noun",
    "type": "word",
    "level": "A1",
-   "place": 160,
+   "place": 161,
    "term": "fille",
    "en": [
     "girl",
@@ -3092,7 +3092,7 @@
    "id": "lx-perdre-verb",
    "type": "word",
    "level": "A1",
-   "place": 216,
+   "place": 219,
    "term": "perdre",
    "en": [
     "to lose (be unable to find)",
@@ -3136,7 +3136,7 @@
    "id": "lx-finir-verb",
    "type": "word",
    "level": "A1",
-   "place": 182,
+   "place": 184,
    "term": "finir",
    "en": [
     "to finish, to end, to complete",
@@ -3258,7 +3258,7 @@
    "id": "lx-jouer-verb",
    "type": "word",
    "level": "A1",
-   "place": 218,
+   "place": 221,
    "term": "jouer",
    "en": [
     "to play (jouer à: a game, jouer de: an instrument)",
@@ -3348,7 +3348,7 @@
    "id": "lx-moment-noun",
    "type": "word",
    "level": "A1",
-   "place": 264,
+   "place": 268,
    "term": "moment",
    "en": [
     "moment",
@@ -3376,7 +3376,7 @@
    "id": "lx-dernier-adj",
    "type": "word",
    "level": "A1",
-   "place": 212,
+   "place": 215,
    "term": "dernier",
    "en": [
     "last",
@@ -3415,7 +3415,7 @@
    "id": "lx-commencer-verb",
    "type": "word",
    "level": "A1",
-   "place": 184,
+   "place": 186,
    "term": "commencer",
    "en": [
     "to begin, to start"
@@ -3645,7 +3645,7 @@
    "id": "lx-maman-noun",
    "type": "word",
    "level": "A1",
-   "place": 215,
+   "place": 218,
    "term": "maman",
    "en": [
     "mum",
@@ -3683,7 +3683,7 @@
    "id": "lx-rentrer-verb",
    "type": "word",
    "level": "A1",
-   "place": 186,
+   "place": 188,
    "term": "rentrer",
    "en": [
     "to go (back) home, to come (back) home",
@@ -3722,7 +3722,7 @@
    "id": "lx-moins-adv",
    "type": "word",
    "level": "A1",
-   "place": 221,
+   "place": 224,
    "term": "moins",
    "en": [
     "less, fewer",
@@ -3750,7 +3750,7 @@
    "id": "lx-air-noun",
    "type": "word",
    "level": "A1",
-   "place": 327,
+   "place": 329,
    "term": "air",
    "en": [
     "air",
@@ -3878,7 +3878,7 @@
    "id": "lx-desole-adj",
    "type": "word",
    "level": "A1",
-   "place": 275,
+   "place": 279,
    "term": "désolé",
    "en": [
     "sorry",
@@ -3967,7 +3967,7 @@
    "id": "lx-vivre-verb",
    "type": "word",
    "level": "A1",
-   "place": 263,
+   "place": 267,
    "term": "vivre",
    "en": [
     "to live",
@@ -4001,7 +4001,7 @@
    "id": "lx-main-noun",
    "type": "word",
    "level": "A1",
-   "place": 138,
+   "place": 144,
    "term": "main",
    "en": [
     "hand",
@@ -4031,7 +4031,7 @@
    "id": "lx-oeil-noun",
    "type": "word",
    "level": "A1",
-   "place": 265,
+   "place": 269,
    "term": "œil",
    "en": [
     "eye (plural: yeux)",
@@ -4061,7 +4061,7 @@
    "id": "lx-personne-noun",
    "type": "word",
    "level": "A1",
-   "place": 267,
+   "place": 271,
    "term": "personne",
    "en": [
     "person"
@@ -4092,7 +4092,7 @@
    "id": "lx-mec-noun",
    "type": "word",
    "level": "B1",
-   "place": 508,
+   "place": 560,
    "term": "mec",
    "en": [
     "guy, bloke (UK)",
@@ -4131,7 +4131,7 @@
    "id": "lx-peur-noun",
    "type": "word",
    "level": "A1",
-   "place": 297,
+   "place": 300,
    "term": "peur",
    "en": [
     "fear"
@@ -4222,7 +4222,7 @@
    "id": "lx-changer-verb",
    "type": "word",
    "level": "A1",
-   "place": 222,
+   "place": 225,
    "term": "changer",
    "en": [
     "to change",
@@ -4255,7 +4255,7 @@
    "id": "lx-idee-noun",
    "type": "word",
    "level": "A1",
-   "place": 223,
+   "place": 226,
    "term": "idée",
    "en": [
     "idea"
@@ -4328,7 +4328,7 @@
    "id": "lx-meme-adj",
    "type": "word",
    "level": "A1",
-   "place": 269,
+   "place": 273,
    "term": "même",
    "en": [
     "same",
@@ -4407,7 +4407,7 @@
    "id": "lx-tete-noun",
    "type": "word",
    "level": "A1",
-   "place": 137,
+   "place": 110,
    "term": "tête",
    "en": [
     "head",
@@ -4430,7 +4430,7 @@
    "id": "lx-coeur-noun",
    "type": "word",
    "level": "A1",
-   "place": 332,
+   "place": 335,
    "term": "cœur",
    "en": [
     "heart",
@@ -4455,7 +4455,7 @@
    "id": "lx-assez-adv",
    "type": "word",
    "level": "A1",
-   "place": 187,
+   "place": 189,
    "term": "assez",
    "en": [
     "enough",
@@ -4491,7 +4491,7 @@
    "id": "lx-fils-noun",
    "type": "word",
    "level": "A1",
-   "place": 181,
+   "place": 183,
    "term": "fils",
    "en": [
     "son"
@@ -4518,7 +4518,7 @@
    "id": "lx-premier-adj",
    "type": "word",
    "level": "A1",
-   "place": 164,
+   "place": 165,
    "term": "premier",
    "en": [
     "first"
@@ -4554,7 +4554,7 @@
    "id": "lx-oublier-verb",
    "type": "word",
    "level": "A1",
-   "place": 189,
+   "place": 192,
    "term": "oublier",
    "en": [
     "to forget",
@@ -4644,7 +4644,7 @@
    "id": "lx-chance-noun",
    "type": "word",
    "level": "A1",
-   "place": 377,
+   "place": 379,
    "term": "chance",
    "en": [
     "luck",
@@ -4680,7 +4680,7 @@
    "id": "lx-minute-noun",
    "type": "word",
    "level": "A1",
-   "place": 185,
+   "place": 187,
    "term": "minute",
    "en": [
     "minute"
@@ -4702,7 +4702,7 @@
    "id": "lx-envoyer-verb",
    "type": "word",
    "level": "A1",
-   "place": 225,
+   "place": 228,
    "term": "envoyer",
    "en": [
     "to send",
@@ -4801,7 +4801,7 @@
    "id": "lx-mal-adv",
    "type": "word",
    "level": "A1",
-   "place": 119,
+   "place": 128,
    "term": "mal",
    "en": [
     "badly"
@@ -4857,7 +4857,7 @@
    "id": "lx-entrer-verb",
    "type": "word",
    "level": "A1",
-   "place": 226,
+   "place": 229,
    "term": "entrer",
    "en": [
     "to enter, to come in, to go in",
@@ -4894,7 +4894,7 @@
    "id": "lx-vite-adv",
    "type": "word",
    "level": "A1",
-   "place": 227,
+   "place": 230,
    "term": "vite",
    "en": [
     "quickly, fast"
@@ -4964,7 +4964,7 @@
    "id": "lx-tomber-verb",
    "type": "word",
    "level": "A1",
-   "place": 271,
+   "place": 275,
    "term": "tomber",
    "en": [
     "to fall",
@@ -5061,7 +5061,7 @@
    "id": "lx-annee-noun",
    "type": "word",
    "level": "A1",
-   "place": 230,
+   "place": 233,
    "term": "année",
    "en": [
     "year (period)"
@@ -5083,7 +5083,7 @@
    "id": "lx-payer-verb",
    "type": "word",
    "level": "A1",
-   "place": 192,
+   "place": 195,
    "term": "payer",
    "en": [
     "to pay, to pay for",
@@ -5109,7 +5109,7 @@
    "id": "lx-excuser-verb",
    "type": "word",
    "level": "A1",
-   "place": 321,
+   "place": 323,
    "term": "excuser",
    "en": [
     "to excuse",
@@ -5142,7 +5142,7 @@
    "id": "lx-combien-adv",
    "type": "word",
    "level": "A1",
-   "place": 183,
+   "place": 185,
    "term": "combien",
    "en": [
     "how much, how many (with countable nouns)"
@@ -5167,7 +5167,7 @@
    "id": "lx-histoire-noun",
    "type": "word",
    "level": "A1",
-   "place": 272,
+   "place": 276,
    "term": "histoire",
    "en": [
     "story",
@@ -5194,7 +5194,7 @@
    "id": "lx-marcher-verb",
    "type": "word",
    "level": "A1",
-   "place": 193,
+   "place": 196,
    "term": "marcher",
    "en": [
     "to walk",
@@ -5282,7 +5282,7 @@
    "id": "lx-pret-adj",
    "type": "word",
    "level": "A1",
-   "place": 229,
+   "place": 232,
    "term": "prêt",
    "en": [
     "ready"
@@ -5343,7 +5343,7 @@
    "id": "lx-esperer-verb",
    "type": "word",
    "level": "A2",
-   "place": 104,
+   "place": 84,
    "term": "espérer",
    "en": [
     "to hope, to hope for"
@@ -5373,7 +5373,7 @@
    "id": "lx-montrer-verb",
    "type": "word",
    "level": "A1",
-   "place": 274,
+   "place": 278,
    "term": "montrer",
    "en": [
     "to show",
@@ -5527,7 +5527,7 @@
    "id": "lx-tard-adv",
    "type": "word",
    "level": "A1",
-   "place": 106,
+   "place": 136,
    "term": "tard",
    "en": [
     "late"
@@ -5624,7 +5624,7 @@
    "id": "lx-amour-noun",
    "type": "word",
    "level": "A1",
-   "place": 399,
+   "place": 401,
    "term": "amour",
    "en": [
     "love",
@@ -5653,7 +5653,7 @@
    "id": "lx-ouvrir-verb",
    "type": "word",
    "level": "A1",
-   "place": 140,
+   "place": 122,
    "term": "ouvrir",
    "en": [
     "to open",
@@ -5711,7 +5711,7 @@
    "id": "lx-utiliser-verb",
    "type": "word",
    "level": "A1",
-   "place": 277,
+   "place": 281,
    "term": "utiliser",
    "en": [
     "to use, to utilise"
@@ -5764,7 +5764,7 @@
    "id": "lx-rencontrer-verb",
    "type": "word",
    "level": "A1",
-   "place": 278,
+   "place": 282,
    "term": "rencontrer",
    "en": [
     "to meet",
@@ -5795,7 +5795,7 @@
    "id": "lx-porter-verb",
    "type": "word",
    "level": "A1",
-   "place": 232,
+   "place": 235,
    "term": "porter",
    "en": [
     "to carry",
@@ -5882,7 +5882,7 @@
    "id": "lx-porte-noun",
    "type": "word",
    "level": "A1",
-   "place": 139,
+   "place": 133,
    "term": "porte",
    "en": [
     "door",
@@ -5939,7 +5939,7 @@
    "id": "lx-seulement-adv",
    "type": "word",
    "level": "A1",
-   "place": 279,
+   "place": 283,
    "term": "seulement",
    "en": [
     "only"
@@ -5969,7 +5969,7 @@
    "id": "lx-bebe-noun",
    "type": "word",
    "level": "A1",
-   "place": 280,
+   "place": 284,
    "term": "bébé",
    "en": [
     "baby"
@@ -5994,7 +5994,7 @@
    "id": "lx-gagner-verb",
    "type": "word",
    "level": "A1",
-   "place": 322,
+   "place": 324,
    "term": "gagner",
    "en": [
     "to win",
@@ -6026,7 +6026,7 @@
    "id": "lx-ensemble-adv",
    "type": "word",
    "level": "A1",
-   "place": 326,
+   "place": 328,
    "term": "ensemble",
    "en": [
     "together"
@@ -6056,7 +6056,7 @@
    "id": "lx-mauvais-adj",
    "type": "word",
    "level": "A1",
-   "place": 233,
+   "place": 237,
    "term": "mauvais",
    "en": [
     "bad",
@@ -6123,7 +6123,7 @@
    "id": "lx-mois-noun",
    "type": "word",
    "level": "A1",
-   "place": 194,
+   "place": 197,
    "term": "mois",
    "en": [
     "month"
@@ -6212,7 +6212,7 @@
    "id": "lx-police-noun",
    "type": "word",
    "level": "A1",
-   "place": 378,
+   "place": 380,
    "term": "police",
    "en": [
     "police",
@@ -6388,7 +6388,7 @@
    "id": "lx-gros-adj",
    "type": "word",
    "level": "A1",
-   "place": 211,
+   "place": 214,
    "term": "gros",
    "en": [
     "big, thick, fat",
@@ -6435,7 +6435,7 @@
    "id": "lx-cote-noun",
    "type": "word",
    "level": "A1",
-   "place": 437,
+   "place": 439,
    "term": "côté",
    "en": [
     "side",
@@ -6462,7 +6462,7 @@
    "id": "lx-retrouver-verb",
    "type": "word",
    "level": "A1",
-   "place": 439,
+   "place": 441,
    "term": "retrouver",
    "en": [
     "to find (again), to get back",
@@ -6493,7 +6493,7 @@
    "id": "lx-mal-noun",
    "type": "word",
    "level": "A1",
-   "place": 388,
+   "place": 390,
    "term": "mal",
    "en": [
     "pain, ache",
@@ -6523,7 +6523,7 @@
    "id": "lx-continuer-verb",
    "type": "word",
    "level": "A1",
-   "place": 379,
+   "place": 381,
    "term": "continuer",
    "en": [
     "to continue"
@@ -6612,7 +6612,7 @@
    "id": "lx-longtemps-adv",
    "type": "word",
    "level": "A1",
-   "place": 325,
+   "place": 327,
    "term": "longtemps",
    "en": [
     "a long time, for a long time, long"
@@ -6637,7 +6637,7 @@
    "id": "lx-place-noun",
    "type": "word",
    "level": "A1",
-   "place": 283,
+   "place": 286,
    "term": "place",
    "en": [
     "seat",
@@ -6692,7 +6692,7 @@
    "id": "lx-train-noun",
    "type": "word",
    "level": "A1",
-   "place": 102,
+   "place": 135,
    "term": "train",
    "en": [
     "train",
@@ -6715,7 +6715,7 @@
    "id": "lx-retourner-verb",
    "type": "word",
    "level": "A2",
-   "place": 117,
+   "place": 82,
    "term": "retourner",
    "en": [
     "to go back, to return",
@@ -6746,7 +6746,7 @@
    "id": "lx-asseoir-verb",
    "type": "word",
    "level": "A1",
-   "place": 440,
+   "place": 442,
    "term": "asseoir",
    "en": [
     "(s'asseoir) to sit down",
@@ -6906,7 +6906,7 @@
    "id": "lx-corps-noun",
    "type": "word",
    "level": "A1",
-   "place": 448,
+   "place": 450,
    "term": "corps",
    "en": [
     "body",
@@ -6935,7 +6935,7 @@
    "id": "lx-peu-adv",
    "type": "word",
    "level": "A1",
-   "place": 494,
+   "place": 496,
    "term": "peu",
    "en": [
     "little, not much",
@@ -7027,7 +7027,7 @@
    "id": "lx-madame-noun",
    "type": "word",
    "level": "A1",
-   "place": 190,
+   "place": 193,
    "term": "madame",
    "en": [
     "Mrs, Ms, madam",
@@ -7124,7 +7124,7 @@
    "id": "lx-garcon-noun",
    "type": "word",
    "level": "A1",
-   "place": 199,
+   "place": 202,
    "term": "garçon",
    "en": [
     "boy",
@@ -7457,7 +7457,7 @@
    "id": "lx-adorer-verb",
    "type": "word",
    "level": "A1",
-   "place": 314,
+   "place": 316,
    "term": "adorer",
    "en": [
     "to love, to adore",
@@ -7492,7 +7492,7 @@
    "id": "lx-heureux-adj",
    "type": "word",
    "level": "A1",
-   "place": 338,
+   "place": 341,
    "term": "heureux",
    "en": [
     "happy, glad",
@@ -7531,7 +7531,7 @@
    "id": "lx-jeune-adj",
    "type": "word",
    "level": "A1",
-   "place": 247,
+   "place": 251,
    "term": "jeune",
    "en": [
     "young",
@@ -7587,7 +7587,7 @@
    "id": "lx-la-bas-adv",
    "type": "word",
    "level": "A1",
-   "place": 331,
+   "place": 334,
    "term": "là-bas",
    "en": [
     "there, over there",
@@ -7681,7 +7681,7 @@
    "id": "lx-repondre-verb",
    "type": "word",
    "level": "A1",
-   "place": 236,
+   "place": 240,
    "term": "répondre",
    "en": [
     "to reply, to answer (répondre à)",
@@ -7804,7 +7804,7 @@
    "id": "lx-enfin-adv",
    "type": "word",
    "level": "A1",
-   "place": 443,
+   "place": 445,
    "term": "enfin",
    "en": [
     "finally, at last",
@@ -7872,7 +7872,7 @@
    "id": "lx-mari-noun",
    "type": "word",
    "level": "A1",
-   "place": 234,
+   "place": 238,
    "term": "mari",
    "en": [
     "husband"
@@ -7907,7 +7907,7 @@
    "id": "lx-super-adj",
    "type": "word",
    "level": "A1",
-   "place": 237,
+   "place": 241,
    "term": "super",
    "en": [
     "superb, great"
@@ -7941,7 +7941,7 @@
    "id": "lx-photo-noun",
    "type": "word",
    "level": "A1",
-   "place": 284,
+   "place": 287,
    "term": "photo",
    "en": [
     "photo"
@@ -7971,7 +7971,7 @@
    "id": "lx-loin-adv",
    "type": "word",
    "level": "A1",
-   "place": 238,
+   "place": 242,
    "term": "loin",
    "en": [
     "far, distant"
@@ -8026,7 +8026,7 @@
    "id": "lx-docteur-noun",
    "type": "word",
    "level": "A1",
-   "place": 286,
+   "place": 289,
    "term": "docteur",
    "en": [
     "doctor"
@@ -8066,7 +8066,7 @@
    "id": "lx-papa-noun",
    "type": "word",
    "level": "A1",
-   "place": 248,
+   "place": 252,
    "term": "papa",
    "en": [
     "dad, daddy"
@@ -8190,7 +8190,7 @@
    "id": "lx-compter-verb",
    "type": "word",
    "level": "A1",
-   "place": 459,
+   "place": 461,
    "term": "compter",
    "en": [
     "to count",
@@ -8289,7 +8289,7 @@
    "id": "lx-bureau-noun",
    "type": "word",
    "level": "A1",
-   "place": 217,
+   "place": 220,
    "term": "bureau",
    "en": [
     "office",
@@ -8315,7 +8315,7 @@
    "id": "lx-propos-noun",
    "type": "word",
    "level": "B1",
-   "place": 509,
+   "place": 508,
    "term": "propos",
    "en": [
     "remark, words",
@@ -8399,7 +8399,7 @@
    "id": "lx-jeu-noun",
    "type": "word",
    "level": "A1",
-   "place": 381,
+   "place": 383,
    "term": "jeu",
    "en": [
     "game",
@@ -8456,7 +8456,7 @@
    "id": "lx-hier-adv",
    "type": "word",
    "level": "A1",
-   "place": 203,
+   "place": 206,
    "term": "hier",
    "en": [
     "yesterday"
@@ -8520,7 +8520,7 @@
    "id": "lx-fin-noun",
    "type": "word",
    "level": "A1",
-   "place": 496,
+   "place": 498,
    "term": "fin",
    "en": [
     "end, finish",
@@ -8652,7 +8652,7 @@
    "id": "lx-journee-noun",
    "type": "word",
    "level": "A1",
-   "place": 282,
+   "place": 175,
    "term": "journée",
    "en": [
     "day, daytime"
@@ -8725,7 +8725,7 @@
    "id": "lx-fermer-verb",
    "type": "word",
    "level": "A1",
-   "place": 141,
+   "place": 111,
    "term": "fermer",
    "en": [
     "to shut, to close",
@@ -8761,7 +8761,7 @@
    "id": "lx-genial-adj",
    "type": "word",
    "level": "A1",
-   "place": 497,
+   "place": 499,
    "term": "génial",
    "en": [
     "(informal) great, brilliant",
@@ -8803,7 +8803,7 @@
    "id": "lx-possible-adj",
    "type": "word",
    "level": "A1",
-   "place": 386,
+   "place": 388,
    "term": "possible",
    "en": [
     "possible"
@@ -8859,7 +8859,7 @@
    "id": "lx-avant-adv",
    "type": "word",
    "level": "A1",
-   "place": 292,
+   "place": 295,
    "term": "avant",
    "en": [
     "before, earlier, beforehand"
@@ -8893,7 +8893,7 @@
    "id": "lx-telephone-noun",
    "type": "word",
    "level": "A1",
-   "place": 107,
+   "place": 125,
    "term": "téléphone",
    "en": [
     "telephone, phone"
@@ -8994,7 +8994,7 @@
    "id": "lx-film-noun",
    "type": "word",
    "level": "A1",
-   "place": 341,
+   "place": 344,
    "term": "film",
    "en": [
     "film, movie"
@@ -9048,7 +9048,7 @@
    "id": "lx-monter-verb",
    "type": "word",
    "level": "A1",
-   "place": 389,
+   "place": 391,
    "term": "monter",
    "en": [
     "to go up, to climb",
@@ -9189,7 +9189,7 @@
    "id": "lx-vendre-verb",
    "type": "word",
    "level": "A1",
-   "place": 403,
+   "place": 405,
    "term": "vendre",
    "en": [
     "to sell",
@@ -9336,7 +9336,7 @@
    "id": "lx-choisir-verb",
    "type": "word",
    "level": "A1",
-   "place": 392,
+   "place": 394,
    "term": "choisir",
    "en": [
     "to choose"
@@ -9396,7 +9396,7 @@
    "id": "lx-expliquer-verb",
    "type": "word",
    "level": "A1",
-   "place": 333,
+   "place": 336,
    "term": "expliquer",
    "en": [
     "to explain"
@@ -9603,7 +9603,7 @@
    "id": "lx-parent-noun",
    "type": "word",
    "level": "A1",
-   "place": 195,
+   "place": 198,
    "term": "parent",
    "en": [
     "parent",
@@ -9665,7 +9665,7 @@
    "id": "lx-fete-noun",
    "type": "word",
    "level": "A1",
-   "place": 393,
+   "place": 395,
    "term": "fête",
    "en": [
     "party, celebration",
@@ -9709,7 +9709,7 @@
    "id": "lx-preparer-verb",
    "type": "word",
    "level": "A1",
-   "place": 334,
+   "place": 337,
    "term": "préparer",
    "en": [
     "to prepare",
@@ -9776,7 +9776,7 @@
    "id": "lx-joli-adj",
    "type": "word",
    "level": "A1",
-   "place": 288,
+   "place": 291,
    "term": "joli",
    "en": [
     "pretty, cute"
@@ -9885,7 +9885,7 @@
    "id": "lx-numero-noun",
    "type": "word",
    "level": "A1",
-   "place": 197,
+   "place": 200,
    "term": "numéro",
    "en": [
     "number",
@@ -9931,7 +9931,7 @@
    "id": "lx-prochain-adj",
    "type": "word",
    "level": "A1",
-   "place": 243,
+   "place": 247,
    "term": "prochain",
    "en": [
     "next, upcoming"
@@ -10053,7 +10053,7 @@
    "id": "lx-tourner-verb",
    "type": "word",
    "level": "A1",
-   "place": 394,
+   "place": 396,
    "term": "tourner",
    "en": [
     "to turn",
@@ -10259,7 +10259,7 @@
    "id": "lx-dehors-adv",
    "type": "word",
    "level": "A1",
-   "place": 396,
+   "place": 398,
    "term": "dehors",
    "en": [
     "outside"
@@ -10349,7 +10349,7 @@
    "id": "lx-pied-noun",
    "type": "word",
    "level": "A1",
-   "place": 362,
+   "place": 365,
    "term": "pied",
    "en": [
     "foot"
@@ -10397,7 +10397,7 @@
    "id": "lx-gentil-adj",
    "type": "word",
    "level": "A1",
-   "place": 188,
+   "place": 191,
    "term": "gentil",
    "en": [
     "kind, sweet, pleasant, amiable, nice",
@@ -10483,7 +10483,7 @@
    "id": "lx-pays-noun",
    "type": "word",
    "level": "A1",
-   "place": 242,
+   "place": 246,
    "term": "pays",
    "en": [
     "country",
@@ -10621,7 +10621,7 @@
    "id": "lx-bientot-adv",
    "type": "word",
    "level": "A1",
-   "place": 253,
+   "place": 257,
    "term": "bientôt",
    "en": [
     "soon"
@@ -10654,7 +10654,7 @@
    "id": "lx-envie-noun",
    "type": "word",
    "level": "A1",
-   "place": 446,
+   "place": 448,
    "term": "envie",
    "en": [
     "desire, urge (avoir envie de: to feel like)",
@@ -10752,7 +10752,7 @@
    "id": "lx-peine-noun",
    "type": "word",
    "level": "B1",
-   "place": 519,
+   "place": 518,
    "term": "peine",
    "en": [
     "sorrow, grief",
@@ -10783,7 +10783,7 @@
    "id": "lx-detester-verb",
    "type": "word",
    "level": "A1",
-   "place": 427,
+   "place": 429,
    "term": "détester",
    "en": [
     "to hate, to detest"
@@ -10913,7 +10913,7 @@
    "id": "lx-coucher-verb",
    "type": "word",
    "level": "A1",
-   "place": 450,
+   "place": 452,
    "term": "coucher",
    "en": [
     "to put to bed",
@@ -10949,7 +10949,7 @@
    "id": "lx-carte-noun",
    "type": "word",
    "level": "A1",
-   "place": 289,
+   "place": 292,
    "term": "carte",
    "en": [
     "card",
@@ -11080,7 +11080,7 @@
    "id": "lx-facile-adj",
    "type": "word",
    "level": "A1",
-   "place": 112,
+   "place": 115,
    "term": "facile",
    "en": [
     "easy, simple"
@@ -11125,7 +11125,7 @@
    "id": "lx-difficile-adj",
    "type": "word",
    "level": "A1",
-   "place": 115,
+   "place": 127,
    "term": "difficile",
    "en": [
     "difficult",
@@ -11168,7 +11168,7 @@
    "id": "lx-attention-noun",
    "type": "word",
    "level": "A1",
-   "place": 498,
+   "place": 500,
    "term": "attention",
    "en": [
     "attention",
@@ -11206,7 +11206,7 @@
    "id": "lx-long-adj",
    "type": "word",
    "level": "A1",
-   "place": 337,
+   "place": 340,
    "term": "long",
    "en": [
     "long"
@@ -11265,7 +11265,7 @@
    "id": "lx-presenter-verb",
    "type": "word",
    "level": "A1",
-   "place": 452,
+   "place": 454,
    "term": "présenter",
    "en": [
     "to introduce",
@@ -11293,7 +11293,7 @@
    "id": "lx-descendre-verb",
    "type": "word",
    "level": "A1",
-   "place": 453,
+   "place": 455,
    "term": "descendre",
    "en": [
     "to go down",
@@ -11332,7 +11332,7 @@
    "id": "lx-route-noun",
    "type": "word",
    "level": "A1",
-   "place": 510,
+   "place": 512,
    "term": "route",
    "en": [
     "road",
@@ -11680,7 +11680,7 @@
    "id": "lx-dollar-noun",
    "type": "word",
    "level": "A1",
-   "place": 210,
+   "place": 213,
    "term": "dollar",
    "en": [
     "dollar (in Québec, the Canadian dollar)"
@@ -11702,7 +11702,7 @@
    "id": "lx-parfois-adv",
    "type": "word",
    "level": "A1",
-   "place": 305,
+   "place": 308,
    "term": "parfois",
    "en": [
     "sometimes"
@@ -11736,7 +11736,7 @@
    "id": "lx-ensuite-adv",
    "type": "word",
    "level": "A1",
-   "place": 385,
+   "place": 387,
    "term": "ensuite",
    "en": [
     "then, next, afterwards"
@@ -11765,7 +11765,7 @@
    "id": "lx-verre-noun",
    "type": "word",
    "level": "A1",
-   "place": 246,
+   "place": 250,
    "term": "verre",
    "en": [
     "glass",
@@ -11792,7 +11792,7 @@
    "id": "lx-seconde-noun",
    "type": "word",
    "level": "A1",
-   "place": 503,
+   "place": 505,
    "term": "seconde",
    "en": [
     "second (of time)",
@@ -11874,7 +11874,7 @@
    "id": "lx-depuis-adv",
    "type": "word",
    "level": "A1",
-   "place": 548,
+   "place": 549,
    "term": "depuis",
    "en": [
     "ever since, since then"
@@ -11906,7 +11906,7 @@
    "id": "lx-d-abord-adv",
    "type": "word",
    "level": "A1",
-   "place": 445,
+   "place": 447,
    "term": "d'abord",
    "en": [
     "first, first of all",
@@ -11960,7 +11960,7 @@
    "id": "lx-reveiller-verb",
    "type": "word",
    "level": "A1",
-   "place": 500,
+   "place": 502,
    "term": "réveiller",
    "en": [
     "to wake up, to wake, to awaken",
@@ -11994,7 +11994,7 @@
    "id": "lx-different-adj",
    "type": "word",
    "level": "A1",
-   "place": 454,
+   "place": 456,
    "term": "différent",
    "en": [
     "different",
@@ -12099,7 +12099,7 @@
    "id": "lx-victime-noun",
    "type": "word",
    "level": "B1",
-   "place": 510,
+   "place": 509,
    "term": "victime",
    "en": [
     "victim"
@@ -12182,7 +12182,7 @@
    "id": "lx-preferer-verb",
    "type": "word",
    "level": "A1",
-   "place": 290,
+   "place": 293,
    "term": "préférer",
    "en": [
     "to prefer"
@@ -12249,7 +12249,7 @@
    "id": "lx-reve-noun",
    "type": "word",
    "level": "A2",
-   "place": 105,
+   "place": 73,
    "term": "rêve",
    "en": [
     "dream"
@@ -12336,7 +12336,7 @@
    "id": "lx-message-noun",
    "type": "word",
    "level": "A1",
-   "place": 397,
+   "place": 399,
    "term": "message",
    "en": [
     "message"
@@ -12506,7 +12506,7 @@
    "id": "lx-lever-verb",
    "type": "word",
    "level": "A1",
-   "place": 455,
+   "place": 457,
    "term": "lever",
    "en": [
     "to raise, to lift",
@@ -12545,7 +12545,7 @@
    "id": "lx-apres-adv",
    "type": "word",
    "level": "A1",
-   "place": 343,
+   "place": 346,
    "term": "après",
    "en": [
     "afterwards, after, then"
@@ -12661,7 +12661,7 @@
    "id": "lx-tot-adv",
    "type": "word",
    "level": "A1",
-   "place": 356,
+   "place": 359,
    "term": "tôt",
    "en": [
     "early"
@@ -12717,7 +12717,7 @@
    "id": "lx-drole-adj",
    "type": "word",
    "level": "A1",
-   "place": 444,
+   "place": 446,
    "term": "drôle",
    "en": [
     "funny, amusing",
@@ -12762,7 +12762,7 @@
    "id": "lx-visage-noun",
    "type": "word",
    "level": "A1",
-   "place": 555,
+   "place": 556,
    "term": "visage",
    "en": [
     "face"
@@ -12895,7 +12895,7 @@
    "id": "lx-salle-noun",
    "type": "word",
    "level": "A1",
-   "place": 451,
+   "place": 453,
    "term": "salle",
    "en": [
     "room",
@@ -13008,7 +13008,7 @@
    "id": "lx-hopital-noun",
    "type": "word",
    "level": "A1",
-   "place": 339,
+   "place": 342,
    "term": "hôpital",
    "en": [
     "hospital"
@@ -13131,7 +13131,7 @@
    "id": "lx-cher-adj",
    "type": "word",
    "level": "A1",
-   "place": 224,
+   "place": 227,
    "term": "cher",
    "en": [
     "expensive, costly",
@@ -13331,7 +13331,7 @@
    "id": "lx-sac-noun",
    "type": "word",
    "level": "A1",
-   "place": 291,
+   "place": 294,
    "term": "sac",
    "en": [
     "bag"
@@ -13386,7 +13386,7 @@
    "id": "lx-soiree-noun",
    "type": "word",
    "level": "A1",
-   "place": 370,
+   "place": 236,
    "term": "soirée",
    "en": [
     "evening",
@@ -13414,7 +13414,7 @@
    "id": "lx-simple-adj",
    "type": "word",
    "level": "A1",
-   "place": 457,
+   "place": 459,
    "term": "simple",
    "en": [
     "simple",
@@ -13527,7 +13527,7 @@
    "id": "lx-cours-noun",
    "type": "word",
    "level": "A1",
-   "place": 219,
+   "place": 222,
    "term": "cours",
    "en": [
     "class, lesson",
@@ -13585,7 +13585,7 @@
    "id": "lx-courir-verb",
    "type": "word",
    "level": "A1",
-   "place": 391,
+   "place": 393,
    "term": "courir",
    "en": [
     "to run",
@@ -13799,7 +13799,7 @@
    "id": "lx-chanter-verb",
    "type": "word",
    "level": "A1",
-   "place": 400,
+   "place": 402,
    "term": "chanter",
    "en": [
     "to sing",
@@ -13821,7 +13821,7 @@
    "id": "lx-maintenir-verb",
    "type": "word",
    "level": "B1",
-   "place": 512,
+   "place": 511,
    "term": "maintenir",
    "en": [
     "to maintain",
@@ -13959,7 +13959,7 @@
    "id": "lx-pouvoir-noun",
    "type": "word",
    "level": "B1",
-   "place": 560,
+   "place": 559,
    "term": "pouvoir",
    "en": [
     "power",
@@ -13983,7 +13983,7 @@
    "id": "lx-partout-adv",
    "type": "word",
    "level": "A1",
-   "place": 551,
+   "place": 552,
    "term": "partout",
    "en": [
     "everywhere"
@@ -14016,7 +14016,7 @@
    "id": "lx-bras-noun",
    "type": "word",
    "level": "A1",
-   "place": 412,
+   "place": 414,
    "term": "bras",
    "en": [
     "arm"
@@ -14038,7 +14038,7 @@
    "id": "lx-retard-noun",
    "type": "word",
    "level": "A1",
-   "place": 529,
+   "place": 530,
    "term": "retard",
    "en": [
     "delay",
@@ -14088,7 +14088,7 @@
    "id": "lx-noir-adj",
    "type": "word",
    "level": "A1",
-   "place": 145,
+   "place": 112,
    "term": "noir",
    "en": [
     "black",
@@ -14155,7 +14155,7 @@
    "id": "lx-lettre-noun",
    "type": "word",
    "level": "A1",
-   "place": 342,
+   "place": 345,
    "term": "lettre",
    "en": [
     "letter",
@@ -14310,7 +14310,7 @@
    "id": "lx-malade-adj",
    "type": "word",
    "level": "A1",
-   "place": 135,
+   "place": 132,
    "term": "malade",
    "en": [
     "ill, sick",
@@ -14345,7 +14345,7 @@
    "id": "lx-courant-noun",
    "type": "word",
    "level": "B1",
-   "place": 513,
+   "place": 512,
    "term": "courant",
    "en": [
     "current (of water, air, electricity)",
@@ -14547,7 +14547,7 @@
    "id": "lx-cle-noun",
    "type": "word",
    "level": "A1",
-   "place": 239,
+   "place": 243,
    "term": "clé",
    "en": [
     "key",
@@ -14683,7 +14683,7 @@
    "id": "lx-grave-adj",
    "type": "word",
    "level": "A2",
-   "place": 73,
+   "place": 96,
    "term": "grave",
    "en": [
     "serious",
@@ -14825,7 +14825,7 @@
    "id": "lx-cadeau-noun",
    "type": "word",
    "level": "A1",
-   "place": 458,
+   "place": 460,
    "term": "cadeau",
    "en": [
     "present, gift"
@@ -14879,7 +14879,7 @@
    "id": "lx-medecin-noun",
    "type": "word",
    "level": "A1",
-   "place": 136,
+   "place": 121,
    "term": "médecin",
    "en": [
     "doctor, physician"
@@ -14910,7 +14910,7 @@
    "id": "lx-jurer-verb",
    "type": "word",
    "level": "B1",
-   "place": 514,
+   "place": 513,
    "term": "jurer",
    "en": [
     "to swear (to promise by oath)",
@@ -14933,7 +14933,7 @@
    "id": "lx-libre-adj",
    "type": "word",
    "level": "A1",
-   "place": 504,
+   "place": 506,
    "term": "libre",
    "en": [
     "free",
@@ -15057,7 +15057,7 @@
    "id": "lx-inviter-verb",
    "type": "word",
    "level": "A1",
-   "place": 552,
+   "place": 553,
    "term": "inviter",
    "en": [
     "to invite"
@@ -15250,7 +15250,7 @@
    "id": "lx-normal-adj",
    "type": "word",
    "level": "A1",
-   "place": 554,
+   "place": 555,
    "term": "normal",
    "en": [
     "normal",
@@ -15317,7 +15317,7 @@
    "id": "lx-cheveu-noun",
    "type": "word",
    "level": "A1",
-   "place": 429,
+   "place": 431,
    "term": "cheveu",
    "en": [
     "a hair (on the head)",
@@ -15415,7 +15415,7 @@
    "id": "lx-pote-noun",
    "type": "word",
    "level": "B1",
-   "place": 516,
+   "place": 515,
    "term": "pote",
    "en": [
     "mate (UK), buddy (US)"
@@ -15565,7 +15565,7 @@
    "id": "lx-pauvre-adj",
    "type": "word",
    "level": "A1",
-   "place": 556,
+   "place": 557,
    "term": "pauvre",
    "en": [
     "poor",
@@ -15660,7 +15660,7 @@
    "id": "lx-avion-noun",
    "type": "word",
    "level": "A1",
-   "place": 268,
+   "place": 272,
    "term": "avion",
    "en": [
     "plane, aeroplane"
@@ -15682,7 +15682,7 @@
    "id": "lx-impossible-adj",
    "type": "word",
    "level": "A1",
-   "place": 507,
+   "place": 509,
    "term": "impossible",
    "en": [
     "impossible",
@@ -15740,7 +15740,7 @@
    "id": "lx-age-noun",
    "type": "word",
    "level": "A1",
-   "place": 228,
+   "place": 231,
    "term": "âge",
    "en": [
     "age"
@@ -15841,7 +15841,7 @@
    "id": "lx-prix-noun",
    "type": "word",
    "level": "A1",
-   "place": 294,
+   "place": 297,
    "term": "prix",
    "en": [
     "price",
@@ -15873,7 +15873,7 @@
    "id": "lx-bateau-noun",
    "type": "word",
    "level": "A1",
-   "place": 442,
+   "place": 444,
    "term": "bateau",
    "en": [
     "boat, ship"
@@ -16068,7 +16068,7 @@
    "id": "lx-puis-adv",
    "type": "word",
    "level": "A1",
-   "place": 603,
+   "place": 604,
    "term": "puis",
    "en": [
     "then, after, next"
@@ -16089,7 +16089,7 @@
    "id": "lx-cool-adj",
    "type": "word",
    "level": "A1",
-   "place": 550,
+   "place": 551,
    "term": "cool",
    "en": [
     "cool"
@@ -16361,7 +16361,7 @@
    "id": "lx-voyage-noun",
    "type": "word",
    "level": "A1",
-   "place": 380,
+   "place": 382,
    "term": "voyage",
    "en": [
     "trip, journey",
@@ -16554,7 +16554,7 @@
    "id": "lx-danser-verb",
    "type": "word",
    "level": "A1",
-   "place": 508,
+   "place": 510,
    "term": "danser",
    "en": [
     "to dance"
@@ -16783,7 +16783,7 @@
    "id": "lx-liste-noun",
    "type": "word",
    "level": "A1",
-   "place": 559,
+   "place": 560,
    "term": "liste",
    "en": [
     "list"
@@ -16805,7 +16805,7 @@
    "id": "lx-rendez-vous-noun",
    "type": "word",
    "level": "A1",
-   "place": 402,
+   "place": 404,
    "term": "rendez-vous",
    "en": [
     "appointment",
@@ -16839,7 +16839,7 @@
    "id": "lx-cheval-noun",
    "type": "word",
    "level": "A1",
-   "place": 607,
+   "place": 608,
    "term": "cheval",
    "en": [
     "horse",
@@ -16865,7 +16865,7 @@
    "id": "lx-mener-verb",
    "type": "word",
    "level": "B1",
-   "place": 517,
+   "place": 516,
    "term": "mener",
    "en": [
     "to lead, to take",
@@ -16897,7 +16897,7 @@
    "id": "lx-magnifique-adj",
    "type": "word",
    "level": "A1",
-   "place": 569,
+   "place": 570,
    "term": "magnifique",
    "en": [
     "magnificent, splendid, superb"
@@ -16970,7 +16970,7 @@
    "id": "lx-hotel-noun",
    "type": "word",
    "level": "A1",
-   "place": 323,
+   "place": 325,
    "term": "hôtel",
    "en": [
     "hotel",
@@ -16993,7 +16993,7 @@
    "id": "lx-oncle-noun",
    "type": "word",
    "level": "A1",
-   "place": 404,
+   "place": 406,
    "term": "oncle",
    "en": [
     "uncle"
@@ -17110,7 +17110,7 @@
    "id": "lx-sympa-adj",
    "type": "word",
    "level": "A1",
-   "place": 441,
+   "place": 443,
    "term": "sympa",
    "en": [
     "nice, likeable",
@@ -17203,7 +17203,7 @@
    "id": "lx-eviter-verb",
    "type": "word",
    "level": "A2",
-   "place": 79,
+   "place": 77,
    "term": "éviter",
    "en": [
     "to avoid",
@@ -17369,7 +17369,7 @@
    "id": "lx-est-noun",
    "type": "word",
    "level": "A1",
-   "place": 570,
+   "place": 571,
    "term": "est",
    "en": [
     "east"
@@ -17454,7 +17454,7 @@
    "id": "lx-dangereux-adj",
    "type": "word",
    "level": "A2",
-   "place": 78,
+   "place": 88,
    "term": "dangereux",
    "en": [
     "dangerous"
@@ -17487,7 +17487,7 @@
    "id": "lx-inspecteur-noun",
    "type": "word",
    "level": "B1",
-   "place": 1901,
+   "place": 1900,
    "term": "inspecteur",
    "en": [
     "inspector"
@@ -17512,7 +17512,7 @@
    "id": "lx-dos-noun",
    "type": "word",
    "level": "A1",
-   "place": 502,
+   "place": 504,
    "term": "dos",
    "en": [
     "back (of a person)",
@@ -17576,7 +17576,7 @@
    "id": "lx-chanson-noun",
    "type": "word",
    "level": "A1",
-   "place": 561,
+   "place": 562,
    "term": "chanson",
    "en": [
     "song"
@@ -17680,7 +17680,7 @@
    "id": "lx-fort-adj",
    "type": "word",
    "level": "A1",
-   "place": 405,
+   "place": 407,
    "term": "fort",
    "en": [
     "strong, powerful",
@@ -17753,7 +17753,7 @@
    "id": "lx-blanc-adj",
    "type": "word",
    "level": "A1",
-   "place": 250,
+   "place": 254,
    "term": "blanc",
    "en": [
     "white",
@@ -17894,7 +17894,7 @@
    "id": "lx-journal-noun",
    "type": "word",
    "level": "A1",
-   "place": 462,
+   "place": 464,
    "term": "journal",
    "en": [
     "newspaper",
@@ -18388,7 +18388,7 @@
    "id": "lx-faim-noun",
    "type": "word",
    "level": "A1",
-   "place": 196,
+   "place": 199,
    "term": "faim",
    "en": [
     "hunger"
@@ -18495,7 +18495,7 @@
    "id": "lx-papier-noun",
    "type": "word",
    "level": "A1",
-   "place": 506,
+   "place": 508,
    "term": "papier",
    "en": [
     "paper",
@@ -18549,7 +18549,7 @@
    "id": "lx-rire-verb",
    "type": "word",
    "level": "A1",
-   "place": 562,
+   "place": 563,
    "term": "rire",
    "en": [
     "to laugh"
@@ -18585,7 +18585,7 @@
    "id": "lx-coin-noun",
    "type": "word",
    "level": "A1",
-   "place": 520,
+   "place": 522,
    "term": "coin",
    "en": [
     "corner",
@@ -18778,7 +18778,7 @@
    "id": "lx-boite-noun",
    "type": "word",
    "level": "A1",
-   "place": 514,
+   "place": 516,
    "term": "boîte",
    "en": [
     "box",
@@ -18889,7 +18889,7 @@
    "id": "lx-jambe-noun",
    "type": "word",
    "level": "A1",
-   "place": 468,
+   "place": 470,
    "term": "jambe",
    "en": [
     "leg"
@@ -19001,7 +19001,7 @@
    "id": "lx-tenter-verb",
    "type": "word",
    "level": "B1",
-   "place": 106,
+   "place": 107,
    "term": "tenter",
    "en": [
     "to attempt, to try",
@@ -19133,7 +19133,7 @@
    "id": "lx-ame-noun",
    "type": "word",
    "level": "B1",
-   "place": 1900,
+   "place": 1899,
    "term": "âme",
    "en": [
     "soul"
@@ -19155,7 +19155,7 @@
    "id": "lx-gosse-noun",
    "type": "word",
    "level": "B1",
-   "place": 539,
+   "place": 538,
    "term": "gosse",
    "en": [
     "kid"
@@ -19226,7 +19226,7 @@
    "id": "lx-diriger-verb",
    "type": "word",
    "level": "B1",
-   "place": 523,
+   "place": 522,
    "term": "diriger",
    "en": [
     "to run, to direct, to supervise",
@@ -19497,7 +19497,7 @@
    "id": "lx-marche-noun",
    "type": "word",
    "level": "A1",
-   "place": 345,
+   "place": 348,
    "term": "marché",
    "en": [
     "market",
@@ -19622,7 +19622,7 @@
    "id": "lx-froid-adj",
    "type": "word",
    "level": "A1",
-   "place": 128,
+   "place": 119,
    "term": "froid",
    "en": [
     "cold (temperature)",
@@ -19833,7 +19833,7 @@
    "id": "lx-drogue-noun",
    "type": "word",
    "level": "B1",
-   "place": 521,
+   "place": 520,
    "term": "drogue",
    "en": [
     "drug"
@@ -19894,7 +19894,7 @@
    "id": "lx-mur-noun",
    "type": "word",
    "level": "A1",
-   "place": 560,
+   "place": 561,
    "term": "mur",
    "en": [
     "wall"
@@ -20038,7 +20038,7 @@
    "id": "lx-anniversaire-noun",
    "type": "word",
    "level": "A1",
-   "place": 295,
+   "place": 298,
    "term": "anniversaire",
    "en": [
     "birthday",
@@ -20192,7 +20192,7 @@
    "id": "lx-bar-noun",
    "type": "word",
    "level": "A1",
-   "place": 563,
+   "place": 564,
    "term": "bar",
    "en": [
     "bar",
@@ -20252,7 +20252,7 @@
    "id": "lx-diner-noun",
    "type": "word",
    "level": "A1",
-   "place": 220,
+   "place": 223,
    "term": "dîner",
    "en": [
     "(France) dinner, evening meal",
@@ -20309,7 +20309,7 @@
    "id": "lx-traverser-verb",
    "type": "word",
    "level": "A1",
-   "place": 465,
+   "place": 467,
    "term": "traverser",
    "en": [
     "to cross, to go across"
@@ -20334,7 +20334,7 @@
    "id": "lx-triste-adj",
    "type": "word",
    "level": "A1",
-   "place": 367,
+   "place": 370,
    "term": "triste",
    "en": [
     "sad"
@@ -20455,7 +20455,7 @@
    "id": "lx-rouge-adj",
    "type": "word",
    "level": "A1",
-   "place": 142,
+   "place": 145,
    "term": "rouge",
    "en": [
     "red",
@@ -20479,7 +20479,7 @@
    "id": "lx-blague-noun",
    "type": "word",
    "level": "A2",
-   "place": 83,
+   "place": 80,
    "term": "blague",
    "en": [
     "joke",
@@ -20724,7 +20724,7 @@
    "id": "lx-operation-noun",
    "type": "word",
    "level": "B1",
-   "place": 518,
+   "place": 517,
    "term": "opération",
    "en": [
     "operation"
@@ -21025,7 +21025,7 @@
    "id": "lx-plaisanter-verb",
    "type": "word",
    "level": "A2",
-   "place": 82,
+   "place": 91,
    "term": "plaisanter",
    "en": [
     "to joke (make a joke)"
@@ -21221,7 +21221,7 @@
    "id": "lx-projet-noun",
    "type": "word",
    "level": "A1",
-   "place": 605,
+   "place": 606,
    "term": "projet",
    "en": [
     "project",
@@ -21281,7 +21281,7 @@
    "id": "lx-soleil-noun",
    "type": "word",
    "level": "A1",
-   "place": 130,
+   "place": 142,
    "term": "soleil",
    "en": [
     "sun",
@@ -21309,7 +21309,7 @@
    "id": "lx-liberer-verb",
    "type": "word",
    "level": "B1",
-   "place": 522,
+   "place": 521,
    "term": "libérer",
    "en": [
     "to liberate, to set free, to release from captivity",
@@ -21556,7 +21556,7 @@
    "id": "lx-appartement-noun",
    "type": "word",
    "level": "A1",
-   "place": 251,
+   "place": 255,
    "term": "appartement",
    "en": [
     "flat (UK), apartment"
@@ -21671,7 +21671,7 @@
    "id": "lx-naitre-verb",
    "type": "word",
    "level": "A1",
-   "place": 515,
+   "place": 517,
    "term": "naître",
    "en": [
     "to be born"
@@ -21724,7 +21724,7 @@
    "id": "lx-biere-noun",
    "type": "word",
    "level": "A1",
-   "place": 464,
+   "place": 466,
    "term": "bière",
    "en": [
     "beer"
@@ -21772,7 +21772,7 @@
    "id": "lx-doigt-noun",
    "type": "word",
    "level": "A1",
-   "place": 519,
+   "place": 521,
    "term": "doigt",
    "en": [
     "finger",
@@ -21799,7 +21799,7 @@
    "id": "lx-intelligent-adj",
    "type": "word",
    "level": "A1",
-   "place": 516,
+   "place": 518,
    "term": "intelligent",
    "en": [
     "intelligent"
@@ -21841,7 +21841,7 @@
    "id": "lx-tele-noun",
    "type": "word",
    "level": "A1",
-   "place": 329,
+   "place": 332,
    "term": "télé",
    "en": [
     "TV, telly (UK)"
@@ -22002,7 +22002,7 @@
    "id": "lx-ciel-noun",
    "type": "word",
    "level": "A1",
-   "place": 495,
+   "place": 497,
    "term": "ciel",
    "en": [
     "sky",
@@ -22089,7 +22089,7 @@
    "id": "lx-animal-noun",
    "type": "word",
    "level": "A1",
-   "place": 348,
+   "place": 351,
    "term": "animal",
    "en": [
     "animal"
@@ -22121,7 +22121,7 @@
    "id": "lx-excellent-adj",
    "type": "word",
    "level": "A1",
-   "place": 590,
+   "place": 591,
    "term": "excellent",
    "en": [
     "excellent, splendid"
@@ -22149,7 +22149,7 @@
    "id": "lx-bruit-noun",
    "type": "word",
    "level": "A2",
-   "place": 89,
+   "place": 108,
    "term": "bruit",
    "en": [
     "noise, sound",
@@ -22183,7 +22183,7 @@
    "id": "lx-risque-noun",
    "type": "word",
    "level": "A2",
-   "place": 80,
+   "place": 113,
    "term": "risque",
    "en": [
     "risk"
@@ -22423,7 +22423,7 @@
    "id": "lx-pres-adv",
    "type": "word",
    "level": "A1",
-   "place": 406,
+   "place": 408,
    "term": "près",
    "en": [
     "near, close by",
@@ -22961,7 +22961,7 @@
    "id": "lx-cuisine-noun",
    "type": "word",
    "level": "A1",
-   "place": 270,
+   "place": 274,
    "term": "cuisine",
    "en": [
     "kitchen",
@@ -23025,7 +23025,7 @@
    "id": "lx-fenetre-noun",
    "type": "word",
    "level": "A1",
-   "place": 293,
+   "place": 296,
    "term": "fenêtre",
    "en": [
     "window"
@@ -23047,7 +23047,7 @@
    "id": "lx-bouche-noun",
    "type": "word",
    "level": "A1",
-   "place": 541,
+   "place": 542,
    "term": "bouche",
    "en": [
     "mouth"
@@ -23171,7 +23171,7 @@
    "id": "lx-banque-noun",
    "type": "word",
    "level": "A1",
-   "place": 350,
+   "place": 353,
    "term": "banque",
    "en": [
     "bank"
@@ -23219,7 +23219,7 @@
    "id": "lx-nettoyer-verb",
    "type": "word",
    "level": "A1",
-   "place": 470,
+   "place": 472,
    "term": "nettoyer",
    "en": [
     "to clean, to wipe clean"
@@ -23391,7 +23391,7 @@
    "id": "lx-americain-adj",
    "type": "word",
    "level": "A1",
-   "place": 466,
+   "place": 468,
    "term": "américain",
    "en": [
     "American"
@@ -23455,7 +23455,7 @@
    "id": "lx-parfait-adj",
    "type": "word",
    "level": "A1",
-   "place": 606,
+   "place": 607,
    "term": "parfait",
    "en": [
     "perfect (exactly right)"
@@ -23609,7 +23609,7 @@
    "id": "lx-fleur-noun",
    "type": "word",
    "level": "A1",
-   "place": 511,
+   "place": 513,
    "term": "fleur",
    "en": [
     "flower, blossom"
@@ -23635,7 +23635,7 @@
    "id": "lx-fuir-verb",
    "type": "word",
    "level": "B1",
-   "place": 526,
+   "place": 525,
    "term": "fuir",
    "en": [
     "to flee, to run away",
@@ -23670,7 +23670,7 @@
    "id": "lx-poursuivre-verb",
    "type": "word",
    "level": "B1",
-   "place": 527,
+   "place": 526,
    "term": "poursuivre",
    "en": [
     "to chase, to pursue",
@@ -23698,7 +23698,7 @@
    "id": "lx-copain-noun",
    "type": "word",
    "level": "A1",
-   "place": 335,
+   "place": 338,
    "term": "copain",
    "en": [
     "friend, chum, mate (UK), pal, buddy"
@@ -23760,7 +23760,7 @@
    "id": "lx-chaud-adj",
    "type": "word",
    "level": "A1",
-   "place": 129,
+   "place": 108,
    "term": "chaud",
    "en": [
     "warm, hot",
@@ -23803,7 +23803,7 @@
    "id": "lx-position-noun",
    "type": "word",
    "level": "B1",
-   "place": 528,
+   "place": 527,
    "term": "position",
    "en": [
     "position"
@@ -24000,7 +24000,7 @@
    "id": "lx-derriere-adv",
    "type": "word",
    "level": "A1",
-   "place": 564,
+   "place": 565,
    "term": "derrière",
    "en": [
     "behind"
@@ -24083,7 +24083,7 @@
    "id": "lx-bain-noun",
    "type": "word",
    "level": "A1",
-   "place": 575,
+   "place": 576,
    "term": "bain",
    "en": [
     "bath"
@@ -24109,7 +24109,7 @@
    "id": "lx-impliquer-verb",
    "type": "word",
    "level": "B1",
-   "place": 530,
+   "place": 529,
    "term": "impliquer",
    "en": [
     "to involve",
@@ -24248,7 +24248,7 @@
    "id": "lx-arriere-noun",
    "type": "word",
    "level": "B1",
-   "place": 532,
+   "place": 531,
    "term": "arrière",
    "en": [
     "back, rear",
@@ -24340,7 +24340,7 @@
    "id": "lx-toilette-noun",
    "type": "word",
    "level": "A1",
-   "place": 198,
+   "place": 201,
    "term": "toilettes",
    "en": [
     "toilet, restroom"
@@ -24453,7 +24453,7 @@
    "id": "lx-exemple-noun",
    "type": "word",
    "level": "A1",
-   "place": 328,
+   "place": 331,
    "term": "exemple",
    "en": [
     "example"
@@ -24503,7 +24503,7 @@
    "id": "lx-interessant-adj",
    "type": "word",
    "level": "A1",
-   "place": 475,
+   "place": 477,
    "term": "intéressant",
    "en": [
     "interesting"
@@ -24536,7 +24536,7 @@
    "id": "lx-vin-noun",
    "type": "word",
    "level": "A1",
-   "place": 352,
+   "place": 355,
    "term": "vin",
    "en": [
     "wine"
@@ -24706,7 +24706,7 @@
    "id": "lx-laisse-noun",
    "type": "word",
    "level": "B1",
-   "place": 1894,
+   "place": 1893,
    "term": "laisse",
    "en": [
     "leash, lead (UK)"
@@ -24813,7 +24813,7 @@
    "id": "lx-ennui-noun",
    "type": "word",
    "level": "B1",
-   "place": 544,
+   "place": 543,
    "term": "ennui",
    "en": [
     "boredom",
@@ -24944,7 +24944,7 @@
    "id": "lx-centre-noun",
    "type": "word",
    "level": "A1",
-   "place": 534,
+   "place": 535,
    "term": "centre",
    "en": [
     "centre"
@@ -25143,7 +25143,7 @@
    "id": "lx-adresse-noun",
    "type": "word",
    "level": "A1",
-   "place": 299,
+   "place": 302,
    "term": "adresse",
    "en": [
     "address",
@@ -25201,7 +25201,7 @@
    "id": "lx-douleur-noun",
    "type": "word",
    "level": "A2",
-   "place": 72,
+   "place": 107,
    "term": "douleur",
    "en": [
     "pain",
@@ -25301,7 +25301,7 @@
    "id": "lx-ordinateur-noun",
    "type": "word",
    "level": "A1",
-   "place": 273,
+   "place": 277,
    "term": "ordinateur",
    "en": [
     "computer"
@@ -25449,7 +25449,7 @@
    "id": "lx-mer-noun",
    "type": "word",
    "level": "A1",
-   "place": 469,
+   "place": 471,
    "term": "mer",
    "en": [
     "sea"
@@ -25471,7 +25471,7 @@
    "id": "lx-briser-verb",
    "type": "word",
    "level": "B1",
-   "place": 553,
+   "place": 552,
    "term": "briser",
    "en": [
     "to break, to smash",
@@ -25538,7 +25538,7 @@
    "id": "lx-bande-noun",
    "type": "word",
    "level": "B1",
-   "place": 534,
+   "place": 533,
    "term": "bande",
    "en": [
     "gang, group (of friends)",
@@ -25624,7 +25624,7 @@
    "id": "lx-chaussure-noun",
    "type": "word",
    "level": "A1",
-   "place": 300,
+   "place": 303,
    "term": "chaussure",
    "en": [
     "shoe"
@@ -25748,7 +25748,7 @@
    "id": "lx-couter-verb",
    "type": "word",
    "level": "A1",
-   "place": 244,
+   "place": 248,
    "term": "coûter",
    "en": [
     "to cost"
@@ -25883,7 +25883,7 @@
    "id": "lx-environ-adv",
    "type": "word",
    "level": "A2",
-   "place": 96,
+   "place": 78,
    "term": "environ",
    "en": [
     "about, close to, around"
@@ -25944,7 +25944,7 @@
    "id": "lx-etudier-verb",
    "type": "word",
    "level": "A1",
-   "place": 240,
+   "place": 244,
    "term": "étudier",
    "en": [
     "to study"
@@ -26017,7 +26017,7 @@
    "id": "lx-dent-noun",
    "type": "word",
    "level": "A1",
-   "place": 565,
+   "place": 566,
    "term": "dent",
    "en": [
     "tooth",
@@ -26062,7 +26062,7 @@
    "id": "lx-nez-noun",
    "type": "word",
    "level": "A1",
-   "place": 482,
+   "place": 484,
    "term": "nez",
    "en": [
     "nose"
@@ -26196,7 +26196,7 @@
    "id": "lx-fou-noun",
    "type": "word",
    "level": "A2",
-   "place": 1389,
+   "place": 1388,
    "term": "fou",
    "en": [
     "madman, madwoman",
@@ -26266,7 +26266,7 @@
    "id": "lx-vetement-noun",
    "type": "word",
    "level": "A1",
-   "place": 336,
+   "place": 339,
    "term": "vêtement",
    "en": [
     "garment, item of clothing",
@@ -26369,7 +26369,7 @@
    "id": "lx-diner-verb",
    "type": "word",
    "level": "A1",
-   "place": 281,
+   "place": 285,
    "term": "dîner",
    "en": [
     "(France) to have dinner, to dine",
@@ -26402,7 +26402,7 @@
    "id": "lx-couleur-noun",
    "type": "word",
    "level": "A1",
-   "place": 302,
+   "place": 305,
    "term": "couleur",
    "en": [
     "colour",
@@ -26447,7 +26447,7 @@
    "id": "lx-arbre-noun",
    "type": "word",
    "level": "A1",
-   "place": 536,
+   "place": 537,
    "term": "arbre",
    "en": [
     "tree"
@@ -26576,7 +26576,7 @@
    "id": "lx-riche-adj",
    "type": "word",
    "level": "A1",
-   "place": 609,
+   "place": 610,
    "term": "riche",
    "en": [
     "rich, wealthy",
@@ -26611,7 +26611,7 @@
    "id": "lx-dingue-adj",
    "type": "word",
    "level": "B1",
-   "place": 536,
+   "place": 535,
    "term": "dingue",
    "en": [
     "mad, crazy, nuts",
@@ -26901,7 +26901,7 @@
    "id": "lx-the-noun",
    "type": "word",
    "level": "A1",
-   "place": 126,
+   "place": 141,
    "term": "thé",
    "en": [
     "tea"
@@ -26963,7 +26963,7 @@
    "id": "lx-ete-noun",
    "type": "word",
    "level": "A1",
-   "place": 132,
+   "place": 120,
    "term": "été",
    "en": [
     "summer"
@@ -26997,7 +26997,7 @@
    "id": "lx-rapide-adj",
    "type": "word",
    "level": "A1",
-   "place": 460,
+   "place": 462,
    "term": "rapide",
    "en": [
     "fast, quick, rapid"
@@ -27027,7 +27027,7 @@
    "id": "lx-proces-noun",
    "type": "word",
    "level": "B1",
-   "place": 1908,
+   "place": 1907,
    "term": "procès",
    "en": [
     "trial",
@@ -27148,7 +27148,7 @@
    "id": "lx-tas-noun",
    "type": "word",
    "level": "B1",
-   "place": 538,
+   "place": 537,
    "term": "tas",
    "en": [
     "heap, pile",
@@ -27211,7 +27211,7 @@
    "id": "lx-billet-noun",
    "type": "word",
    "level": "A1",
-   "place": 303,
+   "place": 306,
    "term": "billet",
    "en": [
     "ticket",
@@ -27267,7 +27267,7 @@
    "id": "lx-tante-noun",
    "type": "word",
    "level": "A1",
-   "place": 471,
+   "place": 473,
    "term": "tante",
    "en": [
     "aunt"
@@ -27338,7 +27338,7 @@
    "id": "lx-poisson-noun",
    "type": "word",
    "level": "A1",
-   "place": 123,
+   "place": 129,
    "term": "poisson",
    "en": [
     "fish"
@@ -27414,7 +27414,7 @@
    "id": "lx-oreille-noun",
    "type": "word",
    "level": "A1",
-   "place": 584,
+   "place": 585,
    "term": "oreille",
    "en": [
     "ear"
@@ -27482,7 +27482,7 @@
    "id": "lx-grand-mere-noun",
    "type": "word",
    "level": "A1",
-   "place": 306,
+   "place": 309,
    "term": "grand-mère",
    "en": [
     "grandmother"
@@ -27715,7 +27715,7 @@
    "id": "lx-glace-noun",
    "type": "word",
    "level": "A1",
-   "place": 330,
+   "place": 333,
    "term": "glace",
    "en": [
     "(France) ice cream",
@@ -27851,7 +27851,7 @@
    "id": "lx-avouer-verb",
    "type": "word",
    "level": "B1",
-   "place": 97,
+   "place": 115,
    "term": "avouer",
    "en": [
     "to admit, to confess"
@@ -27902,7 +27902,7 @@
    "id": "lx-village-noun",
    "type": "word",
    "level": "A1",
-   "place": 573,
+   "place": 574,
    "term": "village",
    "en": [
     "village"
@@ -28074,7 +28074,7 @@
    "id": "lx-bleu-adj",
    "type": "word",
    "level": "A1",
-   "place": 143,
+   "place": 134,
    "term": "bleu",
    "en": [
     "blue",
@@ -28099,7 +28099,7 @@
    "id": "lx-fric-noun",
    "type": "word",
    "level": "B1",
-   "place": 511,
+   "place": 510,
    "term": "fric",
    "en": [
     "dough, dosh (UK), bread (money)"
@@ -28378,7 +28378,7 @@
    "id": "lx-oiseau-noun",
    "type": "word",
    "level": "A1",
-   "place": 474,
+   "place": 476,
    "term": "oiseau",
    "en": [
     "bird"
@@ -28471,7 +28471,7 @@
    "id": "lx-couteau-noun",
    "type": "word",
    "level": "A1",
-   "place": 353,
+   "place": 356,
    "term": "couteau",
    "en": [
     "knife"
@@ -28651,7 +28651,7 @@
    "id": "lx-piste-noun",
    "type": "word",
    "level": "B1",
-   "place": 540,
+   "place": 539,
    "term": "piste",
    "en": [
     "track, trail (piste cyclable: cycle path)",
@@ -28823,7 +28823,7 @@
    "id": "lx-dejeuner-noun",
    "type": "word",
    "level": "A1",
-   "place": 241,
+   "place": 245,
    "term": "déjeuner",
    "en": [
     "(France) lunch",
@@ -28910,7 +28910,7 @@
    "id": "lx-fil-noun",
    "type": "word",
    "level": "B1",
-   "place": 541,
+   "place": 540,
    "term": "fil",
    "en": [
     "yarn, thread, wire",
@@ -28940,7 +28940,7 @@
    "id": "lx-eloigner-verb",
    "type": "word",
    "level": "B1",
-   "place": 542,
+   "place": 541,
    "term": "éloigner",
    "en": [
     "to move away, to take away",
@@ -29150,7 +29150,7 @@
    "id": "lx-gauche-noun",
    "type": "word",
    "level": "A1",
-   "place": 235,
+   "place": 239,
    "term": "gauche",
    "en": [
     "left, left-hand side",
@@ -29445,7 +29445,7 @@
    "id": "lx-vacance-noun",
    "type": "word",
    "level": "A1",
-   "place": 349,
+   "place": 352,
    "term": "vacances",
    "en": [
     "holidays (UK), vacation (US)"
@@ -29493,7 +29493,7 @@
    "id": "lx-sexy-adj",
    "type": "word",
    "level": "A2",
-   "place": 1391,
+   "place": 1390,
    "term": "sexy",
    "en": [
     "sexy"
@@ -29541,7 +29541,7 @@
    "id": "lx-plaindre-verb",
    "type": "word",
    "level": "B1",
-   "place": 101,
+   "place": 116,
    "term": "plaindre",
    "en": [
     "to pity, to feel sorry for",
@@ -29599,7 +29599,7 @@
    "id": "lx-vent-noun",
    "type": "word",
    "level": "A1",
-   "place": 438,
+   "place": 440,
    "term": "vent",
    "en": [
     "wind",
@@ -29703,7 +29703,7 @@
    "id": "lx-bouteille-noun",
    "type": "word",
    "level": "A1",
-   "place": 304,
+   "place": 307,
    "term": "bouteille",
    "en": [
     "bottle"
@@ -29960,7 +29960,7 @@
    "id": "lx-calme-adj",
    "type": "word",
    "level": "A1",
-   "place": 585,
+   "place": 586,
    "term": "calme",
    "en": [
     "calm",
@@ -30196,7 +30196,7 @@
    "id": "lx-cousin-noun",
    "type": "word",
    "level": "A1",
-   "place": 571,
+   "place": 572,
    "term": "cousin",
    "en": [
     "cousin"
@@ -30244,7 +30244,7 @@
    "id": "lx-gateau-noun",
    "type": "word",
    "level": "A1",
-   "place": 276,
+   "place": 280,
    "term": "gâteau",
    "en": [
     "cake"
@@ -30266,7 +30266,7 @@
    "id": "lx-menacer-verb",
    "type": "word",
    "level": "B1",
-   "place": 545,
+   "place": 544,
    "term": "menacer",
    "en": [
     "to threaten",
@@ -30354,7 +30354,7 @@
    "id": "lx-enfermer-verb",
    "type": "word",
    "level": "B1",
-   "place": 546,
+   "place": 545,
    "term": "enfermer",
    "en": [
     "to lock up, to lock in, to lock away, to imprison",
@@ -30414,7 +30414,7 @@
    "id": "lx-devant-adv",
    "type": "word",
    "level": "A1",
-   "place": 610,
+   "place": 611,
    "term": "devant",
    "en": [
     "in front, at the front"
@@ -30468,7 +30468,7 @@
    "id": "lx-etage-noun",
    "type": "word",
    "level": "A1",
-   "place": 309,
+   "place": 312,
    "term": "étage",
    "en": [
     "floor, storey"
@@ -30529,7 +30529,7 @@
    "id": "lx-restaurant-noun",
    "type": "word",
    "level": "A1",
-   "place": 120,
+   "place": 117,
    "term": "restaurant",
    "en": [
     "restaurant"
@@ -30610,7 +30610,7 @@
    "id": "lx-lune-noun",
    "type": "word",
    "level": "A1",
-   "place": 512,
+   "place": 514,
    "term": "lune",
    "en": [
     "moon"
@@ -30654,7 +30654,7 @@
    "id": "lx-universite-noun",
    "type": "word",
    "level": "A1",
-   "place": 449,
+   "place": 451,
    "term": "université",
    "en": [
     "university"
@@ -30686,7 +30686,7 @@
    "id": "lx-entreprise-noun",
    "type": "word",
    "level": "A2",
-   "place": 102,
+   "place": 106,
    "term": "entreprise",
    "en": [
     "company, business",
@@ -30717,7 +30717,7 @@
    "id": "lx-habiller-verb",
    "type": "word",
    "level": "A1",
-   "place": 390,
+   "place": 392,
    "term": "habiller",
    "en": [
     "to dress",
@@ -30747,7 +30747,7 @@
    "id": "lx-grand-pere-noun",
    "type": "word",
    "level": "A1",
-   "place": 355,
+   "place": 358,
    "term": "grand-père",
    "en": [
     "grandfather"
@@ -30854,7 +30854,7 @@
    "id": "lx-langue-noun",
    "type": "word",
    "level": "A1",
-   "place": 346,
+   "place": 349,
    "term": "langue",
    "en": [
     "language",
@@ -31005,7 +31005,7 @@
    "id": "lx-repas-noun",
    "type": "word",
    "level": "A1",
-   "place": 121,
+   "place": 106,
    "term": "repas",
    "en": [
     "meal"
@@ -31030,7 +31030,7 @@
    "id": "lx-laver-verb",
    "type": "word",
    "level": "A1",
-   "place": 351,
+   "place": 354,
    "term": "laver",
    "en": [
     "to wash",
@@ -31142,7 +31142,7 @@
    "id": "lx-taxi-noun",
    "type": "word",
    "level": "A1",
-   "place": 366,
+   "place": 369,
    "term": "taxi",
    "en": [
     "taxi, cab"
@@ -31251,7 +31251,7 @@
    "id": "lx-ennuyer-verb",
    "type": "word",
    "level": "A2",
-   "place": 85,
+   "place": 105,
    "term": "ennuyer",
    "en": [
     "to bore",
@@ -31392,7 +31392,7 @@
    "id": "lx-etoile-noun",
    "type": "word",
    "level": "A1",
-   "place": 604,
+   "place": 605,
    "term": "étoile",
    "en": [
     "star"
@@ -31646,7 +31646,7 @@
    "id": "lx-apres-midi-noun",
    "type": "word",
    "level": "A1",
-   "place": 316,
+   "place": 318,
    "term": "après-midi",
    "en": [
     "afternoon"
@@ -31697,7 +31697,7 @@
    "id": "lx-voisin-noun",
    "type": "word",
    "level": "A1",
-   "place": 410,
+   "place": 412,
    "term": "voisin",
    "en": [
     "neighbour",
@@ -31838,7 +31838,7 @@
    "id": "lx-deuxieme-adj",
    "type": "word",
    "level": "A1",
-   "place": 285,
+   "place": 288,
    "term": "deuxième",
    "en": [
     "second"
@@ -31867,7 +31867,7 @@
    "id": "lx-ange-noun",
    "type": "word",
    "level": "A2",
-   "place": 1392,
+   "place": 1391,
    "term": "ange",
    "en": [
     "angel"
@@ -32016,7 +32016,7 @@
    "id": "lx-droite-noun",
    "type": "word",
    "level": "A1",
-   "place": 256,
+   "place": 260,
    "term": "droite",
    "en": [
     "right, right-hand side",
@@ -32140,7 +32140,7 @@
    "id": "lx-ton-noun",
    "type": "word",
    "level": "B1",
-   "place": 547,
+   "place": 546,
    "term": "ton",
    "en": [
     "tone",
@@ -32276,7 +32276,7 @@
    "id": "lx-nord-noun",
    "type": "word",
    "level": "A1",
-   "place": 597,
+   "place": 598,
    "term": "nord",
    "en": [
     "north"
@@ -32665,7 +32665,7 @@
    "id": "lx-puissant-adj",
    "type": "word",
    "level": "B1",
-   "place": 549,
+   "place": 548,
    "term": "puissant",
    "en": [
     "powerful, mighty"
@@ -32866,7 +32866,7 @@
    "id": "lx-pret-noun",
    "type": "word",
    "level": "B1",
-   "place": 548,
+   "place": 547,
    "term": "prêt",
    "en": [
     "loan (given by a lender)",
@@ -32956,7 +32956,7 @@
    "id": "lx-emporter-verb",
    "type": "word",
    "level": "A2",
-   "place": 107,
+   "place": 98,
    "term": "emporter",
    "en": [
     "to take, to take away",
@@ -33213,7 +33213,7 @@
    "id": "lx-montagne-noun",
    "type": "word",
    "level": "A1",
-   "place": 572,
+   "place": 573,
    "term": "montagne",
    "en": [
     "mountain",
@@ -33304,7 +33304,7 @@
    "id": "lx-lier-verb",
    "type": "word",
    "level": "B1",
-   "place": 550,
+   "place": 549,
    "term": "lier",
    "en": [
     "to link, to connect",
@@ -33453,7 +33453,7 @@
    "id": "lx-vert-adj",
    "type": "word",
    "level": "A1",
-   "place": 144,
+   "place": 123,
    "term": "vert",
    "en": [
     "green",
@@ -33622,7 +33622,7 @@
    "id": "lx-voyager-verb",
    "type": "word",
    "level": "A1",
-   "place": 407,
+   "place": 409,
    "term": "voyager",
    "en": [
     "to travel"
@@ -33873,7 +33873,7 @@
    "id": "lx-chapeau-noun",
    "type": "word",
    "level": "A1",
-   "place": 613,
+   "place": 614,
    "term": "chapeau",
    "en": [
     "hat"
@@ -33934,7 +33934,7 @@
    "id": "lx-poulet-noun",
    "type": "word",
    "level": "A1",
-   "place": 298,
+   "place": 301,
    "term": "poulet",
    "en": [
     "chicken"
@@ -34339,7 +34339,7 @@
    "id": "lx-menace-noun",
    "type": "word",
    "level": "B1",
-   "place": 552,
+   "place": 551,
    "term": "menace",
    "en": [
     "threat"
@@ -34847,7 +34847,7 @@
    "id": "lx-sort-noun",
    "type": "word",
    "level": "B1",
-   "place": 1871,
+   "place": 1925,
    "term": "sort",
    "en": [
     "fate, destiny, lot",
@@ -34875,7 +34875,7 @@
    "id": "lx-sourire-verb",
    "type": "word",
    "level": "A2",
-   "place": 86,
+   "place": 94,
    "term": "sourire",
    "en": [
     "to smile"
@@ -34949,7 +34949,7 @@
    "id": "lx-oeuf-noun",
    "type": "word",
    "level": "A1",
-   "place": 315,
+   "place": 317,
    "term": "œuf",
    "en": [
     "egg"
@@ -34993,7 +34993,7 @@
    "id": "lx-nommer-verb",
    "type": "word",
    "level": "B1",
-   "place": 554,
+   "place": 553,
    "term": "nommer",
    "en": [
     "to name, to call",
@@ -35120,7 +35120,7 @@
    "id": "lx-etudiant-noun",
    "type": "word",
    "level": "A1",
-   "place": 254,
+   "place": 258,
    "term": "étudiant",
    "en": [
     "student"
@@ -35150,7 +35150,7 @@
    "id": "lx-genou-noun",
    "type": "word",
    "level": "A1",
-   "place": 614,
+   "place": 615,
    "term": "genou",
    "en": [
     "knee",
@@ -35204,7 +35204,7 @@
    "id": "lx-metre-noun",
    "type": "word",
    "level": "A1",
-   "place": 518,
+   "place": 520,
    "term": "mètre",
    "en": [
     "metre"
@@ -35294,7 +35294,7 @@
    "id": "lx-lait-noun",
    "type": "word",
    "level": "A1",
-   "place": 127,
+   "place": 130,
    "term": "lait",
    "en": [
     "milk"
@@ -35513,7 +35513,7 @@
    "id": "lx-saison-noun",
    "type": "word",
    "level": "A1",
-   "place": 525,
+   "place": 526,
    "term": "saison",
    "en": [
     "season"
@@ -35581,7 +35581,7 @@
    "id": "lx-cou-noun",
    "type": "word",
    "level": "A1",
-   "place": 631,
+   "place": 632,
    "term": "cou",
    "en": [
     "neck"
@@ -35603,7 +35603,7 @@
    "id": "lx-montre-noun",
    "type": "word",
    "level": "A1",
-   "place": 615,
+   "place": 616,
    "term": "montre",
    "en": [
     "watch, wristwatch",
@@ -35626,7 +35626,7 @@
    "id": "lx-ouvert-adj",
    "type": "word",
    "level": "A1",
-   "place": 432,
+   "place": 434,
    "term": "ouvert",
    "en": [
     "open",
@@ -35758,7 +35758,7 @@
    "id": "lx-parc-noun",
    "type": "word",
    "level": "A1",
-   "place": 491,
+   "place": 493,
    "term": "parc",
    "en": [
     "park",
@@ -35851,7 +35851,7 @@
    "id": "lx-labo-noun",
    "type": "word",
    "level": "B1",
-   "place": 1887,
+   "place": 1886,
    "term": "labo",
    "en": [
     "lab (laboratory)"
@@ -36053,7 +36053,7 @@
    "id": "lx-plage-noun",
    "type": "word",
    "level": "A1",
-   "place": 359,
+   "place": 362,
    "term": "plage",
    "en": [
     "beach",
@@ -36076,7 +36076,7 @@
    "id": "lx-jardin-noun",
    "type": "word",
    "level": "A1",
-   "place": 509,
+   "place": 511,
    "term": "jardin",
    "en": [
     "garden"
@@ -36221,7 +36221,7 @@
    "id": "lx-declarer-verb",
    "type": "word",
    "level": "B1",
-   "place": 556,
+   "place": 555,
    "term": "déclarer",
    "en": [
     "to declare, to state",
@@ -36387,7 +36387,7 @@
    "id": "lx-coffre-noun",
    "type": "word",
    "level": "B1",
-   "place": 557,
+   "place": 556,
    "term": "coffre",
    "en": [
     "chest, box",
@@ -36569,7 +36569,7 @@
    "id": "lx-infirmier-noun",
    "type": "word",
    "level": "A1",
-   "place": 524,
+   "place": 525,
    "term": "infirmier",
    "en": [
     "nurse"
@@ -36690,7 +36690,7 @@
    "id": "lx-folie-noun",
    "type": "word",
    "level": "B1",
-   "place": 559,
+   "place": 558,
    "term": "folie",
    "en": [
     "madness, insanity",
@@ -36754,7 +36754,7 @@
    "id": "lx-soigner-verb",
    "type": "word",
    "level": "A2",
-   "place": 76,
+   "place": 110,
    "term": "soigner",
    "en": [
     "to treat, to nurse",
@@ -36800,7 +36800,7 @@
    "id": "lx-pantalon-noun",
    "type": "word",
    "level": "A1",
-   "place": 364,
+   "place": 367,
    "term": "pantalon",
    "en": [
     "trousers (UK), pants (US)"
@@ -37242,7 +37242,7 @@
    "id": "lx-donnee-noun",
    "type": "word",
    "level": "B1",
-   "place": 543,
+   "place": 542,
    "term": "donnée",
    "en": [
     "(les données) data",
@@ -37268,7 +37268,7 @@
    "id": "lx-cinema-noun",
    "type": "word",
    "level": "A1",
-   "place": 369,
+   "place": 372,
    "term": "cinéma",
    "en": [
     "cinema (UK), movie theater (US)",
@@ -37301,7 +37301,7 @@
    "id": "lx-date-noun",
    "type": "word",
    "level": "A1",
-   "place": 409,
+   "place": 411,
    "term": "date",
    "en": [
     "date",
@@ -37595,7 +37595,7 @@
    "id": "lx-prefere-adj",
    "type": "word",
    "level": "A1",
-   "place": 517,
+   "place": 519,
    "term": "préféré",
    "en": [
     "favourite"
@@ -37709,7 +37709,7 @@
    "id": "lx-traitement-noun",
    "type": "word",
    "level": "B1",
-   "place": 555,
+   "place": 554,
    "term": "traitement",
    "en": [
     "treatment",
@@ -37732,7 +37732,7 @@
    "id": "lx-court-adj",
    "type": "word",
    "level": "A1",
-   "place": 477,
+   "place": 479,
    "term": "court",
    "en": [
     "short"
@@ -37938,7 +37938,7 @@
    "id": "lx-samedi-noun",
    "type": "word",
    "level": "A1",
-   "place": 172,
+   "place": 173,
    "term": "samedi",
    "en": [
     "Saturday"
@@ -38099,7 +38099,7 @@
    "id": "lx-miracle-noun",
    "type": "word",
    "level": "A2",
-   "place": 1394,
+   "place": 1393,
    "term": "miracle",
    "en": [
     "miracle"
@@ -38293,7 +38293,7 @@
    "id": "lx-fesse-noun",
    "type": "word",
    "level": "B1",
-   "place": 1884,
+   "place": 1883,
    "term": "fesse",
    "en": [
     "buttock",
@@ -38507,7 +38507,7 @@
    "id": "lx-dimanche-noun",
    "type": "word",
    "level": "A1",
-   "place": 191,
+   "place": 194,
    "term": "dimanche",
    "en": [
     "Sunday"
@@ -38697,7 +38697,7 @@
    "id": "lx-louer-verb",
    "type": "word",
    "level": "A2",
-   "place": 92,
+   "place": 75,
    "term": "louer",
    "en": [
     "to rent, to hire, to lease",
@@ -38758,7 +38758,7 @@
    "id": "lx-viande-noun",
    "type": "word",
    "level": "A1",
-   "place": 347,
+   "place": 350,
    "term": "viande",
    "en": [
     "meat"
@@ -38809,7 +38809,7 @@
    "id": "lx-chaise-noun",
    "type": "word",
    "level": "A1",
-   "place": 368,
+   "place": 371,
    "term": "chaise",
    "en": [
     "chair, seat"
@@ -39085,7 +39085,7 @@
    "id": "lx-emploi-noun",
    "type": "word",
    "level": "A2",
-   "place": 100,
+   "place": 81,
    "term": "emploi",
    "en": [
     "job",
@@ -39324,7 +39324,7 @@
    "id": "lx-rencontre-noun",
    "type": "word",
    "level": "A2",
-   "place": 88,
+   "place": 72,
    "term": "rencontre",
    "en": [
     "encounter, meeting",
@@ -39369,7 +39369,7 @@
    "id": "lx-douche-noun",
    "type": "word",
    "level": "A1",
-   "place": 395,
+   "place": 397,
    "term": "douche",
    "en": [
     "shower"
@@ -39413,7 +39413,7 @@
    "id": "lx-sport-noun",
    "type": "word",
    "level": "A1",
-   "place": 363,
+   "place": 366,
    "term": "sport",
    "en": [
     "sport"
@@ -39590,7 +39590,7 @@
    "id": "lx-chasse-noun",
    "type": "word",
    "level": "B1",
-   "place": 1875,
+   "place": 1874,
    "term": "chasse",
    "en": [
     "hunt, hunting"
@@ -39697,7 +39697,7 @@
    "id": "lx-mine-noun",
    "type": "word",
    "level": "B1",
-   "place": 520,
+   "place": 519,
    "term": "mine",
    "en": [
     "look, appearance (avoir bonne mine: to look well)",
@@ -40175,7 +40175,7 @@
    "id": "lx-eleve-noun",
    "type": "word",
    "level": "A1",
-   "place": 117,
+   "place": 105,
    "term": "élève",
    "en": [
     "pupil, student"
@@ -40436,7 +40436,7 @@
    "id": "lx-salon-noun",
    "type": "word",
    "level": "A1",
-   "place": 484,
+   "place": 486,
    "term": "salon",
    "en": [
     "living room",
@@ -40724,7 +40724,7 @@
    "id": "lx-chemise-noun",
    "type": "word",
    "level": "A1",
-   "place": 413,
+   "place": 415,
    "term": "chemise",
    "en": [
     "shirt",
@@ -40820,7 +40820,7 @@
    "id": "lx-heureusement-adv",
    "type": "word",
    "level": "A2",
-   "place": 81,
+   "place": 102,
    "term": "heureusement",
    "en": [
     "luckily, fortunately",
@@ -41143,7 +41143,7 @@
    "id": "lx-blanc-noun",
    "type": "word",
    "level": "A1",
-   "place": 619,
+   "place": 620,
    "term": "blanc",
    "en": [
     "white (colour)",
@@ -41168,7 +41168,7 @@
    "id": "lx-aeroport-noun",
    "type": "word",
    "level": "A1",
-   "place": 476,
+   "place": 478,
    "term": "aéroport",
    "en": [
     "airport"
@@ -41274,7 +41274,7 @@
    "id": "lx-noeud-noun",
    "type": "word",
    "level": "B1",
-   "place": 1876,
+   "place": 1875,
    "term": "nœud",
    "en": [
     "knot",
@@ -41388,7 +41388,7 @@
    "id": "lx-veste-noun",
    "type": "word",
    "level": "A1",
-   "place": 526,
+   "place": 527,
    "term": "veste",
    "en": [
     "jacket (garment)"
@@ -42183,7 +42183,7 @@
    "id": "lx-fruit-noun",
    "type": "word",
    "level": "A1",
-   "place": 125,
+   "place": 107,
    "term": "fruit",
    "en": [
     "fruit"
@@ -42384,7 +42384,7 @@
    "id": "lx-metier-noun",
    "type": "word",
    "level": "A2",
-   "place": 101,
+   "place": 117,
    "term": "métier",
    "en": [
     "job, profession, trade",
@@ -42779,7 +42779,7 @@
    "id": "lx-demi-adj",
    "type": "word",
    "level": "A1",
-   "place": 485,
+   "place": 487,
    "term": "demi",
    "en": [
     "half"
@@ -42920,7 +42920,7 @@
    "id": "lx-depenser-verb",
    "type": "word",
    "level": "A2",
-   "place": 97,
+   "place": 114,
    "term": "dépenser",
    "en": [
     "to spend (money)"
@@ -43349,7 +43349,7 @@
    "id": "lx-tombe-noun",
    "type": "word",
    "level": "B1",
-   "place": 1895,
+   "place": 1894,
    "term": "tombe",
    "en": [
     "grave",
@@ -43422,7 +43422,7 @@
    "id": "lx-venger-verb",
    "type": "word",
    "level": "B1",
-   "place": 1878,
+   "place": 1877,
    "term": "venger",
    "en": [
     "to avenge",
@@ -43675,7 +43675,7 @@
    "id": "lx-dejeuner-verb",
    "type": "word",
    "level": "A1",
-   "place": 365,
+   "place": 368,
    "term": "déjeuner",
    "en": [
     "(France) to have lunch",
@@ -43708,7 +43708,7 @@
    "id": "lx-troisieme-adj",
    "type": "word",
    "level": "A1",
-   "place": 415,
+   "place": 417,
    "term": "troisième",
    "en": [
     "third"
@@ -43733,7 +43733,7 @@
    "id": "lx-visiter-verb",
    "type": "word",
    "level": "A1",
-   "place": 499,
+   "place": 501,
    "term": "visiter",
    "en": [
     "to visit (a place)"
@@ -43779,7 +43779,7 @@
    "id": "lx-chocolat-noun",
    "type": "word",
    "level": "A1",
-   "place": 361,
+   "place": 364,
    "term": "chocolat",
    "en": [
     "chocolate",
@@ -43834,7 +43834,7 @@
    "id": "lx-ventre-noun",
    "type": "word",
    "level": "A1",
-   "place": 595,
+   "place": 596,
    "term": "ventre",
    "en": [
     "belly, stomach"
@@ -43886,7 +43886,7 @@
    "id": "lx-zero-noun",
    "type": "word",
    "level": "A1",
-   "place": 310,
+   "place": 160,
    "term": "zéro",
    "en": [
     "zero, nought",
@@ -44174,7 +44174,7 @@
    "id": "lx-serveur-noun",
    "type": "word",
    "level": "A1",
-   "place": 501,
+   "place": 503,
    "term": "serveur",
    "en": [
     "waiter, server (US)",
@@ -44229,7 +44229,7 @@
    "id": "lx-vendredi-noun",
    "type": "word",
    "level": "A1",
-   "place": 231,
+   "place": 234,
    "term": "vendredi",
    "en": [
     "Friday"
@@ -44363,7 +44363,7 @@
    "id": "lx-telephoner-verb",
    "type": "word",
    "level": "A1",
-   "place": 574,
+   "place": 575,
    "term": "téléphoner",
    "en": [
     "to phone, to call, to ring (téléphoner à)"
@@ -44519,7 +44519,7 @@
    "id": "lx-la-dessus-adv",
    "type": "word",
    "level": "A2",
-   "place": 1395,
+   "place": 1394,
    "term": "là-dessus",
    "en": [
     "on that",
@@ -44641,7 +44641,7 @@
    "id": "lx-delicieux-adj",
    "type": "word",
    "level": "A1",
-   "place": 535,
+   "place": 536,
    "term": "délicieux",
    "en": [
     "delicious",
@@ -44750,7 +44750,7 @@
    "id": "lx-droit-adv",
    "type": "word",
    "level": "A1",
-   "place": 618,
+   "place": 619,
    "term": "droit",
    "en": [
     "straight",
@@ -44797,7 +44797,7 @@
    "id": "lx-foret-noun",
    "type": "word",
    "level": "A2",
-   "place": 116,
+   "place": 93,
    "term": "forêt",
    "en": [
     "forest"
@@ -44819,7 +44819,7 @@
    "id": "lx-pizza-noun",
    "type": "word",
    "level": "A1",
-   "place": 447,
+   "place": 449,
    "term": "pizza",
    "en": [
     "pizza"
@@ -44868,7 +44868,7 @@
    "id": "lx-cuisiner-verb",
    "type": "word",
    "level": "A1",
-   "place": 383,
+   "place": 385,
    "term": "cuisiner",
    "en": [
     "to cook (prepare food)",
@@ -44898,7 +44898,7 @@
    "id": "lx-lapin-noun",
    "type": "word",
    "level": "A1",
-   "place": 617,
+   "place": 618,
    "term": "lapin",
    "en": [
     "rabbit"
@@ -45137,7 +45137,7 @@
    "id": "lx-pomme-noun",
    "type": "word",
    "level": "A1",
-   "place": 374,
+   "place": 376,
    "term": "pomme",
    "en": [
     "apple"
@@ -45319,7 +45319,7 @@
    "id": "lx-lunette-noun",
    "type": "word",
    "level": "A1",
-   "place": 558,
+   "place": 559,
    "term": "lunettes",
    "en": [
     "glasses, spectacles"
@@ -45392,7 +45392,7 @@
    "id": "lx-lundi-noun",
    "type": "word",
    "level": "A1",
-   "place": 204,
+   "place": 207,
    "term": "lundi",
    "en": [
     "Monday"
@@ -45505,7 +45505,7 @@
    "id": "lx-creuser-verb",
    "type": "word",
    "level": "A2",
-   "place": 1397,
+   "place": 1396,
    "term": "creuser",
    "en": [
     "to dig",
@@ -45743,7 +45743,7 @@
    "id": "lx-plat-noun",
    "type": "word",
    "level": "A1",
-   "place": 461,
+   "place": 463,
    "term": "plat",
    "en": [
     "dish (of food)",
@@ -46309,7 +46309,7 @@
    "id": "lx-geste-noun",
    "type": "word",
    "level": "A2",
-   "place": 1400,
+   "place": 1399,
    "term": "geste",
    "en": [
     "gesture",
@@ -46353,7 +46353,7 @@
    "id": "lx-valise-noun",
    "type": "word",
    "level": "A1",
-   "place": 486,
+   "place": 488,
    "term": "valise",
    "en": [
     "suitcase, case",
@@ -46710,7 +46710,7 @@
    "id": "lx-hate-noun",
    "type": "word",
    "level": "A2",
-   "place": 1402,
+   "place": 1401,
    "term": "hâte",
    "en": [
     "haste, hurry",
@@ -46740,7 +46740,7 @@
    "id": "lx-humeur-noun",
    "type": "word",
    "level": "A2",
-   "place": 84,
+   "place": 116,
    "term": "humeur",
    "en": [
     "mood",
@@ -46763,7 +46763,7 @@
    "id": "lx-propriete-noun",
    "type": "word",
    "level": "A2",
-   "place": 1403,
+   "place": 1402,
    "term": "propriété",
    "en": [
     "property",
@@ -47295,7 +47295,7 @@
    "id": "lx-allonger-verb",
    "type": "word",
    "level": "A2",
-   "place": 1406,
+   "place": 1405,
    "term": "allonger",
    "en": [
     "to lengthen, to extend, to make longer",
@@ -47457,7 +47457,7 @@
    "id": "lx-uniforme-noun",
    "type": "word",
    "level": "B1",
-   "place": 1922,
+   "place": 1921,
    "term": "uniforme",
    "en": [
     "uniform"
@@ -47512,7 +47512,7 @@
    "id": "lx-choc-noun",
    "type": "word",
    "level": "A2",
-   "place": 1408,
+   "place": 1407,
    "term": "choc",
    "en": [
     "shock",
@@ -47765,7 +47765,7 @@
    "id": "lx-fromage-noun",
    "type": "word",
    "level": "A1",
-   "place": 122,
+   "place": 140,
    "term": "fromage",
    "en": [
     "cheese"
@@ -48302,7 +48302,7 @@
    "id": "lx-dette-noun",
    "type": "word",
    "level": "B1",
-   "place": 88,
+   "place": 82,
    "term": "dette",
    "en": [
     "debt"
@@ -48530,7 +48530,7 @@
    "id": "lx-minuit-noun",
    "type": "word",
    "level": "A1",
-   "place": 467,
+   "place": 469,
    "term": "minuit",
    "en": [
     "midnight"
@@ -49081,7 +49081,7 @@
    "id": "lx-marie-adj",
    "type": "word",
    "level": "A1",
-   "place": 505,
+   "place": 507,
    "term": "marié",
    "en": [
     "married"
@@ -49113,7 +49113,7 @@
    "id": "lx-nager-verb",
    "type": "word",
    "level": "A1",
-   "place": 576,
+   "place": 577,
    "term": "nager",
    "en": [
     "to swim"
@@ -49211,7 +49211,7 @@
    "id": "lx-piscine-noun",
    "type": "word",
    "level": "A1",
-   "place": 528,
+   "place": 529,
    "term": "piscine",
    "en": [
     "swimming pool"
@@ -49732,7 +49732,7 @@
    "id": "lx-manteau-noun",
    "type": "word",
    "level": "A1",
-   "place": 431,
+   "place": 433,
    "term": "manteau",
    "en": [
     "coat"
@@ -49866,7 +49866,7 @@
    "id": "lx-rock-noun",
    "type": "word",
    "level": "A2",
-   "place": 1390,
+   "place": 1389,
    "term": "rock",
    "en": [
     "rock (style of music)"
@@ -49981,7 +49981,7 @@
    "id": "lx-midi-noun",
    "type": "word",
    "level": "A1",
-   "place": 425,
+   "place": 427,
    "term": "midi",
    "en": [
     "noon, midday",
@@ -50183,7 +50183,7 @@
    "id": "lx-hurler-verb",
    "type": "word",
    "level": "B1",
-   "place": 99,
+   "place": 95,
    "term": "hurler",
    "en": [
     "to scream, to yell, to shout",
@@ -50297,7 +50297,7 @@
    "id": "lx-neige-noun",
    "type": "word",
    "level": "A1",
-   "place": 418,
+   "place": 420,
    "term": "neige",
    "en": [
     "snow"
@@ -50648,7 +50648,7 @@
    "id": "lx-occupe-adj",
    "type": "word",
    "level": "A1",
-   "place": 578,
+   "place": 579,
    "term": "occupé",
    "en": [
     "busy",
@@ -50822,7 +50822,7 @@
    "id": "lx-fatigue-adj",
    "type": "word",
    "level": "A1",
-   "place": 134,
+   "place": 143,
    "term": "fatigué",
    "en": [
     "tired"
@@ -50855,7 +50855,7 @@
    "id": "lx-promener-verb",
    "type": "word",
    "level": "A2",
-   "place": 115,
+   "place": 104,
    "term": "promener",
    "en": [
     "to walk (a dog), to take for a walk",
@@ -51108,7 +51108,7 @@
    "id": "lx-sandwich-noun",
    "type": "word",
    "level": "A1",
-   "place": 398,
+   "place": 400,
    "term": "sandwich",
    "en": [
     "sandwich"
@@ -51158,7 +51158,7 @@
    "id": "lx-dessiner-verb",
    "type": "word",
    "level": "A1",
-   "place": 621,
+   "place": 622,
    "term": "dessiner",
    "en": [
     "to draw, to sketch",
@@ -51181,7 +51181,7 @@
    "id": "lx-prenom-noun",
    "type": "word",
    "level": "A1",
-   "place": 252,
+   "place": 256,
    "term": "prénom",
    "en": [
     "first name, given name"
@@ -51212,7 +51212,7 @@
    "id": "lx-ouest-noun",
    "type": "word",
    "level": "A1",
-   "place": 636,
+   "place": 637,
    "term": "ouest",
    "en": [
     "west"
@@ -51273,7 +51273,7 @@
    "id": "lx-empreinte-noun",
    "type": "word",
    "level": "B1",
-   "place": 1917,
+   "place": 1916,
    "term": "empreinte",
    "en": [
     "print, imprint",
@@ -51501,7 +51501,7 @@
    "id": "lx-velo-noun",
    "type": "word",
    "level": "A1",
-   "place": 424,
+   "place": 426,
    "term": "vélo",
    "en": [
     "bike, bicycle, cycle",
@@ -51654,7 +51654,7 @@
    "id": "lx-salaire-noun",
    "type": "word",
    "level": "A2",
-   "place": 98,
+   "place": 103,
    "term": "salaire",
    "en": [
     "salary, wage"
@@ -51780,7 +51780,7 @@
    "id": "lx-poubelle-noun",
    "type": "word",
    "level": "A2",
-   "place": 90,
+   "place": 97,
    "term": "poubelle",
    "en": [
     "bin (UK), dustbin (UK), rubbish bin (UK), trash can (US)"
@@ -51954,7 +51954,7 @@
    "id": "lx-sucre-noun",
    "type": "word",
    "level": "A1",
-   "place": 408,
+   "place": 410,
    "term": "sucre",
    "en": [
     "sugar",
@@ -52071,7 +52071,7 @@
    "id": "lx-hiver-noun",
    "type": "word",
    "level": "A1",
-   "place": 133,
+   "place": 109,
    "term": "hiver",
    "en": [
     "winter"
@@ -52312,7 +52312,7 @@
    "id": "lx-fichu-adj",
    "type": "word",
    "level": "B1",
-   "place": 1888,
+   "place": 1887,
    "term": "fichu",
    "en": [
     "lousy, rotten, hell of a",
@@ -52391,7 +52391,7 @@
    "id": "lx-bleu-noun",
    "type": "word",
    "level": "A1",
-   "place": 632,
+   "place": 633,
    "term": "bleu",
    "en": [
     "blue",
@@ -52737,7 +52737,7 @@
    "id": "lx-gant-noun",
    "type": "word",
    "level": "A1",
-   "place": 626,
+   "place": 627,
    "term": "gant",
    "en": [
     "glove"
@@ -52907,7 +52907,7 @@
    "id": "lx-jus-noun",
    "type": "word",
    "level": "A1",
-   "place": 530,
+   "place": 531,
    "term": "jus",
    "en": [
     "juice",
@@ -52983,7 +52983,7 @@
    "id": "lx-priver-verb",
    "type": "word",
    "level": "B1",
-   "place": 1889,
+   "place": 1888,
    "term": "priver",
    "en": [
     "to deprive"
@@ -53031,7 +53031,7 @@
    "id": "lx-soupe-noun",
    "type": "word",
    "level": "A1",
-   "place": 417,
+   "place": 419,
    "term": "soupe",
    "en": [
     "soup"
@@ -53077,7 +53077,7 @@
    "id": "lx-lac-noun",
    "type": "word",
    "level": "A2",
-   "place": 111,
+   "place": 101,
    "term": "lac",
    "en": [
     "lake"
@@ -53151,7 +53151,7 @@
    "id": "lx-kilometre-noun",
    "type": "word",
    "level": "A1",
-   "place": 580,
+   "place": 581,
    "term": "kilomètre",
    "en": [
     "kilometre"
@@ -53362,7 +53362,7 @@
    "id": "lx-seance-noun",
    "type": "word",
    "level": "B1",
-   "place": 535,
+   "place": 534,
    "term": "séance",
    "en": [
     "session",
@@ -53437,7 +53437,7 @@
    "id": "lx-mardi-noun",
    "type": "word",
    "level": "A1",
-   "place": 249,
+   "place": 253,
    "term": "mardi",
    "en": [
     "Tuesday"
@@ -53623,7 +53623,7 @@
    "id": "lx-boisson-noun",
    "type": "word",
    "level": "A1",
-   "place": 581,
+   "place": 582,
    "term": "boisson",
    "en": [
     "drink"
@@ -53923,7 +53923,7 @@
    "id": "lx-executer-verb",
    "type": "word",
    "level": "B1",
-   "place": 1890,
+   "place": 1889,
    "term": "exécuter",
    "en": [
     "to carry out, to perform",
@@ -54076,7 +54076,7 @@
    "id": "lx-debarquer-verb",
    "type": "word",
    "level": "B1",
-   "place": 1873,
+   "place": 1872,
    "term": "débarquer",
    "en": [
     "to disembark, to land, to get off (Québec, informal: also to get out of a car)",
@@ -54309,8 +54309,8 @@
    "place": 1438,
    "term": "enterrement",
    "en": [
-    "burial, interment",
-    "funeral"
+    "funeral",
+    "burial, interment"
    ],
    "pos": "nom",
    "rank": 1889,
@@ -54391,7 +54391,7 @@
    "id": "lx-bouffer-verb",
    "type": "word",
    "level": "B1",
-   "place": 537,
+   "place": 536,
    "term": "bouffer",
    "en": [
     "to eat",
@@ -54660,7 +54660,7 @@
    "id": "lx-capacite-noun",
    "type": "word",
    "level": "B1",
-   "place": 111,
+   "place": 98,
    "term": "capacité",
    "en": [
     "ability, capability, skill",
@@ -54933,7 +54933,7 @@
    "id": "lx-sacrifier-verb",
    "type": "word",
    "level": "B1",
-   "place": 1892,
+   "place": 1891,
    "term": "sacrifier",
    "en": [
     "to sacrifice"
@@ -55041,7 +55041,7 @@
    "id": "lx-cage-noun",
    "type": "word",
    "level": "A2",
-   "place": 1399,
+   "place": 1398,
    "term": "cage",
    "en": [
     "cage",
@@ -55064,7 +55064,7 @@
    "id": "lx-mechant-noun",
    "type": "word",
    "level": "B1",
-   "place": 1877,
+   "place": 1876,
    "term": "méchant",
    "en": [
     "baddie, bad guy, villain",
@@ -55134,7 +55134,7 @@
    "id": "lx-affecter-verb",
    "type": "word",
    "level": "B1",
-   "place": 1893,
+   "place": 1892,
    "term": "affecter",
    "en": [
     "to affect",
@@ -55459,7 +55459,7 @@
    "id": "lx-exercice-noun",
    "type": "word",
    "level": "A1",
-   "place": 113,
+   "place": 104,
    "term": "exercice",
    "en": [
     "exercise",
@@ -55626,7 +55626,7 @@
    "id": "lx-serviette-noun",
    "type": "word",
    "level": "A1",
-   "place": 594,
+   "place": 595,
    "term": "serviette",
    "en": [
     "towel",
@@ -55770,7 +55770,7 @@
    "id": "lx-tasse-noun",
    "type": "word",
    "level": "A1",
-   "place": 583,
+   "place": 584,
    "term": "tasse",
    "en": [
     "cup",
@@ -55910,7 +55910,7 @@
    "id": "lx-cracher-verb",
    "type": "word",
    "level": "B1",
-   "place": 1896,
+   "place": 1895,
    "term": "cracher",
    "en": [
     "to spit"
@@ -55953,7 +55953,7 @@
    "id": "lx-ticket-noun",
    "type": "word",
    "level": "A1",
-   "place": 627,
+   "place": 628,
    "term": "ticket",
    "en": [
     "ticket",
@@ -56108,7 +56108,7 @@
    "id": "lx-jeudi-noun",
    "type": "word",
    "level": "A1",
-   "place": 261,
+   "place": 265,
    "term": "jeudi",
    "en": [
     "Thursday"
@@ -56285,7 +56285,7 @@
    "id": "lx-facture-noun",
    "type": "word",
    "level": "A2",
-   "place": 99,
+   "place": 92,
    "term": "facture",
    "en": [
     "bill, invoice"
@@ -56601,7 +56601,7 @@
    "id": "lx-pleuvoir-verb",
    "type": "word",
    "level": "A1",
-   "place": 538,
+   "place": 539,
    "term": "pleuvoir",
    "en": [
     "to rain"
@@ -57125,7 +57125,7 @@
    "id": "lx-bagage-noun",
    "type": "word",
    "level": "A2",
-   "place": 106,
+   "place": 109,
    "term": "bagage",
    "en": [
     "baggage, luggage"
@@ -57206,7 +57206,7 @@
    "id": "lx-dater-verb",
    "type": "word",
    "level": "B1",
-   "place": 524,
+   "place": 523,
    "term": "dater",
    "en": [
     "to date, to put a date on",
@@ -57717,7 +57717,7 @@
    "id": "lx-rose-adj",
    "type": "word",
    "level": "A1",
-   "place": 532,
+   "place": 533,
    "term": "rose",
    "en": [
     "pink"
@@ -57947,7 +57947,7 @@
    "id": "lx-ennuyeux-adj",
    "type": "word",
    "level": "A2",
-   "place": 103,
+   "place": 95,
    "term": "ennuyeux",
    "en": [
     "dull, boring, tedious, tiresome, monotonous",
@@ -58016,7 +58016,7 @@
    "id": "lx-cochon-noun",
    "type": "word",
    "level": "A1",
-   "place": 628,
+   "place": 629,
    "term": "cochon",
    "en": [
     "pig",
@@ -58365,7 +58365,7 @@
    "id": "lx-bibliotheque-noun",
    "type": "word",
    "level": "A1",
-   "place": 591,
+   "place": 592,
    "term": "bibliothèque",
    "en": [
     "library",
@@ -58975,7 +58975,7 @@
    "id": "lx-allemand-adj",
    "type": "word",
    "level": "A1",
-   "place": 553,
+   "place": 554,
    "term": "allemand",
    "en": [
     "German",
@@ -59074,7 +59074,7 @@
    "id": "lx-gare-noun",
    "type": "word",
    "level": "A1",
-   "place": 103,
+   "place": 124,
    "term": "gare",
    "en": [
     "station, train station, railway station"
@@ -59261,7 +59261,7 @@
    "id": "lx-raisonnable-adj",
    "type": "word",
    "level": "B1",
-   "place": 90,
+   "place": 103,
    "term": "raisonnable",
    "en": [
     "reasonable, sensible, fair"
@@ -59542,7 +59542,7 @@
    "id": "lx-sacrifice-noun",
    "type": "word",
    "level": "B1",
-   "place": 1903,
+   "place": 1902,
    "term": "sacrifice",
    "en": [
     "sacrifice"
@@ -59564,7 +59564,7 @@
    "id": "lx-relier-verb",
    "type": "word",
    "level": "A1",
-   "place": 382,
+   "place": 384,
    "term": "relier",
    "en": [
     "to connect, to link, to join",
@@ -59574,12 +59574,12 @@
    "rank": 2086,
    "examples": [
     {
-     "fr": "Un pont relie les deux villes.",
-     "en": "A bridge connects the two towns."
-    },
-    {
      "fr": "Reliez chaque mot à son image.",
      "en": "Connect each word to its picture."
+    },
+    {
+     "fr": "Un pont relie les deux villes.",
+     "en": "A bridge connects the two towns."
     }
    ],
    "tags": [
@@ -59691,7 +59691,7 @@
    "id": "lx-soif-noun",
    "type": "word",
    "level": "A1",
-   "place": 258,
+   "place": 262,
    "term": "soif",
    "en": [
     "thirst"
@@ -59796,7 +59796,7 @@
    "id": "lx-lentement-adv",
    "type": "word",
    "level": "A1",
-   "place": 308,
+   "place": 311,
    "term": "lentement",
    "en": [
     "slowly"
@@ -59966,7 +59966,7 @@
    "id": "lx-nuage-noun",
    "type": "word",
    "level": "A1",
-   "place": 549,
+   "place": 550,
    "term": "nuage",
    "en": [
     "cloud"
@@ -60530,7 +60530,7 @@
    "id": "lx-rose-noun",
    "type": "word",
    "level": "A1",
-   "place": 629,
+   "place": 630,
    "term": "rose",
    "en": [
     "rose"
@@ -60553,7 +60553,7 @@
    "id": "lx-musee-noun",
    "type": "word",
    "level": "A1",
-   "place": 600,
+   "place": 601,
    "term": "musée",
    "en": [
     "museum, art gallery"
@@ -61040,7 +61040,7 @@
    "id": "lx-secouer-verb",
    "type": "word",
    "level": "B1",
-   "place": 98,
+   "place": 105,
    "term": "secouer",
    "en": [
     "to shake",
@@ -61178,7 +61178,7 @@
    "id": "lx-auparavant-adv",
    "type": "word",
    "level": "B1",
-   "place": 113,
+   "place": 119,
    "term": "auparavant",
    "en": [
     "beforehand, previously"
@@ -61214,7 +61214,7 @@
    "id": "lx-royal-adj",
    "type": "word",
    "level": "B1",
-   "place": 1913,
+   "place": 1912,
    "term": "royal",
    "en": [
     "royal"
@@ -61294,7 +61294,7 @@
    "id": "lx-television-noun",
    "type": "word",
    "level": "A1",
-   "place": 533,
+   "place": 534,
    "term": "télévision",
    "en": [
     "television, TV"
@@ -61424,7 +61424,7 @@
    "id": "lx-salade-noun",
    "type": "word",
    "level": "A1",
-   "place": 426,
+   "place": 428,
    "term": "salade",
    "en": [
     "salad",
@@ -61507,7 +61507,7 @@
    "id": "lx-kilo-noun",
    "type": "word",
    "level": "A1",
-   "place": 421,
+   "place": 423,
    "term": "kilo",
    "en": [
     "kilo"
@@ -61766,7 +61766,7 @@
    "id": "lx-evacuer-verb",
    "type": "word",
    "level": "B1",
-   "place": 1905,
+   "place": 1904,
    "term": "évacuer",
    "en": [
     "to evacuate"
@@ -61980,7 +61980,7 @@
    "id": "lx-football-noun",
    "type": "word",
    "level": "A1",
-   "place": 608,
+   "place": 609,
    "term": "football",
    "en": [
     "football (UK), soccer",
@@ -62119,7 +62119,7 @@
    "id": "lx-foot-noun",
    "type": "word",
    "level": "A1",
-   "place": 623,
+   "place": 624,
    "term": "foot",
    "en": [
     "(France) football (UK), soccer, footy (UK)"
@@ -62207,7 +62207,7 @@
    "id": "lx-celibataire-adj",
    "type": "word",
    "level": "A1",
-   "place": 521,
+   "place": 523,
    "term": "célibataire",
    "en": [
     "single, unmarried",
@@ -62237,7 +62237,7 @@
    "id": "lx-envoler-verb",
    "type": "word",
    "level": "B1",
-   "place": 1907,
+   "place": 1906,
    "term": "s'envoler",
    "en": [
     "to take off, to take flight",
@@ -62378,7 +62378,7 @@
    "id": "lx-vendeur-noun",
    "type": "word",
    "level": "A1",
-   "place": 537,
+   "place": 538,
    "term": "vendeur",
    "en": [
     "salesperson, shop assistant",
@@ -62507,7 +62507,7 @@
    "id": "lx-enfoncer-verb",
    "type": "word",
    "level": "B1",
-   "place": 1909,
+   "place": 1908,
    "term": "enfoncer",
    "en": [
     "to push in, to press in, to drive in",
@@ -62603,7 +62603,7 @@
    "id": "lx-patience-noun",
    "type": "word",
    "level": "B1",
-   "place": 109,
+   "place": 118,
    "term": "patience",
    "en": [
     "patience"
@@ -62910,7 +62910,7 @@
    "id": "lx-passeport-noun",
    "type": "word",
    "level": "A1",
-   "place": 587,
+   "place": 588,
    "term": "passeport",
    "en": [
     "passport"
@@ -63132,7 +63132,7 @@
    "id": "lx-flamme-noun",
    "type": "word",
    "level": "B1",
-   "place": 1911,
+   "place": 1910,
    "term": "flamme",
    "en": [
     "flame",
@@ -63350,7 +63350,7 @@
    "id": "lx-pourrir-verb",
    "type": "word",
    "level": "B1",
-   "place": 1897,
+   "place": 1896,
    "term": "pourrir",
    "en": [
     "to rot, to go bad, to decompose",
@@ -63412,7 +63412,7 @@
    "id": "lx-souris-noun",
    "type": "word",
    "level": "A1",
-   "place": 637,
+   "place": 638,
    "term": "souris",
    "en": [
     "mouse (animal or computer)"
@@ -63648,7 +63648,7 @@
    "id": "lx-effondrer-verb",
    "type": "word",
    "level": "B1",
-   "place": 1906,
+   "place": 1905,
    "term": "s'effondrer",
    "en": [
     "to collapse"
@@ -63678,7 +63678,7 @@
    "id": "lx-loyer-noun",
    "type": "word",
    "level": "A2",
-   "place": 91,
+   "place": 86,
    "term": "loyer",
    "en": [
     "rent",
@@ -64116,7 +64116,7 @@
    "id": "lx-repasser-verb",
    "type": "word",
    "level": "B1",
-   "place": 529,
+   "place": 528,
    "term": "repasser",
    "en": [
     "to iron",
@@ -64483,7 +64483,7 @@
    "id": "lx-reclamer-verb",
    "type": "word",
    "level": "B1",
-   "place": 92,
+   "place": 83,
    "term": "réclamer",
    "en": [
     "to ask for, to claim, to demand",
@@ -64695,7 +64695,7 @@
    "id": "lx-neveu-noun",
    "type": "word",
    "level": "A1",
-   "place": 616,
+   "place": 617,
    "term": "neveu",
    "en": [
     "nephew"
@@ -64982,7 +64982,7 @@
    "id": "lx-droguer-verb",
    "type": "word",
    "level": "B1",
-   "place": 1914,
+   "place": 1913,
    "term": "droguer",
    "en": [
     "to drug",
@@ -65139,7 +65139,7 @@
    "id": "lx-jaune-adj",
    "type": "word",
    "level": "A1",
-   "place": 422,
+   "place": 424,
    "term": "jaune",
    "en": [
     "yellow"
@@ -65218,7 +65218,7 @@
    "id": "lx-franc-adj",
    "type": "word",
    "level": "B1",
-   "place": 515,
+   "place": 514,
    "term": "franc",
    "en": [
     "frank, honest",
@@ -65256,7 +65256,7 @@
    "id": "lx-trafic-noun",
    "type": "word",
    "level": "B1",
-   "place": 525,
+   "place": 524,
    "term": "trafic",
    "en": [
     "traffic",
@@ -65785,7 +65785,7 @@
    "id": "lx-baton-noun",
    "type": "word",
    "level": "B1",
-   "place": 1916,
+   "place": 1915,
    "term": "bâton",
    "en": [
     "stick",
@@ -65834,7 +65834,7 @@
    "id": "lx-printemps-noun",
    "type": "word",
    "level": "A1",
-   "place": 473,
+   "place": 475,
    "term": "printemps",
    "en": [
     "spring (season)"
@@ -66153,7 +66153,7 @@
    "id": "lx-defi-noun",
    "type": "word",
    "level": "B1",
-   "place": 108,
+   "place": 87,
    "term": "défi",
    "en": [
     "challenge"
@@ -66331,7 +66331,7 @@
    "id": "lx-mercredi-noun",
    "type": "word",
    "level": "A1",
-   "place": 311,
+   "place": 313,
    "term": "mercredi",
    "en": [
     "Wednesday"
@@ -67211,7 +67211,7 @@
    "id": "lx-empirer-verb",
    "type": "word",
    "level": "B1",
-   "place": 1918,
+   "place": 1917,
    "term": "empirer",
    "en": [
     "to worsen"
@@ -67266,7 +67266,7 @@
    "id": "lx-pompe-noun",
    "type": "word",
    "level": "B1",
-   "place": 1919,
+   "place": 1918,
    "term": "pompe",
    "en": [
     "pump",
@@ -67552,7 +67552,7 @@
    "id": "lx-vilain-adj",
    "type": "word",
    "level": "B1",
-   "place": 1920,
+   "place": 1919,
    "term": "vilain",
    "en": [
     "ugly",
@@ -67641,7 +67641,7 @@
    "id": "lx-sous-sol-noun",
    "type": "word",
    "level": "B1",
-   "place": 531,
+   "place": 530,
    "term": "sous-sol",
    "en": [
     "basement, cellar",
@@ -68215,7 +68215,7 @@
    "id": "lx-langage-noun",
    "type": "word",
    "level": "B1",
-   "place": 533,
+   "place": 532,
    "term": "langage",
    "en": [
     "language, way of speaking",
@@ -68470,7 +68470,7 @@
    "id": "lx-discret-adj",
    "type": "word",
    "level": "B1",
-   "place": 551,
+   "place": 550,
    "term": "discret",
    "en": [
     "discreet",
@@ -68584,7 +68584,7 @@
    "id": "lx-beurre-noun",
    "type": "word",
    "level": "A1",
-   "place": 472,
+   "place": 474,
    "term": "beurre",
    "en": [
     "butter"
@@ -68757,7 +68757,7 @@
    "id": "lx-unir-verb",
    "type": "word",
    "level": "B1",
-   "place": 1921,
+   "place": 1920,
    "term": "unir",
    "en": [
     "to unite, to join",
@@ -68856,7 +68856,7 @@
    "id": "lx-persuader-verb",
    "type": "word",
    "level": "B1",
-   "place": 114,
+   "place": 109,
    "term": "persuader",
    "en": [
     "to persuade"
@@ -69326,7 +69326,7 @@
    "id": "lx-repandre-verb",
    "type": "word",
    "level": "B1",
-   "place": 1925,
+   "place": 1924,
    "term": "répandre",
    "en": [
     "to spill, to scatter",
@@ -69373,7 +69373,7 @@
    "id": "lx-bol-noun",
    "type": "word",
    "level": "A1",
-   "place": 625,
+   "place": 626,
    "term": "bol",
    "en": [
     "bowl",
@@ -70180,7 +70180,7 @@
    "id": "lx-demi-tour-noun",
    "type": "word",
    "level": "B1",
-   "place": 1924,
+   "place": 1923,
    "term": "demi-tour",
    "en": [
     "U-turn, about-turn"
@@ -70233,7 +70233,7 @@
    "id": "lx-lent-adj",
    "type": "word",
    "level": "A1",
-   "place": 638,
+   "place": 639,
    "term": "lent",
    "en": [
     "slow"
@@ -71711,7 +71711,7 @@
    "id": "lx-feminin-adj",
    "type": "word",
    "level": "A1",
-   "place": 340,
+   "place": 343,
    "term": "féminin",
    "en": [
     "feminine",
@@ -72016,7 +72016,7 @@
    "id": "lx-quart-noun",
    "type": "word",
    "level": "A1",
-   "place": 589,
+   "place": 590,
    "term": "quart",
    "en": [
     "quarter, fourth (fraction)",
@@ -72265,7 +72265,7 @@
    "id": "lx-accent-noun",
    "type": "word",
    "level": "A1",
-   "place": 463,
+   "place": 465,
    "term": "accent",
    "en": [
     "accent",
@@ -72491,7 +72491,7 @@
    "id": "lx-assiette-noun",
    "type": "word",
    "level": "A1",
-   "place": 539,
+   "place": 540,
    "term": "assiette",
    "en": [
     "plate"
@@ -73202,7 +73202,7 @@
    "id": "lx-cabane-noun",
    "type": "word",
    "level": "B1",
-   "place": 1891,
+   "place": 1890,
    "term": "cabane",
    "en": [
     "cabin, hut, shack",
@@ -73231,7 +73231,7 @@
    "id": "lx-autrefois-adv",
    "type": "word",
    "level": "B1",
-   "place": 86,
+   "place": 102,
    "term": "autrefois",
    "en": [
     "in the past, formerly, previously, once"
@@ -73260,7 +73260,7 @@
    "id": "lx-chaussette-noun",
    "type": "word",
    "level": "A1",
-   "place": 568,
+   "place": 569,
    "term": "chaussette",
    "en": [
     "sock"
@@ -73353,7 +73353,7 @@
    "id": "lx-metro-noun",
    "type": "word",
    "level": "A1",
-   "place": 527,
+   "place": 528,
    "term": "métro",
    "en": [
     "underground (UK), subway (US), metro"
@@ -73629,7 +73629,7 @@
    "id": "lx-aiguille-noun",
    "type": "word",
    "level": "B1",
-   "place": 1923,
+   "place": 1922,
    "term": "aiguille",
    "en": [
     "needle",
@@ -73919,7 +73919,7 @@
    "id": "lx-italien-adj",
    "type": "word",
    "level": "A1",
-   "place": 634,
+   "place": 635,
    "term": "italien",
    "en": [
     "Italian",
@@ -73991,7 +73991,7 @@
    "id": "lx-septembre-noun",
    "type": "word",
    "level": "A1",
-   "place": 324,
+   "place": 326,
    "term": "septembre",
    "en": [
     "September"
@@ -74613,7 +74613,7 @@
    "id": "lx-texte-noun",
    "type": "word",
    "level": "A1",
-   "place": 358,
+   "place": 361,
    "term": "texte",
    "en": [
     "text",
@@ -75080,7 +75080,7 @@
    "id": "lx-dessert-noun",
    "type": "word",
    "level": "A1",
-   "place": 513,
+   "place": 515,
    "term": "dessert",
    "en": [
     "dessert, pudding"
@@ -75106,7 +75106,7 @@
    "id": "lx-symptome-noun",
    "type": "word",
    "level": "B1",
-   "place": 115,
+   "place": 99,
    "term": "symptôme",
    "en": [
     "symptom"
@@ -75191,7 +75191,7 @@
    "id": "lx-riz-noun",
    "type": "word",
    "level": "A1",
-   "place": 522,
+   "place": 524,
    "term": "riz",
    "en": [
     "rice"
@@ -75568,7 +75568,7 @@
    "id": "lx-gris-adj",
    "type": "word",
    "level": "A1",
-   "place": 483,
+   "place": 485,
    "term": "gris",
    "en": [
     "grey",
@@ -76146,7 +76146,7 @@
    "id": "lx-helicoptere-noun",
    "type": "word",
    "level": "B1",
-   "place": 1885,
+   "place": 1884,
    "term": "hélicoptère",
    "en": [
     "helicopter"
@@ -76496,7 +76496,7 @@
    "id": "lx-doue-adj",
    "type": "word",
    "level": "B1",
-   "place": 112,
+   "place": 88,
    "term": "doué",
    "en": [
     "talented, gifted",
@@ -76615,7 +76615,7 @@
    "id": "lx-sel-noun",
    "type": "word",
    "level": "A1",
-   "place": 481,
+   "place": 483,
    "term": "sel",
    "en": [
     "salt"
@@ -76994,7 +76994,7 @@
    "id": "lx-reglement-noun",
    "type": "word",
    "level": "B1",
-   "place": 81,
+   "place": 111,
    "term": "règlement",
    "en": [
     "rules, regulations",
@@ -77966,7 +77966,7 @@
    "id": "lx-economiser-verb",
    "type": "word",
    "level": "B1",
-   "place": 87,
+   "place": 92,
    "term": "économiser",
    "en": [
     "to save (money or energy), to economise"
@@ -78244,7 +78244,7 @@
    "id": "lx-loyaute-noun",
    "type": "word",
    "level": "B1",
-   "place": 1882,
+   "place": 1881,
    "term": "loyauté",
    "en": [
     "loyalty"
@@ -78305,7 +78305,7 @@
    "id": "lx-internet-noun",
    "type": "word",
    "level": "A1",
-   "place": 593,
+   "place": 594,
    "term": "internet",
    "en": [
     "internet"
@@ -78354,7 +78354,7 @@
    "id": "lx-baseball-noun",
    "type": "word",
    "level": "A2",
-   "place": 1401,
+   "place": 1400,
    "term": "baseball",
    "en": [
     "baseball"
@@ -78398,7 +78398,7 @@
    "id": "lx-effectivement-adv",
    "type": "word",
    "level": "B1",
-   "place": 105,
+   "place": 117,
    "term": "effectivement",
    "en": [
     "indeed"
@@ -78620,7 +78620,7 @@
    "id": "lx-bail-noun",
    "type": "word",
    "level": "A2",
-   "place": 1405,
+   "place": 1404,
    "term": "bail",
    "en": [
     "lease (contract)",
@@ -78864,7 +78864,7 @@
    "id": "lx-cocktail-noun",
    "type": "word",
    "level": "A2",
-   "place": 1410,
+   "place": 1409,
    "term": "cocktail",
    "en": [
     "cocktail",
@@ -79116,7 +79116,7 @@
    "id": "lx-marge-noun",
    "type": "word",
    "level": "B1",
-   "place": 1880,
+   "place": 1879,
    "term": "marge",
    "en": [
     "margin"
@@ -79454,7 +79454,7 @@
    "id": "lx-menu-noun",
    "type": "word",
    "level": "A1",
-   "place": 492,
+   "place": 494,
    "term": "menu",
    "en": [
     "menu",
@@ -79734,7 +79734,7 @@
    "id": "lx-timide-adj",
    "type": "word",
    "level": "A2",
-   "place": 87,
+   "place": 83,
    "term": "timide",
    "en": [
     "shy, timid"
@@ -80160,7 +80160,7 @@
    "id": "lx-meuble-noun",
    "type": "word",
    "level": "A2",
-   "place": 95,
+   "place": 89,
    "term": "meuble",
    "en": [
     "piece of furniture",
@@ -80861,7 +80861,7 @@
    "id": "lx-legume-noun",
    "type": "word",
    "level": "A1",
-   "place": 124,
+   "place": 118,
    "term": "légume",
    "en": [
     "vegetable"
@@ -81374,7 +81374,7 @@
    "id": "lx-boue-noun",
    "type": "word",
    "level": "B1",
-   "place": 1904,
+   "place": 1903,
    "term": "boue",
    "en": [
     "mud"
@@ -81608,7 +81608,7 @@
    "id": "lx-orange-noun",
    "type": "word",
    "level": "A1",
-   "place": 557,
+   "place": 558,
    "term": "orange",
    "en": [
     "orange (fruit)"
@@ -81658,7 +81658,7 @@
    "id": "lx-confortable-adj",
    "type": "word",
    "level": "A2",
-   "place": 94,
+   "place": 100,
    "term": "confortable",
    "en": [
     "comfortable"
@@ -83545,7 +83545,7 @@
    "id": "lx-espagnol-noun",
    "type": "word",
    "level": "A1",
-   "place": 582,
+   "place": 583,
    "term": "espagnol",
    "en": [
     "Spanish (language)",
@@ -84599,7 +84599,7 @@
    "id": "lx-gratter-verb",
    "type": "word",
    "level": "B1",
-   "place": 120,
+   "place": 90,
    "term": "gratter",
    "en": [
     "to scratch",
@@ -84648,7 +84648,7 @@
    "id": "lx-tremper-verb",
    "type": "word",
    "level": "B1",
-   "place": 118,
+   "place": 110,
    "term": "tremper",
    "en": [
     "to soak, to drench, to wet",
@@ -84694,7 +84694,7 @@
    "id": "lx-frotter-verb",
    "type": "word",
    "level": "B1",
-   "place": 119,
+   "place": 100,
    "term": "frotter",
    "en": [
     "to rub, to scrub, to scour, to scrape"
@@ -84718,7 +84718,7 @@
    "id": "lx-pate-noun",
    "type": "word",
    "level": "A1",
-   "place": 531,
+   "place": 532,
    "term": "pâtes",
    "en": [
     "pasta, noodles"
@@ -84885,7 +84885,7 @@
    "id": "lx-grotte-noun",
    "type": "word",
    "level": "B1",
-   "place": 1898,
+   "place": 1897,
    "term": "grotte",
    "en": [
     "cave"
@@ -85284,7 +85284,7 @@
    "id": "lx-mai-noun",
    "type": "word",
    "level": "A1",
-   "place": 266,
+   "place": 270,
    "term": "mai",
    "en": [
     "May (month)"
@@ -85535,7 +85535,7 @@
    "id": "lx-photographe-noun",
    "type": "word",
    "level": "A2",
-   "place": 1398,
+   "place": 1397,
    "term": "photographe",
    "en": [
     "photographer"
@@ -86105,7 +86105,7 @@
    "id": "lx-circulation-noun",
    "type": "word",
    "level": "B1",
-   "place": 84,
+   "place": 81,
    "term": "circulation",
    "en": [
     "traffic",
@@ -86364,7 +86364,7 @@
    "id": "lx-octobre-noun",
    "type": "word",
    "level": "A1",
-   "place": 344,
+   "place": 347,
    "term": "octobre",
    "en": [
     "October"
@@ -86410,7 +86410,7 @@
    "id": "lx-grossesse-noun",
    "type": "word",
    "level": "B1",
-   "place": 117,
+   "place": 120,
    "term": "grossesse",
    "en": [
     "pregnancy"
@@ -86930,7 +86930,7 @@
    "id": "lx-conte-noun",
    "type": "word",
    "level": "B1",
-   "place": 1912,
+   "place": 1911,
    "term": "conte",
    "en": [
     "tale, story"
@@ -87588,7 +87588,7 @@
    "id": "lx-euro-noun",
    "type": "word",
    "level": "A1",
-   "place": 245,
+   "place": 249,
    "term": "euro",
    "en": [
     "euro (currency)"
@@ -87689,7 +87689,7 @@
    "id": "lx-banane-noun",
    "type": "word",
    "level": "A1",
-   "place": 566,
+   "place": 567,
    "term": "banane",
    "en": [
     "banana",
@@ -87800,7 +87800,7 @@
    "id": "lx-solaire-adj",
    "type": "word",
    "level": "B1",
-   "place": 558,
+   "place": 557,
    "term": "solaire",
    "en": [
     "solar, sun"
@@ -87896,7 +87896,7 @@
    "id": "lx-zoo-noun",
    "type": "word",
    "level": "A2",
-   "place": 1382,
+   "place": 1381,
    "term": "zoo",
    "en": [
     "zoo"
@@ -90527,7 +90527,7 @@
    "id": "lx-pull-noun",
    "type": "word",
    "level": "A1",
-   "place": 456,
+   "place": 458,
    "term": "pull",
    "en": [
     "jumper (UK), sweater, pullover"
@@ -90831,7 +90831,7 @@
    "id": "lx-savon-noun",
    "type": "word",
    "level": "A1",
-   "place": 612,
+   "place": 613,
    "term": "savon",
    "en": [
     "soap"
@@ -90942,7 +90942,7 @@
    "id": "lx-juillet-noun",
    "type": "word",
    "level": "A1",
-   "place": 387,
+   "place": 389,
    "term": "juillet",
    "en": [
     "July"
@@ -90964,7 +90964,7 @@
    "id": "lx-encaisser-verb",
    "type": "word",
    "level": "B1",
-   "place": 1874,
+   "place": 1873,
    "term": "encaisser",
    "en": [
     "to cash, to collect (money)",
@@ -91389,7 +91389,7 @@
    "id": "lx-tennis-noun",
    "type": "word",
    "level": "A1",
-   "place": 635,
+   "place": 636,
    "term": "tennis",
    "en": [
     "tennis",
@@ -91748,7 +91748,7 @@
    "id": "lx-recolter-verb",
    "type": "word",
    "level": "B1",
-   "place": 1872,
+   "place": 1871,
    "term": "récolter",
    "en": [
     "to harvest, to reap"
@@ -92357,7 +92357,7 @@
    "id": "lx-automne-noun",
    "type": "word",
    "level": "A1",
-   "place": 567,
+   "place": 568,
    "term": "automne",
    "en": [
     "autumn, fall (US)"
@@ -92933,7 +92933,7 @@
    "id": "lx-embarrassant-adj",
    "type": "word",
    "level": "B1",
-   "place": 104,
+   "place": 86,
    "term": "embarrassant",
    "en": [
     "embarrassing, awkward"
@@ -93433,7 +93433,7 @@
    "id": "lx-meteo-noun",
    "type": "word",
    "level": "A2",
-   "place": 108,
+   "place": 87,
    "term": "météo",
    "en": [
     "weather forecast, weather"
@@ -94266,7 +94266,7 @@
    "id": "lx-tournoi-noun",
    "type": "word",
    "level": "B1",
-   "place": 1899,
+   "place": 1898,
    "term": "tournoi",
    "en": [
     "tournament"
@@ -94385,7 +94385,7 @@
    "id": "lx-tomate-noun",
    "type": "word",
    "level": "A1",
-   "place": 540,
+   "place": 541,
    "term": "tomate",
    "en": [
     "tomato"
@@ -94879,7 +94879,7 @@
    "id": "lx-psychiatre-noun",
    "type": "word",
    "level": "B1",
-   "place": 1902,
+   "place": 1901,
    "term": "psychiatre",
    "en": [
     "psychiatrist"
@@ -94951,7 +94951,7 @@
    "id": "lx-ordonnance-noun",
    "type": "word",
    "level": "A2",
-   "place": 77,
+   "place": 99,
    "term": "ordonnance",
    "en": [
     "prescription",
@@ -95550,7 +95550,7 @@
    "id": "lx-avril-noun",
    "type": "word",
    "level": "A1",
-   "place": 287,
+   "place": 290,
    "term": "avril",
    "en": [
     "April"
@@ -95764,7 +95764,7 @@
    "id": "lx-orage-noun",
    "type": "word",
    "level": "A2",
-   "place": 109,
+   "place": 76,
    "term": "orage",
    "en": [
     "thunderstorm",
@@ -95788,7 +95788,7 @@
    "id": "lx-frangin-noun",
    "type": "word",
    "level": "B1",
-   "place": 1886,
+   "place": 1885,
    "term": "frangin",
    "en": [
     "brother, bro",
@@ -96569,7 +96569,7 @@
    "id": "lx-aout-noun",
    "type": "word",
    "level": "A1",
-   "place": 411,
+   "place": 413,
    "term": "août",
    "en": [
     "August"
@@ -96934,7 +96934,7 @@
    "id": "lx-decembre-noun",
    "type": "word",
    "level": "A1",
-   "place": 428,
+   "place": 430,
    "term": "décembre",
    "en": [
     "December"
@@ -97364,7 +97364,7 @@
    "id": "lx-juin-noun",
    "type": "word",
    "level": "A1",
-   "place": 301,
+   "place": 304,
    "term": "juin",
    "en": [
     "June"
@@ -98526,7 +98526,7 @@
    "id": "lx-amende-noun",
    "type": "word",
    "level": "B1",
-   "place": 82,
+   "place": 101,
    "term": "amende",
    "en": [
     "fine (payment)"
@@ -98592,7 +98592,7 @@
    "id": "lx-citron-noun",
    "type": "word",
    "level": "A1",
-   "place": 611,
+   "place": 612,
    "term": "citron",
    "en": [
     "lemon"
@@ -98637,7 +98637,7 @@
    "id": "lx-jupe-noun",
    "type": "word",
    "level": "A1",
-   "place": 586,
+   "place": 587,
    "term": "jupe",
    "en": [
     "skirt"
@@ -99117,7 +99117,7 @@
    "id": "lx-augmentation-noun",
    "type": "word",
    "level": "B1",
-   "place": 91,
+   "place": 93,
    "term": "augmentation",
    "en": [
     "increase, rise",
@@ -99180,7 +99180,7 @@
    "id": "lx-crayon-noun",
    "type": "word",
    "level": "A1",
-   "place": 372,
+   "place": 374,
    "term": "crayon",
    "en": [
     "pencil"
@@ -99949,7 +99949,7 @@
    "id": "lx-brun-adj",
    "type": "word",
    "level": "A1",
-   "place": 577,
+   "place": 578,
    "term": "brun",
    "en": [
     "brown",
@@ -100814,7 +100814,7 @@
    "id": "lx-motiver-verb",
    "type": "word",
    "level": "B1",
-   "place": 110,
+   "place": 108,
    "term": "motiver",
    "en": [
     "to motivate",
@@ -100841,7 +100841,7 @@
    "id": "lx-pharmacie-noun",
    "type": "word",
    "level": "A1",
-   "place": 430,
+   "place": 432,
    "term": "pharmacie",
    "en": [
     "pharmacy, chemist's (UK)"
@@ -100863,7 +100863,7 @@
    "id": "lx-tetu-adj",
    "type": "word",
    "level": "B1",
-   "place": 103,
+   "place": 96,
    "term": "têtu",
    "en": [
     "stubborn, headstrong"
@@ -100972,7 +100972,7 @@
    "id": "lx-piqure-noun",
    "type": "word",
    "level": "B1",
-   "place": 116,
+   "place": 89,
    "term": "piqûre",
    "en": [
     "injection, jab (UK), shot",
@@ -101005,7 +101005,7 @@
    "id": "lx-preciser-verb",
    "type": "word",
    "level": "B1",
-   "place": 107,
+   "place": 97,
    "term": "préciser",
    "en": [
     "to specify, to clarify",
@@ -101460,7 +101460,7 @@
    "id": "lx-jean-noun",
    "type": "word",
    "level": "A1",
-   "place": 596,
+   "place": 597,
    "term": "jean",
    "en": [
     "jeans, pair of jeans",
@@ -101721,7 +101721,7 @@
    "id": "lx-mars-noun",
    "type": "word",
    "level": "A1",
-   "place": 313,
+   "place": 315,
    "term": "mars",
    "en": [
     "March (month)"
@@ -101908,7 +101908,7 @@
    "id": "lx-supermarche-noun",
    "type": "word",
    "level": "A1",
-   "place": 487,
+   "place": 489,
    "term": "supermarché",
    "en": [
     "supermarket"
@@ -102387,8 +102387,8 @@
    "place": 7,
    "term": "atout",
    "en": [
-    "trump",
-    "advantage, asset"
+    "advantage, asset",
+    "trump (in cards)"
    ],
    "pos": "nom",
    "rank": 3704,
@@ -102999,8 +102999,8 @@
    "place": 128,
    "term": "dramatique",
    "en": [
-    "dramatic",
-    "tragic, terrible"
+    "tragic, terrible",
+    "dramatic"
    ],
    "pos": "adjectif",
    "rank": 3727,
@@ -103207,7 +103207,7 @@
    "id": "lx-humide-adj",
    "type": "word",
    "level": "A2",
-   "place": 110,
+   "place": 112,
    "term": "humide",
    "en": [
     "damp, humid, moist, wet"
@@ -103377,7 +103377,7 @@
    "id": "lx-brosse-noun",
    "type": "word",
    "level": "A1",
-   "place": 624,
+   "place": 625,
    "term": "brosse",
    "en": [
     "brush"
@@ -104513,7 +104513,7 @@
    "id": "lx-novembre-noun",
    "type": "word",
    "level": "A1",
-   "place": 489,
+   "place": 491,
    "term": "novembre",
    "en": [
     "November"
@@ -104744,7 +104744,7 @@
    "id": "lx-masculin-adj",
    "type": "word",
    "level": "A1",
-   "place": 360,
+   "place": 363,
    "term": "masculin",
    "en": [
     "male",
@@ -106335,7 +106335,7 @@
    "id": "lx-frite-noun",
    "type": "word",
    "level": "A1",
-   "place": 579,
+   "place": 580,
    "term": "frite",
    "en": [
     "chips (UK), French fries"
@@ -107174,7 +107174,7 @@
    "id": "lx-depense-noun",
    "type": "word",
    "level": "B1",
-   "place": 94,
+   "place": 104,
    "term": "dépense",
    "en": [
     "expense, spending"
@@ -107515,7 +107515,7 @@
    "id": "lx-logement-noun",
    "type": "word",
    "level": "A2",
-   "place": 93,
+   "place": 111,
    "term": "logement",
    "en": [
     "housing, accommodation",
@@ -110303,7 +110303,7 @@
    "id": "lx-fevrier-noun",
    "type": "word",
    "level": "A1",
-   "place": 357,
+   "place": 360,
    "term": "février",
    "en": [
     "February"
@@ -110692,7 +110692,7 @@
    "id": "lx-profession-noun",
    "type": "word",
    "level": "A1",
-   "place": 490,
+   "place": 492,
    "term": "profession",
    "en": [
     "profession, occupation"
@@ -111259,7 +111259,7 @@
    "id": "lx-gentillesse-noun",
    "type": "word",
    "level": "B1",
-   "place": 102,
+   "place": 106,
    "term": "gentillesse",
    "en": [
     "kindness, niceness"
@@ -112212,7 +112212,7 @@
    "id": "lx-jambon-noun",
    "type": "word",
    "level": "A1",
-   "place": 592,
+   "place": 593,
    "term": "jambon",
    "en": [
     "ham"
@@ -113963,7 +113963,7 @@
    "id": "lx-fraise-noun",
    "type": "word",
    "level": "A1",
-   "place": 620,
+   "place": 621,
    "term": "fraise",
    "en": [
     "strawberry"
@@ -114245,8 +114245,8 @@
    "place": 57,
    "term": "perspective",
    "en": [
-    "perspective",
-    "prospect"
+    "prospect",
+    "perspective"
    ],
    "pos": "nom",
    "rank": 4162,
@@ -114332,7 +114332,7 @@
    "id": "lx-carotte-noun",
    "type": "word",
    "level": "A1",
-   "place": 630,
+   "place": 631,
    "term": "carotte",
    "en": [
     "carrot"
@@ -115065,7 +115065,7 @@
    "id": "lx-robe-noun",
    "type": "word",
    "level": "A1",
-   "place": 479,
+   "place": 481,
    "term": "robe",
    "en": [
     "dress",
@@ -115401,7 +115401,7 @@
    "id": "lx-rhume-noun",
    "type": "word",
    "level": "A2",
-   "place": 75,
+   "place": 74,
    "term": "rhume",
    "en": [
     "cold (illness)"
@@ -116188,7 +116188,7 @@
    "id": "lx-addition-noun",
    "type": "word",
    "level": "A1",
-   "place": 435,
+   "place": 437,
    "term": "addition",
    "en": [
     "(in a restaurant) bill (UK, Canada), check (US)",
@@ -116822,7 +116822,7 @@
    "id": "lx-janvier-noun",
    "type": "word",
    "level": "A1",
-   "place": 371,
+   "place": 373,
    "term": "janvier",
    "en": [
     "January"
@@ -117957,7 +117957,7 @@
    "id": "lx-cout-noun",
    "type": "word",
    "level": "B1",
-   "place": 89,
+   "place": 113,
    "term": "coût",
    "en": [
     "cost, price"
@@ -118734,7 +118734,7 @@
    "id": "lx-tousser-verb",
    "type": "word",
    "level": "A2",
-   "place": 74,
+   "place": 85,
    "term": "tousser",
    "en": [
     "to cough"
@@ -119234,7 +119234,7 @@
    "id": "lx-baguette-noun",
    "type": "word",
    "level": "A1",
-   "place": 601,
+   "place": 602,
    "term": "baguette",
    "en": [
     "baguette, French stick",
@@ -119258,7 +119258,7 @@
    "id": "lx-regulierement-adv",
    "type": "word",
    "level": "A2",
-   "place": 114,
+   "place": 115,
    "term": "régulièrement",
    "en": [
     "regularly, on a regular basis, frequently",
@@ -122664,7 +122664,7 @@
    "id": "lx-nouille-noun",
    "type": "word",
    "level": "A2",
-   "place": 1396,
+   "place": 1395,
    "term": "nouille",
    "en": [
     "noodle",
@@ -123482,7 +123482,7 @@
    "id": "lx-vitamine-noun",
    "type": "word",
    "level": "A2",
-   "place": 1407,
+   "place": 1406,
    "term": "vitamine",
    "en": [
     "vitamin"
@@ -124167,7 +124167,7 @@
    "id": "lx-banlieue-noun",
    "type": "word",
    "level": "B1",
-   "place": 85,
+   "place": 112,
    "term": "banlieue",
    "en": [
     "suburb"
@@ -128800,7 +128800,7 @@
    "id": "lx-chauve-adj",
    "type": "word",
    "level": "A2",
-   "place": 1409,
+   "place": 1408,
    "term": "chauve",
    "en": [
     "bald"
@@ -129959,7 +129959,7 @@
    "id": "lx-debutant-noun",
    "type": "word",
    "level": "A1",
-   "place": 523,
+   "place": 190,
    "term": "débutant",
    "en": [
     "beginner, novice"
@@ -130018,7 +130018,7 @@
    "id": "lx-europeen-adj",
    "type": "word",
    "level": "A1",
-   "place": 544,
+   "place": 545,
    "term": "européen",
    "en": [
     "European"
@@ -130877,7 +130877,7 @@
    "id": "lx-completer-verb",
    "type": "word",
    "level": "A1",
-   "place": 296,
+   "place": 299,
    "term": "compléter",
    "en": [
     "to complete",
@@ -131677,7 +131677,7 @@
    "id": "lx-parapluie-noun",
    "type": "word",
    "level": "A1",
-   "place": 633,
+   "place": 634,
    "term": "parapluie",
    "en": [
     "umbrella"
@@ -133464,7 +133464,7 @@
    "id": "lx-souper-noun",
    "type": "word",
    "level": "A1",
-   "place": 255,
+   "place": 259,
    "term": "souper",
    "en": [
     "(Québec) supper, evening meal",
@@ -135837,7 +135837,7 @@
    "id": "lx-confiture-noun",
    "type": "word",
    "level": "A1",
-   "place": 639,
+   "place": 330,
    "term": "confiture",
    "en": [
     "jam, preserve"
@@ -135961,9 +135961,9 @@
    "place": 307,
    "term": "conception",
    "en": [
-    "conception",
     "design",
-    "idea, view"
+    "idea, view",
+    "conception"
    ],
    "pos": "nom",
    "rank": 5015,
@@ -136564,7 +136564,7 @@
    "id": "lx-marron-adj",
    "type": "word",
    "level": "A1",
-   "place": 602,
+   "place": 603,
    "term": "marron",
    "en": [
     "brown"
@@ -138174,7 +138174,7 @@
    "id": "lx-canadien-adj",
    "type": "word",
    "level": "A1",
-   "place": 317,
+   "place": 319,
    "term": "canadien",
    "en": [
     "Canadian"
@@ -140871,7 +140871,7 @@
    "id": "lx-neiger-verb",
    "type": "word",
    "level": "A1",
-   "place": 588,
+   "place": 589,
    "term": "neiger",
    "en": [
     "to snow"
@@ -141539,7 +141539,7 @@
    "id": "lx-gronder-verb",
    "type": "word",
    "level": "B1",
-   "place": 100,
+   "place": 85,
    "term": "gronder",
    "en": [
     "to scold, to tell off",
@@ -142016,7 +142016,7 @@
    "id": "lx-lyceen-noun",
    "type": "word",
    "level": "A2",
-   "place": 1404,
+   "place": 1403,
    "term": "lycéen",
    "en": [
     "(France) secondary school pupil, high school student"
@@ -142345,7 +142345,7 @@
    "id": "lx-loisir-noun",
    "type": "word",
    "level": "A1",
-   "place": 622,
+   "place": 623,
    "term": "loisir",
    "en": [
     "leisure, spare time",
@@ -144338,7 +144338,7 @@
    "id": "lx-tarif-noun",
    "type": "word",
    "level": "B1",
-   "place": 95,
+   "place": 94,
    "term": "tarif",
    "en": [
     "price, rate",
@@ -150092,7 +150092,7 @@
    "id": "lx-souper-verb",
    "type": "word",
    "level": "A1",
-   "place": 307,
+   "place": 310,
    "term": "souper",
    "en": [
     "(Québec) to have dinner, to have supper",
@@ -154690,7 +154690,7 @@
    "id": "lx-imprudent-adj",
    "type": "word",
    "level": "B1",
-   "place": 96,
+   "place": 84,
    "term": "imprudent",
    "en": [
     "careless, reckless, unwise"
@@ -155157,7 +155157,7 @@
    "id": "lx-souligner-verb",
    "type": "word",
    "level": "A1",
-   "place": 401,
+   "place": 403,
    "term": "souligner",
    "en": [
     "to underline, to underscore",
@@ -165032,7 +165032,7 @@
    "id": "lx-suisse-adj",
    "type": "word",
    "level": "A1",
-   "place": 384,
+   "place": 386,
    "term": "suisse",
    "en": [
     "Swiss",
@@ -170823,7 +170823,7 @@
    "id": "lx-randonnee-noun",
    "type": "word",
    "level": "A2",
-   "place": 112,
+   "place": 90,
    "term": "randonnée",
    "en": [
     "hike, walk, ramble, trek",
@@ -173455,7 +173455,7 @@
    "id": "lx-boulangerie-noun",
    "type": "word",
    "level": "A1",
-   "place": 546,
+   "place": 547,
    "term": "boulangerie",
    "en": [
     "bakery, baker's"
@@ -180499,7 +180499,7 @@
    "id": "lx-remboursement-noun",
    "type": "word",
    "level": "B1",
-   "place": 93,
+   "place": 114,
    "term": "remboursement",
    "en": [
     "reimbursement, refund"
@@ -187718,7 +187718,7 @@
    "id": "lx-dictionnaire-noun",
    "type": "word",
    "level": "A1",
-   "place": 478,
+   "place": 480,
    "term": "dictionnaire",
    "en": [
     "dictionary"
@@ -187881,7 +187881,7 @@
    "id": "lx-vocabulaire-noun",
    "type": "word",
    "level": "A1",
-   "place": 414,
+   "place": 416,
    "term": "vocabulaire",
    "en": [
     "vocabulary"
@@ -190826,7 +190826,7 @@
    "id": "lx-carrefour-noun",
    "type": "word",
    "level": "A2",
-   "place": 1384,
+   "place": 1383,
    "term": "carrefour",
    "en": [
     "crossroads, intersection"
@@ -190956,8 +190956,8 @@
    "place": 371,
    "term": "sauvegarde",
    "en": [
-    "safeguard, protection",
     "backup (of data)",
+    "safeguard, protection",
     "saving (a file)"
    ],
    "pos": "nom",
@@ -190965,12 +190965,12 @@
    "gender": "f",
    "examples": [
     {
-     "fr": "Il s'est placé sous la sauvegarde de la justice.",
-     "en": "He placed himself under the safeguard of the courts."
-    },
-    {
      "fr": "N'oublie pas de faire une sauvegarde de tes photos.",
      "en": "Don't forget to back up your photos."
+    },
+    {
+     "fr": "Il s'est placé sous la sauvegarde de la justice.",
+     "en": "He placed himself under the safeguard of the courts."
     }
    ],
    "tags": [
@@ -201785,7 +201785,7 @@
    "id": "lx-alphabet-noun",
    "type": "word",
    "level": "A1",
-   "place": 312,
+   "place": 314,
    "term": "alphabet",
    "en": [
     "alphabet"
@@ -206527,7 +206527,7 @@
    "id": "lx-cocher-verb",
    "type": "word",
    "level": "A1",
-   "place": 423,
+   "place": 425,
    "term": "cocher",
    "en": [
     "to tick (UK), to tick off (UK), to check off (US)",
@@ -206705,7 +206705,7 @@
    "id": "lx-fatigant-adj",
    "type": "word",
    "level": "A2",
-   "place": 113,
+   "place": 79,
    "term": "fatigant",
    "en": [
     "tiring",
@@ -211354,7 +211354,7 @@
    "id": "lx-stationner-verb",
    "type": "word",
    "level": "B1",
-   "place": 83,
+   "place": 91,
    "term": "stationner",
    "en": [
     "to park (bring to a halt)",
@@ -218197,7 +218197,7 @@
    "id": "lx-auxiliaire-adj",
    "type": "word",
    "level": "B1",
-   "place": 1879,
+   "place": 1878,
    "term": "auxiliaire",
    "en": [
     "auxiliary"
@@ -230325,7 +230325,7 @@
    "id": "lx-verbe-noun",
    "type": "word",
    "level": "A1",
-   "place": 114,
+   "place": 138,
    "term": "verbe",
    "en": [
     "verb",
@@ -233735,7 +233735,7 @@
    "id": "lx-belge-adj",
    "type": "word",
    "level": "A1",
-   "place": 416,
+   "place": 418,
    "term": "belge",
    "en": [
     "Belgian, from Belgium"
@@ -252846,7 +252846,7 @@
    "id": "lx-lingette-noun",
    "type": "word",
    "level": "B1",
-   "place": 1883,
+   "place": 1882,
    "term": "lingette",
    "en": [
     "wipe"
@@ -260642,7 +260642,7 @@
    "id": "lx-grammaire-noun",
    "type": "word",
    "level": "A1",
-   "place": 433,
+   "place": 435,
    "term": "grammaire",
    "en": [
     "grammar",
@@ -278885,7 +278885,7 @@
    "id": "lx-tcheque-adj",
    "type": "word",
    "level": "A2",
-   "place": 1393,
+   "place": 1392,
    "term": "tchèque",
    "en": [
     "Czech",
@@ -281854,7 +281854,7 @@
    "id": "lx-reinitialiser-verb",
    "type": "word",
    "level": "B1",
-   "place": 1915,
+   "place": 1914,
    "term": "réinitialiser",
    "en": [
     "to reset"
@@ -300943,7 +300943,7 @@
    "id": "lx-adjectif-noun",
    "type": "word",
    "level": "A1",
-   "place": 434,
+   "place": 436,
    "term": "adjectif",
    "en": [
     "adjective"
@@ -301117,7 +301117,7 @@
    "id": "lx-pluriel-noun",
    "type": "word",
    "level": "A1",
-   "place": 376,
+   "place": 378,
    "term": "pluriel",
    "en": [
     "plural"
@@ -331374,7 +331374,7 @@
    "id": "lx-quand-adv",
    "type": "word",
    "level": "A1",
-   "place": 200,
+   "place": 203,
    "term": "quand",
    "en": [
     "when (at what time)"
@@ -346252,8 +346252,9 @@
    "place": 3,
    "term": "incontournable",
    "en": [
-    "unavoidable, essential",
-    "not to be missed"
+    "essential",
+    "not to be missed",
+    "unavoidable"
    ],
    "pos": "adjectif",
    "rank": 13393,
@@ -390036,7 +390037,7 @@
    "id": "lx-quebecois-adj",
    "type": "word",
    "level": "A1",
-   "place": 375,
+   "place": 377,
    "term": "québécois",
    "en": [
     "Québécois, from Québec"
@@ -412472,7 +412473,7 @@
    "id": "lx-conjuguer-verb",
    "type": "word",
    "level": "A1",
-   "place": 493,
+   "place": 495,
    "term": "conjuguer",
    "en": [
     "to conjugate"
@@ -455625,7 +455626,7 @@
    "id": "lx-ci-dessus-adv",
    "type": "word",
    "level": "A2",
-   "place": 1381,
+   "place": 1410,
    "term": "ci-dessus",
    "en": [
     "above"
@@ -485327,7 +485328,7 @@
    "id": "lx-post-noun",
    "type": "word",
    "level": "B1",
-   "place": 1910,
+   "place": 1909,
    "term": "post",
    "en": [
     "post (message on a blog, etc.)"
@@ -502254,7 +502255,7 @@
    "id": "lx-croustille-noun",
    "type": "word",
    "level": "B1",
-   "place": 1881,
+   "place": 1880,
    "term": "croustille",
    "en": [
     "crisp (UK), potato chip (US)"
@@ -510989,7 +510990,7 @@
    "id": "lx-conjugaison-noun",
    "type": "word",
    "level": "A1",
-   "place": 545,
+   "place": 546,
    "term": "conjugaison",
    "en": [
     "conjugation",

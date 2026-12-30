@@ -1295,7 +1295,7 @@ lx-atome-noun	atome	nom	C1	m					atom | scrap, jot, whit
 lx-atomique-adj	atomique	adjectif	B2						atomic	nucléaire		
 lx-atomiser-verb	atomiser	verbe	C2						to atomise	pulvériser		
 lx-atour-noun	atours	nom	C2	mpl					finery, attire			
-lx-atout-noun	atout	nom	B2	m					trump | advantage, asset			
+lx-atout-noun	atout	nom	B2	m					advantage, asset | trump (in cards)			
 lx-atre-noun	âtre	nom	C2	m					hearth	cheminée		
 lx-atrium-noun	atrium	nom	C2	m					atrium			
 lx-atroce-adj	atroce	adjectif	B2						atrocious, dreadful, awful	affreux		
@@ -4003,7 +4003,7 @@ lx-concentre-noun	concentré	nom	C1	m					concentrate (concentré de tomate: tom
 lx-concentrer-verb	concentrer	verbe	B1						to concentrate | (se concentrer) to concentrate, to focus			
 lx-concept-noun	concept	nom	B1	m					concept	notion		
 lx-concepteur-noun	concepteur	nom	C2	mf	conceptrice				designer, creator	créateur		
-lx-conception-noun	conception	nom	B2	f					conception | design | idea, view			
+lx-conception-noun	conception	nom	B2	f					design | idea, view | conception			
 lx-conceptuel-adj	conceptuel	adjectif	C2		conceptuelle				conceptual			
 lx-concerner-verb	concerner	verbe	B1						to concern			
 lx-concert-noun	concert	nom	A2	m					concert			
@@ -6230,7 +6230,7 @@ lx-drain-noun	drain	nom	C1	m					drain (tube, in medicine) | drainage pipe
 lx-drainage-noun	drainage	nom	C2	m					drainage			
 lx-drainer-verb	drainer	verbe	C1						to drain			
 lx-drakkar-noun	drakkar	nom	C2	m					longship (type of Viking vessel)			
-lx-dramatique-adj	dramatique	adjectif	B2						dramatic | tragic, terrible			
+lx-dramatique-adj	dramatique	adjectif	B2						tragic, terrible | dramatic			
 lx-dramatiquement-adv	dramatiquement	adverbe	C2						tragically | dramatically	tragiquement		
 lx-dramatiser-verb	dramatiser	verbe	C1						to dramatise	exagérer	minimiser	
 lx-dramaturge-noun	dramaturge	nom	C2	mf					playwright			
@@ -6952,7 +6952,7 @@ lx-entendu-adj	entendu	adjectif	B1		entendue				agreed, settled, understood | he
 lx-entente-noun	entente	nom	C1	f					agreement, understanding, accord | harmony (bonne entente: good relations)	accord	désaccord	
 lx-enter-verb	enter	verbe	C2						to graft (a tree)	greffer		
 lx-enteriner-verb	entériner	verbe	C2						to ratify, to confirm, to endorse	ratifier | confirmer	rejeter	
-lx-enterrement-noun	enterrement	nom	B1	m					burial, interment | funeral	obsèques		
+lx-enterrement-noun	enterrement	nom	B1	m					funeral | burial, interment	obsèques		
 lx-enterrer-verb	enterrer	verbe	B1						to bury (put underground), to inter | to ditch, to bury | to outlive, to survive (someone)		déterrer	
 lx-entete-adj	entêté	adjectif	C2		entêtée				stubborn	têtu | obstiné	docile	
 lx-entetement-noun	entêtement	nom	C2	m					stubbornness	obstination		
@@ -9946,7 +9946,7 @@ lx-incontestablement-adv	incontestablement	adverbe	C2						undeniably	indéniabl
 lx-inconteste-adj	incontesté	adjectif	C2		incontestée				undisputed, uncontested			
 lx-incontinence-noun	incontinence	nom	C2	f					incontinence			
 lx-incontinent-adj	incontinent	adjectif	C2		incontinente				incontinent			
-lx-incontournable-adj	incontournable	adjectif	B2						unavoidable, essential | not to be missed	inévitable		
+lx-incontournable-adj	incontournable	adjectif	B2						essential | not to be missed | unavoidable	inévitable		
 lx-incontrolable-adj	incontrôlable	adjectif	B2						uncontrollable		contrôlable	
 lx-incontrole-adj	incontrôlé	adjectif	C2		incontrôlée				uncontrolled, unchecked | out of control			
 lx-inconvenance-noun	inconvenance	nom	C2	f					impropriety			
@@ -13898,7 +13898,7 @@ lx-personnel-noun	personnel	nom	A2	m					staff, members of staff, personnel
 lx-personnellement-adv	personnellement	adverbe	B1						personally | as far as I'm concerned	en ce qui me concerne		
 lx-personnifier-verb	personnifier	verbe	C2						to personify, to embody	incarner		
 lx-perspectif-adj	perspectif	adjectif	C2		perspective				perspective			
-lx-perspective-noun	perspective	nom	B2	f					perspective | prospect			
+lx-perspective-noun	perspective	nom	B2	f					prospect | perspective			
 lx-perspicace-adj	perspicace	adjectif	C1						perceptive, insightful, shrewd	clairvoyant		
 lx-perspicacite-noun	perspicacité	nom	C1	f					insight, acumen, perspicacity	clairvoyance		
 lx-persuader-verb	persuader	verbe	B1						to persuade	convaincre	dissuader	
@@ -16827,7 +16827,7 @@ lx-sauvage-adj	sauvage	adjectif	B1						wild | savage | unsociable		cultivé | d
 lx-sauvagement-adv	sauvagement	adverbe	C1						savagely, wildly			
 lx-sauvageon-noun	sauvageon	nom	C2	mf	sauvageonne				wild child, young tearaway | wild seedling			
 lx-sauvagerie-noun	sauvagerie	nom	C2	f					savagery, barbarity	barbarie | cruauté | brutalité		
-lx-sauvegarde-noun	sauvegarde	nom	B2	f					safeguard, protection | backup (of data) | saving (a file)			
+lx-sauvegarde-noun	sauvegarde	nom	B2	f					backup (of data) | safeguard, protection | saving (a file)			
 lx-sauvegarder-verb	sauvegarder	verbe	B1						to save, to back up (a file) | to safeguard, to protect	protéger | préserver | enregistrer		
 lx-sauver-verb	sauver	verbe	A2						to save, to rescue | (se sauver) to run away, to escape			
 lx-sauvetage-noun	sauvetage	nom	B1	m					rescue			

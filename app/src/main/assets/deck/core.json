@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 75,
+ "version": 77,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -129,7 +129,7 @@
    "id": "n-avoir-qu-a",
    "type": "construction",
    "level": "B2",
-   "place": 155,
+   "place": 154,
    "term": "n'avoir qu'à + infinitif",
    "en": [
     "all one has to do is, just (do)"
@@ -741,7 +741,7 @@
    "id": "s-en-prendre-a",
    "type": "construction",
    "level": "B2",
-   "place": 154,
+   "place": 153,
    "term": "s'en prendre à",
    "en": [
     "to have a go at (someone), to attack (someone)",
@@ -3865,7 +3865,7 @@
    "id": "tant-bien-que-mal",
    "type": "expression",
    "level": "B2",
-   "place": 148,
+   "place": 147,
    "term": "tant bien que mal",
    "en": [
     "somehow or other, after a fashion, as best one can"
@@ -5785,7 +5785,7 @@
    "id": "fin-de-semaine",
    "type": "word",
    "level": "A1",
-   "place": 173,
+   "place": 174,
    "term": "fin de semaine",
    "en": [
     "weekend"
@@ -5815,7 +5815,7 @@
    "id": "week-end",
    "type": "word",
    "level": "A1",
-   "place": 157,
+   "place": 161,
    "term": "week-end",
    "en": [
     "weekend"
@@ -6983,7 +6983,7 @@
    "id": "cafe-au-lait",
    "type": "word",
    "level": "A1",
-   "place": 201,
+   "place": 200,
    "term": "café au lait",
    "pos": "nom",
    "gender": "m",
@@ -7629,7 +7629,7 @@
    "id": "faire-la-cuisine",
    "type": "expression",
    "level": "A1",
-   "place": 199,
+   "place": 198,
    "term": "faire la cuisine",
    "en": [
     "to cook, to do the cooking"
@@ -8071,7 +8071,7 @@
    "id": "a-droite",
    "type": "expression",
    "level": "A1",
-   "place": 126,
+   "place": 139,
    "term": "à droite",
    "en": [
     "on the right, to the right"
@@ -8100,7 +8100,7 @@
    "id": "a-gauche",
    "type": "expression",
    "level": "A1",
-   "place": 150,
+   "place": 155,
    "term": "à gauche",
    "en": [
     "on the left, to the left"
@@ -8204,7 +8204,7 @@
    "id": "salle-de-classe",
    "type": "word",
    "level": "A1",
-   "place": 215,
+   "place": 216,
    "term": "salle de classe",
    "pos": "nom",
    "gender": "f",
@@ -8255,7 +8255,7 @@
    "id": "crayon-de-couleur",
    "type": "word",
    "level": "A1",
-   "place": 229,
+   "place": 230,
    "term": "crayon de couleur",
    "pos": "nom",
    "gender": "m",
@@ -8302,7 +8302,7 @@
    "id": "il-pleut",
    "type": "expression",
    "level": "A1",
-   "place": 146,
+   "place": 104,
    "term": "il pleut",
    "en": [
     "it's raining"
@@ -8531,7 +8531,7 @@
    "id": "jeu-de-societe",
    "type": "word",
    "level": "A1",
-   "place": 217,
+   "place": 218,
    "term": "jeu de société",
    "pos": "nom",
    "gender": "m",
@@ -8783,7 +8783,7 @@
    "id": "ce-matin",
    "type": "expression",
    "level": "A1",
-   "place": 153,
+   "place": 157,
    "term": "ce matin",
    "en": [
     "this morning"
@@ -8802,7 +8802,7 @@
    "id": "cet-apres-midi",
    "type": "expression",
    "level": "A1",
-   "place": 145,
+   "place": 152,
    "term": "cet après-midi",
    "en": [
     "this afternoon"
@@ -8822,7 +8822,7 @@
    "id": "ce-soir",
    "type": "expression",
    "level": "A1",
-   "place": 104,
+   "place": 123,
    "term": "ce soir",
    "en": [
     "this evening, tonight"
@@ -8842,7 +8842,7 @@
    "id": "cette-nuit",
    "type": "expression",
    "level": "A1",
-   "place": 214,
+   "place": 215,
    "term": "cette nuit",
    "en": [
     "tonight, during the night",
@@ -8892,7 +8892,7 @@
    "id": "la-semaine-derniere",
    "type": "expression",
    "level": "A1",
-   "place": 198,
+   "place": 197,
    "term": "la semaine dernière",
    "en": [
     "last week"
@@ -8917,7 +8917,7 @@
    "id": "l-annee-prochaine",
    "type": "expression",
    "level": "A1",
-   "place": 178,
+   "place": 179,
    "term": "l'année prochaine",
    "en": [
     "next year"
@@ -8942,7 +8942,7 @@
    "id": "l-annee-derniere",
    "type": "expression",
    "level": "A1",
-   "place": 193,
+   "place": 192,
    "term": "l'année dernière",
    "en": [
     "last year"
@@ -8967,7 +8967,7 @@
    "id": "toute-la-journee",
    "type": "expression",
    "level": "A1",
-   "place": 228,
+   "place": 229,
    "term": "toute la journée",
    "en": [
     "all day, all day long"
@@ -8991,7 +8991,7 @@
    "id": "deux-fois",
    "type": "expression",
    "level": "A1",
-   "place": 183,
+   "place": 184,
    "term": "deux fois",
    "en": [
     "twice, two times"
@@ -9012,7 +9012,7 @@
    "id": "combien-de-temps",
    "type": "expression",
    "level": "A1",
-   "place": 137,
+   "place": 146,
    "term": "combien de temps ?",
    "en": [
     "how long?"
@@ -9211,7 +9211,7 @@
    "id": "a-la-maison",
    "type": "expression",
    "level": "A1",
-   "place": 95,
+   "place": 116,
    "term": "à la maison",
    "en": [
     "at home",
@@ -9365,7 +9365,7 @@
    "id": "se-brosser-les-dents",
    "type": "expression",
    "level": "A1",
-   "place": 227,
+   "place": 228,
    "term": "se brosser les dents",
    "en": [
     "to brush one's teeth"
@@ -9414,7 +9414,7 @@
    "id": "prendre-une-photo",
    "type": "expression",
    "level": "A1",
-   "place": 202,
+   "place": 201,
    "term": "prendre une photo",
    "en": [
     "to take a photo, to take a picture"
@@ -9480,7 +9480,7 @@
    "id": "poser-une-question",
    "type": "expression",
    "level": "A1",
-   "place": 184,
+   "place": 185,
    "term": "poser une question",
    "en": [
     "to ask a question"
@@ -9654,7 +9654,7 @@
    "id": "qu-est-ce-que-tu-fais",
    "type": "expression",
    "level": "A1",
-   "place": 121,
+   "place": 137,
    "term": "qu'est-ce que tu fais ? / qu'est-ce que vous faites ?",
    "en": [
     "what are you doing?"
@@ -9678,7 +9678,7 @@
    "id": "ou-vas-tu",
    "type": "expression",
    "level": "A1",
-   "place": 166,
+   "place": 167,
    "term": "où vas-tu ? / où allez-vous ?",
    "en": [
     "where are you going?"
@@ -9701,7 +9701,7 @@
    "id": "hier-soir",
    "type": "expression",
    "level": "A1",
-   "place": 161,
+   "place": 164,
    "term": "hier soir",
    "en": [
     "yesterday evening, last night"
@@ -9746,7 +9746,7 @@
    "id": "faire-ses-devoirs",
    "type": "expression",
    "level": "A1",
-   "place": 167,
+   "place": 168,
    "term": "faire ses devoirs",
    "en": [
     "to do one's homework"
@@ -9841,7 +9841,7 @@
    "id": "freres-et-soeurs",
    "type": "word",
    "level": "A1",
-   "place": 135,
+   "place": 144,
    "term": "frères et sœurs",
    "pos": "nom",
    "gender": "mpl",
@@ -9884,7 +9884,7 @@
    "id": "france",
    "type": "word",
    "level": "A1",
-   "place": 103,
+   "place": 122,
    "term": "France",
    "pos": "nom",
    "gender": "f",
@@ -9907,7 +9907,7 @@
    "id": "quebec",
    "type": "word",
    "level": "A1",
-   "place": 124,
+   "place": 138,
    "term": "Québec",
    "pos": "nom",
    "gender": "m",
@@ -9930,7 +9930,7 @@
    "id": "canada",
    "type": "word",
    "level": "A1",
-   "place": 94,
+   "place": 115,
    "term": "Canada",
    "pos": "nom",
    "gender": "m",
@@ -9953,7 +9953,7 @@
    "id": "belgique",
    "type": "word",
    "level": "A1",
-   "place": 113,
+   "place": 131,
    "term": "Belgique",
    "pos": "nom",
    "gender": "f",
@@ -9976,7 +9976,7 @@
    "id": "suisse-pays",
    "type": "word",
    "level": "A1",
-   "place": 136,
+   "place": 145,
    "term": "Suisse",
    "pos": "nom",
    "gender": "f",
@@ -10022,7 +10022,7 @@
    "id": "angleterre",
    "type": "word",
    "level": "A1",
-   "place": 164,
+   "place": 166,
    "term": "Angleterre",
    "pos": "nom",
    "gender": "f",
@@ -10119,7 +10119,7 @@
    "id": "etats-unis",
    "type": "word",
    "level": "A1",
-   "place": 154,
+   "place": 158,
    "term": "États-Unis",
    "pos": "nom",
    "gender": "mpl",
@@ -10170,7 +10170,7 @@
    "id": "espagne",
    "type": "word",
    "level": "A1",
-   "place": 200,
+   "place": 199,
    "term": "Espagne",
    "pos": "nom",
    "gender": "f",
@@ -10193,7 +10193,7 @@
    "id": "italie",
    "type": "word",
    "level": "A1",
-   "place": 230,
+   "place": 231,
    "term": "Italie",
    "pos": "nom",
    "gender": "f",
@@ -10634,7 +10634,7 @@
    "id": "europe",
    "type": "word",
    "level": "A1",
-   "place": 174,
+   "place": 175,
    "term": "Europe",
    "pos": "nom",
    "gender": "f",
@@ -10918,7 +10918,7 @@
    "id": "dejeuner-diner-souper",
    "type": "word",
    "level": "A1",
-   "place": 125,
+   "place": 117,
    "term": "déjeuner / dîner / souper",
    "en": [
     "(Québec) breakfast / lunch / dinner",
@@ -10944,7 +10944,7 @@
    "id": "breakfast",
    "type": "word",
    "level": "A1",
-   "place": 114,
+   "place": 72,
    "term": "petit-déjeuner",
    "en": [
     "breakfast"
@@ -11686,7 +11686,7 @@
    "id": "le-la-livre",
    "type": "word",
    "level": "A1",
-   "place": 80,
+   "place": 96,
    "term": "livre",
    "en": [
     "(le) book",
@@ -12002,7 +12002,7 @@
    "id": "meilleur-better",
    "type": "word",
    "level": "A1",
-   "place": 162,
+   "place": 165,
    "term": "meilleur",
    "en": [
     "better",
@@ -12211,7 +12211,7 @@
    "id": "deux",
    "type": "word",
    "level": "A1",
-   "place": 23,
+   "place": 12,
    "rank": 4,
    "term": "deux",
    "en": [
@@ -12233,7 +12233,7 @@
    "id": "trois",
    "type": "word",
    "level": "A1",
-   "place": 30,
+   "place": 16,
    "rank": 6,
    "term": "trois",
    "en": [
@@ -12255,7 +12255,7 @@
    "id": "quatre",
    "type": "word",
    "level": "A1",
-   "place": 32,
+   "place": 21,
    "rank": 8,
    "term": "quatre",
    "en": [
@@ -12276,7 +12276,7 @@
    "id": "cinq",
    "type": "word",
    "level": "A1",
-   "place": 34,
+   "place": 24,
    "rank": 10,
    "term": "cinq",
    "en": [
@@ -12298,7 +12298,7 @@
    "id": "six",
    "type": "word",
    "level": "A1",
-   "place": 38,
+   "place": 28,
    "rank": 12,
    "term": "six",
    "en": [
@@ -12320,7 +12320,7 @@
    "id": "sept",
    "type": "word",
    "level": "A1",
-   "place": 46,
+   "place": 32,
    "rank": 14,
    "term": "sept",
    "en": [
@@ -12342,7 +12342,7 @@
    "id": "huit",
    "type": "word",
    "level": "A1",
-   "place": 57,
+   "place": 37,
    "rank": 16,
    "term": "huit",
    "en": [
@@ -12364,7 +12364,7 @@
    "id": "neuf-nine",
    "type": "word",
    "level": "A1",
-   "place": 65,
+   "place": 41,
    "rank": 18,
    "term": "neuf",
    "en": [
@@ -12387,7 +12387,7 @@
    "id": "dix",
    "type": "word",
    "level": "A1",
-   "place": 72,
+   "place": 45,
    "rank": 20,
    "term": "dix",
    "en": [
@@ -12409,7 +12409,7 @@
    "id": "onze",
    "type": "word",
    "level": "A1",
-   "place": 77,
+   "place": 52,
    "rank": 22,
    "term": "onze",
    "en": [
@@ -12431,7 +12431,7 @@
    "id": "douze",
    "type": "word",
    "level": "A1",
-   "place": 82,
+   "place": 56,
    "rank": 24,
    "term": "douze",
    "en": [
@@ -12453,7 +12453,7 @@
    "id": "treize",
    "type": "word",
    "level": "A1",
-   "place": 87,
+   "place": 61,
    "rank": 26,
    "term": "treize",
    "en": [
@@ -12474,7 +12474,7 @@
    "id": "quatorze",
    "type": "word",
    "level": "A1",
-   "place": 92,
+   "place": 65,
    "rank": 28,
    "term": "quatorze",
    "en": [
@@ -12495,7 +12495,7 @@
    "id": "quinze",
    "type": "word",
    "level": "A1",
-   "place": 96,
+   "place": 70,
    "rank": 30,
    "term": "quinze",
    "en": [
@@ -12517,7 +12517,7 @@
    "id": "seize",
    "type": "word",
    "level": "A1",
-   "place": 100,
+   "place": 75,
    "rank": 32,
    "term": "seize",
    "en": [
@@ -12539,7 +12539,7 @@
    "id": "dix-sept",
    "type": "word",
    "level": "A1",
-   "place": 105,
+   "place": 79,
    "rank": 34,
    "term": "dix-sept",
    "en": [
@@ -12561,7 +12561,7 @@
    "id": "dix-huit",
    "type": "word",
    "level": "A1",
-   "place": 111,
+   "place": 83,
    "rank": 36,
    "term": "dix-huit",
    "en": [
@@ -12583,7 +12583,7 @@
    "id": "dix-neuf",
    "type": "word",
    "level": "A1",
-   "place": 115,
+   "place": 86,
    "rank": 38,
    "term": "dix-neuf",
    "en": [
@@ -12605,7 +12605,7 @@
    "id": "vingt",
    "type": "word",
    "level": "A1",
-   "place": 119,
+   "place": 89,
    "rank": 40,
    "term": "vingt",
    "en": [
@@ -12627,7 +12627,7 @@
    "id": "trente",
    "type": "word",
    "level": "A1",
-   "place": 123,
+   "place": 94,
    "rank": 42,
    "term": "trente",
    "en": [
@@ -12649,7 +12649,7 @@
    "id": "quarante",
    "type": "word",
    "level": "A1",
-   "place": 127,
+   "place": 98,
    "rank": 44,
    "term": "quarante",
    "en": [
@@ -12670,7 +12670,7 @@
    "id": "cinquante",
    "type": "word",
    "level": "A1",
-   "place": 132,
+   "place": 102,
    "rank": 46,
    "term": "cinquante",
    "en": [
@@ -12691,7 +12691,7 @@
    "id": "soixante",
    "type": "word",
    "level": "A1",
-   "place": 138,
+   "place": 107,
    "rank": 48,
    "term": "soixante",
    "en": [
@@ -12713,7 +12713,7 @@
    "id": "soixante-dix",
    "type": "word",
    "level": "A1",
-   "place": 144,
+   "place": 113,
    "rank": 50,
    "term": "soixante-dix",
    "en": [
@@ -12735,7 +12735,7 @@
    "id": "quatre-vingts",
    "type": "word",
    "level": "A1",
-   "place": 160,
+   "place": 121,
    "rank": 52,
    "term": "quatre-vingts",
    "en": [
@@ -12757,7 +12757,7 @@
    "id": "quatre-vingt-dix",
    "type": "word",
    "level": "A1",
-   "place": 170,
+   "place": 127,
    "rank": 54,
    "term": "quatre-vingt-dix",
    "en": [
@@ -12779,7 +12779,7 @@
    "id": "cent-hundred",
    "type": "word",
    "level": "A1",
-   "place": 151,
+   "place": 132,
    "rank": 56,
    "term": "cent",
    "en": [
@@ -12806,7 +12806,7 @@
    "id": "mille-thousand",
    "type": "word",
    "level": "A1",
-   "place": 179,
+   "place": 180,
    "rank": 58,
    "term": "mille",
    "en": [
@@ -15266,7 +15266,7 @@
    "id": "tu-aurais-pu",
    "type": "construction",
    "level": "B2",
-   "place": 151,
+   "place": 150,
    "term": "tu aurais pu / vous auriez pu + infinitif",
    "en": [
     "you could have (done something)"
@@ -15798,7 +15798,7 @@
    "id": "bonsoir",
    "type": "expression",
    "level": "A1",
-   "place": 36,
+   "place": 19,
    "rank": 23,
    "term": "bonsoir",
    "en": [
@@ -15874,7 +15874,7 @@
    "id": "a-bientot",
    "type": "expression",
    "level": "A1",
-   "place": 74,
+   "place": 71,
    "rank": 49,
    "term": "à bientôt",
    "en": [
@@ -15918,7 +15918,7 @@
    "id": "bonne-journee",
    "type": "expression",
    "level": "A1",
-   "place": 75,
+   "place": 64,
    "rank": 51,
    "term": "bonne journée !",
    "en": [
@@ -16106,7 +16106,7 @@
    "id": "enchante",
    "type": "expression",
    "level": "A1",
-   "place": 40,
+   "place": 26,
    "rank": 25,
    "term": "enchanté(e)",
    "en": [
@@ -16226,7 +16226,7 @@
    "id": "de-rien",
    "type": "expression",
    "level": "A1",
-   "place": 20,
+   "place": 30,
    "rank": 21,
    "term": "de rien",
    "en": [
@@ -16333,7 +16333,7 @@
    "id": "tu-ou-vous",
    "type": "expression",
    "level": "A1",
-   "place": 49,
+   "place": 62,
    "rank": 31,
    "term": "tu / vous",
    "en": [
@@ -16361,7 +16361,7 @@
    "id": "je-ne-comprends-pas",
    "type": "expression",
    "level": "A1",
-   "place": 17,
+   "place": 22,
    "rank": 19,
    "term": "je ne comprends pas",
    "en": [
@@ -16413,7 +16413,7 @@
    "id": "pouvez-vous-repeter",
    "type": "expression",
    "level": "A1",
-   "place": 61,
+   "place": 57,
    "rank": 45,
    "term": "pouvez-vous répéter, s'il vous plaît ? / tu peux répéter ?",
    "en": [
@@ -16463,7 +16463,7 @@
    "id": "comment-dit-on",
    "type": "expression",
    "level": "A1",
-   "place": 63,
+   "place": 67,
    "rank": 47,
    "term": "comment dit-on… en français ?",
    "en": [
@@ -16498,7 +16498,7 @@
    "id": "parlez-vous-anglais",
    "type": "expression",
    "level": "A1",
-   "place": 53,
+   "place": 35,
    "rank": 39,
    "term": "vous parlez anglais ? / tu parles anglais ?",
    "en": [
@@ -16532,7 +16532,7 @@
    "id": "ou-est",
    "type": "expression",
    "level": "A1",
-   "place": 48,
+   "place": 40,
    "rank": 29,
    "term": "où est… ? / où sont… ?",
    "en": [
@@ -16568,7 +16568,7 @@
    "id": "combien-ca-coute",
    "type": "expression",
    "level": "A1",
-   "place": 78,
+   "place": 47,
    "rank": 33,
    "term": "combien ça coûte ?",
    "en": [
@@ -16621,7 +16621,7 @@
    "id": "je-voudrais",
    "type": "expression",
    "level": "A1",
-   "place": 44,
+   "place": 17,
    "rank": 27,
    "term": "je voudrais…",
    "en": [
@@ -16665,7 +16665,7 @@
    "id": "l-addition",
    "type": "expression",
    "level": "A1",
-   "place": 42,
+   "place": 51,
    "rank": 53,
    "term": "l'addition, s'il vous plaît",
    "en": [
@@ -16709,7 +16709,7 @@
    "id": "la-facture",
    "type": "expression",
    "level": "A1",
-   "place": 68,
+   "place": 59,
    "term": "la facture, s'il vous plaît",
    "en": [
     "the bill, please (UK, Canada)",
@@ -16743,7 +16743,7 @@
    "id": "il-y-a",
    "type": "construction",
    "level": "A1",
-   "place": 55,
+   "place": 43,
    "rank": 41,
    "term": "il y a",
    "en": [
@@ -16782,7 +16782,7 @@
    "id": "j-ai-faim",
    "type": "expression",
    "level": "A1",
-   "place": 88,
+   "place": 108,
    "term": "avoir faim",
    "en": [
     "to be hungry"
@@ -16815,7 +16815,7 @@
    "id": "avoir-soif",
    "type": "expression",
    "level": "A1",
-   "place": 98,
+   "place": 118,
    "term": "avoir soif",
    "en": [
     "to be thirsty"
@@ -16842,7 +16842,7 @@
    "id": "est-ce-que",
    "type": "construction",
    "level": "A1",
-   "place": 51,
+   "place": 33,
    "rank": 35,
    "term": "est-ce que… ?",
    "en": [
@@ -16887,7 +16887,7 @@
    "id": "d-accord",
    "type": "expression",
    "level": "A1",
-   "place": 26,
+   "place": 38,
    "rank": 37,
    "term": "d'accord",
    "en": [
@@ -16945,7 +16945,7 @@
    "id": "je-suis-desole",
    "type": "expression",
    "level": "A1",
-   "place": 59,
+   "place": 54,
    "rank": 43,
    "term": "je suis désolé(e)",
    "en": [
@@ -17014,7 +17014,7 @@
    "id": "bon-appetit",
    "type": "expression",
    "level": "A1",
-   "place": 168,
+   "place": 169,
    "term": "bon appétit !",
    "en": [
     "enjoy your meal!"
@@ -17850,7 +17850,7 @@
    "id": "qc-chandail",
    "type": "word",
    "level": "A1",
-   "place": 156,
+   "place": 160,
    "term": "chandail",
    "pos": "nom",
    "gender": "m",
@@ -18166,7 +18166,7 @@
    "id": "qc-creme-glacee",
    "type": "word",
    "level": "A1",
-   "place": 129,
+   "place": 141,
    "term": "crème glacée",
    "pos": "nom",
    "gender": "f",
@@ -18510,7 +18510,7 @@
    "id": "qc-faire-l-epicerie",
    "type": "expression",
    "level": "A1",
-   "place": 90,
+   "place": 114,
    "term": "faire l'épicerie",
    "region": "qc",
    "en": [
@@ -24493,7 +24493,7 @@
    "id": "bien-sur",
    "type": "expression",
    "level": "A1",
-   "place": 76,
+   "place": 92,
    "rank": 55,
    "term": "bien sûr",
    "en": [
@@ -25167,7 +25167,7 @@
    "id": "si-bien-que",
    "type": "connector",
    "level": "B2",
-   "place": 156,
+   "place": 155,
    "term": "si bien que",
    "en": [
     "with the result that, so",
@@ -25544,7 +25544,7 @@
    "id": "par-exemple",
    "type": "connector",
    "level": "A1",
-   "place": 197,
+   "place": 196,
    "term": "par exemple",
    "en": [
     "for example, for instance"
@@ -26329,7 +26329,7 @@
    "id": "aller-infinitif",
    "type": "construction",
    "level": "A1",
-   "place": 69,
+   "place": 87,
    "term": "aller + infinitif",
    "en": [
     "to be going to (do)"
@@ -26992,7 +26992,7 @@
    "id": "avoir-besoin-de",
    "type": "construction",
    "level": "A1",
-   "place": 83,
+   "place": 103,
    "term": "avoir besoin de",
    "en": [
     "to need"
@@ -27026,7 +27026,7 @@
    "id": "avoir-envie-de",
    "type": "construction",
    "level": "A1",
-   "place": 120,
+   "place": 136,
    "term": "avoir envie de",
    "en": [
     "to feel like, to want"
@@ -27820,7 +27820,7 @@
    "id": "ne-jamais",
    "type": "construction",
    "level": "A1",
-   "place": 108,
+   "place": 126,
    "term": "ne… jamais",
    "en": [
     "never, not ever"
@@ -27845,7 +27845,7 @@
    "id": "ne-rien",
    "type": "construction",
    "level": "A1",
-   "place": 117,
+   "place": 134,
    "term": "ne… rien",
    "en": [
     "nothing, not anything"
@@ -28095,7 +28095,7 @@
    "id": "il-fait-chaud",
    "type": "expression",
    "level": "A1",
-   "place": 163,
+   "place": 109,
    "term": "il fait chaud",
    "en": [
     "it's hot (the weather)"
@@ -28128,7 +28128,7 @@
    "id": "il-fait-froid",
    "type": "expression",
    "level": "A1",
-   "place": 122,
+   "place": 93,
    "term": "il fait froid",
    "en": [
     "it's cold (the weather)"
@@ -28158,7 +28158,7 @@
    "id": "tous-les-jours",
    "type": "expression",
    "level": "A1",
-   "place": 141,
+   "place": 149,
    "term": "tous les jours",
    "en": [
     "every day"
@@ -28232,7 +28232,7 @@
    "id": "s-en-aller",
    "type": "expression",
    "level": "A1",
-   "place": 181,
+   "place": 182,
    "term": "s'en aller",
    "en": [
     "to go away, to leave"
@@ -28267,7 +28267,7 @@
    "id": "attention-a",
    "type": "construction",
    "level": "A1",
-   "place": 191,
+   "place": 190,
    "term": "attention à",
    "en": [
     "watch out for, mind"
@@ -28301,7 +28301,7 @@
    "id": "a-pied",
    "type": "expression",
    "level": "A1",
-   "place": 177,
+   "place": 178,
    "term": "à pied",
    "en": [
     "on foot"
@@ -28328,7 +28328,7 @@
    "id": "avoir-raison",
    "type": "expression",
    "level": "A1",
-   "place": 195,
+   "place": 194,
    "term": "avoir raison",
    "en": [
     "to be right"
@@ -29977,7 +29977,7 @@
    "id": "a-demain",
    "type": "expression",
    "level": "A1",
-   "place": 142,
+   "place": 150,
    "term": "à demain",
    "en": [
     "see you tomorrow"
@@ -30081,7 +30081,7 @@
    "id": "a-quelle-heure",
    "type": "expression",
    "level": "A1",
-   "place": 79,
+   "place": 80,
    "rank": 57,
    "term": "à quelle heure ?",
    "en": [
@@ -30170,7 +30170,7 @@
    "id": "etre-en-retard",
    "type": "expression",
    "level": "A1",
-   "place": 204,
+   "place": 203,
    "term": "être en retard",
    "en": [
     "to be late"
@@ -30552,7 +30552,7 @@
    "id": "mettre-en-valeur",
    "type": "expression",
    "level": "B2",
-   "place": 146,
+   "place": 145,
    "term": "mettre en valeur",
    "en": [
     "to highlight",
@@ -31396,7 +31396,7 @@
    "id": "a-tel-point-que",
    "type": "connector",
    "level": "B2",
-   "place": 159,
+   "place": 158,
    "term": "à tel point que",
    "en": [
     "so much so that, to such an extent that"
@@ -31979,7 +31979,7 @@
    "id": "quoi-de-neuf",
    "type": "expression",
    "level": "A1",
-   "place": 225,
+   "place": 226,
    "term": "quoi de neuf ?",
    "register": "familier",
    "en": [
@@ -32013,7 +32013,7 @@
    "id": "bon-voyage",
    "type": "expression",
    "level": "A1",
-   "place": 176,
+   "place": 177,
    "term": "bon voyage !",
    "en": [
     "have a good trip!"
@@ -32498,7 +32498,7 @@
    "id": "a-la-longue",
    "type": "expression",
    "level": "B2",
-   "place": 163,
+   "place": 162,
    "term": "à la longue",
    "en": [
     "in the long run, over time"
@@ -38851,7 +38851,7 @@
    "id": "joyeux-anniversaire",
    "type": "expression",
    "level": "A1",
-   "place": 182,
+   "place": 183,
    "term": "joyeux anniversaire !",
    "en": [
     "happy birthday!"
@@ -38892,7 +38892,7 @@
    "id": "bonne-fete",
    "type": "expression",
    "level": "A1",
-   "place": 190,
+   "place": 214,
    "term": "bonne fête !",
    "en": [
     "happy birthday!"
@@ -38965,7 +38965,7 @@
    "id": "a-tantot",
    "type": "expression",
    "level": "A1",
-   "place": 192,
+   "place": 191,
    "term": "à tantôt",
    "en": [
     "see you later (today), see you in a bit"
@@ -39740,7 +39740,7 @@
    "id": "et-quart",
    "type": "expression",
    "level": "A1",
-   "place": 149,
+   "place": 106,
    "term": "et quart",
    "en": [
     "(a) quarter past",
@@ -39767,7 +39767,7 @@
    "id": "et-demie",
    "type": "expression",
    "level": "A1",
-   "place": 133,
+   "place": 97,
    "term": "et demie",
    "en": [
     "half past",
@@ -39793,7 +39793,7 @@
    "id": "moins-le-quart",
    "type": "expression",
    "level": "A1",
-   "place": 165,
+   "place": 111,
    "term": "moins le quart",
    "en": [
     "(a) quarter to"
@@ -39825,7 +39825,7 @@
    "id": "quart-d-heure",
    "type": "word",
    "level": "A1",
-   "place": 218,
+   "place": 173,
    "term": "quart d'heure",
    "en": [
     "quarter of an hour",
@@ -39849,7 +39849,7 @@
    "id": "etre-a-l-heure",
    "type": "expression",
    "level": "A1",
-   "place": 232,
+   "place": 204,
    "term": "être à l'heure",
    "en": [
     "to be on time"
@@ -40122,7 +40122,7 @@
    "id": "aimer-infinitif",
    "type": "construction",
    "level": "A1",
-   "place": 84,
+   "place": 105,
    "term": "aimer + infinitif",
    "en": [
     "to like (doing)",
@@ -40154,7 +40154,7 @@
    "id": "beaucoup-de",
    "type": "construction",
    "level": "A1",
-   "place": 93,
+   "place": 110,
    "term": "beaucoup de",
    "en": [
     "a lot of, many, much"
@@ -40197,7 +40197,7 @@
    "id": "il-faut-infinitif",
    "type": "construction",
    "level": "A1",
-   "place": 116,
+   "place": 133,
    "term": "il faut + infinitif / nom",
    "en": [
     "you have to, you need to",
@@ -42954,7 +42954,7 @@
    "id": "il-y-a-des-chances-que",
    "type": "construction",
    "level": "B2",
-   "place": 152,
+   "place": 151,
    "term": "il y a des chances que + subjonctif",
    "en": [
     "chances are, (something) is quite likely"
@@ -43217,7 +43217,7 @@
    "id": "pas-question-de",
    "type": "construction",
    "level": "B2",
-   "place": 147,
+   "place": 146,
    "term": "il n'est pas question de + infinitif / que + subjonctif",
    "en": [
     "it's out of the question to, there's no way"
@@ -45927,7 +45927,7 @@
    "id": "on-y-va",
    "type": "expression",
    "level": "A1",
-   "place": 143,
+   "place": 151,
    "term": "on y va !",
    "en": [
     "let's go!"
@@ -45958,7 +45958,7 @@
    "id": "bonne-nuit",
    "type": "expression",
    "level": "A1",
-   "place": 107,
+   "place": 125,
    "term": "bonne nuit !",
    "en": [
     "good night! (at bedtime)"
@@ -46647,7 +46647,7 @@
    "id": "je-ne-sais-pas",
    "type": "expression",
    "level": "A1",
-   "place": 70,
+   "place": 74,
    "term": "je ne sais pas",
    "en": [
     "I don't know"
@@ -46707,7 +46707,7 @@
    "id": "qu-est-ce-que-ca-veut-dire",
    "type": "expression",
    "level": "A1",
-   "place": 85,
+   "place": 100,
    "term": "qu'est-ce que ça veut dire ?",
    "en": [
     "what does that mean?"
@@ -46771,7 +46771,7 @@
    "id": "bonne-soiree",
    "type": "expression",
    "level": "A1",
-   "place": 130,
+   "place": 85,
    "term": "bonne soirée !",
    "en": [
     "have a good evening!, have a nice evening!"
@@ -46800,7 +46800,7 @@
    "id": "moi-aussi",
    "type": "expression",
    "level": "A1",
-   "place": 106,
+   "place": 124,
    "term": "moi aussi / moi non plus",
    "en": [
     "me too / me neither"
@@ -47039,7 +47039,7 @@
    "id": "allo",
    "type": "expression",
    "level": "A1",
-   "place": 131,
+   "place": 142,
    "term": "allô",
    "en": [
     "hello (on the phone)"
@@ -47063,7 +47063,7 @@
    "id": "un-instant",
    "type": "expression",
    "level": "A1",
-   "place": 226,
+   "place": 227,
    "term": "un instant, s'il vous plaît",
    "en": [
     "just a moment (please)"
@@ -47350,7 +47350,7 @@
    "id": "bon-week-end",
    "type": "expression",
    "level": "A1",
-   "place": 148,
+   "place": 154,
    "term": "bon week-end !",
    "en": [
     "have a good weekend!"
@@ -47388,7 +47388,7 @@
    "id": "bonne-fin-de-semaine",
    "type": "expression",
    "level": "A1",
-   "place": 139,
+   "place": 147,
    "term": "bonne fin de semaine !",
    "en": [
     "have a good weekend!"
@@ -48138,7 +48138,7 @@
    "id": "merci-beaucoup",
    "type": "expression",
    "level": "A1",
-   "place": 86,
+   "place": 101,
    "term": "merci beaucoup",
    "en": [
     "thank you very much, thanks a lot"
@@ -48466,7 +48466,7 @@
    "id": "ca-va",
    "type": "expression",
    "level": "A1",
-   "place": 28,
+   "place": 49,
    "term": "ça va ?",
    "en": [
     "how are you?, how's it going?",
@@ -48511,7 +48511,7 @@
    "id": "et-toi",
    "type": "expression",
    "level": "A1",
-   "place": 67,
+   "place": 82,
    "term": "et toi ? / et vous ?",
    "en": [
     "and you?, how about you?"
@@ -48572,7 +48572,7 @@
    "id": "quel-age-as-tu",
    "type": "expression",
    "level": "A1",
-   "place": 99,
+   "place": 119,
    "term": "quel âge as-tu ? / quel âge avez-vous ?",
    "en": [
     "how old are you?"
@@ -48603,7 +48603,7 @@
    "id": "ou-sont-les-toilettes",
    "type": "expression",
    "level": "A1",
-   "place": 91,
+   "place": 68,
    "term": "où sont les toilettes ?",
    "en": [
     "where are the toilets?, where's the bathroom?"
@@ -48645,7 +48645,7 @@
    "id": "quel-temps-fait-il",
    "type": "expression",
    "level": "A1",
-   "place": 185,
+   "place": 186,
    "term": "quel temps fait-il ? / il fait quel temps ?",
    "en": [
     "what's the weather like?, how's the weather?"
@@ -48674,7 +48674,7 @@
    "id": "quel-jour-sommes-nous",
    "type": "expression",
    "level": "A1",
-   "place": 169,
+   "place": 170,
    "term": "quel jour sommes-nous ? / on est quel jour ?",
    "en": [
     "what day is it?"
@@ -48703,7 +48703,7 @@
    "id": "non-merci",
    "type": "expression",
    "level": "A1",
-   "place": 102,
+   "place": 120,
    "term": "non merci",
    "en": [
     "no thank you, no thanks"
@@ -48774,7 +48774,7 @@
    "id": "asseyez-vous",
    "type": "expression",
    "level": "A1",
-   "place": 109,
+   "place": 128,
    "term": "asseyez-vous / assieds-toi",
    "en": [
     "sit down, have a seat"
@@ -48836,7 +48836,7 @@
    "id": "vous-pouvez-m-aider",
    "type": "expression",
    "level": "A1",
-   "place": 101,
+   "place": 90,
    "term": "vous pouvez m'aider ? / tu peux m'aider ?",
    "en": [
     "can you help me?"
@@ -48872,7 +48872,7 @@
    "id": "je-suis-perdu",
    "type": "expression",
    "level": "A1",
-   "place": 159,
+   "place": 163,
    "term": "je suis perdu(e)",
    "en": [
     "I'm lost"
@@ -48901,7 +48901,7 @@
    "id": "qu-est-ce-que-c-est",
    "type": "expression",
    "level": "A1",
-   "place": 97,
+   "place": 112,
    "term": "qu'est-ce que c'est ?",
    "en": [
     "what is it?, what's that?"
@@ -48933,7 +48933,7 @@
    "id": "j-arrive",
    "type": "expression",
    "level": "A1",
-   "place": 155,
+   "place": 159,
    "term": "j'arrive !",
    "en": [
     "I'm coming!, I'll be right there!"
@@ -49073,7 +49073,7 @@
    "id": "bonnes-vacances",
    "type": "expression",
    "level": "A1",
-   "place": 231,
+   "place": 232,
    "term": "bonnes vacances !",
    "en": [
     "have a good holiday! (UK), have a good vacation! (US)"
@@ -57568,7 +57568,7 @@
    "id": "bye",
    "type": "word",
    "level": "A1",
-   "place": 140,
+   "place": 148,
    "term": "bye",
    "pos": "interjection",
    "register": "familier",
@@ -57596,7 +57596,7 @@
    "id": "ferme-closed",
    "type": "word",
    "level": "A1",
-   "place": 180,
+   "place": 181,
    "term": "fermé",
    "pos": "adjectif",
    "en": [
@@ -65141,7 +65141,7 @@
    "id": "comment-interj",
    "type": "expression",
    "level": "A1",
-   "place": 158,
+   "place": 162,
    "term": "comment ?",
    "en": [
     "pardon?, sorry? (I didn't hear)"
@@ -65430,7 +65430,7 @@
    "id": "singulier-noun",
    "type": "word",
    "level": "A1",
-   "place": 147,
+   "place": 153,
    "term": "singulier",
    "en": [
     "singular (in grammar)"
@@ -73808,7 +73808,7 @@
    "id": "droits-humains",
    "type": "word",
    "level": "B2",
-   "place": 160,
+   "place": 159,
    "term": "droits humains",
    "pos": "nom",
    "gender": "mpl",
@@ -76447,7 +76447,7 @@
    "type": "connector",
    "pos": "loc. prépositive",
    "level": "B2",
-   "place": 167,
+   "place": 166,
    "term": "à moins de + infinitif",
    "en": [
     "unless (one does)"
@@ -77271,7 +77271,7 @@
    "id": "bon-anniversaire",
    "type": "expression",
    "level": "A1",
-   "place": 186,
+   "place": 225,
    "term": "bon anniversaire !",
    "en": [
     "happy birthday!"
@@ -77305,7 +77305,7 @@
    "id": "c-est-bon",
    "type": "expression",
    "level": "A1",
-   "place": 112,
+   "place": 130,
    "term": "c'est bon",
    "en": [
     "it's good, it tastes good",
@@ -77607,7 +77607,7 @@
    "id": "comment-allez-vous",
    "type": "expression",
    "level": "A1",
-   "place": 81,
+   "place": 99,
    "term": "comment allez-vous ? / comment vas-tu ?",
    "en": [
     "how are you?"
@@ -78309,7 +78309,7 @@
    "id": "des-a-present",
    "type": "expression",
    "level": "B2",
-   "place": 168,
+   "place": 167,
    "term": "dès à présent",
    "en": [
     "(starting) now, as of now"
@@ -80326,7 +80326,7 @@
    "type": "construction",
    "pos": "loc. impersonnelle",
    "level": "B2",
-   "place": 153,
+   "place": 152,
    "term": "il ne fait aucun doute que",
    "en": [
     "there is no doubt that"
@@ -80520,7 +80520,7 @@
    "id": "loin-de-la",
    "type": "expression",
    "level": "B2",
-   "place": 149,
+   "place": 148,
    "term": "loin de là",
    "en": [
     "far from it"
@@ -83233,7 +83233,7 @@
    "id": "bravo",
    "type": "expression",
    "level": "A1",
-   "place": 196,
+   "place": 195,
    "term": "bravo !",
    "en": [
     "well done!, bravo!"
@@ -83325,7 +83325,7 @@
    "id": "pardon",
    "type": "expression",
    "level": "A1",
-   "place": 89,
+   "place": 77,
    "term": "pardon",
    "en": [
     "sorry, excuse me",
@@ -83370,7 +83370,7 @@
    "id": "attention",
    "type": "expression",
    "level": "A1",
-   "place": 134,
+   "place": 143,
    "term": "attention !",
    "en": [
     "watch out!, careful!"
@@ -83846,7 +83846,7 @@
    "id": "ok",
    "type": "expression",
    "level": "A1",
-   "place": 71,
+   "place": 95,
    "term": "OK",
    "register": "familier",
    "en": [
@@ -84210,7 +84210,7 @@
    "id": "pas-mal",
    "type": "expression",
    "level": "A1",
-   "place": 175,
+   "place": 176,
    "term": "pas mal",
    "register": "familier",
    "en": [
@@ -84371,7 +84371,7 @@
    "id": "bonne-annee",
    "type": "expression",
    "level": "A1",
-   "place": 203,
+   "place": 202,
    "term": "bonne année !",
    "en": [
     "happy New Year!"
@@ -84453,7 +84453,7 @@
    "id": "bon-apres-midi",
    "type": "expression",
    "level": "A1",
-   "place": 194,
+   "place": 193,
    "term": "bon après-midi !",
    "en": [
     "have a good afternoon!"
@@ -84589,7 +84589,7 @@
    "id": "allons-y",
    "type": "expression",
    "level": "A1",
-   "place": 110,
+   "place": 129,
    "term": "allons-y !",
    "en": [
     "let's go!"
@@ -91848,7 +91848,7 @@
    "id": "a-ce-soir",
    "type": "expression",
    "level": "A1",
-   "place": 216,
+   "place": 217,
    "term": "à ce soir",
    "en": [
     "see you tonight, see you this evening"
@@ -92259,7 +92259,7 @@
    "id": "avoir-froid",
    "type": "expression",
    "level": "A1",
-   "place": 152,
+   "place": 156,
    "term": "avoir froid",
    "en": [
     "to feel cold"
@@ -92913,7 +92913,7 @@
    "id": "vue-d-ensemble",
    "type": "word",
    "level": "B2",
-   "place": 164,
+   "place": 163,
    "term": "vue d'ensemble",
    "pos": "nom",
    "gender": "f",
@@ -93116,7 +93116,7 @@
    "id": "matiere-premiere",
    "type": "word",
    "level": "B2",
-   "place": 157,
+   "place": 156,
    "term": "matière première",
    "pos": "nom",
    "gender": "f",
@@ -93247,7 +93247,7 @@
    "id": "etat-d-esprit",
    "type": "word",
    "level": "B2",
-   "place": 169,
+   "place": 168,
    "term": "état d'esprit",
    "pos": "nom",
    "gender": "m",
@@ -95302,7 +95302,7 @@
    "id": "sur-le-moment",
    "type": "expression",
    "level": "B2",
-   "place": 145,
+   "place": 170,
    "term": "sur le moment",
    "en": [
     "at the time, in the moment"
@@ -95698,7 +95698,7 @@
    "id": "par-moments",
    "type": "expression",
    "level": "B2",
-   "place": 150,
+   "place": 149,
    "term": "par moments",
    "en": [
     "at times, now and then"
@@ -95889,7 +95889,7 @@
    "id": "en-temps-normal",
    "type": "expression",
    "level": "B2",
-   "place": 165,
+   "place": 164,
    "term": "en temps normal",
    "en": [
     "normally, under normal circumstances"
@@ -95941,7 +95941,7 @@
    "id": "a-l-occasion",
    "type": "expression",
    "level": "B2",
-   "place": 162,
+   "place": 161,
    "term": "à l'occasion",
    "en": [
     "sometime, when you get the chance",
@@ -97889,7 +97889,7 @@
    "id": "en-jeu",
    "type": "expression",
    "level": "B2",
-   "place": 166,
+   "place": 165,
    "term": "en jeu",
    "en": [
     "at stake",
@@ -98741,7 +98741,7 @@
    "id": "dans-le-doute",
    "type": "expression",
    "level": "B2",
-   "place": 161,
+   "place": 160,
    "term": "dans le doute",
    "en": [
     "when in doubt, not sure"
@@ -100756,7 +100756,7 @@
    "id": "mettre-en-garde",
    "type": "expression",
    "level": "B2",
-   "place": 170,
+   "place": 169,
    "term": "mettre en garde (contre)",
    "en": [
     "to warn (about, against)"
@@ -101100,7 +101100,7 @@
    "type": "construction",
    "pos": "loc. verbale",
    "level": "B2",
-   "place": 158,
+   "place": 157,
    "term": "avoir affaire à",
    "en": [
     "to be dealing with, to have to deal with"
@@ -108293,7 +108293,7 @@
    "id": "mot-tu",
    "type": "word",
    "level": "A1",
-   "place": 12,
+   "place": 13,
    "rank": 61,
    "term": "tu",
    "en": [
@@ -108315,7 +108315,7 @@
    "id": "mot-avec",
    "type": "word",
    "level": "A1",
-   "place": 13,
+   "place": 15,
    "rank": 62,
    "term": "avec",
    "en": [
@@ -108336,7 +108336,7 @@
    "id": "mot-moi",
    "type": "word",
    "level": "A1",
-   "place": 19,
+   "place": 25,
    "rank": 66,
    "term": "moi",
    "en": [
@@ -108362,7 +108362,7 @@
    "id": "mot-vous",
    "type": "word",
    "level": "A1",
-   "place": 22,
+   "place": 29,
    "rank": 68,
    "term": "vous",
    "en": [
@@ -108391,7 +108391,7 @@
    "id": "mot-ou-where",
    "type": "word",
    "level": "A1",
-   "place": 16,
+   "place": 20,
    "rank": 64,
    "term": "où",
    "en": [
@@ -108417,7 +108417,7 @@
    "id": "mot-il",
    "type": "word",
    "level": "A1",
-   "place": 15,
+   "place": 18,
    "rank": 63,
    "term": "il",
    "en": [
@@ -108444,7 +108444,7 @@
    "id": "mot-elle",
    "type": "word",
    "level": "A1",
-   "place": 18,
+   "place": 23,
    "rank": 65,
    "term": "elle",
    "en": [
@@ -108474,7 +108474,7 @@
    "id": "mot-dans",
    "type": "word",
    "level": "A1",
-   "place": 21,
+   "place": 27,
    "rank": 67,
    "term": "dans",
    "en": [
@@ -108496,7 +108496,7 @@
    "id": "mot-pour",
    "type": "word",
    "level": "A1",
-   "place": 27,
+   "place": 34,
    "rank": 71,
    "term": "pour",
    "en": [
@@ -108522,7 +108522,7 @@
    "id": "mot-mon",
    "type": "word",
    "level": "A1",
-   "place": 25,
+   "place": 36,
    "rank": 70,
    "term": "mon / ma",
    "en": [
@@ -108548,7 +108548,7 @@
    "id": "mot-mais",
    "type": "word",
    "level": "A1",
-   "place": 24,
+   "place": 31,
    "rank": 69,
    "term": "mais",
    "en": [
@@ -108569,7 +108569,7 @@
    "id": "mot-qui",
    "type": "word",
    "level": "A1",
-   "place": 31,
+   "place": 48,
    "rank": 73,
    "term": "qui",
    "en": [
@@ -108598,7 +108598,7 @@
    "id": "mot-on",
    "type": "word",
    "level": "A1",
-   "place": 29,
+   "place": 39,
    "rank": 72,
    "term": "on",
    "en": [
@@ -108635,7 +108635,7 @@
    "id": "mot-nous",
    "type": "word",
    "level": "A1",
-   "place": 33,
+   "place": 44,
    "rank": 74,
    "term": "nous",
    "en": [
@@ -108667,7 +108667,7 @@
    "id": "mot-ou-or",
    "type": "word",
    "level": "A1",
-   "place": 39,
+   "place": 55,
    "rank": 77,
    "term": "ou",
    "en": [
@@ -108689,7 +108689,7 @@
    "id": "mot-ce",
    "type": "word",
    "level": "A1",
-   "place": 37,
+   "place": 53,
    "rank": 76,
    "term": "ce / cet / cette",
    "en": [
@@ -108715,7 +108715,7 @@
    "id": "mot-chez",
    "type": "word",
    "level": "A1",
-   "place": 35,
+   "place": 42,
    "rank": 75,
    "term": "chez",
    "en": [
@@ -108732,7 +108732,7 @@
      "en": "I'm at home."
     }
    ],
-   "notes": "Only before a person: chez Paul, chez le médecin.",
+   "notes": "Before a person or a company, not a place: chez Paul, chez le médecin, chez Renault, but « à la boulangerie ».",
    "tags": [
     "small words"
    ],
@@ -108751,7 +108751,7 @@
    "id": "mot-toi",
    "type": "word",
    "level": "A1",
-   "place": 43,
+   "place": 69,
    "rank": 79,
    "term": "toi",
    "en": [
@@ -108777,7 +108777,7 @@
    "id": "mot-sur",
    "type": "word",
    "level": "A1",
-   "place": 41,
+   "place": 50,
    "rank": 78,
    "term": "sur",
    "en": [
@@ -108804,7 +108804,7 @@
    "id": "mot-ca",
    "type": "word",
    "level": "A1",
-   "place": 45,
+   "place": 46,
    "rank": 80,
    "term": "ça",
    "en": [
@@ -108839,7 +108839,7 @@
    "id": "mot-parce-que",
    "type": "word",
    "level": "A1",
-   "place": 47,
+   "place": 58,
    "rank": 81,
    "term": "parce que",
    "en": [
@@ -108869,7 +108869,7 @@
    "id": "mot-ils",
    "type": "word",
    "level": "A1",
-   "place": 50,
+   "place": 60,
    "rank": 82,
    "term": "ils",
    "en": [
@@ -108891,7 +108891,7 @@
    "id": "mot-elles",
    "type": "word",
    "level": "A1",
-   "place": 58,
+   "place": 76,
    "rank": 86,
    "term": "elles",
    "en": [
@@ -108913,7 +108913,7 @@
    "id": "mot-ton",
    "type": "word",
    "level": "A1",
-   "place": 54,
+   "place": 66,
    "rank": 84,
    "term": "ton / ta",
    "en": [
@@ -108939,7 +108939,7 @@
    "id": "mot-quel",
    "type": "word",
    "level": "A1",
-   "place": 56,
+   "place": 73,
    "rank": 85,
    "term": "quel / quelle",
    "en": [
@@ -108965,7 +108965,7 @@
    "id": "mot-sans",
    "type": "word",
    "level": "A1",
-   "place": 52,
+   "place": 63,
    "rank": 83,
    "term": "sans",
    "en": [
@@ -108986,7 +108986,7 @@
    "id": "mot-sous",
    "type": "word",
    "level": "A1",
-   "place": 60,
+   "place": 78,
    "rank": 87,
    "term": "sous",
    "en": [
@@ -109012,7 +109012,7 @@
    "id": "mot-quoi",
    "type": "word",
    "level": "A1",
-   "place": 62,
+   "place": 81,
    "rank": 88,
    "term": "quoi",
    "en": [
@@ -109038,11 +109038,11 @@
    "id": "mot-voila",
    "type": "word",
    "level": "A1",
-   "place": 64,
+   "place": 84,
    "rank": 89,
    "term": "voilà",
    "en": [
-    "there is, there are",
+    "there is, there are (pointing it out)",
     "here you are, there you go"
    ],
    "pos": "préposition",
@@ -109052,11 +109052,11 @@
      "en": "There's your mother."
     },
     {
-     "fr": "Un café, s'il vous plaît. – Voilà.",
-     "en": "A coffee, please. – Here you are."
+     "fr": "— Un café, s'il vous plaît. — Voilà.",
+     "en": "'A coffee, please.' 'Here you are.'"
     }
    ],
-   "notes": "In conversation, it often stands for « voici » too.",
+   "notes": "It points at something: « Voilà le bus ». To say that something exists, use « il y a ». In conversation, « voilà » often stands for « voici » too.",
    "tags": [
     "small words"
    ],
@@ -109071,7 +109071,7 @@
    "id": "mot-voici",
    "type": "word",
    "level": "A1",
-   "place": 66,
+   "place": 88,
    "rank": 90,
    "term": "voici",
    "en": [
@@ -109164,7 +109164,7 @@
    "id": "accent-aigu",
    "type": "word",
    "level": "A1",
-   "place": 118,
+   "place": 135,
    "term": "accent aigu",
    "en": [
     "acute accent (as in é)"
@@ -109186,7 +109186,7 @@
    "id": "accent-grave",
    "type": "word",
    "level": "A1",
-   "place": 128,
+   "place": 140,
    "term": "accent grave",
    "en": [
     "grave accent (as in è)"
@@ -109255,7 +109255,7 @@
    "id": "comment-ca-s-ecrit",
    "type": "expression",
    "level": "A1",
-   "place": 73,
+   "place": 91,
    "term": "comment ça s'écrit ?",
    "en": [
     "how do you spell it?",

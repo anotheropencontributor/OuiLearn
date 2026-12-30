@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 62,
+ "version": 63,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -27,7 +27,7 @@
    "id": "tp-ne",
    "type": "word",
    "level": "A1",
-   "place": 599,
+   "place": 600,
    "term": "né",
    "en": [
     "born"
@@ -48,7 +48,7 @@
    "id": "tp-divorce-adj",
    "type": "word",
    "level": "A1",
-   "place": 542,
+   "place": 543,
    "term": "divorcé",
    "en": [
     "divorced"
@@ -98,7 +98,7 @@
    "id": "tp-grands-parents",
    "type": "word",
    "level": "A1",
-   "place": 257,
+   "place": 261,
    "term": "grands-parents",
    "en": [
     "grandparents"
@@ -166,7 +166,7 @@
    "id": "tp-date-de-naissance",
    "type": "word",
    "level": "A1",
-   "place": 354,
+   "place": 357,
    "term": "date de naissance",
    "en": [
     "date of birth"
@@ -188,7 +188,7 @@
    "id": "tp-numero-de-telephone",
    "type": "word",
    "level": "A1",
-   "place": 260,
+   "place": 264,
    "term": "numéro de téléphone",
    "en": [
     "phone number, telephone number"
@@ -230,7 +230,7 @@
    "id": "tp-demi-heure",
    "type": "word",
    "level": "A1",
-   "place": 480,
+   "place": 482,
    "term": "demi-heure",
    "en": [
     "half an hour"
@@ -858,7 +858,7 @@
    "id": "tp-il-fait-beau",
    "type": "expression",
    "level": "A1",
-   "place": 318,
+   "place": 320,
    "term": "il fait beau",
    "en": [
     "the weather is nice"
@@ -1058,7 +1058,7 @@
    "id": "tp-faire-du-sport",
    "type": "expression",
    "level": "A1",
-   "place": 419,
+   "place": 421,
    "term": "faire du sport",
    "en": [
     "to do sport, to exercise"
@@ -2248,7 +2248,7 @@
    "id": "tp-avoir-mal-a",
    "type": "construction",
    "level": "A1",
-   "place": 201,
+   "place": 204,
    "term": "avoir mal à…",
    "en": [
     "to have a pain in…",
@@ -3149,7 +3149,7 @@
    "id": "tp-c-est-par-ou",
    "type": "expression",
    "level": "A1",
-   "place": 202,
+   "place": 205,
    "term": "c'est par où ?",
    "en": [
     "which way is it?"
@@ -3185,7 +3185,7 @@
    "id": "tp-tout-droit",
    "type": "expression",
    "level": "A1",
-   "place": 319,
+   "place": 321,
    "term": "tout droit",
    "en": [
     "straight ahead, straight on"
@@ -3718,7 +3718,7 @@
    "id": "tp-faire-les-courses",
    "type": "expression",
    "level": "A1",
-   "place": 259,
+   "place": 263,
    "term": "faire les courses",
    "en": [
     "to do the shopping, to go grocery shopping"
@@ -4029,7 +4029,7 @@
    "id": "tp-cuillere",
    "type": "word",
    "level": "A1",
-   "place": 436,
+   "place": 438,
    "term": "cuillère",
    "en": [
     "spoon"
@@ -4051,7 +4051,7 @@
    "id": "tp-petits-pois",
    "type": "word",
    "level": "A2",
-   "place": 1387,
+   "place": 1386,
    "term": "petits pois",
    "en": [
     "peas"
@@ -4118,7 +4118,7 @@
    "id": "tp-pomme-de-terre",
    "type": "word",
    "level": "A1",
-   "place": 547,
+   "place": 548,
    "term": "pomme de terre",
    "en": [
     "potato"
@@ -4304,7 +4304,7 @@
    "id": "tp-salle-de-bains",
    "type": "word",
    "level": "A1",
-   "place": 420,
+   "place": 422,
    "term": "salle de bains",
    "en": [
     "bathroom"
@@ -4576,7 +4576,7 @@
    "id": "tp-etagere",
    "type": "word",
    "level": "A2",
-   "place": 1383,
+   "place": 1382,
    "term": "étagère",
    "en": [
     "shelf",
@@ -5390,7 +5390,7 @@
    "id": "tp-nationalite",
    "type": "word",
    "level": "A1",
-   "place": 373,
+   "place": 375,
    "term": "nationalité",
    "en": [
     "nationality, citizenship"
@@ -5676,7 +5676,7 @@
    "id": "tp-wifi",
    "type": "word",
    "level": "A1",
-   "place": 598,
+   "place": 599,
    "term": "wifi",
    "en": [
     "Wi-Fi"
@@ -7237,7 +7237,7 @@
    "id": "tp-devoirs",
    "type": "word",
    "level": "A1",
-   "place": 488,
+   "place": 490,
    "term": "devoirs",
    "en": [
     "homework"
@@ -7458,7 +7458,7 @@
    "id": "tp-maths",
    "type": "word",
    "level": "A1",
-   "place": 543,
+   "place": 544,
    "term": "maths",
    "en": [
     "maths (UK), math (US)"
@@ -7605,7 +7605,7 @@
    "id": "tp-ecole-maternelle",
    "type": "word",
    "level": "A2",
-   "place": 1386,
+   "place": 1385,
    "term": "école maternelle",
    "en": [
     "nursery school (UK), preschool (US)"
@@ -8861,7 +8861,7 @@
    "id": "tp-slt",
    "type": "word",
    "level": "A2",
-   "place": 1385,
+   "place": 1384,
    "term": "slt",
    "en": [
     "hi"
@@ -9134,7 +9134,7 @@
    "id": "tp-d-acc",
    "type": "expression",
    "level": "A2",
-   "place": 1388,
+   "place": 1387,
    "term": "d'acc",
    "en": [
     "OK, sure"

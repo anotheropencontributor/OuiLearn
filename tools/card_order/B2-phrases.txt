@@ -148,7 +148,6 @@ ca-me-touche
 comment-se-fait-il-que
 se-faire-a
 sur-le-coup
-sur-le-moment
 mettre-en-valeur
 pas-question-de
 tant-bien-que-mal
@@ -174,6 +173,7 @@ a-moins-de
 des-a-present
 etat-d-esprit
 mettre-en-garde
+sur-le-moment
 il-ne-reste-plus-qu-a
 de-passage
 pour-en-revenir

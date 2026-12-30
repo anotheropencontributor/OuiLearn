@@ -725,6 +725,19 @@ The button at the top of Progress makes a picture of what the learner did in a w
 - `SharePicture` draws 1080 by 1350 pixels, in the light version of the learner's colour set. The text size and the theme of the app don't change it. **The same in words** has its text to copy, which a screen reader reads for the picture.
 - `PictureSharing` opens the share sheet on a phone or a tablet, with the words of the picture as the message. A computer copies the picture. Every platform can save it as a PNG, which carries nothing but the picture.
 
+#### The picture of one routine
+
+Code: `ui/share/ShareCourseProgress.kt`, `ui/share/CourseShareViewModel.kt`, `core/routine/CourseDone.kt`.
+
+A [routine in weeks](#routines-in-weeks) has a picture of its own, for the whole of it or for one week. **Share my progress** stands over its weeks once one is in use or something in it is done, unless the routine has no lesson, text, or topic. A week with a lesson or a text done has **Share my progress in week 3** under its steps. **Share this routine**, at the top, sends the plan and nothing of this.
+
+- What counts are the routine's own lessons and texts that are done, whenever that was (`Course.done`). One done before the routine began counts, and so does one that two routines ask for, in both. A lesson that is in two weeks counts once in the whole. One to do again in the week in use counts for that week only once it has been, and in a later week not before that week is in use. A text that was deleted is in neither number.
+- The words are known ones of the topics it practises, then those that its finished lessons teach. The number of words counts the first kind alone.
+- Practice, days, and the streak aren't on it. The app counts them once for everything the learner does, so they say nothing about one routine.
+- **So far** names the week in use, whatever the date, or without one how many weeks there are and when they start. It says how many lessons and texts the routine has, unless the learner turns off **Out of how many**.
+- **Week** opens on the week in use, or on the one before it that has something while nothing of it is done yet. The arrows go through every week with something in it, also one that was done ahead. A week names up to three lessons and texts, counts more than that, and never says how many are left. A week off has no picture, and nor does one for an exam or a review that has no lesson, text, or topic.
+- A routine without weeks has no picture of its own, as **Share my progress** on Progress covers it.
+
 ## Languages and text
 
 ### Interface language

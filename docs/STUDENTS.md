@@ -62,7 +62,9 @@ If your teacher sends a list of words, open Browse, choose **Add a card**, then 
 
 ## Your progress is yours
 
-Nothing you do in the app is sent to your teacher or anyone else. If you want to show how you are doing, **Share my progress** on the Progress page makes a picture.
+Nothing you do in the app is sent to your teacher or anyone else. If you want to show how you are doing, **Share my progress** on the Progress page makes a picture of everything you do.
+
+For one course, open its routine and choose **Share my progress** over the list of weeks. The picture says how many of its lessons and texts you've done, and you can choose **Week** to show one week instead. You decide what is on it and who gets it. What you finished before the course began counts too, and if you work ahead, so do the later weeks.
 
 Your progress is saved only on your device. Before you change phones or uninstall the app, choose **Export backup** in Settings, under **Backups and data**.
 

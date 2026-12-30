@@ -544,6 +544,10 @@ In the routine, a circle is a day and a square is a step. The week stands right 
 
 The app is a supplement to other ways of learning and doesn't assess anyone. So the picture a learner can share says what they did and never how well: new words, lessons, and texts, with no level, score, streak, or comparison. A quiet week shows the words the learner is keeping. The picture is the one decorated thing in the app, since it is meant for other people to look at. Nothing in the app suggests sharing it.
 
+A routine in weeks has a picture of its own, since someone in a class may want to show that and not everything else they do. It says how far they are in the plan by lessons and texts, which are done or not, and leaves out amounts of practice and days, which the app doesn't keep for each routine. "9 of 24 lessons" is a place in a plan and not a mark, and the learner can take the 24 off. One week shows only what was done in it. A number of missing lessons there would read as a debt, to someone who joined late most of all.
+
+It goes by the week in use and not by the date, so it is as true for someone ahead of the class as for someone behind it. The row to it has an icon of a picture and stands in the page, because the share icon at the top already sends the routine itself.
+
 ### Sharing a routine
 
 A routine can go from one learner to another, or to a second device, as a message with a code at its end. The message says in words what the routine asks for, so it is of use to someone without the app, and any app that sends text can carry it. The code holds the name, steps, and days alone. A text of the sender's own that the routine names goes along in full under it, since nobody could read it otherwise. Nothing comes back to whoever sent it, and the app says what the message holds before it is sent.

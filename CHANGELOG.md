@@ -119,6 +119,7 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - When you paste a routine that is already under way, you can keep its dates or begin at its first week now. When you paste a newer copy of one whose dates you have moved, you can keep yours.
 - Teachers can mark the dates of a routine as those of a class. Students are told so before they change them.
 - If you use a week before it starts, its lessons and texts now wait for their days, however far off. They used to be asked for at once when the week was more than a few days away.
+- You can share your progress in one routine. **Share my progress**, above its weeks, makes a picture of the lessons and texts you've done in it, for the whole routine or one week. **Share my progress** on **Progress** still covers everything.
 - When you share a routine again after removing a week, that week also goes from the routine of whoever pastes the message. Their app needs this version for that.
 - The message for a routine you share has a link to install OuiLearn, and says when a step needs a newer version. If your version leaves out some steps, update the app and paste the message again.
 - The routine step for situations is now called **What would you say?**, like the practice it asks for, and opens it. It used to open the list of situations.

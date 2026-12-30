@@ -60,7 +60,6 @@ import app.ouilearn.core.routine.Course
 import app.ouilearn.core.routine.ReadyMade
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineCode
-import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.data.KeptCourse
 import app.ouilearn.data.Settings

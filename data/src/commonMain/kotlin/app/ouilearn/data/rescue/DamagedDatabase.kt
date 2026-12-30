@@ -61,9 +61,6 @@ internal class DamagedDatabase(private val pages: Pages) {
         for (other in places) if (!other.isIndex && other.name !in roots && trees.isTable(other.root)) trees.table(other.root) { true }
     }
 
-    /** Whether the file has anything of an OuiLearn database left in it. */
-    val isKnown: Boolean get() = roots.values.any { it != null } || homes.isNotEmpty()
-
     /** Whether [table] can have been in the database. An older version may not have made it yet. */
     fun mayHave(table: Table<*>): Boolean = !placesWhole || places.any { !it.isIndex && it.name == table.name }
 

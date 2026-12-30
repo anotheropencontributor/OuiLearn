@@ -65,7 +65,6 @@ import androidx.lifecycle.compose.currentStateAsState
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.conjugation.ConjugationVerb
 import app.ouilearn.core.conjugation.VerbSenses
-import app.ouilearn.core.deck.AlternativeTarget
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.PartOfSpeech
 import app.ouilearn.core.lessons.Lessons

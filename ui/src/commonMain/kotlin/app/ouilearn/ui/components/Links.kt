@@ -141,7 +141,6 @@ import app.ouilearn.ui.res.settings_text_rate
 import app.ouilearn.ui.res.settings_topic_practice_counts
 import app.ouilearn.ui.res.settings_topic_practice_counts_help
 import app.ouilearn.ui.res.settings_ui_text_size
-import app.ouilearn.ui.res.small_words_title
 import app.ouilearn.ui.res.which_tense_link
 import app.ouilearn.ui.res.words_link
 import app.ouilearn.ui.routine.activity

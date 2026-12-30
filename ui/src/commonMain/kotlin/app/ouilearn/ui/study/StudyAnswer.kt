@@ -12,7 +12,6 @@
 package app.ouilearn.ui.study
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
@@ -42,7 +41,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -65,7 +63,6 @@ import app.ouilearn.core.answer.Verdict
 import app.ouilearn.core.deck.Region
 import app.ouilearn.data.TypedWord
 import app.ouilearn.data.db.Direction
-import app.ouilearn.ui.components.SideBySideOrStacked
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.TonalIconButton
 import app.ouilearn.ui.components.VerdictIcon

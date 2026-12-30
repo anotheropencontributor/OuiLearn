@@ -282,8 +282,8 @@ class EnglishSpellingTest {
             comprised comprises compromise compromised compromising concise cruise cruising demise despise despised
             despises devise devised devises devising disable disguise disguised disguises disguising enterprise
             enterprising excise exercise exercised exercises exercising exorcise expertise franchise guise imprecise
-            improvisation improvise improvised improvising incise likewise louise malaise marquise mayonnaise
-            merchandise merchandising noise otherwise paradise porpoise praise praised praises praising precise
+            improvisation improvise improvised improvising incise likewise louise malaise marquise mauvaises
+            mayonnaise merchandise merchandising noise otherwise paradise porpoise praise praised praises praising precise
             premise premises promise promised promises promising raise raised raises raising revise revised revises
             revising rise rises rising sunrise supervise supervised supervises supervising surmise surprise surprised
             surprises surprising televise televised tortoise treatise turquoise uncompromising unwise uprising vise

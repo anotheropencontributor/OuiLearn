@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "license": "CC BY-SA 4.0",
  "reasons": {
   "du-de:masculine": {
@@ -465,6 +465,78 @@
   "order:two_not_command": {
    "en": "With ne … pas or plus, a command has the usual order again, without hyphens.",
    "fr": "À la forme négative, l'impératif reprend l'ordre habituel, sans traits d'union."
+  },
+  "bon-bien:good_m": {
+   "en": "Bon describes « {x} », which is masculine.",
+   "fr": "Bon qualifie « {x} », qui est masculin."
+  },
+  "bon-bien:good_f": {
+   "en": "Bon describes « {x} », which is feminine: bonne.",
+   "fr": "Bon qualifie « {x} », qui est féminin : bonne."
+  },
+  "bon-bien:good_mp": {
+   "en": "Bon describes « {x} », which is masculine plural: bons.",
+   "fr": "Bon qualifie « {x} », qui est masculin pluriel : bons."
+  },
+  "bon-bien:good_fp": {
+   "en": "Bon describes « {x} », which is feminine plural: bonnes.",
+   "fr": "Bon qualifie « {x} », qui est féminin pluriel : bonnes."
+  },
+  "bon-bien:well": {
+   "en": "It says how: « {x} » is a verb, and bien goes with a verb.",
+   "fr": "On dit comment : « {x} » est un verbe, et bien accompagne un verbe."
+  },
+  "bon-bien:best_m": {
+   "en": "Meilleur is said in place of « plus bon ». It describes « {x} », which is masculine.",
+   "fr": "Meilleur remplace « plus bon ». Il qualifie « {x} », qui est masculin."
+  },
+  "bon-bien:best_f": {
+   "en": "Meilleur is said in place of « plus bon ». « {x} » is feminine: meilleure.",
+   "fr": "Meilleur remplace « plus bon ». « {x} » est féminin : meilleure."
+  },
+  "bon-bien:best_mp": {
+   "en": "Meilleur is said in place of « plus bon ». « {x} » is masculine plural: meilleurs.",
+   "fr": "Meilleur remplace « plus bon ». « {x} » est masculin pluriel : meilleurs."
+  },
+  "bon-bien:best_fp": {
+   "en": "Meilleur is said in place of « plus bon ». « {x} » is feminine plural: meilleures.",
+   "fr": "Meilleur remplace « plus bon ». « {x} » est féminin pluriel : meilleures."
+  },
+  "bon-bien:better": {
+   "en": "Mieux is said in place of « plus bien ». It goes with a verb, here « {x} ».",
+   "fr": "Mieux remplace « plus bien ». Il accompagne un verbe, ici « {x} »."
+  },
+  "bon-bien:bad_m": {
+   "en": "Mauvais describes « {x} », which is masculine.",
+   "fr": "Mauvais qualifie « {x} », qui est masculin."
+  },
+  "bon-bien:bad_f": {
+   "en": "Mauvais describes « {x} », which is feminine: mauvaise.",
+   "fr": "Mauvais qualifie « {x} », qui est féminin : mauvaise."
+  },
+  "bon-bien:bad_fp": {
+   "en": "Mauvais describes « {x} », which is feminine plural: mauvaises.",
+   "fr": "Mauvais qualifie « {x} », qui est féminin pluriel : mauvaises."
+  },
+  "bon-bien:badly": {
+   "en": "It says how: mal goes with a verb, here « {x} », as bien does.",
+   "fr": "On dit comment : mal accompagne un verbe, ici « {x} », comme bien."
+  },
+  "bon-bien:worse_s": {
+   "en": "Pire means “worse” or, after an article, “the worst”. It describes « {x} », and is the same in the masculine and the feminine.",
+   "fr": "Pire veut dire « plus mauvais ». Il qualifie « {x} » et ne change pas au féminin."
+  },
+  "bon-bien:worse_p": {
+   "en": "Pire means “worse” or, after an article, “the worst”. « {x} » is plural: pires.",
+   "fr": "Pire veut dire « plus mauvais ». « {x} » est pluriel : pires."
+  },
+  "bon-bien:set": {
+   "en": "A set phrase to learn whole: « {x} ».",
+   "fr": "Une expression à retenir en entier : « {x} »."
+  },
+  "bon-bien:set_bad": {
+   "en": "After sentir, the adjective doesn't change: « {x} ».",
+   "fr": "Après sentir, l'adjectif reste invariable : « {x} »."
   }
  },
  "picked": [
@@ -974,6 +1046,194 @@
    "word": "ce dont",
    "en": "Ce dont stands for de and a thing: avoir besoin de, ce dont j'ai besoin.",
    "fr": "Ce dont remplace de et une chose : avoir besoin de, ce dont j'ai besoin."
+  },
+  {
+   "group": "bon-bien",
+   "word": "bon",
+   "for": [
+    "bonne",
+    "bons",
+    "bonnes"
+   ],
+   "en": "Bon is masculine singular: un bon café.",
+   "fr": "Bon est au masculin singulier : un bon café."
+  },
+  {
+   "group": "bon-bien",
+   "word": "bon",
+   "for": [
+    "bien"
+   ],
+   "en": "Bon describes a noun: un bon café.",
+   "fr": "Bon décrit un nom : un bon café."
+  },
+  {
+   "group": "bon-bien",
+   "word": "bon",
+   "for": [
+    "mieux",
+    "meilleur"
+   ],
+   "en": "Bon is good. More than bon is meilleur.",
+   "fr": "Bon n'exprime pas de comparaison : plus que bon, c'est meilleur."
+  },
+  {
+   "group": "bon-bien",
+   "word": "bonne",
+   "en": "Bonne is feminine singular: une bonne idée.",
+   "fr": "Bonne est au féminin singulier : une bonne idée."
+  },
+  {
+   "group": "bon-bien",
+   "word": "bons",
+   "en": "Bons is masculine plural: de bons amis.",
+   "fr": "Bons est au masculin pluriel : de bons amis."
+  },
+  {
+   "group": "bon-bien",
+   "word": "bonnes",
+   "en": "Bonnes is feminine plural: de bonnes idées.",
+   "fr": "Bonnes est au féminin pluriel : de bonnes idées."
+  },
+  {
+   "group": "bon-bien",
+   "word": "bien",
+   "for": [
+    "bon",
+    "bonne",
+    "bons",
+    "bonnes"
+   ],
+   "en": "Bien goes with a verb: elle chante bien.",
+   "fr": "Bien va avec un verbe : elle chante bien."
+  },
+  {
+   "group": "bon-bien",
+   "word": "bien",
+   "for": [
+    "mieux",
+    "meilleur"
+   ],
+   "en": "Bien is well. More than bien is mieux.",
+   "fr": "Bien n'exprime pas de comparaison : plus que bien, c'est mieux."
+  },
+  {
+   "group": "bon-bien",
+   "word": "meilleur",
+   "for": [
+    "bien",
+    "mieux",
+    "bon"
+   ],
+   "en": "Meilleur is more than bon, and describes a noun: un meilleur prix.",
+   "fr": "Meilleur, c'est plus que bon, et il décrit un nom : un meilleur prix."
+  },
+  {
+   "group": "bon-bien",
+   "word": "meilleur",
+   "for": [
+    "meilleure",
+    "meilleurs",
+    "meilleures"
+   ],
+   "en": "Meilleur is masculine singular: le meilleur prix.",
+   "fr": "Meilleur est au masculin singulier : le meilleur prix."
+  },
+  {
+   "group": "bon-bien",
+   "word": "meilleure",
+   "en": "Meilleure is feminine singular: la meilleure idée.",
+   "fr": "Meilleure est au féminin singulier : la meilleure idée."
+  },
+  {
+   "group": "bon-bien",
+   "word": "meilleurs",
+   "en": "Meilleurs is masculine plural: mes meilleurs amis.",
+   "fr": "Meilleurs est au masculin pluriel : mes meilleurs amis."
+  },
+  {
+   "group": "bon-bien",
+   "word": "meilleures",
+   "en": "Meilleures is feminine plural: les meilleures places.",
+   "fr": "Meilleures est au féminin pluriel : les meilleures places."
+  },
+  {
+   "group": "bon-bien",
+   "word": "mieux",
+   "en": "Mieux is more than bien, and goes with a verb: elle chante mieux.",
+   "fr": "Mieux, c'est plus que bien, et il va avec un verbe : elle chante mieux."
+  },
+  {
+   "group": "bon-bien",
+   "word": "mauvais",
+   "for": [
+    "mauvaise",
+    "mauvaises"
+   ],
+   "en": "Mauvais is masculine: un mauvais film.",
+   "fr": "Mauvais est au masculin : un mauvais film."
+  },
+  {
+   "group": "bon-bien",
+   "word": "mauvais",
+   "for": [
+    "mal"
+   ],
+   "en": "Mauvais describes a noun: un mauvais film.",
+   "fr": "Mauvais décrit un nom : un mauvais film."
+  },
+  {
+   "group": "bon-bien",
+   "word": "mauvais",
+   "for": [
+    "pire",
+    "pires"
+   ],
+   "en": "Mauvais is bad. More than mauvais is pire.",
+   "fr": "Mauvais n'exprime pas de comparaison : plus que mauvais, c'est pire."
+  },
+  {
+   "group": "bon-bien",
+   "word": "mauvaise",
+   "en": "Mauvaise is feminine singular: une mauvaise idée.",
+   "fr": "Mauvaise est au féminin singulier : une mauvaise idée."
+  },
+  {
+   "group": "bon-bien",
+   "word": "mauvaises",
+   "en": "Mauvaises is feminine plural: de mauvaises idées.",
+   "fr": "Mauvaises est au féminin pluriel : de mauvaises idées."
+  },
+  {
+   "group": "bon-bien",
+   "word": "mal",
+   "en": "Mal goes with a verb: il chante mal.",
+   "fr": "Mal va avec un verbe : il chante mal."
+  },
+  {
+   "group": "bon-bien",
+   "word": "pire",
+   "for": [
+    "mal",
+    "mauvais"
+   ],
+   "en": "Pire is worse, for comparing: c'est pire qu'hier.",
+   "fr": "Pire sert à comparer : c'est pire qu'hier."
+  },
+  {
+   "group": "bon-bien",
+   "word": "pire",
+   "for": [
+    "pires"
+   ],
+   "en": "Pire is singular: le pire jour.",
+   "fr": "Pire est au singulier : le pire jour."
+  },
+  {
+   "group": "bon-bien",
+   "word": "pires",
+   "en": "Pires is plural: les pires jours.",
+   "fr": "Pires est au pluriel : les pires jours."
   }
  ],
  "questions": [
@@ -26016,6 +26276,1907 @@
     "ce qui",
     "ce qu'",
     "ce dont"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "A2",
+   "fr": "C'est un ___ dictionnaire.",
+   "en": "It's a good dictionary.",
+   "reason": "bon-bien:good_m",
+   "point": "adverbes",
+   "about": [
+    "dictionnaire"
+   ],
+   "answer": "bon",
+   "choices": [
+    "bon",
+    "bonne",
+    "bons",
+    "bonnes",
+    "bien"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "A2",
+   "fr": "Voilà une ___ nouvelle !",
+   "en": "That's good news!",
+   "reason": "bon-bien:good_f",
+   "point": "adverbes",
+   "about": [
+    "nouvelle"
+   ],
+   "answer": "bonne",
+   "choices": [
+    "bon",
+    "bonne",
+    "bons",
+    "bonnes",
+    "bien"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "A2",
+   "fr": "Tu as de ___ notes en histoire.",
+   "en": "You get good marks in history.",
+   "reason": "bon-bien:good_fp",
+   "point": "adverbes",
+   "about": [
+    "notes"
+   ],
+   "answer": "bonnes",
+   "choices": [
+    "bon",
+    "bonne",
+    "bons",
+    "bonnes",
+    "bien"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "A2",
+   "fr": "Il a de ___ amis à Lille.",
+   "en": "He has good friends in Lille.",
+   "reason": "bon-bien:good_mp",
+   "point": "adverbes",
+   "about": [
+    "amis"
+   ],
+   "answer": "bons",
+   "choices": [
+    "bon",
+    "bonne",
+    "bons",
+    "bonnes",
+    "bien"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "A2",
+   "fr": "Cette soupe est très ___.",
+   "en": "This soup is very good.",
+   "reason": "bon-bien:good_f",
+   "point": "adverbes",
+   "about": [
+    "soupe"
+   ],
+   "answer": "bonne",
+   "choices": [
+    "bon",
+    "bonne",
+    "bons",
+    "bonnes",
+    "bien"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "A2",
+   "fr": "Ces gâteaux sont vraiment ___.",
+   "en": "These cakes are really good.",
+   "reason": "bon-bien:good_mp",
+   "point": "adverbes",
+   "about": [
+    "gâteaux"
+   ],
+   "answer": "bons",
+   "choices": [
+    "bon",
+    "bonne",
+    "bons",
+    "bonnes",
+    "bien"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "A2",
+   "fr": "Nous avons passé une ___ soirée.",
+   "en": "We had a good evening.",
+   "reason": "bon-bien:good_f",
+   "point": "adverbes",
+   "about": [
+    "soirée"
+   ],
+   "answer": "bonne",
+   "choices": [
+    "bon",
+    "bonne",
+    "bons",
+    "bonnes",
+    "bien"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "A2",
+   "fr": "Tu peux me recommander un ___ dentiste ?",
+   "en": "Can you recommend me a good dentist?",
+   "reason": "bon-bien:good_m",
+   "point": "adverbes",
+   "about": [
+    "dentiste"
+   ],
+   "answer": "bon",
+   "choices": [
+    "bon",
+    "bonne",
+    "bons",
+    "bonnes",
+    "bien"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "A2",
+   "fr": "Les fraises sont ___ cette année.",
+   "en": "The strawberries are good this year.",
+   "reason": "bon-bien:good_fp",
+   "point": "adverbes",
+   "about": [
+    "fraises"
+   ],
+   "answer": "bonnes",
+   "choices": [
+    "bon",
+    "bonne",
+    "bons",
+    "bonnes",
+    "bien"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "A2",
+   "fr": "Mon frère nage ___.",
+   "en": "My brother swims well.",
+   "reason": "bon-bien:well",
+   "point": "adverbes",
+   "about": [
+    "nager"
+   ],
+   "answer": "bien",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "A2",
+   "fr": "Tu as ___ dormi ?",
+   "en": "Did you sleep well?",
+   "reason": "bon-bien:well",
+   "point": "adverbes",
+   "about": [
+    "dormir"
+   ],
+   "answer": "bien",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "A2",
+   "fr": "Je ne vois pas ___ le tableau.",
+   "en": "I can't see the board well.",
+   "reason": "bon-bien:well",
+   "point": "adverbes",
+   "about": [
+    "voir"
+   ],
+   "answer": "bien",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "A2",
+   "fr": "Elle danse ___, ta sœur !",
+   "en": "Your sister dances well!",
+   "reason": "bon-bien:well",
+   "point": "adverbes",
+   "about": [
+    "danser"
+   ],
+   "answer": "bien",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "A2",
+   "fr": "Mes parents vont ___.",
+   "en": "My parents are well.",
+   "reason": "bon-bien:well",
+   "point": "adverbes",
+   "about": [
+    "aller"
+   ],
+   "answer": "bien",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "A2",
+   "fr": "Ils ont ___ joué samedi.",
+   "en": "They played well on Saturday.",
+   "reason": "bon-bien:well",
+   "point": "adverbes",
+   "about": [
+    "jouer"
+   ],
+   "answer": "bien",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "A2",
+   "fr": "Cette veste te va ___.",
+   "en": "That jacket suits you.",
+   "reason": "bon-bien:well",
+   "point": "adverbes",
+   "about": [
+    "aller"
+   ],
+   "answer": "bien",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "A2",
+   "fr": "On mange ___ chez ta mère.",
+   "en": "You eat well at your mother's.",
+   "reason": "bon-bien:well",
+   "point": "adverbes",
+   "about": [
+    "manger"
+   ],
+   "answer": "bien",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "A2",
+   "fr": "Ferme ___ la porte, s'il te plaît.",
+   "en": "Close the door properly, please.",
+   "reason": "bon-bien:well",
+   "point": "adverbes",
+   "about": [
+    "fermer"
+   ],
+   "answer": "bien",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "A2",
+   "fr": "Ce pain est ___ que l'autre.",
+   "en": "This bread is better than the other one.",
+   "reason": "bon-bien:best_m",
+   "point": "comparatif",
+   "about": [
+    "pain"
+   ],
+   "answer": "meilleur",
+   "choices": [
+    "meilleur",
+    "meilleure",
+    "meilleurs",
+    "meilleures",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "A2",
+   "fr": "La pizza est ___ ici.",
+   "en": "The pizza is better here.",
+   "reason": "bon-bien:best_f",
+   "point": "comparatif",
+   "about": [
+    "pizza"
+   ],
+   "answer": "meilleure",
+   "choices": [
+    "meilleur",
+    "meilleure",
+    "meilleurs",
+    "meilleures",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "A2",
+   "fr": "Marie est ma ___ amie.",
+   "en": "Marie is my best friend.",
+   "reason": "bon-bien:best_f",
+   "point": "comparatif",
+   "about": [
+    "amie"
+   ],
+   "answer": "meilleure",
+   "choices": [
+    "meilleur",
+    "meilleure",
+    "meilleurs",
+    "meilleures",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "A2",
+   "fr": "Les tomates sont ___ en été.",
+   "en": "Tomatoes are better in summer.",
+   "reason": "bon-bien:best_fp",
+   "point": "comparatif",
+   "about": [
+    "tomates"
+   ],
+   "answer": "meilleures",
+   "choices": [
+    "meilleur",
+    "meilleure",
+    "meilleurs",
+    "meilleures",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "A2",
+   "fr": "Ses films récents sont ___.",
+   "en": "His recent films are better.",
+   "reason": "bon-bien:best_mp",
+   "point": "comparatif",
+   "about": [
+    "films"
+   ],
+   "answer": "meilleurs",
+   "choices": [
+    "meilleur",
+    "meilleure",
+    "meilleurs",
+    "meilleures",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "A2",
+   "fr": "C'est le ___ café du quartier.",
+   "en": "It's the best café in the area.",
+   "reason": "bon-bien:best_m",
+   "point": "comparatif",
+   "about": [
+    "café"
+   ],
+   "answer": "meilleur",
+   "choices": [
+    "meilleur",
+    "meilleure",
+    "meilleurs",
+    "meilleures",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "A2",
+   "fr": "Elle chante ___ que moi.",
+   "en": "She sings better than me.",
+   "reason": "bon-bien:better",
+   "point": "comparatif",
+   "about": [
+    "chanter"
+   ],
+   "answer": "mieux",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "A2",
+   "fr": "Je vais ___ aujourd'hui.",
+   "en": "I'm better today.",
+   "reason": "bon-bien:better",
+   "point": "comparatif",
+   "about": [
+    "aller"
+   ],
+   "answer": "mieux",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "A2",
+   "fr": "Tu parles ___ que l'année dernière.",
+   "en": "You speak better than last year.",
+   "reason": "bon-bien:better",
+   "point": "comparatif",
+   "about": [
+    "parler"
+   ],
+   "answer": "mieux",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "A2",
+   "fr": "On voit ___ d'ici.",
+   "en": "You can see better from here.",
+   "reason": "bon-bien:better",
+   "point": "comparatif",
+   "about": [
+    "voir"
+   ],
+   "answer": "mieux",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "A2",
+   "fr": "Il fait ___ temps depuis lundi.",
+   "en": "The weather has been bad since Monday.",
+   "reason": "bon-bien:bad_m",
+   "point": "adverbes",
+   "about": [
+    "temps"
+   ],
+   "answer": "mauvais",
+   "choices": [
+    "mauvais",
+    "mauvaise",
+    "mauvaises",
+    "mal"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "A2",
+   "fr": "C'est une ___ idée.",
+   "en": "It's a bad idea.",
+   "reason": "bon-bien:bad_f",
+   "point": "adverbes",
+   "about": [
+    "idée"
+   ],
+   "answer": "mauvaise",
+   "choices": [
+    "mauvais",
+    "mauvaise",
+    "mauvaises",
+    "mal"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "A2",
+   "fr": "Le bébé a ___ dormi cette nuit.",
+   "en": "The baby slept badly last night.",
+   "reason": "bon-bien:badly",
+   "point": "adverbes",
+   "about": [
+    "dormir"
+   ],
+   "answer": "mal",
+   "choices": [
+    "mauvais",
+    "mal",
+    "pire"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "A2",
+   "fr": "Ce lit est ___ pour le dos.",
+   "en": "This bed is bad for your back.",
+   "reason": "bon-bien:bad_m",
+   "point": "adverbes",
+   "about": [
+    "lit"
+   ],
+   "answer": "mauvais",
+   "choices": [
+    "mauvais",
+    "mauvaise",
+    "mauvaises",
+    "mal"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "A2",
+   "fr": "Mon grand-père entend ___.",
+   "en": "My grandfather doesn't hear well.",
+   "reason": "bon-bien:badly",
+   "point": "adverbes",
+   "about": [
+    "entendre"
+   ],
+   "answer": "mal",
+   "choices": [
+    "mauvais",
+    "mal",
+    "pire"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "A2",
+   "fr": "Il a reçu de ___ nouvelles.",
+   "en": "He got bad news.",
+   "reason": "bon-bien:bad_fp",
+   "point": "adverbes",
+   "about": [
+    "nouvelles"
+   ],
+   "answer": "mauvaises",
+   "choices": [
+    "mauvais",
+    "mauvaise",
+    "mauvaises",
+    "mal"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "A2",
+   "fr": "Ce parfum sent ___.",
+   "en": "This perfume smells nice.",
+   "reason": "bon-bien:set",
+   "point": "adverbes",
+   "about": [
+    "sentir bon"
+   ],
+   "answer": "bon",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B1",
+   "fr": "Je cherche une ___ raison de rester.",
+   "en": "I'm looking for a good reason to stay.",
+   "reason": "bon-bien:good_f",
+   "point": "adverbes",
+   "about": [
+    "raison"
+   ],
+   "answer": "bonne",
+   "choices": [
+    "bon",
+    "bonne",
+    "bons",
+    "bonnes",
+    "bien"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B1",
+   "fr": "Elle donne toujours de ___ conseils.",
+   "en": "She always gives good advice.",
+   "reason": "bon-bien:good_mp",
+   "point": "adverbes",
+   "about": [
+    "conseils"
+   ],
+   "answer": "bons",
+   "choices": [
+    "bon",
+    "bonne",
+    "bons",
+    "bonnes",
+    "bien"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B1",
+   "fr": "As-tu pris la ___ route ?",
+   "en": "Did you take the right road?",
+   "reason": "bon-bien:good_f",
+   "point": "adverbes",
+   "about": [
+    "route"
+   ],
+   "answer": "bonne",
+   "choices": [
+    "bon",
+    "bonne",
+    "bons",
+    "bonnes",
+    "bien"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B1",
+   "fr": "Ce sont de ___ questions.",
+   "en": "Those are good questions.",
+   "reason": "bon-bien:good_fp",
+   "point": "adverbes",
+   "about": [
+    "questions"
+   ],
+   "answer": "bonnes",
+   "choices": [
+    "bon",
+    "bonne",
+    "bons",
+    "bonnes",
+    "bien"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B1",
+   "fr": "Ce travail est ___ payé.",
+   "en": "This job is well paid.",
+   "reason": "bon-bien:well",
+   "point": "adverbes",
+   "about": [
+    "payer"
+   ],
+   "answer": "bien",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B1",
+   "fr": "Je me sens ___ dans cet appartement.",
+   "en": "I feel good in this flat.",
+   "reason": "bon-bien:well",
+   "point": "adverbes",
+   "about": [
+    "se sentir"
+   ],
+   "answer": "bien",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B1",
+   "fr": "Il a ___ fait de t'appeler.",
+   "en": "He was right to call you.",
+   "reason": "bon-bien:well",
+   "point": "adverbes",
+   "about": [
+    "faire"
+   ],
+   "answer": "bien",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B1",
+   "fr": "Tu t'entends ___ avec tes voisins ?",
+   "en": "Do you get on well with your neighbours?",
+   "reason": "bon-bien:well",
+   "point": "adverbes",
+   "about": [
+    "s'entendre"
+   ],
+   "answer": "bien",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B1",
+   "fr": "Leur nouvelle maison est ___ située.",
+   "en": "Their new house is well located.",
+   "reason": "bon-bien:well",
+   "point": "adverbes",
+   "about": [
+    "situer"
+   ],
+   "answer": "bien",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B1",
+   "fr": "C'est la ___ solution pour tout le monde.",
+   "en": "It's the best solution for everyone.",
+   "reason": "bon-bien:best_f",
+   "point": "comparatif",
+   "about": [
+    "solution"
+   ],
+   "answer": "meilleure",
+   "choices": [
+    "meilleur",
+    "meilleure",
+    "meilleurs",
+    "meilleures",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B1",
+   "fr": "Les ___ moments sont souvent les plus simples.",
+   "en": "The best moments are often the simplest.",
+   "reason": "bon-bien:best_mp",
+   "point": "comparatif",
+   "about": [
+    "moments"
+   ],
+   "answer": "meilleurs",
+   "choices": [
+    "meilleur",
+    "meilleure",
+    "meilleurs",
+    "meilleures",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B1",
+   "fr": "Ses résultats sont ___ qu'en janvier.",
+   "en": "Her results are better than in January.",
+   "reason": "bon-bien:best_mp",
+   "point": "comparatif",
+   "about": [
+    "résultats"
+   ],
+   "answer": "meilleurs",
+   "choices": [
+    "meilleur",
+    "meilleure",
+    "meilleurs",
+    "meilleures",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B1",
+   "fr": "Quelles sont tes ___ recettes ?",
+   "en": "What are your best recipes?",
+   "reason": "bon-bien:best_fp",
+   "point": "comparatif",
+   "about": [
+    "recettes"
+   ],
+   "answer": "meilleures",
+   "choices": [
+    "meilleur",
+    "meilleure",
+    "meilleurs",
+    "meilleures",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B1",
+   "fr": "Je n'ai jamais lu de ___ roman.",
+   "en": "I've never read a better novel.",
+   "reason": "bon-bien:best_m",
+   "point": "comparatif",
+   "about": [
+    "roman"
+   ],
+   "answer": "meilleur",
+   "choices": [
+    "meilleur",
+    "meilleure",
+    "meilleurs",
+    "meilleures",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B1",
+   "fr": "Je comprends ___ quand tu parles lentement.",
+   "en": "I understand better when you speak slowly.",
+   "reason": "bon-bien:better",
+   "point": "comparatif",
+   "about": [
+    "comprendre"
+   ],
+   "answer": "mieux",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B1",
+   "fr": "Elle se sent ___ depuis hier.",
+   "en": "She has been feeling better since yesterday.",
+   "reason": "bon-bien:better",
+   "point": "comparatif",
+   "about": [
+    "se sentir"
+   ],
+   "answer": "mieux",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B1",
+   "fr": "C'est Paul qui cuisine le ___.",
+   "en": "Paul is the one who cooks best.",
+   "reason": "bon-bien:better",
+   "point": "comparatif",
+   "about": [
+    "cuisiner"
+   ],
+   "answer": "mieux",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B1",
+   "fr": "Tu ferais ___ de te reposer.",
+   "en": "You'd do better to rest.",
+   "reason": "bon-bien:better",
+   "point": "comparatif",
+   "about": [
+    "faire"
+   ],
+   "answer": "mieux",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B1",
+   "fr": "Je connais ___ Lyon que Paris.",
+   "en": "I know Lyon better than Paris.",
+   "reason": "bon-bien:better",
+   "point": "comparatif",
+   "about": [
+    "connaître"
+   ],
+   "answer": "mieux",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B1",
+   "fr": "Il vaut ___ réserver une table.",
+   "en": "It's better to book a table.",
+   "reason": "bon-bien:set",
+   "point": "adverbes",
+   "about": [
+    "il vaut mieux"
+   ],
+   "answer": "mieux",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B1",
+   "fr": "J'aime ___ le thé que le café.",
+   "en": "I like tea better than coffee.",
+   "reason": "bon-bien:set",
+   "point": "adverbes",
+   "about": [
+    "aimer mieux"
+   ],
+   "answer": "mieux",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B1",
+   "fr": "Tu as réussi ? Tant ___ !",
+   "en": "Did you pass? So much the better!",
+   "reason": "bon-bien:set",
+   "point": "adverbes",
+   "about": [
+    "tant mieux"
+   ],
+   "answer": "mieux",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B1",
+   "fr": "Ces chaussures sont ___ marché.",
+   "en": "These shoes are cheap.",
+   "reason": "bon-bien:set",
+   "point": "adverbes",
+   "about": [
+    "bon marché"
+   ],
+   "answer": "bon",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B1",
+   "fr": "Le temps est encore ___ qu'hier.",
+   "en": "The weather is even worse than yesterday.",
+   "reason": "bon-bien:worse_s",
+   "point": "comparatif",
+   "about": [
+    "temps"
+   ],
+   "answer": "pire",
+   "choices": [
+    "mauvais",
+    "mal",
+    "pire",
+    "pires"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B1",
+   "fr": "C'est la ___ journée de ma vie.",
+   "en": "It's the worst day of my life.",
+   "reason": "bon-bien:worse_s",
+   "point": "comparatif",
+   "about": [
+    "journée"
+   ],
+   "answer": "pire",
+   "choices": [
+    "mauvais",
+    "mal",
+    "pire",
+    "pires"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B1",
+   "fr": "J'ai ___ compris l'exercice.",
+   "en": "I misunderstood the exercise.",
+   "reason": "bon-bien:badly",
+   "point": "adverbes",
+   "about": [
+    "comprendre"
+   ],
+   "answer": "mal",
+   "choices": [
+    "mauvais",
+    "mal",
+    "pire"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B1",
+   "fr": "La réunion s'est ___ passée.",
+   "en": "The meeting went badly.",
+   "reason": "bon-bien:badly",
+   "point": "adverbes",
+   "about": [
+    "se passer"
+   ],
+   "answer": "mal",
+   "choices": [
+    "mauvais",
+    "mal",
+    "pire"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B1",
+   "fr": "Elle est de ___ humeur ce matin.",
+   "en": "She's in a bad mood this morning.",
+   "reason": "bon-bien:bad_f",
+   "point": "adverbes",
+   "about": [
+    "humeur"
+   ],
+   "answer": "mauvaise",
+   "choices": [
+    "mauvais",
+    "mauvaise",
+    "mauvaises",
+    "mal"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B1",
+   "fr": "Ce fromage sent ___.",
+   "en": "This cheese smells bad.",
+   "reason": "bon-bien:set_bad",
+   "point": "adverbes",
+   "about": [
+    "sentir mauvais"
+   ],
+   "answer": "mauvais",
+   "choices": [
+    "mauvais",
+    "mauvaise",
+    "mal",
+    "pire"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B2",
+   "fr": "Il a fait une ___ partie du travail seul.",
+   "en": "He did a good part of the work alone.",
+   "reason": "bon-bien:good_f",
+   "point": "adverbes",
+   "about": [
+    "partie"
+   ],
+   "answer": "bonne",
+   "choices": [
+    "bon",
+    "bonne",
+    "bons",
+    "bonnes",
+    "bien"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B2",
+   "fr": "Ce sont de ___ élèves, mais ils manquent de confiance.",
+   "en": "They're good pupils, but they lack confidence.",
+   "reason": "bon-bien:good_mp",
+   "point": "adverbes",
+   "about": [
+    "élèves"
+   ],
+   "answer": "bons",
+   "choices": [
+    "bon",
+    "bonne",
+    "bons",
+    "bonnes",
+    "bien"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B2",
+   "fr": "Elles sont ___ en maths, toutes les trois.",
+   "en": "All three of them are good at maths.",
+   "reason": "bon-bien:good_fp",
+   "point": "adverbes",
+   "about": [
+    "elles"
+   ],
+   "answer": "bonnes",
+   "choices": [
+    "bon",
+    "bonne",
+    "bons",
+    "bonnes",
+    "bien"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B2",
+   "fr": "Tout s'est ___ terminé.",
+   "en": "It all ended well.",
+   "reason": "bon-bien:well",
+   "point": "adverbes",
+   "about": [
+    "se terminer"
+   ],
+   "answer": "bien",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B2",
+   "fr": "Le rapport est ___ documenté.",
+   "en": "The report is well documented.",
+   "reason": "bon-bien:well",
+   "point": "adverbes",
+   "about": [
+    "documenter"
+   ],
+   "answer": "bien",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B2",
+   "fr": "Voilà un argument ___ trouvé.",
+   "en": "That's a clever argument.",
+   "reason": "bon-bien:well",
+   "point": "adverbes",
+   "about": [
+    "trouver"
+   ],
+   "answer": "bien",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B2",
+   "fr": "Elle a obtenu de ___ conditions que nous.",
+   "en": "She got better terms than we did.",
+   "reason": "bon-bien:best_fp",
+   "point": "comparatif",
+   "about": [
+    "conditions"
+   ],
+   "answer": "meilleures",
+   "choices": [
+    "meilleur",
+    "meilleure",
+    "meilleurs",
+    "meilleures",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B2",
+   "fr": "La ___ façon d'apprendre est de pratiquer.",
+   "en": "The best way to learn is to practise.",
+   "reason": "bon-bien:best_f",
+   "point": "comparatif",
+   "about": [
+    "façon"
+   ],
+   "answer": "meilleure",
+   "choices": [
+    "meilleur",
+    "meilleure",
+    "meilleurs",
+    "meilleures",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B2",
+   "fr": "Rien de ___ qu'un bain chaud après une journée de ski.",
+   "en": "There's nothing better than a hot bath after a day's skiing.",
+   "reason": "bon-bien:best_m",
+   "point": "comparatif",
+   "about": [
+    "rien"
+   ],
+   "answer": "meilleur",
+   "choices": [
+    "meilleur",
+    "meilleure",
+    "meilleurs",
+    "meilleures",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B2",
+   "fr": "Que le ___ gagne !",
+   "en": "May the best man win!",
+   "reason": "bon-bien:best_m",
+   "point": "comparatif",
+   "about": [
+    "celui"
+   ],
+   "answer": "meilleur",
+   "choices": [
+    "meilleur",
+    "meilleure",
+    "meilleurs",
+    "meilleures",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B2",
+   "fr": "Avec du citron, le poisson sent ___.",
+   "en": "With lemon, fish smells better.",
+   "reason": "bon-bien:set",
+   "point": "adverbes",
+   "about": [
+    "sentir meilleur"
+   ],
+   "answer": "meilleur",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B2",
+   "fr": "Il travaille ___ sous pression.",
+   "en": "He works better under pressure.",
+   "reason": "bon-bien:better",
+   "point": "comparatif",
+   "about": [
+    "travailler"
+   ],
+   "answer": "mieux",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B2",
+   "fr": "C'est le candidat le ___ préparé.",
+   "en": "He's the best-prepared candidate.",
+   "reason": "bon-bien:better",
+   "point": "comparatif",
+   "about": [
+    "préparer"
+   ],
+   "answer": "mieux",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B2",
+   "fr": "Son français va de ___ en mieux.",
+   "en": "Her French is getting better and better.",
+   "reason": "bon-bien:set",
+   "point": "adverbes",
+   "about": [
+    "de mieux en mieux"
+   ],
+   "answer": "mieux",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B2",
+   "fr": "J'ai fait de mon ___.",
+   "en": "I did my best.",
+   "reason": "bon-bien:set",
+   "point": "adverbes",
+   "about": [
+    "faire de son mieux"
+   ],
+   "answer": "mieux",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B2",
+   "fr": "Faute de ___, nous dormirons dans la voiture.",
+   "en": "For want of anything better, we'll sleep in the car.",
+   "reason": "bon-bien:set",
+   "point": "adverbes",
+   "about": [
+    "faute de mieux"
+   ],
+   "answer": "mieux",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B2",
+   "fr": "Elle va ___, mais elle doit encore se reposer.",
+   "en": "She's better, but she still needs to rest.",
+   "reason": "bon-bien:better",
+   "point": "comparatif",
+   "about": [
+    "aller"
+   ],
+   "answer": "mieux",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B2",
+   "fr": "Les conséquences seraient ___ encore.",
+   "en": "The consequences would be even worse.",
+   "reason": "bon-bien:worse_p",
+   "point": "comparatif",
+   "about": [
+    "conséquences"
+   ],
+   "answer": "pires",
+   "choices": [
+    "mauvais",
+    "mal",
+    "pire",
+    "pires"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B2",
+   "fr": "Dans le ___ des cas, on prendra un taxi.",
+   "en": "If the worst comes to the worst, we'll take a taxi.",
+   "reason": "bon-bien:worse_s",
+   "point": "comparatif",
+   "about": [
+    "cas"
+   ],
+   "answer": "pire",
+   "choices": [
+    "mauvais",
+    "mal",
+    "pire",
+    "pires"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B2",
+   "fr": "Ce texte est ___ traduit.",
+   "en": "This text is badly translated.",
+   "reason": "bon-bien:badly",
+   "point": "adverbes",
+   "about": [
+    "traduire"
+   ],
+   "answer": "mal",
+   "choices": [
+    "mauvais",
+    "mal",
+    "pire"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B2",
+   "fr": "Il a pris de ___ habitudes.",
+   "en": "He has got into bad habits.",
+   "reason": "bon-bien:bad_fp",
+   "point": "adverbes",
+   "about": [
+    "habitudes"
+   ],
+   "answer": "mauvaises",
+   "choices": [
+    "mauvais",
+    "mauvaise",
+    "mauvaises",
+    "mal"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B2",
+   "fr": "Ce choix est ___ pour l'environnement.",
+   "en": "This choice is bad for the environment.",
+   "reason": "bon-bien:bad_m",
+   "point": "adverbes",
+   "about": [
+    "choix"
+   ],
+   "answer": "mauvais",
+   "choices": [
+    "mauvais",
+    "mauvaise",
+    "mauvaises",
+    "mal"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "B2",
+   "fr": "L'équipe a tenu ___ jusqu'à la fin.",
+   "en": "The team held out until the end.",
+   "reason": "bon-bien:set",
+   "point": "adverbes",
+   "about": [
+    "tenir bon"
+   ],
+   "answer": "bon",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "C1",
+   "fr": "La loi a été ___ accueillie par les syndicats.",
+   "en": "The law was well received by the unions.",
+   "reason": "bon-bien:well",
+   "point": "adverbes",
+   "about": [
+    "accueillir"
+   ],
+   "answer": "bien",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "C1",
+   "fr": "On aurait pu espérer un ___ accueil.",
+   "en": "A better reception might have been hoped for.",
+   "reason": "bon-bien:best_m",
+   "point": "comparatif",
+   "about": [
+    "accueil"
+   ],
+   "answer": "meilleur",
+   "choices": [
+    "meilleur",
+    "meilleure",
+    "meilleurs",
+    "meilleures",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "C1",
+   "fr": "Les ___ intentions ne suffisent pas toujours.",
+   "en": "The best intentions aren't always enough.",
+   "reason": "bon-bien:best_fp",
+   "point": "comparatif",
+   "about": [
+    "intentions"
+   ],
+   "answer": "meilleures",
+   "choices": [
+    "meilleur",
+    "meilleure",
+    "meilleurs",
+    "meilleures",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "C1",
+   "fr": "C'est l'un des ___ spécialistes de la question.",
+   "en": "He's one of the best specialists on the subject.",
+   "reason": "bon-bien:best_mp",
+   "point": "comparatif",
+   "about": [
+    "spécialistes"
+   ],
+   "answer": "meilleurs",
+   "choices": [
+    "meilleur",
+    "meilleure",
+    "meilleurs",
+    "meilleures",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "C1",
+   "fr": "Cette solution est de loin la ___.",
+   "en": "This solution is by far the best.",
+   "reason": "bon-bien:best_f",
+   "point": "comparatif",
+   "about": [
+    "solution"
+   ],
+   "answer": "meilleure",
+   "choices": [
+    "meilleur",
+    "meilleure",
+    "meilleurs",
+    "meilleures",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "C1",
+   "fr": "L'intérêt général est ___ défendu à l'échelle locale.",
+   "en": "The public interest is better defended at local level.",
+   "reason": "bon-bien:better",
+   "point": "comparatif",
+   "about": [
+    "défendre"
+   ],
+   "answer": "mieux",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "C1",
+   "fr": "C'est elle qui résume le ___ la situation.",
+   "en": "She's the one who sums up the situation best.",
+   "reason": "bon-bien:better",
+   "point": "comparatif",
+   "about": [
+    "résumer"
+   ],
+   "answer": "mieux",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "C1",
+   "fr": "Les deux parties s'entendent on ne peut ___.",
+   "en": "The two sides get on as well as can be.",
+   "reason": "bon-bien:set",
+   "point": "adverbes",
+   "about": [
+    "on ne peut mieux"
+   ],
+   "answer": "mieux",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "C1",
+   "fr": "Elle est au ___ avec la direction.",
+   "en": "She's on the best of terms with management.",
+   "reason": "bon-bien:set",
+   "point": "adverbes",
+   "about": [
+    "être au mieux avec"
+   ],
+   "answer": "mieux",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "C1",
+   "fr": "Il ne demande pas ___ que de vous aider.",
+   "en": "He'd like nothing better than to help you.",
+   "reason": "bon-bien:set",
+   "point": "adverbes",
+   "about": [
+    "ne pas demander mieux"
+   ],
+   "answer": "mieux",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "C1",
+   "fr": "À quoi ___ insister ?",
+   "en": "What's the use of insisting?",
+   "reason": "bon-bien:set",
+   "point": "adverbes",
+   "about": [
+    "à quoi bon"
+   ],
+   "answer": "bon",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "C1",
+   "fr": "Il a jugé ___ de se taire.",
+   "en": "He saw fit to keep quiet.",
+   "reason": "bon-bien:set",
+   "point": "adverbes",
+   "about": [
+    "juger bon de"
+   ],
+   "answer": "bon",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "C1",
+   "fr": "Le projet, ___ conçu dès le départ, a été abandonné.",
+   "en": "The project, badly designed from the start, was abandoned.",
+   "reason": "bon-bien:badly",
+   "point": "adverbes",
+   "about": [
+    "concevoir"
+   ],
+   "answer": "mal",
+   "choices": [
+    "mauvais",
+    "mal",
+    "pire"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "C1",
+   "fr": "Les ___ craintes se sont confirmées.",
+   "en": "The worst fears were confirmed.",
+   "reason": "bon-bien:worse_p",
+   "point": "comparatif",
+   "about": [
+    "craintes"
+   ],
+   "answer": "pires",
+   "choices": [
+    "mauvais",
+    "mal",
+    "pire",
+    "pires"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "C1",
+   "fr": "Elle a parlé en ___ de votre projet.",
+   "en": "She spoke well of your project.",
+   "reason": "bon-bien:set",
+   "point": "adverbes",
+   "about": [
+    "parler en bien de"
+   ],
+   "answer": "bien",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "C1",
+   "fr": "Il a mené la réforme à ___.",
+   "en": "He carried the reform through.",
+   "reason": "bon-bien:set",
+   "point": "adverbes",
+   "about": [
+    "mener à bien"
+   ],
+   "answer": "bien",
+   "choices": [
+    "bon",
+    "bien",
+    "meilleur",
+    "mieux"
+   ]
+  },
+  {
+   "group": "bon-bien",
+   "level": "C1",
+   "fr": "C'est une crise ___ que la précédente.",
+   "en": "It's a worse crisis than the last one.",
+   "reason": "bon-bien:worse_s",
+   "point": "comparatif",
+   "about": [
+    "crise"
+   ],
+   "answer": "pire",
+   "choices": [
+    "mauvais",
+    "mal",
+    "pire",
+    "pires"
    ]
   }
  ]

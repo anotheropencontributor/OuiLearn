@@ -58,6 +58,11 @@ CHOICES = {
         "with_de": "duquel, de laquelle, desquels, desquelles, dont",
     },
     "ce-qui": {"": "ce qui, ce que/ce qu', ce dont"},
+    "bon-bien": {
+        "good": "bon, bonne, bons, bonnes, bien", "well": "bon, bien, meilleur, mieux", "best": "meilleur, meilleure, meilleurs, meilleures, mieux",
+        "better": "bon, bien, meilleur, mieux", "bad": "mauvais, mauvaise, mauvaises, mal", "badly": "mauvais, mal, pire", "worse": "mauvais, mal, pire, pires",
+        "set": "bon, bien, meilleur, mieux", "set_bad": "mauvais, mauvaise, mal, pire",
+    },
     "order": {},
 }
 
@@ -78,6 +83,7 @@ POINTS = {
               "y": "ordre-pronoms", "two": "ordre-pronoms", "moi_en": "ordre-pronoms", "command_en": "ordre-pronoms"},
     "lequel": {"": "dont-lequel"},
     "ce-qui": {"": "interrogation-indirecte"},
+    "bon-bien": {"": "adverbes", "best": "comparatif", "better": "comparatif", "worse": "comparatif"},
 }
 
 

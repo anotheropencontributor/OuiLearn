@@ -1,5 +1,5 @@
 {
- "version": 27,
+ "version": 28,
  "categories": [
   {
    "id": "calques",
@@ -2225,6 +2225,11 @@
      "why": "C'est bien gives a judgement on a situation or an action: well done. C'est bon is about taste, or means 'that's fine, enough'."
     }
    ],
+   "practice": {
+    "small_words": [
+     "bon-bien/good/well"
+    ]
+   },
    "words": [
     "lx-bon-adj",
     "lx-bien-adv"

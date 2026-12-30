@@ -206,7 +206,7 @@ class SmallWordsPagesTest : RoundTests() {
         runBlocking { container.settings.update { it.copy(startLevel = Level.A1) } }
         play({ SmallWordsScreen(onBack = {}, onPractise = { words, endless -> started += words to endless }, onOpenLink = {}) }, height = 4000) {
             waitUntil(timeoutMillis = 60_000) { texts().any { it.replace('\u00A0', ' ') == "En or au · Du or de · Me, te, se · Ce, cet, cette" } && shows("The groups for A1") }
-            press("All 13")
+            press("All 14")
             waitForIdle()
             press("Lequel")
             assertEquals("lequel" to false, started.single())

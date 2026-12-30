@@ -1700,6 +1700,9 @@
     <string name="words_qui_que">Qui ou que</string>
     <string name="words_qui_que_help">Qui, que, où, dont</string>
     <string name="words_qui_que_rule">Qui est le sujet du verbe qui suit : l’ami qui arrive. Que est son complément : le film que j’aime. Où remplace un lieu ou un moment, et dont remplace de et ce qui l’accompagne : le film dont je parle.</string>
+    <string name="words_bon_bien">Bon ou bien</string>
+    <string name="words_bon_bien_help">Un bon film, il joue bien, il joue mieux</string>
+    <string name="words_bon_bien_rule">Bon qualifie un nom et s’accorde avec lui : un bon film, de bonnes idées. Bien dit comment et accompagne un verbe : il joue bien. Meilleur remplace « plus bon », et mieux « plus bien » : un meilleur film, il joue mieux. Mauvais et mal se distinguent de la même façon, et pire veut dire « plus mauvais ».</string>
     <string name="words_lequel">Lequel</string>
     <string name="words_lequel_help">Lequel, avec laquelle, auquel, duquel</string>
     <string name="words_lequel_rule">Il s’accorde avec le nom qu’il remplace : lequel, laquelle, lesquels, lesquelles. À et de se soudent à lui, sauf devant laquelle : auquel, auxquelles, duquel, desquels, mais à laquelle et de laquelle.</string>
@@ -1710,6 +1713,7 @@
     <string name="words_kind_noun">Devant un nom</string>
     <string name="words_kind_pronouns">Les pronoms</string>
     <string name="words_kind_joining">Pour relier deux parties d’une phrase</string>
+    <string name="words_kind_quality">Bon, bien et mieux</string>
     <string name="words_mixed">%1$s groupes mélangés</string>
     <string name="words_for_level">Les groupes du niveau %1$s</string>
     <string name="words_all">Cocher tous les groupes</string>

@@ -1676,6 +1676,9 @@
     <string name="words_qui_que">Qui or que</string>
     <string name="words_qui_que_help">Who, that, where, and whose: qui, que, où, dont</string>
     <string name="words_qui_que_rule">Qui is the subject of the verb that follows: l’ami qui arrive. Que is its object: le film que j’aime. Où stands for a place or a time, and dont for de and what it goes with: le film dont je parle.</string>
+    <string name="words_bon_bien">Bon or bien</string>
+    <string name="words_bon_bien_help">Good, well, better: un bon film, il joue mieux</string>
+    <string name="words_bon_bien_rule">Bon describes a noun and agrees with it: un bon film, de bonnes idées. Bien says how, and goes with a verb: il joue bien. “Better” and “best” are meilleur for bon and mieux for bien: un meilleur film, il joue mieux. Mauvais and mal differ in the same way, and pire means “worse” or “the worst”.</string>
     <string name="words_lequel">Lequel</string>
     <string name="words_lequel_help">Which one: lequel, avec laquelle, auquel, duquel</string>
     <string name="words_lequel_rule">It agrees with the noun it stands for: lequel, laquelle, lesquels, lesquelles. À and de join it, except before laquelle: auquel, auxquelles, duquel, desquels, but à laquelle and de laquelle.</string>
@@ -1686,6 +1689,7 @@
     <string name="words_kind_noun">Before a noun</string>
     <string name="words_kind_pronouns">Pronouns</string>
     <string name="words_kind_joining">Joining two parts of a sentence</string>
+    <string name="words_kind_quality">Good, well, and better</string>
     <string name="words_mixed">%1$s groups, mixed</string>
     <string name="words_for_level">The groups for %1$s</string>
     <string name="words_all">Tick all the groups</string>

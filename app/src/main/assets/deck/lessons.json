@@ -1,5 +1,5 @@
 {
- "version": 23,
+ "version": 24,
  "lessons": [
   {
    "id": "a1-greetings",
@@ -11801,6 +11801,9 @@
     "a1-adjectives"
    ],
    "practice": {
+    "small_words": [
+     "bon-bien/best/better/worse"
+    ],
     "constructions": [
      "plus-que",
      "moins-que",
@@ -12112,7 +12115,12 @@
    "after": [
     "a1-adjectives",
     "a2-compare"
-   ]
+   ],
+   "practice": {
+    "small_words": [
+     "bon-bien/good/well/bad/badly"
+    ]
+   }
   },
   {
    "id": "a2-describe-people",

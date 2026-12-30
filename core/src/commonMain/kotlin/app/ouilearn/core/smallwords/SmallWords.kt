@@ -27,7 +27,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
 /** What the groups of Small words are sorted by, in the order the page shows them. */
-enum class WordKind { Prepositions, BeforeNoun, Pronouns, Joining }
+enum class WordKind { Prepositions, BeforeNoun, Pronouns, Joining, Quality }
 
 /**
  * What Small words can ask about, easiest first. [level] is where a learner meets the
@@ -45,6 +45,7 @@ enum class WordGroup(val id: String, val level: Level, val kind: WordKind) {
     ADe("a-de", Level.A2, WordKind.Prepositions),
     QuiQue("qui-que", Level.A2, WordKind.Joining),
     Order("order", Level.A2, WordKind.Pronouns),
+    BonBien("bon-bien", Level.A2, WordKind.Quality),
     Lequel("lequel", Level.B1, WordKind.Joining),
     CeQui("ce-qui", Level.B1, WordKind.Joining),
     ;
@@ -63,6 +64,7 @@ enum class WordGroup(val id: String, val level: Level, val kind: WordKind) {
             ADe -> "j’apprends à lire" to "I’m learning to read"
             QuiQue -> "l’ami qui rit" to "the friend who laughs"
             Order -> "donne-le-moi" to "give it to me"
+            BonBien -> "il va mieux" to "he’s better"
             Lequel -> "lequel ?" to "which one?"
             CeQui -> "ce qui compte" to "what matters"
         }

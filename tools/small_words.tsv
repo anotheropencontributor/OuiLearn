@@ -1476,3 +1476,108 @@ ce-qui	C1	Elle a su dire ___ nul n'osait formuler.	ce que		object	nul	She manage
 ce-qui	C1	La critique lui reproche ___ on admirait hier.	ce qu'		object_vowel	on	Critics hold against them what people admired yesterday.
 ce-qui	C1	Le ministre a nié ___ on l'accusait.	ce dont		verb_de	accuser	The minister denied what they were accused of.
 ce-qui	C1	Le comité a obtenu gain de cause, ___ il se félicite.	ce dont		verb_de	se féliciter	The committee won its case, which it is pleased about.
+
+bon-bien	A2	C'est un ___ dictionnaire.	bon		good_m	dictionnaire	It's a good dictionary.
+bon-bien	A2	Voilà une ___ nouvelle !	bonne		good_f	nouvelle	That's good news!
+bon-bien	A2	Tu as de ___ notes en histoire.	bonnes		good_fp	notes	You get good marks in history.
+bon-bien	A2	Il a de ___ amis à Lille.	bons		good_mp	amis	He has good friends in Lille.
+bon-bien	A2	Cette soupe est très ___.	bonne		good_f	soupe	This soup is very good.
+bon-bien	A2	Ces gâteaux sont vraiment ___.	bons		good_mp	gâteaux	These cakes are really good.
+bon-bien	A2	Nous avons passé une ___ soirée.	bonne		good_f	soirée	We had a good evening.
+bon-bien	A2	Tu peux me recommander un ___ dentiste ?	bon		good_m	dentiste	Can you recommend me a good dentist?
+bon-bien	A2	Les fraises sont ___ cette année.	bonnes		good_fp	fraises	The strawberries are good this year.
+bon-bien	A2	Mon frère nage ___.	bien		well	nager	My brother swims well.
+bon-bien	A2	Tu as ___ dormi ?	bien		well	dormir	Did you sleep well?
+bon-bien	A2	Je ne vois pas ___ le tableau.	bien		well	voir	I can't see the board well.
+bon-bien	A2	Elle danse ___, ta sœur !	bien		well	danser	Your sister dances well!
+bon-bien	A2	Mes parents vont ___.	bien		well	aller	My parents are well.
+bon-bien	A2	Ils ont ___ joué samedi.	bien		well	jouer	They played well on Saturday.
+bon-bien	A2	Cette veste te va ___.	bien		well	aller	That jacket suits you.
+bon-bien	A2	On mange ___ chez ta mère.	bien		well	manger	You eat well at your mother's.
+bon-bien	A2	Ferme ___ la porte, s'il te plaît.	bien		well	fermer	Close the door properly, please.
+bon-bien	A2	Ce pain est ___ que l'autre.	meilleur		best_m	pain	This bread is better than the other one.
+bon-bien	A2	La pizza est ___ ici.	meilleure		best_f	pizza	The pizza is better here.
+bon-bien	A2	Marie est ma ___ amie.	meilleure		best_f	amie	Marie is my best friend.
+bon-bien	A2	Les tomates sont ___ en été.	meilleures		best_fp	tomates	Tomatoes are better in summer.
+bon-bien	A2	Ses films récents sont ___.	meilleurs		best_mp	films	His recent films are better.
+bon-bien	A2	C'est le ___ café du quartier.	meilleur		best_m	café	It's the best café in the area.
+bon-bien	A2	Elle chante ___ que moi.	mieux		better	chanter	She sings better than me.
+bon-bien	A2	Je vais ___ aujourd'hui.	mieux		better	aller	I'm better today.
+bon-bien	A2	Tu parles ___ que l'année dernière.	mieux		better	parler	You speak better than last year.
+bon-bien	A2	On voit ___ d'ici.	mieux		better	voir	You can see better from here.
+bon-bien	A2	Il fait ___ temps depuis lundi.	mauvais		bad_m	temps	The weather has been bad since Monday.
+bon-bien	A2	C'est une ___ idée.	mauvaise		bad_f	idée	It's a bad idea.
+bon-bien	A2	Le bébé a ___ dormi cette nuit.	mal		badly	dormir	The baby slept badly last night.
+bon-bien	A2	Ce lit est ___ pour le dos.	mauvais		bad_m	lit	This bed is bad for your back.
+bon-bien	A2	Mon grand-père entend ___.	mal		badly	entendre	My grandfather doesn't hear well.
+bon-bien	A2	Il a reçu de ___ nouvelles.	mauvaises		bad_fp	nouvelles	He got bad news.
+bon-bien	A2	Ce parfum sent ___.	bon		set	sentir bon	This perfume smells nice.
+bon-bien	B1	Je cherche une ___ raison de rester.	bonne		good_f	raison	I'm looking for a good reason to stay.
+bon-bien	B1	Elle donne toujours de ___ conseils.	bons		good_mp	conseils	She always gives good advice.
+bon-bien	B1	As-tu pris la ___ route ?	bonne		good_f	route	Did you take the right road?
+bon-bien	B1	Ce sont de ___ questions.	bonnes		good_fp	questions	Those are good questions.
+bon-bien	B1	Ce travail est ___ payé.	bien		well	payer	This job is well paid.
+bon-bien	B1	Je me sens ___ dans cet appartement.	bien		well	se sentir	I feel good in this flat.
+bon-bien	B1	Il a ___ fait de t'appeler.	bien		well	faire	He was right to call you.
+bon-bien	B1	Tu t'entends ___ avec tes voisins ?	bien		well	s'entendre	Do you get on well with your neighbours?
+bon-bien	B1	Leur nouvelle maison est ___ située.	bien		well	situer	Their new house is well located.
+bon-bien	B1	C'est la ___ solution pour tout le monde.	meilleure		best_f	solution	It's the best solution for everyone.
+bon-bien	B1	Les ___ moments sont souvent les plus simples.	meilleurs		best_mp	moments	The best moments are often the simplest.
+bon-bien	B1	Ses résultats sont ___ qu'en janvier.	meilleurs		best_mp	résultats	Her results are better than in January.
+bon-bien	B1	Quelles sont tes ___ recettes ?	meilleures		best_fp	recettes	What are your best recipes?
+bon-bien	B1	Je n'ai jamais lu de ___ roman.	meilleur		best_m	roman	I've never read a better novel.
+bon-bien	B1	Je comprends ___ quand tu parles lentement.	mieux		better	comprendre	I understand better when you speak slowly.
+bon-bien	B1	Elle se sent ___ depuis hier.	mieux		better	se sentir	She has been feeling better since yesterday.
+bon-bien	B1	C'est Paul qui cuisine le ___.	mieux		better	cuisiner	Paul is the one who cooks best.
+bon-bien	B1	Tu ferais ___ de te reposer.	mieux		better	faire	You'd do better to rest.
+bon-bien	B1	Je connais ___ Lyon que Paris.	mieux		better	connaître	I know Lyon better than Paris.
+bon-bien	B1	Il vaut ___ réserver une table.	mieux		set	il vaut mieux	It's better to book a table.
+bon-bien	B1	J'aime ___ le thé que le café.	mieux		set	aimer mieux	I like tea better than coffee.
+bon-bien	B1	Tu as réussi ? Tant ___ !	mieux		set	tant mieux	Did you pass? So much the better!
+bon-bien	B1	Ces chaussures sont ___ marché.	bon		set	bon marché	These shoes are cheap.
+bon-bien	B1	Le temps est encore ___ qu'hier.	pire		worse_s	temps	The weather is even worse than yesterday.
+bon-bien	B1	C'est la ___ journée de ma vie.	pire		worse_s	journée	It's the worst day of my life.
+bon-bien	B1	J'ai ___ compris l'exercice.	mal		badly	comprendre	I misunderstood the exercise.
+bon-bien	B1	La réunion s'est ___ passée.	mal		badly	se passer	The meeting went badly.
+bon-bien	B1	Elle est de ___ humeur ce matin.	mauvaise		bad_f	humeur	She's in a bad mood this morning.
+bon-bien	B1	Ce fromage sent ___.	mauvais		set_bad	sentir mauvais	This cheese smells bad.
+bon-bien	B2	Il a fait une ___ partie du travail seul.	bonne		good_f	partie	He did a good part of the work alone.
+bon-bien	B2	Ce sont de ___ élèves, mais ils manquent de confiance.	bons		good_mp	élèves	They're good pupils, but they lack confidence.
+bon-bien	B2	Elles sont ___ en maths, toutes les trois.	bonnes		good_fp	elles	All three of them are good at maths.
+bon-bien	B2	Tout s'est ___ terminé.	bien		well	se terminer	It all ended well.
+bon-bien	B2	Le rapport est ___ documenté.	bien		well	documenter	The report is well documented.
+bon-bien	B2	Voilà un argument ___ trouvé.	bien		well	trouver	That's a clever argument.
+bon-bien	B2	Elle a obtenu de ___ conditions que nous.	meilleures		best_fp	conditions	She got better terms than we did.
+bon-bien	B2	La ___ façon d'apprendre est de pratiquer.	meilleure		best_f	façon	The best way to learn is to practise.
+bon-bien	B2	Rien de ___ qu'un bain chaud après une journée de ski.	meilleur		best_m	rien	There's nothing better than a hot bath after a day's skiing.
+bon-bien	B2	Que le ___ gagne !	meilleur		best_m	celui	May the best man win!
+bon-bien	B2	Avec du citron, le poisson sent ___.	meilleur		set	sentir meilleur	With lemon, fish smells better.
+bon-bien	B2	Il travaille ___ sous pression.	mieux		better	travailler	He works better under pressure.
+bon-bien	B2	C'est le candidat le ___ préparé.	mieux		better	préparer	He's the best-prepared candidate.
+bon-bien	B2	Son français va de ___ en mieux.	mieux		set	de mieux en mieux	Her French is getting better and better.
+bon-bien	B2	J'ai fait de mon ___.	mieux		set	faire de son mieux	I did my best.
+bon-bien	B2	Faute de ___, nous dormirons dans la voiture.	mieux		set	faute de mieux	For want of anything better, we'll sleep in the car.
+bon-bien	B2	Elle va ___, mais elle doit encore se reposer.	mieux		better	aller	She's better, but she still needs to rest.
+bon-bien	B2	Les conséquences seraient ___ encore.	pires		worse_p	conséquences	The consequences would be even worse.
+bon-bien	B2	Dans le ___ des cas, on prendra un taxi.	pire		worse_s	cas	If the worst comes to the worst, we'll take a taxi.
+bon-bien	B2	Ce texte est ___ traduit.	mal		badly	traduire	This text is badly translated.
+bon-bien	B2	Il a pris de ___ habitudes.	mauvaises		bad_fp	habitudes	He has got into bad habits.
+bon-bien	B2	Ce choix est ___ pour l'environnement.	mauvais		bad_m	choix	This choice is bad for the environment.
+bon-bien	B2	L'équipe a tenu ___ jusqu'à la fin.	bon		set	tenir bon	The team held out until the end.
+bon-bien	C1	La loi a été ___ accueillie par les syndicats.	bien		well	accueillir	The law was well received by the unions.
+bon-bien	C1	On aurait pu espérer un ___ accueil.	meilleur		best_m	accueil	A better reception might have been hoped for.
+bon-bien	C1	Les ___ intentions ne suffisent pas toujours.	meilleures		best_fp	intentions	The best intentions aren't always enough.
+bon-bien	C1	C'est l'un des ___ spécialistes de la question.	meilleurs		best_mp	spécialistes	He's one of the best specialists on the subject.
+bon-bien	C1	Cette solution est de loin la ___.	meilleure		best_f	solution	This solution is by far the best.
+bon-bien	C1	L'intérêt général est ___ défendu à l'échelle locale.	mieux		better	défendre	The public interest is better defended at local level.
+bon-bien	C1	C'est elle qui résume le ___ la situation.	mieux		better	résumer	She's the one who sums up the situation best.
+bon-bien	C1	Les deux parties s'entendent on ne peut ___.	mieux		set	on ne peut mieux	The two sides get on as well as can be.
+bon-bien	C1	Elle est au ___ avec la direction.	mieux		set	être au mieux avec	She's on the best of terms with management.
+bon-bien	C1	Il ne demande pas ___ que de vous aider.	mieux		set	ne pas demander mieux	He'd like nothing better than to help you.
+bon-bien	C1	À quoi ___ insister ?	bon		set	à quoi bon	What's the use of insisting?
+bon-bien	C1	Il a jugé ___ de se taire.	bon		set	juger bon de	He saw fit to keep quiet.
+bon-bien	C1	Le projet, ___ conçu dès le départ, a été abandonné.	mal		badly	concevoir	The project, badly designed from the start, was abandoned.
+bon-bien	C1	Les ___ craintes se sont confirmées.	pires		worse_p	craintes	The worst fears were confirmed.
+bon-bien	C1	Elle a parlé en ___ de votre projet.	bien		set	parler en bien de	She spoke well of your project.
+bon-bien	C1	Il a mené la réforme à ___.	bien		set	mener à bien	He carried the reform through.
+bon-bien	C1	C'est une crise ___ que la précédente.	pire		worse_s	crise	It's a worse crisis than the last one.

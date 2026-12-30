@@ -21,6 +21,9 @@ import app.ouilearn.ui.res.places_intro
 import app.ouilearn.ui.res.words_a_de
 import app.ouilearn.ui.res.words_a_de_help
 import app.ouilearn.ui.res.words_a_de_rule
+import app.ouilearn.ui.res.words_bon_bien
+import app.ouilearn.ui.res.words_bon_bien_help
+import app.ouilearn.ui.res.words_bon_bien_rule
 import app.ouilearn.ui.res.words_ce_cet
 import app.ouilearn.ui.res.words_ce_cet_help
 import app.ouilearn.ui.res.words_ce_cet_rule
@@ -38,6 +41,7 @@ import app.ouilearn.ui.res.words_kind_joining
 import app.ouilearn.ui.res.words_kind_noun
 import app.ouilearn.ui.res.words_kind_prepositions
 import app.ouilearn.ui.res.words_kind_pronouns
+import app.ouilearn.ui.res.words_kind_quality
 import app.ouilearn.ui.res.words_le_lui
 import app.ouilearn.ui.res.words_le_lui_help
 import app.ouilearn.ui.res.words_le_lui_rule
@@ -76,6 +80,7 @@ val WordGroup.title: StringResource
         WordGroup.ADe -> Res.string.words_a_de
         WordGroup.QuiQue -> Res.string.words_qui_que
         WordGroup.Order -> Res.string.words_order
+        WordGroup.BonBien -> Res.string.words_bon_bien
         WordGroup.Lequel -> Res.string.words_lequel
         WordGroup.CeQui -> Res.string.words_ce_qui
     }
@@ -94,6 +99,7 @@ val WordGroup.help: StringResource
         WordGroup.ADe -> Res.string.words_a_de_help
         WordGroup.QuiQue -> Res.string.words_qui_que_help
         WordGroup.Order -> Res.string.words_order_help
+        WordGroup.BonBien -> Res.string.words_bon_bien_help
         WordGroup.Lequel -> Res.string.words_lequel_help
         WordGroup.CeQui -> Res.string.words_ce_qui_help
     }
@@ -111,6 +117,7 @@ internal val WordGroup.rule: StringResource
         WordGroup.ADe -> Res.string.words_a_de_rule
         WordGroup.QuiQue -> Res.string.words_qui_que_rule
         WordGroup.Order -> Res.string.words_order_rule
+        WordGroup.BonBien -> Res.string.words_bon_bien_rule
         WordGroup.Lequel -> Res.string.words_lequel_rule
         WordGroup.CeQui -> Res.string.words_ce_qui_rule
     }
@@ -121,6 +128,7 @@ internal val WordKind.title: StringResource
         WordKind.BeforeNoun -> Res.string.words_kind_noun
         WordKind.Pronouns -> Res.string.words_kind_pronouns
         WordKind.Joining -> Res.string.words_kind_joining
+        WordKind.Quality -> Res.string.words_kind_quality
     }
 
 /** An answer as a button shows it. */

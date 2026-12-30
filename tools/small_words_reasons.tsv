@@ -133,3 +133,22 @@ order	toi_en	Before en, toi becomes t'.	Devant « en », « toi » devient « t'
 order	go_away	Before en, toi becomes t': « va-t'en », from « s'en aller ».	Devant « en », « toi » devient « t' » : « va-t'en », de « s'en aller ».
 order	command_en	En comes last in a command too.	« En » vient aussi en dernier à l'impératif.
 order	two_not_command	With ne … pas or plus, a command has the usual order again, without hyphens.	À la forme négative, l'impératif reprend l'ordre habituel, sans traits d'union.
+
+bon-bien	good_m	Bon describes « {x} », which is masculine.	Bon qualifie « {x} », qui est masculin.
+bon-bien	good_f	Bon describes « {x} », which is feminine: bonne.	Bon qualifie « {x} », qui est féminin : bonne.
+bon-bien	good_mp	Bon describes « {x} », which is masculine plural: bons.	Bon qualifie « {x} », qui est masculin pluriel : bons.
+bon-bien	good_fp	Bon describes « {x} », which is feminine plural: bonnes.	Bon qualifie « {x} », qui est féminin pluriel : bonnes.
+bon-bien	well	It says how: « {x} » is a verb, and bien goes with a verb.	On dit comment : « {x} » est un verbe, et bien accompagne un verbe.
+bon-bien	best_m	Meilleur is said in place of « plus bon ». It describes « {x} », which is masculine.	Meilleur remplace « plus bon ». Il qualifie « {x} », qui est masculin.
+bon-bien	best_f	Meilleur is said in place of « plus bon ». « {x} » is feminine: meilleure.	Meilleur remplace « plus bon ». « {x} » est féminin : meilleure.
+bon-bien	best_mp	Meilleur is said in place of « plus bon ». « {x} » is masculine plural: meilleurs.	Meilleur remplace « plus bon ». « {x} » est masculin pluriel : meilleurs.
+bon-bien	best_fp	Meilleur is said in place of « plus bon ». « {x} » is feminine plural: meilleures.	Meilleur remplace « plus bon ». « {x} » est féminin pluriel : meilleures.
+bon-bien	better	Mieux is said in place of « plus bien ». It goes with a verb, here « {x} ».	Mieux remplace « plus bien ». Il accompagne un verbe, ici « {x} ».
+bon-bien	bad_m	Mauvais describes « {x} », which is masculine.	Mauvais qualifie « {x} », qui est masculin.
+bon-bien	bad_f	Mauvais describes « {x} », which is feminine: mauvaise.	Mauvais qualifie « {x} », qui est féminin : mauvaise.
+bon-bien	bad_fp	Mauvais describes « {x} », which is feminine plural: mauvaises.	Mauvais qualifie « {x} », qui est féminin pluriel : mauvaises.
+bon-bien	badly	It says how: mal goes with a verb, here « {x} », as bien does.	On dit comment : mal accompagne un verbe, ici « {x} », comme bien.
+bon-bien	worse_s	Pire means “worse” or, after an article, “the worst”. It describes « {x} », and is the same in the masculine and the feminine.	Pire veut dire « plus mauvais ». Il qualifie « {x} » et ne change pas au féminin.
+bon-bien	worse_p	Pire means “worse” or, after an article, “the worst”. « {x} » is plural: pires.	Pire veut dire « plus mauvais ». « {x} » est pluriel : pires.
+bon-bien	set	A set phrase to learn whole: « {x} ».	Une expression à retenir en entier : « {x} ».
+bon-bien	set_bad	After sentir, the adjective doesn't change: « {x} ».	Après sentir, l'adjectif reste invariable : « {x} ».

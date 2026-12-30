@@ -69,10 +69,7 @@ class LessonRoundsTest : RoundTests() {
             ExerciseType.Gap, ExerciseType.Reply -> press(if (right) exercise.answer else exercise.choices.first { it != exercise.answer })
             ExerciseType.Build -> {
                 val words = Lessons.tiles(exercise.answer)
-                (if (right) words else words.reversed()).forEach {
-                    press(it)
-                    waitForIdle()
-                }
+                place(if (right) words else words.reversed())
                 press("Check")
             }
             ExerciseType.Translate -> if (right) {

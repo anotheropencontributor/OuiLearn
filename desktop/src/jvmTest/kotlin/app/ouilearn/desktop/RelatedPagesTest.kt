@@ -444,10 +444,7 @@ class RelatedPagesTest : RoundTests() {
                         shows("Show answer") -> press("Show answer")
                         choice != null -> press(choice.second)
                         else -> {
-                            Lessons.tiles(built.getValue(shown.first { it in built })).reversed().forEach {
-                                press(it)
-                                waitForIdle()
-                            }
+                            place(Lessons.tiles(built.getValue(shown.first { it in built })).reversed())
                             press("Check")
                         }
                     }

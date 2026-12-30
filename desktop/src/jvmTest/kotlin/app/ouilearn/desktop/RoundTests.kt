@@ -26,6 +26,7 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.lifecycle.ViewModelStore
@@ -99,11 +100,18 @@ abstract class RoundTests {
 
     protected fun DesktopComposeUiTest.shows(text: String) = onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
 
+    private fun button(text: String) = hasClickAction() and SemanticsMatcher("shows $text") { node ->
+        node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { plain(it.text) == plain(text) }
+    }
+
     protected fun DesktopComposeUiTest.press(text: String) {
-        val shown = SemanticsMatcher("shows $text") { node ->
-            node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { plain(it.text) == plain(text) }
-        }
-        onAllNodes(shown and hasClickAction()).onFirst().performClick()
+        onAllNodes(button(text)).onFirst().performClick()
+    }
+
+    /** Puts [words] in the sentence in turn. Those left to pick are under it, so a word that comes twice is the last one on the page. */
+    protected fun DesktopComposeUiTest.place(words: List<String>) = words.forEach {
+        onAllNodes(button(it)).onLast().performClick()
+        waitForIdle()
     }
 
     protected fun DesktopComposeUiTest.startLesson(button: String) {

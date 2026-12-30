@@ -124,8 +124,8 @@
     <string name="today_change">Modifier ce réglage</string>
     <plurals name="today_steps_title">
         <item quantity="one">%1$d mot revient dans environ %2$s</item>
-        <item quantity="many">Premier des %1$d mots dans environ %2$s</item>
-        <item quantity="other">Premier des %1$d mots dans environ %2$s</item>
+        <item quantity="many">%1$d mots reviennent, le premier dans %2$s</item>
+        <item quantity="other">%1$d mots reviennent, le premier dans %2$s</item>
     </plurals>
     <plurals name="today_steps_later">
         <item quantity="one">%1$d mot revient plus tard aujourd’hui</item>
@@ -3247,7 +3247,7 @@
         <item quantity="many">Elles passent avant les autres nouveaux mots, réparties sur environ %1$d jours.</item>
         <item quantity="other">Elles passent avant les autres nouveaux mots, réparties sur environ %1$d jours.</item>
     </plurals>
-    <string name="list_paused">Les nouvelles cartes sont en pause le temps de rattraper vos révisions. Celles-ci passeront en premier ensuite.</string>
+    <string name="list_paused">Les nouvelles cartes sont en pause le temps de rattraper vos révisions. Les cartes de la liste passeront ensuite en premier.</string>
     <plurals name="list_waiting">
         <item quantity="one">%1$d ligne attend encore une réponse.</item>
         <item quantity="many">%1$d lignes attendent encore une réponse.</item>

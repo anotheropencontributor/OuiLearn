@@ -28,7 +28,7 @@ Your progress stays as it is.
 
 ### Words and expressions
 
-- About 280 cards have clearer English for learners on both sides of the Atlantic. A British word now has the American one beside it, and the other way round, such as "hypermarket (UK), supercentre (US, Canada)". A short note explains words that could mean something else, such as "triangle (US) (geometry tool)".
+- About 300 cards have clearer English for learners on both sides of the Atlantic. A British word now has the American one beside it, and the other way round, such as "hypermarket (UK), supercentre (US)". A short note explains words that could mean something else, such as "triangle (US, geometry tool)".
 - Many example sentences now use English that is common in both. The answers you could type before still count.
 
 ## 2.2.0 (versionCode 32)

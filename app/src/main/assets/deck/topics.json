@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 53,
+ "version": 54,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -3686,7 +3686,7 @@
    "level": "A2",
    "term": "à emporter",
    "en": [
-    "to take away (UK), to go (US) (of food)"
+    "to take away (UK), to go (US, of food)"
    ],
    "examples": [
     {
@@ -3728,7 +3728,7 @@
    "level": "A2",
    "term": "pour emporter",
    "en": [
-    "to take away (UK), to go (US) (of food)"
+    "to take away (UK), to go (US, of food)"
    ],
    "examples": [
     {
@@ -4468,8 +4468,8 @@
    "level": "A2",
    "term": "boîte aux lettres",
    "en": [
-    "letterbox (UK), mailbox (US) (at home)",
-    "postbox (UK), mailbox (US) (in the street)"
+    "letterbox (UK), mailbox (US, at home)",
+    "postbox (UK), mailbox (US, in the street)"
    ],
    "gender": "f",
    "pos": "nom",
@@ -5645,7 +5645,7 @@
    "level": "B1",
    "term": "trier ses déchets",
    "en": [
-    "to sort one's rubbish (UK), to sort one's trash (US) (for recycling)"
+    "to sort one's rubbish (UK), to sort one's trash (US, for recycling)"
    ],
    "examples": [
     {
@@ -7213,7 +7213,7 @@
    "level": "A2",
    "term": "récréation",
    "en": [
-    "break (UK), recess (US) (at school)"
+    "break (UK), recess (US, at school)"
    ],
    "gender": "f",
    "pos": "nom",
@@ -7678,7 +7678,7 @@
    "level": "B2",
    "term": "avoir le seum",
    "en": [
-    "to be bitter, to be sore, to be gutted (UK) (about a setback)"
+    "to be bitter, to be sore, to be gutted (UK, about a setback)"
    ],
    "examples": [
     {

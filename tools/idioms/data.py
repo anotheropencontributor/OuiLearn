@@ -1889,7 +1889,7 @@ FAMILIES = {
          {"register": F, "synonyms": [{"term": "d'autant plus que"}], "uses": ["cause", "add"],
           "notes": "Often criticised. In careful French, write d'autant plus que.", "pos": "loc. conjonctive"}),
         ("tailler-le-bout-de-gras", "expression", "C1", "tailler le bout de gras", "to chat, to chew the fat",
-         "On a taillé le bout de gras pendant une heure sur le trottoir.", "We stood chatting in the street for an hour.",
+         "On a taillé le bout de gras pendant une heure sur le trottoir.", "We stood chatting on the pavement (sidewalk) for an hour.",
          {"register": F, "synonyms": [{"term": "papoter", "register": F}, {"term": "bavarder"}]}),
         ("taper-sur-les-nerfs", "expression", "B2", "taper sur les nerfs (de qqn)", "to get on (someone's) nerves",
          "Ce bruit me tape sur les nerfs.", "That noise is getting on my nerves.",

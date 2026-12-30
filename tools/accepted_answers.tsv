@@ -6291,7 +6291,6 @@ lx-boutique-noun	store
 lx-bouton-noun	knob
 lx-bouton-noun	switch
 lx-boutonner-verb	to button up
-lx-boutonneux-adj	pimpled
 lx-bowling-noun	tenpin bowling
 lx-boyau-noun	catgut
 lx-brader-verb	to sell off
@@ -6316,6 +6315,7 @@ lx-bricoler-verb	to do handiwork
 lx-bricoler-verb	to do odd jobs
 lx-bricoler-verb	to fix things
 lx-bricoler-verb	to potter
+lx-brigadier-noun	lollipop lady
 lx-briller-verb	to glow
 lx-bringue-noun	booze-up
 lx-briquer-verb	to polish
@@ -6858,7 +6858,7 @@ lx-considerer-verb	to view
 lx-consigne-noun	guidelines
 lx-consigne-noun	instruction
 lx-consigne-noun	left luggage
-lx-consigne-noun	luggage storage
+lx-consigne-noun	baggage check
 lx-consigner-verb	to confine to quarters
 lx-consigner-verb	to give detention
 lx-constamment-adv	all the time
@@ -8414,7 +8414,6 @@ lx-frequenter-verb	to attend
 lx-frequenter-verb	to date
 lx-frequenter-verb	to hang out with
 lx-frerot-noun	kid brother
-lx-friandise-noun	titbit
 lx-fric-noun	cash
 lx-fric-noun	money
 lx-frimer-verb	to brag
@@ -10146,6 +10145,7 @@ lx-potager-noun	veg patch
 lx-potager-noun	vegetable patch
 lx-potager-noun	veggie garden
 lx-potasser-verb	to revise
+lx-potasser-verb	to swot up on
 lx-pote-noun	friend
 lx-pote-noun	pal
 lx-potence-noun	gibbet
@@ -10333,7 +10333,6 @@ lx-prospectus-noun	prospectus
 lx-prouesse-noun	prowess
 lx-provenir-verb	to originate
 lx-provenir-verb	to come
-lx-proviseur-noun	headmistress
 lx-provision-noun	groceries
 lx-provisoirement-adv	for now
 lx-provisoirement-adv	temporarily
@@ -10438,7 +10437,6 @@ lx-ralentissement-noun	deceleration
 lx-raler-verb	to whine
 lx-raler-verb	to whinge
 lx-raleur-noun	grumbler
-lx-raleur-noun	whinger
 lx-raleur-noun	kvetch
 lx-rallonger-verb	to make longer
 lx-ramasser-verb	to gather up

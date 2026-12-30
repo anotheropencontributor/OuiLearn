@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 65,
+ "version": 66,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -8240,7 +8240,7 @@
    "pos": "nom",
    "gender": "m",
    "en": [
-    "draw (UK), tie (US) (in a game)"
+    "draw (UK), tie (US, in a game)"
    ],
    "examples": [
     {
@@ -10493,7 +10493,7 @@
    "level": "B1",
    "term": "essence",
    "en": [
-    "petrol (UK), gas (US) (for a car)",
+    "petrol (UK), gas (US, for a car)",
     "essence (nature of a thing)",
     "species (of tree)",
     "essential oil, extract"
@@ -16002,7 +16002,7 @@
    "rank": 53,
    "term": "l'addition, s'il vous plaît",
    "en": [
-    "the bill, please (UK)",
+    "the bill, please (UK, Canada)",
     "the check, please (US)"
    ],
    "examples": [
@@ -16044,7 +16044,7 @@
    "level": "A1",
    "term": "la facture, s'il vous plaît",
    "en": [
-    "the bill, please (UK)",
+    "the bill, please (UK, Canada)",
     "the check, please (US)"
    ],
    "region": "qc",
@@ -48405,7 +48405,7 @@
    "gender": "m",
    "region": "qc",
    "en": [
-    "table football (UK), foosball (US) (game)"
+    "table football (UK), foosball (US, game)"
    ],
    "variants": [
     {
@@ -56988,7 +56988,7 @@
    "pos": "abréviation",
    "gender": "mpl",
    "en": [
-    "toilet, loo (UK), restroom (US)"
+    "toilet, loo (UK), restroom (US), washroom (Canada)"
    ],
    "synonyms": [
     {
@@ -57201,7 +57201,7 @@
    "pos": "nom",
    "gender": "m",
    "en": [
-    "jug, pitcher (US) (for water)"
+    "jug, pitcher (US, for water)"
    ],
    "synonyms": [
     {
@@ -80377,7 +80377,7 @@
    "examples": [
     {
      "fr": "On a taillé le bout de gras pendant une heure sur le trottoir.",
-     "en": "We stood chatting in the street for an hour."
+     "en": "We stood chatting on the pavement (sidewalk) for an hour."
     }
    ],
    "synonyms": [
@@ -83844,7 +83844,7 @@
    "pos": "nom",
    "gender": "m",
    "en": [
-    "aluminium foil (UK), aluminum foil (US)"
+    "aluminium foil"
    ],
    "examples": [
     {
@@ -88820,7 +88820,7 @@
    "pos": "nom",
    "gender": "f",
    "en": [
-    "shortcrust pastry (UK), pie crust (US) (sweet and crumbly)"
+    "shortcrust pastry (UK), pie crust (US, sweet and crumbly)"
    ],
    "examples": [
     {
@@ -89802,7 +89802,7 @@
    "pos": "nom",
    "gender": "m",
    "en": [
-    "draught (UK), draft (US) (cold air)"
+    "draught (cold air)"
    ],
    "examples": [
     {

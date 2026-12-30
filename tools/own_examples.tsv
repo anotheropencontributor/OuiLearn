@@ -1786,7 +1786,7 @@ lx-barre-adj	Je ne peux pas entrer : la porte est barrée.	I can't get in: the d
 lx-barre-noun	Il y a une barre de fer devant la porte.	There's an iron bar in front of the door.
 lx-barreau-noun	L'oiseau s'est échappé entre les barreaux de sa cage.	The bird escaped between the bars of its cage.
 lx-barrer-verb	Un arbre barre la route.	A tree is blocking the road.
-lx-barrette-noun	Elle attache sa frange avec une barrette.	She holds the hair off her forehead with a hair slide.
+lx-barrette-noun	Elle attache sa frange avec une barrette.	She holds her fringe (bangs) back with a hair clip.
 lx-barricade-noun	Les insurgés ont construit une barricade.	The rebels built a barricade.
 lx-barricader-verb	Ils ont barricadé la porte avec des meubles.	They barricaded the door with furniture.
 lx-barriere-noun	Une barrière bloque le chemin.	A barrier is blocking the path.
@@ -4733,7 +4733,7 @@ lx-covoiturage-noun	Le covoiturage me coûte moins cher que le train.	Carpooling
 lx-cow-boy-noun	Pour le carnaval, il s'est déguisé en cow-boy.	For the carnival, he dressed up as a cowboy.
 lx-coyote-noun	On entend les coyotes hurler le soir.	You can hear the coyotes howling in the evening.
 lx-crabe-noun	Un petit crabe courait sur le sable.	A little crab was running across the sand.
-lx-crachat-noun	Il y a un crachat sur le trottoir.	There's a gob of spit on the ground.
+lx-crachat-noun	Il y a un crachat sur le trottoir.	There's a gob of spit on the pavement (sidewalk).
 lx-crache-adj	C'est son père tout craché !	He's the spitting image of his father!
 lx-cracher-verb	Le lama m'a craché dessus !	The llama spat on me!
 lx-cracheur-noun	Un cracheur de feu animait la fête du village.	A fire-eater was entertaining people at the village fair.
@@ -4893,7 +4893,7 @@ lx-croquis-noun	Elle a fait un croquis du château.	She made a sketch of the cas
 lx-cross-noun	Elle s'entraîne pour le cross de l'école.	She's training for the school cross-country race.	fr
 lx-crosse-noun	La crosse du fusil est en bois.	The butt of the rifle is made of wood.
 lx-crotale-noun	Un crotale agite sa queue pour avertir.	A rattlesnake shakes its tail as a warning.
-lx-crotte-noun	Le trottoir est plein de crottes de chien.	The street is covered in dog mess.
+lx-crotte-noun	Le trottoir est plein de crottes de chien.	The pavement (sidewalk) is covered in dog mess.
 lx-crottin-noun	Le jardinier met du crottin de cheval sur les rosiers.	The gardener puts horse dung on the rosebushes.
 lx-crouler-verb	L'étagère croule sous les livres.	The shelf is collapsing under the weight of the books.
 lx-croupe-noun	Il caresse la croupe de la jument.	He strokes the mare's rump.
@@ -5175,7 +5175,7 @@ lx-decharne-adj	Un vieux cheval décharné broutait près de la route.	An emacia
 lx-dechausser-verb	Déchaussez-vous avant d'entrer, s'il vous plaît.	Please take your shoes off before you come in.
 lx-deche-noun	Je suis dans la dèche.	I'm flat broke.
 lx-decheance-noun	Ce film raconte la déchéance d'un grand acteur.	This film tells of the decline of a great actor.
-lx-dechet-noun	Jetez vos déchets à la poubelle.	Put your waste in the bin.
+lx-dechet-noun	Jetez vos déchets à la poubelle.	Put your rubbish in the bin.
 lx-dechiffrer-verb	Je n'arrive pas à déchiffrer ton écriture.	I can't decipher your handwriting.
 lx-dechiqueter-verb	Le chien a déchiqueté mon journal.	The dog tore my newspaper to shreds.
 lx-dechiqueteur-noun	Passe ces vieux documents au déchiqueteur.	Put these old documents through the shredder.
@@ -6549,7 +6549,7 @@ lx-ecrit-adj	L'examen écrit dure deux heures.	The written exam lasts two hours.
 lx-ecrit-noun	Ses écrits n'ont été publiés qu'après sa mort.	His writings were only published after his death.
 lx-ecriteau-noun	L'écriteau dit que le chien est méchant.	The sign says that the dog is dangerous.
 lx-ecrivain-noun	Elle rêve de devenir écrivaine.	She dreams of becoming a writer.
-lx-ecrou-noun	Serrez bien l'écrou avec une clé.	Tighten the nut well with a spanner (a wrench).
+lx-ecrou-noun	Serrez bien l'écrou avec une clé.	Tighten the nut well with a spanner (wrench).
 lx-ecrouer-verb	Le suspect a été écroué hier soir.	The suspect was committed to prison last night.
 lx-ecrouler-verb	Le vieux pont s'est écroulé pendant la tempête.	The old bridge collapsed during the storm.
 lx-ectoplasme-noun	Le fantôme laisse de l'ectoplasme sur les murs.	The ghost leaves ectoplasm on the walls.
@@ -7263,7 +7263,7 @@ lx-epurer-verb	Cette station épure l'eau de la ville.	This plant purifies the t
 lx-equateur-noun	Le bateau a franchi l'équateur.	The boat crossed the equator.
 lx-equation-noun	Cette équation a deux solutions.	This equation has two solutions.
 lx-equatorial-adj	La forêt équatoriale est chaude et humide.	The equatorial forest is hot and humid.
-lx-equerre-noun	Il faut une équerre pour cet exercice.	You need a set square (a triangle) for this exercise.
+lx-equerre-noun	Il faut une équerre pour cet exercice.	You need a set square (triangle) for this exercise.
 lx-equestre-adj	Le club organise un concours équestre au printemps.	The club holds an equestrian competition in the spring.
 lx-equilibre-noun	J'ai perdu l'équilibre sur la glace.	I lost my balance on the ice.
 lx-equilibrer-verb	Il faut équilibrer la charge du camion.	The lorry's load has to be balanced.
@@ -7506,7 +7506,7 @@ lx-etriper-verb	Le poissonnier étripe le saumon.	The fishmonger is gutting the 
 lx-etroit-adj	Cette rue est trop étroite pour les camions.	This street is too narrow for lorries.
 lx-etroitement-adv	Nous travaillons étroitement avec cette école.	We work closely with this school.
 lx-etroitesse-noun	L'étroitesse du couloir gêne les déménageurs.	The narrowness of the corridor is hampering the removal men.
-lx-etron-noun	Attention, il y a un étron sur le trottoir !	Watch out, there's a turd on the ground!
+lx-etron-noun	Attention, il y a un étron sur le trottoir !	Watch out, there's a turd on the pavement (sidewalk)!
 lx-etudiant-noun	Elle est étudiante en médecine.	She's a medical student.
 lx-etudier-verb	J'étudie le français depuis un an.	I've been studying French for a year.
 lx-etui-noun	J'ai laissé mes lunettes dans leur étui.	I left my glasses in their case.
@@ -10884,7 +10884,7 @@ lx-joker-noun	Il me manquait juste un joker pour gagner.	I only needed one joker
 lx-joli-adj	Quelle jolie robe !	What a pretty dress!
 lx-joliment-adv	La table était joliment décorée.	The table was prettily decorated.
 lx-jonc-noun	Elle tresse des paniers en jonc.	She weaves baskets out of rushes.
-lx-joncher-verb	Des feuilles mortes jonchent le trottoir.	Dead leaves litter the street.
+lx-joncher-verb	Des feuilles mortes jonchent le trottoir.	Dead leaves litter the pavement (sidewalk).
 lx-jonction-noun	L'accident a eu lieu à la jonction des deux routes.	The accident happened at the junction of the two roads.
 lx-jonglage-noun	Le jonglage demande de la concentration.	Juggling requires concentration.
 lx-jongler-verb	Le clown jongle avec cinq balles.	The clown is juggling five balls.
@@ -11390,7 +11390,7 @@ lx-lin-noun	Elle porte une chemise en lin.	She's wearing a linen shirt.
 lx-linceul-noun	Le corps était enveloppé dans un linceul.	The body was wrapped in a shroud.
 lx-lineaire-adj	Le récit n'est pas linéaire, il fait des retours en arrière.	The story isn't linear, it has flashbacks.
 lx-linge-noun	Le linge sèche dehors.	The washing is drying outside.
-lx-lingerie-noun	La lingerie est au premier étage du magasin.	Lingerie is one floor up from the shop's entrance.
+lx-lingerie-noun	La lingerie est au premier étage du magasin.	The shop's lingerie department is one floor up.
 lx-lingette-noun	Passe-moi une lingette pour nettoyer la table.	Pass me a wipe to clean the table.
 lx-lingot-noun	La banque garde des lingots d'or au sous-sol.	The bank keeps gold ingots in the basement.
 lx-linguiste-noun	Cette linguiste étudie les accents régionaux.	This linguist studies regional accents.
@@ -12016,7 +12016,7 @@ lx-matinal-adj	J'aime la fraîcheur matinale.	I like the cool morning air.
 lx-matinee-noun	J'ai travaillé toute la matinée.	I worked all morning.
 lx-matir-verb	L'artisan a mati la surface du métal.	The craftsman gave the metal surface a matt finish.
 lx-matos-noun	T'as apporté tout ton matos ?	Did you bring all your gear?
-lx-matou-noun	Un vieux matou dort sur le capot.	An old tomcat is sleeping on the front of the car.
+lx-matou-noun	Un vieux matou dort sur le capot.	An old tomcat is sleeping on the bonnet (hood) of the car.
 lx-matraque-noun	Le policier a sorti sa matraque.	The police officer drew his baton.
 lx-matraquer-verb	Les gardes ont matraqué un manifestant.	The guards clubbed a protester.
 lx-matriarche-noun	À quatre-vingt-dix ans, la matriarche décide encore de tout.	At ninety, the matriarch still decides everything.
@@ -14021,7 +14021,7 @@ lx-penitencier-noun	Il a passé dix ans au pénitencier.	He spent ten years in p
 lx-penitent-noun	Les pénitents marchent pieds nus jusqu'à l'église.	The penitents walk barefoot to the church.
 lx-penitentiaire-adj	Le système pénitentiaire manque de moyens.	The prison system is short of funds.
 lx-penne-noun	Les pennes sont prêtes, à table !	The penne is ready, come and eat!
-lx-penny-noun	Il a ramassé un vieux penny sur le trottoir.	He picked up an old penny in the street.
+lx-penny-noun	Il a ramassé un vieux penny sur le trottoir.	He picked up an old penny on the pavement (sidewalk).
 lx-penombre-noun	On distinguait à peine les meubles dans la pénombre.	We could barely make out the furniture in the half-light.
 lx-pensant-adj	Pascal comparait l'homme à un roseau pensant.	Pascal compared man to a thinking reed.
 lx-pense-bete-noun	Je colle un pense-bête sur le frigo.	I'm sticking a reminder on the fridge.
@@ -15568,7 +15568,7 @@ lx-racheter-verb	Elle a racheté la maison de son enfance.	She bought back her c
 lx-rachidien-adj	Le liquide rachidien est parfaitement normal.	The spinal fluid is perfectly normal.
 lx-rachitique-adj	Quelques arbres rachitiques bordent la route.	A few stunted trees line the road.
 lx-racial-adj	La loi interdit la discrimination raciale.	The law prohibits racial discrimination.
-lx-racine-noun	Les racines de l'arbre soulèvent le trottoir.	The roots of the tree are lifting the pavement.
+lx-racine-noun	Les racines de l'arbre soulèvent le trottoir.	The roots of the tree are lifting the pavement (sidewalk).
 lx-racisme-noun	Le film parle du racisme à l'école.	The film is about racism at school.
 lx-raciste-adj	Ce commentaire était clairement raciste.	That comment was clearly racist.
 lx-racket-noun	La mafia vivait du racket des commerçants.	The mafia lived off extortion from shopkeepers.
@@ -15965,7 +15965,7 @@ lx-record-noun	Elle a battu le record.	She broke the record.
 lx-recoucher-verb	Il est six heures, recouche-toi.	It's six o'clock, go back to bed.
 lx-recoudre-verb	Tu peux recoudre ce bouton, s'il te plaît ?	Could you sew this button back on, please?
 lx-recoupement-noun	Les journalistes procèdent par recoupement.	Journalists work by cross-checking.
-lx-recouper-verb	Recoupe un peu la frange, elle est trop longue.	Cut the hair at the front a little more, it's too long.
+lx-recouper-verb	Recoupe un peu la frange, elle est trop longue.	Cut the fringe (bangs) a little more, it's too long.
 lx-recourir-verb	Il a dû recourir à la justice.	He had to resort to legal action.
 lx-recours-noun	L'avion est notre dernier recours.	Flying is our last resort.
 lx-recouvert-adj	Le gâteau est recouvert de chocolat.	The cake is covered in chocolate.
@@ -17919,7 +17919,7 @@ lx-soyeux-adj	Le chat a le poil doux et soyeux.	The cat has soft, silky fur.
 lx-spacieux-adj	La cuisine est claire et spacieuse.	The kitchen is bright and spacious.
 lx-spaghetti-noun	On mange des spaghettis ce soir.	We're having spaghetti tonight.
 lx-spam-noun	Ton message est arrivé dans mes spams.	Your message ended up in my spam.
-lx-sparadrap-noun	Fixe la compresse avec du sparadrap.	Hold the dressing in place with sticky tape.
+lx-sparadrap-noun	Fixe la compresse avec du sparadrap.	Hold the dressing in place with medical tape.
 lx-spartiate-adj	La chambre d'hôtel est plutôt spartiate.	The hotel room is rather Spartan.
 lx-spasme-noun	Un spasme lui a fait lâcher son verre.	A spasm made him drop his glass.
 lx-spatial-adj	La station spatiale passe au-dessus de nous ce soir.	The space station is passing over us tonight.

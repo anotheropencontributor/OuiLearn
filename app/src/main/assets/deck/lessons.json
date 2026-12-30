@@ -1,5 +1,5 @@
 {
- "version": 17,
+ "version": 18,
  "lessons": [
   {
    "id": "a1-greetings",
@@ -10173,7 +10173,7 @@
     {
      "speaker": "Zoé",
      "fr": "Une fois ! Tu ne la fais qu'une fois par mois.",
-     "en": "Once! You only do it once a month."
+     "en": "Once! You only do them once a month."
     }
    ],
    "exercises": [

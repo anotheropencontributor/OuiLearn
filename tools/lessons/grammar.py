@@ -1389,7 +1389,7 @@ A2 = [
             ("Zoé", "Tu ne fais jamais rien !", "You never do anything!"),
             ("Malik", "Ce n'est pas vrai, j'ai fait la vaisselle hier.", "That's not true, I did the dishes yesterday.",
              ["Ce n'est pas vrai, hier j'ai fait la vaisselle."]),
-            ("Zoé", "Une fois ! Tu ne la fais qu'une fois par mois.", "Once! You only do it once a month."),
+            ("Zoé", "Une fois ! Tu ne la fais qu'une fois par mois.", "Once! You only do them once a month."),
         ],
         [
             gap("Je ne vais ___ au cinéma, je préfère la télé.", "I never go to the cinema, I prefer TV.",

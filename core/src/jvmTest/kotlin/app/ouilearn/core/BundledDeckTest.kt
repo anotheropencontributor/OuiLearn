@@ -1392,8 +1392,23 @@ class BundledDeckTest {
         }
         assertTrue(changed.isEmpty(), "put « » around the French: $changed")
     }
+
+    /** "Draught (UK), draft (US)" would read "draft (UK), draft (US)" in American spelling: one word that is only spelt two ways is given once. */
+    @Test
+    fun aMeaningNeverGivesOneWordTwiceInAnySpelling() {
+        val repeated = all.flatMap { entry ->
+            entry.en.flatMap { meaning ->
+                EnglishVariant.entries.map { EnglishSpelling.convert(meaning, it) }.filter { shown ->
+                    val words = shown.replace(IN_BRACKETS, "").split(',').map { it.trim() }
+                    words.distinct().size < words.size
+                }
+            }.map { "${entry.id}: $it" }
+        }
+        assertTrue(repeated.isEmpty(), "give the word once: $repeated")
+    }
 }
 
+private val IN_BRACKETS = Regex("\\([^()]*\\)")
 private val LEADING_LABEL = Regex("^\\(([^()]*)\\)")
 private val NAMED_BEFORE_COLON = Regex("\\(([^():]*):")
 private const val MISTAKE = "mistake:"

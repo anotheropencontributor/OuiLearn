@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 91,
+ "version": 92,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Adapted from Lexique 4.15 (New, Pallier et al.; frequencies and genders) and from English and French Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen; glosses, examples, synonyms, and opposites), with corrections and additions by OuiLearn, among them many examples. See docs/LICENSING.md.",
  "entries": [
@@ -9592,7 +9592,7 @@
     },
     {
      "fr": "L'agent de police note nos noms.",
-     "en": "The police officer's writing down our names."
+     "en": "The police officer is writing down our names."
     }
    ]
   },
@@ -19259,8 +19259,8 @@
      "en": "There's a box under the bed."
     },
     {
-     "fr": "Cette boîte de nuit ferme à cinq heures.",
-     "en": "This nightclub closes at five."
+     "fr": "Cette boîte de nuit ferme à cinq heures du matin.",
+     "en": "This nightclub closes at five in the morning."
     }
    ],
    "accept": [
@@ -76105,7 +76105,7 @@
     },
     {
      "fr": "Mon frère étudie le japonais à l'université.",
-     "en": "My brother's studying Japanese at university."
+     "en": "My brother is studying Japanese at university."
     }
    ]
   },
@@ -127111,6 +127111,10 @@
     {
      "fr": "Un ressort du matelas est cassé.",
      "en": "One of the springs in the mattress is broken."
+    },
+    {
+     "fr": "Cette affaire est du ressort du tribunal.",
+     "en": "This matter is the responsibility of the court."
     }
    ]
   },
@@ -135324,8 +135328,8 @@
      "en": "The neighbourhood is very lively on Saturday nights."
     },
     {
-     "fr": "Le dimanche, je regarde un dessin animé.",
-     "en": "On Sundays I watch a cartoon."
+     "fr": "Le dimanche, je regarde des dessins animés.",
+     "en": "On Sundays, I watch cartoons."
     }
    ]
   },
@@ -139532,7 +139536,7 @@
     },
     {
      "fr": "Ma fille entre à l'école maternelle.",
-     "en": "My daughter's starting nursery school."
+     "en": "My daughter is starting nursery school."
     }
    ],
    "tags": [
@@ -154777,8 +154781,8 @@
      "en": "She gave me a small bag of sweets."
     },
     {
-     "fr": "Laisse le sachet de thé trois minutes.",
-     "en": "Leave the tea bag in for three minutes."
+     "fr": "Laisse infuser le sachet de thé trois minutes.",
+     "en": "Let the tea bag brew for three minutes."
     }
    ],
    "accept": [
@@ -172978,8 +172982,8 @@
      "en": "My cousin is Polish."
     },
     {
-     "fr": "Elle parle le polonais avec ses cousins.",
-     "en": "She speaks Polish with her cousins."
+     "fr": "Elle apprend le polonais avec sa grand-mère.",
+     "en": "She's learning Polish with her grandmother."
     }
    ]
   },
@@ -365433,8 +365437,8 @@
      "en": "My cousin is Welsh."
     },
     {
-     "fr": "Beaucoup d'enfants apprennent le gallois à l'école.",
-     "en": "Many children learn Welsh at school."
+     "fr": "Au pays de Galles, les enfants apprennent le gallois à l'école.",
+     "en": "In Wales, children learn Welsh at school."
     }
    ]
   },

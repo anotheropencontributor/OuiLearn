@@ -426,7 +426,7 @@ lx-agencer-verb	Elle a agencé la cuisine avec goût.	She arranged the kitchen t
 lx-agenda-noun	J'ai noté le rendez-vous dans mon agenda.	I wrote the appointment in my diary.
 lx-agenouiller-verb	Elle s'est agenouillée près de l'enfant.	She knelt down beside the child.
 lx-agent-noun	Je cherche un agent immobilier.	I'm looking for an estate agent.
-lx-agent-noun	L'agent de police note nos noms.	The police officer's writing down our names.
+lx-agent-noun	L'agent de police note nos noms.	The police officer is writing down our names.
 lx-agglutiner-verb	L'humidité agglutine les grains de riz.	The damp makes the grains of rice stick together.
 lx-aggravant-adj	L'alcool au volant est une circonstance aggravante.	Drink-driving is an aggravating circumstance.
 lx-aggravation-noun	On craint une aggravation de la situation.	People fear a worsening of the situation.
@@ -854,7 +854,7 @@ lx-animalier-adj	On a regardé un documentaire animalier sur les loups.	We watch
 lx-animateur-noun	L'animateur de l'émission est très drôle.	The host of the programme is very funny.
 lx-animation-noun	Il y a beaucoup d'animation dans les rues le samedi.	There's a lot of bustle in the streets on Saturdays.
 lx-anime-adj	Le quartier est très animé le samedi soir.	The neighbourhood is very lively on Saturday nights.
-lx-anime-adj	Le dimanche, je regarde un dessin animé.	On Sundays I watch a cartoon.
+lx-anime-adj	Le dimanche, je regarde des dessins animés.	On Sundays, I watch cartoons.
 lx-animer-verb	Elle anime un atelier de théâtre le mercredi.	She runs a drama workshop on Wednesdays.
 lx-animosite-noun	Il parle de son rival sans animosité.	He talks about his rival without animosity.
 lx-anis-noun	Ces biscuits ont un petit goût d'anis.	These cookies taste slightly of anise.
@@ -2310,7 +2310,7 @@ lx-boiserie-noun	Des boiseries sombres couvrent les murs du bureau.	Dark panelli
 lx-boisseau-noun	Le fermier vendait son blé au boisseau.	The farmer sold his wheat by the bushel.
 lx-boisson-noun	Quelle est votre boisson préférée ?	What's your favourite drink?
 lx-boite-noun	Il y a une boîte sous le lit.	There's a box under the bed.
-lx-boite-noun	Cette boîte de nuit ferme à cinq heures.	This nightclub closes at five.
+lx-boite-noun	Cette boîte de nuit ferme à cinq heures du matin.	This nightclub closes at five in the morning.
 lx-boiter-verb	Pourquoi est-ce que ton chien boite ?	Why is your dog limping?
 lx-boiteux-adj	Le vieux cheval est boiteux.	The old horse is lame.
 lx-boitier-noun	Le boîtier de la montre est en or.	The watch's case is made of gold.
@@ -9056,7 +9056,7 @@ lx-galion-noun	Le galion transportait de l'or.	The galleon was carrying gold.
 lx-galipette-noun	Les petits font des galipettes dans l'herbe.	The little ones are doing somersaults in the grass.
 lx-gallo-noun	Mes grands-parents parlaient gallo à la ferme.	My grandparents spoke Gallo on the farm.
 lx-gallois-adj	Ma cousine est galloise.	My cousin is Welsh.
-lx-gallois-adj	Beaucoup d'enfants apprennent le gallois à l'école.	Many children learn Welsh at school.
+lx-gallois-adj	Au pays de Galles, les enfants apprennent le gallois à l'école.	In Wales, children learn Welsh at school.
 lx-gallon-noun	Le réservoir contient douze gallons.	The tank holds twelve gallons.
 lx-galon-noun	Il a enfin gagné ses galons de sergent.	He has finally earned his sergeant's stripes.
 lx-galon-noun	Prends le galon pour mesurer le mur.	Get the tape measure to measure the wall.	qc
@@ -11213,7 +11213,7 @@ lx-jambon-noun	Je voudrais un sandwich au jambon.	I'd like a ham sandwich.
 lx-jante-noun	La jante de la roue est tordue.	The rim of the wheel is bent.
 lx-japon-noun	Elle collectionne les japons anciens.	She collects antique Japanese porcelain.
 lx-japonais-adj	Ma cousine est japonaise.	My cousin is Japanese.
-lx-japonais-adj	Mon frère étudie le japonais à l'université.	My brother's studying Japanese at university.
+lx-japonais-adj	Mon frère étudie le japonais à l'université.	My brother is studying Japanese at university.
 lx-jappement-noun	Les jappements du chiot ont réveillé le bébé.	The puppy's yaps woke the baby.
 lx-japper-verb	Le chiot jappe dès qu'on ferme la porte.	The puppy yaps as soon as we close the door.
 lx-jaquette-noun	La jaquette du livre est déchirée.	The book's dust jacket is torn.
@@ -12424,7 +12424,7 @@ lx-materiau-noun	Elle étudie la science des matériaux.	She is studying materia
 lx-materiel-adj	Heureusement, les dégâts sont seulement matériels.	Luckily, the damage is only material.
 lx-materiel-noun	Tout le matériel est dans le camion.	All the equipment is in the lorry.
 lx-maternel-adj	Quelle est ta langue maternelle ?	What is your mother tongue?
-lx-maternel-adj	Ma fille entre à l'école maternelle.	My daughter's starting nursery school.
+lx-maternel-adj	Ma fille entre à l'école maternelle.	My daughter is starting nursery school.
 lx-materner-verb	Arrête de me materner, j'ai trente ans !	Stop mothering me, I'm thirty!
 lx-maternite-noun	Elle est encore à la maternité avec le bébé.	She's still on the maternity ward with the baby.
 lx-maternite-noun	La maternité a changé sa vision du monde.	Motherhood changed the way she sees the world.
@@ -15203,7 +15203,7 @@ lx-pollueur-noun	Les pollueurs doivent payer le nettoyage de la rivière.	The po
 lx-pollution-noun	La pollution est un problème dans cette ville.	Pollution is a problem in this city.
 lx-polo-noun	Le polo se joue à cheval.	Polo is played on horseback.
 lx-polonais-adj	Ma cousine est polonaise.	My cousin is Polish.
-lx-polonais-adj	Elle parle le polonais avec ses cousins.	She speaks Polish with her cousins.
+lx-polonais-adj	Elle apprend le polonais avec sa grand-mère.	She's learning Polish with her grandmother.
 lx-polonium-noun	Pierre et Marie Curie ont découvert le polonium en 1898.	Pierre and Marie Curie discovered polonium in 1898.
 lx-polyester-noun	Cette chemise est en polyester.	This shirt is made of polyester.
 lx-polygame-adj	Le lion est un animal polygame.	The lion is a polygamous animal.
@@ -17155,6 +17155,7 @@ lx-ressentir-verb	Elle se ressent encore de son accident.	She still suffers from
 lx-resserrer-verb	Resserre un peu la vis, elle bouge encore.	Tighten the screw a bit, it's still loose.
 lx-resservir-verb	Je peux vous resservir de la soupe ?	Can I give you another helping of soup?
 lx-ressort-noun	Un ressort du matelas est cassé.	One of the springs in the mattress is broken.
+lx-ressort-noun	Cette affaire est du ressort du tribunal.	This matter is the responsibility of the court.
 lx-ressortir-verb	Elle est ressortie de la maison en jupe.	She came back out of the house in a skirt.
 lx-ressortir-verb	Il est ressorti deux minutes plus tard.	He came back out two minutes later.
 lx-ressortir-verb	Il ressort de l'enquête que les jeunes lisent plus.	It emerges from the survey that young people are reading more.
@@ -17623,7 +17624,7 @@ lx-saccage-noun	Le saccage du parc a choqué les habitants.	The destruction of t
 lx-saccager-verb	Les envahisseurs ont saccagé le temple.	The invaders sacked the temple.
 lx-sacerdoce-noun	Pour elle, l'enseignement est un sacerdoce.	For her, teaching is a vocation.
 lx-sachet-noun	Elle m'a donné un sachet de bonbons.	She gave me a small bag of sweets.
-lx-sachet-noun	Laisse le sachet de thé trois minutes.	Leave the tea bag in for three minutes.
+lx-sachet-noun	Laisse infuser le sachet de thé trois minutes.	Let the tea bag brew for three minutes.
 lx-sacoche-noun	Il transporte son ordinateur dans une sacoche.	He carries his computer in a bag.
 lx-sacre-adj	Sa sieste, c'est sacré.	His nap is sacred.
 lx-sacre-noun	Le sacre du roi a eu lieu à Reims.	The king's coronation took place in Reims.

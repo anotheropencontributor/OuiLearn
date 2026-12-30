@@ -23,12 +23,15 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
@@ -193,7 +196,7 @@ class RoutinePagesTest {
         runDesktopComposeUiTest(width = 412, height = 1600) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             fun swipe() {
-                onAllNodes(isRoot()).onFirst().performTouchInput { swipeRight(startX = width * 0.3f, endX = width * 0.9f) }
+                onAllNodes(isRoot()).onLast().performTouchInput { swipeRight(startX = width * 0.3f, endX = width * 0.9f) }
                 waitForIdle()
             }
             click("Settings")
@@ -203,7 +206,8 @@ class RoutinePagesTest {
             waitFor("Imparfait")
             swipe()
             waitFor("One lesson")
-            swipe()
+            // The window itself has a button for that.
+            click("Close")
             waitFor("Share this routine")
         }
     }
@@ -652,8 +656,7 @@ class RoutinePagesTest {
             // Two taps to go back.
             click("Mine")
             waitFor("Use this routine")
-            assertTrue(!shows("Save for later"))
-            assertTrue(!shows("New routine"))
+            for (other in listOf("Save for later", "New routine")) assertTrue(onAllNodes(hasText(other) and hasAnyAncestor(isDialog())).fetchSemanticsNodes().isEmpty(), other)
             click("Use this routine")
             waitFor { app.routine.name == "Mine" }
             assertEquals(listOf("Verbs every day", "Three texts a week"), saved())
@@ -744,8 +747,8 @@ class RoutinePagesTest {
 
     private fun DesktopComposeUiTest.click(name: String) {
         val button = (hasContentDescription(name) or hasText(name)) and hasClickAction()
-        waitUntil("“$name” can be clicked", 30_000) { onAllNodes(button).fetchSemanticsNodes().isNotEmpty() }
-        onAllNodes(button).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+        waitUntil("“$name” can be clicked", 30_000) { inFront(button).fetchSemanticsNodes().isNotEmpty() }
+        inFront(button).onFirst().performSemanticsAction(SemanticsActions.OnClick)
         waitForIdle()
     }
 

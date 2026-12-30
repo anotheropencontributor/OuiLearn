@@ -44,6 +44,9 @@ import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.SideBySideOrStacked
+import app.ouilearn.ui.components.fillPage
+import app.ouilearn.ui.components.fillsPage
+import app.ouilearn.ui.components.pageFootRoom
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.selectableTextStop
 import app.ouilearn.ui.components.tenseLabel
@@ -144,10 +147,10 @@ internal fun SharePage(title: String, body: String, shared: ShareMessage?, onBac
     PageScaffold(topBar = { BackBar(title, onBack) }, snackbarHost = { MessageHost(snackbar) }) { padding ->
         val message = shared ?: return@PageScaffold
         val scroll = rememberScrollState()
-        Column(Modifier.padding(padding).fillMaxSize()) {
-            ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.weight(1f).fillMaxWidth()) {
+        Column(Modifier.padding(padding).fillPage()) {
+            ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.weight(1f, fill = fillsPage).fillMaxWidth()) {
                 Column(
-                    Modifier.fillMaxSize().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl),
+                    Modifier.fillPage().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl),
                     verticalArrangement = Arrangement.spacedBy(Spacing.l),
                 ) {
                     Text(body, style = MaterialTheme.typography.bodyLarge)
@@ -156,7 +159,7 @@ internal fun SharePage(title: String, body: String, shared: ShareMessage?, onBac
                     notices(message)
                 }
             }
-            SendButtons(message, snackbar, Modifier.fillMaxWidth().padding(horizontal = Spacing.l, vertical = Spacing.m))
+            SendButtons(message, snackbar, Modifier.fillMaxWidth().padding(start = Spacing.l, end = Spacing.l, top = Spacing.m, bottom = pageFootRoom))
         }
     }
 }

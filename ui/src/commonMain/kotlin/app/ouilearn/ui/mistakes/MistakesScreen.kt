@@ -77,12 +77,14 @@ import app.ouilearn.ui.components.FrenchText
 import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.LinkKind
+import app.ouilearn.ui.components.LocalPageWindow
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.Overview
 import app.ouilearn.ui.components.OverviewBox
 import app.ouilearn.ui.components.OverviewButton
 import app.ouilearn.ui.components.OverviewFrame
 import app.ouilearn.ui.components.PageScaffold
+import app.ouilearn.ui.components.PageWindowBar
 import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.RelatedLinks
 import app.ouilearn.ui.components.ScreenBar
@@ -142,6 +144,7 @@ internal fun mistakeFile(): MistakeFile? {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun BackBar(title: String, onBack: (() -> Unit)?, actions: @Composable RowScope.() -> Unit = {}) {
+    LocalPageWindow.current?.let { window -> return PageWindowBar(window, title, onBack ?: {}) }
     ScreenBar(title, actions, onBack) { barActions ->
         TopAppBar(
             title = { BarTitle(title) },

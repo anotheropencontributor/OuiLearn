@@ -45,11 +45,13 @@ import app.ouilearn.ui.components.CentredOverviewFrame
 import app.ouilearn.ui.components.FocusWidth
 import app.ouilearn.ui.components.LargePageWidth
 import app.ouilearn.ui.components.LinkKind
+import app.ouilearn.ui.components.LocalPageWindow
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.TWO_PANE_WIDTH
 import app.ouilearn.ui.components.TapWords
 import app.ouilearn.ui.components.UnsavedNotice
+import app.ouilearn.ui.components.WindowSize
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.conjugation.ConjugationScreen
 import app.ouilearn.ui.entry.CardPageColumn
@@ -219,6 +221,14 @@ fun pageMaxWidth(route: Any, wide: Boolean): Dp? = when (route) {
     else -> ReadableWidth
 }
 
+/** How wide the window of [route] is, for the pages that stand in one on a computer. */
+internal fun windowSize(route: Any): WindowSize = when (route) {
+    is RoutineAddRoute -> WindowSize.Wide
+    is RoutinePartRoute -> WindowSize.Regular
+    is LevelFinishedRoute -> WindowSize.Compact
+    else -> WindowSize.Roomy
+}
+
 /** The page for a [message] with a routine or a text in it, which it takes from [notes] once it opens. */
 fun receivedRoute(message: String, notes: OpenNotes?): Any {
     notes?.receive(message)
@@ -352,6 +362,8 @@ fun RouteScreen(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFrame = 
         KeepScreenOn(settings?.keepScreenOn == true)
     }
     UnsavedNotice(unsaved, container::retryUnsaved) {
+        // The page under a window says what became of a note.
+        if (LocalPageWindow.current != null) return@UnsavedNotice page()
         NoteMessages {
             when (route) {
                 is LessonRoute, is ReadingRoute, is SituationRoute, is MistakeRoute, is EntryRoute -> NoteFrame(recording, content = page)

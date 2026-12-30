@@ -32,6 +32,7 @@ import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.pressKey
@@ -171,7 +172,7 @@ class LevelFinishedTest {
             assertEquals(true, shows(title) && shows(up) && shows(stay), "$width × $height")
         }
         mainClock.autoAdvance = false
-        onAllNodes(named(up) and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+        inFront(named(up) and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
         mainClock.advanceTimeBy(100)
         resize(412, 915)
         mainClock.autoAdvance = true
@@ -226,7 +227,7 @@ class LevelFinishedTest {
     private fun DesktopComposeUiTest.settle() = repeat(20) { waitForIdle(); mainClock.advanceTimeBy(100) }
 
     private fun DesktopComposeUiTest.press(key: Key) {
-        onAllNodes(isRoot()).onFirst().performKeyInput { pressKey(key) }
+        onAllNodes(isRoot()).onLast().performKeyInput { pressKey(key) }
         waitForIdle()
     }
 
@@ -239,8 +240,8 @@ class LevelFinishedTest {
 
     private fun DesktopComposeUiTest.click(text: String) {
         val button = named(text) and hasClickAction()
-        waitUntil("“$text” can be clicked", 40_000) { onAllNodes(button).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty() }
-        onAllNodes(button).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+        waitUntil("“$text” can be clicked", 40_000) { inFront(button).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty() }
+        inFront(button).onFirst().performSemanticsAction(SemanticsActions.OnClick)
         waitForIdle()
     }
 }

@@ -74,9 +74,12 @@ import app.ouilearn.ui.HeldKeeper
 import app.ouilearn.ui.Written
 import app.ouilearn.ui.components.BarTitle
 import app.ouilearn.ui.components.ChoiceChip
+import app.ouilearn.ui.components.InWindow
+import app.ouilearn.ui.components.LocalPageWindow
 import app.ouilearn.ui.components.PLACE_INSET
 import app.ouilearn.ui.components.PageColumn
 import app.ouilearn.ui.components.PageScaffold
+import app.ouilearn.ui.components.PageWindowBar
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.PlaceDivider
 import app.ouilearn.ui.components.ReadableWidth
@@ -86,9 +89,13 @@ import app.ouilearn.ui.components.SideBySideOrStacked
 import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.WindowSize
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.bleed
+import app.ouilearn.ui.components.fillPage
+import app.ouilearn.ui.components.fillsPage
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.pageFootRoom
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.tabLeavesField
 import app.ouilearn.ui.mistakes.BackBar
@@ -282,6 +289,13 @@ fun RoutineGetScreen(
     if (asked != null && got != null && (found != null || course != null)) {
         val back = if (code != null) close else message::close
         BackHandler(enabled = resumed && (code == null || message.unsaved != null), onBack = back)
+        InWindow(
+            typed = message.unsaved != null,
+            inner = code == null,
+            // The message to correct needs room beside what is wrong with it.
+            size = if (course != null && course.hasErrors(message)) WindowSize.Full else null,
+            leave = close,
+        )
         if (course != null) CourseGet(message, course, vm, back, done, saved, opened)
         else if (found != null) PageColumn(ReadableWidth) { Preview(found, got.texts, got.missing, vm, back, done, saved) }
         return
@@ -292,6 +306,7 @@ fun RoutineGetScreen(
         return
     }
     BackHandler(enabled = resumed && message.unsaved != null, onBack = close)
+    InWindow(typed = message.unsaved != null)
     PageColumn(ReadableWidth) {
         PasteScreen(
             message.text,
@@ -328,9 +343,9 @@ private fun PasteScreen(text: String, onText: (String) -> Unit, problem: StringR
     val said = if (nothing) Res.string.routine_paste_empty else problem
     PageScaffold(topBar = { BackBar(stringResource(Res.string.routine_paste), onBack) }) { padding ->
         val scroll = rememberScrollState()
-        ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.padding(padding).fillMaxSize().imePadding()) {
+        ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.padding(padding).fillPage().imePadding()) {
             Column(
-                Modifier.fillMaxSize().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl),
+                Modifier.fillPage().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl),
                 verticalArrangement = Arrangement.spacedBy(Spacing.l),
             ) {
                 draft()
@@ -384,6 +399,7 @@ private fun Preview(shared: SharedRoutine.Read, texts: Map<RoutineStep, OwnText>
     val own = settings?.let { s -> (s.savedRoutines + s.routine).any { it.samePlanAs(shared.routine) } }
     val heading = own?.let { stringResource(if (it) Res.string.routine_screen_title else Res.string.routine_new) }.orEmpty()
     PageScaffold(topBar = {
+        LocalPageWindow.current?.let { window -> return@PageScaffold PageWindowBar(window, heading, onClose) }
         ScreenBar(heading, {}, onClose) { actions ->
             TopAppBar(
                 title = { BarTitle(heading) },
@@ -413,9 +429,9 @@ private fun Preview(shared: SharedRoutine.Read, texts: Map<RoutineStep, OwnText>
         val repeats = again.mapNotNullTo(HashSet()) { RoutineStep.ofKey(it) }
         val full = !s.hasRoomToUse(plan, courses.orEmpty().hold(mine))
         val scroll = rememberScrollState()
-        Column(Modifier.padding(padding).fillMaxSize()) {
-            ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.weight(1f).fillMaxWidth()) {
-                Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl)) {
+        Column(Modifier.padding(padding).fillPage()) {
+            ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.weight(1f, fill = fillsPage).fillMaxWidth()) {
+                Column(Modifier.fillPage().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl)) {
                     Text(plan.name ?: stringResource(Res.string.routine_share_unnamed), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.semantics { heading() })
                     Column(Modifier.bleed(PLACE_INSET).padding(top = Spacing.m)) {
                         plan.items.forEachIndexed { i, item ->
@@ -459,7 +475,7 @@ private fun Preview(shared: SharedRoutine.Read, texts: Map<RoutineStep, OwnText>
                 }
             }
             if (!same && plan.items.isNotEmpty()) {
-                Column(Modifier.padding(horizontal = Spacing.l, vertical = Spacing.m), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                Column(Modifier.padding(start = Spacing.l, end = Spacing.l, top = Spacing.m, bottom = pageFootRoom), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
                     val adds = new > 0 && room > 0
                     val saves = saved == null && s.savedRoutines.size < Routine.MAX_SAVED
                     Button(

@@ -116,9 +116,11 @@ import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.arrowsMove
 import app.ouilearn.ui.components.balancedLines
 import app.ouilearn.ui.components.bleed
+import app.ouilearn.ui.components.fillPage
 import app.ouilearn.ui.components.formatReminderTime
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.keepsTyped
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberFoldColumns
@@ -260,7 +262,7 @@ fun RoutineStepPage(step: RoutineStep, onBack: () -> Unit, open: RoutineLinks) {
 internal fun Scrolling(modifier: Modifier, start: Dp = Spacing.l, content: @Composable ColumnScope.() -> Unit) {
     val scroll = rememberScrollState()
     ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = modifier) {
-        Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(start = start, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl), content = content)
+        Column(Modifier.fillPage().verticalScroll(scroll).padding(start = start, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl), content = content)
     }
 }
 
@@ -430,6 +432,7 @@ internal fun RenameDialog(
     AlertDialog(
         modifier = Modifier.arrowsMove(),
         onDismissRequest = onDismiss,
+        properties = keepsTyped(typed.text != name),
         title = { Text(title) },
         text = {
             OutlinedTextField(

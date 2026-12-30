@@ -94,11 +94,13 @@ import app.ouilearn.ui.components.BarTitle
 import app.ouilearn.ui.components.ErrorButtons
 import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.LevelChips
+import app.ouilearn.ui.components.LocalPageWindow
 import app.ouilearn.ui.components.LocalRegion
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.MessageHost
 import app.ouilearn.ui.components.PageColumn
 import app.ouilearn.ui.components.PageScaffold
+import app.ouilearn.ui.components.PageWindowBar
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.PanelButtons
 import app.ouilearn.ui.components.PastedErrors
@@ -114,6 +116,7 @@ import app.ouilearn.ui.components.errorsAsText
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.pageFoot
+import app.ouilearn.ui.components.pageFootRoom
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.rememberFoldColumns
@@ -399,6 +402,7 @@ fun OwnTextScreen(id: String?, received: Boolean, onClose: () -> Unit, onDone: (
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun CloseBar(title: String, onClose: () -> Unit, back: Boolean = false) {
+    LocalPageWindow.current?.let { window -> return PageWindowBar(window, title, onClose) }
     ScreenBar(title, {}, onClose) { actions ->
         TopAppBar(
             title = { BarTitle(title) },
@@ -513,7 +517,7 @@ internal fun BoxWithConstraintsScope.footStays(): Boolean = maxHeight / LocalDen
 /** What stands at the foot of the page, under what scrolls, or as the end of that where it doesn't [stay][stays]. */
 @Composable
 internal fun Foot(side: Dp = Spacing.l, stays: Boolean = true, content: @Composable ColumnScope.() -> Unit) = Column(
-    (if (stays) Modifier.pageFoot() else Modifier).fillMaxWidth().padding(horizontal = side, vertical = Spacing.m),
+    (if (stays) Modifier.pageFoot() else Modifier).fillMaxWidth().padding(start = side, end = side, top = Spacing.m, bottom = pageFootRoom),
     horizontalAlignment = Alignment.CenterHorizontally,
     verticalArrangement = Arrangement.spacedBy(Spacing.s),
     content = content,

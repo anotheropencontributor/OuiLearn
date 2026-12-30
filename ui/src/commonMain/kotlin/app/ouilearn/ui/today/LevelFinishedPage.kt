@@ -45,8 +45,10 @@ import app.ouilearn.data.DataServices
 import app.ouilearn.data.FinishedPage
 import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.KeyHandler
+import app.ouilearn.ui.components.LocalPageWindow
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.PageScaffold
+import app.ouilearn.ui.components.PageWindowBar
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.arrowsStartHere
 import app.ouilearn.ui.components.grouped
@@ -121,7 +123,7 @@ internal fun LevelFinishedPage(levels: List<Level>, onClose: () -> Unit) {
     // Kept here, so that a window that changes its size, and the page its columns, doesn't play it again.
     var played by rememberSaveable { mutableStateOf(false) }
     var moved by rememberSaveable { mutableStateOf(false) }
-    PageScaffold(topBar = {}) { padding ->
+    PageScaffold(topBar = { LocalPageWindow.current?.let { PageWindowBar(it, "", onClose) } }) { padding ->
         val page = found ?: return@PageScaffold
         LaunchedEffect(Unit) { vm.shown() }
         val next = page.next

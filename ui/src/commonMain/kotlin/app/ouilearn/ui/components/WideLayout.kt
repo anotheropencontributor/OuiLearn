@@ -114,6 +114,8 @@ private val LocalBarColumn = compositionLocalOf { Dp.Unspecified }
  */
 @Composable
 fun PageColumn(maxWidth: Dp = ReadableWidth, bar: Dp = maxWidth, content: @Composable () -> Unit) {
+    // A window is a column already.
+    if (LocalPageWindow.current != null) return content()
     val wide = LocalWideLayout.current
     Box(Modifier.fillMaxSize().then(if (wide) Modifier.background(MaterialTheme.colorScheme.background) else Modifier)) {
         CompositionLocalProvider(
@@ -148,6 +150,7 @@ fun PageScaffold(
     floatingActionButton: @Composable () -> Unit = {},
     content: @Composable (PaddingValues) -> Unit,
 ) {
+    if (LocalPageWindow.current != null) return WindowScaffold(topBar, bottomBar, snackbarHost, content)
     Scaffold(
         modifier = modifier,
         topBar = {

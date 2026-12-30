@@ -152,6 +152,8 @@ class CoursePagesTest {
                 click("French 102")
                 click("Week 1: Daily life")
                 click(page)
+                // The message stands on the page, under the window.
+                if (page == "Add a step") click("Close")
                 click("Undo")
                 waitFor("Paste a routine")
                 assertEquals(emptyList(), app.courses)
@@ -296,7 +298,7 @@ class CoursePagesTest {
             assertTrue(sent.startsWith("French 102\nWeek 1: Mornings\n"), sent)
             for (line in listOf("week 1 | Mornings", "from Fri | lesson | a2-routine | Describe your day | again", ":end")) assertTrue(line in sent, sent)
             assertTrue("week 2" !in sent, sent)
-            click("Back")
+            click("Close")
             click("Back")
             waitFor("3 weeks. Open a week to see its steps or change them.")
             waitFor("In use")
@@ -494,8 +496,8 @@ class CoursePagesTest {
 
     private fun DesktopComposeUiTest.click(name: String) {
         val button = (hasContentDescription(name) or hasText(name)) and hasClickAction() and !hasSetTextAction()
-        waitUntil("“$name” can be clicked", 30_000) { onAllNodes(button).fetchSemanticsNodes().isNotEmpty() }
-        onAllNodes(button).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+        waitUntil("“$name” can be clicked", 30_000) { inFront(button).fetchSemanticsNodes().isNotEmpty() }
+        inFront(button).onFirst().performSemanticsAction(SemanticsActions.OnClick)
         waitForIdle()
     }
 

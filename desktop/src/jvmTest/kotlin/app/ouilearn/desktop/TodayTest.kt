@@ -1070,8 +1070,9 @@ class TodayTest {
     private fun DesktopComposeUiTest.waitFor(vararg texts: String, substring: Boolean = false) = waitUntil(timeoutMillis = 60_000) { texts.any { shows(it, substring) } }
 
     private fun DesktopComposeUiTest.click(text: String) {
-        waitFor(text)
-        onAllNodes(named(text) and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+        val button = named(text) and hasClickAction()
+        waitUntil(timeoutMillis = 60_000) { inFront(button).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty() }
+        inFront(button).onFirst().performSemanticsAction(SemanticsActions.OnClick)
         waitForIdle()
     }
 

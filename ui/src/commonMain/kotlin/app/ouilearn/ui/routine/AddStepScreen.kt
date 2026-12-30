@@ -60,6 +60,7 @@ import app.ouilearn.ui.components.Chevron
 import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.FlowColumns
 import app.ouilearn.ui.components.GroupHeading
+import app.ouilearn.ui.components.InWindow
 import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.LevelChips
 import app.ouilearn.ui.components.PLACE_INSET
@@ -72,6 +73,7 @@ import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.detailLine
+import app.ouilearn.ui.components.fillPage
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.tenseHint
 import app.ouilearn.ui.components.tenseLabel
@@ -130,8 +132,8 @@ fun AddStepScreen(onBack: () -> Unit, onAdded: (RoutineStep) -> Unit, week: Week
     PageScaffold(topBar = { BackBar(stringResource(Res.string.routine_add_step), onBack) }) { padding ->
         val routine = settings?.routine ?: return@PageScaffold
         val scroll = rememberScrollState()
-        ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.padding(padding).fillMaxSize()) {
-            Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl)) {
+        ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.padding(padding).fillPage()) {
+            Column(Modifier.fillPage().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl)) {
                 if (routine.items.size >= Routine.MAX_ITEMS) {
                     Quiet(stringResource(Res.string.routine_full, Routine.MAX_ITEMS))
                     return@Column
@@ -207,10 +209,11 @@ private data class Choice(val step: RoutineStep, val title: String, val detail: 
 internal fun PickPage(kind: RoutineKind, taken: Set<RoutineStep>, done: Set<RoutineStep>, onBack: () -> Unit, onPick: (RoutineStep) -> Unit) {
     val resumed = LocalLifecycleOwner.current.lifecycle.currentStateAsState().value.isAtLeast(Lifecycle.State.RESUMED)
     BackHandler(enabled = resumed, onBack = onBack)
+    var query by rememberSaveable { mutableStateOf("") }
+    InWindow(typed = query.isNotEmpty(), inner = true)
     val choices = choices(kind)
     val container = appContainer()
     val settings by container.settingsState.collectAsStateWithLifecycle()
-    var query by rememberSaveable { mutableStateOf("") }
     var level by rememberSaveable { mutableStateOf<Level?>(null) }
     val title = when (kind) {
         RoutineKind.Conjugation -> Res.string.routine_pick_tense

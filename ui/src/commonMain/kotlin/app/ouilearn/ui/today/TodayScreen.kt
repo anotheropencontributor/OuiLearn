@@ -186,7 +186,9 @@ internal fun TodayScreen(
     val inWeeks = routine?.routine?.course != null
     val notes = LocalOpenNotes.current
     val courses by remember(inWeeks) { if (inWeeks) container.courses.observe() else flowOf(emptyList()) }.collectAsStateWithLifecycle(emptyList())
-    LaunchedEffect(Unit) { vm.refresh() }
+    // Also when the page about a finished level is answered in a window over this one, which stays composed then.
+    val level by container.settingsState.collectAsStateWithLifecycle()
+    LaunchedEffect(level?.startLevel, level?.declinedOffers) { vm.refresh() }
     TodayQuestion(vm, study?.settings, steps?.offer, onOpen)
 
     val board = remember(tilesMoving) { TileBoardState(tilesMoving) }

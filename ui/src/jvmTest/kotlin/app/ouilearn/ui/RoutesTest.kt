@@ -25,7 +25,7 @@ class RoutesTest {
     @Test
     fun everyRouteHasItsPageOnce() {
         val routes = named("Routes.kt", """(?m)^(?:@Serializable )?(?:data class|object) (\w+Route)\b""")
-        val pages = named("OuiLearnNavHost.kt", """(?m)^ +(?:screen|composable)<(\w+Route)>""")
+        val pages = named("OuiLearnNavHost.kt", """(?m)^ +(?:screen|composable|task)<(\w+Route)>""")
         assertTrue("Only ${routes.size} routes read", routes.size > 50)
         assertEquals(routes.sorted(), pages.sorted())
     }

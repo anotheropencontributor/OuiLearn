@@ -78,10 +78,10 @@ fun UnsavedNotice(unsaved: Boolean, retry: suspend () -> Boolean, content: @Comp
     val visible = unsaved || shown
     // How far down the notice reaches as it opens and folds.
     var foot by remember { mutableIntStateOf(0) }
-    Column(Modifier.fillMaxSize().then(if (visible || foot > 0) Modifier.background(MaterialTheme.colorScheme.background) else Modifier)) {
+    Column(Modifier.fillPage().then(if (visible || foot > 0) Modifier.background(MaterialTheme.colorScheme.background) else Modifier)) {
         Column(Modifier.onSizeChanged { foot = it.height }) { Unfold(visible) { Notice(unsaved, retry) } }
         // The notice stands under the status bar, so the page must not leave room for what it has taken of it.
-        Box(Modifier.weight(1f).then(if (foot > 0) Modifier.consumeWindowInsets(WindowInsets.statusBars.atMost(foot)) else Modifier)) { content() }
+        Box(Modifier.weight(1f, fill = fillsPage).then(if (foot > 0) Modifier.consumeWindowInsets(WindowInsets.statusBars.atMost(foot)) else Modifier)) { content() }
     }
 }
 

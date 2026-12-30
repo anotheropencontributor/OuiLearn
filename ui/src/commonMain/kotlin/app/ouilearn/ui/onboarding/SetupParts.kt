@@ -80,8 +80,10 @@ import androidx.compose.ui.unit.sp
 import app.ouilearn.ui.components.CHOSEN_OUTLINE
 import app.ouilearn.ui.components.ChangingContent
 import app.ouilearn.ui.components.FocusWidth
+import app.ouilearn.ui.components.LocalPageWindow
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.NextKeyHint
+import app.ouilearn.ui.components.SHEET_MARGIN
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.WholeWords
 import app.ouilearn.ui.components.linesToSize
@@ -122,6 +124,17 @@ internal fun SetupColumns(
     gap: Dp = Spacing.xl,
     choices: @Composable ColumnScope.(twoColumns: Boolean) -> Unit,
 ) {
+    if (LocalPageWindow.current != null) {
+        Column(Modifier.padding(start = Spacing.l, end = Spacing.l, bottom = SHEET_MARGIN), verticalArrangement = Arrangement.spacedBy(Spacing.xl)) {
+            Scrolling(Modifier.weight(1f, fill = false)) {
+                about(false)
+                Spacer(Modifier.height(gap))
+                choices(false)
+            }
+            Column { foot() }
+        }
+        return
+    }
     BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         if (LocalWideLayout.current && maxWidth >= TWO_COLUMNS) {
             val columns = rememberFoldColumns(Spacing.xxl * 2)

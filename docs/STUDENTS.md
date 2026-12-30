@@ -6,7 +6,7 @@ Your teacher suggested OuiLearn, a free app for learning French. It works offlin
 
 | Your device | What to do |
 | --- | --- |
-| Android | Download the `.apk` file from the [Releases page](https://github.com/anotheropencontributor/OuiLearn/releases) and open it |
+| Android | Download the `.apk` file from the [Releases page](https://github.com/anotheropencontributor/OuiLearn/releases) and open it. To have it kept up to date, use [Obtainium](INSTALL.md#with-obtainium) |
 | Windows | Get it from the [Microsoft Store](https://apps.microsoft.com/detail/9NLR0GPDM2P5) |
 | Mac with Apple silicon, or Linux | Download the file for your computer from the Releases page |
 

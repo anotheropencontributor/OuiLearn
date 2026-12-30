@@ -46,13 +46,14 @@ If you teach French, [Using OuiLearn with a teacher](docs/TEACHERS.md) says what
 
 ## Installing
 
-On Windows, the Microsoft Store is easiest and keeps the app up to date:
+On Windows, the Microsoft Store is easiest and keeps the app up to date. On Android, [Obtainium](docs/INSTALL.md#with-obtainium) does the same with the versions on GitHub. It is a free app that you install first.
 
-<a href="https://apps.microsoft.com/detail/9NLR0GPDM2P5"><picture><source media="(prefers-color-scheme: dark)" srcset="https://get.microsoft.com/images/en-us%20light.svg"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Get it from Microsoft"></picture></a>
+<a href="https://apps.microsoft.com/detail/9NLR0GPDM2P5"><picture><source media="(prefers-color-scheme: dark)" srcset="https://get.microsoft.com/images/en-us%20light.svg"><img src="https://get.microsoft.com/images/en-us%20dark.svg" height="55" alt="Get it from Microsoft"></picture></a>
+<a href="docs/INSTALL.md#with-obtainium"><img src="docs/images/badge-obtainium.png" height="55" alt="Get it on Obtainium"></a>
 
 Or download a file from the [latest release](https://github.com/anotheropencontributor/OuiLearn/releases/latest):
 
-- Android: the `.apk`
+- Android: the `.apk`, the simplest way to start
 - Windows: the `.msi`, or a portable `.zip` to run without installing. The one with `with-voice` in its name brings a natural French voice, and the smaller one uses the French voice you add to Windows
 - Macs with Apple silicon: the `.dmg`
 - Linux: the `.flatpak`, `.deb`, or `.rpm`

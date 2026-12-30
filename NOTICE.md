@@ -14,6 +14,8 @@ The interface sounds in `app/src/main/res/raw/` (`sound_correct`, `sound_done`, 
 
 The launcher shortcut icons in `app/src/main/res/drawable/ic_shortcut_*.xml` draw glyphs from Google's Material Icons (Apache License 2.0, the same set the app uses) on the app's own colour. The interface's icons come from the same set: those in `material-icons-core` from that library, and the others it uses copied unchanged, with their licence notice, into `ui/src/materialIcons` by `tools/copy_icons.py`.
 
+The Obtainium badge in the README, `docs/images/badge-obtainium.png`, comes from Obtainium ([github.com/ImranR98/Obtainium](https://github.com/ImranR98/Obtainium), GPL-3.0), with its empty margin cut off. It is not in the app.
+
 ## Fonts
 
 The interface is set in two typefaces under the [SIL Open Font License 1.1](https://openfontlicense.org), which allows bundling them with GPL software:

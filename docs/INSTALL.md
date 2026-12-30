@@ -8,7 +8,8 @@ This guide is also [in French](INSTALL.fr.md).
 
 | Your device | What to install |
 | --- | --- |
-| Android phone or tablet (Android 8.0 or later) | `OuiLearn-Android-vX.Y.Z.apk` (see [From the .apk file](#from-the-apk-file)) |
+| Android phone or tablet (Android 8.0 or later) | `OuiLearn-Android-vX.Y.Z.apk`, the simplest way to start (see [From the .apk file](#from-the-apk-file)) |
+| Android, with updates | [Obtainium](https://github.com/ImranR98/Obtainium), recommended because it keeps OuiLearn up to date (see [With Obtainium](#with-obtainium)) |
 | Windows 10 or 11 | The [Microsoft Store](https://apps.microsoft.com/detail/9NLR0GPDM2P5), recommended because it updates OuiLearn by itself (see [From the Microsoft Store](#from-the-microsoft-store)) |
 | Windows 10 or 11, without the Microsoft Store | `OuiLearn-Windows-vX.Y.Z.msi` to install it, or a portable `.zip` to run it without installing (see [From the downloaded file](#from-the-downloaded-file) and [The portable versions](#the-portable-versions)) |
 | Mac with Apple silicon (M1 or later) and macOS 11 or later | `OuiLearn-macOS-vX.Y.Z-arm64.dmg` (see [macOS](#macos)) |
@@ -46,6 +47,17 @@ To stop the browser or Files app installing other apps, turn the permission off 
 
 Google plans to require apps installed from outside an app store to come from a registered developer, in some countries first and everywhere from 2027 ([Google’s FAQ](https://developer.android.com/developer-verification/guides/faq)). If your phone says OuiLearn is from an unverified developer, [Google’s help page](https://support.google.com/android/answer/17588095) describes the one-time setting that allows it.
 
+### With Obtainium
+
+[Obtainium](https://github.com/ImranR98/Obtainium) is a free, open-source app that installs other apps from their release pages and looks for new versions of them. It gets the same `.apk` file from GitHub as the steps above.
+
+1. On the phone, download Obtainium from [its site](https://obtainium.imranr.dev/) and install it.
+2. In Obtainium, tap **+ Add** and paste `https://github.com/anotheropencontributor/OuiLearn` into the first field.
+3. Tap the **+** beside the address. Obtainium finds the latest version and adds OuiLearn to your apps. Leave the other options as they are.
+4. If OuiLearn isn’t installed yet, tap **Install** on its page. The first time, Android asks you to let Obtainium install apps.
+
+If you already have OuiLearn from the `.apk` file, you can add it to Obtainium in the same way. It updates that copy and keeps your progress.
+
 ### The first start
 
 OuiLearn opens on setup, which asks for your language and your level, teaches you a first word, and asks how much to study each day. To carry on from another device, choose **I have a backup** on the first page ([Moving your progress](#moving-your-progress)).
@@ -54,7 +66,11 @@ OuiLearn opens on setup, which asks for your language and your level, teaches yo
 
 ### Updating
 
-Download the newer `.apk` and install it the same way. It replaces the app and keeps your progress. Android only installs an update signed with the same key as the installed app, so a copy from another source may refuse to update. If it does, [export a backup](#moving-your-progress), uninstall, install the new copy, and restore the backup.
+Obtainium looks for new versions several times a day. On Android 12 or later it can install them by itself, once it has installed OuiLearn or updated it. Otherwise it tells you when there is one, and you tap **Update**.
+
+Without Obtainium, download the newer `.apk` and install it the same way. It replaces the app and keeps your progress. Once a month, OuiLearn reminds you to look for a new version, unless you turn that off in **Settings**, **General**.
+
+Android only installs an update signed with the same key as the installed app, so a copy from another source may refuse to update. If it does, [export a backup](#moving-your-progress), uninstall, install the new copy, and restore the backup.
 
 ### Where your progress is
 

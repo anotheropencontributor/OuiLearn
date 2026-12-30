@@ -59,7 +59,7 @@ It isn't a way to assess anyone. It has no class list, and it doesn't correct fr
 
 | Device | Where to get it |
 | --- | --- |
-| Android phone or tablet | The `.apk` file on the [Releases page](https://github.com/anotheropencontributor/OuiLearn/releases) |
+| Android phone or tablet | The `.apk` file on the [Releases page](https://github.com/anotheropencontributor/OuiLearn/releases), or [Obtainium](INSTALL.md#with-obtainium), which keeps the app up to date |
 | Windows | The [Microsoft Store](https://apps.microsoft.com/detail/9NLR0GPDM2P5) |
 | Mac with Apple silicon, Linux | The file for that system on the Releases page |
 | iPhone, iPad | Not available |

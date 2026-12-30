@@ -129,7 +129,7 @@ Your progress stays as it is.
 ### Look
 
 - Spacing is more even. The space at the top of cards and tiles matches the space at the bottom better, and the grammar tags of lessons side by side line up. The small buttons for filters, levels, and related pages are a little taller, and stand as far apart down as across.
-- In **Topics**, once you have started one topic, the others beside it show an empty bar where there was a blank space.
+- In **Topics**, once you have started one topic, all the others show an empty bar, so that they line up.
 - In a situation, the other ways to say something stand evenly under each other.
 
 ## 2.2.0 (versionCode 32)

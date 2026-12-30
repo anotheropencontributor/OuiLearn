@@ -193,7 +193,7 @@ fun LinkChips(links: List<AppLink>, onOpen: (AppLink) -> Unit) {
         links.forEach { link ->
             AssistChip(
                 onClick = { onOpen(link) },
-                modifier = Modifier.chipHeight(),
+                modifier = Modifier.chipHeight(over = 6.dp),
                 // A chip is as tall as one line; the padding keeps a title that wraps clear of its edges.
                 label = { Text(if (link.asWritten) link.label else fr(link.label), modifier = Modifier.padding(vertical = 6.dp)) },
                 leadingIcon = {

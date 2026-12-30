@@ -552,10 +552,11 @@ private fun RuleRow(rule: EndingRule, modifier: Modifier, onClick: () -> Unit) {
     val browse = stringResource(Res.string.gender_browse_ending)
     Panel(onClick = onClick, modifier = modifier.semantics { onClick(label = browse, action = null) }) {
         Row(
-            Modifier.padding(TitledMargins),
+            Modifier.fillMaxHeight().padding(TitledMargins),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            // From the top in a card that the one beside it makes taller, with the arrows level.
+            Column(Modifier.weight(1f).align(Alignment.Top), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 FlowRow(itemVerticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(saidInFrench("-${rule.ending}"), style = MaterialTheme.typography.titleLarge.copy(fontFamily = LocalCardFont.current), fontWeight = FontWeight.Medium)
                     Text(

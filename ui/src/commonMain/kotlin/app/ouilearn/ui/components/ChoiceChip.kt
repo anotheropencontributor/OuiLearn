@@ -27,7 +27,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 /** The outline of what is chosen among several: its fill alone is faint in the quiet colour sets. */
 val CHOSEN_OUTLINE = 1.5.dp
@@ -38,10 +41,15 @@ val CHOSEN_OUTLINE = 1.5.dp
  */
 private val CHIP_HEIGHT = 40.dp
 
-/** The height of a chip. One that large text or a long name makes taller gets the gap to the next line that the others have. */
-fun Modifier.chipHeight(): Modifier = layout { measurable, constraints ->
+/**
+ * The height of a chip. One that large text or a long name makes taller gets the gap to the next line that the others have.
+ * [line] is how high one line of its label is drawn, and [over] the padding over and under it.
+ */
+fun Modifier.chipHeight(line: TextUnit = 18.sp, over: Dp = 0.dp): Modifier = layout { measurable, constraints ->
     val chip = measurable.measure(constraints)
-    val gap = if (chip.height > TOUCH_SIZE.roundToPx()) CHIP_GAP.roundToPx() else 0
+    // Up to 48 dp a chip measures the same, however high it is drawn, so its one line has to tell.
+    val grown = (line.toDp() + over * 2 - CHIP_HEIGHT).coerceIn(0.dp, CHIP_GAP)
+    val gap = (if (chip.height > TOUCH_SIZE.roundToPx()) CHIP_GAP else grown).roundToPx()
     layout(chip.width, chip.height + gap) { chip.placeRelative(0, gap / 2) }
 }.heightIn(min = CHIP_HEIGHT)
 
@@ -57,7 +65,8 @@ fun ChipRows(modifier: Modifier = Modifier, side: Alignment.Horizontal = Alignme
 
 /**
  * A chip that is one of several choices. Chosen, it has an outline in the main colour besides its
- * fill, and with [tick] a tick, for a list with room for the chip to grow.
+ * fill, and with [tick] a tick, for a list with room for the chip to grow. [over] is the padding over and under
+ * its label, if any.
  */
 @Composable
 fun ChoiceChip(
@@ -68,12 +77,13 @@ fun ChoiceChip(
     tick: Boolean = false,
     leadingIcon: (@Composable () -> Unit)? = null,
     trailingIcon: (@Composable () -> Unit)? = null,
+    over: Dp = 0.dp,
 ) {
     FilterChip(
         selected = selected,
         onClick = onClick,
         label = label,
-        modifier = modifier.chipHeight().heardAsTicked(selected),
+        modifier = modifier.chipHeight(over = over).heardAsTicked(selected),
         leadingIcon = leadingIcon ?: if (tick && selected) {
             { Icon(Icons.Outlined.Check, contentDescription = null, modifier = Modifier.size(FilterChipDefaults.IconSize)) }
         } else {

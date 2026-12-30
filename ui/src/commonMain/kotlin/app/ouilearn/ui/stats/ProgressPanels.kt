@@ -384,7 +384,7 @@ internal fun SlippingPanel(words: List<Entry>, settings: Settings, onOpen: (Stri
                     val term = fr(word.listedFor(settings))
                     // Forgotten often, so studied already: nothing to add, but it can be set aside.
                     WordMenu(word = { WordMenuState(word.id, term, canAdd = false, flag = Flag.None) }, onOpen = { onOpen(word.id) }) {
-                        AssistChip(onClick = { onOpen(word.id) }, modifier = Modifier.chipHeight(), label = { Text(saidInFrench(term), style = ExampleStyle.copy(fontFamily = LocalCardFont.current), modifier = Modifier.padding(vertical = 4.dp)) })
+                        AssistChip(onClick = { onOpen(word.id) }, modifier = Modifier.chipHeight(ExampleStyle.lineHeight, over = 4.dp), label = { Text(saidInFrench(term), style = ExampleStyle.copy(fontFamily = LocalCardFont.current), modifier = Modifier.padding(vertical = 4.dp)) })
                     }
                 }
             }

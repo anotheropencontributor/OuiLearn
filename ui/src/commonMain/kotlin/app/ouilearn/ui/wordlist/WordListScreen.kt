@@ -480,6 +480,7 @@ private fun AnswerChip(text: String, chosen: Boolean, region: Region = Region.Al
         },
         modifier = Modifier.semantics { role = Role.RadioButton },
         trailingIcon = if (under || region == Region.All) null else ({ RegionTag(region) }),
+        over = CHIP_PADDING,
     )
 }
 

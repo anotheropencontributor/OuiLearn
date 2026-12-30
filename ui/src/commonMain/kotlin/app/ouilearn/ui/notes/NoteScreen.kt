@@ -202,7 +202,7 @@ private fun ColumnScope.AboutNote(editor: NoteEditor, about: About, onOpen: (Any
                     about.words.forEach { (id, term) ->
                         AssistChip(
                             onClick = { onOpen(EntryRoute(id)) },
-                            modifier = Modifier.chipHeight(),
+                            modifier = Modifier.chipHeight(MaterialTheme.typography.bodyLarge.lineHeight, over = 6.dp),
                             label = { Text(saidInFrench(fr(term)), style = MaterialTheme.typography.bodyLarge.copy(fontFamily = LocalCardFont.current), modifier = Modifier.padding(vertical = 6.dp)) },
                         )
                     }

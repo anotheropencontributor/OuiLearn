@@ -80,17 +80,20 @@ fun TileGrid(tiles: List<Tile>, modifier: Modifier = Modifier, columns: Int = 2,
     BoxWithConstraints(modifier.fillMaxWidth()) {
         val fit = tileFit(tiles.map { it.name }, tiles.mapNotNull { it.chosen }, maxWidth, columns, nameLines)
         Column(verticalArrangement = Arrangement.spacedBy(TILE_GAP)) {
-            tiles.chunked(fit?.columns ?: 1).take(there).forEach { TileGridRow(it, fit) }
+            val bars = tiles.any { it.progress != null }
+            tiles.chunked(fit?.columns ?: 1).take(there).forEach { TileGridRow(it, fit, bars) }
         }
     }
 }
 
-/** One row of a [TileGrid], for a page that lists the rows itself. Without a [fit] its one tile takes the whole width. */
+/**
+ * One row of a [TileGrid], for a page that lists the rows itself. Without a [fit] its one tile takes the whole width.
+ * With [bars], a tile that has nothing done yet shows an empty bar, so that every row of the grid is alike.
+ */
 @Composable
-internal fun TileGridRow(row: List<Tile>, fit: TileFit?) {
-    if (fit == null || (row.size == 1 && fit.columns > 1)) return TileInRow(row.single())
+internal fun TileGridRow(row: List<Tile>, fit: TileFit?, bars: Boolean) {
+    if (fit == null || (row.size == 1 && fit.columns > 1)) return TileInRow(row.single(), bar = bars)
     Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(TILE_GAP)) {
-        val bars = row.any { it.progress != null }
         row.forEach { TileInGrid(it, fit, bars, Modifier.weight(1f).fillMaxHeight()) }
         repeat(fit.columns - row.size) { Spacer(Modifier.weight(1f)) }
     }
@@ -181,7 +184,6 @@ internal fun largeText(): Boolean = with(LocalDensity.current) { MaterialTheme.t
 /** A line of a tile's name taller than this means large text. At the usual size it is 20 dp. */
 private val LARGE_LINE = 22.dp
 
-/** With [bars], a tile that has nothing done yet shows an empty bar, level with those beside it. */
 @Composable
 private fun TileInGrid(tile: Tile, fit: TileFit, bars: Boolean, modifier: Modifier) {
     Panel(tile.onClick, modifier.semantics { role = Role.Button }, open = tile.chosen != null) {
@@ -253,9 +255,9 @@ internal fun nameBesideIcon(): TextStyle = MaterialTheme.typography.titleSmall.c
 internal val TILE_END_ICON = 28.dp
 internal val TILE_END_GAP = Spacing.m
 
-/** [tile] across the whole width, for large text. */
+/** [tile] across the whole width, for large text. With [bar], it shows one even with nothing done yet. */
 @Composable
-internal fun TileInRow(tile: Tile, modifier: Modifier = Modifier, chevron: Boolean = true) {
+internal fun TileInRow(tile: Tile, modifier: Modifier = Modifier, chevron: Boolean = true, bar: Boolean = tile.progress != null) {
     Panel(tile.onClick, modifier.fillMaxWidth().semantics { role = Role.Button }, open = tile.chosen != null) {
         // Not `weight`: a page that scrolls has no height to share, and the tile would get none.
         Row(
@@ -268,7 +270,7 @@ internal fun TileInRow(tile: Tile, modifier: Modifier = Modifier, chevron: Boole
                 tile.chosen?.let { Text(it, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold) }
                 Text(tile.name, style = MaterialTheme.typography.titleSmall.linesToSize(), autoSize = WholeWords(min = 10.sp, max = MaterialTheme.typography.titleSmall.fontSize))
                 tile.line?.let { TileLine(tile, it, maxLines = Int.MAX_VALUE) }
-                if (tile.progress != null) StartedBar(tile.progress, Modifier.padding(top = Spacing.s), chosen = tile.chosen != null)
+                if (bar) StartedBar(tile.progress ?: 0f, Modifier.padding(top = Spacing.s), chosen = tile.chosen != null)
             }
             if (chevron) Chevron()
         }

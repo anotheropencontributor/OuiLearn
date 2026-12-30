@@ -536,7 +536,7 @@ private fun LearnPage(
                                 ui.words.forEach { w ->
                                     AssistChip(
                                         onClick = { onWordChip(w.id) },
-                                        modifier = Modifier.chipHeight(),
+                                        modifier = Modifier.chipHeight(over = 6.dp),
                                         label = { Text(saidInFrench(fr(w.term)), modifier = Modifier.padding(vertical = 6.dp)) },
                                         leadingIcon = if (w.started) {
                                             {

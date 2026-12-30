@@ -355,7 +355,8 @@ private fun ExpressionCard(entry: Entry, s: SituationUi, vm: SituationViewModel,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
                 itemVerticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.weight(1f).padding(top = 12.dp),
+                // The room under it is for tags on a line of their own: under one line the speaker leaves more.
+                modifier = Modifier.weight(1f).padding(top = 12.dp, bottom = 6.dp),
             ) {
                 // Tags describe the word shown, which may be the learner's regional variant.
                 Text(saidInFrench(fr(entry.term)), style = ExampleStyle.copy(fontFamily = LocalCardFont.current), modifier = Modifier.flowItem(width?.minus(16.dp + 4.dp + 48.dp)))

@@ -100,7 +100,7 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - **Browse** fits on a phone's screen until words keep slipping. The ways to find something, such as **Topics** and **Grammar**, are tiles, and **Known**, **My notes**, and **History** take less room. On a large window **My notes** is one of the tiles, and most laptops now show the topics themselves too.
 - The list of every word is called **All words** there.
 - On a large window, a topic you've put in focus comes first the next time you open **Browse**. It used to wait until the app was closed.
-- When you change your level in **Settings**, **Reading** goes to its texts. It used to stay on those of the level before until the app was closed.
+- When you change your level in **Settings**, **Lessons** and **Reading** go to it. They could stay on the level before until the app was closed.
 - In **Cards from a list**, a new list you paste after **Swap French and English** is read as it stands.
 
 ### Today and your routine

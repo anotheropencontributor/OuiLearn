@@ -163,6 +163,27 @@ class LearnSectionsTest {
         }
     }
 
+    /** The level looked at stays from one visit to the next, until the learner has another level of their own. */
+    @Test
+    fun lessonsFollowANewLevel() = withDesktopApp({ pastSetup(it).copy(startLevel = Level.A2, learnSection = "Lessons") }) { app ->
+        fun level(name: String) = (hasText(name) or hasContentDescription(name, substring = true)) and SemanticsMatcher.keyIsDefined(SemanticsProperties.Selected)
+        open(412, app) {
+            fun waitForLevel(name: String) = waitUntil("$name is shown", 30_000) { onAllNodes(level(name) and isSelected()).fetchSemanticsNodes().isNotEmpty() }
+            click("Learn")
+            waitForLevel("A2")
+            onAllNodes(level("B2")).onFirst().performClick()
+            waitForLevel("B2")
+            click("Today")
+            click("Learn")
+            waitForLevel("B2")
+            click("Today")
+            waitForIdle()
+            runBlocking { app.container.settings.update { it.copy(startLevel = Level.B1) } }
+            click("Learn")
+            waitForLevel("B1")
+        }
+    }
+
     @Test
     fun everyTileOpensItsPageAndBackLeadsToTheSamePlace() = withDesktopApp({ pastSetup(it) }) { app ->
         for (width in listOf(412, 1440)) open(width, app) {

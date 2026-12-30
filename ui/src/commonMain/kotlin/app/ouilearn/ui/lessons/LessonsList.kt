@@ -48,6 +48,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -227,7 +228,8 @@ fun LessonsList(onSearch: () -> Unit, onOpen: (String) -> Unit, contentPadding: 
     val french = frenchUi()
     val next = data.next
     // A new level of the learner's shows its own lessons, not the ones looked at before.
-    var picked by rememberSaveable(data.settings.startLevel) { mutableStateOf<String?>(null) }
+    // Under a key, since what was saved comes back whatever its inputs are.
+    var picked by key(data.settings.startLevel) { rememberSaveable { mutableStateOf<String?>(null) } }
     val level = picked?.let(Level::valueOf) ?: next?.level ?: data.settings.startLevel
     var doneShown by rememberSaveable { mutableStateOf(false) }
     val atLevel = data.lessons.filter { it.level == level }

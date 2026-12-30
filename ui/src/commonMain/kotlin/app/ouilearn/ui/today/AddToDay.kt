@@ -67,7 +67,7 @@ fun AddToDay(tile: TodayTile, kind: RoutineKind, modifier: Modifier = Modifier) 
     val items = s.routine.items
     val toRoutine = !s.routine.enabled || items.none { it.kind == kind } && items.size < Routine.MAX_ITEMS
     if (!toToday && !toRoutine) return
-    FlowRow(modifier.fillMaxWidth().bleed(ADD_INSET)) {
+    FlowRow(modifier.fillMaxWidth().bleed(ADD_INSET, vertical = ADD_ROOM)) {
         if (toToday) AddButton(stringResource(Res.string.notes_add_tile)) {
             data.scope.launch {
                 val before = data.addTile(tile, wide)
@@ -119,3 +119,6 @@ internal suspend fun DataServices.addTile(tile: TodayTile, wide: Boolean): List<
     }
     return before
 }
+
+/** What a button has over and under its words for a finger, taken off so that a card ends as near them as it starts. */
+private val ADD_ROOM = 6.dp

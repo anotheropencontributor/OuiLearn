@@ -96,9 +96,7 @@ import app.ouilearn.ui.res.reading_tag_quebec
 import app.ouilearn.ui.res.routine_add_step
 import app.ouilearn.ui.res.routine_all_taken
 import app.ouilearn.ui.res.routine_all_tenses
-import app.ouilearn.ui.res.routine_all_tenses_detail
 import app.ouilearn.ui.res.routine_all_words
-import app.ouilearn.ui.res.routine_all_words_detail
 import app.ouilearn.ui.res.routine_any_culture
 import app.ouilearn.ui.res.routine_any_lesson
 import app.ouilearn.ui.res.routine_any_text
@@ -112,7 +110,6 @@ import app.ouilearn.ui.res.routine_one_text
 import app.ouilearn.ui.res.routine_one_topic
 import app.ouilearn.ui.res.routine_one_you_choose
 import app.ouilearn.ui.res.routine_paste
-import app.ouilearn.ui.res.routine_paste_line
 import app.ouilearn.ui.res.routine_pick_lesson
 import app.ouilearn.ui.res.routine_pick_tense
 import app.ouilearn.ui.res.routine_pick_text
@@ -158,7 +155,7 @@ fun AddStepScreen(onBack: () -> Unit, onAdded: (RoutineStep) -> Unit, week: Week
         val scroll = rememberScrollState()
         ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.padding(padding).fillPage()) {
             Column(Modifier.fillPage().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl)) {
-                val paste = @Composable { modifier: Modifier -> PageRow(Icons.Outlined.ContentPaste, stringResource(Res.string.routine_paste), onPaste, modifier, stringResource(Res.string.routine_paste_line)) }
+                val paste = @Composable { modifier: Modifier -> PageRow(Icons.Outlined.ContentPaste, stringResource(Res.string.routine_paste), onPaste, modifier) }
                 if (week == null && routine.onlyFlashcards) paste(Modifier.padding(bottom = Spacing.l))
                 if (routine.items.size >= Routine.MAX_ITEMS) {
                     Quiet(stringResource(Res.string.routine_full, Routine.MAX_ITEMS))
@@ -328,15 +325,15 @@ private fun choices(kind: RoutineKind): List<Choice>? {
     val content = data.content
     val french = frenchUi()
     if (kind == RoutineKind.Conjugation) {
-        return listOf(Choice(RoutineStep(kind), stringResource(Res.string.routine_all_tenses), stringResource(Res.string.routine_all_tenses_detail), null)) +
+        return listOf(Choice(RoutineStep(kind), stringResource(Res.string.routine_all_tenses), null, null)) +
             VerbTense.entries.map { Choice(RoutineStep(kind, it.name), tenseLabel(it), tenseHint(it)?.let { hint -> detailLine(hint) }, null) }
     }
     if (kind == RoutineKind.SmallWords) {
-        return listOf(Choice(RoutineStep(kind), stringResource(Res.string.routine_all_words), stringResource(Res.string.routine_all_words_detail), null)) +
+        return listOf(Choice(RoutineStep(kind), stringResource(Res.string.routine_all_words), null, null)) +
             WordGroup.entries.map { Choice(RoutineStep(kind, it.id), stringResource(it.title), "${it.level.name} · ${stringResource(it.help)}", null) }
     }
     if (kind == RoutineKind.WhichTense) {
-        return listOf(Choice(RoutineStep(kind), stringResource(Res.string.routine_all_words), stringResource(Res.string.routine_all_words_detail), null)) +
+        return listOf(Choice(RoutineStep(kind), stringResource(Res.string.routine_all_words), null, null)) +
             TenseGroup.entries.map { Choice(RoutineStep(kind, it.id), stringResource(it.title), "${it.level.name} · ${fr(it.example.first)}", null) }
     }
     val yours = stringResource(Res.string.own_yours)

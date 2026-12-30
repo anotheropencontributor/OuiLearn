@@ -50,13 +50,11 @@ import app.ouilearn.ui.res.share_course_count
 import app.ouilearn.ui.res.share_course_empty
 import app.ouilearn.ui.res.share_course_lessons
 import app.ouilearn.ui.res.share_course_lessons_of
-import app.ouilearn.ui.res.share_course_line
 import app.ouilearn.ui.res.share_course_some_words
 import app.ouilearn.ui.res.share_course_texts
 import app.ouilearn.ui.res.share_course_texts_of
 import app.ouilearn.ui.res.share_course_unnamed
 import app.ouilearn.ui.res.share_course_week
-import app.ouilearn.ui.res.share_course_week_line
 import app.ouilearn.ui.res.share_course_week_title
 import app.ouilearn.ui.res.share_course_words
 import app.ouilearn.ui.res.share_keep
@@ -87,8 +85,7 @@ internal fun ShareCourseProgress(kept: KeptCourse, inUse: Routine?, done: Set<Ro
     if (here == null || done == null) return
     val count = remember(course, inUse, done, here) { course.done(done, inUse) { it in here } }
     if (count.asked.isEmpty() && course.topics().isEmpty() || inUse == null && count.done.isEmpty()) return
-    val line = countLine(count).takeIf { count.done.isNotEmpty() } ?: stringResource(Res.string.share_course_line)
-    PageRow(Icons.Outlined.Image, stringResource(Res.string.share_title), onOpen, modifier, line)
+    PageRow(Icons.Outlined.Image, stringResource(Res.string.share_title), onOpen, modifier, if (count.done.isEmpty()) null else countLine(count))
 }
 
 /** The same for the week [number] alone, on its own page, once something of it is done. */
@@ -96,7 +93,7 @@ internal fun ShareCourseProgress(kept: KeptCourse, inUse: Routine?, done: Set<Ro
 internal fun ShareWeekProgress(kept: KeptCourse, number: Int, inUse: Routine?, done: Set<RoutineStep>?, onOpen: () -> Unit, modifier: Modifier = Modifier) {
     val week = kept.course.week(number) ?: return
     if (done == null || kept.course.done(done, inUse, listOf(week)).done.isEmpty()) return
-    PageRow(Icons.Outlined.Image, stringResource(Res.string.share_course_week_title, number), onOpen, modifier, stringResource(Res.string.share_course_week_line))
+    PageRow(Icons.Outlined.Image, stringResource(Res.string.share_course_week_title, number), onOpen, modifier)
 }
 
 /** "9 of 24 lessons, 3 of 8 texts" */

@@ -86,9 +86,7 @@ import app.ouilearn.ui.res.routine_about_topic
 import app.ouilearn.ui.res.routine_about_which_tense
 import app.ouilearn.ui.res.routine_about_words
 import app.ouilearn.ui.res.routine_all_tenses
-import app.ouilearn.ui.res.routine_all_tenses_detail
 import app.ouilearn.ui.res.routine_all_words
-import app.ouilearn.ui.res.routine_all_words_detail
 import app.ouilearn.ui.res.routine_cards_hint
 import app.ouilearn.ui.res.routine_change
 import app.ouilearn.ui.res.routine_days
@@ -318,15 +316,15 @@ private fun What(step: RoutineStep, named: Named?, finished: Boolean, inPanel: B
     val (heading, title, detail) = when (step.kind) {
         RoutineKind.Conjugation -> {
             val tense = VerbTense.entries.firstOrNull { it.name == step.of }
-            Triple(Res.string.routine_tense, tense?.let { tenseLabel(it) } ?: stringResource(Res.string.routine_all_tenses), if (tense == null) stringResource(Res.string.routine_all_tenses_detail) else tenseHint(tense)?.let { detailLine(it) })
+            Triple(Res.string.routine_tense, tense?.let { tenseLabel(it) } ?: stringResource(Res.string.routine_all_tenses), tense?.let { tenseHint(it) }?.let { detailLine(it) })
         }
         RoutineKind.SmallWords -> {
             val group = WordGroup.of(step.of)
-            Triple(Res.string.routine_words, stringResource(group?.title ?: Res.string.routine_all_words), stringResource(group?.help ?: Res.string.routine_all_words_detail))
+            Triple(Res.string.routine_words, stringResource(group?.title ?: Res.string.routine_all_words), group?.let { stringResource(it.help) })
         }
         RoutineKind.WhichTense -> {
             val group = TenseGroup.of(step.of)
-            Triple(Res.string.routine_words, stringResource(group?.title ?: Res.string.routine_all_words), group?.let { fr(it.example.first) } ?: stringResource(Res.string.routine_all_words_detail))
+            Triple(Res.string.routine_words, stringResource(group?.title ?: Res.string.routine_all_words), group?.let { fr(it.example.first) })
         }
         RoutineKind.Topic -> Triple(Res.string.routine_topic, named?.title ?: kindLabel(step.kind), null)
         else -> Triple(

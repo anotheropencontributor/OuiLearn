@@ -60,8 +60,6 @@
     <string name="conj_one_tense">Or practice one tense</string>
     <string name="routine_kind_situations">Situations practiced</string>
     <string name="routine_kind_topic">Topic words practiced</string>
-    <string name="routine_all_tenses_detail">Every tense you practice counts</string>
-    <string name="routine_all_words_detail">Every group you practice counts</string>
     <string name="routine_about_topic">The topic’s words count in Study and when you practice the topic on its own.</string>
     <plurals name="routine_weeks_whole">
         <item quantity="one">You already have a routine with this name. This one takes its place. %1$d week isn’t in it anymore and will be removed.</item>

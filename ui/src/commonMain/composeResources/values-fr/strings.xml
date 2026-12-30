@@ -931,11 +931,9 @@
     <string name="share_failed">Impossible de partager l’image. Enregistrez-la plutôt.</string>
     <string name="share_empty_title">Rien à partager pour l’instant</string>
     <string name="share_empty_body">Apprenez quelques mots, ou terminez une leçon ou un texte : leur image s’affichera ici.</string>
-    <string name="share_course_line">Une image de ce que vous avez fait dans cette routine</string>
     <string name="share_course_unnamed">Ma routine de français</string>
     <string name="share_course_week">Semaine %1$d sur %2$d</string>
     <string name="share_course_week_title">Partager mes progrès de la semaine %1$d</string>
-    <string name="share_course_week_line">Une image de ce que vous avez fait cette semaine-là</string>
     <plurals name="share_course_lessons">
         <item quantity="one">leçon terminée</item>
         <item quantity="many">leçons terminées</item>
@@ -1031,7 +1029,7 @@
     <string name="order_random">Au hasard dans chaque niveau</string>
     <string name="settings_order_help">Les mots ajoutés exprès et vos propres cartes viennent toujours d’abord, et les cartes de votre niveau passent avant les plus faciles. Ordre recommandé : les mots les plus utiles de chaque niveau d’abord, choisis à la main. Mots les plus courants d’abord : selon leur fréquence dans les films et les séries. Au hasard dans chaque niveau : les mots, expressions et tournures d’un niveau dans un ordre aléatoire. Dans les deux premiers cas, une expression ou une tournure vient de temps en temps parmi les mots.</string>
     <string name="settings_share_phrases">Répartir les expressions sur tout le niveau</string>
-    <string name="settings_share_phrases_help">Les expressions et les tournures d’un niveau arrivent régulièrement parmi ses mots, environ une nouvelle carte sur quatre, pour ne pas s’accumuler à la fin. Au début du niveau A1, une carte sur deux est une expression, un nombre ou un petit mot. Désactivez cette option pour choisir vous-même leur fréquence.</string>
+    <string name="settings_share_phrases_help">Les expressions et les tournures d’un niveau arrivent régulièrement parmi ses mots, environ une nouvelle carte sur quatre. Au début du niveau A1, une carte sur deux est une expression, un nombre ou un petit mot. Désactivez cette option pour choisir vous-même leur fréquence.</string>
     <string name="settings_phrase_every">Expressions et tournures parmi les nouvelles cartes</string>
     <string name="settings_phrase_every_value">1 sur %1$d</string>
     <string name="settings_phrase_every_help">La part des nouvelles cartes qui sont des expressions ou des tournures plutôt que des mots seuls</string>
@@ -1094,7 +1092,7 @@
     <string name="settings_reminder_routine">Une notification, envoyée seulement tant qu’il reste une étape de votre routine, ou que l’objectif n’est pas atteint et que des cartes attendent</string>
     <string name="settings_reminder_time">Heure du rappel</string>
     <string name="settings_update_reminder">Rappel mensuel de mise à jour</string>
-    <string name="settings_update_reminder_help">Une fois par mois, Aujourd’hui indique depuis combien de temps OuiLearn n’a pas été mis à jour, avec un lien vers la dernière version. OuiLearn ne se connecte pas à Internet et ne peut donc pas la chercher lui-même.</string>
+    <string name="settings_update_reminder_help">Une fois par mois, Aujourd’hui indique depuis combien de temps OuiLearn n’a pas été mis à jour, avec un lien vers la dernière version.</string>
     <string name="settings_data">Sauvegardes et données</string>
     <string name="settings_about">Aide et à propos</string>
     <string name="settings_general">Général</string>
@@ -1451,7 +1449,7 @@
     <string name="settings_gender_advanced">Exceptions de genre plus rares (C1–C2)</string>
     <string name="settings_gender_advanced_help">Ajoute à la leçon et aux exercices « Le ou la ? » les exceptions plus rares aux terminaisons, comme le trampoline et la brebis, et montre les noms C1 et C2 sous chaque terminaison. Activé à partir du niveau C1, sauf si vous le changez.</string>
     <string name="settings_mix_levels">Mêler des questions plus faciles et plus difficiles</string>
-    <string name="settings_mix_levels_help">Aux niveaux B1 et B2, les exercices posent parfois une question du niveau au-dessous ou au-dessus du vôtre, et l’indiquent. Il y en a davantage quand vous avez terminé votre niveau. Si vous choisissez vous-même les niveaux, les temps ou un seul groupe, vous n’aurez que ceux-là.</string>
+    <string name="settings_mix_levels_help">Aux niveaux B1 et B2, les exercices posent parfois une question plus facile ou plus difficile, et l’indiquent. Il y en a davantage quand vous avez terminé votre niveau, et aucune si vous choisissez vous-même les niveaux, les temps ou un seul groupe.</string>
     <string name="today_triage_title">Mots plus faciles</string>
 
     <string name="phrasebook_intro">Choisissez une situation pour voir les expressions qui conviennent, du soutenu au familier.</string>
@@ -1783,9 +1781,8 @@
     <string name="words_use_level">Reprendre les groupes recommandés pour le niveau %1$s</string>
     <string name="words_or_one">Ou un seul groupe</string>
     <string name="words_answer_choose">Choisir le mot</string>
-    <string name="words_answer_choose_help">Parmi les mots du groupe</string>
     <string name="words_answer_typing">Taper le mot</string>
-    <string name="words_answer_typing_help">Vous choisissez encore dans une liste quand la bonne réponse peut être aucun mot, et vous remettez les mots en place dans « L’ordre des pronoms »</string>
+    <string name="words_answer_typing_help">Quand la bonne réponse peut être aucun mot, vous choisissez encore dans une liste</string>
     <string name="words_choose_instead">Choisir plutôt dans une liste</string>
     <string name="words_not_counted">« %1$s » ne compte pas comme une erreur. Réessayez.</string>
     <string name="words_among">La réponse est l’une de celles-ci : %1$s</string>
@@ -1853,8 +1850,6 @@
     <string name="info_compare_tenses_body">Une petite histoire avec un temps pour chaque moment, placés sur une ligne du temps, puis les temps après si et les modes. Ouvrez un temps pour voir ce qu’il dit, les mots qui l’accompagnent souvent et vos notes.</string>
     <string name="places_how_many">Combien de questions ?</string>
     <string name="places_round">Une série de 10</string>
-    <string name="places_round_help">10 questions, avec votre score à la fin</string>
-    <string name="places_endless_help">Des questions de votre niveau, jusqu’à ce que vous arrêtiez</string>
     <string name="places_question">Complétez la phrase</string>
     <string name="places_also">On dit aussi : %1$s</string>
     <string name="places_city">« %1$s » désigne la ville du même nom.</string>
@@ -2764,10 +2759,8 @@
     <string name="routine_topic">Thème</string>
     <string name="routine_tense">Temps</string>
     <string name="routine_all_tenses">Tous les temps</string>
-    <string name="routine_all_tenses_detail">Chaque temps que vous travaillez compte</string>
     <string name="routine_words">Groupe</string>
     <string name="routine_all_words">Tous les groupes</string>
-    <string name="routine_all_words_detail">Chaque groupe que vous travaillez compte</string>
     <string name="routine_every_day">Tous les jours</string>
     <string name="routine_how_much">Quantité</string>
     <string name="routine_label_answers">Bonnes réponses</string>
@@ -2978,7 +2971,7 @@
     <string name="routine_class_dates">Ce sont les dates d’un cours.</string>
     <string name="routine_class_moved">Ce sont les dates d’un cours. Si vous les changez, vos semaines ne correspondront plus à celles du cours.</string>
     <string name="routine_class_switch">Dates d’un cours</string>
-    <string name="routine_class_switch_note">Toute personne qui reçoit cette routine en est avertie avant de les changer.</string>
+    <string name="routine_class_switch_note">Les personnes qui reçoivent cette routine sont averties avant de les changer.</string>
     <string name="routine_dates">Dates</string>
     <string name="routine_dates_its">Les dates reçues</string>
     <string name="routine_dates_now">À partir de la semaine %1$d, à mon rythme</string>

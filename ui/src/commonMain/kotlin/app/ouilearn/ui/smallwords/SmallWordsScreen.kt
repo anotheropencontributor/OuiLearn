@@ -118,12 +118,10 @@ import app.ouilearn.ui.res.conj_fewer_tenses
 import app.ouilearn.ui.res.gender_mode_infinite
 import app.ouilearn.ui.res.places_cities
 import app.ouilearn.ui.res.places_cities_body
-import app.ouilearn.ui.res.places_endless_help
 import app.ouilearn.ui.res.places_how_many
 import app.ouilearn.ui.res.places_intro
 import app.ouilearn.ui.res.places_masculine_e
 import app.ouilearn.ui.res.places_round
-import app.ouilearn.ui.res.places_round_help
 import app.ouilearn.ui.res.places_rule_a
 import app.ouilearn.ui.res.places_rule_a_la
 import app.ouilearn.ui.res.places_rule_au
@@ -135,7 +133,6 @@ import app.ouilearn.ui.res.small_words_title
 import app.ouilearn.ui.res.trainer_recommended
 import app.ouilearn.ui.res.words_all
 import app.ouilearn.ui.res.words_answer_choose
-import app.ouilearn.ui.res.words_answer_choose_help
 import app.ouilearn.ui.res.words_answer_typing
 import app.ouilearn.ui.res.words_answer_typing_help
 import app.ouilearn.ui.res.words_mixed
@@ -304,19 +301,16 @@ private fun ColumnScope.Setup(practice: SmallWordsPractice, level: Level, onChoo
     }
     SetupTitle(stringResource(Res.string.conj_answer_title))
     val typing = practice.typesFor(level)
-    OptionRow(stringResource(Res.string.words_answer_choose), stringResource(Res.string.words_answer_choose_help), selected = !typing) { onChoose(practice.copy(typing = false)) }
+    OptionRow(stringResource(Res.string.words_answer_choose), null, selected = !typing) { onChoose(practice.copy(typing = false)) }
     OptionRow(stringResource(Res.string.words_answer_typing), stringResource(Res.string.words_answer_typing_help), selected = typing) { onChoose(practice.copy(typing = true)) }
     SetupTitle(stringResource(Res.string.places_how_many))
     listOf(false, true).forEach { endless ->
-        OptionRow(lengthName(endless), lengthHelp(endless), selected = endless == practice.endless) { onChoose(practice.copy(endless = endless)) }
+        OptionRow(lengthName(endless), null, selected = endless == practice.endless) { onChoose(practice.copy(endless = endless)) }
     }
 }
 
 @Composable
 private fun lengthName(endless: Boolean) = stringResource(if (endless) Res.string.gender_mode_infinite else Res.string.places_round)
-
-@Composable
-private fun lengthHelp(endless: Boolean) = stringResource(if (endless) Res.string.places_endless_help else Res.string.places_round_help)
 
 /** About how high the panel of a sentence is. */
 private val SENTENCE_HEIGHT = 112.dp

@@ -119,7 +119,8 @@ fun RoutineCelebration() {
         container.lookAtClock()
         onPauseOrDispose {}
     }
-    val day = shown
+    // On a slow phone the goal's note can come after this one. This one then makes way, and has its time again after it.
+    val day = shown.takeUnless { GoalNote.shown }
     LaunchedEffect(day) {
         if (day == null) return@LaunchedEffect
         haptics.confirm()
@@ -128,7 +129,7 @@ fun RoutineCelebration() {
     }
     Box(Modifier.fillMaxSize()) {
         if (day != null) Confetti(trigger = "routine-$day", modifier = Modifier.fillMaxSize())
-        PassingNote(day, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 16.dp)) { RoutineDone(left) }
+        PassingNote(day, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(start = 16.dp, top = 16.dp, end = 16.dp)) { RoutineDone(left) }
     }
 }
 

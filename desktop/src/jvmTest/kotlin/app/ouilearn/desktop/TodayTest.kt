@@ -317,14 +317,22 @@ class TodayTest {
 
     /** One answer can reach the day's goal and end the routine. The two notes would lie over each other. */
     @Test
-    fun theNoteAboutTheRoutineWaitsForTheOneAboutTheGoal() = withApp({ it.copy(firstDays = false, dailyGoal = 1, newPerDay = 5) }) { app ->
+    fun theNoteAboutTheRoutineWaitsForTheOneAboutTheGoal() = goalThenRoutine(Routine(), "Routine done for today!")
+
+    /** A lesson on the list doesn't hold up the day, and the second note says that it is still there. */
+    @Test
+    fun theNoteAboutTheRoutineNamesWhatIsLeftAfterTheGoal() = goalThenRoutine(
+        Routine(items = Routine().items + RoutineItem(RoutineKind.NamedLesson, 1, of = "b1-if")), "Done for today! A lesson or text is still on your list.",
+    )
+
+    private fun goalThenRoutine(steps: Routine, routine: String) = withApp({ it.copy(firstDays = false, dailyGoal = 1, newPerDay = 5, routine = steps) }) { app ->
         runDesktopComposeUiTest(width = 412, height = 867) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             click("Study")
             click("Show answer")
             waitFor("Easy", substring = true)
             onAllNodes(named("Easy", substring = true) and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
-            val (goal, routine) = "Daily goal reached" to "Routine done for today!"
+            val goal = "Daily goal reached"
             waitFor(goal)
             waitUntil(timeoutMillis = 30_000) {
                 assertFalse(shows(goal) && shows(routine))
@@ -577,7 +585,7 @@ class TodayTest {
             val now = nowMillis()
             app.container.study.buildQueue(settings, now = now).forEach { app.container.study.grade(it, Rating.Again, settings, 5_000, now) }
         }
-        fits(AppLanguage.French, "Quand vous avez une minute", listOf(360 to 720, 412 to 820))
+        french.forEach { fits(it, "Quand vous avez une minute", listOf(360 to 720, 412 to 820)) }
     }
 
     /** What the page leaves goes to its gaps, so it ends just above the tabs and nothing stands close for no reason. */

@@ -773,7 +773,7 @@ class BundledDeckTest {
                 "tp-assemblee-nationale", "tp-senat", "tp-chambre-des-communes", "tp-premier-ministre", "tp-49-3", "tp-moyen-age",
                 "nouvel-an", "saint-valentin", "toussaint", "saint-jean", "mardi-gras", "chandeleur", "aid", "qc-action-de-grace", "pentecote",
                 "coupe-du-monde", "jeux-olympiques",
-            ) + countries.filter { it.hasArticle }.map { it.id },
+            ) + countries.filter { it.hasArticle && Articles.isName(it.name) }.map { it.id },
             names,
             "A new noun starting with a capital or a number is shown with le, la or l'; add it here if it is a name",
         )

@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 78,
+ "version": 79,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Adapted from Lexique 4.15 (New, Pallier et al.; frequencies and genders) and from English and French Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen; glosses, examples, synonyms, and opposites), with corrections and additions by OuiLearn, among them many examples. See docs/LICENSING.md.",
  "entries": [
@@ -349387,7 +349387,7 @@
   {
    "id": "lx-gallois-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "gallois",
    "en": [
     "Welsh",
@@ -349403,8 +349403,8 @@
    ],
    "examples": [
     {
-     "fr": "Le drapeau gallois porte un dragon rouge.",
-     "en": "The Welsh flag has a red dragon on it."
+     "fr": "Ma cousine est galloise.",
+     "en": "My cousin is Welsh."
     }
    ]
   },

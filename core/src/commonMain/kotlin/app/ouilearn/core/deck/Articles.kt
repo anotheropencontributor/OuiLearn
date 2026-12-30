@@ -113,7 +113,7 @@ object Articles {
         "tp-echecs",
         "web",
         "jour-de-l-an", "fete-nationale", "fete-des-meres", "fete-des-peres", "pere-noel",
-        "eau-du-robinet",
+        "eau-du-robinet", "pays-de-galles",
         "lx-nord-noun", "lx-sud-noun", "lx-est-noun", "lx-ouest-noun",
         "lx-nord-est-noun", "lx-nord-ouest-noun", "lx-sud-est-noun", "lx-sud-ouest-noun",
         "lx-occident-noun", "ponant",

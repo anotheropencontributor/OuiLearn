@@ -270,14 +270,14 @@ The first 58 A1 cards have a `rank`, which here is a place in line and not a fre
 
 #### Countries and nationalities
 
-`tools/countries.tsv` has a row for each country and continent, and `build_countries.py` makes the cards. The table has the members of the United Nations, its two observer states (Palestine and Vatican City), Kosovo, and Taiwan, with Québec, England, Scotland, and the continents. The list says which names a learner meets, not what anyone recognises.
+`tools/countries.tsv` has a row for each country and continent, and `build_countries.py` makes the cards. The table has the members of the United Nations, its two observer states (Palestine and Vatican City), Kosovo, and Taiwan, with Québec, England, Scotland, Wales, Northern Ireland, and the continents where people live. The list says which names a learner meets, not what anyone recognises.
 
 A card gives the name, its gender, the preposition (*en*, *au*, *aux*, or *à*), and the nationality, and nothing about the place. The examples are the same everywhere: *Mon cousin vient du Sénégal*, *Ma cousine habite au Sénégal*, and *Ma cousine est sénégalaise* on the card of the nationality. Don't write others, even for a card that teaches the language too. That one keeps a sentence about the language beside it.
 
 The level follows from these rules, and a new row takes the first that fits:
 
 - A1 is France, its neighbours with more than 5 million people, Canada, the United States, Québec, England, and Europe.
-- A2 is a country that borders France, that is in Europe with more than 10 million people, or that has more than 80 million people, more than 4 million French speakers, or more than 5 million people whose first language is mostly English. Scotland and the other continents are A2 too.
+- A2 is a country that borders France, that is in Europe with more than 10 million people, or that has more than 80 million people, more than 4 million French speakers, or more than 5 million people whose first language is mostly English. Scotland, Wales, Northern Ireland, and the other continents are A2 too.
 - B1 is any other country with more than 5 million people.
 - B2 is the rest.
 

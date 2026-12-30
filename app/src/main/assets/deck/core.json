@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 71,
+ "version": 72,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -104819,6 +104819,94 @@
    "accept": [
     "Vatican"
    ]
+  },
+  {
+   "id": "irlande-du-nord",
+   "type": "word",
+   "level": "A2",
+   "term": "Irlande du Nord",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Northern Ireland"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient d'Irlande du Nord.",
+     "en": "My cousin is from Northern Ireland."
+    },
+    {
+     "fr": "Ma cousine habite en Irlande du Nord.",
+     "en": "My cousin lives in Northern Ireland."
+    }
+   ],
+   "notes": "« En Irlande du Nord » is both in and to Northern Ireland. The adjective is « nord-irlandais »."
+  },
+  {
+   "id": "nord-irlandais",
+   "type": "word",
+   "level": "A2",
+   "term": "nord-irlandais",
+   "pos": "adjectif",
+   "en": [
+    "Northern Irish"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est nord-irlandaise.",
+     "en": "My cousin is Northern Irish."
+    }
+   ],
+   "feminine": [
+    "nord-irlandaise"
+   ],
+   "accept": [
+    "from Northern Ireland"
+   ]
+  },
+  {
+   "id": "oceanie",
+   "type": "word",
+   "level": "A2",
+   "term": "Océanie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Oceania"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient d'Océanie.",
+     "en": "My cousin is from Oceania."
+    },
+    {
+     "fr": "Ma cousine habite en Océanie.",
+     "en": "My cousin lives in Oceania."
+    }
+   ],
+   "notes": "« En Océanie » is both in and to Oceania."
+  },
+  {
+   "id": "pays-de-galles",
+   "type": "word",
+   "level": "A2",
+   "term": "pays de Galles",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Wales"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du pays de Galles.",
+     "en": "My cousin is from Wales."
+    },
+    {
+     "fr": "Ma cousine habite au pays de Galles.",
+     "en": "My cousin lives in Wales."
+    }
+   ],
+   "notes": "« Au pays de Galles » is both in and to Wales. The adjective is « gallois »."
   }
  ]
 }

@@ -1888,6 +1888,7 @@ entry invulnerabilite
 entry irak
 entry iran
 entry irlande
+entry irlande-du-nord
 entry irm
 entry irrattrapable
 entry irresolution
@@ -23553,6 +23554,7 @@ entry non-pratiquant
 entry non-que
 entry non-seulement-mais
 entry nonobstant
+entry nord-irlandais
 entry norvege
 entry nouvel-an
 entry nouvelle-zelande
@@ -23565,6 +23567,7 @@ entry nullement
 entry oasis
 entry occire
 entry occupe-toi-de-tes-oignons
+entry oceanie
 entry odoriferant
 entry oeil-au-beurre-noir
 entry oeil-poche
@@ -23715,6 +23718,7 @@ entry pate-imperial
 entry pate-sablee
 entry patere
 entry pays-bas
+entry pays-de-galles
 entry pays-en-voie-de-developpement
 entry pdg
 entry peau-de-l-ours

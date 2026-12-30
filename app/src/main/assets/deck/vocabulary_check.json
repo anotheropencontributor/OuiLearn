@@ -1,5 +1,5 @@
 {
- "version": 25,
+ "version": 26,
  "words": [
   {
    "id": "lx-penser-verb",
@@ -132,8 +132,8 @@
    "level": "A2"
   },
   {
-   "id": "lx-batiment-noun",
-   "term": "bâtiment",
+   "id": "lx-toit-noun",
+   "term": "toit",
    "level": "A2"
   },
   {
@@ -162,8 +162,8 @@
    "level": "A2"
   },
   {
-   "id": "lx-fauteuil-noun",
-   "term": "fauteuil",
+   "id": "lx-drapeau-noun",
+   "term": "drapeau",
    "level": "A2"
   },
   {
@@ -192,8 +192,8 @@
    "level": "A2"
   },
   {
-   "id": "lx-craie-noun",
-   "term": "craie",
+   "id": "lx-feuilleton-noun",
+   "term": "feuilleton",
    "level": "A2"
   },
   {
@@ -222,8 +222,8 @@
    "level": "B1"
   },
   {
-   "id": "lx-auparavant-adv",
-   "term": "auparavant",
+   "id": "lx-fumee-noun",
+   "term": "fumée",
    "level": "B1"
   },
   {
@@ -282,8 +282,8 @@
    "level": "B1"
   },
   {
-   "id": "lx-traducteur-noun",
-   "term": "traducteur",
+   "id": "lx-commercant-noun",
+   "term": "commerçant",
    "level": "B1"
   },
   {

@@ -1,5 +1,5 @@
 {
- "version": 23,
+ "version": 24,
  "categories": [
   {
    "id": "calques",
@@ -1565,6 +1565,7 @@
     "indonesie",
     "iran",
     "irlande",
+    "irlande-du-nord",
     "japon",
     "luxembourg",
     "madagascar",
@@ -1573,8 +1574,10 @@
     "monaco",
     "nigeria",
     "nouvelle-zelande",
+    "oceanie",
     "pakistan",
     "pays-bas",
+    "pays-de-galles",
     "philippines",
     "pologne",
     "portugal",

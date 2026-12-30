@@ -172,6 +172,8 @@ data class Settings(
     val firstTopics: Set<String> = emptySet(),
     /** The offers already answered, such as the next level, the plan for the first weeks, fewer new cards, or rating the app, so each is made once. */
     val declinedOffers: Set<String> = emptySet(),
+    /** The levels whose words the learner has finished, which they stay when an update adds words to them ([FinishedLevels]). */
+    val finishedLevels: Set<Level> = emptySet(),
     val autoplay: Autoplay = Autoplay.WhenShown,
     val voiceAccent: VoiceAccent = VoiceAccent.FollowRegion,
     /** On Linux, reads with this computer's voice instead of the one the app brings. It stays with the device. */

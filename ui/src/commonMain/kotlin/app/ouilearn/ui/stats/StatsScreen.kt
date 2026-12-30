@@ -58,6 +58,8 @@ import app.ouilearn.data.RoutineTracker
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StatsRepository
+import app.ouilearn.data.StudyRepository
+import app.ouilearn.data.isFinished
 import app.ouilearn.ui.WordsRoute
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.BarTitle
@@ -107,6 +109,7 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -116,14 +119,29 @@ class StatsViewModel(
     private val deck: DeckRepository,
     lessonProgress: LessonProgress,
     routineTracker: RoutineTracker,
-    settingsRepo: SettingsRepository,
+    private val settingsRepo: SettingsRepository,
     stats: StatsRepository,
+    private val study: StudyRepository,
 ) : ViewModel() {
     val overview: StateFlow<Overview?> = stats.overview()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), stats.overviewNow)
 
     val settings: StateFlow<Settings?> = settingsRepo.settings
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    /** Where the learner can move up to once the words of their level are finished. Null until that is known. */
+    val stepUp: StateFlow<StepUp?> = combine(overview.filterNotNull(), settingsRepo.settings) { o, s ->
+        val finished = o.levels.any { it.level == s.startLevel.name && it.isFinished(s.finishedLevels) }
+        StepUp(s.startLevel, if (finished) study.levelAfter(s) else null)
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    fun moveUp(to: Level) {
+        viewModelScope.launch { study.moveUp(settingsRepo, to) }
+    }
+
+    fun stay(to: Level) {
+        viewModelScope.launch { study.stay(settingsRepo, to) }
+    }
 
     /** The words that keep slipping as entries, to show each with its article. Null until they are read. */
     val slipping: StateFlow<List<Entry>?> = overview.filterNotNull().map { it.hardWords.map { w -> w.id } }.distinctUntilChanged()
@@ -155,6 +173,9 @@ class StatsViewModel(
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 }
 
+/** From the learner's level to the next, or null in [to] while there is nothing to offer. */
+data class StepUp(val from: Level, val to: Level?)
+
 /** How many of a level's lessons or texts are done. */
 data class LevelShare(val level: Level, val done: Int, val total: Int)
 
@@ -163,7 +184,7 @@ private fun <T> levelShares(all: List<T>, level: (T) -> Level, done: (T) -> Bool
 
 @Composable
 internal fun statsViewModel(): StatsViewModel =
-    appViewModel { StatsViewModel(it.activityProgress, it.content, it.deck, it.lessonProgress, it.routine, it.settings, it.stats) }
+    appViewModel { StatsViewModel(it.activityProgress, it.content, it.deck, it.lessonProgress, it.routine, it.settings, it.stats, it.study) }
 
 /**
  * Progress: the words the learner knows, their routine, and the words that keep slipping. What only some
@@ -186,12 +207,13 @@ fun StatsScreen(
     val data by vm.overview.collectOnceInPlace(saved = false) { it != null }
     val settings by vm.settings.collectAsStateWithLifecycle()
     val slipping by vm.slipping.collectOnceInPlace(saved = false) { it != null }
+    val stepUp by vm.stepUp.collectOnceInPlace(saved = false) { it != null }
     val lessons by vm.lessons.collectOnceInPlace(saved = false) { it != null }
     val texts by vm.texts.collectOnceInPlace(saved = false) { it != null }
     val routine by vm.routine.collectOnceInPlace(saved = false) { it != null }
     val goals by vm.goals.collectOnceInPlace(saved = false) { it != null }
     // The goals come last. Each of these stands above something that it would push down.
-    val ready = data != null && settings != null && slipping != null && texts != null && goals != null
+    val ready = data != null && settings != null && slipping != null && stepUp != null && texts != null && goals != null
     ComeInWith(ready)
     val routineOrWeek: @Composable (Overview) -> Unit = { o ->
         val r = routine
@@ -203,6 +225,9 @@ fun StatsScreen(
         }
     }
 
+    val known: @Composable (Overview, Settings) -> Unit = { o, s ->
+        KnownPanel(o, s.startLevel, s.finishedLevels, stepUp?.takeIf { it.from == s.startLevel }?.to, onOpenWords, vm::moveUp, vm::stay, Modifier.entrance(rememberEntrance(0)))
+    }
     val pages: @Composable (Overview) -> Unit = { o ->
         Column(Modifier.entrance(rememberEntrance(if (LocalWideLayout.current) 5 else 3))) {
             val month = o.daily.lastOrNull()?.first
@@ -264,7 +289,7 @@ fun StatsScreen(
         left = { twoColumns ->
             val o = data ?: return@ProgressFrame
             val s = settings ?: return@ProgressFrame
-            KnownPanel(o, s.startLevel, onOpenWords, Modifier.entrance(rememberEntrance(0)))
+            known(o, s)
             if (twoColumns) {
                 calendar(o)
                 lastDays(o)
@@ -288,7 +313,7 @@ fun StatsScreen(
             column@{
                 val o = data ?: return@column
                 val s = settings ?: return@column
-                KnownPanel(o, s.startLevel, onOpenWords, Modifier.entrance(rememberEntrance(0)))
+                known(o, s)
                 lastDays(o)
                 ForecastCard(o)
             },

@@ -2813,6 +2813,20 @@
     <string name="offer_level_dialog">New cards, lessons, texts, and practice will start at %1$s. Your progress stays as it is, and the %2$s words you haven’t met yet still come up. You can change your level in Settings at any time.</string>
     <string name="offer_level_move">Move up to %1$s</string>
     <string name="offer_level_stay">Stay at %1$s</string>
+    <plurals name="level_finished_title">
+        <item quantity="one">You’ve finished all the %1$s words</item>
+        <item quantity="other">You’ve finished all the %1$s words</item>
+    </plurals>
+    <plurals name="level_finished_most">
+        <item quantity="one">You’ve finished most of the %1$s words</item>
+        <item quantity="other">You’ve finished most of the %1$s words</item>
+    </plurals>
+    <string name="level_finished_known">You know %1$s of the %2$s words. Any you haven’t met yet still come up.</string>
+    <string name="level_finished_all">You know all %1$s words.</string>
+    <string name="level_finished_move">If you move up, new cards, lessons, texts, and practice start at %1$s. Your progress stays as it is.</string>
+    <string name="level_finished_later">If you stay, you can move up later from Progress.</string>
+    <string name="level_finished_at">Your level stays at %1$s.</string>
+    <string name="level_finished_last">%1$s is the last level. Your reviews go on, and you can add cards of your own in Browse.</string>
     <string name="offer_known_title">You seem to know the %1$s words</string>
     <string name="offer_known_body">You knew the last ten straight away. Mark the rest as known?</string>
     <string name="offer_known_show">Show the words</string>

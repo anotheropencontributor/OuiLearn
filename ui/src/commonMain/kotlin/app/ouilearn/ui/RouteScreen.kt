@@ -20,6 +20,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.unit.Dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.core.lessons.Practice
 import app.ouilearn.core.phrases.PhraseKind
@@ -107,6 +108,7 @@ import app.ouilearn.ui.stats.ProgressPart
 import app.ouilearn.ui.stats.ProgressPartScreen
 import app.ouilearn.ui.stats.StatsScreen
 import app.ouilearn.ui.study.StudyScreen
+import app.ouilearn.ui.today.LevelFinishedPage
 import app.ouilearn.ui.today.MovedPage
 import app.ouilearn.ui.today.TodayScreen
 import app.ouilearn.ui.topics.TopicScreen
@@ -197,7 +199,7 @@ internal fun staysOn(route: Any): Boolean = when (route) {
  * or null for a page that lays itself out for the width.
  */
 fun pageMaxWidth(route: Any, wide: Boolean): Dp? = when (route) {
-    OnboardingRoute, TodayRoute, is MovedRoute, ProgressRoute, SettingsRoute, GenderRoute, is ProgressPartRoute, ShareProgressRoute -> null
+    OnboardingRoute, TodayRoute, is MovedRoute, is LevelFinishedRoute, ProgressRoute, SettingsRoute, GenderRoute, is ProgressPartRoute, ShareProgressRoute -> null
     // A page that is read frames itself, with its overview beside it when there is room (OverviewFrame).
     // So does a page that asks one thing at a time, such as a card or a trainer's question. Its
     // column keeps to the middle of the page (CentredOverviewFrame).
@@ -431,6 +433,7 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
                 onProgress = { nav.showTab(TAB_PROGRESS) },
             )
         }
+        is LevelFinishedRoute -> swipe(true) { LevelFinishedPage(remember(route) { route.levels.split(',').map(Level::valueOf) }, onClose = { nav.close() }) }
         GenderRoute -> {
             swipe(true) {
                 Centred {

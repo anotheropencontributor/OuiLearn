@@ -175,6 +175,7 @@ class SettingsRepositoryTest {
             markHardWords = false,
             firstTopics = setOf("food"),
             declinedOffers = setOf("B2"),
+            finishedLevels = setOf(Level.A1, Level.A2),
             autoplay = Autoplay.entries.first { it != defaults.autoplay },
             voiceAccent = VoiceAccent.Quebec,
             speechRate = 0.8f,

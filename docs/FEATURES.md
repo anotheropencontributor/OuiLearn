@@ -48,6 +48,20 @@ Two questions come over the page instead, each once: the one about [the plan for
 
 **Something else** offers a lesson, a text, and a drill, with what is unfinished first. The pick is kept in `LastActivityStore` with its study day, on the device only.
 
+### A finished level
+
+Code: `data/FinishedLevels.kt`, `ui/today/LevelFinishedPage.kt`, `ui/today/LevelStairs.kt`.
+
+Once the learner knows nearly all the words of a level, `LevelFinishedRoute` opens over Today and says so. Today looks for one each time it comes to the front, so the page comes after a session or a visit to Browse and never over a card. Undo still works after the last card, since nothing is noted before Today shows. The page comes before the other questions over Today.
+
+- When the level is the learner's own, it offers the next one (`StudyRepository.levelAfter`). **Move up** changes the level as the offer under **Next for you** does. **Stay** answers that offer too, so Today doesn't ask the same again. Going back leaves it open.
+- For a learner who has moved up already, and after C2, it has only **Continue**.
+- Several levels finished since the last visit share one page.
+- The stairs show how much of each level is known. The finished step fills, and on **Move up** the ball hops to the next one. With animations off, nothing moves. A window lower than 480 dp has no stairs.
+- The arrow keys choose, and Enter presses what they chose. Enter alone answers nothing, since it is the key that led here from the end of a session.
+
+[STUDYING.md](STUDYING.md#finished-levels) says what counts as finished and who is told.
+
 ### The tiles
 
 - The tiles are in `Settings.todayTiles` (key `today_tiles`), as names of `TodayTile` in order. While that is empty, `TodayTiles.forLevel` picks them: four on a phone, with My notes as the fourth, and eight on a wide window. It never picks `ShortText`, `Listening`, or `SituationDrill`, which the learner can add. A name that this version doesn't know isn't shown, and is kept for a version that does.
@@ -629,7 +643,7 @@ Code: `ui/stats`.
 
 The page leads with the words known. Everything that isn't about the next step is one tap down.
 
-- The first panel (`KnownPanel`) has the words known, the change in seven days, and the words being learned, with a bar for each level the learner has begun. The paler part after the known words is `LevelProgress.learning` and `unsure`. The number and the levels open the word list on those words (`WordsRoute`). Three or more levels known to the end fold into one line, and the words marked **I know it** are counted apart. **What counts as known?** opens the rule in four lines.
+- The first panel (`KnownPanel`) has the words known, the change in seven days, and the words being learned, with a bar for each level the learner has begun. The paler part after the known words is `LevelProgress.learning` and `unsure`. The number and the levels open the word list on those words (`WordsRoute`). Three or more finished levels fold into one line, and the words marked **I know it** are counted apart. **What counts as known?** opens the rule in four lines. While the learner's own level is finished and there is one to move up to, a line says so with a button to it.
 - **Still slipping** has the words answered Again at least twice in the last 30 days (`ReviewDao.observeHardWords`), leaving out ignored words and those of a region the learner doesn't study. **Practise these** opens free practice with them (`StudyRoute.words`, `StudyRepository.practiceWords`), so no review is saved and the schedule stays as it is.
 - **Your routine**, or the name the routine has, comes second, at the top of the second column on a wide window. While it is only flashcards, it has a link to add a step, and for someone with fewer than 30 study days in the calendar (`Overview.isNew`) one to [the plan for the first two weeks](#the-first-two-weeks). It has the days of this week, the streak, up to six of today's steps with how far each one is, and the long-term goals. When there are more than six steps, four of them show, those still to do first, and a link to the routine page says how many are left out.
 - The week (`WeekRow`) has no dates, since a number in a circle reads as a count of the day's reviews. A tick is a day that is done, a tint with a thin ring one with something done (**Studied**, said under the week when there is one), a dash one that went by, a dot a day of rest, and a pale ring a day to come or one before the first review. Today has a strong ring and its name in bold.

@@ -80,6 +80,7 @@ class AppData(
     override val texts = OwnTexts(deck.notes, settings)
     override val courses = Courses(deck.notes, texts, content, settings)
     override val study = StudyRepository(database, writer)
+    override val finishedLevels = FinishedLevels(database, settings, study)
     override val stats = StatsRepository(database, settings)
     override val triageHistory = TriageHistory(store(TRIAGE))
 

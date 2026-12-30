@@ -19,6 +19,9 @@ import kotlinx.serialization.Serializable
 /** Where things went in 2.0.0. It opens over Today once, and [again] from Settings. */
 @Serializable data class MovedRoute(val again: Boolean = false)
 
+/** Says once that the words of [levels], their names joined by commas, are finished. It opens over Today. */
+@Serializable data class LevelFinishedRoute(val levels: String)
+
 @Serializable object BrowseRoute
 
 /** The one search, over words, grammar, lessons, practice, situations, texts, and pages. */

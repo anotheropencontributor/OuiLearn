@@ -430,6 +430,7 @@ The database and settings store the Kotlin names of these enums, and backups sto
 | Level, type, region, and gender (`entries` columns, settings) | The Kotlin names, such as `B2`, `Word`, `Quebec`, `Feminine` |
 | The same in deck files and the learner's own cards in backups | The deck format's names, such as `word`, `qc`, `f`, `familier` |
 | Setting choices | The names of the enums in `Settings.kt`, such as `FrenchToEnglish` |
+| Finished levels (the `finished_levels` setting, backups) | From 2.3.0, the names of levels, such as `A2` |
 | Tiles on Today (the `today_tiles` setting, backups) | From 2.0.0, the names of `TodayTile`, such as `LinkingWords`, in the learner's order |
 | Sorting history | `Learn`, `Unsure`, `Familiar`, `Ignore` |
 | Names in `activity_counts` | `gender_right`, `mistake_drills`, `situation_drills`, `conjugation_right`, `expressions_right`, `constructions_right`, `linking_right`, `day`, `day_` and a routine step (`day_LeOuLa`, and from 2.0.0 `day_Conjugation:Imparfait`, `day_Topic:`, `day_NamedLesson:`, or `day_NamedText:` and an ID), `read_today_day`, `routine_celebrated`: the keys of the preferences file they came from; `goal_checked` (from 1.0.1); `rest_checked` and `cards_split` (from 2.0.0); `restored` and `asks_raised` (from 2.1.0); and `pairs_split` (from 2.1.1) |

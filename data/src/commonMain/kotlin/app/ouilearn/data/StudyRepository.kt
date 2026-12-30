@@ -111,7 +111,11 @@ sealed interface Offer {
     val answers: List<String> get() = listOf(key)
 
     data class HigherLevel(val next: NextLevel) : Offer {
-        override val key get() = "level-${next.to.name}"
+        override val key get() = key(next.to)
+
+        companion object {
+            fun key(to: Level) = "level-${to.name}"
+        }
     }
 
     data class KnownWords(val known: KnownLevel) : Offer {
@@ -604,14 +608,19 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
      * one with plenty left, so a learner who never changed the setting is asked once, not level by level.
      */
     suspend fun nextLevel(settings: Settings): NextLevel? {
-        val scope = StudyScope(settings)
-        suspend fun count(level: Level) = db.cards().levelStarted(scope, level.name)
-        fun mostlyStarted(count: LevelCount) = count.total > 0 && count.started >= count.total * MOST_OF_A_LEVEL
-        val now = count(settings.startLevel)
-        if (!mostlyStarted(now)) return null
-        val to = Level.entries.firstOrNull { it > settings.startLevel && !mostlyStarted(count(it)) } ?: return null
+        val now = db.cards().levelStarted(StudyScope(settings), settings.startLevel.name)
+        if (!now.mostlyStarted) return null
+        val to = levelAfter(settings) ?: return null
         return NextLevel(settings.startLevel, to, percent = 100 * now.started / now.total)
     }
+
+    /** The first level above the learner's with plenty of words left to start, or null when there is none. */
+    suspend fun levelAfter(settings: Settings): Level? {
+        val scope = StudyScope(settings)
+        return Level.entries.firstOrNull { it > settings.startLevel && !db.cards().levelStarted(scope, it.name).mostlyStarted }
+    }
+
+    private val LevelCount.mostlyStarted: Boolean get() = total > 0 && started >= total * MOST_OF_A_LEVEL
 
     /**
      * An easier level the learner seems to know: they knew each of the last [KNOWN_RUN] words of it at
@@ -629,6 +638,18 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         fun Offer.open() = takeIf { it.key !in settings.declinedOffers }
         return nextLevel(settings)?.let { Offer.HigherLevel(it).open() } ?: knownLevel(settings)?.let { Offer.KnownWords(it).open() }
     }
+
+    /**
+     * Moves the learner up to [to], in the levels they study as well: with it left out there, as after
+     * choosing only a few in Settings, no new word of it would come.
+     */
+    suspend fun moveUp(settings: SettingsRepository, to: Level) {
+        levelChanged(from = settings.current().startLevel, to = to)
+        settings.update { it.copy(startLevel = to, levels = it.levels + to) }
+    }
+
+    /** Keeps the learner at their level, so that [to] isn't offered again ([Offer.HigherLevel]). */
+    suspend fun stay(settings: SettingsRepository, to: Level) = settings.update { it.copy(declinedOffers = it.declinedOffers + Offer.HigherLevel.key(to)) }
 
     /**
      * To call when the learner's level goes from [from] to [to], by an offer or in Settings. Words they

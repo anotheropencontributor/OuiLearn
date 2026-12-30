@@ -37,6 +37,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import app.ouilearn.core.deck.Level
 import app.ouilearn.data.AfterBreak
 import app.ouilearn.data.NextLevel
 import app.ouilearn.data.Offer
@@ -91,8 +92,7 @@ class Offers(
     }
 
     fun moveUp(next: NextLevel) = change {
-        study.levelChanged(from = next.from, to = next.to)
-        settingsRepo.update { it.copy(startLevel = next.to) }
+        study.moveUp(settingsRepo, next.to)
     }
 
     fun review(offer: Offer.PausedCards) = change {
@@ -151,19 +151,23 @@ fun OfferRow(offer: Offer.HigherLevel, offers: Offers, modifier: Modifier = Modi
         }
     }
     if (!asking) return
-    AlertDialog(
-        modifier = Modifier.arrowsMove(),
-        onDismissRequest = { asking = false },
-        title = { Text(title) },
-        text = { Text(stringResource(Res.string.offer_level_dialog, next.to.name, next.from.name)) },
-        confirmButton = {
-            TextButton(onClick = { asking = false; offers.moveUp(next) }) { Text(stringResource(Res.string.offer_level_move, next.to.name)) }
-        },
-        dismissButton = {
-            TextButton(onClick = { asking = false; offers.decline(offer) }) { Text(stringResource(Res.string.offer_level_stay, next.from.name)) }
-        },
-    )
+    MoveUpDialog(next.from, next.to, onMoveUp = { offers.moveUp(next) }, onStay = { offers.decline(offer) }, onClose = { asking = false })
 }
+
+/** Says what moving up from [from] to [to] changes, and asks. Tapping outside leaves it for later. */
+@Composable
+internal fun MoveUpDialog(from: Level, to: Level, onMoveUp: () -> Unit, onStay: () -> Unit, onClose: () -> Unit) = AlertDialog(
+    modifier = Modifier.arrowsMove(),
+    onDismissRequest = onClose,
+    title = { Text(stringResource(Res.string.offer_level_title, to.name)) },
+    text = { Text(stringResource(Res.string.offer_level_dialog, to.name, from.name)) },
+    confirmButton = {
+        TextButton(onClick = { onClose(); onMoveUp() }) { Text(stringResource(Res.string.offer_level_move, to.name)) }
+    },
+    dismissButton = {
+        TextButton(onClick = { onClose(); onStay() }) { Text(stringResource(Res.string.offer_level_stay, from.name)) }
+    },
+)
 
 /** The cards of [offer] by name, to have back in the reviews or to leave paused. Tapping outside leaves the question for later. */
 @Composable

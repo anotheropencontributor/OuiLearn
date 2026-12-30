@@ -19,6 +19,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
+import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.withIdiomsMerged
 import app.ouilearn.core.routine.Routine
 
@@ -103,6 +104,7 @@ internal val STORED_SETTINGS: List<StoredSetting<*>> = listOf(
     flag("mark_hard_words", { markHardWords }) { copy(markHardWords = it) },
     names("first_topics", { firstTopics }) { copy(firstTopics = it) },
     names("declined_offers", { declinedOffers }) { copy(declinedOffers = it) },
+    names("finished_levels", { finishedLevels.mapTo(LinkedHashSet()) { it.name } }) { copy(finishedLevels = it.mapNotNullTo(LinkedHashSet()) { name -> enumOrNull<Level>(name) }) },
     choice("autoplay", { autoplay }) { copy(autoplay = it) },
     choice("voice_accent", { voiceAccent }) { copy(voiceAccent = it) },
     decimal("speech_rate", { speechRate }) { copy(speechRate = it) },

@@ -14,6 +14,7 @@ The rules of a study session, sorting easier words, and what the app offers next
 - [Sorting easier words](#sorting-easier-words)
 - [Words known and words started](#words-known-and-words-started)
 - [Offers](#offers)
+- [Finished levels](#finished-levels)
 
 ## What goes into a session
 
@@ -272,3 +273,11 @@ A word has been started once any of its cards isn't new or is marked **I know it
 - `Offer.KnownWords`, when they knew each of the last ten words of an easier level at once (`KNOWN_RUN`), by an Easy rating or by marking it as known, and at least 20 are left to check (`WORTH_MARKING`). It opens `PickWordsScreen` on that level with every word ticked.
 
 `Offers` (`ui/components/Offer.kt`) keeps it for a screen, and Today shows it as the first choice under **Next for you**. The Lessons tab shows only the level, as an `OfferRow`. An offer turned down is kept in `Settings.declinedOffers` (key `declined_offers`, in backups) and isn't made again. The list of known words adds its own once words of that level are marked there, since those left unticked are the ones to learn. Undo takes it out, unless an earlier batch had added it. Moving up changes `startLevel`, as Settings does. Either way `levelChanged` gives a priority to the other direction of the words already started, since cards below the learner's level otherwise wait for last.
+
+## Finished levels
+
+A level is finished once 98 % of its words are [known](#known) (`LevelProgress.isFinished`). The rest leaves room for words the learner set aside. Ignored words count in the total, so someone who ignores more than one word in fifty doesn't finish the level.
+
+The page about a finished level is shown once, and the level is then kept in `Settings.finishedLevels` (key `finished_levels`, in backups). From then on it stays finished, whatever words an update or another region adds or moves out. The new words count on Progress and come as new cards like any other. Only a learner who takes back marks or resets words until fewer than half are known has the level open again, and is told anew. An easier level the learner mostly marked as known is kept without a page.
+
+`StudyRepository.moveUp` changes `startLevel` and adds the level to `Settings.levels`, or a learner who had left it out would get none of its words.

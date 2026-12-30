@@ -63,6 +63,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.today.TodayTile
@@ -73,6 +75,7 @@ import app.ouilearn.data.StudyMode
 import app.ouilearn.ui.EditRoute
 import app.ouilearn.ui.EntryRoute
 import app.ouilearn.ui.FirstWeeksRoute
+import app.ouilearn.ui.LevelFinishedRoute
 import app.ouilearn.ui.PickWordsRoute
 import app.ouilearn.ui.RoutineAddRoute
 import app.ouilearn.ui.RoutineRoute
@@ -152,8 +155,8 @@ private enum class TodayLayout {
     Wide,
 }
 
-/** What Today asks on a visit: an offer under Next for you, or one of the two questions over the page. */
-private enum class Asked { Offer, Plan, FewerNew }
+/** What Today asks on a visit: about a finished level on a page of its own, an offer under Next for you, or one of the two questions over the page. */
+private enum class Asked { Level, Offer, Plan, FewerNew }
 
 /**
  * The first page: today's cards, one thing to do next, and practice. It lays out four panels that
@@ -630,22 +633,28 @@ internal fun TodayScreen(
     }
 }
 
-/** Asks one of the two questions Today has, when it is time for one and nothing is offered under Next for you. */
+/** Opens the page about a finished level, or asks one of the two questions Today has, when it is time for one and nothing is offered under Next for you. */
 @Composable
 private fun TodayQuestion(vm: TodayViewModel, settings: Settings?, offer: Offer?, onOpen: (Any) -> Unit) {
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { vm.lookForFinished() }
     val offersPlan by vm.offersPlan.collectAsStateWithLifecycle()
     // One question a visit: when the page has asked one, the others wait until the learner is back on it.
-    // An offer that comes late takes the place of a question, which would otherwise follow its answer.
+    // An offer or a finished level that comes late takes the place of a question, which would otherwise follow its answer.
     var asked by remember { mutableStateOf<Asked?>(null) }
     val fewerNew by vm.fewerNew.collectAsStateWithLifecycle()
+    val finished by vm.finished.collectAsStateWithLifecycle()
     val asks = when {
+        finished.isNotEmpty() -> Asked.Level
         offer != null -> Asked.Offer
         offersPlan -> Asked.Plan
         fewerNew != null -> Asked.FewerNew
         else -> null
     }
-    LaunchedEffect(asks) { if (asked == null || asks == Asked.Offer) asked = asks }
+    LaunchedEffect(asks) { if (asked == null || asks == Asked.Offer || asks == Asked.Level) asked = asks }
     if (settings == null) return
+    // Only while Today is in front, so it never comes over a card for someone who was quicker.
+    val opens = finished.isNotEmpty() && nothingElseAsks(settings)
+    LaunchedEffect(opens) { if (opens) onOpen(LevelFinishedRoute(vm.takeFinished().joinToString(",") { it.name })) }
     FirstWeeksQuestion(settings, offersPlan && offer == null && asked == Asked.Plan, onShow = { onOpen(FirstWeeksRoute) }, onAnswer = vm::answerPlan)
     FewerNewQuestion(settings, fewerNew.takeIf { offer == null && asked == Asked.FewerNew }, onAnswer = vm::answerFewerNew)
 }

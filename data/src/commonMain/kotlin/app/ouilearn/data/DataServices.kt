@@ -41,6 +41,9 @@ interface DataServices {
     /** The routines that change from week to week. */
     val courses: Courses
     val study: StudyRepository
+
+    /** The levels whose words the learner has finished, to tell them about. */
+    val finishedLevels: FinishedLevels
     val stats: StatsRepository
     val activityProgress: ActivityProgress
     val lessonProgress: LessonProgress

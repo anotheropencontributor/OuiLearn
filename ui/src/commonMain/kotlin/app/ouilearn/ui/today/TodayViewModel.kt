@@ -47,8 +47,10 @@ import app.ouilearn.ui.reading.countKnownInTexts
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.distinctUntilChangedBy
@@ -135,6 +137,14 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
 
     val offers = Offers(data.deckReady, data.settings, data.study, viewModelScope, data.deck.paused)
 
+    private val _finished = MutableStateFlow<List<Level>>(emptyList())
+
+    /** The levels to say now that their words are finished. */
+    val finished: StateFlow<List<Level>> = _finished.asStateFlow()
+
+    /** Takes [finished], for the page that says so. Not shown after all, they are there again on the next visit. */
+    fun takeFinished(): List<Level> = _finished.value.also { _finished.value = emptyList() }
+
     /** Whether to ask now about a plan for the first weeks. */
     val offersPlan: StateFlow<Boolean> = data.offersFirstWeeks().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
 
@@ -157,6 +167,14 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
         lessons.refresh()
         offers.refresh()
         viewModelScope.launch { data.countKnownInTexts() }
+    }
+
+    /** To call whenever Today comes to the front, as after a session. On an iPhone it can stay composed behind one. */
+    fun lookForFinished() {
+        viewModelScope.launch {
+            data.deckReady.first { it }
+            _finished.value = data.finishedLevels.toTell()
+        }
     }
 
     /** The study day's number, and the next one's as soon as it starts. */

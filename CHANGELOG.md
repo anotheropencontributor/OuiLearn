@@ -6,6 +6,12 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 Your progress stays as it is.
 
+### Levels
+
+- When you know 98% of your level's words, a page says so once and lets you move up or stay. It opens over **Today** when your cards are done, never between two of them. If you stay, **Progress** keeps a button to move up later. After C2, the last level, there is nothing to choose.
+- **Progress** counts a level as done at the same 98%, where it used to be 95%. From then on it stays done, also when an update adds words to it. The new words are still there to learn.
+- Moving up to a level you had left out under **Levels to study** now adds it there. Before, none of its words came.
+
 ### Phones that fold
 
 - The iPhone app has a layout for iPhone Duo: it fills the open screen, and half open, cards, questions, and texts split at the fold. It hasn't been tried yet, on the phone or in a simulator.

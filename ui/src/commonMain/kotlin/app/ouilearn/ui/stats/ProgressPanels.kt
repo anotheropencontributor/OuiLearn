@@ -72,10 +72,12 @@ import app.ouilearn.data.Settings
 import app.ouilearn.data.Streak
 import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.LevelProgress
+import app.ouilearn.data.isFinished
 import app.ouilearn.ui.WordsRoute
 import app.ouilearn.ui.browse.WordGroup
 import app.ouilearn.ui.components.Chevron
 import app.ouilearn.ui.components.EndOrUnder
+import app.ouilearn.ui.components.MoveUpDialog
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.Unfold
 import app.ouilearn.ui.components.WordMenu
@@ -100,6 +102,9 @@ import app.ouilearn.ui.platform.today
 import app.ouilearn.ui.platform.weekStart
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.browse_slipping
+import app.ouilearn.ui.res.level_finished_most
+import app.ouilearn.ui.res.level_finished_title
+import app.ouilearn.ui.res.offer_level_move
 import app.ouilearn.ui.res.progress_key_known
 import app.ouilearn.ui.res.progress_key_learning
 import app.ouilearn.ui.res.progress_lately
@@ -136,11 +141,6 @@ import kotlinx.datetime.plus
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
-/** How much of a level is known before its line folds away with the finished ones. */
-private const val DONE_SHARE = 0.95f
-
-internal val LevelProgress.finished: Boolean get() = total > 0 && known >= total * DONE_SHARE
-
 /**
  * The levels worth a line of their own: those the learner has words in, and [startLevel], which a new
  * learner has none in yet.
@@ -148,16 +148,29 @@ internal val LevelProgress.finished: Boolean get() = total > 0 && known >= total
 internal fun levelsUnderWay(levels: List<LevelProgress>, startLevel: Level): List<LevelProgress> =
     levels.filter { it.known + it.learning + it.unsure > 0 || it.level == startLevel.name }
 
-/** The words the learner knows, how that is moving, and each level's share. The number and the levels open the words they count. */
+/**
+ * The words the learner knows, how that is moving, and each level's share. The number and the levels open
+ * the words they count. A level [noted] as finished stays so. Once the learner's own is, their way up to
+ * [next] stands here for as long as they stay.
+ */
 @Composable
-internal fun KnownPanel(o: Overview, startLevel: Level, onOpenWords: (WordsRoute) -> Unit, modifier: Modifier = Modifier) {
+internal fun KnownPanel(
+    o: Overview,
+    startLevel: Level,
+    noted: Set<Level>,
+    next: Level?,
+    onOpenWords: (WordsRoute) -> Unit,
+    onMoveUp: (Level) -> Unit,
+    onStay: (Level) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val growth = rememberGrowth(durationMs = 800)
     var showDone by rememberSaveable { mutableStateOf(false) }
     var showRule by rememberSaveable { mutableStateOf(false) }
     val learning = o.levels.sumOf { it.learning + it.unsure }
     val marked = o.levels.sumOf { it.marked }
     val lines = levelsUnderWay(o.levels, startLevel)
-    val finished = lines.filter { it.finished }
+    val finished = lines.filter { it.isFinished(noted) }
     // One or two finished levels keep their rows, and only three or more fold away.
     val done = finished.drop(shownAtFirst(finished.size, 0))
     val underWay = lines - done.toSet()
@@ -200,6 +213,7 @@ internal fun KnownPanel(o: Overview, startLevel: Level, onOpenWords: (WordsRoute
                 underWay.forEach { level(it) { growth.value } }
                 if (underWay.any { it.learning + it.unsure > 0 }) BarKey()
             }
+            if (next != null) StepUpLine(startLevel, next, lines.any { it.level == startLevel.name && it.known == it.total }, onMoveUp, onStay)
             if (done.isNotEmpty()) {
                 TextLink(pluralStringResource(Res.plurals.progress_levels_done, done.size, inWords(done.map { it.level })), showDone) { showDone = !showDone }
                 Unfold(showDone) {
@@ -218,6 +232,20 @@ internal fun KnownPanel(o: Overview, startLevel: Level, onOpenWords: (WordsRoute
             }
         }
     }
+}
+
+/** Says that the words of [level] are finished, [whole] or nearly, with the way up to [next] beside it. */
+@Composable
+private fun StepUpLine(level: Level, next: Level, whole: Boolean, onMoveUp: (Level) -> Unit, onStay: (Level) -> Unit) {
+    var asking by rememberSaveable { mutableStateOf(false) }
+    EndOrUnder(
+        end = { TextButton(onClick = { asking = true }, shapes = pressShapes()) { Text(stringResource(Res.string.offer_level_move, next.name)) } },
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+        reach = 12.dp,
+    ) {
+        Text(pluralStringResource(if (whole) Res.plurals.level_finished_title else Res.plurals.level_finished_most, 1, level.name), style = MaterialTheme.typography.bodyMedium)
+    }
+    if (asking) MoveUpDialog(level, next, onMoveUp = { onMoveUp(next) }, onStay = { onStay(next) }, onClose = { asking = false })
 }
 
 /**

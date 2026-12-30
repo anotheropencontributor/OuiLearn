@@ -2889,6 +2889,22 @@
     <string name="offer_level_dialog">Les nouvelles cartes, les leçons, les textes et les exercices partiront du niveau %1$s. Votre progression ne change pas, et les mots du niveau %2$s que vous n’avez pas encore vus continueront à venir. Vous pouvez changer de niveau à tout moment dans les réglages.</string>
     <string name="offer_level_move">Passer au niveau %1$s</string>
     <string name="offer_level_stay">Rester au niveau %1$s</string>
+    <plurals name="level_finished_title">
+        <item quantity="one">Vous avez appris tous les mots du niveau %1$s</item>
+        <item quantity="many">Vous avez appris tous les mots des niveaux %1$s</item>
+        <item quantity="other">Vous avez appris tous les mots des niveaux %1$s</item>
+    </plurals>
+    <plurals name="level_finished_most">
+        <item quantity="one">Vous avez appris la plupart des mots du niveau %1$s</item>
+        <item quantity="many">Vous avez appris la plupart des mots des niveaux %1$s</item>
+        <item quantity="other">Vous avez appris la plupart des mots des niveaux %1$s</item>
+    </plurals>
+    <string name="level_finished_known">Vous connaissez %1$s des %2$s mots. Ceux que vous n’avez pas encore vus continueront à venir.</string>
+    <string name="level_finished_all">Vous connaissez les %1$s mots.</string>
+    <string name="level_finished_move">Si vous changez de niveau, les nouvelles cartes, les leçons, les textes et les exercices partiront du niveau %1$s. Votre progression ne change pas.</string>
+    <string name="level_finished_later">Si vous restez, vous pourrez changer de niveau plus tard dans Progrès.</string>
+    <string name="level_finished_at">Vous restez au niveau %1$s.</string>
+    <string name="level_finished_last">%1$s est le dernier niveau. Vos révisions continuent, et vous pouvez ajouter vos propres cartes dans Parcourir.</string>
     <string name="offer_known_title">Vous semblez connaître les mots du niveau %1$s</string>
     <string name="offer_known_body">Vous connaissiez déjà les dix derniers. Marquer les autres comme connus ?</string>
     <string name="offer_known_show">Voir les mots</string>

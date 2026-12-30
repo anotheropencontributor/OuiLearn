@@ -805,6 +805,7 @@ private fun NavGraphBuilder.appPages(
     // Setup never has the sidebar beside it, not even as it leaves.
     composable<OnboardingRoute> { back -> shown(OnboardingRoute, back) }
     screen<MovedRoute>(fullWidth = true) { back -> shown(back.toRoute<MovedRoute>(), back) }
+    screen<LevelFinishedRoute>(fullWidth = true) { back -> shown(back.toRoute<LevelFinishedRoute>(), back) }
     composable<TodayRoute> { back -> TabBox(frame(), reselected()[0]) { shown(TodayRoute, back) } }
     screen<GenderRoute>(fullWidth = true) { back -> shown(GenderRoute, back) }
     screen<ConjugationRoute>(fullWidth = true) { back -> shown(back.toRoute<ConjugationRoute>(), back) }

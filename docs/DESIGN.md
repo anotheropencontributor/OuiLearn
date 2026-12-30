@@ -103,6 +103,10 @@ A few easier words also come with the new cards each day. They take about a thir
 
 The level doesn't have to be right for good. Once the learner has started most of the words of their level, Today and the Lessons tab offer to move up. A learner who knows the easier words at once is offered to mark the rest of that level as known. Each offer is made once, and nothing changes until the learner says yes. Moving up keeps all progress: the words already started stay in review, and those not met yet still come up.
 
+That offer comes early, at four words in five started, so that new cards don't run dry. Finishing is another moment, and it goes by words known, as on Progress. The page says that most of the words are done, since it comes at 98 %: the last few can be words the learner set aside. It has a page of its own, because months of work deserve more than a line. The page comes after the cards and is told once. It asks about the next level only if the learner hasn't moved up yet, and staying is as good an answer as moving: Progress keeps the way up open. There is no confetti, since the end of the session just had it. The stairs show what was done and what is left, and the ball only moves when the learner does.
+
+A finished level stays finished when an update adds words to it. Nobody should lose what they finished because the app grew.
+
 ### Today
 
 Today answers three questions in order: what to study, what to do after that, and what else there is. Cards come first, because reviews that wait are the ones that get lost. The panel that starts them is the only coloured one and has the page's only filled button. It says how many cards are ready, about how long they take, and how far the goal is. The time comes from the learner's own answers, so there is none until three days have some.

@@ -690,6 +690,8 @@ class BackupManagerTest {
             "show_explicit_meanings", "easier_follows_pace", "follow_fold",
             // 2.2.0
             "slower_at_first",
+            // 2.3.0
+            "finished_levels",
         )
         assertEquals(names, settings.export().keys)
         // 2.0.0, and only there after a break.

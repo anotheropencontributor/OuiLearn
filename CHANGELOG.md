@@ -122,6 +122,7 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - Spacing is more even. The space at the top of cards and tiles matches the space at the bottom better, and the grammar tags of lessons side by side line up. The small buttons for filters, levels, and related pages are a little taller, and stand as far apart down as across.
 - In **Topics**, once you have started one topic, all the others show an empty bar, so that they line up. In a situation, the other ways to say something stand evenly under each other.
 - On a phone held half open like a book, pages with two columns, such as **Browse** and **Progress**, meet at the fold. In **Easier words** with large text, the four choices stay in sight.
+- On Android, the shortcuts you get by holding the app's icon stay in the language you chose when you change the icon.
 
 ## 2.2.0 (versionCode 32)
 

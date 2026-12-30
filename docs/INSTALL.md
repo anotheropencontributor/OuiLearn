@@ -51,7 +51,7 @@ Google plans to require apps installed from outside an app store to come from a 
 
 [Obtainium](https://github.com/ImranR98/Obtainium) is a free, open-source app that installs other apps from their release pages and looks for new versions of them. It gets the same `.apk` file from GitHub as the steps above.
 
-1. On the phone, download Obtainium from [its site](https://obtainium.imranr.dev/) and install it.
+1. On the phone, open [Obtainium’s site](https://obtainium.imranr.dev/), tap **Download Universal APK**, and install the file.
 2. In Obtainium, tap **+ Add** and paste `https://github.com/anotheropencontributor/OuiLearn` into the first field.
 3. Tap the **+** beside the address. Obtainium finds the latest version and adds OuiLearn to your apps. Leave the other options as they are.
 4. If OuiLearn isn’t installed yet, tap **Install** on its page. The first time, Android asks you to let Obtainium install apps.

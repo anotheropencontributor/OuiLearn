@@ -51,7 +51,7 @@ Google prévoit d’exiger que les applications installées hors d’une boutiqu
 
 [Obtainium](https://github.com/ImranR98/Obtainium) est une application gratuite et libre qui installe d’autres applications depuis leur page de versions et cherche leurs mises à jour. Elle prend sur GitHub le même fichier `.apk` que ci-dessus.
 
-1. Sur le téléphone, téléchargez Obtainium depuis [son site](https://obtainium.imranr.dev/) et installez-le.
+1. Sur le téléphone, ouvrez le [site d’Obtainium](https://obtainium.imranr.dev/), touchez **Download Universal APK** et installez le fichier.
 2. Dans Obtainium, touchez **+ Ajouter** et collez `https://github.com/anotheropencontributor/OuiLearn` dans le premier champ.
 3. Touchez le **+** à côté de l’adresse. Obtainium trouve la dernière version et ajoute OuiLearn à vos applications. Laissez les autres options telles quelles.
 4. Si OuiLearn n’est pas encore installé, touchez **Installer** sur sa page. La première fois, Android vous demande d’autoriser Obtainium à installer des applications.

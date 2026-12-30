@@ -148,13 +148,45 @@ class DirectionSessionTest {
         val coming = session(null).map { it.entryId }.toSet()
         val known = (1..10).map { "w$it" }.toSet()
         assertTrue(coming.any { it in known })
-        assertEquals(known - coming, practised())
+        val free = practised()
+        assertTrue(free.isNotEmpty() && free.none { it in coming })
         // In random order any of them can be the next session's.
         val random = both.copy(newCardOrder = NewCardOrder.Random)
         started("w11", Direction.Recognition, due = noon + 9 * day)
         started("w11", Direction.Production, due = noon + 9 * day)
         assertEquals(setOf("w11"), practised(settings = random))
         assertEquals(known + "w11", practised(settings = random.copy(newPerDay = 0)))
+    }
+
+    /** Reviews over the maximum pause new cards, which a session of new cards alone still has. */
+    @Test
+    fun practiceLeavesOutPausedNewCardsToo() = runBlocking {
+        val busy = both.copy(maxReviewsPerDay = 2)
+        for (n in 1..10) started("w$n", Direction.Recognition, last = noon - 2 * day, due = noon + 9 * day)
+        for (n in 11..30) for (way in listOf(Direction.Recognition, Direction.Production)) started("w$n", way)
+        assertTrue(session(null, busy).none { it.state == CardState.New })
+        val alone = session(null, busy, StudyMode.NewOnly).map { it.entryId }
+        assertTrue(alone.any { it in (1..10).map { n -> "w$n" } })
+        val free = practised(settings = busy)
+        assertTrue(free.isNotEmpty() && free.none { it in alone })
+    }
+
+    /** After the day's new cards in one direction, the places left go to more of that direction than the whole session had. */
+    @Test
+    fun wordsPractisedDontComeAfterASessionInOneDirection() = runBlocking {
+        for (n in 1..10) started("w$n", Direction.Recognition, last = noon - 2 * day, due = noon + 9 * day)
+        val free = practised()
+        assertTrue(free.isNotEmpty())
+        var now = noon
+        repeat(6) {
+            val cards = session(Direction.Production, mode = StudyMode.NewOnly, now = now)
+            assertTrue("${cards.map { it.entryId }} and $free", cards.none { it.entryId in free })
+            for (c in cards) repo.grade(c, Rating.Easy, both, 1_000, now)
+            now += minute
+        }
+        for (c in session(null, mode = StudyMode.NewOnly, now = now)) repo.grade(c, Rating.Easy, both, 1_000, now)
+        // None is left today, so every word whose first card comes another day can be practised.
+        assertEquals((6..10).map { "w$it" }.toSet(), practised(now = now))
     }
 
     @Test

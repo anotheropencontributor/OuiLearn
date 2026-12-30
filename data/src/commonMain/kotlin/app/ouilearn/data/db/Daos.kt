@@ -625,16 +625,18 @@ interface CardDao {
     suspend fun practice(topic: String, directions: List<String>, regions: List<String>, limit: Int): List<CardEntity>
 
     /**
-     * Cards of known words for free practice in one [direction], studied or not, in random order, or with [started]
-     * only those answered or marked before. Left out are the
-     * words that still come up today in one of the [directions] studied, since practice would give the answer away,
+     * Cards of known words for free practice in one [direction], studied or not, in random order. With [started], only
+     * those answered or marked before, of words without a new card in the other of the two directions that are read.
+     * Left out are the words that still come up today in one of the [directions] studied, since practice would give the answer away,
      * and those answered after [justSince]. A review that waits because its word was answered earlier in the
      * day doesn't count as one that comes. Sentences are for lessons, and are left out too.
      */
     @Query(
         """
         SELECT c.* FROM cards c JOIN entries e ON e.id = c.entryId
-        WHERE c.direction = :direction AND c.flag != 'Ignored' AND e.type != 'Sentence' AND (NOT :started OR c.state != 'New')
+        WHERE c.direction = :direction AND c.flag != 'Ignored' AND e.type != 'Sentence'
+            AND (NOT :started OR (c.state != 'New' AND NOT EXISTS (
+                SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.state = 'New' AND s.direction != 'Listening' AND $STUDIED)))
             AND ((e.region IN (:regions) AND NOT ($UNLISTED)) OR EXISTS (SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.priority > 0))
             AND EXISTS (SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND (s.flag = 'Mastered' OR (s.flag = 'None' AND s.state = 'Review' AND s.reps > 0)))
             AND NOT EXISTS (SELECT 1 FROM reviews r WHERE r.entryId = c.entryId AND r.reviewedAt > :justSince AND r.reviewedAt < :until)

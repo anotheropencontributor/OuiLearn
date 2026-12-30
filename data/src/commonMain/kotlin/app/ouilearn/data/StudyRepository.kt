@@ -205,11 +205,16 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
      */
     suspend fun practiceDirection(settings: Settings, direction: Direction, now: Long = nowMillis()): List<CardEntity> {
         val day = StudyDay(settings.dayStartHour)
-        // The query leaves out the words with a review or a step today. A known word can also have a new card today, its first in this direction.
-        val today = buildSession(settings, now = now).cards
+        // The query leaves out the words with a review or a step today. A known word can also have a new card today, its first in
+        // that direction. After a session in a single direction the rest of the day goes further down the list of new cards, so
+        // twice as many as are left are looked at. While they are paused, a session of new cards alone still has them.
+        val left = (settings.newPerDay - db.cards().introducedSince(day.start(now), day.end(now))).coerceAtLeast(0)
+        suspend fun coming(mode: StudyMode) = buildSession(settings, mode = mode, now = now, extra = Extra(fresh = left)).cards
+        val whole = coming(StudyMode.All)
+        val today = if (whole.count { it.state == CardState.New } < 2 * left) whole + coming(StudyMode.NewOnly) else whole
         val words = today.mapTo(HashSet()) { it.entryId }
         // In random order the next session picks other new cards than this one did, so any of them could come.
-        val started = settings.newCardOrder == NewCardOrder.Random && today.any { it.state == CardState.New && it.direction == direction }
+        val started = settings.newCardOrder == NewCardOrder.Random && today.any { it.state == CardState.New }
         return db.cards().practiceKnown(
             StudyScope(settings), direction, started,
             justSince = now - JUST_ANSWERED_MS, dayStart = day.start(now), until = day.end(now), limit = PRACTICE_WORDS + words.size,

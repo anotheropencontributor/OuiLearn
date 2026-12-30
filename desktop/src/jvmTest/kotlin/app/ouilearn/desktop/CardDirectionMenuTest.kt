@@ -83,7 +83,7 @@ class CardDirectionMenuTest {
 
     /** Reviews alone, chosen in the menu of the bar, stay so in one direction, after practice, and back in both. */
     @Test
-    fun reviewsAloneStayReviewsAlone() = study(newPerDay = 5) {
+    fun reviewsAloneStayReviewsAlone() = study(newPerDay = 2) {
         onNode(hasContentDescription("More options") and hasClickAction()).performSemanticsAction(SemanticsActions.OnClick)
         val reviews = way("To review · 7")
         waitUntil("the session's kinds", 30_000) { onAllNodes(reviews).fetchSemanticsNodes().isNotEmpty() }

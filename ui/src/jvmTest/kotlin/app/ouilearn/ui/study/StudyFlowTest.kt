@@ -37,6 +37,7 @@ import app.ouilearn.data.Spread
 import app.ouilearn.data.StatsRepository
 import app.ouilearn.data.Streak
 import app.ouilearn.data.StudiedDay
+import app.ouilearn.data.AnswerMode
 import app.ouilearn.data.StudyMode
 import app.ouilearn.data.StudyRepository
 import app.ouilearn.data.TodayProgress
@@ -120,6 +121,11 @@ class StudyFlowTest {
                 """{"version":1,"categories":[],"mistakes":[{"id":"ten","category":"c","level":"A1","title":"Ten","summary":"","explanation":"","words":["w10","w12"]}]}"""
             else -> error("not used: $path")
         }
+    }
+
+    /** What checking a typed answer reads, with nothing in it. */
+    private object NoWordForms : AssetLoader {
+        override fun read(path: String): String = if (path == ContentRepository.GRAMMAR_ASSET) """{"format":1,"words":[]}""" else """{"format":1,"forms":{}}"""
     }
 
     @Before
@@ -755,6 +761,25 @@ class StudyFlowTest {
         val tomorrow = today(due = 19, fresh = 15).copy(reviewedToday = 0)
         assertEquals("left open into another day", Onward(batch = Batch(34, left = 34)), onwardFrom(StudyMode.All, tomorrow, noMore = false))
         assertEquals(Onward(), onwardFrom(StudyMode.All, tomorrow, noMore = true))
+    }
+
+    /** The first check of a session reads large files. Someone who goes back to flipping meanwhile has the card as it was. */
+    @Test
+    fun anAnswerIsNotCheckedOnceTypingIsOff() = runBlocking(Dispatchers.Main) {
+        deck = DeckRepository(db, settings, ContentRepository(NoWordForms))
+        settings.update { it.copy(answerMode = AnswerMode.Type) }
+        val session = open()
+        session.onTyped("mot")
+        session.check()
+        session.setTyping(false)
+        delay(1.seconds)
+        val state = session.state.value
+        assertFalse(state.revealed)
+        assertNull(state.answer)
+        session.setTyping(true)
+        session.onTyped("mot")
+        session.check()
+        assertNotNull(session.settled { it.revealed }.answer)
     }
 
     /** A session in one direction ends on the day's other cards, and once there are none on what any other session offers. */

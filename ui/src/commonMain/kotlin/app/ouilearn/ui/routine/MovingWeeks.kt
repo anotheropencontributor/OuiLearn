@@ -324,7 +324,7 @@ internal fun MovingWeeks(course: Course, today: Long, inUse: Int?, scroll: Scrol
                             Icon(Icons.Outlined.MoreVert, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(24.dp))
                             DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, shape = MaterialTheme.shapes.large) {
                                 actions.forEach { (label, icon, act) ->
-                                    DropdownMenuItem({ Text(label) }, { menu = false; act() }, leadingIcon = { Icon(icon, contentDescription = null) })
+                                    DropdownMenuItem({ Text(label) }, { if (menu) { menu = false; act() } }, leadingIcon = { Icon(icon, contentDescription = null) })
                                 }
                             }
                         }

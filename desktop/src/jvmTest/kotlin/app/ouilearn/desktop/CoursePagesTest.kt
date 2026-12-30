@@ -406,7 +406,10 @@ class CoursePagesTest {
             waitFor("Week 1: Daily life")
 
             click("Week 1: Daily life")
-            click("Duplicate this week")
+            waitFor("Duplicate this week")
+            // The second tap comes before the menu has gone.
+            val duplicate = onNode(hasText("Duplicate this week") and hasClickAction()).fetchSemanticsNode().config[SemanticsActions.OnClick].action!!
+            runOnUiThread { repeat(2) { duplicate() } }
             waitFor { app.abouts == listOf("Daily life", "Daily life", "The past", "A week off") }
             waitFor("Week 2: Daily life")
             click("Week 2: Daily life")

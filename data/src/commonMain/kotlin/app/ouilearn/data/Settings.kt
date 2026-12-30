@@ -72,7 +72,12 @@ data class Settings(
     val types: Set<EntryType> = EntryType.studied,
     val newCardOrder: NewCardOrder = NewCardOrder.ByLevel,
     /** Except with [NewCardOrder.Random], one new card in this many is an expression or idiom. */
-    val phraseEvery: Int = 5,
+    val phraseEvery: Int = PHRASE_EVERY,
+    /**
+     * Share a level's expressions and idioms out over its new cards, instead of one in [phraseEvery]. Null until the
+     * learner chooses: those who had chosen their own [phraseEvery] before there was this keep it ([sharesPhrases]).
+     */
+    val sharePhrases: Boolean? = null,
     val reviewMastered: Boolean = true,
     /** Let a few unsorted easier words take some of each day's new-card slots. */
     val mixEasierWords: Boolean = true,
@@ -245,6 +250,10 @@ data class Settings(
     val studyDirections: List<Direction>
         get() = if (listeningCards) directions.directions + Direction.Listening else directions.directions
 
+    /** Whether a level's expressions and idioms are shared out over its new cards ([sharePhrases]). */
+    val sharesPhrases: Boolean
+        get() = sharePhrases ?: (phraseEvery == PHRASE_EVERY)
+
     /** Whether Le or la includes the C1 and C2 exceptions: as set, or from C1 when never set. */
     val genderAdvancedExceptionsOn: Boolean
         get() = genderAdvancedExceptions ?: (startLevel >= Level.C1)
@@ -395,6 +404,9 @@ data class Settings(
 
         /** The number of easier words a day before the learner sets one. */
         const val EASIER_AT_FIRST = 5
+
+        /** The usual [phraseEvery]. Another one was chosen by the learner. */
+        const val PHRASE_EVERY = 5
 
         val DEFAULTS = Settings()
     }

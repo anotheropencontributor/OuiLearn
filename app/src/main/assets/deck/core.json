@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 77,
+ "version": 79,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -533,7 +533,7 @@
    "id": "il-n-empeche",
    "type": "connector",
    "level": "B2",
-   "place": 226,
+   "place": 230,
    "term": "il n'empêche que / n'empêche que",
    "en": [
     "nevertheless, still, the fact remains that"
@@ -941,7 +941,7 @@
    "id": "de-peur-que",
    "type": "connector",
    "level": "B2",
-   "place": 837,
+   "place": 841,
    "term": "de peur que / de crainte que + (ne) subjonctif",
    "en": [
     "for fear that, lest"
@@ -1595,7 +1595,7 @@
    "id": "or",
    "type": "connector",
    "level": "B2",
-   "place": 270,
+   "place": 284,
    "term": "or",
    "en": [
     "now",
@@ -1712,7 +1712,7 @@
    "id": "quoique",
    "type": "connector",
    "level": "B2",
-   "place": 435,
+   "place": 477,
    "term": "quoique + subjonctif",
    "en": [
     "although, though"
@@ -1881,7 +1881,7 @@
    "id": "en-outre",
    "type": "connector",
    "level": "B2",
-   "place": 313,
+   "place": 340,
    "term": "en outre",
    "en": [
     "furthermore, moreover"
@@ -2462,7 +2462,7 @@
    "id": "poser-un-lapin",
    "type": "expression",
    "level": "B2",
-   "place": 347,
+   "place": 384,
    "term": "poser un lapin (à qqn)",
    "en": [
     "to stand someone up"
@@ -2499,7 +2499,7 @@
    "id": "avoir-le-cafard",
    "type": "expression",
    "level": "B2",
-   "place": 345,
+   "place": 381,
    "term": "avoir le cafard",
    "en": [
     "to feel down, to have the blues"
@@ -2725,7 +2725,7 @@
    "id": "mettre-les-pieds-dans-le-plat",
    "type": "expression",
    "level": "B2",
-   "place": 355,
+   "place": 393,
    "term": "mettre les pieds dans le plat",
    "en": [
     "to put one's foot in it",
@@ -2905,7 +2905,7 @@
    "id": "casser-les-pieds",
    "type": "expression",
    "level": "B2",
-   "place": 284,
+   "place": 302,
    "term": "casser les pieds (à qqn)",
    "en": [
     "to get on (someone's) nerves",
@@ -3051,7 +3051,7 @@
    "id": "se-serrer-la-ceinture",
    "type": "expression",
    "level": "B2",
-   "place": 546,
+   "place": 583,
    "term": "se serrer la ceinture",
    "en": [
     "to tighten one's belt"
@@ -3303,7 +3303,7 @@
    "id": "par-quatre-chemins",
    "type": "expression",
    "level": "B2",
-   "place": 384,
+   "place": 428,
    "term": "ne pas y aller par quatre chemins",
    "en": [
     "not to beat about the bush, to get straight to the point"
@@ -3403,7 +3403,7 @@
    "id": "pas-la-mer-a-boire",
    "type": "expression",
    "level": "B2",
-   "place": 371,
+   "place": 413,
    "term": "ce n'est pas la mer à boire",
    "en": [
     "it's not that hard",
@@ -3452,7 +3452,7 @@
    "id": "jeter-l-eponge",
    "type": "expression",
    "level": "B2",
-   "place": 311,
+   "place": 338,
    "term": "jeter l'éponge",
    "en": [
     "to throw in the towel, to give up"
@@ -3569,7 +3569,7 @@
    "id": "donner-sa-langue-au-chat",
    "type": "expression",
    "level": "B2",
-   "place": 394,
+   "place": 438,
    "term": "donner sa langue au chat",
    "en": [
     "to give up (guessing)",
@@ -3604,7 +3604,7 @@
    "id": "en-faire-tout-un-plat",
    "type": "expression",
    "level": "B2",
-   "place": 315,
+   "place": 342,
    "term": "en faire tout un plat",
    "en": [
     "to make a big fuss (about something)"
@@ -3749,7 +3749,7 @@
    "id": "avoir-un-poil-dans-la-main",
    "type": "expression",
    "level": "B2",
-   "place": 709,
+   "place": 723,
    "term": "avoir un poil dans la main",
    "en": [
     "to be bone idle, to be lazy"
@@ -3907,7 +3907,7 @@
    "id": "de-fil-en-aiguille",
    "type": "expression",
    "level": "B2",
-   "place": 264,
+   "place": 277,
    "term": "de fil en aiguille",
    "en": [
     "one thing leading to another, gradually"
@@ -4024,7 +4024,7 @@
    "id": "a-tort-et-a-travers",
    "type": "expression",
    "level": "B2",
-   "place": 600,
+   "place": 629,
    "term": "à tort et à travers",
    "en": [
     "thoughtlessly, without rhyme or reason"
@@ -4189,7 +4189,7 @@
    "id": "a-la-belle-etoile",
    "type": "expression",
    "level": "B2",
-   "place": 633,
+   "place": 658,
    "term": "dormir à la belle étoile",
    "en": [
     "to sleep under the stars, to sleep out in the open"
@@ -4260,7 +4260,7 @@
    "id": "prendre-le-taureau",
    "type": "expression",
    "level": "B2",
-   "place": 617,
+   "place": 643,
    "term": "prendre le taureau par les cornes",
    "en": [
     "to take the bull by the horns"
@@ -4295,7 +4295,7 @@
    "id": "revenons-a-nos-moutons",
    "type": "expression",
    "level": "B2",
-   "place": 329,
+   "place": 360,
    "term": "revenons à nos moutons",
    "en": [
     "let's get back to the point"
@@ -4375,7 +4375,7 @@
    "id": "les-doigts-dans-le-nez",
    "type": "expression",
    "level": "B2",
-   "place": 625,
+   "place": 651,
    "term": "les doigts dans le nez",
    "en": [
     "with one's eyes closed, hands down"
@@ -4523,7 +4523,7 @@
    "id": "avoir-son-voyage",
    "type": "expression",
    "level": "B2",
-   "place": 534,
+   "place": 572,
    "term": "avoir son voyage",
    "en": [
     "to have had it, to be fed up (with)"
@@ -4568,7 +4568,7 @@
    "id": "se-faire-passer-un-sapin",
    "type": "expression",
    "level": "B2",
-   "place": 606,
+   "place": 635,
    "term": "se faire passer un sapin",
    "en": [
     "to be had, to get ripped off, to be conned"
@@ -4621,7 +4621,7 @@
    "id": "se-faire-rouler",
    "type": "expression",
    "level": "B2",
-   "place": 569,
+   "place": 603,
    "term": "se faire rouler",
    "en": [
     "to be had, to get ripped off"
@@ -4670,7 +4670,7 @@
    "id": "attache-ta-tuque",
    "type": "expression",
    "level": "B2",
-   "place": 827,
+   "place": 832,
    "term": "attache ta tuque (avec de la broche) / attachez vos tuques",
    "en": [
     "hold on to your hat, brace yourself"
@@ -5030,7 +5030,7 @@
    "id": "etre-aux-oiseaux",
    "type": "expression",
    "level": "B2",
-   "place": 706,
+   "place": 720,
    "term": "être aux oiseaux",
    "en": [
     "to be over the moon, to be thrilled"
@@ -5079,7 +5079,7 @@
    "id": "etre-en-beau-fusil",
    "type": "expression",
    "level": "B2",
-   "place": 694,
+   "place": 710,
    "term": "être en (beau) fusil",
    "en": [
     "to be furious, to be hopping mad"
@@ -5292,7 +5292,7 @@
    "id": "accrocher-ses-patins",
    "type": "expression",
    "level": "B2",
-   "place": 861,
+   "place": 865,
    "term": "accrocher ses patins",
    "en": [
     "to retire, to hang up one's boots"
@@ -5335,7 +5335,7 @@
    "id": "raccrocher-les-crampons",
    "type": "expression",
    "level": "B2",
-   "place": 867,
+   "place": 871,
    "term": "raccrocher les crampons",
    "en": [
     "to hang up one's boots, to retire (from sport)"
@@ -5372,7 +5372,7 @@
    "id": "se-tirer-une-buche",
    "type": "expression",
    "level": "B2",
-   "place": 787,
+   "place": 795,
    "term": "tire-toi une bûche / tirez-vous une bûche",
    "en": [
     "pull up a chair, have a seat"
@@ -5514,7 +5514,7 @@
    "id": "achaler",
    "type": "word",
    "level": "B2",
-   "place": 539,
+   "place": 577,
    "term": "achaler",
    "en": [
     "to bother",
@@ -10944,7 +10944,7 @@
    "id": "breakfast",
    "type": "word",
    "level": "A1",
-   "place": 72,
+   "place": 73,
    "term": "petit-déjeuner",
    "en": [
     "breakfast"
@@ -11044,7 +11044,7 @@
    "id": "oasis",
    "type": "word",
    "level": "B2",
-   "place": 489,
+   "place": 530,
    "term": "oasis",
    "en": [
     "oasis"
@@ -11113,7 +11113,7 @@
    "id": "petale",
    "type": "word",
    "level": "B2",
-   "place": 724,
+   "place": 736,
    "term": "pétale",
    "en": [
     "petal"
@@ -11177,7 +11177,7 @@
    "id": "asterisque",
    "type": "word",
    "level": "B2",
-   "place": 690,
+   "place": 418,
    "term": "astérisque",
    "en": [
     "asterisk"
@@ -11241,7 +11241,7 @@
    "id": "intervalle",
    "type": "word",
    "level": "B2",
-   "place": 316,
+   "place": 345,
    "term": "intervalle",
    "en": [
     "interval"
@@ -11262,7 +11262,7 @@
    "id": "hemisphere",
    "type": "word",
    "level": "B2",
-   "place": 789,
+   "place": 797,
    "term": "hémisphère",
    "en": [
     "hemisphere"
@@ -11311,7 +11311,7 @@
    "id": "antidote",
    "type": "word",
    "level": "B2",
-   "place": 849,
+   "place": 853,
    "term": "antidote",
    "en": [
     "antidote"
@@ -11397,7 +11397,7 @@
    "id": "orbite",
    "type": "word",
    "level": "B2",
-   "place": 685,
+   "place": 703,
    "term": "orbite",
    "en": [
     "orbit",
@@ -11470,7 +11470,7 @@
    "id": "cerne",
    "type": "word",
    "level": "B2",
-   "place": 505,
+   "place": 324,
    "term": "cerne",
    "en": [
     "dark circle (under the eyes)"
@@ -11519,7 +11519,7 @@
    "id": "arome",
    "type": "word",
    "level": "B2",
-   "place": 447,
+   "place": 489,
    "term": "arôme",
    "en": [
     "aroma",
@@ -11686,7 +11686,7 @@
    "id": "le-la-livre",
    "type": "word",
    "level": "A1",
-   "place": 96,
+   "place": 95,
    "term": "livre",
    "en": [
     "(le) book",
@@ -11751,7 +11751,7 @@
    "id": "le-la-manche",
    "type": "word",
    "level": "B2",
-   "place": 242,
+   "place": 249,
    "term": "manche",
    "en": [
     "(le) handle",
@@ -11840,7 +11840,7 @@
    "id": "le-la-voile",
    "type": "word",
    "level": "B2",
-   "place": 326,
+   "place": 357,
    "term": "voile",
    "en": [
     "(le) veil",
@@ -12409,7 +12409,7 @@
    "id": "onze",
    "type": "word",
    "level": "A1",
-   "place": 52,
+   "place": 54,
    "rank": 22,
    "term": "onze",
    "en": [
@@ -12431,7 +12431,7 @@
    "id": "douze",
    "type": "word",
    "level": "A1",
-   "place": 56,
+   "place": 58,
    "rank": 24,
    "term": "douze",
    "en": [
@@ -12453,7 +12453,7 @@
    "id": "treize",
    "type": "word",
    "level": "A1",
-   "place": 61,
+   "place": 64,
    "rank": 26,
    "term": "treize",
    "en": [
@@ -12474,7 +12474,7 @@
    "id": "quatorze",
    "type": "word",
    "level": "A1",
-   "place": 65,
+   "place": 67,
    "rank": 28,
    "term": "quatorze",
    "en": [
@@ -12495,7 +12495,7 @@
    "id": "quinze",
    "type": "word",
    "level": "A1",
-   "place": 70,
+   "place": 71,
    "rank": 30,
    "term": "quinze",
    "en": [
@@ -12517,7 +12517,7 @@
    "id": "seize",
    "type": "word",
    "level": "A1",
-   "place": 75,
+   "place": 76,
    "rank": 32,
    "term": "seize",
    "en": [
@@ -12539,7 +12539,7 @@
    "id": "dix-sept",
    "type": "word",
    "level": "A1",
-   "place": 79,
+   "place": 78,
    "rank": 34,
    "term": "dix-sept",
    "en": [
@@ -12561,7 +12561,7 @@
    "id": "dix-huit",
    "type": "word",
    "level": "A1",
-   "place": 83,
+   "place": 82,
    "rank": 36,
    "term": "dix-huit",
    "en": [
@@ -12583,7 +12583,7 @@
    "id": "dix-neuf",
    "type": "word",
    "level": "A1",
-   "place": 86,
+   "place": 84,
    "rank": 38,
    "term": "dix-neuf",
    "en": [
@@ -12605,7 +12605,7 @@
    "id": "vingt",
    "type": "word",
    "level": "A1",
-   "place": 89,
+   "place": 86,
    "rank": 40,
    "term": "vingt",
    "en": [
@@ -12627,7 +12627,7 @@
    "id": "trente",
    "type": "word",
    "level": "A1",
-   "place": 94,
+   "place": 92,
    "rank": 42,
    "term": "trente",
    "en": [
@@ -13094,7 +13094,7 @@
    "id": "cote-rating",
    "type": "word",
    "level": "B2",
-   "place": 385,
+   "place": 429,
    "term": "cote",
    "en": [
     "rating, popularity",
@@ -13114,7 +13114,7 @@
    "id": "cure-treatment",
    "type": "word",
    "level": "B2",
-   "place": 612,
+   "place": 639,
    "term": "cure",
    "en": [
     "course of treatment",
@@ -13135,7 +13135,7 @@
    "id": "pecher-sin",
    "type": "word",
    "level": "B2",
-   "place": 845,
+   "place": 849,
    "term": "pécher",
    "en": [
     "to sin"
@@ -13153,7 +13153,7 @@
    "id": "pecheur-sinner",
    "type": "word",
    "level": "B2",
-   "place": 494,
+   "place": 535,
    "term": "pécheur",
    "en": [
     "sinner"
@@ -13175,7 +13175,7 @@
    "id": "comte-county",
    "type": "word",
    "level": "B2",
-   "place": 720,
+   "place": 732,
    "term": "comté",
    "en": [
     "county",
@@ -13205,7 +13205,7 @@
    "id": "releve-relief",
    "type": "word",
    "level": "B2",
-   "place": 553,
+   "place": 356,
    "term": "relève",
    "en": [
     "relief, changeover",
@@ -13229,7 +13229,7 @@
    "id": "mat-mast",
    "type": "word",
    "level": "B2",
-   "place": 879,
+   "place": 881,
    "term": "mât",
    "en": [
     "mast",
@@ -13249,7 +13249,7 @@
    "id": "traite-trade",
    "type": "word",
    "level": "B2",
-   "place": 810,
+   "place": 816,
    "term": "traite",
    "en": [
     "trafficking, trade (in people)",
@@ -13273,7 +13273,7 @@
    "id": "jeune-fast",
    "type": "word",
    "level": "B2",
-   "place": 780,
+   "place": 788,
    "term": "jeûne",
    "en": [
     "fast, fasting"
@@ -13292,7 +13292,7 @@
    "id": "trace-route",
    "type": "word",
    "level": "B2",
-   "place": 681,
+   "place": 699,
    "term": "tracé",
    "en": [
     "route, line (of a road, a border)",
@@ -15358,7 +15358,7 @@
    "id": "en-somme",
    "type": "connector",
    "level": "B2",
-   "place": 346,
+   "place": 383,
    "term": "en somme",
    "en": [
     "in short, all in all"
@@ -15551,7 +15551,7 @@
    "id": "etre-aux-anges",
    "type": "expression",
    "level": "B2",
-   "place": 742,
+   "place": 752,
    "term": "être aux anges",
    "en": [
     "to be over the moon, to be in seventh heaven"
@@ -15874,7 +15874,7 @@
    "id": "a-bientot",
    "type": "expression",
    "level": "A1",
-   "place": 71,
+   "place": 72,
    "rank": 49,
    "term": "à bientôt",
    "en": [
@@ -15918,7 +15918,7 @@
    "id": "bonne-journee",
    "type": "expression",
    "level": "A1",
-   "place": 64,
+   "place": 66,
    "rank": 51,
    "term": "bonne journée !",
    "en": [
@@ -16333,7 +16333,7 @@
    "id": "tu-ou-vous",
    "type": "expression",
    "level": "A1",
-   "place": 62,
+   "place": 65,
    "rank": 31,
    "term": "tu / vous",
    "en": [
@@ -16413,7 +16413,7 @@
    "id": "pouvez-vous-repeter",
    "type": "expression",
    "level": "A1",
-   "place": 57,
+   "place": 59,
    "rank": 45,
    "term": "pouvez-vous répéter, s'il vous plaît ? / tu peux répéter ?",
    "en": [
@@ -16463,7 +16463,7 @@
    "id": "comment-dit-on",
    "type": "expression",
    "level": "A1",
-   "place": 67,
+   "place": 69,
    "rank": 47,
    "term": "comment dit-on… en français ?",
    "en": [
@@ -16665,7 +16665,7 @@
    "id": "l-addition",
    "type": "expression",
    "level": "A1",
-   "place": 51,
+   "place": 52,
    "rank": 53,
    "term": "l'addition, s'il vous plaît",
    "en": [
@@ -16709,7 +16709,7 @@
    "id": "la-facture",
    "type": "expression",
    "level": "A1",
-   "place": 59,
+   "place": 61,
    "term": "la facture, s'il vous plaît",
    "en": [
     "the bill, please (UK, Canada)",
@@ -16945,7 +16945,7 @@
    "id": "je-suis-desole",
    "type": "expression",
    "level": "A1",
-   "place": 54,
+   "place": 56,
    "rank": 43,
    "term": "je suis désolé(e)",
    "en": [
@@ -17151,7 +17151,7 @@
    "id": "fr-keuf",
    "type": "word",
    "level": "B2",
-   "place": 830,
+   "place": 835,
    "term": "keuf",
    "pos": "nom",
    "gender": "mf",
@@ -17213,7 +17213,7 @@
    "id": "fr-chanme",
    "type": "word",
    "level": "B2",
-   "place": 881,
+   "place": 883,
    "term": "chanmé",
    "pos": "adjectif",
    "register": "familier",
@@ -17328,7 +17328,7 @@
    "id": "fr-reup",
    "type": "word",
    "level": "B2",
-   "place": 894,
+   "place": 895,
    "term": "reup",
    "pos": "nom",
    "gender": "m",
@@ -17449,7 +17449,7 @@
    "id": "fr-darons",
    "type": "word",
    "level": "B2",
-   "place": 774,
+   "place": 782,
    "term": "darons",
    "pos": "nom",
    "gender": "mpl",
@@ -17478,7 +17478,7 @@
    "id": "fr-blase",
    "type": "word",
    "level": "B2",
-   "place": 862,
+   "place": 866,
    "term": "blase",
    "pos": "nom",
    "gender": "m",
@@ -17559,7 +17559,7 @@
    "id": "fr-c-est-carre",
    "type": "expression",
    "level": "B2",
-   "place": 561,
+   "place": 596,
    "term": "c'est carré",
    "register": "familier",
    "notes": "Recent slang in France.",
@@ -17628,7 +17628,7 @@
    "id": "fr-se-taper-l-affiche",
    "type": "expression",
    "level": "B2",
-   "place": 801,
+   "place": 807,
    "term": "se taper l'affiche",
    "register": "familier",
    "region": "fr",
@@ -17661,7 +17661,7 @@
    "id": "fr-laisser-beton",
    "type": "expression",
    "level": "B2",
-   "place": 846,
+   "place": 850,
    "term": "laisser béton",
    "register": "familier",
    "region": "fr",
@@ -18232,7 +18232,7 @@
    "id": "qc-poudrerie",
    "type": "word",
    "level": "B2",
-   "place": 776,
+   "place": 784,
    "term": "poudrerie",
    "pos": "nom",
    "gender": "f",
@@ -18362,7 +18362,7 @@
    "id": "qc-ecoeurant",
    "type": "word",
    "level": "B2",
-   "place": 527,
+   "place": 566,
    "term": "écœurant",
    "pos": "adjectif",
    "register": "familier",
@@ -18398,7 +18398,7 @@
    "id": "qc-parler-a-travers-son-chapeau",
    "type": "expression",
    "level": "B2",
-   "place": 782,
+   "place": 790,
    "term": "parler à travers son chapeau",
    "register": "familier",
    "region": "qc",
@@ -18657,7 +18657,7 @@
    "id": "qc-placoter",
    "type": "word",
    "level": "B2",
-   "place": 493,
+   "place": 534,
    "term": "placoter",
    "pos": "verbe",
    "register": "familier",
@@ -18869,7 +18869,7 @@
     "regardless of, independently of"
    ],
    "level": "B2",
-   "place": 403,
+   "place": 446,
    "pos": "loc. prépositive",
    "register": "soutenu",
    "examples": [
@@ -19063,7 +19063,7 @@
    "id": "en-coup-de-vent",
    "type": "expression",
    "level": "B2",
-   "place": 424,
+   "place": 466,
    "term": "en coup de vent",
    "en": [
     "in a rush, very briefly"
@@ -19191,7 +19191,7 @@
    "id": "coup-de-bol",
    "type": "expression",
    "level": "B2",
-   "place": 353,
+   "place": 391,
    "term": "un coup de bol",
    "en": [
     "a stroke of luck"
@@ -19228,7 +19228,7 @@
    "id": "coup-de-tete",
    "type": "expression",
    "level": "B2",
-   "place": 230,
+   "place": 234,
    "term": "sur un coup de tête",
    "en": [
     "on a whim, on impulse"
@@ -19255,7 +19255,7 @@
    "id": "coup-de-theatre",
    "type": "expression",
    "level": "B2",
-   "place": 456,
+   "place": 497,
    "term": "un coup de théâtre",
    "en": [
     "a dramatic turn of events"
@@ -19451,7 +19451,7 @@
    "id": "coup-de-balai",
    "type": "expression",
    "level": "B2",
-   "place": 754,
+   "place": 763,
    "term": "un coup de balai",
    "en": [
     "a quick sweep",
@@ -19482,7 +19482,7 @@
    "id": "coup-de-fouet",
    "type": "expression",
    "level": "B2",
-   "place": 613,
+   "place": 640,
    "term": "un coup de fouet",
    "en": [
     "a boost, a lift"
@@ -19512,7 +19512,7 @@
    "id": "coup-de-chapeau",
    "type": "expression",
    "level": "B2",
-   "place": 798,
+   "place": 804,
    "term": "un coup de chapeau (à qqn)",
    "en": [
     "a tip of the hat, praise"
@@ -19540,7 +19540,7 @@
    "id": "coup-de-blues",
    "type": "expression",
    "level": "B2",
-   "place": 640,
+   "place": 665,
    "term": "un coup de blues",
    "en": [
     "a fit of the blues"
@@ -19598,7 +19598,7 @@
    "id": "coup-d-etat",
    "type": "expression",
    "level": "B2",
-   "place": 429,
+   "place": 471,
    "term": "un coup d'État",
    "en": [
     "a coup"
@@ -19623,7 +19623,7 @@
    "id": "coup-d-envoi",
    "type": "expression",
    "level": "B2",
-   "place": 399,
+   "place": 442,
    "term": "le coup d'envoi",
    "en": [
     "the kick-off",
@@ -19676,7 +19676,7 @@
    "id": "coup-monte",
    "type": "expression",
    "level": "B2",
-   "place": 710,
+   "place": 724,
    "term": "un coup monté",
    "en": [
     "a set-up, a frame-up"
@@ -19764,7 +19764,7 @@
    "id": "coup-de-pub",
    "type": "expression",
    "level": "B2",
-   "place": 653,
+   "place": 675,
    "term": "un coup de pub",
    "en": [
     "a publicity stunt"
@@ -19882,7 +19882,7 @@
    "id": "a-coup-sur",
    "type": "expression",
    "level": "B2",
-   "place": 327,
+   "place": 358,
    "term": "à coup sûr",
    "en": [
     "for sure, definitely"
@@ -19912,7 +19912,7 @@
    "id": "coup-sur-coup",
    "type": "expression",
    "level": "B2",
-   "place": 379,
+   "place": 422,
    "term": "coup sur coup",
    "en": [
     "one after the other, in quick succession"
@@ -20089,7 +20089,7 @@
    "id": "etre-dans-le-coup",
    "type": "expression",
    "level": "B2",
-   "place": 507,
+   "place": 546,
    "term": "être dans le coup",
    "en": [
     "to be in on it",
@@ -20205,7 +20205,7 @@
    "id": "appeler-un-chat-un-chat",
    "type": "expression",
    "level": "B2",
-   "place": 599,
+   "place": 628,
    "term": "appeler un chat un chat",
    "en": [
     "to call a spade a spade"
@@ -20258,7 +20258,7 @@
    "id": "quand-le-chat-n-est-pas-la",
    "type": "expression",
    "level": "B2",
-   "place": 857,
+   "place": 861,
    "term": "quand le chat n'est pas là, les souris dansent",
    "en": [
     "when the cat's away, the mice will play"
@@ -20367,7 +20367,7 @@
    "id": "quand-on-parle-du-loup",
    "type": "expression",
    "level": "B2",
-   "place": 626,
+   "place": 652,
    "term": "quand on parle du loup (on en voit la queue)",
    "en": [
     "speak of the devil"
@@ -20523,7 +20523,7 @@
    "id": "poule-mouillee",
    "type": "expression",
    "level": "B2",
-   "place": 769,
+   "place": 777,
    "term": "une poule mouillée",
    "en": [
     "a wimp, a scaredy-cat"
@@ -20550,7 +20550,7 @@
    "id": "quand-les-poules-auront-des-dents",
    "type": "expression",
    "level": "B2",
-   "place": 716,
+   "place": 729,
    "term": "quand les poules auront des dents",
    "en": [
     "when pigs fly"
@@ -20581,7 +20581,7 @@
    "id": "se-coucher-avec-les-poules",
    "type": "expression",
    "level": "B2",
-   "place": 864,
+   "place": 868,
    "term": "se coucher avec les poules",
    "en": [
     "to go to bed very early"
@@ -20639,7 +20639,7 @@
    "id": "larmes-de-crocodile",
    "type": "expression",
    "level": "B2",
-   "place": 843,
+   "place": 847,
    "term": "verser des larmes de crocodile",
    "en": [
     "to shed crocodile tears"
@@ -20755,7 +20755,7 @@
    "id": "muet-comme-une-carpe",
    "type": "expression",
    "level": "B2",
-   "place": 850,
+   "place": 854,
    "term": "muet comme une carpe",
    "en": [
     "(as) silent as the grave"
@@ -20917,7 +20917,7 @@
    "id": "gai-comme-un-pinson",
    "type": "expression",
    "level": "B2",
-   "place": 893,
+   "place": 894,
    "term": "gai comme un pinson",
    "en": [
     "(as) happy as a lark"
@@ -20948,7 +20948,7 @@
    "id": "malin-comme-un-singe",
    "type": "expression",
    "level": "B2",
-   "place": 516,
+   "place": 555,
    "term": "malin comme un singe",
    "en": [
     "(as) sly as a fox"
@@ -20978,7 +20978,7 @@
    "id": "ruse-comme-un-renard",
    "type": "expression",
    "level": "B2",
-   "place": 835,
+   "place": 840,
    "term": "rusé comme un renard",
    "en": [
     "(as) cunning as a fox"
@@ -21006,7 +21006,7 @@
    "id": "fourmis-dans-les-jambes",
    "type": "expression",
    "level": "B2",
-   "place": 436,
+   "place": 478,
    "term": "avoir des fourmis dans les jambes",
    "en": [
     "to have pins and needles in one's legs",
@@ -21149,7 +21149,7 @@
    "id": "du-coq-a-l-ane",
    "type": "expression",
    "level": "B2",
-   "place": 552,
+   "place": 589,
    "term": "passer du coq à l'âne",
    "en": [
     "to jump from one subject to another"
@@ -21353,7 +21353,7 @@
    "id": "fievre-de-cheval",
    "type": "expression",
    "level": "B2",
-   "place": 786,
+   "place": 794,
    "term": "une fièvre de cheval",
    "en": [
     "a raging fever"
@@ -21619,7 +21619,7 @@
    "id": "raconter-des-salades",
    "type": "expression",
    "level": "B2",
-   "place": 614,
+   "place": 641,
    "term": "raconter des salades",
    "en": [
     "to tell tall stories, to tell fibs"
@@ -21738,7 +21738,7 @@
    "id": "occupe-toi-de-tes-oignons",
    "type": "expression",
    "level": "B2",
-   "place": 696,
+   "place": 712,
    "term": "occupe-toi de tes oignons / occupez-vous de vos oignons",
    "en": [
     "mind your own business"
@@ -21808,7 +21808,7 @@
    "id": "en-faire-tout-un-fromage",
    "type": "expression",
    "level": "B2",
-   "place": 571,
+   "place": 605,
    "term": "en faire tout un fromage",
    "en": [
     "to make a big fuss about it"
@@ -21849,7 +21849,7 @@
    "id": "couper-la-poire-en-deux",
    "type": "expression",
    "level": "B2",
-   "place": 471,
+   "place": 512,
    "term": "couper la poire en deux",
    "en": [
     "to meet halfway, to split the difference"
@@ -21942,7 +21942,7 @@
    "id": "les-carottes-sont-cuites",
    "type": "expression",
    "level": "B2",
-   "place": 816,
+   "place": 821,
    "term": "les carottes sont cuites",
    "en": [
     "the game is up, it's all over"
@@ -22064,7 +22064,7 @@
    "id": "mettre-son-grain-de-sel",
    "type": "expression",
    "level": "B2",
-   "place": 635,
+   "place": 660,
    "term": "mettre son grain de sel",
    "en": [
     "to stick one's oar in, to butt in with one's opinion"
@@ -22098,7 +22098,7 @@
    "id": "mettre-la-main-a-la-pate",
    "type": "expression",
    "level": "B2",
-   "place": 393,
+   "place": 437,
    "term": "mettre la main à la pâte",
    "en": [
     "to lend a hand, to muck in"
@@ -22216,7 +22216,7 @@
    "id": "se-vendre-comme-des-petits-pains",
    "type": "expression",
    "level": "B2",
-   "place": 661,
+   "place": 682,
    "term": "se vendre comme des petits pains",
    "en": [
     "to sell like hot cakes"
@@ -22404,7 +22404,7 @@
    "id": "yeux-plus-gros-que-le-ventre",
    "type": "expression",
    "level": "B2",
-   "place": 732,
+   "place": 744,
    "term": "avoir les yeux plus gros que le ventre",
    "en": [
     "to have eyes bigger than one's stomach",
@@ -22530,7 +22530,7 @@
    "id": "jambes-a-son-cou",
    "type": "expression",
    "level": "B2",
-   "place": 650,
+   "place": 673,
    "term": "prendre ses jambes à son cou",
    "en": [
     "to take to one's heels"
@@ -22561,7 +22561,7 @@
    "id": "a-vue-d-oeil",
    "type": "expression",
    "level": "B2",
-   "place": 383,
+   "place": 427,
    "term": "à vue d'œil",
    "en": [
     "visibly, before one's eyes"
@@ -22677,7 +22677,7 @@
    "id": "en-avoir-par-dessus-la-tete",
    "type": "expression",
    "level": "B2",
-   "place": 484,
+   "place": 525,
    "term": "en avoir par-dessus la tête",
    "en": [
     "to be fed up to the back teeth"
@@ -22711,7 +22711,7 @@
    "id": "garder-la-tete-froide",
    "type": "expression",
    "level": "B2",
-   "place": 356,
+   "place": 395,
    "term": "garder la tête froide",
    "en": [
     "to keep a cool head"
@@ -22745,7 +22745,7 @@
    "id": "avoir-le-coeur-sur-la-main",
    "type": "expression",
    "level": "B2",
-   "place": 492,
+   "place": 533,
    "term": "avoir le cœur sur la main",
    "en": [
     "to be very generous"
@@ -22774,7 +22774,7 @@
    "id": "de-bon-coeur",
    "type": "expression",
    "level": "B2",
-   "place": 523,
+   "place": 562,
    "term": "de bon cœur",
    "en": [
     "gladly, willingly"
@@ -22940,7 +22940,7 @@
    "id": "casser-les-oreilles",
    "type": "expression",
    "level": "B2",
-   "place": 584,
+   "place": 615,
    "term": "casser les oreilles (à qqn)",
    "en": [
     "to deafen (someone)"
@@ -22966,7 +22966,7 @@
    "id": "tenir-a-l-oeil",
    "type": "expression",
    "level": "B2",
-   "place": 602,
+   "place": 631,
    "term": "avoir (qqn) à l'œil",
    "en": [
     "to keep an eye on (someone)"
@@ -22990,7 +22990,7 @@
    "id": "sauter-aux-yeux",
    "type": "expression",
    "level": "B2",
-   "place": 245,
+   "place": 252,
    "term": "sauter aux yeux",
    "en": [
     "to be blindingly obvious"
@@ -23049,7 +23049,7 @@
    "id": "se-tourner-les-pouces",
    "type": "expression",
    "level": "B2",
-   "place": 545,
+   "place": 582,
    "term": "se tourner les pouces",
    "en": [
     "to twiddle one's thumbs"
@@ -23078,7 +23078,7 @@
    "id": "avoir-un-coeur-de-pierre",
    "type": "expression",
    "level": "B2",
-   "place": 793,
+   "place": 800,
    "term": "avoir un cœur de pierre",
    "en": [
     "to have a heart of stone"
@@ -23198,7 +23198,7 @@
    "id": "apres-la-pluie-le-beau-temps",
    "type": "expression",
    "level": "B2",
-   "place": 783,
+   "place": 791,
    "term": "après la pluie, le beau temps",
    "en": [
     "every cloud has a silver lining"
@@ -23289,7 +23289,7 @@
    "id": "broyer-du-noir",
    "type": "expression",
    "level": "B2",
-   "place": 588,
+   "place": 618,
    "term": "broyer du noir",
    "en": [
     "to be down in the dumps"
@@ -23391,7 +23391,7 @@
    "id": "donner-carte-blanche",
    "type": "expression",
    "level": "B2",
-   "place": 540,
+   "place": 578,
    "term": "donner carte blanche (à qqn)",
    "en": [
     "to give (someone) a free hand"
@@ -23416,7 +23416,7 @@
    "id": "etre-dans-le-rouge",
    "type": "expression",
    "level": "B2",
-   "place": 386,
+   "place": 430,
    "term": "être dans le rouge",
    "en": [
     "to be in the red"
@@ -23595,7 +23595,7 @@
    "id": "une-goutte-d-eau-dans-la-mer",
    "type": "expression",
    "level": "B2",
-   "place": 687,
+   "place": 705,
    "term": "une goutte d'eau dans la mer",
    "en": [
     "a drop in the ocean"
@@ -23620,7 +23620,7 @@
    "id": "sur-son-trente-et-un",
    "type": "expression",
    "level": "B2",
-   "place": 509,
+   "place": 548,
    "term": "être sur son trente-et-un",
    "en": [
     "to be dressed to the nines"
@@ -23933,7 +23933,7 @@
    "id": "il-ne-faut-pas-pousser",
    "type": "expression",
    "level": "B2",
-   "place": 525,
+   "place": 564,
    "term": "il ne faut pas pousser (mémé dans les orties)",
    "en": [
     "let's not push it, that's going too far"
@@ -23994,7 +23994,7 @@
    "id": "ne-pas-etre-sorti-de-l-auberge",
    "type": "expression",
    "level": "B2",
-   "place": 392,
+   "place": 436,
    "term": "ne pas être sorti de l'auberge",
    "en": [
     "not to be out of the woods yet"
@@ -24217,7 +24217,7 @@
    "id": "au-pied-de-la-lettre",
    "type": "expression",
    "level": "B2",
-   "place": 280,
+   "place": 297,
    "term": "prendre (qqch) au pied de la lettre",
    "en": [
     "to take (something) literally"
@@ -24241,7 +24241,7 @@
    "id": "mettre-les-points-sur-les-i",
    "type": "expression",
    "level": "B2",
-   "place": 377,
+   "place": 420,
    "term": "mettre les points sur les i",
    "en": [
     "to make things perfectly clear"
@@ -24301,7 +24301,7 @@
    "id": "ne-pas-se-faire-prier",
    "type": "expression",
    "level": "B2",
-   "place": 598,
+   "place": 627,
    "term": "ne pas se faire prier",
    "en": [
     "not to need to be asked twice"
@@ -24493,7 +24493,7 @@
    "id": "bien-sur",
    "type": "expression",
    "level": "A1",
-   "place": 92,
+   "place": 89,
    "rank": 55,
    "term": "bien sûr",
    "en": [
@@ -24800,7 +24800,7 @@
    "id": "a-l-inverse",
    "type": "connector",
    "level": "B2",
-   "place": 228,
+   "place": 232,
    "term": "à l'inverse",
    "en": [
     "conversely, by contrast"
@@ -26254,7 +26254,7 @@
    "id": "compte-tenu-de",
    "type": "connector",
    "level": "B2",
-   "place": 256,
+   "place": 267,
    "term": "compte tenu de",
    "en": [
     "given, in view of, taking into account"
@@ -26329,7 +26329,7 @@
    "id": "aller-infinitif",
    "type": "construction",
    "level": "A1",
-   "place": 87,
+   "place": 85,
    "term": "aller + infinitif",
    "en": [
     "to be going to (do)"
@@ -27351,7 +27351,7 @@
    "id": "au-point-de",
    "type": "connector",
    "level": "B2",
-   "place": 231,
+   "place": 236,
    "term": "au point de + infinitif",
    "en": [
     "to the point of, so much that"
@@ -28128,7 +28128,7 @@
    "id": "il-fait-froid",
    "type": "expression",
    "level": "A1",
-   "place": 93,
+   "place": 90,
    "term": "il fait froid",
    "en": [
     "it's cold (the weather)"
@@ -28436,7 +28436,7 @@
    "id": "rien-ne-sert-de",
    "type": "construction",
    "level": "B2",
-   "place": 223,
+   "place": 225,
    "term": "rien ne sert de + infinitif",
    "en": [
     "there's no point (doing), it's no use (doing)"
@@ -28480,7 +28480,7 @@
    "id": "partir-a-point",
    "type": "expression",
    "level": "B2",
-   "place": 840,
+   "place": 844,
    "term": "partir à point",
    "en": [
     "to set off in good time"
@@ -29011,7 +29011,7 @@
    "id": "aux-depens-de",
    "type": "construction",
    "level": "B2",
-   "place": 427,
+   "place": 469,
    "term": "aux dépens de",
    "en": [
     "at the expense of"
@@ -29068,7 +29068,7 @@
    "id": "sans-mentir",
    "type": "expression",
    "level": "B2",
-   "place": 575,
+   "place": 608,
    "term": "sans mentir",
    "en": [
     "honestly, no word of a lie"
@@ -29129,7 +29129,7 @@
    "id": "honteux-et-confus",
    "type": "expression",
    "level": "B2",
-   "place": 535,
+   "place": 573,
    "term": "honteux et confus",
    "en": [
     "sheepish, ashamed and embarrassed"
@@ -29155,7 +29155,7 @@
    "id": "des-l-aube",
    "type": "expression",
    "level": "B2",
-   "place": 579,
+   "place": 611,
    "term": "dès l'aube",
    "en": [
     "at first light, at dawn"
@@ -29183,7 +29183,7 @@
    "id": "au-loin",
    "type": "expression",
    "level": "B2",
-   "place": 257,
+   "place": 268,
    "term": "au loin",
    "en": [
     "in the distance, far off"
@@ -29208,7 +29208,7 @@
    "id": "en-fleur",
    "type": "expression",
    "level": "B2",
-   "place": 578,
+   "place": 610,
    "term": "en fleur",
    "en": [
     "in bloom, in flower"
@@ -29295,7 +29295,7 @@
    "id": "au-plus-haut-point",
    "type": "expression",
    "level": "B2",
-   "place": 468,
+   "place": 509,
    "term": "au plus haut point",
    "en": [
     "extremely, in the highest degree"
@@ -29352,7 +29352,7 @@
    "id": "avoir-soin-de",
    "type": "expression",
    "level": "B2",
-   "place": 656,
+   "place": 678,
    "term": "avoir soin (de)",
    "en": [
     "to take care (to)",
@@ -29382,7 +29382,7 @@
    "id": "le-meilleur-des-mondes",
    "type": "expression",
    "level": "B2",
-   "place": 839,
+   "place": 843,
    "term": "le meilleur des mondes (possibles)",
    "en": [
     "the best of all possible worlds"
@@ -29402,7 +29402,7 @@
    "id": "cultiver-notre-jardin",
    "type": "expression",
    "level": "B2",
-   "place": 875,
+   "place": 878,
    "term": "il faut cultiver notre jardin",
    "en": [
     "we must tend our own garden",
@@ -29432,7 +29432,7 @@
    "id": "a-la-verite",
    "type": "expression",
    "level": "B2",
-   "place": 854,
+   "place": 858,
    "term": "à la vérité",
    "en": [
     "to tell the truth",
@@ -29465,7 +29465,7 @@
    "id": "a-grands-coups-de",
    "type": "construction",
    "level": "B2",
-   "place": 714,
+   "place": 728,
    "term": "à grands coups de",
    "en": [
     "with great blows of",
@@ -29493,7 +29493,7 @@
    "id": "pour-l-amour-de",
    "type": "construction",
    "level": "B2",
-   "place": 474,
+   "place": 515,
    "term": "pour l'amour de",
    "en": [
     "for the love of, for the sake of"
@@ -29602,7 +29602,7 @@
    "id": "porter-atteinte-a",
    "type": "construction",
    "level": "B2",
-   "place": 352,
+   "place": 390,
    "term": "porter atteinte à",
    "en": [
     "to undermine",
@@ -29630,7 +29630,7 @@
    "id": "en-conformite-avec",
    "type": "construction",
    "level": "B2",
-   "place": 621,
+   "place": 647,
    "term": "en conformité avec",
    "en": [
     "in accordance with, in line with"
@@ -30081,7 +30081,7 @@
    "id": "a-quelle-heure",
    "type": "expression",
    "level": "A1",
-   "place": 80,
+   "place": 79,
    "rank": 57,
    "term": "à quelle heure ?",
    "en": [
@@ -30461,7 +30461,7 @@
    "id": "tenir-a-coeur",
    "type": "expression",
    "level": "B2",
-   "place": 246,
+   "place": 255,
    "term": "tenir à cœur (à qqn)",
    "en": [
     "to matter a lot (to someone)"
@@ -30986,7 +30986,7 @@
    "id": "sous-pretexte-que",
    "type": "connector",
    "level": "B2",
-   "place": 248,
+   "place": 257,
    "term": "sous prétexte que",
    "en": [
     "on the pretext that, claiming that"
@@ -31129,7 +31129,7 @@
    "id": "dans-le-cas-ou",
    "type": "connector",
    "level": "B2",
-   "place": 229,
+   "place": 233,
    "term": "dans le cas où + conditionnel",
    "en": [
     "in the event that, if"
@@ -32430,7 +32430,7 @@
    "id": "a-contrecoeur",
    "type": "expression",
    "level": "B2",
-   "place": 363,
+   "place": 403,
    "term": "à contrecœur",
    "en": [
     "reluctantly, grudgingly"
@@ -33247,7 +33247,7 @@
    "id": "faire-l-autruche",
    "type": "expression",
    "level": "B2",
-   "place": 822,
+   "place": 827,
    "term": "faire l'autruche",
    "en": [
     "to bury one's head in the sand"
@@ -33275,7 +33275,7 @@
    "id": "un-mal-de-chien",
    "type": "expression",
    "level": "B2",
-   "place": 466,
+   "place": 507,
    "term": "un mal de chien",
    "en": [
     "a terrible time (doing something)",
@@ -33308,7 +33308,7 @@
    "id": "le-mouton-noir",
    "type": "expression",
    "level": "B2",
-   "place": 577,
+   "place": 609,
    "term": "le mouton noir",
    "en": [
     "the black sheep"
@@ -33333,7 +33333,7 @@
    "id": "un-travail-de-fourmi",
    "type": "expression",
    "level": "B2",
-   "place": 872,
+   "place": 875,
    "term": "un travail de fourmi",
    "en": [
     "painstaking work"
@@ -33492,7 +33492,7 @@
    "id": "la-cerise-sur-le-gateau",
    "type": "expression",
    "level": "B2",
-   "place": 524,
+   "place": 563,
    "term": "la cerise sur le gâteau",
    "en": [
     "the icing on the cake"
@@ -33521,7 +33521,7 @@
    "id": "pour-une-bouchee-de-pain",
    "type": "expression",
    "level": "B2",
-   "place": 590,
+   "place": 619,
    "term": "pour une bouchée de pain",
    "en": [
     "for a song, for next to nothing"
@@ -33583,7 +33583,7 @@
    "id": "pas-de-la-tarte",
    "type": "expression",
    "level": "B2",
-   "place": 554,
+   "place": 590,
    "term": "ce n'est pas de la tarte",
    "en": [
     "it's no picnic, it's not easy"
@@ -33616,7 +33616,7 @@
    "id": "avoir-la-banane",
    "type": "expression",
    "level": "B2",
-   "place": 542,
+   "place": 580,
    "term": "avoir la banane",
    "en": [
     "to be all smiles, to be beaming"
@@ -33963,7 +33963,7 @@
    "id": "la-tete-sur-les-epaules",
    "type": "expression",
    "level": "B2",
-   "place": 620,
+   "place": 646,
    "term": "avoir la tête sur les épaules",
    "en": [
     "to have one's head screwed on, to be level-headed"
@@ -33993,7 +33993,7 @@
    "id": "tire-par-les-cheveux",
    "type": "expression",
    "level": "B2",
-   "place": 426,
+   "place": 468,
    "term": "tiré par les cheveux",
    "en": [
     "far-fetched"
@@ -34021,7 +34021,7 @@
    "id": "s-arracher-les-cheveux",
    "type": "expression",
    "level": "B2",
-   "place": 564,
+   "place": 599,
    "term": "s'arracher les cheveux",
    "en": [
     "to tear one's hair out"
@@ -34048,7 +34048,7 @@
    "id": "cheveux-blancs",
    "type": "expression",
    "level": "B2",
-   "place": 817,
+   "place": 822,
    "term": "se faire des cheveux blancs",
    "en": [
     "to worry oneself sick"
@@ -34078,7 +34078,7 @@
    "id": "sur-le-bout-des-doigts",
    "type": "expression",
    "level": "B2",
-   "place": 450,
+   "place": 492,
    "term": "connaître (qqch) sur le bout des doigts",
    "en": [
     "to know (something) inside out"
@@ -34110,7 +34110,7 @@
    "id": "mon-petit-doigt",
    "type": "expression",
    "level": "B2",
-   "place": 638,
+   "place": 663,
    "term": "mon petit doigt m'a dit",
    "en": [
     "a little bird told me"
@@ -34139,7 +34139,7 @@
    "id": "se-serrer-les-coudes",
    "type": "expression",
    "level": "B2",
-   "place": 536,
+   "place": 574,
    "term": "se serrer les coudes",
    "en": [
     "to stick together, to pull together"
@@ -34169,7 +34169,7 @@
    "id": "les-pieds-sur-terre",
    "type": "expression",
    "level": "B2",
-   "place": 271,
+   "place": 286,
    "term": "avoir les pieds sur terre",
    "en": [
     "to have one's feet on the ground, to be down-to-earth"
@@ -34200,7 +34200,7 @@
    "id": "fermer-les-yeux-sur",
    "type": "expression",
    "level": "B2",
-   "place": 476,
+   "place": 517,
    "term": "fermer les yeux sur (qqch)",
    "en": [
     "to turn a blind eye to (something)"
@@ -34226,7 +34226,7 @@
    "id": "taper-dans-l-oeil",
    "type": "expression",
    "level": "B2",
-   "place": 573,
+   "place": 606,
    "term": "taper dans l'œil (à qqn)",
    "en": [
     "to catch (someone's) eye, to take (someone's) fancy"
@@ -34262,7 +34262,7 @@
    "id": "l-estomac-dans-les-talons",
    "type": "expression",
    "level": "B2",
-   "place": 729,
+   "place": 741,
    "term": "avoir l'estomac dans les talons",
    "en": [
     "to be starving"
@@ -34292,7 +34292,7 @@
    "id": "en-chair-et-en-os",
    "type": "expression",
    "level": "B2",
-   "place": 555,
+   "place": 591,
    "term": "en chair et en os",
    "en": [
     "in the flesh"
@@ -34318,7 +34318,7 @@
    "id": "dans-la-peau-de",
    "type": "expression",
    "level": "B2",
-   "place": 465,
+   "place": 506,
    "term": "se mettre dans la peau (de qqn)",
    "en": [
     "to put oneself in (someone's) shoes",
@@ -34346,7 +34346,7 @@
    "id": "dormir-sur-ses-deux-oreilles",
    "type": "expression",
    "level": "B2",
-   "place": 593,
+   "place": 622,
    "term": "dormir sur ses deux oreilles",
    "en": [
     "to sleep soundly",
@@ -34378,7 +34378,7 @@
    "id": "faire-la-sourde-oreille",
    "type": "expression",
    "level": "B2",
-   "place": 611,
+   "place": 638,
    "term": "faire la sourde oreille",
    "en": [
     "to turn a deaf ear"
@@ -34407,7 +34407,7 @@
    "id": "la-langue-bien-pendue",
    "type": "expression",
    "level": "B2",
-   "place": 885,
+   "place": 887,
    "term": "avoir la langue bien pendue",
    "en": [
     "to have the gift of the gab"
@@ -34437,7 +34437,7 @@
    "id": "tenir-sa-langue",
    "type": "expression",
    "level": "B2",
-   "place": 506,
+   "place": 545,
    "term": "tenir sa langue",
    "en": [
     "to hold one's tongue",
@@ -34467,7 +34467,7 @@
    "id": "ne-pas-macher-ses-mots",
    "type": "expression",
    "level": "B2",
-   "place": 629,
+   "place": 655,
    "term": "ne pas mâcher ses mots",
    "en": [
     "not to mince one's words"
@@ -34497,7 +34497,7 @@
    "id": "sept-fois-sa-langue",
    "type": "expression",
    "level": "B2",
-   "place": 777,
+   "place": 785,
    "term": "tourner sept fois sa langue dans sa bouche",
    "en": [
     "to think before one speaks"
@@ -34528,7 +34528,7 @@
    "id": "courage-a-deux-mains",
    "type": "expression",
    "level": "B2",
-   "place": 402,
+   "place": 445,
    "term": "prendre son courage à deux mains",
    "en": [
     "to pluck up one's courage"
@@ -34567,7 +34567,7 @@
    "id": "la-gorge-serree",
    "type": "expression",
    "level": "B2",
-   "place": 676,
+   "place": 696,
    "term": "avoir la gorge serrée",
    "en": [
     "to have a lump in one's throat"
@@ -34602,7 +34602,7 @@
    "id": "avoir-le-coeur-gros",
    "type": "expression",
    "level": "B2",
-   "place": 704,
+   "place": 718,
    "term": "avoir le cœur gros",
    "en": [
     "to have a heavy heart"
@@ -34723,7 +34723,7 @@
    "id": "faire-la-baboune",
    "type": "expression",
    "level": "B2",
-   "place": 751,
+   "place": 760,
    "term": "faire la baboune",
    "en": [
     "to sulk"
@@ -34852,7 +34852,7 @@
    "id": "huile-sur-le-feu",
    "type": "expression",
    "level": "B2",
-   "place": 364,
+   "place": 404,
    "term": "jeter de l'huile sur le feu",
    "en": [
     "to add fuel to the fire"
@@ -34883,7 +34883,7 @@
    "id": "tomber-a-l-eau",
    "type": "expression",
    "level": "B2",
-   "place": 320,
+   "place": 349,
    "term": "tomber à l'eau",
    "en": [
     "to fall through (of a plan)",
@@ -34911,7 +34911,7 @@
    "id": "jouer-avec-le-feu",
    "type": "expression",
    "level": "B2",
-   "place": 531,
+   "place": 569,
    "term": "jouer avec le feu",
    "en": [
     "to play with fire"
@@ -34935,7 +34935,7 @@
    "id": "mettre-sa-main-au-feu",
    "type": "expression",
    "level": "B2",
-   "place": 689,
+   "place": 706,
    "term": "mettre sa main au feu (que…)",
    "en": [
     "to stake one's life on it (that…), to swear to it"
@@ -34963,7 +34963,7 @@
    "id": "il-n-y-a-pas-le-feu",
    "type": "expression",
    "level": "B2",
-   "place": 406,
+   "place": 449,
    "term": "il n'y a pas le feu",
    "en": [
     "there's no rush, what's the hurry?"
@@ -35318,7 +35318,7 @@
    "id": "se-mettre-en-quatre",
    "type": "expression",
    "level": "B2",
-   "place": 627,
+   "place": 653,
    "term": "se mettre en quatre (pour qqn)",
    "en": [
     "to bend over backwards (for someone)"
@@ -35348,7 +35348,7 @@
    "id": "deux-temps-trois-mouvements",
    "type": "expression",
    "level": "B2",
-   "place": 594,
+   "place": 623,
    "term": "en deux temps, trois mouvements",
    "en": [
     "in no time, in a flash"
@@ -35386,7 +35386,7 @@
    "id": "mener-en-bateau",
    "type": "expression",
    "level": "B2",
-   "place": 771,
+   "place": 779,
    "term": "mener (qqn) en bateau",
    "en": [
     "to lead (someone) up the garden path, to string (someone) along"
@@ -35417,7 +35417,7 @@
    "id": "la-main-dans-le-sac",
    "type": "expression",
    "level": "B2",
-   "place": 526,
+   "place": 565,
    "term": "prendre (qqn) la main dans le sac",
    "en": [
     "to catch (someone) red-handed"
@@ -35443,7 +35443,7 @@
    "id": "une-autre-paire-de-manches",
    "type": "expression",
    "level": "B2",
-   "place": 549,
+   "place": 586,
    "term": "c'est une autre paire de manches",
    "en": [
     "that's another kettle of fish, that's a different matter"
@@ -35476,7 +35476,7 @@
    "id": "dans-de-beaux-draps",
    "type": "expression",
    "level": "B2",
-   "place": 752,
+   "place": 761,
    "term": "être dans de beaux draps",
    "en": [
     "to be in a fine mess"
@@ -35511,7 +35511,7 @@
    "id": "retrousser-ses-manches",
    "type": "expression",
    "level": "B2",
-   "place": 485,
+   "place": 526,
    "term": "retrousser ses manches",
    "en": [
     "to roll up one's sleeves"
@@ -35542,7 +35542,7 @@
    "id": "l-argent-par-les-fenetres",
    "type": "expression",
    "level": "B2",
-   "place": 422,
+   "place": 464,
    "term": "jeter l'argent par les fenêtres",
    "en": [
     "to throw money down the drain"
@@ -35573,7 +35573,7 @@
    "id": "joindre-les-deux-bouts",
    "type": "expression",
    "level": "B2",
-   "place": 310,
+   "place": 336,
    "term": "joindre les deux bouts",
    "en": [
     "to make ends meet"
@@ -35603,7 +35603,7 @@
    "id": "ne-tient-pas-debout",
    "type": "expression",
    "level": "B2",
-   "place": 307,
+   "place": 333,
    "term": "ne pas tenir debout",
    "en": [
     "not to hold water, to make no sense"
@@ -35632,7 +35632,7 @@
    "id": "mettre-les-voiles",
    "type": "expression",
    "level": "B2",
-   "place": 828,
+   "place": 833,
    "term": "mettre les voiles",
    "en": [
     "to head off, to clear off"
@@ -35662,7 +35662,7 @@
    "id": "peter-les-plombs",
    "type": "expression",
    "level": "B2",
-   "place": 387,
+   "place": 431,
    "term": "péter les plombs",
    "en": [
     "to blow a fuse, to lose it"
@@ -35736,7 +35736,7 @@
    "id": "au-bout-du-rouleau",
    "type": "expression",
    "level": "B2",
-   "place": 419,
+   "place": 461,
    "term": "être au bout du rouleau",
    "en": [
     "to be at the end of one's tether, to be exhausted"
@@ -35772,7 +35772,7 @@
    "id": "faire-un-bide",
    "type": "expression",
    "level": "B2",
-   "place": 820,
+   "place": 825,
    "term": "faire un bide",
    "en": [
     "to flop, to be a flop"
@@ -35814,7 +35814,7 @@
    "id": "le-monde-a-l-envers",
    "type": "expression",
    "level": "B2",
-   "place": 437,
+   "place": 479,
    "term": "c'est le monde à l'envers",
    "en": [
     "it's a topsy-turvy world",
@@ -35842,7 +35842,7 @@
    "id": "poser-une-colle",
    "type": "expression",
    "level": "B2",
-   "place": 806,
+   "place": 812,
    "term": "poser une colle (à qqn)",
    "en": [
     "to stump (someone)"
@@ -35870,7 +35870,7 @@
    "id": "avoir-mal-aux-cheveux",
    "type": "expression",
    "level": "B2",
-   "place": 784,
+   "place": 792,
    "term": "avoir mal aux cheveux",
    "en": [
     "to have a hangover"
@@ -36522,7 +36522,7 @@
    "id": "ne-pas-etre-sorti-du-bois",
    "type": "expression",
    "level": "B2",
-   "place": 351,
+   "place": 389,
    "term": "ne pas être sorti du bois",
    "en": [
     "not to be out of the woods yet"
@@ -36564,7 +36564,7 @@
    "id": "cogner-des-clous",
    "type": "expression",
    "level": "B2",
-   "place": 734,
+   "place": 745,
    "term": "cogner des clous",
    "en": [
     "to nod off"
@@ -36608,7 +36608,7 @@
    "id": "piquer-du-nez",
    "type": "expression",
    "level": "B2",
-   "place": 679,
+   "place": 698,
    "term": "piquer du nez",
    "en": [
     "to nod off"
@@ -36654,7 +36654,7 @@
    "id": "avoir-le-motton",
    "type": "expression",
    "level": "B2",
-   "place": 678,
+   "place": 697,
    "term": "avoir le motton",
    "en": [
     "to have a lump in one's throat"
@@ -36695,7 +36695,7 @@
    "id": "tirer-la-pipe",
    "type": "expression",
    "level": "B2",
-   "place": 382,
+   "place": 426,
    "term": "tirer la pipe (à qqn)",
    "en": [
     "to tease (someone), to pull (someone's) leg"
@@ -36738,7 +36738,7 @@
    "id": "etre-sur-le-gros-nerf",
    "type": "expression",
    "level": "B2",
-   "place": 513,
+   "place": 552,
    "term": "être sur le gros nerf",
    "en": [
     "to be really on edge, to be wound up"
@@ -36779,7 +36779,7 @@
    "id": "lacher-son-fou",
    "type": "expression",
    "level": "B2",
-   "place": 467,
+   "place": 508,
    "term": "lâcher son fou",
    "en": [
     "to let loose, to let one's hair down"
@@ -36820,7 +36820,7 @@
    "id": "s-eclater",
    "type": "expression",
    "level": "B2",
-   "place": 457,
+   "place": 498,
    "term": "s'éclater",
    "en": [
     "to have a great time, to have a blast"
@@ -36909,7 +36909,7 @@
    "id": "peter-une-coche",
    "type": "expression",
    "level": "B2",
-   "place": 360,
+   "place": 399,
    "term": "péter une coche",
    "en": [
     "to blow a fuse, to lose it"
@@ -36965,7 +36965,7 @@
    "id": "prendre-une-brosse",
    "type": "expression",
    "level": "B2",
-   "place": 763,
+   "place": 772,
    "term": "prendre une brosse",
    "en": [
     "to get drunk, to go on a bender"
@@ -37006,7 +37006,7 @@
    "id": "tourner-les-coins-ronds",
    "type": "expression",
    "level": "B2",
-   "place": 863,
+   "place": 867,
    "term": "tourner les coins ronds",
    "en": [
     "to cut corners"
@@ -37091,7 +37091,7 @@
    "id": "en-criant-ciseau",
    "type": "expression",
    "level": "B2",
-   "place": 595,
+   "place": 624,
    "term": "en criant ciseau",
    "en": [
     "in no time, in a flash"
@@ -37910,7 +37910,7 @@
    "id": "qui-vivra-verra",
    "type": "expression",
    "level": "B2",
-   "place": 811,
+   "place": 817,
    "term": "qui vivra verra",
    "en": [
     "time will tell"
@@ -37940,7 +37940,7 @@
    "id": "l-habit-ne-fait-pas-le-moine",
    "type": "expression",
    "level": "B2",
-   "place": 756,
+   "place": 765,
    "term": "l'habit ne fait pas le moine",
    "en": [
     "you can't judge a book by its cover"
@@ -37969,7 +37969,7 @@
    "id": "loin-des-yeux",
    "type": "expression",
    "level": "B2",
-   "place": 670,
+   "place": 690,
    "term": "loin des yeux, loin du cœur",
    "en": [
     "out of sight, out of mind"
@@ -37990,7 +37990,7 @@
    "id": "pas-de-fumee-sans-feu",
    "type": "expression",
    "level": "B2",
-   "place": 829,
+   "place": 834,
    "term": "il n'y a pas de fumée sans feu",
    "en": [
     "there's no smoke without fire"
@@ -38017,7 +38017,7 @@
    "id": "en-forgeant",
    "type": "expression",
    "level": "B2",
-   "place": 772,
+   "place": 780,
    "term": "c'est en forgeant qu'on devient forgeron",
    "en": [
     "practice makes perfect"
@@ -38047,7 +38047,7 @@
    "id": "qui-se-ressemble-s-assemble",
    "type": "expression",
    "level": "B2",
-   "place": 878,
+   "place": 880,
    "term": "qui se ressemble s'assemble",
    "en": [
     "birds of a feather flock together"
@@ -38072,7 +38072,7 @@
    "id": "la-nuit-porte-conseil",
    "type": "expression",
    "level": "B2",
-   "place": 705,
+   "place": 719,
    "term": "la nuit porte conseil",
    "en": [
     "sleep on it"
@@ -38133,7 +38133,7 @@
    "id": "l-appetit-vient-en-mangeant",
    "type": "expression",
    "level": "B2",
-   "place": 859,
+   "place": 863,
    "term": "l'appétit vient en mangeant",
    "en": [
     "the more you have, the more you want"
@@ -38159,7 +38159,7 @@
    "id": "rira-bien-qui-rira-le-dernier",
    "type": "expression",
    "level": "B2",
-   "place": 891,
+   "place": 893,
    "term": "rira bien qui rira le dernier",
    "en": [
     "he who laughs last laughs longest"
@@ -38187,7 +38187,7 @@
    "id": "des-gouts-et-des-couleurs",
    "type": "expression",
    "level": "B2",
-   "place": 740,
+   "place": 750,
    "term": "des goûts et des couleurs, on ne discute pas",
    "en": [
     "there's no accounting for taste"
@@ -38221,7 +38221,7 @@
    "id": "ce-n-est-pas-demain-la-veille",
    "type": "expression",
    "level": "B2",
-   "place": 480,
+   "place": 521,
    "term": "ce n'est pas demain la veille",
    "en": [
     "that's not going to happen any time soon"
@@ -38249,7 +38249,7 @@
    "id": "le-jeu-n-en-vaut-pas-la-chandelle",
    "type": "expression",
    "level": "B2",
-   "place": 799,
+   "place": 805,
    "term": "le jeu n'en vaut pas la chandelle",
    "en": [
     "it's not worth it",
@@ -39215,7 +39215,7 @@
    "id": "chialer",
    "type": "word",
    "level": "B2",
-   "place": 458,
+   "place": 499,
    "term": "chialer",
    "pos": "verbe",
    "register": "familier",
@@ -39370,7 +39370,7 @@
    "id": "qc-bebelle",
    "type": "word",
    "level": "B2",
-   "place": 821,
+   "place": 826,
    "term": "bébelle",
    "pos": "nom",
    "gender": "f",
@@ -39492,7 +39492,7 @@
    "id": "congere",
    "type": "word",
    "level": "B2",
-   "place": 748,
+   "place": 757,
    "term": "congère",
    "en": [
     "snowdrift"
@@ -39520,7 +39520,7 @@
    "id": "qc-sloche",
    "type": "word",
    "level": "B2",
-   "place": 814,
+   "place": 344,
    "term": "sloche",
    "pos": "nom",
    "gender": "f",
@@ -39558,7 +39558,7 @@
    "id": "neige-fondue",
    "type": "word",
    "level": "B2",
-   "place": 791,
+   "place": 343,
    "term": "neige fondue",
    "en": [
     "slush",
@@ -39685,7 +39685,7 @@
    "id": "qc-cretons",
    "type": "word",
    "level": "B2",
-   "place": 725,
+   "place": 737,
    "term": "cretons",
    "pos": "nom",
    "gender": "mpl",
@@ -39713,7 +39713,7 @@
    "id": "rillettes",
    "type": "word",
    "level": "B2",
-   "place": 736,
+   "place": 747,
    "term": "rillettes",
    "en": [
     "rillettes (potted shredded pork)"
@@ -39767,7 +39767,7 @@
    "id": "et-demie",
    "type": "expression",
    "level": "A1",
-   "place": 97,
+   "place": 96,
    "term": "et demie",
    "en": [
     "half past",
@@ -42336,7 +42336,7 @@
    "id": "s-obstiner-a",
    "type": "construction",
    "level": "B2",
-   "place": 367,
+   "place": 408,
    "term": "s'obstiner à + infinitif",
    "en": [
     "to persist in (doing), to insist on (doing), to keep on (doing)"
@@ -42487,7 +42487,7 @@
    "id": "avoir-vite-fait-de",
    "type": "construction",
    "level": "B2",
-   "place": 344,
+   "place": 380,
    "term": "avoir vite fait de + infinitif",
    "en": [
     "to (do) in no time, to be quick to"
@@ -42525,7 +42525,7 @@
    "id": "etre-loin-de",
    "type": "construction",
    "level": "B2",
-   "place": 251,
+   "place": 261,
    "term": "être loin de + infinitif",
    "en": [
     "to be far from (doing), to be nowhere near (doing)"
@@ -42842,7 +42842,7 @@
    "id": "vivement",
    "type": "construction",
    "level": "B2",
-   "place": 232,
+   "place": 237,
    "term": "vivement + nom / que + subjonctif",
    "en": [
     "I can't wait for, roll on"
@@ -42880,7 +42880,7 @@
    "id": "c-est-a-se-demander-si",
    "type": "construction",
    "level": "B2",
-   "place": 305,
+   "place": 329,
    "term": "c'est à se demander si",
    "en": [
     "it makes you wonder if"
@@ -43052,7 +43052,7 @@
    "id": "le-temps-de",
    "type": "construction",
    "level": "B2",
-   "place": 236,
+   "place": 242,
    "term": "le temps de + infinitif / que + subjonctif",
    "en": [
     "just long enough to",
@@ -43302,7 +43302,7 @@
    "id": "ce-n-est-pas-que",
    "type": "construction",
    "level": "B2",
-   "place": 221,
+   "place": 223,
    "term": "ce n'est pas que + subjonctif",
    "en": [
     "it's not that"
@@ -43333,7 +43333,7 @@
    "id": "il-fait-bon",
    "type": "construction",
    "level": "B2",
-   "place": 521,
+   "place": 560,
    "term": "il fait bon + infinitif",
    "en": [
     "it's nice to, it's pleasant to"
@@ -43397,7 +43397,7 @@
    "id": "tant-qu-a",
    "type": "construction",
    "level": "B2",
-   "place": 322,
+   "place": 352,
    "term": "tant qu'à + infinitif",
    "en": [
     "if one is going to (do) anyway, while one is at it"
@@ -43439,7 +43439,7 @@
    "id": "avoir-tout-pour",
    "type": "construction",
    "level": "B2",
-   "place": 328,
+   "place": 359,
    "term": "avoir tout pour + infinitif",
    "en": [
     "to have everything one needs to"
@@ -43473,7 +43473,7 @@
    "id": "avoir-le-don-de",
    "type": "construction",
    "level": "B2",
-   "place": 296,
+   "place": 319,
    "term": "avoir le don de + infinitif",
    "en": [
     "to have a gift for (doing), to have a knack for (doing)"
@@ -43510,7 +43510,7 @@
    "id": "il-y-a-moyen-de",
    "type": "construction",
    "level": "B2",
-   "place": 224,
+   "place": 226,
    "term": "il y a moyen de + infinitif",
    "en": [
     "there's a way to, it's possible to"
@@ -43542,7 +43542,7 @@
    "id": "que-ou-non",
    "type": "construction",
    "level": "B2",
-   "place": 247,
+   "place": 256,
    "term": "que + subjonctif + ou non",
    "en": [
     "whether… or not"
@@ -43570,7 +43570,7 @@
    "id": "etre-a-deux-doigts-de",
    "type": "construction",
    "level": "B2",
-   "place": 281,
+   "place": 299,
    "term": "être à deux doigts de + infinitif",
    "en": [
     "to be this close to (doing), to come very close to (doing)"
@@ -43613,7 +43613,7 @@
    "id": "etre-en-droit-de",
    "type": "construction",
    "level": "B2",
-   "place": 218,
+   "place": 219,
    "term": "être en droit de + infinitif",
    "en": [
     "to be entitled to, to have every right to"
@@ -46263,7 +46263,7 @@
    "id": "meme-longueur-d-onde",
    "type": "expression",
    "level": "B2",
-   "place": 331,
+   "place": 364,
    "term": "être sur la même longueur d'onde",
    "en": [
     "to be on the same wavelength"
@@ -46290,7 +46290,7 @@
    "id": "s-en-mordre-les-doigts",
    "type": "expression",
    "level": "B2",
-   "place": 603,
+   "place": 632,
    "term": "s'en mordre les doigts",
    "en": [
     "to regret it bitterly"
@@ -46324,7 +46324,7 @@
    "id": "a-cote-de-la-plaque",
    "type": "expression",
    "level": "B2",
-   "place": 596,
+   "place": 625,
    "term": "être à côté de la plaque",
    "en": [
     "to be wide of the mark, to have got it all wrong"
@@ -46647,7 +46647,7 @@
    "id": "je-ne-sais-pas",
    "type": "expression",
    "level": "A1",
-   "place": 74,
+   "place": 75,
    "term": "je ne sais pas",
    "en": [
     "I don't know"
@@ -46771,7 +46771,7 @@
    "id": "bonne-soiree",
    "type": "expression",
    "level": "A1",
-   "place": 85,
+   "place": 83,
    "term": "bonne soirée !",
    "en": [
     "have a good evening!, have a nice evening!"
@@ -48059,7 +48059,7 @@
    "id": "etre-dans-le-champ",
    "type": "expression",
    "level": "B2",
-   "place": 562,
+   "place": 597,
    "term": "être dans le champ",
    "en": [
     "to be completely wrong, to be way off"
@@ -48511,7 +48511,7 @@
    "id": "et-toi",
    "type": "expression",
    "level": "A1",
-   "place": 82,
+   "place": 81,
    "term": "et toi ? / et vous ?",
    "en": [
     "and you?, how about you?"
@@ -48603,7 +48603,7 @@
    "id": "ou-sont-les-toilettes",
    "type": "expression",
    "level": "A1",
-   "place": 68,
+   "place": 53,
    "term": "où sont les toilettes ?",
    "en": [
     "where are the toilets?, where's the bathroom?"
@@ -48836,7 +48836,7 @@
    "id": "vous-pouvez-m-aider",
    "type": "expression",
    "level": "A1",
-   "place": 90,
+   "place": 62,
    "term": "vous pouvez m'aider ? / tu peux m'aider ?",
    "en": [
     "can you help me?"
@@ -49514,7 +49514,7 @@
    "id": "qc-coquerelle",
    "type": "word",
    "level": "B2",
-   "place": 663,
+   "place": 684,
    "term": "coquerelle",
    "pos": "nom",
    "gender": "f",
@@ -49549,7 +49549,7 @@
    "id": "qc-mouche-a-feu",
    "type": "word",
    "level": "B2",
-   "place": 880,
+   "place": 882,
    "term": "mouche à feu",
    "pos": "nom",
    "gender": "f",
@@ -49668,7 +49668,7 @@
    "id": "qc-televersement",
    "type": "word",
    "level": "B2",
-   "place": 503,
+   "place": 544,
    "term": "téléversement",
    "pos": "nom",
    "gender": "m",
@@ -49732,7 +49732,7 @@
    "id": "qc-exacto",
    "type": "word",
    "level": "B2",
-   "place": 858,
+   "place": 862,
    "term": "exacto",
    "pos": "nom",
    "gender": "m",
@@ -49764,7 +49764,7 @@
    "id": "qc-croustade",
    "type": "word",
    "level": "B2",
-   "place": 869,
+   "place": 873,
    "term": "croustade",
    "pos": "nom",
    "gender": "f",
@@ -49796,7 +49796,7 @@
    "id": "qc-styromousse",
    "type": "word",
    "level": "B2",
-   "place": 873,
+   "place": 876,
    "term": "styromousse",
    "pos": "nom",
    "gender": "f",
@@ -49951,7 +49951,7 @@
    "id": "qc-avant-plan",
    "type": "word",
    "level": "B2",
-   "place": 472,
+   "place": 513,
    "term": "avant-plan",
    "pos": "nom",
    "gender": "m",
@@ -49985,7 +49985,7 @@
    "id": "qc-tour-du-chapeau",
    "type": "word",
    "level": "B2",
-   "place": 889,
+   "place": 891,
    "term": "tour du chapeau",
    "pos": "nom",
    "gender": "m",
@@ -50156,7 +50156,7 @@
    "id": "qc-chaise-bercante",
    "type": "word",
    "level": "B2",
-   "place": 900,
+   "place": 376,
    "term": "chaise berçante",
    "pos": "nom",
    "gender": "f",
@@ -50574,7 +50574,7 @@
    "id": "qc-jambette",
    "type": "word",
    "level": "B2",
-   "place": 838,
+   "place": 842,
    "term": "jambette",
    "pos": "nom",
    "gender": "f",
@@ -50603,7 +50603,7 @@
    "id": "qc-gossant",
    "type": "word",
    "level": "B2",
-   "place": 586,
+   "place": 617,
    "term": "gossant",
    "pos": "adjectif",
    "register": "familier",
@@ -50723,7 +50723,7 @@
    "id": "qc-les-yeux-plus-grands-que-la-panse",
    "type": "expression",
    "level": "B2",
-   "place": 675,
+   "place": 695,
    "term": "avoir les yeux plus grands que la panse",
    "region": "qc",
    "en": [
@@ -50759,7 +50759,7 @@
    "id": "qc-se-mettre-les-pieds-dans-les-plats",
    "type": "expression",
    "level": "B2",
-   "place": 404,
+   "place": 447,
    "term": "se mettre les pieds dans les plats",
    "register": "familier",
    "region": "qc",
@@ -50844,7 +50844,7 @@
    "id": "qc-casse-comme-un-clou",
    "type": "expression",
    "level": "B2",
-   "place": 818,
+   "place": 823,
    "term": "cassé comme un clou",
    "register": "familier",
    "region": "qc",
@@ -50919,7 +50919,7 @@
    "id": "qc-pogner-les-nerfs",
    "type": "expression",
    "level": "B2",
-   "place": 430,
+   "place": 472,
    "term": "pogner les nerfs",
    "register": "familier",
    "region": "qc",
@@ -50967,7 +50967,7 @@
    "id": "qc-en-arracher",
    "type": "expression",
    "level": "B2",
-   "place": 563,
+   "place": 598,
    "term": "en arracher",
    "register": "familier",
    "region": "qc",
@@ -51109,7 +51109,7 @@
    "id": "fr-station-de-lavage",
    "type": "word",
    "level": "B2",
-   "place": 717,
+   "place": 424,
    "term": "station de lavage",
    "pos": "nom",
    "gender": "f",
@@ -51138,7 +51138,7 @@
    "id": "fr-sopalin",
    "type": "word",
    "level": "B2",
-   "place": 698,
+   "place": 222,
    "term": "sopalin",
    "pos": "nom",
    "gender": "m",
@@ -51226,7 +51226,7 @@
    "id": "fr-faire-la-manche",
    "type": "expression",
    "level": "B2",
-   "place": 711,
+   "place": 725,
    "term": "faire la manche",
    "register": "familier",
    "region": "fr",
@@ -51260,7 +51260,7 @@
    "id": "fr-casser-sa-pipe",
    "type": "expression",
    "level": "B2",
-   "place": 768,
+   "place": 776,
    "term": "casser sa pipe",
    "register": "familier",
    "region": "fr",
@@ -51483,7 +51483,7 @@
    "id": "qc-porte-poussiere",
    "type": "word",
    "level": "B2",
-   "place": 396,
+   "place": 247,
    "term": "porte-poussière",
    "pos": "nom",
    "gender": "m",
@@ -51543,7 +51543,7 @@
    "id": "qc-brassee",
    "type": "word",
    "level": "B2",
-   "place": 644,
+   "place": 350,
    "term": "brassée",
    "pos": "nom",
    "gender": "f",
@@ -51576,7 +51576,7 @@
    "id": "qc-calorifere",
    "type": "word",
    "level": "B2",
-   "place": 674,
+   "place": 694,
    "term": "calorifère",
    "pos": "nom",
    "gender": "m",
@@ -51604,7 +51604,7 @@
    "id": "qc-avertisseur-de-fumee",
    "type": "word",
    "level": "B2",
-   "place": 323,
+   "place": 353,
    "term": "avertisseur de fumée",
    "pos": "nom",
    "gender": "m",
@@ -51635,7 +51635,7 @@
    "id": "detecteur-de-fumee",
    "type": "word",
    "level": "B2",
-   "place": 293,
+   "place": 315,
    "term": "détecteur de fumée",
    "pos": "nom",
    "gender": "m",
@@ -51695,7 +51695,7 @@
    "id": "patere",
    "type": "word",
    "level": "B2",
-   "place": 797,
+   "place": 388,
    "term": "patère",
    "pos": "nom",
    "gender": "f",
@@ -51808,7 +51808,7 @@
    "id": "qc-papier-sable",
    "type": "word",
    "level": "B2",
-   "place": 836,
+   "place": 363,
    "term": "papier sablé",
    "pos": "nom",
    "gender": "m",
@@ -51840,7 +51840,7 @@
    "id": "papier-de-verre",
    "type": "word",
    "level": "B2",
-   "place": 870,
+   "place": 362,
    "term": "papier de verre",
    "pos": "nom",
    "gender": "m",
@@ -52069,7 +52069,7 @@
    "id": "cassonade",
    "type": "word",
    "level": "B2",
-   "place": 498,
+   "place": 539,
    "term": "cassonade",
    "pos": "nom",
    "gender": "f",
@@ -52101,7 +52101,7 @@
    "id": "qc-sucre-a-glacer",
    "type": "word",
    "level": "B2",
-   "place": 688,
+   "place": 331,
    "term": "sucre à glacer",
    "pos": "nom",
    "gender": "m",
@@ -52134,7 +52134,7 @@
    "id": "fr-sucre-glace",
    "type": "word",
    "level": "B2",
-   "place": 652,
+   "place": 330,
    "term": "sucre glace",
    "pos": "nom",
    "gender": "m",
@@ -52167,7 +52167,7 @@
    "id": "sucre-en-poudre",
    "type": "word",
    "level": "B2",
-   "place": 544,
+   "place": 285,
    "term": "sucre en poudre",
    "pos": "nom",
    "gender": "m",
@@ -52191,7 +52191,7 @@
    "id": "qc-cremage",
    "type": "word",
    "level": "B2",
-   "place": 808,
+   "place": 814,
    "term": "crémage",
    "pos": "nom",
    "gender": "m",
@@ -52251,7 +52251,7 @@
    "id": "qc-noix-de-grenoble",
    "type": "word",
    "level": "B2",
-   "place": 788,
+   "place": 796,
    "term": "noix de Grenoble",
    "pos": "nom",
    "gender": "f",
@@ -52279,7 +52279,7 @@
    "id": "qc-jujube",
    "type": "word",
    "level": "B2",
-   "place": 841,
+   "place": 845,
    "term": "jujube",
    "pos": "nom",
    "gender": "m",
@@ -52432,7 +52432,7 @@
    "id": "qc-feves-au-lard",
    "type": "word",
    "level": "B2",
-   "place": 832,
+   "place": 837,
    "term": "fèves au lard",
    "pos": "nom",
    "gender": "fpl",
@@ -52529,7 +52529,7 @@
    "id": "qc-poudre-a-pate",
    "type": "word",
    "level": "B2",
-   "place": 668,
+   "place": 254,
    "term": "poudre à pâte",
    "pos": "nom",
    "gender": "f",
@@ -52557,7 +52557,7 @@
    "id": "levure-chimique",
    "type": "word",
    "level": "B2",
-   "place": 677,
+   "place": 253,
    "term": "levure chimique",
    "pos": "nom",
    "gender": "f",
@@ -52584,7 +52584,7 @@
    "id": "qc-creme-sure",
    "type": "word",
    "level": "B2",
-   "place": 715,
+   "place": 305,
    "term": "crème sure",
    "pos": "nom",
    "gender": "f",
@@ -52791,7 +52791,7 @@
    "id": "qc-feu-sauvage",
    "type": "word",
    "level": "B2",
-   "place": 607,
+   "place": 312,
    "term": "feu sauvage",
    "pos": "nom",
    "gender": "m",
@@ -52822,7 +52822,7 @@
    "id": "bouton-de-fievre",
    "type": "word",
    "level": "B2",
-   "place": 559,
+   "place": 311,
    "term": "bouton de fièvre",
    "pos": "nom",
    "gender": "m",
@@ -52882,7 +52882,7 @@
    "id": "qc-revitalisant",
    "type": "word",
    "level": "B2",
-   "place": 530,
+   "place": 229,
    "term": "revitalisant",
    "pos": "nom",
    "gender": "m",
@@ -52909,7 +52909,7 @@
    "id": "apres-shampoing",
    "type": "word",
    "level": "B2",
-   "place": 504,
+   "place": 228,
    "term": "après-shampoing",
    "pos": "nom",
    "gender": "m",
@@ -52936,7 +52936,7 @@
    "id": "qc-marchette",
    "type": "word",
    "level": "B2",
-   "place": 781,
+   "place": 789,
    "term": "marchette",
    "pos": "nom",
    "gender": "f",
@@ -52968,7 +52968,7 @@
    "id": "qc-prepose-aux-beneficiaires",
    "type": "word",
    "level": "B2",
-   "place": 475,
+   "place": 516,
    "term": "préposé aux bénéficiaires",
    "pos": "nom",
    "gender": "mf",
@@ -53299,7 +53299,7 @@
    "id": "qc-brocher",
    "type": "word",
    "level": "B2",
-   "place": 490,
+   "place": 531,
    "term": "brocher",
    "pos": "verbe",
    "region": "qc",
@@ -53456,7 +53456,7 @@
    "id": "qc-bal-de-finissants",
    "type": "word",
    "level": "B2",
-   "place": 669,
+   "place": 689,
    "term": "bal de finissants",
    "pos": "nom",
    "gender": "m",
@@ -53682,7 +53682,7 @@
    "id": "qc-travailleur-autonome",
    "type": "word",
    "level": "B2",
-   "place": 332,
+   "place": 365,
    "term": "travailleur autonome",
    "pos": "nom",
    "gender": "mf",
@@ -53724,7 +53724,7 @@
    "id": "travailleur-independant",
    "type": "word",
    "level": "B2",
-   "place": 273,
+   "place": 288,
    "term": "travailleur indépendant",
    "pos": "nom",
    "gender": "mf",
@@ -53759,7 +53759,7 @@
    "id": "fr-auto-entrepreneur",
    "type": "word",
    "level": "B2",
-   "place": 301,
+   "place": 325,
    "term": "auto-entrepreneur",
    "pos": "nom",
    "gender": "mf",
@@ -53879,7 +53879,7 @@
    "id": "fiche-de-paie",
    "type": "word",
    "level": "B2",
-   "place": 233,
+   "place": 238,
    "term": "fiche de paie",
    "pos": "nom",
    "gender": "f",
@@ -53946,7 +53946,7 @@
    "id": "qc-assurance-emploi",
    "type": "word",
    "level": "B2",
-   "place": 250,
+   "place": 259,
    "term": "assurance-emploi",
    "pos": "nom",
    "gender": "f",
@@ -53979,7 +53979,7 @@
    "id": "fr-assurance-chomage",
    "type": "word",
    "level": "B2",
-   "place": 216,
+   "place": 217,
    "term": "assurance chômage",
    "pos": "nom",
    "gender": "f",
@@ -54010,7 +54010,7 @@
    "id": "fr-rsa",
    "type": "word",
    "level": "B2",
-   "place": 416,
+   "place": 458,
    "term": "RSA",
    "pos": "abréviation",
    "gender": "m",
@@ -54044,7 +54044,7 @@
    "id": "qc-aide-sociale",
    "type": "word",
    "level": "B2",
-   "place": 372,
+   "place": 414,
    "term": "aide sociale",
    "pos": "nom",
    "gender": "f",
@@ -54288,7 +54288,7 @@
    "id": "fr-pv",
    "type": "word",
    "level": "B2",
-   "place": 412,
+   "place": 235,
    "term": "PV",
    "pos": "abréviation",
    "gender": "m",
@@ -54327,7 +54327,7 @@
    "id": "fr-carte-grise",
    "type": "word",
    "level": "B2",
-   "place": 370,
+   "place": 411,
    "term": "carte grise",
    "pos": "nom",
    "gender": "f",
@@ -54421,7 +54421,7 @@
    "id": "quad",
    "type": "word",
    "level": "B2",
-   "place": 708,
+   "place": 722,
    "term": "quad",
    "pos": "nom",
    "gender": "m",
@@ -54453,7 +54453,7 @@
    "id": "qc-quatre-roues",
    "type": "word",
    "level": "B2",
-   "place": 651,
+   "place": 674,
    "term": "quatre-roues",
    "pos": "nom",
    "gender": "m",
@@ -54618,7 +54618,7 @@
    "id": "borne-d-incendie",
    "type": "word",
    "level": "B2",
-   "place": 853,
+   "place": 857,
    "term": "borne d'incendie",
    "pos": "nom",
    "gender": "f",
@@ -54715,7 +54715,7 @@
    "id": "qc-coffre-a-gants",
    "type": "word",
    "level": "B2",
-   "place": 632,
+   "place": 292,
    "term": "coffre à gants",
    "pos": "nom",
    "gender": "m",
@@ -54743,7 +54743,7 @@
    "id": "boite-a-gants",
    "type": "word",
    "level": "B2",
-   "place": 609,
+   "place": 291,
    "term": "boîte à gants",
    "pos": "nom",
    "gender": "f",
@@ -54838,7 +54838,7 @@
    "id": "qc-ecocentre",
    "type": "word",
    "level": "B2",
-   "place": 733,
+   "place": 273,
    "term": "écocentre",
    "pos": "nom",
    "gender": "m",
@@ -54868,7 +54868,7 @@
    "id": "dechetterie",
    "type": "word",
    "level": "B2",
-   "place": 680,
+   "place": 272,
    "term": "déchetterie",
    "pos": "nom",
    "gender": "f",
@@ -54899,7 +54899,7 @@
    "id": "qc-vidangeur",
    "type": "word",
    "level": "B2",
-   "place": 764,
+   "place": 773,
    "term": "vidangeur",
    "pos": "nom",
    "gender": "mf",
@@ -54937,7 +54937,7 @@
    "id": "batisse",
    "type": "word",
    "level": "B2",
-   "place": 805,
+   "place": 811,
    "term": "bâtisse",
    "pos": "nom",
    "gender": "f",
@@ -54963,7 +54963,7 @@
    "id": "nid-de-poule",
    "type": "word",
    "level": "B2",
-   "place": 589,
+   "place": 241,
    "term": "nid-de-poule",
    "pos": "nom",
    "gender": "m",
@@ -54982,7 +54982,7 @@
    "id": "qc-service-au-volant",
    "type": "word",
    "level": "B2",
-   "place": 551,
+   "place": 588,
    "term": "service au volant",
    "pos": "nom",
    "gender": "m",
@@ -55016,7 +55016,7 @@
    "id": "fr-drive",
    "type": "word",
    "level": "B2",
-   "place": 567,
+   "place": 601,
    "term": "drive",
    "pos": "nom",
    "gender": "m",
@@ -55076,7 +55076,7 @@
    "id": "qc-glace-noire",
    "type": "word",
    "level": "B2",
-   "place": 390,
+   "place": 434,
    "term": "glace noire",
    "pos": "nom",
    "gender": "f",
@@ -55155,7 +55155,7 @@
    "id": "qc-brunante",
    "type": "word",
    "level": "B2",
-   "place": 855,
+   "place": 859,
    "term": "brunante",
    "pos": "nom",
    "gender": "f",
@@ -55185,7 +55185,7 @@
    "id": "qc-erabliere",
    "type": "word",
    "level": "B2",
-   "place": 773,
+   "place": 781,
    "term": "érablière",
    "pos": "nom",
    "gender": "f",
@@ -55211,7 +55211,7 @@
    "id": "qc-temps-des-sucres",
    "type": "word",
    "level": "B2",
-   "place": 826,
+   "place": 831,
    "term": "temps des sucres",
    "pos": "nom",
    "gender": "m",
@@ -55459,7 +55459,7 @@
    "id": "qc-achalande",
    "type": "word",
    "level": "B2",
-   "place": 495,
+   "place": 536,
    "term": "achalandé",
    "pos": "adjectif",
    "region": "qc",
@@ -55567,7 +55567,7 @@
    "id": "qc-clavarder",
    "type": "word",
    "level": "B2",
-   "place": 645,
+   "place": 668,
    "term": "clavarder",
    "pos": "verbe",
    "region": "qc",
@@ -55594,7 +55594,7 @@
    "id": "fr-tchatter",
    "type": "word",
    "level": "B2",
-   "place": 672,
+   "place": 692,
    "term": "tchatter",
    "pos": "verbe",
    "region": "fr",
@@ -55621,7 +55621,7 @@
    "id": "qc-clavardage",
    "type": "word",
    "level": "B2",
-   "place": 697,
+   "place": 713,
    "term": "clavardage",
    "pos": "nom",
    "gender": "m",
@@ -55654,7 +55654,7 @@
    "id": "fr-tchat",
    "type": "word",
    "level": "B2",
-   "place": 723,
+   "place": 735,
    "term": "tchat",
    "pos": "nom",
    "gender": "m",
@@ -55795,7 +55795,7 @@
    "id": "hameconnage",
    "type": "word",
    "level": "B2",
-   "place": 481,
+   "place": 522,
    "term": "hameçonnage",
    "pos": "nom",
    "gender": "m",
@@ -55823,7 +55823,7 @@
    "id": "qc-divulgacher",
    "type": "word",
    "level": "B2",
-   "place": 648,
+   "place": 671,
    "term": "divulgâcher",
    "pos": "verbe",
    "region": "qc",
@@ -55958,7 +55958,7 @@
    "id": "qc-tic-tac-toe",
    "type": "word",
    "level": "B2",
-   "place": 851,
+   "place": 855,
    "term": "tic-tac-toe",
    "pos": "nom",
    "gender": "m",
@@ -56115,7 +56115,7 @@
    "id": "qc-tir-au-poignet",
    "type": "word",
    "level": "B2",
-   "place": 882,
+   "place": 884,
    "term": "tir au poignet",
    "pos": "nom",
    "gender": "m",
@@ -56236,7 +56236,7 @@
    "id": "qc-conjoint-de-fait",
    "type": "word",
    "level": "B2",
-   "place": 434,
+   "place": 476,
    "term": "conjoint de fait",
    "pos": "nom",
    "gender": "mf",
@@ -56273,7 +56273,7 @@
    "id": "fr-pacs",
    "type": "word",
    "level": "B2",
-   "place": 520,
+   "place": 559,
    "term": "pacs",
    "pos": "nom",
    "gender": "m",
@@ -56298,7 +56298,7 @@
    "id": "qc-garde-partagee",
    "type": "word",
    "level": "B2",
-   "place": 461,
+   "place": 502,
    "term": "garde partagée",
    "pos": "nom",
    "gender": "f",
@@ -56330,7 +56330,7 @@
    "id": "fr-garde-alternee",
    "type": "word",
    "level": "B2",
-   "place": 470,
+   "place": 511,
    "term": "garde alternée",
    "pos": "nom",
    "gender": "f",
@@ -56421,7 +56421,7 @@
    "id": "fr-sans-abrisme",
    "type": "word",
    "level": "B2",
-   "place": 511,
+   "place": 550,
    "term": "sans-abrisme",
    "pos": "nom",
    "gender": "m",
@@ -56449,7 +56449,7 @@
    "id": "qc-itinerance",
    "type": "word",
    "level": "B2",
-   "place": 459,
+   "place": 500,
    "term": "itinérance",
    "pos": "nom",
    "gender": "f",
@@ -56604,7 +56604,7 @@
    "id": "qc-boucane",
    "type": "word",
    "level": "B2",
-   "place": 898,
+   "place": 899,
    "term": "boucane",
    "pos": "nom",
    "gender": "f",
@@ -56632,7 +56632,7 @@
    "id": "qc-garrocher",
    "type": "word",
    "level": "B2",
-   "place": 745,
+   "place": 755,
    "term": "garrocher",
    "pos": "verbe",
    "register": "familier",
@@ -56668,7 +56668,7 @@
    "id": "qc-achalant",
    "type": "word",
    "level": "B2",
-   "place": 543,
+   "place": 581,
    "term": "achalant",
    "pos": "adjectif",
    "register": "familier",
@@ -56702,7 +56702,7 @@
    "id": "qc-bouette",
    "type": "word",
    "level": "B2",
-   "place": 833,
+   "place": 838,
    "term": "bouette",
    "pos": "nom",
    "gender": "f",
@@ -56733,7 +56733,7 @@
    "id": "qc-quetaine",
    "type": "word",
    "level": "B2",
-   "place": 795,
+   "place": 802,
    "term": "quétaine",
    "pos": "adjectif",
    "register": "familier",
@@ -56773,7 +56773,7 @@
    "id": "qc-maganer",
    "type": "word",
    "level": "B2",
-   "place": 813,
+   "place": 819,
    "term": "maganer",
    "pos": "verbe",
    "register": "familier",
@@ -56806,7 +56806,7 @@
    "id": "qc-malcommode",
    "type": "word",
    "level": "B2",
-   "place": 848,
+   "place": 852,
    "term": "malcommode",
    "pos": "adjectif",
    "register": "familier",
@@ -56841,7 +56841,7 @@
    "id": "qc-jasette",
    "type": "word",
    "level": "B2",
-   "place": 884,
+   "place": 886,
    "term": "jasette",
    "pos": "nom",
    "gender": "f",
@@ -56953,7 +56953,7 @@
    "id": "qc-poque",
    "type": "word",
    "level": "B2",
-   "place": 727,
+   "place": 739,
    "term": "poque",
    "pos": "nom",
    "gender": "f",
@@ -57029,7 +57029,7 @@
    "id": "qc-icitte",
    "type": "word",
    "level": "B2",
-   "place": 684,
+   "place": 702,
    "term": "icitte",
    "pos": "adverbe",
    "register": "familier",
@@ -57056,7 +57056,7 @@
    "id": "qc-astheure",
    "type": "word",
    "level": "B2",
-   "place": 707,
+   "place": 721,
    "term": "astheure",
    "pos": "adverbe",
    "register": "familier",
@@ -57088,7 +57088,7 @@
    "id": "qc-coudonc",
    "type": "word",
    "level": "B2",
-   "place": 665,
+   "place": 686,
    "term": "coudonc",
    "pos": "interjection",
    "register": "familier",
@@ -57184,7 +57184,7 @@
    "id": "qc-mets-en",
    "type": "word",
    "level": "B2",
-   "place": 497,
+   "place": 538,
    "term": "mets-en",
    "pos": "interjection",
    "register": "familier",
@@ -57264,7 +57264,7 @@
    "id": "flippant",
    "type": "word",
    "level": "B2",
-   "place": 478,
+   "place": 519,
    "term": "flippant",
    "pos": "adjectif",
    "register": "familier",
@@ -57343,7 +57343,7 @@
    "id": "qc-capotant",
    "type": "word",
    "level": "B2",
-   "place": 761,
+   "place": 770,
    "term": "capotant",
    "pos": "adjectif",
    "register": "familier",
@@ -57388,7 +57388,7 @@
    "id": "qc-tripper",
    "type": "word",
    "level": "B2",
-   "place": 445,
+   "place": 487,
    "term": "tripper",
    "pos": "verbe",
    "register": "familier",
@@ -57423,7 +57423,7 @@
    "id": "qc-s-enfarger",
    "type": "word",
    "level": "B2",
-   "place": 349,
+   "place": 386,
    "term": "s'enfarger",
    "pos": "verbe",
    "register": "familier",
@@ -57455,7 +57455,7 @@
    "id": "qc-faire-le-saut",
    "type": "expression",
    "level": "B2",
-   "place": 643,
+   "place": 667,
    "term": "faire le saut",
    "register": "familier",
    "region": "qc",
@@ -57493,7 +57493,7 @@
    "id": "qc-tomber-dans-l-oeil",
    "type": "expression",
    "level": "B2",
-   "place": 591,
+   "place": 620,
    "term": "tomber dans l'œil (à qqn)",
    "register": "familier",
    "region": "qc",
@@ -57706,7 +57706,7 @@
    "id": "rassis",
    "type": "word",
    "level": "B2",
-   "place": 642,
+   "place": 318,
    "term": "rassis",
    "pos": "adjectif",
    "en": [
@@ -57732,7 +57732,7 @@
    "id": "dm",
    "type": "word",
    "level": "B2",
-   "place": 487,
+   "place": 528,
    "term": "DM",
    "pos": "abréviation",
    "gender": "m",
@@ -57894,7 +57894,7 @@
    "id": "bru",
    "type": "word",
    "level": "B2",
-   "place": 890,
+   "place": 892,
    "term": "bru",
    "pos": "nom",
    "gender": "f",
@@ -58043,7 +58043,7 @@
    "id": "environnementaliste",
    "type": "word",
    "level": "B2",
-   "place": 357,
+   "place": 396,
    "term": "environnementaliste",
    "pos": "nom",
    "gender": "mf",
@@ -58186,7 +58186,7 @@
    "id": "mal-etre",
    "type": "word",
    "level": "B2",
-   "place": 366,
+   "place": 407,
    "term": "mal-être",
    "pos": "nom",
    "gender": "m",
@@ -58216,7 +58216,7 @@
    "id": "fr-mot-diese",
    "type": "word",
    "level": "B2",
-   "place": 831,
+   "place": 836,
    "term": "mot-dièse",
    "pos": "nom",
    "gender": "m",
@@ -58279,7 +58279,7 @@
    "id": "qc-vente-debarras",
    "type": "word",
    "level": "B2",
-   "place": 623,
+   "place": 649,
    "term": "vente-débarras",
    "pos": "nom",
    "gender": "f",
@@ -58317,7 +58317,7 @@
    "id": "antidemocratique",
    "type": "word",
    "level": "B2",
-   "place": 713,
+   "place": 727,
    "term": "antidémocratique",
    "pos": "adjectif",
    "en": [
@@ -58366,7 +58366,7 @@
    "id": "qc-bines",
    "type": "word",
    "level": "B2",
-   "place": 856,
+   "place": 860,
    "term": "bines",
    "pos": "nom",
    "gender": "fpl",
@@ -58431,7 +58431,7 @@
    "id": "compta",
    "type": "word",
    "level": "B2",
-   "place": 615,
+   "place": 406,
    "term": "compta",
    "pos": "nom",
    "gender": "f",
@@ -58519,7 +58519,7 @@
    "id": "federaliste",
    "type": "word",
    "level": "B2",
-   "place": 641,
+   "place": 666,
    "term": "fédéraliste",
    "pos": "adjectif",
    "en": [
@@ -58609,7 +58609,7 @@
    "id": "inclusif",
    "type": "word",
    "level": "B2",
-   "place": 234,
+   "place": 239,
    "term": "inclusif",
    "pos": "adjectif",
    "en": [
@@ -58635,7 +58635,7 @@
    "id": "independantiste",
    "type": "word",
    "level": "B2",
-   "place": 515,
+   "place": 554,
    "term": "indépendantiste",
    "pos": "adjectif",
    "en": [
@@ -58777,7 +58777,7 @@
    "id": "saoudite",
    "type": "word",
    "level": "B2",
-   "place": 558,
+   "place": 594,
    "term": "saoudite",
    "pos": "adjectif",
    "en": [
@@ -58803,7 +58803,7 @@
    "id": "touche-moved",
    "type": "word",
    "level": "B2",
-   "place": 219,
+   "place": 220,
    "term": "touché",
    "pos": "adjectif",
    "en": [
@@ -58829,7 +58829,7 @@
    "id": "qc-truckeur",
    "type": "word",
    "level": "B2",
-   "place": 779,
+   "place": 787,
    "term": "truckeur",
    "pos": "nom",
    "gender": "mf",
@@ -58903,7 +58903,7 @@
    "id": "fr-sdf",
    "type": "word",
    "level": "B2",
-   "place": 286,
+   "place": 306,
    "term": "SDF",
    "pos": "abréviation",
    "gender": "mf",
@@ -59615,7 +59615,7 @@
    "id": "decede",
    "type": "word",
    "level": "B2",
-   "place": 240,
+   "place": 246,
    "term": "décédé",
    "pos": "adjectif",
    "en": [
@@ -59911,7 +59911,7 @@
    "id": "heterosexualite",
    "type": "word",
    "level": "B2",
-   "place": 660,
+   "place": 681,
    "term": "hétérosexualité",
    "pos": "nom",
    "gender": "f",
@@ -60545,7 +60545,7 @@
    "id": "phishing",
    "type": "word",
    "level": "B2",
-   "place": 486,
+   "place": 527,
    "term": "phishing",
    "pos": "nom",
    "gender": "m",
@@ -60639,7 +60639,7 @@
    "id": "presqu-ile",
    "type": "word",
    "level": "B2",
-   "place": 899,
+   "place": 900,
    "term": "presqu'île",
    "pos": "nom",
    "gender": "f",
@@ -60857,7 +60857,7 @@
    "id": "religieuse",
    "type": "word",
    "level": "B2",
-   "place": 692,
+   "place": 708,
    "term": "religieuse",
    "pos": "nom",
    "gender": "f",
@@ -61788,7 +61788,7 @@
    "id": "qc-balloune",
    "type": "word",
    "level": "B2",
-   "place": 865,
+   "place": 869,
    "term": "balloune",
    "pos": "nom",
    "gender": "f",
@@ -62519,7 +62519,7 @@
    "id": "decide",
    "type": "word",
    "level": "B2",
-   "place": 274,
+   "place": 289,
    "term": "décidé",
    "pos": "adjectif",
    "en": [
@@ -62559,7 +62559,7 @@
    "id": "decombres",
    "type": "word",
    "level": "B2",
-   "place": 570,
+   "place": 604,
    "term": "décombres",
    "pos": "nom",
    "gender": "mpl",
@@ -63897,7 +63897,7 @@
    "id": "oiseau-mouche",
    "type": "word",
    "level": "B2",
-   "place": 803,
+   "place": 809,
    "term": "oiseau-mouche",
    "pos": "nom",
    "gender": "m",
@@ -65176,7 +65176,7 @@
    "id": "respect-interj",
    "type": "expression",
    "level": "B2",
-   "place": 512,
+   "place": 551,
    "term": "respect !",
    "en": [
     "respect!, hats off!"
@@ -65552,7 +65552,7 @@
    "id": "ennemi-adj",
    "type": "word",
    "level": "B2",
-   "place": 417,
+   "place": 459,
    "term": "ennemi",
    "en": [
     "enemy (before a noun)"
@@ -65676,7 +65676,7 @@
    "id": "manquer-de-infinitif",
    "type": "construction",
    "level": "B2",
-   "place": 299,
+   "place": 322,
    "term": "manquer de + infinitif",
    "en": [
     "to almost (do), to nearly (do)"
@@ -66093,7 +66093,7 @@
    "id": "croissant-adj",
    "type": "word",
    "level": "B2",
-   "place": 243,
+   "place": 250,
    "term": "croissant",
    "en": [
     "increasing, growing",
@@ -67142,7 +67142,7 @@
    "id": "bosnien",
    "type": "word",
    "level": "B2",
-   "place": 519,
+   "place": 558,
    "term": "bosnien",
    "pos": "adjectif",
    "en": [
@@ -72986,7 +72986,7 @@
    "id": "fr-bal-de-promo",
    "type": "word",
    "level": "B2",
-   "place": 743,
+   "place": 753,
    "term": "bal de promo",
    "pos": "nom",
    "gender": "m",
@@ -73015,7 +73015,7 @@
    "id": "qc-balle-molle",
    "type": "word",
    "level": "B2",
-   "place": 866,
+   "place": 870,
    "term": "balle molle",
    "pos": "nom",
    "gender": "f",
@@ -73042,7 +73042,7 @@
    "id": "bete-a-bon-dieu",
    "type": "word",
    "level": "B2",
-   "place": 896,
+   "place": 897,
    "term": "bête à bon Dieu",
    "pos": "nom",
    "gender": "f",
@@ -73096,7 +73096,7 @@
    "id": "fr-ble-noir",
    "type": "word",
    "level": "B2",
-   "place": 767,
+   "place": 775,
    "term": "blé noir",
    "pos": "nom",
    "gender": "m",
@@ -73124,7 +73124,7 @@
    "id": "bonbon-gelifie",
    "type": "word",
    "level": "B2",
-   "place": 883,
+   "place": 885,
    "term": "bonbon gélifié",
    "pos": "nom",
    "gender": "m",
@@ -73181,7 +73181,7 @@
    "id": "bouche-d-incendie",
    "type": "word",
    "level": "B2",
-   "place": 812,
+   "place": 818,
    "term": "bouche d'incendie",
    "pos": "nom",
    "gender": "f",
@@ -73264,7 +73264,7 @@
    "id": "cave-a-vin",
    "type": "word",
    "level": "B2",
-   "place": 654,
+   "place": 676,
    "term": "cave à vin",
    "pos": "nom",
    "gender": "f",
@@ -73322,7 +73322,7 @@
    "id": "certificat-d-immatriculation",
    "type": "word",
    "level": "B2",
-   "place": 444,
+   "place": 486,
    "term": "certificat d'immatriculation",
    "pos": "nom",
    "gender": "m",
@@ -73349,7 +73349,7 @@
    "id": "char-d-assaut",
    "type": "word",
    "level": "B2",
-   "place": 758,
+   "place": 767,
    "term": "char d'assaut",
    "pos": "nom",
    "gender": "m",
@@ -73723,7 +73723,7 @@
    "id": "fr-creme-aigre",
    "type": "word",
    "level": "B2",
-   "place": 701,
+   "place": 304,
    "term": "crème aigre",
    "pos": "nom",
    "gender": "f",
@@ -73841,7 +73841,7 @@
    "id": "drole-d-oiseau",
    "type": "word",
    "level": "B2",
-   "place": 755,
+   "place": 764,
    "term": "drôle d'oiseau",
    "pos": "nom",
    "gender": "m",
@@ -73873,7 +73873,7 @@
    "id": "eau-de-javel",
    "type": "word",
    "level": "B2",
-   "place": 576,
+   "place": 216,
    "term": "eau de Javel",
    "pos": "nom",
    "gender": "f",
@@ -73898,7 +73898,7 @@
    "id": "ecole-de-conduite",
    "type": "word",
    "level": "B2",
-   "place": 333,
+   "place": 366,
    "term": "école de conduite",
    "pos": "nom",
    "gender": "f",
@@ -73948,7 +73948,7 @@
    "id": "employe-de-maison",
    "type": "word",
    "level": "B2",
-   "place": 718,
+   "place": 730,
    "term": "employé de maison",
    "pos": "nom",
    "gender": "mf",
@@ -74063,7 +74063,7 @@
    "id": "fauteuil-a-bascule",
    "type": "word",
    "level": "B2",
-   "place": 876,
+   "place": 375,
    "term": "fauteuil à bascule",
    "pos": "nom",
    "gender": "m",
@@ -74126,7 +74126,7 @@
    "id": "faux-pas",
    "type": "word",
    "level": "B2",
-   "place": 499,
+   "place": 540,
    "term": "faux pas",
    "pos": "nom",
    "gender": "m",
@@ -74487,7 +74487,7 @@
    "id": "haute-mer",
    "type": "word",
    "level": "B2",
-   "place": 735,
+   "place": 746,
    "term": "haute mer",
    "pos": "nom",
    "gender": "f",
@@ -74564,7 +74564,7 @@
    "id": "hopital-psychiatrique",
    "type": "word",
    "level": "B2",
-   "place": 636,
+   "place": 661,
    "term": "hôpital psychiatrique",
    "pos": "nom",
    "gender": "m",
@@ -74609,7 +74609,7 @@
    "id": "idee-fixe",
    "type": "word",
    "level": "B2",
-   "place": 693,
+   "place": 709,
    "term": "idée fixe",
    "pos": "nom",
    "gender": "f",
@@ -74639,7 +74639,7 @@
    "id": "idee-recue",
    "type": "word",
    "level": "B2",
-   "place": 227,
+   "place": 231,
    "term": "idée reçue",
    "pos": "nom",
    "gender": "f",
@@ -75033,7 +75033,7 @@
    "id": "qc-merle-d-amerique",
    "type": "word",
    "level": "B2",
-   "place": 888,
+   "place": 890,
    "term": "merle d'Amérique",
    "pos": "nom",
    "gender": "m",
@@ -75060,7 +75060,7 @@
    "id": "mise-en-ligne",
    "type": "word",
    "level": "B2",
-   "place": 321,
+   "place": 351,
    "term": "mise en ligne",
    "pos": "nom",
    "gender": "f",
@@ -75192,7 +75192,7 @@
    "id": "oeil-au-beurre-noir",
    "type": "word",
    "level": "B2",
-   "place": 738,
+   "place": 400,
    "term": "œil au beurre noir",
    "pos": "nom",
    "gender": "m",
@@ -75423,7 +75423,7 @@
    "id": "premier-plan",
    "type": "word",
    "level": "B2",
-   "place": 438,
+   "place": 480,
    "term": "premier plan",
    "pos": "nom",
    "gender": "m",
@@ -75703,7 +75703,7 @@
    "id": "fr-sucre-roux",
    "type": "word",
    "level": "B2",
-   "place": 446,
+   "place": 488,
    "term": "sucre roux",
    "pos": "nom",
    "gender": "m",
@@ -75807,7 +75807,7 @@
    "id": "tombee-de-la-nuit",
    "type": "word",
    "level": "B2",
-   "place": 358,
+   "place": 397,
    "term": "tombée de la nuit",
    "pos": "nom",
    "gender": "f",
@@ -75866,7 +75866,7 @@
    "id": "troisieme-age",
    "type": "word",
    "level": "B2",
-   "place": 381,
+   "place": 425,
    "term": "troisième âge",
    "pos": "nom",
    "gender": "m",
@@ -75998,7 +75998,7 @@
    "id": "voleur-a-la-tire",
    "type": "word",
    "level": "B2",
-   "place": 622,
+   "place": 648,
    "term": "voleur à la tire",
    "pos": "nom",
    "gender": "mf",
@@ -76052,7 +76052,7 @@
    "id": "a-bout-de-souffle",
    "type": "expression",
    "level": "B2",
-   "place": 409,
+   "place": 452,
    "term": "à bout de souffle",
    "en": [
     "out of breath",
@@ -76086,7 +76086,7 @@
    "type": "construction",
    "pos": "loc. prépositive",
    "level": "B2",
-   "place": 378,
+   "place": 421,
    "term": "à coups de",
    "en": [
     "with blows of",
@@ -76505,7 +76505,7 @@
    "id": "a-mourir-de-rire",
    "type": "expression",
    "level": "B2",
-   "place": 362,
+   "place": 402,
    "term": "à mourir de rire",
    "en": [
     "hilarious, hysterically funny"
@@ -76676,7 +76676,7 @@
    "id": "a-sec",
    "type": "expression",
    "level": "B2",
-   "place": 649,
+   "place": 672,
    "term": "à sec",
    "en": [
     "dry, dried up",
@@ -76741,7 +76741,7 @@
    "id": "aller-droit-au-but",
    "type": "expression",
    "level": "B2",
-   "place": 314,
+   "place": 341,
    "term": "aller droit au but",
    "en": [
     "to get straight to the point"
@@ -76777,7 +76777,7 @@
    "id": "au-bout-du-compte",
    "type": "expression",
    "level": "B2",
-   "place": 338,
+   "place": 372,
    "term": "au bout du compte",
    "en": [
     "in the end, when all's said and done"
@@ -76844,7 +76844,7 @@
    "id": "au-prealable",
    "type": "expression",
    "level": "B2",
-   "place": 308,
+   "place": 334,
    "term": "au préalable",
    "en": [
     "beforehand, first"
@@ -76874,7 +76874,7 @@
    "type": "construction",
    "pos": "loc. prépositive",
    "level": "B2",
-   "place": 238,
+   "place": 244,
    "term": "au risque de + infinitif",
    "en": [
     "at the risk of (doing)"
@@ -77022,7 +77022,7 @@
    "type": "construction",
    "pos": "loc. verbale",
    "level": "B2",
-   "place": 291,
+   "place": 313,
    "term": "avoir de la peine à + infinitif",
    "en": [
     "to have difficulty (doing), to find it hard to"
@@ -77093,7 +77093,7 @@
    "id": "avoir-la-frousse",
    "type": "expression",
    "level": "B2",
-   "place": 824,
+   "place": 829,
    "term": "avoir la frousse",
    "en": [
     "to be scared, to be scared stiff"
@@ -77126,7 +77126,7 @@
    "id": "avoir-le-moral-a-zero",
    "type": "expression",
    "level": "B2",
-   "place": 354,
+   "place": 392,
    "term": "avoir le moral à zéro",
    "en": [
     "to be at rock bottom, to feel really low"
@@ -77162,7 +77162,7 @@
    "id": "qc-avoir-les-bleus",
    "type": "expression",
    "level": "B2",
-   "place": 297,
+   "place": 320,
    "term": "avoir les bleus",
    "en": [
     "to have the blues, to feel down"
@@ -77199,7 +77199,7 @@
    "id": "fr-avoir-les-boules",
    "type": "expression",
    "level": "B2",
-   "place": 597,
+   "place": 626,
    "term": "avoir les boules",
    "en": [
     "to be really annoyed or upset, to be gutted",
@@ -77351,7 +77351,7 @@
    "id": "c-est-plus-fort-que-moi",
    "type": "expression",
    "level": "B2",
-   "place": 244,
+   "place": 251,
    "term": "c'est plus fort que moi",
    "en": [
     "I can't help it"
@@ -77419,7 +77419,7 @@
    "id": "c-etait-moins-une",
    "type": "expression",
    "level": "B2",
-   "place": 449,
+   "place": 491,
    "term": "c'était moins une",
    "en": [
     "it was a close call, that was close"
@@ -77448,7 +77448,7 @@
    "id": "ca-me-va-droit-au-coeur",
    "type": "expression",
    "level": "B2",
-   "place": 400,
+   "place": 443,
    "term": "ça me va droit au cœur",
    "en": [
     "that really touches me, that means a lot to me"
@@ -77543,7 +77543,7 @@
    "id": "ce-n-est-pas-sorcier",
    "type": "expression",
    "level": "B2",
-   "place": 369,
+   "place": 410,
    "term": "ce n'est pas sorcier",
    "en": [
     "it's not rocket science, it's not that hard"
@@ -77635,7 +77635,7 @@
    "id": "couter-la-peau-des-fesses",
    "type": "expression",
    "level": "B2",
-   "place": 581,
+   "place": 612,
    "term": "coûter la peau des fesses",
    "en": [
     "to cost a bomb (UK), to cost an arm and a leg"
@@ -77888,7 +77888,7 @@
    "id": "dans-le-besoin",
    "type": "expression",
    "level": "B2",
-   "place": 460,
+   "place": 501,
    "term": "dans le besoin",
    "en": [
     "in need, needy"
@@ -77942,7 +77942,7 @@
    "id": "de-coutume",
    "type": "expression",
    "level": "B2",
-   "place": 683,
+   "place": 701,
    "term": "de coutume",
    "en": [
     "usual, usually"
@@ -78220,7 +78220,7 @@
    "id": "de-toute-evidence",
    "type": "expression",
    "level": "B2",
-   "place": 254,
+   "place": 264,
    "term": "de toute évidence",
    "en": [
     "obviously, clearly"
@@ -78538,7 +78538,7 @@
    "type": "connector",
    "pos": "loc. adverbiale",
    "level": "B2",
-   "place": 398,
+   "place": 441,
    "term": "du reste",
    "en": [
     "besides, moreover"
@@ -78741,7 +78741,7 @@
    "id": "en-avoir-sa-claque",
    "type": "expression",
    "level": "B2",
-   "place": 666,
+   "place": 687,
    "term": "en avoir sa claque (de)",
    "en": [
     "to be sick and tired (of), to have had it (with)"
@@ -78808,7 +78808,7 @@
    "id": "en-cachette",
    "type": "expression",
    "level": "B2",
-   "place": 303,
+   "place": 327,
    "term": "en cachette",
    "en": [
     "in secret, on the sly"
@@ -78935,7 +78935,7 @@
    "id": "en-faire-toute-une-histoire",
    "type": "expression",
    "level": "B2",
-   "place": 433,
+   "place": 475,
    "term": "en faire toute une histoire",
    "en": [
     "to make a big fuss (about it)"
@@ -78975,7 +78975,7 @@
    "id": "en-faire-un-drame",
    "type": "expression",
    "level": "B2",
-   "place": 380,
+   "place": 423,
    "term": "en faire un drame",
    "en": [
     "to make a drama out of it, to make a scene"
@@ -79245,7 +79245,7 @@
    "id": "entre-parentheses",
    "type": "expression",
    "level": "B2",
-   "place": 518,
+   "place": 557,
    "term": "entre parenthèses",
    "en": [
     "in brackets (UK), in parentheses (US)",
@@ -79278,7 +79278,7 @@
    "id": "et-comment",
    "type": "expression",
    "level": "B2",
-   "place": 448,
+   "place": 490,
    "term": "et comment !",
    "en": [
     "you bet!, and how!"
@@ -79341,7 +79341,7 @@
    "id": "etre-au-septieme-ciel",
    "type": "expression",
    "level": "B2",
-   "place": 671,
+   "place": 691,
    "term": "être au septième ciel",
    "en": [
     "to be in seventh heaven, to be on cloud nine"
@@ -79411,7 +79411,7 @@
    "id": "qc-etre-dans-les-patates",
    "type": "expression",
    "level": "B2",
-   "place": 631,
+   "place": 657,
    "term": "être dans les patates",
    "en": [
     "to be completely wrong, to be way off"
@@ -79455,7 +79455,7 @@
    "id": "qc-etre-en-lendemain-de-veille",
    "type": "expression",
    "level": "B2",
-   "place": 802,
+   "place": 808,
    "term": "être en lendemain de veille",
    "en": [
     "to be hungover, to have a hangover"
@@ -79512,7 +79512,7 @@
    "id": "etre-sur-les-nerfs",
    "type": "expression",
    "level": "B2",
-   "place": 463,
+   "place": 504,
    "term": "être sur les nerfs",
    "en": [
     "to be on edge, to be tense"
@@ -79546,7 +79546,7 @@
    "id": "etre-sur-ses-gardes",
    "type": "expression",
    "level": "B2",
-   "place": 548,
+   "place": 585,
    "term": "être sur ses gardes",
    "en": [
     "to be on one's guard"
@@ -79578,7 +79578,7 @@
    "id": "qc-etre-sur-son-trente-six",
    "type": "expression",
    "level": "B2",
-   "place": 462,
+   "place": 503,
    "term": "être sur son trente-six",
    "en": [
     "to be dressed up to the nines"
@@ -79634,7 +79634,7 @@
    "id": "faire-du-charme",
    "type": "expression",
    "level": "B2",
-   "place": 757,
+   "place": 766,
    "term": "faire du charme (à qqn)",
    "en": [
     "to turn on the charm (with someone), to flirt (with someone)"
@@ -79866,7 +79866,7 @@
    "type": "construction",
    "pos": "loc. verbale",
    "level": "B2",
-   "place": 537,
+   "place": 575,
    "term": "faire office de",
    "en": [
     "to serve as, to act as"
@@ -79968,7 +79968,7 @@
    "id": "faire-une-montagne",
    "type": "expression",
    "level": "B2",
-   "place": 560,
+   "place": 595,
    "term": "faire une montagne (de qqch)",
    "en": [
     "to make a mountain out of a molehill, to blow (something) out of proportion"
@@ -79998,7 +79998,7 @@
    "type": "connector",
    "pos": "loc. adverbiale",
    "level": "B2",
-   "place": 294,
+   "place": 316,
    "term": "faute de quoi",
    "en": [
     "otherwise, failing which"
@@ -80028,7 +80028,7 @@
    "id": "ficher-la-paix",
    "type": "expression",
    "level": "B2",
-   "place": 686,
+   "place": 704,
    "term": "ficher la paix (à qqn)",
    "en": [
     "to leave (someone) alone",
@@ -80157,7 +80157,7 @@
    "id": "haut-la-main",
    "type": "expression",
    "level": "B2",
-   "place": 667,
+   "place": 688,
    "term": "haut la main",
    "en": [
     "hands down, with ease"
@@ -80192,7 +80192,7 @@
    "id": "hors-d-haleine",
    "type": "expression",
    "level": "B2",
-   "place": 897,
+   "place": 898,
    "term": "hors d'haleine",
    "en": [
     "out of breath"
@@ -80411,7 +80411,7 @@
    "id": "lacher-l-affaire",
    "type": "expression",
    "level": "B2",
-   "place": 376,
+   "place": 419,
    "term": "lâcher l'affaire",
    "en": [
     "to give up, to let it go"
@@ -80590,7 +80590,7 @@
    "id": "mea-culpa",
    "type": "expression",
    "level": "B2",
-   "place": 796,
+   "place": 803,
    "term": "mea culpa",
    "en": [
     "my fault, my mistake"
@@ -80626,7 +80626,7 @@
    "id": "mettre-a-l-epreuve",
    "type": "expression",
    "level": "B2",
-   "place": 374,
+   "place": 416,
    "term": "mettre à l'épreuve",
    "en": [
     "to put to the test, to test"
@@ -80824,7 +80824,7 @@
    "id": "mettre-en-evidence",
    "type": "expression",
    "level": "B2",
-   "place": 269,
+   "place": 283,
    "term": "mettre en évidence",
    "en": [
     "to highlight, to show clearly",
@@ -80969,7 +80969,7 @@
    "id": "mettre-en-peril",
    "type": "expression",
    "level": "B2",
-   "place": 391,
+   "place": 435,
    "term": "mettre en péril",
    "en": [
     "to endanger, to jeopardise"
@@ -81107,7 +81107,7 @@
    "type": "construction",
    "pos": "loc. verbale",
    "level": "B2",
-   "place": 298,
+   "place": 321,
    "term": "mettre la main sur",
    "en": [
     "to lay one's hands on",
@@ -81516,7 +81516,7 @@
    "id": "passer-au-peigne-fin",
    "type": "expression",
    "level": "B2",
-   "place": 819,
+   "place": 824,
    "term": "passer au peigne fin",
    "en": [
     "to comb, to search thoroughly, to go through with a fine-tooth comb"
@@ -81544,7 +81544,7 @@
    "id": "passer-de-mode",
    "type": "expression",
    "level": "B2",
-   "place": 440,
+   "place": 482,
    "term": "passer de mode",
    "en": [
     "to go out of fashion"
@@ -81609,7 +81609,7 @@
    "id": "perdre-connaissance",
    "type": "expression",
    "level": "B2",
-   "place": 343,
+   "place": 379,
    "term": "perdre connaissance",
    "en": [
     "to lose consciousness, to faint"
@@ -81669,7 +81669,7 @@
    "id": "peter-un-cable",
    "type": "expression",
    "level": "B2",
-   "place": 405,
+   "place": 448,
    "term": "péter un câble",
    "en": [
     "to lose it, to flip out, to go crazy"
@@ -81705,7 +81705,7 @@
    "id": "fr-piquer-un-fard",
    "type": "expression",
    "level": "B2",
-   "place": 874,
+   "place": 877,
    "term": "piquer un fard",
    "en": [
     "to blush, to go red"
@@ -81843,7 +81843,7 @@
    "id": "prendre-a-la-legere",
    "type": "expression",
    "level": "B2",
-   "place": 477,
+   "place": 518,
    "term": "prendre (qqch) à la légère",
    "en": [
     "to take (something) lightly, to make light of (something)"
@@ -81994,7 +81994,7 @@
    "id": "prendre-les-choses-en-main",
    "type": "expression",
    "level": "B2",
-   "place": 276,
+   "place": 293,
    "term": "prendre les choses en main",
    "en": [
     "to take charge, to take matters into one's own hands"
@@ -82241,7 +82241,7 @@
    "id": "remettre-a-neuf",
    "type": "expression",
    "level": "B2",
-   "place": 469,
+   "place": 510,
    "term": "remettre à neuf",
    "en": [
     "to renovate, to make as good as new"
@@ -82406,7 +82406,7 @@
    "id": "sain-et-sauf",
    "type": "expression",
    "level": "B2",
-   "place": 528,
+   "place": 567,
    "term": "sain et sauf / saine et sauve",
    "en": [
     "safe and sound, unhurt"
@@ -82513,7 +82513,7 @@
    "id": "sans-le-sou",
    "type": "expression",
    "level": "B2",
-   "place": 702,
+   "place": 716,
    "term": "sans le sou",
    "en": [
     "penniless, broke"
@@ -82710,7 +82710,7 @@
    "type": "connector",
    "pos": "loc. adverbiale",
    "level": "B2",
-   "place": 306,
+   "place": 332,
    "term": "seulement voilà",
    "en": [
     "the thing is",
@@ -82800,7 +82800,7 @@
    "id": "sous-peu",
    "type": "expression",
    "level": "B2",
-   "place": 428,
+   "place": 470,
    "term": "sous peu",
    "en": [
     "shortly, before long"
@@ -82828,7 +82828,7 @@
    "id": "sur-ce",
    "type": "expression",
    "level": "B2",
-   "place": 508,
+   "place": 547,
    "term": "sur ce",
    "en": [
     "on that note, at that, with that"
@@ -82953,7 +82953,7 @@
    "id": "taper-sur-les-nerfs",
    "type": "expression",
    "level": "B2",
-   "place": 337,
+   "place": 371,
    "term": "taper sur les nerfs (de qqn)",
    "en": [
     "to get on (someone's) nerves"
@@ -82991,7 +82991,7 @@
    "type": "construction",
    "pos": "loc. verbale",
    "level": "B2",
-   "place": 420,
+   "place": 462,
    "term": "tirer profit de",
    "en": [
     "to take advantage of, to make the most of, to capitalise on"
@@ -83174,7 +83174,7 @@
    "id": "voir-rouge",
    "type": "expression",
    "level": "B2",
-   "place": 659,
+   "place": 680,
    "term": "voir rouge",
    "en": [
     "to see red, to lose one's temper"
@@ -83325,7 +83325,7 @@
    "id": "pardon",
    "type": "expression",
    "level": "A1",
-   "place": 77,
+   "place": 50,
    "term": "pardon",
    "en": [
     "sorry, excuse me",
@@ -83846,7 +83846,7 @@
    "id": "ok",
    "type": "expression",
    "level": "A1",
-   "place": 95,
+   "place": 93,
    "term": "OK",
    "register": "familier",
    "en": [
@@ -88101,7 +88101,7 @@
    "id": "ivrogne",
    "type": "word",
    "level": "B2",
-   "place": 762,
+   "place": 771,
    "term": "ivrogne",
    "pos": "nom",
    "gender": "mf",
@@ -88123,7 +88123,7 @@
    "id": "sorcellerie",
    "type": "word",
    "level": "B2",
-   "place": 886,
+   "place": 888,
    "term": "sorcellerie",
    "pos": "nom",
    "gender": "f",
@@ -88145,7 +88145,7 @@
    "id": "clochard",
    "type": "word",
    "level": "B2",
-   "place": 804,
+   "place": 810,
    "term": "clochard",
    "pos": "nom",
    "gender": "mf",
@@ -88246,7 +88246,7 @@
    "id": "experimentation",
    "type": "word",
    "level": "B2",
-   "place": 421,
+   "place": 463,
    "term": "expérimentation",
    "pos": "nom",
    "gender": "f",
@@ -88268,7 +88268,7 @@
    "id": "offensant",
    "type": "word",
    "level": "B2",
-   "place": 496,
+   "place": 537,
    "term": "offensant",
    "pos": "adjectif",
    "en": [
@@ -88299,7 +88299,7 @@
    "id": "chauffard",
    "type": "word",
    "level": "B2",
-   "place": 741,
+   "place": 751,
    "term": "chauffard",
    "pos": "nom",
    "gender": "mf",
@@ -88327,7 +88327,7 @@
    "id": "robotique",
    "type": "word",
    "level": "B2",
-   "place": 514,
+   "place": 553,
    "term": "robotique",
    "pos": "nom",
    "gender": "f",
@@ -88401,7 +88401,7 @@
    "id": "deprime",
    "type": "word",
    "level": "B2",
-   "place": 451,
+   "place": 493,
    "term": "déprime",
    "pos": "nom",
    "gender": "f",
@@ -88432,7 +88432,7 @@
    "id": "infiltrer",
    "type": "word",
    "level": "B2",
-   "place": 775,
+   "place": 783,
    "term": "infiltrer",
    "pos": "verbe",
    "en": [
@@ -88455,7 +88455,7 @@
    "id": "laicite",
    "type": "word",
    "level": "B2",
-   "place": 309,
+   "place": 335,
    "term": "laïcité",
    "pos": "nom",
    "gender": "f",
@@ -88500,7 +88500,7 @@
    "id": "agglomeration",
    "type": "word",
    "level": "B2",
-   "place": 277,
+   "place": 294,
    "term": "agglomération",
    "pos": "nom",
    "gender": "f",
@@ -88523,7 +88523,7 @@
    "id": "precarite",
    "type": "word",
    "level": "B2",
-   "place": 255,
+   "place": 265,
    "term": "précarité",
    "pos": "nom",
    "gender": "f",
@@ -88547,7 +88547,7 @@
    "id": "demographie",
    "type": "word",
    "level": "B2",
-   "place": 266,
+   "place": 280,
    "term": "démographie",
    "pos": "nom",
    "gender": "f",
@@ -88677,7 +88677,7 @@
    "id": "gratuite",
    "type": "word",
    "level": "B2",
-   "place": 295,
+   "place": 317,
    "term": "gratuité",
    "pos": "nom",
    "gender": "f",
@@ -88745,7 +88745,7 @@
    "id": "convivialite",
    "type": "word",
    "level": "B2",
-   "place": 272,
+   "place": 287,
    "term": "convivialité",
    "pos": "nom",
    "gender": "f",
@@ -88830,7 +88830,7 @@
    "id": "associatif",
    "type": "word",
    "level": "B2",
-   "place": 222,
+   "place": 224,
    "term": "associatif",
    "pos": "adjectif",
    "en": [
@@ -88924,7 +88924,7 @@
    "id": "tronconneuse",
    "type": "word",
    "level": "B2",
-   "place": 844,
+   "place": 848,
    "term": "tronçonneuse",
    "pos": "nom",
    "gender": "f",
@@ -88942,7 +88942,7 @@
    "id": "geographe",
    "type": "word",
    "level": "B2",
-   "place": 823,
+   "place": 828,
    "term": "géographe",
    "pos": "nom",
    "gender": "mf",
@@ -88960,7 +88960,7 @@
    "id": "malvoyant",
    "type": "word",
    "level": "B2",
-   "place": 455,
+   "place": 496,
    "term": "malvoyant",
    "pos": "adjectif",
    "en": [
@@ -88985,7 +88985,7 @@
    "id": "malentendant",
    "type": "word",
    "level": "B2",
-   "place": 488,
+   "place": 529,
    "term": "malentendant",
    "pos": "adjectif",
    "en": [
@@ -89011,7 +89011,7 @@
    "id": "curseur",
    "type": "word",
    "level": "B2",
-   "place": 557,
+   "place": 593,
    "term": "curseur",
    "pos": "nom",
    "gender": "m",
@@ -89033,7 +89033,7 @@
    "id": "vivres",
    "type": "word",
    "level": "B2",
-   "place": 662,
+   "place": 683,
    "term": "vivres",
    "pos": "nom",
    "gender": "mpl",
@@ -89057,7 +89057,7 @@
    "id": "pentecote",
    "type": "word",
    "level": "B2",
-   "place": 790,
+   "place": 798,
    "term": "Pentecôte",
    "pos": "nom",
    "gender": "f",
@@ -89080,7 +89080,7 @@
    "id": "fausse-couche",
    "type": "word",
    "level": "B2",
-   "place": 587,
+   "place": 369,
    "term": "fausse couche",
    "pos": "nom",
    "gender": "f",
@@ -89099,7 +89099,7 @@
    "id": "cle-anglaise",
    "type": "word",
    "level": "B2",
-   "place": 766,
+   "place": 412,
    "term": "clé anglaise",
    "pos": "nom",
    "gender": "f",
@@ -89123,7 +89123,7 @@
    "id": "fr-grande-ecole",
    "type": "word",
    "level": "B2",
-   "place": 340,
+   "place": 374,
    "term": "grande école",
    "pos": "nom",
    "gender": "f",
@@ -89180,7 +89180,7 @@
    "id": "wallon",
    "type": "word",
    "level": "B2",
-   "place": 695,
+   "place": 711,
    "term": "wallon",
    "pos": "adjectif",
    "en": [
@@ -89631,7 +89631,7 @@
    "id": "en-rupture-de-stock",
    "type": "expression",
    "level": "B2",
-   "place": 288,
+   "place": 308,
    "term": "en rupture de stock",
    "en": [
     "out of stock"
@@ -89749,7 +89749,7 @@
    "id": "a-but-non-lucratif",
    "type": "expression",
    "level": "B2",
-   "place": 225,
+   "place": 227,
    "term": "à but non lucratif",
    "en": [
     "non-profit, not-for-profit"
@@ -89801,7 +89801,7 @@
    "id": "prendre-son-pied",
    "type": "expression",
    "level": "B2",
-   "place": 699,
+   "place": 714,
    "term": "prendre son pied",
    "en": [
     "to have a great time, to have a ball"
@@ -89843,7 +89843,7 @@
    "id": "pas-tes-oignons",
    "type": "expression",
    "level": "B2",
-   "place": 765,
+   "place": 774,
    "term": "c'est pas tes oignons / ce ne sont pas tes oignons",
    "en": [
     "it's none of your business"
@@ -89935,7 +89935,7 @@
    "id": "a-poil",
    "type": "expression",
    "level": "B2",
-   "place": 794,
+   "place": 801,
    "term": "à poil",
    "en": [
     "naked, stark naked"
@@ -89967,7 +89967,7 @@
    "id": "pompes-funebres",
    "type": "word",
    "level": "B2",
-   "place": 809,
+   "place": 815,
    "term": "pompes funèbres",
    "pos": "nom",
    "gender": "fpl",
@@ -89990,7 +89990,7 @@
    "id": "ca-fait-un-bail",
    "type": "expression",
    "level": "B2",
-   "place": 285,
+   "place": 303,
    "term": "ça fait un bail",
    "en": [
     "it's been ages"
@@ -90022,7 +90022,7 @@
    "id": "clou-de-girofle",
    "type": "word",
    "level": "B2",
-   "place": 892,
+   "place": 394,
    "term": "clou de girofle",
    "pos": "nom",
    "gender": "m",
@@ -90279,7 +90279,7 @@
    "id": "fr-etre-a-la-bourre",
    "type": "expression",
    "level": "B2",
-   "place": 532,
+   "place": 570,
    "term": "être à la bourre",
    "en": [
     "to be running late"
@@ -90532,7 +90532,7 @@
    "id": "fuseau-horaire",
    "type": "word",
    "level": "B2",
-   "place": 317,
+   "place": 346,
    "term": "fuseau horaire",
    "pos": "nom",
    "gender": "m",
@@ -90577,7 +90577,7 @@
    "id": "casier-judiciaire",
    "type": "word",
    "level": "B2",
-   "place": 267,
+   "place": 281,
    "term": "casier judiciaire",
    "pos": "nom",
    "gender": "m",
@@ -90599,7 +90599,7 @@
    "id": "baie-vitree",
    "type": "word",
    "level": "B2",
-   "place": 566,
+   "place": 337,
    "term": "baie vitrée",
    "pos": "nom",
    "gender": "f",
@@ -90622,7 +90622,7 @@
    "id": "cercle-vicieux",
    "type": "expression",
    "level": "B2",
-   "place": 252,
+   "place": 262,
    "term": "un cercle vicieux",
    "en": [
     "a vicious circle"
@@ -90645,7 +90645,7 @@
    "id": "bon-debarras",
    "type": "expression",
    "level": "B2",
-   "place": 604,
+   "place": 633,
    "term": "bon débarras !",
    "en": [
     "good riddance!"
@@ -90671,7 +90671,7 @@
    "id": "arts-plastiques",
    "type": "word",
    "level": "B2",
-   "place": 608,
+   "place": 636,
    "term": "arts plastiques",
    "pos": "nom",
    "gender": "mpl",
@@ -90723,7 +90723,7 @@
    "id": "cours-magistral",
    "type": "word",
    "level": "B2",
-   "place": 263,
+   "place": 276,
    "term": "cours magistral",
    "pos": "nom",
    "gender": "m",
@@ -90791,7 +90791,7 @@
    "id": "a-la-rigueur",
    "type": "expression",
    "level": "B2",
-   "place": 342,
+   "place": 378,
    "term": "à la rigueur",
    "en": [
     "if need be, at a pinch (UK), in a pinch (US)"
@@ -90820,7 +90820,7 @@
    "id": "de-justesse",
    "type": "expression",
    "level": "B2",
-   "place": 336,
+   "place": 370,
    "term": "de justesse",
    "en": [
     "only just, narrowly"
@@ -90897,7 +90897,7 @@
    "id": "pate-feuilletee",
    "type": "word",
    "level": "B2",
-   "place": 747,
+   "place": 382,
    "term": "pâte feuilletée",
    "pos": "nom",
    "gender": "f",
@@ -90984,7 +90984,7 @@
    "id": "fr-etre-en-petard",
    "type": "expression",
    "level": "B2",
-   "place": 731,
+   "place": 743,
    "term": "être en pétard",
    "en": [
     "to be furious"
@@ -91027,7 +91027,7 @@
    "id": "pendre-la-cremaillere",
    "type": "expression",
    "level": "B2",
-   "place": 454,
+   "place": 495,
    "term": "pendre la crémaillère",
    "en": [
     "to have a house-warming party"
@@ -91056,7 +91056,7 @@
    "id": "fr-prendre-un-rateau",
    "type": "expression",
    "level": "B2",
-   "place": 871,
+   "place": 874,
    "term": "prendre un râteau",
    "en": [
     "to get turned down, to get knocked back (by someone you fancy)"
@@ -91191,7 +91191,7 @@
    "id": "raton-laveur",
    "type": "word",
    "level": "B2",
-   "place": 749,
+   "place": 758,
    "term": "raton laveur",
    "pos": "nom",
    "gender": "m",
@@ -91474,7 +91474,7 @@
    "id": "mere-porteuse",
    "type": "word",
    "level": "B2",
-   "place": 634,
+   "place": 659,
    "term": "mère porteuse",
    "pos": "nom",
    "gender": "f",
@@ -91496,7 +91496,7 @@
    "id": "peine-capitale",
    "type": "word",
    "level": "B2",
-   "place": 483,
+   "place": 524,
    "term": "peine capitale",
    "pos": "nom",
    "gender": "f",
@@ -91767,7 +91767,7 @@
    "id": "en-vadrouille",
    "type": "expression",
    "level": "B2",
-   "place": 759,
+   "place": 768,
    "term": "en vadrouille",
    "en": [
     "out and about, wandering around"
@@ -91968,7 +91968,7 @@
    "id": "tu-parles",
    "type": "expression",
    "level": "B2",
-   "place": 441,
+   "place": 483,
    "term": "tu parles !",
    "en": [
     "yeah, right!, you must be joking!"
@@ -92342,7 +92342,7 @@
    "id": "jeu-d-enfant",
    "type": "word",
    "level": "B2",
-   "place": 502,
+   "place": 543,
    "term": "jeu d'enfant",
    "pos": "nom",
    "gender": "m",
@@ -92544,7 +92544,7 @@
    "id": "fou-rire",
    "type": "word",
    "level": "B2",
-   "place": 413,
+   "place": 455,
    "term": "fou rire",
    "pos": "nom",
    "gender": "m",
@@ -92654,7 +92654,7 @@
    "id": "legitime-defense",
    "type": "word",
    "level": "B2",
-   "place": 568,
+   "place": 602,
    "term": "légitime défense",
    "pos": "nom",
    "gender": "f",
@@ -92695,7 +92695,7 @@
    "id": "arme-a-feu",
    "type": "word",
    "level": "B2",
-   "place": 312,
+   "place": 339,
    "term": "arme à feu",
    "pos": "nom",
    "gender": "f",
@@ -92795,7 +92795,7 @@
    "id": "eau-douce",
    "type": "word",
    "level": "B2",
-   "place": 411,
+   "place": 454,
    "term": "eau douce",
    "pos": "nom",
    "gender": "f",
@@ -92961,7 +92961,7 @@
    "id": "etat-civil",
    "type": "word",
    "level": "B2",
-   "place": 258,
+   "place": 269,
    "term": "état civil",
    "pos": "nom",
    "gender": "m",
@@ -93021,7 +93021,7 @@
    "id": "gros-titre",
    "type": "word",
    "level": "B2",
-   "place": 290,
+   "place": 310,
    "term": "gros titre",
    "pos": "nom",
    "gender": "m",
@@ -93138,7 +93138,7 @@
    "id": "siege-social",
    "type": "word",
    "level": "B2",
-   "place": 253,
+   "place": 263,
    "term": "siège social",
    "pos": "nom",
    "gender": "m",
@@ -93161,7 +93161,7 @@
    "id": "garde-du-corps",
    "type": "word",
    "level": "B2",
-   "place": 737,
+   "place": 748,
    "term": "garde du corps",
    "pos": "nom",
    "gender": "mf",
@@ -93180,7 +93180,7 @@
    "id": "soins-intensifs",
    "type": "word",
    "level": "B2",
-   "place": 452,
+   "place": 298,
    "term": "soins intensifs",
    "pos": "nom",
    "gender": "mpl",
@@ -93225,7 +93225,7 @@
    "id": "ame-soeur",
    "type": "word",
    "level": "B2",
-   "place": 639,
+   "place": 664,
    "term": "âme sœur",
    "pos": "nom",
    "gender": "f",
@@ -93339,7 +93339,7 @@
    "id": "chirurgie-esthetique",
    "type": "word",
    "level": "B2",
-   "place": 605,
+   "place": 634,
    "term": "chirurgie esthétique",
    "pos": "nom",
    "gender": "f",
@@ -93360,7 +93360,7 @@
    "id": "pate-de-maisons",
    "type": "word",
    "level": "B2",
-   "place": 580,
+   "place": 266,
    "term": "pâté de maisons",
    "pos": "nom",
    "gender": "m",
@@ -93546,7 +93546,7 @@
    "id": "poids-lourd",
    "type": "word",
    "level": "B2",
-   "place": 373,
+   "place": 415,
    "term": "poids lourd",
    "pos": "nom",
    "gender": "m",
@@ -93572,7 +93572,7 @@
    "id": "tueur-en-serie",
    "type": "word",
    "level": "B2",
-   "place": 719,
+   "place": 731,
    "term": "tueur en série",
    "pos": "nom",
    "gender": "mf",
@@ -93594,7 +93594,7 @@
    "id": "trou-noir",
    "type": "word",
    "level": "B2",
-   "place": 658,
+   "place": 679,
    "term": "trou noir",
    "pos": "nom",
    "gender": "m",
@@ -93656,7 +93656,7 @@
    "id": "composteur",
    "type": "word",
    "level": "B2",
-   "place": 541,
+   "place": 579,
    "term": "composteur",
    "pos": "nom",
    "gender": "m",
@@ -93787,7 +93787,7 @@
    "id": "enroue",
    "type": "word",
    "level": "B2",
-   "place": 657,
+   "place": 279,
    "term": "enroué",
    "pos": "adjectif",
    "en": [
@@ -93811,7 +93811,7 @@
    "id": "compostage",
    "type": "word",
    "level": "B2",
-   "place": 442,
+   "place": 484,
    "term": "compostage",
    "pos": "nom",
    "gender": "m",
@@ -93930,7 +93930,7 @@
    "id": "sens-dessus-dessous",
    "type": "expression",
    "level": "B2",
-   "place": 500,
+   "place": 541,
    "term": "sens dessus dessous",
    "en": [
     "upside down, in a mess"
@@ -93956,7 +93956,7 @@
    "id": "a-plat-ventre",
    "type": "expression",
    "level": "B2",
-   "place": 703,
+   "place": 717,
    "term": "à plat ventre",
    "en": [
     "flat on one's stomach, face down"
@@ -94114,7 +94114,7 @@
    "id": "tourner-en-rond",
    "type": "expression",
    "level": "B2",
-   "place": 300,
+   "place": 323,
    "term": "tourner en rond",
    "en": [
     "to go round in circles, to get nowhere"
@@ -94137,7 +94137,7 @@
    "id": "en-travers",
    "type": "expression",
    "level": "B2",
-   "place": 647,
+   "place": 670,
    "term": "en travers (de)",
    "en": [
     "across, sideways across"
@@ -94211,7 +94211,7 @@
    "id": "en-miettes",
    "type": "expression",
    "level": "B2",
-   "place": 624,
+   "place": 650,
    "term": "en miettes",
    "en": [
     "in pieces, in bits",
@@ -94448,7 +94448,7 @@
    "id": "au-large",
    "type": "expression",
    "level": "B2",
-   "place": 533,
+   "place": 571,
    "term": "au large (de)",
    "en": [
     "offshore, out at sea",
@@ -94472,7 +94472,7 @@
    "id": "a-l-ecart",
    "type": "expression",
    "level": "B2",
-   "place": 283,
+   "place": 301,
    "term": "à l'écart (de)",
    "en": [
     "away from the others, apart",
@@ -95208,7 +95208,7 @@
    "id": "d-un-jour-a-l-autre",
    "type": "expression",
    "level": "B2",
-   "place": 217,
+   "place": 218,
    "term": "d'un jour à l'autre",
    "en": [
     "any day now",
@@ -95233,7 +95233,7 @@
    "id": "d-une-minute-a-l-autre",
    "type": "expression",
    "level": "B2",
-   "place": 401,
+   "place": 444,
    "term": "d'une minute à l'autre",
    "en": [
     "any minute now"
@@ -95620,7 +95620,7 @@
    "id": "a-vie",
    "type": "expression",
    "level": "B2",
-   "place": 249,
+   "place": 258,
    "term": "à vie",
    "en": [
     "for life, lifetime"
@@ -96267,7 +96267,7 @@
    "id": "tout-au-plus",
    "type": "expression",
    "level": "B2",
-   "place": 237,
+   "place": 243,
    "term": "tout au plus",
    "en": [
     "at the very most"
@@ -96462,7 +96462,7 @@
    "id": "a-perte-de-vue",
    "type": "expression",
    "level": "B2",
-   "place": 744,
+   "place": 754,
    "term": "à perte de vue",
    "en": [
     "as far as the eye can see"
@@ -96705,7 +96705,7 @@
    "id": "a-toute-allure",
    "type": "expression",
    "level": "B2",
-   "place": 618,
+   "place": 644,
    "term": "à toute allure",
    "en": [
     "at full speed, at top speed"
@@ -96733,7 +96733,7 @@
    "id": "a-la-hate",
    "type": "expression",
    "level": "B2",
-   "place": 728,
+   "place": 740,
    "term": "à la hâte",
    "en": [
     "hastily, in haste"
@@ -96851,7 +96851,7 @@
    "id": "tout-haut",
    "type": "expression",
    "level": "B2",
-   "place": 431,
+   "place": 473,
    "term": "tout haut",
    "en": [
     "out loud, aloud"
@@ -96880,7 +96880,7 @@
    "id": "tout-bas",
    "type": "expression",
    "level": "B2",
-   "place": 415,
+   "place": 457,
    "term": "tout bas",
    "en": [
     "in a whisper, very quietly"
@@ -96914,7 +96914,7 @@
    "id": "mot-a-mot",
    "type": "expression",
    "level": "B2",
-   "place": 341,
+   "place": 377,
    "term": "mot à mot",
    "en": [
     "word for word"
@@ -97185,7 +97185,7 @@
    "id": "a-l-ancienne",
    "type": "expression",
    "level": "B2",
-   "place": 479,
+   "place": 520,
    "term": "à l'ancienne",
    "en": [
     "traditional, the old-fashioned way"
@@ -97235,7 +97235,7 @@
    "id": "a-merveille",
    "type": "expression",
    "level": "B2",
-   "place": 389,
+   "place": 433,
    "term": "à merveille",
    "en": [
     "wonderfully, perfectly"
@@ -97265,7 +97265,7 @@
    "id": "a-la-perfection",
    "type": "expression",
    "level": "B2",
-   "place": 408,
+   "place": 451,
    "term": "à la perfection",
    "en": [
     "to perfection, perfectly"
@@ -97334,7 +97334,7 @@
    "id": "sur-la-pointe-des-pieds",
    "type": "expression",
    "level": "B2",
-   "place": 550,
+   "place": 587,
    "term": "sur la pointe des pieds",
    "en": [
     "on tiptoe"
@@ -97365,7 +97365,7 @@
    "id": "les-yeux-fermes",
    "type": "expression",
    "level": "B2",
-   "place": 582,
+   "place": 613,
    "term": "les yeux fermés",
    "en": [
     "with one's eyes closed",
@@ -97418,7 +97418,7 @@
    "id": "a-reculons",
    "type": "expression",
    "level": "B2",
-   "place": 847,
+   "place": 851,
    "term": "à reculons",
    "en": [
     "backwards",
@@ -97471,7 +97471,7 @@
    "id": "a-l-oeil-nu",
    "type": "expression",
    "level": "B2",
-   "place": 616,
+   "place": 642,
    "term": "à l'œil nu",
    "en": [
     "with the naked eye, to the naked eye"
@@ -97493,7 +97493,7 @@
    "id": "a-tout-hasard",
    "type": "expression",
    "level": "B2",
-   "place": 279,
+   "place": 296,
    "term": "à tout hasard",
    "en": [
     "just in case, on the off chance"
@@ -97516,7 +97516,7 @@
    "id": "au-juste",
    "type": "expression",
    "level": "B2",
-   "place": 241,
+   "place": 248,
    "term": "au juste",
    "en": [
     "exactly"
@@ -97643,7 +97643,7 @@
    "id": "a-portee-de-main",
    "type": "expression",
    "level": "B2",
-   "place": 302,
+   "place": 326,
    "term": "à portée de main",
    "en": [
     "within reach, at hand"
@@ -97672,7 +97672,7 @@
    "id": "hors-de-portee",
    "type": "expression",
    "level": "B2",
-   "place": 325,
+   "place": 355,
    "term": "hors de portée",
    "en": [
     "out of reach"
@@ -97746,7 +97746,7 @@
    "id": "tel-quel",
    "type": "expression",
    "level": "B2",
-   "place": 265,
+   "place": 278,
    "term": "tel quel / telle quelle",
    "en": [
     "as it is, as is"
@@ -97772,7 +97772,7 @@
    "id": "de-bouche-a-oreille",
    "type": "expression",
    "level": "B2",
-   "place": 268,
+   "place": 282,
    "term": "de bouche à oreille",
    "en": [
     "by word of mouth"
@@ -97963,7 +97963,7 @@
    "id": "en-sueur",
    "type": "expression",
    "level": "B2",
-   "place": 630,
+   "place": 656,
    "term": "en sueur",
    "en": [
     "sweating, covered in sweat"
@@ -98011,7 +98011,7 @@
    "id": "en-liberte",
    "type": "expression",
    "level": "B2",
-   "place": 395,
+   "place": 439,
    "term": "en liberté",
    "en": [
     "free, on the loose",
@@ -98205,7 +98205,7 @@
    "id": "en-deuil",
    "type": "expression",
    "level": "B2",
-   "place": 585,
+   "place": 616,
    "term": "en deuil",
    "en": [
     "in mourning"
@@ -98253,7 +98253,7 @@
    "id": "a-la-une",
    "type": "expression",
    "level": "B2",
-   "place": 414,
+   "place": 456,
    "term": "à la une",
    "en": [
     "on the front page, in the headlines"
@@ -98277,7 +98277,7 @@
    "id": "hors-du-commun",
    "type": "expression",
    "level": "B2",
-   "place": 439,
+   "place": 481,
    "term": "hors du commun",
    "en": [
     "out of the ordinary, extraordinary"
@@ -98302,7 +98302,7 @@
    "id": "de-bonne-foi",
    "type": "expression",
    "level": "B2",
-   "place": 324,
+   "place": 354,
    "term": "de bonne foi",
    "en": [
     "in good faith, sincere"
@@ -98330,7 +98330,7 @@
    "id": "de-mauvaise-foi",
    "type": "expression",
    "level": "B2",
-   "place": 282,
+   "place": 300,
    "term": "de mauvaise foi",
    "en": [
     "in bad faith, insincere"
@@ -98360,7 +98360,7 @@
    "id": "en-apparence",
    "type": "expression",
    "level": "B2",
-   "place": 260,
+   "place": 271,
    "term": "en apparence",
    "en": [
     "seemingly, on the surface"
@@ -98385,7 +98385,7 @@
    "id": "au-ralenti",
    "type": "expression",
    "level": "B2",
-   "place": 423,
+   "place": 465,
    "term": "au ralenti",
    "en": [
     "in slow motion",
@@ -98411,7 +98411,7 @@
    "id": "a-l-arret",
    "type": "expression",
    "level": "B2",
-   "place": 368,
+   "place": 409,
    "term": "à l'arrêt",
    "en": [
     "stationary, not moving",
@@ -98438,7 +98438,7 @@
    "id": "a-l-etroit",
    "type": "expression",
    "level": "B2",
-   "place": 722,
+   "place": 734,
    "term": "à l'étroit",
    "en": [
     "cramped, short of space"
@@ -98463,7 +98463,7 @@
    "id": "en-douce",
    "type": "expression",
    "level": "B2",
-   "place": 726,
+   "place": 738,
    "term": "en douce",
    "en": [
     "on the sly, on the quiet"
@@ -98493,7 +98493,7 @@
    "id": "par-defaut",
    "type": "expression",
    "level": "B2",
-   "place": 220,
+   "place": 221,
    "term": "par défaut",
    "en": [
     "by default"
@@ -98589,7 +98589,7 @@
    "id": "au-premier-abord",
    "type": "expression",
    "level": "B2",
-   "place": 330,
+   "place": 361,
    "term": "au premier abord",
    "en": [
     "at first sight, at first"
@@ -98867,7 +98867,7 @@
    "id": "par-la-meme-occasion",
    "type": "expression",
    "level": "B2",
-   "place": 292,
+   "place": 314,
    "term": "par la même occasion",
    "en": [
     "at the same time, while one is at it"
@@ -100294,7 +100294,7 @@
    "id": "toucher-du-bois",
    "type": "expression",
    "level": "B2",
-   "place": 517,
+   "place": 556,
    "term": "toucher du bois",
    "en": [
     "to touch wood (UK), to knock on wood (US)"
@@ -100359,7 +100359,7 @@
    "id": "tirer-au-sort",
    "type": "expression",
    "level": "B2",
-   "place": 425,
+   "place": 467,
    "term": "tirer au sort",
    "en": [
     "to draw lots",
@@ -100509,7 +100509,7 @@
    "id": "rentrer-dans-l-ordre",
    "type": "expression",
    "level": "B2",
-   "place": 348,
+   "place": 385,
    "term": "rentrer dans l'ordre",
    "en": [
     "to go back to normal, to sort itself out"
@@ -100532,7 +100532,7 @@
    "id": "changer-d-air",
    "type": "expression",
    "level": "B2",
-   "place": 334,
+   "place": 367,
    "term": "changer d'air",
    "en": [
     "to have a change of scene, to get away"
@@ -100556,7 +100556,7 @@
    "id": "prendre-la-fuite",
    "type": "expression",
    "level": "B2",
-   "place": 410,
+   "place": 453,
    "term": "prendre la fuite",
    "en": [
     "to run away, to flee"
@@ -100632,7 +100632,7 @@
    "type": "construction",
    "pos": "loc. verbale",
    "level": "B2",
-   "place": 239,
+   "place": 245,
    "term": "prendre la peine de + infinitif",
    "en": [
     "to take the trouble to, to bother to"
@@ -100654,7 +100654,7 @@
    "id": "passer-inapercu",
    "type": "expression",
    "level": "B2",
-   "place": 278,
+   "place": 295,
    "term": "passer inaperçu",
    "en": [
     "to go unnoticed"
@@ -100678,7 +100678,7 @@
    "id": "laisser-a-desirer",
    "type": "expression",
    "level": "B2",
-   "place": 522,
+   "place": 561,
    "term": "laisser à désirer",
    "en": [
     "to leave a lot to be desired"
@@ -100702,7 +100702,7 @@
    "id": "donner-raison",
    "type": "expression",
    "level": "B2",
-   "place": 235,
+   "place": 240,
    "term": "donner raison (à qqn)",
    "en": [
     "to agree with, to side with",
@@ -100731,7 +100731,7 @@
    "id": "donner-tort",
    "type": "expression",
    "level": "B2",
-   "place": 319,
+   "place": 348,
    "term": "donner tort (à qqn)",
    "en": [
     "to disagree with, to say (someone) is wrong",
@@ -100783,7 +100783,7 @@
    "id": "mettre-en-scene",
    "type": "expression",
    "level": "B2",
-   "place": 365,
+   "place": 405,
    "term": "mettre en scène",
    "en": [
     "to direct, to stage (a play)",
@@ -100850,7 +100850,7 @@
    "id": "tenir-parole",
    "type": "expression",
    "level": "B2",
-   "place": 339,
+   "place": 373,
    "term": "tenir parole",
    "en": [
     "to keep one's word, to keep one's promise"
@@ -100899,7 +100899,7 @@
    "id": "lacher-prise",
    "type": "expression",
    "level": "B2",
-   "place": 259,
+   "place": 270,
    "term": "lâcher prise",
    "en": [
     "to let go"
@@ -100947,7 +100947,7 @@
    "id": "mettre-a-la-porte",
    "type": "expression",
    "level": "B2",
-   "place": 287,
+   "place": 307,
    "term": "mettre (qqn) à la porte",
    "en": [
     "to throw (someone) out",
@@ -101076,7 +101076,7 @@
    "type": "construction",
    "pos": "loc. verbale",
    "level": "B2",
-   "place": 262,
+   "place": 275,
    "term": "avoir recours à",
    "en": [
     "to resort to, to turn to"
@@ -101123,7 +101123,7 @@
    "id": "tuer-le-temps",
    "type": "expression",
    "level": "B2",
-   "place": 359,
+   "place": 398,
    "term": "tuer le temps",
    "en": [
     "to kill time"
@@ -101550,7 +101550,7 @@
    "id": "louche-noun",
    "type": "word",
    "level": "B2",
-   "place": 572,
+   "place": 260,
    "term": "louche",
    "en": [
     "ladle"
@@ -101618,7 +101618,7 @@
    "id": "heroine-drug",
    "type": "word",
    "level": "B2",
-   "place": 750,
+   "place": 759,
    "term": "héroïne",
    "en": [
     "heroin"
@@ -105191,7 +105191,7 @@
    "id": "albanie",
    "type": "word",
    "level": "B2",
-   "place": 289,
+   "place": 309,
    "term": "Albanie",
    "pos": "nom",
    "gender": "f",
@@ -105214,7 +105214,7 @@
    "id": "antigua-et-barbuda",
    "type": "word",
    "level": "B2",
-   "place": 407,
+   "place": 450,
    "term": "Antigua-et-Barbuda",
    "pos": "nom",
    "gender": "f",
@@ -105264,7 +105264,7 @@
    "id": "armenie",
    "type": "word",
    "level": "B2",
-   "place": 275,
+   "place": 290,
    "term": "Arménie",
    "pos": "nom",
    "gender": "f",
@@ -105287,7 +105287,7 @@
    "id": "bahamas",
    "type": "word",
    "level": "B2",
-   "place": 432,
+   "place": 474,
    "term": "Bahamas",
    "pos": "nom",
    "gender": "fpl",
@@ -105334,7 +105334,7 @@
    "id": "bahrein",
    "type": "word",
    "level": "B2",
-   "place": 388,
+   "place": 432,
    "term": "Bahreïn",
    "pos": "nom",
    "gender": "m",
@@ -105381,7 +105381,7 @@
    "id": "barbade",
    "type": "word",
    "level": "B2",
-   "place": 375,
+   "place": 417,
    "term": "Barbade",
    "pos": "nom",
    "gender": "f",
@@ -105428,7 +105428,7 @@
    "id": "belize",
    "type": "word",
    "level": "B2",
-   "place": 397,
+   "place": 440,
    "term": "Belize",
    "pos": "nom",
    "gender": "m",
@@ -105475,7 +105475,7 @@
    "id": "bhoutan",
    "type": "word",
    "level": "B2",
-   "place": 501,
+   "place": 542,
    "term": "Bhoutan",
    "pos": "nom",
    "gender": "m",
@@ -105522,7 +105522,7 @@
    "id": "bosnie-herzegovine",
    "type": "word",
    "level": "B2",
-   "place": 538,
+   "place": 576,
    "term": "Bosnie-Herzégovine",
    "pos": "nom",
    "gender": "f",
@@ -105549,7 +105549,7 @@
    "id": "botswana",
    "type": "word",
    "level": "B2",
-   "place": 510,
+   "place": 549,
    "term": "Botswana",
    "pos": "nom",
    "gender": "m",
@@ -105596,7 +105596,7 @@
    "id": "brunei",
    "type": "word",
    "level": "B2",
-   "place": 453,
+   "place": 494,
    "term": "Brunei",
    "pos": "nom",
    "gender": "m",
@@ -105643,7 +105643,7 @@
    "id": "cap-vert",
    "type": "word",
    "level": "B2",
-   "place": 473,
+   "place": 514,
    "term": "Cap-Vert",
    "pos": "nom",
    "gender": "m",
@@ -105692,7 +105692,7 @@
    "id": "chypre",
    "type": "word",
    "level": "B2",
-   "place": 529,
+   "place": 568,
    "term": "Chypre",
    "pos": "nom",
    "gender": "f",
@@ -105736,7 +105736,7 @@
    "id": "comores",
    "type": "word",
    "level": "B2",
-   "place": 464,
+   "place": 505,
    "term": "Comores",
    "pos": "nom",
    "gender": "fpl",
@@ -105783,7 +105783,7 @@
    "id": "croatie",
    "type": "word",
    "level": "B2",
-   "place": 261,
+   "place": 274,
    "term": "Croatie",
    "pos": "nom",
    "gender": "f",
@@ -105806,7 +105806,7 @@
    "id": "djibouti",
    "type": "word",
    "level": "B2",
-   "place": 491,
+   "place": 532,
    "term": "Djibouti",
    "pos": "nom",
    "gender": "m",
@@ -105853,7 +105853,7 @@
    "id": "dominique",
    "type": "word",
    "level": "B2",
-   "place": 482,
+   "place": 523,
    "term": "Dominique",
    "pos": "nom",
    "gender": "f",
@@ -105900,7 +105900,7 @@
    "id": "erythree",
    "type": "word",
    "level": "B2",
-   "place": 443,
+   "place": 485,
    "term": "Érythrée",
    "pos": "nom",
    "gender": "f",
@@ -105947,7 +105947,7 @@
    "id": "estonie",
    "type": "word",
    "level": "B2",
-   "place": 610,
+   "place": 637,
    "term": "Estonie",
    "pos": "nom",
    "gender": "f",
@@ -105994,7 +105994,7 @@
    "id": "eswatini",
    "type": "word",
    "level": "B2",
-   "place": 637,
+   "place": 662,
    "term": "Eswatini",
    "pos": "nom",
    "gender": "m",
@@ -106039,7 +106039,7 @@
    "id": "fidji",
    "type": "word",
    "level": "B2",
-   "place": 619,
+   "place": 645,
    "term": "Fidji",
    "pos": "nom",
    "gender": "fpl",
@@ -106092,7 +106092,7 @@
    "id": "gabon",
    "type": "word",
    "level": "B2",
-   "place": 601,
+   "place": 630,
    "term": "Gabon",
    "pos": "nom",
    "gender": "m",
@@ -106139,7 +106139,7 @@
    "id": "gambie",
    "type": "word",
    "level": "B2",
-   "place": 547,
+   "place": 584,
    "term": "Gambie",
    "pos": "nom",
    "gender": "f",
@@ -106186,7 +106186,7 @@
    "id": "georgie",
    "type": "word",
    "level": "B2",
-   "place": 418,
+   "place": 460,
    "term": "Géorgie",
    "pos": "nom",
    "gender": "f",
@@ -106209,7 +106209,7 @@
    "id": "grenade",
    "type": "word",
    "level": "B2",
-   "place": 592,
+   "place": 621,
    "term": "Grenade",
    "pos": "nom",
    "gender": "f",
@@ -106256,7 +106256,7 @@
    "id": "guinee-bissau",
    "type": "word",
    "level": "B2",
-   "place": 628,
+   "place": 654,
    "term": "Guinée-Bissau",
    "pos": "nom",
    "gender": "f",
@@ -106303,7 +106303,7 @@
    "id": "guinee-equatoriale",
    "type": "word",
    "level": "B2",
-   "place": 565,
+   "place": 600,
    "term": "Guinée équatoriale",
    "pos": "nom",
    "gender": "f",
@@ -106350,7 +106350,7 @@
    "id": "guyana",
    "type": "word",
    "level": "B2",
-   "place": 556,
+   "place": 592,
    "term": "Guyana",
    "pos": "nom",
    "gender": "m",
@@ -106397,7 +106397,7 @@
    "id": "iles-marshall",
    "type": "word",
    "level": "B2",
-   "place": 583,
+   "place": 614,
    "term": "Îles Marshall",
    "pos": "nom",
    "gender": "fpl",
@@ -106444,7 +106444,7 @@
    "id": "iles-salomon",
    "type": "word",
    "level": "B2",
-   "place": 574,
+   "place": 607,
    "term": "Îles Salomon",
    "pos": "nom",
    "gender": "fpl",
@@ -106488,7 +106488,7 @@
    "id": "islande",
    "type": "word",
    "level": "B2",
-   "place": 318,
+   "place": 347,
    "term": "Islande",
    "pos": "nom",
    "gender": "f",
@@ -106511,7 +106511,7 @@
    "id": "jamaique",
    "type": "word",
    "level": "B2",
-   "place": 304,
+   "place": 328,
    "term": "Jamaïque",
    "pos": "nom",
    "gender": "f",
@@ -106534,7 +106534,7 @@
    "id": "kiribati",
    "type": "word",
    "level": "B2",
-   "place": 712,
+   "place": 726,
    "term": "Kiribati",
    "pos": "nom",
    "gender": "f",
@@ -106581,7 +106581,7 @@
    "id": "kosovo",
    "type": "word",
    "level": "B2",
-   "place": 682,
+   "place": 700,
    "term": "Kosovo",
    "pos": "nom",
    "gender": "m",
@@ -106628,7 +106628,7 @@
    "id": "koweit",
    "type": "word",
    "level": "B2",
-   "place": 721,
+   "place": 733,
    "term": "Koweït",
    "pos": "nom",
    "gender": "m",
@@ -106675,7 +106675,7 @@
    "id": "lesotho",
    "type": "word",
    "level": "B2",
-   "place": 700,
+   "place": 715,
    "term": "Lesotho",
    "pos": "nom",
    "gender": "m",
@@ -106719,7 +106719,7 @@
    "id": "lettonie",
    "type": "word",
    "level": "B2",
-   "place": 646,
+   "place": 669,
    "term": "Lettonie",
    "pos": "nom",
    "gender": "f",
@@ -106766,7 +106766,7 @@
    "id": "liechtenstein",
    "type": "word",
    "level": "B2",
-   "place": 664,
+   "place": 685,
    "term": "Liechtenstein",
    "pos": "nom",
    "gender": "m",
@@ -106810,7 +106810,7 @@
    "id": "lituanie",
    "type": "word",
    "level": "B2",
-   "place": 361,
+   "place": 401,
    "term": "Lituanie",
    "pos": "nom",
    "gender": "f",
@@ -106833,7 +106833,7 @@
    "id": "macedoine-du-nord",
    "type": "word",
    "level": "B2",
-   "place": 730,
+   "place": 742,
    "term": "Macédoine du Nord",
    "pos": "nom",
    "gender": "f",
@@ -106883,7 +106883,7 @@
    "id": "maldives",
    "type": "word",
    "level": "B2",
-   "place": 739,
+   "place": 749,
    "term": "Maldives",
    "pos": "nom",
    "gender": "fpl",
@@ -106930,7 +106930,7 @@
    "id": "malte",
    "type": "word",
    "level": "B2",
-   "place": 350,
+   "place": 387,
    "term": "Malte",
    "pos": "nom",
    "gender": "f",
@@ -106953,7 +106953,7 @@
    "id": "maurice",
    "type": "word",
    "level": "B2",
-   "place": 691,
+   "place": 707,
    "term": "Maurice",
    "pos": "nom",
    "gender": "f",
@@ -107006,7 +107006,7 @@
    "id": "micronesie",
    "type": "word",
    "level": "B2",
-   "place": 673,
+   "place": 693,
    "term": "Micronésie",
    "pos": "nom",
    "gender": "f",
@@ -107053,7 +107053,7 @@
    "id": "moldavie",
    "type": "word",
    "level": "B2",
-   "place": 655,
+   "place": 677,
    "term": "Moldavie",
    "pos": "nom",
    "gender": "f",
@@ -107097,7 +107097,7 @@
    "id": "mongolie",
    "type": "word",
    "level": "B2",
-   "place": 335,
+   "place": 368,
    "term": "Mongolie",
    "pos": "nom",
    "gender": "f",
@@ -107120,7 +107120,7 @@
    "id": "montenegro",
    "type": "word",
    "level": "B2",
-   "place": 800,
+   "place": 806,
    "term": "Monténégro",
    "pos": "nom",
    "gender": "m",
@@ -107167,7 +107167,7 @@
    "id": "namibie",
    "type": "word",
    "level": "B2",
-   "place": 785,
+   "place": 793,
    "term": "Namibie",
    "pos": "nom",
    "gender": "f",
@@ -107214,7 +107214,7 @@
    "id": "nauru",
    "type": "word",
    "level": "B2",
-   "place": 746,
+   "place": 756,
    "term": "Nauru",
    "pos": "nom",
    "gender": "f",
@@ -107261,7 +107261,7 @@
    "id": "palaos",
    "type": "word",
    "level": "B2",
-   "place": 753,
+   "place": 762,
    "term": "Palaos",
    "pos": "nom",
    "gender": "fpl",
@@ -107308,7 +107308,7 @@
    "id": "panama",
    "type": "word",
    "level": "B2",
-   "place": 807,
+   "place": 813,
    "term": "Panama",
    "pos": "nom",
    "gender": "m",
@@ -107355,7 +107355,7 @@
    "id": "qatar",
    "type": "word",
    "level": "B2",
-   "place": 770,
+   "place": 778,
    "term": "Qatar",
    "pos": "nom",
    "gender": "m",
@@ -107402,7 +107402,7 @@
    "id": "saint-kitts-et-nevis",
    "type": "word",
    "level": "B2",
-   "place": 825,
+   "place": 830,
    "term": "Saint-Kitts-et-Nevis",
    "pos": "nom",
    "gender": "m",
@@ -107455,7 +107455,7 @@
    "id": "saint-marin",
    "type": "word",
    "level": "B2",
-   "place": 760,
+   "place": 769,
    "term": "Saint-Marin",
    "pos": "nom",
    "gender": "m",
@@ -107499,7 +107499,7 @@
    "id": "saint-vincent-et-les-grenadines",
    "type": "word",
    "level": "B2",
-   "place": 778,
+   "place": 786,
    "term": "Saint-Vincent-et-les-Grenadines",
    "pos": "nom",
    "gender": "m",
@@ -107549,7 +107549,7 @@
    "id": "sainte-lucie",
    "type": "word",
    "level": "B2",
-   "place": 815,
+   "place": 820,
    "term": "Sainte-Lucie",
    "pos": "nom",
    "gender": "f",
@@ -107599,7 +107599,7 @@
    "id": "samoa",
    "type": "word",
    "level": "B2",
-   "place": 792,
+   "place": 799,
    "term": "Samoa",
    "pos": "nom",
    "gender": "fpl",
@@ -107646,7 +107646,7 @@
    "id": "sao-tome-et-principe",
    "type": "word",
    "level": "B2",
-   "place": 842,
+   "place": 846,
    "term": "Sao Tomé-et-Principe",
    "pos": "nom",
    "gender": "m",
@@ -107690,7 +107690,7 @@
    "id": "seychelles",
    "type": "word",
    "level": "B2",
-   "place": 877,
+   "place": 879,
    "term": "Seychelles",
    "pos": "nom",
    "gender": "fpl",
@@ -107737,7 +107737,7 @@
    "id": "slovenie",
    "type": "word",
    "level": "B2",
-   "place": 852,
+   "place": 856,
    "term": "Slovénie",
    "pos": "nom",
    "gender": "f",
@@ -107781,7 +107781,7 @@
    "id": "suriname",
    "type": "word",
    "level": "B2",
-   "place": 860,
+   "place": 864,
    "term": "Suriname",
    "pos": "nom",
    "gender": "m",
@@ -107834,7 +107834,7 @@
    "id": "timor-oriental",
    "type": "word",
    "level": "B2",
-   "place": 887,
+   "place": 889,
    "term": "Timor oriental",
    "pos": "nom",
    "gender": "m",
@@ -107936,7 +107936,7 @@
    "id": "trinite-et-tobago",
    "type": "word",
    "level": "B2",
-   "place": 895,
+   "place": 896,
    "term": "Trinité-et-Tobago",
    "pos": "nom",
    "gender": "f",
@@ -108080,7 +108080,7 @@
    "id": "vanuatu",
    "type": "word",
    "level": "B2",
-   "place": 868,
+   "place": 872,
    "term": "Vanuatu",
    "pos": "nom",
    "gender": "m",
@@ -108127,7 +108127,7 @@
    "id": "vatican",
    "type": "word",
    "level": "B2",
-   "place": 834,
+   "place": 839,
    "term": "Vatican",
    "pos": "nom",
    "gender": "m",
@@ -108667,7 +108667,7 @@
    "id": "mot-ou-or",
    "type": "word",
    "level": "A1",
-   "place": 55,
+   "place": 57,
    "rank": 77,
    "term": "ou",
    "en": [
@@ -108689,7 +108689,7 @@
    "id": "mot-ce",
    "type": "word",
    "level": "A1",
-   "place": 53,
+   "place": 55,
    "rank": 76,
    "term": "ce / cet / cette",
    "en": [
@@ -108751,7 +108751,7 @@
    "id": "mot-toi",
    "type": "word",
    "level": "A1",
-   "place": 69,
+   "place": 70,
    "rank": 79,
    "term": "toi",
    "en": [
@@ -108777,7 +108777,7 @@
    "id": "mot-sur",
    "type": "word",
    "level": "A1",
-   "place": 50,
+   "place": 51,
    "rank": 78,
    "term": "sur",
    "en": [
@@ -108839,7 +108839,7 @@
    "id": "mot-parce-que",
    "type": "word",
    "level": "A1",
-   "place": 58,
+   "place": 60,
    "rank": 81,
    "term": "parce que",
    "en": [
@@ -108869,7 +108869,7 @@
    "id": "mot-ils",
    "type": "word",
    "level": "A1",
-   "place": 60,
+   "place": 63,
    "rank": 82,
    "term": "ils",
    "en": [
@@ -108891,7 +108891,7 @@
    "id": "mot-elles",
    "type": "word",
    "level": "A1",
-   "place": 76,
+   "place": 77,
    "rank": 86,
    "term": "elles",
    "en": [
@@ -108913,7 +108913,7 @@
    "id": "mot-ton",
    "type": "word",
    "level": "A1",
-   "place": 66,
+   "place": 68,
    "rank": 84,
    "term": "ton / ta",
    "en": [
@@ -108939,7 +108939,7 @@
    "id": "mot-quel",
    "type": "word",
    "level": "A1",
-   "place": 73,
+   "place": 74,
    "rank": 85,
    "term": "quel / quelle",
    "en": [
@@ -108965,7 +108965,7 @@
    "id": "mot-sans",
    "type": "word",
    "level": "A1",
-   "place": 63,
+   "place": 88,
    "rank": 83,
    "term": "sans",
    "en": [
@@ -108986,7 +108986,7 @@
    "id": "mot-sous",
    "type": "word",
    "level": "A1",
-   "place": 78,
+   "place": 91,
    "rank": 87,
    "term": "sous",
    "en": [
@@ -109012,7 +109012,7 @@
    "id": "mot-quoi",
    "type": "word",
    "level": "A1",
-   "place": 81,
+   "place": 80,
    "rank": 88,
    "term": "quoi",
    "en": [
@@ -109038,7 +109038,7 @@
    "id": "mot-voila",
    "type": "word",
    "level": "A1",
-   "place": 84,
+   "place": 94,
    "rank": 89,
    "term": "voilà",
    "en": [
@@ -109071,7 +109071,7 @@
    "id": "mot-voici",
    "type": "word",
    "level": "A1",
-   "place": 88,
+   "place": 97,
    "rank": 90,
    "term": "voici",
    "en": [
@@ -109255,7 +109255,7 @@
    "id": "comment-ca-s-ecrit",
    "type": "expression",
    "level": "A1",
-   "place": 91,
+   "place": 87,
    "term": "comment ça s'écrit ?",
    "en": [
     "how do you spell it?",

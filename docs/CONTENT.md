@@ -410,8 +410,8 @@ New cards come in the recommended order unless the learner picks another one in 
 - After those, A1 to B2 go from the most useful cards to those that can wait. Words that mostly come from films (*lieutenant*, *flingue*), slang, and rare things are near the end.
 - C1 and C2 go on by frequency, with the words that came up from an easier level spread among the others. The single words of the core deck come after its expressions there.
 - Words on one theme, words that look alike (*un rose*, *une rose*), and the countries are spread out, so that no two days are all about the police or all about nationalities. The countries don't come in the first third of a level.
-- A word for France and its Québec partner come close together. An informal one can come later than the neutral word.
-- The small words (*je*, *avec*) come from the ninth card of the A1 expressions on, in turn with the numbers and the phrases a beginner needs first. They share one new card in five, so a small word put early pushes *deux* or *je voudrais* back. *Tu* and *vous* are well before *tu / vous*, which compares them.
+- A word for France and its Québec partner are close together in the list. A learner meets their own region's word at that place and the other one at the end of the level, unless they don't study the other region. An informal word can come later than the neutral one.
+- The small words (*je*, *avec*) come from the ninth card of the A1 expressions on, in turn with the numbers and the phrases a beginner needs first. They share every second card at first, so a small word put early pushes *deux* or *je voudrais* back. *Tu* and *vous* are well before *tu / vous*, which compares them.
 - A lesson's words come at about the time of the lesson. *L'addition* comes early at A1, since ordering at a café is one of the first lessons.
 
 #### Adding words

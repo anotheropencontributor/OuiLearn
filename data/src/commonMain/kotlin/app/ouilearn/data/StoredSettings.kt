@@ -74,6 +74,7 @@ internal val STORED_SETTINGS: List<StoredSetting<*>> = listOf(
     choices("types", { types }) { copy(types = it.withIdiomsMerged()) },
     choice("new_card_order", { newCardOrder }) { copy(newCardOrder = it) },
     number("phrase_every", { phraseEvery }) { copy(phraseEvery = it) },
+    flag("share_phrases", { sharePhrases }) { copy(sharePhrases = it) },
     flag("review_mastered", { reviewMastered }) { copy(reviewMastered = it) },
     flag("mix_easier_words", { mixEasierWords }) { copy(mixEasierWords = it) },
     number("easier_per_day", { easierPerDay }) { copy(easierPerDay = it) },

@@ -427,13 +427,13 @@ class StudyRepositoryTest {
     fun oneNewCardInFiveIsAnExpression() = runBlocking {
         // setUp's twenty entries are in the core deck, the expressions and idioms.
         installFrequent()
-        val queue = repo.buildQueue(settings.copy(newPerDay = 10), now = noon).map { it.entryId }
+        val queue = repo.buildQueue(settings.copy(newPerDay = 10, sharePhrases = false), now = noon).map { it.entryId }
         assertEquals(listOf("f1", "f2", "f3", "f4"), queue.take(4))
         assertTrue(queue[4].startsWith("w"))
         assertEquals(listOf("f5", "f6", "f7", "f8"), queue.subList(5, 9))
         assertTrue(queue[9].startsWith("w"))
 
-        val oneInThree = repo.buildQueue(settings.copy(newPerDay = 6, phraseEvery = 3), now = noon).map { it.entryId.take(1) }
+        val oneInThree = repo.buildQueue(settings.copy(newPerDay = 6, sharePhrases = false, phraseEvery = 3), now = noon).map { it.entryId.take(1) }
         assertEquals(listOf("f", "f", "w", "f", "f", "w"), oneInThree)
     }
 
@@ -442,10 +442,28 @@ class StudyRepositoryTest {
         installFrequent()
         // Two words started on an earlier day: the next phrase comes after two more words, not four.
         listOf("f1", "f2").forEach { makeReview(it, Direction.Recognition, noon + 30 * day) }
-        val queue = repo.buildQueue(settings.copy(directions = StudyDirections.FrenchToEnglish), now = noon).map { it.entryId }
+        val queue = repo.buildQueue(settings.copy(directions = StudyDirections.FrenchToEnglish, sharePhrases = false), now = noon).map { it.entryId }
         assertEquals(listOf("f3", "f4"), queue.take(2))
         assertTrue(queue[2].startsWith("w"))
         assertEquals(listOf("f5", "f6"), queue.subList(3, 5))
+    }
+
+    /** Sixty words and the core deck's twenty: one new card in four, day after day, until both end together. */
+    @Test
+    fun aLevelsExpressionsAreSharedOutOverIt() = runBlocking {
+        installFrequent(count = 60)
+        val learner = settings.copy(newPerDay = 10, directions = StudyDirections.FrenchToEnglish)
+        val kinds: List<Pair<Int, Int>> = (0..7).map { d ->
+            val today = noon + d * day
+            val new = repo.buildQueue(learner, now = today).filter { it.state == CardState.New }
+            new.forEach { repo.grade(it, Rating.Easy, learner, 1_000, today) }
+            new.count { it.entryId.startsWith("w") } to new.size
+        }
+        assertEquals(80, kinds.sumOf { it.second })
+        assertTrue("$kinds", kinds.all { it.first in 2..3 })
+        // Expressions turned off leave the words alone, and nothing waits for them.
+        val wordsOnly = repo.buildQueue(learner.copy(decks = setOf("frequency")), now = noon + 9 * day)
+        assertTrue(wordsOnly.none { it.state == CardState.New })
     }
 
     @Test

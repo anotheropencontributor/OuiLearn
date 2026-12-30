@@ -12,6 +12,7 @@
 package app.ouilearn.data
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class PhraseMixTest {
@@ -54,6 +55,48 @@ class PhraseMixTest {
         assertEquals(listOf("p3", "w1", "w2"), mix(words, more.drop(2), Started(0, 2)).take(3))
         // A learner who has words already keeps the usual mix.
         assertEquals(listOf("w1", "w2", "p1"), mix(words, more, Started(6, 3)).take(3))
+    }
+
+    /** What the mix of [words] words and [phrases] phrases gives when it is built again after every card. */
+    private fun shared(words: Int, phrases: Int, early: Int = 0, started: Started = Started(0, 0)): String {
+        val w = List(words) { "w" }
+        val p = List(phrases) { "p" }
+        var (ws, ps) = 0 to 0
+        return buildString {
+            repeat(words + phrases) {
+                val left = Left(words - ws, phrases - ps)
+                val next = mixPhrases(w.drop(ws), p.drop(ps), 5, { 0 }, early = { early }, left = { left }) { Started(started.words + ws, started.phrases + ps) }.first()
+                append(next)
+                if (next == "w") ws++ else ps++
+            }
+        }
+    }
+
+    @Test
+    fun aGroupsPhrasesAreSharedOutOverIt() {
+        assertEquals("wwwp".repeat(20), shared(300, 100).take(80))
+        val inOneGo = mixPhrases(List(300) { "w" }, List(110) { "p" }, 5, { 0 }, left = { Left(300, 110) }, started = none).joinToString("")
+        assertEquals(inOneGo, shared(300, 110))
+        // The sizes of the levels, and a group with more phrases than words.
+        for ((w, p) in listOf(657 to 234, 1737 to 510, 2632 to 1040, 2058 to 922, 100 to 300)) {
+            val mix = shared(w, p)
+            assertTrue("$w and $p: $mix", Regex("p+|w+").findAll(mix).all { it.value.length <= 7 })
+            assertTrue("$w and $p: $mix", Regex(if (p <= w) "p+" else "w+").findAll(mix).all { it.value.length <= 2 })
+        }
+    }
+
+    /** One new card in five for most of B2, as it was before the phrases were shared out: more phrases from then on, but no run of them. */
+    @Test
+    fun aLearnerPartWayThroughCatchesUpOverTheRest() {
+        val mix = shared(558, 547, started = Started(1500, 375))
+        assertTrue(mix, Regex("p+|w+").findAll(mix.dropLast(10)).all { it.value.length <= 3 })
+    }
+
+    @Test
+    fun theFirstCardsHaveAPhraseInEveryTwo() {
+        val mix = shared(657, 234, early = 150)
+        assertEquals("wp".repeat(75), mix.take(150))
+        assertTrue(mix, Regex("p+|w+").findAll(mix).all { it.value.length <= 7 })
     }
 
     @Test

@@ -796,6 +796,23 @@ interface CardDao {
     suspend fun startedByLevel(): List<StartedCount>
 
     /**
+     * How many words, and how many expressions and idioms, of these [levels] could still come on their own: those the learner
+     * studies, with no card started, marked, or asked for.
+     */
+    @Query(
+        """
+        SELECT e.level AS level, e.deck = 'core' AS phrase, COUNT(*) AS count
+        FROM entries e
+        WHERE e.level IN (:levels) AND NOT e.custom AND e.type IN (:types) AND e.type != 'Sentence' AND e.region IN (:regions) AND e.deck IN (:decks)
+            AND (e.deck != 'topics' OR EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic IN (:topics)))
+            AND NOT ($UNLISTED)
+            AND NOT EXISTS (SELECT 1 FROM cards s WHERE s.entryId = e.id AND (s.state != 'New' OR s.introducedAt IS NOT NULL OR s.flag != 'None' OR s.priority > 0))
+        GROUP BY e.level, e.deck = 'core'
+        """
+    )
+    suspend fun leftByLevel(levels: List<String>, types: List<String>, regions: List<String>, decks: List<String>, topics: List<String>): List<StartedCount>
+
+    /**
      * How many words [fresh] could introduce today, by the same rules, so Today and the widget never
      * offer new cards that a session then can't find. A word counts once, as a session takes one
      * direction of it a day.

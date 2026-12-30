@@ -120,6 +120,8 @@ import app.ouilearn.ui.res.settings_retention
 import app.ouilearn.ui.res.settings_retention_help
 import app.ouilearn.ui.res.settings_review_mastered
 import app.ouilearn.ui.res.settings_review_mastered_help
+import app.ouilearn.ui.res.settings_share_phrases
+import app.ouilearn.ui.res.settings_share_phrases_help
 import app.ouilearn.ui.res.settings_show_articles
 import app.ouilearn.ui.res.settings_show_articles_help
 import app.ouilearn.ui.res.settings_show_examples
@@ -461,6 +463,14 @@ internal fun ContentFolder(
         help = stringResource(Res.string.settings_order_help),
     ) { o -> vm.update { it.copy(newCardOrder = o) } }
     if (s.newCardOrder != NewCardOrder.Random) {
+        SwitchRow(
+            stringResource(Res.string.settings_share_phrases),
+            s.sharesPhrases,
+            { v -> vm.update { it.copy(sharePhrases = v) } },
+            stringResource(Res.string.settings_share_phrases_help),
+        )
+    }
+    if (s.newCardOrder != NewCardOrder.Random && !s.sharesPhrases) {
         val oneIn = (2..10).associateWith { stringResource(Res.string.settings_phrase_every_value, it) }
         SliderRow(
             stringResource(Res.string.settings_phrase_every),

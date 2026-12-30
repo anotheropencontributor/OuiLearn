@@ -22,6 +22,7 @@ import app.ouilearn.data.db.LevelCount
 import app.ouilearn.data.db.LevelProgress
 import app.ouilearn.data.db.PART_PHRASES
 import app.ouilearn.data.db.PART_SENTENCES
+import app.ouilearn.data.db.StartedCount
 import kotlinx.coroutines.flow.Flow
 
 /**
@@ -171,6 +172,9 @@ suspend fun CardDao.untriagedWords(scope: StudyScope): List<EasyWord> =
 
 fun CardDao.observeUntriaged(scope: StudyScope): Flow<Int> =
     observeUntriaged(scope.startLevel, scope.decks, scope.topics, scope.regions)
+
+suspend fun CardDao.leftByLevel(scope: StudyScope, levels: List<String>): List<StartedCount> =
+    leftByLevel(levels, scope.types, scope.regions, scope.decks, scope.topics)
 
 suspend fun CardDao.levelStarted(scope: StudyScope, level: String): LevelCount = levelStarted(level, scope.regions, scope.types, scope.decks)
 

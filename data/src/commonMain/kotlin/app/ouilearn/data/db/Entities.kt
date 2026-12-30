@@ -155,7 +155,7 @@ data class AnswerTime(val entryId: String, val direction: Direction, val reviewe
 /** How many [words] of [topic] were answered. */
 data class TopicWords(val topic: String, val words: Int)
 
-/** Entries started at a CEFR level, counting the core deck's expressions and idioms ([phrase]) apart from other words. */
+/** Entries of a CEFR level that are started, or left to start, counting the core deck's expressions and idioms ([phrase]) apart from other words. */
 data class StartedCount(val level: String, val phrase: Boolean, val count: Int)
 
 /** Words started out of total words at a CEFR level. */

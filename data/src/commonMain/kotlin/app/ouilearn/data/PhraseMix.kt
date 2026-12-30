@@ -13,7 +13,8 @@ package app.ouilearn.data
 
 /**
  * Puts expressions and idioms among the words of each level, so that one new card in [every] is a
- * phrase: a few words, then a phrase, while both last.
+ * phrase: a few words, then a phrase, while both last. Where [left] says how many of each a group still
+ * has, it shares the phrases out over the group instead, and both end together.
  *
  * [words] and [phrases] each come in their own order. [group] gives the place of a card's level in
  * the overall order (lower first), and a level's words and phrases are mixed only with each other,
@@ -24,7 +25,8 @@ package app.ouilearn.data
  * long run of phrases to catch up.
  *
  * [opening] is how many phrases a group starts with when the learner has started no words of it yet.
- * They are lent from the mix: words come alone afterwards until it has caught up.
+ * With one phrase in [every], they are lent from the mix: words come alone afterwards until it has caught up.
+ * [early] is how many of a group's first cards have a phrase in every two. It is for a group that is shared out.
  */
 internal fun <T> mixPhrases(
     words: List<T>,
@@ -32,6 +34,8 @@ internal fun <T> mixPhrases(
     every: Int,
     group: (T) -> Int,
     opening: (Int) -> Int = { 0 },
+    early: (Int) -> Int = { 0 },
+    left: (Int) -> Left? = { null },
     started: (Int) -> Started,
 ): List<T> {
     val gap = (every - 1).coerceAtLeast(1)
@@ -42,6 +46,7 @@ internal fun <T> mixPhrases(
     var wordsStarted = 0
     var phrasesStarted = 0
     var toOpenWith = 0
+    var shared: Shared? = null
     while (w < words.size || p < phrases.size) {
         val wordGroup = words.getOrNull(w)?.let(group)
         val phraseGroup = phrases.getOrNull(p)?.let(group)
@@ -50,11 +55,13 @@ internal fun <T> mixPhrases(
             current = next
             val s = started(next)
             wordsStarted = s.words
-            phrasesStarted = maxOf(s.phrases, s.words / gap - 1)
+            shared = left(next)?.let { Shared(it.words, it.phrases, cards = s.words + s.phrases, early = early(next)) }
+            phrasesStarted = if (shared != null) s.phrases else maxOf(s.phrases, s.words / gap - 1)
             toOpenWith = if (s.words == 0) opening(next) else 0
         }
         val phrase = phraseGroup == next &&
-            (wordGroup != next || phrasesStarted < toOpenWith || (phrasesStarted + 1) * gap <= wordsStarted)
+            (wordGroup != next || phrasesStarted < toOpenWith || shared?.phraseIsNext ?: ((phrasesStarted + 1) * gap <= wordsStarted))
+        shared?.take(phrase)
         if (phrase) {
             out += phrases[p++]
             phrasesStarted++
@@ -66,5 +73,36 @@ internal fun <T> mixPhrases(
     return out
 }
 
+/**
+ * A group's phrases shared out over it. A phrase comes at every nth card, counting back from the group's last, and what is
+ * left of both gives the n. So a session that is built again goes on as it was, and a learner who has
+ * started more of one kind gets a little more of the other from then on, never a long run of it. A handful left among hundreds comes near the end. [cards] is how many
+ * of the group they have started, for the [early] ones.
+ */
+private class Shared(private var words: Int, private var phrases: Int, private var cards: Int, private val early: Int) {
+    val phraseIsNext: Boolean
+        get() = when {
+            cards < early -> cards % 2 == 1
+            phrases <= words -> isTurnOf(phrases)
+            else -> !isTurnOf(words)
+        }
+
+    /** Whether the rarer kind, with [few] left, comes at this card. */
+    private fun isTurnOf(few: Int): Boolean {
+        val all = words + phrases
+        // Rounded up: with 3.2 cards to a phrase, one in four comes until exactly three are left to each, and then one in three.
+        val every = (all + few - 1) / few.coerceAtLeast(1)
+        return every > 0 && (all - 1) % every == 0
+    }
+
+    fun take(phrase: Boolean) {
+        if (phrase) phrases-- else words--
+        cards++
+    }
+}
+
 /** Words and phrases of a level that the learner has started. */
 internal data class Started(val words: Int, val phrases: Int)
+
+/** Words and phrases of a level that the learner has not started, of those they study. */
+internal data class Left(val words: Int, val phrases: Int)

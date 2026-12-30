@@ -966,6 +966,8 @@
     <string name="order_frequency">Most common words first</string>
     <string name="order_random">Random within each level</string>
     <string name="settings_order_help">Words you added on purpose and your own cards always come first, and cards at your level come before easier ones. Recommended order: the most useful words of each level first, chosen by hand. Most common words first: by how often a word is said in films and series. Random within each level: a level’s words, expressions, and idioms in a random order. The first two put an expression or idiom among the words every few cards.</string>
+    <string name="settings_share_phrases">Share out expressions over the level</string>
+    <string name="settings_share_phrases_help">The expressions and idioms of a level come evenly among its words, so that both end together: about one new card in four. At A1, every other card is a phrase, a number, or a small word at first. Turn this off to choose how often one comes.</string>
     <string name="settings_phrase_every">Expressions and idioms among new cards</string>
     <string name="settings_phrase_every_value">1 in %1$d</string>
     <string name="settings_phrase_every_help">How often a new card is an expression or idiom rather than a single word</string>

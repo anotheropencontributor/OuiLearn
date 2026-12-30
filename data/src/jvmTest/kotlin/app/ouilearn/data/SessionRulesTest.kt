@@ -591,11 +591,23 @@ class SessionRulesTest {
     fun aBeginnerOpensWithExpressions() = runBlocking {
         installOpening()
         install("core", phrases("p", Level.A1, 30))
-        val first = fresh(settings.copy(startLevel = Level.A1, newPerDay = 45))
+        val first = fresh(settings.copy(startLevel = Level.A1, newPerDay = 45, sharePhrases = false))
         assertEquals((1..8).map { "p$it" }, first.take(8))
         assertEquals("p9", first[44])
         assertTrue(first.subList(8, 44).none { it.startsWith("p") })
         assertEquals("A2", listOf("g1", "g2", "g3", "g4"), fresh(settings).take(4))
+    }
+
+    /** Then every other card is one until card 150, and what is left is shared out over the rest of the level. */
+    @Test
+    fun aBeginnersFirstCardsHaveAnExpressionInEveryTwo() = runBlocking {
+        installOpening()
+        install("core", phrases("p", Level.A1, 130))
+        val first = fresh(settings.copy(startLevel = Level.A1, newPerDay = 180)).map { it.startsWith("p") }
+        assertEquals(8 + 71, first.take(150).count { it })
+        assertTrue(first.take(8).all { it })
+        assertTrue(first.subList(8, 150).chunked(2).all { it.count { p -> p } == 1 })
+        assertTrue("$first", first.drop(150).count { it } in 5..6)
     }
 
     /**
@@ -631,7 +643,7 @@ class SessionRulesTest {
         install("frequency", words("c", Level.C1, 60) + words("b", Level.B1, 60))
         install("core", core(Level.C1) + core(Level.B1))
         suspend fun fromCore(level: Level) = fresh(settings.copy(startLevel = level, newPerDay = 50)).filter { it.startsWith("$level-") }.map { it[3] }
-        assertEquals(List(10) { 'x' }, fromCore(Level.C1))
-        assertTrue('w' in fromCore(Level.B1))
+        assertEquals(List(10) { 'x' }, fromCore(Level.C1).take(10))
+        assertTrue('w' in fromCore(Level.B1).take(10))
     }
 }

@@ -136,6 +136,7 @@ class SettingsRepositoryTest {
             types = setOf(EntryType.Word, EntryType.Connector),
             newCardOrder = NewCardOrder.Random,
             phraseEvery = 8,
+            sharePhrases = true,
             reviewMastered = false,
             mixEasierWords = false,
             easierPerDay = 9,

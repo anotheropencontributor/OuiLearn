@@ -978,6 +978,8 @@
     <string name="order_frequency">Mots les plus courants d’abord</string>
     <string name="order_random">Au hasard dans chaque niveau</string>
     <string name="settings_order_help">Les mots ajoutés exprès et vos propres cartes viennent toujours d’abord, et les cartes de votre niveau passent avant les plus faciles. Ordre recommandé : les mots les plus utiles de chaque niveau d’abord, choisis à la main. Mots les plus courants d’abord : selon leur fréquence dans les films et les séries. Au hasard dans chaque niveau : les mots, expressions et tournures d’un niveau dans un ordre aléatoire. Dans les deux premiers cas, une expression ou une tournure vient de temps en temps parmi les mots.</string>
+    <string name="settings_share_phrases">Répartir les expressions sur tout le niveau</string>
+    <string name="settings_share_phrases_help">Les expressions et les tournures d’un niveau arrivent régulièrement parmi ses mots, pour finir en même temps qu’eux : environ une nouvelle carte sur quatre. Au début du niveau A1, une carte sur deux est une expression, un nombre ou un petit mot. Désactivez cette option pour choisir vous-même leur fréquence.</string>
     <string name="settings_phrase_every">Expressions et tournures parmi les nouvelles cartes</string>
     <string name="settings_phrase_every_value">1 sur %1$d</string>
     <string name="settings_phrase_every_help">La part des nouvelles cartes qui sont des expressions ou des tournures plutôt que des mots seuls</string>

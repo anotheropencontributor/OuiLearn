@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 63,
+ "version": 64,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -1826,7 +1826,7 @@
    "id": "tp-filiale",
    "type": "word",
    "level": "B2",
-   "place": 1612,
+   "place": 1659,
    "term": "filiale",
    "en": [
     "subsidiary (company)"
@@ -1844,7 +1844,7 @@
    "id": "tp-interim",
    "type": "word",
    "level": "B2",
-   "place": 1195,
+   "place": 1220,
    "term": "intérim",
    "en": [
     "temping, temporary agency work",
@@ -1867,7 +1867,7 @@
    "id": "tp-alternance",
    "type": "word",
    "level": "B2",
-   "place": 1544,
+   "place": 1592,
    "term": "alternance",
    "en": [
     "work-study (alternating between school and a company)"
@@ -1911,7 +1911,7 @@
    "id": "tp-polyvalent",
    "type": "word",
    "level": "B2",
-   "place": 1396,
+   "place": 1444,
    "term": "polyvalent",
    "en": [
     "versatile",
@@ -1932,7 +1932,7 @@
    "id": "tp-deleguer",
    "type": "word",
    "level": "B2",
-   "place": 1284,
+   "place": 1320,
    "term": "déléguer",
    "en": [
     "to delegate"
@@ -1949,7 +1949,7 @@
    "id": "tp-anciennete",
    "type": "word",
    "level": "B2",
-   "place": 1473,
+   "place": 1521,
    "term": "ancienneté",
    "en": [
     "seniority, length of service"
@@ -1993,7 +1993,7 @@
    "id": "tp-cotisation",
    "type": "word",
    "level": "B2",
-   "place": 1075,
+   "place": 1085,
    "term": "cotisation",
    "en": [
     "contribution (to social security or a pension)",
@@ -2159,7 +2159,7 @@
    "id": "tp-chiffre-d-affaires",
    "type": "word",
    "level": "B2",
-   "place": 1019,
+   "place": 1022,
    "term": "chiffre d'affaires",
    "en": [
     "turnover (UK), revenue (US)"
@@ -2824,7 +2824,7 @@
    "id": "tp-tension-arterielle",
    "type": "word",
    "level": "B2",
-   "place": 1436,
+   "place": 1484,
    "term": "tension artérielle",
    "en": [
     "blood pressure"
@@ -3796,7 +3796,7 @@
    "id": "tp-faire-revenir",
    "type": "expression",
    "level": "B2",
-   "place": 1845,
+   "place": 1244,
    "term": "faire revenir",
    "en": [
     "to brown",
@@ -4875,7 +4875,7 @@
    "id": "tp-fin-du-mois",
    "type": "expression",
    "level": "B2",
-   "place": 1444,
+   "place": 1492,
    "term": "avoir du mal à boucler les fins de mois",
    "en": [
     "to struggle to make ends meet"
@@ -4978,7 +4978,7 @@
    "id": "tp-decouvert",
    "type": "expression",
    "level": "B2",
-   "place": 1033,
+   "place": 1038,
    "term": "être à découvert",
    "en": [
     "to be overdrawn"
@@ -5921,7 +5921,7 @@
    "id": "tp-empreinte-carbone",
    "type": "word",
    "level": "B2",
-   "place": 1138,
+   "place": 1156,
    "term": "empreinte carbone",
    "en": [
     "carbon footprint"
@@ -5981,7 +5981,7 @@
    "id": "tp-noyer",
    "type": "word",
    "level": "B2",
-   "place": 1895,
+   "place": 1900,
    "term": "noyer",
    "en": [
     "walnut tree",
@@ -6000,7 +6000,7 @@
    "id": "tp-pecher",
    "type": "word",
    "level": "B2",
-   "place": 1996,
+   "place": 2001,
    "term": "pêcher",
    "en": [
     "peach tree"
@@ -6297,7 +6297,7 @@
    "id": "tp-prendre-position",
    "type": "expression",
    "level": "B2",
-   "place": 1031,
+   "place": 1035,
    "term": "prendre position",
    "en": [
     "to take a stand"
@@ -6326,7 +6326,7 @@
    "id": "tp-descendre-dans-la-rue",
    "type": "expression",
    "level": "B2",
-   "place": 1502,
+   "place": 1550,
    "term": "descendre dans la rue",
    "en": [
     "to take to the streets"
@@ -6379,7 +6379,7 @@
    "id": "tp-faire-la-une",
    "type": "expression",
    "level": "B2",
-   "place": 1445,
+   "place": 1493,
    "term": "faire la une",
    "en": [
     "to make the headlines"
@@ -6408,7 +6408,7 @@
    "id": "tp-abstention",
    "type": "word",
    "level": "B2",
-   "place": 1639,
+   "place": 1673,
    "term": "abstention",
    "en": [
     "abstention",
@@ -6432,7 +6432,7 @@
    "id": "tp-assemblee-nationale",
    "type": "word",
    "level": "B2",
-   "place": 1232,
+   "place": 1261,
    "term": "Assemblée nationale",
    "en": [
     "National Assembly"
@@ -6451,7 +6451,7 @@
    "id": "tp-senat",
    "type": "word",
    "level": "B2",
-   "place": 1536,
+   "place": 1584,
    "term": "Sénat",
    "en": [
     "Senate"
@@ -6470,7 +6470,7 @@
    "id": "tp-chambre-des-communes",
    "type": "word",
    "level": "B2",
-   "place": 1154,
+   "place": 1174,
    "term": "Chambre des communes",
    "en": [
     "House of Commons (Canada)"
@@ -6500,7 +6500,7 @@
    "id": "tp-circonscription",
    "type": "word",
    "level": "B2",
-   "place": 1604,
+   "place": 1652,
    "term": "circonscription",
    "en": [
     "constituency (UK), electoral district (US), riding (Canada)"
@@ -6674,7 +6674,7 @@
    "id": "tp-scrutin",
    "type": "word",
    "level": "B2",
-   "place": 1078,
+   "place": 1088,
    "term": "scrutin",
    "en": [
     "ballot, vote",
@@ -6694,7 +6694,7 @@
    "id": "tp-legislatives",
    "type": "word",
    "level": "B2",
-   "place": 1571,
+   "place": 1619,
    "term": "législatives",
    "en": [
     "parliamentary elections"
@@ -6791,7 +6791,7 @@
    "id": "tp-referendum",
    "type": "word",
    "level": "B2",
-   "place": 1004,
+   "place": 1005,
    "term": "référendum",
    "en": [
     "referendum"
@@ -6809,7 +6809,7 @@
    "id": "tp-souverainiste",
    "type": "word",
    "level": "B2",
-   "place": 1831,
+   "place": 1842,
    "term": "souverainiste",
    "en": [
     "sovereigntist (in favour of Québec independence)"
@@ -7033,7 +7033,7 @@
    "id": "tp-se-reconcilier",
    "type": "expression",
    "level": "B2",
-   "place": 1244,
+   "place": 1275,
    "term": "se réconcilier",
    "en": [
     "to make up, to be reconciled"
@@ -7657,7 +7657,7 @@
    "id": "tp-verlan",
    "type": "word",
    "level": "B2",
-   "place": 1827,
+   "place": 1838,
    "term": "verlan",
    "en": [
     "back slang (French slang that swaps syllables)"
@@ -7793,7 +7793,7 @@
    "id": "tp-venere",
    "type": "word",
    "level": "B2",
-   "place": 1813,
+   "place": 1830,
    "term": "vénère",
    "en": [
     "really annoyed, really angry"
@@ -7828,7 +7828,7 @@
    "id": "tp-deg",
    "type": "word",
    "level": "B2",
-   "place": 1965,
+   "place": 1970,
    "term": "dég",
    "en": [
     "really disappointed, gutted (UK)",
@@ -7931,7 +7931,7 @@
    "id": "tp-ghoster",
    "type": "word",
    "level": "B2",
-   "place": 1851,
+   "place": 1856,
    "term": "ghoster",
    "en": [
     "to ghost (stop replying without explanation)"
@@ -7950,7 +7950,7 @@
    "id": "tp-cringe",
    "type": "word",
    "level": "B2",
-   "place": 2029,
+   "place": 2033,
    "term": "cringe",
    "en": [
     "cringey, cringeworthy"
@@ -7977,7 +7977,7 @@
    "id": "tp-avoir-le-seum",
    "type": "expression",
    "level": "B2",
-   "place": 1841,
+   "place": 1848,
    "term": "avoir le seum",
    "en": [
     "to be bitter, to be sore, to be gutted (UK, about a setback)"
@@ -8061,7 +8061,7 @@
    "id": "tp-c-est-mort",
    "type": "expression",
    "level": "B2",
-   "place": 1416,
+   "place": 1464,
    "term": "c'est mort",
    "en": [
     "no way, it's not happening, it's a lost cause"
@@ -8205,7 +8205,7 @@
    "id": "tp-en-mode",
    "type": "construction",
    "level": "B2",
-   "place": 1447,
+   "place": 1495,
    "term": "en mode…",
    "en": [
     "in … mode",
@@ -8286,7 +8286,7 @@
    "id": "tp-ca-passe-creme",
    "type": "expression",
    "level": "B2",
-   "place": 1800,
+   "place": 1822,
    "term": "ça passe crème",
    "en": [
     "it goes smoothly",
@@ -8323,7 +8323,7 @@
    "id": "tp-etre-en-pls",
    "type": "expression",
    "level": "B2",
-   "place": 2004,
+   "place": 2009,
    "term": "être en PLS",
    "en": [
     "to be wrecked, to be in a state"
@@ -8647,7 +8647,7 @@
    "id": "tp-pogner",
    "type": "word",
    "level": "B2",
-   "place": 1443,
+   "place": 1491,
    "term": "pogner",
    "en": [
     "to grab, to catch",
@@ -9048,7 +9048,7 @@
    "id": "tp-bg",
    "type": "word",
    "level": "B2",
-   "place": 1986,
+   "place": 1991,
    "term": "bg",
    "en": [
     "good-looking guy",
@@ -9743,7 +9743,7 @@
    "id": "tp-pib",
    "type": "word",
    "level": "B2",
-   "place": 1150,
+   "place": 1169,
    "term": "PIB",
    "en": [
     "GDP"
@@ -9762,7 +9762,7 @@
    "id": "tp-deficit",
    "type": "word",
    "level": "B2",
-   "place": 1043,
+   "place": 1049,
    "term": "déficit",
    "en": [
     "deficit"
@@ -9847,7 +9847,7 @@
    "id": "tp-reforme-des-retraites",
    "type": "word",
    "level": "B2",
-   "place": 1241,
+   "place": 1272,
    "term": "réforme des retraites",
    "en": [
     "pension reform"
@@ -10129,7 +10129,7 @@
    "id": "tp-ia-generative",
    "type": "word",
    "level": "B2",
-   "place": 1446,
+   "place": 1494,
    "term": "IA générative",
    "en": [
     "generative AI"
@@ -10185,7 +10185,7 @@
    "id": "tp-cyberattaque",
    "type": "word",
    "level": "B2",
-   "place": 1640,
+   "place": 1674,
    "term": "cyberattaque",
    "en": [
     "cyberattack"
@@ -10331,7 +10331,7 @@
    "id": "tp-selon-nos-informations",
    "type": "expression",
    "level": "B2",
-   "place": 1032,
+   "place": 1036,
    "term": "selon nos informations",
    "en": [
     "according to our sources"
@@ -10453,7 +10453,7 @@
    "id": "tp-sculpteur",
    "type": "word",
    "level": "B2",
-   "place": 1843,
+   "place": 1849,
    "term": "sculpteur",
    "en": [
     "sculptor"
@@ -10514,7 +10514,7 @@
    "id": "tp-strophe",
    "type": "word",
    "level": "B2",
-   "place": 1768,
+   "place": 1793,
    "term": "strophe",
    "en": [
     "stanza, verse"
@@ -10563,7 +10563,7 @@
    "id": "tp-mise-en-scene",
    "type": "word",
    "level": "B2",
-   "place": 1023,
+   "place": 1026,
    "term": "mise en scène",
    "en": [
     "direction, staging (of a play or film)"
@@ -10585,7 +10585,7 @@
    "id": "tp-metteur-en-scene",
    "type": "word",
    "level": "B2",
-   "place": 1237,
+   "place": 1267,
    "term": "metteur en scène",
    "en": [
     "director (theatre, also film)"
@@ -10710,7 +10710,7 @@
    "id": "tp-faire-un-tabac",
    "type": "expression",
    "level": "B2",
-   "place": 1846,
+   "place": 1851,
    "term": "faire un tabac",
    "en": [
     "to be a huge hit"

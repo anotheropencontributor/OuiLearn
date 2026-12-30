@@ -24,7 +24,7 @@ import org.junit.Assert.assertTrue
 import org.junit.BeforeClass
 import org.junit.Test
 
-/** The order of **Easier words**, and of those mixed into a session, on the decks the app comes with. */
+/** The order of **Easier words**, of those mixed into a session, and of the list to pick from, on the decks the app comes with. */
 class EasierWordsTest {
     private val study = StudyRepository(db)
 
@@ -57,6 +57,20 @@ class EasierWordsTest {
             val adjectives = first(learner(level, region), limit = 1500).filter { it.pos.orEmpty().startsWith("adj") }.take(30)
             val countries = adjectives.filter { it.isOf("countries") }.map { it.term }
             assertTrue("$level, $region: $countries", countries.size <= 5)
+        }
+    }
+
+    /** The core deck's cards have no frequency, and among its adjectives of B1 most are nationalities. */
+    @Test
+    fun theListToPickFromOpensWithFewNationalities() = runBlocking {
+        for (region in listOf(Region.France, Region.Quebec)) {
+            val words = study.untriagedWords(learner(Level.C2, region))
+            val entries = deck.getAll(words.map { it.id })
+            for ((level, ofLevel) in words.groupBy { it.level }) {
+                val adjectives = ofLevel.map { entries.getValue(it.id) }.filter { it.pos.orEmpty().startsWith("adj") }.take(30)
+                val countries = adjectives.filter { it.isOf("countries") }.map { it.term }
+                assertTrue("$level, $region: $countries", countries.size <= 2)
+            }
         }
     }
 

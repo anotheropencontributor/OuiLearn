@@ -503,7 +503,7 @@ interface CardDao {
     @Query("SELECT DISTINCT c.entryId FROM cards c WHERE $STARTED")
     fun observeStartedIds(): Flow<List<String>>
 
-    /** Every easier word not sorted yet, light enough to list them all and pick by hand. */
+    /** Every easier word not sorted yet, light enough to list them all and pick by hand: level by level, in the recommended order of new cards. */
     @Query(
         """
         SELECT e.id AS id, e.term AS term, e.gloss AS gloss, e.level AS level FROM entries e
@@ -511,7 +511,7 @@ interface CardDao {
             AND (e.deck != 'topics' OR EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic IN (:topics)))
             AND NOT EXISTS (SELECT 1 FROM cards c WHERE c.entryId = e.id AND (c.state != 'New' OR c.flag != 'None' OR c.priority != 0))
             AND NOT ($UNLISTED)
-        ORDER BY e.level, e.deck != 'core', COALESCE(e.rank, 999999), e.id
+        ORDER BY e.level, COALESCE(e.place, 999999), COALESCE(e.rank, 999999), e.id
         """
     )
     suspend fun untriagedWords(below: String, decks: List<String>, topics: List<String>, regions: List<String>): List<EasyWord>

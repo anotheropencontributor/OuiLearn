@@ -195,13 +195,13 @@ class DirectionSessionTest {
         }
     }
 
-    /** « week-end » waits for another day while « fin de semaine » is to be reviewed, but not in a session of new cards alone. */
+    /** « week-end » comes while « fin de semaine » is only reviewed, so free practice leaves it to the session. */
     @Test
-    fun aWordKeptApartFromAReviewStaysOutOfPractice() = runBlocking {
+    fun aWordThatComesBesideTheReviewOfItsPairStaysOutOfPractice() = runBlocking {
         val pair = Entry(id = "w1", type = EntryType.Word, level = Level.A1, term = "mot1", en = listOf("word 1"), rank = 1, synonyms = listOf(Alternative("mot2", card = "w2")))
         db.entries().upsert(listOf(pair.toEntity("frequency", custom = false, noon)))
         for (n in 1..30) started("w$n", Direction.Recognition, last = noon - 2 * day, due = if (n == 2) noon - day else noon + 9 * day)
-        assertTrue(session(null).none { it.entryId == "w1" })
+        assertTrue(session(null).any { it.entryId == "w1" })
         assertTrue(session(null, mode = StudyMode.NewOnly).any { it.entryId == "w1" })
         val free = practised(now = noon)
         assertTrue("$free", free.isNotEmpty() && "w1" !in free)

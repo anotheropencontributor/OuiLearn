@@ -19,8 +19,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
- * Words that a new one is kept apart from, because the learner meets them the same day. [links] has the
- * words that each of them names as another word for the same thing, for those that name one.
+ * Words that a new one is kept apart from, because the learner starts them the same day or has only just started them.
+ * [links] has the words that each of them names as another word for the same thing, for those that name one.
  */
 internal class MetWords(val ids: Set<String>, val links: Map<String, Set<String>>) {
     operator fun plus(other: MetWords) = MetWords(ids + other.ids, links + other.links)
@@ -28,6 +28,14 @@ internal class MetWords(val ids: Set<String>, val links: Map<String, Set<String>
 
 /** Keeps two words for one thing on different days. A pair met together is hard to keep apart. */
 internal class WordPairs(private val db: OuiDatabase) {
+    /**
+     * Those still new on the study day from [dayStart] to [dayEnd]. A word that is only reviewed isn't one of them: « salut » would
+     * wait for weeks, since « bonjour », « au revoir », or « ciao » has a review on most days. Nor is one that has been in its
+     * first steps for more than [RECENT_DAYS] days, or a word missed every day would hold the other for good.
+     */
+    suspend fun starting(dayStart: Long, dayEnd: Long) =
+        met(db.cards().startingSince(dayStart, dayEnd, recent = dayStart - RECENT_DAYS * StudyRepository.DAY_MILLIS.toLong()).toSet())
+
     suspend fun met(ids: Set<String>) = MetWords(ids, links(ids))
 
     /** [cards] with those behind the others that say the same as one before them or in [met]. See [pairsApart]. */
@@ -46,6 +54,8 @@ internal class WordPairs(private val db: OuiDatabase) {
     }
 
     private companion object {
+        const val RECENT_DAYS = 2
+
         /** In the stored entry of a word that names another word's card. */
         const val LINK = "\"card\":\""
     }

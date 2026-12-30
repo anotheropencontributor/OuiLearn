@@ -309,19 +309,39 @@ class SessionRulesTest {
         assertEquals("fefefefff", fresh(s).joinToString("") { it.take(1) })
     }
 
-    /** An easier word gives way only to a word asked for that comes with it. */
+    /** Easier words have the places that words asked for leave, and one gives way to a word asked for that says the same. */
     @Test
-    fun anEasierWordDoesNotWaitForAPairFarDownAList() = runBlocking {
-        install("frequency", words("f", Level.B1, 5) + entry("fin", Level.B1, rank = 6, same = "week-end") + entry("week-end", Level.A2, rank = 2) + entry("jour", Level.A2, rank = 1))
+    fun easierWordsGiveWayToWordsAskedFor() = runBlocking {
+        install("frequency", words("f", Level.B1, 9) + entry("fin", Level.B1, rank = 10, same = "week-end") + entry("week-end", Level.A2, rank = 2) + entry("jour", Level.A2, rank = 1))
         repo.prioritiseAll((1..5).map { "f$it" } + "fin")
-        val s = settings.copy(startLevel = Level.B1, newPerDay = 4, mixEasierWords = true, easierPerDay = 1)
-        assertEquals(setOf("week-end"), session(s).easier)
+        val s = settings.copy(startLevel = Level.B1, newPerDay = 4, mixEasierWords = true, easierPerDay = 2)
+        val full = session(s)
+        assertEquals(emptySet<String>(), full.easier)
+        assertEquals(listOf("f1", "f2", "f3", "f4"), full.cards.ids().sorted())
+
+        val more = s.copy(newPerDay = 8, easierPerDay = 1)
+        val roomy = session(more)
+        assertEquals(setOf("jour"), roomy.easier)
+        assertEquals(listOf("f1", "f2", "f3", "f4", "f5", "f6", "fin", "jour"), roomy.cards.ids().sorted())
+        assertEquals(8, repo.sessionSize(more, only = null, now = noon))
+    }
+
+    /** Moving up a level asks for the other direction of many words at once, which is no reason to stop easier ones. */
+    @Test
+    fun easierWordsStayBesideAskedWordsThatOnlyComeBack() = runBlocking {
+        install("frequency", words("f", Level.B1, 20) + words("e", Level.A2, 20))
+        for (n in 1..12) start("f$n")
+        repo.prioritiseAll((1..12).map { "f$it" })
+        val s = settings.copy(startLevel = Level.B1, newPerDay = 6, mixEasierWords = true, easierPerDay = 2, easierFollowsPace = false)
+        assertEquals(2, session(s).easier.size)
+        repo.prioritiseAll((13..18).map { "f$it" })
+        assertEquals(0, session(s).easier.size)
     }
 
     // Words for one thing
 
     @Test
-    fun aNewWordWaitsWhileItsPairIsReviewedOrComesAsAnEasierWord() = runBlocking {
+    fun aNewWordWaitsWhileItsPairStartsOrComesAsAnEasierWord() = runBlocking {
         install("frequency", listOf(entry("fin", Level.B1, rank = 0, same = "week-end"), entry("week-end", Level.A2, rank = 1)) + words("f", Level.B1, 9))
         val s = settings.copy(startLevel = Level.B1, newPerDay = 3)
         assertEquals("fin", fresh(s).first())
@@ -332,7 +352,27 @@ class SessionRulesTest {
         start("week-end", at = noon - 9 * day, due = noon - day)
         val reviewed = session(s)
         assertTrue(reviewed.cards.any { it.entryId == "week-end" && it.state == CardState.Review })
-        assertEquals(listOf("f1", "f2", "f3"), reviewed.cards.fresh().ids())
+        assertEquals("a review keeps nothing back", listOf("fin", "f1", "f2"), reviewed.cards.fresh().ids())
+
+        for ((from, waits) in listOf(noon - day to true, noon - 9 * day to false)) {
+            db.cards().upsert(card("week-end").copy(state = CardState.Learning, introducedAt = from, lastReview = from, due = noon - day))
+            assertEquals("in its first steps since $from", waits, "fin" !in fresh(s))
+        }
+    }
+
+    /** « salut » is linked to « bonjour », « au revoir », and « ciao », and one of them has a review on most days. */
+    @Test
+    fun aWordWithManyPartnersComesWhileTheyAreReviewed() = runBlocking {
+        val partners = listOf("bonjour", "au revoir", "ciao")
+        install(
+            "frequency",
+            partners.mapIndexed { n, id -> entry(id, Level.A2, rank = n) } + words("f", Level.A2, 9) +
+                Entry(id = "salut", type = EntryType.Word, level = Level.A2, term = "salut", en = listOf("hi"), rank = 0, variants = partners.map { Alternative(it, card = it) }),
+        )
+        for (id in partners) start(id, at = noon - 9 * day, due = noon - day)
+        assertTrue("salut" in fresh(settings))
+        db.cards().upsert(card("ciao").copy(lastReview = noon, due = noon + 9 * day))
+        assertTrue("and once one was answered today", "salut" in fresh(now = noon + 60_000))
     }
 
     // Directions

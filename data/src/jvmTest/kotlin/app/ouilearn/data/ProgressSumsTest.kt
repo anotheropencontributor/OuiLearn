@@ -110,6 +110,7 @@ class ProgressSumsTest {
                         learning = words.count { it.flagRank == 0 && it.learnedCards == 0 && it.newCards < it.totalCards },
                         unsure = words.count { it.flagRank == Flag.Shaky.ordinal },
                         ignored = words.count { it.flagRank == Flag.Ignored.ordinal },
+                        smallWords = 0,
                     )
                 }
                 assertEquals("levels, round $round, $types, $decks", expected, db.cards().observeLevelProgress(regions, types, decks).first())

@@ -244,6 +244,12 @@ class SessionCards(private val practice: Boolean = false) {
         return met to counted.filter { it.again }.mapTo(LinkedHashSet()) { it.id } - met
     }
 
+    /** The words known before that a card asked in a direction new to them, without those in [new] and those answered Again. */
+    fun askedAnew(new: Set<String>): Set<String> {
+        val (_, missed) = words(new)
+        return answers.filter { it.card.state == CardState.New && !it.forgotten }.mapTo(LinkedHashSet()) { it.id } - new - missed
+    }
+
     /** The cards of the words answered Again, without those in [new], for going over them once more. */
     fun slipped(new: Set<String>): List<CardEntity> {
         val (_, words) = words(new)

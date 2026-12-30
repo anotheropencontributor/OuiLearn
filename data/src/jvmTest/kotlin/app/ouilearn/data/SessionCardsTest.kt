@@ -248,6 +248,18 @@ class SessionCardsTest {
         assertEquals(setOf("new") to setOf("old"), session.words(new = setOf("new", "unseen")))
     }
 
+    /** The day counts the second card of a known word as new too, so the end names it apart from the new words. */
+    @Test
+    fun aKnownWordAskedInANewDirectionIsNamedOnItsOwn() {
+        val session = session(fresh("new"), CardEntity("turned", Direction.Production), CardEntity("missed", Direction.Production), review("old"))
+        for (rating in listOf(Rating.Good, Rating.Good, Rating.Again, Rating.Good)) {
+            session.next(0)
+            session.answer(review(session.current!!.entryId, session.current!!.direction), rating)
+        }
+        assertEquals(setOf("turned"), session.askedAnew(new = setOf("new")))
+        assertEquals(setOf("new") to setOf("missed"), session.words(new = setOf("new")))
+    }
+
     @Test
     fun aWordAnsweredElsewhereComesBackOnlyForAStepToDo() {
         val session = session(review("a"), review("a", Direction.Production), review("b"), review("c"))

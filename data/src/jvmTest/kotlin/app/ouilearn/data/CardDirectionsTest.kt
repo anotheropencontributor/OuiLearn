@@ -241,4 +241,23 @@ class CardDirectionsTest {
             assertTrue(repo.practiceSession(s.copy(directions = StudyDirections.EnglishToFrench), "food").all { it.direction == Direction.Production })
         }
     }
+
+    /** **Practise these** on a list: words not met yet are asked as they would be met, and a known one in the direction forgotten most. */
+    @Test
+    fun practiceOfChosenWordsAsksUnknownOnesInFrenchFirst() = runBlocking {
+        db.cards().addListeningCards()
+        val s = both.copy(listeningCards = true)
+        started("w1", Direction.Production)
+        val missed = db.cards().forEntry("w2").first { it.direction == Direction.Production }
+        started("w2", Direction.Recognition)
+        db.cards().upsert(missed.copy(state = CardState.Review, lapses = 2, reps = 4))
+        val ids = (1..12).map { "w$it" }
+        val rounds = List(6) { repo.practiceWords(s, ids + "w3") }
+        for (cards in rounds) {
+            assertEquals(ids.sorted(), cards.map { it.entryId }.sorted())
+            for (c in cards) assertEquals(c.entryId, if (c.entryId in setOf("w1", "w2")) Direction.Production else Direction.Recognition, c.direction)
+        }
+        assertTrue("not in the order of the list", rounds.distinctBy { cards -> cards.map { it.entryId } }.size > 1)
+        assertTrue(repo.practiceWords(s.copy(directions = StudyDirections.EnglishToFrench), ids).all { it.direction == Direction.Production })
+    }
 }

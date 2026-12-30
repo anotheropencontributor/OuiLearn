@@ -158,14 +158,18 @@ data class TopicWords(val topic: String, val words: Int)
 /** Entries of a CEFR level that are started, or left to start, counting the core deck's expressions and idioms ([phrase]) apart from other words. */
 data class StartedCount(val level: String, val phrase: Boolean, val count: Int)
 
+/** What the learner asked for and has yet to come: words not met yet ([unmet]), words that come [back] in another direction, and [sentences]. */
+data class AskedCount(val unmet: Int, val back: Int, val sentences: Int)
+
 /** Words started out of total words at a CEFR level. */
 data class LevelCount(val level: String, val total: Int, val started: Int)
 
 /**
  * The words of a CEFR level: those [learned] in study, those [marked] I know it, those in their first
- * steps ([learning]), and those marked Not sure ([unsure]). Those [ignored] aren't in the [total].
+ * steps ([learning]), and those marked Not sure ([unsure]). Those [ignored] aren't in the [total]. Of the [marked] ones, [smallWords] are
+ * cards for « je », « avec », and the like, which an update can have marked ([app.ouilearn.data.KnownSmallWords]).
  */
-data class LevelProgress(val level: String, val total: Int, val learned: Int, val marked: Int, val learning: Int, val unsure: Int, val ignored: Int) {
+data class LevelProgress(val level: String, val total: Int, val learned: Int, val marked: Int, val learning: Int, val unsure: Int, val ignored: Int, val smallWords: Int = 0) {
     val known: Int get() = learned + marked
 }
 

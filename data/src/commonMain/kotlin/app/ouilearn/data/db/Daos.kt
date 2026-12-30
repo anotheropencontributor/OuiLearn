@@ -380,6 +380,33 @@ interface CardDao {
     )
     suspend fun metSince(since: Long, until: Long): List<String>
 
+    /**
+     * The words that are still new to the learner on the study day from [since] to [until]: those with a card started
+     * that day, and those in the steps of a card started from [recent] on. A word in its steps for longer isn't among them.
+     */
+    @Query(
+        """
+        SELECT entryId FROM cards WHERE introducedAt >= :since AND introducedAt < :until
+        UNION SELECT entryId FROM cards WHERE state = 'Learning' AND COALESCE(introducedAt, lastReview) >= :recent AND COALESCE(introducedAt, lastReview) < :until
+        """,
+    )
+    suspend fun startingSince(since: Long, until: Long, recent: Long): List<String>
+
+    /** What the learner asked for and has yet to come, in the [directions] studied, without the words answered from [since] up to [until]. */
+    @Query(
+        """
+        SELECT COALESCE(SUM(NOT sentence AND NOT met), 0) AS unmet, COALESCE(SUM(NOT sentence AND met), 0) AS back, COALESCE(SUM(sentence), 0) AS sentences
+        FROM (
+            SELECT e.type = 'Sentence' AS sentence, EXISTS (SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.state != 'New') AS met
+            FROM cards c JOIN entries e ON e.id = c.entryId
+            WHERE c.priority > 0 AND +c.state = 'New' AND $FRESH_FLAG AND c.direction IN (:directions)
+                AND NOT EXISTS (SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND COALESCE(s.lastReview, s.introducedAt) >= :since AND COALESCE(s.lastReview, s.introducedAt) < :until)
+            GROUP BY c.entryId
+        )
+        """,
+    )
+    suspend fun askedFor(directions: List<String>, since: Long, until: Long): AskedCount
+
     /** Of the words the learner asked for, those first met from [since] up to, but not at, [until]. */
     @Query(
         """
@@ -944,7 +971,8 @@ interface CardDao {
         """
         SELECT e.level AS level, SUM(COALESCE(a.flagRank, 0) != 3) AS total, COALESCE(SUM($LEARNED), 0) AS learned, COALESCE(SUM($MARKED), 0) AS marked,
             COALESCE(SUM(a.flagRank = 0 AND a.learnedCards = 0 AND a.newCards < a.totalCards), 0) AS learning,
-            COALESCE(SUM(a.flagRank = 1), 0) AS unsure, COALESCE(SUM(a.flagRank = 3), 0) AS ignored
+            COALESCE(SUM(a.flagRank = 1), 0) AS unsure, COALESCE(SUM(a.flagRank = 3), 0) AS ignored,
+            COALESCE(SUM($MARKED AND e.id GLOB 'mot-*'), 0) AS smallWords
         FROM entries e LEFT JOIN ($SUMMED_CARDS WHERE $SAYS_MORE GROUP BY entryId) a ON a.entryId = e.id
         WHERE e.type != 'Sentence' AND NOT (e.custom = 1 AND e.term LIKE '-%')
             AND ((e.region IN (:regions) AND e.deck != 'topics' AND $OF_STUDIED_KIND AND NOT ($UNLISTED)) OR a.newCards < a.totalCards OR a.flagRank = 2 OR a.priority > 0)

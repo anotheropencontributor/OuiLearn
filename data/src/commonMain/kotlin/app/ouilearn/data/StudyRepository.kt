@@ -229,23 +229,28 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         val scope = StudyScope(settings)
         val cards = db.cards().practice(scope, topic, limit = PRACTICE_WORDS * scope.directions.size).distinctBy { it.entryId }.take(PRACTICE_WORDS)
         val unmet = db.cards().forEntries(cards.filter { it.state == CardState.New }.map { it.entryId })
-            .filter { it.direction in settings.studyDirections && it.direction != Direction.Listening }.groupBy { it.entryId }
-        return cards.map { card ->
-            val ways = unmet[card.entryId].orEmpty()
-            (if (scope.staggered) ways.firstOrNull { it.isFirstOfWord } else ways.randomOrNull()) ?: card
-        }
+            .filter { it.direction in settings.studyDirections }.groupBy { it.entryId }
+        return cards.map { card -> unmet[card.entryId]?.toMeet(scope) ?: card }
     }
 
     /**
-     * Cards for practising [words] freely, such as those that keep slipping: one direction each, the
-     * one forgotten most, in the order given. As in [practiceSession], nothing is written.
+     * Cards for practising [words] freely, such as those that keep slipping or those of a list, shuffled. Each comes in
+     * the direction forgotten most, and one not started in the direction it would be met in, as in [practiceSession].
+     * Nothing is written here either.
      */
     suspend fun practiceWords(settings: Settings, words: List<String>): List<CardEntity> {
-        val directions = settings.studyDirections
-        val cards = words.distinct().chunked(QUERY_CHUNK).flatMap { db.cards().forEntries(it) }
-            .filter { it.flag != Flag.Ignored && it.direction in directions }
-            .groupBy { it.entryId }
-        return words.distinct().mapNotNull { id -> cards[id]?.maxByOrNull { it.lapses } }
+        val scope = StudyScope(settings)
+        return words.distinct().chunked(QUERY_CHUNK).flatMap { db.cards().forEntries(it) }
+            .filter { it.flag != Flag.Ignored && it.direction in settings.studyDirections }
+            .groupBy { it.entryId }.values
+            .map { cards -> if (cards.all { it.state == CardState.New }) cards.toMeet(scope) else cards.maxWith(compareBy({ it.lapses }, { it.state != CardState.New })) }
+            .shuffled()
+    }
+
+    /** The one of these cards of a word not started yet that free practice asks: never by ear, unless there is no other. */
+    private fun List<CardEntity>.toMeet(scope: StudyScope): CardEntity {
+        val ways = filter { it.direction != Direction.Listening }
+        return (if (scope.staggered) ways.firstOrNull { it.isFirstOfWord } else ways.randomOrNull()) ?: first()
     }
 
     /**

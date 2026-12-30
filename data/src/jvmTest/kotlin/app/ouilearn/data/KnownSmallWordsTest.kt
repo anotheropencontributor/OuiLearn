@@ -75,6 +75,9 @@ class KnownSmallWordsTest {
         app.start().join()
         assertEquals(small, known())
         assertTrue(app.database.cards().forEntry("mot-je").all { it.state == CardState.Review })
+        val levels = app.database.cards().observeLevelProgress(StudyScope(app.settings.current())).first()
+        assertEquals("Progress names them apart from the learner's own marks", small.size, levels.sumOf { it.smallWords })
+        assertEquals(small.size, levels.sumOf { it.marked })
         // One put back among the new cards stays there.
         app.study.setFlag("mot-chez", Flag.None, app.settings.current())
         app.start().join()

@@ -111,7 +111,7 @@ The order used to be by frequency. Lexique counts film subtitles, so words from 
 
 Above A1, the learner can sort the easier words quickly: learn it, not sure, I know it, or don't show again. A B2 learner can still have gaps in A2 vocabulary, and hiding easier cards would leave those gaps open. The words just below the learner's level come up first there, since someone who knows them knows « bonjour » too.
 
-A few easier words also come with the new cards each day. They take about a third of them at most: at three or eight new cards a day, five easier words left little room for the level the learner chose. The share holds over three days, so that it works for two cards a day. A single card a day is always of their level. Someone who had the app before keeps their number until they change how many new cards they want, and a number set by hand stays as it is, whatever the pace, also when it was set before this rule.
+A few easier words also come with the new cards each day. They take about a third of them at most: at three or eight new cards a day, five easier words left little room for the level the learner chose. The share holds over three days, so that it works for two cards a day. A single card a day is always of their level. They give way to words the learner asked for or put in a list, since someone who types up this week's class list wants those first. Someone who had the app before keeps their number until they change how many new cards they want, and a number set by hand stays as it is, whatever the pace, also when it was set before this rule.
 
 The level doesn't have to be right for good. Once the learner has started most of the words of their level, Today and the Lessons tab offer to move up. A learner who knows the easier words at once is offered to mark the rest of that level as known. Each offer is made once, and nothing changes until the learner says yes. Moving up keeps all progress: the words already started stay in review, and those not met yet still come up.
 
@@ -139,7 +139,7 @@ A new learner sees less. For the first six study days, or until they have done t
 
 From the second day the learner's words so far come below. On the first day there are none, and a maximised window has expressions at the learner's level in their place, so the page doesn't end halfway down with nothing under it. They wait until the short text shows whole, since that is what the learner is meant to read. These tiles can be edited like any others from the first day, and a learner who changes them keeps them.
 
-Once the day's cards are done, the panel turns grey and lists words that keep slipping, with a button to practise them. **Learn 5 more** stays beside it, so the end of the day's cards is never a closed door.
+Once the day's cards are done, the panel turns grey and lists words that keep slipping, with a button to practise them. **Learn 5 more** stays beside it, so the end of the day's cards is never a closed door. Eight new cards answered once are eight reviews, short of a goal of fifteen. So while cards in their first steps are all that is left and the goal isn't met, **Study them now** comes before new words.
 
 The page fits on a phone of regular size without scrolling. On a small phone or with large text it scrolls, and a fade at the bottom shows that there is more.
 
@@ -492,7 +492,7 @@ In English, a construction is right without the small word it ends in ("to decid
 
 ### Regional forms
 
-A card is one word, and shows the same word to everyone. *Week-end* and *fin de semaine* are two words, so they are two cards, each labelled with its region and linked to the other on its page. When an update gives a word to the region the learner doesn't study, a word they have started stays in their reviews as if they had included it, because a word that stopped by itself would be forgotten without their knowing. The learner's own region comes first in new cards, and two words for one thing don't start on the same day, since a pair met together is hard to keep apart. *Oignon* and *ognon* are one word with two spellings, and so one card.
+A card is one word, and shows the same word to everyone. *Week-end* and *fin de semaine* are two words, so they are two cards, each labelled with its region and linked to the other on its page. When an update gives a word to the region the learner doesn't study, a word they have started stays in their reviews as if they had included it, because a word that stopped by itself would be forgotten without their knowing. The learner's own region comes first in new cards, and two words for one thing don't start on the same day, nor one while the other is in its first steps, since a pair met together is hard to keep apart. Once the first is only reviewed, the other can come. *Oignon* and *ognon* are one word with two spellings, and so one card.
 
 One word can also mean different things: *dîner* is the evening meal in France and lunch in Québec. The card is the same for everyone, and its meanings are put in order for the learner (`RegionalMeanings`). A meaning only the other region has comes last. One only the learner's region has comes before those both share, except the card's first: *chaud* is still "warm" in Québec before it is "drunk", and *partir* "to leave" before "to start (a car)". The first meaning is what a list shows and what a card asks for, so a side meaning there would teach the word badly. Someone who hasn't chosen a region keeps the order of the deck. The deck itself is the same for both, so changing the region in Settings changes no progress.
 
@@ -518,7 +518,7 @@ A class or a textbook hands out its words as a list, and typing thirty cards one
 
 A word that has a card in OuiLearn gets that card. It has the gender, the examples, and the checked meanings that a line of a list lacks, and two cards for one word would be asked twice. When the list gives a different meaning from the card, the learner sees both and can make a card of their own, since a teacher may want a sense the card doesn't have. The app never corrects a spelling by itself. It offers the nearest card and asks.
 
-Nothing is added before the learner has seen what each line gives, and Undo takes the whole list back, because a list read the wrong way round would otherwise put a hundred bad cards in the queue. The words come before other new words, at the usual number a day. A list isn't a deck of its own: its words are in the one queue, and the note that keeps the list can practise them apart.
+Nothing is added before the learner has seen what each line gives, and Undo takes the whole list back, because a list read the wrong way round would otherwise put a hundred bad cards in the queue. The words come before other new words, easier ones too, at the usual number a day. While new words are paused for reviews, the page says that the list waits as well. A list isn't a deck of its own: its words are in the one queue, and the note that keeps the list can practise them apart.
 
 ### Personal notes
 

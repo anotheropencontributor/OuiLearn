@@ -105,21 +105,20 @@ internal class SessionBuilder(
     private fun NewCards.asked() = if (only == null) this else NewCards(cards.filter(::isAsked), easier.filter(::isAsked))
 
     /**
-     * The new cards of the session. Easier words and sentences come off the top, each up to its share of the
-     * day. The places left go to words asked for, then to the topics put first, and then to the usual order.
+     * The new cards of the session. Sentences come off the top, up to their share of the day. The other places go to words
+     * asked for, then to easier words up to their share, to the topics put first, and to the usual order.
      */
     private suspend fun newCards(busy: Set<String>): NewCards {
         val introduced = db.cards().introducedSince(dayStart, dayEnd)
         val places = newPlaces(introduced)
         if (places == 0) return NewCards()
-        // What a new word is kept apart from: the cards above, and what was answered earlier today.
-        val met = pairs.met(busy + db.cards().metSince(dayStart, dayEnd))
+        val met = pairs.starting(dayStart, dayEnd)
         val easierWords = easierWords(places, introduced)
 
         val otherPlaces = places - easierWords.places
         val reader = NewCardReader(
             db, settings, scope, dayStart, dayEnd,
-            places = otherPlaces, turns = turns(otherPlaces), spare = easierWords.read, busy = busy, met = met.ids,
+            places = otherPlaces, turns = turns(otherPlaces), spare = easierWords.read, busy = busy, met = busy + db.cards().metSince(dayStart, dayEnd),
         )
         val waiting = if (otherPlaces == 0) emptyList() else reader.read(topic)
         val sentences = sentences(reader, waiting, otherPlaces, ofDay = introduced - easierWords.before + otherPlaces)
@@ -160,12 +159,12 @@ internal class SessionBuilder(
 
     /**
      * Easier words the learner hasn't sorted yet can take a few of today's new-card slots, so
-     * they get checked a little at a time instead of in one long sorting session.
+     * they get checked a little at a time instead of in one long sorting session. They leave the slots that words asked for need.
      */
     private suspend fun easierWords(places: Int, introduced: Int): EasierWords {
         if (topic != null || !settings.mixEasierWords) return EasierWords()
         val before = db.cards().introducedBelowSince(dayStart, dayEnd, scope.startLevel)
-        val share = minOf(places, (settings.mostEasier(introduced + places, today) - before).coerceAtLeast(0))
+        val share = minOf(places - neededByAsked(places, ofDay = introduced - before + places), settings.mostEasier(introduced + places, today) - before).coerceAtLeast(0)
         if (share == 0) return EasierWords(before = before)
         val ids = db.cards().untriaged(scope, share * 2)
         val byEntry = if (ids.isEmpty()) emptyMap() else db.cards().forEntries(ids).groupBy { it.entryId }
@@ -175,6 +174,18 @@ internal class SessionBuilder(
             studied.firstOrNull { it.isFirstOfWord } ?: studied.firstOrNull()
         }
         return EasierWords(cards, places = minOf(share, cards.size), read = ids.size, before = before)
+    }
+
+    /**
+     * How many of the [places] the words asked for and not met yet need, with the sentences and the words that come back between
+     * them. None once all of those are met: moving up a level asks for the other direction of hundreds of words.
+     */
+    private suspend fun neededByAsked(places: Int, ofDay: Int): Int {
+        val asked = db.cards().askedFor(directions, dayStart, dayEnd)
+        if (asked.unmet == 0) return 0
+        val sentences = if (!scope.sentences) 0 else (sentenceShare(ofDay, today, directions.size) - db.cards().introducedSentencesSince(dayStart, dayEnd)).coerceIn(0, asked.sentences)
+        val back = if (scope.staggered) minOf(asked.back, asked.unmet * (directions.size - 1), turns(places).forMet) else asked.back
+        return minOf(places, sentences + asked.unmet + back)
     }
 
     /** The easier words that come. One gives way to a word [asked] for that says the same. */

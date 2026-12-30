@@ -14,6 +14,7 @@ package app.ouilearn.ui
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -158,8 +159,9 @@ const val TAB_SETTINGS = 4
 
 /**
  * What the five tab pages share with the navigation around them: which part of Learn shows, how
- * often Settings was asked to go back to its top or to open at [settingsFolder], and how often the search was asked for again
- * while it was open, which puts the cursor back in its field.
+ * often Settings was asked to go back to its top or to open at [settingsFolder], how often the search was asked for again
+ * while it was open, which puts the cursor back in its field, and whether the tiles on Today can be moved, which ends
+ * when Today is left or its tab is tapped again.
  */
 class TabState(
     val learnTab: Int,
@@ -167,6 +169,7 @@ class TabState(
     val settingsResetTick: Int = 0,
     val settingsFolder: String? = null,
     val searchTicks: Int = 0,
+    val tilesMoving: MutableState<Boolean> = mutableStateOf(false),
 )
 
 /**
@@ -422,6 +425,7 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
             onLearn = { showLearn(it) },
             onSettings = { nav.openSettings(it.name) },
             onRoutineStep = ::openStep,
+            tilesMoving = tabs.tilesMoving,
         )
         is MovedRoute -> swipe(true) {
             MovedPage(

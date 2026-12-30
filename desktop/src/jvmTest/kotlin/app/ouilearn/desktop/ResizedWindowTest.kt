@@ -84,6 +84,19 @@ class ResizedWindowTest {
         }
     }
 
+    /** The tiles on Today can still be moved after a turn, though the tabs go to the side then. */
+    @Test
+    fun theTilesStillMoveAfterATurn() = window { _, resize ->
+        resize(412, 915)
+        click("Edit")
+        for ((width, height) in listOf(915 to 412, 412 to 915, 1280 to 800, 700 to 900, 412 to 915)) {
+            resize(width, height)
+            waitFor("Done")
+        }
+        click("Done")
+        waitFor("Edit")
+    }
+
     /** On a phone on its side the word is what the page is for, and all four answers are in reach. */
     @Test
     fun easierWordsShowTheirWordOnAPhoneOnItsSide() = window({ it.copy(startLevel = Level.B1) }) { _, resize ->

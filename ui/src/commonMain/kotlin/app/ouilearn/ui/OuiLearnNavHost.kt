@@ -214,6 +214,8 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     var learnTab by rememberSaveable { mutableIntStateOf(0) }
     var settingsResetTick by rememberSaveable { mutableIntStateOf(0) }
     var settingsFolder by rememberSaveable { mutableStateOf<String?>(null) }
+    // Kept here, since Today can't tell being left for another page from the app going to the background, which doesn't end it.
+    val tilesMoving = remember { mutableStateOf(false) }
     // How often each tab was tapped while already open, which takes it back to its top.
     var reselectTicks by remember { mutableStateOf(List(5) { 0 }) }
     // How often Browse was opened from another tab. Saved, since the place saved for its page belongs to one visit.
@@ -226,6 +228,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     val tabPage = tabIndex(destination)
     val tabNow = tabShown(destination)
     val showBar = tabNow >= 0
+    LaunchedEffect(tabPage) { if (tabPage != TAB_TODAY) tilesMoving.value = false }
     val layoutSettings = container.settingsState.collectAsStateWithLifecycle().value
     val wideOn = layoutSettings?.wideLayout ?: true
     // Left or right as the learner sees it, so a right-to-left language doesn't swap it back.
@@ -270,6 +273,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     fun changeTab(tab: Tab): Boolean {
         if (nav.currentDestination?.let(tab.matches) == true) {
             if (tab.route == SettingsRoute) settingsResetTick++
+            if (tab.route == TodayRoute) tilesMoving.value = false
             val i = tabs.indexOf(tab)
             reselectTicks = reselectTicks.mapIndexed { j, n -> if (j == i) n + 1 else n }
             return false
@@ -498,6 +502,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                     settingsResetTick = if (settings) settingsResetTick else 0,
                     settingsFolder = if (settings) settingsFolder else null,
                     searchTicks = if (route == SearchRoute) searchTicks else 0,
+                    tilesMoving = tilesMoving,
                 )
             }
         }

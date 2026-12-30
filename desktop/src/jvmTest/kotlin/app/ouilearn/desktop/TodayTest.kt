@@ -38,6 +38,7 @@ import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.test.withKeyDown
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.IntSize
@@ -115,6 +116,45 @@ class TodayTest {
             waitUntil(timeoutMillis = 30_000) { tiles(app).last() == "LinkingWords" }
             click("Done")
             waitFor("Edit")
+        }
+    }
+
+    /** The tiles stop moving when Today's tab is tapped again and when another page takes its place, however soon the learner is back. */
+    @Test
+    fun editEndsWhenTodayIsLeftOrItsTabIsTappedAgain() = withApp({ it.copy(firstDays = false, animations = true) }) { app ->
+        runDesktopComposeUiTest(width = 1280, height = 867) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            fun edit() {
+                click("Edit")
+                assertTrue(shows("Done") && !shows("Edit"))
+            }
+            fun ended(by: String) = assertTrue(shows("Edit") && !shows("Done"), "the tiles still move after $by")
+            fun tab(name: String) = onAllNodes(named(name) and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+            fun keys(key: Key) = onAllNodes(isRoot()).onFirst().performKeyInput { withKeyDown(Key.CtrlLeft) { pressKey(key) } }
+
+            edit()
+            click("Take Conjugation off Today")
+            waitUntil(timeoutMillis = 30_000) { tiles(app).isNotEmpty() && "Conjugation" !in tiles(app) }
+            click("Today")
+            ended("a tap on its tab")
+            assertFalse("Conjugation" in tiles(app), "a tile taken off stays off")
+
+            for ((way, there, back) in listOf<Triple<String, () -> Unit, () -> Unit>>(
+                Triple("the tabs", { val _ = tab("Browse") }, { val _ = tab("Today") }),
+                Triple("the shortcuts", { keys(Key.Two) }, { keys(Key.One) }),
+                Triple("the search", { keys(Key.K) }, { keys(Key.One) }),
+            )) {
+                edit()
+                // Today is still sliding away when it is asked for again.
+                mainClock.autoAdvance = false
+                there()
+                repeat(6) { mainClock.advanceTimeByFrame() }
+                back()
+                mainClock.autoAdvance = true
+                waitForIdle()
+                waitFor("Edit", "Done")
+                ended(way)
+            }
         }
     }
 

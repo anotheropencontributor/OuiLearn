@@ -39,6 +39,10 @@ Your progress stays as it is.
 - Everyday words that came late, such as « le dessus », « un grand », « la mémoire », and « une bulle », now come earlier. Dated or rare ones that look like a basic word, such as « une bonne » (a maid), come later.
 - The first beginner words (A1), such as « boire », « dormir », and « bus », have shorter examples in the present tense, since the past comes at A2.
 
+### Today
+
+- **Edit** on the practice tiles ends when you tap **Today** again or go to another page. The tiles you moved, added, or took off stay that way.
+
 ### Lessons
 
 - At A1, **More verbs in the présent** and **Talk about the weather** come earlier, closer to when their words come up in your cards. Lessons you've done stay done, and routines keep their lessons.

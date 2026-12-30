@@ -46,6 +46,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
@@ -169,6 +170,8 @@ internal fun TodayScreen(
     onLearn: (LearnSection) -> Unit,
     onSettings: (SettingsFolder) -> Unit,
     onRoutineStep: (RoutineStep) -> Unit,
+    /** Whether the practice tiles can be moved. */
+    tilesMoving: MutableState<Boolean>,
 ) {
     val container = appContainer()
     val vm = appViewModel { TodayViewModel(it) }
@@ -186,7 +189,7 @@ internal fun TodayScreen(
     LaunchedEffect(Unit) { vm.refresh() }
     TodayQuestion(vm, study?.settings, steps?.offer, onOpen)
 
-    val board = remember { TileBoardState() }
+    val board = remember(tilesMoving) { TileBoardState(tilesMoving) }
     BackHandler(enabled = board.moving) { board.moving = false }
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()

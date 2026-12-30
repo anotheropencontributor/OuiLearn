@@ -45,6 +45,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -242,11 +243,11 @@ private fun levels(ui: TilesUi, kind: PhraseKind): String {
     return if (run) "${levels.first().name}–${levels.last().name}" else inWords(levels.map { it.name })
 }
 
-/** What the learner is doing with the tiles: whether they move, and the one held. */
+/** What the learner is doing with the tiles: whether they move, which the navigation around Today ends too, and the one held. */
 @Stable
-internal class TileBoardState {
+internal class TileBoardState(moving: MutableState<Boolean> = mutableStateOf(false)) {
     /** The tiles can be moved, taken off, and added. */
-    var moving by mutableStateOf(false)
+    var moving by moving
 
     /** The order while a tile is held, before it is saved; null otherwise. */
     var order by mutableStateOf<List<TodayTile>?>(null)

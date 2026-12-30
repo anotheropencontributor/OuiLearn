@@ -106,6 +106,10 @@ Your progress stays as it is.
 - In a text, a tap on « Paris » or « la Manche » opens the place, and one on « des paris » or « une manche » the ordinary word. « Du bon Champagne » opens the wine, even with a capital, and « LA RÉUNION COMMENCE » the meeting. The name of a person, such as « Dr Laval » or « Sophie Champagne », opens no place.
 - A tap on « Jean » in « Jean-Marc » or « le lac Saint-Jean » no longer opens the word for jeans, and one on « corse » in « un café corse » opens “Corsican”, not the verb « corser ».
 
+### Expressions, constructions, and linking words
+
+- From B1, the gaps in **Expressions**, **Constructions**, and **Linking words** start typed. They used to start typed from B2. If you chose how to answer them, or saved a routine step with its own settings, that stays.
+
 ### Conjugation
 
 - From B1, the verb written out on the first page is an irregular one near your level, such as « résoudre » or « craindre ». It used to be a common one, such as « devoir », until you had verbs among your cards. It comes from your own cards once you've started seven such verbs.

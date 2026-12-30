@@ -2876,7 +2876,7 @@
     <string name="phrase_gaps_choose">Choisir parmi quatre</string>
     <string name="phrase_gaps_choose_help">Choisissez les mots manquants parmi quatre réponses</string>
     <string name="phrase_gaps_type">Taper les mots manquants</string>
-    <string name="phrase_gaps_type_help">Écrivez-les comme la phrase le demande : les formes des verbes et les accords comptent. Un synonyme de la carte compte aussi. Choisi à partir du B2, sauf si vous le changez.</string>
+    <string name="phrase_gaps_type_help">Écrivez-les comme la phrase le demande : les formes des verbes et les accords comptent. Un synonyme de la carte compte aussi. Choisi à partir du B1, sauf si vous le changez.</string>
     <string name="phrase_levels_title">Niveaux</string>
     <string name="phrase_levels_help">Choisissez-en au moins un. Tant que vous n’y touchez pas, ils suivent votre niveau : le vôtre et celui d’en dessous.</string>
     <string name="phrase_levels_for">Reprendre les niveaux de %1$s</string>

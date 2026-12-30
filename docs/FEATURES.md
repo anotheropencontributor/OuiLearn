@@ -192,7 +192,7 @@ Code: `ui/phrases`, `core/phrases`.
 
 #### Levels and families
 
-- Until the learner ticks or unticks a level, the levels are their own and the one below (`PhraseDrill.defaultLevels`). The questions and typed gaps follow the level the same way (`PhraseChoices.forLevel`). From B2, What it does starts unticked and gaps start typed. The choices are kept for each trainer in `PhraseSetup` (`phrase_practice.xml`).
+- Until the learner ticks or unticks a level, the levels are their own and the one below (`PhraseDrill.defaultLevels`). The questions and typed gaps follow the level the same way (`PhraseChoices.forLevel`). Gaps start typed from B1, and What it does starts unticked from B2. The choices are kept for each trainer in `PhraseSetup` (`phrase_practice.xml`).
 - **Family**, under **Change**, asks only about one family (`PhraseFamily`), for this visit. **Practise** in Browse opens the trainer on the family listed there (`PhraseRoute.family`). `PhrasePool` takes the family's phrases at the learner's levels and, when there are fewer than 10, those of the nearest levels. Wrong choices come from the family first (`PhraseDrill.near`). Such a round isn't kept as the trainer's last result.
 - The number of questions on the card is worked out only up to a round (`PhraseDrill.askable`), as trying every phrase would hold up the page.
 

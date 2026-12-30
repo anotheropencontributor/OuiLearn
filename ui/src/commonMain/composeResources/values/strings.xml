@@ -2798,7 +2798,7 @@
     <string name="phrase_gaps_choose">Pick from four</string>
     <string name="phrase_gaps_choose_help">Choose the missing words from four phrases</string>
     <string name="phrase_gaps_type">Type the missing words</string>
-    <string name="phrase_gaps_type_help">Write them as the sentence needs them, so verb forms and agreement count. A synonym from the card counts too. On from B2 unless you change it.</string>
+    <string name="phrase_gaps_type_help">Write them as the sentence needs them, so verb forms and agreement count. A synonym from the card counts too. On from B1 unless you change it.</string>
     <string name="phrase_levels_title">Levels</string>
     <string name="phrase_levels_help">Pick at least one. Until you change them, they follow your level: yours and the one below.</string>
     <string name="phrase_levels_for">Use the levels for %1$s</string>

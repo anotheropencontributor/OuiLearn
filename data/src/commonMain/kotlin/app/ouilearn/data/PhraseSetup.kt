@@ -57,8 +57,8 @@ data class PhraseChoices(
         fun exercisesFor(kind: PhraseKind, level: Level): Set<PhraseExercise> =
             if (level >= Level.B2) exercisesFor(kind) - PhraseExercise.Function else exercisesFor(kind)
 
-        /** Gaps are typed from B2, where the point is to produce the phrase, not recognise it. */
-        fun typeGapsFor(level: Level): Boolean = level >= Level.B2
+        /** Gaps are typed from B1, where the point is to produce the phrase, not recognise it. */
+        fun typeGapsFor(level: Level): Boolean = level >= Level.B1
 
         fun defaults(kind: PhraseKind) = PhraseChoices(exercises = exercisesFor(kind))
     }

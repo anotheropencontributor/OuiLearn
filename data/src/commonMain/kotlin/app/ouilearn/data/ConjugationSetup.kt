@@ -184,7 +184,8 @@ class ConjugationSetup(private val prefs: KeyValueStore) : TrainerSetup {
             typing = prefs.boolean(KEY_TYPING, defaults.typing),
             tenses = tenses ?: defaults.tenses,
             // Before levels set the tenses, a set other than the old default could only be the learner's own.
-            tensesPicked = prefs.boolean(KEY_TENSES_PICKED, tenses != null && tenses != ConjugationDrill.DEFAULT_TENSES),
+            // With none that this version knows, as from a later one, they follow the level again.
+            tensesPicked = tenses != null && prefs.boolean(KEY_TENSES_PICKED, tenses != ConjugationDrill.DEFAULT_TENSES),
             commonVerbs = when (prefs.string(KEY_COMMON_VERBS)) {
                 ON -> true
                 OFF -> false

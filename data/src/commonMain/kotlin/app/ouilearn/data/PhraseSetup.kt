@@ -141,7 +141,8 @@ class PhraseSetup(private val prefs: KeyValueStore) : TrainerSetup {
             roundSize = prefs.string(p + KEY_ROUND)?.toIntOrNull()?.takeIf { it in PhraseDrill.ROUND_SIZES } ?: defaults.roundSize,
             // Before these flags, every choice was saved at once, so a saved value only counts as
             // the learner's own when it differs from what was then the default for everyone.
-            exercisesPicked = prefs.boolean(p + KEY_EXERCISES_PICKED, exercises != null && exercises != defaults.exercises),
+            // With none that this version knows, they follow the level again.
+            exercisesPicked = exercises != null && prefs.boolean(p + KEY_EXERCISES_PICKED, exercises != defaults.exercises),
             typeGapsPicked = prefs.boolean(p + KEY_TYPE_GAPS_PICKED, prefs.boolean(p + KEY_TYPE_GAPS, false)),
         )
     }

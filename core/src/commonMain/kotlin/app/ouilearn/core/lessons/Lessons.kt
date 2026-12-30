@@ -143,7 +143,7 @@ data class LessonScore(val correct: Int, val total: Int) {
         }
 
     /** Ten points a right answer, and twenty more for a perfect run. */
-    val points: Int get() = correct * 10 + if (total > 0 && correct >= total) 20 else 0
+    val points: Int get() = (correct * 10L + if (total > 0 && correct >= total) 20 else 0).coerceAtMost(Lessons.MOST_POINTS.toLong()).toInt()
 
     /**
      * A better run than [other]: a higher share of right answers. The same share is not better, so a

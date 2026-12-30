@@ -201,8 +201,8 @@ class LessonProgressTest {
 
     @Test
     fun pointsOfADamagedBackupStayInRange() {
-        replacing { lessons.replace(listOf(BackupLesson("a", 8, 9, points = Int.MAX_VALUE), BackupLesson("b", 8, 9, points = -5)), emptyMap()) }
-        assertEquals(listOf(1_000, 80), listOf("a", "b").map { lessons.records.value.getValue(it).points })
+        replacing { lessons.replace(listOf(BackupLesson("a", 8, 9, points = Int.MAX_VALUE), BackupLesson("b", 8, 9, points = -5), BackupLesson("c", Int.MAX_VALUE, Int.MAX_VALUE)), emptyMap()) }
+        assertEquals(listOf(1_000, 80, 1_000), listOf("a", "b", "c").map { lessons.records.value.getValue(it).points })
     }
 
     @Test

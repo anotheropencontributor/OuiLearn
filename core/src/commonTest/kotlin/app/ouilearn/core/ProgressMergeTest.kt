@@ -115,6 +115,17 @@ class ProgressMergeTest {
         assertEquals(0, ProgressMerge.lesson(runs[1], runs[2]).points)
     }
 
+    /** Two runs as good as each other, of which one was longer. */
+    @Test
+    fun mergingLessonsEitherWayRoundGivesTheSame() {
+        val runs = listOf(
+            BackupLesson("a1", 5, 5, runs = 1, lastRun = 5, doneAt = 5), BackupLesson("a1", 10, 10, runs = 2, lastRun = 3, doneAt = 3),
+            BackupLesson("a1", 5, 5, runs = 1, lastRun = 9, doneAt = 9, points = 140), BackupLesson("a1", 14, 18, runs = 1, lastRun = 1),
+        )
+        for (a in runs) for (b in runs) assertEquals(ProgressMerge.lesson(a, b), ProgressMerge.lesson(b, a))
+        assertEquals(10 to 0, ProgressMerge.lesson(runs[0], runs[1]).let { it.correct to it.points })
+    }
+
     @Test
     fun theFirstDateALessonWasDoneStays() {
         fun lesson(correct: Int, doneAt: Long?) = BackupLesson("a1", correct, 10, doneAt = doneAt)

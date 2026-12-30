@@ -61,7 +61,7 @@ OuiLearn opens on setup, which asks for your language and your level, teaches yo
 
 Google Play updates its copy by itself, unless you have turned that off.
 
-For a copy from the `.apk`, download the newer one and install it the same way. It replaces the app and keeps your progress. Android only installs an update signed with the same key as the installed app, so a copy from another source may refuse to update. If it does, [export a backup](#moving-your-progress), uninstall, install the new copy, and restore the backup.
+For a copy from the `.apk`, download the newer one and install it the same way. It replaces the app and keeps your progress. Android only installs an update signed with the same key as the installed app, so a copy from another source, Google Play included, may refuse to update. If it does, [export a backup](#moving-your-progress), uninstall, install the new copy, and restore the backup.
 
 ### Where your progress is
 

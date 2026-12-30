@@ -208,10 +208,12 @@ class AppData(
         }
         // The cards are split by the region in the settings, so a restore that still misses its own comes first.
         if (finishRestore()) settingsCameLate()
-        tried("copy progress to the cards that were split") { if (settings.isRestoring()) finishRestoreLater() else splitter.run() }
-        tried("mark the small words known") { if (!settings.isRestoring()) knownSmallWords.run() }
+        // Asked once: the restore can end at any moment from here, and still needs to know what the backup left out.
+        val restoring = settings.isRestoring()
+        tried("copy progress to the cards that were split") { if (restoring) finishRestoreLater() else splitter.run() }
+        tried("mark the small words known") { if (!restoring) knownSmallWords.run() }
         tried("forget which sentences a backup left out") {
-            if (!settings.isRestoring() && DeckRepository.SENTENCES_DECK in settings.current().deckVersions) settings.forgetSentencesOut()
+            if (!restoring && DeckRepository.SENTENCES_DECK in settings.current().deckVersions) settings.forgetSentencesOut()
         }
         tried("take deleted cards off the words looked up") { forgetGoneLookUps() }
         tried("drop the drafts of deleted cards and texts") { forms.forgetGone { kind, id -> if (kind == FormKind.Text) texts.get(id) != null else deck.get(id) != null } }
@@ -309,8 +311,16 @@ class AppData(
      * in Settings meanwhile waits behind it, or the backup's settings would replace it on the next start.
      */
     private fun finishRestoreLater() = scope.launch {
+        var given = false
         tried("take the settings of a restored backup") {
-            if (writer.save { settings.finishRestore(progress.activity.restored(), trainers::restore) }) settingsCameLate()
+            val taken = writer.save {
+                settings.finishRestore(progress.activity.restored()) { choices ->
+                    // Once only, or trying again would undo what the learner chooses meanwhile.
+                    if (!given) trainers.restore(choices)
+                    given = true
+                }
+            }
+            if (taken) settingsCameLate()
         }
     }
 

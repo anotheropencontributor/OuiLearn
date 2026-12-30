@@ -153,6 +153,27 @@ class TrainerChoicesTest {
         assertEquals(SmallWordsPractice(), one.app.smallWordsSetup.practice.value)
     }
 
+    /** Nothing ticked is known here, so what is ticked follows the level, as before the learner chose. */
+    @Test
+    fun choicesThatOnlyALaterVersionKnowsFollowTheLevel() = runBlocking {
+        val one = device()
+        one.app.restore(
+            one.backup {
+                it.copy(
+                    trainers = mapOf(
+                        AppData.CONJUGATION to mapOf("mode" to "Conjugate", "tenses" to "FuturLointain", "tenses_picked" to "true"),
+                        AppData.PHRASES to mapOf("LinkingWords_exercises" to "", "LinkingWords_exercises_picked" to "true", "LinkingWords_levels" to "Z9", "LinkingWords_levels_picked" to "true"),
+                        AppData.SMALL_WORDS to mapOf("length" to "Round", "groups" to "later"),
+                    ),
+                )
+            },
+            null,
+        )
+        assertEquals(ConjugationChoices(), one.app.conjugationSetup.choices.value)
+        assertEquals(PhraseChoices.defaults(PhraseKind.LinkingWords), one.app.phraseSetup.choices(PhraseKind.LinkingWords))
+        assertEquals(SmallWordsPractice(), one.app.smallWordsSetup.practice.value)
+    }
+
     /** The choices are in files of their own, and the app can be closed between those, the cards, and the settings. */
     @Test
     fun aRestoreCutShortTakesTheChoicesOnTheNextStart() = runBlocking {
@@ -235,6 +256,34 @@ class TrainerChoicesTest {
             assertFalse(out in two.app.queued())
             assertEquals(emptySet<String>(), two.app.settings.sentencesOut())
         }
+    }
+
+    /** Until the sentences of its lessons are in, a backup can't tell those from the ones taken out. */
+    @Test
+    fun aBackupAfterAnUnfinishedRestoreCallsNothingTakenOut() = runBlocking {
+        val one = device()
+        val two = device()
+        one.app.passAndTakeOut()
+        val new = one.app.queued().first()
+        two.app.backups.import(one.backup { b -> b.copy(cards = b.cards.filter { it.entryId != new }) }, null) { false }
+        two.backup { assertEquals(emptyList<String>(), it.sentencesOut); it }
+        two.reopen()
+        assertTrue(new in two.app.queued())
+        Unit
+    }
+
+    /** One put back in after a restore is among the cards of the next backup. */
+    @Test
+    fun aSentencePutBackInAfterARestoreStaysIn() = runBlocking {
+        val one = device()
+        val two = device()
+        val out = one.app.passAndTakeOut()
+        val all = one.app.queued() + out
+        two.app.restore(one.backup(), null)
+        two.app.study.prioritise(out)
+        assertEquals(all, two.reopen().queued())
+        one.app.restore(two.backup { assertEquals(emptyList<String>(), it.sentencesOut); it }, null)
+        assertEquals(all, one.app.queued())
     }
 
     /** With the setting off no lesson gives its sentences, so none of them was taken out. */

@@ -61,7 +61,7 @@ OuiLearn s’ouvre sur la configuration, qui vous demande votre langue et votre 
 
 Google Play met sa copie à jour automatiquement, sauf si vous avez désactivé cette option.
 
-Pour une copie installée depuis le fichier `.apk`, téléchargez le nouveau et installez-le de la même façon. Il remplace l’application et garde votre progression. Android n’installe une mise à jour que si elle est signée avec la même clé que l’application déjà installée ; une copie de OuiLearn venue d’ailleurs peut donc refuser de se mettre à jour. Dans ce cas, [exportez une sauvegarde](#transférer-votre-progression), désinstallez, installez la nouvelle copie et restaurez la sauvegarde.
+Pour une copie installée depuis le fichier `.apk`, téléchargez le nouveau et installez-le de la même façon. Il remplace l’application et garde votre progression. Android n’installe une mise à jour que si elle est signée avec la même clé que l’application déjà installée ; une copie de OuiLearn venue d’ailleurs, y compris de Google Play, peut donc refuser de se mettre à jour. Dans ce cas, [exportez une sauvegarde](#transférer-votre-progression), désinstallez, installez la nouvelle copie et restaurez la sauvegarde.
 
 ### Où se trouve votre progression
 

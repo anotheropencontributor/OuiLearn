@@ -102,8 +102,10 @@ class BackupManager<F>(
             val exportedGender = progress.gender.missed().toList()
             val exportedActivity = progress.activity.export()
             val exportedTrainers = trainers.export()
-            // Without the latest changes, a sentence that is still to join the cards would look taken out.
-            val sentencesOut = if (complete && settings.current().lessonCards) sentencesTakenOut() else emptyList()
+            // Without the latest changes, or after a restore that couldn't be finished, a sentence that is still
+            // to join the cards would look taken out.
+            val joined = complete && settings.current().let { it.lessonCards && DeckRepository.SENTENCES_DECK in it.deckVersions }
+            val sentencesOut = if (joined) sentencesTakenOut() else emptyList()
             // One transaction, so a review saved while the backup is read can't leave its card behind.
             val backup = db.writeTransaction {
                 notes = db.readNotes().let { all -> all.copy(free = all.free.filter { !it.isBlank }) }
@@ -257,8 +259,9 @@ class BackupManager<F>(
         deck.invalidateCaches()
         replaced()
         // The backup's cards are in by now, so its settings are kept and tried again if they can't be saved.
-        progress.writer.save {
-            trainers.restore(backup.trainers)
+        progress.writer.save { again ->
+            // Once only, or trying again would undo what the learner chooses meanwhile.
+            if (!again) trainers.restore(backup.trainers)
             settings.import(backup.settings)
             if (settings.current().listeningCards) db.cards().addListeningCards()
         }

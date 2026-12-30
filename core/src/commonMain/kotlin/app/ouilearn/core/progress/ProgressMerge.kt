@@ -73,14 +73,19 @@ object ProgressMerge {
 
     private val EMPTY_LINE = Regex("""\n\s*\n""")
 
-    /** The better best score of the two, the most points, every run of both, the latest run, and the first date it was done. */
+    /**
+     * The better best score of the two, or the longer one of two as good, the most points, every run of both, the
+     * latest run, and the first date it was done. Which of the two is [current] makes no difference.
+     */
     fun lesson(current: BackupLesson, moved: BackupLesson): BackupLesson {
-        val best = if (LessonScore(moved.correct, moved.total).beats(LessonScore(current.correct, current.total))) moved else current
+        val here = current.record.best
+        val there = moved.record.best
+        val best = if (there.beats(here) || (!here.beats(there) && there.total > here.total)) there else here
         val points = maxOf(current.record.points, moved.record.points)
         return current.copy(
             correct = best.correct,
             total = best.total,
-            points = if (points > best.record.points) points else best.points,
+            points = if (points > best.points) points else 0,
             runs = current.runs + moved.runs,
             lastRun = maxOf(current.lastRun, moved.lastRun),
             doneAt = when {

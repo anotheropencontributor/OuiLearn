@@ -29,8 +29,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.calculateEndPadding
@@ -102,7 +100,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalViewConfiguration
-import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.SpanStyle
@@ -133,6 +130,7 @@ import app.ouilearn.ui.components.AnswerInView
 import app.ouilearn.ui.components.AppShortcuts
 import app.ouilearn.ui.components.CardTags
 import app.ouilearn.ui.components.CentredLine
+import app.ouilearn.ui.components.ChipRows
 import app.ouilearn.ui.components.EntryDetails
 import app.ouilearn.ui.components.Fold
 import app.ouilearn.ui.components.FoldHalves
@@ -160,6 +158,7 @@ import app.ouilearn.ui.components.LocalFold
 import app.ouilearn.ui.components.LocalShowShortcuts
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.TagRow
+import app.ouilearn.ui.components.chipHeight
 import app.ouilearn.ui.components.cornerOverview
 import app.ouilearn.ui.components.entrance
 import app.ouilearn.ui.components.formatInterval
@@ -184,7 +183,6 @@ import app.ouilearn.ui.components.tabLeavesField
 import app.ouilearn.ui.components.wordsNamed
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.notes.NoteTooLong
-import app.ouilearn.ui.platform.hasHardwareKeyboard
 import app.ouilearn.ui.platform.setText
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_cancel
@@ -700,7 +698,6 @@ private fun StudyUiState.isNew(): Boolean = newWord && !easier
  * button. Without sound (no French voice, or somewhere quiet) the learner can read the word instead;
  * the meaning still waits for the answer. Once answered, the written word takes the button's place.
  */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ListeningPrompt(
     key: String,
@@ -915,9 +912,10 @@ private val FOOT_MARGIN_SHORT = 12.dp
 @Composable
 private fun EasierWordLabel(onKnown: () -> Unit, onStop: () -> Unit) {
     var open by rememberSaveable { mutableStateOf(false) }
-    androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)) {
+    ChipRows(side = Alignment.CenterHorizontally) {
         androidx.compose.material3.AssistChip(
             onClick = { open = true },
+            modifier = Modifier.chipHeight(),
             label = { Text(stringResource(Res.string.study_easier_label)) },
             leadingIcon = {
                 Icon(
@@ -930,6 +928,7 @@ private fun EasierWordLabel(onKnown: () -> Unit, onStop: () -> Unit) {
         // Settles the word in both directions with one tap, without turning the card.
         androidx.compose.material3.AssistChip(
             onClick = onKnown,
+            modifier = Modifier.chipHeight(),
             label = { Text(stringResource(Res.string.flag_mastered_action)) },
             leadingIcon = {
                 Icon(

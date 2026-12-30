@@ -15,8 +15,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -85,6 +83,7 @@ import app.ouilearn.core.wordlist.ListProblem
 import app.ouilearn.core.wordlist.WordList
 import app.ouilearn.data.WordPlace
 import app.ouilearn.ui.DraftBar
+import app.ouilearn.ui.components.ChipRows
 import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LazyScrollCueBox
@@ -428,7 +427,6 @@ private fun French(text: String, modifier: Modifier = Modifier) =
     Text(saidInFrench(fr(text)), modifier, style = MaterialTheme.typography.titleMedium.copy(fontFamily = LocalCardFont.current))
 
 /** A line that leaves something to decide, with the cards it could mean and one of the learner's own. */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun LookAt(vm: WordListViewModel, check: ListCheck, item: ListItem) {
     val match = item.match
@@ -452,7 +450,7 @@ private fun LookAt(vm: WordListViewModel, check: ListCheck, item: ListItem) {
         }
         val mine = answer.pick == WordListViewModel.MINE
         if (choices.isNotEmpty()) {
-            FlowRow(Modifier.selectableGroup(), horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+            ChipRows(Modifier.selectableGroup()) {
                 for ((entry, text) in choices) {
                     AnswerChip(text, card?.id == entry.id, entry.region) { vm.answer(item, answer.copy(pick = entry.id)) }
                 }
@@ -494,14 +492,13 @@ private fun Entry.told(word: Boolean): String {
 }
 
 /** Asks for the gender of a card of the learner's own, when it may be a noun and its line doesn't say. A second press takes it back. */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun GenderChips(vm: WordListViewModel, item: ListItem, english: String, modifier: Modifier = Modifier) {
     if (!item.asksGender(english)) return
     val answer = vm.answer(item)
     Column(modifier) {
         Quiet(stringResource(Res.string.edit_gender_ask))
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+        ChipRows {
             for ((gender, name) in listOf(Gender.Masculine to Res.string.gender_masculine, Gender.Feminine to Res.string.gender_feminine)) {
                 ChoiceChip(answer.gender == gender, { vm.answer(item, answer.copy(gender = gender.takeIf { answer.gender != it })) }, { Text(stringResource(name)) })
             }

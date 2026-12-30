@@ -16,8 +16,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -105,6 +103,7 @@ import app.ouilearn.data.DataServices
 import app.ouilearn.data.ReadingPosition
 import app.ouilearn.ui.components.AppSheet
 import app.ouilearn.ui.components.CHOSEN_OUTLINE
+import app.ouilearn.ui.components.ChipRows
 import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.ChoiceMenu
 import app.ouilearn.ui.components.ComeInWith
@@ -125,6 +124,7 @@ import app.ouilearn.ui.components.SheetTitle
 import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.TitledMargins
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.bleed
@@ -508,7 +508,7 @@ private val TOP_ROW_HEIGHT = 56.dp
 private fun FirstText(text: ReadingText, position: ReadingPosition?, known: KnownWords?, listen: Boolean, modifier: Modifier, onOpen: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     Surface(color = colors.primaryContainer, contentColor = colors.onPrimaryContainer, shape = MaterialTheme.shapes.large, border = panelOutline(), modifier = modifier) {
-        Column(Modifier.fillMaxWidth().padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Column(Modifier.fillMaxWidth().padding(TitledMargins), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(
                 stringResource(
                     when {
@@ -632,7 +632,6 @@ private fun FilterSheet(filter: ReadingFilter, texts: List<ReadingText>, onChang
 }
 
 /** The filter groups, where several can be picked, and the list's order. Only the forms some text has are offered. */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun FilterGroups(filter: ReadingFilter, texts: List<ReadingText>, onChange: (ReadingFilter) -> Unit, modifier: Modifier = Modifier) {
     val forms = ReadingForm.entries.filter { f -> texts.any { it.form == f } }
@@ -669,12 +668,11 @@ private fun FiltersHeader(filter: ReadingFilter, style: TextStyle, onChange: (Re
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun <T> Group(title: StringResource, options: List<T>, chosen: Set<T>, label: (T) -> StringResource, onChange: (Set<T>) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(stringResource(title), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, modifier = Modifier.semantics { heading() })
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        ChipRows {
             options.forEach { o ->
                 val on = o in chosen
                 ChoiceChip(selected = on, onClick = { onChange(if (on) chosen - o else chosen + o) }, label = { Text(stringResource(label(o))) })
@@ -692,12 +690,15 @@ private fun <T> Group(title: StringResource, options: List<T>, chosen: Set<T>, l
 private fun ReadingCard(text: ReadingText, read: Boolean, position: ReadingPosition?, modifier: Modifier = Modifier.fillMaxWidth(), onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     Panel(onClick = onClick, modifier = modifier) {
-        Row(Modifier.padding(Spacing.l), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(saidInFrench(fr(text.title)), style = MaterialTheme.typography.titleMedium.copy(fontFamily = LocalCardFont.current))
-                if (text.titleEn.isNotEmpty() && text.titleEn != text.title) Text(en(text.titleEn), style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
-                if (text.own != null) Text(ownMeta(text), style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
-                else TagsAndMeta(Modifier.padding(top = 4.dp)) {
+        Row(Modifier.padding(TitledMargins).fillMaxHeight(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
+            // The tags of cards side by side stand level, at the foot of each.
+            Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.SpaceBetween) {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(saidInFrench(fr(text.title)), style = MaterialTheme.typography.titleMedium.copy(fontFamily = LocalCardFont.current))
+                    if (text.titleEn.isNotEmpty() && text.titleEn != text.title) Text(en(text.titleEn), style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
+                }
+                if (text.own != null) Text(ownMeta(text), style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
+                else TagsAndMeta(Modifier.padding(top = 8.dp)) {
                     Tag(stringResource(text.sort), colors.secondaryContainer, colors.onSecondaryContainer)
                     if (text.region == Region.Quebec) Tag(stringResource(Res.string.reading_tag_quebec), colors.surfaceContainerHighest, colors.onSurfaceVariant)
                     if (text.paged) {

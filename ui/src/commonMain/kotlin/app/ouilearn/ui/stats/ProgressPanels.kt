@@ -76,13 +76,16 @@ import app.ouilearn.data.isFinished
 import app.ouilearn.ui.WordsRoute
 import app.ouilearn.ui.browse.WordGroup
 import app.ouilearn.ui.components.Chevron
+import app.ouilearn.ui.components.ChipRows
 import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.MoveUpDialog
 import app.ouilearn.ui.components.Panel
+import app.ouilearn.ui.components.TitledMargins
 import app.ouilearn.ui.components.Unfold
 import app.ouilearn.ui.components.WordMenu
 import app.ouilearn.ui.components.WordMenuState
 import app.ouilearn.ui.components.bleed
+import app.ouilearn.ui.components.chipHeight
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.listedFor
@@ -180,7 +183,7 @@ internal fun KnownPanel(
         LevelRow(l.level, l.known, begun, l.total, room, onOpen = { onOpenWords(WordsRoute(level = l.level, started = l.known + begun > 0)) }, grown)
     }
     Panel(modifier.fillMaxWidth()) {
-        Column(Modifier.padding(start = 16.dp, end = 16.dp, top = Spacing.m, bottom = Spacing.xs)) {
+        Column(Modifier.padding(start = 16.dp, end = 16.dp, top = Spacing.xs, bottom = Spacing.xs)) {
             Beside(
                 main = {
                     val opens = if (o.wordsKnown == 0) Modifier else Modifier.bleed(Spacing.s).clickable(role = Role.Button) { onOpenWords(WordsRoute(show = WordGroup.Known.name)) }.padding(horizontal = Spacing.s)
@@ -371,18 +374,17 @@ private fun BarKey() = FlowRow(Modifier.clearAndSetSemantics {}, horizontalArran
 @Composable
 internal fun SlippingPanel(words: List<Entry>, settings: Settings, onOpen: (String) -> Unit, onPractise: () -> Unit, modifier: Modifier = Modifier) {
     Panel(modifier.fillMaxWidth()) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+        Column(Modifier.padding(TitledMargins), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(stringResource(Res.string.browse_slipping), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
                 Text(stringResource(Res.string.progress_slipping_help), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            // Each chip takes 48 dp to touch, which already sets the lines apart.
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+            ChipRows {
                 words.forEach { word ->
                     val term = fr(word.listedFor(settings))
                     // Forgotten often, so studied already: nothing to add, but it can be set aside.
                     WordMenu(word = { WordMenuState(word.id, term, canAdd = false, flag = Flag.None) }, onOpen = { onOpen(word.id) }) {
-                        AssistChip(onClick = { onOpen(word.id) }, label = { Text(saidInFrench(term), style = ExampleStyle.copy(fontFamily = LocalCardFont.current), modifier = Modifier.padding(vertical = 4.dp)) })
+                        AssistChip(onClick = { onOpen(word.id) }, modifier = Modifier.chipHeight(), label = { Text(saidInFrench(term), style = ExampleStyle.copy(fontFamily = LocalCardFont.current), modifier = Modifier.padding(vertical = 4.dp)) })
                     }
                 }
             }

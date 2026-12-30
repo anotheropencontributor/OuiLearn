@@ -375,17 +375,20 @@ private fun ExpressionCard(entry: Entry, s: SituationUi, vm: SituationViewModel,
             val more = alternatives(entry, s.settings)
             if (more.isNotEmpty()) {
                 val room = width?.minus(32.dp)
+                val targets = more.map { alt -> alt.card?.let(AlternativeTarget::Card) ?: s.beside[entry.id]?.get(alt.term) }
+                // Where one can be pressed, every line is as high as that one, so that they stand evenly.
+                val high = if (targets.any { it is AlternativeTarget.Card || it is AlternativeTarget.Grammar }) 48.dp else 26.dp
                 // Those without an arrow between them have only the gap to keep them from reading as one sentence.
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(24.dp), verticalArrangement = Arrangement.spacedBy(4.dp), itemVerticalAlignment = Alignment.CenterVertically) {
-                    more.forEach { alt ->
-                        val target = alt.card?.let(AlternativeTarget::Card) ?: s.beside[entry.id]?.get(alt.term)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(24.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+                    more.forEachIndexed { i, alt ->
+                        val target = targets[i]
                         val open: (() -> Unit)? = when (target) {
                             is AlternativeTarget.Card -> ({ onOpenEntry(target.id) })
                             is AlternativeTarget.Grammar -> ({ onOpenGrammar(target.term) })
                             else -> null
                         }
-                        val opens = if (open == null) Modifier else Modifier.clip(MaterialTheme.shapes.small).clickable(role = Role.Button, onClick = open).heightIn(min = 48.dp)
-                        Row(opens.flowItem(room), verticalAlignment = Alignment.CenterVertically) {
+                        val opens = if (open == null) Modifier else Modifier.clip(MaterialTheme.shapes.small).clickable(role = Role.Button, onClick = open)
+                        Row(opens.heightIn(min = high).flowItem(room), verticalAlignment = Alignment.CenterVertically) {
                             // Its tags go to the next line with it.
                             FlowRow(Modifier.weight(1f, fill = false), horizontalArrangement = Arrangement.spacedBy(6.dp), itemVerticalAlignment = Alignment.CenterVertically) {
                                 MarkedText(

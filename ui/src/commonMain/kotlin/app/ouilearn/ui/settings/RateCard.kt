@@ -31,6 +31,7 @@ import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.unit.dp
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.TitledMargins
 import app.ouilearn.ui.platform.Store
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_close
@@ -52,7 +53,7 @@ internal fun RateCard(store: Store, onRate: () -> Unit, onClose: () -> Unit) {
     }
     Panel(Modifier.fillMaxWidth().padding(horizontal = Spacing.l, vertical = 8.dp).semantics { isTraversalGroup = true }) {
         Box {
-            Column(Modifier.fillMaxWidth().padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+            Column(Modifier.fillMaxWidth().padding(TitledMargins), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
                 Column(Modifier.semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
                     // Beside the cross, which stands in the corner.
                     Text(stringResource(Res.string.settings_rate), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(end = 40.dp))

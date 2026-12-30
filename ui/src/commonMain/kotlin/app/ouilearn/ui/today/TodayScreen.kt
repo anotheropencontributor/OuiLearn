@@ -866,7 +866,7 @@ private val SECTION_GAP = 12.dp
 
 /** Before a heading on a phone, whose line has room of its own. */
 private val PHONE_HEADING_GAP = 4.dp
-private val COLUMN_GAP = 28.dp
+private val COLUMN_GAP = 16.dp
 
 /** The room on each side of a text button's label. */
 private val BUTTON_SIDE = 12.dp

@@ -11,6 +11,11 @@
 
 package app.ouilearn.ui.components
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.FlowRowScope
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Check
@@ -19,11 +24,36 @@ import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.dp
 
 /** The outline of what is chosen among several: its fill alone is faint in the quiet colour sets. */
 val CHOSEN_OUTLINE = 1.5.dp
+
+/**
+ * How high a chip is drawn. Each keeps 48 dp to touch, so in [ChipRows] the lines end up as far apart
+ * as the chips beside each other.
+ */
+private val CHIP_HEIGHT = 40.dp
+
+/** The height of a chip. One that large text or a long name makes taller gets the gap to the next line that the others have. */
+fun Modifier.chipHeight(): Modifier = layout { measurable, constraints ->
+    val chip = measurable.measure(constraints)
+    val gap = if (chip.height > TOUCH_SIZE.roundToPx()) CHIP_GAP.roundToPx() else 0
+    layout(chip.width, chip.height + gap) { chip.placeRelative(0, gap / 2) }
+}.heightIn(min = CHIP_HEIGHT)
+
+/** What Material gives everything that can be pressed, however small it is drawn. */
+internal val TOUCH_SIZE = 48.dp
+internal val CHIP_GAP = 8.dp
+
+/** Chips on as many lines as they need, evenly spaced across and down. Each is a [ChoiceChip] or has [chipHeight]. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun ChipRows(modifier: Modifier = Modifier, side: Alignment.Horizontal = Alignment.Start, content: @Composable FlowRowScope.() -> Unit) =
+    FlowRow(modifier, Arrangement.spacedBy(CHIP_GAP, side), itemVerticalAlignment = Alignment.CenterVertically, content = content)
 
 /**
  * A chip that is one of several choices. Chosen, it has an outline in the main colour besides its
@@ -43,7 +73,7 @@ fun ChoiceChip(
         selected = selected,
         onClick = onClick,
         label = label,
-        modifier = modifier.heardAsTicked(selected),
+        modifier = modifier.chipHeight().heardAsTicked(selected),
         leadingIcon = leadingIcon ?: if (tick && selected) {
             { Icon(Icons.Outlined.Check, contentDescription = null, modifier = Modifier.size(FilterChipDefaults.IconSize)) }
         } else {

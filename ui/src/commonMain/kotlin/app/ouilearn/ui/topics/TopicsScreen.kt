@@ -196,7 +196,7 @@ private fun TopicRows(topics: List<Topic>, ui: TopicsUi, open: String, at: Mutab
     val list = rememberLazyListState(at.intValue)
     LaunchedEffect(list) { snapshotFlow { list.firstVisibleItemIndex }.collect { at.intValue = it } }
     ScrollToTopOnReselect(list)
-    // Once one topic has a bar, the others keep the room of one, so that the rows are even.
+    // Once one topic has a bar, the others have an empty one, so that the rows are even.
     val bars = ui.counts.values.any { it.progress != null }
     TabPageList(
         state = list,
@@ -234,11 +234,11 @@ private fun TopicRow(topic: Topic, count: TopicCount?, bars: Boolean, inFocus: B
                 )
             }
         }
-        if (bars) StartedBar(count?.progress, chosen = open)
+        if (bars) StartedBar(count?.progress ?: 0f, chosen = open)
     }
 }
 
-/** How far the learner is, or null before the first word: an empty bar under every topic would say nothing. */
+/** How far the learner is, or null before the first word: while none has one, an empty bar under every topic would say nothing. */
 internal val TopicCount.progress: Float?
     get() = if (started == 0 || total == 0) null else started.toFloat() / total
 

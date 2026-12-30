@@ -271,7 +271,8 @@ internal fun StudyPanel(ui: StudyUi, state: StudyState, slipping: List<SlippingW
         val fill = if (spread) Modifier.weight(1f) else Modifier
         // On a phone the gaps around the panel and under its title come first.
         val usual = if (LocalRoomToSpare.current.measured) Spacing.m else Spacing.l
-        Column(fill.padding(inset)) {
+        // The large title has more room of its own over its letters than the last line has under it.
+        Column(fill.padding(start = inset, end = inset, top = inset - 6.dp, bottom = inset)) {
             when (state) {
                 StudyState.Loading -> {
                     Heading(stringResource(Res.string.today_loading_title), stringResource(Res.string.today_loading_line))

@@ -18,8 +18,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
@@ -90,6 +88,7 @@ import app.ouilearn.data.SharedWord
 import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.components.AppSheet
 import app.ouilearn.ui.components.BarTitle
+import app.ouilearn.ui.components.ChipRows
 import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.ConnectedChoice
@@ -355,7 +354,6 @@ private fun Hint(content: ShareContent?, align: TextAlign) {
 }
 
 /** What the picture shows, each part on its own chip. A part with nothing in this period has none. */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Parts(shared: SharedPeriod, parts: Set<SharePart>, side: Arrangement.Horizontal, onToggle: (SharePart) -> Unit) {
     val offered = buildList {
@@ -364,7 +362,7 @@ private fun Parts(shared: SharedPeriod, parts: Set<SharePart>, side: Arrangement
         if (shared.texts.isNotEmpty()) add(SharePart.Texts to pluralStringResource(Res.plurals.share_chip_texts, shared.texts.size))
         if (shared.keep != null) add(SharePart.Keep to stringResource(Res.string.share_keep))
     }
-    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.s, if (side == Arrangement.Center) Alignment.CenterHorizontally else Alignment.Start)) {
+    ChipRows(Modifier.fillMaxWidth(), if (side == Arrangement.Center) Alignment.CenterHorizontally else Alignment.Start) {
         offered.forEach { (part, label) ->
             ChoiceChip(selected = part in parts, onClick = { onToggle(part) }, label = { Text(label) }, tick = true)
         }

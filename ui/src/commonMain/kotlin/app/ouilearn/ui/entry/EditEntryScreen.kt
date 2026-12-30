@@ -16,8 +16,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -88,6 +86,7 @@ import app.ouilearn.ui.HeldKeeper
 import app.ouilearn.ui.Written
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.BarTitle
+import app.ouilearn.ui.components.ChipRows
 import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.FoldRow
 import app.ouilearn.ui.components.FrenchAccentBar
@@ -163,7 +162,7 @@ import org.jetbrains.compose.resources.stringResource
  * window shows it beside them instead, with nothing to open. [onList] goes to the page for a whole list
  * instead, and is offered until something is written here, or beside a draft, which waits.
  */
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boolean = false, onList: (() -> Unit)? = null, onDone: (String?) -> Unit) {
     val container = appContainer()
@@ -600,11 +599,10 @@ private fun FrenchField(
 }
 
 /** The [chips] of one choice under its name. */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Choices(name: String, modifier: Modifier = Modifier, chips: @Composable () -> Unit) {
     Column(modifier) {
         Text(name, Modifier.semantics { heading() }, style = MaterialTheme.typography.labelLarge)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) { chips() }
+        ChipRows { chips() }
     }
 }

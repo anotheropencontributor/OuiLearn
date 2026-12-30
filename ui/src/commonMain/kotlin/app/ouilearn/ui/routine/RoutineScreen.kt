@@ -113,6 +113,7 @@ import app.ouilearn.ui.components.RowDivider
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.TWO_PANE_WIDTH
 import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.TitledMargins
 import app.ouilearn.ui.components.arrowsMove
 import app.ouilearn.ui.components.balancedLines
 import app.ouilearn.ui.components.bleed
@@ -393,7 +394,7 @@ internal fun InUsePanel(content: @Composable RowScope.() -> Unit) {
         colors = CardDefaults.cardColors(scheme.primaryContainer, scheme.onPrimaryContainer),
         border = panelOutline(),
     ) {
-        Row(Modifier.padding(start = Spacing.l, end = Spacing.xs, top = Spacing.m, bottom = Spacing.m), verticalAlignment = Alignment.CenterVertically, content = content)
+        Row(Modifier.padding(start = Spacing.l, end = Spacing.xs, top = 10.dp, bottom = 14.dp), verticalAlignment = Alignment.CenterVertically, content = content)
     }
 }
 
@@ -472,7 +473,7 @@ private fun UseNextWeek(s: Settings, kept: KeptCourse, week: CourseWeek, vm: Rou
 @Composable
 private fun WeekStarted(s: Settings, kept: KeptCourse, week: CourseWeek, vm: RoutineViewModel) {
     Panel(Modifier.fillMaxWidth().padding(top = Spacing.m)) {
-        Column(Modifier.padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+        Column(Modifier.padding(TitledMargins), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(stringResource(Res.string.routine_week_started, week.number), style = MaterialTheme.typography.titleMedium)
                 week.about?.let { Quiet(fr(it)) }

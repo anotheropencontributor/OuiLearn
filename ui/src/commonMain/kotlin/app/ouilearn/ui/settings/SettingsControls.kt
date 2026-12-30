@@ -85,6 +85,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.search.SettingsSearch
+import app.ouilearn.ui.components.ChipRows
 import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.LevelFilter
 import app.ouilearn.ui.components.LocalPageKeys
@@ -371,7 +372,7 @@ fun <T> ChipsRow(
     Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(title, style = MaterialTheme.typography.bodyLarge)
         help?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        ChipRows {
             all.forEach { item ->
                 val on = item in selected
                 ChoiceChip(

@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -180,7 +181,7 @@ internal fun largeText(): Boolean = with(LocalDensity.current) { MaterialTheme.t
 /** A line of a tile's name taller than this means large text. At the usual size it is 20 dp. */
 private val LARGE_LINE = 22.dp
 
-/** [bars] keeps the room of a bar in a tile without one, so that its line is level with those beside it. */
+/** With [bars], a tile that has nothing done yet shows an empty bar, level with those beside it. */
 @Composable
 private fun TileInGrid(tile: Tile, fit: TileFit, bars: Boolean, modifier: Modifier) {
     Panel(tile.onClick, modifier.semantics { role = Role.Button }, open = tile.chosen != null) {
@@ -198,25 +199,25 @@ private fun TileInGrid(tile: Tile, fit: TileFit, bars: Boolean, modifier: Modifi
                 fontSize = fit.nameSize,
                 lineHeight = MaterialTheme.typography.titleSmall.run { lineHeight * (fit.nameSize.value / fontSize.value) },
                 maxLines = fit.nameLines,
-                modifier = Modifier.padding(top = Spacing.s),
+                modifier = Modifier.padding(top = Spacing.m),
             )
             Spacer(Modifier.weight(1f).heightIn(min = if (fit.nameLines == 1) 0.dp else 4.dp))
             tile.line?.let { TileLine(tile, it, maxLines = if (fit.nameLines == 1 && largeText()) 2 else 1) }
-            if (bars) StartedBar(tile.progress, Modifier.padding(top = Spacing.s), chosen = tile.chosen != null)
+            if (bars) StartedBar(tile.progress ?: 0f, Modifier.padding(top = Spacing.s), chosen = tile.chosen != null)
         }
     }
 }
 
 /**
  * [tile] with its icon at the top and its name at the bottom, however tall it is, over the room of
- * [lines] lines. The icon's own box adds to the room above it.
+ * [lines] lines.
  */
 @Composable
 internal fun TileInColumn(tile: Tile, modifier: Modifier, inset: Dp = Spacing.l, lines: Int = 1) {
     Panel(tile.onClick, modifier.semantics { role = Role.Button }) {
-        Column(Modifier.weight(1f).padding(horizontal = inset, vertical = Spacing.m), verticalArrangement = Arrangement.SpaceBetween) {
+        Column(Modifier.weight(1f).padding(horizontal = inset, vertical = 14.dp), verticalArrangement = Arrangement.SpaceBetween) {
             TileIcon(tile)
-            Column(Modifier.padding(top = Spacing.s)) {
+            Column(Modifier.padding(top = Spacing.m)) {
                 Text(tile.name, style = MaterialTheme.typography.titleSmall, maxLines = 1)
                 tile.line?.let { TileLine(tile, it, maxLines = lines, minLines = lines) }
             }
@@ -288,15 +289,10 @@ private fun TileLine(tile: Tile, line: String, maxLines: Int, minLines: Int = 1,
 }
 
 /**
- * How much of something is done, from 0 to 1, under the numbers that say it, or only the room of the
- * bar where [progress] is null. [chosen] is for one on the colour of a choice.
+ * How much of something is done, from 0 to 1, under the numbers that say it. [chosen] is for one on the colour of a choice.
  */
 @Composable
-fun StartedBar(progress: Float?, modifier: Modifier = Modifier, chosen: Boolean = false) {
-    if (progress == null) {
-        Spacer(modifier.height(TILE_BAR))
-        return
-    }
+fun StartedBar(progress: Float, modifier: Modifier = Modifier, chosen: Boolean = false) {
     LinearProgressIndicator(
         progress = { progress },
         modifier = modifier.fillMaxWidth().height(TILE_BAR).clearAndSetSemantics {},
@@ -309,7 +305,8 @@ fun StartedBar(progress: Float?, modifier: Modifier = Modifier, chosen: Boolean 
 
 @Composable
 private fun TileIcon(tile: Tile) {
-    Box(Modifier.size(TILE_ICON), contentAlignment = Alignment.CenterStart) {
+    // Only as high as the icon, so that the margin over it is the one under the last line.
+    Box(Modifier.width(TILE_ICON), contentAlignment = Alignment.CenterStart) {
         Icon(
             tile.icon,
             contentDescription = null,

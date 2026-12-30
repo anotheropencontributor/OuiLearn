@@ -54,6 +54,7 @@ import app.ouilearn.ui.components.PlaceRow
 import app.ouilearn.ui.components.RelatedLinks
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.StillReading
+import app.ouilearn.ui.components.TitledMargins
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.fr
@@ -260,7 +261,7 @@ private fun LessonRows(title: String, lessons: List<Lesson>, done: Set<String>, 
 @Composable
 private fun Quote(quote: GrammarQuote, text: ReadingText, onOpen: () -> Unit) {
     Panel(onOpen, Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Column(Modifier.padding(TitledMargins), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(saidInFrench(fr(quote.shown(text.paragraphs[quote.paragraph].fr))), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
             Text(
                 listOf(text.level.name, fr(text.title), fr(text.author)).filter { it.isNotBlank() }.joinToString(" · "),

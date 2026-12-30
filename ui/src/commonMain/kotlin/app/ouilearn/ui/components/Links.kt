@@ -13,8 +13,6 @@ package app.ouilearn.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -189,13 +187,13 @@ fun RelatedLinks(title: String, links: List<AppLink>, onOpen: (AppLink) -> Unit,
 }
 
 /** The chips of [RelatedLinks], for a place that has its heading already. */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun LinkChips(links: List<AppLink>, onOpen: (AppLink) -> Unit) {
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    ChipRows {
         links.forEach { link ->
             AssistChip(
                 onClick = { onOpen(link) },
+                modifier = Modifier.chipHeight(),
                 // A chip is as tall as one line; the padding keeps a title that wraps clear of its edges.
                 label = { Text(if (link.asWritten) link.label else fr(link.label), modifier = Modifier.padding(vertical = 6.dp)) },
                 leadingIcon = {

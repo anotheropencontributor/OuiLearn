@@ -126,6 +126,12 @@ Your progress stays as it is.
 - Another mix brings questions you haven't had yet, and a situation comes back only after all the others.
 - A round of **Le or la?** goes on where it was when you lower your level from C1 or C2 in the middle. It used to start again.
 
+### Look
+
+- Spacing is more even. The space at the top of cards and tiles matches the space at the bottom better, and the grammar tags of lessons side by side line up. The small buttons for filters, levels, and related pages are a little taller, and stand as far apart down as across.
+- In **Topics**, once you have started one topic, the others beside it show an empty bar where there was a blank space.
+- In a situation, the other ways to say something stand evenly under each other.
+
 ## 2.2.0 (versionCode 32)
 
 This version adds 370 cards for everyday phrases and words, lets you choose how fast texts are read aloud, and keeps a copy of your progress before a backup is restored. On a computer it moves more smoothly, the arrow keys work on every page, and Windows has a version that brings its own French voice. Your progress stays as it is.

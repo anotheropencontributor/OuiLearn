@@ -117,6 +117,7 @@ import app.ouilearn.ui.components.AddCardButton
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.AppSheet
 import app.ouilearn.ui.components.CardTags
+import app.ouilearn.ui.components.ChipRows
 import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.ChoiceMenu
 import app.ouilearn.ui.components.ConnectedChoice
@@ -444,11 +445,7 @@ fun WordListScreen(
                                     )
                                 }
                                 // They wrap, since what is off the edge of a row that scrolls sideways is missed, and a mouse wheel doesn't move it.
-                                FlowRow(
-                                    Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                    itemVerticalAlignment = Alignment.CenterVertically,
-                                ) {
+                                ChipRows(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
                                     if (chosen.part == ListPart.Expressions) {
                                         Box {
                                             var showKinds by rememberSaveable { mutableStateOf(false) }
@@ -1039,12 +1036,7 @@ private fun FilterSection(title: String, help: String? = null, content: @Composa
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         FilterHeading(title)
         help?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            content()
-        }
+        ChipRows { content() }
     }
 }
 

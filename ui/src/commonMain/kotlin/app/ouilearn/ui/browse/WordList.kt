@@ -170,6 +170,7 @@ fun WordListScreen(
     val focus = remember { FocusRequester() }
     val loadingLabel = stringResource(Res.string.browse_loading)
     var showFilters by rememberSaveable { mutableStateOf(false) }
+    var showSort by rememberSaveable { mutableStateOf(false) }
 
     // With room beside the list, a word opens there and the list stays in view.
     // The word shown beside the list, by its name there, and the row it was opened from: a verb form and its verb are
@@ -318,6 +319,8 @@ fun WordListScreen(
                                 families = results?.takeIf { it.filter.part == chosen.part && it.filter.kind == chosen.kind }?.families,
                                 strictAccents = settings?.strictAccentsSearch == true,
                                 nothing = nothing,
+                                sorting = showSort,
+                                onSorting = { showSort = it },
                                 onFilters = { showFilters = true },
                             )
                         }

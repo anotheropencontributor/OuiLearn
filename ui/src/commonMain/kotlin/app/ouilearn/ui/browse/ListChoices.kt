@@ -135,7 +135,8 @@ import org.jetbrains.compose.resources.stringResource
 /**
  * What stands above the words: with [byLevel] the levels, then the parts with the [counts] of each, and chips for the kind,
  * the family, the order, and each filter in use. The kind and the family are those of [chosen], which the list on the page
- * was made for. With [nothing] found there are no parts to choose between and nothing to sort.
+ * was made for. With [nothing] found there are no parts to choose between and nothing to sort. Whether the menu of orders
+ * is open ([sorting]) is kept by the page, as the choices move into the list when a phone is turned.
  */
 @Composable
 internal fun ListChoices(
@@ -147,6 +148,8 @@ internal fun ListChoices(
     families: Map<FamilyChoice, Int>?,
     strictAccents: Boolean,
     nothing: Boolean,
+    sorting: Boolean,
+    onSorting: (Boolean) -> Unit,
     onFilters: () -> Unit,
 ) {
     Column {
@@ -175,7 +178,7 @@ internal fun ListChoices(
                 FamilyChip(chosen.family, chosen.families, families, stringResource(Res.string.family_help_browse), vm::family)
             }
             if (!nothing) {
-                SortChip(filter, vm::sort)
+                SortChip(filter, sorting, onSorting, vm::sort)
             }
             val count = filter.activeCount
             val filters = if (count > 0) stringResource(Res.string.browse_filters_count, count) else stringResource(Res.string.browse_filters)
@@ -267,15 +270,14 @@ private fun KindChip(kind: EntryType?, onPick: (EntryType?) -> Unit) {
 }
 
 @Composable
-private fun SortChip(filter: BrowseFilter, onPick: (BrowseSort) -> Unit) {
+private fun SortChip(filter: BrowseFilter, open: Boolean, onOpen: (Boolean) -> Unit, onPick: (BrowseSort) -> Unit) {
     Box {
-        var showSort by rememberSaveable { mutableStateOf(false) }
         val shown = filter.shownSort
         val sortDescription = stringResource(Res.string.browse_sort_order, sortLabel(shown))
         // Marked while the learner's own pick is in use rather than the usual order.
         ChoiceChip(
             selected = filter.sort != null,
-            onClick = { showSort = true },
+            onClick = { onOpen(true) },
             label = { Text(sortLabel(shown)) },
             leadingIcon = {
                 Icon(
@@ -287,12 +289,12 @@ private fun SortChip(filter: BrowseFilter, onPick: (BrowseSort) -> Unit) {
             modifier = Modifier.saysInstead {
                 role = Role.DropdownList
                 contentDescription = sortDescription
-                onClick { showSort = true; true }
+                onClick { onOpen(true); true }
             },
         )
         ChoiceMenu(
-            expanded = showSort,
-            onDismissRequest = { showSort = false },
+            expanded = open,
+            onDismissRequest = { onOpen(false) },
             // Best match needs something typed to match against.
             options = BrowseSort.entries.filter { it != BrowseSort.BestMatch || filter.searching },
             selected = shown,

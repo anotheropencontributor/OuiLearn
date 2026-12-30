@@ -1669,7 +1669,7 @@
     <string name="words_y_en_rule">Y for a place|j’y vais\nY for à and a thing|j’y pense\nEn for de and a place or a thing|j’en viens, j’en parle\nEn for an amount|j’en ai deux</string>
     <string name="words_order">Order of pronouns</string>
     <string name="words_order_help">Je le lui donne, donne-le-moi</string>
-    <string name="words_order_rule">Me, te, se, nous, or vous comes first|il me le donne\nLe, la, or les goes before lui or leur|je le lui donne\nY and en come last|il m’en donne\nIn a command without ne, the pronouns follow the verb with hyphens, and le, la, or les comes first|donne-le-moi\nMe and te are moi and toi there, but m’ and t’ before en|donne-m’en</string>
+    <string name="words_order_rule">A pronoun goes before its verb, or before avoir or être in the past|je le vois, je l’ai vu\nWith two verbs, it goes before the infinitive it belongs to|je veux le voir\nMe, te, se, nous, or vous comes first|il me le donne\nLe, la, or les goes before lui or leur|je le lui donne\nY and en come last|il m’en donne\nIn a command without ne, the pronouns follow the verb with hyphens, and le, la, or les comes first|donne-le-moi\nMe and te are moi and toi there, but m’ and t’ before en|donne-m’en</string>
     <string name="words_a_de">À or de</string>
     <string name="words_a_de_help">Between two verbs: apprendre à nager, décider de partir</string>
     <string name="words_a_de_rule">Some verbs take à before the next one|apprendre à nager\nOthers take de|décider de partir\nOthers take nothing|vouloir partir, pouvoir venir, aimer lire</string>

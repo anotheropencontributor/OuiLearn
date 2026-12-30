@@ -67,8 +67,10 @@ import app.ouilearn.core.smallwords.WordGroup
 import app.ouilearn.data.SmallWordsPractice
 import app.ouilearn.data.Trainer
 import app.ouilearn.data.TrainerResult
+import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.FrenchText
 import app.ouilearn.ui.components.KeyHandlers
+import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.LocalKeyHandlers
 import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.LocalWideLayout
@@ -296,6 +298,115 @@ class SmallWordsPagesTest : RoundTests() {
             assertTrue(shows("Right"), "${texts()}")
             val why = runBlocking { container.content.smallWords() }.reason(question.row)
             assertTrue(plain(why?.en.orEmpty()) in texts(), "${texts()}")
+        }
+    }
+
+    /** The rule itself opens over the question in every group, and not a page that only leads to lessons. */
+    @Test
+    fun seeTheRuleShowsTheRuleOfEveryGroup() {
+        val rules = mapOf(
+            WordGroup.CountriesIn to ("En or au" to "Feminine countries, and every singular one with an article that starts with a vowel"),
+            WordGroup.CountriesFrom to ("From a country" to "Plural names"),
+            WordGroup.DuDe to ("Du or de" to "After a negative"),
+            WordGroup.CeCet to ("Ce, cet, cette" to "Before a feminine noun"),
+            WordGroup.Quel to ("Quel, quelle" to "Masculine plural"),
+            WordGroup.MeTeSe to ("Me, te, se" to "The pronoun goes with the subject"),
+            WordGroup.LeLui to ("Le or lui" to "Lui or leur when the verb takes à and a person"),
+            WordGroup.YEn to ("Y or en" to "Y for a place"),
+            WordGroup.Order to ("Order of pronouns" to "A pronoun goes before its verb, or before avoir or être in the past"),
+            WordGroup.ADe to ("À or de" to "Others take nothing"),
+            WordGroup.QuiQue to ("Qui or que" to "Que is its object"),
+            WordGroup.BonBien to ("Bon or bien" to "Bien says how, and goes with a verb"),
+            WordGroup.Tout to ("Tout, tous, toutes" to "It agrees with its noun"),
+            WordGroup.DansEn to ("Dans or en" to "How long it takes"),
+            WordGroup.Lequel to ("Lequel" to "It agrees with the noun it stands for"),
+            WordGroup.CeQui to ("Ce qui or ce que" to "Ce que is its object"),
+        )
+        assertEquals(WordGroup.entries.toSet(), rules.keys)
+        val points = runBlocking { container.content.grammarPoints() }.points.map { plain(it.name(french = false).replaceFirstChar(Char::uppercase)) }
+        val opened = ArrayList<AppLink>()
+        WordGroup.entries.forEach { group ->
+            opened.clear()
+            val (title, rule) = rules.getValue(group)
+            val asked = if (group.countries) emptyMap() else written(group.id)
+            play({ SmallWordsDrillScreen(group.id, endless = false, onBack = {}, onOpenEntry = {}, onOpenLink = { opened += it }) }) {
+                waitUntil("a question of ${group.id}", 60_000) { shows("1 of 10") && (group.countries || texts().any { it in asked }) }
+                val question = asked[texts().firstOrNull { it in asked }]
+                if (question is SmallWordQuestion.ToOrder) {
+                    press(Lessons.tiles(question.exercise).first { it != "-" })
+                    waitForIdle()
+                    press("Check")
+                } else {
+                    // Only a miss has the button.
+                    if (question is SmallWordQuestion.Gap) press(question.choices.first { it.any(Char::isLetter) && !question.accepts(it) })
+                    else choices().let { those -> press(those.first { !asked().accepts(PlaceWord.entries.first { word -> word.text == it }) }) }
+                }
+                waitUntil("an answer to a question of ${group.id}", 30_000) { shows("See the rule") }
+                assertTrue(!shows(title) && !shows(rule), "$group: ${texts()}")
+                press("See the rule")
+                waitUntil("the rule of ${group.id}", 30_000) { shows(title) && shows(rule) }
+                assertTrue(opened.isEmpty() && !shows("Practise these words"), "$group: $opened ${texts()}")
+                // The page of its grammar point is still a press away, and the way back leads to the question.
+                if (!group.countries) {
+                    waitUntil("its grammar point", 30_000) { texts().any { it in points } }
+                    press(texts().first { it in points })
+                    waitForIdle()
+                    assertEquals(LinkKind.Grammar, opened.single().kind)
+                    assertTrue(shows("See the rule") && !shows(rule), "$group: ${texts()}")
+                }
+            }
+        }
+    }
+
+    /** The end of a round has the rule beside each sentence that was missed. */
+    @Test
+    fun theRuleOpensFromTheEndOfARoundToo() {
+        runBlocking { container.settings.update { it.copy(startLevel = Level.C1) } }
+        val asked = written("lequel")
+        play({ Drill("lequel") }) {
+            var missed = false
+            repeat(11) {
+                waitUntil(timeoutMillis = 60_000) { texts().any { it in asked } }
+                val question = asked.getValue(texts().first { it in asked }) as SmallWordQuestion.Gap
+                type(if (missed) question.answer else question.choices.first { question.check(it) == DrillResult.Wrong })
+                missed = true
+                press("Next")
+                waitForIdle()
+            }
+            press("See the rule")
+            waitUntil("the rule", 30_000) { shows("It agrees with the noun it stands for") }
+        }
+    }
+
+    /** The numbers pick the pronouns, Backspace takes the last one back, and Enter checks them and goes on. */
+    @Test
+    fun theKeyboardPutsPronounsInOrder() {
+        val asked = written("order")
+        play({ WithKeys { Drill("order/before", endless = true) } }) {
+            fun key(key: Key) {
+                onNodeWithTag("root").requestFocus()
+                onRoot().performKeyInput { pressKey(key) }
+                waitForIdle()
+            }
+            repeat(3) { round ->
+                waitUntil(timeoutMillis = 60_000) { texts().any { it in asked } }
+                val question = asked.getValue(texts().first { it in asked }) as SmallWordQuestion.ToOrder
+                // Nothing is picked yet, so there is nothing to check.
+                key(Key.Enter)
+                assertTrue(shows("Check") && !shows("Not quite"), "${texts()}")
+                val tiles = onAllNodes(hasClickAction()).fetchSemanticsNodes().map { node -> plain(node.config.getOrNull(SemanticsProperties.Text).orEmpty().joinToString("") { it.text }) }
+                    .filter { it in Lessons.tiles(question.exercise).map(::plain) + question.exercise.extra.map(::plain) }
+                val keys = listOf(Key.One, Key.Two, Key.Three, Key.Four, Key.Five, Key.Six, Key.Seven, Key.Eight, Key.Nine)
+                fun pick(tile: String) = key(keys[tiles.indexOf(plain(tile))])
+                pick(Lessons.tiles(question.exercise).last())
+                key(Key.Backspace)
+                assertTrue(texts().any { it.endsWith("to build the sentence.") }, "${texts()}")
+                Lessons.tiles(question.exercise).forEach(::pick)
+                key(Key.Enter)
+                assertTrue(shows("Right"), "$round ${question.exercise.answer}: ${texts()}")
+                key(Key.Enter)
+                assertEquals(round + 1, container.activityProgress.totals.value.smallWordsRight)
+            }
         }
     }
 

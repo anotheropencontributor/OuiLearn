@@ -1693,7 +1693,7 @@
     <string name="words_y_en_rule">Y remplace un lieu|j’y vais\nY remplace à suivi d’une chose|j’y pense\nEn remplace de suivi d’un lieu ou d’une chose|j’en viens, j’en parle\nEn remplace une quantité|j’en ai deux</string>
     <string name="words_order">L’ordre des pronoms</string>
     <string name="words_order_help">Je le lui donne, donne-le-moi</string>
-    <string name="words_order_rule">Me, te, se, nous ou vous vient en premier|il me le donne\nLe, la ou les précède lui ou leur|je le lui donne\nY et en viennent en dernier|il m’en donne\nÀ l’impératif sans ne, les pronoms suivent le verbe avec des traits d’union, et le, la ou les vient en premier|donne-le-moi\nMe et te y deviennent moi et toi, mais m’ et t’ devant en|donne-m’en</string>
+    <string name="words_order_rule">Un pronom se place devant son verbe, ou devant avoir ou être au passé|je le vois, je l’ai vu\nAvec deux verbes, il se place devant l’infinitif dont il est le complément|je veux le voir\nMe, te, se, nous ou vous vient en premier|il me le donne\nLe, la ou les précède lui ou leur|je le lui donne\nY et en viennent en dernier|il m’en donne\nÀ l’impératif sans ne, les pronoms suivent le verbe avec des traits d’union, et le, la ou les vient en premier|donne-le-moi\nMe et te y deviennent moi et toi, mais m’ et t’ devant en|donne-m’en</string>
     <string name="words_a_de">À ou de</string>
     <string name="words_a_de_help">Entre deux verbes : apprendre à nager, décider de partir</string>
     <string name="words_a_de_rule">Certains verbes prennent à devant le suivant|apprendre à nager\nD’autres prennent de|décider de partir\nD’autres ne prennent rien|vouloir partir, pouvoir venir, aimer lire</string>

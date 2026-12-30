@@ -90,7 +90,6 @@ import app.ouilearn.ui.components.EndScore
 import app.ouilearn.ui.components.EndSound
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.FrenchText
-import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.MissedSentence
 import app.ouilearn.ui.components.MissedSentences
 import app.ouilearn.ui.components.PageScaffold
@@ -178,9 +177,6 @@ private const val REMEMBERED = 200
 /** A wrong answer comes back this many questions later, once. */
 private const val COME_BACK_AFTER = 3
 
-/** The common mistake that has the whole rule on countries. */
-internal const val PLACES_MISTAKE = "places"
-
 @Composable
 internal fun smallWords(): SmallWords? {
     val container = appContainer()
@@ -249,6 +245,9 @@ fun SmallWordsDrillScreen(
     fun add(place: Place) {
         container.scope.launch { container.study.prioritise(place.id) }
     }
+    // The question whose rule is open over the page.
+    var explained by rememberSaveable(rounds.number) { mutableStateOf<Int?>(null) }
+    val places = placesFile()?.places
     val end = held?.value?.done == true
     val shown = first?.let { questions -> held?.value?.current?.let(questions::getOrNull) }
 
@@ -290,7 +289,7 @@ fun SmallWordsDrillScreen(
                             answered = wrong[at]?.let { wordLabel(it) },
                             putRight = at in turns.putRight,
                             page = notePage(q),
-                            onRule = q.rule?.let { { onOpenLink(it) } },
+                            onRule = { explained = at },
                         )
                     },
                     onListen = { container.speaker.speak(it, s) },
@@ -305,7 +304,7 @@ fun SmallWordsDrillScreen(
                 val index = turns.index
                 val question = questions[current]
                 val key = "${rounds.number}-$index"
-                val rule = question.rule?.let { RuleLink(stringResource(Res.string.mistake_rule)) { onOpenLink(it) } }
+                val rule = RuleLink(stringResource(Res.string.mistake_rule)) { explained = current }
                 val onAnswered = { right: Boolean, said: String? ->
                     if (!turns.isRepeat) {
                         if (!right) wrong = wrong + (current to said)
@@ -368,15 +367,18 @@ fun SmallWordsDrillScreen(
                 }
             }
         }
+        explained?.let(questions::getOrNull)?.let { question ->
+            if (places != null) RuleSheet(question.group, places, asking, onDismiss = { explained = null }, onOpenLink = { explained = null; onOpenLink(it) }, point = question.point)
+        }
     }
 }
 
-/** Where the rule behind a question is explained: a grammar point, or for countries the common mistake. */
-private val SmallWordQuestion.rule: AppLink?
+/** The grammar point it belongs to. Its page gathers the lessons, and the rule itself is in [RuleSheet]. */
+private val SmallWordQuestion.point: String?
     get() = when (this) {
-        is SmallWordQuestion.OfCountry -> AppLink(LinkKind.Mistake, PLACES_MISTAKE, "")
-        is SmallWordQuestion.OfSentence -> row.point?.let { AppLink(LinkKind.Grammar, it, "") }
-        is SmallWordQuestion.ToOrder -> row.point?.let { AppLink(LinkKind.Grammar, it, "") }
+        is SmallWordQuestion.OfCountry -> null
+        is SmallWordQuestion.OfSentence -> row.point
+        is SmallWordQuestion.ToOrder -> row.point
     }
 
 internal val SmallWordQuestion.english: String

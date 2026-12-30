@@ -45,6 +45,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.lessons.GrammarPoint
 import app.ouilearn.core.lessons.Lesson
 import app.ouilearn.core.mistakes.Mistake
 import app.ouilearn.core.places.Place
@@ -106,6 +107,7 @@ import app.ouilearn.ui.components.sheetEnd
 import app.ouilearn.ui.components.shownTitle
 import app.ouilearn.ui.components.studyToday
 import app.ouilearn.ui.frenchUi
+import app.ouilearn.ui.grammar.title
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.notes.PinButton
 import app.ouilearn.ui.platform.BackHandler
@@ -399,12 +401,18 @@ private fun RuleLines(rule: String) = BoxWithConstraints(Modifier.fillMaxWidth()
 /** From this width an example stands beside what it shows. */
 private val LINE_WIDTH = 480.dp
 
-/** How to choose the word in one [group], over the page. */
+/**
+ * How to choose the word in one [group], over the page. In a round there is no [onPractise], and the page
+ * on the grammar [point] of the question comes before the others.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun RuleSheet(group: WordGroup, places: List<Place>, words: SmallWords, onDismiss: () -> Unit, onOpenLink: (AppLink) -> Unit, onPractise: () -> Unit) {
+internal fun RuleSheet(group: WordGroup, places: List<Place>, words: SmallWords, onDismiss: () -> Unit, onOpenLink: (AppLink) -> Unit, point: String? = null, onPractise: (() -> Unit)? = null) {
     val scroll = rememberScrollState()
-    val links = pagesOn()[group].orEmpty()
+    val content = appContainer().content
+    val french = frenchUi()
+    val grammar by produceState<GrammarPoint?>(null, point) { value = point?.let { content.grammarPoints().point(it) } }
+    val links = listOfNotNull(grammar?.let { AppLink(LinkKind.Grammar, it.id, it.title(french)) }) + pagesOn()[group].orEmpty()
     AppSheet(onDismissRequest = onDismiss, title = stringResource(group.title), fullHeight = true) {
         ScrollCueBox(scroll, MaterialTheme.colorScheme.surfaceContainerLow, Modifier.fillMaxWidth()) {
             Column(
@@ -413,7 +421,9 @@ private fun RuleSheet(group: WordGroup, places: List<Place>, words: SmallWords, 
             ) {
                 SheetTitle()
                 HowOneWorks(group, places, words, links, onOpenLink)
-                Button(onPractise, modifier = Modifier.heightIn(min = 48.dp).keepsScrollArrowOff(), shapes = pressShapes()) { Text(stringResource(Res.string.words_practise)) }
+                if (onPractise != null) {
+                    Button(onPractise, modifier = Modifier.heightIn(min = 48.dp).keepsScrollArrowOff(), shapes = pressShapes()) { Text(stringResource(Res.string.words_practise)) }
+                }
             }
         }
     }

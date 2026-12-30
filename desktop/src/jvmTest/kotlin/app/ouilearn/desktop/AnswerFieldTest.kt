@@ -101,7 +101,7 @@ class AnswerFieldTest {
         setContent {
             MaterialTheme {
                 EqualButtons(Modifier.width(width.dp)) {
-                    listOf("Learn it", "Show it now and then").forEach { label ->
+                    listOf("Learn it", "Back in a few months").forEach { label ->
                         OutlinedButton(onClick = {}) {
                             Text(label, onTextLayout = { if (it.didOverflowHeight || it.didOverflowWidth) clipped += width })
                         }

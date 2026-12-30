@@ -82,7 +82,6 @@ import app.ouilearn.ui.res.settings_gender_advanced_help
 import app.ouilearn.ui.res.settings_gender_typing
 import app.ouilearn.ui.res.settings_gender_typing_help
 import app.ouilearn.ui.res.settings_keep_screen_on
-import app.ouilearn.ui.res.settings_keep_screen_on_help
 import app.ouilearn.ui.res.settings_language
 import app.ouilearn.ui.res.settings_lesson_cards
 import app.ouilearn.ui.res.settings_lesson_cards_help
@@ -113,7 +112,6 @@ import app.ouilearn.ui.res.settings_order_help
 import app.ouilearn.ui.res.settings_pause_new
 import app.ouilearn.ui.res.settings_pause_new_help
 import app.ouilearn.ui.res.settings_phrase_every
-import app.ouilearn.ui.res.settings_phrase_every_help
 import app.ouilearn.ui.res.settings_phrase_every_value
 import app.ouilearn.ui.res.settings_region_primary
 import app.ouilearn.ui.res.settings_reminder_enabled
@@ -252,7 +250,6 @@ internal fun GeneralFolder(
             stringResource(Res.string.settings_keep_screen_on),
             s.keepScreenOn,
             { v -> vm.update { it.copy(keepScreenOn = v) } },
-            stringResource(Res.string.settings_keep_screen_on_help),
         )
     }
     SectionHeader(stringResource(Res.string.settings_reminders))
@@ -497,7 +494,6 @@ internal fun ContentFolder(
             2f..10f,
             7,
             { oneIn.getValue(it.roundToInt().coerceIn(2, 10)) },
-            stringResource(Res.string.settings_phrase_every_help),
         ) { v -> vm.update { it.withPhraseEvery(v.roundToInt()) } }
     }
     SwitchRow(

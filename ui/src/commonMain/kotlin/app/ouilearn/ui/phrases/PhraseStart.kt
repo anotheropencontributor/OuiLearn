@@ -89,7 +89,6 @@ import app.ouilearn.ui.res.phrase_ex_meaning
 import app.ouilearn.ui.res.phrase_ex_meaning_help
 import app.ouilearn.ui.res.phrase_exercises_title
 import app.ouilearn.ui.res.phrase_gaps_choose
-import app.ouilearn.ui.res.phrase_gaps_choose_help
 import app.ouilearn.ui.res.phrase_gaps_title
 import app.ouilearn.ui.res.phrase_gaps_type
 import app.ouilearn.ui.res.phrase_gaps_type_help
@@ -306,7 +305,7 @@ internal fun PhraseSetup(vm: PhraseViewModel, kind: PhraseKind, onFamily: (Phras
         }
         if (PhraseExercise.Gap in choices.exercises) {
             SetupTitle(stringResource(Res.string.phrase_gaps_title))
-            OptionRow(stringResource(Res.string.phrase_gaps_choose), stringResource(Res.string.phrase_gaps_choose_help), !choices.typeGaps) {
+            OptionRow(stringResource(Res.string.phrase_gaps_choose), null, !choices.typeGaps) {
                 vm.update { it.copy(typeGaps = false, typeGapsPicked = true) }
             }
             OptionRow(stringResource(Res.string.phrase_gaps_type), stringResource(Res.string.phrase_gaps_type_help), choices.typeGaps) {

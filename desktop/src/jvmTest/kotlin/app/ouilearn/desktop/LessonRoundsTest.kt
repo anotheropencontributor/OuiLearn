@@ -309,7 +309,7 @@ class LessonRoundsTest : RoundTests() {
         val lesson = lesson(tenseLesson)
         play({ LessonScreen(lesson.id, onBack = {}, onOpenLesson = {}) }) {
             practise(lesson, missed = emptySet())
-            assertTrue(texts().any { it.startsWith("Lesson finished, with nothing to look at again.") }, "${texts()}")
+            assertTrue(texts().any { it.startsWith("Lesson finished, with no mistakes.") }, "${texts()}")
             waitUntil(timeoutMillis = 30_000) { texts().any { it.endsWith("sentences join your cards") } }
             val all = texts().first { it.startsWith("Show all ") }
             val shown = texts().size

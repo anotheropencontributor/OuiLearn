@@ -406,7 +406,7 @@ class TodayTest {
                 onAllNodes(named("Easy", substring = true) and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
                 waitForIdle()
             }
-            waitFor("These reviews were left for another day. Doing some now leaves fewer for later.")
+            waitFor("These reviews were left for another day.")
             click("Done")
             waitFor("Done for today")
             assertTrue(shows("Still to come: 3, over about 2 days. New words come back after that."))

@@ -166,7 +166,6 @@ import app.ouilearn.ui.res.today_ask_spread_line
 import app.ouilearn.ui.res.today_ask_spread_no
 import app.ouilearn.ui.res.today_ask_spread_title
 import app.ouilearn.ui.res.today_ask_spread_yes
-import app.ouilearn.ui.res.today_back_text
 import app.ouilearn.ui.res.today_else
 import app.ouilearn.ui.res.today_keep_lesson
 import app.ouilearn.ui.res.today_keep_reading
@@ -547,18 +546,19 @@ private fun stepText(step: Step, ui: StepsUi, brief: Boolean = false, short: Boo
             val own = text.own
             val form = if (own != null) own.level?.name else levelAndForm(text)
             val minutes = readingTime(text, brief)
+            // The title in English says most about a text. In a French app it is French already.
+            val english = text.titleEn.takeIf { !french && it != text.title && it.isNotEmpty() }
             if (step.short) return StepText(
                 Icons.Outlined.AutoStories,
                 listOfNotNull(stringResource(Res.string.today_text), form, pluralStringResource(Res.plurals.interval_spoken_minutes, text.minutes, text.minutes)).joinToString(" · "),
                 fr(text.title),
-                stringResource(Res.string.today_back_text),
+                english,
             )
             StepText(
                 Icons.Outlined.AutoStories,
                 listOfNotNull(stringResource(if (text.culture == null) Res.string.today_text else Res.string.culture_title), if (text.culture == null) form else text.level.name, fr(text.author).takeIf { !short && step.at == null && text.kind != ReadingKind.Written }).joinToString(" · "),
                 fr(text.title),
-                // The title in English says most about a text. In a French app it is French already.
-                listOfNotNull(text.titleEn.takeIf { !french && it != text.title && it.isNotEmpty() }, minutes).joinToString(" · ").takeIf { !short },
+                listOfNotNull(english, minutes).joinToString(" · ").takeIf { !short },
                 why = step.known?.let { if (short) knownWords(it) else knownWhy(it) },
             )
         }

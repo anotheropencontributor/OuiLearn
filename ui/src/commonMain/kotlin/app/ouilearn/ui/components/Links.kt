@@ -119,7 +119,6 @@ import app.ouilearn.ui.res.settings_auto_mark_readings_help
 import app.ouilearn.ui.res.settings_gender_advanced
 import app.ouilearn.ui.res.settings_gender_advanced_help
 import app.ouilearn.ui.res.settings_keep_screen_on
-import app.ouilearn.ui.res.settings_keep_screen_on_help
 import app.ouilearn.ui.res.settings_lesson_rewards
 import app.ouilearn.ui.res.settings_lesson_rewards_summary
 import app.ouilearn.ui.res.settings_mark_words
@@ -282,7 +281,7 @@ fun practiceStep(practice: Practice): AppLink? {
 }
 
 /** A boolean setting that can be toggled right from a feature's info sheet. */
-enum class InfoSetting(val title: StringResource, val summary: StringResource, val get: (Settings) -> Boolean, val set: (Settings, Boolean) -> Settings) {
+enum class InfoSetting(val title: StringResource, val summary: StringResource?, val get: (Settings) -> Boolean, val set: (Settings, Boolean) -> Settings) {
     LessonRewards(Res.string.settings_lesson_rewards, Res.string.settings_lesson_rewards_summary, { it.lessonRewards }, { s, v -> s.copy(lessonRewards = v) }),
     MarkWords(Res.string.settings_mark_words, Res.string.settings_mark_words_summary, { it.markHardWords }, { s, v -> s.copy(markHardWords = v) }),
     OtherRegion(Res.string.settings_show_other_region, Res.string.settings_show_other_region_help, { it.showOtherRegion }, { s, v -> s.copy(showOtherRegion = v) }),
@@ -290,7 +289,7 @@ enum class InfoSetting(val title: StringResource, val summary: StringResource, v
     StrictAccents(Res.string.settings_strict_accents, Res.string.settings_strict_accents_help, { it.strictAccents }, { s, v -> s.copy(strictAccents = v) }),
     ShowRegister(Res.string.settings_show_register, Res.string.settings_show_register_help, { it.showRegister }, { s, v -> s.copy(showRegister = v) }),
     SoundEffects(Res.string.settings_sounds, Res.string.settings_sounds_help, { it.soundEffects }, { s, v -> s.copy(soundEffects = v) }),
-    KeepScreenOn(Res.string.settings_keep_screen_on, Res.string.settings_keep_screen_on_help, { it.keepScreenOn }, { s, v -> s.copy(keepScreenOn = v) }),
+    KeepScreenOn(Res.string.settings_keep_screen_on, null, { it.keepScreenOn }, { s, v -> s.copy(keepScreenOn = v) }),
     AutoMarkReadings(Res.string.settings_auto_mark_readings, Res.string.settings_auto_mark_readings_help, { it.autoMarkReadings }, { s, v -> s.copy(autoMarkReadings = v) }),
     TopicPracticeCounts(Res.string.settings_topic_practice_counts, Res.string.settings_topic_practice_counts_help, { it.topicPracticeCounts }, { s, v -> s.copy(topicPracticeCounts = v) }),
     GenderAdvancedExceptions(Res.string.settings_gender_advanced, Res.string.settings_gender_advanced_help, { it.genderAdvancedExceptionsOn }, { s, v -> s.copy(genderAdvancedExceptions = v) }),
@@ -531,11 +530,9 @@ private fun InfoSwitch(setting: InfoSetting, on: Boolean, onChange: (Boolean) ->
 ) {
     Column(Modifier.weight(1f)) {
         Text(stringResource(setting.title), style = MaterialTheme.typography.bodyLarge)
-        Text(
-            stringResource(pointerWording(setting.summary)),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        setting.summary?.let {
+            Text(stringResource(pointerWording(it)), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
     }
     Switch(checked = on, onCheckedChange = null)
 }

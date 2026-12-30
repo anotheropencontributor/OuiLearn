@@ -67,7 +67,7 @@ class SmallPhoneTest {
 
     /** On a tablet they stand two by two, and there is room for what each one does. */
     @Test
-    fun easierWordsSayWhatTheButtonsDoOnATablet() = easierWords(800, 1000) { waitFor("Teach me this word") }
+    fun easierWordsSayWhatTheButtonsDoOnATablet() = easierWords(800, 1000) { waitFor("First in your new cards") }
 
     private fun easierWords(width: Int, height: Int, test: DesktopComposeUiTest.() -> Unit) = withDesktopApp({ pastSetup(it).copy(firstDays = false, startLevel = Level.C1) }) { app ->
         runDesktopComposeUiTest(width = width, height = height) {

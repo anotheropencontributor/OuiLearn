@@ -131,7 +131,7 @@ The endings, and practice of the nouns or of the endings themselves: until the l
 
 Code: `ui/smallwords`, `core/smallwords`, `core/places`, `data/SmallWordsSetup.kt`.
 
-Practice of the words that hold a sentence together, in groups (`WordGroup`) under five headings (`WordKind`). A group has a stored `id`, which is also in shared routines, and the level a learner meets it at.
+Practice of the small words of French, in groups (`WordGroup`) under five headings (`WordKind`). A group has a stored `id`, which is also in shared routines, and the level a learner meets it at.
 
 | Level | Groups |
 | --- | --- |

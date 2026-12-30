@@ -166,7 +166,6 @@ import app.ouilearn.ui.res.conj_when_line
 import app.ouilearn.ui.res.phrase_round_size
 import app.ouilearn.ui.res.phrase_round_title
 import app.ouilearn.ui.res.round_keep_going
-import app.ouilearn.ui.res.round_keep_going_help
 import app.ouilearn.ui.res.trainer_recommended
 import app.ouilearn.ui.res.which_tense_title
 import app.ouilearn.ui.theme.ExampleStyle
@@ -538,7 +537,7 @@ internal fun ConjugationSetupPage(vm: ConjugationViewModel) {
             val endless = length == ConjugationChoices.KEEP_GOING
             OptionRow(
                 if (endless) stringResource(Res.string.round_keep_going) else pluralStringResource(Res.plurals.phrase_round_size, length, length),
-                if (endless) stringResource(Res.string.round_keep_going_help) else null,
+                null,
                 vm.length == length,
             ) { vm.update { it.copy(length = length) } }
         }

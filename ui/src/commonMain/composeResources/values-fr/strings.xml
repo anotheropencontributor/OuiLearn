@@ -343,6 +343,15 @@
     </plurals>
     <string name="fewer_new_yes">Passer à %1$d</string>
     <string name="fewer_new_no">Garder %1$d</string>
+    <string name="update_reminder_title">Vérifier la version\u00a0?</string>
+    <plurals name="update_reminder_body">
+        <item quantity="one">OuiLearn n’a pas été mis à jour sur cet appareil depuis %1$d mois. L’application ne se connecte pas à Internet et ne peut donc pas savoir s’il existe une version plus récente. Vous pouvez vérifier sur GitHub.</item>
+        <item quantity="many">OuiLearn n’a pas été mis à jour sur cet appareil depuis %1$d mois. L’application ne se connecte pas à Internet et ne peut donc pas savoir s’il existe une version plus récente. Vous pouvez vérifier sur GitHub.</item>
+        <item quantity="other">OuiLearn n’a pas été mis à jour sur cet appareil depuis %1$d mois. L’application ne se connecte pas à Internet et ne peut donc pas savoir s’il existe une version plus récente. Vous pouvez vérifier sur GitHub.</item>
+    </plurals>
+    <string name="update_reminder_portable">Votre progression se trouve dans le dossier «\u00a0data\u00a0», à côté de OuiLearn.exe. Pour la garder lors d’une mise à jour, quittez OuiLearn et copiez ce dossier dans le nouveau dossier OuiLearn.</string>
+    <string name="update_reminder_stop">Pour désactiver ce rappel mensuel, allez dans Réglages, puis dans Général.</string>
+    <string name="update_reminder_open">Voir sur GitHub</string>
     <plurals name="today_spread_left">
         <item quantity="one">Il en reste %2$d à venir, sur environ %1$d jour.</item>
         <item quantity="many">Il en reste %2$d à venir, sur environ %1$d jours.</item>
@@ -1084,6 +1093,8 @@
     <string name="settings_reminder_help">Une notification, envoyée seulement si l’objectif n’est pas atteint et que des cartes attendent</string>
     <string name="settings_reminder_routine">Une notification, envoyée seulement tant qu’il reste une étape de votre routine, ou que l’objectif n’est pas atteint et que des cartes attendent</string>
     <string name="settings_reminder_time">Heure du rappel</string>
+    <string name="settings_update_reminder">Rappel mensuel de mise à jour</string>
+    <string name="settings_update_reminder_help">Une fois par mois, Aujourd’hui indique depuis combien de temps OuiLearn n’a pas été mis à jour, avec un lien vers la dernière version. OuiLearn ne se connecte pas à Internet et ne peut donc pas la chercher lui-même.</string>
     <string name="settings_data">Sauvegardes et données</string>
     <string name="settings_about">Aide et à propos</string>
     <string name="settings_general">Général</string>

@@ -78,6 +78,9 @@ interface DataServices {
     val waitingTexts: WaitingTexts
     val told: Told
     val askedQuestions: AskedQuestions
+
+    /** How long this version has been here, for a copy that no store updates. */
+    val updateReminder: UpdateReminder
     val triageHistory: TriageHistory
 
     /** The words looked up lately, kept on this device for as long as the learner chose. */

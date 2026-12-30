@@ -60,7 +60,7 @@ private val STORES = mapOf(
     "org.fdroid.fdroid.privileged" to InstalledFrom.FDroid,
 )
 
-/** The part of Android that asks whether to install a file, with Google's apps and without. */
-private val FILE_INSTALLERS = setOf("com.google.android.packageinstaller", "com.android.packageinstaller")
+/** The part of Android that asks whether to install a file, with Google's apps, without, and on Xiaomi's phones. */
+private val FILE_INSTALLERS = setOf("com.google.android.packageinstaller", "com.android.packageinstaller", "com.miui.packageinstaller")
 
 private val FILES = setOf(PackageInstaller.PACKAGE_SOURCE_LOCAL_FILE, PackageInstaller.PACKAGE_SOURCE_DOWNLOADED_FILE)

@@ -6,7 +6,7 @@ This page says what OuiLearn is for, how each part of it behaves, and why. [FEAT
 | --- | --- |
 | Studying | [Scheduling](#scheduling), [daily limits](#daily-limits-and-extra-cards), [after a break](#after-a-break), [marks](#cards-marked-i-know-it-or-not-sure), [directions](#card-directions), [levels](#levels), [answer checking](#answer-checking) |
 | Cards | [Where the content comes from](#where-the-content-comes-from), [homograph genders](#homograph-genders), [regional forms](#regional-forms), [explicit meanings](#explicit-meanings), [making a card](#making-a-card), [cards from a list](#cards-from-a-list), [personal notes](#personal-notes) |
-| Pages | [Today](#today), [topics](#topic-focus), [the trainers](#a-trainers-first-page), [lessons](#lessons), [reading](#reading), [tapping a word](#tapping-a-word-and-the-underline), [finding something](#finding-something), [progress](#progress-and-the-picture-to-share), [routines](#sharing-a-routine), [the first two weeks](#a-plan-for-the-first-two-weeks), [setup](#setup-and-the-tour), [rating the app](#rating-the-app) |
+| Pages | [Today](#today), [topics](#topic-focus), [the trainers](#a-trainers-first-page), [lessons](#lessons), [reading](#reading), [tapping a word](#tapping-a-word-and-the-underline), [finding something](#finding-something), [progress](#progress-and-the-picture-to-share), [routines](#sharing-a-routine), [the first two weeks](#a-plan-for-the-first-two-weeks), [setup](#setup-and-the-tour), [rating the app](#rating-the-app), [looking for an update](#the-reminder-to-look-for-an-update) |
 | Look and movement | [Appearance](#appearance), [tabs and motion](#tabs-and-motion), [wide screens and keyboards](#wide-screens-and-keyboards), [moving between screens](#moving-between-screens-vibration-and-sound) |
 | Underneath | [No server](#no-server), [backups](#backups), [updates and progress](#updates-and-progress), [every platform](#one-program-on-every-platform), [reproducible builds](#reproducible-builds) |
 
@@ -486,6 +486,12 @@ People who used the app before 2.0.0 see a page once, **A few things have moved*
 ### Rating the app
 
 A copy from Google Play or the Microsoft Store can be rated there, and a learner who has had a week with the app is told so once. It is a card above the list in Settings and not a question over a page, because nothing should come between a learner and their cards. The card doesn't ask whether they like the app. It says where a rating can be left, and closing it is as good an answer as opening the store. The row under **Help and about** stays for later.
+
+### The reminder to look for an update
+
+A store updates its own copies. Someone who downloaded the file from GitHub hears of a new version only if they go and look, and the app can't look for them, since it doesn't connect to the internet. So once a month it says how long it hasn't been updated and where the latest version is. It doesn't say that there is a newer one, because it can't know.
+
+It waits until the learner has studied something that day, and it gives way to anything else Today asks. Closing it is enough for a month, and a switch in Settings turns it off for good. Where the system doesn't say clearly how the app was installed, nothing shows. A missing reminder costs little, while one in a copy from a store would send people to a file that they don't need and that may not install over theirs.
 
 ### Answer checking
 

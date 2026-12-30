@@ -91,7 +91,7 @@ class CountedSettingsTest {
                 "reportButtons", "wideLayout", "railSide", "followFold", "hideTabsOnScroll", "smallTabs", "keyHints", "tabsFollowTextSize", "learnSection", "studyOverviewFolded", "cultureOpen",
                 "autoplay", "voiceAccent", "computerVoice", "speechRate", "textRate", "slowerAtFirst", "cardTextScale", "theme", "dynamicColor", "palette", "pureBlack", "highContrast",
                 "uiTextScale", "cardFont", "animations", "animationSpeed", "celebrations", "haptics", "soundEffects", "soundVolume",
-                "swipeGestures", "keepScreenOn",
+                "swipeGestures", "keepScreenOn", "updateReminder",
             ),
             left.mapTo(HashSet()) { it.name },
         )

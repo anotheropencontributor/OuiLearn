@@ -25,12 +25,16 @@ import org.junit.Test
 class StoredNamesTest {
     @Test
     fun preferenceStores() = assertEquals(
-        listOf("triage", "conjugation_practice", "phrase_practice", "last_activity", "reading_positions", "gender_practice", "small_words_practice", "which_tense_practice", "waiting_texts", "told", "asked_questions", "looked_up", "form_drafts"),
-        listOf(AppData.TRIAGE, AppData.CONJUGATION, AppData.PHRASES, AppData.LAST_ACTIVITY, AppData.READING_POSITIONS, AppData.GENDER, AppData.SMALL_WORDS, AppData.WHICH_TENSE, AppData.WAITING_TEXTS, AppData.TOLD, AppData.ASKED_QUESTIONS, AppData.LOOKED_UP, AppData.FORM_DRAFTS),
+        listOf("triage", "conjugation_practice", "phrase_practice", "last_activity", "reading_positions", "gender_practice", "small_words_practice", "which_tense_practice", "waiting_texts", "told", "asked_questions", "update_reminder", "looked_up", "form_drafts"),
+        listOf(AppData.TRIAGE, AppData.CONJUGATION, AppData.PHRASES, AppData.LAST_ACTIVITY, AppData.READING_POSITIONS, AppData.GENDER, AppData.SMALL_WORDS, AppData.WHICH_TENSE, AppData.WAITING_TEXTS, AppData.TOLD, AppData.ASKED_QUESTIONS, AppData.UPDATE_REMINDER, AppData.LOOKED_UP, AppData.FORM_DRAFTS),
     )
 
     @Test
     fun readingPositionsKeys() = assertEquals(listOf("positions", "days"), listOf(ReadingPositions.KEY, ReadingPositions.KEY_DAYS))
+
+    @Test
+    fun updateReminderKeys() =
+        assertEquals(listOf("version", "since", "said"), listOf(UpdateReminder.KEY_VERSION, UpdateReminder.KEY_SINCE, UpdateReminder.KEY_SAID))
 
     @Test
     fun waitingTexts() {

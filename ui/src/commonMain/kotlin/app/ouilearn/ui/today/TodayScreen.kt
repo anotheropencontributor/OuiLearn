@@ -116,6 +116,7 @@ import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.phrasebook.LearnSection
 import app.ouilearn.ui.platform.BackHandler
+import app.ouilearn.ui.platform.installedFrom
 import app.ouilearn.ui.platform.pointsWithMouse
 import app.ouilearn.ui.platform.screenReaderOn
 import app.ouilearn.ui.res.Res
@@ -164,8 +165,8 @@ private enum class TodayLayout {
     Wide,
 }
 
-/** What Today asks on a visit: about a finished level on a page of its own, an offer under Next for you, or one of the two questions over the page. */
-private enum class Asked { Level, Offer, Plan, FewerNew }
+/** What Today asks on a visit: about a finished level on a page of its own, an offer under Next for you, or one of the two questions over the page. The reminder to look for an update comes last. */
+private enum class Asked { Level, Offer, Plan, FewerNew, Update }
 
 /**
  * The first page: today's cards, one thing to do next, and practice. It lays out four panels that
@@ -673,16 +674,22 @@ internal fun TodayScreen(
     }
 }
 
-/** Opens the page about a finished level, or asks one of the two questions Today has, when it is time for one and nothing is offered under Next for you. */
+/** Opens the page about a finished level, or asks one of the two questions Today has, when it is time for one and nothing is offered under Next for you. With nothing to ask, it can say how long ago the app was updated. */
 @Composable
 private fun TodayQuestion(vm: TodayViewModel, settings: Settings?, offer: Offer?, onOpen: (Any) -> Unit) {
-    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { vm.lookForFinished() }
+    val from = installedFrom()
+    val updatedByHand = from?.updatedByHand == true
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        vm.lookForFinished()
+        if (updatedByHand) vm.lookForUpdateReminder()
+    }
     val offersPlan by vm.offersPlan.collectAsStateWithLifecycle()
     // One question a visit: when the page has asked one, the others wait until the learner is back on it.
     // An offer or a finished level that comes late takes the place of a question, which would otherwise follow its answer.
     var asked by remember { mutableStateOf<Asked?>(null) }
     val fewerNew by vm.fewerNew.collectAsStateWithLifecycle()
     val finished by vm.finished.collectAsStateWithLifecycle()
+    val notUpdated by vm.notUpdated.collectAsStateWithLifecycle()
     val asks = when {
         // A question would otherwise flash up before the page that takes its place. An offer is there already, and may be answered by then.
         finished == null -> Asked.Offer.takeIf { offer != null }
@@ -690,6 +697,7 @@ private fun TodayQuestion(vm: TodayViewModel, settings: Settings?, offer: Offer?
         offer != null -> Asked.Offer
         offersPlan -> Asked.Plan
         fewerNew != null -> Asked.FewerNew
+        notUpdated != null -> Asked.Update
         else -> null
     }
     LaunchedEffect(asks) { if (asked == null || asks == Asked.Offer || asks == Asked.Level) asked = asks }
@@ -699,6 +707,7 @@ private fun TodayQuestion(vm: TodayViewModel, settings: Settings?, offer: Offer?
     LaunchedEffect(opens) { if (opens) onOpen(LevelFinishedRoute(vm.takeFinished().joinToString(",") { it.name })) }
     FirstWeeksQuestion(settings, offersPlan && offer == null && asked == Asked.Plan, onShow = { onOpen(FirstWeeksRoute) }, onAnswer = vm::answerPlan)
     FewerNewQuestion(settings, fewerNew.takeIf { offer == null && asked == Asked.FewerNew }, onAnswer = vm::answerFewerNew)
+    UpdateReminderDialog(settings, notUpdated.takeIf { asked == Asked.Update }, portable = from?.portable == true, onShown = vm::saidNotUpdated)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

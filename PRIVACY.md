@@ -18,6 +18,8 @@ What you write on a page and haven't saved yet, such as a card, a text, a list o
 
 Before a backup is restored, OuiLearn saves a copy of the progress it replaces on your device, so you can go back to it under **Settings → Backups and data**. A copy holds what a backup holds, and isn't encrypted. OuiLearn keeps up to five, and a reset deletes them. They aren't in the backups OuiLearn makes, in what you share, or in the device backups of Android and iOS.
 
+A copy of OuiLearn that doesn't come from a store notes on your device which version it is, the day you first opened that version, and the day it last reminded you to look for an update. It uses them only for that reminder, which comes once a month at most. OuiLearn doesn't look for updates itself. The button in the reminder opens the page of the latest version on GitHub in your browser. You can turn the reminder off under **Settings → General**. These notes aren't in the backups OuiLearn makes or in the device backups of Android, and a reset deletes them.
+
 ## Backups
 
 When you export a backup or turn on automatic backups under **Settings → Backups and data**, OuiLearn writes the file only to the place you choose. A backup holds your progress, settings, own cards, and notes, with any text you pasted into one, and the texts you added to Reading. An export is encrypted with AES-256-GCM if you set a password. Automatic backups, and exports without a password, are not encrypted, so anyone who can open the file can read them.

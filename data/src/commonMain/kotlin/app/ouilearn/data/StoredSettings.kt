@@ -177,6 +177,8 @@ internal val DEVICE_SETTINGS: List<StoredSetting<*>> = listOf(
     choice("look_ups_kept", { lookUpsKept }) { copy(lookUpsKept = it) },
     // Another computer may have no voice, or a worse one.
     flag("computer_voice", { computerVoice }) { copy(computerVoice = it) },
+    // It is about this copy of the app. One from a store has no such reminder.
+    flag("update_reminder", { updateReminder }) { copy(updateReminder = it) },
     text("deck_versions", { deckVersions.entries.joinToString(";") { "${it.key}=${it.value}" } }) { copy(deckVersions = versions(it)) },
 )
 

@@ -140,6 +140,7 @@ class AppData(
     override val waitingTexts = WaitingTexts(store(WAITING_TEXTS))
     override val told = Told(store(TOLD))
     override val askedQuestions = AskedQuestions(store(ASKED_QUESTIONS))
+    override val updateReminder = UpdateReminder(store(UPDATE_REMINDER), versionName)
     override val forms = FormDrafts(store(FORM_DRAFTS), scope)
 
     init {
@@ -382,6 +383,7 @@ class AppData(
         smallWordsSetup.clear()
         whichTenseSetup.clear()
         waitingTexts.clear()
+        updateReminder.clear()
         forms.clear()
         lookUps.clear()
         databaseFile?.deleteKept()
@@ -437,6 +439,7 @@ class AppData(
         const val WAITING_TEXTS = "waiting_texts"
         const val TOLD = "told"
         const val ASKED_QUESTIONS = "asked_questions"
+        const val UPDATE_REMINDER = "update_reminder"
         const val LOOKED_UP = "looked_up"
         const val FORM_DRAFTS = "form_drafts"
 

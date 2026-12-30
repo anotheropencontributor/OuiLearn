@@ -227,6 +227,8 @@ data class Settings(
     val swipeGestures: Boolean = true,
     val keepScreenOn: Boolean = false,
     val remindersEnabled: Boolean = false,
+    /** Today says once a month how long the app hasn't been updated, in a copy that no store updates ([UpdateReminder]). */
+    val updateReminder: Boolean = true,
     /** Daily backup into [autoBackupFolder], a folder the learner picked (a document tree URI). */
     val autoBackup: Boolean = false,
     val autoBackupFolder: String = "",
@@ -362,6 +364,7 @@ data class Settings(
         soundVolume = DEFAULTS.soundVolume,
         swipeGestures = DEFAULTS.swipeGestures,
         keepScreenOn = DEFAULTS.keepScreenOn,
+        updateReminder = DEFAULTS.updateReminder,
     )
 
     /** Sets one or more daily reminder times (minutes from midnight), keeping [reminderMinutes] in sync. */

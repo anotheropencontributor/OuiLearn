@@ -198,6 +198,35 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
         }
     }
 
+    private val _notUpdated = MutableStateFlow<Int?>(null)
+
+    /** The months without an update to tell now, or null ([app.ouilearn.data.UpdateReminder]). */
+    val notUpdated: StateFlow<Int?> = _notUpdated.asStateFlow()
+
+    /** To call whenever Today comes to the front, in a copy that no store updates. */
+    fun lookForUpdateReminder() {
+        lookingAtVersion?.cancel()
+        _notUpdated.value = null
+        lookingAtVersion = viewModelScope.launch {
+            // First, since it starts the count, also while the reminder is off.
+            val months = data.updateReminder.due() ?: return@launch
+            if (!settings.first().updateReminder) return@launch
+            // Whoever opens the app has come to study, so the day's cards go before it.
+            val today = study.first { it != null && !it.loading }?.today ?: return@launch
+            if (today.reviewedToday == 0 && (today.dueReady > 0 || today.newAvailable > 0)) return@launch
+            // And so does anything else Today asks. This can wait for another visit.
+            val asks = steps.first { it != null }?.offer != null || data.offersFirstWeeks().first() || fewer.first() != null
+            if (!asks) _notUpdated.value = months
+        }
+    }
+
+    private var lookingAtVersion: Job? = null
+
+    fun saidNotUpdated() {
+        _notUpdated.value = null
+        data.updateReminder.said()
+    }
+
     /** The study day's number, and the next one's as soon as it starts. */
     private val day: Flow<Long> = settings.map { it.dayStartHour }.distinctUntilChanged().flatMapLatest { hour ->
         flow {
@@ -225,11 +254,13 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
         StudyUi(settings, today, pace, tomorrow, first, loading = !ready && settings.deckVersions.isEmpty())
     }.shared()
 
-    /** The lower number of new cards a day to offer now, or null. What Today asks under Next for you comes first. */
-    val fewerNew: StateFlow<Int?> = study.map { it?.today?.fewerNew }.distinctUntilChanged().flatMapLatest { fewer ->
+    private val fewer: Flow<Int?> = study.map { it?.today?.fewerNew }.distinctUntilChanged().flatMapLatest { fewer ->
         if (fewer == null) flowOf(null)
         else settings.map { s -> fewer.takeIf { data.deck.paused.offer() == null && data.study.offer(s) == null } }
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+    }
+
+    /** The lower number of new cards a day to offer now, or null. What Today asks under Next for you comes first. */
+    val fewerNew: StateFlow<Int?> = fewer.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     val steps: StateFlow<StepsUi?> = combine(
         combine(lessons.state, data.lessonProgress.finishedFlow(), ::Pair),

@@ -103,6 +103,9 @@ internal const val SOURCE_URL = "https://github.com/anotheropencontributor/OuiLe
 internal fun releaseNotes(version: String): String =
     "$SOURCE_URL/releases" + if (RELEASED.matches(version)) "/tag/v$version" else ""
 
+/** The page of the newest release, whichever that is. */
+internal const val LATEST_URL = "$SOURCE_URL/releases/latest"
+
 private val RELEASED = Regex("""\d+\.\d+\.\d+(-beta\.\d+)?""")
 
 /** Opens a page in the browser. Without one, nothing happens. */

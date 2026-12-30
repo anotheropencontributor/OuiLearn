@@ -44,7 +44,7 @@ An unfinished lesson is the one opened last (`LastActivityStore`), for two weeks
 
 The paused cards (`PausedCards` in `data`) are words the learner had started when an update before 2.1.0 gave them to the region they don't study. **Show the cards** lists them, and **Keep them** brings them back into the reviews with their progress. Each card is asked about once. A learner who paused it themselves, by turning the other region off or with **Exclude it again**, isn't asked. [DATA.md](DATA.md#idsjson) says where the list of these words is.
 
-Two questions come over the page instead, each once: the one about [the plan for the first two weeks](#the-first-two-weeks), and whether to learn [fewer new words a day](STUDYING.md#fewer-new-words) when more reviews are due than the daily maximum. One visit to Today asks one thing at most, and an offer under **Next for you** comes first.
+Two questions come over the page instead, each once: the one about [the plan for the first two weeks](#the-first-two-weeks), and whether to learn [fewer new words a day](STUDYING.md#fewer-new-words) when more reviews are due than the daily maximum. One visit to Today asks one thing at most, and an offer under **Next for you** comes first. On a visit with nothing to ask, a copy that no store updates can show [the reminder to look for an update](#the-reminder-to-look-for-an-update).
 
 **Something else** offers a lesson, a text, and a drill, with what is unfinished first. The pick is kept in `LastActivityStore` with its study day, on the device only.
 
@@ -1131,7 +1131,7 @@ Builds pre-filled GitHub issue URLs. The app itself sends nothing. Issue titles 
 - Every flag hides while **Report buttons** is off (`Settings.reportButtons`, key `report_buttons`).
 - Each report ends with the version, where the copy came from, and the system. On Linux the system is the distribution, its desktop, and the kind of session (`LinuxSystem.kt`). A bug report also has the size of the window and the text, and the interface language. Nothing in it is about the learner, and [PRIVACY.md](../PRIVACY.md#problem-reports-and-suggestions) lists it all.
 
-**About OuiLearn** and the reports name the store or package a copy came from (`InstalledFrom.kt`). Where nothing says so for certain, as in a build of one's own, both leave it out.
+**About OuiLearn** and the reports name the store or package a copy came from (`InstalledFrom.kt`). Where nothing says so for certain, as in a build of one's own, both leave it out. The [monthly reminder to look for an update](#the-reminder-to-look-for-an-update) goes by it too.
 
 - On a computer the launcher of each package names it ([DESKTOP.md](DESKTOP.md#packages)).
 - On Android there is one build for every store, so the app asks Android what installed it: Google Play, F-Droid, or Android's own installer, which opens a downloaded APK. A copy put there by another app store or over a cable says nothing. Neither does an APK where Android didn't note what installed it.
@@ -1158,6 +1158,20 @@ The screens use the `Speaker` interface. The app's `AndroidSpeaker` is Android t
 - Android's voice belongs to another app, and starting it for the first word takes a while. `AndroidSpeaker` makes every call to it on a thread of its own, so the page on screen isn't held up.
 - Without a French voice nothing is read, since any other would say the French as its own language. `unread` tells the nav host that a word stayed unread, for want of a voice or because the voice failed. It says which once each time the app is opened (`StartNotices`). iOS always has a French voice.
 - `read` reads several paragraphs one after the other, as they are written, and says how that ended (`SpeechEnd`): finished, stopped, no French voice, or failed. It holds other apps' audio back for the whole of it. On Android and iOS a call or headphones pulled out ends it.
+
+### The reminder to look for an update
+
+Code: `UpdateReminder.kt` in `data`, `UpdateReminderDialog.kt` in `ui/today`.
+
+A copy that no store updates says on Today, once a month, how long it hasn't been updated, with a button to the latest release on GitHub. The app doesn't connect to the internet, so it can't say that there is a newer version. The button opens the browser.
+
+- `InstalledFrom.updatedByHand` says which copies those are: the APK, the `.msi`, both portable versions, the `.dmg`, the Flatpak, the `.deb`, and the `.rpm`. Copies from Google Play, F-Droid, and the Microsoft Store have neither the reminder nor its switch.
+- On Android, a copy counts as the APK only if Android's own installer opened the file. Another store, an updater such as Obtainium, a move from an old phone, and a copy installed from a computer leave it unknown, and then nothing shows.
+- The months count from the day this version was first opened on the device, since a reproducible build has no date in it. An update starts the count again.
+- A clock set before 2.3.0 existed is ignored. If the day noted is still to come, the count starts again.
+- It comes after everything else Today asks, and only once the learner has studied a card that day or has none to study (`TodayViewModel.lookForUpdateReminder`). It counts as said as soon as it opens.
+- The portable versions have a line about the `data` folder, which has to be copied for an update to keep progress.
+- **Monthly update reminder**, in Settings under **General**, turns it off (`Settings.updateReminder`, key `update_reminder`).
 
 ### Reminders
 

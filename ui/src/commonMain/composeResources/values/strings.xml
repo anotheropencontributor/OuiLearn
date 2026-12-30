@@ -295,6 +295,14 @@
     </plurals>
     <string name="fewer_new_yes">Change to %1$d</string>
     <string name="fewer_new_no">Keep %1$d</string>
+    <string name="update_reminder_title">Look for an update?</string>
+    <plurals name="update_reminder_body">
+        <item quantity="one">OuiLearn hasn’t been updated on this device for %1$d month. It doesn’t connect to the internet, so it can’t tell you whether there is a newer version. You can look on GitHub.</item>
+        <item quantity="other">OuiLearn hasn’t been updated on this device for %1$d months. It doesn’t connect to the internet, so it can’t tell you whether there is a newer version. You can look on GitHub.</item>
+    </plurals>
+    <string name="update_reminder_portable">Your progress is in the “data” folder next to OuiLearn.exe. To keep it when you update, quit OuiLearn and copy that folder into the new OuiLearn folder.</string>
+    <string name="update_reminder_stop">To turn this monthly reminder off, go to Settings, then General.</string>
+    <string name="update_reminder_open">See the latest version</string>
     <plurals name="today_spread_left">
         <item quantity="one">Still to come: %2$d, over about %1$d day.</item>
         <item quantity="other">Still to come: %2$d, over about %1$d days.</item>
@@ -1075,6 +1083,8 @@
     <string name="settings_reminder_help">A notification, sent only if you haven’t met your goal and cards are waiting</string>
     <string name="settings_reminder_routine">A notification, sent only while something is left of your routine, or your goal isn’t met and cards are waiting</string>
     <string name="settings_reminder_time">Reminder time</string>
+    <string name="settings_update_reminder">Monthly update reminder</string>
+    <string name="settings_update_reminder_help">Once a month, Today says how long OuiLearn hasn’t been updated, with a link to the latest version. OuiLearn doesn’t connect to the internet, so it can’t look for one itself.</string>
     <string name="settings_data">Backups and data</string>
     <string name="settings_about">Help and about</string>
     <string name="settings_general">General</string>

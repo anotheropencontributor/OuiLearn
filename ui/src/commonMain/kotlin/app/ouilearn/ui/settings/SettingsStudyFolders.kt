@@ -51,6 +51,7 @@ import app.ouilearn.ui.platform.SystemSettings
 import app.ouilearn.ui.platform.is24HourClock
 import app.ouilearn.ui.platform.nowMillis
 import app.ouilearn.ui.platform.percent
+import app.ouilearn.ui.platform.installedFrom
 import app.ouilearn.ui.platform.pointsWithMouse
 import app.ouilearn.ui.platform.rememberTimeFormatter
 import app.ouilearn.ui.res.Res
@@ -117,6 +118,8 @@ import app.ouilearn.ui.res.settings_phrase_every_value
 import app.ouilearn.ui.res.settings_region_primary
 import app.ouilearn.ui.res.settings_reminder_enabled
 import app.ouilearn.ui.res.settings_reminder_time
+import app.ouilearn.ui.res.settings_update_reminder
+import app.ouilearn.ui.res.settings_update_reminder_help
 import app.ouilearn.ui.res.settings_reminders
 import app.ouilearn.ui.res.settings_retention
 import app.ouilearn.ui.res.settings_retention_help
@@ -278,6 +281,14 @@ internal fun GeneralFolder(
             },
             onAdd = { editingReminderIndex = -1 },
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
+        )
+    }
+    if (installedFrom()?.updatedByHand == true) {
+        SwitchRow(
+            stringResource(Res.string.settings_update_reminder),
+            s.updateReminder,
+            { v -> vm.update { it.copy(updateReminder = v) } },
+            stringResource(Res.string.settings_update_reminder_help),
         )
     }
 }

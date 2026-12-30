@@ -198,6 +198,7 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 | [Anki export](FEATURES.md#anki-export) | `core/export/AnkiExporter.kt` |
 | [Feedback](FEATURES.md#feedback) | `ui/feedback/Feedback.kt` |
 | [Speech](FEATURES.md#speech) | `ui/platform/Speaker.kt`, `speech/Speaker.kt` in the app |
+| [Reminder to look for an update](FEATURES.md#the-reminder-to-look-for-an-update) | `data/UpdateReminder.kt`, `ui/today/UpdateReminderDialog.kt`, `ui/platform/InstalledFrom.kt` |
 | [Reminders](FEATURES.md#reminders) | `data/ReminderSchedule.kt`, `reminders/Reminders.kt` in the app |
 | [Ways in from outside the app](FEATURES.md#ways-in-from-outside-the-app) | `Launch.kt` in the app and in `ui`, `Shortcuts.kt` in the app |
 | [Widget](FEATURES.md#widget) | `widget/TodayWidget.kt` in the app |

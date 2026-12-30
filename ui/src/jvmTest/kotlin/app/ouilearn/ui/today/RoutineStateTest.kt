@@ -11,11 +11,14 @@
 
 package app.ouilearn.ui.today
 
+import app.ouilearn.core.routine.Course
+import app.ouilearn.core.routine.CourseWeek
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.routine.WeeksOff
+import app.ouilearn.data.KeptCourse
 import app.ouilearn.data.RoutineToday
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -115,5 +118,22 @@ class RoutineStateTest {
         assertEquals(true, again.status(read, isoDay = 5, done = setOf(text.step), day = 3).items.last().complete)
         // One to read for the first time can be done early.
         assertEquals(true, Routine(items = listOf(cards, text)).status(read, isoDay = 2, done = setOf(text.step), day = 0).items.last().complete)
+    }
+
+    @Test
+    fun aWeekThatWaitsSaysWhatItStillAsksFor() {
+        // Day 0 is a Thursday here, the first of January 1970.
+        val course = Course("French 102", listOf(CourseWeek(1, -10, "", listOf(gender)), CourseWeek(2, -3, "", listOf(cards, verbs.copy(days = setOf(4)), lesson, gender.copy(days = setOf(6))))))
+        val kept = listOf(KeptCourse("c", course))
+        fun left(today: Long = 0, enabled: Boolean = true, counts: Map<RoutineStep, Int> = emptyMap(), done: Set<RoutineStep> = emptySet()): List<RoutineKind> {
+            val routine = course.weeks.first().toUse(course.name, "c").copy(enabled = enabled)
+            val day = RoutineToday(routine, routine.status(counts, Routine.isoDayOf(today)), today, Routine.isoDayOf(today), emptySet(), 0)
+            return startedWeek(day, kept)!!.left(day, counts, done).map { it.item.kind }
+        }
+        assertEquals(listOf(RoutineKind.Conjugation, RoutineKind.NamedLesson), left())
+        assertEquals(listOf(RoutineKind.NamedLesson), left(counts = mapOf(verbs.step to 10)))
+        assertEquals(listOf(RoutineKind.Conjugation), left(done = setOf(lesson.step)))
+        assertEquals(listOf(RoutineKind.NamedLesson), left(today = 1))
+        assertEquals(emptyList(), left(enabled = false))
     }
 }

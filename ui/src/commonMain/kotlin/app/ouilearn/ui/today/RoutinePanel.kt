@@ -185,6 +185,16 @@ internal fun startedWeek(today: RoutineToday, courses: List<KeptCourse>): Starte
     return kept.course.started(today.today, number)?.let { StartedWeek(kept, it) }
 }
 
+/**
+ * The steps this week asks for [today] that are still to do, as they will be once it is used. [counts] is what was
+ * done today, and [done] the lessons and texts that are done. There are none while the routine is turned off.
+ */
+internal fun StartedWeek.left(today: RoutineToday, counts: Map<RoutineStep, Int>, done: Set<RoutineStep>): List<ItemStatus> {
+    if (!today.routine.enabled) return emptyList()
+    val status = week.toUse(kept.course.name, kept.id).status(counts, today.isoDay, done, today.today)
+    return if (status.reminds) status.items.filterNot { it.item.kind.linked || it.complete } else emptyList()
+}
+
 /** Whether [today]'s routine is the last week of one of [courses], and its seven days have passed. */
 internal fun lastWeekIsOver(today: RoutineToday, courses: List<KeptCourse>): Boolean =
     today.routine.week?.let { number -> courses.firstOrNull { it.id == today.routine.course }?.course?.isOver(today.today, number) } == true

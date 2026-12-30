@@ -47,11 +47,13 @@ import app.ouilearn.core.lessons.Practice
 import app.ouilearn.core.reading.ReadingLibrary
 import app.ouilearn.core.reading.ReadingText
 import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.smallwords.WordChoice
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.core.today.TodayTile
 import app.ouilearn.data.ActivityTotals
 import app.ouilearn.data.DataServices
+import app.ouilearn.data.LessonProgress
 import app.ouilearn.ui.ReadingRoute
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.ComeInWith
@@ -106,10 +108,12 @@ import app.ouilearn.ui.theme.Spacing
 import app.ouilearn.ui.today.Drill
 import app.ouilearn.ui.today.Step
 import app.ouilearn.ui.today.dayPlan
+import app.ouilearn.ui.today.left
 import app.ouilearn.ui.today.place
 import app.ouilearn.ui.today.practiceStep
 import app.ouilearn.ui.today.routineState
 import app.ouilearn.ui.today.route
+import app.ouilearn.ui.today.startedWeek
 import app.ouilearn.ui.today.title
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -122,14 +126,21 @@ import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * What Learn suggests to practise: today's first exercise [ofRoutine] that is still to do, or else the practice of
- * [suggested], a finished lesson, if there is one. [totals] is what the learner has practised so far.
+ * What Learn suggests to practise: today's first exercise [ofRoutine] that is still to do (of its new week while that
+ * waits to be used), or else the practice of [suggested], a finished lesson, if there is one. [totals] is what the
+ * learner has practised so far.
  */
 data class PracticeUi(val ofRoutine: Step?, val suggested: Lesson?, val totals: ActivityTotals)
 
 class PracticeViewModel(data: DataServices) : ViewModel() {
-    val state: StateFlow<PracticeUi?> = combine(data.lessonProgress.records, data.lessonProgress.marks, data.activityProgress.totals, data.routine.today) { records, marks, totals, today ->
-        val left = today?.let { dayPlan(it, routineState(it)).left }.orEmpty()
+    private val routine = combine(data.routine.today, data.courses.observe(), data.activityProgress.daily, ::Triple)
+
+    val state: StateFlow<PracticeUi?> = combine(data.lessonProgress.records, data.lessonProgress.marks, data.activityProgress.totals, routine) { records, marks, totals, (today, courses, daily) ->
+        val left = today?.let {
+            val started = startedWeek(it, courses) ?: return@let dayPlan(it, routineState(it)).left
+            val done = LessonProgress.done(records, marks).map { id -> RoutineStep(RoutineKind.NamedLesson, id) } + totals.readingsDone.map { id -> RoutineStep(RoutineKind.NamedText, id) }
+            started.left(it, daily.on(it.today), done.toSet())
+        }.orEmpty()
         PracticeUi(left.firstNotNullOfOrNull(::practiceStep), NextStep.practice(data.content.lessons().lessons, data.lessonProgress.finished(records, marks)), totals)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 

@@ -32,12 +32,14 @@ import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.unit.Density
 import androidx.navigationevent.DirectNavigationEventInput
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
+import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.routine.Course
 import app.ouilearn.core.routine.CourseWeek
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.srs.Rating
+import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.Launch
 import kotlin.test.Test
@@ -419,6 +421,56 @@ class CoursePagesTest {
                 click("Routine")
                 click("Week 2: Now")
                 waitFor { texts().any { it.endsWith("1 lesson or text to finish") } }
+            }
+        }
+    }
+
+    /** Le or la of the week before gives way to what the new week asks for, and comes back with that week. */
+    @Test
+    fun nextPracticeSuitsTheWeekThatWaits() = withApp { app ->
+        val monday = runBlocking { app.container.routine.now()!!.today }.let { it - Routine.isoDayOf(it) + 1 }
+        fun item(kind: RoutineKind) = RoutineItem(kind, 5, days = Routine.ALL_DAYS)
+        val old = CourseWeek(1, monday - 7, "Before", listOf(item(RoutineKind.LeOuLa)))
+        val course = Course("French 102", listOf(old, CourseWeek(2, monday, "Now", listOf(item(RoutineKind.Expressions), item(RoutineKind.Constructions)))))
+        runBlocking { app.container.routines.use(old.toUse(course.name, app.container.courses.keep(course).id)) }
+        runDesktopComposeUiTest(width = 412, height = 1000) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("Week 2 has started")
+            click("Learn")
+            waitFor("Next practice")
+            fun next() = texts().let { all -> all.drop(all.indexOf("Next practice")).take(3) }
+            waitFor { next().getOrNull(1) == "Expressions and idioms" }
+            assertTrue(next()[2].startsWith("From your routine"))
+            // The rest of the day's exercises follow, and what was done for them stays done once the week is used.
+            repeat(5) { app.container.activityProgress.recordPhraseRight(PhraseKind.Expressions) }
+            waitFor { next().getOrNull(1) == "Constructions" }
+            runBlocking { app.container.routines.use(course.weeks[1].toUse(course.name, app.courses.single().id), replaces = true) }
+            waitFor { app.settings.routine.week == 2 }
+            waitFor { next().getOrNull(1) == "Constructions" }
+        }
+    }
+
+    /** In French the tag is long, and beside it a week's date and steps would take three lines. */
+    @Test
+    fun aWeeksTagGoesUnderADateItLeavesTooLittleRoom() = withApp { app ->
+        app.languages.setLanguage(AppLanguage.French)
+        val monday = runBlocking { app.container.routine.now()!!.today }.let { it - Routine.isoDayOf(it) + 1 }
+        val week = CourseWeek(1, monday - 7, "Avant", listOf(RoutineItem(RoutineKind.LeOuLa, 5, days = Routine.ALL_DAYS)))
+        val course = Course("Français 102", listOf(week, week.copy(number = 2, start = monday, about = "Maintenant")))
+        runBlocking { app.container.routines.use(week.toUse(course.name, app.container.courses.keep(course).id)) }
+        for ((width, isUnder) in listOf(360 to true, 700 to false)) {
+            runDesktopComposeUiTest(width = width, height = 1000) {
+                setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+                waitFor("Réglages")
+                click("Réglages")
+                click("Routine")
+                click("Semaine 1\u00A0: Avant")
+                waitFor("Cette semaine")
+                fun bounds(text: String) = onAllNodes(hasText(text, substring = true), useUnmergedTree = true).fetchSemanticsNodes().last().boundsInRoot
+                val tag = bounds("Cette semaine")
+                val date = bounds("étape")
+                assertEquals(isUnder, tag.top >= date.bottom, "$width: $tag $date")
+                assertTrue(date.height < 30, "$width: $date")
             }
         }
     }

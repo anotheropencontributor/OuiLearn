@@ -69,8 +69,8 @@ This version adds more than 400 cards and brings new cards in an order put toget
 ### Learn
 
 - The sections are now in the order **Practice**, **Lessons**, **Reading**, and Learn opens on **Practice** the first time. After that it opens on the section you left it on.
-- **Practice** shows its exercises as tiles, with how much you've practised in each. A card above them, **Next practice**, has the one to do next: the first exercise your routine still asks for today, or else one on the lesson you finished last.
-- At the end of a lesson you do again, the points shown are the ones it added.
+- **Practice** shows its exercises as tiles, with how much you've practised in each. A card above them, **Next practice**, has the one to do next: the first exercise your routine still asks for today, or else one on the lesson you finished last. When a new week of your routine has started, it suits that week.
+- At the end of a lesson you do again, the points shown are the ones it added. A lesson's points no longer go down after a better round with fewer exercises.
 - A typed answer in a lesson that is wrong only because of its accents says so. Putting words in order says when one is extra, and **Check** waits until the sentence has enough words. A line under it says how many are left to place.
 - At A1, the lessons **More verbs in the présent** and **Talk about the weather** come earlier. Lessons you've done stay done, and routines keep their lessons.
 
@@ -109,12 +109,17 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - **Paste a routine** is on **Add a step** as well, and the search finds it.
 - A routine you paste takes the place of the one in use if both have the same name, so a new message each week no longer fills **My routines**. Choose **Keep both** to have them both, or **Undo** to go back.
 - When you choose a lesson or a text for your routine, the search takes a point of grammar, such as « passé composé » or "COD", and the title in English or French. **Open the lesson** and **Open the text** show you what you're adding.
-- In a routine in weeks, the list of weeks says how many lessons and texts are left in the earlier ones.
+- In a routine in weeks, the list of weeks says how many lessons and texts are left in the earlier ones. On a narrow phone, **This week** goes under a week's date where it left the date too little room.
 - The message for a routine you share has a link to install OuiLearn, and says when a step needs a newer version. If your version leaves out some steps, update the app and paste the message again.
 - The routine step for situations is now called **What would you say?**, like the practice it asks for, and opens it. It used to open the list of situations.
 - While a routine has no steps, its days are rest days, so your routine streak carries on. They used to count as missed.
 - **Edit** on the practice tiles ends when you go to another page. The changes you made stay.
 - The guide for teachers opens with what to do in ten minutes, and lists the lessons that go with each group of small words.
+
+### Backups
+
+- A backup now has what you chose in each trainer, such as the tenses in **Conjugation**, the groups in **Small words**, typing, and how long a round is. Restoring an older backup leaves your choices as they are.
+- Sentences from lessons that you took out with **Exclude it again** stay out after you restore a backup made with this version.
 
 ### On a computer
 

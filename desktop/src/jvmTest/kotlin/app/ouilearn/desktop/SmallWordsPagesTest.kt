@@ -19,6 +19,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.testTag
@@ -40,6 +41,7 @@ import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.requestFocus
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
@@ -47,6 +49,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.lessons.Lessons
+import app.ouilearn.core.mistakes.DrillResult
 import app.ouilearn.core.places.Place
 import app.ouilearn.core.places.PlaceQuestion
 import app.ouilearn.core.places.PlaceSentence
@@ -71,6 +74,7 @@ import app.ouilearn.ui.smallwords.SmallWordsDrillScreen
 import app.ouilearn.ui.smallwords.SmallWordsScreen
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -196,14 +200,20 @@ class SmallWordsPagesTest : RoundTests() {
         }
         play({ TapWords({}, {}, {}) { FrenchText(sentence, TextStyle.Default, answered = true) } }) {
             var links = emptyList<String>()
+            var drawn = AnnotatedString("")
             waitUntil(timeoutMillis = 60_000) {
                 val layouts = ArrayList<TextLayoutResult>()
                 onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult)).fetchSemanticsNodes()
                     .forEach { it.config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts) }
+                drawn = layouts.firstOrNull()?.layoutInput?.text ?: drawn
                 links = layouts.map { it.layoutInput.text }.flatMap { text -> text.getLinkAnnotations(0, text.length).map { text.substring(it.start, it.end) } }
                 links.isNotEmpty()
             }
             assertEquals(listOf("Il", "est en retard"), links)
+            // The colour of « en » has to win over the style of the link, and its neighbours keep that of the text.
+            fun colourAt(at: Int) = drawn.spanStyles.lastOrNull { at in it.start until it.end && it.item.color.isSpecified }?.item?.color
+            assertEquals(Color.Red, colourAt(drawn.text.indexOf("en")))
+            assertNull(colourAt(drawn.text.indexOf("est")))
         }
     }
 
@@ -227,6 +237,32 @@ class SmallWordsPagesTest : RoundTests() {
             }
         }
         assertEquals(30, asked.toSet().size)
+    }
+
+    /** The round of what was missed stands between two whole rounds, and the second still asks other questions than the first. */
+    @Test
+    fun theQuestionsBeforeAMissedOneAreKeptToo() {
+        runBlocking { container.settings.update { it.copy(startLevel = Level.C1) } }
+        val questions = written("lequel")
+        play({ Drill("lequel") }) {
+            fun answer(right: Boolean = true): String {
+                waitUntil(timeoutMillis = 60_000) { texts().any { it in questions } }
+                val text = texts().first { it in questions }
+                val question = questions.getValue(text) as SmallWordQuestion.Gap
+                type(if (right) question.answer else question.choices.first { question.check(it) == DrillResult.Wrong })
+                press("Next")
+                waitForIdle()
+                return text
+            }
+            val first = listOf(answer(right = false)) + List(10) { answer() }
+            assertEquals(10, first.toSet().size)
+            press("Practise what you missed")
+            waitForIdle()
+            assertEquals(first.first(), answer())
+            press("Another round")
+            waitForIdle()
+            assertEquals(emptySet(), List(10) { answer() }.toSet() intersect first.toSet())
+        }
     }
 
     @Test

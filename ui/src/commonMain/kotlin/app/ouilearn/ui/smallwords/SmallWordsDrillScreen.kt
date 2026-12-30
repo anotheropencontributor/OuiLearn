@@ -228,9 +228,12 @@ fun SmallWordsDrillScreen(
     var wrong by rememberSaveable(rounds.number, stateSaver = GIVEN) { mutableStateOf(emptyMap<Int, String?>()) }
     val notePage = notePages(trainer)
     val held = first?.let { rememberRound(rounds.number, it.size, COME_BACK_AFTER) }
-    fun again() {
+    fun keepAsked() {
         val now = first.orEmpty().map { it.key }
         asked = ((asked.split("\n") - now.toSet()) + now).takeLast(REMEMBERED).joinToString("\n")
+    }
+    fun again() {
+        keepAsked()
         rounds.again()
     }
     // Chosen on the question itself, for the rest of the round.
@@ -291,7 +294,10 @@ fun SmallWordsDrillScreen(
                         )
                     },
                     onListen = { container.speaker.speak(it, s) },
-                    onMissed = { rounds.practise(turns.missed.map { questions[it].key }) },
+                    onMissed = {
+                        keepAsked()
+                        rounds.practise(turns.missed.map { questions[it].key })
+                    },
                     onAgain = ::again,
                     onDone = onBack,
                 )

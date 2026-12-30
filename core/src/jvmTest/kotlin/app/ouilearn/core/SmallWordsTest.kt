@@ -172,13 +172,30 @@ class SmallWordsTest {
 
     @Test
     fun aGroupIsGoneThroughBeforeAQuestionComesAgain() {
-        for (group in WordGroup.entries) {
+        for (group in written) {
             val size = words.pool(WordChoice(group), Level.C1).size
             var asked = emptyList<String>()
             for (seed in 1..size / 20) {
                 val round = words.round(listOf(WordChoice(group)), Level.C1, 10, Random(seed), asked).map { it.key }
                 assertTrue(round.none { it in asked }, "${group.id} $seed")
                 asked = asked + round
+            }
+        }
+    }
+
+    /** The common answer has the most questions, so it is all that would be left once the others have been asked. */
+    @Test
+    fun oneAnswerNeverFillsALaterRound() {
+        fun answer(question: SmallWordQuestion) = if (question is SmallWordQuestion.Gap) SmallWords.whole(question.answer) else (question as SmallWordQuestion.ToOrder).row.reason
+        for (group in written) for (level in Level.entries) {
+            var asked = emptyList<String>()
+            repeat(20) { at ->
+                val round = words.round(listOf(WordChoice(group)), level, 10, Random(at), asked)
+                assertEquals(10, round.map { it.key }.toSet().size, "${group.id} $level")
+                assertTrue(round.groupingBy(::answer).eachCount().values.max() <= 5, "${group.id} $level round ${at + 1}: ${round.map(::answer)}")
+                assertTrue(round.none { it.key in asked.takeLast(10) }, "${group.id} $level round ${at + 1} repeats the one before")
+                val keys = round.map { it.key }
+                asked = (asked - keys.toSet() + keys).takeLast(200)
             }
         }
     }

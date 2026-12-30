@@ -293,6 +293,7 @@ class SmallWords(private val file: SmallWordsFile, private val places: List<Plac
      * the hardest there is below it, and an answer with none of those comes in between. So a round of several
      * groups is mostly of their level, and one group alone goes over easier ones too. The questions in [asked],
      * those of the rounds before with the latest at the end, wait until there are no others, and come again in that order.
+     * They come sooner where one answer would otherwise fill more than half of a group's questions.
      */
     fun round(choices: List<WordChoice>, level: Level, size: Int, random: Random, asked: List<String> = emptyList()): List<SmallWordQuestion> {
         val groups = choices.distinctBy { it.group }.shuffled(random)
@@ -323,7 +324,15 @@ class SmallWords(private val file: SmallWordsFile, private val places: List<Plac
         }.partition { same -> same.any { levelOf(it) == own } }
         val answers = alternate(atLevel, below)
         val inTurn = (0 until (answers.maxOfOrNull { it.size } ?: 0)).flatMap { i -> answers.mapNotNull { it.getOrNull(i) } }
-        return inTurn.sortedBy(::wait).take(size)
+        // Once the rarer answers have all been asked, only the common one is left to ask, and a round of ten « de »
+        // needs no thought. So beyond half of a round, the others come again first.
+        val times = HashMap<String, Int>()
+        val (even, tooMany) = inTurn.sortedBy(::wait).partition { question ->
+            val nth = (times[turnOf(question)] ?: 0) + 1
+            times[turnOf(question)] = nth
+            nth <= (size + 1) / 2
+        }
+        return (even + tooMany).take(size)
     }
 
     private fun <T> alternate(first: List<T>, second: List<T>): List<T> =

@@ -97,7 +97,7 @@ class PlaceTrainerTest {
         repeat(200) { seed ->
             for (level in Level.entries) {
                 val round = PlaceTrainer.round(places, level, going = true, 10, Random(seed))
-                assertEquals(10, round.map { it.place.id }.size)
+                assertEquals(10, round.map { it.place.id }.toSet().size)
                 assertTrue(round.all { it.place.level <= maxOf(level, Level.A2) && it.going })
                 val words = round.map { it.answer }.toSet()
                 assertTrue(PlaceWord.En in words && PlaceWord.Au in words && PlaceWord.Aux in words, "$level $words")

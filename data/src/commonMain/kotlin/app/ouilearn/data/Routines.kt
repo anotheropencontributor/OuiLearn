@@ -31,11 +31,12 @@ class Routines(
     /**
      * Uses [plan] from now on, a new one or one of those saved, which is as it was left. The lessons
      * and texts in [again] are done already, and are to be done once more. Returns the settings before,
-     * for [undo], or null when there is no room to keep the routine in use now.
+     * for [undo], or null when there is no room to keep the routine in use now. One that [replaces] it is a
+     * newer version of it, so the old one isn't kept.
      */
-    suspend fun use(plan: Routine, again: Set<RoutineStep> = emptySet()): Settings? {
+    suspend fun use(plan: Routine, again: Set<RoutineStep> = emptySet(), replaces: Boolean = false): Settings? {
         val before = settings.current()
-        val held = isHeld(before.routine)
+        val held = replaces || isHeld(before.routine)
         if (!before.hasRoomToUse(plan, held)) return null
         val new = plan.asking(again, before)
         settings.update { it.usingRoutine(new, held) ?: it }

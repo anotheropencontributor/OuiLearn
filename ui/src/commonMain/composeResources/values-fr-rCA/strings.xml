@@ -53,6 +53,7 @@
     <string name="reading_questions">Avez-vous compris?</string>
     <string name="info_culture_body">De courts textes sur la vie en France et au Québec : ce que les gens mangent, fêtent et font la fin de semaine, et les livres, les films, les chansons et les émissions avec lesquels ils ont grandi. Ils vont du A1 au B2, sans questions à la fin.\n\nLa blague change chaque jour. Essayez d’abord de la comprendre en français : « Voir la réponse » donne la réponse, l’anglais et ce qui est drôle. Ensuite, touchez un mot pour voir son sens. « Une autre » passe à la suivante.</string>
     <string name="routine_celebrate">Routine faite pour aujourd’hui!</string>
+    <string name="routine_celebrate_left">C’est fait pour aujourd’hui! Il reste une leçon ou un texte dans votre liste.</string>
     <string name="first_weeks_title">Un plan pour les deux prochaines semaines?</string>
     <string name="phrase_q_meaning">Qu’est-ce que ça veut dire?</string>
     <string name="phrase_q_in_french">Comment le dit-on en français?</string>

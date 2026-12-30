@@ -684,4 +684,17 @@ class CourseFormTest {
         assertEquals("Une fin de semaine à Québec", text.title)
         assertEquals(2, text.paragraphs.count { it.en != null })
     }
+
+    @Test
+    fun aRoutineKnowsWhatIsLeftOfItsWeeksAndWhenItIsOver() {
+        val lesson = RoutineItem(RoutineKind.NamedLesson, of = "a2-went")
+        val week = CourseWeek(1, 20_461, items = listOf(RoutineItem(RoutineKind.LeOuLa, 5), lesson, RoutineItem(RoutineKind.NamedText, of = "candide")))
+        val course = Course("French 102", listOf(week, week.copy(number = 2, start = 20_468, items = listOf(lesson)), week.copy(number = 3, start = 20_475)))
+        assertEquals(mapOf(1 to 2, 2 to 1), course.unfinished(3, emptySet()))
+        assertEquals(mapOf(1 to 1), course.unfinished(3, setOf(lesson.step)))
+        assertEquals(emptyMap(), course.unfinished(1, emptySet()))
+        assertEquals(listOf(false, true), listOf(20_481L, 20_482L).map { course.isOver(it, 3) })
+        assertEquals(false, course.isOver(20_482, 2))
+        assertEquals(false, Course(null, listOf(week.copy(start = null))).isOver(30_000, 1))
+    }
 }

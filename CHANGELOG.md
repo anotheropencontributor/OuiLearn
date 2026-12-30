@@ -101,13 +101,23 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - The list of every word is called **All words** there.
 - On a large window, a topic you've put in focus comes first the next time you open **Browse**. It used to wait until the app was closed.
 - When you change your level in **Settings**, **Lessons** and **Reading** go to it. They could stay on the level before until the app was closed.
-- In **Cards from a list**, a new list you paste after **Swap French and English** is read as it stands.
+- In **Cards from a list**, a new list you paste after **Swap French and English** is read as it stands. A line that ends in a colon above the words, such as "This week's words:", is skipped.
 
 ### Today and your routine
 
 - **Edit** on the practice tiles ends when you tap **Today** again or go to another page. The tiles you moved, added, or took off stay that way.
 - When you remove the last step of your routine, the page stays as it is and says that there are no steps yet. On a wide window it used to stretch and look as if the routine had been reset.
 - While a routine has no steps, its days are rest days, so your routine streak carries on, and reminders go by your cards. Its days used to count as missed, and no reminder came.
+- When a new week of your routine starts, **Today** has a button for it, such as **Use week 4**, with what the week is about. It used to be a few small words beside the name. The week still changes only when you choose it. After the last week, **Today** says that it's over.
+- **Today** shows which week of a routine you're in, if there's room.
+- **Paste a routine** is on **Add a step** as well, so a routine from a teacher or a friend takes fewer steps to add. The search finds it too.
+- When you choose a lesson or a text for your routine, the search takes a point of grammar, such as « passé composé » or "COD", and the title in English or French. The list shows the grammar of each lesson, and the kind and length of each text.
+- **Open the lesson** and **Open the text** on a step show you what you're adding.
+- A routine you paste takes the place of the one in use if both have the same name, so a new message each week no longer fills **My routines**. Choose **Keep both** to have them both, or **Undo** to go back.
+- In a routine in weeks, the list of weeks says how many lessons and texts are left in the earlier ones.
+- The message for a routine you share has a link to install OuiLearn. It also says so when a step needs a newer version. If your version leaves out some steps of a routine, update the app and paste the message again, since they don't come by themselves.
+- When the day's routine is done but a lesson or text is still on your list, the message at the end says so.
+- The guide for teachers opens with what to do in ten minutes, and lists the lessons that go with each group of small words.
 
 ### On a computer
 

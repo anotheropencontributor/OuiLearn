@@ -102,6 +102,8 @@ import app.ouilearn.ui.res.routine_label_phrases
 import app.ouilearn.ui.res.routine_label_rounds
 import app.ouilearn.ui.res.routine_label_words
 import app.ouilearn.ui.res.routine_lesson_finished
+import app.ouilearn.ui.res.routine_open_lesson
+import app.ouilearn.ui.res.routine_open_text
 import app.ouilearn.ui.res.routine_right_away
 import app.ouilearn.ui.res.routine_step_in
 import app.ouilearn.ui.res.routine_step_in_unnamed
@@ -129,9 +131,9 @@ import kotlinx.datetime.DayOfWeek
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
-/** One step of the routine, or of a [week] that is kept: what it asks for, how much of it, and what counts. */
+/** One step of the routine, or of a [week] that is kept: what it asks for, how much of it, and what counts. [onOpen] opens its lesson or text. */
 @Composable
-fun RoutineStepScreen(start: RoutineStep, onBack: () -> Unit, week: WeekOf? = null) {
+fun RoutineStepScreen(start: RoutineStep, onBack: () -> Unit, week: WeekOf? = null, onOpen: (RoutineStep) -> Unit) {
     val vm = routineViewModel(week)
     // Choosing another tense or lesson makes it another step, on the same page.
     var key by rememberSaveable { mutableStateOf(start.key) }
@@ -170,7 +172,7 @@ fun RoutineStepScreen(start: RoutineStep, onBack: () -> Unit, week: WeekOf? = nu
                 verticalArrangement = Arrangement.spacedBy(Spacing.xl),
             ) {
                 Quiet(stepPlace(s.routine.name, week))
-                StepParts(s, step, vm, inPanel = false) { picking = true }
+                StepParts(s, step, vm, inPanel = false, onOpen) { picking = true }
             }
         }
     }
@@ -186,7 +188,7 @@ private fun stepPlace(name: String?, week: WeekOf?): String = when {
 
 /** The step that is open beside the routine on a wide page. */
 @Composable
-internal fun StepPanel(s: Settings, step: RoutineStep, vm: RoutineViewModel, onPick: () -> Unit, onClose: () -> Unit) {
+internal fun StepPanel(s: Settings, step: RoutineStep, vm: RoutineViewModel, onOpen: (RoutineStep) -> Unit, onPick: () -> Unit, onClose: () -> Unit) {
     val notes = LocalOpenNotes.current
     val title = stepTitle(s, step)
     Panel(Modifier.fillMaxWidth().semantics { paneTitle = title }) {
@@ -203,7 +205,7 @@ internal fun StepPanel(s: Settings, step: RoutineStep, vm: RoutineViewModel, onP
                 Tip(close) { IconButton(onClick = onClose) { Icon(Icons.Outlined.Close, contentDescription = close) } }
             }
             vm.week?.let { Quiet(stepPlace(s.routine.name, it)) }
-            StepParts(s, step, vm, inPanel = true, onPick)
+            StepParts(s, step, vm, inPanel = true, onOpen, onPick)
         }
     }
 }
@@ -233,7 +235,7 @@ private fun stepTitle(s: Settings, step: RoutineStep): String =
     stepName(step, rememberNamed(Routine(items = listOf(itemOf(s, step)))).orEmpty().mapValues { it.value.title }).title
 
 @Composable
-private fun StepParts(s: Settings, step: RoutineStep, vm: RoutineViewModel, inPanel: Boolean, onPick: () -> Unit) {
+private fun StepParts(s: Settings, step: RoutineStep, vm: RoutineViewModel, inPanel: Boolean, onOpen: (RoutineStep) -> Unit, onPick: () -> Unit) {
     val done by vm.done.collectAsStateWithLifecycle()
     val today by vm.today.collectAsStateWithLifecycle()
     // What was just taken out keeps its numbers and days too, or they would jump back to where they began.
@@ -242,7 +244,7 @@ private fun StepParts(s: Settings, step: RoutineStep, vm: RoutineViewModel, inPa
     val (item, days) = last[0]?.takeUnless { there } ?: itemOf(s, step).let { it to s.routine.daysOf(it) }.also { last[0] = it }
     val named = rememberNamed(Routine(items = listOf(item)))
     if (step.kind.takesOf || step.kind.needsOf) {
-        What(step, named?.get(step), finished = vm.week == null && done?.let { step in it && !item.again } == true, inPanel, onChange = onPick)
+        What(step, named?.get(step), finished = vm.week == null && done?.let { step in it && !item.again } == true, inPanel, onOpen = { onOpen(step) }, onChange = onPick)
     }
     // The daily goal and the new cards a day are the learner's own, whatever the week.
     val theirs = vm.week != null && step.kind.linked
@@ -306,9 +308,9 @@ private fun DaysPart(title: StringResource, reset: StringResource?, onReset: () 
     }
 }
 
-/** The tense, group of small words, topic, lesson, or text of [step], and **Change**. */
+/** The tense, group of small words, topic, lesson, or text of [step], and **Change**. A lesson or text can be opened from here too. */
 @Composable
-private fun What(step: RoutineStep, named: Named?, finished: Boolean, inPanel: Boolean, onChange: () -> Unit) {
+private fun What(step: RoutineStep, named: Named?, finished: Boolean, inPanel: Boolean, onOpen: () -> Unit, onChange: () -> Unit) {
     val lesson = step.kind == RoutineKind.NamedLesson
     val (heading, title, detail) = when (step.kind) {
         RoutineKind.Conjugation -> {
@@ -337,12 +339,18 @@ private fun What(step: RoutineStep, named: Named?, finished: Boolean, inPanel: B
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
         GroupHeading(stringResource(heading))
         Part(inPanel) {
-            Row(Modifier.padding(start = Spacing.l, end = Spacing.xs, top = Spacing.m, bottom = Spacing.m), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text(title, style = MaterialTheme.typography.titleMedium)
-                    if (detail != null) Quiet(detail)
+            Column {
+                Row(Modifier.padding(start = Spacing.l, end = Spacing.xs, top = Spacing.m, bottom = Spacing.m), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(title, style = MaterialTheme.typography.titleMedium)
+                        if (detail != null) Quiet(detail)
+                    }
+                    TextButton(onClick = onChange, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.routine_change)) }
                 }
-                TextButton(onClick = onChange, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.routine_change)) }
+                // A text whose name isn't known is gone, such as one of the learner's own that was deleted.
+                if (step.kind.named && named != null) {
+                    PaleButton(stringResource(if (lesson) Res.string.routine_open_lesson else Res.string.routine_open_text), Modifier.padding(start = Spacing.l, end = Spacing.l, bottom = Spacing.l), onClick = onOpen)
+                }
             }
         }
     }

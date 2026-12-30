@@ -50,6 +50,7 @@ import app.ouilearn.ui.platform.dayName
 import app.ouilearn.ui.platform.weekStart
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.routine_celebrate
+import app.ouilearn.ui.res.routine_celebrate_left
 import app.ouilearn.ui.res.routine_goal_cards
 import app.ouilearn.ui.res.routine_goal_lessons
 import app.ouilearn.ui.res.routine_goal_readings
@@ -96,11 +97,14 @@ fun RoutineCelebration() {
     val settings by container.settingsState.collectAsStateWithLifecycle()
     val haptics = rememberHaptics(settings?.haptics ?: true)
     var shown by remember { mutableStateOf<Long?>(null) }
+    // A lesson or text doesn't hold up the day, but one that waits isn't done.
+    var left by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) {
         container.routine.completed.collect { day ->
             val s = container.settingsState.value ?: return@collect
             if (!s.routine.confetti || !s.celebrations || container.activityProgress.celebratedDay == day) return@collect
             container.activityProgress.markCelebrated(day)
+            left = container.routine.today.value?.status?.items.orEmpty().any { it.item.kind.named && !it.complete }
             shown = day
         }
     }
@@ -118,12 +122,12 @@ fun RoutineCelebration() {
     }
     Box(Modifier.fillMaxSize()) {
         if (day != null) Confetti(trigger = "routine-$day", modifier = Modifier.fillMaxSize())
-        PassingNote(day, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 16.dp)) { RoutineDone() }
+        PassingNote(day, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 16.dp)) { RoutineDone(left) }
     }
 }
 
 @Composable
-private fun RoutineDone() {
+private fun RoutineDone(left: Boolean) {
     Surface(
         shape = RoundedCornerShape(24.dp),
         color = MaterialTheme.colorScheme.primaryContainer,
@@ -138,7 +142,7 @@ private fun RoutineDone() {
         ) {
             Icon(Icons.Outlined.Celebration, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer)
             Text(
-                stringResource(Res.string.routine_celebrate),
+                stringResource(if (left) Res.string.routine_celebrate_left else Res.string.routine_celebrate),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onPrimaryContainer,
             )

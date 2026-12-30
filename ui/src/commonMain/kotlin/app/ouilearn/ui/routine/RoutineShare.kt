@@ -36,8 +36,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.reading.OwnTextForm
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineCode
+import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.text.VerbTense
+import app.ouilearn.ui.about.SOURCE_URL
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.MessageHost
 import app.ouilearn.ui.components.PageScaffold
@@ -50,6 +52,7 @@ import app.ouilearn.ui.components.pageFootRoom
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.selectableTextStop
 import app.ouilearn.ui.components.tenseLabel
+import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.platform.rememberShareText
 import app.ouilearn.ui.platform.setText
@@ -63,16 +66,19 @@ import app.ouilearn.ui.res.routine_share
 import app.ouilearn.ui.res.routine_share_body
 import app.ouilearn.ui.res.routine_share_copied
 import app.ouilearn.ui.res.routine_share_copy
+import app.ouilearn.ui.res.routine_share_get
 import app.ouilearn.ui.res.routine_share_how
 import app.ouilearn.ui.res.routine_share_long
 import app.ouilearn.ui.res.routine_share_none
 import app.ouilearn.ui.res.routine_share_privacy
+import app.ouilearn.ui.res.routine_share_since
 import app.ouilearn.ui.res.routine_share_texts
 import app.ouilearn.ui.res.routine_share_unnamed
 import app.ouilearn.ui.res.share_send
 import app.ouilearn.ui.res.words_link
 import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -114,12 +120,24 @@ private fun shareMessage(whole: Routine): ShareMessage? {
         }
     }
     val name = routine.name ?: stringResource(Res.string.routine_share_unnamed)
-    val how = stringResource(Res.string.routine_share_how)
+    val how = howToUse(routine.items, Res.string.routine_share_how)
     val code = remember(routine, today) { RoutineCode.write(routine.sentOn(today)) }
     // Days that are the same for every step are said once, under the name.
     val heading = listOfNotNull(name, days.singleOrNull()?.let { stepDays(it) }).joinToString("\n")
     val texts = routine.items.mapNotNull { named[it.step]?.own }
     return ShareMessage((listOf(heading, lines.joinToString("\n"), how, code) + texts.map(OwnTextForm::write)).joinToString("\n\n"), texts.size)
+}
+
+/** Under the steps of a message: which version some of [items] need, where the app is, and [how] the message gets into it. */
+@Composable
+internal fun howToUse(items: List<RoutineItem>, how: StringResource): String {
+    val since = items.mapNotNull { it.step.since }.maxOrNull()
+    val install = "$SOURCE_URL/blob/main/docs/" + if (frenchUi()) "INSTALL.fr.md" else "INSTALL.md"
+    return listOfNotNull(
+        stringResource(how),
+        since?.let { stringResource(Res.string.routine_share_since, it) },
+        stringResource(Res.string.routine_share_get, install),
+    ).joinToString("\n\n")
 }
 
 /** The routine as a message to send, on a phone. */

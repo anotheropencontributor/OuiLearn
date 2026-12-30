@@ -73,6 +73,7 @@ import app.ouilearn.core.today.TodayTiles
 import app.ouilearn.data.Offer
 import app.ouilearn.data.Settings
 import app.ouilearn.data.StudyMode
+import app.ouilearn.data.hasRoomToUse
 import app.ouilearn.ui.EditRoute
 import app.ouilearn.ui.EntryRoute
 import app.ouilearn.ui.FirstWeeksRoute
@@ -130,6 +131,8 @@ import app.ouilearn.ui.res.today_spread_stopped
 import app.ouilearn.ui.res.today_taken_off
 import app.ouilearn.ui.res.today_your_words
 import app.ouilearn.ui.routine.FirstWeeksQuestion
+import app.ouilearn.ui.routine.hold
+import app.ouilearn.ui.routine.routineViewModel
 import app.ouilearn.ui.sayDiscarded
 import app.ouilearn.ui.settings.SettingsFolder
 import app.ouilearn.ui.stats.RoutineWeek
@@ -183,6 +186,7 @@ internal fun TodayScreen(
     val slipping by vm.slipping.collectAsStateWithLifecycle()
     val words by vm.words.collectAsStateWithLifecycle()
     val routine by container.routine.today.collectAsStateWithLifecycle()
+    val routines = routineViewModel()
     val inWeeks = routine?.routine?.course != null
     val notes = LocalOpenNotes.current
     val courses by remember(inWeeks) { if (inWeeks) container.courses.observe() else flowOf(emptyList()) }.collectAsStateWithLifecycle(emptyList())
@@ -341,6 +345,11 @@ internal fun TodayScreen(
                     }
                 }
                 val days = if (three) vm.daysStudied.collectAsStateWithLifecycle().value else null
+                val useWeek = { new: StartedWeek ->
+                    // Without room to keep the routine in use, its page says so.
+                    val room = studying.settings.hasRoomToUse(new.week.toUse(new.kept.course.name, new.kept.id), courses.hold(studying.settings.routine))
+                    if (room) routines.useWeek(new.kept, new.week, notes) else onOpen(RoutineRoute)
+                }
                 val routineCard: @Composable (Modifier) -> Unit = { modifier ->
                     routine?.let { today ->
                         if (routineNow != null) {
@@ -348,9 +357,11 @@ internal fun TodayScreen(
                                 RoutinePanel(
                                     today.routine, routineNow, listed = stepsListed,
                                     width = if (three) third else if (columnsBelow || beside && stepsFirst) half else room,
-                                    RoutineActions(open = { onOpen(RoutineRoute) }, openStep = { step -> (if (three) chosen?.fitting?.get(step.kind)?.route else null)?.let(onOpen) ?: onRoutineStep(step) }, add = { onOpen(RoutineAddRoute()) }),
+                                    RoutineActions(open = { onOpen(RoutineRoute) }, openStep = { step -> (if (three) chosen?.fitting?.get(step.kind)?.route else null)?.let(onOpen) ?: onRoutineStep(step) }, add = { onOpen(RoutineAddRoute()) }, useWeek = useWeek),
                                     panel,
                                     started = startedWeek(today, courses),
+                                    inUse = weekInUse(today.routine, courses),
+                                    over = lastWeekIsOver(today, courses),
                                     inset = inset,
                                     week = if (!three) null else {
                                         { key -> days?.let { RoutineWeek(today, it, Modifier.padding(horizontal = inset), key) } }

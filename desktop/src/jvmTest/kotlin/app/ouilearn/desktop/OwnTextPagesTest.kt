@@ -72,7 +72,7 @@ class OwnTextPagesTest {
             waitFor("To give a paragraph its English, start a line under it with “en |”.")
             click("Add to Reading")
             // Without a title it has the heading for one, and says that it has no level.
-            waitFor("You added this text. OuiLearn hasn’t checked its French.")
+            waitFor("This text doesn’t come with OuiLearn, which hasn’t checked its French.")
             waitFor("No level · 1\u00A0min")
             val added = app.texts.single()
             assertEquals("Notes sur Gabrielle Roy", added.title)
@@ -170,7 +170,7 @@ class OwnTextPagesTest {
             waitFor("OuiLearn hasn’t checked the French in this text.")
             assertEquals(emptyList(), app.texts)
             click("Add to Reading")
-            waitFor("You added this text. OuiLearn hasn’t checked its French.")
+            waitFor("This text doesn’t come with OuiLearn, which hasn’t checked its French.")
             assertEquals(weekend, app.texts.single().own)
         }
         // The same one again, then another version of it.
@@ -188,7 +188,7 @@ class OwnTextPagesTest {
             waitFor("You already have a text with this title.")
             assertTrue(shows("Keep both"))
             click("Replace the old one")
-            waitFor("You added this text. OuiLearn hasn’t checked its French.")
+            waitFor("This text doesn’t come with OuiLearn, which hasn’t checked its French.")
             assertEquals(longer, app.texts.single().own)
             assertEquals(id, app.texts.single().id)
             waitFor("Old text replaced")
@@ -212,7 +212,7 @@ class OwnTextPagesTest {
             assertTrue("level | B3" in clipboard.text, clipboard.text)
             click("Leave them out")
             click("Add to Reading")
-            waitFor("You added this text. OuiLearn hasn’t checked its French.")
+            waitFor("This text doesn’t come with OuiLearn, which hasn’t checked its French.")
             assertEquals(weekend.copy(level = null), app.texts.single().own)
         }
     }
@@ -231,7 +231,7 @@ class OwnTextPagesTest {
             write("The text", OwnTextForm.write(weekend))
             // What was changed by hand stays while the same message is corrected.
             click("Add to Reading")
-            waitFor("You added this text. OuiLearn hasn’t checked its French.")
+            waitFor("This text doesn’t come with OuiLearn, which hasn’t checked its French.")
             assertEquals(weekend.copy(title = "Québec"), app.texts.single().own)
         }
     }
@@ -294,7 +294,7 @@ class OwnTextPagesTest {
             onAllNodes(hasSetTextAction()).onFirst().performTextReplacement("weekend in")
             waitFor("One of your texts · A2")
             click("Une fin de semaine à Québec")
-            waitFor("You added this text. OuiLearn hasn’t checked its French.")
+            waitFor("This text doesn’t come with OuiLearn, which hasn’t checked its French.")
         }
     }
 

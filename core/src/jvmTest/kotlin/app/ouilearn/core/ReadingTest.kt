@@ -12,17 +12,19 @@
 package app.ouilearn.core
 
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.Region
 import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.reading.Culture
 import app.ouilearn.core.reading.CultureGroup
 import app.ouilearn.core.reading.JokeKind
 import app.ouilearn.core.reading.Reading
-import app.ouilearn.core.deck.Region
 import app.ouilearn.core.reading.ReadingForm
 import app.ouilearn.core.reading.ReadingKind
 import app.ouilearn.core.reading.ReadingLicence
 import app.ouilearn.core.reading.ReadingTheme
 import app.ouilearn.core.reading.from
+import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.core.routine.RoutineStep
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -192,5 +194,19 @@ class ReadingTest {
     @Test
     fun someTextsAreFromQuebec() {
         assertTrue(texts.any { it.region == Region.Quebec }, "nothing from Québec")
+    }
+
+    /** A message about a routine says which version its steps need. */
+    @Test
+    fun theTextsWrittenAboutCultureAreKnownToBeNew() {
+        for (text in texts.filter { it.culture != null }) {
+            val since = if (text.id in CULTURE_BEFORE) null else "2.3.0"
+            assertEquals(since, RoutineStep(RoutineKind.NamedText, text.id).since, text.id)
+        }
+    }
+
+    private companion object {
+        /** Texts about culture that were in Reading before the others came. */
+        val CULTURE_BEFORE = setOf("cabane-a-sucre", "premier-juillet")
     }
 }

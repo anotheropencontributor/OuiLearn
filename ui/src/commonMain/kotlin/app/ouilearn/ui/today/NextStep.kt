@@ -930,6 +930,18 @@ internal fun Modifier.noHeightOfItsOwn(): Modifier = this then object : LayoutMo
     override fun IntrinsicMeasureScope.maxIntrinsicHeight(measurable: IntrinsicMeasurable, width: Int) = 0
 }
 
+/** Asks for no width, so that what stands with it decides where a line goes, and this is cut short in it. */
+internal fun Modifier.noWidthOfItsOwn(): Modifier = this then object : LayoutModifier {
+    override fun MeasureScope.measure(measurable: Measurable, constraints: Constraints): MeasureResult {
+        val placeable = measurable.measure(constraints)
+        return layout(placeable.width, placeable.height) { placeable.place(0, 0) }
+    }
+
+    override fun IntrinsicMeasureScope.minIntrinsicWidth(measurable: IntrinsicMeasurable, height: Int) = 0
+
+    override fun IntrinsicMeasureScope.maxIntrinsicWidth(measurable: IntrinsicMeasurable, height: Int) = 0
+}
+
 /** The texts the routine asks for on a later day, which are left for that day. */
 private val StepsUi.textsForLater: Set<String>
     get() = lessons.settings.routine.items.filter { it.kind == RoutineKind.NamedText && it.waits(day) }.mapNotNullTo(HashSet()) { it.of }

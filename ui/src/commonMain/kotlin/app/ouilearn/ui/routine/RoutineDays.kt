@@ -58,6 +58,7 @@ import app.ouilearn.ui.platform.weekStart
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.routine_every_day
 import app.ouilearn.ui.res.routine_from
+import app.ouilearn.ui.res.routine_on_list
 import app.ouilearn.ui.res.routine_right_away
 import app.ouilearn.ui.theme.Spacing
 import kotlinx.datetime.DayOfWeek
@@ -149,7 +150,7 @@ internal fun FirstDayMenu(day: Int?, onPick: (Int?) -> Unit) {
     val now = stringResource(Res.string.routine_right_away)
     Box {
         OutlinedButton(onClick = { open = true }, shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp)) {
-            Text(day?.let { fromDay(it) } ?: now)
+            Text(day?.let { fromDay(it) } ?: stringResource(Res.string.routine_on_list))
             Icon(Icons.Outlined.ExpandMore, contentDescription = null, modifier = Modifier.padding(start = Spacing.xs))
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {

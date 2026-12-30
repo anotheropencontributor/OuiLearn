@@ -2162,7 +2162,7 @@
     <string name="own_delete">Delete this text</string>
     <string name="own_deleted">Text deleted</string>
     <string name="own_unchecked">OuiLearn hasn’t checked the French in this text.</string>
-    <string name="own_source">You added this text. OuiLearn hasn’t checked its French.</string>
+    <string name="own_source">This text doesn’t come with OuiLearn, which hasn’t checked its French.</string>
     <string name="own_same_title">You already have a text with this title.</string>
     <string name="own_replace">Replace the old one</string>
     <string name="own_replaced">Old text replaced</string>
@@ -2502,6 +2502,7 @@
     <string name="routine_remind_routine_days">Only on routine days, saying what is left</string>
     <string name="routine_confetti">Confetti when the routine is done</string>
     <string name="routine_celebrate">Routine done for today!</string>
+    <string name="routine_celebrate_left">Done for today! A lesson or text is still on your list.</string>
     <string name="routine_reminder_left">Still to do today: %1$s</string>
     <string name="routine_reminder_item">%1$s: %2$d</string>
     <string name="settings_routine">Routine</string>
@@ -2583,7 +2584,7 @@
     <string name="routine_about_rounds">A round of Common mistakes counts when you reach its end.</string>
     <string name="routine_about_phrases">Each situation counts when you show its expressions.</string>
     <string name="routine_about_lesson">It stays on your list until you pass the lesson. Your streak doesn’t wait for it.</string>
-    <string name="routine_about_text">It stays on your list until you reach the end of the text. Your streak doesn’t wait for it.</string>
+    <string name="routine_about_text">It stays on your list until you reach its end or mark it as read. Your streak doesn’t wait for it.</string>
     <string name="routine_about_text_check">It stays on your list until you mark the text as read. Your streak doesn’t wait for it.</string>
     <string name="routine_step_in">A step in “%1$s”</string>
     <string name="routine_step_in_unnamed">A step in your routine</string>
@@ -2592,6 +2593,8 @@
     <string name="routine_group_read">Lessons and texts</string>
     <string name="routine_one_lesson">One lesson</string>
     <string name="routine_one_text">One text</string>
+    <string name="routine_open_lesson">Open the lesson</string>
+    <string name="routine_open_text">Open the text</string>
     <string name="routine_one_you_choose">One you choose</string>
     <string name="routine_any_lesson">Any lessons</string>
     <string name="routine_any_text">Any texts</string>
@@ -2623,6 +2626,8 @@
     <string name="routine_share_copied">Message copied</string>
     <string name="routine_share_privacy">It holds only what you see here, never your progress, goals, or notes.</string>
     <string name="routine_share_how">To use it, copy this whole message. In OuiLearn, open your routine from Today or Progress, then Change, Paste a routine. Changing the text above doesn’t change the routine.</string>
+    <string name="routine_share_get">OuiLearn is a free app for learning French. How to install it: %1$s</string>
+    <string name="routine_share_since">Some of these steps need OuiLearn %1$s or later. If yours is older, update it before you paste this.</string>
     <string name="routine_share_unnamed">A routine for OuiLearn</string>
     <string name="routine_line">%1$s: %2$s</string>
     <string name="routine_line_topic">%2$s from the topic “%1$s”</string>
@@ -2630,6 +2635,7 @@
     <string name="routine_line_text">the text “%1$s”</string>
     <string name="routine_line_once">Once</string>
     <string name="routine_paste">Paste a routine</string>
+    <string name="routine_paste_line">For a routine that someone sent you</string>
     <string name="routine_paste_body">Copy the whole message you were sent, then paste it here.</string>
     <string name="routine_paste_field">The message</string>
     <string name="routine_paste_button">Paste</string>
@@ -2644,14 +2650,15 @@
     <string name="routine_again_lesson">Do it again</string>
     <string name="routine_again_text">Read again</string>
     <string name="routine_get_note">Your level, daily goal, and new cards a day stay as they are. Reminders, if you use them, come on days with a step.</string>
+    <string name="routine_have">You already have a routine with this name. This one replaces it.</string>
     <string name="routine_get_off">Your routine is turned off. Using this one turns it on again.</string>
     <string name="routine_use">Use this routine</string>
     <string name="routine_add_to_mine">Add to mine</string>
     <string name="routine_kept">The one you have now stays in My routines.</string>
     <string name="routine_same">This is the routine you have now.</string>
     <plurals name="routine_left_out">
-        <item quantity="one">%1$d step is left out, because this version of OuiLearn doesn’t have it. Update the app to get it.</item>
-        <item quantity="other">%1$d steps are left out, because this version of OuiLearn doesn’t have them. Update the app to get them.</item>
+        <item quantity="one">%1$d step is left out, because this version of OuiLearn doesn’t have it. Update the app, then paste the message again.</item>
+        <item quantity="other">%1$d steps are left out, because this version of OuiLearn doesn’t have them. Update the app, then paste the message again.</item>
     </plurals>
     <plurals name="routine_room">
         <item quantity="one">Yours has room for %1$d more step.</item>
@@ -2661,6 +2668,7 @@
     <string name="routine_added">Steps added to your routine</string>
     <string name="routine_from">From %1$s</string>
     <string name="routine_right_away">Right away</string>
+    <string name="routine_on_list">On your list</string>
     <string name="routine_first_day">First day</string>
     <string name="routine_first_day_none">It’s on your list now. Choose a day if it should wait until then.</string>
     <string name="routine_first_day_waits">It comes onto your list on %1$s.</string>
@@ -2715,6 +2723,10 @@
     <string name="routine_week_about">Week %1$d: %2$s</string>
     <string name="routine_week_from">From %1$s</string>
     <string name="routine_week_off">No steps, a week off</string>
+    <plurals name="routine_week_unfinished">
+        <item quantity="one">%1$d lesson or text to finish</item>
+        <item quantity="other">%1$d lessons or texts to finish</item>
+    </plurals>
     <string name="routine_week_off_rest">No steps, a week off. Its days are rest days, and your routine streak carries on.</string>
     <string name="routine_week_off_now">This is a week off</string>
     <string name="routine_week_off_streak">This is a week off, and your routine streak carries on.</string>
@@ -2722,6 +2734,7 @@
     <string name="routine_use_week">Use week %1$d</string>
     <string name="routine_week_used">Week %1$d is in use.</string>
     <string name="routine_week_started">Week %1$d has started</string>
+    <string name="routine_last_week_over">The last week is over</string>
     <string name="routine_weeks_stay">It stays in My routines, so you can use another week later.</string>
     <string name="routine_weeks_have">You already have a routine with this name. These weeks replace the same weeks in it, and the others stay.</string>
     <string name="routine_weeks_same">You already have this routine.</string>
@@ -2754,14 +2767,14 @@
     <string name="routine_error_topic">No topic has the name %1$s.</string>
     <string name="routine_error_tense">No tense has the name %1$s.</string>
     <string name="routine_error_words">No group of Small words has the name %1$s.</string>
-    <string name="routine_error_none_close">None is close.</string>
+    <string name="routine_error_none_close">None is close. A newer version of OuiLearn may have it.</string>
     <plurals name="routine_error_closest">
         <item quantity="one">The closest is:</item>
         <item quantity="other">The closest are:</item>
     </plurals>
     <string name="routine_error_own_text">The text “%1$s” isn’t in this message, and you have none with that title. Copy the whole message, with the texts under the routine.</string>
     <string name="routine_error_no_name_after">The name is missing after “%1$s |”.</string>
-    <string name="routine_error_step">“%1$s” isn’t a step. A step can be %2$s.</string>
+    <string name="routine_error_step">“%1$s” isn’t a step. A step can be %2$s. A newer version of OuiLearn may have others: update the app, then paste the message again.</string>
     <string name="routine_error_day">“%1$s” isn’t a day. A step starts with every day, with days such as Mon Wed Fri, or for a lesson or text with a first day such as from Tue.</string>
     <string name="routine_error_line">This line isn’t complete. It needs a “|” between its parts, as in every day | flashcards.</string>
     <string name="routine_error_no_number">This step needs one number at the end, from 1 to %1$d.</string>

@@ -29,12 +29,14 @@ import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
+import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeRight
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
@@ -46,6 +48,7 @@ import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineCode
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.core.routine.SharedRoutine
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.EnglishChoice
@@ -57,6 +60,7 @@ import java.awt.datatransfer.StringSelection
 import java.awt.datatransfer.Transferable
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertIs
 import kotlin.test.assertTrue
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -122,6 +126,88 @@ class RoutinePagesTest {
     }
 
     @Test
+    fun aLessonIsChosenByItsGrammarAndOpenedFromItsStep() = withApp { app ->
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            click("Add a step")
+            click("One lesson")
+            waitFor("Search lessons")
+            for ((typed, title) in listOf("passe compose" to "Tell what you did", "imparfait" to "Tell a story", "COD" to "Use le, la, and les", "y et en" to "Use y and en", "Dire où on est allé" to "Say where you went")) {
+                onAllNodes(hasSetTextAction()).onFirst().performTextReplacement(typed)
+                waitFor(title)
+            }
+            onAllNodes(hasSetTextAction()).onFirst().performTextReplacement("passe compose")
+            waitFor("A2 · passé composé")
+            click("Tell what you did")
+            click("Open the lesson")
+            waitFor { !shows("Open the lesson") }
+            click("Back")
+            waitFor("Open the lesson")
+        }
+    }
+
+    /** The button on a new learner's card leads to the page that adds steps, where a whole class begins with a message. */
+    @Test
+    fun aMessageIsPastedFromThePageThatAddsSteps() = withApp { app ->
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Add a step")
+            click("Paste a routine")
+            waitFor("The message")
+            onAllNodes(hasSetTextAction() and isFocused()).onFirst().performTextReplacement(RoutineCode.write(trip))
+            click("Show the routine")
+            click("Use this routine")
+            waitFor { app.routine.name == trip.name }
+            waitFor("Avant le voyage")
+        }
+    }
+
+    @Test
+    fun aRoutineSentAgainReplacesTheOneOfItsName() = withApp { app ->
+        app.uses(trip.copy(items = trip.items.take(2)))
+        fun saved() = runBlocking { app.container.settings.current() }.savedRoutines
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = Launch.Received(RoutineCode.write(trip)), onLaunchHandled = {}) }
+            waitFor("You already have a routine with this name. This one replaces it.")
+            assertTrue(!shows("The one you have now stays in My routines."))
+            click("Use this routine")
+            waitFor { app.routine.items.size == trip.items.size }
+            assertEquals(emptyList(), saved())
+            click("Undo")
+            waitFor { app.routine.items.size == 2 }
+        }
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = Launch.Received(RoutineCode.write(trip)), onLaunchHandled = {}) }
+            click("Keep both")
+            click("Use this routine")
+            waitFor { app.routine.items.size == trip.items.size }
+            assertEquals(listOf(trip.name), saved().map { it.name })
+        }
+    }
+
+    @Test
+    fun aMessageSaysWhichVersionItsStepsNeedAndWhereTheAppIs() = withApp { app ->
+        val needs = "Some of these steps need OuiLearn 2.3.0 or later."
+        for (new in listOf(false, true)) {
+            app.uses(if (new) trip.copy(items = trip.items + RoutineItem(RoutineKind.SmallWords, 10, "y-en")) else trip)
+            runDesktopComposeUiTest(width = 412, height = 1600) {
+                setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+                click("Settings")
+                click("Routine")
+                click("Share this routine")
+                waitFor { texts().any { "OuiLearn-routine:1:" in it } }
+                val sent = texts().single { "OuiLearn-routine:1:" in it }
+                assertEquals(new, needs in sent, sent)
+                assertTrue("/docs/INSTALL.md" in sent, sent)
+                val read = assertIs<SharedRoutine.Read>(RoutineCode.read(sent))
+                assertEquals(app.routine.items.map { it.step }, read.routine.items.map { it.step })
+            }
+        }
+    }
+
+    @Test
     fun aLessonDoneBeforeIsAskedForAgain() = withApp { app ->
         val lesson = runBlocking { app.container.content.lessons().lessons.first() }
         app.container.lessonProgress.record(lesson.id, LessonScore(10, 10))
@@ -131,7 +217,7 @@ class RoutinePagesTest {
             click("Routine")
             click("Add a step")
             click("One lesson")
-            waitFor("Finished")
+            waitFor { texts().any { it.endsWith(" · Finished") } }
             click(lesson.title)
             waitFor { app.routine.items.size == 2 }
             assertEquals(RoutineItem(RoutineKind.NamedLesson, 1, lesson.id, again = true), app.routine.items.last())
@@ -358,7 +444,7 @@ class RoutinePagesTest {
         val more = trip.copy(items = trip.items + RoutineItem(RoutineKind.NamedText, 1, "a-text-of-later"))
         runDesktopComposeUiTest(width = 412, height = 1600) {
             setContent { Screens(app, launch = Launch.Received(RoutineCode.write(more)), onLaunchHandled = {}) }
-            waitFor("1 step is left out, because this version of OuiLearn doesn’t have it. Update the app to get it.")
+            waitFor("1 step is left out, because this version of OuiLearn doesn’t have it. Update the app, then paste the message again.")
         }
         app.uses(trip)
         runDesktopComposeUiTest(width = 412, height = 1600) {
@@ -489,7 +575,7 @@ class RoutinePagesTest {
             click("Back")
             waitFor("From $next")
             click("Take the train")
-            click("Right away")
+            click("On your list")
             waitFor("It’s on your list now. Choose a day if it should wait until then.")
             assertTrue(runBlocking { app.container.routine.now()!! }.status.items.any { it.item.kind.named })
         }
@@ -535,7 +621,7 @@ class RoutinePagesTest {
             click("Tuesday")
             waitFor { app.routine.daysOf(app.routine.items.first()) == setOf(1, 2, 3, 5) }
             assertEquals(setOf(1, 3, 5), app.routine.daysOf(app.routine.items[1]))
-            click("Right away")
+            click("On your list")
             click("From Monday")
             waitFor { app.routine.items.last().days == setOf(1) }
         }

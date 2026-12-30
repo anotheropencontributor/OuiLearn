@@ -245,13 +245,18 @@ private fun routineLinks(nav: Navigator) = RoutineLinks(
     paste = { nav.open(RoutineGetRoute()) },
     all = { nav.open(RoutinesRoute) },
     course = { nav.open(CourseRoute(it)) },
+    named = { nav.openNamed(it) },
 )
+
+/** Opens the lesson or text of [step], to look at: it isn't what Today offers to finish until its questions start. */
+private fun Navigator.openNamed(step: RoutineStep) = open(if (step.kind == RoutineKind.NamedLesson) LessonRoute(step.of.orEmpty(), lookedAt = true) else ReadingRoute(step.of.orEmpty()))
 
 private fun courseLinks(id: String, nav: Navigator) = CourseLinks(
     week = { nav.open(CourseWeekRoute(id, it)) },
     step = { week, step -> nav.open(RoutineStepRoute(step.key, id, week)) },
     add = { nav.open(RoutineAddRoute(id, it)) },
     share = { nav.open(ShareCourseRoute(id, it)) },
+    named = { nav.openNamed(it) },
 )
 
 private fun phraseKind(route: PhraseRoute) = PhraseKind.entries.firstOrNull { it.name == route.kind } ?: PhraseKind.Expressions
@@ -748,6 +753,7 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
                 onBack = { nav.close() },
                 onAdded = { nav.replace(RoutineStepRoute(it.key, route.course, route.week)) },
                 week = route.course?.let { id -> route.week?.let { WeekOf(id, it) } },
+                onPaste = { nav.replace(RoutineGetRoute()) },
             )
         }
         is CourseRoute -> swipe(true) { CourseScreen(route.id, onBack = { nav.close() }, open = courseLinks(route.id, nav)) }
@@ -772,6 +778,7 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
                 onDone = { if (shared) nav.replace(RoutineRoute) else nav.close() },
                 onSaved = { if (shared) nav.replace(RoutinesRoute) else nav.close() },
                 received = route.received,
+                listed = route.listed,
                 onOpen = { id, week -> nav.replace(CourseWeekRoute(id, week, first = true)) },
                 onText = { nav.replace(receivedRoute(it, openNotes)) },
             )

@@ -100,7 +100,7 @@ class ContentSearchTest {
                 assertTrue(found, "$name doesn't find $place")
             }
         }
-        assertEquals(listOf(SearchPlace.Routine), placesFor("routine"))
+        assertEquals(listOf(SearchPlace.Routine, SearchPlace.PasteRoutine), placesFor("routine"))
         assertEquals(listOf(SearchPlace.Proverbs), placesFor("proverbs"))
         assertEquals(emptyList(), placesFor("backup"), "Settings has a search of its own")
     }

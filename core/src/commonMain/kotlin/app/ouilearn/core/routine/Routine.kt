@@ -126,6 +126,19 @@ data class RoutineStep(val kind: RoutineKind, val of: String? = null) {
         else -> this
     }
 
+    /**
+     * The version of OuiLearn that brought this step, for a message to name when the one who gets it may have
+     * an older one, or null for a step that every version with routines to share can take. An older version
+     * leaves out what it doesn't know.
+     */
+    val since: String?
+        get() = when {
+            kind == RoutineKind.SmallWords || kind == RoutineKind.Culture -> "2.3.0"
+            kind == RoutineKind.NamedText && of.orEmpty().startsWith("culture-") -> "2.3.0"
+            kind == RoutineKind.Topic && (of == "countries" || of == "places") -> "2.3.0"
+            else -> null
+        }
+
     companion object {
         private const val SEPARATOR = ":"
 

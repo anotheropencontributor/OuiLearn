@@ -56,6 +56,7 @@ enum class SearchPlace(val trainer: Boolean, vararg val names: String) {
     Calendar(false, "Calendrier et révisions", "Calendar and reviews", "calendrier de révision", "study calendar", "history"),
     Share(false, "Partager mes progrès", "Share my progress"),
     Routine(false, "Routine", "daily routine", "reminders", "rappels", "habit"),
+    PasteRoutine(false, "Coller une routine", "Paste a routine", "routine from a teacher", "routine d’un professeur", "shared routine", "routine partagée"),
     Settings(false, "Réglages", "Settings", "paramètres", "preferences", "options"),
     About(false, "À propos de OuiLearn", "About OuiLearn", "licence", "privacy", "confidentialité"),
 }

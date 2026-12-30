@@ -393,6 +393,34 @@ class CoursePagesTest {
     }
 
     @Test
+    fun todayOffersTheNewWeekAndTheWeeksSayWhatIsLeft() = withApp { app ->
+        val monday = runBlocking { app.container.routine.now()!!.today }.let { it - Routine.isoDayOf(it) + 1 }
+        val lesson = RoutineItem(RoutineKind.NamedLesson, of = "a2-went")
+        val week = CourseWeek(1, monday - 7, "Before", listOf(RoutineItem(RoutineKind.LeOuLa, 5, days = Routine.ALL_DAYS), lesson))
+        val course = Course("French 102", listOf(week, week.copy(number = 2, start = monday, about = "Now", items = week.items.take(1))))
+        for (width in listOf(360, 1_440)) {
+            runBlocking { app.container.routines.use(week.toUse(course.name, app.container.courses.keep(course, onto = app.courses.firstOrNull()?.id).id)) }
+            runDesktopComposeUiTest(width = width, height = 1000) {
+                setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+                waitFor("Week 2 has started")
+                waitFor("Week 1: Before")
+                assertEquals(1, app.settings.routine.week)
+                click("Use week 2")
+                waitFor { app.settings.routine.week == 2 }
+                waitFor("Week 2: Now")
+                click("Undo")
+                waitFor { app.settings.routine.week == 1 }
+                click("Use week 2")
+                waitFor { app.settings.routine.week == 2 }
+                click("Settings")
+                click("Routine")
+                click("Week 2: Now")
+                waitFor { texts().any { it.endsWith("1 lesson or text to finish") } }
+            }
+        }
+    }
+
+    @Test
     fun aWeekOffRestsOnEveryPageAndKeepsTheStreak() = withApp { app ->
         val today = runBlocking { app.container.routine.now()!!.today }
         val monday = today - Routine.isoDayOf(today) + 1

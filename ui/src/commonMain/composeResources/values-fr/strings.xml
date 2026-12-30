@@ -2213,7 +2213,7 @@
     <string name="own_delete">Supprimer ce texte</string>
     <string name="own_deleted">Texte supprimé</string>
     <string name="own_unchecked">OuiLearn n’a pas vérifié le français de ce texte.</string>
-    <string name="own_source">Vous avez ajouté ce texte. OuiLearn n’en a pas vérifié le français.</string>
+    <string name="own_source">Ce texte ne vient pas de OuiLearn, qui n’en a pas vérifié le français.</string>
     <string name="own_same_title">Vous avez déjà un texte qui porte ce titre.</string>
     <string name="own_replace">Remplacer l’ancien</string>
     <string name="own_replaced">Ancien texte remplacé</string>
@@ -2567,6 +2567,7 @@
     <string name="routine_remind_routine_days">Seulement les jours de routine, avec ce qui reste</string>
     <string name="routine_confetti">Des confettis quand la routine est faite</string>
     <string name="routine_celebrate">Routine faite pour aujourd’hui\u00a0!</string>
+    <string name="routine_celebrate_left">C’est fait pour aujourd’hui\u00a0! Il reste une leçon ou un texte dans votre liste.</string>
     <string name="routine_reminder_left">Reste à faire aujourd’hui\u00a0: %1$s</string>
     <string name="routine_reminder_item">%1$s\u00a0: %2$d</string>
     <string name="settings_routine">Routine</string>
@@ -2656,7 +2657,7 @@
     <string name="routine_about_rounds">Une série de questions d’Erreurs fréquentes compte quand vous arrivez à la fin.</string>
     <string name="routine_about_phrases">Chaque situation compte quand vous en affichez les expressions.</string>
     <string name="routine_about_lesson">La leçon reste dans votre liste jusqu’à ce qu’elle soit réussie. Vos jours d’affilée continuent même si elle n’est pas terminée.</string>
-    <string name="routine_about_text">Le texte reste dans votre liste jusqu’à ce que vous arriviez à la fin. Vos jours d’affilée continuent même si vous ne l’avez pas fini.</string>
+    <string name="routine_about_text">Le texte reste dans votre liste jusqu’à ce que vous arriviez à la fin ou que vous le marquiez comme lu. Vos jours d’affilée continuent même si vous ne l’avez pas fini.</string>
     <string name="routine_about_text_check">Le texte reste dans votre liste jusqu’à ce que vous le marquiez comme lu. Vos jours d’affilée continuent même si vous ne l’avez pas marqué comme lu.</string>
     <string name="routine_step_in">Une étape de «\u00a0%1$s\u00a0»</string>
     <string name="routine_step_in_unnamed">Une étape de votre routine</string>
@@ -2665,6 +2666,8 @@
     <string name="routine_group_read">Leçons et textes</string>
     <string name="routine_one_lesson">Une leçon</string>
     <string name="routine_one_text">Un texte</string>
+    <string name="routine_open_lesson">Ouvrir la leçon</string>
+    <string name="routine_open_text">Ouvrir le texte</string>
     <string name="routine_one_you_choose">Au choix</string>
     <string name="routine_any_lesson">Des leçons</string>
     <string name="routine_any_text">Des textes</string>
@@ -2696,6 +2699,8 @@
     <string name="routine_share_copied">Message copié</string>
     <string name="routine_share_privacy">Il ne contient que ce que vous voyez ici, jamais vos progrès, vos objectifs ni vos notes.</string>
     <string name="routine_share_how">Pour l’utiliser, copiez tout ce message. Dans OuiLearn, ouvrez votre routine depuis Aujourd’hui ou Progrès, puis Changer, Coller une routine. Modifier le texte ci-dessus ne change pas la routine.</string>
+    <string name="routine_share_get">OuiLearn est une application gratuite pour apprendre le français. Pour l’installer\u00a0: %1$s</string>
+    <string name="routine_share_since">Certaines de ces étapes nécessitent OuiLearn %1$s ou une version plus récente. Si la vôtre est plus ancienne, mettez-la à jour avant de coller ce message.</string>
     <string name="routine_share_unnamed">Une routine pour OuiLearn</string>
     <string name="routine_line">%1$s\u00a0: %2$s</string>
     <string name="routine_line_topic">%2$s du thème «\u00a0%1$s\u00a0»</string>
@@ -2703,6 +2708,7 @@
     <string name="routine_line_text">le texte «\u00a0%1$s\u00a0»</string>
     <string name="routine_line_once">Une fois</string>
     <string name="routine_paste">Coller une routine</string>
+    <string name="routine_paste_line">Pour une routine que quelqu’un vous a envoyée</string>
     <string name="routine_paste_body">Copiez tout le message que vous avez reçu, puis collez-le ici.</string>
     <string name="routine_paste_field">Le message</string>
     <string name="routine_paste_button">Coller</string>
@@ -2717,15 +2723,16 @@
     <string name="routine_again_lesson">Refaire</string>
     <string name="routine_again_text">Relire</string>
     <string name="routine_get_note">Votre niveau, votre objectif quotidien et vos nouvelles cartes par jour ne changent pas. Les rappels, si vous en utilisez, arrivent les jours où il y a une étape.</string>
+    <string name="routine_have">Vous avez déjà une routine qui porte ce nom. Celle-ci la remplace.</string>
     <string name="routine_get_off">Votre routine est désactivée. Utiliser celle-ci la réactive.</string>
     <string name="routine_use">Utiliser cette routine</string>
     <string name="routine_add_to_mine">Ajouter à la mienne</string>
     <string name="routine_kept">Celle que vous avez maintenant reste dans Mes routines.</string>
     <string name="routine_same">C’est la routine que vous avez maintenant.</string>
     <plurals name="routine_left_out">
-        <item quantity="one">%1$d étape est laissée de côté, car cette version de OuiLearn ne l’a pas. Mettez l’application à jour pour l’obtenir.</item>
-        <item quantity="many">%1$d étapes sont laissées de côté, car cette version de OuiLearn ne les a pas. Mettez l’application à jour pour les obtenir.</item>
-        <item quantity="other">%1$d étapes sont laissées de côté, car cette version de OuiLearn ne les a pas. Mettez l’application à jour pour les obtenir.</item>
+        <item quantity="one">%1$d étape est laissée de côté, car cette version de OuiLearn ne l’a pas. Mettez l’application à jour, puis collez de nouveau le message.</item>
+        <item quantity="many">%1$d étapes sont laissées de côté, car cette version de OuiLearn ne les a pas. Mettez l’application à jour, puis collez de nouveau le message.</item>
+        <item quantity="other">%1$d étapes sont laissées de côté, car cette version de OuiLearn ne les a pas. Mettez l’application à jour, puis collez de nouveau le message.</item>
     </plurals>
     <plurals name="routine_room">
         <item quantity="one">Vous pouvez encore ajouter %1$d étape à la vôtre.</item>
@@ -2736,6 +2743,7 @@
     <string name="routine_added">Étapes ajoutées à votre routine</string>
     <string name="routine_from">À partir de %1$s</string>
     <string name="routine_right_away">Dès maintenant</string>
+    <string name="routine_on_list">Dans votre liste</string>
     <string name="routine_first_day">Premier jour</string>
     <string name="routine_first_day_none">L’étape est dans votre liste. Choisissez un jour si elle doit attendre jusque-là.</string>
     <string name="routine_first_day_waits">L’étape arrivera dans votre liste %1$s.</string>
@@ -2792,6 +2800,11 @@
     <string name="routine_week_about">Semaine %1$d\u00a0: %2$s</string>
     <string name="routine_week_from">À partir du %1$s</string>
     <string name="routine_week_off">Aucune étape, semaine de pause</string>
+    <plurals name="routine_week_unfinished">
+        <item quantity="one">%1$d leçon ou texte à terminer</item>
+        <item quantity="many">%1$d leçons ou textes à terminer</item>
+        <item quantity="other">%1$d leçons ou textes à terminer</item>
+    </plurals>
     <string name="routine_week_off_rest">Aucune étape, semaine de pause. Ses jours sont des jours de repos, et votre série de routine continue.</string>
     <string name="routine_week_off_now">C’est une semaine de pause</string>
     <string name="routine_week_off_streak">C’est une semaine de pause, et votre série de routine continue.</string>
@@ -2799,6 +2812,7 @@
     <string name="routine_use_week">Utiliser la semaine %1$d</string>
     <string name="routine_week_used">Vous utilisez la semaine %1$d.</string>
     <string name="routine_week_started">La semaine %1$d a commencé</string>
+    <string name="routine_last_week_over">La dernière semaine est terminée</string>
     <string name="routine_weeks_stay">Elle reste dans Mes routines\u00a0: vous pourrez utiliser une autre semaine plus tard.</string>
     <string name="routine_weeks_have">Vous avez déjà une routine qui porte ce nom. Ces semaines y remplacent celles qui ont les mêmes numéros, et les autres restent.</string>
     <string name="routine_weeks_same">Vous avez déjà cette routine.</string>
@@ -2833,7 +2847,7 @@
     <string name="routine_error_topic">Aucun thème ne porte le nom %1$s.</string>
     <string name="routine_error_tense">Aucun temps ne porte le nom %1$s.</string>
     <string name="routine_error_words">Aucun groupe de Petits mots ne porte le nom %1$s.</string>
-    <string name="routine_error_none_close">Aucun nom ne s’en approche.</string>
+    <string name="routine_error_none_close">Aucun nom ne s’en approche. Une version plus récente de OuiLearn l’a peut-être.</string>
     <plurals name="routine_error_closest">
         <item quantity="one">Le nom le plus proche\u00a0:</item>
         <item quantity="many">Les noms les plus proches\u00a0:</item>
@@ -2841,7 +2855,7 @@
     </plurals>
     <string name="routine_error_own_text">Le texte «\u00a0%1$s\u00a0» n’est pas dans ce message, et vous n’en avez aucun qui porte ce titre. Copiez tout le message, avec les textes sous la routine.</string>
     <string name="routine_error_no_name_after">Il manque le nom après «\u00a0%1$s |\u00a0».</string>
-    <string name="routine_error_step">«\u00a0%1$s\u00a0» n’est pas une étape. Une étape peut être %2$s.</string>
+    <string name="routine_error_step">«\u00a0%1$s\u00a0» n’est pas une étape. Une étape peut être %2$s. Une version plus récente de OuiLearn en a peut-être d’autres\u00a0: mettez l’application à jour, puis collez de nouveau le message.</string>
     <string name="routine_error_day">«\u00a0%1$s\u00a0» n’est pas un jour. Une étape commence par every day, par des jours comme Mon Wed Fri ou, pour une leçon ou un texte, par un premier jour comme from Tue.</string>
     <string name="routine_error_line">Cette ligne n’est pas complète. Il faut un «\u00a0|\u00a0» entre ses parties, comme dans every day | flashcards.</string>
     <string name="routine_error_no_number">Il faut un seul nombre à la fin de cette étape, de 1 à %1$d.</string>

@@ -30,6 +30,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.ContentPaste
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -51,9 +52,12 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.currentStateAsState
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.Region
+import app.ouilearn.core.reading.ReadingText
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
+import app.ouilearn.core.search.NameSearch
 import app.ouilearn.core.smallwords.WordGroup
 import app.ouilearn.core.text.BrowseSearch
 import app.ouilearn.core.text.VerbTense
@@ -66,6 +70,7 @@ import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.LevelChips
 import app.ouilearn.ui.components.PLACE_INSET
 import app.ouilearn.ui.components.PageColumn
+import app.ouilearn.ui.components.PageRow
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.PlaceDivider
 import app.ouilearn.ui.components.ScrollCueBox
@@ -75,14 +80,18 @@ import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.detailLine
 import app.ouilearn.ui.components.fillPage
+import app.ouilearn.ui.components.focusedWithKeyboard
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.tenseHint
 import app.ouilearn.ui.components.tenseLabel
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.platform.BackHandler
+import app.ouilearn.ui.reading.sort
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.own_yours
+import app.ouilearn.ui.res.reading_card_written
+import app.ouilearn.ui.res.reading_tag_quebec
 import app.ouilearn.ui.res.routine_add_step
 import app.ouilearn.ui.res.routine_all_taken
 import app.ouilearn.ui.res.routine_all_tenses
@@ -101,6 +110,8 @@ import app.ouilearn.ui.res.routine_one_lesson
 import app.ouilearn.ui.res.routine_one_text
 import app.ouilearn.ui.res.routine_one_topic
 import app.ouilearn.ui.res.routine_one_you_choose
+import app.ouilearn.ui.res.routine_paste
+import app.ouilearn.ui.res.routine_paste_line
 import app.ouilearn.ui.res.routine_pick_lesson
 import app.ouilearn.ui.res.routine_pick_tense
 import app.ouilearn.ui.res.routine_pick_text
@@ -115,11 +126,16 @@ import app.ouilearn.ui.res.search_none
 import app.ouilearn.ui.smallwords.help
 import app.ouilearn.ui.smallwords.title
 import app.ouilearn.ui.theme.Spacing
+import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
 
-/** What a routine or a [week] of one can ask for, in groups. [onAdded] opens the page of the new step, where its amount can be changed. */
+/**
+ * What a routine or a [week] of one can ask for, in groups. [onAdded] opens the page of the new step, where its
+ * amount can be changed. The learner's own routine can come from someone else too, with [onPaste], which stands
+ * first until it has steps besides the flashcards.
+ */
 @Composable
-fun AddStepScreen(onBack: () -> Unit, onAdded: (RoutineStep) -> Unit, week: WeekOf? = null) {
+fun AddStepScreen(onBack: () -> Unit, onAdded: (RoutineStep) -> Unit, week: WeekOf? = null, onPaste: () -> Unit = {}) {
     val vm = routineViewModel(week)
     val settings by vm.settings.collectAsStateWithLifecycle()
     val done by vm.done.collectAsStateWithLifecycle()
@@ -140,6 +156,8 @@ fun AddStepScreen(onBack: () -> Unit, onAdded: (RoutineStep) -> Unit, week: Week
         val scroll = rememberScrollState()
         ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.padding(padding).fillPage()) {
             Column(Modifier.fillPage().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl)) {
+                val paste = @Composable { modifier: Modifier -> PageRow(Icons.Outlined.ContentPaste, stringResource(Res.string.routine_paste), onPaste, modifier, stringResource(Res.string.routine_paste_line)) }
+                if (week == null && routine.onlyFlashcards) paste(Modifier.padding(bottom = Spacing.l))
                 if (routine.items.size >= Routine.MAX_ITEMS) {
                     Quiet(stringResource(Res.string.routine_full, Routine.MAX_ITEMS))
                     return@Column
@@ -161,6 +179,7 @@ fun AddStepScreen(onBack: () -> Unit, onAdded: (RoutineStep) -> Unit, week: Week
                         }
                     }
                 }
+                if (week == null && !routine.onlyFlashcards) paste(Modifier.padding(top = Spacing.xl))
             }
         }
     }
@@ -209,7 +228,8 @@ private fun AddRow(kind: RoutineKind, amount: Int, mine: Boolean, onClick: () ->
     ) { if (kind.chosen) Chevron(presses = presses) else Icon(Icons.Outlined.Add, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) }
 }
 
-private data class Choice(val step: RoutineStep, val title: String, val detail: String?, val level: Level?, val own: Boolean = false)
+/** [names] are what it is looked up by besides its title. */
+private data class Choice(val step: RoutineStep, val title: String, val detail: String?, val level: Level?, val own: Boolean = false, val names: List<String> = emptyList(), val text: ReadingText? = null)
 
 /** Which tense, group of small words, topic, lesson, or text a step of [kind] asks for. Those in [taken] are in the routine already. */
 @Composable
@@ -234,10 +254,11 @@ internal fun PickPage(kind: RoutineKind, taken: Set<RoutineStep>, done: Set<Rout
         val all = choices ?: return@PageScaffold StillReading(padding)
         val shownLevel = level ?: s.startLevel
         val typed = query.trim()
-        val found = remember(all, typed, shownLevel, s.strictAccentsSearch) {
-            val search = BrowseSearch(typed, s.strictAccentsSearch)
-            // A search goes through every level, so a title typed whole is always found. The learner's own texts are few, and always there.
-            all.filter { if (typed.isEmpty()) it.own || it.level == null || it.level == shownLevel else search.matchesText(it.title) }
+        val names = remember(all, s.strictAccentsSearch) { NameSearch(all, s.strictAccentsSearch) { listOf(it.title) + it.names } }
+        val found = remember(names, typed, shownLevel) {
+            // A search goes through every level, so what is typed whole is always found. The learner's own texts are few, and always there.
+            if (typed.isEmpty()) all.filter { it.own || it.level == null || it.level == shownLevel }
+            else BrowseSearch(typed, s.strictAccentsSearch).let { search -> (names.search(typed) + all.filter { search.matchesText(it.title) }).distinct() }
         }
         val shown = remember(found, taken) { found.filter { it.step !in taken } }
         Column(Modifier.padding(padding).fillMaxSize()) {
@@ -246,7 +267,7 @@ internal fun PickPage(kind: RoutineKind, taken: Set<RoutineStep>, done: Set<Rout
                     query,
                     { query = it },
                     stringResource(if (kind == RoutineKind.NamedLesson) Res.string.routine_search_lessons else Res.string.routine_search_texts),
-                    Modifier.fillMaxWidth().padding(horizontal = Spacing.l),
+                    Modifier.fillMaxWidth().padding(horizontal = Spacing.l).focusedWithKeyboard(),
                 )
                 if (typed.isEmpty()) LevelChips(shownLevel, { level = it }, Modifier.padding(horizontal = Spacing.l, vertical = Spacing.s))
             }
@@ -283,12 +304,21 @@ private fun ChoiceRow(choice: Choice, done: Boolean, level: Boolean, onClick: ()
     ) {
         Column(Modifier.weight(1f)) {
             Text(fr(choice.title), style = MaterialTheme.typography.titleMedium)
-            val detail = listOfNotNull(choice.detail.takeIf { choice.own }, choice.level?.name?.takeIf { level || choice.own }, choice.detail.takeIf { !choice.own }, finished).joinToString(" · ")
+            val detail = (listOfNotNull(choice.detail.takeIf { choice.own }, choice.level?.name?.takeIf { level || choice.own }, choice.detail.takeIf { !choice.own }) + choice.text?.let { about(it) }.orEmpty())
+                .joinToString(" · ").replaceFirstChar(Char::uppercase).let { listOfNotNull(it.ifEmpty { null }, finished) }.joinToString(" · ")
             if (detail.isNotEmpty()) Quiet(detail)
         }
         if (done) Icon(Icons.Outlined.Check, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
     }
 }
+
+/** What sort of text it is, that it is about Québec, and how long it takes. */
+@Composable
+private fun about(text: ReadingText): List<String> = listOfNotNull(
+    if (text.own == null) stringResource(text.sort) else null,
+    if (text.region == Region.Quebec) stringResource(Res.string.reading_tag_quebec) else null,
+    stringResource(Res.string.reading_card_written, text.minutes),
+)
 
 @Composable
 private fun choices(kind: RoutineKind): List<Choice>? {
@@ -307,10 +337,18 @@ private fun choices(kind: RoutineKind): List<Choice>? {
     val found by produceState<List<Choice>?>(null, kind, french) {
         value = when (kind) {
             RoutineKind.Topic -> content.topics().map { Choice(RoutineStep(kind, it.id), it.title(french), null, null) }
-            RoutineKind.NamedLesson -> content.lessons().lessons.map { Choice(RoutineStep(kind, it.id), it.title(french), null, it.level) }
+            RoutineKind.NamedLesson -> content.grammarPoints().let { points ->
+                content.lessons().lessons.map { lesson ->
+                    val point = points.of(lesson.id)
+                    val title = lesson.title(french)
+                    // The grammar it teaches, unless its title says that already.
+                    val about = point?.name(french)?.takeUnless { title.contains(it, ignoreCase = true) }
+                    Choice(RoutineStep(kind, lesson.id), title, about, lesson.level, names = listOfNotNull(lesson.title, lesson.titleFr, point?.hint) + point?.names.orEmpty())
+                }
+            }
             // The learner's own come first, and say so, as they are at no level or at one of the learner's choosing.
-            else -> data.texts.all().map { Choice(RoutineStep(kind, it.id), it.title, yours, it.own?.level, own = true) } +
-                content.reading().texts.map { Choice(RoutineStep(kind, it.id), it.title, null, it.level) }
+            else -> data.texts.all().map { Choice(RoutineStep(kind, it.id), it.title, yours, it.own?.level, own = true, names = listOf(it.titleEn), text = it) } +
+                content.reading().texts.map { Choice(RoutineStep(kind, it.id), it.title, null, it.level, names = listOfNotNull(it.titleEn, it.author, getString(it.sort), if (it.region == Region.Quebec) getString(Res.string.reading_tag_quebec) else null), text = it) }
         }
     }
     return found

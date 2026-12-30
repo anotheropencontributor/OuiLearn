@@ -18,12 +18,12 @@ import app.ouilearn.core.text.BrowseSearch
  * gives an item's own name first, then the others, in either language.
  *
  * Words have a search of their own ([BrowseSearch] over the deck's search texts). This one is for the
- * few hundred things around them, kept in memory.
+ * few hundred things around them, kept in memory. With [strictAccents] a name has to have the accents typed.
  */
-class NameSearch<T>(private val items: List<T>, private val names: (T) -> List<String>) {
+class NameSearch<T>(private val items: List<T>, private val strictAccents: Boolean = false, private val names: (T) -> List<String>) {
     /** Each item's names as [BrowseSearch] reads them. */
     private val texts by lazy {
-        items.map { item -> names(item).joinToString(" | ") { singular(BrowseSearch.normalize(it, strictAccents = false)) } }
+        items.map { item -> names(item).joinToString(" | ") { singular(BrowseSearch.normalize(it, strictAccents)) } }
     }
 
     /** The words of each name in [texts]. */
@@ -38,7 +38,7 @@ class NameSearch<T>(private val items: List<T>, private val names: (T) -> List<S
      * « plus que parfait », « order pronouns ».
      */
     fun search(query: String): List<T> {
-        val search = BrowseSearch(singular(query))
+        val search = BrowseSearch(singular(query), strictAccents)
         if (search.isEmpty) return emptyList()
         return items.indices
             .filter { search.matches(texts[it]) }
@@ -51,7 +51,7 @@ class NameSearch<T>(private val items: List<T>, private val names: (T) -> List<S
 
     /** The items that have a word for each word of [query], those with all of them in one name first. */
     private fun byWords(query: String): List<T> {
-        val typed = words(singular(BrowseSearch.normalize(query, strictAccents = false)))
+        val typed = words(singular(BrowseSearch.normalize(query, strictAccents)))
         if (typed.isEmpty()) return emptyList()
         fun holds(words: List<String>) = typed.all { t -> words.any { startsOrIs(t, it) } }
         return items.indices

@@ -454,4 +454,18 @@ class RoutinesTest {
     private companion object {
         const val DAY = 86_400_000L
     }
+
+    @Test
+    fun aNewerVersionTakesThePlaceOfTheRoutineInUse() = runBlocking {
+        val other = Routine(name = "Another", items = listOf(RoutineItem(RoutineKind.Mistakes, 1)))
+        routines.use(other)
+        routines.use(shared)
+        val saved = settings.current().savedRoutines
+        val before = routines.use(shared.copy(items = shared.items.take(2)), replaces = true)!!
+        assertEquals(2, settings.current().routine.items.size)
+        assertEquals(saved, settings.current().savedRoutines)
+        routines.undo(before)
+        assertEquals(shared.items, settings.current().routine.items)
+        assertEquals(saved, settings.current().savedRoutines)
+    }
 }

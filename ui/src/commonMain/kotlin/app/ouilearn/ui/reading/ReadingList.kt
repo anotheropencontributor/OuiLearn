@@ -731,7 +731,7 @@ internal fun cardMeta(text: ReadingText): String = when (text.kind) {
 }
 
 /** What sort of text it is, on its card. One about culture says so, since that is why it is picked. */
-private val ReadingText.sort: StringResource
+internal val ReadingText.sort: StringResource
     get() = if (culture != null) Res.string.culture_title else form.label
 
 internal val ReadingForm.label: StringResource

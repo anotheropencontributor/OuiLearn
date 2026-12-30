@@ -118,8 +118,8 @@ import app.ouilearn.ui.res.routines_unnamed
 import app.ouilearn.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
-/** Where the pages of a routine in weeks lead. Each has the number of a week, and [share] none for all of them. */
-data class CourseLinks(val week: (Int) -> Unit, val step: (Int, RoutineStep) -> Unit, val add: (Int) -> Unit, val share: (Int?) -> Unit)
+/** Where the pages of a routine in weeks lead. Each has the number of a week, and [share] none for all of them. [named] is the lesson or text that a step asks for. */
+data class CourseLinks(val week: (Int) -> Unit, val step: (Int, RoutineStep) -> Unit, val add: (Int) -> Unit, val share: (Int?) -> Unit, val named: (RoutineStep) -> Unit)
 
 /**
  * The routine in weeks kept under [id]: its weeks, and the one to use now. A wide page has one of them
@@ -191,7 +191,7 @@ private fun CoursePages(id: String, onBack: () -> Unit, open: CourseLinks, namin
                 Row(Modifier.padding(padding).fillMaxSize().then(sides.modifier), horizontalArrangement = Arrangement.spacedBy(sides.gap)) {
                     Scrolling(Modifier.weight(sides.first)) {
                         GroupHeading(weeksText(course), Modifier.padding(bottom = Spacing.xs))
-                        Weeks(course, day, at.inUse, shown = week.number) {
+                        Weeks(course, day, at.inUse, unfinished = unfinishedIn(course, at.inUse, vm), shown = week.number) {
                             opened = it
                             key = null
                         }
@@ -210,7 +210,7 @@ private fun CoursePages(id: String, onBack: () -> Unit, open: CourseLinks, namin
                     if (step != null) {
                         val shown = weekVm.settings.collectAsStateWithLifecycle().value
                         Scrolling(Modifier.width(SIDE_WIDTH), start = Spacing.s) {
-                            if (shown != null) key(week.number, step.key) { StepPanel(shown, step, weekVm, onPick = { picking = true }, onClose = { key = null }) }
+                            if (shown != null) key(week.number, step.key) { StepPanel(shown, step, weekVm, open.named, onPick = { picking = true }, onClose = { key = null }) }
                         }
                     }
                 }
@@ -225,7 +225,7 @@ fun CourseWeekScreen(id: String, number: Int, onBack: () -> Unit, onClose: () ->
     val naming = rememberNaming()
     BoxWithConstraints(Modifier.fillMaxSize()) {
         if (isWide()) CoursePages(id, onClose, open, naming, number, step)
-        else PageColumn(ReadableWidth) { if (step == null) WeekPage(id, number, onBack, open, naming) else RoutineStepScreen(step, onBack, WeekOf(id, number)) }
+        else PageColumn(ReadableWidth) { if (step == null) WeekPage(id, number, onBack, open, naming) else RoutineStepScreen(step, onBack, WeekOf(id, number), open.named) }
     }
     NamingDialog(id, naming)
 }
@@ -255,7 +255,7 @@ private fun WeeksPage(kept: KeptCourse, at: CourseStanding, s: Settings, courses
             ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.weight(1f).fillMaxWidth()) {
                 Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl)) {
                     CourseHeading(kept.course)
-                    Weeks(kept.course, today, at.inUse, Modifier.padding(top = Spacing.m), onOpen = open.week)
+                    Weeks(kept.course, today, at.inUse, Modifier.padding(top = Spacing.m), unfinished = unfinishedIn(kept.course, at.inUse, vm), onOpen = open.week)
                     ScrolledNote(stringResource(Res.string.routine_weeks_stay))
                 }
             }
@@ -268,6 +268,13 @@ private fun WeeksPage(kept: KeptCourse, at: CourseStanding, s: Settings, courses
             }
         }
     }
+}
+
+/** How many lessons and texts are left in each week of [course] before the one [inUse]. A routine that isn't in use, such as a teacher's own, has nothing to finish. */
+@Composable
+private fun unfinishedIn(course: Course, inUse: Int?, vm: RoutineViewModel): Map<Int, Int> {
+    val done = vm.done.collectAsStateWithLifecycle().value
+    return if (inUse == null || done == null) emptyMap() else course.unfinished(inUse, done)
 }
 
 /** The name of a routine in weeks, how many there are, and that they open, when each [opens]. */
@@ -424,7 +431,7 @@ fun ShareCourseScreen(id: String, week: Int?, onBack: () -> Unit) {
     val message = lines?.let { (code, texts) ->
         val name = sent?.name ?: stringResource(Res.string.routine_share_unnamed)
         val about = sent?.let { course -> course.weeks.singleOrNull()?.let { weekTitle(it) } ?: weeksText(course) }.orEmpty()
-        ShareMessage((listOf("$name\n$about", stringResource(Res.string.routine_weeks_share_how), code) + texts.map(OwnTextForm::write)).joinToString("\n\n"), texts.size)
+        ShareMessage((listOf("$name\n$about", howToUse(sent?.weeks.orEmpty().flatMap { it.items }, Res.string.routine_weeks_share_how), code) + texts.map(OwnTextForm::write)).joinToString("\n\n"), texts.size)
     }
     SharePage(stringResource(if (week == null) Res.string.routine_share else Res.string.routine_week_share), stringResource(Res.string.routine_share_body), message, onBack, before = { TextsNotice(it) }) { Notices(it) }
 }

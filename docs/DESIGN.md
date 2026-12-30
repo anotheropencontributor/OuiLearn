@@ -538,11 +538,13 @@ The app is a supplement to other ways of learning and doesn't assess anyone. So 
 
 A routine can go from one learner to another, or to a second device, as a message with a code at its end. The message says in words what the routine asks for, so it is of use to someone without the app, and any app that sends text can carry it. The code holds the name, steps, and days alone. A text of the sender's own that the routine names goes along in full under it, since nobody could read it otherwise. Nothing comes back to whoever sent it, and the app says what the message holds before it is sent.
 
-A routine that arrives is shown before it changes anything. Using it leaves the level, the daily goal, new cards a day, the goals, and the streak as they were, and the routine it replaces is kept to go back to.
+A routine that arrives is shown before it changes anything. Using it leaves the level, the daily goal, new cards a day, the goals, and the streak as they were, and the routine it replaces is kept to go back to. The exception is a routine with the same name as the one in use, which is nearly always a newer copy from the same person. A teacher who sends one each week would otherwise fill the list with old ones, so it takes the other's place, and the page offers to keep both.
+
+An older version can't show a step it doesn't know, and an update doesn't bring back what was left out. So the message names the version it needs, where the reader still has it in hand. It also says where to get the app, since a routine is often sent to someone who has never heard of it.
 
 ### Routines in weeks
 
-A course book or a class moves on every week, so a routine can have several weeks. The learner picks each new week, and the app only says when one has started. A plan that changed by itself could take away a lesson they were in the middle of.
+A course book or a class moves on every week, so a routine can have several weeks. The learner picks each new week, and the app only says when one has started. A plan that changed by itself could take away a lesson they were in the middle of. Today makes the offer with a button, because the steps of a week that is over look like the ones to do. It leaves out **Start** on them then, so the new week is the plainest thing to choose. A week left early keeps a count of what wasn't finished, in the list of weeks and not on Today, where it would read as a debt.
 
 These routines are written in plain lines and not in a code, because people write them outside the app and correct them there. A slip in one line would otherwise lose the whole plan. The app names each line it can't use and keeps the rest. It offers names that come close and never picks one, since a wrong lesson would look right to whoever reads the plan.
 

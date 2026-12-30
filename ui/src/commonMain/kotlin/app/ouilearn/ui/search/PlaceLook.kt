@@ -20,6 +20,7 @@ import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Category
 import androidx.compose.material.icons.outlined.Celebration
 import androidx.compose.material.icons.outlined.Checklist
+import androidx.compose.material.icons.outlined.ContentPaste
 import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.EventRepeat
@@ -56,12 +57,13 @@ import app.ouilearn.ui.LookedUpRoute
 import app.ouilearn.ui.MistakesRoute
 import app.ouilearn.ui.NotesRoute
 import app.ouilearn.ui.PhraseRoute
-import app.ouilearn.ui.SmallWordsRoute
 import app.ouilearn.ui.PractiseRoute
 import app.ouilearn.ui.ProgressPartRoute
+import app.ouilearn.ui.RoutineGetRoute
 import app.ouilearn.ui.RoutineRoute
 import app.ouilearn.ui.ShareProgressRoute
 import app.ouilearn.ui.SituationsRoute
+import app.ouilearn.ui.SmallWordsRoute
 import app.ouilearn.ui.TAB_PROGRESS
 import app.ouilearn.ui.TAB_SETTINGS
 import app.ouilearn.ui.TAB_TODAY
@@ -101,7 +103,6 @@ import app.ouilearn.ui.res.notes_title
 import app.ouilearn.ui.res.phrase_constructions_title
 import app.ouilearn.ui.res.phrase_expressions_title
 import app.ouilearn.ui.res.phrase_linking_title
-import app.ouilearn.ui.res.small_words_title
 import app.ouilearn.ui.res.practice_conjugation_line
 import app.ouilearn.ui.res.practice_constructions_line
 import app.ouilearn.ui.res.practice_expressions_line
@@ -109,10 +110,12 @@ import app.ouilearn.ui.res.practice_gender_line
 import app.ouilearn.ui.res.practice_linking_line
 import app.ouilearn.ui.res.practice_listen_line
 import app.ouilearn.ui.res.practice_mistakes_line
-import app.ouilearn.ui.res.practice_small_words_line
 import app.ouilearn.ui.res.practice_situations
 import app.ouilearn.ui.res.practice_situations_line
+import app.ouilearn.ui.res.practice_small_words_line
 import app.ouilearn.ui.res.progress_history
+import app.ouilearn.ui.res.routine_paste
+import app.ouilearn.ui.res.routine_paste_line
 import app.ouilearn.ui.res.routine_screen_title
 import app.ouilearn.ui.res.sayit_tab_lessons
 import app.ouilearn.ui.res.sayit_tab_practice
@@ -120,6 +123,7 @@ import app.ouilearn.ui.res.sayit_tab_reading
 import app.ouilearn.ui.res.sayit_tab_situations
 import app.ouilearn.ui.res.search_expressions
 import app.ouilearn.ui.res.share_title
+import app.ouilearn.ui.res.small_words_title
 import app.ouilearn.ui.res.topics_title
 import app.ouilearn.ui.res.triage_title
 import app.ouilearn.ui.stats.ProgressPart
@@ -169,6 +173,7 @@ val SearchPlace.look: PlaceLook
             PlaceLook(Icons.Outlined.CalendarMonth, Res.string.progress_history, null, ProgressPartRoute(ProgressPart.History.name))
         SearchPlace.Share -> PlaceLook(Icons.Outlined.Share, Res.string.share_title, null, ShareProgressRoute)
         SearchPlace.Routine -> PlaceLook(Icons.Outlined.EventRepeat, Res.string.routine_screen_title, null, RoutineRoute)
+        SearchPlace.PasteRoutine -> PlaceLook(Icons.Outlined.ContentPaste, Res.string.routine_paste, Res.string.routine_paste_line, RoutineGetRoute())
         SearchPlace.Settings -> PlaceLook(Icons.Outlined.Settings, Res.string.nav_settings, null, TAB_SETTINGS)
         SearchPlace.About -> PlaceLook(Icons.Outlined.Info, Res.string.about_title, null, AboutRoute)
     }

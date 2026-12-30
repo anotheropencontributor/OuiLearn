@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.EventRepeat
 import androidx.compose.material3.FilledTonalButton
@@ -45,11 +46,10 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import app.ouilearn.core.routine.CourseWeek
 import app.ouilearn.core.routine.ItemStatus
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineKind
@@ -78,6 +78,7 @@ import app.ouilearn.ui.res.routine_cards_on
 import app.ouilearn.ui.res.routine_cards_today
 import app.ouilearn.ui.res.routine_empty
 import app.ouilearn.ui.res.routine_finished
+import app.ouilearn.ui.res.routine_last_week_over
 import app.ouilearn.ui.res.routine_more_steps
 import app.ouilearn.ui.res.routine_next_on
 import app.ouilearn.ui.res.routine_nothing_today
@@ -85,6 +86,7 @@ import app.ouilearn.ui.res.routine_run
 import app.ouilearn.ui.res.routine_steps_done
 import app.ouilearn.ui.res.routine_steps_progress
 import app.ouilearn.ui.res.routine_title
+import app.ouilearn.ui.res.routine_use_week
 import app.ouilearn.ui.res.routine_week_off_now
 import app.ouilearn.ui.res.routine_week_started
 import app.ouilearn.ui.res.share_lesson
@@ -98,6 +100,7 @@ import app.ouilearn.ui.routine.StepMark
 import app.ouilearn.ui.routine.rememberStepTitles
 import app.ouilearn.ui.routine.routineDaysText
 import app.ouilearn.ui.routine.stepName
+import app.ouilearn.ui.routine.weekTitle
 import app.ouilearn.ui.theme.Spacing
 import kotlinx.datetime.DayOfWeek
 import org.jetbrains.compose.resources.pluralStringResource
@@ -131,9 +134,6 @@ private const val MOST_STEPS = 3
 /** As many when each has only a line, which is as low as a mouse needs. */
 private const val MOST_LINES = 4
 private val STEP_LINE = 34.dp
-
-/** The width of the arrow at the end of a row. */
-private val CHEVRON = 24.dp
 
 /** What the card says for [today], or null while the learner has the routine turned off. */
 internal fun routineState(today: RoutineToday): RoutineState? {
@@ -175,15 +175,30 @@ internal fun nextStep(today: RoutineToday): Pair<RoutineStep, Int>? {
     }
 }
 
-/** The number of the week that has started while an earlier one of [courses] is in use. */
-internal fun startedWeek(today: RoutineToday, courses: List<KeptCourse>): Int? =
-    today.routine.week?.let { week -> courses.firstOrNull { it.id == today.routine.course }?.course?.started(today.today, week)?.number }
+/** The [week] of [kept] that has started while an earlier one is in use. */
+internal class StartedWeek(val kept: KeptCourse, val week: CourseWeek)
+
+/** The week that has started while an earlier one of [courses] is in use. */
+internal fun startedWeek(today: RoutineToday, courses: List<KeptCourse>): StartedWeek? {
+    val number = today.routine.week ?: return null
+    val kept = courses.firstOrNull { it.id == today.routine.course } ?: return null
+    return kept.course.started(today.today, number)?.let { StartedWeek(kept, it) }
+}
+
+/** Whether [today]'s routine is the last week of one of [courses], and its seven days have passed. */
+internal fun lastWeekIsOver(today: RoutineToday, courses: List<KeptCourse>): Boolean =
+    today.routine.week?.let { number -> courses.firstOrNull { it.id == today.routine.course }?.course?.isOver(today.today, number) } == true
+
+/** The week of [courses] that is in use. */
+internal fun weekInUse(routine: Routine, courses: List<KeptCourse>): CourseWeek? =
+    routine.week?.let { number -> courses.firstOrNull { it.id == routine.course }?.course?.week(number) }
 
 /** What the routine's card can lead to. */
 internal class RoutineActions(
     val open: () -> Unit,
     val openStep: (RoutineStep) -> Unit,
     val add: () -> Unit,
+    val useWeek: (StartedWeek) -> Unit,
 )
 
 /** Whether large text leaves no room for a button beside the words of a card [width] wide: on a phone, and in half of a small window. */
@@ -193,16 +208,17 @@ private fun crowded(width: Dp): Boolean = largeText() && width < maxOf(440.dp, 3
 /**
  * The learner's routine on Today: one line about it, or with [listed] the steps left today, each
  * opening what it asks for, on a card [width] wide. The rest of the routine is on its page, which the card
- * opens, and so is the new week that has [started]. As one of three cards side by side
+ * opens. A new week that has [started] can be used from here, before the steps of the week [inUse], and nothing
+ * changes until the learner says so. With [over], the last week has ended. As one of three cards side by side
  * it has room for the [week], and keeps [inset] at its sides and under its last line. **Next for you** has the button for the first step there.
  */
 @Composable
-internal fun RoutinePanel(routine: Routine, state: RoutineState, listed: Boolean, width: Dp, actions: RoutineActions, modifier: Modifier = Modifier, started: Int? = null, week: (@Composable (key: Boolean) -> Unit)? = null, inset: Dp = Spacing.l) {
+internal fun RoutinePanel(routine: Routine, state: RoutineState, listed: Boolean, width: Dp, actions: RoutineActions, modifier: Modifier = Modifier, started: StartedWeek? = null, inUse: CourseWeek? = null, over: Boolean = false, week: (@Composable (key: Boolean) -> Unit)? = null, inset: Dp = Spacing.l) {
     val name = routine.name ?: stringResource(Res.string.routine_title)
     val named = rememberStepTitles(routine)
     val titles = named.orEmpty()
     if (listed && state is RoutineState.StepsLeft) {
-        StepsPanel(name, state, named, width, actions, modifier, started, week, inset)
+        StepsPanel(name, state, named, width, actions, modifier, started, inUse, over, week, inset)
         return
     }
     val line = when (state) {
@@ -225,6 +241,8 @@ internal fun RoutinePanel(routine: Routine, state: RoutineState, listed: Boolean
     }
     val done = state is RoutineState.StepsDone || state is RoutineState.Finished
     val button: (@Composable () -> Unit)? = when {
+        // The new week has the button.
+        started != null -> null
         state is RoutineState.OnlyCards -> {
             { CardButton(stringResource(Res.string.today_add), actions.add, Icons.Outlined.Add, said = stringResource(Res.string.routine_add_step)) }
         }
@@ -243,9 +261,9 @@ internal fun RoutinePanel(routine: Routine, state: RoutineState, listed: Boolean
                     Text(name, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f).semantics { heading() })
                     if (button == null) Chevron() else button()
                 }
+                if (started != null) NewWeek(started, inset, actions)
                 WeekIfItFits(week)
-                val said = started?.let { stringResource(Res.string.routine_week_started, it) + " · " + line } ?: line
-                HeldPlace(nameless) { Text(fr(said), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(horizontal = inset)) }
+                HeldPlace(nameless) { Text(fr(line), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(horizontal = inset)) }
                 Spacer(Modifier.height(inset))
             }
         }
@@ -263,31 +281,53 @@ internal fun RoutinePanel(routine: Routine, state: RoutineState, listed: Boolean
             Column(Modifier.weight(1f)) {
                 Text(name, style = MaterialTheme.typography.titleSmall)
                 val style = MaterialTheme.typography.bodySmall
-                // Beside a button there is only room for the news.
-                val said = started?.let { weekStarted(it, line.takeIf { button == null }, style, width - Spacing.l * 2 - Spacing.m * 2 - 26.dp - CHEVRON) } ?: line
                 val nameless = named == null && (state as? RoutineState.NoSteps)?.next?.kind?.needsOf == true
-                HeldPlace(nameless) { Text(fr(said), style = style, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                HeldPlace(nameless) { Text(fr(line), style = style, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 if (under && button != null) Box(Modifier.padding(top = Spacing.s)) { button() }
             }
             if (button == null) Chevron() else if (!under) button()
         }
+        if (started != null) NewWeek(started, Spacing.l, actions)
+        if (started != null) Spacer(Modifier.height(Spacing.s))
     }
 }
 
-/** That the [week] has started, with the rest of the [line] after it if both fit in [room]. */
+/** That a new week has [started], what it is about, and the button to use it. */
 @Composable
-private fun weekStarted(week: Int, line: String?, style: TextStyle, room: Dp): String {
-    val started = stringResource(Res.string.routine_week_started, week)
-    val measurer = rememberTextMeasurer()
-    val whole = "$started · ${line ?: return started}"
-    return if (with(LocalDensity.current) { measurer.measure(whole, style, softWrap = false).size.width.toDp() } <= room) whole else started
+private fun NewWeek(started: StartedWeek, inset: Dp, actions: RoutineActions) {
+    Row(
+        Modifier.fillMaxWidth().padding(start = inset, end = Spacing.s, top = Spacing.xs, bottom = Spacing.xs),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Spacing.m),
+    ) {
+        CardIcon(Icons.Outlined.CalendarMonth)
+        val use = @Composable { CardButton(stringResource(Res.string.routine_use_week, started.week.number), { actions.useWeek(started) }) }
+        EndOrUnder(end = use, modifier = Modifier.weight(1f), gap = Spacing.s, oneLine = true) {
+            Column {
+                Text(stringResource(Res.string.routine_week_started, started.week.number), style = MaterialTheme.typography.titleSmall)
+                started.week.about?.let { WeekSubject(fr(it)) }
+            }
+        }
+    }
 }
 
+/** What a week is about, on one line under its heading, which it never makes wider. */
 @Composable
-private fun StepsPanel(name: String, state: RoutineState.StepsLeft, titles: Map<RoutineStep, String>?, width: Dp, actions: RoutineActions, modifier: Modifier, started: Int?, week: (@Composable (key: Boolean) -> Unit)?, inset: Dp) {
+private fun WeekSubject(text: String) = Text(
+    text,
+    style = MaterialTheme.typography.bodySmall,
+    color = MaterialTheme.colorScheme.onSurfaceVariant,
+    maxLines = 1,
+    overflow = TextOverflow.Ellipsis,
+    modifier = Modifier.noWidthOfItsOwn(),
+)
+
+@Composable
+private fun StepsPanel(name: String, state: RoutineState.StepsLeft, titles: Map<RoutineStep, String>?, width: Dp, actions: RoutineActions, modifier: Modifier, started: StartedWeek?, inUse: CourseWeek?, over: Boolean, week: (@Composable (key: Boolean) -> Unit)?, inset: Dp) {
     val lines = week != null && pointsWithMouse()
     val rowHigh = if (lines) STEP_LINE else 48.dp
-    val shown = state.shown(if (lines) MOST_LINES else MOST_STEPS)
+    // The new week takes the place of one of the old steps.
+    val shown = state.shown((if (lines) MOST_LINES else MOST_STEPS) - if (started == null) 0 else 1)
     val first = shown.first()
     // A finger's rows are high enough for two lines. The low ones for a mouse only have that room while there are few.
     val titleLines = if (lines && shown.size > MOST_LINES / 2) 1 else 2
@@ -298,16 +338,19 @@ private fun StepsPanel(name: String, state: RoutineState.StepsLeft, titles: Map<
             Gap(0.dp, Spacing.xs, Spacing.s)
             PressRow(actions.open, row, minHeight = 48.dp, side = inset) {
                 CardIcon(Icons.Outlined.EventRepeat)
-                EndOrUnder(
-                    end = { Text(started?.let { stringResource(Res.string.routine_week_started, it) } ?: progressText(state), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) },
-                    modifier = Modifier.weight(1f),
-                    under = 0.dp,
-                    oneLine = true,
-                ) {
-                    Text(name, style = MaterialTheme.typography.titleSmall, modifier = Modifier.semantics { heading() })
+                Column(Modifier.weight(1f)) {
+                    EndOrUnder(
+                        end = { Text(progressText(state), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                        under = 0.dp,
+                        oneLine = true,
+                    ) {
+                        Text(name, style = MaterialTheme.typography.titleSmall, modifier = Modifier.semantics { heading() })
+                    }
+                    inUse?.let { WeekSubject(if (over) stringResource(Res.string.routine_last_week_over) else weekTitle(it)) }
                 }
                 Chevron()
             }
+            if (started != null) NewWeek(started, inset, actions)
             if (week != null) WeekIfItFits(week)
             shown.forEach { step ->
                 val open = { actions.openStep(step.item.step) }
@@ -316,7 +359,7 @@ private fun StepsPanel(name: String, state: RoutineState.StepsLeft, titles: Map<
                         StepLine(step, titles, titleLines, Modifier.weight(1f))
                         Chevron()
                     }
-                } else if (step == first && !large) {
+                } else if (step == first && started == null && !large) {
                     Row(row.padding(start = Spacing.l, end = Spacing.m), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
                         StepText(step, titles, Modifier.weight(1f).padding(vertical = Spacing.xs).semantics(mergeDescendants = true) {})
                         CardButton(stringResource(if (step.done > 0) Res.string.action_continue else Res.string.trainer_start), open)

@@ -97,7 +97,7 @@ import app.ouilearn.ui.theme.Spacing
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
-private const val SOURCE_URL = "https://github.com/anotheropencontributor/OuiLearn"
+internal const val SOURCE_URL = "https://github.com/anotheropencontributor/OuiLearn"
 
 /** What changed in [version], on the page of its release. A build that was never released, such as a test build, gets the list of them all. */
 internal fun releaseNotes(version: String): String =

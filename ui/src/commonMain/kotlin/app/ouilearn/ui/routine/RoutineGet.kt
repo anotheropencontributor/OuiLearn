@@ -94,6 +94,7 @@ import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.fillPage
 import app.ouilearn.ui.components.fillsPage
+import app.ouilearn.ui.components.focusedWithKeyboard
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.pageFootRoom
 import app.ouilearn.ui.components.pressShapes
@@ -106,6 +107,7 @@ import app.ouilearn.ui.reading.CloseBar
 import app.ouilearn.ui.rememberKeeping
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_close
+import app.ouilearn.ui.res.own_keep_both
 import app.ouilearn.ui.res.routine_add_to_mine
 import app.ouilearn.ui.res.routine_again_lesson
 import app.ouilearn.ui.res.routine_again_text
@@ -115,6 +117,7 @@ import app.ouilearn.ui.res.routine_code_none
 import app.ouilearn.ui.res.routine_full
 import app.ouilearn.ui.res.routine_get_note
 import app.ouilearn.ui.res.routine_get_off
+import app.ouilearn.ui.res.routine_have
 import app.ouilearn.ui.res.routine_included
 import app.ouilearn.ui.res.routine_kept
 import app.ouilearn.ui.res.routine_left_out
@@ -239,7 +242,8 @@ class RoutineMessage(message: String?) : ViewModel() {
 
 /**
  * A routine someone sent. With a [code], which came as a shared text, it is shown at once, and [received]
- * says that its whole message was handed over too. Without one the learner pastes the message first.
+ * says that its whole message was handed over too, and [listed] that it is one of those on the page of
+ * routines. Without one the learner pastes the message first.
  * [onDone] leaves once the routine is used or its steps are added, [onOpen] opens a week of one in weeks
  * that was kept, and [onText] opens a message that holds a text for Reading and no routine.
  */
@@ -250,6 +254,7 @@ fun RoutineGetScreen(
     onDone: () -> Unit,
     onSaved: () -> Unit = onDone,
     received: Boolean = false,
+    listed: Boolean = false,
     onOpen: (id: String, week: Int) -> Unit = { _, _ -> },
     onText: (String) -> Unit = {},
 ) {
@@ -297,7 +302,7 @@ fun RoutineGetScreen(
             leave = close,
         )
         if (course != null) CourseGet(message, course, vm, back, done, saved, opened)
-        else if (found != null) PageColumn(ReadableWidth) { Preview(found, got.texts, got.missing, vm, back, done, saved) }
+        else if (found != null) PageColumn(ReadableWidth) { Preview(found, got.texts, got.missing, sent = !listed, vm, back, done, saved) }
         return
     }
     if (code != null && asked != null && got == null) {
@@ -363,7 +368,7 @@ private fun PasteScreen(text: String, onText: (String) -> Unit, problem: StringR
                     maxLines = 10,
                     // The code must stay as it was written.
                     keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, capitalization = KeyboardCapitalization.None),
-                    modifier = Modifier.fillMaxWidth().tabLeavesField(),
+                    modifier = Modifier.fillMaxWidth().focusedWithKeyboard(text.isEmpty()).tabLeavesField(),
                 )
                 SideBySideOrStacked {
                     PaleButton(stringResource(Res.string.routine_paste_button)) {
@@ -386,7 +391,7 @@ private fun PasteScreen(text: String, onText: (String) -> Unit, problem: StringR
 }
 
 @Composable
-private fun Preview(shared: SharedRoutine.Read, texts: Map<RoutineStep, OwnText>, missing: Int, vm: RoutineViewModel, onClose: () -> Unit, onDone: () -> Unit, onSaved: () -> Unit) {
+private fun Preview(shared: SharedRoutine.Read, texts: Map<RoutineStep, OwnText>, missing: Int, sent: Boolean, vm: RoutineViewModel, onClose: () -> Unit, onDone: () -> Unit, onSaved: () -> Unit) {
     val settings by vm.settings.collectAsStateWithLifecycle()
     val done by vm.done.collectAsStateWithLifecycle()
     val today by vm.today.collectAsStateWithLifecycle()
@@ -394,6 +399,7 @@ private fun Preview(shared: SharedRoutine.Read, texts: Map<RoutineStep, OwnText>
     val notes = LocalOpenNotes.current
     val names = rememberNamed(shared.routine)
     // Null until the learner chooses: a saved routine can have steps that were still to be done again.
+    var both by rememberSaveable { mutableStateOf(false) }
     var chosen by rememberSaveable { mutableStateOf<List<String>?>(null) }
     // A saved routine is shown on this page too, and isn't new.
     val own = settings?.let { s -> (s.savedRoutines + s.routine).any { it.samePlanAs(shared.routine) } }
@@ -427,12 +433,16 @@ private fun Preview(shared: SharedRoutine.Read, texts: Map<RoutineStep, OwnText>
         val left = saved ?: mine.takeIf { it.samePlanAs(plan) }
         val again = chosen ?: left?.items.orEmpty().filter { it.again }.map { it.step.key }
         val repeats = again.mapNotNullTo(HashSet()) { RoutineStep.ofKey(it) }
-        val full = !s.hasRoomToUse(plan, courses.orEmpty().hold(mine))
+        // One sent again under the same name is a newer version, as the weeks of a routine are.
+        val newer = sent && !same && saved == null && mine.enabled && mine.course == null && mine.items.isNotEmpty() && isSameName(mine.name, plan.name)
+        val replaces = newer && !both
+        val full = !s.hasRoomToUse(plan, replaces || courses.orEmpty().hold(mine))
         val scroll = rememberScrollState()
         Column(Modifier.padding(padding).fillPage()) {
             ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.weight(1f, fill = fillsPage).fillMaxWidth()) {
                 Column(Modifier.fillPage().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl)) {
                     Text(plan.name ?: stringResource(Res.string.routine_share_unnamed), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.semantics { heading() })
+                    if (newer) SameName(Res.string.routine_have, both, Modifier.padding(top = Spacing.m)) { both = !both }
                     Column(Modifier.bleed(PLACE_INSET).padding(top = Spacing.m)) {
                         plan.items.forEachIndexed { i, item ->
                             if (i > 0) PlaceDivider()
@@ -480,7 +490,7 @@ private fun Preview(shared: SharedRoutine.Read, texts: Map<RoutineStep, OwnText>
                     val saves = saved == null && s.savedRoutines.size < Routine.MAX_SAVED
                     Button(
                         onClick = {
-                            vm.use(plan, repeats, notes, texts)
+                            vm.use(plan, repeats, notes, texts, replaces)
                             onDone()
                         },
                         enabled = !full,
@@ -504,9 +514,20 @@ private fun Preview(shared: SharedRoutine.Read, texts: Map<RoutineStep, OwnText>
                         }
                     }
                     if (new > room) Quiet(if (room > 0) pluralStringResource(Res.plurals.routine_room, room, room) else stringResource(Res.string.routine_full, Routine.MAX_ITEMS))
-                    Quiet(if (full) stringResource(Res.string.routines_full, Routine.MAX_SAVED) else stringResource(Res.string.routine_kept), align = TextAlign.Center)
+                    if (full || !replaces) Quiet(if (full) stringResource(Res.string.routines_full, Routine.MAX_SAVED) else stringResource(Res.string.routine_kept), align = TextAlign.Center)
                 }
             }
+        }
+    }
+}
+
+/** That the learner already has a routine of this name, which the one that came replaces, and **Keep both**. */
+@Composable
+internal fun SameName(note: StringResource, both: Boolean, modifier: Modifier = Modifier, onBoth: () -> Unit) {
+    Panel(modifier.fillMaxWidth()) {
+        Column(Modifier.padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+            Text(stringResource(note), style = MaterialTheme.typography.bodyMedium)
+            ChoiceChip(selected = both, onClick = onBoth, label = { Text(stringResource(Res.string.own_keep_both)) }, tick = true)
         }
     }
 }

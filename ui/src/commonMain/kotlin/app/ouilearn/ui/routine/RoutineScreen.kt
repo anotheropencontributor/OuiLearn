@@ -184,6 +184,8 @@ data class RoutineLinks(
     val all: () -> Unit,
     /** The routine in weeks with this ID, which the one in use is a week of. */
     val course: (String) -> Unit,
+    /** The lesson or text that a step asks for. */
+    val named: (RoutineStep) -> Unit,
 )
 
 /**
@@ -218,7 +220,7 @@ fun RoutineScreen(onBack: () -> Unit, open: RoutineLinks, start: RoutineStep? = 
             PageScaffold(
                 topBar = {
                     BackBar(stringResource(Res.string.routine_screen_title), onBack) {
-                        if (!beside && !under && settings?.routine?.items?.isNotEmpty() == true) {
+                        if ((if (beside) step != null else !under) && settings?.routine?.items?.isNotEmpty() == true) {
                             val share = stringResource(Res.string.routine_share)
                             BarButton(share, "square.and.arrow.up", onClick = open.share) {
                                 Tip(share) { IconButton(onClick = open.share) { Icon(Icons.Outlined.Share, contentDescription = share) } }
@@ -242,7 +244,7 @@ fun RoutineScreen(onBack: () -> Unit, open: RoutineLinks, start: RoutineStep? = 
                         // Each side scrolls by itself, so a step from the end of a long routine opens in sight.
                         Scrolling((if (sides.meetAtFold) Modifier.weight(sides.second) else Modifier.width(SIDE_WIDTH)).fillMaxHeight(), start = 0.dp) {
                             if (step == null) SharePanel(s.routine, snackbar, Modifier.fillMaxWidth())
-                            else key(step.key) { StepPanel(s, step, vm, onPick = { picking = true }, onClose = { key = null }) }
+                            else key(step.key) { StepPanel(s, step, vm, open.named, onPick = { picking = true }, onClose = { key = null }) }
                         }
                     }
                 }
@@ -256,7 +258,7 @@ fun RoutineScreen(onBack: () -> Unit, open: RoutineLinks, start: RoutineStep? = 
 fun RoutineStepPage(step: RoutineStep, onBack: () -> Unit, open: RoutineLinks) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
         if (LocalWideLayout.current && maxWidth >= TWO_PANE_WIDTH) RoutineScreen(onBack, open, start = step)
-        else PageColumn(ReadableWidth) { RoutineStepScreen(step, onBack) }
+        else PageColumn(ReadableWidth) { RoutineStepScreen(step, onBack, onOpen = open.named) }
     }
 }
 

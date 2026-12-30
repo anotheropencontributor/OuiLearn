@@ -8,8 +8,7 @@ This guide is also [in French](INSTALL.fr.md).
 
 | Your device | What to install |
 | --- | --- |
-| Android phone or tablet (Android 8.0 or later) | [Google Play](https://play.google.com/store/apps/details?id=io.github.anotheropencontributor.ouilearn), recommended because it updates OuiLearn by itself (see [From Google Play](#from-google-play)) |
-| Android, without Google Play | `OuiLearn-Android-vX.Y.Z.apk` (see [From the .apk file](#from-the-apk-file)) |
+| Android phone or tablet (Android 8.0 or later) | `OuiLearn-Android-vX.Y.Z.apk` (see [From the .apk file](#from-the-apk-file)) |
 | Windows 10 or 11 | The [Microsoft Store](https://apps.microsoft.com/detail/9NLR0GPDM2P5), recommended because it updates OuiLearn by itself (see [From the Microsoft Store](#from-the-microsoft-store)) |
 | Windows 10 or 11, without the Microsoft Store | `OuiLearn-Windows-vX.Y.Z.msi` to install it, or a portable `.zip` to run it without installing (see [From the downloaded file](#from-the-downloaded-file) and [The portable versions](#the-portable-versions)) |
 | Mac with Apple silicon (M1 or later) and macOS 11 or later | `OuiLearn-macOS-vX.Y.Z-arm64.dmg` (see [macOS](#macos)) |
@@ -28,17 +27,13 @@ Macs with an Intel processor aren’t supported.
 
 ## Why your system warns you
 
-Windows and macOS warn before opening an app that isn’t signed with a certificate from Microsoft or Apple. Those certificates are paid for every year, and OuiLearn doesn’t have one. Without one the system can’t tell who made the app, so it asks you to confirm. The warning doesn’t mean anything is wrong with the file. The Microsoft Store’s copy is signed by Microsoft, so Windows installs it without a warning. Android asks once for permission to install apps from outside an app store, so not for the copy on Google Play. Flatpak and the Linux packages install without a warning.
+Windows and macOS warn before opening an app that isn’t signed with a certificate from Microsoft or Apple. Those certificates are paid for every year, and OuiLearn doesn’t have one. Without one the system can’t tell who made the app, so it asks you to confirm. The warning doesn’t mean anything is wrong with the file. The Microsoft Store’s copy is signed by Microsoft, so Windows installs it without a warning. Android asks once for permission to install apps from outside an app store. Flatpak and the Linux packages install without a warning.
 
 GitHub Actions builds every file from the public source code in the [Release workflow](../.github/workflows/release.yml), and nobody changes the files by hand afterwards. OuiLearn has no internet permission, no ads, and no tracking ([privacy policy](../PRIVACY.md)).
 
 [Checking the download](#checking-the-download-optional), at the end of this guide, shows how to make sure a file arrived whole. You can skip it.
 
 ## Android
-
-### From Google Play
-
-Open [OuiLearn on Google Play](https://play.google.com/store/apps/details?id=io.github.anotheropencontributor.ouilearn) on the phone and tap **Install**. A new version can reach Google Play a little later than the Releases page.
 
 ### From the .apk file
 
@@ -59,9 +54,7 @@ OuiLearn opens on setup, which asks for your language and your level, teaches yo
 
 ### Updating
 
-Google Play updates its copy by itself, unless you have turned that off.
-
-For a copy from the `.apk`, download the newer one and install it the same way. It replaces the app and keeps your progress. Android only installs an update signed with the same key as the installed app, so a copy from another source, Google Play included, may refuse to update. If it does, [export a backup](#moving-your-progress), uninstall, install the new copy, and restore the backup.
+Download the newer `.apk` and install it the same way. It replaces the app and keeps your progress. Android only installs an update signed with the same key as the installed app, so a copy from another source may refuse to update. If it does, [export a backup](#moving-your-progress), uninstall, install the new copy, and restore the backup.
 
 ### Where your progress is
 

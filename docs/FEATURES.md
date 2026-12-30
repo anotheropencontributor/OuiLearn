@@ -562,7 +562,7 @@ The tab's first page (`BrowseScreen`) has the way into the search, four counts o
 
 With nothing picked (`BrowseFilter.sort` is null), the list is A to Z, or Best match while something is typed. An order the learner picks (Most common, A to Z, Level, or Progress) holds while they search. Picking it again, or Clear all, goes back to none. A to Z sorts on `BrowseSearch.sortKey`, which ignores case, accents, brackets, and dots, so *(ne…) pas pour autant* sorts under N. Level and Progress sort A to Z within a level or a status, and Progress puts grammar words last, as they have no progress.
 
-Best match goes from closer matches to looser ones (`BrowseSearch.rank`, `BrowseViewModel.bestMatchPlace`):
+Best match goes from closer matches to looser ones (`BrowseSearch.rank`, `bestMatchPlace` in `WordSearch.kt`):
 
 1. The word itself, which for a construction is what stands before its *+* or its dots (*tenir à* for *tenir à + infinitif / nom*). When several words differ only by accents, the one typed with its accents comes first (*pâté* before *pâte*).
 2. The words the search is a form of, in frequency order (*suis*: *être*, then *suivre*).
@@ -608,7 +608,7 @@ Code: `ui/search`, `core/search`.
 
 One search for the whole app (`SearchScreen`). It opens from Learn, Browse, the sidebar, and Ctrl K.
 
-- Words come from the word list's own search (`BrowseViewModel`), so both find the same ones in the same order. Words and expressions are two groups, the one with the best match first, each with a link to the rest in the word list.
+- Words come from the word list's own search (`searchWords`), so both find the same ones in the same order. Words and expressions are two groups, the one with the best match first, each with a link to the rest in the word list.
 - A group shows its first five, or ten when it is the only one. When a link would hide only one or two rows, they are shown instead (`shownAtFirst`).
 - `ContentSearch` finds what ships with the app: grammar points, lessons, practice, topics, situations, texts, and pages such as Settings. It goes by names in both languages (`NameSearch`), a text by its author too, a topic by its summary (*pharmacy* finds Health and medicine), a situation by the line under it (*walk into a shop* finds Saying hello), and a lesson or a common mistake by the names of its grammar point. One or two letters find only words and grammar. The points come first when the search is the name of one and the closest card only mentions it or is the word for it (« subjonctif », by its tag `grammar`).
 - `SituationSearch` looks for a situation by its name first and then by its line, in English or French. Every telling word typed has to be in the name and line of one language, in any order. English words match in their other forms and spellings, and a French infinitive matches the « vous » form the lines use. Words that say little alone, such as *want* or « chose », are passed over, together with everyday ones such as *friend*, so looking up a word doesn't bring situations that only happen to have it.

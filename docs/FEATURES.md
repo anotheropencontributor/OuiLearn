@@ -97,9 +97,10 @@ Code: `ui/gender`, `core/gender`.
 
 The endings, and practice of the nouns or of the endings themselves: until the learner stops, a round of 20, or endings only. The choice is kept in `GenderSetup` (`gender_practice.xml`). A new learner starts with a round of 20, and someone who practised before 2.0.0 goes on without an end (`GenderPractice.default`).
 
-- The ending on the first page is one with exceptions that at least 50 of the nouns have (`COMMON_ENDINGS`, which `GenderTrainerTest` checks against the decks). Under it are the endings, the exceptions, and the words that change meaning, from `gender.json`.
+- The ending on the first page (`GenderTrainer.endingOfTheDay`) is one that at least 50 of the nouns have (`COMMON_ENDINGS`, which `GenderTrainerTest` checks against the decks), with an exception at the learner's level or the one below (`Level.near`), or two from B1. The levels are those of the exceptions' cards (`TrainerWords.nounLevels`). It shows up to six of those exceptions, and others the next time the ending comes round. Where fewer than seven endings are left, easier exceptions count too. Under it are the endings, the exceptions, and the words that change meaning, from `gender.json`.
 - Exceptions at C1 and C2 carry a `level` in `gender.json`. They stay out of the lesson, the rounds, and an ending's sheet (`GenderFile.withExceptions`) unless `Settings.genderAdvancedExceptions` (key `gender_advanced_exceptions`) is on. The key is stored only once the learner sets it. Until then, `genderAdvancedExceptionsOn` follows the level and is on from C1.
-- `GenderTrainer.round` puts missed words, exceptions, and words that change meaning first. Half of what is left comes from every noun up to one level above the learner's, and the rest from the most frequent nouns.
+- `GenderTrainer.round` puts missed words, exceptions, and words that change meaning first. Half of what is left comes from every noun up to one level above the learner's, and the rest from the most frequent nouns. From B1 it is three in four, from the level below the learner's to the one above, and all but one of the exceptions that weren't missed before are from there too.
+- **Endings only** asks every ending (`GenderTrainer.inOrder`): first those many nouns have, or from B1 those that mislead at the learner's level, and last those without exceptions.
 - After each answer the trainer explains the ending rule, with the ending's `note` where it has one (-eur, where meaning splits the words better than counting does). For a word that changes meaning with its gender, the meaning asked about stands out, and the sentence for the right gender is in bold (`boldPart`). Where l' hides the gender, it shows the word with un or une.
 - **Add this ending to my cards** saves the rule as one of the learner's own cards, with a fixed ID for each ending (`DeckRepository.endingRuleId`), so adding it twice keeps one card. Those cards start with a hyphen (*-ence*). Browse leaves them out unless the **My own cards** filter is on, and word taps never match them.
 - Missed words are kept in `GenderHistory`: the `gender_missed` table, newest last, 200 at most. They go into backups and Android's own backup, and Reset clears them.
@@ -199,7 +200,7 @@ Code: `ui/phrases`, `core/phrases`.
 
 Code: `ui/mistakes`, `core/mistakes`.
 
-Reads `mistakes.json`, shows the explanation and examples, and runs drills: a fixed set for one mistake, or a random mix of 12. `Mistakes.check` checks the answers. Every drill has a `why`, shown after a right answer as well as a wrong one, and `MistakesTest` fails if one is missing.
+Reads `mistakes.json`, shows the explanation and examples, and runs drills: a fixed set for one mistake, or a random mix of 12 from the mistakes at the learner's level and the one below (`Mistakes.toMix`). `Mistakes.check` checks the answers. Every drill has a `why`, shown after a right answer as well as a wrong one, and `MistakesTest` fails if one is missing.
 
 `Mistake.words` and `Mistake.grammarWords` name the cards and grammar words a mistake is about. The mistake's page links to them, and their pages link back.
 
@@ -447,7 +448,7 @@ The tab's first page (`BrowseScreen`) has the way into the search, four counts o
 
 - The counts come from `StatsRepository.wordCounts`, one query. Each opens the word list on the filter in `WordGroup`, and `BrowseSortTest` checks that the list holds as many words as the count.
 - **Still slipping** shows the first of Progress's hardest words: six as buttons on a phone, or eight with their meanings on a wide page.
-- Situations (`SituationsScreen` in `ui/phrasebook`) are grouped into folders (`groups` in `situations.json`, and each situation's `group`), shown collapsed. Each situation lists its entries from their `uses` field, sorted from formal to casual. The drill above the folders asks for a register.
+- Situations (`SituationsScreen` in `ui/phrasebook`) are grouped into folders (`groups` in `situations.json`, and each situation's `group`), shown collapsed. Each situation lists its entries from their `uses` field, sorted from formal to casual. The drill above the folders asks for a register. It picks a situation with at least two expressions at the learner's level or the one below, and a register that one of those has. Opened from a situation, it starts with that one.
 
 #### The word list
 

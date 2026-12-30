@@ -60,6 +60,9 @@ fun Set<EntryType>.idiomsFollowExpressions(): Set<EntryType> =
 @Serializable
 enum class Level { A1, A2, B1, B2, C1, C2 }
 
+/** This level and the one below it: what a learner at this level still gets wrong, without what they have known for years. */
+val Level.near: Set<Level> get() = setOf(this, Level.entries[maxOf(ordinal - 1, 0)])
+
 @Serializable
 enum class Register {
     @SerialName("soutenu") Formal,
@@ -270,6 +273,10 @@ data class Situation(
     fun title(french: Boolean): String = if (french) titleFr ?: title else title
     fun prompt(french: Boolean): String = if (french) promptFr ?: prompt else prompt
 }
+
+/** The situations with [least] of their expressions or more near [level], or all of them when none has. */
+fun Map<Situation, List<Entry>>.near(level: Level, least: Int): Set<Situation> =
+    filterValues { entries -> entries.count { it.level in level.near } >= least }.keys.ifEmpty { keys }
 
 @Serializable
 data class SituationGroup(

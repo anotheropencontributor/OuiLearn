@@ -81,7 +81,12 @@ class TrainerWords internal constructor(
      * and « la moule » are two words, and the decks may teach only one. A card that teaches both, like
      * tour (a turn, a tower), stands for either. The learner's own cards count after the decks' ones.
      */
-    suspend fun nounCards(terms: Collection<String>): Map<Pair<String, NounGender>, String> =
+    suspend fun nounCards(terms: Collection<String>): Map<Pair<String, NounGender>, String> = nouns(terms).mapValues { it.value.id }
+
+    /** The level of the card of each of [terms] as a noun of one gender, see [nounCards]. */
+    suspend fun nounLevels(terms: Collection<String>): Map<Pair<String, NounGender>, Level> = nouns(terms).mapValues { it.value.level }
+
+    private suspend fun nouns(terms: Collection<String>): Map<Pair<String, NounGender>, Entry> =
         withContext(Dispatchers.Default) {
             val cards = terms.distinct().chunked(QUERY_CHUNK)
                 .flatMap { db.entries().withTerms(it) }
@@ -96,13 +101,13 @@ class TrainerWords internal constructor(
                         else -> continue
                     }
                     val noun = card.term to gender
-                    if (noun !in this) put(noun, card.id)
+                    if (noun !in this) put(noun, card)
                 }
                 for (card in cards) {
                     if (card.gender != Gender.Both) continue
                     for (gender in NounGender.entries) {
                         val noun = card.term to gender
-                        if (noun !in this) put(noun, card.id)
+                        if (noun !in this) put(noun, card)
                     }
                 }
             }

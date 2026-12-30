@@ -80,6 +80,12 @@ Your progress stays as it is.
 - On a noun's page and study card, the nouns under **Synonyms** and **Opposites** have their article, on the screen and when read aloud: « un grand » has the opposite « un petit / une petite », where « petit » looked like the adjective. **Nouns with their article** in Settings turns it off here too.
 - With large text on a small phone, a long synonym or opposite gets a little smaller instead of breaking inside a word.
 
+### Practice
+
+- In **Le or la?**, the ending on the first page suits your level, and so do its exceptions. At B2 it is one that still misleads, such as -té with « le comité » and « le traité », and no longer -elle. All the endings are still listed below it.
+- From B1, a round of **Le or la?** has fewer of the easiest nouns, and **Endings only** starts with the endings that mislead most. Nouns you missed still come back first.
+- The mix in **Common mistakes** and the situations in **What would you say?** are now near your level. They used to come from every level. You can still open and practise any of them from its list.
+
 ## 2.2.0 (versionCode 32)
 
 This version adds 370 cards for everyday phrases and words, lets you choose how fast texts are read aloud, and keeps a copy of your progress before a backup is restored. On a computer it moves more smoothly, the arrow keys work on every page, and Windows has a version that brings its own French voice. Your progress stays as it is.

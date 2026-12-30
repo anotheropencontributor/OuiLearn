@@ -1313,7 +1313,7 @@
         <item quantity="one">A mix of %1$d question</item>
         <item quantity="other">A mix of %1$d questions</item>
     </plurals>
-    <string name="mistakes_card_line">From every mistake below. What you miss comes back at the end.</string>
+    <string name="mistakes_card_line">From mistakes near your level. What you miss comes back at the end.</string>
     <string name="mistakes_gender_line">The most common mistake of all</string>
     <string name="mistakes_mix_title">Mixed practice</string>
     <plurals name="mistakes_practise_this">
@@ -1582,6 +1582,7 @@
     <string name="gender_add_rule_to_fsrs">Add this ending to my cards</string>
     <string name="gender_in_fsrs">In my cards</string>
     <string name="gender_sheet_exceptions">Exceptions</string>
+    <string name="gender_some_exceptions">Some exceptions</string>
     <plurals name="gender_sheet_words">
         <item quantity="one">%1$d word ending in -%2$s</item>
         <item quantity="other">%1$d words ending in -%2$s</item>

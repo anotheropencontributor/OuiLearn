@@ -15,6 +15,7 @@ import app.ouilearn.core.answer.AnswerChecker
 import app.ouilearn.core.answer.ReformSpelling
 import app.ouilearn.core.answer.Verdict
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.near
 import app.ouilearn.core.lessons.Practice
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -71,6 +72,9 @@ object Mistakes {
     private val json = Json { ignoreUnknownKeys = true }
 
     fun parse(text: String): MistakeFile = json.decodeFromString(MistakeFile.serializer(), text)
+
+    /** The mistakes a mix for a learner at [level] draws on. */
+    fun toMix(mistakes: List<Mistake>, level: Level): List<Mistake> = mistakes.filter { it.level in level.near }.ifEmpty { mistakes }
 
     /**
      * A typed answer, with accents counted as in study: a missing one is a slip unless [strictAccents],

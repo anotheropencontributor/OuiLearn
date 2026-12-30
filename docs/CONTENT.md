@@ -462,7 +462,7 @@ Endings are matched longest first, on the first word of a noun. In a hyphenated 
 
 Le or la asks the masculine and feminine word cards. It leaves out slang and vulgar words, nouns whose note says the other gender is also accepted (*interview*), nouns for a person listed in `PERSON_NOUNS` (*un serveur*, *une serveuse*), and a masculine noun spelled like an adjective with its own feminine (*un ouvrier*, *une ouvrière*), since that noun names a person of either sex. `THING_NOUNS` in `GenderTrainer` lists the ones that name a thing (*le plan*, *le feu*), which are asked (*le décolleté*, *le sous-entendu*). A feminine noun spelled like an adjective (*la rose*) and a noun spelled like a verb or an adverb (*le dîner*, *le bien*) are asked too, apart from `SKIPPED_NOUNS`: grammar words that are rarely nouns (*le peu*, *le tout*), a literary sense (*la superbe*), and verlan (*la reum*).
 
-The practice rounds draw everyday nouns from the decks, plus about four exceptions and two doubles. The nouns are masculine or feminine words at the learner's levels, without those of the other region. They are the nouns the paragraph above says Le or la asks. Missed words are remembered on the device and come back first in the next round.
+The practice rounds draw everyday nouns from the decks, plus about four exceptions and two doubles. The nouns are masculine or feminine words at the learner's levels, without those of the other region. They are the nouns the paragraph above says Le or la asks. From B1 most of the nouns and exceptions are near the learner's level, by the level of their cards. Missed words are remembered on the device and come back first in the next round.
 
 ### lessons.json
 

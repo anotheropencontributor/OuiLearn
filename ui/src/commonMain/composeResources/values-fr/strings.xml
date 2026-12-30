@@ -1319,7 +1319,7 @@
         <item quantity="many">Un mélange de %1$d questions</item>
         <item quantity="other">Un mélange de %1$d questions</item>
     </plurals>
-    <string name="mistakes_card_line">Sur toutes les erreurs ci-dessous. Ce que vous ratez revient à la fin.</string>
+    <string name="mistakes_card_line">Sur les erreurs proches de votre niveau. Ce que vous ratez revient à la fin.</string>
     <string name="mistakes_gender_line">L’erreur la plus courante de toutes</string>
     <string name="mistakes_mix_title">Entraînement mélangé</string>
     <plurals name="mistakes_practise_this">
@@ -1604,6 +1604,7 @@
     <string name="gender_add_rule_to_fsrs">Ajouter cette règle à mes cartes</string>
     <string name="gender_in_fsrs">Dans mes cartes</string>
     <string name="gender_sheet_exceptions">Exceptions</string>
+    <string name="gender_some_exceptions">Quelques exceptions</string>
     <plurals name="gender_sheet_words">
         <item quantity="one">%1$d mot en -%2$s</item>
         <item quantity="many">%1$d mots en -%2$s</item>

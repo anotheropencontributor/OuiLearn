@@ -109,7 +109,7 @@ internal const val MIX_SIZE = 12
 /** One of a mistake's questions, and the key it is found by. */
 private data class MistakeDrill(val mistake: Mistake, val drill: Drill, val key: String)
 
-/** Drills for one mistake, or a shuffled mix across all of them when [mistakeId] is null. */
+/** Drills for one mistake, or a shuffled mix of those near the learner's level when [mistakeId] is null. */
 @Composable
 fun DrillScreen(mistakeId: String?, onBack: () -> Unit, onOpenMistake: (String) -> Unit) {
     val file = mistakeFile()
@@ -118,8 +118,14 @@ fun DrillScreen(mistakeId: String?, onBack: () -> Unit, onOpenMistake: (String) 
     QuietAfterwards()
     val rounds = rememberRounds()
     val seed by rememberSaveable(rounds.number) { mutableIntStateOf(Random.nextInt()) }
-    val drills = remember(file, rounds.number, seed) {
-        val all = file?.mistakes.orEmpty().filter { mistakeId == null || it.id == mistakeId }.flatMap { m -> m.drills.mapIndexed { i, drill -> MistakeDrill(m, drill, "${m.id}-$i") } }
+    val level = settings?.startLevel
+    val drills = remember(file, level, rounds.number, seed) {
+        val asked = when {
+            file == null || level == null -> emptyList()
+            mistakeId != null -> file.mistakes.filter { it.id == mistakeId }
+            else -> Mistakes.toMix(file.mistakes, level)
+        }
+        val all = asked.flatMap { m -> m.drills.mapIndexed { i, drill -> MistakeDrill(m, drill, "${m.id}-$i") } }
         when {
             rounds.ofMissed -> all.associateBy { it.key }.let { byKey -> rounds.only.mapNotNull(byKey::get) }
             mistakeId != null -> all.shuffled(Random(seed))
@@ -132,7 +138,7 @@ fun DrillScreen(mistakeId: String?, onBack: () -> Unit, onOpenMistake: (String) 
     val taught by produceState<Set<String>?>(null) { value = container.content.lessons().lessons.flatMapTo(HashSet()) { it.mistakes } }
     val title = if (mistakeId == null) stringResource(Res.string.mistakes_mix_title) else file?.mistakes?.firstOrNull { it.id == mistakeId }?.shownTitle().orEmpty()
 
-    ComeInWith(ready = file != null)
+    ComeInWith(ready = file != null && settings != null)
     PageScaffold(
         topBar = {
             val report = held?.value?.current?.let(drills::getOrNull)?.let { (mistake, drill) ->

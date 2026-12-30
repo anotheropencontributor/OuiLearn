@@ -17,6 +17,7 @@ import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
+import app.ouilearn.core.deck.near
 import app.ouilearn.core.gender.GenderQuestion
 import app.ouilearn.core.gender.GenderTrainer
 import app.ouilearn.core.gender.NounGender
@@ -130,9 +131,63 @@ class GenderTrainerTest {
         val count = nouns.groupingBy { noun -> file.byLength.firstOrNull { noun.endsWith(it.ending) }?.ending }.eachCount()
         val rare = GenderTrainer.COMMON_ENDINGS.filter { (count[it] ?: 0) < 50 }
         assertEquals(emptyList(), rare, "too few nouns have these endings")
-        val shown = GenderTrainer.COMMON_ENDINGS.indices.map { GenderTrainer.endingOfTheDay(file, it.toLong())!! }
-        assertEquals(GenderTrainer.COMMON_ENDINGS, shown.map { it.ending })
-        assertTrue(shown.all { it.exceptions.isNotEmpty() })
+    }
+
+    private val levels: Map<Pair<String, NounGender>, Level> = nouns.reversed().associate { (it.term to if (it.gender == Gender.Masculine) m else f) to it.level }
+
+    /** What Le or la shows on the days of a year, as someone at [level] sees it. */
+    private fun year(level: Level, advanced: Boolean = level >= Level.C1) =
+        (20_000L until 20_365L).mapNotNull { GenderTrainer.endingOfTheDay(file.withExceptions(advanced), it, level, levels) }
+
+    @Test
+    fun theEndingOfTheDaySuitsTheLevel() {
+        for (level in Level.entries) {
+            val days = year(level)
+            assertEquals(365, days.size, "$level")
+            assertTrue(days.map { it.rule.ending }.toSet().size >= 7, "$level repeats an ending within a week")
+            for (day in days) {
+                assertTrue(day.rule.ending in GenderTrainer.COMMON_ENDINGS)
+                assertTrue(day.rule.exceptions.size in (if (level >= Level.B1) 2..6 else 1..6), "$level: ${day.rule}")
+                for (x in day.rule.exceptions) assertTrue(levels[x.term to x.gender] in level.near, "$level: ${x.term}")
+            }
+        }
+        val b2 = year(Level.B2).map { it.rule.ending }.toSet()
+        // -elle and -ette look feminine and are, and one exception doesn't change that.
+        assertTrue(listOf("elle", "ette", "ence", "ment", "eau").none { it in b2 }, "$b2")
+        assertTrue(b2.containsAll(listOf("eur", "té", "age", "on")), "$b2")
+        assertTrue(year(Level.A1).map { it.rule.ending }.toSet().containsAll(listOf("ion", "age", "eau")))
+    }
+
+    @Test
+    fun anEndingWithManyExceptionsShowsThemInTurn() {
+        val days = year(Level.B2).filter { it.rule.ending == "eur" }
+        val eur = file.endings.first { it.ending == "eur" }
+        assertTrue(days.none { it.all })
+        assertEquals(eur.exceptions.filter { levels[it.term to it.gender] in Level.B2.near }.toSet(), days.flatMap { it.rule.exceptions }.toSet())
+        assertTrue(year(Level.B1).any { it.all })
+    }
+
+    /** A C2 learner who turned off the C1 and C2 exceptions still gets another ending each day of a week. */
+    @Test
+    fun withoutTheRarerExceptionsEasierOnesFillTheWeek() {
+        val days = year(Level.C2, advanced = false)
+        assertTrue(days.map { it.rule.ending }.toSet().size >= 7)
+        assertTrue(days.flatMap { it.rule.exceptions }.none { it.advanced })
+        assertNull(GenderTrainer.endingOfTheDay(file, 1, Level.B2, emptyMap()))
+    }
+
+    @Test
+    fun endingsOnlyStartsWithThoseThatMislead() {
+        for (level in Level.entries) {
+            val order = GenderTrainer.inOrder(file, level, levels, Random(3))
+            assertEquals(file.endings.map { it.ending }.toSet(), order.map { it.ending }.toSet())
+            assertEquals(file.endings.size, order.size)
+        }
+        val b2 = GenderTrainer.inOrder(file, Level.B2, levels, Random(3)).map { it.ending }
+        val misleading = year(Level.B2).map { it.rule.ending }.toSet()
+        assertEquals(misleading, b2.take(misleading.size).toSet())
+        assertTrue(b2.indexOf("elle") < b2.indexOf("esse"), "$b2")
+        assertEquals(GenderTrainer.COMMON_ENDINGS.toSet(), GenderTrainer.inOrder(file, Level.A1, levels, Random(3)).take(GenderTrainer.COMMON_ENDINGS.size).map { it.ending }.toSet())
     }
 
     @Test
@@ -258,8 +313,31 @@ class GenderTrainerTest {
         fun index(q: GenderQuestion) = q.id.removePrefix("w").toIntOrNull()
         val narrow = GenderTrainer.round(file, pool, emptySet(), 20, Random(2)).mapNotNull(::index)
         assertTrue(narrow.all { it <= 200 }, "without a level, only the most frequent words: $narrow")
-        val wide = GenderTrainer.round(file, pool, emptySet(), 20, Random(2), upTo = Level.B1).mapNotNull(::index)
+        val wide = GenderTrainer.round(file, pool, emptySet(), 20, Random(2), level = Level.A2).mapNotNull(::index)
         assertTrue(wide.any { it > 200 }, "with a level, less common words too: $wide")
-        assertTrue(wide.all { it <= 2000 }, "but none above the level: $wide")
+        assertTrue(wide.all { it <= 2000 }, "but none above the next level: $wide")
+    }
+
+    @Test
+    fun fromB1ARoundAsksFewEasyNouns() {
+        val pool = nouns.map { GenderQuestion(it.id, it.term, if (it.gender == Gender.Masculine) m else f, "", level = it.level) }
+        for (level in Level.entries) repeat(20) { seed ->
+            val round = GenderTrainer.round(file.withExceptions(level >= Level.C1), pool.filter { it.level <= level }, emptySet(), 20, Random(seed), level = level, levels = levels)
+            assertEquals(20, round.size, "$level")
+            val reach = (if (level >= Level.B1) level.near.min() else Level.A1)..Level.entries[minOf(level.ordinal + 1, 5)]
+            val words = round.filter { it.kind == GenderQuestion.Kind.Word }
+            if (level >= Level.B1) assertTrue(words.count { it.level !in reach } <= 4, "$level: $words")
+            val exceptions = round.filter { it.kind == GenderQuestion.Kind.Exception }
+            assertEquals(4, exceptions.size)
+            assertTrue(exceptions.count { levels.getValue(it.term to it.gender) !in reach } <= 1, "$level: $exceptions")
+        }
+    }
+
+    @Test
+    fun aMissedEasyNounComesBackAtAnyLevel() {
+        val pool = nouns.map { GenderQuestion(it.id, it.term, if (it.gender == Gender.Masculine) m else f, "", level = it.level) }
+        val easy = pool.first { it.level == Level.A1 && GenderTrainer.hint(file, it.term, it.gender)?.follows == true }.id
+        val round = GenderTrainer.round(file, pool, setOf(easy, "x:main"), 20, Random(5), level = Level.C1, levels = levels).map { it.id }
+        assertTrue(easy in round && "x:main" in round, "$round")
     }
 }

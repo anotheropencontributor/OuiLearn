@@ -33,6 +33,7 @@ import app.ouilearn.core.deck.NounsWithoutUn
 import app.ouilearn.core.deck.PartOfSpeech
 import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.core.deck.Region
+import app.ouilearn.core.deck.near
 import app.ouilearn.core.deck.otherForms
 import app.ouilearn.core.english.EnglishSpelling
 import app.ouilearn.core.english.EnglishVariant
@@ -1355,6 +1356,17 @@ class BundledDeckTest {
         situations.forEach { s ->
             assertTrue(!s.titleFr.isNullOrBlank() && !s.promptFr.isNullOrBlank(), "Situation ${s.id} has no French title or prompt")
         }
+    }
+
+    /** **What would you say?** asks about these, so each level needs enough for a different one each time. */
+    @Test
+    fun everyLevelHasSituationsNearIt() {
+        val pool = situations.associateWith { s -> written.filter { s.id in it.uses } }
+        for (level in Level.entries) assertTrue(pool.near(level, least = 2).size >= 10, "$level: ${pool.near(level, least = 2).map { it.id }}")
+        assertTrue(pool.near(Level.C1, least = 2).none { it.id == "greet" || it.id == "goodbye" })
+        assertTrue(pool.near(Level.A1, least = 2).none { it.id == "concede" })
+        val greetings = pool.filterKeys { it.id == "greet" }
+        assertTrue(greetings.near(Level.C2, least = 2) == greetings.keys)
     }
 
     @Test

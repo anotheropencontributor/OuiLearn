@@ -70,6 +70,7 @@ import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.gender.DayEnding
 import app.ouilearn.core.gender.EndingRule
 import app.ouilearn.core.gender.GenderFile
 import app.ouilearn.core.gender.GenderQuestion
@@ -153,6 +154,7 @@ import app.ouilearn.ui.res.gender_mode_round_help
 import app.ouilearn.ui.res.gender_mode_title
 import app.ouilearn.ui.res.gender_sheet_exceptions
 import app.ouilearn.ui.res.gender_sheet_words
+import app.ouilearn.ui.res.gender_some_exceptions
 import app.ouilearn.ui.res.gender_title
 import app.ouilearn.ui.res.gender_usually
 import app.ouilearn.ui.res.gender_verb_compounds
@@ -219,6 +221,18 @@ internal fun lessonNounCards(file: GenderFile?, inQueue: Set<String>): Map<Pair<
     return cards
 }
 
+/** The level of each exception's card, or null until the decks are read. */
+@Composable
+internal fun exceptionLevels(file: GenderFile?): Map<Pair<String, NounGender>, Level>? {
+    val container = appContainer()
+    val levels by produceState<Map<Pair<String, NounGender>, Level>?>(null, file) {
+        if (file == null) return@produceState
+        container.deckReady.first { it }
+        value = container.deck.trainers.nounLevels(file.endings.flatMap { rule -> rule.exceptions.map { it.term } })
+    }
+    return levels
+}
+
 /** Makes a card of the learner's own for a noun the decks don't have. [meaning] is in English, like every card's. */
 internal suspend fun addExceptionToFsrs(container: AppServices, term: String, gender: NounGender, meaning: String): String {
     val entry = Entry(
@@ -266,6 +280,7 @@ fun GenderScreen(
         }
     }
     val nounCards = lessonNounCards(bundled, inQueue)
+    val levels = exceptionLevels(bundled)
     val chosen by container.genderSetup.practice.collectAsStateWithLifecycle()
     val totals by container.activityProgress.totals.collectAsStateWithLifecycle()
     val practised = chosen != null || totals.genderRight > 0
@@ -328,11 +343,14 @@ fun GenderScreen(
                 },
                 worth = {
                     val today = studyToday()
-                    val rule = remember(file, today) { file?.let { GenderTrainer.endingOfTheDay(it, today) } }
-                    if (rule != null) {
+                    val ending = remember(file, levels, s.startLevel, today) {
+                        if (file == null || levels == null) null else GenderTrainer.endingOfTheDay(file, today, s.startLevel, levels)
+                    }
+                    if (ending != null) {
+                        val rule = ending.rule
                         TrainerHeading(stringResource(Res.string.gender_ending_today), stringResource(Res.string.gender_ending_words)) { browsingEnding = rule.ending }
-                        EndingPanel(rule, s)
-                    } else if (file == null) {
+                        EndingPanel(ending, s)
+                    } else if (file == null || levels == null) {
                         TrainerHeading(stringResource(Res.string.gender_ending_today), stringResource(Res.string.gender_ending_words), waiting = true)
                         NotePanelToCome(ENDING_HEIGHT)
                     }
@@ -402,9 +420,10 @@ private fun practiceHelp(practice: GenderPractice) = stringResource(
 /** About how high the panel of an ending is. */
 private val ENDING_HEIGHT = 152.dp
 
-/** One ending with its nouns and its exceptions. The speaker reads them all. */
+/** One ending with its nouns and exceptions near the learner's level. The speaker reads them all. */
 @Composable
-private fun EndingPanel(rule: EndingRule, settings: Settings) {
+private fun EndingPanel(ending: DayEnding, settings: Settings) {
+    val rule = ending.rule
     val container = appContainer()
     val examples = rule.examples.map { GenderTrainer.withArticle(it, rule.gender) }
     val exceptions = rule.exceptions.map { GenderTrainer.withArticle(it.term, it.gender) }
@@ -430,7 +449,11 @@ private fun EndingPanel(rule: EndingRule, settings: Settings) {
         onListen = { container.speaker.speak((examples + exceptions).joinToString(". "), settings) },
     ) {
         FrenchText(examples.joinToString(", "), style, answered = true)
-        Text(stringResource(Res.string.gender_sheet_exceptions), color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = Spacing.s))
+        Text(
+            stringResource(if (ending.all) Res.string.gender_sheet_exceptions else Res.string.gender_some_exceptions),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = Spacing.s),
+        )
         FrenchText(exceptions.joinToString(", "), style.copy(color = MaterialTheme.colorScheme.primary), answered = true)
     }
 }

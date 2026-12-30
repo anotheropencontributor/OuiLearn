@@ -468,6 +468,7 @@ class DeckRepositoryTest {
         assertEquals("the deck's card comes before the learner's own", "voile-f", cards["voile" to NounGender.Feminine])
         assertEquals("voile-m", cards["voile" to NounGender.Masculine])
         assertEquals(emptySet<String>(), cards.keys.map { it.first }.filter { it == "foutoir" || it == "maison" }.toSet())
+        assertEquals(mapOf(("voile" to NounGender.Feminine) to Level.B1, ("voile" to NounGender.Masculine) to Level.B1), deck.trainers.nounLevels(listOf("voile", "foutoir")))
     }
 
     /** What the brackets of a meaning say tells two words with the same English apart, and the typed word's own card counts too. */

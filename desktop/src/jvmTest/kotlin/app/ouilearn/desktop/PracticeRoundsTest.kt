@@ -45,6 +45,7 @@ import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.data.ActivityKind
 import app.ouilearn.data.Choosing
 import app.ouilearn.data.LastActivity
+import app.ouilearn.data.StudyDay
 import app.ouilearn.data.Trainer
 import app.ouilearn.ui.conjugation.ConjugationScreen
 import app.ouilearn.ui.entry.ReportButton
@@ -605,6 +606,35 @@ class PracticeRoundsTest : RoundTests() {
         val irregular = runBlocking { container.deck.trainers.conjugationVerbs(container.settings.current()) }
             .filter { it.level == Level.B1 && FrenchConjugator.isIrregular(it.infinitive) }.map { plain(it.infinitive) }
         assertTrue(texts().any { it in irregular }, "${texts()}")
+    }
+
+    /** -elle is news at A1 and not at B2, so what stands under the ending is near the learner's level. */
+    @Test
+    fun theEndingShownFollowsTheLevel() = play({ GenderScreen(onBack = {}, onPractise = { _, _ -> }) }) {
+        val bundled = runBlocking { container.content.genderFile() }
+        val levels = runBlocking { container.deck.trainers.nounLevels(bundled.endings.flatMap { rule -> rule.exceptions.map { it.term } }) }
+        for (level in listOf(Level.A1, Level.B2, Level.C1)) {
+            runBlocking { container.settings.update { it.copy(startLevel = level) } }
+            leaveAndComeBack()
+            fun expected() = GenderTrainer.endingOfTheDay(
+                bundled.withExceptions(advanced = level >= Level.C1), StudyDay(runBlocking { container.settings.current() }.dayStartHour).dayNumber(System.currentTimeMillis()), level, levels,
+            )!!
+            waitUntil(timeoutMillis = 60_000) {
+                val ending = expected()
+                val listed = plain(ending.rule.exceptions.joinToString(", ") { GenderTrainer.withArticle(it.term, it.gender) })
+                texts().any { it == listed } && shows(if (ending.all) "Exceptions" else "Some exceptions")
+            }
+        }
+    }
+
+    @Test
+    fun aMixAsksAboutMistakesNearTheLevel() {
+        runBlocking { container.settings.update { it.copy(startLevel = Level.C1) } }
+        val near = runBlocking { container.content.mistakes().mistakes }.filter { it.level in setOf(Level.B2, Level.C1) }.flatMap { it.drills }.map { plain(it.prompt) }.toSet()
+        play({ DrillScreen(null, onBack = {}, onOpenMistake = {}) }) {
+            waitUntil(timeoutMillis = 60_000) { shows("1 of 12") }
+            assertTrue(texts().any { it in near }, "${texts()}")
+        }
     }
 
     private fun pastThePresent(page: @Composable () -> Unit, test: DesktopComposeUiTest.() -> Unit) {

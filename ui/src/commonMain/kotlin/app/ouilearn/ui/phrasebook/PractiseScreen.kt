@@ -45,6 +45,7 @@ import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.Register
 import app.ouilearn.core.deck.Situation
+import app.ouilearn.core.deck.near
 import app.ouilearn.data.ActivityProgress
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
@@ -129,6 +130,9 @@ class PractiseViewModel(
     private val _state = MutableStateFlow<Drill?>(null)
     val state: StateFlow<Drill?> = _state.asStateFlow()
     private var pool: Map<Situation, List<Entry>> = emptyMap()
+
+    /** Those of [pool] a next situation comes from. */
+    private var suited: Set<Situation> = emptySet()
     private var settings = Settings()
 
     init {
@@ -140,6 +144,7 @@ class PractiseViewModel(
             pool = content.situations()
                 .associateWith { s -> entries.filter { s.id in it.uses } }
                 .filterValues { it.size >= LEAST }
+            suited = pool.near(settings.startLevel, LEAST)
             ask(pool.entries.firstOrNull { it.key.id == first } ?: return@launch next())
         }
     }
@@ -147,12 +152,15 @@ class PractiseViewModel(
     fun next() {
         // A different situation each time, when there is more than one.
         val previous = _state.value?.situation
-        ask(pool.entries.filter { it.key != previous }.randomOrNull() ?: pool.entries.randomOrNull() ?: return)
+        val near = pool.entries.filter { it.key in suited }
+        ask(near.filter { it.key != previous }.randomOrNull() ?: near.randomOrNull() ?: return)
     }
 
     private fun ask(asked: Map.Entry<Situation, List<Entry>>) {
         val (situation, entries) = asked
-        val registers = entries.map { it.register }.distinct()
+        // A register whose only expressions are far from the learner's level would ask for one they can't know.
+        val near = settings.startLevel.near
+        val registers = entries.filter { it.level in near }.ifEmpty { entries }.map { it.register }.distinct()
         val register = registers.random()
         _state.value = Drill(
             situation = situation,

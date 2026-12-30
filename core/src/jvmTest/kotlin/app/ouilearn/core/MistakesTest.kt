@@ -12,6 +12,8 @@
 package app.ouilearn.core
 
 import app.ouilearn.core.deck.DeckParser
+import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.near
 import app.ouilearn.core.mistakes.Drill
 import app.ouilearn.core.mistakes.DrillResult
 import app.ouilearn.core.mistakes.Mistakes
@@ -30,6 +32,17 @@ class MistakesTest {
     private val data = Mistakes.parse(file.readText())
 
     private fun bundled(name: String): String = File(file.parentFile, name).readText()
+
+    @Test
+    fun aMixKeepsNearTheLevel() {
+        for (level in Level.entries) {
+            val mixed = Mistakes.toMix(data.mistakes, level)
+            assertTrue(mixed.all { it.level in level.near })
+            assertTrue(mixed.sumOf { it.drills.size } >= 36, "$level has too few questions for a few mixes")
+        }
+        val easy = data.mistakes.filter { it.level == Level.A1 }
+        assertEquals(easy, Mistakes.toMix(easy, Level.C2))
+    }
 
     @Test
     fun bundledMistakesAreWellFormed() {

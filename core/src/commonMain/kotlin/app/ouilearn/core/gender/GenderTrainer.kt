@@ -18,6 +18,7 @@ import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.Register
+import app.ouilearn.core.deck.near
 import kotlin.random.Random
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -102,6 +103,9 @@ data class GenderQuestion(
 /** What an ending says about a word: the rule, and whether this word follows it or breaks it. */
 data class Hint(val rule: EndingRule, val follows: Boolean)
 
+/** The ending a page shows for a day, with the exceptions that suit the learner. [all] is false when the ending has others. */
+data class DayEnding(val rule: EndingRule, val all: Boolean)
+
 object GenderTrainer {
     private val json = Json { ignoreUnknownKeys = true }
 
@@ -123,11 +127,56 @@ object GenderTrainer {
         return Hint(rule, follows = rule.gender == gender)
     }
 
-    /** The ending of [day], with exceptions to learn. */
-    fun endingOfTheDay(file: GenderFile, day: Long): EndingRule? {
-        val shown = COMMON_ENDINGS.mapNotNull { ending -> file.endings.firstOrNull { it.ending == ending && it.exceptions.isNotEmpty() } }
-        return if (shown.isEmpty()) null else shown[day.mod(shown.size)]
+    /**
+     * The ending of [day] for a learner at [level], with a few exceptions near it. [levels] has the level of each
+     * exception's card. An ending with many of them shows others each time it comes round.
+     */
+    fun endingOfTheDay(file: GenderFile, day: Long, level: Level, levels: Map<Pair<String, NounGender>, Level>): DayEnding? {
+        val shown = misleading(file, level, levels)
+        if (shown.isEmpty()) return null
+        val (rule, near) = shown[day.mod(shown.size)]
+        val from = day.floorDiv(shown.size) * EXCEPTIONS_A_DAY
+        val some = if (near.size <= EXCEPTIONS_A_DAY) near else List(EXCEPTIONS_A_DAY) { near[(from + it).mod(near.size)] }
+        return DayEnding(rule.copy(exceptions = some), all = some.size == rule.exceptions.size)
     }
+
+    /**
+     * The common endings worth a look at [level], each with its exceptions near that level, the hardest first. From
+     * B1 one exception isn't enough: -elle is feminine to anyone there, le violoncelle or not. Easier exceptions
+     * count too where the endings wouldn't last a week, as when a C2 learner has turned off the C1 and C2 ones.
+     */
+    private fun misleading(file: GenderFile, level: Level, levels: Map<Pair<String, NounGender>, Level>): List<Pair<EndingRule, List<RuleBreaker>>> {
+        val fewest = if (level >= Level.B1) 2 else 1
+        val common = COMMON_ENDINGS.mapNotNull { ending -> file.endings.firstOrNull { it.ending == ending } }
+        var lowest = level.near.min()
+        while (true) {
+            val shown = common.mapNotNull { rule ->
+                val near = rule.exceptions.mapNotNull { x -> levels[x.term to x.gender]?.takeIf { it in lowest..level }?.let { x to it } }
+                    .sortedByDescending { it.second }.map { it.first }
+                if (near.size >= fewest) rule to near else null
+            }
+            if (shown.size >= A_WEEK || lowest == Level.A1) return shown
+            lowest = Level.entries[lowest.ordinal - 1]
+        }
+    }
+
+    /**
+     * Every ending in the order **Endings only** asks them: for a beginner those many nouns have, and from B1 those
+     * that mislead at [level], then the others with exceptions, and last those that can always be trusted.
+     */
+    fun inOrder(file: GenderFile, level: Level, levels: Map<Pair<String, NounGender>, Level>, random: Random): List<EndingRule> {
+        val first = if (level >= Level.B1) misleading(file, level, levels).mapTo(HashSet()) { it.first.ending } else COMMON_ENDINGS.toSet()
+        return file.endings.shuffled(random).sortedBy { rule ->
+            when {
+                rule.ending in first -> 0
+                level < Level.B1 || rule.exceptions.isNotEmpty() -> 1
+                else -> 2
+            }
+        }
+    }
+
+    private const val EXCEPTIONS_A_DAY = 6
+    private const val A_WEEK = 7
 
     /** The endings with exceptions that at least 50 nouns in the decks have, those with the most first. */
     internal val COMMON_ENDINGS = listOf(
@@ -267,8 +316,10 @@ object GenderTrainer {
      * words that change meaning with gender, and the rest everyday nouns from [pool], which is
      * expected in frequency order. Anything in [missed] comes back first.
      *
-     * With [upTo], half of the everyday nouns come from anywhere up to that level instead of the most
-     * frequent few hundred, so a learner past the basics meets the less common nouns they get wrong.
+     * With a [level], half of the everyday nouns come from anywhere up to the level above it instead of the
+     * most frequent few hundred. From B1 it is three in four, and none of those is easier than the level below,
+     * so a learner past the basics meets the nouns they get wrong. All but one of the exceptions are from the
+     * same levels, by [levels], which has the level of each exception's card.
      */
     fun round(
         file: GenderFile,
@@ -277,7 +328,8 @@ object GenderTrainer {
         size: Int,
         random: Random,
         english: Boolean = true,
-        upTo: Level? = null,
+        level: Level? = null,
+        levels: Map<Pair<String, NounGender>, Level> = emptyMap(),
     ): List<GenderQuestion> {
         val specials = specials(file, english)
         val exceptions = specials.filter { it.kind == GenderQuestion.Kind.Exception }
@@ -286,6 +338,8 @@ object GenderTrainer {
         fun add(items: List<GenderQuestion>, limit: Int) = items.filter { it.id !in picked }.take(limit.coerceAtLeast(0)).forEach { picked[it.id] = it }
 
         add(exceptions.filter { it.id in missed }.shuffled(random), size / 5)
+        val reach = level?.let { (if (it >= Level.B1) it.near.min() else Level.A1)..Level.entries[minOf(it.ordinal + 1, Level.entries.lastIndex)] }
+        if (reach != null) add(exceptions.filter { levels[it.term to it.gender]?.let(reach::contains) == true }.shuffled(random), size / 5 - picked.size - 1)
         add(exceptions.shuffled(random), size / 5 - picked.size)
         // « la mort » is an exception and changes meaning with its gender: once in a round is enough.
         val other = doubles.filter { d -> picked.values.none { it.term == d.term } }
@@ -298,10 +352,10 @@ object GenderTrainer {
         val words = pool.filter { it.term.lowercase() !in skip }.distinctBy { it.term.lowercase() }
         add(words.filter { it.id in missed }.shuffled(random), (size - picked.size) / 2)
 
-        // Then, with a level, half of what's left from every noun up to it.
-        if (upTo != null) {
-            val wider = words.filter { it.level <= upTo && it.id !in picked }.shuffled(random)
-            add(wider, (size - picked.size) / 2)
+        // Then, with a level, much of what's left from every noun near it.
+        if (reach != null) {
+            val left = size - picked.size
+            add(words.filter { it.level in reach }.shuffled(random), if (reach.start == Level.A1) left / 2 else left * 3 / 4)
         }
 
         // Then draw from the most frequent part of the pool, widening it as it runs out.

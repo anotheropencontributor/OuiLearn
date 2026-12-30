@@ -12,6 +12,7 @@ To report a mistake without fixing it yourself, see [Card corrections](../CONTRI
 | A topic | `tools/topics/` | [topics.json](#topicsjson) |
 | A lesson or a grammar point | `tools/lessons/` | [lessons.json](#lessonsjson), [points.json](#pointsjson) |
 | A reading text | `tools/reading/` | [reading.json](#readingjson) |
+| A text about culture, a joke, or a tongue twister | `tools/reading/culture.py`, `tools/reading/jokes.py` | [Culture](#culture) |
 | A common mistake, a gender ending, a small word, or a line on two words often mixed up | The deck file | [mistakes.json](#mistakesjson), [gender.json](#genderjson), [grammar.json](#grammarjson), [differences.json](#differencesjson) |
 | A sentence under the word on the front of a card | `tools/card_fronts.tsv` | [Format](#format) |
 | What a tap on a word opens | `tools/forms_kept.tsv`, `tools/build_forms.py`, `TapExceptions.kt` | [forms.json](#formsjson) |
@@ -565,6 +566,7 @@ Built by `build_reading.py` from the files in `tools/reading/`:
 - `retold.py`, `retold_more.py`, and `retold_women.py`: retellings in simple French, written for OuiLearn after public-domain stories.
 - `written.py`: everyday texts written for OuiLearn (notes, messages, small ads, menus, notices, conversations, letters, and short accounts), credited to OuiLearn.
 - `written_more.py`: more texts written for OuiLearn, credited the same way: short stories at A1 and A2, and today's French from B2 to C2 (emails, articles, a review, an opinion piece, an interview, a podcast, a story, and an essay).
+- `culture.py`: short texts about life in France and Québec and what people there grew up with, credited to OuiLearn (see [Culture](#culture)).
 - `authors.py`: the one sentence on an author's record that ends the note of each of their texts (see the end of this section).
 - `glossary_cards.py`: the card a glossary word opens, by text, where the app can't tell it from the meanings (see the glossary below).
 - `glossary_forms.py`: how a text writes a glossary entry that the app can't find by its term, such as an expression with a conjugated verb.
@@ -575,13 +577,14 @@ Each text has these fields:
 - `kind`: `original`, `retold`, or `written`
 - `author`, `work`, and `year`
 - `form`: fable, tale, story, novel, poem, song, play, letter, speech, essay, law, press (articles, reviews, opinion, interviews, and podcasts), or everyday
-- `theme`: `literature`, `ideas`, `rights`, or `everyday`
+- `theme`: `literature`, `ideas`, `rights`, `everyday`, or `culture`
+- for a text about culture, `culture` (`life` or `classics`) and `hook`, the line in English on its card
 - an optional `region`: `fr` or `qc`. The library files texts without one under France.
 - `licence`, left out for the public domain
 - an optional `note`
 - `paragraphs` and a `glossary`
 - `lessons` that practise what the text uses, and `topics` (Arts and culture by default). `tools/reading/topics.py` gives most texts their topics, and a topic's page leads to its texts. List a topic only when the text uses a good number of its words or is about it.
-- `questions`
+- `questions`, which a text about culture can leave out
 
 The library filters on kind, form, theme, region, and length, and searches the titles and the author. Its sort by author reads the last name from `author`, after a title such as *Madame* or *Comtesse de*. Some authors need to be listed in `ReadingLibrary` (`SURNAMES`, `NOT_A_PERSON`): one whose last name is several words (*Leprince de Beaumont*), one who is known by a whole name (*Marie de France*), or one that is not a person (*République française*). A pen name is credited with the real name in brackets after it, *Fadette (Henriette Dessaulles)*, and sorts by the pen name.
 
@@ -617,6 +620,18 @@ A card named with its article is that noun only: *le bien*, wealth, in *La Princ
 The build adds it to the glossary item as `card`. It refuses a term the text's glossary doesn't have, or a card no deck has. `GlossaryCardsTest` checks that the cards exist, and `WordMarksTest` checks that no glossary word keeps the text's meaning where its card means the same.
 
 Comprehension questions sit with each text under `questions` (for the first texts, in `tools/reading/questions.py`, by ID). Each has `question` in French and `question_en`, three `choices`, the `answer`, and a `why` that quotes or points to the line that answers it. A short text has two or three. A long read has up to two a page, each with the `page` (counted from 0) it is asked after. From A1 to B1 the questions use *est-ce que* and the text's own words. One wrong choice is about as long as the right one and comes from the text, so that nobody can answer by length alone. `ReadingTest` and `LessonsTest` fail if the right answer is the longest too often. The build checks the choices and the pages.
+
+#### Culture
+
+**Culture**, in Reading, has the texts of `tools/reading/culture.py`, two from `written.py`, and the jokes of `tools/reading/jokes.py`. They are for people who want something fun to read, so they teach through what happens in them.
+
+- A text tells one small scene or story with people in it, in about 100 to 250 words, and ends on something to smile at. It runs from A1 to B2. The facts go in the `note`, and each is looked up before it is written.
+- `life` is what people do, eat, and celebrate. `classics` is the books, films, songs, and programmes they grew up with. Each has texts from France and from Québec.
+- The people in a text are themselves, not examples of the French or of Quebecers. A habit is what many people do, and the text or its note says so when others don't.
+- A song, a film, or a book that is still protected is told about in our own words, without its lines.
+- The `hook` says in English what the text is about, without giving its end away.
+
+`jokes.json` is built by `build_jokes.py`. A joke has `ask`, `answer`, their English, and `why`, which says what makes it funny, mostly a word heard two ways. A tongue twister has only the line and its English. Leave out jokes about a people, a region, a body, or a religion, and those that need more than a sentence to explain. A learner gets the jokes up to their level, and at A1 those of A2 too.
 
 The texts of a level ship as a path through it, and the library's suggested order follows it. Texts written or retold for learners come first, then the originals, each group shortest first, and long reads last.
 

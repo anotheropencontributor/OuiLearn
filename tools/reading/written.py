@@ -152,7 +152,9 @@ WRITTEN = [
         work="Textes de tous les jours",
         year=2026,
         form="everyday",
-        theme="everyday",
+        theme="culture",
+        culture="life",
+        hook="Soup, ham, pancakes, and maple syrup on all of it",
         region="qc",
         paragraphs=[
             ("Samedi dernier, je suis allée à la cabane à sucre avec mes collègues. C'est une tradition au Québec, au printemps, quand on récolte la sève des érables.",
@@ -258,7 +260,9 @@ WRITTEN = [
         work="Textes de tous les jours",
         year=2026,
         form="everyday",
-        theme="everyday",
+        theme="culture",
+        culture="life",
+        hook="The day when half the street changes homes",
         region="qc",
         paragraphs=[
             ("Au Québec, le 1er juillet, ce n'est pas seulement la fête du Canada. C'est aussi le jour où des centaines de milliers de personnes déménagent en même temps, parce que la plupart des baux se terminent le 30 juin.",

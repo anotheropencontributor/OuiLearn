@@ -14,6 +14,7 @@ abandonner
 abandonné	lx-abandonner-verb lx-abandonne-adj
 abandonnée	lx-abandonner-verb lx-abandonne-adj
 abattre	
+abattu	lx-abattre-verb lx-abattu-adj
 abattue	lx-abattre-verb lx-abattu-adj
 able	
 abonde	lx-abonder-verb
@@ -73,6 +74,7 @@ accordent	lx-accorder-verb
 accorder	
 accordez	lx-accorder-verb
 accords	lx-accord-noun
+accordéon	
 accourant	lx-accourir-verb
 accourir	
 accourt	lx-accourir-verb
@@ -137,6 +139,8 @@ adaptant	lx-adapter-verb
 adapter	
 adaptées	lx-adapter-verb
 addition	
+additionnant	lx-additionner-verb
+additionner	
 adieu	
 adjectif	
 adjectifs	lx-adjectif-noun
@@ -293,6 +297,7 @@ ajouter
 ajouté	lx-ajouter-verb
 albanie	
 albatros	
+albums	lx-album-noun
 alcool	
 alignaient	lx-aligner-verb
 aligner	
@@ -303,6 +308,7 @@ allait	lx-aller-verb
 allant	lx-aller-verb lx-allant-adj lx-allant-noun
 allemagne	
 allemand	
+allemands	lx-allemand-adj
 aller	lx-aller-verb lx-aller-noun
 aller-retour	
 allergique	
@@ -403,6 +409,7 @@ animatrice	lx-animateur-noun
 animaux	lx-animal-noun
 animé	lx-anime-adj lx-animer-verb
 animée	lx-anime-adj lx-animer-verb
+animés	lx-anime-adj lx-animer-verb
 annexe	lx-annexe-adj lx-annexe-noun lx-annexer-verb
 anniversaire	
 annonce	lx-annoncer-verb lx-annonce-noun
@@ -463,6 +470,7 @@ appelant	lx-appeler-verb lx-appelant-noun
 appeler	
 appelez	lx-appeler-verb
 appelle	lx-appeler-verb
+appellent	lx-appeler-verb
 appellerai	lx-appeler-verb
 appellerons	lx-appeler-verb
 appelles	lx-appeler-verb
@@ -525,6 +533,8 @@ appétit
 après	* lx-apres-adv
 après-midi	
 aptitude	
+apéritif	
+apéro	
 aquarium	
 arabe	
 arabes	lx-arabe-noun
@@ -610,6 +620,7 @@ arrête	lx-arreter-verb
 arrêtent	lx-arreter-verb
 arrêter	
 arrêtera	lx-arreter-verb
+arrêterait	lx-arreter-verb
 arrêtez	lx-arreter-verb
 arrêté	lx-arreter-verb lx-arrete-adj
 arrêtée	lx-arreter-verb lx-arrete-adj
@@ -625,6 +636,7 @@ artificiellement
 artificiels	lx-artificiel-adj
 artisans	lx-artisan-noun
 artiste	
+aréna	
 as	lx-avoir-verb lx-as-noun
 ascenseur	
 ascenseurs	lx-ascenseur-noun
@@ -717,6 +729,8 @@ attente	lx-attente-noun lx-attenter-verb
 attentif	
 attention	
 attentive	lx-attentif-adj
+atterrir	
+atterrit	lx-atterrir-verb
 atterrés	lx-atterrer-verb
 attestation	
 attira	lx-attirer-verb
@@ -731,6 +745,7 @@ attractive	lx-attractif-adj
 attraits	lx-attrait-noun
 attrape	lx-attraper-verb lx-attrape-noun
 attraper	
+attrapé	lx-attraper-verb
 attribuent	lx-attribuer-verb
 attribuer	
 attrister	
@@ -823,6 +838,8 @@ avertissements	lx-avertissement-noun
 aveuglant	lx-aveuglant-adj lx-aveugler-verb
 aveugles	lx-aveugle-adj lx-aveugler-verb
 avez	lx-avoir-verb
+aviateur	
+aviateurs	lx-aviateur-noun
 aviez	lx-avoir-verb
 avion	
 avions	lx-avoir-verb lx-avion-noun
@@ -853,6 +870,7 @@ aïe
 babines	
 baby	
 bac	
+baccalauréat	
 bagage	
 bagages	lx-bagage-noun
 bagne	
@@ -860,6 +878,7 @@ bagnole
 bague	lx-bague-noun lx-baguer-verb
 baguette	
 bahamas	
+baie	lx-baie-noun lx-bai-adj
 baignant	lx-baigner-verb
 baigner	
 baigné	lx-baigner-verb
@@ -896,6 +915,7 @@ banana	lx-bananer-verb
 bananes	lx-banane-noun lx-bananer-verb
 banc	
 bancs	lx-banc-noun
+bande	lx-bande-noun lx-bander-verb
 bangladesh	
 banque	lx-banque-noun lx-banquer-verb
 banquet	
@@ -956,6 +976,7 @@ belize
 belle	lx-beau-adj
 belle-mère	
 belles	lx-beau-adj lx-belle-noun
+belles-sœurs	tp-belle-soeur
 berce	lx-bercer-verb
 bercer	
 berge	
@@ -1004,6 +1025,7 @@ biscuit
 biscuits	lx-biscuit-noun
 bise	
 bises	lx-bise-noun lx-bis-adj
+bison	
 bisous	lx-bisou-noun
 bit	
 bite	lx-bite-noun lx-biter-verb
@@ -1045,6 +1067,7 @@ blushes	lx-blush-noun
 blâme	lx-blame-noun lx-blamer-verb
 blâment	lx-blamer-verb
 blâmer	
+blé	
 blés	lx-ble-noun
 blême	
 bodies	lx-body-noun
@@ -1067,6 +1090,7 @@ bonbon
 bond	
 bondée	lx-bonder-verb lx-bonde-adj
 bonheur	
+bonhomme	
 bonjour	
 bonne	lx-bon-adj lx-bonne-noun
 bonnes	lx-bon-adj lx-bonne-noun
@@ -1095,9 +1119,11 @@ botté	lx-botter-verb
 bouc	
 bouche	lx-bouche-noun lx-boucher-verb
 boucher	lx-boucher-noun lx-boucher-verb
+bouches	lx-bouche-noun lx-boucher-verb
 bouchon	
 bouchons	lx-bouchon-noun lx-boucher-verb
 bouchée	lx-bouchee-noun lx-boucher-verb lx-bouche-adj
+boucle	lx-boucle-noun lx-boucler-verb
 bouclier	
 boucliers	lx-bouclier-noun
 bouclés	lx-boucle-adj lx-boucler-verb
@@ -1114,7 +1140,9 @@ bouillon
 boulanger	
 boulangerie	
 boulangère	lx-boulanger-noun
+boule	lx-boule-noun lx-bouler-verb
 bouleau	
+boules	lx-boule-noun lx-bouler-verb
 boulet	
 boulets	lx-boulet-noun
 bouleversé	lx-bouleverser-verb
@@ -1143,6 +1171,8 @@ bracelets	lx-bracelet-noun
 branche	lx-branche-noun lx-brancher-verb
 branches	lx-branche-noun lx-brancher-verb
 bras	
+brasser	
+brassée	lx-brasser-verb
 brave	lx-brave-adj lx-brave-noun lx-braver-verb
 braver	
 braves	lx-brave-adj lx-brave-noun lx-braver-verb
@@ -1159,6 +1189,7 @@ bridge	lx-bridge-noun lx-bridger-verb
 brillante	lx-brillant-adj
 briller	
 brin	
+brins	lx-brin-noun
 brio	
 briquet	
 brise	lx-brise-noun lx-briser-verb
@@ -1210,6 +1241,7 @@ burundi
 bus	lx-bus-noun lx-boire-verb
 buses	lx-buse-noun
 business	
+businessman	
 but	lx-but-noun lx-boire-verb
 butte	lx-butte-noun lx-butter-verb
 butter	
@@ -1339,15 +1371,19 @@ car	* lx-car-noun
 caractère	
 carafe	
 caramel	
+caravane	
 carcasses	lx-carcasse-noun
 cardinal	
 caresser	
 caresses	lx-caresse-noun lx-caresser-verb
 caricatures	lx-caricature-noun
+carnaval	
 carnet	
+carnets	lx-carnet-noun
 carotte	
 carottes	lx-carotte-noun
 carpe	
+carreau	
 carreaux	lx-carreau-noun
 carrière	
 carrosse	
@@ -1358,6 +1394,7 @@ carte	lx-carte-noun lx-carter-verb
 cartes	lx-carte-noun lx-carter-verb
 carton	
 cartons	lx-carton-noun
+cartoons	lx-cartoon-noun
 carême	
 cas	
 case	lx-case-noun lx-caser-verb
@@ -1478,6 +1515,7 @@ chant
 chantais	lx-chanter-verb
 chantait	lx-chanter-verb
 chante	lx-chanter-verb
+chantent	lx-chanter-verb
 chanter	
 chanterait	lx-chanter-verb
 chantes	lx-chanter-verb
@@ -1533,10 +1571,12 @@ chauffage
 chauffe	lx-chauffer-verb
 chauffé	lx-chauffer-verb
 chausses	lx-chausser-verb
+chaussette	
 chaussettes	lx-chaussette-noun
 chaussure	
 chaussures	lx-chaussure-noun
 chaussée	lx-chaussee-noun lx-chausser-verb
+chaîne	
 chaînes	lx-chaine-noun
 check	
 chef	
@@ -1592,6 +1632,8 @@ chine	lx-chiner-verb
 chinois	
 chips	
 chocolat	lx-chocolat-noun lx-chocolat-adj
+chocolats	lx-chocolat-noun
+choir	
 choisi	lx-choisir-verb
 choisie	lx-choisir-verb
 choisir	
@@ -1601,7 +1643,10 @@ choisis	lx-choisir-verb
 choisissent	lx-choisir-verb
 choisissez	lx-choisir-verb
 choisissons	lx-choisir-verb
+choisit	lx-choisir-verb
 choix	
+choquait	lx-choquer-verb
+chorale	lx-chorale-noun lx-choral-adj
 chorus	
 chose	
 choses	lx-chose-noun
@@ -1609,6 +1654,8 @@ chou
 choux	lx-chou-noun
 chroniques	lx-chronique-noun lx-chronique-adj
 chroniqueur	
+chrysanthème	
+chrysanthèmes	lx-chrysantheme-noun
 chu	lx-choir-verb
 chuchotées	lx-chuchoter-verb
 chum	
@@ -1622,6 +1669,7 @@ château
 châtier	
 châtié	lx-chatier-verb
 chère	lx-cher-adj
+chères	lx-cher-adj
 chèvre	
 chèvres	lx-chevre-noun
 chérie	lx-cheri-noun lx-cheri-adj lx-cherir-verb
@@ -1710,6 +1758,7 @@ clôturé	lx-cloturer-verb
 coach	
 coche	lx-coche-noun lx-cocher-verb
 cochon	lx-cochon-noun lx-cochon-adj
+cochonnet	
 cochons	lx-cochon-noun lx-cochon-adj lx-cocher-verb
 code	lx-code-noun lx-coder-verb
 coder	
@@ -1752,6 +1801,7 @@ colonies	lx-colonie-noun
 colorées	colore lx-colorer-verb
 colosse	
 colère	
+colérique	
 combat	lx-combat-noun lx-combattre-verb
 combats	lx-combat-noun lx-combattre-verb
 combattrai	lx-combattre-verb
@@ -1869,6 +1919,7 @@ compréhension
 compréhensive	lx-comprehensif-adj
 comptable	lx-comptable-noun lx-comptable-adj
 comptais	lx-compter-verb
+comptait	lx-compter-verb
 comptant	lx-compter-verb
 compte	lx-compte-noun lx-compter-verb
 comptent	lx-compter-verb
@@ -1882,6 +1933,8 @@ compétent
 comte	
 comtesse	lx-comte-noun
 comté	
+comédien	
+comédiens	lx-comedien-noun
 concentrer	
 concernant	* lx-concerner-verb
 concerne	lx-concerner-verb
@@ -1890,6 +1943,7 @@ concerner
 concernées	lx-concerner-verb
 concernés	lx-concerner-verb
 concert	
+concerts	lx-concert-noun
 concession	
 concevoir	
 concis	
@@ -1956,6 +2010,7 @@ conjonctures	lx-conjoncture-noun
 conjugaison	
 conjuguer	
 connais	lx-connaitre-verb
+connaissaient	lx-connaitre-verb
 connaissais	lx-connaitre-verb
 connaissait	lx-connaitre-verb
 connaissance	
@@ -2069,6 +2124,8 @@ contenter
 contents	lx-content-adj
 conter	
 contes	lx-conte-noun lx-conter-verb
+contestait	lx-contester-verb
+contestant	lx-contester-verb
 conteste	lx-contester-verb lx-conteste-noun
 contestent	lx-contester-verb
 contester	
@@ -2123,6 +2180,7 @@ conçut	lx-concevoir-verb
 cool	
 cop	
 copain	
+copains	lx-copain-noun
 copie	lx-copie-noun lx-copier-verb
 copies	lx-copie-noun lx-copier-verb
 copine	lx-copain-noun lx-copiner-verb
@@ -2162,7 +2220,9 @@ corrigé	lx-corriger-verb
 corrompu	lx-corrompre-verb lx-corrompu-adj
 corrompus	lx-corrompu-adj lx-corrompre-verb
 corruption	
+corse	lx-corser-verb corse
 costume	lx-costume-noun lx-costumer-verb
+costumes	lx-costume-noun lx-costumer-verb
 cote	cote-rating lx-coter-verb
 coteau	
 coton	
@@ -2195,6 +2255,8 @@ coupait	lx-couper-verb
 coupant	lx-couper-verb lx-coupant-adj
 coupe	lx-coupe-noun lx-couper-verb
 couper	
+couple	lx-couple-noun lx-coupler-verb
+couplet	
 coupons	lx-coupon-noun lx-couper-verb
 coups	lx-coup-noun
 coupures	lx-coupure-noun
@@ -2214,6 +2276,8 @@ courants	lx-courant-noun lx-courant-adj
 courber	
 courbé	lx-courber-verb
 courent	lx-courir-verb
+coureur	
+coureurs	lx-coureur-noun
 coureuse	lx-coureur-noun
 courir	
 couronne	lx-couronne-noun lx-couronner-verb
@@ -2291,10 +2355,12 @@ crevé	lx-crever-verb lx-creve-adj
 crevées	lx-crever-verb lx-creve-adj
 cri	
 cria	lx-crier-verb
+criaient	lx-crier-verb
 criais	lx-crier-verb
 criait	lx-crier-verb
 criant	lx-crier-verb lx-criant-adj
 crie	lx-crier-verb
+crient	lx-crier-verb
 crier	
 cries	lx-crier-verb
 criez	lx-crier-verb
@@ -2317,6 +2383,7 @@ croiront	lx-croire-verb
 crois	lx-croire-verb
 croise	lx-croiser-verb
 croisement	
+croisent	lx-croiser-verb
 croiser	
 croisez	lx-croiser-verb
 croissant	lx-croissant-noun croissant-adj lx-croitre-verb
@@ -2341,6 +2408,7 @@ croyez	lx-croire-verb
 croîs	lx-croitre-verb
 croître	
 croûte	
+croûton	
 cru	lx-croire-verb lx-cru-adj
 crue	lx-croire-verb lx-cru-adj lx-croitre-verb lx-crue-noun
 cruel	
@@ -2360,6 +2428,7 @@ créé	lx-creer-verb
 crêpes	lx-crepe-noun lx-creper-verb
 crût	lx-croire-verb lx-croitre-verb
 cuba	lx-cuber-verb
+cubes	lx-cube-noun lx-cuber-verb
 cueillait	lx-cueillir-verb
 cueilli	lx-cueillir-verb
 cueillir	
@@ -2375,6 +2444,7 @@ cuisinier
 cuisiniers	lx-cuisinier-noun
 cuisson	
 cuit	lx-cuire-verb lx-cuit-adj
+cuite	lx-cuit-adj lx-cuite-noun lx-cuiter-verb
 cuites	lx-cuit-adj lx-cuite-noun
 culotte	
 culte	
@@ -2499,8 +2569,11 @@ descriptions	lx-description-noun
 dessein	
 dessert	lx-dessert-noun lx-desservir-verb
 desserts	lx-dessert-noun
+dessin	
+dessine	lx-dessiner-verb
 dessiner	
 dessins	lx-dessin-noun
+dessinée	lx-dessiner-verb
 dessinées	lx-dessiner-verb
 dessous	lx-dessous-noun lx-dessous-adv
 dessus	lx-dessus-adv lx-dessus-noun
@@ -2556,6 +2629,7 @@ diamant
 diamants	lx-diamant-noun
 diapos	diapo-slide
 diction	
+dictionnaire	
 dictée	lx-dictee-noun lx-dicter-verb
 dieu	
 dieux	lx-dieu-noun
@@ -2586,6 +2660,7 @@ dimanches	lx-dimanche-noun
 diminue	lx-diminuer-verb
 diminuer	
 diminuée	lx-diminuer-verb
+dinde	
 dingue	lx-dingue-adj lx-dinguer-verb
 dinosaures	lx-dinosaure-noun
 diplôme	lx-diplome-noun lx-diplomer-verb
@@ -2603,6 +2678,7 @@ directrice	lx-directeur-noun lx-directeur-adj
 directrices	lx-directeur-adj lx-directeur-noun
 dirent	lx-dire-verb
 direz	lx-dire-verb
+dirige	lx-diriger-verb
 dirigeait	lx-diriger-verb
 diront	lx-dire-verb
 dis	lx-dire-verb
@@ -2617,6 +2693,7 @@ discours	lx-discours-noun lx-discourir-verb
 discret	
 discrimination	
 discriminations	lx-discrimination-noun
+discrète	lx-discret-adj
 discussion	
 discussions	lx-discussion-noun
 discute	lx-discuter-verb
@@ -2656,6 +2733,8 @@ disputer
 disputes	lx-dispute-noun lx-disputer-verb
 disputé	lx-disputer-verb
 disputés	lx-disputer-verb
+disque	
+disques	lx-disque-noun
 dissertation	
 dissiper	
 dissipé	lx-dissiper-verb lx-dissipe-adj
@@ -2696,6 +2775,7 @@ dix-sept
 dixième	
 dixièmes	lx-dixieme-adj
 dizaine	
+dizaines	lx-dizaine-noun
 djibouti	
 do	
 docile	
@@ -2787,6 +2867,7 @@ dramatique
 drame	
 drap	
 drapeau	
+drapeaux	lx-drapeau-noun
 drapes	lx-draper-verb
 dressa	lx-dresser-verb
 dressait	lx-dresser-verb
@@ -2854,6 +2935,7 @@ déchirer
 déchirons	lx-dechirer-verb
 déchéance	
 décide	lx-decider-verb
+décident	lx-decider-verb
 décider	
 décides	lx-decider-verb
 décidez	lx-decider-verb
@@ -2879,6 +2961,7 @@ décoder
 décommandé	lx-decommander-verb
 décontractée	lx-decontracte-adj lx-decontracter-verb
 décor	
+décorées	lx-decorer-verb
 découle	lx-decouler-verb
 découragea	lx-decourager-verb
 découvert	lx-decouvrir-verb lx-decouvert-noun lx-decouvert-adj
@@ -2942,6 +3025,7 @@ délai
 délais	lx-delai-noun
 délasser	
 délicat	
+délicate	lx-delicat-adj
 délicatesses	lx-delicatesse-noun
 délicieuse	lx-delicieux-adj
 délicieusement	
@@ -2977,6 +3061,7 @@ dénommée	lx-denomme-adj lx-denommer-verb
 dénouer	
 dénégation	
 dénégations	lx-denegation-noun
+dépanner	
 dépanneur	
 départ	lx-depart-noun lx-departir-verb
 départements	lx-departement-noun
@@ -3044,6 +3129,7 @@ désastres	lx-desastre-noun
 désert	lx-desert-noun lx-desert-adj
 déserté	lx-deserter-verb
 désespoir	
+désespérant	lx-desesperant-adj lx-desesperer-verb
 désespérez	lx-desesperer-verb
 désespéré	lx-desespere-adj lx-desesperer-verb
 désespérés	lx-desespere-adj lx-desesperer-verb
@@ -3128,6 +3214,7 @@ embaucher
 embaumé	lx-embaumer-verb
 embaumée	lx-embaumer-verb
 emblème	
+embouteillage	
 embouteillages	lx-embouteillage-noun
 embrassa	lx-embrasser-verb
 embrasse	lx-embrasser-verb lx-embrasse-noun
@@ -3273,7 +3360,9 @@ ennuyer
 ennuyeux	
 ennuyé	lx-ennuyer-verb lx-ennuye-adj
 enquête	lx-enquete-noun lx-enqueter-verb
+enregistrer	
 enregistré	lx-enregistrer-verb
+enregistrée	lx-enregistrer-verb
 enrhumer	
 enrichi	lx-enrichir-verb
 enroula	lx-enrouler-verb
@@ -3606,6 +3695,7 @@ fanatisme
 fane	lx-fane-noun lx-faner-verb
 faner	
 fange	
+fans	lx-fan-noun
 fantastique	
 fantastiques	lx-fantastique-adj
 fantôme	
@@ -3964,12 +4054,14 @@ futur
 future	lx-futur-noun
 futures	lx-futur-noun
 futurs	lx-futur-noun
+futé	
 fâchait	lx-facher-verb
 fâche	lx-facher-verb
 fâcher	
 fâché	lx-facher-verb lx-fache-adj
 fâchée	lx-facher-verb lx-fache-adj
 fâchés	lx-facher-verb lx-fache-adj
+fève	
 fèves	lx-feve-noun
 fécondité	
 fédéral	
@@ -4042,6 +4134,7 @@ garée	lx-garer-verb
 garées	lx-garer-verb
 garés	lx-garer-verb
 gauche	lx-gauche-noun lx-gauche-adj
+gauches	lx-gauche-adj lx-gauche-noun
 gaule	lx-gaule-noun lx-gauler-verb
 gaules	lx-gaule-noun lx-gauler-verb
 gaulois	
@@ -4147,6 +4240,7 @@ grasse	lx-gras-adj
 grasses	lx-gras-adj
 gratuit	
 gratuite	lx-gratuit-adj
+gratuitement	
 gratuits	lx-gratuit-adj
 grave	lx-grave-adj lx-graver-verb
 gravement	
@@ -4230,6 +4324,7 @@ général	lx-general-noun lx-general-adj
 générale	lx-general-adj lx-general-noun
 généralement	
 générales	lx-general-adj lx-general-noun
+génération	
 généraux	lx-general-noun lx-general-adj
 généreuse	lx-genereux-adj
 généreux	
@@ -4264,6 +4359,7 @@ habitude
 habitue	lx-habituer-verb
 habituer	
 habituerait	lx-habituer-verb
+habitué	lx-habituer-verb lx-habitue-noun
 habité	lx-habiter-verb
 hachette	
 haie	
@@ -4275,6 +4371,7 @@ hait	lx-hair-verb
 haleine	
 hall	
 halles	lx-halle-noun
+halloween	
 hand	
 hante	lx-hanter-verb
 happening	
@@ -4326,6 +4423,7 @@ hiver
 hivers	lx-hiver-noun
 hiérarchie	
 hobbies	lx-hobby-noun
+hockey	
 holding	
 hommages	lx-hommage-noun
 homme	
@@ -4353,6 +4451,7 @@ hospitalier
 hostile	
 hostiles	lx-hostile-adj
 hot	
+hot-dogs	lx-hot-dog-noun
 house	
 houx	
 huile	lx-huile-noun lx-huiler-verb
@@ -4386,6 +4485,7 @@ hâtées	lx-hater-verb
 hé	
 héberger	
 hélas	* lx-heler-verb
+hélicoptère	
 héritage	
 héritière	lx-heritier-noun
 héritières	lx-heritier-noun
@@ -4561,6 +4661,7 @@ infirmières	lx-infirmier-noun
 influence	lx-influence-noun lx-influencer-verb
 info	
 informait	lx-informer-verb
+informaticienne	tp-informaticien
 information	
 informations	lx-information-noun
 informatique	lx-informatique-adj lx-informatique-noun
@@ -4633,6 +4734,7 @@ inspire	lx-inspirer-verb
 inspirer	
 inspires	lx-inspirer-verb
 installer	
+installé	lx-installer-verb
 instance	
 instant	lx-instant-noun lx-instant-adj
 instants	lx-instant-noun lx-instant-adj
@@ -4772,9 +4874,11 @@ jardin
 jargon	
 jaser	
 jaune	lx-jaune-adj jaune-noun
+jaunes	lx-jaune-adj jaune-noun
 jazz	
 jean	
 jeans	lx-jean-noun
+jersey	
 jet	
 jeta	lx-jeter-verb
 jetait	lx-jeter-verb
@@ -4806,6 +4910,7 @@ jolie	lx-joli-adj
 jolies	lx-joli-adj
 jordanie	
 jouais	lx-jouer-verb
+joual	
 joue	lx-jouer-verb lx-joue-noun
 jouent	lx-jouer-verb
 jouer	
@@ -4940,11 +5045,14 @@ languis	lx-languir-verb
 languit	lx-languir-verb
 lanière	
 lanières	lx-laniere-noun
+lançaient	lx-lancer-verb
+lançait	lx-lancer-verb
 laos	
 lapin	
 laquais	
 lard	
 large	lx-large-adj lx-large-noun
+largement	
 larges	lx-large-adj lx-large-noun
 larmes	lx-larme-noun
 las	
@@ -5025,6 +5133,7 @@ lift
 lifts	lx-lift-noun
 light	
 ligne	lx-ligne-noun lx-ligner-verb
+lignes	lx-ligne-noun lx-ligner-verb
 like	
 likes	lx-like-noun
 lime	lx-lime-noun lx-limer-verb
@@ -5152,6 +5261,7 @@ lâches	lx-lache-adj lx-lacher-verb
 lèpre	
 lèse	lx-leser-verb
 lève	lx-lever-verb
+lèvent	lx-lever-verb
 lèves	lx-lever-verb
 lèvres	lx-levre-noun
 léché	lx-lecher-verb
@@ -5274,6 +5384,7 @@ manifesté	lx-manifester-verb
 manifestée	lx-manifester-verb
 manière	
 manqua	lx-manquer-verb
+manquaient	lx-manquer-verb
 manquait	lx-manquer-verb
 manque	lx-manquer-verb lx-manque-noun
 manquent	lx-manquer-verb
@@ -5285,6 +5396,7 @@ manquions	lx-manquer-verb
 manquons	lx-manquer-verb
 manqué	lx-manquer-verb lx-manque-adj
 manteau	
+manteaux	lx-manteau-noun
 manuel	lx-manuel-noun lx-manuel-adj
 manuels	lx-manuel-noun lx-manuel-adj
 maquis	
@@ -5311,6 +5423,7 @@ marchés	lx-marche-noun lx-marcher-verb
 mardi	
 mardis	lx-mardi-noun
 mare	
+marge	
 mari	
 maria	lx-marier-verb
 mariage	
@@ -5322,6 +5435,8 @@ marin	lx-marin-noun lx-marin-adj
 mariner	
 marines	lx-marin-adj lx-marine-noun lx-mariner-verb
 marins	lx-marin-noun lx-marin-adj
+marionnette	
+marionnettes	lx-marionnette-noun
 maritime	
 marié	lx-marier-verb lx-marie-adj lx-marie-noun
 mariée	lx-marier-verb lx-marie-noun lx-marie-adj
@@ -5329,7 +5444,9 @@ mariés	lx-marier-verb lx-marie-adj lx-marie-noun
 mark	
 marketing	
 marks	lx-mark-noun
+marmite	
 maroc	
+marquait	lx-marquer-verb
 marque	lx-marque-noun lx-marquer-verb
 marquer	
 marques	lx-marque-noun lx-marquer-verb
@@ -5342,6 +5459,7 @@ marron	lx-marron-adj lx-marron-noun
 mars	
 martial	
 martin	
+martinet	
 martins	lx-martin-noun
 martyrisé	lx-martyriser-verb
 martyrisés	lx-martyriser-verb
@@ -5374,12 +5492,14 @@ mauvaise	lx-mauvais-adj
 mauvaises	lx-mauvais-adj
 maux	lx-mal-noun
 maxime	
+mayonnaise	
 maçons	lx-macon-noun
 maître	
 maîtres	lx-maitre-noun
 maîtresse	
 maîtrise	lx-maitrise-noun lx-maitriser-verb
 maîtriser	
+maïs	
 mec	
 meeting	
 meetings	lx-meeting-noun
@@ -5387,6 +5507,7 @@ meilleur	meilleur-better lx-meilleur-noun *
 meilleure	meilleur-better lx-meilleur-noun
 meilleures	meilleur-better lx-meilleur-noun
 meilleurs	meilleur-better lx-meilleur-noun
+melon	
 membre	
 membres	lx-membre-noun
 menace	lx-menace-noun lx-menacer-verb
@@ -5405,7 +5526,9 @@ menteur	lx-menteur-noun lx-menteur-adj
 menteuses	lx-menteur-adj lx-menteur-noun
 menti	lx-mentir-verb
 mention	
+mentions	lx-mention-noun lx-mentir-verb
 mentir	
+menton	
 menu	lx-menu-noun *
 menuisier	
 mené	lx-mener-verb
@@ -5508,6 +5631,7 @@ misérablement
 misérables	lx-miserable-adj lx-miserable-noun
 miséricorde	
 mit	lx-mettre-verb
+mitaine	
 mix	lx-mix-noun *
 mixes	lx-mixer-verb
 mobile	lx-mobile-noun lx-mobile-adj
@@ -5611,6 +5735,9 @@ moucherons	lx-moucheron-noun lx-moucher-verb
 mouches	lx-mouche-noun lx-moucher-verb
 mouchoir	
 mouille	lx-mouiller-verb
+mouillé	lx-mouille-adj lx-mouiller-verb
+mouillées	lx-mouille-adj lx-mouiller-verb
+mouillés	lx-mouille-adj lx-mouiller-verb
 moule	lx-moule-noun lx-mouler-verb lx-moudre-verb
 mouler	
 moulin	
@@ -5636,7 +5763,10 @@ mozambique
 muet	
 muette	lx-muet-adj
 muettes	lx-muet-adj
+muguet	
 mule	
+multipliant	lx-multiplier-verb
+multiplier	
 multiplieront	lx-multiplier-verb
 multiplié	lx-multiplier-verb
 multipliés	lx-multiplier-verb
@@ -5665,6 +5795,7 @@ mâts	mat-mast
 mène	lx-mener-verb
 mère	
 mères	lx-mere-noun
+mètre	lx-metre-noun lx-metrer-verb
 mètres	lx-metre-noun lx-metrer-verb
 mécanique	lx-mecanique-adj lx-mecanique-noun
 méchamment	
@@ -5679,6 +5810,7 @@ médias	lx-media-noun
 médicament	
 médiocre	
 méfiance	
+méfiant	lx-mefiant-adj lx-mefier-verb
 méfie	lx-mefier-verb
 mélancolie	
 mélanges	lx-melange-noun lx-melanger-verb
@@ -5841,6 +5973,7 @@ nouvel	lx-nouveau-adj
 nouvelle	lx-nouveau-adj lx-nouvelle-noun lx-nouveau-noun
 nouvelles	lx-nouveau-adj lx-nouvelle-noun lx-nouveau-noun
 noué	lx-nouer-verb
+novembre	
 noyer	lx-noyer-verb tp-noyer
 noyés	lx-noyer-verb
 noël	
@@ -5915,6 +6048,7 @@ observe	lx-observer-verb
 observer	
 observions	lx-observer-verb
 observons	lx-observer-verb
+obsession	
 obstacle	
 obstacles	lx-obstacle-noun
 obstinaient	lx-obstiner-verb
@@ -5956,6 +6090,7 @@ office
 offices	lx-office-noun
 officiel	
 officielle	lx-officiel-adj
+officiellement	
 officielles	lx-officiel-adj
 officiels	lx-officiel-adj
 officier	lx-officier-noun lx-officier-verb
@@ -5974,6 +6109,7 @@ oisifs	lx-oisif-adj
 oisillons	lx-oisillon-noun
 oisiveté	
 ok	
+olives	lx-olive-noun
 olivier	
 oman	
 ombrages	lx-ombrage-noun
@@ -6016,6 +6152,7 @@ orage
 oral	
 orange	lx-orange-noun lx-orange-adj
 oratrice	lx-orateur-noun
+orchestre	lx-orchestre-noun lx-orchestrer-verb
 ordinaire	lx-ordinaire-adj lx-ordinaire-noun
 ordinaires	lx-ordinaire-adj lx-ordinaire-noun
 ordinateur	
@@ -6048,6 +6185,7 @@ origine	lx-origine-noun *
 originel	
 origines	lx-origine-noun
 orpheline	lx-orphelin-noun
+orteil	
 orthographe	
 os	
 osait	lx-oser-verb
@@ -6082,6 +6220,7 @@ ouverts	lx-ouvert-adj lx-ouvrir-verb
 ouverture	
 ouvrage	
 ouvraient	lx-ouvrir-verb
+ouvrait	lx-ouvrir-verb
 ouvrant	lx-ouvrir-verb lx-ouvrant-adj
 ouvre	lx-ouvrir-verb
 ouvrent	lx-ouvrir-verb
@@ -6119,6 +6258,7 @@ palais
 palaos	
 pale	
 palestine	
+palet	
 palier	
 pallient	lx-pallier-verb
 pallier	
@@ -6146,6 +6286,7 @@ paon
 papa	
 paperasse	
 paperasses	tp-paperasse
+papi	
 papier	
 papiers	lx-papier-noun
 papillon	
@@ -6153,7 +6294,9 @@ paquebot
 paquet	
 par	* lx-par-noun
 par-ci	
+parachute	
 parade	lx-parader-verb
+parades	lx-parader-verb
 paradis	
 paraguay	
 paraissait	lx-paraitre-verb
@@ -6205,6 +6348,7 @@ parle	lx-parler-verb
 parlement	
 parlent	lx-parler-verb
 parler	lx-parler-verb lx-parler-noun
+parlera	lx-parler-verb
 parlerai	lx-parler-verb
 parleras	lx-parler-verb
 parleriez	lx-parler-verb
@@ -6223,8 +6367,11 @@ paroles	lx-parole-noun
 pars	lx-partir-verb
 part	lx-part-noun lx-partir-verb
 partage	lx-partager-verb lx-partage-noun
+partageaient	lx-partager-verb
+partagent	lx-partager-verb
 partager	
 partagez	lx-partager-verb
+partagé	lx-partager-verb lx-partage-adj
 partagée	lx-partager-verb lx-partage-adj
 partaient	lx-partir-verb
 partant	lx-partir-verb lx-partant-adj
@@ -6287,6 +6434,7 @@ passant	lx-passer-verb lx-passant-noun lx-passant-adj
 passante	lx-passant-adj lx-passant-noun
 passants	lx-passant-noun lx-passant-adj
 passe	lx-passer-verb passe-pass
+passe-partout	
 passent	lx-passer-verb
 passeport	
 passer	
@@ -6297,12 +6445,14 @@ passez	lx-passer-verb
 passif	lx-passif-adj passif-noun
 passion	
 passionnant	lx-passionnant-adj lx-passionner-verb
+passionné	lx-passionne-adj lx-passionner-verb
 passionnés	lx-passionne-adj lx-passionner-verb
 passions	lx-passion-noun lx-passer-verb
 passive	lx-passif-adj
 passons	lx-passer-verb
 passé	lx-passer-verb lx-passe-adj lx-passe-noun *
 passée	lx-passer-verb lx-passe-adj
+passées	lx-passer-verb lx-passe-adj
 passés	lx-passer-verb lx-passe-adj lx-passe-noun
 pasteur	
 patate	
@@ -6355,6 +6505,8 @@ peindre
 peine	lx-peine-noun lx-peiner-verb
 peines	lx-peine-noun lx-peiner-verb
 peint	lx-peindre-verb
+peinte	lx-peindre-verb
+peintre	
 peints	lx-peindre-verb
 peintures	lx-peinture-noun lx-peinturer-verb
 pelage	
@@ -6449,6 +6601,7 @@ persuader
 persuaderiez	lx-persuader-verb
 persuades	lx-persuader-verb
 persuadé	lx-persuader-verb
+persuadée	lx-persuader-verb
 persuasif	
 persuasive	lx-persuasif-adj
 persécuter	
@@ -6480,6 +6633,7 @@ peux	lx-pouvoir-verb
 pharmacie	
 pharmacienne	lx-pharmacien-noun
 philippines	lx-philippin-adj
+philo	
 philosophe	lx-philosophe-noun lx-philosopher-verb
 philosopher	
 philosophes	lx-philosophe-noun lx-philosopher-verb
@@ -6490,6 +6644,7 @@ phones	lx-phone-noun
 phosphorescent	
 phosphorescente	lx-phosphorescent-adj
 photo	
+photographe	
 photos	lx-photo-noun
 phrase	
 phrases	lx-phrase-noun
@@ -6544,6 +6699,7 @@ placer
 places	lx-place-noun lx-placer-verb
 placé	lx-placer-verb
 placée	lx-placer-verb
+plafond	
 plage	
 plaid	
 plaider	
@@ -6575,6 +6731,7 @@ plancher
 planchers	lx-plancher-noun
 planches	lx-planche-noun
 plane	lx-planer-verb lx-plan-adj
+planeur	
 planning	
 plans	lx-plan-noun lx-plan-adj
 plant	
@@ -6605,6 +6762,7 @@ pleins	lx-plein-adj lx-plein-noun
 pleura	lx-pleurer-verb
 pleurait	lx-pleurer-verb
 pleure	lx-pleurer-verb
+pleurent	lx-pleurer-verb
 pleurer	
 pleurez	lx-pleurer-verb
 pleurs	
@@ -6615,6 +6773,8 @@ pleuve	lx-pleuvoir-verb
 pleuvoir	
 pleuvra	lx-pleuvoir-verb
 pleuvrait	lx-pleuvoir-verb
+pliant	lx-pliant-adj lx-plier-verb
+pliantes	lx-pliant-adj
 plie	lx-plier-verb
 plient	lx-plier-verb
 plier	
@@ -6647,6 +6807,7 @@ poings	lx-poing-noun
 point	lx-point-noun lx-point-adv lx-poindre-verb
 pointe	lx-pointe-noun lx-pointer-verb
 pointer	
+pointes	lx-pointe-noun lx-pointer-verb
 pointez	lx-pointer-verb
 points	lx-point-noun
 pointure	
@@ -6688,6 +6849,7 @@ pope
 populaire	
 populaires	lx-populaire-adj
 populations	lx-population-noun
+porc	
 port	
 porta	lx-porter-verb
 portable	
@@ -6695,6 +6857,7 @@ portai	lx-porter-verb
 portait	lx-porter-verb
 portant	lx-porter-verb lx-portant-adj
 porte	lx-porte-noun lx-porter-verb
+porte-clés	
 portefeuille	
 portent	lx-porter-verb
 porter	
@@ -6731,6 +6894,7 @@ posséder
 post	
 postale	lx-postal-adj
 poste	le-la-poste lx-poster-verb
+posters	lx-poster-noun
 posthumes	lx-posthume-adj
 postule	lx-postuler-verb
 postuler	
@@ -6746,6 +6910,7 @@ pote
 potence	
 potences	lx-potence-noun
 poteries	lx-poterie-noun
+potion	
 pots	lx-pot-noun
 poubelle	
 poubelles	lx-poubelle-noun
@@ -6846,6 +7011,7 @@ prient	lx-prier-verb
 prier	
 primaire	
 prime	lx-prime-noun lx-primer-verb
+primes	lx-prime-noun
 prince	
 princes	lx-prince-noun
 princesse	lx-princesse-noun lx-prince-noun
@@ -6882,6 +7048,7 @@ probant
 problème	
 problèmes	lx-probleme-noun
 problématique	
+procession	
 prochain	lx-prochain-adj lx-prochain-noun
 prochaine	lx-prochain-adj lx-prochain-noun
 prochaines	lx-prochain-adj lx-prochain-noun
@@ -6984,6 +7151,7 @@ protection
 protestant	lx-protestant-adj lx-protester-verb
 protestation	
 proteste	lx-protester-verb
+protester	
 protesté	lx-protester-verb
 protège	lx-proteger-verb
 protègent	lx-proteger-verb
@@ -7050,6 +7218,7 @@ préparait	lx-preparer-verb
 prépare	lx-preparer-verb
 préparent	lx-preparer-verb
 préparer	
+préparez	lx-preparer-verb
 préparé	lx-preparer-verb
 préparés	lx-preparer-verb
 préposé	lx-prepose-noun lx-preposer-verb
@@ -7159,6 +7328,7 @@ pâte	lx-pate-noun pate-a-cuire
 pâtes	lx-pate-noun pate-a-cuire
 pâtissier	
 pâtissière	lx-patissier-noun
+pâté	
 père	
 pères	lx-pere-noun
 péché	lx-peche-noun pecher-sin
@@ -7167,9 +7337,12 @@ pénalité
 pénible	
 péninsule	
 pénètre	lx-penetrer-verb
+période	
 périodique	lx-periodique-adj periodique-noun
 périr	
+pétanque	
 péter	
+pétition	
 pétri	lx-petri-adj lx-petrir-verb
 pétrie	lx-petrir-verb lx-petri-adj
 pétrir	
@@ -7207,6 +7380,7 @@ questions	lx-question-noun
 queue	
 queues	lx-queue-noun
 quick	
+quignon	
 quint	
 quinzaine	
 quinze	
@@ -7222,6 +7396,7 @@ quittez	lx-quitter-verb
 quitté	lx-quitter-verb
 quittées	lx-quitter-verb
 quittés	lx-quitter-verb
+quiz	
 quotidien	lx-quotidien-noun lx-quotidien-adj
 québec	
 québécois	
@@ -7314,6 +7489,7 @@ rasseoir
 rassied	lx-rasseoir-verb
 rassurait	lx-rassurer-verb
 rassurer	
+rassuré	lx-rassurer-verb
 rat	
 rate	lx-rater-verb lx-rate-noun
 rater	
@@ -7350,6 +7526,7 @@ recommanda	lx-recommander-verb
 recommandable	
 recommandé	lx-recommander-verb lx-recommande-adj
 recommandée	lx-recommander-verb lx-recommande-adj
+recommence	lx-recommencer-verb
 recommencer	
 reconnais	lx-reconnaitre-verb
 reconnaissait	lx-reconnaitre-verb
@@ -7361,6 +7538,7 @@ reconnu	lx-reconnaitre-verb
 reconnue	lx-reconnaitre-verb
 reconverti	lx-reconvertir-verb
 record	
+records	lx-record-noun
 recoupent	lx-recouper-verb
 recourir	
 recouvrant	lx-recouvrir-verb lx-recouvrer-verb
@@ -7503,6 +7681,7 @@ remis	lx-remettre-verb
 remise	lx-remise-noun lx-remettre-verb lx-remiser-verb
 remit	lx-remettre-verb
 remontant	lx-remontant-noun lx-remonter-verb lx-remontant-adj
+remonte	lx-remonter-verb lx-remonte-noun
 remonter	
 remontèrent	lx-remonter-verb
 remords	lx-remords-noun lx-remordre-verb
@@ -7551,6 +7730,7 @@ rendue	lx-rendre-verb
 rendues	lx-rendre-verb
 rendît	lx-rendre-verb
 renfermé	lx-renfermer-verb
+rennes	lx-renne-noun
 renoncer	
 renoncé	lx-renoncer-verb
 renouveler	
@@ -7565,6 +7745,7 @@ rentrais	lx-rentrer-verb lx-rentraire-verb
 rentrait	lx-rentrer-verb
 rentrant	lx-rentrer-verb
 rentre	lx-rentrer-verb
+rentrent	lx-rentrer-verb
 rentrer	
 rentrez	lx-rentrer-verb
 rentrons	lx-rentrer-verb
@@ -7589,6 +7770,7 @@ repartir
 repartit	lx-repartir-verb
 repas	
 repassait	lx-repasser-verb
+repasse	lx-repasser-verb
 repasser	
 repenser	
 repentance	
@@ -7660,6 +7842,7 @@ ressembler
 ressembles	lx-ressembler-verb
 ressemblez	lx-ressembler-verb
 ressent	lx-ressentir-verb
+ressentait	lx-ressentir-verb
 resta	lx-rester-verb
 restait	lx-rester-verb
 restaurant	lx-restaurant-noun lx-restaurer-verb
@@ -7738,6 +7921,7 @@ revers
 reviendra	lx-revenir-verb
 reviendrai	lx-revenir-verb
 revienne	lx-revenir-verb
+reviennent	lx-revenir-verb
 reviennes	lx-revenir-verb
 reviens	lx-revenir-verb
 revient	lx-revenir-verb
@@ -7767,11 +7951,13 @@ riches	lx-riche-adj
 richesse	
 richesses	lx-richesse-noun
 rideau	
+rideaux	lx-rideau-noun
 rider	
 rides	lx-ride-noun lx-rider-verb
 ridicule	lx-ridicule-adj lx-ridicule-noun
 ridicules	lx-ridicule-adj lx-ridicule-noun
 rien	* lx-rien-noun
+rient	lx-rire-verb
 riez	lx-rire-verb
 rigoler	
 rigoles	lx-rigoler-verb lx-rigole-noun
@@ -7811,6 +7997,7 @@ rogue	lx-rogue-noun lx-rogue-adj
 roi	lx-roi-noun *
 rois	lx-roi-noun
 romain	
+romains	lx-romain-adj
 roman	
 romance	lx-romance-noun lx-romancer-verb
 romances	lx-romance-noun lx-romancer-verb
@@ -7823,6 +8010,7 @@ romps	lx-rompre-verb
 rompu	lx-rompre-verb lx-rompu-adj
 rond	lx-rond-noun lx-rond-adj
 ronde	lx-rond-adj lx-ronde-noun
+rondelle	
 ronge	lx-ronger-verb
 ronger	
 rongée	lx-ronger-verb
@@ -7954,6 +8142,7 @@ régulières	lx-regulier-adj
 réjouir	
 réjouis	lx-rejouir-verb
 réjouissances	lx-rejouissance-noun
+réjouit	lx-rejouir-verb
 rémission	
 réorganisé	lx-reorganiser-verb
 répand	lx-repandre-verb
@@ -7966,7 +8155,9 @@ réparer
 réparé	lx-reparer-verb
 répertoire	
 répliqua	lx-repliquer-verb
+réplique	lx-replique-noun lx-repliquer-verb
 répliquer	
+répliques	lx-replique-noun lx-repliquer-verb
 répliqué	lx-repliquer-verb
 répond	lx-repondre-verb
 répondais	lx-repondre-verb
@@ -8011,6 +8202,7 @@ résisterait	lx-resister-verb
 résistons	lx-resister-verb
 résisté	lx-resister-verb
 résolu	lx-resoudre-verb lx-resolu-adj
+résolue	lx-resoudre-verb lx-resolu-adj
 résolus	lx-resoudre-verb lx-resolu-adj
 résolut	lx-resoudre-verb
 résolutions	lx-resolution-noun
@@ -8085,6 +8277,7 @@ saint-marin
 saint-vincent-et-les-grenadines	
 sainte	lx-saint-noun
 sainte-lucie	
+saints	lx-saint-noun
 sais	lx-savoir-verb
 saisir	
 saisit	lx-saisir-verb
@@ -8116,10 +8309,13 @@ samedi
 samedis	lx-samedi-noun
 samoa	
 sanctionné	lx-sanctionner-verb
+sandwich	
 sandwiches	lx-sandwich-noun
 sandwichs	lx-sandwich-noun
 sang	
 sanglants	lx-sanglant-adj
+sanglier	
+sangliers	lx-sanglier-noun
 sanglot	
 sanglots	lx-sanglot-noun
 santé	
@@ -8136,6 +8332,7 @@ satisfaction
 satisfaire	
 satisfait	lx-satisfaire-verb lx-satisfait-adj
 satisfaits	lx-satisfaire-verb lx-satisfait-adj
+saucisson	
 sauf	* lx-sauf-adj
 saugrenu	
 saugrenues	lx-saugrenu-adj
@@ -8183,9 +8380,11 @@ science
 sciences	lx-science-noun
 scolaire	
 score	
+scores	lx-score-noun
 scratch	
 script	
 scrupule	
+sculptures	lx-sculpture-noun
 scène	
 scènes	lx-scene-noun
 scélérats	lx-scelerat-noun
@@ -8261,6 +8460,7 @@ serait	lx-etre-verb
 seras	lx-etre-verb
 serbie	
 serez	lx-etre-verb
+serge	
 seriez	lx-etre-verb
 serions	lx-etre-verb
 serment	
@@ -8352,6 +8552,7 @@ singapour
 singe	lx-singe-noun lx-singer-verb
 singer	
 single	
+singles	lx-single-noun
 singulier	lx-singulier-adj singulier-noun
 singulière	lx-singulier-adj
 sinistre	
@@ -8379,9 +8580,12 @@ slaves	lx-slave-adj
 sleeping	
 slip	
 slips	lx-slip-noun
+slogan	
 slovaquie	
 slow	
 smoking	
+snack	
+snacks	lx-snack-noun
 snob	
 soccer	
 social	
@@ -8461,6 +8665,7 @@ sortais	lx-sortir-verb
 sortait	lx-sortir-verb
 sortant	lx-sortir-verb lx-sortant-adj
 sorte	lx-sorte-noun lx-sortir-verb
+sortent	lx-sortir-verb
 sortes	lx-sorte-noun lx-sortir-verb
 sortez	lx-sortir-verb
 sorti	lx-sortir-verb
@@ -8599,6 +8804,7 @@ spins	lx-spin-noun
 spirituel	
 splendides	lx-splendide-adj
 spoiler	
+sponsors	lx-sponsor-noun
 sport	
 sportif	lx-sportif-adj lx-sportif-noun
 sportive	lx-sportif-adj lx-sportif-noun
@@ -8767,6 +8973,7 @@ survint	lx-survenir-verb
 survive	lx-survivre-verb
 survivent	lx-survivre-verb
 survives	lx-survivre-verb
+survécu	lx-survivre-verb
 suscite	lx-susciter-verb
 susciter	
 suscité	lx-susciter-verb
@@ -8788,6 +8995,7 @@ synthèse
 syrie	
 system	
 système	
+systématiquement	
 sèche	lx-sec-adj lx-secher-verb
 sème	lx-semer-verb
 sève	
@@ -8808,6 +9016,7 @@ séparés	lx-separer-verb
 série	lx-serie-noun lx-serier-verb
 séries	lx-serie-noun lx-serier-verb
 sérieusement	
+sérieuses	lx-serieux-adj
 sérieux	
 sévère	
 sûr	
@@ -8939,6 +9148,8 @@ tient	lx-tenir-verb
 tiers	
 tigre	lx-tigre-noun lx-tigrer-verb
 tilleul	
+timbre	
+timbres	lx-timbre-noun
 timide	
 timides	lx-timide-adj
 tins	lx-tin-noun lx-tenir-verb
@@ -8950,9 +9161,12 @@ tirais	lx-tirer-verb
 tire	lx-tirer-verb lx-tire-noun
 tirent	lx-tirer-verb
 tirer	
+tires	lx-tirer-verb lx-tire-noun
 tiré	lx-tirer-verb
 tirée	lx-tirer-verb
+tirées	lx-tirer-verb
 tirés	lx-tirer-verb
+tissu	
 titre	lx-titre-noun lx-titrer-verb
 titres	lx-titre-noun lx-titrer-verb
 tiède	
@@ -9031,8 +9245,10 @@ tourné	lx-tourner-verb
 tournée	lx-tournee-noun lx-tourner-verb
 tours	le-la-tour
 tourtière	
+toussaint	
 tousse	lx-tousser-verb
 tout	* lx-tout-adv lx-tout-noun
+tout-petits	lx-tout-petit-noun
 toutefois	
 toux	
 trac	
@@ -9043,6 +9259,7 @@ tracée	lx-tracer-verb
 trader	
 tradition	
 traduire	
+traduite	lx-traduire-verb
 trafic	
 trafiquait	lx-trafiquer-verb
 trafiquer	
@@ -9067,6 +9284,7 @@ tranches	lx-tranche-noun lx-trancher-verb
 tranchés	lx-tranche-adj lx-trancher-verb
 tranquille	
 tranquillement	
+tranquilles	lx-tranquille-adj
 tranquillité	
 transatlantique	
 transformation	
@@ -9209,6 +9427,7 @@ turquie
 tut	lx-taire-verb
 tutoie	lx-tutoyer-verb
 tutoiement	
+tutoyait	lx-tutoyer-verb
 tutoyer	
 tutoyé	lx-tutoyer-verb
 tuvalu	
@@ -9235,6 +9454,8 @@ téléphonique
 téléphoné	lx-telephoner-verb
 téléphonées	lx-telephoner-verb
 téléphonés	lx-telephoner-verb
+téléspectateur	
+téléspectateurs	lx-telespectateur-noun
 télétravail	
 télévision	
 témoignage	
@@ -9301,6 +9522,7 @@ va	lx-aller-verb
 vacances	lx-vacance-noun vacance-poste
 vache	lx-vache-noun lx-vache-adj
 vaches	lx-vache-noun lx-vache-adj
+vadrouille	lx-vadrouille-noun lx-vadrouiller-verb
 vague	lx-vague-noun lx-vague-adj
 vaillants	lx-vaillant-adj
 vaille	lx-valoir-verb
@@ -9353,6 +9575,7 @@ veiller
 veillez	lx-veiller-verb
 veines	lx-veine-noun
 velours	
+venaient	lx-venir-verb
 venais	lx-venir-verb
 venait	lx-venir-verb
 venant	lx-venir-verb lx-venant-noun
@@ -9370,6 +9593,7 @@ vendredis	lx-vendredi-noun
 vends	lx-vendre-verb
 vendu	lx-vendre-verb lx-vendu-noun lx-vendu-adj
 vendue	lx-vendre-verb lx-vendu-adj lx-vendu-noun
+vendus	lx-vendre-verb lx-vendu-adj lx-vendu-noun
 venez	lx-venir-verb
 venezuela	
 venge	lx-venger-verb
@@ -9652,6 +9876,7 @@ won
 xi	lx-xi-noun *
 yaourt	
 yeux	lx-oeil-noun
+yiddish	
 yoga	
 zambie	
 zimbabwe	
@@ -9684,6 +9909,7 @@ zéro
 échauffera	lx-echauffer-verb
 échec	
 échecs	lx-echec-noun
+échelle	
 échelles	lx-echelle-noun
 écho	
 échoir	
@@ -9711,6 +9937,7 @@ zéro
 économistes	lx-economiste-noun
 écorche	lx-ecorcher-verb
 écorcher	
+écossais	
 écouta	lx-ecouter-verb
 écoutaient	lx-ecouter-verb
 écoutais	lx-ecouter-verb
@@ -9776,6 +10003,7 @@ zéro
 élans	lx-elan-noun
 élastiques	lx-elastique-noun
 électeurs	lx-electeur-noun
+élection	
 élections	lx-election-noun
 électoraux	lx-electoral-adj
 électricité	
@@ -9807,6 +10035,7 @@ zéro
 émigrés	lx-emigre-noun lx-emigrer-verb
 éminent	
 éminente	lx-eminent-adj
+émission	
 émotion	
 émotions	lx-emotion-noun
 ému	lx-emouvoir-verb tp-emu
@@ -9823,6 +10052,7 @@ zéro
 énoncées	lx-enoncer-verb
 énoncés	lx-enonce-noun lx-enoncer-verb
 énorme	
+énormes	lx-enorme-adj
 énormément	
 épaisse	lx-epais-adj
 épaisseur	
@@ -9836,6 +10066,7 @@ zéro
 épaule	lx-epaule-noun lx-epauler-verb
 épaules	lx-epaule-noun lx-epauler-verb
 épeler	
+épi	
 épicier	
 épicé	lx-epice-adj lx-epicer-verb
 épie	lx-epier-verb
@@ -9843,7 +10074,12 @@ zéro
 épinards	
 épingle	lx-epingle-noun lx-epingler-verb
 épingles	lx-epingle-noun lx-epingler-verb
+épis	lx-epi-noun
+épisode	
+épisodes	lx-episode-noun
 épié	lx-epier-verb
+épluchait	lx-eplucher-verb
+éplucher	
 éponge	lx-eponge-noun lx-eponger-verb
 époque	
 époques	lx-epoque-noun
@@ -9871,6 +10107,7 @@ zéro
 équations	lx-equation-noun
 équipage	
 équipe	lx-equipe-noun lx-equiper-verb
+équipes	lx-equipe-noun lx-equiper-verb
 équipée	lx-equiper-verb lx-equipee-noun
 érable	
 érables	lx-erable-noun
@@ -9982,6 +10219,8 @@ zéro
 éviter	
 évitez	lx-eviter-verb
 évité	lx-eviter-verb
+évoque	lx-evoquer-verb
+évoquer	
 événement	
 événements	lx-evenement-noun
 évêque	

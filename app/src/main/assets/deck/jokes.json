@@ -1,0 +1,345 @@
+{
+ "version": 1,
+ "jokes": [
+  {
+   "id": "terieur",
+   "level": "A2",
+   "ask": "Monsieur et Madame Térieur ont deux fils. Comment s'appellent-ils ?",
+   "ask_en": "Mr and Mrs Térieur have two sons. What are they called?",
+   "answer": "Alain et Alex.",
+   "answer_en": "Alain and Alex.",
+   "why": "Say the names aloud. Alain Térieur sounds like « à l'intérieur » (inside), and Alex Térieur like « à l'extérieur » (outside). There are hundreds of « Monsieur et Madame » jokes."
+  },
+  {
+   "id": "lettre-o",
+   "level": "A1",
+   "ask": "Quelle est la lettre la plus mouillée ?",
+   "ask_en": "Which is the wettest letter?",
+   "answer": "Le O.",
+   "answer_en": "The O.",
+   "why": "The letter O sounds just like « eau » (water)."
+  },
+  {
+   "id": "sable",
+   "level": "A2",
+   "ask": "Deux grains de sable arrivent à la plage. L'un dit à l'autre…",
+   "ask_en": "Two grains of sand arrive at the beach. One says to the other…",
+   "answer": "« Il y a du monde, aujourd'hui ! »",
+   "answer_en": "\"It's busy today!\"",
+   "why": "« Il y a du monde » means there are a lot of people. The beach is full, of sand."
+  },
+  {
+   "id": "chasseur",
+   "kind": "twister",
+   "level": "A2",
+   "ask": "Un chasseur sachant chasser sait chasser sans son chien.",
+   "ask_en": "A hunter who knows how to hunt can hunt without his dog."
+  },
+  {
+   "id": "toto-marcher",
+   "level": "A2",
+   "ask": "« Toto, conjugue le verbe marcher au présent.\n– Je… marche… Tu… marches… Il… marche…\n– Plus vite, Toto ! »",
+   "ask_en": "\"Toto, conjugate the verb to walk in the present.\"\n\"I… walk… You… walk… He… walks…\"\n\"Faster, Toto!\"",
+   "answer": "« Je cours, tu cours, il court ! »",
+   "answer_en": "\"I run, you run, he runs!\"",
+   "why": "Toto, the schoolboy who always has an answer, is in hundreds of French jokes. The teacher wants him to speak faster, so he runs: « courir »."
+  },
+  {
+   "id": "electricien",
+   "level": "B1",
+   "ask": "Quel est le comble pour un électricien ?",
+   "ask_en": "What's the worst thing that can happen to an electrician?",
+   "answer": "Ne pas être au courant.",
+   "answer_en": "Not to know what's going on.",
+   "why": "« Être au courant » means to know about something, and « le courant » is also the electric current. « Le comble », the height of irony, starts a whole family of jokes."
+  },
+  {
+   "id": "the",
+   "level": "A1",
+   "ask": "Quelle est la lettre qu'on boit le matin ?",
+   "ask_en": "Which letter do people drink in the morning?",
+   "answer": "Le T.",
+   "answer_en": "The T.",
+   "why": "The letter T sounds like « thé » (tea), in French as in English."
+  },
+  {
+   "id": "cinq-chiens",
+   "kind": "twister",
+   "level": "A1",
+   "ask": "Cinq chiens chassent six chats.",
+   "ask_en": "Five dogs are chasing six cats."
+  },
+  {
+   "id": "carotte",
+   "level": "A2",
+   "ask": "Deux bonshommes de neige sont dans un jardin. L'un demande à l'autre…",
+   "ask_en": "Two snowmen are in a garden. One asks the other…",
+   "answer": "« Tu ne trouves pas que ça sent la carotte ? »",
+   "answer_en": "\"Don't you think it smells of carrots?\"",
+   "why": "« Ça sent la carotte » means it smells of carrots. Look at a snowman's nose."
+  },
+  {
+   "id": "imprimante",
+   "level": "B1",
+   "ask": "Que dit une imprimante qui tombe dans l'eau ?",
+   "ask_en": "What does a printer say when it falls into the water?",
+   "answer": "« J'ai papier ! »",
+   "answer_en": "\"I have paper!\"",
+   "why": "Said fast, it sounds like « J'ai pas pied ! », I can't touch the bottom. In careful French, « Je n'ai pas pied »."
+  },
+  {
+   "id": "gateaux",
+   "level": "A2",
+   "ask": "« Toto, tu as dix gâteaux et tu en manges neuf. Qu'est-ce que tu as ? »",
+   "ask_en": "\"Toto, you have ten cakes and you eat nine. What do you have?\"",
+   "answer": "« Mal au ventre ! »",
+   "answer_en": "\"A stomach ache!\"",
+   "why": "The teacher waits for a number. But « avoir mal au ventre » also starts with « avoir »."
+  },
+  {
+   "id": "tortues",
+   "kind": "twister",
+   "level": "A2",
+   "ask": "Trois tortues trottaient sur un trottoir très étroit.",
+   "ask_en": "Three tortoises were trotting along a very narrow pavement."
+  },
+  {
+   "id": "pharmachien",
+   "level": "A2",
+   "ask": "Comment appelle-t-on un chien qui vend des médicaments ?",
+   "ask_en": "What do you call a dog who sells medicine?",
+   "answer": "Un pharmachien.",
+   "answer_en": "A pharma-dog.",
+   "why": "It's « un pharmacien » (a pharmacist) with « un chien » (a dog) inside."
+  },
+  {
+   "id": "jaune-attend",
+   "level": "B1",
+   "ask": "Qu'est-ce qui est jaune et qui attend ?",
+   "ask_en": "What's yellow and waiting?",
+   "answer": "Jonathan.",
+   "answer_en": "Jonathan.",
+   "why": "In French, the name Jonathan sounds like « jaune attend », yellow waits."
+  },
+  {
+   "id": "parachute",
+   "level": "A2",
+   "ask": "Quel est le sport le plus silencieux ?",
+   "ask_en": "What's the quietest sport?",
+   "answer": "Le parachute.",
+   "answer_en": "Parachuting.",
+   "why": "The end of the word sounds like « chut ! », which is « shh! » in French. Say it with a finger on your lips: para-chuuut."
+  },
+  {
+   "id": "archiduchesse",
+   "kind": "twister",
+   "level": "B1",
+   "ask": "Les chaussettes de l'archiduchesse sont-elles sèches ? Archi-sèches !",
+   "ask_en": "Are the archduchess's socks dry? Bone dry!"
+  },
+  {
+   "id": "animaux-afrique",
+   "level": "A1",
+   "ask": "« Toto, donne-moi le nom de cinq animaux d'Afrique.",
+   "ask_en": "\"Toto, give me the names of five animals from Africa.\"",
+   "answer": "– Deux lions et trois éléphants ! »",
+   "answer_en": "\"Two lions and three elephants!\"",
+   "why": "Well, that makes five."
+  },
+  {
+   "id": "hibou",
+   "level": "B1",
+   "ask": "Pourquoi le hibou est-il heureux en amour ?",
+   "ask_en": "Why is the owl lucky in love?",
+   "answer": "Parce que sa femme est chouette.",
+   "answer_en": "Because his wife is lovely.",
+   "why": "« Une chouette » is another kind of owl, one without ear tufts. As an adjective, « chouette » means nice or great."
+  },
+  {
+   "id": "devoirs",
+   "level": "A2",
+   "ask": "« Madame, est-ce qu'on peut être puni pour une chose qu'on n'a pas faite ?\n– Bien sûr que non, Toto ! »",
+   "ask_en": "\"Miss, can you be punished for something you haven't done?\"\n\"Of course not, Toto!\"",
+   "answer": "« Ouf ! Je n'ai pas fait mes devoirs. »",
+   "answer_en": "\"Phew! I haven't done my homework.\"",
+   "why": "« Faire » works both times: to do something wrong, and « faire ses devoirs », to do your homework."
+  },
+  {
+   "id": "ton-the",
+   "kind": "twister",
+   "level": "B1",
+   "ask": "Ton thé t'a-t-il ôté ta toux ?",
+   "ask_en": "Has your tea taken away your cough?"
+  },
+  {
+   "id": "fevrier",
+   "level": "A2",
+   "ask": "Pendant quel mois est-ce que les gens parlent le moins ?",
+   "ask_en": "In which month do people talk the least?",
+   "answer": "En février : il n'a que vingt-huit jours.",
+   "answer_en": "In February: it has only twenty-eight days.",
+   "why": "« Ne… que » means only. In a leap year, there's one more day to talk."
+  },
+  {
+   "id": "plongeurs",
+   "level": "B1",
+   "ask": "Pourquoi les plongeurs sautent-ils toujours du bateau en arrière ?",
+   "ask_en": "Why do divers always go off the boat backwards?",
+   "answer": "Parce que sinon, ils tomberaient dans le bateau.",
+   "answer_en": "Because otherwise they'd fall into the boat.",
+   "why": "You were looking for a clever reason. « Sinon » means otherwise."
+  },
+  {
+   "id": "bonbeur",
+   "level": "A2",
+   "ask": "Monsieur et Madame Bonbeur ont un fils. Comment s'appelle-t-il ?",
+   "ask_en": "Mr and Mrs Bonbeur have a son. What's he called?",
+   "answer": "Jean.",
+   "answer_en": "Jean.",
+   "why": "Jean Bonbeur sounds like « jambon-beurre », the ham and butter sandwich sold all over France."
+  },
+  {
+   "id": "seize-chaises",
+   "kind": "twister",
+   "level": "A1",
+   "ask": "Seize chaises sèchent.",
+   "ask_en": "Sixteen chairs are drying."
+  },
+  {
+   "id": "jardinier",
+   "level": "B1",
+   "ask": "Quel est le comble pour un jardinier ?",
+   "ask_en": "What's the height of irony for a gardener?",
+   "answer": "Raconter des salades.",
+   "answer_en": "To tell tales.",
+   "why": "« Raconter des salades », literally to tell salads, is to tell people things that aren't true."
+  },
+  {
+   "id": "ceinture",
+   "level": "A2",
+   "ask": "Qu'est-ce que le zéro dit au huit ?",
+   "ask_en": "What does the zero say to the eight?",
+   "answer": "« Tu as une belle ceinture ! »",
+   "answer_en": "\"That's a nice belt!\"",
+   "why": "Write them down: an 8 is a 0 with a tight belt."
+  },
+  {
+   "id": "cafe-plouf",
+   "level": "A2",
+   "ask": "C'est l'histoire d'un homme qui entre dans un café.",
+   "ask_en": "This is the story of a man who walks into a café.",
+   "answer": "Et plouf !",
+   "answer_en": "And splash!",
+   "why": "« Un café » is a café and also a coffee. « Plouf » is the sound of something falling into a liquid."
+  },
+  {
+   "id": "scies",
+   "kind": "twister",
+   "level": "B1",
+   "ask": "Si six scies scient six cyprès, six cent six scies scient six cent six cyprès.",
+   "ask_en": "If six saws saw six cypresses, six hundred and six saws saw six hundred and six cypresses."
+  },
+  {
+   "id": "crocodile",
+   "level": "B1",
+   "ask": "Quelle est la différence entre un crocodile et un alligator ?",
+   "ask_en": "What's the difference between a crocodile and an alligator?",
+   "answer": "Il n'y en a pas : c'est caïman la même chose.",
+   "answer_en": "There isn't one: it's practically the same thing.",
+   "why": "« Un caïman » is a caiman, a cousin of both. It sounds like « quasiment », practically."
+  },
+  {
+   "id": "petit-pois",
+   "level": "A2",
+   "ask": "Qu'est-ce qui est petit et vert, et qui monte et qui descend ?",
+   "ask_en": "What's small and green, and goes up and down?",
+   "answer": "Un petit pois dans un ascenseur.",
+   "answer_en": "A pea in a lift.",
+   "why": "There's nothing more to understand. This one is just silly."
+  },
+  {
+   "id": "citron",
+   "level": "B2",
+   "ask": "Que dit un citron qui attaque une banque ?",
+   "ask_en": "What does a lemon say when it robs a bank?",
+   "answer": "« Plus un zeste ! »",
+   "answer_en": "\"Not one more zest!\"",
+   "why": "It should be « Plus un geste ! », don't move, as robbers say in films. « Le zeste » is the outer peel of a lemon."
+  },
+  {
+   "id": "dragon",
+   "kind": "twister",
+   "level": "B2",
+   "ask": "Un dragon gradé dégrade un gradé dragon.",
+   "ask_en": "A dragoon with a rank strips another of his."
+  },
+  {
+   "id": "secret",
+   "level": "B1",
+   "ask": "Plus j'ai de gardiens, moins je suis bien gardé. Qui suis-je ?",
+   "ask_en": "The more keepers I have, the less well I'm kept. What am I?",
+   "answer": "Un secret.",
+   "answer_en": "A secret.",
+   "why": "« Garder un secret » is to keep one. « Plus… moins… » works like the more… the less…"
+  },
+  {
+   "id": "peche",
+   "level": "A2",
+   "ask": "Quel est le fruit que les poissons n'aiment pas ?",
+   "ask_en": "Which fruit do fish not like?",
+   "answer": "La pêche.",
+   "answer_en": "The peach.",
+   "why": "« La pêche » is a peach, and it's also fishing."
+  },
+  {
+   "id": "canards",
+   "level": "B1",
+   "ask": "Pourquoi les canards sont-ils toujours à l'heure ?",
+   "ask_en": "Why are ducks always on time?",
+   "answer": "Parce qu'ils sont dans l'étang.",
+   "answer_en": "Because they're in the pond.",
+   "why": "« Dans l'étang » (in the pond) sounds just like « dans les temps », which means on time."
+  },
+  {
+   "id": "excuses",
+   "kind": "twister",
+   "level": "B1",
+   "ask": "Je veux et j'exige d'exquises excuses.",
+   "ask_en": "I want, and I demand, exquisite apologies."
+  },
+  {
+   "id": "camionnette",
+   "level": "B1",
+   "ask": "Monsieur et Madame Honnête ont une fille. Comment s'appelle-t-elle ?",
+   "ask_en": "Mr and Mrs Honnête have a daughter. What's she called?",
+   "answer": "Camille.",
+   "answer_en": "Camille.",
+   "why": "Camille Honnête sounds like « camionnette », a van. « Honnête » alone means honest."
+  },
+  {
+   "id": "boulanger",
+   "level": "B2",
+   "ask": "Quel est le comble pour un boulanger ?",
+   "ask_en": "What's the height of irony for a baker?",
+   "answer": "Être dans le pétrin.",
+   "answer_en": "To be in a mess.",
+   "why": "« Le pétrin » is the trough where a baker kneads dough. « Être dans le pétrin » is to be in trouble."
+  },
+  {
+   "id": "sous-marin",
+   "level": "B1",
+   "ask": "Qu'est-ce qui est vert et qui se déplace sous l'eau ?",
+   "ask_en": "What's green and moves underwater?",
+   "answer": "Un chou marin.",
+   "answer_en": "A sea cabbage.",
+   "why": "« Un chou » is a cabbage, and « chou marin » sounds like « sous-marin », a submarine."
+  },
+  {
+   "id": "dindon",
+   "kind": "twister",
+   "level": "B2",
+   "ask": "Didon dîna, dit-on, du dos dodu d'un dodu dindon.",
+   "ask_en": "Dido dined, they say, on the plump back of a plump turkey."
+  }
+ ]
+}

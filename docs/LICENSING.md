@@ -79,6 +79,7 @@ The decks are in `app/src/main/assets/deck`. All of them are under CC BY-SA 4.0,
 | `lessons.json`, `points.json` | Written for OuiLearn |
 | `sentences.json` | Sentences from the lessons and the common mistakes |
 | `mistakes.json`, `differences.json`, `gender.json`, `grammar.json`, `situations.json` | Written for OuiLearn |
+| `jokes.json` | Jokes and tongue twisters without a known author, worded, translated, and explained for OuiLearn |
 | `reading.json` | Original texts by others, and texts retold or written for OuiLearn. The translations, notes, and questions are OuiLearn's, except the English of the Canadian Charter, which is the law's own |
 | `frequency.json` | The word list, adapted from Lexique and Wiktionary, with OuiLearn's corrections and additions |
 | `vocabulary_check.json` | Words chosen from `frequency.json` |

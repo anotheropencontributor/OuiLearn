@@ -2079,6 +2079,10 @@ class WordMarkerTest {
             "socrate", "solène", "sophie", "soussio", "suède", "suez", "thierry", "thomas", "toucques", "tours", "truitonne", "tréville", "underdown", "v",
             "valbrune", "valjean", "vallière", "vasselot", "vi", "victor", "vidal", "vii", "viii", "violette", "voltaire", "washington", "x", "xavier", "xi", "xiv", "xv",
             "yasmine", "yokohama", "york", "zadig", "ève", "élodie", "élysées", "émile", "états-unis", "étienne",
+            // In the texts about culture.
+            "agecanonix", "agnan", "alceste", "alice", "annie", "arthur", "astérix", "cléo", "damien", "emma", "exupéry", "geoffroy", "hana", "idéfix",
+            "julie", "kate", "lauzon", "lucky", "luke", "léo", "megan", "michel", "mozart", "mélanie", "napoléon", "obélix", "omar", "rimouski", "rossi",
+            "saguenay", "tino", "tintin", "tom", "tremblay", "william", "zoé",
         )
         val uncovered = mutableListOf<String>()
         val deadGloss = mutableListOf<String>()

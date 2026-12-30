@@ -22,6 +22,10 @@ reading.json
   It is not an official version and is not covered by CC BY-SA 4.0.
   Authors, works and editions are listed in NOTICE.md at the project root.
 
+jokes.json
+  Jokes and tongue twisters that are told all over France and Québec and have no known author. The wording,
+  the English, and the explanations were written for OuiLearn (CC BY-SA 4.0).
+
 frequency.json
   Adapted from Lexique 4.15 (B. New, C. Pallier et al., http://www.lexique.org, CC BY-SA 4.0)
   and English Wiktionary (Wiktionary contributors, CC BY-SA 4.0 / GFDL) as extracted by

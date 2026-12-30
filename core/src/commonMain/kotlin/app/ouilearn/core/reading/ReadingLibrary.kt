@@ -95,10 +95,10 @@ object ReadingLibrary {
     /**
      * The first text at [level] not yet read, in the suggested order. An everyday text from the
      * other region is there for words the learner's [region] doesn't say, so it waits until the
-     * rest have been read.
+     * rest have been read. Those about culture have a place of their own ([Culture.next]).
      */
     fun next(texts: List<ReadingText>, level: Level, read: Set<String>, region: Region): ReadingText? {
-        val unread = texts.filter { it.level == level && it.id !in read }
+        val unread = texts.filter { it.level == level && it.culture == null && it.id !in read }
         return unread.firstOrNull { suits(it, region) } ?: unread.firstOrNull()
     }
 
@@ -111,7 +111,7 @@ object ReadingLibrary {
     fun mostKnown(texts: List<ReadingText>, level: Level, read: Set<String>, region: Region, known: Map<String, KnownWords>): List<ReadingText> {
         if (!goesByKnownWords(level)) return emptyList()
         fun share(text: ReadingText) = known[text.id]?.share ?: 0f
-        val unread = texts.filter { it.level == level && !it.paged && it.id !in read }
+        val unread = texts.filter { it.level == level && it.culture == null && !it.paged && it.id !in read }
             .sortedWith(compareBy<ReadingText> { !suits(it, region) }.thenByDescending(::share))
         return unread.takeIf { ordered -> ordered.isNotEmpty() && share(ordered.first()) >= ENOUGH }.orEmpty()
     }

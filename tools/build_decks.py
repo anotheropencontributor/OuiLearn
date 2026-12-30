@@ -68,6 +68,7 @@ def steps(versions, lexique=None, kaikki=None, words=()):
     # A card left without an example takes one from the lessons.
     yield "fit_examples.py",
     yield "build_reading.py", versions["reading.json"]
+    yield "build_jokes.py", versions["jokes.json"]
     # The grammar points name lessons, common mistakes, and words from the texts.
     yield "build_points.py", versions["points.json"]
     yield "build_sentences.py", versions["sentences.json"]

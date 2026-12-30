@@ -13,11 +13,16 @@ package app.ouilearn.core
 
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.lessons.Lessons
+import app.ouilearn.core.reading.Culture
+import app.ouilearn.core.reading.CultureGroup
+import app.ouilearn.core.reading.JokeKind
 import app.ouilearn.core.reading.Reading
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.reading.ReadingForm
 import app.ouilearn.core.reading.ReadingKind
 import app.ouilearn.core.reading.ReadingLicence
+import app.ouilearn.core.reading.ReadingTheme
+import app.ouilearn.core.reading.from
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -70,7 +75,10 @@ class ReadingTest {
 
     @Test
     fun everyTextAsksTwoOrThreeQuestionsItAnswers() {
-        texts.forEach { t ->
+        // A text about culture is for the pleasure of it.
+        val (culture, asked) = texts.partition { it.culture != null }
+        assertTrue(culture.all { it.questions.isEmpty() || it.questions.size in 2..3 })
+        asked.forEach { t ->
             // A long read asks at the end of its pages, so it may have up to two a page.
             assertTrue(t.questions.size in 2..maxOf(3, 2 * t.pages.size), "${t.id}: ${t.questions.size} questions")
             assertEquals(t.questions.size, t.pages.sumOf { it.questions.size }, "${t.id}: a question on no page")
@@ -138,6 +146,47 @@ class ReadingTest {
         assertEquals(2, provencal.size)
         provencal.forEach { assertTrue(it.footnote?.contains("le loup la mangea") == true, "« ${it.fr} » needs the French under it") }
         assertTrue(texts.flatMap { it.paragraphs }.all { it.footnote == null || it.footnote.isNotBlank() })
+    }
+
+    @Test
+    fun textsAboutCultureSayWhatTheyAreAbout() {
+        val culture = texts.filter { it.culture != null }
+        assertEquals(culture, texts.filter { it.theme == ReadingTheme.Culture })
+        for (t in culture) assertTrue(!t.hook.isNullOrBlank() && t.kind == ReadingKind.Written && t.minutes <= 3, "${t.id}: needs a line that says what it is about, and is a short text")
+        assertTrue(texts.none { it.culture == null && it.hook != null })
+        for (group in CultureGroup.entries) for (region in listOf(Region.France, Region.Quebec)) assertTrue(culture.count { it.culture == group && it.from == region } >= 4, "$group, $region")
+    }
+
+    @Test
+    fun theNextTextAboutCultureSuitsTheLearner() {
+        val first = Culture.next(texts, Level.A2, emptySet(), Region.Quebec)!!
+        assertEquals(listOf(Level.A2, Region.Quebec), listOf(first.level, first.from))
+        // Every one of them comes once: the level first, then the region.
+        val read = mutableSetOf(first.id)
+        while (true) {
+            val next = Culture.next(texts, Level.A2, read, Region.Quebec) ?: break
+            if (next.level != Level.A2) assertTrue(texts.none { it.culture != null && it.level == Level.A2 && it.id !in read })
+            read += next.id
+        }
+        assertEquals(texts.filter { it.culture != null }.map { it.id }.toSet(), read)
+        // From C1 on they are the hardest there are.
+        assertEquals(Level.B2, Culture.next(texts, Level.C1, emptySet(), Region.France)?.level)
+    }
+
+    @Test
+    fun aJokeADay() {
+        val jokes = Culture.parseJokes(File(deckDir, "jokes.json").readText()).jokes
+        assertEquals(jokes.size, jokes.distinctBy { it.id }.size)
+        for (joke in jokes) {
+            assertTrue(joke.ask.isNotBlank() && joke.askEn.isNotBlank(), joke.id)
+            assertEquals(joke.kind == JokeKind.Joke, listOf(joke.answer, joke.answerEn, joke.why).all { !it.isNullOrBlank() }, joke.id)
+        }
+        val today = Culture.jokes(jokes, Level.A1, 20_000)
+        assertTrue(today.size >= 20 && today.all { it.level <= Level.A2 })
+        assertEquals(today.size, (20_000L..<20_000L + today.size).map { Culture.jokes(jokes, Level.A1, it).first() }.distinct().size)
+        assertEquals(today.drop(1) + today.first(), Culture.jokes(jokes, Level.A1, 20_001))
+        assertEquals(jokes.toSet(), Culture.jokes(jokes, Level.B2, 3).toSet())
+        assertTrue(Culture.jokes(emptyList(), Level.A1, 3).isEmpty())
     }
 
     @Test

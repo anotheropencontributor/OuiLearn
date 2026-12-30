@@ -39,8 +39,8 @@ The rules of a study session, sorting easier words, and what the app offers next
 
 Only one direction of a word is studied per day, so one card doesn't give away the other's answer:
 
-- A review card waits while the word's other direction is in its learning steps, or if that direction was already reviewed that day, even in an earlier session or in a direction that has been turned off since. If both are due, one is picked and the other comes on a later day. A card left in its steps in a direction the learner no longer studies holds nothing after that day, since nothing would bring it out of them.
-- If both directions are in their steps, as after joining the progress of two devices, one comes and the other waits a day.
+- A review card waits while the word's other direction is in its learning steps, or if that direction was already reviewed that day, even in an earlier session or in a direction that has been turned off since. If both are due, one is picked and the other comes on a later day. A card in its steps that no session would show, such as one in a direction the learner no longer studies, holds nothing after that day, since nothing would bring it out of them.
+- If both directions are in their steps, as after joining the progress of two devices, one comes and the other waits a day. A mark such as **Not sure** isn't an answer, so a card goes on with its steps after it.
 - A word isn't introduced if its other direction is already in the session, is in its learning steps, or was introduced or reviewed earlier that day.
 - A session that was left open drops a card when its turn comes if the word was answered in another direction elsewhere that day (`StudyViewModel.changed`).
 - When both directions are studied, new cards take turns: a word already met in the other direction, then a word not met yet. Neither waits behind a long list of the other. With one new card a day, each gets a day in turn.

@@ -439,6 +439,14 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         return Undo(before = card, after = updated, reviewId)
     }
 
+    /** Whether the word of [card], one of [all] its cards, was answered in another direction today and later than [card] was. */
+    suspend fun answeredOtherWay(card: CardEntity, all: List<CardEntity>, settings: Settings, now: Long = nowMillis()): Boolean {
+        val last = card.lastReview ?: 0
+        if (all.none { it.direction != card.direction && (it.lastReview ?: 0) > last }) return false
+        val day = StudyDay(settings.dayStartHour)
+        return db.reviews().answeredOtherWay(card.entryId, card.direction, after = last, since = day.start(now), until = day.end(now))
+    }
+
     /**
      * Takes an answer back. False, with nothing changed, when the card is no longer as the answer
      * left it: marked, reset, deleted or answered somewhere else since, which this would lose.

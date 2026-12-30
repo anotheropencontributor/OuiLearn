@@ -131,6 +131,56 @@ class CardDirectionsTest {
         assertEquals(listOf(Direction.Production), asked("q1"))
     }
 
+    /** « Not sure » dates the word's settled cards, but nobody was asked anything. */
+    @Test
+    fun aMarkDoesntSendACardInItsStepsAway() = runBlocking {
+        started("w1", Direction.Recognition)
+        started("w1", Direction.Production)
+        db.cards().upsert(card("w1", Direction.Production).copy(stability = 20.0, due = noon + 9 * day))
+        answer("w1", Direction.Recognition, Rating.Again)
+        db.cards().upsert(card("w1", Direction.Recognition).copy(stability = 1.0))
+        repo.setFlag("w1", Flag.Shaky, both, now = noon + 1_000)
+        assertEquals(noon + 1_000, card("w1", Direction.Production).lastReview)
+        assertEquals(listOf(Direction.Recognition), asked("w1", now = noon + 2_000))
+        assertEquals(1, due(both, noon + 2_000))
+    }
+
+    /** Someone who studies one direction has never seen the other card, which the mark dates too. */
+    @Test
+    fun aMarkOnADirectionNotStudiedHoldsNothing() = runBlocking {
+        started("w1", Direction.Production)
+        db.cards().upsert(card("w1", Direction.Production).copy(stability = 1.0))
+        repo.setFlag("w1", Flag.Shaky, toFrench, now = noon)
+        assertEquals(CardState.Review, card("w1", Direction.Recognition).state)
+        assertEquals(listOf(Direction.Production), asked("w1", toFrench, noon + 1_000))
+        assertEquals(1, due(toFrench, noon + 1_000))
+    }
+
+    /** From a clock that was ahead, or put away on another device before their progress was joined. */
+    @Test
+    fun stepsThatNoSessionGoesOnWithHoldNothing() = runBlocking {
+        started("w1", Direction.Recognition, last = noon + 300 * day, due = noon + 300 * day, state = CardState.Learning)
+        started("w1", Direction.Production)
+        started("w2", Direction.Recognition, last = noon - 3 * day, due = noon - 3 * day, state = CardState.Learning)
+        started("w2", Direction.Production, state = CardState.Relearning)
+        db.cards().upsert(card("w2", Direction.Recognition).copy(flag = Flag.Ignored))
+        for (word in listOf("w1", "w2")) assertEquals(word, listOf(Direction.Production), asked(word))
+        assertEquals(2, due(both, noon))
+    }
+
+    /** Only the card asked for comes when its region is left out, so the other one in its steps takes nothing from the count. */
+    @Test
+    fun aNewCardAskedForCountsBesideOneThatCantCome() = runBlocking {
+        val word = Entry(id = "q1", type = EntryType.Word, level = Level.A1, term = "chum", en = listOf("friend"), region = Region.Quebec, rank = 1)
+        DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = listOf(word)))
+        started("q1", Direction.Recognition, last = noon - 3 * day, state = CardState.Learning)
+        db.cards().upsert(card("q1", Direction.Production).copy(priority = 1))
+        for ((mode, beside) in listOf(StudyMode.All to true, StudyMode.NewOnly to false)) {
+            assertEquals(listOf(Direction.Production), asked("q1", mode = mode))
+            assertEquals(21, repo.observeFreshCount(both, noon, limit = 100, besideReviews = beside).first())
+        }
+    }
+
     @Test
     fun anAnswerTakenBackLetsTheOtherDirectionComeAgain() = runBlocking {
         started("w1", Direction.Production)

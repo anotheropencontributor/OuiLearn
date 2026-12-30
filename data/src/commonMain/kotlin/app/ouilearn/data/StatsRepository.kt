@@ -208,10 +208,11 @@ class StatsRepository(
         ) { reviewed, due, (alone, beside, anyLeft), introduced, history ->
             val behind = due.cards.behind
             // A word whose review the daily maximum holds back isn't in the session, so its new card can be.
-            // The session's reviews come off all there are, which the first number stops short of.
+            // The session's reviews come off all there are, which the first number stops short of. Words in their
+            // learning steps aren't among them.
             val counted = if (due.cards.held > 0 && alone == enough && beside < enough)
                 study.observeFreshCount(s, now, limit = enough + due.cards.count, besideReviews = false).first() else alone
-            val fresh = maxOf(beside, counted - due.cards.count)
+            val fresh = maxOf(beside, counted - (due.cards.count - due.cards.learning))
             val all = minOf(alone, (s.newPerDay - introduced).coerceAtLeast(0))
             val perDay = if (due.cards.fewNew) AfterBreak.few(s.newPerDay, s.dailyGoal) else s.newPerDay
             val available = if (behind) 0 else minOf(fresh, (perDay - introduced).coerceAtLeast(0))

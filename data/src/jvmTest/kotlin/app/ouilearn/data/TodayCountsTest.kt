@@ -129,6 +129,23 @@ class TodayCountsTest {
         assertEquals(listOf(15, StudyRepository.MORE_NEW), listOf(some.newAvailable, some.newBeyond))
     }
 
+    /** With reviews held back, the count goes by all new cards less the session's reviews. Words in their steps are in neither. */
+    @Test
+    fun wordsInTheirStepsTakeNoNewCardFromTheCount() = runBlocking {
+        settings.update { it.copy(newPerDay = 100, maxReviewsPerDay = 5, pauseNewWhenBehind = false) }
+        val now = nowMillis()
+        val before = now - 3 * 86_400_000L
+        db.cards().upsertAll(
+            (1..60).map { n ->
+                db.cards().forEntry("w$n").first { it.direction == Direction.Recognition }
+                    .copy(state = if (n <= 20) CardState.Learning else CardState.Review, introducedAt = before, lastReview = before, due = before + 600_000, reps = 2, stability = 2.0, difficulty = 5.0)
+            },
+        )
+        val session = StudyRepository(db).buildSession(settings.current()).cards
+        assertEquals(35, session.count { it.state == CardState.New })
+        assertEquals(35, stats.today().first().newAvailable)
+    }
+
     /**
      * Once every card in the learner's levels has been started, Today says so instead of promising
      * new cards tomorrow. A card held back only for today, as a word's second direction is, still

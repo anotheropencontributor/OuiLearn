@@ -282,8 +282,17 @@ private const val MET = "state IN ('Learning', 'Review', 'Relearning')"
  */
 private const val FRESH_FLAG = "(c.flag = 'None' OR (c.flag = 'Shaky' AND c.direction = 'Listening'))"
 
-/** True when card `s`, of the same word as an `e` beside it, is in learning steps that a session would go on with. */
-private const val STEPS_COME = "(s.state IN ('Learning', 'Relearning') AND s.direction IN (:directions) AND ((e.region IN (:regions) AND NOT ($UNLISTED)) OR s.priority > 0))"
+/** True when card `s`, of the same word as an `e` beside it, isn't kept out by its mark, its direction, or its region. */
+private const val STUDIED = """(s.direction IN (:directions) AND s.flag != 'Ignored' AND (:includeMastered OR s.flag != 'Mastered')
+    AND ((e.region IN (:regions) AND NOT ($UNLISTED)) OR s.priority > 0))"""
+
+/** True when card `s` is in learning steps that a session of the day ending at `:until` goes on with. */
+private const val STEPS_COME = "(s.state IN ('Learning', 'Relearning') AND s.due < :until AND $STUDIED)"
+
+/** True when card `s` was answered on the study day. Its last review can also be the time of a mark, which gives nothing away. */
+private const val ANSWERED = """
+    SELECT 1 FROM reviews r WHERE r.entryId = s.entryId AND r.direction = s.direction AND r.reviewedAt >= :dayStart AND r.reviewedAt < :until
+"""
 
 /**
  * True when another direction of card `c`'s word was reviewed since `:dayStart` or is in its learning
@@ -294,17 +303,17 @@ private const val STEPS_COME = "(s.state IN ('Learning', 'Relearning') AND s.dir
  */
 private const val SIBLING_BUSY = """
     SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.direction != c.direction
-        AND ((s.lastReview >= :dayStart AND s.lastReview < :until) OR $STEPS_COME)
+        AND ((s.lastReview >= :dayStart AND s.lastReview < :until AND (s.direction IN (:directions) OR EXISTS ($ANSWERED))) OR $STEPS_COME)
 """
 
 /**
  * True when card `c` is in its learning steps and another direction of its word goes first: one answered
  * later the same day, or of two left from earlier days the one that has waited longer. Two devices joined, or a
- * direction studied alone for a while, can leave both in their steps. A mark isn't an answer.
+ * direction studied alone for a while, can leave both in their steps.
  */
 private const val SIBLING_FIRST = """
     SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.direction != c.direction
-        AND ((s.reps > 0 AND s.lastReview >= :dayStart AND s.lastReview < :until AND s.lastReview > COALESCE(c.lastReview, 0))
+        AND (EXISTS ($ANSWERED AND r.reviewedAt > COALESCE(c.lastReview, 0))
             OR (COALESCE(c.lastReview, 0) < :dayStart AND $STEPS_COME AND (s.due < c.due OR (s.due = c.due AND s.direction < c.direction))))
 """
 
@@ -765,9 +774,8 @@ interface CardDao {
                 SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.direction != c.direction
                     AND ((s.introducedAt >= :dayStart AND s.introducedAt < :dayEnd) OR (s.lastReview >= :dayStart AND s.lastReview < :dayEnd)))
             AND NOT EXISTS (
-                SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.direction IN (:directions) AND s.state != 'New'
-                    AND (s.due < :dueBefore OR (s.state IN ('Learning', 'Relearning') AND s.due < :stepsBefore))
-                    AND s.flag != 'Ignored' AND (:includeMastered OR s.flag != 'Mastered'))
+                SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.state != 'New'
+                    AND (s.due < :dueBefore OR (s.state IN ('Learning', 'Relearning') AND s.due < :stepsBefore)) AND $STUDIED)
             AND (:sentences OR e.type != 'Sentence')
         LIMIT :limit)
         """
@@ -936,6 +944,15 @@ data class CardMaturity(val state: String, val flag: String, val settled: Boolea
 interface ReviewDao {
     @Insert
     suspend fun insert(review: ReviewEntity): Long
+
+    /** Whether word [entryId] was answered in another direction than [direction] later than [after], from [since] up to, but not at, [until]. */
+    @Query(
+        """
+        SELECT EXISTS (SELECT 1 FROM reviews WHERE entryId = :entryId AND direction != :direction
+            AND reviewedAt > :after AND reviewedAt >= :since AND reviewedAt < :until)
+        """
+    )
+    suspend fun answeredOtherWay(entryId: String, direction: Direction, after: Long, since: Long, until: Long): Boolean
 
     @Query("SELECT id FROM reviews WHERE entryId = :entryId AND direction = :direction AND reviewedAt = :reviewedAt")
     suspend fun idOf(entryId: String, direction: Direction, reviewedAt: Long): Long?

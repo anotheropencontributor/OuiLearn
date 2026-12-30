@@ -51,6 +51,7 @@ import app.ouilearn.ui.platform.Sound
 import app.ouilearn.ui.platform.Sounds
 import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.platform.SpeechEnd
+import app.ouilearn.ui.platform.nowMillis
 import app.ouilearn.ui.settled
 import java.io.File
 import java.nio.file.Files
@@ -518,6 +519,21 @@ class StudyFlowTest {
         }
         assertEquals(0, vm.settled { it.finished }.reviewed)
         assertEquals(3, db.reviews().all().size)
+    }
+
+    /** A mark dates the word's other card as an answer does. */
+    @Test
+    fun aWordMarkedSinceItsAnswerIsStillAsked() = runBlocking(Dispatchers.Main) {
+        settings.update { it.copy(newPerDay = 0) }
+        val now = nowMillis()
+        val (asked, other) = db.cards().forEntry("w1").partition { it.direction == Direction.Recognition }
+        db.cards().upsert(asked.single().copy(state = CardState.Relearning, stability = 1.0, difficulty = 5.0, due = now - 60_000, lastReview = now - 120_000, reps = 3, introducedAt = now - 86_400_000L * 9))
+        db.cards().upsert(other.first { it.direction == Direction.Production }.copy(state = CardState.Review, stability = 20.0, difficulty = 5.0, due = now + 86_400_000L * 9, lastReview = now - 86_400_000L * 9, reps = 3, introducedAt = now - 86_400_000L * 20))
+        StudyRepository(db).setFlag("w1", Flag.Shaky, settings.current())
+        val vm = open()
+        vm.answer(Rating.Easy)
+        assertEquals(1, vm.settled { it.finished }.reviewed)
+        assertEquals(Direction.Recognition, db.reviews().all().single().direction)
     }
 
     @Test

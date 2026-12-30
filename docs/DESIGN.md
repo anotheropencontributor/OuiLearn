@@ -338,7 +338,7 @@ A sheet that slides up from the bottom suits a thumb. On a computer it is far fr
 
 A click beside a window closes it, as it does a menu. It would be a costly slip with a pasted routine or a report half written, so once something is typed, only ✕, Esc, or a button closes the window. Writing a card or a text stays a page of its own, because it takes longer and needs the room.
 
-The explanation of a tapped word would cover the sentence it explains if it stood in the middle, so it opens beside the text.
+The explanation of a tapped word would cover the sentence it explains if it stood in the middle, so it opens beside the text. A click on another word there shows that word in the same window, since a learner who looks up one often looks up the next. A click on the open word closes it, like one anywhere else on the page.
 
 #### The overview beside a page
 

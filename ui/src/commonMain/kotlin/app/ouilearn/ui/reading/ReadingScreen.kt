@@ -166,6 +166,7 @@ import app.ouilearn.ui.components.WordAndMeaning
 import app.ouilearn.ui.components.WordMarks
 import app.ouilearn.ui.components.WordPanel
 import app.ouilearn.ui.components.WordSheetHost
+import app.ouilearn.ui.components.coversWords
 import app.ouilearn.ui.components.WordTools
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.belowFold
@@ -1001,6 +1002,7 @@ private fun ReadingPage(
                         .align(if (facing) Alignment.BottomStart else Alignment.BottomCenter)
                         .then(if (facing && line != null) Modifier.width(with(density) { line.pixels.toDp() }).wrapContentWidth() else Modifier)
                         .padding(bottom = PILL_GAP_BELOW)
+                        .coversWords()
                         .graphicsLayer {
                             translationY = away * (size.height + PILL_GAP_BELOW.toPx())
                             alpha = 1f - away

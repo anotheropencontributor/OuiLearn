@@ -34,6 +34,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -488,7 +489,12 @@ class WordTools(
         text.value = OpenText(glossary, lines)
     }
 
+    /** How many words have been opened here. */
+    internal var opened = 0
+        private set
+
     fun open(word: MarkWord) {
+        opened++
         val sheet = when {
             word.id.startsWith(WordMarks.GLOSSARY_PREFIX) -> WordSheetUi(null, word.term, word.gloss, surface = word.surface)
             word.id.startsWith(WordMarks.UNKNOWN_PREFIX) -> WordSheetUi(null, word.term, "", status = WordStatus.Unknown)
@@ -650,9 +656,18 @@ fun MarkedText(
     val open = remember(pressedWord) {
         { f: FoundWord ->
             val word = f.tapped()
-            pressedWord.set(word.surface ?: word.term, place.of(layout, f.start, f.end))
+            pressedWord.set(word.surface ?: word.term, place.of(layout, f.start, f.end), place.at)
             tap(word)
         }
+    }
+    val shown by rememberUpdatedState(found)
+    DisposableEffect(pressedWord) {
+        val words = object : WordsOnPage {
+            override val at get() = place.at
+            override fun wordAt(there: Offset) = place.offsetOf(layout, there)?.let { i -> shown.firstOrNull { i in it.start until it.end } }?.let { f -> { open(f) } }
+        }
+        pressedWord.add(words)
+        onDispose { pressedWord.remove(words) }
     }
     val pressed = MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)
     val annotated: AnnotatedString = if (found.isEmpty()) (if (french) saidInFrench(text) else text) else remember(text, found, pressed) {
@@ -720,6 +735,16 @@ fun MarkedText(
 private class PlacedText {
     var at: LayoutCoordinates? = null
 
+    /** The letter of [text] at [there] in the app's window. */
+    fun offsetOf(text: TextLayoutResult?, there: Offset): Int? {
+        val on = at?.takeIf { it.isAttached } ?: return null
+        val here = on.windowToLocal(there)
+        val line = (0 until (text ?: return null).lineCount).firstOrNull { here.y >= text.getLineTop(it) && here.y < text.getLineBottom(it) } ?: return null
+        val near = text.getOffsetForPosition(here)
+        // A place between two letters counts for the nearer one, which can be the one after.
+        return listOf(near, near - 1).firstOrNull { i -> i in text.layoutInput.text.indices && text.getLineForOffset(i) == line && text.getBoundingBox(i).let { here.x >= it.left && here.x < it.right } }
+    }
+
     fun of(text: TextLayoutResult?, start: Int, end: Int): PressedPlace? {
         val on = at?.takeIf { it.isAttached } ?: return null
         val all = text?.layoutInput?.text?.text ?: return null
@@ -744,9 +769,26 @@ fun WordSheet(
     onMakeOwn: ((String) -> Unit)?,
     onOpenGrammar: ((String) -> Unit)? = null,
     onOpenOther: () -> Unit = {},
+    /** Whether a click outside, on what a text opens there, has opened that word here. */
+    opensHere: (() -> Unit) -> Boolean = { false },
 ) {
-    val place = LocalPressedWord.current.let { pressed -> remember { pressed.take(ui.surface, ui.term) } }
-    AppSheet(onDismissRequest = onDismiss, title = ui.term, heading = { WordHeading(ui, onSpeak) }, fullHeight = true, size = WindowSize.Word, beside = place, selectable = true) {
+    val pressed = LocalPressedWord.current
+    val taken = remember { arrayOf(pressed.take(ui.surface, ui.term)) }
+    // Another word of the text was clicked, or this one elsewhere. Until its meaning is here, the window stays where it is.
+    val place = remember(pressed.count, ui.surface, ui.term) {
+        if (pressed.isOneOf(ui.surface, ui.term)) taken[0] = pressed.take(ui.surface, ui.term)
+        taken[0]
+    }
+    AppSheet(
+        onDismissRequest = onDismiss,
+        title = ui.term,
+        heading = { WordHeading(ui, onSpeak) },
+        fullHeight = true,
+        size = WindowSize.Word,
+        beside = place,
+        onOutside = { at -> place != null && !place.word.contains(at) && pressed.wordAt(at)?.let(opensHere) == true },
+        selectable = true,
+    ) {
         WordMeaning(ui, region, onLearn, onSpeak, onOpenEntry, onMakeOwn, onOpenGrammar, onOpenOther)
     }
 }
@@ -939,6 +981,7 @@ fun WordSheetHost(
         onMakeOwn = tools.closing(onMakeOwn),
         onOpenGrammar = tools.closing(onOpenGrammar),
         onOpenOther = tools::openOther,
+        opensHere = { open -> tools.opened.let { before -> open(); tools.opened != before } },
     )
 }
 

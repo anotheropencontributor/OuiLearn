@@ -35,6 +35,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -89,8 +90,9 @@ fun SheetTitle(modifier: Modifier = Modifier) {
  * [title] names it for a screen reader, and [heading] draws it. [fullHeight] opens a sheet at full
  * height only, for one that reads from the top. A window is as high as its content and as wide as its
  * [size]. It stands [beside] a word that was clicked, if there is one. The text of a [selectable]
- * window can be copied with a mouse. While something is [typed] in it, a click outside leaves it open.
- * [margin] is what the content leaves free at its sides, for the heading of a window to line up with.
+ * window can be copied with a mouse. A click outside closes it, unless something is [typed] in it or
+ * [onOutside] has a use for the click. [margin] is what the content leaves free at its sides, for the
+ * heading of a window to line up with.
  *
  * A sheet stands elsewhere than the page under it, so it has no [LocalFold]. Text that belongs to the
  * selection of a page crashes on a press when it stands in another window than that page, so a sheet
@@ -105,6 +107,7 @@ fun AppSheet(
     fullHeight: Boolean = false,
     size: WindowSize = WindowSize.Regular,
     beside: PressedPlace? = null,
+    onOutside: (Offset) -> Boolean = { false },
     selectable: Boolean = false,
     typed: Boolean = false,
     margin: Dp = SHEET_MARGIN,
@@ -116,7 +119,7 @@ fun AppSheet(
         // Settled as it opens. Changed later, by a phone that is folded, it would lose its place and what was typed.
         val inWindow = opensInWindow().let { now -> remember { now } }
         if (inWindow) {
-            AppWindow(onDismissRequest, title, heading, size, beside, selectable, typed, margin, containerColor, content)
+            AppWindow(onDismissRequest, title, heading, size, beside, onOutside, selectable, typed, margin, containerColor, content)
             return
         }
         val state = if (fullHeight) {

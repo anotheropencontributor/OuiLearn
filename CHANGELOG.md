@@ -112,7 +112,7 @@ This version adds more than 400 cards and brings new cards in an order put toget
 ### On a computer
 
 - Explanations, filters, and lists such as the endings of **Le or la?** open in a window over the page, with a title and a ✕. They used to slide up from the bottom as on a phone. Tablets have the windows too.
-- A word you click in a text is explained beside the text, so its sentence stays in sight.
+- A word you click in a text is explained beside the text, so its sentence stays in sight. A click on another word shows that one at once.
 - Adding a step to your routine, long-term goals, reminders, pasting a routine, sharing a routine or a text, and the page for a finished level are windows as well. They used to take the whole page.
 - ✕, Esc, or a click outside closes a window. Once you have typed or pasted something, a click outside leaves it open. The same goes for reporting a mistake, giving feedback, and the other dialogs you type in.
 - Ctrl 1 to Ctrl 5 (⌘1 to ⌘5 on a Mac) open the five pages from the number pad as well.

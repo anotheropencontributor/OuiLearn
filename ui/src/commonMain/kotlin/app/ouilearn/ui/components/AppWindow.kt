@@ -35,9 +35,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -47,11 +50,16 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.findRootCoordinates
+import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.dismiss
@@ -110,25 +118,76 @@ internal fun opensInWindow(): Boolean = pointsWithMouse() || (tabletScreen() && 
 /** Where in the app's window a [word] was pressed, the [sentence] it is in, and the [text] around that. */
 data class PressedPlace(val word: Rect, val sentence: Rect, val text: Rect)
 
+/** A text on a page whose words open. */
+internal interface WordsOnPage {
+    val at: LayoutCoordinates?
+
+    /** What a click [there] in the app's window opens, if it is on a word. */
+    fun wordAt(there: Offset): (() -> Unit)?
+}
+
 /** The word pressed last in a text and its place, for what opens [beside][AppSheet] it. */
 internal class PressedWord {
     private var surface: String? = null
     private var at: PressedPlace? = null
+    private var layer: LayoutCoordinates? = null
+    private val texts = mutableListOf<WordsOnPage>()
+    private val covers = mutableListOf<() -> LayoutCoordinates?>()
 
-    fun set(surface: String, at: PressedPlace?) {
+    /** How many words have been pressed: the same one can be pressed again elsewhere in a text. */
+    var count by mutableIntStateOf(0)
+        private set
+
+    fun set(surface: String, at: PressedPlace?, text: LayoutCoordinates? = null) {
         this.surface = surface
         this.at = at
+        layer = text?.takeIf { it.isAttached }?.findRootCoordinates()
+        count++
+    }
+
+    /** Whether the last word pressed is one of [words], and its place hasn't been taken. */
+    fun isOneOf(vararg words: String?) = at != null && surface in words
+
+    fun add(text: WordsOnPage) = texts.add(text)
+    fun remove(text: WordsOnPage) = texts.remove(text)
+    fun addCover(cover: () -> LayoutCoordinates?) = covers.add(cover)
+    fun removeCover(cover: () -> LayoutCoordinates?) = covers.remove(cover)
+
+    /**
+     * What a click [there] opens beside the open word: another word in sight, on the page or in the window
+     * that the first one is in. One under a page number's bar isn't in sight.
+     */
+    fun wordAt(there: Offset): (() -> Unit)? {
+        fun LayoutCoordinates.shows() = isAttached && boundsInWindow().contains(there)
+        if (covers.any { it()?.shows() == true }) return null
+        return texts.firstNotNullOfOrNull { text ->
+            text.at?.takeIf { it.shows() && it.findRootCoordinates() === layer }?.let { text.wordAt(there) }
+        }
     }
 
     /** The place of the last word, once, if it is one of [words]: the same word can open next from a list or a link. */
     fun take(vararg words: String?): PressedPlace? {
         val place = at.takeIf { surface in words }
-        set("", null)
+        surface = null
+        at = null
         return place
     }
 }
 
 internal val LocalPressedWord = staticCompositionLocalOf { PressedWord() }
+
+/** For a bar that floats over a text: a click on it is never one on the word beneath. */
+@Composable
+internal fun Modifier.coversWords(): Modifier {
+    val pressed = LocalPressedWord.current
+    val place = remember { arrayOfNulls<LayoutCoordinates>(1) }
+    DisposableEffect(pressed) {
+        val cover = { place[0] }
+        pressed.addCover(cover)
+        onDispose { pressed.removeCover(cover) }
+    }
+    return onPlaced { place[0] = it }
+}
 
 /** Where a window stands, and how near the edges it may come. */
 private val EDGE = 24.dp
@@ -198,6 +257,7 @@ internal fun AppWindow(
     heading: @Composable () -> Unit,
     size: WindowSize,
     beside: PressedPlace?,
+    onOutside: (Offset) -> Boolean,
     selectable: Boolean,
     typed: Boolean,
     margin: Dp,
@@ -208,16 +268,19 @@ internal fun AppWindow(
     val fade = rememberWindowFade()
     val close = { fade.close { dismiss() } }
     Dialog(onDismissRequest = close, properties = clearWindowDialog()) {
-        WindowFrame(fade, title, size, containerColor, close, held = typed, beside = beside) {
+        WindowFrame(fade, title, size, containerColor, close, held = typed, beside = beside, onOutside = onOutside) {
             CompositionLocalProvider(LocalSheetHeading provides null) {
-                DisableSelection {
-                    Column {
-                        WindowBar(heading, margin, close)
-                        // Its own selection, apart from the page's.
-                        if (selectable) {
-                            SelectableText(parts = true) { Column(Modifier.fillMaxWidth()) { content() } }
-                        } else {
-                            Column(Modifier.fillMaxWidth()) { content() }
+                // Another word starts at its top, with nothing selected.
+                key(beside) {
+                    DisableSelection {
+                        Column {
+                            WindowBar(heading, margin, close)
+                            // Its own selection, apart from the page's.
+                            if (selectable) {
+                                SelectableText(parts = true) { Column(Modifier.fillMaxWidth()) { content() } }
+                            } else {
+                                Column(Modifier.fillMaxWidth()) { content() }
+                            }
                         }
                     }
                 }
@@ -226,7 +289,7 @@ internal fun AppWindow(
     }
 }
 
-/** What a dialog that takes the whole app window draws: the page under it dimmed, and a window with [content]. While it is [held], a click outside does nothing. */
+/** What a dialog that takes the whole app window draws: the page under it dimmed, and a window with [content]. While it is [held], a click outside does nothing, and one that [onOutside] uses doesn't close it. */
 @Composable
 internal fun WindowFrame(
     fade: WindowFade,
@@ -236,6 +299,7 @@ internal fun WindowFrame(
     onClose: () -> Unit,
     held: Boolean,
     beside: PressedPlace? = null,
+    onOutside: (Offset) -> Boolean = { false },
     keys: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
@@ -243,6 +307,8 @@ internal fun WindowFrame(
     LaunchedEffect(fade) { fade.open() }
     val stays by rememberUpdatedState(held)
     val close by rememberUpdatedState(onClose)
+    val outside by rememberUpdatedState(onOutside)
+    val page = remember { arrayOfNulls<LayoutCoordinates>(1) }
     // The word stays in sight beside its meaning, so the page isn't dimmed then.
     val dim = if (beside == null) 0.32f else 0f
     val scrim = MaterialTheme.colorScheme.scrim
@@ -250,7 +316,8 @@ internal fun WindowFrame(
         Modifier.fillMaxSize()
             .graphicsLayer { alpha = fade.alpha }
             .background(scrim.copy(alpha = dim))
-            .pointerInput(Unit) { detectTapGestures { if (!stays) close() } },
+            .onPlaced { page[0] = it }
+            .pointerInput(Unit) { detectTapGestures { at -> if (!stays && page[0]?.let { outside(it.localToWindow(at)) } != true) close() } },
     )
     WindowPlace(size, beside) {
         Surface(
@@ -289,10 +356,10 @@ internal fun WindowBar(heading: @Composable () -> Unit, margin: Dp, onClose: () 
 @Composable
 private fun WindowPlace(size: WindowSize, beside: PressedPlace?, window: @Composable () -> Unit) {
     val whole = LocalWindowInfo.current.containerSize
-    val opened = remember { whole }
+    val opened = remember(beside) { whole }
     val pressed = beside?.takeIf { whole == opened }
     // It keeps the side it took when a button changes its height.
-    val side = remember { WordSide() }
+    val side = remember(beside) { WordSide() }
     val scale = readingScale()
     val insets = WindowInsets.safeDrawing
     val direction = LocalLayoutDirection.current

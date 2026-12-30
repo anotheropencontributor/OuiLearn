@@ -232,7 +232,7 @@ The meanings live in `tools/explicit_meanings.tsv`, one a row, and `apply_explic
 
 Decks are plain JSON in the app, and progress lives in its database and points at cards by `id`. So a content update is a data change and a release, with no code involved:
 
-1. Edit the source: a file in `tools/`, or one of the decks written by hand (`core.json` apart from the cards of `tools/idioms/data.py`, `grammar.json`, `situations.json`, `mistakes.json`, `gender.json`, and `differences.json`).
+1. Edit the source: a file in `tools/`, or one of the decks written by hand (`core.json` apart from the cards of `tools/idioms/data.py` and `tools/countries.tsv`, `grammar.json`, `situations.json`, `mistakes.json`, `gender.json`, and `differences.json`).
 2. Run `python3 tools/build_decks.py` before you commit. It builds the other files again in the right order. Each file that differs from the last commit, a hand-written one included, gets a higher `version`, in `index.json` too, and the app installs a deck again only when its version goes up. `check_repo.py` fails while a file is out of date. It can't tell for `forms.json`, `homophones.json`, and what `frequency.json` takes from Wiktionary, which need the downloads: there, `tools/deck_lock/` holds the reviewed values.
 3. Read what it lists. It records new IDs in `tools/known_ids.txt` and names any ID that left the content without an entry in `ids.json` (see below). It also names the reviewed values that changed, which `python3 tools/lock_deck.py --update` accepts.
 4. Run `./gradlew :core:jvmTest`. It fails on duplicate IDs, blank fields, topics pointing at missing cards, a version mismatch, or IDs that left without being renamed or retired.
@@ -258,7 +258,7 @@ A new deck file needs one line in `index.json`. If it should be optional, it als
 
 ### core.json
 
-Hand-written: expressions, constructions, idioms, regional pairs, beginner essentials, and the entries behind **Situations**. Edit it directly, except for the idioms below, which the build replaces.
+Hand-written: expressions, constructions, idioms, regional pairs, beginner essentials, and the entries behind **Situations**. Edit it directly, except for the idioms and the countries below, which the build replaces.
 
 #### Numbers
 
@@ -267,6 +267,25 @@ The numbers are word cards here too: *un* to *vingt*, the tens up to *quatre-vin
 #### The first cards
 
 The first 58 A1 cards have a `rank`, which here is a place in line and not a frequency: the numbers in counting order, taking turns with the phrases a beginner needs first (*bonjour*, *un*, *merci*, *deux*). A ranked core card comes before the unranked ones of its level among new cards, so a rank on the numbers alone would hold every phrase back until the last number has been started.
+
+#### Countries and nationalities
+
+`tools/countries.tsv` has a row for each country and continent, and `build_countries.py` makes the cards. The table has the members of the United Nations, its two observer states (Palestine and Vatican City), Kosovo, and Taiwan, with Québec, England, Scotland, and the continents. The list says which names a learner meets, not what anyone recognises.
+
+A card gives the name, its gender, the preposition (*en*, *au*, *aux*, or *à*), and the nationality, and nothing about the place. The examples are the same everywhere: *Mon cousin vient du Sénégal*, *Ma cousine habite au Sénégal*, and *Ma cousine est sénégalaise* on the card of the nationality. Don't write others, even for a card that teaches the language too. That one keeps a sentence about the language beside it.
+
+The level follows from these rules, and a new row takes the first that fits:
+
+- A1 is France, its neighbours with more than 5 million people, Canada, the United States, Québec, England, and Europe.
+- A2 is a country that borders France, that is in Europe with more than 10 million people, or that has more than 80 million people, more than 4 million French speakers, or more than 5 million people whose first language is mostly English. Scotland and the other continents are A2 too.
+- B1 is any other country with more than 5 million people.
+- B2 is the rest.
+
+The populations are those of the United Nations for 2023, and the French speakers those the Organisation internationale de la Francophonie counted in 2022.
+
+A nationality has the level of its country, or of the first of them when it goes with two (*congolais*). Where the frequency deck has its card, the level is a row in `cefr_overrides.tsv` and the example one in `own_examples.tsv`; `check_repo.py` fails when they disagree with the table. A nationality of a B2 country that no deck had is `rare` in `tools/unlisted.tsv`, so it is found by a search, and the country's card names it.
+
+Names, genders, and prepositions follow the list of the Office québécois de la langue française and the official list of the French government. Where the two differ, the card has the form most used in both, and its note or `other_names` has the other (*la Biélorussie*, *le Bélarus*). A name in `other_names` is a right answer when typed. In English, the short name the country asks for comes first, and the examples use it: *Türkiye*, then *Turkey*; *Czechia*, then *the Czech Republic*. That is the short name the United Nations uses, in its everyday form (*Vietnam*, *Russia*). A search and a typed answer take either. A country with no article is also in `NO_ARTICLE` in `Articles.kt`, and every country is in the `words` of the common mistake `places`.
 
 #### Idioms and families
 
@@ -398,7 +417,7 @@ Built from `tools/topics/data.py`. Each topic has two lists:
 - `words` names entries that already exist in `core.json` or `frequency.json`, by term (add `:nom`, `:verbe`, `:adjectif` to pick a part of speech) or by ID with a `#` prefix. A `#tp-…` ID can point at an entry that another topic defines, so a card shared by two topics is written once.
 - `entries` are new cards that exist only in the topics deck.
 
-`tools/topics/words.tsv` lists more cards of the other decks for a topic, one to a line (topic, ID, term). They come after the topic's own, and `build_topics.py` refuses a line whose ID has no card, is unlisted, or is in the topic already. A word belongs in a topic when someone learning that theme would expect it there. Rare words stay out, so few of them are C1 and almost none C2.
+`tools/topics/words.tsv` lists more cards of the other decks for a topic, one to a line (topic, ID, term). They come after the topic's own, and `build_topics.py` refuses a line whose ID has no card, is unlisted, or is in the topic already. A word belongs in a topic when someone learning that theme would expect it there. Rare words stay out, so few of them are C1 and almost none C2. The topic `countries` takes its countries and nationalities from `tools/countries.tsv`.
 
 The script refuses to add a card whose term already exists elsewhere, and one that repeats a hand-written expression from `core.json` written slightly differently (« en avoir marre » next to « en avoir marre (de) », « bon appétit » next to « bon appétit ! »), so nothing is learned twice. List the core entry by its id instead.
 
@@ -421,7 +440,7 @@ Common mistakes for English speakers, written by hand. Each mistake has:
 - a `category`, one of the `categories` at the top of the file: calques (*said the English way*), verbs and their prepositions, false friends, grammar traps, and words that sound alike (*a* or *à*, *ces* or *ses*, *conjecture* or *conjoncture*)
 - some `examples`, each with `wrong`, `right`, and `en`. An example the summary doesn't fit also has a `note`, which its sentence card shows instead.
 - at least two `drills`. A drill with `choices` is multiple choice. Without them it is typed, and `accept` lists other correct answers. `why` is required. It is shown after every answer and should say why the answer is right and, for multiple choice, why the other choices are wrong.
-- an optional `practice` (`tenses`, as `VerbTense` names, and `gender`), which adds a **Practise it** row that opens Conjugation in those tenses or Le or la, as for lessons below
+- an optional `practice` (`tenses`, as `VerbTense` names, `gender`, and `topics`), which adds a **Practise it** row that opens Conjugation in those tenses, Le or la, or the words of a topic, as for lessons below. The page of a topic named there leads to the mistake.
 - `words`, the IDs of the cards it is about, and `grammarWords`, the grammar words it is about by their terms. The pages of those words lead to the mistake.
 - `"verbatim": true` if its examples must not be re-spaced for the learner's region (the punctuation lesson)
 

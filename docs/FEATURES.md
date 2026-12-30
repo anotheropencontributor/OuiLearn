@@ -291,8 +291,8 @@ Code: `ui/reading/OwnTextScreen.kt`, `ShareTextScreen.kt`, `core/reading/OwnText
 
 Code: `ui/topics`.
 
-- `TopicsScreen` shows the topics, with their progress from `entry_topics`, as tiles, or as rows beside the open topic on a wide window. Topics in focus come first, in the order set as the page opens, so a tile doesn't move away when its focus changes. Only the rows on the screen are built, as in the other lists, so the page comes back from a topic without building all 25 tiles.
-- `TopicScreen` has the topic's words, then its expressions, each with where the learner is or **Add**, one **Practise** button for a study session, and the one place to put the topic in focus. Two rows above the words unfold its lessons (those with the topic in `Practice.topics`) and its reading texts (`ReadingText.topics`).
+- `TopicsScreen` shows the topics, with their progress from `entry_topics`, as tiles, or as rows beside the open topic on a wide window. Topics in focus come first, in the order set as the page opens, so a tile doesn't move away when its focus changes. Only the rows on the screen are built, as in the other lists, so the page comes back from a topic without building all 26 tiles.
+- `TopicScreen` has the topic's words, then its expressions, each with where the learner is or **Add**, one **Practise** button for a study session, and the one place to put the topic in focus. Rows above the words unfold its lessons and common mistakes (those with the topic in `Practice.topics`) and its reading texts (`ReadingText.topics`).
 - The bar and its numbers count words started. Known and Learning beside a word follow the same rule as Progress.
 - Putting a topic in focus asks how its words should come in. Mixed in (`Settings.topics`) puts its topic-deck words in the pool, a little earlier within each level. First puts the topic in `Settings.firstTopics` as well. `StudyRepository.buildQueue` then fills the day's new cards from the first topics, one after another in turn, before anything except words the learner added on purpose. Once they run out it goes on with the usual new cards, so a topic whose words have all been started stops taking places.
 - **Count as reviews** (`Settings.topicPracticeCounts`, key `topic_practice_counts`) is on by default. While it is off, a topic's session is free practice: `StudyRepository.practiceSession` reads up to 20 of the topic's words in any state, and `SessionCards` grades them in memory without writing cards or reviews, so the goal and the streak are untouched. A card answered Again comes back three cards later, and Undo works as usual. A routine step for that topic still counts the words. Marks from the ⋮ menu and notes still save, since the learner asks for them.
@@ -413,7 +413,8 @@ Code: `ui/components/Links.kt`.
 | A lesson | Its situations, mistakes, and families of expressions and constructions (`tools/lessons/related.py`), and its grammar point |
 | A common mistake | Its grammar points (`GrammarPoints.forMistake`) |
 | A text | Its lessons and topics, and up to three of the grammar points that quote it |
-| A word | Its topics, and every lesson and text that uses it |
+| A word | Its topics, the common mistakes about it, and every lesson and text that uses it |
+| A topic | Its lessons, common mistakes, and texts |
 | A verb's conjugation | Questions on that verb. A verb whose card only has a meaning with *se* is asked that way (`ConjugationVerb.of`): the page of *gorger* leads to *se gorger* |
 | Another way to say an expression, in a situation | Its card, when it has one (`DeckRepository.namedBeside`) |
 
@@ -646,7 +647,7 @@ The button at the top of Progress makes a picture of what the learner did in a w
 
 - `ShareRepository.history` reads what there is, and `ProgressHistory.periods` gives the times with something in them, which the arrows go through. The page opens on the last week that is over, or on this one if there is none before it. Lessons and texts done before 2.0.0 have no date, so they count only in **So far**.
 - `SharedWords` chooses up to five new words, nouns and verbs mixed. It leaves out expressions, words over 14 characters with their article, slang, crude words, words with a notice about their explicit meaning, and the learner's own cards. A tap on a word offers others from that time, up to 400 of the deck's (`SharedWords.POOL`) and all of the learner's own. The choice is random but stays the same for as long as the period's words do.
-- Words of the topics Health, Law, Politics, and In the news wait until there are no others. So do words elsewhere whose first meaning is violence, death, drugs, sex, or an insult, such as « tuer » (`HEAVY_MEANING`), and nouns that keep a singular title though their first meaning belongs to the plural, such as « donnée » (`SharedWord.spare`).
+- Words of the topics Health, Law, Politics, In the news, and Countries and nationalities wait until there are no others. So do words elsewhere whose first meaning is violence, death, drugs, sex, or an insult, such as « tuer » (`HEAVY_MEANING`), and nouns that keep a singular title though their first meaning belongs to the plural, such as « donnée » (`SharedWord.spare`).
 - With fewer than five new words, the cards show known words reviewed in that time. The picture leads with the number of all the words known only while that time is under way, since the app doesn't know how many there were at the end of an earlier one.
 - `SharePicture` draws 1080 by 1350 pixels, in the light version of the learner's colour set. The text size and the theme of the app don't change it. **The same in words** has its text to copy, which a screen reader reads for the picture.
 - `PictureSharing` opens the share sheet on a phone or a tablet, with the words of the picture as the message. A computer copies the picture. Every platform can save it as a PNG, which carries nothing but the picture.

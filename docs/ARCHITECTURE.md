@@ -30,7 +30,7 @@ View models don't read platform resources. A message for the screen is an enum, 
 | File | What it is | Made by |
 | --- | --- | --- |
 | `index.json` | List of decks and their versions | by hand |
-| `core.json` | Expressions (idioms among them), constructions, linking words, and beginner essentials | by hand, and `tools/build_idioms.py` from `tools/idioms/data.py` |
+| `core.json` | Expressions (idioms among them), constructions, linking words, and beginner essentials | by hand, `tools/build_idioms.py` from `tools/idioms/data.py`, and `tools/build_countries.py` from `tools/countries.tsv` |
 | `frequency.json` | The word list: about 19,700 cards for the most frequent lemmas of Lexique | `tools/build_frequency_deck.py` |
 | `sentences.json` | Lesson key phrases and corrected Common mistakes examples, as cards | `tools/build_sentences.py` |
 | `topics.json` | Topic lists and topic-only cards | `tools/build_topics.py` from `tools/topics/` |

@@ -37,6 +37,13 @@ Your progress stays as it is.
 
 - Ctrl 1 to Ctrl 5 (⌘1 to ⌘5 on a Mac) open the five pages from the number pad as well.
 
+### Countries
+
+- Every country has a card, with « en », « au », « aux », or « à », its nationality, and plain examples: « Mon cousin vient du Sénégal. », « Ma cousine habite au Sénégal. » The countries that had a card keep it, with the same examples.
+- **Countries and nationalities** is a new topic. The countries were in **Travel and transport**, and the nationalities in **Introducing yourself and others**.
+- The topic leads to the common mistake on « en », « au », and « à », which has three more questions, and to its lessons.
+- A nationality comes at the level of its country, so « néerlandais » and « vietnamien » come earlier.
+
 ### Conjugation
 
 - From B1, the verb written out on the first page is an irregular one near your level, such as « résoudre » or « craindre ». It used to be a common one, such as « devoir », until you had verbs among your cards. It comes from your own cards once you've started seven such verbs.

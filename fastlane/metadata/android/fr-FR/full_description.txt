@@ -8,7 +8,7 @@
 <li>Plus de 1 400 expressions, comme <i>tomber dans les pommes</i>, classées par famille : nourriture, animaux, sentiments…</li>
 <li>Des constructions comme <i>il vaut mieux</i> et des mots de liaison comme <i>pourtant</i></li>
 <li>Le français de France ou celui du Québec, au choix. Les mots de votre région viennent d’abord, ceux de l’autre sont signalés</li>
-<li>25 thèmes, des achats et de la santé à l’argot et aux textos</li>
+<li>26 thèmes, des achats et de la santé à l’argot et aux textos</li>
 </ul>
 
 <p><b>Leçons et lecture</b></p>

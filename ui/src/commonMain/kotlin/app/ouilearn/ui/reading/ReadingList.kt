@@ -196,7 +196,6 @@ import app.ouilearn.ui.res.reading_sort_author
 import app.ouilearn.ui.res.reading_sort_shortest
 import app.ouilearn.ui.res.reading_sort_suggested
 import app.ouilearn.ui.res.reading_sort_year
-import app.ouilearn.ui.res.reading_tag_quebec
 import app.ouilearn.ui.res.reading_theme_culture
 import app.ouilearn.ui.res.reading_theme_everyday
 import app.ouilearn.ui.res.reading_theme_ideas
@@ -682,7 +681,7 @@ private fun <T> Group(title: StringResource, options: List<T>, chosen: Set<T>, l
 
 /**
  * A text in the library: its title in French and English, then one line with tags for its form,
- * Québec and its pages, whose it is and how long. A text read has a tick, one left halfway a ring
+ * where it is about and its pages, whose it is and how long. A text read has a tick, one left halfway a ring
  * that shows how far in, and one not started nothing.
  */
 @Composable
@@ -699,7 +698,7 @@ private fun ReadingCard(text: ReadingText, read: Boolean, position: ReadingPosit
                 if (text.own != null) Text(ownMeta(text), style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
                 else WrappingRow(Modifier.padding(top = 8.dp)) {
                     Tag(stringResource(text.sort), colors.secondaryContainer, colors.onSecondaryContainer)
-                    if (text.region == Region.Quebec) Tag(stringResource(Res.string.reading_tag_quebec), colors.surfaceContainerHighest, colors.onSurfaceVariant)
+                    text.place?.let { Tag(stringResource(it), colors.surfaceContainerHighest, colors.onSurfaceVariant) }
                     if (text.paged) {
                         val pages = text.pages.size
                         Tag(pluralStringResource(Res.plurals.reading_pages, pages, pages), colors.surfaceContainerHighest, colors.onSurfaceVariant)

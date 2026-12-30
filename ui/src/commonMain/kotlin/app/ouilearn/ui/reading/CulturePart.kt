@@ -48,6 +48,7 @@ import androidx.compose.ui.unit.dp
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.reading.Joke
 import app.ouilearn.core.reading.JokeKind
+import app.ouilearn.core.reading.ReadingKind
 import app.ouilearn.core.reading.ReadingText
 import app.ouilearn.core.reading.from
 import app.ouilearn.core.routine.RoutineKind
@@ -220,5 +221,8 @@ internal fun CultureCard(text: ReadingText, read: Boolean, modifier: Modifier, o
         }
     }
 }
+
+/** Where a text is about, for its tag. A classic from France says whose it is, and most of them are. */
+internal val ReadingText.place get() = region?.takeIf { it == Region.Quebec || kind == ReadingKind.Written }?.placeName
 
 private val Region.placeName get() = if (this == Region.Quebec) Res.string.reading_tag_quebec else Res.string.reading_from_france

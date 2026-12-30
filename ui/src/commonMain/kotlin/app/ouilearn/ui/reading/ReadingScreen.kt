@@ -1145,7 +1145,7 @@ private fun TextHead(text: ReadingText) {
     SelectableText {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
-                "${text.level.name} · ${levelTitle(text.level)}",
+                listOfNotNull(text.level.name, levelTitle(text.level), text.place?.let { stringResource(it) }).joinToString(" · "),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary,
             )

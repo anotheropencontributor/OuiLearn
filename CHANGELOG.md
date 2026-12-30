@@ -65,6 +65,7 @@ This version adds more than 400 cards and brings new cards in an order put toget
 
 - The sections are now in the order **Practice**, **Lessons**, **Reading**, and Learn opens on **Practice** the first time. After that it opens on the section you left it on, also when you've closed the app in between.
 - **Practice** shows its exercises as tiles, with how much you've practised in each, or a few examples until you have. A card above them, **Next practice**, has the one to do next, and the search is there too, as in the other two sections. In a wide window they stand in groups, with three texts at your level to listen to.
+- At the end of a lesson you do again, the points shown are the ones it added. It used to show the points of the whole round, although a lesson counts only its best one.
 - At A1, the lessons **More verbs in the présent** and **Talk about the weather** come earlier, closer to when their words come up in your cards. Lessons you've done stay done, and routines keep their lessons.
 
 ### Small words

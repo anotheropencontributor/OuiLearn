@@ -76,6 +76,8 @@ data class LessonUi(
     /** Done by a run or marked done by hand. */
     val done: Boolean = false,
     val newBest: Boolean = false,
+    /** The points the round just finished added. A lesson counts its best round, so another one adds only what it is better by. */
+    val earned: Int = 0,
     val words: List<LessonWord> = emptyList(),
     /** Whether the page has [words], or no longer waits for them. A lesson may have none. */
     val wordsRead: Boolean = false,
@@ -208,7 +210,7 @@ class LessonViewModel(
         _state.update {
             it.copy(
                 stage = LessonStage.Practise, exercises = exercises, round = Round(exercises.size, Round.AT_THE_END), whole = whole,
-                roundId = it.roundId + 1, roundSeed = seed, streak = 0, newBest = false, given = emptyMap(), joined = emptyList(),
+                roundId = it.roundId + 1, roundSeed = seed, streak = 0, newBest = false, earned = 0, given = emptyMap(), joined = emptyList(),
             )
         }
     }
@@ -228,7 +230,7 @@ class LessonViewModel(
         if (s.stage == LessonStage.Learn) return emptyList()
         val r = s.round
         return listOf(
-            listOf(s.stage.name, s.roundSeed, more, s.roundId, s.streak, s.newBest, r.index, r.right, answeredAt).joinToString(","),
+            listOf(s.stage.name, s.roundSeed, more, s.roundId, s.streak, s.newBest, r.index, r.right, answeredAt, s.earned).joinToString(","),
             r.order.joinToString(","),
             r.missed.joinToString(","),
             r.putRight.joinToString(","),
@@ -262,6 +264,7 @@ class LessonViewModel(
             s.copy(
                 stage = LessonStage.valueOf(state[0]), exercises = exercises, roundSeed = int(1), roundId = int(3), streak = int(4),
                 newBest = state.getOrNull(5).toBoolean(),
+                earned = int(9),
                 round = Round(exercises.size, Round.AT_THE_END, order, int(6), int(7), numbers(saved[2]), numbers(saved[3])),
                 whole = numbers(saved[7]).takeIf { it.size == 2 }?.let { (correct, total) -> LessonScore(correct, total) },
                 given = saved[4].lines().filter { it.isNotEmpty() }.associate { line -> line.substringBefore('=').toInt() to if ('=' in line) line.substringAfter('=') else null },
@@ -308,9 +311,11 @@ class LessonViewModel(
             sounds.play(Sound.Done, s.settings)
             return
         }
+        val before = lessonProgress.records.value[lesson.id]?.points ?: 0
         val newBest = lessonProgress.record(lesson.id, s.score)
+        val earned = (lessonProgress.records.value[lesson.id]?.points ?: 0) - before
         activityProgress.recordLesson()
-        _state.update { it.copy(stage = LessonStage.Finished, newBest = newBest, joined = emptyList()) }
+        _state.update { it.copy(stage = LessonStage.Finished, newBest = newBest, earned = earned, joined = emptyList()) }
         suggestNext(lesson)
         sounds.play(Sound.Done, s.settings)
         viewModelScope.launch { loadWords(lesson) }

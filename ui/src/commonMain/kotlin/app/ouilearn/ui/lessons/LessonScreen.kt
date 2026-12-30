@@ -786,7 +786,7 @@ private fun FinishedPage(
     val perfect = score.correct >= score.total
     val next = ui.next
     val step = ui.lesson?.practice?.takeIf { passed }?.let { practiceStep(it) }
-    val points = "+" + pluralStringResource(Res.plurals.lessons_points, score.points, grouped(score.points))
+    val points = "+" + pluralStringResource(Res.plurals.lessons_points, ui.earned, grouped(ui.earned))
     val said = listOfNotNull(
         stringResource(
             when {
@@ -798,7 +798,7 @@ private fun FinishedPage(
             },
         ),
         if (ui.whole != null && !passed && !ui.done) stringResource(Res.string.lesson_not_done_whole) else null,
-        if (!rewards || score.points == 0) null else if (ui.newBest) points + " · " + stringResource(Res.string.lesson_new_best) else points,
+        if (rewards) listOfNotNull(points.takeIf { ui.earned > 0 }, if (ui.newBest) stringResource(Res.string.lesson_new_best) else null).joinToString(" · ").ifEmpty { null } else null,
     )
     Box(Modifier.fillMaxSize()) {
         EndPage(

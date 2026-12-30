@@ -452,7 +452,7 @@ private fun InStory(
             val reply: (@Composable () -> Unit)? = stray?.takeIf { !done }?.let { text ->
                 { (question.check(text) as? TypedTense.NotAmong)?.let { NotCounted(text, it.tense, choices) } }
             }
-            TypedAnswer(key, stringResource(Res.string.mistakes_type_here), open = !done, onShow = { if (!done) answer(DrillResult.Wrong, null, question.answer.form) }, letters = tenses.accents, reply = reply, onCheck = ::check)
+            TypedAnswer(key, stringResource(Res.string.mistakes_type_here), open = !done, onShow = { if (!done) answer(DrillResult.Wrong, null, question.answer.form) }, letters = tenses.accents, reply = reply, onCheck = { check(it) })
         } else {
             Forms(
                 choices.map { choice ->
@@ -574,7 +574,7 @@ private fun WhichOne(question: TenseQuestion.WhichOne, key: String, settings: Se
     }
     fun meaning(at: Int) = choices[at].let { if (french) it.means else it.en }
 
-    AnswerKeys(count = choices.size, choosing = picked == null, onChoose = ::pick, onNext = onNext)
+    AnswerKeys(count = choices.size, choosing = picked == null, onChoose = { pick(it) }, onNext = onNext)
     QuestionPage(
         key = key,
         answered = picked != null,
@@ -603,7 +603,7 @@ private fun WhichOne(question: TenseQuestion.WhichOne, key: String, settings: Se
             answered = picked != null,
             right = choices.indexOf(question.answer),
             wrong = picked?.takeIf { good == false } ?: -1,
-            onPick = ::pick,
+            onPick = { pick(it) },
         )
     }
 }

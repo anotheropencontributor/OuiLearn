@@ -208,7 +208,7 @@ internal fun ExerciseCard(
             }
         },
         onNext = onNext,
-        onCheck = ::check,
+        onCheck = { check() },
     )
     KeyHandler(enabled = result == null && chosenIdx.isNotEmpty() && drag.held == null) { event ->
         (event.key == Key.Backspace && event.isPlainPress()).also { if (it) put(chosenIdx.dropLast(1)) }
@@ -312,7 +312,7 @@ internal fun ExerciseCard(
                             Text(stringResource(Res.string.lesson_build_clear))
                         }
                         Button(
-                            onClick = ::check,
+                            onClick = { check() },
                             shapes = pressShapes(),
                             enabled = toGo == 0,
                             modifier = Modifier.heightIn(min = 52.dp).then(nextStop(CHECK)),

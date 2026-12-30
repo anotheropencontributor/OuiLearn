@@ -201,6 +201,8 @@ class KeyboardWayTest {
         tabTo("Saying hello")
         press(Key.Enter)
         waitUntil("the page beside", timeoutMillis = 30_000) { "Saying hello" !in focused() }
+        // Tab would go past the button and through the list while the page is still being read.
+        waitForRow("new expressions to my cards")
         tabTo("new expressions to my cards")
         press(Key.Enter)
         waitUntil("the button to go", timeoutMillis = 30_000) { focused().isEmpty() }

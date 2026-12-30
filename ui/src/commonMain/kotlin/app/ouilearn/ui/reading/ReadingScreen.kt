@@ -277,7 +277,7 @@ private fun ReadingPage(
                     aloud = heard?.quiet == false,
                     english = english,
                     onEnglish = { english = it },
-                    onMarkRead = ::markRead,
+                    onMarkRead = { markRead(it) },
                     onChange = onChange,
                     onShare = onShare,
                 )
@@ -513,7 +513,7 @@ private fun ReadingPage(
                             ) {
                                 // The overview has the way to listen at its foot; without it the page has it at its top.
                                 val listenTop: @Composable ColumnScope.() -> Unit = {
-                                    Unfold(!panel && heard == null) { ListenButton(::listenHere, Modifier.padding(top = 12.dp)) }
+                                    Unfold(!panel && heard == null) { ListenButton({ listenHere() }, Modifier.padding(top = 12.dp)) }
                                 }
                                 val hint: @Composable ColumnScope.() -> Unit = {
                                     Unfold(heard?.quiet != false) { WordHint(dashes = settings?.markHardWords == true) }
@@ -603,7 +603,7 @@ private fun ReadingPage(
                                             points +
                                             ui.topics.map { AppLink(LinkKind.Topic, it.id, it.title(french)) } +
                                             culture,
-                                        onMarkRead = ::markRead,
+                                        onMarkRead = { markRead(it) },
                                         onOpenReading = onOpenReading,
                                         onOpenLink = onOpenLink,
                                     )
@@ -639,7 +639,7 @@ private fun ReadingPage(
             val steps = text.paragraphs.size + pages.sumOf { it.questions.size }
             val taken = reached + answeredQuestions.split(',').count { it.isNotEmpty() }
             if (book && halfTaken) OverviewPanel(true, readFirst = false) { Box(Modifier.fillMaxSize()) { otherHalf() } }
-            else Overview(beside, foot = if (heard == null) { { ListenButton(::listenHere, Modifier.fillMaxWidth()) } } else null) {
+            else Overview(beside, foot = if (heard == null) { { ListenButton({ listenHere() }, Modifier.fillMaxWidth()) } } else null) {
                 TextOverview(text, pages, shownPage, progress = if (read) 1f else taken.toFloat() / steps.coerceAtLeast(1), read = read, onPage = { turnTo(it) })
             }
             if (paged && !panel && heard == null && !(under && sheet != null)) {

@@ -164,8 +164,8 @@ fun textSizePinch(): TextSizePinch {
         changes++
     }
     val modifier = Modifier
-        .pinchTextSize(enabled = tabletScreen() && !pointsWithMouse() && !screenReaderOn(), ::resize)
-        .wheelTextSize(enabled = !pointsWithMouse() && !commandIsMeta(), ::resize)
+        .pinchTextSize(enabled = tabletScreen() && !pointsWithMouse() && !screenReaderOn()) { resize(it) }
+        .wheelTextSize(enabled = !pointsWithMouse() && !commandIsMeta()) { resize(it) }
     return TextSizePinch(modifier, changes, step)
 }
 

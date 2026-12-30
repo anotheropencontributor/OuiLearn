@@ -93,7 +93,7 @@ fun TypedAnswer(key: Any, label: String, open: Boolean, onShow: () -> Unit, sent
         { FrenchAccentBar(onInsert = { field = insertAccent(field, it) }, wrap = (pointsWithMouse() && !oneRow) || fold?.across == false, letters = letters) }
     }
     val check = @Composable { modifier: Modifier ->
-        Button(onClick = ::check, shapes = pressShapes(), enabled = field.text.isNotBlank(), modifier = modifier) {
+        Button(onClick = { check() }, shapes = pressShapes(), enabled = field.text.isNotBlank(), modifier = modifier) {
             Text(stringResource(Res.string.study_check))
         }
     }

@@ -316,7 +316,7 @@ fun SmallWordsDrillScreen(
                         keepAsked()
                         rounds.practise(turns.missed.map { at -> Mixed.write(listOf(questions[at].let { it.with(it.question.key) })) })
                     },
-                    onAgain = ::again,
+                    onAgain = { again() },
                     onDone = onBack,
                 ) { MissedSentences(missed) { container.speaker.speak(it, s) } }
             } else key(turns.size) {
@@ -544,7 +544,7 @@ private fun Question(
     ) {
         if (typing) {
             val reply: (@Composable () -> Unit)? = stray?.takeIf { result == null }?.let { other -> { NotCounted(other, aboutTyped(other)?.let { said(it) }, words) } }
-            TypedAnswer(key, stringResource(Res.string.mistakes_type_here), open = result == null, onShow = { answer(null, DrillResult.Wrong) }, letters = letters, reply = reply, onCheck = ::check)
+            TypedAnswer(key, stringResource(Res.string.mistakes_type_here), open = result == null, onShow = { answer(null, DrillResult.Wrong) }, letters = letters, reply = reply, onCheck = { check(it) })
         } else {
             WordChoices(question, picked) { pick(it) }
         }

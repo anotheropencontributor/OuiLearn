@@ -96,7 +96,7 @@ internal fun StartNotices(settings: Settings?, ready: Boolean, notes: OpenNotes)
                 if (!saved) notSaved()
             }
         },
-        onFailed = ::notSaved,
+        onFailed = { notSaved() },
     )
     SideEffect { choose = { folders.launch(Unit) } }
     val folder = settings?.autoBackupFolder.takeIf { settings?.autoBackup == true }.orEmpty()

@@ -120,7 +120,7 @@ class WordPane internal constructor(
                 return true
             }
         }
-        CompositionLocalProvider(LocalLeaveLinks provides leaveLinks(names.size - 1, ::restart)) {
+        CompositionLocalProvider(LocalLeaveLinks provides leaveLinks(names.size - 1) { restart() }) {
             pages.SaveableStateProvider(places.last()) {
                 PageBesideList(places.last()) { page(routeInPane(names.last()), inside, back) }
             }

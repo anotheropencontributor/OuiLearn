@@ -458,7 +458,7 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
             onOpen = { nav.open(it) },
             onLearn = { showLearn(it) },
             onSettings = { nav.openSettings(it.name) },
-            onRoutineStep = ::openStep,
+            onRoutineStep = { openStep(it) },
             tilesMoving = tabs.tilesMoving,
         )
         is MovedRoute -> swipe(true) {
@@ -614,7 +614,7 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
                     onOpenLink = openLink,
                     onOpenPoint = { nav.open(GrammarPointRoute(it)) },
                     onOpenVerb = { nav.open(ConjugationRoute(verb = it)) },
-                    onOpenPlace = ::openPlace,
+                    onOpenPlace = { openPlace(it) },
                     onAllWords = { query, part -> nav.open(WordsRoute(query = query, part = part.name)) },
                     onAdd = { nav.open(EditRoute(term = it)) },
                     wordPane = wordPane,

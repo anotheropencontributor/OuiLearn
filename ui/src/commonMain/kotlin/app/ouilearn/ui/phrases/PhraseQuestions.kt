@@ -159,7 +159,7 @@ internal fun PhraseQuestionPage(vm: PhraseViewModel, settings: Settings, onOpen:
         },
     ) {
         if (q.typed) {
-            TypedAnswer(number, stringResource(Res.string.phrase_type_missing), open = answer == null, onShow = { submit(" ") }, onCheck = ::submit)
+            TypedAnswer(number, stringResource(Res.string.phrase_type_missing), open = answer == null, onShow = { submit(" ") }, onCheck = { submit(it) })
         } else {
             q.choices.forEachIndexed { index, choice ->
                 val right = answer != null && choice in q.right

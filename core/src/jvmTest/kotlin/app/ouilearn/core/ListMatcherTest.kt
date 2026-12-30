@@ -96,6 +96,13 @@ class ListMatcherTest {
         assertEquals(ListMatch.None, match("zzz"))
     }
 
+    /** Nothing is left of « xxxx » once its plurals are off, and a card may be called that. */
+    @Test
+    fun aCardOfTheLearnersWithOnlyAPluralsLettersIsNoTrouble() {
+        val own = Entry(id = "custom-1", type = EntryType.Word, level = Level.A1, term = "xxxx", en = listOf("a test"))
+        assertIs<ListMatch.Near>(items("la gramaire = grammar", own).single().match)
+    }
+
     @Test
     fun aFeminineFindsTheCardItIsOn() {
         val actor = one("un acteur = actor")

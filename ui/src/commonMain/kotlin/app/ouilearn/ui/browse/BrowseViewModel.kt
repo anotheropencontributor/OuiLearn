@@ -330,7 +330,8 @@ class BrowseViewModel(
         Extras(deck.shownTerms(), if (explicit) deck.search.explicit() else emptyMap(), deck.families(), region)
     }
 
-    private val wordMarker = deck.cardChanges.mapLatest {
+    // Its meanings are in the order of the learner's region. One for the region before would stay in memory beside the new one.
+    private val wordMarker = combine(settingsRepo.settings.map { it.region }.distinctUntilChanged(), deck.cardChanges) { _, _ -> }.mapLatest {
         deckReady.first { it }
         deck.finder.wordMarker()
     }

@@ -243,7 +243,7 @@ class ListMatcher(private val marker: WordMarker) {
     private fun close(french: ListedFrench): List<MarkWord> {
         val typed = looseSpelling(french.word)
         if (typed.length < SHORTEST_CLOSE) return emptyList()
-        return loose.entries.filter { (key, _) -> key[0] == typed[0] && aLetterApart(key, typed) }.flatMap { it.value }.distinctBy { it.id }
+        return loose.entries.filter { (key, _) -> key.startsWith(typed[0]) && aLetterApart(key, typed) }.flatMap { it.value }.distinctBy { it.id }
     }
 
     private fun spelling(text: String): String =

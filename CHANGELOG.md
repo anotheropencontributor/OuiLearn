@@ -19,6 +19,12 @@ Your progress stays as it is.
 - On a phone held half open like a book, pages with two columns, such as **Browse** and **Progress**, meet at the fold.
 - In **Easier words** with large text, the four choices stay in sight on a phone that is half open.
 
+### New card order
+
+- New cards come in a recommended order, put together for each level. A level starts with about 150 words and expressions picked one by one, and from beginner to upper-intermediate (A1–B2), the rest goes from the most useful to what can wait. The order used to go by how common a word is in films and books, so words from crime films came early and some everyday ones late.
+- The order starts with your next new card. If you had the common words first, you now have the recommended order. Shuffled cards stay shuffled.
+- The former order is still there, as **Most common words first**, under **Settings > New card order**.
+
 ### Study
 
 - A round keyboard button to the right of **Show answer** goes over to typing your answers, and in its place beside **Check** a button with cards on it goes back. On a phone this was in the ⋮ menu, and on a wide window in the top bar. With a keyboard, Ctrl T does the same (⌘T on a Mac).

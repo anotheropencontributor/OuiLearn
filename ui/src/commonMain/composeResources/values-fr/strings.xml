@@ -974,12 +974,13 @@
     <string name="settings_new_wait_help">Quand vous revenez après une semaine ou plus et que beaucoup de révisions vous attendent, les nouveaux mots attendent qu’il n’en reste pas plus que votre objectif quotidien. Si cela prend plus de deux semaines, la page Aujourd’hui vous propose d’en reprendre quelques-uns par jour.</string>
     <string name="settings_new_wait_off">« Suspendre les nouvelles cartes quand des révisions attendent » est désactivé : les nouveaux mots n’attendent jamais.</string>
     <string name="settings_order">Ordre des nouvelles cartes</string>
-    <string name="order_level">Mots courants, avec des expressions</string>
+    <string name="order_level">Ordre recommandé</string>
+    <string name="order_frequency">Mots les plus courants d’abord</string>
     <string name="order_random">Au hasard dans chaque niveau</string>
-    <string name="settings_order_help">Dans les deux cas, les mots ajoutés exprès et vos propres cartes viennent d’abord, et les cartes de votre niveau passent avant les plus faciles. Mots courants, avec des expressions : les mots les plus fréquents d’abord, avec une expression ou une tournure de temps en temps. Au hasard dans chaque niveau : les mots, expressions et tournures d’un niveau dans un ordre aléatoire.</string>
+    <string name="settings_order_help">Les mots ajoutés exprès et vos propres cartes viennent toujours d’abord, et les cartes de votre niveau passent avant les plus faciles. Ordre recommandé : les mots les plus utiles de chaque niveau d’abord, choisis à la main. Mots les plus courants d’abord : selon leur fréquence dans les films et les séries. Au hasard dans chaque niveau : les mots, expressions et tournures d’un niveau dans un ordre aléatoire. Dans les deux premiers cas, une expression ou une tournure vient de temps en temps parmi les mots.</string>
     <string name="settings_phrase_every">Expressions et tournures parmi les nouvelles cartes</string>
     <string name="settings_phrase_every_value">1 sur %1$d</string>
-    <string name="settings_phrase_every_help">La part des nouvelles cartes qui sont des expressions ou des tournures plutôt que des mots fréquents</string>
+    <string name="settings_phrase_every_help">La part des nouvelles cartes qui sont des expressions ou des tournures plutôt que des mots seuls</string>
     <string name="settings_levels">Niveaux étudiés</string>
     <string name="settings_types">Types de cartes</string>
     <string name="settings_decks">Paquets de cartes</string>

@@ -69,6 +69,8 @@ Up to 1.0.0-rc.11, the lesson scores, missed genders, and practice counts were k
 
 2.0.0 (database version 7) adds `rest_days` and the five tables for notes, all empty, `doneAt` in `lesson_records` and `readings_done`, and `markedAt` in `lesson_marks`. These dates stay empty for what was finished or marked before, since nothing says when that was.
 
+2.3.0 (database version 8) adds `place` to `entries`, a card's place in the recommended order of new cards. It is empty until the decks of the update are installed, and stays empty for the learner's own cards.
+
 ### What stays out of backup files
 
 - The bundled entries and topic links, which aren't learner data and are rebuilt from the decks in the app.

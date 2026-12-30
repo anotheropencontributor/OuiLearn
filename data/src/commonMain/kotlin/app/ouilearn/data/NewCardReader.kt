@@ -49,7 +49,7 @@ internal class NewCardReader(
     private val met: Set<String>,
 ) {
     private val directions = scope.directions
-    private val random = settings.newCardOrder == NewCardOrder.Random
+    private val order = settings.newCardOrder
 
     /** A word can have a new card in every direction studied, and one that is busy in all but one. */
     private val limit = maxOf(directions.size, 2).let { each -> (places + spare) * each + busy.size * (each - 1) }
@@ -60,7 +60,7 @@ internal class NewCardReader(
      * in its own order, and mixed level by level.
      */
     suspend fun read(topic: String?): List<CardEntity> {
-        if (random) return part(PART_ALL, topic)
+        if (order == NewCardOrder.Random) return part(PART_ALL, topic)
         // Each goes through every new card. Both at once is most of what a learner waits for when a session opens.
         val (first, phrases) = coroutineScope {
             val phrases = async { part(PART_PHRASES, topic) }
@@ -76,7 +76,7 @@ internal class NewCardReader(
      */
     private suspend fun part(part: Int, topic: String?): List<CardEntity> {
         suspend fun fresh(sentences: Boolean, among: List<String> = directions) =
-            db.cards().fresh(scope, dayStart, dayEnd, limit, random, part, topic, among, sentences)
+            db.cards().fresh(scope, dayStart, dayEnd, limit, order, part, topic, among, sentences)
         val rows = fresh(scope.sentences)
         val full = rows.size >= limit
         // Sentences queued by lessons sort ahead of ordinary words, and only a share of them is taken each day.
@@ -103,17 +103,18 @@ internal class NewCardReader(
 
     /** The first sentences that wait, whatever stands before them in [read]. */
     suspend fun sentences(): List<CardEntity> =
-        db.cards().fresh(scope, dayStart, dayEnd, limit, random, PART_SENTENCES).filter { it.entryId !in busy }.distinctBy { it.entryId }
+        db.cards().fresh(scope, dayStart, dayEnd, limit, order, PART_SENTENCES).filter { it.entryId !in busy }.distinctBy { it.entryId }
 
     private suspend fun holdSentences(cards: List<CardEntity>): Boolean =
         cards.map { it.entryId }.chunked(QUERY_CHUNK).any { db.entries().sentencesAmong(it).isNotEmpty() }
 
     /**
-     * [words] with those of [OPENING_WORDS] before the ordinary ones. The most frequent words are nearly all
+     * By frequency, [words] with those of [OPENING_WORDS] before the ordinary ones. The most frequent words are nearly all
      * verbs and small words. A beginner's first forty have people, food, and places among them, and then the
-     * words go on by frequency.
+     * words go on by frequency. The recommended order starts with people, food, and places on its own.
      */
     private suspend fun openingFirst(words: List<CardEntity>, topic: String?): List<CardEntity> {
+        if (order != NewCardOrder.ByFrequency) return words
         if (settings.startLevel != Level.A1 || Level.A1 !in settings.levels || EntryType.Word !in settings.types) return words
         if (topic != null || settings.topics.isNotEmpty() || FREQUENCY_DECK !in settings.decks) return words
         if ((started()[Level.A1.name]?.words ?: 0) >= OPENING_WORDS.size) return words
@@ -160,7 +161,7 @@ internal class NewCardReader(
         /** How many of the core deck's cards, phrases and numbers in turn, a new beginner meets before the first frequency word. */
         const val OPENING_PHRASES = 8
 
-        /** The first words of a new beginner, after which they come by frequency. */
+        /** The first words of a new beginner who takes the most frequent words first ([NewCardOrder.ByFrequency]). */
         val OPENING_WORDS = listOf(
             "etre-verb", "avoir-verb", "homme-noun", "femme-noun", "aller-verb", "maison-noun", "vouloir-verb", "eau-noun", "enfant-noun", "faire-verb",
             "ami-noun", "pain-noun", "manger-verb", "cafe-noun", "boire-verb", "oui-adv", "non-adv", "famille-noun", "ville-noun", "pere-noun",

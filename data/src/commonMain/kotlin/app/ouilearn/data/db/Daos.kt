@@ -698,11 +698,11 @@ interface CardDao {
      *
      * [part] keeps only the expressions and idioms of the core deck ([PART_PHRASES]), only the
      * other words ([PART_WORDS]), only the sentences ([PART_SENTENCES]), or everything ([PART_ALL]).
-     * Within a level, ranked words come by frequency and the rest in a fixed shuffled order (a hash of
-     * the row number), so the core deck's « à » phrases don't all come first. At C1 and C2, the core deck's
-     * words are rare ones and come after its expressions, except those of one region. With [random], each level
-     * is shuffled instead, anew each study day. Either way the words of the other region come after the learner's own
-     * [region]'s and the shared ones.
+     * Within a level, cards come by their place when the order is the [recommended] one. Otherwise ranked words
+     * come by frequency and the rest in a fixed shuffled order (a hash of the row number), so the core deck's « à »
+     * phrases don't all come first. At C1 and C2, the core deck's words are rare ones and then come after its
+     * expressions, except those of one region. With [random], each level is shuffled instead, anew each
+     * study day. In all three the words of the other region come after the learner's own [region]'s and the shared ones.
      *
      * A [Direction.Listening] card waits until another direction of its word, with no mark, was
      * started on an earlier day: hearing a word is practice for one already met. A word sorted as Not
@@ -755,6 +755,7 @@ interface CardDao {
             e.level, NOT EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic IN (:topics)),
             e.region NOT IN ('All', :region),
             CASE WHEN :random THEN $SHUFFLED * $SHUFFLED % 2147483647 ELSE 0 END,
+            CASE WHEN :recommended THEN COALESCE(e.place, 999999) ELSE 0 END,
             e.deck != 'core', e.deck = 'core' AND e.type = 'Word' AND e.region = 'All' AND e.level IN ('C1', 'C2'), COALESCE(e.rank, 999999),
             CASE WHEN e.rank IS NULL THEN (e.rowid * 2654435761) % 4294967296 ELSE 0 END, e.id, c.direction
         LIMIT :limit
@@ -776,6 +777,7 @@ interface CardDao {
         dayStart: Long,
         dayEnd: Long,
         random: Boolean,
+        recommended: Boolean,
         part: Int,
         limit: Int,
         sentences: Boolean,

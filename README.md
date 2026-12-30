@@ -10,7 +10,7 @@ OuiLearn runs on Android, Linux, Windows, and macOS. A backup file moves your pr
 
 ### Words and expressions
 
-- The decks hold about 21,000 words, the most common first. Each card has translations, examples, synonyms, opposites, and a formality label (register). Hand-written cards cover expressions, idioms, linking words, and constructions such as *avoir beau* and *quitte à*.
+- The decks hold about 21,000 words, the most useful of each level first. Each card has translations, examples, synonyms, opposites, and a formality label (register). Hand-written cards cover expressions, idioms, linking words, and constructions such as *avoir beau* and *quitte à*.
 - Study French to English, English to French, or both. Flip the card and grade yourself, or type the answer and have its gender and accents checked. Optional listening cards play a word or sentence you've met, and you say what it means or type what you hear.
 - Your region's French comes first. A word that only France or only Québec uses has a card of its own with a label, and you decide whether to study the other region's. French is read aloud in a France or Québec voice where the device has one.
 - Tap a word in any lesson, text, or situation to see its meaning, gender, and formality, and to add it to your cards. On Android you can also look up a word you select or share in another app, such as a browser or an e-book. If the decks don't have it, make a card of your own.

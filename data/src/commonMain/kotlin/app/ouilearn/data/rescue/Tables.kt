@@ -63,7 +63,8 @@ internal object Tables {
     val entries = Table("entries", byKey = true) { row ->
         val id = row.id(0)
         val custom = row.flag(11)
-        if (row.size != 13 || id == null || custom == null || row.isCut && custom) null else {
+        // Database version 8 added a last column, and SQLite leaves the rows written before it as they were.
+        if (row.size !in 13..14 || id == null || custom == null || row.isCut && custom) null else {
             val json = if (custom) row.whole(10) else null
             if (custom && json == null) null else StoredEntry(id, row.text(1).orEmpty(), json)
         }

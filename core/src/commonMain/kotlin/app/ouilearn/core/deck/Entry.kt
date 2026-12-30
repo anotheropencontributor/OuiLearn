@@ -138,6 +138,13 @@ data class Entry(
     val uses: List<String> = emptyList(),
     val rank: Int? = null,
     /**
+     * The card's place in the recommended order of new cards, from 1 within its level. The core deck
+     * is counted apart from the other decks, because the app takes from both in turn. Only bundled
+     * cards that come on their own have one, and it is written only then.
+     */
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val place: Int? = null,
+    /**
      * Kept out of every list the app picks words from (new cards, levels, topics, Le or la), so a
      * learner only meets it by searching Browse and adding it. Used for profanity and for entries
      * that aren't words to learn, such as the letter a. Written only when true, so backups and the

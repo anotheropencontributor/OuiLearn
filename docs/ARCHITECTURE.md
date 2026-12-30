@@ -84,7 +84,7 @@ Progress points at content by ID, so an ID that has shipped keeps its meaning fo
 
 | Table | Key | Holds |
 | --- | --- | --- |
-| `entries` | `id` | One row per entry, with the columns queries filter on (deck, type, level, region, rank) and the full entry as JSON |
+| `entries` | `id` | One row per entry, with the columns queries filter on (deck, type, level, region, rank, place) and the full entry as JSON |
 | `cards` | `entryId`, `direction` | FSRS state (stability, difficulty, due, state, step), flag (none, shaky, mastered, ignored), priority |
 | `reviews` | a number of its own | Every review: rating, time taken, state before, and resulting interval |
 | `entry_topics` | `topic`, `entryId` | Which entries belong to which topic, across all decks |

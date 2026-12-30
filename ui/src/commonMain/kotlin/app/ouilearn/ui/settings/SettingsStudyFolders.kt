@@ -58,6 +58,7 @@ import app.ouilearn.ui.res.answer_flip
 import app.ouilearn.ui.res.answer_type
 import app.ouilearn.ui.res.deck_core
 import app.ouilearn.ui.res.deck_frequency
+import app.ouilearn.ui.res.order_frequency
 import app.ouilearn.ui.res.order_level
 import app.ouilearn.ui.res.order_random
 import app.ouilearn.ui.res.selfcheck_title
@@ -448,10 +449,18 @@ internal fun ContentFolder(
         stringResource(Res.string.settings_order),
         s.newCardOrder,
         NewCardOrder.entries,
-        { stringResource(if (it == NewCardOrder.ByLevel) Res.string.order_level else Res.string.order_random) },
+        {
+            stringResource(
+                when (it) {
+                    NewCardOrder.ByLevel -> Res.string.order_level
+                    NewCardOrder.ByFrequency -> Res.string.order_frequency
+                    NewCardOrder.Random -> Res.string.order_random
+                },
+            )
+        },
         help = stringResource(Res.string.settings_order_help),
     ) { o -> vm.update { it.copy(newCardOrder = o) } }
-    if (s.newCardOrder == NewCardOrder.ByLevel) {
+    if (s.newCardOrder != NewCardOrder.Random) {
         val oneIn = (2..10).associateWith { stringResource(Res.string.settings_phrase_every_value, it) }
         SliderRow(
             stringResource(Res.string.settings_phrase_every),

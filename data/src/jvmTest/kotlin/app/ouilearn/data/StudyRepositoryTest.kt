@@ -289,7 +289,7 @@ class StudyRepositoryTest {
         installFrequency(
             words("f", Level.A1, 300) + opening.mapIndexed { n, id -> Entry(id = id, type = EntryType.Word, level = Level.A1, term = id, en = listOf(id), rank = 1_000 - n) },
         )
-        val a1 = settings.copy(newPerDay = 20)
+        val a1 = settings.copy(newPerDay = 20, newCardOrder = NewCardOrder.ByFrequency)
         val first = repo.buildQueue(a1, now = noon).map { it.entryId }
         assertEquals(opening.take(first.size), first)
         assertTrue("no level above", repo.buildQueue(a1.copy(startLevel = Level.B1, mixEasierWords = false), now = noon).none { it.entryId in opening })

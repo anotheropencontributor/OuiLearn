@@ -48,6 +48,8 @@ import androidx.room.migration.Migration
         // Adds the tables of the learner's free notes, and rest_days, all empty. Lessons, marks, and texts read
         // get a date, empty for what is there.
         AutoMigration(from = 6, to = 7),
+        // Adds entries.place, the recommended order of new cards. It is empty until the decks of the update are installed.
+        AutoMigration(from = 7, to = 8),
     ],
 )
 @ConstructedBy(OuiDatabaseConstructor::class)
@@ -61,7 +63,7 @@ abstract class OuiDatabase : RoomDatabase() {
     abstract fun progress(): ProgressDao
 
     companion object {
-        const val VERSION = 7
+        const val VERSION = 8
         const val NAME = "ouilearn.db"
 
         /** Hand-written migrations, for changes Room cannot work out on its own (renames, data moves). */

@@ -26,7 +26,7 @@ from data import FAMILIES  # noqa: E402
 
 KEYS = ("id", "type", "pos", "level", "rank", "term", "en", "register", "examples", "synonyms", "antonyms", "variants", "notes", "region", "uses")
 
-APPLIED = ("tags", "unlisted", "rare", "feminine", "explicit", "explicitWarning", "explicitAnswers", "accept", "frontExample")
+APPLIED = ("place", "tags", "unlisted", "rare", "feminine", "explicit", "explicitWarning", "explicitAnswers", "accept", "frontExample")
 
 
 def entry(row):

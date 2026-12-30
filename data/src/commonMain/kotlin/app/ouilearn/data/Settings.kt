@@ -35,10 +35,11 @@ enum class ThemeMode { System, Light, Dark }
 
 /**
  * How new cards are picked within the learner's levels. Stored by name, so never rename one.
- * [ByLevel] takes the most frequent words first and puts an expression or idiom after every few
+ * [ByLevel] is the recommended order, chosen by hand ([app.ouilearn.core.deck.Entry.place]), and
+ * [ByFrequency] takes the most frequent words first. Both put an expression or idiom after every few
  * words ([Settings.phraseEvery]). [Random] shuffles the cards of each level.
  */
-enum class NewCardOrder { ByLevel, Random }
+enum class NewCardOrder { ByLevel, ByFrequency, Random }
 
 enum class CardFont { Serif, Sans }
 
@@ -70,7 +71,7 @@ data class Settings(
     val startLevel: Level = Level.A1,
     val types: Set<EntryType> = EntryType.studied,
     val newCardOrder: NewCardOrder = NewCardOrder.ByLevel,
-    /** With [NewCardOrder.ByLevel], one new card in this many is an expression or idiom. */
+    /** Except with [NewCardOrder.Random], one new card in this many is an expression or idiom. */
     val phraseEvery: Int = 5,
     val reviewMastered: Boolean = true,
     /** Let a few unsorted easier words take some of each day's new-card slots. */

@@ -33,6 +33,7 @@ import app.ouilearn.core.deck.NounsWithoutUn
 import app.ouilearn.core.deck.PartOfSpeech
 import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.core.deck.Region
+import app.ouilearn.core.deck.Register
 import app.ouilearn.core.deck.near
 import app.ouilearn.core.deck.otherForms
 import app.ouilearn.core.english.EnglishSpelling
@@ -128,7 +129,7 @@ class BundledDeckTest {
         // what was written under it without any error.
         val entryKeys = setOf(
             "id", "type", "level", "term", "en", "gender", "pos", "register", "region", "definition", "examples", "variants",
-            "synonyms", "antonyms", "notes", "tags", "uses", "rank", "unlisted", "rare", "feminine", "explicit", "explicitWarning", "explicitAnswers", "accept", "frontExample",
+            "synonyms", "antonyms", "notes", "tags", "uses", "rank", "place", "unlisted", "rare", "feminine", "explicit", "explicitWarning", "explicitAnswers", "accept", "frontExample",
         )
         val exampleKeys = setOf("fr", "en", "region")
         val alternativeKeys = setOf("term", "register", "region", "note", "gender", "card")
@@ -789,6 +790,30 @@ class BundledDeckTest {
         val checker = AnswerChecker(requireArticle = true)
         assertEquals(Verdict.Correct, checker.checkFrench("un noël", noel, Region.France).verdict)
         assertEquals(Verdict.MissingArticle, checker.checkFrench("Noël", noel, Region.France).verdict)
+    }
+
+    /** The app takes words from two decks and expressions from the core deck in turn, so each has places of its own, with none missing or shared. */
+    @Test
+    fun everyListedCardHasItsPlaceInTheRecommendedOrder() {
+        for ((core, cards) in decks.flatMap { deck -> deck.entries.map { (deck.id == "core") to it } }.groupBy({ it.first }, { it.second })) {
+            val (listed, others) = cards.partition { !it.unlisted && it.type != EntryType.Sentence }
+            assertEquals(emptyList(), others.filter { it.place != null }.map { it.id })
+            for ((level, atLevel) in listed.groupBy { it.level }) {
+                assertEquals((1..atLevel.size).toList(), atLevel.mapNotNull { it.place }.sorted(), "$level, core $core")
+            }
+        }
+    }
+
+    /** A beginner's first cards name people, food, and places, and no level opens with a country, a rare word, or an informal one. */
+    @Test
+    fun theRecommendedOrderOpensWithUsefulCards() {
+        val a1 = all.filter { it.level == Level.A1 && it.place != null }.partition { it.id.startsWith("lx-") }
+        assertEquals("bonjour", a1.second.filter { it.rank != null }.minBy { it.place!! }.id)
+        assertEquals(listOf("être", "avoir", "homme", "femme"), a1.first.sortedBy { it.place }.take(4).map { it.term })
+        for (level in Level.entries) {
+            val opening = all.filter { it.level == level && (it.place ?: Int.MAX_VALUE) <= 100 && it.id.startsWith("lx-") }
+            assertEquals(emptyList(), opening.filter { it.register in setOf(Register.Vulgar, Register.Slang) || it.region != Region.All }.map { it.id }, "$level")
+        }
     }
 
     /** Ranked core cards come first among new ones, so ranks on the numbers alone would hold « bonjour » back for weeks. */

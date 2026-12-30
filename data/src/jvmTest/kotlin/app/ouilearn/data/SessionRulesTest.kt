@@ -548,7 +548,7 @@ class SessionRulesTest {
         installOpening()
         install("core", phrases("p", Level.A2, 30))
         install("topics", emptyList(), mapOf("few" to (1..20).map { "f$it" }))
-        val a1 = settings.copy(startLevel = Level.A1)
+        val a1 = settings.copy(startLevel = Level.A1, newCardOrder = NewCardOrder.ByFrequency)
         suspend fun among(s: Settings, topic: String? = null) = fresh(s, topic = topic).count { it in opening }
         assertEquals(5, among(a1))
         assertEquals("without the level", 0, among(a1.copy(levels = setOf(Level.A2))))
@@ -556,6 +556,7 @@ class SessionRulesTest {
         assertEquals("without the deck", 0, among(a1.copy(decks = setOf("core"))))
         assertEquals("with a topic in focus", 0, among(a1.copy(topics = setOf("few"))))
         assertEquals("in a topic", 0, among(a1, topic = "few"))
+        assertEquals("in the recommended order", 0, among(a1.copy(newCardOrder = NewCardOrder.ByLevel)))
     }
 
     @Test
@@ -566,7 +567,7 @@ class SessionRulesTest {
         repo.setFlag(opening[1], Flag.Ignored, settings, now = noon)
         // Answered today in its other direction alone, as a word with that card copied from a shared one.
         start(opening[2], at = noon, direction = Direction.Production)
-        val a1 = settings.copy(startLevel = Level.A1, newPerDay = 6)
+        val a1 = settings.copy(startLevel = Level.A1, newPerDay = 6, newCardOrder = NewCardOrder.ByFrequency)
         for (directions in StudyDirections.entries) {
             val cards = session(a1.copy(directions = directions, listeningCards = true, staggerDirections = false)).cards
             assertTrue("$directions", cards.all { it.state == CardState.New })
@@ -582,7 +583,7 @@ class SessionRulesTest {
         db.entries().upsert(listOf(entry("user-1", Level.C1).toEntity(DeckRepository.CUSTOM_DECK, custom = true, now = 1)))
         db.cards().insertIfMissing(DeckInstaller.newCards("user-1"))
         repo.prioritise("g9")
-        assertEquals(listOf("g9", "user-1") + opening.take(3), fresh(settings.copy(startLevel = Level.A1)))
+        assertEquals(listOf("g9", "user-1") + opening.take(3), fresh(settings.copy(startLevel = Level.A1, newCardOrder = NewCardOrder.ByFrequency)))
     }
 
     /** Eight expressions are lent from the mix of one in five, so the ninth comes after 36 words. */
@@ -595,6 +596,32 @@ class SessionRulesTest {
         assertEquals("p9", first[44])
         assertTrue(first.subList(8, 44).none { it.startsWith("p") })
         assertEquals("A2", listOf("g1", "g2", "g3", "g4"), fresh(settings).take(4))
+    }
+
+    /**
+     * The places run apart from the frequency, and a word of the other region or of an easier level still waits.
+     * An entry with no place, as before an update's decks are in, comes after those with one, by frequency.
+     */
+    @Test
+    fun theRecommendedOrderGoesByPlace() = runBlocking {
+        fun placed(id: String, rank: Int, place: Int?, region: Region = Region.All, level: Level = Level.B1) =
+            entry(id, level, rank = rank, region = region).copy(place = place)
+        install(
+            "frequency",
+            listOf(
+                placed("third", 1, 3), placed("first", 900, 1), placed("second", 50, 2), placed("later", 7, null), placed("last", 8, null),
+                placed("quebec", 2, 1, Region.Quebec), placed("easy", 1, 1, level = Level.A2),
+            ),
+        )
+        install("core", listOf("d", "c", "b", "a").mapIndexed { n, id -> entry(id, Level.B1, type = EntryType.Expression).copy(place = 4 - n) })
+        val b1 = settings.copy(startLevel = Level.B1, phraseEvery = 2, newPerDay = 20)
+        val words = setOf("first", "second", "third", "later", "last", "quebec", "easy")
+        assertEquals(listOf("first", "second", "third", "later", "last", "quebec", "easy"), fresh(b1).filter { it in words })
+        assertEquals(listOf("a", "b", "c", "d"), fresh(b1).filter { it !in words })
+        assertEquals(
+            listOf("third", "later", "last", "second", "first", "quebec", "easy"),
+            fresh(b1.copy(newCardOrder = NewCardOrder.ByFrequency)).filter { it in words },
+        )
     }
 
     /** At C1 a word without a rank is rare, so it waits for the level's expressions. At B1 it's an everyday one and comes among them. */

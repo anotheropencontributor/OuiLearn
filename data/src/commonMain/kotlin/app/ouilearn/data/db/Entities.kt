@@ -49,6 +49,8 @@ data class EntryEntity(
     val json: String,
     val custom: Boolean,
     val updatedAt: Long,
+    /** Where the card comes in the recommended order of new cards ([app.ouilearn.core.deck.Entry.place]). */
+    val place: Int? = null,
 )
 
 @Entity(

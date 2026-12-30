@@ -96,7 +96,7 @@ class StoredNamesTest {
         assertEquals(listOf("Never", "WhenShown", "AfterReveal"), Autoplay.entries.map { it.name })
         assertEquals(listOf("FollowRegion", "France", "Quebec"), VoiceAccent.entries.map { it.name })
         assertEquals(listOf("System", "Light", "Dark"), ThemeMode.entries.map { it.name })
-        assertEquals(listOf("ByLevel", "Random"), NewCardOrder.entries.map { it.name })
+        assertEquals(listOf("ByLevel", "ByFrequency", "Random"), NewCardOrder.entries.map { it.name })
         assertEquals(listOf("Serif", "Sans"), CardFont.entries.map { it.name })
         assertEquals(listOf("Quick", "Normal", "Relaxed"), AnimationSpeed.entries.map { it.name })
         assertEquals(

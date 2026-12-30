@@ -185,7 +185,9 @@ class AppUpdateTest {
 
         // The words say what today's decks say, down to each synonym and example.
         val own = before.table("entries").map { it.first()!! }.single { it.startsWith(DeckRepository.CUSTOM_PREFIX) }
-        assertEquals(before.table("entries").single { it[0] == own }, after.table("entries").single { it[0] == own })
+        val ownRow = before.table("entries").single { it[0] == own }
+        // A version before 2.3.0 has no place column, and a card of the learner's own has no place.
+        assertEquals(ownRow + List(after.table("entries").first().size - ownRow.size) { null }, after.table("entries").single { it[0] == own })
         val says = after.table("entries").associate { row -> row[0] to row.single { it?.startsWith("{") == true } }
         for (id in before.table("entries").map { it.first()!! } - own) assertEquals(id, DeckParser.encodeEntry(today.getValue(id)), says[id])
         more(before, after)

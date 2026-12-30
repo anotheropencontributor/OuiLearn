@@ -960,12 +960,13 @@
     <string name="settings_new_wait_help">When you come back after a week or more to many reviews, new words wait until the number left is down to your daily goal. If that takes more than two weeks, Today asks whether a few a day should come back.</string>
     <string name="settings_new_wait_off">“Pause new cards while reviews are waiting” is off, so new words never wait.</string>
     <string name="settings_order">New card order</string>
-    <string name="order_level">Common words, with expressions mixed in</string>
+    <string name="order_level">Recommended order</string>
+    <string name="order_frequency">Most common words first</string>
     <string name="order_random">Random within each level</string>
-    <string name="settings_order_help">Either way, words you added on purpose and your own cards come first, and cards at your level come before easier ones. Common words, with expressions mixed in: the most frequent words first, with an expression or idiom every few cards. Random within each level: a level’s words, expressions, and idioms in a random order.</string>
+    <string name="settings_order_help">Words you added on purpose and your own cards always come first, and cards at your level come before easier ones. Recommended order: the most useful words of each level first, chosen by hand. Most common words first: by how often a word is said in films and series. Random within each level: a level’s words, expressions, and idioms in a random order. The first two put an expression or idiom among the words every few cards.</string>
     <string name="settings_phrase_every">Expressions and idioms among new cards</string>
     <string name="settings_phrase_every_value">1 in %1$d</string>
-    <string name="settings_phrase_every_help">How often a new card is an expression or idiom rather than a frequent word</string>
+    <string name="settings_phrase_every_help">How often a new card is an expression or idiom rather than a single word</string>
     <string name="settings_levels">Levels to study</string>
     <string name="settings_types">Card types</string>
     <string name="settings_decks">Card sets</string>

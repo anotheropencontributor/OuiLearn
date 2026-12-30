@@ -74,6 +74,8 @@ def steps(versions, lexique=None, kaikki=None, words=()):
     yield "build_sentences.py", versions["sentences.json"]
     if lexique:
         yield "build_homophones.py", lexique
+    # The levels and the unlisted marks have to be final.
+    yield "apply_card_order.py",
     yield "build_vocabulary_check.py", versions["vocabulary_check.json"]
 
 

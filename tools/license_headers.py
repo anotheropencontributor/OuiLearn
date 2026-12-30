@@ -89,6 +89,7 @@ CONTENT = {
     "tools/situation_cards.tsv": WRITTEN,
     "tools/accepted_answers.tsv": ADAPTED,
     "tools/cefr_overrides.tsv": ADAPTED,
+    **{f"tools/card_order/{level}-{kind}.txt": ADAPTED for level in ("A1", "A2", "B1", "B2", "C1", "C2") for kind in ("words", "phrases")},
     "tools/explicit_meanings.tsv": ADAPTED,
     "tools/feminine.tsv": ADAPTED,
     "tools/forms_kept.tsv": ADAPTED,

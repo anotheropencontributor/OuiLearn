@@ -14,6 +14,7 @@ To report a mistake without fixing it yourself, see [Card corrections](../CONTRI
 | A reading text | `tools/reading/` | [reading.json](#readingjson) |
 | A text about culture, a joke, or a tongue twister | `tools/reading/culture.py`, `tools/reading/jokes.py` | [Culture](#culture) |
 | A common mistake, a gender ending, a small word, or a line on two words often mixed up | The deck file | [mistakes.json](#mistakesjson), [gender.json](#genderjson), [grammar.json](#grammarjson), [differences.json](#differencesjson) |
+| Where a card comes among new ones | `tools/card_order/` | [Order of new cards](#order-of-new-cards) |
 | A sentence under the word on the front of a card | `tools/card_fronts.tsv` | [Format](#format) |
 | What a tap on a word opens | `tools/forms_kept.tsv`, `tools/build_forms.py`, `TapExceptions.kt` | [forms.json](#formsjson) |
 
@@ -267,7 +268,7 @@ The numbers are word cards here too: *un* to *vingt*, the tens up to *quatre-vin
 
 #### The first cards
 
-The first 58 A1 cards have a `rank`, which here is a place in line and not a frequency: the numbers in counting order, taking turns with the phrases a beginner needs first (*bonjour*, *un*, *merci*, *deux*). A ranked core card comes before the unranked ones of its level among new cards, so a rank on the numbers alone would hold every phrase back until the last number has been started.
+The first 58 A1 cards have a `rank`, which here is a place in line and not a frequency: the numbers in counting order, taking turns with the phrases a beginner needs first (*bonjour*, *un*, *merci*, *deux*). It counts for a learner who takes the most common words first. The [recommended order](#order-of-new-cards) has its own list. A ranked core card comes before the unranked ones of its level among new cards, so a rank on the numbers alone would hold every phrase back until the last number has been started.
 
 #### Countries and nationalities
 
@@ -387,16 +388,29 @@ A card spelled like a word of `grammar.json` or a number of `core.json` says so 
 
 Levels start from the frequency rank. The 800 most frequent words are A1, then come A2 up to rank 2,000, B1 to 3,500, B2 to 5,500, C1 to 12,000, and C2 above that. The levels are OuiLearn's own estimate, not an official CEFR list, because no free list of French words by CEFR level can be used here (FLELex, the best known, is CC BY-NC-SA).
 
-Lexique's ranks come from film subtitles. Subtitles make crime and fantasy words (*parier*, *capitaine*, *victime*, *vampire*) look far more common than they are, and everyday words (weekdays, food, clothes, the house, shops, school, nationalities) far rarer. So the first three levels are sorted by hand, by what a learner at that level needs and not by rank alone, and the everyday vocabulary at higher levels has been checked too.
+Lexique's ranks come from film subtitles. Subtitles make crime and fantasy words (*parier*, *capitaine*, *victime*, *vampire*) look far more common than they are, and everyday words (weekdays, food, clothes, the house, shops, school, nationalities) far rarer. So the first four levels are sorted by hand, by what a learner at that level needs and not by rank alone, and the everyday vocabulary at C1 and C2 has been checked too.
 
 - A1 is what a beginner needs to talk about themselves and their day (family, home, food and drink, clothes, the body, colours, the time and the date, the weather, the town, transport, and school), the commonest verbs and adverbs, and the words the A1 lessons use.
 - A2 is everyday life more widely (travel, health, shopping, work and studies, hobbies, and feelings), and the common general words a beginner can wait for (*devenir*, *façon*, *cas*).
 - The words of a French course sit where a course uses them and not where films do. The names of what a beginner is taught (*verbe*, *adjectif*, *pluriel*, *conjugaison*) and the first instructions (*cocher*, *relier*, *souligner*) are A1. Other school and grammar words are A2 when A1 and A2 courses, exams, or word lists use them (*consigne*, *terminaison*, *participe*, *trimestre*). Terms that only a grammar book needs stay higher.
 - B1 has abstract and formal words (*subir*, *procédure*), familiar ones (*mec*, *boulot*), and what a learner needs to follow a film or the news. The jargon of crime series (*homicide*, *munition*) is B2.
+- B2 has the words of an argument, a report, and working life (*critère*, *privilégier*, *partenariat*), and what is still everyday in French but late in a course (*grignoter*, *bouder*, *glaçage*). A word that only a novel, a law, or a trade needs is C1 or C2.
 - Words that belong together sit at the same level or next to each other: a pair of opposites (*régulier*, *irrégulier*), a set (nationalities, ordinals, sports, instruments), the words of one family (*manifester*, *manifestation*, *manifestant*), and the France and the Québec word for one thing (*vide-grenier*, *vente-débarras*). An exception needs a reason, such as a member few people use.
 - A card for a rarer part of speech of a common word (*nouveau* as a newcomer) sits where its own meaning belongs. The first meaning on the card decides: *le dessus*, the top, is B1, though *avoir le dessus* is harder. One that is dated, literary, or tied to a single phrase (*une bonne*, a maid; *filer doux*) is C1 or C2, so that it doesn't come soon after the basic word it looks like. So does a card whose rank comes from another word (*are*, the unit of area, is counted with the English word in subtitles).
 
-When a lesson, a text, or a topic for the first levels uses a word, check the word's level against it. Each change is a line in `tools/cefr_overrides.tsv` (`entry_id`, level, and the term with its old level). A level change keeps the learner's progress, since cards are stored by ID.
+When a lesson, a text, or a topic for the first levels uses a word, check the word's level against it, and its place in the level. Each change is a line in `tools/cefr_overrides.tsv` (`entry_id`, level, and the term with its old level). A level change keeps the learner's progress, since cards are stored by ID.
+
+#### Order of new cards
+
+New cards come in the recommended order unless the learner picks another one in Settings (**New card order**). It is written down in `tools/card_order/`, with two lists for each level: `B1-words.txt` for the cards of `frequency.json` and `topics.json`, and `B1-phrases.txt` for those of `core.json`. A list has one card id a line, in the order the cards come. `tools/apply_card_order.py` counts those lines and gives each card its `place`, which goes into the deck with the next build. The app takes from both lists in turn ([STUDYING.md](STUDYING.md#the-order-of-new-cards)). The `rank` of a word stays its frequency, which the other order and several pages use.
+
+- A new card needs a line where it should come. A card that changes level moves to the other level's list. The build stops and names the card when a line is missing, is there twice, or is in the wrong list.
+- A level opens with about 150 cards picked one by one: the words and phrases a learner who has just reached it meets first, some of them spoken and some for things you can picture.
+- After those, A1 to B2 go from the most useful cards to those that can wait. Words that mostly come from films (*lieutenant*, *flingue*), slang, and rare things are near the end.
+- C1 and C2 go on by frequency, with the words that came up from an easier level spread among the others. The single words of the core deck come after its expressions there.
+- Words on one theme, words that look alike (*un rose*, *une rose*), and the countries are spread out, so that no two days are all about the police or all about nationalities. The countries don't come in the first third of a level.
+- A word for France and its Québec partner come close together. An informal one can come later than the neutral word.
+- A lesson's words come at about the time of the lesson. *L'addition* comes early at A1, since ordering at a café is one of the first lessons.
 
 #### Adding words
 

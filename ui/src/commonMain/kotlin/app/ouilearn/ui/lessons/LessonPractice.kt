@@ -309,7 +309,7 @@ internal fun ExerciseCard(
                 )
                 if (result == null) {
                     EqualButtons(Modifier.fillMaxWidth(), spacing = 12.dp) {
-                        OutlinedButton(onClick = { change(emptyList(), 0) }, shapes = pressShapes(), enabled = chosenIdx.isNotEmpty(), modifier = Modifier.heightIn(min = 52.dp)) {
+                        OutlinedButton(onClick = { if (drag.held == null) change(emptyList(), 0) }, shapes = pressShapes(), enabled = chosenIdx.isNotEmpty(), modifier = Modifier.heightIn(min = 52.dp)) {
                             Text(stringResource(Res.string.lesson_build_clear))
                         }
                         Button(

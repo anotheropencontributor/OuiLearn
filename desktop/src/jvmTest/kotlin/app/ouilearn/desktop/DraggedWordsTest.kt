@@ -54,7 +54,6 @@ import app.ouilearn.ui.components.KeyHandlers
 import app.ouilearn.ui.components.LocalKeyHandlers
 import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.PageKeys
-import app.ouilearn.ui.components.sideSwipe
 import app.ouilearn.ui.smallwords.SmallWordsDrillScreen
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -65,9 +64,6 @@ import kotlinx.coroutines.runBlocking
 @OptIn(ExperimentalTestApi::class)
 class DraggedWordsTest : RoundTests() {
     private class Placed(val text: String, val at: Rect)
-
-    /** How often the page was swiped back. */
-    private var back = 0
 
     /** Whether something over the page has the finger. A gesture the system breaks off ends the same way: with an event that is used up. */
     private var taken = false
@@ -97,7 +93,7 @@ class DraggedWordsTest : RoundTests() {
         val pageKeys = remember { PageKeys() }
         val scope = rememberCoroutineScope()
         CompositionLocalProvider(LocalPageKeys provides pageKeys, LocalKeyHandlers provides keys) {
-            Box(pageKeys.watch.then(pageKeys.modifier).onPreviewKeyEvent { keys.handle(it) || pageKeys.handle(it, scope, false) }.testTag("root").focusable().fillMaxSize().takesFinger().sideSwipe { back++ }) {
+            Box(pageKeys.watch.then(pageKeys.modifier).onPreviewKeyEvent { keys.handle(it) || pageKeys.handle(it, scope, false) }.testTag("root").focusable().fillMaxSize().takesFinger()) {
                 SmallWordsDrillScreen("order/before", endless = true, onBack = {}, onOpenEntry = {}, onOpenLink = {})
             }
         }
@@ -172,14 +168,9 @@ class DraggedWordsTest : RoundTests() {
     }
 
     @Test
-    fun aFingerDragsAWordAndTheRestOfThePageStillSwipesBack() = question(words = ::lastFirst) { right ->
+    fun aFingerDragsAWordToItsPlace() = question(words = ::lastFirst) { right ->
         val first = sentence().first().at
         finger(first.center, sentence().last().at.let { Offset(it.right + 20f, it.center.y) })
-        assertEquals(right, words())
-        assertEquals(0, back)
-        val under = Offset(100f, 700f)
-        finger(under, under + Offset(200f, 0f))
-        assertEquals(1, back)
         assertEquals(right, words())
     }
 
@@ -199,12 +190,10 @@ class DraggedWordsTest : RoundTests() {
         assertEquals(right - right[1] + right[1], words())
     }
 
-    /** A finger on its way up to the sentence can start out sideways, and mustn't leave the page with a word. */
     @Test
-    fun aWordDraggedSidewaysDoesNotGoBack() = question(words = { it.drop(1) }) { right ->
+    fun aWordLetGoUnderTheSentenceGoesBackToItsPlace() = question(words = { it.drop(1) }) { right ->
         val from = toPick(right[0])
         finger(from.center, Offset(from.center.x + 90f, from.center.y - 5f))
-        assertEquals(0, back)
         assertEquals(right.drop(1), words())
         assertEquals(from, toPick(right[0]))
     }

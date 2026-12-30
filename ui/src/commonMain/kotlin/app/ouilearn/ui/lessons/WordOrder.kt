@@ -277,7 +277,7 @@ internal class WordDrag {
  *
  * A mouse drags a tile at once. A finger does so sideways, and up and down where the page has nothing
  * to scroll. Elsewhere up and down scroll the page, and a tile held for a moment can be dragged anywhere.
- * A swipe back starts beside the tiles: one that went up to the right with a tile would leave the page.
+ * No swipe leaves a round, and the one to the next question starts on a tile too once it is [open] no more.
  * With the keyboard, Shift and an arrow move a tile, and so do the menu of a right-click and a screen
  * reader's actions.
  *
@@ -353,7 +353,7 @@ internal fun WordOrder(
                 if (keys?.idle != true) focus.clearFocus()
                 while (true) {
                     if (drag.drag(change.position, gap, stays)) feel.tick()
-                    // The page neither scrolls nor goes back, and the tile isn't tapped.
+                    // The page doesn't scroll, and the tile isn't tapped.
                     currentEvent.changes.forEach { it.consume() }
                     change = awaitPointerEvent(PointerEventPass.Initial).changes.firstOrNull { it.id == down.id } ?: break
                     // The system took the finger over, for its own way back or for a call.
@@ -521,7 +521,7 @@ private fun PlacedTile(
                 onClick = onClick,
             )
         }
-        if (moves.isEmpty()) tile() else RightClickMenu(actions = { moves }, content = tile)
+        if (moves.isEmpty()) tile() else RightClickMenu(actions = { moves }, byHolding = false, content = tile)
     }
 }
 

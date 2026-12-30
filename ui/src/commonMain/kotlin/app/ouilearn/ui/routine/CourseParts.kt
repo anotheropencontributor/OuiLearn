@@ -205,8 +205,8 @@ internal fun noteScrolls(): Boolean = readingScale() >= NOTE_SCROLLS
 
 private const val NOTE_SCROLLS = 1.5f
 
-/** From this text size on, a tag beside the name of a week would break its words. */
-private const val TAG_UNDER = 1.5f
+/** From this text size on, a tag beside a week would leave its name and date too little room on a phone. */
+private const val TAG_UNDER = 1.3f
 
 /** What the learner has to do with a routine in weeks: the week of it in use, and the one to use next. */
 internal class CourseStanding(val inUse: Int?, val next: CourseWeek?)

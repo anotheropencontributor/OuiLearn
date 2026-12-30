@@ -123,6 +123,7 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - In **Topics**, once you have started one topic, all the others show an empty bar, so that they line up. In a situation, the other ways to say something stand evenly under each other.
 - On a phone held half open like a book, pages with two columns, such as **Browse** and **Progress**, meet at the fold. In **Easier words** with large text, the four choices stay in sight.
 - On Android, the shortcuts you get by holding the app's icon stay in the language you chose when you change the icon.
+- In a routine in weeks, the **This week** label goes under the week's dates in large text and no longer squeezes them.
 
 ## 2.2.0 (versionCode 32)
 

@@ -17,6 +17,7 @@ import androidx.sqlite.SQLiteDriver
 import androidx.sqlite.SQLiteStatement
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import app.ouilearn.core.answer.AnswerChecker
+import app.ouilearn.core.answer.CardPrompt
 import app.ouilearn.core.answer.Verdict
 import app.ouilearn.core.deck.Alternative
 import app.ouilearn.core.deck.AlternativeTarget
@@ -257,6 +258,38 @@ class DeckRepositoryTest {
             assertEquals(null, repo.answers.typedWord("bonne", bon))
             assertEquals(null, repo.answers.typedWord("la situation", bon))
             assertEquals(null, repo.answers.typedWord("bonx", bon))
+        } finally {
+            fresh.close()
+        }
+    }
+
+    @Test
+    fun aWordWithTheSameEnglishIsMarkedFairly() = runBlocking {
+        val deck = DeckParser.parse(SourceAssets().read("deck/frequency.json"))
+        val ids = listOf(
+            "lx-billetterie-noun", "lx-guichet-noun", "lx-etoile-noun", "lx-star-noun", "lx-homme-noun",
+            "lx-soudain-adv", "lx-subitement-adv", "lx-brusquement-adv",
+        )
+        val cards = deck.entries.filter { it.id in ids }.associateBy { it.id }
+        assertEquals(ids.toSet(), cards.keys)
+        val fresh = memoryDatabase()
+        try {
+            DeckInstaller(fresh).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = cards.values.toList()))
+            val answers = DeckRepository(fresh, SettingsRepository(testSettingsStore()), ContentRepository(SourceAssets())).answers
+            suspend fun check(typed: String, id: String) = cards.getValue(id).let { card ->
+                AnswerChecker(formsOf = answers.readingsOf(typed)).checkFrench(typed, card, Region.France, answers.sameMeaning(card, typed), answers.mixedUp(card, typed)).verdict
+            }
+            // Both are a ticket office, so one for the other is a near miss, and the line says why.
+            assertEquals(Verdict.Close, check("un guichet", "lx-billetterie-noun"))
+            assertEquals(Verdict.Close, check("une billetterie", "lx-guichet-noun"))
+            val line = answers.typedWord("un guichet", cards.getValue("lx-billetterie-noun"))!!.difference!!
+            assertTrue("billetterie" in line && "guichet" in line)
+            // Two words that say the same in any sentence are both right.
+            assertEquals(Verdict.Alternative, check("subitement", "lx-soudain-adv"))
+            assertEquals(Verdict.Close, check("brusquement", "lx-soudain-adv"))
+            // The prompt says which star it means, and keeps the word itself back.
+            assertEquals("star (in the sky)", CardPrompt.meanings(cards.getValue("lx-etoile-noun"), 2).first())
+            assertEquals(listOf("man", "(l'…) mankind"), CardPrompt.meanings(cards.getValue("lx-homme-noun"), 2))
         } finally {
             fresh.close()
         }

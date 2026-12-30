@@ -322,12 +322,12 @@ class BrowseViewModel(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     /** What the lists add to the rows: [terms] with their feminine, as on their cards, the [explicit] meanings while they are shown, and the [families]. */
-    private class Extras(val terms: Map<String, String>, val explicit: Map<String, ExplicitMeanings>, val families: Map<String, Set<PhraseFamily>>)
+    private class Extras(val terms: Map<String, String>, val explicit: Map<String, ExplicitMeanings>, val families: Map<String, Set<PhraseFamily>>, val region: Region)
 
     // Read again when a card is made or edited: a new one has forms to be found by, and may have a feminine.
-    private val extras = combine(settingsRepo.settings.map { it.showExplicit }.distinctUntilChanged(), deck.cardChanges) { explicit, _ -> explicit }.mapLatest { explicit ->
+    private val extras = combine(settingsRepo.settings.map { it.showExplicit to it.region }.distinctUntilChanged(), deck.cardChanges) { shown, _ -> shown }.mapLatest { (explicit, region) ->
         deckReady.first { it }
-        Extras(deck.shownTerms(), if (explicit) deck.search.explicit() else emptyMap(), deck.families())
+        Extras(deck.shownTerms(), if (explicit) deck.search.explicit() else emptyMap(), deck.families(), region)
     }
 
     private val wordMarker = deck.cardChanges.mapLatest {
@@ -770,9 +770,12 @@ class BrowseViewModel(
             }
         }
 
+        // "Breakfast" is « déjeuner » before « petit-déjeuner » for someone who learns the French of Québec.
+        fun isOfTheOtherRegion(hit: Hit) = hit.row.region != Region.All.name && hit.row.region != input.extras.region.name
+
         // Best match goes by place (see bestMatchPlace). Rows that match equally stay in the database's
         // order, by level and then frequency. The other orders are applied to the whole list below.
-        if (order == BrowseSort.BestMatch) found.sortWith(compareBy({ it.place }, { it.tieBreak }))
+        if (order == BrowseSort.BestMatch) found.sortWith(compareBy({ it.place }, { it.tieBreak }, ::isOfTheOtherRegion))
         context.ensureActive()
 
         val entryItems = found.map { hit ->
@@ -857,7 +860,7 @@ class BrowseViewModel(
                     return when {
                         place.first != hit.place -> place.first < hit.place
                         place.second != hit.tieBreak -> place.second < hit.tieBreak
-                        else -> word.levelOrdinal < entryItems[i].levelOrdinal
+                        else -> word.levelOrdinal < entryItems[i].levelOrdinal || isOfTheOtherRegion(hit)
                     }
                 }
                 for (i in entryItems.indices) {

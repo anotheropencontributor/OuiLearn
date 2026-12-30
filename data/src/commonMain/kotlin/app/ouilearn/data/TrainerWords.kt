@@ -42,6 +42,7 @@ class TrainerWords internal constructor(
     private val db: OuiDatabase,
     private val content: ContentRepository,
     private val finder: WordFinder,
+    private val own: OwnMeanings,
     kept: KeptLists,
 ) {
     private val genderWords = kept.list<List<GenderQuestion>>()
@@ -64,7 +65,7 @@ class TrainerWords internal constructor(
         return genderWords.get(key, Dispatchers.IO) {
             val variableAdjectives = db.entries().variableAdjectiveTerms().toHashSet()
             db.entries().gendered(levels).mapNotNull { row ->
-                val entry = decodeEntry(row.json)
+                val entry = decodeEntry(row.json, settings.region)
                 if (!GenderTrainer.asks(entry, settings.region, variableAdjectives)) return@mapNotNull null
                 val gender = if (entry.gender == Gender.Masculine) NounGender.Masculine else NounGender.Feminine
                 GenderQuestion(entry.id, entry.term, gender, entry.en.firstOrNull().orEmpty(), level = entry.level)
@@ -88,10 +89,11 @@ class TrainerWords internal constructor(
 
     private suspend fun nouns(terms: Collection<String>): Map<Pair<String, NounGender>, Entry> =
         withContext(Dispatchers.Default) {
+            val region = own.region()
             val cards = terms.distinct().chunked(QUERY_CHUNK)
                 .flatMap { db.entries().withTerms(it) }
                 .sortedBy { it.custom }
-                .map { decodeEntry(it.json) }
+                .map { decodeEntry(it.json, region) }
                 .filter { it.type == EntryType.Word && !it.unlisted }
             buildMap {
                 for (card in cards) {
@@ -138,7 +140,7 @@ class TrainerWords internal constructor(
 
     private suspend fun everyVerb(region: Region): Verbs = verbs.get(region, Dispatchers.IO) {
         val read = sideBySide(db.entries().verbs(Level.entries.map { it.name })) { row ->
-            val entry = decodeEntry(row.json)
+            val entry = decodeEntry(row.json, region)
             if (entry.region != Region.All && entry.region != region) return@sideBySide null
             if (entry.register in setOf(Register.Slang, Register.Vulgar)) return@sideBySide null
             (entry.term to entry.en) to ConjugationVerb.of(entry.id, entry.en, entry.term, entry.level, region)
@@ -169,7 +171,7 @@ class TrainerWords internal constructor(
         }
         return withContext(Dispatchers.Default) {
             val (wordList, handWritten) = rows.partition { it.deck == FREQUENCY_DECK }
-            PhraseItems.build(kind, region, handWritten.map { decodeEntry(it.json) }, wordList.map { decodeEntry(it.json) }, grammar, marker)
+            PhraseItems.build(kind, region, handWritten.map { decodeEntry(it.json, region) }, wordList.map { decodeEntry(it.json, region) }, grammar, marker)
                 .sortedWith(compareBy({ it.level }, { it.term.lowercase() }))
         }
     }
@@ -182,7 +184,7 @@ class TrainerWords internal constructor(
         val kind = PhraseKind.Expressions
         val rows = withContext(Dispatchers.IO) { db.entries().phrases(kind.types.map { it.name }, listOf("")) }
         return withContext(Dispatchers.Default) {
-            PhraseItems.toRead(PhraseItems.build(kind, region, rows.map { decodeEntry(it.json) }), level, day, count)
+            PhraseItems.toRead(PhraseItems.build(kind, region, rows.map { decodeEntry(it.json, region) }), level, day, count)
         }
     }
 
@@ -196,8 +198,8 @@ class TrainerWords internal constructor(
      * The entries listed under at least one situation in Say it, about one in fifty. Only those are
      * decoded, off the main thread.
      */
-    suspend fun situationEntries(): List<Entry> = situationEntries.get {
-        db.entries().withUses().map { decodeEntry(it.json) }.filter { it.uses.isNotEmpty() }
+    suspend fun situationEntries(): List<Entry> = own.region().let { region ->
+        situationEntries.get(region) { db.entries().withUses().map { decodeEntry(it.json, region) }.filter { it.uses.isNotEmpty() } }
     }
 
     private companion object {

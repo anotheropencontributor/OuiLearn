@@ -191,7 +191,10 @@ data class SlippingWord(val id: String, val term: String, val meaning: String)
 /** [hard] as their cards show them. Today lists them the same way. */
 internal suspend fun slippingWords(hard: List<HardWord>, deck: DeckRepository): List<SlippingWord> {
     val entries = deck.getAll(hard.map { it.id })
-    return hard.map { w -> SlippingWord(w.id, entries[w.id]?.let { Articles.inList(it) ?: it.term } ?: w.term, EnglishChoice.gloss(w.id, w.gloss)) }
+    return hard.map { w ->
+        val entry = entries[w.id]
+        SlippingWord(w.id, entry?.let { Articles.inList(it) ?: it.term } ?: w.term, entry?.en?.firstOrNull() ?: EnglishChoice.gloss(w.id, w.gloss))
+    }
 }
 
 data class BrowseUi(val counts: WordCounts, val slipping: List<SlippingWord>, val lookedUp: Boolean = false)

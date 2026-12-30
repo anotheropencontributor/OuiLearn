@@ -387,6 +387,25 @@ class DeckRepositoryTest {
         assertEquals("a word is itself whatever the region", mapOf("ami" to "ami / amie"), deck.shownTerms())
     }
 
+    /** « Dîner » is asked, listed, and corrected by the meaning it has where the learner's French is spoken. */
+    @Test
+    fun theMeaningOfTheLearnersRegionComesFirstEverywhere() = runBlocking {
+        val dinner = Entry(
+            id = "diner", type = EntryType.Word, level = Level.A1, term = "dîner", en = listOf("(France) dinner", "(Québec) lunch"), pos = "nom",
+            gender = Gender.Masculine,
+        )
+        DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = listOf(dinner)))
+        val settings = SettingsRepository(testSettingsStore())
+        val deck = DeckRepository(db, settings, ContentRepository(SourceAssets()))
+        for ((region, first) in listOf(Region.France to "(France) dinner", Region.Quebec to "(Québec) lunch", Region.France to "(France) dinner")) {
+            settings.update { it.copy(region = region) }
+            assertEquals(first, deck.get("diner")?.en?.first())
+            assertEquals(first, deck.observe("diner").first()?.en?.first())
+            assertEquals(first, deck.observeBrowseRows().first().single().gloss)
+            assertEquals(first, deck.finder.wordMarker().word("diner")?.gloss)
+        }
+    }
+
     @Test
     fun aWordKnowsTheRegionalOnesThatNameItsCard() = runBlocking {
         fun word(id: String, region: Region = Region.All, unlisted: Boolean = false, vararg links: String) = Entry(

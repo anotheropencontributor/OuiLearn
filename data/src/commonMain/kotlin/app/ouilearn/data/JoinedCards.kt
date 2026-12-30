@@ -11,6 +11,7 @@
 
 package app.ouilearn.data
 
+import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.SameWord
@@ -104,7 +105,7 @@ class CardJoiner internal constructor(
                 val links = moved(db.freeNotes().linksTo(ENTRY, own), db.freeNotes().linksTo(ENTRY, deck)) { it.noteId }
                 db.freeNotes().moveLinks(ENTRY, own, deck)
                 db.freeNotes().deleteLinksTo(ENTRY, own)
-                val change = joinNotes(cards.copy(own = decodeEntry(entry.json)), now)
+                val change = joinNotes(cards.copy(own = DeckParser.decodeEntry(entry.json)), now)
                 db.entries().delete(listOf(own))
                 // Before the change is seen: a session that finds its card gone asks for it at once.
                 into = into + (own to deck)

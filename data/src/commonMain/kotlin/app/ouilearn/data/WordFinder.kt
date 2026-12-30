@@ -27,7 +27,6 @@ import app.ouilearn.core.text.GrammarWords
 import app.ouilearn.core.text.MarkWord
 import app.ouilearn.core.text.Phrase
 import app.ouilearn.core.text.WordMarker
-import app.ouilearn.data.DeckRepository.Companion.CUSTOM_PREFIX
 import app.ouilearn.data.DeckRepository.Companion.QUERY_CHUNK
 import app.ouilearn.data.db.OuiDatabase
 import kotlinx.coroutines.Dispatchers
@@ -39,7 +38,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
 /** Finds the words of running text, and the texts that use a word. */
-class WordFinder internal constructor(private val db: OuiDatabase, private val content: ContentRepository, kept: KeptLists) {
+class WordFinder internal constructor(private val db: OuiDatabase, private val content: ContentRepository, private val own: OwnMeanings, kept: KeptLists) {
     private val marker = kept.list<WordMarker>()
     private val textUses = kept.list<WordUses>()
     private val lessonUses = kept.list<WordUses>()
@@ -55,17 +54,19 @@ class WordFinder internal constructor(private val db: OuiDatabase, private val c
      * reading: every entry, the learner's own cards included, with its inflected forms from
      * `deck/forms.json`, and the grammar words of `deck/grammar.json`. Built once, off the main thread.
      */
-    suspend fun wordMarker(): WordMarker = marker.get {
+    suspend fun wordMarker(): WordMarker = marker.get(own.region()) {
         val grammarJson = withContext(Dispatchers.IO) { content.grammarJson() }
         val forms = content.wordForms()
         // Some twenty parts of speech for twenty thousand words, each kept once.
         val kinds = HashMap<String, String>()
-        val words = db.entries().markWords().mapNotNull { w ->
+        val rows = db.entries().markWords()
+        val first = own.first(rows, { it.id }, { it.gloss })
+        val words = rows.mapNotNull { w ->
             val pos = w.pos?.substringBefore('"')?.let { kinds.getOrPut(it) { it } }
             val written = w.formsIn?.let { json -> runCatching { FORMS_JSON.decodeFromString<WrittenForms>(json) }.getOrNull() }
             runCatching { Level.valueOf(w.level) }.getOrNull()?.let {
                 MarkWord(
-                    w.id, w.term, if (w.id.startsWith(CUSTOM_PREFIX)) w.gloss else Spelling.spell(w.gloss), it, pos,
+                    w.id, w.term, Spelling.gloss(w.id, first[w.id] ?: w.gloss), it, pos,
                     regional = w.region != Region.All.name,
                     feminine = written?.feminine.orEmpty(),
                     otherForms = written?.variants.orEmpty().otherForms,
@@ -163,7 +164,8 @@ class WordFinder internal constructor(private val db: OuiDatabase, private val c
 
     /** Every meaning of the entries with these [ids], by id. */
     internal suspend fun meanings(ids: Collection<String>): Map<String, List<String>> = withContext(Dispatchers.Default) {
-        ids.chunked(QUERY_CHUNK).flatMap { db.entries().getAll(it) }.associate { it.id to decodeEntry(it.json).en }
+        val region = own.region()
+        ids.chunked(QUERY_CHUNK).flatMap { db.entries().getAll(it) }.associate { it.id to decodeEntry(it.json, region).en }
     }
 
     private suspend fun uses(list: KeptLists.Kept<WordUses>, sources: suspend () -> List<Source>): WordUses {

@@ -20,8 +20,10 @@ import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.SameWord
 import app.ouilearn.core.deck.TypedNoun
+import app.ouilearn.core.deck.meaningsFor
 import app.ouilearn.core.english.EnglishSpelling
 import app.ouilearn.core.text.GrammarWords
+import app.ouilearn.data.db.EasyWord
 import app.ouilearn.data.db.EntryRow
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.TopicCount
@@ -29,6 +31,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
@@ -53,9 +56,11 @@ class DeckRepository(
     private val spellings = kept.list<Map<String, List<String>>>()
     private val grammar = kept.list<Map<String, String>>()
 
-    val finder = WordFinder(db, content, kept)
-    val answers = AnswerWords(db, content, kept)
-    val trainers = TrainerWords(db, content, finder, kept)
+    private val meanings = OwnMeanings(db, settings)
+
+    val finder = WordFinder(db, content, meanings, kept)
+    val answers = AnswerWords(db, content, meanings, kept)
+    val trainers = TrainerWords(db, content, finder, meanings, kept)
     val notes = Notes(db, saver, content::idChanges)
     val own = OwnCards(db, settings, saver, kept, notes)
     val lists = WordLists(db, settings, saver, kept, own, notes)
@@ -66,21 +71,23 @@ class DeckRepository(
     // Pages ask for cards while they slide in, so none is decoded on the main thread. The first one after a start
     // also builds the table of English spellings, which takes far longer than a frame.
     fun observe(id: String): Flow<Entry?> =
-        db.entries().observe(id).map { it?.let { e -> decodeEntry(e.json) } }.flowOn(Dispatchers.Default)
+        db.entries().observe(id).combine(meanings.regions) { row, region -> row?.let { decodeEntry(it.json, region) } }.flowOn(Dispatchers.Default)
 
-    suspend fun get(id: String): Entry? = withContext(Dispatchers.Default) { db.entries().get(id)?.let { decodeEntry(it.json) } }
+    suspend fun get(id: String): Entry? = withContext(Dispatchers.Default) { db.entries().get(id)?.let { decodeEntry(it.json, meanings.region()) } }
 
     suspend fun getAll(ids: Collection<String>): Map<String, Entry> = withContext(Dispatchers.Default) {
-        ids.chunked(QUERY_CHUNK).flatMap { db.entries().getAll(it) }.associate { it.id to decodeEntry(it.json) }
+        val region = meanings.region()
+        ids.chunked(QUERY_CHUNK).flatMap { db.entries().getAll(it) }.associate { it.id to decodeEntry(it.json, region) }
     }
 
     /** Every entry, decoded off the main thread: there are thousands. */
     suspend fun allEntries(): List<Entry> = withContext(Dispatchers.Default) {
-        db.entries().all().map { decodeEntry(it.json) }
+        val region = meanings.region()
+        db.entries().all().map { decodeEntry(it.json, region) }
     }
 
     /** Every entry as a short row for Browse, updated as cards change. */
-    fun observeBrowseRows(): Flow<List<EntryRow>> = db.entries().observeRows()
+    fun observeBrowseRows(): Flow<List<EntryRow>> = db.entries().observeRows().inOwnMeanings()
 
     /**
      * What a card shows, for each entry where that isn't the headword alone: *ami / amie*, with its
@@ -172,7 +179,7 @@ class DeckRepository(
         val card = get(id) ?: return@withContext null
         val keys = AlternativeCards.keys(card.term)
         db.entries().customByPrefix().filter { row -> SameWord.spellings(row.term).any(keys::contains) }
-            .map { decodeEntry(it.json) }
+            .map { DeckParser.decodeEntry(it.json) }
             .firstOrNull { deckCardFor(it)?.id == id }?.let { SameCards(it, card) }
     }
 
@@ -181,7 +188,7 @@ class DeckRepository(
         if (spellings.isEmpty()) return null
         // Nearly always the card is there under the very word. Only « se rendre compte de / que » needs the longer way.
         val exact = (spellings + TypedNoun.read(own.term).word).chunked(QUERY_CHUNK).flatMap { db.entries().withTerms(it) }
-        SameWord.cardFor(own, exact.filterNot { it.custom }.map { decodeEntry(it.json) })?.let { return it }
+        SameWord.cardFor(own, exact.filterNot { it.custom }.map { decodeEntry(it.json, meanings.region()) })?.let { return it }
         val ids = bundledSpellings()
         return SameWord.cardFor(own, getAll(spellings.flatMap { ids[it].orEmpty() }.distinct()).values)
     }
@@ -212,7 +219,18 @@ class DeckRepository(
 
     /** Every word of [topic], the other region's too: lists show those as excluded rather than leaving them out. */
     fun observeTopicEntries(topic: String): Flow<List<EntryRow>> =
-        db.topics().observeEntries(topic, Region.entries.map { it.name })
+        db.topics().observeEntries(topic, Region.entries.map { it.name }).inOwnMeanings()
+
+    private fun Flow<List<EntryRow>>.inOwnMeanings(): Flow<List<EntryRow>> = combine(meanings.regions) { rows, _ ->
+        val first = meanings.first(rows, { it.id }, { it.gloss })
+        if (first.isEmpty()) rows else rows.map { row -> first[row.id]?.let { row.copy(gloss = it) } ?: row }
+    }.flowOn(Dispatchers.Default)
+
+    /** The easier [words] to pick from, each with the meaning that comes first for the learner. */
+    suspend fun inOwnMeanings(words: List<EasyWord>): List<EasyWord> {
+        val first = meanings.first(words, { it.id }, { it.gloss })
+        return words.map { word -> first[word.id]?.let { word.copy(gloss = it) } ?: word }
+    }
 
     /**
      * Installs the bundled decks that are new or have a newer version, and returns their IDs.
@@ -276,7 +294,10 @@ class DeckRepository(
     }
 }
 
-/** A bundled entry in the chosen English spelling; the learner's own cards stay as they wrote them. */
-internal fun decodeEntry(json: String): Entry = DeckParser.decodeEntry(json).let { e ->
-    if (e.id.startsWith(DeckRepository.CUSTOM_PREFIX)) e else EnglishSpelling.convert(e, Spelling.variant)
+/**
+ * A bundled entry in the chosen English spelling, with its meanings in the order for the learner's [region].
+ * The learner's own cards stay as they wrote them.
+ */
+internal fun decodeEntry(json: String, region: Region): Entry = DeckParser.decodeEntry(json).let { e ->
+    if (e.id.startsWith(DeckRepository.CUSTOM_PREFIX)) e else EnglishSpelling.convert(e.meaningsFor(region), Spelling.variant)
 }

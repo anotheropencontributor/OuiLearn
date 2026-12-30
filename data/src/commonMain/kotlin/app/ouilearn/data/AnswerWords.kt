@@ -69,7 +69,7 @@ sealed interface Pitfall {
 }
 
 /** What a learner's typed answer can be, besides the card's own word: another word with its meaning, a form, or a word like it. */
-class AnswerWords internal constructor(private val db: OuiDatabase, private val content: ContentRepository, kept: KeptLists) {
+class AnswerWords internal constructor(private val db: OuiDatabase, private val content: ContentRepository, private val own: OwnMeanings, kept: KeptLists) {
     private val meanings = kept.list<Index>()
     private val oppositeOf = kept.list<Map<String, Set<String>>>()
     private val grammar = kept.list<Map<String, GrammarMeaning>>()
@@ -132,8 +132,11 @@ class AnswerWords internal constructor(private val db: OuiDatabase, private val 
 
     private fun sameKind(a: WordKind?, b: WordKind?): Boolean = a == null || b == null || a == b
 
-    private suspend fun index(): Index = meanings.get(context = Dispatchers.IO) {
-        val rows = db.entries().glosses()
+    private suspend fun index(): Index = meanings.get(own.region(), Dispatchers.IO) {
+        val rows = db.entries().glosses().let { rows ->
+            val first = own.first(rows, { it.id }, { it.gloss })
+            rows.map { row -> first[row.id]?.let { row.copy(gloss = it) } ?: row }
+        }
         Index(
             byMeaning = rows.mapNotNull { row ->
                 val first = EnglishMeaning.of(row.gloss).firstOrNull()?.takeUnless { EnglishMeaning.isOfPhrase(row.gloss, row.term, first = true) } ?: return@mapNotNull null
@@ -156,7 +159,10 @@ class AnswerWords internal constructor(private val db: OuiDatabase, private val 
 
     /** The cards that [read] finds, decoded off the main thread, where the answer is opening meanwhile. */
     private suspend fun decoded(read: suspend EntryDao.() -> List<EntryEntity>): List<Entry> =
-        withContext(Dispatchers.Default) { db.entries().read().map { decodeEntry(it.json) } }
+        withContext(Dispatchers.Default) {
+            val region = own.region()
+            db.entries().read().map { decodeEntry(it.json, region) }
+        }
 
     /** The cards whose headword is the answer [typed] but for its accents, with or without its article. */
     private suspend fun cardsOf(typed: String): List<Entry> {
@@ -326,7 +332,7 @@ class AnswerWords internal constructor(private val db: OuiDatabase, private val 
     suspend fun spelledLikeAnother(entries: Collection<Entry>): Set<String> = withContext(Dispatchers.Default) {
         val idsByTerm = entries.map { it.term }.distinct().chunked(QUERY_CHUNK)
             .flatMap { db.entries().withTerms(it) }
-            .filterNot { decodeEntry(it.json).unlisted }
+            .filterNot { DeckParser.decodeEntry(it.json).unlisted }
             .groupBy({ it.term }, { it.id })
         val grammar = grammarWords()
         entries.filter { entry ->

@@ -16,6 +16,7 @@ import app.ouilearn.core.progress.IdChanges
 import app.ouilearn.core.reading.OwnText
 import app.ouilearn.core.reading.OwnTextForm
 import app.ouilearn.core.reading.SharedText
+import app.ouilearn.core.routine.ChangedWeeks
 import app.ouilearn.core.routine.Course
 import app.ouilearn.core.routine.CourseForm
 import app.ouilearn.core.routine.CourseWeek
@@ -24,6 +25,7 @@ import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineNames
+import app.ouilearn.core.routine.numbersIn
 import app.ouilearn.data.db.FreeNoteEntity
 import kotlin.concurrent.Volatile
 import kotlinx.coroutines.flow.Flow
@@ -105,8 +107,8 @@ class Courses internal constructor(
         return ArrivingCourse(read, names, new.filterKeys { it in used })
     }
 
-    /** [course] as a message, with the learner's own texts it asks for. A step whose text was deleted is left out. */
-    suspend fun message(course: Course): Pair<String, List<OwnText>> {
+    /** [course] as a message, with the learner's own texts it asks for, and whether it is [whole]. A step whose text was deleted is left out. */
+    suspend fun message(course: Course, whole: Boolean = false): Pair<String, List<OwnText>> {
         val own = texts.all().associate { it.id to it.own }
         fun isMine(item: RoutineItem) = item.kind == RoutineKind.NamedText && isOwnText(item.of.orEmpty())
         val sent = course.copy(weeks = course.weeks.map { week -> week.copy(items = week.items.filter { !isMine(it) || own[it.of] != null }) })
@@ -118,7 +120,7 @@ class Courses internal constructor(
             titles[title] = id
             text.copy(title = title)
         }
-        return CourseForm.write(sent, names(titles)) to texts
+        return CourseForm.write(sent, names(titles), whole) to texts
     }
 
     /**
@@ -161,6 +163,46 @@ class Courses internal constructor(
     /** Puts the course [id] in the place of what it was, weeks and all. The routine in use goes along as in [change]. */
     suspend fun replace(id: String, course: Course): Unit = writing.withLock { put(id, get(id) ?: return, course) }
 
+    /**
+     * Adds a week to the course [id], moves one, or takes one out, as [change] says. The learner goes on
+     * with the week they use, whatever its number is now. One that is taken out while it is in use stays as
+     * a routine of its own, as after [delete]. Returns what it did and what takes it back, or null when
+     * nothing changed.
+     */
+    suspend fun rearrange(id: String, change: (Course) -> ChangedWeeks?): Rearranged? = writing.withLock {
+        val before = get(id) ?: return null
+        val changed = change(before) ?: return null
+        save(id, changed.course)
+        var alone = emptyList<Routine>()
+        settings.update { s ->
+            alone = (s.savedRoutines + s.routine).filter { it.course == id && it.week !in changed.numbers }
+            s.renumbered(id) { changed.numbers[it] }
+        }
+        Rearranged(changed) {
+            writing.withLock {
+                val back = get(id)?.let { changed.undone(before, it) }
+                if (back != null) {
+                    save(id, back)
+                    val numbers = changed.numbers.entries.associate { (old, new) -> new to old }
+                    fun Routine.again() = alone.firstOrNull { course == null && it.samePlanAs(this) }?.let { copy(course = id, week = it.week) } ?: this
+                    settings.update { s ->
+                        val now = s.renumbered(id) { numbers[it] }
+                        now.copy(routine = now.routine.again(), savedRoutines = now.savedRoutines.map { it.again() })
+                    }
+                }
+            }
+        }
+    }
+
+    /** What [rearrange] did, and what takes it back. */
+    class Rearranged(val weeks: ChangedWeeks, val undo: suspend () -> Unit)
+
+    /** These settings with every week of the course [id] under the number it has now, and those that are gone as routines of their own. */
+    private fun Settings.renumbered(id: String, now: (Int) -> Int?): Settings {
+        fun Routine.moved(): Routine = if (course != id) this else week?.let(now).let { copy(course = id.takeIf { _ -> it != null }, week = it) }
+        return copy(routine = routine.moved(), savedRoutines = savedRoutines.map { it.moved() })
+    }
+
     suspend fun rename(id: String, name: String): Unit = writing.withLock {
         val before = get(id) ?: return
         val named = before.copy(name = Routine.plainName(name) ?: return)
@@ -174,10 +216,12 @@ class Courses internal constructor(
     }
 
     private suspend fun follow(id: String, before: Course, after: Course) {
-        settings.update { s ->
-            val number = s.routine.week?.takeIf { s.routine.course == id } ?: return@update s
-            val old = before.week(number) ?: return@update s
-            val new = after.week(number)?.takeIf { it.items.isNotEmpty() } ?: return@update s
+        val numbers = before.numbersIn(after)
+        settings.update { settings ->
+            val used = settings.routine.week?.takeIf { settings.routine.course == id }
+            val s = settings.renumbered(id) { numbers[it] ?: it }
+            val old = used?.let(before::week) ?: return@update s
+            val new = s.routine.week?.let(after::week)?.takeIf { it.items.isNotEmpty() } ?: return@update s
             if (!old.has(s.routine)) return@update s
             s.copy(routine = s.routine.following(old, new, new.toUse(after.name, id), StudyDay(s.dayStartHour).dayNumber(clock())))
         }

@@ -81,6 +81,9 @@ data class Course(
         return Course(newer.name ?: name, (weeks.filter { it.number !in changed } + newer.weeks).sortedBy { it.number }.take(MAX_WEEKS), later)
     }
 
+    /** [newer] in the place of this, for a later message that has every week there is now. */
+    fun replacedBy(newer: Course): Course = Course(newer.name ?: name, newer.weeks, later)
+
     /** This without [step] in any week. */
     fun without(step: RoutineStep): Course = copy(weeks = weeks.map { week -> week.copy(items = week.items.filterNot { it.step == step }) })
 

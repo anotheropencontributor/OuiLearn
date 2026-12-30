@@ -24,6 +24,9 @@ import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineProblem
 import app.ouilearn.core.routine.RoutineStep
+import app.ouilearn.core.routine.adding
+import app.ouilearn.core.routine.moving
+import app.ouilearn.core.routine.removing
 import app.ouilearn.core.routine.routineStreak
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -308,6 +311,119 @@ class CoursesTest {
         val arriving = courses.arriving(message)!!
         assertTrue(arriving.read.errors.isEmpty())
         assertEquals(sent, arriving.read.course!!.weeks.single().items.map { arriving.texts[it.of] })
+    }
+
+    /** The learner goes on with the week they use, whatever its number becomes, and with every step of it. */
+    @Test
+    fun theWeekInUseStaysInUseWhenOthersMove() = runBlocking {
+        val id = courses.keep(sent).id
+        use(id, 1)
+        settings.update { it.copy(routine = it.routine.plusSteps(Routine(items = listOf(RoutineItem(RoutineKind.Expressions))))) }
+        use(id, 2)
+        activity.recordRoutineDone(today)
+        val before = settings.current()
+        fun numbers(s: Settings) = s.routine.week to s.savedRoutines.map { it.week }
+        assertEquals(2 to listOf(1, null), numbers(before))
+
+        val added = courses.rearrange(id) { it.adding(1) }!!
+        assertEquals("past the week off", 4 to listOf(1, null), numbers(settings.current()))
+        assertEquals(before.routine, routine().copy(week = 2))
+        assertTrue("still the week as it is in the course", routines.isHeld(routine()))
+        assertEquals(1, routineStreak(activity.routineDays.value, today) { false })
+        added.undo()
+        assertEquals(before to sent, settings.current() to courses.get(id))
+
+        val moved = courses.rearrange(id) { it.moving(1, 1) }!!
+        assertEquals(1 to listOf(2, null), numbers(settings.current()))
+        moved.undo()
+        assertEquals(before to sent, settings.current() to courses.get(id))
+        assertNull(courses.rearrange(id) { it.moving(1, -1) })
+        assertNull(courses.rearrange("note-gone") { it.adding(1) })
+
+        // A week that is only saved can go too. It stays as a routine of its own.
+        val removed = courses.rearrange(id) { it.removing(1, today) }!!
+        assertEquals(1 to listOf(null, null), numbers(settings.current()))
+        assertEquals(listOf(null, null), saved().map { it.course })
+        removed.undo()
+        assertEquals(before to sent, settings.current() to courses.get(id))
+    }
+
+    @Test
+    fun theWeekInUseStaysAsARoutineWhenItIsRemoved() = runBlocking {
+        val id = courses.keep(sent).id
+        use(id, 1)
+        val before = routine()
+        val removed = courses.rearrange(id) { it.removing(1, today) }!!
+        assertEquals(before.copy(course = null, week = null), routine())
+        assertEquals(sent.week(2)!!.copy(number = 1, start = monday), courses.get(id)!!.week(1))
+        removed.undo()
+        assertEquals(before to sent, routine() to courses.get(id))
+
+        // Whatever the learner uses by then stays in use.
+        val again = courses.rearrange(id) { it.removing(1, today) }!!
+        routines.use(mine)
+        again.undo()
+        assertEquals(mine.items to null, routine().let { it.items to it.course })
+        assertEquals(sent, courses.get(id))
+        // And the week before it was removed is in the course once more, not beside it.
+        assertEquals(emptyList<Routine>(), saved().filter { it.course == null && it.samePlanAs(before) })
+    }
+
+    /** Someone who opens the routine again after a week was taken out has every step they changed since. */
+    @Test
+    fun undoKeepsWhatWasChangedSince() = runBlocking {
+        val id = courses.keep(sent).id
+        val removed = courses.rearrange(id) { it.removing(1, today) }!!
+        courses.change(id, 1) { it.copy(items = it.items.take(1)) }
+        removed.undo()
+        assertEquals(sent.with(sent.week(2)!!.let { it.copy(items = it.items.take(1)) }), courses.get(id))
+        val added = courses.rearrange(id) { it.adding(4) }!!
+        courses.delete(id)
+        added.undo()
+        assertNull(courses.get(id))
+    }
+
+    @Test
+    fun withoutDatesALaterMessageFindsTheWeekInUse() = runBlocking {
+        val plain = sent.copy(weeks = sent.weeks.map { it.copy(start = null) })
+        val id = courses.keep(plain).id
+        use(id, 2)
+        val before = routine()
+        val later = plain.adding(1)!!.course
+        val kept = courses.keep(plain.updatedBy(later), onto = id)
+        assertEquals(before.copy(week = 3), routine())
+        kept.undo()
+        assertEquals(before to plain, routine() to courses.get(id))
+        // With dates it is the week of the calendar.
+        val dated = courses.keep(sent).id
+        use(dated, 2)
+        courses.keep(sent.updatedBy(sent.adding(1)!!.course), onto = dated)
+        assertEquals(2, routine().week)
+    }
+
+    /** A teacher ended the course sooner. Whoever is in the week that went keeps it, and it is back with Undo. */
+    @Test
+    fun aShorterRoutineLeavesTheLearnerTheirWeek() = runBlocking {
+        val id = courses.keep(sent).id
+        use(id, 4)
+        val before = routine()
+        val kept = courses.keep(sent.replacedBy(sent.copy(weeks = sent.weeks.dropLast(1))), onto = id)
+        assertEquals(before to listOf(1, 2, 3), routine() to courses.get(id)!!.weeks.map { it.number })
+        assertFalse(routines.isHeld(before))
+        use(id, 1)
+        assertTrue("it isn't lost", saved().any { it.items == before.items })
+        kept.undo()
+        assertEquals(sent, courses.get(id))
+    }
+
+    @Test
+    fun aWholeRoutineSaysSoInItsMessage() = runBlocking {
+        val (lines, _) = courses.message(sent, whole = true)
+        assertTrue(lines, lines.endsWith("\n:end\n+ weeks | 4"))
+        val arriving = courses.arriving(lines)!!.read
+        assertEquals(sent to true, arriving.course to arriving.whole)
+        assertFalse(courses.arriving(courses.message(sent).first)!!.read.whole)
+        assertEquals(true, courses.arriving("$lines\n\n" + OwnTextForm.write(OwnText("Un poème", listOf(OwnParagraph("Un vers")))))!!.read.whole)
     }
 
     /** A topic that was renamed since is found under its new ID, as in the settings. */

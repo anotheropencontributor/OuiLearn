@@ -112,8 +112,8 @@ sealed interface RoutineProblem {
     data class More(val count: Int) : RoutineProblem
 }
 
-/** The [course] that [CourseForm.read] found in a message, as far as it could be read, and what couldn't. It is null when nothing is left. [leftOut] says how many lines each week is without, by its number. */
-data class ReadCourse(val course: Course?, val errors: List<PastedError<RoutineProblem>> = emptyList(), val leftOut: Map<Int, Int> = emptyMap()) {
+/** The [course] that [CourseForm.read] found in a message, as far as it could be read, and what couldn't. It is null when nothing is left. [leftOut] says how many lines each week is without, by its number. A [whole] one has all the weeks there are. */
+data class ReadCourse(val course: Course?, val errors: List<PastedError<RoutineProblem>> = emptyList(), val leftOut: Map<Int, Int> = emptyMap(), val whole: Boolean = false) {
     /** How many errors there are, with those that [errors] doesn't name. */
     val wrong: Int get() = errors.sumOf { (it.problem as? RoutineProblem.More)?.count ?: 1 }
 }
@@ -140,6 +140,10 @@ data class ReadCourse(val course: Course?, val errors: List<PastedError<RoutineP
  *
  * A message has the number of its form. A saved routine has none, so a later version that saves more starts
  * those lines with `+`, as in a text of the learner's own. This version keeps them after the weeks.
+ *
+ * A message with every week of a routine says so under its end, as `+ weeks | 12`, since one can also have
+ * only the weeks that changed. Versions before 2.3.0 pass over that line there, and would name it as wrong
+ * above the end.
  */
 object CourseForm {
     private const val START = "OuiLearn-routine:"
@@ -182,8 +186,9 @@ object CourseForm {
     private val FRENCH_DAYS = listOf("lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche")
     private val DAYS = listOf("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
 
-    /** [course] as a message to send, with titles from [names]. */
-    fun write(course: Course, names: RoutineNames): String = "$START$FORM:\n${lines(course, names, saved = false)}\n$END"
+    /** [course] as a message to send, with titles from [names], and whether it is [whole] or only some of the weeks. */
+    fun write(course: Course, names: RoutineNames, whole: Boolean = false): String =
+        "$START$FORM:\n${lines(course, names, saved = false)}\n$END" + if (whole) "\n+ weeks | ${course.weeks.size}" else ""
 
     /** [course] as it is saved in a note. The learner's own texts go by their IDs there, as two can have one title. */
     fun saved(course: Course, names: RoutineNames): String = lines(course, names, saved = true)
@@ -258,7 +263,9 @@ object CourseForm {
         if (length > NoteLimits.TEXT) return ReadCourse(null, listOf(PastedError(null, "", RoutineProblem.TooLong(length))))
         val named = errors.sortedBy { it.line ?: 0 }.take(PastedError.MOST).map { it.copy(at = it.at.shortened(PastedError.MOST_AT)) }
         val more = if (errors.size > named.size) listOf(PastedError(null, "", RoutineProblem.More(errors.size - named.size))) else emptyList()
-        return ReadCourse(course.takeIf { it.weeks.isNotEmpty() }, named + more, read.leftOut)
+        // Someone who writes a week more, or leaves one out, seldom corrects the number.
+        val whole = end >= 0 && all.drop(end + 1).firstNotNullOfOrNull { WHOLE.matchEntire(spaced(it))?.groupValues?.get(1)?.toIntOrNull() } == course.weeks.size
+        return ReadCourse(course.takeIf { it.weeks.isNotEmpty() }, named + more, read.leftOut, whole && course.weeks.isNotEmpty())
     }
 
     private fun isEnd(line: String) = isEndLine(line.trim('|', ' '))
@@ -595,7 +602,7 @@ object CourseForm {
     private val DATE = Regex("(\\d{4})[-\\u2010-\\u2015](\\d{1,2})[-\\u2010-\\u2015](\\d{1,2})")
     private val YEARS = 2000..2199
     private const val DAYS_TO_1970 = 719_468L
-    private const val MOST_WEEK = 99
+    internal const val MOST_WEEK = 99
 
     /** « from », « and », and seven days with a comma after each. */
     private const val MOST_DAY_WORDS = 9
@@ -606,6 +613,7 @@ object CourseForm {
     /** Far more than a routine can have, so that a message of any length is read in a moment. */
     private const val MOST_READ = 100_000
 
+    private val WHOLE = Regex("""\s*\+ ?weeks ?\| ?(\d{1,2})\s*""", RegexOption.IGNORE_CASE)
     private val LATER = Regex("""^\+\s?\p{L}[^|]*\|""")
 
     private const val SPACE = """\s\u00A0\u202F"""

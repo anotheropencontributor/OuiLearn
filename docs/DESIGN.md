@@ -578,6 +578,18 @@ A week off is a rest the plan asked for, so its days don't end the streak. They 
 
 The pages say routine and week, never course or class. Someone who learns alone can plan a month with them.
 
+### Several routines at once
+
+Someone who takes two courses, or a course and a plan of their own, had to choose one or copy steps by hand from one to the other. Up to three can now be in use. More would make a day that nobody finishes, and three cover two classes and what someone wants for themselves.
+
+The day stays one list. A tab or a card for each routine would show three lists, each with its own ticks, and the learner would have to add them up. What two of them ask for is done once, with the larger amount: 15 right answers are 15, whoever asked for them. Adding them up would punish someone for having two teachers who agree. The line under a step says whose it is, because a student may want to finish what is due tomorrow first. Of the few steps the card has room for, the first ones come from different routines, so none is out of sight because it is second.
+
+There is one streak and one daily goal, as there is one learner. A day counts once everything asked for that day is done. A week off in one class doesn't make a rest day while the other has steps, but it asks for nothing, so the day is easier. The first routine holds the goals and the reminder, and changing which is first changes neither.
+
+The two buttons name what happens to the routine someone has, *beside* or *instead of*, because **Use this routine** alone would leave them guessing. Beside is the plain choice, since nothing is lost by it. The page says how many steps the fullest day would then have, before the choice and as a number, not as a warning. Someone who has only flashcards has nothing to put it beside, so the page asks nothing.
+
+When a class is over while another goes on, Today offers to put it away. With one routine in use there is nothing to go on with, so its card says only that the last week is over.
+
 ### A plan for the first two weeks
 
 Today starts with the flashcards, and it is easy to stop there. So the app has a plan for two weeks that adds one thing on most days, taken from the lessons, texts, and exercises of the learner's level. It is a routine like any other, with the same pages, and it can be changed or left at any time. It starts on the day it is chosen, since a new learner shouldn't have to wait for a Monday.

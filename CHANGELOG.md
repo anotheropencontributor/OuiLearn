@@ -109,6 +109,9 @@ This version adds more than 400 cards and brings new cards in an order put toget
 
 ### Today and your routine
 
+- You can use up to three routines at once, such as your own and one for each of two classes. When you have a routine and open another, you choose between using it beside yours and using it instead.
+- **Today** has the steps of all your routines in one list and says which routine each comes from. What you do for one counts for the others: if one asks for 10 right answers and another for 15, 15 are enough for both. Each routine keeps its own weeks, and a day is a rest day only when all of them rest.
+- **My routines** shows the routines in use, where you can put one first or pause it. If you use one routine, nothing changes for you.
 - When a new week of your routine starts, **Today** has a button for it, such as **Use week 4**, with what the week is about. The week still changes only when you choose it. After the last week, **Today** says that it's over.
 - **Paste a routine** is on **Add a step** as well, and the search finds it.
 - A routine you paste takes the place of the one in use if both have the same name, so a new message each week no longer fills **My routines**. Choose **Keep both** to have them both, or **Undo** to go back.
@@ -116,7 +119,7 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - In a routine in weeks, the list of weeks says how many lessons and texts are left in the earlier ones. On a narrow phone, **This week** goes under a week's date where it left the date too little room.
 - You can add, duplicate, move, and remove the weeks of a routine. **Edit**, above the list of weeks, lets you drag them or use a menu. The dates follow the order, holidays keep theirs, and each change can be undone.
 - A routine in weeks says when it starts, such as **Starts Monday 11 January**, on its page, in **My routines**, when you paste it, and on **Today**. Press that line to choose another Monday, and every week moves with it. You can also give dates to a routine that has none, or take them away.
-- When a routine you saved for later starts, **Today** offers it, with **Use week 1** and **Not now**. Your own routine stays in use until you choose.
+- When a routine you saved for later starts, **Today** offers it, with **Use week 1** and **Not now**. If you have a routine with steps, the new one goes beside it.
 - When you paste a routine that is already under way, you can keep its dates or begin at its first week now. When you paste a newer copy of one whose dates you have moved, you can keep yours.
 - Teachers can mark the dates of a routine as those of a class. Students are told so before they change them.
 - If you use a week before it starts, its lessons and texts now wait for their days, however far off. They used to be asked for at once when the week was more than a few days away.

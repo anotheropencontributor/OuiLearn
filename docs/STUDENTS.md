@@ -23,7 +23,7 @@ When you open it, choose your language, France or Québec French, and your level
 2. Copy your teacher's whole message.
 3. In OuiLearn, choose **Add** beside **Your routine** on Today, then **Paste a routine**. If you already have a routine, open the card with its name instead, and choose **Change**, then **Paste a routine**.
 4. Paste the message and choose **Show the routine**.
-5. Look through it, then choose **Use this routine**. If it has several weeks and dates, the button names the week you are in, such as **Use week 3**. To use another week, open it first. A routine that hasn't started yet says so, such as **Starts Monday 11 January**. You can use its first week before then, and its lessons and texts wait for their days. If you choose **Save for later** instead, Today offers it when it starts.
+5. Look through it, then choose **Use this routine**. If it has several weeks and dates, the button names the week you are in, such as **Use week 3**. If you already have a routine with steps, you choose between using the new one beside it and using it instead ([below](#two-courses-at-once)). To use another week, open it first. A routine that hasn't started yet says so, such as **Starts Monday 11 January**. You can use its first week before then, and its lessons and texts wait for their days. If you choose **Save for later** instead, Today offers it when it starts.
 
    If the routine is already under way, you can begin at the week your class is in, or choose **From week 1, at my own pace** if you learn alone. To work ahead, open a later week and do its lessons and texts. They count when that week comes.
 
@@ -34,6 +34,16 @@ On Android, you can also share the message to OuiLearn from the app it came in. 
 If the app can't read the message, copy it again from the first line to the last. If it still doesn't work, update OuiLearn, or tell your teacher what the app says. You need version 2.0.0 or later.
 
 If it says that steps are left out, your version doesn't have them yet. Update OuiLearn, then paste the message again, since the missing steps don't come by themselves. Small words and texts about culture need version 2.3.0 or later. **About OuiLearn**, in Settings, shows which one you have.
+
+### Two courses at once
+
+You can use up to three routines at the same time, such as one for each course and one of your own. Choose **Use it beside your routine**, or the button with **beside** and the name of the one you have. This needs version 2.3.0 or later.
+
+- Today has the steps of all of them in one list, and says under each step which routine it comes from.
+- When two routines ask for the same thing, you do it once. If one wants 10 right answers and the other 15, 15 are enough for both.
+- Flashcards, your daily goal, and your streak are the same for all of them. A day is a rest day only when every routine rests.
+- Each routine has its own weeks. Today says which one has started a new week, and the button changes only that one.
+- **My routines** shows those in use. Under ⋮ there, **Put first** brings the steps of one to the top, and **Pause** stops it and keeps it for later.
 
 If your teacher sends a routine again with the same name, the new one takes the place of the old one. Choose **Keep both** if you want the old one as well.
 

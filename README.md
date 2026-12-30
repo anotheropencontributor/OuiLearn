@@ -32,7 +32,7 @@ OuiLearn runs on Android, Linux, Windows, and macOS. A backup file moves your pr
 
 - Setup asks for your level, or suggests one after a quick check of up to 18 words. Above A1, **Easier words** lets you sort the words below your level, so you only learn the ones you don't know.
 - Today shows your cards, about how long they take, and one lesson, text, or exercise to do next. On a wide window your routine stands beside them. A daily limit keeps reviews manageable, and after a break you start again with a small number of cards.
-- Plan flashcards, a tense, a group of small words, a topic, a lesson, or a text for the days you choose, with rest days. If you are new, a ready-made routine adds a little practice to your first two weeks. A routine can last several weeks, and you can send it to someone as a message.
+- Plan flashcards, a tense, a group of small words, a topic, a lesson, or a text for the days you choose, with rest days. If you are new, a ready-made routine adds a little practice to your first two weeks. A routine can last several weeks, and you can send it to someone as a message. Up to three can be in use at once, such as your own and one for each class.
 - See how many words you know at each level, practise the ones you keep forgetting, and set long-term goals. There are streaks, a study calendar, reminders, and a home-screen widget on Android.
 
 ### Your data, and how the app looks

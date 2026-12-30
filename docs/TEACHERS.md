@@ -226,7 +226,7 @@ Week 1's date is the start of the routine, and every page that shows the routine
 | After the last week | **Ended Sunday 4 April**. They can still use the weeks, or choose **From week 1, at my own pace** |
 | The routine has no dates | **No start date**. They go from week to week at their own pace |
 
-Students who paste it early can choose **Use week 1** at once, or **Save for later** and keep the routine they have. On the first day, Today then says that yours starts, with **Use week 1** and **Not now**. It says so until they choose, or until the last week is over, and always names the week your class is in. Nothing changes by itself, and after **Not now** the routine stays in **My routines**. Someone who has turned routines off isn't told.
+Students who paste it early can use week 1 at once, or choose **Save for later**. If they have a routine with steps, the button asks whether to use yours beside it or instead of it. On the first day, Today then says that yours starts, with **Use week 1** and **Not now**. It says so until they choose, or until the last week is over, and always names the week your class is in. Nothing changes by itself, and after **Not now** the routine stays in **My routines**. Someone who has turned routines off isn't told.
 
 ### One schedule, or each at their own pace
 
@@ -250,7 +250,7 @@ A week runs from Monday to Sunday. If your class meets on Wednesday, give what p
 | The last week is over | Today says so, and its steps go on until a student changes the routine |
 | A student joins late | Send the same message |
 | You want something lighter for a Friday | Add **Any texts about culture** to the routine. Each student gets a short piece at their level about life in France or Québec. To discuss one in class, choose it by name with **One text**. Search the list for "culture" to find them |
-| A student has two courses | They use the routine of one, and add the most important steps of the other to it. One routine is in use at a time |
+| A student has two courses | They paste both routines and choose **Use it beside …** for the second. Up to three can be in use at once. Today has the steps of all of them, a step that two routines ask for is done once, and each routine keeps its own weeks and weeks off. A student can have more to do in a day than either teacher planned, so the page says how many steps the fullest day has before they choose. Before version 2.3.0, only one routine is in use at a time |
 | There is a holiday | Leave the week without steps, and give it its date. One line is enough for a holiday of several weeks, which lasts until the date of the next line. Its days are rest days: they neither break nor add to the days in a row that a student has done the routine, and reminders of the routine stay quiet. This needs OuiLearn 2.1.0 or later |
 | A week turns out to be off after it has begun | Take its steps out and share the week again. It counts as off from the day a student pastes it, and a day missed before that stays missed |
 | The course starts late, or you teach it again next year | Open the routine, press the line with the start date, and choose the new Monday. Look at the weeks off, then share the whole routine again |

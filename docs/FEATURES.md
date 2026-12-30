@@ -622,6 +622,19 @@ Code: `core/routine`, `data/RoutineTracker`, `data/Routines`, `ui/routine`.
 - **My routines** (`RoutinesScreen`) has the routine in use, up to 20 saved ones, and those that come with the app for the learner's level: [the plan for the first two weeks](#the-first-two-weeks) until it is kept, and four named by what they hold (`ReadyMade`). A tap shows a routine before anything changes. A saved one can be renamed or deleted, and a deleted one put back. With 20 saved, another can't be used or saved until one is deleted, so none is ever dropped.
 - `Routines` changes from one routine to another in one save. Only the name, steps, and days change. The goals, the reminder, the daily goal, new cards a day, and the days already done stay. The routine that was in use goes to `Settings.savedRoutines`, in the place of the one that is used if that was there, and the change can be undone from the message that follows it.
 
+#### Several at once
+
+Up to three routines can be in use at the same time (`Routine.MAX_IN_USE`). The first is `Settings.routine`, and the others are `Settings.besideRoutines`, each with a number (`Routine.beside`) that the links to its page have. The goals, the switches, and the reminder are those of the first and count for all, so `Settings.changing` writes them there whichever routine is open.
+
+- `together` (`core/routine/RoutinesInUse.kt`) makes one routine of them, which Today, Progress, the reminders, the widget, and Next for you read. Each step is there once, with the largest amount and every day that any of them gives it. A lesson has its earliest day, and is to be done again if one of them says so.
+- `List<RoutineInUse>.status` counts the day. Each routine has its own days and weeks off. The day is done when every routine that asks for something is done, and it is a rest day only when all of them rest. One without steps counts as resting.
+- `routineState` says whose each step is (`Whose`), and orders them so that the first ones listed are one of each routine. The card names the routines under a step (`WhoseLine`), or says **Two of your routines** where the names have no room.
+- One offer stands on the card at a time: a week that has started, then a routine saved for later that starts, then one whose last week is over, with **Put away**. When two routines have a new week, the second comes once the first was answered.
+- `UseButtons` has the buttons on every page that shows a routine before it is used. **Use it beside …** is the filled one, and **Use it instead of …** is there while one routine is in use. Under them it says how many steps the fullest day would have (`fullestDay`). A learner with only flashcards, or with the routine turned off, sees **Use this routine** as before (`Settings.goesBeside`). With three in use, the page says to pause one first.
+- A newer week takes the place of the last week of its own course, and a routine sent again takes the place of the one with its name, wherever that stands (`Settings.placeOfCourse`). A course is in use once at most.
+- The routine page has a chip for each routine in use. A step that another one asks for too says so, since it can be ticked without having been done for this one. **Goals** and the reminder stand under **For all your routines**.
+- In **My routines**, each one in use has a panel with **Put first**, **Pause**, and **Rename** in its menu. A paused one goes to the saved ones, or stays under its course. The first can be paused too, and the next takes its place. The 20 saved routines include those used beside the first, so pausing always has room.
+
 #### Counting and the routine's streak
 
 - `ActivityProgress` counts each activity per study day (in `activity_counts`), and each tense on its own as well. Reviews and new words come from the database, and so do the words of a topic answered today. Free practice of a topic saves no review, so it adds its words to a count of their own.

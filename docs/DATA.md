@@ -372,7 +372,7 @@ These are the lines of a message without its first and last ones and without the
 
 A message with every week of the routine has a line under its `:end`, from 2.3.0: `+ weeks | 12`, with how many there are. When the number is right, the message replaces the whole routine, and otherwise only the weeks it has. Earlier versions skip the line, and so keep weeks that were removed. `+ dates | class` under the end says that the dates are those of a class, also from 2.3.0. A saved routine has that line after its weeks, where earlier versions keep it and leave it out of what they share.
 
-The week in use is in the `routine` setting like any routine, with `course` (the ID of the note) and `week` (its number). Deleting the course leaves that routine as it is. Earlier versions skip both. 2.0.0-beta.1 shows the note in My notes, in the lines above, and 1.2.0 refuses a backup with one.
+A week in use is in the `routine` setting, or in `saved_routines` when it is used beside another, like any routine, with `course` (the ID of the note) and `week` (its number). Deleting the course leaves that routine as it is. Earlier versions skip both. 2.0.0-beta.1 shows the note in My notes, in the lines above, and 1.2.0 refuses a backup with one.
 
 ### The learner's own texts
 
@@ -465,7 +465,7 @@ Three keys hold more than one value:
 | Key | Since | Holds |
 | --- | --- | --- |
 | `routine` | 1.0.0-rc.12 | The routine as JSON: its days, items, goals, and switches. Unknown fields are ignored, and so, from 1.0.0-rc.17, are items and goals of a kind the version doesn't know. 1.0.0-rc.15 and earlier give the default routine instead, so restoring a 1.0.0-rc.17 backup there resets a routine that has a trainer in it. A damaged value falls back to the default routine |
-| `saved_routines` | 2.0.0 | The routines of **My routines**, a JSON list of up to 20, each with only its name, days, and items |
+| `saved_routines` | 2.0.0 | The routines of **My routines**, a JSON list of up to 20, each with only its name, days, and items. From 2.3.0, those in use beside the first are here too, with `beside`, a number from 1 to 3 (`Settings.besideRoutines`). Earlier versions skip that field and have them as saved routines, so nothing is lost there, and a backup from such a version brings them back as saved |
 | `trainer_results` | 2.0.0 | How each trainer's last round went. `Conjugation=8/10@20444` is 8 out of 10 on that study day (days since 1970), and `;` separates the trainers. What can't be read is left out |
 
 A restore also checks every number (`Settings.sanitized`), so a damaged file can't set a value the app can't use, such as a day that starts at hour 30.
@@ -621,6 +621,7 @@ The mechanics are in [ARCHITECTURE.md](ARCHITECTURE.md#database-room): bump the 
 | `MyNotesTest` (desktop) | A note written beside a lesson, on a word, or just before the app closes is there again, and Undo brings back one that was emptied |
 | `NotesTest` (data) | Free notes and notes on words are saved, deleted, and put back, and the notes of a backup are taken and taken back |
 | `CourseFormTest` (core), `CoursesTest` (data), `CoursePagesTest` (desktop) | A routine in weeks comes back as it was from its message and its note, each wrong line is named, and using another week keeps the streak, the saved routines, and a week the learner changed |
+| `RoutinesInUseTest` (core and data), `SeveralRoutinesTest` (desktop) | Several routines in use are saved and read again, a version before 2.3.0 has them as saved ones, each step is asked for once, and pausing, putting first, and Undo lose none |
 | `OwnTextFormTest` (core), `OwnTextsTest` (data), `OwnTextPagesTest` (desktop) | A text of the learner's own comes back as it was from its message and its note, a message with mistakes names each one, and deleting a text or using a routine that brings one can be undone |
 | `DatabaseUpgradeTest` (data) | A database from an earlier version opens on the desktop's driver with its progress, and one that can't be updated on a full disk stays as it was |
 | `BackupFormatTest` (core) | Backups from every version load, also behind a byte-order mark, and so do the encrypted layout and gzipped and compressed backups. Newer fields are skipped, and a newer format is refused |

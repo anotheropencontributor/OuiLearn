@@ -344,9 +344,10 @@ class AnswerWords internal constructor(private val db: OuiDatabase, private val 
         val example = entry.examplesFor(region, includeOther).firstOrNull() ?: return null
         val own = (listOf(entry.term) + entry.feminine).map { it.removePrefix("se ").removePrefix("s'").lowercase() }
         val spelled = (own + own.map { it + "s" }).toSet()
-        val forms = formsOf()
-        val words = WordInContext.words(example.fr).map { it.value.lowercase() }.filter { it in spelled || entry.id in forms(it) }
-        return WordInContext(example.fr, words.toSet())
+        val words = WordInContext.words(example.fr).map { it.value.lowercase() }
+        // Most sentences have the word as it is spelled on the card. The others need forms.json, too large to read before a first card.
+        val found = words.filter { it in spelled }.ifEmpty { formsOf().let { forms -> words.filter { entry.id in forms(it) } } }
+        return WordInContext(example.fr, found.toSet())
     }
 
     private companion object {

@@ -341,6 +341,24 @@ class DeckRepositoryTest {
         assertEquals(listOf(12..24), pushy.places(pushy.sentence))
     }
 
+    /** forms.json is large, and the first card of a session would wait for it. */
+    @Test
+    fun aWordSpelledAsOnItsCardIsFoundInItsSentenceWithoutTheFormsOfEveryWord() = runBlocking {
+        val read = mutableListOf<String>()
+        val source = SourceAssets()
+        val assets = object : AssetLoader {
+            override fun read(path: String): String = source.read(path).also { read += path }
+        }
+        val answers = DeckRepository(db, SettingsRepository(testSettingsStore()), ContentRepository(assets)).answers
+        fun verb(vararg examples: Example) = Entry(id = "finir", type = EntryType.Word, level = Level.A2, term = "finir", en = listOf("to finish"), pos = "verbe", frontExample = true, examples = examples.toList())
+        assertEquals(setOf("finir"), answers.inContext(verb(Example("Il faut finir.", "We have to finish.")), Region.France, includeOther = false)!!.forms)
+        assertFalse(ContentRepository.FORMS_ASSET in read)
+        // Real cards have the ids that forms.json names.
+        val id = ContentRepository(source).wordForms().forms.getValue("finissons").first()
+        assertEquals(setOf("finissons"), answers.inContext(verb(Example("Nous finissons.", "We finish.")).copy(id = id), Region.France, includeOther = false)!!.forms)
+        assertTrue(ContentRepository.FORMS_ASSET in read)
+    }
+
     @Test
     fun everyCardWithASentenceOnItsFrontHasItsWordInIt() = runBlocking {
         val assets = SourceAssets()

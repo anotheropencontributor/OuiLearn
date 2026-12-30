@@ -24,8 +24,19 @@ internal class Expressions(private val words: WordIndex) {
 
     /** The longest expression starting at token [i]: a deck one, or else a grammar one. Of one word, only those in [SAID_ALONE] and [CALLED_OUT]. */
     fun expressionAt(text: String, tokens: List<Token>, i: Int): Found? {
+        goAwayAt(text, tokens, i)?.let { return it }
         val unbroken = unbrokenAt(text, tokens, i)
         return expressionAround(text, tokens, i)?.takeIf { it.length > (unbroken?.length ?: 1) } ?: unbroken ?: saidAloneAt(text, tokens, i) ?: calledOutAt(text, tokens, i)
+    }
+
+    /** « Va-t'en ! », « allez-vous-en », « allons-nous-en »: « s'en aller » in an order. */
+    private fun goAwayAt(text: String, tokens: List<Token>, i: Int): Found? {
+        val length = when {
+            tokens[i].text in GO_AWAY -> 1
+            tokens[i].text == "va-t" && tokens.getOrNull(i + 1)?.text == "en" && tokens[i + 1].start == tokens[i].end + 1 -> 2
+            else -> return null
+        }
+        return words.byId["s-en-aller"]?.let { Found(length, it) }
     }
 
     /**
@@ -1233,6 +1244,8 @@ internal class Expressions(private val words: WordIndex) {
     }
 
     internal companion object {
+        private val GO_AWAY = setOf("allez-vous-en", "allons-nous-en", "va-t-en")
+
         /** Verbs before which « bien que » is « bien » + « que »: « je sais bien que », « voulez-vous bien que ». */
         private val BIEN_QUE_VERBS = setOf(
             "être", "falloir", "sembler", "paraître", "espérer", "pouvoir", "dire", "montrer", "prouver", "imaginer", "supposer", "trouver",

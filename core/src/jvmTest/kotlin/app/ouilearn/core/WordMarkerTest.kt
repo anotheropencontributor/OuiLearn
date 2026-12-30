@@ -2154,6 +2154,34 @@ class WordMarkerTest {
     }
 
     @Test
+    fun whatIsPointedAtIsANoun() {
+        val marker = bundledMarker(topics = true)
+        fun id(text: String, word: String) = marker.tappable(text).firstOrNull { text.substring(it.start, it.end) == word }?.word?.id
+        for ((text, word, card) in listOf(
+            Triple("Ce livre-là est vieux.", "livre", "le-la-livre"),
+            Triple("Ce vieux livre-là.", "livre", "le-la-livre"),
+            Triple("Cet été-là, il faisait chaud.", "été", "lx-ete-noun"),
+            Triple("Cette porte-ci est fermée.", "porte", "lx-porte-noun"),
+            Triple("Ce son-là est joli.", "son", "lx-son-noun"),
+            Triple("Cette nouvelle-là est bonne.", "nouvelle", "lx-nouvelle-noun"),
+            Triple("Ce jour-là, il pleuvait.", "jour", "lx-jour-noun"),
+            Triple("Je suis-là.", "suis", "lx-etre-verb"),
+        )) assertEquals(card, id(text, word), text)
+    }
+
+    @Test
+    fun anOrderToLeaveIsOneExpression() {
+        val marker = bundledMarker(topics = true)
+        for ((text, words) in listOf("Va-t'en !" to "Va-t'en", "Va-t’en vite !" to "Va-t’en", "Allez-vous-en !" to "Allez-vous-en", "Allons-nous-en." to "Allons-nous-en")) {
+            val first = marker.tappable(text).first()
+            assertEquals(words, text.substring(first.start, first.end))
+            assertEquals("s-en-aller", first.word?.id, text)
+        }
+        assertEquals("lx-aller-verb", marker.tappable("Va-t-il partir ?").first().word?.id)
+        assertEquals(listOf("Va-t", "en"), marker.singleWords("Va-t'en !").map { "Va-t'en !".substring(it.start, it.end) })
+    }
+
+    @Test
     fun aPlaceOpensItsCardAndTheWordSpelledLikeItItsOwn() {
         val marker = bundledMarker(topics = true)
         fun id(text: String, word: String) = marker.tappable(text).firstOrNull { text.substring(it.start, it.end) == word }?.word?.id
@@ -2213,6 +2241,11 @@ class WordMarkerTest {
             Triple("Elle vit en Corse-du-Sud.", "Corse", "tp-corse"),
             Triple("Une demi-manche.", "manche", "le-la-manche"),
             Triple("Un rocher percé par la mer.", "rocher", "lx-rocher-noun"),
+            Triple("Elle vit en Colombie-Britannique.", "Colombie", null),
+            Triple("Elle vit en Colombie.", "Colombie", "colombie"),
+            // An island, and the note.
+            Triple("On va à l'île de Ré.", "Ré", null),
+            Triple("Le ré est faux.", "ré", "lx-re-noun"),
             Triple("On voit le rocher Percé.", "rocher Percé", "tp-rocher-perce"),
             Triple("Elle habite à Percé.", "Percé", null),
             Triple("Les monts blancs de neige.", "monts", "lx-mont-noun"),

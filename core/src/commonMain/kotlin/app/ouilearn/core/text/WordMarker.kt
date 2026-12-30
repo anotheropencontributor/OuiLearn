@@ -235,6 +235,11 @@ class WordMarker(
                                 // « aide-moi », « prête-moi », « visite-t-on »: before a pronoun, the verb of an order or a question.
                                 p == 0 && parts.getOrNull(1) in HYPHEN_PRONOUNS ->
                                     words.candidates(part).firstOrNull { it.isVerb() && !it.isInfinitive(part) } ?: senses.alone(part)
+                                // « ce livre-là », « cet été-là », « cette porte-ci »: what is pointed at is a noun.
+                                p == 0 && parts.size == 2 && parts[1] in HERE_THERE && senses.pointedAt(text, tokens, i, part) != null ->
+                                    senses.pointedAt(text, tokens, i, part)
+                                // « La Colombie-Britannique » isn't in Colombia.
+                                part == "colombie" && parts.getOrNull(p + 1) == "britannique" -> null
                                 else -> senses.partOfName(part, parts.getOrNull(p - 1), text[at].isUpperCase(), senses.alone(part))
                             }
                             out += TextWord(at, at + part.length, part, meaning)
@@ -321,7 +326,7 @@ class WordMarker(
         private val NAMES = setOf(
             "paris", "bordeaux", "boston", "tours", "digne", "claire", "marc", "martin", "marie", "jean", "jeanne",
             "julien", "pierre", "rose", "roux", "forestier", "billot", "félicité", "passepartout", "lac-saint-jean", "palais-royal",
-            "racine", "avenant", "charmant", "rageuse", "violette", "cabriole", "baptiste", "cana", "suez", "fontaine", "laurent", "madeleine", "percé",
+            "racine", "avenant", "charmant", "rageuse", "violette", "cabriole", "baptiste", "cana", "suez", "fontaine", "laurent", "madeleine", "percé", "ré",
         )
         private val TITLES = setOf(
             "mme", "mlle", "madame", "mademoiselle", "monsieur", "docteur", "docteure", "professeur", "professeure", "maître",
@@ -346,6 +351,7 @@ class WordMarker(
         )
         /** Prefixes written with a hyphen that are no word of their own: « mi-temps », « lèse-majesté ». */
         private val HYPHEN_PREFIXES = setOf("mi", "lèse")
+        private val HERE_THERE = setOf("ci", "là")
         /** Pronouns joined to a verb by a hyphen in an order or a question: « aide-moi », « dit-il », « visite-t-on ». */
         private val HYPHEN_PRONOUNS = setOf(
             "moi", "toi", "nous", "vous", "le", "la", "les", "lui", "leur", "y", "en", "t",

@@ -98,6 +98,10 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
     /** What [text] means with nothing known about the words around it. */
     fun alone(text: String): MarkWord? = single(text, Around.NONE)
 
+    /** What [part] means in token [i], « livre-là » or « été-là », where a determiner comes before it. Null without one: « je suis-là ». */
+    fun pointedAt(text: String, tokens: List<Token>, i: Int, part: String): MarkWord? =
+        if (determinerBefore(text, tokens, i)) single(part, Around(determiner = true, before = tokens[i - 1].text, article = true)) else null
+
     /**
      * The country where « Suisse » and « Japon » have a capital, and the other word where they have none:
      * « une montre suisse », « des japons anciens ». « Un Suisse », « le Suisse », « les Suisses », and « il est Suisse »

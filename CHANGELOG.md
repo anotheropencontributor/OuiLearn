@@ -75,7 +75,7 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - **Small words**, in **Practice**, is a new trainer for the words that hold a sentence together: « en » or « au » with a country, « du » or « de », « y » or « en », « qui » or « que », « ce » and « cet », « lequel », « bon » or « bien », « tout » and « tous », and others. It has 16 groups with 1,700+ questions, and each answer comes with its reason. After a wrong one, the page also says what the word you picked is for, and **See the rule** opens the rule of the group.
 - The order of pronouns is one of the groups, also in commands: « Donne-le-moi. », « Vas-y. » You build the sentence from tiles, and each hyphen is one of them.
 - Four groups that matter at your level are ticked at first. Tick others to mix them, or all of them, or start one alone. You pick the word from a list up to A2, and type it from B1. **Change** has both.
-- Lessons, grammar points, common mistakes, and the pages of countries and small words lead to the group they are about, and sentences you missed can be pinned to **My notes** at the end of a round.
+- Lessons, grammar points, common mistakes, and the pages of countries, small words, « bon », « bien », and the words that compare them lead to the group they are about, and sentences you missed can be pinned to **My notes** at the end of a round.
 - It can be a tile on Today or a step of your routine, with one group or any. The plan for the first two weeks has some at A2, and there is a ready-made routine with it. A device with an earlier version leaves such a step out of a routine you share.
 
 ### Other practice

@@ -67,6 +67,7 @@ import app.ouilearn.core.conjugation.ConjugationVerb
 import app.ouilearn.core.conjugation.VerbSenses
 import app.ouilearn.core.deck.AlternativeTarget
 import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.PartOfSpeech
 import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.lessons.Practice
 import app.ouilearn.core.notes.NoteLimits
@@ -323,6 +324,8 @@ class EntryViewModel(
                 val groups = when {
                     small.isNotEmpty() -> content.smallWords().let { words -> small.flatMap { words.groupsWith(it.term) }.distinct() }
                     topics.any { it.id == COUNTRIES } && content.places().places.any { it.name == entry.term } -> WordGroup.entries.filter { it.countries }
+                    // « Bon », « bien », and the words that compare them. The nouns written like them are other words: « le bien et le mal ».
+                    entry.pos in listOf(PartOfSpeech.Adjective.french, PartOfSpeech.Adverb.french) && WordGroup.BonBien in content.smallWords().groupsWith(entry.term) -> listOf(WordGroup.BonBien)
                     else -> emptyList()
                 }
                 EntryPlaces(

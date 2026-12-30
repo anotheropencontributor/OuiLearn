@@ -101,6 +101,30 @@ class RelatedPagesTest : RoundTests() {
         assertEquals(LinkKind.Word, opened.single().kind)
     }
 
+    /** Small words asks for « bon », « bien », and what compares them, so their pages lead there. The nouns are other words. */
+    @Test
+    fun bonAndBienLeadToTheirPracticeButTheNounsDoNot() {
+        val link = "Small words: Bon or bien"
+        for (id in listOf("lx-bon-adj", "lx-bien-adv", "lx-bien-adj", "meilleur-better", "lx-mieux-adv", "lx-mauvais-adj", "lx-mal-adv", "lx-mal-adj", "lx-pire-adj")) {
+            opened.clear()
+            play({ EntryScreen(id, onBack = {}, onEdit = {}, onOpenLink = { opened += it }) }) {
+                waitUntil(id, 30_000) { shows(link) }
+                assertTrue(shows("Practise it"))
+                onAllNodesWithText(link).onFirst().performScrollTo()
+                press(link)
+                assertEquals(LinkKind.SmallWords to "bon-bien", opened.single().let { it.kind to it.id })
+            }
+        }
+        for (id in listOf("lx-bien-noun", "lx-mal-noun", "lx-bon-noun", "lx-mieux-noun", "lx-meilleur-noun")) {
+            play({ EntryScreen(id, onBack = {}, onEdit = {}, onOpenLink = {}) }) {
+                // The links come together, and the synonyms or the topics of a noun with them.
+                waitUntil(id, 30_000) { shows("Examples") || shows("Synonyms") }
+                waitForIdle()
+                assertFalse(shows(link), id)
+            }
+        }
+    }
+
     /** A common verb's page goes on for several screens, so its conjugations aren't left for the end. */
     @Test
     fun conjugationsStandAboveTheSynonyms() = play({ EntryScreen("lx-partir-verb", onBack = {}, onEdit = {}) }) {

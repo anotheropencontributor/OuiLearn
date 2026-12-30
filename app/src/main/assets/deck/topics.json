@@ -21,7 +21,13 @@
      "en": "My godmother always gives me a book for my birthday."
     }
    ],
-   "notes": "The godfather is le parrain."
+   "notes": "The godfather is le parrain.",
+   "counterparts": [
+    {
+     "term": "parrain",
+     "card": "lx-parrain-noun"
+    }
+   ]
   },
   {
    "id": "tp-personne-agee",
@@ -8374,7 +8380,13 @@
      "en": "My sister-in-law is my brother's wife."
     }
    ],
-   "notes": "Plural: des belles-sœurs. The brother-in-law is le beau-frère."
+   "notes": "Plural: des belles-sœurs. The brother-in-law is le beau-frère.",
+   "counterparts": [
+    {
+     "term": "beau-frère",
+     "card": "lx-beau-frere-noun"
+    }
+   ]
   },
   {
    "id": "tp-grand-maman",
@@ -8394,6 +8406,12 @@
     }
    ],
    "notes": "Common in Québec. In France, mamie is more usual. The grandfather is grand-papa.",
+   "counterparts": [
+    {
+     "term": "grand-papa",
+     "card": "lx-grand-papa-noun"
+    }
+   ],
    "accept": [
     "gran",
     "nan",

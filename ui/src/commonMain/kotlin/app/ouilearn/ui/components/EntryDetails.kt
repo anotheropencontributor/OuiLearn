@@ -61,6 +61,7 @@ import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Example
+import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.Register
 import app.ouilearn.core.text.Inflection
@@ -83,6 +84,8 @@ import app.ouilearn.ui.res.forms_feminine
 import app.ouilearn.ui.res.forms_invariable
 import app.ouilearn.ui.res.forms_past
 import app.ouilearn.ui.res.forms_plural
+import app.ouilearn.ui.res.gender_feminine
+import app.ouilearn.ui.res.gender_masculine
 import app.ouilearn.ui.res.meaning_also
 import app.ouilearn.ui.res.section_examples
 import app.ouilearn.ui.res.section_mixed_up
@@ -256,7 +259,9 @@ fun EntryDetails(
         }
 
         fun shown(alt: Alternative) = settings.showOtherRegion || alt.region == Region.All || alt.region == settings.region
-        val opposites = entry.antonyms.filter(::shown)
+        // The section says the gender, so no tag does. « une reine » is an opposite of « un roi » too, and stands here once.
+        val counterparts = entry.counterparts.filter(::shown)
+        val opposites = entry.antonyms.filter { shown(it) && counterparts.none { other -> other.term == it.term } }
         // « avoir la flemme » names « ne pas avoir le goût de »: on the page of « avoir le goût de » it is an opposite.
         val listedHere = entry.variants + entry.synonyms + entry.antonyms
         val taught = (if (ownPage) beside?.taught ?: regionalWords(entry) else emptyList()).filter { (link) -> shown(link) && listedHere.none { it.card == link.card } }
@@ -274,6 +279,11 @@ fun EntryDetails(
             }
         }
 
+        if (counterparts.isNotEmpty()) {
+            Section(stringResource(if (entry.gender == Gender.Feminine) Res.string.gender_masculine else Res.string.gender_feminine)) {
+                counterparts.forEach { AlternativeLine(WordBeside(it.copy(gender = null), noun = words.nouns[it.term]?.copy(gender = null)), settings, onSpeak, onOpenEntry, onOpenGrammar) }
+            }
+        }
         if (synonyms.isNotEmpty()) {
             Section(stringResource(Res.string.section_other_ways)) {
                 synonyms.forEach { AlternativeLine(it, settings, onSpeak, onOpenEntry, onOpenGrammar, targets[it.word.term]) }

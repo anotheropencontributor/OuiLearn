@@ -52,6 +52,7 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - When your new cards are done and the day's goal isn't, **Today** offers **Study them now** for the cards that come back in a few minutes.
 - The end of a session also lists the words you knew that were asked in a new direction, so every new card has its name there.
 - On a noun's page and study card, the nouns under **Synonyms** and **Opposites** have their article: « un grand » has the opposite « un petit / une petite ». **Nouns with their article** in Settings turns it off here too.
+- When a person or an animal has a masculine and a feminine card, each now shows the other: « une rousse » has « un roux » under **Masculine**. A tap opens it. On a study card it shows with the answer.
 - « Madame » and « mademoiselle » are shown without « une ».
 - **Easier word** and **I know it** no longer sit tight against the word below them.
 - In an English interface, « soutenu », « courant », « familier », and « populaire » have a short English word beside them.

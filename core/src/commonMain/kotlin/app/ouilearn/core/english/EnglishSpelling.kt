@@ -102,6 +102,7 @@ object EnglishSpelling {
         variants = entry.variants.map { it.copy(note = it.note?.let { n -> convert(n, variant) }) },
         synonyms = entry.synonyms.map { it.copy(note = it.note?.let { n -> convert(n, variant) }) },
         antonyms = entry.antonyms.map { it.copy(note = it.note?.let { n -> convert(n, variant) }) },
+        counterparts = entry.counterparts.map { it.copy(note = it.note?.let { n -> convert(n, variant) }) },
     )
 
     /**

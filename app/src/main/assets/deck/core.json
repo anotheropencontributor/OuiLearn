@@ -5723,6 +5723,14 @@
    "accept": [
     "mate",
     "pal"
+   ],
+   "counterparts": [
+    {
+     "term": "blonde",
+     "register": "familier",
+     "region": "qc",
+     "card": "blonde"
+    }
    ]
   },
   {
@@ -5766,7 +5774,15 @@
      "card": "lx-meuf-noun"
     }
    ],
-   "notes": "Here it has nothing to do with hair colour. In France and Québec, « une blonde » is also a woman with fair hair, or a lager."
+   "notes": "Here it has nothing to do with hair colour. In France and Québec, « une blonde » is also a woman with fair hair, or a lager.",
+   "counterparts": [
+    {
+     "term": "chum",
+     "register": "familier",
+     "region": "qc",
+     "card": "chum"
+    }
+   ]
   },
   {
    "id": "depanneur",
@@ -17409,7 +17425,15 @@
    "accept": [
     "mam"
    ],
-   "notes": "Verlan of « mère »."
+   "notes": "Verlan of « mère ».",
+   "counterparts": [
+    {
+     "term": "reup",
+     "register": "familier",
+     "region": "fr",
+     "card": "fr-reup"
+    }
+   ]
   },
   {
    "id": "fr-reup",
@@ -17438,7 +17462,15 @@
      "en": "My dad is getting home late tonight."
     }
    ],
-   "notes": "Verlan of « père »."
+   "notes": "Verlan of « père ».",
+   "counterparts": [
+    {
+     "term": "reum",
+     "register": "familier",
+     "region": "fr",
+     "card": "fr-reum"
+    }
+   ]
   },
   {
    "id": "fr-cimer",
@@ -50454,7 +50486,15 @@
      "region": "qc"
     }
    ],
-   "notes": "A child's word, also said before a name. Un mononcle can be a man whose ideas or jokes are out of date, which isn't kind."
+   "notes": "A child's word, also said before a name. Un mononcle can be a man whose ideas or jokes are out of date, which isn't kind.",
+   "counterparts": [
+    {
+     "term": "matante",
+     "register": "familier",
+     "region": "qc",
+     "card": "qc-matante"
+    }
+   ]
   },
   {
    "id": "qc-matante",
@@ -50495,7 +50535,15 @@
      "region": "qc"
     }
    ],
-   "notes": "A child's word, also said before a name. Un look de matante is a dated look, which isn't kind."
+   "notes": "A child's word, also said before a name. Un look de matante is a dated look, which isn't kind.",
+   "counterparts": [
+    {
+     "term": "mononcle",
+     "register": "familier",
+     "region": "qc",
+     "card": "qc-mononcle"
+    }
+   ]
   },
   {
    "id": "qc-tabagie",
@@ -58078,7 +58126,13 @@
      "en": "Her daughter-in-law calls her every Sunday."
     }
    ],
-   "notes": "Everyday in Québec. In France it sounds old-fashioned, and people say belle-fille."
+   "notes": "Everyday in Québec. In France it sounds old-fashioned, and people say belle-fille.",
+   "counterparts": [
+    {
+     "term": "gendre",
+     "card": "lx-gendre-noun"
+    }
+   ]
   },
   {
    "id": "bugger",
@@ -66518,7 +66572,14 @@
     "glass canopy",
     "porch"
    ],
-   "frontExample": true
+   "frontExample": true,
+   "counterparts": [
+    {
+     "term": "marquis",
+     "gender": "m",
+     "card": "lx-marquis-noun"
+    }
+   ]
   },
   {
    "id": "micro",

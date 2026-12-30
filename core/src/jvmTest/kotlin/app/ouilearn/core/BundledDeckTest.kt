@@ -144,7 +144,7 @@ class BundledDeckTest {
         // what was written under it without any error.
         val entryKeys = setOf(
             "id", "type", "level", "term", "en", "gender", "pos", "register", "region", "definition", "examples", "variants",
-            "synonyms", "antonyms", "notes", "tags", "uses", "rank", "place", "unlisted", "rare", "feminine", "explicit", "explicitWarning", "explicitAnswers", "accept", "frontExample",
+            "synonyms", "antonyms", "notes", "tags", "uses", "rank", "place", "unlisted", "rare", "feminine", "counterparts", "explicit", "explicitWarning", "explicitAnswers", "accept", "frontExample",
         )
         val exampleKeys = setOf("fr", "en", "region")
         val alternativeKeys = setOf("term", "register", "region", "note", "gender", "card")
@@ -153,7 +153,7 @@ class BundledDeckTest {
             for (entry in Json.parseToJsonElement(File(dir, deck.file).readText()).jsonObject.getValue("entries").jsonArray) {
                 val e = entry.jsonObject
                 val unknown = (e.keys - entryKeys) + (keys(e["examples"]) - exampleKeys) +
-                    (listOf("variants", "synonyms", "antonyms").flatMap { keys(e[it]) } - alternativeKeys)
+                    (listOf("variants", "synonyms", "antonyms", "counterparts").flatMap { keys(e[it]) } - alternativeKeys)
                 assertTrue(unknown.isEmpty(), "${e["id"]} in ${deck.file} has keys the app doesn't read: $unknown")
             }
         }
@@ -307,7 +307,7 @@ class BundledDeckTest {
         val inside = Regex("""[\p{L}]{3,}""")
         fun stem(word: String) = foldAccents(word).lowercase().take(4)
         val wrong = mutableListOf<String>()
-        for (e in all) for (alt in e.variants + e.synonyms + e.antonyms) {
+        for (e in all) for (alt in e.variants + e.synonyms + e.antonyms + e.counterparts) {
             val card = byId[alt.card ?: continue]
             when {
                 card == null -> wrong += "${e.id}: « ${alt.term} » names ${alt.card}, which isn't in the decks"
@@ -568,7 +568,7 @@ class BundledDeckTest {
     fun noNounIsListedWithoutItsArticleByMistake() {
         val bare = mutableSetOf<String>()
         val used = mutableSetOf<String>()
-        for (entry in all.filter { it.pos == "nom" }) for (alt in entry.variants + entry.synonyms + entry.antonyms) {
+        for (entry in all.filter { it.pos == "nom" }) for (alt in entry.variants + entry.synonyms + entry.antonyms + entry.counterparts) {
             val card = cardBeside(entry, alt)
             val noun = LinkedNouns.shown(alt, entry, card)
             if (noun != null) {
@@ -726,14 +726,38 @@ class BundledDeckTest {
         assertEquals(emptyList(), wrong - deliberate)
     }
 
+    /**
+     * « Un roux » names « une rousse », and « une rousse » names « un roux ». A card with the feminine in its title,
+     * such as « brun / brune », doesn't name it again.
+     */
+    @Test
+    fun theMasculineAndTheFeminineNameEachOther() {
+        val paired = all.filter { it.counterparts.isNotEmpty() }
+        assertTrue(paired.size > 100, "${paired.size} cards name their masculine or feminine")
+        val bare = mutableSetOf<String>()
+        for (e in paired) for (other in e.counterparts) {
+            val card = cardsById.getValue(assertNotNull(other.card, e.id))
+            assertEquals("nom", e.pos, e.id)
+            assertTrue(e.counterparts.count { it.term == other.term } == 1, "${e.id} names « ${other.term} » twice")
+            assertTrue(card.counterparts.any { it.card == e.id } || e.term in card.feminine || other.term in card.feminine, "${card.id} doesn't name ${e.id}")
+            val article = if (e.gender == Gender.Feminine) "un " else "une "
+            val shown = LinkedNouns.shown(other, e, card)?.text
+            if (shown == null) bare += other.term else assertTrue(shown.startsWith(article), "${e.id} names « $shown »")
+            assertEquals(card.region, other.region, "${e.id}: ${other.term}")
+            // It would count as right for the other one, and be shown twice.
+            assertTrue((e.synonyms + e.variants).none { it.term == other.term }, "${e.id} has « ${other.term} » as a synonym too")
+        }
+        assertEquals(setOf("madame"), bare)
+    }
+
     /** « Tronche » under visage says France, as its own card does. */
     @Test
     fun aWordSaidInOneRegionIsLabelledOnOtherCards() {
-        // Said everywhere in the sense of the card that names it: the army's char and a baby's jaser.
-        val elsewhere = setOf("lx-tank-noun: char", "lx-babiller-verb: jaser")
+        // Said everywhere in the sense of the card that names it: the army's char, a baby's jaser, and a woman with fair hair.
+        val elsewhere = setOf("lx-tank-noun: char", "lx-babiller-verb: jaser", "lx-blond-noun: blonde")
         val regional = all.groupBy { it.term.lowercase() }.filterValues { cards -> cards.none { it.region == Region.All } }
         val unlabelled = all.flatMap { e ->
-            (e.variants + e.synonyms + e.antonyms).filter { it.region == Region.All && it.term.lowercase() in regional }.map { "${e.id}: ${it.term}" }
+            (e.variants + e.synonyms + e.antonyms + e.counterparts).filter { it.region == Region.All && it.term.lowercase() in regional }.map { "${e.id}: ${it.term}" }
         }.toSet()
         assertEquals(elsewhere, unlabelled)
     }

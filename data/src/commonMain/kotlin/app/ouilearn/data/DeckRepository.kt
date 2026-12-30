@@ -130,12 +130,12 @@ class DeckRepository(
     }
 
     /**
-     * What [entry]'s variants, synonyms, and opposites open, and how its nouns are shown. Only the bundled
+     * What [entry]'s variants, synonyms, opposites, and counterparts open, and how its nouns are shown. Only the bundled
      * cards count: a learner's own card may give the word any meaning. Neither changes how an answer is
      * marked, see [AlternativeCards] and [LinkedNouns].
      */
     suspend fun namedBeside(entry: Entry): WordsNamed {
-        val named = entry.variants + entry.synonyms + entry.antonyms
+        val named = entry.variants + entry.synonyms + entry.antonyms + entry.counterparts
         if (named.isEmpty()) return WordsNamed()
         val ids = bundledSpellings()
         val grammar = grammarSpellings()

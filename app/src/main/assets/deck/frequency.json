@@ -1568,6 +1568,12 @@
     {
      "term": "femme"
     }
+   ],
+   "counterparts": [
+    {
+     "term": "femme",
+     "card": "lx-femme-noun"
+    }
    ]
   },
   {
@@ -2502,6 +2508,12 @@
      "fr": "Mon père travaille dans un hôpital.",
      "en": "My father works in a hospital."
     }
+   ],
+   "counterparts": [
+    {
+     "term": "mère",
+     "card": "lx-mere-noun"
+    }
    ]
   },
   {
@@ -2558,6 +2570,12 @@
     {
      "fr": "Les Grecs avaient beaucoup de dieux.",
      "en": "The Greeks had many gods."
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "déesse",
+     "card": "lx-deesse-noun"
     }
    ]
   },
@@ -2741,6 +2759,18 @@
      "fr": "Cette femme est médecin.",
      "en": "This woman is a doctor."
     }
+   ],
+   "counterparts": [
+    {
+     "term": "homme",
+     "note": "man",
+     "card": "lx-homme-noun"
+    },
+    {
+     "term": "mari",
+     "note": "husband",
+     "card": "lx-mari-noun"
+    }
    ]
   },
   {
@@ -2772,6 +2802,12 @@
    "antonyms": [
     {
      "term": "madame"
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "madame",
+     "card": "lx-madame-noun"
     }
    ]
   },
@@ -3083,6 +3119,18 @@
    ],
    "accept": [
     "young girl"
+   ],
+   "counterparts": [
+    {
+     "term": "garçon",
+     "note": "boy",
+     "card": "lx-garcon-noun"
+    },
+    {
+     "term": "fils",
+     "note": "son",
+     "card": "lx-fils-noun"
+    }
    ]
   },
   {
@@ -3796,6 +3844,12 @@
     "mam",
     "mama",
     "momma"
+   ],
+   "counterparts": [
+    {
+     "term": "papa",
+     "card": "lx-papa-noun"
+    }
    ]
   },
   {
@@ -4260,6 +4314,20 @@
    "accept": [
     "dude",
     "man"
+   ],
+   "counterparts": [
+    {
+     "term": "meuf",
+     "register": "familier",
+     "region": "fr",
+     "card": "lx-meuf-noun"
+    },
+    {
+     "term": "nana",
+     "register": "familier",
+     "region": "fr",
+     "card": "lx-nana-noun"
+    }
    ]
   },
   {
@@ -4659,6 +4727,12 @@
      "fr": "Mon fils a six ans.",
      "en": "My son is six."
     }
+   ],
+   "counterparts": [
+    {
+     "term": "fille",
+     "card": "lx-fille-noun"
+    }
    ]
   },
   {
@@ -4784,6 +4858,12 @@
     {
      "fr": "Ma mère s'appelle Claire.",
      "en": "My mother's name is Claire."
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "père",
+     "card": "lx-pere-noun"
     }
    ]
   },
@@ -5665,6 +5745,12 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "counterparts": [
+    {
+     "term": "sœur",
+     "card": "lx-soeur-noun"
+    }
    ]
   },
   {
@@ -5692,6 +5778,12 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "counterparts": [
+    {
+     "term": "frère",
+     "card": "lx-frere-noun"
+    }
    ]
   },
   {
@@ -7252,6 +7344,12 @@
    ],
    "accept": [
     "ma'am"
+   ],
+   "counterparts": [
+    {
+     "term": "monsieur",
+     "card": "lx-monsieur-noun"
+    }
    ]
   },
   {
@@ -7358,7 +7456,13 @@
     "lad",
     "young boy"
    ],
-   "notes": "« Mon garçon » is 'my boy'. To anyone but a child, it can sound condescending."
+   "notes": "« Mon garçon » is 'my boy'. To anyone but a child, it can sound condescending.",
+   "counterparts": [
+    {
+     "term": "fille",
+     "card": "lx-fille-noun"
+    }
+   ]
   },
   {
    "id": "lx-chambre-noun",
@@ -8129,6 +8233,12 @@
    ],
    "accept": [
     "hubby"
+   ],
+   "counterparts": [
+    {
+     "term": "femme",
+     "card": "lx-femme-noun"
+    }
    ]
   },
   {
@@ -8318,6 +8428,12 @@
    "accept": [
     "pa",
     "pop"
+   ],
+   "counterparts": [
+    {
+     "term": "maman",
+     "card": "lx-maman-noun"
+    }
    ]
   },
   {
@@ -14061,6 +14177,12 @@
     {
      "term": "reine"
     }
+   ],
+   "counterparts": [
+    {
+     "term": "reine",
+     "card": "lx-reine-noun"
+    }
    ]
   },
   {
@@ -15846,6 +15968,12 @@
     "schoolmaster",
     "schoolteacher",
     "teacher"
+   ],
+   "counterparts": [
+    {
+     "term": "maîtresse",
+     "card": "lx-maitresse-noun"
+    }
    ]
   },
   {
@@ -17437,6 +17565,12 @@
      "term": "mononcle",
      "register": "familier",
      "region": "qc"
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "tante",
+     "card": "lx-tante-noun"
     }
    ]
   },
@@ -21891,6 +22025,13 @@
      "fr": "Le chat dort sur le canapé.",
      "en": "The cat is sleeping on the sofa."
     }
+   ],
+   "counterparts": [
+    {
+     "term": "chatte",
+     "note": "Only for a female cat. « Un chat » is the word for any cat.",
+     "card": "lx-chatte-noun"
+    }
    ]
   },
   {
@@ -23313,6 +23454,12 @@
      "fr": "Le prince habite dans un grand château.",
      "en": "The prince lives in a big castle."
     }
+   ],
+   "counterparts": [
+    {
+     "term": "princesse",
+     "card": "lx-princesse-noun"
+    }
    ]
   },
   {
@@ -24411,6 +24558,12 @@
    "synonyms": [
     {
      "term": "démon"
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "diablesse",
+     "card": "lx-diablesse-noun"
     }
    ]
   },
@@ -27928,6 +28081,12 @@
    "accept": [
     "auntie",
     "aunty"
+   ],
+   "counterparts": [
+    {
+     "term": "oncle",
+     "card": "lx-oncle-noun"
+    }
    ]
   },
   {
@@ -28136,6 +28295,12 @@
     {
      "term": "mamie",
      "register": "familier"
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "grand-père",
+     "card": "lx-grand-pere-noun"
     }
    ]
   },
@@ -31481,6 +31646,12 @@
     {
      "fr": "Mon grand-père aime la pêche.",
      "en": "My grandfather likes fishing."
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "grand-mère",
+     "card": "lx-grand-mere-noun"
     }
    ]
   },
@@ -45113,6 +45284,12 @@
      "fr": "Le serveur apporte les boissons.",
      "en": "The waiter is bringing the drinks."
     }
+   ],
+   "counterparts": [
+    {
+     "term": "serveuse",
+     "card": "lx-serveuse-noun"
+    }
    ]
   },
   {
@@ -45904,6 +46081,12 @@
     {
      "fr": "Les singes mangent des bananes.",
      "en": "The monkeys are eating bananas."
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "guenon",
+     "card": "lx-guenon-noun"
     }
    ]
   },
@@ -49958,6 +50141,12 @@
      "fr": "La reine habite dans ce palais.",
      "en": "The queen lives in this palace."
     }
+   ],
+   "counterparts": [
+    {
+     "term": "roi",
+     "card": "lx-roi-noun"
+    }
    ]
   },
   {
@@ -50994,6 +51183,14 @@
     {
      "fr": "Il est parti en vacances avec sa nana.",
      "en": "He's gone on holiday with his girlfriend."
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "mec",
+     "register": "familier",
+     "region": "fr",
+     "card": "lx-mec-noun"
     }
    ]
   },
@@ -62995,6 +63192,12 @@
      "fr": "L'empereur habitait dans ce palais.",
      "en": "The emperor lived in this palace."
     }
+   ],
+   "counterparts": [
+    {
+     "term": "impératrice",
+     "card": "lx-imperatrice-noun"
+    }
    ]
   },
   {
@@ -65945,6 +66148,12 @@
      "fr": "Mon neveu a cinq ans.",
      "en": "My nephew is five."
     }
+   ],
+   "counterparts": [
+    {
+     "term": "nièce",
+     "card": "lx-niece-noun"
+    }
    ]
   },
   {
@@ -66655,6 +66864,13 @@
     "gran",
     "nan",
     "nana"
+   ],
+   "counterparts": [
+    {
+     "term": "papi",
+     "register": "familier",
+     "card": "lx-papi-noun"
+    }
    ]
   },
   {
@@ -71480,6 +71696,12 @@
    ],
    "accept": [
     "school teacher"
+   ],
+   "counterparts": [
+    {
+     "term": "maître",
+     "card": "lx-maitre-noun"
+    }
    ]
   },
   {
@@ -72472,6 +72694,12 @@
     {
      "fr": "Les enfants regardent les canards sur le lac.",
      "en": "The children are watching the ducks on the lake."
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "cane",
+     "card": "lx-cane-noun"
     }
    ]
   },
@@ -80309,6 +80537,13 @@
      "fr": "Le grand blond, là-bas, c'est mon frère.",
      "en": "The tall blond over there is my brother."
     }
+   ],
+   "counterparts": [
+    {
+     "term": "blonde",
+     "gender": "f",
+     "card": "lx-blond-adj"
+    }
    ]
   },
   {
@@ -80580,6 +80815,12 @@
     {
      "fr": "Nos hôtes nous ont préparé un bon repas.",
      "en": "Our hosts prepared us a good meal."
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "hôtesse",
+     "card": "lx-hotesse-noun"
     }
    ]
   },
@@ -82310,6 +82551,12 @@
      "fr": "Elle attend des jumeaux.",
      "en": "She's expecting twins."
     }
+   ],
+   "counterparts": [
+    {
+     "term": "jumelle",
+     "card": "lx-jumelle-noun"
+    }
    ]
   },
   {
@@ -82443,6 +82690,12 @@
    ],
    "accept": [
     "factory worker"
+   ],
+   "counterparts": [
+    {
+     "term": "ouvrière",
+     "card": "lx-ouvriere-noun"
+    }
    ]
   },
   {
@@ -84129,6 +84382,12 @@
     {
      "fr": "On mange souvent de la dinde à Noël.",
      "en": "We often eat turkey at Christmas."
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "dindon",
+     "card": "lx-dindon-noun"
     }
    ]
   },
@@ -86493,6 +86752,12 @@
     {
      "fr": "Mon beau-frère est pompier à Lyon.",
      "en": "My brother-in-law is a firefighter in Lyon."
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "belle-sœur",
+     "card": "tp-belle-soeur"
     }
    ]
   },
@@ -89657,6 +89922,12 @@
      "fr": "Le vieux veuf vit seul avec son chien.",
      "en": "The old widower lives alone with his dog."
     }
+   ],
+   "counterparts": [
+    {
+     "term": "veuve",
+     "card": "lx-veuve-noun"
+    }
    ]
   },
   {
@@ -92540,6 +92811,12 @@
      "fr": "Il s'entend bien avec son ex-femme.",
      "en": "He gets on well with his ex-wife."
     }
+   ],
+   "counterparts": [
+    {
+     "term": "ex-mari",
+     "card": "lx-ex-mari-noun"
+    }
    ]
   },
   {
@@ -95118,6 +95395,12 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "counterparts": [
+    {
+     "term": "bouc",
+     "card": "lx-bouc-noun"
+    }
    ]
   },
   {
@@ -97866,6 +98149,12 @@
      "fr": "Elle garde son petit-fils le mercredi.",
      "en": "She looks after her grandson on Wednesdays."
     }
+   ],
+   "counterparts": [
+    {
+     "term": "petite-fille",
+     "card": "lx-petite-fille-noun"
+    }
    ]
   },
   {
@@ -98387,6 +98676,12 @@
     {
      "fr": "Athéna était la déesse de la sagesse.",
      "en": "Athena was the goddess of wisdom."
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "dieu",
+     "card": "lx-dieu-noun"
     }
    ]
   },
@@ -98935,6 +99230,12 @@
      "fr": "Le barman prépare un cocktail sans alcool.",
      "en": "The barman is making an alcohol-free cocktail."
     }
+   ],
+   "counterparts": [
+    {
+     "term": "barmaid",
+     "card": "lx-barmaid-noun"
+    }
    ]
   },
   {
@@ -98988,6 +99289,20 @@
    "accept": [
     "bird",
     "chick"
+   ],
+   "counterparts": [
+    {
+     "term": "mec",
+     "register": "familier",
+     "region": "fr",
+     "card": "lx-mec-noun"
+    },
+    {
+     "term": "keum",
+     "register": "familier",
+     "region": "fr",
+     "card": "lx-keum-noun"
+    }
    ]
   },
   {
@@ -103790,6 +104105,12 @@
      "fr": "Mon parrain m'a offert un vélo.",
      "en": "My godfather gave me a bike."
     }
+   ],
+   "counterparts": [
+    {
+     "term": "marraine",
+     "card": "tp-marraine"
+    }
    ]
   },
   {
@@ -105003,6 +105324,12 @@
      "fr": "Mon beau-père cuisine très bien.",
      "en": "My father-in-law cooks very well."
     }
+   ],
+   "counterparts": [
+    {
+     "term": "belle-mère",
+     "card": "lx-belle-mere-noun"
+    }
    ]
   },
   {
@@ -105332,6 +105659,12 @@
     {
      "fr": "Les vaches mangent de l'herbe.",
      "en": "Cows eat grass."
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "taureau",
+     "card": "lx-taureau-noun"
     }
    ]
   },
@@ -111457,6 +111790,12 @@
      "fr": "Mon frère est Taureau, comme moi.",
      "en": "My brother is a Taurus, like me."
     }
+   ],
+   "counterparts": [
+    {
+     "term": "vache",
+     "card": "lx-vache-noun"
+    }
    ]
   },
   {
@@ -113122,6 +113461,12 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "counterparts": [
+    {
+     "term": "neveu",
+     "card": "lx-neveu-noun"
+    }
    ]
   },
   {
@@ -114516,6 +114861,13 @@
     {
      "fr": "Papi nous raconte des histoires.",
      "en": "Grandad tells us stories."
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "mamie",
+     "register": "familier",
+     "card": "lx-mamie-noun"
     }
    ]
   },
@@ -117085,6 +117437,12 @@
      "fr": "Ma belle-mère arrive samedi.",
      "en": "My mother-in-law is arriving on Saturday."
     }
+   ],
+   "counterparts": [
+    {
+     "term": "beau-père",
+     "card": "lx-beau-pere-noun"
+    }
    ]
   },
   {
@@ -119651,6 +120009,12 @@
     {
      "fr": "Le coq chante tous les matins.",
      "en": "The cockerel crows every morning."
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "poule",
+     "card": "lx-poule-noun"
     }
    ]
   },
@@ -122380,6 +122744,22 @@
      "fr": "Tonton Marc arrive demain !",
      "en": "Uncle Marc is coming tomorrow!"
     }
+   ],
+   "counterparts": [
+    {
+     "term": "tata",
+     "card": "lx-tata-noun"
+    },
+    {
+     "term": "tatie",
+     "register": "familier",
+     "card": "lx-tatie-noun"
+    },
+    {
+     "term": "tantine",
+     "region": "fr",
+     "card": "lx-tantine-noun"
+    }
    ]
   },
   {
@@ -122911,6 +123291,12 @@
     {
      "fr": "Son ex-mari s'est remarié l'an dernier.",
      "en": "Her ex-husband got married again last year."
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "ex-femme",
+     "card": "lx-ex-femme-noun"
     }
    ]
   },
@@ -123465,6 +123851,12 @@
    "accept": [
     "air hostess",
     "stewardess"
+   ],
+   "counterparts": [
+    {
+     "term": "hôte",
+     "card": "lx-hote-noun"
+    }
    ]
   },
   {
@@ -129509,6 +129901,12 @@
      "fr": "Sa petite-fille a deux ans.",
      "en": "His granddaughter is two."
     }
+   ],
+   "counterparts": [
+    {
+     "term": "petit-fils",
+     "card": "lx-petit-fils-noun"
+    }
    ]
   },
   {
@@ -130557,6 +130955,12 @@
     {
      "term": "chevreuil",
      "region": "qc"
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "biche",
+     "card": "lx-biche-noun"
     }
    ]
   },
@@ -136755,6 +137159,12 @@
    ],
    "accept": [
     "chicken"
+   ],
+   "counterparts": [
+    {
+     "term": "coq",
+     "card": "lx-coq-noun"
+    }
    ]
   },
   {
@@ -139938,6 +140348,12 @@
      "fr": "Le bouc a mangé mon chapeau !",
      "en": "The billy goat ate my hat!"
     }
+   ],
+   "counterparts": [
+    {
+     "term": "chèvre",
+     "card": "lx-chevre-noun"
+    }
    ]
   },
   {
@@ -142330,6 +142746,12 @@
     {
      "fr": "J'achète ma viande chez le boucher.",
      "en": "I buy my meat at the butcher's."
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "bouchère",
+     "card": "lx-bouchere-noun"
     }
    ]
   },
@@ -147805,6 +148227,13 @@
    ],
    "accept": [
     "kid brother"
+   ],
+   "counterparts": [
+    {
+     "term": "sœurette",
+     "register": "familier",
+     "card": "lx-soeurette-noun"
+    }
    ]
   },
   {
@@ -162555,6 +162984,12 @@
      "fr": "Cet étalon noir a remporté plusieurs courses.",
      "en": "This black stallion has won several races."
     }
+   ],
+   "counterparts": [
+    {
+     "term": "jument",
+     "card": "lx-jument-noun"
+    }
    ]
   },
   {
@@ -165673,6 +166108,12 @@
      "fr": "Ma belle-fille attend un bébé.",
      "en": "My daughter-in-law is expecting a baby."
     }
+   ],
+   "counterparts": [
+    {
+     "term": "beau-fils",
+     "card": "lx-beau-fils-noun"
+    }
    ]
   },
   {
@@ -166962,6 +167403,14 @@
    "accept": [
     "gran",
     "nan"
+   ],
+   "counterparts": [
+    {
+     "term": "pépé",
+     "register": "familier",
+     "region": "fr",
+     "card": "lx-pepe-noun"
+    }
    ]
   },
   {
@@ -169379,6 +169828,12 @@
    ],
    "accept": [
     "ginger"
+   ],
+   "counterparts": [
+    {
+     "term": "rousse",
+     "card": "lx-rousse-noun"
+    }
    ]
   },
   {
@@ -170090,6 +170545,12 @@
     {
      "fr": "Mon gendre cuisine mieux que moi.",
      "en": "My son-in-law cooks better than I do."
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "bru",
+     "card": "bru"
     }
    ]
   },
@@ -182702,6 +183163,13 @@
     "gramps",
     "grandad",
     "granddad"
+   ],
+   "counterparts": [
+    {
+     "term": "mémé",
+     "register": "familier",
+     "card": "lx-meme-noun"
+    }
    ]
   },
   {
@@ -184997,6 +185465,12 @@
      "fr": "On voit mieux les oiseaux avec des jumelles.",
      "en": "You can see the birds better with binoculars."
     }
+   ],
+   "counterparts": [
+    {
+     "term": "jumeau",
+     "card": "lx-jumeau-noun"
+    }
    ]
   },
   {
@@ -186048,6 +186522,12 @@
     {
      "fr": "La brebis allaite son agneau.",
      "en": "The ewe is suckling her lamb."
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "bélier",
+     "card": "lx-belier-noun"
     }
    ]
   },
@@ -192683,6 +193163,13 @@
    ],
    "accept": [
     "dark-haired woman"
+   ],
+   "counterparts": [
+    {
+     "term": "brun",
+     "gender": "m",
+     "card": "lx-brun-adj"
+    }
    ]
   },
   {
@@ -194918,6 +195405,14 @@
      "register": "familier",
      "region": "qc"
     }
+   ],
+   "counterparts": [
+    {
+     "term": "tonton",
+     "register": "familier",
+     "region": "fr",
+     "card": "lx-tonton-noun"
+    }
    ]
   },
   {
@@ -196588,6 +197083,12 @@
    ],
    "accept": [
     "stepbrother"
+   ],
+   "counterparts": [
+    {
+     "term": "demi-sœur",
+     "card": "lx-demi-soeur-noun"
+    }
    ]
   },
   {
@@ -196974,6 +197475,12 @@
     {
      "fr": "L'abbé du monastère nous a fait visiter les jardins.",
      "en": "The abbot of the monastery showed us round the gardens."
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "abbesse",
+     "card": "lx-abbesse-noun"
     }
    ]
   },
@@ -197864,6 +198371,12 @@
     {
      "fr": "L'impératrice portait une couronne d'or.",
      "en": "The empress wore a gold crown."
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "empereur",
+     "card": "lx-empereur-noun"
     }
    ]
   },
@@ -201431,6 +201944,12 @@
    ],
    "accept": [
     "female horse"
+   ],
+   "counterparts": [
+    {
+     "term": "étalon",
+     "card": "lx-etalon-noun"
+    }
    ]
   },
   {
@@ -201665,6 +202184,13 @@
      "fr": "Le minet dort sur le radiateur.",
      "en": "The kitty is asleep on the radiator."
     }
+   ],
+   "counterparts": [
+    {
+     "term": "minette",
+     "register": "familier",
+     "card": "lx-minette-noun"
+    }
    ]
   },
   {
@@ -201743,6 +202269,12 @@
     {
      "fr": "Milord, votre voiture est avancée.",
      "en": "Your carriage is waiting, milord."
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "milady",
+     "card": "lx-milady-noun"
     }
    ]
   },
@@ -215802,6 +216334,13 @@
      "fr": "Joyeux anniversaire, sœurette !",
      "en": "Happy birthday, little sis!"
     }
+   ],
+   "counterparts": [
+    {
+     "term": "frérot",
+     "register": "familier",
+     "card": "lx-frerot-noun"
+    }
    ]
   },
   {
@@ -223514,6 +224053,12 @@
      "fr": "La truie a eu neuf petits.",
      "en": "The sow had nine piglets."
     }
+   ],
+   "counterparts": [
+    {
+     "term": "verrat",
+     "card": "lx-verrat-noun"
+    }
    ]
   },
   {
@@ -223868,6 +224413,12 @@
     {
      "fr": "Votre carrosse est prêt, milady.",
      "en": "Your carriage is ready, milady."
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "milord",
+     "card": "lx-milord-noun"
     }
    ]
   },
@@ -227899,6 +228450,12 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "counterparts": [
+    {
+     "term": "pouliche",
+     "card": "lx-pouliche-noun"
+    }
    ]
   },
   {
@@ -231003,6 +231560,12 @@
      "fr": "Une biche traverse la clairière.",
      "en": "A doe is crossing the clearing."
     }
+   ],
+   "counterparts": [
+    {
+     "term": "cerf",
+     "card": "lx-cerf-noun"
+    }
    ]
   },
   {
@@ -233132,6 +233695,12 @@
     {
      "fr": "Son beau-fils a quinze ans.",
      "en": "Her stepson is fifteen."
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "belle-fille",
+     "card": "lx-belle-fille-noun"
     }
    ]
   },
@@ -239110,6 +239679,12 @@
    ],
    "accept": [
     "stepsister"
+   ],
+   "counterparts": [
+    {
+     "term": "demi-frère",
+     "card": "lx-demi-frere-noun"
+    }
    ]
   },
   {
@@ -250007,6 +250582,12 @@
      "fr": "Grand-papa nous raconte toujours des blagues.",
      "en": "Grandpa always tells us jokes."
     }
+   ],
+   "counterparts": [
+    {
+     "term": "grand-maman",
+     "card": "tp-grand-maman"
+    }
    ]
   },
   {
@@ -251781,6 +252362,12 @@
     {
      "fr": "Le dindon faisait la roue dans la cour.",
      "en": "The turkey was spreading its tail in the yard."
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "dinde",
+     "card": "lx-dinde-noun"
     }
    ]
   },
@@ -255762,6 +256349,12 @@
      "fr": "Le bélier a deux grosses cornes.",
      "en": "The ram has two big horns."
     }
+   ],
+   "counterparts": [
+    {
+     "term": "brebis",
+     "card": "lx-brebis-noun"
+    }
    ]
   },
   {
@@ -258035,6 +258628,12 @@
    ],
    "accept": [
     "young girl"
+   ],
+   "counterparts": [
+    {
+     "term": "garçonnet",
+     "card": "lx-garconnet-noun"
+    }
    ]
   },
   {
@@ -261390,6 +261989,12 @@
     {
      "fr": "La barmaid prépare d'excellents cocktails.",
      "en": "The barmaid makes excellent cocktails."
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "barman",
+     "card": "lx-barman-noun"
     }
    ]
   },
@@ -265482,6 +266087,12 @@
     {
      "fr": "Cette veuve voyage souvent avec ses amies.",
      "en": "This widow often travels with her friends."
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "veuf",
+     "card": "lx-veuf-noun"
     }
    ]
   },
@@ -271419,6 +272030,12 @@
      "fr": "La mule portait nos bagages sur le sentier.",
      "en": "The mule carried our luggage along the path."
     }
+   ],
+   "counterparts": [
+    {
+     "term": "mulet",
+     "card": "lx-mulet-noun"
+    }
    ]
   },
   {
@@ -272904,6 +273521,12 @@
     {
      "fr": "Notre chatte a eu quatre petits.",
      "en": "Our female cat has had four kittens."
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "chat",
+     "card": "lx-chat-noun"
     }
    ]
   },
@@ -275223,6 +275846,12 @@
     {
      "fr": "Le mulet avance lentement sur le chemin.",
      "en": "The mule is moving slowly along the path."
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "mule",
+     "card": "lx-mule-noun"
     }
    ]
   },
@@ -280868,6 +281497,12 @@
     {
      "fr": "Mon arrière-grand-père est né en 1901.",
      "en": "My great-grandfather was born in 1901."
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "arrière-grand-mère",
+     "card": "lx-arriere-grand-mere-noun"
     }
    ]
   },
@@ -289925,6 +290560,12 @@
      "fr": "La princesse a épousé un cuisinier.",
      "en": "The princess married a cook."
     }
+   ],
+   "counterparts": [
+    {
+     "term": "prince",
+     "card": "lx-prince-noun"
+    }
    ]
   },
   {
@@ -293025,6 +293666,12 @@
    ],
    "accept": [
     "server"
+   ],
+   "counterparts": [
+    {
+     "term": "serveur",
+     "card": "lx-serveur-noun"
+    }
    ]
   },
   {
@@ -304525,7 +305172,15 @@
    "tags": [
     "fréquence"
    ],
-   "register": "familier"
+   "register": "familier",
+   "counterparts": [
+    {
+     "term": "tonton",
+     "register": "familier",
+     "region": "fr",
+     "card": "lx-tonton-noun"
+    }
+   ]
   },
   {
    "id": "lx-branlee-noun",
@@ -310929,6 +311584,12 @@
     {
      "fr": "La pouliche court déjà très vite.",
      "en": "The filly already runs very fast."
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "poulain",
+     "card": "lx-poulain-noun"
     }
    ]
   },
@@ -321391,6 +322052,14 @@
      "register": "familier",
      "region": "qc"
     }
+   ],
+   "counterparts": [
+    {
+     "term": "tonton",
+     "register": "familier",
+     "region": "fr",
+     "card": "lx-tonton-noun"
+    }
    ]
   },
   {
@@ -324401,6 +325070,12 @@
      "fr": "La diablesse du conte a de longues cornes.",
      "en": "The she-devil in the tale has long horns."
     }
+   ],
+   "counterparts": [
+    {
+     "term": "diable",
+     "card": "lx-diable-noun"
+    }
    ]
   },
   {
@@ -324422,6 +325097,12 @@
     {
      "fr": "Mon grand-oncle a fait le tour du monde.",
      "en": "My great-uncle travelled around the world."
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "grand-tante",
+     "card": "lx-grand-tante-noun"
     }
    ]
   },
@@ -339874,6 +340555,12 @@
      "fr": "Le patriarche réunit toute la famille à Noël.",
      "en": "The patriarch brings the whole family together at Christmas."
     }
+   ],
+   "counterparts": [
+    {
+     "term": "matriarche",
+     "card": "lx-matriarche-noun"
+    }
    ]
   },
   {
@@ -342954,6 +343641,12 @@
     {
      "fr": "Ma grand-tante a cent ans aujourd'hui.",
      "en": "My great-aunt is a hundred today."
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "grand-oncle",
+     "card": "lx-grand-oncle-noun"
     }
    ]
   },
@@ -356438,6 +357131,12 @@
      "fr": "Le lévrier est le plus rapide des chiens.",
      "en": "The greyhound is the fastest of all dogs."
     }
+   ],
+   "counterparts": [
+    {
+     "term": "levrette",
+     "card": "lx-levrette-noun"
+    }
    ]
   },
   {
@@ -357774,6 +358473,12 @@
     {
      "fr": "Mon arrière-grand-mère avait onze enfants.",
      "en": "My great-grandmother had eleven children."
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "arrière-grand-père",
+     "card": "lx-arriere-grand-pere-noun"
     }
    ]
   },
@@ -371819,6 +372524,13 @@
     {
      "fr": "Notre minette dort toute la journée.",
      "en": "Our pussycat sleeps all day long."
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "minet",
+     "register": "familier",
+     "card": "lx-minet-noun"
     }
    ]
   },
@@ -389605,6 +390317,13 @@
      "fr": "Une petite mémère tricotait sur le banc.",
      "en": "A little old granny was knitting on the bench."
     }
+   ],
+   "counterparts": [
+    {
+     "term": "pépère",
+     "register": "familier",
+     "card": "lx-pepere-noun"
+    }
    ]
   },
   {
@@ -397023,6 +397742,12 @@
      "fr": "La guenon porte son petit sur le dos.",
      "en": "The female monkey carries her baby on her back."
     }
+   ],
+   "counterparts": [
+    {
+     "term": "singe",
+     "card": "lx-singe-noun"
+    }
    ]
   },
   {
@@ -398501,6 +399226,12 @@
     {
      "fr": "La levrette court plus vite que la plupart des chiens.",
      "en": "The female greyhound runs faster than most dogs."
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "lévrier",
+     "card": "lx-levrier-noun"
     }
    ]
   },
@@ -420896,6 +421627,12 @@
      "fr": "Le verrat pèse presque trois cents kilos.",
      "en": "The boar weighs almost three hundred kilos."
     }
+   ],
+   "counterparts": [
+    {
+     "term": "truie",
+     "card": "lx-truie-noun"
+    }
    ]
   },
   {
@@ -441302,6 +442039,13 @@
      "fr": "Un petit pépère promène son chien.",
      "en": "A little old fellow is walking his dog."
     }
+   ],
+   "counterparts": [
+    {
+     "term": "mémère",
+     "register": "familier",
+     "card": "lx-memere-noun"
+    }
    ]
   },
   {
@@ -444930,6 +445674,12 @@
     {
      "fr": "Les ouvrières sortent de l'usine à cinq heures.",
      "en": "The workers leave the factory at five."
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "ouvrier",
+     "card": "lx-ouvrier-noun"
     }
    ]
   },
@@ -450311,7 +451061,15 @@
      "en": "Who's that guy?"
     }
    ],
-   "region": "fr"
+   "region": "fr",
+   "counterparts": [
+    {
+     "term": "meuf",
+     "register": "familier",
+     "region": "fr",
+     "card": "lx-meuf-noun"
+    }
+   ]
   },
   {
    "id": "lx-laique-adj",
@@ -455690,6 +456448,12 @@
      "fr": "L'abbesse dirigeait le couvent depuis vingt ans.",
      "en": "The abbess had been running the convent for twenty years."
     }
+   ],
+   "counterparts": [
+    {
+     "term": "abbé",
+     "card": "lx-abbe-noun"
+    }
    ]
   },
   {
@@ -456542,6 +457306,12 @@
     {
      "fr": "Attention, voilà la rousse !",
      "en": "Look out, it's the cops!"
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "roux",
+     "card": "lx-roux-noun"
     }
    ]
   },
@@ -469904,6 +470674,12 @@
     {
      "fr": "À quatre-vingt-dix ans, la matriarche décide encore de tout.",
      "en": "At ninety, the matriarch still decides everything."
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "patriarche",
+     "card": "lx-patriarche-noun"
     }
    ]
   },
@@ -494035,6 +494811,12 @@
      "fr": "Un garçonnet jouait seul sur la plage.",
      "en": "A little boy was playing alone on the beach."
     }
+   ],
+   "counterparts": [
+    {
+     "term": "fillette",
+     "card": "lx-fillette-noun"
+    }
    ]
   },
   {
@@ -500846,6 +501628,12 @@
     {
      "fr": "La cane couve ses œufs près de l'étang.",
      "en": "The duck is sitting on her eggs near the pond."
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "canard",
+     "card": "lx-canard-noun"
     }
    ]
   },
@@ -513295,6 +514083,12 @@
     {
      "fr": "La bouchère m'a donné un os pour le chien.",
      "en": "The butcher gave me a bone for the dog."
+    }
+   ],
+   "counterparts": [
+    {
+     "term": "boucher",
+     "card": "lx-boucher-noun"
     }
    ]
   },

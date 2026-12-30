@@ -167,6 +167,13 @@ data class Entry(
     @EncodeDefault(EncodeDefault.Mode.NEVER)
     val feminine: List<String> = emptyList(),
     /**
+     * The other word of a pair whose masculine and feminine have a card each: « une rousse » on « un roux ».
+     * A word can have two, as « une fille » has « un garçon » and « un fils ». They are only shown and opened,
+     * and change nothing in how an answer is marked. Written only when there is one, like [unlisted].
+     */
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val counterparts: List<Alternative> = emptyList(),
+    /**
      * Vulgar or sexual meanings the word has beside the everyday ones in [en] (brouter: "to perform
      * cunnilingus"). They are apart from [en] so that nothing shows one by accident: only what asks for
      * [meanings] with **Show explicit meanings** on does. Written only when there is one, like [unlisted].

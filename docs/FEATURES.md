@@ -373,7 +373,7 @@ The work is split behind `WordMarker`: `WordIndex` knows every spelling, `Expres
 
 Code: `ui/entry`, `data/WordSentences.kt`, `core/text/SentencePairs.kt`.
 
-The page leads with the word, its meaning, and **Add to my cards**, or how its cards are doing once it is in them. Its synonyms, opposites, and examples come next. Then come the common mistakes about it, the constructions, linking words, and expressions that use it, and **Where you'll meet it**. These are looked up in the decks, lessons, and texts and can take a moment longer, so nothing above them moves under a finger.
+The page leads with the word, its meaning, and **Add to my cards**, or how its cards are doing once it is in them. Its masculine or feminine that has its own card (« un roux » for « une rousse »), synonyms, opposites, and examples come next. Then come the common mistakes about it, the constructions, linking words, and expressions that use it, and **Where you'll meet it**. These are looked up in the decks, lessons, and texts and can take a moment longer, so nothing above them moves under a finger.
 
 The line under the translation (`core/text/Inflections.kt`) gives the forms a learner can't guess: *belle*, *yeux*, *il est né*. It leaves regular ones out. On a verb's own page, the conjugations give the past participle and auxiliary instead (`EntryMeaning(past = false)`). A plural in *-s* is there where the ending makes one expect *-x* (*fatals*, *festivals*, *pneus*), or where the *-s* is inside a compound (*arcs-en-ciel*). A few adjectives, such as *marron* and *orange*, and a few compound nouns, such as *tête-à-tête* and *pot-au-feu*, are said never to change (`INVARIABLE`, `INVARIABLE_NOUNS`). A compound with two plurals shows both (*nouveau-nés, nouveaux-nés*).
 

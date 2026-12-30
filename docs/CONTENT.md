@@ -347,6 +347,7 @@ Generated from Lexique 4.15 (frequencies, lemmas, and genders) and the Kaikki.or
 | The level | `tools/cefr_overrides.tsv` | |
 | The rank of a word that Lexique counts under another word or another spelling | `RANKS` | *quand* (a conjunction there), *princesse* (under *prince*), *tee-shirt* (beside *t-shirt*) |
 | The feminine | `tools/feminine.tsv` | *amie* on *ami* |
+| The masculine and the feminine that have a card each | `tools/gender_pairs.tsv` | *roux* and *rousse* |
 
 Some of these need a closer look:
 
@@ -376,7 +377,14 @@ Pairs that mean different things stay two cards (*orange*, *patient*, *capital*,
 - A person or animal noun gets it from `tools/feminine.tsv`, which is checked by hand: Lexique files *amie* under *ami*, and the deck has one card for both. Such a noun has the gender `mf`. Its term takes *le* and its feminine *la*.
 - An adjective gets the singular forms that `forms.json` files under it (*vieille*, *belle*), or the one `feminine.tsv` gives where it has none.
 - The card of a language that is also an adjective (*l'anglais*, *une amie anglaise*) gets the adjective's in the same way. The noun stays masculine, so the feminine stands under the title when the title has its article.
-- A feminine that has a card of its own (*princesse*, *serveuse*, *chatte*) is not listed.
+- A feminine that has a card of its own (*princesse*, *serveuse*, *chatte*) is not listed there. The two cards are a row of `tools/gender_pairs.tsv`.
+
+`apply_gender_pairs.py` writes the pairs of that list to both cards as `counterparts`, each with its `card`. The page of each, and its study card once it is answered, shows the other under **Masculine** or **Feminine**. Nothing else reads the field: a counterpart is no accepted answer, and it never shows before the answer.
+
+- Two cards are a pair if a dictionary gives one word as the feminine of the other and both cards teach that sense. *Une cuisinière* is a stove on its card, and *une gouvernante* is no female *gouverneur*, so they aren't listed.
+- A word can have more than one: *femme* goes with *homme* and *mari*. A note in the list tells them apart when they mean different things.
+- An opposite that is also a counterpart (*roi*, *reine*) stays in `antonyms`. The page shows it once, under **Masculine** or **Feminine**.
+- A card with both words in its title (*blond / blonde*) doesn't name the feminine again.
 
 #### Examples
 

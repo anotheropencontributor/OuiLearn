@@ -10,7 +10,7 @@
 # gender mf; a row with no feminine only sets that (flic, médecin généraliste), and leaves an adjective with
 # its title alone (bée, offrant). A second feminine,
 # after a comma, is shown in brackets: auteur/autrice (auteure). Words whose feminine has a card of
-# its own (princesse, serveuse, chatte) are not listed.
+# its own (princesse, serveuse, chatte) are in gender_pairs.tsv instead.
 # After changing a row, apply it and run tools/lock_deck.py --update, which records the change in tools/deck_lock/ (MAINTAINING.md).
 # entry_id	feminine	# term
 agent-de-police	agente de police	# agent de police

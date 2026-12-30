@@ -343,6 +343,17 @@ def check_decks(errors: list[tuple[str, str]]) -> None:
         if apply_feminines.apply(copy.deepcopy(entry), *apply_feminines.feminine_of(entry, listed, adjective_forms)):
             errors.append(("Feminines", f"{entry['id']} doesn't have the feminine tools/feminine.tsv or forms.json give it (run build_decks.py)"))
 
+    # Two nouns that are each other's masculine and feminine name each other (apply_gender_pairs.py).
+    import apply_gender_pairs
+    pairs = apply_gender_pairs.read_list()
+    if unfit := apply_gender_pairs.problems(all_entries, pairs):
+        errors += [("Feminines", message) for message in unfit]
+    else:
+        counterparts = apply_gender_pairs.counterparts(all_entries, pairs)
+        for entry in all_entries.values():
+            if apply_gender_pairs.apply(copy.deepcopy(entry), counterparts):
+                errors.append(("Feminines", f"{entry['id']} doesn't name the word tools/gender_pairs.tsv pairs it with (run build_decks.py)"))
+
     # A verb's infinitive is no form of another verb, and the readings build_forms.py takes out stay out.
     # Lexique has such rows (« passer » under prendre), and a tap on the word then opened the wrong card.
     import build_forms

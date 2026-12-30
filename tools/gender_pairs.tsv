@@ -1,0 +1,83 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Written for OuiLearn and licensed CC BY-SA 4.0, like the decks it goes into (docs/LICENSING.md).
+
+# The nouns for people and animals whose masculine and feminine have a card each: « un roux » and « une rousse ».
+# The page of each shows the other. Applied by apply_gender_pairs.py. A feminine without a card is in feminine.tsv.
+# A pair belongs here when a dictionary gives one word as the other's feminine and the cards teach that meaning,
+# which « un compère » and « une commère » don't. One of the two can be the adjective, where the noun has no card
+# of its own: « une brune » names « un brun ». A card that has the feminine in its title isn't given it again.
+# A note stands under the word it is about. A card with several pairs shows them in the order they have here.
+# masculine_id	feminine_id	note on the feminine	note on the masculine	# terms
+lx-homme-noun	lx-femme-noun		man	# homme, femme
+lx-garcon-noun	lx-fille-noun		boy	# garçon, fille
+lx-fils-noun	lx-fille-noun		son	# fils, fille
+lx-pere-noun	lx-mere-noun			# père, mère
+lx-papa-noun	lx-maman-noun			# papa, maman
+lx-frere-noun	lx-soeur-noun			# frère, sœur
+lx-mari-noun	lx-femme-noun		husband	# mari, femme
+lx-ex-mari-noun	lx-ex-femme-noun			# ex-mari, ex-femme
+lx-oncle-noun	lx-tante-noun			# oncle, tante
+lx-neveu-noun	lx-niece-noun			# neveu, nièce
+lx-grand-pere-noun	lx-grand-mere-noun			# grand-père, grand-mère
+lx-grand-papa-noun	tp-grand-maman			# grand-papa, grand-maman
+lx-papi-noun	lx-mamie-noun			# papi, mamie
+lx-pepe-noun	lx-meme-noun			# pépé, mémé
+lx-pepere-noun	lx-memere-noun			# pépère, mémère
+lx-arriere-grand-pere-noun	lx-arriere-grand-mere-noun			# arrière-grand-père, arrière-grand-mère
+lx-grand-oncle-noun	lx-grand-tante-noun			# grand-oncle, grand-tante
+lx-petit-fils-noun	lx-petite-fille-noun			# petit-fils, petite-fille
+lx-beau-pere-noun	lx-belle-mere-noun			# beau-père, belle-mère
+lx-beau-frere-noun	tp-belle-soeur			# beau-frère, belle-sœur
+lx-beau-fils-noun	lx-belle-fille-noun			# beau-fils, belle-fille
+lx-gendre-noun	bru			# gendre, bru
+lx-demi-frere-noun	lx-demi-soeur-noun			# demi-frère, demi-sœur
+lx-parrain-noun	tp-marraine			# parrain, marraine
+lx-frerot-noun	lx-soeurette-noun			# frérot, sœurette
+lx-tonton-noun	lx-tata-noun			# tonton, tata
+lx-tonton-noun	lx-tatie-noun			# tonton, tatie
+lx-tonton-noun	lx-tantine-noun			# tonton, tantine
+qc-mononcle	qc-matante			# mononcle, matante
+chum	blonde			# chum, blonde
+fr-reup	fr-reum			# reup, reum
+lx-mec-noun	lx-meuf-noun			# mec, meuf
+lx-mec-noun	lx-nana-noun			# mec, nana
+lx-keum-noun	lx-meuf-noun			# keum, meuf
+lx-garconnet-noun	lx-fillette-noun			# garçonnet, fillette
+lx-monsieur-noun	lx-madame-noun			# monsieur, madame
+lx-jumeau-noun	lx-jumelle-noun			# jumeau, jumelle
+lx-veuf-noun	lx-veuve-noun			# veuf, veuve
+lx-blond-noun	lx-blond-adj			# blond, blonde
+lx-brun-adj	lx-brune-noun			# brun, brune
+lx-roux-noun	lx-rousse-noun			# roux, rousse
+lx-roi-noun	lx-reine-noun			# roi, reine
+lx-prince-noun	lx-princesse-noun			# prince, princesse
+lx-empereur-noun	lx-imperatrice-noun			# empereur, impératrice
+lx-marquis-noun	marquise			# marquis, marquise
+lx-milord-noun	lx-milady-noun			# milord, milady
+lx-abbe-noun	lx-abbesse-noun			# abbé, abbesse
+lx-dieu-noun	lx-deesse-noun			# dieu, déesse
+lx-diable-noun	lx-diablesse-noun			# diable, diablesse
+lx-patriarche-noun	lx-matriarche-noun			# patriarche, matriarche
+lx-maitre-noun	lx-maitresse-noun			# maître, maîtresse
+lx-hote-noun	lx-hotesse-noun			# hôte, hôtesse
+lx-serveur-noun	lx-serveuse-noun			# serveur, serveuse
+lx-barman-noun	lx-barmaid-noun			# barman, barmaid
+lx-ouvrier-noun	lx-ouvriere-noun			# ouvrier, ouvrière
+lx-boucher-noun	lx-bouchere-noun			# boucher, bouchère
+lx-chat-noun	lx-chatte-noun	Only for a female cat. « Un chat » is the word for any cat.		# chat, chatte
+lx-minet-noun	lx-minette-noun			# minet, minette
+lx-taureau-noun	lx-vache-noun			# taureau, vache
+lx-etalon-noun	lx-jument-noun			# étalon, jument
+lx-poulain-noun	lx-pouliche-noun			# poulain, pouliche
+lx-belier-noun	lx-brebis-noun			# bélier, brebis
+lx-bouc-noun	lx-chevre-noun			# bouc, chèvre
+lx-verrat-noun	lx-truie-noun			# verrat, truie
+lx-coq-noun	lx-poule-noun			# coq, poule
+lx-canard-noun	lx-cane-noun			# canard, cane
+lx-dindon-noun	lx-dinde-noun			# dindon, dinde
+lx-cerf-noun	lx-biche-noun			# cerf, biche
+lx-mulet-noun	lx-mule-noun			# mulet, mule
+lx-levrier-noun	lx-levrette-noun			# lévrier, levrette
+lx-singe-noun	lx-guenon-noun			# singe, guenon

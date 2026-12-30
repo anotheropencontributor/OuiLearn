@@ -525,6 +525,19 @@ class DeckRepositoryTest {
         assertEquals("the regional word that points here", LinkedNoun("un char"), deck.taughtBeside("car").single().noun)
     }
 
+    /** The noun « un brun » has no card, so « une brune » opens the adjective and still shows the noun. */
+    @Test
+    fun theOtherGenderOpensItsCardWithItsArticle() = runBlocking {
+        val brunette = Entry(
+            id = "brune", type = EntryType.Word, level = Level.B1, term = "brune", en = listOf("brunette"), pos = "nom", gender = Gender.Feminine,
+            counterparts = listOf(Alternative("brun", gender = Gender.Masculine, card = "brun")),
+        )
+        val dark = Entry(id = "brun", type = EntryType.Word, level = Level.A1, term = "brun", en = listOf("dark-haired"), pos = "adjectif", feminine = listOf("brune"))
+        DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = listOf(brunette, dark)))
+        assertEquals(WordsNamed(mapOf("brun" to AlternativeTarget.Card("brun")), mapOf("brun" to LinkedNoun("un brun"))), deck.namedBeside(deck.get("brune")!!))
+        assertEquals("it isn't another way to say it", emptyList<String>(), deck.answers.sameMeaning(brunette, "un brun"))
+    }
+
     @Test
     fun aNounsCardIsTheOneOfItsGender() = runBlocking {
         val nouns = listOf(

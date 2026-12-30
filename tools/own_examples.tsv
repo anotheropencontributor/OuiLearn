@@ -166,7 +166,7 @@ lx-accomplissement-noun	Ce diplôme est un bel accomplissement.	This degree is a
 lx-accord-noun	Nous avons trouvé un accord.	We have reached an agreement.
 lx-accordeon-noun	Mon grand-père jouait de l'accordéon.	My grandfather used to play the accordion.
 lx-accorder-verb	La prof nous accorde deux jours de plus.	The teacher is granting us two more days.
-lx-accorder-verb	L'adjectif s'accorde avec le nom.	The adjective agrees with the noun.
+lx-accorder-verb	Le verbe s'accorde avec le sujet.	The verb agrees with the subject.
 lx-accordeur-noun	L'accordeur vient régler le piano une fois par an.	The tuner comes to tune the piano once a year.
 lx-accostage-noun	Le vent rendait l'accostage difficile.	The wind made docking difficult.
 lx-accoster-verb	Le bateau a accosté à midi.	The boat docked at midday.
@@ -885,7 +885,7 @@ lx-antalgique-noun	L'antalgique commence à faire effet.	The painkiller is start
 lx-antan-noun	Il aime les chansons d'antan.	He likes the songs of yesteryear.
 lx-ante-noun	Une ante carrée termine le mur du temple.	A square anta ends the wall of the temple.
 lx-antecedent-noun	Le médecin m'a interrogé sur mes antécédents.	The doctor asked me about my medical history.
-lx-antecedent-noun	Dans cette phrase, « livre » est l'antécédent de « que ».	In this sentence, "livre" is the antecedent of "que".
+lx-antecedent-noun	Dans « le livre que je lis », « livre » est l'antécédent de « que ».	In "le livre que je lis", "livre" is the antecedent of "que".
 lx-antechrist-noun	Le film annonce la venue de l'antéchrist.	The film heralds the coming of the Antichrist.
 lx-antenne-noun	L'antenne sur le toit est tombée.	The aerial on the roof has fallen down.
 lx-antenne-noun	Silence, on est à l'antenne !	Quiet, we're on air!
@@ -1712,7 +1712,7 @@ lx-balafrer-verb	Un coup de couteau lui avait balafré la joue.	A knife had scar
 lx-balai-noun	Passe le balai dans la cuisine.	Sweep the kitchen with the broom.
 lx-balalaika-noun	Il joue de la balalaïka dans un orchestre russe.	He plays the balalaika in a Russian orchestra.
 lx-balance-noun	Pose la farine sur la balance.	Put the flour on the scales.
-lx-balance-noun	Elle est née en octobre, elle est Balance.	She was born in October, so she's a Libra.
+lx-balance-noun	Elle est née début octobre, elle est Balance.	She was born in early October, so she's a Libra.
 lx-balancelle-noun	On lit sur la balancelle du jardin.	We read on the garden swing seat.
 lx-balancement-noun	Le balancement du hamac m'endort.	The swaying of the hammock is sending me to sleep.
 lx-balancer-verb	Il balance ses jambes sous la chaise.	He's swinging his legs under the chair.
@@ -1911,7 +1911,7 @@ lx-batte-noun	Elle a oublié sa batte de baseball sur le terrain.	She left her b
 lx-battement-noun	Il entendait les battements de son cœur.	He could hear the beating of his heart.
 lx-batterie-noun	La batterie de mon téléphone est vide.	My phone battery is dead.
 lx-batteur-noun	Le groupe cherche un nouveau batteur.	The band is looking for a new drummer.
-lx-batteur-noun	Mélange les œufs au batteur.	Mix the eggs with a whisk.
+lx-batteur-noun	Mélange les œufs au batteur.	Mix the eggs with an electric whisk.
 lx-battre-verb	Notre équipe a battu les champions.	Our team beat the champions.
 lx-battre-verb	Les deux frères se battent encore.	The two brothers are fighting again.
 lx-battu-adj	Les joueurs battus ont félicité leurs adversaires.	The beaten players congratulated their opponents.
@@ -2062,7 +2062,7 @@ lx-biberon-noun	Le bébé a fini son biberon.	The baby has finished his bottle.
 lx-bibi-noun	Et qui va encore faire la vaisselle ? C'est bibi !	And who's going to do the dishes again? Yours truly!
 lx-bibine-noun	Elle est imbuvable, ta bibine !	This bad beer of yours is undrinkable!
 lx-bible-noun	Cette vieille bible était à ma grand-mère.	This old Bible belonged to my grandmother.
-lx-bible-noun	La Bible a été traduite dans toutes les langues.	The Bible has been translated into every language.
+lx-bible-noun	La Bible existe dans des centaines de langues.	The Bible exists in hundreds of languages.
 lx-bibliothecaire-noun	La bibliothécaire m'a conseillé ce roman.	The librarian recommended this novel to me.
 lx-bibliotheque-noun	J'emprunte des livres à la bibliothèque.	I borrow books from the library.
 lx-biblique-adj	Ce tableau représente une scène biblique.	This painting shows a biblical scene.
@@ -2229,7 +2229,7 @@ lx-bleme-noun	Y a un blème avec l'ordi.	There's a problem with the computer.
 lx-blennorragie-noun	La blennorragie se transmet lors de rapports non protégés.	Gonorrhoea is passed on through unprotected sex.
 lx-blessant-adj	Ses paroles étaient blessantes.	His words were hurtful.
 lx-blesse-adj	Le joueur blessé a quitté le terrain.	The injured player left the pitch.
-lx-blesse-adj	Il y a deux blessés dans l'accident.	Two people were injured in the accident.
+lx-blesse-adj	L'accident a fait deux blessés.	The accident left two people injured.
 lx-blesser-verb	Elle s'est blessée en tombant.	She injured herself when she fell.
 lx-blesser-verb	Je ne voulais pas te blesser.	I didn't want to hurt your feelings.
 lx-blessure-noun	Sa blessure n'est pas grave.	His wound isn't serious.
@@ -2284,7 +2284,7 @@ lx-bohemien-noun	Une Bohémienne de Prague lui a appris la polka.	A Bohemian fro
 lx-boire-verb	Je bois un café le matin.	I drink a coffee in the morning.
 lx-boire-verb	Tu veux boire quelque chose ?	Do you want something to drink?
 lx-bois-noun	C'est une table en bois.	It's a wooden table.
-lx-bois-noun	Le cerf perd ses bois chaque hiver.	The stag loses its antlers every winter.
+lx-bois-noun	Le cerf perd ses bois chaque année.	The stag loses its antlers every year.
 lx-boise-adj	Le chalet est entouré de collines boisées.	The chalet is surrounded by wooded hills.
 lx-boise-adj	Un sentier traverse le boisé.	A path runs through the wood.	qc
 lx-boiserie-noun	Des boiseries sombres couvrent les murs du bureau.	Dark panelling covers the walls of the study.
@@ -3144,7 +3144,7 @@ lx-casse-croute-noun	On fait la pause casse-croûte.	Let's stop for a snack.
 lx-casse-croute-noun	Tu as prévu les casse-croûtes pour la route ?	Did you bring any snacks for the road?
 lx-casse-noisette-noun	Passe-moi le casse-noisette, s'il te plaît.	Pass me the nutcracker, please.
 lx-casse-noun	Le déménagement s'est fait sans casse.	The move went off without any breakage.
-lx-casse-noun	Ils ont fait un casse dans une bijouterie.	They did a break-in at a jeweller's.	fr
+lx-casse-noun	Ils ont fait un casse dans une bijouterie.	They pulled off a heist at a jeweller's.	fr
 lx-casse-pipe-noun	Ils vont au casse-pipe.	They're heading for certain death.
 lx-casse-tete-noun	Ce casse-tête m'a pris deux heures.	This puzzle took me two hours.
 lx-casser-verb	J'ai cassé un verre.	I broke a glass.
@@ -3323,7 +3323,7 @@ lx-chale-noun	Elle a posé un châle sur ses épaules.	She put a shawl round her
 lx-chalet-noun	Nous avons loué un chalet près du lac.	We rented a chalet near the lake.
 lx-chaleur-noun	La chaleur est insupportable.	The heat is unbearable.
 lx-chaleur-noun	Il craint la chaleur.	He can't stand the heat.
-lx-chaleur-noun	La chatte est en chaleur.	The cat is on heat.
+lx-chaleur-noun	La vache est en chaleur.	The cow is on heat.
 lx-chaleureusement-adv	Ils nous ont chaleureusement accueillis.	They welcomed us warmly.
 lx-chaleureux-adj	Merci pour cet accueil chaleureux.	Thank you for this warm welcome.
 lx-challenge-noun	Courir un marathon, quel beau challenge !	Running a marathon, what a great challenge!
@@ -3976,7 +3976,7 @@ lx-colonie-noun	Une colonie de fourmis vit sous la terrasse.	A colony of ants li
 lx-colonisation-noun	La colonisation de l'île a commencé au XVIIe siècle.	The colonisation of the island began in the 17th century.
 lx-coloniser-verb	Les Romains ont colonisé une partie de l'Afrique.	The Romans colonised part of Africa.
 lx-colonne-noun	Le temple a encore douze colonnes.	The temple still has twelve columns.
-lx-colonne-noun	Elle a mal à la colonne vertébrale.	Her spine hurts.
+lx-colonne-noun	Il a été opéré de la colonne vertébrale.	He had an operation on his spine.
 lx-colorant-noun	Ces bonbons ne contiennent aucun colorant.	These sweets contain no colouring.
 lx-coloration-noun	Les feuilles prennent une belle coloration rouge.	The leaves take on a beautiful red coloration.
 lx-colorer-verb	Les enfants colorent l'eau avec de la peinture.	The children are colouring the water with paint.
@@ -4548,7 +4548,7 @@ lx-controlable-adj	La situation reste contrôlable.	The situation remains contro
 lx-controle-noun	Nous avons un contrôle de maths demain.	We have a maths test tomorrow.
 lx-controler-verb	On a contrôlé nos passeports à l'aéroport.	They checked our passports at the airport.
 lx-controleur-noun	Le contrôleur vérifie les billets dans le train.	The ticket inspector checks the tickets on the train.
-lx-controleur-noun	J'ai branché le contrôleur à la console.	I plugged the controller into the console.
+lx-controleur-noun	Ce contrôleur règle la température du four.	This controller regulates the temperature of the oven.
 lx-controverse-adj	C'est une décision très controversée.	It's a very controversial decision.
 lx-controverse-noun	Ce livre a provoqué une vive controverse.	This book caused a fierce controversy.
 lx-controverser-verb	Des experts ont controversé cette théorie.	Experts have disputed this theory.
@@ -4850,7 +4850,7 @@ lx-couver-verb	La poule couve ses œufs.	The hen is sitting on her eggs.
 lx-couvercle-noun	Remets le couvercle sur la casserole.	Put the lid back on the pan.
 lx-couvert-adj	Le marché couvert ouvre à sept heures.	The covered market opens at seven o'clock.
 lx-couvert-noun	Les couverts sont dans le premier tiroir.	The cutlery is in the top drawer.
-lx-couvert-noun	Mets le couvert, on va manger.	Lay a place setting for everyone, we're about to eat.
+lx-couvert-noun	Ajoute un couvert, Paul mange avec nous.	Add a place setting, Paul is eating with us.
 lx-couverture-noun	Tu veux une autre couverture ?	Do you want another blanket?
 lx-couveuse-noun	La couveuse ne quitte presque jamais ses œufs.	The broody hen hardly ever leaves her eggs.
 lx-couvre-chef-noun	Retirez votre couvre-chef avant d'entrer.	Remove your headgear before entering.
@@ -4931,7 +4931,7 @@ lx-cremation-noun	Il a choisi la crémation plutôt que l'enterrement.	He chose 
 lx-crematorium-noun	La cérémonie aura lieu au crématorium.	The ceremony will take place at the crematorium.
 lx-creme-adj	Elle portait un tailleur crème.	She was wearing a cream suit.
 lx-creme-noun	Je prends des fraises avec de la crème.	I'll have strawberries with cream.
-lx-creme-noun	Deux crèmes et un croissant, s'il vous plaît !	Two coffees with cream and a croissant, please!	fr
+lx-creme-noun	Un crème et un croissant, s'il vous plaît !	A café crème and a croissant, please!	fr
 lx-cremeux-adj	J'aime les soupes bien crémeuses.	I like really creamy soups.
 lx-creneau-noun	Il reste un créneau à quinze heures.	There's still a slot at three o'clock.
 lx-creole-noun	Les Créoles de l'île fêtent le carnaval.	The Creoles of the island are celebrating carnival.
@@ -4946,7 +4946,7 @@ lx-cresson-noun	Je prépare une soupe au cresson.	I'm making watercress soup.
 lx-crete-noun	Le coq a une crête rouge vif.	The rooster has a bright red comb.
 lx-cretin-noun	Quel crétin, il a oublié les clés !	What an idiot, he forgot the keys!
 lx-creuser-verb	Le chien creuse un trou dans le jardin.	The dog is digging a hole in the garden.
-lx-creuser-verb	Avec la fatigue, ses joues se sont creusées.	With tiredness, his cheeks grew hollow.
+lx-creuser-verb	Pendant sa maladie, ses joues se sont creusées.	His cheeks grew hollow during his illness.
 lx-creuset-noun	On fait fondre l'or dans un creuset.	The gold is melted in a crucible.
 lx-creux-adj	Cet arbre est creux.	This tree is hollow.
 lx-creux-adj	Le lac est très creux ici.	The lake is very deep here.	qc
@@ -5316,7 +5316,7 @@ lx-dechainer-verb	Le public s'est déchaîné.	The audience went wild.
 lx-decharge-noun	J'ai apporté les vieux meubles à la décharge.	I took the old furniture to the dump.
 lx-dechargement-noun	Le déchargement du camion a pris une heure.	Unloading the lorry took an hour.
 lx-decharger-verb	Aidez-moi à décharger le camion.	Help me unload the lorry.
-lx-decharger-verb	Mon téléphone se décharge vite.	My phone goes flat quickly.
+lx-decharger-verb	Mon téléphone se décharge vite.	My phone battery goes flat quickly.
 lx-decharne-adj	Un vieux cheval décharné broutait près de la route.	An emaciated old horse was grazing near the road.
 lx-dechausser-verb	Déchaussez-vous avant d'entrer, s'il vous plaît.	Please take your shoes off before you come in.
 lx-deche-noun	Je suis dans la dèche.	I'm flat broke.
@@ -5558,7 +5558,7 @@ lx-dehancher-verb	Les danseuses se déhanchent au rythme des tambours.	The dance
 lx-dehors-adv	Les enfants jouent dehors.	The children are playing outside.
 lx-dehors-adv	Il fait froid dehors.	It's cold outside.
 lx-dehors-noun	Un bruit venu du dehors m'a réveillé.	A noise from the outside woke me up.
-lx-dehors-noun	Sous des dehors froids, c'est une femme très gentille.	Behind a cold outward show, she's a very kind woman.
+lx-dehors-noun	Sous des dehors froids, c'est une femme très gentille.	Behind her cold appearance, she's a very kind woman.
 lx-deite-noun	Ce temple est dédié à une déité marine.	This temple is dedicated to a sea deity.
 lx-deja-adv	As-tu déjà visité la Suisse ?	Have you visited Switzerland before?
 lx-deja-adv	Le train est déjà parti.	The train has already left.
@@ -6302,7 +6302,7 @@ lx-disposer-verb	Nous disposons de très peu de temps.	We have very little time.
 lx-disposer-verb	Je me disposais à sortir quand tu as sonné.	I was about to go out when you rang.
 lx-dispositif-noun	Un dispositif coupe le gaz en cas de fuite.	A device cuts off the gas if there's a leak.
 lx-disposition-noun	J'aime la disposition des meubles dans ton salon.	I like the layout of the furniture in your living room.
-lx-disposition-noun	Un vélo est à la disposition des clients.	A bike is available to guests.
+lx-disposition-noun	Des vélos sont à la disposition des clients.	Bikes are available to guests.
 lx-disposition-noun	Le maire a pris des dispositions contre le bruit.	The mayor has taken measures against noise.
 lx-disproportionne-adj	Sa réaction était disproportionnée.	His reaction was disproportionate.
 lx-dispute-noun	Leur dispute n'a pas duré longtemps.	Their argument didn't last long.
@@ -6940,7 +6940,7 @@ lx-embellir-verb	Ces fleurs embellissent la rue.	These flowers make the street m
 lx-embetant-adj	Le train a une heure de retard, c'est embêtant.	The train is an hour late, which is annoying.
 lx-embetement-noun	Cette panne ne m'a causé que des embêtements.	This breakdown has caused me nothing but trouble.
 lx-embeter-verb	Arrête d'embêter ta sœur !	Stop annoying your sister!
-lx-embeter-verb	On s'embête ici, viens !	We're bored here. Come on!
+lx-embeter-verb	On s'embête ici, on y va ?	We're bored here. Shall we go?
 lx-emblematique-adj	La tour Eiffel est un monument emblématique.	The Eiffel Tower is an iconic monument.
 lx-embleme-noun	La fleur de lys est un emblème du Québec.	The fleur-de-lis is an emblem of Québec.
 lx-embobiner-verb	Embobine le fil sans le casser.	Wind the thread without breaking it.
@@ -7322,7 +7322,7 @@ lx-entrain-noun	Toute l'équipe s'est mise au travail avec entrain.	The whole te
 lx-entrainant-adj	C'est une chanson joyeuse et entraînante.	It's a cheerful, catchy song.
 lx-entrainement-noun	J'ai entraînement de foot le mardi.	I have football training on Tuesdays.
 lx-entrainer-verb	Il entraîne une équipe de football.	He coaches a football team.
-lx-entrainer-verb	Elle s'entraîne trois fois par semaine.	She trains three times a week.
+lx-entrainer-verb	Il s'entraîne pour le marathon.	He's training for the marathon.
 lx-entraineur-noun	L'entraîneur encourage ses joueuses.	The coach is encouraging his players.
 lx-entrant-adj	Le président entrant a prêté serment.	The incoming president has been sworn in.
 lx-entrant-noun	Les nouveaux entrants bousculent le marché.	The new entrants are shaking up the market.
@@ -8282,7 +8282,7 @@ lx-festivite-noun	Les festivités commencent à midi.	The festivities start at n
 lx-festoyer-verb	Les invités ont festoyé jusqu'à minuit.	The guests feasted until midnight.
 lx-fetard-noun	Les fêtards chantaient encore à l'aube.	The partygoers were still singing at dawn.
 lx-fete-noun	Je fais une fête chez moi ce soir !	I'm throwing a party at my place tonight!
-lx-fete-noun	Je passe les fêtes en famille.	I'm spending the holidays with my family.
+lx-fete-noun	Je passe les fêtes en famille.	I'm spending Christmas and New Year with my family.
 lx-fetiche-noun	Cette vieille pièce est mon fétiche.	This old coin is my lucky charm.
 lx-fetichiste-adj	Il porte un regard fétichiste sur ses vieux disques.	He looks at his old records in a fetishistic way.
 lx-fetide-adj	Une odeur fétide montait de la cave.	A foul smell was coming up from the cellar.
@@ -9024,7 +9024,7 @@ lx-garde-fou-noun	Ne te penche pas par-dessus le garde-fou !	Don't lean over the
 lx-garde-manger-noun	Il reste des conserves dans le garde-manger.	There are some tins left in the pantry.
 lx-garde-meuble-noun	Nos meubles sont dans un garde-meuble.	Our furniture is in a storage warehouse.
 lx-garde-noun	Les gardes ferment les portes la nuit.	The guards close the doors at night.
-lx-garde-noun	Le père a la garde des enfants le week-end.	The father has custody of the children at weekends.
+lx-garde-noun	Le père a la garde des enfants en été.	The father has custody of the children in the summer.
 lx-garde-robe-noun	Elle a changé toute sa garde-robe.	She has changed her whole wardrobe.
 lx-gardenia-noun	Le parfum du gardénia remplit la véranda.	The scent of the gardenia fills the veranda.
 lx-garder-verb	Tu peux garder le livre.	You can keep the book.
@@ -9058,7 +9058,7 @@ lx-gastronomique-adj	Nous avons fait un repas gastronomique.	We had a gourmet me
 lx-gate-adj	Leur fils unique est un enfant gâté.	Their only son is a spoilt child.
 lx-gateau-noun	C'est un gâteau aux pommes.	It's an apple cake.
 lx-gater-verb	Mes grands-parents nous gâtent beaucoup trop.	My grandparents spoil us far too much.
-lx-gater-verb	Le lait se gâte vite quand il fait chaud.	Milk goes off quickly when it's hot.
+lx-gater-verb	Le poisson se gâte vite quand il fait chaud.	Fish goes off quickly when it's hot.
 lx-gaterie-noun	Mamie nous donne toujours une petite gâterie.	Granny always gives us a little treat.
 lx-gateux-adj	Je ne suis pas encore gâteux !	I'm not senile yet!
 lx-gauche-adj	Il écrit de la main gauche.	He writes with his left hand.
@@ -9639,7 +9639,7 @@ lx-habitue-noun	Les habitués du café ont chacun leur table.	The café's regula
 lx-habituel-adj	Elle s'est assise à sa place habituelle.	She sat down in her usual place.
 lx-habituellement-adv	Habituellement, le bus arrive à l'heure.	Usually, the bus arrives on time.
 lx-habituer-verb	Je me suis habitué au froid.	I've got used to the cold.
-lx-habituer-verb	Il faut habituer le chat au panier.	You have to get the cat used to the basket.
+lx-habituer-verb	Il faut habituer le chat à son panier.	You have to get the cat used to its basket.
 lx-hache-noun	Il coupe son bois à la hache.	He chops his wood with an axe.
 lx-hacher-verb	Hachez finement l'oignon.	Finely chop the onion.
 lx-hacher-verb	Il faut 500 grammes de bœuf haché.	You need 500 grams of minced beef.
@@ -9732,9 +9732,9 @@ lx-hater-verb	Le soleil a hâté la fonte des neiges.	The sun hastened the melti
 lx-hatif-adj	Ne tirez pas de conclusions hâtives.	Don't draw hasty conclusions.
 lx-hativement-adv	Elle a hâtivement griffonné un mot.	She hastily scribbled a note.
 lx-hausse-noun	La hausse des températures fait fondre la glace.	The rise in temperatures is melting the ice.
-lx-hausse-noun	Les prix sont encore en hausse.	Prices are going up again.
+lx-hausse-noun	Les prix sont en hausse.	Prices are going up.
 lx-haut-adj	Cette montagne est très haute.	This mountain is very high.
-lx-haut-adj	Lisez le texte à voix haute.	Read the text aloud.
+lx-haut-adj	Mon fils lit une histoire à voix haute.	My son is reading a story aloud.
 lx-haut-adv	Il saute très haut.	He jumps very high.
 lx-haut-de-forme-noun	Le magicien sort un lapin de son haut-de-forme.	The magician pulls a rabbit out of his top hat.
 lx-haut-noun	L'église est en haut de la colline.	The church is at the top of the hill.
@@ -11239,7 +11239,7 @@ lx-julien-adj	Le calendrier julien a précédé le nôtre.	The Julian calendar c
 lx-jumeau-noun	Elle attend des jumeaux.	She's expecting twins.
 lx-jumeler-verb	Notre ville est jumelée avec un port anglais.	Our town is twinned with an English port.
 lx-jumelle-noun	Sa jumelle vit en Australie.	Her twin sister lives in Australia.
-lx-jumelle-noun	On voit les oiseaux avec des jumelles.	You can see the birds with binoculars.
+lx-jumelle-noun	On voit mieux les oiseaux avec des jumelles.	You can see the birds better with binoculars.
 lx-jument-noun	La jument galope dans le champ.	The mare is galloping in the field.
 lx-jumping-noun	Elle a gagné une épreuve de jumping.	She won a show jumping event.
 lx-jungle-noun	Des centaines de singes vivent dans cette jungle.	Hundreds of monkeys live in this jungle.
@@ -12160,11 +12160,11 @@ lx-manouche-noun	Les Manouches ont inventé un style de jazz.	The Manouche inven
 lx-manquant-adj	J'ai enfin retrouvé la pièce manquante du jeu.	I've finally found the missing piece of the game.
 lx-manque-adj	C'est une occasion manquée.	It's a missed opportunity.
 lx-manque-noun	C'est un manque de respect.	It's a lack of respect.
-lx-manque-noun	Le fumeur est en manque depuis hier.	The smoker has been in withdrawal since yesterday.
+lx-manque-noun	Il a arrêté de fumer hier et il est déjà en manque.	He stopped smoking yesterday and he's already in withdrawal.
 lx-manquement-noun	Tout manquement au règlement sera puni.	Any breach of the rules will be punished.
 lx-manquer-verb	J'ai manqué le bus.	I missed the bus.
 lx-manquer-verb	Tu me manques.	I miss you.
-lx-manquer-verb	Cette soupe manque de sel.	This soup lacks salt.
+lx-manquer-verb	Ce plat manque de goût.	This dish lacks flavour.
 lx-mante-noun	Une mante religieuse attendait sur une feuille.	A praying mantis was waiting on a leaf.
 lx-manteau-noun	Il fait froid, prends ton manteau.	It's cold, take your coat.
 lx-mantra-noun	Elle répète le même mantra chaque matin.	She repeats the same mantra every morning.
@@ -12220,7 +12220,7 @@ lx-mariage-noun	On est invités à un mariage.	We're invited to a wedding.
 lx-mariage-noun	Ils fêtent vingt ans de mariage.	They're celebrating twenty years of marriage.
 lx-marie-adj	Ils sont mariés depuis dix ans.	They've been married for ten years.
 lx-marie-noun	Le marié est très élégant.	The groom is very elegant.
-lx-marie-noun	Vive les mariés !	Long live the bride and groom!
+lx-marie-noun	Les mariés ont dansé toute la nuit.	The bride and groom danced all night.
 lx-marier-verb	Ils se marient en juin.	They're getting married in June.
 lx-marier-verb	C'est le maire qui les a mariés.	The mayor married them.
 lx-marieur-noun	Ma tante joue les marieuses à chaque fête de famille.	My aunt plays matchmaker at every family party.
@@ -13567,7 +13567,7 @@ lx-occupe-adj	Je suis très occupé cette semaine.	I'm very busy this week.
 lx-occupe-adj	La place est occupée.	The seat is taken.
 lx-occuper-verb	Je m'occupe des enfants.	I'm taking care of the children.
 lx-occuper-verb	Le lit occupe toute la chambre.	The bed takes up the whole room.
-lx-occuper-verb	Les enfants s'occupent avec un puzzle.	The children are keeping busy with a jigsaw.
+lx-occuper-verb	Les enfants s'occupent avec des jeux.	The children are keeping busy with games.
 lx-occurrence-noun	Je compte trois occurrences de ce mot.	I count three occurrences of this word.
 lx-ocean-noun	Ils ont traversé l'océan en bateau.	They crossed the ocean by boat.
 lx-oceanique-adj	La Bretagne a un climat océanique.	Brittany has an oceanic climate.
@@ -13609,7 +13609,7 @@ lx-offrant-noun	Le tableau ira au plus offrant.	The painting will go to the high
 lx-offre-noun	Merci, c'est une offre généreuse.	Thank you, that's a generous offer.
 lx-offrir-verb	Chaque Noël, je lui offre un livre.	I give him a book every Christmas.
 lx-offrir-verb	On m'a offert un travail à Lyon.	I was offered a job in Lyon.
-lx-offrir-verb	Elle s'est offert un bon restaurant.	She treated herself to a good restaurant.
+lx-offrir-verb	Elle s'est offert un beau voyage.	She treated herself to a lovely trip.
 lx-offshore-adj	Les éoliennes offshore produisent beaucoup d'électricité.	Offshore wind turbines produce a lot of electricity.
 lx-offusquer-verb	Ses mots crus ont offusqué ma tante.	His crude words offended my aunt.
 lx-ogive-noun	Ce missile peut porter une ogive nucléaire.	This missile can carry a nuclear warhead.
@@ -14267,7 +14267,7 @@ lx-patriote-noun	Ces patriotes ont combattu pour l'indépendance.	These patriots
 lx-patriotique-adj	La foule a chanté un air patriotique.	The crowd sang a patriotic tune.
 lx-patriotisme-noun	Le patriotisme peut prendre plusieurs formes.	Patriotism can take several forms.
 lx-patron-noun	Mon patron est très sympa.	My boss is very nice.
-lx-patron-noun	J'ai cousu cette robe avec un patron.	I made this dress from a pattern.
+lx-patron-noun	J'ai cousu cette robe à partir d'un patron.	I made this dress from a pattern.
 lx-patronage-noun	L'exposition a reçu le patronage de l'ambassade.	The exhibition received the patronage of the embassy.
 lx-patronner-verb	Le ministère de la Culture patronne cette exposition.	The Ministry of Culture is sponsoring this exhibition.
 lx-patronyme-noun	Son patronyme est d'origine italienne.	His surname is of Italian origin.
@@ -14972,7 +14972,7 @@ lx-plumer-verb	Elle a plumé le canard avant de le cuire.	She plucked the duck b
 lx-pluriel-noun	Mettez ce mot au pluriel.	Put this word in the plural.
 lx-plus-adv	Elle est plus belle que sa cousine.	She is more beautiful than her cousin.
 lx-plus-adv	Je n'ai plus faim.	I'm not hungry any more.
-lx-plus-adv	C'est le plus beau village de la région.	It's the most beautiful village in the area.
+lx-plus-adv	C'est le livre le plus important de ma vie.	It's the most important book of my life.
 lx-plus-noun	Pour ce poste, parler espagnol est un plus.	For this job, speaking Spanish is an advantage.
 lx-plus-value-noun	La vente de la maison lui a rapporté une plus-value.	The sale of the house brought him a capital gain.
 lx-plutonium-noun	Le plutonium est un métal radioactif.	Plutonium is a radioactive metal.
@@ -15290,7 +15290,7 @@ lx-pousse-noun	Les premières pousses sortent déjà de terre.	The first shoots 
 lx-pousse-pousse-noun	Un pousse-pousse nous a conduits au marché.	A rickshaw took us to the market.
 lx-poussee-noun	D'une poussée, il a ouvert la porte.	With one push, he opened the door.
 lx-pousser-verb	Poussez la porte.	Push the door.
-lx-pousser-verb	Pousse-toi, la police s'en vient !	Clear off, the police are coming!	qc
+lx-pousser-verb	Il s'est poussé avant l'arrivée de la police.	He cleared off before the police arrived.	qc
 lx-poussette-noun	Le bébé s'est endormi dans la poussette.	The baby fell asleep in the pushchair.
 lx-poussiere-noun	Il y a de la poussière partout.	There's dust everywhere.
 lx-poussiereux-adj	Nos vieux jouets dorment dans un grenier poussiéreux.	Our old toys are sitting in a dusty attic.
@@ -15523,7 +15523,7 @@ lx-principal-noun	Le principal, c'est que personne ne soit blessé.	The main thi
 lx-principalement-adv	Ce village vit principalement du tourisme.	This village lives mainly off tourism.
 lx-principaute-noun	Cette petite principauté attire les touristes.	This little principality attracts tourists.
 lx-principe-noun	C'est une question de principe.	It's a matter of principle.
-lx-principe-noun	En principe, le magasin ouvre à neuf heures.	In principle, the shop opens at nine.
+lx-principe-noun	En principe, le magasin ouvre à neuf heures.	As a rule, the shop opens at nine.
 lx-printanier-adj	Il fait un temps printanier depuis dimanche.	We've had springlike weather since Sunday.
 lx-prion-noun	Les prions sont des protéines anormales.	Prions are abnormal proteins.
 lx-prioritaire-adj	Les urgences sont prioritaires.	Emergencies have priority.
@@ -15961,7 +15961,7 @@ lx-quinte-noun	Une quinte de toux l'a interrompu en plein discours.	A coughing f
 lx-quintessence-noun	Ce plat est la quintessence de la cuisine italienne.	This dish is the quintessence of Italian cooking.
 lx-quinzaine-noun	Donnez-m'en une quinzaine.	Give me about fifteen of them.
 lx-quinzaine-noun	Nous étions une quinzaine.	There were about fifteen of us.
-lx-quinzaine-noun	Je pars dans une quinzaine de jours.	I'm leaving in two weeks.
+lx-quinzaine-noun	Je pars dans une quinzaine de jours.	I'm leaving in about two weeks.
 lx-quiproquo-noun	La pièce repose sur un énorme quiproquo.	The play is based on a huge misunderstanding.
 lx-quitte-adj	Je paie le café, comme ça on est quittes.	I'll pay for the coffee, that way we're quits.
 lx-quitter-verb	Elle a quitté son travail.	She has left her job.
@@ -15970,7 +15970,7 @@ lx-quorum-noun	Sans quorum, l'assemblée ne peut pas voter.	Without a quorum, th
 lx-quota-noun	Les pêcheurs doivent respecter des quotas.	Fishermen have to comply with quotas.
 lx-quotidien-adj	Il me parle de sa vie quotidienne.	He tells me about his daily life.
 lx-quotidien-noun	Ce blog raconte son quotidien à la ferme.	This blog describes her daily life on the farm.
-lx-quotidien-noun	Mon père lit un quotidien au petit-déjeuner.	My father reads a daily newspaper at breakfast.
+lx-quotidien-noun	Mon père lit un quotidien tous les matins.	My father reads a daily newspaper every morning.
 lx-quotidiennement-adv	Ce médicament se prend quotidiennement.	This medicine is taken daily.
 lx-quotient-noun	Le quotient de douze par quatre est trois.	The quotient of twelve divided by four is three.
 lx-rab-noun	Je peux avoir du rab ?	Can I have seconds?
@@ -16058,7 +16058,7 @@ lx-rafistoler-verb	J'ai rafistolé la chaise avec un bout de ficelle.	I patched 
 lx-rafle-noun	La police a arrêté dix personnes pendant la rafle.	The police arrested ten people during the raid.
 lx-rafler-verb	Le film a raflé tous les prix.	The film scooped all the prizes.
 lx-rafraichir-verb	Une limonade bien fraîche va te rafraîchir.	A nice cold lemonade will refresh you.
-lx-rafraichir-verb	Je vais me rafraîchir avant le dîner.	I'm going to freshen up before dinner.
+lx-rafraichir-verb	Je vais me rafraîchir avant de sortir.	I'm going to freshen up before going out.
 lx-rafraichissant-adj	Rien de plus rafraîchissant qu'un thé glacé !	There's nothing more refreshing than an iced tea!
 lx-rafraichissement-noun	Des rafraîchissements seront servis après le concert.	Refreshments will be served after the concert.
 lx-rafting-noun	On a fait du rafting dans les gorges.	We went rafting in the gorge.
@@ -16191,7 +16191,7 @@ lx-rarement-adv	Nous mangeons rarement au restaurant.	We rarely eat out.
 lx-rarete-noun	La rareté de ce timbre explique son prix.	The rarity of this stamp explains its price.
 lx-rarissime-adj	Ce papillon est devenu rarissime.	This butterfly has become extremely rare.
 lx-ras-adj	Mon père a les cheveux ras depuis l'armée.	My father has had close-cropped hair since the army.
-lx-ras-adj	L'hirondelle vole au ras de l'eau.	The swallow flies level with the water.
+lx-ras-adj	Les rideaux tombent au ras du sol.	The curtains hang level with the floor.
 lx-ras-le-bol-noun	Les infirmières expriment leur ras-le-bol.	The nurses are voicing their exasperation.
 lx-rasade-noun	Le vieux pêcheur avala une rasade de rhum.	The old fisherman took a good swig of rum.
 lx-rasage-noun	Il met une crème après le rasage.	He puts cream on after shaving.
@@ -16209,7 +16209,7 @@ lx-ratage-noun	Mon premier soufflé a été un ratage complet.	My first soufflé
 lx-ratatine-adj	Il ne restait que quelques pommes ratatinées dans le panier.	There were only a few shrivelled apples left in the basket.
 lx-ratatiner-verb	La chaleur a ratatiné les feuilles.	The heat has shrivelled the leaves.
 lx-rate-adj	C'est encore une occasion ratée.	It's another missed opportunity.
-lx-rate-adj	Il se prend pour un raté.	He thinks he's a failure.
+lx-rate-adj	Il a l'impression d'être un raté.	He feels like a failure.
 lx-rate-noun	La rate se trouve près de l'estomac.	The spleen is located near the stomach.
 lx-rateau-noun	Ramasse les feuilles avec le râteau.	Gather up the leaves with the rake.
 lx-ratelier-noun	Le fermier remplit le râtelier de foin.	The farmer fills the rack with hay.
@@ -16647,7 +16647,7 @@ lx-rejeton-noun	Ma cousine est venue avec ses trois rejetons.	My cousin came wit
 lx-rejoindre-verb	Je vous rejoins au café.	I'll join you at the café.
 lx-rejouer-verb	Le match sera rejoué samedi prochain.	The match will be replayed next Saturday.
 lx-rejouir-verb	Cette bonne nouvelle nous réjouit.	This good news delights us.
-lx-rejouir-verb	Je me réjouis de vous voir.	I'm delighted to see you.
+lx-rejouir-verb	Je me réjouis de ton succès.	I'm delighted at your success.
 lx-rejouissance-noun	Ce mariage a été l'occasion d'une grande réjouissance.	That wedding was an occasion for great rejoicing.
 lx-rejouissant-adj	C'est une nouvelle réjouissante pour nous tous.	It's heartening news for us all.
 lx-rejuger-verb	La cour a décidé de rejuger l'affaire.	The court decided to retry the case.
@@ -16812,7 +16812,7 @@ lx-renouvellement-noun	Le renouvellement de mon passeport prend trois semaines.	
 lx-renovation-noun	La rénovation de la gare est terminée.	The renovation of the station is finished.
 lx-renover-verb	Ils rénovent une vieille maison à la campagne.	They're renovating an old house in the country.
 lx-renseignement-noun	Je voudrais un renseignement, s'il vous plaît.	I'd like a piece of information, please.
-lx-renseignement-noun	Son grand-père travaillait dans le renseignement.	Their grandfather worked in intelligence.
+lx-renseignement-noun	Son grand-père travaillait dans le renseignement.	Her grandfather worked in intelligence.
 lx-renseigner-verb	Une employée nous a renseignés sur les horaires.	An employee informed us about the timetable.
 lx-renseigner-verb	Renseigne-toi sur les prix.	Find out about the prices.
 lx-rentabiliser-verb	Il faudra trois ans pour rentabiliser la machine.	It will take three years to make the machine profitable.
@@ -16983,7 +16983,7 @@ lx-resonateur-noun	La caisse de la guitare sert de résonateur.	The body of the 
 lx-resonner-verb	Nos pas résonnaient dans l'église vide.	Our footsteps resounded in the empty church.
 lx-resorber-verb	Le pays cherche à résorber son déficit.	The country is trying to reduce its deficit.
 lx-resoudre-verb	On a résolu le problème.	We've solved the problem.
-lx-resoudre-verb	Elle s'est résolue à vendre la maison.	She brought herself to sell the house.
+lx-resoudre-verb	Elle s'est enfin résolue à vendre la maison.	She finally brought herself to sell the house.
 lx-respect-noun	Il parle à ses parents avec respect.	He speaks to his parents with respect.
 lx-respectabilite-noun	Il tient beaucoup à sa respectabilité.	He cares a great deal about his respectability.
 lx-respectable-adj	Son grand-père était un commerçant respectable.	His grandfather was a respectable shopkeeper.
@@ -17056,7 +17056,7 @@ lx-retablissement-noun	Son rétablissement a pris six mois.	Her recovery took si
 lx-retamer-verb	Ces longues journées vont le rétamer.	These long days are going to wear him out.
 lx-retaper-verb	Ils ont retapé une vieille ferme.	They did up an old farmhouse.
 lx-retard-noun	Le train a dix minutes de retard.	The train is ten minutes late.
-lx-retard-noun	Je suis en retard, désolé !	I'm late, sorry!
+lx-retard-noun	Mon père est toujours en retard.	My father is always late.
 lx-retardataire-noun	Les retardataires attendront l'entracte.	Latecomers will have to wait until the break.
 lx-retardateur-noun	Règle le retardateur et viens vite sur la photo !	Set the self-timer and come and get in the photo, quick!
 lx-retarder-verb	La neige a retardé le train.	The snow delayed the train.
@@ -17265,7 +17265,7 @@ lx-risque-noun	Il n'y a aucun risque.	There's no risk.
 lx-risque-noun	Je n'aime pas trop prendre des risques.	I don't like taking risks that much.
 lx-risquer-verb	J'ai risqué ma vie pour toi.	I risked my life for you.
 lx-risquer-verb	Ils risquent une peine de prison.	They could face a prison sentence.
-lx-risquer-verb	Dépêche-toi, on risque de rater le train.	Hurry up, we're likely to miss the train.
+lx-risquer-verb	Prends un manteau, tu risques d'avoir froid.	Take a coat, you're likely to be cold.
 lx-ristourne-noun	Avec ta carte de fidélité, tu as droit à une ristourne.	With your loyalty card, you're entitled to a discount.
 lx-rite-noun	Ce rite marque le passage à l'âge adulte.	This rite marks the passage into adulthood.
 lx-rituel-noun	Le café du matin est un rituel pour moi.	Morning coffee is a ritual for me.
@@ -17527,7 +17527,7 @@ lx-saki-noun	Le saki est un singe à longue queue touffue.	The saki is a monkey 
 lx-salace-adj	Il raconte des blagues salaces.	He tells salacious jokes.
 lx-salade-noun	Je vais prendre une salade verte.	I'll have a green salad.
 lx-salade-noun	Tu veux de la salade ?	Would you like some salad?
-lx-salade-noun	Arrête de me raconter des salades !	Stop telling me tall stories!
+lx-salade-noun	Ne l'écoute pas, il raconte des salades.	Don't listen to him, he's telling tall stories.
 lx-saladier-noun	Mélangez les œufs et le sucre dans un saladier.	Mix the eggs and sugar in a mixing bowl.
 lx-salaire-noun	Son salaire est assez bas.	His salary is quite low.
 lx-salamandre-noun	Une salamandre se cachait sous les feuilles mortes.	A salamander was hiding under the dead leaves.
@@ -18093,7 +18093,7 @@ lx-singularite-noun	La singularité de sa voix plaît au public.	Audiences like 
 lx-singulier-adj	C'est un homme singulier, toujours habillé en vert.	He's a peculiar man, always dressed in green.
 lx-singulierement-adv	Il fait singulièrement froid pour un mois de mai.	It's particularly cold for May.
 lx-sinistre-adj	Cette vieille maison a un air sinistre.	That old house has a sinister look.
-lx-sinistre-adj	L'assurance rembourse les victimes du sinistre.	The insurance pays back the victims of the disaster.
+lx-sinistre-adj	L'assurance a indemnisé les victimes du sinistre.	The insurance company compensated the victims of the disaster.
 lx-sinueux-adj	Un chemin sinueux descend vers la mer.	A winding path goes down to the sea.
 lx-sinus-noun	J'ai les sinus bouchés depuis hier.	My sinuses have been blocked since yesterday.
 lx-sinusite-noun	Elle a mal à la tête à cause d'une sinusite.	She has a headache because of sinusitis.
@@ -18400,7 +18400,7 @@ lx-souscription-noun	La souscription est ouverte jusqu'à la fin du mois.	The su
 lx-souscrire-verb	J'ai souscrit une assurance pour le voyage.	I took out insurance for the trip.
 lx-soustraction-noun	Les élèves apprennent la soustraction.	The pupils are learning subtraction.
 lx-soustraire-verb	Soustrayez douze de ce nombre.	Subtract twelve from this number.
-lx-soustraire-verb	Il cherche à se soustraire à ses obligations.	He's trying to escape from his obligations.
+lx-soustraire-verb	Il cherche à se soustraire à ses obligations.	He's trying to evade his obligations.
 lx-soutane-noun	Le curé portait encore la soutane.	The priest still wore a cassock.
 lx-soute-noun	Les valises voyagent dans la soute.	The suitcases travel in the hold.
 lx-souteneur-noun	Le souteneur a été arrêté à l'aube.	The pimp was arrested at dawn.
@@ -18687,7 +18687,7 @@ lx-sucre-noun	Je prends du sucre dans mon café.	I take sugar in my coffee.
 lx-sucre-noun	On mange de la tire pendant les sucres.	We eat maple taffy during the sugaring-off season.	qc
 lx-sucrer-verb	Inutile de sucrer ces fraises, elles sont parfaites.	There's no need to sugar these strawberries, they're perfect.
 lx-sucrerie-noun	Trop de sucreries abîment les dents.	Too many sweets damage your teeth.
-lx-sucrerie-noun	L'ancienne sucrerie est devenue un musée.	The old sugar refinery has become a museum.
+lx-sucrerie-noun	L'ancienne sucrerie est devenue un musée.	The former sugar refinery has become a museum.
 lx-sucrerie-noun	On va à la sucrerie au printemps.	We go to the maple sugar house in spring.	qc
 lx-sucrette-noun	Elle met une sucrette dans son café.	She puts a sweetener in her coffee.
 lx-sud-africain-adj	Ma cousine est sud-africaine.	My cousin is South African.
@@ -19491,7 +19491,7 @@ lx-torchon-noun	Ramasse ça avec le torchon.	Wipe that up with the rag.	qc
 lx-tord-boyaux-noun	Ce tord-boyaux me brûle la gorge.	This rotgut is burning my throat.
 lx-tordant-adj	Son imitation du chat est tordante.	His cat impression is hilarious.
 lx-tordre-verb	Je me suis tordu la cheville.	I twisted my ankle.
-lx-tordre-verb	On se tordait de rire.	We were writhing with laughter.
+lx-tordre-verb	Il se tordait de douleur.	He was writhing in pain.
 lx-tordu-adj	Ce clou est tordu, prends-en un autre.	This nail is bent, take another one.
 lx-toreador-noun	Le toréador salue le public.	The toreador salutes the audience.
 lx-torero-noun	Le torero salue la foule.	The bullfighter greets the crowd.
@@ -19644,7 +19644,7 @@ lx-tranche-noun	Je voudrais deux tranches de jambon.	I'd like two slices of ham.
 lx-tranche-noun	Tu veux une tranche de pain ?	Do you want a slice of bread?
 lx-tranchee-noun	Les soldats dormaient dans la tranchée.	The soldiers slept in the trench.
 lx-trancher-verb	Tranchez finement le saucisson.	Slice the cured sausage thinly.
-lx-trancher-verb	Son pull jaune tranche sur le mur gris.	His yellow jumper stands out against the grey wall.
+lx-trancher-verb	Son chapeau jaune tranche sur le mur gris.	His yellow hat stands out against the grey wall.
 lx-tranquille-adj	C'est un quartier tranquille.	It's a quiet neighbourhood.
 lx-tranquillement-adv	Nous avons mangé tranquillement sur la terrasse.	We ate peacefully on the terrace.
 lx-tranquillisant-noun	Le vétérinaire a donné un tranquillisant au tigre.	The vet gave the tiger a tranquilliser.
@@ -20353,7 +20353,7 @@ lx-vietnamien-adj	Ma cousine est vietnamienne.	My cousin is Vietnamese.
 lx-vieux-adj	Une vieille dame habite en face.	An old lady lives opposite.
 lx-vieux-adj	C'est un vieux chien très calme.	He's a very calm old dog.
 lx-vieux-noun	Un vieux du village m'a raconté cette histoire.	An old man from the village told me this story.
-lx-vieux-noun	Les vieux jouent aux cartes sur la place.	The old people play cards on the square.
+lx-vieux-noun	Les vieux jouent aux cartes sur la place.	The old people play cards in the square.
 lx-vif-adj	C'est un enfant très vif.	He's a very lively child.
 lx-vigie-noun	La vigie a crié « Terre ! »	The lookout shouted, "Land ahoy!"
 lx-vigilance-noun	Grâce à la vigilance d'un voisin, le voleur a été arrêté.	Thanks to a neighbour's vigilance, the thief was arrested.
@@ -20543,7 +20543,7 @@ lx-vortex-noun	L'eau forme un vortex au-dessus du trou.	The water forms a vortex
 lx-votant-noun	Les votants font la queue devant la mairie.	Voters are queuing outside the town hall.
 lx-vote-noun	Le vote aura lieu dimanche.	The vote will take place on Sunday.
 lx-vouer-verb	Il a voué sa vie à la musique.	He devoted his life to music.
-lx-vouer-verb	Ce projet est voué à l'échec.	This project is doomed to failure.
+lx-vouer-verb	Ce vieux métier est voué à disparaître.	This old trade is doomed to disappear.
 lx-vouloir-verb	Tu veux un café ?	Do you want a coffee?
 lx-vouloir-verb	Je veux voir le soleil.	I want to see the sun.
 lx-voute-noun	La voûte de l'église est décorée d'étoiles.	The vault of the church is decorated with stars.

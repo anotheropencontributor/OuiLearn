@@ -399,8 +399,8 @@
      "en": "I'm not hungry any more."
     },
     {
-     "fr": "C'est le plus beau village de la région.",
-     "en": "It's the most beautiful village in the area."
+     "fr": "C'est le livre le plus important de ma vie.",
+     "en": "It's the most important book of my life."
     }
    ],
    "tags": [
@@ -4962,8 +4962,8 @@
      "en": "The bed takes up the whole room."
     },
     {
-     "fr": "Les enfants s'occupent avec un puzzle.",
-     "en": "The children are keeping busy with a jigsaw."
+     "fr": "Les enfants s'occupent avec des jeux.",
+     "en": "The children are keeping busy with games."
     }
    ],
    "tags": [
@@ -7473,8 +7473,8 @@
      "en": "I miss you."
     },
     {
-     "fr": "Cette soupe manque de sel.",
-     "en": "This soup lacks salt."
+     "fr": "Ce plat manque de goût.",
+     "en": "This dish lacks flavour."
     }
    ],
    "synonyms": [
@@ -9903,7 +9903,7 @@
     },
     {
      "fr": "Je passe les fêtes en famille.",
-     "en": "I'm spending the holidays with my family."
+     "en": "I'm spending Christmas and New Year with my family."
     }
    ],
    "synonyms": [
@@ -11694,8 +11694,8 @@
      "en": "I was offered a job in Lyon."
     },
     {
-     "fr": "Elle s'est offert un bon restaurant.",
-     "en": "She treated herself to a good restaurant."
+     "fr": "Elle s'est offert un beau voyage.",
+     "en": "She treated herself to a lovely trip."
     }
    ],
    "tags": [
@@ -14341,8 +14341,8 @@
      "en": "The train is ten minutes late."
     },
     {
-     "fr": "Je suis en retard, désolé !",
-     "en": "I'm late, sorry!"
+     "fr": "Mon père est toujours en retard.",
+     "en": "My father is always late."
     }
    ]
   },
@@ -14585,7 +14585,7 @@
      "en": "My boss is very nice."
     },
     {
-     "fr": "J'ai cousu cette robe avec un patron.",
+     "fr": "J'ai cousu cette robe à partir d'un patron.",
      "en": "I made this dress from a pattern."
     }
    ],
@@ -15711,8 +15711,8 @@
      "en": "Push the door."
     },
     {
-     "fr": "Pousse-toi, la police s'en vient !",
-     "en": "Clear off, the police are coming!",
+     "fr": "Il s'est poussé avant l'arrivée de la police.",
+     "en": "He cleared off before the police arrived.",
      "region": "qc"
     }
    ],
@@ -16097,8 +16097,8 @@
      "en": "The guards close the doors at night."
     },
     {
-     "fr": "Le père a la garde des enfants le week-end.",
-     "en": "The father has custody of the children at weekends."
+     "fr": "Le père a la garde des enfants en été.",
+     "en": "The father has custody of the children in the summer."
     }
    ],
    "accept": [
@@ -18204,7 +18204,7 @@
     },
     {
      "fr": "Les vieux jouent aux cartes sur la place.",
-     "en": "The old people play cards on the square."
+     "en": "The old people play cards in the square."
     }
    ],
    "tags": [
@@ -18515,8 +18515,8 @@
      "en": "They could face a prison sentence."
     },
     {
-     "fr": "Dépêche-toi, on risque de rater le train.",
-     "en": "Hurry up, we're likely to miss the train."
+     "fr": "Prends un manteau, tu risques d'avoir froid.",
+     "en": "Take a coat, you're likely to be cold."
     }
    ],
    "synonyms": [
@@ -19004,8 +19004,8 @@
      "en": "It's a wooden table."
     },
     {
-     "fr": "Le cerf perd ses bois chaque hiver.",
-     "en": "The stag loses its antlers every winter."
+     "fr": "Le cerf perd ses bois chaque année.",
+     "en": "The stag loses its antlers every year."
     }
    ]
   },
@@ -26838,8 +26838,8 @@
      "en": "This mountain is very high."
     },
     {
-     "fr": "Lisez le texte à voix haute.",
-     "en": "Read the text aloud."
+     "fr": "Mon fils lit une histoire à voix haute.",
+     "en": "My son is reading a story aloud."
     }
    ],
    "accept": [
@@ -29969,8 +29969,8 @@
      "en": "He coaches a football team."
     },
     {
-     "fr": "Elle s'entraîne trois fois par semaine.",
-     "en": "She trains three times a week."
+     "fr": "Il s'entraîne pour le marathon.",
+     "en": "He's training for the marathon."
     }
    ],
    "tags": [
@@ -31904,8 +31904,8 @@
      "en": "We've solved the problem."
     },
     {
-     "fr": "Elle s'est résolue à vendre la maison.",
-     "en": "She brought herself to sell the house."
+     "fr": "Elle s'est enfin résolue à vendre la maison.",
+     "en": "She finally brought herself to sell the house."
     }
    ],
    "tags": [
@@ -35851,8 +35851,8 @@
      "en": "The teacher is granting us two more days."
     },
     {
-     "fr": "L'adjectif s'accorde avec le nom.",
-     "en": "The adjective agrees with the noun."
+     "fr": "Le verbe s'accorde avec le sujet.",
+     "en": "The verb agrees with the subject."
     }
    ],
    "accept": [
@@ -46263,8 +46263,8 @@
      "en": "I've got used to the cold."
     },
     {
-     "fr": "Il faut habituer le chat au panier.",
-     "en": "You have to get the cat used to the basket."
+     "fr": "Il faut habituer le chat à son panier.",
+     "en": "You have to get the cat used to its basket."
     }
    ],
    "tags": [
@@ -46323,8 +46323,8 @@
      "en": "The dog is digging a hole in the garden."
     },
     {
-     "fr": "Avec la fatigue, ses joues se sont creusées.",
-     "en": "With tiredness, his cheeks grew hollow."
+     "fr": "Pendant sa maladie, ses joues se sont creusées.",
+     "en": "His cheeks grew hollow during his illness."
     }
    ]
   },
@@ -47363,8 +47363,8 @@
      "en": "The groom is very elegant."
     },
     {
-     "fr": "Vive les mariés !",
-     "en": "Long live the bride and groom!"
+     "fr": "Les mariés ont dansé toute la nuit.",
+     "en": "The bride and groom danced all night."
     }
    ],
    "accept": [
@@ -47673,8 +47673,8 @@
      "en": "Stop annoying your sister!"
     },
     {
-     "fr": "On s'embête ici, viens !",
-     "en": "We're bored here. Come on!"
+     "fr": "On s'embête ici, on y va ?",
+     "en": "We're bored here. Shall we go?"
     }
    ],
    "accept": [
@@ -50466,8 +50466,8 @@
      "en": "He can't stand the heat."
     },
     {
-     "fr": "La chatte est en chaleur.",
-     "en": "The cat is on heat."
+     "fr": "La vache est en chaleur.",
+     "en": "The cow is on heat."
     }
    ],
    "tags": [
@@ -53496,8 +53496,8 @@
      "en": "It's a lack of respect."
     },
     {
-     "fr": "Le fumeur est en manque depuis hier.",
-     "en": "The smoker has been in withdrawal since yesterday."
+     "fr": "Il a arrêté de fumer hier et il est déjà en manque.",
+     "en": "He stopped smoking yesterday and he's already in withdrawal."
     }
    ],
    "tags": [
@@ -56782,8 +56782,8 @@
      "en": "I'll have strawberries with cream."
     },
     {
-     "fr": "Deux crèmes et un croissant, s'il vous plaît !",
-     "en": "Two coffees with cream and a croissant, please!",
+     "fr": "Un crème et un croissant, s'il vous plaît !",
+     "en": "A café crème and a croissant, please!",
      "region": "fr"
     }
    ]
@@ -58751,7 +58751,7 @@
     },
     {
      "fr": "En principe, le magasin ouvre à neuf heures.",
-     "en": "In principle, the shop opens at nine."
+     "en": "As a rule, the shop opens at nine."
     }
    ]
   },
@@ -59566,7 +59566,7 @@
     },
     {
      "fr": "Son grand-père travaillait dans le renseignement.",
-     "en": "Their grandfather worked in intelligence."
+     "en": "Her grandfather worked in intelligence."
     }
    ],
    "tags": [
@@ -62449,8 +62449,8 @@
      "en": "Would you like some salad?"
     },
     {
-     "fr": "Arrête de me raconter des salades !",
-     "en": "Stop telling me tall stories!"
+     "fr": "Ne l'écoute pas, il raconte des salades.",
+     "en": "Don't listen to him, he's telling tall stories."
     }
    ],
    "tags": [
@@ -65118,8 +65118,8 @@
      "en": "The injured player left the pitch."
     },
     {
-     "fr": "Il y a deux blessés dans l'accident.",
-     "en": "Two people were injured in the accident."
+     "fr": "L'accident a fait deux blessés.",
+     "en": "The accident left two people injured."
     }
    ],
    "accept": [
@@ -68727,7 +68727,7 @@
     },
     {
      "fr": "Sous des dehors froids, c'est une femme très gentille.",
-     "en": "Behind a cold outward show, she's a very kind woman."
+     "en": "Behind her cold appearance, she's a very kind woman."
     }
    ],
    "frontExample": true
@@ -69250,8 +69250,8 @@
      "en": "This old Bible belonged to my grandmother."
     },
     {
-     "fr": "La Bible a été traduite dans toutes les langues.",
-     "en": "The Bible has been translated into every language."
+     "fr": "La Bible existe dans des centaines de langues.",
+     "en": "The Bible exists in hundreds of languages."
     }
    ],
    "accept": [
@@ -76310,8 +76310,8 @@
      "en": "This good news delights us."
     },
     {
-     "fr": "Je me réjouis de vous voir.",
-     "en": "I'm delighted to see you."
+     "fr": "Je me réjouis de ton succès.",
+     "en": "I'm delighted at your success."
     }
    ],
    "accept": [
@@ -78505,8 +78505,8 @@
      "en": "I twisted my ankle."
     },
     {
-     "fr": "On se tordait de rire.",
-     "en": "We were writhing with laughter."
+     "fr": "Il se tordait de douleur.",
+     "en": "He was writhing in pain."
     }
    ],
    "tags": [
@@ -88733,8 +88733,8 @@
      "en": "I like the layout of the furniture in your living room."
     },
     {
-     "fr": "Un vélo est à la disposition des clients.",
-     "en": "A bike is available to guests."
+     "fr": "Des vélos sont à la disposition des clients.",
+     "en": "Bikes are available to guests."
     },
     {
      "fr": "Le maire a pris des dispositions contre le bruit.",
@@ -89764,8 +89764,8 @@
      "en": "The temple still has twelve columns."
     },
     {
-     "fr": "Elle a mal à la colonne vertébrale.",
-     "en": "Her spine hurts."
+     "fr": "Il a été opéré de la colonne vertébrale.",
+     "en": "He had an operation on his spine."
     }
    ]
   },
@@ -91185,8 +91185,8 @@
      "en": "Slice the cured sausage thinly."
     },
     {
-     "fr": "Son pull jaune tranche sur le mur gris.",
-     "en": "His yellow jumper stands out against the grey wall."
+     "fr": "Son chapeau jaune tranche sur le mur gris.",
+     "en": "His yellow hat stands out against the grey wall."
     }
    ],
    "accept": [
@@ -100337,8 +100337,8 @@
      "en": "The doctor asked me about my medical history."
     },
     {
-     "fr": "Dans cette phrase, « livre » est l'antécédent de « que ».",
-     "en": "In this sentence, \"livre\" is the antecedent of \"que\"."
+     "fr": "Dans « le livre que je lis », « livre » est l'antécédent de « que ».",
+     "en": "In \"le livre que je lis\", \"livre\" is the antecedent of \"que\"."
     }
    ]
   },
@@ -105799,8 +105799,8 @@
      "en": "Put the flour on the scales."
     },
     {
-     "fr": "Elle est née en octobre, elle est Balance.",
-     "en": "She was born in October, so she's a Libra."
+     "fr": "Elle est née début octobre, elle est Balance.",
+     "en": "She was born in early October, so she's a Libra."
     }
    ],
    "accept": [
@@ -110598,7 +110598,7 @@
     },
     {
      "fr": "Mon téléphone se décharge vite.",
-     "en": "My phone goes flat quickly."
+     "en": "My phone battery goes flat quickly."
     }
    ],
    "explicit": [
@@ -111507,8 +111507,8 @@
      "en": "A nice cold lemonade will refresh you."
     },
     {
-     "fr": "Je vais me rafraîchir avant le dîner.",
-     "en": "I'm going to freshen up before dinner."
+     "fr": "Je vais me rafraîchir avant de sortir.",
+     "en": "I'm going to freshen up before going out."
     }
    ]
   },
@@ -114274,7 +114274,7 @@
     },
     {
      "fr": "Ils ont fait un casse dans une bijouterie.",
-     "en": "They did a break-in at a jeweller's.",
+     "en": "They pulled off a heist at a jeweller's.",
      "region": "fr"
     }
    ]
@@ -114789,8 +114789,8 @@
      "en": "My grandparents spoil us far too much."
     },
     {
-     "fr": "Le lait se gâte vite quand il fait chaud.",
-     "en": "Milk goes off quickly when it's hot."
+     "fr": "Le poisson se gâte vite quand il fait chaud.",
+     "en": "Fish goes off quickly when it's hot."
     }
    ]
   },
@@ -118295,8 +118295,8 @@
      "en": "The cutlery is in the top drawer."
     },
     {
-     "fr": "Mets le couvert, on va manger.",
-     "en": "Lay a place setting for everyone, we're about to eat."
+     "fr": "Ajoute un couvert, Paul mange avec nous.",
+     "en": "Add a place setting, Paul is eating with us."
     }
    ],
    "accept": [
@@ -138010,7 +138010,7 @@
     },
     {
      "fr": "Mélange les œufs au batteur.",
-     "en": "Mix the eggs with a whisk."
+     "en": "Mix the eggs with an electric whisk."
     }
    ]
   },
@@ -140660,8 +140660,8 @@
      "en": "It's another missed opportunity."
     },
     {
-     "fr": "Il se prend pour un raté.",
-     "en": "He thinks he's a failure."
+     "fr": "Il a l'impression d'être un raté.",
+     "en": "He feels like a failure."
     }
    ],
    "accept": [
@@ -141197,8 +141197,8 @@
      "en": "That old house has a sinister look."
     },
     {
-     "fr": "L'assurance rembourse les victimes du sinistre.",
-     "en": "The insurance pays back the victims of the disaster."
+     "fr": "L'assurance a indemnisé les victimes du sinistre.",
+     "en": "The insurance company compensated the victims of the disaster."
     }
    ]
   },
@@ -147518,8 +147518,8 @@
      "en": "He devoted his life to music."
     },
     {
-     "fr": "Ce projet est voué à l'échec.",
-     "en": "This project is doomed to failure."
+     "fr": "Ce vieux métier est voué à disparaître.",
+     "en": "This old trade is doomed to disappear."
     }
    ]
   },
@@ -148084,8 +148084,8 @@
      "en": "My father has had close-cropped hair since the army."
     },
     {
-     "fr": "L'hirondelle vole au ras de l'eau.",
-     "en": "The swallow flies level with the water."
+     "fr": "Les rideaux tombent au ras du sol.",
+     "en": "The curtains hang level with the floor."
     }
    ]
   },
@@ -150081,8 +150081,8 @@
      "en": "The ticket inspector checks the tickets on the train."
     },
     {
-     "fr": "J'ai branché le contrôleur à la console.",
-     "en": "I plugged the controller into the console."
+     "fr": "Ce contrôleur règle la température du four.",
+     "en": "This controller regulates the temperature of the oven."
     }
    ]
   },
@@ -168252,8 +168252,8 @@
      "en": "This blog describes her daily life on the farm."
     },
     {
-     "fr": "Mon père lit un quotidien au petit-déjeuner.",
-     "en": "My father reads a daily newspaper at breakfast."
+     "fr": "Mon père lit un quotidien tous les matins.",
+     "en": "My father reads a daily newspaper every morning."
     }
    ]
   },
@@ -171591,8 +171591,8 @@
      "en": "The rise in temperatures is melting the ice."
     },
     {
-     "fr": "Les prix sont encore en hausse.",
-     "en": "Prices are going up again."
+     "fr": "Les prix sont en hausse.",
+     "en": "Prices are going up."
     }
    ],
    "tags": [
@@ -184477,8 +184477,8 @@
      "en": "Her twin sister lives in Australia."
     },
     {
-     "fr": "On voit les oiseaux avec des jumelles.",
-     "en": "You can see the birds with binoculars."
+     "fr": "On voit mieux les oiseaux avec des jumelles.",
+     "en": "You can see the birds better with binoculars."
     }
    ]
   },
@@ -191472,7 +191472,7 @@
     },
     {
      "fr": "L'ancienne sucrerie est devenue un musée.",
-     "en": "The old sugar refinery has become a museum."
+     "en": "The former sugar refinery has become a museum."
     },
     {
      "fr": "On va à la sucrerie au printemps.",
@@ -253919,7 +253919,7 @@
     },
     {
      "fr": "Je pars dans une quinzaine de jours.",
-     "en": "I'm leaving in two weeks."
+     "en": "I'm leaving in about two weeks."
     }
    ],
    "tags": [
@@ -256768,7 +256768,7 @@
     },
     {
      "fr": "Il cherche à se soustraire à ses obligations.",
-     "en": "He's trying to escape from his obligations."
+     "en": "He's trying to evade his obligations."
     }
    ]
   },

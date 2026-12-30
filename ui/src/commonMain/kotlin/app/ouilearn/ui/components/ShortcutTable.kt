@@ -104,6 +104,9 @@ class KeyCombo(
     val alt: Boolean = false,
     val mac: Boolean? = null,
 ) {
+    /** The same digit on the number pad. */
+    private val onPad: Key? = padKey(key)
+
     /** Whether this combination is used on this computer. */
     fun applies(): Boolean = mac == null || mac == commandIsMeta()
 
@@ -118,7 +121,7 @@ class KeyCombo(
         val meta = event.isMetaPressed
         // « / » is Shift and 3 on a Québec keyboard, and Shift and : on a French one, so it counts by what it writes.
         val slash = command && event.utf16CodePoint == '/'.code
-        val same = if (key == Key.Slash) slash || event.key == key else !slash && event.key == key
+        val same = if (key == Key.Slash) slash || event.key == key else !slash && (event.key == key || event.key == onPad)
         if (!same) return false
         return when {
             command && control -> ctrl && meta

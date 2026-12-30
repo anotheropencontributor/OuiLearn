@@ -79,6 +79,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import app.ouilearn.core.reading.HeardPlace
 import app.ouilearn.data.TextSpeeds
 import app.ouilearn.ui.components.ChoiceChip
+import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.StepSlider
 import app.ouilearn.ui.components.Tip
@@ -292,7 +293,8 @@ private fun Controls(ui: ListeningUi, paragraphs: Int, listening: Listening, pla
     // At a keyboard the space bar pauses at once, and the keys on either side go back and forward.
     val focus = remember { FocusRequester() }
     val keyboard = hasHardwareKeyboard()
-    LaunchedEffect(Unit) { if (keyboard) { val _ = runCatching { focus.requestFocus() } } }
+    val keys = LocalPageKeys.current
+    LaunchedEffect(Unit) { if (keyboard && runCatching { focus.requestFocus() }.isSuccess) keys?.focusGiven() }
     val large = play == PLAY_LARGE
     val icon = if (large) 44.dp else 28.dp
     val step = if (large) Modifier.size(72.dp) else Modifier

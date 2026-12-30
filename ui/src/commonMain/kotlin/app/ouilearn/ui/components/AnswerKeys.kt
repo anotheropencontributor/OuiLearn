@@ -46,6 +46,9 @@ private val NUMBER_KEYS = listOf(
     Key.Seven to Key.NumPad7, Key.Eight to Key.NumPad8, Key.Nine to Key.NumPad9,
 )
 
+/** The key of the number pad with the digit of [key] on the number row, from 1 to 9. */
+internal fun padKey(key: Key): Key? = NUMBER_KEYS.firstOrNull { (row, _) -> row == key }?.second
+
 /** Which choice, from 0, a number key from 1 to [count] picks, or null for any other key. */
 fun KeyEvent.choiceNumber(count: Int): Int? {
     if (!isPlainPress()) return null
@@ -71,7 +74,8 @@ fun AnswerKeys(count: Int, choosing: Boolean, onChoose: (Int) -> Unit, onNext: (
     LaunchedEffect(letGo) { if (letGo) focus.clearFocus() }
     KeyHandler(enabled = enabled) { event ->
         if (choosing) {
-            val picked = event.choiceNumber(count) ?: return@KeyHandler false
+            // Space and Enter have nothing to do yet, but Undo or Listen clicked before would take them, without a frame.
+            val picked = event.choiceNumber(count) ?: return@KeyHandler count > 0 && event.isNextKey()
             onChoose(picked)
             true
         } else if (onNext != null && event.isNextKey()) {

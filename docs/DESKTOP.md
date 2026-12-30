@@ -99,13 +99,13 @@ On a Mac, About, Settings, and Quit are in the OuiLearn menu, and the menu of th
 
 The arrows also go from the page to the tabs beside it and back. They aren't in the app's own list of shortcuts.
 
-A frame shows which button or row the keyboard is on, and a click with the mouse takes it away. A page left with the keyboard has it in the same place when you come back.
+A frame shows which button or row the keyboard is on, and a click with the mouse takes it away. Space and Enter then do what the page has them for, such as showing the answer, and don't press the button again. A page left with the keyboard has it in the same place when you come back.
 
 In a list with a page beside it, the up and down arrows go from row to row. Enter opens the row there, or goes into its page if it is open already, and Esc comes back to the list. In the search, Enter opens the first result and the down arrow goes to the results. Enter held down counts once, so the answer it checks stays on the page.
 
 The scrolling keys move the list that has the focus or was clicked last, or else the page's main list. The keys for studying, answering, and searching are those of a keyboard on Android ([Keyboard](FEATURES.md#keyboard)). The menus, the keys, and the shortcut list all come from one table, `AppShortcuts` in `ui/components/ShortcutTable.kt`.
 
-Java names some keys of a French or a Canadian keyboard by its own rules, so `WindowKeys.kt` puts them right. On Linux the number row goes by the place of the key. On a Mac, a sign with ⌘ goes by what the key writes. Ctrl and + works with the + key of any layout and on the keypad.
+Java names some keys of a French or a Canadian keyboard by its own rules, so `WindowKeys.kt` puts them right. On Linux the number row goes by the place of the key. On a Mac, a sign with ⌘ goes by what the key writes. Ctrl and + works with the + key of any layout and on the keypad, and so do Ctrl 1 to Ctrl 5 with Num Lock on. With it off, the keypad sends the arrows, Home, and End.
 
 ### The mouse
 

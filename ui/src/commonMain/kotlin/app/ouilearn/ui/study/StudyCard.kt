@@ -161,6 +161,7 @@ import app.ouilearn.ui.components.TagRow
 import app.ouilearn.ui.components.cornerOverview
 import app.ouilearn.ui.components.entrance
 import app.ouilearn.ui.components.formatInterval
+import app.ouilearn.ui.components.isNextKey
 import app.ouilearn.ui.components.isPlainPress
 import app.ouilearn.ui.components.keepingWhole
 import app.ouilearn.ui.components.keyboardFillsHalf
@@ -271,10 +272,12 @@ internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, 
     KeyHandler { event ->
         if (!event.isPlainPress()) return@KeyHandler false
         if (!state.revealed) {
-            val show = !state.asksTyping && (event.key == Key.Spacebar || event.key == Key.Enter || event.key == Key.NumPadEnter)
+            val show = !state.asksTyping && event.isNextKey()
             if (show) vm.reveal()
             return@KeyHandler show
         }
+        // Nothing for them to do, but a button clicked before, which shows no frame, would take them.
+        if (event.isNextKey()) return@KeyHandler true
         val rating = when (event.key) {
             Key.One, Key.NumPad1 -> Rating.Again
             Key.Two, Key.NumPad2 -> Rating.Hard

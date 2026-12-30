@@ -84,6 +84,13 @@ class ShortcutsTest {
         assertEquals(ShortcutAction.Browse, AppShortcuts.match(event(Key.Three, '3', ctrl = true, shift = true), pages))
         assertEquals(ShortcutAction.Browse, AppShortcuts.match(event(Key.Three, '3', ctrl = true), pages))
 
+        // The number pad has the same digits. With Num Lock off it sends End for 1, which goes to the end of a page.
+        val tabs = listOf(ShortcutAction.Today, ShortcutAction.Learn, ShortcutAction.Browse, ShortcutAction.Progress, ShortcutAction.Settings)
+        val pad = listOf(Key.NumPad1, Key.NumPad2, Key.NumPad3, Key.NumPad4, Key.NumPad5)
+        assertEquals(tabs, pad.mapIndexed { i, key -> AppShortcuts.match(event(key, '1' + i, ctrl = true), ShortcutAction.entries) })
+        assertEquals(null, AppShortcuts.match(event(Key.NumPad6, '6', ctrl = true), ShortcutAction.entries))
+        assertEquals(ShortcutAction.ToEnd, AppShortcuts.match(event(Key.MoveEnd, Char.MIN_VALUE, ctrl = true), ShortcutAction.entries))
+
         val grades = listOf(ShortcutAction.Again, ShortcutAction.Hard, ShortcutAction.Good, ShortcutAction.Easy)
         assertEquals(ShortcutAction.Good, AppShortcuts.match(event(Key.Three, '"'), grades))
         assertEquals(ShortcutAction.Good, AppShortcuts.match(event(Key.Three, '3', shift = true), grades))

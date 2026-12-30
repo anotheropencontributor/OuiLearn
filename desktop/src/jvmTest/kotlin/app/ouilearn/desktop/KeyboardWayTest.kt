@@ -27,6 +27,7 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.onFirst
@@ -405,6 +406,88 @@ class KeyboardWayTest {
         press(Key.Spacebar)
         waitUntil("the grades", timeoutMillis = 30_000) { !shows("Show answer") }
     }
+
+    /** A button clicked with the mouse keeps the focus without a frame, and Space used to press it again. */
+    @Test
+    fun spaceAfterAClickOnUndoShowsTheAnswer() = inApp(Launch.Study) {
+        repeat(2) { gradeByKey() }
+        click("Undo")
+        waitFor("Show answer")
+        assertTrue(canUndo(), "one of the two answers is left")
+        showAnswer()
+        assertTrue(canUndo())
+        // Nor does it press Undo on the card's other side.
+        click("Undo")
+        waitFor("Show answer")
+        assertTrue(!canUndo())
+    }
+
+    @Test
+    fun spaceOnlyShowsTheAnswerAfterAClickOnAGrade() = inApp(Launch.Study) {
+        waitFor("Show answer")
+        click("Show answer")
+        waitForGrades()
+        onNode(hasContentDescription("Good", substring = true) and hasClickAction()).performClick()
+        waitForIdle()
+        waitFor("Show answer")
+        press(Key.Spacebar)
+        waitForGrades()
+        repeat(2) { press(Key.Spacebar) }
+        press(Key.Enter)
+        assertTrue(!shows("Show answer"), "neither key grades")
+        click("Listen")
+        press(Key.Spacebar)
+        assertTrue(!shows("Show answer"))
+    }
+
+    @Test
+    fun undoReachedWithTheKeyboardIsPressedWithSpace() = inApp(Launch.Study) {
+        repeat(2) { gradeByKey() }
+        // Also after a click.
+        click("Undo")
+        waitFor("Show answer")
+        assertTrue(canUndo())
+        press(Key.Tab, Key.ShiftLeft)
+        tabTo("Undo")
+        press(Key.Spacebar)
+        waitUntil("the first card again", timeoutMillis = 30_000) { !canUndo() }
+        assertTrue(shows("Show answer"))
+    }
+
+    @Test
+    fun enterStartsTheCardsAfterAClickOnToday() = inApp {
+        waitFor("Conjugation")
+        click("Browse")
+        click("Today")
+        waitFor("Conjugation")
+        press(Key.Enter)
+        waitFor("Show answer")
+    }
+
+    @Test
+    fun theNumberPadOpensThePages() = inApp {
+        waitFor("Conjugation")
+        press(Key.NumPad5, commandKey)
+        waitFor("Appearance")
+        press(Key.NumPad1, commandKey)
+        waitFor("Conjugation")
+    }
+
+    private fun DesktopComposeUiTest.gradeByKey() {
+        waitFor("Show answer")
+        showAnswer()
+        press(Key.Three)
+        waitFor("Show answer")
+    }
+
+    private fun DesktopComposeUiTest.showAnswer() {
+        press(Key.Spacebar)
+        waitForGrades()
+    }
+
+    private fun DesktopComposeUiTest.waitForGrades() = waitUntil("the grades", timeoutMillis = 30_000) { !shows("Show answer") }
+
+    private fun DesktopComposeUiTest.canUndo() = onAllNodes(hasContentDescription("Undo") and isEnabled()).fetchSemanticsNodes().isNotEmpty()
 
     private fun inApp(launch: Launch? = null, width: Int = 1440, tour: Boolean = false, tabs: RailSide = RailSide.Left, test: DesktopComposeUiTest.() -> Unit) = withDesktopApp({ pastSetup(it).copy(firstDays = false, tutorialSeen = !tour, railSide = tabs) }, EnglishChoice.UK) { app ->
         runDesktopComposeUiTest(width = width, height = 900) {

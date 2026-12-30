@@ -757,6 +757,18 @@ class StudyFlowTest {
         assertEquals(Onward(), onwardFrom(StudyMode.All, tomorrow, noMore = true))
     }
 
+    /** A session in one direction ends on the day's other cards, and once there are none on what any other session offers. */
+    @Test
+    fun theEndOfOneDirectionLeadsToTheDay() {
+        fun today(due: Int, held: Int = 0, back: BackFromBreak? = null) =
+            TodayProgress(reviewedToday = 20, dueNow = due, newAvailable = 0, newToday = 0, streak = Streak(1, 1, true), reviewsHeld = held, newBeyond = 40, back = back)
+        val back = BackFromBreak(offered = Offered(20, 0), away = false, lastStudied = StudiedDay(0, 20), askNewWait = false)
+        assertEquals(Onward(batch = Batch(41, left = 41), extraIn = StudyMode.All), onwardFromDirection(today(due = 41), dailyGoal = 20))
+        assertEquals(Onward(batch = Batch(20, left = 164), extraIn = StudyMode.All), onwardFromDirection(today(due = 164, back = back), dailyGoal = 20))
+        assertEquals(Onward(extra = Extra(reviews = 20), extraIn = StudyMode.All), onwardFromDirection(today(due = 0, held = 30), dailyGoal = 20))
+        assertEquals(Onward(extra = Extra(fresh = StudyRepository.MORE_NEW), extraIn = StudyMode.All), onwardFromDirection(today(due = 0), dailyGoal = 20))
+    }
+
     /** Reviews that are spread have no batches: the end of the day's part offers a few of the rest, and says what they are. */
     @Test
     fun theEndOfASpreadDayOffersAFewMore() {

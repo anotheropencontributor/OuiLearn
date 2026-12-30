@@ -124,9 +124,25 @@ class DirectionSessionTest {
         repo.setFlag("w5", Flag.Mastered, both, now = noon - 9 * day)
         started("w6", Direction.Recognition, due = noon + 9 * day)
         repo.setFlag("w6", Flag.Ignored, both, now = noon)
-        assertEquals("not one that is due, being learned, a sentence, ignored, or never met", setOf("w1", "w5"), practised())
+        assertEquals("not one that is due, being learned, a sentence, ignored, or never met", setOf("w1", "w5"), practised(settings = both.copy(newPerDay = 0)))
         // The production card of w3 isn't asked with that direction off, so practising it gives nothing away.
         assertEquals(setOf("w1", "w3", "w5"), practised(settings = toEnglish))
+    }
+
+    /** A known word's first card in the other direction is a new card, and practice before it would give its answer away. */
+    @Test
+    fun practiceLeavesOutTheNewCardsOfToday() = runBlocking {
+        for (n in 1..10) started("w$n", Direction.Recognition, last = noon - 2 * day, due = noon + 9 * day)
+        val coming = session(null).map { it.entryId }.toSet()
+        val known = (1..10).map { "w$it" }.toSet()
+        assertTrue(coming.any { it in known })
+        assertEquals(known - coming, practised())
+        // In random order any of them can be the next session's.
+        val random = both.copy(newCardOrder = NewCardOrder.Random)
+        started("w11", Direction.Recognition, due = noon + 9 * day)
+        started("w11", Direction.Production, due = noon + 9 * day)
+        assertEquals(setOf("w11"), practised(settings = random))
+        assertEquals(known + "w11", practised(settings = random.copy(newPerDay = 0)))
     }
 
     @Test

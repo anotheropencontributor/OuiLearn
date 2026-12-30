@@ -69,12 +69,13 @@ internal class DirectionChoice(val direction: Direction?, val label: StringResou
 
 /**
  * The day's cards in both directions or in one, for a learner who studies both. With one direction set there is only
- * that one: the other has no cards of the day, and is there for practice. The session that is open counts what it has [left].
+ * that one: the other has no cards of the day, and is there for practice. The session that is open counts what it has [left],
+ * which is null while it goes over the words that slipped.
  */
-internal fun directionChoices(settings: Settings, open: Direction?, practising: Boolean, left: Int, counts: DirectionCounts?): List<DirectionChoice> {
+internal fun directionChoices(settings: Settings, open: Direction?, practising: Boolean, left: Int?, counts: DirectionCounts?): List<DirectionChoice> {
     fun choice(direction: Direction?, label: StringResource): DirectionChoice {
         val chosen = !practising && open == direction
-        return DirectionChoice(direction, label, chosen, if (chosen) left else counts?.cards?.get(direction))
+        return DirectionChoice(direction, label, chosen, left.takeIf { chosen } ?: counts?.cards?.get(direction))
     }
     return when (settings.directions) {
         StudyDirections.Both -> listOf(

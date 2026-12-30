@@ -204,7 +204,15 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
      */
     suspend fun practiceDirection(settings: Settings, direction: Direction, now: Long = nowMillis()): List<CardEntity> {
         val day = StudyDay(settings.dayStartHour)
-        return db.cards().practiceKnown(StudyScope(settings), direction, justSince = now - JUST_ANSWERED_MS, dayStart = day.start(now), until = day.end(now), limit = PRACTICE_WORDS)
+        // The query leaves out the words with a review or a step today. A known word can also have a new card today, its first in this direction.
+        val today = buildSession(settings, now = now).cards
+        val words = today.mapTo(HashSet()) { it.entryId }
+        // In random order the next session picks other new cards than this one did, so any of them could come.
+        val started = settings.newCardOrder == NewCardOrder.Random && today.any { it.state == CardState.New && it.direction == direction }
+        return db.cards().practiceKnown(
+            StudyScope(settings), direction, started,
+            justSince = now - JUST_ANSWERED_MS, dayStart = day.start(now), until = day.end(now), limit = PRACTICE_WORDS + words.size,
+        ).filter { it.entryId !in words }.take(PRACTICE_WORDS)
     }
 
     /**

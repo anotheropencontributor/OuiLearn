@@ -272,8 +272,8 @@ class PageKeys {
         private set
 
     /**
-     * Whether the last key is Enter or Space, still held down. The press that checks an answer must not
-     * go on to the next question as well. A release can be missed, when the window loses the keyboard,
+     * Whether the last key is Enter, Space, or the T of [ShortcutAction.TypeAnswers], still held down. The press that
+     * checks an answer must not go on to the next question as well, nor the one that turns typing on turn it off again. A release can be missed, when the window loses the keyboard,
      * so a press after a pause is a new one.
      */
     internal var repeats = false
@@ -283,7 +283,7 @@ class PageKeys {
 
     /** Notes each key before anything uses it. */
     val watch: Modifier = Modifier.onPreviewKeyEvent { event ->
-        if (event.key == Key.Enter || event.key == Key.NumPadEnter || event.key == Key.Spacebar) {
+        if (event.key == Key.Enter || event.key == Key.NumPadEnter || event.key == Key.Spacebar || event.key == Key.T) {
             val down = event.type == KeyEventType.KeyDown
             repeats = down && event.key == held && heldAt.elapsedNow() < LONGEST_REPEAT
             held = event.key.takeIf { down }

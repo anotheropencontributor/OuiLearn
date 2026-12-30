@@ -75,6 +75,21 @@ class TypeAnswersButtonTest {
         waitForField(false)
     }
 
+    /** Held down, the keys count once. */
+    @Test
+    fun aHeldShortcutDoesntFlipBackAndForth() = study(1366, 768) {
+        for ((repeats, typing) in listOf(1 to true, 2 to false)) {
+            onAllNodes(isRoot()).onFirst().performKeyInput {
+                withKeyDown(if (commandIsMeta()) Key.MetaLeft else Key.CtrlLeft) {
+                    keyDown(Key.T)
+                    advanceEventTime(510L + 50 * (repeats - 1))
+                    keyUp(Key.T)
+                }
+            }
+            waitForField(typing)
+        }
+    }
+
     /** Side by side in the window, and equally tall. */
     private fun DesktopComposeUiTest.beside() {
         val left = onNode(show).fetchSemanticsNode().boundsInRoot

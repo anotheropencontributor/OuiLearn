@@ -307,7 +307,7 @@ private fun StudyPage(
             val reports = reportButtonsOn() && state.entry?.isOwn != true
             // While an answer waits to be saved, on a full device say, nothing here can change it.
             val canUndo = state.canUndo && !state.saving
-            val directions = if (directionShown) directionChoices(state.settings, vm.direction, vm.practisesDirection, state.remaining, directionCounts) else emptyList()
+            val directions = if (directionShown) directionChoices(state.settings, vm.direction, vm.practisesDirection, state.remaining.takeUnless { state.practice }, directionCounts) else emptyList()
             val practice = vm.practiceDirection(state.settings)
             val ownBar = LocalNativeBar.current != null
             val directionMenu = if (directionShown && ownBar) directionButtons(directions, practice, vm.practisesDirection, directionCounts, onDirection) else emptyList()

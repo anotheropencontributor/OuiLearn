@@ -28,6 +28,7 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.onFirst
@@ -103,6 +104,31 @@ class LevelFinishedTest {
         waitUntil(timeoutMillis = 30_000) { !shows(title) }
     }
 
+    /** The level is finished during a session, which then changes its direction and goes on with free practice. */
+    @Test
+    fun itWaitsWhileASessionChangesItsDirection() = window(412, 915, { it.copy(newPerDay = 5) }, finished = null) { app, _ ->
+        fun choose(way: String) {
+            click("Card direction")
+            val item = hasText(way, substring = true) and hasClickAction() and isEnabled()
+            waitUntil("“$way” can be chosen", 40_000) { onAllNodes(item).fetchSemanticsNodes().isNotEmpty() }
+            onAllNodes(item).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+            settle()
+        }
+        waitUntil("Today", 40_000) { onAllNodes(hasText("Study", substring = true) and hasClickAction()).fetchSemanticsNodes().isNotEmpty() }
+        onAllNodes(hasText("Study", substring = true) and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+        waitFor("Show answer", substring = true)
+        app.finish(Level.A2)
+        choose("French → English")
+        waitFor("Show answer", substring = true)
+        assertFalse(shows(title))
+        choose("Practice French → English")
+        waitFor("Free practice", substring = true)
+        assertFalse(shows(title))
+        click("Close")
+        waitFor(title)
+        assertEquals(true, shows(up) && shows(stay))
+    }
+
     /** Enter ends a session and leads to Today, so pressed once more it mustn't answer. */
     @Test
     fun theArrowsChooseAndEnterPressesWhatTheyChose() = window(1280, 800) { app, _ ->
@@ -163,9 +189,9 @@ class LevelFinishedTest {
         assertEquals(Level.C2, app.settings.startLevel)
     }
 
-    private fun window(width: Int, height: Int, change: (Settings) -> Settings = { it }, finished: Level = Level.A2, test: DesktopComposeUiTest.(DesktopApp, (Int, Int) -> Unit) -> Unit) =
+    private fun window(width: Int, height: Int, change: (Settings) -> Settings = { it }, finished: Level? = Level.A2, test: DesktopComposeUiTest.(DesktopApp, (Int, Int) -> Unit) -> Unit) =
         withDesktopApp({ change(pastSetup(it).copy(firstDays = false, startLevel = Level.A2)) }) { app ->
-            app.finish(finished)
+            finished?.let { app.finish(it) }
             var size by mutableStateOf(DpSize(width.dp, height.dp))
             val info = object : WindowInfo {
                 override val isWindowFocused = true

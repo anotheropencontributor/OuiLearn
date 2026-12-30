@@ -43,7 +43,13 @@ import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.lessons.LessonScore
 import app.ouilearn.core.phrases.PhraseKind
+import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.RoutineItem
+import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.core.smallwords.WordGroup
+import app.ouilearn.core.text.VerbTense
 import app.ouilearn.data.Settings
 import app.ouilearn.ui.components.SquareTiles
 import app.ouilearn.ui.components.Tile
@@ -133,6 +139,26 @@ class LearnSectionsTest {
         backup.parentFile.deleteRecursively()
     }
 
+    /** What the routine still asks for today comes before the practice of the last lesson, as on Today. */
+    @Test
+    fun theRoutinesNextExerciseComesFirst() = withDesktopApp({ pastSetup(it).copy(routine = ROUTINE) }) { app ->
+        runBlocking { app.container.lessonProgress.record("a1-greetings", LessonScore(8, 8)) }
+        fun answered(count: Int) = repeat(count) { app.container.activityProgress.recordConjugationRight(VerbTense.PlusQueParfait) }
+        open(412, app) {
+            click("Learn")
+            waitFor("From your routine · 10 right answers")
+            waitFor("Conjugation: Plus-que-parfait")
+            answered(4)
+            waitFor("From your routine · 6 right answers")
+            answered(6)
+            waitFor("Small words: Bon or bien")
+            waitFor("From your routine · 5 right answers")
+            repeat(5) { app.container.activityProgress.recordSmallWordsRight(WordGroup.BonBien) }
+            // Nothing is left of it but the text, which is no exercise.
+            waitUntil("the lesson's practice", 30_000) { onAllNodes(hasText("From the lesson", substring = true)).fetchSemanticsNodes().isNotEmpty() }
+        }
+    }
+
     /** Tiles that grow to fill a large window have about as much room over their text as beside their icon. */
     @Test
     fun aGrownTileHasEvenMargins() = withDesktopApp({ pastSetup(it) }) { app ->
@@ -211,7 +237,7 @@ class LearnSectionsTest {
         repeat(1_000) { app.container.activityProgress.recordPhraseRight(PhraseKind.Expressions) }
         open(1280, app) {
             click("Learn")
-            waitFor("1,000 correct answers")
+            waitFor("1,000 correct so far")
             assertEquals(listOf(4), rows(NAMES.subList(4, 8)).map { it.size })
         }
     }
@@ -298,6 +324,13 @@ class LearnSectionsTest {
     private companion object {
         val NAMES = listOf("Le or la?", "Small words", "Conjugation", "Common mistakes", "Expressions", "Constructions", "Linking words", "What to say", "Listen to a text")
         val ICON = ImageVector.Builder("mark", 24.dp, 24.dp, 24f, 24f).build()
+        val ROUTINE = Routine(
+            items = listOf(
+                RoutineItem(RoutineKind.Readings, 1),
+                RoutineItem(RoutineKind.Conjugation, 10, "PlusQueParfait"),
+                RoutineItem(RoutineKind.SmallWords, 5, "bon-bien"),
+            ),
+        )
         val NINE = NAMES.map { Tile(ICON, it, "What it is, in a few words") {} }
     }
 }

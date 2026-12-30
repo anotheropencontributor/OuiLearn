@@ -1819,6 +1819,17 @@
     <string name="sayit_tab_practice">S’entraîner</string>
     <string name="practice_next">Prochain exercice</string>
     <string name="practice_from_lesson">De la leçon « %1$s »</string>
+    <string name="practice_from_routine">De votre routine</string>
+    <plurals name="practice_count_answers">
+        <item quantity="one">%1$d juste jusqu’ici</item>
+        <item quantity="many">%1$d justes jusqu’ici</item>
+        <item quantity="other">%1$d justes jusqu’ici</item>
+    </plurals>
+    <plurals name="practice_count_rounds">
+        <item quantity="one">%1$d série jusqu’ici</item>
+        <item quantity="many">%1$d séries jusqu’ici</item>
+        <item quantity="other">%1$d séries jusqu’ici</item>
+    </plurals>
     <string name="practice_gender_examples">le musée, la plage…</string>
     <string name="practice_small_words_examples">j’y vais, du pain…</string>
     <string name="practice_conjugation_examples">je vais, nous irons…</string>

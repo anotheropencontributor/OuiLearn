@@ -1794,6 +1794,15 @@
     <string name="sayit_tab_practice">Practice</string>
     <string name="practice_next">Next practice</string>
     <string name="practice_from_lesson">From the lesson “%1$s”</string>
+    <string name="practice_from_routine">From your routine</string>
+    <plurals name="practice_count_answers">
+        <item quantity="one">%1$d correct so far</item>
+        <item quantity="other">%1$d correct so far</item>
+    </plurals>
+    <plurals name="practice_count_rounds">
+        <item quantity="one">%1$d round so far</item>
+        <item quantity="other">%1$d rounds so far</item>
+    </plurals>
     <string name="practice_gender_examples">le musée, la plage…</string>
     <string name="practice_small_words_examples">j’y vais, du pain…</string>
     <string name="practice_conjugation_examples">je vais, nous irons…</string>

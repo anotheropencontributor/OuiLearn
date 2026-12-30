@@ -43,9 +43,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.lessons.Lesson
 import app.ouilearn.core.lessons.NextStep
+import app.ouilearn.core.lessons.Practice
 import app.ouilearn.core.reading.ReadingLibrary
 import app.ouilearn.core.reading.ReadingText
 import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.core.smallwords.WordChoice
+import app.ouilearn.core.text.VerbTense
 import app.ouilearn.core.today.TodayTile
 import app.ouilearn.data.ActivityTotals
 import app.ouilearn.data.DataServices
@@ -82,7 +85,10 @@ import app.ouilearn.ui.res.practice_all
 import app.ouilearn.ui.res.practice_conjugation_examples
 import app.ouilearn.ui.res.practice_constructions_examples
 import app.ouilearn.ui.res.practice_expressions_examples
+import app.ouilearn.ui.res.practice_count_answers
+import app.ouilearn.ui.res.practice_count_rounds
 import app.ouilearn.ui.res.practice_from_lesson
+import app.ouilearn.ui.res.practice_from_routine
 import app.ouilearn.ui.res.practice_gender_examples
 import app.ouilearn.ui.res.practice_listening
 import app.ouilearn.ui.res.practice_listening_examples
@@ -91,14 +97,19 @@ import app.ouilearn.ui.res.practice_next
 import app.ouilearn.ui.res.practice_phrases
 import app.ouilearn.ui.res.practice_situations_examples
 import app.ouilearn.ui.res.practice_small_words_examples
-import app.ouilearn.ui.res.rewards_count_gender
-import app.ouilearn.ui.res.rewards_count_rounds
 import app.ouilearn.ui.res.trainer_start
+import app.ouilearn.ui.routine.activity
+import app.ouilearn.ui.routine.amountText
 import app.ouilearn.ui.search.look
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
 import app.ouilearn.ui.today.Drill
+import app.ouilearn.ui.today.Step
+import app.ouilearn.ui.today.dayPlan
 import app.ouilearn.ui.today.place
+import app.ouilearn.ui.today.practiceStep
+import app.ouilearn.ui.today.routineState
+import app.ouilearn.ui.today.route
 import app.ouilearn.ui.today.title
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -110,12 +121,16 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
-/** [suggested] is the finished lesson whose practice Learn suggests, if there is one. [totals] is what the learner has practised so far. */
-data class PracticeUi(val suggested: Lesson?, val totals: ActivityTotals)
+/**
+ * What Learn suggests to practise: today's first exercise [ofRoutine] that is still to do, or else the practice of
+ * [suggested], a finished lesson, if there is one. [totals] is what the learner has practised so far.
+ */
+data class PracticeUi(val ofRoutine: Step?, val suggested: Lesson?, val totals: ActivityTotals)
 
 class PracticeViewModel(data: DataServices) : ViewModel() {
-    val state: StateFlow<PracticeUi?> = combine(data.lessonProgress.records, data.lessonProgress.marks, data.activityProgress.totals) { records, marks, totals ->
-        PracticeUi(NextStep.practice(data.content.lessons().lessons, data.lessonProgress.finished(records, marks)), totals)
+    val state: StateFlow<PracticeUi?> = combine(data.lessonProgress.records, data.lessonProgress.marks, data.activityProgress.totals, data.routine.today) { records, marks, totals, today ->
+        val left = today?.let { dayPlan(it, routineState(it)).left }.orEmpty()
+        PracticeUi(left.firstNotNullOfOrNull(::practiceStep), NextStep.practice(data.content.lessons().lessons, data.lessonProgress.finished(records, marks)), totals)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     /** Texts to listen to at the learner's level, for a wide page. A phone's has no room for them, so it doesn't read them. */
@@ -160,7 +175,7 @@ fun PracticeList(onSearch: () -> Unit, onOpen: (Any) -> Unit, onOpenLink: (AppLi
             val height = maxHeight - contentPadding.calculateTopPadding() - contentPadding.calculateBottomPadding()
             Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(contentPadding), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
                 SearchDoor(stringResource(Res.string.browse_home_search), onSearch)
-                NextPractice(shown.suggested, onOpen, onOpenLink)
+                NextPractice(shown.ofRoutine, shown.suggested, onOpen, onOpenLink)
                 @Composable
                 fun Group(title: StringResource, tiles: List<Tile>, room: Dp, alike: List<Tile> = tiles) {
                     GroupHeading(stringResource(title), Modifier.padding(top = Spacing.s))
@@ -207,8 +222,8 @@ private fun TodayTile.toPractise(totals: ActivityTotals, onOpen: (Any) -> Unit):
         else -> 0
     }
     val count = when {
-        right > 0 -> pluralStringResource(Res.plurals.rewards_count_gender, right, grouped(right))
-        rounds > 0 -> pluralStringResource(Res.plurals.rewards_count_rounds, rounds, grouped(rounds))
+        right > 0 -> pluralStringResource(Res.plurals.practice_count_answers, right, grouped(right))
+        rounds > 0 -> pluralStringResource(Res.plurals.practice_count_rounds, rounds, grouped(rounds))
         else -> null
     }
     val examples = when (this) {
@@ -225,34 +240,49 @@ private fun TodayTile.toPractise(totals: ActivityTotals, onOpen: (Any) -> Unit):
     return Tile(look.icon, stringResource(title), count ?: examples?.let { stringResource(it) }, french = count == null && this != TodayTile.SituationDrill) { onOpen(look.opens) }
 }
 
+/** What a step of the routine is called here, as a lesson's practice is, and that the routine asks for it. */
+@Composable
+private fun plannedText(step: Step): Pair<String, String> {
+    val kind = if (step is Step.ToDrill) step.drill.kind else (step as Step.ToActivity).step.kind
+    val link = (step as? Step.ToDrill)?.drill?.let { practiceLinks(Practice(tenses = it.tenses.map(VerbTense::name), smallWords = it.words.map(WordChoice::toString))).firstOrNull() }
+    val left = if (step is Step.ToDrill) step.left else (step as Step.ToActivity).left
+    return (link?.label ?: stringResource(kind.activity.title)) to
+        listOfNotNull(stringResource(Res.string.practice_from_routine), left?.let { amountText(kind, it) }).joinToString(" · ")
+}
+
 /** About how high the search, the next practice, and the heading are, with the gaps under them. */
 private val ABOVE_THE_TILES = 310.dp
 
 /** The same on a wide page, where there are three headings. */
 private val ABOVE_THE_GROUPS = 400.dp
 
-/** Practice for the [lesson] finished last. Before the first one it is a round of Le or la, as on Today. */
+/**
+ * The exercise that the routine asks for next today ([planned]), or else practice for the [lesson] finished last.
+ * Before the first lesson it is a round of Le or la, as on Today.
+ */
 @Composable
-private fun NextPractice(lesson: Lesson?, onOpen: (Any) -> Unit, onOpenLink: (AppLink) -> Unit) {
+private fun NextPractice(planned: Step?, lesson: Lesson?, onOpen: (Any) -> Unit, onOpenLink: (AppLink) -> Unit) {
     val colors = MaterialTheme.colorScheme
-    val link = lesson?.let { practiceLinks(it.practice).first() }
+    val link = lesson?.takeIf { planned == null }?.let { practiceLinks(it.practice).first() }
+    val (title, line) = when {
+        planned != null -> plannedText(planned)
+        link != null && lesson != null -> link.label to stringResource(Res.string.practice_from_lesson, fr(lesson.title(frenchUi())))
+        else -> stringResource(Res.string.gender_title) to stringResource(Res.string.gender_mode_round)
+    }
     val say = @Composable { modifier: Modifier ->
         Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(stringResource(Res.string.practice_next), style = MaterialTheme.typography.labelLarge)
             Text(
-                link?.label ?: stringResource(Res.string.gender_title),
+                title,
                 style = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current),
                 modifier = Modifier.semantics { heading() },
             )
-            Text(
-                if (lesson == null) stringResource(Res.string.gender_mode_round) else stringResource(Res.string.practice_from_lesson, fr(lesson.title(frenchUi()))),
-                style = MaterialTheme.typography.bodyLarge,
-            )
+            Text(line, style = MaterialTheme.typography.bodyLarge)
         }
     }
     val start = @Composable {
         Button(
-            onClick = { if (link == null) onOpen(Drill(RoutineKind.LeOuLa).route) else onOpenLink(link) },
+            onClick = { if (link == null) onOpen(planned?.route ?: Drill(RoutineKind.LeOuLa).route) else onOpenLink(link) },
             shapes = pressShapes(),
             modifier = Modifier.heightIn(min = 48.dp).widthIn(min = 104.dp).keepsScrollArrowOff(),
         ) { Text(stringResource(Res.string.trainer_start)) }

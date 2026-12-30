@@ -261,6 +261,18 @@ data class DayPlan(val left: List<ItemStatus> = emptyList(), val done: Set<Routi
  */
 data class TodaySteps(val next: Step?, val resume: Step?, val others: List<Step>, val fitting: Map<RoutineKind, Step> = emptyMap())
 
+/** What a step of the routine opens, if it is one of the exercises under **Practice** in Learn. */
+internal fun practiceStep(status: ItemStatus): Step? {
+    val step = status.item.step
+    return when (step.kind) {
+        RoutineKind.Conjugation -> Step.ToDrill(Drill(step.kind, tenses = Practice.tensesOf(step.of)), status.left)
+        RoutineKind.SmallWords -> Step.ToDrill(Drill(step.kind, words = WordChoice.parse(step.of)), status.left)
+        RoutineKind.LeOuLa, RoutineKind.Expressions, RoutineKind.Constructions, RoutineKind.LinkingWords -> Step.ToDrill(Drill(step.kind), status.left)
+        RoutineKind.Mistakes, RoutineKind.Situations -> Step.ToActivity(step, status.left)
+        else -> null
+    }
+}
+
 /**
  * Picks the steps: the questions about the reviews and the new words after a break, then an offer, then
  * what was being written when the app closed, then what the learner chose today, then something
@@ -317,12 +329,8 @@ fun todaySteps(ui: StepsUi, wide: Boolean, back: BackFromBreak? = null, plan: Da
             RoutineKind.Culture -> unfinishedTexts.firstOrNull { it.text.culture != null } ?: culture()
             RoutineKind.NamedLesson -> lessons.lessons.firstOrNull { it.id == step.of }?.let { Step.ToLesson(it) }
             RoutineKind.NamedText -> textStep(step.of)
-            RoutineKind.Conjugation -> Step.ToDrill(Drill(step.kind, tenses = Practice.tensesOf(step.of)), status.left)
-            RoutineKind.SmallWords -> Step.ToDrill(Drill(step.kind, words = WordChoice.parse(step.of)), status.left)
-            RoutineKind.LeOuLa, RoutineKind.Expressions, RoutineKind.Constructions, RoutineKind.LinkingWords -> Step.ToDrill(Drill(step.kind), status.left)
-            RoutineKind.Mistakes, RoutineKind.Situations -> Step.ToActivity(step, status.left)
             RoutineKind.Topic -> ui.topics.firstOrNull { it.id == step.of }?.let { Step.ToActivity(step, status.left, it) }
-            RoutineKind.Reviews, RoutineKind.NewWords -> null
+            else -> practiceStep(status)
         }
     }
     val short = mostKnown.ifEmpty { daily }.takeIf { back?.firstDay == true && plan.done.none(TEXT_STEPS::contains) }.orEmpty()

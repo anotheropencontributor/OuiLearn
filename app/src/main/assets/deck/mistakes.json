@@ -1,5 +1,5 @@
 {
- "version": 31,
+ "version": 32,
  "categories": [
   {
    "id": "calques",
@@ -15,7 +15,7 @@
   },
   {
    "id": "grammar",
-   "title": "Grammar traps"
+   "title": "Grammar"
   },
   {
    "id": "sound-alikes",
@@ -28,8 +28,8 @@
    "category": "calques",
    "level": "A1",
    "title": "J'ai 20 ans, not « je suis 20 ans »",
-   "summary": "Age is something you have in French.",
-   "explanation": "French uses avoir for age: you 'have' years. « Je suis 20 ans » sounds like you are the number itself. The same goes for asking: « Tu as quel âge ? » or « Quel âge avez-vous ? ».",
+   "summary": "French gives an age with avoir (to have).",
+   "explanation": "French uses avoir for age: you 'have' years. « Je suis 20 ans » is translated word for word from English and isn't said. The same goes for asking: « Tu as quel âge ? » or « Quel âge avez-vous ? ».",
    "examples": [
     {
      "wrong": "Je suis vingt ans.",
@@ -51,7 +51,7 @@
       "fait"
      ],
      "answer": "a",
-     "why": "Age takes avoir: « il a 30 ans ». « Est » would make him the number, and « fait » is for how old someone looks or for measurements."
+     "why": "Age takes avoir: « il a 30 ans ». « Est » isn't used with a number of years, and « fait » is for how old someone looks or for measurements."
     },
     {
      "prompt": "How old are you? (polite)",
@@ -288,7 +288,7 @@
       "Je suis chaud"
      ],
      "answer": "J'ai hâte",
-     "why": "Avoir hâte de is the natural way to say you can't wait. « Excité » often has a sexual meaning, and « je suis chaud » is slang for being up for something."
+     "why": "To say you can't wait, use « avoir hâte de ». « Excité » often has a sexual meaning, and « je suis chaud » is slang for being up for something."
     },
     {
      "prompt": "I'm looking forward to it!",
@@ -344,7 +344,7 @@
       "Cela a du sens.",
       "Cela se tient."
      ],
-     "why": "« C'est logique » and « ça se tient » are the most natural ways to say something makes sense."
+     "why": "« C'est logique » and « ça se tient » both say that something makes sense."
     }
    ],
    "words": [
@@ -507,7 +507,7 @@
    "level": "A2",
    "title": "Chercher, attendre, écouter: no preposition",
    "summary": "Some verbs take a direct object in French where English adds 'for', 'to', or 'at'.",
-   "explanation": "The preposition is already inside the French verb: « chercher » is to look for, « attendre » to wait for, « écouter » to listen to, « regarder » to look at, « demander » to ask for, and « payer » to pay for. The thing follows directly: « je cherche mes clés ». Adding « pour » or « à » is a classic English speaker's mistake.",
+   "explanation": "These verbs take no preposition in French: « chercher » is to look for, « attendre » to wait for, « écouter » to listen to, « regarder » to look at, « demander » to ask for, and « payer » to pay for. The object follows directly: « je cherche mes clés ». English speakers often add « pour » or « à » by mistake.",
    "examples": [
     {
      "wrong": "J'attends pour le bus.",
@@ -579,7 +579,7 @@
    "category": "verbs",
    "level": "A2",
    "title": "Téléphoner à, répondre à, ressembler à",
-   "summary": "The opposite trap: verbs that need à where English has none.",
+   "summary": "Some verbs take à in French where English has no preposition.",
    "explanation": "These verbs take « à » before a person or a thing, where English has no preposition: « téléphoner à quelqu'un » (to phone someone), « répondre à » (to answer), « ressembler à » (to look like), « obéir à » (to obey), « plaire à » (to please), « demander à quelqu'un » (to ask someone), and « dire à quelqu'un » (to tell someone). When a pronoun stands for a person, « à » + the person becomes « lui » or « leur »: « je lui téléphone ».",
    "examples": [
     {
@@ -649,7 +649,7 @@
    "level": "A2",
    "title": "Rendre visite à une personne, visiter un lieu",
    "summary": "Visiting people and visiting places use different verbs.",
-   "explanation": "You « visitez » a place (un musée, une ville) but you « rendez visite à » a person. In Québec « visiter quelqu'un » is common in speech; in France it is kept for set cases, such as visiting prisoners or a sales rep visiting clients. « Aller voir quelqu'un » works everywhere.",
+   "explanation": "« Visiter » is for a place (un musée, une ville), and « rendre visite à » is for a person. In Québec « visiter quelqu'un » is common in speech; in France it is kept for set cases, such as visiting prisoners or a sales rep visiting clients. « Aller voir quelqu'un » works everywhere.",
    "examples": [
     {
      "wrong": "Je vais visiter mes grands-parents.",
@@ -674,7 +674,7 @@
       "Je rends visite à un ami ce week-end."
      ],
      "answer": "Je rends visite à un ami ce week-end.",
-     "why": "Visiting a person is rendre visite à quelqu'un. « Visiter un ami » sounds like you're touring him like a monument."
+     "why": "Visiting a person is rendre visite à quelqu'un. « Visiter » is for places."
     },
     {
      "prompt": "I'm going to see my aunt.",
@@ -1071,7 +1071,7 @@
       "position"
      ],
      "answer": "poste",
-     "why": "A job is un poste. Une position is a posture, a ranking, or a stance, so « une position d'ingénieur » sounds like a way of standing."
+     "why": "A job is un poste. Une position is a posture, a ranking, or a stance, so it isn't used for a job in careful French."
     },
     {
      "prompt": "I'm applying for the accountant job.",
@@ -2819,7 +2819,7 @@
    "level": "B2",
    "title": "Ce dont j'ai besoin, not « ce que j'ai besoin »",
    "summary": "With a verb built with de, 'what' is ce dont.",
-   "explanation": "Look at the verb. If it's built with « de », 'what' is « ce dont »: « ce dont j'ai besoin » (avoir besoin de). After a noun, 'which' or 'that' is « dont »: « le livre dont je parle » (parler de). The same goes for se souvenir de, avoir envie de, and avoir peur de. « Ce que » and « que » are for verbs with a direct object: « ce que je veux ». English hides the difference, because it leaves its 'of' or 'about' at the end or drops it.",
+   "explanation": "Look at the verb. If it's built with « de », 'what' is « ce dont »: « ce dont j'ai besoin » (avoir besoin de). After a noun, 'which' or 'that' is « dont »: « le livre dont je parle » (parler de). The same goes for se souvenir de, avoir envie de, and avoir peur de. « Ce que » and « que » are for verbs with a direct object: « ce que je veux ». The difference is hard to see from English, which puts 'of' or 'about' at the end or drops it.",
    "examples": [
     {
      "wrong": "C'est tout ce que j'ai besoin.",
@@ -3759,7 +3759,7 @@
    "level": "A2",
    "title": "Je leur parle, not « je leurs parle »",
    "summary": "Leur before a verb never takes an -s.",
-   "explanation": "« Leur » has two jobs. Before a verb, it means to them and never changes: « je leur parle », « je leur ai donné les clés ». Before a noun, it means their and takes -s for several things: « leur maison », « leurs enfants ».",
+   "explanation": "« Leur » can be a pronoun or a possessive. Before a verb, it means to them and never changes: « je leur parle », « je leur ai donné les clés ». Before a noun, it means their and takes -s for several things: « leur maison », « leurs enfants ».",
    "examples": [
     {
      "wrong": "Je leurs ai écrit.",
@@ -4121,7 +4121,7 @@
    "category": "sound-alikes",
    "level": "A2",
    "title": "Et or est?",
-   "summary": "Et is and, est is is.",
+   "summary": "Et means and; est means is.",
    "explanation": "« Et » joins words: du pain et du fromage. « Est » is être: il est, c'est. They sound alike, and many speakers say them the same way. If you can swap it for « était », write « est ».",
    "examples": [
     {
@@ -4862,7 +4862,7 @@
    "level": "B1",
    "title": "Ces or ses?",
    "summary": "Ces is these or those, ses is his, her, or its.",
-   "explanation": "« Ces » points: ces livres-là (those books). « Ses » owns: ses livres (his or her books). They sound the same. If you can add -là after the noun, write « ces ».",
+   "explanation": "« Ces » means these or those: ces livres-là (those books). « Ses » means his, her, or its: ses livres (his or her books). They sound the same. If you can add -là after the noun, write « ces ».",
    "examples": [
     {
      "wrong": "Il a perdu ces clés.",
@@ -5316,7 +5316,7 @@
    "category": "calques",
    "level": "B2",
    "title": "Aborder un problème, not « adresser un problème »",
-   "summary": "In French you adresser a letter, not a problem.",
+   "summary": "Adresser is used with a letter or a remark, not with a problem.",
    "explanation": "« Adresser » is to address a letter or a remark to someone: « adresser une demande à la mairie ». To address a problem or an issue, say « aborder » (bring up), « traiter » (deal with), or « régler » (solve). « Adresser un problème » is a common anglicism in business French, and Québec's language office flags it.",
    "examples": [
     {
@@ -6052,7 +6052,7 @@
    "category": "sound-alikes",
    "level": "C2",
    "title": "Perpétrer or perpétuer?",
-   "summary": "You perpétrer a crime; you perpétuer a tradition.",
+   "summary": "Perpétrer is to commit a crime; perpétuer is to keep a tradition alive.",
    "explanation": "« Perpétrer » means to commit, and only takes crimes and misdeeds: « perpétrer un attentat ». « Perpétuer » means to keep something going: « perpétuer une tradition, un souvenir ». To remember which is which, link « perpétuer » to « perpétuel »: it goes on and on.",
    "examples": [
     {
@@ -6110,7 +6110,7 @@
    "category": "sound-alikes",
    "level": "C2",
    "title": "Infester or infecter?",
-   "summary": "Pests infester a place; germs infecter a wound.",
+   "summary": "Infester is for pests in a place; infecter is for germs in a wound.",
    "explanation": "« Infester » means to overrun, of pests or weeds: « une maison infestée de cafards ». « Infecter » means to infect, of germs, viruses, or pollution: « la plaie s'est infectée ». A building full of rats is « infesté », not « infecté ».",
    "examples": [
     {
@@ -6273,7 +6273,7 @@
    "category": "sound-alikes",
    "level": "C2",
    "title": "Irruption or éruption?",
-   "summary": "You faire irruption into a room; a volcano is in éruption.",
+   "summary": "Faire irruption is to burst into a room; une éruption is what a volcano does.",
    "explanation": "« Faire irruption » means to burst in: « il a fait irruption dans la réunion ». « Une éruption » is what a volcano does, or a sudden rash: « le volcan est entré en éruption », « une éruption de boutons ». The start of the word helps: « ir- » is in, as in bursting in, and « é- » is out, as lava comes out.",
    "examples": [
     {

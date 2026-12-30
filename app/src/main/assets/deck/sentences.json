@@ -1,6 +1,6 @@
 {
  "id": "sentences",
- "version": 28,
+ "version": 29,
  "name": "OuiLearn sentences from lessons and Common mistakes",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -16248,7 +16248,7 @@
    "en": [
     "I'm twenty."
    ],
-   "notes": "Age is something you have in French. Not « Je suis vingt ans. »",
+   "notes": "French gives an age with avoir (to have). Not « Je suis vingt ans. »",
    "tags": [
     "mistake:age"
    ],
@@ -16262,7 +16262,7 @@
    "en": [
     "My daughter is three."
    ],
-   "notes": "Age is something you have in French. Not « Ma fille est trois. »",
+   "notes": "French gives an age with avoir (to have). Not « Ma fille est trois. »",
    "tags": [
     "mistake:age"
    ],
@@ -16553,7 +16553,7 @@
    "en": [
     "I have to call my mother."
    ],
-   "notes": "The opposite trap: verbs that need à where English has none. Not « Je dois téléphoner ma mère. »",
+   "notes": "Some verbs take à in French where English has no preposition. Not « Je dois téléphoner ma mère. »",
    "tags": [
     "mistake:needs-a"
    ],
@@ -16567,7 +16567,7 @@
    "en": [
     "He didn't answer the question."
    ],
-   "notes": "The opposite trap: verbs that need à where English has none. Not « Il n'a pas répondu la question. »",
+   "notes": "Some verbs take à in French where English has no preposition. Not « Il n'a pas répondu la question. »",
    "tags": [
     "mistake:needs-a"
    ],
@@ -16586,7 +16586,7 @@
      "term": "Vous ressemblez à votre père."
     }
    ],
-   "notes": "The opposite trap: verbs that need à where English has none. Not « Tu ressembles ton père. »",
+   "notes": "Some verbs take à in French where English has no preposition. Not « Tu ressembles ton père. »",
    "tags": [
     "mistake:needs-a"
    ],
@@ -18386,7 +18386,7 @@
    "en": [
     "He's tall."
    ],
-   "notes": "Et is and, est is is. Not « Il et grand. »",
+   "notes": "Et means and; est means is. Not « Il et grand. »",
    "tags": [
     "mistake:et-est"
    ],
@@ -18400,7 +18400,7 @@
    "en": [
     "Some coffee and a croissant."
    ],
-   "notes": "Et is and, est is is. Not « Du café est un croissant. »",
+   "notes": "Et means and; est means is. Not « Du café est un croissant. »",
    "tags": [
     "mistake:et-est"
    ],
@@ -19046,7 +19046,7 @@
    "en": [
     "We need to address this problem."
    ],
-   "notes": "In French you adresser a letter, not a problem. Not « Nous devons adresser ce problème. »",
+   "notes": "Adresser is used with a letter or a remark, not with a problem. Not « Nous devons adresser ce problème. »",
    "tags": [
     "mistake:adresser"
    ],
@@ -19060,7 +19060,7 @@
    "en": [
     "The meeting will address the budget issue."
    ],
-   "notes": "In French you adresser a letter, not a problem. Not « La réunion va adresser la question du budget. »",
+   "notes": "Adresser is used with a letter or a remark, not with a problem. Not « La réunion va adresser la question du budget. »",
    "tags": [
     "mistake:adresser"
    ],
@@ -19420,7 +19420,7 @@
    "en": [
     "They carry on the family tradition."
    ],
-   "notes": "You perpétrer a crime; you perpétuer a tradition. Not « Ils perpètrent la tradition familiale. »",
+   "notes": "Perpétrer is to commit a crime; perpétuer is to keep a tradition alive. Not « Ils perpètrent la tradition familiale. »",
    "tags": [
     "mistake:perpetrer-perpetuer"
    ],
@@ -19434,7 +19434,7 @@
    "en": [
     "The burglary was committed during the night."
    ],
-   "notes": "You perpétrer a crime; you perpétuer a tradition. Not « Le cambriolage a été perpétué dans la nuit. »",
+   "notes": "Perpétrer is to commit a crime; perpétuer is to keep a tradition alive. Not « Le cambriolage a été perpétué dans la nuit. »",
    "tags": [
     "mistake:perpetrer-perpetuer"
    ],
@@ -19448,7 +19448,7 @@
    "en": [
     "The attic is overrun with mice."
    ],
-   "notes": "Pests infester a place; germs infecter a wound. Not « Le grenier est infecté de souris. »",
+   "notes": "Infester is for pests in a place; infecter is for germs in a wound. Not « Le grenier est infecté de souris. »",
    "tags": [
     "mistake:infester-infecter"
    ],
@@ -19462,7 +19462,7 @@
    "en": [
     "His wound became infected."
    ],
-   "notes": "Pests infester a place; germs infecter a wound. Not « Sa blessure s'est infestée. »",
+   "notes": "Infester is for pests in a place; infecter is for germs in a wound. Not « Sa blessure s'est infestée. »",
    "tags": [
     "mistake:infester-infecter"
    ],
@@ -19532,7 +19532,7 @@
    "en": [
     "The protesters burst into the hall."
    ],
-   "notes": "You faire irruption into a room; a volcano is in éruption. Not « Les manifestants ont fait éruption dans la salle. »",
+   "notes": "Faire irruption is to burst into a room; une éruption is what a volcano does. Not « Les manifestants ont fait éruption dans la salle. »",
    "tags": [
     "mistake:irruption-eruption"
    ],
@@ -19546,7 +19546,7 @@
    "en": [
     "The volcano erupted."
    ],
-   "notes": "You faire irruption into a room; a volcano is in éruption. Not « Le volcan est entré en irruption. »",
+   "notes": "Faire irruption is to burst into a room; une éruption is what a volcano does. Not « Le volcan est entré en irruption. »",
    "tags": [
     "mistake:irruption-eruption"
    ],

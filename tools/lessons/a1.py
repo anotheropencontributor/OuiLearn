@@ -10,9 +10,9 @@ _LESSONS = [
         "a1-greetings", "Say hello and goodbye", "Dire bonjour et au revoir",
         "Greet people and take your leave politely.",
         "Saluer quelqu'un et prendre congé poliment.",
-        "In France you say « bonjour » to everyone when you walk into a shop, a waiting room, or a lift, and skipping it sounds rude. "
-        "« Salut » is for friends. After about 6 p.m. « bonjour » becomes « bonsoir ». When you leave, « au revoir » always works, "
-        "and « bonne journée » or « bonne soirée » adds warmth.",
+        "In France you say « bonjour » to everyone when you walk into a shop, a waiting room, or a lift, and skipping it sounds rude. « Salut » is "
+        "for friends. After about 6 p.m. « bonjour » becomes « bonsoir ». When you leave, say « au revoir », often followed by « bonne journée » or "
+        "« bonne soirée ».",
         "#bonjour bonsoir #salut merci #au-revoir journée soirée",
         [
             ("Bonjour, madame.", "Hello (to a woman)."),
@@ -892,7 +892,7 @@ LESSONS = extend(_LESSONS, {
                     ]),
             section("Saying goodbye", "Prendre congé",
                     "« À » + a time is the French 'see you…': à demain, à lundi, à tout à l'heure (see you later today), à bientôt (see you soon). "
-                    "« Bonne journée », « bonne soirée », and « bon week-end » are wishes for what comes next.",
+                    "« Bonne journée », « bonne soirée », and « bon week-end » are wishes for the rest of the day, the evening, or the weekend.",
                     [
                         ("À tout à l'heure !", "See you later! (today)"),
                         ("À bientôt !", "See you soon!"),
@@ -985,7 +985,7 @@ LESSONS = extend(_LESSONS, {
                         ("quarante-sept", "forty-seven"),
                         ("cinquante-neuf", "fifty-nine"),
                     ]),
-            section("Endings that come and go", "Des consonnes finales qui changent",
+            section("Final consonants that change", "Des consonnes finales qui changent",
                     "On their own, « six » and « dix » end with an s sound. It drops before a consonant and turns into a z before a vowel or a silent h. "
                     "« Huit » loses its t before a consonant. The t of « vingt » is silent, except before a vowel or a silent h, and from 21 to 29.",
                     [

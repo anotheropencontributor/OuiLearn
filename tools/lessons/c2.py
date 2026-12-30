@@ -142,10 +142,10 @@ LESSONS = [
                         ("Tempête sur la côte atlantique : des milliers de maisons sans électricité.", "Storm on the Atlantic coast: thousands of homes without power."),
                     ]),
             section("Saying the same name another way", "Éviter les répétitions",
-                    "French style dislikes repeating a noun, so the press swaps in a set alternative: « l'Hexagone » for France, « "
-                    "la capitale » for Paris, « le locataire de l'Élysée » for the President. « La Belle Province » for Québec is "
-                    "mostly used elsewhere; in Québec itself it's often felt to be a cliché. Learn to recognise these names, or a "
-                    "short article can seem to be about four different things.",
+                    "French style dislikes repeating a noun, so the press swaps in a set alternative: « l'Hexagone » for France, « la capitale » "
+                    "for Paris, « le locataire de l'Élysée » for the President. « La Belle Province » for Québec is mostly used elsewhere; in "
+                    "Québec itself it's often felt to be a cliché. Learn to recognise these names, since one article may use several for the same "
+                    "place or person.",
                     [
                         ("Les ventes ont reculé dans tout l'Hexagone.", "Sales fell across France."),
                         ("Le locataire de l'Élysée doit s'exprimer ce soir.", "The President is due to speak tonight."),
@@ -240,10 +240,9 @@ LESSONS = [
         "c2-figures", "Use figures of speech", "Les figures de style",
         "Recognise and use euphemism, hyperbole, litotes, and oxymoron.",
         "Reconnaître et employer l'euphémisme, l'hyperbole, la litote et l'oxymore.",
-        "A figure of speech says more, less, or something other than what you mean. French speakers learn the names at school. "
-        "Euphemism softens (« il nous a quittés » for he died). Hyperbole exaggerates (« je meurs de faim »). Litotes says less to "
-        "mean more (« ce n'est pas mauvais » for it's good). An oxymoron joins opposites (« cette obscure clarté », Corneille). "
-        "You'll meet them in speeches, ads, and the press, and in everyday talk.",
+        "French speakers learn the names of the figures of speech at school, and these four are common. Euphemism softens (« il nous a quittés » "
+        "for he died). Hyperbole exaggerates (« je meurs de faim »). Litotes says less to mean more (« ce n'est pas mauvais » for it's good). An "
+        "oxymoron joins opposites (« cette obscure clarté », Corneille). You'll meet them in speeches, ads, and the press, and in everyday talk.",
         "euphémisme hyperbole oxymore exagérer disparaître",
         [
             ("Il nous a quittés l'an dernier.", "He passed away last year (literally: he left us).", "A euphemism for « il est mort »."),
@@ -286,8 +285,8 @@ LESSONS = [
         ],
         more=[
             section("Softening: euphemism", "Adoucir : l'euphémisme",
-                    "Euphemisms are everywhere in public language: « un plan social » for job cuts, « le troisième âge » for old age, « un demandeur "
-                    "d'emploi » for someone out of work, « disparaître » for to die. Spotting them is part of reading the press critically.",
+                    "Euphemisms are common in public language: « un plan social » for job cuts, « le troisième âge » for old age, « un demandeur "
+                    "d'emploi » for someone out of work, « disparaître » for to die.",
                     [
                         ("L'entreprise annonce un plan social.", "The company announces job cuts."),
                         ("Elle a disparu à l'âge de 90 ans.", "She died at the age of 90."),
@@ -296,9 +295,9 @@ LESSONS = [
                         ("La mairie organise des activités pour le troisième âge.", "The town hall organises activities for older people.", "« Le troisième âge », the third age, softens « les vieux »."),
                     ]),
             section("Saying more or saying less", "Exagérer ou dire moins",
-                    "Hyperbole and litotes pull in opposite directions. Hyperbole is the everyday one: « c'est la fin du monde », « j'ai attendu "
-                    "des siècles ». Litotes works like 'not bad' in English: a negative that means a strong positive, as in « ce n'est pas donné » "
-                    "(it's expensive) or « il n'est pas idiot » (he's clever).",
+                    "Hyperbole is common in everyday speech: « c'est la fin du monde », « j'ai attendu des siècles ». Litotes works like 'not bad' "
+                    "in English: a negative that means a strong positive, as in « ce n'est pas donné » (it's expensive) or « il n'est pas idiot » "
+                    "(he's clever).",
                     [
                         ("J'ai attendu des siècles chez le médecin.", "I waited for ages at the doctor's."),
                         ("Ce n'est pas la fin du monde.", "It's not the end of the world.", "The hyperbole, denied: it isn't that serious."),
@@ -308,7 +307,7 @@ LESSONS = [
         ],
     ),
     lesson(
-        "c2-famous-lines", "Catch famous lines", "Reconnaître les citations célèbres",
+        "c2-famous-lines", "Recognise famous lines", "Reconnaître les citations célèbres",
         "Recognise the quotations French speakers drop into conversation and headlines, and the twists they give them.",
         "Reconnaître les citations que l'on glisse dans la conversation et les titres, et la façon dont on les détourne.",
         "Some lines from history, literature, and philosophy are so well known that French speakers quote them half-way, or twist them for a joke or "
@@ -344,10 +343,10 @@ LESSONS = [
                   ["Après lui, le déluge !", "Il faut cultiver notre jardin !", "Je pense, donc je suis !"], "Après lui, le déluge !",
                   "After him, the flood!", "« Après nous, le déluge », turned to « lui », mocks someone who doesn't care what comes next."),
             build("Le cœur a ses raisons que la raison ne connaît point.", "The heart has its reasons that reason knows nothing of.", extra=["sait"],
-                why="Pascal plays on two senses: « ses raisons » are motives, and « la raison » is reason. You « connaître » a "
-                    "thing; « savoir » is for facts and skills."),
+                why="Pascal plays on two senses: « ses raisons » are motives, and « la raison » is reason. « Connaître » is to be familiar with "
+                    "something; « savoir » is for facts and skills."),
             build("Après nous, le déluge.", "After us, the flood.", extra=["pluie"],
-                why="« Le déluge » is the biblical Flood, so no ordinary rain will do."),
+                why="The quotation always has « le déluge », the biblical Flood. « La pluie » is rain."),
             translate("I remember. (Québec's motto)", "Je me souviens.",
                       why="Québec's motto: « Je me souviens »."),
         ],
@@ -377,9 +376,9 @@ LESSONS = [
         "Tell apart words that look alike, and avoid saying the same thing twice.",
         "Distinguer les paronymes et éviter les pléonasmes.",
         "Paronyms are words that look or sound alike but mean different things: « conjecture » (a guess) and « conjoncture » (the economic "
-        "situation), « éminent » (distinguished) and « imminent » (about to happen). Native speakers mix them up too, and the slip is noticed. "
-        "A pleonasm says the same thing twice: « monter en haut », « prévoir à l'avance ». Some are common in speech, but "
-        "careful writing leaves out the extra words. Usage guides also advise against « voire même », since « voire » already means and even.",
+        "situation), « éminent » (distinguished) and « imminent » (about to happen). Native speakers mix them up too. A pleonasm says the same "
+        "thing twice: « monter en haut », « prévoir à l'avance ». Some are common in speech, but careful writing leaves out the extra words. Usage "
+        "guides also advise against « voire même », since « voire » already means and even.",
         "conjecture conjoncture éminent imminent perpétrer perpétuer prévoir collaborer",
         [
             ("La conjoncture économique est difficile.", "The economic situation is difficult."),
@@ -415,7 +414,7 @@ LESSONS = [
                   "Parce que « prévoir » veut déjà dire « voir avant ».", "Because 'prévoir' already means 'to see ahead'.",
                   "« Prévoir à l'avance » is a pleonasm: the prefix pré- already says before."),
             build("Ces fêtes perpétuent une vieille tradition.", "These festivals keep an old tradition alive.", extra=["perpètrent"],
-                why="You « perpétuer » a tradition, and « perpétrer » a crime."),
+                why="« Perpétuer » goes with a tradition, and « perpétrer » with a crime."),
             build("Votre éminent collègue a été consulté.", "Your distinguished colleague was consulted.", extra=["imminent"],
                 why="« Éminent » goes with a person; « imminent » with an event about to happen."),
             translate("These are only guesses.", "Ce ne sont que des conjectures.",
@@ -446,7 +445,7 @@ LESSONS = [
         ],
     ),
     lesson(
-        "c2-one-phrase-words", "Words that live in one phrase", "Les mots d'une seule expression",
+        "c2-one-phrase-words", "Words used in one phrase only", "Les mots d'une seule expression",
         "Recognise old words that survive in set phrases, and use those phrases in the right register.",
         "Reconnaître des mots anciens qui survivent dans des locutions, et employer celles-ci dans le bon registre.",
         "Some words, or meanings of words, survive in a single phrase. In « avoir maille à partir », « maille » is an old coin of the lowest value and « partir » still means to share: nobody can "
@@ -502,8 +501,9 @@ LESSONS = [
         ],
         more=[
             section("Where they come from", "D'où elles viennent",
-                    "The law and the Church left many of them. « L'amende honorable » was a public confession of a crime. « Le chapitre » is the assembly of monks or canons, where some had a voice and "
-                    "others hadn't. « Fi ! » was a cry of disgust, and « faire fi de » is to treat something as if it were worth nothing.",
+                    "Many come from the law or the Church. « L'amende honorable » was a public confession of a crime. « Le chapitre » is the "
+                    "assembly of monks or canons, where some had a voice and others hadn't. « Fi ! » was a cry of disgust, and « faire fi de » is "
+                    "to treat something as if it were worth nothing.",
                     [
                         ("Faisant fi des conseils de son avocat, elle a tout avoué.", "Disregarding her lawyer's advice, she confessed to everything."),
                         ("Dans cette famille, les enfants ont voix au chapitre.", "In this family, the children have a say."),
@@ -592,8 +592,8 @@ LESSONS = [
     ),
     lesson(
         "c2-hard-agreement", "Difficult agreements", "Les accords difficiles",
-        "Make the verb agree when grammar and meaning pull in different directions.",
-        "Accorder le verbe quand la grammaire et le sens ne vont pas dans la même direction.",
+        "Make the verb agree when the grammar and the meaning don't match.",
+        "Accorder le verbe quand la grammaire et le sens ne concordent pas.",
         "« La plupart des » looks singular, but it means many people or things, so the verb is plural: « la plupart sont partis ». "
         "« Plus d'un » means at least two and takes the singular, while « moins de deux » takes the plural. With « une foule de » "
         "and « une majorité de », both are right: the singular looks at the group, the plural at the people in it. Choose one and "
@@ -671,10 +671,10 @@ LESSONS = [
         "c2-speech", "Give a speech", "Prononcer un discours",
         "Open, pace, and end a speech for a wedding, a prize, or a farewell.",
         "Ouvrir, rythmer et conclure un discours de mariage, de remise de prix ou de départ.",
-        "A French speech opens by the rules. You greet the audience (« Mesdames, Messieurs »), thank them for coming, and say why "
-        "you have the floor. After that, rhythm matters most. An « anaphore » starts several sentences with the same words, and a "
-        "« gradation » climbs from a weak word to a strong one. A « question rhétorique » lets the audience answer in silence. Good "
-        "written French avoids repeating itself, but listeners can't turn back a page, so a speech repeats on purpose.",
+        "A French speech usually opens the same way. You greet the audience (« Mesdames, Messieurs »), thank them for coming, and say why you have "
+        "the floor. Three figures of speech give it rhythm. An « anaphore » starts several sentences with the same words, and a « gradation » goes "
+        "from a weak word to a strong one. A « question rhétorique » lets the audience answer in silence. Good written French avoids repetition, "
+        "but a speech uses it to help the audience follow.",
         "discours honneur cérémonie remercier",
         [
             ("Mesdames, Messieurs, je vous remercie d'être venus si nombreux.", "Ladies and gentlemen, thank you all for coming in such numbers."),
@@ -697,7 +697,8 @@ LESSONS = [
                 "« J'ai le plaisir de » opens a speech or an introduction. « J'ai le désir de » would mean that you'd like to, and « merci » doesn't follow « j'ai le ».",
                 accept=["bonheur", "privilège"]),
             gap("C'est une bonne idée, une grande idée, une idée ___ !", "It's a good idea, a great idea, a brilliant idea!", ["géniale", "correcte", "acceptable"], "géniale",
-                "A « gradation » climbs, so the last word has to be the strongest. « Correcte » and « acceptable » would bring the sentence down.",
+                "A « gradation » gets stronger and stronger, so the last word has to be the strongest. « Correcte » and « acceptable » would bring "
+                "the sentence down.",
                 accept=["brillante", "formidable", "extraordinaire", "exceptionnelle", "lumineuse", "merveilleuse", "fantastique", "remarquable"]),
             reply("Et qui a rendu tout cela possible ?", "And who made all this possible?",
                   ["Vous, et vous seuls.", "Je ne sais pas du tout, je vais me renseigner.", "Ce n'est pas mon problème."], "Vous, et vous seuls.",
@@ -720,16 +721,17 @@ LESSONS = [
         ],
         more=[
             section("Taking the floor", "Prendre la parole",
-                    "Greet people in order of rank, the highest first, by title, and everyone else last: « Madame la Maire, chers collègues, chers amis ». « Mesdames, Messieurs » and "
-                    "« Mesdames et Messieurs » are both right. « C'est avec » + feeling + « que » is a classic first line.",
+                    "Greet people in order of rank, the highest first, by title, and everyone else last: « Madame la Maire, chers collègues, chers "
+                    "amis ». « Mesdames, Messieurs » and « Mesdames et Messieurs » are both right. « C'est avec » + feeling + « que » is a common "
+                    "first line.",
                     [
                         ("Madame la Maire, chers collègues, chers amis, bonsoir.", "Madam Mayor, dear colleagues, dear friends, good evening.", "In Québec, « Madame la Mairesse » is usual. In France, you'll also hear « Madame le Maire »."),
                         ("C'est avec une grande émotion que je prends la parole.", "It is with great emotion that I speak to you."),
                         ("Permettez-moi de saluer nos invités.", "Allow me to welcome our guests."),
                     ]),
             section("Three figures for rhythm", "Trois figures pour le rythme",
-                    "The first example repeats its opening words (« anaphore »), the second climbs (« gradation »), and the third asks a question that "
-                    "everyone in the room can answer (« question rhétorique »).",
+                    "The first example repeats its opening words (« anaphore »), the second goes from weak to strong (« gradation »), and the third "
+                    "asks a question that everyone in the room can answer (« question rhétorique »).",
                     [
                         ("Nous voulons la paix, nous voulons la justice, nous voulons vivre ensemble.", "We want peace, we want justice, we want to live together."),
                         ("Je l'ai demandé, je l'ai réclamé, je l'ai exigé.", "I asked for it, I called for it, I demanded it."),
@@ -747,13 +749,12 @@ LESSONS = [
     ),
     lesson(
         "c2-no-article", "When French drops the article", "L'absence d'article",
-        "Leave the article out, and hear what changes when it's there.",
-        "Supprimer l'article et entendre ce qui change quand il est là.",
-        "French puts an article before almost every noun, so a noun without one stands out. After « avec » and « sans », a bare "
-        "noun says how something is done: « avec patience », « sans bruit ». Add an adjective and the article usually comes back: "
-        "« avec une patience infinie ». A thing normally keeps its article after « avec »: « un café avec du lait », but « sans "
-        "lait ». « Par » with no article counts: « trois fois par semaine ». And a noun placed beside a name to say who or what it "
-        "is often has none: « Paris, capitale de la France ».",
+        "Know when to leave the article out, and what changes when it's there.",
+        "Savoir quand supprimer l'article, et ce qui change quand il est là.",
+        "French puts an article before almost every noun, but some constructions have none. After « avec » and « sans », a bare noun says how "
+        "something is done: « avec patience », « sans bruit ». Add an adjective and the article usually comes back: « avec une patience infinie ». "
+        "A thing normally keeps its article after « avec »: « un café avec du lait », but « sans lait ». « Par » with no article counts: « trois "
+        "fois par semaine ». And a noun placed beside a name to say who or what it is often has none: « Paris, capitale de la France ».",
         "patience bruit capitale article",
         [
             ("Il a répondu avec patience à toutes nos questions.", "He patiently answered all our questions.", ["Il a répondu à toutes nos questions avec patience."]),
@@ -795,8 +796,9 @@ LESSONS = [
         ],
         more=[
             section("Sans and ni", "Avec « sans » et « ni »",
-                    "« Sans » and « ni… ni » drop « un », « une », « du », « de la », and « des »: « sans sucre », « ni thé ni café ». After « être », the article stays: « ce n'est ni du thé ni du café ». After « sans », sense decides "
-                    "the number. A tree has many leaves, so « un arbre sans feuilles », but a question has one answer: « sans réponse ».",
+                    "« Sans » and « ni… ni » drop « un », « une », « du », « de la », and « des »: « sans sucre », « ni thé ni café ». After « être "
+                    "», the article stays: « ce n'est ni du thé ni du café ». After « sans », the meaning decides between singular and plural. A "
+                    "tree has many leaves, so « un arbre sans feuilles », but a question has one answer: « sans réponse ».",
                     [
                         ("Je prends mon café sans sucre.", "I take my coffee without sugar."),
                         ("Il ne boit ni thé ni café.", "He drinks neither tea nor coffee.", ["Il ne boit ni café ni thé."]),
@@ -811,8 +813,9 @@ LESSONS = [
                         ("Simple employé, il est devenu directeur.", "He started as an ordinary employee and became director."),
                     ]),
             section("En, set phrases, and lists", "« En », locutions et énumérations",
-                    "« En » is nearly always followed by a bare noun: « en colère ». With an adjective, some phrases keep it (« en mauvais état », « en pleine forme »), and others change the preposition: « dans une colère noire ». "
-                    "Many set phrases have no article (« prendre congé », « rendre service »), and in a story, a list without articles moves faster.",
+                    "« En » is nearly always followed by a bare noun: « en colère ». With an adjective, some phrases keep it (« en mauvais état », "
+                    "« en pleine forme »), and others change the preposition: « dans une colère noire ». Many set phrases have no article ("
+                    "« prendre congé », « rendre service »), and a story can leave the articles out of a list to speed it up.",
                     [
                         ("Il est entré dans une colère noire.", "He flew into a rage."),
                         ("Elle nous a rendu service plus d'une fois.", "She has helped us more than once.", ["Elle nous a plus d'une fois rendu service."]),
@@ -822,8 +825,8 @@ LESSONS = [
     ),
     lesson(
         "c2-free-indirect", "Free indirect speech", "Le style indirect libre",
-        "Hear a character's thoughts inside the narration, and read the tenses historians and novelists play with.",
-        "Entendre les pensées d'un personnage dans le récit et lire les temps dont jouent historiens et romanciers.",
+        "Recognise a character's thoughts inside the narration, and the special uses of tenses in history books and novels.",
+        "Reconnaître les pensées d'un personnage dans le récit et les emplois particuliers des temps chez les historiens et les romanciers.",
         "Novels often give a character's thoughts with no « il pensa que » and no quotation marks: « Elle relut la lettre. "
         "Qu'allait-elle répondre ? » The narrator still says « elle », but the question is hers. This is « le style indirect "
         "libre ». The tenses move back as in reported speech: the imparfait (past, a description or a habit) for what she thinks now, the "
@@ -886,9 +889,9 @@ LESSONS = [
                         ("Oh ! quelle impossibilité !", "Oh, how impossible it was!"),
                         ("Rien, d'ailleurs, ne valait la peine d'une recherche ; tout mentait !", "Besides, nothing was worth looking for; everything was a lie!"),
                     ]),
-            section("Tenses that travel", "Des temps qui voyagent",
-                    "The « futur historique » looks ahead from the past: this is what came next. The « imparfait narratif » does the opposite of what you "
-                    "were taught. With a precise date or time, it tells one finished event, and gives it weight.",
+            section("Narrative uses of tenses", "Les emplois narratifs des temps",
+                    "The « futur historique » looks ahead from the past: this is what came next. The « imparfait narratif » is an exception to the "
+                    "usual rule. With a precise date or time, it tells one finished event, and makes it stand out.",
                     [
                         ("La ville ne s'en remettra jamais.", "The city would never recover."),
                         ("Elle publiera encore trois romans.", "She would go on to publish three more novels."),

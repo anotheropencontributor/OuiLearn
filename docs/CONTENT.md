@@ -492,7 +492,7 @@ The *Slang and modern expressions* and *Texting and online life* topics go out o
 Common mistakes for English speakers, written by hand. Each mistake has:
 
 - an `id`, a `level`, a `title`, a one-line `summary`, and an `explanation`
-- a `category`, one of the `categories` at the top of the file: calques (*said the English way*), verbs and their prepositions, false friends, grammar traps, and words that sound alike (*a* or *à*, *ces* or *ses*, *conjecture* or *conjoncture*)
+- a `category`, one of the `categories` at the top of the file: calques (*said the English way*), verbs and their prepositions, false friends, grammar, and words that sound alike (*a* or *à*, *ces* or *ses*, *conjecture* or *conjoncture*)
 - some `examples`, each with `wrong`, `right`, and `en`. An example the summary doesn't fit also has a `note`, which its sentence card shows instead.
 - at least two `drills`. A drill with `choices` is multiple choice. Without them it is typed, and `accept` lists other correct answers. `why` is required. It is shown after every answer and should say why the answer is right and, for multiple choice, why the other choices are wrong.
 - an optional `practice` (`tenses`, as `VerbTense` names, `gender`, `small_words`, `which_tense`, and `topics`), which adds a **Practise it** row that opens Conjugation in those tenses, Le or la, Small words (`small_words`), Which tense? (`which_tense`), or the words of a topic, as for lessons below. The page of a topic named there leads to the mistake.

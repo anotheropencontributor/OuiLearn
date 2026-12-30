@@ -677,7 +677,7 @@ NO_POINT = {
 # « Ask the time » says "telling the time". A term the learner may not know, such as "negation" beside « Say never,
 # nothing, nobody », is new, and stays.
 SAID = {
-    "a1-counting", "a1-silent-letters", "a1-time", "a1-plurals", "a2-times-dates", "a2-how-long",
+    "a1-counting", "a1-silent-letters", "a1-time", "a2-times-dates", "a2-how-long",
     "b1-subjunctive", "b1-if", "b2-cause", "b2-passive", "c1-connectors", "c1-subjunctive",
     "c1-cause-shades", "c1-reporting-verbs", "c2-hard-agreement", "c2-no-article", "c2-literary-subjunctive",
 }

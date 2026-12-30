@@ -325,7 +325,7 @@ Each has its title and what it teaches. A lesson can hold more than its line say
 - `a1-adjectives` | Adjectives: agreement and place | Make an adjective agree with its noun and put it in the right place.
 - `a1-days` | Days and plans | Name the days and arrange when to meet.
 - `a1-weather` | Talk about the weather | Say what the weather is like and react to it.
-- `a1-plurals` | One cake, two cakes: the plural | Talk about several things, and hear when there is more than one.
+- `a1-plurals` | The plural of nouns | Talk about several things, and hear when there is more than one.
 - `a1-au-du` | Au, du, aux | Join à and de with le and les: au cinéma, du bureau, aux États-Unis.
 - `a1-directions` | Find your way | Ask where a place is and follow simple directions.
 - `a1-home` | Describe your home | Say where you live and what's in your home.
@@ -381,7 +381,7 @@ Each has its title and what it teaches. A lesson can hold more than its line say
 - `b1-opinion` | Give your opinion | Say what you think and ask others for their view.
 - `b1-agree` | Agree and disagree | Agree, disagree, and partly agree without sounding rude.
 - `b1-advice` | Give advice | Suggest what someone should do.
-- `b1-coup` | Expressions with « coup » | Use the everyday « coup de… » expressions that French speakers reach for all the time.
+- `b1-coup` | Expressions with « coup » | Use the most common « coup de… » expressions.
 - `b1-complain` | Make a complaint | Explain a problem firmly and politely and ask for a solution.
 - `b1-indefinites` | Some, several, each, none | Talk about a few, several, each one, or none at all.
 - `b1-feelings` | Express feelings | Say how you feel about something and why.
@@ -392,7 +392,7 @@ Each has its title and what it teaches. A lesson can hold more than its line say
 - `b2-casual` | Speak casually | Understand and use relaxed everyday spoken French.
 - `b1-quebec` | Chat with Quebecers | Understand and use common Québec everyday expressions.
 - `b1-pronoun-order` | Put two pronouns together | Use two pronouns together, as in je le lui donne and je t'en parle.
-- `b2-sound-native` | Sound like a native | Drop the textbook phrasing and use the set phrases people actually say.
+- `b2-sound-native` | Sound like a native | Use the set phrases people say in everyday conversation.
 - `b2-passive` | Use the passive | Use the passive, and the everyday ways French avoids it.
 - `b1-travel-trouble` | Sort out travel problems | Explain a delay, a cancellation, or lost luggage, and ask for a new ticket or a refund.
 - `b1-lequel-celui` | Which one? This one | Ask which one, and answer without repeating the noun.
@@ -414,9 +414,9 @@ Each has its title and what it teaches. A lesson can hold more than its line say
 - `b2-subjunctive-past` | The subjonctif passé | Use the subjonctif passé (past subjunctive) for something already done, after feelings, doubts, and bien que.
 - `b2-hedge` | Soften what you say | Hedge, soften, and avoid sounding blunt.
 - `b2-concession` | Concede a point | Admit one thing, then say what is true all the same.
-- `b2-mood-idioms` | Moods and feelings | Say how you feel with the right verb, and with the right strength.
-- `c1-emphasis` | Add emphasis | Highlight what matters with cleft sentences and dislocation.
-- `b2-anecdote` | Tell an anecdote | Tell a short, lively story that keeps people listening.
+- `b2-mood-idioms` | Moods and feelings | Say how you feel, with the right verb and the right idiom.
+- `c1-emphasis` | Add emphasis | Stress one part of a sentence, with « c'est… que » or by naming the topic first.
+- `b2-anecdote` | Tell an anecdote | Tell a short, lively story.
 - `b2-purpose` | Saying why: purpose | Say what you do something for, with pour, afin de, de peur de, de façon à, and en vue de.
 - `b2-love-quarrels` | Love, friends, and quarrels | Talk about falling in love, falling out, and making up, with the right preposition and pronoun.
 - `b2-agreement` | Past participle agreement with avoir | Make a participle agree when its direct object comes before avoir.
@@ -449,7 +449,7 @@ Each has its title and what it teaches. A lesson can hold more than its line say
 - `c1-adjective-place` | Adjectives that change meaning | Put an adjective before or after the noun, depending on what you mean.
 - `c1-participles` | Participle clauses | Write compact sentences with participles: ayant fini, une fois arrivée, le repas terminé.
 - `c1-presentation` | Give a presentation | Structure a talk and guide the audience through it.
-- `c1-number-idioms` | Numbers that don't count | Recognise the numbers French uses for a little, a lot, and never.
+- `c1-number-idioms` | Number idioms | Recognise the numbers French uses for a little, a lot, and never.
 - `c1-verb-prepositions` | One verb, two prepositions | Choose between à and de when the choice changes the verb's meaning.
 - `c1-feedback` | Give tactful criticism | Give critical feedback without offending.
 - `c1-collocations` | Words that go together | Pick the verb or the adverb a French reader expects.
@@ -458,23 +458,23 @@ Each has its title and what it teaches. A lesson can hold more than its line say
 - `c1-official-language` | Read official letters | Understand and answer letters from administrations, landlords, and companies.
 - `b2-weather-colour-idioms` | Weather, nature, and colour idioms | Use colours, water, and fire to talk about moods, plans, and risks.
 - `c1-english-words` | English words in French | Know which English words are used in France, which in Québec, and which aren't really English.
-- `c1-irony` | Irony and understatement | Recognise what people mean when they don't say it.
-- `c1-news-idioms` | Idioms in the news | Follow the battle images of French news, and hear when one takes sides.
+- `c1-irony` | Irony and understatement | Recognise irony and understatement from the tone and the situation.
+- `c1-news-idioms` | Idioms in the news | Understand the military idioms of French news, and notice when one takes sides.
 
 ### C2 lessons
 
 - `c2-nuance` | Argue with nuance | Concede, qualify, and conclude like a careful writer: force est de constater, il n'en demeure pas moins, quand bien même.
 - `c2-inversion` | Stylistic inversion | Put the subject after the verb where careful French expects it: after peut-être, sans doute, à peine, and aussi, after a quotation, and in relative clauses.
 - `c2-press` | Read the press | Decode headlines, the names that stand for institutions, and the ways the press avoids repeating itself.
-- `c2-hard-agreement` | Difficult agreements | Make the verb agree when grammar and meaning pull in different directions.
+- `c2-hard-agreement` | Difficult agreements | Make the verb agree when the grammar and the meaning don't match.
 - `c2-precise-words` | Choose the precise word | Tell apart words that look alike, and avoid saying the same thing twice.
 - `c2-literary-ne` | Ne on its own | Use ne without pas where careful French allows it, and recognise the ne that negates nothing.
 - `c2-figures` | Use figures of speech | Recognise and use euphemism, hyperbole, litotes, and oxymoron.
 - `c2-speech` | Give a speech | Open, pace, and end a speech for a wedding, a prize, or a farewell.
-- `c2-famous-lines` | Catch famous lines | Recognise the quotations French speakers drop into conversation and headlines, and the twists they give them.
-- `c2-no-article` | When French drops the article | Leave the article out, and hear what changes when it's there.
-- `c2-one-phrase-words` | Words that live in one phrase | Recognise old words that survive in set phrases, and use those phrases in the right register.
-- `c2-free-indirect` | Free indirect speech | Hear a character's thoughts inside the narration, and read the tenses historians and novelists play with.
+- `c2-famous-lines` | Recognise famous lines | Recognise the quotations French speakers drop into conversation and headlines, and the twists they give them.
+- `c2-no-article` | When French drops the article | Know when to leave the article out, and what changes when it's there.
+- `c2-one-phrase-words` | Words used in one phrase only | Recognise old words that survive in set phrases, and use those phrases in the right register.
+- `c2-free-indirect` | Free indirect speech | Recognise a character's thoughts inside the narration, and the special uses of tenses in history books and novels.
 - `c2-older-french` | Read older French | Read texts from the 16th to the 18th century: old spellings, old words, and old negations.
 - `c2-literary-subjunctive` | The literary subjonctif | Understand the subjonctif imparfait (imperfect subjunctive) and plus-que-parfait on their own: eût-il su, fût-ce, dût-il, qui l'eût cru.
 - `c2-legal` | Read a contract and the law | Understand the set phrases of contracts, terms and conditions, and legal texts.

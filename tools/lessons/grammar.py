@@ -76,7 +76,7 @@ A1 = [
                         ("Tu as la clé ?", "Have you got the key?"),
                         ("Elle est médecin.", "She's a doctor.", "With an adjective, the article comes back: « c'est un bon médecin »."),
                     ]),
-            section("Some, any, or nothing", "Du, de la, des",
+            section("Du, de la, des", "Du, de la, des",
                     "Where English says some or any, or nothing at all, French needs « du, de la, de l' », or « des ». "
                     "After a word of quantity, just « de »: « beaucoup de sucre », « un kilo de pommes ».",
                     [
@@ -874,9 +874,9 @@ A1 = [
         "a1-nasal-vowels", "Say on, an, in, and u", "Les voyelles nasales et le u",
         "Tell « bon » from « bonne », « cinq » from « cent », and « tu » from « tout ».",
         "Distinguer « bon » de « bonne », « cinq » de « cent » et « tu » de « tout ».",
-        "In « bon », the n isn't said as an n. It tells you to let the vowel out through your nose as well as your mouth, and to stop before your tongue goes up for an n. "
-        "These are the nasal vowels. Three do most of the work: « on » as in « bon », « an » or « en » as in « blanc » and « cent », and « in » or « ain » as in « vin » "
-        "and « pain ». Order « un bon vin blanc » and you have said them all.",
+        "In « bon », the n isn't said as an n. It tells you to let the vowel out through your nose as well as your mouth, and to stop before your "
+        "tongue goes up for an n. These are the nasal vowels. There are three main ones: « on » as in « bon », « an » or « en » as in « blanc » and "
+        "« cent », and « in » or « ain » as in « vin » and « pain ». « Un bon vin blanc » (a good white wine) has all three.",
         "vin pain vent oncle tante cousin maman temps bon:adjectif blanc",
         [
             ("Un bon vin blanc, s'il vous plaît.", "A good white wine, please.", "Four nasal vowels in a row, one in each of the first four words."),
@@ -956,7 +956,7 @@ A1 = [
         ],
     ),
     lesson(
-        "a1-plurals", "One cake, two cakes: the plural", "Le pluriel des noms",
+        "a1-plurals", "The plural of nouns", "Le pluriel des noms",
         "Talk about several things, and hear when there is more than one.",
         "Parler de plusieurs choses et entendre s'il y en a plus d'une.",
         "Most nouns add an -s in the plural, as in English: « un livre, des livres ». But nobody says this -s, so « livre » and « livres » sound the same. What you hear is the word "
@@ -984,7 +984,7 @@ A1 = [
             gap("Paul a les ___ noirs.", "Paul has black hair.", ["cheveux", "chevaux", "cheveu"], "cheveux",
                 "Hair on the head is « les cheveux », always with -eux when you mean all of it. « Chevaux » are horses, and « cheveu » is one single hair."),
             gap("___ magasins sont fermés.", "The shops are closed.", ["Les", "Le", "La"], "Les",
-                "« Magasins » and « sont » are plural, so « les ». « Magasin » and « magasins » sound the same, so « les » does the work when you speak."),
+                "« Magasins » and « sont » are plural, so « les ». « Magasin » and « magasins » sound the same, so in speech « les » shows the plural."),
             gap("Il y a deux ___ pour Lyon.", "There are two buses to Lyon.", ["bus", "buses", "buss"], "bus",
                 "A noun that ends in -s stays as it is: « un bus, deux bus ». « Buses » is the English plural."),
             reply("Vous désirez ?", "What would you like?",
@@ -1007,8 +1007,9 @@ A1 = [
         ],
         more=[
             section("What you hear", "Ce qu'on entend",
-                    "Since the -s is silent, the small word in front carries the plural: « un » becomes « des », « le » and « la » become « les », « mon » and « ma » become « mes ». "
-                    "Before a vowel or a silent h, you also hear a z: « les amis », « mes enfants ». The verb can help too, as with « est » and « sont ».",
+                    "Since the -s is silent, you hear the plural in the small word in front: « un » becomes « des », « le » and « la » become « les "
+                    "», « mon » and « ma » become « mes ». Before a vowel or a silent h, you also hear a z: « les amis », « mes enfants ». The verb "
+                    "can help too, as with « est » and « sont ».",
                     [
                         ("Le magasin est ouvert.", "The shop is open."),
                         ("Les magasins sont ouverts.", "The shops are open."),
@@ -1079,7 +1080,8 @@ A2 = [
                 "« Avoir froid » is 'to be cold', so « elles ont froid », with a z sound. « Elles sont » has a clear s. « A » goes with « elle »."),
             reply("Où est-ce qu'on fait la liaison ?", "Where do you make the link?",
                   ["les hôpitaux", "les haricots", "les héros"], "les hôpitaux", "the hospitals",
-                  "The h of « hôpital » doesn't count, so you hear a z. « Haricot » and « héros » act as if they started with a consonant, and nothing links to them."),
+                  "The h of « hôpital » doesn't count, so you hear a z. The h of « haricot » and « héros » acts like a consonant (« h aspiré »), so "
+                  "there's no liaison before them."),
             gap("C'est un ___ ami.", "He's a good friend.", ["bon", "bonne", "bons"], "bon",
                 "« Ami » is masculine, so you write « bon », even if it sounds like « bonne » here. « Bons » would go with several friends."),
             gap("C'est ___ ancienne école.", "It's my old school.", ["mon", "ma", "mes"], "mon",
@@ -1095,7 +1097,7 @@ A2 = [
                       why="« Bon » goes before the noun, and « très » before « bon »."),
         ],
         more=[
-            section("Always", "Toujours",
+            section("Required liaisons", "Liaisons obligatoires",
                     "Link an article, a number, or an adjective to the noun that follows it: « des œufs », « trois étages », « un petit appartement ». Link a pronoun to its verb: « nous avons », « on habite ». "
                     "Link « dans », « en », « chez », « sans », and « très » to the next word. Set phrases link too, like « tout à l'heure » and « de temps en temps ».",
                     [
@@ -1113,29 +1115,30 @@ A2 = [
                         ("Il est neuf heures.", "It's nine o'clock.", "The f of « neuf » sounds like a v."),
                         ("Mon ancien appartement est au dixième étage.", "My old flat is on the tenth floor.", "« Ancien » sounds like « ancienne » before « appartement »."),
                     ]),
-            section("Never", "Jamais",
-                    "There is no link after « et », or after a noun in the singular, apart from set phrases: « un étudiant anglais ». There is none before "
-                    "« onze » and « oui ». And some words in h act as if they started with a consonant: "
-                    "« les haricots », « les héros », « en haut ». They are the ones where « le » doesn't become « l' »: « le haricot ». A dictionary marks them, often with a star.",
+            section("No liaison", "Liaisons interdites",
+                    "There is no liaison after « et », or after a noun in the singular, apart from set phrases: « un étudiant anglais ». There is "
+                    "none before « onze » and « oui ». The same goes for words that start with an « h aspiré », an h that acts like a consonant: "
+                    "« les haricots », « les héros », « en haut ». Before these words, « le » doesn't become « l' »: « le haricot ». A dictionary "
+                    "marks them, often with a star.",
                     [
                         ("J'adore les haricots verts.", "I love green beans.", "No z before « haricots »."),
                         ("Mon chat est malade.", "My cat is ill.", "« Chat » is a noun in the singular, so its t stays silent."),
                         ("Elle a un fils et une fille.", "She has a son and a daughter.", "Nothing links « et » to « une ». The s of « fils » is part of the word and always said."),
                         ("Mes fils ont onze ans.", "My sons are eleven.", "Nothing links « ont » to « onze »."),
                     ]),
-            section("As you like", "Au choix",
-                    "Other links are up to you: after « être », as in « elle est ici »; after « avoir » in the passé composé (past, a finished action), as "
-                    "in « ils ont acheté »; after « pas »; "
-                    "or between a plural noun and its adjective. You'll hear them in "
-                    "the news and in a speech, and few of them among friends, in France and in Québec alike. "
-                    "« C'est un » is the one you'll hear most. With the others, when in doubt, leave them out.",
+            section("Optional liaisons", "Liaisons facultatives",
+                    "Other liaisons are optional: after « être », as in « elle est ici »; after « avoir » in the passé composé (past, a finished "
+                    "action), as in « ils ont acheté »; after « pas »; or between a plural noun and its adjective. You'll hear them in the news and "
+                    "in a speech, and few of them among friends, in France and in Québec alike. « C'est un » is the one you'll hear most. With the "
+                    "others, when in doubt, leave them out.",
                     [
                         ("Je suis allé à Québec.", "I went to Québec City.", "« Je suis allé » with a z sounds careful, without it relaxed."),
                         ("Ce n'est pas important.", "It isn't important.", "Most people don't link « pas » when they chat."),
                         ("On a visité des villes intéressantes.", "We visited some interesting towns."),
                     ]),
-            section("One sound, another meaning", "Un son qui change tout",
-                    "Some pairs differ only by a link. « Ils ont » (they have) has a z, and « ils sont » (they are) an s. « Elle arrive » and « elles arrivent » are the same but for the z.",
+            section("When the liaison changes the meaning", "Quand la liaison change le sens",
+                    "Some pairs differ only by a liaison. « Ils ont » (they have) has a z, and « ils sont » (they are) an s. « Elle arrive » and "
+                    "« elles arrivent » are the same but for the z.",
                     [
                         ("Elle arrive demain.", "She's arriving tomorrow."),
                         ("Elles arrivent demain.", "They're arriving tomorrow.", "You hear a z after « elles »."),
@@ -2318,8 +2321,8 @@ B1 = [
                 "No noun follows, so « quelques » becomes « quelques-unes », in the feminine for « photos »."),
             reply("Vous avez des questions ?", "Do you have any questions?", ["Non, aucune.", "Non, aucun.", "Non, pas aucune."], "Non, aucune.",
                   "No, none.",
-                  "« Aucune » stands for « aucune question », which is feminine and singular. It means 'not one' by itself, so « pas » would be one "
-                  "negative too many."),
+                  "« Aucune » stands for « aucune question », which is feminine and singular. It means 'not one' by itself, so it isn't used with "
+                  "« pas »."),
             build("J'ai lu quelque chose d'intéressant.", "I read something interesting.", extra=["intéressante"],
                   why="After « quelque chose », an adjective takes « de » and stays masculine, even though « une chose » is feminine."),
             build("Aucun magasin n'est ouvert le dimanche.", "No shops are open on Sundays.", extra=["pas"],
@@ -2643,8 +2646,7 @@ B2 = [
             gap("La lettre a été ___ par la directrice.", "The letter was signed by the director.", ["signée", "signé", "signer"], "signée",
                 "The participle agrees with the subject, « la lettre »: « signée ». After « a été » an infinitive isn't possible."),
             gap("Il est aimé ___ tout le monde.", "He is loved by everyone.", ["de", "à", "pour"], "de",
-                "With verbs of feeling such as « aimer », « respecter », and « détester », the doer usually takes « de ». « Par » is heard "
-                "too, but « de » is the classic choice.",
+                "With verbs of feeling such as « aimer », « respecter », and « détester », the doer usually takes « de ». « Par » is heard too.",
                 accept=["par"]),
             gap("___ m'a dit que le magasin était fermé.", "I was told the shop was closed.", ["On", "Il", "Elle"], "On",
                 "You say « dire à quelqu'un », so the person told can't be the subject of a passive: use « on ». « Il » or « elle » would be "
@@ -2655,8 +2657,8 @@ B2 = [
                 accept=["vont être"]),
             reply("Qu'est-ce qui est arrivé à ta voiture ?", "What happened to your car?",
                   ["On me l'a volée.", "Elle m'a été volée par on.", "Je suis volé ma voiture."], "On me l'a volée.",
-                  "It was stolen.", "In conversation, « on » and an active verb is the natural way. « On » can't follow « par », and « je suis volé » can't take "
-                                    "an object."),
+                  "It was stolen.", "In conversation, « on » and an active verb is more usual than the passive. « On » can't follow « par », and "
+                                    "« je suis volé » can't take an object."),
             build("Le pont a été construit en 1890.", "The bridge was built in 1890.", extra=["par"],
                   why="« A été construit » is the passive in the passé composé (past, a finished action). « Par » would bring in who built it."),
             build("Ce plat se mange chaud.", "This dish is eaten hot.", extra=["est"],
@@ -3042,8 +3044,8 @@ B2 = [
                         ("Des travaux sont prévus en vue de l'ouverture du musée.", "Work is planned ahead of the museum's opening."),
                     ]),
             section("Casual purpose", "Le but dans la langue courante",
-                    "In conversation, « pour » covers almost everything. After « aller » or « venir », « pour » can be left out: « je suis venu "
-                    "t'aider » (I came to help you). « Histoire de » and an infinitive means 'just to': « histoire de rire » (just for a laugh).",
+                    "In conversation, people mostly use « pour ». After « aller » or « venir », « pour » can be left out: « je suis venu t'aider » "
+                    "(I came to help you). « Histoire de » and an infinitive means 'just to': « histoire de rire » (just for a laugh).",
                     [
                         ("On est passés, histoire de dire bonjour.", "We dropped by, just to say hello."),
                         ("Je l'ai appelé pour savoir comment il allait.", "I called him to find out how he was."),
@@ -3119,8 +3121,8 @@ C1 = [
                         ("La semaine précédant l'examen, il n'a pas dormi.", "The week before the exam, he didn't sleep."),
                     ]),
             section("The absolute participle", "Le participe absolu",
-                    "A noun with its own participle sets the scene: « le repas terminé » (the meal over), « la nuit tombée » (once night had "
-                    "fallen). It belongs to written and formal French.",
+                    "A noun with its own participle says when something happens, or in what circumstances: « le repas terminé » (the meal over), "
+                    "« la nuit tombée » (once night had fallen). It belongs to written and formal French.",
                     [
                         ("La nuit tombée, les rues se sont vidées.", "Once night had fallen, the streets emptied."),
                         ("Les vacances finies, chacun est rentré chez soi.", "With the holidays over, everyone went home."),
@@ -3195,9 +3197,9 @@ C2 = [
                         ("S'il avait su, il serait resté.", "If he had known, he would have stayed.", "The everyday version."),
                     ]),
             section("Set phrases you'll hear", "Les tournures figées",
-                    "A few subjonctif forms live on in set phrases. Three are everyday French: « coûte que coûte » (whatever it "
-                    "takes), « vaille que vaille » (somehow or other), « soit dit en passant » (incidentally). « Qui l'eût cru ? » (who'd have "
-                    "thought it?) and « ne fût-ce que » (if only) keep a literary ring.",
+                    "A few subjonctif forms live on in set phrases. Three are everyday French: « coûte que coûte » (whatever it takes), « vaille "
+                    "que vaille » (somehow or other), « soit dit en passant » (incidentally). « Qui l'eût cru ? » (who'd have thought it?) and « ne "
+                    "fût-ce que » (if only) still sound literary.",
                     [
                         ("Il faut réussir coûte que coûte.", "We have to succeed whatever it takes.", ["Il faut coûte que coûte réussir."]),
                         ("Soit dit en passant, il ne m'a jamais remboursé.", "Incidentally, he never paid me back."),
@@ -3285,8 +3287,8 @@ C2 = [
         "Two different « ne » appear without « pas ». The first is a real negation, used alone with « savoir », « pouvoir », « oser », and « cesser "
         "», and in set phrases: « je ne saurais vous dire » (I couldn't tell you), « il ne cesse de pleuvoir », « si je ne m'abuse » (if I'm not "
         "mistaken). The second, the « ne explétif », negates nothing: careful French puts it after « avant que », « à moins que », « de peur que », "
-        "and « craindre que », and in comparisons: « il est plus malin qu'on ne le croit ». Leave it out and the meaning stays the same; add « pas » "
-        "and the meaning flips.",
+        "and « craindre que », and in comparisons: « il est plus malin qu'on ne le croit ». You can leave it out without changing the meaning, but "
+        "if you add « pas », the sentence means the opposite.",
         "savoir:verbe oser cesser craindre abuser #si-je-ne-m-abuse #ne-guere #de-peur-que",
         [
             ("Je ne saurais vous dire.", "I couldn't tell you."),
@@ -3345,7 +3347,7 @@ C2 = [
                         ("Elle a parlé bas de peur qu'on ne l'entende.", "She spoke quietly for fear of being overheard."),
                         ("C'est moins cher que je ne le craignais.", "It's cheaper than I feared."),
                     ]),
-            section("Close relatives", "Des tournures voisines",
+            section("Related phrases", "Des tournures voisines",
                     "« Ne… guère » (hardly) is a formal « ne… pas beaucoup ». « Vous n'êtes pas sans savoir que » (as you are no doubt aware) "
                     "is a double negative, so it means you do know; « vous n'êtes pas sans ignorer » is a common slip that says the opposite. "
                     "After « il s'en est fallu de peu que » (it was a close call), the ne explétif is usual.",

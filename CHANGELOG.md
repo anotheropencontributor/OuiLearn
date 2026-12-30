@@ -77,6 +77,7 @@ This version adds more than 400 cards and brings new cards in an order put toget
 
 - **Le or la?** suits your level better. From B1, a round has fewer of the easiest nouns, and **Endings only** starts with the endings that mislead most. Nouns you missed still come back first.
 - The mix in **Common mistakes** and the situations in **What would you say?** are now near your level. You can still open any of them from its list.
+- After the answers in **What would you say?**, **Open this situation** leads to its page, where you can add its expressions to your cards.
 - From B1, the gaps in **Expressions**, **Constructions**, and **Linking words** start typed. They used to start typed from B2. If you chose how to answer them, that stays. A wrong choice there is less often a phrase that could be right too.
 - In **Conjugation**, the verb written out on the first page from B1 is an irregular one near your level, such as « résoudre » or « craindre ».
 
@@ -100,6 +101,7 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - When you choose a lesson or a text for your routine, the search takes a point of grammar, such as « passé composé » or "COD", and the title in English or French. **Open the lesson** and **Open the text** show you what you're adding.
 - In a routine in weeks, the list of weeks says how many lessons and texts are left in the earlier ones.
 - The message for a routine you share has a link to install OuiLearn, and says when a step needs a newer version. If your version leaves out some steps, update the app and paste the message again.
+- The routine step for situations is now called **What would you say?**, like the practice it asks for, and opens it. It used to open the list of situations.
 - While a routine has no steps, its days are rest days, so your routine streak carries on. They used to count as missed.
 - **Edit** on the practice tiles ends when you go to another page. The changes you made stay.
 - The guide for teachers opens with what to do in ten minutes, and lists the lessons that go with each group of small words.

@@ -484,7 +484,7 @@ The tab's first page (`BrowseScreen`) has the way into the search, four counts o
 
 - The counts come from `StatsRepository.wordCounts`, one query. Each opens the word list on the filter in `WordGroup`, and `BrowseSortTest` checks that the list holds as many words as the count.
 - **Still slipping** shows the first of Progress's hardest words: six as buttons on a phone, or eight with their meanings on a wide page.
-- Situations (`SituationsScreen` in `ui/phrasebook`) are grouped into folders (`groups` in `situations.json`, and each situation's `group`), shown collapsed. Each situation lists its entries from their `uses` field, sorted from formal to casual. The drill above the folders asks for a register. It picks a situation with at least two expressions at the learner's level or the one below, and a register that one of those has. None comes back before the others have had their turn. Opened from a situation, it starts with that one.
+- Situations (`SituationsScreen` in `ui/phrasebook`) are grouped into folders (`groups` in `situations.json`, and each situation's `group`), shown collapsed. Each situation lists its entries from their `uses` field, sorted from formal to casual. The drill above the folders asks for a register. It picks a situation with at least two expressions at the learner's level or the one below, and a register that one of those has. None comes back before the others have had their turn. Opened from a situation, it starts with that one. Under the answers, **Open this situation** leads to its page.
 
 #### The word list
 
@@ -579,7 +579,7 @@ The words whose page or sheet was opened lately are listed on a page of their ow
 
 Code: `core/routine`, `data/RoutineTracker`, `data/Routines`, `ui/routine`.
 
-`Routine` (kept in `Settings.routine` as JSON) holds the days of the week, up to 12 steps, and up to four long-term goals, and can have a name. A step (`RoutineItem`) is one of these kinds, with a target: reviews, new words, Le or la, conjugation, small words, each phrase trainer, lessons, texts, texts about culture, Common mistakes, and Situations. A text about culture counts for the step for texts too. It can be narrower than its kind: a tense for Conjugation, a group for Small words, or the topic, lesson, or text it names (`of`) for the kinds `Topic`, `NamedLesson`, and `NamedText`. Reviews and new words are the same numbers as the daily goal and new cards per day, so there is one setting for each.
+`Routine` (kept in `Settings.routine` as JSON) holds the days of the week, up to 12 steps, and up to four long-term goals, and can have a name. A step (`RoutineItem`) is one of these kinds, with a target: reviews, new words, Le or la, conjugation, small words, each phrase trainer, lessons, texts, texts about culture, What would you say?, and Common mistakes. A text about culture counts for the step for texts too. It can be narrower than its kind: a tense for Conjugation, a group for Small words, or the topic, lesson, or text it names (`of`) for the kinds `Topic`, `NamedLesson`, and `NamedText`. Reviews and new words are the same numbers as the daily goal and new cards per day, so there is one setting for each.
 
 #### Days
 

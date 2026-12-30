@@ -1253,7 +1253,7 @@
     <string name="tour_grading_title">How to answer</string>
     <string name="tour_grading_body">Recall the answer, tap Show answer, then rate how well you knew it.\n\nAgain: you didn’t know it.\nHard: you got it, with effort.\nGood: you knew it.\nEasy: too easy, so it waits longer.\n\nThe time under each button shows when the card comes back.</string>
     <string name="tour_learn_title">Practice, lessons, and reading</string>
-    <string name="tour_learn_body">Practice for genders, verbs, and expressions, lessons from A1 to C2, and texts to read at every level, from songs and fables to philosophy and law.\n\nTap any word to see what it means and add it to your cards.</string>
+    <string name="tour_learn_body">Practice for genders, small words, verbs, and expressions, lessons from A1 to C2, and texts to read at every level, from songs and fables to philosophy and law.\n\nTap any word to see what it means and add it to your cards.</string>
     <string name="tour_states_title">Browse and mark cards</string>
     <string name="tour_states_body">Search for words, lessons, grammar, and texts, or tap + to make your own card.\n\nOn a word’s page, mark what you know:\nI know it: comes back rarely.\nNot sure: comes back within three days.\nIgnored: hidden until you bring it back.</string>
     <string name="tour_progress_title">Progress and your routine</string>
@@ -1410,7 +1410,7 @@
     <string name="practise_reveal">Show expressions</string>
     <string name="practise_next">Next situation</string>
     <string name="practise_hint">Say your answer out loud before you look.</string>
-    <string name="practise_hint_browse">To browse every situation, open Situations in the Browse tab.</string>
+    <string name="practise_open">Open this situation</string>
 
     <string name="report_title">Report a problem with this card</string>
     <string name="report_comment">What should it say? (optional)</string>
@@ -1894,7 +1894,7 @@
     <string name="grammar_practise_few">There are too few questions on this point for a round.</string>
     <string name="grammar_practise_all">You’ve now had every question on this point.</string>
     <string name="grammar_also">Also in</string>
-    <string name="info_practice_body">Questions on one thing at a time: genders, small words such as en and au, verb endings, common mistakes, expressions, linking words, and what to say in a situation. You can also hear a whole text read aloud. When you have finished a lesson with something to practise, that comes first.\n\nPractice here is extra. Your reviews and new cards are on Today.</string>
+    <string name="info_practice_body">Questions on one thing at a time: genders, small words such as en and au, verb endings, common mistakes, expressions, linking words, and what to say in a situation. You can also hear a whole text read aloud. What your routine asks for today comes first, or else something to practise from the last lesson you finished.\n\nPractice here is extra. Your reviews and new cards are on Today.</string>
     <string name="info_grammar_body">Every point of grammar in the lessons, at all levels. Each has a page with its lessons, the lessons those build on, common mistakes, practice, and sentences from the reading texts. Open a sentence to read on from there.\n\nTenses and moods keep their French names, as in French courses.</string>
     <string name="shortcut_study">Study</string>
     <string name="shortcut_study_long">Start studying</string>
@@ -2010,7 +2010,7 @@
     <string name="settings_lesson_typed_gaps">Type the gaps from B1</string>
     <string name="settings_lesson_typed_gaps_help">In B1 lessons and above, type the missing word instead of picking it from a list</string>
     <string name="stats_rewards_title">Stars and points</string>
-    <string name="stats_rewards_breakdown">Reviews, lessons, reading, Le or la, conjugation, and drills</string>
+    <string name="stats_rewards_breakdown">Reviews, lessons, reading, and practice</string>
     <string name="today_easier_pick">Pick from a list</string>
     <string name="pick_title">Pick easier words</string>
     <string name="pick_intro">Every word below your level that you haven’t sorted yet. Choose the ones you want, then what to do with them.</string>
@@ -2128,13 +2128,13 @@
     <string name="info_easier_title">Easier words</string>
     <string name="info_easier_body">Words below your level that you haven’t sorted yet. Sort them one by one, or pick from a list. Words you know come back only every few months, and the ones you don’t know go first in your new cards. You can also let a few of them join your new cards each day.</string>
     <string name="info_mistakes_title">Common mistakes</string>
-    <string name="info_mistakes_body">Mistakes English speakers often make in French, each explained with wrong and right examples, then drilled. Lessons that touch on a mistake link to it, and where it helps, “Practise it” opens Conjugation in the right tenses, or “Le or la?”.</string>
+    <string name="info_mistakes_body">Mistakes English speakers often make in French, each explained with wrong and right examples, then drilled. Lessons that touch on a mistake link to it, and where it helps, “Practise it” opens the right exercise, such as Conjugation in the tenses it is about or a group of Small words.</string>
     <string name="info_gender_title">Le or la?</string>
     <string name="info_gender_body">Every French noun is masculine (le, un) or feminine (la, une). Here are the endings that give a noun’s gender away, how reliable each one is, and the usual exceptions. Nouns you missed come back in the next rounds.</string>
     <string name="info_small_words_title">Small words</string>
     <string name="info_small_words_body">The small words that hold a sentence together, a group at a time or several mixed: en and au, du and de, y and en, qui and que, and the order of the pronouns. Four groups that matter at your level are ticked until you choose others. Each answer comes with its reason, and one you miss comes back later in the round. Below B1 you pick the word from a list, and from B1 you type it. **Change** has both. Where more than one word is right, each counts.</string>
     <string name="info_topics_title">Topics</string>
-    <string name="info_topics_body">Word lists by theme, each with how many of its words you have started. Open a topic to see its words, practise it on its own, or put it in focus, which adds its words to your new cards, first or mixed in. Its page also has the lessons and the texts on it.</string>
+    <string name="info_topics_body">Word lists by theme, each with how many of its words you have started. Open a topic to see its words, practise it on its own, or put it in focus, which adds its words to your new cards, first or mixed in. Its page also has the lessons, common mistakes, and texts on it.</string>
     <string name="sayit_tab_reading">Reading</string>
     <string name="reading_card_retold">After %1$s, %2$d · %3$d min</string>
     <string name="reading_card_original">%1$s, %2$d · %3$d min</string>
@@ -2476,7 +2476,7 @@
     <string name="routine_kind_readings">Texts read</string>
     <string name="routine_kind_culture">Culture texts read</string>
     <string name="routine_kind_mistakes">Common mistakes rounds</string>
-    <string name="routine_kind_situations">Situation phrases practised</string>
+    <string name="routine_kind_situations">Situations practised</string>
     <string name="routine_goal_cards">Cards learned</string>
     <string name="routine_goal_streak">Days in a row reaching the daily goal</string>
     <string name="routine_goal_lessons">Lessons finished</string>
@@ -2933,7 +2933,7 @@
     <string name="stats_tap_day_hint_click">Click a day for details</string>
     <string name="reminder_times_hint_click">Click a time to change it, or add another</string>
     <string name="tour_grading_body_click">Recall the answer, click Show answer, then rate how well you knew it.\n\nAgain: you didn’t know it.\nHard: you got it, with effort.\nGood: you knew it.\nEasy: too easy, so it waits longer.\n\nThe time under each button shows when the card comes back.</string>
-    <string name="tour_learn_body_click">Practice for genders, verbs, and expressions, lessons from A1 to C2, and texts to read at every level, from songs and fables to philosophy and law.\n\nClick any word to see what it means and add it to your cards.</string>
+    <string name="tour_learn_body_click">Practice for genders, small words, verbs, and expressions, lessons from A1 to C2, and texts to read at every level, from songs and fables to philosophy and law.\n\nClick any word to see what it means and add it to your cards.</string>
     <string name="tour_states_body_click">Search for words, lessons, grammar, and texts, or click + to make your own card.\n\nOn a word’s page, mark what you know:\nI know it: comes back rarely.\nNot sure: comes back within three days.\nIgnored: hidden until you bring it back.</string>
     <string name="tour_settings_body_click">Change your level, pace, colours, sounds, and reminders, back up your progress, or replay this tour.\n\nThe Go menu and its shortcuts move between pages.</string>
     <string name="lesson_tap_hint_click">Click any French word to see what it means.</string>

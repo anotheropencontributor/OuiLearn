@@ -31,6 +31,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -87,8 +88,8 @@ import app.ouilearn.ui.res.action_listen
 import app.ouilearn.ui.res.key_space
 import app.ouilearn.ui.res.practice_situations
 import app.ouilearn.ui.res.practise_hint
-import app.ouilearn.ui.res.practise_hint_browse
 import app.ouilearn.ui.res.practise_next
+import app.ouilearn.ui.res.practise_open
 import app.ouilearn.ui.res.practise_question
 import app.ouilearn.ui.res.practise_register_formal
 import app.ouilearn.ui.res.practise_register_informal
@@ -197,7 +198,7 @@ class PractiseViewModel(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PractiseScreen(situation: String? = null, onBack: () -> Unit) {
+fun PractiseScreen(situation: String? = null, onOpenSituation: (String) -> Unit, onBack: () -> Unit) {
     val vm = appViewModel { PractiseViewModel(it.activityProgress, it.content, it.deck, it.deckReady, it.settings, it.speaker, situation) }
     val drill by vm.state.collectAsStateWithLifecycle()
     // Nothing here is lost on leaving, so a swipe to the right goes back; once the answers show, a
@@ -219,7 +220,7 @@ fun PractiseScreen(situation: String? = null, onBack: () -> Unit) {
         val fold = LocalFold.current
         if (fold != null) {
             FoldHalves(fold, Modifier.padding(padding).consumeWindowInsets(padding), first = { HalfColumn(rememberScrollState()) { SituationAsked(d) } }) {
-                HalfColumn(cueScroll) { SituationAnswers(d, vm) }
+                HalfColumn(cueScroll) { SituationAnswers(d, vm, onOpenSituation) }
             }
             return@PageScaffold
         }
@@ -229,7 +230,7 @@ fun PractiseScreen(situation: String? = null, onBack: () -> Unit) {
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 SituationAsked(d)
-                SituationAnswers(d, vm)
+                SituationAnswers(d, vm, onOpenSituation)
             }
         }
     }
@@ -266,7 +267,7 @@ private fun SituationAsked(d: Drill) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun SituationAnswers(d: Drill, vm: PractiseViewModel) {
+private fun SituationAnswers(d: Drill, vm: PractiseViewModel, onOpenSituation: (String) -> Unit) {
     if (!d.revealed) {
         Button(onClick = vm::reveal, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
             Text(stringResource(Res.string.practise_reveal))
@@ -297,9 +298,13 @@ private fun SituationAnswers(d: Drill, vm: PractiseViewModel) {
             Text(stringResource(Res.string.practise_next))
             NextKeyHint(Modifier.padding(start = 10.dp))
         }
+        TextButton(onClick = { onOpenSituation(d.situation.id) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+            Text(stringResource(Res.string.practise_open), textAlign = TextAlign.Center)
+        }
+        return
     }
     Text(
-        stringResource(if (d.revealed) Res.string.practise_hint_browse else Res.string.practise_hint),
+        stringResource(Res.string.practise_hint),
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = TextAlign.Center,

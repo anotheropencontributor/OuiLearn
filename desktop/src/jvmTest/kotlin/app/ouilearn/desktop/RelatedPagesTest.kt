@@ -310,6 +310,18 @@ class RelatedPagesTest : RoundTests() {
         assertFalse(shows("Thanking, and replying to thanks"), texts().toString())
     }
 
+    /** The drill shows a situation's expressions, and its page is where they can be added to the cards. */
+    @Test
+    fun whatWouldYouSayLeadsToTheSituation() = play(page(PractiseRoute("thank"))) {
+        waitFor("Show expressions")
+        assertFalse(shows("Open this situation"))
+        press("Show expressions")
+        waitForIdle()
+        onAllNodesWithText("Open this situation").onFirst().performScrollTo()
+        press("Open this situation")
+        assertEquals(SituationRoute("thank"), routes.single())
+    }
+
     @Test
     fun aGrammarPointLeadsToItsSmallWords() = play({ GrammarPointScreen("dont-lequel", onBack = {}, onOpenLink = { opened += it }, onOpenText = { _, _ -> }, onPractise = {}) }) {
         waitFor("The words it’s about")

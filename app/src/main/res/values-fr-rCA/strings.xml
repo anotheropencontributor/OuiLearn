@@ -27,7 +27,7 @@
     <string name="routine_kind_new_words">Nouveaux mots</string>
     <string name="routine_kind_readings">Textes lus</string>
     <string name="routine_kind_reviews">Révisions de cartes</string>
-    <string name="routine_kind_situations">Phrases de situations travaillées</string>
+    <string name="routine_kind_situations">Situations travaillées</string>
     <string name="routine_kind_small_words">Petits mots, bonnes réponses</string>
     <string name="routine_kind_topic">Mots d’un thème travaillés</string>
     <string name="routine_line_lesson">la leçon «\u00a0%1$s\u00a0»</string>

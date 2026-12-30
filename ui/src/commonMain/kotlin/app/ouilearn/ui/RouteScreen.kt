@@ -705,7 +705,7 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
             onRoutine = { nav.replace(receivedRoute(it, openNotes)) },
         )
         is ShareTextRoute -> swipe(true) { ShareTextScreen(route.id, onBack = { nav.close() }) }
-        is PractiseRoute -> Tappable(nav) { Centred { PractiseScreen(route.situation, onBack = { nav.close() }) } }
+        is PractiseRoute -> Tappable(nav) { Centred { PractiseScreen(route.situation, onOpenSituation = { nav.open(SituationRoute(it)) }, onBack = { nav.close() }) } }
         ProgressRoute -> StatsScreen(
             onOpenEntry = { nav.open(EntryRoute(it)) },
             onOpenWords = { nav.open(it) },

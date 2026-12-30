@@ -66,7 +66,7 @@ from Tue | lesson | a2-weekend | Tell what you did
 - Any text: `Sat | texts | 1`. Texts, 1 or 2. Each student gets one at their level.
 - New cards: `every day | new words`. Flashcards already include them, so this is only for a course that asks for new cards each day. The student's own setting says how many, so there is no number.
 - Common mistakes: `Wed | common mistakes | 1`. Rounds, 1 or 2.
-- Phrases for situations, which the app calls **What to say**: `Wed | situations | 3`. Phrases, 1 to 5.
+- What to say in a situation, which the app calls **What would you say?**: `Wed | situations | 3`. Situations, 1 to 5.
 
 The amounts above suit most classes. The app takes higher ones too, so go over them only if the teacher asks.
 

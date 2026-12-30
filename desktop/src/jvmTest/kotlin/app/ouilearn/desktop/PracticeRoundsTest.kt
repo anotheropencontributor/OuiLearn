@@ -737,7 +737,7 @@ class PracticeRoundsTest : RoundTests() {
             val entries = container.deck.trainers.situationEntries().filter { it.region == Region.All || it.region == Region.Quebec }
             container.content.situations().associateWith { s -> entries.filter { s.id in it.uses } }.near(level, least = 2).map { plain(it.title(false)) }.toSet()
         }
-        play({ PractiseScreen("greet", onBack = {}) }) {
+        play({ PractiseScreen("greet", onOpenSituation = {}, onBack = {}) }) {
             waitUntil(timeoutMillis = 60_000) { shows("Show expressions") }
             val asked = ArrayList<String>()
             repeat(titles.size * 2 + 1) {

@@ -1250,7 +1250,7 @@
     <string name="tour_grading_title">Comment répondre</string>
     <string name="tour_grading_body">Retrouvez la réponse, touchez Voir la réponse, puis indiquez si vous la saviez.\n\nÀ revoir : vous ne la saviez pas.\nDifficile : trouvée, avec effort.\nCorrect : vous la saviez.\nFacile : trop facile, elle attendra plus longtemps.\n\nLe délai sous chaque bouton indique quand la carte revient.</string>
     <string name="tour_learn_title">Exercices, leçons et lecture</string>
-    <string name="tour_learn_body">Des exercices sur le genre, les verbes et les expressions, des leçons de A1 à C2 et des textes à lire à tous les niveaux, des chansons et des fables à la philosophie et au droit.\n\nTouchez un mot pour voir ce qu’il veut dire et l’ajouter à vos cartes.</string>
+    <string name="tour_learn_body">Des exercices sur le genre, les petits mots, les verbes et les expressions, des leçons de A1 à C2 et des textes à lire à tous les niveaux, des chansons et des fables à la philosophie et au droit.\n\nTouchez un mot pour voir ce qu’il veut dire et l’ajouter à vos cartes.</string>
     <string name="tour_states_title">Parcourir et marquer</string>
     <string name="tour_states_body">Cherchez un mot, une leçon, un point de grammaire ou un texte, ou touchez + pour créer votre carte.\n\nSur la page d’un mot, indiquez ce que vous savez :\nJe connais : revient rarement.\nÀ vérifier : revient d’ici trois jours.\nIgnorée : mise de côté jusqu’à ce que vous la repreniez.</string>
     <string name="tour_progress_title">Progrès et votre routine</string>
@@ -1417,7 +1417,7 @@
     <string name="practise_reveal">Voir les expressions</string>
     <string name="practise_next">Situation suivante</string>
     <string name="practise_hint">Dites votre réponse à voix haute avant de regarder.</string>
-    <string name="practise_hint_browse">Pour voir toutes les situations, ouvrez Situations dans l’onglet Parcourir.</string>
+    <string name="practise_open">Ouvrir cette situation</string>
 
     <string name="report_title">Signaler un problème sur cette carte</string>
     <string name="report_comment">Que faudrait-il changer ? (facultatif)</string>
@@ -1920,7 +1920,7 @@
     <string name="grammar_practise_few">Il y a trop peu de questions sur ce point pour en faire une série.</string>
     <string name="grammar_practise_all">Vous avez vu toutes les questions sur ce point.</string>
     <string name="grammar_also">Aussi dans</string>
-    <string name="info_practice_body">Des questions sur un seul point à la fois : le genre des noms, les petits mots comme « en » et « au », les terminaisons des verbes, les erreurs fréquentes, les expressions, les mots de liaison et quoi dire dans une situation. Vous pouvez aussi écouter un texte entier. Quand une leçon terminée propose un entraînement, il vient en premier.\n\nCes exercices sont en plus. Vos révisions et vos nouvelles cartes sont dans Aujourd’hui.</string>
+    <string name="info_practice_body">Des questions sur un seul point à la fois : le genre des noms, les petits mots comme « en » et « au », les terminaisons des verbes, les erreurs fréquentes, les expressions, les mots de liaison et quoi dire dans une situation. Vous pouvez aussi écouter un texte entier. L’exercice que votre routine demande aujourd’hui vient en premier, ou sinon de quoi vous entraîner sur la dernière leçon terminée.\n\nCes exercices sont en plus. Vos révisions et vos nouvelles cartes sont dans Aujourd’hui.</string>
     <string name="info_grammar_body">Tous les points de grammaire des leçons, à tous les niveaux. Chacun a une page avec ses leçons, celles sur lesquelles elles s’appuient, les erreurs fréquentes, de quoi s’entraîner et des phrases tirées des textes. Ouvrez une phrase pour lire la suite.</string>
     <string name="shortcut_study">Étudier</string>
     <string name="shortcut_study_long">Commencer à étudier</string>
@@ -2043,7 +2043,7 @@
     <string name="settings_lesson_typed_gaps">Taper les mots manquants dès le B1</string>
     <string name="settings_lesson_typed_gaps_help">Dans les leçons de niveau B1 et plus, tapez le mot manquant au lieu de le choisir dans une liste</string>
     <string name="stats_rewards_title">Étoiles et points</string>
-    <string name="stats_rewards_breakdown">Révisions, leçons, lectures, Le ou la, conjugaison et exercices</string>
+    <string name="stats_rewards_breakdown">Révisions, leçons, lectures et exercices</string>
     <string name="today_easier_pick">Choisir dans la liste</string>
     <string name="pick_title">Choisir des mots plus faciles</string>
     <string name="pick_intro">Tous les mots sous votre niveau que vous n’avez pas encore triés. Cochez ceux que vous voulez, puis choisissez quoi en faire.</string>
@@ -2175,13 +2175,13 @@
     <string name="info_easier_title">Mots plus faciles</string>
     <string name="info_easier_body">Les mots sous votre niveau que vous n’avez pas encore triés. Triez-les un par un ou choisissez-les dans une liste. Ceux que vous connaissez ne reviennent qu’à quelques mois d’intervalle, les autres passent en tête de vos nouvelles cartes. Vous pouvez aussi en glisser quelques-uns chaque jour dans vos nouvelles cartes.</string>
     <string name="info_mistakes_title">Erreurs fréquentes</string>
-    <string name="info_mistakes_body">Les erreurs que font souvent les anglophones en français, chacune expliquée avec des exemples faux et corrigés, puis travaillée. Les leçons qui y touchent renvoient vers elles et, quand c’est utile, « Pour s’entraîner » ouvre la conjugaison aux temps concernés ou « Le ou la ? ».</string>
+    <string name="info_mistakes_body">Les erreurs que font souvent les anglophones en français, chacune expliquée avec des exemples faux et corrigés, puis travaillée. Les leçons qui y touchent renvoient vers elles et, quand c’est utile, « Pour s’entraîner » ouvre l’exercice qui convient, comme la conjugaison aux temps concernés ou un groupe des petits mots.</string>
     <string name="info_gender_title">Le ou la ?</string>
     <string name="info_gender_body">Chaque nom est masculin (le, un) ou féminin (la, une). Voici les terminaisons qui trahissent le genre d’un nom, leur fiabilité et les exceptions courantes. Les noms que vous avez ratés reviennent dans les séries suivantes.</string>
     <string name="info_small_words_title">Petits mots</string>
     <string name="info_small_words_body">Les petits mots qui structurent la phrase, un groupe à la fois ou plusieurs mélangés : en et au, du et de, y et en, qui et que, et l’ordre des pronoms. Quatre groupes importants à votre niveau sont cochés jusqu’à ce que vous en choisissiez d’autres. Chaque réponse est expliquée, et une question manquée revient plus tard dans la série. Avant le B1, vous choisissez le mot dans une liste ; à partir du B1, vous le tapez. **Modifier** permet de changer les deux. Quand plusieurs mots conviennent, chacun compte.</string>
     <string name="info_topics_title">Thèmes</string>
-    <string name="info_topics_body">Des listes de mots par thème, avec le nombre de mots déjà commencés. Ouvrez un thème pour voir ses mots, l’étudier à part, ou le choisir pour ajouter ses mots à vos nouvelles cartes, en premier ou mêlés au reste. Sa page donne aussi les leçons et les textes sur ce thème.</string>
+    <string name="info_topics_body">Des listes de mots par thème, avec le nombre de mots déjà commencés. Ouvrez un thème pour voir ses mots, l’étudier à part, ou le choisir pour ajouter ses mots à vos nouvelles cartes, en premier ou mêlés au reste. Sa page donne aussi les leçons, les erreurs fréquentes et les textes sur ce thème.</string>
     <string name="sayit_tab_reading">Lecture</string>
     <string name="reading_card_retold">D’après %1$s, %2$d · %3$d min</string>
     <string name="reading_card_original">%1$s, %2$d · %3$d min</string>
@@ -2534,7 +2534,7 @@
     <string name="routine_kind_readings">Textes lus</string>
     <string name="routine_kind_culture">Textes sur la culture lus</string>
     <string name="routine_kind_mistakes">Erreurs fréquentes, séries terminées</string>
-    <string name="routine_kind_situations">Phrases de situations travaillées</string>
+    <string name="routine_kind_situations">Situations travaillées</string>
     <string name="routine_goal_cards">Cartes apprises</string>
     <string name="routine_goal_streak">Jours d’affilée avec l’objectif atteint</string>
     <string name="routine_goal_lessons">Leçons terminées</string>
@@ -3014,7 +3014,7 @@
     <string name="stats_tap_day_hint_click">Cliquez sur un jour pour les détails</string>
     <string name="reminder_times_hint_click">Cliquez sur une heure pour la modifier, ou ajoutez-en une autre</string>
     <string name="tour_grading_body_click">Retrouvez la réponse, cliquez sur Voir la réponse, puis indiquez si vous la saviez.\n\nÀ revoir : vous ne la saviez pas.\nDifficile : trouvée, avec effort.\nCorrect : vous la saviez.\nFacile : trop facile, elle attendra plus longtemps.\n\nLe délai sous chaque bouton indique quand la carte revient.</string>
-    <string name="tour_learn_body_click">Des exercices sur le genre, les verbes et les expressions, des leçons de A1 à C2 et des textes à lire à tous les niveaux, des chansons et des fables à la philosophie et au droit.\n\nCliquez sur un mot pour voir ce qu’il veut dire et l’ajouter à vos cartes.</string>
+    <string name="tour_learn_body_click">Des exercices sur le genre, les petits mots, les verbes et les expressions, des leçons de A1 à C2 et des textes à lire à tous les niveaux, des chansons et des fables à la philosophie et au droit.\n\nCliquez sur un mot pour voir ce qu’il veut dire et l’ajouter à vos cartes.</string>
     <string name="tour_states_body_click">Cherchez un mot, une leçon, un point de grammaire ou un texte, ou cliquez sur + pour créer votre carte.\n\nSur la page d’un mot, indiquez ce que vous savez :\nJe connais : revient rarement.\nÀ vérifier : revient d’ici trois jours.\nIgnorée : mise de côté jusqu’à ce que vous la repreniez.</string>
     <string name="tour_settings_body_click">Changez votre niveau, votre rythme, les couleurs, les sons et les rappels, sauvegardez votre progression ou revoyez cette visite.\n\nLe menu Aller et ses raccourcis permettent de changer de page.</string>
     <string name="lesson_tap_hint_click">Cliquez sur un mot français pour voir ce qu’il veut dire.</string>

@@ -147,6 +147,7 @@ This version adds more than 400 cards and brings new cards in an order put toget
 
 - A backup now has what you chose in each trainer, such as the tenses in **Conjugation**, the groups in **Small words** and **Which tense?**, typing, and how long a round is. Restoring an older backup leaves your choices as they are.
 - Sentences from lessons that you took out with **Exclude it again** stay out after you restore a backup made with this version.
+- If the app closes in the last moment of a restore, sentences you took out of your cards stay out. They could come back the next time you opened it.
 
 ### Updates and guides
 

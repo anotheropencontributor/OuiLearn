@@ -228,7 +228,7 @@ class BackupManager<F>(
         val notes = backup.learnerNotes().withSecondHalves(ids, backup.activity?.pairsSplit ?: 0).withCurrentIds(ids, backup.notesMadeAt)
         val sentences = settings.current().deckVersions[DeckRepository.SENTENCES_DECK]
         val kept = progress.replacing(all = true) {
-            allOrNothing {
+            allOrNothing(now) {
                 val out = backup.sentencesOut.map(ids.entries::current)
                 settings.prepareRestore(now, backup.settings, backup.trainers, out)
                 db.writeTransaction {
@@ -274,9 +274,16 @@ class BackupManager<F>(
         kept
     }
 
-    private suspend fun <R> allOrNothing(block: suspend () -> R): R = try {
+    private suspend fun <R> allOrNothing(restore: Long, block: suspend () -> R): R = try {
         block()
     } catch (e: Exception) {
+        try {
+            // Closing the app can end this with an error although the cards are in, and their settings then still have to come.
+            withContext(NonCancellable) { if (progress.activity.restored() != restore) settings.restoreFailed(restore) }
+        } catch (full: Exception) {
+            // The next start does it.
+            e.addSuppressed(full)
+        }
         if (ProgressWriter.isStorageFailure(e)) throw RestoreNotSavedException(e)
         throw e
     }

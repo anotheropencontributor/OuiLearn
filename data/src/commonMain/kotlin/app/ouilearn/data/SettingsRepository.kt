@@ -116,6 +116,7 @@ class SettingsRepository(private val store: DataStore<Preferences>, private val 
     /**
      * Keeps a backup's settings beside the learner's while [restore] replaces the cards, which are in the
      * database. The app can be closed between the two, and [finishRestore] then takes them on the next start.
+     * It also keeps the version of the lesson sentences, which the restore forgets just before its cards are saved.
      */
     suspend fun prepareRestore(
         restore: Long,
@@ -124,7 +125,7 @@ class SettingsRepository(private val store: DataStore<Preferences>, private val 
         sentencesOut: Collection<String> = emptyList(),
     ): Unit = withContext(NonCancellable) {
         store.edit {
-            it[RESTORING] = Json.encodeToString(Restoring(restore, values, trainers))
+            it[RESTORING] = Json.encodeToString(Restoring(restore, values, trainers, read(it).deckVersions[DeckRepository.SENTENCES_DECK]))
             if (sentencesOut.isEmpty()) it.remove(SENTENCES_OUT) else it[SENTENCES_OUT] = sentencesOut.toSet()
         }
     }
@@ -148,8 +149,9 @@ class SettingsRepository(private val store: DataStore<Preferences>, private val 
     /**
      * Ends a restore that was cut short. Its settings are taken when its cards are here, so when it is
      * [restored], the last restore the database holds. Otherwise the cards never changed, and the
-     * settings stay too. Returns whether they were taken. [trainers] is given what its backup says of the
-     * trainers, which are kept elsewhere. It comes first, so closing the app in between only does it twice.
+     * settings stay too. Returns whether they were taken.
+     * [trainers] is given what its backup says of the trainers, which are kept elsewhere. It comes first,
+     * so closing the app in between only does it twice.
      */
     suspend fun finishRestore(restored: Long?, trainers: (Map<String, Map<String, String>>?) -> Unit = {}): Boolean = withContext(NonCancellable) {
         var taken = false
@@ -160,12 +162,28 @@ class SettingsRepository(private val store: DataStore<Preferences>, private val 
             if (waiting != null && taken) {
                 take(prefs, waiting.settings)
             } else {
-                // The restore never came to its cards, so what it leaves out isn't out here.
-                if (waiting != null) prefs.remove(SENTENCES_OUT)
-                prefs.remove(RESTORING)
+                leave(prefs, waiting)
             }
         }
         taken
+    }
+
+    /** Forgets [restore], which failed before its cards were in. */
+    internal suspend fun restoreFailed(restore: Long): Unit = withContext(NonCancellable) {
+        store.edit { prefs -> prefs[RESTORING]?.let(::restoring)?.takeIf { it.restore == restore }?.let { leave(prefs, it) } }
+    }
+
+    /**
+     * Leaves the settings as they are after a restore that never came to its cards: what it leaves out isn't out here.
+     * The lesson sentences get their version back. Without it they would be installed anew, and those the
+     * learner took out would come back.
+     */
+    private fun leave(stored: MutablePreferences, waiting: Restoring?) {
+        if (waiting != null) stored.remove(SENTENCES_OUT)
+        waiting?.sentences?.let { version ->
+            write(stored, read(stored).let { it.copy(deckVersions = mapOf(DeckRepository.SENTENCES_DECK to version) + it.deckVersions) })
+        }
+        stored.remove(RESTORING)
     }
 
     private fun restoring(stored: String): Restoring? = try {
@@ -226,7 +244,12 @@ class SettingsRepository(private val store: DataStore<Preferences>, private val 
     )
 
     @Serializable
-    private class Restoring(val restore: Long, val settings: Map<String, String>, val trainers: Map<String, Map<String, String>>? = null)
+    private class Restoring(
+        val restore: Long,
+        val settings: Map<String, String>,
+        val trainers: Map<String, Map<String, String>>? = null,
+        val sentences: Int? = null,
+    )
 
     companion object {
         /**

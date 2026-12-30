@@ -260,7 +260,8 @@ private fun NextPractice(lesson: Lesson?, onOpen: (Any) -> Unit, onOpenLink: (Ap
                 start()
             }
         } else {
-            Column(Modifier.fillMaxWidth().padding(Spacing.l)) {
+            // The first line's own height adds to the room above it.
+            Column(Modifier.fillMaxWidth().padding(start = Spacing.l, top = Spacing.m, end = Spacing.l, bottom = Spacing.l)) {
                 say(Modifier)
                 PanelButtons(Modifier.padding(top = Spacing.m)) { start() }
             }

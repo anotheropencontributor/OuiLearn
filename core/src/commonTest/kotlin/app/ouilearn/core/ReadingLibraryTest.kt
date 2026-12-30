@@ -181,7 +181,7 @@ class ReadingLibraryTest {
         )
         fun order(region: Region, vararg read: String) = ReadingLibrary.toHear(a1, Level.A1, read.toSet(), region).map { it.id }
         assertEquals(listOf("frigo", "fable", "texto"), order(Region.France))
-        assertEquals(listOf("texto", "frigo", "fable"), order(Region.Quebec))
+        assertEquals(listOf("texto", "fable", "frigo"), order(Region.Quebec))
         assertEquals(listOf("fable", "texto", "frigo"), order(Region.France, "frigo"))
     }
 

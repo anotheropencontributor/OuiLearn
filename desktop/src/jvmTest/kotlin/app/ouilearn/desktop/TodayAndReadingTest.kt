@@ -146,7 +146,7 @@ class TodayAndReadingTest {
             click("Search")
             search("practice")
             click("Practice")
-            waitFor("All practice")
+            waitFor("agreeing, inviting…")
 
             // A half-written card is still there, though.
             click("Search")

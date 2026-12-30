@@ -933,6 +933,7 @@ private fun BrowseFilterSheet(
                 Text(stringResource(Res.string.browse_filters), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
             }
         },
+        fullHeight = true,
         margin = 20.dp,
     ) {
         val cueScroll = rememberScrollState()

@@ -146,4 +146,24 @@ class MessageOverButtonsTest {
             }
         }
     }
+
+    /** The first page of a trainer can add it to Today, and says so while the page behind **Change** is already open. */
+    @Test
+    fun itIsSaidAboveTheButtonThatStartsATrainer() = withDesktopApp { app ->
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { AppScreens(app.container, launch = null, onLaunchHandled = {}) }
+            for (name in listOf("Learn", "Practice", "Small words", "Add to Today", "Change")) {
+                val way = (hasText(name) or hasContentDescription(name)) and hasClickAction()
+                waitUntil(name, 30_000) { onAllNodes(way).fetchSemanticsNodes().isNotEmpty() }
+                onAllNodes(way).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+            }
+            val start = hasText("Start practi", substring = true) and hasClickAction()
+            val said = hasText("Added to Today")
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(start).fetchSemanticsNodes().isNotEmpty() && onAllNodes(said).fetchSemanticsNodes().isNotEmpty() }
+            waitForIdle()
+            val edge = onNode(start).fetchSemanticsNode().boundsInRoot.top
+            val foot = onNode(said).fetchSemanticsNode().boundsInRoot.bottom
+            assertTrue(foot <= edge, "the button starts at $edge and the message ends at $foot")
+        }
+    }
 }

@@ -57,7 +57,7 @@ fun SetupPage(ready: Boolean, onStart: () -> Unit, problem: String? = null, cont
                 content = content,
             )
         }
-        Column(Modifier.padding(horizontal = 20.dp, vertical = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        Column(Modifier.pageFoot().padding(horizontal = 20.dp, vertical = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
             if (problem != null) Text(problem, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
             Button(onClick = onStart, shapes = pressShapes(), enabled = ready, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
                 Text(stringResource(Res.string.conj_start))

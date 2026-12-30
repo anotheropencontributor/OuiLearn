@@ -39,6 +39,8 @@ lx-baguette-noun	J'achète une baguette tous les jours.
 lx-barbe-noun	Il a une barbe bien fournie.
 lx-barbe-noun	Je vais peut-être me laisser pousser la barbe.
 lx-battue-noun	La police a organisé des battues pour retrouver l'enfant disparu.
+lx-beaucoup-adv	Merci beaucoup !
+lx-beaucoup-adv	Je mange beaucoup.
 lx-bien-adv	Il joue vraiment bien au football.
 lx-bientot-adv	À bientôt !
 lx-bienvenu-noun	Vous êtes le bienvenu.
@@ -75,6 +77,8 @@ lx-chronique-adj	Elle souffre d'une maladie chronique.
 lx-ciel-noun	Le ciel est bleu.
 lx-cliquer-verb	Cliquez sur le bouton rouge.
 lx-combien-adv	C'est combien ?
+lx-comment-adv	Comment ça va ?
+lx-comment-adv	Comment te sens-tu ?
 lx-compiler-verb	Peux-tu compiler ces documents pour moi ?
 lx-compiler-verb	Je n'arrive pas à compiler ce programme…
 lx-comprendre-verb	Je ne comprends pas.
@@ -119,6 +123,7 @@ lx-dommage-noun	Le vent a causé des dommages.
 lx-douter-verb	J'en doute.
 lx-douter-verb	Je doute qu'il vienne.
 lx-droit-adj	Donne-moi ta main droite.
+lx-droit-adv	Tenez-vous droit.
 lx-droit-noun	Il est étudiant en droit.
 lx-durer-verb	Un match de football dure 90 minutes.
 lx-ecouter-verb	J'écoute la radio.
@@ -199,6 +204,7 @@ lx-involontairement-adv	Il a renversé le vase involontairement.
 lx-issue-noun	En cas de danger, empruntez l'issue de secours.
 lx-jambe-noun	J'ai mal à la jambe.
 lx-jaune-adj	Le citron est un fruit jaune.
+lx-juste-adv	Je veux juste un œuf.
 lx-la-adv	Je suis toujours là.
 lx-la-bas-adv	Ma maison est là-bas.
 lx-la-bas-adv	N'allez pas là-bas, c'est dangereux.

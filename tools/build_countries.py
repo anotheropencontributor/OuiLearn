@@ -130,6 +130,12 @@ def nationality_example(row, feminine):
     return {"fr": f"Ma cousine est {feminine}.", "en": f"My cousin is {english}."}
 
 
+# A nationality that is a language too shows both. The others with a language are cards of the frequency deck (own_examples.tsv).
+LANGUAGE_EXAMPLES = {
+    "luxembourgeois": [{"fr": "Le luxembourgeois est proche de l'allemand.", "en": "Luxembourgish is close to German."}],
+}
+
+
 def main():
     from build_idioms import APPLIED
 
@@ -164,7 +170,7 @@ def main():
         put({
             "id": ident, "type": "word", "level": row["level"], "term": row["nationality"], "pos": "adjectif",
             "en": [meaning.strip() for meaning in row["nationality_english"].split(";")],
-            "examples": [nationality_example(row, feminine.get(ident, [row["nationality"]])[0])],
+            "examples": [nationality_example(row, feminine.get(ident, [row["nationality"]])[0]), *LANGUAGE_EXAMPLES.get(ident, [])],
         }, (*APPLIED, "synonyms", "notes"))
 
     if json.dumps(deck["entries"], ensure_ascii=False) == before:

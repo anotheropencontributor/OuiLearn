@@ -1,5 +1,5 @@
 {
- "version": 28,
+ "version": 29,
  "words": [
   {
    "id": "lx-penser-verb",
@@ -242,8 +242,8 @@
    "level": "B1"
   },
   {
-   "id": "lx-fleche-noun",
-   "term": "flèche",
+   "id": "lx-jumeau-noun",
+   "term": "jumeau",
    "level": "B1"
   },
   {
@@ -337,8 +337,8 @@
    "level": "B2"
   },
   {
-   "id": "lx-fourgon-noun",
-   "term": "fourgon",
+   "id": "lx-tacher-verb",
+   "term": "tâcher",
    "level": "B2"
   },
   {
@@ -347,8 +347,8 @@
    "level": "B2"
   },
   {
-   "id": "lx-audacieux-adj",
-   "term": "audacieux",
+   "id": "lx-insigne-noun",
+   "term": "insigne",
    "level": "B2"
   },
   {

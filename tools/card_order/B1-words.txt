@@ -60,7 +60,6 @@ lx-bavard-adj
 lx-encourager-verb
 lx-stage-noun
 lx-postuler-verb
-lx-chomage-noun
 lx-quotidien-adj
 lx-couette-noun
 lx-ronfler-verb
@@ -73,6 +72,7 @@ lx-maladroit-adj
 lx-renverser-verb
 lx-eponge-noun
 lx-soudain-adv
+lx-chomage-noun
 lx-prevoir-verb
 lx-delai-noun
 lx-retarder-verb
@@ -185,6 +185,7 @@ lx-progresser-verb
 lx-insister-verb
 lx-gener-verb
 lx-evident-adj
+lx-conditionnel-adj
 lx-competence-noun
 lx-contenir-verb
 lx-autrement-adv
@@ -671,6 +672,7 @@ lx-justifier-verb
 lx-activer-verb
 lx-strategie-noun
 lx-temporaire-adj
+tp-attestation
 lx-rayon-noun
 lx-file-noun
 lx-bagnole-noun
@@ -1283,6 +1285,7 @@ lx-poignet-noun
 lx-montant-noun
 lx-naviguer-verb
 lx-cuir-noun
+lx-artificiel-adj
 lx-redescendre-verb
 lx-serrure-noun
 lx-matelas-noun
@@ -1291,7 +1294,6 @@ lx-dominicain-adj
 lx-comptoir-noun
 lx-demission-noun
 lx-cueillir-verb
-lx-artificiel-adj
 lx-diffuser-verb
 lx-minimum-noun
 tp-arret-maladie
@@ -1512,6 +1514,7 @@ lx-handicape-noun
 lx-deces-noun
 lx-regional-adj
 lx-temoigner-verb
+lx-gendarmerie-noun
 lx-hebdomadaire-adj
 lx-civil-adj
 lx-nouveaute-noun
@@ -1589,6 +1592,7 @@ lx-timidite-noun
 tp-chef-d-oeuvre
 lx-vaccine-adj
 lx-photocopier-verb
+lx-tableur-noun
 tp-moyen-age
 lx-cuisson-noun
 lx-decourageant-adj
@@ -2565,6 +2569,7 @@ lx-baignade-noun
 lx-verso-noun
 lx-ere-noun
 lx-ourson-noun
+lx-fee-noun
 lx-bronchite-noun
 lx-tondeuse-noun
 lx-gasoil-noun
@@ -2585,10 +2590,8 @@ lx-chou-fleur-noun
 lx-deesse-noun
 lx-chatain-adj
 lx-groseille-noun
-lx-gendarmerie-noun
 lx-frappe-noun
 lx-vantard-noun
-lx-fee-noun
 lx-moineau-noun
 lx-veuve-noun
 lx-numeroter-verb
@@ -2617,14 +2620,12 @@ lx-guepe-noun
 lx-massacre-noun
 lx-alpinisme-noun
 lx-levure-noun
-lx-tableur-noun
 lx-turquoise-noun
 tp-relou
 tp-clocher
 lx-penderie-noun
 tp-ptdr
 lx-bingo-noun
-tp-attestation
 lx-archeologue-noun
 tp-grele
 lx-canari-noun

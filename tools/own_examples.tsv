@@ -1231,6 +1231,8 @@ lx-assemblee-noun	L'assemblée a voté contre le projet.	The assembly voted agai
 lx-assembler-verb	Assemblez d'abord les quatre pieds de la table.	First, assemble the four legs of the table.
 lx-assener-verb	Le boxeur assène un coup terrible à son adversaire.	The boxer deals his opponent a terrible blow.
 lx-assentiment-noun	Je ne ferai rien sans votre assentiment.	I won't do anything without your assent.
+lx-asseoir-verb	Je peux m'asseoir ici ?	Can I sit down here?
+lx-asseoir-verb	Asseyez-vous !	Sit down!
 lx-assermente-adj	Une traductrice assermentée doit signer le document.	A sworn translator must sign the document.
 lx-assermenter-verb	Le juge assermente le témoin.	The judge swears in the witness.
 lx-assertion-noun	Rien ne vient appuyer cette assertion.	There is nothing to support this assertion.
@@ -3421,7 +3423,7 @@ lx-chenille-noun	La chenille deviendra un papillon.	The caterpillar will turn in
 lx-cheque-noun	Vous acceptez les chèques ?	Do you accept cheques?
 lx-chequier-noun	J'ai laissé mon chéquier dans le tiroir.	I left my chequebook in the drawer.
 lx-cher-adv	Ces chaussures coûtent cher.	These shoes are expensive.
-lx-chercher-verb	Je cherche du boulot.	I'm looking for work.
+lx-chercher-verb	Je cherche la gare.	I'm looking for the station.
 lx-chercher-verb	Je suis venu chercher mes clés.	I've come to pick up my keys.
 lx-chercheur-noun	Des chercheurs ont découvert une nouvelle planète.	Researchers have discovered a new planet.
 lx-cherement-adv	Cette victoire a été chèrement payée.	This victory was dearly paid for.
@@ -3791,6 +3793,8 @@ lx-codex-noun	Ce codex maya a plus de sept cents ans.	This Maya codex is more th
 lx-coefficient-noun	Les maths ont un gros coefficient à cet examen.	Maths has a high coefficient in this exam.
 lx-coequipier-noun	Ses coéquipiers l'ont porté en triomphe.	His teammates carried him on their shoulders.
 lx-coercition-noun	L'État dispose d'un pouvoir de coercition.	The state has powers of coercion.
+lx-coeur-noun	Son cœur bat très vite.	Her heart is beating very fast.
+lx-coeur-noun	Je connais ce poème par cœur.	I know this poem by heart.
 lx-coexistence-noun	Ce quartier est un modèle de coexistence pacifique.	This neighbourhood is a model of peaceful coexistence.
 lx-coexister-verb	Plusieurs langues coexistent dans ce pays.	Several languages coexist in this country.
 lx-coffre-fort-noun	Les bijoux de ma mère sont dans le coffre-fort.	My mother's jewellery is in the safe.
@@ -4137,6 +4141,7 @@ lx-condisciple-noun	Un ancien condisciple m'a reconnu dans la rue.	A former fell
 lx-condition-noun	J'accepte, mais à une condition.	I accept, but on one condition.
 lx-condition-noun	Il est en bonne condition physique.	He's in good physical condition.
 lx-conditionne-adj	Il y a l'air conditionné dans le train.	There's air conditioning on the train.
+lx-conditionnel-adj	« Je voudrais » est au conditionnel.	"Je voudrais" is in the conditional.
 lx-conditionnel-adj	Il a obtenu une libération conditionnelle.	He was granted conditional release.
 lx-conditionnement-noun	Le conditionnement du produit est recyclable.	The product's packaging is recyclable.
 lx-conditionner-verb	La publicité nous conditionne dès l'enfance.	Advertising conditions us from childhood.
@@ -8028,7 +8033,7 @@ lx-fermement-adv	Elle a fermement refusé notre offre.	She firmly refused our of
 lx-fermentation-noun	La fermentation transforme le sucre en alcool.	Fermentation turns sugar into alcohol.
 lx-fermente-adj	Le kéfir est une boisson fermentée.	Kefir is a fermented drink.
 lx-fermenter-verb	Le raisin fermente dans de grandes cuves.	The grapes ferment in large vats.
-lx-fermer-verb	La pharmacie est fermée le dimanche et les jours fériés.	The pharmacy is closed on Sundays and public holidays.
+lx-fermer-verb	Ferme la porte, s'il te plaît.	Close the door, please.
 lx-fermer-verb	N'oublie pas de fermer le robinet.	Don't forget to turn off the tap.
 lx-fermete-noun	Elle a refusé avec fermeté.	She refused with firmness.
 lx-fermeture-noun	La fermeture de l'usine a surpris tout le monde.	The closure of the factory surprised everyone.
@@ -12592,6 +12597,8 @@ lx-monotone-adj	Ce travail est assez monotone.	This work is rather monotonous.
 lx-monotonie-noun	Un voyage romprait la monotonie de l'hiver.	A trip would break the monotony of winter.
 lx-monoxyde-noun	Le monoxyde de carbone n'a pas d'odeur.	Carbon monoxide has no smell.
 lx-monseigneur-noun	Monseigneur, vos invités sont arrivés.	My Lord, your guests have arrived.
+lx-monsieur-noun	Bonjour, monsieur Martin.	Good morning, Mr Martin.
+lx-monsieur-noun	Il y a un monsieur pour vous voir.	There's a gentleman here to see you.
 lx-monstrueusement-adv	Le projet a coûté monstrueusement cher.	The project cost a monstrously large amount.
 lx-monstrueux-adj	Une vague monstrueuse a frappé le bateau.	A monstrous wave hit the boat.
 lx-monstruosite-noun	Tout le pays parle de la monstruosité de ce crime.	The whole country is talking about the monstrosity of this crime.
@@ -14797,6 +14804,8 @@ lx-porte-bonheur-noun	Ce vieux bracelet est mon porte-bonheur.	This old bracelet
 lx-porte-documents-noun	L'avocate a oublié son porte-documents dans le taxi.	The lawyer left her briefcase in the taxi.
 lx-porte-jarretelles-noun	La danseuse de cabaret porte un porte-jarretelles.	The cabaret dancer is wearing a suspender belt.
 lx-porte-monnaie-noun	J'ai oublié mon porte-monnaie à la maison.	I left my purse at home.
+lx-porte-noun	La porte est ouverte.	The door is open.
+lx-porte-noun	Attention à la fermeture des portes.	Mind the closing doors.
 lx-porte-parole-noun	La porte-parole du gouvernement a démenti la rumeur.	The government spokeswoman denied the rumour.
 lx-porte-voix-noun	Le policier parle dans un porte-voix.	The police officer is speaking through a megaphone.
 lx-portee-noun	Garde ton téléphone à portée de main.	Keep your phone within reach.
@@ -16354,11 +16363,13 @@ lx-renard-noun	Un renard traverse le jardin la nuit.	A fox crosses the garden at
 lx-rencarder-verb	Un voisin l'a rencardé sur l'appart.	A neighbour tipped him off about the flat.
 lx-rencherir-verb	« Et moi, encore plus ! » renchérit-il.	"And me even more!" he added.
 lx-rencontre-noun	C'était une rencontre inattendue.	It was an unexpected encounter.
-lx-rencontrer-verb	Je n'ai rencontré personne.	I didn't meet anyone.
+lx-rencontrer-verb	J'ai rencontré ta sœur hier.	I met your sister yesterday.
 lx-rencontrer-verb	On s'est rencontrés à Paris.	We met in Paris.
 lx-rendement-noun	Ce terrain a un bon rendement.	This land gives a good yield.
 lx-rendez-vous-noun	J'ai rendez-vous chez le dentiste.	I have an appointment at the dentist's.
 lx-rendormir-verb	Il a fallu une heure pour rendormir le bébé.	It took an hour to put the baby back to sleep.
+lx-rendre-verb	Je dois rendre ce livre à la bibliothèque.	I have to return this book to the library.
+lx-rendre-verb	Ça me rend triste.	It makes me sad.
 lx-rendu-noun	Le rendu des couleurs est excellent sur cet écran.	The colour rendering is excellent on this screen.
 lx-rene-noun	Le cavalier tire sur les rênes.	The rider is pulling on the reins.
 lx-renegat-noun	Dans le roman, une renégate dirige la révolte.	In the novel, a renegade leads the revolt.

@@ -1062,7 +1062,6 @@ lx-antivol-noun
 lx-troubler-verb
 lx-terreur-noun
 lx-seigneur-noun
-lx-sherif-noun
 lx-loser-noun
 lx-nazi-noun
 lx-mont-noun
@@ -1071,7 +1070,6 @@ lx-creve-noun
 lx-contaminer-verb
 lx-satane-adj
 lx-crochet-noun
-lx-colonel-noun
 lx-boom-noun
 lx-clore-verb
 lx-donneur-noun
@@ -1086,7 +1084,6 @@ lx-pare-brise-noun
 lx-inspecter-verb
 lx-timing-noun
 lx-portemanteau-noun
-lx-conditionnel-adj
 lx-approprier-verb
 tp-cotisation
 lx-dissimuler-verb
@@ -1967,6 +1964,7 @@ lx-sermon-noun
 lx-calibre-noun
 lx-mat-noun
 lx-bataillon-noun
+lx-colonel-noun
 lx-purger-verb
 lx-escorte-noun
 lx-fugitif-noun
@@ -1978,6 +1976,7 @@ lx-forteresse-noun
 lx-violeur-noun
 lx-demasquer-verb
 lx-marquis-noun
+lx-sherif-noun
 lx-canot-noun
 lx-trafiquer-verb
 lx-venerer-verb

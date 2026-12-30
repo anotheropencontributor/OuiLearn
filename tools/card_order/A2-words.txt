@@ -46,7 +46,6 @@ lx-couper-verb
 lx-frigo-noun
 lx-serieux-adj
 lx-emprunter-verb
-lx-preter-verb
 lx-monnaie-noun
 lx-quitter-verb
 lx-directement-adv
@@ -69,6 +68,7 @@ lx-doucement-adv
 lx-vaisselle-noun
 lx-casser-verb
 lx-utile-adj
+lx-preter-verb
 lx-reparer-verb
 lx-collegue-noun
 lx-proposer-verb
@@ -170,7 +170,6 @@ tp-bon-marche
 tp-mal-de-tete
 tp-faire-le-menage
 tp-carte-de-credit
-tp-carte-d-identite
 tp-arret-de-bus
 tp-carte-menu
 tp-avoir-le-droit-de
@@ -178,6 +177,7 @@ lx-tuer-verb
 lx-fait-noun
 lx-affaire-noun
 lx-coup-noun
+tp-carte-d-identite
 lx-mort-noun
 lx-retour-noun
 lx-part-noun
@@ -230,6 +230,7 @@ lx-inquieter-verb
 lx-appel-noun
 lx-client-noun
 lx-ligne-noun
+lx-voyelle-noun
 lx-obtenir-verb
 lx-faux-adj
 lx-revoir-verb
@@ -258,6 +259,7 @@ lx-reconnaitre-verb
 lx-lycee-noun
 lx-bout-noun
 lx-simplement-adv
+lx-consonne-noun
 lx-video-noun
 lx-durer-verb
 lx-conseil-noun
@@ -946,7 +948,6 @@ lx-application-noun
 lx-methode-noun
 lx-pub-noun
 lx-crepe-noun
-lx-voyelle-noun
 lx-sous-vetement-noun
 lx-permis-noun
 lx-annonce-noun
@@ -954,6 +955,7 @@ lx-populaire-adj
 lx-sable-noun
 lx-timbre-noun
 lx-trottoir-noun
+tp-rond-point
 lx-connu-adj
 lx-majuscule-noun
 lx-centimetre-noun
@@ -1025,7 +1027,6 @@ lx-tutoyer-verb
 tp-tramway
 tp-cliquer-sur
 tp-dessin-anime
-lx-consonne-noun
 lx-yogourt-noun
 tp-baskets
 lx-sixieme-adj
@@ -1680,7 +1681,6 @@ lx-fillette-noun
 lx-hibou-noun
 lx-decafeine-noun
 lx-popcorn-noun
-tp-rond-point
 lx-bermuda-noun
 lx-kayak-noun
 lx-multiplication-noun

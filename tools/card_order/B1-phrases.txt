@@ -390,6 +390,7 @@ en-chemin
 tenir-bon
 qc-distributrice
 mais-enfin
+au-voleur
 cote-a-cote
 repartir-share
 arabie-saoudite
@@ -1006,6 +1007,7 @@ qc-avoir-le-pouce-vert
 telesiege
 osteopathe
 zimbabwe
+brunette
 coup-de-baguette
 litchi
 qc-pate-chinois
@@ -1030,7 +1032,6 @@ qc-carre-de-sable
 tanzanien
 avoir-la-main-verte
 planche-a-roulettes
-brunette
 compte-a-rebours
 rouleau-a-patisserie
 montagnes-russes
@@ -1042,7 +1043,6 @@ chou-de-bruxelles
 yemen
 roue-de-secours
 panache-boisson
-au-voleur
 fr-pierre-feuille-ciseaux
 qc-gougounes
 tchadien

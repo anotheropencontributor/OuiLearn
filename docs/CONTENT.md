@@ -412,6 +412,7 @@ New cards come in the recommended order unless the learner picks another one in 
 - Words on one theme, words that look alike (*un rose*, *une rose*), and the countries are spread out, so that no two days are all about the police or all about nationalities. The countries don't come in the first third of a level.
 - A word for France and its Québec partner are close together in the list. A learner meets their own region's word at that place and the other one at the end of the level, unless they don't study the other region. An informal word can come later than the neutral one.
 - The small words (*je*, *avec*) come from the ninth card of the A1 expressions on, in turn with the numbers and the phrases a beginner needs first. They share every second card at first, so a small word put early pushes *deux* or *je voudrais* back. *Tu* and *vous* are well before *tu / vous*, which compares them.
+- *Vingt* comes before *dix-sept*, *dix-huit*, and *dix-neuf*, which a learner who knows *dix* can work out. *Cent* comes before *soixante-dix* and the tens after it.
 - A lesson's words come at about the time of the lesson. *L'addition* comes early at A1, since ordering at a café is one of the first lessons.
 
 #### Adding words

@@ -17,7 +17,7 @@
 <li>150+ texts with questions. Listen to them at your own speed. Early ones are everyday notes and stories retold in simple French. From level B2, most are originals, by authors such as Molière, Hugo, George Sand, and Colette</li>
 <li>Tap any word in a lesson or a text to see what it means, whether it is masculine or feminine, and how formal it is. One more tap adds it to your cards. In another app, select or share a French word to look it up</li>
 <li>A page for each point of grammar, with its lessons, exercises, and common mistakes</li>
-<li>Practice on verb tenses, expressions, the gender of nouns, and 100+ mistakes English speakers make, such as <i>je suis 20 ans</i> for “I’m 20”</li>
+<li>Practice on verb tenses, expressions, gender, small words, and 100+ mistakes English speakers make, such as <i>je suis 20 ans</i> for “I’m 20”</li>
 </ul>
 
 <p><b>For your class, or your own plan</b></p>

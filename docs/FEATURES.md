@@ -469,7 +469,7 @@ Code: `ui/components/Links.kt`.
 | Another way to say an expression, in a situation | Its card, when it has one (`DeckRepository.namedBeside`) |
 
 - The reverse links are worked out when a screen opens. For a word's lessons and texts (`WordFinder.lessonUses()` and `textUses()`), everything is read with the word finder once, on the first page that needs it, and the result is kept with that finder.
-- A lesson's or a mistake's `Practice` (`core/lessons/Practice.kt`) becomes a **Practise it** row (`practiceLinks`). A topic there starts a session with the topic's words (`LinkKind.TopicPractice`), where other topic links open its page.
+- A lesson's or a mistake's `Practice` (`core/lessons/Practice.kt`) becomes a **Practise it** row (`practiceLinks`). A lesson or a mistake has its topics beside them, and each opens the topic's page (`LinkKind.Topic`).
 - A Conjugation link carries its tenses in `ConjugationRoute(tenses)`, or one verb in `ConjugationRoute(verb)`, and starts one session with them. A phrase trainer link carries its cards in `PhraseRoute(kind, focus)` and starts one round with them asked first (`PhraseViewModel.startFocused`), even at a level the learner leaves out. Neither is saved as the learner's choice, and going back to the setup shows their own.
 - `InfoButton` opens a sheet, or [a window on a computer](#windows-over-a-page), for a `FeatureInfo`, which names its text and the `InfoSetting`s it can change in place.
 

@@ -5,7 +5,7 @@ Each word you learn becomes a flashcard. It comes back just before you’d forge
 Setup asks how much French you know and teaches you a first word. If you aren’t sure of your level, a quick check of up to 18 words suggests one. You can then go through the easier words in a list and mark the ones you know, so you only study the rest.
 
 Words and expressions
-• About 21,000 words, most common first. Nearly every one has an example sentence with its translation, and many have synonyms and opposites that open with a click. After several, one button takes you back to where you started
+• About 21,000 words, most useful first. Nearly every one has an example sentence with its translation, and many have synonyms and opposites that open with a click. After several, one button takes you back to where you started
 • 1,400+ expressions, such as “tomber dans les pommes” (to faint, literally “to fall in the apples”). They are sorted into families such as food, animals, and feelings, and you can read or practise one family at a time
 • Sentence patterns such as “il vaut mieux” (it’s better to), and linking words such as “pourtant” (and yet)
 • The French of France or of Québec, as you choose. Your region’s words come first, and words from the other region are marked
@@ -14,10 +14,11 @@ Words and expressions
 Lessons and reading
 • 150+ lessons. Most start from something you’ll want to say: order at a café, tell a story, disagree politely. Others explain grammar or expressions. Each has examples, a conversation, and exercises, and every answer is explained
 • 150+ texts with questions. Early ones are everyday notes and stories retold in simple French. From level B2, most are originals, by authors such as Molière, Voltaire, Hugo, George Sand, Colette, and Proust, and Québec writers such as Émile Nelligan. There is some philosophy and law too. Long stories open where you stopped
+• Short pieces about life in France and Québec, and jokes with what makes them funny
 • Any text can be read aloud, whole or one paragraph at a time, at a speed you choose. Click the bar to go back to a sentence
 • Click any word in a lesson or a text to see what it means, whether it is masculine or feminine, and how formal it is. One more click adds it to your cards. The words you looked up in the last week stay in a list
 • A page for each point of grammar, with its lessons, exercises, common mistakes, and sentences from the texts
-• Practice on verb tenses, on expressions, and on 100+ mistakes English speakers make, such as “je suis 20 ans” for “I’m 20”. “Le or la?” teaches the endings that show a noun’s gender
+• Practice on verb tenses, on expressions, on small words such as “en” and “y”, and on 100+ mistakes English speakers make, such as “je suis 20 ans” for “I’m 20”. “Le or la?” teaches the endings that show a noun’s gender
 • Ways to thank someone, disagree, or change the subject, from formal to casual
 
 For your class, or your own plan

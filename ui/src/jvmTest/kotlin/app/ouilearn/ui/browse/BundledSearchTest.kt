@@ -102,15 +102,22 @@ class BundledSearchTest {
     private suspend fun BrowseViewModel.found(typed: String): List<String> = results(typed).items.map { it.displayTerm }
 
     @Test
-    fun theLearnersOwnFrenchComesFirst() = search {
-        prefs.update { it.copy(region = Region.Quebec) }
-        assertEquals("déjeuner", found("breakfast").first())
-        assertEquals("dépanneur", found("corner store").first())
-        assertEquals("dépanneur", found("convenience store").first())
-        assertEquals("souper", found("dinner").first())
-        prefs.update { it.copy(region = Region.France) }
-        assertEquals("petit-déjeuner", found("breakfast").first())
-        assertEquals("dîner", found("dinner").first())
+    fun theLearnersOwnFrenchComesFirst() {
+        // A page for each region: one that is open makes its list again a moment after the region changes.
+        fun studying(region: Region, test: suspend BrowseViewModel.() -> Unit) {
+            runBlocking { prefs.update { it.copy(region = region) } }
+            search(test)
+        }
+        studying(Region.Quebec) {
+            assertEquals("déjeuner", found("breakfast").first())
+            assertEquals("dépanneur", found("corner store").first())
+            assertEquals("dépanneur", found("convenience store").first())
+            assertEquals("souper", found("dinner").first())
+        }
+        studying(Region.France) {
+            assertEquals("petit-déjeuner", found("breakfast").first())
+            assertEquals("dîner", found("dinner").first())
+        }
     }
 
     /** The page of the search puts the point of grammar before the words that only have its letters. */

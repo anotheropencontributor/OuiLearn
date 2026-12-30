@@ -55,9 +55,10 @@ import app.ouilearn.ui.theme.animMs
  * The six levels as a staircase, each step filled as far as its words are known. The steps just finished
  * fill up and get their tick, unless that has [played], and the learner stands on the step of their level.
  * Once they have [moved], they hop to the next one and [onThere] is called. The last level has a flag instead.
+ * Without a [height] of their own they take the room they are given.
  */
 @Composable
-internal fun LevelStairs(page: FinishedPage, moved: Boolean, played: Boolean, height: Dp, onPlayed: () -> Unit, onThere: () -> Unit, modifier: Modifier = Modifier) {
+internal fun LevelStairs(page: FinishedPage, moved: Boolean, played: Boolean, height: Dp?, onPlayed: () -> Unit, onThere: () -> Unit, modifier: Modifier = Modifier) {
     val animate = LocalAnimations.current
     val still = !animate || played
     val fill = remember { Animatable(if (still) 1f else 0f) }
@@ -82,7 +83,7 @@ internal fun LevelStairs(page: FinishedPage, moved: Boolean, played: Boolean, he
     val stands = page.next?.takeIf { moved && !animate } ?: page.at
     // The title beside it says all of this.
     Column(modifier.fillMaxWidth().clearAndSetSemantics {}, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-        Canvas(Modifier.fillMaxWidth().height(height)) {
+        Canvas(Modifier.fillMaxWidth().then(if (height == null) Modifier.weight(1f) else Modifier.height(height))) {
             val gap = GAP.toPx()
             val wide = (size.width - gap * (levels.size - 1)) / levels.size
             val stairs = size.height - ABOVE.toPx()

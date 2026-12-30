@@ -145,9 +145,9 @@ class LevelFinishedTest {
         assertEquals(true, shows(title) && app.settings.startLevel == Level.A2)
         press(Key.DirectionDown)
         assertEquals(1, onAllNodes(isFocused() and hasText(up)).fetchSemanticsNodes().size)
-        press(Key.DirectionDown)
+        press(Key.DirectionRight)
         assertEquals(1, onAllNodes(isFocused() and hasText(stay)).fetchSemanticsNodes().size)
-        press(Key.DirectionUp)
+        press(Key.DirectionLeft)
         press(Key.Enter)
         waitUntil(timeoutMillis = 30_000) { app.settings.startLevel == Level.B1 }
         isOver()
@@ -165,6 +165,21 @@ class LevelFinishedTest {
         click("Browse")
         click("Today")
         isOver()
+    }
+
+    /** The stairs stood over the message at a height of their own, and pushed it out of a window with large text. */
+    @Test
+    fun theMessageIsReadBeforeTheStairsGetTheirRoom() {
+        for ((width, height, scale) in listOf(Triple(1280, 820, 1f), Triple(1000, 700, 1.3f), Triple(560, 760, 1.4f))) {
+            window(width, height, { it.copy(uiTextScale = scale) }) { _, _ ->
+                waitFor(title)
+                settle()
+                for (line in listOf(title, "If you stay")) {
+                    val node = onAllNodes(named(line, substring = true)).onLast().fetchSemanticsNode()
+                    assertEquals(node.size.height.toFloat(), node.boundsInRoot.height, 1f, "“$line” at $width × $height")
+                }
+            }
+        }
     }
 
     /** From a wide window to a low one and to a narrow one, also while the learner is on the way up. */

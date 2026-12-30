@@ -80,10 +80,8 @@ import androidx.compose.ui.unit.sp
 import app.ouilearn.ui.components.CHOSEN_OUTLINE
 import app.ouilearn.ui.components.ChangingContent
 import app.ouilearn.ui.components.FocusWidth
-import app.ouilearn.ui.components.LocalPageWindow
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.NextKeyHint
-import app.ouilearn.ui.components.SHEET_MARGIN
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.WholeWords
 import app.ouilearn.ui.components.linesToSize
@@ -124,18 +122,6 @@ internal fun SetupColumns(
     gap: Dp = Spacing.xl,
     choices: @Composable ColumnScope.(twoColumns: Boolean) -> Unit,
 ) {
-    if (LocalPageWindow.current != null) {
-        Column(Modifier.padding(bottom = SHEET_MARGIN), verticalArrangement = Arrangement.spacedBy(Spacing.xl)) {
-            // The margin is inside what scrolls, so that the scroll bar stands in it and not on the page.
-            Scrolling(Modifier.weight(1f, fill = false), edge = SETUP_EDGE) {
-                about(false)
-                Spacer(Modifier.height(gap))
-                choices(false)
-            }
-            Column(Modifier.padding(horizontal = SETUP_EDGE)) { foot() }
-        }
-        return
-    }
     BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         if (LocalWideLayout.current && maxWidth >= TWO_COLUMNS) {
             val columns = rememberFoldColumns(Spacing.xxl * 2)
@@ -218,10 +204,10 @@ internal fun ColumnScope.SetupGap(least: Dp = Spacing.xl) {
 }
 
 @Composable
-private fun Scrolling(modifier: Modifier, edge: Dp = 0.dp, content: @Composable ColumnScope.() -> Unit) {
+private fun Scrolling(modifier: Modifier, content: @Composable ColumnScope.() -> Unit) {
     val scroll = rememberScrollState()
     ScrollCueBox(scroll, MaterialTheme.colorScheme.background, modifier, endsBare = true) {
-        Column(Modifier.fillMaxWidth().verticalScroll(scroll).padding(horizontal = edge), content = content)
+        Column(Modifier.fillMaxWidth().verticalScroll(scroll), content = content)
     }
 }
 

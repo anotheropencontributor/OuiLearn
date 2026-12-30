@@ -226,8 +226,7 @@ fun pageMaxWidth(route: Any, wide: Boolean): Dp? = when (route) {
 /** How wide the window of [route] is, for the pages that stand in one on a computer. */
 internal fun windowSize(route: Any): WindowSize = when (route) {
     is RoutineAddRoute -> WindowSize.Wide
-    is RoutinePartRoute -> WindowSize.Regular
-    is LevelFinishedRoute -> WindowSize.Compact
+    is RoutinePartRoute, is LevelFinishedRoute -> WindowSize.Regular
     else -> WindowSize.Roomy
 }
 

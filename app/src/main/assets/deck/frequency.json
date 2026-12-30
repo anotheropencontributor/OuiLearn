@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 92,
+ "version": 93,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Adapted from Lexique 4.15 (New, Pallier et al.; frequencies and genders) and from English and French Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen; glosses, examples, synonyms, and opposites), with corrections and additions by OuiLearn, among them many examples. See docs/LICENSING.md.",
  "entries": [
@@ -4731,6 +4731,7 @@
    "counterparts": [
     {
      "term": "fille",
+     "note": "daughter",
      "card": "lx-fille-noun"
     }
    ]
@@ -8237,6 +8238,7 @@
    "counterparts": [
     {
      "term": "femme",
+     "note": "wife",
      "card": "lx-femme-noun"
     }
    ]
@@ -80820,6 +80822,7 @@
    "counterparts": [
     {
      "term": "hôtesse",
+     "note": "A woman who receives guests.",
      "card": "lx-hotesse-noun"
     }
    ]
@@ -95381,7 +95384,7 @@
    "term": "chèvre",
    "en": [
     "goat",
-    "nanny goat, she-goat (the male is le bouc)"
+    "nanny goat, she-goat"
    ],
    "pos": "nom",
    "rank": 3363,

@@ -12,11 +12,11 @@
 # masculine_id	feminine_id	note on the feminine	note on the masculine	# terms
 lx-homme-noun	lx-femme-noun		man	# homme, femme
 lx-garcon-noun	lx-fille-noun		boy	# garçon, fille
-lx-fils-noun	lx-fille-noun		son	# fils, fille
+lx-fils-noun	lx-fille-noun	daughter	son	# fils, fille
 lx-pere-noun	lx-mere-noun			# père, mère
 lx-papa-noun	lx-maman-noun			# papa, maman
 lx-frere-noun	lx-soeur-noun			# frère, sœur
-lx-mari-noun	lx-femme-noun		husband	# mari, femme
+lx-mari-noun	lx-femme-noun	wife	husband	# mari, femme
 lx-ex-mari-noun	lx-ex-femme-noun			# ex-mari, ex-femme
 lx-oncle-noun	lx-tante-noun			# oncle, tante
 lx-neveu-noun	lx-niece-noun			# neveu, nièce
@@ -61,7 +61,7 @@ lx-dieu-noun	lx-deesse-noun			# dieu, déesse
 lx-diable-noun	lx-diablesse-noun			# diable, diablesse
 lx-patriarche-noun	lx-matriarche-noun			# patriarche, matriarche
 lx-maitre-noun	lx-maitresse-noun			# maître, maîtresse
-lx-hote-noun	lx-hotesse-noun			# hôte, hôtesse
+lx-hote-noun	lx-hotesse-noun	A woman who receives guests.		# hôte, hôtesse
 lx-serveur-noun	lx-serveuse-noun			# serveur, serveuse
 lx-barman-noun	lx-barmaid-noun			# barman, barmaid
 lx-ouvrier-noun	lx-ouvriere-noun			# ouvrier, ouvrière

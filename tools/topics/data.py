@@ -67,8 +67,7 @@ TOPICS = [
             #tp-ne #tp-divorce-adj #tp-avoir-ans #tp-grands-parents #tp-nom-de-famille #tp-date-de-naissance #tp-numero-de-telephone""",
         "entries": [
             W("marraine", "marraine", "B1", ["godmother"], "f", "nom",
-              [X("Ma marraine m'offre toujours un livre pour mon anniversaire.", "My godmother always gives me a book for my birthday.")],
-              notes="The godfather is le parrain."),
+              [X("Ma marraine m'offre toujours un livre pour mon anniversaire.", "My godmother always gives me a book for my birthday.")]),
             W("personne-agee", "personne âgée", "B1", ["elderly person, older person"], "f", "nom",
               [X("Elle rend visite aux personnes âgées de son quartier.", "She visits the elderly people in her neighbourhood.")],
               notes="More polite than un vieux or une vieille. Feminine for a man too: cet homme est une personne âgée. Plural: des personnes âgées."),
@@ -1190,10 +1189,10 @@ TOPICS = [
               notes="In Québec, people say mon chum and ma blonde. Plural: des petits amis, des petites amies."),
             W("belle-soeur", "belle-sœur", "A2", ["sister-in-law"], "f", "nom",
               [X("Ma belle-sœur est la femme de mon frère.", "My sister-in-law is my brother's wife.")],
-              notes="Plural: des belles-sœurs. The brother-in-law is le beau-frère."),
+              notes="Plural: des belles-sœurs."),
             W("grand-maman", "grand-maman", "B1", ["grandma, granny"], "f", "nom",
               [X("Ma grand-maman a quatre-vingts ans.", "My grandma is eighty.")],
-              notes="Common in Québec. In France, mamie is more usual. The grandfather is grand-papa."),
+              notes="Common in Québec. In France, mamie is more usual."),
         ],
     },
     {

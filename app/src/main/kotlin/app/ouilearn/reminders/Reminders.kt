@@ -383,6 +383,7 @@ private fun kindName(kind: RoutineKind): Int = when (kind) {
     RoutineKind.LinkingWords -> R.string.routine_kind_linking
     RoutineKind.Lessons -> R.string.routine_kind_lessons
     RoutineKind.Readings -> R.string.routine_kind_readings
+    RoutineKind.Culture -> R.string.routine_kind_culture
     RoutineKind.Mistakes -> R.string.routine_kind_mistakes
     RoutineKind.Situations -> R.string.routine_kind_situations
     RoutineKind.Topic -> R.string.routine_kind_topic

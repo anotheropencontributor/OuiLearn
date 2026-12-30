@@ -72,6 +72,7 @@ import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.lessons.NextStep
 import app.ouilearn.core.lessons.Practice
 import app.ouilearn.core.phrases.PhraseKind
+import app.ouilearn.core.reading.Culture
 import app.ouilearn.core.reading.KnownWords
 import app.ouilearn.core.reading.ReadingForm
 import app.ouilearn.core.reading.ReadingKind
@@ -294,11 +295,18 @@ fun todaySteps(ui: StepsUi, wide: Boolean, back: BackFromBreak? = null, plan: Da
         .let { if (NextStep.textDay(level, ui.day, done)) it.asReversed() else it }
         .filterNot { it is Step.ToLesson && plan.done.any(LESSON_STEPS::contains) || it is Step.ToText && plan.done.any(TEXT_STEPS::contains) }
     fun textStep(id: String?): Step.ToText? = texts[id]?.let { Step.ToText(it, ui.positions[id].takeIf { _ -> id in started }) }
+    /** Once all of them are read they come round again. */
+    fun culture(): Step.ToText? {
+        val all = ui.texts.filter { it.culture != null && it.id !in later }
+        val next = Culture.next(all, level, read, lessons.settings.region) ?: all.getOrNull(ui.day.mod(all.size.coerceAtLeast(1)))
+        return next?.let { Step.ToText(it) }
+    }
     fun planned(status: ItemStatus): Step? {
         val step = status.item.step
         return when (step.kind) {
             RoutineKind.Lessons -> unfinishedLesson.firstOrNull() ?: nextLesson?.let { Step.ToLesson(it) }
             RoutineKind.Readings -> unfinishedTexts.firstOrNull() ?: text()
+            RoutineKind.Culture -> unfinishedTexts.firstOrNull { it.text.culture != null } ?: culture()
             RoutineKind.NamedLesson -> lessons.lessons.firstOrNull { it.id == step.of }?.let { Step.ToLesson(it) }
             RoutineKind.NamedText -> textStep(step.of)
             RoutineKind.Conjugation -> Step.ToDrill(Drill(step.kind, tenses = Practice.tensesOf(step.of)), status.left)
@@ -349,10 +357,11 @@ fun todaySteps(ui: StepsUi, wide: Boolean, back: BackFromBreak? = null, plan: Da
     )
     // The lesson that fits may be the one left halfway, which it says wherever it shows.
     val named = if (next is Step.ToLesson && next.lesson.id == leftLesson?.id) next.copy(unfinished = true) else next
-    val anyOne = plan.left.filter { it.item.kind in setOf(RoutineKind.Lessons, RoutineKind.Readings, RoutineKind.LeOuLa) }.mapNotNull { status ->
+    val anyOne = plan.left.filter { it.item.kind in setOf(RoutineKind.Lessons, RoutineKind.Readings, RoutineKind.Culture, RoutineKind.LeOuLa) }.mapNotNull { status ->
         val same = when (status.item.kind) {
             RoutineKind.Lessons -> named is Step.ToLesson
             RoutineKind.Readings -> named is Step.ToText
+            RoutineKind.Culture -> named is Step.ToText && named.text.culture != null
             else -> false
         }
         (named.takeIf { same } ?: planned(status))?.let { status.item.kind to it }
@@ -365,7 +374,7 @@ internal fun asksFirst(back: BackFromBreak?, offer: Offer?, draft: FormDraft?, w
     back?.askSpread != null || back?.askNewWait == true || back?.askNewBack == true || offer != null || draft != null && !wide
 
 private val LESSON_STEPS = setOf(RoutineKind.Lessons, RoutineKind.NamedLesson)
-private val TEXT_STEPS = setOf(RoutineKind.Readings, RoutineKind.NamedText)
+private val TEXT_STEPS = setOf(RoutineKind.Readings, RoutineKind.Culture, RoutineKind.NamedText)
 
 /** The longest a text to get back into French takes. */
 private const val SHORT_MINUTES = 2

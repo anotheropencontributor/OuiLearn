@@ -209,6 +209,30 @@ class KeyboardWayTest {
     }
 
     @Test
+    fun theCultureBarAndItsPageKeepThePlace() = inApp {
+        click("Learn")
+        click("Reading")
+        waitForRow("and a joke")
+        tabTo("and a joke")
+        press(Key.Enter)
+        waitFor("See all")
+        assertContains(focused(), "Culture")
+        tabTo("See all")
+        press(Key.Enter)
+        waitFor("How people live")
+        tabTo("Add to Today")
+        press(Key.Enter)
+        waitFor("Added to Today")
+        // Each button goes once it is pressed, and the keyboard goes on to what comes after it.
+        waitUntilFocused("Add to your routine")
+        press(Key.Enter)
+        waitFor("Added to your routine")
+        waitUntilFocused("Une fin de semaine au chalet")
+        escape()
+        waitUntilFocused("See all")
+    }
+
+    @Test
     fun theWordsOfASentenceArePickedWithoutLosingThePlace() = inApp {
         click("Start the lesson")
         click("Practise (9 questions)")

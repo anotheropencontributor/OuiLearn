@@ -71,6 +71,7 @@ import app.ouilearn.ui.platform.dayName
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_close
 import app.ouilearn.ui.res.routine_about_answers
+import app.ouilearn.ui.res.routine_about_culture
 import app.ouilearn.ui.res.routine_about_lesson
 import app.ouilearn.ui.res.routine_about_lessons
 import app.ouilearn.ui.res.routine_about_phrases
@@ -343,7 +344,7 @@ private fun amountLabel(kind: RoutineKind): String = when (kind) {
     RoutineKind.Topic -> stringResource(Res.string.routine_label_words)
     RoutineKind.Mistakes -> stringResource(Res.string.routine_label_rounds)
     RoutineKind.Situations -> stringResource(Res.string.routine_label_phrases)
-    RoutineKind.Lessons, RoutineKind.Readings, RoutineKind.NamedLesson, RoutineKind.NamedText -> kindLabel(kind)
+    RoutineKind.Lessons, RoutineKind.Readings, RoutineKind.Culture, RoutineKind.NamedLesson, RoutineKind.NamedText -> kindLabel(kind)
     else -> stringResource(Res.string.routine_label_answers)
 }
 
@@ -355,6 +356,7 @@ private fun about(step: RoutineStep, marksTexts: Boolean): StringResource = when
     RoutineKind.Topic -> Res.string.routine_about_topic
     RoutineKind.Lessons -> Res.string.routine_about_lessons
     RoutineKind.Readings -> Res.string.routine_about_texts
+    RoutineKind.Culture -> Res.string.routine_about_culture
     RoutineKind.Mistakes -> Res.string.routine_about_rounds
     RoutineKind.Situations -> Res.string.routine_about_phrases
     RoutineKind.NamedLesson -> Res.string.routine_about_lesson

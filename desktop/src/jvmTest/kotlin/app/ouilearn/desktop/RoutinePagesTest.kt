@@ -641,7 +641,8 @@ class RoutinePagesTest {
             waitFor("Ready to use, for A1")
             click("Three texts a week")
             waitFor("New routine")
-            waitFor("Mon, Wed, Fri")
+            waitFor("Mon, Wed")
+            waitFor("Fri")
             click("Save for later")
             waitFor { saved() == listOf("Three texts a week") }
             click("Verbs every day")

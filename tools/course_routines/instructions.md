@@ -55,6 +55,7 @@ from Tue | lesson | a2-weekend | Tell what you did
 - Words of a topic: `Tue Thu | topic | food | 10`. The number is words, 5 to 20.
 - One lesson: `from Tue | lesson | a2-went | Say where you went`.
 - One text: `from Thu | text | cabane-a-sucre | À la cabane à sucre`.
+- Any text about culture: `Fri | culture | 1`. Texts, 1 or 2. Each student gets one at their level. To choose which, use `text` with one that says “about culture” in the list.
 - A text of the teacher's own: `from Thu | my text | Une fin de semaine à Québec`. Use this only for a text the teacher says they have added to OuiLearn, with exactly the title they give. Don't ask about it if they haven't mentioned one.
 - Noun genders: `Tue Thu | le or la | 10`. Right answers, 5 to 30.
 - Expressions and idioms: `Tue | expressions | 10`. Right answers, 5 to 20.

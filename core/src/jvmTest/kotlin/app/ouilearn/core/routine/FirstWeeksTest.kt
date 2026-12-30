@@ -90,6 +90,14 @@ class FirstWeeksTest {
     }
 
     @Test
+    fun oneTextAWeekIsAboutCulture() {
+        for (level in Level.entries - Level.C1 - Level.C2) for (region in listOf(Region.France, Region.Quebec)) {
+            val perWeek = plan(level, region = region).weeks.map { week -> week.items.filter { it.kind == RoutineKind.NamedText }.map { item -> texts.single { it.id == item.of } } }
+            assertTrue(perWeek.all { week -> week.last().culture != null && ReadingLibrary.suits(week.last(), region) }, "$level, $region")
+        }
+    }
+
+    @Test
     fun itGoesOnFromWhatIsDone() {
         val first = plan(Level.A1).weeks.flatMap { it.items }
         val lesson = first.first { it.kind == RoutineKind.NamedLesson }.of!!

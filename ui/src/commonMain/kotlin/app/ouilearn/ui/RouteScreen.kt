@@ -80,6 +80,7 @@ import app.ouilearn.ui.phrasebook.SituationScreen
 import app.ouilearn.ui.phrasebook.SituationsScreen
 import app.ouilearn.ui.phrases.PhraseScreen
 import app.ouilearn.ui.platform.KeepScreenOn
+import app.ouilearn.ui.reading.CultureScreen
 import app.ouilearn.ui.reading.ListenScreen
 import app.ouilearn.ui.reading.OwnTextScreen
 import app.ouilearn.ui.reading.ReadingScreen
@@ -212,7 +213,7 @@ fun pageMaxWidth(route: Any, wide: Boolean): Dp? = when (route) {
     // Browse and its pages show what is open beside their list.
     BrowseRoute, SearchRoute, is WordsRoute, GrammarRoute, SituationsRoute, TopicsRoute, NotesRoute, LookedUpRoute, ListenRoute, is LookUpRoute, RoutineRoute, is RoutineStepRoute, is CourseRoute, is CourseWeekRoute, is RoutineGetRoute, FirstWeeksRoute -> if (wide) null else ReadableWidth
     // These have more columns the wider the window.
-    PhrasebookRoute, MistakesRoute, is PickWordsRoute, is TopicRoute, is RoutineAddRoute, AboutRoute -> LargePageWidth
+    PhrasebookRoute, MistakesRoute, is PickWordsRoute, is TopicRoute, is RoutineAddRoute, AboutRoute, CultureRoute -> LargePageWidth
     // The forms for a card, a text, and a list have two columns.
     is EditRoute, is OwnTextRoute, is WordListRoute -> if (wide) null else ReadableWidth
     else -> ReadableWidth
@@ -594,16 +595,19 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
                 wordPane = wordPane,
             )
         }
-        PhrasebookRoute -> PhrasebookScreen(
-            onSearch = { nav.open(SearchRoute) },
-            onOpen = { nav.open(it) },
-            onOpenLink = openLink,
-            onOpenLesson = { nav.open(LessonRoute(it)) },
-            onOpenReading = { nav.open(ReadingRoute(it)) },
-            onAddReading = { nav.open(OwnTextRoute()) },
-            tab = tabs.learnTab,
-            onTab = tabs.onLearnTab,
-        )
+        PhrasebookRoute -> Tappable(nav) {
+            PhrasebookScreen(
+                onSearch = { nav.open(SearchRoute) },
+                onOpen = { nav.open(it) },
+                onOpenLink = openLink,
+                onOpenLesson = { nav.open(LessonRoute(it)) },
+                onOpenReading = { nav.open(ReadingRoute(it)) },
+                onAddReading = { nav.open(OwnTextRoute()) },
+                onCulture = { nav.open(CultureRoute) },
+                tab = tabs.learnTab,
+                onTab = tabs.onLearnTab,
+            )
+        }
         is LessonRoute -> {
             LessonScreen(
                 route.id,
@@ -625,6 +629,9 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
                 onSearch = { nav.open(SearchRoute) },
                 onOpen = { nav.open(ReadingRoute(it, listen = true)) },
             )
+        }
+        CultureRoute -> swipe(true) {
+            Tappable(nav) { CultureScreen(onBack = { nav.close() }, onOpen = { nav.open(ReadingRoute(it)) }) }
         }
         is ReadingRoute -> {
             swipe(true) {

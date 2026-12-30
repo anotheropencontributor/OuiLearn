@@ -316,7 +316,7 @@ internal fun stepper(kind: RoutineKind) = when (kind) {
     RoutineKind.NewWords -> Stepper(0, 60, 5)
     RoutineKind.Reviews, RoutineKind.LeOuLa, RoutineKind.Conjugation -> Stepper(5, 200, 5)
     RoutineKind.Expressions, RoutineKind.Constructions, RoutineKind.LinkingWords, RoutineKind.Topic -> Stepper(5, 100, 5)
-    RoutineKind.Lessons, RoutineKind.Readings, RoutineKind.Mistakes, RoutineKind.Situations -> Stepper(1, 10, 1)
+    RoutineKind.Lessons, RoutineKind.Readings, RoutineKind.Culture, RoutineKind.Mistakes, RoutineKind.Situations -> Stepper(1, 10, 1)
     RoutineKind.NamedLesson, RoutineKind.NamedText -> Stepper(1, 1, 1)
 }
 

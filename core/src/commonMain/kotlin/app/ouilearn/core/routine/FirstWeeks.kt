@@ -41,7 +41,8 @@ class FirstWeeks(
     fun startingOn(today: Long, name: String, about: List<String>): Course {
         val lessons = lessonsInOrder().iterator()
         val practices = practice()
-        val texts = textsInOrder().iterator()
+        val culture = culture().take(WEEKS).toList()
+        val texts = textsInOrder(culture).iterator()
         return Course(
             name,
             days().mapIndexed { week, days ->
@@ -53,6 +54,7 @@ class FirstWeeks(
                     when (what) {
                         LESSON -> lessons.nextOrNull()?.let { RoutineItem(RoutineKind.NamedLesson, of = it, days = day) }
                         TEXT -> texts.nextOrNull()?.let { RoutineItem(RoutineKind.NamedText, of = it, days = day) }
+                        CULTURE -> (culture.getOrNull(week) ?: texts.nextOrNull())?.let { RoutineItem(RoutineKind.NamedText, of = it, days = day) }
                         PRACTICE -> practice
                         else -> null
                     }
@@ -64,8 +66,8 @@ class FirstWeeks(
 
     private fun Iterator<String>.nextOrNull(): String? = if (hasNext()) next() else null
 
-    /** What each day of the two weeks adds to the cards. Grammar comes first for a beginner. From B2 on, more of what is new is in the texts. */
-    private fun days(): List<String> = if (level < Level.B2) listOf("LPLPLT-", "LPLTLPT") else listOf("TPLPTL-", "TPLTPLT")
+    /** What each day of the two weeks adds to the cards. One text a week is about culture. Grammar comes first for a beginner. From B2 on, more of what is new is in the texts. */
+    private fun days(): List<String> = if (level < Level.B2) listOf("LPLPLC-", "LPLTLPC") else listOf("TPLPCL-", "TPLTPLC")
 
     /** The practice of each week, a kind for each so that neither gets dull. */
     private fun practice(): List<RoutineItem> = when (level) {
@@ -96,8 +98,8 @@ class FirstWeeks(
     }
 
     /** Short texts not read yet, those that suit the learner's region first. */
-    private fun textsInOrder(): Sequence<String> = sequence {
-        val read = textsRead.toMutableSet()
+    private fun textsInOrder(without: List<String>): Sequence<String> = sequence {
+        val read = (textsRead + without).toMutableSet()
         while (true) {
             val unread = ReadingLibrary.daily(texts, level, read).filter { it.id !in read }
             val next = unread.firstOrNull { ReadingLibrary.suits(it, region) } ?: unread.firstOrNull() ?: return@sequence
@@ -106,6 +108,10 @@ class FirstWeeks(
         }
     }
 
+    /** The texts about culture at the learner's level that aren't read yet, but for the other region's. */
+    private fun culture(): Sequence<String> =
+        texts.filter { it.culture != null && it.level == level && it.id !in textsRead && ReadingLibrary.suits(it, region) }.asSequence().map { it.id }
+
     private companion object {
         // A step in a week says its days, also when they are all of them.
         val CARDS = Routine.DEFAULT_ITEMS.map { it.copy(days = Routine.ALL_DAYS) }
@@ -113,6 +119,8 @@ class FirstWeeks(
         const val LESSON = 'L'
         const val PRACTICE = 'P'
         const val TEXT = 'T'
+        const val CULTURE = 'C'
+        const val WEEKS = 2
 
         /** Right answers for a day of practice, which is a few minutes. */
         const val ANSWERS = 10

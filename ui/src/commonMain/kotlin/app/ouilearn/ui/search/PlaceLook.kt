@@ -18,6 +18,7 @@ import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.AutoStories
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Category
+import androidx.compose.material.icons.outlined.Celebration
 import androidx.compose.material.icons.outlined.Checklist
 import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.outlined.ErrorOutline
@@ -45,6 +46,7 @@ import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.search.SearchPlace
 import app.ouilearn.ui.AboutRoute
 import app.ouilearn.ui.ConjugationRoute
+import app.ouilearn.ui.CultureRoute
 import app.ouilearn.ui.EditRoute
 import app.ouilearn.ui.GenderRoute
 import app.ouilearn.ui.GrammarRoute
@@ -79,6 +81,8 @@ import app.ouilearn.ui.res.browse_my_cards
 import app.ouilearn.ui.res.browse_notes_line
 import app.ouilearn.ui.res.browse_situations_line
 import app.ouilearn.ui.res.conj_title
+import app.ouilearn.ui.res.culture_line
+import app.ouilearn.ui.res.culture_title
 import app.ouilearn.ui.res.family_proverbs
 import app.ouilearn.ui.res.gender_title
 import app.ouilearn.ui.res.grammar_title
@@ -139,6 +143,7 @@ val SearchPlace.look: PlaceLook
         SearchPlace.Today -> PlaceLook(Icons.Outlined.WbSunny, Res.string.nav_today, null, TAB_TODAY)
         SearchPlace.Lessons -> PlaceLook(Icons.Outlined.School, Res.string.sayit_tab_lessons, null, LearnSection.Lessons)
         SearchPlace.Reading -> PlaceLook(Icons.Outlined.AutoStories, Res.string.sayit_tab_reading, null, LearnSection.Reading)
+        SearchPlace.Culture -> PlaceLook(Icons.Outlined.Celebration, Res.string.culture_title, Res.string.culture_line, CultureRoute)
         SearchPlace.Practice -> PlaceLook(Icons.Outlined.FitnessCenter, Res.string.sayit_tab_practice, null, LearnSection.Practice)
         SearchPlace.Topics -> PlaceLook(Icons.Outlined.Category, Res.string.topics_title, null, TopicsRoute)
         SearchPlace.Grammar -> PlaceLook(Icons.Outlined.Spellcheck, Res.string.grammar_title, Res.string.browse_grammar_line, GrammarRoute)

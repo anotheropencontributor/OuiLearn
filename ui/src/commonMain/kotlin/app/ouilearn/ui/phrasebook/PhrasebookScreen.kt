@@ -63,6 +63,7 @@ fun PhrasebookScreen(
     onOpenLesson: (String) -> Unit,
     onOpenReading: (String) -> Unit = {},
     onAddReading: () -> Unit = {},
+    onCulture: () -> Unit = {},
     tab: Int = 0,
     onTab: (Int) -> Unit = {},
 ) {
@@ -106,7 +107,7 @@ fun PhrasebookScreen(
             stateHolder.SaveableStateProvider("learn-$shown") {
             when (LearnSection.entries[shown]) {
                 LearnSection.Lessons -> LessonsList(onSearch, onOpen = onOpenLesson, contentPadding = listPadding(), modifier = Modifier.fillMaxSize())
-                LearnSection.Reading -> ReadingList(onSearch, onOpen = onOpenReading, contentPadding = listPadding(), modifier = Modifier.fillMaxSize(), onAdd = onAddReading)
+                LearnSection.Reading -> ReadingList(onSearch, onOpen = onOpenReading, contentPadding = listPadding(), modifier = Modifier.fillMaxSize(), onAdd = onAddReading, onCulture = onCulture)
                 LearnSection.Practice -> PracticeList(onOpen, onOpenLink, contentPadding = listPadding())
             }
             }

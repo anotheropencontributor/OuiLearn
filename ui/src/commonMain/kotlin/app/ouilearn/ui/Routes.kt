@@ -123,6 +123,9 @@ import kotlinx.serialization.Serializable
 
 /** The texts, to pick one to listen to. */
 @Serializable object ListenRoute
+
+/** The texts about how people live and what they grew up with, and the day's joke. */
+@Serializable object CultureRoute
 @Serializable data class EntryRoute(val id: String)
 @Serializable data class GrammarWordRoute(val term: String)
 /** The form for a card of the learner's own, new or [id]'s. [sentence] opens it at the example, to add one. */

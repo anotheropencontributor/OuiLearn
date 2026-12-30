@@ -64,7 +64,7 @@ Once the learner knows nearly all the words of a level, `LevelFinishedRoute` ope
 
 ### The tiles
 
-- The tiles are in `Settings.todayTiles` (key `today_tiles`), as names of `TodayTile` in order. While that is empty, `TodayTiles.forLevel` picks them: four on a phone, with My notes as the fourth, and eight on a wide window. It never picks `ShortText`, `Listening`, or `SituationDrill`, which the learner can add. A name that this version doesn't know isn't shown, and is kept for a version that does.
+- The tiles are in `Settings.todayTiles` (key `today_tiles`), as names of `TodayTile` in order. While that is empty, `TodayTiles.forLevel` picks them: four on a phone, with My notes as the fourth, and eight on a wide window. It never picks `ShortText`, `Listening`, `SituationDrill`, or `Culture`, which the learner can add. A name that this version doesn't know isn't shown, and is kept for a version that does.
 - `TileBoard` moves the tiles, and saves the order when one is dropped. A screen reader's actions, and a menu for the keyboard and the right mouse button, move a tile one place or take it off. Back, or a tap beside the tiles, ends it. A swipe doesn't change tabs meanwhile.
 - On a wide window and a tablet the tiles take the height the other panels leave (`GrowingColumn`, `growsTo`), up to 320 dp a row. In two columns on a computer, a row takes at most a quarter of the window's height, and never over 220 dp. After the first days, a computer's window that has room for two rows or more under tiles of 98 dp lists expressions there (`TodayViewModel.expressions`), up to twelve, and the tiles take only what that leaves. An upright tablet has two columns of tiles instead of four when only a lesson or a question stands above them and nothing below.
 - When a tile's name would need a second line, at a large text size, the tiles become rows.
@@ -257,6 +257,18 @@ Code: `ui/reading`, `core/reading`.
 - `countKnownInTexts` counts again each time Today or Reading opens, once the word finder is there, which every study session builds. The last count is kept on the device (`LastActivityStore.knownInTexts`), so the suggestion is there as the app opens and doesn't change a moment later.
 - `ReadingLibrary.apply` does the filtering and sorting. The suggested order is the order `reading.json` ships in, and the sort by author goes by last name (`authorKey`).
 - Each card shows the two titles and one line with the form, a Québec tag, the page count of a long read, the author with the year (after the author, for a retelling), and the reading time. A read text has a tick, and one left halfway has a ring for how far it got.
+
+#### Culture
+
+Code: `core/reading/Culture.kt`, `ui/reading/CulturePart.kt`, `CultureScreen.kt`, `ui/today/AddToDay.kt`.
+
+Texts with a `culture` are short pieces about life in France and Québec, or about what people there grew up with. They are in the library like any other text, and have a page of their own (`CultureRoute`) with the jokes.
+
+- In the library a bar stands under the text to go on with. It names the next piece, and opens to show that piece, the joke of the day, and **See all**. It is closed until the learner opens it, and stays as they left it (`Settings.cultureOpen`, key `culture_open`, which has no row in Settings). With a filter on, it isn't there.
+- `Culture.next` picks the piece: an unread one at the learner's level or the nearest to it, from their region first. The text that **Next at your level** suggests from B1 on, and the one by known words at A1 and A2, are never about culture, so the two don't name the same one.
+- `Culture.jokes` gives the jokes of `jokes.json` that the learner can follow, starting with another one each day. The answer waits for **Show answer**, and the reason it is funny comes with it. A tongue twister can be listened to.
+- The tile on Today names the next piece, and opens the page. The learner adds it there, or with **Add to Today** on the page.
+- **Add to your routine** adds a step for one text about culture a day. `AddToDay` draws both buttons, for any tile and kind of step. Each is gone once the learner has what it adds.
 
 #### A text's page
 
@@ -541,7 +553,7 @@ The words whose page or sheet was opened lately are listed on a page of their ow
 
 Code: `core/routine`, `data/RoutineTracker`, `data/Routines`, `ui/routine`.
 
-`Routine` (kept in `Settings.routine` as JSON) holds the days of the week, up to 12 steps, and up to four long-term goals, and can have a name. A step (`RoutineItem`) is one of these kinds, with a target: reviews, new words, Le or la, conjugation, each phrase trainer, lessons, texts, Common mistakes, and Situations. It can be narrower than its kind: a tense for Conjugation, or the topic, lesson, or text it names (`of`) for the kinds `Topic`, `NamedLesson`, and `NamedText`. Reviews and new words are the same numbers as the daily goal and new cards per day, so there is one setting for each.
+`Routine` (kept in `Settings.routine` as JSON) holds the days of the week, up to 12 steps, and up to four long-term goals, and can have a name. A step (`RoutineItem`) is one of these kinds, with a target: reviews, new words, Le or la, conjugation, each phrase trainer, lessons, texts, texts about culture, Common mistakes, and Situations. A text about culture counts for the step for texts too. It can be narrower than its kind: a tense for Conjugation, or the topic, lesson, or text it names (`of`) for the kinds `Topic`, `NamedLesson`, and `NamedText`. Reviews and new words are the same numbers as the daily goal and new cards per day, so there is one setting for each.
 
 #### Days
 
@@ -621,7 +633,7 @@ Code: `core/routine/FirstWeeks.kt`, `data/FirstWeeksOffer.kt`, `ui/routine/First
 | B2 | 2 lessons, 2 texts, 2 days of practice | 2 lessons, 3 texts, 2 days of practice | Expressions, then Linking words |
 | C1 and C2 | as at B2 | as at B2 | Constructions, then Linking words |
 
-- The lessons are those that **Next for you** would suggest one after the other (`NextStep.lesson`), and the texts are short ones that suit the learner's region. What is done already is left out. With fewer left than there are days for them, those days have only the cards.
+- The lessons are those that **Next for you** would suggest one after the other (`NextStep.lesson`), and the texts are short ones that suit the learner's region. The last text of each week is about culture while there is one at the level, which is up to B2. What is done already is left out. With fewer left than there are days for them, those days have only the cards.
 - A week runs from the day of the week that the plan starts on (`CourseWeek.toUse`). A lesson or text is asked for from its day until it is done. A message can only name Mondays, so a plan that starts on another day is shared without its dates, and with its lessons in order from Monday on (`CourseWeek.toSend`). Whoever gets it would otherwise begin with one from the middle.
 - `FirstWeeksScreen` shows both weeks with every step. **Start today** keeps the plan in **My routines** and uses its first week. Today announces the second when it starts, like any week with a date.
 - `FirstWeeksQuestion` asks about it over Today, once. `FirstWeeksOffer` says when: from the third study day to the tenth, in the first 21 days, with the day's cards done and fewer than ten lessons and texts, and only while the routine is the one everyone starts with, with none saved. The tour, the page about what has moved, the offer of backups, anything shared with the app, and a question under **Next for you** come first, and the plan then waits until the learner opens Today again. Any answer is kept as `first-weeks` in `Settings.declinedOffers`, and so is opening the page.

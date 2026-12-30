@@ -166,6 +166,8 @@ data class Settings(
     val notesTileOffered: Boolean = false,
     /** On a wide screen, the overview beside a study card is folded down to the day's goal. Set by the arrow on it; Settings has no row for it. */
     val studyOverviewFolded: Boolean = false,
+    /** The Culture bar on Reading was left open. Set by the bar itself; Settings has no row for it. */
+    val cultureOpen: Boolean = false,
     /** A dashed underline under words at or above the learner's level, in lessons, reading and situations. */
     val markHardWords: Boolean = true,
     /** Focused topics whose words come before any other new card until they have all been started. Always among [topics]. */
@@ -299,6 +301,7 @@ data class Settings(
         keyHints = DEFAULTS.keyHints,
         tabsFollowTextSize = DEFAULTS.tabsFollowTextSize,
         studyOverviewFolded = DEFAULTS.studyOverviewFolded,
+        cultureOpen = DEFAULTS.cultureOpen,
         autoplay = DEFAULTS.autoplay,
         voiceAccent = DEFAULTS.voiceAccent,
         computerVoice = DEFAULTS.computerVoice,

@@ -838,6 +838,7 @@ private fun NavGraphBuilder.appPages(
     screen<LookUpRoute>(fullWidth = wide) { back -> shown(back.toRoute<LookUpRoute>(), back) }
     composable<PhrasebookRoute> { back -> TabBox(frame(), reselected()[1], LargePageWidth) { shown(PhrasebookRoute, back) } }
     screen<ListenRoute>(fullWidth = wide) { back -> shown(ListenRoute, back) }
+    screen<CultureRoute>(width = LargePageWidth) { back -> shown(CultureRoute, back) }
     screen<ReadingRoute>(fullWidth = true) { back -> shown(back.toRoute<ReadingRoute>(), back) }
     screen<LessonRoute>(fullWidth = true) { back -> shown(back.toRoute<LessonRoute>(), back) }
     screen<PickWordsRoute>(width = LargePageWidth) { back -> shown(back.toRoute<PickWordsRoute>(), back) }

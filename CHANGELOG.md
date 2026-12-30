@@ -47,6 +47,12 @@ Your progress stays as it is.
 
 - **Edit** on the practice tiles ends when you tap **Today** again or go to another page. The tiles you moved, added, or took off stay that way.
 
+### Culture
+
+- **Reading** has a **Culture** bar. It opens to a short piece about life in France or Québec, or about the books, films, songs, and shows people grew up with, and a joke. **See all** has 36 pieces from A1 to B2, such as the apéro, the sugar shack, *Astérix*, and *Passe-Partout*, and 40 jokes and tongue twisters with what makes them funny.
+- A routine can ask for a text about culture, any or one you choose. **Three texts a week** and the plan for the first two weeks have some too. The routine you have doesn't change.
+- **Culture** can be a tile on Today. Add it there, or with **Add to Today** on the page.
+
 ### Lessons
 
 - At A1, **More verbs in the présent** and **Talk about the weather** come earlier, closer to when their words come up in your cards. Lessons you've done stay done, and routines keep their lessons.

@@ -692,6 +692,7 @@ class BackupManagerTest {
             "slower_at_first",
             // 2.3.0
             "finished_levels",
+            "culture_open",
         )
         assertEquals(names, settings.export().keys)
         // 2.0.0, and only there after a break.

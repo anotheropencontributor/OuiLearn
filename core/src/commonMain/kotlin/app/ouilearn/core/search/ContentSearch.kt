@@ -36,6 +36,7 @@ enum class SearchPlace(val trainer: Boolean, vararg val names: String) {
     Today(false, "Aujourd’hui", "Today"),
     Lessons(false, "Leçons", "Lessons", "cours", "course"),
     Reading(false, "Lecture", "Reading", "textes", "texts", "stories", "histoires"),
+    Culture(false, "Culture", "Culture", "blagues", "jokes", "virelangues", "tongue twisters", "traditions", "customs", "coutumes"),
     Practice(false, "S’entraîner", "Practice", "exercices", "exercises", "drills"),
     Topics(false, "Thèmes", "Topics", "vocabulary lists", "listes de vocabulaire"),
     Grammar(false, "Grammaire", "Grammar"),

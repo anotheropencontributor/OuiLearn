@@ -188,7 +188,7 @@ fun amountText(kind: RoutineKind, amount: Int): String? {
         RoutineKind.LeOuLa, RoutineKind.Conjugation, RoutineKind.Expressions, RoutineKind.Constructions, RoutineKind.LinkingWords -> Res.plurals.routine_amount_answers
         RoutineKind.Topic -> Res.plurals.routine_amount_words
         RoutineKind.Lessons -> Res.plurals.routine_amount_lessons
-        RoutineKind.Readings -> Res.plurals.routine_amount_texts
+        RoutineKind.Readings, RoutineKind.Culture -> Res.plurals.routine_amount_texts
         RoutineKind.Mistakes -> Res.plurals.routine_amount_rounds
         RoutineKind.Situations -> Res.plurals.routine_amount_phrases
         RoutineKind.NamedLesson, RoutineKind.NamedText -> return null

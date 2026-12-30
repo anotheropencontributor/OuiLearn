@@ -17,6 +17,7 @@ import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Topic
 import app.ouilearn.core.phrases.PhraseKind
+import app.ouilearn.core.reading.Culture
 import app.ouilearn.core.reading.KnownWords
 import app.ouilearn.core.reading.ReadingText
 import app.ouilearn.core.today.TodayTile
@@ -116,6 +117,8 @@ data class TilesUi(
     val note: NoteLine? = null,
     /** The very short text for today, or null once the learner has read them all. */
     val text: ReadingText? = null,
+    /** The next text about culture, while there is a tile for it. Null once they are all read. */
+    val culture: ReadingText? = null,
 )
 
 /** The study days that still count as the first ones. */
@@ -130,6 +133,18 @@ private const val OFFERED_MILLIS = 14 * 24 * 60 * 60 * 1000L
 /** Whether the learner still sees the page for the first days: up to study day six, unless they have found their way already. */
 internal fun inFirstDays(settings: Settings, studiedBefore: Int, practised: Int): Boolean =
     settings.firstDays && studiedBefore < FIRST_DAYS && practised < FIRST_DAYS_DONE
+
+/** How many days the learner studied before today, while they still see the page for the first days. */
+@OptIn(ExperimentalCoroutinesApi::class)
+internal fun DataServices.firstDays(): Flow<Int?> = combine(
+    settings.settings.map { it.firstDays }.distinctUntilChanged().flatMapLatest { if (it) stats.daysStudiedBefore() else flowOf(0) },
+    settings.settings,
+    activityProgress.totals,
+    lessonProgress.finishedFlow(),
+) { before, settings, totals, lessons -> before.takeIf { inFirstDays(settings, it, totals.practiceStars + lessons.size) } }
+    .distinctUntilChanged()
+
+private fun app.ouilearn.data.LessonProgress.finishedFlow(): Flow<Map<String, Long>> = combine(records, marks) { records, marks -> finished(records, marks) }
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class TodayViewModel(private val data: DataServices) : ViewModel() {
@@ -196,13 +211,7 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
         }
     }.distinctUntilChanged()
 
-    private val firstDays: Flow<Int?> = combine(
-        settings.map { it.firstDays }.distinctUntilChanged().flatMapLatest { if (it) data.stats.daysStudiedBefore() else flowOf(0) },
-        settings,
-        data.activityProgress.totals,
-        data.lessonProgress.finishedFlow(),
-    ) { before, settings, totals, lessons -> before.takeIf { inFirstDays(settings, it, totals.practiceStars + lessons.size) } }
-        .distinctUntilChanged()
+    private val firstDays: Flow<Int?> = data.firstDays()
 
     val study: StateFlow<StudyUi?> = combine(
         combine(settings, data.stats.today(), ::Pair),
@@ -266,6 +275,11 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
             tenses = TileTenses.of(settings.startLevel, conjugation, data.content.lessons().lessons, finished, data.activityProgress.totals.value.conjugationRight),
             note = notes.firstOrNull(),
         )
+    }.combine(
+        combine(settings, data.activityProgress.totals) { s, totals -> Triple(s.startLevel, s.region, totals.readingsDone).takeIf { TodayTile.Culture.name in s.todayTiles } }.distinctUntilChanged(),
+    ) { ui, wanted ->
+        if (wanted == null) ui
+        else wanted.let { (level, region, read) -> ui.copy(culture = Culture.next(data.content.reading().texts, level, read, region)) }
     }.shared()
 
     /** For the routine's week, which a page wide enough for three cards shows. */
@@ -315,7 +329,7 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
                 TodayTile.LinkingWords -> trainers.phraseItems(PhraseKind.LinkingWords, now.region)
                 TodayTile.SituationDrill -> trainers.situationEntries()
                 TodayTile.ShortText -> data.deck.finder.wordMarker()
-                TodayTile.Mistakes, TodayTile.EasierWords, TodayTile.Topics, TodayTile.Notes, TodayTile.Listening -> Unit
+                TodayTile.Mistakes, TodayTile.EasierWords, TodayTile.Topics, TodayTile.Notes, TodayTile.Listening, TodayTile.Culture -> Unit
             }
         }
     }
@@ -349,7 +363,6 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
         viewModelScope.launch { data.settings.update { it.copy(todayTiles = change(it.todayTiles)) } }
     }
 
-    private fun app.ouilearn.data.LessonProgress.finishedFlow(): Flow<Map<String, Long>> = combine(records, marks) { records, marks -> finished(records, marks) }
 
     private fun <T> Flow<T>.shared(): StateFlow<T?> = stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 

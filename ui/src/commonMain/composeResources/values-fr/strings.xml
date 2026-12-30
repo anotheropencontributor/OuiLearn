@@ -623,6 +623,9 @@
     <string name="note_emptied">Note vide supprimée</string>
     <string name="note_kept">Gardé dans Mes notes</string>
     <string name="notes_add_tile">Ajouter à Aujourd’hui</string>
+    <string name="today_added">Ajouté à Aujourd’hui</string>
+    <string name="today_add_routine">Ajouter à votre routine</string>
+    <string name="today_added_routine">Ajouté à votre routine</string>
     <string name="note_pin">Garder dans Mes notes</string>
     <string name="note_unpin">Retirer de Mes notes</string>
     <string name="note_let_go">Retiré de Mes notes</string>
@@ -2184,6 +2187,7 @@
     <string name="reading_theme_ideas">Idées et philosophie</string>
     <string name="reading_theme_rights">Droits et lois</string>
     <string name="reading_theme_everyday">Vie quotidienne</string>
+    <string name="reading_theme_culture">Culture</string>
     <string name="reading_from_france">France</string>
     <string name="reading_from_quebec">Québec et Canada</string>
     <string name="reading_length_short">Court</string>
@@ -2217,6 +2221,19 @@
         <item quantity="many">Afficher encore %1$d textes</item>
         <item quantity="other">Afficher encore %1$d textes</item>
     </plurals>
+    <string name="culture_title">Culture</string>
+    <string name="culture_line">La vie en France et au Québec, ce qui a marqué l’enfance des gens, et des blagues</string>
+    <string name="culture_bar">%1$s et une blague</string>
+    <string name="culture_all">Tout voir</string>
+    <string name="culture_next">À lire ensuite</string>
+    <string name="culture_life">Comment on vit</string>
+    <string name="culture_classics">On a grandi avec ça</string>
+    <string name="culture_joke">Une blague</string>
+    <string name="culture_twister">Un virelangue</string>
+    <string name="culture_twister_how">Dites-le à voix haute, puis plus vite.</string>
+    <string name="culture_joke_next">Une autre</string>
+    <string name="culture_text_meta">%1$s · %2$s · %3$d min</string>
+    <string name="info_culture_body">De courts textes sur la vie en France et au Québec : ce que les gens mangent, fêtent et font le week-end, et les livres, les films, les chansons et les émissions avec lesquels ils ont grandi. Ils vont du A1 au B2, sans questions à la fin.\n\nLa blague change chaque jour. Essayez d’abord de la comprendre en français : « Voir la réponse » donne la réponse, l’anglais et ce qui est drôle. Ensuite, touchez un mot pour voir son sens. « Une autre » passe à la suivante.</string>
     <string name="listen_to_text">Écouter un texte</string>
     <string name="listen_unfinished">Pas encore terminé</string>
     <string name="listen_tap">Touchez un paragraphe pour écouter à partir de là</string>
@@ -2368,6 +2385,7 @@
     <string name="routine_kind_linking">Mots de liaison, bonnes réponses</string>
     <string name="routine_kind_lessons">Leçons terminées</string>
     <string name="routine_kind_readings">Textes lus</string>
+    <string name="routine_kind_culture">Textes sur la culture lus</string>
     <string name="routine_kind_mistakes">Erreurs fréquentes, séries terminées</string>
     <string name="routine_kind_situations">Phrases de situations travaillées</string>
     <string name="routine_goal_cards">Cartes apprises</string>
@@ -2497,6 +2515,7 @@
     <string name="routine_about_topic">Les mots du thème comptent dans l’étude des cartes et quand vous travaillez le thème seul.</string>
     <string name="routine_about_lessons">Une leçon compte quand vous finissez ses exercices.</string>
     <string name="routine_about_texts">Un texte compte une fois par jour, quand vous arrivez à la fin.</string>
+    <string name="routine_about_culture">Un texte sur la culture compte une fois par jour, quand vous arrivez à la fin. Il compte aussi pour « Des textes ».</string>
     <string name="routine_about_rounds">Une série de questions d’Erreurs fréquentes compte quand vous arrivez à la fin.</string>
     <string name="routine_about_phrases">Chaque situation compte quand vous en affichez les expressions.</string>
     <string name="routine_about_lesson">La leçon reste dans votre liste jusqu’à ce qu’elle soit réussie. Vos jours d’affilée continuent même si elle n’est pas terminée.</string>
@@ -2512,6 +2531,7 @@
     <string name="routine_one_you_choose">Au choix</string>
     <string name="routine_any_lesson">Des leçons</string>
     <string name="routine_any_text">Des textes</string>
+    <string name="routine_any_culture">Des textes sur la culture</string>
     <string name="routine_one_topic">Mots d’un thème</string>
     <string name="routine_pick_tense">Choisir un temps</string>
     <string name="routine_pick_topic">Choisir un thème</string>
@@ -2835,6 +2855,7 @@
     <string name="settings_mark_words_summary_click">Un trait pointillé sous les mots de votre niveau ou au-dessus que vous n’avez pas encore appris, dans les leçons, les situations et les lectures. Cliquez sur un mot pour voir ce qu’il veut dire.</string>
     <string name="info_lessons_body_click">Chaque leçon porte sur quelque chose que vous voudrez savoir dire. Lisez l’essentiel et les exemples, écoutez-les, puis entraînez-vous. La prochaine est choisie selon votre niveau et les mots que vous connaissez, mais toutes les leçons sont ouvertes. Cliquez sur un mot dans un exemple pour voir ce qu’il veut dire et l’ajouter à vos cartes. Après les questions, « Pour s’entraîner » mène à des exercices sur le même point.</string>
     <string name="info_situations_body_click">Plusieurs façons de dire la même chose, du plus soutenu au plus familier, classées selon ce que vous voulez faire : remercier, exprimer un désaccord, changer de sujet. Cliquez sur une expression pour l’ouvrir ou ajoutez-la à vos nouvelles cartes. « Que diriez-vous ? » décrit un moment : cherchez ce que vous diriez, puis comparez avec les expressions qui conviennent.</string>
+    <string name="info_culture_body_click">De courts textes sur la vie en France et au Québec : ce que les gens mangent, fêtent et font le week-end, et les livres, les films, les chansons et les émissions avec lesquels ils ont grandi. Ils vont du A1 au B2, sans questions à la fin.\n\nLa blague change chaque jour. Essayez d’abord de la comprendre en français : « Voir la réponse » donne la réponse, l’anglais et ce qui est drôle. Ensuite, cliquez sur un mot pour voir son sens. « Une autre » passe à la suivante.</string>
     <string name="info_reading_body_click">Des récits, des poèmes, des discours, des essais et des lois, du A1 au C2. Les premiers niveaux proposent des adaptations en français simple et des textes du quotidien. Surtout à partir du B2, vous lisez les originaux, ainsi que des textes en français d’aujourd’hui écrits pour OuiLearn. Aux niveaux A1 et A2, la page commence par le texte dont vous connaissez le mieux les mots.\n\nCliquez sur un mot pour voir son sens ou l’ajouter à vos nouvelles cartes. « Écouter » lit le texte à voix haute, et le bouton de traduction affiche l’anglais sous chaque paragraphe. Lecture retient où vous en êtes.</string>
     <string name="reading_tap_hint_click">Cliquez sur un mot pour voir son sens, et sur le haut-parleur pour écouter un paragraphe.</string>
     <string name="note_word_hint_click">Placez le curseur sur un mot pour voir ce qu’il veut dire</string>

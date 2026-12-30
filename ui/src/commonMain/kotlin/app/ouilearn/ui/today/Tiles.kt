@@ -118,6 +118,7 @@ import app.ouilearn.ui.notes.shortName
 import app.ouilearn.ui.platform.pointsWithMouse
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.conj_card_level
+import app.ouilearn.ui.res.culture_joke
 import app.ouilearn.ui.res.today_add
 import app.ouilearn.ui.res.today_count_of
 import app.ouilearn.ui.res.today_short_text
@@ -178,6 +179,7 @@ internal val TodayTile.place: SearchPlace
         TodayTile.ShortText -> SearchPlace.Reading
         TodayTile.Listening -> SearchPlace.Listening
         TodayTile.SituationDrill -> SearchPlace.SituationDrill
+        TodayTile.Culture -> SearchPlace.Culture
     }
 
 /** Its name on the tile and wherever the tile is spoken of: the page's own title, shortened where a tile has no room for it. */
@@ -226,6 +228,7 @@ private fun TodayTile.line(ui: TilesUi): String? = when (this) {
     TodayTile.ShortText -> ui.text?.let { fr(it.title) }
     TodayTile.Listening -> stringResource(Res.string.today_tile_listening)
     TodayTile.SituationDrill -> stringResource(Res.string.today_tile_situations)
+    TodayTile.Culture -> ui.culture?.let { fr(it.title) } ?: stringResource(Res.string.culture_joke)
 }
 
 private const val NAMED_TENSES = 2

@@ -634,6 +634,9 @@
     <string name="note_emptied">Empty note removed</string>
     <string name="note_kept">Kept in My notes</string>
     <string name="notes_add_tile">Add to Today</string>
+    <string name="today_added">Added to Today</string>
+    <string name="today_add_routine">Add to your routine</string>
+    <string name="today_added_routine">Added to your routine</string>
     <string name="note_pin">Keep in My notes</string>
     <string name="note_unpin">Take out of My notes</string>
     <string name="note_let_go">Taken out of My notes</string>
@@ -2124,6 +2127,7 @@
     <string name="reading_theme_ideas">Ideas and philosophy</string>
     <string name="reading_theme_rights">Rights and law</string>
     <string name="reading_theme_everyday">Everyday life</string>
+    <string name="reading_theme_culture">Culture</string>
     <string name="reading_from_france">France</string>
     <string name="reading_from_quebec">Québec and Canada</string>
     <string name="reading_length_short">Short</string>
@@ -2156,6 +2160,19 @@
         <item quantity="one">Show %1$d more</item>
         <item quantity="other">Show %1$d more</item>
     </plurals>
+    <string name="culture_title">Culture</string>
+    <string name="culture_line">Life in France and Québec, what people grew up with, and jokes</string>
+    <string name="culture_bar">%1$s and a joke</string>
+    <string name="culture_all">See all</string>
+    <string name="culture_next">Read this next</string>
+    <string name="culture_life">How people live</string>
+    <string name="culture_classics">What people grew up with</string>
+    <string name="culture_joke">A joke</string>
+    <string name="culture_twister">A tongue twister</string>
+    <string name="culture_twister_how">Say it aloud, then faster.</string>
+    <string name="culture_joke_next">Another one</string>
+    <string name="culture_text_meta">%1$s · %2$s · %3$d min</string>
+    <string name="info_culture_body">Short texts on life in France and Québec: what people eat, celebrate, and do at the weekend, and the books, films, songs, and shows they grew up with. They run from A1 to B2, and there are no questions at the end.\n\nThe joke changes every day. Try it in French first: “Show answer” gives the answer, the English, and why it’s funny. After that, tap a word for its meaning. “Another one” goes on to the next.</string>
     <string name="listen_to_text">Listen to a text</string>
     <string name="listen_unfinished">Not finished yet</string>
     <string name="listen_tap">Tap any paragraph to hear it from there</string>
@@ -2306,6 +2323,7 @@
     <string name="routine_kind_linking">Linking words, right answers</string>
     <string name="routine_kind_lessons">Lessons finished</string>
     <string name="routine_kind_readings">Texts read</string>
+    <string name="routine_kind_culture">Culture texts read</string>
     <string name="routine_kind_mistakes">Common mistakes rounds</string>
     <string name="routine_kind_situations">Situation phrases practised</string>
     <string name="routine_goal_cards">Cards learned</string>
@@ -2424,6 +2442,7 @@
     <string name="routine_about_topic">The topic’s words count in Study and when you practise the topic on its own.</string>
     <string name="routine_about_lessons">A lesson counts when you finish its exercises.</string>
     <string name="routine_about_texts">A text counts once a day, when you reach its end.</string>
+    <string name="routine_about_culture">A text about culture counts once a day, when you reach its end. It counts for “Any texts” too.</string>
     <string name="routine_about_rounds">A round of Common mistakes counts when you reach its end.</string>
     <string name="routine_about_phrases">Each situation counts when you show its expressions.</string>
     <string name="routine_about_lesson">It stays on your list until you pass the lesson. Your streak doesn’t wait for it.</string>
@@ -2439,6 +2458,7 @@
     <string name="routine_one_you_choose">One you choose</string>
     <string name="routine_any_lesson">Any lessons</string>
     <string name="routine_any_text">Any texts</string>
+    <string name="routine_any_culture">Any texts about culture</string>
     <string name="routine_one_topic">Words of a topic</string>
     <string name="routine_pick_tense">Choose a tense</string>
     <string name="routine_pick_topic">Choose a topic</string>
@@ -2751,6 +2771,7 @@
     <string name="settings_mark_words_summary_click">A dashed line under words at or above your level that you haven’t learned yet, in lessons, situations, and reading. Click any word to see what it means.</string>
     <string name="info_lessons_body_click">Each lesson is about something you’ll want to say. Read the idea and the examples, listen to them, then practise. The next one is chosen for your level and the words you know, but every lesson is open. Click a word in an example to see what it means and add it to your cards. After the questions, “Practise it” leads to exercises on the same point.</string>
     <string name="info_situations_body_click">Ways to say the same thing, from formal to casual, grouped by what you want to do: thank someone, disagree, change the subject. Click an expression to open it, or add it to your new cards. “What would you say?” describes a moment: think of your answer, then compare it with the expressions that fit.</string>
+    <string name="info_culture_body_click">Short texts on life in France and Québec: what people eat, celebrate, and do at the weekend, and the books, films, songs, and shows they grew up with. They run from A1 to B2, and there are no questions at the end.\n\nThe joke changes every day. Try it in French first: “Show answer” gives the answer, the English, and why it’s funny. After that, click a word for its meaning. “Another one” goes on to the next.</string>
     <string name="info_reading_body_click">Stories, poems, speeches, essays, and laws, from A1 to C2. The easier levels have retellings in simple French and everyday texts. Mostly from B2, you read the originals, along with texts in today’s French written for OuiLearn. At A1 and A2, the page starts with the text whose words you know best.\n\nClick a word for its meaning, or to add it to your new cards. “Listen” reads the text aloud, and the translation button shows the English under each paragraph. Reading remembers where you stopped.</string>
     <string name="reading_tap_hint_click">Click a word for its meaning. Click the speaker to hear a paragraph.</string>
     <string name="note_word_hint_click">Put the cursor on a word to see what it means</string>

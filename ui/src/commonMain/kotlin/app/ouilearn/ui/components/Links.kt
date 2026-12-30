@@ -75,6 +75,8 @@ import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.conj_card_two
 import app.ouilearn.ui.res.gender_title
 import app.ouilearn.ui.res.grammar_title
+import app.ouilearn.ui.res.culture_title
+import app.ouilearn.ui.res.info_culture_body
 import app.ouilearn.ui.res.info_about
 import app.ouilearn.ui.res.info_conj_body
 import app.ouilearn.ui.res.info_conj_title
@@ -336,6 +338,7 @@ enum class FeatureInfo(
         listOf(InfoSetting.MarkWords, InfoSetting.KeepScreenOn, InfoSetting.AutoMarkReadings),
         listOf(InfoSlider.UiTextScale, InfoSlider.TextRate),
     ),
+    Culture(Res.string.culture_title, Res.string.info_culture_body, listOf(InfoSetting.MarkWords), listOf(InfoSlider.SpeechRate)),
     EasierWords(Res.string.info_easier_title, Res.string.info_easier_body, listOf(InfoSetting.MixEasier)),
     Mistakes(Res.string.info_mistakes_title, Res.string.info_mistakes_body, listOf(InfoSetting.StrictAccents, InfoSetting.SoundEffects)),
     Gender(Res.string.info_gender_title, Res.string.info_gender_body, listOf(InfoSetting.GenderAdvancedExceptions, InfoSetting.SoundEffects, InfoSetting.OtherRegion)),

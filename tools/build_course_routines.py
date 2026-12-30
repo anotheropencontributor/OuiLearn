@@ -126,7 +126,7 @@ def texts():
             out.append(line(
                 f"`{text['id']}`", text["title"],
                 text["author"] + (", retold" if text["kind"] == "retold" else ""),
-                str(words(text)), REGIONS.get(text.get("region"), ""),
+                str(words(text)), REGIONS.get(text.get("region"), ""), "about culture" if text.get("culture") else "",
                 "goes with " + ", ".join(goes) if goes else "",
             ))
         out.append("")

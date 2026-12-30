@@ -38,6 +38,7 @@ View models don't read platform resources. A message for the screen is an enum, 
 | `lessons.json` | Lessons for **Learn** → **Lessons** | `tools/build_lessons.py` from `tools/lessons/` |
 | `points.json` | Grammar points for **Browse** → **Grammar**, each with its names, lessons, common mistakes, tenses, and sentences from the texts | `tools/build_points.py` from `tools/lessons/points.py` |
 | `reading.json` | The texts of **Learn** → **Reading**, with their notes, glossaries, and questions | `tools/build_reading.py` from `tools/reading/` |
+| `jokes.json` | The jokes and tongue twisters of **Culture** | `tools/build_jokes.py` from `tools/reading/jokes.py` |
 | `grammar.json` | Meanings of the small grammar words, shown when one is tapped | by hand |
 | `forms.json` | Inflected forms of the deck words, so any word in a sentence can be tapped | `tools/build_forms.py` from Lexique |
 | `homophones.json` | Deck words that sound like other words, for listening cards | `tools/build_homophones.py` from Lexique |

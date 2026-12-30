@@ -172,6 +172,7 @@ class SettingsRepositoryTest {
             keyHints = false,
             tabsFollowTextSize = false,
             studyOverviewFolded = true,
+            cultureOpen = true,
             markHardWords = false,
             firstTopics = setOf("food"),
             declinedOffers = setOf("B2"),

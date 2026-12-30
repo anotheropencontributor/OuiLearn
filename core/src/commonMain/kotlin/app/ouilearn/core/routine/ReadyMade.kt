@@ -27,7 +27,7 @@ enum class ReadyMade {
         val practice = when (this) {
             // At A1 most of the tenses are still to come.
             Verbs -> listOf(RoutineItem(RoutineKind.Conjugation, 10, of = VerbTense.Present.name.takeIf { level == Level.A1 }))
-            Texts -> listOf(RoutineItem(RoutineKind.Readings, 1, days = setOf(1, 3, 5)))
+            Texts -> listOf(RoutineItem(RoutineKind.Readings, 1, days = setOf(1, 3)), RoutineItem(RoutineKind.Culture, 1, days = setOf(5)))
             GenderAndTopic -> listOf(RoutineItem(RoutineKind.LeOuLa, 10), RoutineItem(RoutineKind.Topic, 10, of = topic(level)))
             ExpressionsAndLinking -> listOf(
                 RoutineItem(RoutineKind.Expressions, 10, days = setOf(2, 4)),

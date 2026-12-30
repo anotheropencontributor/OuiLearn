@@ -84,6 +84,7 @@ import app.ouilearn.ui.res.routine_add_step
 import app.ouilearn.ui.res.routine_all_taken
 import app.ouilearn.ui.res.routine_all_tenses
 import app.ouilearn.ui.res.routine_all_tenses_detail
+import app.ouilearn.ui.res.routine_any_culture
 import app.ouilearn.ui.res.routine_any_lesson
 import app.ouilearn.ui.res.routine_any_text
 import app.ouilearn.ui.res.routine_detail_own_goal
@@ -169,7 +170,7 @@ private val GROUPS = listOf(
         RoutineKind.Conjugation, RoutineKind.LeOuLa, RoutineKind.Topic, RoutineKind.Expressions, RoutineKind.Constructions,
         RoutineKind.LinkingWords, RoutineKind.Mistakes, RoutineKind.Situations,
     ),
-    Res.string.routine_group_read to listOf(RoutineKind.NamedLesson, RoutineKind.NamedText, RoutineKind.Lessons, RoutineKind.Readings),
+    Res.string.routine_group_read to listOf(RoutineKind.NamedLesson, RoutineKind.NamedText, RoutineKind.Lessons, RoutineKind.Readings, RoutineKind.Culture),
 )
 
 @Composable
@@ -181,6 +182,7 @@ private fun AddRow(kind: RoutineKind, amount: Int, mine: Boolean, onClick: () ->
         RoutineKind.NamedText -> stringResource(Res.string.routine_one_text)
         RoutineKind.Lessons -> stringResource(Res.string.routine_any_lesson)
         RoutineKind.Readings -> stringResource(Res.string.routine_any_text)
+        RoutineKind.Culture -> stringResource(Res.string.routine_any_culture)
         else -> stringResource(kind.activity.title)
     }
     val detail = when {

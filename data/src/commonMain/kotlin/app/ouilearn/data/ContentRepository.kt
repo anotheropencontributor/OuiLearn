@@ -28,6 +28,8 @@ import app.ouilearn.core.mistakes.Mistakes
 import app.ouilearn.core.placement.VocabularyCheck
 import app.ouilearn.core.placement.VocabularyCheckFile
 import app.ouilearn.core.progress.IdChanges
+import app.ouilearn.core.reading.Culture
+import app.ouilearn.core.reading.JokeFile
 import app.ouilearn.core.reading.Reading
 import app.ouilearn.core.reading.ReadingFile
 import app.ouilearn.core.text.Homophones
@@ -115,6 +117,13 @@ class ContentRepository(private val assets: AssetLoader) {
     }
 
     @Volatile
+    private var jokeCache: JokeFile? = null
+
+    suspend fun jokes(): JokeFile = jokeCache ?: withContext(Dispatchers.IO) {
+        Culture.parseJokes(englishAsset(JOKES_ASSET, JOKE_KEYS)).also { jokeCache = it }
+    }
+
+    @Volatile
     private var genderCache: GenderFile? = null
 
     suspend fun genderFile(): GenderFile = genderCache ?: withContext(Dispatchers.IO) {
@@ -155,6 +164,7 @@ class ContentRepository(private val assets: AssetLoader) {
         lessonCache = null
         pointCache = null
         readingCache = null
+        jokeCache = null
         genderCache = null
         topicCache = null
     }
@@ -169,6 +179,7 @@ class ContentRepository(private val assets: AssetLoader) {
         const val LESSONS_ASSET = "deck/lessons.json"
         const val POINTS_ASSET = "deck/points.json"
         const val READING_ASSET = "deck/reading.json"
+        const val JOKES_ASSET = "deck/jokes.json"
         const val IDS_ASSET = "deck/ids.json"
         const val FORMS_ASSET = "deck/forms.json"
         const val GRAMMAR_ASSET = "deck/grammar.json"
@@ -179,7 +190,8 @@ class ContentRepository(private val assets: AssetLoader) {
         // French, or French mixed with English (a mistake's prompt), are left out.
         private val LESSON_KEYS = setOf("title", "goal", "tip", "en", "note", "text", "why", "line_en")
         private val POINT_KEYS = setOf("title", "name_en", "hint")
-        private val READING_KEYS = setOf("title_en", "note", "en")
+        private val READING_KEYS = setOf("title_en", "note", "hook", "en")
+        private val JOKE_KEYS = setOf("ask_en", "answer_en", "why")
         private val SITUATION_KEYS = setOf("title", "prompt")
         private val MISTAKE_KEYS = setOf("title", "summary", "explanation", "en", "why")
         private val DIFFERENCE_KEYS = setOf("text")

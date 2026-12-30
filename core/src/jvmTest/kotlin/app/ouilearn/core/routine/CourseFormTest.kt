@@ -159,7 +159,7 @@ class CourseFormTest {
         val topic = problem("Tue Thu Sat | topic | restaurants | 10") as RoutineProblem.NoSuchName
         assertEquals("food", topic.close.first().id)
         assertEquals("Food and cooking", topic.close.first().title)
-        assertEquals(RoutineProblem.NoSuchName(RoutineKind.NamedText, "le-petit-prince", emptyList()), problem("from Thu | text | le-petit-prince | Le Petit Prince"))
+        assertEquals(RoutineProblem.NoSuchName(RoutineKind.NamedText, "bonjour-tristesse", emptyList()), problem("from Thu | text | bonjour-tristesse | Bonjour tristesse"))
     }
 
     @Test
@@ -656,7 +656,7 @@ class CourseFormTest {
         // The steps it explains, each with the least and the most it asks for.
         val explained = Regex("- [^`\n]*: `([^`\n]+)`\\.(.*)").findAll(file.substringAfter("### What\n").substringBefore("## What makes")).toList()
         val own = names(mapOf("Une fin de semaine à Québec" to "note-1"))
-        assertEquals(12, explained.size)
+        assertEquals(13, explained.size)
         for ((line, note) in explained.map { it.destructured }) {
             assertEquals(emptyList(), read("week 1", line, names = own).errors, line)
             val (least, most) = Regex("(\\d+) (?:to|or) (\\d+)").find(note)?.destructured?.let { (a, b) -> a.toInt() to b.toInt() } ?: continue

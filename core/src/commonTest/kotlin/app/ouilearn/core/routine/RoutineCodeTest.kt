@@ -228,6 +228,7 @@ class RoutineCodeTest {
         val codes = RoutineKind.entries.map { RoutineCode.write(Routine(items = listOf(RoutineItem(it, of = if (it.needsOf) "x" else null)))) }
         assertEquals(RoutineKind.entries.size, codes.toSet().size)
         assertNotEquals(codes[0], codes[1])
+        assertEquals(listOf(RoutineItem(RoutineKind.LeOuLa, 5), RoutineItem(RoutineKind.Culture, 2, days = setOf(6))), read(encode("", "1234567", "G5", "U2||6")).items)
     }
 
     private companion object {

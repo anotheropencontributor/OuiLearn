@@ -19,6 +19,7 @@ import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.toRoute
 import app.ouilearn.ui.platform.commandIsMeta
+import app.ouilearn.ui.res.culture_title
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.about_title
 import app.ouilearn.ui.res.browse_all_words
@@ -80,6 +81,7 @@ internal fun windowTitle(destination: NavDestination?): String {
         destination.hasRoute<ConjugationRoute>() -> Res.string.conj_title
         destination.hasRoute<LessonRoute>() -> Res.string.info_lessons_title
         destination.hasRoute<ListenRoute>() -> Res.string.listen_to_text
+        destination.hasRoute<CultureRoute>() -> Res.string.culture_title
         destination.hasRoute<ReadingRoute>() -> Res.string.info_reading_title
         destination.hasRoute<SituationsRoute>() || destination.hasRoute<SituationRoute>() -> Res.string.info_situations_title
         destination.hasRoute<PractiseRoute>() -> Res.string.practice_situations

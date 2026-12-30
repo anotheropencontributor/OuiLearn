@@ -87,7 +87,7 @@ class CountedSettingsTest {
         }
         assertEquals(
             setOf(
-                "reportButtons", "wideLayout", "railSide", "followFold", "hideTabsOnScroll", "smallTabs", "keyHints", "tabsFollowTextSize", "studyOverviewFolded",
+                "reportButtons", "wideLayout", "railSide", "followFold", "hideTabsOnScroll", "smallTabs", "keyHints", "tabsFollowTextSize", "studyOverviewFolded", "cultureOpen",
                 "autoplay", "voiceAccent", "computerVoice", "speechRate", "textRate", "slowerAtFirst", "cardTextScale", "theme", "dynamicColor", "palette", "pureBlack", "highContrast",
                 "uiTextScale", "cardFont", "animations", "animationSpeed", "celebrations", "haptics", "soundEffects", "soundVolume",
                 "swipeGestures", "keepScreenOn",

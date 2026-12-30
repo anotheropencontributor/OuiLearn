@@ -150,6 +150,7 @@ Open the routine and choose **Share this routine** at the top. The message has y
 | You change a week | Change it in **My routines**, and choose **Share this week** in the menu (⋮). When students paste it, it replaces that week and leaves the others. Keep the routine's name the same, since the app goes by it |
 | The class falls behind | Tell students which week to use. Nothing changes until they choose it |
 | A student joins late | Send the same message |
+| You want something lighter for a Friday | Add **Any texts about culture** to the routine. Each student gets a short piece at their level about life in France or Québec. To discuss one in class, choose it by name with **One text** |
 | A student has two courses | They use the routine of one, and add the most important steps of the other to it. One routine is in use at a time |
 | There is a holiday | Leave the week without steps, and give it its date. One line is enough for a holiday of several weeks, which lasts until the date of the next line. Its days are rest days: they neither break nor add to the days in a row that a student has done the routine, and reminders of the routine stay quiet. This needs OuiLearn 2.1.0 or later |
 | A week turns out to be off after it has begun | Take its steps out and share the week again. It counts as off from the day a student pastes it, and a day missed before that stays missed |

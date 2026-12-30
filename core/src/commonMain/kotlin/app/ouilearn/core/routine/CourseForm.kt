@@ -161,6 +161,7 @@ object CourseForm {
         RoutineKind.LinkingWords to "linking words",
         RoutineKind.Lessons to "lessons",
         RoutineKind.Readings to "texts",
+        RoutineKind.Culture to "culture",
         RoutineKind.Mistakes to "common mistakes",
         RoutineKind.Situations to "situations",
         RoutineKind.Topic to "topic",

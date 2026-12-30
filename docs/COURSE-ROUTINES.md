@@ -55,6 +55,7 @@ from Tue | lesson | a2-weekend | Tell what you did
 - Words of a topic: `Tue Thu | topic | food | 10`. The number is words, 5 to 20.
 - One lesson: `from Tue | lesson | a2-went | Say where you went`.
 - One text: `from Thu | text | cabane-a-sucre | À la cabane à sucre`.
+- Any text about culture: `Fri | culture | 1`. Texts, 1 or 2. Each student gets one at their level. To choose which, use `text` with one that says “about culture” in the list.
 - A text of the teacher's own: `from Thu | my text | Une fin de semaine à Québec`. Use this only for a text the teacher says they have added to OuiLearn, with exactly the title they give. Don't ask about it if they haven't mentioned one.
 - Noun genders: `Tue Thu | le or la | 10`. Right answers, 5 to 30.
 - Expressions and idioms: `Tue | expressions | 10`. Right answers, 5 to 20.
@@ -440,11 +441,18 @@ Each has its title, its author, and its number of words. Some name the topics th
 - `soleil-mariage-simple` | Le soleil veut se marier | Marie de France, retold | 90 | goes with weather
 - `lion-rat-simple` | Le lion et le rat | Jean de La Fontaine, retold | 100 | goes with animals
 - `poule-oeufs-or-simple` | La poule aux œufs d'or | Jean de La Fontaine, retold | 100 | goes with animals, money
+- `culture-chalet` | Une fin de semaine au chalet | OuiLearn | 100 | Québec | about culture | goes with leisure, housing
 - `renard-bouc-simple` | Le renard et le bouc | Jean de La Fontaine, retold | 110 | goes with animals
+- `culture-boulangerie` | Dimanche à la boulangerie | OuiLearn | 110 | France | about culture | goes with food, shopping
 - `ardoise-du-cafe` | Le menu du Café de la Gare | OuiLearn | 110 | France | goes with food
+- `culture-galette` | La galette des rois | OuiLearn | 110 | France | about culture | goes with food, people
+- `culture-depanneur` | Le dépanneur | OuiLearn | 110 | Québec | about culture | goes with shopping, food
 - `poupee-cire-simple` | La poupée de cire | Comtesse de Ségur, retold | 110 | goes with weather
 - `semaine-centre-sportif` | La semaine au centre sportif | OuiLearn | 120 | France | goes with leisure
+- `culture-halloween` | Un gros fantôme | OuiLearn | 120 | Québec | about culture | goes with dates, weather
 - `chemin-de-la-maison` | Pour venir chez nous | OuiLearn | 120 | Québec | goes with town
+- `culture-muguet` | Un brin de muguet | OuiLearn | 120 | France | about culture | goes with dates, people
+- `culture-bottes` | On enlève ses bottes | OuiLearn | 130 | Québec | about culture | goes with weather, housing
 - `un-chat-quatre-noms` | Un chat, quatre noms | OuiLearn | 190 | France | goes with animals, food
 - `ou-est-le-gateau` | Où est le gâteau ? | OuiLearn | 230 | Québec | goes with food, people
 
@@ -454,12 +462,24 @@ Each has its title, its author, and its number of words. Some name the topics th
 - `carte-postale-bretagne` | Une carte postale de Bretagne | OuiLearn | 90 | France | goes with travel, weather, leisure
 - `lievre-tortue-simple` | Le lièvre et la tortue | Jean de La Fontaine, retold | 110 | goes with animals
 - `rat-ville-champs-simple` | Le rat de ville et le rat des champs | Jean de La Fontaine, retold | 110 | goes with animals, food, town
-- `cabane-a-sucre` | À la cabane à sucre | OuiLearn | 120 | Québec | goes with food, leisure, weather
+- `cabane-a-sucre` | À la cabane à sucre | OuiLearn | 120 | Québec | about culture | goes with food, leisure, weather
 - `laboureur-enfants-simple` | Le laboureur et ses enfants | Jean de La Fontaine, retold | 120 | goes with work, money
 - `renard-cigogne-simple` | Le renard et la cigogne | Jean de La Fontaine, retold | 130 | goes with animals, food
 - `meunier-ane-simple` | Le meunier, son fils et l'âne | Jean de La Fontaine, retold | 130 | goes with animals, people
+- `culture-fete-musique` | La Fête de la musique | OuiLearn | 140 | France | about culture | goes with leisure
+- `culture-apero` | L'apéro | OuiLearn | 140 | France | about culture | goes with food, people
+- `culture-carnaval` | Le Bonhomme a froid ? | OuiLearn | 140 | Québec | about culture | goes with weather, leisure
+- `culture-cine-cadeau` | Ciné-cadeau | OuiLearn | 140 | Québec | about culture | goes with leisure
+- `culture-petit-nicolas` | Le Petit Nicolas | OuiLearn | 140 | France | about culture | goes with education
+- `culture-soiree-hockey` | La Soirée du hockey | OuiLearn | 150 | Québec | about culture | goes with leisure
 - `renart-anguilles-simple` | Renart et les anguilles | Anonyme, retold | 150 | goes with animals, food
+- `culture-bise` | Combien de bises ? | OuiLearn | 150 | France | about culture | goes with people, daily
+- `culture-epluchette` | L'épluchette de blé d'Inde | OuiLearn | 150 | Québec | about culture | goes with food, people
+- `culture-petanque` | Une partie de pétanque | OuiLearn | 160 | France | about culture | goes with leisure, town
 - `petits-poissons-simple` | Les petits poissons | Comtesse de Ségur, retold | 160 | goes with animals, food, emotions
+- `culture-arena` | Samedi matin à l'aréna | OuiLearn | 160 | Québec | about culture | goes with leisure, weather
+- `culture-asterix` | Astérix | OuiLearn | 160 | France | about culture | goes with leisure
+- `culture-guerre-tuques` | La Guerre des tuques | OuiLearn | 160 | Québec | about culture | goes with weather
 - `souhaits-ridicules-simple` | Les souhaits ridicules | Charles Perrault, retold | 170
 - `cadichon-simple` | Cadichon au marché | Comtesse de Ségur, retold | 170 | goes with animals, food, shopping
 - `hugo-est-malade` | Hugo est malade | OuiLearn | 180 | France | goes with health
@@ -476,13 +496,23 @@ Each has its title, its author, and its number of words. Some name the topics th
 ### B1 texts
 
 - `loup-agneau-simple` | Le loup et l'agneau | Jean de La Fontaine, retold | 140 | goes with animals, law
+- `culture-passe-partout` | Passe-Partout | OuiLearn | 160 | Québec | about culture | goes with education
 - `chene-roseau-simple` | Le chêne et le roseau | Jean de La Fontaine, retold | 160 | goes with environment, weather
 - `cite-des-dames-simple` | La Cité des dames | Christine de Pizan, retold | 160 | goes with politics
+- `culture-petit-papa-noel` | Petit Papa Noël | OuiLearn | 160 | France | about culture | goes with dates
 - `voitures-centre-ville` | Faut-il interdire les voitures en centre-ville ? | OuiLearn | 160 | France | goes with town, environment
+- `culture-chrysanthemes` | Les mauvaises fleurs | OuiLearn | 180 | France | about culture | goes with dates, people
+- `culture-petite-vie` | La Petite Vie | OuiLearn | 170 | Québec | about culture | goes with people
+- `culture-saint-jean` | La Saint-Jean | OuiLearn | 180 | Québec | about culture | goes with dates, leisure
+- `culture-tour-de-france` | Vingt secondes de Tour de France | OuiLearn | 190 | France | about culture | goes with leisure, travel
 - `loup-chien-simple` | Le loup et le chien | Jean de La Fontaine, retold | 200 | goes with animals
+- `culture-pause-midi` | La pause de midi | OuiLearn | 190 | France | about culture | goes with work, food
 - `chevre-seguin-simple` | La chèvre de monsieur Seguin | Alphonse Daudet, retold | 200 | goes with animals
-- `premier-juillet` | Le 1er juillet, jour du déménagement | OuiLearn | 200 | Québec | goes with housing, town
+- `premier-juillet` | Le 1er juillet, jour du déménagement | OuiLearn | 200 | Québec | about culture | goes with housing, town
+- `culture-reveillon` | Le réveillon | OuiLearn | 200 | Québec | about culture | goes with food, dates
+- `culture-grande-vadrouille` | La Grande Vadrouille | OuiLearn | 200 | France | about culture | goes with leisure
 - `bisclavret-simple` | Bisclavret | Marie de France, retold | 210 | goes with emotions, animals
+- `culture-petit-prince` | Le Petit Prince | OuiLearn | 210 | France | about culture | goes with travel
 - `chat-botte-simple` | Le Chat botté | Charles Perrault, retold | 220 | goes with animals
 - `eveque-chandeliers-simple` | Les chandeliers de l'évêque | Victor Hugo, retold | 220 | goes with law
 - `ourson-simple` | Ourson | Comtesse de Ségur, retold | 220
@@ -502,6 +532,11 @@ Each has its title, its author, and its number of words. Some name the topics th
 
 ### B2 texts
 
+- `culture-chiffres-lettres` | Des chiffres et des lettres | OuiLearn | 230 | France | about culture | goes with leisure
+- `culture-cinq-a-sept` | Le cinq à sept | OuiLearn | 230 | Québec | about culture | goes with work, leisure
+- `culture-bac-philo` | Quatre heures de philosophie | OuiLearn | 240 | France | about culture | goes with education
+- `culture-belles-soeurs` | Les Belles-sœurs | OuiLearn | 240 | Québec | about culture | goes with people
+- `culture-grandes-vacances` | Juillet ou août ? | OuiLearn | 240 | France | about culture | goes with travel, leisure
 - `micromegas-simple` | Micromégas | Voltaire, retold | 270
 - `trois-mousquetaires-simple` | Trois duels pour un seul jour | Alexandre Dumas, retold | 280
 - `lupin-arrestation-simple` | L'arrestation d'Arsène Lupin | Maurice Leblanc, retold | 280 | goes with travel, law

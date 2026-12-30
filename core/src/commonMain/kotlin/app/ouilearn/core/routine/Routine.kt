@@ -51,6 +51,9 @@ enum class RoutineKind {
     /** Texts opened in Reading. */
     Readings,
 
+    /** Those of them that are about culture. */
+    Culture,
+
     /** Rounds of Common mistakes. */
     Mistakes,
 
@@ -81,7 +84,7 @@ enum class RoutineKind {
             Reviews -> 10_000
             NewWords -> 1_000
             LeOuLa, Conjugation, Expressions, Constructions, LinkingWords -> 500
-            Lessons, Readings, Mistakes, Situations -> 20
+            Lessons, Readings, Culture, Mistakes, Situations -> 20
             Topic -> 200
             NamedLesson, NamedText -> 1
         }
@@ -94,7 +97,7 @@ enum class RoutineKind {
             LeOuLa -> 25
             Conjugation -> 20
             Expressions, Constructions, LinkingWords, Topic -> 10
-            Lessons, Readings, NamedLesson, NamedText -> 1
+            Lessons, Readings, Culture, NamedLesson, NamedText -> 1
             Mistakes, Situations -> 2
         }
 }

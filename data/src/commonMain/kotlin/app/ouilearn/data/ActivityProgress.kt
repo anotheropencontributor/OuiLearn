@@ -314,7 +314,8 @@ class ActivityProgress(
         change { it.copy(daily = DailyActivity(day, now + (step to next))) }
     }
 
-    fun countReading(id: String): Unit = locked(this) {
+    /** [culture] is a text about culture, which a routine can ask for by itself. */
+    fun countReading(id: String, culture: Boolean = false): Unit = locked(this) {
         if (id.isBlank()) return@locked
         // Each text opened counts once a day for the routine. Whether it is read is [markReading].
         // The list has a day of its own: the routine's day moves on with any activity, and would make
@@ -325,7 +326,10 @@ class ActivityProgress(
         if (id in state.totals.readingsDone && again !in state.daily.on(day)) change { doneToday(it, again) }
         val todayIds = if (state.readTodayDay == day) state.readToday else emptySet()
         if (id in todayIds) return@locked
-        change { counted(it, RoutineKind.Readings, day).copy(readToday = todayIds + id, readTodayDay = day) }
+        change { s ->
+            val texts = counted(s, RoutineKind.Readings, day)
+            (if (culture) counted(texts, RoutineKind.Culture, day) else texts).copy(readToday = todayIds + id, readTodayDay = day)
+        }
     }
 
     /** Marks a text as read or not read, by hand or on reaching its end. It counts once for the points and stars. */

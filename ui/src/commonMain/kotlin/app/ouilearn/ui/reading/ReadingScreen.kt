@@ -472,7 +472,7 @@ private fun ReadingPage(
             finished = true
             positions.forget(id)
             if (container.settings.current().autoMarkReadings && !unmarkedHere) container.activityProgress.markReading(id, true)
-            container.activityProgress.countReading(id)
+            container.activityProgress.countReading(id, culture = vm.state.value.text?.culture != null)
             toQuestions = true
         }
     }
@@ -800,7 +800,7 @@ private fun ReadingPage(
                         derivedStateOf { cueList.layoutInfo.totalItemsCount > 0 && !cueList.canScrollForward }
                     }
                     androidx.compose.runtime.LaunchedEffect(endShown, last, reading, following || atVoice) {
-                        if (last && endShown && reading && !following && (!atVoice || !cueList.canScrollBackward)) container.activityProgress.countReading(id)
+                        if (last && endShown && reading && !following && (!atVoice || !cueList.canScrollBackward)) container.activityProgress.countReading(id, culture = ui.text?.culture != null)
                     }
                     // The paragraph being read stays in view, below the top so the one before it shows too.
                     val above = with(density) { 72.dp.roundToPx() }

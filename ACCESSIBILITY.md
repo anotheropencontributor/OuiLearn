@@ -34,6 +34,7 @@ OuiLearn is meant to work with a screen reader, large text, higher contrast, and
 - **Confetti**, **Vibration**, and **Sound effects** can each be turned off. Sound effects also have their own volume.
 - Sideways swipes between tabs, out of a screen, and on to the next question can be turned off with **Swipe gestures**. Every swipe has a button that does the same. A mouse never swipes, so a computer has no such setting.
 - The practice tiles on Today can be moved without dragging. On a phone or tablet, the screen reader lists **Move earlier**, **Move later**, and **Take off Today** among a tile's actions, by the tile's name. With a keyboard, press **Edit**, then Enter on a tile for the same three. The tiles don't shake while animations are off.
+- The words of a sentence that is built from tiles can be moved without dragging too. The screen reader says where each word stands, such as "2 of 5", and lists **Move earlier** and **Move later** among its actions, by the word.
 
 ### Screen readers
 
@@ -79,7 +80,7 @@ OuiLearn is meant to work with a screen reader, large text, higher contrast, and
 - On every platform, the number keys 1 to 4 pick the choices in Le or la, the trainers, lessons, Reading's questions, Common mistakes, Easier words, and the first card in setup. Enter or Space goes on to the next question. In Conjugation, Space shows the answer, and 1 or 2 says whether you knew it.
 - While a keyboard is attached, each button shows its key in a small box, unless **Show keyboard hints** is off in Settings, Appearance. Screen readers skip the box, since the button already says what it does.
 - After a typed answer the text field lets go of the focus, so Enter goes straight on. Held down, it counts once, so the page with the answer doesn't go by. In a note beside a page, Tab leaves the text for the line under it, and Esc leaves it for the page. In My notes, Esc goes back to the list.
-- When a sentence is built from words, the keyboard goes on to the next word after each one, and to **Check** after the last.
+- When a sentence is built from words, the keyboard goes on to the next word after each one, and to **Check** after the last. Shift and the left or right arrow move the tile with the frame, and so does its right-click menu.
 - Icon-only buttons show their name on hover or a long press.
 
 ### iPhone and iPad
@@ -98,7 +99,7 @@ OuiLearn is meant to work with a screen reader, large text, higher contrast, and
 - A computer's own settings for text size and contrast don't reach the pages. Those in OuiLearn's Settings do the same. On Linux, a desktop that makes its text larger by raising the fonts' resolution (`Xft.dpi`) makes the whole app larger, from the next start.
 - What Compose Multiplatform doesn't pass on to a computer's screen reader:
   - announcements, so whether an answer was right is on the page to read but isn't said by itself
-  - actions such as "Meaning of…" and **Move earlier**. Tab goes to each word, and Enter opens it, but the word isn't named. **Edit** on Today does the same as the actions on tiles.
+  - actions such as "Meaning of…" and **Move earlier**. Tab goes to each word, and Enter opens it, but the word isn't named. **Edit** on Today does the same as the actions on tiles, and Shift and an arrow move the words of a sentence.
   - which texts are headings
   - the order of a few pages, where the page is read before the bar at its top
 - On iPhone and iPad, VoiceOver has been checked through the simulator's accessibility tree and iOS's accessibility audit, not with VoiceOver on a device. VoiceOver gets at most five texts from one row, so the end of a longer one isn't read there.

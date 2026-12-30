@@ -112,6 +112,9 @@ private val TOGETHER = 600.dp
 /** True for a question that has a half of the page to itself, where a word on its own is drawn larger. */
 private val LocalAloneInHalf = compositionLocalOf { false }
 
+/** What scrolls the answers of the [QuestionPage] around it. */
+internal val LocalQuestionScroll = staticCompositionLocalOf<ScrollState?> { null }
+
 /** Where the right answer stands, told to its [QuestionPage] so it can keep it in view. */
 private val LocalRightAnswer = staticCompositionLocalOf<(LayoutCoordinates) -> Unit> { {} }
 
@@ -165,7 +168,7 @@ fun QuestionPage(
         FoldHalves(fold, swipes, first = {
             HalfColumn(if (together) scroll else rememberScrollState(), Modifier.entrance(arrival, rise = 16.dp, inPlace = true).onGloballyPositioned { if (together) page = it }) {
                 CompositionLocalProvider(LocalAloneInHalf provides !typed) { asked() }
-                if (together) CompositionLocalProvider(LocalRightAnswer provides tellRightAnswer, LocalKeysUnderFold provides keys.takeIf { below }, LocalAnswerCursor provides cursor) { offered() }
+                if (together) CompositionLocalProvider(LocalRightAnswer provides tellRightAnswer, LocalKeysUnderFold provides keys.takeIf { below }, LocalAnswerCursor provides cursor, LocalQuestionScroll provides scroll) { offered() }
             }
         }) {
             BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -175,7 +178,7 @@ fun QuestionPage(
                         if (!together) {
                             // The arrow would stand on the answers in the little room the feedback leaves them.
                             HalfColumn(scroll, arrow = !answered, modifier = Modifier.entrance(arrival, rise = 16.dp, inPlace = true).onGloballyPositioned { page = it }) {
-                                CompositionLocalProvider(LocalRightAnswer provides tellRightAnswer, LocalAnswerCursor provides cursor) { offered() }
+                                CompositionLocalProvider(LocalRightAnswer provides tellRightAnswer, LocalAnswerCursor provides cursor, LocalQuestionScroll provides scroll) { offered() }
                             }
                         } else if (!answered) {
                             HalfColumn(rememberScrollState(), Modifier.entrance(arrival, rise = 16.dp, inPlace = true), middle = false) { keys.keys?.invoke() }
@@ -200,7 +203,7 @@ fun QuestionPage(
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
                         asked()
-                        CompositionLocalProvider(LocalRightAnswer provides tellRightAnswer, LocalAnswerCursor provides cursor) { offered() }
+                        CompositionLocalProvider(LocalRightAnswer provides tellRightAnswer, LocalAnswerCursor provides cursor, LocalQuestionScroll provides scroll) { offered() }
                     }
                 }
             }

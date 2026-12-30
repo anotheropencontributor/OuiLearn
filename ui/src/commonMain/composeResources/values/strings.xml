@@ -1966,6 +1966,9 @@
     </plurals>
     <string name="lesson_translate_prompt">Say it in French</string>
     <string name="lesson_build_tap">Tap the words below to build the sentence.</string>
+    <!-- Under the finished sentence. A tile is a word to put in order. -->
+    <string name="lesson_build_move">Drag a tile to move it, or tap it to take it out.</string>
+    <string name="lesson_build_move_keys">To move a tile, go to it with the arrow keys, then press Shift and an arrow.</string>
     <string name="lesson_build_clear">Start again</string>
     <string name="lesson_build_hyphen">hyphen</string>
     <string name="lesson_new_best">New best</string>
@@ -2940,6 +2943,7 @@
     <string name="tour_settings_body_click">Change your level, pace, colours, sounds, and reminders, back up your progress, or replay this tour.\n\nThe Go menu and its shortcuts move between pages.</string>
     <string name="lesson_tap_hint_click">Click any French word to see what it means.</string>
     <string name="lesson_build_tap_click">Click the words below to build the sentence.</string>
+    <string name="lesson_build_move_click">Drag a tile to move it, or click it to take it out.</string>
     <string name="settings_lesson_translations_help_click">When this is off, the English stays hidden until you click Show English, so you can try to understand the French first</string>
     <string name="settings_mark_words_summary_click">A dashed line under words at or above your level that you haven’t learned yet, in lessons, situations, and reading. Click any word to see what it means.</string>
     <string name="info_lessons_body_click">Each lesson is about something you’ll want to say. Read the idea and the examples, listen to them, then practise. The next one is chosen for your level and the words you know, but every lesson is open. Click a word in an example to see what it means and add it to your cards. After the questions, “Practise it” leads to exercises on the same point.</string>

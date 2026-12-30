@@ -1995,6 +1995,8 @@
     </plurals>
     <string name="lesson_translate_prompt">Dites-le en français</string>
     <string name="lesson_build_tap">Touchez les mots ci-dessous pour construire la phrase.</string>
+    <string name="lesson_build_move">Faites glisser une étiquette pour la déplacer, ou touchez-la pour la retirer.</string>
+    <string name="lesson_build_move_keys">Pour déplacer une étiquette, allez dessus avec les flèches, puis appuyez sur Maj et une flèche.</string>
     <string name="lesson_build_clear">Recommencer</string>
     <string name="lesson_build_hyphen">trait d’union</string>
     <string name="lesson_new_best">Nouveau record</string>
@@ -3021,6 +3023,7 @@
     <string name="tour_settings_body_click">Changez votre niveau, votre rythme, les couleurs, les sons et les rappels, sauvegardez votre progression ou revoyez cette visite.\n\nLe menu Aller et ses raccourcis permettent de changer de page.</string>
     <string name="lesson_tap_hint_click">Cliquez sur un mot français pour voir ce qu’il veut dire.</string>
     <string name="lesson_build_tap_click">Cliquez sur les mots ci-dessous pour construire la phrase.</string>
+    <string name="lesson_build_move_click">Faites glisser une étiquette pour la déplacer, ou cliquez dessus pour la retirer.</string>
     <string name="settings_lesson_translations_help_click">Quand c’est désactivé, l’anglais reste caché jusqu’à ce que vous cliquiez sur « Voir l’anglais ». Vous pouvez ainsi essayer de comprendre le français d’abord.</string>
     <string name="settings_mark_words_summary_click">Un trait pointillé sous les mots de votre niveau ou au-dessus que vous n’avez pas encore appris, dans les leçons, les situations et les lectures. Cliquez sur un mot pour voir ce qu’il veut dire.</string>
     <string name="info_lessons_body_click">Chaque leçon porte sur quelque chose que vous voudrez savoir dire. Lisez l’essentiel et les exemples, écoutez-les, puis entraînez-vous. La prochaine est choisie selon votre niveau et les mots que vous connaissez, mais toutes les leçons sont ouvertes. Cliquez sur un mot dans un exemple pour voir ce qu’il veut dire et l’ajouter à vos cartes. Après les questions, « Pour s’entraîner » mène à des exercices sur le même point.</string>

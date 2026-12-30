@@ -78,6 +78,7 @@ This version adds more than 400 cards and brings new cards in an order put toget
 
 - **Small words**, in **Practice**, is a new trainer for the words that hold a sentence together: « en » or « au » with a country, « du » or « de », « y » or « en », « qui » or « que », « bon » or « bien », and others. It has 16 groups with 1,700+ questions. Each answer comes with its reason. A wrong one also gets a line on the word you chose: what it would mean there, or when it is right. **See the rule** opens the rule of the group.
 - The order of pronouns is one of the groups, also in commands: « Donne-le-moi. », « Vas-y. » You build the sentence from tiles.
+- In these questions and in lessons, you can drag a word to another place in the sentence, into it, or out of it. You no longer have to take out every word after it. A tap still works as before.
 - Four groups that matter at your level are ticked at first. Tick others to mix them, or start one alone. You pick the word from a list up to A2, and type it from B1. **Change** has both.
 - Lessons, grammar points, common mistakes, and the pages of the words themselves lead to the group they are about, and sentences you missed can be pinned to **My notes** at the end of a round.
 - It can be a tile on Today or a step of your routine. A device with an earlier version leaves such a step out of a routine you share.
@@ -126,7 +127,7 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - Explanations, filters, and lists such as the endings of **Le or la?** open in a window over the page. They used to slide up from the bottom as on a phone. Tablets have the windows too.
 - Adding a step to your routine, long-term goals, reminders, and sharing or pasting a routine are windows as well. They used to take the whole page. ✕, Esc, or a click outside closes a window, but once you have typed something, a click outside leaves it open.
 - A word you click in a text is explained beside the text, so its sentence stays in sight. A click on another word shows that one at once.
-- When you build a sentence from tiles, the number keys pick the tiles, Backspace takes the last one back, and Enter checks the sentence.
+- When you build a sentence from tiles, the number keys pick the tiles, Backspace takes the last one back, and Enter checks the sentence. Shift and an arrow move the tile with the frame, and a right-click on a tile has a menu that does the same.
 - With a step open beside your routine, Esc closes the step. It used to leave the page.
 - Space after a click on **Undo** shows the answer. It used to press **Undo** again.
 

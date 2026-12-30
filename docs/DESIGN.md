@@ -188,6 +188,8 @@ The order of pronouns has tiles instead of a gap, since the words are easy and t
 
 The wrong tile often makes good French with another meaning: *Allez-y* for *Allez-vous-en*. The rule on the order says nothing about that, so a learner who used the tile also reads what it would mean. **Check** waits until there are enough tiles for the whole sentence, here and in lessons. Half a sentence would be marked wrong for what is missing, and the learner would never hear about the word they weren't sure of. A line under the buttons says how many tiles are still to come, since *Allez-y avant la nuit* looks whole and a grey button gives no reason.
 
+A tile can be dragged as well as tapped, since one word in the wrong place used to mean taking out all those after it. Tapping is still the quickest way to build a sentence. A finger drags a tile sideways at once. Up and down belong to the page where it scrolls, so there the tile is held for a moment first. A swipe back has to start beside the tiles, or a word on its way up to the right would leave the round. Once the sentence is long enough, the line under the buttons says that tiles can be dragged, because that is when a learner looks at the order.
+
 ### Conjugation practice
 
 Conjugation is drilled on its own screen, with no schedule, for the same reason as Common mistakes. An ending is a pattern to repeat until it is automatic, and a card per form would flood the review queue.

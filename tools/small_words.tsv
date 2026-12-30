@@ -1166,7 +1166,7 @@ order	A2	Elle ne les mange jamais.	Jamais elle ne les mange.	leur	negative		She 
 order	A2	Vous ne nous dérangez pas.		leur	negative		You're not disturbing us.
 order	A2	Je l'ai vu hier soir.	Hier soir, je l'ai vu.	lui	past		I saw him yesterday evening.
 order	A2	Nous leur avons répondu.		les	past		We answered them.
-order	A2	Il y est allé en bus.		lui	past_be		He went there by bus.
+order	A2	Il y est allé en bus.		leur	past_be		He went there by bus.
 order	A2	Je ne l'ai pas acheté.		lui	past		I didn't buy it.
 order	A2	J'en ai mangé deux.		y	past		I ate two of them.
 order	A2	Tu dois le prendre maintenant.	Maintenant, tu dois le prendre. ; Tu dois maintenant le prendre.	lui	infinitive		You have to take it now.
@@ -1219,7 +1219,7 @@ order	B1	Je ne vous le conseille pas.		leur	me_first		I don't recommend it to yo
 order	B1	Tu peux me les apporter ?		leur	me_first		Can you bring them to me?
 order	B1	Je les lui ai montrés.		leur	le_first		I showed them to him.
 order	B1	Elle ne la leur prête jamais.	Jamais elle ne la leur prête.	lui	le_first		She never lends it to them.
-order	B1	Il le leur expliquera.		lui	le_first		He'll explain it to them.
+order	B1	Il le leur expliquera.		eux	le_first		He'll explain it to them.
 order	B1	Nous devons les lui rendre.		leur	le_first		We have to give them back to her.
 order	B1	Elle t'en a parlé ?		y	en_last		Did she talk to you about it?
 order	B1	Je ne vous en veux pas.		y	en_last		I'm not angry with you.
@@ -1422,26 +1422,26 @@ ce-qui	B1	C'est exactement ___ je rêvais.	ce dont		verb_de	rêver	It's exactly 
 ce-qui	B2	Explique-moi ___ il s'agit.	ce dont		verb_de	s'agir	Explain to me what it's about.
 ce-qui	B2	Le magasin a fermé, ___ a déçu tout le quartier.	ce qui		subject	a déçu	The shop closed, which disappointed the whole neighbourhood.
 ce-qui	B2	Elle a tout payé, ___ est très généreux.	ce qui		subject	est	She paid for everything, which is very generous.
-ce-qui	B2	Tout ___ brille n'est pas or.	ce qui		subject	brille	All that glitters is not gold.
+ce-qui	B2	Tout ___ brille n'est pas or.	ce qui		subject_tout	brille	All that glitters is not gold.
 ce-qui	B2	Le juge examine ___ pourrait l'innocenter.	ce qui		subject	pourrait	The judge is examining what might clear him.
 ce-qui	B2	On ignore ___ l'a poussé à partir.	ce qui		subject	a poussé	It isn't known what drove him to leave.
 ce-qui	B2	Il ne reste rien de ___ faisait son charme.	ce qui		subject	faisait	Nothing remains of what made it charming.
 ce-qui	B2	Il a démenti, ___ prouve sa gêne.	ce qui		subject	prouve	He denied it, which shows his embarrassment.
 ce-qui	B2	Il a menti, ___ je ne lui pardonne pas.	ce que		object	je	He lied, which I don't forgive him for.
-ce-qui	B2	Tout ___ vous direz sera noté.	ce que		object	vous	Everything you say will be written down.
+ce-qui	B2	Tout ___ vous direz sera noté.	ce que		object_tout	vous	Everything you say will be written down.
 ce-qui	B2	Elle regrette ___ les médias ont raconté.	ce que		object	les médias	She regrets what the media reported.
 ce-qui	B2	Rien de ___ nous avions prévu n'est arrivé.	ce que		object	nous	Nothing we had planned happened.
 ce-qui	B2	Voilà ___ la loi interdit.	ce que		object	la loi	That is what the law forbids.
 ce-qui	B2	Il ne mesure pas ___ cela implique.	ce que		object	cela	He doesn't realise what that involves.
 ce-qui	B2	On lui reproche ___ il a écrit.	ce qu'		object_vowel	il	He's being criticised for what he wrote.
-ce-qui	B2	Elle assume tout ___ elle a fait.	ce qu'		object_vowel	elle	She stands by everything she has done.
+ce-qui	B2	Elle assume tout ___ elle a fait.	ce qu'		object_vowel_tout	elle	She stands by everything she has done.
 ce-qui	B2	Il refuse d'expliquer ___ on lui reproche.	ce qu'		object_vowel	on	He refuses to explain what he is being blamed for.
 ce-qui	B2	C'est précisément ___ il est question.	ce dont		verb_de	être question	That's precisely what it's about.
 ce-qui	B2	Il a tout perdu, ___ il se remet mal.	ce dont		verb_de	se remettre	He lost everything, which he's struggling to get over.
 ce-qui	B2	Elle ignore ___ il est capable.	ce dont		verb_de	être capable	She doesn't know what he's capable of.
 ce-qui	B2	Ils ont gagné, ___ nous sommes fiers.	ce dont		verb_de	être fier	They won, which we're proud of.
 ce-qui	B2	Donnez-leur ___ ils manquent.	ce dont		verb_de	manquer	Give them what they lack.
-ce-qui	B2	Tout ___ je dispose, c'est d'un crayon.	ce dont		verb_de	disposer	All I have available is a pencil.
+ce-qui	B2	Tout ___ je dispose, c'est d'un crayon.	ce dont		verb_de_tout	disposer	All I have available is a pencil.
 ce-qui	C1	Il s'est tu, ___ équivaut à un aveu.	ce qui		subject	équivaut	He kept silent, which amounts to a confession.
 ce-qui	C1	L'auteur montre ___ sous-tend ce discours.	ce qui		subject	sous-tend	The author shows what underlies this rhetoric.
 ce-qui	C1	Reste à établir ___ relève du mythe.	ce qui		subject	relève	It remains to be established what belongs to myth.

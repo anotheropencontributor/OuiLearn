@@ -29,6 +29,7 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
@@ -36,6 +37,7 @@ import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
@@ -281,6 +283,32 @@ class SmallWordsPagesTest : RoundTests() {
         waitUntil(timeoutMillis = 30_000) { onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty() }
     }
 
+    /** Taps [tiles] in turn. Those left to pick are under the sentence, so the next hyphen is the last one on the page. */
+    private fun DesktopComposeUiTest.build(tiles: List<String>) = tiles.forEach { tile ->
+        if (tile == "-") onAllNodesWithContentDescription("hyphen").onLast().performClick() else press(tile)
+        waitForIdle()
+    }
+
+    /** Half a sentence isn't an answer, and a wrong tile gets a line on what it would mean. */
+    @Test
+    fun aWrongTileIsExplained() {
+        val asked = written("order")
+        play({ Drill("order/two_not_command", endless = true) }) {
+            waitUntil(timeoutMillis = 60_000) { texts().any { it in asked } }
+            assertTrue(shows("Put the words in order. You won’t need them all."), "${texts()}")
+            val question = asked.getValue(texts().first { it in asked }) as SmallWordQuestion.ToOrder
+            val tiles = Lessons.tiles(question.exercise)
+            build(tiles.drop(1))
+            onNodeWithText("Check").assertIsNotEnabled()
+            build(listOf(question.row.extra!!))
+            press("Check")
+            waitForIdle()
+            assertTrue(shows("Not quite"), "${texts()}")
+            val words = runBlocking { container.content.smallWords() }
+            assertTrue(plain(words.aboutExtra(question)!!.en) in texts() && plain(words.reason(question.row)!!.en) in texts(), "${texts()}")
+        }
+    }
+
     @Test
     fun pronounsAreTappedInOrder() {
         val asked = written("order")
@@ -288,11 +316,7 @@ class SmallWordsPagesTest : RoundTests() {
             waitUntil(timeoutMillis = 60_000) { texts().any { it in asked } }
             val question = asked.getValue(texts().first { it in asked }) as SmallWordQuestion.ToOrder
             assertTrue(question.row.reason.startsWith("order:command"), question.row.reason)
-            // The tiles left to pick are under the sentence, so the next hyphen is the last one on the page.
-            Lessons.tiles(question.exercise).forEach { tile ->
-                if (tile == "-") onAllNodesWithContentDescription("hyphen").onLast().performClick() else press(tile)
-                waitForIdle()
-            }
+            build(Lessons.tiles(question.exercise))
             press("Check")
             waitForIdle()
             assertTrue(shows("Right"), "${texts()}")
@@ -333,8 +357,7 @@ class SmallWordsPagesTest : RoundTests() {
                 waitUntil("a question of ${group.id}", 60_000) { shows("1 of 10") && (group.countries || texts().any { it in asked }) }
                 val question = asked[texts().firstOrNull { it in asked }]
                 if (question is SmallWordQuestion.ToOrder) {
-                    press(Lessons.tiles(question.exercise).first { it != "-" })
-                    waitForIdle()
+                    build(Lessons.tiles(question.exercise).reversed())
                     press("Check")
                 } else {
                     // Only a miss has the button.

@@ -428,7 +428,7 @@ class RelatedPagesTest : RoundTests() {
                 is PointQuestion.OfMistake -> it.drill.choices to it.drill.answer
             }.takeIf { (all, _) -> all.isNotEmpty() }
         }
-        val tiles = questions.mapNotNull { (it as? PointQuestion.OfLesson)?.exercise?.takeIf { e -> e.type == ExerciseType.Build }?.answer }.flatMap(Lessons::tiles).toSet()
+        val built = questions.mapNotNull { (it as? PointQuestion.OfLesson)?.exercise?.takeIf { e -> e.type == ExerciseType.Build } }.associateBy { plain(it.en) }
         val lessons = container.lessonProgress.export()
         val activity = container.activityProgress.export()
         play({ PointPracticeScreen("passe-compose", onBack = {}, onOpenMistake = {}, onOpenLesson = {}, onOpenLink = { opened += it }) }) {
@@ -444,8 +444,10 @@ class RelatedPagesTest : RoundTests() {
                         shows("Show answer") -> press("Show answer")
                         choice != null -> press(choice.second)
                         else -> {
-                            press(tiles.first { plain(it) in shown })
-                            waitForIdle()
+                            Lessons.tiles(built.getValue(shown.first { it in built })).reversed().forEach {
+                                press(it)
+                                waitForIdle()
+                            }
                             press("Check")
                         }
                     }

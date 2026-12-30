@@ -130,6 +130,16 @@ def notes(row, word, answer):
     return those(word) or those(WHOLE.get(word, word))
 
 
+# The wrong tile of these is « me » for « moi » or « va » for « vas », and the reason says so already.
+TOLD = ("command_moi", "command_s", "moi_en", "toi_en", "go_away")
+
+
+def notes_on_tile(row):
+    """The notes for a learner who put the wrong tile of [row] in the sentence: those for the sentence itself, or else those for its reason."""
+    those = [n for n in NOTES if n["group"] == row["group"] and n["word"] == row["extra"]]
+    return [n for n in those if row["fr"] in n["for"]] or [n for n in those if row["reason"] in n["for"]] or [n for n in those if not n["for"]]
+
+
 def rows():
     return table(TABLE, COLUMNS)
 
@@ -224,6 +234,8 @@ def faults():
             for other in filter(None, row["answer"].split(";")):
                 if sorted(plain(other).split()) != sorted(plain(name).split()) or other.count("-") != name.count("-"):
                     out.append(f"{name}: {other.strip()} has other words")
+            if len(notes_on_tile(row)) != (0 if row["reason"] in TOLD else 1):
+                out.append(f"{name}: {row['extra']} has {len(notes_on_tile(row))} notes in {PICKED.name}")
             continue
         answers = [a.strip() for a in row["answer"].split(";")]
         if name.count(GAP) != 1 or row["extra"] or any(a not in choices(row) for a in answers) or len(answers) >= len(choices(row)):
@@ -234,6 +246,8 @@ def faults():
                 out.append(f"{name}: {word} has {len(notes(row, word, answers[0]))} notes in {PICKED.name}")
         if name.startswith(GAP):
             out.append(f"{name}: a gap at the start would show a capital letter")
+    known = {row["fr"] for row in rows()} | {name for reasons in REASONS.values() for name in reasons}
+    out += [f"{PICKED.name}: no sentence or reason {name}" for n in NOTES if n["group"] == "order" for name in n["for"] if name not in known]
     for group, points in POINTS.items():
         out += [f"{group}: no {i} in points.json" for i in points.values() if i not in ids["points"]]
     # What a lesson or a mistake asks for has to be there, and leave something to choose.

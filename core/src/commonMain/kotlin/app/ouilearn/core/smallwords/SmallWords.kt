@@ -143,7 +143,10 @@ data class WordSentence(
     val extra: String? = null,
 )
 
-/** What [word] is for in [group], for a learner who picked it where another was right: one of the answers or reasons in [only], or any when there are none. */
+/**
+ * What [word] is for in [group], for a learner who picked it where another was right: one of the answers or reasons in
+ * [only], or any when there are none. In a sentence to put together, [word] is the wrong tile, and [only] can have whole sentences.
+ */
 @Serializable
 data class PickedWord(val group: String, val word: String, @SerialName("for") val only: List<String> = emptyList(), val en: String, val fr: String)
 
@@ -267,6 +270,14 @@ class SmallWords(private val file: SmallWordsFile, private val places: List<Plac
         val said = word.replace('’', '\'')
         fun note(name: String) = file.picked.firstOrNull { it.group == question.group.id && it.word == name && (it.only.isEmpty() || question.answer in it.only || reason in it.only) }
         return (note(said) ?: note(whole(said)))?.let { WordReason(it.en, it.fr) }
+    }
+
+    /** Why the wrong tile of [question] doesn't belong in it, for a learner who used it. Null where the reason says it all. */
+    fun aboutExtra(question: SmallWordQuestion.ToOrder): WordReason? {
+        val row = question.row
+        val notes = file.picked.filter { it.group == row.group && it.word == row.extra }
+        val note = notes.firstOrNull { row.fr in it.only } ?: notes.firstOrNull { row.reason.substringAfter(':') in it.only } ?: notes.firstOrNull { it.only.isEmpty() }
+        return note?.let { WordReason(it.en, it.fr) }
     }
 
     /** Whether [choice] asks [question]. */

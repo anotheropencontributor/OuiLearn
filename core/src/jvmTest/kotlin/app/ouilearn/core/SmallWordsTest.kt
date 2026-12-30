@@ -116,6 +116,27 @@ class SmallWordsTest {
         }
     }
 
+    /** A learner who built « Allez-y » is told how it differs from « Allez-vous-en ». */
+    @Test
+    fun aWrongTileSaysWhatItWouldMean() {
+        val orders = all(WordGroup.Order).filterIsInstance<SmallWordQuestion.ToOrder>()
+        fun about(sentence: String) = words.aboutExtra(orders.first { it.sentence == sentence })?.en
+        assertTrue(about("Allez-vous-en avant la nuit.").orEmpty().startsWith("« Allez-y » means go there"))
+        // The sentence's own note, that of its reason, and that of the word.
+        assertTrue("get used" in about("Ne vous en faites pas.").orEmpty())
+        assertTrue(about("Je te le donne.").orEmpty().startsWith("Lui is for him or her"))
+        assertTrue(about("Je n'en veux plus.").orEmpty().startsWith("Y stands for a place"))
+        // « Va » for « vas » is what the reason is about.
+        assertEquals(null, about("Vas-y tout de suite."))
+    }
+
+    @Test
+    fun aSentenceIsCheckedOnceItIsWhole() {
+        val exercise = all(WordGroup.Order).filterIsInstance<SmallWordQuestion.ToOrder>().first { it.sentence == "Allez-vous-en avant la nuit." }.exercise
+        assertFalse(Lessons.enoughTiles(exercise, listOf("allez", "-", "y", "avant", "la", "nuit").size))
+        assertTrue(Lessons.enoughTiles(exercise, Lessons.tiles(exercise).size))
+    }
+
     @Test
     fun theKeysTypeEveryAnswer() = assertEquals(listOf("à", "ç", "ù"), words.accents)
 

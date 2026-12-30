@@ -93,6 +93,7 @@ import app.ouilearn.ui.res.lesson_build_clear
 import app.ouilearn.ui.res.lesson_build_hyphen
 import app.ouilearn.ui.res.lesson_build_prompt
 import app.ouilearn.ui.res.lesson_build_prompt_extra
+import app.ouilearn.ui.res.lesson_build_prompt_some
 import app.ouilearn.ui.res.lesson_build_tap
 import app.ouilearn.ui.res.lesson_gap_prompt
 import app.ouilearn.ui.res.lesson_reply_prompt
@@ -160,6 +161,7 @@ internal fun ExerciseCard(
     onNext: () -> Unit,
     onSpeak: (String) -> Unit,
     rule: RuleLink? = null,
+    aboutExtra: String? = null,
     comesBack: StringResource = Res.string.phrase_comes_back,
 ) {
     var result by rememberSaveable(key) { mutableStateOf<DrillResult?>(null) }
@@ -169,6 +171,7 @@ internal fun ExerciseCard(
     val tiles = remember(key) { if (exercise.type == ExerciseType.Build) Lessons.shuffledTiles(exercise, Random(key.hashCode())) else emptyList() }
     val choices = remember(key) { Choices.order(exercise.choices, key) }
     val chosenIdx = chosen.split(',').mapNotNull { it.toIntOrNull() }
+    val enough = Lessons.enoughTiles(exercise, chosenIdx.size)
     val haptics = rememberHaptics(settings.haptics)
 
     fun answer(given: String, r: DrillResult) {
@@ -180,9 +183,9 @@ internal fun ExerciseCard(
         if (r != DrillResult.Wrong && settings.autoplay != Autoplay.Never) onSpeak(exercise.sentence)
     }
 
-    /** Checks the sentence that the tiles make so far. */
+    /** Checks the sentence that the tiles make. */
     fun check() {
-        if (chosenIdx.isEmpty()) return
+        if (!enough) return
         val words = chosenIdx.map { tiles[it] }
         answer((listOf(Lessons.joined(exercise, words)) + Lessons.ending(exercise.answer)).joinToString(" ").trim().replace(" .", "."), if (Lessons.checkTiles(exercise, words)) DrillResult.Correct else DrillResult.Wrong)
     }
@@ -224,7 +227,8 @@ internal fun ExerciseCard(
         feedback = {
             result?.let { r ->
                 Feedback(
-                    r, exercise, picked, typedGap, comesBack = comesBack.takeUnless { repeat }, rule = rule, onSpeak = onSpeak, onNext = onNext,
+                    r, exercise, picked, typedGap, comesBack = comesBack.takeUnless { repeat }, rule = rule,
+                    aboutExtra = aboutExtra.takeIf { chosenIdx.any { tiles.getOrNull(it) == exercise.extra.firstOrNull() } }, onSpeak = onSpeak, onNext = onNext,
                     onCountRight = {
                         result = DrillResult.Correct
                         onOverruled()
@@ -247,7 +251,11 @@ internal fun ExerciseCard(
                     when (exercise.type) {
                         ExerciseType.Gap -> Res.string.lesson_gap_prompt
                         ExerciseType.Reply -> Res.string.lesson_reply_prompt
-                        ExerciseType.Build -> if (exercise.extra.size == 1) Res.string.lesson_build_prompt_extra else Res.string.lesson_build_prompt
+                        ExerciseType.Build -> when (exercise.extra.size) {
+                            0 -> Res.string.lesson_build_prompt
+                            1 -> Res.string.lesson_build_prompt_extra
+                            else -> Res.string.lesson_build_prompt_some
+                        }
                         ExerciseType.Translate -> Res.string.lesson_translate_prompt
                     },
                 ),
@@ -342,7 +350,7 @@ internal fun ExerciseCard(
                         Button(
                             onClick = ::check,
                             shapes = pressShapes(),
-                            enabled = chosenIdx.isNotEmpty(),
+                            enabled = enough,
                             modifier = Modifier.heightIn(min = 52.dp).nextStop(CHECK),
                         ) { Text(stringResource(Res.string.study_check)) }
                     }
@@ -400,6 +408,7 @@ private fun Feedback(
     typed: Boolean,
     comesBack: StringResource?,
     rule: RuleLink?,
+    aboutExtra: String?,
     onSpeak: (String) -> Unit,
     onNext: () -> Unit,
     onCountRight: () -> Unit,
@@ -429,6 +438,7 @@ private fun Feedback(
         }
         if (exercise.type == ExerciseType.Reply) Text(en(exercise.en), style = MaterialTheme.typography.bodySmall)
         exercise.why?.let { Text(fr(it), style = MaterialTheme.typography.bodyMedium) }
+        if (!good && aboutExtra != null) Text(aboutExtra, style = MaterialTheme.typography.bodyMedium)
         if (typed || !exercise.isChoice) AlsoRight(exercise.accept.map { fr(it) })
         if (!good && !picked.isNullOrBlank() && (typed || !exercise.isChoice)) {
             Text(stringResource(Res.string.mistakes_you_answered, fr(picked)), style = MaterialTheme.typography.bodySmall)

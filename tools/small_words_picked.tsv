@@ -4,7 +4,8 @@
 # Written for OuiLearn and licensed CC BY-SA 4.0, like the decks it goes into (docs/LICENSING.md).
 
 # What a small word is for, shown to a learner who picked it where another was right. It has to be true whatever
-# the sentence was. The column for names the right answers, or the reasons, it is shown for, where it isn't all of them.
+# the sentence was. The column for names the right answers, or the reasons, it is shown for, where it isn't all of them. In the group order the word is
+# the wrong tile, and for can also name whole sentences. A note for the sentence itself comes before one for its reason.
 # group	word	for	english	french
 
 countries-in	en		En is for a feminine country, or one that starts with a vowel sound: en Italie, en Iran.	En va avec un pays féminin, ou qui commence par un son de voyelle : en Italie, en Iran.
@@ -133,3 +134,34 @@ dans-en	sur		Sur is on top of something: sur la table.	Sur veut dire au-dessus, 
 dans-en	avant		Avant is before: avant midi.	Avant indique ce qui vient plus tôt : avant midi.
 dans-en	à		À is for a town or a point: à Paris, à midi.	À va avec une ville ou un point précis : à Paris, à midi.
 dans-en	au		Au is à and le: au marché, au printemps.	Au réunit à et le : au marché, au printemps.
+
+order	lui	before, past, infinitive, command, not_command	Lui stands for à and one person: parler à Paul, je lui parle. This verb takes no à.	Lui remplace à et une personne : parler à Paul, je lui parle. Ce verbe se construit sans à.
+order	lui	me_first	Lui is for him or her: je le lui donne, I'm giving it to him.	Lui remplace à et une autre personne : donner le livre à Paul, je le lui donne.
+order	lui	se_first	Lui would be for someone else. For herself is se.	Lui désignerait quelqu'un d'autre. Pour elle-même, c'est se.
+order	lui	le_first, two_command, two_not_command	Lui is for one person, him or her. For several, it's leur.	Lui remplace à et une seule personne. Pour plusieurs, c'est leur.
+order	lui	Prends-le avec toi.	« Prends-le avec lui » would mean take it with him. Right after a command, lui stands for à and one person: parle-lui.	« Prends-le avec lui » parlerait d'une autre personne. Juste après l'impératif, lui remplace à et une personne : parle-lui.
+order	leur	negative, past, infinitive, command, not_command	Leur stands for à and several people: parler à mes amis, je leur parle. This verb takes no à.	Leur remplace à et plusieurs personnes : parler à mes amis, je leur parle. Ce verbe se construit sans à.
+order	leur	Vous ne nous dérangez pas., Elle va nous attendre.	Leur is for other people, with a verb that takes à: je leur parle. Us is nous.	Leur désigne d'autres personnes, avec un verbe qui se construit avec à : je leur parle. Ici, il s'agit de nous.
+order	leur	Il y est allé en bus.	Leur stands for à and several people. A place is y.	Leur remplace à et plusieurs personnes. Un lieu, c'est y.
+order	leur	me_first, two_command_moi	Leur is for them: je le leur donne, I'm giving it to them.	Leur remplace à et d'autres personnes : donner le livre à mes amis, je le leur donne.
+order	leur	le_first, two_command, two_not_command	Leur is for several people. For one, him or her, it's lui.	Leur remplace à et plusieurs personnes. Pour une seule, c'est lui.
+order	eux		Eux comes after a word such as avec or pour: avec eux. Before the verb, to them is leur.	Eux vient après un mot comme avec ou pour : avec eux. Devant le verbe, c'est leur.
+order	la		La stands for someone or something, with no à: voir Marie, je la vois. This verb takes à before the person.	La remplace une personne ou une chose, sans à : voir Marie, je la vois. Ce verbe se construit avec à devant la personne.
+order	la	Il ne lui parle plus.	« Il ne la parle plus » would be about a language: he no longer speaks it. You talk à someone, so it's lui.	« Il ne la parle plus » se dirait d'une langue. On parle à quelqu'un : c'est donc lui.
+order	les	past, before, command	Les stands for several people or things, with no à: voir mes amis, je les vois. This verb takes à before the person.	Les remplace plusieurs personnes ou choses, sans à : voir mes amis, je les vois. Ce verbe se construit avec à devant la personne.
+order	les	Nous leur écrivons souvent.	« Nous les écrivons » would mean we write them, such as letters. You write à someone, so it's leur.	« Nous les écrivons » se dirait de lettres, par exemple. On écrit à quelqu'un : c'est donc leur.
+order	les	y_en	Les is for particular people or things. With a number or an amount, or when there are none, it's en.	Les désigne des personnes ou des choses précises. Avec un nombre ou une quantité, ou quand il n'y en a pas, c'est en.
+order	en		En stands for de and a thing, or for what is counted: j'en ai deux. A place, or à and a thing, is y.	En remplace de et une chose, ou ce que l'on compte : j'en ai deux. Un lieu, ou à et une chose, c'est y.
+order	en	Ne vous y méprenez pas.	En stands for de and a thing. To be mistaken about something is s'y méprendre, with y.	En remplace de et une chose. Se tromper sur quelque chose, c'est s'y méprendre, avec y.
+order	y		Y stands for a place, or for à and a thing: j'y vais. De and a thing, or what is counted, is en.	Y remplace un lieu, ou à et une chose : j'y vais. De et une chose, ou ce que l'on compte, c'est en.
+order	y	N'en mange pas trop.	« N'y mange pas trop » would be about a place: don't eat too much there. What you eat is en.	« N'y mange pas trop » parlerait d'un lieu. Ce que l'on mange, c'est en.
+order	y	Il m'en parle souvent., Elle t'en a parlé ?, Tu aurais dû lui en parler., Parle-lui-en ce soir.	Y would be the place where they talk. What they talk about takes de, so it's en.	Y serait le lieu où l'on parle. On parle de quelque chose : c'est donc en.
+order	y	Je ne vous en veux pas.	« Je ne vous y veux pas » would mean I don't want you there. Being angry with someone is en vouloir à, always with en.	« Je ne vous y veux pas » parlerait d'un lieu. Être fâché contre quelqu'un, c'est lui en vouloir, toujours avec en.
+order	y	Ne vous en faites pas., Ne vous en faites pas pour lui.	« Ne vous y faites pas » would mean don't get used to it. To worry is s'en faire, always with en.	« Ne vous y faites pas » voudrait dire ne vous y habituez pas. S'inquiéter, c'est s'en faire, toujours avec en.
+order	y	Allez-vous-en maintenant !, Allez-vous-en avant la nuit.	« Allez-y » means go there, or go ahead. To leave is s'en aller, always with en.	« Allez-y » veut dire allez à cet endroit, ou commencez. Partir, c'est s'en aller, toujours avec en.
+order	vous		Vous is you. Us is nous.	Vous désigne les personnes à qui l'on parle. Ici, c'est nous que l'on attend.
+order	nous		« Je ne peux pas nous aider » would mean I can't help us. You is vous.	« Je ne peux pas nous aider » parlerait d'une aide pour nous. Ici, c'est vous que l'on aide.
+order	me	two_command_moi	After the verb, me becomes moi: donne-le-moi.	Après le verbe, me devient moi : donne-le-moi.
+order	moi	negative, past, before, infinitive, me_first	Before a verb, it's me and not moi: il me parle.	Devant un verbe, c'est me et non moi : il me parle.
+order	moi	not_command, two_not_command	After ne, it's me, before the verb. « Regarde-moi pas », without ne, is only for casual speech.	Après ne, c'est me, devant le verbe. « Regarde-moi pas », sans ne, ne se dit qu'à l'oral familier.
+order	toi	negative, two_not_command	Before a verb, it's te and not toi: je te vois.	Devant un verbe, c'est te et non toi : je te vois.

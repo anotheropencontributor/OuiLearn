@@ -362,6 +362,8 @@ fun SmallWordsDrillScreen(
                             onSpeak = { container.speaker.speak(it, s) },
                             comesBack = Res.string.words_comes_back,
                             rule = rule,
+                            // Shown only when that tile is in the sentence.
+                            aboutExtra = remember(question) { asking.aboutExtra(question) }?.let { said(it) },
                         )
                     }
                 }

@@ -401,7 +401,7 @@ fun VerdictTitle(good: Boolean?, title: String, tags: (@Composable () -> Unit)? 
 @Composable
 fun AlsoRight(answers: List<String>) {
     if (answers.isEmpty()) return
-    val shown = answers.take(2).joinToString(" / ") { it.removeSuffix(".") }
+    val shown = answers.take(2).joinToString(" / ")
     Text(stringResource(Res.string.mistakes_also, shown), style = MaterialTheme.typography.bodySmall)
 }
 

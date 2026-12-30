@@ -62,7 +62,7 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - The sections are now in the order **Practice**, **Lessons**, **Reading**, and Learn opens on **Practice** the first time. After that it opens on the section you left it on.
 - **Practice** shows its exercises as tiles, with how much you've practised in each. A card above them, **Next practice**, has the one to do next: the first exercise your routine still asks for today, or else one on the lesson you finished last.
 - At the end of a lesson you do again, the points shown are the ones it added.
-- A typed answer in a lesson that is wrong only because of its accents says so. Putting words in order says when one is extra.
+- A typed answer in a lesson that is wrong only because of its accents says so. Putting words in order says when one is extra, and **Check** waits until the sentence has enough words.
 - At A1, the lessons **More verbs in the présent** and **Talk about the weather** come earlier. Lessons you've done stay done, and routines keep their lessons.
 
 ### Small words

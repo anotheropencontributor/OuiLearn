@@ -110,9 +110,13 @@ lequel	with_de_mp	After « {y} », dont isn't used. « {x} » is masculine plura
 lequel	with_de_fp	After « {y} », dont isn't used. « {x} » is feminine plural: desquelles.	Après « {y} », on n'emploie pas « dont ». « {x} » est féminin pluriel : desquelles.
 
 ce-qui	subject	« {x} » has no other subject: ce qui.	« {x} » n'a pas d'autre sujet : ce qui.
+ce-qui	subject_tout	« {x} » has no other subject: ce qui. After « tout », qui needs ce before it.	« {x} » n'a pas d'autre sujet : ce qui. Après « tout », il faut ce devant qui.
 ce-qui	object	The verb already has its subject, « {x} »: ce que.	Le verbe a déjà son sujet, « {x} » : ce que.
+ce-qui	object_tout	The verb already has its subject, « {x} »: ce que. After « tout », que needs ce before it.	Le verbe a déjà son sujet, « {x} » : ce que. Après « tout », il faut ce devant que.
 ce-qui	object_vowel	The verb already has its subject, « {x} »: ce que, which becomes ce qu' before a vowel sound.	Le verbe a déjà son sujet, « {x} » : ce que, qui devient ce qu' devant un son de voyelle.
+ce-qui	object_vowel_tout	The verb already has its subject, « {x} »: ce que, which becomes ce qu' before a vowel sound. After « tout », que needs ce before it.	Le verbe a déjà son sujet, « {x} » : ce que, qui devient ce qu' devant un son de voyelle. Après « tout », il faut ce devant que.
 ce-qui	verb_de	« {x} de » something: ce dont.	« {x} de » quelque chose : ce dont.
+ce-qui	verb_de_tout	« {x} de » something: ce dont. After « tout », dont needs ce before it.	« {x} de » quelque chose : ce dont. Après « tout », il faut ce devant dont.
 
 order	before	The pronoun goes before the verb.	Le pronom se place devant le verbe.
 order	negative	The pronoun stays next to the verb, and ne goes before both.	Le pronom reste à côté du verbe, et « ne » se place devant les deux.

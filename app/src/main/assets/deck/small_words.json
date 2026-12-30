@@ -1,5 +1,5 @@
 {
- "version": 6,
+ "version": 8,
  "license": "CC BY-SA 4.0",
  "reasons": {
   "du-de:masculine": {
@@ -378,17 +378,33 @@
    "en": "« {x} » has no other subject: ce qui.",
    "fr": "« {x} » n'a pas d'autre sujet : ce qui."
   },
+  "ce-qui:subject_tout": {
+   "en": "« {x} » has no other subject: ce qui. After « tout », qui needs ce before it.",
+   "fr": "« {x} » n'a pas d'autre sujet : ce qui. Après « tout », il faut ce devant qui."
+  },
   "ce-qui:object": {
    "en": "The verb already has its subject, « {x} »: ce que.",
    "fr": "Le verbe a déjà son sujet, « {x} » : ce que."
+  },
+  "ce-qui:object_tout": {
+   "en": "The verb already has its subject, « {x} »: ce que. After « tout », que needs ce before it.",
+   "fr": "Le verbe a déjà son sujet, « {x} » : ce que. Après « tout », il faut ce devant que."
   },
   "ce-qui:object_vowel": {
    "en": "The verb already has its subject, « {x} »: ce que, which becomes ce qu' before a vowel sound.",
    "fr": "Le verbe a déjà son sujet, « {x} » : ce que, qui devient ce qu' devant un son de voyelle."
   },
+  "ce-qui:object_vowel_tout": {
+   "en": "The verb already has its subject, « {x} »: ce que, which becomes ce qu' before a vowel sound. After « tout », que needs ce before it.",
+   "fr": "Le verbe a déjà son sujet, « {x} » : ce que, qui devient ce qu' devant un son de voyelle. Après « tout », il faut ce devant que."
+  },
   "ce-qui:verb_de": {
    "en": "« {x} de » something: ce dont.",
    "fr": "« {x} de » quelque chose : ce dont."
+  },
+  "ce-qui:verb_de_tout": {
+   "en": "« {x} de » something: ce dont. After « tout », dont needs ce before it.",
+   "fr": "« {x} de » quelque chose : ce dont. Après « tout », il faut ce devant dont."
   },
   "order:before": {
    "en": "The pronoun goes before the verb.",
@@ -1546,6 +1562,285 @@
    "word": "au",
    "en": "Au is à and le: au marché, au printemps.",
    "fr": "Au réunit à et le : au marché, au printemps."
+  },
+  {
+   "group": "order",
+   "word": "lui",
+   "for": [
+    "before",
+    "past",
+    "infinitive",
+    "command",
+    "not_command"
+   ],
+   "en": "Lui stands for à and one person: parler à Paul, je lui parle. This verb takes no à.",
+   "fr": "Lui remplace à et une personne : parler à Paul, je lui parle. Ce verbe se construit sans à."
+  },
+  {
+   "group": "order",
+   "word": "lui",
+   "for": [
+    "me_first"
+   ],
+   "en": "Lui is for him or her: je le lui donne, I'm giving it to him.",
+   "fr": "Lui remplace à et une autre personne : donner le livre à Paul, je le lui donne."
+  },
+  {
+   "group": "order",
+   "word": "lui",
+   "for": [
+    "se_first"
+   ],
+   "en": "Lui would be for someone else. For herself is se.",
+   "fr": "Lui désignerait quelqu'un d'autre. Pour elle-même, c'est se."
+  },
+  {
+   "group": "order",
+   "word": "lui",
+   "for": [
+    "le_first",
+    "two_command",
+    "two_not_command"
+   ],
+   "en": "Lui is for one person, him or her. For several, it's leur.",
+   "fr": "Lui remplace à et une seule personne. Pour plusieurs, c'est leur."
+  },
+  {
+   "group": "order",
+   "word": "lui",
+   "for": [
+    "Prends-le avec toi."
+   ],
+   "en": "« Prends-le avec lui » would mean take it with him. Right after a command, lui stands for à and one person: parle-lui.",
+   "fr": "« Prends-le avec lui » parlerait d'une autre personne. Juste après l'impératif, lui remplace à et une personne : parle-lui."
+  },
+  {
+   "group": "order",
+   "word": "leur",
+   "for": [
+    "negative",
+    "past",
+    "infinitive",
+    "command",
+    "not_command"
+   ],
+   "en": "Leur stands for à and several people: parler à mes amis, je leur parle. This verb takes no à.",
+   "fr": "Leur remplace à et plusieurs personnes : parler à mes amis, je leur parle. Ce verbe se construit sans à."
+  },
+  {
+   "group": "order",
+   "word": "leur",
+   "for": [
+    "Vous ne nous dérangez pas.",
+    "Elle va nous attendre."
+   ],
+   "en": "Leur is for other people, with a verb that takes à: je leur parle. Us is nous.",
+   "fr": "Leur désigne d'autres personnes, avec un verbe qui se construit avec à : je leur parle. Ici, il s'agit de nous."
+  },
+  {
+   "group": "order",
+   "word": "leur",
+   "for": [
+    "Il y est allé en bus."
+   ],
+   "en": "Leur stands for à and several people. A place is y.",
+   "fr": "Leur remplace à et plusieurs personnes. Un lieu, c'est y."
+  },
+  {
+   "group": "order",
+   "word": "leur",
+   "for": [
+    "me_first",
+    "two_command_moi"
+   ],
+   "en": "Leur is for them: je le leur donne, I'm giving it to them.",
+   "fr": "Leur remplace à et d'autres personnes : donner le livre à mes amis, je le leur donne."
+  },
+  {
+   "group": "order",
+   "word": "leur",
+   "for": [
+    "le_first",
+    "two_command",
+    "two_not_command"
+   ],
+   "en": "Leur is for several people. For one, him or her, it's lui.",
+   "fr": "Leur remplace à et plusieurs personnes. Pour une seule, c'est lui."
+  },
+  {
+   "group": "order",
+   "word": "eux",
+   "en": "Eux comes after a word such as avec or pour: avec eux. Before the verb, to them is leur.",
+   "fr": "Eux vient après un mot comme avec ou pour : avec eux. Devant le verbe, c'est leur."
+  },
+  {
+   "group": "order",
+   "word": "la",
+   "en": "La stands for someone or something, with no à: voir Marie, je la vois. This verb takes à before the person.",
+   "fr": "La remplace une personne ou une chose, sans à : voir Marie, je la vois. Ce verbe se construit avec à devant la personne."
+  },
+  {
+   "group": "order",
+   "word": "la",
+   "for": [
+    "Il ne lui parle plus."
+   ],
+   "en": "« Il ne la parle plus » would be about a language: he no longer speaks it. You talk à someone, so it's lui.",
+   "fr": "« Il ne la parle plus » se dirait d'une langue. On parle à quelqu'un : c'est donc lui."
+  },
+  {
+   "group": "order",
+   "word": "les",
+   "for": [
+    "past",
+    "before",
+    "command"
+   ],
+   "en": "Les stands for several people or things, with no à: voir mes amis, je les vois. This verb takes à before the person.",
+   "fr": "Les remplace plusieurs personnes ou choses, sans à : voir mes amis, je les vois. Ce verbe se construit avec à devant la personne."
+  },
+  {
+   "group": "order",
+   "word": "les",
+   "for": [
+    "Nous leur écrivons souvent."
+   ],
+   "en": "« Nous les écrivons » would mean we write them, such as letters. You write à someone, so it's leur.",
+   "fr": "« Nous les écrivons » se dirait de lettres, par exemple. On écrit à quelqu'un : c'est donc leur."
+  },
+  {
+   "group": "order",
+   "word": "les",
+   "for": [
+    "y_en"
+   ],
+   "en": "Les is for particular people or things. With a number or an amount, or when there are none, it's en.",
+   "fr": "Les désigne des personnes ou des choses précises. Avec un nombre ou une quantité, ou quand il n'y en a pas, c'est en."
+  },
+  {
+   "group": "order",
+   "word": "en",
+   "en": "En stands for de and a thing, or for what is counted: j'en ai deux. A place, or à and a thing, is y.",
+   "fr": "En remplace de et une chose, ou ce que l'on compte : j'en ai deux. Un lieu, ou à et une chose, c'est y."
+  },
+  {
+   "group": "order",
+   "word": "en",
+   "for": [
+    "Ne vous y méprenez pas."
+   ],
+   "en": "En stands for de and a thing. To be mistaken about something is s'y méprendre, with y.",
+   "fr": "En remplace de et une chose. Se tromper sur quelque chose, c'est s'y méprendre, avec y."
+  },
+  {
+   "group": "order",
+   "word": "y",
+   "en": "Y stands for a place, or for à and a thing: j'y vais. De and a thing, or what is counted, is en.",
+   "fr": "Y remplace un lieu, ou à et une chose : j'y vais. De et une chose, ou ce que l'on compte, c'est en."
+  },
+  {
+   "group": "order",
+   "word": "y",
+   "for": [
+    "N'en mange pas trop."
+   ],
+   "en": "« N'y mange pas trop » would be about a place: don't eat too much there. What you eat is en.",
+   "fr": "« N'y mange pas trop » parlerait d'un lieu. Ce que l'on mange, c'est en."
+  },
+  {
+   "group": "order",
+   "word": "y",
+   "for": [
+    "Il m'en parle souvent.",
+    "Elle t'en a parlé ?",
+    "Tu aurais dû lui en parler.",
+    "Parle-lui-en ce soir."
+   ],
+   "en": "Y would be the place where they talk. What they talk about takes de, so it's en.",
+   "fr": "Y serait le lieu où l'on parle. On parle de quelque chose : c'est donc en."
+  },
+  {
+   "group": "order",
+   "word": "y",
+   "for": [
+    "Je ne vous en veux pas."
+   ],
+   "en": "« Je ne vous y veux pas » would mean I don't want you there. Being angry with someone is en vouloir à, always with en.",
+   "fr": "« Je ne vous y veux pas » parlerait d'un lieu. Être fâché contre quelqu'un, c'est lui en vouloir, toujours avec en."
+  },
+  {
+   "group": "order",
+   "word": "y",
+   "for": [
+    "Ne vous en faites pas.",
+    "Ne vous en faites pas pour lui."
+   ],
+   "en": "« Ne vous y faites pas » would mean don't get used to it. To worry is s'en faire, always with en.",
+   "fr": "« Ne vous y faites pas » voudrait dire ne vous y habituez pas. S'inquiéter, c'est s'en faire, toujours avec en."
+  },
+  {
+   "group": "order",
+   "word": "y",
+   "for": [
+    "Allez-vous-en maintenant !",
+    "Allez-vous-en avant la nuit."
+   ],
+   "en": "« Allez-y » means go there, or go ahead. To leave is s'en aller, always with en.",
+   "fr": "« Allez-y » veut dire allez à cet endroit, ou commencez. Partir, c'est s'en aller, toujours avec en."
+  },
+  {
+   "group": "order",
+   "word": "vous",
+   "en": "Vous is you. Us is nous.",
+   "fr": "Vous désigne les personnes à qui l'on parle. Ici, c'est nous que l'on attend."
+  },
+  {
+   "group": "order",
+   "word": "nous",
+   "en": "« Je ne peux pas nous aider » would mean I can't help us. You is vous.",
+   "fr": "« Je ne peux pas nous aider » parlerait d'une aide pour nous. Ici, c'est vous que l'on aide."
+  },
+  {
+   "group": "order",
+   "word": "me",
+   "for": [
+    "two_command_moi"
+   ],
+   "en": "After the verb, me becomes moi: donne-le-moi.",
+   "fr": "Après le verbe, me devient moi : donne-le-moi."
+  },
+  {
+   "group": "order",
+   "word": "moi",
+   "for": [
+    "negative",
+    "past",
+    "before",
+    "infinitive",
+    "me_first"
+   ],
+   "en": "Before a verb, it's me and not moi: il me parle.",
+   "fr": "Devant un verbe, c'est me et non moi : il me parle."
+  },
+  {
+   "group": "order",
+   "word": "moi",
+   "for": [
+    "not_command",
+    "two_not_command"
+   ],
+   "en": "After ne, it's me, before the verb. « Regarde-moi pas », without ne, is only for casual speech.",
+   "fr": "Après ne, c'est me, devant le verbe. « Regarde-moi pas », sans ne, ne se dit qu'à l'oral familier."
+  },
+  {
+   "group": "order",
+   "word": "toi",
+   "for": [
+    "negative",
+    "two_not_command"
+   ],
+   "en": "Before a verb, it's te and not toi: je te vois.",
+   "fr": "Devant un verbe, c'est te et non toi : je te vois."
   }
  ],
  "questions": [
@@ -21864,7 +22159,7 @@
    "en": "He went there by bus.",
    "reason": "order:past_be",
    "point": "cod",
-   "extra": "lui"
+   "extra": "leur"
   },
   {
    "group": "order",
@@ -22411,7 +22706,7 @@
    "en": "He'll explain it to them.",
    "reason": "order:le_first",
    "point": "ordre-pronoms",
-   "extra": "lui"
+   "extra": "eux"
   },
   {
    "group": "order",
@@ -25803,7 +26098,7 @@
    "level": "B2",
    "fr": "Tout ___ brille n'est pas or.",
    "en": "All that glitters is not gold.",
-   "reason": "ce-qui:subject",
+   "reason": "ce-qui:subject_tout",
    "point": "interrogation-indirecte",
    "about": [
     "brille"
@@ -25905,7 +26200,7 @@
    "level": "B2",
    "fr": "Tout ___ vous direz sera noté.",
    "en": "Everything you say will be written down.",
-   "reason": "ce-qui:object",
+   "reason": "ce-qui:object_tout",
    "point": "interrogation-indirecte",
    "about": [
     "vous"
@@ -26007,7 +26302,7 @@
    "level": "B2",
    "fr": "Elle assume tout ___ elle a fait.",
    "en": "She stands by everything she has done.",
-   "reason": "ce-qui:object_vowel",
+   "reason": "ce-qui:object_vowel_tout",
    "point": "interrogation-indirecte",
    "about": [
     "elle"
@@ -26126,7 +26421,7 @@
    "level": "B2",
    "fr": "Tout ___ je dispose, c'est d'un crayon.",
    "en": "All I have available is a pencil.",
-   "reason": "ce-qui:verb_de",
+   "reason": "ce-qui:verb_de_tout",
    "point": "interrogation-indirecte",
    "about": [
     "disposer"

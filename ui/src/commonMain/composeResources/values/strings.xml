@@ -1728,7 +1728,7 @@
     <string name="places_round">A round of 10</string>
     <string name="places_round_help">10 questions, with your score at the end</string>
     <string name="places_endless_help">Questions at your level, until you stop</string>
-    <string name="places_question">Which word goes in the gap?</string>
+    <string name="places_question">What goes in the gap?</string>
     <string name="places_also">Also said: %1$s</string>
     <string name="places_city">“%1$s” is for the city of the same name.</string>
     <string name="places_why_feminine">%1$s is feminine, so it takes en.</string>
@@ -1957,6 +1957,7 @@
     <string name="lesson_reply_prompt">Pick the best answer</string>
     <string name="lesson_build_prompt">Put the words in order</string>
     <string name="lesson_build_prompt_extra">Put the words in order. One word is extra.</string>
+    <string name="lesson_build_prompt_some">Put the words in order. You won’t need them all.</string>
     <string name="lesson_translate_prompt">Say it in French</string>
     <string name="lesson_build_tap">Tap the words below to build the sentence.</string>
     <string name="lesson_build_clear">Start again</string>

@@ -184,6 +184,8 @@ From B1 the word is typed. Picking *en* from two choices is right half the time,
 
 The order of pronouns has tiles instead of a gap, since the words are easy and their places aren't. In *donne-le-moi* each word is a tile of its own, and so is each hyphen, since where it goes is part of the rule. *Ne me le donne pas* has none, so its tiles offer one that stays behind. The first word has a small letter, or the sentence would start itself.
 
+The wrong tile often makes good French with another meaning: *Allez-y* for *Allez-vous-en*. The rule on the order says nothing about that, so a learner who used the tile also reads what it would mean. **Check** waits until there are enough tiles for the whole sentence, here and in lessons. Half a sentence would be marked wrong for what is missing, and the learner would never hear about the word they weren't sure of.
+
 ### Conjugation practice
 
 Conjugation is drilled on its own screen, with no schedule, for the same reason as Common mistakes. An ending is a pattern to repeat until it is automatic, and a card per form would flood the review queue.

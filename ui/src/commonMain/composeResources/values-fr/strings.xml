@@ -1737,7 +1737,7 @@
     <string name="words_answer_typing">Taper le mot</string>
     <string name="words_answer_typing_help">Vous choisissez encore dans une liste quand la bonne réponse peut être aucun mot, et vous remettez les mots en place dans « L’ordre des pronoms »</string>
     <string name="words_choose_instead">Choisir plutôt dans une liste</string>
-    <string name="words_among">La réponse est l’un de ces mots : %1$s</string>
+    <string name="words_among">La réponse est l’une de celles-ci : %1$s</string>
     <string name="words_comes_back">Cette question reviendra plus tard.</string>
     <string name="words_none">aucun mot</string>
     <string name="words_rules">Comment ça marche</string>
@@ -1748,7 +1748,7 @@
     <string name="places_round">Une série de 10</string>
     <string name="places_round_help">10 questions, avec votre score à la fin</string>
     <string name="places_endless_help">Des questions de votre niveau, jusqu’à ce que vous arrêtiez</string>
-    <string name="places_question">Quel mot manque-t-il ?</string>
+    <string name="places_question">Complétez la phrase</string>
     <string name="places_also">On dit aussi : %1$s</string>
     <string name="places_city">« %1$s » désigne la ville du même nom.</string>
     <string name="places_why_feminine">« %1$s » est un nom féminin, donc en.</string>
@@ -1986,6 +1986,7 @@
     <string name="lesson_reply_prompt">Choisissez la meilleure réponse</string>
     <string name="lesson_build_prompt">Remettez les mots dans l’ordre</string>
     <string name="lesson_build_prompt_extra">Remettez les mots dans l’ordre. Il y a un mot en trop.</string>
+    <string name="lesson_build_prompt_some">Remettez les mots dans l’ordre. Ils ne servent pas tous.</string>
     <string name="lesson_translate_prompt">Dites-le en français</string>
     <string name="lesson_build_tap">Touchez les mots ci-dessous pour construire la phrase.</string>
     <string name="lesson_build_clear">Recommencer</string>

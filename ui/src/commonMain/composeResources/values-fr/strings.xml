@@ -1782,7 +1782,7 @@
     <string name="words_or_one">Ou un seul groupe</string>
     <string name="words_answer_choose">Choisir le mot</string>
     <string name="words_answer_typing">Taper le mot</string>
-    <string name="words_answer_typing_help">Quand la bonne réponse peut être aucun mot, vous choisissez encore dans une liste</string>
+    <string name="words_answer_typing_help">Quand la réponse peut être « aucun mot », vous choisissez encore dans une liste</string>
     <string name="words_choose_instead">Choisir plutôt dans une liste</string>
     <string name="words_not_counted">« %1$s » ne compte pas comme une erreur. Réessayez.</string>
     <string name="words_among">La réponse est l’une de celles-ci : %1$s</string>

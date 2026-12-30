@@ -821,7 +821,7 @@
     </plurals>
     <string name="progress_rule">What counts as known?</string>
     <string name="progress_rule_answers">A word counts once your answers take one of its cards past its first steps.</string>
-    <string name="progress_rule_mark">It counts straight away when you mark it “I know it”. Small words such as « je » and « avec » were marked for you if you were past A1 when they got their own cards.</string>
+    <string name="progress_rule_mark">It counts straight away when you mark it “I know it”. Small words such as « je » and « avec » were marked for you if you were past A1 when they got their own cards.</string>
     <string name="progress_rule_forgotten">Forgetting it later doesn’t take it away. The word comes back for review.</string>
     <string name="progress_rule_not_yet">Words you have only just started or marked “Not sure” are being learned, and ignored words don’t count.</string>
     <string name="progress_slipping_help">Forgotten at least twice in the last 30 days</string>
@@ -1245,8 +1245,8 @@
     <string name="setup_tip_back_title">How well did you know it?</string>
     <string name="setup_tip_back">Your answer decides when the word comes back. The time is on each button.</string>
     <string name="setup_done">That’s your first card</string>
-    <string name="setup_done_soon">« %1$s » comes back in a few minutes. Each time you remember it, the wait gets longer.</string>
-    <string name="setup_done_later">« %1$s » comes back in %2$s. Each time you remember it, the wait gets longer.</string>
+    <string name="setup_done_soon">« %1$s » comes back in a few minutes. Each time you remember it, the wait gets longer.</string>
+    <string name="setup_done_later">« %1$s » comes back in %2$s. Each time you remember it, the wait gets longer.</string>
     <string name="setup_pace">How much a day?</string>
     <string name="setup_pace_line">Each word has two cards: first in French, then in English from the next day.</string>
     <string name="setup_remind">Remind me each day</string>
@@ -1945,7 +1945,7 @@
     <string name="search_words">Words</string>
     <string name="search_expressions">Expressions</string>
     <string name="search_pages">Pages</string>
-    <string name="search_number">%1$s is « %2$s » in French.</string>
+    <string name="search_number">%1$s is « %2$s » in French.</string>
     <plurals name="search_all_expressions">
         <item quantity="one">See the %1$s expression</item>
         <item quantity="other">See all %1$s expressions</item>

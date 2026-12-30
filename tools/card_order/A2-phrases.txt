@@ -136,7 +136,6 @@ fr-telephone-portable
 je-reviens-tout-de-suite
 faire-plaisir
 en-bas
-bienvenue-chez-nous
 qc-prendre-une-marche
 meme-pas
 il-n-y-a-pas-de-quoi

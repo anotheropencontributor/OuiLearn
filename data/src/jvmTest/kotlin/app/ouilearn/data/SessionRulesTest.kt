@@ -13,12 +13,15 @@ package app.ouilearn.data
 
 import app.ouilearn.core.deck.Alternative
 import app.ouilearn.core.deck.Deck
+import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.Topic
+import app.ouilearn.core.placement.FirstWords
 import app.ouilearn.core.srs.CardState
+import app.ouilearn.core.srs.Rating
 import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
@@ -608,6 +611,34 @@ class SessionRulesTest {
         assertEquals("after the learner's own", listOf("f9", "user-1", "merci"), fresh(a1.copy(topics = setOf("health"), directions = StudyDirections.FrenchToEnglish)).take(3))
     }
 
+    /** Setup teaches « oui », which is then started. A learner who skipped it has it right after « bonjour ». */
+    @Test
+    fun ouiComesAfterBonjourUnlessSetupTaughtIt() = runBlocking {
+        fun deck(id: String) = DeckParser.parse(SourceAssets().read("deck/$id.json"))
+        DeckInstaller(db).install(deck("core"))
+        DeckInstaller(db).install(deck("frequency"))
+        val a1 = settings.copy(newPerDay = 20, startLevel = Level.A1)
+        val orders = listOf(NewCardOrder.ByLevel, NewCardOrder.ByFrequency)
+        for (region in listOf(Region.France, Region.Quebec)) for (order in orders) {
+            val skipped = fresh(a1.copy(region = region, newCardOrder = order))
+            assertEquals("$region $order", listOf("bonjour", "lx-oui-adv"), skipped.take(2))
+            assertEquals("$region $order", 1, skipped.count { it == "lx-oui-adv" })
+            if (order == NewCardOrder.ByLevel) assertTrue("$region: $skipped", "bienvenue-chez-nous" in skipped)
+        }
+        val usual = fresh(a1)
+        val oneInFive = fresh(a1.withPhraseEvery(5))
+        assertEquals(listOf("bonjour", "lx-oui-adv"), oneInFive.take(2))
+
+        val card = db.cards().forEntry(FirstWords.id(Level.A1)).first { it.direction == Direction.Recognition }
+        repo.grade(card, Rating.Good, a1, durationMs = 1_000, now = noon)
+        for (order in orders) {
+            val after = fresh(a1.copy(newCardOrder = order))
+            assertEquals("$order", "bonjour", after.first())
+            assertTrue("$order", "lx-oui-adv" !in after)
+        }
+        assertEquals("the rest stays as it was", usual.filter { it != "lx-oui-adv" }.take(15), fresh(a1).take(15))
+    }
+
     private val opening = NewCardReader.OPENING_WORDS
 
     /** The opening words far down by frequency, behind thirty others. */
@@ -669,12 +700,12 @@ class SessionRulesTest {
         assertEquals("A2", listOf("g1", "g2", "g3", "g4"), fresh(settings).take(4))
     }
 
-    /** Then every other card is one until card 150, and what is left is shared out over the rest of the level. */
+    /** « Oui » is one of them. Then every other card is one until card 150, and what is left is shared out over the rest of the level. */
     @Test
     fun aBeginnersFirstCardsHaveAnExpressionInEveryTwo() = runBlocking {
         installOpening()
         install("core", phrases("p", Level.A1, 130))
-        val first = fresh(settings.copy(startLevel = Level.A1, newPerDay = 180)).map { it.startsWith("p") }
+        val first = fresh(settings.copy(startLevel = Level.A1, newPerDay = 180)).map { it.startsWith("p") || it == "lx-oui-adv" }
         assertEquals(8 + 71, first.take(150).count { it })
         assertTrue(first.take(8).all { it })
         assertTrue(first.subList(8, 150).chunked(2).all { it.count { p -> p } == 1 })

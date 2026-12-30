@@ -291,7 +291,8 @@ class StudyRepositoryTest {
         )
         val a1 = settings.copy(newPerDay = 20, newCardOrder = NewCardOrder.ByFrequency)
         val first = repo.buildQueue(a1, now = noon).map { it.entryId }
-        assertEquals(opening.take(first.size), first)
+        val dealt = listOf("lx-oui-adv") + (opening - "lx-oui-adv")
+        assertEquals("« oui » is one of the first phrases", dealt.take(first.size), first)
         assertTrue("no level above", repo.buildQueue(a1.copy(startLevel = Level.B1, mixEasierWords = false), now = noon).none { it.entryId in opening })
         assertTrue("nor a learner's own order", repo.buildQueue(a1.copy(newCardOrder = NewCardOrder.Random), now = noon).map { it.entryId } != first)
 

@@ -1191,7 +1191,7 @@
     <string name="setup_look">The theme and the English spelling follow your device. Change them, and the colours, in Settings.</string>
     <string name="setup_level">How much French do you know?</string>
     <string name="setup_level_none">None yet</string>
-    <string name="setup_level_none_summary">A1 · start with bonjour and merci</string>
+    <string name="setup_level_none_summary">A1 · start with oui and bonjour</string>
     <string name="setup_level_basics">The basics</string>
     <string name="setup_level_fluent">I’m fluent</string>
     <string name="setup_level_fluent_summary">C1 and C2 · nuance, literature, idioms</string>

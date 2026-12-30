@@ -16,6 +16,7 @@ mot-je
 mot-et
 ca-va-bien
 deux
+bienvenue-chez-nous
 mot-tu
 excusez-moi
 mot-avec

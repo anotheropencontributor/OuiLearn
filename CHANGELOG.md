@@ -13,7 +13,8 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - Expressions and idioms now come evenly among a level's words, about one new card in four. At the start of A1, every other card is a phrase, a number, or a small word, so « oui », « deux », and « je voudrais » come early. If you had set your own number of expressions, it stays.
 - About 600 words changed level, most of them to an easier one. Everyday ones, such as « obligatoire » and « grignoter », come earlier, and classroom words, such as « conjugaison » and « consigne », come when a French course uses them. Words you've started keep their progress.
 - « J'ai vingt ans », « il fait beau », « numéro de téléphone », « tout droit », and 20 other basic phrases and words come at A1 for everyone. They used to come only with their topic in focus.
-- If you're a beginner and put a topic in focus, « bonjour », « oui », « merci », and seven more words now come in turn with the topic's, in the first days.
+- The word to try in setup is « oui » for a beginner, and your first new cards then start with « bonjour ». If you skip it, « oui » comes right after « bonjour ». « Bienvenue » comes in the first days.
+- If you're a beginner and put a topic in focus, « bonjour », « oui », « merci », and eight more words now come in turn with the topic's, in the first days.
 - If you learn the French of Québec, its everyday words, such as « dépanneur », « magasinage », « tuque », and « laveuse », come sooner: at A2, about one in every six expressions near the start.
 - « Quand » counted as a rare word and came first in **Easier words**. That is corrected, and so are 14 others such as « princesse » and « tee-shirt ». The vocabulary check in setup has some other words as a result.
 - « Salut » and other words with a common partner, such as « bonjour » and « au revoir », come within days. They could wait for weeks.

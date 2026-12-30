@@ -117,7 +117,6 @@ class ExpressionWords(marker: WordMarker, phrases: List<Phrase>) {
             "filer-a-l-anglaise" to mapOf("lx-anglais-noun" to null),
             "a-tort-et-a-travers" to mapOf("lx-travers-noun" to null),
             "qc-parler-a-travers-son-chapeau" to mapOf("lx-travers-noun" to null),
-            "bienvenue-chez-nous" to mapOf("bienvenue-qc" to null),
             "a-part" to mapOf("lx-partir-verb" to "lx-part-noun"),
             "a-partir-du-moment-ou" to mapOf("lx-partir-verb" to null),
             "a-plat" to mapOf("lx-plat-noun" to "lx-plat-adj"),

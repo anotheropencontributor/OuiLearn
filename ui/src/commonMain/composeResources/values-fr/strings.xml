@@ -1188,7 +1188,7 @@
     <string name="setup_look">Le thème et l’orthographe anglaise suivent l’appareil. Changez-les dans les réglages, comme les couleurs.</string>
     <string name="setup_level">Quel est votre niveau de français ?</string>
     <string name="setup_level_none">Je débute</string>
-    <string name="setup_level_none_summary">A1 · commencez par bonjour et merci</string>
+    <string name="setup_level_none_summary">A1 · commencez par oui et bonjour</string>
     <string name="setup_level_basics">Je connais les bases</string>
     <string name="setup_level_fluent">Je parle couramment</string>
     <string name="setup_level_fluent_summary">C1 et C2 · nuances, littérature, expressions</string>

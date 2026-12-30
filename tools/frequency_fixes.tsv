@@ -392,7 +392,7 @@ prime	nom	bonus (in pay); premium (insurance); reward
 bulletin	nom	school report, report card; bulletin; newsletter; (bulletin de vote) ballot, ballot paper
 inscrire	verbe	to enrol, to register; (s'inscrire) to sign up, to enrol; to write down
 hôtesse	nom	hostess; flight attendant (hôtesse de l'air)
-bio	adjectif	organic
+bio	adjectif	organic (food, farming)
 escalier	nom	stairs, staircase
 numérique	adjectif	digital; numerical
 sauvegarder	verbe	to save, to back up (a file); to safeguard, to protect
@@ -442,7 +442,7 @@ sous-titre	nom	subtitle; caption
 régulier	adjectif	regular, steady; lawful, above board
 
 # Topic words: lead with the sense the topic teaches
-entretien	nom	interview; upkeep, maintenance; conversation
+entretien	nom	interview (for a job); upkeep, maintenance; conversation
 bureau	nom	office; desk
 tension	nom	tension; (la tension) blood pressure; voltage
 handicapé	nom	disabled person; (as an adjective) disabled
@@ -965,7 +965,7 @@ inconnu	nom	stranger; (l'inconnu) the unknown; (as an adjective) unknown
 mortel	adjectif	deadly, fatal; mortal; (informal) wicked, awesome
 aveugle	adjectif	blind; blind, unquestioning (of trust or love); (as a noun) blind person
 calme	adjectif	calm; quiet, peaceful; (le calme) calm, quiet, peace
-liquide	nom	liquid; (du liquide, en liquide) cash
+liquide	nom	liquid; (du liquide) cash
 classique	adjectif	classic; classical
 essentiel	adjectif	essential; (l'essentiel) the main thing, the essentials
 restant	nom	rest, remainder
@@ -1540,7 +1540,7 @@ collégien	nom	(France) secondary school pupil (UK), middle school student (US, 
 diplômé	adjectif	qualified; holding a degree, holding a diploma; (as a noun) graduate
 pétillant	adjectif	fizzy, sparkling
 beurrer	verbe	to butter
-congeler	verbe	to freeze
+congeler	verbe	to freeze (food)
 bronzage	nom	tan, suntan; sunbathing
 écolo	nom	environmentalist, green
 rangement	nom	tidying up; storage (space)
@@ -1794,7 +1794,7 @@ ressortir	verbe	to go back out, to come back out; to take back out; to stand out
 veiller	verbe	to stay up, to sit up; to keep watch, (veiller sur) to watch over; (veiller à) to see to, to make sure; (Québec) to spend the evening (with friends)
 rumeur	nom	rumour; murmur, hum (of voices)
 comportement	nom	behaviour, conduct
-soutien	nom	support
+soutien	nom	support (help)
 autant	adverbe	as much, as many; so much, so many; (autant + infinitive) might as well
 scolarité	nom	schooling, education; school years
 décoller	verbe	to take off (of a plane); to unstick, to peel off; (informal) to leave
@@ -5241,7 +5241,7 @@ avarie	nom	damage (to a ship, to cargo)
 beigne	nom	(Québec, un beigne) doughnut; (France, informal, une beigne) slap, clout
 collimateur	nom	(avoir qqn dans le collimateur) to have someone in one's sights; collimator
 lotissement	nom	housing estate (UK), housing development; plot
-rejeton	nom	(informal) kid, offspring; shoot (of a plant)
+rejeton	nom	(informal) kid (child), offspring; shoot (of a plant)
 torpiller	verbe	to torpedo
 coltiner	verbe	to get lumbered with, to have to lug
 concessionnaire	nom	dealer, dealership (for cars); concession holder
@@ -7441,7 +7441,7 @@ houlette	nom	(shepherd's) crook; (sous la houlette de) under the leadership of, 
 incisif	adjectif	incisive, cutting
 lino	nom	lino
 loose	nom	bad luck, loser's lot (c'est la loose: what a drag)
-moutard	nom	kid, brat
+moutard	nom	kid (child), brat
 parité	nom	parity; equal representation (of men and women)
 pelotonner	verbe	(se pelotonner) to curl up, to snuggle up; to wind into a ball
 psychiquement	adverbe	mentally, psychologically
@@ -7941,7 +7941,7 @@ fusain	nom	charcoal (for drawing); charcoal drawing; spindle tree
 gazole	nom	diesel (fuel)
 gracieuseté	nom	(dated) kindness, courtesy; (Québec) free gift (gracieuseté de: courtesy of)
 grisonner	verbe	to go grey
-guibole	nom	leg, pin
+guibole	nom	leg (of a person), pin
 hôtelier	nom	hotelier, hotel keeper
 invendable	adjectif	unsaleable
 jalon	nom	milestone, marker (poser des jalons: to prepare the ground); ranging pole
@@ -8397,7 +8397,7 @@ doux	adverbe	(filer doux) to toe the line
 discipline	nom	discipline; subject (at school), sport
 domestique	nom	servant
 atroce	adjectif	atrocious, dreadful, awful
-juridique	adjectif	legal
+juridique	adjectif	legal (about the law)
 contenu	nom	content, contents
 pourchasser	verbe	to chase, to hunt down
 distinguer	verbe	to distinguish; to make out; (se distinguer) to stand out
@@ -8818,7 +8818,7 @@ fidèle	nom	believer, member of the congregation; loyal follower
 compréhensible	adjectif	understandable, comprehensible
 ras	adjectif	short, close-cropped; (au ras de) level with
 rabaisser	verbe	to belittle, to put down; to lower
-collectionner	verbe	to collect
+collectionner	verbe	to collect (as a hobby)
 nul	nom	loser, useless person
 sonore	adjectif	sound; loud, resounding; echoing
 flanc	nom	side, flank
@@ -9800,7 +9800,7 @@ haïtien	nom	Haitian Creole, Haitian (language)
 disparu	adjectif	missing, vanished; extinct; late, deceased
 douceur	nom	softness, gentleness, tenderness; sweetness; mildness
 évaluer	verbe	to assess, to evaluate
-natation	nom	swimming
+natation	nom	swimming (the sport)
 inhabituel	adjectif	unusual
 cabane	nom	cabin, hut, shack; shed; (France, informal) prison
 apéritif	nom	apéritif, pre-dinner drink
@@ -10847,7 +10847,7 @@ mercenaire	nom	mercenary
 merveilleusement	adverbe	wonderfully, brilliantly, amazingly
 mésentente	nom	disagreement, discord
 mezzanine	nom	mezzanine, raised floor in a room
-mioche	nom	kid, nipper, brat
+mioche	nom	kid (child), nipper, brat
 mitigé	adjectif	mixed, ambivalent (feelings), qualified (success)
 mixage	nom	mixing, audio mixing
 mnémotechnique	adjectif	mnemonic
@@ -11127,7 +11127,7 @@ diarrhée	nom	diarrhoea
 décès	nom	death
 département	nom	department (of a company, a university); département (administrative division of France)
 endroit	nom	place, spot
-ennui	nom	boredom; (des ennuis) trouble, problems, worries
+ennui	nom	boredom; (un ennui, des ennuis) trouble, problem, worry
 entrepôt	nom	warehouse, storehouse
 espionnage	nom	espionage, spying
 estampe	nom	print, engraving
@@ -12044,3 +12044,12 @@ poker	nom	poker (card game)
 round	nom	round (in boxing, of talks)
 bouche	nom	mouth (part of the body)
 haut	nom	top (upper part); top (garment)
+marmot	nom	kid (child), brat
+môme	nom	kid (child), brat; chick, bird (girl)
+gambette	nom	leg (of a person)
+épeler	verbe	to spell (out loud)
+orthographier	verbe	to spell (in writing)
+organique	adjectif	organic (in chemistry, of the organs)
+charpentier	nom	carpenter (for frames and roofs)
+maintenance	nom	maintenance (of machines)
+figurant	nom	extra (in a film); bit player

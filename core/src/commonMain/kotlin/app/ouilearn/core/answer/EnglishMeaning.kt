@@ -80,12 +80,12 @@ class EnglishMeaning private constructor(val word: String, private val sense: Se
         private val OBJECTS = setOf("someone", "somebody", "something", "doing", "do")
         private val ARTICLE = Regex("^an? (?!(?:little|few|lot|bit)$)")
 
-        /** Words of a bracket that don't say which sense is meant: labels, someone and something, the French articles, and small words. */
+        /** Words of a bracket that don't say which sense is meant: labels, someone and something, the French words before a noun, « mon » in "(mon mec) boyfriend", and small words. */
         private val NO_SENSE = setOf(
             "informal", "very", "slang", "coarse", "humorous", "formal", "literary", "old", "dated", "vulgar", "rare", "regional", "historical", "figurative", "uk", "us", "british",
             "american", "canada", "canadian", "france", "québec", "quebec", "especially", "someone", "somebody", "something", "one", "oneself", "eg",
             "etc", "the", "an", "of", "in", "on", "at", "to", "for", "with", "by", "from", "off", "about", "as", "or", "and", "that", "its",
-            "do", "doing", "done", "having", "be", "being", "general", "le", "la", "les", "un", "une", "des", "se",
+            "do", "doing", "done", "having", "be", "being", "general", "le", "la", "les", "un", "une", "des", "se", "du", "mon", "ma",
         )
     }
 }

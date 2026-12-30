@@ -2085,6 +2085,9 @@
     {
      "term": "nuit"
     }
+   ],
+   "accept": [
+    "light"
    ]
   },
   {
@@ -22527,6 +22530,7 @@
     }
    ],
    "accept": [
+    "errand",
     "racing"
    ]
   },
@@ -25304,7 +25308,7 @@
    "term": "ennui",
    "en": [
     "boredom",
-    "(des ennuis) trouble, problems, worries"
+    "(un ennui, des ennuis) trouble, problem, worry"
    ],
    "pos": "nom",
    "rank": 822,
@@ -48787,7 +48791,7 @@
    "place": 317,
    "term": "soutien",
    "en": [
-    "support"
+    "support (help)"
    ],
    "pos": "nom",
    "rank": 1650,
@@ -53672,7 +53676,7 @@
    "place": 38,
    "term": "entretien",
    "en": [
-    "interview",
+    "interview (for a job)",
     "upkeep, maintenance",
     "conversation"
    ],
@@ -61262,7 +61266,7 @@
    "term": "liquide",
    "en": [
     "liquid",
-    "(du liquide, en liquide) cash"
+    "(du liquide) cash"
    ],
    "pos": "nom",
    "rank": 2112,
@@ -83899,7 +83903,7 @@
    "place": 2474,
    "term": "môme",
    "en": [
-    "kid, brat",
+    "kid (child), brat",
     "chick, bird (girl)"
    ],
    "pos": "nom",
@@ -106397,7 +106401,7 @@
    "place": 133,
    "term": "juridique",
    "en": [
-    "legal"
+    "legal (about the law)"
    ],
    "pos": "adjectif",
    "rank": 3805,
@@ -122608,7 +122612,7 @@
    "place": 236,
    "term": "bio",
    "en": [
-    "organic"
+    "organic (food, farming)"
    ],
    "pos": "adjectif",
    "rank": 4426,
@@ -148168,7 +148172,7 @@
    "place": 1802,
    "term": "collectionner",
    "en": [
-    "to collect"
+    "to collect (as a hobby)"
    ],
    "pos": "verbe",
    "rank": 5421,
@@ -150119,7 +150123,7 @@
    "place": 92,
    "term": "épeler",
    "en": [
-    "to spell"
+    "to spell (out loud)"
    ],
    "pos": "verbe",
    "rank": 5496,
@@ -153144,7 +153148,7 @@
    "place": 190,
    "term": "organique",
    "en": [
-    "organic"
+    "organic (in chemistry, of the organs)"
    ],
    "pos": "adjectif",
    "rank": 5615,
@@ -161190,7 +161194,7 @@
    "place": 358,
    "term": "maintenance",
    "en": [
-    "maintenance"
+    "maintenance (of machines)"
    ],
    "pos": "nom",
    "rank": 5922,
@@ -162953,7 +162957,7 @@
    "place": 1773,
    "term": "congeler",
    "en": [
-    "to freeze"
+    "to freeze (food)"
    ],
    "pos": "verbe",
    "rank": 5991,
@@ -177531,7 +177535,7 @@
    "place": 1019,
    "term": "natation",
    "en": [
-    "swimming"
+    "swimming (the sport)"
    ],
    "pos": "nom",
    "rank": 6558,
@@ -223003,7 +223007,7 @@
    "place": 2559,
    "term": "charpentier",
    "en": [
-    "carpenter"
+    "carpenter (for frames and roofs)"
    ],
    "pos": "nom",
    "rank": 8315,
@@ -227313,7 +227317,7 @@
    "place": 2166,
    "term": "figurant",
    "en": [
-    "extra",
+    "extra (in a film)",
     "bit player"
    ],
    "pos": "nom",
@@ -294273,7 +294277,7 @@
    "place": 4470,
    "term": "mioche",
    "en": [
-    "kid, nipper, brat"
+    "kid (child), nipper, brat"
    ],
    "pos": "nom",
    "rank": 11223,
@@ -323044,7 +323048,7 @@
    "place": 428,
    "term": "rejeton",
    "en": [
-    "(informal) kid, offspring",
+    "(informal) kid (child), offspring",
     "shoot (of a plant)"
    ],
    "pos": "nom",
@@ -385295,7 +385299,7 @@
    "place": 2595,
    "term": "marmot",
    "en": [
-    "kid, brat"
+    "kid (child), brat"
    ],
    "pos": "nom",
    "rank": 14878,
@@ -420909,7 +420913,7 @@
    "place": 617,
    "term": "orthographier",
    "en": [
-    "to spell"
+    "to spell (in writing)"
    ],
    "pos": "verbe",
    "rank": 16336,
@@ -436254,7 +436258,7 @@
    "place": 4501,
    "term": "gambette",
    "en": [
-    "leg"
+    "leg (of a person)"
    ],
    "pos": "nom",
    "rank": 16957,
@@ -485469,7 +485473,7 @@
    "place": 6431,
    "term": "moutard",
    "en": [
-    "kid, brat"
+    "kid (child), brat"
    ],
    "pos": "nom",
    "rank": 18994,
@@ -515753,7 +515757,7 @@
    "place": 7624,
    "term": "guibole",
    "en": [
-    "leg, pin"
+    "leg (of a person), pin"
    ],
    "pos": "nom",
    "rank": 20265,

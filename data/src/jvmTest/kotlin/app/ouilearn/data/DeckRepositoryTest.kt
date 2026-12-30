@@ -268,7 +268,8 @@ class DeckRepositoryTest {
         val deck = DeckParser.parse(SourceAssets().read("deck/frequency.json"))
         val ids = listOf(
             "lx-billetterie-noun", "lx-guichet-noun", "lx-etoile-noun", "lx-star-noun", "lx-homme-noun",
-            "lx-soudain-adv", "lx-subitement-adv", "lx-brusquement-adv",
+            "lx-soudain-adv", "lx-subitement-adv", "lx-brusquement-adv", "lx-chercher-verb", "lx-rechercher-verb",
+            "lx-mec-noun", "lx-amoureux-noun", "lx-gamin-noun", "lx-mioche-noun", "lx-chevreau-noun",
         )
         val cards = deck.entries.filter { it.id in ids }.associateBy { it.id }
         assertEquals(ids.toSet(), cards.keys)
@@ -287,6 +288,13 @@ class DeckRepositoryTest {
             // Two words that say the same in any sentence are both right.
             assertEquals(Verdict.Alternative, check("subitement", "lx-soudain-adv"))
             assertEquals(Verdict.Close, check("brusquement", "lx-soudain-adv"))
+            // « Rechercher » is only one way to look for something.
+            assertEquals(Verdict.Close, check("rechercher", "lx-chercher-verb"))
+            assertEquals(Verdict.SameEnglish, check("chercher", "lx-rechercher-verb"))
+            // The bracket that names « mon mec » or says which kid is meant keeps the other words for it right.
+            assertEquals(Verdict.SameEnglish, check("un amoureux", "lx-mec-noun"))
+            assertEquals(Verdict.SameEnglish, check("un mioche", "lx-gamin-noun"))
+            assertEquals(Verdict.Wrong, check("un chevreau", "lx-gamin-noun"))
             // The prompt says which star it means, and keeps the word itself back.
             assertEquals("star (in the sky)", CardPrompt.meanings(cards.getValue("lx-etoile-noun"), 2).first())
             assertEquals(listOf("man", "(l'…) mankind"), CardPrompt.meanings(cards.getValue("lx-homme-noun"), 2))

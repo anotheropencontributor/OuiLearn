@@ -8,7 +8,8 @@ Ce guide existe aussi [en anglais](INSTALL.md).
 
 | Votre appareil | À installer |
 | --- | --- |
-| Téléphone ou tablette Android (Android 8.0 ou plus récent) | `OuiLearn-Android-vX.Y.Z.apk` (voir [Android](#android)) |
+| Téléphone ou tablette Android (Android 8.0 ou plus récent) | [Google Play](https://play.google.com/store/apps/details?id=io.github.anotheropencontributor.ouilearn), recommandé, car il met OuiLearn à jour automatiquement (voir [Depuis Google Play](#depuis-google-play)) |
+| Android, sans Google Play | `OuiLearn-Android-vX.Y.Z.apk` (voir [Depuis le fichier .apk](#depuis-le-fichier-apk)) |
 | Windows 10 ou 11 | Le [Microsoft Store](https://apps.microsoft.com/detail/9NLR0GPDM2P5), recommandé, car il met OuiLearn à jour automatiquement (voir [Depuis le Microsoft Store](#depuis-le-microsoft-store)) |
 | Windows 10 ou 11, sans le Microsoft Store | `OuiLearn-Windows-vX.Y.Z.msi` pour l’installer, ou un `.zip` portable pour l’utiliser sans installation (voir [Depuis le fichier téléchargé](#depuis-le-fichier-téléchargé) et [Les versions portables](#les-versions-portables)) |
 | Mac avec puce Apple (M1 ou plus récent) et macOS 11 ou plus récent | `OuiLearn-macOS-vX.Y.Z-arm64.dmg` (voir [macOS](#macos)) |
@@ -27,7 +28,7 @@ Les Mac à processeur Intel ne sont pas pris en charge.
 
 ## Pourquoi votre système vous avertit
 
-Windows et macOS préviennent avant d’ouvrir une application qui n’est pas signée avec un certificat de Microsoft ou d’Apple. Ces certificats sont payants chaque année, et OuiLearn n’en a pas. Sans certificat, le système ne peut pas savoir qui a fait l’application et vous demande de confirmer. L’avertissement ne signifie pas que le fichier pose problème. La copie du Microsoft Store est signée par Microsoft, et Windows l’installe donc sans avertissement. Android demande une seule fois l’autorisation d’installer des applications venues d’ailleurs que d’une boutique, et Flatpak comme les paquets Linux s’installent sans avertissement.
+Windows et macOS préviennent avant d’ouvrir une application qui n’est pas signée avec un certificat de Microsoft ou d’Apple. Ces certificats sont payants chaque année, et OuiLearn n’en a pas. Sans certificat, le système ne peut pas savoir qui a fait l’application et vous demande de confirmer. L’avertissement ne signifie pas que le fichier pose problème. La copie du Microsoft Store est signée par Microsoft, et Windows l’installe donc sans avertissement. Android demande une seule fois l’autorisation d’installer des applications venues d’ailleurs que d’une boutique, donc pas pour la copie de Google Play, et Flatpak comme les paquets Linux s’installent sans avertissement.
 
 Chaque fichier est construit à partir du code source public par GitHub Actions, dans le [workflow de publication](../.github/workflows/release.yml), sans aucune retouche à la main. OuiLearn n’a pas d’accès à Internet, pas de publicité et aucun pistage ([politique de confidentialité](../PRIVACY.md), en anglais).
 
@@ -35,22 +36,32 @@ La rubrique [Vérifier le téléchargement](#vérifier-le-téléchargement-facul
 
 ## Android
 
+### Depuis Google Play
+
+Ouvrez [OuiLearn sur Google Play](https://play.google.com/store/apps/details?id=io.github.anotheropencontributor.ouilearn) sur le téléphone et touchez **Installer**. Une nouvelle version peut arriver sur Google Play un peu plus tard que sur la page des versions.
+
+### Depuis le fichier .apk
+
 1. Sur le téléphone, ouvrez la page de la version et touchez le fichier `.apk` sous **Assets** pour le télécharger.
 2. Ouvrez le fichier téléchargé, depuis le message de téléchargement du navigateur ou depuis l’application Fichiers.
 3. La première fois, Android indique que le navigateur ou l’application Fichiers n’a pas le droit d’installer des applications inconnues. Touchez **Paramètres**, activez **Autoriser cette source**, puis revenez en arrière.
 4. Touchez **Installer**. Si Google Play Protect propose d’analyser l’application, vous pouvez accepter.
 
-OuiLearn s’ouvre alors sur la configuration, qui vous demande votre langue et votre niveau, vous apprend un premier mot, puis vous demande combien étudier chaque jour. Pour reprendre votre progression d’un autre appareil, choisissez **J’ai une sauvegarde** sur la première page ([Transférer votre progression](#transférer-votre-progression)).
-
-<img src="images/install/android-first-run.png" width="300" alt="Premier écran de OuiLearn sur un téléphone : Bienvenue, avec la langue de l’interface, le français à apprendre et le bouton Continuer">
-
 Pour retirer cette autorisation au navigateur ou à l’application Fichiers, désactivez-la dans **Paramètres**, **Applis**, **Accès spéciaux des applis**, **Installation d’applis inconnues** ([aide de Google](https://support.google.com/pixelphone/answer/7391672?hl=fr)). Les noms des menus varient un peu selon le fabricant du téléphone.
 
 Google prévoit d’exiger que les applications installées hors d’une boutique viennent d’un développeur enregistré, d’abord dans quelques pays, puis partout à partir de 2027 ([FAQ de Google](https://developer.android.com/developer-verification/guides/faq), en anglais). Si votre téléphone indique que OuiLearn vient d’un développeur non validé, l’[aide de Google](https://support.google.com/android/answer/17588095?hl=fr) décrit le réglage, à faire une seule fois, qui l’autorise.
 
+### Le premier lancement
+
+OuiLearn s’ouvre sur la configuration, qui vous demande votre langue et votre niveau, vous apprend un premier mot, puis vous demande combien étudier chaque jour. Pour reprendre votre progression d’un autre appareil, choisissez **J’ai une sauvegarde** sur la première page ([Transférer votre progression](#transférer-votre-progression)).
+
+<img src="images/install/android-first-run.png" width="300" alt="Premier écran de OuiLearn sur un téléphone : Bienvenue, avec la langue de l’interface, le français à apprendre et le bouton Continuer">
+
 ### Mettre à jour
 
-Téléchargez le nouveau fichier `.apk` et installez-le de la même façon. Il remplace l’application et garde votre progression. Android n’installe une mise à jour que si elle est signée avec la même clé que l’application déjà installée ; une copie de OuiLearn venue d’ailleurs peut donc refuser de se mettre à jour. Dans ce cas, [exportez une sauvegarde](#transférer-votre-progression), désinstallez, installez la nouvelle copie et restaurez la sauvegarde.
+Google Play met sa copie à jour automatiquement, sauf si vous avez désactivé cette option.
+
+Pour une copie installée depuis le fichier `.apk`, téléchargez le nouveau et installez-le de la même façon. Il remplace l’application et garde votre progression. Android n’installe une mise à jour que si elle est signée avec la même clé que l’application déjà installée ; une copie de OuiLearn venue d’ailleurs peut donc refuser de se mettre à jour. Dans ce cas, [exportez une sauvegarde](#transférer-votre-progression), désinstallez, installez la nouvelle copie et restaurez la sauvegarde.
 
 ### Où se trouve votre progression
 

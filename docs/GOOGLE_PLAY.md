@@ -1,6 +1,6 @@
 # Google Play
 
-What Google Play asks for, where each item is, and what the app answers on Play's forms.
+What Google Play asks for, where each item is, and what the app answers on Play's forms. OuiLearn's page there is [play.google.com/store/apps/details?id=io.github.anotheropencontributor.ouilearn](https://play.google.com/store/apps/details?id=io.github.anotheropencontributor.ouilearn).
 
 ## What Play asks for
 

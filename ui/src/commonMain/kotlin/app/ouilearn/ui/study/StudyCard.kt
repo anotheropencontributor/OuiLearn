@@ -844,8 +844,12 @@ internal fun RatingBar(state: StudyUiState, onRate: (Rating) -> Unit) {
         val width = maxWidth
         fun room(inARow: Int): Dp =
             (width - RATING_GAP * (inARow - 1)) / inARow - padding.calculateStartPadding(direction) - padding.calculateEndPadding(direction) - 1.dp
-        val inARow = if (labelsFit(labels, room(labels.size), style)) labels.size else 2
+        val small = MaterialTheme.typography.labelSmall
+        val intervals = if (state.settings.showIntervals) state.intervals.mapValues { formatInterval(it.value) } else emptyMap()
+        val shown = intervals.values.toList()
+        val inARow = if (labelsFit(labels, room(labels.size), style) && labelsFit(shown, room(labels.size), small)) labels.size else 2
         val labelSize = sharedLabelSize(labels, room(inARow), style)
+        val intervalSize = sharedLabelSize(shown, room(inARow), small)
         Column(verticalArrangement = Arrangement.spacedBy(RATING_GAP)) {
             Rating.entries.chunked(inARow).forEach { row ->
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(RATING_GAP)) {
@@ -876,15 +880,7 @@ internal fun RatingBar(state: StudyUiState, onRate: (Rating) -> Unit) {
                                 },
                             ) {
                                 Text(labels[rating.ordinal], fontSize = labelSize, maxLines = 1)
-                                if (state.settings.showIntervals) {
-                                    state.intervals[rating]?.let {
-                                        Text(
-                                            formatInterval(it),
-                                            style = MaterialTheme.typography.labelSmall,
-                                            color = Color.Unspecified,
-                                        )
-                                    }
-                                }
+                                intervals[rating]?.let { Text(it, style = small, fontSize = intervalSize, maxLines = 1, color = Color.Unspecified) }
                             }
                         }
                     }

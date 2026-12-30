@@ -329,6 +329,7 @@ fun TutorialDialog(
                             state = scroll,
                             fadeColor = MaterialTheme.colorScheme.surfaceContainerHigh,
                             modifier = Modifier.fillMaxWidth().heightIn(min = 110.dp, max = textMax),
+                            endsBare = true,
                         ) {
                             Column(
                                 Modifier

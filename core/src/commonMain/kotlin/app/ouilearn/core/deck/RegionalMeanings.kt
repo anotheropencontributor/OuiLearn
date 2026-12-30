@@ -18,9 +18,11 @@ package app.ouilearn.core.deck
 object RegionalMeanings {
     private val LEADING = Regex("^\\(([^)]*)\\)")
 
+    private fun labels(meaning: String): List<String> = LEADING.find(meaning)?.groupValues?.get(1)?.split(',')?.map { it.trim() }.orEmpty()
+
     /** The one region that [meaning] is marked for: "(Québec, informal) to lock". */
     fun regionOf(meaning: String): Region {
-        val labels = LEADING.find(meaning)?.groupValues?.get(1)?.split(',')?.map { it.trim() } ?: return Region.All
+        val labels = labels(meaning)
         return when {
             "Québec" in labels == "France" in labels -> Region.All
             "Québec" in labels -> Region.Quebec
@@ -33,13 +35,18 @@ object RegionalMeanings {
         region != Region.All && regionOf(meaning).let { it != Region.All && it != region }
 
     /**
-     * [meanings] for a learner of [region]. The deck's first one stays first unless it is the other region's:
-     * « chaud » is warm before it is drunk. The meanings of the learner's region come next, so that a
-     * question that shows two always has one of them, then the shared ones, and the other region's last.
+     * [meanings] for a learner of [region]. The other region's come last, and the deck's first one stays first unless
+     * it is one of those: « chaud » is warm before it is drunk. In Québec, its own meanings come next, so that a
+     * question that shows two always has one of them: the deck often has them last. France's stand where they matter
+     * already, and moved up, « buffet » would ask for "belly" and no longer for the food.
+     *
+     * An offensive meaning never becomes the first: « esquimau » stays France's ice cream.
      */
     fun ordered(meanings: List<String>, region: Region): List<String> {
-        if (region == Region.All || meanings.size < 2 || meanings.all { regionOf(it) == Region.All }) return meanings
+        if (region == Region.All || meanings.size < 2) return meanings
         val (other, usable) = meanings.partition { isOther(it, region) }
+        if (usable.isEmpty() || isOther(meanings.first(), region) && "offensive" in labels(usable.first())) return meanings
+        if (region == Region.France) return usable + other
         val (own, shared) = usable.drop(1).partition { regionOf(it) == region }
         return usable.take(1) + own + shared + other
     }

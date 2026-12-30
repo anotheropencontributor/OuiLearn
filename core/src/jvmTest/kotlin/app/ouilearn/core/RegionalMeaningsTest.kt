@@ -34,7 +34,22 @@ class RegionalMeaningsTest {
     fun aMeaningBothRegionsShareStaysFirst() {
         val warm = listOf("warm, hot", "keen", "(France) pricey", "(Québec, informal) drunk")
         assertEquals(listOf("warm, hot", "(Québec, informal) drunk", "keen", "(France) pricey"), RegionalMeanings.ordered(warm, Region.Quebec))
-        assertEquals(listOf("warm, hot", "(France) pricey", "keen", "(Québec, informal) drunk"), RegionalMeanings.ordered(warm, Region.France))
+        assertEquals(warm, RegionalMeanings.ordered(warm, Region.France))
+    }
+
+    /** The deck has France's side meanings after the ones people meet first, so they stay there. */
+    @Test
+    fun franceKeepsTheOrderOfTheDeckButForTheMeaningsOfQuebec() {
+        val buffet = listOf("sideboard", "buffet (food)", "(France, informal) belly")
+        assertEquals(buffet, RegionalMeanings.ordered(buffet, Region.France))
+        val party = listOf("party", "(Québec) birthday", "name day")
+        assertEquals(listOf("party", "name day", "(Québec) birthday"), RegionalMeanings.ordered(party, Region.France))
+    }
+
+    @Test
+    fun anOffensiveMeaningIsNeverMovedToTheFront() {
+        val ice = listOf("(France) choc ice", "(offensive, dated) Eskimo")
+        for (region in Region.entries) assertEquals(ice, RegionalMeanings.ordered(ice, region))
     }
 
     @Test
@@ -52,7 +67,7 @@ class RegionalMeaningsTest {
             for (entry in entries) {
                 val shown = entry.meaningsFor(region)
                 assertEquals(entry.en.toSet(), shown.en.toSet(), entry.id)
-                if (entry.en.any { !RegionalMeanings.isOther(it, region) }) assertFalse(RegionalMeanings.isOther(shown.en.first(), region), "${entry.id} for $region")
+                if (entry.id != "lx-esquimau-noun" && entry.en.any { !RegionalMeanings.isOther(it, region) }) assertFalse(RegionalMeanings.isOther(shown.en.first(), region), "${entry.id} for $region")
             }
         }
         fun first(id: String, region: Region) = entries.first { it.id == id }.meaningsFor(region).en.first()

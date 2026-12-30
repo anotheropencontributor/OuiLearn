@@ -394,6 +394,23 @@ class PracticeRoundsTest : RoundTests() {
         }
     }
 
+    @Test
+    fun aRoundFromALessonStartsWithoutTheTrainersFirstPage() {
+        val phrases = runBlocking { container.content.lessons().lessons }.map { it.practice.phrases(PhraseKind.Expressions).toSet() }.first { it.size > 3 }
+        play({ PhraseScreen(PhraseKind.Expressions, onBack = {}, focus = phrases) }) {
+            waitUntil(timeoutMillis = 30_000) {
+                assertFalse(shows("Change"), "${texts()}")
+                shows("1 of 10")
+            }
+            // Nor does it show before a round that Android put away with the app.
+            leaveAndComeBack(closed = true)
+            waitUntil(timeoutMillis = 30_000) {
+                assertFalse(shows("Change"), "${texts()}")
+                shows("1 of 10")
+            }
+        }
+    }
+
     /** Le or la asks for the learner's own nouns too, and a report is a public issue. */
     @Test
     fun aQuestionOnACardOfOnesOwnHasNoReport() {

@@ -103,6 +103,7 @@ import app.ouilearn.ui.components.RoundOverview
 import app.ouilearn.ui.components.RoundPlace
 import app.ouilearn.ui.components.SetupPage
 import app.ouilearn.ui.components.SetupTitle
+import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.TrainerCard
 import app.ouilearn.ui.components.TrainerChoice
@@ -330,6 +331,13 @@ class PhraseViewModel(
     private var plan: RoundPlan? = null
     /** A round Android put away with the app, until the phrases it asks about are loaded. */
     private var kept: List<String>? = null
+        set(value) {
+            field = value
+            _comingBack.value = value != null
+        }
+    private val _comingBack = MutableStateFlow(false)
+    /** Whether such a round is still to come back. */
+    val comingBack: StateFlow<Boolean> = _comingBack.asStateFlow()
     private var questions: List<PhraseQuestion> = emptyList()
     private val _round = MutableStateFlow(Round(0))
     /** Where the learner is in the round. */
@@ -606,6 +614,9 @@ fun PhraseScreen(
             vm.startFocused(focus)
         }
     }
+    // The page stays empty until a round that starts by itself is there: its first page would only flash by.
+    val comingBack by vm.comingBack.collectAsStateWithLifecycle()
+    val starting = !started && (comingBack || focus.isNotEmpty() && !focusUsed)
 
     val leave = {
         when {
@@ -622,7 +633,7 @@ fun PhraseScreen(
         changing = true
     }
 
-    TrainerColumn(starts = !started && !changing) {
+    TrainerColumn(starts = !started && !changing && !starting) {
         PageScaffold(
             topBar = {
                 if (started) {
@@ -648,6 +659,7 @@ fun PhraseScreen(
             },
         ) { padding ->
             val s = settings ?: return@PageScaffold
+            if (starting) return@PageScaffold StillReading(padding)
             if (!started && !changing) {
                 Start(vm, kind, padding, s, onChange = { changing = true }, open)
                 return@PageScaffold

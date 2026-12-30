@@ -216,7 +216,7 @@ Look here first for a point of grammar in the outline. Each line has the point, 
 
 ## Topics, for `topic`
 
-- `people` | Introducing yourself and others | Names, age, nationality, family, looks, and personality.
+- `people` | Introducing yourself and others | Names, age, family, looks, and personality.
 - `countries` | Countries and nationalities | Countries, continents, nationalities, and « en », « au », or « aux ».
 - `daily` | Daily life and routine | The time of day, the week, getting up, chores, and habits.
 - `dates` | Dates, numbers, and measures | Months, years, counting, amounts, weights, and sizes.

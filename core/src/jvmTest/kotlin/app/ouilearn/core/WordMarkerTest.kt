@@ -1175,6 +1175,7 @@ class WordMarkerTest {
             "Il a traversé l'équateur." to "équateur=lx-equateur-noun",
             "Ma cousine habite à Cuba." to "Cuba=cuba",
             "Ma cousine habite à la Dominique." to "Dominique=dominique",
+            "Ma cousine habite en Dominique." to "Dominique=dominique",
             "Dominique arrive demain." to "Dominique=null",
             "Ma cousine habite à l'île Maurice." to "Maurice=maurice",
             "Je l'ai dit à Maurice." to "Maurice=null",

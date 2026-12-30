@@ -411,7 +411,7 @@ Code: `ui/components/Links.kt`.
 | From | It leads to |
 | --- | --- |
 | A lesson | Its situations, mistakes, and families of expressions and constructions (`tools/lessons/related.py`), and its grammar point |
-| A common mistake | Its grammar points (`GrammarPoints.forMistake`) |
+| A common mistake | Its grammar points (`GrammarPoints.forMistake`), its topics (`Practice.topics`), and those of its words that no such topic has |
 | A text | Its lessons and topics, and up to three of the grammar points that quote it |
 | A word | Its topics, the common mistakes about it, and every lesson and text that uses it |
 | A topic | Its lessons, common mistakes, and texts |

@@ -57,6 +57,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.ouilearn.core.deck.Topic
 import app.ouilearn.core.lessons.GrammarPoint
 import app.ouilearn.core.lessons.Lesson
 import app.ouilearn.core.lessons.Practice
@@ -282,8 +283,10 @@ private fun MistakePage(id: String, beside: Boolean, onBack: () -> Unit, onPract
     val container = appContainer()
     val lessons by produceState(emptyList<Lesson>(), id) { value = container.content.lessons().lessons.filter { id in it.mistakes } }
     val points by produceState(emptyList<GrammarPoint>(), id) { value = container.content.grammarPoints().forMistake(id) }
-    val words by produceState(emptyList<AppLink>(), m) {
-        val cards = m?.words.orEmpty()
+    val topics by produceState<List<Topic>?>(null, m) { value = container.content.topics().filter { it.id in m?.practice?.topics.orEmpty() } }
+    val words by produceState(emptyList<AppLink>(), m, topics) {
+        // The countries are too many to list here, and their topic has them all.
+        val cards = m?.words.orEmpty() - (topics ?: return@produceState).flatMap { it.entries }.toSet()
         val entries = container.deck.getAll(cards)
         value = cards.mapNotNull { entries[it] }.map { AppLink(LinkKind.Word, it.id, it.shownTerm()) }.distinctBy { it.label } +
             m?.grammarWords.orEmpty().map { AppLink(LinkKind.GrammarWord, it, it) }
@@ -328,14 +331,14 @@ private fun MistakePage(id: String, beside: Boolean, onBack: () -> Unit, onPract
                     }
                     if (!overviewShown(beside)) {
                         Spacer(Modifier.height(4.dp))
-                        MistakeNext(m, points, lessons, words, french, onPractise, onOpenLesson, onOpenLink, Modifier.padding(top = 8.dp))
+                        MistakeNext(m, points, lessons, topics.orEmpty(), words, french, onPractise, onOpenLesson, onOpenLink, Modifier.padding(top = 8.dp))
                     }
                     NotesOnPage(NotePage(NoteLinkKind.Mistake, id), onOpenNote, Modifier.padding(top = 8.dp))
                     Spacer(Modifier.height(24.dp))
                 }
             }
             // Beside the mistake on a wide page: its drill and where it is taught and practised.
-            Overview(beside, readFirst = false) { MistakeNext(m, points, lessons, words, french, onPractise, onOpenLesson, onOpenLink) }
+            Overview(beside, readFirst = false) { MistakeNext(m, points, lessons, topics.orEmpty(), words, french, onPractise, onOpenLesson, onOpenLink) }
         }
     }
 }
@@ -346,6 +349,7 @@ private fun MistakeNext(
     m: Mistake,
     points: List<GrammarPoint>,
     lessons: List<Lesson>,
+    topics: List<Topic>,
     words: List<AppLink>,
     french: Boolean,
     onPractise: (String) -> Unit,
@@ -359,7 +363,7 @@ private fun MistakeNext(
     RelatedLinks(stringResource(Res.string.grammar_title), points.map { AppLink(LinkKind.Grammar, it.id, it.title(french)) }, onOpenLink, links)
     RelatedLinks(stringResource(Res.string.links_lessons), lessons.map { AppLink(LinkKind.Lesson, it.id, it.title(french)) }, { onOpenLesson(it.id) }, links)
     if (m.practice != Practice()) {
-        RelatedLinks(stringResource(Res.string.links_practise), practiceLinks(m.practice), onOpenLink, links)
+        RelatedLinks(stringResource(Res.string.links_practise), topics.map { AppLink(LinkKind.Topic, it.id, it.title(french)) } + practiceLinks(m.practice), onOpenLink, links)
     }
     RelatedLinks(stringResource(Res.string.mistakes_words), words, onOpenLink, links)
 }

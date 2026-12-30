@@ -49,6 +49,7 @@ import app.ouilearn.ui.entry.EntryScreen
 import app.ouilearn.ui.grammar.GrammarPointScreen
 import app.ouilearn.ui.grammar.PointPracticeScreen
 import app.ouilearn.ui.linkOpener
+import app.ouilearn.ui.mistakes.MistakeScreen
 import app.ouilearn.ui.study.StudyScreen
 import app.ouilearn.ui.topics.TopicScreen
 import kotlin.test.Test
@@ -314,6 +315,16 @@ class RelatedPagesTest : RoundTests() {
         waitForIdle()
         press("En France, au Canada, à Paris")
         assertEquals(LinkKind.Mistake to "places", opened.single().let { it.kind to it.id })
+    }
+
+    /** The mistake is about two hundred countries, so its page names their topic and lists none of them. */
+    @Test
+    fun theMistakeOnPrepositionsLeadsToTheCountries() = play({ MistakeScreen("places", onBack = {}, onPractise = {}, onOpenLink = { opened += it }) }) {
+        waitFor("Countries and nationalities")
+        assertFalse(texts().any { it == "Allemagne" || it == "Zimbabwe" })
+        onAllNodesWithText("Countries and nationalities").onFirst().performScrollTo()
+        press("Countries and nationalities")
+        assertEquals(LinkKind.Topic to "countries", opened.single().let { it.kind to it.id })
     }
 
     /** A whole round leaves the lessons' scores and everything a backup keeps of practice as they were. */

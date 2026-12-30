@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 70,
+ "version": 71,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -103404,12 +103404,12 @@
    "term": "lesothien",
    "pos": "adjectif",
    "en": [
-    "Basotho, from Lesotho"
+    "from Lesotho, Basotho"
    ],
    "examples": [
     {
      "fr": "Ma cousine est lesothienne.",
-     "en": "My cousin is Basotho."
+     "en": "My cousin is from Lesotho."
     }
    ],
    "unlisted": true,
@@ -103493,12 +103493,12 @@
    "term": "liechtensteinois",
    "pos": "adjectif",
    "en": [
-    "Liechtenstein, from Liechtenstein"
+    "from Liechtenstein, Liechtenstein"
    ],
    "examples": [
     {
      "fr": "Ma cousine est liechtensteinoise.",
-     "en": "My cousin is Liechtenstein."
+     "en": "My cousin is from Liechtenstein."
     }
    ],
    "unlisted": true,
@@ -104628,7 +104628,7 @@
      "en": "My cousin lives in Trinidad and Tobago."
     }
    ],
-   "notes": "« À Trinité-et-Tobago » is both in and to Trinidad and Tobago. This name has no article. The adjective is « trinidadien ».",
+   "notes": "« À Trinité-et-Tobago » is both in and to Trinidad and Tobago. This name has no article. The adjective is « trinidadien ». « À la Trinité-et-Tobago » is said too.",
    "accept": [
     "Trinidad"
    ]

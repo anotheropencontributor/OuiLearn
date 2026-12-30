@@ -53,9 +53,9 @@ TOPICS = [
     {
         "id": "people",
         "title": "Introducing yourself and others",
-        "summary": "Names, age, nationality, family, looks, and personality.",
+        "summary": "Names, age, family, looks, and personality.",
         "title_fr": "Se présenter et présenter quelqu’un",
-        "summary_fr": "Nom, âge, nationalité, famille, physique et caractère.",
+        "summary_fr": "Nom, âge, famille, physique et caractère.",
         "words": """nom prénom âge:nom adresse anniversaire naissance célibataire:adjectif marié:adjectif veuf naître
             homme femme garçon fille bébé enfant adolescent ado adulte personne:nom gens voisin
             grand:adjectif petit:adjectif mince gros:adjectif maigre beau:adjectif joli laid jeune:adjectif vieux:adjectif âgé blond:adjectif brun roux:adjectif chauve:adjectif barbe moustache cheveu œil

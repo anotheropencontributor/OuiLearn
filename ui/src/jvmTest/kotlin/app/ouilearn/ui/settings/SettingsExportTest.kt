@@ -268,7 +268,8 @@ class SettingsExportTest {
             // The sheet can stay open for long, and nothing else has to wait for it.
             withTimeout(30_000) { vm.busy.first { !it } }
             place.complete(how)
-            delay(100)
+            // One that was cancelled says nothing, now or a moment later.
+            if (message == null) delay(100) else withTimeout(30_000) { vm.message.first { it != null } }
             assertEquals(message, vm.message.value)
             vm.messageShown()
         }

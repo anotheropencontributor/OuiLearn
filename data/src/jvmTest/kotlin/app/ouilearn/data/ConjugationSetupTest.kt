@@ -20,39 +20,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ConjugationSetupTest {
-    private class MemoryStore : KeyValueStore {
-        val values = HashMap<String, Any>()
-
-        override fun string(key: String) = values[key] as String?
-
-        override fun boolean(key: String, default: Boolean) = values[key] as Boolean? ?: default
-
-        @Suppress("UNCHECKED_CAST")
-        override fun stringSet(key: String) = values[key] as Set<String>?
-
-        override fun edit(change: KeyValueStore.Editor.() -> Unit) {
-            object : KeyValueStore.Editor {
-                override fun putString(key: String, value: String?) {
-                    if (value == null) values.remove(key) else values[key] = value
-                }
-
-                override fun putBoolean(key: String, value: Boolean) {
-                    values[key] = value
-                }
-
-                override fun putStringSet(key: String, value: Set<String>) {
-                    values[key] = value
-                }
-
-                override fun remove(key: String) {
-                    values.remove(key)
-                }
-
-                override fun clear() = values.clear()
-            }.change()
-        }
-    }
-
     @Test
     fun commonVerbsFollowTheLevelUntilChosen() {
         val store = MemoryStore()

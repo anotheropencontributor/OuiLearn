@@ -12,6 +12,7 @@
 package app.ouilearn.ui.study
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.lifecycle.viewModelScope
 import androidx.room.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import app.ouilearn.core.answer.Verdict
@@ -66,6 +67,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.job
+import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -771,22 +774,37 @@ class StudyFlowTest {
         settings.update { it.copy(answerMode = AnswerMode.Type) }
         val session = open()
         session.onTyped("mot")
-        session.check()
-        session.setTyping(false)
-        delay(1.seconds)
+        session.checkAnd { setTyping(false) }
         val state = session.state.value
         assertFalse(state.revealed)
         assertNull(state.answer)
         session.setTyping(true)
         session.onTyped("mot")
-        session.check()
-        session.setTyping(false)
-        session.setTyping(true)
-        delay(1.seconds)
+        session.checkAnd {
+            setTyping(false)
+            setTyping(true)
+        }
         assertFalse("nor once it is on again, with nothing typed", session.state.value.revealed)
+        session.onTyped("mot")
+        session.checkAnd {
+            setTyping(false)
+            setTyping(true)
+            onTyped("m")
+        }
+        assertFalse("nor with the start of another answer typed", session.state.value.revealed)
         session.onTyped("mot")
         session.check()
         assertNotNull(session.settled { it.revealed }.answer)
+    }
+
+    /** Checks what is typed, does [then] before the check is through, and waits for its end. */
+    private suspend fun StudyViewModel.checkAnd(then: StudyViewModel.() -> Unit) {
+        val running = viewModelScope.coroutineContext.job.children.toSet()
+        check()
+        val check = viewModelScope.coroutineContext.job.children.toSet() - running
+        assertTrue("the check is under way", check.isNotEmpty())
+        then()
+        check.joinAll()
     }
 
     /** A session in one direction ends on the day's other cards, and once there are none on what any other session offers. */

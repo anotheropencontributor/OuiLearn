@@ -213,6 +213,9 @@ class StudyViewModel(
     private var watchJob: Job? = null
     private var countJob: Job? = null
 
+    /** The check of a typed answer that is still under way. */
+    private var checking: Job? = null
+
     init {
         viewModelScope.launch {
             deckReady.first { it }
@@ -361,6 +364,7 @@ class StudyViewModel(
     /** Switches between flipping the card and typing the answer, for this session and the next. */
     fun setTyping(on: Boolean) {
         val mode = if (on) AnswerMode.Type else AnswerMode.Flip
+        checking?.cancel()
         _state.update { it.copy(settings = it.settings.copy(answerMode = mode), typed = "") }
         viewModelScope.launch {
             settingsRepo.update { it.copy(answerMode = mode) }
@@ -393,7 +397,8 @@ class StudyViewModel(
         if (s.revealed || s.typed.isBlank()) return
         val entry = s.entry ?: return
         val card = s.card ?: return
-        viewModelScope.launch {
+        checking?.cancel()
+        checking = viewModelScope.launch {
             val checker = AnswerChecker(
                 strictAccents = s.settings.strictAccents,
                 // Dictation asks for the article only when it was heard.
@@ -420,7 +425,7 @@ class StudyViewModel(
                 else -> false
             } && card.direction != Direction.Recognition && entry.type != EntryType.Sentence
             val typedWord = if (another) deck.answers.typedWord(s.typed, entry) else null
-            // Typing can be turned off while the first check reads its files, and even on again. That clears the answer, and the card waits.
+            // The card can change, or its answer be shown, while the first check reads its files.
             if (_state.value.card != card || _state.value.revealed || _state.value.typed.isBlank()) return@launch
             _state.update { it.copy(answer = result, typedWord = typedWord) }
             if (result.verdict.countsAsRight()) sounds.play(Sound.Correct, s.settings)

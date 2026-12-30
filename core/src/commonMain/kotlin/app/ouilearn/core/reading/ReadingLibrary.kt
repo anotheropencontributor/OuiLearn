@@ -127,10 +127,11 @@ object ReadingLibrary {
     /**
      * The short texts Today picks from, one for each study day: those at [level] not yet in [read],
      * then those of the next level that has some. With nothing higher left, all of the level's come
-     * round again. A text with pages is a longer sit-down read, which the library offers instead.
+     * round again. A text with pages is a longer sit-down read, which the library offers instead, and
+     * those about culture come only where the learner put them ([Culture.next]).
      */
     fun daily(texts: List<ReadingText>, level: Level, read: Set<String>): List<ReadingText> {
-        val short = texts.filter { !it.paged }
+        val short = texts.filter { !it.paged && it.culture == null }
         val unread = short.filter { it.level >= level && it.id !in read }
         val nearest = unread.minOfOrNull { it.level }
         return unread.filter { it.level == nearest }

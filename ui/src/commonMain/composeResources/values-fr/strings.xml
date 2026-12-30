@@ -2222,7 +2222,7 @@
         <item quantity="other">Afficher encore %1$d textes</item>
     </plurals>
     <string name="culture_title">Culture</string>
-    <string name="culture_line">La vie en France et au Québec, ce qui a marqué l’enfance des gens, et des blagues</string>
+    <string name="culture_line">La vie en France et au Québec, et des blagues</string>
     <string name="culture_bar">%1$s et une blague</string>
     <string name="culture_all">Tout voir</string>
     <string name="culture_next">À lire ensuite</string>

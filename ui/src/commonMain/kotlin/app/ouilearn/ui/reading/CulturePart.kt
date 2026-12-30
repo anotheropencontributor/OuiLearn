@@ -49,6 +49,8 @@ import app.ouilearn.core.reading.Joke
 import app.ouilearn.core.reading.JokeKind
 import app.ouilearn.core.reading.ReadingText
 import app.ouilearn.core.reading.from
+import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.core.today.TodayTile
 import app.ouilearn.ui.components.FoldRow
 import app.ouilearn.ui.components.FrenchText
 import app.ouilearn.ui.components.NoteText
@@ -85,6 +87,7 @@ import app.ouilearn.ui.res.reading_tag_quebec
 import app.ouilearn.ui.res.study_show_answer
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
+import app.ouilearn.ui.today.AddToDay
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -103,13 +106,13 @@ internal fun CulturePart(next: ReadingText?, jokes: List<Joke>, open: Boolean, o
                 }
                 JokeOfTheDay(jokes, Modifier.padding(vertical = Spacing.m))
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                PlaceRow(null, stringResource(Res.string.culture_all), stringResource(Res.string.culture_line), onAll, Modifier.bleed(PLACE_INSET))
+                PlaceRow(null, stringResource(Res.string.culture_all), null, onAll, Modifier.bleed(PLACE_INSET))
             }
         }
     }
 }
 
-/** The text to read next, on the Culture page. */
+/** The text to read next, on the Culture page, and the way to have one on Today or in the routine. */
 @Composable
 internal fun FirstCulture(text: ReadingText, modifier: Modifier, onOpen: () -> Unit) {
     val colors = MaterialTheme.colorScheme
@@ -128,6 +131,7 @@ internal fun FirstCulture(text: ReadingText, modifier: Modifier, onOpen: () -> U
             PanelButtons(Modifier.padding(top = Spacing.s)) {
                 Button(onClick = onOpen, shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.reading_read_it)) }
             }
+            AddToDay(TodayTile.Culture, RoutineKind.Culture)
         }
     }
 }

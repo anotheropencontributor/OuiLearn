@@ -2161,7 +2161,7 @@
         <item quantity="other">Show %1$d more</item>
     </plurals>
     <string name="culture_title">Culture</string>
-    <string name="culture_line">Life in France and Québec, what people grew up with, and jokes</string>
+    <string name="culture_line">Life in France and Québec, and jokes</string>
     <string name="culture_bar">%1$s and a joke</string>
     <string name="culture_all">See all</string>
     <string name="culture_next">Read this next</string>

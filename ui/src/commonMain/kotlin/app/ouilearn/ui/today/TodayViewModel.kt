@@ -363,7 +363,6 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
         viewModelScope.launch { data.settings.update { it.copy(todayTiles = change(it.todayTiles)) } }
     }
 
-
     private fun <T> Flow<T>.shared(): StateFlow<T?> = stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     internal companion object {

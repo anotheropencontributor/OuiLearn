@@ -95,7 +95,7 @@ fun CultureScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
                             }
                         }
                     }
-                    item(key = "add") { AddToDay(TodayTile.Culture, RoutineKind.Culture) }
+                    if (next == null) item(key = "add") { AddToDay(TodayTile.Culture, RoutineKind.Culture) }
                     for (group in CultureGroup.entries) {
                         item(key = group.name) { GroupHeading(stringResource(if (group == CultureGroup.Life) Res.string.culture_life else Res.string.culture_classics), Modifier.padding(top = Spacing.s)) }
                         items(texts.filter { it.culture == group }.chunked(columns), key = { it.first().id }) { row ->

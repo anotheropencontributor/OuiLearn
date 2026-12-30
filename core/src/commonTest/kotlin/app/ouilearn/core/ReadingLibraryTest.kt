@@ -13,6 +13,7 @@ package app.ouilearn.core
 
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
+import app.ouilearn.core.reading.CultureGroup
 import app.ouilearn.core.reading.KnownWords
 import app.ouilearn.core.reading.ReadingFilter
 import app.ouilearn.core.reading.ReadingForm
@@ -72,6 +73,14 @@ class ReadingLibraryTest {
         // Nothing higher is left, so the level starts over.
         assertEquals(listOf("poeme", "charte", "essai"), daily(Level.B2, "poeme", "charte", "essai"))
         assertEquals(emptyList(), daily(Level.C2))
+    }
+
+    /** A text about culture comes to Today by its tile or its step, never as the text of the day. */
+    @Test
+    fun todaysTextsAreNeverAboutCulture() {
+        val withCulture = texts + texts.first { it.id == "fable" }.copy(id = "apero", culture = CultureGroup.Life)
+        assertEquals(listOf("fable"), ReadingLibrary.daily(withCulture, Level.A1, emptySet()).map { it.id })
+        assertEquals(ReadingLibrary.daily(texts, Level.A1, setOf("fable")), ReadingLibrary.daily(withCulture, Level.A1, setOf("fable")))
     }
 
     @Test

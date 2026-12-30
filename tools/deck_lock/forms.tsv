@@ -447,6 +447,7 @@ aperçue	lx-apercevoir-verb
 aperçut	lx-apercevoir-verb
 aplomb	
 apostrophe	
+apparaît	lx-apparaitre-verb
 appareil	
 apparemment	
 apparence	
@@ -2222,7 +2223,6 @@ corrompus	lx-corrompu-adj lx-corrompre-verb
 corruption	
 corse	lx-corser-verb corse
 costume	lx-costume-noun lx-costumer-verb
-costumes	lx-costume-noun lx-costumer-verb
 cote	cote-rating lx-coter-verb
 coteau	
 coton	
@@ -3362,7 +3362,6 @@ ennuyé	lx-ennuyer-verb lx-ennuye-adj
 enquête	lx-enquete-noun lx-enqueter-verb
 enregistrer	
 enregistré	lx-enregistrer-verb
-enregistrée	lx-enregistrer-verb
 enrhumer	
 enrichi	lx-enrichir-verb
 enroula	lx-enrouler-verb

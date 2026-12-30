@@ -124,6 +124,18 @@ internal class NewCardReader(
         return (words.take(ordinary) + opening + words.drop(ordinary)).distinctBy { it.entryId }
     }
 
+    /**
+     * The [FIRST_WORDS] a beginner with topics in focus hasn't met, one card a word. The words of those topics come before all
+     * others, so « bonjour » would wait until a long topic has been started. Random order keeps to chance.
+     */
+    suspend fun firstWords(): List<CardEntity> {
+        if (settings.topics.isEmpty() || order == NewCardOrder.Random) return emptyList()
+        if (settings.startLevel != Level.A1 || Level.A1 !in settings.levels) return emptyList()
+        val studied = db.entries().getAll(FIRST_WORDS).filter { it.deck in scope.decks && it.type in scope.types && it.region in scope.regions }.mapTo(HashSet()) { it.id }
+        return db.cards().forEntries(FIRST_WORDS).filter { it.entryId in studied && it.entryId !in busy && canOpen(it) }
+            .sortedWith(compareBy({ FIRST_WORDS.indexOf(it.entryId) }, { it.direction })).distinctBy { it.entryId }
+    }
+
     private fun canOpen(card: CardEntity): Boolean =
         card.state == CardState.New && card.flag == Flag.None && card.priority == 0 && card.entryId !in met &&
             card.direction != Direction.Listening && card.direction.name in directions && (!turns.staggered || card.isFirstOfWord)
@@ -193,6 +205,11 @@ internal class NewCardReader(
          * numbers to ten and « où sont les toilettes ? ».
          */
         const val EARLY_CARDS = 150
+
+        /** What a beginner says to anyone on the first day. With topics in focus, these take turns with the words of the topics. */
+        val FIRST_WORDS = listOf(
+            "bonjour", "lx-oui-adv", "merci", "lx-non-adv", "s-il-vous-plait", "au-revoir", "salut", "je-m-appelle", "comment-ca-va", "excusez-moi",
+        )
 
         /** The first words of a new beginner who takes the most frequent words first ([NewCardOrder.ByFrequency]). */
         val OPENING_WORDS = listOf(

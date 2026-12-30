@@ -154,6 +154,8 @@ Focused topics feed the daily new cards, in one of two ways the learner picks wh
 - **Mix it in** is the default. Within each level, the topic's words come before others, so focusing on *Health* does not push C1 medical terms ahead of everyday A2 words.
 - **This topic first** is for someone who needs that vocabulary now, for a new job or a hospital stay. The day's new cards come from the topic, easiest first, after any words the learner added on purpose. This goes on until all the topic's words at the learner's levels have been started. Then everything else carries on, without the learner having to switch anything back. Several first topics take turns.
 
+At A1, *bonjour*, *oui*, *merci*, and seven more words come in turn with the topic's words, in both ways. A beginner who starts with a hundred names of countries still needs to greet someone in the first days.
+
 A topic can also be practised on its own. Such a session gets up to 10 new cards even if the daily allowance is used up, because the learner asked for it explicitly. Turning off **Topic practice counts as reviews** (in Settings, or on the topic's page) makes topic practice a free run instead. It takes up to 20 of the topic's words in any state and grades them in memory only, with Again bringing a card back a few cards later. The learner can then drill a topic before a trip without changing when anything comes up.
 
 The topics are tiles, two to a row on a phone, because a learner looks for a theme by its picture and name and not by reading a list. Each shows how many of its words are started. What can be done with a topic is on its own page, so the list has one thing to tap.

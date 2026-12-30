@@ -577,6 +577,37 @@ class SessionRulesTest {
 
     // A beginner's first cards
 
+    /** « Bonjour » takes turns with a topic in focus, put first or mixed in, instead of waiting for all its words. */
+    @Test
+    fun aTopicDoesNotHoldBackTheFirstWords() = runBlocking {
+        val said = NewCardReader.FIRST_WORDS
+        install("frequency", words("f", Level.A1, 40) + said.filter { it.startsWith("lx-") }.map { entry(it, Level.A1, rank = 500) })
+        install("core", phrases("p", Level.A1, 40) + said.filter { !it.startsWith("lx-") }.map { entry(it, Level.A1, type = EntryType.Expression) })
+        install("topics", words("h", Level.A1, 40), mapOf("health" to (1..40).map { "h$it" }))
+        val a1 = settings.copy(newPerDay = 6, startLevel = Level.A1)
+        val first = a1.copy(topics = setOf("health"), firstTopics = setOf("health"))
+        assertEquals(listOf("bonjour", "h1", "lx-oui-adv", "h2", "merci", "h3"), fresh(first))
+        for (order in listOf(NewCardOrder.ByLevel, NewCardOrder.ByFrequency)) {
+            val mixed = fresh(a1.copy(topics = setOf("health"), newCardOrder = order))
+            assertEquals("$order", said.take(3), mixed.filterIndexed { i, _ -> i % 2 == 0 })
+            assertTrue("$order", mixed.filterIndexed { i, _ -> i % 2 == 1 }.none { it in said })
+        }
+
+        assertTrue("above A1", fresh(first.copy(startLevel = Level.A2)).none { it in said })
+        assertTrue("without A1", fresh(first.copy(levels = setOf(Level.A2))).none { it in said })
+        assertEquals("without expressions", listOf("lx-oui-adv", "h1", "lx-non-adv", "h2", "h3", "h4"), fresh(first.copy(types = setOf(EntryType.Word))))
+        assertTrue("without a topic", fresh(a1).none { it == "lx-oui-adv" })
+        assertTrue("in a topic's own session", fresh(first, topic = "health").all { it.startsWith("h") })
+
+        start("bonjour")
+        repo.setFlag("lx-oui-adv", Flag.Ignored, settings, now = noon)
+        repo.prioritise("f9")
+        assertEquals("met, left out, or after a word asked for", listOf("f9", "merci", "h1", "lx-non-adv", "h2", "s-il-vous-plait"), fresh(first.copy(directions = StudyDirections.FrenchToEnglish)))
+        db.entries().upsert(listOf(entry("user-1", Level.C1).toEntity(DeckRepository.CUSTOM_DECK, custom = true, now = 1)))
+        db.cards().insertIfMissing(DeckInstaller.newCards("user-1"))
+        assertEquals("after the learner's own", listOf("f9", "user-1", "merci"), fresh(a1.copy(topics = setOf("health"), directions = StudyDirections.FrenchToEnglish)).take(3))
+    }
+
     private val opening = NewCardReader.OPENING_WORDS
 
     /** The opening words far down by frequency, behind thirty others. */
@@ -594,7 +625,7 @@ class SessionRulesTest {
         assertEquals("without the level", 0, among(a1.copy(levels = setOf(Level.A2))))
         assertEquals("without words", 0, among(a1.copy(types = setOf(EntryType.Expression))))
         assertEquals("without the deck", 0, among(a1.copy(decks = setOf("core"))))
-        assertEquals("with a topic in focus", 0, among(a1.copy(topics = setOf("few"))))
+        assertEquals("only « oui » and « non » with a topic in focus", setOf("lx-oui-adv", "lx-non-adv"), fresh(a1.copy(topics = setOf("few"))).filter { it in opening }.toSet())
         assertEquals("in a topic", 0, among(a1, topic = "few"))
         assertEquals("in the recommended order", 0, among(a1.copy(newCardOrder = NewCardOrder.ByLevel)))
     }

@@ -494,6 +494,10 @@ In English, a construction is right without the small word it ends in ("to decid
 
 A card is one word, and shows the same word to everyone. *Week-end* and *fin de semaine* are two words, so they are two cards, each labelled with its region and linked to the other on its page. When an update gives a word to the region the learner doesn't study, a word they have started stays in their reviews as if they had included it, because a word that stopped by itself would be forgotten without their knowing. The learner's own region comes first in new cards, and two words for one thing don't start on the same day, since a pair met together is hard to keep apart. *Oignon* and *ognon* are one word with two spellings, and so one card.
 
+One word can also mean different things: *dîner* is the evening meal in France and lunch in Québec. The card is the same for everyone, and its meanings are put in order for the learner (`RegionalMeanings`). A meaning only the other region has comes last. One only the learner's region has comes before those both share, except the card's first: *chaud* is still "warm" in Québec before it is "drunk", and *partir* "to leave" before "to start (a car)". The first meaning is what a list shows and what a card asks for, so a side meaning there would teach the word badly. Someone who hasn't chosen a region keeps the order of the deck. The deck itself is the same for both, so changing the region in Settings changes no progress.
+
+Times follow the interface language when that is French, whatever the clock of the device, since « 7:00 p.m. » in the middle of French is a mistake the app teaches people to avoid. In Québec they are written as the OQLF asks, « 19 h » and « 19 h 30 ».
+
 Before 2.1.0, an update that gave a word to the other region did stop it. Today tells the learner once which of their cards that happened to and offers to keep them. It asks, because the words may have been paused for months, and thirty of them back in the reviews at once is for the learner to decide. It names only words that an update moved, since they knew what they were doing when they paused a card themselves.
 
 ### Two cards for one word

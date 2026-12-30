@@ -27,6 +27,9 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - More pairs that look alike are told apart, such as « un bon » and « une bonne », « un moyen » and « une moyenne », and « attendre » and « s'attendre à ».
 - The first beginner words (A1), such as « boire », « dormir », and « bus », have shorter examples in the present tense, since the past comes at A2. More words from class instructions have an example of that use, such as « Entourez la bonne réponse » and « Reliez chaque mot à son image ».
 - Tapping « baskets » in a text opens the shoes. It used to open basketball.
+- A word that means one thing in France and another in Québec now opens with the meaning of the French you learn, in lists, on cards, in questions, and in the search. For Québec, « dîner » is lunch and « football » is American football.
+- « Déneigement », « éducatrice » for day care in Québec, and « jusqu'à ce que » have cards. « Allô » also has its Québec meaning, a "hi" between friends, and "corner store" finds « dépanneur ».
+- Fixed some inaccuracies in cards and texts about Québec.
 
 ### Countries and places
 
@@ -37,7 +40,8 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - You learn the cards for places only if you put the topic in focus or practise it.
 - In a text, a tap on « Paris » or « la Manche » opens the place, and one on « des paris » or « une manche » the ordinary word. « Du bon Champagne » opens the wine, even with a capital, and « LA RÉUNION COMMENCE » the meeting. The name of a person, such as « Dr Laval » or « Sophie Champagne », opens no place.
 - A tap on « Jean » in « Jean-Marc » or « le lac Saint-Jean » no longer opens the word for jeans, and one on « corse » in « un café corse » opens "Corsican", not the verb « corser ».
-- A tap on « livre » in « ce livre-là » or « été » in « cet été-là » opens the noun, where it used to open « livrer » or « être ». « Va-t'en ! » and « allez-vous-en » open « s'en aller ».
+- A tap on « livre » in « ce livre-là » or « été » in « cet été-là » opens the noun, where it used to open « livrer » or « être ». « Va-t'en ! », « allez-vous-en », and « ne t'en va pas » open « s'en aller ».
+- A tap on « Nouvelle-Écosse » or « La Marseillaise », which have no card, no longer opens « nouveau », Scotland, or the word for people from Marseille.
 - The search finds « le Saint-Laurent » and « le Mont-Saint-Michel » when you type "st laurent" or "mont st michel", and "china" and "usa" list the countries first.
 
 ### Study
@@ -101,7 +105,8 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - The list of every word is called **All words** there.
 - On a large window, a topic you've put in focus comes first the next time you open **Browse**. It used to wait until the app was closed.
 - When you change your level in **Settings**, **Lessons** and **Reading** go to it. They could stay on the level before until the app was closed.
-- In **Cards from a list**, a new list you paste after **Swap French and English** is read as it stands. A line that ends in a colon above the words, such as "This week's words:", is skipped.
+- In **Cards from a list**, a new list you paste after **Swap French and English** is read as it stands. A line that ends in a colon above the words, such as "This week's words:", is skipped. « Il vaut mieux que » finds its card, and a word one letter away from a card, such as « gramaire », is offered it.
+- The search puts the point of grammar first for "plus-que-parfait" and "if clauses", and "double pronouns" and "y and en" find their group in **Small words**.
 
 ### Today and your routine
 
@@ -132,6 +137,8 @@ This version adds more than 400 cards and brings new cards in an order put toget
 
 ### Look
 
+- In French, times are on the 24-hour clock whatever your device is set to, and in Québec French a whole hour is « 19 h ».
+- In **Reading**, a text about France has a tag, as one about Québec does, and the text's own page says which it is about.
 - Spacing is more even. The space at the top of cards and tiles matches the space at the bottom better, and the grammar tags of lessons side by side line up. The small buttons for filters, levels, and related pages are a little taller, and stand as far apart down as across.
 - The paragraphs of a text stand evenly apart. One with a single line used to leave more space under it.
 - The rows of settings and choices have space around them when the pointer is on them or the keyboard reaches them. The highlight used to stop right at the words.

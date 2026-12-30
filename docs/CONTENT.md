@@ -157,6 +157,7 @@ Meanings:
 | An infinitive beside other wordings, on a card that is no verb | A meaning of its own, since "to" makes the app read the meaning as a verb's | "in short" and "to sum up" on *en résumé* |
 | A label | First, in brackets: the region, the tone, *dated*, then the French form it goes with | "(Québec, informal, se brancher) to make up one's mind" |
 | A label that every meaning would have | The card's `register` or `region`, and not the meanings | |
+| A meaning of one region | Labelled at its front, (France) or (Québec), wherever it stands in the list. The app puts the learner's own before the other region's | "(France) dinner", "(Québec) lunch" |
 | A field | "in law", "in sport", "in computing" | "(in computing) server" |
 | The French form of a reflexive | First, and a meaning of its own beside other meanings | "(se reposer) to rest" |
 | A preposition | First if the verb has the meaning only with it, last if its English needs none | "(compter sur) to count on", "to give up (renoncer à)" |

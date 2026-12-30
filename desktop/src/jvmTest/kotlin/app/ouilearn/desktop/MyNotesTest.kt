@@ -17,6 +17,7 @@ import androidx.compose.runtime.saveable.SaveableStateRegistry
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -37,6 +38,7 @@ import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextInputSelection
@@ -319,7 +321,9 @@ class MyNotesTest {
         for ((width, height, font) in listOf(Triple(360, 370, 1f), Triple(361, 480, 1.3f), Triple(360, 380, 1.3f), Triple(362, 480, 2f), Triple(320, 330, 2f), Triple(800, 170, 1f), Triple(412, 560, 1f))) {
             runDesktopComposeUiTest(width = width, height = height) {
                 setContent { CompositionLocalProvider(LocalDensity provides Density(1f, fontScale = font)) { Screens(app, launch = Launch.Page(2), onLaunchHandled = {}) } }
-                click("My notes")
+                waitFor("My notes")
+                // In the lowest window the bar at the bottom covers the row, and a tap would land on the bar.
+                onNode(hasText("My notes") and hasClickAction()).performSemanticsAction(SemanticsActions.OnClick)
                 click("Lundi, cours de français")
                 val field = noteWith("brouter")
                 field.performTextInputSelection(TextRange("un chien difficile\nune valise\nbr".length))

@@ -1241,8 +1241,8 @@
     <string name="tour_today_body">Study puts your reviews and new cards in one session.\n\nAfter that come your routine, one lesson, text, or exercise to do next, and tiles for practice and your notes. Edit changes which tiles are there.</string>
     <string name="tour_grading_title">How to answer</string>
     <string name="tour_grading_body">Recall the answer, tap Show answer, then rate how well you knew it.\n\nAgain: you didn’t know it.\nHard: you got it, with effort.\nGood: you knew it.\nEasy: too easy, so it waits longer.\n\nThe time under each button shows when the card comes back.</string>
-    <string name="tour_learn_title">Lessons, reading, and practice</string>
-    <string name="tour_learn_body">Lessons from A1 to C2, texts to read at every level, from songs and fables to philosophy and law, and practice for genders, verbs, and expressions.\n\nTap any word to see what it means and add it to your cards.</string>
+    <string name="tour_learn_title">Practice, lessons, and reading</string>
+    <string name="tour_learn_body">Practice for genders, verbs, and expressions, lessons from A1 to C2, and texts to read at every level, from songs and fables to philosophy and law.\n\nTap any word to see what it means and add it to your cards.</string>
     <string name="tour_states_title">Browse and mark cards</string>
     <string name="tour_states_body">Search for words, lessons, grammar, and texts, or tap + to make your own card.\n\nOn a word’s page, mark what you know:\nI know it: comes back rarely.\nNot sure: comes back within three days.\nIgnored: hidden until you bring it back.</string>
     <string name="tour_progress_title">Progress and your routine</string>
@@ -2767,7 +2767,7 @@
     <string name="stats_tap_day_hint_click">Click a day for details</string>
     <string name="reminder_times_hint_click">Click a time to change it, or add another</string>
     <string name="tour_grading_body_click">Recall the answer, click Show answer, then rate how well you knew it.\n\nAgain: you didn’t know it.\nHard: you got it, with effort.\nGood: you knew it.\nEasy: too easy, so it waits longer.\n\nThe time under each button shows when the card comes back.</string>
-    <string name="tour_learn_body_click">Lessons from A1 to C2, texts to read at every level, from songs and fables to philosophy and law, and practice for genders, verbs, and expressions.\n\nClick any word to see what it means and add it to your cards.</string>
+    <string name="tour_learn_body_click">Practice for genders, verbs, and expressions, lessons from A1 to C2, and texts to read at every level, from songs and fables to philosophy and law.\n\nClick any word to see what it means and add it to your cards.</string>
     <string name="tour_states_body_click">Search for words, lessons, grammar, and texts, or click + to make your own card.\n\nOn a word’s page, mark what you know:\nI know it: comes back rarely.\nNot sure: comes back within three days.\nIgnored: hidden until you bring it back.</string>
     <string name="tour_settings_body_click">Change your level, pace, colours, sounds, and reminders, back up your progress, or replay this tour.\n\nThe Go menu and its shortcuts move between pages.</string>
     <string name="lesson_tap_hint_click">Click any French word to see what it means.</string>

@@ -170,6 +170,8 @@ data class Settings(
     val movedSeen: Boolean = true,
     /** The learner, whose tiles on Today are their own, has been offered one for My notes. It is offered once. */
     val notesTileOffered: Boolean = false,
+    /** The section of Learn opened last, by its name, or null before the first. Learn opens on it again; Settings has no row for it. */
+    val learnSection: String? = null,
     /** On a wide screen, the overview beside a study card is folded down to the day's goal. Set by the arrow on it; Settings has no row for it. */
     val studyOverviewFolded: Boolean = false,
     /** The Culture bar on Reading was left open. Set by the bar itself; Settings has no row for it. */
@@ -313,6 +315,7 @@ data class Settings(
         smallTabs = DEFAULTS.smallTabs,
         keyHints = DEFAULTS.keyHints,
         tabsFollowTextSize = DEFAULTS.tabsFollowTextSize,
+        learnSection = DEFAULTS.learnSection,
         studyOverviewFolded = DEFAULTS.studyOverviewFolded,
         cultureOpen = DEFAULTS.cultureOpen,
         autoplay = DEFAULTS.autoplay,

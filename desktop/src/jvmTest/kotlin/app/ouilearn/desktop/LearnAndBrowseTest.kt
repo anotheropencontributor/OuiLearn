@@ -534,6 +534,7 @@ class LearnAndBrowseTest {
         runDesktopComposeUiTest(width = 1440, height = 900) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             click("Learn")
+            click("Lessons")
             click("Introduce yourself", substring = true)
             waitFor("Back")
             click("Browse")

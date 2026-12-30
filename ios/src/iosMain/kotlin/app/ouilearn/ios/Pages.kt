@@ -118,6 +118,8 @@ import app.ouilearn.ui.linkedPlace
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.notes.OpenNotes
 import app.ouilearn.ui.pageMaxWidth
+import app.ouilearn.ui.phrasebook.keepLearnTab
+import app.ouilearn.ui.phrasebook.learnTab
 import app.ouilearn.ui.platform.LocalAppServices
 import app.ouilearn.ui.platform.LocalOpenedBackup
 import app.ouilearn.ui.platform.OpenedBackup
@@ -509,7 +511,8 @@ class QuickAction internal constructor(val place: String, val title: String, val
 class Pages internal constructor(private val services: IosContainer) {
     internal var host: PageHost? = null
     private val scope = MainScope()
-    private var learnTab by mutableIntStateOf(0)
+    /** The section of Learn picked since the app opened. Before that it is the stored one, which is still being read when this is made. */
+    private var pickedLearnTab by mutableStateOf<Int?>(null)
     internal var settingsResetTick by mutableIntStateOf(0)
     internal var settingsFolder by mutableStateOf<String?>(null)
     private val tilesMoving = mutableStateOf(false)
@@ -986,7 +989,13 @@ class Pages internal constructor(private val services: IosContainer) {
                 onDispose { setupShows = false }
             }
         }
-        val tabs = TabState(learnTab, { learnTab = it }, settingsResetTick, settingsFolder, tilesMoving = tilesMoving)
+        // Only Learn follows the settings here, or every page would compose again with each of them.
+        val shown = if (page.route == PhrasebookRoute) pickedLearnTab ?: learnTab(services.settingsState.collectAsState().value) else 0
+        val pickLearnTab = { tab: Int ->
+            pickedLearnTab = tab
+            services.keepLearnTab(tab)
+        }
+        val tabs = TabState(shown, pickLearnTab, settingsResetTick, settingsFolder, tilesMoving = tilesMoving)
         RouteScreen(page.route, page.navigator, tabs)
     }
 

@@ -212,7 +212,7 @@ After a wrong answer, `RuleLink` in the `AnswerPanel` opens the mistake's page. 
 
 Code: `ui/phrasebook`.
 
-Three sections, **Lessons**, **Reading**, and **Practice**, in that order (`LearnSection`). They are a [connected button group](#buttons-and-rows) under the title, with an icon on each while the names fit at their full size and on the chosen one only when they don't. A link to a section names it (`showLearn` in `RouteScreen`), so the order can change.
+Three sections, **Practice**, **Lessons**, and **Reading**, in that order (`LearnSection`). Learn opens on the one it was left on, kept by its name (`Settings.learnSection`, key `learn_section`), and on Practice while none is kept. They are a [connected button group](#buttons-and-rows) under the title, with an icon on each while the names fit at their full size and on the chosen one only when they don't. A link to a section names it (`showLearn` in `RouteScreen`), so the order can change.
 
 **Practice** (`PracticeList`) has the trainers in two groups, grammar and phrases, with **Listen to a text** between them. Above them is one suggestion: the trainer that goes with the lesson finished last (`NextStep.practice`). The rows are the trainers of `SearchPlace`, with the look the search gives them (`ui/search/PlaceLook.kt`).
 

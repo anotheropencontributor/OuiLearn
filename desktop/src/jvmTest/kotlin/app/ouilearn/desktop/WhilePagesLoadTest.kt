@@ -490,9 +490,9 @@ class WhilePagesLoadTest : RoundTests() {
         .flatMap { it.config[SemanticsProperties.Text] }.map { it.text }.takeWhile { !it.startsWith("You earn these") }.filter { it.matches(Regex("[\\d,]+ points")) }
 
     /** On Android the slide waits for a page that is being read, which would otherwise be built half-way through it. */
-    private fun comesInWhole(route: Any, shown: String) {
+    private fun comesInWhole(route: Any, shown: String, learnTab: Int = 0) {
         whileLoading(
-            page(route),
+            page(route, learnTab = learnTab),
             before = { assertTrue(PagesReading.any, "the page asks the slide to wait") },
             loaded = { shows(shown) },
             after = { assertFalse(PagesReading.any) },
@@ -515,7 +515,7 @@ class WhilePagesLoadTest : RoundTests() {
     }
 
     @Test
-    fun theLessonsComeInWhole() = comesInWhole(PhrasebookRoute, "Next lesson")
+    fun theLessonsComeInWhole() = comesInWhole(PhrasebookRoute, "Next lesson", learnTab = LearnSection.Lessons.ordinal)
 
     @Test
     fun aWordToSortComesInWithItsPage() {

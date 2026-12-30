@@ -38,7 +38,9 @@ import app.ouilearn.ui.components.LocalPagesPlace
 import app.ouilearn.ui.components.LocalUnseen
 import app.ouilearn.ui.components.PageKeys
 import app.ouilearn.ui.components.PagesPlace
+import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.notes.LocalOpenNotes
+import app.ouilearn.ui.phrasebook.learnTab
 import app.ouilearn.ui.platform.LocalOpenedBackup
 import app.ouilearn.ui.platform.OpenedBackup
 import kotlinx.coroutines.delay
@@ -65,7 +67,8 @@ internal fun PreparedTabs(frame: TabFrame) {
     }
     // The floating tabs hear nothing of how a page scrolls.
     val still = TabFrame(frame.padding, frame.clearance, scroll = null, drop = frame.drop, room = null)
-    if (at != TAB_TODAY) key(at) { Unseen { TabBox(still, 0) { RouteScreen(tabs[at].route, NoNavigator, remember { TabState(learnTab = 0, onLearnTab = {}) }) { _, page -> page() } } } }
+    val container = appContainer()
+    if (at != TAB_TODAY) key(at) { Unseen { TabBox(still, 0) { RouteScreen(tabs[at].route, NoNavigator, remember { TabState(learnTab = learnTab(container.settingsState.value), onLearnTab = {}) }) { _, page -> page() } } } }
 }
 
 @Composable

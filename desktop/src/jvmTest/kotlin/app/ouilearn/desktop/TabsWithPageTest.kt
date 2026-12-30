@@ -143,7 +143,7 @@ class TabsWithPageTest {
             val back = hasContentDescription("Back") and hasClickAction()
             // One thing on each page that keeps its place across: how far it is from there is how far the page is.
             val marks = mapOf(
-                "Learn" to hasText("Next lesson"), "Browse" to hasText("Find by"), "Settings" to hasText("Search settings"),
+                "Learn" to hasText("Phrases"), "Browse" to hasText("Find by"), "Settings" to hasText("Search settings"),
             )
             waitUntil(timeoutMillis = 30_000) { onAllNodes(tab("Browse")).fetchSemanticsNodes().isNotEmpty() }
             val places = marks.mapValues { (name, mark) ->

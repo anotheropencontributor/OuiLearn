@@ -149,6 +149,8 @@ import app.ouilearn.ui.notes.KeepTextDialog
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.notes.NotReadDialog
 import app.ouilearn.ui.notes.rememberOpenNotes
+import app.ouilearn.ui.phrasebook.keepLearnTab
+import app.ouilearn.ui.phrasebook.learnTab
 import app.ouilearn.ui.platform.BackHandler
 import app.ouilearn.ui.platform.clearWindowDialog
 import app.ouilearn.ui.platform.hasHardwareKeyboard
@@ -231,7 +233,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     var hasPages by rememberSaveable { mutableStateOf(false) }
     var openedAtStart by remember { mutableStateOf(start is LookUpRoute && !hasPages) }
     LaunchedEffect(Unit) { hasPages = true }
-    var learnTab by rememberSaveable { mutableIntStateOf(0) }
+    var learnTab by remember { mutableIntStateOf(learnTab(container.settingsState.value)) }
     var settingsResetTick by rememberSaveable { mutableIntStateOf(0) }
     var settingsFolder by rememberSaveable { mutableStateOf<String?>(null) }
     // Kept here, since Today can't tell being left for another page from the app going to the background, which doesn't end it.
@@ -521,7 +523,10 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 val settings = route == SettingsRoute
                 TabState(
                     learnTab = if (learn) learnTab else 0,
-                    onLearnTab = { learnTab = it },
+                    onLearnTab = {
+                        learnTab = it
+                        container.keepLearnTab(it)
+                    },
                     settingsResetTick = if (settings) settingsResetTick else 0,
                     settingsFolder = if (settings) settingsFolder else null,
                     searchTicks = if (route == SearchRoute) searchTicks else 0,

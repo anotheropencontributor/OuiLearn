@@ -136,7 +136,8 @@ class SharedLookTest {
         runDesktopComposeUiTest(width = 1440, height = 900) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             click("Learn")
-            waitFor("Lessons")
+            click("Lessons")
+            waitFor("Next lesson")
             mainClock.autoAdvance = false
             mainClock.advanceTimeBy(3_000)
             assertFalse(barShown(), "gone once the page is still")

@@ -102,6 +102,7 @@ internal val STORED_SETTINGS: List<StoredSetting<*>> = listOf(
     flag("key_hints", { keyHints }) { copy(keyHints = it) },
     flag("tabs_follow_text_size", { tabsFollowTextSize }) { copy(tabsFollowTextSize = it) },
     flag("study_overview_folded", { studyOverviewFolded }) { copy(studyOverviewFolded = it) },
+    StoredSetting(stringPreferencesKey("learn_section"), { it }, { learnSection }) { copy(learnSection = it) },
     flag("culture_open", { cultureOpen }) { copy(cultureOpen = it) },
     flag("mark_hard_words", { markHardWords }) { copy(markHardWords = it) },
     names("first_topics", { firstTopics }) { copy(firstTopics = it) },

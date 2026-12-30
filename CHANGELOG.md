@@ -66,6 +66,10 @@ Your progress stays as it is.
 - A routine can ask for a text about culture, any or one you choose. **Three texts a week** and the plan for the first two weeks have some too. The routine you have doesn't change.
 - **Culture** can be a tile on Today. Add it there, or with **Add to Today** on the page.
 
+### Learn
+
+- The sections are now in the order **Practice**, **Lessons**, **Reading**, and Learn opens on **Practice** the first time. After that it opens on the section you left it on, also when you've closed the app in between.
+
 ### Lessons
 
 - At A1, **More verbs in the présent** and **Talk about the weather** come earlier, closer to when their words come up in your cards. Lessons you've done stay done, and routines keep their lessons.

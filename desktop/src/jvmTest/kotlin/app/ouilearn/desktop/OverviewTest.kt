@@ -392,6 +392,7 @@ class OverviewTest {
             runDesktopComposeUiTest(width = width, height = 3600) {
                 setContent { Screens(app, launch = null, onLaunchHandled = {}) }
                 click("Learn")
+                click("Lessons")
                 openLesson()
                 // A lesson links to its situations once it is done.
                 click("Mark as done")
@@ -455,7 +456,7 @@ class OverviewTest {
         onAllNodes(button).onFirst().performClick()
     }
 
-    /** Learn opens on Lessons; Reading lists the texts at the learner's level, A1 for a new one. */
+    /** Reading lists the texts at the learner's level, A1 for a new one. */
     private fun DesktopComposeUiTest.openText() {
         click("Learn")
         click("Reading")

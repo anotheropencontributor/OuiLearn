@@ -97,6 +97,7 @@ class TodayAndReadingTest {
                 waitFor("Not finished yet", "Something else")
             }
             click("Learn")
+            click("Lessons")
             click("Show the finished lesson")
             click(finished.title)
             click("Back")

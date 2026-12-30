@@ -172,6 +172,7 @@ class SettingsRepositoryTest {
             notesTileOffered = true,
             keyHints = false,
             tabsFollowTextSize = false,
+            learnSection = "Lessons",
             studyOverviewFolded = true,
             cultureOpen = true,
             markHardWords = false,

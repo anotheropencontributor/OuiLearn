@@ -138,6 +138,7 @@ class ResizedWindowTest {
     fun aNoteBeingWrittenGoesOnWhenTheWindowNarrows() = window { app, resize ->
         resize(1280, 800)
         click("Learn")
+        click("Lessons")
         click("Introduce yourself")
         click("Note")
         waitFor("New note")
@@ -153,6 +154,7 @@ class ResizedWindowTest {
     fun aNoteBeingWrittenKeepsItsCursorOnATabletThatIsTurned() = window { _, resize ->
         resize(1280, 800)
         click("Learn")
+        click("Lessons")
         click("Introduce yourself")
         click("Note")
         waitFor("New note")

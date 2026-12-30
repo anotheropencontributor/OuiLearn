@@ -137,6 +137,7 @@ import app.ouilearn.ui.res.today_tile_say
 import app.ouilearn.ui.res.today_tile_situations
 import app.ouilearn.ui.res.today_tile_tenses
 import app.ouilearn.ui.res.today_tile_topics
+import app.ouilearn.ui.res.today_tile_which_tense
 import app.ouilearn.ui.res.triage_done_title
 import app.ouilearn.ui.res.triage_none_title
 import app.ouilearn.ui.search.look
@@ -170,6 +171,7 @@ internal val TodayTile.place: SearchPlace
     get() = when (this) {
         TodayTile.Gender -> SearchPlace.Gender
         TodayTile.SmallWords -> SearchPlace.SmallWords
+        TodayTile.WhichTense -> SearchPlace.WhichTense
         TodayTile.Conjugation -> SearchPlace.Conjugation
         TodayTile.Expressions -> SearchPlace.Expressions
         TodayTile.Constructions -> SearchPlace.Constructions
@@ -209,6 +211,7 @@ internal fun TodayTile.shown(ui: TilesUi, onOpen: (Any) -> Unit): Tile {
 private fun TodayTile.line(ui: TilesUi): String? = when (this) {
     TodayTile.Gender -> stringResource(Res.string.today_tile_gender)
     TodayTile.SmallWords -> stringResource(Res.string.today_tile_small_words)
+    TodayTile.WhichTense -> stringResource(Res.string.today_tile_which_tense)
     TodayTile.Conjugation -> {
         val tenses = ui.tenses.tenses
         val level = ui.tenses.level

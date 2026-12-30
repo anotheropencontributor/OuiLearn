@@ -117,6 +117,7 @@ import app.ouilearn.ui.res.today_add
 import app.ouilearn.ui.res.today_count_of
 import app.ouilearn.ui.res.trainer_change
 import app.ouilearn.ui.res.trainer_start
+import app.ouilearn.ui.res.which_tense_link
 import app.ouilearn.ui.res.words_link
 import app.ouilearn.ui.routine.StepMark
 import app.ouilearn.ui.routine.rememberStepTitles
@@ -538,6 +539,7 @@ private fun StepLine(status: ItemStatus, titles: Map<RoutineStep, String>?, maxL
         kind == RoutineKind.NamedLesson -> stringResource(Res.string.share_lesson, name.title)
         kind == RoutineKind.NamedText -> stringResource(Res.string.share_text, name.title)
         kind == RoutineKind.SmallWords -> stringResource(Res.string.words_link, name.detail)
+        kind == RoutineKind.WhichTense -> stringResource(Res.string.which_tense_link, name.detail)
         else -> stringResource(Res.string.links_conjugation_tenses, name.detail)
     }
     val quiet = MaterialTheme.colorScheme.onSurfaceVariant

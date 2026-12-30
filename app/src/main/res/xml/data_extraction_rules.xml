@@ -16,6 +16,7 @@
         <include domain="sharedpref" path="phrase_practice.xml" />
         <include domain="sharedpref" path="gender_practice.xml" />
         <include domain="sharedpref" path="small_words_practice.xml" />
+        <include domain="sharedpref" path="which_tense_practice.xml" />
     </cloud-backup>
     <device-transfer>
         <include domain="database" path="." />
@@ -31,5 +32,6 @@
         <include domain="sharedpref" path="phrase_practice.xml" />
         <include domain="sharedpref" path="gender_practice.xml" />
         <include domain="sharedpref" path="small_words_practice.xml" />
+        <include domain="sharedpref" path="which_tense_practice.xml" />
     </device-transfer>
 </data-extraction-rules>

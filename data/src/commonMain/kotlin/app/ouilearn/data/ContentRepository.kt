@@ -35,6 +35,7 @@ import app.ouilearn.core.reading.JokeFile
 import app.ouilearn.core.reading.Reading
 import app.ouilearn.core.reading.ReadingFile
 import app.ouilearn.core.smallwords.SmallWords
+import app.ouilearn.core.whichtense.WhichTense
 import app.ouilearn.core.text.Homophones
 import app.ouilearn.core.text.WordForms
 import kotlin.concurrent.Volatile
@@ -149,6 +150,13 @@ class ContentRepository(private val assets: AssetLoader) {
     }
 
     @Volatile
+    private var whichTenseCache: WhichTense? = null
+
+    suspend fun whichTense(): WhichTense = whichTenseCache ?: withContext(Dispatchers.IO) {
+        WhichTense(WhichTense.parse(englishAsset(WHICH_TENSE_ASSET, WHICH_TENSE_KEYS))).also { whichTenseCache = it }
+    }
+
+    @Volatile
     private var topicCache: List<Topic>? = null
 
     suspend fun topics(): List<Topic> = topicCache ?: withContext(Dispatchers.IO) {
@@ -185,6 +193,7 @@ class ContentRepository(private val assets: AssetLoader) {
         jokeCache = null
         genderCache = null
         smallWordsCache = null
+        whichTenseCache = null
         topicCache = null
     }
 
@@ -197,6 +206,7 @@ class ContentRepository(private val assets: AssetLoader) {
         const val GENDER_ASSET = "deck/gender.json"
         const val PLACES_ASSET = "deck/places.json"
         const val SMALL_WORDS_ASSET = "deck/small_words.json"
+        const val WHICH_TENSE_ASSET = "deck/which_tense.json"
         const val LESSONS_ASSET = "deck/lessons.json"
         const val POINTS_ASSET = "deck/points.json"
         const val READING_ASSET = "deck/reading.json"
@@ -212,6 +222,7 @@ class ContentRepository(private val assets: AssetLoader) {
         private val LESSON_KEYS = setOf("title", "goal", "tip", "en", "note", "text", "why", "line_en")
         private val POINT_KEYS = setOf("title", "name_en", "hint")
         private val READING_KEYS = setOf("title_en", "note", "hook", "en")
+        private val WHICH_TENSE_KEYS = setOf("en", "english")
         private val JOKE_KEYS = setOf("ask_en", "answer_en", "why")
         private val SITUATION_KEYS = setOf("title", "prompt")
         private val MISTAKE_KEYS = setOf("title", "summary", "explanation", "en", "why")

@@ -333,7 +333,7 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
                 TodayTile.LinkingWords -> trainers.phraseItems(PhraseKind.LinkingWords, now.region)
                 TodayTile.SituationDrill -> trainers.situationEntries()
                 TodayTile.ShortText -> data.deck.finder.wordMarker()
-                TodayTile.Mistakes, TodayTile.EasierWords, TodayTile.Topics, TodayTile.Notes, TodayTile.Listening, TodayTile.Culture, TodayTile.SmallWords -> Unit
+                TodayTile.Mistakes, TodayTile.EasierWords, TodayTile.Topics, TodayTile.Notes, TodayTile.Listening, TodayTile.Culture, TodayTile.SmallWords, TodayTile.WhichTense -> Unit
             }
         }
     }

@@ -21,8 +21,9 @@ import app.ouilearn.core.search.ContentSearch
 import app.ouilearn.core.smallwords.WordGroup
 import app.ouilearn.core.text.BrowseSearch
 import app.ouilearn.core.text.VerbTense
+import app.ouilearn.core.whichtense.TenseGroup
 
-/** A lesson, text, topic, tense, or group of small words that a line of a routine can name by its [id]. */
+/** A lesson, text, topic, tense, group of small words, or group of Which tense? that a line of a routine can name by its [id]. */
 data class KnownName(val id: String, val title: String)
 
 /**
@@ -44,6 +45,7 @@ class RoutineNames(
         RoutineKind.Topic to topics.map { KnownName(it.id, it.title) },
         RoutineKind.Conjugation to VerbTense.entries.map { KnownName(it.name, ContentSearch.TENSE_NAMES.getValue(it).first()) },
         RoutineKind.SmallWords to WordGroup.entries.map { KnownName(it.id, ContentSearch.WORD_GROUP_NAMES.getValue(it).first()) },
+        RoutineKind.WhichTense to TenseGroup.entries.map { KnownName(it.id, ContentSearch.TENSE_GROUP_NAMES.getValue(it).first()) },
     ).mapValues { (_, names) -> names.associateBy { it.id.lowercase() } }
 
     /** What is known of a name: [about] is every word that says what it is, as [words] gives them. */
@@ -57,6 +59,7 @@ class RoutineNames(
             RoutineKind.Topic to topics.map { t -> entry(t.id, t.title, listOfNotNull(t.titleFr, t.summary) + t.entries) },
             RoutineKind.Conjugation to VerbTense.entries.map { tense -> ContentSearch.TENSE_NAMES.getValue(tense).let { entry(tense.name, it.first(), it) } },
             RoutineKind.SmallWords to WordGroup.entries.map { group -> ContentSearch.WORD_GROUP_NAMES.getValue(group).let { entry(group.id, it.first(), it) } },
+            RoutineKind.WhichTense to TenseGroup.entries.map { group -> ContentSearch.TENSE_GROUP_NAMES.getValue(group).let { entry(group.id, it.first(), it) } },
         )
     }
 

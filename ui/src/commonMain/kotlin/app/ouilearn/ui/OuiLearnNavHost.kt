@@ -851,6 +851,9 @@ private fun NavGraphBuilder.appPages(
     composable<TodayRoute> { back -> TabBox(frame(), reselected()[0]) { shown(TodayRoute, back) } }
     screen<GenderRoute>(fullWidth = true) { back -> shown(GenderRoute, back) }
     screen<SmallWordsRoute>(fullWidth = true) { back -> shown(SmallWordsRoute, back) }
+    screen<WhichTenseRoute>(fullWidth = true) { back -> shown(back.toRoute<WhichTenseRoute>(), back) }
+    screen<WhichTenseDrillRoute>(fullWidth = true) { back -> shown(back.toRoute<WhichTenseDrillRoute>(), back) }
+    screen<CompareTensesRoute>(width = LargePageWidth) { back -> shown(CompareTensesRoute, back) }
     screen<ConjugationRoute>(fullWidth = true) { back -> shown(back.toRoute<ConjugationRoute>(), back) }
     screen<PhraseRoute>(fullWidth = true) { back -> shown(back.toRoute<PhraseRoute>(), back) }
     screen<GenderDrillRoute>(fullWidth = true) { back -> shown(back.toRoute<GenderDrillRoute>(), back) }

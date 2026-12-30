@@ -21,6 +21,7 @@ import app.ouilearn.core.search.PracticeHit
 import app.ouilearn.core.search.SearchPlace
 import app.ouilearn.core.smallwords.WordGroup
 import app.ouilearn.core.text.VerbTense
+import app.ouilearn.core.whichtense.TenseGroup
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertContains
@@ -89,6 +90,16 @@ class ContentSearchTest {
         fun groups(query: String) = search.search(query).practice.filterIsInstance<PracticeHit.Words>().map { it.group }
         for (query in listOf("y or en", "y and en", "y et en")) assertContains(groups(query), WordGroup.YEn, query)
         for (query in listOf("pronoun order", "double pronouns", "doubles pronoms")) assertContains(groups(query), WordGroup.Order, query)
+    }
+
+    @Test
+    fun aContrastOfTensesIsFoundEitherWayRound() {
+        fun groups(query: String) = search.search(query).practice.filterIsInstance<PracticeHit.Contrast>().map { it.group }
+        for (query in listOf("passé composé vs imparfait", "imparfait vs passé composé", "passe compose or imparfait", "imparfait ou passé composé")) assertContains(groups(query), TenseGroup.ImparfaitPasseCompose, query)
+        for (query in listOf("futur simple vs futur proche", "futur proche or futur simple")) assertContains(groups(query), TenseGroup.ProcheSimple, query)
+        for (query in listOf("when to use the subjonctif", "indicatif vs subjonctif")) assertContains(groups(query), TenseGroup.SubjonctifIndicatif, query)
+        assertContains(groups("conditional perfect"), TenseGroup.ConditionnelPasse)
+        assertContains(placesFor("compare the tenses"), SearchPlace.CompareTenses)
     }
 
     @Test

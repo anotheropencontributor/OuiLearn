@@ -62,6 +62,7 @@ from Tue | lesson | a2-weekend | Tell what you did
 - Constructions, such as *avoir beau*: `Tue | constructions | 10`. Right answers, 5 to 20.
 - Linking words: `Tue | linking words | 10`. Right answers, 5 to 20.
 - Small words, such as *y* and *en* or the order of pronouns: `Mon Wed | small words | y-en | 10`. The name in the middle is a group from the list below. Without it, `Mon Wed | small words | 10`, any group counts. Right answers, 5 to 30.
+- Choosing the right tense in a story, such as imparfait or passé composé: `Tue Thu | which tense | imparfait-passe-compose | 10`. The name in the middle is a group from the list below. Without it, `Tue Thu | which tense | 10`, any group counts. For the forms of a tense, use `conjugation`. Right answers, 5 to 30.
 - Any lesson: `Mon | lessons | 1`. Lessons, 1 or 2. Each student does the next one for their level.
 - Any text: `Sat | texts | 1`. Texts, 1 or 2. Each student gets one at their level.
 - New cards: `every day | new words`. Flashcards already include them, so this is only for a course that asks for new cards each day. The student's own setting says how many, so there is no number.
@@ -70,7 +71,7 @@ from Tue | lesson | a2-weekend | Tell what you did
 
 The amounts above suit most classes. The app takes higher ones too, so go over them only if the teacher asks.
 
-Steps for small words and culture, texts that say “about culture”, and the topics `countries` and `places` need OuiLearn 2.3.0 or later. An earlier version can't read a line it doesn't know, so if you use one, tell the teacher after the block that students should update first.
+Steps for small words, for which tense, and for culture, texts that say “about culture”, and the topics `countries` and `places` need OuiLearn 2.3.0 or later. An earlier version can't read a line it doesn't know, so if you use one, tell the teacher after the block that students should update first.
 
 The title after a lesson or a text is there for people to read. The app goes by the name before it.
 
@@ -243,6 +244,27 @@ Each has the level it starts at.
 - `dans-en` | A2 | Dans or en | Time, places, and transport: dans une heure, en ville
 - `lequel` | B1 | Lequel | Which one: lequel, avec laquelle, auquel, duquel
 - `ce-qui` | B1 | Ce qui or ce que | What, inside a sentence: dis-moi ce que tu veux
+
+## Groups of tenses to tell apart, for `which tense`
+
+Each has the level it starts at.
+
+- `passe-recent` | A1 | Passé récent, présent, futur proche | *je viens de manger* (I’ve just eaten)
+- `imparfait-passe-compose` | A2 | Imparfait or passé composé | *il dormait, elle est entrée* (he was asleep, she came in)
+- `depuis` | A2 | Depuis | *je vis ici depuis un an* (I’ve lived here for a year)
+- `etre-avoir` | A2 | Être or avoir | *elle a sorti le chien* (she took the dog out)
+- `plus-que-parfait` | B1 | Plus-que-parfait | *elle était déjà partie* (she’d already left)
+- `passe-simple` | B2 | Passé simple | *elle ouvrit la porte* (she opened the door)
+- `futur-proche-simple` | A2 | Futur proche or futur simple | *je vais partir, je partirai* (I’m going to leave, I’ll leave)
+- `quand-futur` | B1 | Quand and the future | *quand tu arriveras* (when you get here)
+- `futur-conditionnel` | B1 | Futur or conditionnel | *il a dit qu’il viendrait* (he said he’d come)
+- `futur-anterieur` | B2 | Futur antérieur | *quand j’aurai fini* (when I’ve finished)
+- `si` | B1 | Sentences with si | *si j’avais le temps* (if I had the time)
+- `conditionnel-passe` | B2 | Conditionnel passé | *j’aurais dû venir* (I should have come)
+- `subjonctif-indicatif` | B1 | Subjonctif or indicatif | *je veux qu’il vienne* (I want him to come)
+- `subjonctif-infinitif` | B1 | Subjonctif or infinitif | *avant de partir* (before leaving)
+- `subjonctif-sens` | B2 | Two moods, two meanings | *quelqu’un qui sache* (someone who’d know)
+- `subjonctif-passe` | B2 | Subjonctif passé | *content qu’il soit venu* (glad he came)
 
 ## Topics, for `topic`
 

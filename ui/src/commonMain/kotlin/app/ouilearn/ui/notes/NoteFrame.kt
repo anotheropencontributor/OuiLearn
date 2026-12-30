@@ -349,6 +349,31 @@ fun WriteNoteButton(page: NotePage) {
 @Composable
 fun writeNoteItem(page: NotePage): MenuItem? = rememberWriteNote(page)?.let { (_, press) -> MenuItem(stringResource(Res.string.note_label), "note.text", press) }
 
+/**
+ * Opens the note the learner wrote today, or a new one, on the page it is given: a part of a page that has notes
+ * of its own, such as a tense. It opens where the page's own note does. [onOpen] opens a page. Null where there are no notes.
+ */
+@Composable
+fun rememberNoteWriter(onOpen: (Any) -> Unit): ((NotePage) -> Unit)? {
+    val frame = LocalNoteFrame.current ?: return null
+    val open = LocalOpenNotes.current ?: return null
+    // The button can be in a sheet that closes as the note opens.
+    val scope = appContainer().scope
+    val name = rememberFullDay()
+    val latest by rememberUpdatedState(onOpen)
+    return { page ->
+        scope.launch {
+            val start = open.today(name)
+            if (frame.place == NotePlace.OwnPage) {
+                latest(NoteRoute(start.id, start.title, page.kind.name, page.id, write = true))
+            } else {
+                frame.page = page
+                open.openBeside(start, page)
+            }
+        }
+    }
+}
+
 /** Whether the note is open beside [page], and what opens and closes it. */
 @Composable
 private fun rememberWriteNote(page: NotePage): Pair<Boolean, () -> Unit>? {
@@ -371,6 +396,7 @@ private fun rememberWriteNote(page: NotePage): Pair<Boolean, () -> Unit>? {
             scope.launch {
                 try {
                     val start = open.today(name)
+                    if (beside) frame.page = page
                     if (beside) open.openBeside(start, page) else frame.nav.open(NoteRoute(start.id, start.title, page.kind.name, page.id, write = true))
                 } finally {
                     opening = false

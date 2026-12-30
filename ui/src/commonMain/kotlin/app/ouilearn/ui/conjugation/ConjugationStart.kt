@@ -18,8 +18,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -28,6 +30,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.HourglassEmpty
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -74,6 +78,7 @@ import app.ouilearn.data.NotePage
 import app.ouilearn.data.Settings
 import app.ouilearn.data.Trainer
 import app.ouilearn.ui.EnglishChoice
+import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.AppSheet
 import app.ouilearn.ui.components.CheckRow
 import app.ouilearn.ui.components.Chevron
@@ -82,10 +87,12 @@ import app.ouilearn.ui.components.ExampleTileGrid
 import app.ouilearn.ui.components.FrenchHeading
 import app.ouilearn.ui.components.FrenchText
 import app.ouilearn.ui.components.LazyScrollCueBox
+import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.NotePanel
 import app.ouilearn.ui.components.NotePanelToCome
 import app.ouilearn.ui.components.OptionRow
+import app.ouilearn.ui.components.PageRow
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.PressRow
 import app.ouilearn.ui.components.SetupPage
@@ -155,11 +162,13 @@ import app.ouilearn.ui.res.conj_verb_common
 import app.ouilearn.ui.res.conj_verb_irregular
 import app.ouilearn.ui.res.conj_verb_own
 import app.ouilearn.ui.res.conj_verbs_title
+import app.ouilearn.ui.res.conj_when_line
 import app.ouilearn.ui.res.phrase_round_size
 import app.ouilearn.ui.res.phrase_round_title
 import app.ouilearn.ui.res.round_keep_going
 import app.ouilearn.ui.res.round_keep_going_help
 import app.ouilearn.ui.res.trainer_recommended
+import app.ouilearn.ui.res.which_tense_title
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
@@ -172,7 +181,7 @@ import org.jetbrains.compose.resources.stringResource
  * verb written out in full, another one each day.
  */
 @Composable
-internal fun ConjugationStart(vm: ConjugationViewModel, verbs: List<ConjugationVerb>?, beginning: Boolean, padding: PaddingValues, settings: Settings, onChange: () -> Unit, onOpenEntry: (String) -> Unit) {
+internal fun ConjugationStart(vm: ConjugationViewModel, verbs: List<ConjugationVerb>?, beginning: Boolean, padding: PaddingValues, settings: Settings, onChange: () -> Unit, onOpenEntry: (String) -> Unit, onOpenLink: (AppLink) -> Unit) {
     val choices by vm.choices.collectAsStateWithLifecycle()
     val level by vm.level.collectAsStateWithLifecycle()
     val written by vm.written.collectOnceInPlace()
@@ -205,7 +214,16 @@ internal fun ConjugationStart(vm: ConjugationViewModel, verbs: List<ConjugationV
                 problem = if (verbs?.isEmpty() == true) stringResource(Res.string.conj_no_verbs) else null,
             )
         },
-        choices = { layout -> SingleTenses(level, layout, allTenses, { allTenses = !allTenses }, enabled = verbs?.isEmpty() != true) { vm.start(setOf(it)) } },
+        choices = { layout ->
+            SingleTenses(level, layout, allTenses, { allTenses = !allTenses }, enabled = verbs?.isEmpty() != true) { vm.start(setOf(it)) }
+            Spacer(Modifier.height(Spacing.m))
+            PageRow(
+                Icons.Outlined.HourglassEmpty,
+                stringResource(Res.string.which_tense_title),
+                { onOpenLink(AppLink(LinkKind.WhichTense, "", "")) },
+                detail = stringResource(Res.string.conj_when_line),
+            )
+        },
         worth = { layout ->
             val columns = layout != TrainerLayout.One
             val verb = written

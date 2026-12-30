@@ -52,6 +52,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.sp
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
@@ -175,17 +176,17 @@ private val ABOUT = 48.dp
  * [tiles] no larger than what they hold: two across on a phone, with the icon over the name, and three or four on a
  * wide page, with the icon beside it. They share [height] only as far as it doesn't leave them empty. One left
  * over fills its row. Where the text is too large for two across, each tile gets a row. Groups of tiles on one
- * page look [alike] when each is given all of them.
+ * page look [alike] when each is given all of them, and [rowHeight] in place of a height to share.
  */
 @Composable
-fun SquareTiles(tiles: List<Tile>, height: Dp, alike: List<Tile> = tiles) {
+fun SquareTiles(tiles: List<Tile>, height: Dp = Dp.Unspecified, alike: List<Tile> = tiles, rowHeight: Dp = Dp.Unspecified) {
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         fun wide(columns: Int) = (maxWidth - TILE_GAP * (columns - 1)) / columns
         val small = MaterialTheme.typography.titleSmall
         val line = MaterialTheme.typography.bodySmall
         val large = nameBesideIcon()
         val largeLine = MaterialTheme.typography.bodyMedium
-        fun tall(rows: Int, highest: Dp) = ((height - TILE_GAP * (rows - 1)) / rows).coerceIn(0.dp, highest)
+        fun tall(rows: Int, highest: Dp) = (if (rowHeight.isSpecified) rowHeight else (height - TILE_GAP * (rows - 1)) / rows).coerceIn(0.dp, highest)
         fun beside(columns: Int, inset: Dp) = wide(columns) - inset * 2 - BESIDE_ICON - Spacing.l
         // Every group on the page has the same room at the sides, so the narrowest tiles decide. No name takes one more line for it.
         val roomForMore = labelsFit(alike.mapNotNull { it.line }, beside(4, Spacing.xl), largeLine, min = largeLine.fontSize) &&

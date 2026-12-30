@@ -43,6 +43,13 @@
     <string name="gender_ending_prompt">Cette terminaison est-elle masculine ou féminine?</string>
     <string name="gender_double_question">Quel genre donne ce sens?</string>
     <string name="gender_question">Masculin ou féminin?</string>
+    <string name="which_tense_title">Quel temps choisir?</string>
+    <string name="which_tense_question">Quel temps convient à l’histoire?</string>
+    <string name="which_tense_meaning">Ces phrases sont toutes correctes. Laquelle veut dire ceci?</string>
+    <string name="which_tense_link">Quel temps choisir? %1$s</string>
+    <string name="compare_tenses_practise">S’entraîner : Quel temps choisir?</string>
+    <string name="info_which_tense_title">Quel temps choisir?</string>
+    <string name="info_which_tense_body">De petites histoires dont il manque les verbes. Pour chacun, vous trouvez le temps qui convient : imparfait ou passé composé, futur proche ou futur simple, ce qui suit si, subjonctif ou indicatif, et d’autres encore. Les groupes les plus importants à votre niveau sont cochés jusqu’à ce que vous en choisissiez d’autres. Le conditionnel passé et le subjonctif passé attendent que vous les cochiez.\n\nQuand deux temps conviennent, les deux comptent, et la réponse dit ce qui change dans le sens. Elle montre aussi les mots de l’histoire qui annoncent un temps, comme « depuis ». Jusqu’au A2, vous choisissez la forme dans une liste. Au B1 et au B2, vous la tapez quand vous réussissez bien dans un groupe; à partir du C1, vous la tapez dès le début. **Modifier** permet de tout régler.\n\nCe que vous manquez souvent revient plus souvent, et rien ici ne change vos révisions. Vingt bonnes réponses au premier essai donnent une étoile.</string>
     <string name="places_how_many">Combien de questions?</string>
     <string name="practice_situations">Que diriez-vous?</string>
     <string name="info_situations_body">Plusieurs façons de dire la même chose, du plus soutenu au plus familier, classées selon ce que vous voulez faire : remercier, exprimer un désaccord, changer de sujet. Touchez une expression pour l’ouvrir ou ajoutez-la à vos nouvelles cartes. « Que diriez-vous? » décrit un moment : cherchez ce que vous diriez, puis comparez avec les expressions qui conviennent.</string>

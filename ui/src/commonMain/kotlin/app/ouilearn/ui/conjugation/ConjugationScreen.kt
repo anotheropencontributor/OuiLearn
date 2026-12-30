@@ -62,6 +62,7 @@ import app.ouilearn.ui.components.AnswerChoice
 import app.ouilearn.ui.components.AnswerKeys
 import app.ouilearn.ui.components.AnswerLink
 import app.ouilearn.ui.components.AnswerPanel
+import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.Ask
 import app.ouilearn.ui.components.CentredColumn
 import app.ouilearn.ui.components.CentredLine
@@ -163,7 +164,7 @@ import org.jetbrains.compose.resources.stringResource
  * questions. With [preset] tenses, from a lesson or a routine, it starts with them at once.
  */
 @Composable
-fun ConjugationScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, onOpenLesson: (String) -> Unit = {}, preset: Set<VerbTense> = emptySet(), verb: String? = null) {
+fun ConjugationScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, onOpenLesson: (String) -> Unit = {}, onOpenLink: (AppLink) -> Unit = {}, preset: Set<VerbTense> = emptySet(), verb: String? = null) {
     val container = appContainer()
     val vm = appViewModel {
         ConjugationViewModel(
@@ -251,7 +252,7 @@ fun ConjugationScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, on
             val s = settings ?: return@PageScaffold
             if (starting) return@PageScaffold StillReading(padding)
             if (!started && !changing) {
-                ConjugationStart(vm, verbs, beginning, padding, s, onChange = { vm.stop(); changing = true }, onOpenEntry)
+                ConjugationStart(vm, verbs, beginning, padding, s, onChange = { vm.stop(); changing = true }, onOpenEntry, onOpenLink)
                 return@PageScaffold
             }
             CentredColumn(padding, Modifier.imePadding(), overview = if (started && end == null) { { DrillStatus(vm, onSetup = { vm.stop(); changing = true }) } } else null, halves = started) {

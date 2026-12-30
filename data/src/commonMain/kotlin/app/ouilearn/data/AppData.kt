@@ -89,8 +89,9 @@ class AppData(
     override val phraseSetup = PhraseSetup(store(PHRASES))
     override val genderSetup = GenderSetup(store(GENDER))
     override val smallWordsSetup = SmallWordsSetup(store(SMALL_WORDS))
+    override val whichTenseSetup = WhichTenseSetup(store(WHICH_TENSE))
     private val trainers = TrainerChoices(
-        mapOf(CONJUGATION to conjugationSetup, PHRASES to phraseSetup, GENDER to genderSetup, SMALL_WORDS to smallWordsSetup),
+        mapOf(CONJUGATION to conjugationSetup, PHRASES to phraseSetup, GENDER to genderSetup, SMALL_WORDS to smallWordsSetup, WHICH_TENSE to whichTenseSetup),
     )
 
     /** Keeps the latest settings warm, so a recreated screen has them from its first frame. */
@@ -379,6 +380,7 @@ class AppData(
         phraseSetup.clear()
         genderSetup.clear()
         smallWordsSetup.clear()
+        whichTenseSetup.clear()
         waitingTexts.clear()
         forms.clear()
         lookUps.clear()
@@ -429,6 +431,7 @@ class AppData(
         const val PHRASES = "phrase_practice"
         const val GENDER = "gender_practice"
         const val SMALL_WORDS = "small_words_practice"
+        const val WHICH_TENSE = "which_tense_practice"
         const val LAST_ACTIVITY = "last_activity"
         const val READING_POSITIONS = "reading_positions"
         const val WAITING_TEXTS = "waiting_texts"

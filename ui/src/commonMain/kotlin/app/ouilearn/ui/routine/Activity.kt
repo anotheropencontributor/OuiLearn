@@ -17,6 +17,7 @@ import androidx.compose.material.icons.outlined.Celebration
 import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.Extension
 import androidx.compose.material.icons.outlined.FormatQuote
+import androidx.compose.material.icons.outlined.HourglassEmpty
 import androidx.compose.material.icons.outlined.JoinInner
 import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material.icons.outlined.Public
@@ -36,6 +37,7 @@ import app.ouilearn.ui.PractiseRoute
 import app.ouilearn.ui.SmallWordsRoute
 import app.ouilearn.ui.StudyRoute
 import app.ouilearn.ui.TopicsRoute
+import app.ouilearn.ui.WhichTenseRoute
 import app.ouilearn.ui.phrasebook.LearnSection
 import app.ouilearn.ui.phrases.title
 import app.ouilearn.ui.res.Res
@@ -60,8 +62,10 @@ import app.ouilearn.ui.res.routine_kind_reviews
 import app.ouilearn.ui.res.routine_kind_situations
 import app.ouilearn.ui.res.routine_kind_small_words
 import app.ouilearn.ui.res.routine_kind_topic
+import app.ouilearn.ui.res.routine_kind_which_tense
 import app.ouilearn.ui.res.small_words_title
 import app.ouilearn.ui.res.topics_title
+import app.ouilearn.ui.res.which_tense_title
 import org.jetbrains.compose.resources.StringResource
 
 /**
@@ -88,6 +92,8 @@ val RoutineKind.activity: Activity
             Activity(Res.string.gender_title, Res.string.routine_kind_gender, Icons.Outlined.SwapHoriz, GenderRoute)
         RoutineKind.SmallWords ->
             Activity(Res.string.small_words_title, Res.string.routine_kind_small_words, Icons.Outlined.JoinInner, SmallWordsRoute)
+        RoutineKind.WhichTense ->
+            Activity(Res.string.which_tense_title, Res.string.routine_kind_which_tense, Icons.Outlined.HourglassEmpty, WhichTenseRoute())
         RoutineKind.Conjugation ->
             Activity(Res.string.conj_title, Res.string.routine_kind_conjugation, Icons.Outlined.Translate, ConjugationRoute())
         RoutineKind.Expressions ->

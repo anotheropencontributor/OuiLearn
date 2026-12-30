@@ -22,6 +22,7 @@ import app.ouilearn.core.phrases.PhraseExercise
 import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.smallwords.WordGroup
 import app.ouilearn.core.text.VerbTense
+import app.ouilearn.core.whichtense.TenseGroup
 import app.ouilearn.data.db.OuiDatabase
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -87,10 +88,13 @@ class TrainerChoicesTest {
         }
         genderSetup.choose(GenderPractice.Endings)
         smallWordsSetup.choose(SmallWordsPractice(WordGroup.entries.take(2).toSet(), typing = true, endless = true))
+        whichTenseSetup.choose(WhichTensePractice(setOf(TenseGroup.Si, TenseGroup.SubjonctifPasse), TenseAnswering.Type, endless = true))
+        listOf(true, false, true).forEach { whichTenseSetup.answered(TenseGroup.Si, it) }
     }
 
     private fun AppData.choices(): List<Any?> = listOf(
         conjugationSetup.choices.value, VerbTense.entries.map(conjugationSetup::rightIn), phraseSetup.choices.value, genderSetup.practice.value, smallWordsSetup.practice.value,
+        whichTenseSetup.practice.value, whichTenseSetup.answers.value,
     )
 
     @Test
@@ -138,6 +142,7 @@ class TrainerChoicesTest {
                         AppData.PHRASES to mapOf("Expressions_exercises" to "Function,Dance", "Expressions_levels" to "A1,Z9", "Expressions_levels_picked" to "true", "Expressions_round" to "100000"),
                         AppData.GENDER to mapOf("practice" to "Neuter"),
                         AppData.SMALL_WORDS to mapOf("length" to "Longer", "groups" to "nothing,", "typing" to "maybe"),
+                        AppData.WHICH_TENSE to mapOf("length" to "Longer", "groups" to "nothing,", "answering" to "maybe", "answers" to "si=1x0,nothing=1,depuis=,="),
                         "a_later_trainer" to mapOf("a" to "b"),
                     ),
                 )
@@ -151,6 +156,8 @@ class TrainerChoicesTest {
         assertEquals(PhraseChoices.defaults(PhraseKind.Expressions).copy(levels = setOf(Level.A1), levelsPicked = true), phrases)
         assertNull(one.app.genderSetup.practice.value)
         assertEquals(SmallWordsPractice(), one.app.smallWordsSetup.practice.value)
+        assertEquals(WhichTensePractice(), one.app.whichTenseSetup.practice.value)
+        assertEquals(mapOf(TenseGroup.Si to listOf(true, false)), one.app.whichTenseSetup.answers.value)
     }
 
     /** Nothing ticked is known here, so what is ticked follows the level, as before the learner chose. */

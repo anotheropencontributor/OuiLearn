@@ -27,6 +27,7 @@ import androidx.compose.material.icons.outlined.FormatQuote
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Spellcheck
 import androidx.compose.material.icons.outlined.Style
+import androidx.compose.material.icons.outlined.Timeline
 import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
@@ -102,6 +103,8 @@ import app.ouilearn.ui.res.info_small_words_body
 import app.ouilearn.ui.res.info_small_words_title
 import app.ouilearn.ui.res.info_topics_body
 import app.ouilearn.ui.res.info_topics_title
+import app.ouilearn.ui.res.info_which_tense_body
+import app.ouilearn.ui.res.info_which_tense_title
 import app.ouilearn.ui.res.lesson_practise_step
 import app.ouilearn.ui.res.lesson_practise_tense
 import app.ouilearn.ui.res.links_conjugation_tenses
@@ -139,6 +142,7 @@ import app.ouilearn.ui.res.settings_topic_practice_counts
 import app.ouilearn.ui.res.settings_topic_practice_counts_help
 import app.ouilearn.ui.res.settings_ui_text_size
 import app.ouilearn.ui.res.small_words_title
+import app.ouilearn.ui.res.which_tense_link
 import app.ouilearn.ui.res.words_link
 import app.ouilearn.ui.routine.activity
 import app.ouilearn.ui.smallwords.title
@@ -147,6 +151,7 @@ import app.ouilearn.ui.theme.LARGEST_TEXT
 import app.ouilearn.ui.theme.LocalPageZoom
 import app.ouilearn.ui.theme.SMALLEST_TEXT
 import app.ouilearn.ui.theme.Spacing
+import app.ouilearn.ui.whichtense.title
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
@@ -174,6 +179,9 @@ enum class LinkKind(val routine: RoutineKind? = null) {
     Verb,
     Gender(RoutineKind.LeOuLa),
     SmallWords(RoutineKind.SmallWords),
+    /** A round on the groups in [AppLink.id], or the first page without any. */
+    WhichTense(RoutineKind.WhichTense),
+    CompareTenses,
     Expressions(RoutineKind.Expressions),
     Constructions(RoutineKind.Constructions),
     LinkingWords(RoutineKind.LinkingWords),
@@ -213,6 +221,7 @@ fun LinkChips(links: List<AppLink>, onOpen: (AppLink) -> Unit) {
                             LinkKind.Topic -> Icons.Outlined.Category
                             LinkKind.Grammar -> Icons.Outlined.Spellcheck
                             LinkKind.Family -> Icons.Outlined.FormatQuote
+                            LinkKind.CompareTenses -> Icons.Outlined.Timeline
                             LinkKind.Word, LinkKind.GrammarWord -> Icons.Outlined.Style
                             else -> Icons.Outlined.Translate
                         },
@@ -241,6 +250,7 @@ fun practiceLinks(practice: Practice): List<AppLink> {
     if (practice.gender) links += AppLink(LinkKind.Gender, "", stringResource(Res.string.gender_title), asWritten = true)
     // One link for each group, which names what it asks.
     practice.wordChoices.forEach { links += AppLink(LinkKind.SmallWords, it.toString(), stringResource(Res.string.words_link, stringResource(it.group.title)), asWritten = true) }
+    practice.tenseGroups.forEach { links += AppLink(LinkKind.WhichTense, it.id, stringResource(Res.string.which_tense_link, stringResource(it.title)), asWritten = true) }
     PhraseKind.entries.forEach { kind ->
         val ids = practice.phrases(kind)
         if (ids.isNotEmpty()) {
@@ -354,6 +364,7 @@ enum class FeatureInfo(
     EasierWords(Res.string.info_easier_title, Res.string.info_easier_body, listOf(InfoSetting.MixEasier)),
     Mistakes(Res.string.info_mistakes_title, Res.string.info_mistakes_body, listOf(InfoSetting.MixLevels, InfoSetting.StrictAccents, InfoSetting.SoundEffects)),
     SmallWords(Res.string.info_small_words_title, Res.string.info_small_words_body, listOf(InfoSetting.MixLevels, InfoSetting.StrictAccents, InfoSetting.SoundEffects)),
+    WhichTense(Res.string.info_which_tense_title, Res.string.info_which_tense_body, listOf(InfoSetting.MixLevels, InfoSetting.StrictAccents, InfoSetting.SoundEffects)),
     Gender(Res.string.info_gender_title, Res.string.info_gender_body, listOf(InfoSetting.GenderAdvancedExceptions, InfoSetting.MixLevels, InfoSetting.SoundEffects, InfoSetting.OtherRegion)),
     Topics(Res.string.info_topics_title, Res.string.info_topics_body, listOf(InfoSetting.TopicPracticeCounts, InfoSetting.OtherRegion)),
     Conjugation(Res.string.info_conj_title, Res.string.info_conj_body, listOf(InfoSetting.MixLevels, InfoSetting.StrictAccents, InfoSetting.SoundEffects)),

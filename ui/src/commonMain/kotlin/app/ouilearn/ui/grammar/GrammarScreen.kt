@@ -46,13 +46,15 @@ import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.compare_tenses_line
+import app.ouilearn.ui.res.compare_tenses_title
 import app.ouilearn.ui.res.grammar_title
 import app.ouilearn.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
 /** Every point of grammar in groups, all levels on one page, with the one open beside them on a wide window ([pane]). */
 @Composable
-fun GrammarScreen(onBack: () -> Unit, onOpen: (String) -> Unit, pane: @Composable (String) -> Unit) {
+fun GrammarScreen(onBack: () -> Unit, onOpen: (String) -> Unit, onCompare: () -> Unit, pane: @Composable (String) -> Unit) {
     val content = appContainer().content
     val points by produceState<GrammarPoints?>(null) { value = content.grammarPoints() }
     var shown by rememberSaveable { mutableStateOf<String?>(null) }
@@ -63,14 +65,14 @@ fun GrammarScreen(onBack: () -> Unit, onOpen: (String) -> Unit, pane: @Composabl
         val open = shown ?: all.byGroup().first().second.first().id
         Box(Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize()) {
             ListBesidePage(open, { PageColumn(BesideListWidth) { pane(it) } }) { beside ->
-                PointList(all, open.takeIf { beside }) { if (beside) shown = it else onOpen(it) }
+                PointList(all, open.takeIf { beside }, onCompare) { if (beside) shown = it else onOpen(it) }
             }
         }
     }
 }
 
 @Composable
-private fun PointList(points: GrammarPoints, open: String?, onOpen: (String) -> Unit) {
+private fun PointList(points: GrammarPoints, open: String?, onCompare: () -> Unit, onOpen: (String) -> Unit) {
     val french = frenchUi()
     val list = rememberLazyListState()
     ScrollToTopOnReselect(list)
@@ -85,6 +87,13 @@ private fun PointList(points: GrammarPoints, open: String?, onOpen: (String) -> 
                     Modifier.padding(start = PLACE_INSET, end = PLACE_INSET, top = if (i == 0) Spacing.s else Spacing.xl, bottom = Spacing.xs),
                 )
             }
+            // The page that has all the tenses side by side comes before the points on each of them.
+            if (group.id == TENSES) {
+                item(key = "compare") {
+                    PlaceRow(null, stringResource(Res.string.compare_tenses_title), stringResource(Res.string.compare_tenses_line), onCompare)
+                    PlaceDivider()
+                }
+            }
             itemsIndexed(inGroup, key = { _, it -> it.id }) { n, point ->
                 if (n > 0) PlaceDivider()
                 PlaceRow(null, point.title(french), point.line(french), { onOpen(point.id) }, open = point.id == open)
@@ -92,3 +101,6 @@ private fun PointList(points: GrammarPoints, open: String?, onOpen: (String) -> 
         }
     }
 }
+
+/** The group of points that the comparison goes with. */
+private const val TENSES = "tenses"

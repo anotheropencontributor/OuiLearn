@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -110,6 +111,9 @@ private const val FOLDED_FEEDBACK_SHARE = 0.66f
 /** About how tall a question and its feedback are together. A third of what a wide window has beyond that goes over them. */
 private val TOGETHER = 600.dp
 
+/** From this width, a question that is a text to read has its answers and its feedback beside it. */
+private val APART_WIDTH = 840.dp
+
 /** True for a question that has a half of the page to itself, where a word on its own is drawn larger. */
 private val LocalAloneInHalf = compositionLocalOf { false }
 
@@ -130,7 +134,8 @@ private val LocalRightAnswer = staticCompositionLocalOf<(LayoutCoordinates) -> U
  * What the question asks is in [ask], and what answers it in [content]. While a device stands half
  * open, the two and the feedback go to the halves on either side of its fold. A question answered
  * at the keyboard ([typed]) stays above a fold across the page, since the keyboard covers what is
- * below, all but the accents and buttons next to the fold.
+ * below, all but the accents and buttons next to the fold. [apart] is for a question that is a text to read: a
+ * wide window has the text on the left, and the answers and the feedback on the right.
  */
 @Composable
 fun QuestionPage(
@@ -139,6 +144,7 @@ fun QuestionPage(
     onNext: () -> Unit,
     feedback: @Composable () -> Unit,
     typed: Boolean = false,
+    apart: Boolean = false,
     ask: @Composable ColumnScope.() -> Unit,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -196,6 +202,30 @@ fun QuestionPage(
         val wide = LocalWideLayout.current
         // The room over a question is the same before and after it is answered.
         val over = if (wide) ((maxHeight - TOGETHER * readingScale()) / 3).coerceAtLeast(0.dp) else 0.dp
+        if (apart && wide && maxWidth >= APART_WIDTH * readingScale()) {
+            val arrival = rememberArrival(key)
+            Row(Modifier.fillMaxSize().then(swipes).padding(top = over)) {
+                val told = rememberScrollState()
+                ScrollCueBox(told, MaterialTheme.colorScheme.background, Modifier.weight(1f).fillMaxHeight()) {
+                    Column(
+                        Modifier.fillMaxSize().verticalScroll(told).entrance(arrival, rise = 16.dp, inPlace = true).padding(QUESTION_PADDING),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                    ) { asked() }
+                }
+                Column(Modifier.weight(1f).fillMaxHeight()) {
+                    ScrollCueBox(scroll, MaterialTheme.colorScheme.background, Modifier.weight(1f, fill = false).fillMaxWidth()) {
+                        Column(
+                            Modifier.fillMaxWidth().verticalScroll(scroll).entrance(arrival, rise = 16.dp, inPlace = true).onGloballyPositioned { page = it }.padding(QUESTION_PADDING),
+                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            CompositionLocalProvider(LocalRightAnswer provides tellRightAnswer, LocalAnswerCursor provides cursor, LocalQuestionScroll provides scroll) { offered() }
+                        }
+                    }
+                    if (answered) Box(Modifier.heightIn(max = most).pageFoot()) { feedback() }
+                }
+            }
+            return@BoxWithConstraints
+        }
         Column(Modifier.fillMaxSize().then(swipes).padding(top = over)) {
             ScrollCueBox(scroll, MaterialTheme.colorScheme.background, Modifier.weight(1f, fill = !wide).fillMaxWidth()) {
                 Box((if (wide) Modifier.fillMaxWidth() else Modifier.fillMaxSize()).verticalScroll(scroll)) {

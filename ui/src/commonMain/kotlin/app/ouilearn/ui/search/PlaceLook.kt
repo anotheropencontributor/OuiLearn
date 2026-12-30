@@ -30,6 +30,7 @@ import androidx.compose.material.icons.outlined.FitnessCenter
 import androidx.compose.material.icons.outlined.FormatQuote
 import androidx.compose.material.icons.outlined.Headphones
 import androidx.compose.material.icons.outlined.History
+import androidx.compose.material.icons.outlined.HourglassEmpty
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Insights
 import androidx.compose.material.icons.outlined.JoinInner
@@ -40,6 +41,7 @@ import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.Spellcheck
 import androidx.compose.material.icons.outlined.SwapHoriz
+import androidx.compose.material.icons.outlined.Timeline
 import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material.icons.outlined.WbSunny
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -47,6 +49,7 @@ import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.search.SearchPlace
 import app.ouilearn.ui.AboutRoute
+import app.ouilearn.ui.CompareTensesRoute
 import app.ouilearn.ui.ConjugationRoute
 import app.ouilearn.ui.CultureRoute
 import app.ouilearn.ui.EditRoute
@@ -69,6 +72,7 @@ import app.ouilearn.ui.TAB_SETTINGS
 import app.ouilearn.ui.TAB_TODAY
 import app.ouilearn.ui.TopicsRoute
 import app.ouilearn.ui.TriageRoute
+import app.ouilearn.ui.WhichTenseRoute
 import app.ouilearn.ui.WordListRoute
 import app.ouilearn.ui.WordsRoute
 import app.ouilearn.ui.browse.ListPart
@@ -84,6 +88,8 @@ import app.ouilearn.ui.res.browse_grammar_line
 import app.ouilearn.ui.res.browse_my_cards
 import app.ouilearn.ui.res.browse_notes_line
 import app.ouilearn.ui.res.browse_situations_line
+import app.ouilearn.ui.res.compare_tenses_line
+import app.ouilearn.ui.res.compare_tenses_title
 import app.ouilearn.ui.res.conj_title
 import app.ouilearn.ui.res.culture_line
 import app.ouilearn.ui.res.culture_title
@@ -126,6 +132,8 @@ import app.ouilearn.ui.res.share_title
 import app.ouilearn.ui.res.small_words_title
 import app.ouilearn.ui.res.topics_title
 import app.ouilearn.ui.res.triage_title
+import app.ouilearn.ui.res.which_tense_line
+import app.ouilearn.ui.res.which_tense_title
 import app.ouilearn.ui.settings.SettingsFolder
 import app.ouilearn.ui.stats.ProgressPart
 import org.jetbrains.compose.resources.StringResource
@@ -140,6 +148,8 @@ val SearchPlace.look: PlaceLook
     get() = when (this) {
         SearchPlace.Gender -> PlaceLook(Icons.Outlined.SwapHoriz, Res.string.gender_title, Res.string.practice_gender_line, GenderRoute)
         SearchPlace.SmallWords -> PlaceLook(Icons.Outlined.JoinInner, Res.string.small_words_title, Res.string.practice_small_words_line, SmallWordsRoute)
+        SearchPlace.WhichTense -> PlaceLook(Icons.Outlined.HourglassEmpty, Res.string.which_tense_title, Res.string.which_tense_line, WhichTenseRoute())
+        SearchPlace.CompareTenses -> PlaceLook(Icons.Outlined.Timeline, Res.string.compare_tenses_title, Res.string.compare_tenses_line, CompareTensesRoute)
         SearchPlace.Conjugation -> PlaceLook(Icons.Outlined.Translate, Res.string.conj_title, Res.string.practice_conjugation_line, ConjugationRoute())
         SearchPlace.Mistakes -> PlaceLook(Icons.Outlined.ErrorOutline, Res.string.mistakes_title, Res.string.practice_mistakes_line, MistakesRoute)
         SearchPlace.Expressions ->

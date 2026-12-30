@@ -20,6 +20,7 @@ import app.ouilearn.core.mistakes.Mistake
 import app.ouilearn.core.reading.ReadingText
 import app.ouilearn.core.smallwords.WordGroup
 import app.ouilearn.core.text.VerbTense
+import app.ouilearn.core.whichtense.TenseGroup
 
 /**
  * A page of the app that the search finds by its name. A [trainer] is listed with the practice, and
@@ -28,6 +29,7 @@ import app.ouilearn.core.text.VerbTense
 enum class SearchPlace(val trainer: Boolean, vararg val names: String) {
     Gender(true, "Le ou la", "Le or la", "genders", "genre", "masculine or feminine", "masculin ou féminin"),
     SmallWords(true, "Petits mots", "Small words", "prepositions", "prépositions", "pronouns", "pronoms", "little words"),
+    WhichTense(true, "Quel temps choisir", "Which tense", "tenses", "les temps", "choose the tense", "concordance des temps", "when to use"),
     Conjugation(true, "Conjugaison", "Conjugation", "verbs", "verbes"),
     Mistakes(true, "Erreurs fréquentes", "Common mistakes", "faux amis", "false friends", "words that sound alike", "homophones", "paronymes", "anglicismes", "calques"),
     Listening(true, "Écouter un texte", "Listen to a text", "listening", "écoute", "read aloud", "lire à voix haute", "audio"),
@@ -42,6 +44,7 @@ enum class SearchPlace(val trainer: Boolean, vararg val names: String) {
     Practice(false, "S’entraîner", "Practice", "exercices", "exercises", "drills"),
     Topics(false, "Thèmes", "Topics", "vocabulary lists", "listes de vocabulaire"),
     Grammar(false, "Grammaire", "Grammar"),
+    CompareTenses(false, "Comparer les temps", "Compare the tenses", "all the tenses", "tous les temps", "tense comparison", "comparison of tenses", "ligne du temps", "timeline"),
     Situations(false, "Situations"),
     Words(false, "Mots et expressions", "Words and expressions", "tous les mots", "all words", "word list", "liste de mots", "dictionary", "dictionnaire"),
     ExpressionList(false, "Expressions", "Expressions", "locutions", "idioms"),
@@ -78,6 +81,7 @@ sealed interface PracticeHit {
     data class Trainer(val place: SearchPlace) : PracticeHit
     data class Tense(val tense: VerbTense) : PracticeHit
     data class Words(val group: WordGroup) : PracticeHit
+    data class Contrast(val group: TenseGroup) : PracticeHit
     data class Slip(val mistake: Mistake) : PracticeHit
 }
 
@@ -119,6 +123,7 @@ class ContentSearch(
     private val topicSummaries = NameSearch(topics) { listOfNotNull(it.title, it.titleFr, it.summary, it.summaryFr) }
     private val tenseNames = NameSearch(VerbTense.entries.toList()) { TENSE_NAMES.getValue(it) }
     private val groupNames = NameSearch(WordGroup.entries.toList()) { WORD_GROUP_NAMES.getValue(it) }
+    private val tenseGroupNames = NameSearch(TenseGroup.entries.toList()) { TENSE_GROUP_NAMES.getValue(it) }
     private val trainerNames = NameSearch(SearchPlace.entries.filter { it.trainer }) { it.names.toList() }
     private val placeNames = NameSearch(SearchPlace.entries.filter { !it.trainer }) { it.names.toList() }
 
@@ -130,7 +135,7 @@ class ContentSearch(
             points = points.search(query),
             lessons = lessonNames.find(),
             practice = trainerNames.find().map(PracticeHit::Trainer) + tenseNames.find().map(PracticeHit::Tense) +
-                groupNames.find().map(PracticeHit::Words) + mistakeNames.find().map(PracticeHit::Slip),
+                groupNames.find().map(PracticeHit::Words) + tenseGroupNames.find().map(PracticeHit::Contrast) + mistakeNames.find().map(PracticeHit::Slip),
             situations = if (named) situationSearch.search(query) else emptyList(),
             texts = textNames.find(),
             topics = if (NOT_A_LETTER.split(query.lowercase()).all { it.isEmpty() || it in SMALL_WORDS }) emptyList() else (topicNames.find() + topicSummaries.find()).distinct(),
@@ -152,6 +157,29 @@ class ContentSearch(
         )
 
         /** What each group of Small words goes by, first its name in French. */
+        /** What the groups of Which tense? are called, with both ways round for those that compare two tenses. */
+        internal val TENSE_GROUP_NAMES: Map<TenseGroup, List<String>> = mapOf(
+            TenseGroup.JustDone to listOf("Passé récent, présent, futur proche", "venir de", "aller + infinitif", "aller + infinitive", "recent past and near future"),
+            TenseGroup.ImparfaitPasseCompose to listOf(
+                "Imparfait ou passé composé", "Imparfait or passé composé", "passé composé ou imparfait", "passé composé or imparfait", "imparfait vs passé composé", "passé composé vs imparfait",
+                "imparfait et passé composé", "passé composé et imparfait", "imparfait and passé composé", "passé composé and imparfait", "imperfect or perfect", "perfect or imperfect", "imperfect vs perfect", "past tenses", "temps du passé",
+            ),
+            TenseGroup.Depuis to listOf("Depuis", "depuis et le présent", "depuis and the present", "il y a que, ça fait que", "for and since"),
+            TenseGroup.EtreAvoir to listOf("Être ou avoir", "Être or avoir", "être vs avoir", "auxiliaires", "auxiliary verbs", "Dr Mrs Vandertramp", "sortir, monter, passer"),
+            TenseGroup.PlusQueParfait to listOf("Plus-que-parfait", "plus-que-parfait ou passé composé", "plus-que-parfait or passé composé", "plus-que-parfait vs passé composé", "passé composé vs plus-que-parfait", "pluperfect", "past perfect", "pqp"),
+            TenseGroup.PasseSimple to listOf("Passé simple", "passé simple ou imparfait", "passé simple or imparfait", "passé simple vs imparfait", "passé simple vs passé composé", "passé antérieur", "past historic", "literary past"),
+            TenseGroup.ProcheSimple to listOf("Futur proche ou futur simple", "Futur proche or futur simple", "futur simple ou futur proche", "futur simple or futur proche", "futur proche vs futur simple", "futur simple vs futur proche", "near or simple future"),
+            TenseGroup.QuandFutur to listOf("Quand et le futur", "Quand and the future", "quand + futur", "dès que, lorsque, aussitôt que", "when and the future"),
+            TenseGroup.FuturConditionnel to listOf("Futur ou conditionnel", "Futur or conditionnel", "futur vs conditionnel", "conditionnel vs futur", "futur dans le passé", "future in the past", "reported speech", "discours indirect"),
+            TenseGroup.FuturAnterieur to listOf("Futur antérieur", "futur antérieur ou futur simple", "futur antérieur or futur simple", "futur simple vs futur antérieur", "futur antérieur vs futur simple", "future perfect"),
+            TenseGroup.Si to listOf("Phrases avec si", "Sentences with si", "si + imparfait", "si et le conditionnel", "si and the conditionnel", "if clauses", "si clauses", "hypothèse"),
+            TenseGroup.ConditionnelPasse to listOf("Conditionnel passé", "si + plus-que-parfait", "conditionnel vs conditionnel passé", "conditional perfect", "past conditional", "regrets, reproches", "regrets and reproaches"),
+            TenseGroup.SubjonctifIndicatif to listOf("Subjonctif ou indicatif", "Subjonctif or indicatif", "indicatif ou subjonctif", "indicatif or subjonctif", "subjonctif vs indicatif", "indicatif vs subjonctif", "when to use the subjonctif", "quand employer le subjonctif", "subjunctive or indicative"),
+            TenseGroup.SubjonctifInfinitif to listOf("Subjonctif ou infinitif", "Subjonctif or infinitif", "infinitif ou subjonctif", "infinitif or subjonctif", "subjonctif vs infinitif", "avant que ou avant de", "avant que or avant de", "subjunctive or infinitive"),
+            TenseGroup.SubjonctifSens to listOf("Deux modes, deux sens", "Two moods, two meanings", "de sorte que, de façon que", "quelqu’un qui", "mood and meaning"),
+            TenseGroup.SubjonctifPasse to listOf("Subjonctif passé", "subjonctif ou subjonctif passé", "subjonctif or subjonctif passé", "subjonctif présent vs subjonctif passé", "past subjunctive"),
+        )
+
         internal val WORD_GROUP_NAMES: Map<WordGroup, List<String>> = mapOf(
             WordGroup.CountriesIn to listOf("En ou au", "En or au", "en au aux à", "countries", "pays", "in a country", "dans un pays"),
             WordGroup.CountriesFrom to listOf("Venir d’un pays", "From a country", "countries", "pays", "de du des d’"),

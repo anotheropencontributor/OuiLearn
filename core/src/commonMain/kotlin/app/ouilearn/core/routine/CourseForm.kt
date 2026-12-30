@@ -23,6 +23,7 @@ import app.ouilearn.core.text.pastedLines
 import app.ouilearn.core.text.plainLine
 import app.ouilearn.core.text.startsLine
 import app.ouilearn.core.text.unquoted
+import app.ouilearn.core.whichtense.TenseGroup
 
 /** What is wrong with a line of a routine, or with all of it. */
 sealed interface RoutineProblem {
@@ -166,6 +167,7 @@ object CourseForm {
         RoutineKind.Constructions to "constructions",
         RoutineKind.LinkingWords to "linking words",
         RoutineKind.SmallWords to "small words",
+        RoutineKind.WhichTense to "which tense",
         RoutineKind.Lessons to "lessons",
         RoutineKind.Readings to "texts",
         RoutineKind.Culture to "culture",
@@ -178,6 +180,7 @@ object CourseForm {
     private val KINDS = WORDS.entries.associate { (kind, word) -> word to kind } +
         mapOf(
             "flashcard" to RoutineKind.Reviews, "expression" to RoutineKind.Expressions, "le ou la" to RoutineKind.LeOuLa, "petits mots" to RoutineKind.SmallWords,
+            "which tense?" to RoutineKind.WhichTense, "quel temps choisir" to RoutineKind.WhichTense,
             OWN_TEXT to RoutineKind.NamedText,
         )
 
@@ -517,7 +520,7 @@ object CourseForm {
             val rest = parts.filterIndexed { i, _ -> i > 0 && i != again }
             // Written behind the title, without a stroke.
             val alsoAgain = names != null && kind.named && rest.size > 1 && rest.last().endsWith(" $AGAIN", ignoreCase = true) && names.isTitle(kind, rest[0], rest.last().dropLast(AGAIN.length))
-            // A conjugation without a tense goes for any of them, and so do small words without a group. One that has it after the number still has it.
+            // A conjugation without a tense goes for any of them, and so do small words and which tense without a group. One that has it after the number still has it.
             val which = if (kind.takesOf) rest.firstOrNull { !NUMBER.matches(it) } else rest.firstOrNull()?.takeIf { kind.needsOf }
             if (which?.isEmpty() ?: kind.needsOf) return RoutineProblem.NameMissing(kind)
             val of = which?.let { written ->
@@ -525,6 +528,7 @@ object CourseForm {
                     names == null -> when (kind) {
                         RoutineKind.Conjugation -> written.takeIf { VerbTense.entries.any { tense -> tense.name == it } } ?: return null
                         RoutineKind.SmallWords -> written.takeIf { WordGroup.of(it) != null } ?: return null
+                        RoutineKind.WhichTense -> written.takeIf { TenseGroup.of(it) != null } ?: return null
                         else -> written
                     }
                     word == OWN_TEXT -> names.findOwn(rest.joinToString(" ")) ?: return RoutineProblem.NoSuchOwnText(rest.joinToString(" "))

@@ -14,6 +14,7 @@ package app.ouilearn.core.routine
 import app.ouilearn.core.progress.IdChanges
 import app.ouilearn.core.smallwords.WordGroup
 import app.ouilearn.core.text.VerbTense
+import app.ouilearn.core.whichtense.TenseGroup
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
@@ -49,6 +50,9 @@ enum class RoutineKind {
     /** Right answers in Small words. */
     SmallWords,
 
+    /** Right answers in Which tense?. */
+    WhichTense,
+
     /** Lessons finished. */
     Lessons,
 
@@ -78,7 +82,7 @@ enum class RoutineKind {
     val named: Boolean get() = this == NamedLesson || this == NamedText
 
     /** Can be narrowed by [RoutineItem.of], and asks for any of them without it. */
-    val takesOf: Boolean get() = this == Conjugation || this == SmallWords
+    val takesOf: Boolean get() = this == Conjugation || this == SmallWords || this == WhichTense
 
     /** Says nothing without [RoutineItem.of], so a list of kinds to add can't offer it. */
     val needsOf: Boolean get() = this == Topic || named
@@ -90,7 +94,7 @@ enum class RoutineKind {
         get() = when (this) {
             Reviews -> 10_000
             NewWords -> 1_000
-            LeOuLa, Conjugation, Expressions, Constructions, LinkingWords, SmallWords -> 500
+            LeOuLa, Conjugation, Expressions, Constructions, LinkingWords, SmallWords, WhichTense -> 500
             Lessons, Readings, Culture, Mistakes, Situations -> 20
             Topic -> 200
             NamedLesson, NamedText -> 1
@@ -103,7 +107,7 @@ enum class RoutineKind {
             NewWords -> 15
             LeOuLa -> 25
             Conjugation -> 20
-            Expressions, Constructions, LinkingWords, SmallWords, Topic -> 10
+            Expressions, Constructions, LinkingWords, SmallWords, WhichTense, Topic -> 10
             Lessons, Readings, Culture, NamedLesson, NamedText -> 1
             Mistakes, Situations -> 2
         }
@@ -111,7 +115,7 @@ enum class RoutineKind {
 
 /**
  * What a step of a routine asks for, without how much: a kind of practice, narrowed to one tense, group of
- * small words, topic, lesson, or text by [of]. A routine has each step once, and the day's counts are kept by it.
+ * small words or of Which tense?, topic, lesson, or text by [of]. A routine has each step once, and the day's counts are kept by it.
  */
 data class RoutineStep(val kind: RoutineKind, val of: String? = null) {
     /** Its name in the day's counts, which is stored: "LeOuLa", or "Conjugation:Imparfait". */
@@ -132,7 +136,7 @@ data class RoutineStep(val kind: RoutineKind, val of: String? = null) {
      */
     val since: String?
         get() = when {
-            kind == RoutineKind.SmallWords || kind == RoutineKind.Culture -> "2.3.0"
+            kind == RoutineKind.SmallWords || kind == RoutineKind.WhichTense || kind == RoutineKind.Culture -> "2.3.0"
             kind == RoutineKind.NamedText && of.orEmpty().startsWith("culture-") -> "2.3.0"
             kind == RoutineKind.Topic && of in setOf("countries", "places", "everyday-quebec") -> "2.3.0"
             else -> null
@@ -216,6 +220,7 @@ data class RoutineItem(
             kind.needsOf -> of?.trim()?.takeIf { it.isNotEmpty() } ?: return null
             kind == RoutineKind.Conjugation && of != null -> of.takeIf { tense -> VerbTense.entries.any { it.name == tense } } ?: return null
             kind == RoutineKind.SmallWords && of != null -> of.takeIf { WordGroup.of(it) != null } ?: return null
+            kind == RoutineKind.WhichTense && of != null -> of.takeIf { TenseGroup.of(it) != null } ?: return null
             else -> null
         }
         val known = days?.filter { it in 1..7 }?.toSet()?.ifEmpty { null }

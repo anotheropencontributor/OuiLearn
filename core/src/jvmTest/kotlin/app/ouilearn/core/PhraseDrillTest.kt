@@ -344,6 +344,8 @@ class PhraseDrillTest {
         for ((a, b) in listOf("il pleut des cordes" to "il mouille", "d'accord" to "c'est correct")) {
             assertTrue(PhraseDrill.clashes(item(PhraseKind.Expressions, Region.Quebec, a), item(PhraseKind.Expressions, Region.Quebec, b)), "$a and $b")
         }
+        // Losing one's temper and letting one's hair down are good wrong choices for each other.
+        assertFalse(PhraseDrill.clashes(item(PhraseKind.Expressions, Region.Quebec, "péter un câble"), item(PhraseKind.Expressions, Region.Quebec, "lâcher son fou")))
         // Neighbours of one phrase are not each other's: « sinon » can still be wrong for « d'ailleurs ».
         assertFalse(PhraseDrill.clashes(item(PhraseKind.LinkingWords, Region.France, "sinon"), item(PhraseKind.LinkingWords, Region.France, "d'ailleurs")))
     }

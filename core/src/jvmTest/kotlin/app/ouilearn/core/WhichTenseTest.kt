@@ -14,6 +14,7 @@ package app.ouilearn.core
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.practice.LevelMix
+import app.ouilearn.core.practice.Round
 import app.ouilearn.core.text.FrenchConjugator
 import app.ouilearn.core.text.VerbConjugation
 import app.ouilearn.core.text.VerbForm
@@ -202,6 +203,36 @@ class WhichTenseTest {
         assertTrue(rounds.flatten().any { it.aside?.harder == true } && rounds.flatten().any { it.aside?.harder == false })
     }
 
+    /** As in the other trainers: nothing easier comes without its mark, also once every story of the level was asked. */
+    @Test
+    fun theRestOfAMixedRoundIsOfTheLevel() {
+        for (level in listOf(Level.B1, Level.B2)) {
+            var asked = emptyList<String>()
+            repeat(80) { n ->
+                val done = tenses.hasAskedAll(TenseGroup.startingAt(level), level, asked)
+                val round = tenses.round(TenseGroup.startingAt(level), level, 10, Random(n), asked, mix = true, done = done)
+                assertTrue(round.all { it.question.story.level == level || it.aside != null })
+                assertTrue(round.size in 9..14, "$level: ${round.size}")
+                val ids = round.map { it.question.story.id }.distinct()
+                assertEquals(round.size, round.map { it.question.key }.distinct().size)
+                asked = asked - ids.toSet() + ids
+            }
+            assertTrue(tenses.hasAskedAll(TenseGroup.startingAt(level), level, asked))
+        }
+    }
+
+    @Test
+    fun aHarderStoryDoesNotFollowAMiss() {
+        // Three stories, of two, two, and three questions, with the second a harder one.
+        val story = { at: Int -> listOf(0, 0, 1, 1, 2, 2, 2)[at] }
+        val harder = setOf(2, 3)
+        fun toTheSecond(right: Boolean) = Round(7).answer(true).next(harder, story).answer(right).next(harder, story)
+        assertEquals(listOf(0, 1, 2, 3, 4, 5, 6), toTheSecond(true).order)
+        assertEquals(listOf(0, 1, 4, 5, 6, 2, 3), toTheSecond(false).order)
+        // A miss within the harder story doesn't break it off.
+        assertEquals(3, toTheSecond(true).answer(false).next(harder, story).current)
+    }
+
     @Test
     fun theUsualAnswersAreRightWhenTyped() {
         for (question in gaps()) for (choice in question.gap.choices) {
@@ -221,6 +252,36 @@ class WhichTenseTest {
         assertIs<TypedTense.OtherTense>(question.check("vais arriver"))
         assertEquals(TypedTense.Wrong, question.check("banane"))
         assertEquals(TypedTense.Wrong, question.check(" "))
+    }
+
+    @Test
+    fun theSubjectCanBeTypedAgain() {
+        val pronouns = setOf("tu", "il", "elle", "on", "nous", "vous", "ils", "elles")
+        var tried = 0
+        for (question in gaps()) {
+            val before = question.pieces[question.at].trimEnd().split(' ', '\u00A0').last()
+            if (before.lowercase() !in pronouns) continue
+            assertEquals(TypedTense.Right(question.answer, slip = false), question.check("$before ${question.answer.form}"), question.key)
+            tried++
+        }
+        assertTrue(tried > 300, "$tried")
+    }
+
+    @Test
+    fun aFormOfAnotherPersonOrTenseIsNamedRight() {
+        val question = gap("pleuvoir", "va pleuvoir")
+        assertEquals(TypedTense.Wrong, question.check("pleuvoir"))
+        assertEquals(TypedTense.Wrong, question.check("plu"))
+        val speaks = gap("parler", "parle")
+        assertEquals(TypedTense.WrongForm(speaks.answer), speaks.check("parles"))
+        assertEquals(TypedTense.WrongForm(speaks.answer), speaks.check("parlons"))
+        assertEquals(TypedTense.WrongForm(speaks.answer), speaks.check("parlle"))
+        assertEquals(TypedTense.NotAmong(VerbTense.FuturSimple), speaks.check("parlera"))
+        assertEquals(TypedTense.NotAmong(VerbTense.FuturSimple), speaks.check("parleras"))
+        // The participle isn't the présent with an accent too many.
+        assertEquals(TypedTense.Wrong, speaks.check("parlé"))
+        val went = gaps().first { q -> q.gap.infinitive == "regarder" && q.answer.tense == StoryTense.Present && q.choices.any { it.tense == StoryTense.PasseCompose } }
+        assertEquals(StoryTense.PasseCompose, assertIs<TypedTense.OtherTense>(went.check("ont regardé")).choice.tense)
     }
 
     @Test

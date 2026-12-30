@@ -21,6 +21,7 @@ import app.ouilearn.core.practice.LevelMix
 import app.ouilearn.core.practice.Mixed
 import app.ouilearn.core.text.FrenchConjugator
 import app.ouilearn.core.text.VerbTense
+import kotlin.math.abs
 import kotlin.random.Random
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -242,39 +243,80 @@ sealed interface TenseQuestion {
         /** What stands before, between, and after the gaps. */
         val pieces: List<String> get() = story.fr.split(Lessons.GAP)
 
-        /** What a typed answer is worth: with or without « je », and in any gender the story leaves open. */
+        /** What a typed answer is worth: with or without the subject, and in any gender the story leaves open. */
         fun check(typed: String, strictAccents: Boolean = false): TypedTense {
-            val tidy = AnswerChecker.tidy(typed)
-            val strict = AnswerChecker.normalize(tidy, accents = true)
+            val strict = AnswerChecker.normalize(AnswerChecker.tidy(typed), accents = true)
             if (strict.isEmpty()) return TypedTense.Wrong
+            matching(strict, strictAccents)?.let { return it }
+            // « Il va pleuvoir » where the story has « il » already.
+            val bare = withoutWhatStandsBefore(strict)
+            if (bare != strict) matching(bare, strictAccents)?.let { return it }
+            return closest(bare)
+        }
+
+        /** What [strict] is worth when it is one of the choices, but for its accents. */
+        private fun matching(strict: String, strictAccents: Boolean): TypedTense? {
             fun worth(choice: TenseChoice, slip: Boolean) = if (accepts(choice)) TypedTense.Right(choice, slip) else TypedTense.OtherTense(choice)
             gap.choices.firstOrNull { choice -> ways(choice).any { ReformSpelling.same(strict, AnswerChecker.normalize(it, accents = true), gap.infinitive) } }?.let { return worth(it, slip = false) }
-            val loose = AnswerChecker.normalize(tidy, accents = false)
+            // « Parlé » for « parle » isn't an accent that slipped.
+            if (hasNoTense(strict)) return null
+            val loose = AnswerChecker.normalize(strict, accents = false)
             for (choice in gap.choices) {
                 val verdicts = ways(choice).filter { AnswerChecker.normalize(it, accents = false) == loose }.map { AnswerChecker.accentVerdict(strict, AnswerChecker.normalize(it, accents = true), strictAccents) }
                 if (verdicts.isEmpty()) continue
                 if (Verdict.Correct in verdicts || Verdict.CorrectWithAccentSlip in verdicts) return worth(choice, slip = true)
                 return if (accepts(choice)) TypedTense.WrongForm(choice) else TypedTense.OtherTense(choice)
             }
-            tenseOf(loose)?.let { return TypedTense.NotAmong(it) }
-            // The choice it looks most like, when no other is as near.
-            val near = gap.choices.map { choice -> choice to ways(choice).minOf { AnswerChecker.levenshtein(loose, AnswerChecker.normalize(it, accents = false)) } }.sortedBy { it.second }
-            val (choice, distance) = near.first()
-            return if (accepts(choice) && distance * 2 <= loose.length && near.none { it.first != choice && it.second == distance }) TypedTense.WrongForm(choice) else TypedTense.Wrong
+            return null
         }
 
-        /** The tense that isn't offered and has the form [loose] with the same subject, so far as the table can tell. */
-        private fun tenseOf(loose: String): VerbTense? {
-            val table = FrenchConjugator.conjugate(gap.infinitive) ?: return null
-            val offered = gap.choices.mapNotNullTo(HashSet()) { it.tense.verb }
-            fun plain(text: String) = AnswerChecker.normalize(text, accents = false)
+        /** What [strict] is worth when it is none of the choices: the form of another person or another tense, or a slip near one of them. */
+        private fun closest(strict: String): TypedTense {
+            if (hasNoTense(strict)) return TypedTense.Wrong
+            val loose = AnswerChecker.normalize(strict, accents = false)
+            val lines = FrenchConjugator.conjugate(gap.infinitive)?.tenses.orEmpty().filterKeys { it != VerbTense.Imperatif }
+                .mapValues { (_, lines) -> lines.map { line -> if (line.form.isEmpty()) emptySet() else setOf(plain(line.form), plain(line.spoken)) } }
+            val said = setOf(loose, withoutPronouns(loose))
+            fun offered(tense: VerbTense, fits: Boolean) = gap.choices.firstOrNull { it.tense.verb == tense && accepts(it) == fits }
+            val tenses = lines.filterValues { all -> all.any { line -> line.any { it in said } } }.keys
+            tenses.firstNotNullOfOrNull { offered(it, fits = true) }?.let { return TypedTense.WrongForm(it) }
             val persons = gap.choices.flatMapTo(HashSet()) { choice ->
-                table.tenses[choice.tense.verb].orEmpty().withIndex().filter { (_, line) -> line.form.isNotEmpty() && plain(choice.form).endsWith(plain(line.form)) }.map { it.index }
+                lines[choice.tense.verb].orEmpty().withIndex().filter { (_, line) -> line.any { plain(choice.form).endsWith(it) } }.map { it.index }
             }
-            return table.tenses.entries.firstOrNull { (tense, lines) ->
-                tense !in offered && tense != VerbTense.Imperatif && persons.any { person -> lines.getOrNull(person)?.let { it.form.isNotEmpty() && loose in setOf(plain(it.form), plain(it.spoken)) } == true }
-            }?.key
+            val others = tenses.filter { offered(it, fits = false) == null }
+            others.firstOrNull { tense -> persons.any { person -> lines.getValue(tense).getOrNull(person).orEmpty().any { it in said } } }?.let { return TypedTense.NotAmong(it) }
+            tenses.firstNotNullOfOrNull { offered(it, fits = false) }?.let { return TypedTense.OtherTense(it) }
+            others.firstOrNull()?.let { return TypedTense.NotAmong(it) }
+
+            // No form of the verb, so the one it looks most like, when none of another tense is as near.
+            fun away(text: String) = said.minOf { AnswerChecker.levenshtein(it, text) }
+            val near = gap.choices.map { choice -> choice to ways(choice).minOf { away(plain(it)) } }.sortedBy { it.second }
+            val (choice, distance) = near.first()
+            val elsewhere = lines.filterKeys { it != choice.tense.verb }.values.minOfOrNull { all -> all.flatten().minOfOrNull(::away) ?: Int.MAX_VALUE } ?: Int.MAX_VALUE
+            return if (accepts(choice) && distance * 2 <= loose.length && distance <= elsewhere && near.none { it.first != choice && it.second == distance }) TypedTense.WrongForm(choice) else TypedTense.Wrong
         }
+
+        private fun plain(text: String) = AnswerChecker.normalize(text, accents = false)
+
+        /** Whether [strict] is the infinitif or the participle alone, which say no tense. « Fait » and « faites » are forms of the présent too. */
+        private fun hasNoTense(strict: String): Boolean {
+            val participles = FrenchConjugator.pastParticiple(gap.infinitive)?.let(FrenchConjugator::agreedParticiples).orEmpty()
+            if (strict != AnswerChecker.normalize(gap.infinitive, accents = true) && strict !in participles) return false
+            return FrenchConjugator.conjugate(gap.infinitive)?.tenses.orEmpty().values.none { lines -> lines.any { it.form == strict } }
+        }
+
+        /** [strict] without the words that the story has just before the gap. */
+        private fun withoutWhatStandsBefore(strict: String): String {
+            val before = AnswerChecker.normalize(pieces[at], accents = true)
+            fun starts(at: Int, text: String) = at == 0 || text[at - 1] == ' ' || text[at - 1] == '\''
+            return strict.indices.filter { it > 0 && starts(it, strict) }.lastOrNull { end ->
+                val again = strict.take(end).trimEnd()
+                before.endsWith(again) && starts(before.length - again.length, before)
+            }?.let(strict::drop) ?: strict
+        }
+
+        /** The table has no « ne » and no object, so those before the verb go. A verb with « se » keeps it. */
+        private fun withoutPronouns(loose: String): String = if (gap.infinitive.startsWith("se ") || gap.infinitive.startsWith("s’")) loose.replace(NEGATIVE, "") else loose.replace(PRONOUNS, "")
 
         /** Every way to write [choice]: with « je » or not, and with the participle of a man, a woman, or several people where the story doesn't say. */
         private fun ways(choice: TenseChoice): List<String> {
@@ -301,6 +343,8 @@ sealed interface TenseQuestion {
 
     private companion object {
         val JE = Regex("^(je |j’)", RegexOption.IGNORE_CASE)
+        val NEGATIVE = Regex("^(je |j')?(ne |n')?")
+        val PRONOUNS = Regex("^(je |j')?(ne |n')?((me|te|se|nous|vous|le|la|les|lui|leur|y|en) |[mtsl]')*")
 
         /** The end of a sentence, with the quotation marks after it. */
         val END = Regex("[.!?…](\\u00A0»)?(\\s+(—\\u00A0)?|$)")
@@ -362,7 +406,8 @@ class WhichTense(private val file: WhichTenseFile) {
     /**
      * A round of about [size] questions in a few stories, each on another of the [groups] while they last. One that was missed lately,
      * by [misses], comes up more often. In each, the stories of the learner's [level] come first, then the easier ones, and those in
-     * [asked], with the latest at the end, wait until there are no others. With [mix], some are from the level beside it: see [LevelMix].
+     * [asked], with the latest at the end, wait until there are no others. With [mix], every story is of that level, but for a few
+     * from the level beside it: see [LevelMix].
      */
     fun round(groups: Collection<TenseGroup>, level: Level, size: Int, random: Random, asked: List<String> = emptyList(), misses: Misses = emptyMap(), mix: Boolean = false, done: Boolean = false): List<Mixed<TenseQuestion>> {
         val order = weighted(groups.distinct(), misses, random)
@@ -371,7 +416,7 @@ class WhichTense(private val file: WhichTenseFile) {
         fun sorted(stories: List<TenseStory>, own: Level) = stories.shuffled(random).sortedWith(compareBy({ turns[it.id] ?: -1 }, { own.ordinal - it.level.ordinal }))
         val queues = order.associateWith { group ->
             val own = ownLevel(group, level)
-            ArrayDeque(sorted(stories(group, Level.entries.filterTo(HashSet()) { it <= own }), own))
+            ArrayDeque(sorted(stories(group, if (mix) setOf(own) else Level.entries.filterTo(HashSet()) { it <= own }), own))
         }
         val round = ArrayList<TenseStory>()
         var count = 0
@@ -387,11 +432,16 @@ class WhichTense(private val file: WhichTenseFile) {
             }
         }
         val places = if (mix) LevelMix.places(round.size, done, random) else emptyMap()
+        val taken = HashSet<TenseStory>()
         val mixed = round.withIndex().map { (at, story) ->
             val harder = places[at] ?: return@map Mixed(story)
             val beside = if (harder) LevelMix.harder(level) else LevelMix.easier(level)
-            val others = groups.flatMap { stories(it, setOf(beside)) }.filter { it !in round }
-            sorted(others, beside).firstOrNull()?.let { Mixed(it, LevelMix.aside(beside, level)) } ?: Mixed(story)
+            val others = groups.flatMap { stories(it, setOf(beside)) }.filter { it !in round && it !in taken }
+            fun over(other: TenseStory) = count - story.size + other.size - size
+            val next = sorted(others, beside).let { all -> all.firstOrNull { over(it) in -SHORT..OVER } ?: all.minByOrNull { abs(over(it)) } } ?: return@map Mixed(story)
+            count += next.size - story.size
+            taken += next
+            Mixed(next, LevelMix.aside(beside, level))
         }
         return mixed.flatMap { (story, aside) -> questions(story, random).map { Mixed(it, aside) } }
     }

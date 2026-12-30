@@ -38,6 +38,8 @@ import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.whichtense.TenseGroup
 import app.ouilearn.core.whichtense.TenseQuestion
 import app.ouilearn.core.whichtense.WhichTense
+import app.ouilearn.data.ActivityKind
+import app.ouilearn.data.LastActivity
 import app.ouilearn.data.TenseAnswering
 import app.ouilearn.data.Trainer
 import app.ouilearn.data.WhichTensePractice
@@ -136,8 +138,18 @@ class WhichTensePagesTest : RoundTests() {
 
     @Test
     fun aRoundWithAMiss() = play({ Drill(null) }) {
+        val chosen = container.lastActivity.chosen
+        container.lastActivity.choose(LastActivity(ActivityKind.WhichTense), 20_000)
         val all = verbs(TenseGroup.Si)
-        waitUntil(timeoutMillis = 60_000) { question(all) != null }
+        waitUntil(timeoutMillis = 60_000) { question(all) != null || shows("These are all good French. Which one says this?") }
+        var asked = 0
+        // The round can open with a question that has no story.
+        while (question(all) == null) {
+            pick(null)
+            waitForIdle()
+            asked++
+            next()
+        }
         val first = question(all)!!
         assertEquals(emptyList(), underlined(), "nothing points to the answer before it is given")
         pick(first.choices.first { !first.accepts(it) }.form)
@@ -149,7 +161,7 @@ class WhichTensePagesTest : RoundTests() {
         leaveAndComeBack()
         waitUntil(timeoutMillis = 30_000) { shows("Next") }
         next()
-        var asked = 1
+        asked++
         while (!shows("Another round")) {
             val question = question(all)
             pick(question?.answer?.form ?: tenses.stories(TenseGroup.Si, setOf(Level.B1)).firstOrNull { it.which.isNotEmpty() }?.which?.first()?.fr)
@@ -160,6 +172,8 @@ class WhichTensePagesTest : RoundTests() {
         val result = runBlocking { withTimeout(10_000) { container.settings.settings.first { Trainer.WhichTense in it.trainerResults } } }.trainerResults.getValue(Trainer.WhichTense)
         assertEquals(asked, result.asked)
         assertEquals(result.right, container.activityProgress.totals.value.whichTenseRight)
+        waitUntil(timeoutMillis = 10_000) { chosen.value == null }
+        assertTrue(first.story.id in container.askedQuestions.of(Trainer.WhichTense), "the story waits in the rounds after this one")
         // What was missed is there with its reason, and can be asked again.
         assertTrue(texts().any { "You answered" in it }, "${texts()}")
         press("Practise what you missed")

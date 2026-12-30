@@ -83,6 +83,24 @@ data class Round(
         return copy(index = next, order = order.take(next) + order[at] + rest.take(later) + order[next] + rest.drop(later))
     }
 
+    /**
+     * The same where questions belong to stories told in their own order, by [story], and none comes back: a [harder] story
+     * waits until the next one that isn't has been told. Within a story nothing changes.
+     */
+    fun next(harder: Set<Int>, story: (Int) -> Any): Round {
+        val next = index + 1
+        val first = order.getOrNull(next) ?: return next()
+        if (!justMissed || first !in harder || current?.let(story) == story(first)) return copy(index = next)
+        val stories = order.drop(next).groupBy(story).values.toMutableList()
+        val at = stories.indexOfFirst { it.first() !in harder }
+        if (at < 0) return copy(index = next)
+        val waiting = stories.removeAt(0)
+        val easier = stories.removeAt(at - 1)
+        val later = (0..stories.size).firstOrNull { stories.getOrNull(it - 1)?.first() !in harder && stories.getOrNull(it)?.first() !in harder } ?: 0
+        stories.add(later, waiting)
+        return copy(index = next, order = order.take(next) + easier + stories.flatten())
+    }
+
     companion object {
         /** [comeBackAfter] for a miss that waits until every other question has been asked. */
         const val AT_THE_END = Int.MAX_VALUE

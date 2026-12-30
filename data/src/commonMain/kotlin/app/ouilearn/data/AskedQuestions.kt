@@ -12,9 +12,10 @@
 package app.ouilearn.data
 
 /**
- * The questions Small words and the Common mistakes mix have asked at the learner's level, by key and with the
- * latest at the end. It puts those not asked yet first, and shows when a level has nothing new left. It says
- * nothing about what the learner knows, so it isn't in backups, and a restore starts it afresh.
+ * The questions Small words and the Common mistakes mix have asked at the learner's level, by key, and the
+ * stories Which tense? has told at any level, by ID, with the latest at the end. It puts those not asked yet
+ * first, and shows when a level has nothing new left. It says nothing about what the learner knows, so it
+ * isn't in backups, and a restore starts it afresh.
  */
 class AskedQuestions(private val prefs: KeyValueStore) {
     fun of(trainer: Trainer): List<String> = prefs.string(trainer.name)?.split('\n').orEmpty()

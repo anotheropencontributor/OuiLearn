@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.relocation.BringIntoViewRequester
@@ -74,6 +75,7 @@ import app.ouilearn.core.whichtense.TypedTense
 import app.ouilearn.core.whichtense.WhichTense
 import app.ouilearn.core.whichtense.hintIn
 import app.ouilearn.core.whichtense.result
+import app.ouilearn.data.ActivityKind
 import app.ouilearn.data.Autoplay
 import app.ouilearn.data.NotePage
 import app.ouilearn.data.Settings
@@ -111,6 +113,7 @@ import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.arrowsStartHere
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.harder
 import app.ouilearn.ui.components.infoItem
 import app.ouilearn.ui.components.keepResult
 import app.ouilearn.ui.components.labelsFit
@@ -155,9 +158,6 @@ import org.jetbrains.compose.resources.stringResource
 
 private const val ROUND_SIZE = 10
 
-/** How many stories back a new round looks, so that they don't come again soon. */
-private const val REMEMBERED = 200
-
 @Composable
 internal fun whichTense(): WhichTense? {
     val container = appContainer()
@@ -179,6 +179,7 @@ fun WhichTenseDrillScreen(groups: String?, endless: Boolean, onBack: () -> Unit,
     val level = settings?.startLevel
     val given = remember(groups) { TenseGroup.parse(groups) }
     val keep: (Int, Int, Boolean) -> Unit = { right, asked, whole ->
+        if (asked > 0) container.lastActivity.finished(ActivityKind.WhichTense)
         // Only what the first page's card starts leaves its result there, and not a round of what was missed.
         if (whole && given.isEmpty()) container.keepResult(Trainer.WhichTense, right, asked)
     }
@@ -187,14 +188,12 @@ fun WhichTenseDrillScreen(groups: String?, endless: Boolean, onBack: () -> Unit,
     // Two contrasts or more, or none picked: a round about a single one stays as it was asked for.
     val mixesAt = settings?.mixesAt
     val mixed = mixesAt != null && given.isEmpty() && practice.groups.size != 1
-    // The stories of the rounds so far, latest at the end.
-    var asked by rememberSaveable { mutableStateOf("") }
     val first = if (trainer == null || level == null) null else {
         val choices = remember(given) { given.ifEmpty { practice.groupsFor(level).toList() } }
         // Picked once and kept by key, so that a rotation or another level doesn't change the round.
         val keys = rememberSaveable(rounds.number) {
             if (rounds.ofMissed) return@rememberSaveable rounds.only.joinToString("\n")
-            val before = if (mixesAt != null) container.askedQuestions.of(Trainer.WhichTense) else asked.split("\n")
+            val before = container.askedQuestions.of(Trainer.WhichTense)
             val done = settings?.levelDone == true || trainer.hasAskedAll(choices, level, before)
             val round = trainer.round(choices, level, ROUND_SIZE, Random.Default, before, setup.misses(), mix = mixed, done = done)
             Mixed.write(round.map { it.with(it.question.key) })
@@ -205,17 +204,10 @@ fun WhichTenseDrillScreen(groups: String?, endless: Boolean, onBack: () -> Unit,
             trainer.questions(round.map { it.question }).map { Mixed(it, asides[it.key]) }
         }
     }
+    val harder = remember(first) { first.orEmpty().map { it.aside }.harder }
     // What was answered at first to each question missed, or null where the learner asked for the answer.
     var wrong by rememberSaveable(rounds.number, stateSaver = GIVEN) { mutableStateOf(emptyMap<Int, String?>()) }
     val held = first?.let { rememberRound(rounds.number, it.size) }
-    fun keepAsked() {
-        val now = first.orEmpty().map { it.question.story.id }.distinct()
-        asked = ((asked.split("\n") - now.toSet()) + now).takeLast(REMEMBERED).joinToString("\n")
-    }
-    fun again() {
-        keepAsked()
-        rounds.again()
-    }
     // Chosen on the question itself, for the rest of the round.
     var typingNow by rememberSaveable { mutableStateOf<Boolean?>(null) }
     var answered by rememberSaveable { mutableIntStateOf(0) }
@@ -247,7 +239,7 @@ fun WhichTenseDrillScreen(groups: String?, endless: Boolean, onBack: () -> Unit,
         val asking = trainer ?: return@PageScaffold StillReading(padding)
         val questions = first ?: return@PageScaffold StillReading(padding)
         var turns by held ?: return@PageScaffold
-        CentredColumn(padding, halves = true, pairs = true) {
+        CentredColumn(padding, Modifier.imePadding(), halves = true, pairs = true) {
             val current = turns.current
             if (current == null) {
                 EndSound(s)
@@ -265,11 +257,8 @@ fun WhichTenseDrillScreen(groups: String?, endless: Boolean, onBack: () -> Unit,
                         )
                     },
                     onListen = { container.speaker.speak(it, s) },
-                    onMissed = {
-                        keepAsked()
-                        rounds.practise(turns.missed.map { at -> Mixed.write(listOf(questions[at].let { it.with(it.question.key) })) })
-                    },
-                    onAgain = ::again,
+                    onMissed = { rounds.practise(turns.missed.map { at -> Mixed.write(listOf(questions[at].let { it.with(it.question.key) })) }) },
+                    onAgain = rounds::again,
                     onDone = onBack,
                 )
             } else key(turns.size) {
@@ -278,7 +267,7 @@ fun WhichTenseDrillScreen(groups: String?, endless: Boolean, onBack: () -> Unit,
                 val key = "${rounds.number}-$index"
                 val rule = RuleLink(stringResource(Res.string.mistake_rule)) { explained = current }
                 val onAnswered = { right: Boolean, said: String? ->
-                    if (mixesAt != null) container.askedQuestions.add(Trainer.WhichTense, listOf(question.story.id))
+                    container.askedQuestions.add(Trainer.WhichTense, listOf(question.story.id))
                     if (!right) wrong = wrong + (current to said)
                     answered++
                     setup.answered(question.group, right)
@@ -291,10 +280,9 @@ fun WhichTenseDrillScreen(groups: String?, endless: Boolean, onBack: () -> Unit,
                 }
                 val onNext = {
                     if (turns.index == index) {
-                        // A story is told in its own order, so nothing goes before its next verb.
-                        turns = turns.next()
+                        turns = turns.next(harder) { questions[it].question.story.id }
                         if (turns.done) {
-                            if (endless) again() else keep(turns.right, turns.size, !rounds.ofMissed)
+                            if (endless) rounds.again() else keep(turns.right, turns.size, !rounds.ofMissed)
                         }
                     }
                 }

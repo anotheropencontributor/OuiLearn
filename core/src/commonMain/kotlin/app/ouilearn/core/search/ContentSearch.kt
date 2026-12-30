@@ -156,7 +156,6 @@ class ContentSearch(
             "sur", "that", "the", "their", "them", "to", "un", "une", "up", "vos", "votre", "vous", "what", "with", "you", "your",
         )
 
-        /** What each group of Small words goes by, first its name in French. */
         /** What the groups of Which tense? are called, with both ways round for those that compare two tenses. */
         internal val TENSE_GROUP_NAMES: Map<TenseGroup, List<String>> = mapOf(
             TenseGroup.JustDone to listOf("Passé récent, présent, futur proche", "venir de", "aller + infinitif", "aller + infinitive", "recent past and near future"),
@@ -180,6 +179,7 @@ class ContentSearch(
             TenseGroup.SubjonctifPasse to listOf("Subjonctif passé", "subjonctif ou subjonctif passé", "subjonctif or subjonctif passé", "subjonctif présent vs subjonctif passé", "past subjunctive"),
         )
 
+        /** What each group of Small words goes by, first its name in French. */
         internal val WORD_GROUP_NAMES: Map<WordGroup, List<String>> = mapOf(
             WordGroup.CountriesIn to listOf("En ou au", "En or au", "en au aux à", "countries", "pays", "in a country", "dans un pays"),
             WordGroup.CountriesFrom to listOf("Venir d’un pays", "From a country", "countries", "pays", "de du des d’"),

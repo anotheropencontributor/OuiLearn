@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -41,6 +42,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -55,6 +57,7 @@ import app.ouilearn.ui.theme.Spacing
  * A place to go: an [icon], its [name], and one [line] about it, such as how far the learner is, which
  * [spoken] says in full to a screen reader. [progress], from 0 to 1, draws that as a bar as well.
  * [chosen] is a short label for a tile the learner has picked out, which gets the colour of a choice.
+ * A line in French is marked as such for a screen reader ([french]), and so is a name ([frenchName]).
  */
 @Immutable
 data class Tile(
@@ -64,6 +67,8 @@ data class Tile(
     val spoken: String? = line,
     val progress: Float? = null,
     val chosen: String? = null,
+    val french: Boolean = false,
+    val frenchName: Boolean = false,
     val onClick: () -> Unit,
 )
 
@@ -143,6 +148,87 @@ private fun Example(tile: ExampleTile, french: TextStyle, modifier: Modifier) {
 }
 
 private val SMALLEST_EXAMPLE = 18.sp
+
+/**
+ * [tiles] no larger than what they hold: two across on a phone, with the icon over the name, and three or four on a
+ * wide page, with the icon beside it. They share [height] only as far as it doesn't leave them empty. One left
+ * over fills its row. Where the text is too large for two across, each tile gets a row. Groups of tiles on one
+ * page look [alike] when each is given all of them.
+ */
+@Composable
+fun SquareTiles(tiles: List<Tile>, height: Dp, alike: List<Tile> = tiles) {
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        fun wide(columns: Int) = (maxWidth - TILE_GAP * (columns - 1)) / columns
+        val small = MaterialTheme.typography.titleSmall
+        val line = MaterialTheme.typography.bodySmall
+        val large = nameBesideIcon()
+        val largeLine = MaterialTheme.typography.bodyMedium
+        val across = listOf(4, 3).filter { tiles.size % it == 0 }.flatMap { count ->
+            (1..3).map { SquareFit(count, Spacing.l, large, largeLine, beside = true, names = it) } + SquareFit(count, Spacing.l, small, line, beside = true)
+        } +
+            listOfNotNull(
+                SquareFit(2, Spacing.l, large, largeLine, beside = true, names = 2).takeIf { wide(2) >= BESIDE_WIDTH },
+                SquareFit(2, Spacing.l, small, line),
+                SquareFit(2, Spacing.m, small, line),
+                SquareFit(2, Spacing.m, small, line, names = 2),
+                SquareFit(2, Spacing.m, small, line, names = 2, lines = 2),
+            )
+        val fit = across.firstOrNull { fit ->
+            val room = wide(fit.columns) - fit.inset * 2 - if (fit.beside) BESIDE_ICON + Spacing.l else 0.dp
+            labelsFit(alike.map { it.name }, room, fit.name, min = fit.name.fontSize, lines = fit.names) &&
+                labelsFit(alike.mapNotNull { it.line }, room, fit.line, min = fit.line.fontSize, lines = fit.lines)
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(TILE_GAP)) {
+            if (fit == null) return@Column tiles.forEach { TileInRow(it) }
+            val rows = tiles.chunked(fit.columns)
+            val tall = ((height - TILE_GAP * (rows.size - 1)) / rows.size).coerceIn(0.dp, HIGHEST_SQUARE)
+            rows.forEach { row ->
+                Row(Modifier.heightIn(min = tall).height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(TILE_GAP)) {
+                    row.forEach { SquareTile(it, fit, fit.beside || row.size < fit.columns, Modifier.weight(1f).fillMaxHeight()) }
+                }
+            }
+        }
+    }
+}
+
+/** One way to stand [SquareTiles]: with the icon [beside] the name or over it, and how many lines the text may take. */
+private class SquareFit(val columns: Int, val inset: Dp, val name: TextStyle, val line: TextStyle, val beside: Boolean = false, val names: Int = 1, val lines: Int = 1)
+
+/** The same room on every side of what [tile] says. */
+@Composable
+private fun SquareTile(tile: Tile, fit: SquareFit, beside: Boolean, modifier: Modifier) {
+    val icon = @Composable { place: Modifier -> Icon(tile.icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = place) }
+    val text = @Composable {
+        Column {
+            Text(if (tile.frenchName) saidInFrench(tile.name) else AnnotatedString(tile.name), style = fit.name, maxLines = fit.names)
+            tile.line?.let { TileLine(tile, it, maxLines = fit.lines, style = fit.line) }
+        }
+    }
+    Panel(tile.onClick, modifier.semantics { role = Role.Button }) {
+        if (beside) {
+            Row(Modifier.weight(1f).padding(fit.inset), horizontalArrangement = Arrangement.spacedBy(Spacing.l), verticalAlignment = Alignment.CenterVertically) {
+                icon(Modifier.size(BESIDE_ICON))
+                text()
+            }
+        } else {
+            Column(Modifier.weight(1f).padding(fit.inset), verticalArrangement = Arrangement.SpaceBetween) {
+                // An icon has a margin of its own, which would set it in from the text under it.
+                icon(Modifier.offset(-ICON_MARGIN, -ICON_MARGIN).size(SQUARE_ICON))
+                Box(Modifier.padding(top = Spacing.s)) { text() }
+            }
+        }
+    }
+}
+
+private val SQUARE_ICON = 32.dp
+private val BESIDE_ICON = 40.dp
+private val ICON_MARGIN = 3.dp
+
+/** Two across this wide have the icon beside the name as well. */
+private val BESIDE_WIDTH = 240.dp
+
+/** Taller than this, a tile is mostly empty. */
+private val HIGHEST_SQUARE = 112.dp
 
 /** How [TileGrid]'s tiles stand beside each other: the room at their edges and the size of their names. */
 @Immutable
@@ -280,7 +366,7 @@ internal fun TileInRow(tile: Tile, modifier: Modifier = Modifier, chevron: Boole
 @Composable
 private fun TileLine(tile: Tile, line: String, maxLines: Int, minLines: Int = 1, style: TextStyle = MaterialTheme.typography.bodySmall) {
     Text(
-        line,
+        if (tile.french) saidInFrench(line) else AnnotatedString(line),
         style = style,
         color = if (tile.chosen != null) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
         maxLines = maxLines,

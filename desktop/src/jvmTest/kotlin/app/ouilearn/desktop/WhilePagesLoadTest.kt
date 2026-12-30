@@ -518,6 +518,9 @@ class WhilePagesLoadTest : RoundTests() {
     fun theLessonsComeInWhole() = comesInWhole(PhrasebookRoute, "Next lesson", learnTab = LearnSection.Lessons.ordinal)
 
     @Test
+    fun practiceComesInWhole() = comesInWhole(PhrasebookRoute, "All practice", learnTab = LearnSection.Practice.ordinal)
+
+    @Test
     fun aWordToSortComesInWithItsPage() {
         runBlocking { container.settings.update { it.copy(startLevel = Level.B1) } }
         comesInWhole(TriageRoute, "I know it")

@@ -171,6 +171,21 @@ class ReadingLibraryTest {
     }
 
     @Test
+    fun textsToHearAreShortAndTheUnreadComeFirst() {
+        val a1 = listOf(
+            text("texto", Level.A1, ReadingKind.Written, region = Region.Quebec),
+            text("frigo", Level.A1, ReadingKind.Written, region = Region.France),
+            text("fable", Level.A1, ReadingKind.Retold),
+            text("long", Level.A1, ReadingKind.Retold, pages = 3),
+            text("conte", Level.A2, ReadingKind.Retold),
+        )
+        fun order(region: Region, vararg read: String) = ReadingLibrary.toHear(a1, Level.A1, read.toSet(), region).map { it.id }
+        assertEquals(listOf("frigo", "fable", "texto"), order(Region.France))
+        assertEquals(listOf("texto", "frigo", "fable"), order(Region.Quebec))
+        assertEquals(listOf("fable", "texto", "frigo"), order(Region.France, "frigo"))
+    }
+
+    @Test
     fun theFilterCountLeavesOutLevelAndSort() {
         assertEquals(0, ReadingFilter(level = Level.C1, sort = ReadingSort.Year).count)
         val busy = ReadingFilter(level = Level.C1, forms = setOf(ReadingForm.Poem, ReadingForm.Song), unreadOnly = true)

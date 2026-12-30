@@ -1710,8 +1710,17 @@
         <item quantity="other">Masquer les %1$d leçons terminées</item>
     </plurals>
     <string name="sayit_tab_practice">S’entraîner</string>
-    <string name="practice_suggested">En lien avec une leçon terminée</string>
+    <string name="practice_from_lesson">De la leçon « %1$s »</string>
+    <string name="practice_gender_examples">le musée, la plage…</string>
+    <string name="practice_conjugation_examples">je vais, nous irons…</string>
+    <string name="practice_mistakes_examples">visiter, librairie…</string>
+    <string name="practice_expressions_examples">avoir faim, tant pis…</string>
+    <string name="practice_constructions_examples">il y a, changer de…</string>
+    <string name="practice_situations_examples">s’excuser, être poli…</string>
+    <string name="practice_listening_examples">Cendrillon, Ourson…</string>
+    <string name="practice_all">Tous les exercices</string>
     <string name="practice_phrases">Expressions et phrases</string>
+    <string name="practice_listening">Écoute</string>
     <string name="practice_gender_line">Le genre, par terminaison et exception</string>
     <string name="practice_conjugation_line">Passé composé, imparfait et 15 autres</string>
     <string name="practice_mistakes_line">Les pièges pour les anglophones</string>
@@ -1720,7 +1729,6 @@
     <string name="practice_linking_line">donc, cependant…</string>
     <string name="practice_situations">Que diriez-vous ?</string>
     <string name="practice_situations_line">Trouver la bonne expression pour une situation</string>
-    <string name="practice_listening">Écoute</string>
     <string name="practice_listen_line">Un texte lu à voix haute, un paragraphe à la fois</string>
     <string name="browse_home_search">Mots, leçons et textes</string>
     <string name="browse_your_words">Vos mots</string>

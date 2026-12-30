@@ -125,6 +125,13 @@ object ReadingLibrary {
     fun suits(text: ReadingText, region: Region): Boolean = text.kind != ReadingKind.Written || text.region == null || text.region == region
 
     /**
+     * The short texts at [level] to listen to, in the suggested order, those not yet in [read] first.
+     * One about the other region than the learner's [region] comes after the rest.
+     */
+    fun toHear(texts: List<ReadingText>, level: Level, read: Set<String>, region: Region): List<ReadingText> =
+        texts.filter { it.level == level && !it.paged }.sortedWith(compareBy({ it.id in read }, { !suits(it, region) }))
+
+    /**
      * The short texts Today picks from, one for each study day: those at [level] not yet in [read],
      * then those of the next level that has some. With nothing higher left, all of the level's come
      * round again. A text with pages is a longer sit-down read, which the library offers instead, and

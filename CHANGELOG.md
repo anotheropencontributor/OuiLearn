@@ -69,6 +69,7 @@ Your progress stays as it is.
 ### Learn
 
 - The sections are now in the order **Practice**, **Lessons**, **Reading**, and Learn opens on **Practice** the first time. After that it opens on the section you left it on, also when you've closed the app in between.
+- **Practice** shows its exercises as tiles, with how much you've practised in each, or a few examples until you have. A card above them has the next one to do, and the search is there too, as in the other two sections. In a wide window they stand in groups, with three texts at your level to listen to.
 
 ### Lessons
 

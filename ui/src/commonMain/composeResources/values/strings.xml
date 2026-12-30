@@ -1685,8 +1685,17 @@
         <item quantity="other">Hide the %1$d finished lessons</item>
     </plurals>
     <string name="sayit_tab_practice">Practice</string>
-    <string name="practice_suggested">Goes with a lesson you finished</string>
+    <string name="practice_from_lesson">From the lesson “%1$s”</string>
+    <string name="practice_gender_examples">le musée, la plage…</string>
+    <string name="practice_conjugation_examples">je vais, nous irons…</string>
+    <string name="practice_mistakes_examples">visiter, librairie…</string>
+    <string name="practice_expressions_examples">avoir faim, tant pis…</string>
+    <string name="practice_constructions_examples">il y a, changer de…</string>
+    <string name="practice_situations_examples">agreeing, inviting…</string>
+    <string name="practice_listening_examples">Cendrillon, Ourson…</string>
+    <string name="practice_all">All practice</string>
     <string name="practice_phrases">Phrases</string>
+    <string name="practice_listening">Listening</string>
     <string name="practice_gender_line">Genders, by ending and exception</string>
     <string name="practice_conjugation_line">Passé composé, imparfait, and 15 more</string>
     <string name="practice_mistakes_line">What English speakers get wrong</string>
@@ -1695,7 +1704,6 @@
     <string name="practice_linking_line">donc, cependant…</string>
     <string name="practice_situations">What would you say?</string>
     <string name="practice_situations_line">Find the right expression for a situation</string>
-    <string name="practice_listening">Listening</string>
     <string name="practice_listen_line">A text read aloud, one paragraph at a time</string>
     <string name="browse_home_search">Search words, lessons, and texts</string>
     <string name="browse_your_words">Your words</string>

@@ -19,18 +19,20 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -41,68 +43,109 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.lessons.Lesson
 import app.ouilearn.core.lessons.NextStep
-import app.ouilearn.core.search.SearchPlace
-import app.ouilearn.data.ContentRepository
-import app.ouilearn.data.LessonProgress
+import app.ouilearn.core.reading.ReadingLibrary
+import app.ouilearn.core.reading.ReadingText
+import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.core.today.TodayTile
+import app.ouilearn.data.ActivityTotals
+import app.ouilearn.data.DataServices
+import app.ouilearn.ui.ReadingRoute
 import app.ouilearn.ui.components.AppLink
-import app.ouilearn.ui.components.FlowColumns
+import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.LocalWideLayout
-import app.ouilearn.ui.components.PLACE_INSET
 import app.ouilearn.ui.components.PanelButtons
-import app.ouilearn.ui.components.PlaceDivider
-import app.ouilearn.ui.components.PlaceRow
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.ScrollToTopOnReselect
+import app.ouilearn.ui.components.SearchDoor
+import app.ouilearn.ui.components.SquareTiles
 import app.ouilearn.ui.components.StillReading
-import app.ouilearn.ui.components.TILE_GAP
 import app.ouilearn.ui.components.Tile
-import app.ouilearn.ui.components.TileInColumn
+import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
-import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.fr
-import app.ouilearn.ui.components.largeText
+import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.keepsScrollArrowOff
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.practiceLinks
 import app.ouilearn.ui.components.pressShapes
-import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.browse_home_search
+import app.ouilearn.ui.res.gender_mode_round
+import app.ouilearn.ui.res.gender_title
 import app.ouilearn.ui.res.grammar_title
+import app.ouilearn.ui.res.interval_spoken_minutes
+import app.ouilearn.ui.res.practice_all
+import app.ouilearn.ui.res.practice_conjugation_examples
+import app.ouilearn.ui.res.practice_constructions_examples
+import app.ouilearn.ui.res.practice_expressions_examples
+import app.ouilearn.ui.res.practice_from_lesson
+import app.ouilearn.ui.res.practice_gender_examples
 import app.ouilearn.ui.res.practice_listening
+import app.ouilearn.ui.res.practice_listening_examples
+import app.ouilearn.ui.res.practice_mistakes_examples
 import app.ouilearn.ui.res.practice_phrases
-import app.ouilearn.ui.res.practice_suggested
+import app.ouilearn.ui.res.practice_situations_examples
+import app.ouilearn.ui.res.rewards_count_gender
+import app.ouilearn.ui.res.rewards_count_rounds
+import app.ouilearn.ui.res.today_next
 import app.ouilearn.ui.res.trainer_start
 import app.ouilearn.ui.search.look
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
+import app.ouilearn.ui.today.Drill
+import app.ouilearn.ui.today.place
+import app.ouilearn.ui.today.title
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
-/** [suggested] is the finished lesson whose practice Learn suggests, if there is one. */
-data class PracticeUi(val suggested: Lesson?)
+/** [suggested] is the finished lesson whose practice Learn suggests, if there is one. [totals] is what the learner has practised so far. */
+data class PracticeUi(val suggested: Lesson?, val totals: ActivityTotals)
 
-class PracticeViewModel(content: ContentRepository, lessonProgress: LessonProgress) : ViewModel() {
-    val state: StateFlow<PracticeUi?> = combine(lessonProgress.records, lessonProgress.marks) { records, marks ->
-        PracticeUi(NextStep.practice(content.lessons().lessons, lessonProgress.finished(records, marks)))
+class PracticeViewModel(data: DataServices) : ViewModel() {
+    val state: StateFlow<PracticeUi?> = combine(data.lessonProgress.records, data.lessonProgress.marks, data.activityProgress.totals) { records, marks, totals ->
+        PracticeUi(NextStep.practice(data.content.lessons().lessons, data.lessonProgress.finished(records, marks)), totals)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    /** Texts to listen to at the learner's level, for a wide page. A phone's has no room for them, so it doesn't read them. */
+    val texts: StateFlow<List<ReadingText>?> = combine(
+        data.settings.settings.map { it.startLevel to it.region }.distinctUntilChanged(),
+        data.activityProgress.totals.map { it.readingsDone }.distinctUntilChanged(),
+    ) { (level, region), read ->
+        ReadingLibrary.toHear(data.content.reading().texts, level, read, region).take(TEXTS)
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    private companion object {
+        /** With the way to all of them, as many as the other groups have. */
+        const val TEXTS = 3
+    }
 }
 
-private val GRAMMAR = listOf(SearchPlace.Gender, SearchPlace.Conjugation, SearchPlace.Mistakes)
-private val LISTENING = listOf(SearchPlace.Listening)
-private val PHRASES = listOf(SearchPlace.Expressions, SearchPlace.Constructions, SearchPlace.LinkingWords, SearchPlace.SituationDrill)
+/** Everything to practise with but listening, named and drawn as on Today. */
+private val GRAMMAR = listOf(TodayTile.Gender, TodayTile.Conjugation, TodayTile.Mistakes)
+private val PHRASES = listOf(TodayTile.Expressions, TodayTile.Constructions, TodayTile.LinkingWords, TodayTile.SituationDrill)
 
-/** Everything to practise with, under practice for a lesson the learner has finished. */
+/** What to practise next, and everything to practise with as tiles, which stand in groups on a wide page. */
 @Composable
-fun PracticeList(onOpen: (Any) -> Unit, onOpenLink: (AppLink) -> Unit, contentPadding: PaddingValues, modifier: Modifier = Modifier) {
-    val vm = appViewModel { PracticeViewModel(it.content, it.lessonProgress) }
+fun PracticeList(onSearch: () -> Unit, onOpen: (Any) -> Unit, onOpenLink: (AppLink) -> Unit, contentPadding: PaddingValues, modifier: Modifier = Modifier) {
+    val vm = appViewModel { PracticeViewModel(it) }
     val ui by vm.state.collectAsStateWithLifecycle()
-    val shown = ui ?: return Box(modifier) { StillReading(contentPadding) }
+    val wide = LocalWideLayout.current
+    val texts = if (wide) vm.texts.collectAsStateWithLifecycle().value else emptyList()
+    // The words are being installed right after setup, which takes longer than a page can wait.
+    val installing = !appContainer().deckReady.value
+    ComeInWith(ready = ui != null && texts != null || installing)
+    val shown = ui
+    if (shown == null || texts == null) return Box(modifier) { StillReading(contentPadding) }
     val scroll = rememberScrollState()
     ScrollToTopOnReselect(scroll)
     ScrollCueBox(
@@ -112,25 +155,27 @@ fun PracticeList(onOpen: (Any) -> Unit, onOpenLink: (AppLink) -> Unit, contentPa
         bottomInset = LocalTabBarClearance.current,
     ) {
         BoxWithConstraints {
-            val tiles = LocalWideLayout.current && !largeText() && maxWidth >= TILES_FROM
-            // What the window leaves two rows of tiles, under the suggestion and their headings.
-            val tall = ((maxHeight - AROUND_THE_TILES) / 2).coerceIn(LOWEST_TILE, HIGHEST_TILE)
-            Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(contentPadding), verticalArrangement = Arrangement.spacedBy(Spacing.xl)) {
-                shown.suggested?.let { Suggested(it, onOpenLink) }
-                if (tiles) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(TILE_GAP)) {
-                        TileGroup(Res.string.grammar_title, GRAMMAR, tall, onOpen, Modifier.weight(1f))
-                        TileGroup(Res.string.practice_listening, LISTENING, tall, onOpen, Modifier.width((this@BoxWithConstraints.maxWidth - Spacing.l * 2 - TILE_GAP * 3) / 4))
-                    }
-                    TileGroup(Res.string.practice_phrases, PHRASES, tall, onOpen)
+            val height = maxHeight - contentPadding.calculateTopPadding() - contentPadding.calculateBottomPadding()
+            Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(contentPadding), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+                SearchDoor(stringResource(Res.string.browse_home_search), onSearch)
+                NextPractice(shown.suggested, onOpen, onOpenLink)
+                @Composable
+                fun Group(title: StringResource, tiles: List<Tile>, room: Dp, alike: List<Tile> = tiles) {
+                    GroupHeading(stringResource(title), Modifier.padding(top = Spacing.s))
+                    SquareTiles(tiles, room, alike)
+                }
+                val grammar = GRAMMAR.map { it.toPractise(shown.totals, onOpen) }
+                val phrases = PHRASES.map { it.toPractise(shown.totals, onOpen) }
+                val listening = TodayTile.Listening.toPractise(shown.totals, onOpen)
+                if (wide) {
+                    val room = (height - ABOVE_THE_GROUPS) / 3
+                    val hear = listOf(listening) + texts.map { it.toHear(onOpen) }
+                    val all = grammar + phrases + hear
+                    Group(Res.string.grammar_title, grammar, room, all)
+                    Group(Res.string.practice_phrases, phrases, room, all)
+                    Group(Res.string.practice_listening, hear, room, all)
                 } else {
-                    // Side by side only where they would not all be in sight, or they leave the lower half empty.
-                    val most = if (this@BoxWithConstraints.maxHeight >= ONE_COLUMN_FROM) 1 else 2
-                    FlowColumns(minWidth = GROUP_WIDTH, most = most, gap = Spacing.xxl, spacing = Spacing.xl) {
-                        part { Group(Res.string.grammar_title, GRAMMAR, onOpen) }
-                        part { Group(Res.string.practice_listening, LISTENING, onOpen) }
-                        part { Group(Res.string.practice_phrases, PHRASES, onOpen) }
-                    }
+                    Group(Res.string.practice_all, grammar + phrases + listening, height - ABOVE_THE_TILES)
                 }
             }
         }
@@ -138,61 +183,86 @@ fun PracticeList(onOpen: (Any) -> Unit, onOpenLink: (AppLink) -> Unit, contentPa
 }
 
 @Composable
-private fun Suggested(lesson: Lesson, onOpenLink: (AppLink) -> Unit) {
-    val french = frenchUi()
-    val link = practiceLinks(lesson.practice).first()
+private fun ReadingText.toHear(onOpen: (Any) -> Unit): Tile =
+    Tile(Icons.AutoMirrored.Outlined.VolumeUp, fr(title), pluralStringResource(Res.plurals.interval_spoken_minutes, minutes, minutes), frenchName = true) { onOpen(ReadingRoute(id, listen = true)) }
+
+/** The tile, with how much the learner has practised there once they have, and a few examples until then. */
+@Composable
+private fun TodayTile.toPractise(totals: ActivityTotals, onOpen: (Any) -> Unit): Tile {
+    val look = place.look
+    val right = when (this) {
+        TodayTile.Gender -> totals.genderRight
+        TodayTile.Conjugation -> totals.conjugationRight
+        TodayTile.Expressions -> totals.expressionsRight
+        TodayTile.Constructions -> totals.constructionsRight
+        TodayTile.LinkingWords -> totals.linkingRight
+        else -> 0
+    }
+    val rounds = when (this) {
+        TodayTile.Mistakes -> totals.mistakeDrills
+        TodayTile.SituationDrill -> totals.situationDrills
+        else -> 0
+    }
+    val count = when {
+        right > 0 -> pluralStringResource(Res.plurals.rewards_count_gender, right, grouped(right))
+        rounds > 0 -> pluralStringResource(Res.plurals.rewards_count_rounds, rounds, grouped(rounds))
+        else -> null
+    }
+    val examples = when (this) {
+        TodayTile.Gender -> Res.string.practice_gender_examples
+        TodayTile.Conjugation -> Res.string.practice_conjugation_examples
+        TodayTile.Mistakes -> Res.string.practice_mistakes_examples
+        TodayTile.Expressions -> Res.string.practice_expressions_examples
+        TodayTile.Constructions -> Res.string.practice_constructions_examples
+        TodayTile.SituationDrill -> Res.string.practice_situations_examples
+        TodayTile.Listening -> Res.string.practice_listening_examples
+        else -> look.line
+    }
+    return Tile(look.icon, stringResource(title), count ?: examples?.let { stringResource(it) }, french = count == null && this != TodayTile.SituationDrill) { onOpen(look.opens) }
+}
+
+/** About how high the search, the next practice, and the heading are, with the gaps under them. */
+private val ABOVE_THE_TILES = 310.dp
+
+/** The same on a wide page, where there are three headings. */
+private val ABOVE_THE_GROUPS = 400.dp
+
+/** Practice for the [lesson] finished last. Before the first one it is a round of Le or la, as on Today. */
+@Composable
+private fun NextPractice(lesson: Lesson?, onOpen: (Any) -> Unit, onOpenLink: (AppLink) -> Unit) {
     val colors = MaterialTheme.colorScheme
-    Surface(color = colors.primaryContainer, contentColor = colors.onPrimaryContainer, shape = MaterialTheme.shapes.large, border = panelOutline()) {
-        Column(Modifier.fillMaxWidth().padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(stringResource(Res.string.practice_suggested), style = MaterialTheme.typography.labelLarge)
+    val link = lesson?.let { practiceLinks(it.practice).first() }
+    val say = @Composable { modifier: Modifier ->
+        Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(stringResource(Res.string.today_next), style = MaterialTheme.typography.labelLarge)
             Text(
-                fr(lesson.title(french)),
+                link?.label ?: stringResource(Res.string.gender_title),
                 style = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current),
                 modifier = Modifier.semantics { heading() },
             )
-            Text(link.label, style = MaterialTheme.typography.bodyMedium)
-            PanelButtons(Modifier.padding(top = Spacing.s)) {
-                Button(onClick = { onOpenLink(link) }, shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.trainer_start)) }
-            }
+            Text(
+                if (lesson == null) stringResource(Res.string.gender_mode_round) else stringResource(Res.string.practice_from_lesson, fr(lesson.title(frenchUi()))),
+                style = MaterialTheme.typography.bodyLarge,
+            )
         }
     }
-}
-
-@Composable
-private fun Group(title: StringResource, places: List<SearchPlace>, onOpen: (Any) -> Unit) {
-    Column {
-        GroupHeading(stringResource(title), Modifier.padding(bottom = Spacing.xs))
-        Column(Modifier.bleed(PLACE_INSET)) {
-            places.forEachIndexed { i, place ->
-                if (i > 0) PlaceDivider()
-                val look = place.look
-                PlaceRow(look.icon, stringResource(look.title), look.line?.let { stringResource(it) }, { onOpen(look.opens) })
-            }
-        }
+    val start = @Composable {
+        Button(
+            onClick = { if (link == null) onOpen(Drill(RoutineKind.LeOuLa).route) else onOpenLink(link) },
+            shapes = pressShapes(),
+            modifier = Modifier.heightIn(min = 48.dp).widthIn(min = 104.dp).keepsScrollArrowOff(),
+        ) { Text(stringResource(Res.string.trainer_start)) }
     }
-}
-
-/** The narrowest a group of rows gets beside another. */
-private val GROUP_WIDTH = 340.dp
-
-/** From this height the groups fill the page one under the other. */
-private val ONE_COLUMN_FROM = 800.dp
-
-/** From this width everything to practise with is a tile, four to a row. */
-private val TILES_FROM = 1100.dp
-private val LOWEST_TILE = 112.dp
-private val HIGHEST_TILE = 220.dp
-private val AROUND_THE_TILES = 250.dp
-
-/** [places] as tiles side by side, each [height] tall. */
-@Composable
-private fun TileGroup(title: StringResource, places: List<SearchPlace>, height: Dp, onOpen: (Any) -> Unit, modifier: Modifier = Modifier) {
-    Column(modifier.readWhole()) {
-        GroupHeading(stringResource(title), Modifier.padding(bottom = Spacing.m))
-        Row(horizontalArrangement = Arrangement.spacedBy(TILE_GAP)) {
-            places.forEach { place ->
-                val look = place.look
-                TileInColumn(Tile(look.icon, stringResource(look.title), look.line?.let { stringResource(it) }) { onOpen(look.opens) }, Modifier.weight(1f).height(height), lines = 2)
+    Surface(color = colors.primaryContainer, contentColor = colors.onPrimaryContainer, shape = MaterialTheme.shapes.large, border = panelOutline()) {
+        if (LocalWideLayout.current) {
+            Row(Modifier.fillMaxWidth().padding(Spacing.l), horizontalArrangement = Arrangement.spacedBy(Spacing.l), verticalAlignment = Alignment.CenterVertically) {
+                say(Modifier.weight(1f))
+                start()
+            }
+        } else {
+            Column(Modifier.fillMaxWidth().padding(Spacing.l)) {
+                say(Modifier)
+                PanelButtons(Modifier.padding(top = Spacing.m)) { start() }
             }
         }
     }

@@ -11,8 +11,18 @@
 
 package app.ouilearn.desktop
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
@@ -21,16 +31,26 @@ import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
+import app.ouilearn.core.deck.Level
 import app.ouilearn.data.Settings
+import app.ouilearn.ui.components.SquareTiles
+import app.ouilearn.ui.components.Tile
 import app.ouilearn.ui.phrasebook.LearnSection
 import app.ouilearn.ui.phrasebook.learnTab
+import kotlin.math.abs
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 import kotlinx.coroutines.runBlocking
 
-/** Learn's three sections: their order, and the one it opens on. */
+/** Learn's three sections: their order, the one it opens on, and the tiles of Practice. */
 @OptIn(ExperimentalTestApi::class)
 class LearnSectionsTest {
     /** The names are stored and in backups. A new one is fine, and none may change. */
@@ -65,6 +85,64 @@ class LearnSectionsTest {
         }
     }
 
+    @Test
+    fun practiceShowsItsTilesInPairsOnAPhone() = withDesktopApp({ pastSetup(it) }) { app ->
+        for (width in listOf(360, 412)) {
+            open(width, app) {
+                click("Learn")
+                waitFor("All practice")
+                assertEquals(listOf(2, 2, 2, 2), rows(NAMES).map { it.size }, "at $width")
+                assertEquals(1, rows(NAMES).flatten().map { it.size }.distinct().size, "$width: one size")
+            }
+        }
+    }
+
+    /** With three texts beside it, the way to all of them isn't alone in its group. */
+    @Test
+    fun aWidePageGroupsPracticeAndHasTextsToHear() = withDesktopApp({ pastSetup(it).copy(startLevel = Level.C1) }) { app ->
+        // Each text says how many minutes it takes.
+        val texts = hasText("minute", substring = true) and hasClickAction()
+        for ((width, across) in listOf(800 to 2, 1000 to 2, 1280 to 4, 1366 to 4, 1920 to 4)) {
+            open(width, app) {
+                click("Learn")
+                for (group in listOf("Grammar", "Phrases", "Listening")) waitFor(group)
+                assertEquals(List(4 / across) { across }, rows(NAMES.subList(3, 7)).map { it.size }, "at $width")
+                val listening = onAllNodes(texts).fetchSemanticsNodes() + rows(listOf("Listen to a text")).flatten()
+                assertEquals(List(4 / across) { across }, listening.groupBy { it.positionInRoot.y }.values.map { it.size }, "at $width")
+                onAllNodes(texts).onLast().performScrollTo().performClick()
+                click("Back")
+                waitFor("Listening")
+            }
+        }
+    }
+
+    private fun DesktopComposeUiTest.rows(names: List<String>) =
+        names.map { onAllNodes(hasText(it) and hasClickAction()).onFirst().fetchSemanticsNode() }.groupBy { it.positionInRoot.y }.toSortedMap().values
+
+    /** One button with its name and its line for a screen reader, whatever the text size. The last of nine fills its row. */
+    @Test
+    fun eachTileIsOneButtonAndNoneIsLeftWithAGapBesideIt() {
+        for (scale in listOf(1f, 1.4f, 2f)) for ((width, across) in listOf(328 to 2, 380 to 2, 1000 to 3)) runComposeUiTest {
+            setContent {
+                CompositionLocalProvider(LocalDensity provides Density(1f, scale)) {
+                    Box(Modifier.width(width.dp).verticalScroll(rememberScrollState())) { SquareTiles(NINE, 400.dp) }
+                }
+            }
+            val tiles = onAllNodes(hasClickAction()).fetchSemanticsNodes()
+            assertEquals(NINE.size, tiles.size)
+            for ((tile, node) in NINE.zip(tiles)) {
+                assertEquals(Role.Button, node.config.getOrNull(SemanticsProperties.Role))
+                assertEquals(listOfNotNull(tile.name, tile.line), node.config.getOrNull(SemanticsProperties.Text)?.map { it.text })
+                assertTrue(node.size.height >= 48 && node.size.width >= 48)
+            }
+            val rows = tiles.groupBy { it.positionInRoot.y }.values
+            for (row in rows) assertTrue(abs(row.last().right() - width) <= 1f, "$width at $scale: a row ends at ${row.last().right()}")
+            if (scale == 1f) assertEquals(across, rows.first().size, "at $width")
+        }
+    }
+
+    private fun SemanticsNode.right() = positionInRoot.x + size.width
+
     private fun open(width: Int, app: DesktopApp, test: DesktopComposeUiTest.() -> Unit) = runDesktopComposeUiTest(width = width, height = 900) {
         setContent { Screens(app, launch = null, onLaunchHandled = {}) }
         test()
@@ -83,5 +161,11 @@ class LearnSectionsTest {
         val button = (hasText(name) or hasContentDescription(name)) and hasClickAction()
         waitUntil(name, 30_000) { onAllNodes(button).fetchSemanticsNodes().isNotEmpty() }
         onAllNodes(button).onFirst().performClick()
+    }
+
+    private companion object {
+        val NAMES = listOf("Le or la?", "Conjugation", "Common mistakes", "Expressions", "Constructions", "Linking words", "What to say", "Listen to a text")
+        val ICON = ImageVector.Builder("mark", 24.dp, 24.dp, 24f, 24f).build()
+        val NINE = (NAMES + "Small words").map { Tile(ICON, it, "What it is, in a few words") {} }
     }
 }

@@ -109,7 +109,7 @@ fun PhrasebookScreen(
             // Each list keeps its place and its level while another one is shown.
             stateHolder.SaveableStateProvider("learn-${LearnSection.entries[shown].name}") {
             when (LearnSection.entries[shown]) {
-                LearnSection.Practice -> PracticeList(onOpen, onOpenLink, contentPadding = listPadding())
+                LearnSection.Practice -> PracticeList(onSearch, onOpen, onOpenLink, contentPadding = listPadding())
                 LearnSection.Lessons -> LessonsList(onSearch, onOpen = onOpenLesson, contentPadding = listPadding(), modifier = Modifier.fillMaxSize())
                 LearnSection.Reading -> ReadingList(onSearch, onOpen = onOpenReading, contentPadding = listPadding(), modifier = Modifier.fillMaxSize(), onAdd = onAddReading, onCulture = onCulture)
             }

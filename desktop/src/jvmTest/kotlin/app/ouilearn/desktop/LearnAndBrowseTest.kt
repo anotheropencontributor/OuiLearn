@@ -663,7 +663,7 @@ class LearnAndBrowseTest {
             click("Listen to a text")
             waitFor("Listen")
             click("Back")
-            waitFor("A text read aloud, one paragraph at a time")
+            waitFor("All practice")
         }
     }
 

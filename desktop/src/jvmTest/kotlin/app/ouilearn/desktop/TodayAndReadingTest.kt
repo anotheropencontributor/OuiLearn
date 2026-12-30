@@ -146,7 +146,7 @@ class TodayAndReadingTest {
             click("Search")
             search("practice")
             click("Practice")
-            waitFor("A text read aloud, one paragraph at a time")
+            waitFor("All practice")
 
             // A half-written card is still there, though.
             click("Search")

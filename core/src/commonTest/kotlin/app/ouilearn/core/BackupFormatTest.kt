@@ -236,6 +236,18 @@ class BackupFormatTest {
         assertEquals(bytes("2.1.1.ouilearn").decodeToString(), BackupFile.encodeJson(backup))
     }
 
+    /** With the right answers in Small words, and that the cards for them were marked for a learner past A1. */
+    @Test
+    fun backupsFrom230HoldSmallWordsAndFinishedLevels() {
+        val backup = read("2.3.0.ouilearn")
+        assertEquals(setOf("mot-je", "mot-chez"), backup.cards.map { it.entryId }.filter { it.startsWith("mot-") }.toSet())
+        val activity = assertNotNull(backup.activity)
+        assertEquals(6, activity.smallWordsRight)
+        assertTrue(activity.smallWordsKnown)
+        assertEquals(listOf("true", "A1", "true"), listOf("share_phrases", "finished_levels", "culture_open").map { backup.settings[it] })
+        assertEquals(bytes("2.3.0.ouilearn").decodeToString(), BackupFile.encodeJson(backup))
+    }
+
     /** One without free notes keeps the format that every version since 0.1.0 reads. */
     @Test
     fun onlyFreeNotesRaiseTheVersion() {

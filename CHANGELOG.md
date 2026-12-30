@@ -37,6 +37,8 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - You learn the cards for places only if you put the topic in focus or practise it.
 - In a text, a tap on « Paris » or « la Manche » opens the place, and one on « des paris » or « une manche » the ordinary word. « Du bon Champagne » opens the wine, even with a capital, and « LA RÉUNION COMMENCE » the meeting. The name of a person, such as « Dr Laval » or « Sophie Champagne », opens no place.
 - A tap on « Jean » in « Jean-Marc » or « le lac Saint-Jean » no longer opens the word for jeans, and one on « corse » in « un café corse » opens "Corsican", not the verb « corser ».
+- A tap on « livre » in « ce livre-là » or « été » in « cet été-là » opens the noun, where it used to open « livrer » or « être ». « Va-t'en ! » and « allez-vous-en » open « s'en aller ».
+- The search finds « le Saint-Laurent » and « le Mont-Saint-Michel » when you type "st laurent" or "mont st michel", and "china" and "usa" list the countries first.
 
 ### Study
 
@@ -97,6 +99,9 @@ This version adds more than 400 cards and brings new cards in an order put toget
 
 - **Browse** fits on a phone's screen until words keep slipping. The ways to find something, such as **Topics** and **Grammar**, are tiles, and **Known**, **My notes**, and **History** take less room. On a large window **My notes** is one of the tiles, and most laptops now show the topics themselves too.
 - The list of every word is called **All words** there.
+- On a large window, a topic you've put in focus comes first the next time you open **Browse**. It used to wait until the app was closed.
+- When you change your level in **Settings**, **Reading** goes to its texts. It used to stay on those of the level before until the app was closed.
+- In **Cards from a list**, a new list you paste after **Swap French and English** is read as it stands.
 
 ### Today and your routine
 

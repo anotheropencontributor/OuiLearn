@@ -106,6 +106,17 @@ Your progress stays as it is.
 - In a text, a tap on « Paris » or « la Manche » opens the place, and one on « des paris » or « une manche » the ordinary word. « Du bon Champagne » opens the wine, even with a capital, and « LA RÉUNION COMMENCE » the meeting. The name of a person, such as « Dr Laval » or « Sophie Champagne », opens no place.
 - A tap on « Jean » in « Jean-Marc » or « le lac Saint-Jean » no longer opens the word for jeans, and one on « corse » in « un café corse » opens “Corsican”, not the verb « corser ».
 
+### Small words
+
+- **Small words**, in **Practice**, is a new trainer for the words that hold a sentence together: « en » or « au » with a country, « du » or « de », « y » or « en », « qui » or « que », « ce » and « cet », « lequel », « bon » or « bien », « tout » and « tous », and others. It has 16 groups with 1,700+ questions, and each answer comes with its reason. After a wrong one, the page also says what the word you picked is for.
+- The order of pronouns is one of the groups, also in commands: « Donne-le-moi. », « Vas-y. » You build the sentence from tiles, and each hyphen is one of them.
+- Four groups that matter at your level are ticked at first. Tick others to mix them, or all of them, or start one alone.
+- You pick the word from a list up to A2, and type it from B1. **Change** has both.
+- Lessons, grammar points, and common mistakes lead to the group they are about.
+- A step of your routine can be **Small words**, with one group or any. The plan for the first two weeks has some at A2, and there is a ready-made routine with it. A device with an earlier version leaves such a step out of a routine you share.
+- You can add Small words to your tiles on Today.
+- Sentences you missed can be pinned to **My notes** at the end of a round.
+
 ### Expressions, constructions, and linking words
 
 - From B1, the gaps in **Expressions**, **Constructions**, and **Linking words** start typed. They used to start typed from B2. If you chose how to answer them, or saved a routine step with its own settings, that stays.

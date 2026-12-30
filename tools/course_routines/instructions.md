@@ -61,6 +61,7 @@ from Tue | lesson | a2-weekend | Tell what you did
 - Expressions and idioms: `Tue | expressions | 10`. Right answers, 5 to 20.
 - Constructions, such as *avoir beau*: `Tue | constructions | 10`. Right answers, 5 to 20.
 - Linking words: `Tue | linking words | 10`. Right answers, 5 to 20.
+- Small words, such as *y* and *en* or the order of pronouns: `Mon Wed | small words | y-en | 10`. The name in the middle is a group from the list below. Without it, `Mon Wed | small words | 10`, any group counts. Right answers, 5 to 30.
 - Common mistakes: `Wed | common mistakes | 1`. Rounds, 1 or 2.
 - Phrases for situations: `Wed | situations | 3`. Phrases, 1 to 5.
 

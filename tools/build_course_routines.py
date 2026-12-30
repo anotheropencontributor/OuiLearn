@@ -27,6 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DECK_DIR = ROOT / "app/src/main/assets/deck"
 STRINGS = ROOT / "ui/src/commonMain/composeResources/values/strings.xml"
+WORD_GROUPS = ROOT / "core/src/commonMain/kotlin/app/ouilearn/core/smallwords/SmallWords.kt"
 CONJUGATOR = ROOT / "core/src/commonMain/kotlin/app/ouilearn/core/text/FrenchConjugator.kt"
 INSTRUCTIONS = ROOT / "tools/course_routines/instructions.md"
 OUTPUT = ROOT / "docs/COURSE-ROUTINES.md"
@@ -76,17 +77,27 @@ def points():
     return out
 
 
+def said(name):
+    """The English text of the string [name]."""
+    strings = STRINGS.read_text(encoding="utf-8")
+    return html.unescape(re.search(rf'<string name="{name}"[^>]*>([^<]*)<', strings).group(1))
+
+
 def tenses():
     names = re.findall(r"^    ([A-Z]\w+),$", CONJUGATOR.read_text(encoding="utf-8").split("enum class VerbTense {")[1].split("}")[0], re.M)
-    strings = STRINGS.read_text(encoding="utf-8")
-
-    def said(name):
-        return html.unescape(re.search(rf'<string name="{name}"[^>]*>([^<]*)<', strings).group(1))
-
     out = ["## Tenses, for `conjugation`", ""]
     for name in names:
         key = "tense_" + re.sub(r"(?<!^)([A-Z])", r"_\1", name).lower()
         out.append(line(f"`{name}`", said(key).lower(), said(key + "_hint")))
+    return out + [""]
+
+
+def small_words():
+    groups = re.findall(r'^    [A-Z]\w+\("([a-z-]+)", Level\.(\w\d),', WORD_GROUPS.read_text(encoding="utf-8"), re.M)
+    out = ["## Groups of small words, for `small words`", "", "Each has the level it starts at.", ""]
+    for name, level in groups:
+        key = "words_" + name.replace("-", "_")
+        out.append(line(f"`{name}`", level, said(key), said(key + "_help")))
     return out + [""]
 
 
@@ -135,7 +146,7 @@ def texts():
 
 def main() -> int:
     instructions = INSTRUCTIONS.read_text(encoding="utf-8").rstrip()
-    made = "\n".join([instructions, "", *points(), *tenses(), *topics(), *lessons(), *texts()]).rstrip() + "\n"
+    made = "\n".join([instructions, "", *points(), *tenses(), *small_words(), *topics(), *lessons(), *texts()]).rstrip() + "\n"
     name = OUTPUT.relative_to(ROOT)
     if "--check" in sys.argv[1:]:
         if not OUTPUT.exists() or OUTPUT.read_text(encoding="utf-8") != made:

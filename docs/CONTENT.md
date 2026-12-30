@@ -16,6 +16,7 @@ To report a mistake without fixing it yourself, see [Card corrections](../CONTRI
 | A common mistake, a gender ending, a small word, or a line on two words often mixed up | The deck file | [mistakes.json](#mistakesjson), [gender.json](#genderjson), [grammar.json](#grammarjson), [differences.json](#differencesjson) |
 | Where a card comes among new ones | `tools/card_order/` | [Order of new cards](#order-of-new-cards) |
 | A sentence under the word on the front of a card | `tools/card_fronts.tsv` | [Format](#format) |
+| A question of Small words | `tools/small_words.tsv`, `tools/small_words_reasons.tsv`, `tools/small_words_picked.tsv` | [small_words.json](#small_wordsjson) |
 | What a tap on a word opens | `tools/forms_kept.tsv`, `tools/build_forms.py`, `TapExceptions.kt` | [forms.json](#formsjson) |
 
 A card's `id` tells which file it is in, and a report from the app gives that `id`:
@@ -479,7 +480,7 @@ Common mistakes for English speakers, written by hand. Each mistake has:
 - a `category`, one of the `categories` at the top of the file: calques (*said the English way*), verbs and their prepositions, false friends, grammar traps, and words that sound alike (*a* or *à*, *ces* or *ses*, *conjecture* or *conjoncture*)
 - some `examples`, each with `wrong`, `right`, and `en`. An example the summary doesn't fit also has a `note`, which its sentence card shows instead.
 - at least two `drills`. A drill with `choices` is multiple choice. Without them it is typed, and `accept` lists other correct answers. `why` is required. It is shown after every answer and should say why the answer is right and, for multiple choice, why the other choices are wrong.
-- an optional `practice` (`tenses`, as `VerbTense` names, `gender`, and `topics`), which adds a **Practise it** row that opens Conjugation in those tenses, Le or la, or the words of a topic, as for lessons below. The page of a topic named there leads to the mistake.
+- an optional `practice` (`tenses`, as `VerbTense` names, `gender`, `small_words`, and `topics`), which adds a **Practise it** row that opens Conjugation in those tenses, Le or la, Small words (`small_words`), or the words of a topic, as for lessons below. The page of a topic named there leads to the mistake.
 - `words`, the IDs of the cards it is about, and `grammarWords`, the grammar words it is about by their terms. The pages of those words lead to the mistake.
 - `"verbatim": true` if its examples must not be re-spaced for the learner's region (the punctuation lesson)
 
@@ -502,6 +503,18 @@ Endings are matched longest first, on the first word of a noun. In a hyphenated 
 Le or la asks the masculine and feminine word cards. It leaves out slang and vulgar words, nouns whose note says the other gender is also accepted (*interview*), nouns for a person listed in `PERSON_NOUNS` (*un serveur*, *une serveuse*), and a masculine noun spelled like an adjective with its own feminine (*un ouvrier*, *une ouvrière*), since that noun names a person of either sex. `THING_NOUNS` in `GenderTrainer` lists the ones that name a thing (*le plan*, *le feu*), which are asked (*le décolleté*, *le sous-entendu*). A feminine noun spelled like an adjective (*la rose*) and a noun spelled like a verb or an adverb (*le dîner*, *le bien*) are asked too, apart from `SKIPPED_NOUNS`: grammar words that are rarely nouns (*le peu*, *le tout*), a literary sense (*la superbe*), and verlan (*la reum*).
 
 The practice rounds draw everyday nouns from the decks, plus about four exceptions and two doubles. The nouns are masculine or feminine words at the learner's levels, without those of the other region. They are the nouns the paragraph above says Le or la asks. From B1 most of the nouns and exceptions are near the learner's level, by the level of their cards. Missed words are remembered on the device and come back first in the next round.
+
+### small_words.json
+
+Built by `build_small_words.py` from three tables. `tools/small_words.tsv` has the questions, one to a line: the group, the level, the sentence with `___` for the gap, the right answer (two with ` ; ` between them, and `-` when no word belongs there), the reason, what the reason is about, and the English. `tools/small_words_reasons.tsv` has the reasons in English and French, with `{x}`, `{y}`, and `{a}` for the words of the question and its answer. `tools/small_words_picked.tsv` says what each word is for, and a learner who picked it by mistake sees that under the reason. A note there is true whatever the sentence was, and where a word has two uses, the column `for` names the answers or reasons that each note goes with. A line of the group `order` is a whole sentence, with a wrong tile in place of the answer. The app makes every hyphen a tile of its own and starts the first word with a small letter, so the wrong tile has neither, and no sentence starts with a name.
+
+- The words around the gap have to be known at the level of the line, and the rule has to be the one its group has taught by then.
+- Only the answers given may be right. Where another choice makes good French, add it as a second answer, or let the English or another word settle it.
+- The first answer is the usual one, which the sentence shows afterwards.
+- The choices come from the script (`CHOICES`), by group and reason. They take the form the next sound asks for, so *me* is offered as *m'* before a vowel.
+- A sentence can't be in a lesson or a common mistake already.
+
+The script stops at a line that breaks one of these it can see: an answer that isn't among the choices, a sentence that is there twice, a reason without a text, or a group that no lesson and no common mistake leads to. The questions on countries aren't in the table. They come from `tools/countries.tsv`, through `places.json`.
 
 ### lessons.json
 
@@ -530,6 +543,7 @@ The app shows multiple-choice answers in a shuffled order, different on each try
 - `TENSES` opens Conjugation with those tenses for that visit, and leaves the learner's own tenses as they were.
 - `GENDER` opens a round of Le or la, for a lesson whose words follow the noun's gender.
 - `PHRASES` names expression, construction, and linking-word cards by their exact term in `core.json`. The build sorts them by trainer, and that trainer asks them first. A trainer needs at least three (`MIN_PHRASES`), or the build fails.
+- `SMALL_WORDS` opens Small words on a group (`y-en`), or on the part of it that the lesson teaches: some of its answers (`qui-que/qui/que/où`) or some of its reasons (`order/command`).
 - `TOPICS` names topics whose words go with the lesson.
 
 `TEACHES` lists the words from `grammar.json` that a lesson is about, so a grammar word's page can list **Lessons that teach it** before the lessons and texts that only use it. Link a phrase card or a grammar word only where the lesson teaches it or practises the same point.

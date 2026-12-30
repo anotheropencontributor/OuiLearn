@@ -61,6 +61,7 @@ from Tue | lesson | a2-weekend | Tell what you did
 - Expressions and idioms: `Tue | expressions | 10`. Right answers, 5 to 20.
 - Constructions, such as *avoir beau*: `Tue | constructions | 10`. Right answers, 5 to 20.
 - Linking words: `Tue | linking words | 10`. Right answers, 5 to 20.
+- Small words, such as *y* and *en* or the order of pronouns: `Mon Wed | small words | y-en | 10`. The name in the middle is a group from the list below. Without it, `Mon Wed | small words | 10`, any group counts. Right answers, 5 to 30.
 - Common mistakes: `Wed | common mistakes | 1`. Rounds, 1 or 2.
 - Phrases for situations: `Wed | situations | 3`. Phrases, 1 to 5.
 
@@ -214,6 +215,27 @@ Look here first for a point of grammar in the outline. Each line has the point, 
 - `PasseAnterieur` | passé antérieur | had done, in written stories
 - `SubjonctifImparfait` | subjonctif imparfait | imperfect subjunctive, in literary writing
 - `SubjonctifPlusQueParfait` | subjonctif plus-que-parfait | pluperfect subjunctive, in literary writing
+
+## Groups of small words, for `small words`
+
+Each has the level it starts at.
+
+- `countries-in` | A1 | En or au | In or to a country: en Italie, au Sénégal
+- `countries-from` | A1 | From a country | D’Italie, du Sénégal, des États-Unis
+- `du-de` | A1 | Du or de | Some, no, and a lot of: du pain, pas de pain
+- `me-te-se` | A1 | Me, te, se | Reflexive verbs: je me lève, lève-toi
+- `ce-cet` | A1 | Ce, cet, cette | This, that, and it’s: cet arbre, c’est, ça, celui-ci
+- `quel` | A1 | Quel, quelle | Which and what: quelle heure, quels livres
+- `le-lui` | A2 | Le or lui | Him, her, it, and them: je le vois, je lui parle
+- `y-en` | A2 | Y or en | There, and some of it: j’y vais, j’en veux
+- `a-de` | A2 | À or de | Between two verbs: apprendre à nager, décider de partir
+- `qui-que` | A2 | Qui or que | Who, that, where, and whose: qui, que, où, dont
+- `order` | A2 | Order of pronouns | Je le lui donne, donne-le-moi
+- `bon-bien` | A2 | Bon or bien | Good, well, better: un bon film, il joue mieux
+- `tout` | A2 | Tout, tous, toutes | All, every, and everything: toute la nuit, tous les jours
+- `dans-en` | A2 | Dans or en | Time, places, and transport: dans une heure, en ville
+- `lequel` | B1 | Lequel | Which one: lequel, avec laquelle, auquel, duquel
+- `ce-qui` | B1 | Ce qui or ce que | What, inside a sentence: dis-moi ce que tu veux
 
 ## Topics, for `topic`
 

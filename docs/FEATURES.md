@@ -105,6 +105,29 @@ The endings, and practice of the nouns or of the endings themselves: until the l
 - **Add this ending to my cards** saves the rule as one of the learner's own cards, with a fixed ID for each ending (`DeckRepository.endingRuleId`), so adding it twice keeps one card. Those cards start with a hyphen (*-ence*). Browse leaves them out unless the **My own cards** filter is on, and word taps never match them.
 - Missed words are kept in `GenderHistory`: the `gender_missed` table, newest last, 200 at most. They go into backups and Android's own backup, and Reset clears them.
 
+### Small words
+
+Code: `ui/smallwords`, `core/smallwords`, `core/places`, `data/SmallWordsSetup.kt`.
+
+Practice of the words that hold a sentence together, in groups (`WordGroup`) under five headings (`WordKind`). A group has a stored `id`, which is also in shared routines, and the level a learner meets it at.
+
+| Level | Groups |
+| --- | --- |
+| A1 | en or au with countries, from a country, du or de, me te se, ce cet cette, quel |
+| A2 | le or lui, y or en, à or de, qui or que, the order of pronouns, bon or bien, tout, dans or en |
+| B1 | lequel, ce qui or ce que |
+
+- The questions come from `small_words.json`, 100 or so in each group from the group's level to C1. Those on countries are made from `places.json` (`PlaceTrainer`).
+- Until the learner ticks groups by hand, four that matter at their level are ticked (`WordGroup.startingAt`), and the choice moves with the level. **Change** has the groups, how to answer, and the length: a round of 10, or no end. `SmallWordsSetup` keeps it (`small_words_practice.xml`).
+- A learner picks the word from a list up to A2 and types it from B1 (`SmallWordsPractice.typesFor`), until they choose. À or de is always picked, since no word at all can be right there. The order of pronouns is a sentence to put together from tiles.
+- The reason comes after every answer. After a wrong word, `SmallWords.aboutPicked` adds what that word is for. Each missed sentence stands on a yellow panel at the end with its pin, which keeps it in My notes from the lesson or common mistake that practises it (`notePages`).
+- `OneAtATime` is the grid of examples on this first page and on Conjugation's.
+- A typed word that isn't among the choices may be good French too, so it isn't called wrong. The page shows the choices and the learner tries again (`Gap.check`).
+- `SmallWords.round` spreads a round evenly over the groups, and in each group over its answers, so that « du » doesn't crowd out « de l' ». Half of the questions are of the learner's level where there are enough, and those of the round before wait. A question missed comes back three questions later (`Round`).
+- Each question has its reason, with the noun or verb of the sentence in it, and a link to the grammar point.
+- A lesson, a grammar point, a common mistake, a grammar word, or a routine step opens the trainer on a selection (`WordChoice`): a whole group, or the part of it that the lesson teaches, such as `qui-que/qui/que/où` or `order/command`. That round leaves the learner's own ticks and last result as they were. Where a part has too few questions up to the learner's level, the round goes on to the levels above.
+- A right answer on the first try goes to `ActivityProgress.recordSmallWordsRight`, for the points, the stars, and the routine step.
+
 ### Conjugation
 
 Code: `ui/conjugation`, `core/conjugation`.
@@ -424,7 +447,7 @@ Everything the learner wrote is in one list (`NotesScreen`, `NotesRoute`), last 
 - `NoteDraft` saves every letter in the app's scope, through `ProgressWriter`, so a page with a note never asks before it is left. A note open in two places is one draft. While a save fails, the text stays and the line under the title says that it isn't saved yet.
 - A new note is made with the first thing written in it. One left empty goes when it is closed, unless the learner named it, and Undo brings back what it held. On a small phone the letters and the line with the word give up room, so that three lines of the note stay in view where they can (`NoteFoot`). A note holds up to 40,000 characters. More than that isn't put in, and the page says so.
 - `NoteWords` (core) finds the French word at the cursor, or the words selected. In a line that is clearly English it finds nothing until something is selected. A word that isn't in the decks as typed is tried without its accents, and shown with a question mark. A word added from there is recorded in `note_words`, and **Practise these** asks those words as free practice.
-- `PinButton` is on the yellow panels: missed sentences, the sentences of a lesson joined at its end, the verb on Conjugation's first page, and the phrases of the day. The note's ID comes from the page and the French (`keptNoteId`), so a second press finds it again and takes it out.
+- `PinButton` is on the yellow panels: missed sentences, the sentences of a lesson joined at its end, the verb on Conjugation's first page, the sentence of the day in Small words, and the phrases of the day. The note's ID comes from the page and the French (`keptNoteId`), so a second press finds it again and takes it out.
 - Someone whose tiles on Today are their own is offered one for My notes after their first note, once (`Settings.notesTileOffered`, key `notes_tile_offered`).
 - **Get notes from a backup** is in the menu of My notes and in Settings (`TakeNotesViewModel`). It says what would come before anything does, and Undo stays until the page closes.
 - The letters with accents, and « and », show while the cursor is in the note. Tab goes on from the text to the line with the word and then to the letters, and Esc leaves the note for the page beside it, or in My notes for the list. That line is silent for a screen reader until the learner goes to it.
@@ -554,7 +577,7 @@ The words whose page or sheet was opened lately are listed on a page of their ow
 
 Code: `core/routine`, `data/RoutineTracker`, `data/Routines`, `ui/routine`.
 
-`Routine` (kept in `Settings.routine` as JSON) holds the days of the week, up to 12 steps, and up to four long-term goals, and can have a name. A step (`RoutineItem`) is one of these kinds, with a target: reviews, new words, Le or la, conjugation, each phrase trainer, lessons, texts, texts about culture, Common mistakes, and Situations. A text about culture counts for the step for texts too. It can be narrower than its kind: a tense for Conjugation, or the topic, lesson, or text it names (`of`) for the kinds `Topic`, `NamedLesson`, and `NamedText`. Reviews and new words are the same numbers as the daily goal and new cards per day, so there is one setting for each.
+`Routine` (kept in `Settings.routine` as JSON) holds the days of the week, up to 12 steps, and up to four long-term goals, and can have a name. A step (`RoutineItem`) is one of these kinds, with a target: reviews, new words, Le or la, conjugation, small words, each phrase trainer, lessons, texts, texts about culture, Common mistakes, and Situations. A text about culture counts for the step for texts too. It can be narrower than its kind: a tense for Conjugation, a group for Small words, or the topic, lesson, or text it names (`of`) for the kinds `Topic`, `NamedLesson`, and `NamedText`. Reviews and new words are the same numbers as the daily goal and new cards per day, so there is one setting for each.
 
 #### Days
 
@@ -570,7 +593,7 @@ Code: `core/routine`, `data/RoutineTracker`, `data/Routines`, `ui/routine`.
 - `routineState` (`ui/today/RoutinePanel.kt`) decides what the card on Today says. Reviews and new words are no steps there, as the study panel covers them. It lists up to three of today's steps, those still to do first. Where Today is at least 900 dp wide without the tabs, the routine is a third card beside **Study** and **Next for you**. It then has the week as on Progress (`RoutineWeek`, from `StatsRepository.daysStudied`) if that fits in the height of the cards, and a line for the steps that aren't listed. Each step has its kind and title in one text there (`StepLine`), of up to two lines. With a mouse, which needs lower rows than a finger, four are listed, and three or four of them take one line each. The button to start is in **Next for you**. With them all done it says how many and the routine's streak. On a day without steps it names the next one (`nextStep`), and once every named lesson and text is done it offers to change the routine.
 - On a phone, an upright tablet, and a window with two columns, **Next for you** gives its place to the steps while any are left, unless it holds an offer or a question. The card then takes one line, or lists the steps under it where the page has two columns.
 - The routine page (`RoutineScreen`) lists the steps, the goals, and the reminder. A step has a page of its own (`RoutineStepScreen`) with what it is about, how much of it, its days, and what counts. On a wide page the step opens beside the routine instead, in the place of the message to share. **Add a step** (`AddStepScreen`) adds it with the usual amount and then opens that page. It leaves out what is in the routine already.
-- **My routines** (`RoutinesScreen`) has the routine in use, up to 20 saved ones, and those that come with the app for the learner's level: [the plan for the first two weeks](#the-first-two-weeks) until it is kept, and three named by what they hold (`ReadyMade`). A tap shows a routine before anything changes. A saved one can be renamed or deleted, and a deleted one put back. With 20 saved, another can't be used or saved until one is deleted, so none is ever dropped.
+- **My routines** (`RoutinesScreen`) has the routine in use, up to 20 saved ones, and those that come with the app for the learner's level: [the plan for the first two weeks](#the-first-two-weeks) until it is kept, and four named by what they hold (`ReadyMade`). A tap shows a routine before anything changes. A saved one can be renamed or deleted, and a deleted one put back. With 20 saved, another can't be used or saved until one is deleted, so none is ever dropped.
 - `Routines` changes from one routine to another in one save. Only the name, steps, and days change. The goals, the reminder, the daily goal, new cards a day, and the days already done stay. The routine that was in use goes to `Settings.savedRoutines`, in the place of the one that is used if that was there, and the change can be undone from the message that follows it.
 
 #### Counting and the routine's streak
@@ -629,7 +652,7 @@ Code: `core/routine/FirstWeeks.kt`, `data/FirstWeeksOffer.kt`, `ui/routine/First
 | Level | First week | Second week | Practice |
 | --- | --- | --- | --- |
 | A1 | 3 lessons, 1 text, 2 days of practice | 3 lessons, 2 texts, 2 days of practice | Le or la, then Expressions, or the present in Conjugation if its lesson is done or in the first week |
-| A2 | the same | the same | Conjugation, then Le or la |
+| A2 | the same | the same | Conjugation, then Small words |
 | B1 | the same | the same | Conjugation, then Expressions |
 | B2 | 2 lessons, 2 texts, 2 days of practice | 2 lessons, 3 texts, 2 days of practice | Expressions, then Linking words |
 | C1 and C2 | as at B2 | as at B2 | Constructions, then Linking words |
@@ -858,7 +881,7 @@ They float at the bottom in `TabPill` (`ui/TabPill.kt`): five icons with their n
 
 - Every route goes through `screen<T>` (or `TabBox` for a tab), which wraps it in `PageColumn`. That gives the page at most 840 dp (`ReadableWidth`), or up to 1840 dp for a page of panels, tiles, or rows, which lays them out in more columns. `pageMaxWidth` in `RouteScreen.kt` says which, for iOS too. It returns null for a page that sets its own width.
 - Every page uses `PageScaffold` in place of Material's Scaffold. The page takes the whole width, and `PageScaffold` centres the top bar, the content, the bottom bar, and the snackbar at the width in `LocalPageColumn`, so the title starts where the content does.
-- The pages that ask one thing at a time centre a column of 640 dp (`FocusWidth`) themselves: study, the Le or la drill, Conjugation, the phrase trainers, Common mistakes drills, **What would you say?**, and sorting easier words.
+- The pages that ask one thing at a time centre a column of 640 dp (`FocusWidth`) themselves: study, the Le or la drill, Small words, Conjugation, the phrase trainers, Common mistakes drills, **What would you say?**, and sorting easier words.
 - `TodayLayout` picks one of four forms: a phone's, one for a phone on its side (two columns from 560 dp, in a window lower than 480 dp), one column of at most 688 dp, and from 840 dp two columns as wide as the page, unless the window is higher than it is wide.
 - The search, the word list, Grammar, Situations, Topics, My notes, and Look up show their list at 400 dp and the page opened from it beside it (`ListBesidePage`). Each page shown there gets its own `ViewModelStoreOwner`, cleared when the next one replaces it. Grammar, Situations, and Topics open on their first item. A point of grammar or a note there is at most 1280 dp wide (`BesideListWidth`).
 - `FlowColumns` sets parts of different heights in columns as a newspaper does, one column after the other, and ends them about level. A part that is `keptWithNext`, such as a heading, never ends a column.

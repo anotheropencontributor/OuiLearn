@@ -29,7 +29,7 @@ OuiLearn is a free app for English speakers learning French, from beginner to ad
 | Page | What is there |
 | --- | --- |
 | Today | The cards to review, the student's routine, and practice |
-| Learn | Practice for verbs, genders, listening, and expressions, 150+ short lessons, and 150+ texts to read |
+| Learn | Practice for verbs, small words, genders, listening, and expressions, 150+ short lessons, and 150+ texts to read |
 | Browse | The dictionary, 27 topics, and more than 80 points of grammar |
 | Progress | Words known, days studied, and finished lessons and texts |
 | Settings | The language of the app, the French to learn, reminders, and accessibility |
@@ -60,6 +60,7 @@ Every lesson, text, and exercise is open from the start, whatever level a studen
 - **Grammar**, in Browse, lists points of grammar from all levels. Each has a page with the lessons that teach it and, where there are any, common mistakes, practice, and sentences from the texts. Tenses have their French names.
 - The search at the top of Learn and Browse finds lessons, texts, authors, and grammar as well as words. It takes "object pronouns" as well as "COD" or "imparfait".
 - **Topics** has word lists such as health, travel, and texting. Each can be practised on its own.
+- **Small words** has 1,700+ questions in 16 groups: en or au with countries, du or de, y or en, qui or que, the order of pronouns, and others. Each answer says why it is right. A student can practise one group or mix several.
 - **Conjugation** asks only the tenses that are picked. The practice for expressions, constructions, and linking words can be set to any levels.
 
 In texts, the English stays hidden until a student asks for it. Lessons show it under each French sentence, unless the student turns off **English under lesson sentences** in Settings. Each text has questions, a glossary, and a note about where it comes from, and the app can read it aloud.
@@ -68,7 +69,7 @@ In texts, the English stays hidden until a student asks for it. Lessons show it 
 
 ## A routine for one week
 
-A routine is a plan for the week. Each step says what to practise, how much, and on which days. A step can be flashcards, one tense, one topic, one lesson, or one text, among others. A routine can hold up to 12 steps, but three or four are enough beside homework.
+A routine is a plan for the week. Each step says what to practise, how much, and on which days. A step can be flashcards, one tense, one group of small words, one topic, one lesson, or one text, among others. A routine can hold up to 12 steps, but three or four are enough beside homework.
 
 1. Open your routine from Today or Progress, and choose **Change**, then **New routine**. The one you had stays in **My routines**, which keeps up to 20.
 2. Choose **Add a step** for each thing you want. A lesson or a text can wait for a day, so it comes up on the Thursday you want it read.
@@ -78,6 +79,14 @@ A routine is a plan for the week. Each step says what to practise, how much, and
 <img src="images/guides/routine-phone.png" width="300" alt="A routine named Before the quiz on a phone, with four steps: flashcards every day, the passé composé on three days, a lesson, and a text from Thursday">
 
 The message lists the steps in plain words, with a code at its end. The code holds the routine, so changing the words doesn't change it. Share it again after a change. It has none of your own progress, goals, or notes in it.
+
+### One group of small words for a week
+
+Suppose the class has just met « y » and « en ». Choose **Add a step**, then **Small words**, and pick the group **Y or en**. Set 10 right answers, on Monday, Wednesday, and Friday. With the flashcards and one short text, that is a full week beside homework.
+
+The step opens the trainer on that group alone, and leaves whatever groups the student had ticked as they were. Ten questions take a few minutes. Below B1 students pick the word from a list, and from B1 they type it, unless they chose otherwise. The next week, change the group to **Order of pronouns** and share the routine again.
+
+A step for small words needs OuiLearn 2.3.0 or later. An earlier version leaves it out and keeps the rest.
 
 ## Routines from your course outline
 

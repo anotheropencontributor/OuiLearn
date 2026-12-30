@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 59,
+ "version": 60,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -5190,7 +5190,7 @@
   {
    "id": "tp-nationalite",
    "type": "word",
-   "level": "A2",
+   "level": "A1",
    "term": "nationalité",
    "en": [
     "nationality, citizenship"
@@ -5716,7 +5716,7 @@
   {
    "id": "tp-transition-ecologique",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "transition écologique",
    "en": [
     "green transition, ecological transition"
@@ -6576,7 +6576,7 @@
   {
    "id": "tp-mairesse",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "mairesse",
    "en": [
     "mayor (woman)"
@@ -6796,7 +6796,7 @@
   {
    "id": "tp-chum-blonde",
    "type": "expression",
-   "level": "B1",
+   "level": "A2",
    "term": "mon chum / ma blonde",
    "en": [
     "my boyfriend / my girlfriend"
@@ -6895,7 +6895,7 @@
   {
    "id": "tp-belle-soeur",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "belle-sœur",
    "en": [
     "sister-in-law"
@@ -6961,7 +6961,7 @@
   {
    "id": "tp-devoirs",
    "type": "word",
-   "level": "A2",
+   "level": "A1",
    "term": "devoirs",
    "en": [
     "homework"
@@ -9618,7 +9618,7 @@
   {
    "id": "tp-demandeur-d-asile",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "demandeur d'asile",
    "en": [
     "asylum seeker"

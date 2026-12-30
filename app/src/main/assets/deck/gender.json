@@ -1,5 +1,5 @@
 {
- "version": 7,
+ "version": 8,
  "license": "CC BY-SA 4.0",
  "endings": [
   {
@@ -1488,7 +1488,8 @@
      "term": "dot",
      "gender": "f",
      "en": "dowry",
-     "fr": "biens apportés au mariage"
+     "fr": "biens apportés au mariage",
+     "level": "C1"
     }
    ]
   },

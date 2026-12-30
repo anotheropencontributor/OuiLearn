@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 79,
+ "version": 81,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Adapted from Lexique 4.15 (New, Pallier et al.; frequencies and genders) and from English and French Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen; glosses, examples, synonyms, and opposites), with corrections and additions by OuiLearn, among them many examples. See docs/LICENSING.md.",
  "entries": [
@@ -10539,7 +10539,7 @@
   {
    "id": "lx-autant-adv",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "autant",
    "en": [
     "as much, as many",
@@ -38030,7 +38030,7 @@
   {
    "id": "lx-mets-noun",
    "type": "word",
-   "level": "B2",
+   "level": "C1",
    "term": "mets",
    "en": [
     "dish (of food)"
@@ -51202,7 +51202,7 @@
   {
    "id": "lx-armer-verb",
    "type": "word",
-   "level": "B1",
+   "level": "B2",
    "term": "armer",
    "en": [
     "to arm",
@@ -60331,7 +60331,7 @@
   {
    "id": "lx-dur-noun",
    "type": "word",
-   "level": "B2",
+   "level": "C1",
    "term": "dur",
    "en": [
     "tough guy",
@@ -65136,7 +65136,7 @@
   {
    "id": "lx-toast-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "toast",
    "en": [
     "toast, piece of toast",
@@ -71316,7 +71316,7 @@
   {
    "id": "lx-auto-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "auto",
    "en": [
     "car"
@@ -72015,7 +72015,7 @@
   {
    "id": "lx-texte-noun",
    "type": "word",
-   "level": "A2",
+   "level": "A1",
    "term": "texte",
    "en": [
     "text",
@@ -76467,7 +76467,7 @@
   {
    "id": "lx-sauf-adj",
    "type": "word",
-   "level": "B2",
+   "level": "C1",
    "term": "sauf",
    "en": [
     "safe (free from harm)"
@@ -80772,7 +80772,7 @@
   {
    "id": "lx-rarement-adv",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "rarement",
    "en": [
     "rarely, seldom"
@@ -82044,7 +82044,7 @@
   {
    "id": "lx-beau-frere-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "beau-frère",
    "en": [
     "brother-in-law"
@@ -85410,7 +85410,7 @@
   {
    "id": "lx-clair-noun",
    "type": "word",
-   "level": "B2",
+   "level": "C1",
    "term": "clair",
    "en": [
     "(clair de lune) moonlight"
@@ -85690,7 +85690,7 @@
   {
    "id": "lx-vivant-noun",
    "type": "word",
-   "level": "B2",
+   "level": "C1",
    "term": "vivant",
    "en": [
     "living person",
@@ -91799,7 +91799,7 @@
   {
    "id": "lx-simple-noun",
    "type": "word",
-   "level": "B2",
+   "level": "C1",
    "term": "simple",
    "en": [
     "singles (in tennis)"
@@ -94654,7 +94654,7 @@
   {
    "id": "lx-trouve-adj",
    "type": "word",
-   "level": "B2",
+   "level": "C1",
    "term": "trouvé",
    "en": [
     "found",
@@ -94723,7 +94723,7 @@
   {
    "id": "lx-interdit-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "interdit",
    "en": [
     "forbidden, prohibited",
@@ -95180,7 +95180,7 @@
   {
    "id": "lx-piper-verb",
    "type": "word",
-   "level": "B2",
+   "level": "C1",
    "term": "piper",
    "en": [
     "(ne pas piper mot) not to say a word",
@@ -96421,7 +96421,7 @@
   {
    "id": "lx-brun-adj",
    "type": "word",
-   "level": "A2",
+   "level": "A1",
    "term": "brun",
    "en": [
     "brown",
@@ -96617,7 +96617,7 @@
   {
    "id": "lx-desactiver-verb",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "désactiver",
    "en": [
     "to deactivate, to disable, to turn off"
@@ -98605,7 +98605,7 @@
   {
    "id": "lx-similaire-adj",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "similaire",
    "en": [
     "similar"
@@ -98659,7 +98659,7 @@
   {
    "id": "lx-severe-adj",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "sévère",
    "en": [
     "severe, harsh, strict"
@@ -99307,7 +99307,7 @@
   {
    "id": "lx-typique-adj",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "typique",
    "en": [
     "typical"
@@ -99837,7 +99837,7 @@
   {
    "id": "lx-garantie-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "garantie",
    "en": [
     "guarantee, warranty"
@@ -99887,7 +99887,7 @@
   {
    "id": "lx-redonner-verb",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "redonner",
    "en": [
     "to give again",
@@ -102875,7 +102875,7 @@
   {
    "id": "lx-instable-adj",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "instable",
    "en": [
     "unstable"
@@ -104529,7 +104529,7 @@
   {
    "id": "lx-strict-adj",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "strict",
    "en": [
     "strict"
@@ -105913,7 +105913,7 @@
   {
    "id": "lx-noel-noun",
    "type": "word",
-   "level": "A2",
+   "level": "A1",
    "term": "Noël",
    "en": [
     "Christmas",
@@ -106738,7 +106738,7 @@
   {
    "id": "lx-conduit-noun",
    "type": "word",
-   "level": "B2",
+   "level": "C1",
    "term": "conduit",
    "en": [
     "pipe, duct, conduit"
@@ -106759,7 +106759,7 @@
   {
    "id": "lx-profession-noun",
    "type": "word",
-   "level": "A2",
+   "level": "A1",
    "term": "profession",
    "en": [
     "profession, occupation"
@@ -111526,7 +111526,7 @@
   {
    "id": "lx-brick-noun",
    "type": "word",
-   "level": "B2",
+   "level": "C1",
    "term": "brick",
    "en": [
     "brik (filled pastry)",
@@ -112124,7 +112124,7 @@
   {
    "id": "lx-minimum-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "minimum",
    "en": [
     "minimum"
@@ -114188,7 +114188,7 @@
   {
    "id": "lx-bravo-noun",
    "type": "word",
-   "level": "B2",
+   "level": "C1",
    "term": "bravo",
    "en": [
     "cheer, bravo"
@@ -116071,7 +116071,7 @@
   {
    "id": "lx-bonnet-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "bonnet",
    "en": [
     "woolly hat, beanie",
@@ -117176,7 +117176,7 @@
   {
    "id": "lx-paie-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "paie",
    "en": [
     "pay, wages, salary"
@@ -117904,7 +117904,7 @@
   {
    "id": "lx-flou-adj",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "flou",
    "en": [
     "fuzzy, blurred, blurry, unclear"
@@ -119428,7 +119428,7 @@
   {
    "id": "lx-river-verb",
    "type": "word",
-   "level": "B2",
+   "level": "C1",
    "term": "river",
    "en": [
     "to rivet",
@@ -119663,7 +119663,7 @@
   {
    "id": "lx-rien-noun",
    "type": "word",
-   "level": "B2",
+   "level": "C1",
    "term": "rien",
    "en": [
     "trifle, little thing",
@@ -121275,7 +121275,7 @@
   {
    "id": "lx-anormal-adj",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "anormal",
    "en": [
     "abnormal"
@@ -122498,7 +122498,7 @@
   {
    "id": "lx-paye-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "paye",
    "en": [
     "pay, wages, salary"
@@ -125130,7 +125130,7 @@
   {
    "id": "lx-lancer-noun",
    "type": "word",
-   "level": "B2",
+   "level": "C1",
    "term": "lancer",
    "en": [
     "throw, throwing"
@@ -126352,7 +126352,7 @@
   {
    "id": "lx-quelquefois-adv",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "quelquefois",
    "en": [
     "sometimes"
@@ -127348,7 +127348,7 @@
   {
    "id": "lx-mobile-adj",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "mobile",
    "en": [
     "mobile, moving, movable"
@@ -128218,7 +128218,7 @@
   {
    "id": "lx-rouvrir-verb",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "rouvrir",
    "en": [
     "to reopen, to open again"
@@ -128666,7 +128666,7 @@
   {
    "id": "lx-souper-noun",
    "type": "word",
-   "level": "A2",
+   "level": "A1",
    "term": "souper",
    "en": [
     "(Québec) supper, evening meal",
@@ -130391,7 +130391,7 @@
   {
    "id": "lx-obligatoire-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "obligatoire",
    "en": [
     "obligatory, mandatory, compulsory"
@@ -131813,7 +131813,7 @@
   {
    "id": "lx-tranche-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "tranche",
    "en": [
     "slice",
@@ -132043,7 +132043,7 @@
   {
    "id": "lx-enceinte-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "enceinte",
    "en": [
     "speaker (loudspeaker)",
@@ -132519,7 +132519,7 @@
   {
    "id": "lx-dot-noun",
    "type": "word",
-   "level": "B2",
+   "level": "C1",
    "term": "dot",
    "en": [
     "dowry, marriage portion"
@@ -135462,7 +135462,7 @@
   {
    "id": "lx-stellaire-adj",
    "type": "word",
-   "level": "B2",
+   "level": "C1",
    "term": "stellaire",
    "en": [
     "stellar"
@@ -138165,7 +138165,7 @@
   {
    "id": "lx-porteur-adj",
    "type": "word",
-   "level": "B2",
+   "level": "C1",
    "term": "porteur",
    "en": [
     "promising, buoyant (of a market)"
@@ -139205,7 +139205,7 @@
   {
    "id": "lx-moteur-adj",
    "type": "word",
-   "level": "B2",
+   "level": "C1",
    "term": "moteur",
    "en": [
     "motive, driving"
@@ -143318,7 +143318,7 @@
   {
    "id": "lx-efforcer-verb",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "s'efforcer",
    "en": [
     "(s'efforcer de) to try hard to, to endeavour to, to make an effort to"
@@ -144147,7 +144147,7 @@
   {
    "id": "lx-critere-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "critère",
    "en": [
     "criterion"
@@ -144665,7 +144665,7 @@
   {
    "id": "lx-souper-verb",
    "type": "word",
-   "level": "A2",
+   "level": "A1",
    "term": "souper",
    "en": [
     "(Québec) to have dinner, to have supper",
@@ -144932,7 +144932,7 @@
   {
    "id": "lx-collaboration-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "collaboration",
    "en": [
     "collaboration"
@@ -145048,7 +145048,7 @@
   {
    "id": "lx-fabricant-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "fabricant",
    "en": [
     "manufacturer, producer",
@@ -145334,7 +145334,7 @@
   {
    "id": "lx-pleinement-adv",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "pleinement",
    "en": [
     "fully, completely"
@@ -145482,7 +145482,7 @@
   {
    "id": "lx-compatible-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "compatible",
    "en": [
     "compatible"
@@ -145531,7 +145531,7 @@
   {
    "id": "lx-rationnel-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "rationnel",
    "en": [
     "rational, reasonable"
@@ -145646,7 +145646,7 @@
   {
    "id": "lx-strictement-adv",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "strictement",
    "en": [
     "strictly",
@@ -145667,7 +145667,7 @@
   {
    "id": "lx-provisoire-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "provisoire",
    "en": [
     "temporary, provisional"
@@ -146631,7 +146631,7 @@
   {
    "id": "lx-exigence-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "exigence",
    "en": [
     "demand, requirement",
@@ -147210,7 +147210,7 @@
   {
    "id": "lx-sans-abri-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "sans-abri",
    "en": [
     "homeless person"
@@ -147337,7 +147337,7 @@
   {
    "id": "lx-necessite-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "nécessité",
    "en": [
     "necessity, need"
@@ -148135,7 +148135,7 @@
   {
    "id": "lx-astuce-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "astuce",
    "en": [
     "trick, clever way of doing something",
@@ -148349,7 +148349,7 @@
   {
    "id": "lx-realisation-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "réalisation",
    "en": [
     "carrying out, achievement",
@@ -148906,7 +148906,7 @@
   {
    "id": "lx-preoccupation-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "préoccupation",
    "en": [
     "worry, cares, concern"
@@ -149039,7 +149039,7 @@
   {
    "id": "lx-prescription-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "prescription",
    "en": [
     "prescription",
@@ -149193,7 +149193,7 @@
   {
    "id": "lx-immobilier-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "immobilier",
    "en": [
     "property, real estate"
@@ -149425,7 +149425,7 @@
   {
    "id": "lx-elaborer-verb",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "élaborer",
    "en": [
     "to work out, to develop, to draw up (a plan, a strategy)"
@@ -150232,7 +150232,7 @@
   {
    "id": "lx-financement-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "financement",
    "en": [
     "funding, financing"
@@ -150402,7 +150402,7 @@
   {
    "id": "lx-comprehensif-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "compréhensif",
    "en": [
     "understanding, sympathetic"
@@ -150716,7 +150716,7 @@
   {
    "id": "lx-inserer-verb",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "insérer",
    "en": [
     "to insert"
@@ -150968,7 +150968,7 @@
   {
    "id": "lx-fondamental-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "fondamental",
    "en": [
     "fundamental"
@@ -152308,7 +152308,7 @@
   {
    "id": "lx-cadet-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "cadet",
    "en": [
     "younger brother, younger sister, youngest child",
@@ -152772,7 +152772,7 @@
   {
    "id": "lx-spontane-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "spontané",
    "en": [
     "spontaneous"
@@ -153020,7 +153020,7 @@
   {
    "id": "lx-dependance-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "dépendance",
    "en": [
     "dependence, reliance",
@@ -153053,7 +153053,7 @@
   {
    "id": "lx-indication-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "indication",
    "en": [
     "instruction, direction",
@@ -153252,7 +153252,7 @@
   {
    "id": "lx-suivi-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "suivi",
    "en": [
     "follow-up, monitoring",
@@ -153696,7 +153696,7 @@
   {
    "id": "lx-modification-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "modification",
    "en": [
     "modification, change"
@@ -154814,7 +154814,7 @@
   {
    "id": "lx-ringard-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "ringard",
    "en": [
     "outdated, old-fashioned, passé, corny, behind the times",
@@ -154966,7 +154966,7 @@
   {
    "id": "lx-favorable-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "favorable",
    "en": [
     "favourable"
@@ -155076,7 +155076,7 @@
   {
    "id": "lx-tendresse-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "tendresse",
    "en": [
     "tenderness, affection"
@@ -155615,7 +155615,7 @@
   {
    "id": "lx-passionne-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "passionné",
    "en": [
     "passionate, impassioned"
@@ -155824,7 +155824,7 @@
   {
    "id": "lx-partenariat-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "partenariat",
    "en": [
     "partnership"
@@ -156103,7 +156103,7 @@
   {
    "id": "lx-entourage-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "entourage",
    "en": [
     "circle (of family and friends), entourage",
@@ -156339,7 +156339,7 @@
   {
    "id": "lx-prudence-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "prudence",
    "en": [
     "prudence, caution, care"
@@ -156871,7 +156871,7 @@
   {
    "id": "lx-determination-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "détermination",
    "en": [
     "determination"
@@ -157015,7 +157015,7 @@
   {
    "id": "lx-hospitaliser-verb",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "hospitaliser",
    "en": [
     "to hospitalise"
@@ -157491,7 +157491,7 @@
   {
    "id": "lx-confidentialite-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "confidentialité",
    "en": [
     "confidentiality",
@@ -157777,7 +157777,7 @@
   {
    "id": "lx-decisif-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "décisif",
    "en": [
     "decisive"
@@ -158350,7 +158350,7 @@
   {
    "id": "lx-emouvant-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "émouvant",
    "en": [
     "moving, deeply touching (causing emotion)"
@@ -158512,7 +158512,7 @@
   {
    "id": "lx-temporairement-adv",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "temporairement",
    "en": [
     "temporarily"
@@ -158592,7 +158592,7 @@
   {
    "id": "lx-reproche-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "reproche",
    "en": [
     "reproach, criticism, blame"
@@ -158933,7 +158933,7 @@
   {
    "id": "lx-bouder-verb",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "bouder",
    "en": [
     "to sulk",
@@ -160055,7 +160055,7 @@
   {
    "id": "lx-rejet-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "rejet",
    "en": [
     "rejection",
@@ -160180,7 +160180,7 @@
   {
    "id": "lx-separement-adv",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "séparément",
    "en": [
     "separately"
@@ -160372,7 +160372,7 @@
   {
    "id": "lx-quotidien-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "quotidien",
    "en": [
     "daily life, everyday life",
@@ -160394,7 +160394,7 @@
   {
    "id": "lx-entraider-verb",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "s'entraider",
    "en": [
     "to help one another"
@@ -161174,7 +161174,7 @@
   {
    "id": "lx-prioritaire-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "prioritaire",
    "en": [
     "priority, having priority"
@@ -161594,7 +161594,7 @@
   {
    "id": "lx-exigeant-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "exigeant",
    "en": [
     "demanding, exacting, strict"
@@ -162021,7 +162021,7 @@
   {
    "id": "lx-incompetent-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "incompétent",
    "en": [
     "incompetent"
@@ -162082,7 +162082,7 @@
   {
    "id": "lx-credibilite-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "crédibilité",
    "en": [
     "credibility"
@@ -163084,7 +163084,7 @@
   {
    "id": "lx-handicap-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "handicap",
    "en": [
     "disability",
@@ -163579,7 +163579,7 @@
   {
    "id": "lx-hausse-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "hausse",
    "en": [
     "rise, increase",
@@ -163801,7 +163801,7 @@
   {
    "id": "lx-satisfaisant-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "satisfaisant",
    "en": [
     "satisfactory, reasonable",
@@ -163961,7 +163961,7 @@
   {
    "id": "lx-eventuel-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "éventuel",
    "en": [
     "possible, potential"
@@ -164119,7 +164119,7 @@
   {
    "id": "lx-considerable-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "considérable",
    "en": [
     "considerable"
@@ -165451,7 +165451,7 @@
   {
    "id": "lx-plateforme-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "plateforme",
    "en": [
     "platform"
@@ -165649,7 +165649,7 @@
   {
    "id": "lx-significatif-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "significatif",
    "en": [
     "significant, meaningful, telling"
@@ -165859,7 +165859,7 @@
   {
    "id": "lx-facturer-verb",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "facturer",
    "en": [
     "to charge, to invoice, to bill"
@@ -166837,7 +166837,7 @@
   {
    "id": "lx-moquette-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "moquette",
    "en": [
     "fitted carpet, wall-to-wall carpet"
@@ -167252,7 +167252,7 @@
   {
    "id": "lx-relatif-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "relatif",
    "en": [
     "relative",
@@ -168453,7 +168453,7 @@
   {
    "id": "lx-experimente-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "expérimenté",
    "en": [
     "experienced, having experience"
@@ -168623,7 +168623,7 @@
   {
    "id": "lx-parental-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "parental",
    "en": [
     "parental"
@@ -169023,7 +169023,7 @@
   {
    "id": "lx-prudemment-adv",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "prudemment",
    "en": [
     "carefully, cautiously, prudently"
@@ -169782,7 +169782,7 @@
   {
    "id": "lx-favoriser-verb",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "favoriser",
    "en": [
     "to favour",
@@ -169808,7 +169808,7 @@
   {
    "id": "lx-energetique-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "énergétique",
    "en": [
     "energy (needs, policy)",
@@ -169974,7 +169974,7 @@
   {
    "id": "lx-caracteristique-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "caractéristique",
    "en": [
     "characteristic, trait"
@@ -170165,7 +170165,7 @@
   {
    "id": "lx-frustrant-adj",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "frustrant",
    "en": [
     "frustrating, vexing"
@@ -170469,7 +170469,7 @@
   {
    "id": "lx-differencier-verb",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "différencier",
    "en": [
     "to differentiate, to distinguish"
@@ -171454,7 +171454,7 @@
   {
    "id": "lx-extrait-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "extrait",
    "en": [
     "extract, excerpt, clip",
@@ -171592,7 +171592,7 @@
   {
    "id": "lx-hypotheque-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "hypothèque",
    "en": [
     "mortgage"
@@ -171620,7 +171620,7 @@
   {
    "id": "lx-minorite-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "minorité",
    "en": [
     "minority"
@@ -171646,7 +171646,7 @@
   {
    "id": "lx-coherent-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "cohérent",
    "en": [
     "coherent, consistent"
@@ -172514,7 +172514,7 @@
   {
    "id": "lx-passif-adj",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "passif",
    "en": [
     "passive"
@@ -173821,7 +173821,7 @@
   {
    "id": "lx-admiration-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "admiration",
    "en": [
     "admiration"
@@ -173969,7 +173969,7 @@
   {
    "id": "lx-electoral-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "électoral",
    "en": [
     "electoral, election"
@@ -175131,7 +175131,7 @@
   {
    "id": "lx-preparatif-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "préparatifs",
    "en": [
     "preparations, arrangements"
@@ -175198,7 +175198,7 @@
   {
    "id": "lx-grignoter-verb",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "grignoter",
    "en": [
     "to nibble",
@@ -176024,7 +176024,7 @@
   {
    "id": "lx-parquet-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "parquet",
    "en": [
     "parquet floor, wooden floor",
@@ -176243,7 +176243,7 @@
   {
    "id": "lx-publication-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "publication",
    "en": [
     "publication",
@@ -176338,7 +176338,7 @@
   {
    "id": "lx-soigneusement-adv",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "soigneusement",
    "en": [
     "carefully (with care)"
@@ -176932,7 +176932,7 @@
   {
    "id": "lx-renovation-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "rénovation",
    "en": [
     "renovation, refurbishment"
@@ -177224,7 +177224,7 @@
   {
    "id": "lx-benefique-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "bénéfique",
    "en": [
     "beneficial"
@@ -177360,7 +177360,7 @@
   {
    "id": "lx-papoter-verb",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "papoter",
    "en": [
     "to chat, to chatter"
@@ -178184,7 +178184,7 @@
   {
    "id": "lx-equivalent-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "équivalent",
    "en": [
     "equivalent"
@@ -178834,7 +178834,7 @@
   {
    "id": "lx-originaire-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "originaire",
    "en": [
     "originating (from)"
@@ -179133,7 +179133,7 @@
   {
    "id": "lx-determine-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "déterminé",
    "en": [
     "determined, resolute",
@@ -179593,7 +179593,7 @@
   {
    "id": "lx-bloque-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "bloqué",
    "en": [
     "blocked, stuck"
@@ -179975,7 +179975,7 @@
   {
    "id": "lx-stabilite-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "stabilité",
    "en": [
     "stability"
@@ -181234,7 +181234,7 @@
   {
    "id": "lx-productif-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "productif",
    "en": [
     "productive"
@@ -181994,7 +181994,7 @@
   {
    "id": "lx-anecdote-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "anecdote",
    "en": [
     "anecdote"
@@ -182584,7 +182584,7 @@
   {
    "id": "lx-catastrophique-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "catastrophique",
    "en": [
     "catastrophic"
@@ -183710,7 +183710,7 @@
   {
    "id": "lx-democratique-adj",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "démocratique",
    "en": [
     "democratic"
@@ -184941,7 +184941,7 @@
   {
    "id": "lx-valider-verb",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "valider",
    "en": [
     "to validate, to confirm"
@@ -185091,7 +185091,7 @@
   {
    "id": "lx-resulter-verb",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "résulter",
    "en": [
     "(résulter de) to result from, to follow from"
@@ -185844,7 +185844,7 @@
   {
    "id": "lx-nuance-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "nuance",
    "en": [
     "shade (of colour)",
@@ -186003,7 +186003,7 @@
   {
    "id": "lx-potentiellement-adv",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "potentiellement",
    "en": [
     "potentially"
@@ -186023,7 +186023,7 @@
   {
    "id": "lx-tri-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "tri",
    "en": [
     "sorting, selection"
@@ -186150,7 +186150,7 @@
   {
    "id": "lx-valide-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "valide",
    "en": [
     "valid",
@@ -186945,7 +186945,7 @@
   {
    "id": "lx-discrimination-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "discrimination",
    "en": [
     "discrimination"
@@ -187270,7 +187270,7 @@
   {
    "id": "lx-sceptique-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "sceptique",
    "en": [
     "sceptical"
@@ -187363,7 +187363,7 @@
   {
    "id": "lx-raisonnement-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "raisonnement",
    "en": [
     "reasoning"
@@ -188421,7 +188421,7 @@
   {
    "id": "lx-gifle-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "gifle",
    "en": [
     "slap, slap in the face"
@@ -189410,7 +189410,7 @@
   {
    "id": "lx-deverrouiller-verb",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "déverrouiller",
    "en": [
     "to unlock, to unbolt, to unfasten"
@@ -189514,7 +189514,7 @@
   {
    "id": "lx-mefiant-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "méfiant",
    "en": [
     "wary"
@@ -190028,7 +190028,7 @@
   {
    "id": "lx-creve-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "crevé",
    "en": [
     "(informal) exhausted, knackered (UK)",
@@ -190768,7 +190768,7 @@
   {
    "id": "lx-perfectionner-verb",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "perfectionner",
    "en": [
     "to perfect, to improve",
@@ -191095,7 +191095,7 @@
   {
    "id": "lx-myrtille-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "myrtille",
    "en": [
     "blueberry (fruit), bilberry"
@@ -192016,7 +192016,7 @@
   {
    "id": "lx-creneau-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "créneau",
    "en": [
     "slot, time slot",
@@ -193380,7 +193380,7 @@
   {
    "id": "lx-depasse-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "dépassé",
    "en": [
     "outdated, out of date",
@@ -195437,7 +195437,7 @@
   {
    "id": "lx-formuler-verb",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "formuler",
    "en": [
     "to formulate, to express, to word, to put into words"
@@ -197769,7 +197769,7 @@
   {
    "id": "lx-educatif-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "éducatif",
    "en": [
     "educational"
@@ -198815,7 +198815,7 @@
   {
    "id": "lx-menager-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "ménager",
    "en": [
     "household, domestic (travaux ménagers: housework)"
@@ -198992,7 +198992,7 @@
   {
    "id": "lx-competitif-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "compétitif",
    "en": [
     "competitive"
@@ -199736,7 +199736,7 @@
   {
    "id": "lx-inaccessible-adj",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "inaccessible",
    "en": [
     "inaccessible"
@@ -201545,7 +201545,7 @@
   {
    "id": "lx-approximativement-adv",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "approximativement",
    "en": [
     "roughly, approximately"
@@ -201741,7 +201741,7 @@
   {
    "id": "lx-immigrant-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "immigrant",
    "en": [
     "immigrant"
@@ -202226,7 +202226,7 @@
   {
    "id": "lx-luciole-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "luciole",
    "en": [
     "firefly"
@@ -203080,7 +203080,7 @@
   {
    "id": "lx-approfondir-verb",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "approfondir",
    "en": [
     "to deepen",
@@ -204284,7 +204284,7 @@
   {
    "id": "lx-cutter-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "cutter",
    "en": [
     "craft knife, box cutter, Stanley knife (UK)"
@@ -204343,7 +204343,7 @@
   {
    "id": "lx-gras-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "gras",
    "en": [
     "fat"
@@ -206885,7 +206885,7 @@
   {
    "id": "lx-imprevu-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "imprévu",
    "en": [
     "unforeseen, unexpected"
@@ -207770,7 +207770,7 @@
   {
    "id": "lx-recruteur-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "recruteur",
    "en": [
     "recruiter, talent scout"
@@ -207908,7 +207908,7 @@
   {
    "id": "lx-imprevu-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "imprévu",
    "en": [
     "unforeseen event"
@@ -207934,7 +207934,7 @@
   {
    "id": "lx-militant-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "militant",
    "en": [
     "activist, campaigner"
@@ -208893,7 +208893,7 @@
   {
    "id": "lx-empathie-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "empathie",
    "en": [
     "empathy"
@@ -209134,7 +209134,7 @@
   {
    "id": "lx-allocation-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "allocation",
    "en": [
     "benefit, allowance (allocations familiales: family allowance)",
@@ -209748,7 +209748,7 @@
   {
    "id": "lx-feuilleton-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "feuilleton",
    "en": [
     "serial, soap opera"
@@ -211705,7 +211705,7 @@
   {
    "id": "lx-mixte-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "mixte",
    "en": [
     "mixed",
@@ -212524,7 +212524,7 @@
   {
    "id": "lx-nettement-adv",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "nettement",
    "en": [
     "clearly, distinctly",
@@ -212851,7 +212851,7 @@
   {
    "id": "lx-eboueur-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "éboueur",
    "en": [
     "dustman (UK), garbage man (US), garbage collector (US)"
@@ -213825,7 +213825,7 @@
   {
    "id": "lx-privilegier-verb",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "privilégier",
    "en": [
     "to privilege, to favour"
@@ -216482,7 +216482,7 @@
   {
    "id": "lx-amenager-verb",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "aménager",
    "en": [
     "to fit out, to convert (a room, an attic)",
@@ -216771,7 +216771,7 @@
   {
    "id": "lx-solidaire-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "solidaire",
    "en": [
     "showing solidarity, supportive (être solidaire de: to stand by)",
@@ -217658,7 +217658,7 @@
   {
    "id": "lx-cultive-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "cultivé",
    "en": [
     "cultured, well-read",
@@ -220624,7 +220624,7 @@
   {
    "id": "lx-specialise-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "spécialisé",
    "en": [
     "specialised"
@@ -224821,7 +224821,7 @@
   {
    "id": "lx-constructif-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "constructif",
    "en": [
     "constructive"
@@ -226361,7 +226361,7 @@
   {
    "id": "lx-existant-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "existant",
    "en": [
     "existing"
@@ -232721,7 +232721,7 @@
   {
    "id": "lx-inefficace-adj",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "inefficace",
    "en": [
     "ineffective, ineffectual",
@@ -234534,7 +234534,7 @@
   {
    "id": "lx-partiellement-adv",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "partiellement",
    "en": [
     "partially, in part"
@@ -234621,7 +234621,7 @@
   {
    "id": "lx-buanderie-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "buanderie",
    "en": [
     "laundry room",
@@ -234897,7 +234897,7 @@
   {
    "id": "lx-glacage-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "glaçage",
    "en": [
     "icing, glaze"
@@ -235080,7 +235080,7 @@
   {
    "id": "lx-typiquement-adv",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "typiquement",
    "en": [
     "typically"
@@ -235647,7 +235647,7 @@
   {
    "id": "lx-stereotype-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "stéréotype",
    "en": [
     "stereotype"
@@ -236890,7 +236890,7 @@
   {
    "id": "lx-considerablement-adv",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "considérablement",
    "en": [
     "considerably, greatly"
@@ -238999,7 +238999,7 @@
   {
    "id": "lx-format-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "format",
    "en": [
     "format, size"
@@ -240914,7 +240914,7 @@
   {
    "id": "lx-contemporain-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "contemporain",
    "en": [
     "contemporary"
@@ -241735,7 +241735,7 @@
   {
    "id": "lx-tolerant-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "tolérant",
    "en": [
     "tolerant"
@@ -243590,7 +243590,7 @@
   {
    "id": "lx-prevention-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "prévention",
    "en": [
     "prevention"
@@ -244799,7 +244799,7 @@
   {
    "id": "lx-innovation-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "innovation",
    "en": [
     "innovation"
@@ -245166,7 +245166,7 @@
   {
    "id": "lx-progressivement-adv",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "progressivement",
    "en": [
     "gradually, progressively"
@@ -251108,7 +251108,7 @@
   {
    "id": "lx-main-d-oeuvre-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "main-d'œuvre",
    "en": [
     "labour, manpower",
@@ -254373,7 +254373,7 @@
   {
    "id": "lx-autonomie-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "autonomie",
    "en": [
     "autonomy",
@@ -254406,7 +254406,7 @@
   {
    "id": "lx-emigrer-verb",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "émigrer",
    "en": [
     "to emigrate",
@@ -258620,7 +258620,7 @@
   {
    "id": "lx-problematique-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "problématique",
    "en": [
     "problematic, problematical"
@@ -259408,7 +259408,7 @@
   {
    "id": "lx-ambigu-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "ambigu",
    "en": [
     "ambiguous"
@@ -260247,7 +260247,7 @@
   {
    "id": "lx-collegien-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "collégien",
    "en": [
     "(France) secondary school pupil (UK), middle school student (US, at a collège, ages 11 to 15)"
@@ -261019,7 +261019,7 @@
   {
    "id": "lx-illogique-adj",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "illogique",
    "en": [
     "illogical"
@@ -261779,7 +261779,7 @@
   {
    "id": "lx-synthese-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "synthèse",
    "en": [
     "summary, overview",
@@ -265614,7 +265614,7 @@
   {
    "id": "lx-efficacement-adv",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "efficacement",
    "en": [
     "efficiently, effectively"
@@ -265773,7 +265773,7 @@
   {
    "id": "lx-steward-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "steward",
    "en": [
     "(France) flight attendant",
@@ -265958,7 +265958,7 @@
   {
    "id": "lx-incompatible-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "incompatible",
    "en": [
     "incompatible"
@@ -267763,7 +267763,7 @@
   {
    "id": "lx-performant-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "performant",
    "en": [
     "efficient, high-performance, effective"
@@ -275291,7 +275291,7 @@
   {
    "id": "lx-gamelle-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "gamelle",
    "en": [
     "(France) mess tin (UK), mess kit (US)",
@@ -277960,7 +277960,7 @@
   {
    "id": "lx-beige-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "beige",
    "en": [
     "beige"
@@ -278025,7 +278025,7 @@
   {
    "id": "lx-devis-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "devis",
    "en": [
     "estimate, quote"
@@ -278673,7 +278673,7 @@
   {
    "id": "lx-repandu-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "répandu",
    "en": [
     "widespread, common"
@@ -280410,7 +280410,7 @@
   {
    "id": "lx-perime-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "périmé",
    "en": [
     "out of date, expired",
@@ -281517,7 +281517,7 @@
   {
    "id": "lx-milkshake-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "milkshake",
    "en": [
     "milkshake"
@@ -282095,7 +282095,7 @@
   {
    "id": "lx-abordable-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "abordable",
    "en": [
     "affordable",
@@ -282932,7 +282932,7 @@
   {
    "id": "lx-recommande-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "recommandé",
    "en": [
     "recommended, advisable",
@@ -283415,7 +283415,7 @@
   {
    "id": "lx-vegetalien-adj",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "végétalien",
    "en": [
     "vegan"
@@ -295789,7 +295789,7 @@
   {
    "id": "lx-agrafer-verb",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "agrafer",
    "en": [
     "to staple",
@@ -299321,7 +299321,7 @@
   {
    "id": "lx-insatisfait-adj",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "insatisfait",
    "en": [
     "dissatisfied, unsatisfied"
@@ -307717,7 +307717,7 @@
   {
    "id": "lx-aide-soignant-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "aide-soignant",
    "en": [
     "nursing assistant, healthcare assistant"
@@ -313062,7 +313062,7 @@
   {
    "id": "lx-intolerant-adj",
    "type": "word",
-   "level": "C2",
+   "level": "B2",
    "term": "intolérant",
    "en": [
     "intolerant, not tolerant"
@@ -322097,7 +322097,7 @@
   {
    "id": "lx-soccer-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A1",
    "term": "soccer",
    "en": [
     "soccer, football"
@@ -352344,7 +352344,7 @@
   {
    "id": "lx-dictee-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "dictée",
    "en": [
     "dictation"
@@ -352609,7 +352609,7 @@
   {
    "id": "lx-nem-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "nem",
    "en": [
     "spring roll (Vietnamese)"
@@ -352964,7 +352964,7 @@
   {
    "id": "lx-immigrer-verb",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "immigrer",
    "en": [
     "to immigrate"
@@ -353317,7 +353317,7 @@
   {
    "id": "lx-agreer-verb",
    "type": "word",
-   "level": "C2",
+   "level": "B2",
    "term": "agréer",
    "en": [
     "to accept, to approve, to accredit",
@@ -361258,7 +361258,7 @@
   {
    "id": "lx-facultatif-adj",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "facultatif",
    "en": [
     "optional, not compulsory"
@@ -362156,7 +362156,7 @@
   {
    "id": "lx-vide-grenier-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "vide-grenier",
    "en": [
     "car boot sale (UK), community garage sale (US)"
@@ -367355,7 +367355,7 @@
   {
    "id": "lx-defavorable-adj",
    "type": "word",
-   "level": "C2",
+   "level": "B2",
    "term": "défavorable",
    "en": [
     "unfavourable, disadvantageous"
@@ -368557,7 +368557,7 @@
   {
    "id": "lx-snowboard-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "snowboard",
    "en": [
     "snowboard",
@@ -376468,7 +376468,7 @@
   {
    "id": "lx-baby-foot-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "baby-foot",
    "en": [
     "table football (UK), foosball (US, game)",
@@ -387342,7 +387342,7 @@
   {
    "id": "lx-crumble-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "crumble",
    "en": [
     "crumble (dessert)"
@@ -390168,7 +390168,7 @@
   {
    "id": "lx-ci-joint-adj",
    "type": "word",
-   "level": "C2",
+   "level": "B1",
    "term": "ci-joint",
    "en": [
     "enclosed, attached"
@@ -403609,7 +403609,7 @@
   {
    "id": "lx-spam-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "spam",
    "en": [
     "spam (unwanted email)"
@@ -405876,7 +405876,7 @@
   {
    "id": "lx-deambulateur-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "déambulateur",
    "en": [
     "walking frame (UK), Zimmer frame (UK), walker (US)"
@@ -412790,7 +412790,7 @@
   {
    "id": "lx-pessimisme-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "pessimisme",
    "en": [
     "pessimism"
@@ -456546,7 +456546,7 @@
   {
    "id": "lx-blatte-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "blatte",
    "en": [
     "cockroach"
@@ -462343,7 +462343,7 @@
   {
    "id": "lx-essuie-tout-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "essuie-tout",
    "en": [
     "paper towel (US), kitchen towel (UK), kitchen paper (UK)"
@@ -475461,7 +475461,7 @@
   {
    "id": "lx-vaccine-adj",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "vacciné",
    "en": [
     "vaccinated"
@@ -481179,7 +481179,7 @@
   {
    "id": "lx-croche-pied-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "croche-pied",
    "en": [
     "(faire un croche-pied à) to trip (someone) up"
@@ -494094,7 +494094,7 @@
   {
    "id": "lx-emigration-noun",
    "type": "word",
-   "level": "C2",
+   "level": "B2",
    "term": "émigration",
    "en": [
     "emigration"

@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 72,
+ "version": 73,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -917,7 +917,7 @@
   {
    "id": "de-peur-que",
    "type": "connector",
-   "level": "C1",
+   "level": "B2",
    "term": "de peur que / de crainte que + (ne) subjonctif",
    "en": [
     "for fear that, lest"
@@ -1554,7 +1554,7 @@
   {
    "id": "or",
    "type": "connector",
-   "level": "C1",
+   "level": "B2",
    "term": "or",
    "en": [
     "now",
@@ -1668,7 +1668,7 @@
   {
    "id": "quoique",
    "type": "connector",
-   "level": "C1",
+   "level": "B2",
    "term": "quoique + subjonctif",
    "en": [
     "although, though"
@@ -1833,7 +1833,7 @@
   {
    "id": "en-outre",
    "type": "connector",
-   "level": "C1",
+   "level": "B2",
    "term": "en outre",
    "en": [
     "furthermore, moreover"
@@ -4791,7 +4791,7 @@
   {
    "id": "magasiner",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "magasiner",
    "en": [
     "to go shopping",
@@ -5428,7 +5428,7 @@
   {
    "id": "presentement",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "présentement",
    "en": [
     "at present",
@@ -5513,7 +5513,7 @@
   {
    "id": "chum",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "chum",
    "en": [
     "boyfriend",
@@ -5572,7 +5572,7 @@
   {
    "id": "blonde",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "blonde",
    "en": [
     "girlfriend"
@@ -5706,7 +5706,7 @@
   {
    "id": "courriel",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "courriel",
    "en": [
     "email"
@@ -10390,7 +10390,7 @@
   {
    "id": "stationnement",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "stationnement",
    "en": [
     "car park (UK), parking lot (US)",
@@ -10421,7 +10421,7 @@
   {
    "id": "tuque",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "tuque",
    "en": [
     "toque (Canada), beanie, wool hat"
@@ -10574,7 +10574,7 @@
   {
    "id": "dejeuner-diner-souper",
    "type": "word",
-   "level": "A2",
+   "level": "A1",
    "term": "déjeuner / dîner / souper",
    "en": [
     "(Québec) breakfast / lunch / dinner",
@@ -13021,7 +13021,7 @@
   {
    "id": "location",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "location",
    "en": [
     "rental",
@@ -17296,7 +17296,7 @@
   {
    "id": "qc-chandail",
    "type": "word",
-   "level": "A2",
+   "level": "A1",
    "term": "chandail",
    "pos": "nom",
    "gender": "m",
@@ -17576,7 +17576,7 @@
   {
    "id": "qc-ble-d-inde",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "blé d'Inde",
    "pos": "nom",
    "gender": "m",
@@ -17601,7 +17601,7 @@
   {
    "id": "qc-creme-glacee",
    "type": "word",
-   "level": "A2",
+   "level": "A1",
    "term": "crème glacée",
    "pos": "nom",
    "gender": "f",
@@ -17934,7 +17934,7 @@
   {
    "id": "qc-faire-l-epicerie",
    "type": "expression",
-   "level": "A2",
+   "level": "A1",
    "term": "faire l'épicerie",
    "region": "qc",
    "en": [
@@ -18217,7 +18217,7 @@
   {
    "id": "qc-etre-de-bonne-heure",
    "type": "expression",
-   "level": "B1",
+   "level": "A2",
    "term": "être de bonne heure",
    "region": "qc",
    "en": [
@@ -18814,7 +18814,7 @@
   {
    "id": "coup-de-baguette",
    "type": "expression",
-   "level": "B2",
+   "level": "B1",
    "term": "d'un coup de baguette (magique)",
    "en": [
     "with a wave of the magic wand",
@@ -22962,7 +22962,7 @@
   {
    "id": "passer-l-eponge",
    "type": "expression",
-   "level": "B2",
+   "level": "B1",
    "term": "passer l'éponge",
    "en": [
     "to let bygones be bygones"
@@ -24483,7 +24483,7 @@
   {
    "id": "dans-la-mesure-ou",
    "type": "connector",
-   "level": "C1",
+   "level": "B2",
    "term": "dans la mesure où",
    "en": [
     "insofar as, in that, to the extent that"
@@ -24578,7 +24578,7 @@
   {
    "id": "une-fois-que",
    "type": "connector",
-   "level": "A2",
+   "level": "B1",
    "term": "une fois que",
    "en": [
     "once",
@@ -25431,7 +25431,7 @@
   {
    "id": "compte-tenu-de",
    "type": "connector",
-   "level": "C1",
+   "level": "B2",
    "term": "compte tenu de",
    "en": [
     "given, in view of, taking into account"
@@ -27157,7 +27157,7 @@
   {
    "id": "ne-ni-ni",
    "type": "construction",
-   "level": "B2",
+   "level": "B1",
    "term": "ne… ni… ni…",
    "en": [
     "neither… nor…"
@@ -37755,7 +37755,7 @@
   {
    "id": "a-tantot",
    "type": "expression",
-   "level": "A2",
+   "level": "A1",
    "term": "à tantôt",
    "en": [
     "see you later (today), see you in a bit"
@@ -38948,7 +38948,7 @@
   {
    "id": "il-faut-infinitif",
    "type": "construction",
-   "level": "A2",
+   "level": "A1",
    "term": "il faut + infinitif / nom",
    "en": [
     "you have to, you need to",
@@ -39839,7 +39839,7 @@
   {
    "id": "etre-oblige-de",
    "type": "construction",
-   "level": "B1",
+   "level": "A2",
    "term": "être obligé de + infinitif",
    "en": [
     "to have to, to be forced to"
@@ -47282,7 +47282,7 @@
   {
    "id": "asseyez-vous",
    "type": "expression",
-   "level": "A2",
+   "level": "A1",
    "term": "asseyez-vous / assieds-toi",
    "en": [
     "sit down, have a seat"
@@ -47843,7 +47843,7 @@
   {
    "id": "qc-pate-a-dents",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "pâte à dents",
    "pos": "nom",
    "gender": "f",
@@ -48659,7 +48659,7 @@
   {
    "id": "qc-patin-a-roues-alignees",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "patin à roues alignées",
    "pos": "nom",
    "gender": "m",
@@ -48800,7 +48800,7 @@
   {
    "id": "qc-tabagie",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "tabagie",
    "pos": "nom",
    "gender": "f",
@@ -48990,7 +48990,7 @@
   {
    "id": "qc-coton-ouate",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "coton ouaté",
    "pos": "nom",
    "gender": "m",
@@ -51235,7 +51235,7 @@
   {
    "id": "qc-acetaminophene",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "acétaminophène",
    "pos": "nom",
    "gender": "m",
@@ -51383,7 +51383,7 @@
   {
    "id": "qc-diachylon",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "diachylon",
    "pos": "nom",
    "gender": "m",
@@ -53359,7 +53359,7 @@
   {
    "id": "qc-distributrice",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "distributrice",
    "pos": "nom",
    "gender": "f",
@@ -53670,7 +53670,7 @@
   {
    "id": "qc-bas-culotte",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "bas-culotte",
    "pos": "nom",
    "gender": "m",
@@ -53834,7 +53834,7 @@
   {
    "id": "qc-message-texte",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "message texte",
    "pos": "nom",
    "gender": "m",
@@ -54087,7 +54087,7 @@
   {
    "id": "hameconnage",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "hameçonnage",
    "pos": "nom",
    "gender": "m",
@@ -54693,7 +54693,7 @@
   {
    "id": "fr-sans-abrisme",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "sans-abrisme",
    "pos": "nom",
    "gender": "m",
@@ -65084,25 +65084,25 @@
    "type": "word",
    "level": "B2",
    "term": "bosnien",
+   "pos": "adjectif",
    "en": [
     "Bosnian"
    ],
-   "pos": "adjectif",
    "examples": [
     {
      "fr": "Ma cousine est bosnienne.",
      "en": "My cousin is Bosnian."
     }
    ],
+   "feminine": [
+    "bosnienne"
+   ],
    "synonyms": [
     {
      "term": "bosniaque"
     }
    ],
-   "notes": "« Bosniaque » is said too.",
-   "feminine": [
-    "bosnienne"
-   ]
+   "notes": "« Bosniaque » is said too."
   },
   {
    "id": "bouvier",
@@ -71295,7 +71295,7 @@
   {
    "id": "qc-chien-chaud",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "chien chaud",
    "pos": "nom",
    "gender": "m",
@@ -78504,7 +78504,7 @@
   {
    "id": "mettre-en-evidence",
    "type": "expression",
-   "level": "C1",
+   "level": "B2",
    "term": "mettre en évidence",
    "en": [
     "to highlight, to show clearly",
@@ -80605,7 +80605,7 @@
    "id": "tirer-profit-de",
    "type": "construction",
    "pos": "loc. verbale",
-   "level": "C1",
+   "level": "B2",
    "term": "tirer profit de",
    "en": [
     "to take advantage of, to make the most of, to capitalise on"
@@ -83363,7 +83363,7 @@
   {
    "id": "arobase",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "arobase",
    "pos": "nom",
    "gender": "f",
@@ -97991,7 +97991,7 @@
    "id": "avoir-recours-a",
    "type": "construction",
    "pos": "loc. verbale",
-   "level": "C1",
+   "level": "B2",
    "term": "avoir recours à",
    "en": [
     "to resort to, to turn to"

@@ -208,6 +208,8 @@ class WordMarker(
                             val meaning = when {
                                 // « à mi-chemin », « lèse-majesté »: a prefix (half, an offence against), not the note E or « léser ».
                                 p == 0 && part in HYPHEN_PREFIXES -> null
+                                // « Le lac Saint-Jean », « le boulevard Saint-Laurent »: the name, not jeans or « laurer ».
+                                skipNames && isName(text.substring(at, at + part.length)) -> null
                                 // « toi-même », « eux-mêmes »: the adjective (-self), not the adverb « even ».
                                 p > 0 && part in MEME -> words.candidates(part).firstOrNull { it.isAdjective() } ?: senses.alone(part)
                                 // « aide-moi », « prête-moi », « visite-t-on »: before a pronoun, the verb of an order or a question.
@@ -299,7 +301,7 @@ class WordMarker(
         private val NAMES = setOf(
             "paris", "bordeaux", "boston", "tours", "digne", "claire", "marc", "martin", "marie", "jean", "jeanne",
             "julien", "pierre", "rose", "roux", "forestier", "billot", "félicité", "passepartout", "lac-saint-jean", "palais-royal",
-            "racine", "avenant", "charmant", "rageuse", "violette", "cabriole", "baptiste", "cana", "suez", "fontaine",
+            "racine", "avenant", "charmant", "rageuse", "violette", "cabriole", "baptiste", "cana", "suez", "fontaine", "laurent",
         )
         private val SPLIT_NEGATIONS = setOf(
             GrammarWords.PREFIX + "ne... que",

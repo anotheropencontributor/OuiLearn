@@ -103,7 +103,7 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
      * « une montre suisse », « des japons anciens ». « Un Suisse », « le Suisse », « les Suisses », and « il est Suisse »
      * speak of people.
      * Null for a feast that is someone's name or a place, « le lac Saint-Jean », and for a person or a town with the name
-     * of a country or a river: « Maurice », « Dominique », « à Saint-Laurent ».
+     * of a country or a river: « Maurice », « Dominique », « à Saint-Laurent ». Null too for « nice » and « seine » with no capital.
      */
     fun nameOrNot(text: String, tokens: List<Token>, i: Int, word: MarkWord): MarkWord? {
         val token = tokens[i]
@@ -116,13 +116,20 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
         if ((before == "au" || before == "du") && text[token.start].isUpperCase()) {
             words.lookupExpression("le ${token.text}")?.takeIf { Articles.isName(it.term) }?.let { return it }
         }
+        val capital = text[token.start].isUpperCase()
+        // « C'est nice », as in English, and « une seine », a fishing net, have no card.
+        if (!capital && word.term in ONLY_WITH_CAPITAL) return null
         val listed = words.listed(token.text).filter { !it.grammar }
         if (listed.size < 2) return word
-        val other = listed.firstOrNull { !Articles.isName(it.term) } ?: word
-        if (!text[token.start].isUpperCase()) return if (Articles.isName(word.term)) other else word
+        // « Un Corse » is « corse », not a form of « corser ».
+        val others = listed.filterNot { Articles.isName(it.term) }
+        val other = others.firstOrNull { it.term.equals(token.text, ignoreCase = true) } ?: others.firstOrNull() ?: word
+        if (!capital) return if (Articles.isName(word.term)) other else word
         val name = listed.firstOrNull { Articles.isName(it.term) && it.term.equals(token.text, ignoreCase = true) }
         return when {
             name == null -> if (Articles.isName(word.term)) other else word
+            // « Champagne ! » and « Manche longue » begin with the ordinary word: the place would have its article.
+            name.term in NEEDS_ARTICLE && startsSentence(text, token.start) -> other
             before == "un" || before == "une" || before in ETRE_AUX || (before == "le" && name.term == "Suisse") -> other
             else -> name
         }
@@ -651,6 +658,10 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
     internal companion object {
         /** Feasts with the name of a saint, and what stands before them: « à la Saint-Jean », « vacances de Toussaint ». */
         private val FEASTS = setOf("Saint-Jean", "Saint-Valentin", "Toussaint")
+        /** Places whose name is a word with no card when it has no capital. */
+        private val ONLY_WITH_CAPITAL = setOf("Nice", "Seine")
+        /** Places with an article, spelled like a word that can begin a sentence without one. */
+        private val NEEDS_ARTICLE = setOf("Champagne", "Manche")
         /** Countries that are also first names, and a river that is also a town, with the words that tell them: « à la Dominique », « l'île Maurice ». */
         private val PEOPLE_TOO = mapOf("Dominique" to setOf("la", "en"), "Maurice" to setOf("île"), "Saint-Laurent" to setOf("le", "du", "au", "fleuve"))
         private val BEFORE_FEASTS = setOf(null, "la", "de", "bonne", "joyeuse", "belle", "cette", "chaque", "pour", "avant", "après", "depuis", "et", "ou")

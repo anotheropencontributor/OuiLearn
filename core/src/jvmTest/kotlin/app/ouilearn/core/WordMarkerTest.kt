@@ -1133,7 +1133,7 @@ class WordMarkerTest {
             "Le Suisse a gagné la course." to "Suisse=lx-suisse-adj",
             "LA SUISSE" to "SUISSE=suisse-pays",
             "Mon voisin est Suisse." to "Suisse=lx-suisse-adj",
-            "La rivière Saint-Jean." to "Saint=lx-saint-noun Jean=lx-jean-noun",
+            "La rivière Saint-Jean." to "Saint=lx-saint-noun Jean=null",
             "On fait un feu à la Saint-Jean." to "Saint-Jean=saint-jean",
             "Il admire Toussaint Louverture." to "Toussaint=null",
             "A priori, oui." to "A priori=a-priori",
@@ -2179,8 +2179,15 @@ class WordMarkerTest {
             Triple("Ils habitent au Lac-Saint-Jean.", "Lac-Saint-Jean", "tp-lac-saint-jean"),
             Triple("La Côte d’Azur est en France.", "Côte d’Azur", "tp-cote-d-azur"),
             Triple("Le pont traverse le Saint-Laurent.", "Saint-Laurent", "tp-saint-laurent"),
-            // A town with the name of the river.
+            Triple("Un Corse m'a répondu.", "Corse", "corse"),
+            Triple("Champagne pour tout le monde !", "Champagne", "lx-champagne-noun"),
+            Triple("La Champagne est une région.", "Champagne", "tp-champagne"),
+            Triple("Manche longue ou courte ?", "Manche", "le-la-manche"),
+            Triple("Nice est une ville.", "Nice", "tp-nice"),
+            Triple("C'est nice !", "nice", null),
+            // A town with the name of the river. « Laurent » isn't « laurer ».
             Triple("Elle habite à Saint-Laurent.", "Saint-Laurent", null),
+            Triple("Elle habite à Saint-Laurent.", "Laurent", null),
             Triple("Elle habite à Laval.", "Laval", "tp-laval"),
         )
         assertEquals(opened, opened.map { (text, word, _) -> Triple(text, word, id(text, word)) })

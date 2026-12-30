@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 67,
+ "version": 68,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -818,7 +818,7 @@
      "en": "My cousin lives in Mayotte."
     }
    ],
-   "notes": "« À Mayotte » is both in and to Mayotte. A French island in the Indian Ocean. It has no article. The adjective is « mahorais »."
+   "notes": "« À Mayotte » is both in and to Mayotte. A department of France in the Indian Ocean. It has no article. The adjective is « mahorais »."
   },
   {
    "id": "tp-seine",
@@ -1312,7 +1312,7 @@
      "en": "My cousin lives in Wendake."
     }
    ],
-   "notes": "« À Wendake » is both in and to Wendake. The community of the Wendat Nation, beside Québec City. The final e is said: « wendaké ». The adjective is « wendat », or « huron-wendat »."
+   "notes": "« À Wendake » is both in and to Wendake. The community of the Wendat Nation, surrounded by Québec City. The final e is said: « wendaké ». The adjective is « wendat », or « huron-wendat »."
   },
   {
    "id": "tp-kuujjuaq",
@@ -1381,7 +1381,10 @@
      "en": "My cousin lives in the Gaspé Peninsula."
     }
    ],
-   "notes": "« En Gaspésie » is both in and to the Gaspé Peninsula. The adjective is « gaspésien ». Gaspé is a town there: « à Gaspé »."
+   "notes": "« En Gaspésie » is both in and to the Gaspé Peninsula. The adjective is « gaspésien ». Gaspé is a town there: « à Gaspé ».",
+   "accept": [
+    "Gaspé"
+   ]
   },
   {
    "id": "tp-estrie",
@@ -1686,7 +1689,7 @@
      "en": "My cousin lives in Nunavik."
     }
    ],
-   "notes": "« Au Nunavik » is both in and to Nunavik. The homeland of the Inuit in the north of Québec. « Le Nunavut » is another place, a territory of Canada."
+   "notes": "« Au Nunavik » is both in and to Nunavik. The homeland of the Inuit of Québec, in the far north. « Le Nunavut » is another place, a territory of Canada."
   },
   {
    "id": "tp-saint-laurent",
@@ -1708,7 +1711,8 @@
    "notes": "Its full name is « le fleuve Saint-Laurent », and in Québec people often say just « le fleuve ». A « fleuve » is a river that flows into the sea.",
    "accept": [
     "Saint Lawrence",
-    "St Lawrence"
+    "St Lawrence",
+    "Saint Lawrence River"
    ]
   },
   {
@@ -1750,7 +1754,11 @@
      "en": "My cousin lives on Île d'Orléans."
     }
    ],
-   "notes": "« Sur l'île d'Orléans » is both on and to the island. The adjective is « orléanais »."
+   "notes": "« Sur l'île d'Orléans » is both on and to the island. The adjective is « orléanais ».",
+   "accept": [
+    "Isle of Orleans",
+    "Orleans Island"
+   ]
   },
   {
    "id": "tp-rocher-perce",

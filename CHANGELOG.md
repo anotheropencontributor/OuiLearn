@@ -87,6 +87,7 @@ Your progress stays as it is.
 - The cards give the word for the people too, such as « malouin » for Saint-Malo and « trifluvien » for Trois-Rivières.
 - You learn these cards only if you put the topic in focus or practise it.
 - In a text, a tap on « Paris » or « la Manche » opens the place, and one on « des paris » or « une manche » the ordinary word.
+- A tap on « Jean » in « Jean-Marc » or « le lac Saint-Jean » no longer opens the word for jeans.
 
 ### Conjugation
 

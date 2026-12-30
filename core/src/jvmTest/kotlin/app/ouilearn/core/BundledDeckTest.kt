@@ -758,6 +758,7 @@ class BundledDeckTest {
         )
         val regional = setOf(
             "char: caisse", "piasse: balle", "qc-poudrerie: chasse-neige", "qc-tourtiere: tourte à la viande", "qc-souffleuse: fraise à neige",
+            "qc-educatrice: éducatrice de jeunes enfants",
             "s-en-mordre-les-doigts: s'en mordre les pouces",
             // The card for « poêle » is the frying pan, « la poêle ».
             "cuisiniere: poêle",

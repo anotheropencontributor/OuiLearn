@@ -997,6 +997,7 @@ entry demie-noun
 entry demographie
 entry demoniser
 entry demotivant
+entry deneigement
 entry deneiger
 entry deneigeuse
 entry denombrable
@@ -1963,6 +1964,7 @@ entry joyeuses-paques
 entry joyeux-anniversaire
 entry joyeux-noel
 entry jus-de-fruits
+entry jusqu-a-ce-que
 entry k-way
 entry kazakhstan
 entry kazakhstanais
@@ -24060,6 +24062,7 @@ entry qc-douillette
 entry qc-droits-de-la-personne
 entry qc-ecocentre
 entry qc-ecoeurant
+entry qc-educatrice
 entry qc-efface
 entry qc-egoportrait
 entry qc-en-arracher

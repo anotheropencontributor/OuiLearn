@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "license": "CC BY-SA 4.0",
  "places": [
   {
@@ -100,7 +100,7 @@
    "level": "A1",
    "in": "au",
    "from": "du",
-   "en": "Quebec (the province)",
+   "en": "Québec (the province)",
    "city": true
   },
   {

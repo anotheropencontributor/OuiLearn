@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 86,
+ "version": 87,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Adapted from Lexique 4.15 (New, Pallier et al.; frequencies and genders) and from English and French Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen; glosses, examples, synonyms, and opposites), with corrections and additions by OuiLearn, among them many examples. See docs/LICENSING.md.",
  "entries": [
@@ -53523,7 +53523,8 @@
      "fr": "Le parking est complet.",
      "en": "The car park is full."
     }
-   ]
+   ],
+   "notes": "In Québec, « un stationnement » is the usual word for the place."
   },
   {
    "id": "lx-procedure-noun",
@@ -61995,7 +61996,7 @@
    "place": 611,
    "term": "football",
    "en": [
-    "football (UK), soccer",
+    "(France) football (UK), soccer",
     "(Québec) football, American football"
    ],
    "pos": "nom",
@@ -90567,7 +90568,8 @@
    ],
    "accept": [
     "jersey"
-   ]
+   ],
+   "notes": "In Québec, it is « un chandail »."
   },
   {
    "id": "lx-dimension-noun",
@@ -106321,7 +106323,8 @@
    "place": 667,
    "term": "épicerie",
    "en": [
-    "grocer's (UK), grocery store (US), convenience store",
+    "grocer's (UK), grocery store (US)",
+    "convenience store",
     "groceries"
    ],
    "pos": "nom",
@@ -106338,6 +106341,7 @@
    ],
    "accept": [
     "corner shop",
+    "corner store",
     "food shop",
     "grocer",
     "grocery"
@@ -120413,7 +120417,8 @@
    "accept": [
     "hat",
     "wool hat"
-   ]
+   ],
+   "notes": "In Québec, a winter hat is « une tuque »."
   },
   {
    "id": "lx-fasciner-verb",
@@ -159199,7 +159204,8 @@
      "fr": "On fait un party chez nous samedi.",
      "en": "We're having a party at our place on Saturday."
     }
-   ]
+   ],
+   "notes": "Borrowed from English. Many people avoid it in writing."
   },
   {
    "id": "lx-etrangement-adv",
@@ -198395,7 +198401,8 @@
    ],
    "accept": [
     "blueberries"
-   ]
+   ],
+   "notes": "In Québec, the berry is « un bleuet », and « myrtille » is only the European one."
   },
   {
    "id": "lx-bronzage-noun",

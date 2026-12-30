@@ -3904,6 +3904,11 @@ CARD_NOTES = {
     ("micro-onde", "nom"): "The oven is « le micro-ondes », also spelt « le micro-onde ».",
     ("poêle", "nom"): "« Une poêle » is the pan, and « un poêle » is the stove.",
     ("lourd", "adjectif"): "« Lourd de » means loaded with: une phrase lourde de sens.",
+    ("bonnet", "nom"): "In Québec, a winter hat is « une tuque ».",
+    ("myrtille", "nom"): "In Québec, the berry is « un bleuet », and « myrtille » is only the European one.",
+    ("parking", "nom"): "In Québec, « un stationnement » is the usual word for the place.",
+    ("party", "nom"): "Borrowed from English. Many people avoid it in writing.",
+    ("pull", "nom"): "In Québec, it is « un chandail ».",
     ("marron", "adjectif"): "In Québec, « brun » is more common.",
     ("demi", "adjectif"): "Before a noun, it never changes: une demi-heure. After « et », it takes an e with a feminine "
                           "noun: une heure et demie, but un an et demi.",

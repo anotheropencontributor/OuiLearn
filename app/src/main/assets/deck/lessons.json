@@ -1,5 +1,5 @@
 {
- "version": 26,
+ "version": 27,
  "lessons": [
   {
    "id": "a1-greetings",
@@ -7932,7 +7932,7 @@
    "title": "Tell what you did",
    "title_fr": "Raconter ce qu'on a fait",
    "goal": "Talk about your weekend and what happened.",
-   "goal_fr": "Parler de son week-end et de ce qui s'est passé.",
+   "goal_fr": "Parler de samedi et dimanche, et de ce qui s'est passé.",
    "tip": "The passé composé is the everyday past tense: « avoir » in the présent (present tense) + a past participle. -er verbs end in -é (j'ai mangé), many -ir verbs in -i (j'ai fini), and verbs like attendre in -u (j'ai attendu). Common irregular ones are worth learning by heart: fait, vu, pris, bu, lu, eu, été.",
    "words": [
     "week-end",
@@ -31256,7 +31256,7 @@
     },
     {
      "fr": "Nous avons de bons amis à Québec.",
-     "en": "We have good friends in Quebec City."
+     "en": "We have good friends in Québec City."
     },
     {
      "fr": "C'est une simple formalité.",
@@ -34230,7 +34230,7 @@
     {
      "type": "reply",
      "line": "À Québec, le serveur répond « bienvenue » à mon merci. Pourquoi ?",
-     "line_en": "In Quebec City, the waiter answers « bienvenue » when I say thank you. Why?",
+     "line_en": "In Québec City, the waiter answers « bienvenue » when I say thank you. Why?",
      "choices": [
       "Ça veut dire « de rien ».",
       "Il te souhaite la bienvenue dans son restaurant et dans sa ville.",
@@ -36940,7 +36940,7 @@
     },
     {
      "fr": "Québec, capitale de la province, a été fondée en 1608.",
-     "en": "Quebec City, the capital of the province, was founded in 1608."
+     "en": "Québec City, the capital of the province, was founded in 1608."
     },
     {
      "fr": "Il a pris congé sans dire un mot.",

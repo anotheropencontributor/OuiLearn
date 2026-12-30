@@ -9,7 +9,7 @@ LESSONS = [
     lesson(
         "a2-weekend", "Tell what you did", "Raconter ce qu'on a fait",
         "Talk about your weekend and what happened.",
-        "Parler de son week-end et de ce qui s'est passé.",
+        "Parler de samedi et dimanche, et de ce qui s'est passé.",
         "The passé composé is the everyday past tense: « avoir » in the présent (present tense) + a past participle. -er verbs end in -é (j'ai mangé), many -ir "
         "verbs in -i (j'ai fini), and verbs like attendre in -u (j'ai attendu). Common irregular ones are worth learning by heart: fait, vu, pris, "
         "bu, lu, eu, été.",

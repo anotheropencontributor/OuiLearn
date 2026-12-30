@@ -27,6 +27,7 @@ il-faut-que
 faire-de-son-mieux
 sur-le-bout-de-la-langue
 alors-que
+jusqu-a-ce-que
 s-habituer-a
 malgre-tout
 grasse-matinee
@@ -502,6 +503,7 @@ fr-crayon-a-papier
 pleuvoir-des-cordes
 grosso-modo
 depanneur
+qc-educatrice
 venezuela
 au-chaud
 ne-pas-fermer-l-oeil
@@ -966,6 +968,7 @@ taiwanais
 mardi-gras
 escalier-roulant
 deneiger
+deneigement
 tadjik
 papillons-dans-l-estomac
 fr-coup-de-pompe

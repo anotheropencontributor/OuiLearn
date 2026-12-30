@@ -2218,7 +2218,7 @@ lx-boniment-noun	boniment	nom	C2	m					sales patter, spiel | (informal) tall sto
 lx-bonimenteur-noun	bonimenteur	nom	C2	mf	bonimenteuse				smooth talker, huckster, barker			
 lx-bonne-noun	bonne	nom	C1	f					(dated) maid			
 lx-bonnement-adv	bonnement	adverbe	C2						(tout bonnement) quite simply, purely and simply			
-lx-bonnet-noun	bonnet	nom	A2	m					woolly hat, beanie | cap | cup (of a bra)	tuque (region: qc)		
+lx-bonnet-noun	bonnet	nom	A2	m					woolly hat, beanie | cap | cup (of a bra)	tuque (region: qc)		In Québec, a winter hat is « une tuque ».
 lx-bonniche-noun	bonniche	nom	C2	f		familier	fr		(pejorative) skivvy, maid	bonne		
 lx-bonobo-noun	bonobo	nom	C2	m					bonobo			
 lx-bonsai-noun	bonsaï	nom	C2	m					bonsai			
@@ -7078,7 +7078,7 @@ lx-epice-adj	épicé	adjectif	A2		épicée				hot, spicy (having a spicy taste)
 lx-epice-noun	épice	nom	A2	f					spice			
 lx-epicentre-noun	épicentre	nom	C2	m					epicentre			
 lx-epicer-verb	épicer	verbe	C1						to spice, to add spice to			
-lx-epicerie-noun	épicerie	nom	A2	f					grocer's (UK), grocery store (US), convenience store | groceries			
+lx-epicerie-noun	épicerie	nom	A2	f					grocer's (UK), grocery store (US) | convenience store | groceries			
 lx-epicier-noun	épicier	nom	A2	mf	épicière				grocer			
 lx-epidemie-noun	épidémie	nom	B2	f					epidemic			
 lx-epiderme-noun	épiderme	nom	C2	m					epidermis			
@@ -8177,7 +8177,7 @@ lx-fongique-adj	fongique	adjectif	C2						fungal
 lx-fontaine-noun	fontaine	nom	A2	f					fountain | spring (of water)			
 lx-fonte-noun	fonte	nom	C1	f					melting, thawing (la fonte des neiges) | cast iron | casting | font	dégel		
 lx-foot-noun	foot	nom	A1	m		familier			(France) football (UK), soccer, footy (UK)	football		
-lx-football-noun	football	nom	A1	m					football (UK), soccer | (Québec) football, American football	foot (register: familier) | soccer (region: qc)		
+lx-football-noun	football	nom	A1	m					(France) football (UK), soccer | (Québec) football, American football	foot (register: familier) | soccer (region: qc)		
 lx-footballeur-noun	footballeur	nom	B1	mf	footballeuse				footballer, football player, soccer player			
 lx-footing-noun	footing	nom	B1	m			fr		jogging, running (as exercise)	jogging		
 lx-forage-noun	forage	nom	C1	m					drilling			
@@ -12567,7 +12567,7 @@ lx-myope-adj	myope	adjectif	B2						short-sighted (UK), nearsighted (US)
 lx-myosotis-noun	myosotis	nom	C2	m					forget-me-not			
 lx-myriade-noun	myriade	nom	C2	f					myriad	multitude		
 lx-myrrhe-noun	myrrhe	nom	C2	f					myrrh			
-lx-myrtille-noun	myrtille	nom	A2	f					blueberry (fruit), bilberry	bleuet (region: qc)		
+lx-myrtille-noun	myrtille	nom	A2	f					blueberry (fruit), bilberry	bleuet (region: qc)		In Québec, the berry is « un bleuet », and « myrtille » is only the European one.
 lx-mystere-noun	mystère	nom	A2	m					mystery	énigme		
 lx-mysterieusement-adv	mystérieusement	adverbe	C1						mysteriously			
 lx-mysterieux-adj	mystérieux	adjectif	B1		mystérieuse				mysterious			
@@ -13500,7 +13500,7 @@ lx-parite-noun	parité	nom	C2	f					parity | equal representation (of men and wo
 lx-parjure-noun	parjure	nom	C1	m					perjury, breach of oath | perjurer			
 lx-parjurer-verb	se parjurer	verbe	C2						to perjure oneself, to break one's oath			
 lx-parka-noun	parka	nom	C2	mf					parka			
-lx-parking-noun	parking	nom	A2	m					car park (UK), parking lot (US)	stationnement (region: qc)		
+lx-parking-noun	parking	nom	A2	m					car park (UK), parking lot (US)	stationnement (region: qc)		In Québec, « un stationnement » is the usual word for the place.
 lx-parlant-adj	parlant	adjectif	B2		parlante				telling, eloquent | talking	doué de parole | révélateur		
 lx-parle-adj	parlé	adjectif	B1		parlée				spoken (la langue parlée)		écrit	
 lx-parlement-noun	parlement	nom	B1	m					parliament			
@@ -13558,7 +13558,7 @@ lx-partir-verb	partir	verbe	A1						to leave, to go away, to depart | to set off
 lx-partisan-noun	partisan	nom	C1	mf	partisane				supporter, proponent, advocate | fan | partisan, guerrilla fighter		adversaire | opposant	
 lx-partition-noun	partition	nom	C1	f					score (music) | partition, division			
 lx-partout-adv	partout	adverbe	A1						everywhere		nulle part	
-lx-party-noun	party	nom	B1	m			qc		party (social gathering)	fête		
+lx-party-noun	party	nom	B1	m			qc		party (social gathering)	fête		Borrowed from English. Many people avoid it in writing.
 lx-parure-noun	parure	nom	C2	f					finery | set (of jewellery, of bed linen)			
 lx-parution-noun	parution	nom	C2	f					publication, release (of a book, record)	publication | sortie		
 lx-parvenir-verb	parvenir	verbe	B1						(parvenir à) to reach, to manage to | to succeed			
@@ -15110,7 +15110,7 @@ lx-puiser-verb	puiser	verbe	C1						to draw (water, strength, ideas), to draw on
 lx-puissance-noun	puissance	nom	B1	f					power, strength | (une puissance) power, powerful country			
 lx-puissant-adj	puissant	adjectif	B1		puissante				powerful, mighty		faible	
 lx-puits-noun	puits	nom	B1	m					well, shaft			
-lx-pull-noun	pull	nom	A1	m					jumper (UK), sweater, pullover	chandail (region: qc) | tricot		
+lx-pull-noun	pull	nom	A1	m					jumper (UK), sweater, pullover	chandail (region: qc) | tricot		In Québec, it is « un chandail ».
 lx-pull-over-noun	pull-over	nom	C2	m			fr		pullover (sweater)	pull		
 lx-pulluler-verb	pulluler	verbe	C2						to teem, to swarm	grouiller		
 lx-pulmonaire-adj	pulmonaire	adjectif	C1						pulmonary			

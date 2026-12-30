@@ -1,6 +1,6 @@
 {
  "id": "sentences",
- "version": 27,
+ "version": 28,
  "name": "OuiLearn sentences from lessons and Common mistakes",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -13135,7 +13135,7 @@
    "level": "C1",
    "term": "Nous avons de bons amis à Québec.",
    "en": [
-    "We have good friends in Quebec City."
+    "We have good friends in Québec City."
    ],
    "synonyms": [
     {
@@ -15672,7 +15672,7 @@
    "level": "C2",
    "term": "Québec, capitale de la province, a été fondée en 1608.",
    "en": [
-    "Quebec City, the capital of the province, was founded in 1608."
+    "Québec City, the capital of the province, was founded in 1608."
    ],
    "synonyms": [
     {

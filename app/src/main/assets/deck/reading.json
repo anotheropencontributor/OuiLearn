@@ -1,5 +1,5 @@
 {
- "version": 37,
+ "version": 38,
  "texts": [
   {
    "id": "texto-de-montreal",
@@ -1556,7 +1556,7 @@
    "region": "qc",
    "culture": "life",
    "hook": "Milk at eleven at night, and some confusion",
-   "note": "« Dépanner » is to help someone out, or to get a broken-down car going again. In Québec, « un dépanneur » is a corner shop that helps you out when the others are closed, and many people call it « le dep ». In France, « un dépanneur » is a breakdown mechanic.",
+   "note": "« Dépanner » is to help someone out, or to get a broken-down car going again. In Québec, « un dépanneur » is a corner shop that helps you out when the others are closed, and many people call it « le dép ». In France, « un dépanneur » is a breakdown mechanic.",
    "paragraphs": [
     {
      "fr": "Paul est français. Il est à Montréal pour un mois, chez son amie Maude.",
@@ -1818,7 +1818,7 @@
      "en": "Félix is a ghost. He has a big white sheet on his head.\n\"It's zero degrees,\" says his father. \"Put your coat on!\"\n\"But Dad! A ghost doesn't have a coat!\""
     },
     {
-     "fr": "Alors, le manteau va sous le costume. Et un pull. Et des bottes. Maintenant, Félix est un très gros fantôme.",
+     "fr": "Alors, le manteau va sous le costume. Et un chandail. Et des bottes. Maintenant, Félix est un très gros fantôme.",
      "en": "So the coat goes under the costume. And a jumper. And boots. Now Félix is a very big, round ghost."
     },
     {

@@ -455,7 +455,7 @@ plat	nom	dish (of food); course (of a meal); flat part
 entrée	nom	entrance, way in; starter, first course (of a meal); entry, admission; (Québec) driveway
 sel	nom	salt
 farine	nom	flour
-épicerie	nom	grocer's (UK), grocery store (US), convenience store; groceries
+épicerie	nom	grocer's (UK), grocery store (US); convenience store; groceries
 tomate	nom	tomato
 boucherie	nom	butcher's (shop); slaughter, bloodbath
 fuite	nom	leak; escape, getaway; flight (running away)
@@ -1626,7 +1626,7 @@ mime	nom	mime artist; (le) mime, pantomime (the art)
 # garbled one (« largement », « caméra »), one meaning listed twice, and glosses whose plain answer
 # was not accepted when typed (« a travel visa », « saw tool », « grey / gray »).
 beau	adjectif	beautiful, handsome, lovely, attractive; nice; fine (weather)
-football	nom	football (UK), soccer; (Québec) football, American football
+football	nom	(France) football (UK), soccer; (Québec) football, American football
 pull	nom	jumper (UK), sweater, pullover
 avion	nom	plane, aeroplane
 gare	nom	station, train station, railway station

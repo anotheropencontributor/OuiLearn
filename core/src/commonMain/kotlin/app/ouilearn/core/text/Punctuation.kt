@@ -68,6 +68,10 @@ object Punctuation {
     /** French or mixed [text] as a screen shows it: spaced for [region], with typographic apostrophes and quotation marks. */
     fun display(text: String, region: Region): String = typographic(format(slashes(text), region))
 
+    /** English [text] as a screen shows it. What it quotes in French stays with its « », so that no line starts with a »: "(« un score honorable »: a decent score)". */
+    fun english(text: String): String =
+        typographic(if ('«' in text) beforeClose.replace(afterOpen.replace(text, "«$NBSP"), "$NBSP»") else text)
+
     private val slashSegment = Regex("[^(),;]+")
     private val singleWordChoices = Regex("\\s*[^\\s/]+(?:\\s+/\\s+[^\\s/]+)++\\s*")
     private val spacedSlash = Regex("\\s+/\\s+")

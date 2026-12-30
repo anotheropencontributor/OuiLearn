@@ -399,7 +399,7 @@ internal fun whyOf(words: SmallWords, question: SmallWordQuestion): String {
 }
 
 @Composable
-private fun said(reason: WordReason): String = if (frenchUi()) fr(reason.fr) else en(reason.en)
+private fun said(reason: WordReason): String = fr(if (frenchUi()) reason.fr else reason.en)
 
 /** The page a sentence is kept from in My notes: the lesson or the common mistake that practises it, best one that teaches just that. */
 @Composable

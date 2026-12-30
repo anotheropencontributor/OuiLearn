@@ -58,7 +58,7 @@ fun saidInFrench(text: String): AnnotatedString = saidInFrench(remember(text) { 
  * own English has. Text that can hold French as well (a note, an explanation, a title in either
  * language) goes through [fr], which does the same and spaces the French.
  */
-fun en(text: String): String = Punctuation.typographic(text)
+fun en(text: String): String = Punctuation.english(text)
 
 /** A mistake's title as [fr] shows it. The one about punctuation spacing sets the two regions side by side, so it stays as written. */
 @Composable

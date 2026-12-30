@@ -746,7 +746,7 @@ Code: `core/text/Punctuation.kt`, `ui/components/French.kt`.
 Deck text is written in France style, with ' and " typed plainly.
 
 - `fr(text)` re-spaces ? ! : ; and « » for the learner's region as text is shown. France has a narrow no-break space before ? ! ;, and Québec has none. In both, a number keeps its groups of three digits (« 2 500 000 »), the sign after it (« 3,5 % », « 12,50 $ », « 85 M$ »), and a time its h and minutes (« 19 h 30 ») on one line. It also draws the typographic apostrophes and quotation marks: *l'école* becomes *l’école*, and 'like this' becomes ‘like this’.
-- French, and text that mixes the two languages (lessons, texts, notes, and titles), go through `fr`. English alone (meanings and translations) goes through `en(text)`, which changes the marks only.
+- French, and text that mixes the two languages (lessons, texts, notes, and titles), go through `fr`. English alone (meanings and translations) goes through `en(text)`, which changes the marks and keeps the « » of any French it quotes on the lines of the words they touch.
 - Speech, the Copy action, search, reports, and answer checks read the deck's own text, and so does the editor of a card.
 - The *punctuation-spacing* mistake is marked `verbatim`, so its title and examples are shown as written.
 

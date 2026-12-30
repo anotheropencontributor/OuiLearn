@@ -99,7 +99,6 @@ import app.ouilearn.ui.res.mistakes_incorrect_accents
 import app.ouilearn.ui.res.mistakes_type_here
 import app.ouilearn.ui.res.mistakes_you_answered
 import app.ouilearn.ui.res.phrase_comes_back
-import app.ouilearn.ui.res.round_question_of
 import app.ouilearn.ui.res.study_check
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
@@ -133,7 +132,7 @@ internal fun PractisePage(
         )
     }
     Overview(corner) {
-        RoundOverview(stringResource(Res.string.round_question_of, ui.round.index + 1, ui.round.length), progress = ui.round.index.toFloat() / ui.round.length)
+        RoundOverview(ui.round.index, ui.round.length)
     }
 }
 

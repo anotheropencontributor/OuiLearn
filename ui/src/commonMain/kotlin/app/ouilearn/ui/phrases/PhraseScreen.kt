@@ -84,9 +84,7 @@ import app.ouilearn.ui.components.CentredColumn
 import app.ouilearn.ui.components.CentredLine
 import app.ouilearn.ui.components.CheckRow
 import app.ouilearn.ui.components.ComeInWith
-import app.ouilearn.ui.components.EndChoices
-import app.ouilearn.ui.components.EndPage
-import app.ouilearn.ui.components.EndScore
+import app.ouilearn.ui.components.EndRound
 import app.ouilearn.ui.components.EndSound
 import app.ouilearn.ui.components.FamilyChip
 import app.ouilearn.ui.components.FamilyChoice
@@ -219,7 +217,6 @@ import app.ouilearn.ui.res.phrase_q_gap
 import app.ouilearn.ui.res.phrase_q_gap_type
 import app.ouilearn.ui.res.phrase_q_in_french
 import app.ouilearn.ui.res.phrase_q_meaning
-import app.ouilearn.ui.res.phrase_results_all_right
 import app.ouilearn.ui.res.phrase_round_size
 import app.ouilearn.ui.res.phrase_round_title
 import app.ouilearn.ui.res.phrase_see_results
@@ -227,8 +224,6 @@ import app.ouilearn.ui.res.phrase_sentence_used
 import app.ouilearn.ui.res.phrase_study_all
 import app.ouilearn.ui.res.phrase_type_missing
 import app.ouilearn.ui.res.report_title_question
-import app.ouilearn.ui.res.round_first_try
-import app.ouilearn.ui.res.round_question_of
 import app.ouilearn.ui.res.word_add
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
@@ -1012,7 +1007,7 @@ private fun Setup(vm: PhraseViewModel, kind: PhraseKind, onFamily: (PhraseFamily
 @Composable
 private fun QuestionStatus(vm: PhraseViewModel, onSetup: () -> Unit) {
     val round by vm.round.collectAsStateWithLifecycle()
-    RoundOverview(stringResource(Res.string.round_question_of, round.index + 1, round.length), progress = round.index.toFloat() / round.length.coerceAtLeast(1)) {
+    RoundOverview(round.index, round.length) {
         OutlinedButton(onClick = onSetup, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
             Text(stringResource(Res.string.conj_change_setup))
         }
@@ -1278,10 +1273,7 @@ private fun Results(vm: PhraseViewModel, results: PhraseResults, settings: Setti
     val inQueue by container.study.observeInQueue().collectAsStateWithLifecycle(emptySet())
     val own by vm.own.collectAsStateWithLifecycle()
     EndSound(settings)
-    EndPage(
-        foot = { EndChoices(if (results.missed.isEmpty()) null else ({ vm.practiseMissed() }), { vm.again() }, onDone) },
-    ) {
-        EndScore(results.right, results.total, stringResource(if (results.missed.isEmpty()) Res.string.phrase_results_all_right else Res.string.round_first_try))
+    EndRound(results.right, results.total, allRight = results.missed.isEmpty(), onMissed = { vm.practiseMissed() }, onAgain = { vm.again() }, onDone) {
         ReviewList(
             missedHeading(results.missed.size),
             results.missed.map { item ->

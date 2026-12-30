@@ -33,7 +33,6 @@ import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.mistakes.Drill
 import app.ouilearn.core.mistakes.DrillResult
 import app.ouilearn.core.mistakes.Mistake
-import app.ouilearn.core.mistakes.MistakeDrill
 import app.ouilearn.core.mistakes.Mistakes
 import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.core.practice.Mixed
@@ -49,9 +48,7 @@ import app.ouilearn.ui.components.Ask
 import app.ouilearn.ui.components.CentredColumn
 import app.ouilearn.ui.components.CentredLine
 import app.ouilearn.ui.components.ComeInWith
-import app.ouilearn.ui.components.EndChoices
-import app.ouilearn.ui.components.EndPage
-import app.ouilearn.ui.components.EndScore
+import app.ouilearn.ui.components.EndRound
 import app.ouilearn.ui.components.EndSound
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.FrenchText
@@ -98,10 +95,7 @@ import app.ouilearn.ui.res.mistakes_mix_title
 import app.ouilearn.ui.res.mistakes_type_here
 import app.ouilearn.ui.res.mistakes_you_answered
 import app.ouilearn.ui.res.phrase_comes_back
-import app.ouilearn.ui.res.phrase_results_all_right
 import app.ouilearn.ui.res.report_title_question
-import app.ouilearn.ui.res.round_first_try
-import app.ouilearn.ui.res.round_question_of
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
 import kotlin.random.Random
@@ -164,9 +158,7 @@ fun DrillScreen(mistakeId: String?, onBack: () -> Unit, onOpenMistake: (String) 
         CentredColumn(
             padding,
             Modifier.imePadding(),
-            overview = if (turns.done) null else { {
-                RoundOverview(stringResource(Res.string.round_question_of, turns.index + 1, turns.length), progress = turns.index.toFloat() / turns.length)
-            } },
+            overview = if (turns.done) null else { { RoundOverview(turns.index, turns.length) } },
             halves = true,
             pairs = turns.done,
         ) {
@@ -177,9 +169,8 @@ fun DrillScreen(mistakeId: String?, onBack: () -> Unit, onOpenMistake: (String) 
                     val (mistake, drill) = drills[at].question
                     missedSentence(mistake, drill, given[at], putRight = at in turns.putRight, onRule = if (mistakeId == null) ({ onOpenMistake(mistake.id) }) else null)
                 }
-                Finished(
-                    turns.right, turns.size, missed,
-                    onListen = { text -> settings?.let { container.speaker.speak(text, it) } },
+                EndRound(
+                    turns.right, turns.size, allRight = missed.isEmpty(),
                     onMissed = {
                         asked += drills.joinToString("") { it.question.key + "\n" }
                         rounds.practise(turns.missed.map { at -> Mixed.write(listOf(drills[at].let { it.with(it.question.key) })) })
@@ -189,7 +180,7 @@ fun DrillScreen(mistakeId: String?, onBack: () -> Unit, onOpenMistake: (String) 
                         rounds.again()
                     },
                     onDone = onBack,
-                )
+                ) { MissedSentences(missed) { text -> settings?.let { container.speaker.speak(text, it) } } }
             } else {
                 val (now, aside) = drills[question]
                 val (mistake, drill) = now
@@ -393,20 +384,3 @@ internal val GIVEN = listSaver<Map<Int, String?>, String>(
     restore = { lines -> lines.associate { line -> line.substringBefore('=').toInt() to if ('=' in line) line.substringAfter('=') else null } },
 )
 
-@Composable
-private fun Finished(
-    score: Int,
-    total: Int,
-    missed: List<MissedSentence>,
-    onListen: (String) -> Unit,
-    onMissed: () -> Unit,
-    onAgain: () -> Unit,
-    onDone: () -> Unit,
-) {
-    EndPage(
-        foot = { EndChoices(onMissed.takeIf { missed.isNotEmpty() }, onAgain, onDone) },
-    ) {
-        EndScore(score, total, stringResource(if (missed.isEmpty()) Res.string.phrase_results_all_right else Res.string.round_first_try))
-        MissedSentences(missed, onListen)
-    }
-}

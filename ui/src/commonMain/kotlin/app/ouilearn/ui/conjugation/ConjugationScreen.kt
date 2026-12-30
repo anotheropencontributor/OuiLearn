@@ -68,9 +68,7 @@ import app.ouilearn.ui.components.CentredColumn
 import app.ouilearn.ui.components.CentredLine
 import app.ouilearn.ui.components.ChoiceKeyHint
 import app.ouilearn.ui.components.ComeInWith
-import app.ouilearn.ui.components.EndChoices
-import app.ouilearn.ui.components.EndPage
-import app.ouilearn.ui.components.EndScore
+import app.ouilearn.ui.components.EndRound
 import app.ouilearn.ui.components.EndSound
 import app.ouilearn.ui.components.EqualButtons
 import app.ouilearn.ui.components.FeatureInfo
@@ -148,9 +146,7 @@ import app.ouilearn.ui.res.mistakes_accent
 import app.ouilearn.ui.res.mistakes_correct
 import app.ouilearn.ui.res.mistakes_incorrect
 import app.ouilearn.ui.res.mistakes_you_answered
-import app.ouilearn.ui.res.phrase_results_all_right
 import app.ouilearn.ui.res.report_title_question
-import app.ouilearn.ui.res.round_first_try
 import app.ouilearn.ui.res.round_question_of
 import app.ouilearn.ui.res.word_add
 import app.ouilearn.ui.theme.ExampleStyle
@@ -277,10 +273,7 @@ private fun Finished(vm: ConjugationViewModel, end: ConjugationEnd, settings: Se
     val container = appContainer()
     val inQueue by container.study.observeInQueue().collectAsStateWithLifecycle(emptySet())
     EndSound(settings)
-    EndPage(
-        foot = { EndChoices(if (end.missed.isEmpty()) null else ({ vm.practiseMissed() }), { vm.again() }, onDone) },
-    ) {
-        EndScore(end.right, end.asked, stringResource(if (end.missed.isEmpty()) Res.string.phrase_results_all_right else Res.string.round_first_try))
+    EndRound(end.right, end.asked, allRight = end.missed.isEmpty(), onMissed = { vm.practiseMissed() }, onAgain = { vm.again() }, onDone) {
         ReviewList(
             missedHeading(end.missed.size),
             end.missed.map { q ->

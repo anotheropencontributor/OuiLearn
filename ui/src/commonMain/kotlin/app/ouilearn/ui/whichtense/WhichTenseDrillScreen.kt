@@ -65,7 +65,6 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.core.mistakes.DrillResult
 import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.core.practice.Mixed
-import app.ouilearn.core.practice.Round
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.core.whichtense.StoryTense
 import app.ouilearn.core.whichtense.TenseChoice
@@ -91,9 +90,7 @@ import app.ouilearn.ui.components.AsideTag
 import app.ouilearn.ui.components.CentredColumn
 import app.ouilearn.ui.components.ChoiceKeyHint
 import app.ouilearn.ui.components.ComeInWith
-import app.ouilearn.ui.components.EndChoices
-import app.ouilearn.ui.components.EndPage
-import app.ouilearn.ui.components.EndScore
+import app.ouilearn.ui.components.EndRound
 import app.ouilearn.ui.components.EndSound
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.FrenchText
@@ -138,9 +135,7 @@ import app.ouilearn.ui.res.mistakes_accent
 import app.ouilearn.ui.res.mistakes_correct
 import app.ouilearn.ui.res.mistakes_incorrect
 import app.ouilearn.ui.res.mistakes_type_here
-import app.ouilearn.ui.res.phrase_results_all_right
 import app.ouilearn.ui.res.report_title_question
-import app.ouilearn.ui.res.round_first_try
 import app.ouilearn.ui.res.which_tense_among
 import app.ouilearn.ui.res.which_tense_meaning
 import app.ouilearn.ui.res.which_tense_not_among
@@ -243,24 +238,23 @@ fun WhichTenseDrillScreen(groups: String?, endless: Boolean, onBack: () -> Unit,
             val current = turns.current
             if (current == null) {
                 EndSound(s)
-                Finished(
-                    turns,
-                    turns.missed.map { at ->
-                        val q = questions[at].question
-                        MissedSentence(
-                            french = inItsSentence(q),
-                            spoken = q.spoken,
-                            reason = whyOf(asking, q),
-                            answered = wrong[at]?.let { fr(it) },
-                            page = NotePage(NoteLinkKind.Tense, q.group.id),
-                            onRule = { explained = at },
-                        )
-                    },
-                    onListen = { container.speaker.speak(it, s) },
+                val missed = turns.missed.map { at ->
+                    val q = questions[at].question
+                    MissedSentence(
+                        french = inItsSentence(q),
+                        spoken = q.spoken,
+                        reason = whyOf(asking, q),
+                        answered = wrong[at]?.let { fr(it) },
+                        page = NotePage(NoteLinkKind.Tense, q.group.id),
+                        onRule = { explained = at },
+                    )
+                }
+                EndRound(
+                    turns.right, turns.size, allRight = missed.isEmpty(),
                     onMissed = { rounds.practise(turns.missed.map { at -> Mixed.write(listOf(questions[at].let { it.with(it.question.key) })) }) },
                     onAgain = rounds::again,
                     onDone = onBack,
-                )
+                ) { MissedSentences(missed) { container.speaker.speak(it, s) } }
             } else key(turns.size) {
                 val index = turns.index
                 val (question, aside) = questions[current]
@@ -685,13 +679,5 @@ private fun NotCounted(typed: String, tense: VerbTense, choices: List<TenseChoic
             Text(stringResource(Res.string.which_tense_not_among, tenseLabel(tense).replaceFirstChar(Char::lowercase)), style = MaterialTheme.typography.bodyMedium)
             Text(stringResource(Res.string.which_tense_among, choices.map { tenseName(it.tense) }.joinToString(", ")), style = MaterialTheme.typography.bodyMedium)
         }
-    }
-}
-
-@Composable
-private fun Finished(round: Round, missed: List<MissedSentence>, onListen: (String) -> Unit, onMissed: () -> Unit, onAgain: () -> Unit, onDone: () -> Unit) {
-    EndPage(foot = { EndChoices(onMissed.takeIf { missed.isNotEmpty() }, onAgain, onDone) }) {
-        EndScore(round.right, round.size, stringResource(if (missed.isEmpty()) Res.string.phrase_results_all_right else Res.string.round_first_try))
-        MissedSentences(missed, onListen)
     }
 }

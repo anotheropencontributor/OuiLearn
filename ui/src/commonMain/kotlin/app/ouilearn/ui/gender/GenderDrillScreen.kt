@@ -73,10 +73,9 @@ import app.ouilearn.ui.components.CentredColumn
 import app.ouilearn.ui.components.CentredLine
 import app.ouilearn.ui.components.ChoiceKeyHint
 import app.ouilearn.ui.components.ComeInWith
-import app.ouilearn.ui.components.EndChoices
-import app.ouilearn.ui.components.EndPage
-import app.ouilearn.ui.components.EndScore
+import app.ouilearn.ui.components.EndRound
 import app.ouilearn.ui.components.EndSound
+import app.ouilearn.ui.components.EndlessOverview
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.FrenchText
 import app.ouilearn.ui.components.LocalAside
@@ -104,7 +103,6 @@ import app.ouilearn.ui.components.rememberRound
 import app.ouilearn.ui.components.rememberRounds
 import app.ouilearn.ui.components.rewardsItem
 import app.ouilearn.ui.components.rightAnswer
-import app.ouilearn.ui.components.roundScore
 import app.ouilearn.ui.entry.reportItem
 import app.ouilearn.ui.feedback.CardProblem
 import app.ouilearn.ui.frenchUi
@@ -127,7 +125,6 @@ import app.ouilearn.ui.res.gender_feminine
 import app.ouilearn.ui.res.gender_in_fsrs
 import app.ouilearn.ui.res.gender_masculine
 import app.ouilearn.ui.res.gender_mode_endings
-import app.ouilearn.ui.res.gender_mode_infinite
 import app.ouilearn.ui.res.gender_no_card
 import app.ouilearn.ui.res.gender_no_rule
 import app.ouilearn.ui.res.gender_pick_f
@@ -140,11 +137,8 @@ import app.ouilearn.ui.res.gender_rule_usually_m
 import app.ouilearn.ui.res.gender_title
 import app.ouilearn.ui.res.gender_verb_compound
 import app.ouilearn.ui.res.gender_verb_compound_exception
-import app.ouilearn.ui.res.phrase_results_all_right
 import app.ouilearn.ui.res.report_title_question
 import app.ouilearn.ui.res.report_title_rule
-import app.ouilearn.ui.res.round_first_try
-import app.ouilearn.ui.res.round_question_of
 import app.ouilearn.ui.res.word_add
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
@@ -278,28 +272,28 @@ fun GenderDrillScreen(
         var turns by held ?: return@PageScaffold
         CentredColumn(
             padding,
-            overview = if (turns.done) null else { { RoundStatus(infinite, totalCorrect, totalAnswered, turns.index, turns.length) } },
+            overview = if (turns.done) null else { { if (infinite) EndlessOverview(totalCorrect, totalAnswered) else RoundOverview(turns.index, turns.length) } },
             halves = true,
         ) {
             val current = turns.current
             if (current == null) {
                 EndSound(s)
-                Finished(
-                    turns.right, turns.size,
-                    turns.missed.map { questions[it].question }.map { q ->
-                        val id = if (q.kind == GenderQuestion.Kind.Word) q.id else nounCards[q.term to q.gender]
-                        ReviewItem(
-                            AnnotatedString(GenderTrainer.withArticle(q.term, q.gender)),
-                            // Without a card the noun has no page, and its row no arrow.
-                            detailLine(en(q.meaning).ifBlank { null }, if (id == null) stringResource(Res.string.gender_no_card) else null).ifEmpty { null },
-                            onOpen = id?.let { { onOpenEntry(it) } },
-                            end = { AddButton(q.id in added || (id != null && id in inQueue)) { add(q, id) } },
-                        )
-                    },
+                val missed = turns.missed.map { questions[it].question }.map { q ->
+                    val id = if (q.kind == GenderQuestion.Kind.Word) q.id else nounCards[q.term to q.gender]
+                    ReviewItem(
+                        AnnotatedString(GenderTrainer.withArticle(q.term, q.gender)),
+                        // Without a card the noun has no page, and its row no arrow.
+                        detailLine(en(q.meaning).ifBlank { null }, if (id == null) stringResource(Res.string.gender_no_card) else null).ifEmpty { null },
+                        onOpen = id?.let { { onOpenEntry(it) } },
+                        end = { AddButton(q.id in added || (id != null && id in inQueue)) { add(q, id) } },
+                    )
+                }
+                EndRound(
+                    turns.right, turns.size, allRight = missed.isEmpty(),
                     onMissed = { rounds.practise(turns.missed.map { at -> Mixed.write(listOf(questions[at].let { it.with(it.question.id) })) }) },
                     onAgain = rounds::again,
                     onDone = onBack,
-                )
+                ) { ReviewList(missedHeading(missed.size), missed) }
             } else key(turns.size) {
                 val index = turns.index
                 val (question, aside) = questions[current]
@@ -395,21 +389,21 @@ private fun EndingsFlashcardScreen(
         var turns by held ?: return@PageScaffold StillReading(padding)
         CentredColumn(
             padding,
-            overview = if (turns.done) null else { { RoundStatus(infinite, correctCount, answered, turns.index, turns.length) } },
+            overview = if (turns.done) null else { { if (infinite) EndlessOverview(correctCount, answered) else RoundOverview(turns.index, turns.length) } },
             halves = true,
         ) {
             val current = turns.current
             if (current == null) {
                 EndSound(s)
-                Finished(
-                    turns.right, turns.size,
-                    turns.missed.map { rules[it] }.map { rule ->
-                        ReviewItem(AnnotatedString("-${rule.ending}"), rule.examples.joinToString(", ") { GenderTrainer.withArticle(it, rule.gender) })
-                    },
+                val missed = turns.missed.map { rules[it] }.map { rule ->
+                    ReviewItem(AnnotatedString("-${rule.ending}"), rule.examples.joinToString(", ") { GenderTrainer.withArticle(it, rule.gender) })
+                }
+                EndRound(
+                    turns.right, turns.size, allRight = missed.isEmpty(),
                     onMissed = { rounds.practise(turns.missed.map { rules[it].ending }) },
                     onAgain = rounds::again,
                     onDone = onBack,
-                )
+                ) { ReviewList(missedHeading(missed.size), missed) }
             } else {
                 val index = turns.index
                 val rule = rules[current]
@@ -686,29 +680,6 @@ private fun ruleReason(file: GenderFile, question: GenderQuestion, french: Boole
     return rule.note?.let { sentence + " " + fr(if (french) it.fr else it.en) } ?: sentence
 }
 
-@Composable
-private fun Finished(score: Int, total: Int, missed: List<ReviewItem>, onMissed: () -> Unit, onAgain: () -> Unit, onDone: () -> Unit) {
-    EndPage(
-        foot = { EndChoices(onMissed.takeIf { missed.isNotEmpty() }, onAgain, onDone) },
-    ) {
-        EndScore(score, total, stringResource(if (missed.isEmpty()) Res.string.phrase_results_all_right else Res.string.round_first_try))
-        ReviewList(missedHeading(missed.size), missed)
-    }
-}
-
 private fun place(infinite: Boolean, right: Int, answered: Int, round: Round): RoundPlace =
     if (infinite) RoundPlace.Score(right, answered) else RoundPlace.Question(round.index + 1, round.length)
 
-/**
- * The round in the corner panel of a wide page: the running score of an endless round, or the
- * question's place among the round's with a bar.
- */
-@Composable
-private fun RoundStatus(infinite: Boolean, correct: Int, answered: Int, index: Int, size: Int) {
-    if (infinite) {
-        RoundOverview(roundScore(correct, answered), note = stringResource(Res.string.gender_mode_infinite))
-    } else {
-        val total = size.coerceAtLeast(1)
-        RoundOverview(stringResource(Res.string.round_question_of, minOf(index + 1, total), total), progress = index.toFloat() / total)
-    }
-}

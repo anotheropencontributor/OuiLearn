@@ -70,7 +70,6 @@ import app.ouilearn.core.places.PlaceSentence
 import app.ouilearn.core.places.PlaceTrainer
 import app.ouilearn.core.places.PlaceWord
 import app.ouilearn.core.practice.Mixed
-import app.ouilearn.core.practice.Round
 import app.ouilearn.core.smallwords.SmallWordQuestion
 import app.ouilearn.core.smallwords.SmallWords
 import app.ouilearn.core.smallwords.WordChoice
@@ -91,10 +90,9 @@ import app.ouilearn.ui.components.CentredColumn
 import app.ouilearn.ui.components.CentredLine
 import app.ouilearn.ui.components.ChoiceKeyHint
 import app.ouilearn.ui.components.ComeInWith
-import app.ouilearn.ui.components.EndChoices
-import app.ouilearn.ui.components.EndPage
-import app.ouilearn.ui.components.EndScore
+import app.ouilearn.ui.components.EndRound
 import app.ouilearn.ui.components.EndSound
+import app.ouilearn.ui.components.EndlessOverview
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.FrenchText
 import app.ouilearn.ui.components.LocalAside
@@ -124,7 +122,6 @@ import app.ouilearn.ui.components.rememberRound
 import app.ouilearn.ui.components.rememberRounds
 import app.ouilearn.ui.components.rewardsItem
 import app.ouilearn.ui.components.rightAnswer
-import app.ouilearn.ui.components.roundScore
 import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.entry.reportItem
 import app.ouilearn.ui.feedback.CardProblem
@@ -136,14 +133,12 @@ import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_open_entry
 import app.ouilearn.ui.res.conj_type_instead
 import app.ouilearn.ui.res.gender_in_fsrs
-import app.ouilearn.ui.res.gender_mode_infinite
 import app.ouilearn.ui.res.mistake_rule
 import app.ouilearn.ui.res.mistakes_accent
 import app.ouilearn.ui.res.mistakes_correct
 import app.ouilearn.ui.res.mistakes_incorrect
 import app.ouilearn.ui.res.mistakes_type_here
 import app.ouilearn.ui.res.mistakes_you_answered
-import app.ouilearn.ui.res.phrase_results_all_right
 import app.ouilearn.ui.res.places_also
 import app.ouilearn.ui.res.places_city
 import app.ouilearn.ui.res.places_from_bare
@@ -166,8 +161,6 @@ import app.ouilearn.ui.res.places_why_masculine_e
 import app.ouilearn.ui.res.places_why_plural
 import app.ouilearn.ui.res.places_why_vowel
 import app.ouilearn.ui.res.report_title_question
-import app.ouilearn.ui.res.round_first_try
-import app.ouilearn.ui.res.round_question_of
 import app.ouilearn.ui.res.small_words_title
 import app.ouilearn.ui.res.word_add
 import app.ouilearn.ui.res.words_among
@@ -298,35 +291,34 @@ fun SmallWordsDrillScreen(
         var turns by held ?: return@PageScaffold
         CentredColumn(
             padding,
-            overview = if (turns.done) null else { { RoundStatus(endless, correct, answered, turns) } },
+            overview = if (turns.done) null else { { if (endless) EndlessOverview(correct, answered) else RoundOverview(turns.index, turns.length) } },
             halves = true,
             pairs = turns.done,
         ) {
             val current = turns.current
             if (current == null) {
                 EndSound(s)
-                Finished(
-                    turns.right, turns.size,
-                    turns.missed.map { at ->
-                        val q = questions[at].question
-                        MissedSentence(
-                            french = if (q is SmallWordQuestion.Gap) filledSentence(q, q.answer) else AnnotatedString(fr(q.sentence)),
-                            spoken = q.sentence,
-                            reason = en(q.english) + "\n" + whyOf(asking, q),
-                            answered = wrong[at]?.let { wordLabel(it) },
-                            putRight = at in turns.putRight,
-                            page = notePage(q),
-                            onRule = { explained = at },
-                        )
-                    },
-                    onListen = { container.speaker.speak(it, s) },
+                val missed = turns.missed.map { at ->
+                    val q = questions[at].question
+                    MissedSentence(
+                        french = if (q is SmallWordQuestion.Gap) filledSentence(q, q.answer) else AnnotatedString(fr(q.sentence)),
+                        spoken = q.sentence,
+                        reason = en(q.english) + "\n" + whyOf(asking, q),
+                        answered = wrong[at]?.let { wordLabel(it) },
+                        putRight = at in turns.putRight,
+                        page = notePage(q),
+                        onRule = { explained = at },
+                    )
+                }
+                EndRound(
+                    turns.right, turns.size, allRight = missed.isEmpty(),
                     onMissed = {
                         keepAsked()
                         rounds.practise(turns.missed.map { at -> Mixed.write(listOf(questions[at].let { it.with(it.question.key) })) })
                     },
                     onAgain = ::again,
                     onDone = onBack,
-                )
+                ) { MissedSentences(missed) { container.speaker.speak(it, s) } }
             } else key(turns.size) {
                 val index = turns.index
                 val (question, aside) = questions[current]
@@ -709,22 +701,3 @@ internal fun reason(place: Place, going: Boolean): String {
     return stringResource(text, name)
 }
 
-@Composable
-private fun Finished(score: Int, total: Int, missed: List<MissedSentence>, onListen: (String) -> Unit, onMissed: () -> Unit, onAgain: () -> Unit, onDone: () -> Unit) {
-    EndPage(
-        foot = { EndChoices(onMissed.takeIf { missed.isNotEmpty() }, onAgain, onDone) },
-    ) {
-        EndScore(score, total, stringResource(if (missed.isEmpty()) Res.string.phrase_results_all_right else Res.string.round_first_try))
-        MissedSentences(missed, onListen)
-    }
-}
-
-/** The round in the corner panel of a wide page: the running score, or the question's place among the round's. */
-@Composable
-private fun RoundStatus(endless: Boolean, correct: Int, answered: Int, round: Round) {
-    if (endless) {
-        RoundOverview(roundScore(correct, answered), note = stringResource(Res.string.gender_mode_infinite))
-    } else {
-        RoundOverview(stringResource(Res.string.round_question_of, round.index + 1, round.length), progress = round.index.toFloat() / round.length)
-    }
-}

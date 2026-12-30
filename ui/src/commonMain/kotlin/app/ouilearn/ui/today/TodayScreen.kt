@@ -273,6 +273,9 @@ internal fun TodayScreen(
 
                 val resumes = layout == TodayLayout.Wide || layout == TodayLayout.Tall
                 val chosen = steps?.let { todaySteps(it, wide = resumes, back = studying.today.back, plan = dayPlan(routine, routineNow)) }
+                // Beside the routine, the card with the large button has the new week instead of a step of the old one.
+                val started = routine?.let { startedWeek(it, courses) }
+                val offered = if (three) chosen?.offering(started, chose = steps?.chosen != null) else chosen
                 val early = studying.firstDays != null
                 // The steps left today are what comes next. Only a question the app asks goes before them.
                 // They stand in their place from the start, though what else there is takes longer to read.
@@ -320,6 +323,11 @@ internal fun TodayScreen(
                         tight = tight,
                     )
                 }
+                val useWeek = { new: StartedWeek ->
+                    // Without room to keep the routine in use, its page says so.
+                    val room = studying.settings.hasRoomToUse(new.week.toUse(new.kept.course.name, new.kept.id), courses.hold(studying.settings.routine))
+                    if (room) routines.useWeek(new.kept, new.week, notes) else onOpen(RoutineRoute)
+                }
                 val nextPanel: @Composable (TodaySteps?, Modifier) -> Unit = { picked, modifier ->
                     val ui = steps
                     val next = picked?.next
@@ -330,6 +338,7 @@ internal fun TodayScreen(
                                 onOpen = onOpen,
                                 onKnownWords = { onOpen(PickWordsRoute(known = it)) },
                                 onChoose = { step -> step.activity?.let(vm::choose) },
+                                onUseWeek = useWeek,
                                 onDiscard = { draft ->
                                     container.forms.remove(draft)
                                     notes?.sayDiscarded { container.forms.putBack(draft) }
@@ -346,11 +355,6 @@ internal fun TodayScreen(
                     }
                 }
                 val days = if (three) vm.daysStudied.collectAsStateWithLifecycle().value else null
-                val useWeek = { new: StartedWeek ->
-                    // Without room to keep the routine in use, its page says so.
-                    val room = studying.settings.hasRoomToUse(new.week.toUse(new.kept.course.name, new.kept.id), courses.hold(studying.settings.routine))
-                    if (room) routines.useWeek(new.kept, new.week, notes) else onOpen(RoutineRoute)
-                }
                 val routineCard: @Composable (Modifier) -> Unit = { modifier ->
                     routine?.let { today ->
                         if (routineNow != null) {
@@ -360,7 +364,7 @@ internal fun TodayScreen(
                                     width = if (three) third else if (columnsBelow || beside && stepsFirst) half else room,
                                     RoutineActions(open = { onOpen(RoutineRoute) }, openStep = { step -> (if (three) chosen?.fitting?.get(step.kind)?.route else null)?.let(onOpen) ?: onRoutineStep(step) }, add = { onOpen(RoutineAddRoute()) }, useWeek = useWeek),
                                     panel,
-                                    started = startedWeek(today, courses),
+                                    started = started.takeIf { offered?.next !is Step.NewWeek },
                                     inUse = weekInUse(today.routine, courses),
                                     over = lastWeekIsOver(today, courses),
                                     inset = inset,
@@ -509,7 +513,7 @@ internal fun TodayScreen(
                                 Row(Modifier.onSizeChanged { over[0] = it.height }.heightIn(min = cardsHigh).height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(if (three) Spacing.l else columnGap)) {
                                     studyPanel(Modifier.weight(1f).fillMaxHeight())
                                     if (stepsFirst && !three) routineCard(Modifier.weight(1f).fillMaxHeight())
-                                    else if (steps == null || three && routineNow == null) Spacer(Modifier.weight(1f)) else nextPanel(chosen, Modifier.weight(1f).fillMaxHeight())
+                                    else if (steps == null || three && routineNow == null) Spacer(Modifier.weight(1f)) else nextPanel(offered, Modifier.weight(1f).fillMaxHeight())
                                     if (three) if (routineNow == null) Spacer(Modifier.weight(1f)) else routineCard(Modifier.weight(1f).fillMaxHeight())
                                 }
                             } else {

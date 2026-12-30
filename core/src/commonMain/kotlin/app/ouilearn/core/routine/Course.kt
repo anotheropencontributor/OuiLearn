@@ -46,8 +46,11 @@ data class Course(
     /** The week that has started by [today], when it comes after the one [inUse] and has steps. */
     fun started(today: Long, inUse: Int): CourseWeek? = weekAt(today)?.takeIf { it in after(inUse) }
 
-    /** Whether the week [inUse] is the last one, and its seven days have passed by [today]. One without a date never ends. */
-    fun isOver(today: Long, inUse: Int): Boolean = weeks.last().let { it.number == inUse && it.start != null && today - it.start > 6 }
+    /**
+     * Whether the week [inUse] is the last one with steps, and the course has ended by [today]: the seven days of
+     * its last week have passed, also when that is a week off. Without a date it never ends.
+     */
+    fun isOver(today: Long, inUse: Int): Boolean = after(inUse).isEmpty() && weeks.last().start.let { it != null && today - it > 6 }
 
     /** The lessons and texts of the weeks before the one [inUse], by the number of the week, that aren't in [done]. */
     fun unfinished(inUse: Int, done: Set<RoutineStep>): Map<Int, Int> = weeks.filter { it.number < inUse }

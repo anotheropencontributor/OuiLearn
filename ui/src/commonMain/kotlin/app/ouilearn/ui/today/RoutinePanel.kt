@@ -176,7 +176,7 @@ internal fun nextStep(today: RoutineToday): Pair<RoutineStep, Int>? {
 }
 
 /** The [week] of [kept] that has started while an earlier one is in use. */
-internal class StartedWeek(val kept: KeptCourse, val week: CourseWeek)
+data class StartedWeek(val kept: KeptCourse, val week: CourseWeek)
 
 /** The week that has started while an earlier one of [courses] is in use. */
 internal fun startedWeek(today: RoutineToday, courses: List<KeptCourse>): StartedWeek? {

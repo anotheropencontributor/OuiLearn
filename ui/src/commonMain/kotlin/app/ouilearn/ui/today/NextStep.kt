@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AutoStories
+import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Checklist
 import androidx.compose.material.icons.outlined.EventRepeat
 import androidx.compose.material.icons.outlined.School
@@ -150,6 +151,8 @@ import app.ouilearn.ui.res.reading_known_why
 import app.ouilearn.ui.res.routine_kind_new_words
 import app.ouilearn.ui.res.routine_new
 import app.ouilearn.ui.res.routine_topic
+import app.ouilearn.ui.res.routine_use_week
+import app.ouilearn.ui.res.routine_week_started
 import app.ouilearn.ui.res.today_ask_back_line
 import app.ouilearn.ui.res.today_ask_back_title
 import app.ouilearn.ui.res.today_ask_back_yes
@@ -219,6 +222,9 @@ sealed interface Step {
 
     /** A [step] of the routine that no drill stands for: common mistakes, situations, or the words of a [topic]. */
     data class ToActivity(val step: RoutineStep, val left: Int, val topic: Topic? = null) : Step
+
+    /** A week of the routine that has [started], to be used once the learner says so. */
+    data class NewWeek(val started: StartedWeek) : Step
 }
 
 /** A trainer, and what to ask in it: [tenses] in Conjugation, [words] in Small words, or the cards [ids] first in a phrase trainer. */
@@ -387,6 +393,13 @@ fun todaySteps(ui: StepsUi, wide: Boolean, back: BackFromBreak? = null, plan: Da
     return TodaySteps(named, resume, others, anyOne.toMap())
 }
 
+/**
+ * This with the week of the routine that has [started] as the next step, in the place of what the week before it still
+ * asks for, which **Something else** has then. A question the app asks goes before it, and so does what the learner [chose] today.
+ */
+internal fun TodaySteps.offering(started: StartedWeek?, chose: Boolean): TodaySteps =
+    if (started == null || chose || next?.activity == null) this else copy(next = Step.NewWeek(started), others = listOf(next) + others)
+
 /** Whether something the app asks, or a [draft] on a narrow window, goes before all else. Unlike the steps themselves, this is known at once. */
 internal fun asksFirst(back: BackFromBreak?, offer: Offer?, draft: FormDraft?, wide: Boolean): Boolean =
     back?.askSpread != null || back?.askNewWait == true || back?.askNewBack == true || offer != null || draft != null && !wide
@@ -414,12 +427,13 @@ private val Step.key: Any
         is Step.ToText -> "text ${text.id}"
         is Step.ToDrill -> "drill ${drill.kind}"
         is Step.ToActivity -> "step $step"
+        is Step.NewWeek -> "week"
     }
 
 /** How the choice of this step is kept for the day, or null for one that isn't the learner's to choose there. */
 internal val Step.activity: LastActivity?
     get() = when (this) {
-        is Step.Offered, Step.NewWait, is Step.NewBack, is Step.Spread, is Step.ToDraft -> null
+        is Step.Offered, Step.NewWait, is Step.NewBack, is Step.Spread, is Step.ToDraft, is Step.NewWeek -> null
         is Step.ToLesson -> LastActivity(ActivityKind.Lesson, lesson.id)
         is Step.ToText -> LastActivity(ActivityKind.Reading, text.id)
         is Step.ToDrill -> drill.activity
@@ -432,7 +446,7 @@ internal val Step.activity: LastActivity?
 
 internal val Step.route: Any?
     get() = when (this) {
-        is Step.Offered, Step.NewWait, is Step.NewBack, is Step.Spread -> null
+        is Step.Offered, Step.NewWait, is Step.NewBack, is Step.Spread, is Step.NewWeek -> null
         is Step.ToDraft -> when (draft.kind) {
             FormKind.Card -> EditRoute(draft.of)
             FormKind.Text -> OwnTextRoute(draft.of)
@@ -561,6 +575,12 @@ private fun stepText(step: Step, ui: StepsUi, brief: Boolean = false, short: Boo
                 amountText(step.step.kind, step.left),
             )
         }
+        is Step.NewWeek -> StepText(
+            Icons.Outlined.CalendarMonth,
+            step.started.kept.course.name?.let { fr(it) }.orEmpty(),
+            stringResource(Res.string.routine_week_started, step.started.week.number),
+            step.started.week.about?.let { fr(it) },
+        )
     }
 }
 
@@ -624,6 +644,7 @@ internal fun NextPanel(
     onKnownWords: (level: String) -> Unit,
     onChoose: (Step) -> Unit,
     onDiscard: (FormDraft) -> Unit,
+    onUseWeek: (StartedWeek) -> Unit,
     modifier: Modifier = Modifier,
     inset: Dp = Spacing.l,
     narrow: Boolean = false,
@@ -694,6 +715,7 @@ internal fun NextPanel(
                     if (step.at != null) listOf(stringResource(Res.string.today_keep_reading), stringResource(Res.string.action_continue))
                     else listOf(stringResource(Res.string.today_read))
                 is Step.ToDrill, is Step.ToActivity -> listOf(stringResource(Res.string.today_practise))
+                is Step.NewWeek -> listOf(stringResource(Res.string.routine_use_week, step.started.week.number))
             }
             val second = when {
                 offer is Offer.KnownWords -> stringResource(Res.string.offer_known_keep)
@@ -718,6 +740,7 @@ internal fun NextPanel(
                             Step.NewWait -> offers.answerNewWait(true)
                             is Step.NewBack -> offers.answerNewBack(true)
                             is Step.Spread -> offers.answerSpread(step.from, step.plan.perDay)
+                            is Step.NewWeek -> onUseWeek(step.started)
                             else -> step.route?.let(onOpen)
                         }
                     }

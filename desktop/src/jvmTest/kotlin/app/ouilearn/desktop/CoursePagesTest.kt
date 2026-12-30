@@ -405,6 +405,9 @@ class CoursePagesTest {
                 waitFor("Week 2 has started")
                 waitFor("Week 1: Before")
                 assertEquals(1, app.settings.routine.week)
+                // Next for you has it on a wide window, so nothing there starts a step of the old week.
+                assertEquals(1, onAllNodes(hasText("Use week 2") or hasContentDescription("Use week 2")).fetchSemanticsNodes().size)
+                waitFor { "Practise" !in texts() }
                 click("Use week 2")
                 waitFor { app.settings.routine.week == 2 }
                 waitFor("Week 2: Now")

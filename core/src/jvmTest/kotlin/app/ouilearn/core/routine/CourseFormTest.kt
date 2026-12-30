@@ -695,6 +695,10 @@ class CourseFormTest {
         assertEquals(emptyMap(), course.unfinished(1, emptySet()))
         assertEquals(listOf(false, true), listOf(20_481L, 20_482L).map { course.isOver(it, 3) })
         assertEquals(false, course.isOver(20_482, 2))
+        // A week off at the end is never in use, and the course lasts until it has passed.
+        val off = course.copy(weeks = course.weeks + CourseWeek(4, 20_482))
+        assertEquals(listOf(false, true), listOf(20_488L, 20_489L).map { off.isOver(it, 3) })
+        assertEquals(false, off.isOver(20_489, 2))
         assertEquals(false, Course(null, listOf(week.copy(start = null))).isOver(30_000, 1))
     }
 }

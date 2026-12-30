@@ -36,6 +36,7 @@ assurée	lx-assure-adj lx-assurer-verb
 autres	* lx-autre-adj
 baiser	lx-baiser-noun lx-baiser-verb
 balances	lx-balance-noun lx-balancer-verb
+baskets	tp-baskets lx-basket-noun
 baux	lx-bail-noun lx-bau-noun
 blâme	lx-blame-noun lx-blamer-verb
 blâmes	lx-blame-noun lx-blamer-verb
@@ -61,6 +62,8 @@ cochonnes	lx-cochon-adj lx-cochon-noun
 colles	lx-colle-noun lx-coller-verb
 commande	lx-commander-verb lx-commande-noun
 connes	lx-con-noun lx-con-adj
+contrainte	contrainte lx-contraint-adj lx-contraindre-verb
+contraintes	contrainte lx-contraint-adj lx-contraindre-verb
 contrariées	lx-contrarie-adj lx-contrarier-verb
 contrées	lx-contrer-verb lx-contree-noun
 convaincues	lx-convaincu-adj lx-convaincre-verb
@@ -167,6 +170,7 @@ lasse	lx-las-adj lx-lasser-verb
 lasses	lx-las-adj lx-lasser-verb
 limitées	lx-limite-adj lx-limiter-verb
 limités	lx-limite-adj lx-limiter-verb
+louches	lx-louche-adj louche-noun lx-loucher-verb
 lourd	lx-lourd-adj *
 manquées	lx-manque-adj lx-manquer-verb
 manqués	lx-manque-adj lx-manquer-verb
@@ -197,6 +201,7 @@ mues	lx-mue-noun lx-muer-verb lx-mouvoir-verb
 mélanges	lx-melange-noun lx-melanger-verb
 méprise	lx-mepriser-verb lx-meprise-noun lx-meprendre-verb
 méprises	lx-mepriser-verb lx-meprise-noun lx-meprendre-verb
+mûres	lx-mur-adj mure-blackberry
 navrées	lx-navre-adj lx-navrer-verb
 non	lx-non-adv lx-non-noun *
 nouvelles	lx-nouveau-adj lx-nouvelle-noun lx-nouveau-noun
@@ -292,6 +297,8 @@ sens	lx-sens-noun lx-sentir-verb
 serres	lx-serre-noun lx-serrer-verb
 serveuses	lx-serveuse-noun lx-serveur-noun
 souffles	lx-souffle-noun lx-souffler-verb
+souffleuse	qc-souffleuse lx-souffleur-noun
+souffleuses	qc-souffleuse lx-souffleur-noun
 souvenir	lx-souvenir-noun lx-souvenir-verb
 subit	lx-subit-adj lx-subir-verb
 sue	lx-suer-verb lx-savoir-verb
@@ -307,6 +314,8 @@ tapissez	lx-tapisser-verb lx-tapir-verb
 teinte	lx-teinte-noun lx-teinter-verb lx-teindre-verb
 teintes	lx-teinte-noun lx-teindre-verb lx-teinter-verb
 tente	lx-tente-noun lx-tenter-verb
+terminale	terminale lx-terminal-adj lx-terminal-noun
+terminales	terminale lx-terminal-adj lx-terminal-noun
 tombes	lx-tombe-noun lx-tomber-verb
 traite	lx-traiter-verb traite-trade lx-traire-verb
 traites	lx-traiter-verb traite-trade lx-traire-verb

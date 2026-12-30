@@ -331,6 +331,9 @@ USUAL_FIRST = {
     "saurons": "lx-savoir-verb",
     "nouvelle": "lx-nouveau-adj",
     "nouvelles": "lx-nouveau-adj",
+    # The heroine of a story, before the drug.
+    "héroïne": "lx-heros-noun",
+    "héroïnes": "lx-heros-noun",
     # « je vis à Paris » is vivre far more often than the passé simple of voir.
     "vis": "lx-vivre-verb",
     "déçu": "lx-decu-adj",

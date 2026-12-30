@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 66,
+ "version": 67,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -6655,7 +6655,7 @@
      "term": "lime",
      "gender": "f",
      "region": "qc",
-     "card": "lx-lime-noun"
+     "card": "qc-lime"
     }
    ],
    "examples": [
@@ -10589,7 +10589,7 @@
    "tags": [
     "genre"
    ],
-   "notes": "Always feminine, even in « une espèce d'idiot » (a kind of idiot), though people often say « un espèce de… » in speech."
+   "notes": "Always feminine, even in « une espèce d'idiot » (a kind of idiot), though people often say « un espèce de… » in speech. « En espèces » is in cash."
   },
   {
    "id": "apogee",
@@ -11141,7 +11141,7 @@
    "level": "B1",
    "term": "tour",
    "en": [
-    "(le) turn, trick, tour",
+    "(le) turn, trick, tour, round (of a vote, a competition)",
     "(la) tower"
    ],
    "gender": "mf",
@@ -11160,7 +11160,7 @@
     "genre",
     "homonyme"
    ],
-   "notes": "Masculine: a turn, a trick, a tour. Feminine: a tower."
+   "notes": "Masculine: a turn, a trick, a tour, a round. Feminine: a tower."
   },
   {
    "id": "le-la-livre",
@@ -11201,7 +11201,7 @@
    "level": "B1",
    "term": "poste",
    "en": [
-    "(le) job, post, (TV/radio) set",
+    "(le) job, post, (TV/radio) set, (phone) extension",
     "(la) post office, mail"
    ],
    "gender": "mf",
@@ -11259,26 +11259,26 @@
    "level": "B1",
    "term": "mode",
    "en": [
-    "(le) mode, way, (grammar) mood",
-    "(la) fashion"
+    "(la) fashion",
+    "(le) mode, way, (grammar) mood"
    ],
    "gender": "mf",
    "pos": "nom",
    "examples": [
     {
-     "fr": "Lisez bien le mode d'emploi.",
-     "en": "Read the instructions carefully."
-    },
-    {
      "fr": "C'est à la mode.",
      "en": "It's in fashion."
+    },
+    {
+     "fr": "Lisez bien le mode d'emploi.",
+     "en": "Read the instructions carefully."
     }
    ],
    "tags": [
     "genre",
     "homonyme"
    ],
-   "notes": "Masculine: a mode or method; a grammatical mood (le mode subjonctif). Feminine: fashion."
+   "notes": "Feminine: fashion. Masculine: a mode or method; a grammatical mood (le mode subjonctif)."
   },
   {
    "id": "le-la-memoire",
@@ -11286,27 +11286,27 @@
    "level": "B1",
    "term": "mémoire",
    "en": [
-    "(le) dissertation, thesis",
     "(la) memory",
+    "(le) dissertation, thesis",
     "(les mémoires, m.) memoirs"
    ],
    "gender": "mf",
    "pos": "nom",
    "examples": [
     {
-     "fr": "Elle rédige son mémoire de master.",
-     "en": "She's writing her master's dissertation."
-    },
-    {
      "fr": "J'ai une mauvaise mémoire.",
      "en": "I have a bad memory."
+    },
+    {
+     "fr": "Elle rédige son mémoire de master.",
+     "en": "She's writing her master's dissertation."
     }
    ],
    "tags": [
     "genre",
     "homonyme"
    ],
-   "notes": "Masculine: a dissertation or report; les Mémoires are memoirs. Feminine: memory.",
+   "notes": "Feminine: memory. Masculine: a dissertation or report; les Mémoires are memoirs.",
    "accept": [
     "memories"
    ]
@@ -63560,8 +63560,8 @@
    "pos": "adjectif",
    "examples": [
     {
-     "fr": "C'est une forme plurielle.",
-     "en": "It's a plural form."
+     "fr": "« Vacances » est un nom pluriel.",
+     "en": "\"Vacances\" is a plural noun."
     }
    ],
    "antonyms": [
@@ -67998,7 +67998,9 @@
    ],
    "synonyms": [
     {
-     "term": "lime"
+     "term": "lime",
+     "card": "qc-lime",
+     "region": "qc"
     }
    ],
    "notes": "For cooks, « limette » is often just a lime. For botanists, it is the sweet lime. Usually called « citron vert » in France and « lime » in Québec.",
@@ -98196,6 +98198,231 @@
    "accept": [
     "season's greetings"
    ]
+  },
+  {
+   "id": "calculatrice",
+   "type": "word",
+   "level": "A2",
+   "term": "calculatrice",
+   "en": [
+    "calculator"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "J'ai oublié ma calculatrice à l'école.",
+     "en": "I left my calculator at school."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "calculette"
+    }
+   ]
+  },
+  {
+   "id": "mure-blackberry",
+   "type": "word",
+   "level": "B1",
+   "term": "mûre",
+   "en": [
+    "blackberry"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "On a cueilli des mûres au bord du chemin.",
+     "en": "We picked blackberries by the side of the path."
+    }
+   ],
+   "notes": "Also a mulberry. The adjective « mûr, mûre » is 'ripe'."
+  },
+  {
+   "id": "commercial-noun",
+   "type": "word",
+   "level": "B1",
+   "term": "commercial",
+   "en": [
+    "sales rep, salesperson"
+   ],
+   "gender": "mf",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Notre commerciale a signé trois contrats cette semaine.",
+     "en": "Our sales rep signed three contracts this week."
+    }
+   ],
+   "notes": "Plural: des commerciaux. False friend: a commercial on TV is « une publicité ».",
+   "feminine": [
+    "commerciale"
+   ]
+  },
+  {
+   "id": "contrainte",
+   "type": "word",
+   "level": "B2",
+   "term": "contrainte",
+   "en": [
+    "constraint"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Le temps est notre plus grande contrainte.",
+     "en": "Time is our biggest constraint."
+    }
+   ]
+  },
+  {
+   "id": "louche-noun",
+   "type": "word",
+   "level": "B2",
+   "term": "louche",
+   "en": [
+    "ladle"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Sers la soupe avec la louche.",
+     "en": "Serve the soup with the ladle."
+    }
+   ]
+  },
+  {
+   "id": "terminale",
+   "type": "word",
+   "level": "B1",
+   "term": "terminale",
+   "en": [
+    "last year of high school"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "region": "fr",
+   "examples": [
+    {
+     "fr": "Ma fille est en terminale.",
+     "en": "My daughter is in her last year of high school.",
+     "region": "fr"
+    }
+   ],
+   "notes": "At about 17, after « la seconde » and « la première ». It ends with an exam, « le bac »."
+  },
+  {
+   "id": "qc-souffleuse",
+   "type": "word",
+   "level": "B1",
+   "term": "souffleuse",
+   "en": [
+    "snow blower"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "region": "qc",
+   "examples": [
+    {
+     "fr": "La souffleuse passe dans notre rue.",
+     "en": "The snow blower is going down our street.",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "fraise à neige",
+     "gender": "f",
+     "region": "fr"
+    }
+   ],
+   "notes": "Everywhere, « une souffleuse » is also a prompter in the theatre."
+  },
+  {
+   "id": "heroine-drug",
+   "type": "word",
+   "level": "B2",
+   "term": "héroïne",
+   "en": [
+    "heroin"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Il a arrêté l'héroïne il y a dix ans.",
+     "en": "He came off heroin ten years ago."
+    }
+   ],
+   "notes": "« L'héroïne » is also the heroine of a story: the feminine of « héros »."
+  },
+  {
+   "id": "box-internet",
+   "type": "word",
+   "level": "B1",
+   "term": "box",
+   "en": [
+    "internet box, router"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "region": "fr",
+   "examples": [
+    {
+     "fr": "La box ne marche plus, il faut la redémarrer.",
+     "en": "The router has stopped working, we need to restart it.",
+     "region": "fr"
+    }
+   ],
+   "notes": "The router that an internet provider gives you. « Un box » is a stall for a horse, or a garage."
+  },
+  {
+   "id": "bon-interjection",
+   "type": "word",
+   "level": "A2",
+   "term": "bon",
+   "en": [
+    "well, right, OK"
+   ],
+   "pos": "interjection",
+   "examples": [
+    {
+     "fr": "Bon, on y va ?",
+     "en": "Right, shall we go?"
+    }
+   ],
+   "notes": "Said to move on, to start, or to end something."
+  },
+  {
+   "id": "qc-lime",
+   "type": "word",
+   "level": "A2",
+   "term": "lime",
+   "en": [
+    "lime (fruit)"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "region": "qc",
+   "examples": [
+    {
+     "fr": "Ajoute le jus d'une lime.",
+     "en": "Add the juice of a lime.",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "citron vert",
+     "gender": "m",
+     "region": "fr",
+     "card": "fr-citron-vert"
+    }
+   ],
+   "notes": "Everywhere, « une lime » is also a file, the tool."
   }
  ]
 }

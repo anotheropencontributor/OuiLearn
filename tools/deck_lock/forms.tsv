@@ -906,7 +906,7 @@ bas	lx-bas-adj lx-bas-noun lx-bas-adv
 base	lx-base-noun lx-baser-verb
 bases	lx-base-noun lx-baser-verb
 basket	
-baskets	lx-basket-noun
+baskets	tp-baskets lx-basket-noun
 basse	lx-bas-adj lx-basse-noun
 bastille	
 bat	lx-battre-verb
@@ -1757,8 +1757,8 @@ commençait	lx-commencer-verb
 commençons	lx-commencer-verb
 commerce	lx-commerce-noun lx-commercer-verb
 commerces	lx-commerce-noun
-commercial	
-commerciaux	lx-commercial-adj
+commercial	lx-commercial-adj commercial-noun
+commerciaux	lx-commercial-adj commercial-noun
 commerçant	lx-commercant-noun lx-commercer-verb
 commerçants	lx-commercant-noun
 commettant	lx-commettre-verb
@@ -4339,7 +4339,7 @@ héritage
 héritière	lx-heritier-noun
 héritières	lx-heritier-noun
 héros	
-héroïne	lx-heros-noun
+héroïne	lx-heros-noun heroine-drug
 héroïque	
 héroïquement	
 hésita	lx-hesiter-verb
@@ -5029,7 +5029,7 @@ loua	lx-louer-verb
 louable	
 louait	lx-louer-verb
 louanges	lx-louange-noun
-louche	lx-louche-adj lx-loucher-verb
+louche	lx-louche-adj louche-noun lx-loucher-verb
 louer	
 loulou	
 louons	lx-louer-verb
@@ -5627,7 +5627,7 @@ mêler
 mêlée	lx-meler-verb lx-melee-noun
 même	lx-meme-adv lx-meme-adj *
 mêmes	lx-meme-adj *
-mûres	lx-mur-adj
+mûres	lx-mur-adj mure-blackberry
 mœurs	
 nage	lx-nage-noun lx-nager-verb
 nageait	lx-nager-verb
@@ -8373,7 +8373,7 @@ soufflait	lx-souffler-verb
 souffle	lx-souffle-noun lx-souffler-verb
 souffler	
 souffles	lx-souffle-noun lx-souffler-verb
-souffleuse	lx-souffleur-noun
+souffleuse	qc-souffleuse lx-souffleur-noun
 soufflé	lx-souffler-verb
 souffrait	lx-souffrir-verb
 souffrance	

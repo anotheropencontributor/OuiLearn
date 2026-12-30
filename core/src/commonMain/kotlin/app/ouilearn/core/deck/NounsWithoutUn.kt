@@ -60,7 +60,8 @@ internal object NounsWithoutUn {
     private val MATERIALS = ids("""
         alcool-de-bois amiante argent-de-poche cristal-de-roche eau-de-javel
         ecran-solaire epate essence-gaz ethene fil-dentaire
-        film-alimentaire fr-fioul fr-papier-toilette fr-sopalin fr-taf glycerol liquide-vaisselle lx-acajou-noun
+        film-alimentaire fr-fioul fr-papier-toilette fr-sopalin fr-taf glycerol heroine-drug liquide-vaisselle
+        lx-acajou-noun
         lx-acetate-noun lx-acetone-noun lx-acetylene-noun lx-acier-noun lx-acrylique-noun lx-adenosine-noun
         lx-adrenaline-noun lx-albatre-noun lx-alpaga-noun lx-aluminium-noun lx-ambre-noun lx-amidon-noun
         lx-ammoniac-noun lx-ammonium-noun lx-antigel-noun lx-argent-noun lx-argenterie-noun lx-argile-noun
@@ -471,7 +472,7 @@ internal object NounsWithoutUn {
         lx-triche-noun lx-troc-noun lx-turbin-noun lx-unisson-noun lx-vaisselle-noun lx-vape-noun lx-vecu-noun
         lx-venue-noun lx-vogue-noun marche-arriere maternelle
         mode-avion pension-complete qc-fee-des-dents qc-garde-partagee
-        qu-en-dira-t-on restauration-rapide service-apres-vente toilette-soins tp-interim tp-plat-du-jour tutelle
+        qu-en-dira-t-on restauration-rapide service-apres-vente terminale toilette-soins tp-interim tp-plat-du-jour tutelle
     """)
 
     /** Food, drinks, and materials, shown with du, de la, or de l'. */

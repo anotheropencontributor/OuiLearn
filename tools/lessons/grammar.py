@@ -877,7 +877,7 @@ A1 = [
         "In « bon », the n isn't said as an n. It tells you to let the vowel out through your nose as well as your mouth, and to stop before your tongue goes up for an n. "
         "These are the nasal vowels. Three do most of the work: « on » as in « bon », « an » or « en » as in « blanc » and « cent », and « in » or « ain » as in « vin » "
         "and « pain ». Order « un bon vin blanc » and you have said them all.",
-        "vin pain vent oncle tante cousin maman temps bon blanc",
+        "vin pain vent oncle tante cousin maman temps bon:adjectif blanc",
         [
             ("Un bon vin blanc, s'il vous plaît.", "A good white wine, please.", "Four nasal vowels in a row, one in each of the first four words."),
             ("Mon oncle a cinquante ans.", "My uncle is fifty.", "« Mon » and « oncle » have the same vowel, and you hear an n between them."),

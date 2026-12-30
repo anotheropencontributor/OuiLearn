@@ -642,7 +642,7 @@ class BundledDeckTest {
             "fr-chambre-d-hotes: chambre d'hôte", "tp-centre-d-achats: centre d'achat", "porte-cles: porte-clé", "compte-minute: compte-minutes",
         )
         val regional = setOf(
-            "char: caisse", "piasse: balle", "qc-poudrerie: chasse-neige", "qc-tourtiere: tourte à la viande",
+            "char: caisse", "piasse: balle", "qc-poudrerie: chasse-neige", "qc-tourtiere: tourte à la viande", "qc-souffleuse: fraise à neige",
             "s-en-mordre-les-doigts: s'en mordre les pouces",
             // The card for « poêle » is the frying pan, « la poêle ».
             "cuisiniere: poêle",
@@ -1049,7 +1049,8 @@ class BundledDeckTest {
     fun noWordIsInTwoDecks() {
         // « Le Japon » is the country, « un japon » its porcelain.
         // « Écœurant » is sickening everywhere, and high praise in Québec: a card for each, linked in differences.json.
-        val byTerm = all.filter { it.type == EntryType.Word && it.id != "lx-japon-noun" && it.id != "qc-ecoeurant" }
+        // So are « un box », a stall, and « la box », the router, and « une lime », a file and the fruit.
+        val byTerm = all.filter { it.type == EntryType.Word && it.id !in setOf("lx-japon-noun", "qc-ecoeurant", "box-internet", "qc-lime") }
             .groupBy { "${it.term.lowercase()}|${it.pos}" }.filterValues { it.size > 1 }
         assertTrue(byTerm.isEmpty(), "Same word in several entries: ${byTerm.values.map { g -> g.map { it.id } }}")
     }

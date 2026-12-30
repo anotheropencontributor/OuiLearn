@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 73,
+ "version": 74,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Adapted from Lexique 4.15 (New, Pallier et al.; frequencies and genders) and from English and French Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen; glosses, examples, synonyms, and opposites), with corrections and additions by OuiLearn, among them many examples. See docs/LICENSING.md.",
  "entries": [
@@ -1078,7 +1078,7 @@
    "term": "attendre",
    "en": [
     "to wait for, to await",
-    "to expect"
+    "to expect (a guest, a call, a baby)"
    ],
    "pos": "verbe",
    "rank": 36,
@@ -1099,7 +1099,8 @@
     "to hang on",
     "to hold on",
     "to wait"
-   ]
+   ],
+   "notes": "To expect that something will happen is « s'attendre à »."
   },
   {
    "id": "lx-arriver-verb",
@@ -1825,7 +1826,8 @@
    "level": "A1",
    "term": "comment",
    "en": [
-    "how"
+    "how",
+    "(comment ?) sorry?, pardon?"
    ],
    "pos": "adverbe",
    "rank": 60,
@@ -1841,7 +1843,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "notes": "French asks for a name with « comment »: « Comment t'appelles-tu ? » is 'What's your name?'."
   },
   {
    "id": "lx-demander-verb",
@@ -1851,7 +1854,8 @@
    "en": [
     "to ask, to ask for",
     "(se demander) to wonder",
-    "to request"
+    "to request",
+    "to take (time, work), to require"
    ],
    "pos": "verbe",
    "rank": 61,
@@ -2740,7 +2744,8 @@
    "term": "maison",
    "en": [
     "house",
-    "home"
+    "home",
+    "(after a noun) home-made"
    ],
    "pos": "nom",
    "rank": 90,
@@ -2753,7 +2758,8 @@
      "fr": "Leur maison a un grand jardin.",
      "en": "Their house has a big garden."
     }
-   ]
+   ],
+   "notes": "« Une tarte maison » is a tart that is « faite maison »."
   },
   {
    "id": "lx-probleme-noun",
@@ -3291,7 +3297,8 @@
    ],
    "accept": [
     "final"
-   ]
+   ],
+   "notes": "« Le petit dernier » or « la petite dernière » is the youngest child of a family."
   },
   {
    "id": "lx-commencer-verb",
@@ -4175,7 +4182,8 @@
    "accept": [
     "employment",
     "working"
-   ]
+   ],
+   "notes": "The plural « les travaux » is also building work or roadworks."
   },
   {
    "id": "lx-meme-adj",
@@ -4296,7 +4304,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "notes": "« Mon cœur » is a pet name, like 'sweetheart'."
   },
   {
    "id": "lx-assez-adv",
@@ -5435,7 +5444,8 @@
    "term": "amour",
    "en": [
     "love",
-    "(faire l'amour) to make love"
+    "(faire l'amour) to make love",
+    "(mon amour) my love, darling"
    ],
    "pos": "nom",
    "rank": 179,
@@ -5728,7 +5738,8 @@
      "fr": "Quel genre de musique aimes-tu ?",
      "en": "What kind of music do you like?"
     }
-   ]
+   ],
+   "notes": "In casual speech, « genre » is also 'like': « Il était genre fatigué. »"
   },
   {
    "id": "lx-seulement-adv",
@@ -6434,7 +6445,8 @@
     }
    ],
    "accept": [
-    "town square"
+    "town square",
+    "ticket"
    ]
   },
   {
@@ -6910,7 +6922,8 @@
    "accept": [
     "lad",
     "young boy"
-   ]
+   ],
+   "notes": "« Mon garçon » is 'my boy'. To anyone but a child, it can sound condescending."
   },
   {
    "id": "lx-chambre-noun",
@@ -7930,7 +7943,8 @@
    ],
    "accept": [
     "to plan to"
-   ]
+   ],
+   "notes": "« La ville compte deux millions d'habitants » is 'the city has two million inhabitants'."
   },
   {
    "id": "lx-poser-verb",
@@ -8637,7 +8651,8 @@
    "level": "B1",
    "term": "nouveau",
    "en": [
-    "newcomer"
+    "newcomer, new person",
+    "new boy, new girl"
    ],
    "pos": "nom",
    "rank": 288,
@@ -9337,7 +9352,8 @@
    "en": [
     "party, celebration",
     "(Québec) birthday",
-    "name day"
+    "name day",
+    "(les fêtes) Christmas and New Year, the holidays (US)"
    ],
    "pos": "nom",
    "rank": 312,
@@ -9368,8 +9384,7 @@
     "fréquence"
    ],
    "accept": [
-    "festival",
-    "holiday"
+    "festival"
    ]
   },
   {
@@ -9967,7 +9982,8 @@
    "level": "A2",
    "term": "lieu",
    "en": [
-    "place"
+    "place",
+    "(les lieux) premises, scene (of a crime)"
    ],
    "pos": "nom",
    "rank": 332,
@@ -10388,8 +10404,8 @@
    "level": "B1",
    "term": "peine",
    "en": [
-    "sentence, punishment",
     "sorrow, grief",
+    "sentence, punishment",
     "effort, trouble (à peine: hardly)"
    ],
    "pos": "nom",
@@ -10399,6 +10415,10 @@
     "fréquence"
    ],
    "examples": [
+    {
+     "fr": "Elle a eu beaucoup de peine à la mort de son chien.",
+     "en": "She felt great sorrow when her dog died."
+    },
     {
      "fr": "Il a fini sa peine et cherche du travail.",
      "en": "He has finished his sentence and is looking for work."
@@ -10693,7 +10713,8 @@
      "fr": "Bonjour, chéri !",
      "en": "Hello, darling!"
     }
-   ]
+   ],
+   "notes": "Other pet names are « mon amour », « mon cœur », « mon ange », « mon lapin », and « ma puce »."
   },
   {
    "id": "lx-facile-adj",
@@ -10788,7 +10809,8 @@
    "term": "attention",
    "en": [
     "attention",
-    "care, caution"
+    "care, caution",
+    "(attention !) look out!, careful!"
    ],
    "pos": "nom",
    "rank": 358,
@@ -10805,6 +10827,10 @@
     {
      "fr": "Fais attention à la voiture !",
      "en": "Watch out for the car!"
+    },
+    {
+     "fr": "Attention, c'est chaud !",
+     "en": "Careful, it's hot!"
     }
    ],
    "antonyms": [
@@ -11400,7 +11426,8 @@
      "fr": "Attends une seconde !",
      "en": "Wait a second!"
     }
-   ]
+   ],
+   "notes": "In France, « la seconde » is also the first year of « lycée », at about 15: « Elle est en seconde. »"
   },
   {
    "id": "lx-plaisir-noun",
@@ -12614,7 +12641,9 @@
    "level": "A2",
    "term": "petit",
    "en": [
-    "little one, kid"
+    "little one, kid",
+    "(mon petit, ma petite) my dear (said to a child)",
+    "(les petits) young (of an animal)"
    ],
    "pos": "nom",
    "rank": 420,
@@ -12648,7 +12677,9 @@
    "term": "premier",
    "en": [
     "first (one)",
-    "(le premier) the first (of the month)"
+    "(le premier) the first (of the month)",
+    "(la première) premiere, opening night",
+    "(la première) first gear"
    ],
    "pos": "nom",
    "rank": 421,
@@ -12664,7 +12695,8 @@
    ],
    "feminine": [
     "première"
-   ]
+   ],
+   "notes": "In France, « la première » is also the second year of « lycée », at about 16: « Il est en première. »"
   },
   {
    "id": "lx-cher-adj",
@@ -15027,7 +15059,8 @@
    "term": "pauvre",
    "en": [
     "poor",
-    "(before the noun) poor, pitiable"
+    "(before the noun) poor, pitiable",
+    "(un pauvre, une pauvre) poor person"
    ],
    "pos": "adjectif",
    "rank": 503,
@@ -16117,8 +16150,8 @@
    "gender": "m",
    "examples": [
     {
-     "fr": "Pour arriver à votre but, il va falloir donner le meilleur de vous-même.",
-     "en": "To reach your goal, you'll have to do your best."
+     "fr": "C'est le meilleur de la classe.",
+     "en": "He's the best in the class."
     },
     {
      "fr": "Ces gars-là sont vraiment les meilleurs.",
@@ -16606,7 +16639,8 @@
    "level": "A2",
    "term": "éviter",
    "en": [
-    "to avoid, to dodge, to shun, to bypass, to avert"
+    "to avoid",
+    "to prevent (something bad)"
    ],
    "pos": "verbe",
    "rank": 560,
@@ -16618,6 +16652,12 @@
      "fr": "Évite de sortir seul la nuit.",
      "en": "Avoid going out alone at night."
     }
+   ],
+   "accept": [
+    "to dodge",
+    "to shun",
+    "to bypass",
+    "to avert"
    ]
   },
   {
@@ -17205,7 +17245,8 @@
    "en": [
     "old man, old person",
     "(les vieux) old people",
-    "(informal, les vieux) parents"
+    "(informal, les vieux) parents",
+    "(informal, mon vieux) mate (UK), buddy (US)"
    ],
    "pos": "nom",
    "rank": 581,
@@ -17265,6 +17306,7 @@
    "term": "journal",
    "en": [
     "newspaper",
+    "news (on TV, on the radio)",
     "diary"
    ],
    "pos": "nom",
@@ -17282,7 +17324,8 @@
    "accept": [
     "journal",
     "paper"
-   ]
+   ],
+   "notes": "On TV, « le journal » is short for « le journal télévisé ». In Québec, it is often « le téléjournal »."
   },
   {
    "id": "lx-prevoir-verb",
@@ -18144,7 +18187,7 @@
    "term": "information",
    "en": [
     "information, piece of information",
-    "news"
+    "(les informations) news"
    ],
    "pos": "nom",
    "rank": 614,
@@ -19007,7 +19050,8 @@
    "level": "A2",
    "term": "visite",
    "en": [
-    "visit"
+    "visit",
+    "tour (of a museum, a town)"
    ],
    "pos": "nom",
    "rank": 642,
@@ -19508,7 +19552,8 @@
    "term": "bon",
    "en": [
     "voucher, coupon",
-    "form, slip"
+    "form, slip",
+    "(les bons) good people, the good guys"
    ],
    "pos": "nom",
    "rank": 661,
@@ -19529,7 +19574,8 @@
    ],
    "accept": [
     "gift voucher"
-   ]
+   ],
+   "notes": "« C'est le bon ! » is 'that's the right one!'. « Un bon du Trésor » is a government bond."
   },
   {
    "id": "lx-diner-noun",
@@ -19734,7 +19780,8 @@
    "term": "rouge",
    "en": [
     "red",
-    "left-wing"
+    "left-wing",
+    "(du rouge) red wine"
    ],
    "pos": "adjectif",
    "rank": 669,
@@ -19746,7 +19793,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "notes": "« Passer au rouge » is to go through a red light. « Le feu passe au rouge » is 'the light is turning red'."
   },
   {
    "id": "lx-blague-noun",
@@ -20130,7 +20178,8 @@
    "term": "reposer",
    "en": [
     "(se reposer) to rest",
-    "to put back down"
+    "to put back down",
+    "(reposer sur) to rest on, to be based on"
    ],
    "pos": "verbe",
    "rank": 684,
@@ -21734,7 +21783,8 @@
    ],
    "feminine": [
     "héroïne"
-   ]
+   ],
+   "notes": "« L'héroïne » is also the drug, heroin."
   },
   {
    "id": "lx-experience-noun",
@@ -21886,11 +21936,12 @@
    "term": "grand",
    "en": [
     "grown-up",
-    "big kid"
+    "big kid",
+    "(mon grand, ma grande) my dear (said to a child)"
    ],
    "pos": "nom",
    "rank": 747,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
@@ -21903,11 +21954,19 @@
     {
      "fr": "Ce jeu, c'est pour les grands.",
      "en": "This game is for grown-ups."
+    },
+    {
+     "fr": "Ça va, ma grande ?",
+     "en": "Are you all right, my dear?"
     }
    ],
    "accept": [
     "adult"
-   ]
+   ],
+   "feminine": [
+    "grande"
+   ],
+   "notes": "« Mon grand » and « ma grande » are friendly, not slang: adults say them to children."
   },
   {
    "id": "lx-juge-noun",
@@ -24009,6 +24068,10 @@
    "rank": 825,
    "examples": [
     {
+     "fr": "C'est du travail bien fait.",
+     "en": "It's a job well done."
+    },
+    {
      "fr": "Je ne suis vraiment pas fait pour l'escalade.",
      "en": "I'm not really cut out for climbing."
     }
@@ -25628,7 +25691,8 @@
    "term": "riche",
    "en": [
     "rich, wealthy",
-    "rich (food, in vitamins)"
+    "rich (food, in vitamins)",
+    "(un riche, une riche) rich person"
    ],
    "pos": "adjectif",
    "rank": 884,
@@ -25886,8 +25950,8 @@
    ],
    "examples": [
     {
-     "fr": "Au dix-neuvième siècle, ils avaient une bonne.",
-     "en": "In the nineteenth century, they had a maid."
+     "fr": "La bonne a servi le thé au salon.",
+     "en": "The maid served the tea in the living room."
     }
    ]
   },
@@ -27881,6 +27945,7 @@
    "term": "fil",
    "en": [
     "yarn, thread, wire",
+    "(fil d'actualité) feed (on social media)",
     "grain (of wood etc.)",
     "edge (of blade, razor etc.)"
    ],
@@ -27899,7 +27964,8 @@
    "accept": [
     "cable",
     "cord"
-   ]
+   ],
+   "notes": "« Les fils », the wires, is spelt like « le fils », the son, but there the s is silent."
   },
   {
    "id": "lx-eloigner-verb",
@@ -28668,8 +28734,10 @@
    "level": "A2",
    "term": "nouvelle",
    "en": [
-    "news, a piece of information",
-    "novella, short story"
+    "piece of news, news",
+    "(les nouvelles) the news",
+    "(des nouvelles de) news of (someone)",
+    "short story, novella"
    ],
    "pos": "nom",
    "rank": 993,
@@ -28678,14 +28746,19 @@
     {
      "fr": "J'ai appris la nouvelle hier soir.",
      "en": "I heard the news yesterday evening."
+    },
+    {
+     "fr": "J'écoute les nouvelles à la radio.",
+     "en": "I listen to the news on the radio."
     }
    ],
    "tags": [
     "fréquence"
    ],
    "accept": [
-    "piece of news"
-   ]
+    "piece of information"
+   ],
+   "notes": "In France, the news on TV and radio is more often « les infos »."
   },
   {
    "id": "lx-finalement-adv",
@@ -30741,7 +30814,8 @@
      "fr": "Elle chante comme un ange.",
      "en": "She sings like an angel."
     }
-   ]
+   ],
+   "notes": "« Mon ange » is a pet name, like 'darling'."
   },
   {
    "id": "lx-public-adj",
@@ -32367,7 +32441,8 @@
    "level": "B1",
    "term": "commettre",
    "en": [
-    "to commit"
+    "to commit (a crime)",
+    "to make (a mistake)"
    ],
    "pos": "verbe",
    "rank": 1132,
@@ -35855,7 +35930,8 @@
    "level": "A2",
    "term": "limite",
    "en": [
-    "limit"
+    "limit",
+    "boundary, edge"
    ],
    "pos": "nom",
    "rank": 1260,
@@ -37811,7 +37887,8 @@
    "en": [
     "title",
     "headline",
-    "(à titre de) as, by way of"
+    "(à titre de) as, by way of",
+    "(titre de transport) ticket"
    ],
    "pos": "nom",
    "rank": 1335,
@@ -41666,7 +41743,8 @@
    "en": [
     "double",
     "twofold",
-    "duplicate"
+    "(le double) twice as much",
+    "(un double) copy, spare"
    ],
    "pos": "adjectif",
    "rank": 1478,
@@ -41678,6 +41756,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "duplicate"
    ]
   },
   {
@@ -42150,7 +42231,8 @@
    ],
    "accept": [
     "3rd"
-   ]
+   ],
+   "notes": "In France, « la troisième » is the last year of « collège », at about 14."
   },
   {
    "id": "lx-visiter-verb",
@@ -42739,7 +42821,8 @@
    "en": [
     "flea",
     "chip (electronics), silicon chip",
-    "bullet point"
+    "bullet point",
+    "(ma puce) sweetie, darling"
    ],
    "pos": "nom",
    "rank": 1518,
@@ -42833,7 +42916,8 @@
    ],
    "accept": [
     "amity"
-   ]
+   ],
+   "notes": "« Amitiés » at the end of a message is 'best wishes'."
   },
   {
    "id": "lx-professionnel-adj",
@@ -43224,7 +43308,8 @@
    "level": "A2",
    "term": "commande",
    "en": [
-    "order (for goods, in a restaurant)"
+    "order (for goods, in a restaurant)",
+    "(les commandes) controls"
    ],
    "pos": "nom",
    "rank": 1537,
@@ -43297,7 +43382,8 @@
    ],
    "explicit": [
     "(informal, un chaud lapin) randy man"
-   ]
+   ],
+   "notes": "« Mon lapin » is a pet name, like 'sweetie'."
   },
   {
    "id": "lx-gang-noun",
@@ -47456,7 +47542,8 @@
    "level": "A2",
    "term": "saluer",
    "en": [
-    "to greet, to say hello to"
+    "to greet, to say hello to",
+    "to wave to, to salute, to bow to"
    ],
    "pos": "verbe",
    "rank": 1702,
@@ -48350,6 +48437,10 @@
    ],
    "examples": [
     {
+     "fr": "L'épreuve de français dure deux heures.",
+     "en": "The French test lasts two hours."
+    },
+    {
      "fr": "Ce déménagement a été une véritable épreuve.",
      "en": "That move was a real ordeal."
     }
@@ -49182,6 +49273,10 @@
    "rank": 1766,
    "gender": "mf",
    "examples": [
+    {
+     "fr": "Le chasseur marche dans la forêt.",
+     "en": "The hunter is walking in the forest."
+    },
     {
      "fr": "Un chasseur sachant chasser doit savoir chasser sans son chien.",
      "en": "A hunter who knows how to hunt must know how to hunt without his dog. (a French tongue-twister)"
@@ -54187,7 +54282,8 @@
    "level": "A2",
    "term": "entourer",
    "en": [
-    "to surround"
+    "to surround",
+    "to circle (a word, an answer)"
    ],
    "pos": "verbe",
    "rank": 1960,
@@ -54198,10 +54294,11 @@
     {
      "fr": "Des montagnes entourent le lac.",
      "en": "Mountains surround the lake."
+    },
+    {
+     "fr": "Entourez la bonne réponse.",
+     "en": "Circle the right answer."
     }
-   ],
-   "accept": [
-    "to circle"
    ]
   },
   {
@@ -54422,7 +54519,8 @@
    ],
    "accept": [
     "pillar"
-   ]
+   ],
+   "notes": "« À huit heures pile » is at eight o'clock sharp."
   },
   {
    "id": "lx-abruti-noun",
@@ -55930,11 +56028,16 @@
    "level": "A2",
    "term": "âgé",
    "en": [
-    "old, elderly"
+    "old, elderly",
+    "(âgé de) aged"
    ],
    "pos": "adjectif",
    "rank": 2028,
    "examples": [
+    {
+     "fr": "Mes voisins sont très âgés.",
+     "en": "My neighbours are very old."
+    },
     {
      "fr": "Elle est âgée de trois ans.",
      "en": "She is three years old."
@@ -57081,6 +57184,10 @@
     {
      "fr": "Un arbre barre la route.",
      "en": "A tree is blocking the road."
+    },
+    {
+     "fr": "Barrez les mots inutiles.",
+     "en": "Cross out the words you don't need."
     }
    ]
   },
@@ -57389,6 +57496,10 @@
     {
      "fr": "Un pont relie les deux villes.",
      "en": "A bridge connects the two towns."
+    },
+    {
+     "fr": "Reliez chaque mot à son image.",
+     "en": "Connect each word to its picture."
     }
    ],
    "tags": [
@@ -59921,7 +60032,8 @@
    "level": "A1",
    "term": "célibataire",
    "en": [
-    "single, unmarried"
+    "single, unmarried",
+    "(un célibataire, une célibataire) single person"
    ],
    "pos": "adjectif",
    "rank": 2184,
@@ -60451,7 +60563,7 @@
    "en": [
     "cowardly, low",
     "loose, slack",
-    "lazy",
+    "(informal) lazy",
     "(un lâche) coward"
    ],
    "pos": "adjectif",
@@ -60541,7 +60653,8 @@
      "fr": "Son dernier film est un succès commercial.",
      "en": "His latest film is a commercial success."
     }
-   ]
+   ],
+   "notes": "« Un commercial » is a sales rep. A commercial on TV is « une publicité »."
   },
   {
    "id": "lx-choper-verb",
@@ -60916,7 +61029,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "notes": "« Avoir de la température » is to have a fever, like « avoir de la fièvre »."
   },
   {
    "id": "lx-bourse-noun",
@@ -62013,7 +62127,7 @@
    "term": "figure",
    "en": [
     "face",
-    "figure"
+    "figure, shape (in geometry)"
    ],
    "pos": "nom",
    "rank": 2264,
@@ -62088,8 +62202,8 @@
    "rank": 2267,
    "examples": [
     {
-     "fr": "Le repas cuit.",
-     "en": "The meal is cooking."
+     "fr": "Les pâtes cuisent.",
+     "en": "The pasta is cooking."
     },
     {
      "fr": "Je fais cuire le repas.",
@@ -63203,7 +63317,8 @@
    "level": "A2",
    "term": "production",
    "en": [
-    "production"
+    "production",
+    "(production écrite) writing task"
    ],
    "pos": "nom",
    "rank": 2311,
@@ -63930,7 +64045,8 @@
      "fr": "Elle est grande et mince.",
      "en": "She's tall and slim."
     }
-   ]
+   ],
+   "notes": "« Mince ! » on its own is a mild 'darn!', like « zut »."
   },
   {
    "id": "lx-boucle-noun",
@@ -64320,7 +64436,8 @@
    "level": "B1",
    "term": "consulter",
    "en": [
-    "to consult, to refer to"
+    "to consult, to refer to",
+    "to see (a doctor)"
    ],
    "pos": "verbe",
    "rank": 2356,
@@ -66369,7 +66486,8 @@
     {
      "term": "moderne"
     }
-   ]
+   ],
+   "notes": "« Un classique » is a classic, and « du classique » is classical music."
   },
   {
    "id": "lx-direct-noun",
@@ -69058,8 +69176,8 @@
    "level": "A1",
    "term": "féminin",
    "en": [
-    "female",
-    "feminine"
+    "feminine",
+    "female"
    ],
    "pos": "adjectif",
    "rank": 2542,
@@ -69075,6 +69193,10 @@
     "féminine"
    ],
    "examples": [
+    {
+     "fr": "Le mot « table » est féminin.",
+     "en": "The word \"table\" is feminine."
+    },
     {
      "fr": "Le roman a deux personnages féminins.",
      "en": "The novel has two female characters."
@@ -70599,8 +70721,8 @@
    "term": "supprimer",
    "en": [
     "to delete",
-    "to suppress",
-    "to remove, to take out"
+    "to remove, to take out",
+    "to cut (jobs), to abolish, to cancel"
    ],
    "pos": "verbe",
    "rank": 2603,
@@ -70625,7 +70747,8 @@
    ],
    "accept": [
     "to erase",
-    "to get rid of"
+    "to get rid of",
+    "to suppress"
    ]
   },
   {
@@ -75515,7 +75638,7 @@
    "level": "B1",
    "term": "inquiétude",
    "en": [
-    "worry, concern, trepidation"
+    "worry, concern"
    ],
    "pos": "nom",
    "rank": 2797,
@@ -75530,7 +75653,8 @@
     }
    ],
    "accept": [
-    "anxiety"
+    "anxiety",
+    "trepidation"
    ]
   },
   {
@@ -76028,7 +76152,8 @@
    "level": "A2",
    "term": "pirate",
    "en": [
-    "pirate"
+    "pirate",
+    "(pirate informatique) hacker"
    ],
    "pos": "nom",
    "rank": 2815,
@@ -76040,6 +76165,10 @@
     {
      "fr": "Les enfants jouent aux pirates.",
      "en": "The children are playing pirates."
+    },
+    {
+     "fr": "Un pirate informatique a volé nos mots de passe.",
+     "en": "A hacker stole our passwords."
     }
    ]
   },
@@ -86659,7 +86788,8 @@
    "term": "formule",
    "en": [
     "formula",
-    "menu offer, set meal"
+    "menu offer, set meal",
+    "phrase, wording"
    ],
    "pos": "nom",
    "rank": 3234,
@@ -86675,7 +86805,8 @@
    ],
    "accept": [
     "set menu"
-   ]
+   ],
+   "notes": "« Une formule de politesse » is a polite phrase, such as the one that ends a letter."
   },
   {
    "id": "lx-baleine-noun",
@@ -87095,13 +87226,17 @@
    "level": "A2",
    "term": "physique",
    "en": [
-    "(le) looks, build, physique",
-    "(la) physics"
+    "(la) physics",
+    "(le) looks, build, physique"
    ],
    "pos": "nom",
    "rank": 3251,
    "gender": "mf",
    "examples": [
+    {
+     "fr": "J'ai un cours de physique le lundi.",
+     "en": "I have a physics class on Mondays."
+    },
     {
      "fr": "Il attache trop d'importance à son physique.",
      "en": "He cares too much about his looks."
@@ -88234,8 +88369,12 @@
    "rank": 3295,
    "examples": [
     {
+     "fr": "C'est mal de mentir.",
+     "en": "It's wrong to lie."
+    },
+    {
      "fr": "Ce n'est pas mal !",
-     "en": "It's not bad!"
+     "en": "That's not bad!"
     }
    ],
    "synonyms": [
@@ -89782,10 +89921,6 @@
     {
      "fr": "À la fin, les gentils gagnent toujours.",
      "en": "In the end, the goodies always win."
-    },
-    {
-     "fr": "Saint Paul prêchait la nouvelle foi aux gentils.",
-     "en": "Saint Paul preached the new faith to the gentiles."
     }
    ],
    "accept": [
@@ -91205,7 +91340,8 @@
    "term": "dizaine",
    "en": [
     "about ten, ten or so",
-    "ten (in arithmetic)"
+    "ten (in arithmetic)",
+    "(des dizaines de) dozens of"
    ],
    "pos": "nom",
    "rank": 3409,
@@ -94832,7 +94968,8 @@
    ],
    "accept": [
     "barber"
-   ]
+   ],
+   "notes": "« Une coiffeuse » is also a dressing table."
   },
   {
    "id": "lx-amende-noun",
@@ -95787,7 +95924,8 @@
    "level": "B1",
    "term": "essentiel",
    "en": [
-    "essential"
+    "essential",
+    "(l'essentiel) the main thing, the essentials"
    ],
    "pos": "adjectif",
    "rank": 3592,
@@ -96770,7 +96908,8 @@
      "fr": "J'habite au quatrième étage.",
      "en": "I live on the fourth floor."
     }
-   ]
+   ],
+   "notes": "In France, « la quatrième » is the third year of « collège », at about 13."
   },
   {
    "id": "lx-terrifiant-adj",
@@ -97470,7 +97609,8 @@
    "accept": [
     "fishy",
     "sketchy"
-   ]
+   ],
+   "notes": "« Une louche » is a ladle."
   },
   {
    "id": "lx-escorter-verb",
@@ -99258,7 +99398,8 @@
    "level": "B1",
    "term": "écrit",
    "en": [
-    "writing"
+    "writing",
+    "(l'écrit) written exam"
    ],
    "pos": "nom",
    "rank": 3732,
@@ -102998,6 +103139,10 @@
     {
      "fr": "Des dizaines de fans ont encerclé la voiture.",
      "en": "Dozens of fans surrounded the car."
+    },
+    {
+     "fr": "Encerclez la bonne réponse.",
+     "en": "Circle the right answer."
     }
    ]
   },
@@ -109718,7 +109863,8 @@
    "term": "massif",
    "en": [
     "massive, huge",
-    "solid (of gold, of wood)"
+    "solid (of gold, of wood)",
+    "(un massif) mountain range"
    ],
    "pos": "adjectif",
    "rank": 4152,
@@ -113919,7 +114065,8 @@
    ],
    "feminine": [
     "mûre"
-   ]
+   ],
+   "notes": "« Une mûre » is a blackberry."
   },
   {
    "id": "lx-attraction-noun",
@@ -116146,7 +116293,8 @@
    "en": [
     "school report, report card",
     "bulletin",
-    "newsletter"
+    "newsletter",
+    "(bulletin de vote) ballot, ballot paper"
    ],
    "pos": "nom",
    "rank": 4411,
@@ -117228,7 +117376,8 @@
      "fr": "Un pont romain enjambe encore la rivière.",
      "en": "A Roman bridge still spans the river."
     }
-   ]
+   ],
+   "notes": "« Une romaine » is a romaine lettuce (US), or cos (UK)."
   },
   {
    "id": "lx-autel-noun",
@@ -119143,7 +119292,7 @@
    "term": "bilan",
    "en": [
     "assessment, review",
-    "toll",
+    "toll (number of dead and injured)",
     "balance sheet"
    ],
    "pos": "nom",
@@ -123167,12 +123316,12 @@
    "gender": "f",
    "examples": [
     {
-     "fr": "Fais à ta guise.",
-     "en": "Do as you like."
-    },
-    {
      "fr": "J'utilise ce pot en guise de vase.",
      "en": "I use this jar as a vase."
+    },
+    {
+     "fr": "Fais à ta guise.",
+     "en": "Do as you like."
     }
    ],
    "tags": [
@@ -125893,7 +126042,8 @@
      "fr": "C'est la cinquième fois que je t'appelle.",
      "en": "This is the fifth time I've called you."
     }
-   ]
+   ],
+   "notes": "In France, « la cinquième » is the second year of « collège », at about 12."
   },
   {
    "id": "lx-competent-adj",
@@ -127655,7 +127805,7 @@
    "term": "salutation",
    "en": [
     "greeting",
-    "valediction, complimentary close"
+    "closing words (of a letter)"
    ],
    "pos": "nom",
    "rank": 4887,
@@ -127670,7 +127820,9 @@
     }
    ],
    "accept": [
-    "greetings"
+    "greetings",
+    "valediction",
+    "complimentary close"
    ]
   },
   {
@@ -127943,7 +128095,8 @@
    "level": "C1",
    "term": "arrêté",
    "en": [
-    "firm, fixed (of ideas)"
+    "firm, fixed (of ideas)",
+    "(un arrêté) order (by a mayor, a ministry)"
    ],
    "pos": "adjectif",
    "rank": 4899,
@@ -129099,7 +129252,8 @@
      "fr": "Le jardinier coupe les roses.",
      "en": "The gardener is cutting the roses."
     }
-   ]
+   ],
+   "notes": "« Une jardinière » is also a window box or a planter."
   },
   {
    "id": "lx-mauviette-noun",
@@ -130194,7 +130348,8 @@
    "term": "partiel",
    "en": [
     "partial",
-    "(à temps partiel) part-time"
+    "(à temps partiel) part-time",
+    "(France, un partiel) university exam"
    ],
    "pos": "adjectif",
    "rank": 4988,
@@ -133673,7 +133828,8 @@
    "term": "raté",
    "en": [
     "failed, botched",
-    "missed"
+    "missed",
+    "(informal, un raté, une ratée) failure, loser"
    ],
    "pos": "adjectif",
    "rank": 5127,
@@ -134187,7 +134343,8 @@
    "term": "sinistre",
    "en": [
     "sinister, ominous",
-    "gloomy, dismal"
+    "gloomy, dismal",
+    "(un sinistre) disaster, loss (in insurance)"
    ],
    "pos": "adjectif",
    "rank": 5149,
@@ -138380,7 +138537,8 @@
    "level": "B2",
    "term": "souterrain",
    "en": [
-    "underground"
+    "underground",
+    "(un souterrain) underground passage, tunnel"
    ],
    "pos": "adjectif",
    "rank": 5319,
@@ -138831,7 +138989,8 @@
      "en": "It's cold and damp this morning.",
      "region": "qc"
     }
-   ]
+   ],
+   "notes": "« Une crue » is a flood, when a river rises."
   },
   {
    "id": "lx-entreprendre-verb",
@@ -144303,7 +144462,8 @@
      "fr": "Le cheval est rentré dans son box.",
      "en": "The horse went back into its stall."
     }
-   ]
+   ],
+   "notes": "In France, « la box » is the internet router."
   },
   {
    "id": "lx-chargeur-noun",
@@ -146827,8 +146987,8 @@
    "level": "C1",
    "term": "galère",
    "en": [
-    "galley (ship)",
-    "(informal) hassle, nightmare, tough time"
+    "(informal) hassle, nightmare, tough time",
+    "galley (ship)"
    ],
    "pos": "nom",
    "rank": 5663,
@@ -146840,6 +147000,10 @@
     "ordeal"
    ],
    "examples": [
+    {
+     "fr": "C'est la galère pour trouver un appartement ici.",
+     "en": "Finding a flat here is a nightmare."
+    },
     {
      "fr": "Les prisonniers ramaient dans les galères du roi.",
      "en": "The prisoners rowed in the king's galleys."
@@ -148459,7 +148623,8 @@
      "fr": "Mon bureau est au sixième étage.",
      "en": "My office is on the sixth floor."
     }
-   ]
+   ],
+   "notes": "In France, « la sixième » is the first year of « collège », at about 11. The numbers go down as pupils get older, to « la troisième » at 14."
   },
   {
    "id": "lx-trappe-noun",
@@ -165161,6 +165326,10 @@
     "fréquence"
    ],
    "examples": [
+    {
+     "fr": "Cette plateforme propose des films en ligne.",
+     "en": "This platform offers films online."
+    },
     {
      "fr": "On a sauté dans l'eau depuis la plateforme.",
      "en": "We jumped into the water from the platform."
@@ -185547,6 +185716,10 @@
     {
      "fr": "Je préfère cette nuance de vert.",
      "en": "I prefer this shade of green."
+    },
+    {
+     "fr": "Il y a une nuance entre ces deux mots.",
+     "en": "There's a subtle difference between these two words."
     }
    ]
   },
@@ -190392,7 +190565,8 @@
    "level": "A2",
    "term": "oral",
    "en": [
-    "oral"
+    "oral",
+    "(un oral) oral exam"
    ],
    "pos": "adjectif",
    "rank": 7421,
@@ -227384,7 +227558,8 @@
    "term": "belle",
    "en": [
     "beauty, beautiful woman",
-    "decider, deciding game"
+    "decider, deciding game",
+    "(informal, ma belle) sweetheart, dear"
    ],
    "pos": "nom",
    "rank": 8952,
@@ -227393,6 +227568,10 @@
     "fréquence"
    ],
    "examples": [
+    {
+     "fr": "La belle attendait son prince au balcon.",
+     "en": "The beautiful woman was waiting for her prince on the balcony."
+    },
     {
      "fr": "On fait la belle après le café ?",
      "en": "Shall we play the decider after coffee?"
@@ -227626,7 +227805,7 @@
    "examples": [
     {
      "fr": "Ma demi-sœur a dix ans de plus que moi.",
-     "en": "My half sister is ten years older than me."
+     "en": "My half-sister is ten years older than me."
     }
    ],
    "accept": [
@@ -344684,7 +344863,8 @@
      "fr": "Il porte un chapeau tyrolien.",
      "en": "He's wearing a Tyrolean hat."
     }
-   ]
+   ],
+   "notes": "« Une tyrolienne » is a zip line."
   },
   {
    "id": "lx-appoint-noun",
@@ -363893,8 +364073,8 @@
    ],
    "examples": [
     {
-     "fr": "Le chanvre donne une toile bise.",
-     "en": "Hemp makes a greyish-brown cloth."
+     "fr": "Le boulanger vend aussi du pain bis.",
+     "en": "The baker sells brown bread too."
     }
    ],
    "feminine": [
@@ -370034,7 +370214,8 @@
    ],
    "feminine": [
     "souffleuse"
-   ]
+   ],
+   "notes": "In Québec, « une souffleuse » is a snow blower."
   },
   {
    "id": "lx-sphincter-noun",
@@ -370349,7 +370530,8 @@
      "fr": "Elle a répondu avec un sourire contraint.",
      "en": "She answered with a forced smile."
     }
-   ]
+   ],
+   "notes": "« Une contrainte » is a constraint."
   },
   {
    "id": "lx-decoupe-noun",
@@ -399995,6 +400177,10 @@
    ],
    "register": "familier",
    "examples": [
+    {
+     "fr": "Elle est bien lunée aujourd'hui.",
+     "en": "She's in a good mood today."
+    },
     {
      "fr": "Le patron est mal luné ce matin.",
      "en": "The boss is in a bad mood this morning."

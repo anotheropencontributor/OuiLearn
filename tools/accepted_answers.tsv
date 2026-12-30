@@ -7558,6 +7558,7 @@ lx-dope-noun	narcotic
 lx-dormir-verb	to be asleep
 lx-dortoir-noun	dorm
 lx-dossier-noun	record
+lx-double-adj	duplicate
 lx-doubler-verb	to double-cross
 lx-doubler-verb	to duplicate
 lx-doublure-noun	body double
@@ -7891,7 +7892,6 @@ lx-entierement-adv	completely
 lx-entierement-adv	fully
 lx-entierement-adv	wholly
 lx-entortiller-verb	to twist around
-lx-entourer-verb	to circle
 lx-entracte-noun	break
 lx-entrainement-noun	coaching
 lx-entrainement-noun	practice
@@ -8085,6 +8085,10 @@ lx-evertuer-verb	to strive
 lx-evidemment-adv	clearly
 lx-evidemment-adv	naturally
 lx-evier-noun	kitchen sink
+lx-eviter-verb	to dodge
+lx-eviter-verb	to shun
+lx-eviter-verb	to bypass
+lx-eviter-verb	to avert
 lx-evoluer-verb	to move
 lx-exact-adj	accurate
 lx-exactitude-noun	exactitude
@@ -8251,7 +8255,6 @@ lx-fesser-verb	to whack
 lx-festivite-noun	festivity
 lx-festivite-noun	merrymaking
 lx-fete-noun	festival
-lx-fete-noun	holiday
 lx-feter-verb	to party
 lx-fetiche-noun	amulet
 lx-feu-noun	stoplight
@@ -8920,6 +8923,7 @@ lx-inquiet-adj	concerned
 lx-inquiet-adj	uneasy
 lx-inquietant-adj	troubling
 lx-inquietude-noun	anxiety
+lx-inquietude-noun	trepidation
 lx-inquisiteur-adj	probing
 lx-insalubre-adj	insalubrious
 lx-insatisfait-adj	unhappy
@@ -9664,7 +9668,7 @@ lx-nouveaute-noun	innovation
 lx-nouveaute-noun	new item
 lx-nouveaute-noun	new product
 lx-nouveaute-noun	something new
-lx-nouvelle-noun	piece of news
+lx-nouvelle-noun	piece of information
 lx-noyau-noun	pit
 lx-nuage-noun	clouds
 lx-nuance-noun	dynamics
@@ -10042,6 +10046,7 @@ lx-piteux-adj	piteous
 lx-pivot-noun	lynchpin
 lx-placard-noun	cabinet
 lx-place-noun	town square
+lx-place-noun	ticket
 lx-placer-verb	to put
 lx-plaidoirie-noun	oral argument
 lx-plaie-noun	wound
@@ -11013,6 +11018,8 @@ lx-salon-noun	sitting room
 lx-salon-noun	trade show
 lx-saluer-verb	to say hello
 lx-salutation-noun	greetings
+lx-salutation-noun	valediction
+lx-salutation-noun	complimentary close
 lx-sanctionner-verb	to ratify
 lx-sang-froid-noun	calm
 lx-sang-froid-noun	calmness
@@ -11342,6 +11349,7 @@ lx-supposer-verb	to reckon
 lx-supposer-verb	to surmise
 lx-supprimer-verb	to erase
 lx-supprimer-verb	to get rid of
+lx-supprimer-verb	to suppress
 lx-sur-le-champ-adv	at once
 lx-sur-le-champ-adv	right now
 lx-surcharge-noun	overloading

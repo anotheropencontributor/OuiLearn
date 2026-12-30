@@ -30,6 +30,12 @@ Your progress stays as it is.
 
 - About 300 cards have clearer English for learners on both sides of the Atlantic. A British word now has the American one beside it, and the other way round, such as "hypermarket (UK), supercentre (US)". A short note explains words that could mean something else, such as "triangle (US, geometry tool)".
 - Many example sentences now use English that is common in both. The answers you could type before still count.
+- Many everyday words have the meanings they lacked, such as « les nouvelles » for the news, « le journal » for the news on TV, « ma puce » for sweetie, and « mon grand, ma grande » said to a child.
+- Short notes explain what a word is in another setting, such as « en sixième » at a French school, « une tarte maison » on a menu, or « avoir de la température ».
+- Added 11 cards: « bon » to start a sentence, « calculatrice », « une mûre », « un commercial », « la box », « terminale », « une contrainte », « une louche », « l'héroïne », and « une souffleuse » and « une lime » in Québec.
+- More pairs that look alike are told apart, such as « un bon » and « une bonne », « un moyen » and « une moyenne », and « attendre » and « s'attendre à ».
+- More words from class instructions have an example of that use, such as « Entourez la bonne réponse » and « Reliez chaque mot à son image ».
+- Tapping « baskets » in a text opens the shoes. It used to open basketball.
 
 ## 2.2.0 (versionCode 32)
 

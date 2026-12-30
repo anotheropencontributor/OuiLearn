@@ -100,20 +100,20 @@ poser	verbe	to put down; to ask (a question); to pose
 chef	nom	boss, head; chef
 génial	adjectif	(informal) great, brilliant; ingenious
 agir	verbe	to act; (il s'agit de) it's about
-nouveau	nom	newcomer
+nouveau	nom	newcomer, new person; new boy, new girl
 amener	verbe	to bring (someone)
 feu	nom	fire; traffic light; light (for a cigarette)
 monter	verbe	to go up, to climb; to get in (a vehicle); to set up
 plan	nom	plan; map; shot (film)
 parent	nom	parent; relative
 valoir	verbe	to be worth
-fête	nom	party, celebration; (Québec) birthday; name day
+fête	nom	party, celebration; (Québec) birthday; name day; (les fêtes) Christmas and New Year, the holidays (US)
 marier	verbe	to marry (off); (se marier) to get married; (Québec, informal) to marry (someone)
 capitaine	nom	captain
 tourner	verbe	to turn; to film
 apporter	verbe	to bring (something)
 merde	nom	shit
-lieu	nom	place
+lieu	nom	place; (les lieux) premises, scene (of a crime)
 pied	nom	foot
 pays	nom	country; region
 coucher	verbe	to put to bed; (se coucher) to go to bed; (coucher avec) to sleep with
@@ -133,8 +133,8 @@ après	adverbe	afterwards, after, then
 chemin	nom	path, way
 faux	adjectif	false; fake; wrong
 couper	verbe	to cut
-petit	nom	little one, kid
-premier	nom	first (one); (le premier) the first (of the month)
+petit	nom	little one, kid; (mon petit, ma petite) my dear (said to a child); (les petits) young (of an animal)
+premier	nom	first (one); (le premier) the first (of the month); (la première) premiere, opening night; (la première) first gear
 balle	nom	ball (small, for tennis, golf); bullet; (France, informal) euro, franc (cent balles)
 sac	nom	bag
 simple	adjectif	simple; (un aller simple) single (UK), one-way; (before the noun) mere, just
@@ -177,8 +177,8 @@ bordel	nom	mess; brothel
 virer	verbe	(informal) to fire (someone); to transfer (money); to turn
 blanc	adjectif	white; blank
 être	nom	being
-journal	nom	newspaper; diary
-vieux	nom	old man, old person; (les vieux) old people; (informal, les vieux) parents
+journal	nom	newspaper; news (on TV, on the radio); diary
+vieux	nom	old man, old person; (les vieux) old people; (informal, les vieux) parents; (informal, mon vieux) mate (UK), buddy (US)
 prévoir	verbe	to plan; to foresee
 dégager	verbe	to clear; to free; to give off; (informal) to clear off, to get lost
 retirer	verbe	to take off, to remove; to withdraw
@@ -199,7 +199,7 @@ ordi	nom	computer
 bouffer	verbe	to eat; to eat up, to take up (time, space)
 grève	nom	strike (by workers); shore, bank (of a river)
 chômage	nom	unemployment
-bilan	nom	assessment, review; toll; balance sheet
+bilan	nom	assessment, review; toll (number of dead and injured); balance sheet
 # 0.3.0 review: first meanings a learner needs, and the œ words
 truc	nom	thing, thingy; trick, knack; what's-his-name (for a person)
 prix	nom	price; prize, award
@@ -227,7 +227,7 @@ travers	nom	quirk, failing; width, breadth (de travers: crooked, wrong)
 disparaître	verbe	to disappear
 réunion	nom	meeting; reunion, gathering; union, bringing together
 test	nom	test; trial, tryout
-amour	nom	love; (faire l'amour) to make love
+amour	nom	love; (faire l'amour) to make love; (mon amour) my love, darling
 amoureux	adjectif	in love; loving, amorous
 ravir	verbe	to delight; to snatch, to carry off
 patient	nom	patient
@@ -287,7 +287,7 @@ crotte	nom	dropping, dog mess, poo
 pervers	adjectif	perverse, perverted
 minou	nom	kitty, pussycat; darling; (Québec, informal) dust bunny
 téton	nom	nipple
-raté	adjectif	failed, botched; missed
+raté	adjectif	failed, botched; missed; (informal, un raté, une ratée) failure, loser
 rater	verbe	to miss (a bus, a chance); to fail, to mess up
 défoncé	adjectif	smashed in, wrecked; (informal) stoned, high (on drugs)
 étalon	nom	stallion; standard, benchmark
@@ -361,7 +361,7 @@ collège	nom	(France) secondary school (UK), middle school (US, ages 11 to 15); 
 maîtresse	nom	(primary-school) teacher; mistress
 gomme	nom	(France) rubber (UK), eraser (US); (Québec) gum, chewing gum
 redoubler	verbe	to repeat a year (at school); to redouble, to increase
-physique	nom	(le) looks, build, physique; (la) physics
+physique	nom	(la) physics; (le) looks, build, physique
 régime	nom	diet; regime, system of government; bunch (of bananas)
 gâteau	nom	cake
 baguette	nom	baguette, French stick; stick, wand; chopstick
@@ -389,7 +389,7 @@ présentation	nom	presentation; introduction
 annonce	nom	announcement; advertisement, ad
 délai	nom	time limit, deadline; extra time, extension; waiting time
 prime	nom	bonus (in pay); premium (insurance); reward
-bulletin	nom	school report, report card; bulletin; newsletter
+bulletin	nom	school report, report card; bulletin; newsletter; (bulletin de vote) ballot, ballot paper
 inscrire	verbe	to enrol, to register; (s'inscrire) to sign up, to enrol; to write down
 hôtesse	nom	hostess; flight attendant (hôtesse de l'air)
 bio	adjectif	organic
@@ -469,7 +469,7 @@ cher	adjectif	expensive, costly; dear, beloved
 contravention	nom	fine, parking ticket
 démarche	nom	step, procedure (paperwork); approach; gait, walk
 vol	nom	flight; theft, robbery
-peine	nom	sentence, punishment; sorrow, grief; effort, trouble (à peine: hardly)
+peine	nom	sorrow, grief; sentence, punishment; effort, trouble (à peine: hardly)
 portable	adjectif	portable; (France, un portable) mobile phone (UK), cell phone (US); (un portable) laptop
 souris	nom	mouse (animal or computer)
 réchauffement	nom	warming (le réchauffement climatique: global warming); reheating
@@ -529,7 +529,7 @@ convenir	verbe	to suit; (convenir de) to agree
 assister	verbe	(assister à) to attend; to assist
 ordonner	verbe	to order, to command; to arrange
 plaindre	verbe	to pity, to feel sorry for; (se plaindre) to complain
-reposer	verbe	(se reposer) to rest; to put back down
+reposer	verbe	(se reposer) to rest; to put back down; (reposer sur) to rest on, to be based on
 réfléchir	verbe	to think (about), to reflect (réfléchir à)
 remarquer	verbe	to notice
 ignorer	verbe	not to know, to be unaware of; to ignore
@@ -565,7 +565,7 @@ vexer	verbe	to offend, to upset
 songer	verbe	to think (about), to consider (songer à)
 éprouver	verbe	to feel, to experience; to test
 marrer	verbe	to have a laugh
-saluer	verbe	to greet, to say hello to
+saluer	verbe	to greet, to say hello to; to wave to, to salute, to bow to
 parer	verbe	to ward off, to parry; to adorn
 salade	nom	salad; lettuce; (informal, des salades) nonsense, tall stories
 pompier	nom	fireman, firefighter
@@ -583,7 +583,7 @@ chemise	nom	shirt; folder (for papers)
 bière	nom	beer
 lait	nom	milk
 rose	adjectif	pink
-rouge	adjectif	red; left-wing
+rouge	adjectif	red; left-wing; (du rouge) red wine
 manteau	nom	coat
 valise	nom	suitcase, case; (Québec, informal) boot (UK), trunk (US, of a car)
 robe	nom	dress; robe, gown
@@ -785,11 +785,11 @@ bigot	nom	excessively devout person, religious zealot
 renoi	nom	Black person
 autochtone	nom	Indigenous person (in Canada: First Nations, Inuit, Métis); local, native (of a place); (as an adjective) Indigenous; (as an adjective) native, indigenous (to a place)
 grognasse	nom	(insult) cow, old bag (woman)
-riche	adjectif	rich, wealthy; rich (food, in vitamins)
+riche	adjectif	rich, wealthy; rich (food, in vitamins); (un riche, une riche) rich person
 anglais	nom	English (language); (as an adjective) English
 français	adjectif	French; (le français) French (language)
 russe	adjectif	Russian; (le russe) Russian (language)
-célibataire	adjectif	single, unmarried
+célibataire	adjectif	single, unmarried; (un célibataire, une célibataire) single person
 blessé	adjectif	injured, wounded; (un blessé) injured person, casualty
 italien	adjectif	Italian; (l'italien) Italian (language)
 japonais	adjectif	Japanese; (le japonais) Japanese (language)
@@ -871,7 +871,7 @@ syndicaliste	nom	trade unionist
 humaniste	nom	humanist
 burlesque	adjectif	burlesque, ludicrous, farcical
 jeune	adjectif	young; (un jeune, une jeune) young person
-pauvre	adjectif	poor; (before the noun) poor, pitiable
+pauvre	adjectif	poor; (before the noun) poor, pitiable; (un pauvre, une pauvre) poor person
 coupable	adjectif	guilty, culpable, responsible; (un coupable) culprit
 voisin	nom	neighbour; (as an adjective) neighbouring, next-door, similar
 invité	nom	guest; (as an adjective) invited
@@ -883,7 +883,7 @@ imbécile	nom	idiot, imbecile; (as an adjective) stupid, idiotic
 abruti	nom	moron, idiot, fool; (as an adjective) stupid
 terroriste	nom	terrorist
 scientifique	nom	scientist; (as an adjective) scientific
-lâche	adjectif	cowardly, low; loose, slack; lazy; (un lâche) coward
+lâche	adjectif	cowardly, low; loose, slack; (informal) lazy; (un lâche) coward
 géant	adjectif	giant, huge
 saint	nom	saint; (as an adjective) saintly, holy
 jaune	adjectif	yellow
@@ -967,7 +967,7 @@ aveugle	adjectif	blind; blind, unquestioning (of trust or love); (as a noun) bli
 calme	adjectif	calm; quiet, peaceful; (le calme) calm, quiet, peace
 liquide	nom	liquid; cash
 classique	adjectif	classic; classical
-essentiel	adjectif	essential
+essentiel	adjectif	essential; (l'essentiel) the main thing, the essentials
 restant	nom	rest, remainder
 préliminaire	adjectif	preliminary
 stimulant	adjectif	stimulating
@@ -985,7 +985,7 @@ gothique	adjectif	Gothic
 cosmétique	nom	cosmetic, beauty product
 précurseur	nom	precursor, forerunner; (signe précurseur) warning sign
 entier	adjectif	whole, entire
-double	adjectif	double; twofold; duplicate
+double	adjectif	double; twofold; (le double) twice as much; (un double) copy, spare
 kaki	nom	persimmon; khaki
 turquoise	nom	turquoise
 pourpre	adjectif	crimson, purple-red
@@ -1019,7 +1019,7 @@ cinéma	nom	cinema (UK), movie theater (US); film-making
 pharmacie	nom	pharmacy, chemist's (UK)
 bleu	nom	blue; bruise; blue cheese; (France, informal) rookie, new recruit
 liberté	nom	liberty, freedom
-information	nom	information, piece of information; news
+information	nom	information, piece of information; (les informations) news
 bonheur	nom	happiness; good fortune, luck
 humeur	nom	mood; temper
 champ	nom	field; scope, range
@@ -1034,7 +1034,7 @@ rat	nom	rat
 cri	nom	cry, shout, scream
 singe	nom	monkey; ape
 bague	nom	ring (for the finger)
-titre	nom	title; headline; (à titre de) as, by way of
+titre	nom	title; headline; (à titre de) as, by way of; (titre de transport) ticket
 étude	nom	study; (les études) studies, education
 tester	verbe	to test, to try out
 style	nom	style
@@ -1632,7 +1632,7 @@ avion	nom	plane, aeroplane
 gare	nom	station, train station, railway station
 jean	nom	jeans, pair of jeans; denim
 commencer	verbe	to begin, to start
-maison	nom	house; home
+maison	nom	house; home; (after a noun) home-made
 cuisine	nom	kitchen; cooking, cuisine
 dîner	verbe	(France) to have dinner, to dine; (Québec) to have lunch
 vite	adverbe	quickly, fast
@@ -1856,7 +1856,7 @@ cerf	nom	deer, stag
 largement	adverbe	widely; easily, amply; by far
 discrètement	adverbe	discreetly, quietly
 passionner	verbe	to fascinate, to grip; (se passionner pour) to have a passion for
-partiel	adjectif	partial; (à temps partiel) part-time
+partiel	adjectif	partial; (à temps partiel) part-time; (France, un partiel) university exam
 infraction	nom	offence, breach
 magnétique	adjectif	magnetic
 éthique	nom	ethics
@@ -1889,7 +1889,7 @@ licenciement	nom	dismissal, redundancy, layoff, sacking
 peluche	nom	soft toy, cuddly toy, stuffed animal; plush; fluff
 bénéficier	verbe	(bénéficier de) to enjoy, to benefit from, to get; (bénéficier à) to benefit
 chorale	nom	choir
-sinistre	adjectif	sinister, ominous; gloomy, dismal
+sinistre	adjectif	sinister, ominous; gloomy, dismal; (un sinistre) disaster, loss (in insurance)
 ravisseur	nom	kidnapper, abductor
 bridge	nom	bridge (card game); bridge (dental)
 superbe	nom	pride, arrogance, haughtiness
@@ -3381,7 +3381,7 @@ exigence	nom	demand, requirement; high standards
 délibérément	adverbe	deliberately, on purpose
 rendormir	verbe	to put back to sleep; (se rendormir) to go back to sleep
 adoptif	adjectif	adoptive, adopted
-galère	nom	galley (ship); (informal) hassle, nightmare, tough time
+galère	nom	(informal) hassle, nightmare, tough time; galley (ship)
 érection	nom	erection; putting up, building (of a monument)
 reconduire	verbe	to see out, to take back (home, to the door); to renew, to extend (a contract, a measure)
 survoler	verbe	to fly over; to skim through; to dominate (a competition)
@@ -4137,7 +4137,7 @@ courtisan	nom	courtier; flatterer
 plaidoirie	nom	speech for the defence, closing argument, pleading
 délicatesse	nom	delicacy, gentleness; tact, thoughtfulness
 mixer	verbe	to mix (sound, music); to blend, to liquidise
-belle	nom	beauty, beautiful woman; decider, deciding game
+belle	nom	beauty, beautiful woman; decider, deciding game; (informal, ma belle) sweetheart, dear
 pressentir	verbe	to sense, to have a feeling of; to sound out, to approach (for a post)
 accaparer	verbe	to monopolise, to hog; to take up (all one's time, attention)
 antre	nom	den, lair
@@ -8291,8 +8291,8 @@ levure	nom	yeast; (levure chimique) baking powder
 fréquent	adjectif	frequent, common
 satisfait	adjectif	satisfied, pleased
 animateur	nom	presenter, host; activity leader, group leader
-bon	nom	voucher, coupon; form, slip
-grand	nom	grown-up; big kid
+bon	nom	voucher, coupon; form, slip; (les bons) good people, the good guys
+grand	nom	grown-up; big kid; (mon grand, ma grande) my dear (said to a child)
 mieux	nom	the best; improvement
 commandant	nom	commander, captain; major (rank)
 violer	verbe	to rape; to violate, to break (a law, a rule)
@@ -8492,7 +8492,7 @@ restaurer	verbe	to restore; (se restaurer) to have something to eat
 expirer	verbe	to breathe out; to expire, to run out; to die
 angoisse	nom	anxiety, anguish
 infiniment	adverbe	infinitely, immensely
-massif	adjectif	massive, huge; solid (of gold, of wood)
+massif	adjectif	massive, huge; solid (of gold, of wood); (un massif) mountain range
 roulant	adjectif	on wheels; (fauteuil roulant) wheelchair; (escalier roulant) escalator
 bluffer	verbe	to bluff; (informal) to amaze, to impress
 tremblement	nom	trembling, shaking; (tremblement de terre) earthquake
@@ -8681,7 +8681,7 @@ nécessaire	nom	(le nécessaire) what is necessary, the necessary; kit
 grillé	adjectif	grilled, toasted; (informal) found out, blown
 piller	verbe	to loot, to plunder
 lignée	nom	lineage, line
-arrêté	adjectif	firm, fixed (of ideas)
+arrêté	adjectif	firm, fixed (of ideas); (un arrêté) order (by a mayor, a ministry)
 faucon	nom	falcon; hawk (in politics)
 freiner	verbe	to brake; to slow down, to curb
 distribution	nom	distribution; delivery; cast (of a film)
@@ -8872,7 +8872,7 @@ fin	nom	end, finish; aim, purpose
 promettre	verbe	to promise; to be promising
 numéro	nom	number; phone number; issue (of a magazine)
 ordre	nom	order, command; order, tidiness; order (sequence)
-attention	nom	attention; care, caution
+attention	nom	attention; care, caution; (attention !) look out!, careful!
 permettre	verbe	to allow, to permit, to enable; (se permettre) to take the liberty of, to afford
 erreur	nom	mistake, error
 soirée	nom	evening; party
@@ -9065,7 +9065,7 @@ opéra	nom	opera; opera house
 ruine	nom	ruin; (en ruine) in ruins
 suggestion	nom	suggestion
 perle	nom	pearl; bead; gem, treasure (excellent person)
-dizaine	nom	about ten, ten or so; ten (in arithmetic)
+dizaine	nom	about ten, ten or so; ten (in arithmetic); (des dizaines de) dozens of
 mineur	adjectif	minor; underage
 intuition	nom	intuition, hunch
 tordu	adjectif	bent, crooked; twisted, warped
@@ -9550,7 +9550,7 @@ dégénérer	verbe	to degenerate; to get out of hand, to take a turn for the wor
 berner	verbe	to trick, to fool, to take in
 ranimer	verbe	to revive, to bring round; to rekindle (a fire, a feeling); to rally (troops)
 douter	verbe	to doubt (douter de); (se douter) to suspect, to have an inkling
-demander	verbe	to ask, to ask for; (se demander) to wonder; to request
+demander	verbe	to ask, to ask for; (se demander) to wonder; to request; to take (time, work), to require
 apercevoir	verbe	to see, to glimpse, to catch sight of, to notice; (s'apercevoir) to realise, to become aware (of)
 perdre	verbe	to lose (be unable to find); to lose (not win); (se perdre) to get lost
 rappeler	verbe	to call back, to call again; to remind; (se rappeler) to recall, to remember
@@ -9571,7 +9571,7 @@ louer	verbe	to rent, to hire, to lease; to praise, to commend
 sembler	verbe	to seem, to appear, to look
 cage	nom	cage; goal (in football, hockey)
 éclater	verbe	to burst, to shatter, to explode; to ring out (of a shot, of applause); to break out (of a war, a storm); (informal, s'éclater) to have a great time
-puce	nom	flea; chip (electronics), silicon chip; bullet point
+puce	nom	flea; chip (electronics), silicon chip; bullet point; (ma puce) sweetie, darling
 patiner	verbe	to ice-skate; to spin (of wheels)
 tiède	adjectif	tepid, lukewarm; warm, mild
 faute	nom	error, mistake; fault, blame; wrongdoing, misdemeanour
@@ -11684,7 +11684,7 @@ puis	adverbe	then, after, next
 vivant	adjectif	alive, living
 ailleurs	adverbe	elsewhere, somewhere else
 sympa	adjectif	nice, likeable; appealing, attractive
-éviter	verbe	to avoid, to dodge, to shun, to bypass, to avert
+éviter	verbe	to avoid; to prevent (something bad)
 absolument	adverbe	absolutely, totally, completely; at all costs
 colère	nom	anger, rage, wrath
 armée	nom	army, armed forces
@@ -11727,7 +11727,7 @@ malheureux	adjectif	unhappy, miserable, poor; insignificant, trifling
 renfort	nom	reinforcement, backup, help
 réserve	nom	reservation; reserve, stock; stockroom
 poignarder	verbe	to stab, to knife
-âgé	adjectif	old, elderly
+âgé	adjectif	old, elderly; (âgé de) aged
 étonnant	adjectif	amazing, surprising, astonishing
 familial	adjectif	family, familial
 juste	nom	righteous person
@@ -11738,7 +11738,7 @@ instinct	nom	instinct, gut feeling
 suffisamment	adverbe	sufficiently, enough
 agresser	verbe	to assault, to attack
 injuste	adjectif	unjust, unfair
-consulter	verbe	to consult, to refer to
+consulter	verbe	to consult, to refer to; to see (a doctor)
 panneau	nom	sign, signpost; panel
 inclure	verbe	to include, to feature; to enclose (attach document, file)
 merveille	nom	wonder, marvel
@@ -11965,7 +11965,7 @@ bâillon	nom	gag (over the mouth)
 cacheter	verbe	to seal (an envelope)
 étole	nom	stole (shawl)
 coffre-fort	nom	safe (for valuables)
-commande	nom	order (for goods, in a restaurant)
+commande	nom	order (for goods, in a restaurant); (les commandes) controls
 pourboire	nom	tip (money for service)
 mets	nom	dish (of food)
 crack	nom	champion, ace, expert; crack (drug)
@@ -11999,3 +11999,22 @@ colline	nom	hill
 raclée	nom	beating, thrashing, hiding; drubbing, heavy defeat
 bricoler	verbe	to do DIY, to do odd jobs around the house; to tinker
 popotin	nom	bum (UK, Canada), butt (US)
+comment	adverbe	how; (comment ?) sorry?, pardon?
+nouvelle	nom	piece of news, news; (les nouvelles) the news; (des nouvelles de) news of (someone); short story, novella
+fil	nom	yarn, thread, wire; (fil d'actualité) feed (on social media); grain (of wood etc.); edge (of blade, razor etc.)
+souterrain	adjectif	underground; (un souterrain) underground passage, tunnel
+écrit	nom	writing; (l'écrit) written exam
+oral	adjectif	oral; (un oral) oral exam
+attendre	verbe	to wait for, to await; to expect (a guest, a call, a baby)
+supprimer	verbe	to delete; to remove, to take out; to cut (jobs), to abolish, to cancel
+pirate	nom	pirate; (pirate informatique) hacker
+commettre	verbe	to commit (a crime); to make (a mistake)
+limite	nom	limit; boundary, edge
+visite	nom	visit; tour (of a museum, a town)
+figure	nom	face; figure, shape (in geometry)
+formule	nom	formula; menu offer, set meal; phrase, wording
+salutation	nom	greeting; closing words (of a letter)
+inquiétude	nom	worry, concern
+féminin	adjectif	feminine; female
+entourer	verbe	to surround; to circle (a word, an answer)
+production	nom	production; (production écrite) writing task

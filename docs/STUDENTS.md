@@ -33,7 +33,7 @@ On Android, you can also share the message to OuiLearn from the app it came in. 
 
 If the app can't read the message, copy it again from the first line to the last. If it still doesn't work, update OuiLearn, or tell your teacher what the app says. You need version 2.0.0 or later.
 
-If it says that steps are left out, your version doesn't have them yet. Update OuiLearn, then paste the message again, since the missing steps don't come by themselves. Small words and texts about culture need version 2.3.0 or later. **About OuiLearn**, in Settings, shows which one you have.
+If it says that steps are left out, your version doesn't have them yet. Update OuiLearn, then paste the message again, since the missing steps don't come by themselves. Small words, Which tense?, and texts about culture need version 2.3.0 or later. **About OuiLearn**, in Settings, shows which one you have.
 
 If your teacher sends a routine again with the same name, the new one takes the place of the old one. Choose **Keep both** if you want the old one as well.
 

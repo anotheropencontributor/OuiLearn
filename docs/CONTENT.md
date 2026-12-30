@@ -17,6 +17,7 @@ To report a mistake without fixing it yourself, see [Card corrections](../CONTRI
 | Where a card comes among new ones | `tools/card_order/` | [Order of new cards](#order-of-new-cards) |
 | A sentence under the word on the front of a card | `tools/card_fronts.tsv` | [Format](#format) |
 | A question of Small words | `tools/small_words.tsv`, `tools/small_words_reasons.tsv`, `tools/small_words_picked.tsv` | [small_words.json](#small_wordsjson) |
+| A story of Which tense?, or a tense on Compare the tenses | `tools/which_tense/` | [which_tense.json](#which_tensejson) |
 | What a tap on a word opens | `tools/forms_kept.tsv`, `tools/build_forms.py`, `TapExceptions.kt` | [forms.json](#formsjson) |
 
 A card's `id` tells which file it is in, and a report from the app gives that `id`:
@@ -494,7 +495,7 @@ Common mistakes for English speakers, written by hand. Each mistake has:
 - a `category`, one of the `categories` at the top of the file: calques (*said the English way*), verbs and their prepositions, false friends, grammar traps, and words that sound alike (*a* or *à*, *ces* or *ses*, *conjecture* or *conjoncture*)
 - some `examples`, each with `wrong`, `right`, and `en`. An example the summary doesn't fit also has a `note`, which its sentence card shows instead.
 - at least two `drills`. A drill with `choices` is multiple choice. Without them it is typed, and `accept` lists other correct answers. `why` is required. It is shown after every answer and should say why the answer is right and, for multiple choice, why the other choices are wrong.
-- an optional `practice` (`tenses`, as `VerbTense` names, `gender`, `small_words`, and `topics`), which adds a **Practise it** row that opens Conjugation in those tenses, Le or la, Small words (`small_words`), or the words of a topic, as for lessons below. The page of a topic named there leads to the mistake.
+- an optional `practice` (`tenses`, as `VerbTense` names, `gender`, `small_words`, `which_tense`, and `topics`), which adds a **Practise it** row that opens Conjugation in those tenses, Le or la, Small words (`small_words`), Which tense? (`which_tense`), or the words of a topic, as for lessons below. The page of a topic named there leads to the mistake.
 - `words`, the IDs of the cards it is about, and `grammarWords`, the grammar words it is about by their terms. The pages of those words lead to the mistake.
 - `"verbatim": true` if its examples must not be re-spaced for the learner's region (the punctuation lesson)
 
@@ -534,6 +535,38 @@ Built by `build_small_words.py` from three tables. `tools/small_words.tsv` has t
 
 The script stops at a line that breaks one of these it can see: an answer that isn't among the choices, a sentence that is there twice, a reason without a text, a wrong word without a note, a note that no question shows, or a group that no lesson and no common mistake leads to. The questions on countries aren't in the table. They come from `tools/countries.tsv`, through `places.json`.
 
+### which_tense.json
+
+Built by `build_which_tense.py` from the files in `tools/which_tense/`. The stories are in one file for each level, `a1.txt` to `c2.txt`. A story starts with `@` and its ID (`si-b1-04`: the group, the level, and a number), then has the French on one line and the English on the next, after `=`. A gap holds the verb, its forms, the reason, and, if the story has one, the word that points to the tense:
+
+```
+{Je traverser | =imp Je traversais | ~pc J’ai traversé | -pres Je traverse | ongoing_when | quand}
+```
+
+- `=` is the usual form, which the story keeps for the gaps after it. `~` is a form that is right too, and `-` a wrong one.
+- A tense can carry a name of its own (`~imp:narr`), for a line that the plain tense doesn't have.
+- A story that starts with `@@` has no gap. It has two or three sentences that are all right, each with its tense and what it means in English and in French, and the question gives one of the meanings.
+
+Four tables have the lines a learner reads. The script finds the most exact one for each form and writes it beside the gap:
+
+| File | What a line says |
+| --- | --- |
+| `reasons.tsv` | why the usual tense fits, by the name in the gap |
+| `meanings.tsv` | what a tense that is right too would mean there |
+| `picked.tsv` | what a wrong tense would say |
+| `cues.tsv` | which tenses a hint word usually goes with |
+
+- Every tense that careful French allows in the gap is marked `~`, with a line on how the meaning changes. A form that some speakers would accept is no wrong choice: leave it out.
+- The story has to settle the tense, in the French or in what happens. The English helps only at the end.
+- A form agrees with its subject and with an object before it. `WhichTenseTest` checks each one against `FrenchConjugator`.
+- A verb that starts with « je » has it in the gap, since the form can make it « j’ ».
+- The hint is a word that stands in the story. It is shown after the answer and never before.
+- Tenses keep their French names in both languages.
+
+`compare_story.txt` is the story of **Compare the tenses**, with each verb between asterisks. `compare.tsv` has its tenses: the part of the page, the tense, a dot or a line on the line of time, an example, what it says, and the words it often goes with.
+
+The script stops at a gap without a usual answer or a wrong one, a form that is there twice, a reason or a line that is missing or never used, a hint that isn't in the story, and a group that no lesson and no common mistake leads to.
+
 ### lessons.json
 
 Built by `build_lessons.py` from the Python files in `tools/lessons/`, using the helpers in `tools/lessons/model.py`. The lessons on situations and expressions are in `a1.py` to `c2.py`, and most of those that take one grammar point are in `grammar.py`. The level and the place of every lesson come from `COURSE` in `tools/lessons/order.py`, not from the file it is in. Edit the Python files, not the JSON. Each lesson has:
@@ -562,6 +595,7 @@ The app shows multiple-choice answers in a shuffled order, different on each try
 - `GENDER` opens a round of Le or la, for a lesson whose words follow the noun's gender.
 - `PHRASES` names expression, construction, and linking-word cards by their exact term in `core.json`. The build sorts them by trainer, and that trainer asks them first. A trainer needs at least three (`MIN_PHRASES`), or the build fails.
 - `SMALL_WORDS` opens Small words on a group (`y-en`), or on the part of it that the lesson teaches: some of its answers (`qui-que/qui/que/où`) or some of its reasons (`order/command`).
+- `WHICH_TENSE` opens Which tense? on one or more groups (`imparfait-passe-compose`).
 - `TOPICS` names topics whose words go with the lesson.
 
 `TEACHES` lists the words from `grammar.json` that a lesson is about, so a grammar word's page can list **Lessons that teach it** before the lessons and texts that only use it. Link a phrase card or a grammar word only where the lesson teaches it or practises the same point.

@@ -46,7 +46,7 @@ OuiLearn is a free app for English speakers learning French, from beginner to ad
 | Page | What is there |
 | --- | --- |
 | Today | The cards to review, the student's routine, and practice |
-| Learn | Practice for verbs, small words, genders, listening, and expressions, 150+ short lessons, and 150+ texts to read |
+| Learn | Practice for verbs, choosing between tenses, small words, genders, listening, and expressions, 150+ short lessons, and 150+ texts to read |
 | Browse | The dictionary, 28 topics, and more than 80 points of grammar |
 | Progress | Words known, days studied, and finished lessons and texts |
 | Settings | The language of the app, the French to learn, reminders, and accessibility |
@@ -73,7 +73,7 @@ It isn't a way to assess anyone. It has no class list, and it doesn't correct fr
 | --- | --- |
 | Routines and texts | 2.0.0 |
 | A list of words, or a routine with a holiday | 2.1.0 |
-| A routine with **Small words**, a text about culture, or the topics **Countries and nationalities** and **Places in France and Québec** | 2.3.0 |
+| A routine with **Small words** or **Which tense?**, a text about culture, or the topics **Countries and nationalities** and **Places in France and Québec** | 2.3.0 |
 
 An earlier version keeps the rest of a routine and leaves out the steps it doesn't have. In a routine in weeks it names them as lines it can't use, and **Leave them out** goes on without them. Updating doesn't bring them back, so a student has to update and then paste the message again. The message says so itself when one of its steps needs a newer version.
 
@@ -87,6 +87,8 @@ Every lesson, text, and exercise is open from the start, whatever level a studen
 - The search at the top of Learn and Browse finds lessons, texts, authors, and grammar as well as words. It takes "object pronouns" as well as "COD" or "imparfait". So does the list you choose a lesson from in a routine, which has the point of grammar under each title.
 - **Topics** has word lists such as health, travel, and texting. Each can be practised on its own.
 - **Small words** has 1,700+ questions in 16 groups: en or au with countries, du or de, y or en, qui or que, the order of pronouns, and others. Each answer says why it is right. A student can practise one group or mix several. The table below has the groups that go with a lesson.
+- **Which tense?** has 1,400+ questions in short stories, in 16 groups: imparfait or passé composé, plus-que-parfait, futur proche or futur simple, si, subjonctif or indicatif, and others. Where two tenses are right, both count, and the answer says how the meaning changes. Conditionnel passé and subjonctif passé are there for those who tick them.
+- **Compare the tenses**, in **Grammar**, sets the tenses of one story on a line of time, with what each one says. It fits on a projector.
 - **Conjugation** asks only the tenses that are picked. The practice for expressions, constructions, and linking words can be set to any levels.
 
 ### Lessons that go with small words
@@ -117,15 +119,39 @@ A lesson explains a point, and its group of small words then drills it for a wee
 
 The groups follow the levels too. On its first page, **Small words** ticks the ones that suit a student's level, and **Or one group** lists them all.
 
+### Lessons that go with Which tense?
+
+**Conjugation** practises the forms of a tense, and **Which tense?** when to use it. A class that has just learned the forms can start with one and go on to the other the week after.
+
+| You teach | Lesson | Group in Which tense? |
+| --- | --- | --- |
+| Passé récent and futur proche | **Talk about your plans** (A1) | **Passé récent, présent, futur proche** |
+| Passé composé with être | **Say where you went** (A2) | **Être or avoir** |
+| Depuis (durée) | **How long: depuis, il y a, pendant, en, dans** (A2) | **Depuis** |
+| Imparfait | **Describe your childhood** (A2) | **Imparfait or passé composé** |
+| Futur simple | **Talk about the future** (A2) | **Futur proche or futur simple**, **Quand and the future** |
+| Imparfait and passé composé together | **Tell a story** (B1) | **Imparfait or passé composé** |
+| Plus-que-parfait | **What had already happened** (B1) | **Plus-que-parfait** |
+| Subjonctif présent | **First steps with the subjonctif** (B1) | **Subjonctif or indicatif**, **Subjonctif or infinitif** |
+| Si with the imparfait (hypothèse) | **If I were…** (B1) | **Sentences with si** |
+| Reported speech (discours indirect) | **Report what someone said** (B1) | **Futur or conditionnel**, **Plus-que-parfait** |
+| Conditionnel passé | **Regrets and reproaches** (B2) | **Conditionnel passé** |
+| Subjonctif after doubts and conjunctions | **Wishes, doubts, and necessity** (B2) | **Subjonctif or indicatif**, **Two moods, two meanings** |
+| Subjonctif passé | **The subjonctif passé** (B2) | **Subjonctif passé** |
+| Futur antérieur | **Say what will have happened** (B2) | **Futur antérieur** |
+| Passé simple | **Read literary tenses** (B2) | **Passé simple** |
+
+Students choose the form from a list up to A2. At B1 and B2 they type it once a group goes well, and from C1 they type it from the start. **Change** lets each of them choose.
+
 In texts, the English stays hidden until a student asks for it. Lessons show it under each French sentence, unless the student turns off **English under lesson sentences** in Settings. Each text has questions, a glossary, and a note about where it comes from, and the app can read it aloud.
 
 ![The page of Grammar for the passé composé on a computer, with its lesson, what it builds on, three common mistakes, and practice](images/guides/grammar-computer.png)
 
 ## A routine for one week
 
-A routine is a plan for the week. Each step says what to practise, how much, and on which days. A step can be flashcards, one tense, one group of small words, one topic, one lesson, or one text, among others. A routine can hold up to 12 steps, but three or four are enough beside homework.
+A routine is a plan for the week. Each step says what to practise, how much, and on which days. A step can be flashcards, one tense, one group of small words or of **Which tense?**, one topic, one lesson, or one text, among others. A routine can hold up to 12 steps, but three or four are enough beside homework.
 
-If your class has other homework, keep the amounts low. A new step starts on every day, at an amount meant for someone learning alone, so choose two or three days. For verbs and small words the amount is right answers, not questions, and 5 is enough for a group that is new. Students set the number of new cards a day themselves: suggest **Light** in setup, which is 8.
+If your class has other homework, keep the amounts low. A new step starts on every day, at an amount meant for someone learning alone, so choose two or three days. For verbs, tenses, and small words the amount is right answers, not questions, and 5 is enough for a group that is new. Students set the number of new cards a day themselves: suggest **Light** in setup, which is 8.
 
 1. Open your routine from Today or Progress, and choose **Change**, then **New routine**. The one you had stays in **My routines**, which keeps up to 20. If you are using a week of a course, that goes on beside the new one.
 2. Choose **Add a step** for each thing you want. A lesson or a text can wait for a day, so it comes up on the Thursday you want it read. **Open the lesson** and **Open the text** let you look at it first.
@@ -143,6 +169,12 @@ After a change, share it again under the same name. When a student uses the new 
 Suppose the class has just met « y » and « en ». Choose **Add a step**, then **Small words**, and pick the group **Y or en**. Set 5 right answers while it is new, on Monday, Wednesday, and Friday. With the flashcards and one short text, that is a full week beside homework.
 
 The step opens the trainer on that group alone, and leaves whatever groups the student had ticked as they were. Five right answers take a few minutes, since only those right on the first try count. Below B1 students pick the word from a list, and from B1 they type it, unless they chose otherwise. The next week, change the group to **Order of pronouns** and share the routine again.
+
+### Imparfait or passé composé for a week
+
+Choose **Add a step**, then **Which tense?**, and pick the group **Imparfait or passé composé**. Set 10 right answers on Tuesday and Thursday, which is about one round a day. If the forms are still new, add a step for **Conjugation** with the imparfait on another day.
+
+Homework that ends with a story of their own goes well with it. Students can write it in **My notes**, from the note button of the lesson or of **Compare the tenses**.
 
 ## Routines from your course outline
 

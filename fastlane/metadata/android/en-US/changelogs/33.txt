@@ -1,6 +1,6 @@
 There are 400+ new cards, and new words now come in the order they help you most.
 
-Small words is a new trainer for words such as “en”, “y”, and “du”. Every answer says why.
+There are two new trainers: Small words, such as “en” and “y”, and Which tense?, in short stories. Every answer says why.
 
 Every country has a card, and so do 76 places in France and Québec.
 

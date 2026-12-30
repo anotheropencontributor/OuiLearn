@@ -4,7 +4,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 ## 2.3.0 (versionCode 33)
 
-This version adds more than 400 cards and brings new cards in an order put together for each level. A new trainer practises small words such as « en », « y », and « du », and **Reading** has short pieces about life in France and Québec. **Practice** now comes first in **Learn**. Your progress stays as it is. On **Progress**, the words you know can go up, because small words count as known if you're past A1, and a level's total can go down a little.
+This version adds more than 400 cards and brings new cards in an order put together for each level. Two new trainers practise small words such as « en », « y », and « du », and which tense a story needs, and **Reading** has short pieces about life in France and Québec. **Practice** now comes first in **Learn**. Your progress stays as it is. On **Progress**, the words you know can go up, because small words count as known if you're past A1, and a level's total can go down a little.
 
 ### New cards and their order
 
@@ -85,9 +85,20 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - Lessons, grammar points, common mistakes, and the pages of the words themselves lead to the group they are about, and sentences you missed can be pinned to **My notes** at the end of a round.
 - It can be a tile on Today or a step of your routine. A device with an earlier version leaves such a step out of a routine you share.
 
+### Which tense?
+
+- **Which tense?**, in **Practice**, is a new trainer for choosing between tenses. You read a short story with its verbs left out, and find the tense that fits each one: imparfait or passé composé, futur proche or futur simple, what goes after « si » or « quand », être or avoir, subjonctif or indicatif, and others. It has 16 groups with 1,400+ questions from A1 to C2.
+- Where two tenses are both right, both count, and the answer says how the meaning changes. Some questions show two or three good sentences and ask which one says what you read.
+- After each answer, you read why that tense fits, and which words of the story point to it, such as « depuis » or « tout à coup ». A wrong tense also gets a line on what it would say there.
+- The groups that matter at your level are ticked at first. **Conditionnel passé** and **Subjonctif passé** wait until you tick them. Up to A2 you choose the form from a list. At B1 and B2 you type it once you do well in a group, and from C1 you type it from the start. **Change** has every choice.
+- What you miss comes up more often, and stories you've had wait until there are no others.
+- **Compare the tenses**, in **Grammar**, has one story with a tense for each moment in it, on a line of time. Press a tense to see what it says, the words it often goes with, and your notes on it.
+- **Conjugation** and **Which tense?** lead to each other, one for the forms and one for when to use them. Lessons, grammar points, and common mistakes lead to the group they are about, and each group can have notes.
+- It can be a tile on Today or a step of your routine, for one group or for any.
+
 ### Other practice
 
-- At B1 and B2, practice now asks a question from the level below or above from time to time, about one in ten, and more once you've finished your level. A label over it says "Easier" or "A little harder", with the level. The other questions are all of your own level, where about half used to be easier. A harder one never comes straight after a miss. It works in **Le or la?**, **Small words**, **Conjugation**, **Expressions**, **Constructions**, **Linking words**, and the mix in **Common mistakes**. If you pick the levels, the tenses, or a single group yourself, you only get those. **Mix in easier and harder questions** in Settings turns it off.
+- At B1 and B2, practice now asks a question from the level below or above from time to time, about one in ten, and more once you've finished your level. A label over it says "Easier" or "A little harder", with the level. The other questions are all of your own level, where about half used to be easier. A harder one never comes straight after a miss. It works in **Le or la?**, **Small words**, **Which tense?**, **Conjugation**, **Expressions**, **Constructions**, **Linking words**, and the mix in **Common mistakes**. If you pick the levels, the tenses, or a single group yourself, you only get those. **Mix in easier and harder questions** in Settings turns it off.
 - **Le or la?** suits your level better. From B1, a round has fewer of the easiest nouns, and **Endings only** starts with the endings that mislead most. Nouns you missed still come back first.
 - The mix in **Common mistakes** and the situations in **What would you say?** are now near your level. You can still open any of them from its list.
 - After the answers in **What would you say?**, **Learn these expressions** leads to the situation's page, where you can add them to your cards.
@@ -102,7 +113,7 @@ This version adds more than 400 cards and brings new cards in an order put toget
 ### Browse
 
 - **Browse** fits on a phone's screen until words keep slipping. The ways to find something, such as **Topics** and **Grammar**, are tiles, and the list of every word is called **All words** there.
-- The search puts the point of grammar first for "plus-que-parfait" and "if clauses", and "double pronouns" and "y and en" find their group in **Small words**.
+- The search puts the point of grammar first for "plus-que-parfait" and "if clauses", and "double pronouns" and "y and en" find their group in **Small words**. "Passé composé vs imparfait" finds its group in **Which tense?**
 - The search finds the parts of **Settings** by what is in them, such as "backup", "dark mode", or "daily goal".
 - In **Cards from a list**, « il vaut mieux que » finds its card, a word one letter away from a card, such as « gramaire », is offered it, and a line such as "This week's words:" above the list is skipped.
 - When you change your level in **Settings**, **Lessons** and **Reading** go to it.
@@ -130,11 +141,11 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - The routine step for situations is now called **What would you say?**, like the practice it asks for, and opens it. It used to open the list of situations.
 - While a routine has no steps, its days are rest days, so your routine streak carries on. They used to count as missed.
 - **Edit** on the practice tiles ends when you go to another page. The changes you made stay.
-- The guide for teachers opens with what to do in ten minutes, and lists the lessons that go with each group of small words.
+- The guide for teachers opens with what to do in ten minutes, and lists the lessons that go with each group of **Small words** and **Which tense?**
 
 ### Backups
 
-- A backup now has what you chose in each trainer, such as the tenses in **Conjugation**, the groups in **Small words**, typing, and how long a round is. Restoring an older backup leaves your choices as they are.
+- A backup now has what you chose in each trainer, such as the tenses in **Conjugation**, the groups in **Small words** and **Which tense?**, typing, and how long a round is. Restoring an older backup leaves your choices as they are.
 - Sentences from lessons that you took out with **Exclude it again** stay out after you restore a backup made with this version.
 
 ### On a computer

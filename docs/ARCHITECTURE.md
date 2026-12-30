@@ -45,6 +45,7 @@ View models don't read platform resources. A message for the screen is an enum, 
 | `differences.json` | One line on what tells words with the same English apart | by hand |
 | `mistakes.json` | Common mistakes, their explanations and drills | by hand |
 | `small_words.json` | The questions of Small words, why each answer is right, and what a word picked by mistake is for | `tools/build_small_words.py` from `tools/small_words.tsv`, `tools/small_words_reasons.tsv`, and `tools/small_words_picked.tsv` |
+| `which_tense.json` | The stories of Which tense?, why each tense fits, what another would say, and the page Compare the tenses | `tools/build_which_tense.py` from `tools/which_tense/` |
 | `places.json` | Countries with their prepositions, for the questions of Small words on countries | `tools/build_countries.py` from `tools/countries.tsv` |
 | `gender.json` | Endings, exceptions, and words that change meaning, for Le or la | by hand |
 | `vocabulary_check.json` | The words of the vocabulary check in setup | `tools/build_vocabulary_check.py` |
@@ -161,6 +162,7 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 | [A word's page](FEATURES.md#a-words-page) | `ui/entry`, `ui/components/EntryDetails.kt`, `data/WordSentences.kt` |
 | [Le or la](FEATURES.md#le-or-la) | `ui/gender`, `core/gender` |
 | [Small words](FEATURES.md#small-words) | `ui/smallwords`, `core/smallwords`, `core/places`, `data/SmallWordsSetup.kt` |
+| [Which tense?](FEATURES.md#which-tense) | `ui/whichtense`, `core/whichtense`, `data/WhichTenseSetup.kt` |
 | [Conjugation](FEATURES.md#conjugation) | `ui/conjugation`, `core/conjugation` |
 | [Phrase trainers](FEATURES.md#phrase-trainers) | `ui/phrases`, `core/phrases` |
 | [Common mistakes](FEATURES.md#common-mistakes) | `ui/mistakes`, `core/mistakes` |

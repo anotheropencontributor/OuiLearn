@@ -415,8 +415,11 @@ private fun TopicHead(ui: TopicUi, titled: Boolean, onPractise: () -> Unit, onFo
             Row(
                 Modifier
                     .fillMaxWidth()
+                    .bleed(Spacing.s)
+                    .clip(MaterialTheme.shapes.medium)
                     .heightIn(min = 48.dp)
-                    .toggleable(value = ui.settings.topicPracticeCounts, role = Role.Switch, onValueChange = onCounts),
+                    .toggleable(value = ui.settings.topicPracticeCounts, role = Role.Switch, onValueChange = onCounts)
+                    .padding(horizontal = Spacing.s),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(Spacing.m),
             ) {
@@ -590,9 +593,10 @@ private fun FocusOption(title: String, summary: String, selected: Boolean, onCli
     Row(
         Modifier
             .fillMaxWidth()
+            .bleed(Spacing.s)
             .clip(MaterialTheme.shapes.medium)
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
-            .padding(vertical = 8.dp),
+            .padding(Spacing.s),
         verticalAlignment = Alignment.Top,
     ) {
         RadioButton(selected = selected, onClick = null)

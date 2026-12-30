@@ -222,6 +222,7 @@ private fun Reminder(s: Settings, vm: RoutineViewModel, snackbar: SnackbarHostSt
             onEdit = { editing = it },
             onRemove = { i -> vm.update { now -> now.withReminderTimes(now.reminderTimes.filterIndexed { at, _ -> at != i }) } },
             onAdd = { editing = -1 },
+            modifier = Modifier.padding(top = Spacing.s),
         )
         SwitchRow(stringResource(Res.string.routine_remind_routine_days), s.routine.remindOnRoutineDaysOnly) { on -> vm.routine { it.copy(remindOnRoutineDaysOnly = on) } }
     }

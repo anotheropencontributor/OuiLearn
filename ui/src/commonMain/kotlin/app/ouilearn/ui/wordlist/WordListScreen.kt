@@ -99,6 +99,7 @@ import app.ouilearn.ui.components.ShownError
 import app.ouilearn.ui.components.TWO_PANE_WIDTH
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
+import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
@@ -404,10 +405,11 @@ private fun TickRow(vm: WordListViewModel, item: ListItem, ticked: Boolean, card
     Row(
         Modifier
             .fillMaxWidth()
+            .bleed(Spacing.s)
             .clip(MaterialTheme.shapes.medium)
             .toggleable(ticked, role = Role.Checkbox) { vm.answer(item, vm.answer(item).copy(ticked = it)) }
             .heightIn(min = 56.dp)
-            .padding(vertical = Spacing.s),
+            .padding(Spacing.s),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.l),
     ) {

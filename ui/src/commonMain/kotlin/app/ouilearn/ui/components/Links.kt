@@ -45,6 +45,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -507,9 +508,11 @@ private fun InfoSheet(info: FeatureInfo, onDismiss: () -> Unit) {
 @Composable
 private fun InfoSwitch(setting: InfoSetting, on: Boolean, onChange: (Boolean) -> Unit) = Row(
     Modifier.fillMaxWidth()
+        .bleed(Spacing.s)
+        .clip(MaterialTheme.shapes.medium)
         .toggleable(value = on, role = Role.Switch, onValueChange = onChange)
         .heightIn(min = 48.dp)
-        .padding(vertical = Spacing.s),
+        .padding(Spacing.s),
     horizontalArrangement = Arrangement.spacedBy(Spacing.l),
     verticalAlignment = Alignment.CenterVertically,
 ) {

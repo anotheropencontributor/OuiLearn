@@ -78,6 +78,7 @@ import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
@@ -131,6 +132,7 @@ import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.FocusSpot
 import app.ouilearn.ui.components.ListPane
 import app.ouilearn.ui.components.SheetTitle
+import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.focusSpot
 import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.LocalTabBarClearance
@@ -1012,9 +1014,11 @@ private fun IncludeToggleRow(title: String, summary: String, checked: Boolean, o
     Row(
         Modifier
             .fillMaxWidth()
+            .bleed(8.dp)
+            .clip(MaterialTheme.shapes.medium)
             .heightIn(min = 48.dp)
             .toggleable(value = checked, role = Role.Switch, onValueChange = { onToggle() })
-            .padding(vertical = 6.dp),
+            .padding(horizontal = 8.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f).padding(end = 12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {

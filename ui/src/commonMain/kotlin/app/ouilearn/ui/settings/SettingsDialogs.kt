@@ -51,6 +51,7 @@ import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.answerField
 import app.ouilearn.ui.components.arrowsMove
 import app.ouilearn.ui.components.bleed
+import app.ouilearn.ui.components.keepsTyped
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_cancel
@@ -92,6 +93,7 @@ internal fun ExportDialog(onDismiss: () -> Unit, onConfirm: (CharArray?) -> Unit
     AlertDialog(
         modifier = Modifier.arrowsMove(),
         onDismissRequest = onDismiss,
+        properties = keepsTyped(password.text.isNotEmpty() || repeat.text.isNotEmpty()),
         title = { Text(stringResource(Res.string.backup_export)) },
         text = {
             val cueScroll = androidx.compose.foundation.rememberScrollState()
@@ -179,6 +181,7 @@ fun PasswordDialog(wrong: Boolean, onDismiss: () -> Unit, onConfirm: (CharArray)
     AlertDialog(
         modifier = Modifier.arrowsMove(),
         onDismissRequest = onDismiss,
+        properties = keepsTyped(password.text.isNotEmpty()),
         title = { Text(stringResource(Res.string.backup_password_title)) },
         text = {
             OutlinedSecureTextField(

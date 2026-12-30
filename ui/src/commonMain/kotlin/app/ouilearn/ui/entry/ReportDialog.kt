@@ -52,6 +52,7 @@ import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.arrowsMove
 import app.ouilearn.ui.components.bleed
+import app.ouilearn.ui.components.keepsTyped
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.tabLeavesField
 import app.ouilearn.ui.feedback.CardProblem
@@ -78,6 +79,7 @@ fun ReportDialog(
     AlertDialog(
         modifier = Modifier.arrowsMove(),
         onDismissRequest = onDismiss,
+        properties = keepsTyped(problem != null || comment.isNotBlank()),
         title = { Text(stringResource(title)) },
         text = {
             val cueScroll = androidx.compose.foundation.rememberScrollState()

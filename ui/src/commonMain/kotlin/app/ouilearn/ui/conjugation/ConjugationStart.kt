@@ -47,7 +47,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
@@ -91,12 +90,14 @@ import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.PressRow
 import app.ouilearn.ui.components.SetupPage
 import app.ouilearn.ui.components.SetupTitle
+import app.ouilearn.ui.components.SheetTitle
 import app.ouilearn.ui.components.SwitchOption
 import app.ouilearn.ui.components.TrainerCard
 import app.ouilearn.ui.components.TrainerHeading
 import app.ouilearn.ui.components.TrainerLayout
 import app.ouilearn.ui.components.TrainerPage
 import app.ouilearn.ui.components.WholeText
+import app.ouilearn.ui.components.WindowSize
 import app.ouilearn.ui.components.answerStyle
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.collectOnceInPlace
@@ -418,9 +419,9 @@ private fun VerbSheet(verbs: List<ConjugationVerb>, onDismiss: () -> Unit, onOpe
     val list = rememberLazyListState()
     // What is found first stays in view as the search changes.
     LaunchedEffect(query) { list.scrollToItem(0) }
-    AppSheet(onDismissRequest = onDismiss, fullHeight = true) {
+    AppSheet(onDismissRequest = onDismiss, title = stringResource(Res.string.conj_look_up), fullHeight = true, size = WindowSize.Compact, typed = query.isNotEmpty(), margin = 20.dp) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-            Text(stringResource(Res.string.conj_look_up), style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+            SheetTitle()
             OutlinedTextField(
                 value = query,
                 onValueChange = { query = it.within(query) },

@@ -57,11 +57,14 @@ import app.ouilearn.ui.components.LinkChips
 import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.RelatedLinks
 import app.ouilearn.ui.components.ScrollCueBox
+import app.ouilearn.ui.components.SheetTitle
+import app.ouilearn.ui.components.WindowSize
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.sheetEnd
 import app.ouilearn.ui.components.shownAtFirst
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.res.Res
@@ -238,11 +241,12 @@ internal fun emphasised(shown: String, sentence: WordSentence, word: String): An
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun PlacesSheet(links: List<AppLink>, onDismiss: () -> Unit, onOpen: (AppLink) -> Unit) {
-    AppSheet(onDismissRequest = onDismiss) {
+    AppSheet(onDismissRequest = onDismiss, title = stringResource(Res.string.word_meet_everywhere), size = WindowSize.Regular) {
         val scroll = rememberScrollState()
         ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
-            Column(Modifier.fillMaxWidth().verticalScroll(scroll).padding(start = 24.dp, end = 24.dp, bottom = 32.dp)) {
-                RelatedLinks(stringResource(Res.string.word_meet_everywhere), links, onOpen)
+            Column(Modifier.fillMaxWidth().verticalScroll(scroll).padding(start = 24.dp, end = 24.dp, bottom = sheetEnd())) {
+                SheetTitle(Modifier.padding(bottom = Spacing.s))
+                LinkChips(links, onOpen)
             }
         }
     }

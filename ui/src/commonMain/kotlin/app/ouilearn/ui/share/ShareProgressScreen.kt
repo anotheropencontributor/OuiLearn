@@ -103,8 +103,10 @@ import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
+import app.ouilearn.ui.components.SheetTitle
 import app.ouilearn.ui.components.SideBySideOrStacked
 import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.WindowSize
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.balancedLines
 import app.ouilearn.ui.components.en
@@ -450,17 +452,17 @@ private fun ButtonLabel(icon: ImageVector, label: String) {
 @Composable
 private fun ChooseWord(choices: List<SharedWord>, onDismiss: () -> Unit, onPick: (SharedWord) -> Unit) {
     val own = choices.indexOfFirst { it.own }
-    AppSheet(onDismissRequest = onDismiss) {
+    AppSheet(onDismissRequest = onDismiss, title = stringResource(Res.string.share_choose), size = WindowSize.Compact) {
         val list = rememberLazyListState()
         LazyScrollCueBox(state = list, fadeColor = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
             LazyColumn(state = list, modifier = Modifier.fillMaxWidth()) {
-                item { SheetHeading(stringResource(Res.string.share_choose)) }
+                item { SheetTitle(Modifier.padding(horizontal = 24.dp, vertical = Spacing.s)) }
                 items(if (own < 0) choices else choices.subList(0, own), key = { it.id }) { WordRow(it, onPick) }
                 if (own >= 0) {
                     item { SheetHeading(stringResource(Res.string.share_own)) }
                     items(choices.subList(own, choices.size), key = { it.id }) { WordRow(it, onPick) }
                 }
-                item { Box(Modifier.padding(bottom = 24.dp)) }
+                item { Box(Modifier.padding(bottom = Spacing.l)) }
             }
         }
     }

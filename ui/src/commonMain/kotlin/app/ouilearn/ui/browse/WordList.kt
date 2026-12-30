@@ -129,6 +129,7 @@ import app.ouilearn.ui.components.LevelFilter
 import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.FocusSpot
 import app.ouilearn.ui.components.ListPane
+import app.ouilearn.ui.components.SheetTitle
 import app.ouilearn.ui.components.focusSpot
 import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.LocalTabBarClearance
@@ -163,6 +164,7 @@ import app.ouilearn.ui.components.rememberPanes
 import app.ouilearn.ui.components.rowColors
 import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.saysInstead
+import app.ouilearn.ui.components.sheetEnd
 import app.ouilearn.ui.components.slidIn
 import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.frenchUi
@@ -922,20 +924,27 @@ private fun BrowseFilterSheet(
     onClear: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    AppSheet(onDismissRequest = onDismiss) {
+    AppSheet(
+        onDismissRequest = onDismiss,
+        title = stringResource(Res.string.browse_filters),
+        heading = {
+            // One height with Clear all or without it, so the sheet doesn't jump at the first filter.
+            EndOrUnder(
+                end = { if (filter.activeCount > 0) TextButton(onClick = onClear) { Text(stringResource(Res.string.browse_clear_filters)) } },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            ) {
+                Text(stringResource(Res.string.browse_filters), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
+            }
+        },
+        margin = 20.dp,
+    ) {
         val cueScroll = rememberScrollState()
         ScrollCueBox(state = cueScroll, fadeColor = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
             Column(
-                modifier = Modifier.fillMaxWidth().verticalScroll(cueScroll).padding(horizontal = 20.dp).padding(bottom = 28.dp),
+                modifier = Modifier.fillMaxWidth().verticalScroll(cueScroll).padding(start = 20.dp, end = 20.dp, bottom = sheetEnd(20.dp)),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                // One height with Clear all or without it, so the sheet doesn't jump at the first filter.
-                EndOrUnder(
-                    end = { if (filter.activeCount > 0) TextButton(onClick = onClear) { Text(stringResource(Res.string.browse_clear_filters)) } },
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                ) {
-                    Text(stringResource(Res.string.browse_filters), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
-                }
+                SheetTitle()
 
                 FilterSection(stringResource(Res.string.browse_filter_status), help = stringResource(Res.string.browse_filter_status_help)) {
                     Status.entries.forEach { s ->
@@ -995,8 +1004,6 @@ private fun BrowseFilterSheet(
                         onToggle = { onStrictAccents(!strictAccents) },
                     )
                 }
-
-                Spacer(Modifier.height(4.dp))
             }
         }
     }

@@ -48,10 +48,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.takeOrElse
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -84,6 +87,7 @@ import app.ouilearn.core.reading.GlossaryItem
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.core.text.MarkWord
 import app.ouilearn.core.text.Punctuation
+import app.ouilearn.core.text.SentencePairs
 import app.ouilearn.core.text.TextWord
 import app.ouilearn.core.text.WordMark
 import app.ouilearn.core.text.WordMarker
@@ -642,6 +646,16 @@ fun MarkedText(
 ) {
     val found = remember(text, words) { words?.find(text.text).orEmpty() }
     val tap by rememberUpdatedState(onWord)
+    var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
+    val place = remember { PlacedText() }
+    val pressedWord = LocalPressedWord.current
+    val open = remember(pressedWord) {
+        { f: FoundWord ->
+            val word = f.tapped()
+            pressedWord.set(word.surface ?: word.term, place.of(layout, f.start, f.end))
+            tap(word)
+        }
+    }
     val textColor = color.takeOrElse { style.color.takeOrElse { LocalContentColor.current } }
     val pressed = MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)
     val annotated: AnnotatedString = if (found.isEmpty()) (if (french) saidInFrench(text) else text) else remember(text, found, textColor, pressed) {
@@ -654,24 +668,24 @@ fun MarkedText(
         )
         buildAnnotatedString {
             append(text)
-            found.forEach { f -> addLink(LinkAnnotation.Clickable("word", styles) { tap(f.tapped()) }, f.start, f.end) }
+            found.forEach { f -> addLink(LinkAnnotation.Clickable("word", styles) { open(f) }, f.start, f.end) }
         }
     }
     val underlined = remember(found) { found.filter { it.underline } }
     val lineColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.8f)
-    var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
     val meaningOf = stringResource(Res.string.word_action_meaning)
     val spoken = if (french) saidInFrench(text.text) else text
     val actions = remember(found, meaningOf) {
         found.sortedWith(compareBy({ !it.underline }, { it.word == null || it.word.grammar }, { it.word == null }, { it.start }))
             .distinctBy { it.tapped().id }
-            .map { f -> CustomAccessibilityAction(meaningOf.replace("%1\$s", f.surface)) { tap(f.tapped()); true } }
+            .map { f -> CustomAccessibilityAction(meaningOf.replace("%1\$s", f.surface)) { open(f); true } }
     }
     // The words can come a moment after the page. The text has to stay the same Text then: one that is
     // being selected when another takes its place ends the app.
     Text(
         annotated,
         if (found.isEmpty()) modifier else modifier
+            .onPlaced { place.at = it }
             .clearAndSetSemantics {
                 this.text = spoken
                 getTextLayoutResult { results -> layout?.let { results += it; true } ?: false }
@@ -703,6 +717,21 @@ fun MarkedText(
     )
 }
 
+/** Where a text stands in the app's window. */
+private class PlacedText {
+    var at: LayoutCoordinates? = null
+
+    fun of(text: TextLayoutResult?, start: Int, end: Int): PressedPlace? {
+        val on = at?.takeIf { it.isAttached } ?: return null
+        val all = text?.layoutInput?.text?.text ?: return null
+        if (end > all.length) return null
+        fun place(from: Int, to: Int) = text.getPathForRange(from, to).getBounds().let { Rect(on.localToWindow(it.topLeft), on.localToWindow(it.bottomRight)) }
+        val starts = SentencePairs.starts(all)
+        val first = starts.last { it <= start }
+        return PressedPlace(place(start, end), place(first, starts.firstOrNull { it >= end } ?: all.length), place(0, all.length))
+    }
+}
+
 /** What a tapped word means, how it is used, and a way to add it to the new cards. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -717,8 +746,42 @@ fun WordSheet(
     onOpenGrammar: ((String) -> Unit)? = null,
     onOpenOther: () -> Unit = {},
 ) {
-    AppSheet(onDismissRequest = onDismiss, fullHeight = true) {
+    val place = LocalPressedWord.current.let { pressed -> remember { pressed.placeOf(ui.surface, ui.term) } }
+    AppSheet(onDismissRequest = onDismiss, title = ui.term, heading = { WordHeading(ui, onSpeak) }, fullHeight = true, size = WindowSize.Word, beside = place, selectable = true) {
         WordMeaning(ui, region, onLearn, onSpeak, onOpenEntry, onMakeOwn, onOpenGrammar, onOpenOther)
+    }
+}
+
+/** The word of a [WordSheet], under the form it has in the text, with the button to hear it and one to [close] its panel. */
+@Composable
+private fun WordHeading(ui: WordSheetUi, onSpeak: (String) -> Unit, close: (@Composable () -> Unit)? = null) {
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        // The text shows typographic apostrophes and the card's term has typed ones: « aujourd’hui » is not another form.
+        // Nor is « amie » on the card « ami / amie », which shows it already.
+        val shownForms = ui.entry?.takeIf { it.feminine.isNotEmpty() && ui.term != it.term }?.let { listOf(it.term) + it.feminine } ?: listOf(ui.term)
+        val formInText = ui.surface?.trim()?.takeIf { surface ->
+            surface.isNotEmpty() && shownForms.none { surface.equals(Punctuation.typographic(it.trim()), ignoreCase = true) }
+        }
+        if (formInText != null) {
+            Text(
+                stringResource(Res.string.word_form_in_text, formInText),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                saidInFrench(fr(ui.term)),
+                style = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current),
+                modifier = Modifier.weight(1f),
+            )
+            Tip(stringResource(Res.string.action_listen)) {
+                IconButton(onClick = { onSpeak(ui.term) }, modifier = if (close == null && LocalSheetHeading.current != null) Modifier.pastEnd(Spacing.m) else Modifier) {
+                    Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = stringResource(Res.string.action_listen))
+                }
+            }
+            close?.invoke()
+        }
     }
 }
 
@@ -740,35 +803,10 @@ private fun WordMeaning(
     val cueScroll = androidx.compose.foundation.rememberScrollState()
     ScrollCueBox(state = cueScroll, fadeColor = MaterialTheme.colorScheme.surfaceContainerLow, modifier = modifier.fillMaxWidth()) {
         Column(
-            Modifier.fillMaxWidth().verticalScroll(cueScroll).padding(start = 24.dp, end = 24.dp, bottom = 32.dp),
+            Modifier.fillMaxWidth().verticalScroll(cueScroll).padding(start = 24.dp, end = 24.dp, bottom = sheetEnd()),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            // The text shows typographic apostrophes and the card's term has typed ones: « aujourd’hui » is not another form.
-            // Nor is « amie » on the card « ami / amie », which shows it already.
-            val shownForms = ui.entry?.takeIf { it.feminine.isNotEmpty() && ui.term != it.term }?.let { listOf(it.term) + it.feminine } ?: listOf(ui.term)
-            val formInText = ui.surface?.trim()?.takeIf { surface ->
-                surface.isNotEmpty() && shownForms.none { surface.equals(Punctuation.typographic(it.trim()), ignoreCase = true) }
-            }
-            if (formInText != null) {
-                Text(
-                    stringResource(Res.string.word_form_in_text, formInText),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.primary,
-                )
-            }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    saidInFrench(fr(ui.term)),
-                    style = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current),
-                    modifier = Modifier.weight(1f),
-                )
-                Tip(stringResource(Res.string.action_listen)) {
-                    IconButton(onClick = { onSpeak(ui.term) }, modifier = if (close == null) Modifier.pastEnd(Spacing.m) else Modifier) {
-                        Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = stringResource(Res.string.action_listen))
-                    }
-                }
-                close?.invoke()
-            }
+            if (close == null) SheetTitle() else WordHeading(ui, onSpeak, close)
             // What it means here comes before what it can mean elsewhere.
             ui.textNote?.let { Text(stringResource(Res.string.word_in_this_text, en(it)), style = MaterialTheme.typography.titleMedium) }
             if (ui.gloss.isNotBlank()) Text(en(ui.gloss), style = MaterialTheme.typography.bodyLarge)

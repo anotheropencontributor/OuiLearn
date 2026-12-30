@@ -11,6 +11,12 @@
 
 package app.ouilearn.desktop
 
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.SemanticsNodeInteractionCollection
+import androidx.compose.ui.test.SemanticsNodeInteractionsProvider
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.isDialog
+import androidx.compose.ui.test.isPopup
 import app.ouilearn.data.Settings
 import app.ouilearn.data.appClock
 import app.ouilearn.ui.AppLanguage
@@ -95,4 +101,10 @@ internal fun withDesktopApp(
 internal fun DesktopContainer.quit() {
     close()
     runBlocking { scope.coroutineContext.job.cancelAndJoin() }
+}
+
+/** What fits [matcher] in the window that is open over the page, or on the page when none is. */
+internal fun SemanticsNodeInteractionsProvider.inFront(matcher: SemanticsMatcher): SemanticsNodeInteractionCollection {
+    val open = onAllNodes(isDialog()).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
+    return onAllNodes(if (open) matcher and (hasAnyAncestor(isDialog()) or hasAnyAncestor(isPopup())) else matcher)
 }

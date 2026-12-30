@@ -15,8 +15,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -34,8 +35,6 @@ import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.ListItem
-import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -46,6 +45,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
@@ -402,15 +402,18 @@ fun TextInfoButton(title: String, body: List<String>) {
     if (open) {
         AppSheet(
             onDismissRequest = { open = false },
+            title = title,
             fullHeight = true,
+            size = WindowSize.Compact,
+            selectable = true,
         ) {
             val cueScroll = androidx.compose.foundation.rememberScrollState()
             ScrollCueBox(state = cueScroll, fadeColor = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
                 Column(
-                    Modifier.fillMaxWidth().verticalScroll(cueScroll).padding(start = 24.dp, end = 24.dp, bottom = 32.dp),
+                    Modifier.fillMaxWidth().verticalScroll(cueScroll).padding(start = 24.dp, end = 24.dp, bottom = sheetEnd()),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    Text(title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+                    SheetTitle()
                     body.forEach { Text(it, style = MaterialTheme.typography.bodyLarge) }
                 }
             }
@@ -423,14 +426,21 @@ fun TextInfoButton(title: String, body: List<String>) {
 private fun InfoSheet(info: FeatureInfo, onDismiss: () -> Unit) {
     val vm = appViewModel(key = "feature-info") { InfoViewModel(it.settings) }
     val settings by vm.settings.collectAsStateWithLifecycle()
-    AppSheet(onDismissRequest = onDismiss, fullHeight = true) {
+    val settable = info.settings.size + info.sliders.size
+    AppSheet(
+        onDismissRequest = onDismiss,
+        title = stringResource(info.title),
+        fullHeight = true,
+        size = if (settable == 0) WindowSize.Compact else WindowSize.Regular,
+        selectable = true,
+    ) {
         val cueScroll = androidx.compose.foundation.rememberScrollState()
         ScrollCueBox(state = cueScroll, fadeColor = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
             Column(
-                Modifier.fillMaxWidth().verticalScroll(cueScroll).padding(start = 24.dp, end = 24.dp, bottom = 32.dp),
+                Modifier.fillMaxWidth().verticalScroll(cueScroll).padding(start = 24.dp, end = 24.dp, bottom = sheetEnd()),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Text(stringResource(info.title), style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+                SheetTitle()
                 Text(stringResource(pointerWording(info.body)), style = MaterialTheme.typography.bodyLarge)
                 val s = settings
                 if ((info.settings.isNotEmpty() || info.sliders.isNotEmpty()) && s != null) {
@@ -441,17 +451,9 @@ private fun InfoSheet(info: FeatureInfo, onDismiss: () -> Unit) {
                         modifier = Modifier.padding(top = 8.dp),
                     )
                     // Settings leaves this one out on a computer too.
-                    info.settings.filterNot { it == InfoSetting.KeepScreenOn && pointsWithMouse() }.forEach { setting ->
-                        val on = setting.get(s)
-                        ListItem(
-                            content = { Text(stringResource(setting.title)) },
-                            supportingContent = { Text(stringResource(pointerWording(setting.summary))) },
-                            trailingContent = { Switch(checked = on, onCheckedChange = null) },
-                            // The sheet has its own margin.
-                            contentPadding = PaddingValues(vertical = Spacing.s),
-                            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                            modifier = Modifier.toggleable(value = on, role = Role.Switch, onValueChange = { vm.set(setting, it) }),
-                        )
+                    val switches = info.settings.filterNot { it == InfoSetting.KeepScreenOn && pointsWithMouse() }
+                    if (switches.isNotEmpty()) {
+                        Column { switches.forEach { setting -> InfoSwitch(setting, setting.get(s)) { vm.set(setting, it) } } }
                     }
                     info.sliders.forEach { slider ->
                         // A computer's window goes further with the size than a phone does.
@@ -460,8 +462,8 @@ private fun InfoSheet(info: FeatureInfo, onDismiss: () -> Unit) {
                         val steps = if (pages) sizeSteps(LARGEST_PAGES) else slider.steps
                         val current = slider.get(s).coerceIn(range.start, range.endInclusive)
                         var local by androidx.compose.runtime.remember(current) { androidx.compose.runtime.mutableFloatStateOf(current) }
-                        Column(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-                            androidx.compose.foundation.layout.Row(
+                        Column(Modifier.fillMaxWidth()) {
+                            Row(
                                 Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween,
                             ) {
@@ -490,4 +492,25 @@ private fun InfoSheet(info: FeatureInfo, onDismiss: () -> Unit) {
             }
         }
     }
+}
+
+/** One of [FeatureInfo.settings]. A list row would be as high as its line count asks, and the gaps between the settings uneven. */
+@Composable
+private fun InfoSwitch(setting: InfoSetting, on: Boolean, onChange: (Boolean) -> Unit) = Row(
+    Modifier.fillMaxWidth()
+        .toggleable(value = on, role = Role.Switch, onValueChange = onChange)
+        .heightIn(min = 48.dp)
+        .padding(vertical = Spacing.s),
+    horizontalArrangement = Arrangement.spacedBy(Spacing.l),
+    verticalAlignment = Alignment.CenterVertically,
+) {
+    Column(Modifier.weight(1f)) {
+        Text(stringResource(setting.title), style = MaterialTheme.typography.bodyLarge)
+        Text(
+            stringResource(pointerWording(setting.summary)),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+    Switch(checked = on, onCheckedChange = null)
 }

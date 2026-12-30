@@ -121,6 +121,7 @@ import app.ouilearn.ui.components.PlaceRow
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.ScrollToTopOnReselect
 import app.ouilearn.ui.components.SearchDoor
+import app.ouilearn.ui.components.SheetTitle
 import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.Tip
@@ -137,6 +138,7 @@ import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberRowMotion
 import app.ouilearn.ui.components.rowKey
 import app.ouilearn.ui.components.saidInFrench
+import app.ouilearn.ui.components.sheetEnd
 import app.ouilearn.ui.components.shownAtFirst
 import app.ouilearn.ui.components.studyToday
 import app.ouilearn.ui.res.Res
@@ -613,11 +615,16 @@ private fun LevelHeader(level: Level, texts: List<ReadingText>, read: Set<String
 
 @Composable
 private fun FilterSheet(filter: ReadingFilter, texts: List<ReadingText>, onChange: (ReadingFilter) -> Unit, onDismiss: () -> Unit) {
-    AppSheet(onDismissRequest = onDismiss, fullHeight = true) {
+    AppSheet(
+        onDismissRequest = onDismiss,
+        title = stringResource(Res.string.reading_filters),
+        heading = { FiltersHeader(filter, MaterialTheme.typography.titleLarge, onChange) },
+        fullHeight = true,
+    ) {
         val scroll = rememberScrollState()
         ScrollCueBox(scroll, MaterialTheme.colorScheme.surfaceContainerLow, Modifier.fillMaxWidth()) {
-            Column(Modifier.fillMaxWidth().verticalScroll(scroll).padding(start = 24.dp, end = 24.dp, bottom = 32.dp)) {
-                FiltersHeader(filter, MaterialTheme.typography.titleLarge, onChange)
+            Column(Modifier.fillMaxWidth().verticalScroll(scroll).padding(start = 24.dp, end = 24.dp, bottom = sheetEnd())) {
+                SheetTitle()
                 FilterGroups(filter, texts, onChange, Modifier.padding(top = 8.dp))
             }
         }

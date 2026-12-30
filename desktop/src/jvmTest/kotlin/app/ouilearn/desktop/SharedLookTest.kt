@@ -93,7 +93,7 @@ class SharedLookTest {
             // A look at a word is no answer: the same question is there, and Enter still goes on.
             val _ = wordActions().first().action()
             waitFor("Open the word")
-            onAllNodes(hasContentDescription("Close sheet")).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+            inFront(hasContentDescription("Close")).onFirst().performSemanticsAction(SemanticsActions.OnClick)
             waitUntil(timeoutMillis = 30_000) { !shows("Open the word") }
             assertTrue(shows("2 of 4"))
             press(Key.Enter)

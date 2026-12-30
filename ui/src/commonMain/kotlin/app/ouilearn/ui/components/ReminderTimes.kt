@@ -146,6 +146,7 @@ fun ReminderTimeDialog(
     AlertDialog(
         modifier = Modifier.arrowsMove(),
         onDismissRequest = onDismiss,
+        properties = keepsTyped(state.hour * 60 + state.minute != initialMinutes),
         title = {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(

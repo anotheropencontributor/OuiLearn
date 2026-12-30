@@ -185,15 +185,15 @@ private fun FamilySheet(
     onDismiss: () -> Unit,
     onPick: (FamilyChoice?) -> Unit,
 ) {
-    AppSheet(onDismissRequest = onDismiss, fullHeight = true) {
+    AppSheet(onDismissRequest = onDismiss, title = stringResource(Res.string.family_title), fullHeight = true, size = WindowSize.Roomy, margin = 20.dp) {
         val scroll = rememberScrollState()
         ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
             Column(
-                Modifier.fillMaxWidth().verticalScroll(scroll).padding(start = 20.dp, end = 20.dp, bottom = 28.dp),
+                Modifier.fillMaxWidth().verticalScroll(scroll).padding(start = 20.dp, end = 20.dp, bottom = sheetEnd(20.dp)),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(stringResource(Res.string.family_title), style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+                    SheetTitle()
                     Text(help, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     ChoiceChip(selected = picked == null, onClick = { onPick(null) }, label = { Text(label(null)) }, modifier = Modifier.semantics { role = Role.RadioButton })
                 }

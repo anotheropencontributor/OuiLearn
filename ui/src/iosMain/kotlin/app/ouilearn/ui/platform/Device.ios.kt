@@ -21,6 +21,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.window.DialogProperties
@@ -195,6 +196,8 @@ actual fun deviceInDarkTheme(): Boolean {
 }
 
 actual fun fullWindowDialog(): DialogProperties = DialogProperties(usePlatformDefaultWidth = false)
+
+actual fun clearWindowDialog(): DialogProperties = DialogProperties(usePlatformDefaultWidth = false, scrimColor = Color.Transparent)
 
 // Compose Multiplatform hears the edge swipe as back on iOS while a screen has a back step of its
 // own. Every page on a stack stays composed there, so only the page in front may take the swipe,

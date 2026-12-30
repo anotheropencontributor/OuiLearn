@@ -98,6 +98,7 @@ import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.SetupPage
 import app.ouilearn.ui.components.SetupTitle
+import app.ouilearn.ui.components.SheetTitle
 import app.ouilearn.ui.components.SwitchOption
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.TrainerCard
@@ -107,6 +108,7 @@ import app.ouilearn.ui.components.TrainerColumn
 import app.ouilearn.ui.components.TrainerHeading
 import app.ouilearn.ui.components.TrainerLayout
 import app.ouilearn.ui.components.TrainerPage
+import app.ouilearn.ui.components.WindowSize
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.choiceLabel
 import app.ouilearn.ui.components.en
@@ -117,6 +119,7 @@ import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.saidInFrench
+import app.ouilearn.ui.components.sheetEnd
 import app.ouilearn.ui.components.slidIn
 import app.ouilearn.ui.components.studyToday
 import app.ouilearn.ui.frenchUi
@@ -364,7 +367,7 @@ fun GenderScreen(
     val selectedRule = file?.endings?.firstOrNull { it.ending == browsingEnding }
     if (selectedRule != null) {
         val ruleAdded = selectedRule.ending in addedRuleSet || DeckRepository.endingRuleId(selectedRule.ending) in inQueue
-        AppSheet(onDismissRequest = { browsingEnding = null }) {
+        AppSheet(onDismissRequest = { browsingEnding = null }, title = "-${selectedRule.ending}", heading = { EndingHeading(selectedRule) }, size = WindowSize.Compact, margin = 16.dp) {
             EndingBrowseSheet(
                 rule = selectedRule,
                 words = nouns[selectedRule.ending].orEmpty(),
@@ -598,27 +601,12 @@ private fun EndingBrowseSheet(
     LazyScrollCueBox(state = cueList, fadeColor = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth().heightIn(max = 560.dp)) {
         LazyColumn(
             Modifier.fillMaxWidth().heightIn(max = 560.dp), state = cueList,
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 32.dp),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = sheetEnd()),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    FlowRow(itemVerticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Text(
-                            saidInFrench("-${rule.ending}"),
-                            style = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current),
-                        )
-                        Tag(
-                            stringResource(if (rule.gender == NounGender.Masculine) Res.string.gender_masculine else Res.string.gender_feminine),
-                            MaterialTheme.colorScheme.primaryContainer,
-                            MaterialTheme.colorScheme.onPrimaryContainer,
-                        )
-                        Text(
-                            stringResource(if (rule.strength == Strength.Always) Res.string.gender_always else Res.string.gender_usually),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
+                    SheetTitle()
                     OutlinedButton(
                         onClick = onAddRule,
                         shapes = pressShapes(),
@@ -679,6 +667,27 @@ private fun EndingBrowseSheet(
                 HorizontalDivider()
             }
         }
+    }
+}
+
+/** An ending, the gender it gives, and how surely. */
+@Composable
+private fun EndingHeading(rule: EndingRule) {
+    FlowRow(itemVerticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Text(
+            saidInFrench("-${rule.ending}"),
+            style = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current),
+        )
+        Tag(
+            stringResource(if (rule.gender == NounGender.Masculine) Res.string.gender_masculine else Res.string.gender_feminine),
+            MaterialTheme.colorScheme.primaryContainer,
+            MaterialTheme.colorScheme.onPrimaryContainer,
+        )
+        Text(
+            stringResource(if (rule.strength == Strength.Always) Res.string.gender_always else Res.string.gender_usually),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 

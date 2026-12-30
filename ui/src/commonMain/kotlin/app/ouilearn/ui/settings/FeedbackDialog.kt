@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import app.ouilearn.ui.components.MOST_LINES
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.arrowsMove
+import app.ouilearn.ui.components.keepsTyped
 import app.ouilearn.ui.components.tabLeavesField
 import app.ouilearn.ui.components.within
 import app.ouilearn.ui.res.Res
@@ -59,6 +60,7 @@ fun FeedbackDialog(
     AlertDialog(
         modifier = Modifier.arrowsMove(),
         onDismissRequest = onDismiss,
+        properties = keepsTyped(title.isNotBlank() || details.isNotBlank()),
         title = {
             Text(stringResource(if (featureRequest) Res.string.feedback_feature else Res.string.feedback_bug))
         },

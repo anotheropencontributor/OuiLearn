@@ -18,6 +18,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.window.DialogProperties
@@ -139,6 +140,8 @@ actual fun tooltipIsInTheWay(): Boolean = false
 actual fun deviceInDarkTheme(): Boolean = SystemDarkTheme.on ?: isSystemInDarkTheme()
 
 actual fun fullWindowDialog(): DialogProperties = DialogProperties(usePlatformDefaultWidth = false)
+
+actual fun clearWindowDialog(): DialogProperties = DialogProperties(usePlatformDefaultWidth = false, scrimColor = Color.Transparent)
 
 // Compose Multiplatform hears Esc as the back key on the desktop, and the screens' own handlers
 // (closing a panel before leaving, asking before a lesson is left half done) come before the

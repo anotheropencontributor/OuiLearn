@@ -132,6 +132,9 @@ expect fun deviceInDarkTheme(): Boolean
 /** A dialog that fills the window, drawn edge to edge where the platform allows it. */
 expect fun fullWindowDialog(): DialogProperties
 
+/** The same with nothing drawn behind it, for a dialog that fades the page under it itself. */
+expect fun clearWindowDialog(): DialogProperties
+
 /** Handles the system's back gesture or button while [enabled]. */
 @Composable
 expect fun BackHandler(enabled: Boolean = true, onBack: () -> Unit)

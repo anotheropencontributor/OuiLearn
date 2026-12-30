@@ -35,7 +35,7 @@ from Tue | lesson | a2-weekend | Tell what you did
 :end
 ```
 
-- The first line and the last are always these.
+- The first line and the last are always these. A routine copied from the app can have one more under them, such as `+ weeks | 12`. The app writes it for itself, so leave it out.
 - `course` gives the course a name, up to 40 characters. Keep the same name in every version, since the app goes by it when a week changes.
 - `week` starts a week: its number, the date it starts, and what it is about, up to 40 characters. The date is the Monday, as year-month-day. Leave the date out of every week if the class doesn't follow a calendar: `week 1 | Daily life`.
 - The lines under a week are its steps, one on each line, 12 at most. A week lasts until the next one starts.

@@ -113,6 +113,8 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - A routine you paste takes the place of the one in use if both have the same name, so a new message each week no longer fills **My routines**. Choose **Keep both** to have them both, or **Undo** to go back.
 - When you choose a lesson or a text for your routine, the search takes a point of grammar, such as « passé composé » or "COD", and the title in English or French. **Open the lesson** and **Open the text** show you what you're adding.
 - In a routine in weeks, the list of weeks says how many lessons and texts are left in the earlier ones. On a narrow phone, **This week** goes under a week's date where it left the date too little room.
+- You can add, duplicate, move, and remove the weeks of a routine. **Edit**, above the list of weeks, lets you drag them or use a menu. The dates follow the order, holidays keep theirs, and each change can be undone.
+- When you share a routine again after removing a week, that week also goes from the routine of whoever pastes the message. Their app needs this version for that.
 - The message for a routine you share has a link to install OuiLearn, and says when a step needs a newer version. If your version leaves out some steps, update the app and paste the message again.
 - The routine step for situations is now called **What would you say?**, like the practice it asks for, and opens it. It used to open the list of situations.
 - While a routine has no steps, its days are rest days, so your routine streak carries on. They used to count as missed.

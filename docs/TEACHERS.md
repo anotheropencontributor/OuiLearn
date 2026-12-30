@@ -200,6 +200,13 @@ A routine with no errors is one the app can read. That doesn't make it right for
 
 To change a step, open it. You can look at its lesson or text, pick another lesson, text, topic, or tense, change the days or the amount, or remove the step. **Add a step** is under the others. Your changes are saved as you make them.
 
+To change the weeks themselves, start from the list of weeks:
+
+- **Add a week** puts an empty one at the end. Open it to add its steps, and choose **Change the subject** in the menu (⋮) there.
+- **Edit** gives each week a handle to drag it by. Its menu moves it earlier or later too, adds a week after it, duplicates it, and removes it. A week's own page can duplicate and remove it as well.
+- The dates follow the order. When a week goes in, those after it start a week later, and when one goes out, they start a week sooner. A week off with a date keeps it, so your holidays stay where they are.
+- **Undo** stands at the bottom for a moment after each change.
+
 ![Week 3 of a course on a computer, with the weeks on the left, the steps of week 3 in the middle, and the tense, the amount, and the days of one step on the right](images/guides/change-a-step-computer.png)
 
 ### 5. Share it
@@ -211,8 +218,9 @@ Open the routine and choose **Share this routine** at the top. The message has y
 | What happens | What to do |
 | --- | --- |
 | A new week starts | Today says so, with a button such as **Use week 4**. Nothing changes until a student chooses it. The steps of the week before then leave their list, done or not. The list of weeks shows how many lessons and texts are left in each earlier week, and they can go back to it |
-| You change a week | Change it in **My routines**, and choose **Share this week** in the menu (⋮). When students paste it, it replaces that week and leaves the others. Keep the routine's name the same, since the app goes by it |
-| The class falls behind | Tell students which week to use. If it stays a week behind, ask the assistant for the same routine with the later dates, and send it under the same name. Its weeks replace the ones students have |
+| You change the steps of a week | Change them in **My routines**, and choose **Share this week** in the week's menu (⋮). When students paste it, it replaces that week and leaves the others. Keep the routine's name the same, since the app goes by it |
+| The class falls behind | Tell students which week to use. If it stays a week behind, open the routine, choose **Edit**, and add a week after the one you are in, or duplicate that one. The later weeks move on by a week. Then share the whole routine again |
+| You move, add, or remove a week | Choose **Share this routine** in the list of weeks, so that students get all the new dates in one message. It takes the place of the routine they have. A student in a week that is no longer there keeps its steps until they choose another. A version before 2.3.0 replaces the weeks too, but keeps a last week that you removed |
 | The last week is over | Today says so, and its steps go on until a student changes the routine |
 | A student joins late | Send the same message |
 | You want something lighter for a Friday | Add **Any texts about culture** to the routine. Each student gets a short piece at their level about life in France or Québec. To discuss one in class, choose it by name with **One text**. Search the list for "culture" to find them |

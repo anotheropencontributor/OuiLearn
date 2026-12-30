@@ -625,7 +625,7 @@ Code: `core/routine`, `data/RoutineTracker`, `data/Routines`, `ui/routine`.
 
 #### Routines in weeks
 
-Code: `core/routine/Course.kt`, `core/routine/CourseForm.kt`, `data/Courses.kt`, `ui/routine/CourseScreen.kt`, `ui/routine/CourseGet.kt`.
+Code: `core/routine/Course.kt`, `core/routine/CourseWeeks.kt`, `core/routine/CourseForm.kt`, `data/Courses.kt`, `ui/routine/CourseScreen.kt`, `ui/routine/MovingWeeks.kt`, `ui/routine/CourseGet.kt`.
 
 A `Course` has a name and up to 40 weeks. Each `CourseWeek` has a number, up to 12 steps, and maybe the day it starts on, which is a Monday in every message, and what it is about. A week without steps is a week off. The code says course, and the app always says routine.
 
@@ -637,6 +637,14 @@ Using a week:
 - The week never changes by itself. When one with a date has started and an earlier one is in use (`Course.started`), the routine card on Today says so and the routine page offers the new week. Without dates, it offers the next once the lessons and texts of this one are done.
 - A course stands first under **Saved** in **My routines** and opens on its weeks (`CourseScreen`). The steps of a week are changed on the same pages as those of a routine, and each change is saved at once. Changing the week in use changes the routine as well, unless the learner had changed that. A week before the one in use says how many of its lessons and texts are still to finish (`Course.unfinished`). **In use** and **This week** stand beside a week's date, or under it in every week when one of them would leave the date too little room.
 
+Changing the weeks:
+
+- **Add a week** under the list adds one without steps at the end. **Edit** turns the rows into ones that can be dragged by their handle, or anywhere on them with a mouse, and each opens a menu: **Move week 3 earlier**, **Move week 3 later**, **Add a week after this one**, **Duplicate this week**, and **Remove this week**. A screen reader has the same five as actions of the row. **Done** or Back ends it. The last two are also in the menu of a week's own page.
+- `Course.adding`, `Course.moving`, and `Course.removing` say what becomes of the numbers and the dates. A week with steps takes the number and the date of the place it goes to. A week off with a date keeps both, and the others go around it. Without dates, a week off moves like any other.
+- A week that is over by its date leaves its place empty when it is removed, since the weeks after it have their time already. The only week can't be removed, and a routine can't go past 40.
+- The learner goes on with the week they use, under its new number, and nothing in it changes (`Courses.rearrange`). When that week is removed, it stays in use as a routine of its own, as after **Delete**.
+- Every change is saved at once and has **Undo**, which keeps what was changed inside the weeks since then (`ChangedWeeks.undone`).
+
 Reading a message:
 
 - `CourseForm` reads and writes the lines of a message, from `OuiLearn-routine:2:` to `:end`. [COURSE-ROUTINES.md](COURSE-ROUTINES.md) explains the lines and lists every name they can have. `tools/build_course_routines.py` writes that page from the content (see [CONTENT.md](CONTENT.md#course-routinesmd)).
@@ -647,6 +655,8 @@ Reading a message:
 - `from Thu | my text | Une fin de semaine à Québec` names a text of the learner's own by its title. The app looks for the title in the message first, then in Reading, where the newest text with that title counts. **Share this routine** puts those texts under the routine. If two of them have the same title, the second gets a number.
 - `RoutineGetScreen` shows `PastedErrors` first when a line can't be used, and then the weeks without those lines. A wide window has the message itself beside them, with its lines numbered, to correct and check again.
 - Nothing is saved until the learner uses a week, saves the routine for later, or opens a week to change it. If they have one with the same name, the weeks in the message replace those with the same numbers, and the others stay. They can keep both instead.
+- **Share this routine** ends its message with how many weeks there are. A message that has them all takes the whole routine's place, and the page says how many weeks go. **Share this week** and what an assistant writes have no such line, so they never remove a week.
+- With dates, a number is a week of the calendar, so the learner stays in the week with their number. Without dates, the app finds the week in use by its subject and steps, in case a week was added before it (`Course.numbersIn`).
 
 #### The first two weeks
 

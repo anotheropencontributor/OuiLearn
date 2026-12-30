@@ -35,6 +35,7 @@ OuiLearn is meant to work with a screen reader, large text, higher contrast, and
 - Sideways swipes between tabs, out of a screen, and on to the next question can be turned off with **Swipe gestures**. Every swipe has a button that does the same. A mouse never swipes, so a computer has no such setting.
 - The practice tiles on Today can be moved without dragging. On a phone or tablet, the screen reader lists **Move earlier**, **Move later**, and **Take off Today** among a tile's actions, by the tile's name. With a keyboard, press **Edit**, then Enter on a tile for the same three. The tiles don't shake while animations are off.
 - The words of a sentence that is built from tiles can be moved without dragging too. The screen reader says where each word stands, such as "2 of 5", and lists **Move earlier** and **Move later** among its actions, by the word.
+- The weeks of a routine can be moved without dragging too. After **Edit**, each week opens a menu with **Move week 3 earlier** and **Move week 3 later**, and a screen reader lists both among the week's actions.
 
 ### Screen readers
 

@@ -558,6 +558,10 @@ A course book or a class moves on every week, so a routine can have several week
 
 These routines are written in plain lines and not in a code, because people write them outside the app and correct them there. A slip in one line would otherwise lose the whole plan. The app names each line it can't use and keeps the rest. It offers names that come close and never picks one, since a wrong lesson would look right to whoever reads the plan.
 
+A class falls behind, or a week turns out to be too full, so the weeks can be moved, added, and removed in the app. The dates belong to the places and not to the weeks: whoever puts a week in wants the rest of the term a week later. A holiday is the exception, since the calendar sets it and not the class. Dragging is part of **Edit** and not of the list itself, where a slip of the thumb would change the dates of a whole term. The menu does the same for anyone who can't drag or would rather not.
+
+Removing a week doesn't ask first, because **Undo** brings it back with everything in it. A learner who is in that week keeps its steps. The plan can lose a week, but what someone is doing today doesn't disappear under them.
+
 A week off is a rest the plan asked for, so its days don't end the streak. They don't add to it either, since the streak counts the days that were practised. Whoever goes on to the next week early has chosen to practise, and those days count.
 
 The pages say routine and week, never course or class. Someone who learns alone can plan a month with them.

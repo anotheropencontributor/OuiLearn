@@ -130,7 +130,7 @@ class LearnSectionsTest {
         open(1280, app) {
             click("Learn")
             waitFor("1,000 correct answers")
-            assertEquals(listOf(4), rows(NAMES.subList(3, 7)).map { it.size })
+            assertEquals(listOf(4), rows(NAMES.subList(4, 8)).map { it.size })
         }
     }
 
@@ -140,8 +140,9 @@ class LearnSectionsTest {
             open(width, app) {
                 click("Learn")
                 waitFor("All practice")
-                assertEquals(listOf(2, 2, 2, 2), rows(NAMES).map { it.size }, "at $width")
-                assertEquals(1, rows(NAMES).flatten().map { it.size }.distinct().size, "$width: one size")
+                assertEquals(listOf(2, 2, 2, 2, 1), rows(NAMES).map { it.size }, "at $width")
+                // The ninth has a row to itself, and fills it.
+                assertEquals(1, rows(NAMES).flatten().dropLast(1).map { it.size }.distinct().size, "$width: one size")
             }
         }
     }
@@ -155,7 +156,7 @@ class LearnSectionsTest {
             open(width, app) {
                 click("Learn")
                 for (group in listOf("Grammar", "Phrases", "Listening")) waitFor(group)
-                assertEquals(List(4 / across) { across }, rows(NAMES.subList(3, 7)).map { it.size }, "at $width")
+                for (four in listOf(NAMES.subList(0, 4), NAMES.subList(4, 8))) assertEquals(List(4 / across) { across }, rows(four).map { it.size }, "at $width")
                 val listening = onAllNodes(texts).fetchSemanticsNodes() + rows(listOf("Listen to a text")).flatten()
                 assertEquals(List(4 / across) { across }, listening.groupBy { it.positionInRoot.y }.values.map { it.size }, "at $width")
                 onAllNodes(texts).onLast().performScrollTo().performClick()
@@ -213,8 +214,8 @@ class LearnSectionsTest {
     }
 
     private companion object {
-        val NAMES = listOf("Le or la?", "Conjugation", "Common mistakes", "Expressions", "Constructions", "Linking words", "What to say", "Listen to a text")
+        val NAMES = listOf("Le or la?", "Small words", "Conjugation", "Common mistakes", "Expressions", "Constructions", "Linking words", "What to say", "Listen to a text")
         val ICON = ImageVector.Builder("mark", 24.dp, 24.dp, 24f, 24f).build()
-        val NINE = (NAMES + "Small words").map { Tile(ICON, it, "What it is, in a few words") {} }
+        val NINE = NAMES.map { Tile(ICON, it, "What it is, in a few words") {} }
     }
 }

@@ -131,7 +131,7 @@ class TodayTest {
             }
             fun ended(by: String) = assertTrue(shows("Edit") && !shows("Done"), "the tiles still move after $by")
             fun tab(name: String) = onAllNodes(named(name) and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
-            fun keys(key: Key) = onAllNodes(isRoot()).onFirst().performKeyInput { withKeyDown(Key.CtrlLeft) { pressKey(key) } }
+            fun keys(key: Key) = onAllNodes(isRoot()).onFirst().performKeyInput { withKeyDown(commandKey) { pressKey(key) } }
 
             edit()
             click("Take Conjugation off Today")

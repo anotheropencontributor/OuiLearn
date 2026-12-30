@@ -428,6 +428,9 @@ class ProgressTest {
         late.showWeeks(true)
         assertEquals(3, late.state.value.shown!!.week!!.number)
         assertEquals(1, pictures(id, start = 1).second.shown!!.week!!.number)
+        // Once the teacher has taken the last week out, whoever is still in it isn't in "week 4 of 3".
+        runBlocking { app.container.courses.get(id)!!.let { app.container.courses.replace(id, it.copy(weeks = it.weeks.dropLast(1))) } }
+        assertEquals(4 to null, runBlocking { app.container.settings.current().routine.week } to pictures(id).second.shown!!.now)
     }
 
     @Test

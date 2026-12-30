@@ -114,7 +114,8 @@ class CourseShareViewModel(private val id: String, private val start: Int?, priv
     private suspend fun read(): List<SharedCourse> {
         val course = data.courses.get(id) ?: return emptyList()
         val inUse = data.settings.current().routineOf(id)
-        val now = inUse?.week
+        // A week that a shorter version of the routine no longer has can still be in use.
+        val now = inUse?.week?.takeIf { course.week(it) != null }
         val from = Sources(
             done = data.share.done(),
             lessons = data.content.lessons().lessons.associateBy { it.id },

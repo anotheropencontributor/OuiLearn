@@ -86,6 +86,7 @@ Your progress stays as it is.
 - From B1, a round of **Le or la?** has fewer of the easiest nouns, and **Endings only** starts with the endings that mislead most. Nouns you missed still come back first.
 - The mix in **Common mistakes** and the situations in **What would you say?** are now near your level. They used to come from every level. You can still open and practise any of them from its list.
 - Another mix brings questions you haven't had yet, and a situation comes back only after all the others.
+- A round of **Le or la?** goes on where it was when you lower your level from C1 or C2 in the middle. It used to start again.
 
 ## 2.2.0 (versionCode 32)
 

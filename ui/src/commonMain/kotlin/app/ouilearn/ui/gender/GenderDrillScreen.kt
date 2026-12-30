@@ -198,13 +198,14 @@ fun GenderDrillScreen(
     }
     val nounCards = lessonNounCards(bundled, inQueue)
     // The screen can be in French; a card made from a question keeps its meaning in English.
-    val englishMeanings = remember(file) { file?.let { GenderTrainer.specials(it, english = true) }.orEmpty().associate { it.id to it.meaning } }
+    val englishMeanings = remember(bundled) { bundled?.let { GenderTrainer.specials(it, english = true) }.orEmpty().associate { it.id to it.meaning } }
 
     val rounds = rememberRounds()
     val levels = exceptionLevels(bundled)
     val first = pool?.let { words ->
-        if (file == null || levels == null) return@let null
-        val all = remember(file, words, english) { (GenderTrainer.specials(file, english) + words).associateBy { it.id } }
+        if (bundled == null || file == null || levels == null) return@let null
+        // With the rarer exceptions, which a round can hold from before the level went down in Settings.
+        val all = remember(bundled, words, english) { (GenderTrainer.specials(bundled, english) + words).associateBy { it.id } }
         // Picked once and kept by id: the missed words change with every answer, and the nouns with a
         // new card or another level, so picking again after a rotation would give other questions.
         val ids = rememberSaveable(rounds.number) {

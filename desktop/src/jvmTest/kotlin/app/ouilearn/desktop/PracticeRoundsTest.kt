@@ -655,6 +655,39 @@ class PracticeRoundsTest : RoundTests() {
         }
     }
 
+    /** The exceptions at C1 and C2 go with the level, and a round picked with them still asks them after a change to B2. */
+    @Test
+    fun aRoundWithRarerExceptionsWaitsThroughALowerLevel() {
+        val rare = runBlocking {
+            container.settings.update { it.copy(startLevel = Level.C1) }
+            GenderTrainer.specials(container.content.genderFile(), english = true).filter { it.id in setOf("x:apogée", "x:scarabée", "x:mausolée") }
+        }
+        assertEquals(3, rare.size)
+        rare.forEach { container.genderHistory.record(it.id, correct = false) }
+        play({ GenderDrillScreen(onBack = {}, infinite = false) }) {
+            waitUntil(timeoutMillis = 60_000) { shows("1 of 20") }
+            press("Masculine")
+            waitForIdle()
+            press("Next")
+            waitForIdle()
+            val place = texts().first { Regex("2 of \\d+").matches(it) }
+            leaveAndComeBack { container.settings.update { it.copy(startLevel = Level.B2) } }
+            waitUntil(timeoutMillis = 30_000) { shows("Masculine") }
+            assertTrue(shows(place), "${texts()}")
+            val terms = rare.map { plain(it.term) }
+            val asked = HashSet<String>()
+            while (!shows("Another round")) {
+                texts().filterTo(asked) { it in terms }
+                press("Masculine")
+                waitForIdle()
+                press("Next")
+                waitForIdle()
+            }
+            // The first question of the round can be one of the three.
+            assertTrue(asked.size >= 2, "$asked")
+        }
+    }
+
     @Test
     fun endingsKeepTheirOrderWhenTheLevelChanges() = play({ GenderDrillScreen(onBack = {}, infinite = false, endingsMode = true) }) {
         val size = runBlocking { container.content.genderFile().endings.size }

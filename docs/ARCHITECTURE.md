@@ -184,7 +184,7 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 | [Buttons and rows](FEATURES.md#buttons-and-rows) | `ui/components/Buttons.kt`, `ui/components/Chevron.kt` |
 | [Motion and gestures](FEATURES.md#motion-and-gestures) | `ui/OuiLearnNavHost.kt`, `ui/components/Gestures.kt` |
 | [Vibration and sounds](FEATURES.md#vibration-and-sounds) | `ui/components/Haptics.kt`, `ui/platform/Sounds.kt`, `sound/Sounds.kt` in the app |
-| [Wide screens](FEATURES.md#wide-screens) | `ui/components/WideLayout.kt`, `ui/Tabs.kt`, and `ui/components/Fold.kt` and `HalfOpen.kt` for phones that fold |
+| [Wide screens](FEATURES.md#wide-screens) | `ui/components/WideLayout.kt`, `ui/Tabs.kt`, `ui/components/AppSheet.kt`, `AppWindow.kt`, and `PageWindow.kt` for windows over a page, and `ui/components/Fold.kt` and `HalfOpen.kt` for phones that fold |
 | [Keyboard](FEATURES.md#keyboard) | `ui/components/Shortcuts.kt` |
 | [Mouse](FEATURES.md#mouse) | `ui/components/PointerInput.kt`, with `android` and `jvm` versions |
 | [Setup and tour](FEATURES.md#setup-and-tour) | `ui/onboarding`, `ui/tutorial` |

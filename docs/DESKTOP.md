@@ -89,7 +89,7 @@ On a Mac, About, Settings, and Quit are in the OuiLearn menu, and the menu of th
 | Ctrl K or Ctrl F | ⌘K or ⌘F | Search |
 | Ctrl comma | ⌘ comma | Settings |
 | Ctrl / or F1 | ⌘ / | The list of every shortcut |
-| Esc, Alt Left, or the mouse's back button | Esc, ⌘ [, or the mouse's back button | Close a panel or dialog, or else go back |
+| Esc, Alt Left, or the mouse's back button | Esc, ⌘ [, or the mouse's back button | Close a window, panel, or dialog, or else go back |
 | Tab, Shift Tab | The same | The next or the previous button, row, or field |
 | The arrows | The same | The next button, tile, or row in that direction, or a little further down or up the page |
 | F6 | The same | From a list to the page beside it, and back |

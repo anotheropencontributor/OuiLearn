@@ -448,7 +448,7 @@ Code: `ui/components/Links.kt`.
 - The reverse links are worked out when a screen opens. For a word's lessons and texts (`WordFinder.lessonUses()` and `textUses()`), everything is read with the word finder once, on the first page that needs it, and the result is kept with that finder.
 - A lesson's or a mistake's `Practice` (`core/lessons/Practice.kt`) becomes a **Practise it** row (`practiceLinks`). A topic there starts a session with the topic's words (`LinkKind.TopicPractice`), where other topic links open its page.
 - A Conjugation link carries its tenses in `ConjugationRoute(tenses)`, or one verb in `ConjugationRoute(verb)`, and starts one session with them. A phrase trainer link carries its cards in `PhraseRoute(kind, focus)` and starts one round with them asked first (`PhraseViewModel.startFocused`), even at a level the learner leaves out. Neither is saved as the learner's choice, and going back to the setup shows their own.
-- `InfoButton` opens a sheet for a `FeatureInfo`, which names its text and the `InfoSetting`s it can change in place.
+- `InfoButton` opens a sheet, or [a window on a computer](#windows-over-a-page), for a `FeatureInfo`, which names its text and the `InfoSetting`s it can change in place.
 
 ## Browse, routine, and progress
 
@@ -889,6 +889,16 @@ In a round:
 
 - `RoundOverview` is the panel's content: the round's place, a bar where the round has an end, a note, and an action such as **Change setup**. `cornerOverview()` is true while there is room for it. The top bar then has the page's name instead of the round's place.
 - `QuestionPage` lays out one question, with `AnswerChoice` for a choice and `TypedAnswer` for a typed one. Once it is answered, `AnswerPanel` stands at the foot with the verdict, the answer, up to two links (more go in its menu), and Next.
+
+#### Windows over a page
+
+What rises from the bottom of a phone stands in a window over the page on a computer and on a tablet. `AppSheet` (`ui/components/AppSheet.kt`) decides which, with `opensInWindow`, and has the same content either way. Use it for anything to read or choose over a page, rather than `ModalBottomSheet`.
+
+- A window is as high as its content, up to the height of the app's window, and as wide as its `WindowSize`. Its title and ✕ stay in place while the rest scrolls. It fades in and out, or appears at once with animations off.
+- ✕, Esc, and a click outside close it, and the focus returns to where it was. While something is typed in it (`typed`), a click outside leaves it open. A dialog with fields does the same through `keepsTyped`.
+- The explanation of a word in a text stands beside the text (`WordSide`), or under or over the sentence, so that the sentence stays in sight where there is room.
+- On a computer, some whole pages also open this way: adding a step, long-term goals, reminders, pasting a routine, sharing a routine, a course, or a text, and the page for a finished level. `OuiLearnNavHost` registers them with `task`, `windowSize` gives their width, and `PageInWindow` draws them. The page under one stays as it was.
+- Such a page tells its window about itself with `InWindow`: whether something is typed, and whether it has a step to go back to. A step adds a back arrow, and Esc goes back one step at a time.
 
 #### Scrolling beside a column
 

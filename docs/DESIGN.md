@@ -316,6 +316,14 @@ A tablet should not look like a stretched phone. On a wide screen the tabs move 
 
 Today puts the study panel and the next step side by side, and the routine beside them where three cards have room. Under them, what was left unfinished and the words that keep slipping stand beside the practice tiles, and both columns end at the same height. One or two slipping words would leave most of a column empty, so they go under the tiles, unless the routine shares the column, which it does only without a card at the top, or the window is too low for them there. Under the three cards the tiles are a little lower, and only the words that fit are listed, so that the page keeps to a window of the usual size. A tablet held upright has them one under the other, with the tiles two to a row where there is room, so the page doesn't stop halfway down. The search, the word list, Grammar, Situations, Topics, and Look up show what is chosen beside the list, so the list stays in view.
 
+#### Windows on a computer
+
+A sheet that slides up from the bottom suits a thumb. On a computer it is far from the pointer, as wide as a phone in the middle of a large screen, and has a handle that nobody drags with a mouse. So an explanation, a filter, or a short task such as adding a step opens in a window over the page, with a title and a ✕. It is as large as what it shows, and the page stays in sight around it.
+
+A click beside a window closes it, as it does a menu. It would be a costly slip with a pasted routine or a report half written, so once something is typed, only ✕, Esc, or a button closes the window. Writing a card or a text stays a page of its own, because it takes longer and needs the room.
+
+The explanation of a tapped word would cover the sentence it explains if it stood in the middle, so it opens beside the text.
+
 #### The overview beside a page
 
 A page that is read (a text, a lesson, a situation, a common mistake, or a word's own page) gets an overview in a panel beside it once the page is wide enough. The panel holds what would otherwise sit above or below the text, such as a text's title, its place among its pages, its note, and its glossary, or a lesson's aim, outline, and words. The panel stands on the tabs' side, as a book's contents do, and keeps its place while the text scrolls. It is spaced on one rhythm: 24 dp between its sections, 8 dp from a heading to what it heads, and 16 dp before a button or a progress bar.

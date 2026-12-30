@@ -161,9 +161,9 @@ data class LevelCount(val level: String, val total: Int, val started: Int)
 
 /**
  * The words of a CEFR level: those [learned] in study, those [marked] I know it, those in their first
- * steps ([learning]), and those marked Not sure ([unsure]).
+ * steps ([learning]), and those marked Not sure ([unsure]). Those [ignored] aren't in the [total].
  */
-data class LevelProgress(val level: String, val total: Int, val learned: Int, val marked: Int, val learning: Int, val unsure: Int) {
+data class LevelProgress(val level: String, val total: Int, val learned: Int, val marked: Int, val learning: Int, val unsure: Int, val ignored: Int) {
     val known: Int get() = learned + marked
 }
 

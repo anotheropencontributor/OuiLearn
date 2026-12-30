@@ -120,6 +120,84 @@ class FinishedLevelsTest {
         with(finishedLevels.page(listOf(Level.A2, Level.B1))) { assertEquals(Triple(100, 100, Level.B2), Triple(known, total, next)) }
     }
 
+    /** A word that never comes up doesn't stand between the learner and the end of the level. */
+    @Test
+    fun ignoredWordsLeaveTheLevel() = app {
+        at(Level.A2)
+        learn(Level.A2, 1..40)
+        mark(Level.A2, 31..49, Flag.Ignored)
+        with(progress(Level.A2)) { assertEquals(Triple(30, 31, 19), Triple(known, total, ignored)) }
+        assertEquals(emptyList<Level>(), finishedLevels.toTell())
+        mark(Level.A2, 50..50, Flag.Ignored)
+        assertEquals(listOf(Level.A2), finishedLevels.toTell())
+        with(finishedLevels.page(listOf(Level.A2))) { assertEquals(30 to 30, known to total) }
+        // Brought back, they are there to learn again.
+        mark(Level.A2, 41..50, Flag.None)
+        assertEquals(emptyList<Level>(), finishedLevels.toTell())
+        assertEquals(40, progress(Level.A2).total)
+    }
+
+    @Test
+    fun anEasierLevelMostlyIgnoredIsNotedQuietly() = app {
+        at(Level.A2)
+        learn(Level.A1, 1..3)
+        mark(Level.A1, 4..50, Flag.Ignored)
+        assertEquals(emptyList<Level>(), finishedLevels.toTell())
+        assertEquals(setOf(Level.A1), settings.current().finishedLevels)
+    }
+
+    @Test
+    fun aLevelIgnoredToTheEndIsNotOffered() = app {
+        at(Level.A2)
+        learn(Level.A2, 1..50)
+        mark(Level.B1, 1..50, Flag.Ignored)
+        assertEquals(Level.B2, study.levelAfter(settings.current()))
+    }
+
+    /** Expressions turned off never come up, so they don't count unless started. Words count even while they are turned off. */
+    @Test
+    fun cardTypesTurnedOffLeaveTheLevel() {
+        val mixed = words.map { if (it.level == Level.A2 && it.id.substringAfter('-').toInt() > 40) it.copy(type = EntryType.Expression) else it }
+        app(entries = mixed) {
+            at(Level.A2)
+            learn(Level.A2, 1..41)
+            assertEquals(50, progress(Level.A2).total)
+            assertEquals(emptyList<Level>(), finishedLevels.toTell())
+            settings.update { it.copy(types = it.types - EntryType.Expression - EntryType.Idiom) }
+            assertEquals(41, progress(Level.A2).total)
+            assertEquals(listOf(Level.A2), finishedLevels.toTell())
+        }
+        app(entries = mixed) {
+            settings.update { it.copy(types = setOf(EntryType.Expression, EntryType.Idiom)) }
+            assertEquals(50, progress(Level.A2).total)
+        }
+        app(entries = mixed) {
+            settings.update { it.copy(types = EntryType.studied, decks = setOf("frequency")) }
+            assertEquals("only what was started of a set turned off", 41, progress(Level.A2).total)
+        }
+    }
+
+    /** The device has no room to save it, or a restore took it away: once told is enough for as long as the level is finished. */
+    @Test
+    fun whatWasToldIsForgottenWithTheProgress() = app {
+        at(Level.A2)
+        mark(Level.A2, 1..50)
+        finishedLevels.told(finishedLevels.toTell())
+        settings.update { it.copy(finishedLevels = emptySet()) }
+        assertEquals(emptyList<Level>(), finishedLevels.toTell())
+        mark(Level.A2, 1..50, Flag.None)
+        assertEquals(emptyList<Level>(), finishedLevels.toTell())
+        mark(Level.A2, 1..50)
+        assertEquals(listOf(Level.A2), finishedLevels.toTell())
+    }
+
+    @Test
+    fun movingUpNeverLowersTheLevel() = app {
+        at(Level.B2)
+        study.moveUp(settings, Level.B1)
+        assertEquals(Level.B2, settings.current().startLevel)
+    }
+
     @Test
     fun theLastLevelHasNoNext() = app {
         at(Level.C2)

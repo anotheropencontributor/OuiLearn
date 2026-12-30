@@ -276,8 +276,17 @@ A word has been started once any of its cards isn't new or is marked **I know it
 
 ## Finished levels
 
-A level is finished once 98 % of its words are [known](#known) (`LevelProgress.isFinished`). The rest leaves room for words the learner set aside. Ignored words count in the total, so someone who ignores more than one word in fifty doesn't finish the level.
+A level is finished once 98 % of its words are [known](#known) (`LevelProgress.isFinished`). The rest leaves room for words not met yet or still in their first steps.
 
-The page about a finished level is shown once, and the level is then kept in `Settings.finishedLevels` (key `finished_levels`, in backups). From then on it stays finished, whatever words an update or another region adds or moves out. The new words count on Progress and come as new cards like any other. Only a learner who takes back marks or resets words until fewer than half are known has the level open again, and is told anew. An easier level the learner mostly marked as known is kept without a page.
+The total has the words that can come up (`CardDao.observeLevelProgress`):
 
-`StudyRepository.moveUp` changes `startLevel` and adds the level to `Settings.levels`, or a learner who had left it out would get none of its words.
+- Ignored words are left out, also those that were known before.
+- So are words of the other region, and of a card type or the **Expressions and idioms** set turned off in Settings, unless the learner started them, marked them, or asked for them.
+- Plain words and the frequent ones count even while they are turned off. A level is mostly those, and someone who studies only expressions for a while hasn't finished it.
+- **Levels to study** doesn't change a total. A level left out would otherwise look finished after its first few words.
+
+`CardDao.levelStarted`, behind the offer to move up, leaves out the same words. A level with nothing left to study isn't offered.
+
+The page about a finished level is shown once, and the level is then kept in `Settings.finishedLevels` (key `finished_levels`, in backups). From then on it stays finished, whatever words an update or another region adds or moves out. The new words count on Progress and come as new cards like any other. Only a learner who takes back marks or resets words until fewer than half are known has the level open again, and is told anew. An easier level the learner mostly marked as known or ignored is kept without a page.
+
+`StudyRepository.moveUp` changes `startLevel` and adds the level to `Settings.levels`, or a learner who had left it out would get none of its words. It never lowers the level.

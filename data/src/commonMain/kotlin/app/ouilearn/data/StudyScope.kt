@@ -165,6 +165,6 @@ suspend fun CardDao.untriagedWords(scope: StudyScope): List<EasyWord> =
 fun CardDao.observeUntriaged(scope: StudyScope): Flow<Int> =
     observeUntriaged(scope.startLevel, scope.decks, scope.topics, scope.regions)
 
-suspend fun CardDao.levelStarted(scope: StudyScope, level: String): LevelCount = levelStarted(level, scope.regions)
+suspend fun CardDao.levelStarted(scope: StudyScope, level: String): LevelCount = levelStarted(level, scope.regions, scope.types, scope.decks)
 
-fun CardDao.observeLevelProgress(scope: StudyScope): Flow<List<LevelProgress>> = observeLevelProgress(scope.regions)
+fun CardDao.observeLevelProgress(scope: StudyScope): Flow<List<LevelProgress>> = observeLevelProgress(scope.regions, scope.types, scope.decks)

@@ -644,7 +644,9 @@ private fun TodayQuestion(vm: TodayViewModel, settings: Settings?, offer: Offer?
     val fewerNew by vm.fewerNew.collectAsStateWithLifecycle()
     val finished by vm.finished.collectAsStateWithLifecycle()
     val asks = when {
-        finished.isNotEmpty() -> Asked.Level
+        // A question would otherwise flash up before the page that takes its place.
+        finished == null -> null
+        !finished.isNullOrEmpty() -> Asked.Level
         offer != null -> Asked.Offer
         offersPlan -> Asked.Plan
         fewerNew != null -> Asked.FewerNew
@@ -653,7 +655,7 @@ private fun TodayQuestion(vm: TodayViewModel, settings: Settings?, offer: Offer?
     LaunchedEffect(asks) { if (asked == null || asks == Asked.Offer || asks == Asked.Level) asked = asks }
     if (settings == null) return
     // Only while Today is in front, so it never comes over a card for someone who was quicker.
-    val opens = finished.isNotEmpty() && nothingElseAsks(settings)
+    val opens = !finished.isNullOrEmpty() && nothingElseAsks(settings)
     LaunchedEffect(opens) { if (opens) onOpen(LevelFinishedRoute(vm.takeFinished().joinToString(",") { it.name })) }
     FirstWeeksQuestion(settings, offersPlan && offer == null && asked == Asked.Plan, onShow = { onOpen(FirstWeeksRoute) }, onAnswer = vm::answerPlan)
     FewerNewQuestion(settings, fewerNew.takeIf { offer == null && asked == Asked.FewerNew }, onAnswer = vm::answerFewerNew)

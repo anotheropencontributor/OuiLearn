@@ -137,11 +137,11 @@ class StudyRepositoryTest {
         val regions = plenty.regionsToStudy.map { it.name }
         assertTrue(repo.buildQueue(plenty).none { it.entryId == "s1" })
         assertEquals(20, freshCount(plenty))
-        assertEquals(20, db.cards().observeLevelProgress(regions).first().single { it.level == "A2" }.total)
+        assertEquals(20, db.cards().observeLevelProgress(StudyScope(plenty)).first().single { it.level == "A2" }.total)
 
         repo.prioritise("s1")
         assertEquals("s1", repo.buildQueue(plenty).first().entryId)
-        assertEquals(21, db.cards().observeLevelProgress(regions).first().single { it.level == "A2" }.total)
+        assertEquals(21, db.cards().observeLevelProgress(StudyScope(plenty)).first().single { it.level == "A2" }.total)
     }
 
     @Test
@@ -162,7 +162,7 @@ class StudyRepositoryTest {
         assertEquals(setOf("ls-a2-time-1", "ls-a2-time-2"), repo.buildQueue(plenty).map { it.entryId }.filter { it.startsWith("ls-") }.toSet())
         // Once started, a sentence is a card in the queue but never a word of its level.
         makeReview("ls-a2-time-1", Direction.Recognition, noon - day)
-        assertEquals(20, db.cards().observeLevelProgress(regions).first().single { it.level == "A2" }.total)
+        assertEquals(20, db.cards().observeLevelProgress(StudyScope(plenty)).first().single { it.level == "A2" }.total)
         // A lesson passed again adds nothing twice.
         assertEquals(0, repo.addLessonSentences(listOf("a2-time")))
     }

@@ -10,6 +10,7 @@ Your progress stays as it is.
 
 - When you know 98% of your level's words, a page says so once and lets you move up or stay. It opens over **Today** when your cards are done, never between two of them. If you stay, **Progress** keeps a button to move up later. After C2, the last level, there is nothing to choose.
 - **Progress** counts a level as done at the same 98%, where it used to be 95%. From then on it stays done, also when an update adds words to it. The new words are still there to learn.
+- Words you ignore no longer count in a level's total on **Progress**, and neither do card types or the expressions you turned off in Settings. The total can go down, and the words you know stay as they are. The offer to move up goes by the same words, so it can come sooner.
 - Moving up to a level you had left out under **Levels to study** now adds it there. Before, none of its words came.
 
 ### Phones that fold

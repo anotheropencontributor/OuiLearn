@@ -617,7 +617,7 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
     /** The first level above the learner's with plenty of words left to start, or null when there is none. */
     suspend fun levelAfter(settings: Settings): Level? {
         val scope = StudyScope(settings)
-        return Level.entries.firstOrNull { it > settings.startLevel && !db.cards().levelStarted(scope, it.name).mostlyStarted }
+        return Level.entries.firstOrNull { level -> level > settings.startLevel && db.cards().levelStarted(scope, level.name).let { it.total > 0 && !it.mostlyStarted } }
     }
 
     private val LevelCount.mostlyStarted: Boolean get() = total > 0 && started >= total * MOST_OF_A_LEVEL
@@ -641,10 +641,13 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
 
     /**
      * Moves the learner up to [to], in the levels they study as well: with it left out there, as after
-     * choosing only a few in Settings, no new word of it would come.
+     * choosing only a few in Settings, no new word of it would come. A learner who is there already, or
+     * further, stays where they are.
      */
     suspend fun moveUp(settings: SettingsRepository, to: Level) {
-        levelChanged(from = settings.current().startLevel, to = to)
+        val from = settings.current().startLevel
+        if (to <= from) return
+        levelChanged(from, to)
         settings.update { it.copy(startLevel = to, levels = it.levels + to) }
     }
 

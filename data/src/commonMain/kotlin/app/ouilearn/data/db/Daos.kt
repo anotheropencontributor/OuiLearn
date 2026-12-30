@@ -256,6 +256,12 @@ private const val UNLISTED = """e.json LIKE '%"unlisted":true%'"""
 const val ASKED = 2
 const val LISTED = 1
 
+/**
+ * True for an entry `e` of a card type or set the learner studies. Plain words and the frequent ones count
+ * even while they are turned off: a level is mostly those, and would be finished without them.
+ */
+private const val OF_STUDIED_KIND = "((e.type = 'Word' OR e.type IN (:types)) AND (e.deck != 'core' OR e.deck IN (:decks)))"
+
 /** What [CardDao.fresh] returns: every new card, only the core deck's expressions and idioms, only the others, or only sentences. */
 const val PART_ALL = 0
 const val PART_PHRASES = 1
@@ -806,21 +812,22 @@ interface CardDao {
 
     /**
      * The words of each level for Progress: those of the learner's lists, and any other they have
-     * started or asked for, such as a topic's word or one from the other region.
+     * started or asked for, such as a topic's word or one from the other region. Those they ignore are
+     * counted apart from the total.
      */
     @Query(
         """
-        SELECT e.level AS level, COUNT(*) AS total, COALESCE(SUM($LEARNED), 0) AS learned, COALESCE(SUM($MARKED), 0) AS marked,
+        SELECT e.level AS level, SUM(COALESCE(a.flagRank, 0) != 3) AS total, COALESCE(SUM($LEARNED), 0) AS learned, COALESCE(SUM($MARKED), 0) AS marked,
             COALESCE(SUM(a.flagRank = 0 AND a.learnedCards = 0 AND a.newCards < a.totalCards), 0) AS learning,
-            COALESCE(SUM(a.flagRank = 1), 0) AS unsure
+            COALESCE(SUM(a.flagRank = 1), 0) AS unsure, COALESCE(SUM(a.flagRank = 3), 0) AS ignored
         FROM entries e LEFT JOIN ($SUMMED_CARDS WHERE $SAYS_MORE GROUP BY entryId) a ON a.entryId = e.id
         WHERE e.type != 'Sentence' AND NOT (e.custom = 1 AND e.term LIKE '-%')
-            AND ((e.region IN (:regions) AND e.deck != 'topics' AND NOT ($UNLISTED)) OR a.newCards < a.totalCards OR a.flagRank = 2 OR a.priority > 0)
+            AND ((e.region IN (:regions) AND e.deck != 'topics' AND $OF_STUDIED_KIND AND NOT ($UNLISTED)) OR a.newCards < a.totalCards OR a.flagRank = 2 OR a.priority > 0)
         GROUP BY e.level
         ORDER BY e.level
         """
     )
-    fun observeLevelProgress(regions: List<String>): Flow<List<LevelProgress>>
+    fun observeLevelProgress(regions: List<String>, types: List<String>, decks: List<String>): Flow<List<LevelProgress>>
 
     /**
      * The learner's words for the top of Browse, each counted as its list shows it: no sentences, and Le
@@ -885,7 +892,7 @@ interface CardDao {
     )
     fun observeLearned(since: Long, until: Long): Flow<List<LearnedAt>>
 
-    /** How many words of [level], in the learner's lists, they have started. This decides when to offer the next level. */
+    /** How many words of [level], in the learner's lists and not ignored, they have started. This decides when to offer the next level. */
     @Query(
         """
         SELECT :level AS level, COUNT(DISTINCT e.id) AS total,
@@ -893,10 +900,11 @@ interface CardDao {
         FROM entries e
         LEFT JOIN cards c ON c.entryId = e.id
         WHERE e.level = :level AND e.region IN (:regions) AND e.deck != 'topics' AND e.type != 'Sentence'
-            AND (NOT ($UNLISTED) OR EXISTS (SELECT 1 FROM cards s WHERE s.entryId = e.id AND (s.state != 'New' OR s.flag = 'Mastered' OR s.priority > 0)))
+            AND NOT EXISTS (SELECT 1 FROM cards s WHERE s.entryId = e.id AND s.flag = 'Ignored')
+            AND (($OF_STUDIED_KIND AND NOT ($UNLISTED)) OR EXISTS (SELECT 1 FROM cards s WHERE s.entryId = e.id AND (s.state != 'New' OR s.flag = 'Mastered' OR s.priority > 0)))
         """
     )
-    suspend fun levelStarted(level: String, regions: List<String>): LevelCount
+    suspend fun levelStarted(level: String, regions: List<String>, types: List<String>, decks: List<String>): LevelCount
 }
 
 data class CardMaturity(val state: String, val flag: String, val settled: Boolean, val cards: Int)

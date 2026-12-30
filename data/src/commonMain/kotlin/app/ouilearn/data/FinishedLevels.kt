@@ -17,7 +17,7 @@ import app.ouilearn.data.db.OuiDatabase
 import kotlinx.coroutines.flow.first
 import kotlin.concurrent.Volatile
 
-/** The percentage of a level's words to know for the level to be finished. The rest are words set aside or still slipping. */
+/** The percentage of a level's words to know for the level to be finished. The rest are words not met yet or still in their first steps. */
 private const val FINISHED_PERCENT = 98
 
 /** A level that was finished stays so down to this percentage. Only a learner who takes marks back or resets words gets below it. */
@@ -41,8 +41,8 @@ data class FinishedPage(val levels: List<Level>, val known: Int, val total: Int,
 
 /**
  * The levels whose words the learner has finished. Each is told once, on a page over Today, and stays
- * finished from then on ([Settings.finishedLevels]). An easier level they mostly marked as known is noted
- * without a word: that took them a minute, not months.
+ * finished from then on ([Settings.finishedLevels]). An easier level they mostly marked as known or ignored is
+ * noted without a word: that took them a minute, not months.
  */
 class FinishedLevels internal constructor(private val db: OuiDatabase, private val settings: SettingsRepository, private val study: StudyRepository) {
     /** Those told since the app started, also while the device has no room to save that. */
@@ -55,8 +55,8 @@ class FinishedLevels internal constructor(private val db: OuiDatabase, private v
         val progress = progress(now)
         val finished = progress.filter { it.isFinished(now.finishedLevels) }
         val lost = now.finishedLevels.intersect(progress.levels()) - finished.levels()
-        toldNow = toldNow - lost
-        val (tell, marked) = finished.filter { it.of !in now.finishedLevels && it.of !in toldNow }.partition { it.of == now.startLevel || it.learned > it.marked }
+        toldNow = toldNow.intersect(finished.levels())
+        val (tell, marked) = finished.filter { it.of !in now.finishedLevels && it.of !in toldNow }.partition { it.of == now.startLevel || it.learned > it.marked + it.ignored }
         if (marked.isNotEmpty() || lost.isNotEmpty()) settings.update { it.copy(finishedLevels = it.finishedLevels - lost + marked.levels()) }
         return tell.map { it.of }.sorted()
     }

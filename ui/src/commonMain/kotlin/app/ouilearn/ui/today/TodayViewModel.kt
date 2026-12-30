@@ -45,6 +45,7 @@ import app.ouilearn.ui.notes.noteLines
 import app.ouilearn.ui.platform.nowMillis
 import app.ouilearn.ui.reading.countKnownInTexts
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -137,13 +138,14 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
 
     val offers = Offers(data.deckReady, data.settings, data.study, viewModelScope, data.deck.paused)
 
-    private val _finished = MutableStateFlow<List<Level>>(emptyList())
+    private var looking: Job? = null
+    private val _finished = MutableStateFlow<List<Level>?>(null)
 
-    /** The levels to say now that their words are finished. */
-    val finished: StateFlow<List<Level>> = _finished.asStateFlow()
+    /** The levels to say now that their words are finished, or null while that is being looked up. */
+    val finished: StateFlow<List<Level>?> = _finished.asStateFlow()
 
     /** Takes [finished], for the page that says so. Not shown after all, they are there again on the next visit. */
-    fun takeFinished(): List<Level> = _finished.value.also { _finished.value = emptyList() }
+    fun takeFinished(): List<Level> = _finished.value.orEmpty().also { _finished.value = emptyList() }
 
     /** Whether to ask now about a plan for the first weeks. */
     val offersPlan: StateFlow<Boolean> = data.offersFirstWeeks().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
@@ -171,7 +173,10 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
 
     /** To call whenever Today comes to the front, as after a session. On an iPhone it can stay composed behind one. */
     fun lookForFinished() {
-        viewModelScope.launch {
+        // What an earlier visit found may not hold any more, and may have been told since.
+        looking?.cancel()
+        _finished.value = null
+        looking = viewModelScope.launch {
             data.deckReady.first { it }
             _finished.value = data.finishedLevels.toTell()
         }

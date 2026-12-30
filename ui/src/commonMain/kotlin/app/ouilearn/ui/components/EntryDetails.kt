@@ -66,6 +66,7 @@ import app.ouilearn.core.deck.Register
 import app.ouilearn.core.text.Inflection
 import app.ouilearn.data.Settings
 import app.ouilearn.data.WordBeside
+import app.ouilearn.data.WordsNamed
 import app.ouilearn.ui.entry.WordsBeside
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_listen
@@ -237,6 +238,8 @@ fun EntryDetails(
     ownPage: Boolean = onOpenEntry != null,
     /** What the word's page has already read, so that nothing is added to it once it is open. */
     beside: WordsBeside? = null,
+    /** The same for a study card, read while the question is up. */
+    named: WordsNamed? = beside?.named,
 ) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(16.dp)) {
         if (forms || meanings.isNotEmpty()) EntryMeaning(entry, settings, Modifier.fillMaxWidth(), meanings, centred)
@@ -254,15 +257,16 @@ fun EntryDetails(
         fun shown(alt: Alternative) = settings.showOtherRegion || alt.region == Region.All || alt.region == settings.region
         val opposites = entry.antonyms.filter(::shown)
         // « avoir la flemme » names « ne pas avoir le goût de »: on the page of « avoir le goût de » it is an opposite.
-        val named = entry.variants + entry.synonyms + entry.antonyms
-        val taught = (if (ownPage) beside?.taught ?: regionalWords(entry) else emptyList()).filter { (link) -> shown(link) && named.none { it.card == link.card } }
+        val listedHere = entry.variants + entry.synonyms + entry.antonyms
+        val taught = (if (ownPage) beside?.taught ?: regionalWords(entry) else emptyList()).filter { (link) -> shown(link) && listedHere.none { it.card == link.card } }
         // A synonym that only names the word gives way to the line that opens its card.
         val taughtTerms = taught.mapTo(HashSet()) { it.word.term }
-        val targets = if (onOpenEntry != null) beside?.named ?: namedCards(entry) else emptyMap()
+        val words = named ?: wordsNamed(entry) ?: WordsNamed()
+        val targets = if (onOpenEntry != null) words.targets else emptyMap()
         // The learner's own region first and the other last. Each word of one region has its label.
-        val listed = (entry.variants + entry.synonyms).filter { shown(it) && it.term !in taughtTerms }.map { it to null }
-        val synonyms = (listed + taught.map { it.word to it.wording }).sortedBy { (alt) ->
-            when (alt.region) {
+        val listed = (entry.variants + entry.synonyms).filter { shown(it) && it.term !in taughtTerms }.map { WordBeside(it, noun = words.nouns[it.term]) }
+        val synonyms = (listed + taught).sortedBy {
+            when (it.word.region) {
                 settings.region -> 0
                 Region.All -> 1
                 else -> 2
@@ -271,12 +275,12 @@ fun EntryDetails(
 
         if (synonyms.isNotEmpty()) {
             Section(stringResource(Res.string.section_other_ways)) {
-                synonyms.forEach { (alt, wording) -> AlternativeLine(alt, settings, onSpeak, onOpenEntry, onOpenGrammar, targets[alt.term], wording) }
+                synonyms.forEach { AlternativeLine(it, settings, onSpeak, onOpenEntry, onOpenGrammar, targets[it.word.term]) }
             }
         }
         if (opposites.isNotEmpty()) {
             Section(stringResource(Res.string.section_opposites)) {
-                opposites.forEach { AlternativeLine(it, settings, onSpeak, onOpenEntry, onOpenGrammar, targets[it.term]) }
+                opposites.forEach { AlternativeLine(WordBeside(it, noun = words.nouns[it.term]), settings, onSpeak, onOpenEntry, onOpenGrammar, targets[it.term]) }
             }
         }
 
@@ -428,12 +432,12 @@ private fun regionalWords(entry: Entry): List<WordBeside> {
     return words
 }
 
-/** What the word's synonyms and opposites open, where the deck doesn't name a card: « content » on « heureux ». */
+/** What the word's synonyms and opposites open and how they are shown, null until it is read. */
 @Composable
-private fun namedCards(entry: Entry): Map<String, AlternativeTarget> {
+fun wordsNamed(entry: Entry): WordsNamed? {
     val deck = appContainer().deck
-    val targets by produceState(emptyMap<String, AlternativeTarget>(), entry) { value = deck.namedBeside(entry) }
-    return targets
+    val read by produceState<Pair<Entry, WordsNamed>?>(null, entry) { value = entry to deck.namedBeside(entry) }
+    return read?.takeIf { it.first == entry }?.second
 }
 
 /** What tells the word apart from the ones learners mix up with it: « savoir » and « connaître ». On the word's own page the others open. */
@@ -500,15 +504,17 @@ private val SMALL_ICON_INSET = 14.dp
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun AlternativeLine(
-    alt: Alternative,
+    named: WordBeside,
     settings: Settings,
     onSpeak: (String) -> Unit,
     onOpenEntry: ((id: String, term: String) -> Unit)?,
     onOpenGrammar: ((term: String) -> Unit)?,
-    /** What a tap opens, unless [alt] names its card itself. */
+    /** What a tap opens, unless the word names its card itself. */
     target: AlternativeTarget? = null,
-    wording: String? = null,
 ) {
+    val alt = named.word
+    val noun = named.noun?.takeIf { settings.showArticles }
+    val said = noun?.text ?: alt.term
     val presses = remember { MutableInteractionSource() }
     val card = alt.card ?: (target as? AlternativeTarget.Card)?.id
     val onOpen: (() -> Unit)? = when {
@@ -534,10 +540,10 @@ private fun AlternativeLine(
                 verticalArrangement = Arrangement.spacedBy(4.dp),
                 itemVerticalAlignment = Alignment.CenterVertically,
             ) {
-                if (target == AlternativeTarget.Words) FrenchPhrase(fr(alt.term), style) else Text(saidInFrench(fr(alt.term)), style = style)
-                CardTags(region = alt.region, register = alt.register.takeIf { settings.showRegister && it != Register.Neutral }, gender = alt.gender)
+                if (target == AlternativeTarget.Words) FrenchPhrase(fr(said), style) else WholeText(saidInFrench(fr(said)), style)
+                CardTags(region = alt.region, register = alt.register.takeIf { settings.showRegister && it != Register.Neutral }, gender = alt.gender ?: noun?.gender)
             }
-            wording?.let {
+            named.wording?.let {
                 Text(stringResource(Res.string.alternative_for, fr(it)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             alt.note?.let {
@@ -546,7 +552,7 @@ private fun AlternativeLine(
         }
         if (onOpen != null) Chevron(Modifier.padding(start = 8.dp), presses = presses)
         Spacer(Modifier.width(4.dp))
-        IconButton(onClick = { onSpeak(alt.term) }, modifier = Modifier.pastEnd(SMALL_ICON_INSET)) {
+        IconButton(onClick = { onSpeak(said) }, modifier = Modifier.pastEnd(SMALL_ICON_INSET)) {
             Icon(
                 Icons.AutoMirrored.Outlined.VolumeUp,
                 contentDescription = stringResource(Res.string.action_listen),

@@ -262,7 +262,7 @@ object Articles {
         "hémoglobine", "héparine", "héroïsme", "hérédité", "hétérosexualité", "hôtellerie",
     )
 
-    private fun isNoun(entry: Entry): Boolean = when (entry.pos) {
+    internal fun isNoun(entry: Entry): Boolean = when (entry.pos) {
         "nom", "abréviation" -> true
         null -> entry.type == EntryType.Word
         else -> false

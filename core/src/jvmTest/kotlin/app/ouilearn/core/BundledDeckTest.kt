@@ -27,6 +27,8 @@ import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.LINKS
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.LinkedNoun
+import app.ouilearn.core.deck.LinkedNouns
 import app.ouilearn.core.deck.NounsWithoutUn
 import app.ouilearn.core.deck.PartOfSpeech
 import app.ouilearn.core.deck.PhraseFamily
@@ -474,6 +476,73 @@ class BundledDeckTest {
         assertNull(opened("a-part")["sauf"])
         assertEquals("lx-trouver-verb", opened("lx-etre-verb")["se trouver"])
         assertEquals("lx-planter-verb", opened("lx-gourer-verb")["se planter"])
+    }
+
+    private val cardsById by lazy { all.associateBy { it.id } }
+
+    /** What a tap on [alt] opens on [entry]'s page, when that is a card. */
+    private fun cardBeside(entry: Entry, alt: Alternative): Entry? =
+        (AlternativeCards.opens(alt, entry, candidates(alt.term), emptyMap()) as? AlternativeTarget.Card)?.let { cardsById.getValue(it.id) }
+
+    /** How [id]'s page shows [term], one of its synonyms or opposites. */
+    private fun listed(id: String, term: String): LinkedNoun? {
+        val entry = cardsById.getValue(id)
+        val alt = (entry.variants + entry.synonyms + entry.antonyms).first { it.term == term }
+        return LinkedNouns.shown(alt, entry, cardBeside(entry, alt))
+    }
+
+    @Test
+    fun aNounsPageListsOtherNounsWithTheirArticle() {
+        val shown = mapOf(
+            ("lx-grand-noun" to "petit") to "un petit / une petite",
+            ("lx-hypermarche-noun" to "grande surface") to "une grande surface",
+            ("lx-bon-noun" to "coupon") to "un coupon",
+            // Only the woman, or only the man.
+            ("blonde" to "copine") to "une copine",
+            ("blonde" to "petite amie") to "une petite amie",
+            ("chum" to "petit ami") to "un petit ami",
+            // Another form of the card's word.
+            ("qc-gougounes" to "tongs") to "des tongs",
+            ("tp-paperasse" to "papiers") to "des papiers",
+            ("lx-malchance-noun" to "manque de chance") to "un manque de chance",
+            ("lx-menstruation-noun" to "règles") to "les règles",
+            // Another sense than the card's title.
+            ("fer-a-repasser" to "fer") to "un fer",
+            // Without a card.
+            ("lx-carafe-noun" to "pot à eau") to "un pot à eau",
+            ("lx-guerre-noun" to "paix") to "la paix",
+        )
+        assertEquals(shown, shown.mapValues { (word, _) -> listed(word.first, word.second)?.text })
+        assertEquals(LinkedNoun("l'audace", Gender.Feminine), listed("hardiesse", "audace"), "the article hides the gender")
+        assertNull(listed("lx-midi-noun", "minuit"), "its card has no article")
+        assertNull(listed("coloc", "colocataire"), "its card has both genders in one word and no article")
+        assertNull(listed("lx-tranquillite-noun", "calme"), "its card is the adjective")
+        // On an adjective's page nothing is a noun, whatever the card is.
+        assertNull(listed("lx-grand-adj", "petit"))
+        assertNull(listed("lx-dingue-adj", "cinglé"))
+    }
+
+    /** A noun left bare among others with an article looks like an adjective. The ones here have no article to show. */
+    @Test
+    fun noNounIsListedWithoutItsArticleByMistake() {
+        val bare = mutableSetOf<String>()
+        val used = mutableSetOf<String>()
+        for (entry in all.filter { it.pos == "nom" }) for (alt in entry.variants + entry.synonyms + entry.antonyms) {
+            val card = cardBeside(entry, alt)
+            val noun = LinkedNouns.shown(alt, entry, card)
+            if (noun != null) {
+                assertTrue(noun.text.contains(alt.term, ignoreCase = true), "${entry.id}: ${noun.text}")
+                assertFalse(noun.text.startsWith("de le"), "${entry.id}: ${noun.text}")
+            }
+            if (alt.term in LinkedNouns.COUNTED[entry.id].orEmpty()) used += "${entry.id}: ${alt.term}"
+            if (card == null && alt.gender == null && alt.term in LinkedNouns.WITHOUT_CARD) used += alt.term
+            if (card != null && alt.term in LinkedNouns.PLURALS_WITH_LES) used += "les ${alt.term}"
+            if (noun == null && card == null) bare += alt.term
+            if (noun == null && card?.pos == "nom" && card.term == alt.term) assertNull(Articles.withArticle(card), "${entry.id}: ${alt.term}")
+        }
+        assertEquals(setOf("COVID-19", "cinquante ans", "la plupart"), bare, "Give these a gender in the deck, or add them to LinkedNouns.WITHOUT_CARD")
+        val rows = LinkedNouns.COUNTED.flatMap { (id, terms) -> terms.map { "$id: $it" } } + LinkedNouns.WITHOUT_CARD.keys + LinkedNouns.PLURALS_WITH_LES.map { "les $it" }
+        assertEquals(emptySet(), rows.toSet() - used, "No card needs these rows of LinkedNouns any more")
     }
 
     private val LABEL = Regex("""\([^)]*\)""")

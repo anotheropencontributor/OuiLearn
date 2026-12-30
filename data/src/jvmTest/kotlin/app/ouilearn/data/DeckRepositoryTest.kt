@@ -27,6 +27,7 @@ import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Example
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.LinkedNoun
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.Register
 import app.ouilearn.core.gender.NounGender
@@ -422,12 +423,28 @@ class DeckRepositoryTest {
         assertEquals(
             "a learner's own card doesn't count",
             mapOf("content" to AlternativeTarget.Card("content"), "ravi" to AlternativeTarget.Words, "joyeux" to AlternativeTarget.Words, "triste" to AlternativeTarget.Card("triste")),
-            deck.namedBeside(happy),
+            deck.namedBeside(happy).targets,
         )
-        assertEquals(emptyMap<String, AlternativeTarget>(), deck.namedBeside(deck.get("triste")!!))
+        assertEquals(WordsNamed(), deck.namedBeside(deck.get("triste")!!))
         // A link in the entry would hold « content » back on the day « heureux » starts.
         assertEquals(happy, deck.get("heureux"))
         assertEquals(emptyList<Alternative>(), deck.taughtBeside("content"))
+    }
+
+    @Test
+    fun aNounNamedBesideAnotherHasTheArticleOfItsCard() = runBlocking {
+        fun noun(id: String, term: String, gender: Gender, feminine: List<String> = emptyList(), region: Region = Region.All, variants: List<Alternative> = emptyList(), antonyms: List<Alternative> = emptyList()) =
+            Entry(id = id, type = EntryType.Word, level = Level.A2, term = term, en = listOf(id), pos = "nom", gender = gender, feminine = feminine, region = region, variants = variants, antonyms = antonyms)
+        val tall = noun("tall", "grand", Gender.Masculine, antonyms = listOf(Alternative("petit")))
+        val entries = listOf(
+            tall, noun("small", "petit", Gender.Both, feminine = listOf("petite")),
+            Entry(id = "small-adj", type = EntryType.Word, level = Level.A1, term = "petit", en = listOf("small"), pos = "adjectif"),
+            noun("car", "voiture", Gender.Feminine), noun("char", "char", Gender.Masculine, region = Region.Quebec, variants = listOf(Alternative("voiture", card = "car"))),
+        )
+        DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = entries))
+        assertEquals(WordsNamed(mapOf("petit" to AlternativeTarget.Card("small")), mapOf("petit" to LinkedNoun("un petit / une petite"))), deck.namedBeside(tall))
+        assertEquals("a card the deck names itself", mapOf("voiture" to LinkedNoun("une voiture")), deck.namedBeside(deck.get("char")!!).nouns)
+        assertEquals("the regional word that points here", LinkedNoun("un char"), deck.taughtBeside("car").single().noun)
     }
 
     @Test

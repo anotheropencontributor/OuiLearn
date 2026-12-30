@@ -126,6 +126,7 @@ import app.ouilearn.core.srs.Rating
 import app.ouilearn.core.text.SoundsLike
 import app.ouilearn.data.Settings
 import app.ouilearn.data.WordInContext
+import app.ouilearn.data.WordsNamed
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
 import app.ouilearn.ui.components.AnswerInView
@@ -176,6 +177,7 @@ import app.ouilearn.ui.components.registerShown
 import app.ouilearn.ui.components.rememberArrival
 import app.ouilearn.ui.components.sharedLabelSize
 import app.ouilearn.ui.components.tabLeavesField
+import app.ouilearn.ui.components.wordsNamed
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.notes.NoteTooLong
 import app.ouilearn.ui.platform.hasHardwareKeyboard
@@ -319,7 +321,9 @@ internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, 
     val openEntry by rememberUpdatedState(onOpenEntry)
     val openGrammar by rememberUpdatedState(onOpenGrammar)
     val front = remember(vm) { movableContentOf<StudyUiState, Boolean> { shown, larger -> CardFront(shown, vm, inView, larger) } }
-    val back = remember(vm, state.cardToken) { movableContentOf<StudyUiState> { shown -> CardBack(shown, vm, { openEntry(it) }, { openGrammar(it) }) } }
+    // Read while the question is up, so that the words stand as they stay once the card is turned.
+    val named by rememberUpdatedState(state.entry?.let { wordsNamed(it) })
+    val back = remember(vm, state.cardToken) { movableContentOf<StudyUiState> { shown -> CardBack(shown, named, vm, { openEntry(it) }, { openGrammar(it) }) } }
 
     val fold = LocalFold.current
     if (fold != null) {
@@ -481,7 +485,7 @@ private fun InContext(example: WordInContext, settings: Settings, modifier: Modi
 
 /** The answer: how a typed one did, and everything there is on the word. */
 @Composable
-private fun CardBack(state: StudyUiState, vm: StudyViewModel, onOpenEntry: (String) -> Unit, onOpenGrammar: (String) -> Unit) {
+private fun CardBack(state: StudyUiState, named: WordsNamed?, vm: StudyViewModel, onOpenEntry: (String) -> Unit, onOpenGrammar: (String) -> Unit) {
     val entry = state.entry ?: return
     val settings = state.settings
     val production = state.card?.direction == Direction.Production
@@ -506,6 +510,7 @@ private fun CardBack(state: StudyUiState, vm: StudyViewModel, onOpenEntry: (Stri
             onOpenEntry = { id, _ -> onOpenEntry(id) },
             onOpenGrammar = onOpenGrammar,
             ownPage = false,
+            named = named,
         )
         val notes = LocalOpenNotes.current
         NoteButton(state.note, entry.id) { text -> vm.saveNote(text) { undo -> notes?.say(Res.string.note_deleted, undo) } }

@@ -15,6 +15,7 @@ import app.ouilearn.core.deck.AlternativeCards
 import app.ouilearn.core.deck.AlternativeTarget
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.LinkedNouns
 import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.SameWord
@@ -122,19 +123,28 @@ class DeckRepository(
     }
 
     /**
-     * What [entry]'s variants, synonyms, and opposites open, by the word as it is written there. Only
-     * the bundled cards count: a learner's own card may give the word any meaning. What a tap opens is
-     * all this decides, see [AlternativeCards].
+     * What [entry]'s variants, synonyms, and opposites open, and how its nouns are shown. Only the bundled
+     * cards count: a learner's own card may give the word any meaning. Neither changes how an answer is
+     * marked, see [AlternativeCards] and [LinkedNouns].
      */
-    suspend fun namedBeside(entry: Entry): Map<String, AlternativeTarget> {
+    suspend fun namedBeside(entry: Entry): WordsNamed {
         val named = entry.variants + entry.synonyms + entry.antonyms
-        if (named.isEmpty()) return emptyMap()
+        if (named.isEmpty()) return WordsNamed()
         val ids = bundledSpellings()
         val grammar = grammarSpellings()
-        val found = named.associateWith { alt -> if (alt.card != null) emptyList() else AlternativeCards.lookups(alt).flatMap { ids[it].orEmpty() }.distinct() }
+        val found = named.associateWith { alt -> alt.card?.let(::listOf) ?: AlternativeCards.lookups(alt).flatMap { ids[it].orEmpty() }.distinct() }
         val cards = getAll(found.values.flatten().distinct())
         return withContext(Dispatchers.Default) {
-            found.mapNotNull { (alt, ids) -> AlternativeCards.opens(alt, entry, ids.mapNotNull(cards::get), grammar)?.let { alt.term to it } }.toMap()
+            val opened = found.mapValues { (alt, ids) -> AlternativeCards.opens(alt, entry, ids.mapNotNull(cards::get), grammar) }
+            // A card that AlternativeLinks names isn't among those with the word's spelling.
+            val linked = getAll(opened.values.mapNotNull { (it as? AlternativeTarget.Card)?.id }.filter { it !in cards })
+            WordsNamed(
+                targets = opened.mapNotNull { (alt, target) -> target?.let { alt.term to it } }.toMap(),
+                nouns = opened.mapNotNull { (alt, target) ->
+                    val card = (target as? AlternativeTarget.Card)?.let { cards[it.id] ?: linked[it.id] }
+                    LinkedNouns.shown(alt, entry, card)?.let { alt.term to it }
+                }.toMap(),
+            )
         }
     }
 

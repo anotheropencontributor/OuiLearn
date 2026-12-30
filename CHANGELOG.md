@@ -41,6 +41,8 @@ Your progress stays as it is.
 
 - When a word could be taken for another, the front of the card shows it in a sentence, under **Read it in context**. About 360 cards have one, such as « avec » for "with it" and « une bonne » for a maid.
 - A listening card says that another word sounds the same for small words too, such as « le ton » and « ton ».
+- On a noun's page and study card, the nouns under **Synonyms** and **Opposites** have their article, on the screen and when read aloud: « un grand » has the opposite « un petit / une petite », where « petit » looked like the adjective. **Nouns with their article** in Settings turns it off here too.
+- With large text on a small phone, a long synonym or opposite gets a little smaller instead of breaking inside a word.
 
 ## 2.2.0 (versionCode 32)
 

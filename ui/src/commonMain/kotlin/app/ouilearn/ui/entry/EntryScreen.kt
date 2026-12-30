@@ -86,6 +86,7 @@ import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StudyRepository
 import app.ouilearn.data.WordBeside
+import app.ouilearn.data.WordsNamed
 import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.FreeNoteEntity
@@ -193,8 +194,8 @@ data class WordNotes(val from: List<FreeNoteEntity> = emptyList(), val beside: L
     val isEmpty: Boolean get() = from.isEmpty() && beside.isEmpty()
 }
 
-/** The regional words [taught] beside a word, and the cards that the words [named] on its page open. */
-data class WordsBeside(val taught: List<WordBeside>, val named: Map<String, AlternativeTarget>)
+/** The regional words [taught] beside a word, and what is known of the words [named] on its page. */
+data class WordsBeside(val taught: List<WordBeside>, val named: WordsNamed)
 
 data class EntryUi(
     val entry: Entry?,

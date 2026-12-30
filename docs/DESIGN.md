@@ -354,6 +354,8 @@ A study card leads to other words only once it has been answered. Before that, a
 
 Every synonym and opposite leads somewhere, because one that does nothing when tapped looks broken. A word worth learning opens its card. A phrase such as « je suis ravi pour toi » gets no card, since the learner would only review words they have already, so its words open instead. A word too rare to study has a card that comes up only when it is asked for.
 
+A noun's synonyms and opposites are written as their own cards are, with the article. « Petit » under « un grand » would read as the adjective, although it opens the noun. On an adjective's page they stand alone, even where the only card is a noun's: « cinglé » says the same as « dingue », and « un cinglé » doesn't.
+
 On a wide window the word opened from a list stands beside it, and what it links to opens there too, so the list isn't lost to the first synonym. The same rules hold in that pane, with an arrow of its own. The word picked in the list is where the row begins, so that is where the cross leads, and picking it again does the same. Lessons, texts, and practice open over the list, since they need the room.
 
 A number that counts words opens those words. In Progress, the words known open the list of them, and each level opens what the learner has begun of it, so the list holds as many as the numbers beside it say.

@@ -203,7 +203,7 @@ class SituationViewModel(
             val situation = content.situations().firstOrNull { it.id == id } ?: return@launch
             val all = deck.trainers.situationEntries().filter { id in it.uses }
             val lessons = content.lessons().lessons.filter { id in it.situations }
-            val beside = all.associate { it.id to deck.namedBeside(it) }
+            val beside = all.associate { it.id to deck.namedBeside(it).targets }
             combine(settingsRepo.settings, visits) { settings, _ -> settings }.collect { settings ->
                 val entries = all
                     .filter { settings.showOtherRegion || it.region == Region.All || it.region == settings.region }

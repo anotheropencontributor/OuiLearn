@@ -348,7 +348,7 @@ class WhilePagesLoadTest : RoundTests() {
         whileLoading(
             page(EntryRoute("lx-voiture-noun")),
             before = {},
-            loaded = { shows("une voiture").also { if (it) assertTrue("char" in texts()) } },
+            loaded = { shows("une voiture").also { if (it) assertTrue(listOf("un char", "une bagnole").all { word -> word in texts() }) } },
             after = {},
         )
     }

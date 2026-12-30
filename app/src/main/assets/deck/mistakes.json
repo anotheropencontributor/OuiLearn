@@ -1,5 +1,5 @@
 {
- "version": 21,
+ "version": 22,
  "categories": [
   {
    "id": "calques",
@@ -151,6 +151,7 @@
     "lx-tort-noun",
     "lx-sommeil-noun",
     "j-ai-faim",
+    "avoir-soif",
     "avoir-raison",
     "avoir-tort",
     "avoir-sommeil",
@@ -213,7 +214,11 @@
     "lx-chaud-adj",
     "lx-froid-adj",
     "lx-chaud-noun",
-    "lx-froid-noun"
+    "lx-froid-noun",
+    "avoir-chaud",
+    "avoir-froid",
+    "il-fait-chaud",
+    "il-fait-froid"
    ]
   },
   {

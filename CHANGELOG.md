@@ -21,6 +21,7 @@ Your progress stays as it is.
 
 - Classroom and grammar words, such as « conjugaison », « adjectif », « cocher », and « consigne », now come at the level where a French course uses them, mostly A1 or A2. Words you've started keep their progress.
 - Everyday words that came late, such as « le dessus », « un grand », « la mémoire », and « une bulle », now come earlier. Dated or rare ones that look like a basic word, such as « une bonne » (a maid), come later.
+- The first beginner words (A1), such as « boire », « dormir », and « bus », have shorter examples in the present tense, since the past comes at A2.
 
 ### Conjugation
 

@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 76,
+ "version": 77,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Adapted from Lexique 4.15 (New, Pallier et al.; frequencies and genders) and from English and French Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen; glosses, examples, synonyms, and opposites), with corrections and additions by OuiLearn, among them many examples. See docs/LICENSING.md.",
  "entries": [
@@ -344,12 +344,12 @@
    ],
    "examples": [
     {
-     "fr": "J'ai dû partir tôt.",
-     "en": "I had to leave early."
+     "fr": "Je dois partir maintenant.",
+     "en": "I have to leave now."
     },
     {
-     "fr": "Je dois changer à Lyon ?",
-     "en": "Do I have to change at Lyon?"
+     "fr": "Tu dois écouter le professeur.",
+     "en": "You must listen to the teacher."
     }
    ],
    "accept": [
@@ -589,12 +589,12 @@
    "rank": 20,
    "examples": [
     {
-     "fr": "Qu'est-ce que tu en penses ?",
-     "en": "What do you think?"
-    },
-    {
      "fr": "Je pense souvent à elle.",
      "en": "I often think about her."
+    },
+    {
+     "fr": "Qu'est-ce que tu en penses ?",
+     "en": "What do you think?"
     }
    ],
    "tags": [
@@ -638,12 +638,12 @@
    "rank": 22,
    "examples": [
     {
-     "fr": "Je t'attendrai là.",
-     "en": "I'll wait for you there."
-    },
-    {
      "fr": "Je suis toujours là.",
      "en": "I'm still here."
+    },
+    {
+     "fr": "Ton sac est là, sur la chaise.",
+     "en": "Your bag is there, on the chair."
     }
    ],
    "tags": [
@@ -1116,8 +1116,8 @@
    "rank": 37,
    "examples": [
     {
-     "fr": "On est arrivés à Paris vers 9 heures.",
-     "en": "We arrived in Paris around 9 o'clock."
+     "fr": "Le train arrive à midi.",
+     "en": "The train arrives at noon."
     }
    ],
    "tags": [
@@ -1758,8 +1758,8 @@
    "gender": "f",
    "examples": [
     {
-     "fr": "Je lui ai parlé pour la première fois il y a des années.",
-     "en": "I talked to him for the first time years ago."
+     "fr": "C'est ma première fois à Montréal.",
+     "en": "It's my first time in Montreal."
     }
    ],
    "tags": [
@@ -1788,8 +1788,8 @@
    ],
    "examples": [
     {
-     "fr": "Tu as mis le lait au frigo ?",
-     "en": "Did you put the milk in the fridge?"
+     "fr": "Je mets les clés sur la table.",
+     "en": "I'm putting the keys on the table."
     }
    ],
    "explicit": [
@@ -6574,12 +6574,12 @@
    ],
    "examples": [
     {
-     "fr": "Elle a bu un café.",
-     "en": "She drank a coffee."
+     "fr": "Je bois un café le matin.",
+     "en": "I drink a coffee in the morning."
     },
     {
-     "fr": "Vous avez une angine. Reposez-vous et buvez beaucoup d'eau.",
-     "en": "You have a throat infection. Rest and drink lots of water."
+     "fr": "Tu veux boire quelque chose ?",
+     "en": "Do you want something to drink?"
     }
    ]
   },
@@ -6595,12 +6595,12 @@
    "rank": 219,
    "examples": [
     {
-     "fr": "Vous devriez essayer de dormir.",
-     "en": "You should try to sleep."
+     "fr": "Je dors huit heures par nuit.",
+     "en": "I sleep eight hours a night."
     },
     {
-     "fr": "Je dormais quand vous avez appelé.",
-     "en": "I was sleeping when you called."
+     "fr": "Le chat dort sur mon lit.",
+     "en": "The cat is sleeping on my bed."
     }
    ],
    "tags": [
@@ -16487,8 +16487,8 @@
    "gender": "f",
    "examples": [
     {
-     "fr": "Pourquoi as-tu laissé ces livres sur la table ?",
-     "en": "Why did you leave these books on the table?"
+     "fr": "Les livres sont sur la table.",
+     "en": "The books are on the table."
     }
    ],
    "tags": [
@@ -30479,8 +30479,8 @@
    ],
    "examples": [
     {
-     "fr": "J'ai pris le bus.",
-     "en": "I took the bus."
+     "fr": "Je prends le bus pour aller au travail.",
+     "en": "I take the bus to work."
     }
    ]
   },

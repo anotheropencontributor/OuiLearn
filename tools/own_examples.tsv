@@ -1152,6 +1152,7 @@ lx-arrimer-verb	Les marins ont arrimé les caisses sur le pont.	The sailors lash
 lx-arrivage-noun	Le poissonnier attend un arrivage de crabes.	The fishmonger is waiting for a delivery of crabs.
 lx-arrivant-noun	Les nouveaux arrivants reçoivent un plan de la ville.	New arrivals are given a map of the town.
 lx-arrivee-noun	L'arrivée du train est prévue à midi.	The arrival of the train is scheduled for noon.
+lx-arriver-verb	Le train arrive à midi.	The train arrives at noon.
 lx-arrogance-noun	Son arrogance lui a coûté beaucoup d'amis.	His arrogance has cost him many friends.
 lx-arrogant-adj	Le serveur nous a répondu d'un ton arrogant.	The waiter answered us in an arrogant tone.
 lx-arrondi-adj	La table a des angles arrondis.	The table has rounded corners.
@@ -2214,6 +2215,8 @@ lx-bogue-noun	La châtaigne est protégée par une bogue piquante.	The chestnut 
 lx-boheme-noun	C'est une bohème qui peint dans un grenier.	She's a bohemian who paints in an attic.
 lx-bohemien-adj	Ils ont visité un château bohémien.	They visited a Bohemian castle.
 lx-bohemien-noun	Une Bohémienne de Prague lui a appris la polka.	A Bohemian from Prague taught him the polka.
+lx-boire-verb	Je bois un café le matin.	I drink a coffee in the morning.
+lx-boire-verb	Tu veux boire quelque chose ?	Do you want something to drink?
 lx-bois-noun	C'est une table en bois.	It's a wooden table.
 lx-boise-adj	Le chalet est entouré de collines boisées.	The chalet is surrounded by wooded hills.
 lx-boise-adj	Un sentier traverse le boisé.	A path runs through the wood.	qc
@@ -2647,6 +2650,7 @@ lx-bureaucratie-noun	La bureaucratie ralentit tous les projets.	Bureaucracy slow
 lx-bureaucratique-adj	Les démarches bureaucratiques ont pris des mois.	The bureaucratic procedures took months.
 lx-burin-noun	Il détache le vieux carrelage avec un burin.	He chips off the old tiles with a chisel.
 lx-burlesque-adj	La scène finale est complètement burlesque.	The final scene is completely farcical.
+lx-bus-noun	Je prends le bus pour aller au travail.	I take the bus to work.
 lx-buse-noun	Perchée sur un poteau, la buse guette les souris.	Perched on a post, the buzzard is watching for mice.
 lx-business-noun	Elle a lancé son propre business.	She started her own business.
 lx-businessman-noun	Un businessman occupe tout le dernier étage.	A businessman occupies the whole top floor.
@@ -5936,6 +5940,8 @@ lx-devisser-verb	Je n'arrive pas à dévisser ce bouchon.	I can't unscrew this c
 lx-devoiler-verb	La mairesse a dévoilé la statue devant la foule.	The mayor unveiled the statue in front of the crowd.
 lx-devoir-noun	Tu as fait tes devoirs ?	Have you done your homework?
 lx-devoir-noun	C'est mon devoir.	It's my duty.
+lx-devoir-verb	Je dois partir maintenant.	I have to leave now.
+lx-devoir-verb	Tu dois écouter le professeur.	You must listen to the teacher.
 lx-devolu-adj	Le rôle dévolu aux parents est essentiel.	The role allotted to parents is essential.
 lx-devon-noun	Le pêcheur a choisi un petit devon argenté.	The angler chose a small silver devon minnow.
 lx-devorant-adj	Il a une passion dévorante pour les échecs.	He has an all-consuming passion for chess.
@@ -6290,6 +6296,8 @@ lx-dorloter-verb	Ses grands-parents le dorlotent.	His grandparents pamper him.
 lx-dormant-adj	Des moustiques volent au-dessus de l'eau dormante.	Mosquitoes fly over the still water.
 lx-dormeur-adj	Cette poupée dormeuse a de longs cils.	This doll with eyes that close has long eyelashes.
 lx-dormeur-noun	Le bruit n'a pas réveillé les dormeurs.	The noise didn't wake the sleepers.
+lx-dormir-verb	Je dors huit heures par nuit.	I sleep eight hours a night.
+lx-dormir-verb	Le chat dort sur mon lit.	The cat is sleeping on my bed.
 lx-dorsal-adj	Une douleur dorsale l'empêche de dormir.	Back pain keeps him from sleeping.
 lx-dortoir-noun	Nous avons dormi dans un dortoir de huit lits.	We slept in a dormitory with eight beds.
 lx-dos-noun	J'ai mal au dos.	My back hurts.
@@ -8291,7 +8299,7 @@ lx-foin-noun	Les vaches mangent du foin en hiver.	The cows eat hay in winter.
 lx-foire-noun	La grande foire agricole a lieu en septembre.	The big agricultural fair takes place in September.
 lx-foirer-verb	J'ai complètement foiré mon entretien.	I completely messed up my interview.
 lx-foireux-adj	Encore un de tes plans foireux !	Another one of your useless plans!
-lx-fois-noun	Je lui ai parlé pour la première fois il y a des années.	I talked to him for the first time years ago.
+lx-fois-noun	C'est ma première fois à Montréal.	It's my first time in Montreal.
 lx-foison-noun	On trouve des champignons à foison dans ce bois.	You can find mushrooms in abundance in this wood.
 lx-folatrer-verb	Le poulain folâtre autour de sa mère.	The foal is frolicking around its mother.
 lx-foldingue-adj	Ton idée est complètement foldingue !	Your idea is completely nuts!
@@ -11068,8 +11076,8 @@ lx-kumquat-noun	Le kumquat se mange avec la peau.	You eat a kumquat with its ski
 lx-kung-fu-noun	Ma sœur fait du kung-fu depuis l'enfance.	My sister has been doing kung fu since childhood.
 lx-kurde-adj	Elle étudie la poésie kurde.	She studies Kurdish poetry.
 lx-kyste-noun	Le chirurgien a retiré le kyste.	The surgeon removed the cyst.
-lx-la-adv	Je t'attendrai là.	I'll wait for you there.
 lx-la-adv	Je suis toujours là.	I'm still here.
+lx-la-adv	Ton sac est là, sur la chaise.	Your bag is there, on the chair.
 lx-la-bas-adv	Ma maison est là-bas.	My house is over there.
 lx-la-bas-adv	N'allez pas là-bas, c'est dangereux.	Don't go over there, it's dangerous.
 lx-la-dedans-adv	Qu'est-ce qu'il y a là-dedans ?	What's in there?
@@ -12298,6 +12306,7 @@ lx-metropole-noun	Beaucoup de jeunes partent vivre dans une métropole.	Many you
 lx-metropolitain-adj	La région métropolitaine compte trois millions d'habitants.	The metropolitan area has three million inhabitants.
 lx-mets-noun	Ce mets se mange froid.	This dish is eaten cold.
 lx-metteur-noun	La metteuse en scène a félicité les acteurs.	The director congratulated the actors.
+lx-mettre-verb	Je mets les clés sur la table.	I'm putting the keys on the table.
 lx-meuble-noun	Ce meuble est trop grand pour la chambre.	This piece of furniture is too big for the bedroom.
 lx-meubler-verb	Ils ont meublé leur appartement avec des objets d'occasion.	They furnished their flat with second-hand things.
 lx-meuf-noun	Cette meuf court super vite.	That girl runs really fast.
@@ -14049,8 +14058,8 @@ lx-penombre-noun	On distinguait à peine les meubles dans la pénombre.	We could
 lx-pensant-adj	Pascal comparait l'homme à un roseau pensant.	Pascal compared man to a thinking reed.
 lx-pense-bete-noun	Je colle un pense-bête sur le frigo.	I'm sticking a reminder on the fridge.
 lx-pensee-noun	Cette pensée me rend triste.	This thought makes me sad.
-lx-penser-verb	Qu'est-ce que tu en penses ?	What do you think?
 lx-penser-verb	Je pense souvent à elle.	I often think about her.
+lx-penser-verb	Qu'est-ce que tu en penses ?	What do you think?
 lx-penseur-noun	C'était une grande penseuse de son époque.	She was one of the great thinkers of her time.
 lx-pensif-adj	Elle regardait la pluie d'un air pensif.	She was watching the rain with a pensive look.
 lx-pension-noun	Il touche une petite pension.	He gets a small pension.
@@ -18469,6 +18478,7 @@ lx-tabagisme-noun	Le tabagisme abîme les poumons.	Smoking damages the lungs.
 lx-tabassage-noun	Trois hommes sont accusés du tabassage d'un chauffeur.	Three men are accused of beating up a driver.
 lx-tabasser-verb	Deux inconnus l'ont tabassé devant la gare.	Two strangers beat him up outside the station.
 lx-tabernacle-noun	Le prêtre ouvre le tabernacle.	The priest opens the tabernacle.
+lx-table-noun	Les livres sont sur la table.	The books are on the table.
 lx-tableau-noun	Le professeur écrit au tableau.	The teacher is writing on the board.
 lx-tableau-noun	Il y a un tableau de Monet dans ce musée.	There's a painting by Monet in this museum.
 lx-tabler-verb	On ne peut pas tabler sur le beau temps.	We can't count on good weather.

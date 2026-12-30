@@ -2093,6 +2093,7 @@ lx-suspecter-verb
 lx-bulle-noun
 tp-jsp
 lx-noce-noun
+tp-beauce
 tp-orageux
 lx-libraire-noun
 lx-lesbien-adj
@@ -2433,6 +2434,7 @@ lx-roux-noun
 lx-coucou-noun
 lx-mise-noun
 lx-persil-noun
+tp-bourgogne
 lx-court-noun
 lx-chair-noun
 lx-cotelette-noun

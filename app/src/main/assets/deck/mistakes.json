@@ -1,5 +1,5 @@
 {
- "version": 25,
+ "version": 26,
  "categories": [
   {
    "id": "calques",
@@ -1781,6 +1781,8 @@
     "tp-ile-de-france",
     "tp-pays-basque",
     "tp-champagne",
+    "tp-bourgogne",
+    "tp-beauce",
     "tp-la-reunion",
     "tp-martinique",
     "tp-guadeloupe",

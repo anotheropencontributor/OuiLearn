@@ -2166,6 +2166,9 @@ class WordMarkerTest {
             Triple("La manche est trop longue.", "manche", "le-la-manche"),
             Triple("On habite en Champagne.", "Champagne", "tp-champagne"),
             Triple("On boit du champagne.", "champagne", "lx-champagne-noun"),
+            Triple("On habite en Bourgogne.", "Bourgogne", "tp-bourgogne"),
+            Triple("On a bu un bourgogne.", "bourgogne", "lx-bourgogne-noun"),
+            Triple("Bourgogne ou bordeaux ?", "Bourgogne", "lx-bourgogne-noun"),
             Triple("Ils sont partis en Corse.", "Corse", "tp-corse"),
             Triple("Mon voisin est corse.", "corse", "corse"),
             // The « Le » of the name is in « au » and « du », but a haven keeps its card.

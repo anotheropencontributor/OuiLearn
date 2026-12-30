@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 85,
+ "version": 86,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Adapted from Lexique 4.15 (New, Pallier et al.; frequencies and genders) and from English and French Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen; glosses, examples, synonyms, and opposites), with corrections and additions by OuiLearn, among them many examples. See docs/LICENSING.md.",
  "entries": [
@@ -17987,7 +17987,7 @@
    "id": "lx-tueur-noun",
    "type": "word",
    "level": "B1",
-   "place": 2205,
+   "place": 2206,
    "term": "tueur",
    "en": [
     "killer",
@@ -19978,7 +19978,7 @@
    "id": "lx-general-noun",
    "type": "word",
    "level": "B1",
-   "place": 2435,
+   "place": 2437,
    "term": "général",
    "en": [
     "general"
@@ -22671,7 +22671,7 @@
    "id": "lx-bombe-noun",
    "type": "word",
    "level": "B1",
-   "place": 2186,
+   "place": 2187,
    "term": "bombe",
    "en": [
     "bomb",
@@ -23837,7 +23837,7 @@
    "id": "lx-diable-noun",
    "type": "word",
    "level": "B1",
-   "place": 2190,
+   "place": 2191,
    "term": "diable",
    "en": [
     "devil",
@@ -25027,7 +25027,7 @@
    "id": "lx-officier-noun",
    "type": "word",
    "level": "B1",
-   "place": 2249,
+   "place": 2250,
    "term": "officier",
    "en": [
     "officer"
@@ -33369,7 +33369,7 @@
    "id": "lx-cellule-noun",
    "type": "word",
    "level": "B1",
-   "place": 2185,
+   "place": 2186,
    "term": "cellule",
    "en": [
     "cell"
@@ -33907,7 +33907,7 @@
    "id": "lx-demon-noun",
    "type": "word",
    "level": "B1",
-   "place": 2469,
+   "place": 2471,
    "term": "démon",
    "en": [
     "demon"
@@ -36913,7 +36913,7 @@
    "id": "lx-detective-noun",
    "type": "word",
    "level": "B1",
-   "place": 2253,
+   "place": 2254,
    "term": "détective",
    "en": [
     "detective"
@@ -37695,7 +37695,7 @@
    "id": "lx-sorcier-noun",
    "type": "word",
    "level": "B1",
-   "place": 2167,
+   "place": 2168,
    "term": "sorcier",
    "en": [
     "sorcerer, wizard",
@@ -37996,7 +37996,7 @@
    "id": "lx-pieger-verb",
    "type": "word",
    "level": "B1",
-   "place": 2169,
+   "place": 2170,
    "term": "piéger",
    "en": [
     "to trap, to trick, to set up"
@@ -38191,7 +38191,7 @@
    "id": "lx-bataille-noun",
    "type": "word",
    "level": "B1",
-   "place": 2309,
+   "place": 2310,
    "term": "bataille",
    "en": [
     "battle",
@@ -38405,7 +38405,7 @@
    "id": "lx-bal-noun",
    "type": "word",
    "level": "B1",
-   "place": 2173,
+   "place": 2174,
    "term": "bal",
    "en": [
     "dance party, ball"
@@ -39769,7 +39769,7 @@
    "id": "lx-vampire-noun",
    "type": "word",
    "level": "B1",
-   "place": 2515,
+   "place": 2517,
    "term": "vampire",
    "en": [
     "vampire"
@@ -40479,7 +40479,7 @@
    "id": "lx-creature-noun",
    "type": "word",
    "level": "B1",
-   "place": 2551,
+   "place": 2553,
    "term": "créature",
    "en": [
     "creature"
@@ -43872,7 +43872,7 @@
    "id": "lx-benir-verb",
    "type": "word",
    "level": "B1",
-   "place": 2458,
+   "place": 2460,
    "term": "bénir",
    "en": [
     "to bless"
@@ -43983,7 +43983,7 @@
    "id": "lx-epee-noun",
    "type": "word",
    "level": "B1",
-   "place": 2475,
+   "place": 2477,
    "term": "épée",
    "en": [
     "sword"
@@ -44573,7 +44573,7 @@
    "id": "lx-pretre-noun",
    "type": "word",
    "level": "B1",
-   "place": 2224,
+   "place": 2225,
    "term": "prêtre",
    "en": [
     "priest (une prêtresse is a priestess of an ancient religion)"
@@ -45074,7 +45074,7 @@
    "id": "lx-fiston-noun",
    "type": "word",
    "level": "B1",
-   "place": 2203,
+   "place": 2204,
    "term": "fiston",
    "en": [
     "boy, son, sonny, lad, young man (as a form of address)"
@@ -45668,7 +45668,7 @@
    "id": "lx-mise-noun",
    "type": "word",
    "level": "B1",
-   "place": 2428,
+   "place": 2429,
    "term": "mise",
    "en": [
     "putting, placing (la mise en route: starting up)",
@@ -45870,7 +45870,7 @@
    "id": "lx-navire-noun",
    "type": "word",
    "level": "B1",
-   "place": 2175,
+   "place": 2176,
    "term": "navire",
    "en": [
     "ship"
@@ -46581,7 +46581,7 @@
    "id": "lx-cretin-noun",
    "type": "word",
    "level": "B1",
-   "place": 2177,
+   "place": 2178,
    "term": "crétin",
    "en": [
     "idiot, moron, cretin",
@@ -51013,7 +51013,7 @@
    "id": "lx-crane-noun",
    "type": "word",
    "level": "B1",
-   "place": 2179,
+   "place": 2180,
    "term": "crâne",
    "en": [
     "skull, cranium"
@@ -51824,7 +51824,7 @@
    "id": "lx-gamin-adj",
    "type": "word",
    "level": "B1",
-   "place": 2440,
+   "place": 2442,
    "term": "gamin",
    "en": [
     "mischievous, naughty"
@@ -52501,7 +52501,7 @@
    "id": "lx-commissaire-noun",
    "type": "word",
    "level": "B1",
-   "place": 2508,
+   "place": 2510,
    "term": "commissaire",
    "en": [
     "(police) superintendent, chief",
@@ -52951,7 +52951,7 @@
    "id": "lx-chair-noun",
    "type": "word",
    "level": "B1",
-   "place": 2431,
+   "place": 2433,
    "term": "chair",
    "en": [
     "flesh"
@@ -53188,7 +53188,7 @@
    "id": "lx-dragon-noun",
    "type": "word",
    "level": "B1",
-   "place": 2592,
+   "place": 2594,
    "term": "dragon",
    "en": [
     "dragon"
@@ -53679,7 +53679,7 @@
    "id": "lx-echantillon-noun",
    "type": "word",
    "level": "B1",
-   "place": 2181,
+   "place": 2182,
    "term": "échantillon",
    "en": [
     "sample, extract"
@@ -55022,7 +55022,7 @@
    "id": "lx-ecarter-verb",
    "type": "word",
    "level": "B1",
-   "place": 2182,
+   "place": 2183,
    "term": "écarter",
    "en": [
     "to move apart, to spread (one's fingers, one's legs)",
@@ -55171,7 +55171,7 @@
    "id": "lx-cassette-noun",
    "type": "word",
    "level": "B1",
-   "place": 2434,
+   "place": 2436,
    "term": "cassette",
    "en": [
     "cassette (tape)",
@@ -55248,7 +55248,7 @@
    "id": "lx-arme-adj",
    "type": "word",
    "level": "B1",
-   "place": 2345,
+   "place": 2346,
    "term": "armé",
    "en": [
     "armed (having weapons)"
@@ -55878,7 +55878,7 @@
    "id": "lx-equipage-noun",
    "type": "word",
    "level": "B1",
-   "place": 2170,
+   "place": 2171,
    "term": "équipage",
    "en": [
     "crew"
@@ -56787,7 +56787,7 @@
    "id": "lx-juif-noun",
    "type": "word",
    "level": "B1",
-   "place": 2258,
+   "place": 2259,
    "term": "juif",
    "en": [
     "Jew, Jewish person"
@@ -56981,7 +56981,7 @@
    "id": "lx-honorer-verb",
    "type": "word",
    "level": "B1",
-   "place": 2187,
+   "place": 2188,
    "term": "honorer",
    "en": [
     "to honour"
@@ -57038,7 +57038,7 @@
    "id": "lx-vengeance-noun",
    "type": "word",
    "level": "B1",
-   "place": 2191,
+   "place": 2192,
    "term": "vengeance",
    "en": [
     "revenge, vengeance"
@@ -58325,7 +58325,7 @@
    "id": "lx-amant-noun",
    "type": "word",
    "level": "B1",
-   "place": 2109,
+   "place": 2110,
    "term": "amant",
    "en": [
     "lover"
@@ -58400,7 +58400,7 @@
    "id": "lx-gloire-noun",
    "type": "word",
    "level": "B1",
-   "place": 2192,
+   "place": 2193,
    "term": "gloire",
    "en": [
     "glory, fame"
@@ -58511,7 +58511,7 @@
    "id": "lx-esclave-noun",
    "type": "word",
    "level": "B1",
-   "place": 2486,
+   "place": 2488,
    "term": "esclave",
    "en": [
     "slave"
@@ -58538,7 +58538,7 @@
    "id": "lx-empoisonner-verb",
    "type": "word",
    "level": "B1",
-   "place": 2263,
+   "place": 2264,
    "term": "empoisonner",
    "en": [
     "to poison, to kill by poisoning"
@@ -59042,7 +59042,7 @@
    "id": "lx-tribu-noun",
    "type": "word",
    "level": "B1",
-   "place": 2436,
+   "place": 2438,
    "term": "tribu",
    "en": [
     "tribe"
@@ -59139,7 +59139,7 @@
    "id": "lx-audience-noun",
    "type": "word",
    "level": "B1",
-   "place": 2439,
+   "place": 2441,
    "term": "audience",
    "en": [
     "hearing (in court)",
@@ -59405,7 +59405,7 @@
    "id": "lx-digne-adj",
    "type": "word",
    "level": "B1",
-   "place": 2176,
+   "place": 2177,
    "term": "digne",
    "en": [
     "worthy",
@@ -59786,7 +59786,7 @@
    "id": "lx-chirurgie-noun",
    "type": "word",
    "level": "B1",
-   "place": 2168,
+   "place": 2169,
    "term": "chirurgie",
    "en": [
     "surgery"
@@ -61029,7 +61029,7 @@
    "id": "lx-empire-noun",
    "type": "word",
    "level": "B1",
-   "place": 2477,
+   "place": 2479,
    "term": "empire",
    "en": [
     "empire",
@@ -61551,7 +61551,7 @@
    "id": "lx-canon-noun",
    "type": "word",
    "level": "B1",
-   "place": 2509,
+   "place": 2511,
    "term": "canon",
    "en": [
     "cannon, gun",
@@ -61799,7 +61799,7 @@
    "id": "lx-empereur-noun",
    "type": "word",
    "level": "B1",
-   "place": 2558,
+   "place": 2560,
    "term": "empereur",
    "en": [
     "emperor"
@@ -62745,7 +62745,7 @@
    "id": "lx-traitre-noun",
    "type": "word",
    "level": "B1",
-   "place": 2442,
+   "place": 2444,
    "term": "traître",
    "en": [
     "traitor, betrayer"
@@ -63019,7 +63019,7 @@
    "id": "lx-lance-noun",
    "type": "word",
    "level": "B1",
-   "place": 2532,
+   "place": 2534,
    "term": "lance",
    "en": [
     "spear, lance",
@@ -63759,7 +63759,7 @@
    "id": "lx-aube-noun",
    "type": "word",
    "level": "B1",
-   "place": 2196,
+   "place": 2197,
    "term": "aube",
    "en": [
     "dawn, daybreak",
@@ -64781,7 +64781,7 @@
    "id": "lx-saint-noun",
    "type": "word",
    "level": "B1",
-   "place": 2293,
+   "place": 2294,
    "term": "saint",
    "en": [
     "saint",
@@ -64857,7 +64857,7 @@
    "id": "lx-tonne-noun",
    "type": "word",
    "level": "B1",
-   "place": 2198,
+   "place": 2199,
    "term": "tonne",
    "en": [
     "tonne, metric ton",
@@ -65555,7 +65555,7 @@
    "id": "lx-eternel-adj",
    "type": "word",
    "level": "B1",
-   "place": 2201,
+   "place": 2202,
    "term": "éternel",
    "en": [
     "eternal (ever-lasting)"
@@ -65579,7 +65579,7 @@
    "id": "lx-entrepot-noun",
    "type": "word",
    "level": "B1",
-   "place": 2166,
+   "place": 2167,
    "term": "entrepôt",
    "en": [
     "warehouse, storehouse"
@@ -66292,7 +66292,7 @@
    "id": "lx-juif-adj",
    "type": "word",
    "level": "B1",
-   "place": 2111,
+   "place": 2112,
    "term": "juif",
    "en": [
     "Jewish"
@@ -66316,7 +66316,7 @@
    "id": "lx-division-noun",
    "type": "word",
    "level": "B1",
-   "place": 2513,
+   "place": 2515,
    "term": "division",
    "en": [
     "division"
@@ -66573,7 +66573,7 @@
    "id": "lx-dessous-noun",
    "type": "word",
    "level": "B1",
-   "place": 2206,
+   "place": 2207,
    "term": "dessous",
    "en": [
     "underside, bottom",
@@ -66769,7 +66769,7 @@
    "id": "lx-fee-noun",
    "type": "word",
    "level": "B1",
-   "place": 2607,
+   "place": 2609,
    "term": "fée",
    "en": [
     "fairy"
@@ -67616,7 +67616,7 @@
    "id": "lx-dehors-noun",
    "type": "word",
    "level": "B1",
-   "place": 2446,
+   "place": 2448,
    "term": "dehors",
    "en": [
     "the outside, the exterior",
@@ -67706,7 +67706,7 @@
    "id": "lx-divin-adj",
    "type": "word",
    "level": "B1",
-   "place": 2504,
+   "place": 2506,
    "term": "divin",
    "en": [
     "divine"
@@ -67980,7 +67980,7 @@
    "id": "lx-coucou-noun",
    "type": "word",
    "level": "B1",
-   "place": 2427,
+   "place": 2428,
    "term": "coucou",
    "en": [
     "cuckoo (bird)",
@@ -68122,7 +68122,7 @@
    "id": "lx-temple-noun",
    "type": "word",
    "level": "B1",
-   "place": 2318,
+   "place": 2319,
    "term": "temple",
    "en": [
     "temple (for worship)",
@@ -68145,7 +68145,7 @@
    "id": "lx-bible-noun",
    "type": "word",
    "level": "B1",
-   "place": 2542,
+   "place": 2544,
    "term": "bible",
    "en": [
     "(la Bible) the Bible",
@@ -68295,7 +68295,7 @@
    "id": "lx-satellite-noun",
    "type": "word",
    "level": "B1",
-   "place": 2209,
+   "place": 2210,
    "term": "satellite",
    "en": [
     "satellite"
@@ -68799,7 +68799,7 @@
    "id": "lx-accuse-noun",
    "type": "word",
    "level": "B1",
-   "place": 2116,
+   "place": 2117,
    "term": "accusé",
    "en": [
     "accused, defendant"
@@ -68934,7 +68934,7 @@
    "id": "lx-direct-noun",
    "type": "word",
    "level": "B1",
-   "place": 2221,
+   "place": 2222,
    "term": "direct",
    "en": [
     "live broadcast, live reporting"
@@ -69719,7 +69719,7 @@
    "id": "lx-guerrier-noun",
    "type": "word",
    "level": "B1",
-   "place": 2566,
+   "place": 2568,
    "term": "guerrier",
    "en": [
     "warrior"
@@ -69744,7 +69744,7 @@
    "id": "lx-noble-adj",
    "type": "word",
    "level": "B1",
-   "place": 2211,
+   "place": 2212,
    "term": "noble",
    "en": [
     "noble, aristocratic",
@@ -69771,7 +69771,7 @@
    "id": "lx-gentleman-noun",
    "type": "word",
    "level": "B1",
-   "place": 2514,
+   "place": 2516,
    "term": "gentleman",
    "en": [
     "gentleman"
@@ -69880,7 +69880,7 @@
    "id": "lx-casino-noun",
    "type": "word",
    "level": "B1",
-   "place": 2511,
+   "place": 2513,
    "term": "casino",
    "en": [
     "casino"
@@ -69931,7 +69931,7 @@
    "id": "lx-expres-adj",
    "type": "word",
    "level": "B1",
-   "place": 2212,
+   "place": 2213,
    "term": "exprès",
    "en": [
     "express, explicit (an order, a ban)",
@@ -69962,7 +69962,7 @@
    "id": "lx-penis-noun",
    "type": "word",
    "level": "B1",
-   "place": 2444,
+   "place": 2446,
    "term": "pénis",
    "en": [
     "penis"
@@ -70097,7 +70097,7 @@
    "id": "lx-audition-noun",
    "type": "word",
    "level": "B1",
-   "place": 2531,
+   "place": 2533,
    "term": "audition",
    "en": [
     "audition",
@@ -70274,7 +70274,7 @@
    "id": "lx-execution-noun",
    "type": "word",
    "level": "B1",
-   "place": 2461,
+   "place": 2463,
    "term": "exécution",
    "en": [
     "carrying out, execution (of a plan, an order)",
@@ -70381,7 +70381,7 @@
    "id": "lx-chevalier-noun",
    "type": "word",
    "level": "B1",
-   "place": 2548,
+   "place": 2550,
    "term": "chevalier",
    "en": [
     "knight"
@@ -70631,7 +70631,7 @@
    "id": "lx-voyou-noun",
    "type": "word",
    "level": "B1",
-   "place": 2317,
+   "place": 2318,
    "term": "voyou",
    "en": [
     "thug, hooligan, lout"
@@ -70954,7 +70954,7 @@
    "id": "lx-rage-noun",
    "type": "word",
    "level": "B1",
-   "place": 2117,
+   "place": 2118,
    "term": "rage",
    "en": [
     "rage (fury, anger)",
@@ -70982,7 +70982,7 @@
    "id": "lx-bouclier-noun",
    "type": "word",
    "level": "B1",
-   "place": 2594,
+   "place": 2596,
    "term": "bouclier",
    "en": [
     "shield"
@@ -71081,7 +71081,7 @@
    "id": "lx-cloche-noun",
    "type": "word",
    "level": "B1",
-   "place": 2156,
+   "place": 2157,
    "term": "cloche",
    "en": [
     "bell",
@@ -71344,7 +71344,7 @@
    "id": "lx-oxygene-noun",
    "type": "word",
    "level": "B1",
-   "place": 2115,
+   "place": 2116,
    "term": "oxygène",
    "en": [
     "oxygen"
@@ -71546,7 +71546,7 @@
    "id": "lx-pose-noun",
    "type": "word",
    "level": "B1",
-   "place": 2272,
+   "place": 2273,
    "term": "pose",
    "en": [
     "pose (for a photo)",
@@ -71617,7 +71617,7 @@
    "id": "lx-veine-noun",
    "type": "word",
    "level": "B1",
-   "place": 2234,
+   "place": 2235,
    "term": "veine",
    "en": [
     "vein",
@@ -71757,7 +71757,7 @@
    "id": "lx-fiancer-verb",
    "type": "word",
    "level": "B1",
-   "place": 2162,
+   "place": 2163,
    "term": "se fiancer",
    "en": [
     "to get engaged (to be married)"
@@ -72354,7 +72354,7 @@
    "id": "lx-aerien-adj",
    "type": "word",
    "level": "B1",
-   "place": 2219,
+   "place": 2220,
    "term": "aérien",
    "en": [
     "air, aerial"
@@ -72649,7 +72649,7 @@
    "id": "lx-congres-noun",
    "type": "word",
    "level": "B1",
-   "place": 2271,
+   "place": 2272,
    "term": "congrès",
    "en": [
     "conference, congress"
@@ -72880,7 +72880,7 @@
    "id": "lx-detecter-verb",
    "type": "word",
    "level": "B1",
-   "place": 2217,
+   "place": 2218,
    "term": "détecter",
    "en": [
     "to detect, to discover, to uncover"
@@ -73137,7 +73137,7 @@
    "id": "lx-lame-noun",
    "type": "word",
    "level": "B1",
-   "place": 2208,
+   "place": 2209,
    "term": "lame",
    "en": [
     "blade",
@@ -73303,7 +73303,7 @@
    "id": "lx-plomb-noun",
    "type": "word",
    "level": "B1",
-   "place": 2483,
+   "place": 2485,
    "term": "plomb",
    "en": [
     "lead (metal)",
@@ -73547,7 +73547,7 @@
    "id": "lx-ambassadeur-noun",
    "type": "word",
    "level": "B1",
-   "place": 2463,
+   "place": 2465,
    "term": "ambassadeur",
    "en": [
     "ambassador"
@@ -74105,7 +74105,7 @@
    "id": "lx-cicatrice-noun",
    "type": "word",
    "level": "B1",
-   "place": 2129,
+   "place": 2130,
    "term": "cicatrice",
    "en": [
     "scar"
@@ -74938,7 +74938,7 @@
    "id": "lx-plaider-verb",
    "type": "word",
    "level": "B1",
-   "place": 2466,
+   "place": 2468,
    "term": "plaider",
    "en": [
     "to plead"
@@ -75004,7 +75004,7 @@
    "id": "lx-cendre-noun",
    "type": "word",
    "level": "B1",
-   "place": 2218,
+   "place": 2219,
    "term": "cendre",
    "en": [
     "ash",
@@ -75225,7 +75225,7 @@
    "id": "lx-detourner-verb",
    "type": "word",
    "level": "B1",
-   "place": 2220,
+   "place": 2221,
    "term": "détourner",
    "en": [
     "to divert, to redirect",
@@ -75414,7 +75414,7 @@
    "id": "lx-coma-noun",
    "type": "word",
    "level": "B1",
-   "place": 2437,
+   "place": 2439,
    "term": "coma",
    "en": [
     "coma"
@@ -75490,7 +75490,7 @@
    "id": "lx-court-noun",
    "type": "word",
    "level": "B1",
-   "place": 2430,
+   "place": 2432,
    "term": "court",
    "en": [
     "(tennis, squash) court"
@@ -75608,7 +75608,7 @@
    "id": "lx-soupir-noun",
    "type": "word",
    "level": "B1",
-   "place": 2223,
+   "place": 2224,
    "term": "soupir",
    "en": [
     "sigh"
@@ -76099,7 +76099,7 @@
    "id": "lx-semer-verb",
    "type": "word",
    "level": "B1",
-   "place": 2180,
+   "place": 2181,
    "term": "semer",
    "en": [
     "to sow",
@@ -76398,7 +76398,7 @@
    "id": "lx-anneau-noun",
    "type": "word",
    "level": "B1",
-   "place": 2480,
+   "place": 2482,
    "term": "anneau",
    "en": [
     "ring"
@@ -76904,7 +76904,7 @@
    "id": "lx-jungle-noun",
    "type": "word",
    "level": "B1",
-   "place": 2184,
+   "place": 2185,
    "term": "jungle",
    "en": [
     "jungle (large humid forest)"
@@ -77303,7 +77303,7 @@
    "id": "lx-magicien-noun",
    "type": "word",
    "level": "B1",
-   "place": 2471,
+   "place": 2473,
    "term": "magicien",
    "en": [
     "magician"
@@ -77621,7 +77621,7 @@
    "id": "lx-motel-noun",
    "type": "word",
    "level": "B1",
-   "place": 2261,
+   "place": 2262,
    "term": "motel",
    "en": [
     "motel"
@@ -77777,7 +77777,7 @@
    "id": "lx-rein-noun",
    "type": "word",
    "level": "B1",
-   "place": 2287,
+   "place": 2288,
    "term": "rein",
    "en": [
     "kidney",
@@ -77904,7 +77904,7 @@
    "id": "lx-onde-noun",
    "type": "word",
    "level": "B1",
-   "place": 2266,
+   "place": 2267,
    "term": "onde",
    "en": [
     "wave (of sound, light, radio)"
@@ -78044,7 +78044,7 @@
    "id": "lx-plaie-noun",
    "type": "word",
    "level": "B1",
-   "place": 2199,
+   "place": 2200,
    "term": "plaie",
    "en": [
     "open wound",
@@ -78288,7 +78288,7 @@
    "id": "lx-eveiller-verb",
    "type": "word",
    "level": "B1",
-   "place": 2227,
+   "place": 2228,
    "term": "éveiller",
    "en": [
     "to arouse, to awaken (interest, curiosity)",
@@ -78499,7 +78499,7 @@
    "id": "lx-survivant-noun",
    "type": "word",
    "level": "B1",
-   "place": 2228,
+   "place": 2229,
    "term": "survivant",
    "en": [
     "survivor"
@@ -78899,7 +78899,7 @@
    "id": "lx-cercueil-noun",
    "type": "word",
    "level": "B1",
-   "place": 2472,
+   "place": 2474,
    "term": "cercueil",
    "en": [
     "coffin, casket"
@@ -79001,7 +79001,7 @@
    "id": "lx-revolver-noun",
    "type": "word",
    "level": "B1",
-   "place": 2481,
+   "place": 2483,
    "term": "revolver",
    "en": [
     "revolver (gun)"
@@ -80074,7 +80074,7 @@
    "id": "lx-spatial-adj",
    "type": "word",
    "level": "B1",
-   "place": 2451,
+   "place": 2453,
    "term": "spatial",
    "en": [
     "space, outer space",
@@ -80099,7 +80099,7 @@
    "id": "lx-charite-noun",
    "type": "word",
    "level": "B1",
-   "place": 2230,
+   "place": 2231,
    "term": "charité",
    "en": [
     "charity"
@@ -80298,7 +80298,7 @@
    "id": "lx-demolir-verb",
    "type": "word",
    "level": "B1",
-   "place": 2231,
+   "place": 2232,
    "term": "démolir",
    "en": [
     "to demolish, to wreck, to ruin"
@@ -80455,7 +80455,7 @@
    "id": "lx-couronne-noun",
    "type": "word",
    "level": "B1",
-   "place": 2132,
+   "place": 2133,
    "term": "couronne",
    "en": [
     "crown",
@@ -80478,7 +80478,7 @@
    "id": "lx-registre-noun",
    "type": "word",
    "level": "B1",
-   "place": 2233,
+   "place": 2234,
    "term": "registre",
    "en": [
     "register (official book)",
@@ -80548,7 +80548,7 @@
    "id": "lx-poker-noun",
    "type": "word",
    "level": "B1",
-   "place": 2587,
+   "place": 2589,
    "term": "poker",
    "en": [
     "poker"
@@ -80975,7 +80975,7 @@
    "id": "lx-hanter-verb",
    "type": "word",
    "level": "B1",
-   "place": 2670,
+   "place": 2672,
    "term": "hanter",
    "en": [
     "to haunt",
@@ -81362,7 +81362,7 @@
    "id": "lx-jet-noun",
    "type": "word",
    "level": "B1",
-   "place": 2236,
+   "place": 2237,
    "term": "jet",
    "en": [
     "jet, spurt",
@@ -81517,7 +81517,7 @@
    "id": "lx-complice-noun",
    "type": "word",
    "level": "B1",
-   "place": 2360,
+   "place": 2361,
    "term": "complice",
    "en": [
     "accomplice"
@@ -81539,7 +81539,7 @@
    "id": "lx-songer-verb",
    "type": "word",
    "level": "B1",
-   "place": 2478,
+   "place": 2480,
    "term": "songer",
    "en": [
     "to think (about), to consider (songer à)"
@@ -81976,7 +81976,7 @@
    "id": "lx-bonte-noun",
    "type": "word",
    "level": "B1",
-   "place": 2243,
+   "place": 2244,
    "term": "bonté",
    "en": [
     "goodness, kindness"
@@ -82196,7 +82196,7 @@
    "id": "lx-moins-noun",
    "type": "word",
    "level": "B1",
-   "place": 2590,
+   "place": 2592,
    "term": "moins",
    "en": [
     "minus sign"
@@ -82224,7 +82224,7 @@
    "id": "lx-acier-noun",
    "type": "word",
    "level": "B1",
-   "place": 2565,
+   "place": 2567,
    "term": "acier",
    "en": [
     "steel"
@@ -82375,7 +82375,7 @@
    "id": "lx-detecteur-noun",
    "type": "word",
    "level": "B1",
-   "place": 2237,
+   "place": 2238,
    "term": "détecteur",
    "en": [
     "detector, sensor"
@@ -82533,7 +82533,7 @@
    "id": "lx-deuil-noun",
    "type": "word",
    "level": "B1",
-   "place": 2238,
+   "place": 2239,
    "term": "deuil",
    "en": [
     "mourning, bereavement"
@@ -82650,7 +82650,7 @@
    "id": "lx-judiciaire-adj",
    "type": "word",
    "level": "B1",
-   "place": 2159,
+   "place": 2160,
    "term": "judiciaire",
    "en": [
     "judicial",
@@ -82721,7 +82721,7 @@
    "id": "lx-mome-noun",
    "type": "word",
    "level": "B1",
-   "place": 2470,
+   "place": 2472,
    "term": "môme",
    "en": [
     "kid, brat",
@@ -82871,7 +82871,7 @@
    "id": "lx-frappe-noun",
    "type": "word",
    "level": "B1",
-   "place": 2628,
+   "place": 2630,
    "term": "frappe",
    "en": [
     "strike, shot",
@@ -82895,7 +82895,7 @@
    "id": "lx-vodka-noun",
    "type": "word",
    "level": "B1",
-   "place": 2457,
+   "place": 2459,
    "term": "vodka",
    "en": [
     "vodka"
@@ -83041,7 +83041,7 @@
    "id": "lx-flotte-noun",
    "type": "word",
    "level": "B1",
-   "place": 2484,
+   "place": 2486,
    "term": "flotte",
    "en": [
     "fleet",
@@ -83587,7 +83587,7 @@
    "id": "lx-pipe-noun",
    "type": "word",
    "level": "B1",
-   "place": 2554,
+   "place": 2556,
    "term": "pipe",
    "en": [
     "pipe (for smoking)"
@@ -83905,7 +83905,7 @@
    "id": "lx-regner-verb",
    "type": "word",
    "level": "B1",
-   "place": 2638,
+   "place": 2640,
    "term": "régner",
    "en": [
     "to reign, to rule"
@@ -84574,7 +84574,7 @@
    "id": "lx-allie-noun",
    "type": "word",
    "level": "B1",
-   "place": 2242,
+   "place": 2243,
    "term": "allié",
    "en": [
     "ally",
@@ -84683,7 +84683,7 @@
    "id": "lx-canal-noun",
    "type": "word",
    "level": "B1",
-   "place": 2264,
+   "place": 2265,
    "term": "canal",
    "en": [
     "canal",
@@ -85274,7 +85274,7 @@
    "id": "lx-cigare-noun",
    "type": "word",
    "level": "B1",
-   "place": 2673,
+   "place": 2675,
    "term": "cigare",
    "en": [
     "cigar"
@@ -85343,7 +85343,7 @@
    "id": "lx-asile-noun",
    "type": "word",
    "level": "B1",
-   "place": 2244,
+   "place": 2245,
    "term": "asile",
    "en": [
     "asylum, refuge",
@@ -85456,7 +85456,7 @@
    "id": "lx-puits-noun",
    "type": "word",
    "level": "B1",
-   "place": 2246,
+   "place": 2247,
    "term": "puits",
    "en": [
     "well, shaft"
@@ -85613,7 +85613,7 @@
    "id": "lx-kit-noun",
    "type": "word",
    "level": "B1",
-   "place": 2247,
+   "place": 2248,
    "term": "kit",
    "en": [
     "kit (to assemble)"
@@ -85800,7 +85800,7 @@
    "id": "lx-ble-noun",
    "type": "word",
    "level": "B1",
-   "place": 2324,
+   "place": 2325,
    "term": "blé",
    "en": [
     "wheat",
@@ -85976,7 +85976,7 @@
    "id": "lx-nid-noun",
    "type": "word",
    "level": "B1",
-   "place": 2210,
+   "place": 2211,
    "term": "nid",
    "en": [
     "nest",
@@ -86054,7 +86054,7 @@
    "id": "lx-miser-verb",
    "type": "word",
    "level": "B1",
-   "place": 2255,
+   "place": 2256,
    "term": "miser",
    "en": [
     "to bet (place a bet)"
@@ -87220,7 +87220,7 @@
    "id": "lx-bandit-noun",
    "type": "word",
    "level": "B1",
-   "place": 2561,
+   "place": 2563,
    "term": "bandit",
    "en": [
     "bandit"
@@ -87325,7 +87325,7 @@
    "id": "lx-explosif-noun",
    "type": "word",
    "level": "B1",
-   "place": 2491,
+   "place": 2493,
    "term": "explosif",
    "en": [
     "explosive"
@@ -87546,7 +87546,7 @@
    "id": "lx-tournage-noun",
    "type": "word",
    "level": "B1",
-   "place": 2178,
+   "place": 2179,
    "term": "tournage",
    "en": [
     "filming"
@@ -87622,7 +87622,7 @@
    "id": "lx-ravissant-adj",
    "type": "word",
    "level": "B1",
-   "place": 2171,
+   "place": 2172,
    "term": "ravissant",
    "en": [
     "beautiful, gorgeous, delightful, ravishing"
@@ -88073,7 +88073,7 @@
    "id": "lx-sirene-noun",
    "type": "word",
    "level": "B1",
-   "place": 2251,
+   "place": 2252,
    "term": "sirène",
    "en": [
     "siren, alarm",
@@ -88158,7 +88158,7 @@
    "id": "lx-veuf-noun",
    "type": "word",
    "level": "B1",
-   "place": 2553,
+   "place": 2555,
    "term": "veuf",
    "en": [
     "widower"
@@ -88579,7 +88579,7 @@
    "id": "lx-escroc-noun",
    "type": "word",
    "level": "B1",
-   "place": 2137,
+   "place": 2138,
    "term": "escroc",
    "en": [
     "crook, swindler, con artist"
@@ -88668,7 +88668,7 @@
    "id": "lx-piloter-verb",
    "type": "word",
    "level": "B1",
-   "place": 2194,
+   "place": 2195,
    "term": "piloter",
    "en": [
     "to fly (a plane), to pilot",
@@ -88774,7 +88774,7 @@
    "id": "lx-aveu-noun",
    "type": "word",
    "level": "B1",
-   "place": 2494,
+   "place": 2496,
    "term": "aveu",
    "en": [
     "confession"
@@ -88799,7 +88799,7 @@
    "id": "lx-infecter-verb",
    "type": "word",
    "level": "B1",
-   "place": 2225,
+   "place": 2226,
    "term": "infecter",
    "en": [
     "to infect"
@@ -89352,7 +89352,7 @@
    "id": "lx-mourant-adj",
    "type": "word",
    "level": "B1",
-   "place": 2140,
+   "place": 2141,
    "term": "mourant",
    "en": [
     "dying"
@@ -89399,7 +89399,7 @@
    "id": "lx-expulser-verb",
    "type": "word",
    "level": "B1",
-   "place": 2254,
+   "place": 2255,
    "term": "expulser",
    "en": [
     "to expel",
@@ -89432,7 +89432,7 @@
    "id": "lx-fourrer-verb",
    "type": "word",
    "level": "B1",
-   "place": 2256,
+   "place": 2257,
    "term": "fourrer",
    "en": [
     "to stuff, to fill",
@@ -89493,7 +89493,7 @@
    "id": "lx-soupcon-noun",
    "type": "word",
    "level": "B1",
-   "place": 2145,
+   "place": 2146,
    "term": "soupçon",
    "en": [
     "suspicion, mistrust",
@@ -89578,7 +89578,7 @@
    "id": "lx-cristal-noun",
    "type": "word",
    "level": "B1",
-   "place": 2646,
+   "place": 2648,
    "term": "cristal",
    "en": [
     "crystal"
@@ -89781,7 +89781,7 @@
    "id": "lx-delire-noun",
    "type": "word",
    "level": "B1",
-   "place": 2259,
+   "place": 2260,
    "term": "délire",
    "en": [
     "delirium",
@@ -89849,7 +89849,7 @@
    "id": "lx-fusee-noun",
    "type": "word",
    "level": "B1",
-   "place": 2521,
+   "place": 2523,
    "term": "fusée",
    "en": [
     "rocket"
@@ -89946,7 +89946,7 @@
    "id": "lx-ecrouler-verb",
    "type": "word",
    "level": "B1",
-   "place": 2125,
+   "place": 2126,
    "term": "s'écrouler",
    "en": [
     "to collapse"
@@ -90184,7 +90184,7 @@
    "id": "lx-evader-verb",
    "type": "word",
    "level": "B1",
-   "place": 2411,
+   "place": 2412,
    "term": "s'évader",
    "en": [
     "to escape"
@@ -90821,7 +90821,7 @@
    "id": "lx-hommage-noun",
    "type": "word",
    "level": "B1",
-   "place": 2260,
+   "place": 2261,
    "term": "hommage",
    "en": [
     "homage, tribute"
@@ -91159,7 +91159,7 @@
    "id": "lx-cingle-noun",
    "type": "word",
    "level": "B1",
-   "place": 2160,
+   "place": 2161,
    "term": "cinglé",
    "en": [
     "madman, nutcase, nutter (UK)",
@@ -91228,7 +91228,7 @@
    "id": "lx-ambassade-noun",
    "type": "word",
    "level": "B1",
-   "place": 2262,
+   "place": 2263,
    "term": "ambassade",
    "en": [
     "embassy"
@@ -91563,7 +91563,7 @@
    "id": "lx-cavalier-noun",
    "type": "word",
    "level": "B1",
-   "place": 2265,
+   "place": 2266,
    "term": "cavalier",
    "en": [
     "rider, horseman",
@@ -92159,7 +92159,7 @@
    "id": "lx-second-noun",
    "type": "word",
    "level": "B1",
-   "place": 2497,
+   "place": 2499,
    "term": "second",
    "en": [
     "second in command, assistant",
@@ -92197,7 +92197,7 @@
    "id": "lx-evasion-noun",
    "type": "word",
    "level": "B1",
-   "place": 2641,
+   "place": 2643,
    "term": "évasion",
    "en": [
     "escape",
@@ -92663,7 +92663,7 @@
    "id": "lx-galaxie-noun",
    "type": "word",
    "level": "B1",
-   "place": 2576,
+   "place": 2578,
    "term": "galaxie",
    "en": [
     "galaxy"
@@ -92837,7 +92837,7 @@
    "id": "lx-intact-adj",
    "type": "word",
    "level": "B1",
-   "place": 2267,
+   "place": 2268,
    "term": "intact",
    "en": [
     "intact",
@@ -92900,7 +92900,7 @@
    "id": "lx-moine-noun",
    "type": "word",
    "level": "B1",
-   "place": 2583,
+   "place": 2585,
    "term": "moine",
    "en": [
     "monk"
@@ -93066,7 +93066,7 @@
    "id": "lx-liberation-noun",
    "type": "word",
    "level": "B1",
-   "place": 2139,
+   "place": 2140,
    "term": "libération",
    "en": [
     "liberation, freeing, release"
@@ -93220,7 +93220,7 @@
    "id": "lx-assommer-verb",
    "type": "word",
    "level": "B1",
-   "place": 2499,
+   "place": 2501,
    "term": "assommer",
    "en": [
     "to knock out",
@@ -93271,7 +93271,7 @@
    "id": "lx-gentil-noun",
    "type": "word",
    "level": "B1",
-   "place": 2268,
+   "place": 2269,
    "term": "gentil",
    "en": [
     "goodie, good guy (in a story)",
@@ -93324,7 +93324,7 @@
    "id": "lx-massacre-noun",
    "type": "word",
    "level": "B1",
-   "place": 2655,
+   "place": 2657,
    "term": "massacre",
    "en": [
     "massacre"
@@ -93423,7 +93423,7 @@
    "id": "lx-trophee-noun",
    "type": "word",
    "level": "B1",
-   "place": 2172,
+   "place": 2173,
    "term": "trophée",
    "en": [
     "trophy"
@@ -93682,7 +93682,7 @@
    "id": "lx-conquerir-verb",
    "type": "word",
    "level": "B1",
-   "place": 2399,
+   "place": 2400,
    "term": "conquérir",
    "en": [
     "to conquer, to capture",
@@ -93709,7 +93709,7 @@
    "id": "lx-ruine-noun",
    "type": "word",
    "level": "B1",
-   "place": 2155,
+   "place": 2156,
    "term": "ruine",
    "en": [
     "ruin",
@@ -93735,7 +93735,7 @@
    "id": "lx-laser-noun",
    "type": "word",
    "level": "B1",
-   "place": 2447,
+   "place": 2449,
    "term": "laser",
    "en": [
     "laser"
@@ -93848,7 +93848,7 @@
    "id": "lx-transmission-noun",
    "type": "word",
    "level": "B1",
-   "place": 2501,
+   "place": 2503,
    "term": "transmission",
    "en": [
     "transmission"
@@ -93870,7 +93870,7 @@
    "id": "lx-engin-noun",
    "type": "word",
    "level": "B1",
-   "place": 2282,
+   "place": 2283,
    "term": "engin",
    "en": [
     "machine, device, piece of equipment",
@@ -93905,7 +93905,7 @@
    "id": "lx-dignite-noun",
    "type": "word",
    "level": "B1",
-   "place": 2568,
+   "place": 2570,
    "term": "dignité",
    "en": [
     "dignity"
@@ -94300,7 +94300,7 @@
    "id": "lx-perle-noun",
    "type": "word",
    "level": "B1",
-   "place": 2541,
+   "place": 2543,
    "term": "perle",
    "en": [
     "pearl",
@@ -94637,7 +94637,7 @@
    "id": "lx-vice-president-noun",
    "type": "word",
    "level": "B1",
-   "place": 2284,
+   "place": 2285,
    "term": "vice-président",
    "en": [
     "vice-president"
@@ -94735,7 +94735,7 @@
    "id": "lx-barrage-noun",
    "type": "word",
    "level": "B1",
-   "place": 2503,
+   "place": 2505,
    "term": "barrage",
    "en": [
     "dam, barrage",
@@ -94812,7 +94812,7 @@
    "id": "lx-enfiler-verb",
    "type": "word",
    "level": "B1",
-   "place": 2102,
+   "place": 2103,
    "term": "enfiler",
    "en": [
     "to put on, to slip on (clothes)",
@@ -94843,7 +94843,7 @@
    "id": "lx-compassion-noun",
    "type": "word",
    "level": "B1",
-   "place": 2302,
+   "place": 2303,
    "term": "compassion",
    "en": [
     "compassion, pity"
@@ -95187,7 +95187,7 @@
    "id": "lx-eclat-noun",
    "type": "word",
    "level": "B1",
-   "place": 2507,
+   "place": 2509,
    "term": "éclat",
    "en": [
     "brightness, shine",
@@ -95293,7 +95293,7 @@
    "id": "lx-bingo-noun",
    "type": "word",
    "level": "B1",
-   "place": 2663,
+   "place": 2665,
    "term": "bingo",
    "en": [
     "bingo"
@@ -95434,7 +95434,7 @@
    "id": "lx-genetique-adj",
    "type": "word",
    "level": "B1",
-   "place": 2326,
+   "place": 2327,
    "term": "génétique",
    "en": [
     "genetic"
@@ -95749,7 +95749,7 @@
    "id": "lx-final-noun",
    "type": "word",
    "level": "B1",
-   "place": 2653,
+   "place": 2655,
    "term": "final",
    "en": [
     "finale (of a piece of music, of a show)"
@@ -96226,7 +96226,7 @@
    "id": "lx-fiancailles-noun",
    "type": "word",
    "level": "B1",
-   "place": 2273,
+   "place": 2274,
    "term": "fiançailles",
    "en": [
     "engagement"
@@ -96430,7 +96430,7 @@
    "id": "lx-venue-noun",
    "type": "word",
    "level": "B1",
-   "place": 2275,
+   "place": 2276,
    "term": "venue",
    "en": [
     "coming, arrival"
@@ -96513,7 +96513,7 @@
    "id": "lx-ere-noun",
    "type": "word",
    "level": "B1",
-   "place": 2605,
+   "place": 2607,
    "term": "ère",
    "en": [
     "era"
@@ -96629,7 +96629,7 @@
    "id": "lx-proie-noun",
    "type": "word",
    "level": "B1",
-   "place": 2441,
+   "place": 2443,
    "term": "proie",
    "en": [
     "prey",
@@ -96684,7 +96684,7 @@
    "id": "lx-acide-noun",
    "type": "word",
    "level": "B1",
-   "place": 2535,
+   "place": 2537,
    "term": "acide",
    "en": [
     "acid",
@@ -96712,7 +96712,7 @@
    "id": "lx-taupe-noun",
    "type": "word",
    "level": "B1",
-   "place": 2456,
+   "place": 2458,
    "term": "taupe",
    "en": [
     "mole (animal)"
@@ -96766,7 +96766,7 @@
    "id": "lx-deesse-noun",
    "type": "word",
    "level": "B1",
-   "place": 2625,
+   "place": 2627,
    "term": "déesse",
    "en": [
     "goddess"
@@ -97145,7 +97145,7 @@
    "id": "lx-radar-noun",
    "type": "word",
    "level": "B1",
-   "place": 2200,
+   "place": 2201,
    "term": "radar",
    "en": [
     "radar",
@@ -97305,7 +97305,7 @@
    "id": "lx-barman-noun",
    "type": "word",
    "level": "B1",
-   "place": 2214,
+   "place": 2215,
    "term": "barman",
    "en": [
     "barman, bartender"
@@ -99781,7 +99781,7 @@
    "id": "lx-hanche-noun",
    "type": "word",
    "level": "B1",
-   "place": 2323,
+   "place": 2324,
    "term": "hanche",
    "en": [
     "hip"
@@ -101755,7 +101755,7 @@
    "id": "lx-ane-noun",
    "type": "word",
    "level": "B1",
-   "place": 2119,
+   "place": 2120,
    "term": "âne",
    "en": [
     "donkey, ass",
@@ -102786,7 +102786,7 @@
    "id": "lx-catholique-adj",
    "type": "word",
    "level": "B1",
-   "place": 2339,
+   "place": 2340,
    "term": "catholique",
    "en": [
     "Catholic"
@@ -103133,7 +103133,7 @@
    "id": "lx-ecrit-noun",
    "type": "word",
    "level": "B1",
-   "place": 2285,
+   "place": 2286,
    "term": "écrit",
    "en": [
     "writing",
@@ -105313,7 +105313,7 @@
    "id": "lx-chretien-adj",
    "type": "word",
    "level": "B1",
-   "place": 2367,
+   "place": 2368,
    "term": "chrétien",
    "en": [
     "Christian"
@@ -106013,7 +106013,7 @@
    "id": "lx-beignet-noun",
    "type": "word",
    "level": "B1",
-   "place": 2188,
+   "place": 2189,
    "term": "beignet",
    "en": [
     "doughnut",
@@ -106546,7 +106546,7 @@
    "id": "lx-lesbien-adj",
    "type": "word",
    "level": "B1",
-   "place": 2092,
+   "place": 2093,
    "term": "lesbien",
    "en": [
     "lesbian"
@@ -107139,7 +107139,7 @@
    "id": "lx-allumette-noun",
    "type": "word",
    "level": "B1",
-   "place": 2093,
+   "place": 2094,
    "term": "allumette",
    "en": [
     "match (for lighting a fire)"
@@ -109365,7 +109365,7 @@
    "id": "lx-astronaute-noun",
    "type": "word",
    "level": "B1",
-   "place": 2639,
+   "place": 2641,
    "term": "astronaute",
    "en": [
     "astronaut"
@@ -109658,7 +109658,7 @@
    "id": "lx-taureau-noun",
    "type": "word",
    "level": "B1",
-   "place": 2433,
+   "place": 2435,
    "term": "taureau",
    "en": [
     "bull",
@@ -110247,7 +110247,7 @@
    "id": "lx-pecheur-noun",
    "type": "word",
    "level": "B1",
-   "place": 2288,
+   "place": 2289,
    "term": "pêcheur",
    "en": [
     "fisherman, angler"
@@ -111433,7 +111433,7 @@
    "id": "lx-caillou-noun",
    "type": "word",
    "level": "B1",
-   "place": 2289,
+   "place": 2290,
    "term": "caillou",
    "en": [
     "pebble, small stone"
@@ -111799,7 +111799,7 @@
    "id": "lx-banquier-noun",
    "type": "word",
    "level": "B1",
-   "place": 2100,
+   "place": 2101,
    "term": "banquier",
    "en": [
     "banker"
@@ -113241,7 +113241,7 @@
    "id": "lx-postal-adj",
    "type": "word",
    "level": "B1",
-   "place": 2290,
+   "place": 2291,
    "term": "postal",
    "en": [
     "postal"
@@ -115977,7 +115977,7 @@
    "id": "lx-falaise-noun",
    "type": "word",
    "level": "B1",
-   "place": 2325,
+   "place": 2326,
    "term": "falaise",
    "en": [
     "cliff"
@@ -117278,7 +117278,7 @@
    "id": "lx-imaginaire-adj",
    "type": "word",
    "level": "B1",
-   "place": 2099,
+   "place": 2100,
    "term": "imaginaire",
    "en": [
     "imaginary"
@@ -119730,7 +119730,7 @@
    "id": "lx-crabe-noun",
    "type": "word",
    "level": "B1",
-   "place": 2450,
+   "place": 2452,
    "term": "crabe",
    "en": [
     "crab"
@@ -120944,7 +120944,7 @@
    "id": "lx-corbeau-noun",
    "type": "word",
    "level": "B1",
-   "place": 2473,
+   "place": 2475,
    "term": "corbeau",
    "en": [
     "crow, raven",
@@ -121019,7 +121019,7 @@
    "id": "lx-ballet-noun",
    "type": "word",
    "level": "B1",
-   "place": 2445,
+   "place": 2447,
    "term": "ballet",
    "en": [
     "ballet"
@@ -121145,7 +121145,7 @@
    "id": "lx-aigle-noun",
    "type": "word",
    "level": "B1",
-   "place": 2308,
+   "place": 2309,
    "term": "aigle",
    "en": [
     "eagle"
@@ -124309,7 +124309,7 @@
    "id": "lx-grandeur-noun",
    "type": "word",
    "level": "B1",
-   "place": 2101,
+   "place": 2102,
    "term": "grandeur",
    "en": [
     "size",
@@ -124340,7 +124340,7 @@
    "id": "lx-sourcil-noun",
    "type": "word",
    "level": "B1",
-   "place": 2361,
+   "place": 2362,
    "term": "sourcil",
    "en": [
     "eyebrow"
@@ -127269,7 +127269,7 @@
    "id": "lx-flute-noun",
    "type": "word",
    "level": "B1",
-   "place": 2163,
+   "place": 2164,
    "term": "flûte",
    "en": [
     "flute",
@@ -127724,7 +127724,7 @@
    "id": "lx-tambour-noun",
    "type": "word",
    "level": "B1",
-   "place": 2425,
+   "place": 2426,
    "term": "tambour",
    "en": [
     "drum",
@@ -128499,7 +128499,7 @@
    "id": "lx-desert-adj",
    "type": "word",
    "level": "B1",
-   "place": 2105,
+   "place": 2106,
    "term": "désert",
    "en": [
     "deserted"
@@ -128547,7 +128547,7 @@
    "id": "lx-cerf-noun",
    "type": "word",
    "level": "B1",
-   "place": 2487,
+   "place": 2489,
    "term": "cerf",
    "en": [
     "deer, stag"
@@ -129517,7 +129517,7 @@
    "id": "lx-coureur-noun",
    "type": "word",
    "level": "B1",
-   "place": 2096,
+   "place": 2097,
    "term": "coureur",
    "en": [
     "runner",
@@ -129932,7 +129932,7 @@
    "id": "lx-chauve-souris-noun",
    "type": "word",
    "level": "B1",
-   "place": 2500,
+   "place": 2502,
    "term": "chauve-souris",
    "en": [
     "bat (animal)"
@@ -130085,7 +130085,7 @@
    "id": "lx-musulman-noun",
    "type": "word",
    "level": "B1",
-   "place": 2395,
+   "place": 2396,
    "term": "musulman",
    "en": [
     "Muslim"
@@ -130481,7 +130481,7 @@
    "id": "lx-calecon-noun",
    "type": "word",
    "level": "B1",
-   "place": 2193,
+   "place": 2194,
    "term": "caleçon",
    "en": [
     "boxer shorts",
@@ -130658,7 +130658,7 @@
    "id": "lx-lezard-noun",
    "type": "word",
    "level": "B1",
-   "place": 2516,
+   "place": 2518,
    "term": "lézard",
    "en": [
     "lizard"
@@ -132111,7 +132111,7 @@
    "id": "lx-mobile-adj",
    "type": "word",
    "level": "B1",
-   "place": 2107,
+   "place": 2108,
    "term": "mobile",
    "en": [
     "mobile, moving, movable"
@@ -132790,7 +132790,7 @@
    "id": "lx-pingouin-noun",
    "type": "word",
    "level": "B1",
-   "place": 2525,
+   "place": 2527,
    "term": "pingouin",
    "en": [
     "penguin (in everyday speech)",
@@ -133654,7 +133654,7 @@
    "id": "lx-loterie-noun",
    "type": "word",
    "level": "B1",
-   "place": 2110,
+   "place": 2111,
    "term": "loterie",
    "en": [
     "lottery"
@@ -133967,7 +133967,7 @@
    "id": "lx-surfer-verb",
    "type": "word",
    "level": "B1",
-   "place": 2112,
+   "place": 2113,
    "term": "surfer",
    "en": [
     "to surf"
@@ -135899,7 +135899,7 @@
    "id": "lx-volcan-noun",
    "type": "word",
    "level": "B1",
-   "place": 2387,
+   "place": 2388,
    "term": "volcan",
    "en": [
     "volcano"
@@ -136125,7 +136125,7 @@
    "id": "lx-veau-noun",
    "type": "word",
    "level": "B1",
-   "place": 2098,
+   "place": 2099,
    "term": "veau",
    "en": [
     "calf",
@@ -136286,7 +136286,7 @@
    "id": "lx-peluche-noun",
    "type": "word",
    "level": "B1",
-   "place": 2297,
+   "place": 2298,
    "term": "peluche",
    "en": [
     "soft toy, cuddly toy, stuffed animal",
@@ -137461,7 +137461,7 @@
    "id": "lx-triangle-noun",
    "type": "word",
    "level": "B1",
-   "place": 2299,
+   "place": 2300,
    "term": "triangle",
    "en": [
     "triangle"
@@ -138078,7 +138078,7 @@
    "id": "lx-reporter-noun",
    "type": "word",
    "level": "B1",
-   "place": 2134,
+   "place": 2135,
    "term": "reporter",
    "en": [
     "reporter, journalist"
@@ -140460,7 +140460,7 @@
    "id": "lx-chameau-noun",
    "type": "word",
    "level": "B1",
-   "place": 2534,
+   "place": 2536,
    "term": "chameau",
    "en": [
     "camel"
@@ -143272,7 +143272,7 @@
    "id": "lx-mi-temps-noun",
    "type": "word",
    "level": "B1",
-   "place": 2121,
+   "place": 2122,
    "term": "mi-temps",
    "en": [
     "half-time",
@@ -144409,7 +144409,7 @@
    "id": "lx-latin-noun",
    "type": "word",
    "level": "B1",
-   "place": 2195,
+   "place": 2196,
    "term": "latin",
    "en": [
     "Latin (language)"
@@ -146034,7 +146034,7 @@
    "id": "lx-veuf-adj",
    "type": "word",
    "level": "B1",
-   "place": 2095,
+   "place": 2096,
    "term": "veuf",
    "en": [
     "widowed"
@@ -146674,7 +146674,7 @@
    "id": "lx-plongee-noun",
    "type": "word",
    "level": "B1",
-   "place": 2150,
+   "place": 2151,
    "term": "plongée",
    "en": [
     "diving",
@@ -146779,7 +146779,7 @@
    "id": "lx-couture-noun",
    "type": "word",
    "level": "B1",
-   "place": 2104,
+   "place": 2105,
    "term": "couture",
    "en": [
     "sewing",
@@ -146825,7 +146825,7 @@
    "id": "lx-oie-noun",
    "type": "word",
    "level": "B1",
-   "place": 2550,
+   "place": 2552,
    "term": "oie",
    "en": [
     "goose"
@@ -151689,7 +151689,7 @@
    "id": "lx-crampe-noun",
    "type": "word",
    "level": "B1",
-   "place": 2250,
+   "place": 2251,
    "term": "crampe",
    "en": [
     "cramp"
@@ -152247,7 +152247,7 @@
    "id": "lx-apprenti-noun",
    "type": "word",
    "level": "B1",
-   "place": 2301,
+   "place": 2302,
    "term": "apprenti",
    "en": [
     "apprentice, trainee"
@@ -152857,7 +152857,7 @@
    "id": "lx-conserve-noun",
    "type": "word",
    "level": "B1",
-   "place": 2232,
+   "place": 2233,
    "term": "conserve",
    "en": [
     "tinned food, canned food",
@@ -153991,7 +153991,7 @@
    "id": "lx-trompette-noun",
    "type": "word",
    "level": "B1",
-   "place": 2498,
+   "place": 2500,
    "term": "trompette",
    "en": [
     "trumpet"
@@ -154092,7 +154092,7 @@
    "id": "lx-annuaire-noun",
    "type": "word",
    "level": "B1",
-   "place": 2304,
+   "place": 2305,
    "term": "annuaire",
    "en": [
     "directory, phone book",
@@ -155914,7 +155914,7 @@
    "id": "lx-karate-noun",
    "type": "word",
    "level": "B1",
-   "place": 2462,
+   "place": 2464,
    "term": "karaté",
    "en": [
     "karate"
@@ -156162,7 +156162,7 @@
    "id": "lx-moule-noun",
    "type": "word",
    "level": "B1",
-   "place": 2183,
+   "place": 2184,
    "term": "moule",
    "en": [
     "mould (for shaping, for baking)",
@@ -156271,7 +156271,7 @@
    "id": "lx-collant-noun",
    "type": "word",
    "level": "B1",
-   "place": 2252,
+   "place": 2253,
    "term": "collant",
    "en": [
     "tights (UK), pantyhose (US)",
@@ -156499,7 +156499,7 @@
    "id": "lx-marron-noun",
    "type": "word",
    "level": "B1",
-   "place": 2277,
+   "place": 2278,
    "term": "marron",
    "en": [
     "chestnut",
@@ -156831,7 +156831,7 @@
    "id": "lx-catalogue-noun",
    "type": "word",
    "level": "B1",
-   "place": 2197,
+   "place": 2198,
    "term": "catalogue",
    "en": [
     "catalogue"
@@ -158026,7 +158026,7 @@
    "id": "lx-tricheur-noun",
    "type": "word",
    "level": "B1",
-   "place": 2337,
+   "place": 2338,
    "term": "tricheur",
    "en": [
     "cheat, cheater"
@@ -158447,7 +158447,7 @@
    "id": "lx-castor-noun",
    "type": "word",
    "level": "B1",
-   "place": 2380,
+   "place": 2381,
    "term": "castor",
    "en": [
     "beaver"
@@ -159283,7 +159283,7 @@
    "id": "lx-huitre-noun",
    "type": "word",
    "level": "B1",
-   "place": 2539,
+   "place": 2541,
    "term": "huître",
    "en": [
     "oyster"
@@ -159700,7 +159700,7 @@
    "id": "lx-doctorat-noun",
    "type": "word",
    "level": "B1",
-   "place": 2216,
+   "place": 2217,
    "term": "doctorat",
    "en": [
     "doctorate"
@@ -160042,7 +160042,7 @@
    "id": "lx-embarquement-noun",
    "type": "word",
    "level": "B1",
-   "place": 2306,
+   "place": 2307,
    "term": "embarquement",
    "en": [
     "boarding",
@@ -160581,7 +160581,7 @@
    "id": "lx-cygne-noun",
    "type": "word",
    "level": "B1",
-   "place": 2559,
+   "place": 2561,
    "term": "cygne",
    "en": [
     "swan"
@@ -160723,7 +160723,7 @@
    "id": "lx-nage-noun",
    "type": "word",
    "level": "B1",
-   "place": 2213,
+   "place": 2214,
    "term": "nage",
    "en": [
     "swimming",
@@ -161186,7 +161186,7 @@
    "id": "lx-gendarme-noun",
    "type": "word",
    "level": "B1",
-   "place": 2378,
+   "place": 2379,
    "term": "gendarme",
    "en": [
     "gendarme (officer of a police force with military status)"
@@ -161906,7 +161906,7 @@
    "id": "lx-pin-noun",
    "type": "word",
    "level": "B1",
-   "place": 2496,
+   "place": 2498,
    "term": "pin",
    "en": [
     "pine, pine tree"
@@ -162111,7 +162111,7 @@
    "id": "lx-chene-noun",
    "type": "word",
    "level": "B1",
-   "place": 2613,
+   "place": 2615,
    "term": "chêne",
    "en": [
     "oak, oak tree"
@@ -162213,7 +162213,7 @@
    "id": "lx-comique-noun",
    "type": "word",
    "level": "B1",
-   "place": 2257,
+   "place": 2258,
    "term": "comique",
    "en": [
     "comedian, comic",
@@ -162372,7 +162372,7 @@
    "id": "lx-rap-noun",
    "type": "word",
    "level": "B1",
-   "place": 2313,
+   "place": 2314,
    "term": "rap",
    "en": [
     "rap, rap music"
@@ -162674,7 +162674,7 @@
    "id": "lx-ambulancier-noun",
    "type": "word",
    "level": "B1",
-   "place": 2274,
+   "place": 2275,
    "term": "ambulancier",
    "en": [
     "ambulance driver, paramedic"
@@ -162817,7 +162817,7 @@
    "id": "lx-tropical-adj",
    "type": "word",
    "level": "B1",
-   "place": 2165,
+   "place": 2166,
    "term": "tropical",
    "en": [
     "tropical"
@@ -162966,7 +162966,7 @@
    "id": "lx-mosquee-noun",
    "type": "word",
    "level": "B1",
-   "place": 2422,
+   "place": 2423,
    "term": "mosquée",
    "en": [
     "mosque"
@@ -163307,7 +163307,7 @@
    "id": "lx-parle-adj",
    "type": "word",
    "level": "B1",
-   "place": 2296,
+   "place": 2297,
    "term": "parlé",
    "en": [
     "spoken (la langue parlée)"
@@ -163766,7 +163766,7 @@
    "id": "lx-frustration-noun",
    "type": "word",
    "level": "B1",
-   "place": 2248,
+   "place": 2249,
    "term": "frustration",
    "en": [
     "frustration"
@@ -164165,7 +164165,7 @@
    "id": "lx-piment-noun",
    "type": "word",
    "level": "B1",
-   "place": 2229,
+   "place": 2230,
    "term": "piment",
    "en": [
     "chilli, chilli pepper",
@@ -164409,7 +164409,7 @@
    "id": "lx-volet-noun",
    "type": "word",
    "level": "B1",
-   "place": 2235,
+   "place": 2236,
    "term": "volet",
    "en": [
     "shutter",
@@ -164991,7 +164991,7 @@
    "id": "lx-pressing-noun",
    "type": "word",
    "level": "B1",
-   "place": 2241,
+   "place": 2242,
    "term": "pressing",
    "en": [
     "dry cleaner's"
@@ -165948,7 +165948,7 @@
    "id": "lx-arc-en-ciel-noun",
    "type": "word",
    "level": "B1",
-   "place": 2226,
+   "place": 2227,
    "term": "arc-en-ciel",
    "en": [
     "rainbow"
@@ -167007,7 +167007,7 @@
    "id": "lx-escalade-noun",
    "type": "word",
    "level": "B1",
-   "place": 2245,
+   "place": 2246,
    "term": "escalade",
    "en": [
     "climbing",
@@ -167058,7 +167058,7 @@
    "id": "lx-roux-noun",
    "type": "word",
    "level": "B1",
-   "place": 2426,
+   "place": 2427,
    "term": "roux",
    "en": [
     "redhead (man)",
@@ -167296,7 +167296,7 @@
    "id": "lx-presentateur-noun",
    "type": "word",
    "level": "B1",
-   "place": 2294,
+   "place": 2295,
    "term": "présentateur",
    "en": [
     "presenter, host",
@@ -167329,7 +167329,7 @@
    "id": "lx-diabete-noun",
    "type": "word",
    "level": "B1",
-   "place": 2300,
+   "place": 2301,
    "term": "diabète",
    "en": [
     "diabetes"
@@ -167775,7 +167775,7 @@
    "id": "lx-gendre-noun",
    "type": "word",
    "level": "B1",
-   "place": 2279,
+   "place": 2280,
    "term": "gendre",
    "en": [
     "son-in-law"
@@ -168895,7 +168895,7 @@
    "id": "lx-carnaval-noun",
    "type": "word",
    "level": "B1",
-   "place": 2322,
+   "place": 2323,
    "term": "carnaval",
    "en": [
     "carnival"
@@ -170980,7 +170980,7 @@
    "id": "lx-marqueur-noun",
    "type": "word",
    "level": "B1",
-   "place": 2312,
+   "place": 2313,
    "term": "marqueur",
    "en": [
     "marker pen",
@@ -171409,7 +171409,7 @@
    "id": "lx-logo-noun",
    "type": "word",
    "level": "B1",
-   "place": 2350,
+   "place": 2351,
    "term": "logo",
    "en": [
     "logo"
@@ -172804,7 +172804,7 @@
    "id": "lx-asthme-noun",
    "type": "word",
    "level": "B1",
-   "place": 2488,
+   "place": 2490,
    "term": "asthme",
    "en": [
     "asthma"
@@ -173005,7 +173005,7 @@
    "id": "lx-brunch-noun",
    "type": "word",
    "level": "B1",
-   "place": 2340,
+   "place": 2341,
    "term": "brunch",
    "en": [
     "brunch"
@@ -173874,7 +173874,7 @@
    "id": "lx-chouette-noun",
    "type": "word",
    "level": "B1",
-   "place": 2571,
+   "place": 2573,
    "term": "chouette",
    "en": [
     "owl (without ear tufts)"
@@ -173921,7 +173921,7 @@
    "id": "lx-ferry-noun",
    "type": "word",
    "level": "B1",
-   "place": 2329,
+   "place": 2330,
    "term": "ferry",
    "en": [
     "ferry"
@@ -174055,7 +174055,7 @@
    "id": "lx-pianiste-noun",
    "type": "word",
    "level": "B1",
-   "place": 2556,
+   "place": 2558,
    "term": "pianiste",
    "en": [
     "pianist"
@@ -175372,7 +175372,7 @@
    "id": "lx-latin-adj",
    "type": "word",
    "level": "B1",
-   "place": 2370,
+   "place": 2371,
    "term": "latin",
    "en": [
     "Latin",
@@ -175743,7 +175743,7 @@
    "id": "lx-roti-noun",
    "type": "word",
    "level": "B1",
-   "place": 2314,
+   "place": 2315,
    "term": "rôti",
    "en": [
     "roast, joint of meat"
@@ -177804,7 +177804,7 @@
    "id": "lx-tricoter-verb",
    "type": "word",
    "level": "B1",
-   "place": 2490,
+   "place": 2492,
    "term": "tricoter",
    "en": [
     "to knit"
@@ -178336,7 +178336,7 @@
    "id": "lx-muscle-adj",
    "type": "word",
    "level": "B1",
-   "place": 2408,
+   "place": 2409,
    "term": "musclé",
    "en": [
     "muscled, muscly, muscular"
@@ -178360,7 +178360,7 @@
    "id": "lx-tondre-verb",
    "type": "word",
    "level": "B1",
-   "place": 2438,
+   "place": 2440,
    "term": "tondre",
    "en": [
     "to mow (the lawn)",
@@ -178768,7 +178768,7 @@
    "id": "lx-phoque-noun",
    "type": "word",
    "level": "B1",
-   "place": 2581,
+   "place": 2583,
    "term": "phoque",
    "en": [
     "seal (animal)",
@@ -178831,7 +178831,7 @@
    "id": "lx-tablier-noun",
    "type": "word",
    "level": "B1",
-   "place": 2215,
+   "place": 2216,
    "term": "tablier",
    "en": [
     "apron",
@@ -179421,7 +179421,7 @@
    "id": "lx-pinceau-noun",
    "type": "word",
    "level": "B1",
-   "place": 2394,
+   "place": 2395,
    "term": "pinceau",
    "en": [
     "paintbrush"
@@ -180102,7 +180102,7 @@
    "id": "lx-tracteur-noun",
    "type": "word",
    "level": "B1",
-   "place": 2527,
+   "place": 2529,
    "term": "tracteur",
    "en": [
     "tractor"
@@ -184426,7 +184426,7 @@
    "id": "lx-super-heros-noun",
    "type": "word",
    "level": "B1",
-   "place": 2321,
+   "place": 2322,
    "term": "super-héros",
    "en": [
     "superhero"
@@ -184710,7 +184710,7 @@
    "id": "lx-cotelette-noun",
    "type": "word",
    "level": "B1",
-   "place": 2432,
+   "place": 2434,
    "term": "côtelette",
    "en": [
     "cutlet, chop"
@@ -185384,7 +185384,7 @@
    "id": "lx-rechauffement-noun",
    "type": "word",
    "level": "B1",
-   "place": 2222,
+   "place": 2223,
    "term": "réchauffement",
    "en": [
     "warming (le réchauffement climatique: global warming)",
@@ -185465,7 +185465,7 @@
    "id": "lx-etui-noun",
    "type": "word",
    "level": "B1",
-   "place": 2537,
+   "place": 2539,
    "term": "étui",
    "en": [
     "case (étui à lunettes: glasses case)",
@@ -187165,7 +187165,7 @@
    "id": "lx-tournevis-noun",
    "type": "word",
    "level": "B1",
-   "place": 2336,
+   "place": 2337,
    "term": "tournevis",
    "en": [
     "screwdriver"
@@ -187409,7 +187409,7 @@
    "id": "lx-ventilateur-noun",
    "type": "word",
    "level": "B1",
-   "place": 2331,
+   "place": 2332,
    "term": "ventilateur",
    "en": [
     "fan (for moving air)"
@@ -188722,7 +188722,7 @@
    "id": "lx-mouette-noun",
    "type": "word",
    "level": "B1",
-   "place": 2593,
+   "place": 2595,
    "term": "mouette",
    "en": [
     "(small) gull, seagull"
@@ -188862,7 +188862,7 @@
    "id": "lx-devinette-noun",
    "type": "word",
    "level": "B1",
-   "place": 2421,
+   "place": 2422,
    "term": "devinette",
    "en": [
     "riddle"
@@ -188889,7 +188889,7 @@
    "id": "lx-gobelet-noun",
    "type": "word",
    "level": "B1",
-   "place": 2189,
+   "place": 2190,
    "term": "gobelet",
    "en": [
     "cup, tumbler, beaker"
@@ -190305,7 +190305,7 @@
    "id": "lx-brune-noun",
    "type": "word",
    "level": "B1",
-   "place": 2459,
+   "place": 2461,
    "term": "brune",
    "en": [
     "brunette",
@@ -190336,7 +190336,7 @@
    "id": "lx-nombril-noun",
    "type": "word",
    "level": "B1",
-   "place": 2518,
+   "place": 2520,
    "term": "nombril",
    "en": [
     "navel, belly button"
@@ -190408,7 +190408,7 @@
    "id": "lx-traversee-noun",
    "type": "word",
    "level": "B1",
-   "place": 2452,
+   "place": 2454,
    "term": "traversée",
    "en": [
     "crossing"
@@ -192504,7 +192504,7 @@
    "id": "lx-tabouret-noun",
    "type": "word",
    "level": "B1",
-   "place": 2506,
+   "place": 2508,
    "term": "tabouret",
    "en": [
     "stool",
@@ -192593,7 +192593,7 @@
    "id": "lx-store-noun",
    "type": "word",
    "level": "B1",
-   "place": 2362,
+   "place": 2363,
    "term": "store",
    "en": [
     "blind, shade (for a window)"
@@ -193340,7 +193340,7 @@
    "id": "lx-chausson-noun",
    "type": "word",
    "level": "B1",
-   "place": 2311,
+   "place": 2312,
    "term": "chausson",
    "en": [
     "slipper",
@@ -193452,7 +193452,7 @@
    "id": "lx-biberon-noun",
    "type": "word",
    "level": "B1",
-   "place": 2174,
+   "place": 2175,
    "term": "biberon",
    "en": [
     "baby bottle, feeding bottle"
@@ -193591,7 +193591,7 @@
    "id": "lx-demi-noun",
    "type": "word",
    "level": "B1",
-   "place": 2292,
+   "place": 2293,
    "term": "demi",
    "en": [
     "half",
@@ -193906,7 +193906,7 @@
    "id": "lx-elementaire-adj",
    "type": "word",
    "level": "B1",
-   "place": 2338,
+   "place": 2339,
    "term": "élémentaire",
    "en": [
     "elementary, basic"
@@ -194207,7 +194207,7 @@
    "id": "lx-demi-frere-noun",
    "type": "word",
    "level": "B1",
-   "place": 2335,
+   "place": 2336,
    "term": "demi-frère",
    "en": [
     "half-brother"
@@ -194698,7 +194698,7 @@
    "id": "lx-cendrier-noun",
    "type": "word",
    "level": "B1",
-   "place": 2546,
+   "place": 2548,
    "term": "cendrier",
    "en": [
     "ashtray"
@@ -195866,7 +195866,7 @@
    "id": "lx-amande-noun",
    "type": "word",
    "level": "B1",
-   "place": 2341,
+   "place": 2342,
    "term": "amande",
    "en": [
     "almond"
@@ -196105,7 +196105,7 @@
    "id": "lx-truite-noun",
    "type": "word",
    "level": "B1",
-   "place": 2622,
+   "place": 2624,
    "term": "truite",
    "en": [
     "trout"
@@ -196885,7 +196885,7 @@
    "id": "lx-insomnie-noun",
    "type": "word",
    "level": "B1",
-   "place": 2319,
+   "place": 2320,
    "term": "insomnie",
    "en": [
     "insomnia"
@@ -196907,7 +196907,7 @@
    "id": "lx-poster-noun",
    "type": "word",
    "level": "B1",
-   "place": 2343,
+   "place": 2344,
    "term": "poster",
    "en": [
     "poster"
@@ -198757,7 +198757,7 @@
    "id": "lx-soucoupe-noun",
    "type": "word",
    "level": "B1",
-   "place": 2464,
+   "place": 2466,
    "term": "soucoupe",
    "en": [
     "saucer"
@@ -199037,7 +199037,7 @@
    "id": "lx-jument-noun",
    "type": "word",
    "level": "B1",
-   "place": 2549,
+   "place": 2551,
    "term": "jument",
    "en": [
     "mare"
@@ -201102,7 +201102,7 @@
    "id": "lx-noisette-noun",
    "type": "word",
    "level": "B1",
-   "place": 2449,
+   "place": 2451,
    "term": "noisette",
    "en": [
     "hazelnut",
@@ -201624,7 +201624,7 @@
    "id": "lx-cil-noun",
    "type": "word",
    "level": "B1",
-   "place": 2575,
+   "place": 2577,
    "term": "cil",
    "en": [
     "eyelash"
@@ -201824,7 +201824,7 @@
    "id": "lx-bouillon-noun",
    "type": "word",
    "level": "B1",
-   "place": 2519,
+   "place": 2521,
    "term": "bouillon",
    "en": [
     "stock, broth",
@@ -202464,7 +202464,7 @@
    "id": "lx-ourson-noun",
    "type": "word",
    "level": "B1",
-   "place": 2606,
+   "place": 2608,
    "term": "ourson",
    "en": [
     "bear cub",
@@ -202711,7 +202711,7 @@
    "id": "lx-chimpanze-noun",
    "type": "word",
    "level": "B1",
-   "place": 2620,
+   "place": 2622,
    "term": "chimpanzé",
    "en": [
     "chimpanzee"
@@ -202789,7 +202789,7 @@
    "id": "lx-nappe-noun",
    "type": "word",
    "level": "B1",
-   "place": 2239,
+   "place": 2240,
    "term": "nappe",
    "en": [
     "tablecloth",
@@ -202812,7 +202812,7 @@
    "id": "lx-rotir-verb",
    "type": "word",
    "level": "B1",
-   "place": 2269,
+   "place": 2270,
    "term": "rôtir",
    "en": [
     "to roast"
@@ -203182,7 +203182,7 @@
    "id": "lx-prune-noun",
    "type": "word",
    "level": "B1",
-   "place": 2207,
+   "place": 2208,
    "term": "prune",
    "en": [
     "plum",
@@ -204027,7 +204027,7 @@
    "id": "lx-sacoche-noun",
    "type": "word",
    "level": "B1",
-   "place": 2344,
+   "place": 2345,
    "term": "sacoche",
    "en": [
     "bag, satchel",
@@ -205558,7 +205558,7 @@
    "id": "lx-cannelle-noun",
    "type": "word",
    "level": "B1",
-   "place": 2379,
+   "place": 2380,
    "term": "cannelle",
    "en": [
     "cinnamon"
@@ -206161,7 +206161,7 @@
    "id": "lx-quincaillerie-noun",
    "type": "word",
    "level": "B1",
-   "place": 2286,
+   "place": 2287,
    "term": "quincaillerie",
    "en": [
     "hardware store",
@@ -206678,7 +206678,7 @@
    "id": "lx-commode-noun",
    "type": "word",
    "level": "B1",
-   "place": 2584,
+   "place": 2586,
    "term": "commode",
    "en": [
     "chest of drawers, dresser (US)"
@@ -207184,7 +207184,7 @@
    "id": "lx-moineau-noun",
    "type": "word",
    "level": "B1",
-   "place": 2630,
+   "place": 2632,
    "term": "moineau",
    "en": [
     "sparrow",
@@ -207348,7 +207348,7 @@
    "id": "lx-inaccessible-adj",
    "type": "word",
    "level": "B1",
-   "place": 2118,
+   "place": 2119,
    "term": "inaccessible",
    "en": [
     "inaccessible"
@@ -207398,7 +207398,7 @@
    "id": "lx-coquillage-noun",
    "type": "word",
    "level": "B1",
-   "place": 2349,
+   "place": 2350,
    "term": "coquillage",
    "en": [
     "seashell",
@@ -208198,7 +208198,7 @@
    "id": "lx-biographie-noun",
    "type": "word",
    "level": "B1",
-   "place": 2204,
+   "place": 2205,
    "term": "biographie",
    "en": [
     "biography"
@@ -210355,7 +210355,7 @@
    "id": "lx-inventeur-noun",
    "type": "word",
    "level": "B1",
-   "place": 2388,
+   "place": 2389,
    "term": "inventeur",
    "en": [
     "inventor"
@@ -210938,7 +210938,7 @@
    "id": "lx-pediatre-noun",
    "type": "word",
    "level": "B1",
-   "place": 2529,
+   "place": 2531,
    "term": "pédiatre",
    "en": [
     "paediatrician"
@@ -211005,7 +211005,7 @@
    "id": "lx-nouveau-ne-noun",
    "type": "word",
    "level": "B1",
-   "place": 2283,
+   "place": 2284,
    "term": "nouveau-né",
    "en": [
     "newborn"
@@ -211966,7 +211966,7 @@
    "id": "lx-styliste-noun",
    "type": "word",
    "level": "B1",
-   "place": 2454,
+   "place": 2456,
    "term": "styliste",
    "en": [
     "fashion designer, stylist"
@@ -213846,7 +213846,7 @@
    "id": "lx-navet-noun",
    "type": "word",
    "level": "B1",
-   "place": 2443,
+   "place": 2445,
    "term": "navet",
    "en": [
     "turnip",
@@ -215371,7 +215371,7 @@
    "id": "lx-nettoyeur-noun",
    "type": "word",
    "level": "B1",
-   "place": 2448,
+   "place": 2450,
    "term": "nettoyeur",
    "en": [
     "cleaner",
@@ -216772,7 +216772,7 @@
    "id": "lx-gaucher-adj",
    "type": "word",
    "level": "B1",
-   "place": 2353,
+   "place": 2354,
    "term": "gaucher",
    "en": [
     "left-handed"
@@ -217745,7 +217745,7 @@
    "id": "lx-feuilleton-noun",
    "type": "word",
    "level": "B1",
-   "place": 2348,
+   "place": 2349,
    "term": "feuilleton",
    "en": [
     "serial, soap opera"
@@ -219262,7 +219262,7 @@
    "id": "lx-pommade-noun",
    "type": "word",
    "level": "B1",
-   "place": 2333,
+   "place": 2334,
    "term": "pommade",
    "en": [
     "ointment, cream"
@@ -219942,7 +219942,7 @@
    "id": "lx-footballeur-noun",
    "type": "word",
    "level": "B1",
-   "place": 2492,
+   "place": 2494,
    "term": "footballeur",
    "en": [
     "footballer, football player, soccer player"
@@ -219967,7 +219967,7 @@
    "id": "lx-salsa-noun",
    "type": "word",
    "level": "B1",
-   "place": 2533,
+   "place": 2535,
    "term": "salsa",
    "en": [
     "salsa"
@@ -220422,7 +220422,7 @@
    "id": "lx-patissier-noun",
    "type": "word",
    "level": "B1",
-   "place": 2510,
+   "place": 2512,
    "term": "pâtissier",
    "en": [
     "pastrymaker, pastry chef"
@@ -221150,7 +221150,7 @@
    "id": "lx-charpentier-noun",
    "type": "word",
    "level": "B1",
-   "place": 2555,
+   "place": 2557,
    "term": "charpentier",
    "en": [
     "carpenter"
@@ -224259,7 +224259,7 @@
    "id": "lx-kangourou-noun",
    "type": "word",
    "level": "B1",
-   "place": 2644,
+   "place": 2646,
    "term": "kangourou",
    "en": [
     "kangaroo",
@@ -224847,7 +224847,7 @@
    "id": "lx-raquette-noun",
    "type": "word",
    "level": "B1",
-   "place": 2281,
+   "place": 2282,
    "term": "raquette",
    "en": [
     "racket",
@@ -225538,7 +225538,7 @@
    "id": "lx-epaisseur-noun",
    "type": "word",
    "level": "B1",
-   "place": 2563,
+   "place": 2565,
    "term": "épaisseur",
    "en": [
     "thickness"
@@ -225755,7 +225755,7 @@
    "id": "lx-telespectateur-noun",
    "type": "word",
    "level": "B1",
-   "place": 2413,
+   "place": 2414,
    "term": "téléspectateur",
    "en": [
     "viewer (of television)"
@@ -229235,7 +229235,7 @@
    "id": "lx-archeologue-noun",
    "type": "word",
    "level": "B1",
-   "place": 2664,
+   "place": 2666,
    "term": "archéologue",
    "en": [
     "archaeologist"
@@ -229501,7 +229501,7 @@
    "id": "lx-marmite-noun",
    "type": "word",
    "level": "B1",
-   "place": 2564,
+   "place": 2566,
    "term": "marmite",
    "en": [
     "pot, cooking pot"
@@ -232933,7 +232933,7 @@
    "id": "lx-guepe-noun",
    "type": "word",
    "level": "B1",
-   "place": 2654,
+   "place": 2656,
    "term": "guêpe",
    "en": [
     "wasp"
@@ -233524,7 +233524,7 @@
    "id": "lx-verger-noun",
    "type": "word",
    "level": "B1",
-   "place": 2602,
+   "place": 2604,
    "term": "verger",
    "en": [
     "orchard"
@@ -234530,7 +234530,7 @@
    "id": "lx-tresse-noun",
    "type": "word",
    "level": "B1",
-   "place": 2493,
+   "place": 2495,
    "term": "tresse",
    "en": [
     "plait (UK), braid"
@@ -235742,7 +235742,7 @@
    "id": "lx-brocoli-noun",
    "type": "word",
    "level": "B1",
-   "place": 2307,
+   "place": 2308,
    "term": "brocoli",
    "en": [
     "broccoli"
@@ -236472,7 +236472,7 @@
    "id": "lx-gingembre-noun",
    "type": "word",
    "level": "B1",
-   "place": 2474,
+   "place": 2476,
    "term": "gingembre",
    "en": [
     "ginger"
@@ -236691,7 +236691,7 @@
    "id": "lx-demi-soeur-noun",
    "type": "word",
    "level": "B1",
-   "place": 2398,
+   "place": 2399,
    "term": "demi-sœur",
    "en": [
     "half-sister"
@@ -237556,7 +237556,7 @@
    "id": "lx-cineaste-noun",
    "type": "word",
    "level": "B1",
-   "place": 2381,
+   "place": 2382,
    "term": "cinéaste",
    "en": [
     "filmmaker"
@@ -240123,7 +240123,7 @@
    "id": "lx-macon-noun",
    "type": "word",
    "level": "B1",
-   "place": 2599,
+   "place": 2601,
    "term": "maçon",
    "en": [
     "bricklayer, builder, mason"
@@ -240777,7 +240777,7 @@
    "id": "lx-voilier-noun",
    "type": "word",
    "level": "B1",
-   "place": 2570,
+   "place": 2572,
    "term": "voilier",
    "en": [
     "sailing boat, yacht"
@@ -242207,7 +242207,7 @@
    "id": "lx-tristement-adv",
    "type": "word",
    "level": "B1",
-   "place": 2371,
+   "place": 2372,
    "term": "tristement",
    "en": [
     "sadly, gloomily, sorrowfully, miserably"
@@ -243609,7 +243609,7 @@
    "id": "lx-buanderie-noun",
    "type": "word",
    "level": "B1",
-   "place": 2573,
+   "place": 2575,
    "term": "buanderie",
    "en": [
     "laundry room",
@@ -244777,7 +244777,7 @@
    "id": "lx-betterave-noun",
    "type": "word",
    "level": "B1",
-   "place": 2479,
+   "place": 2481,
    "term": "betterave",
    "en": [
     "beetroot (UK), beet (US)"
@@ -245308,7 +245308,7 @@
    "id": "lx-camionneur-noun",
    "type": "word",
    "level": "B1",
-   "place": 2328,
+   "place": 2329,
    "term": "camionneur",
    "en": [
     "lorry driver (UK), truck driver (US)"
@@ -246068,7 +246068,7 @@
    "id": "lx-frange-noun",
    "type": "word",
    "level": "B1",
-   "place": 2520,
+   "place": 2522,
    "term": "frange",
    "en": [
     "fringe (UK), bangs (US, of hair)",
@@ -246380,7 +246380,7 @@
    "id": "lx-figue-noun",
    "type": "word",
    "level": "B1",
-   "place": 2460,
+   "place": 2462,
    "term": "figue",
    "en": [
     "fig"
@@ -246580,7 +246580,7 @@
    "id": "lx-mollet-noun",
    "type": "word",
    "level": "B1",
-   "place": 2636,
+   "place": 2638,
    "term": "mollet",
    "en": [
     "calf (of the leg)"
@@ -246864,7 +246864,7 @@
    "id": "lx-essayage-noun",
    "type": "word",
    "level": "B1",
-   "place": 2320,
+   "place": 2321,
    "term": "essayage",
    "en": [
     "trying on, fitting",
@@ -248047,7 +248047,7 @@
    "id": "lx-saignant-adj",
    "type": "word",
    "level": "B1",
-   "place": 2120,
+   "place": 2121,
    "term": "saignant",
    "en": [
     "rare (meat)",
@@ -248506,7 +248506,7 @@
    "id": "lx-ecolo-noun",
    "type": "word",
    "level": "B1",
-   "place": 2347,
+   "place": 2348,
    "term": "écolo",
    "en": [
     "environmentalist, green"
@@ -251409,7 +251409,7 @@
    "id": "lx-asperge-noun",
    "type": "word",
    "level": "B1",
-   "place": 2502,
+   "place": 2504,
    "term": "asperge",
    "en": [
     "asparagus",
@@ -251581,7 +251581,7 @@
    "id": "lx-penderie-noun",
    "type": "word",
    "level": "B1",
-   "place": 2661,
+   "place": 2663,
    "term": "penderie",
    "en": [
     "wardrobe, closet (US)"
@@ -252546,7 +252546,7 @@
    "id": "lx-canari-noun",
    "type": "word",
    "level": "B1",
-   "place": 2666,
+   "place": 2668,
    "term": "canari",
    "en": [
     "canary"
@@ -254870,7 +254870,7 @@
    "id": "lx-soustraire-verb",
    "type": "word",
    "level": "B1",
-   "place": 2668,
+   "place": 2670,
    "term": "soustraire",
    "en": [
     "to subtract",
@@ -255213,7 +255213,7 @@
    "id": "lx-dessinateur-noun",
    "type": "word",
    "level": "B1",
-   "place": 2578,
+   "place": 2580,
    "term": "dessinateur",
    "en": [
     "draughtsman, designer",
@@ -255928,7 +255928,7 @@
    "id": "lx-deodorant-noun",
    "type": "word",
    "level": "B1",
-   "place": 2363,
+   "place": 2364,
    "term": "déodorant",
    "en": [
     "deodorant"
@@ -257694,7 +257694,7 @@
    "id": "lx-indirect-adj",
    "type": "word",
    "level": "B1",
-   "place": 2365,
+   "place": 2366,
    "term": "indirect",
    "en": [
     "indirect"
@@ -258394,7 +258394,7 @@
    "id": "lx-discotheque-noun",
    "type": "word",
    "level": "B1",
-   "place": 2368,
+   "place": 2369,
    "term": "discothèque",
    "en": [
     "nightclub, disco",
@@ -258797,7 +258797,7 @@
    "id": "lx-radis-noun",
    "type": "word",
    "level": "B1",
-   "place": 2528,
+   "place": 2530,
    "term": "radis",
    "en": [
     "radish"
@@ -259503,7 +259503,7 @@
    "id": "lx-brochette-noun",
    "type": "word",
    "level": "B1",
-   "place": 2495,
+   "place": 2497,
    "term": "brochette",
    "en": [
     "skewer, kebab"
@@ -259699,7 +259699,7 @@
    "id": "lx-skateboard-noun",
    "type": "word",
    "level": "B1",
-   "place": 2310,
+   "place": 2311,
    "term": "skateboard",
    "en": [
     "skateboard",
@@ -259850,7 +259850,7 @@
    "id": "lx-decapotable-noun",
    "type": "word",
    "level": "B1",
-   "place": 2489,
+   "place": 2491,
    "term": "décapotable",
    "en": [
     "convertible (car)"
@@ -261410,7 +261410,7 @@
    "id": "lx-gratte-ciel-noun",
    "type": "word",
    "level": "B1",
-   "place": 2585,
+   "place": 2587,
    "term": "gratte-ciel",
    "en": [
     "skyscraper"
@@ -263038,7 +263038,7 @@
    "id": "lx-veuve-noun",
    "type": "word",
    "level": "B1",
-   "place": 2631,
+   "place": 2633,
    "term": "veuve",
    "en": [
     "widow"
@@ -263933,7 +263933,7 @@
    "id": "lx-expediteur-noun",
    "type": "word",
    "level": "B1",
-   "place": 2485,
+   "place": 2487,
    "term": "expéditeur",
    "en": [
     "sender"
@@ -264549,7 +264549,7 @@
    "id": "lx-defini-adj",
    "type": "word",
    "level": "B1",
-   "place": 2369,
+   "place": 2370,
    "term": "défini",
    "en": [
     "defined, definite, specific"
@@ -264653,7 +264653,7 @@
    "id": "lx-interphone-noun",
    "type": "word",
    "level": "B1",
-   "place": 2136,
+   "place": 2137,
    "term": "interphone",
    "en": [
     "entryphone, intercom"
@@ -265914,7 +265914,7 @@
    "id": "lx-barbu-adj",
    "type": "word",
    "level": "B1",
-   "place": 2544,
+   "place": 2546,
    "term": "barbu",
    "en": [
     "bearded"
@@ -266117,7 +266117,7 @@
    "id": "lx-bijoutier-noun",
    "type": "word",
    "level": "B1",
-   "place": 2600,
+   "place": 2602,
    "term": "bijoutier",
    "en": [
     "jeweller"
@@ -267981,7 +267981,7 @@
    "id": "lx-largeur-noun",
    "type": "word",
    "level": "B1",
-   "place": 2128,
+   "place": 2129,
    "term": "largeur",
    "en": [
     "width"
@@ -268418,7 +268418,7 @@
    "id": "lx-galette-noun",
    "type": "word",
    "level": "B1",
-   "place": 2415,
+   "place": 2416,
    "term": "galette",
    "en": [
     "galette, buckwheat pancake",
@@ -268658,7 +268658,7 @@
    "id": "lx-aubergine-noun",
    "type": "word",
    "level": "B1",
-   "place": 2359,
+   "place": 2360,
    "term": "aubergine",
    "en": [
     "aubergine (UK), eggplant (US)"
@@ -269798,7 +269798,7 @@
    "id": "lx-biologiste-noun",
    "type": "word",
    "level": "B1",
-   "place": 2619,
+   "place": 2621,
    "term": "biologiste",
    "en": [
     "biologist"
@@ -270097,7 +270097,7 @@
    "id": "lx-alphabetique-adj",
    "type": "word",
    "level": "B1",
-   "place": 2389,
+   "place": 2390,
    "term": "alphabétique",
    "en": [
     "alphabetical"
@@ -272348,7 +272348,7 @@
    "id": "lx-lime-noun",
    "type": "word",
    "level": "B1",
-   "place": 2400,
+   "place": 2401,
    "term": "lime",
    "en": [
     "file (tool: lime à ongles: nail file)",
@@ -272751,7 +272751,7 @@
    "id": "lx-lampadaire-noun",
    "type": "word",
    "level": "B1",
-   "place": 2372,
+   "place": 2373,
    "term": "lampadaire",
    "en": [
     "floor lamp, standard lamp (UK)",
@@ -272913,7 +272913,7 @@
    "id": "lx-celeri-noun",
    "type": "word",
    "level": "B1",
-   "place": 2552,
+   "place": 2554,
    "term": "céleri",
    "en": [
     "celery"
@@ -275505,7 +275505,7 @@
    "id": "lx-patinage-noun",
    "type": "word",
    "level": "B1",
-   "place": 2327,
+   "place": 2328,
    "term": "patinage",
    "en": [
     "skating (patinage artistique: figure skating)"
@@ -275646,7 +275646,7 @@
    "id": "lx-droitier-adj",
    "type": "word",
    "level": "B1",
-   "place": 2374,
+   "place": 2375,
    "term": "droitier",
    "en": [
     "right-handed"
@@ -275986,7 +275986,7 @@
    "id": "lx-steward-noun",
    "type": "word",
    "level": "B1",
-   "place": 2130,
+   "place": 2131,
    "term": "steward",
    "en": [
     "(France) flight attendant",
@@ -276572,7 +276572,7 @@
    "id": "lx-violoniste-noun",
    "type": "word",
    "level": "B1",
-   "place": 2616,
+   "place": 2618,
    "term": "violoniste",
    "en": [
     "violinist"
@@ -276892,7 +276892,7 @@
    "id": "lx-potage-noun",
    "type": "word",
    "level": "B1",
-   "place": 2512,
+   "place": 2514,
    "term": "potage",
    "en": [
     "soup (smooth, often puréed)"
@@ -276978,7 +276978,7 @@
    "id": "lx-seche-linge-noun",
    "type": "word",
    "level": "B1",
-   "place": 2114,
+   "place": 2115,
    "term": "sèche-linge",
    "en": [
     "tumble dryer"
@@ -277441,7 +277441,7 @@
    "id": "lx-acne-noun",
    "type": "word",
    "level": "B1",
-   "place": 2567,
+   "place": 2569,
    "term": "acné",
    "en": [
     "acne"
@@ -277573,7 +277573,7 @@
    "id": "lx-illustration-noun",
    "type": "word",
    "level": "B1",
-   "place": 2303,
+   "place": 2304,
    "term": "illustration",
    "en": [
     "illustration",
@@ -278768,7 +278768,7 @@
    "id": "lx-enrhumer-verb",
    "type": "word",
    "level": "B1",
-   "place": 2097,
+   "place": 2098,
    "term": "enrhumer",
    "en": [
     "(s'enrhumer) to catch a cold",
@@ -279336,7 +279336,7 @@
    "id": "lx-equitation-noun",
    "type": "word",
    "level": "B1",
-   "place": 2517,
+   "place": 2519,
    "term": "équitation",
    "en": [
     "horse riding, equestrianism"
@@ -281494,7 +281494,7 @@
    "id": "lx-survetement-noun",
    "type": "word",
    "level": "B1",
-   "place": 2523,
+   "place": 2525,
    "term": "survêtement",
    "en": [
     "tracksuit"
@@ -282026,7 +282026,7 @@
    "id": "lx-mascara-noun",
    "type": "word",
    "level": "B1",
-   "place": 2569,
+   "place": 2571,
    "term": "mascara",
    "en": [
     "mascara"
@@ -287844,7 +287844,7 @@
    "id": "lx-escrime-noun",
    "type": "word",
    "level": "B1",
-   "place": 2536,
+   "place": 2538,
    "term": "escrime",
    "en": [
     "fencing (sport)"
@@ -287866,7 +287866,7 @@
    "id": "lx-fitness-noun",
    "type": "word",
    "level": "B1",
-   "place": 2356,
+   "place": 2357,
    "term": "fitness",
    "en": [
     "fitness, keep-fit"
@@ -290340,7 +290340,7 @@
    "id": "lx-theiere-noun",
    "type": "word",
    "level": "B1",
-   "place": 2614,
+   "place": 2616,
    "term": "théière",
    "en": [
     "teapot"
@@ -290813,7 +290813,7 @@
    "id": "lx-jardiner-verb",
    "type": "word",
    "level": "B1",
-   "place": 2133,
+   "place": 2134,
    "term": "jardiner",
    "en": [
     "to garden, to do some gardening"
@@ -291872,7 +291872,7 @@
    "id": "lx-judo-noun",
    "type": "word",
    "level": "B1",
-   "place": 2560,
+   "place": 2562,
    "term": "judo",
    "en": [
     "judo"
@@ -292036,7 +292036,7 @@
    "id": "lx-artichaut-noun",
    "type": "word",
    "level": "B1",
-   "place": 2574,
+   "place": 2576,
    "term": "artichaut",
    "en": [
     "artichoke"
@@ -292354,7 +292354,7 @@
    "id": "lx-milkshake-noun",
    "type": "word",
    "level": "B1",
-   "place": 2526,
+   "place": 2528,
    "term": "milkshake",
    "en": [
     "milkshake"
@@ -293008,7 +293008,7 @@
    "id": "lx-compas-noun",
    "type": "word",
    "level": "B1",
-   "place": 2455,
+   "place": 2457,
    "term": "compas",
    "en": [
     "(pair of) compasses, compass (US, geometry tool)",
@@ -293031,7 +293031,7 @@
    "id": "lx-imper-noun",
    "type": "word",
    "level": "B1",
-   "place": 2579,
+   "place": 2581,
    "term": "imper",
    "en": [
     "raincoat (waterproof coat)"
@@ -294749,7 +294749,7 @@
    "id": "lx-athletisme-noun",
    "type": "word",
    "level": "B1",
-   "place": 2586,
+   "place": 2588,
    "term": "athlétisme",
    "en": [
     "athletics (UK), track and field"
@@ -294801,7 +294801,7 @@
    "id": "lx-baignade-noun",
    "type": "word",
    "level": "B1",
-   "place": 2603,
+   "place": 2605,
    "term": "baignade",
    "en": [
     "swimming, bathing",
@@ -298455,7 +298455,7 @@
    "id": "lx-cintre-noun",
    "type": "word",
    "level": "B1",
-   "place": 2351,
+   "place": 2352,
    "term": "cintre",
    "en": [
     "coat hanger",
@@ -298550,7 +298550,7 @@
    "id": "lx-paresse-noun",
    "type": "word",
    "level": "B1",
-   "place": 2113,
+   "place": 2114,
    "term": "paresse",
    "en": [
     "laziness"
@@ -299772,7 +299772,7 @@
    "id": "lx-piastre-noun",
    "type": "word",
    "level": "B1",
-   "place": 2453,
+   "place": 2455,
    "term": "piastre",
    "en": [
     "(Québec, informal) dollar, buck",
@@ -301796,7 +301796,7 @@
    "id": "lx-clignotant-noun",
    "type": "word",
    "level": "B1",
-   "place": 2276,
+   "place": 2277,
    "term": "clignotant",
    "en": [
     "indicator (UK), turn signal (US), blinker (US)"
@@ -302418,7 +302418,7 @@
    "id": "lx-carafe-noun",
    "type": "word",
    "level": "B1",
-   "place": 2135,
+   "place": 2136,
    "term": "carafe",
    "en": [
     "carafe"
@@ -302689,7 +302689,7 @@
    "id": "lx-tire-bouchon-noun",
    "type": "word",
    "level": "B1",
-   "place": 2295,
+   "place": 2296,
    "term": "tire-bouchon",
    "en": [
     "corkscrew"
@@ -304071,7 +304071,7 @@
    "id": "lx-courge-noun",
    "type": "word",
    "level": "B1",
-   "place": 2597,
+   "place": 2599,
    "term": "courge",
    "en": [
     "squash, marrow (UK, vegetable)"
@@ -304479,7 +304479,7 @@
    "id": "lx-randonneur-noun",
    "type": "word",
    "level": "B1",
-   "place": 2383,
+   "place": 2384,
    "term": "randonneur",
    "en": [
     "hiker, rambler, walker"
@@ -304989,7 +304989,7 @@
    "id": "lx-destinataire-noun",
    "type": "word",
    "level": "B1",
-   "place": 2547,
+   "place": 2549,
    "term": "destinataire",
    "en": [
     "recipient, addressee"
@@ -305781,7 +305781,7 @@
    "id": "lx-tetine-noun",
    "type": "word",
    "level": "B1",
-   "place": 2358,
+   "place": 2359,
    "term": "tétine",
    "en": [
     "dummy (UK), pacifier (US)",
@@ -305936,7 +305936,7 @@
    "id": "lx-libraire-noun",
    "type": "word",
    "level": "B1",
-   "place": 2091,
+   "place": 2092,
    "term": "libraire",
    "en": [
     "bookseller"
@@ -307475,7 +307475,7 @@
    "id": "lx-manga-noun",
    "type": "word",
    "level": "B1",
-   "place": 2476,
+   "place": 2478,
    "term": "manga",
    "en": [
     "manga"
@@ -307843,7 +307843,7 @@
    "id": "lx-rateau-noun",
    "type": "word",
    "level": "B1",
-   "place": 2530,
+   "place": 2532,
    "term": "râteau",
    "en": [
     "rake"
@@ -308430,7 +308430,7 @@
    "id": "lx-pistache-noun",
    "type": "word",
    "level": "B1",
-   "place": 2538,
+   "place": 2540,
    "term": "pistache",
    "en": [
     "pistachio (nut)"
@@ -309755,7 +309755,7 @@
    "id": "lx-beurrer-verb",
    "type": "word",
    "level": "B1",
-   "place": 2315,
+   "place": 2316,
    "term": "beurrer",
    "en": [
     "to butter"
@@ -310568,7 +310568,7 @@
    "id": "lx-potager-noun",
    "type": "word",
    "level": "B1",
-   "place": 2386,
+   "place": 2387,
    "term": "potager",
    "en": [
     "vegetable garden, kitchen garden"
@@ -311588,7 +311588,7 @@
    "id": "lx-decongeler-verb",
    "type": "word",
    "level": "B1",
-   "place": 2332,
+   "place": 2333,
    "term": "décongeler",
    "en": [
     "to defrost, to thaw"
@@ -313168,7 +313168,7 @@
    "id": "lx-refectoire-noun",
    "type": "word",
    "level": "B1",
-   "place": 2524,
+   "place": 2526,
    "term": "réfectoire",
    "en": [
     "refectory, dining hall, cafeteria"
@@ -313345,7 +313345,7 @@
    "id": "lx-chronometre-noun",
    "type": "word",
    "level": "B1",
-   "place": 2612,
+   "place": 2614,
    "term": "chronomètre",
    "en": [
     "stopwatch",
@@ -314139,7 +314139,7 @@
    "id": "lx-bistro-noun",
    "type": "word",
    "level": "B1",
-   "place": 2615,
+   "place": 2617,
    "term": "bistro",
    "en": [
     "bistro, café, bar"
@@ -314577,7 +314577,7 @@
    "id": "lx-demi-finale-noun",
    "type": "word",
    "level": "B1",
-   "place": 2384,
+   "place": 2385,
    "term": "demi-finale",
    "en": [
     "semi-final"
@@ -316032,7 +316032,7 @@
    "id": "lx-saladier-noun",
    "type": "word",
    "level": "B1",
-   "place": 2357,
+   "place": 2358,
    "term": "saladier",
    "en": [
     "salad bowl, mixing bowl"
@@ -316638,7 +316638,7 @@
    "id": "lx-infusion-noun",
    "type": "word",
    "level": "B1",
-   "place": 2366,
+   "place": 2367,
    "term": "infusion",
    "en": [
     "herbal tea, infusion"
@@ -316967,7 +316967,7 @@
    "id": "lx-choucroute-noun",
    "type": "word",
    "level": "B1",
-   "place": 2557,
+   "place": 2559,
    "term": "choucroute",
    "en": [
     "sauerkraut"
@@ -317600,7 +317600,7 @@
    "id": "lx-sechoir-noun",
    "type": "word",
    "level": "B1",
-   "place": 2618,
+   "place": 2620,
    "term": "séchoir",
    "en": [
     "drying rack, clothes horse",
@@ -318153,7 +318153,7 @@
    "id": "lx-mauve-adj",
    "type": "word",
    "level": "B1",
-   "place": 2390,
+   "place": 2391,
    "term": "mauve",
    "en": [
     "mauve"
@@ -320968,7 +320968,7 @@
    "id": "lx-beigne-noun",
    "type": "word",
    "level": "B1",
-   "place": 2572,
+   "place": 2574,
    "term": "beigne",
    "en": [
     "(Québec, un beigne) doughnut",
@@ -322420,7 +322420,7 @@
    "id": "lx-inversion-noun",
    "type": "word",
    "level": "B1",
-   "place": 2465,
+   "place": 2467,
    "term": "inversion",
    "en": [
     "inversion"
@@ -322945,7 +322945,7 @@
    "id": "lx-persil-noun",
    "type": "word",
    "level": "B1",
-   "place": 2429,
+   "place": 2430,
    "term": "persil",
    "en": [
     "parsley"
@@ -322967,7 +322967,7 @@
    "id": "lx-poireau-noun",
    "type": "word",
    "level": "B1",
-   "place": 2420,
+   "place": 2421,
    "term": "poireau",
    "en": [
     "leek"
@@ -324270,7 +324270,7 @@
    "id": "lx-levure-noun",
    "type": "word",
    "level": "B1",
-   "place": 2657,
+   "place": 2659,
    "term": "levure",
    "en": [
     "yeast",
@@ -325090,7 +325090,7 @@
    "id": "lx-frigidaire-noun",
    "type": "word",
    "level": "B1",
-   "place": 2377,
+   "place": 2378,
    "term": "frigidaire",
    "en": [
     "fridge, refrigerator"
@@ -327146,7 +327146,7 @@
    "id": "lx-parmesan-noun",
    "type": "word",
    "level": "B1",
-   "place": 2588,
+   "place": 2590,
    "term": "parmesan",
    "en": [
     "Parmesan (cheese)"
@@ -327643,7 +327643,7 @@
    "id": "lx-cacahouete-noun",
    "type": "word",
    "level": "B1",
-   "place": 2601,
+   "place": 2603,
    "term": "cacahouète",
    "en": [
     "peanut"
@@ -328498,7 +328498,7 @@
    "id": "lx-arrondissement-noun",
    "type": "word",
    "level": "B1",
-   "place": 2138,
+   "place": 2139,
    "term": "arrondissement",
    "en": [
     "district, arrondissement (of Paris, Lyon or Marseille)",
@@ -328673,7 +328673,7 @@
    "id": "lx-escalator-noun",
    "type": "word",
    "level": "B1",
-   "place": 2346,
+   "place": 2347,
    "term": "escalator",
    "en": [
     "escalator"
@@ -330070,7 +330070,7 @@
    "id": "lx-basilic-noun",
    "type": "word",
    "level": "B1",
-   "place": 2522,
+   "place": 2524,
    "term": "basilic",
    "en": [
     "basil"
@@ -331935,7 +331935,7 @@
    "id": "lx-moustachu-adj",
    "type": "word",
    "level": "B1",
-   "place": 2596,
+   "place": 2598,
    "term": "moustachu",
    "en": [
     "moustachioed"
@@ -338327,7 +338327,7 @@
    "id": "lx-impolitesse-noun",
    "type": "word",
    "level": "B1",
-   "place": 2342,
+   "place": 2343,
    "term": "impolitesse",
    "en": [
     "impoliteness, rudeness"
@@ -340863,7 +340863,7 @@
    "id": "lx-kine-noun",
    "type": "word",
    "level": "B1",
-   "place": 2352,
+   "place": 2353,
    "term": "kiné",
    "en": [
     "physio (physiotherapist)"
@@ -341753,7 +341753,7 @@
    "id": "lx-kiwi-noun",
    "type": "word",
    "level": "B1",
-   "place": 2305,
+   "place": 2306,
    "term": "kiwi",
    "en": [
     "kiwi, kiwi fruit",
@@ -342777,7 +342777,7 @@
    "id": "lx-chatain-adj",
    "type": "word",
    "level": "B1",
-   "place": 2626,
+   "place": 2628,
    "term": "châtain",
    "en": [
     "chestnut brown, brown (of hair)"
@@ -344116,7 +344116,7 @@
    "id": "lx-parcmetre-noun",
    "type": "word",
    "level": "B1",
-   "place": 2334,
+   "place": 2335,
    "term": "parcmètre",
    "en": [
     "parking meter"
@@ -344484,7 +344484,7 @@
    "id": "lx-courgette-noun",
    "type": "word",
    "level": "B1",
-   "place": 2152,
+   "place": 2153,
    "term": "courgette",
    "en": [
     "courgette (UK), zucchini (US)"
@@ -345370,7 +345370,7 @@
    "id": "lx-sparadrap-noun",
    "type": "word",
    "level": "B1",
-   "place": 2373,
+   "place": 2374,
    "term": "sparadrap",
    "en": [
     "plaster (UK), sticking plaster (UK), Band-Aid (US)",
@@ -345981,7 +345981,7 @@
    "id": "lx-vantard-noun",
    "type": "word",
    "level": "B1",
-   "place": 2629,
+   "place": 2631,
    "term": "vantard",
    "en": [
     "boaster, bragger"
@@ -346342,7 +346342,7 @@
    "id": "lx-paella-noun",
    "type": "word",
    "level": "B1",
-   "place": 2621,
+   "place": 2623,
    "term": "paella",
    "en": [
     "paella"
@@ -346495,7 +346495,7 @@
    "id": "lx-vaccination-noun",
    "type": "word",
    "level": "B1",
-   "place": 2396,
+   "place": 2397,
    "term": "vaccination",
    "en": [
     "vaccination"
@@ -347328,7 +347328,7 @@
    "id": "lx-escalope-noun",
    "type": "word",
    "level": "B1",
-   "place": 2637,
+   "place": 2639,
    "term": "escalope",
    "en": [
     "escalope (thin slice of meat)"
@@ -349671,7 +349671,7 @@
    "id": "lx-abreviation-noun",
    "type": "word",
    "level": "B1",
-   "place": 2580,
+   "place": 2582,
    "term": "abréviation",
    "en": [
     "abbreviation"
@@ -350584,7 +350584,7 @@
    "id": "lx-repassage-noun",
    "type": "word",
    "level": "B1",
-   "place": 2401,
+   "place": 2402,
    "term": "repassage",
    "en": [
     "ironing"
@@ -351995,7 +351995,7 @@
    "id": "lx-autocar-noun",
    "type": "word",
    "level": "B1",
-   "place": 2131,
+   "place": 2132,
    "term": "autocar",
    "en": [
     "coach (UK), bus (US, for long trips)"
@@ -353657,7 +353657,7 @@
    "id": "lx-bricoleur-noun",
    "type": "word",
    "level": "B1",
-   "place": 2404,
+   "place": 2405,
    "term": "bricoleur",
    "en": [
     "DIY enthusiast, handyman"
@@ -355383,7 +355383,7 @@
    "id": "lx-automobiliste-noun",
    "type": "word",
    "level": "B1",
-   "place": 2103,
+   "place": 2104,
    "term": "automobiliste",
    "en": [
     "motorist"
@@ -362224,7 +362224,7 @@
    "id": "lx-datte-noun",
    "type": "word",
    "level": "B1",
-   "place": 2545,
+   "place": 2547,
    "term": "datte",
    "en": [
     "date (fruit)"
@@ -363155,7 +363155,7 @@
    "id": "lx-surpoids-noun",
    "type": "word",
    "level": "B1",
-   "place": 2142,
+   "place": 2143,
    "term": "surpoids",
    "en": [
     "excess weight, being overweight"
@@ -366273,7 +366273,7 @@
    "id": "lx-nem-noun",
    "type": "word",
    "level": "B1",
-   "place": 2652,
+   "place": 2654,
    "term": "nem",
    "en": [
     "spring roll (Vietnamese)"
@@ -366436,7 +366436,7 @@
    "id": "lx-soixantaine-noun",
    "type": "word",
    "level": "B1",
-   "place": 2405,
+   "place": 2406,
    "term": "soixantaine",
    "en": [
     "about sixty",
@@ -368312,7 +368312,7 @@
    "id": "lx-numeroter-verb",
    "type": "word",
    "level": "B1",
-   "place": 2632,
+   "place": 2634,
    "term": "numéroter",
    "en": [
     "to number"
@@ -370198,7 +370198,7 @@
    "id": "lx-mandarine-noun",
    "type": "word",
    "level": "B1",
-   "place": 2376,
+   "place": 2377,
    "term": "mandarine",
    "en": [
     "mandarin orange"
@@ -372140,7 +372140,7 @@
    "id": "lx-lenteur-noun",
    "type": "word",
    "level": "B1",
-   "place": 2409,
+   "place": 2410,
    "term": "lenteur",
    "en": [
     "slowness"
@@ -373045,7 +373045,7 @@
    "id": "lx-ventilo-noun",
    "type": "word",
    "level": "B1",
-   "place": 2633,
+   "place": 2635,
    "term": "ventilo",
    "en": [
     "fan (for moving air)"
@@ -376194,7 +376194,7 @@
    "id": "lx-vide-grenier-noun",
    "type": "word",
    "level": "B1",
-   "place": 2141,
+   "place": 2142,
    "term": "vide-grenier",
    "en": [
     "car boot sale (UK), community garage sale (US)"
@@ -378595,7 +378595,7 @@
    "id": "lx-enneige-adj",
    "type": "word",
    "level": "B1",
-   "place": 2468,
+   "place": 2470,
    "term": "enneigé",
    "en": [
     "snowy, snow-covered"
@@ -382327,7 +382327,7 @@
    "id": "lx-bronchite-noun",
    "type": "word",
    "level": "B1",
-   "place": 2608,
+   "place": 2610,
    "term": "bronchite",
    "en": [
     "bronchitis"
@@ -382852,7 +382852,7 @@
    "id": "lx-snowboard-noun",
    "type": "word",
    "level": "B1",
-   "place": 2635,
+   "place": 2637,
    "term": "snowboard",
    "en": [
     "snowboard",
@@ -383691,7 +383691,7 @@
    "id": "lx-badminton-noun",
    "type": "word",
    "level": "B1",
-   "place": 2412,
+   "place": 2413,
    "term": "badminton",
    "en": [
     "badminton"
@@ -384734,7 +384734,7 @@
    "id": "lx-raleur-noun",
    "type": "word",
    "level": "B1",
-   "place": 2393,
+   "place": 2394,
    "term": "râleur",
    "en": [
     "complainer, moaner, whiner, whinger (UK)"
@@ -386090,7 +386090,7 @@
    "id": "lx-hivernal-adj",
    "type": "word",
    "level": "B1",
-   "place": 2291,
+   "place": 2292,
    "term": "hivernal",
    "en": [
     "winter, wintry"
@@ -386990,7 +386990,7 @@
    "id": "lx-footing-noun",
    "type": "word",
    "level": "B1",
-   "place": 2634,
+   "place": 2636,
    "term": "footing",
    "en": [
     "jogging, running (as exercise)"
@@ -387302,7 +387302,7 @@
    "id": "lx-blagueur-noun",
    "type": "word",
    "level": "B1",
-   "place": 2410,
+   "place": 2411,
    "term": "blagueur",
    "en": [
     "joker (person who makes jokes)"
@@ -389585,7 +389585,7 @@
    "id": "lx-cola-noun",
    "type": "word",
    "level": "B1",
-   "place": 2582,
+   "place": 2584,
    "term": "cola",
    "en": [
     "cola (drink)"
@@ -390480,7 +390480,7 @@
    "id": "lx-dermatologue-noun",
    "type": "word",
    "level": "B1",
-   "place": 2648,
+   "place": 2650,
    "term": "dermatologue",
    "en": [
     "dermatologist"
@@ -391904,7 +391904,7 @@
    "id": "lx-chou-fleur-noun",
    "type": "word",
    "level": "B1",
-   "place": 2624,
+   "place": 2626,
    "term": "chou-fleur",
    "en": [
     "cauliflower"
@@ -401463,7 +401463,7 @@
    "id": "lx-verso-noun",
    "type": "word",
    "level": "B1",
-   "place": 2604,
+   "place": 2606,
    "term": "verso",
    "en": [
     "back, reverse (of a page)",
@@ -402884,7 +402884,7 @@
    "id": "lx-ouvre-boite-noun",
    "type": "word",
    "level": "B1",
-   "place": 2403,
+   "place": 2404,
    "term": "ouvre-boîte",
    "en": [
     "tin opener (UK), can opener (US)"
@@ -404684,7 +404684,7 @@
    "id": "lx-minijupe-noun",
    "type": "word",
    "level": "B1",
-   "place": 2640,
+   "place": 2642,
    "term": "minijupe",
    "en": [
     "miniskirt"
@@ -405341,7 +405341,7 @@
    "id": "lx-ci-joint-adj",
    "type": "word",
    "level": "B1",
-   "place": 2144,
+   "place": 2145,
    "term": "ci-joint",
    "en": [
     "enclosed, attached"
@@ -405585,7 +405585,7 @@
    "id": "lx-groseille-noun",
    "type": "word",
    "level": "B1",
-   "place": 2627,
+   "place": 2629,
    "term": "groseille",
    "en": [
     "redcurrant",
@@ -409136,7 +409136,7 @@
    "id": "lx-motoneige-noun",
    "type": "word",
    "level": "B1",
-   "place": 2591,
+   "place": 2593,
    "term": "motoneige",
    "en": [
     "snowmobile"
@@ -411588,7 +411588,7 @@
    "id": "lx-bordeaux-adj",
    "type": "word",
    "level": "B1",
-   "place": 2645,
+   "place": 2647,
    "term": "bordeaux",
    "en": [
     "burgundy, maroon, claret (colour)"
@@ -412133,7 +412133,7 @@
    "id": "lx-turquoise-noun",
    "type": "word",
    "level": "B1",
-   "place": 2658,
+   "place": 2660,
    "term": "turquoise",
    "en": [
     "turquoise"
@@ -417170,7 +417170,7 @@
    "id": "lx-moufle-noun",
    "type": "word",
    "level": "B1",
-   "place": 2407,
+   "place": 2408,
    "term": "moufle",
    "en": [
     "(France) mitten",
@@ -417859,7 +417859,7 @@
    "id": "lx-diapositive-noun",
    "type": "word",
    "level": "B1",
-   "place": 2298,
+   "place": 2299,
    "term": "diapositive",
    "en": [
     "slide (photographic, in a presentation)"
@@ -419317,7 +419317,7 @@
    "id": "lx-spam-noun",
    "type": "word",
    "level": "B1",
-   "place": 2146,
+   "place": 2147,
    "term": "spam",
    "en": [
     "spam (unwanted email)"
@@ -422385,7 +422385,7 @@
    "id": "lx-venteux-adj",
    "type": "word",
    "level": "B1",
-   "place": 2330,
+   "place": 2331,
    "term": "venteux",
    "en": [
     "windy"
@@ -422590,7 +422590,7 @@
    "id": "lx-centieme-adj",
    "type": "word",
    "level": "B1",
-   "place": 2482,
+   "place": 2484,
    "term": "centième",
    "en": [
     "hundredth"
@@ -423112,7 +423112,7 @@
    "id": "lx-graphiste-noun",
    "type": "word",
    "level": "B1",
-   "place": 2650,
+   "place": 2652,
    "term": "graphiste",
    "en": [
     "graphic designer, graphic artist"
@@ -423435,7 +423435,7 @@
    "id": "lx-rectangle-noun",
    "type": "word",
    "level": "B1",
-   "place": 2649,
+   "place": 2651,
    "term": "rectangle",
    "en": [
     "rectangle"
@@ -427909,7 +427909,7 @@
    "id": "lx-portiere-noun",
    "type": "word",
    "level": "B1",
-   "place": 2397,
+   "place": 2398,
    "term": "portière",
    "en": [
     "door (of a car, of a train)"
@@ -428872,7 +428872,7 @@
    "id": "lx-pessimisme-noun",
    "type": "word",
    "level": "B1",
-   "place": 2147,
+   "place": 2148,
    "term": "pessimisme",
    "en": [
     "pessimism"
@@ -437470,7 +437470,7 @@
    "id": "lx-thym-noun",
    "type": "word",
    "level": "B1",
-   "place": 2598,
+   "place": 2600,
    "term": "thym",
    "en": [
     "thyme"
@@ -447906,7 +447906,7 @@
    "id": "lx-millieme-adj",
    "type": "word",
    "level": "B1",
-   "place": 2562,
+   "place": 2564,
    "term": "millième",
    "en": [
     "thousandth"
@@ -448661,7 +448661,7 @@
    "id": "lx-gasoil-noun",
    "type": "word",
    "level": "B1",
-   "place": 2610,
+   "place": 2612,
    "term": "gasoil",
    "en": [
     "diesel fuel"
@@ -452094,7 +452094,7 @@
    "id": "lx-alpinisme-noun",
    "type": "word",
    "level": "B1",
-   "place": 2656,
+   "place": 2658,
    "term": "alpinisme",
    "en": [
     "mountaineering, climbing"
@@ -453982,7 +453982,7 @@
    "id": "lx-rousse-noun",
    "type": "word",
    "level": "B1",
-   "place": 2651,
+   "place": 2653,
    "term": "rousse",
    "en": [
     "redhead (woman)",
@@ -456216,7 +456216,7 @@
    "id": "lx-lexique-noun",
    "type": "word",
    "level": "B1",
-   "place": 2124,
+   "place": 2125,
    "term": "lexique",
    "en": [
     "glossary",
@@ -458077,7 +458077,7 @@
    "id": "lx-rando-noun",
    "type": "word",
    "level": "B1",
-   "place": 2149,
+   "place": 2150,
    "term": "rando",
    "en": [
     "hike, walk"
@@ -458923,7 +458923,7 @@
    "id": "lx-endive-noun",
    "type": "word",
    "level": "B1",
-   "place": 2647,
+   "place": 2649,
    "term": "endive",
    "en": [
     "chicory, endive, Belgian endive"
@@ -461715,7 +461715,7 @@
    "id": "lx-apprenant-noun",
    "type": "word",
    "level": "B1",
-   "place": 2108,
+   "place": 2109,
    "term": "apprenant",
    "en": [
     "learner, student"
@@ -463446,7 +463446,7 @@
    "id": "lx-internaute-noun",
    "type": "word",
    "level": "B1",
-   "place": 2270,
+   "place": 2271,
    "term": "internaute",
    "en": [
     "Internet user, surfer, websurfer"
@@ -470928,7 +470928,7 @@
    "id": "lx-echalote-noun",
    "type": "word",
    "level": "B1",
-   "place": 2671,
+   "place": 2673,
    "term": "échalote",
    "en": [
     "shallot",
@@ -475273,7 +475273,7 @@
    "id": "lx-poivrer-verb",
    "type": "word",
    "level": "B1",
-   "place": 2423,
+   "place": 2424,
    "term": "poivrer",
    "en": [
     "to pepper (to season with pepper)"
@@ -478647,7 +478647,7 @@
    "id": "lx-ballerine-noun",
    "type": "word",
    "level": "B1",
-   "place": 2617,
+   "place": 2619,
    "term": "ballerine",
    "en": [
     "ballet dancer, ballerina",
@@ -479361,7 +479361,7 @@
    "id": "lx-indefini-adj",
    "type": "word",
    "level": "B1",
-   "place": 2589,
+   "place": 2591,
    "term": "indéfini",
    "en": [
     "indefinite",
@@ -485027,7 +485027,7 @@
    "id": "lx-merguez-noun",
    "type": "word",
    "level": "B1",
-   "place": 2667,
+   "place": 2669,
    "term": "merguez",
    "en": [
     "merguez (spicy lamb or beef sausage)"
@@ -489985,7 +489985,7 @@
    "id": "lx-parfumerie-noun",
    "type": "word",
    "level": "B1",
-   "place": 2385,
+   "place": 2386,
    "term": "parfumerie",
    "en": [
     "perfume shop",
@@ -492516,7 +492516,7 @@
    "id": "lx-billetterie-noun",
    "type": "word",
    "level": "B1",
-   "place": 2154,
+   "place": 2155,
    "term": "billetterie",
    "en": [
     "ticket office"
@@ -495670,7 +495670,7 @@
    "id": "lx-quatriemement-adv",
    "type": "word",
    "level": "B1",
-   "place": 2643,
+   "place": 2645,
    "term": "quatrièmement",
    "en": [
     "fourthly"
@@ -497640,7 +497640,7 @@
    "id": "lx-tondeuse-noun",
    "type": "word",
    "level": "B1",
-   "place": 2609,
+   "place": 2611,
    "term": "tondeuse",
    "en": [
     "lawnmower",
@@ -500394,7 +500394,7 @@
    "id": "lx-equerre-noun",
    "type": "word",
    "level": "B1",
-   "place": 2642,
+   "place": 2644,
    "term": "équerre",
    "en": [
     "set square (UK), triangle (US, geometry tool)"
@@ -513931,7 +513931,7 @@
    "id": "lx-hypermarche-noun",
    "type": "word",
    "level": "B1",
-   "place": 2419,
+   "place": 2420,
    "term": "hypermarché",
    "en": [
     "hypermarket (UK), supercentre (US), very large supermarket"

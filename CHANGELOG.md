@@ -83,7 +83,7 @@ Your progress stays as it is.
 
 ### Places
 
-- **Places in France and Québec** is a new topic, with 74 cities, regions, islands, rivers, mountains, and landmarks, half in France and half in Québec. The cards teach the article, if there is one, and « à », « en », « dans », or « sur »: « au Havre », « en Bretagne », « dans les Laurentides », « sur la Côte-Nord ».
+- **Places in France and Québec** is a new topic, with 76 cities, regions, islands, rivers, mountains, and landmarks, half in France and half in Québec. The cards teach the article, if there is one, and « à », « en », « dans », or « sur »: « au Havre », « en Bretagne », « dans les Laurentides », « sur la Côte-Nord ».
 - The cards give the word for the people too, such as « malouin » for Saint-Malo and « trifluvien » for Trois-Rivières.
 - You learn these cards only if you put the topic in focus or practise it.
 - In a text, a tap on « Paris » or « la Manche » opens the place, and one on « des paris » or « une manche » the ordinary word.

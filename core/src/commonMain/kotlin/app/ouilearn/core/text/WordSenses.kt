@@ -661,7 +661,7 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
         /** Places whose name is a word with no card when it has no capital. */
         private val ONLY_WITH_CAPITAL = setOf("Nice", "Seine")
         /** Places with an article, spelled like a word that can begin a sentence without one. */
-        private val NEEDS_ARTICLE = setOf("Champagne", "Manche")
+        private val NEEDS_ARTICLE = setOf("Bourgogne", "Champagne", "Manche")
         /** Countries that are also first names, and a river that is also a town, with the words that tell them: « à la Dominique », « l'île Maurice ». */
         private val PEOPLE_TOO = mapOf("Dominique" to setOf("la", "en"), "Maurice" to setOf("île"), "Saint-Laurent" to setOf("le", "du", "au", "fleuve"))
         private val BEFORE_FEASTS = setOf(null, "la", "de", "bonne", "joyeuse", "belle", "cette", "chaque", "pour", "avant", "après", "depuis", "et", "ou")

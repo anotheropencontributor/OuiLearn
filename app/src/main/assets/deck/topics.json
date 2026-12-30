@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 68,
+ "version": 69,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -8,7 +8,7 @@
    "id": "tp-marraine",
    "type": "word",
    "level": "B1",
-   "place": 2143,
+   "place": 2144,
    "term": "marraine",
    "en": [
     "godmother"
@@ -412,7 +412,7 @@
    "id": "tp-nantes",
    "type": "word",
    "level": "B1",
-   "place": 2126,
+   "place": 2127,
    "term": "Nantes",
    "en": [
     "Nantes"
@@ -434,7 +434,7 @@
    "id": "tp-le-havre",
    "type": "word",
    "level": "B1",
-   "place": 2543,
+   "place": 2545,
    "term": "Le Havre",
    "en": [
     "Le Havre"
@@ -456,7 +456,7 @@
    "id": "tp-la-rochelle",
    "type": "word",
    "level": "B1",
-   "place": 2505,
+   "place": 2507,
    "term": "La Rochelle",
    "en": [
     "La Rochelle"
@@ -612,6 +612,29 @@
    "notes": "« En Alsace » is both in and to Alsace. The adjective is « alsacien »."
   },
   {
+   "id": "tp-bourgogne",
+   "type": "word",
+   "level": "B1",
+   "place": 2431,
+   "term": "Bourgogne",
+   "en": [
+    "Burgundy"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Bourgogne.",
+     "en": "My cousin is from Burgundy."
+    },
+    {
+     "fr": "Ma cousine habite en Bourgogne.",
+     "en": "My cousin lives in Burgundy."
+    }
+   ],
+   "notes": "« En Bourgogne » is both in and to Burgundy. The region is feminine, « la Bourgogne », and the wine is masculine, « un bourgogne ». The adjective is « bourguignon »."
+  },
+  {
    "id": "tp-cote-d-azur",
    "type": "word",
    "level": "B1",
@@ -733,7 +756,7 @@
    "id": "tp-martinique",
    "type": "word",
    "level": "B1",
-   "place": 2202,
+   "place": 2203,
    "term": "Martinique",
    "en": [
     "Martinique"
@@ -756,7 +779,7 @@
    "id": "tp-guadeloupe",
    "type": "word",
    "level": "B1",
-   "place": 2392,
+   "place": 2393,
    "term": "Guadeloupe",
    "en": [
     "Guadeloupe"
@@ -1013,7 +1036,7 @@
    "id": "tp-mont-saint-michel",
    "type": "word",
    "level": "B1",
-   "place": 2316,
+   "place": 2317,
    "term": "Mont-Saint-Michel",
    "en": [
     "Mont-Saint-Michel"
@@ -1208,7 +1231,7 @@
    "id": "tp-sept-iles",
    "type": "word",
    "level": "B1",
-   "place": 2354,
+   "place": 2355,
    "term": "Sept-Îles",
    "en": [
     "Sept-Îles"
@@ -1230,7 +1253,7 @@
    "id": "tp-val-d-or",
    "type": "word",
    "level": "B1",
-   "place": 2467,
+   "place": 2469,
    "term": "Val-d'Or",
    "en": [
     "Val-d'Or"
@@ -1457,6 +1480,29 @@
    "notes": "« En Mauricie » is both in and to Mauricie. The adjective is « mauricien », also the word for Mauritius."
   },
   {
+   "id": "tp-beauce",
+   "type": "word",
+   "level": "B1",
+   "place": 2090,
+   "term": "Beauce",
+   "en": [
+    "Beauce"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon cousin vient de la Beauce.",
+     "en": "My cousin is from Beauce."
+    },
+    {
+     "fr": "Ma cousine habite en Beauce.",
+     "en": "My cousin lives in Beauce."
+    }
+   ],
+   "notes": "« En Beauce » is both in and to Beauce. A region south of Québec City. A plain in France, around Chartres, is called « la Beauce » too. The adjective is « beauceron » for both."
+  },
+  {
    "id": "tp-lac-saint-jean",
    "type": "word",
    "level": "B1",
@@ -1483,7 +1529,7 @@
    "id": "tp-bas-saint-laurent",
    "type": "word",
    "level": "B1",
-   "place": 2278,
+   "place": 2279,
    "term": "Bas-Saint-Laurent",
    "en": [
     "Lower St. Lawrence",
@@ -1764,7 +1810,7 @@
    "id": "tp-rocher-perce",
    "type": "word",
    "level": "B1",
-   "place": 2164,
+   "place": 2165,
    "term": "rocher Percé",
    "en": [
     "Percé Rock"
@@ -1906,7 +1952,7 @@
    "id": "tp-provencal",
    "type": "word",
    "level": "B1",
-   "place": 2240,
+   "place": 2241,
    "term": "provençal",
    "en": [
     "from Provence, Provençal"
@@ -2032,7 +2078,7 @@
    "id": "tp-rouge-a-levres",
    "type": "word",
    "level": "B1",
-   "place": 2280,
+   "place": 2281,
    "term": "rouge à lèvres",
    "en": [
     "lipstick"
@@ -2051,7 +2097,7 @@
    "id": "tp-clocher",
    "type": "word",
    "level": "B1",
-   "place": 2660,
+   "place": 2662,
    "term": "clocher",
    "en": [
     "bell tower, steeple"
@@ -2190,7 +2236,7 @@
    "id": "tp-cordonnier",
    "type": "word",
    "level": "B1",
-   "place": 2669,
+   "place": 2671,
    "term": "cordonnier",
    "en": [
     "shoe repairer, cobbler"
@@ -2432,7 +2478,7 @@
    "id": "tp-grele",
    "type": "word",
    "level": "B1",
-   "place": 2665,
+   "place": 2667,
    "term": "grêle",
    "en": [
     "hail"
@@ -2575,7 +2621,7 @@
    "id": "tp-averse",
    "type": "word",
    "level": "B1",
-   "place": 2382,
+   "place": 2383,
    "term": "averse",
    "en": [
     "shower (of rain)"
@@ -2597,7 +2643,7 @@
    "id": "tp-orageux",
    "type": "word",
    "level": "B1",
-   "place": 2090,
+   "place": 2091,
    "term": "orageux",
    "en": [
     "stormy, thundery"
@@ -2799,7 +2845,7 @@
    "id": "tp-tricot",
    "type": "word",
    "level": "B1",
-   "place": 2611,
+   "place": 2613,
    "term": "tricot",
    "en": [
     "knitting",
@@ -3803,7 +3849,7 @@
    "id": "tp-photocopieuse",
    "type": "word",
    "level": "B1",
-   "place": 2414,
+   "place": 2415,
    "term": "photocopieuse",
    "en": [
     "photocopier"
@@ -4427,7 +4473,7 @@
    "id": "tp-angine",
    "type": "word",
    "level": "B1",
-   "place": 2153,
+   "place": 2154,
    "term": "angine",
    "en": [
     "throat infection, tonsillitis, strep throat"
@@ -4446,7 +4492,7 @@
    "id": "tp-entorse",
    "type": "word",
    "level": "B1",
-   "place": 2122,
+   "place": 2123,
    "term": "entorse",
    "en": [
     "sprain"
@@ -4494,7 +4540,7 @@
    "id": "tp-sage-femme",
    "type": "word",
    "level": "B1",
-   "place": 2157,
+   "place": 2158,
    "term": "sage-femme",
    "en": [
     "midwife"
@@ -4566,7 +4612,7 @@
    "id": "tp-ophtalmologue",
    "type": "word",
    "level": "B1",
-   "place": 2416,
+   "place": 2417,
    "term": "ophtalmologue",
    "en": [
     "eye doctor, ophthalmologist"
@@ -4744,7 +4790,7 @@
    "id": "tp-composter",
    "type": "expression",
    "level": "B1",
-   "place": 2577,
+   "place": 2579,
    "term": "composter son billet",
    "en": [
     "to validate one's ticket"
@@ -4813,7 +4859,7 @@
    "id": "tp-faire-escale",
    "type": "expression",
    "level": "B1",
-   "place": 2364,
+   "place": 2365,
    "term": "faire escale",
    "en": [
     "to stop over, to have a layover"
@@ -4871,7 +4917,7 @@
    "id": "tp-faire-du-stop",
    "type": "expression",
    "level": "B1",
-   "place": 2406,
+   "place": 2407,
    "term": "faire du stop",
    "en": [
     "to hitchhike"
@@ -5354,7 +5400,7 @@
    "id": "tp-chemin-de-fer",
    "type": "word",
    "level": "B1",
-   "place": 2672,
+   "place": 2674,
    "term": "chemin de fer",
    "en": [
     "railway (UK), railroad (US)"
@@ -6777,7 +6823,7 @@
    "id": "tp-rib",
    "type": "word",
    "level": "B1",
-   "place": 2424,
+   "place": 2425,
    "term": "RIB",
    "en": [
     "bank details (account and IBAN)"
@@ -6798,7 +6844,7 @@
    "id": "tp-trente-sous",
    "type": "word",
    "level": "B1",
-   "place": 2623,
+   "place": 2625,
    "term": "trente-sous",
    "en": [
     "quarter (25-cent coin)"
@@ -7384,7 +7430,7 @@
    "id": "tp-planter",
    "type": "word",
    "level": "B1",
-   "place": 2094,
+   "place": 2095,
    "term": "planter (ordinateur, appli)",
    "en": [
     "to crash (computer, app)"
@@ -7979,7 +8025,7 @@
    "id": "tp-la-droite",
    "type": "word",
    "level": "B1",
-   "place": 2402,
+   "place": 2403,
    "term": "droite (politique)",
    "en": [
     "the right (politics)"
@@ -8975,7 +9021,7 @@
    "id": "tp-agrafeuse",
    "type": "word",
    "level": "B1",
-   "place": 2158,
+   "place": 2159,
    "term": "agrafeuse",
    "en": [
     "stapler"
@@ -9053,7 +9099,7 @@
    "id": "tp-secher-un-cours",
    "type": "expression",
    "level": "B1",
-   "place": 2148,
+   "place": 2149,
    "term": "sécher un cours",
    "en": [
     "to skip a class, to bunk off (UK)"
@@ -9441,7 +9487,7 @@
    "id": "tp-ouf",
    "type": "word",
    "level": "B1",
-   "place": 2418,
+   "place": 2419,
    "term": "ouf",
    "en": [
     "crazy, insane",
@@ -9484,7 +9530,7 @@
    "id": "tp-relou",
    "type": "word",
    "level": "B1",
-   "place": 2659,
+   "place": 2661,
    "term": "relou",
    "en": [
     "annoying, a pain"
@@ -9525,7 +9571,7 @@
    "id": "tp-chelou",
    "type": "word",
    "level": "B1",
-   "place": 2161,
+   "place": 2162,
    "term": "chelou",
    "en": [
     "weird, sketchy, dodgy (UK)"
@@ -9628,7 +9674,7 @@
    "id": "tp-style",
    "type": "word",
    "level": "B1",
-   "place": 2355,
+   "place": 2356,
    "term": "stylé",
    "en": [
     "cool, stylish"
@@ -9906,7 +9952,7 @@
    "id": "tp-grave",
    "type": "word",
    "level": "B1",
-   "place": 2674,
+   "place": 2676,
    "term": "grave (« carrément »)",
    "en": [
     "totally",
@@ -10155,7 +10201,7 @@
    "id": "tp-c-est-malade",
    "type": "expression",
    "level": "B1",
-   "place": 2417,
+   "place": 2418,
    "term": "c'est malade",
    "en": [
     "it's sick, it's amazing"
@@ -10201,7 +10247,7 @@
    "id": "tp-full",
    "type": "word",
    "level": "B1",
-   "place": 2540,
+   "place": 2542,
    "term": "full (« très, beaucoup »)",
    "en": [
     "really, very",
@@ -10333,7 +10379,7 @@
    "id": "tp-etre-brule",
    "type": "expression",
    "level": "B1",
-   "place": 2127,
+   "place": 2128,
    "term": "être brûlé",
    "en": [
     "to be exhausted, to be burned out"
@@ -10512,7 +10558,7 @@
    "id": "tp-ptdr",
    "type": "word",
    "level": "B1",
-   "place": 2662,
+   "place": 2664,
    "term": "ptdr",
    "en": [
     "ROFL, dying of laughter"
@@ -11125,7 +11171,7 @@
    "id": "tp-scroller",
    "type": "word",
    "level": "B1",
-   "place": 2151,
+   "place": 2152,
    "term": "scroller",
    "en": [
     "to scroll"
@@ -11195,7 +11241,7 @@
    "id": "tp-mp",
    "type": "word",
    "level": "B1",
-   "place": 2391,
+   "place": 2392,
    "term": "MP",
    "en": [
     "DM, private message"
@@ -11340,7 +11386,7 @@
    "id": "tp-spoiler",
    "type": "word",
    "level": "B1",
-   "place": 2106,
+   "place": 2107,
    "term": "spoiler",
    "en": [
     "to spoil (a plot)",
@@ -11853,7 +11899,7 @@
    "id": "tp-feux-de-foret",
    "type": "word",
    "level": "B1",
-   "place": 2123,
+   "place": 2124,
    "term": "feux de forêt",
    "en": [
     "forest fires, wildfires"
@@ -12260,7 +12306,7 @@
    "id": "tp-fable",
    "type": "word",
    "level": "B1",
-   "place": 2595,
+   "place": 2597,
    "term": "fable",
    "en": [
     "fable"
@@ -12420,7 +12466,7 @@
    "id": "tp-conte-de-fees",
    "type": "word",
    "level": "B1",
-   "place": 2375,
+   "place": 2376,
    "term": "conte de fées",
    "en": [
     "fairy tale"
@@ -13263,6 +13309,7 @@
     "lx-quebecois-adj",
     "lx-breton-adj",
     "lx-normand-adj",
+    "lx-bourguignon-adj",
     "corse",
     "lx-basque-adj",
     "tp-paris",
@@ -13282,6 +13329,7 @@
     "tp-provence",
     "tp-corse",
     "tp-alsace",
+    "tp-bourgogne",
     "tp-cote-d-azur",
     "tp-ile-de-france",
     "tp-pays-basque",
@@ -13321,6 +13369,7 @@
     "tp-estrie",
     "tp-cantons-de-l-est",
     "tp-mauricie",
+    "tp-beauce",
     "tp-lac-saint-jean",
     "tp-bas-saint-laurent",
     "tp-cote-nord",

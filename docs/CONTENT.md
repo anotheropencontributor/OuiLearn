@@ -443,7 +443,7 @@ Cards from the topics deck are only studied when their topic is focused, or in a
 
 #### Places in France and Québec
 
-`tools/topics/places.tsv` has a row for each place, 37 in France and 37 in Québec. A place is there because its name teaches some French: an article (*la Seine*, *les Laurentides*), a preposition (*en Bretagne*, *au Havre*, *dans Charlevoix*, *sur la Côte-Nord*), or a word for its people that can't be guessed (*trifluvien*, *malouin*). Being famous isn't enough. A few large cities are A1 or A2, and most of the rest are B1 or B2. Keep the two halves the same size.
+`tools/topics/places.tsv` has a row for each place, 38 in France and 38 in Québec. A place is there because its name teaches some French: an article (*la Seine*, *les Laurentides*), a preposition (*en Bretagne*, *au Havre*, *dans Charlevoix*, *sur la Côte-Nord*), or a word for its people that can't be guessed (*trifluvien*, *malouin*). Being famous isn't enough. A few large cities are A1 or A2, and most of the rest are B1 or B2. Keep the two halves the same size.
 
 | Column | What goes in it |
 |---|---|

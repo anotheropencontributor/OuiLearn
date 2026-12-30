@@ -24768,6 +24768,7 @@ entry tp-bas-saint-laurent
 entry tp-baskets
 entry tp-bcp
 entry tp-bd
+entry tp-beauce
 entry tp-belle-soeur
 entry tp-beurre-d-arachide
 entry tp-beurre-de-cacahuete
@@ -24778,6 +24779,7 @@ entry tp-bon-appetit
 entry tp-bon-marche
 entry tp-bordeaux
 entry tp-boucle-d-oreille
+entry tp-bourgogne
 entry tp-brancher
 entry tp-bras-de-fer
 entry tp-bretagne

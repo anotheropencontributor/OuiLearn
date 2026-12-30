@@ -27,6 +27,7 @@ fr	region	normandie	Normandie	A2	f	en Normandie	de Normandie		Normandy	The adjec
 fr	region	provence	Provence	A2	f	en Provence	de Provence		Provence	The adjective is « provençal ».		
 fr	island	corse	Corse	B1	f	en Corse	de Corse		Corsica	An island, but with « en », like a region. The adjective is « corse ».		
 fr	region	alsace	Alsace	B1	f	en Alsace	d'Alsace		Alsace	The adjective is « alsacien ».		
+fr	region	bourgogne	Bourgogne	B1	f	en Bourgogne	de Bourgogne		Burgundy	The region is feminine, « la Bourgogne », and the wine is masculine, « un bourgogne ». The adjective is « bourguignon ».		
 fr	region	cote-d-azur	Côte d'Azur	B1	f	sur la Côte d'Azur	de la Côte d'Azur		the French Riviera; the Côte d'Azur	A coast takes « sur ». Word for word, 'azure coast'. The adjective is « azuréen ».		
 fr	region	ile-de-france	Île-de-France	B1	f	en Île-de-France	d'Île-de-France		Île-de-France (the region around Paris)	The adjective is « francilien ».		
 fr	region	pays-basque	Pays basque	B2	m	au Pays basque	du Pays basque	dans le Pays basque	the Basque Country	Partly in France and partly in Spain. The adjective is « basque ».		
@@ -66,6 +67,7 @@ qc	region	gaspesie	Gaspésie	A2	f	en Gaspésie	de la Gaspésie	de Gaspésie	the 
 qc	region	estrie	Estrie	B1	f	en Estrie	de l'Estrie	d'Estrie	Estrie; the Eastern Townships	The official name of the region that is also called « les Cantons-de-l'Est ». The adjective is « estrien ».		
 qc	region	cantons-de-l-est	Cantons-de-l'Est	B1	mpl	dans les Cantons-de-l'Est	des Cantons-de-l'Est		the Eastern Townships	The older name of the region, still used for tourism. Its official name is « l'Estrie ».		
 qc	region	mauricie	Mauricie	B1	f	en Mauricie	de la Mauricie	de Mauricie	Mauricie	The adjective is « mauricien », also the word for Mauritius.		
+qc	region	beauce	Beauce	B1	f	en Beauce	de la Beauce	dans la Beauce; de Beauce	Beauce	A region south of Québec City. A plain in France, around Chartres, is called « la Beauce » too. The adjective is « beauceron » for both.		
 qc	region	lac-saint-jean	Lac-Saint-Jean	B1	m	au Lac-Saint-Jean	du Lac-Saint-Jean		Lac-Saint-Jean	The region around the lake. The lake itself is written « le lac Saint-Jean ». The adjective is « jeannois ».		
 qc	region	bas-saint-laurent	Bas-Saint-Laurent	B1	m	dans le Bas-Saint-Laurent	du Bas-Saint-Laurent	au Bas-Saint-Laurent	the Lower St. Lawrence; Bas-Saint-Laurent	Some masculine regions take « dans le », and others « au », as in « au Lac-Saint-Jean ». « Bas » is for the lower part of the river. The adjective is « bas-laurentien ».		
 qc	region	cote-nord	Côte-Nord	B1	f	sur la Côte-Nord	de la Côte-Nord	en Côte-Nord	the Côte-Nord; the North Shore	A coast takes « sur ». The adjective is « nord-côtier ».		

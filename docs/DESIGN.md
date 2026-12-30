@@ -196,7 +196,7 @@ A tile can be dragged as well as tapped, since one word in the wrong place used 
 
 Conjugation asks for *je faisais*, and says that it wants the imparfait. A learner who can do that may still not know whether a story needs *je faisais* or *j'ai fait*, and that is what English doesn't help with. So choosing the tense has a trainer of its own, with a link both ways. One trainer for the forms and the choice would have to ask two things at once, and a miss wouldn't say which of them went wrong.
 
-The questions are stories and not single sentences, because a tense depends on what is around it. *Il pleuvait* and *il a plu* are both good French, and only the rest tells whether the rain is the scene or an event. A story is asked to its end, so a round has about 10 questions and not exactly 10. The English stays away until the last gap, since *it was raining* would give the answer.
+The questions are stories and not single sentences, because a tense depends on what is around it. *Il pleuvait* and *il a plu* are both good French, and only the rest tells whether the rain is a description or an event. A story is asked to its end, so a round has about 10 questions and not exactly 10. The English stays away until the last gap, since *it was raining* would give the answer.
 
 Often a second tense is right as well, and says something else: *je vais t'appeler* is a plan already made, and *je t'appellerai* sounds more like a promise. Calling it wrong would teach a rule that French doesn't have. So both count, and the answer says what each one means. The one the story keeps is the usual one, and the page says so. Some questions turn this round, with sentences that are all right and one meaning to find, since telling two right tenses apart is the harder skill.
 

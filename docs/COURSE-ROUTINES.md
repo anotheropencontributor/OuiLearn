@@ -105,7 +105,7 @@ Look here first for a point of grammar in the outline. Each line has the point, 
 - A2 | passé composé | what happened: a finished action | also: past tense, perfect tense, participe passé, past participle, avoir + participe, j'ai fait | lesson a2-weekend | conjugation PasseCompose
 - A2 | passé composé avec être | je suis allé: the past of verbs of coming and going | also: past tense with être, être ou avoir, auxiliaire être, verbs of movement, verbes de mouvement, house of être, maison d'être, DR MRS VANDERTRAMP | lesson a2-went | conjugation PasseCompose
 - A2 | imparfait | how things were, or what used to happen | also: imperfect, imparfect, imparfet, past tense, was doing, indicatif imparfait | lesson b1-childhood | conjugation Imparfait
-- B1 | imparfait ou passé composé | the scene, or what happened next | also: passé composé ou imparfait, imparfait vs passé composé, passé composé vs imparfait, imperfect or perfect, past tenses, temps du passé, temps du récit, telling a story | lesson b1-story | conjugation Imparfait, PasseCompose
+- B1 | imparfait ou passé composé | a description or a habit, or a finished action | also: passé composé ou imparfait, imparfait vs passé composé, passé composé vs imparfait, imperfect or perfect, past tenses, temps du passé, temps du récit, telling a story | lesson b1-story | conjugation Imparfait, PasseCompose
 - A2 | futur simple | what will happen | also: future tense, simple future, will do, quand + futur | lesson b1-future | conjugation FuturSimple
 - B1 | plus-que-parfait | what had already happened | also: pluperfect, past perfect, had done, past before the past | lesson b1-plus-que-parfait | conjugation PlusQueParfait
 - B2 | présent de narration | telling a past story in the present | also: narrative present, historic present, historical present, présent historique, telling a story, présent narratif | lesson b2-anecdote | conjugation Present
@@ -211,7 +211,7 @@ Look here first for a point of grammar in the outline. Each line has the point, 
 
 - `Present` | présent | present
 - `PasseCompose` | passé composé | past, a finished action
-- `Imparfait` | imparfait | past, a scene or a habit
+- `Imparfait` | imparfait | past, a description or a habit
 - `FuturProche` | futur proche | near future
 - `FuturSimple` | futur simple | future
 - `PlusQueParfait` | plus-que-parfait | had done
@@ -266,7 +266,7 @@ Each has the level it starts at.
 - `conditionnel-passe` | B2 | Conditionnel passé | *j’aurais dû venir* (I should have come)
 - `subjonctif-indicatif` | B1 | Subjonctif or indicatif | *je veux qu’il vienne* (I want him to come)
 - `subjonctif-infinitif` | B1 | Subjonctif or infinitif | *avant de partir* (before leaving)
-- `subjonctif-sens` | B2 | Two moods, two meanings | *quelqu’un qui sache* (someone who’d know)
+- `subjonctif-sens` | B2 | When the meaning changes | *quelqu’un qui sache* (someone who’d know)
 - `subjonctif-passe` | B2 | Subjonctif passé | *content qu’il soit venu* (glad he came)
 
 ## Topics, for `topic`
@@ -373,7 +373,7 @@ Each has its title and what it teaches. A lesson can hold more than its line say
 
 ### B1 lessons
 
-- `b1-story` | Tell a story | Set the scene, then say what happened.
+- `b1-story` | Tell a story | Say what was going on and what happened.
 - `b1-errands` | The bank, the post office, and paperwork | Open an account, send a parcel, and get through an appointment with a form.
 - `b1-plus-que-parfait` | What had already happened | Say what happened before another moment in the past.
 - `b1-recommend` | Recommend a film, a book, or a series | Say what a film, a book, or a series is about and whether it's worth it, without giving away the end.

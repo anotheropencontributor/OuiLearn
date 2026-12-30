@@ -927,7 +927,7 @@ LESSONS = [
         "b1-childhood", "Describe your childhood", "Raconter son enfance",
         "Say how things used to be and what you often did.",
         "Décrire comment c'était avant et ce qu'on faisait souvent.",
-        "The imparfait describes the background: habits, descriptions, and situations in the past. Take the « nous » form of the présent (present "
+        "The imparfait is for habits, descriptions, and situations in the past. Take the « nous » form of the présent (present "
         "tense), drop -ons and add -ais, -ais, -ait, -ions, -iez, -aient: nous finissons → je finissais. Only « être » is irregular: j'étais. « "
         "Quand j'étais petit… » is the classic way to start.",
         "enfance enfant souvent jouer habiter petit école crêpe",
@@ -967,7 +967,7 @@ LESSONS = [
         ],
         more=[
             section("Then and now", "Avant et maintenant",
-                    "« Avant » (before), « autrefois » (in the old days), and « à l'époque » (back then) set the scene; « maintenant » or « "
+                    "« Avant » (before), « autrefois » (in the old days), and « à l'époque » (back then) take you into the past; « maintenant » or « "
                     "aujourd'hui » bring it back to now.",
                     [
                         ("Avant, je fumais. Maintenant, je fais du sport.", "I used to smoke. Now I do sport."),

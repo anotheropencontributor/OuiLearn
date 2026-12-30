@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 87,
+ "version": 88,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -27271,7 +27271,7 @@
      "term": "être habitué à"
     }
    ],
-   "notes": "In the past, j'avais l'habitude de is 'I used to'. The imparfait (past, a scene or a habit) alone often says the same: je me levais tôt.",
+   "notes": "In the past, j'avais l'habitude de is 'I used to'. The imparfait (past, a description or a habit) alone often says the same: je me levais tôt.",
    "tags": [
     "trying and habits"
    ],

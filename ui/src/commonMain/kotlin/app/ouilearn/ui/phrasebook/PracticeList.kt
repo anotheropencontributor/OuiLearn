@@ -78,12 +78,12 @@ import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.browse_home_search
+import app.ouilearn.ui.res.compare_tenses_line
 import app.ouilearn.ui.res.gender_mode_round
 import app.ouilearn.ui.res.gender_title
 import app.ouilearn.ui.res.grammar_title
 import app.ouilearn.ui.res.interval_spoken_minutes
 import app.ouilearn.ui.res.practice_all
-import app.ouilearn.ui.res.practice_compare_tenses_line
 import app.ouilearn.ui.res.practice_conjugation_examples
 import app.ouilearn.ui.res.practice_constructions_examples
 import app.ouilearn.ui.res.practice_expressions_examples
@@ -195,7 +195,7 @@ fun PracticeList(onSearch: () -> Unit, onOpen: (Any) -> Unit, onOpenLink: (AppLi
                     val hear = listOf(listening) + texts.map { it.toHear(onOpen) }
                     // With the page that compares the tenses, every row of this group is full too.
                     val compare = SearchPlace.CompareTenses.look
-                    val rules = grammar + Tile(compare.icon, stringResource(compare.title), stringResource(Res.string.practice_compare_tenses_line)) { onOpen(compare.opens) }
+                    val rules = grammar + Tile(compare.icon, stringResource(compare.title), stringResource(Res.string.compare_tenses_line)) { onOpen(compare.opens) }
                     val all = rules + phrases + hear
                     Group(Res.string.grammar_title, rules, alike = all, row = row)
                     Group(Res.string.practice_phrases, phrases, alike = all, row = row)

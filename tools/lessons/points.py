@@ -80,7 +80,7 @@ GROUPS = [
                      ("chaperon-rouge-simple", "Elle portait toujours un petit chaperon rouge"),
                      ("hiver-blanc", "les toits étaient encapuchonnés de neige")]),
         point("imparfait-passe-compose", "imparfait ou passé composé",
-              hint="the scene, or what happened next",
+              hint="a description or a habit, or a finished action",
               search=["passé composé ou imparfait", "imparfait vs passé composé", "passé composé vs imparfait", "imperfect or perfect", "past tenses",
                       "temps du passé", "temps du récit", "telling a story"],
               lessons=["b1-story"], also=["b2-anecdote", "b1-childhood"], tenses=["Imparfait", "PasseCompose"],

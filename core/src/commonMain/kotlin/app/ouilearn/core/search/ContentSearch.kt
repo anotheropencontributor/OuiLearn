@@ -175,7 +175,7 @@ class ContentSearch(
             TenseGroup.ConditionnelPasse to listOf("Conditionnel passé", "si + plus-que-parfait", "conditionnel vs conditionnel passé", "conditional perfect", "past conditional", "regrets, reproches", "regrets and reproaches"),
             TenseGroup.SubjonctifIndicatif to listOf("Subjonctif ou indicatif", "Subjonctif or indicatif", "indicatif ou subjonctif", "indicatif or subjonctif", "subjonctif vs indicatif", "indicatif vs subjonctif", "when to use the subjonctif", "quand employer le subjonctif", "subjunctive or indicative"),
             TenseGroup.SubjonctifInfinitif to listOf("Subjonctif ou infinitif", "Subjonctif or infinitif", "infinitif ou subjonctif", "infinitif or subjonctif", "subjonctif vs infinitif", "avant que ou avant de", "avant que or avant de", "subjunctive or infinitive"),
-            TenseGroup.SubjonctifSens to listOf("Deux modes, deux sens", "Two moods, two meanings", "de sorte que, de façon que", "quelqu’un qui", "mood and meaning"),
+            TenseGroup.SubjonctifSens to listOf("Quand le sens change", "When the meaning changes", "de sorte que, de façon que", "quelqu’un qui", "mood and meaning"),
             TenseGroup.SubjonctifPasse to listOf("Subjonctif passé", "subjonctif ou subjonctif passé", "subjonctif or subjonctif passé", "subjonctif présent vs subjonctif passé", "past subjunctive"),
         )
 

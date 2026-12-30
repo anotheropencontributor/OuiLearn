@@ -118,14 +118,10 @@ import app.ouilearn.ui.res.note_write
 import app.ouilearn.ui.res.places_how_many
 import app.ouilearn.ui.res.trainer_recommended
 import app.ouilearn.ui.res.which_tense_answer_choose
-import app.ouilearn.ui.res.which_tense_answer_choose_help
 import app.ouilearn.ui.res.which_tense_answer_then_help
-import app.ouilearn.ui.res.which_tense_answer_typing_help
-import app.ouilearn.ui.res.which_tense_endless_help
 import app.ouilearn.ui.res.which_tense_how
 import app.ouilearn.ui.res.which_tense_practise
 import app.ouilearn.ui.res.which_tense_round
-import app.ouilearn.ui.res.which_tense_round_help
 import app.ouilearn.ui.res.which_tense_title
 import app.ouilearn.ui.res.words_all
 import app.ouilearn.ui.res.words_mixed
@@ -299,12 +295,12 @@ private fun ColumnScope.Setup(practice: WhichTensePractice, level: Level, onChoo
     SetupTitle(stringResource(Res.string.conj_answer_title))
     val answering = practice.answeringFor(level)
     TenseAnswering.entries.forEach { one ->
-        OptionRow(answeringName(one), answeringHelp(one), selected = one == answering) { onChoose(practice.copy(answering = one)) }
+        val help = if (one == TenseAnswering.ChooseThenType) stringResource(Res.string.which_tense_answer_then_help) else null
+        OptionRow(answeringName(one), help, selected = one == answering) { onChoose(practice.copy(answering = one)) }
     }
     SetupTitle(stringResource(Res.string.places_how_many))
     listOf(false, true).forEach { endless ->
-        val help = stringResource(if (endless) Res.string.which_tense_endless_help else Res.string.which_tense_round_help)
-        OptionRow(lengthName(endless), help, selected = endless == practice.endless) { onChoose(practice.copy(endless = endless)) }
+        OptionRow(lengthName(endless), null, selected = endless == practice.endless) { onChoose(practice.copy(endless = endless)) }
     }
 }
 
@@ -314,15 +310,6 @@ private fun answeringName(answering: TenseAnswering) = stringResource(
         TenseAnswering.Choose -> Res.string.which_tense_answer_choose
         TenseAnswering.ChooseThenType -> Res.string.conj_answer_choose
         TenseAnswering.Type -> Res.string.conj_answer_typing
-    },
-)
-
-@Composable
-private fun answeringHelp(answering: TenseAnswering) = stringResource(
-    when (answering) {
-        TenseAnswering.Choose -> Res.string.which_tense_answer_choose_help
-        TenseAnswering.ChooseThenType -> Res.string.which_tense_answer_then_help
-        TenseAnswering.Type -> Res.string.which_tense_answer_typing_help
     },
 )
 

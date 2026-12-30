@@ -8,11 +8,11 @@ from model import lesson, section, gap, reply, build, translate
 LESSONS = [
     lesson(
         "b1-story", "Tell a story", "Raconter une histoire",
-        "Set the scene, then say what happened.",
-        "Planter le décor, puis raconter les faits.",
-        "The imparfait sets the scene: how things were and what was going on. The passé composé says what happened next: « je "
+        "Say what was going on and what happened.",
+        "Dire ce qui se passait et ce qui est arrivé.",
+        "The imparfait describes how things were and what was going on. The passé composé says what happened next: « je "
         "dormais quand le téléphone a sonné » (I was sleeping when the phone rang). The English past doesn't always show the "
-        "difference. In 'it was midnight' or 'I was twenty', 'was' describes the scene, so French says « il était minuit », "
+        "difference. In 'it was midnight' or 'I was twenty', 'was' is part of a description, so French says « il était minuit », "
         "« j'avais vingt ans ». « Pendant que » usually goes with the imparfait, « tout à coup » and « soudain » with the passé "
         "composé.",
         "soudain arriver voir rencontrer moment histoire sonner pleuvoir cuisiner éteindre",
@@ -38,7 +38,7 @@ LESSONS = [
             gap("Je ___ la télé quand tu as appelé.", "I was watching TV when you called.", ["regardais", "ai regardé", "regarde"], "regardais",
                 "'Was watching' is what was going on when the call came, so it's the imparfait."),
             gap("Il faisait nuit quand nous ___.", "It was dark when we arrived.", ["sommes arrivés", "arrivions", "arrivons"], "sommes arrivés",
-                "The dark is the scene, and arriving is what happened, so it's the passé composé. « Arrivions » would mean we were "
+                "The dark is a description, and arriving is what happened, so it's the passé composé. « Arrivions » would mean we were "
                 "just arriving.",
                 accept=["sommes arrivées"]),
             gap("___ que je lisais, le chat dormait.", "While I was reading, the cat was sleeping.", ["Pendant", "Avant", "Depuis"], "Pendant",
@@ -49,9 +49,9 @@ LESSONS = [
                 accept=["frappa", "a toqué", "a cogné", "a tapé"]),
             reply("Qu'est-ce qui s'est passé ?", "What happened?",
                   ["Je marchais et je suis tombé.", "Je marche et je tombe.", "Je marchais et je tombais."], "Je marchais et je suis tombé.",
-                  "I was walking and I fell.", "Walking is the scene, so the imparfait. Falling is what happened, so the passé composé. « Je tombais » would mean it was still going on, or kept happening."),
+                  "I was walking and I fell.", "Walking was going on, so the imparfait. Falling is what happened, so the passé composé. « Je tombais » would mean it was still going on, or kept happening."),
             build("Je dormais quand le téléphone a sonné.", "I was asleep when the phone rang.", extra=["sonnait"],
-                  why="Being asleep is the scene, so « je dormais ». The ringing is what happened: « a sonné », not « sonnait »."),
+                  why="Being asleep was going on, so « je dormais ». The ringing is what happened: « a sonné », not « sonnait »."),
             build("Tout à coup, la lumière s'est éteinte.", "Suddenly the light went out.", extra=["éteignait"],
                   why="The light went out at one moment, so it's the passé composé. « S'éteindre » is reflexive and takes être: « s'est éteinte »."),
             translate("I met my wife when I was twenty.", "J'ai rencontré ma femme quand j'avais vingt ans.",
@@ -61,7 +61,7 @@ LESSONS = [
                               "J'ai rencontré ma femme lorsque j'avais 20 ans.", "J'ai rencontré ma femme à l'âge de vingt ans.",
                               "J'ai rencontré ma femme à l'âge de 20 ans.", "À vingt ans, j'ai rencontré ma femme.",
                               "À 20 ans, j'ai rencontré ma femme."],
-                  why="Meeting is the event (« j'ai rencontré ») and your age is the scene (« j'avais »). « À vingt ans » says the same thing."),
+                  why="Meeting is the event (« j'ai rencontré ») and your age is a description (« j'avais »). « À vingt ans » says the same thing."),
         ],
         more=[
             section("Linking a story", "Enchaîner un récit",
@@ -291,7 +291,7 @@ LESSONS = [
         "Suggest what someone should do.",
         "Suggérer à quelqu'un ce qu'il pourrait faire.",
         "« Tu dois » means you must. To give advice, soften it with the conditionnel (would do): « tu devrais » (you should), « vous pourriez » "
-        "(you could), « à ta place, je… » (if I were you, I'd…). Its endings are those of the imparfait (past, a scene or a habit) added to the future stem: "
+        "(you could), « à ta place, je… » (if I were you, I'd…). Its endings are those of the imparfait (past, a description or a habit) added to the future stem: "
         "je devrais, tu pourrais, il faudrait. « Il faudrait que » is followed by the subjonctif (subjunctive).",
         "conseil devoir pouvoir falloir essayer conseiller",
         [
@@ -379,7 +379,7 @@ LESSONS = [
                 "« Être remboursé » is the passive: to be refunded. A woman says « remboursée ».",
                 accept=["remboursée"]),
             gap("___-vous me l'échanger ?", "Could you exchange it for me?", ["Pourriez", "Pourrais", "Pouviez"], "Pourriez",
-                "The conditionnel « pourriez-vous » is the polite way to ask. « Pourrais » goes with « je » or « tu », and « pouviez » is the imparfait (past, a scene or a habit).",
+                "The conditionnel « pourriez-vous » is the polite way to ask. « Pourrais » goes with « je » or « tu », and « pouviez » is the imparfait (past, a description or a habit).",
                 accept=["Pouvez"]),
             reply("Qu'est-ce qui ne va pas ?", "What's the problem?",
                   ["L'écran est cassé.", "Je vais bien.", "Je suis d'accord."], "L'écran est cassé.",

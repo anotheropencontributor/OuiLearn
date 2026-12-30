@@ -546,7 +546,7 @@ LESSONS = [
         [
             gap("« Il ___ tard » est l'ancienne orthographe de « il était tard ».", "The old spelling of 'il était tard' (it was late).",
                 ["étoit", "étais", "étoient"], "étoit",
-                "In the imparfait (past, a scene or a habit), the ending -ait was written -oit: il étoit. « Étoient » is the old form of « étaient ».",
+                "In the imparfait (past, a description or a habit), the ending -ait was written -oit: il étoit. « Étoient » is the old form of « étaient ».",
                 accept=["estoit"]),
             gap("Je ne l'ai ___ vu de la journée.", "I haven't seen him at all today. (older French)", ["point", "goutte", "moult"], "point",
                 "« Ne… point » is an old, stronger « ne… pas ». « Goutte » as a negation survives only in a few set phrases, such as « n'y voir "
@@ -826,7 +826,7 @@ LESSONS = [
         "Entendre les pensées d'un personnage dans le récit et lire les temps dont jouent historiens et romanciers.",
         "Novels often give a character's thoughts with no « il pensa que » and no quotation marks: « Elle relut la lettre. "
         "Qu'allait-elle répondre ? » The narrator still says « elle », but the question is hers. This is « le style indirect "
-        "libre ». The tenses move back as in reported speech: the imparfait (past, a scene or a habit) for what she thinks now, the "
+        "libre ». The tenses move back as in reported speech: the imparfait (past, a description or a habit) for what she thinks now, the "
         "conditionnel (would do) for what comes later. Look for questions, exclamations, and spoken words such as « décidément » "
         "in the middle of the story. If you miss them, you may take a character's opinion for the author's.",
         "récit personnage pensée narrateur",

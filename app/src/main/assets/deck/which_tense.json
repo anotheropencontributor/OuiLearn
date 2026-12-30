@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "license": "CC BY-SA 4.0",
  "points": {
   "passe-recent": [
@@ -221,8 +221,8 @@
    "fr": "Le présent convient aussi. Il montre que c’est encore vrai au moment où l’on parle."
   },
   "also:imp-ps": {
-   "en": "The passé simple is right too. It would make this an event in the story. The imparfait makes it the background.",
-   "fr": "Le passé simple convient aussi. Il en ferait un événement du récit. L’imparfait en fait le décor."
+   "en": "The passé simple is right too. It would make this an event in the story. The imparfait makes it a description.",
+   "fr": "Le passé simple convient aussi. Il en ferait un événement du récit. L’imparfait en fait une description."
   },
   "also:inf-sub-inf_general": {
    "en": "The subjonctif is right too. With « on », it still speaks of people in general. The infinitif is shorter.",
@@ -625,16 +625,16 @@
    "fr": "Après « {x} », on met un futur quand la phrase parle de l’avenir."
   },
   "hint:when_once": {
-   "en": "« {x} » points to one moment, which usually means an event. On its own it proves nothing: it can also set a scene in the imparfait.",
-   "fr": "« {x} » désigne un moment précis, ce qui annonce souvent un événement. À lui seul, il ne prouve rien : il peut aussi planter un décor à l’imparfait."
+   "en": "« {x} » points to one moment, which usually means an event. On its own it proves nothing: it can also go with a description in the imparfait.",
+   "fr": "« {x} » désigne un moment précis, ce qui annonce souvent un événement. À lui seul, il ne prouve rien : il peut aussi accompagner une description à l’imparfait."
   },
   "hint:when_present": {
    "en": "After « {x} », the present is right for a habit. For the future, it would be a future tense.",
    "fr": "Après « {x} », le présent convient à une habitude. Pour l’avenir, on mettrait un futur."
   },
   "hint:when_scene": {
-   "en": "« {x} » points to one moment, but that doesn’t always mean an event. Here it only says when the scene is set.",
-   "fr": "« {x} » désigne un moment, mais n’annonce pas toujours un événement. Ici, il situe seulement le décor."
+   "en": "« {x} » points to one moment, but that doesn’t always mean an event. Here it goes with a description, or with something that was going on.",
+   "fr": "« {x} » désigne un moment, mais n’annonce pas toujours un événement. Ici, il accompagne une description ou une action en cours."
   },
   "hint:when_state": {
    "en": "« {x} » goes with any tense. Here it brings in how things were, and not an event.",
@@ -1445,8 +1445,8 @@
    "fr": "C’est une expression figée, presque toujours au futur simple."
   },
   "why:scene": {
-   "en": "It sets the scene: what there was, and what things were like. That’s the imparfait.",
-   "fr": "C’est le décor : ce qu’il y avait, et comment c’était. On met l’imparfait."
+   "en": "It describes the situation: what there was, or what things were like. That’s the imparfait.",
+   "fr": "C’est une description : ce qu’il y avait, ou comment c’était. On met l’imparfait."
   },
   "why:seemed": {
    "en": "« On aurait dit » means it looked just like that. It’s the past of « on dirait ».",
@@ -35643,8 +35643,8 @@
     "part": "time",
     "fr": "j’avais oublié mon parapluie",
     "english": "I’d forgotten my umbrella",
-    "en": "What had already happened before the rest.",
-    "means": "Ce qui était déjà arrivé avant le reste.",
+    "en": "An action finished before another one in the past.",
+    "means": "Une action terminée avant une autre action passée.",
     "tense": "PlusQueParfait",
     "words": [
      "déjà",
@@ -35656,8 +35656,8 @@
     "part": "time",
     "fr": "il pleuvait",
     "english": "it was raining",
-    "en": "The scene, a habit, or what was going on. It shows no beginning or end.",
-    "means": "Le décor, une habitude ou ce qui était en cours, sans début ni fin.",
+    "en": "How things were, what used to happen, or what was going on.",
+    "means": "Une description, une habitude ou une action en cours dans le passé.",
     "tense": "Imparfait",
     "words": [
      "avant",
@@ -35672,8 +35672,8 @@
     "part": "time",
     "fr": "le bus est passé",
     "english": "the bus went by",
-    "en": "What happened, once or a certain number of times. It’s for speech and everyday writing.",
-    "means": "Ce qui est arrivé, une fois ou un certain nombre de fois, à l’oral et dans l’écrit de tous les jours.",
+    "en": "What happened, once or one thing after another. It’s for speech and everyday writing.",
+    "means": "Une action terminée, ou plusieurs à la suite, à l’oral et dans l’écrit de tous les jours.",
     "tense": "PasseCompose",
     "words": [
      "hier",
@@ -35753,8 +35753,8 @@
     "part": "time",
     "fr": "le bus passa",
     "english": "the bus went by",
-    "en": "What happened, in novels and history books. People hardly ever say it.",
-    "means": "Ce qui arriva, dans les romans et les livres d’histoire. On ne le dit presque jamais.",
+    "en": "A finished action, in novels and history books. People hardly ever say it.",
+    "means": "Une action terminée, dans les romans et les livres d’histoire. On ne le dit presque jamais.",
     "tense": "PasseSimple",
     "words": [
      "soudain",

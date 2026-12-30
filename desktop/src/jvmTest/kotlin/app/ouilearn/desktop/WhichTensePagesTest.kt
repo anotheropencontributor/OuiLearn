@@ -242,7 +242,7 @@ class WhichTensePagesTest : RoundTests() {
             { CompositionLocalProvider(LocalWideLayout provides true, LocalOpenNotes provides OpenNotes(container)) { WhichTenseScreen(null, onBack = {}, onPractise = { groups, _ -> started += groups }, onOpenLink = {}, onOpenNote = {}) } },
             width = 1440, height = 1400,
         ) {
-            waitUntil(timeoutMillis = 60_000) { shows("Two moods, two meanings") }
+            waitUntil(timeoutMillis = 60_000) { shows("When the meaning changes") }
             assertTrue(!shows("All 16"), "${texts()}")
             onNodeWithContentDescription("How Depuis works").performClick()
             waitUntil(timeoutMillis = 30_000) { shows("Practise this group") }

@@ -701,7 +701,7 @@ LESSONS = [
         ],
         more=[
             section("Softening requests", "Adoucir une demande",
-                    "The conditionnel and the imparfait (past, a scene or a habit) make a request gentle: « est-ce que ce serait possible de… ? », « ça t'ennuierait de… ? » "
+                    "The conditionnel and the imparfait (past, a description or a habit) make a request gentle: « est-ce que ce serait possible de… ? », « ça t'ennuierait de… ? » "
                     "(would you mind…?), and « je me demandais si… » (I was wondering if…).",
                     [
                         ("Je me demandais si tu pouvais m'aider.", "I was wondering if you could help me."),
@@ -934,7 +934,7 @@ LESSONS = [
         "Tell a short, lively story that keeps people listening.",
         "Raconter une histoire courte et vivante qui tient en haleine.",
         "Open with a hook: « figure-toi que » (believe it or not) or « il m'est arrivé un truc incroyable » (something incredible happened to me). "
-        "Set the scene in the imparfait (past, a scene or a habit), then switch to the présent (present tense) for the big moment: « et là, je vois… "
+        "Describe the situation in the imparfait (past, a description or a habit), then switch to the présent (present tense) for the big moment: « et là, je vois… "
         "». « Et là » (and then) tells the listener that something is coming. Close with « bref » (anyway) or « morale de l'histoire » (moral of the "
         "story).",
         "arriver histoire incroyable soudain",

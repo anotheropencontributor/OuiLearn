@@ -135,7 +135,7 @@ The groups follow the levels too. On its first page, **Small words** ticks the o
 | Si with the imparfait (hypothèse) | **If I were…** (B1) | **Sentences with si** |
 | Reported speech (discours indirect) | **Report what someone said** (B1) | **Futur or conditionnel**, **Plus-que-parfait** |
 | Conditionnel passé | **Regrets and reproaches** (B2) | **Conditionnel passé** |
-| Subjonctif after doubts and conjunctions | **Wishes, doubts, and necessity** (B2) | **Subjonctif or indicatif**, **Two moods, two meanings** |
+| Subjonctif after doubts and conjunctions | **Wishes, doubts, and necessity** (B2) | **Subjonctif or indicatif**, **When the meaning changes** |
 | Subjonctif passé | **The subjonctif passé** (B2) | **Subjonctif passé** |
 | Futur antérieur | **Say what will have happened** (B2) | **Futur antérieur** |
 | Passé simple | **Read literary tenses** (B2) | **Passé simple** |

@@ -1,5 +1,5 @@
 {
- "version": 28,
+ "version": 29,
  "lessons": [
   {
    "id": "a1-greetings",
@@ -12348,7 +12348,7 @@
    "title_fr": "Raconter son enfance",
    "goal": "Say how things used to be and what you often did.",
    "goal_fr": "Décrire comment c'était avant et ce qu'on faisait souvent.",
-   "tip": "The imparfait describes the background: habits, descriptions, and situations in the past. Take the « nous » form of the présent (present tense), drop -ons and add -ais, -ais, -ait, -ions, -iez, -aient: nous finissons → je finissais. Only « être » is irregular: j'étais. « Quand j'étais petit… » is the classic way to start.",
+   "tip": "The imparfait is for habits, descriptions, and situations in the past. Take the « nous » form of the présent (present tense), drop -ons and add -ais, -ais, -ait, -ions, -iez, -aient: nous finissons → je finissais. Only « être » is irregular: j'étais. « Quand j'étais petit… » is the classic way to start.",
    "words": [
     "lx-enfance-noun",
     "lx-enfant-noun",
@@ -12396,7 +12396,7 @@
     {
      "title": "Then and now",
      "title_fr": "Avant et maintenant",
-     "text": "« Avant » (before), « autrefois » (in the old days), and « à l'époque » (back then) set the scene; « maintenant » or « aujourd'hui » bring it back to now.",
+     "text": "« Avant » (before), « autrefois » (in the old days), and « à l'époque » (back then) take you into the past; « maintenant » or « aujourd'hui » bring it back to now.",
      "examples": [
       {
        "fr": "Avant, je fumais. Maintenant, je fais du sport.",
@@ -15132,9 +15132,9 @@
    "level": "B1",
    "title": "Tell a story",
    "title_fr": "Raconter une histoire",
-   "goal": "Set the scene, then say what happened.",
-   "goal_fr": "Planter le décor, puis raconter les faits.",
-   "tip": "The imparfait sets the scene: how things were and what was going on. The passé composé says what happened next: « je dormais quand le téléphone a sonné » (I was sleeping when the phone rang). The English past doesn't always show the difference. In 'it was midnight' or 'I was twenty', 'was' describes the scene, so French says « il était minuit », « j'avais vingt ans ». « Pendant que » usually goes with the imparfait, « tout à coup » and « soudain » with the passé composé.",
+   "goal": "Say what was going on and what happened.",
+   "goal_fr": "Dire ce qui se passait et ce qui est arrivé.",
+   "tip": "The imparfait describes how things were and what was going on. The passé composé says what happened next: « je dormais quand le téléphone a sonné » (I was sleeping when the phone rang). The English past doesn't always show the difference. In 'it was midnight' or 'I was twenty', 'was' is part of a description, so French says « il était minuit », « j'avais vingt ans ». « Pendant que » usually goes with the imparfait, « tout à coup » and « soudain » with the passé composé.",
    "words": [
     "lx-soudain-adv",
     "lx-arriver-verb",
@@ -15282,7 +15282,7 @@
       "arrivons"
      ],
      "answer": "sommes arrivés",
-     "why": "The dark is the scene, and arriving is what happened, so it's the passé composé. « Arrivions » would mean we were just arriving.",
+     "why": "The dark is a description, and arriving is what happened, so it's the passé composé. « Arrivions » would mean we were just arriving.",
      "accept": [
       "sommes arrivées"
      ]
@@ -15332,7 +15332,7 @@
      ],
      "answer": "Je marchais et je suis tombé.",
      "en": "I was walking and I fell.",
-     "why": "Walking is the scene, so the imparfait. Falling is what happened, so the passé composé. « Je tombais » would mean it was still going on, or kept happening."
+     "why": "Walking was going on, so the imparfait. Falling is what happened, so the passé composé. « Je tombais » would mean it was still going on, or kept happening."
     },
     {
      "type": "build",
@@ -15341,7 +15341,7 @@
      "extra": [
       "sonnait"
      ],
-     "why": "Being asleep is the scene, so « je dormais ». The ringing is what happened: « a sonné », not « sonnait »."
+     "why": "Being asleep was going on, so « je dormais ». The ringing is what happened: « a sonné », not « sonnait »."
     },
     {
      "type": "build",
@@ -15369,7 +15369,7 @@
       "À vingt ans, j'ai rencontré ma femme.",
       "À 20 ans, j'ai rencontré ma femme."
      ],
-     "why": "Meeting is the event (« j'ai rencontré ») and your age is the scene (« j'avais »). « À vingt ans » says the same thing."
+     "why": "Meeting is the event (« j'ai rencontré ») and your age is a description (« j'avais »). « À vingt ans » says the same thing."
     }
    ],
    "situations": [
@@ -15620,7 +15620,7 @@
    "title_fr": "Ce qui s'était déjà passé : le plus-que-parfait",
    "goal": "Say what happened before another moment in the past.",
    "goal_fr": "Employer le plus-que-parfait pour remonter encore plus loin dans le passé.",
-   "tip": "The plus-que-parfait is had done: « j'avais fini », « elle était partie ». It's made like the passé composé (past, a finished action), with avoir or être in the imparfait (past, a scene or a habit): « j'avais mangé », « nous étions arrivés ». Use it for something that happened before another past event: « quand je suis arrivé, le film avait commencé ». « Déjà » (already) often goes with it.",
+   "tip": "The plus-que-parfait is had done: « j'avais fini », « elle était partie ». It's made like the passé composé (past, a finished action), with avoir or être in the imparfait (past, a description or a habit): « j'avais mangé », « nous étions arrivés ». Use it for something that happened before another past event: « quand je suis arrivé, le film avait commencé ». « Déjà » (already) often goes with it.",
    "words": [
     "lx-deja-adv",
     "lx-oublier-verb",
@@ -16057,7 +16057,7 @@
    "title_fr": "Premiers pas avec le subjonctif",
    "goal": "Use the subjonctif (subjunctive) after il faut que, je veux que, pour que, and avant que.",
    "goal_fr": "Employer le subjonctif après il faut que, je veux que, pour que et avant que.",
-   "tip": "The subjonctif follows « que » when the first part of the sentence expresses a need, a wish, or a purpose: « il faut que tu viennes ». English often has an infinitive here ('I want you to come'), but French needs « que » and a verb: « je veux que tu viennes ». When both parts have the same subject, use the infinitive: « je veux partir », never « je veux que je parte ». To make the subjonctif, take the « ils » form of the présent (present tense), drop -ent and add -e, -es, -e, or -ent: ils partent, que je parte. With « nous » and « vous » it looks like the imparfait (past, a scene or a habit): que nous partions. A few common verbs are irregular: être (que je sois), avoir (que j'aie), aller (que j'aille), faire (que je fasse), pouvoir (que je puisse), savoir (que je sache), vouloir (que je veuille).",
+   "tip": "The subjonctif follows « que » when the first part of the sentence expresses a need, a wish, or a purpose: « il faut que tu viennes ». English often has an infinitive here ('I want you to come'), but French needs « que » and a verb: « je veux que tu viennes ». When both parts have the same subject, use the infinitive: « je veux partir », never « je veux que je parte ». To make the subjonctif, take the « ils » form of the présent (present tense), drop -ent and add -e, -es, -e, or -ent: ils partent, que je parte. With « nous » and « vous » it looks like the imparfait (past, a description or a habit): que nous partions. A few common verbs are irregular: être (que je sois), avoir (que j'aie), aller (que j'aille), faire (que je fasse), pouvoir (que je puisse), savoir (que je sache), vouloir (que je veuille).",
    "words": [
     "il-faut-que",
     "lx-vouloir-verb",
@@ -16788,7 +16788,7 @@
    "title_fr": "Donner des conseils",
    "goal": "Suggest what someone should do.",
    "goal_fr": "Suggérer à quelqu'un ce qu'il pourrait faire.",
-   "tip": "« Tu dois » means you must. To give advice, soften it with the conditionnel (would do): « tu devrais » (you should), « vous pourriez » (you could), « à ta place, je… » (if I were you, I'd…). Its endings are those of the imparfait (past, a scene or a habit) added to the future stem: je devrais, tu pourrais, il faudrait. « Il faudrait que » is followed by the subjonctif (subjunctive).",
+   "tip": "« Tu dois » means you must. To give advice, soften it with the conditionnel (would do): « tu devrais » (you should), « vous pourriez » (you could), « à ta place, je… » (if I were you, I'd…). Its endings are those of the imparfait (past, a description or a habit) added to the future stem: je devrais, tu pourrais, il faudrait. « Il faudrait que » is followed by the subjonctif (subjunctive).",
    "words": [
     "lx-conseil-noun",
     "lx-devoir-verb",
@@ -17455,7 +17455,7 @@
       "Pouviez"
      ],
      "answer": "Pourriez",
-     "why": "The conditionnel « pourriez-vous » is the polite way to ask. « Pourrais » goes with « je » or « tu », and « pouviez » is the imparfait (past, a scene or a habit).",
+     "why": "The conditionnel « pourriez-vous » is the polite way to ask. « Pourrais » goes with « je » or « tu », and « pouviez » is the imparfait (past, a description or a habit).",
      "accept": [
       "Pouvez"
      ]
@@ -23812,7 +23812,7 @@
     {
      "title": "Softening requests",
      "title_fr": "Adoucir une demande",
-     "text": "The conditionnel and the imparfait (past, a scene or a habit) make a request gentle: « est-ce que ce serait possible de… ? », « ça t'ennuierait de… ? » (would you mind…?), and « je me demandais si… » (I was wondering if…).",
+     "text": "The conditionnel and the imparfait (past, a description or a habit) make a request gentle: « est-ce que ce serait possible de… ? », « ça t'ennuierait de… ? » (would you mind…?), and « je me demandais si… » (I was wondering if…).",
      "examples": [
       {
        "fr": "Je me demandais si tu pouvais m'aider.",
@@ -24754,7 +24754,7 @@
    "title_fr": "Raconter une anecdote",
    "goal": "Tell a short, lively story that keeps people listening.",
    "goal_fr": "Raconter une histoire courte et vivante qui tient en haleine.",
-   "tip": "Open with a hook: « figure-toi que » (believe it or not) or « il m'est arrivé un truc incroyable » (something incredible happened to me). Set the scene in the imparfait (past, a scene or a habit), then switch to the présent (present tense) for the big moment: « et là, je vois… ». « Et là » (and then) tells the listener that something is coming. Close with « bref » (anyway) or « morale de l'histoire » (moral of the story).",
+   "tip": "Open with a hook: « figure-toi que » (believe it or not) or « il m'est arrivé un truc incroyable » (something incredible happened to me). Describe the situation in the imparfait (past, a description or a habit), then switch to the présent (present tense) for the big moment: « et là, je vois… ». « Et là » (and then) tells the listener that something is coming. Close with « bref » (anyway) or « morale de l'histoire » (moral of the story).",
    "words": [
     "lx-arriver-verb",
     "lx-histoire-noun",
@@ -37507,7 +37507,7 @@
    "title_fr": "Le style indirect libre",
    "goal": "Hear a character's thoughts inside the narration, and read the tenses historians and novelists play with.",
    "goal_fr": "Entendre les pensées d'un personnage dans le récit et lire les temps dont jouent historiens et romanciers.",
-   "tip": "Novels often give a character's thoughts with no « il pensa que » and no quotation marks: « Elle relut la lettre. Qu'allait-elle répondre ? » The narrator still says « elle », but the question is hers. This is « le style indirect libre ». The tenses move back as in reported speech: the imparfait (past, a scene or a habit) for what she thinks now, the conditionnel (would do) for what comes later. Look for questions, exclamations, and spoken words such as « décidément » in the middle of the story. If you miss them, you may take a character's opinion for the author's.",
+   "tip": "Novels often give a character's thoughts with no « il pensa que » and no quotation marks: « Elle relut la lettre. Qu'allait-elle répondre ? » The narrator still says « elle », but the question is hers. This is « le style indirect libre ». The tenses move back as in reported speech: the imparfait (past, a description or a habit) for what she thinks now, the conditionnel (would do) for what comes later. Look for questions, exclamations, and spoken words such as « décidément » in the middle of the story. If you miss them, you may take a character's opinion for the author's.",
    "words": [
     "lx-recit-noun",
     "lx-personnage-noun",
@@ -37881,7 +37881,7 @@
       "étoient"
      ],
      "answer": "étoit",
-     "why": "In the imparfait (past, a scene or a habit), the ending -ait was written -oit: il étoit. « Étoient » is the old form of « étaient ».",
+     "why": "In the imparfait (past, a description or a habit), the ending -ait was written -oit: il étoit. « Étoient » is the old form of « étaient ».",
      "accept": [
       "estoit"
      ]

@@ -2065,7 +2065,7 @@ B1 = [
         "tu viennes ». English often has an infinitive here ('I want you to come'), but French needs « que » and a verb: « je veux "
         "que tu viennes ». When both parts have the same subject, use the infinitive: « je veux partir », never « je veux que je "
         "parte ». To make the subjonctif, take the « ils » form of the présent (present tense), drop -ent and add -e, -es, -e, or -ent: ils "
-        "partent, que je parte. With « nous » and « vous » it looks like the imparfait (past, a scene or a habit): que nous partions. A few common verbs are "
+        "partent, que je parte. With « nous » and « vous » it looks like the imparfait (past, a description or a habit): que nous partions. A few common verbs are "
         "irregular: être (que je sois), avoir (que j'aie), aller (que j'aille), faire (que je fasse), pouvoir (que je puisse), "
         "savoir (que je sache), vouloir (que je veuille).",
         "#il-faut-que vouloir #afin-de #avant-de-infinitif falloir",
@@ -2212,7 +2212,7 @@ B1 = [
         "Say what happened before another moment in the past.",
         "Employer le plus-que-parfait pour remonter encore plus loin dans le passé.",
         "The plus-que-parfait is had done: « j'avais fini », « elle était partie ». It's made like the passé composé (past, a finished action), with "
-        "avoir or être in the imparfait (past, a scene or a habit): « j'avais mangé », « nous étions arrivés ». Use it for something that happened "
+        "avoir or être in the imparfait (past, a description or a habit): « j'avais mangé », « nous étions arrivés ». Use it for something that happened "
         "before another past event: « quand je suis arrivé, le film avait commencé ». « Déjà » (already) often goes with it.",
         "déjà oublier partir commencer finir",
         [

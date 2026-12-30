@@ -516,7 +516,7 @@
     <!-- Tense names stay in French in every language. An English interface adds these short hints. -->
     <string name="tense_present_hint" translatable="false">present</string>
     <string name="tense_passe_compose_hint" translatable="false">past, a finished action</string>
-    <string name="tense_imparfait_hint" translatable="false">past, a scene or a habit</string>
+    <string name="tense_imparfait_hint" translatable="false">past, a description or a habit</string>
     <string name="tense_futur_proche_hint" translatable="false">near future</string>
     <string name="tense_plus_que_parfait_hint" translatable="false">had done</string>
     <string name="tense_futur_simple_hint" translatable="false">future</string>
@@ -1781,7 +1781,7 @@
     <string name="which_tense_conditionnel_passe">Conditionnel passé</string>
     <string name="which_tense_subjonctif_indicatif">Subjonctif or indicatif</string>
     <string name="which_tense_subjonctif_infinitif">Subjonctif or infinitif</string>
-    <string name="which_tense_subjonctif_sens">Two moods, two meanings</string>
+    <string name="which_tense_subjonctif_sens">When the meaning changes</string>
     <string name="which_tense_subjonctif_passe">Subjonctif passé</string>
     <string name="which_tense_kind_past">Past</string>
     <string name="which_tense_kind_future">Future</string>
@@ -1792,12 +1792,8 @@
     <string name="which_tense_infinitif">infinitif</string>
     <string name="which_tense_infinitif_passe">infinitif passé</string>
     <string name="which_tense_answer_choose">Choose the tense</string>
-    <string name="which_tense_answer_choose_help">From two, three, or four forms of the verb</string>
-    <string name="which_tense_answer_then_help">Choose at first, and type the verb once you do well in its group. Questions about meaning are always a choice.</string>
-    <string name="which_tense_answer_typing_help">Type the verb in the tense that fits. Questions about meaning are always a choice.</string>
+    <string name="which_tense_answer_then_help">You type the verb once you do well in its group</string>
     <string name="which_tense_round">About 10 questions</string>
-    <string name="which_tense_round_help">A few short stories, each told to its end, with your score after them</string>
-    <string name="which_tense_endless_help">One story after another, until you stop</string>
     <string name="which_tense_question">Which tense fits the story?</string>
     <string name="which_tense_meaning">These are all good French. Which one says this?</string>
     <string name="which_tense_wrong_form">The right tense, but not its form</string>
@@ -1808,19 +1804,19 @@
     <string name="which_tense_how">How to choose</string>
     <string name="which_tense_practise">Practise this group</string>
     <string name="which_tense_link">Which tense? %1$s</string>
-    <string name="which_tense_line">Imparfait or passé composé, si, subjonctif, in short stories</string>
+    <string name="which_tense_line">Imparfait or passé composé, si, subjonctif</string>
     <string name="compare_tenses_title">Compare the tenses</string>
-    <string name="compare_tenses_line">One story, and what each tense says in it</string>
+    <string name="compare_tenses_line">je prends, je prenais…</string>
     <string name="compare_tenses_first">first</string>
     <string name="compare_tenses_then">then</string>
     <string name="compare_tenses_now">now</string>
     <string name="compare_tenses_si">Si and the conditionnel</string>
     <string name="compare_tenses_moods">Indicatif, subjonctif, or infinitif</string>
     <string name="compare_tenses_words">Often with: %1$s</string>
-    <string name="compare_tenses_timeline">From before the story to after it</string>
+    <string name="compare_tenses_timeline">Timeline of the story</string>
     <string name="compare_tenses_practise">Practise: Which tense?</string>
     <string name="info_which_tense_title">Which tense?</string>
-    <string name="info_which_tense_body">Short stories with their verbs left out. For each verb, you find the tense that fits: imparfait or passé composé, futur proche or futur simple, what goes after si, subjonctif or indicatif, and more. The groups that matter most at your level are ticked until you choose others. Conditionnel passé and subjonctif passé wait until you tick them.\n\nWhere two tenses are right, both count, and the answer says how the meaning changes. It also names the words of the story that point to a tense, such as « depuis ». Up to A2 you choose the form from a list. At B1 and B2 you type it once you do well in a group, and from C1 you type it from the start. **Change** has every choice.\n\nWhat you miss often comes up more often, and nothing here changes your reviews. Every 20 right answers on the first try earn a star.</string>
+    <string name="info_which_tense_body">Short stories with their verbs left out. For each verb, you find the tense that fits: imparfait or passé composé, futur proche or futur simple, what goes after si, subjonctif or indicatif, and more. The groups that matter most at your level are ticked until you choose others. Conditionnel passé and subjonctif passé wait until you tick them.\n\nWhere two tenses are right, both count, and the answer says how the meaning changes. It also names the words of the story that point to a tense, such as « depuis ». Up to A2 you choose the form from a list. At B1 and B2 you type it once you do well in a group, and from C1 you type it from the start. Questions about meaning are always a choice. **Change** has every choice.\n\nWhat you miss often comes up more often, and nothing here changes your reviews. Every 20 right answers on the first try earn a star.</string>
     <string name="info_compare_tenses_body">One short story with a tense for each moment in it, set out on a line of time, then the tenses after si and the moods. Open a tense to see what it says, the words it often goes with, and your notes on it.\n\nThe tenses keep their French names, as in French courses.</string>
     <string name="places_how_many">How many questions</string>
     <string name="places_round">A round of 10</string>
@@ -1914,7 +1910,6 @@
     <string name="practice_gender_examples">le musée, la plage…</string>
     <string name="practice_small_words_examples">j’y vais, du pain…</string>
     <string name="practice_which_tense_examples">il pleuvait, il a plu…</string>
-    <string name="practice_compare_tenses_line">On one line of time</string>
     <string name="practice_conjugation_examples">je vais, nous irons…</string>
     <string name="practice_mistakes_examples">visiter, librairie…</string>
     <string name="practice_expressions_examples">avoir faim, tant pis…</string>

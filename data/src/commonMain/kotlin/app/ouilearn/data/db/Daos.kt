@@ -517,22 +517,22 @@ interface CardDao {
     suspend fun untriagedWords(below: String, decks: List<String>, topics: List<String>, regions: List<String>): List<EasyWord>
 
     /**
-     * Easier words not sorted yet, the likeliest gaps first: the level just below, starting with its
-     * rarest words. Someone who knows those knows « bonjour » too. As among new cards, a level's words of
-     * the other region come after the learner's own [region]'s and the shared ones.
+     * The words of an easier [level], the rarest first, for [app.ouilearn.data.untriaged]. Those the learner has
+     * sorted or started are there too: they hold the places of the others.
      */
     @Query(
         """
-        SELECT e.id FROM entries e
-        WHERE e.level < :below AND e.deck IN (:decks) AND e.region IN (:regions)
+        SELECT e.id AS id, e.region NOT IN ('All', :region) AS elsewhere, e.deck = 'core' AS phrase,
+            (SELECT MIN(t.topic) FROM entry_topics t WHERE t.entryId = e.id) AS topic,
+            NOT EXISTS (SELECT 1 FROM cards c WHERE c.entryId = e.id AND (c.state != 'New' OR c.flag != 'None' OR c.priority != 0)) AS untouched
+        FROM entries e
+        WHERE e.level = :level AND e.deck IN (:decks) AND e.region IN (:regions)
             AND (e.deck != 'topics' OR EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic IN (:topics)))
-            AND NOT EXISTS (SELECT 1 FROM cards c WHERE c.entryId = e.id AND (c.state != 'New' OR c.flag != 'None' OR c.priority != 0))
             AND NOT ($UNLISTED)
-        ORDER BY e.level DESC, e.region NOT IN ('All', :region), e.deck = 'core', COALESCE(e.rank, 999999) DESC, e.id
-        LIMIT :limit
+        ORDER BY COALESCE(e.rank, 999999) DESC, e.id
         """
     )
-    suspend fun untriaged(below: String, decks: List<String>, topics: List<String>, regions: List<String>, region: String, limit: Int): List<String>
+    suspend fun easierWords(level: String, decks: List<String>, topics: List<String>, regions: List<String>, region: String): List<EasierWord>
 
     @Query(
         """

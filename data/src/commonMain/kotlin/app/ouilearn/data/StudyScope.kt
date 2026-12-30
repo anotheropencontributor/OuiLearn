@@ -11,6 +11,7 @@
 
 package app.ouilearn.data
 
+import app.ouilearn.core.deck.Level
 import app.ouilearn.data.db.AMONG_HAND_WRITTEN
 import app.ouilearn.data.db.AMONG_LEVELS
 import app.ouilearn.data.db.AMONG_MET
@@ -164,8 +165,19 @@ suspend fun CardDao.practice(scope: StudyScope, topic: String, limit: Int): List
 suspend fun CardDao.practiceKnown(scope: StudyScope, direction: Direction, justSince: Long, dayStart: Long, until: Long, limit: Int): List<CardEntity> =
     practiceKnown(direction.name, scope.directions, scope.regions, scope.includeMastered, justSince, dayStart, until, limit)
 
-suspend fun CardDao.untriaged(scope: StudyScope, limit: Int): List<String> =
-    untriaged(scope.startLevel, scope.decks, scope.topics, scope.regions, scope.region, limit)
+/**
+ * Easier words not sorted yet, the likeliest gaps first: the level just below, starting with its
+ * rarest words ([Triage.inTurn]). Someone who knows those knows « bonjour » too.
+ */
+suspend fun CardDao.untriaged(scope: StudyScope, limit: Int): List<String> {
+    val found = mutableListOf<String>()
+    for (level in Level.entries.map { it.name }.filter { it < scope.startLevel }.sortedDescending()) {
+        if (found.size >= limit) break
+        val words = easierWords(level, scope.decks, scope.topics, scope.regions, scope.region)
+        Triage.inTurn(words).filter { it.untouched }.mapTo(found) { it.id }
+    }
+    return found.take(limit)
+}
 
 suspend fun CardDao.untriagedWords(scope: StudyScope): List<EasyWord> =
     untriagedWords(scope.startLevel, scope.decks, scope.topics, scope.regions)

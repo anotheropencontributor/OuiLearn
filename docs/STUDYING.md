@@ -239,7 +239,7 @@ The yes is kept as the break it was given for (`newWordsBack`, key `new_words_ba
 
 ## Sorting easier words
 
-`TriageScreen` pulls entries below the learner's level, 50 at a time. They are words that have never been touched: no reviews, no flag, and no priority. The level just below comes first, starting with its rarest words, since those are the likeliest gaps (`CardDao.untriaged`). In each level, the other region's words come last. Each answer maps to an existing action: **Learn it** gives the card a priority (`ASKED`), **Not sure** marks it shaky, **I know it** marks it mastered, and **Don't show again** marks it ignored.
+`TriageScreen` pulls entries below the learner's level, 50 at a time. They are words that have never been touched: no reviews, no flag, and no priority. The level just below comes first, starting with its rarest words, since those are the likeliest gaps (`CardDao.untriaged`). The words of each topic are shared out over the whole level (`Triage.inTurn`), so nationalities or ordinals don't come in a row. A sorted word keeps its place in that count, so the order of the others stays the same. In each level, the other region's words come last. The easier words mixed into a session come in the same order. Each answer maps to an existing action: **Learn it** gives the card a priority (`ASKED`), **Not sure** marks it shaky, **I know it** marks it mastered, and **Don't show again** marks it ignored.
 
 Words are read aloud when shown, unless autoplay is off. The last 50 choices are kept in `TriageHistory`, a small preferences file, so Undo still works after the screen is closed and reopened. Undo puts the cards back to new and skips a word that has been studied since. The screen also offers the mix-into-new-cards switch.
 

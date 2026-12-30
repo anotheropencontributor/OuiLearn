@@ -138,6 +138,12 @@ data class WordCounts(val learning: Int, val known: Int, val unsure: Int, val ow
 /** An easier word in the list the learner picks from. */
 data class EasyWord(val id: String, val term: String, val gloss: String, val level: String)
 
+/**
+ * A word of an easier level, for the order they are sorted in. [elsewhere] is true for a word of the region the
+ * learner doesn't study first, and [phrase] for a card of the core deck.
+ */
+data class EasierWord(val id: String, val elsewhere: Boolean, val phrase: Boolean, val topic: String?, val untouched: Boolean)
+
 /** An entry's id and its full json, for work that reads one field of every entry. */
 data class EntryJson(val id: String, val json: String)
 

@@ -14,6 +14,7 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - About 600 words changed level, most of them to an easier one. Everyday ones, such as « obligatoire » and « grignoter », come earlier, and classroom words, such as « conjugaison » and « consigne », come when a French course uses them. Words you've started keep their progress.
 - « Salut » and other words with a common partner, such as « bonjour » and « au revoir », come within days. They could wait for weeks.
 - Words you asked for or put in a list come before easier words, so a class list is learned sooner.
+- **Easier words** mixes its topics, also in the words that join your new cards. Nationalities used to come almost in a row at the start.
 
 ### Words and expressions
 

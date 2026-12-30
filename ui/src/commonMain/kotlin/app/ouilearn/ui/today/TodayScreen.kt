@@ -665,8 +665,8 @@ private fun TodayQuestion(vm: TodayViewModel, settings: Settings?, offer: Offer?
     val fewerNew by vm.fewerNew.collectAsStateWithLifecycle()
     val finished by vm.finished.collectAsStateWithLifecycle()
     val asks = when {
-        // A question would otherwise flash up before the page that takes its place.
-        finished == null -> null
+        // A question would otherwise flash up before the page that takes its place. An offer is there already, and may be answered by then.
+        finished == null -> Asked.Offer.takeIf { offer != null }
         !finished.isNullOrEmpty() -> Asked.Level
         offer != null -> Asked.Offer
         offersPlan -> Asked.Plan

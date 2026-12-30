@@ -44,6 +44,10 @@ class UpdateReminder(private val prefs: KeyValueStore, private val version: Stri
         return since.monthsUntil(today).takeIf { it >= 1 }
     }
 
+    /** Whether it has been [due] for a month already, for a learner who never studies cards and would otherwise not see it. */
+    fun isLate(today: LocalDate = LocalDate.fromEpochDays(todayEpochDay())): Boolean =
+        (day(KEY_SAID) ?: day(KEY_SINCE))?.let { it.monthsUntil(today) >= 2 } == true
+
     /** To call once the learner sees it, whatever they then press. */
     fun said(today: LocalDate = LocalDate.fromEpochDays(todayEpochDay())) = prefs.edit { putString(KEY_SAID, today.toString()) }
 

@@ -141,7 +141,7 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - The routine step for situations is now called **What would you say?**, like the practice it asks for, and opens it. It used to open the list of situations.
 - While a routine has no steps, its days are rest days, so your routine streak carries on. They used to count as missed.
 - **Edit** on the practice tiles ends when you go to another page. The changes you made stay.
-- If you installed OuiLearn from a downloaded file instead of a store, **Today** says once a month how long it hasn't been updated, with a link to the latest version. OuiLearn doesn't connect to the internet, so it can't look for one itself. You can turn this off with **Monthly update reminder**, under **Settings > General**.
+- If you installed OuiLearn from a downloaded file instead of a store, **Today** says once a month how long ago it was last updated, with a link to the latest version. OuiLearn doesn't connect to the internet, so it can't look for one itself. You can turn this off with **Monthly update reminder**, under **Settings > General**.
 - On Android, Obtainium can keep OuiLearn up to date if you don't use a store. It is a free app that gets each new version from GitHub, and the install guide says how to set it up.
 - The guide for teachers opens with what to do in ten minutes, and lists the lessons that go with each group of **Small words** and **Which tense?**
 

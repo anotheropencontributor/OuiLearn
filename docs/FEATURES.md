@@ -1163,13 +1163,13 @@ The screens use the `Speaker` interface. The app's `AndroidSpeaker` is Android t
 
 Code: `UpdateReminder.kt` in `data`, `UpdateReminderDialog.kt` in `ui/today`.
 
-A copy that no store updates says on Today, once a month, how long it hasn't been updated, with a button to the latest release on GitHub. The app doesn't connect to the internet, so it can't say that there is a newer version. The button opens the browser.
+A copy that no store updates says on Today, once a month, how long ago it was last updated, with a button to the latest release on GitHub. The app doesn't connect to the internet, so it can't say that there is a newer version. The button opens the browser.
 
 - `InstalledFrom.updatedByHand` says which copies those are: the APK, the `.msi`, both portable versions, the `.dmg`, the Flatpak, the `.deb`, and the `.rpm`. Copies from Google Play, F-Droid, and the Microsoft Store have neither the reminder nor its switch.
 - On Android, a copy counts as the APK only if Android's own installer opened the file. Another store, an updater such as Obtainium, a move from an old phone, and a copy installed from a computer leave it unknown, and then nothing shows.
 - The months count from the day this version was first opened on the device, since a reproducible build has no date in it. An update starts the count again.
 - A clock set before 2.3.0 existed is ignored. If the day noted is still to come, the count starts again.
-- It comes after everything else Today asks, and only once the learner has studied a card that day or has none to study (`TodayViewModel.lookForUpdateReminder`). It counts as said as soon as it opens.
+- It comes after everything else Today asks, and only once the learner has studied a card that day or has none to study (`TodayViewModel.lookForUpdateReminder`). A month late, it no longer waits for a card (`UpdateReminder.isLate`). It counts as said as soon as it opens.
 - The portable versions have a line about the `data` folder, which has to be copied for an update to keep progress.
 - **Monthly update reminder**, in Settings under **General**, turns it off (`Settings.updateReminder`, key `update_reminder`).
 

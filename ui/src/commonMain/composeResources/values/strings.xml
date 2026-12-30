@@ -1084,7 +1084,7 @@
     <string name="settings_reminder_routine">A notification, sent only while something is left of your routine, or your goal isn’t met and cards are waiting</string>
     <string name="settings_reminder_time">Reminder time</string>
     <string name="settings_update_reminder">Monthly update reminder</string>
-    <string name="settings_update_reminder_help">Once a month, Today says how long OuiLearn hasn’t been updated, with a link to the latest version. OuiLearn doesn’t connect to the internet, so it can’t look for one itself.</string>
+    <string name="settings_update_reminder_help">Once a month, Today says how long ago OuiLearn was last updated, with a link to the latest version. OuiLearn doesn’t connect to the internet, so it can’t look for one itself.</string>
     <string name="settings_data">Backups and data</string>
     <string name="settings_about">Help and about</string>
     <string name="settings_general">General</string>

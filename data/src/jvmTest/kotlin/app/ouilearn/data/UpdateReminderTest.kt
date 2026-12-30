@@ -14,7 +14,9 @@ package app.ouilearn.data
 import java.io.File
 import kotlinx.datetime.LocalDate
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** When Today says how long the app hasn't been updated, and what a wrong clock does to it. */
@@ -40,6 +42,17 @@ class UpdateReminderTest {
         assertEquals(2, due("2027-03-20"))
         say("2027-03-20")
         assertEquals("after a long time away", 14, due("2028-03-30"))
+    }
+
+    @Test
+    fun itIsLateAMonthAfterItWasDue() {
+        fun late(day: String) = reminder().isLate(LocalDate.parse(day))
+        assertNull(due("2027-01-15"))
+        assertFalse(late("2027-03-14"))
+        assertTrue(late("2027-03-15"))
+        say("2027-03-15")
+        assertFalse(late("2027-05-14"))
+        assertTrue(late("2027-05-15"))
     }
 
     @Test

@@ -23,15 +23,21 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.runDesktopComposeUiTest
+import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.srs.Rating
 import app.ouilearn.data.Settings
 import app.ouilearn.ui.platform.nowMillis
+import app.ouilearn.ui.today.TodayViewModel
 import java.time.LocalDate
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.withTimeoutOrNull
 
 /** The monthly word on Today that this copy hasn't been updated, and its switch in Settings, in the whole app. */
 @OptIn(ExperimentalTestApi::class)
@@ -44,13 +50,13 @@ class UpdateReminderTest {
         }
     }
 
-    /** A copy from [mark] whose version was first opened three months ago, with one card [studied] today. */
-    private fun withCopy(mark: String?, studied: Boolean = true, change: (Settings) -> Settings = { it }, test: (DesktopApp) -> Unit) {
+    /** A copy from [mark] whose version was first opened on the day [since], with one card [studied] today. */
+    private fun withCopy(mark: String?, studied: Boolean = true, since: kotlinx.datetime.LocalDate = kotlinx.datetime.LocalDate(2027, 1, 15), change: (Settings) -> Settings = { it }, test: (DesktopApp) -> Unit) {
         val before = System.getProperty(PROPERTY)
         if (mark == null) System.clearProperty(PROPERTY) else System.setProperty(PROPERTY, mark)
         try {
             withDesktopApp({ change(pastSetup(it)) }, day = LocalDate.of(2027, 4, 20)) { app ->
-                app.container.updateReminder.due(kotlinx.datetime.LocalDate(2027, 1, 15))
+                app.container.updateReminder.due(since)
                 if (studied) app.study()
                 test(app)
             }
@@ -116,7 +122,7 @@ class UpdateReminderTest {
     }
 
     @Test
-    fun itWaitsForTheFirstCardOfTheDay() = withCopy("deb", studied = false) { app ->
+    fun itWaitsForTheFirstCardOfTheDay() = withCopy("deb", studied = false, since = LAST_MONTH) { app ->
         show(app) {
             staysAway()
             app.study()
@@ -126,10 +132,32 @@ class UpdateReminderTest {
         }
     }
 
+    /** On a slow device Today still holds the numbers from before the session as it comes back. */
+    @Test
+    fun itComesRightAfterASession() = withCopy("deb", studied = false, since = LAST_MONTH) { app ->
+        val vm = TodayViewModel(app.container)
+        try {
+            runBlocking { withTimeout(30_000) { vm.study.first { it != null && !it.loading } } }
+            // Longer than those numbers are kept up to date behind another page.
+            Thread.sleep(6_000)
+            app.study()
+            vm.lookForUpdateReminder()
+            assertEquals(1, runBlocking { withTimeoutOrNull(10_000) { vm.notUpdated.first { it != null } } })
+        } finally {
+            vm.viewModelScope.cancel()
+        }
+    }
+
+    /** Someone who only reads or does lessons always has cards left. */
+    @Test
+    fun aMonthLateItNoLongerWaitsForACard() = withCopy("deb", studied = false, since = kotlinx.datetime.LocalDate(2027, 2, 20)) { app ->
+        show(app) { waitFor(title) }
+    }
+
     @Test
     fun itCanBeTurnedOffInSettings() {
         withCopy("dmg", change = { it.copy(updateReminder = false) }) { app -> show(app) { staysAway() } }
-        withCopy("dmg", studied = false) { app ->
+        withCopy("dmg", studied = false, since = LAST_MONTH) { app ->
             show(app) {
                 click("Settings")
                 click("General")
@@ -167,5 +195,8 @@ class UpdateReminderTest {
 
     private companion object {
         const val PROPERTY = "ouilearn.package"
+
+        /** Due, but not so late that it no longer waits for a card. */
+        val LAST_MONTH = kotlinx.datetime.LocalDate(2027, 3, 1)
     }
 }

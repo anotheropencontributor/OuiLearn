@@ -343,7 +343,7 @@
     </plurals>
     <string name="fewer_new_yes">Passer à %1$d</string>
     <string name="fewer_new_no">Garder %1$d</string>
-    <string name="update_reminder_title">Vérifier la version\u00a0?</string>
+    <string name="update_reminder_title">Chercher une mise à jour\u00a0?</string>
     <plurals name="update_reminder_body">
         <item quantity="one">OuiLearn n’a pas été mis à jour sur cet appareil depuis %1$d mois. L’application ne se connecte pas à Internet et ne peut donc pas savoir s’il existe une version plus récente. Vous pouvez vérifier sur GitHub.</item>
         <item quantity="many">OuiLearn n’a pas été mis à jour sur cet appareil depuis %1$d mois. L’application ne se connecte pas à Internet et ne peut donc pas savoir s’il existe une version plus récente. Vous pouvez vérifier sur GitHub.</item>

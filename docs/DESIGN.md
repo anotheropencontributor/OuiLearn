@@ -489,9 +489,9 @@ A copy from Google Play or the Microsoft Store can be rated there, and a learner
 
 ### The reminder to look for an update
 
-A store updates its own copies. Someone who downloaded the file from GitHub hears of a new version only if they go and look, and the app can't look for them, since it doesn't connect to the internet. So once a month it says how long it hasn't been updated and where the latest version is. It doesn't say that there is a newer one, because it can't know.
+A store updates its own copies. Someone who downloaded the file from GitHub hears of a new version only if they go and look, and the app can't look for them, since it doesn't connect to the internet. So once a month it says how long ago it was last updated and where the latest version is. It doesn't say that there is a newer one, because it can't know.
 
-It waits until the learner has studied something that day, and it gives way to anything else Today asks. Closing it is enough for a month, and a switch in Settings turns it off for good. Where the system doesn't say clearly how the app was installed, nothing shows. A missing reminder costs little, while one in a copy from a store would send people to a file that they don't need and that may not install over theirs.
+It waits until the learner has studied a card that day, and it gives way to anything else Today asks. Someone who only reads or does lessons would then never see it, so after a month of waiting it shows without a card. Closing it is enough for a month, and a switch in Settings turns it off for good. Where the system doesn't say clearly how the app was installed, nothing shows. A missing reminder costs little, while one in a copy from a store would send people to a file that they don't need and that may not install over theirs.
 
 ### Answer checking
 

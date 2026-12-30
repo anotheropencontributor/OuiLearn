@@ -12,13 +12,17 @@
 package app.ouilearn.desktop
 
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
@@ -36,15 +40,20 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import androidx.compose.ui.window.DialogProperties
 import androidx.navigationevent.DirectNavigationEventInput
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
+import app.ouilearn.data.Settings
+import app.ouilearn.ui.platform.clearWindowDialog
+import app.ouilearn.ui.theme.OuiLearnTheme
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlinx.coroutines.runBlocking
 
 /** What opens over a page on a computer is a window: the page stays around it, and it closes in every way a window does. */
-@OptIn(ExperimentalTestApi::class)
+@OptIn(ExperimentalTestApi::class, ExperimentalComposeUiApi::class)
 class WindowsTest {
     private val back = DirectNavigationEventInput()
 
@@ -160,6 +169,45 @@ class WindowsTest {
         type("")
         clickOutside()
         waitFor { !isOpen() }
+    }
+
+    /** Its page reads what it shows first, and until then the window would be a bar with a title. */
+    @Test
+    fun aWindowIsOutOfSightUntilItsPageHasSomethingToShow() = app { _ ->
+        click("Settings")
+        click("Routine")
+        waitFor { shows("Add a step") }
+        mainClock.autoAdvance = false
+        onAllNodes(hasText("Add a step") and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+        val before = onAllNodes(isRoot()).onFirst().captureToImage().toPixelMap()
+        var seen = 0
+        repeat(40) {
+            mainClock.advanceTimeByFrame()
+            waitForIdle()
+            if (!isOpen()) return@repeat
+            val over = captureToImage().toPixelMap()
+            if (over[4, 4] == before[4, 4]) return@repeat
+            seen++
+            assertTrue(shows("Any lessons"), "frame $it")
+        }
+        assertTrue(seen > 0)
+        mainClock.autoAdvance = true
+        val names = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.PaneTitle) and hasAnyAncestor(isDialog())).fetchSemanticsNodes()
+        assertTrue(names.any { it.config[SemanticsProperties.PaneTitle] == "Add a step" })
+    }
+
+    /** Compose moves its dialogs on a computer whatever the app is told. */
+    @Test
+    fun dialogsKeepStillWithoutAnimations() {
+        assertFalse(clearWindowDialog().animateTransition)
+        for (animations in listOf(false, true)) {
+            var moves = !animations
+            runDesktopComposeUiTest {
+                setContent { OuiLearnTheme(Settings(animations = animations)) { moves = DialogProperties().animateTransition } }
+                waitForIdle()
+                assertEquals(animations, moves)
+            }
+        }
     }
 
     private fun goals(app: DesktopApp) = runBlocking { app.container.settings.current() }.routine.goals.size

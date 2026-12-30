@@ -59,6 +59,9 @@ internal class PageWindow(private val fade: WindowFade, val size: WindowSize, va
     /** What the page says about itself, while it does. */
     var step by mutableStateOf<WindowStep?>(null)
 
+    /** What the bar of the page says, for a screen reader to name the window by. */
+    var title by mutableStateOf<String?>(null)
+
     /** Fades out, and then leaves by [then]. */
     fun close(then: () -> Unit = step?.leave ?: onClose) = fade.close(then)
 }
@@ -90,7 +93,7 @@ internal fun PageInWindow(size: WindowSize, onClose: () -> Unit, page: @Composab
     BackHandler { window.close() }
     WindowFrame(
         fade,
-        title = null,
+        title = window.title,
         window.step?.size ?: size,
         MaterialTheme.colorScheme.background,
         onClose = { window.close() },
@@ -129,6 +132,8 @@ private val PAGE_MARGIN = Spacing.l
 @Composable
 internal fun PageWindowBar(window: PageWindow, title: String, onBack: () -> Unit) {
     val inner = window.step?.inner == true
+    val named = title.isNotEmpty()
+    SideEffect { window.title = title.takeIf { named } }
     WindowBar(
         heading = {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
@@ -137,7 +142,7 @@ internal fun PageWindowBar(window: PageWindow, title: String, onBack: () -> Unit
                     // The arrow, and not its button's edge, stands in line with the page.
                     Tip(back) { IconButton(onClick = onBack, Modifier.offset(x = -Spacing.m)) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = back) } }
                 }
-                Text(title, if (inner) Modifier.offset(x = -Spacing.m).semantics { heading() } else Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
+                if (named) Text(title, if (inner) Modifier.offset(x = -Spacing.m).semantics { heading() } else Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
             }
         },
         margin = SHEET_MARGIN,

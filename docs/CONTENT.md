@@ -166,7 +166,7 @@ Meanings:
 | What Canadians say | *US* covers Canada too. Canada is named where it says something else, or what the UK says | "washroom (Canada)", "bill (UK, Canada), check (US)" |
 | A regional word that means something else, or nothing, to other learners | A short note in words everyone knows, inside the last (UK) or (US), or beside the one word that needs it. Two brackets never follow each other, and a French form with a meaning of its own is a separate meaning | "set square (UK), triangle (US, geometry tool)", "tit (UK, bird), chickadee (US)" |
 | Who or what the verb acts on | In brackets, unless the words left would mean something else | "to get on (someone's) nerves", but "to stand someone up" |
-| A question or an exclamation | Each wording has its own mark, also before a comma | "how's things?, all good?" |
+| A question or an exclamation | Each wording has its own mark, also before a comma. Screens show a slash for that comma (`Punctuation.english`) | "how's things?, all good?" |
 
 A proverb and a wording with a comma of its own stay whole, each a meaning. A card of `frequency.json` has at most four meanings, so two of a verb's French forms sometimes share one: "(charger de) to put in charge of, (se charger de) to take care of".
 

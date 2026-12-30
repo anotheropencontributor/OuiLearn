@@ -4,14 +4,14 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 ## 2.3.0 (versionCode 33)
 
-This version adds more than 400 cards and brings new cards in an order put together for each level. A new trainer practises small words such as « en », « y », and « du », and **Reading** has short pieces about life in France and Québec. **Practice** now comes first in **Learn**. Your progress stays as it is, though the totals on **Progress** can go down a little.
+This version adds more than 400 cards and brings new cards in an order put together for each level. A new trainer practises small words such as « en », « y », and « du », and **Reading** has short pieces about life in France and Québec. **Practice** now comes first in **Learn**. Your progress stays as it is. On **Progress**, the words you know can go up, because small words count as known if you're past A1, and a level's total can go down a little.
 
 ### New cards and their order
 
 - New cards come in a recommended order. A level starts with about 150 words and expressions picked one by one, and from beginner to upper-intermediate (A1–B2), the rest goes from the most useful to what can wait. The order used to go by how common a word is in films and books, so words from crime films came early and some everyday ones late.
 - The order starts with your next new card, also if you've used the app for a while. If you had the common words first, you now have the recommended order, and shuffled cards stay shuffled. The former order is still there, as **Most common words first**, under **Settings > New card order**.
 - A level's expressions and idioms now come evenly among its words, about one new card in four. It used to be one in five at every level, and the end of B1 and B2 was about 400 expressions in a row. If you had set your own number under **Expressions and idioms among new cards**, it stays. To set one, turn off **Share out expressions over the level**.
-- At A1, every other card is a phrase, a number, or a small word for the first 150 cards, so « deux », « je voudrais », and « combien ça coûte ? » come within the first ninety.
+- At A1, every other card is a phrase, a number, or a small word for the first 150 cards, so « deux », « je voudrais », and « combien ça coûte ? » come within the first ninety. « Oui » and « non » are among the first few.
 - About 300 words from beginner to upper-intermediate (A1–B2) changed level after another reading of the whole list. Everyday ones, such as « obligatoire », « typique », « critère », and « grignoter », come earlier, and a few that looked easier than they are come later, such as « river » and « mets ». Words you've started keep their progress.
 - Classroom and grammar words, such as « conjugaison », « adjectif », « cocher », and « consigne », come at the level where a French course uses them, mostly A1 or A2.
 - Everyday words that came late, such as « le dessus », « un grand », « la mémoire », and « une bulle », come earlier. Dated or rare ones that look like a basic word, such as « une bonne » (a maid), come later.
@@ -59,6 +59,15 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - A session you left for another page no longer reads its next card aloud from there. The card is read once you're back in the session.
 - Space after a click on **Undo** shows the answer. It used to press **Undo** again, although nothing showed that the button was still selected. The same goes for other buttons clicked with the mouse, and for the pages that ask questions.
 - With large text on a small phone, a long synonym or opposite gets a little smaller instead of breaking inside a word.
+- « Salut » and other words with a common partner, such as « bonjour » and « au revoir », come within days. They used to wait as long as one of their partners had a review that day, which could take weeks.
+- Words you asked for or put in a list come before easier words, so a class list is learned sooner. While new words are paused, the page where you add a list says so.
+- When your new cards are done and the day's goal isn't, **Today** offers **Study them now** for the cards that come back in a few minutes.
+- At the end of a session, words you knew that were asked in a new direction are listed too, so every new card has its name there.
+- **Practise these** on a list asks words you haven't met in French first, and shuffles them.
+- In an English interface, « soutenu », « courant », « familier », and « populaire » have a short English word beside them.
+- After a card from English to French, meanings the card didn't ask for are introduced with "Also".
+- « Madame » and « mademoiselle » are shown without « une ».
+- When a routine is finished with the same answer as the day's goal, the two messages come one after the other.
 
 ### Levels
 
@@ -72,6 +81,7 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - The sections are now in the order **Practice**, **Lessons**, **Reading**, and Learn opens on **Practice** the first time. After that it opens on the section you left it on, also when you've closed the app in between.
 - **Practice** shows its exercises as tiles, with how much you've practised in each, or a few examples until you have. A card above them, **Next practice**, has the one to do next: the first exercise your routine still asks for today, or else one on the lesson you finished last. The search is there too, as in the other two sections. In a wide window they stand in groups, with three texts at your level to listen to.
 - At the end of a lesson you do again, the points shown are the ones it added. It used to show the points of the whole round, although a lesson counts only its best one.
+- A typed answer in a lesson that is wrong only because of its accents says so. Putting words in order says when one is extra.
 - At A1, the lessons **More verbs in the présent** and **Talk about the weather** come earlier, closer to when their words come up in your cards. Lessons you've done stay done, and routines keep their lessons.
 
 ### Small words

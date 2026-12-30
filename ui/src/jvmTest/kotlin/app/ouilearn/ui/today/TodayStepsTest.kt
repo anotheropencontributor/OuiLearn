@@ -526,6 +526,16 @@ class TodayStepsTest {
         assertNull(button(StudyState.StepsLeft, due = 0, more = 5), "its own button has them")
     }
 
+    /** Eight new cards answered Good are eight reviews of a goal of fifteen, and their second step gives the rest. */
+    @Test
+    fun cardsInTheirFirstStepsAreOfferedWhileTheGoalIsOpen() {
+        fun offered(ui: StudyUi) = stepsForGoal(studyState(ui), ui.today)
+        assertTrue(offered(study(waiting = 8, beyond = 5)))
+        assertFalse(offered(study(waiting = 8, beyond = 5, met = true)), "then a few more new ones come first, as before")
+        assertFalse(offered(study(waiting = 8, due = 3)))
+        assertFalse(offered(study(beyond = 5)))
+    }
+
     @Test
     fun theFirstDaysEndAfterSixDaysOrTenThingsDone() {
         val settings = Settings()

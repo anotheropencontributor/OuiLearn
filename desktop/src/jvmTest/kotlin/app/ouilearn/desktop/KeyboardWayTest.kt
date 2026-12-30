@@ -237,13 +237,13 @@ class KeyboardWayTest {
         click("Start the lesson")
         click("Practise (9 questions)")
         repeat(9) {
-            waitUntil("a question", timeoutMillis = 30_000) { shows("Fill the gap") || shows("Pick the best answer") || shows("Put the words in order") }
-            if (!shows("Put the words in order")) {
+            waitUntil("a question", timeoutMillis = 30_000) { shows("Fill the gap") || shows("Pick the best answer") || shows(EXTRA_WORD) }
+            if (!shows(EXTRA_WORD)) {
                 press(Key.One)
                 press(Key.Enter)
             }
         }
-        waitFor("Put the words in order")
+        waitFor(EXTRA_WORD)
         tabTo("More options")
         press(Key.Tab)
         val words = mutableListOf(focused())
@@ -592,3 +592,5 @@ class KeyboardWayTest {
         waitForIdle()
     }
 }
+
+private const val EXTRA_WORD = "Put the words in order. One word is extra."

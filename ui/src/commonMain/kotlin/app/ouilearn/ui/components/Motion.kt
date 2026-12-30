@@ -274,6 +274,11 @@ fun LazyGridItemScope.moving(motion: RowMotion?): Modifier =
 private const val ROW_GOES_MS = 90
 private const val ROW_COMES_MS = 210
 
+/** Whether a session's note about the day's goal lies over the page now, so that one about the routine, often done with the same answer, waits. */
+internal object GoalNote {
+    var shown by mutableStateOf(false)
+}
+
 /**
  * A note that lies over the page for a moment while there is a [value] for it. It rises into place as a new
  * question does, and fades away with what it said.

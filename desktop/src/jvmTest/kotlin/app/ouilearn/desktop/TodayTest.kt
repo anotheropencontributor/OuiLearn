@@ -51,6 +51,7 @@ import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.srs.Rating
+import app.ouilearn.core.text.Punctuation
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.core.today.TodayTile
 import app.ouilearn.data.ActivityKind
@@ -311,6 +312,24 @@ class TodayTest {
             click("Change this")
             waitFor("New cards per day")
             assertFalse(shows("AI disclosure"))
+        }
+    }
+
+    /** One answer can reach the day's goal and end the routine. The two notes would lie over each other. */
+    @Test
+    fun theNoteAboutTheRoutineWaitsForTheOneAboutTheGoal() = withApp({ it.copy(firstDays = false, dailyGoal = 1, newPerDay = 5) }) { app ->
+        runDesktopComposeUiTest(width = 412, height = 867) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Study")
+            click("Show answer")
+            waitFor("Easy", substring = true)
+            onAllNodes(named("Easy", substring = true) and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+            val (goal, routine) = "Daily goal reached" to "Routine done for today!"
+            waitFor(goal)
+            waitUntil(timeoutMillis = 30_000) {
+                assertFalse(shows(goal) && shows(routine))
+                shows(routine)
+            }
         }
     }
 
@@ -615,7 +634,7 @@ class TodayTest {
                 waitForIdle()
                 assertEquals(count > 0, shows("Expressions at your level"), "$width by $height")
                 assertEquals(count, onAllNodes(hasClickAction() and SemanticsMatcher("an expression") { node ->
-                    expressions.any { item -> node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { it.text == item.meanings.first().replace('\'', '’') } }
+                    expressions.any { item -> node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { it.text == Punctuation.english(item.meanings.first()) } }
                 }).fetchSemanticsNodes().size, "$width by $height")
                 assertEquals(0f, scrollRoom(), "$width by $height")
             }

@@ -104,6 +104,7 @@ import app.ouilearn.ui.res.study_done_mistake
 import app.ouilearn.ui.res.study_done_new
 import app.ouilearn.ui.res.study_done_reviews
 import app.ouilearn.ui.res.study_done_slipping
+import app.ouilearn.ui.res.study_done_turned
 import app.ouilearn.ui.res.study_done_title
 import app.ouilearn.ui.res.study_done_today
 import app.ouilearn.ui.res.study_more_new
@@ -153,8 +154,8 @@ internal fun CelebrationBanner(c: Celebration, left: Int, onDismiss: () -> Unit,
     }
     Surface(
         onClick = onDismiss,
-        color = MaterialTheme.colorScheme.tertiaryContainer,
-        contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+        color = MaterialTheme.colorScheme.primaryContainer,
+        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
         shape = MaterialTheme.shapes.large,
         shadowElevation = 4.dp,
         modifier = modifier.padding(16.dp).semantics { liveRegion = LiveRegionMode.Polite },
@@ -392,7 +393,8 @@ internal fun Waiting(
 private const val ALMOST_NONE = 5
 
 /**
- * What the session was about: the words met for the first time, then the ones that slipped. Each opens its
+ * What the session was about: the words met for the first time, the ones that slipped, and those whose new card
+ * asked them in another direction, so that all the day's new cards have a name. Each opens its
  * page. One that slipped and is often got wrong says how, with the way to the words or the mistake.
  * They are the [last] thing on the page while the session waits.
  */
@@ -406,6 +408,7 @@ internal fun SessionWords(state: StudyUiState, onOpenEntry: (String) -> Unit, on
         WordBlock(
             stringResource(Res.string.study_done_met) to items(state.metWords),
             stringResource(Res.string.study_done_slipping) to items(state.slippedWords),
+            stringResource(Res.string.study_done_turned) to items(state.turnedWords),
             last = last,
         )
     }

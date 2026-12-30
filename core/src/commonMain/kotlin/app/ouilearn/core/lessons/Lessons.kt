@@ -223,6 +223,9 @@ object Lessons {
         return if (result == DrillResult.AccentSlip && isWrongChoice(exercise, given)) DrillResult.Wrong else result
     }
 
+    /** Whether a wrong typed answer has the letters of a right one and only its accents are off: « a bientôt » for « à bientôt ». */
+    fun accentsOnly(exercise: Exercise, given: String): Boolean = Mistakes.sameLetters(listOf(exercise.answer) + exercise.accept, given)
+
     /** Whether [given] is one of the exercise's own wrong choices. */
     fun isWrongChoice(exercise: Exercise, given: String): Boolean =
         exercise.choices.any { it != exercise.answer && Mistakes.check(Drill(prompt = exercise.en, answer = it), given, strictAccents = true) == DrillResult.Correct }

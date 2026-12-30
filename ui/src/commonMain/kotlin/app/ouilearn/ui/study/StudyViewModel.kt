@@ -99,6 +99,8 @@ data class StudyUiState(
     val noMore: Boolean = false,
     /** Set when no card is left to show: the words met for the first time in this session. */
     val metWords: List<Entry> = emptyList(),
+    /** Set with [metWords]: the words known before whose card in another direction was new. The day counts those as new cards too. */
+    val turnedWords: List<Entry> = emptyList(),
     /** And the ones already known that were answered Again. */
     val slippedWords: List<Entry> = emptyList(),
     /** What to look out for with some of [slippedWords], by their ids. */
@@ -151,6 +153,8 @@ class StudyViewModel(
     val direction: Direction? = null,
     /** Free practice of known words in [direction] instead of the day's cards. */
     val practisesDirection: Boolean = false,
+    /** Opened to go through the cards in their first steps now: when no other is ready, the session doesn't wait for them. */
+    private val startAhead: Boolean = false,
     private val clock: AnswerClock = AnswerClock(),
     /** Told of each of the topic's words the first time it is answered in free practice, and of one taken back (-1). */
     private val onPractised: (topic: String, words: Int) -> Unit = { _, _ -> },
@@ -241,6 +245,7 @@ class StudyViewModel(
             }
             admit(first)
             if (startWithMore && !cards.hasReady(nowMillis())) admit(nextBatch())
+            if (startAhead && !cards.hasReady(nowMillis())) cards.studyAhead()
             showNext()
             // The first answer shows its word's forms from a large file, and would move once they are read.
             _state.value.entry?.let { deck.answers.inflection(it) }
@@ -484,7 +489,7 @@ class StudyViewModel(
         val (met, slipped) = cards.words(newWords)
         // « savoir » and « connaître » both missed say it once.
         val told = slipped.mapNotNull { id -> foundPitfalls[id]?.let { id to it } }.distinctBy { (_, it) -> if (it is Pitfall.MixedUp) it.text else it }.toMap()
-        return copy(metWords = met.mapNotNull(entries::get), slippedWords = slipped.mapNotNull(entries::get), pitfalls = told, cardsDone = cards.answered, answeredWords = cards.answeredWords)
+        return copy(metWords = met.mapNotNull(entries::get), slippedWords = slipped.mapNotNull(entries::get), turnedWords = if (practice) emptyList() else cards.askedAnew(newWords).mapNotNull(entries::get), pitfalls = told, cardsDone = cards.answered, answeredWords = cards.answeredWords)
     }
 
     private suspend fun checkGoal() {

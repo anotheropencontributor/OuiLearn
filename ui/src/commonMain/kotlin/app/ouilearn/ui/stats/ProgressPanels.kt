@@ -122,6 +122,7 @@ import app.ouilearn.ui.res.progress_rule_mark
 import app.ouilearn.ui.res.progress_rule_not_yet
 import app.ouilearn.ui.res.progress_share
 import app.ouilearn.ui.res.progress_slipping_help
+import app.ouilearn.ui.res.progress_small_words
 import app.ouilearn.ui.res.progress_streak
 import app.ouilearn.ui.res.progress_streak_best
 import app.ouilearn.ui.res.progress_streak_none
@@ -171,7 +172,8 @@ internal fun KnownPanel(
     var showDone by rememberSaveable { mutableStateOf(false) }
     var showRule by rememberSaveable { mutableStateOf(false) }
     val learning = o.levels.sumOf { it.learning + it.unsure }
-    val marked = o.levels.sumOf { it.marked }
+    val smallWords = o.levels.sumOf { it.smallWords }
+    val marked = o.levels.sumOf { it.marked } - smallWords
     val lines = levelsUnderWay(o.levels, startLevel)
     val finished = lines.filter { it.isFinished(noted) }
     // One or two finished levels keep their rows, and only three or more fold away.
@@ -196,12 +198,9 @@ internal fun KnownPanel(
                     }
                 },
                 note = {
-                    if (marked > 0) {
-                        Text(
-                            pluralStringResource(Res.plurals.progress_marked, marked, grouped(marked)),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+                    val lines = listOf(marked to Res.plurals.progress_marked, smallWords to Res.plurals.progress_small_words).filter { it.first > 0 }
+                    if (lines.isNotEmpty()) Column {
+                        for ((counted, line) in lines) Text(fr(pluralStringResource(line, counted, grouped(counted))), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 },
             ) {

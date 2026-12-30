@@ -205,6 +205,7 @@ internal fun TodayScreen(
         study = { onOpen(StudyRoute()) },
         studyAll = { onOpen(StudyRoute(whole = true)) },
         studyNew = { more -> onOpen(StudyRoute(mode = StudyMode.NewOnly.name, more = more)) },
+        studyAhead = { onOpen(StudyRoute(ahead = true)) },
         more = { onOpen(StudyRoute(mode = StudyMode.All.name, more = true)) },
         practise = { onOpen(StudyRoute(words = it.joinToString(","))) },
         openWord = { onOpen(EntryRoute(it)) },

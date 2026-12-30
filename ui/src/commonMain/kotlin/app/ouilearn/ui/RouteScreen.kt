@@ -806,6 +806,7 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
                     whole = route.whole,
                     direction = Direction.entries.firstOrNull { it.name == route.direction },
                     practise = route.practise,
+                    ahead = route.ahead,
                     // A session of reviews or new cards alone stays one in another direction, also after practice.
                     onDirection = { direction, practise -> nav.replace(StudyRoute(mode = mode.name, direction = direction?.name, practise = practise)) },
                 )

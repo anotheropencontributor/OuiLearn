@@ -112,7 +112,9 @@ import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.components.nameBesideIcon
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberHaptics
+import app.ouilearn.ui.components.tenseHint
 import app.ouilearn.ui.components.tenseLabel
+import app.ouilearn.ui.components.tenseLabelWithHint
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.notes.shortName
 import app.ouilearn.ui.platform.pointsWithMouse
@@ -213,6 +215,8 @@ private fun TodayTile.line(ui: TilesUi): String? = when (this) {
         val tenses = ui.tenses.tenses
         val level = ui.tenses.level
         if (level != null && tenses.size > 1) stringResource(Res.string.conj_card_level, level.name)
+        // « Présent » alone says little to a beginner. A longer hint wouldn't fit.
+        else if (tenses.size == 1 && (tenseHint(tenses.first())?.length ?: SHORT_HINT) < SHORT_HINT) tenseLabelWithHint(tenses.first())
         else if (tenses.size <= NAMED_TENSES) tenses.map { tenseLabel(it) }.joinToString(", ")
         else tenseCount(ui)
     }
@@ -235,6 +239,9 @@ private fun TodayTile.line(ui: TilesUi): String? = when (this) {
 }
 
 private const val NAMED_TENSES = 2
+
+/** A tense's English hint with fewer letters than this stands beside its name on the tile: "Présent · present". */
+private const val SHORT_HINT = 13
 
 /** There can be thousands of easier words to check, so the tile asks for a few at a time. */
 private const val FEW_WORDS = 10

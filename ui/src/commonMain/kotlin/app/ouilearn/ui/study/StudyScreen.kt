@@ -57,6 +57,7 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
@@ -100,6 +101,7 @@ import app.ouilearn.ui.components.Confetti
 import app.ouilearn.ui.components.ConnectedChoice
 import app.ouilearn.ui.components.ConnectedChoices
 import app.ouilearn.ui.components.FocusWidth
+import app.ouilearn.ui.components.GoalNote
 import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.LocalFold
@@ -191,11 +193,13 @@ fun StudyScreen(
     direction: Direction? = null,
     /** Practises known words freely in [direction] instead of studying the day's cards. */
     practise: Boolean = false,
+    /** Goes straight through the cards in their first steps when no other is ready. */
+    ahead: Boolean = false,
     /** Opens a session in one direction, or in those of the settings for null, in this one's place; true for free practice. */
     onDirection: (Direction?, Boolean) -> Unit = { _, _ -> },
 ) {
-    val vm = appViewModel(key = "study-$topic-${mode.name}-$more-${words.orEmpty()}-$whole-$direction-$practise") {
-        StudyViewModel(it.deck, it.deckReady, it.settings, it.sounds, it.speaker, it.stats, it.study, topic, mode, startWithMore = more, onPractised = it.activityProgress::recordTopicPractised, words = words?.split(',').orEmpty(), whole = whole, direction = direction, practisesDirection = practise, clock = it.answerClock)
+    val vm = appViewModel(key = "study-$topic-${mode.name}-$more-${words.orEmpty()}-$whole-$direction-$practise-$ahead") {
+        StudyViewModel(it.deck, it.deckReady, it.settings, it.sounds, it.speaker, it.stats, it.study, topic, mode, startWithMore = more, onPractised = it.activityProgress::recordTopicPractised, words = words?.split(',').orEmpty(), whole = whole, direction = direction, practisesDirection = practise, startAhead = ahead, clock = it.answerClock)
     }
     val state by vm.state.collectAsStateWithLifecycle()
     LifecycleStartEffect(vm) {
@@ -538,6 +542,11 @@ private fun StudyPage(
                             vm.dismissCelebration()
                         }
                     }
+                }
+                val goalNote = state.celebration != null && !onEnd
+                DisposableEffect(goalNote) {
+                    GoalNote.shown = goalNote
+                    onDispose { GoalNote.shown = false }
                 }
                 PassingNote(state.celebration.takeIf { !onEnd }, Modifier.align(Alignment.TopCenter)) { c ->
                     CelebrationBanner(c, left = if (state.card != null) state.remaining else 0, onDismiss = vm::dismissCelebration)

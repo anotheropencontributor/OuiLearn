@@ -92,6 +92,7 @@ import app.ouilearn.ui.res.conj_count_right
 import app.ouilearn.ui.res.lesson_build_clear
 import app.ouilearn.ui.res.lesson_build_hyphen
 import app.ouilearn.ui.res.lesson_build_prompt
+import app.ouilearn.ui.res.lesson_build_prompt_extra
 import app.ouilearn.ui.res.lesson_build_tap
 import app.ouilearn.ui.res.lesson_gap_prompt
 import app.ouilearn.ui.res.lesson_reply_prompt
@@ -100,6 +101,7 @@ import app.ouilearn.ui.res.lesson_translate_prompt
 import app.ouilearn.ui.res.mistakes_accent
 import app.ouilearn.ui.res.mistakes_correct
 import app.ouilearn.ui.res.mistakes_incorrect
+import app.ouilearn.ui.res.mistakes_incorrect_accents
 import app.ouilearn.ui.res.mistakes_type_here
 import app.ouilearn.ui.res.mistakes_you_answered
 import app.ouilearn.ui.res.phrase_comes_back
@@ -245,7 +247,7 @@ internal fun ExerciseCard(
                     when (exercise.type) {
                         ExerciseType.Gap -> Res.string.lesson_gap_prompt
                         ExerciseType.Reply -> Res.string.lesson_reply_prompt
-                        ExerciseType.Build -> Res.string.lesson_build_prompt
+                        ExerciseType.Build -> if (exercise.extra.size == 1) Res.string.lesson_build_prompt_extra else Res.string.lesson_build_prompt
                         ExerciseType.Translate -> Res.string.lesson_translate_prompt
                     },
                 ),
@@ -406,10 +408,11 @@ private fun Feedback(
     // A typed translation or word can be right in a way the lesson didn't list.
     val unlisted = !picked.isNullOrBlank() && (exercise.type == ExerciseType.Translate || (typed && !Lessons.isWrongChoice(exercise, picked)))
     val overrule = if (!good && unlisted) AnswerLink(stringResource(Res.string.conj_count_right), onClick = onCountRight) else null
+    val accentsOnly = !good && picked != null && (typed || !exercise.isChoice) && Lessons.accentsOnly(exercise, picked)
     AnswerPanel(
         good = good,
         onNext = onNext,
-        title = stringResource(
+        title = if (accentsOnly) stringResource(Res.string.mistakes_incorrect_accents) else stringResource(
             when (result) {
                 DrillResult.Correct -> Res.string.mistakes_correct
                 DrillResult.AccentSlip -> Res.string.mistakes_accent

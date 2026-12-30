@@ -124,8 +124,8 @@
     <string name="today_change">Modifier ce réglage</string>
     <plurals name="today_steps_title">
         <item quantity="one">%1$d mot revient dans environ %2$s</item>
-        <item quantity="many">%1$d mots reviennent dans environ %2$s</item>
-        <item quantity="other">%1$d mots reviennent dans environ %2$s</item>
+        <item quantity="many">Premier des %1$d mots dans environ %2$s</item>
+        <item quantity="other">Premier des %1$d mots dans environ %2$s</item>
     </plurals>
     <plurals name="today_steps_later">
         <item quantity="one">%1$d mot revient plus tard aujourd’hui</item>
@@ -553,6 +553,7 @@
     <string name="forms_invariable">invariable</string>
     <string name="forms_before_vowel">devant une voyelle %1$s</string>
     <string name="forms_past">passé composé %1$s</string>
+    <string name="meaning_also">Aussi : %1$s</string>
     <string name="forms_also_written">s’écrit aussi %1$s</string>
     <string name="note_hint">Ajoutez votre propre note : un moyen mnémotechnique, une phrase entendue, un rappel</string>
 
@@ -791,6 +792,11 @@
         <item quantity="one">dont %1$s marqué « Je connais »</item>
         <item quantity="many">dont %1$s marqués « Je connais »</item>
         <item quantity="other">dont %1$s marqués « Je connais »</item>
+    </plurals>
+    <plurals name="progress_small_words">
+        <item quantity="one">dont %1$s petit mot, compté comme connu</item>
+        <item quantity="many">dont %1$s petits mots, comptés comme connus</item>
+        <item quantity="other">dont %1$s petits mots, comptés comme connus</item>
     </plurals>
     <string name="progress_share">%1$s sur %2$s</string>
     <plurals name="progress_levels_done">
@@ -1340,6 +1346,7 @@
     <string name="mistakes_correct">Juste</string>
     <string name="mistakes_accent">Juste, mais vérifiez les accents</string>
     <string name="mistakes_incorrect">Pas tout à fait</string>
+    <string name="mistakes_incorrect_accents">Pas tout à fait, à cause des accents</string>
     <string name="mistakes_also">Également juste : %1$s</string>
     <string name="topics_title">Thèmes</string>
     <string name="topics_intro">Ouvrez un thème pour voir ses mots, vous entraîner ou les faire passer en premier.</string>
@@ -1477,6 +1484,7 @@
     <string name="study_new">Nouveau</string>
     <string name="study_done_met">Nouveau dans cette séance</string>
     <string name="study_done_slipping">Oubliés cette fois</string>
+    <string name="study_done_turned">Déjà vus, demandés autrement</string>
     <string name="study_done_mistake">Une erreur fréquente</string>
     <plurals name="study_practise_slipped">
         <item quantity="one">S’entraîner sur ce mot</item>
@@ -1636,7 +1644,7 @@
         <item quantity="many">%1$d mots</item>
         <item quantity="other">%1$d mots</item>
     </plurals>
-    <string name="gender_intro">La plupart des noms ne montrent pas leur genre, mais beaucoup de terminaisons le trahissent. Apprenez-les, puis les exceptions courantes, et vous choisirez bien plus souvent le bon article.</string>
+    <string name="gender_intro">Chaque nom est masculin (le, un) ou féminin (la, une). La plupart des noms ne montrent pas leur genre, mais beaucoup de terminaisons le trahissent. Apprenez-les, puis les exceptions courantes, et vous choisirez bien plus souvent le bon article.</string>
     <string name="gender_feminine_endings">Terminaisons féminines</string>
     <string name="gender_masculine_endings">Terminaisons masculines</string>
     <string name="gender_always">presque toujours</string>
@@ -1977,6 +1985,7 @@
     <string name="lesson_gap_prompt">Complétez la phrase</string>
     <string name="lesson_reply_prompt">Choisissez la meilleure réponse</string>
     <string name="lesson_build_prompt">Remettez les mots dans l’ordre</string>
+    <string name="lesson_build_prompt_extra">Remettez les mots dans l’ordre. Il y a un mot en trop.</string>
     <string name="lesson_translate_prompt">Dites-le en français</string>
     <string name="lesson_build_tap">Touchez les mots ci-dessous pour construire la phrase.</string>
     <string name="lesson_build_clear">Recommencer</string>
@@ -2163,7 +2172,7 @@
     <string name="info_mistakes_title">Erreurs fréquentes</string>
     <string name="info_mistakes_body">Les erreurs que font souvent les anglophones en français, chacune expliquée avec des exemples faux et corrigés, puis travaillée. Les leçons qui y touchent renvoient vers elles et, quand c’est utile, « Pour s’entraîner » ouvre la conjugaison aux temps concernés ou « Le ou la ? ».</string>
     <string name="info_gender_title">Le ou la ?</string>
-    <string name="info_gender_body">Les terminaisons qui trahissent le genre d’un nom, leur fiabilité et les exceptions courantes. Les noms que vous avez ratés reviennent dans les séries suivantes.</string>
+    <string name="info_gender_body">Chaque nom est masculin (le, un) ou féminin (la, une). Voici les terminaisons qui trahissent le genre d’un nom, leur fiabilité et les exceptions courantes. Les noms que vous avez ratés reviennent dans les séries suivantes.</string>
     <string name="info_small_words_title">Petits mots</string>
     <string name="info_small_words_body">Les petits mots qui tiennent la phrase ensemble, un groupe à la fois ou plusieurs mélangés : en et au, du et de, y et en, qui et que, et l’ordre des pronoms. Quatre groupes importants à votre niveau sont cochés jusqu’à ce que vous en choisissiez d’autres. Chaque réponse est expliquée, et une question manquée revient plus tard dans la série. Avant le B1, vous choisissez le mot dans une liste ; à partir du B1, vous le tapez. **Modifier** permet de changer les deux. Quand plusieurs mots conviennent, chacun compte.</string>
     <string name="info_topics_title">Thèmes</string>
@@ -3238,6 +3247,7 @@
         <item quantity="many">Elles passent avant les autres nouveaux mots, réparties sur environ %1$d jours.</item>
         <item quantity="other">Elles passent avant les autres nouveaux mots, réparties sur environ %1$d jours.</item>
     </plurals>
+    <string name="list_paused">Les nouvelles cartes sont en pause le temps de rattraper vos révisions. Celles-ci passeront en premier ensuite.</string>
     <plurals name="list_waiting">
         <item quantity="one">%1$d ligne attend encore une réponse.</item>
         <item quantity="many">%1$d lignes attendent encore une réponse.</item>

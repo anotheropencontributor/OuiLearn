@@ -266,6 +266,17 @@ class LessonsTest {
     }
 
     @Test
+    fun aWrongAnswerSaysWhenOnlyTheAccentsAreOff() {
+        val soon = Exercise(ExerciseType.Translate, en = "See you soon!", answer = "À bientôt !", accept = listOf("À tout à l'heure !"))
+        for (given in listOf("a bientot", "à bientot", "a tout a l'heure")) {
+            assertEquals(DrillResult.Wrong, Lessons.check(soon, given, strictAccents = true), given)
+            assertTrue(Lessons.accentsOnly(soon, given), given)
+        }
+        assertEquals(DrillResult.Wrong, Lessons.check(soon, "a bientot"))
+        for (given in listOf("", "à demain", "bientôt")) assertFalse(Lessons.accentsOnly(soon, given), given)
+    }
+
+    @Test
     fun typedAnswersFollowStrictAccents() {
         val e = Exercise(ExerciseType.Translate, en = "How old are you?", answer = "Quel âge avez-vous ?")
         assertEquals(DrillResult.AccentSlip, Lessons.check(e, "quel age avez-vous"))

@@ -402,6 +402,35 @@ class StudyFlowTest {
         assertEquals(waiting.slippedWords, end.slippedWords)
     }
 
+    /** From **Study them now** on Today: the cards in their steps come without a wait. */
+    @Test
+    fun openedAheadTheSessionDoesNotWaitForTheFirstSteps() = runBlocking(Dispatchers.Main) {
+        val first = open()
+        while (first.state.value.card != null) first.answer()
+        assertNotNull(first.state.value.waitingUntil)
+
+        val ahead = main.model(StudyViewModel(deck, MutableStateFlow(true), settings, NoSounds, NoSpeech, StatsRepository(db, settings), StudyRepository(db), startAhead = true))
+        val now = ahead.settled { !it.loading }
+        assertNull(now.waitingUntil)
+        assertEquals(CardState.Learning, now.card!!.state)
+        assertEquals(NEW_PER_DAY, now.remaining)
+        repeat(NEW_PER_DAY) { ahead.answer() }
+        assertTrue(ahead.state.value.finished)
+        assertEquals(NEW_PER_DAY * 2, StatsRepository(db, settings).today().first().reviewedToday)
+    }
+
+    @Test
+    fun theEndNamesKnownWordsAskedInANewDirection() = runBlocking(Dispatchers.Main) {
+        settings.update { it.copy(newPerDay = 12) }
+        val old = db.cards().forEntry("w12").first { it.direction == Direction.Recognition }
+        db.cards().upsert(old.copy(state = CardState.Review, due = Long.MAX_VALUE / 2, stability = 90.0, difficulty = 5.0, reps = 3, lastReview = 1, introducedAt = 1))
+        val vm = open()
+        while (vm.state.value.card != null) vm.answer()
+        assertEquals(listOf("w12"), vm.state.value.turnedWords.map { it.id })
+        assertEquals(11, vm.state.value.metWords.size)
+        assertEquals("every new card has a name", vm.state.value.cardsDone, vm.state.value.turnedWords.size + vm.state.value.metWords.size)
+    }
+
     /** A missed word says what it is taken for or often got wrong, once for two words that say the same, and a known one nothing. */
     @Test
     fun aMissedWordSaysWhatToLookOutFor() = runBlocking(Dispatchers.Main) {

@@ -76,10 +76,14 @@ import app.ouilearn.ui.res.region_all
 import app.ouilearn.ui.res.region_france
 import app.ouilearn.ui.res.region_quebec
 import app.ouilearn.ui.res.register_formal
+import app.ouilearn.ui.res.register_formal_hint
 import app.ouilearn.ui.res.register_informal
+import app.ouilearn.ui.res.register_informal_hint
 import app.ouilearn.ui.res.register_literary
 import app.ouilearn.ui.res.register_neutral
+import app.ouilearn.ui.res.register_neutral_hint
 import app.ouilearn.ui.res.register_slang
+import app.ouilearn.ui.res.register_slang_hint
 import app.ouilearn.ui.res.register_technical
 import app.ouilearn.ui.res.register_vulgar
 import app.ouilearn.ui.res.study_new
@@ -209,8 +213,26 @@ fun GenderTag(gender: Gender, modifier: Modifier = Modifier) {
     Tag(genderLabel(gender), container, content, modifier)
 }
 
+/** The French name of a register, with a short English one after it in the English interface, as [posLabel] has. */
 @Composable
-fun registerLabel(register: Register) = stringResource(
+fun registerLabel(register: Register): String = registerHint(register)?.let { "${registerName(register)} · $it" } ?: registerName(register)
+
+@Composable
+private fun registerHint(register: Register): String? {
+    if (frenchUi()) return null
+    val res = when (register) {
+        Register.Formal -> Res.string.register_formal_hint
+        Register.Neutral -> Res.string.register_neutral_hint
+        Register.Informal -> Res.string.register_informal_hint
+        Register.Slang -> Res.string.register_slang_hint
+        // Nearly the same words in English.
+        Register.Vulgar, Register.Literary, Register.Technical -> return null
+    }
+    return stringResource(res)
+}
+
+@Composable
+private fun registerName(register: Register) = stringResource(
     when (register) {
         Register.Formal -> Res.string.register_formal
         Register.Neutral -> Res.string.register_neutral

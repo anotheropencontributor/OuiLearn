@@ -83,6 +83,7 @@ import app.ouilearn.ui.res.forms_feminine
 import app.ouilearn.ui.res.forms_invariable
 import app.ouilearn.ui.res.forms_past
 import app.ouilearn.ui.res.forms_plural
+import app.ouilearn.ui.res.meaning_also
 import app.ouilearn.ui.res.section_examples
 import app.ouilearn.ui.res.section_mixed_up
 import app.ouilearn.ui.res.section_my_note
@@ -363,7 +364,9 @@ fun EntryMeaning(
     ) {
         val align = if (centred) TextAlign.Center else TextAlign.Start
         if (meanings.isNotEmpty()) {
-            val all = meanings.joinToString("; ") { en(it) }
+            val listed = meanings.joinToString("; ") { en(it) }
+            // The card asked with the others. One left over would read as the whole answer.
+            val all = if (meanings.size < entry.en.size) stringResource(Res.string.meaning_also, listed) else listed
             val style = MaterialTheme.typography.titleLarge
             Text(all, style = style, textAlign = align, modifier = Modifier.asTallAsLetters(all, style, balanced = centred))
         }

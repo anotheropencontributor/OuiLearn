@@ -49,6 +49,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -85,6 +86,10 @@ class WordListViewModel(private val data: DataServices, received: String?, draft
         private set
     private val answers = mutableStateMapOf<String, ListAnswer>()
     private var settings by mutableStateOf<Settings?>(null)
+
+    /** Whether new words wait until there are fewer reviews, those of the list too. */
+    var paused by mutableStateOf(false)
+        private set
     private var saving = false
     private var matcher: Pair<WordMarker, ListMatcher>? = null
 
@@ -131,6 +136,7 @@ class WordListViewModel(private val data: DataServices, received: String?, draft
             }
         }
         viewModelScope.launch { data.settings.settings.collect { settings = it } }
+        viewModelScope.launch { data.settings.settings.distinctUntilChanged().collectLatest { now -> data.study.observeBehind(now).collect { paused = it } } }
     }
 
     private suspend fun check(text: String, turned: Boolean): ListCheck {

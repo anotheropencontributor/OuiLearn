@@ -187,7 +187,7 @@ The conjugations (`ConjugationSection`) are a folded panel above the synonyms. I
 
 Tense names stay in French in every interface language. An English interface adds a short hint (`tenseHint`) under the tense chips on a word's page and on the question's tag. Parts of speech work the same way: `PosTag` shows *nom · noun* in English, from the names listed in `PartOfSpeech`. `BundledDeckTest` fails on a part of speech the list lacks.
 
-A card's tags come from `CardTags`, which keeps one order wherever they are shown: new, level, region, register, gender, and part of speech.
+A card's tags come from `CardTags`, which keeps one order wherever they are shown: new, level, region, register, gender, and part of speech. Registers and parts of speech keep their French name, with a short English one beside it in an English interface.
 
 ### Phrase trainers
 
@@ -685,7 +685,7 @@ Code: `ui/stats`.
 The page leads with the words known. Everything that isn't about the next step is one tap down.
 
 - The first panel (`KnownPanel`) has the words known, the change in seven days, and the words being learned, with a bar for each level the learner has begun. The paler part after the known words is `LevelProgress.learning` and `unsure`. The number and the levels open the word list on those words (`WordsRoute`). Three or more finished levels fold into one line, and the words marked **I know it** are counted apart. **What counts as known?** opens the rule in four lines. While the learner's own level is finished and there is one to move up to, a line says so with a button to it.
-- **Still slipping** has the words answered Again at least twice in the last 30 days (`ReviewDao.observeHardWords`), leaving out ignored words and those of a region the learner doesn't study. **Practise these** opens free practice with them (`StudyRoute.words`, `StudyRepository.practiceWords`), so no review is saved and the schedule stays as it is.
+- **Still slipping** has the words answered Again at least twice in the last 30 days (`ReviewDao.observeHardWords`), leaving out ignored words and those of a region the learner doesn't study. **Practise these** opens free practice with them (`StudyRoute.words`, `StudyRepository.practiceWords`), so no review is saved and the schedule stays as it is. They come shuffled, each in the direction forgotten most, and a word not started yet in the direction it would be met in.
 - **Your routine**, or the name the routine has, comes second, at the top of the second column on a wide window. While it is only flashcards, it has a link to add a step, and for someone with fewer than 30 study days in the calendar (`Overview.isNew`) one to [the plan for the first two weeks](#the-first-two-weeks). It has the days of this week, the streak, up to six of today's steps with how far each one is, and the long-term goals. When there are more than six steps, four of them show, those still to do first, and a link to the routine page says how many are left out.
 - The week (`WeekRow`) has no dates, since a number in a circle reads as a count of the day's reviews. A tick is a day that is done, a tint with a thin ring one with something done (**Studied**, said under the week when there is one), a dash one that went by, a dot a day of rest, and a pale ring a day to come or one before the first review. Today has a strong ring and its name in bold.
 - A step (`StepMark`, here and on Today) has a rounded square, filled with a tick once it is done and empty before that. The count in its row says how far it is.

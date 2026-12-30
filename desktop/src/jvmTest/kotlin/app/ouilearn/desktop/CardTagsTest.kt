@@ -94,6 +94,6 @@ class CardTagsTest {
     }
 
     private companion object {
-        val ALL = listOf("New", "B1", "Québec", "familier", "f.", "nom · noun")
+        val ALL = listOf("New", "B1", "Québec", "familier · casual", "f.", "nom · noun")
     }
 }

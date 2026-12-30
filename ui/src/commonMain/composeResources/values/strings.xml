@@ -108,7 +108,7 @@
     <string name="today_change">Change this</string>
     <plurals name="today_steps_title">
         <item quantity="one">%1$d word comes back in about %2$s</item>
-        <item quantity="other">%1$d words come back in about %2$s</item>
+        <item quantity="other">%1$d words come back, the first in about %2$s</item>
     </plurals>
     <plurals name="today_steps_later">
         <item quantity="one">%1$d word comes back later today</item>
@@ -550,7 +550,8 @@
     <string name="forms_plural">plural %1$s</string>
     <string name="forms_invariable">never changes</string>
     <string name="forms_before_vowel">before a vowel %1$s</string>
-    <string name="forms_past">passé composé %1$s</string>
+    <string name="forms_past">passé composé (past) %1$s</string>
+    <string name="meaning_also">Also: %1$s</string>
     <string name="forms_also_written">also written %1$s</string>
     <string name="note_hint">Add your own note: a mnemonic, a sentence you heard, a reminder</string>
 
@@ -561,6 +562,11 @@
     <string name="register_vulgar" translatable="false">vulgaire</string>
     <string name="register_literary" translatable="false">littéraire</string>
     <string name="register_technical" translatable="false">technique</string>
+    <!-- The French names stay, and an English interface adds these. -->
+    <string name="register_formal_hint" translatable="false">formal</string>
+    <string name="register_neutral_hint" translatable="false">everyday</string>
+    <string name="register_informal_hint" translatable="false">casual</string>
+    <string name="register_slang_hint" translatable="false">slang</string>
 
     <string name="region_all">Everywhere</string>
     <string name="region_france" translatable="false">France</string>
@@ -794,6 +800,10 @@
     <plurals name="progress_marked">
         <item quantity="one">%1$s of them marked “I know it”</item>
         <item quantity="other">%1$s of them marked “I know it”</item>
+    </plurals>
+    <plurals name="progress_small_words">
+        <item quantity="one">%1$s of them is a small word, counted as known</item>
+        <item quantity="other">%1$s of them are small words, counted as known</item>
     </plurals>
     <string name="progress_share">%1$s of %2$s</string>
     <plurals name="progress_levels_done">
@@ -1335,6 +1345,7 @@
     <string name="mistakes_correct">Right</string>
     <string name="mistakes_accent">Right, but check the accents</string>
     <string name="mistakes_incorrect">Not quite</string>
+    <string name="mistakes_incorrect_accents">Not quite, because of the accents</string>
     <string name="mistakes_also">Also right: %1$s</string>
     <string name="topics_title">Topics</string>
     <string name="topics_intro">Open one to see its words, practise them, or put them first.</string>
@@ -1463,6 +1474,7 @@
     <string name="study_new">New</string>
     <string name="study_done_met">New in this session</string>
     <string name="study_done_slipping">Missed this time</string>
+    <string name="study_done_turned">Words from before, asked a new way</string>
     <string name="study_done_mistake">A common mistake</string>
     <plurals name="study_practise_slipped">
         <item quantity="one">Practise this one</item>
@@ -1612,7 +1624,7 @@
         <item quantity="one">%1$d word</item>
         <item quantity="other">%1$d words</item>
     </plurals>
-    <string name="gender_intro">Most French nouns don’t show their gender, but many endings give it away. Learn these, then the common exceptions, and you’ll get le and la right far more often.</string>
+    <string name="gender_intro">Every French noun is masculine (le, un) or feminine (la, une). Most don’t show their gender, but many endings give it away. Learn these, then the common exceptions, and you’ll get le and la right far more often.</string>
     <string name="gender_feminine_endings">Feminine endings</string>
     <string name="gender_masculine_endings">Masculine endings</string>
     <string name="gender_always">almost always</string>
@@ -1944,6 +1956,7 @@
     <string name="lesson_gap_prompt">Fill the gap</string>
     <string name="lesson_reply_prompt">Pick the best answer</string>
     <string name="lesson_build_prompt">Put the words in order</string>
+    <string name="lesson_build_prompt_extra">Put the words in order. One word is extra.</string>
     <string name="lesson_translate_prompt">Say it in French</string>
     <string name="lesson_build_tap">Tap the words below to build the sentence.</string>
     <string name="lesson_build_clear">Start again</string>
@@ -2112,7 +2125,7 @@
     <string name="info_mistakes_title">Common mistakes</string>
     <string name="info_mistakes_body">Mistakes English speakers often make in French, each explained with wrong and right examples, then drilled. Lessons that touch on a mistake link to it, and where it helps, “Practise it” opens Conjugation in the right tenses, or “Le or la?”.</string>
     <string name="info_gender_title">Le or la?</string>
-    <string name="info_gender_body">The endings that give a noun’s gender away, how reliable each one is, and the usual exceptions. Nouns you missed come back in the next rounds.</string>
+    <string name="info_gender_body">Every French noun is masculine (le, un) or feminine (la, une). Here are the endings that give a noun’s gender away, how reliable each one is, and the usual exceptions. Nouns you missed come back in the next rounds.</string>
     <string name="info_small_words_title">Small words</string>
     <string name="info_small_words_body">The small words that hold a sentence together, a group at a time or several mixed: en and au, du and de, y and en, qui and que, and the order of the pronouns. Four groups that matter at your level are ticked until you choose others. Each answer comes with its reason, and one you miss comes back later in the round. Below B1 you pick the word from a list, and from B1 you type it. **Change** has both. Where more than one word is right, each counts.</string>
     <string name="info_topics_title">Topics</string>
@@ -3149,6 +3162,7 @@
         <item quantity="one">They come before other new words, over about %1$d day.</item>
         <item quantity="other">They come before other new words, over about %1$d days.</item>
     </plurals>
+    <string name="list_paused">New words are paused until you catch up with your reviews. These come first after that.</string>
     <plurals name="list_waiting">
         <item quantity="one">%1$d line still needs an answer.</item>
         <item quantity="other">%1$d lines still need an answer.</item>

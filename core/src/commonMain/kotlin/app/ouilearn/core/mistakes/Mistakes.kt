@@ -117,6 +117,10 @@ object Mistakes {
         }
     }
 
+    /** Whether [given] is one of [options] once accents, case, and punctuation are left out. */
+    fun sameLetters(options: List<String>, given: String): Boolean =
+        clean(AnswerChecker.tidy(given), accents = false).let { letters -> letters.isNotEmpty() && options.any { clean(it, accents = false) == letters } }
+
     private val punctuation = Regex("[«»\"“”.!?,;:—–…-]")
 
     private fun clean(text: String, accents: Boolean) =

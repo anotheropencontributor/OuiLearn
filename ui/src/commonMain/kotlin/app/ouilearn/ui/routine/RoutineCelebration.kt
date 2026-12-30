@@ -30,6 +30,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -42,6 +43,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.routine.GoalKind
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.ui.components.Confetti
+import app.ouilearn.ui.components.GoalNote
 import app.ouilearn.ui.components.PassingNote
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.rememberHaptics
@@ -59,6 +61,7 @@ import app.ouilearn.ui.res.routine_goal_routine_days
 import app.ouilearn.ui.res.routine_goal_streak
 import app.ouilearn.ui.res.routine_goal_words
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.isoDayNumber
 import org.jetbrains.compose.resources.stringResource
@@ -104,6 +107,9 @@ fun RoutineCelebration() {
             val s = container.settingsState.value ?: return@collect
             if (!s.routine.confetti || !s.celebrations || container.activityProgress.celebratedDay == day) return@collect
             container.activityProgress.markCelebrated(day)
+            // The answer that ends the routine can reach the day's goal too. Its note comes a moment later, and goes first.
+            delay(GOAL_NOTE_MS)
+            snapshotFlow { GoalNote.shown }.first { !it }
             left = container.routine.today.value?.status?.items.orEmpty().any { it.item.kind.named && !it.complete }
             shown = day
         }
@@ -151,3 +157,6 @@ private fun RoutineDone(left: Boolean) {
 }
 
 private const val CELEBRATION_MS = 3_500L
+
+/** Long enough for the note about the goal to come in. */
+private const val GOAL_NOTE_MS = 500L

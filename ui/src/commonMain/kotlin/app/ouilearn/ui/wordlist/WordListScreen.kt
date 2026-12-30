@@ -153,6 +153,7 @@ import app.ouilearn.ui.res.list_note
 import app.ouilearn.ui.res.list_nothing_yet
 import app.ouilearn.ui.res.list_open
 import app.ouilearn.ui.res.list_out
+import app.ouilearn.ui.res.list_paused
 import app.ouilearn.ui.res.list_preview
 import app.ouilearn.ui.res.list_replaced
 import app.ouilearn.ui.res.list_several
@@ -302,6 +303,7 @@ private fun Checked(vm: WordListViewModel, onBack: (() -> Unit)?, onAdd: (ListCh
     val comes = when {
         cards.new == 0 && cards.waiting == 0 && cards.all.isNotEmpty() -> stringResource(Res.string.list_all_among)
         cards.new == 0 -> null
+        vm.paused -> stringResource(Res.string.list_paused)
         days == null || days < 2 -> stringResource(Res.string.list_comes)
         else -> pluralStringResource(Res.plurals.list_comes_days, days, days)
     }

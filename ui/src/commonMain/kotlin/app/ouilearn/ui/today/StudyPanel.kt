@@ -92,6 +92,7 @@ import app.ouilearn.ui.res.celebrate_streak
 import app.ouilearn.ui.res.interval_spoken_minutes
 import app.ouilearn.ui.res.progress_practise
 import app.ouilearn.ui.res.streak_days
+import app.ouilearn.ui.res.study_wait_go
 import app.ouilearn.ui.res.today_all_started
 import app.ouilearn.ui.res.today_back_all
 import app.ouilearn.ui.res.today_back_all_short
@@ -224,6 +225,8 @@ class StudyActions(
     val studyAll: () -> Unit,
     /** Studies new cards alone: the day's, waiting ones too, or a few past them once those are done. */
     val studyNew: (more: Boolean) -> Unit,
+    /** Goes through the cards in their first steps now, before they are due. */
+    val studyAhead: () -> Unit,
     /** Opens a few cards past the day's limits. */
     val more: () -> Unit,
     /** Free practice of the words with these IDs. */
@@ -261,6 +264,9 @@ internal fun StudyPanel(ui: StudyUi, state: StudyState, slipping: List<SlippingW
     val fresh = today.newAvailable
     val total = today.dueReady + fresh
     val held = today.reviewsHeld
+    val fewMore = today.more().fresh
+    // On a phone with no height to spare, more new words wait until these cards are done unless both buttons fit on a line.
+    val learnsMore = stepsForGoal(state, today) && fewMore > 0 && (!tight || stepsWidth(today.waiting, fewMore) <= room)
     val colors = MaterialTheme.colorScheme
     Card(
         modifier.fillMaxWidth(),
@@ -318,13 +324,14 @@ internal fun StudyPanel(ui: StudyUi, state: StudyState, slipping: List<SlippingW
             else SideBySideOrStacked(Modifier.fillMaxWidth(), lead = true) {
                 MainButton(state, today, actions)
                 newCards(state, today)?.let { NewButton(it, actions) }
+                if (learnsMore) LearnMore(fewMore, actions)
             }
             Gap(Spacing.m, usual, PANEL_GAP)
             GoalMeter(ui.settings, today, counted = state == StudyState.GoalReached)
             when (state) {
                 StudyState.FirstWords -> if (note) Note(stringResource(Res.string.today_first_note))
                 StudyState.AfterBreak -> backNote(ui)?.let { Note(it) }
-                StudyState.StepsLeft -> if (!tight && !today.more().none) Note(stringResource(Res.string.today_steps_note))
+                StudyState.StepsLeft -> if (!tight && !today.more().none && !stepsForGoal(state, today)) Note(stringResource(Res.string.today_steps_note))
                 StudyState.MaxReached -> if (today.waiting > 0) Note(pluralStringResource(Res.plurals.today_steps_waiting, today.waiting, today.waiting))
                 StudyState.Paused -> PanelLink(stringResource(Res.string.today_change), actions.changeLimits)
                 else -> Unit
@@ -369,6 +376,22 @@ internal fun newCards(state: StudyState, today: TodayProgress): NewCards? = when
 }
 
 private val WITH_NEW = setOf(StudyState.Ready, StudyState.GoalReached, StudyState.AfterBreak, StudyState.Spread, StudyState.Paused, StudyState.MaxReached)
+
+/**
+ * Whether the cards in their first steps can still count for the day's goal, which the day's new cards alone may not
+ * reach. They come before more new ones then, as on the page a session waits on.
+ */
+internal fun stepsForGoal(state: StudyState, today: TodayProgress): Boolean = state == StudyState.StepsLeft && !today.streak.goalMetToday
+
+/** The room that **Study them now** and **Learn 5 more** need side by side. */
+@Composable
+private fun stepsWidth(waiting: Int, fresh: Int): Dp =
+    buttonWidth(pluralStringResource(Res.plurals.study_wait_go, waiting), icon = true) + Spacing.s +
+        buttonWidth(pluralStringResource(Res.plurals.today_learn_more, fresh, grouped(fresh)), icon = true)
+
+@Composable
+private fun LearnMore(fresh: Int, actions: StudyActions) =
+    PaleButton(Icons.Outlined.Add, pluralStringResource(Res.plurals.today_learn_more, fresh, grouped(fresh)), actions.more)
 
 @Composable
 private fun NewButton(cards: NewCards, actions: StudyActions, modifier: Modifier = Modifier) {
@@ -527,6 +550,7 @@ private fun MainButton(state: StudyState, today: TodayProgress, actions: StudyAc
             Button(onClick = actions.study, shapes = pressShapes(), modifier = modifier.arrowsStartHere().fillMaxWidth().heightIn(min = 52.dp)) {
                 ButtonText(Icons.Outlined.PlayArrow, studyLabel(state, today))
             }
+        stepsForGoal(state, today) -> PaleButton(Icons.Outlined.PlayArrow, pluralStringResource(Res.plurals.study_wait_go, today.waiting), actions.studyAhead)
         state == StudyState.NoneLeft -> PaleButton(Icons.Outlined.Add, stringResource(Res.string.today_choose_more), actions.chooseWords)
         // The title above has just counted reviews, so the button can leave the word out. A screen reader says it.
         more.reviews > 0 -> PaleButton(
@@ -535,7 +559,7 @@ private fun MainButton(state: StudyState, today: TodayProgress, actions: StudyAc
             actions.more,
             said = pluralStringResource(Res.plurals.today_review_more, more.reviews, grouped(more.reviews)),
         )
-        more.fresh > 0 -> PaleButton(Icons.Outlined.Add, pluralStringResource(Res.plurals.today_learn_more, more.fresh, grouped(more.fresh)), actions.more)
+        more.fresh > 0 -> LearnMore(more.fresh, actions)
         // Nothing more to offer: the session itself says when the cards are back, and can bring them forward.
         else -> PaleButton(Icons.Outlined.PlayArrow, stringResource(Res.string.today_study_button), actions.study)
     }

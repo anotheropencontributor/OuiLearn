@@ -404,4 +404,4 @@ internal fun Modifier.heardGround(current: Boolean, onHear: (() -> Unit)?): Modi
 private val HEARD_SIDE = 12.dp
 
 /** Half the space between two paragraphs. */
-private val HEARD_ABOVE = 8.dp
+internal val HEARD_ABOVE = 8.dp

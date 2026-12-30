@@ -854,7 +854,7 @@ private fun ReadingPage(
                             LazyColumn(
                                 Modifier.fillMaxSize(), state = cueList,
                                 contentPadding = PaddingValues(start = 20.dp, end = if (facing) rightPage + foldMargin else 20.dp, top = if (beside) 8.dp else 4.dp, bottom = if (paged && !panel && heard == null) 32.dp + PAGE_BAR_ROOM else 32.dp),
-                                verticalArrangement = Arrangement.spacedBy(16.dp),
+                                verticalArrangement = Arrangement.spacedBy(PARAGRAPHS_APART),
                             ) {
                                 // The overview has the way to listen at its foot; without it the page has it at its top.
                                 val listenTop: @Composable ColumnScope.() -> Unit = {
@@ -1310,7 +1310,8 @@ private fun AboutText(note: String, modifier: Modifier = Modifier) {
 
 /**
  * Text with a button at its end, the button level with the text's first line however many lines
- * follow. A single line is centred in the button's height. What is [facing] it starts level with it on
+ * follow. The button reaches into the space between two paragraphs, so that a paragraph of one line
+ * stands no further from the next than a longer one does. What is [facing] it starts level with it on
  * the other side of the fold, a [gap] beyond the row's own width.
  */
 @Composable
@@ -1323,7 +1324,7 @@ private fun FirstLineRow(line: TextUnit, text: @Composable () -> Unit, button: @
         val side = measurables[1].measure(Constraints())
         val body = measurables[0].measure(Constraints(maxWidth = (constraints.maxWidth - side.width).coerceAtLeast(0)))
         val across = measurables.getOrNull(2)?.measure(Constraints())
-        val own = maxOf(body.height, side.height)
+        val own = maxOf(body.height, side.height - PARAGRAPHS_APART.roundToPx())
         val top = (own - body.height) / 2
         val height = maxOf(own, top + (across?.height ?: 0))
         val buttonTop = top + (line.roundToPx() - side.height) / 2
@@ -1334,6 +1335,8 @@ private fun FirstLineRow(line: TextUnit, text: @Composable () -> Unit, button: @
         }
     }
 }
+
+private val PARAGRAPHS_APART = HEARD_ABOVE * 2
 
 @Composable
 private fun Glossary(text: ReadingText) {

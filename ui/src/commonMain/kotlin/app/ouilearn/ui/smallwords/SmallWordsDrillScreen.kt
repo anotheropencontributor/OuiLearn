@@ -331,7 +331,7 @@ fun SmallWordsDrillScreen(
                         Question(
                             question,
                             why = whyOf(asking, question),
-                            about = { word -> asking.aboutPicked(question, word) },
+                            about = { word -> asking.aboutAnswer(question, word) },
                             aboutTyped = { word -> asking.aboutTyped(question, word) },
                             key = key,
                             settings = s,
@@ -489,7 +489,7 @@ private fun Question(
                     FrenchText(filledSentence(question, shown), ExampleStyle.copy(fontFamily = LocalCardFont.current), answered = true)
                     Text(why, style = MaterialTheme.typography.bodyMedium)
                     // Beside why the right word fits, why the other one doesn't.
-                    val other = picked?.takeIf { !good }?.let { word -> question.choice(word) }?.let(about)
+                    val other = picked?.takeIf { !good }?.let(about)
                     if (other != null) Text(said(other), style = MaterialTheme.typography.bodyMedium)
                     val others = (listOf(question.answer) + question.also) - shown
                     if (others.isNotEmpty()) {

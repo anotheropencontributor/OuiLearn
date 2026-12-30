@@ -270,9 +270,10 @@ def faults():
     for row in every:
         called.setdefault(row["group"], set()).update((row["fr"], row["about"].split(";")[0].strip(), row["reason"], *(a.strip() for a in row["answer"].split(";"))))
     out += [f"{PICKED.name}: {n['group']} has nothing called {name}, for {n['word']}" for n in NOTES if n["group"] in called for name in n["for"] if name not in called[n["group"]]]
-    # A note that no wrong choice leads to. A word that is never offered can have one, for a learner who types it.
+    # A note that no wrong word leads to, picked or typed. A word that is never offered can have one for any question.
     wrong = [(row, word) for row in every for word in ([row["extra"]] if row["group"] == "order" else choices(row))]
-    shown = {id(n) for row, word in wrong for n in notes(row, word, row["answer"].split(";")[0].strip())}
+    typed = [(row, n["word"]) for row in every if row["group"] != "order" for n in NOTES if n["group"] == row["group"] and (n["for"] or "{" in n["en"]) and WHOLE.get(n["word"], n["word"]) not in {WHOLE.get(w, w) for w in choices(row)}]
+    shown = {id(n) for row, word in wrong + typed for n in notes(row, word, row["answer"].split(";")[0].strip())}
     offered = {(row["group"], WHOLE.get(word, word)) for row, word in wrong}
     for n in NOTES:
         if n["group"] in CHOICES and id(n) not in shown and ((n["group"], WHOLE.get(n["word"], n["word"])) in offered or n["for"] or "{" in n["en"]):

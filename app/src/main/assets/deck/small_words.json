@@ -1,5 +1,5 @@
 {
- "version": 13,
+ "version": 14,
  "license": "CC BY-SA 4.0",
  "reasons": {
   "du-de:masculine": {
@@ -642,6 +642,10 @@
    "en": "A set phrase to learn whole: « {x} ».",
    "fr": "Une expression à retenir en entier : « {x} »."
   },
+  "tout:set_tous": {
+   "en": "A set phrase to learn whole: « {x} ». « En tous cas » is right too, but less usual.",
+   "fr": "Une expression à retenir en entier : « {x} ». « En tous cas » se dit aussi, mais c'est plus rare."
+  },
   "dans-en:later": {
    "en": "Dans counts from now: it happens at the end of « {x} ».",
    "fr": "Dans compte à partir de maintenant : cela arrive au bout de « {x} »."
@@ -807,6 +811,12 @@
    "word": "dans",
    "en": "Dans is for being inside something: dans le train. The name of a country takes another word.",
    "fr": "Dans veut dire à l'intérieur : dans le train. Devant un nom de pays, il faut un autre mot."
+  },
+  {
+   "group": "countries-in",
+   "word": "a",
+   "en": "A is a form of avoir: elle a un vélo. The small word has an accent: à.",
+   "fr": "A est une forme d'avoir : elle a un vélo. Le petit mot prend un accent : à."
   },
   {
    "group": "countries-from",
@@ -1214,6 +1224,26 @@
    "fr": "Une va avec une chose que l'on compte : un pain, deux pains."
   },
   {
+   "group": "du-de",
+   "word": "un",
+   "for": [
+    "negative",
+    "negative_vowel"
+   ],
+   "en": "After « ne … {x} », un becomes de too: je n'ai pas de voiture. « Pas un » means “not a single one”.",
+   "fr": "Après « ne … {x} », un devient de aussi : je n'ai pas de voiture. « Pas un » veut dire « pas un seul »."
+  },
+  {
+   "group": "du-de",
+   "word": "une",
+   "for": [
+    "negative",
+    "negative_vowel"
+   ],
+   "en": "After « ne … {x} », une becomes de too: je n'ai pas de voiture. « Pas une » means “not a single one”.",
+   "fr": "Après « ne … {x} », une devient de aussi : je n'ai pas de voiture. « Pas une » veut dire « pas une seule »."
+  },
+  {
    "group": "me-te-se",
    "word": "me",
    "en": "Me is for je: je me lève. With another subject it means “me”: elle me réveille, she wakes me up.",
@@ -1396,14 +1426,14 @@
   {
    "group": "quel",
    "word": "qu'est-ce que",
-   "en": "Qu'est-ce que asks “what” with no noun after it: qu'est-ce que tu lis ?",
-   "fr": "Qu'est-ce que pose une question sans nom juste après : qu'est-ce que tu lis ?"
+   "en": "Qu'est-ce que asks “what” about a verb: qu'est-ce que tu lis ? Here it's about a noun, « {x} ».",
+   "fr": "Qu'est-ce que pose une question sur un verbe : qu'est-ce que tu lis ? Ici, la question porte sur un nom, « {x} »."
   },
   {
    "group": "quel",
    "word": "que",
-   "en": "Que asks “what” with no noun after it: qu'est-ce que tu lis ?",
-   "fr": "Que pose une question sans nom juste après : qu'est-ce que tu lis ?"
+   "en": "Que asks “what” about a verb: qu'est-ce que tu lis ? Here it's about a noun, « {x} ».",
+   "fr": "Que pose une question sur un verbe : qu'est-ce que tu lis ? Ici, la question porte sur un nom, « {x} »."
   },
   {
    "group": "quel",
@@ -1414,20 +1444,29 @@
   {
    "group": "quel",
    "word": "laquelle",
-   "en": "Laquelle stands for a noun already named: ces livres, lequel veux-tu ? The noun is in the sentence here.",
-   "fr": "Laquelle remplace un nom déjà cité : ces livres, lequel veux-tu ? Ici, le nom est dans la phrase."
+   "en": "Laquelle stands for a noun already named: ces robes, laquelle veux-tu ? The noun is in the sentence here.",
+   "fr": "Laquelle remplace un nom déjà cité : ces robes, laquelle veux-tu ? Ici, le nom est dans la phrase."
   },
   {
    "group": "quel",
    "word": "lesquels",
-   "en": "Lesquels stands for a noun already named: ces livres, lequel veux-tu ? The noun is in the sentence here.",
-   "fr": "Lesquels remplace un nom déjà cité : ces livres, lequel veux-tu ? Ici, le nom est dans la phrase."
+   "en": "Lesquels stands for a noun already named: ces livres, lesquels veux-tu ? The noun is in the sentence here.",
+   "fr": "Lesquels remplace un nom déjà cité : ces livres, lesquels veux-tu ? Ici, le nom est dans la phrase."
   },
   {
    "group": "quel",
    "word": "lesquelles",
-   "en": "Lesquelles stands for a noun already named: ces livres, lequel veux-tu ? The noun is in the sentence here.",
-   "fr": "Lesquelles remplace un nom déjà cité : ces livres, lequel veux-tu ? Ici, le nom est dans la phrase."
+   "en": "Lesquelles stands for a noun already named: ces robes, lesquelles veux-tu ? The noun is in the sentence here.",
+   "fr": "Lesquelles remplace un nom déjà cité : ces robes, lesquelles veux-tu ? Ici, le nom est dans la phrase."
+  },
+  {
+   "group": "quel",
+   "word": "lesquelles",
+   "for": [
+    "Tu connais les conditions ? Non, ___ sont-elles ?"
+   ],
+   "en": "Lesquelles would ask “which ones”, to pick some of them. To ask what they are, it's quelles.",
+   "fr": "Lesquelles demanderait d'en choisir certaines. Pour demander ce qu'elles sont, on dit quelles."
   },
   {
    "group": "ce-cet",
@@ -1563,7 +1602,7 @@
    "for": [
     "noun"
    ],
-   "en": "“She's” isn't always elle est, which takes an adjective, or a job with no article: elle est grande, elle est médecin.",
+   "en": "“She's” and “it's” aren't always elle est, which takes an adjective, or a job with no article: elle est grande, elle est médecin.",
    "fr": "Elle est va avec un adjectif, ou un métier sans article : elle est grande, elle est médecin."
   },
   {
@@ -1868,6 +1907,24 @@
   },
   {
    "group": "le-lui",
+   "word": "la",
+   "for": [
+    "direct_vowel"
+   ],
+   "en": "La is for a feminine word, and it becomes l' before a vowel sound: aider Marie, je l'aide.",
+   "fr": "La remplace un mot féminin, et devient l' devant un son de voyelle : aider Marie, je l'aide."
+  },
+  {
+   "group": "le-lui",
+   "word": "la",
+   "for": [
+    "J'adore ce livre. Je ___ ai lu deux fois."
+   ],
+   "en": "La is for a feminine word, and it becomes l' before a vowel sound: aider Marie, je l'aide.",
+   "fr": "La remplace un mot féminin, et devient l' devant un son de voyelle : aider Marie, je l'aide."
+  },
+  {
+   "group": "le-lui",
    "word": "l'",
    "for": [
     "direct_p"
@@ -1942,15 +1999,13 @@
     "expliquer",
     "demander",
     "permettre",
-    "conseiller",
     "interdire",
     "souhaiter",
     "reprocher",
     "cacher",
     "consacrer",
     "pardonner",
-    "devoir",
-    "servir"
+    "devoir"
    ],
    "en": "Le would be the thing, and not the person: « {x} quelque chose à quelqu'un ».",
    "fr": "Le remplacerait la chose, et non la personne : « {x} quelque chose à quelqu'un »."
@@ -1971,15 +2026,13 @@
     "expliquer",
     "demander",
     "permettre",
-    "conseiller",
     "interdire",
     "souhaiter",
     "reprocher",
     "cacher",
     "consacrer",
     "pardonner",
-    "devoir",
-    "servir"
+    "devoir"
    ],
    "en": "La would be the thing, and not the person: « {x} quelque chose à quelqu'un ».",
    "fr": "La remplacerait la chose, et non la personne : « {x} quelque chose à quelqu'un »."
@@ -2000,15 +2053,13 @@
     "expliquer",
     "demander",
     "permettre",
-    "conseiller",
     "interdire",
     "souhaiter",
     "reprocher",
     "cacher",
     "consacrer",
     "pardonner",
-    "devoir",
-    "servir"
+    "devoir"
    ],
    "en": "L' would be the thing, and not the person: « {x} quelque chose à quelqu'un ».",
    "fr": "L' remplacerait la chose, et non la personne : « {x} quelque chose à quelqu'un »."
@@ -2029,18 +2080,70 @@
     "expliquer",
     "demander",
     "permettre",
-    "conseiller",
     "interdire",
     "souhaiter",
     "reprocher",
     "cacher",
     "consacrer",
     "pardonner",
-    "devoir",
-    "servir"
+    "devoir"
    ],
    "en": "Les would be the things, and not the people: « {x} quelque chose à quelqu'un ».",
    "fr": "Les remplacerait les choses, et non les personnes : « {x} quelque chose à quelqu'un »."
+  },
+  {
+   "group": "le-lui",
+   "word": "le",
+   "for": [
+    "conseiller"
+   ],
+   "en": "Conseiller Paul is to advise Paul, with nothing after it. To recommend a thing, it's conseiller quelque chose à quelqu'un.",
+   "fr": "On conseille Paul, sans rien après. Quand on recommande une chose, on la conseille à quelqu'un."
+  },
+  {
+   "group": "le-lui",
+   "word": "la",
+   "for": [
+    "conseiller"
+   ],
+   "en": "Conseiller Paul is to advise Paul, with nothing after it. To recommend a thing, it's conseiller quelque chose à quelqu'un.",
+   "fr": "On conseille Paul, sans rien après. Quand on recommande une chose, on la conseille à quelqu'un."
+  },
+  {
+   "group": "le-lui",
+   "word": "la",
+   "for": [
+    "servir"
+   ],
+   "en": "Servir Paul is to serve Paul, with nothing after it. With what he gets, here « à boire », it's servir à boire à quelqu'un.",
+   "fr": "On sert Paul, sans rien après. Quand on dit ce qu'on lui donne, ici « à boire », on sert à boire à quelqu'un."
+  },
+  {
+   "group": "le-lui",
+   "word": "l'",
+   "for": [
+    "servir"
+   ],
+   "en": "Servir Paul is to serve Paul, with nothing after it. With what he gets, here « à boire », it's servir à boire à quelqu'un.",
+   "fr": "On sert Paul, sans rien après. Quand on dit ce qu'on lui donne, ici « à boire », on sert à boire à quelqu'un."
+  },
+  {
+   "group": "le-lui",
+   "word": "les",
+   "for": [
+    "conseiller"
+   ],
+   "en": "Conseiller Paul is to advise Paul, with nothing after it. To recommend a thing, it's conseiller quelque chose à quelqu'un.",
+   "fr": "On conseille Paul, sans rien après. Quand on recommande une chose, on la conseille à quelqu'un."
+  },
+  {
+   "group": "le-lui",
+   "word": "les",
+   "for": [
+    "servir"
+   ],
+   "en": "Servir Paul is to serve Paul, with nothing after it. With what he gets, here « à boire », it's servir à boire à quelqu'un.",
+   "fr": "On sert Paul, sans rien après. Quand on dit ce qu'on lui donne, ici « à boire », on sert à boire à quelqu'un."
   },
   {
    "group": "le-lui",
@@ -2059,7 +2162,7 @@
     "rendre justice"
    ],
    "en": "English has no “to” here, but French says « {x} à quelqu'un », and le never stands for à.",
-   "fr": "Le verbe anglais n'a pas de préposition, mais on dit « {x} à quelqu'un », et le ne remplace jamais à."
+   "fr": "L'anglais ne met pas « to » ici, mais on dit « {x} à quelqu'un », et le ne remplace jamais à."
   },
   {
    "group": "le-lui",
@@ -2078,7 +2181,7 @@
     "rendre justice"
    ],
    "en": "English has no “to” here, but French says « {x} à quelqu'un », and la never stands for à.",
-   "fr": "Le verbe anglais n'a pas de préposition, mais on dit « {x} à quelqu'un », et la ne remplace jamais à."
+   "fr": "L'anglais ne met pas « to » ici, mais on dit « {x} à quelqu'un », et la ne remplace jamais à."
   },
   {
    "group": "le-lui",
@@ -2097,7 +2200,7 @@
     "rendre justice"
    ],
    "en": "English has no “to” here, but French says « {x} à quelqu'un », and l' never stands for à.",
-   "fr": "Le verbe anglais n'a pas de préposition, mais on dit « {x} à quelqu'un », et l' ne remplace jamais à."
+   "fr": "L'anglais ne met pas « to » ici, mais on dit « {x} à quelqu'un », et l' ne remplace jamais à."
   },
   {
    "group": "le-lui",
@@ -2116,7 +2219,7 @@
     "rendre justice"
    ],
    "en": "English has no “to” here, but French says « {x} à quelqu'un », and les never stands for à.",
-   "fr": "Le verbe anglais n'a pas de préposition, mais on dit « {x} à quelqu'un », et les ne remplace jamais à."
+   "fr": "L'anglais ne met pas « to » ici, mais on dit « {x} à quelqu'un », et les ne remplace jamais à."
   },
   {
    "group": "le-lui",
@@ -2125,7 +2228,7 @@
     "manquer"
    ],
    "en": "French turns “to miss” around, and the one who feels it has à: Paul manque à Léa, Léa misses Paul.",
-   "fr": "La personne qui ressent le manque a la préposition à : Paul manque à Léa, c'est Léa qui est triste."
+   "fr": "À introduit la personne qui ressent le manque : Paul manque à Léa, c'est Léa qui est triste."
   },
   {
    "group": "le-lui",
@@ -2134,7 +2237,7 @@
     "manquer"
    ],
    "en": "French turns “to miss” around, and the one who feels it has à: Paul manque à Léa, Léa misses Paul.",
-   "fr": "La personne qui ressent le manque a la préposition à : Paul manque à Léa, c'est Léa qui est triste."
+   "fr": "À introduit la personne qui ressent le manque : Paul manque à Léa, c'est Léa qui est triste."
   },
   {
    "group": "le-lui",
@@ -2143,7 +2246,7 @@
     "manquer"
    ],
    "en": "French turns “to miss” around, and the one who feels it has à: Paul manque à Léa, Léa misses Paul.",
-   "fr": "La personne qui ressent le manque a la préposition à : Paul manque à Léa, c'est Léa qui est triste."
+   "fr": "À introduit la personne qui ressent le manque : Paul manque à Léa, c'est Léa qui est triste."
   },
   {
    "group": "le-lui",
@@ -2152,7 +2255,7 @@
     "plaire"
    ],
    "en": "French turns “to like” around, and the one who likes it has à: ce film plaît à Léa, Léa likes this film.",
-   "fr": "La personne qui aime a la préposition à : ce film plaît à Léa, c'est Léa qui aime."
+   "fr": "À introduit la personne qui aime : ce film plaît à Léa, c'est Léa qui aime."
   },
   {
    "group": "le-lui",
@@ -2161,7 +2264,7 @@
     "plaire"
    ],
    "en": "French turns “to like” around, and the one who likes it has à: ce film plaît à Léa, Léa likes this film.",
-   "fr": "La personne qui aime a la préposition à : ce film plaît à Léa, c'est Léa qui aime."
+   "fr": "À introduit la personne qui aime : ce film plaît à Léa, c'est Léa qui aime."
   },
   {
    "group": "le-lui",
@@ -2170,7 +2273,7 @@
     "plaire"
    ],
    "en": "French turns “to like” around, and the one who likes it has à: ce film plaît à Léa, Léa likes this film.",
-   "fr": "La personne qui aime a la préposition à : ce film plaît à Léa, c'est Léa qui aime."
+   "fr": "À introduit la personne qui aime : ce film plaît à Léa, c'est Léa qui aime."
   },
   {
    "group": "le-lui",
@@ -2179,7 +2282,7 @@
     "plaire"
    ],
    "en": "French turns “to like” around, and the one who likes it has à: ce film plaît à Léa, Léa likes this film.",
-   "fr": "La personne qui aime a la préposition à : ce film plaît à Léa, c'est Léa qui aime."
+   "fr": "À introduit la personne qui aime : ce film plaît à Léa, c'est Léa qui aime."
   },
   {
    "group": "le-lui",
@@ -2425,8 +2528,8 @@
    "for": [
     "en vouloir à quelqu'un"
    ],
-   "en": "En stands for what you hold against someone: en vouloir à Paul de son retard.",
-   "fr": "En remplace ce que l'on reproche : en vouloir à Paul de son retard."
+   "en": "En is part of the phrase: j'en veux à Paul, I hold it against Paul. It never changes to y.",
+   "fr": "En fait partie de l'expression : j'en veux à Paul, je lui reproche quelque chose. On ne le remplace jamais par y."
   },
   {
    "group": "y-en",
@@ -2566,20 +2669,20 @@
   {
    "group": "y-en",
    "word": "lui",
-   "en": "Lui stands for à and a person: parler à Paul, je lui parle.",
-   "fr": "Lui remplace à et une personne : parler à Paul, je lui parle."
+   "en": "Lui mostly stands for à and a person: parler à Paul, je lui parle.",
+   "fr": "Lui remplace surtout à et une personne : parler à Paul, je lui parle."
   },
   {
    "group": "y-en",
    "word": "leur",
-   "en": "Leur stands for à and several people: parler à mes amis, je leur parle.",
-   "fr": "Leur remplace à et plusieurs personnes : parler à mes amis, je leur parle."
+   "en": "Leur mostly stands for à and several people: parler à mes amis, je leur parle.",
+   "fr": "Leur remplace surtout à et plusieurs personnes : parler à mes amis, je leur parle."
   },
   {
    "group": "y-en",
    "word": "là",
-   "en": "Là goes after the verb: je vais là.",
-   "fr": "Là se place après le verbe : je vais là."
+   "en": "Là goes after the verb, and no hyphen joins it: je vais là, va là.",
+   "fr": "Là se place après le verbe, sans trait d'union : je vais là, va là."
   },
   {
    "group": "a-de",
@@ -2653,8 +2756,8 @@
    "for": [
     "aimer"
    ],
-   "en": "Aimer à is found in old books. Today nothing follows aimer: j'aime lire.",
-   "fr": "Aimer à se trouve dans les vieux livres. Aujourd'hui, rien ne suit aimer : j'aime lire."
+   "en": "Aimer à is literary: j'aime à croire que tout ira bien. In everyday French nothing follows aimer: j'aime lire.",
+   "fr": "Aimer à est littéraire : j'aime à croire que tout ira bien. Dans la langue courante, rien ne suit aimer : j'aime lire."
   },
   {
    "group": "a-de",
@@ -3081,8 +3184,8 @@
    "for": [
     "time"
    ],
-   "en": "« Le jour que » is found in old books. Today it's le jour où.",
-   "fr": "« Le jour que » se trouve dans les vieux livres. Aujourd'hui, on dit le jour où."
+   "en": "« Le jour que » is mostly found in books. The usual form is le jour où.",
+   "fr": "« Le jour que » se trouve surtout dans les livres. La forme courante est le jour où."
   },
   {
    "group": "qui-que",
@@ -3219,20 +3322,20 @@
   {
    "group": "qui-que",
    "word": "ce qui",
-   "en": "Ce qui has no noun before it: je vois ce qui brille. There is one here.",
-   "fr": "Ce qui s'emploie sans nom devant lui : je vois ce qui brille. Il y en a un ici."
+   "en": "Ce qui has nothing before it to stand for: je vois ce qui brille. Here, the word before the gap says who or what it is.",
+   "fr": "Ce qui s'emploie quand rien n'est nommé avant : je vois ce qui brille. Ici, le mot placé avant dit de qui ou de quoi l'on parle."
   },
   {
    "group": "qui-que",
    "word": "ce que",
-   "en": "Ce que has no noun before it: je vois ce qui brille. There is one here.",
-   "fr": "Ce que s'emploie sans nom devant lui : je vois ce qui brille. Il y en a un ici."
+   "en": "Ce que has nothing before it to stand for: je vois ce que tu fais. Here, the word before the gap says who or what it is.",
+   "fr": "Ce que s'emploie quand rien n'est nommé avant : je vois ce que tu fais. Ici, le mot placé avant dit de qui ou de quoi l'on parle."
   },
   {
    "group": "qui-que",
    "word": "ce dont",
-   "en": "Ce dont has no noun before it: je vois ce qui brille. There is one here.",
-   "fr": "Ce dont s'emploie sans nom devant lui : je vois ce qui brille. Il y en a un ici."
+   "en": "Ce dont has nothing before it to stand for: je vois ce dont tu parles. Here, the word before the gap says who or what it is.",
+   "fr": "Ce dont s'emploie quand rien n'est nommé avant : je vois ce dont tu parles. Ici, le mot placé avant dit de qui ou de quoi l'on parle."
   },
   {
    "group": "qui-que",
@@ -3249,20 +3352,26 @@
   {
    "group": "qui-que",
    "word": "laquelle",
-   "en": "Laquelle goes after a preposition: le stylo avec lequel j'écris.",
-   "fr": "Laquelle vient après une préposition : le stylo avec lequel j'écris."
+   "en": "Laquelle goes after a preposition: la clé avec laquelle j'ouvre.",
+   "fr": "Laquelle vient après une préposition : la clé avec laquelle j'ouvre."
   },
   {
    "group": "qui-que",
    "word": "lesquels",
-   "en": "Lesquels goes after a preposition: le stylo avec lequel j'écris.",
-   "fr": "Lesquels vient après une préposition : le stylo avec lequel j'écris."
+   "en": "Lesquels goes after a preposition: les stylos avec lesquels j'écris.",
+   "fr": "Lesquels vient après une préposition : les stylos avec lesquels j'écris."
   },
   {
    "group": "qui-que",
    "word": "lesquelles",
-   "en": "Lesquelles goes after a preposition: le stylo avec lequel j'écris.",
-   "fr": "Lesquelles vient après une préposition : le stylo avec lequel j'écris."
+   "en": "Lesquelles goes after a preposition: les clés avec lesquelles j'ouvre.",
+   "fr": "Lesquelles vient après une préposition : les clés avec lesquelles j'ouvre."
+  },
+  {
+   "group": "qui-que",
+   "word": "ou",
+   "en": "Ou is “or”: thé ou café ? The word for a place or a time has an accent: où.",
+   "fr": "Ou propose un choix : thé ou café ? Pour un lieu ou un moment, on met un accent : où."
   },
   {
    "group": "lequel",
@@ -3345,8 +3454,8 @@
     "thing_mp",
     "thing_fp"
    ],
-   "en": "After « {y} », qui is only for people: l'ami avec qui je parle.",
-   "fr": "Après « {y} », qui ne va qu'avec des personnes : l'ami avec qui je parle."
+   "en": "After « {y} », qui is for people: l'ami avec qui je parle.",
+   "fr": "Après « {y} », qui va avec des personnes : l'ami avec qui je parle."
   },
   {
    "group": "lequel",
@@ -3360,8 +3469,8 @@
   {
    "group": "lequel",
    "word": "à qui",
-   "en": "À qui is only for people: l'ami à qui j'écris.",
-   "fr": "À qui ne va qu'avec des personnes : l'ami à qui j'écris."
+   "en": "À qui is for people: l'ami à qui j'écris.",
+   "fr": "À qui va avec des personnes : l'ami à qui j'écris."
   },
   {
    "group": "lequel",
@@ -3374,6 +3483,12 @@
    ],
    "en": "Dont stands for a plain de: parler de ce film, le film dont je parle. It can't follow « {y} ».",
    "fr": "Dont remplace de tout seul : parler de ce film, le film dont je parle. Il ne convient pas avec « {y} »."
+  },
+  {
+   "group": "lequel",
+   "word": "dont",
+   "en": "Dont never follows a preposition, and it can't mean “which one”: le film dont je parle.",
+   "fr": "Dont ne suit jamais une préposition, et ne sert pas à choisir : le film dont je parle."
   },
   {
    "group": "lequel",
@@ -3488,20 +3603,20 @@
   {
    "group": "ce-qui",
    "word": "qui",
-   "en": "Alone, qui needs a noun before it, or means “who”: le train qui arrive, qui est là ?",
-   "fr": "Tout seul, qui suit un nom, ou parle d'une personne : le train qui arrive, qui est là ?"
+   "en": "Alone, qui stands for the noun just before it, or means “who”: le train qui arrive, qui est là ?",
+   "fr": "Tout seul, qui remplace le nom placé juste avant, ou parle d'une personne : le train qui arrive, qui est là ?"
   },
   {
    "group": "ce-qui",
    "word": "que",
-   "en": "Alone, que needs a noun before it, as in le livre que je lis, or means “that”: je sais que tu viens.",
-   "fr": "Tout seul, que suit un nom, comme dans le livre que je lis, ou un verbe : je sais que tu viens."
+   "en": "Alone, que stands for the noun just before it, as in le livre que je lis, or means “that”: je sais que tu viens.",
+   "fr": "Tout seul, que remplace le nom placé juste avant, comme dans le livre que je lis, ou suit un verbe : je sais que tu viens."
   },
   {
    "group": "ce-qui",
    "word": "dont",
-   "en": "Alone, dont needs a noun before it: le film dont je parle.",
-   "fr": "Tout seul, dont suit un nom : le film dont je parle."
+   "en": "Alone, dont stands for the noun just before it: le film dont je parle. Here, that isn't what is meant.",
+   "fr": "Tout seul, dont remplace le nom placé juste avant : le film dont je parle. Ici, ce n'est pas de lui qu'il s'agit."
   },
   {
    "group": "ce-qui",
@@ -3518,8 +3633,8 @@
   {
    "group": "ce-qui",
    "word": "qu'est-ce qui",
-   "en": "Qu'est-ce qui is for a direct question: qu'est-ce que tu dis ? Inside a sentence, another form takes its place.",
-   "fr": "Qu'est-ce qui sert à poser une question directe : qu'est-ce que tu dis ? Dans une phrase, une autre forme le remplace."
+   "en": "Qu'est-ce qui is for a direct question: qu'est-ce qui se passe ? Inside a sentence, another form takes its place.",
+   "fr": "Qu'est-ce qui sert à poser une question directe : qu'est-ce qui se passe ? Dans une phrase, une autre forme le remplace."
   },
   {
    "group": "bon-bien",
@@ -3916,7 +4031,7 @@
    "for": [
     "faire de son mieux"
    ],
-   "en": "What you do well or better takes a word for verbs. Bon is for a noun: un bon café.",
+   "en": "With faire, it's bien or mieux. Bon is for a noun: un bon café.",
    "fr": "Avec le verbe faire, on dit bien ou mieux. Bon qualifie un nom : un bon café."
   },
   {
@@ -5152,13 +5267,19 @@
     "au nom de"
    ],
    "en": "« En mon nom » is in my name, or on my behalf. Before de, it's au nom de.",
-   "fr": "« En mon nom » veut dire pour moi. Devant de, on dit au nom de."
+   "fr": "« En mon nom » veut dire à ma place, ou de ma part. Devant de, on dit au nom de."
   },
   {
    "group": "dans-en",
    "word": "il y a",
    "en": "Il y a, with a length of time, means “ago”: il y a deux ans.",
    "fr": "Il y a, avec une durée, compte vers le passé : il y a deux ans."
+  },
+  {
+   "group": "dans-en",
+   "word": "a",
+   "en": "A is a form of avoir: elle a un vélo. The small word has an accent: à.",
+   "fr": "A est une forme d'avoir : elle a un vélo. Le petit mot prend un accent : à."
   },
   {
    "group": "order",
@@ -19929,12 +20050,12 @@
   {
    "group": "y-en",
    "level": "B1",
-   "fr": "Ce voyage est son rêve. Il ___ rêve la nuit.",
-   "en": "This trip is his dream. He dreams about it at night.",
+   "fr": "Les critiques ? Il s'___ moque.",
+   "en": "Criticism? He doesn't care about it.",
    "reason": "y-en:verb_de",
    "point": "y-en",
    "about": [
-    "rêver"
+    "se moquer"
    ],
    "answer": "en",
    "choices": [
@@ -20953,12 +21074,12 @@
   {
    "group": "y-en",
    "level": "C1",
-   "fr": "Le débat est vif, et la presse s'___ mêle.",
-   "en": "The debate is lively, and the press is getting involved.",
+   "fr": "Le débat s'éternise, et le public s'___ désintéresse.",
+   "en": "The debate is dragging on, and the public is losing interest in it.",
    "reason": "y-en:verb_de",
    "point": "y-en",
    "about": [
-    "se mêler"
+    "se désintéresser"
    ],
    "answer": "en",
    "choices": [
@@ -33554,7 +33675,7 @@
    "level": "B1",
    "fr": "En ___ cas, je t'appelle demain.",
    "en": "In any case, I'll call you tomorrow.",
-   "reason": "tout:set",
+   "reason": "tout:set_tous",
    "point": "tout",
    "about": [
     "en tout cas"
@@ -35684,7 +35805,7 @@
    "group": "dans-en",
    "level": "B2",
    "fr": "La ville a doublé ___ trente ans.",
-   "en": "The town has doubled in size in thirty years.",
+   "en": "The town doubled in size in thirty years.",
    "reason": "dans-en:takes",
    "point": "duree",
    "about": [

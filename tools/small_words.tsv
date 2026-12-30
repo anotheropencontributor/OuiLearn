@@ -798,7 +798,7 @@ y-en	B1	Tu parles de ton travail à table ? Non, je n'___ parle jamais.	en		verb
 y-en	B1	Il y a des araignées dans la cave. Elle ___ a peur.	en		verb_de	avoir peur	There are spiders in the cellar. She's scared of them.
 y-en	B1	Tu te souviens de ce voyage ? Oui, je m'___ souviens bien.	en		verb_de	se souvenir	“Do you remember that trip?” “Yes, I remember it well.”
 y-en	B1	Tu joues du piano ? J'___ joue depuis dix ans.	en		verb_de	jouer	“Do you play the piano?” “I've been playing for ten years.”
-y-en	B1	Ce voyage est son rêve. Il ___ rêve la nuit.	en		verb_de	rêver	This trip is his dream. He dreams about it at night.
+y-en	B1	Les critiques ? Il s'___ moque.	en		verb_de	se moquer	Criticism? He doesn't care about it.
 y-en	B1	Vous êtes contents de l'hôtel ? Nous ___ sommes très contents.	en		verb_de	être content	“Are you happy with the hotel?” “We're very happy with it.”
 y-en	B1	Le jardin est à elle. Elle s'___ occupe le matin.	en		verb_de	s'occuper	The garden is hers. She looks after it in the morning.
 y-en	B1	Il entre dans la banque et il ___ sort tout de suite.	en		from	de la banque	He goes into the bank and comes out again straight away.
@@ -862,7 +862,7 @@ y-en	C1	Cette théorie séduit, mais peu de chercheurs ___ souscrivent.	y		verb_
 y-en	C1	La tentation était grande, et il ___ a cédé.	y		verb_a	céder	The temptation was great, and he gave in to it.
 y-en	C1	Ce traité est ancien, mais tous s'___ réclament encore.	en		verb_de	se réclamer	The treaty is old, but everyone still invokes it.
 y-en	C1	Il a obtenu gain de cause et s'___ félicite.	en		verb_de	se féliciter	He won his case and is very pleased about it.
-y-en	C1	Le débat est vif, et la presse s'___ mêle.	en		verb_de	se mêler	The debate is lively, and the press is getting involved.
+y-en	C1	Le débat s'éternise, et le public s'___ désintéresse.	en		verb_de	se désintéresser	The debate is dragging on, and the public is losing interest in it.
 y-en	C1	Le règlement est strict : nul ne saurait ___ déroger.	y		verb_a	déroger	The rules are strict: no one may depart from them.
 
 a-de	A2	Je commence ___ comprendre.	à; de		takes_a	commencer	I'm starting to understand.
@@ -1637,7 +1637,7 @@ tout	B1	Ses mains sont ___ froides.	toutes		very_fp	froides	Her hands are very c
 tout	B1	Ils habitent ___ près de la gare.	tout		very_m	près	They live very near the station.
 tout	B1	Il s'est arrêté ___ à coup.	tout		set	tout à coup	He stopped all of a sudden.
 tout	B1	Vous avez ___ à fait raison.	tout		set	tout à fait	You're quite right.
-tout	B1	En ___ cas, je t'appelle demain.	tout; tous		set	en tout cas	In any case, I'll call you tomorrow.
+tout	B1	En ___ cas, je t'appelle demain.	tout; tous		set_tous	en tout cas	In any case, I'll call you tomorrow.
 tout	B1	De ___ façon, il est trop tard.	toute		set	de toute façon	Anyway, it's too late.
 tout	B1	Elle marche ___ seule depuis hier.	toute		very_f	seule	She has been walking on her own since yesterday.
 tout	B1	On vend ___ sortes de fruits ici.	toutes		set	toutes sortes de	They sell all kinds of fruit here.
@@ -1754,7 +1754,7 @@ dans-en	B1	Il est resté deux ans ___ prison.	en		bare	prison	He spent two years
 dans-en	B1	Elle portait une veste ___ cuir.	en		made_of	cuir	She was wearing a leather jacket.
 dans-en	B1	Coupe la tarte ___ six.	en		into	six	Cut the tart into six.
 dans-en	B2	Les travaux commenceront ___ une quinzaine de jours.	dans		later	une quinzaine de jours	The work will begin in about two weeks.
-dans-en	B2	La ville a doublé ___ trente ans.	en		takes	trente ans	The town has doubled in size in thirty years.
+dans-en	B2	La ville a doublé ___ trente ans.	en		takes	trente ans	The town doubled in size in thirty years.
 dans-en	B2	Les ventes ont baissé de moitié ___ un an.	en		takes	un an	Sales fell by half in a year.
 dans-en	B2	Il n'a pas dit un mot ___ le début du repas.	depuis		since	le début du repas	He hasn't said a word since the start of the meal.
 dans-en	B2	Tout va mieux ___ qu'elle est là.	depuis		since_that		Everything has been better since she came.

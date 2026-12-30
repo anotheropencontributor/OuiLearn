@@ -294,6 +294,14 @@ class SmallWords(private val file: SmallWordsFile, private val places: List<Plac
         return word?.let { aboutPicked(question, it) }
     }
 
+    /** Why the [answer] picked or typed for [question] is wrong. « Ou » for « où » is another word, with a note of its own. */
+    fun aboutAnswer(question: SmallWordQuestion.Gap, answer: String): WordReason? {
+        val word = question.choice(answer) ?: return null
+        if (!question.accepts(word)) return aboutPicked(question, word)
+        val accentOnly = AnswerChecker.normalize(word, accents = false) == AnswerChecker.normalize(answer, accents = false)
+        return if (accentOnly) aboutTyped(question, answer) else null
+    }
+
     /** Why the wrong tile of [question] doesn't belong in it, for a learner who used it. Null where the reason says it already. */
     fun aboutExtra(question: SmallWordQuestion.ToOrder): WordReason? {
         val row = question.row

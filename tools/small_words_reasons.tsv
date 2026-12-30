@@ -179,6 +179,7 @@ tout	very_f	It means “very” or “completely”. Before a feminine word that
 tout	very_h	It means “very” or “completely”. The h of « {x} » counts as a consonant, so it agrees: « toute {x} ».	Il veut dire « très » ou « entièrement ». Le h de « {x} » est aspiré, comme une consonne, donc il s'accorde : « toute {x} ».
 tout	very_fp	It means “very” or “completely”. Before a feminine plural that starts with a consonant sound, it agrees: « toutes {x} ».	Il veut dire « très » ou « entièrement ». Devant un féminin pluriel qui commence par un son de consonne, il s'accorde : « toutes {x} ».
 tout	set	A set phrase to learn whole: « {x} ».	Une expression à retenir en entier : « {x} ».
+tout	set_tous	A set phrase to learn whole: « {x} ». « En tous cas » is right too, but less usual.	Une expression à retenir en entier : « {x} ». « En tous cas » se dit aussi, mais c'est plus rare.
 
 dans-en	later	Dans counts from now: it happens at the end of « {x} ».	Dans compte à partir de maintenant : cela arrive au bout de « {x} ».
 dans-en	takes	En is how long something takes: « {x} » from start to finish.	En indique le temps nécessaire : « {x} » du début à la fin.

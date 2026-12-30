@@ -143,13 +143,44 @@ class SmallWordsTest {
     fun aWordOutsideTheChoicesHasANoteToo() {
         val glitters = gap("Tout ___ brille n'est pas or.")
         assertNull(glitters.check("qui"))
-        assertTrue(words.aboutTyped(glitters, " Qui ")!!.en.startsWith("Alone, qui needs a noun"))
+        assertTrue(words.aboutTyped(glitters, " Qui ")!!.en.startsWith("Alone, qui stands for the noun just before it"))
         assertTrue(words.aboutTyped(glitters, "Qu’est-ce que")!!.en.startsWith("Qu'est-ce que is for a direct question"))
         assertNull(words.aboutTyped(glitters, "bonjour"))
         // The note must not give the answer away.
         for (question in gaps().filter { it.group == WordGroup.CeQui }) for (typed in listOf("qui", "que", "dont", "quoi")) {
             assertFalse(Regex("\\b${question.answer}\\b") in words.aboutTyped(question, typed)!!.en, "${question.text} $typed")
         }
+    }
+
+    /** A note on a typed word fits its sentence: « la » would become « l' », and « les conseiller » is right with nothing after it. */
+    @Test
+    fun aTypedOrPickedWordHasTheNoteOfItsSentence() {
+        fun typed(sentence: String, word: String) = words.aboutTyped(gap(sentence), word)?.en.orEmpty()
+        assertTrue("becomes l'" in typed("J'adore ce livre. Je ___ ai lu deux fois.", "la"))
+        assertTrue("becomes l'" in typed("Ton père a besoin de toi. Va ___ aider.", "la"))
+        assertTrue("which ones" in typed("Tu connais les conditions ? Non, ___ sont-elles ?", "lesquelles"))
+        assertTrue("with nothing after it" in words.aboutPicked(gap("Mes parents détestent l'avion. Je ___ conseille le train."), "les")?.en.orEmpty())
+        assertTrue("never follows a preposition" in typed("Il y a deux bus. Vous prenez ___ ?", "dont"))
+    }
+
+    /** « Ou » and « a » are words too, so the note says which one was typed. « Le » for « l' » has the reason alone. */
+    @Test
+    fun aWordWithoutItsAccentHasANote() {
+        fun about(question: SmallWordQuestion.Gap, typed: String) = words.aboutAnswer(question, typed)?.en
+        val where = gaps().first { it.answer == "où" }
+        assertTrue(about(where, " Ou ").orEmpty().startsWith("Ou is “or”"))
+        assertNull(about(where, "où"))
+        assertEquals(words.aboutPicked(where, "que")?.en, about(where, "que"))
+        assertTrue(about(gaps().first { it.group == WordGroup.DansEn && it.answer == "à" }, "a").orEmpty().startsWith("A is a form of avoir"))
+        assertNull(about(gaps().first { it.answer == "l'" }, "le"))
+    }
+
+    /** « En tous cas » is right, and the learner reads that the other is more usual. */
+    @Test
+    fun aRarerSpellingIsRightAndSaidToBe() {
+        val question = gap("En ___ cas, je t'appelle demain.") as SmallWordQuestion.OfSentence
+        assertTrue(question.accepts("tous"))
+        assertTrue("less usual" in words.reason(question.row)!!.en)
     }
 
     /** A learner who built « Allez-y » is told how it differs from « Allez-vous-en ». */

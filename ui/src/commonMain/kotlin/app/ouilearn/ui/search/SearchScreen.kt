@@ -231,14 +231,14 @@ data class SearchUi(
     /** What was typed, in words, when it is a number without a card: « quarante-sept » for 47. */
     val number: String? = null,
 ) {
-    /** How many rows a group shows before the rest are asked for: more when no other group follows it. */
+    /** How many rows a group shows before the rest are asked for: more when no other group follows it. A part of Settings takes no room from the words. */
     val few: Int
         get() = if (groups > 1) FEW else FEW_ALONE
 
     private val groups: Int
         get() = listOf(
             words, expressions, content.points, notes, content.lessons, content.practice + listOfNotNull(verb), content.topics,
-            content.situations, content.texts, content.places,
+            content.situations, content.texts, content.places.filterNot { it.inSettings },
         ).count { it.isNotEmpty() }
 
     val isEmpty: Boolean get() = words.isEmpty() && expressions.isEmpty() && verb == null && content.isEmpty && notes.isEmpty()

@@ -58,16 +58,19 @@ enum class SearchPlace(val trainer: Boolean, vararg val names: String) {
     Routine(false, "Routine", "daily routine", "reminders", "rappels", "habit"),
     PasteRoutine(false, "Coller une routine", "Paste a routine", "routine from a teacher", "routine d’un professeur", "shared routine", "routine partagée"),
     Settings(false, "Réglages", "Settings", "paramètres", "preferences", "options"),
-    GeneralSettings(false, "Langue de l’appli", "App language", "language settings", "gestes", "gestures"),
-    StudySettings(false, "Objectif quotidien", "Daily goal", "new cards per day", "nouvelles cartes par jour", "daily limit", "limite quotidienne", "memory target", "answer style"),
+    GeneralSettings(false, "Langue de l’appli", "App language", "interface language", "langue de l’interface", "language settings", "notifications", "gestes", "gestures"),
+    StudySettings(false, "Objectif quotidien", "Daily goal", "new cards per day", "nouvelles cartes par jour", "daily limit", "limite quotidienne", "memory target", "answer style", "card direction", "sens des cartes"),
     ContentSettings(false, "Mon niveau", "My level", "change level", "changer de niveau", "card sets", "paquets de cartes"),
     CardSettings(false, "Réglages des cartes", "Card settings", "stars", "étoiles", "underline", "souligner"),
     SoundSettings(false, "Voix", "Voice", "speed", "vitesse", "sound effects", "effets sonores", "text-to-speech"),
-    AppearanceSettings(false, "Apparence", "Appearance", "dark mode", "mode sombre", "dark theme", "thème sombre", "text size", "taille du texte", "font size", "colours", "couleurs"),
+    AppearanceSettings(false, "Apparence", "Appearance", "dark mode", "mode sombre", "night mode", "mode nuit", "dark theme", "thème sombre", "text size", "taille du texte", "font size", "colours", "couleurs"),
     MotionSettings(false, "Animations", "Animations", "vibration", "confetti", "confettis"),
-    DataSettings(false, "Sauvegarde", "Backup", "back up", "restore", "restaurer", "restauration", "export to Anki", "exporter vers Anki", "start over", "réinitialiser"),
+    DataSettings(false, "Sauvegarde", "Backup", "back up", "restore", "restaurer", "restauration", "export to Anki", "exporter vers Anki", "start over", "reset", "réinitialiser"),
     HelpSettings(false, "Aide", "Help", "feedback", "avis", "report a bug", "signaler un bug", "signaler un bogue", "what’s new", "nouveautés", "take the tour", "visite guidée"),
-    About(false, "À propos de OuiLearn", "About OuiLearn", "licence", "privacy", "confidentialité"),
+    About(false, "À propos de OuiLearn", "About OuiLearn", "licence", "privacy", "confidentialité");
+
+    /** A part of [Settings], which comes after every other page. */
+    val inSettings: Boolean get() = this in GeneralSettings..HelpSettings
 }
 
 /** Something to practise that the search found: a trainer, a tense for Conjugation, a [group][Words] of Small words, or a common mistake. */
@@ -131,7 +134,7 @@ class ContentSearch(
             situations = if (named) situationSearch.search(query) else emptyList(),
             texts = textNames.find(),
             topics = if (NOT_A_LETTER.split(query.lowercase()).all { it.isEmpty() || it in SMALL_WORDS }) emptyList() else (topicNames.find() + topicSummaries.find()).distinct(),
-            places = placeNames.find(),
+            places = placeNames.find().sortedBy { it.inSettings },
         )
     }
 

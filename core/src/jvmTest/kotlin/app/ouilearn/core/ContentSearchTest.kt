@@ -118,9 +118,16 @@ class ContentSearchTest {
             "backup" to SearchPlace.DataSettings, "sauvegarde" to SearchPlace.DataSettings, "backups" to SearchPlace.DataSettings,
             "dark mode" to SearchPlace.AppearanceSettings, "text size" to SearchPlace.AppearanceSettings,
             "voice" to SearchPlace.SoundSettings, "daily goal" to SearchPlace.StudySettings, "vibrations" to SearchPlace.MotionSettings,
+            "card direction" to SearchPlace.StudySettings, "langue de l'interface" to SearchPlace.GeneralSettings, "mode nuit" to SearchPlace.AppearanceSettings,
         )) {
             assertEquals(listOf(place), placesFor(query), query)
         }
+        // The other pages come first: "card sets" would otherwise stand before the learner's own cards.
+        for (query in listOf("cards", "cartes", "text", "language")) {
+            val found = placesFor(query)
+            assertEquals(found.sortedBy { it.inSettings }, found, query)
+        }
+        assertTrue(placesFor("cards").let { it.indexOf(SearchPlace.MyCards) < it.indexOf(SearchPlace.ContentSettings) })
         // A look at a word or a page shouldn't bring settings along.
         for (query in listOf("lesson", "français", "word", "topic", "reading")) {
             assertTrue(placesFor(query).none { it.name.endsWith("Settings") && it != SearchPlace.Settings }, "$query: ${placesFor(query)}")

@@ -25,13 +25,12 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.CalendarMonth
-import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -49,13 +48,18 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.routine.Course
 import app.ouilearn.core.routine.startingOn
+import app.ouilearn.ui.components.AppSheet
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.PageRow
 import app.ouilearn.ui.components.PlainRow
 import app.ouilearn.ui.components.RowDivider
+import app.ouilearn.ui.components.SHEET_MARGIN
 import app.ouilearn.ui.components.ScrollCueBox
-import app.ouilearn.ui.components.arrowsMove
-import app.ouilearn.ui.components.keepsTyped
+import app.ouilearn.ui.components.SheetTitle
+import app.ouilearn.ui.components.SideBySideOrStacked
+import app.ouilearn.ui.components.WindowSize
+import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.sheetEnd
 import app.ouilearn.ui.platform.DateStyle
 import app.ouilearn.ui.platform.rememberDateFormatter
 import app.ouilearn.ui.res.Res
@@ -142,7 +146,7 @@ internal fun StartRow(course: Course, today: Long, modifier: Modifier = Modifier
 
 /** The Mondays that [course] can start on, a month at a time, and no dates at all, and whether they are those of a class. [onSave] gets the epoch day, or null. */
 @Composable
-internal fun StartDialog(course: Course, today: Long, onDismiss: () -> Unit, onSave: (Long?, ofClass: Boolean) -> Unit) {
+internal fun StartSheet(course: Course, today: Long, onDismiss: () -> Unit, onSave: (Long?, ofClass: Boolean) -> Unit) {
     // A plan that began on another day of the week has no Monday of its own to show as chosen.
     val before = course.start
     var chosen by rememberSaveable { mutableStateOf(before) }
@@ -153,47 +157,45 @@ internal fun StartDialog(course: Course, today: Long, onDismiss: () -> Unit, onS
     val first = LocalDate(month / 12, month % 12 + 1, 1)
     val write = rememberDay(today)
     val name = rememberDateFormatter(DateStyle.MonthYear)
-    AlertDialog(
-        modifier = Modifier.arrowsMove(),
-        onDismissRequest = onDismiss,
-        properties = keepsTyped(changed),
-        title = { Text(stringResource(Res.string.routine_start_date)) },
-        text = {
-            val scroll = rememberScrollState()
-            ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.surfaceContainerHigh) {
-                Column(Modifier.verticalScroll(scroll)) {
-                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        IconButton(onClick = { month-- }, enabled = month > FIRST_MONTH) { Icon(Icons.AutoMirrored.Outlined.KeyboardArrowLeft, contentDescription = stringResource(Res.string.stats_prev_month)) }
-                        Text(
-                            name(first),
-                            style = MaterialTheme.typography.titleMedium,
-                            textAlign = TextAlign.Center,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite },
-                        )
-                        IconButton(onClick = { month++ }, enabled = month < LAST_MONTH) { Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = stringResource(Res.string.stats_next_month)) }
-                    }
-                    Column(Modifier.selectableGroup()) {
-                        val monday = first.toEpochDays() + (8 - first.dayOfWeek.isoDayNumber) % 7
-                        val next = first.plus(1, DateTimeUnit.MONTH).toEpochDays()
-                        for (day in monday until next step 7) Choice(write(day).replaceFirstChar { it.uppercaseChar() }, chosen == day) { chosen = day }
-                        RowDivider()
-                        Choice(stringResource(Res.string.routine_start_none), chosen == null) { chosen = null }
-                    }
-                    Column(Modifier.padding(top = Spacing.m, bottom = Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                        if (course.ofClass && chosen != before) Text(stringResource(Res.string.routine_class_moved), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
-                        Outcome(course, chosen, write)
-                    }
-                    if (chosen != null) {
-                        RowDivider()
-                        SwitchRow(stringResource(Res.string.routine_class_switch), ofClass, stringResource(Res.string.routine_class_switch_note)) { ofClass = it }
-                    }
+    AppSheet(onDismissRequest = onDismiss, title = stringResource(Res.string.routine_start_date), fullHeight = true, size = WindowSize.Compact, typed = changed) {
+        val scroll = rememberScrollState()
+        ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.weight(1f, fill = false).fillMaxWidth()) {
+            Column(Modifier.fillMaxWidth().verticalScroll(scroll).padding(start = SHEET_MARGIN, end = SHEET_MARGIN, bottom = Spacing.s)) {
+                SheetTitle(Modifier.padding(bottom = Spacing.s))
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    IconButton(onClick = { month-- }, enabled = month > FIRST_MONTH) { Icon(Icons.AutoMirrored.Outlined.KeyboardArrowLeft, contentDescription = stringResource(Res.string.stats_prev_month)) }
+                    Text(
+                        name(first),
+                        style = MaterialTheme.typography.titleMedium,
+                        textAlign = TextAlign.Center,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite },
+                    )
+                    IconButton(onClick = { month++ }, enabled = month < LAST_MONTH) { Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = stringResource(Res.string.stats_next_month)) }
+                }
+                Column(Modifier.selectableGroup()) {
+                    val monday = first.toEpochDays() + (8 - first.dayOfWeek.isoDayNumber) % 7
+                    val next = first.plus(1, DateTimeUnit.MONTH).toEpochDays()
+                    for (day in monday until next step 7) Choice(write(day).replaceFirstChar { it.uppercaseChar() }, chosen == day) { chosen = day }
+                    RowDivider()
+                    Choice(stringResource(Res.string.routine_start_none), chosen == null) { chosen = null }
+                }
+                Column(Modifier.padding(top = Spacing.m, bottom = Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                    if (course.ofClass && chosen != before) Text(stringResource(Res.string.routine_class_moved), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
+                    Outcome(course, chosen, write)
+                }
+                if (chosen != null) {
+                    RowDivider()
+                    SwitchRow(stringResource(Res.string.routine_class_switch), ofClass, stringResource(Res.string.routine_class_switch_note)) { ofClass = it }
                 }
             }
-        },
-        confirmButton = { TextButton(onClick = { onSave(chosen, ofClass && chosen != null) }, enabled = changed) { Text(stringResource(Res.string.action_save)) } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(Res.string.action_cancel)) } },
-    )
+        }
+        // They stay in reach under what scrolls.
+        SideBySideOrStacked(Modifier.fillMaxWidth().padding(start = SHEET_MARGIN, end = SHEET_MARGIN, top = Spacing.s, bottom = sheetEnd())) {
+            PaleButton(stringResource(Res.string.action_cancel), onClick = onDismiss)
+            Button(onClick = { onSave(chosen, ofClass && chosen != null) }, enabled = changed, shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.action_save)) }
+        }
+    }
 }
 
 @Composable

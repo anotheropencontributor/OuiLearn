@@ -532,7 +532,7 @@ private fun NamingDialog(id: String, naming: Naming) {
     val day = vm.today.collectAsStateWithLifecycle().value?.today
     if (naming.start && day != null) {
         val notes = LocalOpenNotes.current
-        StartDialog(kept.course, day, onDismiss = { naming.start = false }) { start, ofClass ->
+        StartSheet(kept.course, day, onDismiss = { naming.start = false }) { start, ofClass ->
             naming.start = false
             vm.startCourse(kept.id, start, ofClass, notes)
         }

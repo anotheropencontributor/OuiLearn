@@ -125,13 +125,14 @@ internal fun SetupColumns(
     choices: @Composable ColumnScope.(twoColumns: Boolean) -> Unit,
 ) {
     if (LocalPageWindow.current != null) {
-        Column(Modifier.padding(start = Spacing.l, end = Spacing.l, bottom = SHEET_MARGIN), verticalArrangement = Arrangement.spacedBy(Spacing.xl)) {
-            Scrolling(Modifier.weight(1f, fill = false)) {
+        Column(Modifier.padding(bottom = SHEET_MARGIN), verticalArrangement = Arrangement.spacedBy(Spacing.xl)) {
+            // The margin is inside what scrolls, so that the scroll bar stands in it and not on the page.
+            Scrolling(Modifier.weight(1f, fill = false), edge = SETUP_EDGE) {
                 about(false)
                 Spacer(Modifier.height(gap))
                 choices(false)
             }
-            Column { foot() }
+            Column(Modifier.padding(horizontal = SETUP_EDGE)) { foot() }
         }
         return
     }
@@ -217,10 +218,10 @@ internal fun ColumnScope.SetupGap(least: Dp = Spacing.xl) {
 }
 
 @Composable
-private fun Scrolling(modifier: Modifier, content: @Composable ColumnScope.() -> Unit) {
+private fun Scrolling(modifier: Modifier, edge: Dp = 0.dp, content: @Composable ColumnScope.() -> Unit) {
     val scroll = rememberScrollState()
     ScrollCueBox(scroll, MaterialTheme.colorScheme.background, modifier, endsBare = true) {
-        Column(Modifier.fillMaxWidth().verticalScroll(scroll), content = content)
+        Column(Modifier.fillMaxWidth().verticalScroll(scroll).padding(horizontal = edge), content = content)
     }
 }
 

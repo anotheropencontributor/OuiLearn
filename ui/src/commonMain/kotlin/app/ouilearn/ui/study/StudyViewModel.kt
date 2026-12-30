@@ -71,6 +71,8 @@ data class StudyUiState(
     val typedWord: TypedWord? = null,
     val intervals: Map<Rating, Duration> = emptyMap(),
     val remaining: Int = 0,
+    /** Of [remaining], the new cards. */
+    val newLeft: Int = 0,
     val reviewed: Int = 0,
     val canUndo: Boolean = false,
     val finished: Boolean = false,
@@ -347,7 +349,7 @@ class StudyViewModel(
         viewModelScope.launch { settingsRepo.update { it.copy(mixEasierWords = on) } }
         if (!on) {
             cards.removeNew(easierIds)
-            _state.update { s -> if (s.card == null) s else s.copy(remaining = cards.left + 1) }
+            _state.update { s -> if (s.card == null) s else s.copy(remaining = cards.left + 1, newLeft = cards.newLeft) }
         }
     }
 
@@ -570,7 +572,7 @@ class StudyViewModel(
     private fun pause(change: (StudyUiState) -> StudyUiState) {
         countJob?.cancel()
         _state.update {
-            change(it).copy(loading = false, card = null, entry = null, canUndo = cards.canUndo, remaining = cards.left, counted = null).withWords()
+            change(it).copy(loading = false, card = null, entry = null, canUndo = cards.canUndo, remaining = cards.left, newLeft = cards.newLeft, counted = null).withWords()
         }
         if (ofTheDay) countJob = viewModelScope.launch {
             val today = stats.today().first()
@@ -610,6 +612,7 @@ class StudyViewModel(
                 typedWord = null,
                 intervals = if (practice) emptyMap() else repo.preview(card, settings).mapValues { (_, v) -> v.interval },
                 remaining = cards.left + 1,
+                newLeft = cards.newLeft,
                 canUndo = cards.canUndo,
                 cardToken = token,
                 easier = card.entryId in easierIds && card.state == CardState.New,
@@ -702,6 +705,7 @@ class StudyViewModel(
                 typedWord = if (entry != it.entry) null else it.typedWord,
                 intervals = if (latest == shown || practice) it.intervals else repo.preview(latest, settings).mapValues { (_, v) -> v.interval },
                 canUndo = cards.canUndo,
+                newLeft = cards.newLeft,
             )
         }
     }

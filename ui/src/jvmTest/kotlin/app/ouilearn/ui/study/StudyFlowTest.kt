@@ -325,6 +325,47 @@ class StudyFlowTest {
         assertEquals(NEW_PER_DAY + StudyRepository.MORE_NEW, db.cards().introducedSince(0, Long.MAX_VALUE))
     }
 
+    /** The numbers beside the card, for All, To review, and New. */
+    private suspend fun StudyViewModel.choices(): List<Int> {
+        val today = StatsRepository(db, settings).today().first()
+        return studyModes(today, StudyMode.All, state.value.remaining, state.value.newLeft).map { it.count }
+    }
+
+    /** Cards taken past the day's allowance used to be missing beside the card: "11 left" stood over "All 9". */
+    @Test
+    fun theChoicesCountWhatTheSessionHolds() = runBlocking(Dispatchers.Main) {
+        val vm = open()
+        suspend fun undo() {
+            val token = vm.state.value.cardToken
+            vm.undo()
+            vm.settled { it.cardToken != token }
+        }
+        // Without extra cards the day and the session agree, before and after Undo.
+        fun ofSession() = vm.state.value.run { listOf(remaining, remaining - newLeft, newLeft) }
+        suspend fun ofDay() = StatsRepository(db, settings).today().first().let { listOf(it.dueNow + it.newAvailable, it.dueNow, it.newAlone) }
+        assertEquals(ofDay(), ofSession())
+        repeat(NEW_PER_DAY - 1) { vm.answer() }
+        assertEquals(ofDay(), ofSession())
+        repeat(NEW_PER_DAY - 1) {
+            undo()
+            assertEquals(ofDay(), ofSession())
+        }
+        vm.learnTheDaysCards()
+
+        vm.more()
+        vm.settled { it.card != null }
+        val all = NEW_PER_DAY + StudyRepository.MORE_NEW
+        assertEquals(listOf(NEW_PER_DAY, NEW_PER_DAY, 0), ofDay())
+        assertEquals(listOf(all, NEW_PER_DAY, StudyRepository.MORE_NEW), vm.choices())
+        vm.answer()
+        assertEquals(listOf(all, NEW_PER_DAY + 1, StudyRepository.MORE_NEW - 1), vm.choices())
+        undo()
+        assertEquals(listOf(all, NEW_PER_DAY, StudyRepository.MORE_NEW), vm.choices())
+        // A session of new cards alone would start without them.
+        val today = StatsRepository(db, settings).today().first()
+        assertEquals(listOf(true, true, false), studyModes(today, StudyMode.All, vm.state.value.remaining, vm.state.value.newLeft).map { it.enabled })
+    }
+
     @Test
     fun theEndListsTheNewWordsAndTheOnesThatSlipped() = runBlocking(Dispatchers.Main) {
         // A word studied before, due again. It is no new word, even in the direction never asked.

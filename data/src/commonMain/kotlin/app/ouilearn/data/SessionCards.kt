@@ -50,6 +50,9 @@ class SessionCards(private val practice: Boolean = false) {
     /** How many cards are left after the one on screen. */
     val left: Int get() = queue.size + learning.size
 
+    /** How many of the cards still to come, the one on screen included, are new. */
+    val newLeft: Int get() = queue.count { it.state == CardState.New } + if (current?.state == CardState.New) 1 else 0
+
     /**
      * How many cards were answered. One asked again after its step is still one card, and one whose word
      * was marked as known since was still answered.

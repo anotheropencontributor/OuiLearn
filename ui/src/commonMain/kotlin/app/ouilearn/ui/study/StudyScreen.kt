@@ -327,8 +327,8 @@ private fun StudyPage(
                     // Nothing is easier than the first level.
                     val mixShown = topic == null && !state.practice && state.settings.startLevel > Level.A1
                     val sessions = if (switchShown && fewButtons) {
-                        studyModes(counts).map { (option, label, count) ->
-                            SessionChoice(stringResource(label) + " · " + grouped(count), option == mode, count > 0 || option == mode) { if (option != mode) onStudyMode(option, false) }
+                        studyModes(counts, mode, state.remaining, state.newLeft).map { c ->
+                            SessionChoice(stringResource(c.label) + " · " + grouped(c.count), c.mode == mode, c.enabled) { if (c.mode != mode) onStudyMode(c.mode, false) }
                         }
                     } else {
                         emptyList()
@@ -426,7 +426,7 @@ private fun StudyPage(
                 // The overview has the switch while it is whole. It unfolds here as the overview folds.
                 Unfold(!panel) {
                     Box(Modifier.fillMaxWidth().wrapContentWidth().widthIn(max = column)) {
-                        StudyModeSwitch(mode, counts) { if (it != mode) onStudyMode(it, false) }
+                        StudyModeSwitch(mode, studyModes(counts, mode, state.remaining, state.newLeft)) { if (it != mode) onStudyMode(it, false) }
                     }
                 }
             }
@@ -527,6 +527,7 @@ private fun StudyPage(
                     Column {
                         StudyOverview(
                             left = state.remaining,
+                            newLeft = state.newLeft,
                             done = done,
                             mode = mode,
                             counts = today.takeIf { switchShown },
@@ -601,6 +602,7 @@ private fun SessionLine(done: Float, left: Int, words: String) {
 @Composable
 private fun ColumnScope.StudyOverview(
     left: Int,
+    newLeft: Int,
     done: Float,
     mode: StudyMode,
     counts: TodayProgress?,
@@ -649,14 +651,14 @@ private fun ColumnScope.StudyOverview(
                 if (counts != null) {
                     OverviewSection(stringResource(Res.string.nav_today)) {
                         Column(Modifier.selectableGroup()) {
-                            studyModes(counts).forEach { (option, label, count) ->
+                            studyModes(counts, mode, left, newLeft).forEach { c ->
                                 OverviewPlace(
-                                    stringResource(label),
-                                    open = option == mode,
-                                    count = count,
-                                    enabled = count > 0 || option == mode,
+                                    stringResource(c.label),
+                                    open = c.mode == mode,
+                                    count = c.count,
+                                    enabled = c.enabled,
                                     role = Role.RadioButton,
-                                    onClick = { onMode(option) },
+                                    onClick = { onMode(c.mode) },
                                 )
                             }
                         }
@@ -699,12 +701,22 @@ private fun ColumnScope.StudyOverview(
     }
 }
 
-/** The session's three choices with their names and how many cards each holds today. New cards that wait are only in New. */
-private fun studyModes(today: TodayProgress): List<Triple<StudyMode, StringResource, Int>> = listOf(
-    Triple(StudyMode.All, Res.string.study_mode_all, today.dueNow + today.newAvailable),
-    Triple(StudyMode.ReviewsOnly, Res.string.today_due, today.dueNow),
-    Triple(StudyMode.NewOnly, Res.string.study_mode_new_short, today.newAlone),
-)
+/** One of the session's three choices, with how many cards it holds. */
+internal class ModeChoice(val mode: StudyMode, val label: StringResource, val count: Int, val enabled: Boolean)
+
+/**
+ * The session's three choices. New cards that wait are only in New. A session that went on past the day's limits
+ * holds cards the day no longer counts, so for the session that is open its own cards ([left], and [newLeft]
+ * of them new) count when they are more. Another session wouldn't have those, and can't be chosen for them.
+ */
+internal fun studyModes(today: TodayProgress, open: StudyMode, left: Int, newLeft: Int): List<ModeChoice> {
+    fun choice(mode: StudyMode, label: StringResource, ofDay: Int, inSession: Int) = ModeChoice(mode, label, maxOf(ofDay, inSession), enabled = ofDay > 0 || mode == open)
+    return listOf(
+        choice(StudyMode.All, Res.string.study_mode_all, today.dueNow + today.newAvailable, if (open == StudyMode.All) left else 0),
+        choice(StudyMode.ReviewsOnly, Res.string.today_due, today.dueNow, left - newLeft),
+        choice(StudyMode.NewOnly, Res.string.study_mode_new_short, today.newAlone, newLeft),
+    )
+}
 
 /**
  * All, reviews only or new cards only, each with how many are waiting today, in the same connected
@@ -713,22 +725,21 @@ private fun studyModes(today: TodayProgress): List<Triple<StudyMode, StringResou
 @Composable
 private fun StudyModeSwitch(
     mode: StudyMode,
-    today: TodayProgress,
+    modes: List<ModeChoice>,
     onMode: (StudyMode) -> Unit,
 ) {
-    val modes = studyModes(today)
-    val choices = modes.map { (option, label, count) ->
-        val icon = when (option) {
+    val choices = modes.map { c ->
+        val icon = when (c.mode) {
             StudyMode.All -> Icons.Outlined.Style
             StudyMode.ReviewsOnly -> Icons.Outlined.Replay
             StudyMode.NewOnly -> Icons.Outlined.AutoAwesome
         }
-        ConnectedChoice(stringResource(label), icon, count, enabled = count > 0 || option == mode)
+        ConnectedChoice(stringResource(c.label), icon, c.count, enabled = c.enabled)
     }
     ConnectedChoices(
         choices = choices,
-        selected = modes.indexOfFirst { it.first == mode },
-        onSelect = { onMode(modes[it].first) },
+        selected = modes.indexOfFirst { it.mode == mode },
+        onSelect = { onMode(modes[it].mode) },
         padding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 8.dp),
         role = Role.RadioButton,
     )

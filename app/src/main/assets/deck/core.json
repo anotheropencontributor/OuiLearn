@@ -12935,6 +12935,10 @@
     {
      "fr": "Elle traverse une mauvaise passe.",
      "en": "She's going through a rough patch."
+    },
+    {
+     "fr": "Le gardien a un passe pour toutes les portes.",
+     "en": "The caretaker has a master key for all the doors."
     }
    ],
    "notes": "No accent: « le passé » is the past. Un mot de passe: a password. Une mauvaise passe: a rough patch. « Un passe », the key, is short for « un passe-partout ».",
@@ -24432,6 +24436,7 @@
      "en": "He's tired; that's because he worked all night."
     }
    ],
+   "notes": "« En fait » is 'actually' or 'in fact', and corrects what was said or expected.",
    "uses": [
     "cause"
    ],
@@ -58140,6 +58145,10 @@
     {
      "fr": "Ma coloc est partie, il faut qu'on trouve quelqu'un pour la chambre.",
      "en": "My flatmate has left, so we need to find someone for the room."
+    },
+    {
+     "fr": "Il vit en coloc avec deux amis.",
+     "en": "He lives in a flatshare with two friends."
     }
    ],
    "notes": "Short for colocataire (un coloc, une coloc) and for colocation (la coloc): vivre en coloc.",
@@ -65505,6 +65514,10 @@
     {
      "fr": "C'est un film réservé aux majeurs.",
      "en": "It's a film for adults only."
+    },
+    {
+     "fr": "Il s'est cassé le majeur au volley.",
+     "en": "He broke his middle finger playing volleyball."
     }
    ],
    "synonyms": [
@@ -75609,6 +75622,10 @@
     {
      "fr": "Au premier plan de la photo, on voit mes grands-parents.",
      "en": "In the foreground of the photo, you can see my grandparents."
+    },
+    {
+     "fr": "C'est un acteur de premier plan.",
+     "en": "He's a leading actor."
     }
    ],
    "notes": "Plural: des premiers plans."
@@ -93312,7 +93329,7 @@
    "pos": "nom",
    "gender": "m",
    "en": [
-    "wallpaper"
+    "wallpaper (on a wall)"
    ],
    "examples": [
     {

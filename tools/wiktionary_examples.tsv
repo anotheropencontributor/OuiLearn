@@ -13,6 +13,8 @@ lx-abonner-verb	Je me suis abonné à un magazine.
 lx-accent-noun	Elle parle anglais avec un fort accent français.
 lx-accoucher-verb	Elle a accouché d'un petit garçon.
 lx-achat-noun	C'était un bon achat.
+lx-agir-verb	Il est temps d'agir.
+lx-agir-verb	Il faut agir pour lutter contre la pauvreté.
 lx-aider-verb	J'aide mon frère à porter ses cartons.
 lx-aimer-verb	Je t'aime.
 lx-aise-adj	Cette lettre n'est pas aisée à lire.
@@ -22,7 +24,10 @@ lx-aller-verb	On y va.
 lx-anciennement-adv	Les régions anciennement indépendantes abritent encore des militants rebelles.
 lx-apercevoir-verb	Je me suis aperçu de mon erreur.
 lx-apercu-noun	L'avocat a donné au public un aperçu de la cause.
+lx-appeler-verb	Appelle-moi ce soir.
+lx-appeler-verb	Nous devrions appeler un médecin.
 lx-apprehender-verb	Le malfaiteur a été appréhendé en douceur.
+lx-approcher-verb	Pourquoi es-tu si loin ? Approche.
 lx-aprem-noun	Bon aprèm !
 lx-assister-verb	Nous assistons au match.
 lx-attendu-adj	La tournée en France de ce groupe de rock est très attendue.
@@ -70,9 +75,10 @@ lx-chronique-adj	Elle souffre d'une maladie chronique.
 lx-ciel-noun	Le ciel est bleu.
 lx-cliquer-verb	Cliquez sur le bouton rouge.
 lx-combien-adv	C'est combien ?
-lx-compiler-verb	Je n'arrive pas à compiler ce programme…
 lx-compiler-verb	Peux-tu compiler ces documents pour moi ?
+lx-compiler-verb	Je n'arrive pas à compiler ce programme…
 lx-comprendre-verb	Je ne comprends pas.
+lx-conduire-verb	Il conduit la voiture.
 lx-contenir-verb	Cette salle peut contenir deux cents personnes.
 lx-convertir-verb	Elle s'est convertie à l'islam.
 lx-cop-noun	Tu travailles avec les cops de Gatineau ?
@@ -89,6 +95,7 @@ lx-debouche-noun	Ce produit a trouvé un débouché aux États-Unis.
 lx-deche-noun	Je suis dans la dèche.
 lx-decider-verb	J'ai décidé d'aller à Paris pour l'été.
 lx-decoller-verb	Cela m'a pris beaucoup de temps de décoller toutes les affiches.
+lx-degonfler-verb	Dégonflez le pneu.
 lx-deja-adv	As-tu déjà visité la Suisse ?
 lx-demain-adv	On se voit demain.
 lx-demain-adv	Demain, c'est dimanche.
@@ -104,7 +111,9 @@ lx-desservir-verb	Ce train dessert les grandes villes de la région.
 lx-desservir-verb	Les résidents s'unissent contre la fermeture du seul bureau de poste qui dessert leur quartier.
 lx-detourner-verb	À cause de la météo, notre vol a été détourné sur Marseille.
 lx-devant-adv	Mets-toi devant !
+lx-dingue-adj	Ce truc me rend dingue !
 lx-dire-verb	Il lui a dit de partir.
+lx-diriger-verb	Il dirige son entreprise avec passion.
 lx-dommage-noun	C'est dommage !
 lx-dommage-noun	Le vent a causé des dommages.
 lx-douter-verb	J'en doute.
@@ -113,6 +122,7 @@ lx-droit-adj	Donne-moi ta main droite.
 lx-droit-noun	Il est étudiant en droit.
 lx-durer-verb	Un match de football dure 90 minutes.
 lx-ecouter-verb	J'écoute la radio.
+lx-ecriture-noun	Il a une mauvaise écriture.
 lx-emmerde-noun	Il va avoir des emmerdes.
 lx-emprunter-verb	J'ai emprunté un livre à la bibliothèque.
 lx-enclin-adj	Il est enclin à la rêverie.
@@ -135,6 +145,7 @@ lx-fastoche-adj	L'exo était super fastoche.
 lx-fatigue-noun	Je tombe de fatigue.
 lx-faute-noun	C'est ma faute.
 lx-febrile-adj	Avant l'examen, elle était fébrile et ne pouvait pas se concentrer.
+lx-fete-noun	Je fais une fête chez moi ce soir !
 lx-feu-adj	Elle était la sœur de feu Jean Dupont.
 lx-fidele-adj	Le chien était toujours fidèle à son maître.
 lx-fleur-noun	Il m'a offert des fleurs.
@@ -162,6 +173,7 @@ lx-gouter-verb	Cette tarte goûte la cannelle.
 lx-grandir-verb	Vous avez grandi où ?
 lx-grippe-noun	Sophie a eu une mauvaise grippe l'hiver dernier.
 lx-grippe-noun	Comment savoir si vous avez la grippe ou un rhume ?
+lx-grouiller-verb	La place grouille de touristes.
 lx-guignol-noun	Quel guignol !
 lx-guignol-noun	Vas-tu arrêter de faire le guignol ?
 lx-guise-noun	Fais à ta guise.
@@ -178,6 +190,7 @@ lx-important-adj	Il est important de se brosser les dents.
 lx-impossible-adj	Cet enfant est impossible !
 lx-imprimerie-noun	L'invention de l'imprimerie est une des plus importantes de tous les temps.
 lx-incarne-adj	J'ai un ongle incarné.
+lx-inconnu-noun	L'inconnu au bar m'a souri.
 lx-infonde-adj	La rumeur qu'il était mort se révéla infondée.
 lx-inquieter-verb	Cette nouvelle m'inquiète.
 lx-inquieter-verb	Ne t'inquiète pas !
@@ -213,6 +226,8 @@ lx-natation-noun	La natation est bonne pour la santé.
 lx-navet-noun	Quel navet, ce film !
 lx-negatif-adj	Tu es tellement négatif !
 lx-neiger-verb	Il neige.
+lx-noir-adj	Ce chat est noir.
+lx-noir-adj	Il fait encore noir dehors.
 lx-nuire-verb	Fumer nuit à la santé.
 lx-occupe-adj	La place est occupée.
 lx-offrir-verb	Chaque Noël, je lui offre un livre.
@@ -232,8 +247,9 @@ lx-peiner-verb	Il a beaucoup peiné sur ce travail.
 lx-peinture-noun	Il y a de belles peintures dans ce palais.
 lx-peser-verb	Je pèse 80 kilos.
 lx-petri-adj	Ce type est pétri d'orgueil.
-lx-pieuter-verb	Bonne nuit à tous, je vais me pieuter !
 lx-pieuter-verb	Depuis que je me suis fait virer par mes vieux, je pieute chez ma copine.
+lx-pieuter-verb	Bonne nuit à tous, je vais me pieuter !
+lx-pire-adj	C'est lequel, le pire ?
 lx-piston-noun	Pour trouver un boulot par ici, il faut avoir du piston.
 lx-pleuvoir-verb	Il pleut.
 lx-plus-adv	Elle est plus belle que sa cousine.
@@ -241,8 +257,11 @@ lx-pomme-noun	Je mange une pomme.
 lx-poser-verb	Puis-je vous poser une question ?
 lx-poulain-noun	La poulinière a mis bas un beau poulain.
 lx-pourquoi-adv	Pourquoi as-tu fait ça ?
+lx-pouvoir-verb	Je peux venir ce soir.
+lx-pouvoir-verb	Tu peux rentrer chez toi si tu veux.
 lx-precoce-adj	Mozart était un enfant précoce.
 lx-preferer-verb	Je préfère le thé.
+lx-premier-noun	Il est le premier.
 lx-prendre-verb	Prends ma main.
 lx-pres-adv	J'habite tout près.
 lx-pres-adv	J'habite près de l'épicerie.
@@ -332,6 +351,7 @@ lx-tocard-adj	Ses chaussures tocardes avaient quelque chose de touchant.
 lx-tocard-adj	Il ne se rend pas compte qu'il est complètement tocard.
 lx-ton-noun	Je n'aime pas le ton sur lequel tu me parles !
 lx-topo-noun	Fais-nous un topo sur la situation.
+lx-tordre-verb	Je me suis tordu la cheville.
 lx-toujours-adv	Il est toujours en retard.
 lx-tourmenter-verb	Ne te tourmente pas comme ça.
 lx-tourner-verb	Tournez à gauche.

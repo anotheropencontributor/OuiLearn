@@ -64,6 +64,12 @@ KEEP = {
     # The topic card « né » teaches « être né ».
     ("né", "Je suis né à Lyon en 1998."),
     # Written for the card (own_examples.tsv), in an English that puts the meaning its own way.
+    ("appartenir", "Il t'appartient de choisir."),
+    ("faire", "Il fait froid ce matin."),
+    ("pouvoir", "Il se peut qu'il pleuve demain."),
+    ("replier", "L'armée s'est repliée vers le nord."),
+    ("simple", "C'est une simple question."),
+    ("urgence", "Il s'est coupé le doigt, on va aux urgences."),
     ("envie", "J'ai envie d'une glace."),
     ("âge", "Quel âge as-tu ?"),
     ("faim", "J'ai faim !"),
@@ -363,8 +369,16 @@ def _keys(gloss):
     return out
 
 
+def names_form(gloss, term):
+    """Whether a gloss starts with the form it needs: « (les restes) leftovers », « (se rendre) to surrender », « (le) shelf »."""
+    label = re.match(r"\(([^)]*)\)", gloss)
+    stem = re.sub(r"^(se |s')", "", term.lower())[:3]
+    return bool(label) and any(w in {"le", "la", "les", "un", "une"} or w.startswith(stem)
+                               for w in re.findall(r"[^\W\d_]+", label.group(1).lower()))
+
+
 def fits(glosses, example, term=None):
-    """True when the example's English uses a word from one of the first two glosses."""
+    """True when the example's English uses a word from one of the first two glosses, or from one that needs a form."""
     if term is not None and (term, example["fr"]) in KEEP:
         return True
     if term is not None and (term, example["fr"]) in DROP:
@@ -372,7 +386,8 @@ def fits(glosses, example, term=None):
     if not glosses or not _keys(glosses[0]):
         # A gloss made only of small words ("not", "as") can't be checked this way.
         return True
-    keys = set().union(*(_keys(g) for g in glosses[:2]))
+    shown = glosses[:2] + [g for g in glosses[2:] if term is not None and names_form(g, term)]
+    keys = set().union(*(_keys(g) for g in shown))
     words = {_stem(w) for w in re.findall(r"[a-zA-Z]+", example["en"])}
     # A longer key also counts at the start of a compound: "head" in "headache".
     return bool(keys & words) or any(w.startswith(k) for k in keys if len(k) >= 4 for w in words)

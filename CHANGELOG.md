@@ -30,6 +30,8 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - A word that means one thing in France and another in Québec now opens with the meaning of the French you learn. For Québec, « dîner » is lunch and « football » is American football.
 - About 300 cards have clearer English for learners on both sides of the Atlantic, such as "hypermarket (UK), supercentre (US)". The answers you could type before still count.
 - Short notes explain what a word is in another setting, such as « en sixième » at a French school, and tell apart more pairs that look alike, such as « attendre » and « s'attendre à ».
+- About 265 more notes tell apart words with nearly the same English, such as « billetterie » and « guichet », or « tissu » and « étoffe ». They show once you've answered.
+- A meaning that needs a certain form now names it and has its own example, such as « l'homme » for mankind. The English side of a card also says which meaning it's about where that wasn't clear, such as "star (in the sky)".
 - The first beginner words (A1), such as « boire » and « bus », have shorter examples in the present tense.
 - A tap on a word in a text finds the right card more often. « Baskets » opens the shoes, « livre » in « ce livre-là » the noun, and « va-t'en » opens « s'en aller ».
 - Fixed some inaccuracies in cards and texts about Québec.

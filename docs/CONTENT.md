@@ -161,6 +161,8 @@ Meanings:
 | A field | "in law", "in sport", "in computing" | "(in computing) server" |
 | The French form of a reflexive | First, and a meaning of its own beside other meanings | "(se reposer) to rest" |
 | A preposition | First if the verb has the meaning only with it, last if its English needs none | "(compter sur) to count on", "to give up (renoncer à)" |
+| A meaning the word has only in one form or phrase | The form first, in brackets. The app hides the card's own word there when it asks for the French | "(l'homme) mankind" |
+| English that means two things, or goes with another card | A few words in brackets that say which | "star (in the sky)" and "star (celebrity)" |
 | French that would change with the English spelling | In guillemets, so that "honorable" stays as it is | "(« un score honorable »: a decent score)" |
 | A British and an American word side by side | Each marked, unless both countries use it. One word with two spellings is given once, in British spelling, since the app converts it | "lorry (UK), truck (US)", "nail polish, nail varnish (UK)" |
 | What Canadians say | *US* covers Canada too. Canada is named where it says something else, or what the UK says | "washroom (Canada)", "bill (UK, Canada), check (US)" |
@@ -330,7 +332,7 @@ Generated from Lexique 4.15 (frequencies, lemmas, and genders) and the Kaikki.or
 | A missing region | `FRANCE_ONLY`, `QUEBEC_ONLY` | *mec*, *serpillière*; *carter* |
 | Synonyms and opposites to drop, replace, or label | `SYNONYM_FIXES` | *falloir* under *prendre* |
 | Synonyms and opposites to add | `tools/own_alternatives.tsv`, one row per card | |
-| An example that is wrong, or doesn't suit the card | `tools/own_examples.tsv`, up to two rows a card, which take the place of its other examples ([Examples](#examples)) | |
+| An example that is wrong, or doesn't suit the card | `tools/own_examples.tsv`, up to two rows a card and one more for each meaning that needs a form of its own, which take the place of its other examples ([Examples](#examples)) | |
 | Wiktionary's synonyms or examples, where none fit (rebuild) | `NO_SYNONYMS`, `NO_EXAMPLES` | *pas*, *avec* |
 | A mistake in one of Wiktionary's examples (rebuild) | `EXAMPLE_FIXES` | |
 | The gender, or a noun only used in the plural | `USUAL_GENDER` | *fiançailles*, *pourparlers* show *des* |
@@ -378,9 +380,9 @@ Pairs that mean different things stay two cards (*orange*, *patient*, *capital*,
 
 #### Examples
 
-Wiktionary files examples by sense, and a card shows only its first meanings, so an example can belong to a meaning the card doesn't show (*la mise en bière* under beer). `fit_examples.py` keeps an example only if its English uses one of the card's first two meanings, and its French has the card's word as that word: the adjective *désolée* is no example of the verb *désoler*, nor *ma commande* of *commander*. It reads each word with `forms.json` and the words around it, much as a tap does. `KEEP` and `DROP` in the script hold the few the reading gets wrong. A1 to B1 cards that are left without an example get a sentence from the lessons, read the same way.
+Wiktionary files examples by sense, and a card shows only its first meanings, so an example can belong to a meaning the card doesn't show (*la mise en bière* under beer). `fit_examples.py` keeps an example only if its English uses one of the card's first two meanings, or a later one that names the form it needs, and its French has the card's word as that word: the adjective *désolée* is no example of the verb *désoler*, nor *ma commande* of *commander*. It reads each word with `forms.json` and the words around it, much as a tap does. `KEEP` and `DROP` in the script hold the few the reading gets wrong. A1 to B1 cards that are left without an example get a sentence from the lessons, read the same way.
 
-`tools/own_examples.tsv` holds examples written for cards whose own examples showed another word, had a slip, or didn't suit the card's level, and for the many that had none. Those that Wiktionary has too, word for word or nearly, are also listed in `tools/wiktionary_examples.tsv`, so they stay credited to it. A row that shows a meaning marked *(France)* or *(Québec)* names that region in its fourth column, so that it is hidden with the rest of the other region's French.
+`tools/own_examples.tsv` holds examples written for cards whose own examples showed another word, had a slip, or didn't suit the card's level, and for the many that had none. Those that Wiktionary has too, word for word or nearly, are also listed in `tools/wiktionary_examples.tsv`, so they stay credited to it. A meaning that holds only in a certain form (*l'homme* for mankind, *les restes* for leftovers, *se rendre* for to surrender) has an example of its own, beside the one for the main meaning. A row that shows a meaning marked *(France)* or *(Québec)* names that region in its fourth column, so that it is hidden with the rest of the other region's French.
 
 `check_repo.py` fails when an example of a core or topic card has the card's word only as another word. Every example is spaced the French way before ? ! ; and :.
 
@@ -806,7 +808,7 @@ The listening card shows that another word sounds the same and its part of speec
 
 ### differences.json
 
-What tells words with the same English apart, or a plural and a singular that mean different things (*les vacances*, *une vacance*), in one or two sentences, for a learner who takes one for the other. Edit it by hand. Each line has the IDs of its `words` and the `text`, which names every one of them between « ». A pair of words is in one line only (`BundledDeckTest` checks this).
+What tells words with the same English apart, or a plural and a singular that mean different things (*les vacances*, *une vacance*), in one or two sentences, for a learner who takes one for the other. The app shows the line only once the card is answered. Edit it by hand. Each line has the IDs of its `words` and the `text`, which names every one of them between « ». A pair of words is in one line only (`BundledDeckTest` checks this).
 
 Typing one of its words for another is a near miss when the two cards share an English meaning, or one lists the other as a synonym (*temps* and *fois*, *matin* and *matinée*). Otherwise the answer is wrong (*prêter* for *emprunter*). `either` gives the exceptions, for each card the others that say the same in most sentences (*endroit* and *lieu*), spelled as they are typed: those count as right. The line shows every time. Words that need no line, such as *débuter* and *commencer*, don't belong here. Check the difference in a dictionary or on the OQLF's site first.
 

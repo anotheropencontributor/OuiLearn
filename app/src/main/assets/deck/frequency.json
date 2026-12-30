@@ -131,7 +131,7 @@
    "en": [
     "to do",
     "to make",
-    "to be (weather)"
+    "(il fait) to be (weather)"
    ],
    "pos": "verbe",
    "rank": 5,
@@ -143,6 +143,10 @@
     {
      "fr": "Je fais la vaisselle.",
      "en": "I'm doing the dishes."
+    },
+    {
+     "fr": "Il fait froid ce matin.",
+     "en": "It's cold this morning."
     }
    ],
    "tags": [
@@ -173,6 +177,10 @@
     {
      "fr": "Tu peux rentrer chez toi si tu veux.",
      "en": "You may go home if you want."
+    },
+    {
+     "fr": "Il se peut qu'il pleuve demain.",
+     "en": "It's possible that it will rain tomorrow."
     }
    ],
    "tags": [
@@ -376,7 +384,7 @@
    "term": "plus",
    "en": [
     "more",
-    "most",
+    "(le plus) most",
     "(ne… plus) no longer, no more"
    ],
    "pos": "adverbe",
@@ -389,6 +397,10 @@
     {
      "fr": "Je n'ai plus faim.",
      "en": "I'm not hungry any more."
+    },
+    {
+     "fr": "C'est le plus beau village de la région.",
+     "en": "It's the most beautiful village in the area."
     }
    ],
    "tags": [
@@ -503,6 +515,10 @@
     {
      "fr": "Elle vient de Marseille.",
      "en": "She comes from Marseille."
+    },
+    {
+     "fr": "Je viens de manger.",
+     "en": "I've just eaten."
     }
    ],
    "tags": [
@@ -883,6 +899,10 @@
     {
      "fr": "Passe me voir demain.",
      "en": "Drop by and see me tomorrow."
+    },
+    {
+     "fr": "Qu'est-ce qui se passe ici ?",
+     "en": "What's happening here?"
     }
    ],
    "accept": [
@@ -918,6 +938,10 @@
     {
      "fr": "Je trouve ça très bon.",
      "en": "I think it's very good."
+    },
+    {
+     "fr": "Où se trouve la gare ?",
+     "en": "Where is the station located?"
     }
    ],
    "tags": [
@@ -1155,6 +1179,10 @@
     {
      "fr": "Le train arrive à midi.",
      "en": "The train arrives at noon."
+    },
+    {
+     "fr": "Je n'arrive pas à ouvrir la porte.",
+     "en": "I can't manage to open the door."
     }
    ],
    "tags": [
@@ -1269,6 +1297,10 @@
     {
      "fr": "Nous devrions appeler un médecin.",
      "en": "We should call a doctor."
+    },
+    {
+     "fr": "Je m'appelle Léa.",
+     "en": "I'm called Léa."
     }
    ],
    "tags": [
@@ -1510,7 +1542,7 @@
    "term": "homme",
    "en": [
     "man",
-    "mankind"
+    "(l'homme) mankind"
    ],
    "pos": "nom",
    "rank": 48,
@@ -1519,6 +1551,10 @@
     {
      "fr": "Il y a un homme devant la porte.",
      "en": "There's a man outside the door."
+    },
+    {
+     "fr": "L'homme a marché sur la Lune en 1969.",
+     "en": "Mankind first walked on the Moon in 1969."
     }
    ],
    "tags": [
@@ -1817,6 +1853,10 @@
     {
      "fr": "C'est ma première fois à Montréal.",
      "en": "It's my first time in Montreal."
+    },
+    {
+     "fr": "Il était une fois une princesse très curieuse.",
+     "en": "Once upon a time, there was a very curious princess."
     }
    ],
    "tags": [
@@ -1930,6 +1970,10 @@
     {
      "fr": "Je peux te demander quelque chose ?",
      "en": "Can I ask you something?"
+    },
+    {
+     "fr": "Je me demande où il est.",
+     "en": "I wonder where he is."
     }
    ],
    "tags": [
@@ -2019,7 +2063,7 @@
    "term": "jour",
    "en": [
     "day",
-    "daylight, light"
+    "(la lumière du jour) daylight"
    ],
    "pos": "nom",
    "rank": 64,
@@ -2031,6 +2075,10 @@
     {
      "fr": "Quel jour sommes-nous ?",
      "en": "What day is it?"
+    },
+    {
+     "fr": "On voit mieux les couleurs à la lumière du jour.",
+     "en": "It's easier to see colours in daylight."
     }
    ],
    "antonyms": [
@@ -2047,7 +2095,7 @@
    "term": "monde",
    "en": [
     "world",
-    "people"
+    "(du monde) people"
    ],
    "pos": "nom",
    "rank": 65,
@@ -2113,6 +2161,10 @@
     {
      "fr": "Tu veux un peu de café ?",
      "en": "Would you like a bit of coffee?"
+    },
+    {
+     "fr": "Le peu d'argent qu'il a, il le dépense en livres.",
+     "en": "He spends the little money he has on books."
     }
    ],
    "tags": [
@@ -2560,6 +2612,10 @@
     {
      "fr": "Tu entends ce bruit ?",
      "en": "Can you hear that noise?"
+    },
+    {
+     "fr": "Mes deux chats s'entendent bien.",
+     "en": "My two cats get along well."
     }
    ],
    "tags": [
@@ -2721,6 +2777,10 @@
     {
      "fr": "Je suis venu chercher mes clés.",
      "en": "I've come to pick up my keys."
+    },
+    {
+     "fr": "Je cherche à comprendre cette règle.",
+     "en": "I'm trying to understand this rule."
     }
    ],
    "tags": [
@@ -2932,6 +2992,10 @@
     {
      "fr": "Je me sens mieux aujourd'hui.",
      "en": "I feel better today."
+    },
+    {
+     "fr": "C'est elle qui chante le mieux.",
+     "en": "She's the one who sings best."
     }
    ],
    "tags": [
@@ -3113,6 +3177,10 @@
     {
      "fr": "On a perdu le match.",
      "en": "We lost the match."
+    },
+    {
+     "fr": "Nous nous sommes perdus dans la forêt.",
+     "en": "We got lost in the forest."
     }
    ],
    "antonyms": [
@@ -3483,6 +3551,14 @@
     {
      "fr": "Ça me rend triste.",
      "en": "It makes me sad."
+    },
+    {
+     "fr": "Je me rends à Québec demain.",
+     "en": "I'm going to Québec City tomorrow."
+    },
+    {
+     "fr": "Le voleur s'est rendu à la police.",
+     "en": "The thief gave himself up to the police."
     }
    ],
    "accept": [
@@ -3583,6 +3659,10 @@
     {
      "fr": "Cette nouvelle me désole.",
      "en": "This news upsets me."
+    },
+    {
+     "fr": "Ne te désole pas, ce n'est pas grave.",
+     "en": "Don't be upset, it doesn't matter."
     }
    ]
   },
@@ -3634,6 +3714,10 @@
     {
      "fr": "Ce film m'a beaucoup plu.",
      "en": "I really liked that film."
+    },
+    {
+     "fr": "Je me plais bien dans ce quartier.",
+     "en": "I like it in this neighbourhood."
     }
    ],
    "antonyms": [
@@ -3739,6 +3823,10 @@
     {
      "fr": "J'ai moins de temps qu'avant.",
      "en": "I have less time than before."
+    },
+    {
+     "fr": "C'est le restaurant le moins cher du quartier.",
+     "en": "It's the least expensive restaurant in the neighbourhood."
     }
    ],
    "antonyms": [
@@ -3796,6 +3884,10 @@
     {
      "fr": "Il tient son fils par la main.",
      "en": "He's holding his son by the hand."
+    },
+    {
+     "fr": "Tiens-toi droit !",
+     "en": "Stand up straight!"
     }
    ],
    "tags": [
@@ -3833,6 +3925,10 @@
     {
      "fr": "C'est une affaire importante.",
      "en": "It's an important matter."
+    },
+    {
+     "fr": "Range tes affaires dans l'armoire.",
+     "en": "Put your belongings away in the wardrobe."
     }
    ],
    "tags": [
@@ -4100,7 +4196,7 @@
    "term": "mec",
    "en": [
     "guy, bloke (UK)",
-    "boyfriend"
+    "(mon mec) boyfriend"
    ],
    "pos": "nom",
    "rank": 130,
@@ -4110,6 +4206,10 @@
     {
      "fr": "C'est qui, ce mec ?",
      "en": "Who's that guy?"
+    },
+    {
+     "fr": "Mon mec fait la cuisine ce soir.",
+     "en": "My boyfriend is cooking tonight."
     }
    ],
    "synonyms": [
@@ -4242,6 +4342,10 @@
     {
      "fr": "J'ai changé d'avis.",
      "en": "I've changed my mind."
+    },
+    {
+     "fr": "Je me change et j'arrive.",
+     "en": "I'll get changed, and then I'm coming."
     }
    ],
    "synonyms": [
@@ -4336,7 +4440,7 @@
    "term": "même",
    "en": [
     "same",
-    "very"
+    "(after the noun) very"
    ],
    "pos": "adjectif",
    "rank": 137,
@@ -4348,6 +4452,10 @@
     {
      "fr": "Je l'ai acheté le même jour.",
      "en": "I bought it the same day."
+    },
+    {
+     "fr": "Ce sont les mots mêmes qu'il a utilisés.",
+     "en": "Those are the very words he used."
     }
    ],
    "tags": [
@@ -4852,6 +4960,10 @@
     {
      "fr": "Le lit occupe toute la chambre.",
      "en": "The bed takes up the whole room."
+    },
+    {
+     "fr": "Les enfants s'occupent avec un puzzle.",
+     "en": "The children are keeping busy with a jigsaw."
     }
    ],
    "tags": [
@@ -4989,6 +5101,10 @@
     {
      "fr": "Attention, tu vas tomber !",
      "en": "Careful, you're going to fall!"
+    },
+    {
+     "fr": "Je suis tombée sur une vieille photo.",
+     "en": "I came across an old photo."
     }
    ],
    "tags": [
@@ -5137,6 +5253,10 @@
     {
      "fr": "Excusez-moi, je suis en retard.",
      "en": "Excuse me, I'm late."
+    },
+    {
+     "fr": "Il s'est excusé d'être en retard.",
+     "en": "He apologised for being late."
     }
    ],
    "accept": [
@@ -5192,6 +5312,10 @@
     {
      "fr": "Il nous a raconté une belle histoire.",
      "en": "He told us a lovely story."
+    },
+    {
+     "fr": "Ne fais pas toute une histoire pour ça !",
+     "en": "Don't make such a fuss about it!"
     }
    ],
    "accept": [
@@ -5654,6 +5778,10 @@
     {
      "fr": "C'est une histoire d'amour.",
      "en": "It's a love story."
+    },
+    {
+     "fr": "Bonne nuit, mon amour.",
+     "en": "Good night, my love."
     }
    ]
   },
@@ -6298,6 +6426,10 @@
     {
      "fr": "Rappelle-moi de fermer la fenêtre.",
      "en": "Remind me to close the window."
+    },
+    {
+     "fr": "Je ne me rappelle pas son nom.",
+     "en": "I don't remember his name."
     }
    ],
    "tags": [
@@ -6510,7 +6642,7 @@
    "en": [
     "pain, ache",
     "harm",
-    "evil",
+    "(le mal) evil",
     "trouble"
    ],
    "pos": "nom",
@@ -6523,6 +6655,10 @@
     {
      "fr": "J'ai mal partout.",
      "en": "I'm aching all over."
+    },
+    {
+     "fr": "Dans ce conte, le bien gagne contre le mal.",
+     "en": "In this tale, good wins against evil."
     }
    ],
    "antonyms": [
@@ -6697,6 +6833,10 @@
     {
      "fr": "Elle a sauvé un enfant.",
      "en": "She saved a child."
+    },
+    {
+     "fr": "Le chien s'est sauvé.",
+     "en": "The dog ran away."
     }
    ]
   },
@@ -6744,6 +6884,10 @@
     {
      "fr": "Elle a retourné la carte.",
      "en": "She turned the card over."
+    },
+    {
+     "fr": "Elle s'est retournée pour me regarder.",
+     "en": "She turned round to look at me."
     }
    ],
    "tags": [
@@ -7290,6 +7434,10 @@
     {
      "fr": "À quoi ça sert ?",
      "en": "What is it used for?"
+    },
+    {
+     "fr": "Je me sers d'un dictionnaire.",
+     "en": "I use a dictionary."
     }
    ],
    "tags": [
@@ -7323,6 +7471,10 @@
     {
      "fr": "Tu me manques.",
      "en": "I miss you."
+    },
+    {
+     "fr": "Cette soupe manque de sel.",
+     "en": "This soup lacks salt."
     }
    ],
    "synonyms": [
@@ -7563,6 +7715,10 @@
     {
      "fr": "Mon frère est encore jeune.",
      "en": "My brother is still young."
+    },
+    {
+     "fr": "Beaucoup de jeunes habitent chez leurs parents.",
+     "en": "A lot of young people live with their parents."
     }
    ],
    "accept": [
@@ -7709,6 +7865,10 @@
     {
      "fr": "Tu dois répondre aux questions que je te pose.",
      "en": "You must answer the questions I ask you."
+    },
+    {
+     "fr": "Je réponds de mon fils.",
+     "en": "I can answer for my son."
     }
    ],
    "tags": [
@@ -7779,6 +7939,10 @@
     {
      "fr": "Notre équipe a battu les champions.",
      "en": "Our team beat the champions."
+    },
+    {
+     "fr": "Les deux frères se battent encore.",
+     "en": "The two brothers are fighting again."
     }
    ],
    "accept": [
@@ -7806,6 +7970,10 @@
     {
      "fr": "J'aime lire au lit.",
      "en": "I like reading in bed."
+    },
+    {
+     "fr": "Ce roman se lit très vite.",
+     "en": "This novel can be read very quickly."
     }
    ],
    "tags": [
@@ -7863,6 +8031,10 @@
     {
      "fr": "Merci pour votre aide.",
      "en": "Thank you for your help."
+    },
+    {
+     "fr": "Ma grand-mère a une aide à la maison le matin.",
+     "en": "My grandmother has a helper at home in the mornings."
     }
    ],
    "synonyms": [
@@ -8219,6 +8391,10 @@
     {
      "fr": "Elle sait compter jusqu'à cent.",
      "en": "She can count to a hundred."
+    },
+    {
+     "fr": "Tu peux compter sur moi.",
+     "en": "You can count on me."
     }
    ],
    "accept": [
@@ -8414,7 +8590,7 @@
    "place": 372,
    "term": "jeu",
    "en": [
-    "game",
+    "game (to play)",
     "play, playing",
     "acting (of an actor)",
     "set (of keys, of tools), pack (of cards)"
@@ -8644,6 +8820,10 @@
     {
      "fr": "Où as-tu caché mon cadeau ?",
      "en": "Where did you hide my gift?"
+    },
+    {
+     "fr": "Le chat se cache sous le lit.",
+     "en": "The cat is hiding under the bed."
     }
    ],
    "tags": [
@@ -8727,6 +8907,10 @@
     {
      "fr": "Je ferai le reste demain.",
      "en": "I'll do the rest tomorrow."
+    },
+    {
+     "fr": "On finit les restes ce soir ?",
+     "en": "Shall we finish the leftovers tonight?"
     }
    ],
    "tags": [
@@ -8857,6 +9041,10 @@
     {
      "fr": "Il faut agir pour lutter contre la pauvreté.",
      "en": "We must act in order to fight poverty."
+    },
+    {
+     "fr": "De quoi s'agit-il dans ce film ?",
+     "en": "What's this film about?"
     }
    ],
    "tags": [
@@ -9033,7 +9221,7 @@
    "en": [
     "fire",
     "traffic light",
-    "light (for a cigarette)"
+    "(du feu) light (for a cigarette)"
    ],
    "pos": "nom",
    "rank": 291,
@@ -9046,6 +9234,10 @@
     {
      "fr": "On a fait un feu sur la plage.",
      "en": "We made a fire on the beach."
+    },
+    {
+     "fr": "Excusez-moi, vous avez du feu ?",
+     "en": "Excuse me, do you have a light?"
     }
    ],
    "tags": [
@@ -9115,6 +9307,10 @@
     {
      "fr": "Cette chemise est propre.",
      "en": "This shirt is clean."
+    },
+    {
+     "fr": "Il a brisé la glace, au sens propre !",
+     "en": "He broke the ice, in the literal sense!"
     }
    ],
    "tags": [
@@ -9183,6 +9379,10 @@
     {
      "fr": "C'est toi qui décides.",
      "en": "You decide."
+    },
+    {
+     "fr": "Allez, décide-toi !",
+     "en": "Come on, make up your mind!"
     }
    ],
    "tags": [
@@ -9261,7 +9461,7 @@
    "term": "droit",
    "en": [
     "right (entitlement)",
-    "law (study of law)"
+    "(le droit) law (study of law)"
    ],
    "pos": "nom",
    "rank": 298,
@@ -9274,6 +9474,10 @@
     {
      "fr": "Il est étudiant en droit.",
      "en": "He is a law student."
+    },
+    {
+     "fr": "Le droit est différent dans chaque pays.",
+     "en": "The law is different in every country."
     }
    ],
    "antonyms": [
@@ -9603,6 +9807,10 @@
     {
      "fr": "Je te ramène à la maison.",
      "en": "I'll take you back home."
+    },
+    {
+     "fr": "Tout se ramène à une question d'argent.",
+     "en": "It all comes down to a question of money."
     }
    ],
    "accept": [
@@ -9692,6 +9900,10 @@
     {
      "fr": "Je fais une fête chez moi ce soir !",
      "en": "I'm throwing a party at my place tonight!"
+    },
+    {
+     "fr": "Je passe les fêtes en famille.",
+     "en": "I'm spending the holidays with my family."
     }
    ],
    "synonyms": [
@@ -10349,6 +10561,10 @@
     {
      "fr": "C'est un lieu calme et agréable.",
      "en": "It's a quiet, pleasant place."
+    },
+    {
+     "fr": "La police est arrivée sur les lieux.",
+     "en": "The police arrived at the scene."
     }
    ],
    "accept": [
@@ -10399,6 +10615,10 @@
     {
      "fr": "Ce manteau me protège du froid.",
      "en": "This coat protects me from the cold."
+    },
+    {
+     "fr": "Protège-toi du soleil.",
+     "en": "Protect yourself from the sun."
     }
    ],
    "tags": [
@@ -11293,6 +11513,10 @@
     {
      "fr": "Je peux te présenter ma sœur ?",
      "en": "Can I introduce my sister to you?"
+    },
+    {
+     "fr": "Je me présente, je m'appelle Karim.",
+     "en": "Let me introduce myself. My name is Karim."
     }
    ],
    "accept": [
@@ -11468,6 +11692,10 @@
     {
      "fr": "On m'a offert un travail à Lyon.",
      "en": "I was offered a job in Lyon."
+    },
+    {
+     "fr": "Elle s'est offert un bon restaurant.",
+     "en": "She treated herself to a good restaurant."
     }
    ],
    "tags": [
@@ -11541,6 +11769,10 @@
     {
      "fr": "Il conduit la voiture.",
      "en": "He is driving the car."
+    },
+    {
+     "fr": "Il s'est mal conduit à la fête.",
+     "en": "He behaved badly at the party."
     }
    ],
    "tags": [
@@ -11965,6 +12197,10 @@
     {
      "fr": "La voiture est en bon état.",
      "en": "The car is in good condition."
+    },
+    {
+     "fr": "L'État construit une nouvelle école ici.",
+     "en": "The government is building a new school here."
     }
    ]
   },
@@ -12079,6 +12315,10 @@
     {
      "fr": "Mes parents ne me permettent pas de sortir.",
      "en": "My parents don't allow me to go out."
+    },
+    {
+     "fr": "Je ne peux pas me permettre ce voyage.",
+     "en": "I can't afford this trip."
     }
    ],
    "synonyms": [
@@ -12421,6 +12661,10 @@
     {
      "fr": "Son avocat est très bon.",
      "en": "Her lawyer is very good."
+    },
+    {
+     "fr": "Je mets un avocat dans la salade.",
+     "en": "I'm putting an avocado in the salad."
     }
    ],
    "accept": [
@@ -12511,6 +12755,10 @@
     {
      "fr": "Remets ce livre à sa place.",
      "en": "Put that book back in its place."
+    },
+    {
+     "fr": "Elle se remet de sa grippe.",
+     "en": "She's recovering from the flu."
     }
    ]
   },
@@ -13097,6 +13345,10 @@
     {
      "fr": "Les petits dorment déjà.",
      "en": "The little ones are already asleep."
+    },
+    {
+     "fr": "Le chat protège ses petits.",
+     "en": "The cat protects her young."
     }
    ],
    "antonyms": [
@@ -13129,6 +13381,14 @@
     {
      "fr": "Il est le premier.",
      "en": "He is the first."
+    },
+    {
+     "fr": "On est le premier aujourd'hui.",
+     "en": "Today is the first."
+    },
+    {
+     "fr": "Passe la première et avance doucement.",
+     "en": "Put it in first gear and move forward slowly."
     }
    ],
    "tags": [
@@ -13336,6 +13596,10 @@
     {
      "fr": "Le seigneur habitait dans ce château.",
      "en": "The lord lived in this castle."
+    },
+    {
+     "fr": "Elle prie le Seigneur chaque soir.",
+     "en": "She prays to the Lord every evening."
     }
    ]
   },
@@ -13443,6 +13707,10 @@
     {
      "fr": "Je voudrais un aller simple pour Lyon.",
      "en": "I'd like a single ticket to Lyon."
+    },
+    {
+     "fr": "C'est une simple question.",
+     "en": "It's just a question."
     }
    ],
    "synonyms": [
@@ -14071,6 +14339,10 @@
     {
      "fr": "Le train a dix minutes de retard.",
      "en": "The train is ten minutes late."
+    },
+    {
+     "fr": "Je suis en retard, désolé !",
+     "en": "I'm late, sorry!"
     }
    ]
   },
@@ -14117,6 +14389,10 @@
     {
      "fr": "Il fait encore noir dehors.",
      "en": "It is still dark outside."
+    },
+    {
+     "fr": "Mon fils a peur du noir.",
+     "en": "My son is afraid of the dark."
     }
    ],
    "tags": [
@@ -14183,6 +14459,10 @@
     {
      "fr": "J'écris une lettre à ma grand-mère.",
      "en": "I'm writing a letter to my grandmother."
+    },
+    {
+     "fr": "Elle étudie les lettres à l'université.",
+     "en": "She's studying literature at university."
     }
    ]
   },
@@ -14242,6 +14522,10 @@
     {
      "fr": "Il a trompé tout le monde.",
      "en": "He deceived everyone."
+    },
+    {
+     "fr": "Je me suis trompé de rue.",
+     "en": "I got the wrong street."
     }
    ],
    "accept": [
@@ -14299,6 +14583,10 @@
     {
      "fr": "Mon patron est très sympa.",
      "en": "My boss is very nice."
+    },
+    {
+     "fr": "J'ai cousu cette robe avec un patron.",
+     "en": "I made this dress from a pattern."
     }
    ],
    "tags": [
@@ -14466,6 +14754,10 @@
     {
      "fr": "J'ai cassé un verre.",
      "en": "I broke a glass."
+    },
+    {
+     "fr": "Bon, je me casse !",
+     "en": "Right, I'm leaving!"
     }
    ]
   },
@@ -14562,7 +14854,7 @@
    "place": 239,
    "term": "clé",
    "en": [
-    "key",
+    "key (for a lock)",
     "spanner (UK), wrench (US)"
    ],
    "pos": "nom",
@@ -15417,6 +15709,11 @@
     {
      "fr": "Poussez la porte.",
      "en": "Push the door."
+    },
+    {
+     "fr": "Pousse-toi, la police s'en vient !",
+     "en": "Clear off, the police are coming!",
+     "region": "qc"
     }
    ],
    "accept": [
@@ -15570,6 +15867,10 @@
     {
      "fr": "Tracez une ligne droite.",
      "en": "Draw a straight line."
+    },
+    {
+     "fr": "Il fait du sport pour garder la ligne.",
+     "en": "He exercises to keep his figure."
     }
    ]
   },
@@ -15598,6 +15899,10 @@
     {
      "fr": "Sa famille était très pauvre.",
      "en": "His family was very poor."
+    },
+    {
+     "fr": "Le pauvre chien attend sous la pluie.",
+     "en": "The poor dog is waiting in the rain."
     }
    ]
   },
@@ -15790,6 +16095,10 @@
     {
      "fr": "Les gardes ferment les portes la nuit.",
      "en": "The guards close the doors at night."
+    },
+    {
+     "fr": "Le père a la garde des enfants le week-end.",
+     "en": "The father has custody of the children at weekends."
     }
    ],
    "accept": [
@@ -15911,7 +16220,7 @@
    "term": "secret",
    "en": [
     "secret",
-    "secrecy"
+    "(le secret) secrecy"
    ],
    "pos": "nom",
    "rank": 516,
@@ -16223,7 +16532,7 @@
    "term": "pire",
    "en": [
     "worse",
-    "worst"
+    "(le pire, la pire) worst"
    ],
    "pos": "adjectif",
    "rank": 527,
@@ -16231,6 +16540,10 @@
     {
      "fr": "C'est lequel, le pire ?",
      "en": "Which one is the worst?"
+    },
+    {
+     "fr": "C'est la pire journée de ma vie !",
+     "en": "It's the worst day of my life!"
     }
    ],
    "tags": [
@@ -16362,6 +16675,10 @@
     {
      "fr": "Il a réalisé son rêve.",
      "en": "He achieved his dream."
+    },
+    {
+     "fr": "Mon rêve s'est réalisé.",
+     "en": "My dream came true."
     }
    ],
    "accept": [
@@ -16523,6 +16840,10 @@
     {
      "fr": "Elle a arrangé les fleurs dans un vase.",
      "en": "She arranged the flowers in a vase."
+    },
+    {
+     "fr": "Ne t'inquiète pas, tout va s'arranger.",
+     "en": "Don't worry, everything will work out."
     }
    ]
   },
@@ -16666,6 +16987,10 @@
     {
      "fr": "Qu'est-ce que tu ressens en ce moment ?",
      "en": "What are you feeling right now?"
+    },
+    {
+     "fr": "Elle se ressent encore de son accident.",
+     "en": "She still suffers from the effects of her accident."
     }
    ],
    "accept": [
@@ -16745,6 +17070,10 @@
     {
      "fr": "Cet article traite du climat.",
      "en": "This article deals with the climate."
+    },
+    {
+     "fr": "Il m'a traité de menteur.",
+     "en": "He called me a liar."
     }
    ],
    "tags": [
@@ -16782,6 +17111,10 @@
     {
      "fr": "Je crains d'arriver trop tard.",
      "en": "I fear I'll arrive too late."
+    },
+    {
+     "fr": "Il pleut encore, ça craint !",
+     "en": "It's raining again, that sucks!"
     }
    ],
    "accept": [
@@ -17170,6 +17503,10 @@
     {
      "fr": "Signez ici, s'il vous plaît.",
      "en": "Sign here, please."
+    },
+    {
+     "fr": "Ma grand-mère se signe en entrant dans l'église.",
+     "en": "My grandmother crosses herself when she goes into the church."
     }
    ],
    "accept": [
@@ -17193,6 +17530,10 @@
     {
      "fr": "Pourquoi es-tu si loin ? Approche.",
      "en": "Why are you so far away? Come closer."
+    },
+    {
+     "fr": "Ne t'approche pas du feu.",
+     "en": "Don't come close to the fire."
     }
    ],
    "tags": [
@@ -17246,7 +17587,7 @@
    "place": 824,
    "term": "gamin",
    "en": [
-    "kid"
+    "kid (child)"
    ],
    "pos": "nom",
    "rank": 561,
@@ -17750,6 +18091,10 @@
     {
      "fr": "J'ai besoin d'une règle pour tracer un trait.",
      "en": "I need a ruler to draw a line."
+    },
+    {
+     "fr": "Elle a mal au ventre pendant ses règles.",
+     "en": "She gets stomach aches during her period."
     }
    ],
    "tags": [
@@ -17856,6 +18201,10 @@
     {
      "fr": "Un vieux du village m'a raconté cette histoire.",
      "en": "An old man from the village told me this story."
+    },
+    {
+     "fr": "Les vieux jouent aux cartes sur la place.",
+     "en": "The old people play cards on the square."
     }
    ],
    "tags": [
@@ -17966,7 +18315,7 @@
    "place": 387,
    "term": "autour",
    "en": [
-    "around"
+    "around (a place)"
    ],
    "pos": "adverbe",
    "rank": 585,
@@ -18164,6 +18513,10 @@
     {
      "fr": "Ils risquent une peine de prison.",
      "en": "They could face a prison sentence."
+    },
+    {
+     "fr": "Dépêche-toi, on risque de rater le train.",
+     "en": "Hurry up, we're likely to miss the train."
     }
    ],
    "synonyms": [
@@ -18270,6 +18623,10 @@
     {
      "fr": "Elle travaille avec beaucoup de soin.",
      "en": "She works with great care."
+    },
+    {
+     "fr": "Il a reçu des soins à l'hôpital.",
+     "en": "He received treatment at the hospital."
     }
    ]
   },
@@ -18533,7 +18890,7 @@
    "place": 786,
    "term": "bien",
    "en": [
-    "good",
+    "(le bien) good",
     "property, possession"
    ],
    "pos": "nom",
@@ -18551,6 +18908,10 @@
     {
      "fr": "Le film parle du bien et du mal.",
      "en": "The film is about good and evil."
+    },
+    {
+     "fr": "Il a légué tous ses biens à sa fille.",
+     "en": "He left all his property to his daughter."
     }
    ],
    "accept": [
@@ -18641,6 +19002,10 @@
     {
      "fr": "C'est une table en bois.",
      "en": "It's a wooden table."
+    },
+    {
+     "fr": "Le cerf perd ses bois chaque hiver.",
+     "en": "The stag loses its antlers every winter."
     }
    ]
   },
@@ -18835,6 +19200,10 @@
     {
      "fr": "C'est une information importante.",
      "en": "That's an important piece of information."
+    },
+    {
+     "fr": "J'écoute les informations en voiture.",
+     "en": "I listen to the news in the car."
     }
    ],
    "synonyms": [
@@ -18904,7 +19273,7 @@
    "place": 458,
    "term": "jambe",
    "en": [
-    "leg"
+    "leg (of a person)"
    ],
    "pos": "nom",
    "rank": 616,
@@ -19170,7 +19539,7 @@
    "place": 543,
    "term": "gosse",
    "en": [
-    "kid"
+    "kid (child)"
    ],
    "pos": "nom",
    "rank": 625,
@@ -19251,6 +19620,10 @@
     {
      "fr": "Il dirige son entreprise avec passion.",
      "en": "He runs his business with passion."
+    },
+    {
+     "fr": "Le bateau se dirige vers l'île.",
+     "en": "The boat is heading for the island."
     }
    ],
    "tags": [
@@ -19338,6 +19711,10 @@
     {
      "fr": "Il a échappé à la police.",
      "en": "He escaped from the police."
+    },
+    {
+     "fr": "Le lion s'est échappé du zoo.",
+     "en": "The lion escaped from the zoo."
     }
    ],
    "tags": [
@@ -19848,7 +20225,7 @@
    "place": 525,
    "term": "drogue",
    "en": [
-    "drug"
+    "drug (illegal or addictive)"
    ],
    "pos": "nom",
    "rank": 647,
@@ -19894,6 +20271,10 @@
     {
      "fr": "La neige couvre les toits.",
      "en": "Snow covers the roofs."
+    },
+    {
+     "fr": "Couvre-toi bien, il fait froid.",
+     "en": "Wrap up well, it's cold."
     }
    ],
    "synonyms": [
@@ -19971,6 +20352,10 @@
     {
      "fr": "Ce nuage a la forme d'un cœur.",
      "en": "That cloud is in the shape of a heart."
+    },
+    {
+     "fr": "Elle court tous les matins, elle est en forme.",
+     "en": "She runs every morning, and she's fit."
     }
    ]
   },
@@ -20099,6 +20484,10 @@
     {
      "fr": "La pluie nous a obligés à rentrer.",
      "en": "The rain forced us to go home."
+    },
+    {
+     "fr": "Je suis obligé de partir.",
+     "en": "I have to leave."
     }
    ],
    "synonyms": [
@@ -20207,7 +20596,7 @@
    "place": 548,
    "term": "bar",
    "en": [
-    "bar",
+    "bar (for drinks)",
     "sea bass"
    ],
    "pos": "nom",
@@ -20252,6 +20641,10 @@
     {
      "fr": "J'ai un bon de réduction de dix euros.",
      "en": "I have a ten-euro discount voucher."
+    },
+    {
+     "fr": "À la fin du film, les bons gagnent.",
+     "en": "At the end of the film, the good guys win."
     }
    ],
    "accept": [
@@ -20398,6 +20791,10 @@
     {
      "fr": "La dame qu'on a vue au marché est ma prof.",
      "en": "The lady we saw at the market is my teacher."
+    },
+    {
+     "fr": "Mon grand-père m'a appris à jouer aux dames.",
+     "en": "My grandfather taught me to play draughts."
     }
    ]
   },
@@ -20457,6 +20854,10 @@
     {
      "fr": "Nous avons chargé la voiture hier soir.",
      "en": "We loaded the car last night."
+    },
+    {
+     "fr": "Je me charge du dessert.",
+     "en": "I'll take care of the dessert."
     }
    ],
    "accept": [
@@ -20480,6 +20881,10 @@
     {
      "fr": "Elle porte une robe rouge.",
      "en": "She's wearing a red dress."
+    },
+    {
+     "fr": "Tu veux du rouge ou du blanc avec le fromage ?",
+     "en": "Do you want red wine or white wine with the cheese?"
     }
    ],
    "tags": [
@@ -20645,6 +21050,10 @@
     {
      "fr": "Ce livre appartient à la bibliothèque.",
      "en": "This book belongs to the library."
+    },
+    {
+     "fr": "Il t'appartient de choisir.",
+     "en": "It's up to you to choose."
     }
    ]
   },
@@ -20671,6 +21080,10 @@
     {
      "fr": "Il a perdu l'usage de la parole.",
      "en": "He lost the power of speech."
+    },
+    {
+     "fr": "Je connais toutes les paroles de cette chanson.",
+     "en": "I know all the lyrics of this song."
     }
    ],
    "tags": [
@@ -20771,6 +21184,10 @@
     {
      "fr": "Il a raté sa manœuvre et rayé la voiture.",
      "en": "He got the manoeuvre wrong and scratched the car."
+    },
+    {
+     "fr": "Le chantier cherche un manœuvre pour l'été.",
+     "en": "The building site is looking for a manual labourer for the summer."
     }
    ],
    "tags": [
@@ -20842,6 +21259,10 @@
     {
      "fr": "Je doute qu'il vienne.",
      "en": "I doubt he'll come."
+    },
+    {
+     "fr": "Je me doutais que tu viendrais.",
+     "en": "I suspected you would come."
     }
    ],
    "tags": [
@@ -20900,6 +21321,10 @@
     {
      "fr": "Je me repose le dimanche.",
      "en": "I rest on Sundays."
+    },
+    {
+     "fr": "Ce film repose sur une histoire vraie.",
+     "en": "This film is based on a true story."
     }
    ],
    "accept": [
@@ -21529,6 +21954,10 @@
     {
      "fr": "L'hôtel engage des étudiants chaque été.",
      "en": "The hotel hires students every summer."
+    },
+    {
+     "fr": "Il s'est engagé à nous aider.",
+     "en": "He committed to helping us."
     }
    ]
   },
@@ -22079,7 +22508,7 @@
    "en": [
     "race",
     "run, running",
-    "errand (les courses: shopping)"
+    "(les courses) shopping, errands"
    ],
    "pos": "nom",
    "rank": 726,
@@ -22091,6 +22520,10 @@
     {
      "fr": "Il est arrivé neuvième de la course.",
      "en": "He came ninth in the race."
+    },
+    {
+     "fr": "Je fais les courses le samedi matin.",
+     "en": "I do the shopping on Saturday mornings."
     }
    ],
    "accept": [
@@ -22342,7 +22775,8 @@
    "place": 406,
    "term": "haut",
    "en": [
-    "top"
+    "top (upper part)",
+    "top (garment)"
    ],
    "pos": "nom",
    "rank": 735,
@@ -22364,6 +22798,10 @@
     {
      "fr": "L'église est en haut de la colline.",
      "en": "The church is at the top of the hill."
+    },
+    {
+     "fr": "Elle a mis un haut vert avec sa jupe.",
+     "en": "She put on a green top with her skirt."
     }
    ]
   },
@@ -22517,6 +22955,10 @@
     {
      "fr": "La confiance est la base de l'amitié.",
      "en": "Trust is the basis of friendship."
+    },
+    {
+     "fr": "J'apprends les bases de la cuisine.",
+     "en": "I'm learning the basics of cooking."
     }
    ]
   },
@@ -22800,6 +23242,10 @@
     {
      "fr": "Je n'ai pas pu retenir mes larmes.",
      "en": "I couldn't hold back my tears."
+    },
+    {
+     "fr": "J'avais envie de rire, mais je me suis retenu.",
+     "en": "I wanted to laugh, but I restrained myself."
     }
    ],
    "accept": [
@@ -23062,7 +23508,7 @@
    "place": 529,
    "term": "bouche",
    "en": [
-    "mouth"
+    "mouth (part of the body)"
    ],
    "pos": "nom",
    "rank": 759,
@@ -23186,7 +23632,7 @@
    "place": 344,
    "term": "banque",
    "en": [
-    "bank"
+    "bank (for money)"
    ],
    "pos": "nom",
    "rank": 764,
@@ -23310,6 +23756,10 @@
      "fr": "Elle a passé la nuit à l'urgence.",
      "en": "She spent the night in the emergency department.",
      "region": "qc"
+    },
+    {
+     "fr": "Il s'est coupé le doigt, on va aux urgences.",
+     "en": "He's cut his finger, so we're going to A&E."
     }
    ],
    "tags": [
@@ -23886,6 +24336,10 @@
     {
      "fr": "Profite bien de tes vacances !",
      "en": "Enjoy your holiday!"
+    },
+    {
+     "fr": "Ces travaux vont profiter à tout le quartier.",
+     "en": "This work will benefit the whole neighbourhood."
     }
    ],
    "accept": [
@@ -23963,6 +24417,10 @@
     {
      "fr": "Je remonte dans ma chambre.",
      "en": "I'm going back up to my room."
+    },
+    {
+     "fr": "Cette église remonte au douzième siècle.",
+     "en": "This church dates back to the twelfth century."
     }
    ],
    "tags": [
@@ -24059,6 +24517,10 @@
     {
      "fr": "Le peuple a élu un nouveau président.",
      "en": "The people have elected a new president."
+    },
+    {
+     "fr": "Le roi avait peur du peuple.",
+     "en": "The king was afraid of the people."
     }
    ],
    "tags": [
@@ -24082,6 +24544,10 @@
     {
      "fr": "À cette époque, je vivais à Lyon.",
      "en": "At that time, I was living in Lyon."
+    },
+    {
+     "fr": "À l'époque, il n'y avait pas de téléphone au village.",
+     "en": "At the time, there was no telephone in the village."
     }
    ],
    "tags": [
@@ -24757,6 +25223,15 @@
     {
      "fr": "J'ai oublié le code de la porte.",
      "en": "I've forgotten the door code."
+    },
+    {
+     "fr": "J'ai enfin eu mon code !",
+     "en": "I've finally passed my driving theory test!",
+     "region": "fr"
+    },
+    {
+     "fr": "Tout le monde doit respecter le code de la route.",
+     "en": "Everyone must obey the traffic laws."
     }
    ]
   },
@@ -24829,7 +25304,7 @@
    "term": "ennui",
    "en": [
     "boredom",
-    "trouble, problem, worry"
+    "(des ennuis) trouble, problems, worries"
    ],
    "pos": "nom",
    "rank": 822,
@@ -24841,6 +25316,10 @@
     {
      "fr": "L'ennui rend les journées longues.",
      "en": "Boredom makes the days long."
+    },
+    {
+     "fr": "Il a des ennuis avec son propriétaire.",
+     "en": "He's having trouble with his landlord."
     }
    ],
    "accept": [
@@ -25080,6 +25559,10 @@
     {
      "fr": "Qui veut débarrasser la table ?",
      "en": "Who wants to clear the table?"
+    },
+    {
+     "fr": "Je veux me débarrasser de ce vieux canapé.",
+     "en": "I want to get rid of this old sofa."
     }
    ],
    "antonyms": [
@@ -25112,6 +25595,10 @@
     {
      "fr": "Une rivière sépare les deux villages.",
      "en": "A river separates the two villages."
+    },
+    {
+     "fr": "Ses parents se sont séparés l'an dernier.",
+     "en": "His parents split up last year."
     }
    ],
    "accept": [
@@ -26271,6 +26758,10 @@
     {
      "fr": "Je te conseille de réserver à l'avance.",
      "en": "I'd advise you to book in advance."
+    },
+    {
+     "fr": "On est en avance, on prend un café ?",
+     "en": "We're early. Shall we have a coffee?"
     }
    ]
   },
@@ -26345,6 +26836,10 @@
     {
      "fr": "Cette montagne est très haute.",
      "en": "This mountain is very high."
+    },
+    {
+     "fr": "Lisez le texte à voix haute.",
+     "en": "Read the text aloud."
     }
    ],
    "accept": [
@@ -26497,6 +26992,10 @@
     {
      "fr": "J'ai installé une nouvelle application.",
      "en": "I've installed a new app."
+    },
+    {
+     "fr": "Ils se sont installés à Nantes.",
+     "en": "They settled in Nantes."
     }
    ],
    "accept": [
@@ -26605,6 +27104,10 @@
     {
      "fr": "Ce pain est riche en fibres.",
      "en": "This bread is rich in fibre."
+    },
+    {
+     "fr": "Ce restaurant est pour les riches.",
+     "en": "This restaurant is for rich people."
     }
    ],
    "antonyms": [
@@ -26637,6 +27140,10 @@
     {
      "fr": "Ce truc me rend dingue !",
      "en": "This thing drives me crazy!"
+    },
+    {
+     "fr": "Il conduit comme un dingue.",
+     "en": "He drives like a maniac."
     }
    ],
    "synonyms": [
@@ -27114,6 +27621,10 @@
     {
      "fr": "Tu peux baisser le son ?",
      "en": "Can you turn down the sound?"
+    },
+    {
+     "fr": "Baisse-toi, la porte est basse.",
+     "en": "Bend down, the door is low."
     }
    ],
    "accept": [
@@ -27184,6 +27695,10 @@
     {
      "fr": "Il y a un tas de feuilles dans le jardin.",
      "en": "There's a heap of leaves in the garden."
+    },
+    {
+     "fr": "J'ai un tas de choses à te raconter.",
+     "en": "I've got loads of things to tell you."
     }
    ]
   },
@@ -27338,6 +27853,10 @@
     {
      "fr": "J'ai une enceinte portable pour la plage.",
      "en": "I have a portable speaker for the beach."
+    },
+    {
+     "fr": "Je travaille sur mon portable dans le train.",
+     "en": "I work on my laptop on the train."
     }
    ],
    "synonyms": [
@@ -27429,7 +27948,7 @@
    "place": 568,
    "term": "oreille",
    "en": [
-    "ear"
+    "ear (part of the body)"
    ],
    "pos": "nom",
    "rank": 912,
@@ -27607,6 +28126,10 @@
     {
      "fr": "C'est l'occasion de parler français !",
      "en": "It's an opportunity to speak French!"
+    },
+    {
+     "fr": "J'ai acheté un vélo d'occasion.",
+     "en": "I bought a second-hand bike."
     }
    ]
   },
@@ -28460,6 +28983,10 @@
     {
      "fr": "Ça m'énerve qu'il soit toujours en retard.",
      "en": "It annoys me that he's always late."
+    },
+    {
+     "fr": "Ne t'énerve pas pour si peu.",
+     "en": "Don't get angry over so little."
     }
    ],
    "antonyms": [
@@ -28601,6 +29128,10 @@
     {
      "fr": "Je me sens un peu coupable.",
      "en": "I feel a bit guilty."
+    },
+    {
+     "fr": "La police a trouvé le coupable.",
+     "en": "The police have found the culprit."
     }
    ]
   },
@@ -28742,6 +29273,10 @@
     {
      "fr": "Arrête de taper sur la table !",
      "en": "Stop banging on the table!"
+    },
+    {
+     "fr": "Je me suis tapé toute la vaisselle.",
+     "en": "I got landed with all the washing-up."
     }
    ],
    "explicit": [
@@ -28912,6 +29447,10 @@
     {
      "fr": "Elle travaille bien sous pression.",
      "en": "She works well under pressure."
+    },
+    {
+     "fr": "Une pression, s'il vous plaît !",
+     "en": "A draught beer, please!"
     }
    ],
    "accept": [
@@ -28975,6 +29514,10 @@
     {
      "fr": "Éloigne la bougie du rideau.",
      "en": "Move the candle away from the curtain."
+    },
+    {
+     "fr": "Le bateau s'éloigne du port.",
+     "en": "The boat is moving away from the harbour."
     }
    ]
   },
@@ -28998,6 +29541,14 @@
     {
      "fr": "Cette région produit beaucoup de fromage.",
      "en": "This region produces a lot of cheese."
+    },
+    {
+     "fr": "L'accident s'est produit la nuit.",
+     "en": "The accident happened at night."
+    },
+    {
+     "fr": "Le groupe se produit ce soir à Lyon.",
+     "en": "The band is performing in Lyon tonight."
     }
    ],
    "accept": [
@@ -29029,6 +29580,10 @@
     {
      "fr": "Éteins la lumière avant de partir.",
      "en": "Turn off the light before you leave."
+    },
+    {
+     "fr": "Le feu s'est éteint tout seul.",
+     "en": "The fire died out by itself."
     }
    ],
    "accept": [
@@ -29412,6 +29967,10 @@
     {
      "fr": "Il entraîne une équipe de football.",
      "en": "He coaches a football team."
+    },
+    {
+     "fr": "Elle s'entraîne trois fois par semaine.",
+     "en": "She trains three times a week."
     }
    ],
    "tags": [
@@ -29624,6 +30183,10 @@
     {
      "fr": "Il y a beaucoup de vent aujourd'hui.",
      "en": "There's a lot of wind today."
+    },
+    {
+     "fr": "Ses promesses, c'est du vent.",
+     "en": "His promises are just hot air."
     }
    ],
    "tags": [
@@ -29649,6 +30212,10 @@
     {
      "fr": "Elle représente son école au concours.",
      "en": "She's representing her school in the competition."
+    },
+    {
+     "fr": "Je me représente bien la scène.",
+     "en": "I can picture the scene well."
     }
    ],
    "accept": [
@@ -29760,6 +30327,10 @@
     {
      "fr": "J'écoute les nouvelles à la radio.",
      "en": "I listen to the news on the radio."
+    },
+    {
+     "fr": "As-tu des nouvelles de ta cousine ?",
+     "en": "Have you had any news of your cousin?"
     }
    ],
    "tags": [
@@ -29884,6 +30455,10 @@
     {
      "fr": "La balle a roulé sous la voiture.",
      "en": "The ball rolled under the car."
+    },
+    {
+     "fr": "Ça roule pour toi ?",
+     "en": "Is it going well for you?"
     }
    ]
   },
@@ -30007,6 +30582,10 @@
     {
      "fr": "Cette rue est très calme.",
      "en": "This street is very quiet."
+    },
+    {
+     "fr": "J'aime le calme de la campagne.",
+     "en": "I like the peace and quiet of the countryside."
     }
    ],
    "accept": [
@@ -30139,6 +30718,10 @@
     {
      "fr": "Accroche ton manteau derrière la porte.",
      "en": "Hang your coat behind the door."
+    },
+    {
+     "fr": "Accroche-toi à la corde !",
+     "en": "Hang on to the rope!"
     }
    ],
    "accept": [
@@ -30175,6 +30758,10 @@
     {
      "fr": "Cette longue marche m'a fatigué.",
      "en": "That long walk tired me out."
+    },
+    {
+     "fr": "Mon père se fatigue vite.",
+     "en": "My father gets tired quickly."
     }
    ],
    "accept": [
@@ -31100,7 +31687,7 @@
    "place": 614,
    "term": "pierre",
    "en": [
-    "stone"
+    "stone (rock)"
    ],
    "pos": "nom",
    "rank": 1042,
@@ -31281,6 +31868,10 @@
     {
      "fr": "Ce film m'a ennuyé.",
      "en": "That film bored me."
+    },
+    {
+     "fr": "Je m'ennuie de ma famille.",
+     "en": "I miss my family."
     }
    ],
    "tags": [
@@ -31311,6 +31902,10 @@
     {
      "fr": "On a résolu le problème.",
      "en": "We've solved the problem."
+    },
+    {
+     "fr": "Elle s'est résolue à vendre la maison.",
+     "en": "She brought herself to sell the house."
     }
    ],
    "tags": [
@@ -31367,6 +31962,10 @@
     {
      "fr": "Je n'ai pas réussi à la joindre par téléphone.",
      "en": "I couldn't reach her by phone."
+    },
+    {
+     "fr": "Tu veux te joindre à nous ?",
+     "en": "Do you want to join us?"
     }
    ],
    "tags": [
@@ -31407,7 +32006,7 @@
    "place": 586,
    "term": "étoile",
    "en": [
-    "star"
+    "star (in the sky)"
    ],
    "pos": "nom",
    "rank": 1053,
@@ -31702,6 +32301,14 @@
     {
      "fr": "Nous avons enfin identifié le problème.",
      "en": "We've finally identified the problem."
+    },
+    {
+     "fr": "Identifiez-vous pour lire vos messages.",
+     "en": "Log in to read your messages."
+    },
+    {
+     "fr": "Le lecteur s'identifie au héros.",
+     "en": "The reader identifies with the hero."
     }
    ]
   },
@@ -31783,6 +32390,10 @@
     {
      "fr": "Un bain chaud me détend toujours.",
      "en": "A hot bath always relaxes me."
+    },
+    {
+     "fr": "Détends-toi, tout va bien.",
+     "en": "Relax, everything's fine."
     }
    ],
    "antonyms": [
@@ -32132,7 +32743,7 @@
    "place": 439,
    "term": "pont",
    "en": [
-    "bridge",
+    "bridge (over a river, a road)",
     "deck"
    ],
    "pos": "nom",
@@ -32426,6 +33037,10 @@
     {
      "fr": "Ce tableau a beaucoup de valeur.",
      "en": "This painting has great value."
+    },
+    {
+     "fr": "Nous avons les mêmes valeurs.",
+     "en": "We have the same values."
     }
    ]
   },
@@ -32659,6 +33274,10 @@
     {
      "fr": "Tu peux me prêter un stylo ?",
      "en": "Can you lend me a pen?"
+    },
+    {
+     "fr": "Ce texte se prête à plusieurs lectures.",
+     "en": "This text lends itself to several readings."
     }
    ],
    "tags": [
@@ -32982,6 +33601,10 @@
     {
      "fr": "Je voudrais deux pizzas à emporter.",
      "en": "I'd like two pizzas to take away."
+    },
+    {
+     "fr": "Il s'emporte pour un rien.",
+     "en": "He loses his temper over nothing."
     }
    ],
    "tags": [
@@ -33213,6 +33836,10 @@
     {
      "fr": "Elle nourrit les oiseaux en hiver.",
      "en": "She feeds the birds in winter."
+    },
+    {
+     "fr": "Les pandas se nourrissent de bambou.",
+     "en": "Pandas feed on bamboo."
     }
    ],
    "synonyms": [
@@ -33627,6 +34254,10 @@
     {
      "fr": "Beaucoup d'étrangers visitent la ville en été.",
      "en": "Many foreigners visit the city in summer."
+    },
+    {
+     "fr": "Elle a étudié un an à l'étranger.",
+     "en": "She studied abroad for a year."
     }
    ]
   },
@@ -34618,6 +35249,10 @@
      "fr": "Arrête, tu me mêles.",
      "en": "Stop, you're confusing me.",
      "region": "qc"
+    },
+    {
+     "fr": "Ne te mêle pas de mes affaires.",
+     "en": "Don't meddle in my business."
     }
    ],
    "accept": [
@@ -35022,6 +35657,10 @@
     {
      "fr": "Ils ont nommé leur fils Hugo.",
      "en": "They named their son Hugo."
+    },
+    {
+     "fr": "La capitale se nomme Rabat.",
+     "en": "The capital is called Rabat."
     }
    ],
    "tags": [
@@ -35125,6 +35764,10 @@
     {
      "fr": "Il s'est assis et a écrasé mon chapeau.",
      "en": "He sat down and squashed my hat."
+    },
+    {
+     "fr": "L'avion s'est écrasé en mer.",
+     "en": "The plane crashed into the sea."
     }
    ]
   },
@@ -35206,6 +35849,10 @@
     {
      "fr": "La prof nous accorde deux jours de plus.",
      "en": "The teacher is granting us two more days."
+    },
+    {
+     "fr": "L'adjectif s'accorde avec le nom.",
+     "en": "The adjective agrees with the noun."
     }
    ],
    "accept": [
@@ -35596,7 +36243,7 @@
    "place": 614,
    "term": "cou",
    "en": [
-    "neck"
+    "neck (part of the body)"
    ],
    "pos": "nom",
    "rank": 1204,
@@ -35763,6 +36410,10 @@
     {
      "fr": "Un policier m'a aidé à traverser.",
      "en": "A police officer helped me cross."
+    },
+    {
+     "fr": "Je lis un policier à la plage.",
+     "en": "I'm reading a detective novel at the beach."
     }
    ]
   },
@@ -36245,6 +36896,10 @@
     {
      "fr": "Il a déclaré qu'il partait.",
      "en": "He declared that he was leaving."
+    },
+    {
+     "fr": "Un incendie s'est déclaré dans la cuisine.",
+     "en": "A fire broke out in the kitchen."
     }
    ],
    "tags": [
@@ -37316,7 +37971,7 @@
    "place": 400,
    "term": "date",
    "en": [
-    "date",
+    "date (on the calendar)",
     "(informal, from English) date (romantic meeting)"
    ],
    "pos": "nom",
@@ -37373,6 +38028,10 @@
     {
      "fr": "Je vous informerai demain.",
      "en": "I'll inform you tomorrow."
+    },
+    {
+     "fr": "Informe-toi avant d'acheter.",
+     "en": "Find out more before you buy."
     }
    ],
    "tags": [
@@ -37823,6 +38482,10 @@
     {
      "fr": "Tu peux ranger les assiettes ?",
      "en": "Can you put the plates away?"
+    },
+    {
+     "fr": "Il s'est rangé depuis son mariage.",
+     "en": "He's settled down since he got married."
     }
    ],
    "accept": [
@@ -38071,6 +38734,10 @@
     {
      "fr": "Il a réuni toute la famille.",
      "en": "He gathered the whole family together."
+    },
+    {
+     "fr": "Le club se réunit le mardi.",
+     "en": "The club meets on Tuesdays."
     }
    ],
    "accept": [
@@ -38259,6 +38926,10 @@
     {
      "fr": "Ma tante insiste pour payer.",
      "en": "My aunt insists on paying."
+    },
+    {
+     "fr": "La prof insiste sur la prononciation.",
+     "en": "The teacher stresses pronunciation."
     }
    ],
    "accept": [
@@ -38295,6 +38966,10 @@
     {
      "fr": "Elle n'a jamais révélé son secret.",
      "en": "She never revealed her secret."
+    },
+    {
+     "fr": "L'exercice s'est révélé facile.",
+     "en": "The exercise turned out to be easy."
     }
    ],
    "accept": [
@@ -38330,6 +39005,10 @@
     {
      "fr": "J'ai un bleu sur la fesse gauche.",
      "en": "I have a bruise on my left buttock."
+    },
+    {
+     "fr": "Il est tombé sur les fesses.",
+     "en": "He fell on his bottom."
     }
    ],
    "explicit": [
@@ -38370,6 +39049,10 @@
     {
      "fr": "Quel hasard de te voir ici !",
      "en": "What a coincidence to see you here!"
+    },
+    {
+     "fr": "Choisis une carte au hasard.",
+     "en": "Choose a card at random."
     }
    ]
   },
@@ -39090,6 +39773,10 @@
     {
      "fr": "Elle a fait toute sa carrière dans un hôpital militaire.",
      "en": "She spent her whole career in a military hospital."
+    },
+    {
+     "fr": "Un militaire garde l'entrée.",
+     "en": "A soldier guards the entrance."
     }
    ]
   },
@@ -39222,6 +39909,10 @@
     {
      "fr": "Ce parti a perdu les élections.",
      "en": "This party lost the elections."
+    },
+    {
+     "fr": "Sa mère trouve que c'est un bon parti.",
+     "en": "Her mother thinks he's a good match."
     }
    ]
   },
@@ -39247,6 +39938,14 @@
     {
      "fr": "Quel est le titre de cette chanson ?",
      "en": "What's the title of this song?"
+    },
+    {
+     "fr": "Présentez votre titre de transport, s'il vous plaît.",
+     "en": "Please show your ticket."
+    },
+    {
+     "fr": "Je vous le dis à titre d'exemple.",
+     "en": "I'm telling you this by way of example."
     }
    ]
   },
@@ -39384,7 +40083,7 @@
    "place": 386,
    "term": "douche",
    "en": [
-    "shower"
+    "shower (for washing)"
    ],
    "pos": "nom",
    "rank": 1341,
@@ -40300,6 +40999,14 @@
     {
      "fr": "Relève la tête et regarde l'écran.",
      "en": "Raise your head and look at the screen."
+    },
+    {
+     "fr": "Il est tombé, mais il s'est relevé.",
+     "en": "He fell, but he got up again."
+    },
+    {
+     "fr": "Cette décision relève du directeur.",
+     "en": "This decision is a matter for the manager."
     }
    ],
    "accept": [
@@ -40361,6 +41068,10 @@
     {
      "fr": "Partez devant, je vous rattrape.",
      "en": "Go on ahead, I'll catch up with you."
+    },
+    {
+     "fr": "J'ai raté le premier test, mais je me suis rattrapé.",
+     "en": "I failed the first test, but I made up for it."
     }
    ]
   },
@@ -40438,6 +41149,10 @@
      "fr": "On s'est ramassés à l'hôpital.",
      "en": "We ended up at the hospital.",
      "region": "qc"
+    },
+    {
+     "fr": "Il s'est ramassé dans l'escalier.",
+     "en": "He fell flat on his face on the stairs."
     }
    ],
    "accept": [
@@ -41013,6 +41728,10 @@
     {
      "fr": "Elle a planté des fleurs dans le jardin.",
      "en": "She planted flowers in the garden."
+    },
+    {
+     "fr": "Je me suis planté dans mes calculs.",
+     "en": "I got my sums wrong."
     }
    ]
   },
@@ -41145,6 +41864,10 @@
     {
      "fr": "Elle endort le bébé en chantant.",
      "en": "She puts the baby to sleep by singing."
+    },
+    {
+     "fr": "Je me suis endormie devant la télé.",
+     "en": "I fell asleep in front of the TV."
     }
    ],
    "accept": [
@@ -41758,7 +42481,7 @@
    "place": 906,
    "term": "rare",
    "en": [
-    "rare"
+    "rare (uncommon)"
    ],
    "pos": "adjectif",
    "rank": 1426,
@@ -42066,6 +42789,10 @@
     {
      "fr": "Je presse deux oranges chaque matin.",
      "en": "I squeeze two oranges every morning."
+    },
+    {
+     "fr": "Pressons-nous, le film commence !",
+     "en": "Let's hurry, the film is starting!"
     }
    ],
    "accept": [
@@ -42094,6 +42821,10 @@
     {
      "fr": "La bulle de savon a éclaté.",
      "en": "The soap bubble burst."
+    },
+    {
+     "fr": "On s'est éclatés au concert !",
+     "en": "We had a great time at the concert!"
     }
    ],
    "accept": [
@@ -42133,6 +42864,10 @@
     {
      "fr": "Il faut parfois affronter ses peurs.",
      "en": "Sometimes you have to face your fears."
+    },
+    {
+     "fr": "Les deux équipes s'affrontent dimanche.",
+     "en": "The two teams clash on Sunday."
     }
    ],
    "accept": [
@@ -42532,6 +43267,10 @@
     {
      "fr": "Elle pointe à huit heures tous les matins.",
      "en": "She clocks in at eight every morning."
+    },
+    {
+     "fr": "Il s'est pointé avec une heure de retard.",
+     "en": "He turned up an hour late."
     }
    ],
    "tags": [
@@ -43146,6 +43885,10 @@
     {
      "fr": "Merci de votre écoute.",
      "en": "Thank you for listening."
+    },
+    {
+     "fr": "Grâce aux écoutes, la police a arrêté le voleur.",
+     "en": "Thanks to phone tapping, the police arrested the thief."
     }
    ]
   },
@@ -43169,6 +43912,10 @@
     {
      "fr": "La puissance de ce moteur est étonnante.",
      "en": "The power of this engine is amazing."
+    },
+    {
+     "fr": "Ce pays est une grande puissance.",
+     "en": "This country is a great power."
     }
    ],
    "accept": [
@@ -43242,6 +43989,14 @@
     {
      "fr": "Je voudrais une chambre double.",
      "en": "I'd like a double room."
+    },
+    {
+     "fr": "Je gagne le double maintenant.",
+     "en": "I earn twice as much now."
+    },
+    {
+     "fr": "J'ai un double de tes clés.",
+     "en": "I have a spare set of your keys."
     }
    ],
    "tags": [
@@ -43449,6 +44204,10 @@
     {
      "fr": "Dans ce film, elle veut venger son frère.",
      "en": "In this film, she wants to avenge her brother."
+    },
+    {
+     "fr": "Il s'est vengé de son frère.",
+     "en": "He took revenge on his brother."
     }
    ],
    "accept": [
@@ -43476,6 +44235,10 @@
     {
      "fr": "J'ai glissé sur la glace.",
      "en": "I slipped on the ice."
+    },
+    {
+     "fr": "La souris s'est glissée sous la porte.",
+     "en": "The mouse slipped in under the door."
     }
    ],
    "tags": [
@@ -43610,6 +44373,10 @@
     {
      "fr": "Nous avons veillé jusqu'à minuit.",
      "en": "We stayed up until midnight."
+    },
+    {
+     "fr": "Veillez à fermer les fenêtres.",
+     "en": "Make sure you close the windows."
     }
    ]
   },
@@ -44234,6 +45001,10 @@
     {
      "fr": "Rapproche ta chaise de la table.",
      "en": "Bring your chair closer to the table."
+    },
+    {
+     "fr": "Rapproche-toi, je ne t'entends pas.",
+     "en": "Move closer, I can't hear you."
     }
    ]
   },
@@ -44873,6 +45644,10 @@
     {
      "fr": "Je me permets de vous contacter au sujet de ma commande.",
      "en": "I am writing to you about my order."
+    },
+    {
+     "fr": "Le pilote est aux commandes de l'avion.",
+     "en": "The pilot is at the controls of the plane."
     }
    ]
   },
@@ -44955,6 +45730,11 @@
     {
      "fr": "La police a arrêté tous les membres du gang.",
      "en": "The police arrested every member of the gang."
+    },
+    {
+     "fr": "On sort avec toute la gang samedi.",
+     "en": "We're going out with the whole group of friends on Saturday.",
+     "region": "qc"
     }
    ]
   },
@@ -45373,6 +46153,10 @@
     {
      "fr": "De légers nuages voilaient le soleil.",
      "en": "Light clouds veiled the sun."
+    },
+    {
+     "fr": "Le ciel s'est voilé dans l'après-midi.",
+     "en": "The sky clouded over in the afternoon."
     }
    ]
   },
@@ -45477,6 +46261,10 @@
     {
      "fr": "Je me suis habitué au froid.",
      "en": "I've got used to the cold."
+    },
+    {
+     "fr": "Il faut habituer le chat au panier.",
+     "en": "You have to get the cat used to the basket."
     }
    ],
    "tags": [
@@ -45533,6 +46321,10 @@
     {
      "fr": "Le chien creuse un trou dans le jardin.",
      "en": "The dog is digging a hole in the garden."
+    },
+    {
+     "fr": "Avec la fatigue, ses joues se sont creusées.",
+     "en": "With tiredness, his cheeks grew hollow."
     }
    ]
   },
@@ -45802,6 +46594,11 @@
     {
      "fr": "Le loup vit dans la forêt.",
      "en": "The wolf lives in the forest."
+    },
+    {
+     "fr": "J'ai pris le loup grillé avec du citron.",
+     "en": "I had the grilled sea bass with lemon.",
+     "region": "fr"
     }
    ],
    "tags": [
@@ -45835,6 +46632,10 @@
     {
      "fr": "La secrétaire répond au téléphone.",
      "en": "The secretary answers the phone."
+    },
+    {
+     "fr": "Elle écrit ses lettres sur un vieux secrétaire.",
+     "en": "She writes her letters at an old writing desk."
     }
    ]
   },
@@ -45857,6 +46658,10 @@
     {
      "fr": "Je ne voulais pas te fâcher.",
      "en": "I didn't want to make you angry."
+    },
+    {
+     "fr": "Elle s'est fâchée avec sa sœur.",
+     "en": "She fell out with her sister."
     }
    ],
    "accept": [
@@ -45951,6 +46756,10 @@
     {
      "fr": "Le cabinet du médecin ferme à midi.",
      "en": "The doctor's practice closes at noon."
+    },
+    {
+     "fr": "Où sont les cabinets, s'il vous plaît ?",
+     "en": "Where's the toilet, please?"
     }
    ],
    "accept": [
@@ -46251,7 +47060,7 @@
    "place": 594,
    "term": "saigner",
    "en": [
-    "to bleed"
+    "to bleed (lose blood)"
    ],
    "pos": "verbe",
    "rank": 1588,
@@ -46413,6 +47222,10 @@
     {
      "fr": "Ne complique pas les choses.",
      "en": "Don't complicate things."
+    },
+    {
+     "fr": "La situation se complique.",
+     "en": "The situation is getting complicated."
     }
    ]
   },
@@ -46548,6 +47361,10 @@
     {
      "fr": "Le marié est très élégant.",
      "en": "The groom is very elegant."
+    },
+    {
+     "fr": "Vive les mariés !",
+     "en": "Long live the bride and groom!"
     }
    ],
    "accept": [
@@ -46854,6 +47671,10 @@
     {
      "fr": "Arrête d'embêter ta sœur !",
      "en": "Stop annoying your sister!"
+    },
+    {
+     "fr": "On s'embête ici, viens !",
+     "en": "We're bored here. Come on!"
     }
    ],
    "accept": [
@@ -46924,6 +47745,10 @@
     {
      "fr": "Elle a témoigné au procès.",
      "en": "She testified at the trial."
+    },
+    {
+     "fr": "Cette lettre témoigne de son courage.",
+     "en": "This letter shows his courage."
     }
    ],
    "tags": [
@@ -46954,6 +47779,10 @@
     {
      "fr": "Il a peur de l'échec.",
      "en": "He's afraid of failure."
+    },
+    {
+     "fr": "On fait une partie d'échecs ?",
+     "en": "Shall we play a game of chess?"
     }
    ],
    "antonyms": [
@@ -47336,6 +48165,10 @@
     {
      "fr": "Il faut allonger ce pantalon.",
      "en": "These trousers need to be lengthened."
+    },
+    {
+     "fr": "Allonge-toi sur le canapé.",
+     "en": "Lie down on the sofa."
     }
    ]
   },
@@ -47440,6 +48273,10 @@
     {
      "fr": "L'idée de ce voyage excite les enfants.",
      "en": "The idea of this trip excites the children."
+    },
+    {
+     "fr": "Ne t'excite pas, on n'a pas encore gagné.",
+     "en": "Don't get excited, we haven't won yet."
     }
    ]
   },
@@ -48505,6 +49342,10 @@
     {
      "fr": "J'ai repéré une erreur dans le texte.",
      "en": "I spotted a mistake in the text."
+    },
+    {
+     "fr": "Je me repère bien dans cette ville.",
+     "en": "I can find my way easily in this town."
     }
    ],
    "accept": [
@@ -48728,7 +49569,7 @@
    "place": 1128,
    "term": "fer",
    "en": [
-    "iron",
+    "iron (metal)",
     "iron (for clothes)"
    ],
    "pos": "nom",
@@ -48862,6 +49703,10 @@
     {
      "fr": "La chirurgienne m'a opéré du genou.",
      "en": "The surgeon operated on my knee."
+    },
+    {
+     "fr": "Un grand changement s'opère en ce moment.",
+     "en": "A big change is taking place at the moment."
     }
    ]
   },
@@ -49619,6 +50464,10 @@
     {
      "fr": "Il craint la chaleur.",
      "en": "He can't stand the heat."
+    },
+    {
+     "fr": "La chatte est en chaleur.",
+     "en": "The cat is on heat."
     }
    ],
    "tags": [
@@ -49958,7 +50807,7 @@
    "term": "nana",
    "en": [
     "girl, woman",
-    "girlfriend"
+    "(ma nana) girlfriend"
    ],
    "pos": "nom",
    "rank": 1727,
@@ -49986,6 +50835,10 @@
     {
      "fr": "C'est qui, cette nana ?",
      "en": "Who's that girl?"
+    },
+    {
+     "fr": "Il est parti en vacances avec sa nana.",
+     "en": "He's gone on holiday with his girlfriend."
     }
    ]
   },
@@ -50015,6 +50868,10 @@
     {
      "fr": "Le magasin ferme à midi.",
      "en": "The shop closes at noon."
+    },
+    {
+     "fr": "Ils passent l'été dans le Midi.",
+     "en": "They spend the summer in the south of France."
     }
    ],
    "accept": [
@@ -50063,6 +50920,10 @@
     {
      "fr": "Il est d'origine italienne.",
      "en": "He's of Italian origin."
+    },
+    {
+     "fr": "À l'origine, cette maison était une école.",
+     "en": "This house was originally a school."
     }
    ],
    "tags": [
@@ -50816,6 +51677,10 @@
     {
      "fr": "Jette ces papiers aux ordures.",
      "en": "Throw these papers in the rubbish."
+    },
+    {
+     "fr": "Ce type est une ordure.",
+     "en": "That guy is a scumbag."
     }
    ],
    "accept": [
@@ -50882,6 +51747,10 @@
     {
      "fr": "Je promène le chien deux fois par jour.",
      "en": "I walk the dog twice a day."
+    },
+    {
+     "fr": "On se promène au bord du lac ?",
+     "en": "Shall we go for a walk by the lake?"
     }
    ],
    "synonyms": [
@@ -51053,6 +51922,10 @@
     {
      "fr": "Un chasseur sachant chasser doit savoir chasser sans son chien.",
      "en": "A hunter who knows how to hunt must know how to hunt without his dog. (a French tongue-twister)"
+    },
+    {
+     "fr": "Un chasseur est passé au-dessus du village.",
+     "en": "A fighter plane flew over the village."
     }
    ],
    "tags": [
@@ -51186,6 +52059,10 @@
     {
      "fr": "Elle dessine un chat.",
      "en": "She's drawing a cat."
+    },
+    {
+     "fr": "Une solution se dessine enfin.",
+     "en": "A solution is finally taking shape."
     }
    ]
   },
@@ -51435,6 +52312,10 @@
     {
      "fr": "Je l'ai perdu dans la foule.",
      "en": "I lost him in the crowd."
+    },
+    {
+     "fr": "J'ai une foule de questions.",
+     "en": "I have a lot of questions."
     }
    ]
   },
@@ -51716,6 +52597,10 @@
     {
      "fr": "Un bloc de glace est tombé du toit.",
      "en": "A block of ice fell off the roof."
+    },
+    {
+     "fr": "Ils ont refusé le projet en bloc.",
+     "en": "They rejected the plan as a whole."
     }
    ]
   },
@@ -51773,7 +52658,7 @@
    "place": 640,
    "term": "ceinture",
    "en": [
-    "belt"
+    "belt (worn at the waist)"
    ],
    "pos": "nom",
    "rank": 1793,
@@ -51982,6 +52867,11 @@
     {
      "fr": "Je prends du sucre dans mon café.",
      "en": "I take sugar in my coffee."
+    },
+    {
+     "fr": "On mange de la tire pendant les sucres.",
+     "en": "We eat maple taffy during the sugaring-off season.",
+     "region": "qc"
     }
    ]
   },
@@ -52113,7 +53003,7 @@
    "place": 1586,
    "term": "diamant",
    "en": [
-    "diamond"
+    "diamond (gem)"
    ],
    "pos": "nom",
    "rank": 1805,
@@ -52579,6 +53469,10 @@
     {
      "fr": "La suivante a chanté bien mieux que moi.",
      "en": "The next one sang much better than me."
+    },
+    {
+     "fr": "Au suivant !",
+     "en": "Next, please!"
     }
    ],
    "frontExample": true
@@ -52600,6 +53494,10 @@
     {
      "fr": "C'est un manque de respect.",
      "en": "It's a lack of respect."
+    },
+    {
+     "fr": "Le fumeur est en manque depuis hier.",
+     "en": "The smoker has been in withdrawal since yesterday."
     }
    ],
    "tags": [
@@ -53299,6 +54197,10 @@
     {
      "fr": "L'aller était long, mais le retour était plus rapide.",
      "en": "The outward journey was long, but the return was quicker."
+    },
+    {
+     "fr": "Un aller simple pour Bordeaux, s'il vous plaît.",
+     "en": "A single ticket to Bordeaux, please."
     }
    ],
    "tags": [
@@ -53412,6 +54314,10 @@
     {
      "fr": "Cette lettre m'est adressée.",
      "en": "This letter is addressed to me."
+    },
+    {
+     "fr": "Ce livre s'adresse aux enfants.",
+     "en": "This book is aimed at children."
     }
    ],
    "tags": [
@@ -53626,6 +54532,10 @@
     {
      "fr": "Avalez cette pilule avec un peu d'eau.",
      "en": "Swallow this pill with a little water."
+    },
+    {
+     "fr": "Elle prend la pilule depuis deux ans.",
+     "en": "She's been on the contraceptive pill for two years."
     }
    ],
    "accept": [
@@ -53800,6 +54710,10 @@
     {
      "fr": "Elle ne porte jamais de bijoux.",
      "en": "She never wears jewellery."
+    },
+    {
+     "fr": "Les bijoux de ma tante sont dans un coffre.",
+     "en": "My aunt's jewellery is in a safe."
     }
    ],
    "explicit": [
@@ -53952,6 +54866,10 @@
     {
      "fr": "Elle a exécuté l'ordre sans discuter.",
      "en": "She carried out the order without arguing."
+    },
+    {
+     "fr": "Il n'avait pas envie d'obéir, mais il s'est exécuté.",
+     "en": "He didn't want to obey, but he complied."
     }
    ],
    "accept": [
@@ -54021,6 +54939,10 @@
     {
      "fr": "Il m'a tendu la main.",
      "en": "He held out his hand to me."
+    },
+    {
+     "fr": "Les prix tendent à baisser.",
+     "en": "Prices tend to go down."
     }
    ],
    "accept": [
@@ -54666,6 +55588,10 @@
     {
      "fr": "Elle a plongé dans la piscine.",
      "en": "She dived into the pool."
+    },
+    {
+     "fr": "Elle s'est plongée dans son roman.",
+     "en": "She immersed herself in her novel."
     }
    ]
   },
@@ -55619,8 +56545,8 @@
    "place": 1342,
    "term": "fonds",
    "en": [
-    "fund, funds",
-    "resources"
+    "fund",
+    "(les fonds) funds, money, resources"
    ],
    "pos": "nom",
    "rank": 1935,
@@ -55632,6 +56558,10 @@
     {
      "fr": "L'école cherche des fonds pour le voyage.",
      "en": "The school is looking for funds for the trip."
+    },
+    {
+     "fr": "Les fonds arriveront sur votre compte lundi.",
+     "en": "The funds will reach your account on Monday."
     }
    ]
   },
@@ -55786,7 +56716,7 @@
    "place": 567,
    "term": "tasse",
    "en": [
-    "cup",
+    "cup (for tea, for coffee)",
     "cupful"
    ],
    "pos": "nom",
@@ -55850,6 +56780,11 @@
     {
      "fr": "Je prends des fraises avec de la crème.",
      "en": "I'll have strawberries with cream."
+    },
+    {
+     "fr": "Deux crèmes et un croissant, s'il vous plaît !",
+     "en": "Two coffees with cream and a croissant, please!",
+     "region": "fr"
     }
    ]
   },
@@ -56158,6 +57093,10 @@
     {
      "fr": "Son manque de respect me navre.",
      "en": "His lack of respect saddens me."
+    },
+    {
+     "fr": "Je suis navré de vous déranger.",
+     "en": "I'm sorry to disturb you."
     }
    ]
   },
@@ -56204,6 +57143,10 @@
     {
      "fr": "J'ai inscrit ma fille à un cours de danse.",
      "en": "I enrolled my daughter in a dance class."
+    },
+    {
+     "fr": "Je me suis inscrite à un cours de piano.",
+     "en": "I signed up for a piano course."
     }
    ],
    "accept": [
@@ -56337,6 +57280,10 @@
     {
      "fr": "L'inconnu au bar m'a souri.",
      "en": "The stranger at the bar smiled at me."
+    },
+    {
+     "fr": "Beaucoup de gens ont peur de l'inconnu.",
+     "en": "Many people are afraid of the unknown."
     }
    ],
    "tags": [
@@ -56356,7 +57303,7 @@
    "place": 1379,
    "term": "tuyau",
    "en": [
-    "pipe",
+    "pipe (for water, for gas)",
     "tube",
     "(informal) insider tip"
    ],
@@ -56911,6 +57858,10 @@
     {
      "fr": "Peux-tu emballer ces verres ?",
      "en": "Can you wrap up these glasses?"
+    },
+    {
+     "fr": "Mon cœur s'emballe quand je la vois.",
+     "en": "My heart races when I see her."
     }
    ],
    "explicit": [
@@ -57234,6 +58185,10 @@
     {
      "fr": "N'oublie pas de dater la lettre.",
      "en": "Don't forget to date the letter."
+    },
+    {
+     "fr": "Ce pont date du Moyen Âge.",
+     "en": "This bridge dates from the Middle Ages."
     }
    ]
   },
@@ -57291,6 +58246,10 @@
     {
      "fr": "Connecte ton téléphone à l'ordinateur.",
      "en": "Connect your phone to the computer."
+    },
+    {
+     "fr": "Je n'arrive pas à me connecter à mon compte.",
+     "en": "I can't log in to my account."
     }
    ],
    "accept": [
@@ -57789,6 +58748,10 @@
     {
      "fr": "C'est une question de principe.",
      "en": "It's a matter of principle."
+    },
+    {
+     "fr": "En principe, le magasin ouvre à neuf heures.",
+     "en": "In principle, the shop opens at nine."
     }
    ]
   },
@@ -58271,6 +59234,10 @@
     {
      "fr": "Ce jeu est complètement débile.",
      "en": "This game is completely stupid."
+    },
+    {
+     "fr": "Ne conduis pas comme un débile !",
+     "en": "Don't drive like an idiot!"
     }
    ],
    "accept": [
@@ -58587,7 +59554,7 @@
    "term": "renseignement",
    "en": [
     "piece of information",
-    "intelligence"
+    "(le renseignement) intelligence (secret information)"
    ],
    "pos": "nom",
    "rank": 2047,
@@ -58596,6 +59563,10 @@
     {
      "fr": "Je voudrais un renseignement, s'il vous plaît.",
      "en": "I'd like a piece of information, please."
+    },
+    {
+     "fr": "Son grand-père travaillait dans le renseignement.",
+     "en": "Their grandfather worked in intelligence."
     }
    ],
    "tags": [
@@ -58845,6 +59816,10 @@
     {
      "fr": "Sa santé me préoccupe.",
      "en": "Her health worries me."
+    },
+    {
+     "fr": "Elle se préoccupe de son avenir.",
+     "en": "She worries about her future."
     }
    ],
    "tags": [
@@ -59267,6 +60242,11 @@
     {
      "fr": "Barrez les mots inutiles.",
      "en": "Cross out the words you don't need."
+    },
+    {
+     "fr": "Allez, on se barre !",
+     "en": "Come on, let's clear off!",
+     "region": "fr"
     }
    ]
   },
@@ -60054,6 +61034,10 @@
     {
      "fr": "Arrête de cogner à la porte !",
      "en": "Stop banging on the door!"
+    },
+    {
+     "fr": "Je me suis cogné contre la table.",
+     "en": "I bumped into the table."
     }
    ]
   },
@@ -60278,7 +61262,7 @@
    "term": "liquide",
    "en": [
     "liquid",
-    "cash"
+    "(du liquide, en liquide) cash"
    ],
    "pos": "nom",
    "rank": 2112,
@@ -60295,6 +61279,10 @@
     {
      "fr": "Quel est ce liquide bleu ?",
      "en": "What's this blue liquid?"
+    },
+    {
+     "fr": "Je n'ai pas de liquide, je peux payer par carte ?",
+     "en": "I don't have any cash. Can I pay by card?"
     }
    ],
    "accept": [
@@ -60767,6 +61755,10 @@
     {
      "fr": "Cette valise est trop lourde à soulever.",
      "en": "This suitcase is too heavy to lift."
+    },
+    {
+     "fr": "Le peuple s'est soulevé contre le roi.",
+     "en": "The people rose up against the king."
     }
    ]
   },
@@ -61455,6 +62447,10 @@
     {
      "fr": "Tu veux de la salade ?",
      "en": "Would you like some salad?"
+    },
+    {
+     "fr": "Arrête de me raconter des salades !",
+     "en": "Stop telling me tall stories!"
     }
    ],
    "tags": [
@@ -62243,6 +63239,10 @@
     {
      "fr": "Mon frère est célibataire.",
      "en": "My brother is single."
+    },
+    {
+     "fr": "C'est une soirée pour célibataires.",
+     "en": "It's an evening for single people."
     }
    ]
   },
@@ -62536,6 +63536,10 @@
     {
      "fr": "Enfonce le clou dans la planche.",
      "en": "Drive the nail into the board."
+    },
+    {
+     "fr": "La voiture s'enfonce dans la neige.",
+     "en": "The car is sinking into the snow."
     }
    ],
    "accept": [
@@ -62809,6 +63813,10 @@
     {
      "fr": "La corde est trop lâche.",
      "en": "The rope is too loose."
+    },
+    {
+     "fr": "Quel lâche, il n'a rien dit !",
+     "en": "What a coward, he didn't say anything!"
     }
    ],
    "frontExample": true
@@ -63222,6 +64230,11 @@
     {
      "fr": "Elle a bourré sa valise de livres.",
      "en": "She stuffed her suitcase with books."
+    },
+    {
+     "fr": "Ils se sont bourrés à la fête.",
+     "en": "They got drunk at the party.",
+     "region": "fr"
     }
    ],
    "explicit": [
@@ -63270,7 +64283,7 @@
    "term": "bourse",
    "en": [
     "grant, scholarship",
-    "stock exchange",
+    "(la Bourse) stock exchange",
     "purse (for money)",
     "(les bourses) scrotum"
    ],
@@ -63284,6 +64297,10 @@
     {
      "fr": "Elle a obtenu une bourse pour ses études.",
      "en": "She got a scholarship for her studies."
+    },
+    {
+     "fr": "Ses actions ont perdu dix pour cent à la Bourse.",
+     "en": "His shares lost ten per cent on the stock exchange."
     }
    ],
    "accept": [
@@ -63409,6 +64426,10 @@
     {
      "fr": "Elle a étendu une nappe sur l'herbe.",
      "en": "She spread a cloth on the grass."
+    },
+    {
+     "fr": "Il s'est étendu sur la plage.",
+     "en": "He lay down on the beach."
     }
    ],
    "tags": [
@@ -64012,6 +65033,11 @@
     {
      "fr": "Le jeune prince a été sacré roi en hiver.",
      "en": "The young prince was crowned king in winter."
+    },
+    {
+     "fr": "Je m'en sacre, de son opinion.",
+     "en": "I don't give a damn about his opinion.",
+     "region": "qc"
     }
    ]
   },
@@ -64090,6 +65116,10 @@
     {
      "fr": "Le joueur blessé a quitté le terrain.",
      "en": "The injured player left the pitch."
+    },
+    {
+     "fr": "Il y a deux blessés dans l'accident.",
+     "en": "Two people were injured in the accident."
     }
    ],
    "accept": [
@@ -64199,6 +65229,10 @@
     {
      "fr": "Nous disposons de très peu de temps.",
      "en": "We have very little time."
+    },
+    {
+     "fr": "Je me disposais à sortir quand tu as sonné.",
+     "en": "I was about to go out when you rang."
     }
    ],
    "accept": [
@@ -64645,6 +65679,10 @@
     {
      "fr": "Nous devons apprendre douze vers par cœur.",
      "en": "We have to learn twelve lines of verse by heart."
+    },
+    {
+     "fr": "Cette pièce est écrite en vers.",
+     "en": "This play is written in verse."
     }
    ],
    "accept": [
@@ -64874,6 +65912,10 @@
     {
      "fr": "Cet éléphant pèse cinq tonnes.",
      "en": "This elephant weighs five tonnes."
+    },
+    {
+     "fr": "J'ai des tonnes de vêtements à trier.",
+     "en": "I've got loads of clothes to sort out."
     }
    ]
   },
@@ -64981,6 +66023,10 @@
     {
      "fr": "Il est ressorti deux minutes plus tard.",
      "en": "He came back out two minutes later."
+    },
+    {
+     "fr": "Il ressort de l'enquête que les jeunes lisent plus.",
+     "en": "It emerges from the survey that young people are reading more."
     }
    ],
    "tags": [
@@ -65010,6 +66056,10 @@
     {
      "fr": "Dans le film, un voleur drogue le gardien.",
      "en": "In the film, a thief drugs the guard."
+    },
+    {
+     "fr": "Elle ne s'est jamais droguée.",
+     "en": "She has never taken drugs."
     }
    ],
    "accept": [
@@ -65220,6 +66270,10 @@
     {
      "fr": "L'économie du pays va mieux.",
      "en": "The country's economy is doing better."
+    },
+    {
+     "fr": "Je fais des économies pour mon voyage.",
+     "en": "I'm putting some savings aside for my trip."
     }
    ],
    "tags": [
@@ -65335,6 +66389,14 @@
     {
      "fr": "Appliquez la crème deux fois par jour.",
      "en": "Apply the cream twice a day."
+    },
+    {
+     "fr": "Applique-toi quand tu écris.",
+     "en": "Apply yourself when you write."
+    },
+    {
+     "fr": "Cette règle s'applique à tous.",
+     "en": "This rule applies to everyone."
     }
    ],
    "accept": [
@@ -65991,6 +67053,10 @@
     {
      "fr": "Je ne veux pas t'imposer mon choix.",
      "en": "I don't want to impose my choice on you."
+    },
+    {
+     "fr": "Une pause s'impose.",
+     "en": "A break is essential."
     }
    ],
    "tags": [
@@ -66120,6 +67186,10 @@
     {
      "fr": "Il y a eu une panne d'électricité hier soir.",
      "en": "There was a power cut last night."
+    },
+    {
+     "fr": "L'ascenseur est encore en panne.",
+     "en": "The lift is out of order again."
     }
    ],
    "accept": [
@@ -66452,7 +67522,7 @@
    "place": 1149,
    "term": "clef",
    "en": [
-    "key",
+    "key (for a lock)",
     "(in music) clef"
    ],
    "pos": "nom",
@@ -66596,6 +67666,10 @@
     {
      "fr": "Le dessous de l'assiette est encore sale.",
      "en": "The underside of the plate is still dirty."
+    },
+    {
+     "fr": "Dans ce match, notre équipe a eu le dessous.",
+     "en": "Our team got the worst of it in this match."
     }
    ],
    "accept": [
@@ -66708,6 +67782,10 @@
     {
      "fr": "Une employée nous a renseignés sur les horaires.",
      "en": "An employee informed us about the timetable."
+    },
+    {
+     "fr": "Renseigne-toi sur les prix.",
+     "en": "Find out about the prices."
     }
    ],
    "accept": [
@@ -67646,6 +68724,10 @@
     {
      "fr": "Un bruit venu du dehors m'a réveillé.",
      "en": "A noise from the outside woke me up."
+    },
+    {
+     "fr": "Sous des dehors froids, c'est une femme très gentille.",
+     "en": "Behind a cold outward show, she's a very kind woman."
     }
    ],
    "frontExample": true
@@ -67782,6 +68864,10 @@
     {
      "fr": "Elle a racheté la maison de son enfance.",
      "en": "She bought back her childhood home."
+    },
+    {
+     "fr": "Il veut se racheter après cette erreur.",
+     "en": "He wants to redeem himself after that mistake."
     }
    ],
    "accept": [
@@ -68162,6 +69248,10 @@
     {
      "fr": "Cette vieille bible était à ma grand-mère.",
      "en": "This old Bible belonged to my grandmother."
+    },
+    {
+     "fr": "La Bible a été traduite dans toutes les langues.",
+     "en": "The Bible has been translated into every language."
     }
    ],
    "accept": [
@@ -70926,6 +72016,10 @@
     {
      "fr": "Une masse d'air froid arrive du nord.",
      "en": "A mass of cold air is coming from the north."
+    },
+    {
+     "fr": "J'ai une masse de travail cette semaine.",
+     "en": "I have a lot of work this week."
     }
    ]
   },
@@ -71383,6 +72477,10 @@
     {
      "fr": "Le film commence par une poursuite en voiture.",
      "en": "The film starts with a car chase."
+    },
+    {
+     "fr": "Le voisin menace d'engager des poursuites.",
+     "en": "The neighbour is threatening legal proceedings."
     }
    ],
    "accept": [
@@ -71795,6 +72893,10 @@
     {
      "fr": "Pour moi, c'était une évidence.",
      "en": "To me, it was obvious."
+    },
+    {
+     "fr": "De toute évidence, il a oublié.",
+     "en": "He's obviously forgotten."
     }
    ]
   },
@@ -72395,6 +73497,10 @@
     {
      "fr": "Cet impôt augmente chaque année.",
      "en": "This tax goes up every year."
+    },
+    {
+     "fr": "Je paie mes impôts en ligne.",
+     "en": "I pay my taxes online."
     }
    ]
   },
@@ -73141,7 +74247,7 @@
    "place": 2212,
    "term": "lame",
    "en": [
-    "blade",
+    "blade (of a knife)",
     "wave (at sea)"
    ],
    "pos": "nom",
@@ -74144,6 +75250,10 @@
     {
      "fr": "Penche la tête vers la gauche.",
      "en": "Tilt your head to the left."
+    },
+    {
+     "fr": "Ne te penche pas par la fenêtre.",
+     "en": "Don't lean over out of the window."
     }
    ],
    "accept": [
@@ -74629,7 +75739,7 @@
    "place": 351,
    "term": "texte",
    "en": [
-    "text",
+    "text (something written)",
     "lyrics"
    ],
    "pos": "nom",
@@ -75021,6 +76131,10 @@
     {
      "fr": "Il reste des cendres dans la cheminée.",
      "en": "There are still ashes in the fireplace."
+    },
+    {
+     "fr": "Ses cendres reposent dans le jardin.",
+     "en": "His ashes rest in the garden."
     }
    ]
   },
@@ -75194,6 +76308,10 @@
     {
      "fr": "Cette bonne nouvelle nous réjouit.",
      "en": "This good news delights us."
+    },
+    {
+     "fr": "Je me réjouis de vous voir.",
+     "en": "I'm delighted to see you."
     }
    ],
    "accept": [
@@ -75519,7 +76637,7 @@
    "en": [
     "writing",
     "handwriting, script",
-    "scripture"
+    "(les Écritures) Scripture"
    ],
    "pos": "nom",
    "rank": 2687,
@@ -75528,6 +76646,10 @@
     {
      "fr": "Il a une mauvaise écriture.",
      "en": "He has bad handwriting."
+    },
+    {
+     "fr": "Le prêtre cite souvent les Écritures.",
+     "en": "The priest often quotes Scripture."
     }
    ],
    "tags": [
@@ -76402,7 +77524,7 @@
    "place": 2484,
    "term": "anneau",
    "en": [
-    "ring"
+    "ring (hoop)"
    ],
    "pos": "nom",
    "rank": 2721,
@@ -76780,6 +77902,10 @@
     {
      "fr": "Ce n'était pas volontaire, je te jure.",
      "en": "It wasn't deliberate, I swear."
+    },
+    {
+     "fr": "On cherche un volontaire pour faire la vaisselle.",
+     "en": "We're looking for a volunteer to do the dishes."
     }
    ],
    "accept": [
@@ -76840,6 +77966,10 @@
     {
      "fr": "Ne sois pas si égoïste !",
      "en": "Don't be so selfish!"
+    },
+    {
+     "fr": "Mon frère est un égoïste.",
+     "en": "My brother is an egoist."
     }
    ],
    "accept": [
@@ -77373,6 +78503,10 @@
     {
      "fr": "Je me suis tordu la cheville.",
      "en": "I twisted my ankle."
+    },
+    {
+     "fr": "On se tordait de rire.",
+     "en": "We were writhing with laughter."
     }
    ],
    "tags": [
@@ -77502,6 +78636,10 @@
     {
      "fr": "Où est-ce que tu as planqué les biscuits ?",
      "en": "Where did you hide the cookies?"
+    },
+    {
+     "fr": "Planque-toi, il arrive !",
+     "en": "Hide, he's coming!"
     }
    ]
   },
@@ -78219,6 +79357,10 @@
     {
      "fr": "Le conducteur du bus est très sympathique.",
      "en": "The bus driver is very friendly."
+    },
+    {
+     "fr": "Le cuivre est un bon conducteur.",
+     "en": "Copper is a good conductor."
     }
    ]
   },
@@ -79683,6 +80825,10 @@
      "fr": "Je vais prendre une pointe de pizza.",
      "en": "I'll have a slice of pizza.",
      "region": "qc"
+    },
+    {
+     "fr": "Ajoutez une pointe de sel.",
+     "en": "Add a touch of salt."
     }
    ]
   },
@@ -79705,6 +80851,10 @@
     {
      "fr": "Il a des troubles du sommeil.",
      "en": "He has a sleep disorder."
+    },
+    {
+     "fr": "Des troubles ont éclaté dans la capitale.",
+     "en": "Unrest broke out in the capital."
     }
    ],
    "tags": [
@@ -79740,6 +80890,10 @@
     {
      "fr": "Ma fille déshabille sa poupée.",
      "en": "My daughter is undressing her doll."
+    },
+    {
+     "fr": "Il se déshabille et prend sa douche.",
+     "en": "He gets undressed and takes his shower."
     }
    ]
   },
@@ -79934,6 +81088,10 @@
     {
      "fr": "Procédons étape par étape.",
      "en": "Let's proceed step by step."
+    },
+    {
+     "fr": "La police a procédé à une fouille.",
+     "en": "The police carried out a search."
     }
    ]
   },
@@ -80189,6 +81347,10 @@
     {
      "fr": "Ce meuble est trop grand pour la chambre.",
      "en": "This piece of furniture is too big for the bedroom."
+    },
+    {
+     "fr": "Nous avons acheté des meubles pour le salon.",
+     "en": "We bought some furniture for the living room."
     }
    ]
   },
@@ -80552,7 +81714,7 @@
    "place": 2591,
    "term": "poker",
    "en": [
-    "poker"
+    "poker (card game)"
    ],
    "pos": "nom",
    "rank": 2875,
@@ -81126,6 +82288,10 @@
     {
      "fr": "La place grouille de touristes.",
      "en": "The square is crawling with tourists."
+    },
+    {
+     "fr": "Grouille-toi, on est en retard !",
+     "en": "Get a move on, we're late!"
     }
    ],
    "synonyms": [
@@ -82030,6 +83196,10 @@
     {
      "fr": "Nous avons intégré une carte au site.",
      "en": "We've integrated a map into the website."
+    },
+    {
+     "fr": "Elle s'est vite intégrée à l'équipe.",
+     "en": "She quickly fitted in with the team."
     }
    ]
   },
@@ -82460,6 +83630,10 @@
     {
      "fr": "Il faut repenser tout le projet.",
      "en": "We need to rethink the whole project."
+    },
+    {
+     "fr": "Je repense souvent à ces vacances.",
+     "en": "I often think back to that holiday."
     }
    ],
    "accept": [
@@ -83178,6 +84352,10 @@
     {
      "fr": "Déroulez le tapis devant la cheminée.",
      "en": "Unroll the rug in front of the fireplace."
+    },
+    {
+     "fr": "La fête se déroule dans le jardin.",
+     "en": "The party is taking place in the garden."
     }
    ],
    "accept": [
@@ -83529,6 +84707,10 @@
     {
      "fr": "Notre guide parlait trois langues.",
      "en": "Our guide spoke three languages."
+    },
+    {
+     "fr": "J'ai acheté un guide sur l'Italie.",
+     "en": "I bought a guidebook to Italy."
     }
    ]
   },
@@ -83977,6 +85159,10 @@
     {
      "fr": "C'est un garçon solitaire qui adore lire.",
      "en": "He's a solitary boy who loves reading."
+    },
+    {
+     "fr": "C'est un solitaire, il ne sort jamais.",
+     "en": "He's a loner, he never goes out."
     }
    ]
   },
@@ -84216,6 +85402,10 @@
     {
      "fr": "Quelle est l'adresse de votre domicile ?",
      "en": "What is your home address?"
+    },
+    {
+     "fr": "Le coiffeur se déplace à domicile.",
+     "en": "The hairdresser comes to your home."
     }
    ],
    "synonyms": [
@@ -84528,6 +85718,10 @@
     {
      "fr": "Nos voisins entretiennent bien leur jardin.",
      "en": "Our neighbours look after their garden well."
+    },
+    {
+     "fr": "Le maire s'est entretenu avec les habitants.",
+     "en": "The mayor talked with the residents."
     }
    ],
    "accept": [
@@ -85396,6 +86590,14 @@
     {
      "fr": "Ce sac en toile est très solide.",
      "en": "This canvas bag is very strong."
+    },
+    {
+     "fr": "Il y a une toile d'araignée dans le coin.",
+     "en": "There's a cobweb in the corner."
+    },
+    {
+     "fr": "On trouve de tout sur la Toile.",
+     "en": "You can find everything on the Web."
     }
    ]
   },
@@ -85914,6 +87116,10 @@
     {
      "fr": "Le policier lui a passé les menottes.",
      "en": "The police officer put the handcuffs on him."
+    },
+    {
+     "fr": "Le bébé agite une menotte.",
+     "en": "The baby is waving a little hand."
     }
    ],
    "accept": [
@@ -86766,6 +87972,10 @@
     {
      "fr": "L'antenne sur le toit est tombée.",
      "en": "The aerial on the roof has fallen down."
+    },
+    {
+     "fr": "Silence, on est à l'antenne !",
+     "en": "Quiet, we're on air!"
     }
    ]
   },
@@ -87108,6 +88318,10 @@
     {
      "fr": "Le soleil a abîmé les rideaux.",
      "en": "The sun has damaged the curtains."
+    },
+    {
+     "fr": "Les fruits s'abîment vite en été.",
+     "en": "Fruit goes bad quickly in summer."
     }
    ],
    "accept": [
@@ -87422,6 +88636,10 @@
     {
      "fr": "Un ami nous a procuré des billets pour le match.",
      "en": "A friend got us tickets for the match."
+    },
+    {
+     "fr": "Où peut-on se procurer ce livre ?",
+     "en": "Where can you get hold of this book?"
     }
    ],
    "accept": [
@@ -87513,6 +88731,14 @@
     {
      "fr": "J'aime la disposition des meubles dans ton salon.",
      "en": "I like the layout of the furniture in your living room."
+    },
+    {
+     "fr": "Un vélo est à la disposition des clients.",
+     "en": "A bike is available to guests."
+    },
+    {
+     "fr": "Le maire a pris des dispositions contre le bruit.",
+     "en": "The mayor has taken measures against noise."
     }
    ]
   },
@@ -88121,6 +89347,10 @@
     {
      "fr": "Elle joue un rôle secondaire dans le film.",
      "en": "She plays a supporting role in the film."
+    },
+    {
+     "fr": "Elle enseigne dans une école secondaire.",
+     "en": "She teaches in a secondary school."
     }
    ]
   },
@@ -88396,6 +89626,10 @@
     {
      "fr": "Le facteur passe vers dix heures.",
      "en": "The postman comes at about ten."
+    },
+    {
+     "fr": "Le prix est un facteur important.",
+     "en": "Price is an important factor."
     }
    ],
    "accept": [
@@ -88528,6 +89762,10 @@
     {
      "fr": "Le temple a encore douze colonnes.",
      "en": "The temple still has twelve columns."
+    },
+    {
+     "fr": "Elle a mal à la colonne vertébrale.",
+     "en": "Her spine hurts."
     }
    ]
   },
@@ -89172,6 +90410,10 @@
     {
      "fr": "Je n'ai pas encore défait ma valise.",
      "en": "I haven't unpacked my suitcase yet."
+    },
+    {
+     "fr": "J'ai du mal à me défaire de mes vieux livres.",
+     "en": "I find it hard to part with my old books."
     }
    ],
    "accept": [
@@ -89320,6 +90562,10 @@
     {
      "fr": "La première enchère était de cinquante dollars.",
      "en": "The first bid was fifty dollars."
+    },
+    {
+     "fr": "Il a acheté ce tableau aux enchères.",
+     "en": "He bought this painting at auction."
     }
    ]
   },
@@ -89853,7 +91099,7 @@
    "place": 2525,
    "term": "fusée",
    "en": [
-    "rocket"
+    "rocket (for space)"
    ],
    "pos": "nom",
    "rank": 3227,
@@ -89937,6 +91183,10 @@
     {
      "fr": "Tranchez finement le saucisson.",
      "en": "Slice the cured sausage thinly."
+    },
+    {
+     "fr": "Son pull jaune tranche sur le mur gris.",
+     "en": "His yellow jumper stands out against the grey wall."
     }
    ],
    "accept": [
@@ -90252,6 +91502,10 @@
     {
      "fr": "C'était un bon achat.",
      "en": "It was a good buy."
+    },
+    {
+     "fr": "Elle fait ses achats en ligne.",
+     "en": "She does her shopping online."
     }
    ],
    "synonyms": [
@@ -90291,6 +91545,10 @@
     {
      "fr": "Il a fini par confesser son mensonge.",
      "en": "He finally confessed to his lie."
+    },
+    {
+     "fr": "Elle se confesse une fois par mois.",
+     "en": "She goes to confession once a month."
     }
    ]
   },
@@ -91217,6 +92475,11 @@
     {
      "fr": "Il faut tailler ces arbres avant le printemps.",
      "en": "These trees need to be cut back before spring."
+    },
+    {
+     "fr": "On se taille avant la fin ?",
+     "en": "Shall we clear off before the end?",
+     "region": "fr"
     }
    ],
    "explicit": [
@@ -91419,6 +92682,11 @@
     {
      "fr": "Elle joue au tennis le samedi.",
      "en": "She plays tennis on Saturdays."
+    },
+    {
+     "fr": "J'ai mis mes tennis pour marcher.",
+     "en": "I put on my trainers for the walk.",
+     "region": "fr"
     }
    ],
    "accept": [
@@ -91451,6 +92719,10 @@
     {
      "fr": "Qu'est-ce que vous insinuez exactement ?",
      "en": "What exactly are you insinuating?"
+    },
+    {
+     "fr": "L'eau s'insinue sous la porte.",
+     "en": "Water is seeping in under the door."
     }
    ],
    "accept": [
@@ -91585,6 +92857,10 @@
     {
      "fr": "Le cavalier est tombé de son cheval.",
      "en": "The rider fell off his horse."
+    },
+    {
+     "fr": "J'ai perdu mon cavalier dès le début de la partie d'échecs.",
+     "en": "I lost my knight right at the start of the chess game."
     }
    ],
    "accept": [
@@ -91755,6 +93031,10 @@
     {
      "fr": "Elle aspirait l'air frais de la montagne.",
      "en": "She was breathing in the fresh mountain air."
+    },
+    {
+     "fr": "Il aspire à une vie plus calme.",
+     "en": "He aspires to a quieter life."
     }
    ]
   },
@@ -91895,6 +93175,10 @@
     {
      "fr": "Il reste quelques grains de riz dans l'assiette.",
      "en": "There are a few grains of rice left on the plate."
+    },
+    {
+     "fr": "Il y a un grain de folie dans cette famille.",
+     "en": "There's a touch of madness in this family."
     }
    ]
   },
@@ -92494,6 +93778,10 @@
     {
      "fr": "La voiture a heurté un arbre.",
      "en": "The car hit a tree."
+    },
+    {
+     "fr": "Le projet se heurte à un problème d'argent.",
+     "en": "The project has come up against a money problem."
     }
    ],
    "accept": [
@@ -93730,6 +95018,10 @@
     {
      "fr": "Nous avons visité les ruines d'un château.",
      "en": "We visited the ruins of a castle."
+    },
+    {
+     "fr": "Le château est en ruine.",
+     "en": "The castle is in ruins."
     }
    ]
   },
@@ -94778,6 +96070,10 @@
     {
      "fr": "Il y avait une dizaine de personnes.",
      "en": "There were about ten people."
+    },
+    {
+     "fr": "J'ai lu ce livre des dizaines de fois.",
+     "en": "I've read this book dozens of times."
     }
    ]
   },
@@ -95038,6 +96334,10 @@
     {
      "fr": "Son statut de touriste ne lui permet pas de travailler.",
      "en": "His tourist status doesn't allow him to work."
+    },
+    {
+     "fr": "Les statuts de l'association ont changé.",
+     "en": "The association's statutes have changed."
     }
    ]
   },
@@ -95220,7 +96520,7 @@
    "place": 1299,
    "term": "serrure",
    "en": [
-    "lock"
+    "lock (on a door)"
    ],
    "pos": "nom",
    "rank": 3426,
@@ -95282,6 +96582,10 @@
     {
      "fr": "C'est parfait, il n'y a rien à redire.",
      "en": "It's perfect, there's nothing to find fault with."
+    },
+    {
+     "fr": "Il trouve à redire à tout.",
+     "en": "He finds fault with everything."
     }
    ],
    "tags": [
@@ -95343,6 +96647,10 @@
     {
      "fr": "Quel est ton plat favori ?",
      "en": "What's your favourite dish?"
+    },
+    {
+     "fr": "Mon grand-père portait des favoris.",
+     "en": "My grandfather wore sideburns."
     }
    ]
   },
@@ -96014,6 +97322,10 @@
     {
      "fr": "Il s'est fait engueuler par son père.",
      "en": "He got told off by his father."
+    },
+    {
+     "fr": "Mes voisins s'engueulent tous les soirs.",
+     "en": "My neighbours have a row every evening."
     }
    ],
    "accept": [
@@ -96908,6 +98220,10 @@
     {
      "fr": "Une quarantaine de voisins sont venus à la fête.",
      "en": "About forty neighbours came to the party."
+    },
+    {
+     "fr": "Mon voisin a la quarantaine.",
+     "en": "My neighbour is in his forties."
     }
    ],
    "tags": [
@@ -97333,7 +98649,7 @@
    "term": "meuf",
    "en": [
     "girl, woman",
-    "girlfriend"
+    "(ma meuf) girlfriend"
    ],
    "pos": "nom",
    "rank": 3505,
@@ -97367,6 +98683,10 @@
     {
      "fr": "Cette meuf court super vite.",
      "en": "That girl runs really fast."
+    },
+    {
+     "fr": "Sa meuf l'attend en bas.",
+     "en": "His girlfriend is waiting for him downstairs."
     }
    ],
    "accept": [
@@ -98733,6 +100053,10 @@
     {
      "fr": "Votre nom ne figure pas sur la liste.",
      "en": "Your name doesn't appear on the list."
+    },
+    {
+     "fr": "Figure-toi qu'il a gagné !",
+     "en": "Just imagine, he won!"
     }
    ]
   },
@@ -99011,6 +100335,10 @@
     {
      "fr": "Le médecin m'a interrogé sur mes antécédents.",
      "en": "The doctor asked me about my medical history."
+    },
+    {
+     "fr": "Dans cette phrase, « livre » est l'antécédent de « que ».",
+     "en": "In this sentence, \"livre\" is the antecedent of \"que\"."
     }
    ]
   },
@@ -99425,6 +100753,10 @@
     {
      "fr": "Il faut faire le plein avant de prendre l'autoroute.",
      "en": "We need to fill up before getting on the motorway."
+    },
+    {
+     "fr": "Il s'est endormi en plein cours.",
+     "en": "He fell asleep right in the middle of the lesson."
     }
    ],
    "frontExample": true
@@ -99453,6 +100785,10 @@
     {
      "fr": "Referme bien le pot après usage.",
      "en": "Close the jar again properly after use."
+    },
+    {
+     "fr": "La plaie s'est refermée.",
+     "en": "The wound has closed up."
     }
    ],
    "accept": [
@@ -99537,6 +100873,10 @@
     {
      "fr": "L'eau est essentielle à la vie.",
      "en": "Water is essential to life."
+    },
+    {
+     "fr": "L'essentiel, c'est d'être ensemble.",
+     "en": "The main thing is to be together."
     }
    ],
    "tags": [
@@ -100018,7 +101358,7 @@
    "place": 422,
    "term": "réservoir",
    "en": [
-    "tank",
+    "tank (for liquid)",
     "reservoir"
    ],
    "pos": "nom",
@@ -100059,6 +101399,10 @@
     {
      "fr": "Confrontons nos idées avant de décider.",
      "en": "Let's compare our ideas before we decide."
+    },
+    {
+     "fr": "Nous sommes confrontés à un choix difficile.",
+     "en": "We are faced with a difficult choice."
     }
    ]
   },
@@ -100111,6 +101455,10 @@
     {
      "fr": "Ils ont débattu de la question pendant des heures.",
      "en": "They debated the question for hours."
+    },
+    {
+     "fr": "Le poisson se débat dans le filet.",
+     "en": "The fish is struggling in the net."
     }
    ]
   },
@@ -101145,6 +102493,10 @@
     {
      "fr": "L'oiseau s'est échappé entre les barreaux de sa cage.",
      "en": "The bird escaped between the bars of its cage."
+    },
+    {
+     "fr": "Elle est avocate au barreau de Paris.",
+     "en": "She's a lawyer at the Paris Bar."
     }
    ]
   },
@@ -101707,6 +103059,11 @@
     {
      "fr": "Les enfants jouent au hockey dans la rue.",
      "en": "The children are playing hockey in the street."
+    },
+    {
+     "fr": "J'ai cassé mon hockey pendant la partie.",
+     "en": "I broke my hockey stick during the game.",
+     "region": "qc"
     }
    ]
   },
@@ -102391,6 +103748,10 @@
     {
      "fr": "Les soldats défilent sur l'avenue principale.",
      "en": "The soldiers are marching down the main avenue."
+    },
+    {
+     "fr": "Il avait promis de venir, mais il s'est défilé.",
+     "en": "He'd promised to come, but he backed out."
     }
    ]
   },
@@ -103151,6 +104512,10 @@
     {
      "fr": "Ses écrits n'ont été publiés qu'après sa mort.",
      "en": "His writings were only published after his death."
+    },
+    {
+     "fr": "J'ai réussi l'écrit, mais j'ai raté l'oral.",
+     "en": "I passed the written exam, but I failed the oral."
     }
    ]
   },
@@ -103537,7 +104902,7 @@
    "place": 1635,
    "term": "atterrissage",
    "en": [
-    "landing"
+    "landing (of a plane)"
    ],
    "pos": "nom",
    "rank": 3747,
@@ -104123,6 +105488,10 @@
     {
      "fr": "Y a-t-il une borne de recharge près d'ici ?",
      "en": "Is there a charging point near here?"
+    },
+    {
+     "fr": "Là, tu dépasses les bornes !",
+     "en": "You're going beyond the limits now!"
     }
    ],
    "accept": [
@@ -104321,6 +105690,10 @@
     {
      "fr": "Des milliers de personnes ont manifesté.",
      "en": "Thousands of people demonstrated."
+    },
+    {
+     "fr": "Un témoin s'est manifesté hier.",
+     "en": "A witness came forward yesterday."
     }
    ],
    "accept": [
@@ -104410,7 +105783,7 @@
    "term": "balance",
    "en": [
     "scales (for weighing)",
-    "Libra",
+    "(la Balance) Libra",
     "balance (la balance commerciale: the balance of trade)",
     "(France, informal) informer, snitch"
    ],
@@ -104424,6 +105797,10 @@
     {
      "fr": "Pose la farine sur la balance.",
      "en": "Put the flour on the scales."
+    },
+    {
+     "fr": "Elle est née en octobre, elle est Balance.",
+     "en": "She was born in October, so she's a Libra."
     }
    ],
    "accept": [
@@ -104475,6 +105852,10 @@
     {
      "fr": "Ce magazine a beaucoup de jeunes lecteurs.",
      "en": "This magazine has a lot of young readers."
+    },
+    {
+     "fr": "Mon lecteur de CD ne marche plus.",
+     "en": "My CD player doesn't work any more."
     }
    ]
   },
@@ -105170,6 +106551,10 @@
     {
      "fr": "Tracez un trait sous le titre.",
      "en": "Draw a line under the title."
+    },
+    {
+     "fr": "Elle a bu son verre d'un trait.",
+     "en": "She drank her glass in one go."
     }
    ]
   },
@@ -105274,6 +106659,10 @@
     {
      "fr": "On distingue la côte au loin.",
      "en": "You can make out the coast in the distance."
+    },
+    {
+     "fr": "Elle se distingue par son humour.",
+     "en": "She stands out for her sense of humour."
     }
    ],
    "tags": [
@@ -105291,7 +106680,7 @@
    "place": 1547,
    "term": "round",
    "en": [
-    "round"
+    "round (in boxing, of talks)"
    ],
    "pos": "nom",
    "rank": 3816,
@@ -105427,6 +106816,10 @@
     {
      "fr": "Elle est partie de son plein gré.",
      "en": "She left of her own free will."
+    },
+    {
+     "fr": "Il a déménagé contre son gré.",
+     "en": "He moved house against his will."
     }
    ],
    "tags": [
@@ -105467,6 +106860,10 @@
     {
      "fr": "Gardez l'original et envoyez-nous une copie.",
      "en": "Keep the original and send us a copy."
+    },
+    {
+     "fr": "Notre voisin est un original.",
+     "en": "Our neighbour is an eccentric."
     }
    ]
   },
@@ -105549,6 +106946,10 @@
     {
      "fr": "La finale aura lieu dimanche soir.",
      "en": "The final will take place on Sunday evening."
+    },
+    {
+     "fr": "Le finale de cet opéra est magnifique.",
+     "en": "The finale of this opera is magnificent."
     }
    ]
   },
@@ -107799,6 +109200,10 @@
     {
      "fr": "L'installation de la cuisine prendra deux jours.",
      "en": "The installation of the kitchen will take two days."
+    },
+    {
+     "fr": "L'hôtel a de bonnes installations sportives.",
+     "en": "The hotel has good sports facilities."
     }
    ]
   },
@@ -108114,6 +109519,10 @@
     {
      "fr": "Qu'est-ce qui te tracasse ?",
      "en": "What's bothering you?"
+    },
+    {
+     "fr": "Ne te tracasse pas pour moi.",
+     "en": "Don't worry about me."
     }
    ],
    "synonyms": [
@@ -108248,6 +109657,10 @@
     {
      "fr": "Veuillez nous aviser de tout changement d'adresse.",
      "en": "Please notify us of any change of address."
+    },
+    {
+     "fr": "Il s'est avisé trop tard de son erreur.",
+     "en": "He realised his mistake too late."
     }
    ],
    "accept": [
@@ -108346,6 +109759,10 @@
     {
      "fr": "Les horaires des trains ont changé.",
      "en": "The train timetables have changed."
+    },
+    {
+     "fr": "Mes horaires changent chaque semaine.",
+     "en": "My working hours change every week."
     }
    ],
    "synonyms": [
@@ -109178,6 +110595,10 @@
     {
      "fr": "Aidez-moi à décharger le camion.",
      "en": "Help me unload the lorry."
+    },
+    {
+     "fr": "Mon téléphone se décharge vite.",
+     "en": "My phone goes flat quickly."
     }
    ],
    "explicit": [
@@ -109666,7 +111087,7 @@
    "term": "taureau",
    "en": [
     "bull",
-    "Taurus"
+    "(le Taureau) Taurus"
    ],
    "pos": "nom",
    "rank": 3981,
@@ -109678,6 +111099,10 @@
     {
      "fr": "Un énorme taureau bloquait la route.",
      "en": "A huge bull was blocking the road."
+    },
+    {
+     "fr": "Mon frère est Taureau, comme moi.",
+     "en": "My brother is a Taurus, like me."
     }
    ]
   },
@@ -110080,6 +111505,10 @@
     {
      "fr": "Une limonade bien fraîche va te rafraîchir.",
      "en": "A nice cold lemonade will refresh you."
+    },
+    {
+     "fr": "Je vais me rafraîchir avant le dîner.",
+     "en": "I'm going to freshen up before dinner."
     }
    ]
   },
@@ -110638,6 +112067,10 @@
     {
      "fr": "On m'a assigné une place près de la sortie.",
      "en": "I was assigned a seat near the exit."
+    },
+    {
+     "fr": "Il a assigné son patron en justice.",
+     "en": "He took his boss to court."
     }
    ]
   },
@@ -110683,6 +112116,10 @@
     {
      "fr": "Son attitude à l'égard des clients a changé.",
      "en": "His attitude towards customers has changed."
+    },
+    {
+     "fr": "Il traite sa grand-mère avec beaucoup d'égards.",
+     "en": "He treats his grandmother with great consideration."
     }
    ],
    "frontExample": true
@@ -110812,6 +112249,10 @@
     {
      "fr": "Gratter ne fera qu'aggraver les choses.",
      "en": "Scratching will only make things worse."
+    },
+    {
+     "fr": "Son état s'est aggravé pendant la nuit.",
+     "en": "His condition got worse overnight."
     }
    ]
   },
@@ -112830,6 +114271,11 @@
     {
      "fr": "Le déménagement s'est fait sans casse.",
      "en": "The move went off without any breakage."
+    },
+    {
+     "fr": "Ils ont fait un casse dans une bijouterie.",
+     "en": "They did a break-in at a jeweller's.",
+     "region": "fr"
     }
    ]
   },
@@ -113165,6 +114611,10 @@
     {
      "fr": "Un peu de blanc éclaircira ce bleu.",
      "en": "A bit of white will lighten this blue."
+    },
+    {
+     "fr": "Le ciel s'éclaircit enfin.",
+     "en": "The sky is finally brightening up."
     }
    ]
   },
@@ -113337,6 +114787,10 @@
     {
      "fr": "Mes grands-parents nous gâtent beaucoup trop.",
      "en": "My grandparents spoil us far too much."
+    },
+    {
+     "fr": "Le lait se gâte vite quand il fait chaud.",
+     "en": "Milk goes off quickly when it's hot."
     }
    ]
   },
@@ -113365,6 +114819,10 @@
     {
      "fr": "On entendait des pleurs dans la chambre voisine.",
      "en": "You could hear crying in the next room."
+    },
+    {
+     "fr": "L'enfant est arrivé en pleurs.",
+     "en": "The child arrived in tears."
     }
    ]
   },
@@ -113667,6 +115125,10 @@
     {
      "fr": "Des artisans restaurent les vitraux de la cathédrale.",
      "en": "Craftspeople are restoring the cathedral's stained glass windows."
+    },
+    {
+     "fr": "On peut se restaurer à bord du train.",
+     "en": "You can have something to eat on board the train."
     }
    ],
    "accept": [
@@ -114046,6 +115508,10 @@
     {
      "fr": "Une porte massive protège l'entrée du château.",
      "en": "A massive door protects the castle entrance."
+    },
+    {
+     "fr": "Nous avons traversé un massif à pied.",
+     "en": "We crossed a mountain range on foot."
     }
    ]
   },
@@ -114778,6 +116244,10 @@
     {
      "fr": "J'ai égaré mes clés.",
      "en": "I've misplaced my keys."
+    },
+    {
+     "fr": "Nous nous sommes égarés dans le brouillard.",
+     "en": "We got lost in the fog."
     }
    ],
    "synonyms": [
@@ -114890,6 +116360,10 @@
     {
      "fr": "Nous avons campé au bord de la rivière.",
      "en": "We camped by the river."
+    },
+    {
+     "fr": "Elle s'est campée devant la porte.",
+     "en": "She planted herself in front of the door."
     }
    ],
    "accept": [
@@ -115155,6 +116629,10 @@
     {
      "fr": "Le jury lui a attribué le premier prix.",
      "en": "The jury awarded her first prize."
+    },
+    {
+     "fr": "Il s'attribue le succès de toute l'équipe.",
+     "en": "He claims the whole team's success for himself."
     }
    ],
    "accept": [
@@ -115714,7 +117192,7 @@
    "place": 1945,
    "term": "kid",
    "en": [
-    "kid"
+    "kid (child)"
    ],
    "pos": "nom",
    "rank": 4218,
@@ -115841,6 +117319,10 @@
     {
      "fr": "J'ajoute du lait de coco dans le curry.",
      "en": "I add coconut milk to the curry."
+    },
+    {
+     "fr": "Viens ici, mon coco !",
+     "en": "Come here, darling!"
     }
    ]
   },
@@ -116811,6 +118293,10 @@
     {
      "fr": "Les couverts sont dans le premier tiroir.",
      "en": "The cutlery is in the top drawer."
+    },
+    {
+     "fr": "Mets le couvert, on va manger.",
+     "en": "Lay a place setting for everyone, we're about to eat."
     }
    ],
    "accept": [
@@ -116994,6 +118480,10 @@
     {
      "fr": "La proximité de la gare est un gros avantage.",
      "en": "The proximity of the station is a big advantage."
+    },
+    {
+     "fr": "Il y a une pharmacie à proximité.",
+     "en": "There's a chemist's nearby."
     }
    ]
   },
@@ -117440,6 +118930,10 @@
     {
      "fr": "Tu m'embrouilles avec tes explications !",
      "en": "You're confusing me with your explanations!"
+    },
+    {
+     "fr": "Je m'embrouille dans les dates.",
+     "en": "I get confused about the dates."
     }
    ],
    "tags": [
@@ -117479,6 +118973,10 @@
     {
      "fr": "En cas d'abus, votre compte sera fermé.",
      "en": "In the event of abuse, your account will be closed."
+    },
+    {
+     "fr": "L'abus d'alcool est dangereux pour la santé.",
+     "en": "Excessive drinking is bad for your health."
     }
    ]
   },
@@ -117876,6 +119374,10 @@
     {
      "fr": "La pluie sur mes lunettes me brouille la vue.",
      "en": "The rain on my glasses is blurring my vision."
+    },
+    {
+     "fr": "Elle s'est brouillée avec son voisin.",
+     "en": "She's fallen out with her neighbour."
     }
    ]
   },
@@ -117943,6 +119445,10 @@
     {
      "fr": "L'aîné aide ses petits frères.",
      "en": "The eldest helps his little brothers."
+    },
+    {
+     "fr": "Il faut écouter les aînés.",
+     "en": "We should listen to our elders."
     }
    ],
    "accept": [
@@ -118185,6 +119691,10 @@
     {
      "fr": "Aide-moi à redresser ce poteau.",
      "en": "Help me straighten this post."
+    },
+    {
+     "fr": "Redresse-toi, tu vas avoir mal au dos.",
+     "en": "Sit up straight, or you'll hurt your back."
     }
    ]
   },
@@ -119425,6 +120935,10 @@
     {
      "fr": "Un vieillard nourrissait les pigeons sur la place.",
      "en": "An old man was feeding the pigeons in the square."
+    },
+    {
+     "fr": "Le village s'occupe bien de ses vieillards.",
+     "en": "The village takes good care of its old people."
     }
    ],
    "accept": [
@@ -120145,6 +121659,10 @@
     {
      "fr": "La maladie l'a affaibli.",
      "en": "The illness weakened him."
+    },
+    {
+     "fr": "Le vent s'affaiblit.",
+     "en": "The wind is growing weaker."
     }
    ],
    "tags": [
@@ -120788,6 +122306,10 @@
     {
      "fr": "Ce changement a déplu à plusieurs clients.",
      "en": "This change displeased several customers."
+    },
+    {
+     "fr": "Je me déplais dans cette ville.",
+     "en": "I'm unhappy in this town."
     }
    ]
   },
@@ -120869,6 +122391,10 @@
     {
      "fr": "Ses longs discours ont fini par lasser son public.",
      "en": "His long speeches ended up boring his audience."
+    },
+    {
+     "fr": "Je ne me lasse pas de cette chanson.",
+     "en": "I never get tired of this song."
     }
    ]
   },
@@ -121314,6 +122840,10 @@
     {
      "fr": "On veut agrandir la cuisine.",
      "en": "We want to extend the kitchen."
+    },
+    {
+     "fr": "La famille s'agrandit !",
+     "en": "The family is growing!"
     }
    ],
    "accept": [
@@ -121397,6 +122927,10 @@
     {
      "fr": "J'ai choisi un renard comme avatar.",
      "en": "I chose a fox as my avatar."
+    },
+    {
+     "fr": "Après bien des avatars, le projet est terminé.",
+     "en": "After many misadventures, the project is finished."
     }
    ]
   },
@@ -121480,6 +123014,11 @@
     {
      "fr": "Le Québec est une province du Canada.",
      "en": "Québec is a province of Canada."
+    },
+    {
+     "fr": "Ils ont quitté Paris pour la province.",
+     "en": "They left Paris for another part of France.",
+     "region": "fr"
     }
    ]
   },
@@ -121819,6 +123358,10 @@
     {
      "fr": "Leur grand-mère a réussi à les réconcilier.",
      "en": "Their grandmother managed to reconcile them."
+    },
+    {
+     "fr": "Ils se sont réconciliés le soir même.",
+     "en": "They made up that same evening."
     }
    ]
   },
@@ -122082,6 +123625,11 @@
     {
      "fr": "Les feuilles prennent une belle couleur dorée.",
      "en": "The leaves are turning a beautiful golden colour."
+    },
+    {
+     "fr": "On a pêché un doré dans le lac.",
+     "en": "We caught a walleye in the lake.",
+     "region": "qc"
     }
    ]
   },
@@ -122932,6 +124480,14 @@
     {
      "fr": "Nous avons des provisions pour trois jours.",
      "en": "We have supplies for three days."
+    },
+    {
+     "fr": "Il a une provision de bois pour l'hiver.",
+     "en": "He has a supply of wood for the winter."
+    },
+    {
+     "fr": "Il m'a fait un chèque sans provision.",
+     "en": "He gave me a bad cheque."
     }
    ],
    "accept": [
@@ -123692,7 +125248,7 @@
    "term": "précision",
    "en": [
     "precision",
-    "clarification, extra detail"
+    "(une précision) clarification, extra detail"
    ],
    "pos": "nom",
    "rank": 4529,
@@ -125118,7 +126674,7 @@
    "place": 1132,
    "term": "ligue",
    "en": [
-    "league"
+    "league (in sport, group)"
    ],
    "pos": "nom",
    "rank": 4584,
@@ -125631,6 +127187,10 @@
     {
      "fr": "Attention aux débris de verre sur le sol !",
      "en": "Mind the fragments of glass on the floor!"
+    },
+    {
+     "fr": "On a retrouvé les débris de l'avion dans la mer.",
+     "en": "The wreckage of the plane was found in the sea."
     }
    ]
   },
@@ -126352,6 +127912,10 @@
     {
      "fr": "« Chanson » rime avec « maison ».",
      "en": "\"Chanson\" rhymes with \"maison\"."
+    },
+    {
+     "fr": "Cette histoire ne rime à rien.",
+     "en": "This story makes no sense."
     }
    ]
   },
@@ -126618,6 +128182,10 @@
     {
      "fr": "Vérifie le solde de ton compte.",
      "en": "Check your account balance."
+    },
+    {
+     "fr": "J'ai acheté ce manteau pendant les soldes.",
+     "en": "I bought this coat in the sales."
     }
    ],
    "accept": [
@@ -126702,6 +128270,10 @@
     {
      "fr": "Replie la carte avant de la ranger.",
      "en": "Fold up the map before you put it away."
+    },
+    {
+     "fr": "L'armée s'est repliée vers le nord.",
+     "en": "The army withdrew to the north."
     }
    ],
    "accept": [
@@ -128450,6 +130022,10 @@
     {
      "fr": "Son oncle est devenu son tuteur légal.",
      "en": "His uncle became his legal guardian."
+    },
+    {
+     "fr": "Attache la plante à un tuteur.",
+     "en": "Tie the plant to a stake."
     }
    ]
   },
@@ -128599,6 +130175,10 @@
     {
      "fr": "Ses plaintes continuelles me saoulent.",
      "en": "His constant complaining gets on my nerves."
+    },
+    {
+     "fr": "Il s'est saoulé au vin blanc.",
+     "en": "He got drunk on white wine."
     }
    ],
    "synonyms": [
@@ -129079,6 +130659,10 @@
     {
      "fr": "Le moniteur de ski est très patient.",
      "en": "The skiing instructor is very patient."
+    },
+    {
+     "fr": "Le moniteur de mon ordinateur est trop petit.",
+     "en": "My computer monitor is too small."
     }
    ],
    "accept": [
@@ -129412,6 +130996,10 @@
     {
      "fr": "C'est toujours le rush avant les fêtes.",
      "en": "It's always a rush in the run-up to Christmas."
+    },
+    {
+     "fr": "Le réalisateur regarde les rushes chaque soir.",
+     "en": "The director watches the rushes every evening."
     }
    ]
   },
@@ -129551,6 +131139,10 @@
     {
      "fr": "Les coureurs attendent le signal du départ.",
      "en": "The runners are waiting for the starting signal."
+    },
+    {
+     "fr": "Méfie-toi, c'est un coureur de jupons.",
+     "en": "Be careful, he's a womaniser."
     }
    ]
   },
@@ -129739,6 +131331,10 @@
     {
      "fr": "J'avais perdu toute notion du temps.",
      "en": "I had lost all notion of time."
+    },
+    {
+     "fr": "J'ai quelques notions d'italien.",
+     "en": "I have a basic knowledge of Italian."
     }
    ],
    "synonyms": [
@@ -130165,6 +131761,10 @@
     {
      "fr": "Le bâtiment abrite un musée.",
      "en": "The building houses a museum."
+    },
+    {
+     "fr": "On s'est abrités sous un arbre.",
+     "en": "We took shelter under a tree."
     }
    ],
    "tags": [
@@ -131027,6 +132627,10 @@
     {
      "fr": "Vous pouvez incliner votre siège pour dormir.",
      "en": "You can tilt your seat back to sleep."
+    },
+    {
+     "fr": "L'acteur s'incline devant le public.",
+     "en": "The actor bows to the audience."
     }
    ],
    "accept": [
@@ -132092,6 +133696,10 @@
     {
      "fr": "Dans l'Antiquité, on gravait des textes sur la pierre.",
      "en": "In antiquity, people carved texts in stone."
+    },
+    {
+     "fr": "Ils vendent des antiquités dans leur boutique.",
+     "en": "They sell antiques in their shop."
     }
    ]
   },
@@ -132167,6 +133775,10 @@
     {
      "fr": "Quelle est la devise de votre ville ?",
      "en": "What is your town's motto?"
+    },
+    {
+     "fr": "On peut changer des devises à l'aéroport.",
+     "en": "You can exchange foreign currency at the airport."
     }
    ],
    "accept": [
@@ -132213,6 +133825,10 @@
     {
      "fr": "J'ai reçu un flot de lettres.",
      "en": "I received a flood of letters."
+    },
+    {
+     "fr": "Le bateau est de nouveau à flot.",
+     "en": "The boat is afloat again."
     }
    ],
    "tags": [
@@ -132238,6 +133854,10 @@
     {
      "fr": "Ce plat allie le sucré et le salé.",
      "en": "This dish combines sweet and savoury."
+    },
+    {
+     "fr": "Les deux partis se sont alliés.",
+     "en": "The two parties formed an alliance."
     }
    ],
    "synonyms": [
@@ -133533,6 +135153,10 @@
     {
      "fr": "Chaque garde tenait une longue pique.",
      "en": "Each guard held a long pike."
+    },
+    {
+     "fr": "J'ai le roi de pique.",
+     "en": "I have the king of spades."
     }
    ],
    "accept": [
@@ -133856,6 +135480,10 @@
     {
      "fr": "L'histoire du cirque me passionne.",
      "en": "The history of the circus fascinates me."
+    },
+    {
+     "fr": "Elle se passionne pour les oiseaux.",
+     "en": "She has a passion for birds."
     }
    ],
    "accept": [
@@ -134269,7 +135897,7 @@
    "term": "spaghetti",
    "en": [
     "spaghetti",
-    "strand of spaghetti"
+    "(un spaghetti) strand of spaghetti"
    ],
    "pos": "nom",
    "rank": 4948,
@@ -134281,6 +135909,10 @@
     {
      "fr": "On mange des spaghettis ce soir.",
      "en": "We're having spaghetti tonight."
+    },
+    {
+     "fr": "Il reste un spaghetti au fond de la casserole.",
+     "en": "There's one strand of spaghetti left in the bottom of the pan."
     }
    ]
   },
@@ -134396,6 +136028,10 @@
     {
      "fr": "Le tailleur a raccourci mon pantalon.",
      "en": "The tailor shortened my trousers."
+    },
+    {
+     "fr": "Elle portait un tailleur bleu pour l'entretien.",
+     "en": "She wore a blue suit to the interview."
     }
    ]
   },
@@ -134442,6 +136078,10 @@
     {
      "fr": "Il cuisine dans une casserole en cuivre.",
      "en": "He cooks in a copper saucepan."
+    },
+    {
+     "fr": "Dans cet orchestre, les cuivres jouent trop fort.",
+     "en": "The brass plays too loudly in this orchestra."
     }
    ],
    "tags": [
@@ -134709,6 +136349,10 @@
     {
      "fr": "Il y a beaucoup de concurrence dans ce secteur.",
      "en": "There's a lot of competition in this sector."
+    },
+    {
+     "fr": "La concurrence est moins chère que nous.",
+     "en": "The competition is cheaper than we are."
     }
    ],
    "tags": [
@@ -134969,6 +136613,10 @@
     {
      "fr": "Une cigarette a enflammé les herbes sèches.",
      "en": "A cigarette set fire to the dry grass."
+    },
+    {
+     "fr": "Le papier s'enflamme vite.",
+     "en": "Paper catches fire quickly."
     }
    ]
   },
@@ -135364,6 +137012,15 @@
     {
      "fr": "Ce n'est qu'une réponse partielle à ma question.",
      "en": "It's only a partial answer to my question."
+    },
+    {
+     "fr": "Elle travaille à temps partiel.",
+     "en": "She works part-time."
+    },
+    {
+     "fr": "J'ai un partiel d'histoire demain.",
+     "en": "I have a history exam at university tomorrow.",
+     "region": "fr"
     }
    ]
   },
@@ -136136,7 +137793,7 @@
    "place": 2102,
    "term": "veau",
    "en": [
-    "calf",
+    "calf (young cow)",
     "veal"
    ],
    "pos": "nom",
@@ -136350,6 +138007,10 @@
     {
      "fr": "Le groupe cherche un nouveau batteur.",
      "en": "The band is looking for a new drummer."
+    },
+    {
+     "fr": "Mélange les œufs au batteur.",
+     "en": "Mix the eggs with a whisk."
     }
    ]
   },
@@ -136399,6 +138060,10 @@
     {
      "fr": "Tu me soûles avec tes histoires !",
      "en": "You're getting on my nerves with your stories!"
+    },
+    {
+     "fr": "Il s'est soûlé à la bière.",
+     "en": "He got drunk on beer."
     }
    ],
    "synonyms": [
@@ -136706,6 +138371,10 @@
     {
      "fr": "J'ai encore cramé les toasts !",
      "en": "I've burnt the toast again!"
+    },
+    {
+     "fr": "On s'est fait cramer en entrant sans billet.",
+     "en": "We got caught going in without a ticket."
     }
    ]
   },
@@ -137193,6 +138862,10 @@
     {
      "fr": "N'oublie pas de déconnecter la batterie.",
      "en": "Don't forget to disconnect the battery."
+    },
+    {
+     "fr": "N'oublie pas de te déconnecter.",
+     "en": "Don't forget to log out."
     }
    ],
    "accept": [
@@ -137616,6 +139289,10 @@
     {
      "fr": "Ce mouchard a tout raconté au directeur !",
      "en": "That snitch told the headmaster everything!"
+    },
+    {
+     "fr": "Ils ont trouvé un mouchard dans la voiture.",
+     "en": "They found a tracking device in the car."
     }
    ]
   },
@@ -138158,6 +139835,10 @@
     {
      "fr": "La banque va abaisser ses taux.",
      "en": "The bank is going to lower its rates."
+    },
+    {
+     "fr": "Je ne m'abaisserai pas à lui répondre.",
+     "en": "I won't stoop to answering him."
     }
    ]
   },
@@ -138895,6 +140576,10 @@
     {
      "fr": "Les acteurs attendent dans les coulisses.",
      "en": "The actors are waiting in the wings."
+    },
+    {
+     "fr": "Tout se décide en coulisse.",
+     "en": "Everything is decided behind the scenes."
     }
    ]
   },
@@ -138973,6 +140658,10 @@
     {
      "fr": "C'est encore une occasion ratée.",
      "en": "It's another missed opportunity."
+    },
+    {
+     "fr": "Il se prend pour un raté.",
+     "en": "He thinks he's a failure."
     }
    ],
    "accept": [
@@ -139506,6 +141195,10 @@
     {
      "fr": "Cette vieille maison a un air sinistre.",
      "en": "That old house has a sinister look."
+    },
+    {
+     "fr": "L'assurance rembourse les victimes du sinistre.",
+     "en": "The insurance pays back the victims of the disaster."
     }
    ]
   },
@@ -141245,6 +142938,10 @@
     {
      "fr": "Les étudiants bénéficient d'une réduction.",
      "en": "Students get a discount."
+    },
+    {
+     "fr": "Cette loi bénéficie aux familles.",
+     "en": "This law benefits families."
     }
    ],
    "frontExample": true
@@ -141616,7 +143313,7 @@
    "place": 1185,
    "term": "coquille",
    "en": [
-    "shell",
+    "shell (of an egg, a snail)",
     "typo, misprint",
     "(coquille Saint-Jacques) scallop"
    ],
@@ -142418,6 +144115,10 @@
     {
      "fr": "Étale la confiture sur le pain.",
      "en": "Spread the jam on the bread."
+    },
+    {
+     "fr": "Il s'est étalé sur la glace.",
+     "en": "He fell flat on the ice."
     }
    ]
   },
@@ -142545,6 +144246,10 @@
     {
      "fr": "Je me suis offert un petit extra au restaurant.",
      "en": "I treated myself to a little extra at the restaurant."
+    },
+    {
+     "fr": "Le traiteur a engagé un extra pour le mariage.",
+     "en": "The caterer hired an extra hand for the wedding."
     }
    ]
   },
@@ -142899,6 +144604,10 @@
     {
      "fr": "Je n'arrive pas à caser cette valise dans le coffre.",
      "en": "I can't manage to fit this suitcase in the back of the car."
+    },
+    {
+     "fr": "Son fils aîné s'est enfin casé.",
+     "en": "His eldest son has finally settled down."
     }
    ],
    "accept": [
@@ -143141,6 +144850,10 @@
     {
      "fr": "Regroupez les livres par auteur.",
      "en": "Group the books together by author."
+    },
+    {
+     "fr": "Les élèves se regroupent dans la cour.",
+     "en": "The pupils gather in the playground."
     }
    ],
    "accept": [
@@ -143206,7 +144919,7 @@
    "term": "statistique",
    "en": [
     "statistic",
-    "statistics",
+    "(la statistique) statistics (as a science)",
     "(as an adjective) statistical"
    ],
    "pos": "nom",
@@ -143219,6 +144932,10 @@
     {
      "fr": "Cette statistique ne dit pas toute la vérité.",
      "en": "This statistic doesn't tell the whole truth."
+    },
+    {
+     "fr": "La statistique est utile en médecine.",
+     "en": "Statistics is useful in medicine."
     }
    ]
   },
@@ -143775,6 +145492,10 @@
     {
      "fr": "Le prince chevauche un cheval blanc.",
      "en": "The prince is riding a white horse."
+    },
+    {
+     "fr": "Les deux réunions se chevauchent.",
+     "en": "The two meetings overlap."
     }
    ]
   },
@@ -143880,6 +145601,10 @@
     {
      "fr": "Un passage souterrain relie les deux gares.",
      "en": "An underground passage links the two stations."
+    },
+    {
+     "fr": "Un souterrain mène au château.",
+     "en": "A tunnel leads to the castle."
     }
    ]
   },
@@ -145568,6 +147293,10 @@
     {
      "fr": "Dégonflez le pneu.",
      "en": "Deflate the tyre."
+    },
+    {
+     "fr": "Il allait sauter, mais il s'est dégonflé.",
+     "en": "He was going to jump, but he chickened out."
     }
    ],
    "antonyms": [
@@ -145787,6 +147516,10 @@
     {
      "fr": "Il a voué sa vie à la musique.",
      "en": "He devoted his life to music."
+    },
+    {
+     "fr": "Ce projet est voué à l'échec.",
+     "en": "This project is doomed to failure."
     }
    ]
   },
@@ -145894,6 +147627,10 @@
     {
      "fr": "Le boxeur a esquivé le coup.",
      "en": "The boxer dodged the punch."
+    },
+    {
+     "fr": "Il s'est esquivé avant la fin du repas.",
+     "en": "He slipped away before the end of the meal."
     }
    ]
   },
@@ -145939,6 +147676,10 @@
     {
      "fr": "Mon oncle était un punk dans sa jeunesse.",
      "en": "My uncle was a punk in his youth."
+    },
+    {
+     "fr": "Son fils écoute du punk.",
+     "en": "Her son listens to punk."
     }
    ]
   },
@@ -146341,6 +148082,10 @@
     {
      "fr": "Mon père a les cheveux ras depuis l'armée.",
      "en": "My father has had close-cropped hair since the army."
+    },
+    {
+     "fr": "L'hirondelle vole au ras de l'eau.",
+     "en": "The swallow flies level with the water."
     }
    ]
   },
@@ -146780,6 +148525,10 @@
     {
      "fr": "C'est une chercheuse respectée par ses pairs.",
      "en": "She's a researcher respected by her peers."
+    },
+    {
+     "fr": "Elle est jeune fille au pair à Londres.",
+     "en": "She's an au pair in London."
     }
    ]
   },
@@ -146923,6 +148672,10 @@
     {
      "fr": "On lui a dérobé son portefeuille dans le train.",
      "en": "His wallet was stolen on the train."
+    },
+    {
+     "fr": "Quand on lui pose une question, il se dérobe.",
+     "en": "When you ask him a question, he backs away."
     }
    ]
   },
@@ -147353,6 +149106,10 @@
     {
      "fr": "Son discours a déchaîné la colère de la foule.",
      "en": "His speech unleashed the anger of the crowd."
+    },
+    {
+     "fr": "Le public s'est déchaîné.",
+     "en": "The audience went wild."
     }
    ],
    "tags": [
@@ -147509,6 +149266,10 @@
     {
      "fr": "Les négociations ont enfin abouti.",
      "en": "The negotiations have finally succeeded."
+    },
+    {
+     "fr": "Ce chemin aboutit à la plage.",
+     "en": "This path leads to the beach."
     }
    ],
    "accept": [
@@ -148318,6 +150079,10 @@
     {
      "fr": "Le contrôleur vérifie les billets dans le train.",
      "en": "The ticket inspector checks the tickets on the train."
+    },
+    {
+     "fr": "J'ai branché le contrôleur à la console.",
+     "en": "I plugged the controller into the console."
     }
    ]
   },
@@ -148340,6 +150105,10 @@
     {
      "fr": "Je dois renouveler mon passeport avant l'été.",
      "en": "I have to renew my passport before the summer."
+    },
+    {
+     "fr": "Cette erreur ne doit pas se renouveler.",
+     "en": "This mistake must not happen again."
     }
    ]
   },
@@ -156006,6 +157775,10 @@
     {
      "fr": "Je cherche une pellicule pour mon vieil appareil photo.",
      "en": "I'm looking for a film for my old camera."
+    },
+    {
+     "fr": "Ce shampoing est contre les pellicules.",
+     "en": "This shampoo is for dandruff."
     }
    ],
    "tags": [
@@ -158316,6 +160089,10 @@
     {
      "fr": "Ses mauvaises notes ne l'ont pas découragé.",
      "en": "His bad marks didn't discourage him."
+    },
+    {
+     "fr": "Ne te décourage pas, tu progresses.",
+     "en": "Don't lose heart, you're making progress."
     }
    ]
   },
@@ -159576,6 +161353,10 @@
     {
      "fr": "Fais chauffer l'huile dans la poêle.",
      "en": "Heat the oil in the frying pan."
+    },
+    {
+     "fr": "On s'est réchauffés près du poêle à bois.",
+     "en": "We warmed up by the wood stove."
     }
    ],
    "tags": [
@@ -162226,7 +164007,7 @@
    "term": "comique",
    "en": [
     "comedian, comic",
-    "comedy (as a genre)"
+    "(le comique) comedy (as a genre)"
    ],
    "pos": "nom",
    "rank": 6034,
@@ -162243,6 +164024,10 @@
     {
      "fr": "Ce comique fait rire tout le monde.",
      "en": "This comedian makes everyone laugh."
+    },
+    {
+     "fr": "Le comique de cette scène vient des silences.",
+     "en": "The comedy in this scene comes from the silences."
     }
    ]
   },
@@ -163813,6 +165598,10 @@
     {
      "fr": "Attention, ton lacet est défait.",
      "en": "Careful, your shoelace is undone."
+    },
+    {
+     "fr": "Une route en lacets monte au village.",
+     "en": "A winding road goes up to the village."
     }
    ]
   },
@@ -166448,7 +168237,7 @@
    "place": 358,
    "term": "quotidien",
    "en": [
-    "daily life, everyday life",
+    "(le quotidien) daily life, everyday life",
     "daily newspaper, daily"
    ],
    "pos": "nom",
@@ -166461,6 +168250,10 @@
     {
      "fr": "Ce blog raconte son quotidien à la ferme.",
      "en": "This blog describes her daily life on the farm."
+    },
+    {
+     "fr": "Mon père lit un quotidien au petit-déjeuner.",
+     "en": "My father reads a daily newspaper at breakfast."
     }
    ]
   },
@@ -169796,6 +171589,10 @@
     {
      "fr": "La hausse des températures fait fondre la glace.",
      "en": "The rise in temperatures is melting the ice."
+    },
+    {
+     "fr": "Les prix sont encore en hausse.",
+     "en": "Prices are going up again."
     }
    ],
    "tags": [
@@ -171728,7 +173525,7 @@
    "place": 738,
    "term": "plateforme",
    "en": [
-    "platform"
+    "platform (raised surface, online service)"
    ],
    "pos": "nom",
    "rank": 6407,
@@ -175216,6 +177013,10 @@
     {
      "fr": "Le menu propose une grande variété de plats.",
      "en": "The menu offers a wide variety of dishes."
+    },
+    {
+     "fr": "Mes parents aiment les émissions de variétés.",
+     "en": "My parents like light entertainment shows."
     }
    ],
    "synonyms": [
@@ -182674,6 +184475,10 @@
     {
      "fr": "Sa jumelle vit en Australie.",
      "en": "Her twin sister lives in Australia."
+    },
+    {
+     "fr": "On voit les oiseaux avec des jumelles.",
+     "en": "You can see the birds with binoculars."
     }
    ]
   },
@@ -182727,6 +184532,10 @@
     {
      "fr": "Le parquet de la chambre est très vieux.",
      "en": "The wooden floor in the bedroom is very old."
+    },
+    {
+     "fr": "Le parquet a ouvert une enquête.",
+     "en": "The public prosecutor's office has opened an investigation."
     }
    ]
   },
@@ -189660,6 +191469,15 @@
     {
      "fr": "Trop de sucreries abîment les dents.",
      "en": "Too many sweets damage your teeth."
+    },
+    {
+     "fr": "L'ancienne sucrerie est devenue un musée.",
+     "en": "The old sugar refinery has become a museum."
+    },
+    {
+     "fr": "On va à la sucrerie au printemps.",
+     "en": "We go to the maple sugar house in spring.",
+     "region": "qc"
     }
    ]
   },
@@ -195934,7 +197752,7 @@
    "place": 1573,
    "term": "lavabo",
    "en": [
-    "washbasin (UK), sink"
+    "washbasin (UK), sink (in a bathroom)"
    ],
    "pos": "nom",
    "rank": 7340,
@@ -198013,6 +199831,10 @@
     {
      "fr": "L'examen oral m'inquiète davantage.",
      "en": "The oral exam worries me more."
+    },
+    {
+     "fr": "J'ai un oral de français demain.",
+     "en": "I have a French oral exam tomorrow."
     }
    ],
    "accept": [
@@ -198069,6 +199891,10 @@
     {
      "fr": "L'ingénieur a perfectionné son invention.",
      "en": "The engineer perfected his invention."
+    },
+    {
+     "fr": "Elle se perfectionne en anglais.",
+     "en": "She's improving her English."
     }
    ]
   },
@@ -218916,6 +220742,10 @@
     {
      "fr": "Un passant m'a indiqué le chemin.",
      "en": "A passer-by showed me the way."
+    },
+    {
+     "fr": "La ceinture passe dans les passants du pantalon.",
+     "en": "The belt goes through the belt loops of the trousers."
     }
    ],
    "accept": [
@@ -230445,6 +232275,10 @@
     {
      "fr": "Mouche-toi avant d'entrer en classe.",
      "en": "Blow your nose before you go into class."
+    },
+    {
+     "fr": "Il se mouche sans arrêt.",
+     "en": "He keeps blowing his nose."
     }
    ]
   },
@@ -236271,6 +238105,10 @@
     {
      "fr": "Une cinquantaine de personnes ont signé la lettre.",
      "en": "About fifty people signed the letter."
+    },
+    {
+     "fr": "Le directeur a la cinquantaine.",
+     "en": "The manager is in his fifties."
     }
    ],
    "tags": [
@@ -252078,6 +253916,10 @@
     {
      "fr": "Nous étions une quinzaine.",
      "en": "There were about fifteen of us."
+    },
+    {
+     "fr": "Je pars dans une quinzaine de jours.",
+     "en": "I'm leaving in two weeks."
     }
    ],
    "tags": [
@@ -254923,6 +256765,10 @@
     {
      "fr": "Soustrayez douze de ce nombre.",
      "en": "Subtract twelve from this number."
+    },
+    {
+     "fr": "Il cherche à se soustraire à ses obligations.",
+     "en": "He's trying to escape from his obligations."
     }
    ]
   },
@@ -259695,6 +261541,10 @@
     {
      "fr": "Ne sois pas si pessimiste !",
      "en": "Don't be so pessimistic!"
+    },
+    {
+     "fr": "Mon oncle est un pessimiste.",
+     "en": "My uncle is a pessimist."
     }
    ]
   },
@@ -275277,6 +277127,10 @@
     {
      "fr": "Ces deux mots sont presque synonymes.",
      "en": "These two words are almost synonymous."
+    },
+    {
+     "fr": "Donnez un synonyme de « joli ».",
+     "en": "Give a synonym for \"joli\"."
     }
    ]
   },
@@ -290932,6 +292786,10 @@
     {
      "fr": "Nous avons obtenu une prolongation d'une semaine.",
      "en": "We were given a one-week extension."
+    },
+    {
+     "fr": "Ils ont gagné pendant les prolongations.",
+     "en": "They won in extra time."
     }
    ]
   },
@@ -295231,6 +297089,10 @@
     {
      "fr": "Quel auxiliaire utilise-t-on avec « partir » ?",
      "en": "Which auxiliary do you use with \"partir\"?"
+    },
+    {
+     "fr": "Une auxiliaire de vie aide mon grand-père.",
+     "en": "A care assistant helps my grandfather."
     }
    ]
   },
@@ -337143,6 +339005,10 @@
     {
      "fr": "Quelles sont vos disponibilités cette semaine ?",
      "en": "What is your availability this week?"
+    },
+    {
+     "fr": "La prof est en disponibilité cette année.",
+     "en": "The teacher is on leave of absence this year."
     }
    ]
   },
@@ -401515,6 +403381,10 @@
     {
      "fr": "N'oubliez pas de lire le verso.",
      "en": "Don't forget to read the back."
+    },
+    {
+     "fr": "La suite est au verso.",
+     "en": "Continued overleaf."
     }
    ]
   },
@@ -429793,6 +431663,10 @@
     {
      "fr": "Les mots mer et mère sont des homonymes.",
      "en": "The words mer and mère are homonyms."
+    },
+    {
+     "fr": "J'ai reçu une lettre pour mon homonyme.",
+     "en": "I got a letter meant for my namesake."
     }
    ]
   },
@@ -492561,7 +494435,7 @@
    "place": 2158,
    "term": "billetterie",
    "en": [
-    "ticket office"
+    "ticket office (for shows, museums, trains, also online)"
    ],
    "pos": "nom",
    "rank": 19368,

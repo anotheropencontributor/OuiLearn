@@ -27,6 +27,7 @@ import app.ouilearn.core.text.WordMarker
 import app.ouilearn.core.text.dictionaryForms
 import app.ouilearn.core.text.foldAccents
 import app.ouilearn.core.text.key
+import kotlin.math.abs
 
 /** The cards there are for a word on a list. */
 sealed interface ListMatch {
@@ -84,7 +85,7 @@ class ListMatcher(private val marker: WordMarker) {
 
     /** The cards that [items] needs to compare a list with. */
     fun wanted(list: WordList, englishFirst: Boolean): Set<String> =
-        list.lines.flatMapTo(HashSet()) { line -> french(line, englishFirst).let { f -> written(f).ifEmpty { near(f) }.map { it.id } } }
+        list.lines.flatMapTo(HashSet()) { line -> french(line, englishFirst).let { f -> written(f).ifEmpty { near(f) }.ifEmpty { close(f) }.map { it.id } } }
 
     /** Whether the English comes first on the lines of [list], going by all of them. */
     fun englishFirst(list: WordList): Boolean {
@@ -141,7 +142,9 @@ class ListMatcher(private val marker: WordMarker) {
             if (verb != french.text && english.isNotEmpty()) {
                 near.singleOrNull { it.term.equals(verb, ignoreCase = true) && agrees(english, it) }?.let { return ListMatch.One(it, differs = false) }
             }
-            return if (near.isEmpty()) ListMatch.None else ListMatch.Near(near.take(MOST_NEAR))
+            // A slip of one letter, unless the English shows that another word is meant.
+            val offered = near.ifEmpty { close(french).mapNotNull { entries[it.id] }.distinct().filter { english.isEmpty() || agrees(english, it) } }
+            return if (offered.isEmpty()) ListMatch.None else ListMatch.Near(offered.take(MOST_NEAR))
         }
         val fits = fitting(french, written)
         // « une problème »: the gender on the list is wrong, or it is another word. The learner sees the card's.
@@ -236,6 +239,13 @@ class ListMatcher(private val marker: WordMarker) {
         return found.values.toList()
     }
 
+    /** The cards written as [french] is but for one letter: « jusqu'a se que », « gramaire ». Too many short words are a letter apart. */
+    private fun close(french: ListedFrench): List<MarkWord> {
+        val typed = looseSpelling(french.word)
+        if (typed.length < SHORTEST_CLOSE) return emptyList()
+        return loose.entries.filter { (key, _) -> key[0] == typed[0] && aLetterApart(key, typed) }.flatMap { it.value }.distinctBy { it.id }
+    }
+
     private fun spelling(text: String): String =
         (key(text, keepElided = true) ?: text.trim().lowercase()).replace("œ", "oe").replace("æ", "ae")
 
@@ -245,6 +255,18 @@ class ListMatcher(private val marker: WordMarker) {
 
     private companion object {
         const val MOST_NEAR = 4
+        const val SHORTEST_CLOSE = 6
+
+        /** Whether one letter added, left out, or changed, or two that changed places, make [a] of [b]. */
+        fun aLetterApart(a: String, b: String): Boolean {
+            if (abs(a.length - b.length) > 1) return false
+            val start = a.commonPrefixWith(b).length
+            val end = a.drop(start).commonSuffixWith(b.drop(start)).length
+            val restA = a.substring(start, a.length - end)
+            val restB = b.substring(start, b.length - end)
+            return maxOf(restA.length, restB.length) == 1 || (restA.length == 2 && restB == restA.reversed())
+        }
+
         val NOUNS = setOf(PartOfSpeech.Noun.french, PartOfSpeech.Abbreviation.french)
         val ENGLISH_START = Regex("^(?:to|the|an?) ", RegexOption.IGNORE_CASE)
         val AFTER_VERB = Regex(""" (?:de|d['’]|à|qqch|qqn|qch|qn|quelque chose|quelqu['’]un)\.?$""", RegexOption.IGNORE_CASE)

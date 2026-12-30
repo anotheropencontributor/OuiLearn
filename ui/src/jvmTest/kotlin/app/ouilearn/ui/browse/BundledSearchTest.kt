@@ -14,6 +14,7 @@ package app.ouilearn.ui.browse
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.room.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
+import app.ouilearn.core.deck.Region
 import app.ouilearn.data.AssetLoader
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
@@ -24,6 +25,7 @@ import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.ui.MainThread
 import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.platform.SpeechEnd
+import app.ouilearn.ui.search.SearchViewModel
 import java.io.File
 import java.nio.file.Files
 import kotlinx.coroutines.Dispatchers
@@ -31,6 +33,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.After
@@ -48,7 +51,7 @@ class BundledSearchTest {
     val main = MainThread()
 
     private lateinit var db: OuiDatabase
-    private lateinit var settings: SettingsRepository
+    private lateinit var prefs: SettingsRepository
     private lateinit var deck: DeckRepository
 
     private object NoSpeech : Speaker {
@@ -74,8 +77,8 @@ class BundledSearchTest {
             .setQueryCoroutineContext(Dispatchers.IO)
             .build()
         val folder = Files.createTempDirectory("ouilearn").toFile().apply { deleteOnExit() }
-        settings = SettingsRepository(PreferenceDataStoreFactory.create(produceFile = { File(folder, "settings.preferences_pb") }))
-        deck = DeckRepository(db, settings, ContentRepository(SourceAssets))
+        prefs = SettingsRepository(PreferenceDataStoreFactory.create(produceFile = { File(folder, "settings.preferences_pb") }))
+        deck = DeckRepository(db, prefs, ContentRepository(SourceAssets))
         deck.installBundledDecks()
         // A search made before these are read is made again with them.
         val _ = deck.search.answers()
@@ -88,7 +91,7 @@ class BundledSearchTest {
     }
 
     private fun search(test: suspend BrowseViewModel.() -> Unit) = runBlocking(Dispatchers.Main) {
-        main.model(BrowseViewModel(deck, MutableStateFlow(true), settings, NoSpeech, StudyRepository(db))).test()
+        main.model(BrowseViewModel(deck, MutableStateFlow(true), prefs, NoSpeech, StudyRepository(db))).test()
     }
 
     private suspend fun BrowseViewModel.results(typed: String): BrowseResults {
@@ -97,6 +100,28 @@ class BundledSearchTest {
     }
 
     private suspend fun BrowseViewModel.found(typed: String): List<String> = results(typed).items.map { it.displayTerm }
+
+    @Test
+    fun theLearnersOwnFrenchComesFirst() = search {
+        prefs.update { it.copy(region = Region.Quebec) }
+        assertEquals("déjeuner", found("breakfast").first())
+        assertEquals("dépanneur", found("corner store").first())
+        assertEquals("dépanneur", found("convenience store").first())
+        prefs.update { it.copy(region = Region.France) }
+        assertEquals("petit-déjeuner", found("breakfast").first())
+    }
+
+    /** The page of the search puts the point of grammar before the words that only have its letters. */
+    @Test
+    fun theNameOfAPointOfGrammarComesBeforeWordsWithItsLetters() = search {
+        val page = main.model(SearchViewModel(results, ContentRepository(SourceAssets), deck, prefs, flowOf(emptyList()), flowOf(emptyList())))
+        suspend fun pointFirst(typed: String): Boolean {
+            query(typed)
+            return withTimeout(30_000) { page.state.filterNotNull().first { it.query == typed } }.pointsFirst
+        }
+        for (typed in listOf("plus-que-parfait", "plus que parfait", "pluperfect", "if clauses", "reported speech")) assertTrue(typed, pointFirst(typed))
+        for (typed in listOf("if", "si", "when", "as soon as", "condition")) assertFalse(typed, pointFirst(typed))
+    }
 
     @Test
     fun figuresFindTheCardOfTheNumber() = search {

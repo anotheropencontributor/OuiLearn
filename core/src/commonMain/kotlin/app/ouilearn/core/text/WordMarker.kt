@@ -81,6 +81,10 @@ class WordMarker(
         }
     }
 
+    /** « La Nouvelle-Écosse », « la Nouvelle-France », « le Nouveau-Brunswick »: a place of its own, neither new nor Scotland. */
+    private fun isNewPlace(text: String, token: Token): Boolean =
+        NEW_PLACE.matchesAt(text.substring(token.start, token.end), 0)
+
     /** « M », « Dr », and « Me », but not « me » or the initials « DR ». */
     private fun isShortTitle(text: String, token: Token): Boolean =
         token.text in SHORT_TITLES && text[token.start].isUpperCase() && (token.text == "m" || text[token.end - 1].isLowerCase())
@@ -211,7 +215,9 @@ class WordMarker(
                 // « tout-à-fait », as older texts write « tout à fait ». « Par-ci, par-là » is here and there, not « par là ».
                 val hereAndThere = token.text == "par-là" && tokens.getOrNull(i - 1)?.text?.endsWith("ci") == true
                 val joined = if (hereAndThere) null else words.lookupExpression(token.text.replace('-', ' '))
-                if (reflImp != null) {
+                if (joined == null && isNewPlace(text, token)) {
+                    out += TextWord(token.start, token.end, token.text, null)
+                } else if (reflImp != null) {
                     out += TextWord(token.start, token.end, token.text, reflImp)
                 } else if (joined != null) {
                     out += TextWord(token.start, token.end, token.text, joined)
@@ -313,6 +319,7 @@ class WordMarker(
 
     private companion object {
         private val NE = setOf("ne", "n")
+        private val NEW_PLACE = Regex("Nouve(?:lle|au)-\\p{Lu}.*")
         private const val APOSTROPHES = "'’"
         /** Letters French only writes before an apostrophe as words (« m' », « l' », « s' »). */
         private val LONE_LETTERS = setOf("m", "l", "s", "t", "d", "n", "j", "c")

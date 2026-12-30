@@ -111,7 +111,10 @@ private fun notationForms(term: String): List<String> {
         }
         // « le fait de + infinitif / que + subjonctif » is « le fait que » too, and « faire en sorte que / de » both.
         val link = alt.substringBefore(" +").trim()
-        val previous = alternatives.getOrNull(a - 1)?.substringBefore(" +")?.trim() ?: continue
+        val before = alternatives.getOrNull(a - 1) ?: continue
+        val previous = before.substringBefore(" +").trim()
+        // « il vaut mieux + infinitif / que + subjonctif » is « il vaut mieux que » too.
+        if (link == "que" && "+ infinitif" in before && !previous.endsWith(" de")) key(previous)?.let { out += "$it que" }
         val other = when (link) { "que" -> " de"; "de" -> " que"; else -> continue }
         if (previous.endsWith(other)) key(previous.removeSuffix(other))?.let { out += "$it $link" }
     }

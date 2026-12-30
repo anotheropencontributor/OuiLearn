@@ -108,7 +108,7 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
      * speak of people.
      * Null for a feast that is someone's name or a place, « le lac Saint-Jean », and for a person or a town with the name
      * of a country or a river: « Maurice », « Dominique », « à Saint-Laurent ». Null too for « nice » and « seine » with no
-     * capital, and for « Bretagne » in « la Grande-Bretagne » and « la Nouvelle-Bretagne ».
+     * capital, for « Bretagne » in « la Grande-Bretagne » and « la Nouvelle-Bretagne », and for « La Marseillaise ».
      */
     fun nameOrNot(text: String, tokens: List<Token>, i: Int, word: MarkWord): MarkWord? {
         val token = tokens[i]
@@ -118,6 +118,8 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
         if (word.term in FEASTS && before != "la" && tokens.getOrNull(i + 1)?.let { text[it.start].isUpperCase() && joinable(text, tokens, i, 2) } == true) return null
         if (PEOPLE_TOO[word.term]?.let { before !in it } == true) return null
         if (word.term == "Bretagne" && before in GREAT_OR_NEW) return null
+        // The anthem, and not a woman from Marseille.
+        if (token.text == "marseillaise" && before == "la" && text[token.start].isUpperCase()) return null
         // « Au Havre », « du Havre »: the « Le » of the name is in « au » and « du ».
         if ((before == "au" || before == "du") && text[token.start].isUpperCase()) {
             words.lookupExpression("le ${token.text}")?.takeIf { Articles.isName(it.term) }?.let { return it }

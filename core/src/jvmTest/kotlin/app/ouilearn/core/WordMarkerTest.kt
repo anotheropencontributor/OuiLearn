@@ -2071,7 +2071,7 @@ class WordMarkerTest {
             "léa", "léon", "léonie", "madrid", "maillard", "maintenon", "malo", "malvina", "marc", "marchiennes", "maria", "marie",
             "marseillaise", "martin", "martine", "mathilde", "maude", "maupassant", "mcgill", "melaine", "mercier", "micromégas", "mignone",
             "mireille", "missa", "mme", "moabdar", "montboissier", "montbrun", "montpensier", "montréal", "montsou", "morel", "myriel",
-            "méditerranée", "nadia", "nadège", "nanterre", "nantes", "nelly", "new", "nicolas", "nora", "noémie", "o", "orléans", "oromase", "palais-royal", "pangloss",
+            "méditerranée", "nadia", "nadège", "nanterre", "nantes", "nelly", "new", "nicolas", "nora", "nouvelle-orléans", "noémie", "o", "orléans", "oromase", "palais-royal", "pangloss",
             "paquette", "paris", "passepartout", "paty", "paul", "perrault", "perrette", "perrin", "phileas", "pierre", "pierrot",
             "pilou", "porthos", "proust", "provence", "péribonka", "quimper", "quint", "québec", "r", "rageuse", "ramponneau",
             "raoul", "renart", "renaude", "retz", "rohan", "rome", "rose", "rosette", "roussel", "roux", "rozaine",
@@ -2177,6 +2177,11 @@ class WordMarkerTest {
             assertEquals(words, text.substring(first.start, first.end))
             assertEquals("s-en-aller", first.word?.id, text)
         }
+        for ((text, words) in listOf("Ne t'en va pas !" to "t'en va", "Ne vous en allez pas." to "vous en allez", "Ne nous en allons pas déjà." to "nous en allons")) {
+            val leave = marker.tappable(text)[1]
+            assertEquals(words, text.substring(leave.start, leave.end))
+            assertEquals("s-en-aller", leave.word?.id, text)
+        }
         assertEquals("lx-aller-verb", marker.tappable("Va-t-il partir ?").first().word?.id)
         assertEquals(listOf("Va-t", "en"), marker.singleWords("Va-t'en !").map { "Va-t'en !".substring(it.start, it.end) })
     }
@@ -2237,6 +2242,13 @@ class WordMarkerTest {
             Triple("Le chef corse la sauce.", "corse", "lx-corser-verb"),
             // Longer names.
             Triple("Elle vit en Grande-Bretagne.", "Bretagne", null),
+            Triple("La Nouvelle-Écosse.", "Nouvelle-Écosse", null),
+            Triple("La Nouvelle-France.", "Nouvelle-France", null),
+            Triple("Le Nouveau-Brunswick.", "Nouveau-Brunswick", null),
+            Triple("La Nouvelle-Zélande.", "Nouvelle-Zélande", "nouvelle-zelande"),
+            Triple("On chante la Marseillaise.", "Marseillaise", null),
+            Triple("Une Marseillaise chante.", "Marseillaise", "tp-marseillais"),
+            Triple("La cuisine marseillaise.", "marseillaise", "tp-marseillais"),
             Triple("Elle vit en Champagne-Ardenne.", "Champagne", "tp-champagne"),
             Triple("Elle vit en Corse-du-Sud.", "Corse", "tp-corse"),
             Triple("Une demi-manche.", "manche", "le-la-manche"),

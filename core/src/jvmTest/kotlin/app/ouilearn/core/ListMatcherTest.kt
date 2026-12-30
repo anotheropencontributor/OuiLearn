@@ -80,6 +80,23 @@ class ListMatcherTest {
     }
 
     @Test
+    fun aConstructionIsFoundByTheHalfThatIsOnTheLine() {
+        assertEquals("jusqu-a-ce-que", one("jusqu'à ce que = until").id)
+        assertEquals("il-vaut-mieux", one("il vaut mieux que").id)
+        assertEquals("il-vaut-mieux", one("il vaut mieux = it's better to").id)
+    }
+
+    /** The learner is asked, and a line whose English is another word's isn't offered the card. */
+    @Test
+    fun aLineALetterAwayFromACardIsOfferedIt() {
+        fun near(line: String) = assertIs<ListMatch.Near>(match(line), line).entries.map { it.id }
+        assertTrue("jusqu-a-ce-que" in near("jusqu'a se que = until"))
+        assertTrue("lx-grammaire-noun" in near("la gramaire = grammar"))
+        assertEquals(ListMatch.None, match("la gramaire = potato"))
+        assertEquals(ListMatch.None, match("zzz"))
+    }
+
+    @Test
     fun aFeminineFindsTheCardItIsOn() {
         val actor = one("un acteur = actor")
         assertEquals(actor.id, one("un acteur / une actrice = actor").id)

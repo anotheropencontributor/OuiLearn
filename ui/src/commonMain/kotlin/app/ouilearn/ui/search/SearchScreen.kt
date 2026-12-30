@@ -310,7 +310,9 @@ class SearchViewModel(
             (results.items.firstOrNull() as? BrowseItem.Grammar)?.word?.let { !typed.matchesText("${it.term} ${it.gloss.replace(HINT, " ")}") } == true
         // The card for the word itself only says what the subjunctive is called.
         val isTerm = (results.items.firstOrNull() as? BrowseItem.Entry)?.let { entries[it.browseRow.row.id] }?.tags?.contains(GRAMMAR_TERM) == true
-        val pointsFirst = (onlyMentioned || isTerm) && content.points.any { it.isNamed(query) }
+        // « Plus-que-parfait » and "if clauses" are nothing but grammar, though the letters are in « plaire » and « if ».
+        val isWord = results.items.take(WORDS).any { typed.isExactly(it.displayTerm) || typed.meaningMatch(it.meaning) < 2 }
+        val pointsFirst = (onlyMentioned || isTerm) && content.points.any { it.isNamed(query) } || !isWord && content.points.firstOrNull()?.isCalled(query) == true
         return SearchUi(query, closest.map(::hit), expressions.map(::hit), results.counts, nearest != null, pointsFirst, verb(query, settings), content, library.points, number = results.number)
     }
 
@@ -321,6 +323,13 @@ class SearchViewModel(
         val forms = FrenchConjugator.conjugate(verb.infinitive, "verbe")?.tenses?.get(VerbTense.Present).orEmpty()
         return VerbHit(verb.infinitive, forms.map { it.spoken }.filter { it.isNotBlank() }.take(3).joinToString(", "))
     }
+
+    private val BrowseItem.meaning: String
+        get() = when (this) {
+            is BrowseItem.Entry -> browseRow.gloss
+            is BrowseItem.Grammar -> word.gloss
+            is BrowseItem.VerbForm -> gloss
+        }
 
     companion object {
         /** The most words, and the most expressions, that the page shows itself. */
@@ -338,6 +347,12 @@ class SearchViewModel(
         private fun GrammarPoint.isNamed(query: String): Boolean {
             val typed = BrowseSearch.normalize(query, strictAccents = false).trim()
             return names.any { "${BrowseSearch.normalize(it, strictAccents = false)} ".startsWith("$typed ") }
+        }
+
+        /** Whether [query] is one of its names, whole. */
+        private fun GrammarPoint.isCalled(query: String): Boolean {
+            fun plain(text: String) = BrowseSearch.normalize(text, strictAccents = false).replace('-', ' ').trim()
+            return plain(query).let { typed -> names.any { plain(it) == typed } }
         }
     }
 }

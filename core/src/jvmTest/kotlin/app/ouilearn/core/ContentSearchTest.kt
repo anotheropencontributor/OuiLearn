@@ -19,6 +19,7 @@ import app.ouilearn.core.reading.Reading
 import app.ouilearn.core.search.ContentSearch
 import app.ouilearn.core.search.PracticeHit
 import app.ouilearn.core.search.SearchPlace
+import app.ouilearn.core.smallwords.WordGroup
 import app.ouilearn.core.text.VerbTense
 import java.io.File
 import kotlin.test.Test
@@ -81,6 +82,13 @@ class ContentSearchTest {
         assertContains(practice, PracticeHit.Tense(VerbTense.Subjonctif))
         assertTrue(practice.any { it is PracticeHit.Slip }, "no mistake about the subjonctif")
         assertContains(search.search("past tense").practice, PracticeHit.Tense(VerbTense.PasseCompose))
+    }
+
+    @Test
+    fun smallWordsAreFoundByWhatAClassCallsThem() {
+        fun groups(query: String) = search.search(query).practice.filterIsInstance<PracticeHit.Words>().map { it.group }
+        for (query in listOf("y or en", "y and en", "y et en")) assertContains(groups(query), WordGroup.YEn, query)
+        for (query in listOf("pronoun order", "double pronouns", "doubles pronoms")) assertContains(groups(query), WordGroup.Order, query)
     }
 
     @Test

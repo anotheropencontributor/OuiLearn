@@ -24,7 +24,7 @@ Your progress stays as it is.
 - New cards come in a recommended order, put together for each level. A level starts with about 150 words and expressions picked one by one, and from beginner to upper-intermediate (A1–B2), the rest goes from the most useful to what can wait. The order used to go by how common a word is in films and books, so words from crime films came early and some everyday ones late.
 - The order starts with your next new card. If you had the common words first, you now have the recommended order. Shuffled cards stay shuffled.
 - The former order is still there, as **Most common words first**, under **Settings > New card order**.
-- A level's expressions and idioms now come evenly among its words, about one new card in four, so that both end together. It used to be one in five at every level, and the end of B1 and B2 was about 400 expressions in a row. If you had set your own number under **Expressions and idioms among new cards**, it stays. To set one, turn off **Share out expressions over the level**.
+- A level's expressions and idioms now come evenly among its words, about one new card in four. It used to be one in five at every level, and the end of B1 and B2 was about 400 expressions in a row. If you had set your own number under **Expressions and idioms among new cards**, it stays. To set one, turn off **Share out expressions over the level**.
 - At A1, every other card is a phrase, a number, or a small word for the first 150 cards, so « deux », « je voudrais », and « combien ça coûte ? » come within the first ninety.
 
 ### Study

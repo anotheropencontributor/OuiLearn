@@ -726,6 +726,10 @@ class BackupManagerTest {
         assertTrue("share_phrases" !in settings.export())
         settings.import(mapOf("phrase_every" to "8"))
         assertFalse(settings.current().sharesPhrases)
+        // One in five is a choice too, and the slider stays where it was set.
+        settings.update { it.withPhraseEvery(5) }
+        assertFalse(settings.current().sharesPhrases)
+        assertEquals(5, settings.current().phraseEvery)
         settings.update { it.copy(sharePhrases = true) }
         assertTrue(settings.current().sharesPhrases)
         assertEquals("true", settings.export()["share_phrases"])

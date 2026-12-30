@@ -85,6 +85,14 @@ class PhraseMixTest {
         }
     }
 
+    /** C1 and C2 have one expression to a dozen words or more. They keep one in five while there are any. */
+    @Test
+    fun fewPhrasesDontWaitForTheEndOfAGroup() {
+        val mix = shared(7734, 195)
+        assertTrue(mix, Regex("p+|w+").findAll(mix.take(900)).all { it.value.length <= 4 })
+        assertEquals(180, mix.take(900).count { it == 'p' })
+    }
+
     /** One new card in five for most of B2, as it was before the phrases were shared out: more phrases from then on, but no run of them. */
     @Test
     fun aLearnerPartWayThroughCatchesUpOverTheRest() {

@@ -176,6 +176,9 @@ fun CardDao.observeUntriaged(scope: StudyScope): Flow<Int> =
 suspend fun CardDao.leftByLevel(scope: StudyScope, levels: List<String>): List<StartedCount> =
     leftByLevel(levels, scope.types, scope.regions, scope.decks, scope.topics)
 
+suspend fun CardDao.comingBackByLevel(scope: StudyScope, levels: List<String>, dayStart: Long, dayEnd: Long): List<StartedCount> =
+    comingBackByLevel(levels, scope.directions, scope.types, scope.regions, scope.decks, scope.topics, dayStart, dayEnd)
+
 suspend fun CardDao.levelStarted(scope: StudyScope, level: String): LevelCount = levelStarted(level, scope.regions, scope.types, scope.decks)
 
 fun CardDao.observeLevelProgress(scope: StudyScope): Flow<List<LevelProgress>> = observeLevelProgress(scope.regions, scope.types, scope.decks)

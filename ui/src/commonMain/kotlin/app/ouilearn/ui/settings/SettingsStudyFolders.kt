@@ -479,7 +479,7 @@ internal fun ContentFolder(
             7,
             { oneIn.getValue(it.roundToInt().coerceIn(2, 10)) },
             stringResource(Res.string.settings_phrase_every_help),
-        ) { v -> vm.update { it.copy(phraseEvery = v.roundToInt()) } }
+        ) { v -> vm.update { it.withPhraseEvery(v.roundToInt()) } }
     }
     SwitchRow(
         stringResource(Res.string.settings_review_mastered),

@@ -26,6 +26,7 @@ import app.ouilearn.data.db.PART_ALL
 import app.ouilearn.data.db.PART_PHRASES
 import app.ouilearn.data.db.PART_SENTENCES
 import app.ouilearn.data.db.PART_WORDS
+import app.ouilearn.data.db.StartedCount
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 
@@ -129,39 +130,51 @@ internal class NewCardReader(
 
     /** [words] and [phrases] of each level mixed, going on from what the learner has started ([mixPhrases]). */
     private suspend fun mixed(words: List<CardEntity>, phrases: List<CardEntity>, topic: String?): List<CardEntity> {
-        val entries = db.entries().getAll((words + phrases).map { it.entryId }).associateBy { it.id }
+        val cards = words + phrases
+        val entries = db.entries().getAll(cards.map { it.entryId }).associateBy { it.id }
         val counts = started()
-        // A beginner's first cards are « bonjour » and « merci », not « être » and « pas ».
-        val firstCards = if (settings.startLevel == Level.A1) ORDINARY_CARDS + Level.A1.ordinal else null
-        val groups = (words + phrases).associateWith { group(it, entries[it.entryId]) }
         // A topic's words and those asked for are lists of their own, far from the numbers of a whole level.
-        val left = if (settings.sharesPhrases && topic == null) left(groups.values.filter { it >= ORDINARY_CARDS }.toSet()) else emptyMap()
+        val shares = settings.sharesPhrases && topic == null
+        // A word that comes back in its other direction is no longer among those left. It would take the turn of one that is.
+        val back = if (shares) cards.map { it.entryId }.chunked(QUERY_CHUNK).flatMapTo(HashSet()) { db.cards().touchedAmong(it) } else emptySet()
+        val groups = cards.associateWith { group(it, entries[it.entryId], comesBack = it.entryId in back) }
+        val left = if (shares) left(groups.values.filter { it >= ORDINARY_CARDS }.toSet()) else emptyMap()
+        // A beginner's first cards are « bonjour » and « merci », not « être » and « pas ».
+        val firstCards = if (settings.startLevel == Level.A1) ORDINARY_CARDS + NOT_MET else null
         return mixPhrases(
-            words, phrases, settings.phraseEvery, groups::getValue,
+            words.sortedBy(groups::getValue), phrases.sortedBy(groups::getValue), settings.phraseEvery, groups::getValue,
             opening = { if (it == firstCards) OPENING_PHRASES else 0 },
-            early = { if (it % 10 == Level.A1.ordinal) EARLY_CARDS else 0 },
+            early = { if (levelOf(it) == Level.A1 && it % 2 == NOT_MET) EARLY_CARDS else 0 },
             left = left::get,
-        ) { counts[Level.entries.getOrNull(it % 10)?.name] ?: Started(0, 0) }
+        ) { counts[levelOf(it)?.name] ?: Started(0, 0) }
     }
 
-    /** The place of [card] in the mix, lower first: asked for, with a list, or neither; the learner's own; from their level up; its level. */
-    private fun group(card: CardEntity, entry: EntryEntity?): Int {
+    /**
+     * The place of [card] in the mix, lower first: asked for, with a list, or neither; the learner's own; from their
+     * level up; its level; and in it, a word that [comesBack] before one not met yet.
+     */
+    private fun group(card: CardEntity, entry: EntryEntity?, comesBack: Boolean): Int {
         val level = Level.entries.indexOfFirst { it.name == entry?.level }.let { if (it < 0) Level.entries.size else it }
         val asked = when {
             card.priority >= ASKED -> 0
             card.priority > 0 -> 1000
             else -> 2000
         }
-        return asked + (if (entry?.custom == true) 0 else 100) + (if (level < settings.startLevel.ordinal) 10 else 0) + level
+        return asked + (if (entry?.custom == true) 0 else 100) + (if (level < settings.startLevel.ordinal) 20 else 0) + 2 * level + (if (comesBack && card.priority == 0) 0 else NOT_MET)
     }
+
+    private fun levelOf(group: Int): Level? = Level.entries.getOrNull(group % 20 / 2)
 
     /** What each of the [groups] of ordinary cards still has for the learner. */
     private suspend fun left(groups: Set<Int>): Map<Int, Left> {
-        val levels = groups.associateWith { Level.entries.getOrNull(it % 10)?.name }
-        val counts = db.cards().leftByLevel(scope, levels.values.filterNotNull()).groupBy { it.level }
-        return levels.mapValues { (_, level) ->
-            counts[level].orEmpty().let { rows -> Left(words = rows.filterNot { it.phrase }.sumOf { it.count }, phrases = rows.filter { it.phrase }.sumOf { it.count }) }
+        val (unmet, back) = groups.partition { it % 2 == NOT_MET }
+        fun of(groups: List<Int>, rows: List<StartedCount>) = groups.associateWith { group ->
+            val (phrases, words) = rows.filter { it.level == levelOf(group)?.name }.partition { it.phrase }
+            Left(words = words.sumOf { it.count }, phrases = phrases.sumOf { it.count })
         }
+        fun List<Int>.levels() = mapNotNull { levelOf(it)?.name }
+        return of(unmet, db.cards().leftByLevel(scope, unmet.levels())) +
+            if (back.isEmpty()) emptyMap() else of(back, db.cards().comingBackByLevel(scope, back.levels(), dayStart, dayEnd))
     }
 
     private var started: Map<String, Started>? = null
@@ -191,5 +204,8 @@ internal class NewCardReader(
 
         /** The place in the mix of cards that are neither asked for nor the learner's own, before their level is added. */
         private const val ORDINARY_CARDS = 2100
+
+        /** Added to the place of a card whose word the learner hasn't met. */
+        private const val NOT_MET = 1
     }
 }

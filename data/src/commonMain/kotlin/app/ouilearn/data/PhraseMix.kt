@@ -14,7 +14,7 @@ package app.ouilearn.data
 /**
  * Puts expressions and idioms among the words of each level, so that one new card in [every] is a
  * phrase: a few words, then a phrase, while both last. Where [left] says how many of each a group still
- * has, it shares the phrases out over the group instead, and both end together.
+ * has, it shares the phrases out over the group instead, so that no long run of them is left at its end.
  *
  * [words] and [phrases] each come in their own order. [group] gives the place of a card's level in
  * the overall order (lower first), and a level's words and phrases are mixed only with each other,
@@ -75,23 +75,24 @@ internal fun <T> mixPhrases(
 
 /**
  * A group's phrases shared out over it. A phrase comes at every nth card, counting back from the group's last, and what is
- * left of both gives the n. So a session that is built again goes on as it was, and a learner who has
- * started more of one kind gets a little more of the other from then on, never a long run of it. A handful left among hundreds comes near the end. [cards] is how many
+ * left of both gives the n. So a session that is built again goes on as it was, and a learner who has started more of one
+ * kind gets a little more of the other from then on, never a long run of it. Where phrases are few, one still comes in every
+ * [PHRASE_EVERY], and they end before the words: C2 has one to forty words, which take years. [cards] is how many
  * of the group they have started, for the [early] ones.
  */
 private class Shared(private var words: Int, private var phrases: Int, private var cards: Int, private val early: Int) {
     val phraseIsNext: Boolean
         get() = when {
             cards < early -> cards % 2 == 1
-            phrases <= words -> isTurnOf(phrases)
+            phrases <= words -> isTurnOf(phrases, most = PHRASE_EVERY)
             else -> !isTurnOf(words)
         }
 
-    /** Whether the rarer kind, with [few] left, comes at this card. */
-    private fun isTurnOf(few: Int): Boolean {
+    /** Whether the rarer kind, with [few] left, comes at this card. It comes at every [most]th at least. */
+    private fun isTurnOf(few: Int, most: Int = Int.MAX_VALUE): Boolean {
         val all = words + phrases
         // Rounded up: with 3.2 cards to a phrase, one in four comes until exactly three are left to each, and then one in three.
-        val every = (all + few - 1) / few.coerceAtLeast(1)
+        val every = ((all + few - 1) / few.coerceAtLeast(1)).coerceAtMost(most)
         return every > 0 && (all - 1) % every == 0
     }
 

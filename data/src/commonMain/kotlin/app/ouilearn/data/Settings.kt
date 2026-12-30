@@ -254,6 +254,9 @@ data class Settings(
     val sharesPhrases: Boolean
         get() = sharePhrases ?: (phraseEvery == PHRASE_EVERY)
 
+    /** The learner's own [phraseEvery]. It is their choice even when it is the usual one, which would otherwise turn [sharesPhrases] on. */
+    fun withPhraseEvery(every: Int): Settings = copy(phraseEvery = every, sharePhrases = false)
+
     /** Whether Le or la includes the C1 and C2 exceptions: as set, or from C1 when never set. */
     val genderAdvancedExceptionsOn: Boolean
         get() = genderAdvancedExceptions ?: (startLevel >= Level.C1)
@@ -405,9 +408,6 @@ data class Settings(
         /** The number of easier words a day before the learner sets one. */
         const val EASIER_AT_FIRST = 5
 
-        /** The usual [phraseEvery]. Another one was chosen by the learner. */
-        const val PHRASE_EVERY = 5
-
         val DEFAULTS = Settings()
     }
 }
@@ -426,3 +426,6 @@ object TextSpeeds {
     /** The stop nearest to [speed]. */
     fun nearest(speed: Float): Float = ALL.minBy { abs(it - speed) }
 }
+
+/** The usual [Settings.phraseEvery]. Another one was chosen by the learner. */
+internal const val PHRASE_EVERY = 5

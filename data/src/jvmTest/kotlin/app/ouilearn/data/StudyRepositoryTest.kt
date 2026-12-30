@@ -466,6 +466,37 @@ class StudyRepositoryTest {
         assertTrue(wordsOnly.none { it.state == CardState.New })
     }
 
+    /**
+     * With both directions, a word comes back a day after it was met. Those cards take no turn of the words not met yet, or
+     * days of expressions alone would follow days of words alone. A session left halfway goes on with the same cards.
+     */
+    @Test
+    fun wordsThatComeBackLeaveTheExpressionsSharedOut() = runBlocking {
+        installFrequent(count = 60)
+        for (staggered in listOf(true, false)) {
+            db.cards().upsertAll(db.cards().all().map { CardEntity(entryId = it.entryId, direction = it.direction) })
+            val learner = settings.copy(newPerDay = 10, staggerDirections = staggered)
+            // Words met long ago in French only, more than a day has room for.
+            val before = if (staggered) (1..12).map { "f$it" } + (1..4).map { "w$it" } else emptyList()
+            suspend fun start(card: CardEntity, at: Long) =
+                db.cards().upsert(card.copy(state = CardState.Review, introducedAt = at, lastReview = at, due = at + 900 * day, reps = 1, stability = 60.0, difficulty = 5.0))
+            for (id in before) start(card(id, Direction.Recognition), noon - 9 * day)
+            val met = before.toHashSet()
+            val order = StringBuilder()
+            for (d in 0..20) {
+                val today = noon + d * day
+                suspend fun new() = repo.buildQueue(learner, now = today).filter { it.state == CardState.New }
+                val all = new()
+                all.take(4).forEach { start(it, today) }
+                assertEquals("day $d, staggered $staggered", all.drop(4).map { it.entryId }.toSet(), new().map { it.entryId }.toSet())
+                all.drop(4).forEach { start(it, today) }
+                all.filter { met.add(it.entryId) }.forEach { order.append(it.entryId.first()) }
+            }
+            assertEquals(80 - before.size, order.length)
+            assertEquals("staggered $staggered", "fffw".repeat(12), order.take(48).toString())
+        }
+    }
+
     @Test
     fun anEasierLevelsExpressionsComeBeforeAHarderLevelsWords() = runBlocking {
         installFrequent(Level.B1)

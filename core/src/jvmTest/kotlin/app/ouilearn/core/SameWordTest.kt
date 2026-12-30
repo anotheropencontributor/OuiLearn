@@ -53,6 +53,16 @@ class SameWordTest {
         assertNull(same("peche", "peach"), "an accent can make another word")
     }
 
+    /** What the learner notes in brackets needn't be what the card has there. */
+    @Test
+    fun aNoteInBracketsIsNoOtherMeaning() {
+        assertEquals("mon / ma", same("ma", "my (before a feminine noun)"))
+        assertEquals("ou", same("ou", "or (ou bien, or else)"))
+        assertEquals("ce / cet / cette", same("ce", "this, that (before a masculine noun); it, that (c'est, it is; ce que, what)"))
+        assertEquals("valise", same("valise", "suitcase (the big one, with wheels)"))
+        assertNull(same("valise", "bus stop (suitcase)"))
+    }
+
     /** Some cards teach both words that share a spelling, « le livre » and « la livre », and are right for either. */
     @Test
     fun aCardWithBothGendersIsRightForEither() {

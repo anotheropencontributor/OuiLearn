@@ -521,13 +521,14 @@ interface CardDao {
     /**
      * Of the last [limit] words of [level] that were started or sorted, how many the learner knew at
      * once: marked as known, or never rated below Easy. A card that [CardSplitter] made has its reviews on
-     * the card it was copied from, so it says nothing here.
+     * the card it was copied from, so it says nothing here. Neither do the cards for small words, as an
+     * update can have marked them all at once ([app.ouilearn.data.KnownSmallWords]).
      */
     @Query(
         """
         SELECT COUNT(*) FROM (
             SELECT c.entryId AS id, c.flag AS flag FROM cards c JOIN entries e ON e.id = c.entryId
-            WHERE e.level = :level AND e.type != 'Sentence' AND c.direction = 'Recognition' AND c.state != 'New'
+            WHERE e.level = :level AND e.type != 'Sentence' AND e.id NOT GLOB 'mot-*' AND c.direction = 'Recognition' AND c.state != 'New'
                 AND (c.flag = 'Mastered' OR c.introducedAt IS NOT NULL OR c.reps = 0 OR EXISTS (SELECT 1 FROM reviews r WHERE r.entryId = c.entryId))
             ORDER BY COALESCE(c.introducedAt, c.lastReview) DESC, c.entryId
             LIMIT :limit

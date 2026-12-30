@@ -97,7 +97,7 @@ Small words are learned in sentences, so most of them have a page and no card. A
 
 A tap in a text still opens the grammar word, because its meaning has every use (*qui* is *who* in a question and *that* in *le train qui part*), and the card has only the first one. The button there adds the card.
 
-The cards came in 2.3.0. A learner who was at A2 or above by then would have found thirty words to sort that they had read for months, so theirs were marked **I know it** by the update. Beginners get them as new cards, spread over the first weeks.
+The cards came in 2.3.0. A learner who was at A2 or above by then would have found thirty words to sort that they had read for months, so theirs were marked **I know it** by the update. Beginners get them as new cards, spread over the first weeks. So does anyone who starts with 2.3.0 or later, whatever level they pick, since nobody knows yet what they have read.
 
 ### Homograph genders
 

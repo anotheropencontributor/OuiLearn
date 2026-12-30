@@ -97,6 +97,9 @@ class AppData(
     /** Whether the database had no words yet as it opened: a new one, or one made from what a damaged one still held. */
     private var hadNoDecks = false
 
+    /** Whether the database had no cards either, so nobody has learned anything here. */
+    private var isNew = false
+
     init {
         // Read once here, before the routine follows it, so every screen has progress from its
         // first frame and the routine never sees an empty day that then fills up.
@@ -108,6 +111,7 @@ class AppData(
                 // Before any page reads the settings, or a restore made in setup would ask for everything again.
                 restoreFinished = finishRestore()
                 hadNoDecks = !database.entries().hasDecks()
+                isNew = hadNoDecks && database.cards().count() == 0
             }
         } catch (e: Exception) {
             // Nothing else has read the database yet, so it can close, and be opened again later.
@@ -176,6 +180,11 @@ class AppData(
      */
     fun start(): Job = scope.launch {
         tried("keep the backups of a lost database") { if (!database.entries().hasDecks()) settings.keepBackupsSoFar() }
+        // Before the decks: setup can save a higher level while they are being installed.
+        tried("leave the small words of a new app as they are") {
+            if (isNew) knownSmallWords.skip()
+            isNew = false
+        }
         try {
             moveProgress()
         } catch (e: Exception) {

@@ -774,6 +774,7 @@ class BrowseViewModel(
             BrowseItem.Entry(BrowseRow(hit.row, if (showForm) surface else null, meaning, said), hit.sortKey)
         }
 
+        val listed = found.mapTo(HashSet(found.size)) { it.row.id }
         val grammarWords = when {
             f.hidesGrammarWords -> emptyList()
             figures != null -> emptyList()
@@ -783,7 +784,8 @@ class BrowseViewModel(
             else -> marker.allGrammarWords()
         }.filter { g ->
             (f.levels.isEmpty() || g.level in f.levels) &&
-                g.card == null && idx.sameWord(g.term) !in idx.deckTerms
+                // The card of « où » has only "where", so a search for "when" finds the word itself, whose page leads to the card.
+                if (g.card != null) !search.isEmpty && g.card !in listed else idx.sameWord(g.term) !in idx.deckTerms
         }
         words += grammarWords.size
         // Linking words and Constructions also list the grammar words of that kind (« et », « ne… que »), which have no family.

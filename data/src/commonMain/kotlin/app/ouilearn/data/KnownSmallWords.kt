@@ -25,9 +25,10 @@ import kotlinx.coroutines.withContext
  * words**, and don't come as thirty new ones. A card the learner has studied, marked, or asked for stays
  * as it is. At A1 they are new cards like any other.
  *
- * It runs once, on the first start after the update, which is also the first start of a new app: that
- * one is at A1 until setup asks. That it is done is saved with the cards, in one transaction, and in
- * backups. A backup from before 2.3.0 has none of these cards, and then it runs on the learner it restores.
+ * It runs once, on the first start after the update. A new app has nobody who knew them before, whatever
+ * level setup saves, and leaves it out ([skip]). That it is done is saved with the cards, in one
+ * transaction, and in backups. A backup from before 2.3.0 has none of these cards, and then it runs on the
+ * learner it restores.
  */
 class KnownSmallWords(
     private val db: OuiDatabase,
@@ -49,4 +50,7 @@ class KnownSmallWords(
             }
         }
     }
+
+    /** Notes that there is nothing to mark, for a new app. */
+    suspend fun skip() = progress.replacing { progress.activity.markSmallWordsKnown() }
 }

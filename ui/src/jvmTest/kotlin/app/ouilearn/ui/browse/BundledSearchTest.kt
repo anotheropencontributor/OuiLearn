@@ -321,4 +321,19 @@ class BundledSearchTest {
         // « On a invité » and « il a hérité », on their way.
         for (typed in listOf("on a in", "il a her", "il a", "tu as mangé", "a été mangé")) assertTrue(typed, found(typed).any { it == "avoir" || it == "manger" })
     }
+
+    /** The card of a small word has its first meaning only, and the word's own page has every use. */
+    @Test
+    fun anotherUseOfASmallWordFindsIt() = search {
+        for ((typed, term) in listOf("which" to "qui", "when" to "où", "yourself" to "vous", "out of" to "sur", "each other" to "nous")) {
+            val word = results(typed).items.filterIsInstance<BrowseItem.Grammar>().map { it.word.term }
+            assertTrue("« $term » for $typed among $word", term in word)
+        }
+        // Listed once where its card is.
+        for (typed in listOf("where", "avec", "whom", "qui")) {
+            val small = results(typed).items.filterIsInstance<BrowseItem.Grammar>().map { it.word.card }
+            assertTrue("$typed: $small", small.none { it in setOf("mot-ou-where", "mot-avec", "mot-qui") })
+        }
+        assertTrue(results("").items.none { it is BrowseItem.Grammar && it.word.card != null })
+    }
 }

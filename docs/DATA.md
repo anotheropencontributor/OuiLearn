@@ -553,7 +553,7 @@ The **activity** object has these fields:
 - `readingDates`, from 2.0.0: when each passage in `readingsDone` was marked read, where that is known
 - `cardsSplit`, from 2.0.0: true once progress has been copied to the cards that were split by region. A backup without it is from before the split, so the copy runs after the restore.
 - `asksRaised`, from 2.1.0: true once the words asked for have the priority 2. A backup without it has 1 for them, so `EarlierAsks` runs after the restore.
-- `smallWordsKnown`, from 2.3.0: true once the cards for *je*, *avec*, and the other small words have been marked known for a learner whose level was above A1. A backup without it is from before those cards, so `KnownSmallWords` runs after the restore.
+- `smallWordsKnown`, from 2.3.0: true once the cards for *je*, *avec*, and the other small words have been marked known for a learner whose level was above A1. A backup without it is from before those cards, so `KnownSmallWords` runs after the restore. A new app has it from its first start, before setup asks for a level.
 - `pairsSplit`, from 2.1.1: how many of the cards of two phrases have had their progress copied. A backup without it has 0, so the copy runs after the restore.
 
 `goalDays` and `goalDaysThrough` are left out until the app has gone through its reviews once. A backup without `goalDays` has them worked out from its reviews after the restore, with the restored daily goal, as earlier versions did for every day. Counts below zero are read as zero. A backup made before 1.0.0-rc.11 has no `activity`, and restoring it leaves the counts on the phone as they are; before that version a restore set them to zero.

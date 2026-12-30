@@ -450,14 +450,15 @@ private fun TopicBeyond(ui: TopicUi, french: Boolean, onOpenLink: (AppLink) -> U
     var lessons by rememberSaveable { mutableStateOf(false) }
     var mistakes by rememberSaveable { mutableStateOf(false) }
     var texts by rememberSaveable { mutableStateOf(false) }
+    val more = ui.lessons.isNotEmpty() || ui.mistakes.isNotEmpty() || ui.texts.isNotEmpty()
     Column(Modifier.fillMaxWidth().padding(top = Spacing.m)) {
         if (ui.topic.id == COUNTRIES) {
             PageRow(requireNotNull(LinkKind.SmallWords.routine?.activity?.icon), stringResource(Res.string.words_link, stringResource(WordGroup.CountriesIn.title)), onClick = { onOpenLink(AppLink(LinkKind.SmallWords, COUNTRY_WORDS, "")) }, detail = stringResource(WordGroup.CountriesIn.help))
-            if (ui.lessons.isNotEmpty()) RowDivider()
+            if (more) RowDivider()
         }
         if (ui.topic.id == CULTURE) {
             PageRow(requireNotNull(LinkKind.Culture.routine?.activity?.icon), stringResource(Res.string.culture_title), onClick = { onOpenLink(AppLink(LinkKind.Culture, "", "")) }, detail = stringResource(Res.string.culture_line))
-            if (ui.lessons.isNotEmpty() || ui.mistakes.isNotEmpty() || ui.texts.isNotEmpty()) RowDivider()
+            if (more) RowDivider()
         }
         if (ui.lessons.isNotEmpty()) {
             FoldRow(requireNotNull(LinkKind.Lesson.routine?.activity?.icon), pluralStringResource(Res.plurals.topics_lessons, ui.lessons.size, ui.lessons.size), lessons, { lessons = !lessons }) {

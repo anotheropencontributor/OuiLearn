@@ -1,5 +1,5 @@
 {
- "version": 29,
+ "version": 30,
  "categories": [
   {
    "id": "calques",
@@ -2714,6 +2714,11 @@
      "why": "Penser de and a thing becomes en: qu'en penses-tu ?"
     }
    ],
+   "practice": {
+    "small_words": [
+     "y-en/verb_a/verb_de"
+    ]
+   },
    "words": [
     "lx-penser-verb"
    ]

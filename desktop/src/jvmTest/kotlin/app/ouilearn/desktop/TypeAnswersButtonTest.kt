@@ -17,8 +17,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.assertIsOff
-import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
@@ -44,16 +43,19 @@ import kotlinx.coroutines.runBlocking
 @OptIn(ExperimentalTestApi::class)
 class TypeAnswersButtonTest {
     private val button = hasContentDescription("Type the answers") and hasClickAction()
+    private val back = hasContentDescription("Flip and grade myself") and hasClickAction()
     private val show = hasText("Show answer") and hasClickAction()
 
     @Test
     fun itStandsBesideShowAnswerAndGoesBothWays() = study(360, 740) { app ->
         beside()
-        onNode(button).assertIsOff()
-        press(hasField = true)
-        onNode(button).assertIsOn()
+        press(button, hasField = true)
+        // The way back stands in its place, right of Check.
+        assertTrue(onAllNodes(button).fetchSemanticsNodes().isEmpty())
+        val check = onNode(hasText("Check") and hasClickAction()).fetchSemanticsNode().boundsInRoot
+        assertTrue(onNode(back).fetchSemanticsNode().boundsInRoot.left >= check.right)
         assertEquals(AnswerMode.Type, runBlocking { app.container.settings.current().answerMode })
-        press(hasField = false)
+        press(back, hasField = false)
         beside()
         assertEquals(AnswerMode.Flip, runBlocking { app.container.settings.current().answerMode })
         // The ratings have the row to themselves.
@@ -99,8 +101,8 @@ class TypeAnswersButtonTest {
         assertTrue(right.width >= 48f && right.height >= 48f, "$right")
     }
 
-    private fun DesktopComposeUiTest.press(hasField: Boolean) {
-        onNode(button).performSemanticsAction(SemanticsActions.OnClick)
+    private fun DesktopComposeUiTest.press(which: SemanticsMatcher, hasField: Boolean) {
+        onNode(which).performSemanticsAction(SemanticsActions.OnClick)
         waitForField(hasField)
     }
 

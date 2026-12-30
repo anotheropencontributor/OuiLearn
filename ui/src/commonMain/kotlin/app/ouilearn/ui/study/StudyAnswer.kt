@@ -25,9 +25,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Keyboard
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Keyboard
+import androidx.compose.material.icons.outlined.Style
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -67,7 +67,7 @@ import app.ouilearn.data.TypedWord
 import app.ouilearn.data.db.Direction
 import app.ouilearn.ui.components.SideBySideOrStacked
 import app.ouilearn.ui.components.Tip
-import app.ouilearn.ui.components.TonalToggleButton
+import app.ouilearn.ui.components.TonalIconButton
 import app.ouilearn.ui.components.VerdictIcon
 import app.ouilearn.ui.components.WithoutWordsOffered
 import app.ouilearn.ui.components.en
@@ -85,6 +85,7 @@ import app.ouilearn.ui.components.verdictInk
 import app.ouilearn.ui.components.within
 import app.ouilearn.ui.platform.pointsWithMouse
 import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.answer_flip
 import app.ouilearn.ui.res.mistakes_you_answered
 import app.ouilearn.ui.res.study_check
 import app.ouilearn.ui.res.study_show_answer
@@ -219,8 +220,8 @@ internal fun TypedKeys(typed: TypedCardAnswer, state: StudyUiState, vm: StudyVie
 }
 
 /**
- * The [button] that goes on with a card, and to its right a round one as tall that switches between turning the
- * card over and typing its answer, for the next cards too. With large text it grows in height alone, so the
+ * The [button] that goes on with a card, and to its right a round one as tall that goes over to typing the answers,
+ * or back to turning the cards over, for the next cards too. Its icon and its name say which of them it leads to. With large text it grows in height alone, so the
  * [button] keeps its words. A card whose answer can't be typed has the first alone.
  */
 @Composable
@@ -229,17 +230,16 @@ internal fun BesideTyping(state: StudyUiState, vm: StudyViewModel, least: Dp, fi
     Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         button((if (fill) Modifier.weight(1f) else Modifier).fillMaxHeight().heightIn(min = least))
         if (state.canType) {
-            val label = stringResource(Res.string.study_type_answers)
+            val label = stringResource(if (state.typing) Res.string.answer_flip else Res.string.study_type_answers)
             Tip(label) {
-                TonalToggleButton(
-                    checked = state.typing,
-                    onCheckedChange = { on ->
-                        if (!on) keyboard?.hide()
-                        vm.setTyping(on)
+                TonalIconButton(
+                    onClick = {
+                        if (state.typing) keyboard?.hide()
+                        vm.setTyping(!state.typing)
                     },
                     modifier = Modifier.width(least).fillMaxHeight(),
                 ) {
-                    Icon(if (state.typing) Icons.Filled.Keyboard else Icons.Outlined.Keyboard, contentDescription = label)
+                    Icon(if (state.typing) Icons.Outlined.Style else Icons.Outlined.Keyboard, contentDescription = label)
                 }
             }
         }

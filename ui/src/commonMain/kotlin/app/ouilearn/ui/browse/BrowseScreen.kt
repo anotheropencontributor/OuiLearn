@@ -48,6 +48,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -91,6 +92,7 @@ import app.ouilearn.ui.components.FamilyChoice
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LargePageWidth
 import app.ouilearn.ui.components.LocalTabBarClearance
+import app.ouilearn.ui.components.LocalTabVisit
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.PLACE_INSET
 import app.ouilearn.ui.components.PageColumn
@@ -235,8 +237,8 @@ fun BrowseScreen(
     val installing = !appContainer().deckReady.value
     ComeInWith(ready = ui != null || installing)
     var typed by rememberSaveable { mutableStateOf("") }
-    // The topics in focus come first, as on their own page, and stay where they are while it is open.
-    var topicsInFront by rememberSaveable { mutableStateOf<List<String>?>(null) }
+    // The topics in focus come first, as on their own page, and stay where they are until Browse is opened again.
+    var topicsInFront by key(LocalTabVisit.current) { rememberSaveable { mutableStateOf<List<String>?>(null) } }
     val hint = stringResource(Res.string.browse_home_search)
     PageColumn(LargePageWidth) {
         PageScaffold(

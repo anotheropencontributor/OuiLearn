@@ -146,9 +146,11 @@ class WordListViewModel(private val data: DataServices, received: String?, draft
 
     fun write(text: String) {
         val pasted = if (ListFile.isTable(text)) ListFile.table(text) as? ListFile.Read else null
-        // Another list than the one that was there, and not a letter more or less.
-        if (pasted != null || text.commonPrefixWith(typed).isEmpty()) columns = pasted?.leftOut ?: 0
-        if (text.isBlank()) turned = false
+        // Another list than the one that was there, and not a letter more or less. Its sides may be the other way round.
+        if (pasted != null || (text.commonPrefixWith(typed).isEmpty() && text.commonSuffixWith(typed).isEmpty())) {
+            columns = pasted?.leftOut ?: 0
+            turned = false
+        }
         typed = (pasted?.text ?: text).take(LONGEST)
         fileProblem = null
     }

@@ -78,6 +78,9 @@ class ReadingListTest {
             saved = runOnIdle { first.registry.performSave() }
         }
         live(Life(saved)) { waitFor("Level: C1") }
+        // Another level of their own, chosen while the list was away, is the one it opens at.
+        runBlocking { app.container.settings.update { it.copy(startLevel = Level.B2) } }
+        live(Life(saved)) { waitFor("Level: B2") }
     }
 
     /** Cards side by side are as tall as each other, and none is too low for what it says, the mark of a read text included. */

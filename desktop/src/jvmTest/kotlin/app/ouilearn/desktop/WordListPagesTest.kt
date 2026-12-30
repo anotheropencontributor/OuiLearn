@@ -162,6 +162,21 @@ class WordListPagesTest {
         }
     }
 
+    /** Swapped sides are those of one list: the next one is read as it stands. */
+    @Test
+    fun anotherListIsntSwappedLikeTheOneBefore() = withApp { app ->
+        runDesktopComposeUiTest(width = 1400, height = 1000) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            openList()
+            paste("zorglub = blurp\nzorglin = blurpy")
+            waitFor("Swap French and English")
+            click("Swap French and English")
+            waitFor("New cards of your own · 2")
+            paste("une valise = suitcase\nla gare = station")
+            waitFor("Cards OuiLearn has · 2")
+        }
+    }
+
     /** Another tab ends the page, since Browse then opens on its own. The list stays as a draft, and the page opened again has it. */
     @Test
     fun aListLeftForAnotherTabIsKept() = withApp { app ->

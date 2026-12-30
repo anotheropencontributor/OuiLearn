@@ -565,6 +565,33 @@ class LearnAndBrowseTest {
         }
     }
 
+    /** The topics stay in place while Browse is open, and one put in focus since comes first the next time. */
+    @Test
+    fun aTopicPutInFocusLeadsTheNextTimeBrowseOpens() = withApp { app ->
+        runDesktopComposeUiTest(width = 1920, height = 1080) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            fun place(topic: String) = onAllNodes(hasText(topic, substring = true) and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot.topLeft
+            click("Browse")
+            waitFor("Health and medicine")
+            waitForIdle()
+            val before = place("Health and medicine")
+            val first = place("Introducing yourself and others")
+            click("Health and medicine", substring = true)
+            click("Focus on this")
+            click("This topic first", substring = true)
+            waitFor("In focus, comes first")
+            click("Back")
+            waitFor("In focus")
+            waitForIdle()
+            assertEquals(before, place("Health and medicine"))
+            click("Today")
+            click("Browse")
+            waitFor("In focus")
+            waitForIdle()
+            assertEquals(first, place("Health and medicine"))
+        }
+    }
+
     /** Without words, a column for My notes alone would be nearly empty. */
     @Test
     fun withoutWordsMyNotesStandsWithTheOtherPlaces() = withApp { app ->

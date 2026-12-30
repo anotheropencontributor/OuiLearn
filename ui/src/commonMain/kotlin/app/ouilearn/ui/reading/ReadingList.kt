@@ -59,6 +59,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -284,7 +285,8 @@ fun ReadingList(onSearch: () -> Unit, onOpen: (String) -> Unit, contentPadding: 
     val positions by container.readingPositions.current.collectAsStateWithLifecycle()
     val read = totals.readingsDone
 
-    var shownLevel by rememberSaveable(ui.level) { mutableStateOf(ui.level.name) }
+    // Under a key, since what was saved comes back whatever its inputs are, as after a new level chosen in Settings.
+    var shownLevel by key(ui.level.name) { rememberSaveable { mutableStateOf(ui.level.name) } }
     // Each choice is kept as one string so it survives rotation and process death.
     var choices by rememberSaveable { mutableStateOf("") }
     val filter = decodeFilter(choices).copy(level = Level.valueOf(shownLevel))

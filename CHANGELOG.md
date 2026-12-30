@@ -71,6 +71,11 @@ Your progress stays as it is.
 - The sections are now in the order **Practice**, **Lessons**, **Reading**, and Learn opens on **Practice** the first time. After that it opens on the section you left it on, also when you've closed the app in between.
 - **Practice** shows its exercises as tiles, with how much you've practised in each, or a few examples until you have. A card above them has the next one to do, and the search is there too, as in the other two sections. In a wide window they stand in groups, with three texts at your level to listen to.
 
+### Browse and search
+
+- **Browse** fits on a phone's screen until words keep slipping. The ways to find something, such as **Topics** and **Grammar**, are tiles, and **Known**, **My notes**, and **History** take less room. On a large window **My notes** is one of the tiles.
+- The list of every word is called **All words** there.
+
 ### Lessons
 
 - At A1, **More verbs in the présent** and **Talk about the weather** come earlier, closer to when their words come up in your cards. Lessons you've done stay done, and routines keep their lessons.

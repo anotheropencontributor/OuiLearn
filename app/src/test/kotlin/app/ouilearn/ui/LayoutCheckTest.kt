@@ -51,7 +51,7 @@ import app.ouilearn.ui.res.action_continue
 import app.ouilearn.ui.res.action_discard
 import app.ouilearn.ui.res.action_done
 import app.ouilearn.ui.res.action_listen
-import app.ouilearn.ui.res.browse_all_words
+import app.ouilearn.ui.res.browse_every_word
 import app.ouilearn.ui.res.browse_find_by
 import app.ouilearn.ui.res.browse_home_search
 import app.ouilearn.ui.res.conj_show_answer
@@ -641,7 +641,7 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         capture("entry")
         scrollCapture("entry", 4)
         backUntil(Res.string.browse_find_by)
-        click(Res.string.browse_all_words)
+        click(Res.string.browse_every_word)
         waitFor(Res.string.search_words)
         // Meanings keep to one line in this list, so the words shown are some with short ones.
         compose.onAllNodes(hasSetTextAction()).onFirst().performTextInput("bientôt")

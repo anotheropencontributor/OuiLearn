@@ -1735,12 +1735,11 @@
     <string name="browse_known">Connus</string>
     <string name="browse_slipping">Souvent oubliés</string>
     <string name="browse_find_by">Chercher par</string>
-    <string name="browse_topics_line">Santé, textos, voyages et %1$d autres</string>
     <string name="browse_notes_line">Vos propres notes et les phrases gardées</string>
     <string name="browse_grammar_line">Imparfait, pronoms, négation</string>
     <string name="browse_situations_line">Quoi dire, du soutenu au familier</string>
-    <string name="browse_level_line">De A1 à C2, les mots courants d’abord</string>
     <string name="browse_all_words">Mots et expressions</string>
+    <string name="browse_every_word">Tous les mots</string>
     <string name="browse_expressions_line">Expressions, constructions et mots de liaison</string>
     <string name="browse_all_words_line">Toutes les cartes, à filtrer et à trier</string>
     <string name="browse_sort_common">Plus courants</string>

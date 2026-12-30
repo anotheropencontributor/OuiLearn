@@ -1710,12 +1710,11 @@
     <string name="browse_known">Known</string>
     <string name="browse_slipping">Still slipping</string>
     <string name="browse_find_by">Find by</string>
-    <string name="browse_topics_line">Health, texting, travel, and %1$d more</string>
     <string name="browse_notes_line">Your notes, and sentences you kept</string>
     <string name="browse_grammar_line">Imparfait, object pronouns, negation</string>
     <string name="browse_situations_line">What to say, from formal to casual</string>
-    <string name="browse_level_line">A1 to C2, most common words first</string>
     <string name="browse_all_words">Words and expressions</string>
+    <string name="browse_every_word">All words</string>
     <string name="browse_expressions_line">Idioms, constructions, and linking words</string>
     <string name="browse_all_words_line">Every card, to filter and sort</string>
     <string name="browse_sort_common">Most common</string>

@@ -139,7 +139,7 @@ class TabsWithPageTest {
         runDesktopComposeUiTest(width = 412, height = 867) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             fun tab(name: String) = (hasText(name) or hasContentDescription(name)) and hasClickAction() and isSelectable()
-            val list = hasText("Words and expressions") and hasClickAction()
+            val list = hasText("All words") and hasClickAction()
             val back = hasContentDescription("Back") and hasClickAction()
             // One thing on each page that keeps its place across: how far it is from there is how far the page is.
             val marks = mapOf(

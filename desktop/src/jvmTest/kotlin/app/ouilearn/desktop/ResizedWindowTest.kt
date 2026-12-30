@@ -124,7 +124,7 @@ class ResizedWindowTest {
         val order = hasContentDescription("Sort order", substring = true)
         resize(780, 345)
         click("Browse")
-        click("Words and expressions")
+        click("All words")
         waitUntil("the order", 30_000) { onAllNodes(order).fetchSemanticsNodes().isNotEmpty() }
         onNode(order).requestFocus()
         waitForIdle()

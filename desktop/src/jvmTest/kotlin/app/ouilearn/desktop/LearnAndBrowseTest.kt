@@ -24,7 +24,6 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
-import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasClickAction
@@ -50,6 +49,8 @@ import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import app.ouilearn.core.srs.Rating
+import app.ouilearn.data.LookedUp
+import app.ouilearn.data.LookedUpKind
 import app.ouilearn.data.ReadingPosition
 import app.ouilearn.data.db.Flag
 import app.ouilearn.ui.components.BarSearch
@@ -212,7 +213,7 @@ class LearnAndBrowseTest {
         runDesktopComposeUiTest(width = 412, height = 915) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             click("Browse")
-            click("Words and expressions")
+            click("All words")
             val row = hasClickAction() and hasAnyAncestor(hasScrollToIndexAction())
             // Four rows are only there once the words are, and not in the row of filters.
             waitUntil(timeoutMillis = 30_000) { onAllNodes(row).fetchSemanticsNodes().size > 4 }
@@ -253,7 +254,7 @@ class LearnAndBrowseTest {
         runDesktopComposeUiTest(width = 412, height = 915) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             click("Browse")
-            click("Words and expressions")
+            click("All words")
             val row = hasClickAction() and hasAnyAncestor(hasScrollToIndexAction())
             // Those built ahead below the page have no place yet.
             fun rows() = onAllNodes(row).fetchSemanticsNodes().filter { it.boundsInRoot.height > 0 }.map { it.config.getOrNull(SemanticsProperties.Text)?.joinToString() to it.boundsInRoot.top }
@@ -291,7 +292,7 @@ class LearnAndBrowseTest {
         runDesktopComposeUiTest(width = 412, height = 915) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             click("Browse")
-            click("Words and expressions")
+            click("All words")
             val row = hasClickAction() and hasAnyAncestor(hasScrollToIndexAction())
             fun rows() = onAllNodes(row).fetchSemanticsNodes().map { it.config.getOrNull(SemanticsProperties.Text)?.joinToString() to it.boundsInRoot.top }
             waitUntil("the list", 30_000) { rows().size > 4 }
@@ -350,7 +351,7 @@ class LearnAndBrowseTest {
                     for (name in names) switch(name, "$where, animations $animations")
                     mainClock.autoAdvance = true
                 }
-                click("Words and expressions")
+                click("All words")
                 everyWay("the whole list")
                 onAllNodes(hasScrollToIndexAction()).onLast().performScrollToIndex(300)
                 waitForIdle()
@@ -372,7 +373,7 @@ class LearnAndBrowseTest {
         runDesktopComposeUiTest(width = 412, height = 915) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             click("Browse")
-            click("Words and expressions")
+            click("All words")
             val order = hasContentDescription("Sort order", substring = true)
             waitUntil(timeoutMillis = 30_000) { onAllNodes(order).fetchSemanticsNodes().isNotEmpty() }
             search("erions")
@@ -438,7 +439,7 @@ class LearnAndBrowseTest {
                 fun inList() = onAllNodes(hasText("Search French or English")).fetchSemanticsNodes().isNotEmpty()
                 for (tab in listOf("Learn", "Today", "Settings")) {
                     click("Browse")
-                    click("Words and expressions", substring = true)
+                    click("All words", substring = true)
                     waitUntil(timeoutMillis = 30_000) { inList() }
                     click(tab)
                     waitUntil(timeoutMillis = 30_000) { !inList() }
@@ -446,7 +447,7 @@ class LearnAndBrowseTest {
                     waitFor("Find by")
                     assertTrue(!inList(), "the list is open again after $tab")
                 }
-                click("Words and expressions", substring = true)
+                click("All words", substring = true)
                 waitUntil(timeoutMillis = 30_000) { inList() }
                 click("Add a card")
                 waitFor("Save")
@@ -459,9 +460,9 @@ class LearnAndBrowseTest {
     /** Another tab ends the visit, and the next one starts at the top. A page opened from Browse is the same visit. */
     @Test
     fun browseStartsAtItsTopAfterAnotherTab() = withApp { app ->
-        // A phone, a tablet, a laptop, and a window with the topics on the page.
-        for (width in listOf(412, 900, 1280, 1920)) {
-            runDesktopComposeUiTest(width = width, height = 480) {
+        // A phone, a tablet, and a laptop, each too low for the whole page, and a window with the topics on it.
+        for ((width, height) in listOf(412 to 340, 900 to 340, 1280 to 340, 1920 to 600)) {
+            runDesktopComposeUiTest(width = width, height = height) {
                 setContent { Screens(app, launch = null, onLaunchHandled = {}) }
                 click("Browse")
                 for (tab in listOf("Learn", "Settings", "Today")) {
@@ -497,7 +498,7 @@ class LearnAndBrowseTest {
             }
             click("Learn")
             click("Browse")
-            click("Words and expressions", substring = true)
+            click("All words", substring = true)
             waitForIdle()
             val saved = runOnIdle { registry.performSave() }
             shown = false
@@ -573,8 +574,8 @@ class LearnAndBrowseTest {
             waitFor("Find by")
             waitForIdle()
             fun box(name: String) = onAllNodes(hasText(name) and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot
-            assertEquals(box("Grammar").top, box("My notes").top)
-            assertEquals(box("Grammar").height, box("My notes").height)
+            assertEquals(box("Level").top, box("My notes").top)
+            assertEquals(box("Level").height, box("My notes").height)
             click("My notes")
             waitFor("Back")
         }
@@ -593,9 +594,8 @@ class LearnAndBrowseTest {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             fun width(text: String) = onAllNodes(hasText(text) and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot.width
             click("Browse")
-            waitFor("Learning")
-            assertEquals(width("My notes"), width("Learning"))
-            onNode(hasText("Learning") and hasClickAction()).assertTextContains("1 word")
+            waitFor("Learning (1 word)")
+            assertEquals(width("My notes"), width("Learning (1 word)"))
             runBlocking {
                 val settings = app.container.settings.current()
                 app.container.study.setFlag(known, Flag.Mastered, settings)
@@ -612,6 +612,30 @@ class LearnAndBrowseTest {
             waitFor("Open one to see its words")
             onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Arts and culture"))
             assertEquals(edge, tile("Arts and culture").right, 1f)
+        }
+    }
+
+    /** On an ordinary phone everything on Browse shows at once, down to the last tile, and nothing lies behind the tabs. */
+    @Test
+    fun browseFitsAPhone() = withApp { app ->
+        runBlocking {
+            val settings = app.container.settings.current()
+            app.container.study.setFlag(app.container.study.buildQueue(settings).first().entryId, Flag.Mastered, settings)
+            app.container.lookUps.record(LookedUp(LookedUpKind.Card, "lx-chien-noun")).join()
+        }
+        runDesktopComposeUiTest(width = 360, height = 740) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Browse")
+            waitFor("Known (1 word)")
+            waitForIdle()
+            fun box(text: String) = onNode((hasText(text) or hasContentDescription(text)) and hasClickAction()).fetchSemanticsNode().boundsInRoot
+            assertEquals(box("My notes").top, box("History").top)
+            val tiles = listOf("Topics", "Expressions", "Grammar", "Situations", "Level", "All words").map(::box)
+            assertEquals(listOf(2, 2, 2), tiles.groupBy { it.top }.map { it.value.size })
+            assertEquals(1, tiles.map { it.size }.distinct().size, "the tiles are $tiles")
+            val tabs = onNode(hasContentDescription("Browse") and isSelectable()).fetchSemanticsNode().boundsInRoot
+            assertTrue(tiles.last().bottom < tabs.top, "the last tile ends at ${tiles.last().bottom}, and the tabs start at ${tabs.top}")
+            assertEquals(0f, onNode(browsePage).fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].maxValue(), "the page scrolls")
         }
     }
 

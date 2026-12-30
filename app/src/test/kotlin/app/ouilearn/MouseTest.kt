@@ -202,7 +202,7 @@ class MouseTest {
 
     private fun words() {
         tap(hasText("Browse") or hasContentDescription("Browse"))
-        tap(hasText("Words and expressions"))
+        tap(hasText("All words"))
         waitFor(row)
     }
 

@@ -82,7 +82,7 @@ class WholeWordsTest {
     @Test
     fun aWordBesideItsLabels() = withLargeText(330, 2f) {
         click("Parcourir")
-        click("Mots et expressions")
+        click("Tous les mots")
         waitUntil(timeoutMillis = 30_000) { onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty() }
         onAllNodes(hasSetTextAction()).onFirst().performTextReplacement("mec")
         assertWholeWords("mec", "guy")

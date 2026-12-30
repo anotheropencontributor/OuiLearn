@@ -191,7 +191,7 @@ final class ScreensTests: XCTestCase {
 
         // Browse is the last tab, and its word list a page of its own. A scroll that starts on a word
         // moves the list and leaves the word's menu shut.
-        _ = tap(labelStartingWith: "Words and expressions")
+        _ = tap(labelStartingWith: "All words")
         waitWhileLoading()
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
             .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3)))
@@ -239,7 +239,7 @@ final class ScreensTests: XCTestCase {
         // From a page that Browse, the last tab, has opened.
         tabs.element(boundBy: tabs.count - 1).tap()
         sleep(2)
-        XCTAssertTrue(tap(labelStartingWith: "Words and expressions"), "Browse opens its word list")
+        XCTAssertTrue(tap(labelStartingWith: "All words"), "Browse opens its word list")
         waitWhileLoading()
 
         // With a keyboard: ⌘4 goes to Progress from wherever the app is, and ⌘/ lists the shortcuts.

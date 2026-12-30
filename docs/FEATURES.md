@@ -456,7 +456,7 @@ Code: `ui/components/Links.kt`.
 
 Code: `ui/browse`, `core/text/BrowseSearch.kt`.
 
-The tab's first page (`BrowseScreen`) has the way into the search, four counts of the learner's words, My notes, the [History](#history) of looked-up words once there are any, the words that keep slipping, and the ways to look something up: topics, expressions, grammar, situations, level, and all words and expressions. On a large window, a learner without words yet has those ways and My notes as tiles, in one row or two full ones (`FindByTiles`).
+The tab's first page (`BrowseScreen`) has the way into the search, four counts of the learner's words, My notes, the [History](#history) of looked-up words once there are any, the words that keep slipping, and the ways to look something up: topics, expressions, grammar, situations, level, and all words. Those ways are six tiles, set like the ones of Practice (`FindBy`, `SquareTiles`). My notes and the History are low tiles beside each other (`Ways`), and so is the count of a learner with only one kind of words. On an ordinary phone the whole page shows without scrolling until words keep slipping. On a large window, which shows the topics themselves, My notes is the sixth tile.
 
 - The counts come from `StatsRepository.wordCounts`, one query. Each opens the word list on the filter in `WordGroup`, and `BrowseSortTest` checks that the list holds as many words as the count.
 - **Still slipping** shows the first of Progress's hardest words: six as buttons on a phone, or eight with their meanings on a wide page.
@@ -803,7 +803,7 @@ Code: `ui/components/WideLayout.kt`, `ui/Tabs.kt`, `ui/components/Overview.kt`, 
 | 840 dp | A list and the page opened from it stand side by side, Settings shows its folders beside the open one, and Today, Progress, setup, and a trainer's first page have two columns |
 | 900 dp of page | Today has the routine as a third card at the top (`THREE_CARDS`) |
 | 940 dp of page | A page that is read has its overview in a panel beside it (`OverviewPageWidth`) |
-| 1160 dp, and 480 dp high | Browse shows the topics themselves as tiles, in place of the row that leads to them |
+| 1160 dp, and 480 dp high | Browse shows the topics themselves as tiles, in place of the tile that leads to them |
 | 1200 dp | The rail becomes the sidebar (`SIDEBAR_SCREEN_DP`) |
 | 1280 dp | Progress has three columns |
 | 1400 dp | Conjugation shows all its tenses, the phrase trainers eight phrases, and **Le or la?** four columns of endings |

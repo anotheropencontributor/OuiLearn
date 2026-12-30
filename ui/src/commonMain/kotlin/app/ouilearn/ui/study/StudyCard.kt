@@ -166,6 +166,7 @@ import app.ouilearn.ui.components.formatInterval
 import app.ouilearn.ui.components.isNextKey
 import app.ouilearn.ui.components.isPlainPress
 import app.ouilearn.ui.components.keepingWhole
+import app.ouilearn.ui.components.keepsTyped
 import app.ouilearn.ui.components.keyboardFillsHalf
 import app.ouilearn.ui.components.pageFoot
 import app.ouilearn.ui.components.panelOutline
@@ -657,6 +658,7 @@ private fun NoteButton(note: String?, entryId: String, onSave: (String) -> Unit)
         androidx.compose.material3.AlertDialog(
             modifier = Modifier.arrowsMove(),
             onDismissRequest = { open = false },
+            properties = keepsTyped(draft != note.orEmpty()),
             title = { Text(stringResource(Res.string.section_my_note)) },
             text = {
                 OutlinedTextField(

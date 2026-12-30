@@ -147,6 +147,21 @@ class WindowsTest {
         }
     }
 
+    /** A note on a card is a dialog, and what is typed there is saved nowhere else. */
+    @Test
+    fun aClickOutsideKeepsANoteThatIsTyped() = app { _ ->
+        click("Study")
+        click("Show answer")
+        click("Add a note")
+        waitFor { isOpen() }
+        type("Comme dans la chanson")
+        clickOutside()
+        assertTrue(isOpen())
+        type("")
+        clickOutside()
+        waitFor { !isOpen() }
+    }
+
     private fun goals(app: DesktopApp) = runBlocking { app.container.settings.current() }.routine.goals.size
 
     private fun app(test: DesktopComposeUiTest.(DesktopApp) -> Unit) = withDesktopApp { app ->

@@ -71,10 +71,13 @@ class WordList private constructor(
             val table = raw.any { it.trim().contains('\t') }
             val commas = commasSeparate(raw)
             val numbered = areNumbered(raw)
+            fun isHeading(line: String) = line.trimEnd().endsWith(':')
+            // In a list where every line ends in a colon, the English is still to be written.
+            val headed = raw.any { line -> line.any { it.isLetterOrDigit() } && !isHeading(line) }
             for ((i, line) in raw.withIndex()) {
                 if (line.none { it.isLetterOrDigit() }) continue
                 val cells = cells(if (table) line else line.trim(), commas, numbered)
-                val first = cells[0]
+                val first = if (cells.size == 1) cells[0].removeSuffix(":").trimEnd() else cells[0]
                 val rest = cells.drop(1).filter { it.isNotEmpty() }
                 // « un verbe = verb »
                 val kind = rest.size == 1 && rest[0].lowercase() in KINDS
@@ -84,8 +87,8 @@ class WordList private constructor(
                     englishFirst = heading(first, others[0])
                     if (englishFirst != null) continue
                 }
-                // « Here are this week’s words: » stands over them.
-                if (others.isEmpty() && mark == null && size > 1 && line.trimEnd().endsWith(':')) continue
+                // « Here are this week’s words: » stands over them, first or after an empty line. Between two words it is one without its English.
+                if (others.isEmpty() && mark == null && headed && isHeading(line) && (lines.isEmpty() || raw[i - 1].isBlank())) continue
                 val long = listOfNotNull(first, others.firstOrNull())
                 when {
                     first.none { it.isLetterOrDigit() } -> errors += PastedError(i + 1, plainLine(line).take(SHOWN), ListProblem.NoFrench)

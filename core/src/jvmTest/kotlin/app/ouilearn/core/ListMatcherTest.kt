@@ -223,6 +223,9 @@ class ListMatcherTest {
     fun theLineThatIntroducesAListIsNoWord() {
         assertEquals(listOf("une valise", "le guichet"), WordList.read("Hi everyone, here are this week’s words:\nune valise = suitcase\n\nThe station:\nle guichet = ticket office").lines.map { it.first })
         assertEquals(1, WordList.read("bonjour:").lines.size)
+        // Words whose English is still to be written are no headings.
+        assertEquals(listOf("la valise", "le guichet"), WordList.read("la valise :\nle guichet :").lines.map { it.first })
+        assertEquals(listOf("une valise", "le quai", "le guichet"), WordList.read("une valise: suitcase\nle quai:\nle guichet: ticket office").lines.map { it.first })
         assertEquals("hello", WordList.read("bonjour: hello\nsalut: hi").lines.first().second)
     }
 }

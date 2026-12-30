@@ -75,9 +75,21 @@ class DirectionSessionTest {
         assertEquals(setOf("w1", "w3"), reviews(session(Direction.Recognition)))
         for (way in listOf(Direction.Production, Direction.Recognition)) {
             assertTrue(session(way).all { it.direction == way })
-            assertEquals(session(way).size, repo.sessionSize(both, way, noon))
+            assertEquals(session(way).size, repo.sessionSize(both, way, now = noon))
         }
-        assertEquals(0, repo.sessionSize(toEnglish, Direction.Production, noon))
+        assertEquals(0, repo.sessionSize(toEnglish, Direction.Production, now = noon))
+    }
+
+    @Test
+    fun reviewsOrNewCardsAloneStaySo() = runBlocking {
+        started("w1", Direction.Recognition)
+        started("w2", Direction.Production)
+        started("w3", Direction.Recognition, last = noon - 2 * day, due = noon + 9 * day)
+        for ((mode, new) in listOf(StudyMode.ReviewsOnly to false, StudyMode.NewOnly to true)) for (way in listOf(Direction.Recognition, Direction.Production)) {
+            val cards = session(way, mode = mode)
+            assertTrue("$mode, $way: $cards", cards.isNotEmpty() && cards.all { it.direction == way && (it.state == CardState.New) == new })
+            assertEquals(cards.size, repo.sessionSize(both, way, mode, noon))
+        }
     }
 
     /** The other cards are neither moved nor used up: only the word answered waits, as after any answer. */

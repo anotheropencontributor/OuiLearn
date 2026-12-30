@@ -286,10 +286,17 @@ private fun StudyPage(
         topBar = { Column {
             val left = pluralStringResource(Res.plurals.cards_left, state.remaining, grouped(state.remaining))
             // With the switch below the bar, the mode is already on screen, and a free practice's cards say so themselves.
-            val prefix = if (state.practice) (if (slim) null else stringResource(Res.string.study_mode_practice)) else if (vm.direction != null) stringResource(vm.direction.label) else if (switchShown && !slim) null else when (mode) {
+            val kind = when (mode) {
                 app.ouilearn.data.StudyMode.ReviewsOnly -> stringResource(Res.string.study_mode_reviews)
                 app.ouilearn.data.StudyMode.NewOnly -> stringResource(Res.string.study_mode_new)
                 app.ouilearn.data.StudyMode.All -> null
+            }
+            val prefix = when {
+                state.practice -> if (slim) null else stringResource(Res.string.study_mode_practice)
+                // The switch is away meanwhile, so the title says both.
+                vm.direction != null -> listOfNotNull(stringResource(vm.direction.label), kind).joinToString(" · ")
+                switchShown && !slim -> null
+                else -> kind
             }
             val page = stringResource(Res.string.shortcut_study)
             val titleWith: (Boolean) -> String = { whole ->
@@ -466,7 +473,7 @@ private fun StudyPage(
                 // What the end of the day's cards offers: the rest of them in another session, or a few past
                 // the day's limits. Topic sessions and chosen words end as they are.
                 val plain = vm.ofTheDay
-                val onward = if (vm.direction != null && today != null && (counted != null || state.practice)) onwardFromDirection(today, state.settings.dailyGoal) else if (plain && today != null && counted != null) onwardFrom(mode, today, state.noMore, state.batch, state.settings.dailyGoal, waiting = !state.finished) else Onward()
+                val onward = if (vm.direction != null && today != null && (counted != null || state.practice)) onwardFromDirection(today, state.settings.dailyGoal, mode) else if (plain && today != null && counted != null) onwardFrom(mode, today, state.noMore, state.batch, state.settings.dailyGoal, waiting = !state.finished) else Onward()
                 val onMore: () -> Unit = {
                     val elsewhere = onward.extraIn
                     if (elsewhere != null) onStudyMode(elsewhere, true) else vm.more()
@@ -484,7 +491,7 @@ private fun StudyPage(
                         Finished(
                             state.reviewed,
                             state.cardsDone,
-                            mode,
+                            if (vm.practisesDirection) StudyMode.All else mode,
                             state.practice,
                             dayQueue = plain,
                             celebrations = state.settings.celebrations && state.celebration == null && first,

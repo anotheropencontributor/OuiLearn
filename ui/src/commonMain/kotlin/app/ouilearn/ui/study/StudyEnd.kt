@@ -245,8 +245,14 @@ internal fun onwardFrom(mode: StudyMode, today: TodayProgress, noMore: Boolean, 
 /**
  * What follows a session in one direction, or practice of one, in a session of everything: the day's other cards,
  * or once those are done, some past the day's limits. After a break the first are as many as the daily goal at a time.
+ * A session of reviews or of new cards alone leads to the others of those first, and then on as it does in both directions.
  */
-internal fun onwardFromDirection(today: TodayProgress, dailyGoal: Int): Onward {
+internal fun onwardFromDirection(today: TodayProgress, dailyGoal: Int, mode: StudyMode = StudyMode.All): Onward {
+    if (mode != StudyMode.All) {
+        val same = if (mode == StudyMode.ReviewsOnly) today.dueReady else today.newAlone
+        if (same > 0) return Onward(batch = Batch(same, left = same), extraIn = mode)
+        return onwardFrom(mode, today, noMore = false, dailyGoal = dailyGoal).let { if (it.batch == null && it.extra.none) it else it.copy(extraIn = it.extraIn ?: mode) }
+    }
     val ready = today.dueReady + today.newAvailable
     if (ready <= 0) return today.more().let { if (it.none) Onward() else Onward(extra = it, extraIn = StudyMode.All, spread = today.back?.spread != null) }
     val back = today.back.inBatches

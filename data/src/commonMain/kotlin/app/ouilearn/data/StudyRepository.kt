@@ -190,11 +190,12 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         return SessionBuilder(db, settings, scheduler(settings), topic, mode, now, extra, due, only).build()
     }
 
-    /** How many cards the day's session shows at first when it asks [only] one direction, or all those studied for null. */
-    suspend fun sessionSize(settings: Settings, only: Direction?, now: Long = nowMillis()): Int {
+    /** How many cards the day's [mode] session shows at first when it asks [only] one direction, or all those studied for null. */
+    suspend fun sessionSize(settings: Settings, only: Direction?, mode: StudyMode = StudyMode.All, now: Long = nowMillis()): Int {
         if (only != null && only !in settings.studyDirections) return 0
-        val session = buildSession(settings, now = now, only = only)
-        return if (session.inBatches) minOf(session.cards.size, settings.dailyGoal) else session.cards.size
+        val session = buildSession(settings, mode = mode, now = now, only = only)
+        // Reviews or new cards alone aren't offered in batches.
+        return if (session.inBatches && mode == StudyMode.All) minOf(session.cards.size, settings.dailyGoal) else session.cards.size
     }
 
     /**

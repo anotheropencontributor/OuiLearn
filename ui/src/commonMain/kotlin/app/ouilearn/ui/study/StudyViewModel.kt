@@ -124,7 +124,7 @@ data class StudyUiState(
     val asksTyping get() = typing && canType
 }
 
-/** What the Card direction menu offers: the size of the day's session in each direction, null being all of them, and how many words there are to practise. */
+/** What the Card direction menu offers: the size of the session in each direction, null being all of them, of the reviews or new cards alone if it holds only those, and how many words there are to practise. */
 data class DirectionCounts(val cards: Map<Direction?, Int>, val practice: Int)
 
 data class Celebration(val streak: Int, val record: Boolean)
@@ -341,13 +341,13 @@ class StudyViewModel(
         }
     }
 
-    /** Counts the day's cards in each direction, and the words to practise in the one [practiceDirection] names. */
+    /** Counts the day's cards in each direction, or its reviews or new cards in a session of those, and the words to practise in the one [practiceDirection] names. */
     fun countDirections() {
         directionsJob?.cancel()
         directionsJob = viewModelScope.launch {
             repo.settle()
             val settings = settingsRepo.current()
-            val cards = listOf(null, Direction.Recognition, Direction.Production).associateWith { repo.sessionSize(settings, it) }
+            val cards = listOf(null, Direction.Recognition, Direction.Production).associateWith { repo.sessionSize(settings, it, mode) }
             _directions.value = DirectionCounts(cards, repo.practiceDirection(settings, practiceDirection(settings)).size)
         }
     }

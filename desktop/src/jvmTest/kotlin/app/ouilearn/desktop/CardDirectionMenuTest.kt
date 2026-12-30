@@ -81,6 +81,24 @@ class CardDirectionMenuTest {
         onNode(way("Both directions")).assertIsEnabled()
     }
 
+    /** Reviews alone, chosen in the menu of the bar, stay so in one direction, after practice, and back in both. */
+    @Test
+    fun reviewsAloneStayReviewsAlone() = study(newPerDay = 5) {
+        onNode(hasContentDescription("More options") and hasClickAction()).performSemanticsAction(SemanticsActions.OnClick)
+        val reviews = way("To review · 7")
+        waitUntil("the session's kinds", 30_000) { onAllNodes(reviews).fetchSemanticsNodes().isNotEmpty() }
+        choose(reviews)
+        open()
+        onNode(way("Both directions · 7")).assertIsSelected()
+        choose(way("English → French · 3"))
+        open()
+        choose(practise)
+        waitFor("Free practice: this won’t change your reviews")
+        open()
+        choose(way("Both directions · 7"))
+        assertEquals(1, onAllNodes(hasContentDescription("Reviews · 7 left")).fetchSemanticsNodes().size)
+    }
+
     /** With one direction set, the other has no cards of the day and is there to practise. */
     @Test
     fun aDirectionThatIsOffCanBePractised() = study(StudyDirections.FrenchToEnglish) {
@@ -125,8 +143,8 @@ class CardDirectionMenuTest {
 
     private fun DesktopComposeUiTest.waitFor(text: String) = waitUntil(text, 30_000) { onAllNodes(hasText(text)).fetchSemanticsNodes().isNotEmpty() }
 
-    private fun study(directions: StudyDirections = StudyDirections.Both, width: Int = 360, height: Int = 740, font: Float = 1f, test: DesktopComposeUiTest.(DesktopApp) -> Unit) =
-        withDesktopApp({ pastSetup(it).copy(directions = directions, newPerDay = 0) }, english = EnglishChoice.UK) { app ->
+    private fun study(directions: StudyDirections = StudyDirections.Both, width: Int = 360, height: Int = 740, font: Float = 1f, newPerDay: Int = 0, test: DesktopComposeUiTest.(DesktopApp) -> Unit) =
+        withDesktopApp({ pastSetup(it).copy(directions = directions, newPerDay = newPerDay) }, english = EnglishChoice.UK) { app ->
             seed(app)
             runDesktopComposeUiTest(width = width, height = height) {
                 setContent { CompositionLocalProvider(LocalDensity provides Density(1f, fontScale = font)) { Screens(app, launch = Launch.Study, onLaunchHandled = {}) } }

@@ -81,6 +81,13 @@ Your progress stays as it is.
 - The topic leads to the common mistake on « en », « au », and « à », which has three more questions, and to its lessons.
 - A nationality comes at the level of its country, so « néerlandais » and « vietnamien » come earlier.
 
+### Places
+
+- **Places in France and Québec** is a new topic, with 74 cities, regions, islands, rivers, mountains, and landmarks, half in France and half in Québec. The cards teach the article, if there is one, and « à », « en », « dans », or « sur »: « au Havre », « en Bretagne », « dans les Laurentides », « sur la Côte-Nord ».
+- The cards give the word for the people too, such as « malouin » for Saint-Malo and « trifluvien » for Trois-Rivières.
+- You learn these cards only if you put the topic in focus or practise it.
+- In a text, a tap on « Paris » or « la Manche » opens the place, and one on « des paris » or « une manche » the ordinary word.
+
 ### Conjugation
 
 - From B1, the verb written out on the first page is an irregular one near your level, such as « résoudre » or « craindre ». It used to be a common one, such as « devoir », until you had verbs among your cards. It comes from your own cards once you've started seven such verbs.

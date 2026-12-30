@@ -435,11 +435,32 @@ Built from `tools/topics/data.py`. Each topic has two lists:
 - `words` names entries that already exist in `core.json` or `frequency.json`, by term (add `:nom`, `:verbe`, `:adjectif` to pick a part of speech) or by ID with a `#` prefix. A `#tp-…` ID can point at an entry that another topic defines, so a card shared by two topics is written once.
 - `entries` are new cards that exist only in the topics deck.
 
-`tools/topics/words.tsv` lists more cards of the other decks for a topic, one to a line (topic, ID, term). They come after the topic's own, and `build_topics.py` refuses a line whose ID has no card, is unlisted, or is in the topic already. A word belongs in a topic when someone learning that theme would expect it there. Rare words stay out, so few of them are C1 and almost none C2. The topic `countries` takes its countries and nationalities from `tools/countries.tsv`.
+`tools/topics/words.tsv` lists more cards of the other decks for a topic, one to a line (topic, ID, term). They come after the topic's own, and `build_topics.py` refuses a line whose ID has no card, is unlisted, or is in the topic already. A word belongs in a topic when someone learning that theme would expect it there. Rare words stay out, so few of them are C1 and almost none C2. The topic `countries` takes its countries and nationalities from `tools/countries.tsv`, and `places` has the cards of `tools/topics/places.tsv`.
 
 The script refuses to add a card whose term already exists elsewhere, and one that repeats a hand-written expression from `core.json` written slightly differently (« en avoir marre » next to « en avoir marre (de) », « bon appétit » next to « bon appétit ! »), so nothing is learned twice. List the core entry by its id instead.
 
 Cards from the topics deck are only studied when their topic is focused, or in a session started from that topic.
+
+#### Places in France and Québec
+
+`tools/topics/places.tsv` has a row for each place, 37 in France and 37 in Québec. A place is there because its name teaches some French: an article (*la Seine*, *les Laurentides*), a preposition (*en Bretagne*, *au Havre*, *dans Charlevoix*, *sur la Côte-Nord*), or a word for its people that can't be guessed (*trifluvien*, *malouin*). Being famous isn't enough. A few large cities are A1 or A2, and most of the rest are B1 or B2. Keep the two halves the same size.
+
+| Column | What goes in it |
+|---|---|
+| `region`, `kind` | `fr` or `qc`, then city, region, island, river, mountain, or landmark. They aren't on the card |
+| `id`, `term`, `level` | The ID without its `tp-`, and the name without its article, unless the article is part of it (*Le Havre*) |
+| `gender` | `m`, `f`, `mpl`, or `fpl`. Empty for a name French uses with no article, such as a town |
+| `where`, `from` | How French says *in* and *from* it: *au Havre*, *du Havre*. The build makes the examples and the first note from them |
+| `also` | Other ways to say either that are right as well, separated by `; `. They aren't on the card |
+| `english` | Its names in English, separated by `; `, with *the* where a sentence needs it |
+| `note` | The word for its people, and what is worth knowing about the name |
+| `example`, `example_english` | Only for a river, a mountain, or a landmark, which nobody lives in |
+
+The examples of a place are those of a country, *Mon cousin vient de la Gaspésie* and *Ma cousine habite en Gaspésie*, and say nothing about it. Write the same way of a place of the First Nations or the Inuit, with the name its people use (*wendat*).
+
+The gender of a town varies in French (*Montréal est beau*, *Montréal est belle*), so its card has none and shows the name alone. A name and a common noun spelled alike are two words, *la Manche* and *une manche*: a tap goes by the capital. *Le Havre* is found in *au Havre* too.
+
+Prepositions follow the Office québécois de la langue française for Québec. Its pages, Usito, and Wiktionnaire give the words for the people. The city of Québec has no card of its own, because the country card `quebec` has both.
 
 #### Slang and texting
 

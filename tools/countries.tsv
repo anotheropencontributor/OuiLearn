@@ -1,0 +1,215 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Written for OuiLearn and licensed CC BY-SA 4.0, like the decks it goes into (docs/LICENSING.md).
+
+# The countries, the continents, and their nationalities, read by build_countries.py. docs/CONTENT.md
+# says who is in the table and how the levels are set. Where a second meaning or name follows, ";" stands
+# between them, and "the" stays in English where a sentence needs it. other_names are other titles of the
+# same country, each with its gender. A nationality whose id starts with lx- is a card of the frequency
+# deck, so its English is blank here.
+# level	id	country	gender	preposition	english	other_names	note	nationality	nationality_id	nationality_english
+A1	allemagne	Allemagne	f	en	Germany			allemand	lx-allemand-adj	
+A1	angleterre	Angleterre	f	en	England			anglais	lx-anglais-noun	
+A1	belgique	Belgique	f	en	Belgium			belge	lx-belge-adj	
+A1	canada	Canada	m	au	Canada			canadien	lx-canadien-adj	
+A1	espagne	Espagne	f	en	Spain			espagnol	lx-espagnol-noun	
+A1	etats-unis	États-Unis	mpl	aux	the United States			américain	lx-americain-adj	
+A1	europe	Europe	f	en	Europe			européen	lx-europeen-adj	
+A1	france	France	f	en	France			français	lx-francais-adj	
+A1	italie	Italie	f	en	Italy			italien	lx-italien-adj	
+A1	quebec	Québec	m	au	Quebec		« À Québec », with no article, is in or to the city.	québécois	lx-quebecois-adj	
+A1	suisse-pays	Suisse	f	en	Switzerland			suisse	lx-suisse-adj	
+A2	afrique	Afrique	f	en	Africa			africain	lx-africain-adj	
+A2	algerie	Algérie	f	en	Algeria			algérien	lx-algerien-adj	
+A2	amerique	Amérique	f	en	America		Means the whole continent. « L'Amérique du Nord » is North America and « l'Amérique du Sud » is South America. For the country, les États-Unis is more usual.	américain	lx-americain-adj	
+A2	andorre	Andorre	f	en	Andorra			andorran	andorran	Andorran
+A2	asie	Asie	f	en	Asia			asiatique	lx-asiatique-adj	
+A2	australie	Australie	f	en	Australia			australien	lx-australien-adj	
+A2	bangladesh	Bangladesh	m	au	Bangladesh			bangladais	bangladais	Bangladeshi
+A2	benin	Bénin	m	au	Benin			béninois	beninois	Beninese
+A2	bresil	Brésil	m	au	Brazil			brésilien	lx-bresilien-adj	
+A2	burkina-faso	Burkina Faso	m	au	Burkina Faso	Burkina:m	« Burkinabè » is common too, and stays the same for a woman.	burkinabé	burkinabe	Burkinabé
+A2	cameroun	Cameroun	m	au	Cameroon			camerounais	camerounais	Cameroonian
+A2	chine	Chine	f	en	China			chinois	lx-chinois-adj	
+A2	cote-d-ivoire	Côte d'Ivoire	f	en	Côte d'Ivoire; Ivory Coast			ivoirien	ivoirien	Ivorian, from Côte d'Ivoire
+A2	ecosse	Écosse	f	en	Scotland			écossais	lx-ecossais-adj	
+A2	egypte	Égypte	f	en	Egypt			égyptien	lx-egyptien-adj	
+A2	ethiopie	Éthiopie	f	en	Ethiopia			éthiopien	lx-ethiopien-adj	
+A2	grece	Grèce	f	en	Greece			grec	lx-grec-adj	
+A2	haiti	Haïti	m	en	Haiti		« À Haïti » is said too.	haïtien	lx-haitien-adj	
+A2	inde	Inde	f	en	India			indien	lx-indien-adj	
+A2	indonesie	Indonésie	f	en	Indonesia			indonésien	lx-indonesien-adj	
+A2	iran	Iran	m	en	Iran			iranien	lx-iranien-adj	
+A2	irlande	Irlande	f	en	Ireland			irlandais	lx-irlandais-adj	
+A2	japon	Japon	m	au	Japan			japonais	lx-japonais-adj	
+A2	luxembourg	Luxembourg	m	au	Luxembourg			luxembourgeois	luxembourgeois	Luxembourgish, from Luxembourg;(le luxembourgeois) Luxembourgish (language)
+A2	madagascar	Madagascar	f	à	Madagascar			malgache	malgache	Malagasy
+A2	maroc	Maroc	m	au	Morocco			marocain	lx-marocain-adj	
+A2	mexique	Mexique	m	au	Mexico		The city is Mexico in French: « à Mexico ».	mexicain	lx-mexicain-adj	
+A2	monaco	Monaco	m	à	Monaco			monégasque	monegasque	Monégasque
+A2	nigeria	Nigeria	m	au	Nigeria		« Nigérien » goes with le Niger. Also spelt « Nigéria ».	nigérian	lx-nigerian-adj	
+A2	nouvelle-zelande	Nouvelle-Zélande	f	en	New Zealand			néo-zélandais	neo-zelandais	from New Zealand, New Zealand
+A2	pakistan	Pakistan	m	au	Pakistan			pakistanais	lx-pakistanais-adj	
+A2	pays-bas	Pays-Bas	mpl	aux	the Netherlands		Many people say « la Hollande » and « hollandais ».	néerlandais	lx-neerlandais-adj	
+A2	philippines	Philippines	fpl	aux	the Philippines			philippin	lx-philippin-adj	
+A2	pologne	Pologne	f	en	Poland			polonais	lx-polonais-adj	
+A2	portugal	Portugal	m	au	Portugal			portugais	lx-portugais-noun	
+A2	republique-democratique-du-congo	République démocratique du Congo	f	en	the Democratic Republic of the Congo	RDC:f	Often shortened to « la RDC ».	congolais	congolais	Congolese
+A2	republique-tcheque	République tchèque	f	en	Czechia; the Czech Republic	Tchéquie:f	« La Tchéquie » is the short name.	tchèque	lx-tcheque-adj	
+A2	roumanie	Roumanie	f	en	Romania			roumain	lx-roumain-adj	
+A2	royaume-uni	Royaume-Uni	m	au	the United Kingdom			britannique	lx-britannique-adj	
+A2	russie	Russie	f	en	Russia			russe	lx-russe-adj	
+A2	senegal	Sénégal	m	au	Senegal			sénégalais	senegalais	Senegalese
+A2	suede	Suède	f	en	Sweden			suédois	lx-suedois-adj	
+A2	tunisie	Tunisie	f	en	Tunisia			tunisien	lx-tunisien-adj	
+A2	turquie	Turquie	f	en	Türkiye; Turkey			turc	lx-turc-adj	
+A2	ukraine	Ukraine	f	en	Ukraine			ukrainien	lx-ukrainien-adj	
+A2	vietnam	Vietnam	m	au	Vietnam			vietnamien	lx-vietnamien-adj	
+B1	afghanistan	Afghanistan	m	en	Afghanistan			afghan	lx-afghan-adj	
+B1	afrique-du-sud	Afrique du Sud	f	en	South Africa			sud-africain	lx-sud-africain-adj	
+B1	angola	Angola	m	en	Angola			angolais	angolais	Angolan
+B1	arabie-saoudite	Arabie saoudite	f	en	Saudi Arabia			saoudien	lx-saoudien-adj	
+B1	argentine	Argentine	f	en	Argentina			argentin	lx-argentin-adj	
+B1	autriche	Autriche	f	en	Austria			autrichien	lx-autrichien-adj	
+B1	azerbaidjan	Azerbaïdjan	m	en	Azerbaijan			azerbaïdjanais	azerbaidjanais	Azerbaijani
+B1	bielorussie	Biélorussie	f	en	Belarus	Bélarus:m	« Le Bélarus » is another name for it: « au Bélarus ».	biélorusse	bielorusse	Belarusian
+B1	birmanie	Birmanie	f	en	Myanmar; Burma	Myanmar:m	« Le Myanmar » is another name for it: « au Myanmar ».	birman	lx-birman-adj	
+B1	bolivie	Bolivie	f	en	Bolivia			bolivien	lx-bolivien-adj	
+B1	bulgarie	Bulgarie	f	en	Bulgaria			bulgare	lx-bulgare-adj	
+B1	burundi	Burundi	m	au	Burundi			burundais	burundais	Burundian
+B1	cambodge	Cambodge	m	au	Cambodia			cambodgien	lx-cambodgien-adj	
+B1	centrafrique	Centrafrique	f	en	the Central African Republic	République centrafricaine:f	The full name is « la République centrafricaine ».	centrafricain	centrafricain	Central African
+B1	chili	Chili	m	au	Chile			chilien	lx-chilien-adj	
+B1	colombie	Colombie	f	en	Colombia			colombien	lx-colombien-adj	
+B1	congo	Congo	m	au	Congo		« Le Congo » and « la République démocratique du Congo » are two countries, and « congolais » goes with both.	congolais	congolais	Congolese
+B1	coree-du-nord	Corée du Nord	f	en	North Korea			nord-coréen	lx-nord-coreen-adj	
+B1	coree-du-sud	Corée du Sud	f	en	South Korea			sud-coréen	lx-sud-coreen-adj	
+B1	costa-rica	Costa Rica	m	au	Costa Rica			costaricain	costaricain	Costa Rican
+B1	cuba	Cuba	f	à	Cuba			cubain	lx-cubain-adj	
+B1	danemark	Danemark	m	au	Denmark			danois	lx-danois-adj	
+B1	emirats-arabes-unis	Émirats arabes unis	mpl	aux	the United Arab Emirates	Émirats:mpl		émirien	emirien	Emirati
+B1	equateur	Équateur	m	en	Ecuador			équatorien	equatorien	Ecuadorian
+B1	finlande	Finlande	f	en	Finland			finlandais	lx-finlandais-adj	
+B1	ghana	Ghana	m	au	Ghana			ghanéen	ghaneen	Ghanaian
+B1	guatemala	Guatemala	m	au	Guatemala			guatémaltèque	guatemalteque	Guatemalan
+B1	guinee	Guinée	f	en	Guinea			guinéen	guineen	Guinean
+B1	honduras	Honduras	m	au	Honduras			hondurien	hondurien	Honduran
+B1	hongrie	Hongrie	f	en	Hungary			hongrois	lx-hongrois-adj	
+B1	irak	Irak	m	en	Iraq			irakien	lx-irakien-adj	
+B1	israel	Israël	m	en	Israel			israélien	lx-israelien-adj	
+B1	jordanie	Jordanie	f	en	Jordan			jordanien	jordanien	Jordanian
+B1	kazakhstan	Kazakhstan	m	au	Kazakhstan		« Kazakh », the word for the language, is often said for the country as well.	kazakhstanais	kazakhstanais	Kazakhstani
+B1	kenya	Kenya	m	au	Kenya			kényan	kenyan	Kenyan
+B1	kirghizistan	Kirghizistan	m	au	Kyrgyzstan	Kirghizie:f		kirghiz	kirghiz	Kyrgyz
+B1	laos	Laos	m	au	Laos			laotien	laotien	Laotian
+B1	liban	Liban	m	au	Lebanon			libanais	lx-libanais-adj	
+B1	liberia	Liberia	m	au	Liberia		Also spelt « Libéria ».	libérien	liberien	Liberian
+B1	libye	Libye	f	en	Libya			libyen	lx-libyen-adj	
+B1	malaisie	Malaisie	f	en	Malaysia			malaisien	malaisien	Malaysian
+B1	malawi	Malawi	m	au	Malawi			malawien	malawien	Malawian
+B1	mali	Mali	m	au	Mali			malien	malien	Malian
+B1	mauritanie	Mauritanie	f	en	Mauritania			mauritanien	mauritanien	Mauritanian
+B1	mozambique	Mozambique	m	au	Mozambique			mozambicain	mozambicain	Mozambican
+B1	nepal	Népal	m	au	Nepal			népalais	nepalais	Nepalese, Nepali
+B1	nicaragua	Nicaragua	m	au	Nicaragua			nicaraguayen	nicaraguayen	Nicaraguan
+B1	niger	Niger	m	au	Niger		« Nigérian » goes with le Nigeria.	nigérien	lx-nigerien-adj	
+B1	norvege	Norvège	f	en	Norway			norvégien	lx-norvegien-adj	
+B1	oman	Oman	m	à	Oman			omanais	omanais	Omani
+B1	ouganda	Ouganda	m	en	Uganda			ougandais	ougandais	Ugandan
+B1	ouzbekistan	Ouzbékistan	m	en	Uzbekistan			ouzbek	ouzbek	Uzbek
+B1	palestine	Palestine	f	en	Palestine			palestinien	lx-palestinien-adj	
+B1	papouasie-nouvelle-guinee	Papouasie-Nouvelle-Guinée	f	en	Papua New Guinea			papouan-néo-guinéen	papouan-neo-guineen	Papua New Guinean
+B1	paraguay	Paraguay	m	au	Paraguay			paraguayen	paraguayen	Paraguayan
+B1	perou	Pérou	m	au	Peru			péruvien	lx-peruvien-adj	
+B1	republique-dominicaine	République dominicaine	f	en	the Dominican Republic			dominicain	lx-dominicain-adj	
+B1	rwanda	Rwanda	m	au	Rwanda			rwandais	rwandais	Rwandan
+B1	salvador	Salvador	m	au	El Salvador	El Salvador:m		salvadorien	lx-salvadorien-adj	
+B1	serbie	Serbie	f	en	Serbia			serbe	lx-serbe-noun	
+B1	sierra-leone	Sierra Leone	f	en	Sierra Leone			sierra-léonais	sierra-leonais	Sierra Leonean
+B1	singapour	Singapour	f	à	Singapore			singapourien	singapourien	Singaporean
+B1	slovaquie	Slovaquie	f	en	Slovakia			slovaque	lx-slovaque-adj	
+B1	somalie	Somalie	f	en	Somalia			somalien	lx-somalien-adj	
+B1	soudan	Soudan	m	au	Sudan			soudanais	lx-soudanais-adj	
+B1	soudan-du-sud	Soudan du Sud	m	au	South Sudan			sud-soudanais	sud-soudanais	South Sudanese
+B1	sri-lanka	Sri Lanka	m	au	Sri Lanka			sri-lankais	sri-lankais	Sri Lankan
+B1	syrie	Syrie	f	en	Syria			syrien	lx-syrien-adj	
+B1	tadjikistan	Tadjikistan	m	au	Tajikistan			tadjik	tadjik	Tajik
+B1	taiwan	Taïwan	m	à	Taiwan			taïwanais	taiwanais	Taiwanese
+B1	tanzanie	Tanzanie	f	en	Tanzania			tanzanien	tanzanien	Tanzanian
+B1	tchad	Tchad	m	au	Chad			tchadien	tchadien	Chadian
+B1	thailande	Thaïlande	f	en	Thailand			thaïlandais	lx-thailandais-adj	
+B1	togo	Togo	m	au	Togo			togolais	togolais	Togolese
+B1	turkmenistan	Turkménistan	m	au	Turkmenistan			turkmène	turkmene	Turkmen
+B1	venezuela	Venezuela	m	au	Venezuela		Also spelt « Vénézuéla ».	vénézuélien	lx-venezuelien-adj	
+B1	yemen	Yémen	m	au	Yemen			yéménite	yemenite	Yemeni
+B1	zambie	Zambie	f	en	Zambia			zambien	zambien	Zambian
+B1	zimbabwe	Zimbabwe	m	au	Zimbabwe			zimbabwéen	zimbabween	Zimbabwean
+B2	albanie	Albanie	f	en	Albania			albanais	lx-albanais-noun	
+B2	antigua-et-barbuda	Antigua-et-Barbuda	f	à	Antigua and Barbuda		« En Antigua-et-Barbuda » is said too.	antiguayen	antiguayen	Antiguan
+B2	armenie	Arménie	f	en	Armenia			arménien	lx-armenien-adj	
+B2	bahamas	Bahamas	fpl	aux	the Bahamas			bahamien	bahamien	Bahamian
+B2	bahrein	Bahreïn	m	à	Bahrain			bahreïnien	bahreinien	Bahraini
+B2	barbade	Barbade	f	à la	Barbados			barbadien	barbadien	Barbadian
+B2	belize	Belize	m	au	Belize		Also spelt « Bélize ».	bélizien	belizien	Belizean
+B2	bhoutan	Bhoutan	m	au	Bhutan			bhoutanais	bhoutanais	Bhutanese
+B2	bosnie-herzegovine	Bosnie-Herzégovine	f	en	Bosnia and Herzegovina; Bosnia			bosnien	bosnien	Bosnian
+B2	botswana	Botswana	m	au	Botswana			botswanais	botswanais	Botswanan
+B2	brunei	Brunei	m	au	Brunei		Also spelt « Brunéi ».	brunéien	bruneien	Bruneian
+B2	cap-vert	Cap-Vert	m	au	Cabo Verde; Cape Verde			cap-verdien	cap-verdien	Cabo Verdean, Cape Verdean
+B2	chypre	Chypre	f	à	Cyprus			chypriote	chypriote	Cypriot
+B2	comores	Comores	fpl	aux	the Comoros			comorien	comorien	Comorian
+B2	croatie	Croatie	f	en	Croatia			croate	lx-croate-adj	
+B2	djibouti	Djibouti	m	à	Djibouti			djiboutien	djiboutien	Djiboutian
+B2	dominique	Dominique	f	à la	Dominica		« En Dominique » is said too. « La République dominicaine » is another country.	dominiquais	dominiquais	Dominican (from Dominica)
+B2	erythree	Érythrée	f	en	Eritrea			érythréen	erythreen	Eritrean
+B2	estonie	Estonie	f	en	Estonia			estonien	estonien	Estonian
+B2	eswatini	Eswatini	m	en	Eswatini; Swaziland		Its name was « le Swaziland » until 2018.	eswatinien	eswatinien	Swazi, from Eswatini
+B2	fidji	Fidji	fpl	aux	Fiji	îles Fidji:fpl		fidjien	fidjien	Fijian
+B2	gabon	Gabon	m	au	Gabon			gabonais	gabonais	Gabonese
+B2	gambie	Gambie	f	en	the Gambia			gambien	gambien	Gambian
+B2	georgie	Géorgie	f	en	Georgia			géorgien	lx-georgien-adj	
+B2	grenade	Grenade	f	à la	Grenada		« En Grenade » is said too. The city in Spain, « Grenade », has no article: « à Grenade ».	grenadien	grenadien	Grenadian
+B2	guinee-bissau	Guinée-Bissau	f	en	Guinea-Bissau			bissau-guinéen	bissau-guineen	Bissau-Guinean
+B2	guinee-equatoriale	Guinée équatoriale	f	en	Equatorial Guinea			équatoguinéen	equatoguineen	Equatorial Guinean, Equatoguinean
+B2	guyana	Guyana	m	au	Guyana		« La Guyane » is French Guiana, and its adjective is « guyanais ».	guyanien	guyanien	Guyanese
+B2	iles-marshall	Îles Marshall	fpl	aux	the Marshall Islands			marshallais	marshallais	Marshallese
+B2	iles-salomon	Îles Salomon	fpl	aux	the Solomon Islands			salomonais	salomonais	from the Solomon Islands
+B2	islande	Islande	f	en	Iceland			islandais	lx-islandais-adj	
+B2	jamaique	Jamaïque	f	en	Jamaica		« À la Jamaïque » is said too.	jamaïcain	lx-jamaicain-adj	
+B2	kiribati	Kiribati	f	à	Kiribati		« Les Kiribati » and « aux Kiribati » are said too.	kiribatien	kiribatien	I-Kiribati
+B2	kosovo	Kosovo	m	au	Kosovo			kosovar	kosovar	Kosovar, Kosovan
+B2	koweit	Koweït	m	au	Kuwait			koweïtien	koweitien	Kuwaiti
+B2	lesotho	Lesotho	m	au	Lesotho			lesothien	lesothien	Basotho, from Lesotho
+B2	lettonie	Lettonie	f	en	Latvia			letton	letton	Latvian
+B2	liechtenstein	Liechtenstein	m	au	Liechtenstein			liechtensteinois	liechtensteinois	Liechtenstein, from Liechtenstein
+B2	lituanie	Lituanie	f	en	Lithuania			lituanien	lx-lituanien-adj	
+B2	macedoine-du-nord	Macédoine du Nord	f	en	North Macedonia			macédonien	macedonien	Macedonian
+B2	maldives	Maldives	fpl	aux	the Maldives			maldivien	maldivien	Maldivian
+B2	malte	Malte	f	à	Malta			maltais	lx-maltais-adj	
+B2	maurice	Maurice	f	à	Mauritius	île Maurice:f	In conversation people mostly say « l'île Maurice » and « à l'île Maurice ».	mauricien	mauricien	Mauritian
+B2	micronesie	Micronésie	f	en	Micronesia			micronésien	micronesien	Micronesian
+B2	moldavie	Moldavie	f	en	Moldova			moldave	moldave	Moldovan
+B2	mongolie	Mongolie	f	en	Mongolia			mongol	lx-mongol-adj	
+B2	montenegro	Monténégro	m	au	Montenegro			monténégrin	montenegrin	Montenegrin
+B2	namibie	Namibie	f	en	Namibia			namibien	namibien	Namibian
+B2	nauru	Nauru	f	à	Nauru			nauruan	nauruan	Nauruan
+B2	palaos	Palaos	fpl	aux	Palau			palaosien	palaosien	Palauan
+B2	panama	Panama	m	au	Panama			panaméen	panameen	Panamanian
+B2	qatar	Qatar	m	au	Qatar		« Qatari » is said too.	qatarien	qatarien	Qatari
+B2	saint-kitts-et-nevis	Saint-Kitts-et-Nevis	m	à	Saint Kitts and Nevis	Saint-Christophe-et-Niévès:m		christophien	christophien	from Saint Kitts and Nevis, Kittitian and Nevisian
+B2	saint-marin	Saint-Marin	m	à	San Marino			saint-marinais	saint-marinais	Sammarinese, from San Marino
+B2	saint-vincent-et-les-grenadines	Saint-Vincent-et-les-Grenadines	m	à	Saint Vincent and the Grenadines			saint-vincentais	saint-vincentais	Vincentian
+B2	sainte-lucie	Sainte-Lucie	f	à	Saint Lucia			saint-lucien	saint-lucien	Saint Lucian
+B2	samoa	Samoa	fpl	aux	Samoa			samoan	samoan	Samoan
+B2	sao-tome-et-principe	Sao Tomé-et-Principe	m	à	São Tomé and Príncipe			santoméen	santomeen	São Toméan, from São Tomé and Príncipe
+B2	seychelles	Seychelles	fpl	aux	the Seychelles			seychellois	seychellois	Seychellois
+B2	slovenie	Slovénie	f	en	Slovenia			slovène	slovene	Slovenian
+B2	suriname	Suriname	m	au	Suriname	Surinam:m		surinamais	surinamais	Surinamese
+B2	timor-oriental	Timor oriental	m	au	Timor-Leste; East Timor	Timor-Leste:m		est-timorais	est-timorais	Timorese, East Timorese
+B2	tonga	Tonga	fpl	aux	Tonga			tongien	tongien	Tongan
+B2	trinite-et-tobago	Trinité-et-Tobago	f	à	Trinidad and Tobago			trinidadien	trinidadien	Trinidadian
+B2	tuvalu	Tuvalu	fpl	aux	Tuvalu			tuvaluan	tuvaluan	Tuvaluan
+B2	uruguay	Uruguay	m	en	Uruguay			uruguayen	uruguayen	Uruguayan
+B2	vanuatu	Vanuatu	m	au	Vanuatu		« À Vanuatu » is said too.	vanuatais	vanuatais	Vanuatuan, ni-Vanuatu
+B2	vatican	Vatican	m	au	Vatican City					

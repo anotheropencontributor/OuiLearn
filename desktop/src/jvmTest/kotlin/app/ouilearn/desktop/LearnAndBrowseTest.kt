@@ -579,7 +579,7 @@ class LearnAndBrowseTest {
         }
     }
 
-    /** With only one kind of words so far, or one topic left over, nothing stands beside an empty half. Three kinds share a row. */
+    /** With only one kind of words so far, nothing stands beside an empty half, and the last topics fill their row. Three kinds share a row. */
     @Test
     fun aTileAloneTakesTheWholeWidth() = withApp { app ->
         val (_, known, unsure) = runBlocking {
@@ -605,11 +605,12 @@ class LearnAndBrowseTest {
             fun tile(text: String) = onAllNodes(hasText(text) and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot
             waitForIdle()
             assertEquals(1, listOf("Learning", "Known", "Not sure").map { tile(it).top }.distinct().size)
-            assertEquals(tile("My notes").right, tile("Not sure").right, 1f)
+            val edge = tile("My notes").right
+            assertEquals(edge, tile("Not sure").right, 1f)
             click("Topics")
             waitFor("Open one to see its words")
             onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Arts and culture"))
-            assertTrue(width("Arts and culture") > 1.9f * width("Animals"))
+            assertEquals(edge, tile("Arts and culture").right, 1f)
         }
     }
 

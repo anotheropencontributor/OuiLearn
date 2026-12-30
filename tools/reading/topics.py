@@ -49,7 +49,7 @@ TOPICS = {
     "bisclavret-simple": ["emotions", "animals", "culture"],
     "oiseau-bleu-simple": ["animals", "emotions", "culture"],
     "cendrillon-simple": ["housing", "emotions", "culture"],
-    "tour-du-monde-simple": ["travel", "culture"],
+    "tour-du-monde-simple": ["travel", "culture", "countries"],
     "belle-bete-simple": ["emotions", "culture"],
     "chasse-galerie-simple": ["travel", "culture"],
     "eveque-chandeliers-simple": ["law", "culture"],

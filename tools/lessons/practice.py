@@ -174,13 +174,13 @@ PHRASES = {
 }
 
 TOPICS = {
-    "a1-introduce": ["people"],
+    "a1-introduce": ["people", "countries"],
     "a1-counting": ["dates"],
     "a1-family": ["people"],
     "a1-numbers": ["dates", "money"],
     "a1-nasal-vowels": ["people"],
     "a1-likes": ["leisure", "food"],
-    "a1-au-du": ["town"],
+    "a1-au-du": ["town", "countries"],
     "a1-cafe": ["food"],
     "a1-time": ["daily"],
     "a1-days": ["daily", "dates"],

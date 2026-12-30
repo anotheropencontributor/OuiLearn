@@ -126,8 +126,8 @@ object SharedWords {
     /** How many of the deck's words are read for one picture, enough to choose from. A year can have thousands. */
     const val POOL = 400
 
-    /** Topics with illnesses, crimes, and wars in them. */
-    val HEAVY_TOPICS = setOf("health", "law", "politics", "news")
+    /** Topics with illnesses, crimes, and wars in them, and the countries, so that a picture never seems to speak for one. */
+    val HEAVY_TOPICS = setOf("health", "law", "politics", "news", "countries")
 
     /**
      * First meanings that say violence, death, drugs, sex, or an insult. Most such words are in none of

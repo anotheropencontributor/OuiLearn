@@ -16,9 +16,10 @@ and hard ends are both there; the app picks eight a level at random. Left out: w
 like their English meaning (« important », « téléphone »), also once a French ending is swapped
 for the English one (« exactement », « panique »), or are spelled like an English word
 (« notice », « water »), which an English speaker would recognise without knowing French, and the
-look-alikes in LOOKALIKES that those tests miss; words marked familiar or slang, which a careful
-learner may never have met; and a term already taken at an easier level, or that another card
-teaches at an easier level (« avoir » the noun is C1, but whoever knows the A1 verb says yes).
+look-alikes in LOOKALIKES that those tests miss; nationalities, which are easy to guess; words
+marked familiar or slang, which a careful learner may never have met; and a term already taken at
+an easier level, or that another card teaches at an easier level (« avoir » the noun is C1, but
+whoever knows the A1 verb says yes).
 
 Each level's list is cut into twenty equal stretches by rank, and each stretch gives the word
 nearest its middle that isn't left out. Leaving a word out changes only its own stretch's pick.
@@ -38,6 +39,9 @@ DECK_DIR = ROOT / "app/src/main/assets/deck"
 OUT = DECK_DIR / "vocabulary_check.json"
 LEVELS = ("A1", "A2", "B1", "B2", "C1", "C2")
 PER_LEVEL = 20
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_countries import rows as countries  # noqa: E402
+
 POS = {"nom", "verbe", "adjectif", "adverbe"}
 # French endings and the English ones they match, so « exactement » is read as exactly.
 ENDINGS = (("iquement", "ically"), ("ement", "ly"), ("ment", "ly"), ("ique", "ic"), ("eux", "ous"), ("ite", "ity"))
@@ -89,6 +93,7 @@ def build(version):
     for e in entries + json.loads((DECK_DIR / "core.json").read_text(encoding="utf-8"))["entries"]:
         if e.get("level") in LEVELS:
             easiest[e["term"]] = min(easiest.get(e["term"], len(LEVELS)), LEVELS.index(e["level"]))
+    nationalities = {row["nationality_id"] for row in countries()}
     problems, words, taken = [], [], set()
     for level in LEVELS:
         pool = sorted(
@@ -103,7 +108,7 @@ def build(version):
         for i in range(PER_LEVEL):
             start, end, middle = int(i * step), int((i + 1) * step), int(i * step + step / 2)
             nearest = (pool[j] for j in sorted(range(start, end), key=lambda j: abs(j - middle)))
-            pick = next((e for e in nearest if e["term"] not in LOOKALIKES and e["term"] not in taken
+            pick = next((e for e in nearest if e["term"] not in LOOKALIKES and e["term"] not in taken and e["id"] not in nationalities
                          and easiest[e["term"]] == LEVELS.index(level) and not looks_english(e, english)), None)
             if pick is None:
                 problems.append(f"{level}: no word to choose from in stretch {i + 1}")

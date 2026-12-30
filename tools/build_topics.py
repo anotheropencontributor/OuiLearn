@@ -26,6 +26,7 @@ DECK_DIR = ROOT / "app/src/main/assets/deck"
 WORDS = ROOT / "tools/topics/words.tsv"
 sys.path.insert(0, str(Path(__file__).resolve().parent / "topics"))
 from apply_unlisted import read_list  # noqa: E402
+from build_countries import rows as countries  # noqa: E402
 from data import TOPICS  # noqa: E402
 
 
@@ -72,7 +73,7 @@ def same_expression(term):
 
 
 def read_words(problems):
-    """The rows of words.tsv: the ids each topic has besides those in data.py."""
+    """The ids each topic has besides those in data.py: the rows of words.tsv and countries.tsv."""
     more = {topic["id"]: [] for topic in TOPICS}
     for line in WORDS.read_text(encoding="utf-8").splitlines():
         if not line or line.startswith("#"):
@@ -82,6 +83,10 @@ def read_words(problems):
             more[topic].append(entry_id)
         else:
             problems.append(f"words.tsv: no topic {topic}")
+    # Each country with its nationality after it, unless the nationality is only found by a search.
+    unlisted = read_list()
+    cards = dict.fromkeys(i for row in countries() for i in (row["id"], row["nationality_id"]) if i and i not in unlisted)
+    more["countries"] += cards
     return more
 
 

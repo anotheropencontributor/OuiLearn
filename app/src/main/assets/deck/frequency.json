@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 77,
+ "version": 78,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Adapted from Lexique 4.15 (New, Pallier et al.; frequencies and genders) and from English and French Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen; glosses, examples, synonyms, and opposites), with corrections and additions by OuiLearn, among them many examples. See docs/LICENSING.md.",
  "entries": [
@@ -22640,8 +22640,8 @@
    ],
    "examples": [
     {
-     "fr": "Je m'appelle Emma. Je suis américaine.",
-     "en": "My name is Emma. I'm American."
+     "fr": "Ma cousine est américaine.",
+     "en": "My cousin is American."
     }
    ],
    "feminine": [
@@ -34242,12 +34242,12 @@
    "gender": "m",
    "examples": [
     {
-     "fr": "Il parle anglais.",
-     "en": "He speaks English."
-    },
-    {
      "fr": "J'apprends l'anglais depuis deux ans.",
      "en": "I've been learning English for two years."
+    },
+    {
+     "fr": "Ma cousine est anglaise.",
+     "en": "My cousin is English."
     }
    ],
    "tags": [
@@ -44029,8 +44029,8 @@
    "rank": 1564,
    "examples": [
     {
-     "fr": "J'adore les films français.",
-     "en": "I love French films."
+     "fr": "Ma cousine est française.",
+     "en": "My cousin is French."
     },
     {
      "fr": "Il parle très bien le français.",
@@ -51453,8 +51453,8 @@
    ],
    "examples": [
     {
-     "fr": "Il lit des romans russes.",
-     "en": "He reads Russian novels."
+     "fr": "Ma cousine est russe.",
+     "en": "My cousin is Russian."
     }
    ]
   },
@@ -52584,8 +52584,8 @@
    ],
    "examples": [
     {
-     "fr": "On va dans un restaurant chinois ?",
-     "en": "Shall we go to a Chinese restaurant?"
+     "fr": "Ma cousine est chinoise.",
+     "en": "My cousin is Chinese."
     }
    ]
   },
@@ -56963,12 +56963,8 @@
    "rank": 2061,
    "examples": [
     {
-     "fr": "J'ai acheté une voiture allemande.",
-     "en": "I've bought a German car."
-    },
-    {
-     "fr": "Elle est allemande.",
-     "en": "She is German."
+     "fr": "Ma cousine est allemande.",
+     "en": "My cousin is German."
     }
    ],
    "tags": [
@@ -71368,8 +71364,8 @@
    ],
    "examples": [
     {
-     "fr": "C'est Camille. Elle est italienne.",
-     "en": "That's Camille. She's Italian."
+     "fr": "Ma cousine est italienne.",
+     "en": "My cousin is Italian."
     }
    ]
   },
@@ -72167,8 +72163,8 @@
    ],
    "examples": [
     {
-     "fr": "J'adore la cuisine japonaise.",
-     "en": "I love Japanese food."
+     "fr": "Ma cousine est japonaise.",
+     "en": "My cousin is Japanese."
     }
    ]
   },
@@ -76649,8 +76645,8 @@
    ],
    "examples": [
     {
-     "fr": "Mon restaurant indien préféré est fermé.",
-     "en": "My favourite Indian restaurant is closed."
+     "fr": "Ma cousine est indienne.",
+     "en": "My cousin is Indian."
     }
    ]
   },
@@ -80636,6 +80632,10 @@
     {
      "fr": "J'apprends l'espagnol.",
      "en": "I'm learning Spanish."
+    },
+    {
+     "fr": "Ma cousine est espagnole.",
+     "en": "My cousin is Spanish."
     }
    ],
    "feminine": [
@@ -83294,8 +83294,8 @@
    ],
    "examples": [
     {
-     "fr": "Elle a un passeport britannique.",
-     "en": "She has a British passport."
+     "fr": "Ma cousine est britannique.",
+     "en": "My cousin is British."
     }
    ]
   },
@@ -92557,8 +92557,8 @@
    ],
    "examples": [
     {
-     "fr": "Nous avons mangé dans un restaurant mexicain.",
-     "en": "We ate in a Mexican restaurant."
+     "fr": "Ma cousine est mexicaine.",
+     "en": "My cousin is Mexican."
     }
    ]
   },
@@ -108991,8 +108991,8 @@
    ],
    "examples": [
     {
-     "fr": "Nous avons visité une île grecque.",
-     "en": "We visited a Greek island."
+     "fr": "Ma cousine est grecque.",
+     "en": "My cousin is Greek."
     }
    ]
   },
@@ -114757,8 +114757,8 @@
    ],
    "examples": [
     {
-     "fr": "J'écoute souvent de la musique irlandaise.",
-     "en": "I often listen to Irish music."
+     "fr": "Ma cousine est irlandaise.",
+     "en": "My cousin is Irish."
     }
    ]
   },
@@ -125350,7 +125350,7 @@
   {
    "id": "lx-europeen-adj",
    "type": "word",
-   "level": "A2",
+   "level": "A1",
    "term": "européen",
    "en": [
     "European"
@@ -125365,8 +125365,8 @@
    ],
    "examples": [
     {
-     "fr": "Elle travaille pour une entreprise européenne.",
-     "en": "She works for a European company."
+     "fr": "Ma cousine est européenne.",
+     "en": "My cousin is European."
     }
    ]
   },
@@ -133216,8 +133216,8 @@
    ],
    "examples": [
     {
-     "fr": "Elle est canadienne.",
-     "en": "She's Canadian."
+     "fr": "Ma cousine est canadienne.",
+     "en": "My cousin is Canadian."
     }
    ],
    "feminine": [
@@ -133472,8 +133472,8 @@
    ],
    "examples": [
     {
-     "fr": "J'aime beaucoup la musique africaine.",
-     "en": "I like African music a lot."
+     "fr": "Ma cousine est africaine.",
+     "en": "My cousin is African."
     }
    ]
   },
@@ -136750,7 +136750,7 @@
   {
    "id": "lx-asiatique-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "asiatique",
    "en": [
     "Asian"
@@ -136762,8 +136762,8 @@
    ],
    "examples": [
     {
-     "fr": "Ce restaurant sert de la cuisine asiatique.",
-     "en": "This restaurant serves Asian food."
+     "fr": "Ma cousine est asiatique.",
+     "en": "My cousin is Asian."
     }
    ]
   },
@@ -159039,7 +159039,7 @@
   {
    "id": "lx-suisse-adj",
    "type": "word",
-   "level": "A2",
+   "level": "A1",
    "term": "suisse",
    "en": [
     "Swiss",
@@ -159052,8 +159052,8 @@
    ],
    "examples": [
     {
-     "fr": "C'est une montre suisse.",
-     "en": "It's a Swiss watch."
+     "fr": "Ma cousine est suisse.",
+     "en": "My cousin is Swiss."
     },
     {
      "fr": "Un suisse a mangé mes arachides.",
@@ -164452,8 +164452,8 @@
    ],
    "examples": [
     {
-     "fr": "Mes voisins sont polonais.",
-     "en": "My neighbours are Polish."
+     "fr": "Ma cousine est polonaise.",
+     "en": "My cousin is Polish."
     }
    ]
   },
@@ -165851,8 +165851,8 @@
    ],
    "examples": [
     {
-     "fr": "On a dansé sur de la musique cubaine.",
-     "en": "We danced to Cuban music."
+     "fr": "Ma cousine est cubaine.",
+     "en": "My cousin is Cuban."
     }
    ]
   },
@@ -168420,8 +168420,8 @@
    ],
    "examples": [
     {
-     "fr": "J'ai acheté des meubles suédois.",
-     "en": "I bought some Swedish furniture."
+     "fr": "Ma cousine est suédoise.",
+     "en": "My cousin is Swedish."
     }
    ]
   },
@@ -169753,8 +169753,8 @@
    ],
    "examples": [
     {
-     "fr": "Elle nous a servi un café turc.",
-     "en": "She served us a Turkish coffee."
+     "fr": "Ma cousine est turque.",
+     "en": "My cousin is Turkish."
     }
    ]
   },
@@ -181311,8 +181311,8 @@
    ],
    "examples": [
     {
-     "fr": "Le musée a une collection d'objets égyptiens.",
-     "en": "The museum has a collection of Egyptian objects."
+     "fr": "Ma cousine est égyptienne.",
+     "en": "My cousin is Egyptian."
     }
    ]
   },
@@ -185342,8 +185342,8 @@
    ],
    "examples": [
     {
-     "fr": "Mon collègue est écossais.",
-     "en": "My colleague is Scottish."
+     "fr": "Ma cousine est écossaise.",
+     "en": "My cousin is Scottish."
     }
    ]
   },
@@ -185786,8 +185786,8 @@
    ],
    "examples": [
     {
-     "fr": "Ma collègue israélienne parle quatre langues.",
-     "en": "My Israeli colleague speaks four languages."
+     "fr": "Ma cousine est israélienne.",
+     "en": "My cousin is Israeli."
     }
    ]
   },
@@ -195403,8 +195403,8 @@
    ],
    "examples": [
     {
-     "fr": "Elle danse sur de la musique brésilienne.",
-     "en": "She dances to Brazilian music."
+     "fr": "Ma cousine est brésilienne.",
+     "en": "My cousin is Brazilian."
     }
    ]
   },
@@ -201733,8 +201733,8 @@
    ],
    "examples": [
     {
-     "fr": "Mon professeur a un accent australien.",
-     "en": "My teacher has an Australian accent."
+     "fr": "Ma cousine est australienne.",
+     "en": "My cousin is Australian."
     }
    ]
   },
@@ -211431,8 +211431,8 @@
    ],
    "examples": [
     {
-     "fr": "Nous avons des amis danois.",
-     "en": "We have Danish friends."
+     "fr": "Ma cousine est danoise.",
+     "en": "My cousin is Danish."
     }
    ]
   },
@@ -216829,6 +216829,10 @@
     {
      "fr": "J'apprends le portugais avec une amie.",
      "en": "I'm learning Portuguese with a friend."
+    },
+    {
+     "fr": "Ma cousine est portugaise.",
+     "en": "My cousin is Portuguese."
     }
    ],
    "feminine": [
@@ -225138,7 +225142,7 @@
   {
    "id": "lx-belge-adj",
    "type": "word",
-   "level": "A2",
+   "level": "A1",
    "term": "belge",
    "en": [
     "Belgian, from Belgium"
@@ -225150,8 +225154,8 @@
    ],
    "examples": [
     {
-     "fr": "Nous sommes belges.",
-     "en": "We're Belgian."
+     "fr": "Ma cousine est belge.",
+     "en": "My cousin is Belgian."
     }
    ]
   },
@@ -234138,8 +234142,8 @@
    ],
    "examples": [
     {
-     "fr": "Ce plat hongrois est assez épicé.",
-     "en": "This Hungarian dish is quite spicy."
+     "fr": "Ma cousine est hongroise.",
+     "en": "My cousin is Hungarian."
     }
    ]
   },
@@ -234673,7 +234677,7 @@
   {
    "id": "lx-iranien-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "iranien",
    "en": [
     "Iranian"
@@ -234688,8 +234692,8 @@
    ],
    "examples": [
     {
-     "fr": "Le cinéma iranien me passionne.",
-     "en": "Iranian cinema fascinates me."
+     "fr": "Ma cousine est iranienne.",
+     "en": "My cousin is Iranian."
     }
    ]
   },
@@ -237234,7 +237238,7 @@
   {
    "id": "lx-pakistanais-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "pakistanais",
    "en": [
     "Pakistani"
@@ -237249,8 +237253,8 @@
    ],
    "examples": [
     {
-     "fr": "Il y a un restaurant pakistanais dans ma rue.",
-     "en": "There's a Pakistani restaurant on my street."
+     "fr": "Ma cousine est pakistanaise.",
+     "en": "My cousin is Pakistani."
     }
    ]
   },
@@ -238294,8 +238298,8 @@
    ],
    "examples": [
     {
-     "fr": "Le café colombien est un peu cher ici.",
-     "en": "Colombian coffee is a bit expensive here."
+     "fr": "Ma cousine est colombienne.",
+     "en": "My cousin is Colombian."
     }
    ]
   },
@@ -244519,7 +244523,7 @@
   {
    "id": "lx-serbe-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "serbe",
    "en": [
     "Serbian (language)",
@@ -244535,6 +244539,10 @@
     {
      "fr": "Elle parle le serbe avec sa mère.",
      "en": "She speaks Serbian with her mother."
+    },
+    {
+     "fr": "Ma cousine est serbe.",
+     "en": "My cousin is Serbian."
     }
    ]
   },
@@ -246020,7 +246028,7 @@
   {
    "id": "lx-afghan-adj",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "afghan",
    "en": [
     "Afghan"
@@ -246035,8 +246043,8 @@
    ],
    "examples": [
     {
-     "fr": "Ce restaurant sert de la cuisine afghane.",
-     "en": "This restaurant serves Afghan food."
+     "fr": "Ma cousine est afghane.",
+     "en": "My cousin is Afghan."
     }
    ]
   },
@@ -249196,8 +249204,8 @@
    ],
    "examples": [
     {
-     "fr": "Un médecin irakien travaille dans notre clinique.",
-     "en": "An Iraqi doctor works at our clinic."
+     "fr": "Ma cousine est irakienne.",
+     "en": "My cousin is Iraqi."
     }
    ]
   },
@@ -252977,8 +252985,8 @@
    ],
    "examples": [
     {
-     "fr": "Les paysages norvégiens sont impressionnants.",
-     "en": "Norwegian landscapes are impressive."
+     "fr": "Ma cousine est norvégienne.",
+     "en": "My cousin is Norwegian."
     }
    ]
   },
@@ -258408,8 +258416,8 @@
    ],
    "examples": [
     {
-     "fr": "Ma voisine palestinienne m'a donné cette recette.",
-     "en": "My Palestinian neighbour gave me this recipe."
+     "fr": "Ma cousine est palestinienne.",
+     "en": "My cousin is Palestinian."
     }
    ]
   },
@@ -268569,7 +268577,7 @@
   {
    "id": "lx-tcheque-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "tchèque",
    "en": [
     "Czech",
@@ -268582,8 +268590,8 @@
    ],
    "examples": [
     {
-     "fr": "Prague est la capitale tchèque.",
-     "en": "Prague is the Czech capital."
+     "fr": "Ma cousine est tchèque.",
+     "en": "My cousin is Czech."
     }
    ]
   },
@@ -274225,8 +274233,8 @@
    ],
    "examples": [
     {
-     "fr": "Le tango argentin me fascine.",
-     "en": "Argentine tango fascinates me."
+     "fr": "Ma cousine est argentine.",
+     "en": "My cousin is Argentinian."
     }
    ]
   },
@@ -275162,7 +275170,7 @@
   {
    "id": "lx-vietnamien-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "vietnamien",
    "en": [
     "Vietnamese",
@@ -275178,8 +275186,8 @@
    ],
    "examples": [
     {
-     "fr": "Cette soupe vietnamienne sent très bon.",
-     "en": "This Vietnamese soup smells very good."
+     "fr": "Ma cousine est vietnamienne.",
+     "en": "My cousin is Vietnamese."
     }
    ]
   },
@@ -280177,8 +280185,8 @@
    ],
    "examples": [
     {
-     "fr": "Ils ont passé Noël dans un village autrichien.",
-     "en": "They spent Christmas in an Austrian village."
+     "fr": "Ma cousine est autrichienne.",
+     "en": "My cousin is Austrian."
     }
    ]
   },
@@ -282661,7 +282669,7 @@
   {
    "id": "lx-ukrainien-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "ukrainien",
    "en": [
     "Ukrainian",
@@ -282677,8 +282685,8 @@
    ],
    "examples": [
     {
-     "fr": "Elle nous a chanté une chanson ukrainienne.",
-     "en": "She sang us a Ukrainian song."
+     "fr": "Ma cousine est ukrainienne.",
+     "en": "My cousin is Ukrainian."
     }
    ]
   },
@@ -286369,7 +286377,7 @@
   {
    "id": "lx-roumain-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "roumain",
    "en": [
     "Romanian",
@@ -286385,8 +286393,8 @@
    ],
    "examples": [
     {
-     "fr": "Ce film roumain a gagné un prix.",
-     "en": "This Romanian film won a prize."
+     "fr": "Ma cousine est roumaine.",
+     "en": "My cousin is Romanian."
     }
    ]
   },
@@ -294717,8 +294725,8 @@
    ],
    "examples": [
     {
-     "fr": "Ce cuisinier syrien fait un pain excellent.",
-     "en": "This Syrian cook makes excellent bread."
+     "fr": "Ma cousine est syrienne.",
+     "en": "My cousin is Syrian."
     }
    ]
   },
@@ -301437,7 +301445,7 @@
   {
    "id": "lx-jamaicain-adj",
    "type": "word",
-   "level": "C2",
+   "level": "B2",
    "term": "jamaïcain",
    "en": [
     "Jamaican"
@@ -301452,8 +301460,8 @@
    ],
    "examples": [
     {
-     "fr": "On a dansé toute la soirée sur de la musique jamaïcaine.",
-     "en": "We danced all evening to Jamaican music."
+     "fr": "Ma cousine est jamaïcaine.",
+     "en": "My cousin is Jamaican."
     }
    ],
    "accept": [
@@ -305924,7 +305932,7 @@
   {
    "id": "lx-albanais-noun",
    "type": "word",
-   "level": "C2",
+   "level": "B2",
    "term": "albanais",
    "en": [
     "Albanian (language)",
@@ -305940,6 +305948,10 @@
     {
      "fr": "Elle parle albanais avec ses parents.",
      "en": "She speaks Albanian with her parents."
+    },
+    {
+     "fr": "Ma cousine est albanaise.",
+     "en": "My cousin is Albanian."
     }
    ],
    "feminine": [
@@ -310156,8 +310168,8 @@
    ],
    "examples": [
     {
-     "fr": "Ce pull péruvien est très doux.",
-     "en": "This Peruvian sweater is very soft."
+     "fr": "Ma cousine est péruvienne.",
+     "en": "My cousin is Peruvian."
     }
    ]
   },
@@ -314032,7 +314044,7 @@
   {
    "id": "lx-saoudien-adj",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "saoudien",
    "en": [
     "Saudi, Saudi Arabian"
@@ -314052,8 +314064,8 @@
    ],
    "examples": [
     {
-     "fr": "Notre entreprise a plusieurs clients saoudiens.",
-     "en": "Our company has several Saudi customers."
+     "fr": "Ma cousine est saoudienne.",
+     "en": "My cousin is Saudi."
     }
    ]
   },
@@ -318141,7 +318153,7 @@
   {
    "id": "lx-philippin-adj",
    "type": "word",
-   "level": "C2",
+   "level": "A2",
    "term": "philippin",
    "en": [
     "Filipino, Philippine"
@@ -318156,8 +318168,8 @@
    ],
    "examples": [
     {
-     "fr": "Elle travaille avec une infirmière philippine.",
-     "en": "She works with a Filipino nurse."
+     "fr": "Ma cousine est philippine.",
+     "en": "My cousin is Filipino."
     }
    ]
   },
@@ -323372,8 +323384,8 @@
    ],
    "examples": [
     {
-     "fr": "Cette chanteuse arménienne a une voix superbe.",
-     "en": "This Armenian singer has a superb voice."
+     "fr": "Ma cousine est arménienne.",
+     "en": "My cousin is Armenian."
     }
    ]
   },
@@ -330297,8 +330309,8 @@
    ],
    "examples": [
     {
-     "fr": "Il nous a servi un thé marocain.",
-     "en": "He served us a Moroccan tea."
+     "fr": "Ma cousine est marocaine.",
+     "en": "My cousin is Moroccan."
     }
    ]
   },
@@ -331984,8 +331996,8 @@
    ],
    "examples": [
     {
-     "fr": "Nous avons rapporté des épices thaïlandaises.",
-     "en": "We brought back some Thai spices."
+     "fr": "Ma cousine est thaïlandaise.",
+     "en": "My cousin is Thai."
     }
    ],
    "synonyms": [
@@ -333956,7 +333968,7 @@
   {
    "id": "lx-mongol-adj",
    "type": "word",
-   "level": "C2",
+   "level": "B2",
    "term": "mongol",
    "en": [
     "Mongolian, Mongol",
@@ -333972,8 +333984,8 @@
    ],
    "examples": [
     {
-     "fr": "Une yourte mongole se monte en une heure.",
-     "en": "A Mongolian yurt can be put up in an hour."
+     "fr": "Ma cousine est mongole.",
+     "en": "My cousin is Mongolian."
     }
    ]
   },
@@ -334479,7 +334491,7 @@
   {
    "id": "lx-neerlandais-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "néerlandais",
    "en": [
     "Dutch",
@@ -334500,8 +334512,8 @@
    ],
    "examples": [
     {
-     "fr": "Ce fromage néerlandais est assez doux.",
-     "en": "This Dutch cheese is quite mild."
+     "fr": "Ma cousine est néerlandaise.",
+     "en": "My cousin is Dutch."
     }
    ]
   },
@@ -339478,7 +339490,7 @@
   {
    "id": "lx-nord-coreen-adj",
    "type": "word",
-   "level": "C2",
+   "level": "B1",
    "term": "nord-coréen",
    "en": [
     "North Korean"
@@ -339498,8 +339510,8 @@
    ],
    "examples": [
     {
-     "fr": "Une délégation nord-coréenne est arrivée hier.",
-     "en": "A North Korean delegation arrived yesterday."
+     "fr": "Ma cousine est nord-coréenne.",
+     "en": "My cousin is North Korean."
     }
    ]
   },
@@ -364752,7 +364764,7 @@
   {
    "id": "lx-sud-africain-adj",
    "type": "word",
-   "level": "C2",
+   "level": "B1",
    "term": "sud-africain",
    "en": [
     "South African"
@@ -364767,8 +364779,8 @@
    ],
    "examples": [
     {
-     "fr": "J'aime les vins sud-africains.",
-     "en": "I like South African wines."
+     "fr": "Ma cousine est sud-africaine.",
+     "en": "My cousin is South African."
     }
    ]
   },
@@ -365566,7 +365578,7 @@
   {
    "id": "lx-bulgare-adj",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "bulgare",
    "en": [
     "Bulgarian",
@@ -365579,8 +365591,8 @@
    ],
    "examples": [
     {
-     "fr": "J'ai goûté un excellent fromage bulgare.",
-     "en": "I tasted an excellent Bulgarian cheese."
+     "fr": "Ma cousine est bulgare.",
+     "en": "My cousin is Bulgarian."
     }
    ]
   },
@@ -370235,7 +370247,7 @@
   {
    "id": "lx-islandais-adj",
    "type": "word",
-   "level": "C2",
+   "level": "B2",
    "term": "islandais",
    "en": [
     "Icelandic",
@@ -370245,8 +370257,8 @@
    "rank": 14931,
    "examples": [
     {
-     "fr": "Il lit un roman islandais.",
-     "en": "He is reading an Icelandic novel."
+     "fr": "Ma cousine est islandaise.",
+     "en": "My cousin is Icelandic."
     }
    ],
    "tags": [
@@ -373549,8 +373561,8 @@
    ],
    "examples": [
     {
-     "fr": "Cet écrivain chilien est très connu.",
-     "en": "This Chilean writer is very well known."
+     "fr": "Ma cousine est chilienne.",
+     "en": "My cousin is Chilean."
     }
    ]
   },
@@ -375465,7 +375477,7 @@
   {
    "id": "lx-quebecois-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A1",
    "term": "québécois",
    "en": [
     "Québécois, from Québec"
@@ -375480,8 +375492,8 @@
    ],
    "examples": [
     {
-     "fr": "J'écoute souvent des chansons québécoises.",
-     "en": "I often listen to Québec songs."
+     "fr": "Ma cousine est québécoise.",
+     "en": "My cousin is from Québec."
     }
    ]
   },
@@ -381688,8 +381700,8 @@
    ],
    "examples": [
     {
-     "fr": "Elle est française, mais ses parents sont algériens.",
-     "en": "She's French, but her parents are Algerian."
+     "fr": "Ma cousine est algérienne.",
+     "en": "My cousin is Algerian."
     }
    ]
   },
@@ -381800,8 +381812,8 @@
    ],
    "examples": [
     {
-     "fr": "Nous avons loué une maison sur la côte croate.",
-     "en": "We rented a house on the Croatian coast."
+     "fr": "Ma cousine est croate.",
+     "en": "My cousin is Croatian."
     }
    ]
   },
@@ -381836,7 +381848,7 @@
   {
    "id": "lx-dominicain-adj",
    "type": "word",
-   "level": "C2",
+   "level": "B1",
    "term": "dominicain",
    "en": [
     "Dominican"
@@ -381851,8 +381863,8 @@
    ],
    "examples": [
     {
-     "fr": "La plage dominicaine était presque déserte.",
-     "en": "The Dominican beach was almost empty."
+     "fr": "Ma cousine est dominicaine.",
+     "en": "My cousin is Dominican."
     }
    ],
    "accept": [
@@ -384375,8 +384387,8 @@
    ],
    "examples": [
     {
-     "fr": "On a goûté des spécialités libanaises.",
-     "en": "We tried some Lebanese specialities."
+     "fr": "Ma cousine est libanaise.",
+     "en": "My cousin is Lebanese."
     }
    ]
   },
@@ -402801,7 +402813,7 @@
   {
    "id": "lx-indonesien-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "indonésien",
    "en": [
     "Indonesian",
@@ -402817,8 +402829,8 @@
    ],
    "examples": [
     {
-     "fr": "Cette danse indonésienne est magnifique.",
-     "en": "This Indonesian dance is beautiful."
+     "fr": "Ma cousine est indonésienne.",
+     "en": "My cousin is Indonesian."
     }
    ]
   },
@@ -406021,8 +406033,8 @@
    ],
    "examples": [
     {
-     "fr": "Les saunas finlandais sont très chauds.",
-     "en": "Finnish saunas are very hot."
+     "fr": "Ma cousine est finlandaise.",
+     "en": "My cousin is Finnish."
     }
    ]
   },
@@ -414099,7 +414111,7 @@
   {
    "id": "lx-venezuelien-adj",
    "type": "word",
-   "level": "C2",
+   "level": "B1",
    "term": "vénézuélien",
    "en": [
     "Venezuelan"
@@ -414114,8 +414126,8 @@
    ],
    "examples": [
     {
-     "fr": "Ma belle-sœur vénézuélienne nous a appris cette danse.",
-     "en": "My Venezuelan sister-in-law taught us this dance."
+     "fr": "Ma cousine est vénézuélienne.",
+     "en": "My cousin is Venezuelan."
     }
    ]
   },
@@ -415305,7 +415317,7 @@
   {
    "id": "lx-bolivien-adj",
    "type": "word",
-   "level": "C2",
+   "level": "B1",
    "term": "bolivien",
    "en": [
     "Bolivian"
@@ -415320,8 +415332,8 @@
    ],
    "examples": [
     {
-     "fr": "Le village bolivien se trouve à quatre mille mètres.",
-     "en": "The Bolivian village is at four thousand metres."
+     "fr": "Ma cousine est bolivienne.",
+     "en": "My cousin is Bolivian."
     }
    ]
   },
@@ -421290,7 +421302,7 @@
   {
    "id": "lx-birman-adj",
    "type": "word",
-   "level": "C2",
+   "level": "B1",
    "term": "birman",
    "en": [
     "Burmese",
@@ -421306,8 +421318,8 @@
    ],
    "examples": [
     {
-     "fr": "La cuisine birmane est très parfumée.",
-     "en": "Burmese cooking is very fragrant."
+     "fr": "Ma cousine est birmane.",
+     "en": "My cousin is Burmese."
     }
    ]
   },
@@ -422163,7 +422175,7 @@
   {
    "id": "lx-nigerian-adj",
    "type": "word",
-   "level": "C2",
+   "level": "A2",
    "term": "nigérian",
    "en": [
     "Nigerian"
@@ -422178,8 +422190,8 @@
    ],
    "examples": [
     {
-     "fr": "Le cinéma nigérian produit des centaines de films.",
-     "en": "Nigerian cinema produces hundreds of films."
+     "fr": "Ma cousine est nigériane.",
+     "en": "My cousin is Nigerian."
     }
    ]
   },
@@ -423981,8 +423993,8 @@
    ],
    "examples": [
     {
-     "fr": "Ma collègue est tunisienne.",
-     "en": "My colleague is Tunisian."
+     "fr": "Ma cousine est tunisienne.",
+     "en": "My cousin is Tunisian."
     }
    ]
   },
@@ -424461,7 +424473,7 @@
   {
    "id": "lx-ethiopien-adj",
    "type": "word",
-   "level": "C2",
+   "level": "A2",
    "term": "éthiopien",
    "en": [
     "Ethiopian"
@@ -424476,8 +424488,8 @@
    ],
    "examples": [
     {
-     "fr": "Le café éthiopien a un parfum de fleurs.",
-     "en": "Ethiopian coffee has a floral aroma."
+     "fr": "Ma cousine est éthiopienne.",
+     "en": "My cousin is Ethiopian."
     }
    ]
   },
@@ -427940,7 +427952,7 @@
   {
    "id": "lx-somalien-adj",
    "type": "word",
-   "level": "C2",
+   "level": "B1",
    "term": "somalien",
    "en": [
     "Somali"
@@ -427955,15 +427967,15 @@
    ],
    "examples": [
     {
-     "fr": "Une chanteuse somalienne ouvrira le festival.",
-     "en": "A Somali singer will open the festival."
+     "fr": "Ma cousine est somalienne.",
+     "en": "My cousin is Somali."
     }
    ]
   },
   {
    "id": "lx-sud-coreen-adj",
    "type": "word",
-   "level": "C2",
+   "level": "B1",
    "term": "sud-coréen",
    "en": [
     "South Korean"
@@ -427978,8 +427990,8 @@
    ],
    "examples": [
     {
-     "fr": "Ce film sud-coréen a gagné un grand prix.",
-     "en": "This South Korean film won a major prize."
+     "fr": "Ma cousine est sud-coréenne.",
+     "en": "My cousin is South Korean."
     }
    ],
    "antonyms": [
@@ -431829,7 +431841,7 @@
   {
    "id": "lx-haitien-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "haïtien",
    "en": [
     "Haitian"
@@ -431844,8 +431856,8 @@
    ],
    "examples": [
     {
-     "fr": "Ce peintre haïtien expose à Montréal.",
-     "en": "This Haitian painter is exhibiting in Montréal."
+     "fr": "Ma cousine est haïtienne.",
+     "en": "My cousin is Haitian."
     }
    ]
   },
@@ -434851,7 +434863,7 @@
   {
    "id": "lx-soudanais-adj",
    "type": "word",
-   "level": "C2",
+   "level": "B1",
    "term": "soudanais",
    "en": [
     "Sudanese"
@@ -434866,8 +434878,8 @@
    ],
    "examples": [
     {
-     "fr": "Mon voisin soudanais m'a appris quelques mots d'arabe.",
-     "en": "My Sudanese neighbour taught me a few words of Arabic."
+     "fr": "Ma cousine est soudanaise.",
+     "en": "My cousin is Sudanese."
     }
    ]
   },
@@ -446098,7 +446110,7 @@
   {
    "id": "lx-libyen-adj",
    "type": "word",
-   "level": "C2",
+   "level": "B1",
    "term": "libyen",
    "en": [
     "Libyan"
@@ -446113,8 +446125,8 @@
    ],
    "examples": [
     {
-     "fr": "La capitale libyenne se trouve au bord de la mer.",
-     "en": "The Libyan capital is by the sea."
+     "fr": "Ma cousine est libyenne.",
+     "en": "My cousin is Libyan."
     }
    ]
   },
@@ -450662,7 +450674,7 @@
   {
    "id": "lx-cambodgien-adj",
    "type": "word",
-   "level": "C2",
+   "level": "B1",
    "term": "cambodgien",
    "en": [
     "Cambodian"
@@ -450677,8 +450689,8 @@
    ],
    "examples": [
     {
-     "fr": "Ce restaurant sert des plats cambodgiens.",
-     "en": "This restaurant serves Cambodian dishes."
+     "fr": "Ma cousine est cambodgienne.",
+     "en": "My cousin is Cambodian."
     }
    ]
   },
@@ -481725,7 +481737,7 @@
   {
    "id": "lx-georgien-adj",
    "type": "word",
-   "level": "C2",
+   "level": "B2",
    "term": "géorgien",
    "en": [
     "Georgian",
@@ -481741,8 +481753,8 @@
    ],
    "examples": [
     {
-     "fr": "La cuisine géorgienne utilise beaucoup de noix.",
-     "en": "Georgian cooking uses a lot of walnuts."
+     "fr": "Ma cousine est géorgienne.",
+     "en": "My cousin is Georgian."
     }
    ]
   },
@@ -486217,7 +486229,7 @@
   {
    "id": "lx-nigerien-adj",
    "type": "word",
-   "level": "C2",
+   "level": "B1",
    "term": "nigérien",
    "en": [
     "Nigerien (of Niger)"
@@ -486232,8 +486244,8 @@
    ],
    "examples": [
     {
-     "fr": "La capitale nigérienne est Niamey.",
-     "en": "The Nigerien capital is Niamey."
+     "fr": "Ma cousine est nigérienne.",
+     "en": "My cousin is Nigerien."
     }
    ],
    "accept": [
@@ -491042,7 +491054,7 @@
   {
    "id": "lx-salvadorien-adj",
    "type": "word",
-   "level": "C2",
+   "level": "B1",
    "term": "salvadorien",
    "en": [
     "Salvadoran"
@@ -491057,8 +491069,8 @@
    ],
    "examples": [
     {
-     "fr": "Ma voisine salvadorienne prépare de délicieuses galettes.",
-     "en": "My Salvadoran neighbour makes delicious flatbreads."
+     "fr": "Ma cousine est salvadorienne.",
+     "en": "My cousin is Salvadoran."
     }
    ]
   },
@@ -492418,7 +492430,7 @@
   {
    "id": "lx-maltais-adj",
    "type": "word",
-   "level": "C2",
+   "level": "B2",
    "term": "maltais",
    "en": [
     "Maltese",
@@ -492434,8 +492446,8 @@
    ],
    "examples": [
     {
-     "fr": "Le bateau navigue sous pavillon maltais.",
-     "en": "The ship sails under the Maltese flag."
+     "fr": "Ma cousine est maltaise.",
+     "en": "My cousin is Maltese."
     }
    ]
   },
@@ -496217,7 +496229,7 @@
   {
    "id": "lx-lituanien-adj",
    "type": "word",
-   "level": "C2",
+   "level": "B2",
    "term": "lituanien",
    "en": [
     "Lithuanian",
@@ -496233,8 +496245,8 @@
    ],
    "examples": [
     {
-     "fr": "Il a épousé une violoniste lituanienne.",
-     "en": "He married a Lithuanian violinist."
+     "fr": "Ma cousine est lituanienne.",
+     "en": "My cousin is Lithuanian."
     }
    ]
   },
@@ -496552,7 +496564,7 @@
   {
    "id": "lx-slovaque-adj",
    "type": "word",
-   "level": "C2",
+   "level": "B1",
    "term": "slovaque",
    "en": [
     "Slovak, Slovakian",
@@ -496565,8 +496577,8 @@
    ],
    "examples": [
     {
-     "fr": "Un guide slovaque nous a fait visiter le château.",
-     "en": "A Slovak guide showed us round the castle."
+     "fr": "Ma cousine est slovaque.",
+     "en": "My cousin is Slovak."
     }
    ]
   },

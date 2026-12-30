@@ -102,7 +102,8 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
      * The country where « Suisse » and « Japon » have a capital, and the other word where they have none:
      * « une montre suisse », « des japons anciens ». « Un Suisse », « le Suisse », « les Suisses », and « il est Suisse »
      * speak of people.
-     * Null for a feast that is someone's name or a place: « le lac Saint-Jean ».
+     * Null for a feast that is someone's name or a place, « le lac Saint-Jean », and for a person with the name of
+     * a country: « Maurice », « Dominique ».
      */
     fun nameOrNot(text: String, tokens: List<Token>, i: Int, word: MarkWord): MarkWord? {
         val token = tokens[i]
@@ -110,6 +111,7 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
         if (word.term in FEASTS && before !in BEFORE_FEASTS) return null
         // « Toussaint Louverture ».
         if (word.term in FEASTS && before != "la" && tokens.getOrNull(i + 1)?.let { text[it.start].isUpperCase() && joinable(text, tokens, i, 2) } == true) return null
+        if (PEOPLE_TOO[word.term]?.let { it != before } == true) return null
         val listed = words.listed(token.text).filter { !it.grammar }
         if (listed.size < 2) return word
         val other = listed.firstOrNull { !Articles.isName(it.term) } ?: word
@@ -645,6 +647,8 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
     internal companion object {
         /** Feasts with the name of a saint, and what stands before them: « à la Saint-Jean », « vacances de Toussaint ». */
         private val FEASTS = setOf("Saint-Jean", "Saint-Valentin", "Toussaint")
+        /** Countries that are also first names, and the word that tells the country: « à la Dominique », « l'île Maurice ». */
+        private val PEOPLE_TOO = mapOf("Dominique" to "la", "Maurice" to "île")
         private val BEFORE_FEASTS = setOf(null, "la", "de", "bonne", "joyeuse", "belle", "cette", "chaque", "pour", "avant", "après", "depuis", "et", "ou")
         /**
          * Whether « plu » at token [i] comes from « plaire » and not « pleuvoir »: with someone it pleased

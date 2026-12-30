@@ -273,7 +273,7 @@ class EnglishSpellingTest {
         val FRENCH = Regex("«[^»]*»")
         val WORD = Regex("\\p{L}+")
         val ENDING = Regex("i[sz](e|es|ed|ing|ation|ations|er|ers|able)$")
-        val ALWAYS_Z = "assizes capsize capsized maize oversized prize prized prizes resize resized seize seized seizes seizing size sizes sizing".split(' ')
+        val ALWAYS_Z = "assizes belize capsize capsized maize oversized prize prized prizes resize resized seize seized seizes seizing size sizes sizing".split(' ')
 
         /** The French ones are quoted in a note without « ». */
         val ALWAYS_S = """

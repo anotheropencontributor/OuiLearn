@@ -44,6 +44,7 @@ VERSION = re.compile(r'"version": \d+')
 def steps(versions, lexique=None, kaikki=None, words=()):
     """The scripts to run with their arguments. Each reads what the ones before it wrote."""
     yield "build_idioms.py",
+    yield "build_countries.py",
     if kaikki:
         yield "build_frequency_deck.py", lexique, kaikki, "--version", versions["frequency.json"], *words
     yield "apply_cefr_overrides.py",

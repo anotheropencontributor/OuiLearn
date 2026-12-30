@@ -74,6 +74,22 @@ class BundledDeckTest {
     private val decks = index.map { DeckParser.parse(File(dir, it.file).readText()) }
     private val written = decks.filter { it.id == "core" || it.id == "topics" }.flatMap { it.entries }
     private val all = decks.flatMap { it.entries }
+    /** The rows of tools/countries.tsv, which build_countries.py makes the cards of the countries from. */
+    private val countries = File(dir, "../../../../../tools/countries.tsv").readLines()
+        .filter { it.isNotBlank() && !it.startsWith("#") }.map { it.split('\t') }
+        .map { Country(it[1], it[2], it[3], it[4], it[6].split(";").filter(String::isNotBlank).map { name -> name.substringBefore(':').trim() }) }
+
+    private class Country(val id: String, val name: String, val gender: String, val preposition: String, val otherNames: List<String>) {
+        /** « À Cuba », and « en Israël » and « en Haïti », which have no article either. */
+        val hasArticle = preposition != "à" && id != "israel" && id != "haiti"
+        val shown get() = when {
+            gender.endsWith("pl") -> "les $name"
+            foldAccents(name).first() in "AEIOU" -> "l'$name"
+            gender == "m" -> "le $name"
+            else -> "la $name"
+        }
+    }
+
     private val situations = DeckParser.parseSituations(File(dir, "situations.json").readText())
 
     /**
@@ -596,7 +612,9 @@ class BundledDeckTest {
             }.map { "${e.id}: ${it.term}" }
         }.toSet()
         val waiting = testResource("waiting-alternatives.txt").decodeToString().lines().filter { it.isNotBlank() && !it.startsWith("#") }.toSet()
-        assertEquals(emptySet(), dead - waiting, "A tap on these does nothing. Give the word a card, name its card in AlternativeLinks.kt, or take it off")
+        // « Le Bélarus » is another name of the country whose page is open, which its note explains.
+        val names = countries.flatMap { country -> country.otherNames.map { "${country.id}: $it" } }.toSet()
+        assertEquals(emptySet(), dead - waiting - names, "A tap on these does nothing. Give the word a card, name its card in AlternativeLinks.kt, or take it off")
         assertEquals(emptySet(), waiting - dead, "These open something now. Remove them from waiting-alternatives.txt")
         // A card that isn't listed opens only from a page that isn't either (« cul » from « faux-cul »).
         val crude = all.filterNot { it.unlisted }.flatMap { e ->
@@ -727,8 +745,10 @@ class BundledDeckTest {
             // The card for « poêle » is the frying pan, « la poêle ».
             "cuisiniere: poêle",
         )
+        // « Le Bélarus » is « la Biélorussie », and « la RDC » is short for its full name.
+        val names = countries.flatMap { country -> country.otherNames.map { "${country.id}: $it" } }
         val found = written.flatMap { e -> e.variants.filter { it.card == null }.map { "${e.id}: ${it.term}" } }.toSet()
-        assertEquals(same + regional, found)
+        assertEquals(same + regional + names, found)
     }
 
     @Test
@@ -753,11 +773,7 @@ class BundledDeckTest {
                 "tp-assemblee-nationale", "tp-senat", "tp-chambre-des-communes", "tp-premier-ministre", "tp-49-3", "tp-moyen-age",
                 "nouvel-an", "saint-valentin", "toussaint", "saint-jean", "mardi-gras", "chandeleur", "aid", "qc-action-de-grace", "pentecote",
                 "coupe-du-monde", "jeux-olympiques",
-                "france", "quebec", "canada", "belgique", "suisse-pays", "luxembourg", "angleterre", "ecosse", "irlande", "royaume-uni",
-                "etats-unis", "allemagne", "espagne", "italie", "portugal", "pays-bas", "grece", "pologne", "russie", "ukraine", "turquie", "japon",
-                "chine", "inde", "mexique", "bresil", "maroc", "algerie", "tunisie", "senegal", "australie", "europe", "afrique", "asie",
-                "amerique",
-            ),
+            ) + countries.filter { it.hasArticle }.map { it.id },
             names,
             "A new noun starting with a capital or a number is shown with le, la or l'; add it here if it is a name",
         )
@@ -820,9 +836,32 @@ class BundledDeckTest {
     }
 
     @Test
+    fun everyCountryIsShownWithItsArticle() {
+        val byId = all.associateBy { it.id }
+        assertTrue(countries.size > 200)
+        assertEquals(
+            countries.associate { it.id to it.shown.takeIf { _ -> it.hasArticle } },
+            countries.associate { it.id to Articles.withArticle(byId.getValue(it.id)) },
+        )
+        // « Vient du Sénégal » and « habite au Sénégal » have to agree with « le Sénégal ».
+        for (country in countries) {
+            val examples = byId.getValue(country.id).examples.map { it.fr }
+            assertEquals("Ma cousine habite ${country.preposition} ${country.name}.", examples[1])
+            val from = when (country.preposition) {
+                "au" -> "du "
+                "aux" -> "des "
+                "à la" -> "de la "
+                else -> if (country.shown.startsWith("l'") || country.id == "haiti") "d'" else if (country.name.startsWith("République")) "de la " else "de "
+            }
+            assertEquals("Mon cousin vient $from${country.name}.", examples[0])
+        }
+    }
+
+    @Test
     fun nounsShownWithTheDefiniteArticleExist() {
         // The longer list has a test of its own, below.
-        val definite = all.filter { Articles.takesDefinite(it) && it.id !in NounsWithoutUn.WITH_LE }
+        val names = countries.map { it.id }.toSet()
+        val definite = all.filter { Articles.takesDefinite(it) && it.id !in NounsWithoutUn.WITH_LE && it.id !in names }
         val shown = definite.associate { it.id to Articles.withArticle(it) }
         assertEquals(
             mapOf(
@@ -859,41 +898,6 @@ class BundledDeckTest {
                 "fete-des-peres" to "la fête des Pères",
                 "pere-noel" to "le père Noël",
                 "eau-du-robinet" to "l'eau du robinet",
-                "france" to "la France",
-                "quebec" to "le Québec",
-                "canada" to "le Canada",
-                "belgique" to "la Belgique",
-                "suisse-pays" to "la Suisse",
-                "luxembourg" to "le Luxembourg",
-                "angleterre" to "l'Angleterre",
-                "ecosse" to "l'Écosse",
-                "irlande" to "l'Irlande",
-                "royaume-uni" to "le Royaume-Uni",
-                "etats-unis" to "les États-Unis",
-                "allemagne" to "l'Allemagne",
-                "espagne" to "l'Espagne",
-                "italie" to "l'Italie",
-                "portugal" to "le Portugal",
-                "pays-bas" to "les Pays-Bas",
-                "grece" to "la Grèce",
-                "pologne" to "la Pologne",
-                "russie" to "la Russie",
-                "ukraine" to "l'Ukraine",
-                "turquie" to "la Turquie",
-                "japon" to "le Japon",
-                "chine" to "la Chine",
-                "inde" to "l'Inde",
-                "mexique" to "le Mexique",
-                "bresil" to "le Brésil",
-                "maroc" to "le Maroc",
-                "algerie" to "l'Algérie",
-                "tunisie" to "la Tunisie",
-                "senegal" to "le Sénégal",
-                "australie" to "l'Australie",
-                "europe" to "l'Europe",
-                "afrique" to "l'Afrique",
-                "asie" to "l'Asie",
-                "amerique" to "l'Amérique",
                 "lx-nord-noun" to "le nord",
                 "lx-sud-noun" to "le sud",
                 "lx-est-noun" to "l'est",
@@ -1078,11 +1082,12 @@ class BundledDeckTest {
         val others = listOf(
             "midi", "minuit", "bâbord", "tribord", "cache-cache", "colin-maillard", "internet", "antan", "berne", "cesse", "confesse",
             "conteste", "encombre", "guise", "main-forte", "partance", "passe-passe", "venant", "verse", "vrac",
-            "Pâques", "Halloween", "Haïti", "Hanoukka",
+            "Pâques", "Halloween", "Hanoukka",
             "amont", "aval", "surnombre", "perpette", "roche-papier-ciseaux", "pierre-feuille-ciseaux",
         )
         val alone = all.filter { Articles.takesNone(it) }
-        assertEquals((months + others).sorted(), alone.map { it.term }.sorted())
+        val countries = countries.filterNot { it.hasArticle }.map { it.name }
+        assertEquals((months + others + countries).sorted(), alone.map { it.term }.sorted())
         for (entry in alone) {
             assertEquals(null, Articles.withArticle(entry), entry.id)
             assertFalse(GenderTrainer.asks(entry, Region.France, emptySet()), "${entry.id} in Le or la")
@@ -1127,10 +1132,11 @@ class BundledDeckTest {
 
     @Test
     fun noWordIsInTwoDecks() {
-        // « Le Japon » is the country, « un japon » its porcelain.
+        // « Le Japon » is the country, « un japon » its porcelain, as « une grenade » is no island.
+        val names = countries.map { it.id }.toSet()
         // « Écœurant » is sickening everywhere, and high praise in Québec: a card for each, linked in differences.json.
         // So are « un box », a stall, and « la box », the router, and « une lime », a file and the fruit.
-        val byTerm = all.filter { it.type == EntryType.Word && it.id !in setOf("lx-japon-noun", "qc-ecoeurant", "box-internet", "qc-lime") }
+        val byTerm = all.filter { it.type == EntryType.Word && it.id !in names && it.id !in setOf("qc-ecoeurant", "box-internet", "qc-lime") }
             .groupBy { "${it.term.lowercase()}|${it.pos}" }.filterValues { it.size > 1 }
         assertTrue(byTerm.isEmpty(), "Same word in several entries: ${byTerm.values.map { g -> g.map { it.id } }}")
     }

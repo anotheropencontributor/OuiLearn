@@ -217,6 +217,7 @@ Look here first for a point of grammar in the outline. Each line has the point, 
 ## Topics, for `topic`
 
 - `people` | Introducing yourself and others | Names, age, nationality, family, looks, and personality.
+- `countries` | Countries and nationalities | Countries, continents, nationalities, and « en », « au », or « aux ».
 - `daily` | Daily life and routine | The time of day, the week, getting up, chores, and habits.
 - `dates` | Dates, numbers, and measures | Months, years, counting, amounts, weights, and sizes.
 - `colours` | Colours and shapes | Colours, light and dark shades, shapes, and sizes.
@@ -490,7 +491,7 @@ Each has its title, its author, and its number of words. Some name the topics th
 - `affiche-poubelles` | L'affiche du local à poubelles | OuiLearn | 240 | France | goes with environment, housing
 - `cendrillon-simple` | Cendrillon | Charles Perrault, retold | 240 | goes with housing, emotions
 - `oiseau-bleu-simple` | L'Oiseau bleu | Madame d'Aulnoy, retold | 250 | goes with animals, emotions
-- `tour-du-monde-simple` | Le Tour du monde en quatre-vingts jours | Jules Verne, retold | 260 | goes with travel
+- `tour-du-monde-simple` | Le Tour du monde en quatre-vingts jours | Jules Verne, retold | 260 | goes with travel, countries
 - `fees-simple` | Les fées | Charles Perrault, retold | 260
 - `chasse-galerie-simple` | La chasse-galerie | Honoré Beaugrand, retold | 260 | Québec | goes with travel
 - `belle-bete-simple` | La Belle et la Bête | Jeanne-Marie Leprince de Beaumont, retold | 270 | goes with emotions

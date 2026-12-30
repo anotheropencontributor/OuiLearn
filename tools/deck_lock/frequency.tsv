@@ -391,7 +391,7 @@ lx-affronter-verb	affronter	verbe	B1						to face, to confront | (s'affronter) t
 lx-affubler-verb	affubler	verbe	C2						to rig out, to deck out (in odd clothes) | to saddle (someone) with (a name)			
 lx-affut-noun	affût	nom	C1	m					(à l'affût de) on the lookout for | hide, blind (for hunting) | gun carriage			
 lx-affuter-verb	affûter	verbe	C1						to sharpen, to whet (e.g. a tool) | to hone (a skill)	aiguiser	émousser	
-lx-afghan-adj	afghan	adjectif	B2		afghane				Afghan			
+lx-afghan-adj	afghan	adjectif	B1		afghane				Afghan			
 lx-africain-adj	africain	adjectif	A2		africaine				African			
 lx-afro-americain-adj	afro-américain	adjectif	C1		afro-américaine				African American, Afro-American			
 lx-agacant-adj	agaçant	adjectif	B2		agaçante				annoying	énervant | achalant (region: qc; register: familier)		
@@ -504,7 +504,7 @@ lx-alarmant-adj	alarmant	adjectif	C1		alarmante				alarming	inquiétant	rassuran
 lx-alarme-noun	alarme	nom	A2	f					alarm			
 lx-alarmer-verb	alarmer	verbe	C1						to alarm (alert)	inquiéter	rassurer	
 lx-alarmiste-adj	alarmiste	adjectif	C2						alarmist		rassurant	
-lx-albanais-noun	albanais	nom	C2	m	albanaise				Albanian (language) | (as an adjective) Albanian			
+lx-albanais-noun	albanais	nom	B2	m	albanaise				Albanian (language) | (as an adjective) Albanian			
 lx-albatre-noun	albâtre	nom	C2	m					alabaster			
 lx-albatros-noun	albatros	nom	C2	m					albatross			
 lx-albinos-noun	albinos	nom	C2	mf					albino			
@@ -1177,7 +1177,7 @@ lx-ascenseur-noun	ascenseur	nom	A2	m					lift (UK), elevator (US) | scroll bar
 lx-ascension-noun	ascension	nom	C1	f					ascent | ascension		descente	
 lx-asexue-adj	asexué	adjectif	C2		asexuée				asexual, sexless	asexuel		
 lx-ashram-noun	ashram	nom	C2	m					ashram			
-lx-asiatique-adj	asiatique	adjectif	B1						Asian			
+lx-asiatique-adj	asiatique	adjectif	A2						Asian			
 lx-asile-noun	asile	nom	B1	m					asylum, refuge | (dated) mental hospital	refuge | hôpital psychiatrique | asile psychiatrique		
 lx-asocial-adj	asocial	adjectif	C2		asociale				antisocial, asocial		sociable	
 lx-aspect-noun	aspect	nom	B1	m					aspect, side (of a question) | look, appearance			
@@ -1890,7 +1890,7 @@ lx-beignet-noun	beignet	nom	B1	m					doughnut | fritter	beigne (region: qc)
 lx-belement-noun	bêlement	nom	C2	m					bleat, bleating			
 lx-beler-verb	bêler	verbe	C2						to bleat			
 lx-belette-noun	belette	nom	C1	f					weasel | (Québec, informal) nosy person			
-lx-belge-adj	belge	adjectif	A2						Belgian, from Belgium			
+lx-belge-adj	belge	adjectif	A1						Belgian, from Belgium			
 lx-belier-noun	bélier	nom	C1	m					ram (sheep) | battering ram		brebis	
 lx-belladone-noun	belladone	nom	C2	f					deadly nightshade, belladonna			
 lx-bellatre-noun	bellâtre	nom	C2	m					vain, foppish good-looker			
@@ -2068,7 +2068,7 @@ lx-bipeur-noun	bipeur	nom	C2	m					pager, beeper
 lx-bipolaire-adj	bipolaire	adjectif	C1						bipolar	maniaco-dépressif		
 lx-bique-noun	bique	nom	C2	f		familier			nanny goat | (vieille bique) old bag			
 lx-biquet-noun	biquet	nom	C2	m		familier			kid (young goat) | (informal) darling, pet	chevreau		
-lx-birman-adj	birman	adjectif	C2		birmane				Burmese | (le birman) Burmese (language)			
+lx-birman-adj	birman	adjectif	B1		birmane				Burmese | (le birman) Burmese (language)			
 lx-bis-adj	bis	adjectif	C2		bise				greyish-brown (pain bis: brown bread)			
 lx-bis-adv	bis	adverbe	C2						again (a second time) | encore | (after a number) a, as in 12 bis for 12a			
 lx-bis-noun	bis	nom	C2	m					encore			
@@ -2194,7 +2194,7 @@ lx-bol-noun	bol	nom	A1	m					bowl | (France, informal) luck
 lx-bolchevique-adj	bolchevique	adjectif	C2						Bolshevik			
 lx-bolide-noun	bolide	nom	C1	m					racing car, fast car | fireball (meteor)			
 lx-bolivar-noun	bolivar	nom	C2	m					bolívar			
-lx-bolivien-adj	bolivien	adjectif	C2		bolivienne				Bolivian			
+lx-bolivien-adj	bolivien	adjectif	B1		bolivienne				Bolivian			
 lx-bolognais-adj	bolognais	adjectif	C2		bolognaise				Bolognese			
 lx-bombardement-noun	bombardement	nom	C1	m					bombing, bombardment			
 lx-bombarder-verb	bombarder	verbe	B2						to bomb, to shell | to bombard			
@@ -2588,7 +2588,7 @@ lx-building-noun	building	nom	C1	m					tower block, high-rise	gratte-ciel | tour
 lx-buisson-noun	buisson	nom	B2	m					bush			
 lx-buissonnier-adj	buissonnier	adjectif	C2		buissonnière				(faire l'école buissonnière) to play truant (UK), to play hooky (US)			
 lx-bulbe-noun	bulbe	nom	C2	m					bulb (of a plant) | onion dome	oignon		
-lx-bulgare-adj	bulgare	adjectif	B2						Bulgarian | (le bulgare) Bulgarian (language)			
+lx-bulgare-adj	bulgare	adjectif	B1						Bulgarian | (le bulgare) Bulgarian (language)			
 lx-bull-noun	bull	nom	C1	m		familier			bulldozer	bulldozer		
 lx-bulldozer-noun	bulldozer	nom	C1	m					bulldozer	bull (register: familier)		
 lx-bulle-noun	bulle	nom	B1	f					bubble | speech bubble, thought bubble			
@@ -2769,7 +2769,7 @@ lx-calvitie-noun	calvitie	nom	C2	f					baldness
 lx-camarade-noun	camarade	nom	A2	mf					friend, mate (at school, at work) | comrade	ami | compagnon | copain (register: familier)		
 lx-camaraderie-noun	camaraderie	nom	C1	f					camaraderie			
 lx-camaro-noun	camaro	nom	C2	m		familier			(dated) pal, comrade	copain (register: familier)		
-lx-cambodgien-adj	cambodgien	adjectif	C2		cambodgienne				Cambodian			
+lx-cambodgien-adj	cambodgien	adjectif	B1		cambodgienne				Cambodian			
 lx-cambouis-noun	cambouis	nom	C2	m					dirty grease, dirty oil, sludge (mettre les mains dans le cambouis: to get one's hands dirty)			
 lx-cambrer-verb	cambrer	verbe	C2						to arch (one's back, feet, etc.)			
 lx-cambriolage-noun	cambriolage	nom	B2	m					burglary, robbery			
@@ -6143,7 +6143,7 @@ lx-dominateur-adj	dominateur	adjectif	C2		dominatrice				dominating, domineering
 lx-dominateur-noun	dominateur	nom	C2	mf	dominatrice				dominator, ruler, tyrant	tyran		
 lx-domination-noun	domination	nom	C1	f					domination		soumission	
 lx-dominer-verb	dominer	verbe	B1						to dominate | to tower over	surpasser		
-lx-dominicain-adj	dominicain	adjectif	C2		dominicaine				Dominican			
+lx-dominicain-adj	dominicain	adjectif	B1		dominicaine				Dominican			
 lx-dominical-adj	dominical	adjectif	C2		dominicale				Sunday			
 lx-dominion-noun	dominion	nom	C1	m					dominion			
 lx-domino-noun	domino	nom	C1	m					domino			
@@ -7315,7 +7315,7 @@ lx-eternuement-noun	éternuement	nom	B2	m					sneeze
 lx-eternuer-verb	éternuer	verbe	A2						to sneeze			
 lx-ethanol-noun	éthanol	nom	C2	m					ethanol			
 lx-ether-noun	éther	nom	C1	m					ether			
-lx-ethiopien-adj	éthiopien	adjectif	C2		éthiopienne				Ethiopian			
+lx-ethiopien-adj	éthiopien	adjectif	A2		éthiopienne				Ethiopian			
 lx-ethique-adj	éthique	adjectif	C1						ethical	moral		
 lx-ethique-noun	éthique	nom	B2	f					ethics			
 lx-ethnie-noun	ethnie	nom	C2	f					ethnic group			
@@ -7380,7 +7380,7 @@ lx-euphemisme-noun	euphémisme	nom	C1	m					euphemism
 lx-euphorie-noun	euphorie	nom	C1	f					euphoria		abattement	
 lx-euphorique-adj	euphorique	adjectif	C2						euphoric, very happy, exhilarated		abattu	
 lx-euro-noun	euro	nom	A1	m					euro (currency)			
-lx-europeen-adj	européen	adjectif	A2		européenne				European			
+lx-europeen-adj	européen	adjectif	A1		européenne				European			
 lx-euthanasie-noun	euthanasie	nom	C2	f					euthanasia			
 lx-evacuation-noun	évacuation	nom	B2	f					evacuation | drainage			
 lx-evacuer-verb	évacuer	verbe	B1						to evacuate			
@@ -8746,7 +8746,7 @@ lx-geologue-noun	géologue	nom	C1	mf					geologist
 lx-geometre-noun	géomètre	nom	C2	mf					land surveyor, surveyor	arpenteur		
 lx-geometrie-noun	géométrie	nom	C1	f					geometry			
 lx-geometrique-adj	géométrique	adjectif	C2						geometric			
-lx-georgien-adj	géorgien	adjectif	C2		géorgienne				Georgian | (le géorgien) Georgian (language)			
+lx-georgien-adj	géorgien	adjectif	B2		géorgienne				Georgian | (le géorgien) Georgian (language)			
 lx-gerable-adj	gérable	adjectif	C2						manageable		ingérable	
 lx-geranium-noun	géranium	nom	C2	m					geranium	pélargonium		
 lx-gerant-noun	gérant	nom	B1	mf	gérante				manager (of a shop, a restaurant)	manager		
@@ -9213,7 +9213,7 @@ lx-haillon-noun	haillons	nom	C2	mpl					(en haillons) in rags | rags	guenille | 
 lx-haine-noun	haine	nom	B1	f					hatred, hate		amour	
 lx-haineux-adj	haineux	adjectif	C1		haineuse				full of hatred, hateful			
 lx-hair-verb	haïr	verbe	B1						to hate	détester	aimer | adorer	
-lx-haitien-adj	haïtien	adjectif	B1		haïtienne				Haitian			
+lx-haitien-adj	haïtien	adjectif	A2		haïtienne				Haitian			
 lx-haitien-noun	haïtien	nom	B1	m					Haitian Creole, Haitian (language)	créole haïtien		
 lx-haleine-noun	haleine	nom	B2	f					breath			
 lx-haletant-adj	haletant	adjectif	C1		haletante				breathless, panting | gripping (suspense)	essoufflé		
@@ -10051,7 +10051,7 @@ lx-individuellement-adv	individuellement	adverbe	C1						individually | personal
 lx-indivisible-adj	indivisible	adjectif	C2						indivisible		divisible	
 lx-indolore-adj	indolore	adjectif	C1						painless		douloureux	
 lx-indomptable-adj	indomptable	adjectif	C2						untamable, indomitable		domptable	
-lx-indonesien-adj	indonésien	adjectif	B1		indonésienne				Indonesian | (l'indonésien) Indonesian (language)			
+lx-indonesien-adj	indonésien	adjectif	A2		indonésienne				Indonesian | (l'indonésien) Indonesian (language)			
 lx-indu-adj	indu	adjectif	C2		indue				undue, unwarranted (à une heure indue: at an ungodly hour)			
 lx-indubitablement-adv	indubitablement	adverbe	C2						undoubtedly, unquestionably, indubitably	incontestablement | indéniablement		
 lx-induction-noun	induction	nom	C2	f					induction			
@@ -10540,7 +10540,7 @@ lx-ionique-adj	ionique	adjectif	C2						ionic (of ions) | Ionic (order of column
 lx-ionisation-noun	ionisation	nom	C2	f					ionisation			
 lx-iota-noun	iota	nom	C2	m					iota (Greek letter) | jot, iota (negligible amount)			
 lx-irakien-adj	irakien	adjectif	B1		irakienne				Iraqi			
-lx-iranien-adj	iranien	adjectif	B1		iranienne				Iranian			
+lx-iranien-adj	iranien	adjectif	A2		iranienne				Iranian			
 lx-irascible-adj	irascible	adjectif	C2						short-tempered, quick-tempered, irascible	coléreux | soupe au lait (card: etre-soupe-au-lait; register: familier) | irritable | emporté | colérique		
 lx-iris-noun	iris	nom	C1	m					iris			
 lx-iriser-verb	iriser	verbe	C2						to make iridescent | (s'iriser) to become iridescent			
@@ -10590,7 +10590,7 @@ lx-ischemique-adj	ischémique	adjectif	C2						ischaemic
 lx-islam-noun	islam	nom	C1	m					Islam			
 lx-islamique-adj	islamique	adjectif	C1						Islamic, of Islam			
 lx-islamiste-adj	islamiste	adjectif	C2						Islamist			
-lx-islandais-adj	islandais	adjectif	C2		islandaise				Icelandic | (l'islandais) Icelandic (language)			
+lx-islandais-adj	islandais	adjectif	B2		islandaise				Icelandic | (l'islandais) Icelandic (language)			
 lx-isolant-noun	isolant	nom	C2	m					insulator, insulating material		conducteur	
 lx-isolation-noun	isolation	nom	B2	f					insulation (against heat, cold, noise) | isolation (of a fault, a virus)			
 lx-isole-adj	isolé	adjectif	B2		isolée				isolated			
@@ -10622,7 +10622,7 @@ lx-jalousement-adv	jalousement	adverbe	C2						jealously
 lx-jalouser-verb	jalouser	verbe	C1						to be jealous of, to envy	envier		
 lx-jalousie-noun	jalousie	nom	B1	f					jealousy | slatted blind			
 lx-jaloux-adj	jaloux	adjectif	A2		jalouse				jealous			
-lx-jamaicain-adj	jamaïcain	adjectif	C2		jamaïcaine				Jamaican			
+lx-jamaicain-adj	jamaïcain	adjectif	B2		jamaïcaine				Jamaican			
 lx-jamais-adv	jamais	adverbe	A1						never | ever		toujours	
 lx-jambe-noun	jambe	nom	A1	f					leg			
 lx-jambiere-noun	jambière	nom	C2	f					leg warmer, legging | shin pad | greave			
@@ -11127,7 +11127,7 @@ lx-libraire-noun	libraire	nom	B1	mf					bookseller
 lx-libre-adj	libre	adjectif	A1						free | vacant, available	disponible	occupé	
 lx-libre-echange-noun	libre-échange	nom	C2	m					free trade			
 lx-librement-adv	librement	adverbe	B1						freely			
-lx-libyen-adj	libyen	adjectif	C2		libyenne				Libyan			
+lx-libyen-adj	libyen	adjectif	B1		libyenne				Libyan			
 lx-lice-noun	lice	nom	C2	f					(entrer en lice) to enter the lists, to join the contest | lists, arena			
 lx-licence-noun	licence	nom	B1	f					bachelor's degree (in France, three years) | licence, permit			
 lx-licencie-noun	licencié	nom	C2	mf	licenciée				graduate (holder of a licence degree) | member (of a sports federation) | laid-off employee			
@@ -11222,7 +11222,7 @@ lx-litteral-adj	littéral	adjectif	C1		littérale				literal	propre	figuré
 lx-litteralement-adv	littéralement	adverbe	B1						literally			
 lx-litterature-noun	littérature	nom	B1	f					literature			
 lx-littoral-noun	littoral	nom	C2	m					coast, coastline	côte		
-lx-lituanien-adj	lituanien	adjectif	C2		lituanienne				Lithuanian | (le lituanien) Lithuanian (language)			
+lx-lituanien-adj	lituanien	adjectif	B2		lituanienne				Lithuanian | (le lituanien) Lithuanian (language)			
 lx-live-noun	live	nom	C2	m					livestream, live broadcast | live recording, live album	direct		
 lx-livide-adj	livide	adjectif	C2						deathly pale, pallid	blême | blafard		
 lx-lividite-noun	lividité	nom	C2	f					lividity			
@@ -11557,7 +11557,7 @@ lx-malpoli-adj	malpoli	adjectif	B1		malpolie				rude, impolite	impoli	poli
 lx-malpropre-noun	malpropre	nom	C2	mf					(comme un malpropre) like a dog, unceremoniously			
 lx-malsain-adj	malsain	adjectif	C1		malsaine				unhealthy, unwholesome		sain	
 lx-malt-noun	malt	nom	C1	m					malt			
-lx-maltais-adj	maltais	adjectif	C2		maltaise				Maltese | (le maltais) Maltese (language)			
+lx-maltais-adj	maltais	adjectif	B2		maltaise				Maltese | (le maltais) Maltese (language)			
 lx-malter-verb	malter	verbe	C2						to malt			
 lx-maltraitance-noun	maltraitance	nom	C1	f					abuse, ill-treatment, maltreatment		bientraitance	
 lx-maltraiter-verb	maltraiter	verbe	B2						to mistreat			
@@ -12309,7 +12309,7 @@ lx-mondial-adj	mondial	adjectif	B1		mondiale				global, worldwide		local
 lx-mondialement-adv	mondialement	adverbe	C2						globally, worldwide, throughout the world	universellement		
 lx-mondialisation-noun	mondialisation	nom	B2	f					globalisation	globalisation		
 lx-monetaire-adj	monétaire	adjectif	C1						monetary (le Fonds monétaire international)			
-lx-mongol-adj	mongol	adjectif	C2		mongole				Mongolian, Mongol | (le mongol) Mongolian (language)			
+lx-mongol-adj	mongol	adjectif	B2		mongole				Mongolian, Mongol | (le mongol) Mongolian (language)			
 lx-mongolien-noun	mongolien	nom	C2	m				yes	(offensive, dated) person with Down syndrome			
 lx-moniteur-noun	moniteur	nom	B1	mf	monitrice				instructor (driving, skiing) | (le) monitor, screen			
 lx-monitoring-noun	monitoring	nom	C2	m					monitoring	surveillance		
@@ -12675,7 +12675,7 @@ lx-necrophilie-noun	nécrophilie	nom	C2	f					necrophilia
 lx-necrose-noun	nécrose	nom	C2	f					necrosis			
 lx-necroser-verb	nécroser	verbe	C2						to necrotise			
 lx-nectar-noun	nectar	nom	C1	m					nectar			
-lx-neerlandais-adj	néerlandais	adjectif	B1		néerlandaise				Dutch | (le néerlandais) Dutch (language)	hollandais		
+lx-neerlandais-adj	néerlandais	adjectif	A2		néerlandaise				Dutch | (le néerlandais) Dutch (language)	hollandais		
 lx-nef-noun	nef	nom	C2	f					nave | (literary, dated) ship			
 lx-nefaste-adj	néfaste	adjectif	C1						harmful, damaging | ill-fated	préjudiciable | nuisible	bénéfique	
 lx-negatif-adj	négatif	adjectif	A2		négative				negative		positif	
@@ -12761,8 +12761,8 @@ lx-niece-noun	nièce	nom	A1	f					niece
 lx-nier-verb	nier	verbe	B1						to deny		avouer | admettre	
 lx-nietzscheen-adj	nietzschéen	adjectif	C2		nietzschéenne				Nietzschean			
 lx-nigaud-noun	nigaud	nom	C1	mf	nigaude				simpleton, ninny	benêt		
-lx-nigerian-adj	nigérian	adjectif	C2		nigériane				Nigerian			
-lx-nigerien-adj	nigérien	adjectif	C2		nigérienne				Nigerien (of Niger)			
+lx-nigerian-adj	nigérian	adjectif	A2		nigériane				Nigerian			
+lx-nigerien-adj	nigérien	adjectif	B1		nigérienne				Nigerien (of Niger)			
 lx-niquer-verb	niquer	verbe	B2			vulgaire		yes	to fuck, to shag, to screw | to deceive | to break, to destroy	baiser (register: vulgaire) | défoncer (register: vulgaire)		
 lx-nirvana-noun	nirvana	nom	C1	m					nirvana			
 lx-nitrate-noun	nitrate	nom	C1	m					nitrate			
@@ -12811,7 +12811,7 @@ lx-nonchalant-adj	nonchalant	adjectif	C2		nonchalante				nonchalant, casual, lai
 lx-nonne-noun	nonne	nom	C1	f					nun	religieuse		
 lx-nope-noun	nope	nom	C2	f				yes	knot, burl (flaw in cloth)			
 lx-nord-americain-adj	nord-américain	adjectif	C2		nord-américaine				North American			
-lx-nord-coreen-adj	nord-coréen	adjectif	C2		nord-coréenne				North Korean		sud-coréen	
+lx-nord-coreen-adj	nord-coréen	adjectif	B1		nord-coréenne				North Korean		sud-coréen	
 lx-nord-est-noun	nord-est	nom	A2	m					north-east		sud-ouest	
 lx-nord-noun	nord	nom	A1	m					north		sud	
 lx-nord-ouest-noun	nord-ouest	nom	A2	m					north-west		sud-est	
@@ -13311,7 +13311,7 @@ lx-paisible-adj	paisible	adjectif	B2						peaceful	calme | tranquille
 lx-paisiblement-adv	paisiblement	adverbe	C1						peacefully	tranquillement		
 lx-paitre-verb	paître	verbe	C1						to graze	brouter		
 lx-paix-noun	paix	nom	A2	f					peace		guerre	
-lx-pakistanais-adj	pakistanais	adjectif	B1		pakistanaise				Pakistani			
+lx-pakistanais-adj	pakistanais	adjectif	A2		pakistanaise				Pakistani			
 lx-pal-noun	pal	nom	C2	m					stake | pale (in heraldry)	pieu		
 lx-palabre-noun	palabres	nom	C2	fpl					palaver, endless discussion			Also masculine: de longs palabres.
 lx-palabrer-verb	palabrer	verbe	C2						to talk at length, to palaver			
@@ -13987,7 +13987,7 @@ lx-philanthrope-noun	philanthrope	nom	C1	mf					philanthropist
 lx-philanthropie-noun	philanthropie	nom	C2	f					philanthropy			
 lx-philanthropique-adj	philanthropique	adjectif	C2						philanthropic			
 lx-philharmonique-adj	philharmonique	adjectif	C2						philharmonic			
-lx-philippin-adj	philippin	adjectif	C2		philippine				Filipino, Philippine			
+lx-philippin-adj	philippin	adjectif	A2		philippine				Filipino, Philippine			
 lx-philistin-noun	philistin	nom	C2	m					philistine			
 lx-philosophal-adj	philosophale	adjectif	C2						philosopher's, alchemist's			
 lx-philosophe-noun	philosophe	nom	B2	mf					philosopher | (as an adjective) philosophical			
@@ -15200,7 +15200,7 @@ lx-quatre-quarts-noun	quatre-quarts	nom	C2	m					pound cake
 lx-quatrieme-adj	quatrième	adjectif	A2						fourth			In France, « la quatrième » is the third year of « collège », at about 13.
 lx-quatriemement-adv	quatrièmement	adverbe	B1						fourthly			
 lx-quatuor-noun	quatuor	nom	C1	m					quartet			
-lx-quebecois-adj	québécois	adjectif	B1		québécoise				Québécois, from Québec			
+lx-quebecois-adj	québécois	adjectif	A1		québécoise				Québécois, from Québec			
 lx-quelconque-adj	quelconque	adjectif	B1						any, some | ordinary, mediocre			
 lx-quelquefois-adv	quelquefois	adverbe	B1						sometimes	parfois		
 lx-quemander-verb	quémander	verbe	C2						to beg for	mendier		
@@ -16561,7 +16561,7 @@ lx-roulette-noun	roulette	nom	B2	f					small wheel, castor | roulette | (informa
 lx-roulis-noun	roulis	nom	C2	m					rolling, swaying, sway, rocking			
 lx-roulotte-noun	roulotte	nom	C1	f					caravan (horse-drawn, of travellers), trailer | (Québec) caravan (UK), travel trailer (US)			
 lx-roulure-noun	roulure	nom	C2	f					shake (crack in timber between growth rings)			
-lx-roumain-adj	roumain	adjectif	B1		roumaine				Romanian | (le roumain) Romanian (language)			
+lx-roumain-adj	roumain	adjectif	A2		roumaine				Romanian | (le roumain) Romanian (language)			
 lx-round-noun	round	nom	B2	m					round	reprise		
 lx-roupie-noun	roupie	nom	C1	f					rupee			
 lx-roupiller-verb	roupiller	verbe	C1			familier			to sleep, to snooze	dormir		
@@ -16726,7 +16726,7 @@ lx-salto-noun	salto	nom	C2	m					somersault, flip
 lx-saluer-verb	saluer	verbe	A2						to greet, to say hello to | to wave to, to salute, to bow to			
 lx-salutaire-adj	salutaire	adjectif	C2						salutary, beneficial	bénéfique | bienfaisant	néfaste	
 lx-salutation-noun	salutation	nom	A2	f					greeting | closing words (of a letter)			
-lx-salvadorien-adj	salvadorien	adjectif	C2		salvadorienne				Salvadoran			
+lx-salvadorien-adj	salvadorien	adjectif	B1		salvadorienne				Salvadoran			
 lx-salvateur-adj	salvateur	adjectif	C2		salvatrice				saving, life-saving, salutary			
 lx-salve-noun	salve	nom	C1	f					salvo, volley | (salve d'applaudissements) round of applause			
 lx-samaritain-noun	samaritain	nom	C1	m					Samaritan (le bon Samaritain: the good Samaritan)			
@@ -16766,7 +16766,7 @@ lx-sanskrit-noun	sanskrit	nom	C2	m					Sanskrit
 lx-santal-noun	santal	nom	C2	m					sandalwood			
 lx-sante-noun	santé	nom	A2	f					health		maladie	
 lx-santiag-noun	santiag	nom	C2	f		familier	fr		cowboy boot	botte de cowboy		
-lx-saoudien-adj	saoudien	adjectif	B2		saoudienne				Saudi, Saudi Arabian	saoudite		
+lx-saoudien-adj	saoudien	adjectif	B1		saoudienne				Saudi, Saudi Arabian	saoudite		
 lx-saoul-adj	saoul	adjectif	B1		saoule				drunk	ivre | beurré (region: fr; register: familier) | bourré (region: fr; register: familier)	sobre	
 lx-saouler-verb	saouler	verbe	B2						(informal) to get on (someone's) nerves | to get (someone) drunk | (se saouler) to get drunk	soûler		
 lx-sape-noun	sapes	nom	C2	fpl					(informal) clothes, gear | (la sape) sap, undermining	vêtement		
@@ -17064,7 +17064,7 @@ lx-sequestre-noun	séquestre	nom	C2	m					sequestration, escrow (mettre sous sé
 lx-sequestrer-verb	séquestrer	verbe	C1						to hold captive, to confine illegally | to impound, to sequester		libérer	
 lx-sequin-noun	sequin	nom	C2	m					sequin (on clothes) | sequin (old gold coin of Venice)	paillette		
 lx-sequoia-noun	séquoia	nom	C2	m					sequoia			
-lx-serbe-noun	serbe	nom	C1	m					Serbian (language) | (as an adjective) Serbian			
+lx-serbe-noun	serbe	nom	B1	m					Serbian (language) | (as an adjective) Serbian			
 lx-serein-adj	serein	adjectif	C1		sereine				serene, calm, untroubled | clear (sky)	calme	anxieux	
 lx-sereinement-adv	sereinement	adverbe	C2						serenely, calmly	calmement	nerveusement	
 lx-serenade-noun	sérénade	nom	C1	f					serenade			
@@ -17263,7 +17263,7 @@ lx-slave-adj	slave	adjectif	C2						Slavic, Slavonic
 lx-sleeping-noun	sleeping	nom	C2	m					(dated) sleeping car	wagon-lit		
 lx-slip-noun	slip	nom	A2	m					briefs, underpants (for men or women)	bobettes (region: qc; register: familier)		
 lx-slogan-noun	slogan	nom	B2	m					slogan			
-lx-slovaque-adj	slovaque	adjectif	C2						Slovak, Slovakian | (le slovaque) Slovak (language)			
+lx-slovaque-adj	slovaque	adjectif	B1						Slovak, Slovakian | (le slovaque) Slovak (language)			
 lx-slow-noun	slow	nom	C1	m					slow dance			
 lx-smash-noun	smash	nom	C1	m					smash			
 lx-smasher-verb	smasher	verbe	C2						to smash (in tennis, volleyball)			
@@ -17354,7 +17354,7 @@ lx-solvabilite-noun	solvabilité	nom	C2	f					solvency, creditworthiness
 lx-solvable-adj	solvable	adjectif	C2						solvent		insolvable	
 lx-solvant-noun	solvant	nom	C2	m					solvent			
 lx-soma-noun	soma	nom	C2	m					soma			
-lx-somalien-adj	somalien	adjectif	C2		somalienne				Somali			
+lx-somalien-adj	somalien	adjectif	B1		somalienne				Somali			
 lx-sombre-adj	sombre	adjectif	A2						dark | gloomy	foncé | obscur	clair	
 lx-sombrer-verb	sombrer	verbe	C1						to sink, to go down | (sombrer dans) to sink into, to lapse into	couler		
 lx-sombrero-noun	sombrero	nom	C2	m					sombrero			
@@ -17428,7 +17428,7 @@ lx-soucoupe-noun	soucoupe	nom	B1	f					saucer
 lx-soudain-adj	soudain	adjectif	B1		soudaine				sudden	subit		
 lx-soudain-adv	soudain	adverbe	B1						suddenly, all of a sudden	soudainement | subitement		
 lx-soudainement-adv	soudainement	adverbe	B1						suddenly	tout d'un coup | subitement | brusquement	progressivement	
-lx-soudanais-adj	soudanais	adjectif	C2		soudanaise				Sudanese			
+lx-soudanais-adj	soudanais	adjectif	B1		soudanaise				Sudanese			
 lx-soude-adj	soudé	adjectif	C1		soudée				welded, soldered | close-knit, united			
 lx-soude-noun	soude	nom	C1	f					caustic soda (soude caustique), sodium hydroxide | soda, washing soda (cristaux de soude)	hydroxyde de sodium | soude caustique		
 lx-souder-verb	souder	verbe	C1						to weld | to solder | to bind together, to unite (a team)			
@@ -17807,9 +17807,9 @@ lx-sucre-noun	sucre	nom	A1	m					sugar | (Québec, les sucres) sugaring-off seas
 lx-sucrer-verb	sucrer	verbe	B1						to sugar, to sweeten | (informal) to cut, to take away (a bonus, a scene)			
 lx-sucrerie-noun	sucreries	nom	B1	fpl					sweets (UK), candy (US) | (une sucrerie) sugar refinery | (Québec, une sucrerie) maple sugar house	friandise		
 lx-sucrette-noun	sucrette	nom	C2	f					sweetener (tablet)			
-lx-sud-africain-adj	sud-africain	adjectif	C2		sud-africaine				South African			
+lx-sud-africain-adj	sud-africain	adjectif	B1		sud-africaine				South African			
 lx-sud-americain-adj	sud-américain	adjectif	C2		sud-américaine				South American			
-lx-sud-coreen-adj	sud-coréen	adjectif	C2		sud-coréenne				South Korean		nord-coréen	
+lx-sud-coreen-adj	sud-coréen	adjectif	B1		sud-coréenne				South Korean		nord-coréen	
 lx-sud-est-noun	sud-est	nom	A2	m					south-east		nord-ouest	
 lx-sud-noun	sud	nom	A1	m					south		nord	
 lx-sud-ouest-noun	sud-ouest	nom	A2	m					south-west		nord-est	
@@ -17836,7 +17836,7 @@ lx-suicide-noun	suicide	nom	B1	m					suicide
 lx-suicider-verb	se suicider	verbe	B1						to commit suicide, to kill oneself			
 lx-suie-noun	suie	nom	C2	f					soot			
 lx-suinter-verb	suinter	verbe	C2						to ooze			
-lx-suisse-adj	suisse	adjectif	A2						Swiss | (Québec, un suisse) chipmunk			
+lx-suisse-adj	suisse	adjectif	A1						Swiss | (Québec, un suisse) chipmunk			
 lx-suite-noun	suite	nom	A2	f					rest, continuation | sequel | result, consequence		début	
 lx-suivant-adj	suivant	adjectif	A2		suivante				next, following		précédent	
 lx-suivant-noun	suivant	nom	B1	mf	suivante				next one, next person (au suivant !) | (dated, suivante) lady's maid, attendant			
@@ -18219,7 +18219,7 @@ lx-taxidermiste-noun	taxidermiste	nom	C2	mf					taxidermist
 lx-tchatche-noun	tchatche	nom	C2	f		populaire			gift of the gab, patter	bagou (register: familier) | volubilité		
 lx-tchatcher-verb	tchatcher	verbe	C2			familier	fr		to chat, to have the gift of the gab	discuter | jaser (region: qc; register: familier)		
 lx-tchecoslovaque-adj	tchécoslovaque	adjectif	C2						Czechoslovak, Czechoslovakian			
-lx-tcheque-adj	tchèque	adjectif	B1						Czech | (le tchèque) Czech (language)			
+lx-tcheque-adj	tchèque	adjectif	A2						Czech | (le tchèque) Czech (language)			
 lx-tchetchene-noun	tchétchène	nom	C1	m					Chechen (language) | (as an adjective) Chechen			
 lx-te-noun	té	nom	C2	m					T-square | the letter T			
 lx-technicien-noun	technicien	nom	B2	mf	technicienne				technician			
@@ -19009,7 +19009,7 @@ lx-tyrannique-adj	tyrannique	adjectif	C2						tyrannical
 lx-tyranniser-verb	tyranniser	verbe	C2						to tyrannise	opprimer | persécuter		
 lx-tyrannosaure-noun	tyrannosaure	nom	C2	m					tyrannosaur			
 lx-tyrolien-adj	tyrolien	adjectif	C2		tyrolienne				Tyrolean			« Une tyrolienne » is a zip line.
-lx-ukrainien-adj	ukrainien	adjectif	B1		ukrainienne				Ukrainian | (l'ukrainien) Ukrainian (language)			
+lx-ukrainien-adj	ukrainien	adjectif	A2		ukrainienne				Ukrainian | (l'ukrainien) Ukrainian (language)			
 lx-ukulele-noun	ukulélé	nom	C2	m					ukulele			
 lx-ulcere-noun	ulcère	nom	C1	m					ulcer (an open sore)			
 lx-ulterieur-adj	ultérieur	adjectif	C2		ultérieure				later, subsequent	postérieur	antérieur	
@@ -19222,7 +19222,7 @@ lx-venerable-adj	vénérable	adjectif	C2						venerable
 lx-veneration-noun	vénération	nom	C2	f					veneration, reverence		mépris	
 lx-venerer-verb	vénérer	verbe	B2						to worship, to venerate, to revere			
 lx-venerien-adj	vénérien	adjectif	C2		vénérienne				venereal			
-lx-venezuelien-adj	vénézuélien	adjectif	C2		vénézuélienne				Venezuelan			
+lx-venezuelien-adj	vénézuélien	adjectif	B1		vénézuélienne				Venezuelan			
 lx-vengeance-noun	vengeance	nom	B1	f					revenge, vengeance		pardon	
 lx-venger-verb	venger	verbe	B1						to avenge | (se venger) to take revenge			
 lx-vengeur-adj	vengeur	adjectif	C1		vengeresse				vengeful, avenging			
@@ -19386,7 +19386,7 @@ lx-viennois-adj	viennois	adjectif	C2		viennoise				Viennese
 lx-viennoiserie-noun	viennoiserie	nom	C2	f					pastry, Viennese pastry (croissant, pain au chocolat, brioche)			
 lx-vierge-adj	vierge	adjectif	B2						virgin | blank			
 lx-vierge-noun	vierge	nom	B2	f					virgin			
-lx-vietnamien-adj	vietnamien	adjectif	B1		vietnamienne				Vietnamese | (le vietnamien) Vietnamese (language)			
+lx-vietnamien-adj	vietnamien	adjectif	A2		vietnamienne				Vietnamese | (le vietnamien) Vietnamese (language)			
 lx-vieux-adj	vieux	adjectif	A1		vieille				old	âgé	jeune | neuf | nouveau	
 lx-vieux-noun	vieux	nom	A2	mf	vieille				old man, old person | (les vieux) old people | (informal, les vieux) parents | (informal, mon vieux) mate (UK), buddy (US)			
 lx-vif-adj	vif	adjectif	B1		vive				lively, brisk | vivid, bright | alive			

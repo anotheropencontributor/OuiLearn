@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 69,
+ "version": 70,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -9590,8 +9590,12 @@
    ],
    "examples": [
     {
-     "fr": "Elle habite en France depuis deux ans.",
-     "en": "She has lived in France for two years."
+     "fr": "Mon cousin vient de France.",
+     "en": "My cousin is from France."
+    },
+    {
+     "fr": "Ma cousine habite en France.",
+     "en": "My cousin lives in France."
     }
    ],
    "notes": "« En France » is both in and to France. The adjective is « français »."
@@ -9608,11 +9612,15 @@
    ],
    "examples": [
     {
-     "fr": "Il fait très froid au Québec en janvier.",
-     "en": "It's very cold in Quebec in January."
+     "fr": "Mon cousin vient du Québec.",
+     "en": "My cousin is from Quebec."
+    },
+    {
+     "fr": "Ma cousine habite au Québec.",
+     "en": "My cousin lives in Quebec."
     }
    ],
-   "notes": "« Au Québec » is in or to the province, and « à Québec » is in or to the city, which has no article. The adjective is « québécois »."
+   "notes": "« Au Québec » is both in and to Quebec. The adjective is « québécois ». « À Québec », with no article, is in or to the city."
   },
   {
    "id": "canada",
@@ -9626,8 +9634,12 @@
    ],
    "examples": [
     {
-     "fr": "On va au Canada cet hiver.",
-     "en": "We're going to Canada this winter."
+     "fr": "Mon cousin vient du Canada.",
+     "en": "My cousin is from Canada."
+    },
+    {
+     "fr": "Ma cousine habite au Canada.",
+     "en": "My cousin lives in Canada."
     }
    ],
    "notes": "« Au Canada » is both in and to Canada. The adjective is « canadien »."
@@ -9644,8 +9656,12 @@
    ],
    "examples": [
     {
-     "fr": "On parle français en Belgique.",
-     "en": "French is spoken in Belgium."
+     "fr": "Mon cousin vient de Belgique.",
+     "en": "My cousin is from Belgium."
+    },
+    {
+     "fr": "Ma cousine habite en Belgique.",
+     "en": "My cousin lives in Belgium."
     }
    ],
    "notes": "« En Belgique » is both in and to Belgium. The adjective is « belge »."
@@ -9662,8 +9678,12 @@
    ],
    "examples": [
     {
-     "fr": "Mon frère travaille en Suisse.",
-     "en": "My brother works in Switzerland."
+     "fr": "Mon cousin vient de Suisse.",
+     "en": "My cousin is from Switzerland."
+    },
+    {
+     "fr": "Ma cousine habite en Suisse.",
+     "en": "My cousin lives in Switzerland."
     }
    ],
    "notes": "« En Suisse » is both in and to Switzerland. The adjective is « suisse »."
@@ -9680,8 +9700,12 @@
    ],
    "examples": [
     {
-     "fr": "Beaucoup de Français travaillent au Luxembourg.",
-     "en": "Many French people work in Luxembourg."
+     "fr": "Mon cousin vient du Luxembourg.",
+     "en": "My cousin is from Luxembourg."
+    },
+    {
+     "fr": "Ma cousine habite au Luxembourg.",
+     "en": "My cousin lives in Luxembourg."
     }
    ],
    "notes": "« Au Luxembourg » is both in and to Luxembourg. The adjective is « luxembourgeois »."
@@ -9698,8 +9722,12 @@
    ],
    "examples": [
     {
-     "fr": "J'ai de la famille en Angleterre.",
-     "en": "I have family in England."
+     "fr": "Mon cousin vient d'Angleterre.",
+     "en": "My cousin is from England."
+    },
+    {
+     "fr": "Ma cousine habite en Angleterre.",
+     "en": "My cousin lives in England."
     }
    ],
    "notes": "« En Angleterre » is both in and to England. The adjective is « anglais »."
@@ -9716,8 +9744,12 @@
    ],
    "examples": [
     {
-     "fr": "Il pleut souvent en Écosse.",
-     "en": "It often rains in Scotland."
+     "fr": "Mon cousin vient d'Écosse.",
+     "en": "My cousin is from Scotland."
+    },
+    {
+     "fr": "Ma cousine habite en Écosse.",
+     "en": "My cousin lives in Scotland."
     }
    ],
    "notes": "« En Écosse » is both in and to Scotland. The adjective is « écossais »."
@@ -9734,8 +9766,12 @@
    ],
    "examples": [
     {
-     "fr": "Elle a passé un an en Irlande.",
-     "en": "She spent a year in Ireland."
+     "fr": "Mon cousin vient d'Irlande.",
+     "en": "My cousin is from Ireland."
+    },
+    {
+     "fr": "Ma cousine habite en Irlande.",
+     "en": "My cousin lives in Ireland."
     }
    ],
    "notes": "« En Irlande » is both in and to Ireland. The adjective is « irlandais »."
@@ -9752,8 +9788,12 @@
    ],
    "examples": [
     {
-     "fr": "Les voitures roulent à gauche au Royaume-Uni.",
-     "en": "Cars drive on the left in the United Kingdom."
+     "fr": "Mon cousin vient du Royaume-Uni.",
+     "en": "My cousin is from the United Kingdom."
+    },
+    {
+     "fr": "Ma cousine habite au Royaume-Uni.",
+     "en": "My cousin lives in the United Kingdom."
     }
    ],
    "notes": "« Au Royaume-Uni » is both in and to the United Kingdom. The adjective is « britannique ».",
@@ -9775,8 +9815,12 @@
    ],
    "examples": [
     {
-     "fr": "Ils sont partis vivre aux États-Unis.",
-     "en": "They've gone to live in the United States."
+     "fr": "Mon cousin vient des États-Unis.",
+     "en": "My cousin is from the United States."
+    },
+    {
+     "fr": "Ma cousine habite aux États-Unis.",
+     "en": "My cousin lives in the United States."
     }
    ],
    "notes": "« Aux États-Unis » is both in and to the United States. The adjective is « américain ». Always plural.",
@@ -9798,8 +9842,12 @@
    ],
    "examples": [
     {
-     "fr": "Berlin est la capitale de l'Allemagne.",
-     "en": "Berlin is the capital of Germany."
+     "fr": "Mon cousin vient d'Allemagne.",
+     "en": "My cousin is from Germany."
+    },
+    {
+     "fr": "Ma cousine habite en Allemagne.",
+     "en": "My cousin lives in Germany."
     }
    ],
    "notes": "« En Allemagne » is both in and to Germany. The adjective is « allemand »."
@@ -9816,8 +9864,12 @@
    ],
    "examples": [
     {
-     "fr": "Cet été, on part en Espagne.",
-     "en": "This summer, we're going to Spain."
+     "fr": "Mon cousin vient d'Espagne.",
+     "en": "My cousin is from Spain."
+    },
+    {
+     "fr": "Ma cousine habite en Espagne.",
+     "en": "My cousin lives in Spain."
     }
    ],
    "notes": "« En Espagne » is both in and to Spain. The adjective is « espagnol »."
@@ -9834,8 +9886,12 @@
    ],
    "examples": [
     {
-     "fr": "Ses grands-parents viennent d'Italie.",
-     "en": "His grandparents come from Italy."
+     "fr": "Mon cousin vient d'Italie.",
+     "en": "My cousin is from Italy."
+    },
+    {
+     "fr": "Ma cousine habite en Italie.",
+     "en": "My cousin lives in Italy."
     }
    ],
    "notes": "« En Italie » is both in and to Italy. The adjective is « italien »."
@@ -9852,8 +9908,12 @@
    ],
    "examples": [
     {
-     "fr": "Mes voisins retournent au Portugal chaque été.",
-     "en": "My neighbours go back to Portugal every summer."
+     "fr": "Mon cousin vient du Portugal.",
+     "en": "My cousin is from Portugal."
+    },
+    {
+     "fr": "Ma cousine habite au Portugal.",
+     "en": "My cousin lives in Portugal."
     }
    ],
    "notes": "« Au Portugal » is both in and to Portugal. The adjective is « portugais »."
@@ -9870,11 +9930,15 @@
    ],
    "examples": [
     {
-     "fr": "On a fait du vélo aux Pays-Bas.",
-     "en": "We went cycling in the Netherlands."
+     "fr": "Mon cousin vient des Pays-Bas.",
+     "en": "My cousin is from the Netherlands."
+    },
+    {
+     "fr": "Ma cousine habite aux Pays-Bas.",
+     "en": "My cousin lives in the Netherlands."
     }
    ],
-   "notes": "« Aux Pays-Bas » is both in and to the Netherlands. The adjective is « néerlandais » or « hollandais ». Always plural. Many people say la Hollande.",
+   "notes": "« Aux Pays-Bas » is both in and to the Netherlands. The adjective is « néerlandais ». Always plural. Many people say « la Hollande » and « hollandais ».",
    "accept": [
     "Holland"
    ]
@@ -9891,8 +9955,12 @@
    ],
    "examples": [
     {
-     "fr": "Nous avons visité trois îles en Grèce.",
-     "en": "We visited three islands in Greece."
+     "fr": "Mon cousin vient de Grèce.",
+     "en": "My cousin is from Greece."
+    },
+    {
+     "fr": "Ma cousine habite en Grèce.",
+     "en": "My cousin lives in Greece."
     }
    ],
    "notes": "« En Grèce » is both in and to Greece. The adjective is « grec »."
@@ -9909,8 +9977,12 @@
    ],
    "examples": [
     {
-     "fr": "Marie Curie est née en Pologne.",
-     "en": "Marie Curie was born in Poland."
+     "fr": "Mon cousin vient de Pologne.",
+     "en": "My cousin is from Poland."
+    },
+    {
+     "fr": "Ma cousine habite en Pologne.",
+     "en": "My cousin lives in Poland."
     }
    ],
    "notes": "« En Pologne » is both in and to Poland. The adjective is « polonais »."
@@ -9927,8 +9999,12 @@
    ],
    "examples": [
     {
-     "fr": "La Russie est le plus grand pays du monde.",
-     "en": "Russia is the largest country in the world."
+     "fr": "Mon cousin vient de Russie.",
+     "en": "My cousin is from Russia."
+    },
+    {
+     "fr": "Ma cousine habite en Russie.",
+     "en": "My cousin lives in Russia."
     }
    ],
    "notes": "« En Russie » is both in and to Russia. The adjective is « russe »."
@@ -9945,8 +10021,12 @@
    ],
    "examples": [
     {
-     "fr": "Sa famille vit en Ukraine.",
-     "en": "Her family lives in Ukraine."
+     "fr": "Mon cousin vient d'Ukraine.",
+     "en": "My cousin is from Ukraine."
+    },
+    {
+     "fr": "Ma cousine habite en Ukraine.",
+     "en": "My cousin lives in Ukraine."
     }
    ],
    "notes": "« En Ukraine » is both in and to Ukraine. The adjective is « ukrainien »."
@@ -9959,15 +10039,20 @@
    "pos": "nom",
    "gender": "f",
    "en": [
+    "Türkiye",
     "Turkey"
    ],
    "examples": [
     {
-     "fr": "Ils ont passé une semaine en Turquie.",
-     "en": "They spent a week in Turkey."
+     "fr": "Mon cousin vient de Turquie.",
+     "en": "My cousin is from Türkiye."
+    },
+    {
+     "fr": "Ma cousine habite en Turquie.",
+     "en": "My cousin lives in Türkiye."
     }
    ],
-   "notes": "« En Turquie » is both in and to Turkey. The adjective is « turc »."
+   "notes": "« En Turquie » is both in and to Türkiye. The adjective is « turc »."
   },
   {
    "id": "japon",
@@ -9981,8 +10066,12 @@
    ],
    "examples": [
     {
-     "fr": "Je rêve d'aller au Japon.",
-     "en": "I dream of going to Japan."
+     "fr": "Mon cousin vient du Japon.",
+     "en": "My cousin is from Japan."
+    },
+    {
+     "fr": "Ma cousine habite au Japon.",
+     "en": "My cousin lives in Japan."
     }
    ],
    "notes": "« Au Japon » is both in and to Japan. The adjective is « japonais »."
@@ -9999,8 +10088,12 @@
    ],
    "examples": [
     {
-     "fr": "Ce thé vient de Chine.",
-     "en": "This tea comes from China."
+     "fr": "Mon cousin vient de Chine.",
+     "en": "My cousin is from China."
+    },
+    {
+     "fr": "Ma cousine habite en Chine.",
+     "en": "My cousin lives in China."
     }
    ],
    "notes": "« En Chine » is both in and to China. The adjective is « chinois »."
@@ -10017,8 +10110,12 @@
    ],
    "examples": [
     {
-     "fr": "Elle a voyagé seule en Inde.",
-     "en": "She travelled alone in India."
+     "fr": "Mon cousin vient d'Inde.",
+     "en": "My cousin is from India."
+    },
+    {
+     "fr": "Ma cousine habite en Inde.",
+     "en": "My cousin lives in India."
     }
    ],
    "notes": "« En Inde » is both in and to India. The adjective is « indien »."
@@ -10035,8 +10132,12 @@
    ],
    "examples": [
     {
-     "fr": "Au Mexique, on mange souvent du maïs.",
-     "en": "In Mexico, people often eat corn."
+     "fr": "Mon cousin vient du Mexique.",
+     "en": "My cousin is from Mexico."
+    },
+    {
+     "fr": "Ma cousine habite au Mexique.",
+     "en": "My cousin lives in Mexico."
     }
    ],
    "notes": "« Au Mexique » is both in and to Mexico. The adjective is « mexicain ». The city is Mexico in French: « à Mexico »."
@@ -10053,8 +10154,12 @@
    ],
    "examples": [
     {
-     "fr": "On parle portugais au Brésil.",
-     "en": "Portuguese is spoken in Brazil."
+     "fr": "Mon cousin vient du Brésil.",
+     "en": "My cousin is from Brazil."
+    },
+    {
+     "fr": "Ma cousine habite au Brésil.",
+     "en": "My cousin lives in Brazil."
     }
    ],
    "notes": "« Au Brésil » is both in and to Brazil. The adjective is « brésilien »."
@@ -10071,8 +10176,12 @@
    ],
    "examples": [
     {
-     "fr": "Il retourne au Maroc deux fois par an.",
-     "en": "He goes back to Morocco twice a year."
+     "fr": "Mon cousin vient du Maroc.",
+     "en": "My cousin is from Morocco."
+    },
+    {
+     "fr": "Ma cousine habite au Maroc.",
+     "en": "My cousin lives in Morocco."
     }
    ],
    "notes": "« Au Maroc » is both in and to Morocco. The adjective is « marocain »."
@@ -10089,8 +10198,12 @@
    ],
    "examples": [
     {
-     "fr": "Ses parents sont nés en Algérie.",
-     "en": "Her parents were born in Algeria."
+     "fr": "Mon cousin vient d'Algérie.",
+     "en": "My cousin is from Algeria."
+    },
+    {
+     "fr": "Ma cousine habite en Algérie.",
+     "en": "My cousin lives in Algeria."
     }
    ],
    "notes": "« En Algérie » is both in and to Algeria. The adjective is « algérien »."
@@ -10107,8 +10220,12 @@
    ],
    "examples": [
     {
-     "fr": "On passe une semaine en Tunisie.",
-     "en": "We're spending a week in Tunisia."
+     "fr": "Mon cousin vient de Tunisie.",
+     "en": "My cousin is from Tunisia."
+    },
+    {
+     "fr": "Ma cousine habite en Tunisie.",
+     "en": "My cousin lives in Tunisia."
     }
    ],
    "notes": "« En Tunisie » is both in and to Tunisia. The adjective is « tunisien »."
@@ -10125,8 +10242,12 @@
    ],
    "examples": [
     {
-     "fr": "Le français est une langue officielle au Sénégal.",
-     "en": "French is an official language in Senegal."
+     "fr": "Mon cousin vient du Sénégal.",
+     "en": "My cousin is from Senegal."
+    },
+    {
+     "fr": "Ma cousine habite au Sénégal.",
+     "en": "My cousin lives in Senegal."
     }
    ],
    "notes": "« Au Sénégal » is both in and to Senegal. The adjective is « sénégalais »."
@@ -10143,11 +10264,15 @@
    ],
    "examples": [
     {
-     "fr": "Sa mère est née en Haïti.",
-     "en": "Her mother was born in Haiti."
+     "fr": "Mon cousin vient d'Haïti.",
+     "en": "My cousin is from Haiti."
+    },
+    {
+     "fr": "Ma cousine habite en Haïti.",
+     "en": "My cousin lives in Haiti."
     }
    ],
-   "notes": "« En Haïti » is both in and to Haiti. The adjective is « haïtien ». This country has no article: « j'aime Haïti »."
+   "notes": "« En Haïti » is both in and to Haiti. This name has no article. The adjective is « haïtien ». « À Haïti » is said too."
   },
   {
    "id": "australie",
@@ -10161,8 +10286,12 @@
    ],
    "examples": [
     {
-     "fr": "En Australie, Noël tombe en été.",
-     "en": "In Australia, Christmas falls in summer."
+     "fr": "Mon cousin vient d'Australie.",
+     "en": "My cousin is from Australia."
+    },
+    {
+     "fr": "Ma cousine habite en Australie.",
+     "en": "My cousin lives in Australia."
     }
    ],
    "notes": "« En Australie » is both in and to Australia. The adjective is « australien »."
@@ -10179,8 +10308,12 @@
    ],
    "examples": [
     {
-     "fr": "Ils font le tour de l'Europe en train.",
-     "en": "They're travelling around Europe by train."
+     "fr": "Mon cousin vient d'Europe.",
+     "en": "My cousin is from Europe."
+    },
+    {
+     "fr": "Ma cousine habite en Europe.",
+     "en": "My cousin lives in Europe."
     }
    ],
    "notes": "« En Europe » is both in and to Europe. The adjective is « européen »."
@@ -10197,8 +10330,12 @@
    ],
    "examples": [
     {
-     "fr": "On parle français dans plusieurs pays d'Afrique.",
-     "en": "French is spoken in several countries of Africa."
+     "fr": "Mon cousin vient d'Afrique.",
+     "en": "My cousin is from Africa."
+    },
+    {
+     "fr": "Ma cousine habite en Afrique.",
+     "en": "My cousin lives in Africa."
     }
    ],
    "notes": "« En Afrique » is both in and to Africa. The adjective is « africain »."
@@ -10215,8 +10352,12 @@
    ],
    "examples": [
     {
-     "fr": "Elle voyage souvent en Asie pour son travail.",
-     "en": "She often travels to Asia for work."
+     "fr": "Mon cousin vient d'Asie.",
+     "en": "My cousin is from Asia."
+    },
+    {
+     "fr": "Ma cousine habite en Asie.",
+     "en": "My cousin lives in Asia."
     }
    ],
    "notes": "« En Asie » is both in and to Asia. The adjective is « asiatique »."
@@ -10233,11 +10374,15 @@
    ],
    "examples": [
     {
-     "fr": "Le voyage de Christophe Colomb en Amérique date de 1492.",
-     "en": "Christopher Columbus's voyage to America dates from 1492."
+     "fr": "Mon cousin vient d'Amérique.",
+     "en": "My cousin is from America."
+    },
+    {
+     "fr": "Ma cousine habite en Amérique.",
+     "en": "My cousin lives in America."
     }
    ],
-   "notes": "Means the whole continent. « En Amérique » is both in and to America. The adjective is « américain ». « L'Amérique du Nord » is North America and « l'Amérique du Sud » is South America. For the country, les États-Unis is more usual.",
+   "notes": "« En Amérique » is both in and to America. The adjective is « américain ». Means the whole continent. « L'Amérique du Nord » is North America and « l'Amérique du Sud » is South America. For the country, les États-Unis is more usual.",
    "accept": [
     "Americas"
    ]
@@ -64937,7 +65082,7 @@
   {
    "id": "bosnien",
    "type": "word",
-   "level": "C2",
+   "level": "B2",
    "term": "bosnien",
    "en": [
     "Bosnian"
@@ -64945,8 +65090,8 @@
    "pos": "adjectif",
    "examples": [
     {
-     "fr": "La cuisine bosnienne ressemble à celle de ses voisins.",
-     "en": "Bosnian cooking is like its neighbours'."
+     "fr": "Ma cousine est bosnienne.",
+     "en": "My cousin is Bosnian."
     }
    ],
    "synonyms": [
@@ -64954,9 +65099,7 @@
      "term": "bosniaque"
     }
    ],
-   "notes": "Bosnien goes with everyone and everything from Bosnia. Bosniaque is now often kept for the country's Muslims.",
-   "unlisted": true,
-   "rare": true,
+   "notes": "« Bosniaque » is said too.",
    "feminine": [
     "bosnienne"
    ]
@@ -85004,7 +85147,7 @@
   {
    "id": "senegalais",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "sénégalais",
    "pos": "adjectif",
    "en": [
@@ -85012,8 +85155,8 @@
    ],
    "examples": [
     {
-     "fr": "Elle m'a donné une recette sénégalaise.",
-     "en": "She gave me a Senegalese recipe."
+     "fr": "Ma cousine est sénégalaise.",
+     "en": "My cousin is Senegalese."
     }
    ],
    "feminine": [
@@ -85026,7 +85169,7 @@
   {
    "id": "ivoirien",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "ivoirien",
    "pos": "adjectif",
    "en": [
@@ -85034,8 +85177,8 @@
    ],
    "examples": [
     {
-     "fr": "Mon collègue est ivoirien.",
-     "en": "My colleague is Ivorian."
+     "fr": "Ma cousine est ivoirienne.",
+     "en": "My cousin is Ivorian."
     }
    ],
    "feminine": [
@@ -85049,7 +85192,7 @@
   {
    "id": "camerounais",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "camerounais",
    "pos": "adjectif",
    "en": [
@@ -85057,8 +85200,8 @@
    ],
    "examples": [
     {
-     "fr": "J'écoute souvent ce chanteur camerounais.",
-     "en": "I often listen to this Cameroonian singer."
+     "fr": "Ma cousine est camerounaise.",
+     "en": "My cousin is Cameroonian."
     }
    ],
    "feminine": [
@@ -85071,7 +85214,7 @@
   {
    "id": "congolais",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "congolais",
    "pos": "adjectif",
    "en": [
@@ -85079,8 +85222,8 @@
    ],
    "examples": [
     {
-     "fr": "J'ai vu un film congolais hier soir.",
-     "en": "I saw a Congolese film last night."
+     "fr": "Ma cousine est congolaise.",
+     "en": "My cousin is Congolese."
     }
    ],
    "feminine": [
@@ -85102,8 +85245,8 @@
    ],
    "examples": [
     {
-     "fr": "J'adore la musique malienne.",
-     "en": "I love Malian music."
+     "fr": "Ma cousine est malienne.",
+     "en": "My cousin is Malian."
     }
    ],
    "feminine": [
@@ -85116,7 +85259,7 @@
   {
    "id": "luxembourgeois",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "luxembourgeois",
    "pos": "adjectif",
    "en": [
@@ -85125,8 +85268,8 @@
    ],
    "examples": [
     {
-     "fr": "Elle travaille dans une banque luxembourgeoise.",
-     "en": "She works at a Luxembourg bank."
+     "fr": "Ma cousine est luxembourgeoise.",
+     "en": "My cousin is Luxembourgish."
     }
    ],
    "feminine": [
@@ -85180,16 +85323,16 @@
   {
    "id": "neo-zelandais",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "néo-zélandais",
    "pos": "adjectif",
    "en": [
-    "New Zealand, from New Zealand"
+    "from New Zealand, New Zealand"
    ],
    "examples": [
     {
-     "fr": "On a bu un vin néo-zélandais.",
-     "en": "We drank a New Zealand wine."
+     "fr": "Ma cousine est néo-zélandaise.",
+     "en": "My cousin is from New Zealand."
     }
    ],
    "feminine": [
@@ -98449,6 +98592,6233 @@
    ],
    "notes": "Everywhere, « une lime » is also a file, the tool.",
    "frontExample": true
+  },
+  {
+   "id": "andorre",
+   "type": "word",
+   "level": "A2",
+   "term": "Andorre",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Andorra"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient d'Andorre.",
+     "en": "My cousin is from Andorra."
+    },
+    {
+     "fr": "Ma cousine habite en Andorre.",
+     "en": "My cousin lives in Andorra."
+    }
+   ],
+   "notes": "« En Andorre » is both in and to Andorra. The adjective is « andorran »."
+  },
+  {
+   "id": "andorran",
+   "type": "word",
+   "level": "A2",
+   "term": "andorran",
+   "pos": "adjectif",
+   "en": [
+    "Andorran"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est andorrane.",
+     "en": "My cousin is Andorran."
+    }
+   ],
+   "feminine": [
+    "andorrane"
+   ],
+   "accept": [
+    "from Andorra"
+   ]
+  },
+  {
+   "id": "bangladesh",
+   "type": "word",
+   "level": "A2",
+   "term": "Bangladesh",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Bangladesh"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Bangladesh.",
+     "en": "My cousin is from Bangladesh."
+    },
+    {
+     "fr": "Ma cousine habite au Bangladesh.",
+     "en": "My cousin lives in Bangladesh."
+    }
+   ],
+   "notes": "« Au Bangladesh » is both in and to Bangladesh. The adjective is « bangladais »."
+  },
+  {
+   "id": "bangladais",
+   "type": "word",
+   "level": "A2",
+   "term": "bangladais",
+   "pos": "adjectif",
+   "en": [
+    "Bangladeshi"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est bangladaise.",
+     "en": "My cousin is Bangladeshi."
+    }
+   ],
+   "feminine": [
+    "bangladaise"
+   ],
+   "accept": [
+    "from Bangladesh"
+   ]
+  },
+  {
+   "id": "benin",
+   "type": "word",
+   "level": "A2",
+   "term": "Bénin",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Benin"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Bénin.",
+     "en": "My cousin is from Benin."
+    },
+    {
+     "fr": "Ma cousine habite au Bénin.",
+     "en": "My cousin lives in Benin."
+    }
+   ],
+   "notes": "« Au Bénin » is both in and to Benin. The adjective is « béninois »."
+  },
+  {
+   "id": "beninois",
+   "type": "word",
+   "level": "A2",
+   "term": "béninois",
+   "pos": "adjectif",
+   "en": [
+    "Beninese"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est béninoise.",
+     "en": "My cousin is Beninese."
+    }
+   ],
+   "feminine": [
+    "béninoise"
+   ],
+   "accept": [
+    "from Benin"
+   ]
+  },
+  {
+   "id": "burkina-faso",
+   "type": "word",
+   "level": "A2",
+   "term": "Burkina Faso",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Burkina Faso"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Burkina Faso.",
+     "en": "My cousin is from Burkina Faso."
+    },
+    {
+     "fr": "Ma cousine habite au Burkina Faso.",
+     "en": "My cousin lives in Burkina Faso."
+    }
+   ],
+   "notes": "« Au Burkina Faso » is both in and to Burkina Faso. The adjective is « burkinabé ». « Burkinabè » is common too, and stays the same for a woman.",
+   "variants": [
+    {
+     "term": "Burkina",
+     "gender": "m"
+    }
+   ]
+  },
+  {
+   "id": "burkinabe",
+   "type": "word",
+   "level": "A2",
+   "term": "burkinabé",
+   "pos": "adjectif",
+   "en": [
+    "Burkinabé"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est burkinabée.",
+     "en": "My cousin is Burkinabé."
+    }
+   ],
+   "feminine": [
+    "burkinabée"
+   ],
+   "accept": [
+    "from Burkina Faso"
+   ]
+  },
+  {
+   "id": "cameroun",
+   "type": "word",
+   "level": "A2",
+   "term": "Cameroun",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Cameroon"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Cameroun.",
+     "en": "My cousin is from Cameroon."
+    },
+    {
+     "fr": "Ma cousine habite au Cameroun.",
+     "en": "My cousin lives in Cameroon."
+    }
+   ],
+   "notes": "« Au Cameroun » is both in and to Cameroon. The adjective is « camerounais »."
+  },
+  {
+   "id": "cote-d-ivoire",
+   "type": "word",
+   "level": "A2",
+   "term": "Côte d'Ivoire",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Côte d'Ivoire",
+    "Ivory Coast"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Côte d'Ivoire.",
+     "en": "My cousin is from Côte d'Ivoire."
+    },
+    {
+     "fr": "Ma cousine habite en Côte d'Ivoire.",
+     "en": "My cousin lives in Côte d'Ivoire."
+    }
+   ],
+   "notes": "« En Côte d'Ivoire » is both in and to Côte d'Ivoire. The adjective is « ivoirien »."
+  },
+  {
+   "id": "egypte",
+   "type": "word",
+   "level": "A2",
+   "term": "Égypte",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Egypt"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient d'Égypte.",
+     "en": "My cousin is from Egypt."
+    },
+    {
+     "fr": "Ma cousine habite en Égypte.",
+     "en": "My cousin lives in Egypt."
+    }
+   ],
+   "notes": "« En Égypte » is both in and to Egypt. The adjective is « égyptien »."
+  },
+  {
+   "id": "ethiopie",
+   "type": "word",
+   "level": "A2",
+   "term": "Éthiopie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Ethiopia"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient d'Éthiopie.",
+     "en": "My cousin is from Ethiopia."
+    },
+    {
+     "fr": "Ma cousine habite en Éthiopie.",
+     "en": "My cousin lives in Ethiopia."
+    }
+   ],
+   "notes": "« En Éthiopie » is both in and to Ethiopia. The adjective is « éthiopien »."
+  },
+  {
+   "id": "indonesie",
+   "type": "word",
+   "level": "A2",
+   "term": "Indonésie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Indonesia"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient d'Indonésie.",
+     "en": "My cousin is from Indonesia."
+    },
+    {
+     "fr": "Ma cousine habite en Indonésie.",
+     "en": "My cousin lives in Indonesia."
+    }
+   ],
+   "notes": "« En Indonésie » is both in and to Indonesia. The adjective is « indonésien »."
+  },
+  {
+   "id": "iran",
+   "type": "word",
+   "level": "A2",
+   "term": "Iran",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Iran"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient d'Iran.",
+     "en": "My cousin is from Iran."
+    },
+    {
+     "fr": "Ma cousine habite en Iran.",
+     "en": "My cousin lives in Iran."
+    }
+   ],
+   "notes": "« En Iran » is both in and to Iran. The adjective is « iranien »."
+  },
+  {
+   "id": "madagascar",
+   "type": "word",
+   "level": "A2",
+   "term": "Madagascar",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Madagascar"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Madagascar.",
+     "en": "My cousin is from Madagascar."
+    },
+    {
+     "fr": "Ma cousine habite à Madagascar.",
+     "en": "My cousin lives in Madagascar."
+    }
+   ],
+   "notes": "« À Madagascar » is both in and to Madagascar. This name has no article. The adjective is « malgache »."
+  },
+  {
+   "id": "malgache",
+   "type": "word",
+   "level": "A2",
+   "term": "malgache",
+   "pos": "adjectif",
+   "en": [
+    "Malagasy"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est malgache.",
+     "en": "My cousin is Malagasy."
+    }
+   ],
+   "accept": [
+    "from Madagascar"
+   ]
+  },
+  {
+   "id": "monaco",
+   "type": "word",
+   "level": "A2",
+   "term": "Monaco",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Monaco"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Monaco.",
+     "en": "My cousin is from Monaco."
+    },
+    {
+     "fr": "Ma cousine habite à Monaco.",
+     "en": "My cousin lives in Monaco."
+    }
+   ],
+   "notes": "« À Monaco » is both in and to Monaco. This name has no article. The adjective is « monégasque »."
+  },
+  {
+   "id": "monegasque",
+   "type": "word",
+   "level": "A2",
+   "term": "monégasque",
+   "pos": "adjectif",
+   "en": [
+    "Monégasque"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est monégasque.",
+     "en": "My cousin is Monégasque."
+    }
+   ],
+   "accept": [
+    "from Monaco"
+   ]
+  },
+  {
+   "id": "nigeria",
+   "type": "word",
+   "level": "A2",
+   "term": "Nigeria",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Nigeria"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Nigeria.",
+     "en": "My cousin is from Nigeria."
+    },
+    {
+     "fr": "Ma cousine habite au Nigeria.",
+     "en": "My cousin lives in Nigeria."
+    }
+   ],
+   "notes": "« Au Nigeria » is both in and to Nigeria. The adjective is « nigérian ». « Nigérien » goes with le Niger. Also spelt « Nigéria »."
+  },
+  {
+   "id": "nouvelle-zelande",
+   "type": "word",
+   "level": "A2",
+   "term": "Nouvelle-Zélande",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "New Zealand"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Nouvelle-Zélande.",
+     "en": "My cousin is from New Zealand."
+    },
+    {
+     "fr": "Ma cousine habite en Nouvelle-Zélande.",
+     "en": "My cousin lives in New Zealand."
+    }
+   ],
+   "notes": "« En Nouvelle-Zélande » is both in and to New Zealand. The adjective is « néo-zélandais »."
+  },
+  {
+   "id": "pakistan",
+   "type": "word",
+   "level": "A2",
+   "term": "Pakistan",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Pakistan"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Pakistan.",
+     "en": "My cousin is from Pakistan."
+    },
+    {
+     "fr": "Ma cousine habite au Pakistan.",
+     "en": "My cousin lives in Pakistan."
+    }
+   ],
+   "notes": "« Au Pakistan » is both in and to Pakistan. The adjective is « pakistanais »."
+  },
+  {
+   "id": "philippines",
+   "type": "word",
+   "level": "A2",
+   "term": "Philippines",
+   "pos": "nom",
+   "gender": "fpl",
+   "en": [
+    "Philippines"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient des Philippines.",
+     "en": "My cousin is from the Philippines."
+    },
+    {
+     "fr": "Ma cousine habite aux Philippines.",
+     "en": "My cousin lives in the Philippines."
+    }
+   ],
+   "notes": "« Aux Philippines » is both in and to the Philippines. The adjective is « philippin ». Always plural."
+  },
+  {
+   "id": "republique-democratique-du-congo",
+   "type": "word",
+   "level": "A2",
+   "term": "République démocratique du Congo",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Democratic Republic of the Congo"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de la République démocratique du Congo.",
+     "en": "My cousin is from the Democratic Republic of the Congo."
+    },
+    {
+     "fr": "Ma cousine habite en République démocratique du Congo.",
+     "en": "My cousin lives in the Democratic Republic of the Congo."
+    }
+   ],
+   "notes": "« En République démocratique du Congo » is both in and to the Democratic Republic of the Congo. The adjective is « congolais ». Often shortened to « la RDC ».",
+   "variants": [
+    {
+     "term": "RDC",
+     "gender": "f"
+    }
+   ],
+   "accept": [
+    "DRC",
+    "DR Congo",
+    "Congo-Kinshasa"
+   ]
+  },
+  {
+   "id": "republique-tcheque",
+   "type": "word",
+   "level": "A2",
+   "term": "République tchèque",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Czechia",
+    "Czech Republic"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de la République tchèque.",
+     "en": "My cousin is from Czechia."
+    },
+    {
+     "fr": "Ma cousine habite en République tchèque.",
+     "en": "My cousin lives in Czechia."
+    }
+   ],
+   "notes": "« En République tchèque » is both in and to Czechia. The adjective is « tchèque ». « La Tchéquie » is the short name.",
+   "variants": [
+    {
+     "term": "Tchéquie",
+     "gender": "f"
+    }
+   ]
+  },
+  {
+   "id": "roumanie",
+   "type": "word",
+   "level": "A2",
+   "term": "Roumanie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Romania"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Roumanie.",
+     "en": "My cousin is from Romania."
+    },
+    {
+     "fr": "Ma cousine habite en Roumanie.",
+     "en": "My cousin lives in Romania."
+    }
+   ],
+   "notes": "« En Roumanie » is both in and to Romania. The adjective is « roumain »."
+  },
+  {
+   "id": "suede",
+   "type": "word",
+   "level": "A2",
+   "term": "Suède",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Sweden"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Suède.",
+     "en": "My cousin is from Sweden."
+    },
+    {
+     "fr": "Ma cousine habite en Suède.",
+     "en": "My cousin lives in Sweden."
+    }
+   ],
+   "notes": "« En Suède » is both in and to Sweden. The adjective is « suédois »."
+  },
+  {
+   "id": "vietnam",
+   "type": "word",
+   "level": "A2",
+   "term": "Vietnam",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Vietnam"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Vietnam.",
+     "en": "My cousin is from Vietnam."
+    },
+    {
+     "fr": "Ma cousine habite au Vietnam.",
+     "en": "My cousin lives in Vietnam."
+    }
+   ],
+   "notes": "« Au Vietnam » is both in and to Vietnam. The adjective is « vietnamien »."
+  },
+  {
+   "id": "afghanistan",
+   "type": "word",
+   "level": "B1",
+   "term": "Afghanistan",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Afghanistan"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient d'Afghanistan.",
+     "en": "My cousin is from Afghanistan."
+    },
+    {
+     "fr": "Ma cousine habite en Afghanistan.",
+     "en": "My cousin lives in Afghanistan."
+    }
+   ],
+   "notes": "« En Afghanistan » is both in and to Afghanistan. The adjective is « afghan »."
+  },
+  {
+   "id": "afrique-du-sud",
+   "type": "word",
+   "level": "B1",
+   "term": "Afrique du Sud",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "South Africa"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient d'Afrique du Sud.",
+     "en": "My cousin is from South Africa."
+    },
+    {
+     "fr": "Ma cousine habite en Afrique du Sud.",
+     "en": "My cousin lives in South Africa."
+    }
+   ],
+   "notes": "« En Afrique du Sud » is both in and to South Africa. The adjective is « sud-africain »."
+  },
+  {
+   "id": "angola",
+   "type": "word",
+   "level": "B1",
+   "term": "Angola",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Angola"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient d'Angola.",
+     "en": "My cousin is from Angola."
+    },
+    {
+     "fr": "Ma cousine habite en Angola.",
+     "en": "My cousin lives in Angola."
+    }
+   ],
+   "notes": "« En Angola » is both in and to Angola. The adjective is « angolais »."
+  },
+  {
+   "id": "angolais",
+   "type": "word",
+   "level": "B1",
+   "term": "angolais",
+   "pos": "adjectif",
+   "en": [
+    "Angolan"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est angolaise.",
+     "en": "My cousin is Angolan."
+    }
+   ],
+   "feminine": [
+    "angolaise"
+   ],
+   "accept": [
+    "from Angola"
+   ]
+  },
+  {
+   "id": "arabie-saoudite",
+   "type": "word",
+   "level": "B1",
+   "term": "Arabie saoudite",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Saudi Arabia"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient d'Arabie saoudite.",
+     "en": "My cousin is from Saudi Arabia."
+    },
+    {
+     "fr": "Ma cousine habite en Arabie saoudite.",
+     "en": "My cousin lives in Saudi Arabia."
+    }
+   ],
+   "notes": "« En Arabie saoudite » is both in and to Saudi Arabia. The adjective is « saoudien »."
+  },
+  {
+   "id": "argentine",
+   "type": "word",
+   "level": "B1",
+   "term": "Argentine",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Argentina"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient d'Argentine.",
+     "en": "My cousin is from Argentina."
+    },
+    {
+     "fr": "Ma cousine habite en Argentine.",
+     "en": "My cousin lives in Argentina."
+    }
+   ],
+   "notes": "« En Argentine » is both in and to Argentina. The adjective is « argentin »."
+  },
+  {
+   "id": "autriche",
+   "type": "word",
+   "level": "B1",
+   "term": "Autriche",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Austria"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient d'Autriche.",
+     "en": "My cousin is from Austria."
+    },
+    {
+     "fr": "Ma cousine habite en Autriche.",
+     "en": "My cousin lives in Austria."
+    }
+   ],
+   "notes": "« En Autriche » is both in and to Austria. The adjective is « autrichien »."
+  },
+  {
+   "id": "azerbaidjan",
+   "type": "word",
+   "level": "B1",
+   "term": "Azerbaïdjan",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Azerbaijan"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient d'Azerbaïdjan.",
+     "en": "My cousin is from Azerbaijan."
+    },
+    {
+     "fr": "Ma cousine habite en Azerbaïdjan.",
+     "en": "My cousin lives in Azerbaijan."
+    }
+   ],
+   "notes": "« En Azerbaïdjan » is both in and to Azerbaijan. The adjective is « azerbaïdjanais »."
+  },
+  {
+   "id": "azerbaidjanais",
+   "type": "word",
+   "level": "B1",
+   "term": "azerbaïdjanais",
+   "pos": "adjectif",
+   "en": [
+    "Azerbaijani"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est azerbaïdjanaise.",
+     "en": "My cousin is Azerbaijani."
+    }
+   ],
+   "feminine": [
+    "azerbaïdjanaise"
+   ],
+   "accept": [
+    "from Azerbaijan"
+   ]
+  },
+  {
+   "id": "bielorussie",
+   "type": "word",
+   "level": "B1",
+   "term": "Biélorussie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Belarus"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Biélorussie.",
+     "en": "My cousin is from Belarus."
+    },
+    {
+     "fr": "Ma cousine habite en Biélorussie.",
+     "en": "My cousin lives in Belarus."
+    }
+   ],
+   "notes": "« En Biélorussie » is both in and to Belarus. The adjective is « biélorusse ». « Le Bélarus » is another name for it: « au Bélarus ».",
+   "variants": [
+    {
+     "term": "Bélarus",
+     "gender": "m"
+    }
+   ]
+  },
+  {
+   "id": "bielorusse",
+   "type": "word",
+   "level": "B1",
+   "term": "biélorusse",
+   "pos": "adjectif",
+   "en": [
+    "Belarusian"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est biélorusse.",
+     "en": "My cousin is Belarusian."
+    }
+   ],
+   "accept": [
+    "from Belarus"
+   ]
+  },
+  {
+   "id": "birmanie",
+   "type": "word",
+   "level": "B1",
+   "term": "Birmanie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Myanmar",
+    "Burma"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Birmanie.",
+     "en": "My cousin is from Myanmar."
+    },
+    {
+     "fr": "Ma cousine habite en Birmanie.",
+     "en": "My cousin lives in Myanmar."
+    }
+   ],
+   "notes": "« En Birmanie » is both in and to Myanmar. The adjective is « birman ». « Le Myanmar » is another name for it: « au Myanmar ».",
+   "variants": [
+    {
+     "term": "Myanmar",
+     "gender": "m"
+    }
+   ]
+  },
+  {
+   "id": "bolivie",
+   "type": "word",
+   "level": "B1",
+   "term": "Bolivie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Bolivia"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Bolivie.",
+     "en": "My cousin is from Bolivia."
+    },
+    {
+     "fr": "Ma cousine habite en Bolivie.",
+     "en": "My cousin lives in Bolivia."
+    }
+   ],
+   "notes": "« En Bolivie » is both in and to Bolivia. The adjective is « bolivien »."
+  },
+  {
+   "id": "bulgarie",
+   "type": "word",
+   "level": "B1",
+   "term": "Bulgarie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Bulgaria"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Bulgarie.",
+     "en": "My cousin is from Bulgaria."
+    },
+    {
+     "fr": "Ma cousine habite en Bulgarie.",
+     "en": "My cousin lives in Bulgaria."
+    }
+   ],
+   "notes": "« En Bulgarie » is both in and to Bulgaria. The adjective is « bulgare »."
+  },
+  {
+   "id": "burundi",
+   "type": "word",
+   "level": "B1",
+   "term": "Burundi",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Burundi"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Burundi.",
+     "en": "My cousin is from Burundi."
+    },
+    {
+     "fr": "Ma cousine habite au Burundi.",
+     "en": "My cousin lives in Burundi."
+    }
+   ],
+   "notes": "« Au Burundi » is both in and to Burundi. The adjective is « burundais »."
+  },
+  {
+   "id": "burundais",
+   "type": "word",
+   "level": "B1",
+   "term": "burundais",
+   "pos": "adjectif",
+   "en": [
+    "Burundian"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est burundaise.",
+     "en": "My cousin is Burundian."
+    }
+   ],
+   "feminine": [
+    "burundaise"
+   ],
+   "accept": [
+    "from Burundi"
+   ]
+  },
+  {
+   "id": "cambodge",
+   "type": "word",
+   "level": "B1",
+   "term": "Cambodge",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Cambodia"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Cambodge.",
+     "en": "My cousin is from Cambodia."
+    },
+    {
+     "fr": "Ma cousine habite au Cambodge.",
+     "en": "My cousin lives in Cambodia."
+    }
+   ],
+   "notes": "« Au Cambodge » is both in and to Cambodia. The adjective is « cambodgien »."
+  },
+  {
+   "id": "centrafrique",
+   "type": "word",
+   "level": "B1",
+   "term": "Centrafrique",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Central African Republic"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Centrafrique.",
+     "en": "My cousin is from the Central African Republic."
+    },
+    {
+     "fr": "Ma cousine habite en Centrafrique.",
+     "en": "My cousin lives in the Central African Republic."
+    }
+   ],
+   "notes": "« En Centrafrique » is both in and to the Central African Republic. The adjective is « centrafricain ». The full name is « la République centrafricaine ».",
+   "variants": [
+    {
+     "term": "République centrafricaine",
+     "gender": "f"
+    }
+   ],
+   "accept": [
+    "CAR"
+   ]
+  },
+  {
+   "id": "centrafricain",
+   "type": "word",
+   "level": "B1",
+   "term": "centrafricain",
+   "pos": "adjectif",
+   "en": [
+    "Central African"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est centrafricaine.",
+     "en": "My cousin is Central African."
+    }
+   ],
+   "feminine": [
+    "centrafricaine"
+   ],
+   "accept": [
+    "from the Central African Republic"
+   ]
+  },
+  {
+   "id": "chili",
+   "type": "word",
+   "level": "B1",
+   "term": "Chili",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Chile"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Chili.",
+     "en": "My cousin is from Chile."
+    },
+    {
+     "fr": "Ma cousine habite au Chili.",
+     "en": "My cousin lives in Chile."
+    }
+   ],
+   "notes": "« Au Chili » is both in and to Chile. The adjective is « chilien »."
+  },
+  {
+   "id": "colombie",
+   "type": "word",
+   "level": "B1",
+   "term": "Colombie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Colombia"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Colombie.",
+     "en": "My cousin is from Colombia."
+    },
+    {
+     "fr": "Ma cousine habite en Colombie.",
+     "en": "My cousin lives in Colombia."
+    }
+   ],
+   "notes": "« En Colombie » is both in and to Colombia. The adjective is « colombien »."
+  },
+  {
+   "id": "congo",
+   "type": "word",
+   "level": "B1",
+   "term": "Congo",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Congo"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Congo.",
+     "en": "My cousin is from Congo."
+    },
+    {
+     "fr": "Ma cousine habite au Congo.",
+     "en": "My cousin lives in Congo."
+    }
+   ],
+   "notes": "« Au Congo » is both in and to Congo. The adjective is « congolais ». « Le Congo » and « la République démocratique du Congo » are two countries, and « congolais » goes with both.",
+   "accept": [
+    "Republic of the Congo",
+    "Congo-Brazzaville"
+   ]
+  },
+  {
+   "id": "coree-du-nord",
+   "type": "word",
+   "level": "B1",
+   "term": "Corée du Nord",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "North Korea"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Corée du Nord.",
+     "en": "My cousin is from North Korea."
+    },
+    {
+     "fr": "Ma cousine habite en Corée du Nord.",
+     "en": "My cousin lives in North Korea."
+    }
+   ],
+   "notes": "« En Corée du Nord » is both in and to North Korea. The adjective is « nord-coréen »."
+  },
+  {
+   "id": "coree-du-sud",
+   "type": "word",
+   "level": "B1",
+   "term": "Corée du Sud",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "South Korea"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Corée du Sud.",
+     "en": "My cousin is from South Korea."
+    },
+    {
+     "fr": "Ma cousine habite en Corée du Sud.",
+     "en": "My cousin lives in South Korea."
+    }
+   ],
+   "notes": "« En Corée du Sud » is both in and to South Korea. The adjective is « sud-coréen »."
+  },
+  {
+   "id": "costa-rica",
+   "type": "word",
+   "level": "B1",
+   "term": "Costa Rica",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Costa Rica"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Costa Rica.",
+     "en": "My cousin is from Costa Rica."
+    },
+    {
+     "fr": "Ma cousine habite au Costa Rica.",
+     "en": "My cousin lives in Costa Rica."
+    }
+   ],
+   "notes": "« Au Costa Rica » is both in and to Costa Rica. The adjective is « costaricain »."
+  },
+  {
+   "id": "costaricain",
+   "type": "word",
+   "level": "B1",
+   "term": "costaricain",
+   "pos": "adjectif",
+   "en": [
+    "Costa Rican"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est costaricaine.",
+     "en": "My cousin is Costa Rican."
+    }
+   ],
+   "feminine": [
+    "costaricaine"
+   ],
+   "accept": [
+    "from Costa Rica"
+   ]
+  },
+  {
+   "id": "cuba",
+   "type": "word",
+   "level": "B1",
+   "term": "Cuba",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Cuba"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Cuba.",
+     "en": "My cousin is from Cuba."
+    },
+    {
+     "fr": "Ma cousine habite à Cuba.",
+     "en": "My cousin lives in Cuba."
+    }
+   ],
+   "notes": "« À Cuba » is both in and to Cuba. This name has no article. The adjective is « cubain »."
+  },
+  {
+   "id": "danemark",
+   "type": "word",
+   "level": "B1",
+   "term": "Danemark",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Denmark"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Danemark.",
+     "en": "My cousin is from Denmark."
+    },
+    {
+     "fr": "Ma cousine habite au Danemark.",
+     "en": "My cousin lives in Denmark."
+    }
+   ],
+   "notes": "« Au Danemark » is both in and to Denmark. The adjective is « danois »."
+  },
+  {
+   "id": "emirats-arabes-unis",
+   "type": "word",
+   "level": "B1",
+   "term": "Émirats arabes unis",
+   "pos": "nom",
+   "gender": "mpl",
+   "en": [
+    "United Arab Emirates"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient des Émirats arabes unis.",
+     "en": "My cousin is from the United Arab Emirates."
+    },
+    {
+     "fr": "Ma cousine habite aux Émirats arabes unis.",
+     "en": "My cousin lives in the United Arab Emirates."
+    }
+   ],
+   "notes": "« Aux Émirats arabes unis » is both in and to the United Arab Emirates. The adjective is « émirien ». Always plural.",
+   "variants": [
+    {
+     "term": "Émirats",
+     "gender": "mpl"
+    }
+   ],
+   "accept": [
+    "UAE",
+    "Emirates"
+   ]
+  },
+  {
+   "id": "emirien",
+   "type": "word",
+   "level": "B1",
+   "term": "émirien",
+   "pos": "adjectif",
+   "en": [
+    "Emirati"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est émirienne.",
+     "en": "My cousin is Emirati."
+    }
+   ],
+   "feminine": [
+    "émirienne"
+   ],
+   "accept": [
+    "from the United Arab Emirates"
+   ]
+  },
+  {
+   "id": "equateur",
+   "type": "word",
+   "level": "B1",
+   "term": "Équateur",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Ecuador"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient d'Équateur.",
+     "en": "My cousin is from Ecuador."
+    },
+    {
+     "fr": "Ma cousine habite en Équateur.",
+     "en": "My cousin lives in Ecuador."
+    }
+   ],
+   "notes": "« En Équateur » is both in and to Ecuador. The adjective is « équatorien »."
+  },
+  {
+   "id": "equatorien",
+   "type": "word",
+   "level": "B1",
+   "term": "équatorien",
+   "pos": "adjectif",
+   "en": [
+    "Ecuadorian"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est équatorienne.",
+     "en": "My cousin is Ecuadorian."
+    }
+   ],
+   "feminine": [
+    "équatorienne"
+   ],
+   "accept": [
+    "from Ecuador"
+   ]
+  },
+  {
+   "id": "finlande",
+   "type": "word",
+   "level": "B1",
+   "term": "Finlande",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Finland"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Finlande.",
+     "en": "My cousin is from Finland."
+    },
+    {
+     "fr": "Ma cousine habite en Finlande.",
+     "en": "My cousin lives in Finland."
+    }
+   ],
+   "notes": "« En Finlande » is both in and to Finland. The adjective is « finlandais »."
+  },
+  {
+   "id": "ghana",
+   "type": "word",
+   "level": "B1",
+   "term": "Ghana",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Ghana"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Ghana.",
+     "en": "My cousin is from Ghana."
+    },
+    {
+     "fr": "Ma cousine habite au Ghana.",
+     "en": "My cousin lives in Ghana."
+    }
+   ],
+   "notes": "« Au Ghana » is both in and to Ghana. The adjective is « ghanéen »."
+  },
+  {
+   "id": "ghaneen",
+   "type": "word",
+   "level": "B1",
+   "term": "ghanéen",
+   "pos": "adjectif",
+   "en": [
+    "Ghanaian"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est ghanéenne.",
+     "en": "My cousin is Ghanaian."
+    }
+   ],
+   "feminine": [
+    "ghanéenne"
+   ],
+   "accept": [
+    "from Ghana"
+   ]
+  },
+  {
+   "id": "guatemala",
+   "type": "word",
+   "level": "B1",
+   "term": "Guatemala",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Guatemala"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Guatemala.",
+     "en": "My cousin is from Guatemala."
+    },
+    {
+     "fr": "Ma cousine habite au Guatemala.",
+     "en": "My cousin lives in Guatemala."
+    }
+   ],
+   "notes": "« Au Guatemala » is both in and to Guatemala. The adjective is « guatémaltèque »."
+  },
+  {
+   "id": "guatemalteque",
+   "type": "word",
+   "level": "B1",
+   "term": "guatémaltèque",
+   "pos": "adjectif",
+   "en": [
+    "Guatemalan"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est guatémaltèque.",
+     "en": "My cousin is Guatemalan."
+    }
+   ],
+   "accept": [
+    "from Guatemala"
+   ]
+  },
+  {
+   "id": "guinee",
+   "type": "word",
+   "level": "B1",
+   "term": "Guinée",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Guinea"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Guinée.",
+     "en": "My cousin is from Guinea."
+    },
+    {
+     "fr": "Ma cousine habite en Guinée.",
+     "en": "My cousin lives in Guinea."
+    }
+   ],
+   "notes": "« En Guinée » is both in and to Guinea. The adjective is « guinéen »."
+  },
+  {
+   "id": "guineen",
+   "type": "word",
+   "level": "B1",
+   "term": "guinéen",
+   "pos": "adjectif",
+   "en": [
+    "Guinean"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est guinéenne.",
+     "en": "My cousin is Guinean."
+    }
+   ],
+   "feminine": [
+    "guinéenne"
+   ],
+   "accept": [
+    "from Guinea"
+   ]
+  },
+  {
+   "id": "honduras",
+   "type": "word",
+   "level": "B1",
+   "term": "Honduras",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Honduras"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Honduras.",
+     "en": "My cousin is from Honduras."
+    },
+    {
+     "fr": "Ma cousine habite au Honduras.",
+     "en": "My cousin lives in Honduras."
+    }
+   ],
+   "notes": "« Au Honduras » is both in and to Honduras. The adjective is « hondurien »."
+  },
+  {
+   "id": "hondurien",
+   "type": "word",
+   "level": "B1",
+   "term": "hondurien",
+   "pos": "adjectif",
+   "en": [
+    "Honduran"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est hondurienne.",
+     "en": "My cousin is Honduran."
+    }
+   ],
+   "feminine": [
+    "hondurienne"
+   ],
+   "accept": [
+    "from Honduras"
+   ]
+  },
+  {
+   "id": "hongrie",
+   "type": "word",
+   "level": "B1",
+   "term": "Hongrie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Hungary"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Hongrie.",
+     "en": "My cousin is from Hungary."
+    },
+    {
+     "fr": "Ma cousine habite en Hongrie.",
+     "en": "My cousin lives in Hungary."
+    }
+   ],
+   "notes": "« En Hongrie » is both in and to Hungary. The adjective is « hongrois »."
+  },
+  {
+   "id": "irak",
+   "type": "word",
+   "level": "B1",
+   "term": "Irak",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Iraq"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient d'Irak.",
+     "en": "My cousin is from Iraq."
+    },
+    {
+     "fr": "Ma cousine habite en Irak.",
+     "en": "My cousin lives in Iraq."
+    }
+   ],
+   "notes": "« En Irak » is both in and to Iraq. The adjective is « irakien »."
+  },
+  {
+   "id": "israel",
+   "type": "word",
+   "level": "B1",
+   "term": "Israël",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Israel"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient d'Israël.",
+     "en": "My cousin is from Israel."
+    },
+    {
+     "fr": "Ma cousine habite en Israël.",
+     "en": "My cousin lives in Israel."
+    }
+   ],
+   "notes": "« En Israël » is both in and to Israel. This name has no article. The adjective is « israélien »."
+  },
+  {
+   "id": "jordanie",
+   "type": "word",
+   "level": "B1",
+   "term": "Jordanie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Jordan"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Jordanie.",
+     "en": "My cousin is from Jordan."
+    },
+    {
+     "fr": "Ma cousine habite en Jordanie.",
+     "en": "My cousin lives in Jordan."
+    }
+   ],
+   "notes": "« En Jordanie » is both in and to Jordan. The adjective is « jordanien »."
+  },
+  {
+   "id": "jordanien",
+   "type": "word",
+   "level": "B1",
+   "term": "jordanien",
+   "pos": "adjectif",
+   "en": [
+    "Jordanian"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est jordanienne.",
+     "en": "My cousin is Jordanian."
+    }
+   ],
+   "feminine": [
+    "jordanienne"
+   ],
+   "accept": [
+    "from Jordan"
+   ]
+  },
+  {
+   "id": "kazakhstan",
+   "type": "word",
+   "level": "B1",
+   "term": "Kazakhstan",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Kazakhstan"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Kazakhstan.",
+     "en": "My cousin is from Kazakhstan."
+    },
+    {
+     "fr": "Ma cousine habite au Kazakhstan.",
+     "en": "My cousin lives in Kazakhstan."
+    }
+   ],
+   "notes": "« Au Kazakhstan » is both in and to Kazakhstan. The adjective is « kazakhstanais ». « Kazakh », the word for the language, is often said for the country as well."
+  },
+  {
+   "id": "kazakhstanais",
+   "type": "word",
+   "level": "B1",
+   "term": "kazakhstanais",
+   "pos": "adjectif",
+   "en": [
+    "Kazakhstani"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est kazakhstanaise.",
+     "en": "My cousin is Kazakhstani."
+    }
+   ],
+   "feminine": [
+    "kazakhstanaise"
+   ],
+   "accept": [
+    "from Kazakhstan"
+   ]
+  },
+  {
+   "id": "kenya",
+   "type": "word",
+   "level": "B1",
+   "term": "Kenya",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Kenya"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Kenya.",
+     "en": "My cousin is from Kenya."
+    },
+    {
+     "fr": "Ma cousine habite au Kenya.",
+     "en": "My cousin lives in Kenya."
+    }
+   ],
+   "notes": "« Au Kenya » is both in and to Kenya. The adjective is « kényan »."
+  },
+  {
+   "id": "kenyan",
+   "type": "word",
+   "level": "B1",
+   "term": "kényan",
+   "pos": "adjectif",
+   "en": [
+    "Kenyan"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est kényane.",
+     "en": "My cousin is Kenyan."
+    }
+   ],
+   "feminine": [
+    "kényane"
+   ],
+   "accept": [
+    "from Kenya"
+   ]
+  },
+  {
+   "id": "kirghizistan",
+   "type": "word",
+   "level": "B1",
+   "term": "Kirghizistan",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Kyrgyzstan"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Kirghizistan.",
+     "en": "My cousin is from Kyrgyzstan."
+    },
+    {
+     "fr": "Ma cousine habite au Kirghizistan.",
+     "en": "My cousin lives in Kyrgyzstan."
+    }
+   ],
+   "notes": "« Au Kirghizistan » is both in and to Kyrgyzstan. The adjective is « kirghiz ».",
+   "variants": [
+    {
+     "term": "Kirghizie",
+     "gender": "f"
+    }
+   ]
+  },
+  {
+   "id": "kirghiz",
+   "type": "word",
+   "level": "B1",
+   "term": "kirghiz",
+   "pos": "adjectif",
+   "en": [
+    "Kyrgyz"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est kirghize.",
+     "en": "My cousin is Kyrgyz."
+    }
+   ],
+   "feminine": [
+    "kirghize"
+   ],
+   "accept": [
+    "from Kyrgyzstan"
+   ]
+  },
+  {
+   "id": "laos",
+   "type": "word",
+   "level": "B1",
+   "term": "Laos",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Laos"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Laos.",
+     "en": "My cousin is from Laos."
+    },
+    {
+     "fr": "Ma cousine habite au Laos.",
+     "en": "My cousin lives in Laos."
+    }
+   ],
+   "notes": "« Au Laos » is both in and to Laos. The adjective is « laotien »."
+  },
+  {
+   "id": "laotien",
+   "type": "word",
+   "level": "B1",
+   "term": "laotien",
+   "pos": "adjectif",
+   "en": [
+    "Laotian"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est laotienne.",
+     "en": "My cousin is Laotian."
+    }
+   ],
+   "feminine": [
+    "laotienne"
+   ],
+   "accept": [
+    "from Laos"
+   ]
+  },
+  {
+   "id": "liban",
+   "type": "word",
+   "level": "B1",
+   "term": "Liban",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Lebanon"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Liban.",
+     "en": "My cousin is from Lebanon."
+    },
+    {
+     "fr": "Ma cousine habite au Liban.",
+     "en": "My cousin lives in Lebanon."
+    }
+   ],
+   "notes": "« Au Liban » is both in and to Lebanon. The adjective is « libanais »."
+  },
+  {
+   "id": "liberia",
+   "type": "word",
+   "level": "B1",
+   "term": "Liberia",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Liberia"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Liberia.",
+     "en": "My cousin is from Liberia."
+    },
+    {
+     "fr": "Ma cousine habite au Liberia.",
+     "en": "My cousin lives in Liberia."
+    }
+   ],
+   "notes": "« Au Liberia » is both in and to Liberia. The adjective is « libérien ». Also spelt « Libéria »."
+  },
+  {
+   "id": "liberien",
+   "type": "word",
+   "level": "B1",
+   "term": "libérien",
+   "pos": "adjectif",
+   "en": [
+    "Liberian"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est libérienne.",
+     "en": "My cousin is Liberian."
+    }
+   ],
+   "feminine": [
+    "libérienne"
+   ],
+   "accept": [
+    "from Liberia"
+   ]
+  },
+  {
+   "id": "libye",
+   "type": "word",
+   "level": "B1",
+   "term": "Libye",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Libya"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Libye.",
+     "en": "My cousin is from Libya."
+    },
+    {
+     "fr": "Ma cousine habite en Libye.",
+     "en": "My cousin lives in Libya."
+    }
+   ],
+   "notes": "« En Libye » is both in and to Libya. The adjective is « libyen »."
+  },
+  {
+   "id": "malaisie",
+   "type": "word",
+   "level": "B1",
+   "term": "Malaisie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Malaysia"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Malaisie.",
+     "en": "My cousin is from Malaysia."
+    },
+    {
+     "fr": "Ma cousine habite en Malaisie.",
+     "en": "My cousin lives in Malaysia."
+    }
+   ],
+   "notes": "« En Malaisie » is both in and to Malaysia. The adjective is « malaisien »."
+  },
+  {
+   "id": "malaisien",
+   "type": "word",
+   "level": "B1",
+   "term": "malaisien",
+   "pos": "adjectif",
+   "en": [
+    "Malaysian"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est malaisienne.",
+     "en": "My cousin is Malaysian."
+    }
+   ],
+   "feminine": [
+    "malaisienne"
+   ],
+   "accept": [
+    "from Malaysia"
+   ]
+  },
+  {
+   "id": "malawi",
+   "type": "word",
+   "level": "B1",
+   "term": "Malawi",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Malawi"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Malawi.",
+     "en": "My cousin is from Malawi."
+    },
+    {
+     "fr": "Ma cousine habite au Malawi.",
+     "en": "My cousin lives in Malawi."
+    }
+   ],
+   "notes": "« Au Malawi » is both in and to Malawi. The adjective is « malawien »."
+  },
+  {
+   "id": "malawien",
+   "type": "word",
+   "level": "B1",
+   "term": "malawien",
+   "pos": "adjectif",
+   "en": [
+    "Malawian"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est malawienne.",
+     "en": "My cousin is Malawian."
+    }
+   ],
+   "feminine": [
+    "malawienne"
+   ],
+   "accept": [
+    "from Malawi"
+   ]
+  },
+  {
+   "id": "mali",
+   "type": "word",
+   "level": "B1",
+   "term": "Mali",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Mali"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Mali.",
+     "en": "My cousin is from Mali."
+    },
+    {
+     "fr": "Ma cousine habite au Mali.",
+     "en": "My cousin lives in Mali."
+    }
+   ],
+   "notes": "« Au Mali » is both in and to Mali. The adjective is « malien »."
+  },
+  {
+   "id": "mauritanie",
+   "type": "word",
+   "level": "B1",
+   "term": "Mauritanie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Mauritania"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Mauritanie.",
+     "en": "My cousin is from Mauritania."
+    },
+    {
+     "fr": "Ma cousine habite en Mauritanie.",
+     "en": "My cousin lives in Mauritania."
+    }
+   ],
+   "notes": "« En Mauritanie » is both in and to Mauritania. The adjective is « mauritanien »."
+  },
+  {
+   "id": "mauritanien",
+   "type": "word",
+   "level": "B1",
+   "term": "mauritanien",
+   "pos": "adjectif",
+   "en": [
+    "Mauritanian"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est mauritanienne.",
+     "en": "My cousin is Mauritanian."
+    }
+   ],
+   "feminine": [
+    "mauritanienne"
+   ],
+   "accept": [
+    "from Mauritania"
+   ]
+  },
+  {
+   "id": "mozambique",
+   "type": "word",
+   "level": "B1",
+   "term": "Mozambique",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Mozambique"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Mozambique.",
+     "en": "My cousin is from Mozambique."
+    },
+    {
+     "fr": "Ma cousine habite au Mozambique.",
+     "en": "My cousin lives in Mozambique."
+    }
+   ],
+   "notes": "« Au Mozambique » is both in and to Mozambique. The adjective is « mozambicain »."
+  },
+  {
+   "id": "mozambicain",
+   "type": "word",
+   "level": "B1",
+   "term": "mozambicain",
+   "pos": "adjectif",
+   "en": [
+    "Mozambican"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est mozambicaine.",
+     "en": "My cousin is Mozambican."
+    }
+   ],
+   "feminine": [
+    "mozambicaine"
+   ],
+   "accept": [
+    "from Mozambique"
+   ]
+  },
+  {
+   "id": "nepal",
+   "type": "word",
+   "level": "B1",
+   "term": "Népal",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Nepal"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Népal.",
+     "en": "My cousin is from Nepal."
+    },
+    {
+     "fr": "Ma cousine habite au Népal.",
+     "en": "My cousin lives in Nepal."
+    }
+   ],
+   "notes": "« Au Népal » is both in and to Nepal. The adjective is « népalais »."
+  },
+  {
+   "id": "nepalais",
+   "type": "word",
+   "level": "B1",
+   "term": "népalais",
+   "pos": "adjectif",
+   "en": [
+    "Nepalese, Nepali"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est népalaise.",
+     "en": "My cousin is Nepalese."
+    }
+   ],
+   "feminine": [
+    "népalaise"
+   ],
+   "accept": [
+    "from Nepal"
+   ]
+  },
+  {
+   "id": "nicaragua",
+   "type": "word",
+   "level": "B1",
+   "term": "Nicaragua",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Nicaragua"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Nicaragua.",
+     "en": "My cousin is from Nicaragua."
+    },
+    {
+     "fr": "Ma cousine habite au Nicaragua.",
+     "en": "My cousin lives in Nicaragua."
+    }
+   ],
+   "notes": "« Au Nicaragua » is both in and to Nicaragua. The adjective is « nicaraguayen »."
+  },
+  {
+   "id": "nicaraguayen",
+   "type": "word",
+   "level": "B1",
+   "term": "nicaraguayen",
+   "pos": "adjectif",
+   "en": [
+    "Nicaraguan"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est nicaraguayenne.",
+     "en": "My cousin is Nicaraguan."
+    }
+   ],
+   "feminine": [
+    "nicaraguayenne"
+   ],
+   "accept": [
+    "from Nicaragua"
+   ]
+  },
+  {
+   "id": "niger",
+   "type": "word",
+   "level": "B1",
+   "term": "Niger",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Niger"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Niger.",
+     "en": "My cousin is from Niger."
+    },
+    {
+     "fr": "Ma cousine habite au Niger.",
+     "en": "My cousin lives in Niger."
+    }
+   ],
+   "notes": "« Au Niger » is both in and to Niger. The adjective is « nigérien ». « Nigérian » goes with le Nigeria."
+  },
+  {
+   "id": "norvege",
+   "type": "word",
+   "level": "B1",
+   "term": "Norvège",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Norway"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Norvège.",
+     "en": "My cousin is from Norway."
+    },
+    {
+     "fr": "Ma cousine habite en Norvège.",
+     "en": "My cousin lives in Norway."
+    }
+   ],
+   "notes": "« En Norvège » is both in and to Norway. The adjective is « norvégien »."
+  },
+  {
+   "id": "oman",
+   "type": "word",
+   "level": "B1",
+   "term": "Oman",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Oman"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient d'Oman.",
+     "en": "My cousin is from Oman."
+    },
+    {
+     "fr": "Ma cousine habite à Oman.",
+     "en": "My cousin lives in Oman."
+    }
+   ],
+   "notes": "« À Oman » is both in and to Oman. This name has no article. The adjective is « omanais »."
+  },
+  {
+   "id": "omanais",
+   "type": "word",
+   "level": "B1",
+   "term": "omanais",
+   "pos": "adjectif",
+   "en": [
+    "Omani"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est omanaise.",
+     "en": "My cousin is Omani."
+    }
+   ],
+   "feminine": [
+    "omanaise"
+   ],
+   "accept": [
+    "from Oman"
+   ]
+  },
+  {
+   "id": "ouganda",
+   "type": "word",
+   "level": "B1",
+   "term": "Ouganda",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Uganda"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient d'Ouganda.",
+     "en": "My cousin is from Uganda."
+    },
+    {
+     "fr": "Ma cousine habite en Ouganda.",
+     "en": "My cousin lives in Uganda."
+    }
+   ],
+   "notes": "« En Ouganda » is both in and to Uganda. The adjective is « ougandais »."
+  },
+  {
+   "id": "ougandais",
+   "type": "word",
+   "level": "B1",
+   "term": "ougandais",
+   "pos": "adjectif",
+   "en": [
+    "Ugandan"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est ougandaise.",
+     "en": "My cousin is Ugandan."
+    }
+   ],
+   "feminine": [
+    "ougandaise"
+   ],
+   "accept": [
+    "from Uganda"
+   ]
+  },
+  {
+   "id": "ouzbekistan",
+   "type": "word",
+   "level": "B1",
+   "term": "Ouzbékistan",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Uzbekistan"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient d'Ouzbékistan.",
+     "en": "My cousin is from Uzbekistan."
+    },
+    {
+     "fr": "Ma cousine habite en Ouzbékistan.",
+     "en": "My cousin lives in Uzbekistan."
+    }
+   ],
+   "notes": "« En Ouzbékistan » is both in and to Uzbekistan. The adjective is « ouzbek »."
+  },
+  {
+   "id": "ouzbek",
+   "type": "word",
+   "level": "B1",
+   "term": "ouzbek",
+   "pos": "adjectif",
+   "en": [
+    "Uzbek"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est ouzbèke.",
+     "en": "My cousin is Uzbek."
+    }
+   ],
+   "feminine": [
+    "ouzbèke"
+   ],
+   "accept": [
+    "from Uzbekistan"
+   ]
+  },
+  {
+   "id": "palestine",
+   "type": "word",
+   "level": "B1",
+   "term": "Palestine",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Palestine"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Palestine.",
+     "en": "My cousin is from Palestine."
+    },
+    {
+     "fr": "Ma cousine habite en Palestine.",
+     "en": "My cousin lives in Palestine."
+    }
+   ],
+   "notes": "« En Palestine » is both in and to Palestine. The adjective is « palestinien »."
+  },
+  {
+   "id": "papouasie-nouvelle-guinee",
+   "type": "word",
+   "level": "B1",
+   "term": "Papouasie-Nouvelle-Guinée",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Papua New Guinea"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Papouasie-Nouvelle-Guinée.",
+     "en": "My cousin is from Papua New Guinea."
+    },
+    {
+     "fr": "Ma cousine habite en Papouasie-Nouvelle-Guinée.",
+     "en": "My cousin lives in Papua New Guinea."
+    }
+   ],
+   "notes": "« En Papouasie-Nouvelle-Guinée » is both in and to Papua New Guinea. The adjective is « papouan-néo-guinéen »."
+  },
+  {
+   "id": "papouan-neo-guineen",
+   "type": "word",
+   "level": "B1",
+   "term": "papouan-néo-guinéen",
+   "pos": "adjectif",
+   "en": [
+    "Papua New Guinean"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est papouane-néo-guinéenne.",
+     "en": "My cousin is Papua New Guinean."
+    }
+   ],
+   "feminine": [
+    "papouane-néo-guinéenne"
+   ],
+   "accept": [
+    "from Papua New Guinea"
+   ]
+  },
+  {
+   "id": "paraguay",
+   "type": "word",
+   "level": "B1",
+   "term": "Paraguay",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Paraguay"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Paraguay.",
+     "en": "My cousin is from Paraguay."
+    },
+    {
+     "fr": "Ma cousine habite au Paraguay.",
+     "en": "My cousin lives in Paraguay."
+    }
+   ],
+   "notes": "« Au Paraguay » is both in and to Paraguay. The adjective is « paraguayen »."
+  },
+  {
+   "id": "paraguayen",
+   "type": "word",
+   "level": "B1",
+   "term": "paraguayen",
+   "pos": "adjectif",
+   "en": [
+    "Paraguayan"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est paraguayenne.",
+     "en": "My cousin is Paraguayan."
+    }
+   ],
+   "feminine": [
+    "paraguayenne"
+   ],
+   "accept": [
+    "from Paraguay"
+   ]
+  },
+  {
+   "id": "perou",
+   "type": "word",
+   "level": "B1",
+   "term": "Pérou",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Peru"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Pérou.",
+     "en": "My cousin is from Peru."
+    },
+    {
+     "fr": "Ma cousine habite au Pérou.",
+     "en": "My cousin lives in Peru."
+    }
+   ],
+   "notes": "« Au Pérou » is both in and to Peru. The adjective is « péruvien »."
+  },
+  {
+   "id": "republique-dominicaine",
+   "type": "word",
+   "level": "B1",
+   "term": "République dominicaine",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Dominican Republic"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de la République dominicaine.",
+     "en": "My cousin is from the Dominican Republic."
+    },
+    {
+     "fr": "Ma cousine habite en République dominicaine.",
+     "en": "My cousin lives in the Dominican Republic."
+    }
+   ],
+   "notes": "« En République dominicaine » is both in and to the Dominican Republic. The adjective is « dominicain »."
+  },
+  {
+   "id": "rwanda",
+   "type": "word",
+   "level": "B1",
+   "term": "Rwanda",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Rwanda"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Rwanda.",
+     "en": "My cousin is from Rwanda."
+    },
+    {
+     "fr": "Ma cousine habite au Rwanda.",
+     "en": "My cousin lives in Rwanda."
+    }
+   ],
+   "notes": "« Au Rwanda » is both in and to Rwanda. The adjective is « rwandais »."
+  },
+  {
+   "id": "rwandais",
+   "type": "word",
+   "level": "B1",
+   "term": "rwandais",
+   "pos": "adjectif",
+   "en": [
+    "Rwandan"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est rwandaise.",
+     "en": "My cousin is Rwandan."
+    }
+   ],
+   "feminine": [
+    "rwandaise"
+   ],
+   "accept": [
+    "from Rwanda"
+   ]
+  },
+  {
+   "id": "salvador",
+   "type": "word",
+   "level": "B1",
+   "term": "Salvador",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "El Salvador"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Salvador.",
+     "en": "My cousin is from El Salvador."
+    },
+    {
+     "fr": "Ma cousine habite au Salvador.",
+     "en": "My cousin lives in El Salvador."
+    }
+   ],
+   "notes": "« Au Salvador » is both in and to El Salvador. The adjective is « salvadorien ».",
+   "variants": [
+    {
+     "term": "El Salvador",
+     "gender": "m"
+    }
+   ]
+  },
+  {
+   "id": "serbie",
+   "type": "word",
+   "level": "B1",
+   "term": "Serbie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Serbia"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Serbie.",
+     "en": "My cousin is from Serbia."
+    },
+    {
+     "fr": "Ma cousine habite en Serbie.",
+     "en": "My cousin lives in Serbia."
+    }
+   ],
+   "notes": "« En Serbie » is both in and to Serbia. The adjective is « serbe »."
+  },
+  {
+   "id": "sierra-leone",
+   "type": "word",
+   "level": "B1",
+   "term": "Sierra Leone",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Sierra Leone"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Sierra Leone.",
+     "en": "My cousin is from Sierra Leone."
+    },
+    {
+     "fr": "Ma cousine habite en Sierra Leone.",
+     "en": "My cousin lives in Sierra Leone."
+    }
+   ],
+   "notes": "« En Sierra Leone » is both in and to Sierra Leone. The adjective is « sierra-léonais »."
+  },
+  {
+   "id": "sierra-leonais",
+   "type": "word",
+   "level": "B1",
+   "term": "sierra-léonais",
+   "pos": "adjectif",
+   "en": [
+    "Sierra Leonean"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est sierra-léonaise.",
+     "en": "My cousin is Sierra Leonean."
+    }
+   ],
+   "feminine": [
+    "sierra-léonaise"
+   ],
+   "accept": [
+    "from Sierra Leone"
+   ]
+  },
+  {
+   "id": "singapour",
+   "type": "word",
+   "level": "B1",
+   "term": "Singapour",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Singapore"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Singapour.",
+     "en": "My cousin is from Singapore."
+    },
+    {
+     "fr": "Ma cousine habite à Singapour.",
+     "en": "My cousin lives in Singapore."
+    }
+   ],
+   "notes": "« À Singapour » is both in and to Singapore. This name has no article. The adjective is « singapourien »."
+  },
+  {
+   "id": "singapourien",
+   "type": "word",
+   "level": "B1",
+   "term": "singapourien",
+   "pos": "adjectif",
+   "en": [
+    "Singaporean"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est singapourienne.",
+     "en": "My cousin is Singaporean."
+    }
+   ],
+   "feminine": [
+    "singapourienne"
+   ],
+   "accept": [
+    "from Singapore"
+   ]
+  },
+  {
+   "id": "slovaquie",
+   "type": "word",
+   "level": "B1",
+   "term": "Slovaquie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Slovakia"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Slovaquie.",
+     "en": "My cousin is from Slovakia."
+    },
+    {
+     "fr": "Ma cousine habite en Slovaquie.",
+     "en": "My cousin lives in Slovakia."
+    }
+   ],
+   "notes": "« En Slovaquie » is both in and to Slovakia. The adjective is « slovaque »."
+  },
+  {
+   "id": "somalie",
+   "type": "word",
+   "level": "B1",
+   "term": "Somalie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Somalia"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Somalie.",
+     "en": "My cousin is from Somalia."
+    },
+    {
+     "fr": "Ma cousine habite en Somalie.",
+     "en": "My cousin lives in Somalia."
+    }
+   ],
+   "notes": "« En Somalie » is both in and to Somalia. The adjective is « somalien »."
+  },
+  {
+   "id": "soudan",
+   "type": "word",
+   "level": "B1",
+   "term": "Soudan",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Sudan"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Soudan.",
+     "en": "My cousin is from Sudan."
+    },
+    {
+     "fr": "Ma cousine habite au Soudan.",
+     "en": "My cousin lives in Sudan."
+    }
+   ],
+   "notes": "« Au Soudan » is both in and to Sudan. The adjective is « soudanais »."
+  },
+  {
+   "id": "soudan-du-sud",
+   "type": "word",
+   "level": "B1",
+   "term": "Soudan du Sud",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "South Sudan"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Soudan du Sud.",
+     "en": "My cousin is from South Sudan."
+    },
+    {
+     "fr": "Ma cousine habite au Soudan du Sud.",
+     "en": "My cousin lives in South Sudan."
+    }
+   ],
+   "notes": "« Au Soudan du Sud » is both in and to South Sudan. The adjective is « sud-soudanais »."
+  },
+  {
+   "id": "sud-soudanais",
+   "type": "word",
+   "level": "B1",
+   "term": "sud-soudanais",
+   "pos": "adjectif",
+   "en": [
+    "South Sudanese"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est sud-soudanaise.",
+     "en": "My cousin is South Sudanese."
+    }
+   ],
+   "feminine": [
+    "sud-soudanaise"
+   ],
+   "accept": [
+    "from South Sudan"
+   ]
+  },
+  {
+   "id": "sri-lanka",
+   "type": "word",
+   "level": "B1",
+   "term": "Sri Lanka",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Sri Lanka"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Sri Lanka.",
+     "en": "My cousin is from Sri Lanka."
+    },
+    {
+     "fr": "Ma cousine habite au Sri Lanka.",
+     "en": "My cousin lives in Sri Lanka."
+    }
+   ],
+   "notes": "« Au Sri Lanka » is both in and to Sri Lanka. The adjective is « sri-lankais »."
+  },
+  {
+   "id": "sri-lankais",
+   "type": "word",
+   "level": "B1",
+   "term": "sri-lankais",
+   "pos": "adjectif",
+   "en": [
+    "Sri Lankan"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est sri-lankaise.",
+     "en": "My cousin is Sri Lankan."
+    }
+   ],
+   "feminine": [
+    "sri-lankaise"
+   ],
+   "accept": [
+    "from Sri Lanka"
+   ]
+  },
+  {
+   "id": "syrie",
+   "type": "word",
+   "level": "B1",
+   "term": "Syrie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Syria"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Syrie.",
+     "en": "My cousin is from Syria."
+    },
+    {
+     "fr": "Ma cousine habite en Syrie.",
+     "en": "My cousin lives in Syria."
+    }
+   ],
+   "notes": "« En Syrie » is both in and to Syria. The adjective is « syrien »."
+  },
+  {
+   "id": "tadjikistan",
+   "type": "word",
+   "level": "B1",
+   "term": "Tadjikistan",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Tajikistan"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Tadjikistan.",
+     "en": "My cousin is from Tajikistan."
+    },
+    {
+     "fr": "Ma cousine habite au Tadjikistan.",
+     "en": "My cousin lives in Tajikistan."
+    }
+   ],
+   "notes": "« Au Tadjikistan » is both in and to Tajikistan. The adjective is « tadjik »."
+  },
+  {
+   "id": "tadjik",
+   "type": "word",
+   "level": "B1",
+   "term": "tadjik",
+   "pos": "adjectif",
+   "en": [
+    "Tajik"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est tadjike.",
+     "en": "My cousin is Tajik."
+    }
+   ],
+   "feminine": [
+    "tadjike"
+   ],
+   "accept": [
+    "from Tajikistan"
+   ]
+  },
+  {
+   "id": "taiwan",
+   "type": "word",
+   "level": "B1",
+   "term": "Taïwan",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Taiwan"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Taïwan.",
+     "en": "My cousin is from Taiwan."
+    },
+    {
+     "fr": "Ma cousine habite à Taïwan.",
+     "en": "My cousin lives in Taiwan."
+    }
+   ],
+   "notes": "« À Taïwan » is both in and to Taiwan. This name has no article. The adjective is « taïwanais »."
+  },
+  {
+   "id": "taiwanais",
+   "type": "word",
+   "level": "B1",
+   "term": "taïwanais",
+   "pos": "adjectif",
+   "en": [
+    "Taiwanese"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est taïwanaise.",
+     "en": "My cousin is Taiwanese."
+    }
+   ],
+   "feminine": [
+    "taïwanaise"
+   ],
+   "accept": [
+    "from Taiwan"
+   ]
+  },
+  {
+   "id": "tanzanie",
+   "type": "word",
+   "level": "B1",
+   "term": "Tanzanie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Tanzania"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Tanzanie.",
+     "en": "My cousin is from Tanzania."
+    },
+    {
+     "fr": "Ma cousine habite en Tanzanie.",
+     "en": "My cousin lives in Tanzania."
+    }
+   ],
+   "notes": "« En Tanzanie » is both in and to Tanzania. The adjective is « tanzanien »."
+  },
+  {
+   "id": "tanzanien",
+   "type": "word",
+   "level": "B1",
+   "term": "tanzanien",
+   "pos": "adjectif",
+   "en": [
+    "Tanzanian"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est tanzanienne.",
+     "en": "My cousin is Tanzanian."
+    }
+   ],
+   "feminine": [
+    "tanzanienne"
+   ],
+   "accept": [
+    "from Tanzania"
+   ]
+  },
+  {
+   "id": "tchad",
+   "type": "word",
+   "level": "B1",
+   "term": "Tchad",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Chad"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Tchad.",
+     "en": "My cousin is from Chad."
+    },
+    {
+     "fr": "Ma cousine habite au Tchad.",
+     "en": "My cousin lives in Chad."
+    }
+   ],
+   "notes": "« Au Tchad » is both in and to Chad. The adjective is « tchadien »."
+  },
+  {
+   "id": "tchadien",
+   "type": "word",
+   "level": "B1",
+   "term": "tchadien",
+   "pos": "adjectif",
+   "en": [
+    "Chadian"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est tchadienne.",
+     "en": "My cousin is Chadian."
+    }
+   ],
+   "feminine": [
+    "tchadienne"
+   ],
+   "accept": [
+    "from Chad"
+   ]
+  },
+  {
+   "id": "thailande",
+   "type": "word",
+   "level": "B1",
+   "term": "Thaïlande",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Thailand"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Thaïlande.",
+     "en": "My cousin is from Thailand."
+    },
+    {
+     "fr": "Ma cousine habite en Thaïlande.",
+     "en": "My cousin lives in Thailand."
+    }
+   ],
+   "notes": "« En Thaïlande » is both in and to Thailand. The adjective is « thaïlandais »."
+  },
+  {
+   "id": "togo",
+   "type": "word",
+   "level": "B1",
+   "term": "Togo",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Togo"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Togo.",
+     "en": "My cousin is from Togo."
+    },
+    {
+     "fr": "Ma cousine habite au Togo.",
+     "en": "My cousin lives in Togo."
+    }
+   ],
+   "notes": "« Au Togo » is both in and to Togo. The adjective is « togolais »."
+  },
+  {
+   "id": "togolais",
+   "type": "word",
+   "level": "B1",
+   "term": "togolais",
+   "pos": "adjectif",
+   "en": [
+    "Togolese"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est togolaise.",
+     "en": "My cousin is Togolese."
+    }
+   ],
+   "feminine": [
+    "togolaise"
+   ],
+   "accept": [
+    "from Togo"
+   ]
+  },
+  {
+   "id": "turkmenistan",
+   "type": "word",
+   "level": "B1",
+   "term": "Turkménistan",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Turkmenistan"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Turkménistan.",
+     "en": "My cousin is from Turkmenistan."
+    },
+    {
+     "fr": "Ma cousine habite au Turkménistan.",
+     "en": "My cousin lives in Turkmenistan."
+    }
+   ],
+   "notes": "« Au Turkménistan » is both in and to Turkmenistan. The adjective is « turkmène »."
+  },
+  {
+   "id": "turkmene",
+   "type": "word",
+   "level": "B1",
+   "term": "turkmène",
+   "pos": "adjectif",
+   "en": [
+    "Turkmen"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est turkmène.",
+     "en": "My cousin is Turkmen."
+    }
+   ],
+   "accept": [
+    "from Turkmenistan"
+   ]
+  },
+  {
+   "id": "venezuela",
+   "type": "word",
+   "level": "B1",
+   "term": "Venezuela",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Venezuela"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Venezuela.",
+     "en": "My cousin is from Venezuela."
+    },
+    {
+     "fr": "Ma cousine habite au Venezuela.",
+     "en": "My cousin lives in Venezuela."
+    }
+   ],
+   "notes": "« Au Venezuela » is both in and to Venezuela. The adjective is « vénézuélien ». Also spelt « Vénézuéla »."
+  },
+  {
+   "id": "yemen",
+   "type": "word",
+   "level": "B1",
+   "term": "Yémen",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Yemen"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Yémen.",
+     "en": "My cousin is from Yemen."
+    },
+    {
+     "fr": "Ma cousine habite au Yémen.",
+     "en": "My cousin lives in Yemen."
+    }
+   ],
+   "notes": "« Au Yémen » is both in and to Yemen. The adjective is « yéménite »."
+  },
+  {
+   "id": "yemenite",
+   "type": "word",
+   "level": "B1",
+   "term": "yéménite",
+   "pos": "adjectif",
+   "en": [
+    "Yemeni"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est yéménite.",
+     "en": "My cousin is Yemeni."
+    }
+   ],
+   "accept": [
+    "from Yemen"
+   ]
+  },
+  {
+   "id": "zambie",
+   "type": "word",
+   "level": "B1",
+   "term": "Zambie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Zambia"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Zambie.",
+     "en": "My cousin is from Zambia."
+    },
+    {
+     "fr": "Ma cousine habite en Zambie.",
+     "en": "My cousin lives in Zambia."
+    }
+   ],
+   "notes": "« En Zambie » is both in and to Zambia. The adjective is « zambien »."
+  },
+  {
+   "id": "zambien",
+   "type": "word",
+   "level": "B1",
+   "term": "zambien",
+   "pos": "adjectif",
+   "en": [
+    "Zambian"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est zambienne.",
+     "en": "My cousin is Zambian."
+    }
+   ],
+   "feminine": [
+    "zambienne"
+   ],
+   "accept": [
+    "from Zambia"
+   ]
+  },
+  {
+   "id": "zimbabwe",
+   "type": "word",
+   "level": "B1",
+   "term": "Zimbabwe",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Zimbabwe"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Zimbabwe.",
+     "en": "My cousin is from Zimbabwe."
+    },
+    {
+     "fr": "Ma cousine habite au Zimbabwe.",
+     "en": "My cousin lives in Zimbabwe."
+    }
+   ],
+   "notes": "« Au Zimbabwe » is both in and to Zimbabwe. The adjective is « zimbabwéen »."
+  },
+  {
+   "id": "zimbabween",
+   "type": "word",
+   "level": "B1",
+   "term": "zimbabwéen",
+   "pos": "adjectif",
+   "en": [
+    "Zimbabwean"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est zimbabwéenne.",
+     "en": "My cousin is Zimbabwean."
+    }
+   ],
+   "feminine": [
+    "zimbabwéenne"
+   ],
+   "accept": [
+    "from Zimbabwe"
+   ]
+  },
+  {
+   "id": "albanie",
+   "type": "word",
+   "level": "B2",
+   "term": "Albanie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Albania"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient d'Albanie.",
+     "en": "My cousin is from Albania."
+    },
+    {
+     "fr": "Ma cousine habite en Albanie.",
+     "en": "My cousin lives in Albania."
+    }
+   ],
+   "notes": "« En Albanie » is both in and to Albania. The adjective is « albanais »."
+  },
+  {
+   "id": "antigua-et-barbuda",
+   "type": "word",
+   "level": "B2",
+   "term": "Antigua-et-Barbuda",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Antigua and Barbuda"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient d'Antigua-et-Barbuda.",
+     "en": "My cousin is from Antigua and Barbuda."
+    },
+    {
+     "fr": "Ma cousine habite à Antigua-et-Barbuda.",
+     "en": "My cousin lives in Antigua and Barbuda."
+    }
+   ],
+   "notes": "« À Antigua-et-Barbuda » is both in and to Antigua and Barbuda. This name has no article. The adjective is « antiguayen ». « En Antigua-et-Barbuda » is said too.",
+   "accept": [
+    "Antigua"
+   ]
+  },
+  {
+   "id": "antiguayen",
+   "type": "word",
+   "level": "B2",
+   "term": "antiguayen",
+   "pos": "adjectif",
+   "en": [
+    "Antiguan"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est antiguayenne.",
+     "en": "My cousin is Antiguan."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "antiguayenne"
+   ],
+   "accept": [
+    "from Antigua and Barbuda"
+   ]
+  },
+  {
+   "id": "armenie",
+   "type": "word",
+   "level": "B2",
+   "term": "Arménie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Armenia"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient d'Arménie.",
+     "en": "My cousin is from Armenia."
+    },
+    {
+     "fr": "Ma cousine habite en Arménie.",
+     "en": "My cousin lives in Armenia."
+    }
+   ],
+   "notes": "« En Arménie » is both in and to Armenia. The adjective is « arménien »."
+  },
+  {
+   "id": "bahamas",
+   "type": "word",
+   "level": "B2",
+   "term": "Bahamas",
+   "pos": "nom",
+   "gender": "fpl",
+   "en": [
+    "Bahamas"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient des Bahamas.",
+     "en": "My cousin is from the Bahamas."
+    },
+    {
+     "fr": "Ma cousine habite aux Bahamas.",
+     "en": "My cousin lives in the Bahamas."
+    }
+   ],
+   "notes": "« Aux Bahamas » is both in and to the Bahamas. The adjective is « bahamien ». Always plural."
+  },
+  {
+   "id": "bahamien",
+   "type": "word",
+   "level": "B2",
+   "term": "bahamien",
+   "pos": "adjectif",
+   "en": [
+    "Bahamian"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est bahamienne.",
+     "en": "My cousin is Bahamian."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "bahamienne"
+   ],
+   "accept": [
+    "from the Bahamas"
+   ]
+  },
+  {
+   "id": "bahrein",
+   "type": "word",
+   "level": "B2",
+   "term": "Bahreïn",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Bahrain"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Bahreïn.",
+     "en": "My cousin is from Bahrain."
+    },
+    {
+     "fr": "Ma cousine habite à Bahreïn.",
+     "en": "My cousin lives in Bahrain."
+    }
+   ],
+   "notes": "« À Bahreïn » is both in and to Bahrain. This name has no article. The adjective is « bahreïnien »."
+  },
+  {
+   "id": "bahreinien",
+   "type": "word",
+   "level": "B2",
+   "term": "bahreïnien",
+   "pos": "adjectif",
+   "en": [
+    "Bahraini"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est bahreïnienne.",
+     "en": "My cousin is Bahraini."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "bahreïnienne"
+   ],
+   "accept": [
+    "from Bahrain"
+   ]
+  },
+  {
+   "id": "barbade",
+   "type": "word",
+   "level": "B2",
+   "term": "Barbade",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Barbados"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de la Barbade.",
+     "en": "My cousin is from Barbados."
+    },
+    {
+     "fr": "Ma cousine habite à la Barbade.",
+     "en": "My cousin lives in Barbados."
+    }
+   ],
+   "notes": "« À la Barbade » is both in and to Barbados. The adjective is « barbadien »."
+  },
+  {
+   "id": "barbadien",
+   "type": "word",
+   "level": "B2",
+   "term": "barbadien",
+   "pos": "adjectif",
+   "en": [
+    "Barbadian"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est barbadienne.",
+     "en": "My cousin is Barbadian."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "barbadienne"
+   ],
+   "accept": [
+    "from Barbados"
+   ]
+  },
+  {
+   "id": "belize",
+   "type": "word",
+   "level": "B2",
+   "term": "Belize",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Belize"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Belize.",
+     "en": "My cousin is from Belize."
+    },
+    {
+     "fr": "Ma cousine habite au Belize.",
+     "en": "My cousin lives in Belize."
+    }
+   ],
+   "notes": "« Au Belize » is both in and to Belize. The adjective is « bélizien ». Also spelt « Bélize »."
+  },
+  {
+   "id": "belizien",
+   "type": "word",
+   "level": "B2",
+   "term": "bélizien",
+   "pos": "adjectif",
+   "en": [
+    "Belizean"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est bélizienne.",
+     "en": "My cousin is Belizean."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "bélizienne"
+   ],
+   "accept": [
+    "from Belize"
+   ]
+  },
+  {
+   "id": "bhoutan",
+   "type": "word",
+   "level": "B2",
+   "term": "Bhoutan",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Bhutan"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Bhoutan.",
+     "en": "My cousin is from Bhutan."
+    },
+    {
+     "fr": "Ma cousine habite au Bhoutan.",
+     "en": "My cousin lives in Bhutan."
+    }
+   ],
+   "notes": "« Au Bhoutan » is both in and to Bhutan. The adjective is « bhoutanais »."
+  },
+  {
+   "id": "bhoutanais",
+   "type": "word",
+   "level": "B2",
+   "term": "bhoutanais",
+   "pos": "adjectif",
+   "en": [
+    "Bhutanese"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est bhoutanaise.",
+     "en": "My cousin is Bhutanese."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "bhoutanaise"
+   ],
+   "accept": [
+    "from Bhutan"
+   ]
+  },
+  {
+   "id": "bosnie-herzegovine",
+   "type": "word",
+   "level": "B2",
+   "term": "Bosnie-Herzégovine",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Bosnia and Herzegovina",
+    "Bosnia"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Bosnie-Herzégovine.",
+     "en": "My cousin is from Bosnia and Herzegovina."
+    },
+    {
+     "fr": "Ma cousine habite en Bosnie-Herzégovine.",
+     "en": "My cousin lives in Bosnia and Herzegovina."
+    }
+   ],
+   "notes": "« En Bosnie-Herzégovine » is both in and to Bosnia and Herzegovina. The adjective is « bosnien ».",
+   "accept": [
+    "Bosnia-Herzegovina"
+   ]
+  },
+  {
+   "id": "botswana",
+   "type": "word",
+   "level": "B2",
+   "term": "Botswana",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Botswana"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Botswana.",
+     "en": "My cousin is from Botswana."
+    },
+    {
+     "fr": "Ma cousine habite au Botswana.",
+     "en": "My cousin lives in Botswana."
+    }
+   ],
+   "notes": "« Au Botswana » is both in and to Botswana. The adjective is « botswanais »."
+  },
+  {
+   "id": "botswanais",
+   "type": "word",
+   "level": "B2",
+   "term": "botswanais",
+   "pos": "adjectif",
+   "en": [
+    "Botswanan"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est botswanaise.",
+     "en": "My cousin is Botswanan."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "botswanaise"
+   ],
+   "accept": [
+    "from Botswana"
+   ]
+  },
+  {
+   "id": "brunei",
+   "type": "word",
+   "level": "B2",
+   "term": "Brunei",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Brunei"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Brunei.",
+     "en": "My cousin is from Brunei."
+    },
+    {
+     "fr": "Ma cousine habite au Brunei.",
+     "en": "My cousin lives in Brunei."
+    }
+   ],
+   "notes": "« Au Brunei » is both in and to Brunei. The adjective is « brunéien ». Also spelt « Brunéi »."
+  },
+  {
+   "id": "bruneien",
+   "type": "word",
+   "level": "B2",
+   "term": "brunéien",
+   "pos": "adjectif",
+   "en": [
+    "Bruneian"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est brunéienne.",
+     "en": "My cousin is Bruneian."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "brunéienne"
+   ],
+   "accept": [
+    "from Brunei"
+   ]
+  },
+  {
+   "id": "cap-vert",
+   "type": "word",
+   "level": "B2",
+   "term": "Cap-Vert",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Cabo Verde",
+    "Cape Verde"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Cap-Vert.",
+     "en": "My cousin is from Cabo Verde."
+    },
+    {
+     "fr": "Ma cousine habite au Cap-Vert.",
+     "en": "My cousin lives in Cabo Verde."
+    }
+   ],
+   "notes": "« Au Cap-Vert » is both in and to Cabo Verde. The adjective is « cap-verdien »."
+  },
+  {
+   "id": "cap-verdien",
+   "type": "word",
+   "level": "B2",
+   "term": "cap-verdien",
+   "pos": "adjectif",
+   "en": [
+    "Cabo Verdean, Cape Verdean"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est cap-verdienne.",
+     "en": "My cousin is Cabo Verdean."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "cap-verdienne"
+   ],
+   "accept": [
+    "from Cabo Verde",
+    "from Cape Verde"
+   ]
+  },
+  {
+   "id": "chypre",
+   "type": "word",
+   "level": "B2",
+   "term": "Chypre",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Cyprus"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Chypre.",
+     "en": "My cousin is from Cyprus."
+    },
+    {
+     "fr": "Ma cousine habite à Chypre.",
+     "en": "My cousin lives in Cyprus."
+    }
+   ],
+   "notes": "« À Chypre » is both in and to Cyprus. This name has no article. The adjective is « chypriote »."
+  },
+  {
+   "id": "chypriote",
+   "type": "word",
+   "level": "B2",
+   "term": "chypriote",
+   "pos": "adjectif",
+   "en": [
+    "Cypriot"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est chypriote.",
+     "en": "My cousin is Cypriot."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "accept": [
+    "from Cyprus"
+   ]
+  },
+  {
+   "id": "comores",
+   "type": "word",
+   "level": "B2",
+   "term": "Comores",
+   "pos": "nom",
+   "gender": "fpl",
+   "en": [
+    "Comoros"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient des Comores.",
+     "en": "My cousin is from the Comoros."
+    },
+    {
+     "fr": "Ma cousine habite aux Comores.",
+     "en": "My cousin lives in the Comoros."
+    }
+   ],
+   "notes": "« Aux Comores » is both in and to the Comoros. The adjective is « comorien ». Always plural."
+  },
+  {
+   "id": "comorien",
+   "type": "word",
+   "level": "B2",
+   "term": "comorien",
+   "pos": "adjectif",
+   "en": [
+    "Comorian"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est comorienne.",
+     "en": "My cousin is Comorian."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "comorienne"
+   ],
+   "accept": [
+    "from the Comoros"
+   ]
+  },
+  {
+   "id": "croatie",
+   "type": "word",
+   "level": "B2",
+   "term": "Croatie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Croatia"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Croatie.",
+     "en": "My cousin is from Croatia."
+    },
+    {
+     "fr": "Ma cousine habite en Croatie.",
+     "en": "My cousin lives in Croatia."
+    }
+   ],
+   "notes": "« En Croatie » is both in and to Croatia. The adjective is « croate »."
+  },
+  {
+   "id": "djibouti",
+   "type": "word",
+   "level": "B2",
+   "term": "Djibouti",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Djibouti"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Djibouti.",
+     "en": "My cousin is from Djibouti."
+    },
+    {
+     "fr": "Ma cousine habite à Djibouti.",
+     "en": "My cousin lives in Djibouti."
+    }
+   ],
+   "notes": "« À Djibouti » is both in and to Djibouti. This name has no article. The adjective is « djiboutien »."
+  },
+  {
+   "id": "djiboutien",
+   "type": "word",
+   "level": "B2",
+   "term": "djiboutien",
+   "pos": "adjectif",
+   "en": [
+    "Djiboutian"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est djiboutienne.",
+     "en": "My cousin is Djiboutian."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "djiboutienne"
+   ],
+   "accept": [
+    "from Djibouti"
+   ]
+  },
+  {
+   "id": "dominique",
+   "type": "word",
+   "level": "B2",
+   "term": "Dominique",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Dominica"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de la Dominique.",
+     "en": "My cousin is from Dominica."
+    },
+    {
+     "fr": "Ma cousine habite à la Dominique.",
+     "en": "My cousin lives in Dominica."
+    }
+   ],
+   "notes": "« À la Dominique » is both in and to Dominica. The adjective is « dominiquais ». « En Dominique » is said too. « La République dominicaine » is another country."
+  },
+  {
+   "id": "dominiquais",
+   "type": "word",
+   "level": "B2",
+   "term": "dominiquais",
+   "pos": "adjectif",
+   "en": [
+    "Dominican (from Dominica)"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est dominiquaise.",
+     "en": "My cousin is Dominican."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "dominiquaise"
+   ],
+   "accept": [
+    "from Dominica"
+   ]
+  },
+  {
+   "id": "erythree",
+   "type": "word",
+   "level": "B2",
+   "term": "Érythrée",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Eritrea"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient d'Érythrée.",
+     "en": "My cousin is from Eritrea."
+    },
+    {
+     "fr": "Ma cousine habite en Érythrée.",
+     "en": "My cousin lives in Eritrea."
+    }
+   ],
+   "notes": "« En Érythrée » is both in and to Eritrea. The adjective is « érythréen »."
+  },
+  {
+   "id": "erythreen",
+   "type": "word",
+   "level": "B2",
+   "term": "érythréen",
+   "pos": "adjectif",
+   "en": [
+    "Eritrean"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est érythréenne.",
+     "en": "My cousin is Eritrean."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "érythréenne"
+   ],
+   "accept": [
+    "from Eritrea"
+   ]
+  },
+  {
+   "id": "estonie",
+   "type": "word",
+   "level": "B2",
+   "term": "Estonie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Estonia"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient d'Estonie.",
+     "en": "My cousin is from Estonia."
+    },
+    {
+     "fr": "Ma cousine habite en Estonie.",
+     "en": "My cousin lives in Estonia."
+    }
+   ],
+   "notes": "« En Estonie » is both in and to Estonia. The adjective is « estonien »."
+  },
+  {
+   "id": "estonien",
+   "type": "word",
+   "level": "B2",
+   "term": "estonien",
+   "pos": "adjectif",
+   "en": [
+    "Estonian"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est estonienne.",
+     "en": "My cousin is Estonian."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "estonienne"
+   ],
+   "accept": [
+    "from Estonia"
+   ]
+  },
+  {
+   "id": "eswatini",
+   "type": "word",
+   "level": "B2",
+   "term": "Eswatini",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Eswatini",
+    "Swaziland"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient d'Eswatini.",
+     "en": "My cousin is from Eswatini."
+    },
+    {
+     "fr": "Ma cousine habite en Eswatini.",
+     "en": "My cousin lives in Eswatini."
+    }
+   ],
+   "notes": "« En Eswatini » is both in and to Eswatini. The adjective is « eswatinien ». Its name was « le Swaziland » until 2018."
+  },
+  {
+   "id": "eswatinien",
+   "type": "word",
+   "level": "B2",
+   "term": "eswatinien",
+   "pos": "adjectif",
+   "en": [
+    "Swazi, from Eswatini"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est eswatinienne.",
+     "en": "My cousin is Swazi."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "eswatinienne"
+   ]
+  },
+  {
+   "id": "fidji",
+   "type": "word",
+   "level": "B2",
+   "term": "Fidji",
+   "pos": "nom",
+   "gender": "fpl",
+   "en": [
+    "Fiji"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient des Fidji.",
+     "en": "My cousin is from Fiji."
+    },
+    {
+     "fr": "Ma cousine habite aux Fidji.",
+     "en": "My cousin lives in Fiji."
+    }
+   ],
+   "notes": "« Aux Fidji » is both in and to Fiji. The adjective is « fidjien ». Always plural.",
+   "variants": [
+    {
+     "term": "îles Fidji",
+     "gender": "fpl"
+    }
+   ]
+  },
+  {
+   "id": "fidjien",
+   "type": "word",
+   "level": "B2",
+   "term": "fidjien",
+   "pos": "adjectif",
+   "en": [
+    "Fijian"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est fidjienne.",
+     "en": "My cousin is Fijian."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "fidjienne"
+   ],
+   "accept": [
+    "from Fiji"
+   ]
+  },
+  {
+   "id": "gabon",
+   "type": "word",
+   "level": "B2",
+   "term": "Gabon",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Gabon"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Gabon.",
+     "en": "My cousin is from Gabon."
+    },
+    {
+     "fr": "Ma cousine habite au Gabon.",
+     "en": "My cousin lives in Gabon."
+    }
+   ],
+   "notes": "« Au Gabon » is both in and to Gabon. The adjective is « gabonais »."
+  },
+  {
+   "id": "gabonais",
+   "type": "word",
+   "level": "B2",
+   "term": "gabonais",
+   "pos": "adjectif",
+   "en": [
+    "Gabonese"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est gabonaise.",
+     "en": "My cousin is Gabonese."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "gabonaise"
+   ],
+   "accept": [
+    "from Gabon"
+   ]
+  },
+  {
+   "id": "gambie",
+   "type": "word",
+   "level": "B2",
+   "term": "Gambie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Gambia"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Gambie.",
+     "en": "My cousin is from the Gambia."
+    },
+    {
+     "fr": "Ma cousine habite en Gambie.",
+     "en": "My cousin lives in the Gambia."
+    }
+   ],
+   "notes": "« En Gambie » is both in and to the Gambia. The adjective is « gambien »."
+  },
+  {
+   "id": "gambien",
+   "type": "word",
+   "level": "B2",
+   "term": "gambien",
+   "pos": "adjectif",
+   "en": [
+    "Gambian"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est gambienne.",
+     "en": "My cousin is Gambian."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "gambienne"
+   ],
+   "accept": [
+    "from the Gambia"
+   ]
+  },
+  {
+   "id": "georgie",
+   "type": "word",
+   "level": "B2",
+   "term": "Géorgie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Georgia"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Géorgie.",
+     "en": "My cousin is from Georgia."
+    },
+    {
+     "fr": "Ma cousine habite en Géorgie.",
+     "en": "My cousin lives in Georgia."
+    }
+   ],
+   "notes": "« En Géorgie » is both in and to Georgia. The adjective is « géorgien »."
+  },
+  {
+   "id": "grenade",
+   "type": "word",
+   "level": "B2",
+   "term": "Grenade",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Grenada"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de la Grenade.",
+     "en": "My cousin is from Grenada."
+    },
+    {
+     "fr": "Ma cousine habite à la Grenade.",
+     "en": "My cousin lives in Grenada."
+    }
+   ],
+   "notes": "« À la Grenade » is both in and to Grenada. The adjective is « grenadien ». « En Grenade » is said too. The city in Spain, « Grenade », has no article: « à Grenade »."
+  },
+  {
+   "id": "grenadien",
+   "type": "word",
+   "level": "B2",
+   "term": "grenadien",
+   "pos": "adjectif",
+   "en": [
+    "Grenadian"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est grenadienne.",
+     "en": "My cousin is Grenadian."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "grenadienne"
+   ],
+   "accept": [
+    "from Grenada"
+   ]
+  },
+  {
+   "id": "guinee-bissau",
+   "type": "word",
+   "level": "B2",
+   "term": "Guinée-Bissau",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Guinea-Bissau"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Guinée-Bissau.",
+     "en": "My cousin is from Guinea-Bissau."
+    },
+    {
+     "fr": "Ma cousine habite en Guinée-Bissau.",
+     "en": "My cousin lives in Guinea-Bissau."
+    }
+   ],
+   "notes": "« En Guinée-Bissau » is both in and to Guinea-Bissau. The adjective is « bissau-guinéen »."
+  },
+  {
+   "id": "bissau-guineen",
+   "type": "word",
+   "level": "B2",
+   "term": "bissau-guinéen",
+   "pos": "adjectif",
+   "en": [
+    "Bissau-Guinean"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est bissau-guinéenne.",
+     "en": "My cousin is Bissau-Guinean."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "bissau-guinéenne"
+   ],
+   "accept": [
+    "from Guinea-Bissau"
+   ]
+  },
+  {
+   "id": "guinee-equatoriale",
+   "type": "word",
+   "level": "B2",
+   "term": "Guinée équatoriale",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Equatorial Guinea"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Guinée équatoriale.",
+     "en": "My cousin is from Equatorial Guinea."
+    },
+    {
+     "fr": "Ma cousine habite en Guinée équatoriale.",
+     "en": "My cousin lives in Equatorial Guinea."
+    }
+   ],
+   "notes": "« En Guinée équatoriale » is both in and to Equatorial Guinea. The adjective is « équatoguinéen »."
+  },
+  {
+   "id": "equatoguineen",
+   "type": "word",
+   "level": "B2",
+   "term": "équatoguinéen",
+   "pos": "adjectif",
+   "en": [
+    "Equatorial Guinean, Equatoguinean"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est équatoguinéenne.",
+     "en": "My cousin is Equatorial Guinean."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "équatoguinéenne"
+   ],
+   "accept": [
+    "from Equatorial Guinea"
+   ]
+  },
+  {
+   "id": "guyana",
+   "type": "word",
+   "level": "B2",
+   "term": "Guyana",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Guyana"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Guyana.",
+     "en": "My cousin is from Guyana."
+    },
+    {
+     "fr": "Ma cousine habite au Guyana.",
+     "en": "My cousin lives in Guyana."
+    }
+   ],
+   "notes": "« Au Guyana » is both in and to Guyana. The adjective is « guyanien ». « La Guyane » is French Guiana, and its adjective is « guyanais »."
+  },
+  {
+   "id": "guyanien",
+   "type": "word",
+   "level": "B2",
+   "term": "guyanien",
+   "pos": "adjectif",
+   "en": [
+    "Guyanese"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est guyanienne.",
+     "en": "My cousin is Guyanese."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "guyanienne"
+   ],
+   "accept": [
+    "from Guyana"
+   ]
+  },
+  {
+   "id": "iles-marshall",
+   "type": "word",
+   "level": "B2",
+   "term": "Îles Marshall",
+   "pos": "nom",
+   "gender": "fpl",
+   "en": [
+    "Marshall Islands"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient des Îles Marshall.",
+     "en": "My cousin is from the Marshall Islands."
+    },
+    {
+     "fr": "Ma cousine habite aux Îles Marshall.",
+     "en": "My cousin lives in the Marshall Islands."
+    }
+   ],
+   "notes": "« Aux Îles Marshall » is both in and to the Marshall Islands. The adjective is « marshallais ». Always plural."
+  },
+  {
+   "id": "marshallais",
+   "type": "word",
+   "level": "B2",
+   "term": "marshallais",
+   "pos": "adjectif",
+   "en": [
+    "Marshallese"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est marshallaise.",
+     "en": "My cousin is Marshallese."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "marshallaise"
+   ],
+   "accept": [
+    "from the Marshall Islands"
+   ]
+  },
+  {
+   "id": "iles-salomon",
+   "type": "word",
+   "level": "B2",
+   "term": "Îles Salomon",
+   "pos": "nom",
+   "gender": "fpl",
+   "en": [
+    "Solomon Islands"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient des Îles Salomon.",
+     "en": "My cousin is from the Solomon Islands."
+    },
+    {
+     "fr": "Ma cousine habite aux Îles Salomon.",
+     "en": "My cousin lives in the Solomon Islands."
+    }
+   ],
+   "notes": "« Aux Îles Salomon » is both in and to the Solomon Islands. The adjective is « salomonais ». Always plural."
+  },
+  {
+   "id": "salomonais",
+   "type": "word",
+   "level": "B2",
+   "term": "salomonais",
+   "pos": "adjectif",
+   "en": [
+    "from the Solomon Islands"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est salomonaise.",
+     "en": "My cousin is from the Solomon Islands."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "salomonaise"
+   ]
+  },
+  {
+   "id": "islande",
+   "type": "word",
+   "level": "B2",
+   "term": "Islande",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Iceland"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient d'Islande.",
+     "en": "My cousin is from Iceland."
+    },
+    {
+     "fr": "Ma cousine habite en Islande.",
+     "en": "My cousin lives in Iceland."
+    }
+   ],
+   "notes": "« En Islande » is both in and to Iceland. The adjective is « islandais »."
+  },
+  {
+   "id": "jamaique",
+   "type": "word",
+   "level": "B2",
+   "term": "Jamaïque",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Jamaica"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Jamaïque.",
+     "en": "My cousin is from Jamaica."
+    },
+    {
+     "fr": "Ma cousine habite en Jamaïque.",
+     "en": "My cousin lives in Jamaica."
+    }
+   ],
+   "notes": "« En Jamaïque » is both in and to Jamaica. The adjective is « jamaïcain ». « À la Jamaïque » is said too."
+  },
+  {
+   "id": "kiribati",
+   "type": "word",
+   "level": "B2",
+   "term": "Kiribati",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Kiribati"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Kiribati.",
+     "en": "My cousin is from Kiribati."
+    },
+    {
+     "fr": "Ma cousine habite à Kiribati.",
+     "en": "My cousin lives in Kiribati."
+    }
+   ],
+   "notes": "« À Kiribati » is both in and to Kiribati. This name has no article. The adjective is « kiribatien ». « Les Kiribati » and « aux Kiribati » are said too."
+  },
+  {
+   "id": "kiribatien",
+   "type": "word",
+   "level": "B2",
+   "term": "kiribatien",
+   "pos": "adjectif",
+   "en": [
+    "I-Kiribati"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est kiribatienne.",
+     "en": "My cousin is I-Kiribati."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "kiribatienne"
+   ],
+   "accept": [
+    "from Kiribati"
+   ]
+  },
+  {
+   "id": "kosovo",
+   "type": "word",
+   "level": "B2",
+   "term": "Kosovo",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Kosovo"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Kosovo.",
+     "en": "My cousin is from Kosovo."
+    },
+    {
+     "fr": "Ma cousine habite au Kosovo.",
+     "en": "My cousin lives in Kosovo."
+    }
+   ],
+   "notes": "« Au Kosovo » is both in and to Kosovo. The adjective is « kosovar »."
+  },
+  {
+   "id": "kosovar",
+   "type": "word",
+   "level": "B2",
+   "term": "kosovar",
+   "pos": "adjectif",
+   "en": [
+    "Kosovar, Kosovan"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est kosovare.",
+     "en": "My cousin is Kosovar."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "kosovare"
+   ],
+   "accept": [
+    "from Kosovo"
+   ]
+  },
+  {
+   "id": "koweit",
+   "type": "word",
+   "level": "B2",
+   "term": "Koweït",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Kuwait"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Koweït.",
+     "en": "My cousin is from Kuwait."
+    },
+    {
+     "fr": "Ma cousine habite au Koweït.",
+     "en": "My cousin lives in Kuwait."
+    }
+   ],
+   "notes": "« Au Koweït » is both in and to Kuwait. The adjective is « koweïtien »."
+  },
+  {
+   "id": "koweitien",
+   "type": "word",
+   "level": "B2",
+   "term": "koweïtien",
+   "pos": "adjectif",
+   "en": [
+    "Kuwaiti"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est koweïtienne.",
+     "en": "My cousin is Kuwaiti."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "koweïtienne"
+   ],
+   "accept": [
+    "from Kuwait"
+   ]
+  },
+  {
+   "id": "lesotho",
+   "type": "word",
+   "level": "B2",
+   "term": "Lesotho",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Lesotho"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Lesotho.",
+     "en": "My cousin is from Lesotho."
+    },
+    {
+     "fr": "Ma cousine habite au Lesotho.",
+     "en": "My cousin lives in Lesotho."
+    }
+   ],
+   "notes": "« Au Lesotho » is both in and to Lesotho. The adjective is « lesothien »."
+  },
+  {
+   "id": "lesothien",
+   "type": "word",
+   "level": "B2",
+   "term": "lesothien",
+   "pos": "adjectif",
+   "en": [
+    "Basotho, from Lesotho"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est lesothienne.",
+     "en": "My cousin is Basotho."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "lesothienne"
+   ]
+  },
+  {
+   "id": "lettonie",
+   "type": "word",
+   "level": "B2",
+   "term": "Lettonie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Latvia"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Lettonie.",
+     "en": "My cousin is from Latvia."
+    },
+    {
+     "fr": "Ma cousine habite en Lettonie.",
+     "en": "My cousin lives in Latvia."
+    }
+   ],
+   "notes": "« En Lettonie » is both in and to Latvia. The adjective is « letton »."
+  },
+  {
+   "id": "letton",
+   "type": "word",
+   "level": "B2",
+   "term": "letton",
+   "pos": "adjectif",
+   "en": [
+    "Latvian"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est lettonne.",
+     "en": "My cousin is Latvian."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "lettonne"
+   ],
+   "accept": [
+    "from Latvia"
+   ]
+  },
+  {
+   "id": "liechtenstein",
+   "type": "word",
+   "level": "B2",
+   "term": "Liechtenstein",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Liechtenstein"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Liechtenstein.",
+     "en": "My cousin is from Liechtenstein."
+    },
+    {
+     "fr": "Ma cousine habite au Liechtenstein.",
+     "en": "My cousin lives in Liechtenstein."
+    }
+   ],
+   "notes": "« Au Liechtenstein » is both in and to Liechtenstein. The adjective is « liechtensteinois »."
+  },
+  {
+   "id": "liechtensteinois",
+   "type": "word",
+   "level": "B2",
+   "term": "liechtensteinois",
+   "pos": "adjectif",
+   "en": [
+    "Liechtenstein, from Liechtenstein"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est liechtensteinoise.",
+     "en": "My cousin is Liechtenstein."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "liechtensteinoise"
+   ]
+  },
+  {
+   "id": "lituanie",
+   "type": "word",
+   "level": "B2",
+   "term": "Lituanie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Lithuania"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Lituanie.",
+     "en": "My cousin is from Lithuania."
+    },
+    {
+     "fr": "Ma cousine habite en Lituanie.",
+     "en": "My cousin lives in Lithuania."
+    }
+   ],
+   "notes": "« En Lituanie » is both in and to Lithuania. The adjective is « lituanien »."
+  },
+  {
+   "id": "macedoine-du-nord",
+   "type": "word",
+   "level": "B2",
+   "term": "Macédoine du Nord",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "North Macedonia"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Macédoine du Nord.",
+     "en": "My cousin is from North Macedonia."
+    },
+    {
+     "fr": "Ma cousine habite en Macédoine du Nord.",
+     "en": "My cousin lives in North Macedonia."
+    }
+   ],
+   "notes": "« En Macédoine du Nord » is both in and to North Macedonia. The adjective is « macédonien ».",
+   "accept": [
+    "Macedonia"
+   ]
+  },
+  {
+   "id": "macedonien",
+   "type": "word",
+   "level": "B2",
+   "term": "macédonien",
+   "pos": "adjectif",
+   "en": [
+    "Macedonian"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est macédonienne.",
+     "en": "My cousin is Macedonian."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "macédonienne"
+   ],
+   "accept": [
+    "from North Macedonia"
+   ]
+  },
+  {
+   "id": "maldives",
+   "type": "word",
+   "level": "B2",
+   "term": "Maldives",
+   "pos": "nom",
+   "gender": "fpl",
+   "en": [
+    "Maldives"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient des Maldives.",
+     "en": "My cousin is from the Maldives."
+    },
+    {
+     "fr": "Ma cousine habite aux Maldives.",
+     "en": "My cousin lives in the Maldives."
+    }
+   ],
+   "notes": "« Aux Maldives » is both in and to the Maldives. The adjective is « maldivien ». Always plural."
+  },
+  {
+   "id": "maldivien",
+   "type": "word",
+   "level": "B2",
+   "term": "maldivien",
+   "pos": "adjectif",
+   "en": [
+    "Maldivian"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est maldivienne.",
+     "en": "My cousin is Maldivian."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "maldivienne"
+   ],
+   "accept": [
+    "from the Maldives"
+   ]
+  },
+  {
+   "id": "malte",
+   "type": "word",
+   "level": "B2",
+   "term": "Malte",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Malta"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Malte.",
+     "en": "My cousin is from Malta."
+    },
+    {
+     "fr": "Ma cousine habite à Malte.",
+     "en": "My cousin lives in Malta."
+    }
+   ],
+   "notes": "« À Malte » is both in and to Malta. This name has no article. The adjective is « maltais »."
+  },
+  {
+   "id": "maurice",
+   "type": "word",
+   "level": "B2",
+   "term": "Maurice",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Mauritius"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Maurice.",
+     "en": "My cousin is from Mauritius."
+    },
+    {
+     "fr": "Ma cousine habite à Maurice.",
+     "en": "My cousin lives in Mauritius."
+    }
+   ],
+   "notes": "« À Maurice » is both in and to Mauritius. This name has no article. The adjective is « mauricien ». In conversation people mostly say « l'île Maurice » and « à l'île Maurice ».",
+   "variants": [
+    {
+     "term": "île Maurice",
+     "gender": "f"
+    }
+   ]
+  },
+  {
+   "id": "mauricien",
+   "type": "word",
+   "level": "B2",
+   "term": "mauricien",
+   "pos": "adjectif",
+   "en": [
+    "Mauritian"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est mauricienne.",
+     "en": "My cousin is Mauritian."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "mauricienne"
+   ],
+   "accept": [
+    "from Mauritius"
+   ]
+  },
+  {
+   "id": "micronesie",
+   "type": "word",
+   "level": "B2",
+   "term": "Micronésie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Micronesia"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Micronésie.",
+     "en": "My cousin is from Micronesia."
+    },
+    {
+     "fr": "Ma cousine habite en Micronésie.",
+     "en": "My cousin lives in Micronesia."
+    }
+   ],
+   "notes": "« En Micronésie » is both in and to Micronesia. The adjective is « micronésien »."
+  },
+  {
+   "id": "micronesien",
+   "type": "word",
+   "level": "B2",
+   "term": "micronésien",
+   "pos": "adjectif",
+   "en": [
+    "Micronesian"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est micronésienne.",
+     "en": "My cousin is Micronesian."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "micronésienne"
+   ],
+   "accept": [
+    "from Micronesia"
+   ]
+  },
+  {
+   "id": "moldavie",
+   "type": "word",
+   "level": "B2",
+   "term": "Moldavie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Moldova"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Moldavie.",
+     "en": "My cousin is from Moldova."
+    },
+    {
+     "fr": "Ma cousine habite en Moldavie.",
+     "en": "My cousin lives in Moldova."
+    }
+   ],
+   "notes": "« En Moldavie » is both in and to Moldova. The adjective is « moldave »."
+  },
+  {
+   "id": "moldave",
+   "type": "word",
+   "level": "B2",
+   "term": "moldave",
+   "pos": "adjectif",
+   "en": [
+    "Moldovan"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est moldave.",
+     "en": "My cousin is Moldovan."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "accept": [
+    "from Moldova"
+   ]
+  },
+  {
+   "id": "mongolie",
+   "type": "word",
+   "level": "B2",
+   "term": "Mongolie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Mongolia"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Mongolie.",
+     "en": "My cousin is from Mongolia."
+    },
+    {
+     "fr": "Ma cousine habite en Mongolie.",
+     "en": "My cousin lives in Mongolia."
+    }
+   ],
+   "notes": "« En Mongolie » is both in and to Mongolia. The adjective is « mongol »."
+  },
+  {
+   "id": "montenegro",
+   "type": "word",
+   "level": "B2",
+   "term": "Monténégro",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Montenegro"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Monténégro.",
+     "en": "My cousin is from Montenegro."
+    },
+    {
+     "fr": "Ma cousine habite au Monténégro.",
+     "en": "My cousin lives in Montenegro."
+    }
+   ],
+   "notes": "« Au Monténégro » is both in and to Montenegro. The adjective is « monténégrin »."
+  },
+  {
+   "id": "montenegrin",
+   "type": "word",
+   "level": "B2",
+   "term": "monténégrin",
+   "pos": "adjectif",
+   "en": [
+    "Montenegrin"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est monténégrine.",
+     "en": "My cousin is Montenegrin."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "monténégrine"
+   ],
+   "accept": [
+    "from Montenegro"
+   ]
+  },
+  {
+   "id": "namibie",
+   "type": "word",
+   "level": "B2",
+   "term": "Namibie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Namibia"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Namibie.",
+     "en": "My cousin is from Namibia."
+    },
+    {
+     "fr": "Ma cousine habite en Namibie.",
+     "en": "My cousin lives in Namibia."
+    }
+   ],
+   "notes": "« En Namibie » is both in and to Namibia. The adjective is « namibien »."
+  },
+  {
+   "id": "namibien",
+   "type": "word",
+   "level": "B2",
+   "term": "namibien",
+   "pos": "adjectif",
+   "en": [
+    "Namibian"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est namibienne.",
+     "en": "My cousin is Namibian."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "namibienne"
+   ],
+   "accept": [
+    "from Namibia"
+   ]
+  },
+  {
+   "id": "nauru",
+   "type": "word",
+   "level": "B2",
+   "term": "Nauru",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Nauru"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Nauru.",
+     "en": "My cousin is from Nauru."
+    },
+    {
+     "fr": "Ma cousine habite à Nauru.",
+     "en": "My cousin lives in Nauru."
+    }
+   ],
+   "notes": "« À Nauru » is both in and to Nauru. This name has no article. The adjective is « nauruan »."
+  },
+  {
+   "id": "nauruan",
+   "type": "word",
+   "level": "B2",
+   "term": "nauruan",
+   "pos": "adjectif",
+   "en": [
+    "Nauruan"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est nauruane.",
+     "en": "My cousin is Nauruan."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "nauruane"
+   ],
+   "accept": [
+    "from Nauru"
+   ]
+  },
+  {
+   "id": "palaos",
+   "type": "word",
+   "level": "B2",
+   "term": "Palaos",
+   "pos": "nom",
+   "gender": "fpl",
+   "en": [
+    "Palau"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient des Palaos.",
+     "en": "My cousin is from Palau."
+    },
+    {
+     "fr": "Ma cousine habite aux Palaos.",
+     "en": "My cousin lives in Palau."
+    }
+   ],
+   "notes": "« Aux Palaos » is both in and to Palau. The adjective is « palaosien ». Always plural."
+  },
+  {
+   "id": "palaosien",
+   "type": "word",
+   "level": "B2",
+   "term": "palaosien",
+   "pos": "adjectif",
+   "en": [
+    "Palauan"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est palaosienne.",
+     "en": "My cousin is Palauan."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "palaosienne"
+   ],
+   "accept": [
+    "from Palau"
+   ]
+  },
+  {
+   "id": "panama",
+   "type": "word",
+   "level": "B2",
+   "term": "Panama",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Panama"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Panama.",
+     "en": "My cousin is from Panama."
+    },
+    {
+     "fr": "Ma cousine habite au Panama.",
+     "en": "My cousin lives in Panama."
+    }
+   ],
+   "notes": "« Au Panama » is both in and to Panama. The adjective is « panaméen »."
+  },
+  {
+   "id": "panameen",
+   "type": "word",
+   "level": "B2",
+   "term": "panaméen",
+   "pos": "adjectif",
+   "en": [
+    "Panamanian"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est panaméenne.",
+     "en": "My cousin is Panamanian."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "panaméenne"
+   ],
+   "accept": [
+    "from Panama"
+   ]
+  },
+  {
+   "id": "qatar",
+   "type": "word",
+   "level": "B2",
+   "term": "Qatar",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Qatar"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Qatar.",
+     "en": "My cousin is from Qatar."
+    },
+    {
+     "fr": "Ma cousine habite au Qatar.",
+     "en": "My cousin lives in Qatar."
+    }
+   ],
+   "notes": "« Au Qatar » is both in and to Qatar. The adjective is « qatarien ». « Qatari » is said too."
+  },
+  {
+   "id": "qatarien",
+   "type": "word",
+   "level": "B2",
+   "term": "qatarien",
+   "pos": "adjectif",
+   "en": [
+    "Qatari"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est qatarienne.",
+     "en": "My cousin is Qatari."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "qatarienne"
+   ],
+   "accept": [
+    "from Qatar"
+   ]
+  },
+  {
+   "id": "saint-kitts-et-nevis",
+   "type": "word",
+   "level": "B2",
+   "term": "Saint-Kitts-et-Nevis",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Saint Kitts and Nevis"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Saint-Kitts-et-Nevis.",
+     "en": "My cousin is from Saint Kitts and Nevis."
+    },
+    {
+     "fr": "Ma cousine habite à Saint-Kitts-et-Nevis.",
+     "en": "My cousin lives in Saint Kitts and Nevis."
+    }
+   ],
+   "notes": "« À Saint-Kitts-et-Nevis » is both in and to Saint Kitts and Nevis. This name has no article. The adjective is « christophien ».",
+   "variants": [
+    {
+     "term": "Saint-Christophe-et-Niévès",
+     "gender": "m"
+    }
+   ],
+   "accept": [
+    "St Kitts and Nevis"
+   ]
+  },
+  {
+   "id": "christophien",
+   "type": "word",
+   "level": "B2",
+   "term": "christophien",
+   "pos": "adjectif",
+   "en": [
+    "from Saint Kitts and Nevis, Kittitian and Nevisian"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est christophienne.",
+     "en": "My cousin is from Saint Kitts and Nevis."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "christophienne"
+   ]
+  },
+  {
+   "id": "saint-marin",
+   "type": "word",
+   "level": "B2",
+   "term": "Saint-Marin",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "San Marino"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Saint-Marin.",
+     "en": "My cousin is from San Marino."
+    },
+    {
+     "fr": "Ma cousine habite à Saint-Marin.",
+     "en": "My cousin lives in San Marino."
+    }
+   ],
+   "notes": "« À Saint-Marin » is both in and to San Marino. This name has no article. The adjective is « saint-marinais »."
+  },
+  {
+   "id": "saint-marinais",
+   "type": "word",
+   "level": "B2",
+   "term": "saint-marinais",
+   "pos": "adjectif",
+   "en": [
+    "Sammarinese, from San Marino"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est saint-marinaise.",
+     "en": "My cousin is Sammarinese."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "saint-marinaise"
+   ]
+  },
+  {
+   "id": "saint-vincent-et-les-grenadines",
+   "type": "word",
+   "level": "B2",
+   "term": "Saint-Vincent-et-les-Grenadines",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Saint Vincent and the Grenadines"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Saint-Vincent-et-les-Grenadines.",
+     "en": "My cousin is from Saint Vincent and the Grenadines."
+    },
+    {
+     "fr": "Ma cousine habite à Saint-Vincent-et-les-Grenadines.",
+     "en": "My cousin lives in Saint Vincent and the Grenadines."
+    }
+   ],
+   "notes": "« À Saint-Vincent-et-les-Grenadines » is both in and to Saint Vincent and the Grenadines. This name has no article. The adjective is « saint-vincentais ».",
+   "accept": [
+    "St Vincent and the Grenadines"
+   ]
+  },
+  {
+   "id": "saint-vincentais",
+   "type": "word",
+   "level": "B2",
+   "term": "saint-vincentais",
+   "pos": "adjectif",
+   "en": [
+    "Vincentian"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est saint-vincentaise.",
+     "en": "My cousin is Vincentian."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "saint-vincentaise"
+   ],
+   "accept": [
+    "from Saint Vincent and the Grenadines"
+   ]
+  },
+  {
+   "id": "sainte-lucie",
+   "type": "word",
+   "level": "B2",
+   "term": "Sainte-Lucie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Saint Lucia"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Sainte-Lucie.",
+     "en": "My cousin is from Saint Lucia."
+    },
+    {
+     "fr": "Ma cousine habite à Sainte-Lucie.",
+     "en": "My cousin lives in Saint Lucia."
+    }
+   ],
+   "notes": "« À Sainte-Lucie » is both in and to Saint Lucia. This name has no article. The adjective is « saint-lucien ».",
+   "accept": [
+    "St Lucia"
+   ]
+  },
+  {
+   "id": "saint-lucien",
+   "type": "word",
+   "level": "B2",
+   "term": "saint-lucien",
+   "pos": "adjectif",
+   "en": [
+    "Saint Lucian"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est saint-lucienne.",
+     "en": "My cousin is Saint Lucian."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "saint-lucienne"
+   ],
+   "accept": [
+    "from Saint Lucia"
+   ]
+  },
+  {
+   "id": "samoa",
+   "type": "word",
+   "level": "B2",
+   "term": "Samoa",
+   "pos": "nom",
+   "gender": "fpl",
+   "en": [
+    "Samoa"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient des Samoa.",
+     "en": "My cousin is from Samoa."
+    },
+    {
+     "fr": "Ma cousine habite aux Samoa.",
+     "en": "My cousin lives in Samoa."
+    }
+   ],
+   "notes": "« Aux Samoa » is both in and to Samoa. The adjective is « samoan ». Always plural."
+  },
+  {
+   "id": "samoan",
+   "type": "word",
+   "level": "B2",
+   "term": "samoan",
+   "pos": "adjectif",
+   "en": [
+    "Samoan"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est samoane.",
+     "en": "My cousin is Samoan."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "samoane"
+   ],
+   "accept": [
+    "from Samoa"
+   ]
+  },
+  {
+   "id": "sao-tome-et-principe",
+   "type": "word",
+   "level": "B2",
+   "term": "Sao Tomé-et-Principe",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "São Tomé and Príncipe"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Sao Tomé-et-Principe.",
+     "en": "My cousin is from São Tomé and Príncipe."
+    },
+    {
+     "fr": "Ma cousine habite à Sao Tomé-et-Principe.",
+     "en": "My cousin lives in São Tomé and Príncipe."
+    }
+   ],
+   "notes": "« À Sao Tomé-et-Principe » is both in and to São Tomé and Príncipe. This name has no article. The adjective is « santoméen »."
+  },
+  {
+   "id": "santomeen",
+   "type": "word",
+   "level": "B2",
+   "term": "santoméen",
+   "pos": "adjectif",
+   "en": [
+    "São Toméan, from São Tomé and Príncipe"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est santoméenne.",
+     "en": "My cousin is São Toméan."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "santoméenne"
+   ]
+  },
+  {
+   "id": "seychelles",
+   "type": "word",
+   "level": "B2",
+   "term": "Seychelles",
+   "pos": "nom",
+   "gender": "fpl",
+   "en": [
+    "Seychelles"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient des Seychelles.",
+     "en": "My cousin is from the Seychelles."
+    },
+    {
+     "fr": "Ma cousine habite aux Seychelles.",
+     "en": "My cousin lives in the Seychelles."
+    }
+   ],
+   "notes": "« Aux Seychelles » is both in and to the Seychelles. The adjective is « seychellois ». Always plural."
+  },
+  {
+   "id": "seychellois",
+   "type": "word",
+   "level": "B2",
+   "term": "seychellois",
+   "pos": "adjectif",
+   "en": [
+    "Seychellois"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est seychelloise.",
+     "en": "My cousin is Seychellois."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "seychelloise"
+   ],
+   "accept": [
+    "from the Seychelles"
+   ]
+  },
+  {
+   "id": "slovenie",
+   "type": "word",
+   "level": "B2",
+   "term": "Slovénie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Slovenia"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Slovénie.",
+     "en": "My cousin is from Slovenia."
+    },
+    {
+     "fr": "Ma cousine habite en Slovénie.",
+     "en": "My cousin lives in Slovenia."
+    }
+   ],
+   "notes": "« En Slovénie » is both in and to Slovenia. The adjective is « slovène »."
+  },
+  {
+   "id": "slovene",
+   "type": "word",
+   "level": "B2",
+   "term": "slovène",
+   "pos": "adjectif",
+   "en": [
+    "Slovenian"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est slovène.",
+     "en": "My cousin is Slovenian."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "accept": [
+    "from Slovenia"
+   ]
+  },
+  {
+   "id": "suriname",
+   "type": "word",
+   "level": "B2",
+   "term": "Suriname",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Suriname"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Suriname.",
+     "en": "My cousin is from Suriname."
+    },
+    {
+     "fr": "Ma cousine habite au Suriname.",
+     "en": "My cousin lives in Suriname."
+    }
+   ],
+   "notes": "« Au Suriname » is both in and to Suriname. The adjective is « surinamais ».",
+   "variants": [
+    {
+     "term": "Surinam",
+     "gender": "m"
+    }
+   ]
+  },
+  {
+   "id": "surinamais",
+   "type": "word",
+   "level": "B2",
+   "term": "surinamais",
+   "pos": "adjectif",
+   "en": [
+    "Surinamese"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est surinamaise.",
+     "en": "My cousin is Surinamese."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "surinamaise"
+   ],
+   "accept": [
+    "from Suriname"
+   ]
+  },
+  {
+   "id": "timor-oriental",
+   "type": "word",
+   "level": "B2",
+   "term": "Timor oriental",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Timor-Leste",
+    "East Timor"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Timor oriental.",
+     "en": "My cousin is from Timor-Leste."
+    },
+    {
+     "fr": "Ma cousine habite au Timor oriental.",
+     "en": "My cousin lives in Timor-Leste."
+    }
+   ],
+   "notes": "« Au Timor oriental » is both in and to Timor-Leste. The adjective is « est-timorais ».",
+   "variants": [
+    {
+     "term": "Timor-Leste",
+     "gender": "m"
+    }
+   ]
+  },
+  {
+   "id": "est-timorais",
+   "type": "word",
+   "level": "B2",
+   "term": "est-timorais",
+   "pos": "adjectif",
+   "en": [
+    "Timorese, East Timorese"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est est-timoraise.",
+     "en": "My cousin is Timorese."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "est-timoraise"
+   ],
+   "accept": [
+    "from East Timor",
+    "from Timor-Leste"
+   ]
+  },
+  {
+   "id": "tonga",
+   "type": "word",
+   "level": "B2",
+   "term": "Tonga",
+   "pos": "nom",
+   "gender": "fpl",
+   "en": [
+    "Tonga"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient des Tonga.",
+     "en": "My cousin is from Tonga."
+    },
+    {
+     "fr": "Ma cousine habite aux Tonga.",
+     "en": "My cousin lives in Tonga."
+    }
+   ],
+   "notes": "« Aux Tonga » is both in and to Tonga. The adjective is « tongien ». Always plural."
+  },
+  {
+   "id": "tongien",
+   "type": "word",
+   "level": "B2",
+   "term": "tongien",
+   "pos": "adjectif",
+   "en": [
+    "Tongan"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est tongienne.",
+     "en": "My cousin is Tongan."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "tongienne"
+   ],
+   "accept": [
+    "from Tonga"
+   ]
+  },
+  {
+   "id": "trinite-et-tobago",
+   "type": "word",
+   "level": "B2",
+   "term": "Trinité-et-Tobago",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Trinidad and Tobago"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient de Trinité-et-Tobago.",
+     "en": "My cousin is from Trinidad and Tobago."
+    },
+    {
+     "fr": "Ma cousine habite à Trinité-et-Tobago.",
+     "en": "My cousin lives in Trinidad and Tobago."
+    }
+   ],
+   "notes": "« À Trinité-et-Tobago » is both in and to Trinidad and Tobago. This name has no article. The adjective is « trinidadien ».",
+   "accept": [
+    "Trinidad"
+   ]
+  },
+  {
+   "id": "trinidadien",
+   "type": "word",
+   "level": "B2",
+   "term": "trinidadien",
+   "pos": "adjectif",
+   "en": [
+    "Trinidadian"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est trinidadienne.",
+     "en": "My cousin is Trinidadian."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "trinidadienne"
+   ],
+   "accept": [
+    "from Trinidad and Tobago"
+   ]
+  },
+  {
+   "id": "tuvalu",
+   "type": "word",
+   "level": "B2",
+   "term": "Tuvalu",
+   "pos": "nom",
+   "gender": "fpl",
+   "en": [
+    "Tuvalu"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient des Tuvalu.",
+     "en": "My cousin is from Tuvalu."
+    },
+    {
+     "fr": "Ma cousine habite aux Tuvalu.",
+     "en": "My cousin lives in Tuvalu."
+    }
+   ],
+   "notes": "« Aux Tuvalu » is both in and to Tuvalu. The adjective is « tuvaluan ». Always plural."
+  },
+  {
+   "id": "tuvaluan",
+   "type": "word",
+   "level": "B2",
+   "term": "tuvaluan",
+   "pos": "adjectif",
+   "en": [
+    "Tuvaluan"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est tuvaluane.",
+     "en": "My cousin is Tuvaluan."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "tuvaluane"
+   ],
+   "accept": [
+    "from Tuvalu"
+   ]
+  },
+  {
+   "id": "uruguay",
+   "type": "word",
+   "level": "B2",
+   "term": "Uruguay",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Uruguay"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient d'Uruguay.",
+     "en": "My cousin is from Uruguay."
+    },
+    {
+     "fr": "Ma cousine habite en Uruguay.",
+     "en": "My cousin lives in Uruguay."
+    }
+   ],
+   "notes": "« En Uruguay » is both in and to Uruguay. The adjective is « uruguayen »."
+  },
+  {
+   "id": "uruguayen",
+   "type": "word",
+   "level": "B2",
+   "term": "uruguayen",
+   "pos": "adjectif",
+   "en": [
+    "Uruguayan"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est uruguayenne.",
+     "en": "My cousin is Uruguayan."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "uruguayenne"
+   ],
+   "accept": [
+    "from Uruguay"
+   ]
+  },
+  {
+   "id": "vanuatu",
+   "type": "word",
+   "level": "B2",
+   "term": "Vanuatu",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Vanuatu"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Vanuatu.",
+     "en": "My cousin is from Vanuatu."
+    },
+    {
+     "fr": "Ma cousine habite au Vanuatu.",
+     "en": "My cousin lives in Vanuatu."
+    }
+   ],
+   "notes": "« Au Vanuatu » is both in and to Vanuatu. The adjective is « vanuatais ». « À Vanuatu » is said too."
+  },
+  {
+   "id": "vanuatais",
+   "type": "word",
+   "level": "B2",
+   "term": "vanuatais",
+   "pos": "adjectif",
+   "en": [
+    "Vanuatuan, ni-Vanuatu"
+   ],
+   "examples": [
+    {
+     "fr": "Ma cousine est vanuataise.",
+     "en": "My cousin is Vanuatuan."
+    }
+   ],
+   "unlisted": true,
+   "rare": true,
+   "feminine": [
+    "vanuataise"
+   ],
+   "accept": [
+    "from Vanuatu"
+   ]
+  },
+  {
+   "id": "vatican",
+   "type": "word",
+   "level": "B2",
+   "term": "Vatican",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Vatican City"
+   ],
+   "examples": [
+    {
+     "fr": "Mon cousin vient du Vatican.",
+     "en": "My cousin is from Vatican City."
+    },
+    {
+     "fr": "Ma cousine habite au Vatican.",
+     "en": "My cousin lives in Vatican City."
+    }
+   ],
+   "notes": "« Au Vatican » is both in and to Vatican City.",
+   "accept": [
+    "Vatican"
+   ]
   }
  ]
 }

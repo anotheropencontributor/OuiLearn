@@ -99,6 +99,16 @@ TOPICS = [
         ],
     },
     {
+        "id": "countries",
+        "title": "Countries and nationalities",
+        "summary": "Countries, continents, nationalities, and « en », « au », or « aux ».",
+        "title_fr": "Pays et nationalités",
+        "summary_fr": "Pays, continents et nationalités, avec « en », « au » ou « aux ».",
+        # tools/countries.tsv adds the countries, the continents, and their nationalities.
+        "words": """pays #tp-nationalite continent île capitale frontière étranger:adjectif étranger:nom origine originaire:adjectif région province""",
+        "entries": [],
+    },
+    {
         "id": "daily",
         "title": "Daily life and routine",
         "summary": "The time of day, the week, getting up, chores, and habits.",

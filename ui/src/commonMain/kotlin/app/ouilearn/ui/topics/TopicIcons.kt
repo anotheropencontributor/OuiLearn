@@ -30,6 +30,7 @@ import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.Park
 import androidx.compose.material.icons.outlined.Payments
 import androidx.compose.material.icons.outlined.Pets
+import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material.icons.outlined.RecordVoiceOver
 import androidx.compose.material.icons.outlined.Restaurant
 import androidx.compose.material.icons.outlined.Signpost
@@ -43,6 +44,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 /** The icon of the topic with this [id], or a plain one for a topic that has none here. */
 internal fun topicIcon(id: String): ImageVector = when (id) {
     "people" -> Icons.Outlined.WavingHand
+    "countries" -> Icons.Outlined.Public
     "daily" -> Icons.Outlined.Bedtime
     "dates" -> Icons.Outlined.CalendarMonth
     "colours" -> Icons.Outlined.Palette

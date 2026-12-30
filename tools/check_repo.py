@@ -417,6 +417,14 @@ def check_decks(errors: list[tuple[str, str]]) -> None:
                 errors.append(("CEFR overrides", f"tools/cefr_overrides.tsv:{lineno}: {eid} is {entry.get('level')} in deck, expected {level} (run build_decks.py)"))
 
 
+    # The table of countries agrees with the cards of the nationalities and with the common mistake on their prepositions.
+    import build_countries
+    errors += [("Countries", f"tools/countries.tsv: {fault}") for fault in build_countries.faults(all_entries)]
+    places = next(m for m in json.loads((DECK_DIR / "mistakes.json").read_text(encoding="utf-8"))["mistakes"] if m["id"] == "places")["words"]
+    for row in build_countries.rows():
+        if row["id"] not in places:
+            errors.append(("Countries", f"mistakes.json: {row['id']} is missing from the words of places"))
+
     # Unlisted entries (tools/unlisted.tsv) must be marked in the decks and kept out of topics.
     unlisted_path = ROOT / "tools/unlisted.tsv"
     if unlisted_path.exists():

@@ -1488,6 +1488,7 @@
     <string name="study_direction_later">A word’s English → French card comes at the earliest the day after you first see it in French. To change that, turn off “See the French first” in Settings, under Study.</string>
     <string name="study_direction_note">For this session only. The other cards stay due.</string>
     <string name="study_direction_off">%1$s is off in Settings, under Card direction. You can still practise it here.</string>
+    <string name="study_direction_tomorrow">%1$s · from tomorrow</string>
     <string name="study_practise_direction">Practise %1$s</string>
     <plurals name="study_practise_direction_note">
         <item quantity="one">%1$d word you know. This practice saves no review.</item>

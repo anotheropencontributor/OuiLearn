@@ -918,6 +918,10 @@ interface CardDao {
         limit: Int,
     ): Flow<Int>
 
+    /** Whether a card was ever answered in [direction]. One marked as known without a review doesn't count. */
+    @Query("SELECT EXISTS (SELECT 1 FROM reviews WHERE direction = :direction)")
+    suspend fun answered(direction: Direction): Boolean
+
     /**
      * Cards first shown from [since] up to, but not at, [until]. The day's counts stop at the end of
      * the day, so cards and reviews dated later, from a clock that was ahead for a while, don't

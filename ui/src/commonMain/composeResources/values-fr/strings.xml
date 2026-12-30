@@ -1500,6 +1500,7 @@
     <string name="study_direction_later">La carte anglais → français d’un mot arrive au plus tôt le lendemain du jour où vous le voyez en français. Pour changer cela, désactivez «\u00a0Voir le français d’abord\u00a0» dans les réglages, sous «\u00a0Étude\u00a0».</string>
     <string name="study_direction_note">Pour cette séance seulement. Les autres cartes restent à revoir.</string>
     <string name="study_direction_off">«\u00a0%1$s\u00a0» est désactivé dans les réglages, sous «\u00a0Sens des cartes\u00a0». Vous pouvez quand même vous y entraîner ici.</string>
+    <string name="study_direction_tomorrow">%1$s · à partir de demain</string>
     <string name="study_practise_direction">S’entraîner\u00a0: %1$s</string>
     <plurals name="study_practise_direction_note">
         <item quantity="one">%1$d mot que vous connaissez. Cet entraînement n’enregistre aucune révision.</item>

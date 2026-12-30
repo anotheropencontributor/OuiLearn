@@ -199,6 +199,13 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
     }
 
     /**
+     * Whether English → French still waits for a first day in French, as it does for someone who has just begun: each
+     * word's French comes first, none was ever asked from English, and the day has none to ask.
+     */
+    suspend fun englishWaits(settings: Settings, now: Long = nowMillis()): Boolean =
+        StudyScope(settings).staggered && !db.cards().answered(Direction.Production) && sessionSize(settings, Direction.Production, now = now) == 0
+
+    /**
      * Cards for practising known words freely in one [direction], one the learner has turned off included: up to
      * [PRACTICE_WORDS], without the words that still come up today and those answered in the last ten
      * minutes. As in [practiceSession], nothing is written.

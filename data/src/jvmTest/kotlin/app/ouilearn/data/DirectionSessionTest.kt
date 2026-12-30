@@ -28,6 +28,7 @@ import java.time.ZoneId
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -92,6 +93,22 @@ class DirectionSessionTest {
             assertTrue("$mode, $way: $cards", cards.isNotEmpty() && cards.all { it.direction == way && (it.state == CardState.New) == new })
             assertEquals(cards.size, repo.sessionSize(both, way, mode, noon))
         }
+    }
+
+    /** On the first day every word is still to be seen in French. Marking one as known changes nothing about that, and an answer from English ends it for good. */
+    @Test
+    fun englishWaitsUntilTheDayAfterTheFirst() = runBlocking {
+        assertTrue(repo.englishWaits(both, noon))
+        assertFalse(repo.englishWaits(both.copy(staggerDirections = false), noon))
+        assertFalse(repo.englishWaits(toEnglish, noon))
+        repo.setFlag("w1", Flag.Mastered, both, noon)
+        val first = session(null).first()
+        repo.grade(first, Rating.Easy, both, 1_000, noon)
+        assertTrue(repo.englishWaits(both, noon + minute))
+        assertFalse(repo.englishWaits(both, noon + day))
+        repo.grade(session(Direction.Production, now = noon + day).first(), Rating.Easy, both, 1_000, noon + day)
+        assertEquals(0, repo.sessionSize(both, Direction.Production, now = noon + day + minute))
+        assertFalse(repo.englishWaits(both, noon + day + minute))
     }
 
     /** The other cards are neither moved nor used up: only the word answered waits, as after any answer. */

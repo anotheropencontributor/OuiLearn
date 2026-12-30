@@ -116,6 +116,19 @@ class CardDirectionMenuTest {
         waitFor(LATER)
     }
 
+    /** Once cards were asked from English, a day without any says nothing about the first day. */
+    @Test
+    fun aDayWithoutEnglishToFrenchIsNotTheFirstDay() = study(newPerDay = 0) { app ->
+        runBlocking {
+            val settings = app.container.settings.current()
+            for (card in app.container.study.buildSession(settings, only = Direction.Production).cards) app.container.study.grade(card, Rating.Easy, settings, 1_000, nowMillis())
+        }
+        open()
+        onNode(way("English → French · 0")).assertIsNotEnabled()
+        waitFor("For this session only. The other cards stay due.")
+        assertTrue(onAllNodes(hasText(LATER)).fetchSemanticsNodes().isEmpty())
+    }
+
     @Test
     fun withoutSeeingTheFrenchFirstBothDirectionsStartOnTheFirstDay() = study(newPerDay = 15, known = false, frenchFirst = false) {
         open("no words to practise")

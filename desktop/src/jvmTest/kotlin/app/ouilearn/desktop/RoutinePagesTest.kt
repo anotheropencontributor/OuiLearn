@@ -134,7 +134,7 @@ class RoutinePagesTest {
             click("Add a step")
             click("One lesson")
             waitFor("Search lessons")
-            for ((typed, title) in listOf("passe compose" to "Tell what you did", "imparfait" to "Tell a story", "COD" to "Use le, la, and les", "y et en" to "Use y and en", "Dire où on est allé" to "Say where you went")) {
+            for ((typed, title) in listOf("passe compose" to "Tell what you did", "imparfait" to "Tell a story", "COD" to "Use le, la, and les", "y et en" to "Use y and en", "qui que" to "Link ideas with qui, que, and où", "Dire où on est allé" to "Say where you went")) {
                 onAllNodes(hasSetTextAction()).onFirst().performTextReplacement(typed)
                 waitFor(title)
             }

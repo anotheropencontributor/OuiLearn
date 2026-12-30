@@ -15,6 +15,8 @@ import androidx.room.Room
 import androidx.sqlite.SQLiteDriver
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import androidx.sqlite.execSQL
+import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.core.srs.Rating
@@ -184,6 +186,32 @@ class RescueTest {
             start().join()
             for (id in listOf("mot-je", "mot-avec", "avoir-froid")) {
                 assertTrue(id, database.cards().forEntry(id).all { it.state == CardState.New && it.flag == Flag.None })
+            }
+            close()
+        }
+    }
+
+    /** An own card can be written while the decks of this version are missing. The small words are then still to be marked. */
+    @Test
+    fun anOwnCardDoesNotSayThatTheSmallWordsWereMarked() = runBlocking<Unit> {
+        open().data.apply {
+            deck.own.save(Entry("", EntryType.Word, Level.A1, "zorglub", listOf("zorglub")))
+            settings.update { it.copy(startLevel = Level.B1) }
+            close()
+        }
+        val counts = BundledSQLiteDriver().open(path.path).use { db ->
+            db.execSQL("INSERT INTO activity_counts (name, value) VALUES ('gender_right', 12)")
+            db.prepare("SELECT rootpage FROM sqlite_master WHERE name = 'activity_counts'").use { it.step(); it.getLong(0).toInt() }
+        }
+        damage(counts)
+        val rescue = rescue()
+        val found = rescue.look(Settings())!!
+        assertFalse("$found", found.countsWhole)
+        (rescue.goOn(Settings(), found, ::open) as RescueResult.Went).opening.data.apply {
+            assertEquals("zorglub", deck.own.all().single().term)
+            start().join()
+            for (id in listOf("mot-je", "mot-avec")) {
+                assertTrue(id, database.cards().forEntry(id).all { it.flag == Flag.Mastered })
             }
             close()
         }

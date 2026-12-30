@@ -79,7 +79,7 @@ internal class DamagedProgress(pages: Pages, private val fsrs: Fsrs, private val
     private val own = LinkedHashMap<String, Entry>()
     private val sentences = HashSet<String>()
 
-    /** Whether the decks of 2.3.0 or later were installed. */
+    /** Whether the decks of 2.3.0 or later were installed. A card of the learner's own can be written before they are. */
     private var isSincePlaces = false
 
     /** The cards with progress, and every sentence's: one the learner took out has a card without any. */
@@ -108,7 +108,7 @@ internal class DamagedProgress(pages: Pages, private val fsrs: Fsrs, private val
         var badEntries = 0
         val entries = file.read(Tables.entries, { _, key -> Tables.isOwn(key[0]) }) { entry, _, _ ->
             if (entry.deck == DeckRepository.SENTENCES_DECK) sentences += entry.id
-            if (entry.hasPlace) isSincePlaces = true
+            if (entry.hasPlace && !Tables.isOwn(entry.id)) isSincePlaces = true
             if (entry.json != null && Tables.isOwn(entry.id)) {
                 val card = try {
                     DeckParser.decodeEntry(entry.json)

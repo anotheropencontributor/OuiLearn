@@ -1718,6 +1718,7 @@
     <string name="words_answer_typing">Type the word</string>
     <string name="words_answer_typing_help">You still pick from a list where the right answer can be no word at all, and put the words in order in Order of pronouns</string>
     <string name="words_choose_instead">Pick from a list instead</string>
+    <string name="words_not_counted">“%1$s” isn’t counted as a mistake. Try again.</string>
     <string name="words_among">The answer is one of these: %1$s</string>
     <string name="words_comes_back">This one comes back later.</string>
     <string name="words_none">no word</string>

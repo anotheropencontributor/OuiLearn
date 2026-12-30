@@ -64,12 +64,12 @@ du-de	du	adjective	Du is singular: du bon pain. « {x} » is plural.	Du est au s
 du-de	de la	adjective	De la is singular: de la bonne soupe. « {x} » is plural.	De la est au singulier : de la bonne soupe. « {x} » est au pluriel.
 du-de	de l'	adjective	De l' is singular: de l'eau froide. « {x} » is plural.	De l' est au singulier : de l'eau froide. « {x} » est au pluriel.
 du-de	le		Le is for something you both know, or for things in general: passe-moi le sel, j'aime le pain.	Le va avec une chose précise, ou les choses en général : passe-moi le sel, j'aime le pain.
-du-de	la		La is for something you both know, or for things in general: passe-moi le sel, j'aime le pain.	La va avec une chose précise, ou les choses en général : passe-moi le sel, j'aime le pain.
-du-de	l'		L' is for something you both know, or for things in general: passe-moi le sel, j'aime le pain.	L' va avec une chose précise, ou les choses en général : passe-moi le sel, j'aime le pain.
-du-de	les		Les is for something you both know, or for things in general: passe-moi le sel, j'aime le pain.	Les va avec une chose précise, ou les choses en général : passe-moi le sel, j'aime le pain.
+du-de	la		La is for something you both know, or for things in general: passe-moi la confiture, j'aime la soupe.	La va avec une chose précise, ou les choses en général : passe-moi la confiture, j'aime la soupe.
+du-de	l'		L' is for something you both know, or for things in general: passe-moi l'eau, j'aime l'ail.	L' va avec une chose précise, ou les choses en général : passe-moi l'eau, j'aime l'ail.
+du-de	les		Les is for something you both know, or for things in general: passe-moi les verres, j'aime les pommes.	Les va avec une chose précise, ou les choses en général : passe-moi les verres, j'aime les pommes.
 du-de	un		Un is for one that you count: un pain, one loaf.	Un va avec une chose que l'on compte : un pain, deux pains.
-du-de	une		Une is for one that you count: un pain, one loaf.	Une va avec une chose que l'on compte : un pain, deux pains.
-du-de	un	negative, negative_vowel	After « ne … {x} », un becomes de too: je n'ai pas de voiture. « Pas un » means “not a single one”.	Après « ne … {x} », un devient de aussi : je n'ai pas de voiture. « Pas un » veut dire « pas un seul ».
+du-de	une		Une is for one that you count: une pomme, one apple.	Une va avec une chose que l'on compte : une pomme, deux pommes.
+du-de	un	negative, negative_vowel	After « ne … {x} », un becomes de too: je n'ai pas de vélo. « Pas un » means “not a single one”.	Après « ne … {x} », un devient de aussi : je n'ai pas de vélo. « Pas un » veut dire « pas un seul ».
 du-de	une	negative, negative_vowel	After « ne … {x} », une becomes de too: je n'ai pas de voiture. « Pas une » means “not a single one”.	Après « ne … {x} », une devient de aussi : je n'ai pas de voiture. « Pas une » veut dire « pas une seule ».
 
 me-te-se	me		Me is for je: je me lève. With another subject it means “me”: elle me réveille, she wakes me up.	Me va avec je : je me lève. Avec un autre sujet, il veut dire moi : elle me réveille.
@@ -78,7 +78,7 @@ me-te-se	se		Se is for il, elle, on, ils, and elles: elle se lève. It's also ho
 me-te-se	nous		Nous is for the subject nous: nous nous levons. With another subject it means “us”: elle nous réveille, she wakes us up.	Nous va avec le sujet nous : nous nous levons. Avec un autre sujet, c'est nous que l'action touche : elle nous réveille.
 me-te-se	vous		Vous is for the subject vous: vous vous levez. With another subject it means “you”: elle vous réveille, she wakes you up.	Vous va avec le sujet vous : vous vous levez. Avec un autre sujet, c'est vous que l'action touche : elle vous réveille.
 me-te-se	nous	on	On can mean “we”, but its pronoun is still se: on se lève.	« On » peut vouloir dire nous, mais son pronom reste se : on se lève.
-me-te-se	moi		Moi goes after a preposition, or after a command: avec toi, lève-toi.	Moi vient après une préposition, ou après un impératif : avec toi, lève-toi.
+me-te-se	moi		Moi goes after a preposition, or after a command: avec moi, attends-moi.	Moi vient après une préposition, ou après un impératif : avec moi, attends-moi.
 me-te-se	toi		Toi goes after a preposition, or after a command: avec toi, lève-toi.	Toi vient après une préposition, ou après un impératif : avec toi, lève-toi.
 
 quel	quel	quelle	Quel sounds the same, but it's for a masculine word: quel jour.	Quel se prononce pareil, mais va avec un mot masculin : quel jour.
@@ -95,13 +95,13 @@ quel	quelles	quelle	Quelles is for several: quelles villes.	Quelles va avec plus
 quel	quelles	quels	Quelles sounds the same, but it's for a feminine word: quelles villes.	Quelles se prononce pareil, mais va avec un mot féminin : quelles villes.
 quel	quels	pays, mois, temps, prix	« {x} » ends that way in the singular too, and there is only one here.	« {x} » se termine ainsi au singulier aussi, et il n'y en a qu'un ici.
 quel	quels	pantalon	“Trousers” is plural in English, but un pantalon is one thing in French.	Le mot anglais est au pluriel, mais un pantalon est au singulier en français.
-quel	qu'est-ce que		Qu'est-ce que asks “what” about a verb: qu'est-ce que tu lis ? Here it's about a noun, « {x} ».	Qu'est-ce que pose une question sur un verbe : qu'est-ce que tu lis ? Ici, la question porte sur un nom, « {x} ».
-quel	que		Que asks “what” about a verb: qu'est-ce que tu lis ? Here it's about a noun, « {x} ».	Que pose une question sur un verbe : qu'est-ce que tu lis ? Ici, la question porte sur un nom, « {x} ».
+quel	qu'est-ce que		Qu'est-ce que goes with a verb: qu'est-ce que tu lis ? Here the word goes with a noun, « {x} ».	Qu'est-ce que va avec un verbe : qu'est-ce que tu lis ? Ici, il faut un mot qui va avec un nom, « {x} ».
+quel	que		Que goes with a verb: que fais-tu ? Here the word goes with a noun, « {x} ».	Que va avec un verbe : que fais-tu ? Ici, il faut un mot qui va avec un nom, « {x} ».
 quel	lequel		Lequel stands for a noun already named: ces livres, lequel veux-tu ? The noun is in the sentence here.	Lequel remplace un nom déjà cité : ces livres, lequel veux-tu ? Ici, le nom est dans la phrase.
 quel	laquelle		Laquelle stands for a noun already named: ces robes, laquelle veux-tu ? The noun is in the sentence here.	Laquelle remplace un nom déjà cité : ces robes, laquelle veux-tu ? Ici, le nom est dans la phrase.
 quel	lesquels		Lesquels stands for a noun already named: ces livres, lesquels veux-tu ? The noun is in the sentence here.	Lesquels remplace un nom déjà cité : ces livres, lesquels veux-tu ? Ici, le nom est dans la phrase.
 quel	lesquelles		Lesquelles stands for a noun already named: ces robes, lesquelles veux-tu ? The noun is in the sentence here.	Lesquelles remplace un nom déjà cité : ces robes, lesquelles veux-tu ? Ici, le nom est dans la phrase.
-quel	lesquelles	Tu connais les conditions ? Non, ___ sont-elles ?	Lesquelles would ask “which ones”, to pick some of them. To ask what they are, it's quelles.	Lesquelles demanderait d'en choisir certaines. Pour demander ce qu'elles sont, on dit quelles.
+quel	lesquelles	Tu connais les conditions ? Non, ___ sont-elles ?	Lesquelles would ask “which ones”, to pick some of them. To ask what they are takes another word.	Lesquelles demanderait d'en choisir certaines. Pour demander ce qu'elles sont, il faut un autre mot.
 
 ce-cet	ce	this_vowel	Ce is masculine too, but it goes before a consonant: ce livre.	Ce est masculin aussi, mais il va devant une consonne : ce livre.
 ce-cet	ce	this_f	Ce is for a masculine word: ce livre.	Ce va avec un mot masculin : ce livre.
@@ -151,8 +151,8 @@ le-lui	le	direct_f	Le is for a masculine word: voir Paul, je le vois.	Le remplac
 le-lui	la	direct_m	La is for a feminine word: voir Marie, je la vois.	La remplace un mot féminin : voir Marie, je la vois.
 le-lui	le	direct_p	Le is for one person or thing: voir Paul, je le vois.	Le remplace une seule personne ou une seule chose : voir Paul, je le vois.
 le-lui	la	direct_p	La is for one person or thing: voir Marie, je la vois.	La remplace une seule personne ou une seule chose : voir Marie, je la vois.
-le-lui	la	direct_vowel	La is for a feminine word, and it becomes l' before a vowel sound: aider Marie, je l'aide.	La remplace un mot féminin, et devient l' devant un son de voyelle : aider Marie, je l'aide.
-le-lui	la	J'adore ce livre. Je ___ ai lu deux fois.	La is for a feminine word, and it becomes l' before a vowel sound: aider Marie, je l'aide.	La remplace un mot féminin, et devient l' devant un son de voyelle : aider Marie, je l'aide.
+le-lui	la	direct_vowel	La is for a feminine word: voir Marie, je la vois. Before a vowel sound, it loses its a.	La remplace un mot féminin : voir Marie, je la vois. Devant un son de voyelle, il perd son a.
+le-lui	la	J'adore ce livre. Je ___ ai lu deux fois.	La is for a feminine word: voir Marie, je la vois. Before a vowel sound, it loses its a.	La remplace un mot féminin : voir Marie, je la vois. Devant un son de voyelle, il perd son a.
 le-lui	l'	direct_p	L' is for one person or thing: aider Paul, je l'aide.	L' remplace une seule personne ou une seule chose : aider Paul, je l'aide.
 le-lui	les	direct_m, direct_f, direct_vowel	Les is for several people or things: voir mes amis, je les vois.	Les remplace plusieurs personnes ou choses : voir mes amis, je les vois.
 le-lui	le	to_one, to_several	Le is for a person or a thing with no à: voir Paul, je le vois.	Le remplace une personne ou une chose sans à : voir Paul, je le vois.
@@ -165,10 +165,10 @@ le-lui	l'	offrir, prêter, donner, écrire, montrer, apporter, dire, envoyer, li
 le-lui	les	offrir, prêter, donner, écrire, montrer, apporter, dire, envoyer, lire, expliquer, demander, permettre, interdire, souhaiter, reprocher, cacher, consacrer, pardonner, devoir	Les would be the things, and not the people: « {x} quelque chose à quelqu'un ».	Les remplacerait les choses, et non les personnes : « {x} quelque chose à quelqu'un ».
 le-lui	le	conseiller	Conseiller Paul is to advise Paul, with nothing after it. To recommend a thing, it's conseiller quelque chose à quelqu'un.	On conseille Paul, sans rien après. Quand on recommande une chose, on la conseille à quelqu'un.
 le-lui	la	conseiller	Conseiller Paul is to advise Paul, with nothing after it. To recommend a thing, it's conseiller quelque chose à quelqu'un.	On conseille Paul, sans rien après. Quand on recommande une chose, on la conseille à quelqu'un.
-le-lui	la	servir	Servir Paul is to serve Paul, with nothing after it. With what he gets, here « à boire », it's servir à boire à quelqu'un.	On sert Paul, sans rien après. Quand on dit ce qu'on lui donne, ici « à boire », on sert à boire à quelqu'un.
-le-lui	l'	servir	Servir Paul is to serve Paul, with nothing after it. With what he gets, here « à boire », it's servir à boire à quelqu'un.	On sert Paul, sans rien après. Quand on dit ce qu'on lui donne, ici « à boire », on sert à boire à quelqu'un.
+le-lui	la	servir	Servir Paul is to serve Paul, with nothing after it. When you say what he gets, here « à boire », it's servir à boire à quelqu'un.	On sert Paul, sans rien après. Quand on dit ce qu'on lui donne, ici « à boire », on sert à boire à quelqu'un.
+le-lui	l'	servir	Servir Paul is to serve Paul, with nothing after it. When you say what he gets, here « à boire », it's servir à boire à quelqu'un.	On sert Paul, sans rien après. Quand on dit ce qu'on lui donne, ici « à boire », on sert à boire à quelqu'un.
 le-lui	les	conseiller	Conseiller Paul is to advise Paul, with nothing after it. To recommend a thing, it's conseiller quelque chose à quelqu'un.	On conseille Paul, sans rien après. Quand on recommande une chose, on la conseille à quelqu'un.
-le-lui	les	servir	Servir Paul is to serve Paul, with nothing after it. With what he gets, here « à boire », it's servir à boire à quelqu'un.	On sert Paul, sans rien après. Quand on dit ce qu'on lui donne, ici « à boire », on sert à boire à quelqu'un.
+le-lui	les	servir	Servir Paul is to serve Paul, with nothing after it. When you say what he gets, here « à boire », it's servir à boire à quelqu'un.	On sert Paul, sans rien après. Quand on dit ce qu'on lui donne, ici « à boire », on sert à boire à quelqu'un.
 le-lui	le	téléphoner, répondre, ressembler, rendre visite, faire confiance, obéir, résister, convenir, succéder, venir en aide, rendre justice	English has no “to” here, but French says « {x} à quelqu'un », and le never stands for à.	L'anglais ne met pas « to » ici, mais on dit « {x} à quelqu'un », et le ne remplace jamais à.
 le-lui	la	téléphoner, répondre, ressembler, rendre visite, faire confiance, obéir, résister, convenir, succéder, venir en aide, rendre justice	English has no “to” here, but French says « {x} à quelqu'un », and la never stands for à.	L'anglais ne met pas « to » ici, mais on dit « {x} à quelqu'un », et la ne remplace jamais à.
 le-lui	l'	téléphoner, répondre, ressembler, rendre visite, faire confiance, obéir, résister, convenir, succéder, venir en aide, rendre justice	English has no “to” here, but French says « {x} à quelqu'un », and l' never stands for à.	L'anglais ne met pas « to » ici, mais on dit « {x} à quelqu'un », et l' ne remplace jamais à.
@@ -237,7 +237,7 @@ a-de	à	takes_none	“To” is already in the infinitive: dormir is “to sleep�
 a-de	de	takes_none	“To” is already in the infinitive: dormir is “to sleep”. De follows only certain verbs, such as décider.	L'infinitif n'a besoin de rien devant lui. De ne suit que certains verbes, comme décider.
 a-de	à	aller	Aller à is for a place: aller à Lyon. The “to” of “going to” is part of aller.	Aller à va avec un lieu : aller à Lyon. Devant un verbe, aller indique ce qui va arriver.
 a-de	de	aller	The “to” of “going to” is part of aller: je vais partir, I'm going to leave.	Aller suffit pour dire ce qui va arriver : je vais partir.
-a-de	à	aimer	Aimer à is literary: j'aime à croire que tout ira bien. In everyday French nothing follows aimer: j'aime lire.	Aimer à est littéraire : j'aime à croire que tout ira bien. Dans la langue courante, rien ne suit aimer : j'aime lire.
+a-de	à	aimer	Aimer à is literary: j'aime à croire que tout ira bien. In everyday French, the next verb comes right after aimer: j'aime lire.	Aimer à est littéraire : j'aime à croire que tout ira bien. Dans la langue courante, l'autre verbe suit aimer directement : j'aime lire.
 a-de	de	préférer, détester, espérer	« {x} de » is found in some books, but in everyday French nothing follows it.	« {x} de » se trouve dans certains livres, mais dans la langue courante, rien ne suit ce verbe.
 a-de	à	laisser	Laisser à is for a few phrases, such as laisser à désirer. Laisser finir is to let someone finish.	Laisser à ne se dit que dans quelques expressions, comme laisser à désirer.
 a-de	à	prétendre	Prétendre à is to lay claim to something: prétendre à un titre.	Prétendre à, c'est réclamer quelque chose : prétendre à un titre.
@@ -309,7 +309,7 @@ qui-que	lequel		Lequel goes after a preposition: le stylo avec lequel j'écris.	
 qui-que	laquelle		Laquelle goes after a preposition: la clé avec laquelle j'ouvre.	Laquelle vient après une préposition : la clé avec laquelle j'ouvre.
 qui-que	lesquels		Lesquels goes after a preposition: les stylos avec lesquels j'écris.	Lesquels vient après une préposition : les stylos avec lesquels j'écris.
 qui-que	lesquelles		Lesquelles goes after a preposition: les clés avec lesquelles j'ouvre.	Lesquelles vient après une préposition : les clés avec lesquelles j'ouvre.
-qui-que	ou		Ou is “or”: thé ou café ? The word for a place or a time has an accent: où.	Ou propose un choix : thé ou café ? Pour un lieu ou un moment, on met un accent : où.
+qui-que	ou	où	Ou is “or”: thé ou café ? The word for a place or a time has an accent: où.	Ou propose un choix : thé ou café ? Pour un lieu ou un moment, on met un accent : où.
 
 lequel	lequel		Lequel is masculine singular, for a word such as le livre.	Lequel est au masculin singulier, pour un mot comme le livre.
 lequel	laquelle		Laquelle is feminine singular, for a word such as la porte.	Laquelle est au féminin singulier, pour un mot comme la porte.
@@ -325,14 +325,18 @@ lequel	à laquelle		À laquelle is feminine singular, for a word such as la port
 lequel	de laquelle		De laquelle is feminine singular, for a word such as la porte.	De laquelle est au féminin singulier, pour un mot comme la porte.
 lequel	qui	thing_m, thing_f, thing_mp, thing_fp	After « {y} », qui is for people: l'ami avec qui je parle.	Après « {y} », qui va avec des personnes : l'ami avec qui je parle.
 lequel	qui	among	Qui is right for people after most other prepositions: les amis avec qui je vis. After parmi, it isn't used.	Qui convient pour des personnes après la plupart des autres prépositions : les amis avec qui je vis. Après parmi, on ne l'emploie pas.
+lequel	à qui	person	« {x} » is a preposition already, so à is one too many.	« {x} » est déjà une préposition : à est de trop.
+lequel	à qui	among	« Parmi » is a preposition already, so à is one too many.	« Parmi » est déjà une préposition : à est de trop.
 lequel	à qui		À qui is for people: l'ami à qui j'écris.	À qui va avec des personnes : l'ami à qui j'écris.
 lequel	dont	with_de_m, with_de_f, with_de_mp, with_de_fp	Dont stands for a plain de: parler de ce film, le film dont je parle. It can't follow « {y} ».	Dont remplace de tout seul : parler de ce film, le film dont je parle. Il ne convient pas avec « {y} ».
+lequel	dont	with_a_m, with_a_f, with_a_mp, with_a_fp	Dont stands for de: parler de ce film, le film dont je parle. Here it's « {y} à ».	Dont remplace de : parler de ce film, le film dont je parle. Ici, c'est « {y} à ».
+lequel	dont	with_a_person	Dont stands for de: parler de ce film, le film dont je parle. Here it's « {x} à ».	Dont remplace de : parler de ce film, le film dont je parle. Ici, c'est « {x} à ».
 lequel	dont		Dont never follows a preposition, and it can't mean “which one”: le film dont je parle.	Dont ne suit jamais une préposition, et ne sert pas à choisir : le film dont je parle.
 lequel	que		Que never follows a preposition, and it can't mean “which one”: le livre que je lis.	Que ne suit jamais une préposition, et ne sert pas à choisir : le livre que je lis.
 lequel	quel		Quel goes with its noun: quel livre veux-tu ? Here the noun isn't repeated.	Quel va avec son nom : quel livre veux-tu ? Ici, le nom n'est pas répété.
-lequel	quelle		Quelle goes with its noun: quel livre veux-tu ? Here the noun isn't repeated.	Quelle va avec son nom : quel livre veux-tu ? Ici, le nom n'est pas répété.
-lequel	quels		Quels goes with its noun: quel livre veux-tu ? Here the noun isn't repeated.	Quels va avec son nom : quel livre veux-tu ? Ici, le nom n'est pas répété.
-lequel	quelles		Quelles goes with its noun: quel livre veux-tu ? Here the noun isn't repeated.	Quelles va avec son nom : quel livre veux-tu ? Ici, le nom n'est pas répété.
+lequel	quelle		Quelle goes with its noun: quelle robe veux-tu ? Here the noun isn't repeated.	Quelle va avec son nom : quelle robe veux-tu ? Ici, le nom n'est pas répété.
+lequel	quels		Quels goes with its noun: quels livres veux-tu ? Here the noun isn't repeated.	Quels va avec son nom : quels livres veux-tu ? Ici, le nom n'est pas répété.
+lequel	quelles		Quelles goes with its noun: quelles robes veux-tu ? Here the noun isn't repeated.	Quelles va avec son nom : quelles robes veux-tu ? Ici, le nom n'est pas répété.
 lequel	quoi		Quoi is for something that has no name yet: à quoi penses-tu ? Here there is a noun.	Quoi va avec une chose qui n'est pas nommée : à quoi penses-tu ? Ici, il y a un nom.
 
 ce-qui	ce que	subject, subject_tout	Ce que needs another subject for the verb: ce que je veux.	Ce que demande un autre sujet : ce que je veux.
@@ -343,8 +347,9 @@ ce-qui	ce que	verb_de, verb_de_tout	Ce que is for verbs with nothing before the 
 ce-qui	ce que	avoir besoin	You may hear « ce que j'ai besoin », but it's avoir besoin de, so careful French has ce dont.	On entend « ce que j'ai besoin », mais on dit avoir besoin de : le français soigné met ce dont.
 ce-qui	ce qui	Nul ne sait ___ il adviendra de lui.	« Ce qui adviendra » is right without il. With il, which is the subject, it's ce qu'il.	« Ce qui adviendra » est juste sans il. Avec il, qui est le sujet, on dit ce qu'il.
 ce-qui	qui		Alone, qui stands for the noun just before it, or means “who”: le train qui arrive, qui est là ?	Tout seul, qui remplace le nom placé juste avant, ou parle d'une personne : le train qui arrive, qui est là ?
-ce-qui	que		Alone, que stands for the noun just before it, as in le livre que je lis, or means “that”: je sais que tu viens.	Tout seul, que remplace le nom placé juste avant, comme dans le livre que je lis, ou suit un verbe : je sais que tu viens.
-ce-qui	dont		Alone, dont stands for the noun just before it: le film dont je parle. Here, that isn't what is meant.	Tout seul, dont remplace le nom placé juste avant : le film dont je parle. Ici, ce n'est pas de lui qu'il s'agit.
+ce-qui	que		Alone, que stands for the noun just before it, as in le livre que je lis, or means “that”: je sais que tu viens.	Tout seul, que remplace le nom placé juste avant, comme dans le livre que je lis, ou se met devant une phrase complète : je sais que tu viens.
+ce-qui	dont		Alone, dont stands for the noun just before it: le film dont je parle. Here, the gap doesn't stand for a noun before it.	Tout seul, dont remplace le nom placé juste avant : le film dont je parle. Ici, il ne s'agit pas d'un nom placé avant.
+ce-qui	quoi	Il ne reste rien de ___ faisait son charme., Rien de ___ nous avions prévu n'est arrivé.	Quoi asks a question: de quoi parles-tu ? Here, nothing is asked.	Quoi pose une question : de quoi parles-tu ? Ici, on ne demande rien.
 ce-qui	quoi		Quoi goes after a preposition, or asks what: à quoi penses-tu ?	Quoi vient après une préposition, ou pose une question : à quoi penses-tu ?
 ce-qui	qu'est-ce que		Qu'est-ce que is for a direct question: qu'est-ce que tu dis ? Inside a sentence, another form takes its place.	Qu'est-ce que sert à poser une question directe : qu'est-ce que tu dis ? Dans une phrase, une autre forme le remplace.
 ce-qui	qu'est-ce qui		Qu'est-ce qui is for a direct question: qu'est-ce qui se passe ? Inside a sentence, another form takes its place.	Qu'est-ce qui sert à poser une question directe : qu'est-ce qui se passe ? Dans une phrase, une autre forme le remplace.
@@ -396,7 +401,7 @@ bon-bien	bien	de mieux en mieux	« De bien en mieux » is found in old books. To
 bon-bien	bon	de mieux en mieux	The verb is aller, so it isn't bon: il va bien, il va mieux.	Le verbe est aller, donc on ne dit pas bon : il va bien, il va mieux.
 bon-bien	meilleur	de mieux en mieux	The verb is aller, so it isn't meilleur: il va bien, il va mieux.	Le verbe est aller, donc on ne dit pas meilleur : il va bien, il va mieux.
 bon-bien	bien	faire de son mieux	Faire du bien is to do someone good: ça me fait du bien. To do your best is faire de son mieux.	Faire du bien, c'est aider ou soulager : ça me fait du bien. Faire tout son possible, c'est faire de son mieux.
-bon-bien	bon	faire de son mieux	With faire, it's bien or mieux. Bon is for a noun: un bon café.	Avec le verbe faire, on dit bien ou mieux. Bon qualifie un nom : un bon café.
+bon-bien	bon	faire de son mieux	Here it's about how something is done, so bien or mieux. Bon is for a noun: un bon café.	Ici, on parle de la façon de faire : bien ou mieux. Bon qualifie un nom : un bon café.
 bon-bien	meilleur	faire de son mieux	« Donner le meilleur de soi » is right, with donner. With faire, it's de son mieux.	« Donner le meilleur de soi » est juste, avec donner. Avec faire, on dit de son mieux.
 bon-bien	bon	faute de mieux	Faute de is “for lack of”, and what is lacking is something better: mieux.	Faute de dit ce qui manque, et ce qui manque ici, c'est une meilleure solution : mieux.
 bon-bien	bien	faute de mieux	Faute de is “for lack of”, and what is lacking is something better: mieux.	Faute de dit ce qui manque, et ce qui manque ici, c'est une meilleure solution : mieux.
@@ -536,7 +541,7 @@ dans-en	dans	en mon absence	Dans is inside something: dans mon sac. An absence i
 dans-en	en	dans l'attente de	« En attente » has no article: le dossier est en attente.	« En attente » n'a pas d'article : le dossier est en attente.
 dans-en	en	au nom de	« En mon nom » is in my name, or on my behalf. Before de, it's au nom de.	« En mon nom » veut dire à ma place, ou de ma part. Devant de, on dit au nom de.
 dans-en	il y a		Il y a, with a length of time, means “ago”: il y a deux ans.	Il y a, avec une durée, compte vers le passé : il y a deux ans.
-dans-en	a		A is a form of avoir: elle a un vélo. The small word has an accent: à.	A est une forme d'avoir : elle a un vélo. Le petit mot prend un accent : à.
+dans-en	a	à	A is a form of avoir: elle a un vélo. The small word has an accent: à.	A est une forme d'avoir : elle a un vélo. Le petit mot prend un accent : à.
 
 order	lui	before, past, infinitive, command, not_command	Lui stands for à and one person: parler à Paul, je lui parle. Here the person or thing has no à before it.	Lui remplace à et une personne : parler à Paul, je lui parle. Ici, la personne ou la chose se construit sans à.
 order	lui	me_first	Lui is for him or her: je le lui donne, I'm giving it to him.	Lui remplace à et une autre personne : donner le livre à Paul, je le lui donne.

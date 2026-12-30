@@ -1,5 +1,5 @@
 {
- "version": 14,
+ "version": 15,
  "license": "CC BY-SA 4.0",
  "reasons": {
   "du-de:masculine": {
@@ -644,7 +644,7 @@
   },
   "tout:set_tous": {
    "en": "A set phrase to learn whole: « {x} ». « En tous cas » is right too, but less usual.",
-   "fr": "Une expression à retenir en entier : « {x} ». « En tous cas » se dit aussi, mais c'est plus rare."
+   "fr": "Une expression à retenir en entier : « {x} ». « En tous cas » s'écrit aussi, mais c'est plus rare."
   },
   "dans-en:later": {
    "en": "Dans counts from now: it happens at the end of « {x} ».",
@@ -1196,20 +1196,20 @@
   {
    "group": "du-de",
    "word": "la",
-   "en": "La is for something you both know, or for things in general: passe-moi le sel, j'aime le pain.",
-   "fr": "La va avec une chose précise, ou les choses en général : passe-moi le sel, j'aime le pain."
+   "en": "La is for something you both know, or for things in general: passe-moi la confiture, j'aime la soupe.",
+   "fr": "La va avec une chose précise, ou les choses en général : passe-moi la confiture, j'aime la soupe."
   },
   {
    "group": "du-de",
    "word": "l'",
-   "en": "L' is for something you both know, or for things in general: passe-moi le sel, j'aime le pain.",
-   "fr": "L' va avec une chose précise, ou les choses en général : passe-moi le sel, j'aime le pain."
+   "en": "L' is for something you both know, or for things in general: passe-moi l'eau, j'aime l'ail.",
+   "fr": "L' va avec une chose précise, ou les choses en général : passe-moi l'eau, j'aime l'ail."
   },
   {
    "group": "du-de",
    "word": "les",
-   "en": "Les is for something you both know, or for things in general: passe-moi le sel, j'aime le pain.",
-   "fr": "Les va avec une chose précise, ou les choses en général : passe-moi le sel, j'aime le pain."
+   "en": "Les is for something you both know, or for things in general: passe-moi les verres, j'aime les pommes.",
+   "fr": "Les va avec une chose précise, ou les choses en général : passe-moi les verres, j'aime les pommes."
   },
   {
    "group": "du-de",
@@ -1220,8 +1220,8 @@
   {
    "group": "du-de",
    "word": "une",
-   "en": "Une is for one that you count: un pain, one loaf.",
-   "fr": "Une va avec une chose que l'on compte : un pain, deux pains."
+   "en": "Une is for one that you count: une pomme, one apple.",
+   "fr": "Une va avec une chose que l'on compte : une pomme, deux pommes."
   },
   {
    "group": "du-de",
@@ -1230,8 +1230,8 @@
     "negative",
     "negative_vowel"
    ],
-   "en": "After « ne … {x} », un becomes de too: je n'ai pas de voiture. « Pas un » means “not a single one”.",
-   "fr": "Après « ne … {x} », un devient de aussi : je n'ai pas de voiture. « Pas un » veut dire « pas un seul »."
+   "en": "After « ne … {x} », un becomes de too: je n'ai pas de vélo. « Pas un » means “not a single one”.",
+   "fr": "Après « ne … {x} », un devient de aussi : je n'ai pas de vélo. « Pas un » veut dire « pas un seul »."
   },
   {
    "group": "du-de",
@@ -1285,8 +1285,8 @@
   {
    "group": "me-te-se",
    "word": "moi",
-   "en": "Moi goes after a preposition, or after a command: avec toi, lève-toi.",
-   "fr": "Moi vient après une préposition, ou après un impératif : avec toi, lève-toi."
+   "en": "Moi goes after a preposition, or after a command: avec moi, attends-moi.",
+   "fr": "Moi vient après une préposition, ou après un impératif : avec moi, attends-moi."
   },
   {
    "group": "me-te-se",
@@ -1426,14 +1426,14 @@
   {
    "group": "quel",
    "word": "qu'est-ce que",
-   "en": "Qu'est-ce que asks “what” about a verb: qu'est-ce que tu lis ? Here it's about a noun, « {x} ».",
-   "fr": "Qu'est-ce que pose une question sur un verbe : qu'est-ce que tu lis ? Ici, la question porte sur un nom, « {x} »."
+   "en": "Qu'est-ce que goes with a verb: qu'est-ce que tu lis ? Here the word goes with a noun, « {x} ».",
+   "fr": "Qu'est-ce que va avec un verbe : qu'est-ce que tu lis ? Ici, il faut un mot qui va avec un nom, « {x} »."
   },
   {
    "group": "quel",
    "word": "que",
-   "en": "Que asks “what” about a verb: qu'est-ce que tu lis ? Here it's about a noun, « {x} ».",
-   "fr": "Que pose une question sur un verbe : qu'est-ce que tu lis ? Ici, la question porte sur un nom, « {x} »."
+   "en": "Que goes with a verb: que fais-tu ? Here the word goes with a noun, « {x} ».",
+   "fr": "Que va avec un verbe : que fais-tu ? Ici, il faut un mot qui va avec un nom, « {x} »."
   },
   {
    "group": "quel",
@@ -1465,8 +1465,8 @@
    "for": [
     "Tu connais les conditions ? Non, ___ sont-elles ?"
    ],
-   "en": "Lesquelles would ask “which ones”, to pick some of them. To ask what they are, it's quelles.",
-   "fr": "Lesquelles demanderait d'en choisir certaines. Pour demander ce qu'elles sont, on dit quelles."
+   "en": "Lesquelles would ask “which ones”, to pick some of them. To ask what they are takes another word.",
+   "fr": "Lesquelles demanderait d'en choisir certaines. Pour demander ce qu'elles sont, il faut un autre mot."
   },
   {
    "group": "ce-cet",
@@ -1911,8 +1911,8 @@
    "for": [
     "direct_vowel"
    ],
-   "en": "La is for a feminine word, and it becomes l' before a vowel sound: aider Marie, je l'aide.",
-   "fr": "La remplace un mot féminin, et devient l' devant un son de voyelle : aider Marie, je l'aide."
+   "en": "La is for a feminine word: voir Marie, je la vois. Before a vowel sound, it loses its a.",
+   "fr": "La remplace un mot féminin : voir Marie, je la vois. Devant un son de voyelle, il perd son a."
   },
   {
    "group": "le-lui",
@@ -1920,8 +1920,8 @@
    "for": [
     "J'adore ce livre. Je ___ ai lu deux fois."
    ],
-   "en": "La is for a feminine word, and it becomes l' before a vowel sound: aider Marie, je l'aide.",
-   "fr": "La remplace un mot féminin, et devient l' devant un son de voyelle : aider Marie, je l'aide."
+   "en": "La is for a feminine word: voir Marie, je la vois. Before a vowel sound, it loses its a.",
+   "fr": "La remplace un mot féminin : voir Marie, je la vois. Devant un son de voyelle, il perd son a."
   },
   {
    "group": "le-lui",
@@ -2115,7 +2115,7 @@
    "for": [
     "servir"
    ],
-   "en": "Servir Paul is to serve Paul, with nothing after it. With what he gets, here « à boire », it's servir à boire à quelqu'un.",
+   "en": "Servir Paul is to serve Paul, with nothing after it. When you say what he gets, here « à boire », it's servir à boire à quelqu'un.",
    "fr": "On sert Paul, sans rien après. Quand on dit ce qu'on lui donne, ici « à boire », on sert à boire à quelqu'un."
   },
   {
@@ -2124,7 +2124,7 @@
    "for": [
     "servir"
    ],
-   "en": "Servir Paul is to serve Paul, with nothing after it. With what he gets, here « à boire », it's servir à boire à quelqu'un.",
+   "en": "Servir Paul is to serve Paul, with nothing after it. When you say what he gets, here « à boire », it's servir à boire à quelqu'un.",
    "fr": "On sert Paul, sans rien après. Quand on dit ce qu'on lui donne, ici « à boire », on sert à boire à quelqu'un."
   },
   {
@@ -2142,7 +2142,7 @@
    "for": [
     "servir"
    ],
-   "en": "Servir Paul is to serve Paul, with nothing after it. With what he gets, here « à boire », it's servir à boire à quelqu'un.",
+   "en": "Servir Paul is to serve Paul, with nothing after it. When you say what he gets, here « à boire », it's servir à boire à quelqu'un.",
    "fr": "On sert Paul, sans rien après. Quand on dit ce qu'on lui donne, ici « à boire », on sert à boire à quelqu'un."
   },
   {
@@ -2756,8 +2756,8 @@
    "for": [
     "aimer"
    ],
-   "en": "Aimer à is literary: j'aime à croire que tout ira bien. In everyday French nothing follows aimer: j'aime lire.",
-   "fr": "Aimer à est littéraire : j'aime à croire que tout ira bien. Dans la langue courante, rien ne suit aimer : j'aime lire."
+   "en": "Aimer à is literary: j'aime à croire que tout ira bien. In everyday French, the next verb comes right after aimer: j'aime lire.",
+   "fr": "Aimer à est littéraire : j'aime à croire que tout ira bien. Dans la langue courante, l'autre verbe suit aimer directement : j'aime lire."
   },
   {
    "group": "a-de",
@@ -3370,6 +3370,9 @@
   {
    "group": "qui-que",
    "word": "ou",
+   "for": [
+    "où"
+   ],
    "en": "Ou is “or”: thé ou café ? The word for a place or a time has an accent: où.",
    "fr": "Ou propose un choix : thé ou café ? Pour un lieu ou un moment, on met un accent : où."
   },
@@ -3469,6 +3472,24 @@
   {
    "group": "lequel",
    "word": "à qui",
+   "for": [
+    "person"
+   ],
+   "en": "« {x} » is a preposition already, so à is one too many.",
+   "fr": "« {x} » est déjà une préposition : à est de trop."
+  },
+  {
+   "group": "lequel",
+   "word": "à qui",
+   "for": [
+    "among"
+   ],
+   "en": "« Parmi » is a preposition already, so à is one too many.",
+   "fr": "« Parmi » est déjà une préposition : à est de trop."
+  },
+  {
+   "group": "lequel",
+   "word": "à qui",
    "en": "À qui is for people: l'ami à qui j'écris.",
    "fr": "À qui va avec des personnes : l'ami à qui j'écris."
   },
@@ -3483,6 +3504,27 @@
    ],
    "en": "Dont stands for a plain de: parler de ce film, le film dont je parle. It can't follow « {y} ».",
    "fr": "Dont remplace de tout seul : parler de ce film, le film dont je parle. Il ne convient pas avec « {y} »."
+  },
+  {
+   "group": "lequel",
+   "word": "dont",
+   "for": [
+    "with_a_m",
+    "with_a_f",
+    "with_a_mp",
+    "with_a_fp"
+   ],
+   "en": "Dont stands for de: parler de ce film, le film dont je parle. Here it's « {y} à ».",
+   "fr": "Dont remplace de : parler de ce film, le film dont je parle. Ici, c'est « {y} à »."
+  },
+  {
+   "group": "lequel",
+   "word": "dont",
+   "for": [
+    "with_a_person"
+   ],
+   "en": "Dont stands for de: parler de ce film, le film dont je parle. Here it's « {x} à ».",
+   "fr": "Dont remplace de : parler de ce film, le film dont je parle. Ici, c'est « {x} à »."
   },
   {
    "group": "lequel",
@@ -3505,20 +3547,20 @@
   {
    "group": "lequel",
    "word": "quelle",
-   "en": "Quelle goes with its noun: quel livre veux-tu ? Here the noun isn't repeated.",
-   "fr": "Quelle va avec son nom : quel livre veux-tu ? Ici, le nom n'est pas répété."
+   "en": "Quelle goes with its noun: quelle robe veux-tu ? Here the noun isn't repeated.",
+   "fr": "Quelle va avec son nom : quelle robe veux-tu ? Ici, le nom n'est pas répété."
   },
   {
    "group": "lequel",
    "word": "quels",
-   "en": "Quels goes with its noun: quel livre veux-tu ? Here the noun isn't repeated.",
-   "fr": "Quels va avec son nom : quel livre veux-tu ? Ici, le nom n'est pas répété."
+   "en": "Quels goes with its noun: quels livres veux-tu ? Here the noun isn't repeated.",
+   "fr": "Quels va avec son nom : quels livres veux-tu ? Ici, le nom n'est pas répété."
   },
   {
    "group": "lequel",
    "word": "quelles",
-   "en": "Quelles goes with its noun: quel livre veux-tu ? Here the noun isn't repeated.",
-   "fr": "Quelles va avec son nom : quel livre veux-tu ? Ici, le nom n'est pas répété."
+   "en": "Quelles goes with its noun: quelles robes veux-tu ? Here the noun isn't repeated.",
+   "fr": "Quelles va avec son nom : quelles robes veux-tu ? Ici, le nom n'est pas répété."
   },
   {
    "group": "lequel",
@@ -3610,13 +3652,23 @@
    "group": "ce-qui",
    "word": "que",
    "en": "Alone, que stands for the noun just before it, as in le livre que je lis, or means “that”: je sais que tu viens.",
-   "fr": "Tout seul, que remplace le nom placé juste avant, comme dans le livre que je lis, ou suit un verbe : je sais que tu viens."
+   "fr": "Tout seul, que remplace le nom placé juste avant, comme dans le livre que je lis, ou se met devant une phrase complète : je sais que tu viens."
   },
   {
    "group": "ce-qui",
    "word": "dont",
-   "en": "Alone, dont stands for the noun just before it: le film dont je parle. Here, that isn't what is meant.",
-   "fr": "Tout seul, dont remplace le nom placé juste avant : le film dont je parle. Ici, ce n'est pas de lui qu'il s'agit."
+   "en": "Alone, dont stands for the noun just before it: le film dont je parle. Here, the gap doesn't stand for a noun before it.",
+   "fr": "Tout seul, dont remplace le nom placé juste avant : le film dont je parle. Ici, il ne s'agit pas d'un nom placé avant."
+  },
+  {
+   "group": "ce-qui",
+   "word": "quoi",
+   "for": [
+    "Il ne reste rien de ___ faisait son charme.",
+    "Rien de ___ nous avions prévu n'est arrivé."
+   ],
+   "en": "Quoi asks a question: de quoi parles-tu ? Here, nothing is asked.",
+   "fr": "Quoi pose une question : de quoi parles-tu ? Ici, on ne demande rien."
   },
   {
    "group": "ce-qui",
@@ -4031,8 +4083,8 @@
    "for": [
     "faire de son mieux"
    ],
-   "en": "With faire, it's bien or mieux. Bon is for a noun: un bon café.",
-   "fr": "Avec le verbe faire, on dit bien ou mieux. Bon qualifie un nom : un bon café."
+   "en": "Here it's about how something is done, so bien or mieux. Bon is for a noun: un bon café.",
+   "fr": "Ici, on parle de la façon de faire : bien ou mieux. Bon qualifie un nom : un bon café."
   },
   {
    "group": "bon-bien",
@@ -5278,6 +5330,9 @@
   {
    "group": "dans-en",
    "word": "a",
+   "for": [
+    "à"
+   ],
    "en": "A is a form of avoir: elle a un vélo. The small word has an accent: à.",
    "fr": "A est une forme d'avoir : elle a un vélo. Le petit mot prend un accent : à."
   },

@@ -52,10 +52,11 @@ import org.jetbrains.compose.resources.stringResource
  * The answer to the question named by [key], typed in. While the question is [open] it has the
  * accent bar with these [letters], unless the answer is in [english], and Check and Show answer under it. Once checked it
  * keeps what was typed and lets go of the keyboard and the focus, so Space or Enter reach Next. Not
- * knowing is an answer too: [onShow] counts the question as missed and shows what was asked.
+ * knowing is an answer too: [onShow] counts the question as missed and shows what was asked. A [reply]
+ * to what was typed, for another try, stands right under the field.
  */
 @Composable
-fun TypedAnswer(key: Any, label: String, open: Boolean, onShow: () -> Unit, sentence: Boolean = false, english: Boolean = false, letters: List<String> = FRENCH_ACCENTS, onCheck: (String) -> Unit) {
+fun TypedAnswer(key: Any, label: String, open: Boolean, onShow: () -> Unit, sentence: Boolean = false, english: Boolean = false, letters: List<String> = FRENCH_ACCENTS, reply: (@Composable () -> Unit)? = null, onCheck: (String) -> Unit) {
     var field by rememberSaveable(key, stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue("")) }
     val keyboard = LocalSoftwareKeyboardController.current
     val focus = LocalFocusManager.current
@@ -85,6 +86,7 @@ fun TypedAnswer(key: Any, label: String, open: Boolean, onShow: () -> Unit, sent
             modifier = Modifier.fillMaxWidth().then(inView.field()).answerField(key, open).keepsScrollArrowOff(),
         )
     }
+    reply?.invoke()
     val fold = LocalFold.current
     val oneRow = fold?.across == true
     val accents: (@Composable () -> Unit)? = if (english) null else {

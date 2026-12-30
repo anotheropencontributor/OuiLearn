@@ -1738,6 +1738,7 @@
     <string name="words_answer_typing">Taper le mot</string>
     <string name="words_answer_typing_help">Vous choisissez encore dans une liste quand la bonne réponse peut être aucun mot, et vous remettez les mots en place dans « L’ordre des pronoms »</string>
     <string name="words_choose_instead">Choisir plutôt dans une liste</string>
+    <string name="words_not_counted">« %1$s » ne compte pas comme une erreur. Réessayez.</string>
     <string name="words_among">La réponse est l’une de celles-ci : %1$s</string>
     <string name="words_comes_back">Cette question reviendra plus tard.</string>
     <string name="words_none">aucun mot</string>

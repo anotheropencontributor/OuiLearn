@@ -212,7 +212,12 @@ class SmallWordsPagesTest : RoundTests() {
             val question = asked.getValue(texts().first { it in asked }) as SmallWordQuestion.Gap
             type("qui")
             val note = runBlocking { container.content.smallWords() }.aboutTyped(question, "qui")!!.en
-            assertTrue(texts().any { it.startsWith(plain(note)) && "The answer is one of these:" in it } && !shows("Not quite"), "${texts()}")
+            // One reply under the field, which a screen reader says when it comes in: that the word doesn't count, why, and the choices.
+            val reply = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.LiveRegion)).fetchSemanticsNodes().single { node -> node.config[SemanticsProperties.Text].any { "Try again." in it.text } }
+            val lines = reply.config[SemanticsProperties.Text].map { plain(it.text) }
+            assertEquals(listOf(plain("“qui” isn’t counted as a mistake. Try again."), plain(note)), lines.take(2))
+            assertTrue(lines.size == 3 && lines.last().startsWith("The answer is one of these:") && !shows("Not quite"), "${texts()}")
+            assertTrue(reply.boundsInRoot.top >= onNode(hasSetTextAction()).fetchSemanticsNode().boundsInRoot.bottom)
         }
     }
 

@@ -22,16 +22,20 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
@@ -40,6 +44,7 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -108,6 +113,7 @@ import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.infoItem
 import app.ouilearn.ui.components.keepResult
 import app.ouilearn.ui.components.labelsFit
+import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.rememberRound
@@ -163,6 +169,7 @@ import app.ouilearn.ui.res.word_add
 import app.ouilearn.ui.res.words_among
 import app.ouilearn.ui.res.words_choose_instead
 import app.ouilearn.ui.res.words_comes_back
+import app.ouilearn.ui.res.words_not_counted
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
 import kotlin.random.Random
@@ -522,16 +529,8 @@ private fun Question(
         },
     ) {
         if (typing) {
-            val other = stray?.takeIf { result == null }
-            if (other != null) {
-                Text(
-                    listOfNotNull(aboutTyped(other)?.let { said(it) }, stringResource(Res.string.words_among, words.map { wordLabel(it) }.joinToString(", "))).joinToString("\n"),
-                    style = MaterialTheme.typography.bodyMedium,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
-                )
-            }
-            TypedAnswer(key, stringResource(Res.string.mistakes_type_here), open = result == null, onShow = { answer(null, DrillResult.Wrong) }, letters = letters, onCheck = ::check)
+            val reply: (@Composable () -> Unit)? = stray?.takeIf { result == null }?.let { other -> { NotCounted(other, aboutTyped(other)?.let { said(it) }, words) } }
+            TypedAnswer(key, stringResource(Res.string.mistakes_type_here), open = result == null, onShow = { answer(null, DrillResult.Wrong) }, letters = letters, reply = reply, onCheck = ::check)
         } else {
             WordChoices(question, picked) { pick(it) }
         }
@@ -539,6 +538,30 @@ private fun Question(
             TextButton(onClick = { onTyping(!typing) }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                 Text(stringResource(if (typing) Res.string.words_choose_instead else Res.string.conj_type_instead), textAlign = TextAlign.Center)
             }
+        }
+    }
+}
+
+/** The reply to [typed], a word that isn't one of the [words] to choose from: that it doesn't count, [why] it doesn't fit if it is a usual one, and what there is to choose from. */
+@Composable
+private fun NotCounted(typed: String, why: String?, words: List<String>) {
+    val view = remember { BringIntoViewRequester() }
+    LaunchedEffect(typed) {
+        // The page is as long as the reply makes it from the next frame on.
+        withFrameNanos {}
+        view.bringIntoView()
+    }
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        shape = MaterialTheme.shapes.medium,
+        border = panelOutline(),
+        modifier = Modifier.fillMaxWidth().bringIntoViewRequester(view).semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
+    ) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(stringResource(Res.string.words_not_counted, fr(typed.trim())), style = MaterialTheme.typography.titleSmall)
+            if (why != null) Text(why, style = MaterialTheme.typography.bodyMedium)
+            // « Ce dont » stays on one line.
+            Text(stringResource(Res.string.words_among, words.map { wordLabel(it).replace(' ', '\u00A0') }.joinToString(", ")), style = MaterialTheme.typography.bodyMedium)
         }
     }
 }

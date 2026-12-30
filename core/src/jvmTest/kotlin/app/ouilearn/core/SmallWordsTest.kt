@@ -152,15 +152,17 @@ class SmallWordsTest {
         }
     }
 
-    /** A note on a typed word fits its sentence: « la » would become « l' », and « les conseiller » is right with nothing after it. */
+    /** A note on a typed word fits its sentence: « la » would lose its a, and « les conseiller » is right with nothing after it. */
     @Test
     fun aTypedOrPickedWordHasTheNoteOfItsSentence() {
         fun typed(sentence: String, word: String) = words.aboutTyped(gap(sentence), word)?.en.orEmpty()
-        assertTrue("becomes l'" in typed("J'adore ce livre. Je ___ ai lu deux fois.", "la"))
-        assertTrue("becomes l'" in typed("Ton père a besoin de toi. Va ___ aider.", "la"))
+        assertTrue("loses its a" in typed("J'adore ce livre. Je ___ ai lu deux fois.", "la"))
+        assertTrue("loses its a" in typed("Ton père a besoin de toi. Va ___ aider.", "la"))
         assertTrue("which ones" in typed("Tu connais les conditions ? Non, ___ sont-elles ?", "lesquelles"))
         assertTrue("with nothing after it" in words.aboutPicked(gap("Mes parents détestent l'avion. Je ___ conseille le train."), "les")?.en.orEmpty())
         assertTrue("never follows a preposition" in typed("Il y a deux bus. Vous prenez ___ ?", "dont"))
+        assertTrue("« penser à »" in typed("C'est un détail ___ je n'ai pas pensé.", "dont"))
+        assertTrue("one too many" in typed("L'amie avec ___ je voyage est drôle.", "à qui"))
     }
 
     /** « Ou » and « a » are words too, so the note says which one was typed. « Le » for « l' » has the reason alone. */
@@ -173,6 +175,9 @@ class SmallWordsTest {
         assertEquals(words.aboutPicked(where, "que")?.en, about(where, "que"))
         assertTrue(about(gaps().first { it.group == WordGroup.DansEn && it.answer == "à" }, "a").orEmpty().startsWith("A is a form of avoir"))
         assertNull(about(gaps().first { it.answer == "l'" }, "le"))
+        // Only where the accent is what was missing: « à » and « où » aren't suggested where they would be wrong.
+        assertNull(words.aboutTyped(gap("Mon avion part ___ dix minutes."), "a"))
+        assertNull(words.aboutTyped(gap("C'est un ami ___ habite à Lyon."), "ou"))
     }
 
     /** « En tous cas » is right, and the learner reads that the other is more usual. */

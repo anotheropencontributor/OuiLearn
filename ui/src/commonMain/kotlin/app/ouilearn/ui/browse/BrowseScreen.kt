@@ -15,8 +15,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.consumeWindowInsets
@@ -87,6 +85,7 @@ import app.ouilearn.ui.TopicsRoute
 import app.ouilearn.ui.WordsRoute
 import app.ouilearn.ui.components.AddCardButton
 import app.ouilearn.ui.components.BarTitle
+import app.ouilearn.ui.components.ChipRows
 import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.FamilyChoice
 import app.ouilearn.ui.components.GroupHeading
@@ -113,6 +112,7 @@ import app.ouilearn.ui.components.Tile
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.bleed
+import app.ouilearn.ui.components.chipHeight
 import app.ouilearn.ui.components.collectOnceInPlace
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
@@ -353,7 +353,6 @@ private fun YourWords(ui: BrowseUi, notes: Boolean, onOpen: (Any) -> Unit) {
 }
 
 /** The words the learner keeps forgetting, with their [meanings] where there is room. */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Slipping(words: List<SlippingWord>, meanings: Boolean, onOpenEntry: (String) -> Unit) {
     if (words.isNotEmpty()) {
@@ -368,10 +367,11 @@ private fun Slipping(words: List<SlippingWord>, meanings: Boolean, onOpenEntry: 
                 }
                 return@Column
             }
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+            ChipRows {
                 words.take(SLIPPING_CHIPS).forEach { word ->
                     AssistChip(
                         onClick = { onOpenEntry(word.id) },
+                        modifier = Modifier.chipHeight(MaterialTheme.typography.bodyLarge.lineHeight, over = 6.dp),
                         label = {
                             Text(
                                 saidInFrench(fr(word.term)),

@@ -62,6 +62,7 @@ import app.ouilearn.ui.components.SearchDoor
 import app.ouilearn.ui.components.SquareTiles
 import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.Tile
+import app.ouilearn.ui.components.TitledMargins
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.fr
@@ -260,8 +261,7 @@ private fun NextPractice(lesson: Lesson?, onOpen: (Any) -> Unit, onOpenLink: (Ap
                 start()
             }
         } else {
-            // The first line's own height adds to the room above it.
-            Column(Modifier.fillMaxWidth().padding(start = Spacing.l, top = Spacing.m, end = Spacing.l, bottom = Spacing.l)) {
+            Column(Modifier.fillMaxWidth().padding(TitledMargins)) {
                 say(Modifier)
                 PanelButtons(Modifier.padding(top = Spacing.m)) { start() }
             }

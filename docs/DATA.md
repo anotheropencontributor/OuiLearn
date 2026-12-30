@@ -556,7 +556,7 @@ The **activity** object has these fields:
 - `conjugationRight`: right answers on the first try in Conjugation
 - `expressionsRight`, `constructionsRight`, and `linkingRight`: right answers on the first try in the three phrase trainers, from 1.0.0-rc.17. A backup without them sets them to zero.
 - `smallWordsRight`, from 2.3.0: right answers on the first try in Small words. A backup without it has 0.
-- `whichTenseRight`, from 2.3.0: right answers on the first try in Which tense?. A backup without it has 0.
+- `whichTenseRight`, from 2.3.0: right answers in Which tense? on the first try. A backup without it has 0.
 - `mistakeDrills` and `situationDrills`: finished rounds
 - `goalDays`, from 1.0.1: the study days (epoch days) on which the daily goal was met
 - `goalDaysThrough`, from 1.0.1: the last day that the `goalDays` list is complete for

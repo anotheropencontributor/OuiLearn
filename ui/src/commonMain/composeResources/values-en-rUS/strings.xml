@@ -41,7 +41,7 @@
     <string name="which_tense_practise">Practice this group</string>
     <string name="compare_tenses_practise">Practice: Which tense?</string>
     <string name="grammar_practise">Practice this point</string>
-    <string name="info_practice_body">Questions on one thing at a time: genders, small words such as en and au, verb endings, common mistakes, expressions, linking words, and what to say in a situation. You can also hear a whole text read aloud. What your routine asks for today comes first, or else something to practice from the last lesson you finished.\n\nPractice here is extra. Your reviews and new cards are on Today.</string>
+    <string name="info_practice_body">Questions on one thing at a time: genders, small words such as en and au, verb endings, which tense to use, common mistakes, expressions, linking words, and what to say in a situation. You can also hear a whole text read aloud. What your routine asks for today comes first, or else something to practice from the last lesson you finished.\n\nPractice here is extra. Your reviews and new cards are on Today.</string>
     <string name="shortcut_gender_long">Practice le or la</string>
     <string name="lesson_more">Practice again with new sentences</string>
     <string name="lesson_practise_step">Practice: %1$s</string>

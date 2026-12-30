@@ -485,7 +485,7 @@ private fun PlanName(plan: Routine) = Text(listOfNotNull(plan.name ?: stringReso
 @Composable
 private fun PlanEnd(end: @Composable () -> Unit) = Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) { end() }
 
-/** The name of [step] alone, which for one tense or one group of small words is that one. */
+/** The name of [step] alone, which for one tense or one group of a trainer is that one. */
 @Composable
 private fun shortName(step: RoutineStep, titles: Map<RoutineStep, String>): String {
     val name = stepName(step, titles)

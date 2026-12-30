@@ -1992,7 +1992,7 @@
     <string name="grammar_practise_few">There are too few questions on this point for a round.</string>
     <string name="grammar_practise_all">You’ve now had every question on this point.</string>
     <string name="grammar_also">Also in</string>
-    <string name="info_practice_body">Questions on one thing at a time: genders, small words such as en and au, verb endings, common mistakes, expressions, linking words, and what to say in a situation. You can also hear a whole text read aloud. What your routine asks for today comes first, or else something to practise from the last lesson you finished.\n\nPractice here is extra. Your reviews and new cards are on Today.</string>
+    <string name="info_practice_body">Questions on one thing at a time: genders, small words such as en and au, verb endings, which tense to use, common mistakes, expressions, linking words, and what to say in a situation. You can also hear a whole text read aloud. What your routine asks for today comes first, or else something to practise from the last lesson you finished.\n\nPractice here is extra. Your reviews and new cards are on Today.</string>
     <string name="info_grammar_body">Every point of grammar in the lessons, at all levels. Each has a page with its lessons, the lessons those build on, common mistakes, practice, and sentences from the reading texts. Open a sentence to read on from there.\n\nTenses and moods keep their French names, as in French courses.</string>
     <string name="shortcut_study">Study</string>
     <string name="shortcut_study_long">Start studying</string>

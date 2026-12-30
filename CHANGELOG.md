@@ -120,6 +120,7 @@ Your progress stays as it is.
 ### Trainers
 
 - In a wide window, the explanation of an answer comes right under the question, and the sentences you missed stand in two columns at the end of a round.
+- In **Conjugation**, the name of a tense comes first on its tile, with the example under it.
 - The first page of each trainer says less on its card. Conjugation names the tenses and the level they are recommended for.
 
 ### Expressions, constructions, and linking words

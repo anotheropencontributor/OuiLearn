@@ -44,6 +44,7 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -184,14 +185,19 @@ fun TrainerCard(
     Surface(Modifier.fillMaxWidth(), MaterialTheme.shapes.large, colors.primaryContainer, colors.onPrimaryContainer, border = panelOutline()) {
         Column(Modifier.padding(TitledMargins), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
-                title,
+                title.keepingParts(", ", (WHOLE_NAME / LocalDensity.current.fontScale).toInt()),
                 style = MaterialTheme.typography.headlineSmall.linesToSize(),
                 modifier = Modifier.semantics { heading() },
                 autoSize = WholeWords(min = 12.sp, max = MaterialTheme.typography.headlineSmall.fontSize),
             )
-            lines.forEach { Text(it, style = MaterialTheme.typography.bodyMedium) }
-            if (result != null) Text(lastResult(result), style = MaterialTheme.typography.bodyMedium)
-            if (problem != null) Text(problem, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = Spacing.xs))
+            // As far from one line to the next as inside one that breaks.
+            val even = MaterialTheme.typography.bodyMedium.copy(lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None))
+            val most = (WHOLE_PART / LocalDensity.current.fontScale).toInt()
+            Column {
+                lines.forEach { Text(it.keepingParts(" · ", most), style = even) }
+                if (result != null) Text(lastResult(result), style = even)
+                if (problem != null) Text(problem, style = even)
+            }
             PanelButtons(Modifier.padding(top = Spacing.m)) {
                 Button(onClick = onStart, shapes = pressShapes(), enabled = ready, modifier = Modifier.heightIn(min = 48.dp).widthIn(min = 104.dp).keepsScrollArrowOff()) {
                     Text(stringResource(if (loading) Res.string.phrase_loading else Res.string.trainer_start))
@@ -204,6 +210,16 @@ fun TrainerCard(
         }
     }
 }
+
+/** The longest part of a card's line, and of its title, that stays on one line at the usual text size. */
+private const val WHOLE_PART = 20f
+private const val WHOLE_NAME = 16f
+
+/** The same text, which breaks after a [mark] and not inside a part of up to [most] letters: « 10 questions », « and 5 more ». A number stays with the words at its sides. */
+internal fun String.keepingParts(mark: String, most: Int): String =
+    split(mark).joinToString(mark.replaceFirst(" ·", "\u00A0·")) { if (it.length <= most) it.replace(' ', '\u00A0') else it.replace(BESIDE_A_NUMBER, "\u00A0") }
+
+private val BESIDE_A_NUMBER = Regex(" (?=\\d)|(?<=\\d) ")
 
 @Composable
 private fun lastResult(result: TrainerResult): String {

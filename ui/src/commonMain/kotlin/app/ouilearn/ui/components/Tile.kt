@@ -53,6 +53,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
 
@@ -107,7 +108,7 @@ internal fun TileGridRow(row: List<Tile>, fit: TileFit?, bars: Boolean) {
     }
 }
 
-/** Something to practise at once, by an example of it: the [french], what it [means], and its [name]. [about] is what a button in its corner opens. */
+/** Something to practise at once: its [name], and an example of it in [french] with what that [means]. [about] is what a button in its corner opens. */
 @Immutable
 data class ExampleTile(val french: String, val means: String, val name: String, val about: TileAbout? = null, val onClick: () -> Unit)
 
@@ -116,27 +117,26 @@ data class ExampleTile(val french: String, val means: String, val name: String, 
 data class TileAbout(val label: String, val onClick: () -> Unit)
 
 /**
- * [tiles] in rows of [columns], the last row shared by those that are left. Where an example or a name
+ * [tiles] in rows of [columns], the last row shared by those that are left. Where a name or an example
  * needs a second line, each tile takes the whole width; side by side they are at least [minHeight]
  * tall. [last] is one more place at the end of the grid.
  */
 @Composable
 fun ExampleTileGrid(tiles: List<ExampleTile>, columns: Int, modifier: Modifier = Modifier, minHeight: Dp = 0.dp, last: (@Composable (Modifier) -> Unit)? = null) {
     BoxWithConstraints(modifier.fillMaxWidth()) {
-        val whole = MaterialTheme.typography.titleLarge.copy(fontFamily = LocalCardFont.current, fontWeight = FontWeight.Medium)
-        val name = MaterialTheme.typography.titleSmall
+        val whole = MaterialTheme.typography.titleLarge
+        val example = ExampleStyle.copy(fontFamily = LocalCardFont.current)
         val sides = Spacing.l + if (tiles.any { it.about != null }) ABOUT else Spacing.l
         fun room(across: Int) = (maxWidth - TILE_GAP * (across - 1)) / across - sides
         // Half as many, and not one fewer, so that the rows of an even number of tiles stay full.
         val fits = generateSequence(columns) { it / 2 }.takeWhile { it > 1 }.toList().firstOrNull { across ->
-            labelsFit(tiles.map { it.french }, room(across), whole, min = SMALLEST_EXAMPLE) && labelsFit(tiles.map { it.name }, room(across), name, min = name.fontSize)
+            labelsFit(tiles.map { it.name }, room(across), whole, min = SMALLEST_NAME) && labelsFit(tiles.map { it.french }, room(across), example, min = example.fontSize)
         }
-        val inColumns = fits != null
-        val french = if (fits != null) whole.copy(fontSize = sharedLabelSize(tiles.map { it.french }, room(fits), whole, min = SMALLEST_EXAMPLE)) else whole
+        val name = if (fits != null) whole.copy(fontSize = sharedLabelSize(tiles.map { it.name }, room(fits), whole, min = SMALLEST_NAME)) else whole
         // On a phone too narrow for the full size, the page has less height to give as well.
-        val least = if (inColumns && french.fontSize == whole.fontSize) minHeight else 0.dp
+        val least = if (fits != null && name.fontSize == whole.fontSize) minHeight else 0.dp
         val across = fits ?: 1
-        val places: List<@Composable (Modifier) -> Unit> = tiles.map { tile -> @Composable { place: Modifier -> Example(tile, french, place) } } + listOfNotNull(last)
+        val places: List<@Composable (Modifier) -> Unit> = tiles.map { tile -> @Composable { place: Modifier -> Example(tile, name, example, place) } } + listOfNotNull(last)
         Column(verticalArrangement = Arrangement.spacedBy(TILE_GAP)) {
             places.chunked(across).forEach { row ->
                 Row(Modifier.heightIn(min = least).height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(TILE_GAP)) {
@@ -148,14 +148,14 @@ fun ExampleTileGrid(tiles: List<ExampleTile>, columns: Int, modifier: Modifier =
 }
 
 @Composable
-private fun Example(tile: ExampleTile, french: TextStyle, modifier: Modifier) {
+private fun Example(tile: ExampleTile, name: TextStyle, example: TextStyle, modifier: Modifier) {
     Panel(tile.onClick, modifier.semantics { role = Role.Button }) {
         Row(Modifier.weight(1f)) {
             // In the middle of a tile that another in its row makes taller.
             Column(Modifier.weight(1f).fillMaxHeight().padding(start = Spacing.l, end = if (tile.about == null) Spacing.l else 0.dp, top = if (tile.about == null) Spacing.l else Spacing.m, bottom = if (tile.about == null) Spacing.l else Spacing.m), verticalArrangement = Arrangement.Center) {
-                Text(saidInFrench(tile.french), style = french, color = MaterialTheme.colorScheme.primary)
+                Text(tile.name, style = name)
+                Text(saidInFrench(tile.french), style = example, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = Spacing.xs))
                 Text(tile.means, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text(tile.name, style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = Spacing.xs))
             }
             tile.about?.let { about ->
                 Tip(about.label) {
@@ -166,7 +166,7 @@ private fun Example(tile: ExampleTile, french: TextStyle, modifier: Modifier) {
     }
 }
 
-private val SMALLEST_EXAMPLE = 18.sp
+private val SMALLEST_NAME = 16.sp
 
 /** The button in the corner of a tile. */
 private val ABOUT = 48.dp

@@ -11,7 +11,7 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - New cards come in a recommended order. A level starts with about 150 words and expressions picked one by one, and from beginner to upper-intermediate (A1–B2), the rest goes from the most useful to what can wait. The order used to go by how common a word is in films and books, so words from crime films came early and some everyday ones late.
 - The order starts with your next new card, also if you've used the app for a while. Shuffled cards stay shuffled. The former order is still there, as **Most common words first**, under **Settings > New card order**.
 - Expressions and idioms now come evenly among a level's words, about one new card in four. At the start of A1, every other card is a phrase, a number, or a small word, so « oui », « deux », and « je voudrais » come early. If you had set your own number of expressions, it stays.
-- About 600 words changed level, most of them to an easier one. Everyday ones, such as « obligatoire » and « grignoter », come earlier, and classroom words, such as « conjugaison » and « consigne », come when a French course uses them. Words you've started keep their progress.
+- More than 600 words changed level, most of them to an easier one. Everyday ones, such as « obligatoire » and « grignoter », come earlier, and classroom words, such as « conjugaison » and « consigne », come when a French course uses them. Words you've started keep their progress.
 - « J'ai vingt ans », « il fait beau », « numéro de téléphone », « tout droit », and 20 other basic phrases and words come at A1 for everyone. They used to come only with their topic in focus.
 - The word to try in setup is « oui » for a beginner, and your first new cards then start with « bonjour ». If you skip it, « oui » comes right after « bonjour ». « Bienvenue » comes in the first days.
 - If you're a beginner and put a topic in focus, « bonjour », « oui », « merci », and eight more words now come in turn with the topic's, in the first days.
@@ -141,14 +141,17 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - The routine step for situations is now called **What would you say?**, like the practice it asks for, and opens it. It used to open the list of situations.
 - While a routine has no steps, its days are rest days, so your routine streak carries on. They used to count as missed.
 - **Edit** on the practice tiles ends when you go to another page. The changes you made stay.
-- If you installed OuiLearn from a downloaded file instead of a store, **Today** says once a month how long ago it was last updated, with a link to the latest version. OuiLearn doesn't connect to the internet, so it can't look for one itself. You can turn this off with **Monthly update reminder**, under **Settings > General**.
-- On Android, Obtainium can keep OuiLearn up to date if you don't use a store. It is a free app that gets each new version from GitHub, and the install guide says how to set it up.
-- The guide for teachers opens with what to do in ten minutes, and lists the lessons that go with each group of **Small words** and **Which tense?**
 
 ### Backups
 
 - A backup now has what you chose in each trainer, such as the tenses in **Conjugation**, the groups in **Small words** and **Which tense?**, typing, and how long a round is. Restoring an older backup leaves your choices as they are.
 - Sentences from lessons that you took out with **Exclude it again** stay out after you restore a backup made with this version.
+
+### Updates and guides
+
+- If you installed OuiLearn from a downloaded file instead of a store, **Today** says once a month how long ago it was last updated, with a link to the latest version. OuiLearn doesn't connect to the internet, so it can't look for one itself. You can turn this off with **Monthly update reminder**, under **Settings > General**.
+- On Android, Obtainium can keep OuiLearn up to date if you don't use a store. It is a free app that gets each new version from GitHub, and the install guide says how to set it up.
+- The guide for teachers opens with what to do in ten minutes, and lists the lessons that go with each group of **Small words** and **Which tense?**
 
 ### On a computer
 

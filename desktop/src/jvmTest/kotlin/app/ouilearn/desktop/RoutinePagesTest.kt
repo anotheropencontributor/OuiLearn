@@ -575,7 +575,7 @@ class RoutinePagesTest {
             click("Back")
             waitFor("From $next")
             click("Take the train")
-            click("On your list")
+            click("Right away")
             waitFor("It’s on your list now. Choose a day if it should wait until then.")
             assertTrue(runBlocking { app.container.routine.now()!! }.status.items.any { it.item.kind.named })
         }

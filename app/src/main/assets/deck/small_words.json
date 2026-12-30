@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "license": "CC BY-SA 4.0",
  "reasons": {
   "du-de:masculine": {
@@ -81,6 +81,10 @@
   "me-te-se:command": {
    "en": "A command leaves out the subject « {x} », but its pronoun stays, after the verb and a hyphen: {a}.",
    "fr": "À l'impératif, le sujet « {x} » ne se dit pas, mais son pronom suit le verbe avec un trait d'union : {a}."
+  },
+  "me-te-se:not_command": {
+   "en": "A command leaves out the subject « {x} ». With ne … pas, its pronoun stays before the verb: {a}.",
+   "fr": "À l'impératif, le sujet « {x} » ne se dit pas. Avec ne … pas, son pronom reste devant le verbe : {a}."
   },
   "quel:m": {
    "en": "« {x} » is masculine singular: quel.",
@@ -242,9 +246,17 @@
    "en": "« {x} » takes de before another verb, and de becomes d' before a vowel sound.",
    "fr": "« {x} » se construit avec de devant un autre verbe, et de devient d' devant un son de voyelle."
   },
+  "a-de:takes_de_just": {
+   "en": "« Venir de » before another verb means that it has just happened.",
+   "fr": "« Venir de » devant un autre verbe indique que l'action vient d'avoir lieu."
+  },
   "a-de:takes_none": {
    "en": "After « {x} », the next verb follows with nothing between them.",
    "fr": "Après « {x} », l'autre verbe suit sans rien entre les deux."
+  },
+  "a-de:takes_none_come": {
+   "en": "When « venir » says what someone comes to do, the next verb follows with nothing between them.",
+   "fr": "Quand « venir » dit ce que l'on vient faire, l'autre verbe suit sans rien entre les deux."
   },
   "qui-que:subject": {
    "en": "« {x} » has no other subject: qui.",
@@ -264,7 +276,7 @@
   },
   "qui-que:whose": {
    "en": "Dont is whose here: {x}.",
-   "fr": "« Dont » remplace de et la personne : {x}."
+   "fr": "« Dont » remplace de et la personne ou la chose : {x}."
   },
   "qui-que:the_way": {
    "en": "The way someone does something is « {x} dont ».",
@@ -443,12 +455,12 @@
    "fr": "À l'impératif, « le », « la » ou « les » vient d'abord, puis la personne."
   },
   "order:two_command_moi": {
-   "en": "In a command, le, la, or les comes first, then the person. In speech you also hear « {x} », but it isn't written.",
-   "fr": "À l'impératif, « le », « la » ou « les » vient d'abord, puis la personne. À l'oral, on entend aussi « {x} », qui ne s'écrit pas."
+   "en": "In a command, le, la, or les comes first, then the person. In speech you also hear « {x} », but careful writing avoids it.",
+   "fr": "À l'impératif, « le », « la » ou « les » vient d'abord, puis la personne. À l'oral, on entend aussi « {x} », que l'écrit soigné évite."
   },
   "order:moi_en": {
-   "en": "Before en, moi and toi become m' and t'. In speech you also hear « {x} », but it isn't written.",
-   "fr": "Devant « en », « moi » et « toi » deviennent « m' » et « t' ». À l'oral, on entend aussi « {x} », qui ne s'écrit pas."
+   "en": "Before en, moi and toi become m' and t'. In speech you also hear « {x} », but careful writing avoids it.",
+   "fr": "Devant « en », « moi » et « toi » deviennent « m' » et « t' ». À l'oral, on entend aussi « {x} », que l'écrit soigné évite."
   },
   "order:toi_en": {
    "en": "Before en, toi becomes t'.",
@@ -602,6 +614,10 @@
    "en": "It means “very” or “completely”. Before a feminine word that starts with a consonant sound, it agrees: « toute {x} ».",
    "fr": "Il veut dire « très » ou « entièrement ». Devant un mot féminin qui commence par un son de consonne, il s'accorde : « toute {x} »."
   },
+  "tout:very_h": {
+   "en": "It means “very” or “completely”. The h of « {x} » counts as a consonant, so it agrees: « toute {x} ».",
+   "fr": "Il veut dire « très » ou « entièrement ». Le h de « {x} » est aspiré, comme une consonne, donc il s'accorde : « toute {x} »."
+  },
   "tout:very_fp": {
    "en": "It means “very” or “completely”. Before a feminine plural that starts with a consonant sound, it agrees: « toutes {x} ».",
    "fr": "Il veut dire « très » ou « entièrement ». Devant un féminin pluriel qui commence par un son de consonne, il s'accorde : « toutes {x} »."
@@ -629,6 +645,10 @@
   "dans-en:planned": {
    "en": "A length of time that is planned ahead: pour « {x} ».",
    "fr": "Une durée prévue d'avance : pour « {x} »."
+  },
+  "dans-en:planned_too": {
+   "en": "A length of time that is planned ahead: pour « {x} ». Pendant only says how long it lasts.",
+   "fr": "Une durée prévue d'avance : pour « {x} ». Pendant dit seulement combien de temps cela dure."
   },
   "dans-en:since_that": {
    "en": "From the moment when: depuis que, with a verb after it.",
@@ -1430,7 +1450,8 @@
     "later",
     "since",
     "over",
-    "planned"
+    "planned",
+    "planned_too"
    ],
    "en": "With a length of time, en says how long something takes: en deux heures.",
    "fr": "Avec une durée, en indique le temps qu'il faut : en deux heures."
@@ -1478,7 +1499,8 @@
     "takes",
     "since",
     "over",
-    "planned"
+    "planned",
+    "planned_too"
    ],
    "en": "With a length of time, dans says when something will happen: dans deux heures.",
    "fr": "Avec une durée, dans indique quand cela arrivera : dans deux heures."
@@ -3638,7 +3660,7 @@
   },
   {
    "group": "du-de",
-   "level": "B1",
+   "level": "B2",
    "fr": "Il n'y a guère ___ espoir.",
    "en": "There's hardly any hope.",
    "reason": "du-de:negative_vowel",
@@ -4837,7 +4859,7 @@
   },
   {
    "group": "me-te-se",
-   "level": "A1",
+   "level": "A2",
    "fr": "Il ___ rase tous les matins.",
    "en": "He shaves every morning.",
    "reason": "me-te-se:subject",
@@ -5011,7 +5033,7 @@
    "level": "A1",
    "fr": "Ne ___ lève pas.",
    "en": "Don't get up.",
-   "reason": "me-te-se:subject",
+   "reason": "me-te-se:not_command",
    "point": "pronominaux",
    "about": [
     "tu"
@@ -5236,7 +5258,7 @@
   },
   {
    "group": "me-te-se",
-   "level": "A1",
+   "level": "A2",
    "fr": "Marie ___ maquille le matin.",
    "en": "Marie puts on make-up in the morning.",
    "reason": "me-te-se:subject",
@@ -7605,7 +7627,7 @@
    "group": "quel",
    "level": "A1",
    "fr": "Dans ___ rue habites-tu ?",
-   "en": "What street do you live on?",
+   "en": "What street do you live in?",
    "reason": "quel:f",
    "point": "interrogation",
    "about": [
@@ -8397,7 +8419,7 @@
    "group": "quel",
    "level": "A2",
    "fr": "Je me demande ___ cadeau lui offrir.",
-   "en": "I'm wondering what present to give them.",
+   "en": "I'm wondering what present to give her.",
    "reason": "quel:m",
    "point": "interrogation",
    "about": [
@@ -8541,7 +8563,7 @@
    "group": "quel",
    "level": "A2",
    "fr": "Demande-lui à ___ heure il arrive.",
-   "en": "Ask them what time they're arriving.",
+   "en": "Ask him what time he's arriving.",
    "reason": "quel:f",
    "point": "interrogation",
    "about": [
@@ -9189,7 +9211,7 @@
    "group": "quel",
    "level": "B1",
    "fr": "Tu connais les conditions ? Non, ___ sont-elles ?",
-   "en": "Do you know the conditions? No, what are they?",
+   "en": "“Do you know the conditions?” “No, what are they?”",
    "reason": "quel:fp",
    "point": "interrogation",
    "about": [
@@ -10213,7 +10235,7 @@
   },
   {
    "group": "ce-cet",
-   "level": "A1",
+   "level": "A2",
    "fr": "À part ___, tout va bien.",
    "en": "Apart from that, everything's fine.",
    "reason": "ce-cet:that",
@@ -10538,12 +10560,12 @@
   {
    "group": "ce-cet",
    "level": "A2",
-   "fr": "Tu connais Marc ? Oui, ___ mon voisin.",
-   "en": "“Do you know Marc?” “Yes, he's my neighbour.”",
+   "fr": "Tu connais Marc ? Oui, ___ un voisin.",
+   "en": "“Do you know Marc?” “Yes, he's a neighbour.”",
    "reason": "ce-cet:noun",
    "point": "cest-il-est",
    "about": [
-    "mon voisin"
+    "un voisin"
    ],
    "answer": "c'est",
    "choices": [
@@ -10555,12 +10577,12 @@
   {
    "group": "ce-cet",
    "level": "A2",
-   "fr": "Voici Léa, ___ ma sœur.",
-   "en": "This is Léa, she's my sister.",
+   "fr": "Voici Léa, ___ une amie.",
+   "en": "This is Léa, she's a friend.",
    "reason": "ce-cet:noun",
    "point": "cest-il-est",
    "about": [
-    "ma sœur"
+    "une amie"
    ],
    "answer": "c'est",
    "choices": [
@@ -10685,8 +10707,8 @@
   {
    "group": "ce-cet",
    "level": "A2",
-   "fr": "Rentre vite, ___ minuit.",
-   "en": "Hurry home, it's midnight.",
+   "fr": "Rentre vite, ___ minuit passé.",
+   "en": "Hurry home, it's past midnight.",
    "reason": "ce-cet:clock",
    "point": "cest-il-est",
    "answer": "il est",
@@ -10699,8 +10721,8 @@
   {
    "group": "ce-cet",
    "level": "A2",
-   "fr": "Dépêche-toi, ___ déjà huit heures.",
-   "en": "Hurry up, it's already eight o'clock.",
+   "fr": "Dépêche-toi, ___ déjà huit heures dix.",
+   "en": "Hurry up, it's already ten past eight.",
    "reason": "ce-cet:clock",
    "point": "cest-il-est",
    "answer": "il est",
@@ -11223,8 +11245,8 @@
   {
    "group": "ce-cet",
    "level": "A2",
-   "fr": "Couche-toi, ___ onze heures.",
-   "en": "Go to bed, it's eleven o'clock.",
+   "fr": "Couche-toi, ___ onze heures et demie.",
+   "en": "Go to bed, it's half past eleven.",
    "reason": "ce-cet:clock",
    "point": "cest-il-est",
    "answer": "il est",
@@ -11237,8 +11259,8 @@
   {
    "group": "ce-cet",
    "level": "A2",
-   "fr": "Vite, ___ midi !",
-   "en": "Quick, it's noon!",
+   "fr": "Vite, ___ midi moins dix !",
+   "en": "Quick, it's ten to twelve!",
    "reason": "ce-cet:clock",
    "point": "cest-il-est",
    "answer": "il est",
@@ -12173,7 +12195,7 @@
    "group": "ce-cet",
    "level": "B1",
    "fr": "Quel bus prends-tu ? Je prends ___ de sept heures.",
-   "en": "Which bus are you taking? I'm taking the seven o'clock one.",
+   "en": "“Which bus are you taking?” “I'm taking the seven o'clock one.”",
    "reason": "ce-cet:one_m",
    "point": "pronoms-demonstratifs",
    "about": [
@@ -13472,8 +13494,8 @@
   {
    "group": "le-lui",
    "level": "A2",
-   "fr": "Ton frère est au téléphone. Tu ___ rappelles ?",
-   "en": "Your brother is on the phone. Will you call him back?",
+   "fr": "Ton frère a téléphoné. Tu ___ rappelles ?",
+   "en": "Your brother phoned. Will you call him back?",
    "reason": "le-lui:direct_m",
    "point": "cod",
    "about": [
@@ -15003,7 +15025,7 @@
    "group": "le-lui",
    "level": "C1",
    "fr": "Cette fille est tenace. Rien ne ___ résiste.",
-   "en": "That girl is stubborn. Nothing can withstand her.",
+   "en": "That girl is determined. Nothing can withstand her.",
    "reason": "le-lui:to_one",
    "point": "coi",
    "about": [
@@ -15479,7 +15501,7 @@
    "group": "y-en",
    "level": "A2",
    "fr": "Tu es à la maison ? Oui, j'___ suis.",
-   "en": "Are you at home? Yes, I am.",
+   "en": "“Are you at home?” “Yes, I am.”",
    "reason": "y-en:place",
    "point": "y-en",
    "about": [
@@ -15527,7 +15549,7 @@
    "group": "y-en",
    "level": "A2",
    "fr": "Mes clés sont dans mon sac ? Non, elles n'___ sont pas.",
-   "en": "Are my keys in my bag? No, they aren't.",
+   "en": "“Are my keys in my bag?” “No, they aren't.”",
    "reason": "y-en:place",
    "point": "y-en",
    "about": [
@@ -15575,7 +15597,7 @@
    "group": "y-en",
    "level": "A2",
    "fr": "Tu veux du café ? Oui, j'___ veux bien.",
-   "en": "Do you want some coffee? Yes, please.",
+   "en": "“Do you want some coffee?” “Yes, please.”",
    "reason": "y-en:some",
    "point": "y-en",
    "about": [
@@ -15623,7 +15645,7 @@
    "group": "y-en",
    "level": "A2",
    "fr": "Il y a du fromage ? Oui, il y ___ a.",
-   "en": "Is there any cheese? Yes, there is.",
+   "en": "“Is there any cheese?” “Yes, there is.”",
    "reason": "y-en:some",
    "point": "y-en",
    "about": [
@@ -15639,7 +15661,7 @@
    "group": "y-en",
    "level": "A2",
    "fr": "Tu manges de la viande ? Non, je n'___ mange plus.",
-   "en": "Do you eat meat? No, I don't any more.",
+   "en": "“Do you eat meat?” “No, I don't any more.”",
    "reason": "y-en:some",
    "point": "y-en",
    "about": [
@@ -15655,7 +15677,7 @@
    "group": "y-en",
    "level": "A2",
    "fr": "Combien de langues parles-tu ? J'___ parle deux.",
-   "en": "How many languages do you speak? I speak two.",
+   "en": "“How many languages do you speak?” “I speak two.”",
    "reason": "y-en:number",
    "point": "y-en",
    "about": [
@@ -15671,7 +15693,7 @@
    "group": "y-en",
    "level": "A2",
    "fr": "Tu as un vélo ? Oui, j'___ ai un.",
-   "en": "Do you have a bike? Yes, I have one.",
+   "en": "“Do you have a bike?” “Yes, I have one.”",
    "reason": "y-en:number",
    "point": "y-en",
    "about": [
@@ -15703,7 +15725,7 @@
    "group": "y-en",
    "level": "A2",
    "fr": "Vous avez des chambres ? Oui, il ___ reste une.",
-   "en": "Do you have any rooms? Yes, there's one left.",
+   "en": "“Do you have any rooms?” “Yes, there's one left.”",
    "reason": "y-en:number",
    "point": "y-en",
    "about": [
@@ -15735,7 +15757,7 @@
    "group": "y-en",
    "level": "A2",
    "fr": "Elle sort du bureau ? Oui, elle ___ sort maintenant.",
-   "en": "Is she coming out of the office? Yes, she's coming out now.",
+   "en": "“Is she coming out of the office?” “Yes, she's coming out now.”",
    "reason": "y-en:from",
    "point": "y-en",
    "about": [
@@ -15751,7 +15773,7 @@
    "group": "y-en",
    "level": "A2",
    "fr": "Tu reviens de la plage ? Oui, j'___ reviens.",
-   "en": "Are you coming back from the beach? Yes, I am.",
+   "en": "“Are you coming back from the beach?” “Yes, I am.”",
    "reason": "y-en:from",
    "point": "y-en",
    "about": [
@@ -16119,7 +16141,7 @@
    "group": "y-en",
    "level": "B1",
    "fr": "Tu tiens à ce vieux pull ? Oui, j'___ tiens beaucoup.",
-   "en": "Are you fond of that old jumper? Yes, I'm very fond of it.",
+   "en": "“Are you fond of that old jumper?” “Yes, I'm very fond of it.”",
    "reason": "y-en:verb_a",
    "point": "y-en",
    "about": [
@@ -16167,7 +16189,7 @@
    "group": "y-en",
    "level": "B1",
    "fr": "Vous participez au concours ? Oui, nous ___ participons.",
-   "en": "Are you taking part in the competition? Yes, we are.",
+   "en": "“Are you taking part in the competition?” “Yes, we are.”",
    "reason": "y-en:verb_a",
    "point": "y-en",
    "about": [
@@ -16183,7 +16205,7 @@
    "group": "y-en",
    "level": "B1",
    "fr": "Il a renoncé à son voyage ? Oui, il ___ a renoncé.",
-   "en": "Has he given up his trip? Yes, he has.",
+   "en": "“Has he given up his trip?” “Yes, he has.”",
    "reason": "y-en:verb_a",
    "point": "y-en",
    "about": [
@@ -16215,7 +16237,7 @@
    "group": "y-en",
    "level": "B1",
    "fr": "Tu te sers de cet ordinateur ? Non, je ne m'___ sers plus.",
-   "en": "Do you use this computer? No, I don't use it any more.",
+   "en": "“Do you use this computer?” “No, I don't use it any more.”",
    "reason": "y-en:verb_de",
    "point": "y-en",
    "about": [
@@ -16279,7 +16301,7 @@
    "group": "y-en",
    "level": "B1",
    "fr": "Tu es sûr de ta réponse ? Oui, j'___ suis sûr.",
-   "en": "Are you sure of your answer? Yes, I'm sure of it.",
+   "en": "“Are you sure of your answer?” “Yes, I'm sure of it.”",
    "reason": "y-en:verb_de",
    "point": "y-en",
    "about": [
@@ -16327,7 +16349,7 @@
    "group": "y-en",
    "level": "B1",
    "fr": "Tu as assez d'argent ? Oui, j'___ ai assez.",
-   "en": "Do you have enough money? Yes, I have enough.",
+   "en": "“Do you have enough money?” “Yes, I have enough.”",
    "reason": "y-en:number",
    "point": "y-en",
    "about": [
@@ -16343,7 +16365,7 @@
    "group": "y-en",
    "level": "B1",
    "fr": "Il est allé à la poste ? Oui, il ___ vient.",
-   "en": "Did he go to the post office? Yes, he's just come from there.",
+   "en": "“Did he go to the post office?” “Yes, he's just come from there.”",
    "reason": "y-en:from",
    "point": "y-en",
    "about": [
@@ -17705,11 +17727,8 @@
    "level": "A2",
    "fr": "Le train vient ___ passer.",
    "en": "The train has just gone by.",
-   "reason": "a-de:takes_de",
+   "reason": "a-de:takes_de_just",
    "point": "verbes-a-de",
-   "about": [
-    "venir"
-   ],
    "answer": "de",
    "choices": [
     "à",
@@ -18340,6 +18359,9 @@
     "forcer"
    ],
    "answer": "à",
+   "also": [
+    "de"
+   ],
    "choices": [
     "à",
     "de",
@@ -18589,11 +18611,8 @@
    "level": "B1",
    "fr": "Je suis venu ___ chercher mes affaires.",
    "en": "I've come to get my things.",
-   "reason": "a-de:takes_none",
+   "reason": "a-de:takes_none_come",
    "point": "verbes-a-de",
-   "about": [
-    "venir chercher"
-   ],
    "answer": "-",
    "choices": [
     "à",
@@ -20645,7 +20664,7 @@
    "group": "qui-que",
    "level": "B1",
    "fr": "L'appareil ___ tu te sers est à moi.",
-   "en": "The camera you're using is mine.",
+   "en": "The device you're using is mine.",
    "reason": "qui-que:verb_de",
    "point": "dont-lequel",
    "about": [
@@ -20662,7 +20681,7 @@
   {
    "group": "qui-que",
    "level": "B1",
-   "fr": "C'est exactement ce modèle ___ j'avais envie.",
+   "fr": "C'est exactement le modèle ___ j'avais envie.",
    "en": "That's exactly the model I wanted.",
    "reason": "qui-que:verb_de",
    "point": "dont-lequel",
@@ -21466,8 +21485,8 @@
   {
    "group": "order",
    "level": "A1",
-   "fr": "Aidez-moi, s'il vous plaît.",
-   "en": "Help me, please.",
+   "fr": "Aidez-moi à porter ça.",
+   "en": "Help me carry this.",
    "reason": "order:command_moi",
    "point": "imperatif",
    "extra": "me"
@@ -21502,8 +21521,8 @@
   {
    "group": "order",
    "level": "A1",
-   "fr": "Fermez-la bien.",
-   "en": "Close it properly.",
+   "fr": "Lavez-la bien.",
+   "en": "Wash it well.",
    "reason": "order:command",
    "point": "imperatif",
    "extra": "lui"
@@ -21515,7 +21534,10 @@
    "en": "Eat them now.",
    "reason": "order:command",
    "point": "imperatif",
-   "extra": "leur"
+   "extra": "leur",
+   "also": [
+    "Maintenant, mange-les."
+   ]
   },
   {
    "group": "order",
@@ -21560,7 +21582,10 @@
    "en": "I see him every day.",
    "reason": "order:before",
    "point": "cod",
-   "extra": "lui"
+   "extra": "lui",
+   "also": [
+    "Tous les jours, je le vois."
+   ]
   },
   {
    "group": "order",
@@ -21587,7 +21612,10 @@
    "en": "I never go there.",
    "reason": "order:negative",
    "point": "cod",
-   "extra": "en"
+   "extra": "en",
+   "also": [
+    "Jamais je n'y vais."
+   ]
   },
   {
    "group": "order",
@@ -21605,7 +21633,10 @@
    "en": "I phoned her yesterday.",
    "reason": "order:past",
    "point": "cod",
-   "extra": "la"
+   "extra": "la",
+   "also": [
+    "Hier, je lui ai téléphoné."
+   ]
   },
   {
    "group": "order",
@@ -21632,7 +21663,10 @@
    "en": "I'm going to talk to her tomorrow.",
    "reason": "order:infinitive",
    "point": "cod",
-   "extra": "la"
+   "extra": "la",
+   "also": [
+    "Demain, je vais lui parler."
+   ]
   },
   {
    "group": "order",
@@ -21692,7 +21726,10 @@
    "en": "Talk to her tomorrow morning.",
    "reason": "order:command",
    "point": "imperatif",
-   "extra": "la"
+   "extra": "la",
+   "also": [
+    "Demain matin, parle-lui."
+   ]
   },
   {
    "group": "order",
@@ -21701,7 +21738,10 @@
    "en": "Phone them this evening.",
    "reason": "order:command",
    "point": "imperatif",
-   "extra": "les"
+   "extra": "les",
+   "also": [
+    "Ce soir, téléphonez-leur."
+   ]
   },
   {
    "group": "order",
@@ -21728,7 +21768,10 @@
    "en": "He phones me every evening.",
    "reason": "order:before",
    "point": "cod",
-   "extra": "moi"
+   "extra": "moi",
+   "also": [
+    "Tous les soirs, il me téléphone."
+   ]
   },
   {
    "group": "order",
@@ -21737,7 +21780,10 @@
    "en": "We often write to them.",
    "reason": "order:before",
    "point": "cod",
-   "extra": "les"
+   "extra": "les",
+   "also": [
+    "Souvent nous leur écrivons."
+   ]
   },
   {
    "group": "order",
@@ -21746,7 +21792,10 @@
    "en": "She works there on Mondays.",
    "reason": "order:before",
    "point": "cod",
-   "extra": "en"
+   "extra": "en",
+   "also": [
+    "Le lundi, elle y travaille."
+   ]
   },
   {
    "group": "order",
@@ -21773,7 +21822,10 @@
    "en": "She never eats them.",
    "reason": "order:negative",
    "point": "cod",
-   "extra": "leur"
+   "extra": "leur",
+   "also": [
+    "Jamais elle ne les mange."
+   ]
   },
   {
    "group": "order",
@@ -21791,7 +21843,10 @@
    "en": "I saw him yesterday evening.",
    "reason": "order:past",
    "point": "cod",
-   "extra": "lui"
+   "extra": "lui",
+   "also": [
+    "Hier soir, je l'ai vu."
+   ]
   },
   {
    "group": "order",
@@ -21836,7 +21891,11 @@
    "en": "You have to take it now.",
    "reason": "order:infinitive",
    "point": "cod",
-   "extra": "lui"
+   "extra": "lui",
+   "also": [
+    "Maintenant, tu dois le prendre.",
+    "Tu dois maintenant le prendre."
+   ]
   },
   {
    "group": "order",
@@ -21905,7 +21964,10 @@
    "en": "Answer them today.",
    "reason": "order:command",
    "point": "imperatif",
-   "extra": "les"
+   "extra": "les",
+   "also": [
+    "Aujourd'hui, réponds-leur."
+   ]
   },
   {
    "group": "order",
@@ -21950,7 +22012,10 @@
    "en": "He told me so yesterday.",
    "reason": "order:me_first",
    "point": "ordre-pronoms",
-   "extra": "moi"
+   "extra": "moi",
+   "also": [
+    "Hier, il me l'a dit."
+   ]
   },
   {
    "group": "order",
@@ -21959,7 +22024,10 @@
    "en": "She's sending them to us tomorrow.",
    "reason": "order:me_first",
    "point": "ordre-pronoms",
-   "extra": "leur"
+   "extra": "leur",
+   "also": [
+    "Demain, elle nous les envoie."
+   ]
   },
   {
    "group": "order",
@@ -22040,7 +22108,10 @@
    "en": "He often talks to me about it.",
    "reason": "order:en_last",
    "point": "ordre-pronoms",
-   "extra": "y"
+   "extra": "y",
+   "also": [
+    "Souvent il m'en parle."
+   ]
   },
   {
    "group": "order",
@@ -22085,7 +22156,10 @@
    "en": "I'm taking you there tomorrow.",
    "reason": "order:y_last",
    "point": "ordre-pronoms",
-   "extra": "en"
+   "extra": "en",
+   "also": [
+    "Demain, je t'y emmène."
+   ]
   },
   {
    "group": "order",
@@ -22118,7 +22192,10 @@
    "about": [
     "donnez-moi-les"
    ],
-   "extra": "me"
+   "extra": "me",
+   "also": [
+    "Demain, donnez-les-moi."
+   ]
   },
   {
    "group": "order",
@@ -22130,7 +22207,10 @@
    "about": [
     "montre-nous-le"
    ],
-   "extra": "leur"
+   "extra": "leur",
+   "also": [
+    "Ce soir, montre-le-nous."
+   ]
   },
   {
    "group": "order",
@@ -22139,7 +22219,10 @@
    "en": "Send it to her this evening.",
    "reason": "order:two_command",
    "point": "ordre-pronoms",
-   "extra": "leur"
+   "extra": "leur",
+   "also": [
+    "Ce soir, envoie-la-lui."
+   ]
   },
   {
    "group": "order",
@@ -22148,7 +22231,10 @@
    "en": "Give them back to them tomorrow.",
    "reason": "order:two_command",
    "point": "ordre-pronoms",
-   "extra": "lui"
+   "extra": "lui",
+   "also": [
+    "Demain, rends-les-leur."
+   ]
   },
   {
    "group": "order",
@@ -22172,7 +22258,10 @@
    "about": [
     "parlez-moi-z-en"
    ],
-   "extra": "moi"
+   "extra": "moi",
+   "also": [
+    "Demain, parlez-m'en."
+   ]
   },
   {
    "group": "order",
@@ -22190,7 +22279,10 @@
    "en": "Talk to him about it this evening.",
    "reason": "order:command_en",
    "point": "ordre-pronoms",
-   "extra": "y"
+   "extra": "y",
+   "also": [
+    "Ce soir, parle-lui-en."
+   ]
   },
   {
    "group": "order",
@@ -22199,7 +22291,10 @@
    "en": "Go away now!",
    "reason": "order:command_en",
    "point": "ordre-pronoms",
-   "extra": "y"
+   "extra": "y",
+   "also": [
+    "Maintenant, allez-vous-en !"
+   ]
   },
   {
    "group": "order",
@@ -22253,7 +22348,10 @@
    "en": "She'll show it to you tomorrow.",
    "reason": "order:me_first",
    "point": "ordre-pronoms",
-   "extra": "lui"
+   "extra": "lui",
+   "also": [
+    "Demain, elle te la montrera."
+   ]
   },
   {
    "group": "order",
@@ -22276,7 +22374,7 @@
   {
    "group": "order",
    "level": "B1",
-   "fr": "Peux-tu me les apporter ?",
+   "fr": "Tu peux me les apporter ?",
    "en": "Can you bring them to me?",
    "reason": "order:me_first",
    "point": "ordre-pronoms",
@@ -22298,7 +22396,10 @@
    "en": "She never lends it to them.",
    "reason": "order:le_first",
    "point": "ordre-pronoms",
-   "extra": "lui"
+   "extra": "lui",
+   "also": [
+    "Jamais elle ne la leur prête."
+   ]
   },
   {
    "group": "order",
@@ -22403,7 +22504,10 @@
    "en": "Tell him tomorrow.",
    "reason": "order:two_command",
    "point": "ordre-pronoms",
-   "extra": "leur"
+   "extra": "leur",
+   "also": [
+    "Demain, dis-le-lui."
+   ]
   },
   {
    "group": "order",
@@ -22496,7 +22600,10 @@
    "en": "No one has ever held it against you.",
    "reason": "order:me_first",
    "point": "ordre-pronoms",
-   "extra": "lui"
+   "extra": "lui",
+   "also": [
+    "Jamais on ne te l'a reproché."
+   ]
   },
   {
    "group": "order",
@@ -22586,7 +22693,10 @@
    "en": "She would never have been against it.",
    "reason": "order:y_last",
    "point": "ordre-pronoms",
-   "extra": "en"
+   "extra": "en",
+   "also": [
+    "Jamais elle ne s'y serait opposée."
+   ]
   },
   {
    "group": "order",
@@ -22595,7 +22705,10 @@
    "en": "I haven't got used to it yet.",
    "reason": "order:y_last",
    "point": "ordre-pronoms",
-   "extra": "en"
+   "extra": "en",
+   "also": [
+    "Je ne m'y suis pas habitué encore."
+   ]
   },
   {
    "group": "order",
@@ -22604,19 +22717,25 @@
    "en": "Remind them of it before the meeting.",
    "reason": "order:two_command",
    "point": "ordre-pronoms",
-   "extra": "lui"
+   "extra": "lui",
+   "also": [
+    "Avant la réunion, rappelez-le-leur."
+   ]
   },
   {
    "group": "order",
    "level": "B2",
-   "fr": "Épargnez-les-nous, je vous prie.",
-   "en": "Spare us those, please.",
+   "fr": "Rendez-les-nous avant la fin du mois.",
+   "en": "Give them back to us before the end of the month.",
    "reason": "order:two_command_moi",
    "point": "ordre-pronoms",
    "about": [
-    "épargnez-nous-les"
+    "rendez-nous-les"
    ],
-   "extra": "leur"
+   "extra": "leur",
+   "also": [
+    "Avant la fin du mois, rendez-les-nous."
+   ]
   },
   {
    "group": "order",
@@ -22625,7 +22744,10 @@
    "en": "Remember it next time.",
    "reason": "order:toi_en",
    "point": "ordre-pronoms",
-   "extra": "toi"
+   "extra": "toi",
+   "also": [
+    "La prochaine fois, souviens-t'en."
+   ]
   },
   {
    "group": "order",
@@ -22634,7 +22756,10 @@
    "en": "Leave before nightfall.",
    "reason": "order:command_en",
    "point": "ordre-pronoms",
-   "extra": "y"
+   "extra": "y",
+   "also": [
+    "Avant la nuit, allez-vous-en."
+   ]
   },
   {
    "group": "order",
@@ -22652,7 +22777,10 @@
    "en": "Whatever you do, don't repeat it to them.",
    "reason": "order:two_not_command",
    "point": "ordre-pronoms",
-   "extra": "lui"
+   "extra": "lui",
+   "also": [
+    "Surtout, ne le leur répétez pas."
+   ]
   },
   {
    "group": "order",
@@ -22688,7 +22816,10 @@
    "en": "No one has ever disputed it with them.",
    "reason": "order:le_first",
    "point": "ordre-pronoms",
-   "extra": "lui"
+   "extra": "lui",
+   "also": [
+    "Jamais nul ne le leur a contesté."
+   ]
   },
   {
    "group": "order",
@@ -22724,7 +22855,10 @@
    "en": "I would gladly have opposed it.",
    "reason": "order:y_last",
    "point": "ordre-pronoms",
-   "extra": "en"
+   "extra": "en",
+   "also": [
+    "Je m'y serais opposé volontiers."
+   ]
   },
   {
    "group": "order",
@@ -23463,13 +23597,13 @@
   {
    "group": "lequel",
    "level": "B1",
-   "fr": "L'entreprise pour ___ elle travaille est à Lille.",
-   "en": "The company she works for is in Lille.",
+   "fr": "La voiture dans ___ nous voyageons est vieille.",
+   "en": "The car we're travelling in is old.",
    "reason": "lequel:thing_f",
    "point": "dont-lequel",
    "about": [
-    "entreprise",
-    "pour"
+    "voiture",
+    "dans"
    ],
    "answer": "laquelle",
    "choices": [
@@ -23483,13 +23617,13 @@
   {
    "group": "lequel",
    "level": "B1",
-   "fr": "Les outils avec ___ je travaille sont vieux.",
-   "en": "The tools I work with are old.",
+   "fr": "Les trains dans ___ je voyage sont lents.",
+   "en": "The trains I travel on are slow.",
    "reason": "lequel:thing_mp",
    "point": "dont-lequel",
    "about": [
-    "outils",
-    "avec"
+    "trains",
+    "dans"
    ],
    "answer": "lesquels",
    "choices": [
@@ -24074,13 +24208,13 @@
   {
    "group": "lequel",
    "level": "B2",
-   "fr": "Voici un détail ___ personne n'a pensé.",
-   "en": "Here's a detail no one thought of.",
+   "fr": "C'est un danger ___ il a échappé.",
+   "en": "It's a danger he escaped.",
    "reason": "lequel:with_a_m",
    "point": "dont-lequel",
    "about": [
-    "détail",
-    "penser"
+    "danger",
+    "échapper"
    ],
    "answer": "auquel",
    "choices": [
@@ -24318,13 +24452,13 @@
   {
    "group": "lequel",
    "level": "B2",
-   "fr": "Le parc à côté ___ nous vivons est immense.",
-   "en": "The park we live next to is huge.",
+   "fr": "Le lac au bord ___ nous campons est profond.",
+   "en": "The lake we're camping beside is deep.",
    "reason": "lequel:with_de_m",
    "point": "dont-lequel",
    "about": [
-    "parc",
-    "à côté de"
+    "lac",
+    "au bord de"
    ],
    "answer": "duquel",
    "choices": [
@@ -24358,13 +24492,13 @@
   {
    "group": "lequel",
    "level": "B2",
-   "fr": "La table autour ___ nous étions assis était ronde.",
-   "en": "The table we were sitting around was round.",
+   "fr": "C'est la colline au sommet ___ se trouve le château.",
+   "en": "It's the hill at the top of which the castle stands.",
    "reason": "lequel:with_de_f",
    "point": "dont-lequel",
    "about": [
-    "table",
-    "autour de"
+    "colline",
+    "au sommet de"
    ],
    "answer": "de laquelle",
    "choices": [
@@ -25432,12 +25566,12 @@
   {
    "group": "ce-qui",
    "level": "B1",
-   "fr": "Je ne comprends pas ___ vous dites.",
-   "en": "I don't understand what you're saying.",
+   "fr": "Il dit toujours ___ les autres pensent.",
+   "en": "He always says what the others are thinking.",
    "reason": "ce-qui:object",
    "point": "interrogation-indirecte",
    "about": [
-    "vous"
+    "les autres"
    ],
    "answer": "ce que",
    "choices": [
@@ -25568,12 +25702,12 @@
   {
    "group": "ce-qui",
    "level": "B1",
-   "fr": "Raconte-nous ___ tu te souviens.",
-   "en": "Tell us what you remember.",
+   "fr": "Dis-nous seulement ___ tu es sûr.",
+   "en": "Only tell us what you're sure of.",
    "reason": "ce-qui:verb_de",
    "point": "interrogation-indirecte",
    "about": [
-    "se souvenir"
+    "être sûr"
    ],
    "answer": "ce dont",
    "choices": [
@@ -25619,12 +25753,12 @@
   {
    "group": "ce-qui",
    "level": "B2",
-   "fr": "Il est arrivé en retard, ___ a énervé tout le monde.",
-   "en": "He arrived late, which annoyed everyone.",
+   "fr": "Le magasin a fermé, ___ a déçu tout le quartier.",
+   "en": "The shop closed, which disappointed the whole neighbourhood.",
    "reason": "ce-qui:subject",
    "point": "interrogation-indirecte",
    "about": [
-    "a énervé"
+    "a déçu"
    ],
    "answer": "ce qui",
    "choices": [
@@ -26647,8 +26781,8 @@
   {
    "group": "bon-bien",
    "level": "A2",
-   "fr": "Cette soupe est très ___.",
-   "en": "This soup is very good.",
+   "fr": "C'est une très ___ soupe.",
+   "en": "It's a very good soup.",
    "reason": "bon-bien:good_f",
    "point": "adverbes",
    "about": [
@@ -26666,8 +26800,8 @@
   {
    "group": "bon-bien",
    "level": "A2",
-   "fr": "Ces gâteaux sont vraiment ___.",
-   "en": "These cakes are really good.",
+   "fr": "Elle fait de très ___ gâteaux.",
+   "en": "She makes very good cakes.",
    "reason": "bon-bien:good_mp",
    "point": "adverbes",
    "about": [
@@ -26723,12 +26857,12 @@
   {
    "group": "bon-bien",
    "level": "A2",
-   "fr": "Les fraises sont ___ cette année.",
-   "en": "The strawberries are good this year.",
+   "fr": "Ces pommes sont ___ à manger.",
+   "en": "These apples are good to eat.",
    "reason": "bon-bien:good_fp",
    "point": "adverbes",
    "about": [
-    "fraises"
+    "pommes"
    ],
    "answer": "bonnes",
    "choices": [
@@ -26904,12 +27038,12 @@
   {
    "group": "bon-bien",
    "level": "A2",
-   "fr": "Ce pain est ___ que l'autre.",
-   "en": "This bread is better than the other one.",
+   "fr": "Paul est ___ que moi en maths.",
+   "en": "Paul is better than me at maths.",
    "reason": "bon-bien:best_m",
    "point": "comparatif",
    "about": [
-    "pain"
+    "Paul"
    ],
    "answer": "meilleur",
    "choices": [
@@ -26923,8 +27057,8 @@
   {
    "group": "bon-bien",
    "level": "A2",
-   "fr": "La pizza est ___ ici.",
-   "en": "The pizza is better here.",
+   "fr": "Ils font une ___ pizza ici.",
+   "en": "They make a better pizza here.",
    "reason": "bon-bien:best_f",
    "point": "comparatif",
    "about": [
@@ -26961,8 +27095,8 @@
   {
    "group": "bon-bien",
    "level": "A2",
-   "fr": "Les tomates sont ___ en été.",
-   "en": "Tomatoes are better in summer.",
+   "fr": "On trouve de ___ tomates en été.",
+   "en": "You can find better tomatoes in summer.",
    "reason": "bon-bien:best_fp",
    "point": "comparatif",
    "about": [
@@ -26980,8 +27114,8 @@
   {
    "group": "bon-bien",
    "level": "A2",
-   "fr": "Ses films récents sont ___.",
-   "en": "His recent films are better.",
+   "fr": "Il a fait de ___ films avant.",
+   "en": "He made better films before.",
    "reason": "bon-bien:best_mp",
    "point": "comparatif",
    "about": [
@@ -27418,8 +27552,8 @@
   {
    "group": "bon-bien",
    "level": "B1",
-   "fr": "Ses résultats sont ___ qu'en janvier.",
-   "en": "Her results are better than in January.",
+   "fr": "Elle a obtenu de ___ résultats qu'en janvier.",
+   "en": "She got better results than in January.",
    "reason": "bon-bien:best_mp",
    "point": "comparatif",
    "about": [
@@ -27892,12 +28026,12 @@
   {
    "group": "bon-bien",
    "level": "B2",
-   "fr": "Rien de ___ qu'un bain chaud après une journée de ski.",
-   "en": "There's nothing better than a hot bath after a day's skiing.",
+   "fr": "Il n'y a pas de ___ remède que le repos.",
+   "en": "There's no better remedy than rest.",
    "reason": "bon-bien:best_m",
    "point": "comparatif",
    "about": [
-    "rien"
+    "remède"
    ],
    "answer": "meilleur",
    "choices": [
@@ -27913,29 +28047,28 @@
    "level": "B2",
    "fr": "Que le ___ gagne !",
    "en": "May the best man win!",
-   "reason": "bon-bien:best_m",
-   "point": "comparatif",
+   "reason": "bon-bien:set",
+   "point": "adverbes",
    "about": [
-    "celui"
+    "que le meilleur gagne"
    ],
    "answer": "meilleur",
    "choices": [
+    "bon",
+    "bien",
     "meilleur",
-    "meilleure",
-    "meilleurs",
-    "meilleures",
     "mieux"
    ]
   },
   {
    "group": "bon-bien",
    "level": "B2",
-   "fr": "Avec du citron, le poisson sent ___.",
-   "en": "With lemon, fish smells better.",
+   "fr": "Ils se sont mariés pour le ___ et pour le pire.",
+   "en": "They got married for better or for worse.",
    "reason": "bon-bien:set",
    "point": "adverbes",
    "about": [
-    "sentir meilleur"
+    "pour le meilleur et pour le pire"
    ],
    "answer": "meilleur",
    "choices": [
@@ -28238,12 +28371,12 @@
   {
    "group": "bon-bien",
    "level": "C1",
-   "fr": "Cette solution est de loin la ___.",
-   "en": "This solution is by far the best.",
+   "fr": "C'est de loin la ___ traduction du roman.",
+   "en": "It's by far the best translation of the novel.",
    "reason": "bon-bien:best_f",
    "point": "comparatif",
    "about": [
-    "solution"
+    "traduction"
    ],
    "answer": "meilleure",
    "choices": [
@@ -28996,6 +29129,60 @@
   },
   {
    "group": "tout",
+   "level": "A2",
+   "fr": "Elle dit bonjour à ___ le monde.",
+   "en": "She says hello to everyone.",
+   "reason": "tout:set",
+   "point": "tout",
+   "about": [
+    "tout le monde"
+   ],
+   "answer": "tout",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "A2",
+   "fr": "Mon chien dort ___ le temps.",
+   "en": "My dog sleeps all the time.",
+   "reason": "tout:set",
+   "point": "tout",
+   "about": [
+    "tout le temps"
+   ],
+   "answer": "tout",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
+   "level": "A2",
+   "fr": "Je ne suis pas du ___ fatigué.",
+   "en": "I'm not tired at all.",
+   "reason": "tout:set",
+   "point": "tout",
+   "about": [
+    "pas du tout"
+   ],
+   "answer": "tout",
+   "choices": [
+    "tout",
+    "toute",
+    "tous",
+    "toutes"
+   ]
+  },
+  {
+   "group": "tout",
    "level": "B1",
    "fr": "Il a dépensé ___ son argent.",
    "en": "He has spent all his money.",
@@ -29213,12 +29400,12 @@
   {
    "group": "tout",
    "level": "B1",
-   "fr": "Merci à ___ pour votre aide.",
-   "en": "Thank you all for your help.",
+   "fr": "Mes amis, merci à ___ !",
+   "en": "My friends, thank you all!",
    "reason": "tout:all_m",
    "point": "tout",
    "about": [
-    "vous"
+    "amis"
    ],
    "answer": "tous",
    "choices": [
@@ -29998,7 +30185,7 @@
    "level": "C1",
    "fr": "Elle en est ___ honteuse.",
    "en": "She's quite ashamed of it.",
-   "reason": "tout:very_f",
+   "reason": "tout:very_h",
    "point": "tout",
    "about": [
     "honteuse"
@@ -30940,8 +31127,8 @@
   {
    "group": "dans-en",
    "level": "B1",
-   "fr": "Elle finira ses études ___ un an.",
-   "en": "She'll finish her studies in a year.",
+   "fr": "Elle passera son examen ___ un an.",
+   "en": "She'll take her exam a year from now.",
    "reason": "dans-en:later",
    "point": "duree",
    "about": [
@@ -30997,8 +31184,8 @@
   {
    "group": "dans-en",
    "level": "B1",
-   "fr": "Tu peux le faire ___ cinq minutes.",
-   "en": "You can do it in five minutes.",
+   "fr": "Ce n'est pas long, tu peux le faire ___ cinq minutes.",
+   "en": "It doesn't take long, you can do it in five minutes.",
    "reason": "dans-en:takes",
    "point": "duree",
    "about": [
@@ -31132,12 +31319,15 @@
    "level": "B1",
    "fr": "Nous partons ___ quinze jours.",
    "en": "We're going away for two weeks.",
-   "reason": "dans-en:planned",
+   "reason": "dans-en:planned_too",
    "point": "duree",
    "about": [
     "quinze jours"
    ],
    "answer": "pour",
+   "also": [
+    "pendant"
+   ],
    "choices": [
     "en",
     "dans",
@@ -31151,12 +31341,15 @@
    "level": "B1",
    "fr": "Elle vient à Paris ___ trois mois.",
    "en": "She's coming to Paris for three months.",
-   "reason": "dans-en:planned",
+   "reason": "dans-en:planned_too",
    "point": "duree",
    "about": [
     "trois mois"
    ],
    "answer": "pour",
+   "also": [
+    "pendant"
+   ],
    "choices": [
     "en",
     "dans",
@@ -31170,12 +31363,15 @@
    "level": "B1",
    "fr": "Je suis là ___ une semaine encore.",
    "en": "I'm here for another week.",
-   "reason": "dans-en:planned",
+   "reason": "dans-en:planned_too",
    "point": "duree",
    "about": [
     "une semaine"
    ],
    "answer": "pour",
+   "also": [
+    "pendant"
+   ],
    "choices": [
     "en",
     "dans",
@@ -31375,6 +31571,9 @@
     "la rue"
    ],
    "answer": "dans",
+   "also": [
+    "sur"
+   ],
    "choices": [
     "en",
     "dans",

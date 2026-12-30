@@ -121,6 +121,7 @@ data class Exercise(
      * For an exercise on the order of small words: words joined by a hyphen or an apostrophe are tiles of their own, and so is the
      * hyphen. The first has a small letter, or it would give its place away: « donne », « - », « le », « - », « moi ». So
      * the sentence can't start with a name.
+     * A comma isn't asked for: « Demain, je vais lui parler » has the same tiles as « Je vais lui parler demain ».
      */
     val apart: Boolean = false,
 ) {
@@ -272,7 +273,7 @@ object Lessons {
     fun tiles(exercise: Exercise): List<String> = tiles(exercise.answer, exercise.apart)
 
     private fun tiles(sentence: String, apart: Boolean): List<String> =
-        if (apart) tiles(sentence.replaceFirstChar(Char::lowercase)).flatMap { it.split(JOINED) } else tiles(sentence)
+        if (apart) tiles(sentence.replace(",", "").replaceFirstChar(Char::lowercase)).flatMap { it.split(JOINED) } else tiles(sentence)
 
     /** The [tiles] picked for [exercise] as a sentence, with the ones that are [Exercise.apart] joined again. */
     fun joined(exercise: Exercise, tiles: List<String>): String {

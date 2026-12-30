@@ -1687,7 +1687,7 @@
     <string name="words_dans_en_rule">When something will happen|dans une heure\nHow long it takes|en une heure\nFor how long, when it is still going on|depuis une heure\nFor how long, when it has an end|pendant une heure\nA length planned ahead|pour une semaine\nEn stands right before the noun|en ville, en train\nDans goes before an article or another small word|dans la rue, dans mon sac</string>
     <string name="words_lequel">Lequel</string>
     <string name="words_lequel_help">Which one: lequel, avec laquelle, auquel, duquel</string>
-    <string name="words_lequel_rule">It agrees with the noun it stands for|lequel, laquelle, lesquels, lesquelles\nÀ joins it|auquel, auxquels, auxquelles\nDe joins it|duquel, desquels, desquelles\nLaquelle stays apart|à laquelle, de laquelle</string>
+    <string name="words_lequel_rule">It agrees with the noun it stands for|lequel, laquelle, lesquels, lesquelles\nÀ joins it|auquel, auxquels, auxquelles\nDe joins it|duquel, desquels, desquelles\nLaquelle stays apart|à laquelle, de laquelle\nAfter a preposition, a person can be qui too|l’ami avec qui je voyage</string>
     <string name="words_ce_qui">Ce qui or ce que</string>
     <string name="words_ce_qui_help">What, inside a sentence: dis-moi ce que tu veux</string>
     <string name="words_ce_qui_rule">Ce qui is the subject of the verb that follows|ce qui me plaît\nCe que is its object|ce que je veux\nCe dont goes with a verb that takes de|ce dont j’ai besoin</string>

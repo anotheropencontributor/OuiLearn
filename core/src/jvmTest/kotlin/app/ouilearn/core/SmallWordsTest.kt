@@ -80,6 +80,19 @@ class SmallWordsTest {
         assertEquals(listOf("ne", "me", "le", "donne", "pas") to listOf("moi", "-"), tiles("Ne me le donne pas."))
     }
 
+    /** « Demain, je vais lui parler » is as good as « Je vais lui parler demain ». */
+    @Test
+    fun anotherRightOrderCounts() {
+        val orders = all(WordGroup.Order).filterIsInstance<SmallWordQuestion.ToOrder>()
+        fun order(sentence: String) = orders.first { it.sentence == sentence }.exercise
+        assertTrue(Lessons.checkTiles(order("Je vais lui parler demain."), listOf("demain", "je", "vais", "lui", "parler")))
+        assertFalse(Lessons.checkTiles(order("Je vais lui parler demain."), listOf("demain", "je", "lui", "vais", "parler")))
+        for (question in orders) for (other in question.row.also) {
+            assertEquals(Lessons.tiles(question.exercise).sorted(), Lessons.tiles(question.exercise.copy(answer = other)).sorted(), other)
+        }
+        assertTrue(orders.count { it.row.also.isNotEmpty() } > 30)
+    }
+
     @Test
     fun aWrongWordSaysWhatItIsFor() {
         fun about(sentence: String, word: String) = words.aboutPicked(gap(sentence), word)?.en

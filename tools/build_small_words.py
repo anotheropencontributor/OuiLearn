@@ -14,7 +14,7 @@ words apart from those on countries.
 A row has its group, its level, the French sentence with ___ for the gap, the right answers with « ; »
 between them (- when no word belongs there), the reason, what the reason is about ({x} and {y} in it), and
 the English, which settles what the French leaves open. A row of the group `order` is a whole sentence to
-put together, and has a wrong tile in the column `extra` instead of an answer.
+put together, with a wrong tile in the column `extra`, and other right orders of its words as the answer.
 
 The choices follow from the reason and from the sound after the gap, so that « me » is offered as « m' »
 before a vowel. build_decks.py runs this after build_points.py, and check_repo.py reads faults().
@@ -156,6 +156,8 @@ def question(row):
         out["about"] = about
     if row["group"] == "order":
         out["extra"] = row["extra"]
+        if row["answer"]:
+            out["also"] = [a.strip() for a in row["answer"].split(";")]
     else:
         out["answer"], *also = [a.strip() for a in row["answer"].split(";")]
         if also:
@@ -217,8 +219,11 @@ def faults():
         if len(needs) > len([a for a in row["about"].split(";") if a.strip()]):
             out.append(f"{name}: the reason needs more in the column about")
         if order:
-            if GAP in name or not row["extra"] or row["answer"]:
-                out.append(f"{name}: a sentence to put together has a wrong tile, no gap, and no answer")
+            if GAP in name or not row["extra"]:
+                out.append(f"{name}: a sentence to put together has a wrong tile and no gap")
+            for other in filter(None, row["answer"].split(";")):
+                if sorted(plain(other).split()) != sorted(plain(name).split()) or other.count("-") != name.count("-"):
+                    out.append(f"{name}: {other.strip()} has other words")
             continue
         answers = [a.strip() for a in row["answer"].split(";")]
         if name.count(GAP) != 1 or row["extra"] or any(a not in choices(row) for a in answers) or len(answers) >= len(choices(row)):

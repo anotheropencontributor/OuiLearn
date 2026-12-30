@@ -1711,7 +1711,7 @@
     <string name="words_dans_en_rule">Quand une chose arrivera|dans une heure\nCombien de temps elle prend|en une heure\nDepuis combien de temps, pour ce qui dure encore|depuis une heure\nCombien de temps, pour ce qui a une fin|pendant une heure\nUne durée prévue d’avance|pour une semaine\nEn précède directement le nom|en ville, en train\nDans s’emploie devant un article ou un autre petit mot|dans la rue, dans mon sac</string>
     <string name="words_lequel">Lequel</string>
     <string name="words_lequel_help">Lequel, avec laquelle, auquel, duquel</string>
-    <string name="words_lequel_rule">Il s’accorde avec le nom qu’il remplace|lequel, laquelle, lesquels, lesquelles\nÀ se soude à lui|auquel, auxquels, auxquelles\nDe se soude à lui|duquel, desquels, desquelles\nLaquelle reste à part|à laquelle, de laquelle</string>
+    <string name="words_lequel_rule">Il s’accorde avec le nom qu’il remplace|lequel, laquelle, lesquels, lesquelles\nÀ se soude à lui|auquel, auxquels, auxquelles\nDe se soude à lui|duquel, desquels, desquelles\nLaquelle reste à part|à laquelle, de laquelle\nAprès une préposition, on dit aussi qui pour une personne|l’ami avec qui je voyage</string>
     <string name="words_ce_qui">Ce qui ou ce que</string>
     <string name="words_ce_qui_help">Dis-moi ce que tu veux</string>
     <string name="words_ce_qui_rule">Ce qui est le sujet du verbe qui suit|ce qui me plaît\nCe que est son complément|ce que je veux\nCe dont va avec un verbe suivi de de|ce dont j’ai besoin</string>

@@ -28,6 +28,7 @@ me-te-se	infinitive_vowel	Even before an infinitive, the pronoun goes with the s
 me-te-se	gerund	Even after en, the pronoun goes with the person who does it: {x} … {a}.	Même après « en », le pronom s'accorde avec la personne qui agit : {x} … {a}.
 me-te-se	gerund_vowel	Even after en, the pronoun goes with the person who does it, {x}. Before a vowel sound it is {a}.	Même après « en », le pronom s'accorde avec la personne qui agit, {x}. Devant un son de voyelle : {a}.
 me-te-se	command	A command leaves out the subject « {x} », but its pronoun stays, after the verb and a hyphen: {a}.	À l'impératif, le sujet « {x} » ne se dit pas, mais son pronom suit le verbe avec un trait d'union : {a}.
+me-te-se	not_command	A command leaves out the subject « {x} ». With ne … pas, its pronoun stays before the verb: {a}.	À l'impératif, le sujet « {x} » ne se dit pas. Avec ne … pas, son pronom reste devant le verbe : {a}.
 
 quel	m	« {x} » is masculine singular: quel.	« {x} » est masculin singulier : quel.
 quel	f	« {x} » is feminine singular: quelle.	« {x} » est féminin singulier : quelle.
@@ -73,13 +74,15 @@ y-en	set_phrase	A set phrase to learn whole: « {x} ».	Une expression à reteni
 a-de	takes_a	« {x} » takes à before another verb.	« {x} » se construit avec à devant un autre verbe.
 a-de	takes_de	« {x} » takes de before another verb.	« {x} » se construit avec de devant un autre verbe.
 a-de	takes_de_vowel	« {x} » takes de before another verb, and de becomes d' before a vowel sound.	« {x} » se construit avec de devant un autre verbe, et de devient d' devant un son de voyelle.
+a-de	takes_de_just	« Venir de » before another verb means that it has just happened.	« Venir de » devant un autre verbe indique que l'action vient d'avoir lieu.
 a-de	takes_none	After « {x} », the next verb follows with nothing between them.	Après « {x} », l'autre verbe suit sans rien entre les deux.
+a-de	takes_none_come	When « venir » says what someone comes to do, the next verb follows with nothing between them.	Quand « venir » dit ce que l'on vient faire, l'autre verbe suit sans rien entre les deux.
 
 qui-que	subject	« {x} » has no other subject: qui.	« {x} » n'a pas d'autre sujet : qui.
 qui-que	object	The verb already has its subject, « {x} »: que.	Le verbe a déjà son sujet, « {x} » : que.
 qui-que	object_vowel	The verb already has its subject, « {x} »: que, which becomes qu' before a vowel sound.	Le verbe a déjà son sujet, « {x} » : que, qui devient qu' devant un son de voyelle.
 qui-que	verb_de	« {x} de » something: dont stands for de and the thing.	« {x} de » quelque chose : « dont » remplace de et la chose.
-qui-que	whose	Dont is whose here: {x}.	« Dont » remplace de et la personne : {x}.
+qui-que	whose	Dont is whose here: {x}.	« Dont » remplace de et la personne ou la chose : {x}.
 qui-que	the_way	The way someone does something is « {x} dont ».	On dit « {x} dont » quelqu'un fait quelque chose.
 qui-que	including	Before a part of the whole, dont means including.	Devant une partie d'un tout, « dont » veut dire parmi lesquels.
 qui-que	place	The word before it is a place: où.	Le mot qui précède est un lieu : où.
@@ -127,8 +130,8 @@ order	en_last	En comes last, after any other pronoun.	« En » vient en dernier,
 order	y_en	Y comes before en.	« Y » se place devant « en ».
 order	y_last	Y comes after me, te, se, nous, and vous.	« Y » se place après « me », « te », « se », « nous » et « vous ».
 order	two_command	In a command, le, la, or les comes first, then the person.	À l'impératif, « le », « la » ou « les » vient d'abord, puis la personne.
-order	two_command_moi	In a command, le, la, or les comes first, then the person. In speech you also hear « {x} », but it isn't written.	À l'impératif, « le », « la » ou « les » vient d'abord, puis la personne. À l'oral, on entend aussi « {x} », qui ne s'écrit pas.
-order	moi_en	Before en, moi and toi become m' and t'. In speech you also hear « {x} », but it isn't written.	Devant « en », « moi » et « toi » deviennent « m' » et « t' ». À l'oral, on entend aussi « {x} », qui ne s'écrit pas.
+order	two_command_moi	In a command, le, la, or les comes first, then the person. In speech you also hear « {x} », but careful writing avoids it.	À l'impératif, « le », « la » ou « les » vient d'abord, puis la personne. À l'oral, on entend aussi « {x} », que l'écrit soigné évite.
+order	moi_en	Before en, moi and toi become m' and t'. In speech you also hear « {x} », but careful writing avoids it.	Devant « en », « moi » et « toi » deviennent « m' » et « t' ». À l'oral, on entend aussi « {x} », que l'écrit soigné évite.
 order	toi_en	Before en, toi becomes t'.	Devant « en », « toi » devient « t' ».
 order	go_away	Before en, toi becomes t': « va-t'en », from « s'en aller ».	Devant « en », « toi » devient « t' » : « va-t'en », de « s'en aller ».
 order	command_en	En comes last in a command too.	« En » vient aussi en dernier à l'impératif.
@@ -169,6 +172,7 @@ tout	any_f	Before a noun with no article, it means “any” or “every”. « 
 tout	very_m	Before « {x} », it means “very” or “completely”. In that sense, it is usually tout.	Devant « {x} », il veut dire « très » ou « entièrement ». Dans ce sens, il reste en général tout.
 tout	very_vowel	It means “completely” here. Before a feminine word that starts with a vowel sound, it stays tout: « tout {x} ».	Il veut dire « entièrement ». Devant un mot féminin qui commence par un son de voyelle, il reste tout : « tout {x} ».
 tout	very_f	It means “very” or “completely”. Before a feminine word that starts with a consonant sound, it agrees: « toute {x} ».	Il veut dire « très » ou « entièrement ». Devant un mot féminin qui commence par un son de consonne, il s'accorde : « toute {x} ».
+tout	very_h	It means “very” or “completely”. The h of « {x} » counts as a consonant, so it agrees: « toute {x} ».	Il veut dire « très » ou « entièrement ». Le h de « {x} » est aspiré, comme une consonne, donc il s'accorde : « toute {x} ».
 tout	very_fp	It means “very” or “completely”. Before a feminine plural that starts with a consonant sound, it agrees: « toutes {x} ».	Il veut dire « très » ou « entièrement ». Devant un féminin pluriel qui commence par un son de consonne, il s'accorde : « toutes {x} ».
 tout	set	A set phrase to learn whole: « {x} ».	Une expression à retenir en entier : « {x} ».
 
@@ -177,6 +181,7 @@ dans-en	takes	En is how long something takes: « {x} » from start to finish.	En
 dans-en	since	It started in the past and isn't over: depuis « {x} ».	Cela a commencé dans le passé et dure encore : depuis « {x} ».
 dans-en	over	The whole length of a time that has its end: pendant « {x} ».	Toute la durée d'une période qui a une fin : pendant « {x} ».
 dans-en	planned	A length of time that is planned ahead: pour « {x} ».	Une durée prévue d'avance : pour « {x} ».
+dans-en	planned_too	A length of time that is planned ahead: pour « {x} ». Pendant only says how long it lasts.	Une durée prévue d'avance : pour « {x} ». Pendant dit seulement combien de temps cela dure.
 dans-en	since_that	From the moment when: depuis que, with a verb after it.	À partir du moment où : depuis que, suivi d'un verbe.
 dans-en	while	At the same time as: pendant que, with a verb after it.	En même temps que : pendant que, suivi d'un verbe.
 dans-en	month	Months, years, and seasons take en: « en {x} ». Only spring takes au.	Les mois, les années et les saisons prennent en : « en {x} ». Seul le printemps prend au.

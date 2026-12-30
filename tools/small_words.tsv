@@ -118,7 +118,7 @@ du-de	B1	Je n'ai aucun projet et pas ___ rendez-vous.	de		negative	pas	I have no
 du-de	B1	Il n'a jamais eu ___ problèmes de santé.	de		negative	jamais	He has never had health problems.
 du-de	B1	Nous n'avons plus ___ nouvelles d'elle.	de		negative	plus	We no longer have any news of her.
 du-de	B1	Elle n'a pas fait ___ erreur.	d'		negative_vowel	pas	She didn't make a mistake.
-du-de	B1	Il n'y a guère ___ espoir.	d'		negative_vowel	guère	There's hardly any hope.
+du-de	B2	Il n'y a guère ___ espoir.	d'		negative_vowel	guère	There's hardly any hope.
 du-de	B1	Il y a tant ___ choses à voir !	de		amount	tant	There are so many things to see!
 du-de	B1	La plupart ___ élèves viennent à pied.	des		most	la plupart	Most of the pupils come on foot.
 du-de	B1	La plupart ___ magasins ferment à midi.	des		most	la plupart	Most of the shops close at noon.
@@ -181,7 +181,7 @@ me-te-se	A1	Tu ___ laves les mains ?	te		subject	tu	Are you washing your hands?
 me-te-se	A1	Il ___ appelle Thomas.	s'		subject_vowel	il	His name is Thomas.
 me-te-se	A1	Elle ___ réveille tôt.	se		subject	elle	She wakes up early.
 me-te-se	A1	Elle ___ habille vite.	s'		subject_vowel	elle	She gets dressed quickly.
-me-te-se	A1	Il ___ rase tous les matins.	se		subject	il	He shaves every morning.
+me-te-se	A2	Il ___ rase tous les matins.	se		subject	il	He shaves every morning.
 me-te-se	A1	Nous ___ levons tôt pour aller au travail.	nous		subject	nous	We get up early to go to work.
 me-te-se	A1	Nous ___ promenons dans le parc.	nous		subject	nous	We're going for a walk in the park.
 me-te-se	A1	Vous ___ appelez comment ?	vous		subject	vous	What's your name?
@@ -190,7 +190,7 @@ me-te-se	A1	Ils ___ lavent les mains avant le repas.	se		subject	ils	They wash t
 me-te-se	A1	Elles ___ reposent dans le jardin.	se		subject	elles	They're resting in the garden.
 me-te-se	A1	On ___ retrouve devant la mairie.	se		subject	on	We're meeting outside the town hall.
 me-te-se	A1	Dépêchez-___ !	vous		command	vous	Hurry up!
-me-te-se	A1	Ne ___ lève pas.	te		subject	tu	Don't get up.
+me-te-se	A1	Ne ___ lève pas.	te		not_command	tu	Don't get up.
 me-te-se	A1	Je ___ réveille à sept heures.	me		subject	je	I wake up at seven.
 me-te-se	A1	Je ___ lave les cheveux le soir.	me		subject	je	I wash my hair in the evening.
 me-te-se	A1	Je ___ promène avec mon chien.	me		subject	je	I'm going for a walk with my dog.
@@ -202,7 +202,7 @@ me-te-se	A1	Il ___ lève et il fait du café.	se		subject	il	He gets up and make
 me-te-se	A1	Elle ___ couche à dix heures.	se		subject	elle	She goes to bed at ten.
 me-te-se	A1	Elle ___ appelle Inès.	s'		subject_vowel	elle	Her name is Inès.
 me-te-se	A1	Mon fils ___ habille tout seul.	s'		subject_vowel	mon fils	My son gets dressed by himself.
-me-te-se	A1	Marie ___ maquille le matin.	se		subject	Marie	Marie puts on make-up in the morning.
+me-te-se	A2	Marie ___ maquille le matin.	se		subject	Marie	Marie puts on make-up in the morning.
 me-te-se	A1	On ___ repose un peu ?	se		subject	on	Shall we rest a little?
 me-te-se	A1	Nous ___ couchons tard en été.	nous		subject	nous	We go to bed late in summer.
 me-te-se	A1	Nous ___ appelons Durand.	nous		subject	nous	Our name is Durand.
@@ -328,7 +328,7 @@ quel	A1	Dans ___ pays habitez-vous ?	quel		m	pays	What country do you live in?
 quel	A1	Tu fais ___ sport ?	quel		m	sport	What sport do you do?
 quel	A1	Vous arrivez à ___ heure ?	quelle		f	heure	What time are you arriving?
 quel	A1	De ___ couleur est ta voiture ?	quelle		f	couleur	What colour is your car?
-quel	A1	Dans ___ rue habites-tu ?	quelle		f	rue	What street do you live on?
+quel	A1	Dans ___ rue habites-tu ?	quelle		f	rue	What street do you live in?
 quel	A1	Tu mets ___ robe ce soir ?	quelle		f	robe	Which dress are you wearing tonight?
 quel	A1	Dans ___ ville travaillez-vous ?	quelle		f	ville	What town do you work in?
 quel	A1	Tu préfères ___ saison ?	quelle		f	saison	Which season do you prefer?
@@ -372,7 +372,7 @@ quel	A2	Demande-lui ___ métier il fait.	quel		m	métier	Ask him what job he doe
 quel	A2	Vous avez choisi ___ photos ?	quelles		fp	photos	Which photos did you choose?
 quel	A2	À ___ étage habitez-vous ?	quel		m	étage	Which floor do you live on?
 quel	A2	Tu te lèves à ___ moment ?	quel		m	moment	When do you get up?
-quel	A2	Je me demande ___ cadeau lui offrir.	quel		m	cadeau	I'm wondering what present to give them.
+quel	A2	Je me demande ___ cadeau lui offrir.	quel		m	cadeau	I'm wondering what present to give her.
 quel	A2	Avec ___ ami es-tu parti ?	quel		m	ami	Which friend did you go away with?
 quel	A2	Il hésite, il ne sait pas ___ pull mettre.	quel		m	pull	He can't decide, he doesn't know which jumper to wear.
 quel	A2	Vous êtes né en ___ mois ?	quel		m	mois	What month were you born in?
@@ -380,7 +380,7 @@ quel	A2	Sur ___ quai part le train ?	quel		m	quai	Which platform does the train 
 quel	A2	Tu as mal à ___ dent ?	quelle		f	dent	Which tooth hurts?
 quel	A2	Vous faites ___ taille ?	quelle		f	taille	What size are you?
 quel	A2	Dans ___ équipe joues-tu ?	quelle		f	équipe	Which team do you play in?
-quel	A2	Demande-lui à ___ heure il arrive.	quelle		f	heure	Ask them what time they're arriving.
+quel	A2	Demande-lui à ___ heure il arrive.	quelle		f	heure	Ask him what time he's arriving.
 quel	A2	Avec ___ carte avez-vous payé ?	quelle		f	carte	Which card did you pay with?
 quel	A2	Je ne sais plus dans ___ poche je l'ai mis.	quelle		f	poche	I can't remember which pocket I put it in.
 quel	A2	De ___ région venez-vous ?	quelle		f	région	Which region do you come from?
@@ -416,7 +416,7 @@ quel	B1	Il m'a expliqué ___ étaient ses projets.	quels		mp	projets	He explaine
 quel	B1	On verra ___ sont les résultats.	quels		mp	résultats	We'll see what the results are.
 quel	B1	Par ___ moyens a-t-il réussi ?	quels		mp	moyens	By what means did he succeed?
 quel	B1	Vous savez ___ documents il faut apporter ?	quels		mp	documents	Do you know which documents to bring?
-quel	B1	Tu connais les conditions ? Non, ___ sont-elles ?	quelles		fp	conditions	Do you know the conditions? No, what are they?
+quel	B1	Tu connais les conditions ? Non, ___ sont-elles ?	quelles		fp	conditions	“Do you know the conditions?” “No, what are they?”
 quel	B1	J'aimerais savoir ___ études il a faites.	quelles		fp	études	I'd like to know what he studied.
 quel	B1	Dites-nous ___ sont vos habitudes.	quelles		fp	habitudes	Tell us what your habits are.
 quel	B1	À ___ questions n'avez-vous pas répondu ?	quelles		fp	questions	Which questions didn't you answer?
@@ -474,7 +474,7 @@ ce-cet	A1	Donne-moi ___, s'il te plaît.	ça; cela		that		Give me that, please.
 ce-cet	A1	Comment ___ s'écrit ?	ça; cela		that		How is that spelled?
 ce-cet	A1	Je ne comprends pas ___.	ça; cela		that		I don't understand that.
 ce-cet	A1	Qu'est-ce que ___ veut dire ?	ça; cela		that		What does that mean?
-ce-cet	A1	À part ___, tout va bien.	ça; cela		that		Apart from that, everything's fine.
+ce-cet	A2	À part ___, tout va bien.	ça; cela		that		Apart from that, everything's fine.
 ce-cet	A1	Tu aimes ___ pull ?	ce		this_m	pull	Do you like this jumper?
 ce-cet	A1	Je ne connais pas ___ mot.	ce		this_m	mot	I don't know this word.
 ce-cet	A1	Il travaille ___ matin.	ce		this_m	matin	He's working this morning.
@@ -492,8 +492,8 @@ ce-cet	A1	Tu prends ___ livres ?	ces		this_p	livres	Are you taking these books?
 ce-cet	A1	Vous voulez ___ ?	ça; cela		that		Do you want that?
 ce-cet	A1	Elle fait ___ tous les jours.	ça; cela		that		She does that every day.
 ce-cet	A1	Avec ___, je prends un café.	ça; cela		that		With that, I'll have a coffee.
-ce-cet	A2	Tu connais Marc ? Oui, ___ mon voisin.	c'est		noun	mon voisin	“Do you know Marc?” “Yes, he's my neighbour.”
-ce-cet	A2	Voici Léa, ___ ma sœur.	c'est		noun	ma sœur	This is Léa, she's my sister.
+ce-cet	A2	Tu connais Marc ? Oui, ___ un voisin.	c'est		noun	un voisin	“Do you know Marc?” “Yes, he's a neighbour.”
+ce-cet	A2	Voici Léa, ___ une amie.	c'est		noun	une amie	This is Léa, she's a friend.
 ce-cet	A2	Regarde, ___ la maison de Paul.	c'est		noun	la maison	Look, it's Paul's house.
 ce-cet	A2	Attention, ___ une rue dangereuse.	c'est		noun	une rue	Be careful, it's a dangerous street.
 ce-cet	A2	J'aime Lyon, ___ une belle ville.	c'est		noun	une ville	I like Lyon, it's a beautiful city.
@@ -501,8 +501,8 @@ ce-cet	A2	Paul travaille à l'hôpital, ___ infirmier.	il est		job	infirmier	Pau
 ce-cet	A2	Appelle Anne, ___ médecin.	elle est		job	médecin	Call Anne, she's a doctor.
 ce-cet	A2	Va voir Marc, ___ dans sa chambre.	il est		person		Go and see Marc, he's in his room.
 ce-cet	A2	Ta sœur dort, ___ très fatiguée.	elle est		person		Your sister is asleep, she's very tired.
-ce-cet	A2	Rentre vite, ___ minuit.	il est		clock		Hurry home, it's midnight.
-ce-cet	A2	Dépêche-toi, ___ déjà huit heures.	il est		clock		Hurry up, it's already eight o'clock.
+ce-cet	A2	Rentre vite, ___ minuit passé.	il est		clock		Hurry home, it's past midnight.
+ce-cet	A2	Dépêche-toi, ___ déjà huit heures dix.	il est		clock		Hurry up, it's already ten past eight.
 ce-cet	A2	Elle ___ lève tôt le lundi.	se		sounds_se	se lever	She gets up early on Mondays.
 ce-cet	A2	Il ___ trompe souvent.	se		sounds_se	se tromper	He's often wrong.
 ce-cet	A2	Les enfants ___ lavent les mains.	se		sounds_se	se laver	The children are washing their hands.
@@ -533,8 +533,8 @@ ce-cet	A2	Ma tante travaille au lycée, ___ professeure.	elle est		job	professeu
 ce-cet	A2	Mon oncle va souvent en mer, ___ pêcheur.	il est		job	pêcheur	My uncle often goes to sea, he's a fisherman.
 ce-cet	A2	Julie est partie, ___ chez le dentiste.	elle est		person		Julie has left, she's at the dentist's.
 ce-cet	A2	Mon père rentre tard, ___ encore au bureau.	il est		person		My father gets home late, he's still at the office.
-ce-cet	A2	Couche-toi, ___ onze heures.	il est		clock		Go to bed, it's eleven o'clock.
-ce-cet	A2	Vite, ___ midi !	il est		clock		Quick, it's noon!
+ce-cet	A2	Couche-toi, ___ onze heures et demie.	il est		clock		Go to bed, it's half past eleven.
+ce-cet	A2	Vite, ___ midi moins dix !	il est		clock		Quick, it's ten to twelve!
 ce-cet	A2	Le bébé ___ réveille la nuit.	se		sounds_se	se réveiller	The baby wakes up at night.
 ce-cet	A2	Mes parents ___ promènent le soir.	se		sounds_se	se promener	My parents go for a walk in the evening.
 ce-cet	A2	Tu veux ___ morceau de tarte ?	ce		sounds_ce	morceau	Do you want this piece of tart?
@@ -587,7 +587,7 @@ ce-cet	B1	Ces chaussures sont trop petites, essaie ___-là.	celles		one_fp	chaus
 ce-cet	B1	Ton gâteau est meilleur que ___ de la boulangerie.	celui		one_m	gâteau	Your cake is better than the one from the bakery.
 ce-cet	B1	Je n'ai pas mes gants, je mets ___ de mon frère.	ceux		one_mp	gants	I don't have my gloves, I'm wearing my brother's.
 ce-cet	B1	De toutes les saisons, l'automne est ___ que je préfère.	celle		one_f	saison	Of all the seasons, autumn is the one I like best.
-ce-cet	B1	Quel bus prends-tu ? Je prends ___ de sept heures.	celui		one_m	bus	Which bus are you taking? I'm taking the seven o'clock one.
+ce-cet	B1	Quel bus prends-tu ? Je prends ___ de sept heures.	celui		one_m	bus	“Which bus are you taking?” “I'm taking the seven o'clock one.”
 ce-cet	B1	Mes réponses sont justes, mais ___ de Luc sont fausses.	celles		one_fp	réponses	My answers are right, but Luc's are wrong.
 ce-cet	B1	Les élèves sont là, sauf ___ qui sont malades.	ceux		one_mp	élèves	The pupils are here, except those who are ill.
 ce-cet	B1	Il ___ aperçu de son erreur trop tard.	s'est		sounds_s_est	s'apercevoir	He noticed his mistake too late.
@@ -658,7 +658,7 @@ le-lui	A2	Voici ta sœur. Attends-___ !	la		direct_f	attendre; « sœur »	Here'
 le-lui	A2	Ton père est là. Parle-___.	lui		to_one	parler	Your father is here. Talk to him.
 le-lui	A2	Les enfants dorment. Ne ___ réveille pas.	les		direct_p	réveiller; enfants	The children are asleep. Don't wake them.
 le-lui	A2	Ce café est froid. Ne ___ bois pas.	le		direct_m	boire; café	This coffee is cold. Don't drink it.
-le-lui	A2	Ton frère est au téléphone. Tu ___ rappelles ?	le		direct_m	rappeler; frère	Your brother is on the phone. Will you call him back?
+le-lui	A2	Ton frère a téléphoné. Tu ___ rappelles ?	le		direct_m	rappeler; frère	Your brother phoned. Will you call him back?
 le-lui	A2	Mon café est chaud. Je ___ bois lentement.	le		direct_m	boire; café	My coffee is hot. I'm drinking it slowly.
 le-lui	A2	Ce mot est difficile. Je ne ___ comprends pas.	le		direct_m	comprendre; mot	This word is hard. I don't understand it.
 le-lui	A2	La télé est trop forte. Tu ___ baisses ?	la		direct_f	baisser; « télé »	The TV is too loud. Will you turn it down?
@@ -738,7 +738,7 @@ le-lui	C1	La fortune sourit aux audacieux. Encore faut-il ___ provoquer.	la		dir
 le-lui	C1	Les usages changent. La langue finit par ___ entériner.	les		direct_p	entériner; usages	Usage changes. The language ends up accepting it.
 le-lui	C1	Ce poète est oublié. La postérité ne ___ a pas rendu justice.	lui		to_one	rendre justice	This poet is forgotten. Posterity hasn't done him justice.
 le-lui	C1	Le roi vieillissait. Ses conseillers ___ cachaient la vérité.	lui		to_one	cacher	The king was ageing. His advisors hid the truth from him.
-le-lui	C1	Cette fille est tenace. Rien ne ___ résiste.	lui		to_one	résister	That girl is stubborn. Nothing can withstand her.
+le-lui	C1	Cette fille est tenace. Rien ne ___ résiste.	lui		to_one	résister	That girl is determined. Nothing can withstand her.
 le-lui	C1	Ces auteurs sont exigeants. Il faut ___ consacrer du temps.	leur		to_several	consacrer	These authors are demanding. You have to devote time to them.
 le-lui	C1	Les anciens savaient. On ___ prêtait peu l'oreille.	leur		to_several	prêter l'oreille	The elders knew. People paid them little heed.
 le-lui	C1	Les ouvriers se révoltent. L'historien ___ donne la parole.	leur		to_several	donner la parole	The workers rebel. The historian gives them a voice.
@@ -768,24 +768,24 @@ y-en	A2	Vous avez du travail ? Oui, nous ___ avons beaucoup.	en		number	travail	
 y-en	A2	Le marché est ouvert. Vas-___ !	y		place	au marché	The market is open. Go there!
 y-en	A2	Ces pommes sont bonnes. Prends-___ deux.	en		number	pommes	These apples are good. Take two.
 y-en	A2	La cave est dangereuse. N'___ va pas.	y		place	dans la cave	The cellar is dangerous. Don't go in there.
-y-en	A2	Tu es à la maison ? Oui, j'___ suis.	y		place	à la maison	Are you at home? Yes, I am.
+y-en	A2	Tu es à la maison ? Oui, j'___ suis.	y		place	à la maison	“Are you at home?” “Yes, I am.”
 y-en	A2	Il part à Montréal. Il ___ reste deux semaines.	y		place	à Montréal	He's going to Montréal. He's staying there for two weeks.
 y-en	A2	J'aime la piscine. J'___ vais le mardi.	y		place	à la piscine	I like the swimming pool. I go there on Tuesdays.
-y-en	A2	Mes clés sont dans mon sac ? Non, elles n'___ sont pas.	y		place	dans ton sac	Are my keys in my bag? No, they aren't.
+y-en	A2	Mes clés sont dans mon sac ? Non, elles n'___ sont pas.	y		place	dans ton sac	“Are my keys in my bag?” “No, they aren't.”
 y-en	A2	Le musée est gratuit. Nous ___ allons souvent.	y		place	au musée	The museum is free. We often go there.
 y-en	A2	Elle connaît bien l'Italie. Elle ___ a vécu.	y		place	en Italie	She knows Italy well. She has lived there.
-y-en	A2	Tu veux du café ? Oui, j'___ veux bien.	en		some	du café	Do you want some coffee? Yes, please.
+y-en	A2	Tu veux du café ? Oui, j'___ veux bien.	en		some	du café	“Do you want some coffee?” “Yes, please.”
 y-en	A2	Cette soupe est bonne. Tu ___ veux ?	en		some	de la soupe	This soup is good. Do you want some?
 y-en	A2	Je n'ai plus de timbres. Tu ___ as ?	en		some	des timbres	I have no stamps left. Do you have any?
-y-en	A2	Il y a du fromage ? Oui, il y ___ a.	en		some	du fromage	Is there any cheese? Yes, there is.
-y-en	A2	Tu manges de la viande ? Non, je n'___ mange plus.	en		some	de la viande	Do you eat meat? No, I don't any more.
-y-en	A2	Combien de langues parles-tu ? J'___ parle deux.	en		number	langues	How many languages do you speak? I speak two.
-y-en	A2	Tu as un vélo ? Oui, j'___ ai un.	en		number	un vélo	Do you have a bike? Yes, I have one.
+y-en	A2	Il y a du fromage ? Oui, il y ___ a.	en		some	du fromage	“Is there any cheese?” “Yes, there is.”
+y-en	A2	Tu manges de la viande ? Non, je n'___ mange plus.	en		some	de la viande	“Do you eat meat?” “No, I don't any more.”
+y-en	A2	Combien de langues parles-tu ? J'___ parle deux.	en		number	langues	“How many languages do you speak?” “I speak two.”
+y-en	A2	Tu as un vélo ? Oui, j'___ ai un.	en		number	un vélo	“Do you have a bike?” “Yes, I have one.”
 y-en	A2	Je n'ai pas assez de chaises. Il m'___ faut six.	en		number	chaises	I don't have enough chairs. I need six.
-y-en	A2	Vous avez des chambres ? Oui, il ___ reste une.	en		number	chambres	Do you have any rooms? Yes, there's one left.
+y-en	A2	Vous avez des chambres ? Oui, il ___ reste une.	en		number	chambres	“Do you have any rooms?” “Yes, there's one left.”
 y-en	A2	J'aime ces biscuits. J'___ ai mangé trop.	en		number	biscuits	I like these biscuits. I've eaten too many.
-y-en	A2	Elle sort du bureau ? Oui, elle ___ sort maintenant.	en		from	du bureau	Is she coming out of the office? Yes, she's coming out now.
-y-en	A2	Tu reviens de la plage ? Oui, j'___ reviens.	en		from	de la plage	Are you coming back from the beach? Yes, I am.
+y-en	A2	Elle sort du bureau ? Oui, elle ___ sort maintenant.	en		from	du bureau	“Is she coming out of the office?” “Yes, she's coming out now.”
+y-en	A2	Tu reviens de la plage ? Oui, j'___ reviens.	en		from	de la plage	“Are you coming back from the beach?” “Yes, I am.”
 y-en	B1	Tu penses à ton avenir ? Oui, j'___ pense souvent.	y		verb_a	penser	“Do you think about your future?” “Yes, I often think about it.”
 y-en	B1	Tu as répondu à son message ? Oui, j'___ ai répondu hier.	y		verb_a	répondre	“Have you answered his message?” “Yes, I answered it yesterday.”
 y-en	B1	Il joue au tennis ? Il ___ joue le dimanche.	y		verb_a	jouer	“Does he play tennis?” “He plays on Sundays.”
@@ -808,21 +808,21 @@ y-en	B1	J'___ ai marre de la pluie.	en		set_phrase	en avoir marre	I'm fed up wit
 y-en	B1	Ne t'___ fais pas, tout va bien.	en		set_phrase	s'en faire	Don't worry, everything's fine.
 y-en	B1	Ça ___ est, j'ai fini !	y		set_phrase	ça y est	That's it, I've finished!
 y-en	B1	Je n'___ peux plus, je m'assieds.	en		set_phrase	n'en plus pouvoir	I'm exhausted. I'm sitting down.
-y-en	B1	Tu tiens à ce vieux pull ? Oui, j'___ tiens beaucoup.	y		verb_a	tenir	Are you fond of that old jumper? Yes, I'm very fond of it.
+y-en	B1	Tu tiens à ce vieux pull ? Oui, j'___ tiens beaucoup.	y		verb_a	tenir	“Are you fond of that old jumper?” “Yes, I'm very fond of it.”
 y-en	B1	Ce bruit est pénible, mais on s'___ habitue.	y		verb_a	s'habituer	That noise is annoying, but you get used to it.
 y-en	B1	Les échecs ? J'___ joue avec mon oncle.	y		verb_a	jouer	Chess? I play it with my uncle.
-y-en	B1	Vous participez au concours ? Oui, nous ___ participons.	y		verb_a	participer	Are you taking part in the competition? Yes, we are.
-y-en	B1	Il a renoncé à son voyage ? Oui, il ___ a renoncé.	y		verb_a	renoncer	Has he given up his trip? Yes, he has.
+y-en	B1	Vous participez au concours ? Oui, nous ___ participons.	y		verb_a	participer	“Are you taking part in the competition?” “Yes, we are.”
+y-en	B1	Il a renoncé à son voyage ? Oui, il ___ a renoncé.	y		verb_a	renoncer	“Has he given up his trip?” “Yes, he has.”
 y-en	B1	Ce fil est dangereux. N'___ touche pas !	y		verb_a	toucher	That wire is dangerous. Don't touch it!
-y-en	B1	Tu te sers de cet ordinateur ? Non, je ne m'___ sers plus.	en		verb_de	se servir	Do you use this computer? No, I don't use it any more.
+y-en	B1	Tu te sers de cet ordinateur ? Non, je ne m'___ sers plus.	en		verb_de	se servir	“Do you use this computer?” “No, I don't use it any more.”
 y-en	B1	Il a gagné et il ___ est fier.	en		verb_de	être fier	He won and he's proud of it.
 y-en	B1	Ce gâteau a l'air bon. J'___ ai envie.	en		verb_de	avoir envie	That cake looks good. I fancy some.
 y-en	B1	Il a changé d'avis ? Je m'___ doutais.	en		verb_de	se douter	He's changed his mind? I suspected as much.
-y-en	B1	Tu es sûr de ta réponse ? Oui, j'___ suis sûr.	en		verb_de	être sûr	Are you sure of your answer? Yes, I'm sure of it.
+y-en	B1	Tu es sûr de ta réponse ? Oui, j'___ suis sûr.	en		verb_de	être sûr	“Are you sure of your answer?” “Yes, I'm sure of it.”
 y-en	B1	Elle a une nouvelle moto et elle ___ parle sans arrêt.	en		verb_de	parler	She has a new motorbike and she talks about it non-stop.
 y-en	B1	Ses erreurs ? Il ne s'___ rend pas compte.	en		verb_de	se rendre compte	His mistakes? He isn't aware of them.
-y-en	B1	Tu as assez d'argent ? Oui, j'___ ai assez.	en		number	argent	Do you have enough money? Yes, I have enough.
-y-en	B1	Il est allé à la poste ? Oui, il ___ vient.	en		from	de la poste	Did he go to the post office? Yes, he's just come from there.
+y-en	B1	Tu as assez d'argent ? Oui, j'___ ai assez.	en		number	argent	“Do you have enough money?” “Yes, I have enough.”
+y-en	B1	Il est allé à la poste ? Oui, il ___ vient.	en		from	de la poste	“Did he go to the post office?” “Yes, he's just come from there.”
 y-en	B1	Le grenier est sombre. Elle n'___ monte jamais.	y		place	au grenier	The attic is dark. She never goes up there.
 y-en	B1	Il ne faut pas s'___ faire pour si peu.	en		set_phrase	s'en faire	You mustn't worry over so little.
 y-en	B1	Zut, je n'___ arrive pas !	y		set_phrase	y arriver	Drat, I can't do it!
@@ -905,7 +905,7 @@ a-de	A2	Il commence ___ faire froid.	à; de		takes_a	commencer	It's starting to 
 a-de	A2	Le bébé n'arrive pas ___ marcher.	à		takes_a	arriver	The baby can't walk yet.
 a-de	A2	Essaie ___ parler plus lentement.	de		takes_de	essayer	Try to speak more slowly.
 a-de	A2	Il a décidé ___ changer de travail.	de		takes_de	décider	He has decided to change jobs.
-a-de	A2	Le train vient ___ passer.	de		takes_de	venir	The train has just gone by.
+a-de	A2	Le train vient ___ passer.	de		takes_de_just		The train has just gone by.
 a-de	A2	Il est content ___ partir en vacances.	de		takes_de	être content	He's glad to be going on holiday.
 a-de	A2	Il est en train ___ cuisiner.	de		takes_de	être en train	He's busy cooking.
 a-de	A2	Tu as le temps ___ boire un café ?	de		takes_de	avoir le temps	Do you have time for a coffee?
@@ -942,7 +942,7 @@ a-de	B1	Elle se prépare ___ passer un examen.	à		takes_a	se préparer	She's ge
 a-de	B1	J'ai du mal ___ comprendre son accent.	à		takes_a	avoir du mal	I have trouble understanding his accent.
 a-de	B1	Mes parents m'ont encouragé ___ continuer.	à		takes_a	encourager	My parents encouraged me to carry on.
 a-de	B1	Je suis prêt ___ partir.	à		takes_a	être prêt	I'm ready to leave.
-a-de	B1	Le froid nous a forcés ___ rentrer.	à		takes_a	forcer	The cold forced us to go home.
+a-de	B1	Le froid nous a forcés ___ rentrer.	à ; de		takes_a	forcer	The cold forced us to go home.
 a-de	B1	Tu passes ton temps ___ te plaindre.	à		takes_a	passer son temps	You spend your time complaining.
 a-de	B1	Il évite ___ prendre l'avion.	de		takes_de	éviter	He avoids flying.
 a-de	B1	Le médecin lui a conseillé ___ se reposer.	de		takes_de	conseiller	The doctor advised him to rest.
@@ -957,7 +957,7 @@ a-de	B1	Excusez-moi ___ arriver en retard.	d'		takes_de_vowel	excuser	Excuse me 
 a-de	B1	Elle a hâte ___ ouvrir ses cadeaux.	d'		takes_de_vowel	avoir hâte	She can't wait to open her presents.
 a-de	B1	On a vu ___ passer un renard.	-		takes_none	voir	We saw a fox go by.
 a-de	B1	Elle fait ___ réparer sa voiture.	-		takes_none	faire	She's having her car repaired.
-a-de	B1	Je suis venu ___ chercher mes affaires.	-		takes_none	venir chercher	I've come to get my things.
+a-de	B1	Je suis venu ___ chercher mes affaires.	-		takes_none_come		I've come to get my things.
 a-de	B1	Il croit ___ avoir raison.	-		takes_none	croire	He thinks he's right.
 a-de	B1	Elle avoue ___ avoir peur du noir.	-		takes_none	avouer	She admits to being afraid of the dark.
 a-de	B1	J'ai senti ___ trembler le sol.	-		takes_none	sentir	I felt the ground shake.
@@ -1078,8 +1078,8 @@ qui-que	B1	Voilà exactement l'appartement ___ il me faut.	qu'		object_vowel	il	
 qui-que	B1	Il a dit une chose ___ m'a fait réfléchir.	qui		subject	a fait	He said something that made me think.
 qui-que	B1	Ceux ___ arrivent en retard restent debout.	qui		subject	arrivent	Those who arrive late have to stand.
 qui-que	B1	C'est un quartier ___ a beaucoup changé.	qui		subject	a changé	It's a neighbourhood that has changed a lot.
-qui-que	B1	L'appareil ___ tu te sers est à moi.	dont		verb_de	se servir	The camera you're using is mine.
-qui-que	B1	C'est exactement ce modèle ___ j'avais envie.	dont		verb_de	avoir envie	That's exactly the model I wanted.
+qui-que	B1	L'appareil ___ tu te sers est à moi.	dont		verb_de	se servir	The device you're using is mine.
+qui-que	B1	C'est exactement le modèle ___ j'avais envie.	dont		verb_de	avoir envie	That's exactly the model I wanted.
 qui-que	B1	Il a une maladie ___ on parle peu.	dont		verb_de	parler	He has an illness people don't talk about much.
 qui-que	B1	Voici le collègue ___ je t'ai parlé.	dont		verb_de	parler	Here's the colleague I told you about.
 qui-que	B1	C'est un film ___ tout le monde dit du bien.	dont		verb_de	dire du bien	It's a film everyone speaks well of.
@@ -1129,60 +1129,60 @@ order	A1	Lève-toi tout de suite.		te	command_moi		Get up right now.
 order	A1	Regardez-le bien.		lui	command		Look at him carefully.
 order	A1	Ne me regarde pas.		moi	not_command		Don't look at me.
 order	A1	Ne la ferme pas à clé.		lui	not_command		Don't lock it.
-order	A1	Aidez-moi, s'il vous plaît.		me	command_moi		Help me, please.
+order	A1	Aidez-moi à porter ça.		me	command_moi		Help me carry this.
 order	A1	Donne-moi le sel.		me	command_moi		Give me the salt.
 order	A1	Assieds-toi près de moi.		te	command_moi		Sit down near me.
 order	A1	Prends-le avec toi.		lui	command		Take it with you.
-order	A1	Fermez-la bien.		lui	command		Close it properly.
-order	A1	Mange-les maintenant.		leur	command		Eat them now.
+order	A1	Lavez-la bien.		lui	command		Wash it well.
+order	A1	Mange-les maintenant.	Maintenant, mange-les.	leur	command		Eat them now.
 order	A1	Ne me parle pas.		moi	not_command		Don't talk to me.
 order	A1	Ne les prends pas.		leur	not_command		Don't take them.
 order	A1	Ne la mange pas.		lui	not_command		Don't eat it.
 order	A1	Ne le regarde pas.		lui	not_command		Don't look at him.
-order	A2	Je le vois tous les jours.		lui	before		I see him every day.
+order	A2	Je le vois tous les jours.	Tous les jours, je le vois.	lui	before		I see him every day.
 order	A2	Tu nous attends devant la gare ?		vous	before		Are you waiting for us outside the station?
 order	A2	Nous ne les voyons pas souvent.		leur	negative		We don't see them often.
-order	A2	Je n'y vais jamais.		en	negative		I never go there.
+order	A2	Je n'y vais jamais.	Jamais je n'y vais.	en	negative		I never go there.
 order	A2	Je n'en veux plus.		y	negative		I don't want any more.
-order	A2	Je lui ai téléphoné hier.		la	past		I phoned her yesterday.
+order	A2	Je lui ai téléphoné hier.	Hier, je lui ai téléphoné.	la	past		I phoned her yesterday.
 order	A2	Elle ne m'a pas répondu.		moi	past		She didn't answer me.
 order	A2	Tu les as vus au marché ?		leur	past		Did you see them at the market?
-order	A2	Je vais lui parler demain.		la	infinitive		I'm going to talk to her tomorrow.
+order	A2	Je vais lui parler demain.	Demain, je vais lui parler.	la	infinitive		I'm going to talk to her tomorrow.
 order	A2	Je ne peux pas vous aider.		nous	infinitive		I can't help you.
 order	A2	Nous voulons y rester une semaine.		en	infinitive		We want to stay there for a week.
 order	A2	J'en voudrais deux.		y	before		I'd like two of them.
 order	A2	Vas-y tout de suite.		va	command_s	vas-y	Go there right now.
 order	A2	Achètes-en deux.		achète	command_s	achètes-en	Buy two of them.
-order	A2	Parle-lui demain matin.		la	command		Talk to her tomorrow morning.
-order	A2	Téléphonez-leur ce soir.		les	command		Phone them this evening.
+order	A2	Parle-lui demain matin.	Demain matin, parle-lui.	la	command		Talk to her tomorrow morning.
+order	A2	Téléphonez-leur ce soir.	Ce soir, téléphonez-leur.	les	command		Phone them this evening.
 order	A2	N'y va pas seul.		en	not_command		Don't go there alone.
 order	A2	Je la connais bien.		lui	before		I know her well.
-order	A2	Il me téléphone tous les soirs.		moi	before		He phones me every evening.
-order	A2	Nous leur écrivons souvent.		les	before		We often write to them.
-order	A2	Elle y travaille le lundi.		en	before		She works there on Mondays.
+order	A2	Il me téléphone tous les soirs.	Tous les soirs, il me téléphone.	moi	before		He phones me every evening.
+order	A2	Nous leur écrivons souvent.	Souvent nous leur écrivons.	les	before		We often write to them.
+order	A2	Elle y travaille le lundi.	Le lundi, elle y travaille.	en	before		She works there on Mondays.
 order	A2	Je ne te comprends pas.		toi	negative		I don't understand you.
 order	A2	Il ne lui parle plus.		la	negative		He no longer talks to her.
-order	A2	Elle ne les mange jamais.		leur	negative		She never eats them.
+order	A2	Elle ne les mange jamais.	Jamais elle ne les mange.	leur	negative		She never eats them.
 order	A2	Vous ne nous dérangez pas.		leur	negative		You're not disturbing us.
-order	A2	Je l'ai vu hier soir.		lui	past		I saw him yesterday evening.
+order	A2	Je l'ai vu hier soir.	Hier soir, je l'ai vu.	lui	past		I saw him yesterday evening.
 order	A2	Nous leur avons répondu.		les	past		We answered them.
 order	A2	Il y est allé en bus.		lui	past_be		He went there by bus.
 order	A2	Je ne l'ai pas acheté.		lui	past		I didn't buy it.
 order	A2	J'en ai mangé deux.		y	past		I ate two of them.
-order	A2	Tu dois le prendre maintenant.		lui	infinitive		You have to take it now.
+order	A2	Tu dois le prendre maintenant.	Maintenant, tu dois le prendre. ; Tu dois maintenant le prendre.	lui	infinitive		You have to take it now.
 order	A2	Elle va nous attendre.		leur	infinitive		She's going to wait for us.
 order	A2	Je voudrais les essayer.		leur	infinitive		I'd like to try them on.
 order	A2	Il ne veut pas me répondre.		moi	infinitive		He doesn't want to answer me.
 order	A2	On peut y aller à pied.		en	infinitive		We can walk there.
 order	A2	Manges-en un peu.		mange	command_s	manges-en	Eat a little of it.
 order	A2	Restes-y encore un peu.		reste	command_s	restes-y	Stay there a bit longer.
-order	A2	Réponds-leur aujourd'hui.		les	command		Answer them today.
+order	A2	Réponds-leur aujourd'hui.	Aujourd'hui, réponds-leur.	les	command		Answer them today.
 order	A2	Ne lui dis rien.		la	not_command		Don't tell him anything.
 order	A2	Ne les achetez pas ici.		leur	not_command		Don't buy them here.
 order	A2	N'en mange pas trop.		y	not_command		Don't eat too much of it.
 order	B1	Je te le donne.		lui	me_first		I'm giving it to you.
-order	B1	Il me l'a dit hier.		moi	me_first		He told me so yesterday.
-order	B1	Elle nous les envoie demain.		leur	me_first		She's sending them to us tomorrow.
+order	B1	Il me l'a dit hier.	Hier, il me l'a dit.	moi	me_first		He told me so yesterday.
+order	B1	Elle nous les envoie demain.	Demain, elle nous les envoie.	leur	me_first		She's sending them to us tomorrow.
 order	B1	Je vous la présente.		lui	me_first		I'm introducing her to you.
 order	B1	Qui te l'a dit ?		lui	me_first		Who told you that?
 order	B1	Il ne me l'a pas rendu.		moi	me_first		He didn't give it back to me.
@@ -1191,34 +1191,34 @@ order	B1	Je le lui donne.		leur	le_first		I'm giving it to him.
 order	B1	Nous la leur avons vendue.		lui	le_first		We sold it to them.
 order	B1	Tu les lui as rendus ?		leur	le_first		Did you give them back to her?
 order	B1	Je ne peux pas le leur dire.		lui	le_first		I can't tell them that.
-order	B1	Il m'en parle souvent.		y	en_last		He often talks to me about it.
+order	B1	Il m'en parle souvent.	Souvent il m'en parle.	y	en_last		He often talks to me about it.
 order	B1	Je leur en ai donné.		y	en_last		I gave them some.
 order	B1	Je ne m'en occupe plus.		y	en_last		I don't deal with it any more.
 order	B1	Il y en a trois.		les	y_en		There are three of them.
 order	B1	Il n'y en a plus.		les	y_en		There aren't any left.
-order	B1	Je t'y emmène demain.		en	y_last		I'm taking you there tomorrow.
+order	B1	Je t'y emmène demain.	Demain, je t'y emmène.	en	y_last		I'm taking you there tomorrow.
 order	B1	Elle ne s'y intéresse plus.		en	y_last		She isn't interested in it any more.
 order	B1	Donne-le-moi tout de suite.		me	two_command_moi	donne-moi-le	Give it to me right now.
-order	B1	Donnez-les-moi demain.		me	two_command_moi	donnez-moi-les	Give them to me tomorrow.
-order	B1	Montre-le-nous ce soir.		leur	two_command_moi	montre-nous-le	Show it to us this evening.
-order	B1	Envoie-la-lui ce soir.		leur	two_command		Send it to her this evening.
-order	B1	Rends-les-leur demain.		lui	two_command		Give them back to them tomorrow.
+order	B1	Donnez-les-moi demain.	Demain, donnez-les-moi.	me	two_command_moi	donnez-moi-les	Give them to me tomorrow.
+order	B1	Montre-le-nous ce soir.	Ce soir, montre-le-nous.	leur	two_command_moi	montre-nous-le	Show it to us this evening.
+order	B1	Envoie-la-lui ce soir.	Ce soir, envoie-la-lui.	leur	two_command		Send it to her this evening.
+order	B1	Rends-les-leur demain.	Demain, rends-les-leur.	lui	two_command		Give them back to them tomorrow.
 order	B1	Donne-m'en un peu.		moi	moi_en	donne-moi-z-en	Give me a little of it.
-order	B1	Parlez-m'en demain.		moi	moi_en	parlez-moi-z-en	Talk to me about it tomorrow.
+order	B1	Parlez-m'en demain.	Demain, parlez-m'en.	moi	moi_en	parlez-moi-z-en	Talk to me about it tomorrow.
 order	B1	Va-t'en tout de suite !		toi	go_away		Go away right now!
-order	B1	Parle-lui-en ce soir.		y	command_en		Talk to him about it this evening.
-order	B1	Allez-vous-en maintenant !		y	command_en		Go away now!
+order	B1	Parle-lui-en ce soir.	Ce soir, parle-lui-en.	y	command_en		Talk to him about it this evening.
+order	B1	Allez-vous-en maintenant !	Maintenant, allez-vous-en !	y	command_en		Go away now!
 order	B1	Ne me le donne pas.		moi	two_not_command		Don't give it to me.
 order	B1	Ne la leur montrez pas.		lui	two_not_command		Don't show it to them.
 order	B1	Ne m'en parle plus.		moi	two_not_command		Don't talk to me about it any more.
 order	B1	Ne vous en faites pas.		y	two_not_command		Don't worry about it.
 order	B1	Tu me le prêtes ?		lui	me_first		Will you lend it to me?
-order	B1	Elle te la montrera demain.		lui	me_first		She'll show it to you tomorrow.
+order	B1	Elle te la montrera demain.	Demain, elle te la montrera.	lui	me_first		She'll show it to you tomorrow.
 order	B1	Ils nous l'ont promis.		leur	me_first		They promised it to us.
 order	B1	Je ne vous le conseille pas.		leur	me_first		I don't recommend it to you.
-order	B1	Peux-tu me les apporter ?		leur	me_first		Can you bring them to me?
+order	B1	Tu peux me les apporter ?		leur	me_first		Can you bring them to me?
 order	B1	Je les lui ai montrés.		leur	le_first		I showed them to him.
-order	B1	Elle ne la leur prête jamais.		lui	le_first		She never lends it to them.
+order	B1	Elle ne la leur prête jamais.	Jamais elle ne la leur prête.	lui	le_first		She never lends it to them.
 order	B1	Il le leur expliquera.		lui	le_first		He'll explain it to them.
 order	B1	Nous devons les lui rendre.		leur	le_first		We have to give them back to her.
 order	B1	Elle t'en a parlé ?		y	en_last		Did she talk to you about it?
@@ -1229,7 +1229,7 @@ order	B1	Nous nous y habituons.		en	y_last		We're getting used to it.
 order	B1	Vous vous y attendiez ?		en	y_last		Were you expecting it?
 order	B1	Dites-le-moi franchement.		me	two_command_moi	dites-moi-le	Tell me frankly.
 order	B1	Rends-les-moi tout de suite.		me	two_command_moi	rends-moi-les	Give them back to me right away.
-order	B1	Dis-le-lui demain.		leur	two_command		Tell him tomorrow.
+order	B1	Dis-le-lui demain.	Demain, dis-le-lui.	leur	two_command		Tell him tomorrow.
 order	B1	Expliquez-la-leur encore une fois.		lui	two_command		Explain it to them once more.
 order	B1	Achète-m'en trois.		moi	moi_en	achète-moi-z-en	Buy me three of them.
 order	B1	Donnez-lui-en deux.		y	command_en		Give him two of them.
@@ -1239,7 +1239,7 @@ order	B1	Ne lui en donne plus.		la	two_not_command		Don't give him any more.
 order	B2	Personne ne me l'avait expliqué.		lui	me_first		No one had explained it to me.
 order	B2	Il aurait pu nous le signaler.		leur	me_first		He could have pointed it out to us.
 order	B2	Je vous les aurais envoyés plus tôt.		leur	me_first		I would have sent them to you earlier.
-order	B2	On ne te l'a jamais reproché.		lui	me_first		No one has ever held it against you.
+order	B2	On ne te l'a jamais reproché.	Jamais on ne te l'a reproché.	lui	me_first		No one has ever held it against you.
 order	B2	Elle se l'est acheté en solde.		lui	se_first		She bought it for herself in the sales.
 order	B2	Son patron le lui a refusé.		leur	le_first		Her boss refused her that.
 order	B2	Je ne la leur aurais pas confiée.		lui	le_first		I wouldn't have entrusted it to them.
@@ -1249,22 +1249,22 @@ order	B2	Tu aurais dû lui en parler.		y	en_last		You should have talked to him 
 order	B2	Je m'en suis souvenu trop tard.		y	en_last		I remembered it too late.
 order	B2	Il ne devrait pas y en avoir.		les	y_en		There shouldn't be any.
 order	B2	Il risque d'y en avoir moins.		les	y_en		There may be fewer of them.
-order	B2	Elle ne s'y serait jamais opposée.		en	y_last		She would never have been against it.
-order	B2	Je ne m'y suis pas encore habitué.		en	y_last		I haven't got used to it yet.
-order	B2	Rappelez-le-leur avant la réunion.		lui	two_command		Remind them of it before the meeting.
-order	B2	Épargnez-les-nous, je vous prie.		leur	two_command_moi	épargnez-nous-les	Spare us those, please.
-order	B2	Souviens-t'en la prochaine fois.		toi	toi_en		Remember it next time.
-order	B2	Allez-vous-en avant la nuit.		y	command_en		Leave before nightfall.
+order	B2	Elle ne s'y serait jamais opposée.	Jamais elle ne s'y serait opposée.	en	y_last		She would never have been against it.
+order	B2	Je ne m'y suis pas encore habitué.	Je ne m'y suis pas habitué encore.	en	y_last		I haven't got used to it yet.
+order	B2	Rappelez-le-leur avant la réunion.	Avant la réunion, rappelez-le-leur.	lui	two_command		Remind them of it before the meeting.
+order	B2	Rendez-les-nous avant la fin du mois.	Avant la fin du mois, rendez-les-nous.	leur	two_command_moi	rendez-nous-les	Give them back to us before the end of the month.
+order	B2	Souviens-t'en la prochaine fois.	La prochaine fois, souviens-t'en.	toi	toi_en		Remember it next time.
+order	B2	Allez-vous-en avant la nuit.	Avant la nuit, allez-vous-en.	y	command_en		Leave before nightfall.
 order	B2	Ne vous en faites pas pour lui.		y	two_not_command		Don't worry about him.
-order	B2	Ne le leur répétez surtout pas.		lui	two_not_command		Whatever you do, don't repeat it to them.
+order	B2	Ne le leur répétez surtout pas.	Surtout, ne le leur répétez pas.	lui	two_not_command		Whatever you do, don't repeat it to them.
 order	B2	Ne t'y fie pas trop.		toi	two_not_command		Don't rely on it too much.
 order	C1	Je ne saurais vous le garantir.		leur	me_first		I couldn't guarantee it to you.
 order	C1	Encore faudrait-il le lui permettre.		leur	le_first		But he would have to be allowed to.
-order	C1	Nul ne le leur a jamais contesté.		lui	le_first		No one has ever disputed it with them.
+order	C1	Nul ne le leur a jamais contesté.	Jamais nul ne le leur a contesté.	lui	le_first		No one has ever disputed it with them.
 order	C1	Il ne m'en a point tenu rigueur.		y	en_last		He didn't hold it against me.
 order	C1	Libre à vous de le leur rappeler.		lui	le_first		You are free to remind them of it.
 order	C1	Il ne saurait y en avoir deux.		les	y_en		There cannot be two of them.
-order	C1	Je m'y serais volontiers opposé.		en	y_last		I would gladly have opposed it.
+order	C1	Je m'y serais volontiers opposé.	Je m'y serais opposé volontiers.	en	y_last		I would gladly have opposed it.
 order	C1	Gardez-vous-en à tout prix.		y	command_en		Beware of it at all costs.
 order	C1	Ne vous y méprenez pas.		en	two_not_command		Make no mistake about it.
 
@@ -1305,8 +1305,8 @@ lequel	B1	Le sac dans ___ j'ai mis les clés a disparu.	lequel		thing_m	sac; dan
 lequel	B1	C'est l'outil avec ___ il répare tout.	lequel		thing_m	outil; avec	It's the tool he mends everything with.
 lequel	B1	La planche sur ___ il coupe le pain est usée.	laquelle		thing_f	planche; sur	The board he cuts the bread on is worn.
 lequel	B1	Voici la lampe sans ___ elle ne dort pas.	laquelle		thing_f	lampe; sans	Here's the lamp she can't sleep without.
-lequel	B1	L'entreprise pour ___ elle travaille est à Lille.	laquelle		thing_f	entreprise; pour	The company she works for is in Lille.
-lequel	B1	Les outils avec ___ je travaille sont vieux.	lesquels		thing_mp	outils; avec	The tools I work with are old.
+lequel	B1	La voiture dans ___ nous voyageons est vieille.	laquelle		thing_f	voiture; dans	The car we're travelling in is old.
+lequel	B1	Les trains dans ___ je voyage sont lents.	lesquels		thing_mp	trains; dans	The trains I travel on are slow.
 lequel	B1	Voici les papiers sans ___ tu ne peux pas partir.	lesquels		thing_mp	papiers; sans	Here are the papers you can't leave without.
 lequel	B1	Ce sont des idées pour ___ il s'est battu.	lesquelles		thing_fp	idées; pour	They are ideas he fought for.
 lequel	B1	Les lunettes avec ___ je lis sont dans l'entrée.	lesquelles		thing_fp	lunettes; avec	The glasses I read with are in the hall.
@@ -1335,7 +1335,7 @@ lequel	B2	Les immeubles en face ___ elle habite sont neufs.	desquels		with_de_mp
 lequel	B2	La rue au bout ___ il y a une école est calme.	de laquelle		with_de_f	rue; au bout de	The street with a school at the end is quiet.
 lequel	B2	La table autour ___ nous mangeons est ronde.	de laquelle		with_de_f	table; autour de	The table we eat around is round.
 lequel	B2	Les vacances au cours ___ il a appris à nager étaient longues.	desquelles		with_de_fp	vacances; au cours de	The holidays during which he learnt to swim were long.
-lequel	B2	Voici un détail ___ personne n'a pensé.	auquel		with_a_m	détail; penser	Here's a detail no one thought of.
+lequel	B2	C'est un danger ___ il a échappé.	auquel		with_a_m	danger; échapper	It's a danger he escaped.
 lequel	B2	Le concours ___ elle participe est difficile.	auquel		with_a_m	concours; participer	The competition she's taking part in is hard.
 lequel	B2	C'est un résultat ___ on ne s'attendait pas.	auquel		with_a_m	résultat; s'attendre	It's a result no one was expecting.
 lequel	B2	La question ___ il a répondu était simple.	à laquelle		with_a_f	question; répondre	The question he answered was simple.
@@ -1347,9 +1347,9 @@ lequel	B2	Les études ___ il fait référence sont anciennes.	auxquelles		with_a
 lequel	B2	Voici les règles ___ vous devez obéir.	auxquelles		with_a_fp	règles; obéir	Here are the rules you must obey.
 lequel	B2	L'homme ___ elle a confié ses clés est un voisin.	à qui; auquel		with_a_person	confier	The man she entrusted her keys to is a neighbour.
 lequel	B2	Les gens ___ il doit de l'argent s'impatientent.	à qui; auxquels		with_a_person	devoir	The people he owes money to are getting impatient.
-lequel	B2	Le parc à côté ___ nous vivons est immense.	duquel		with_de_m	parc; à côté de	The park we live next to is huge.
+lequel	B2	Le lac au bord ___ nous campons est profond.	duquel		with_de_m	lac; au bord de	The lake we're camping beside is deep.
 lequel	B2	Le film au milieu ___ je me suis endormi durait trois heures.	duquel		with_de_m	film; au milieu de	The film I fell asleep in the middle of was three hours long.
-lequel	B2	La table autour ___ nous étions assis était ronde.	de laquelle		with_de_f	table; autour de	The table we were sitting around was round.
+lequel	B2	C'est la colline au sommet ___ se trouve le château.	de laquelle		with_de_f	colline; au sommet de	It's the hill at the top of which the castle stands.
 lequel	B2	C'est une cause en faveur ___ elle milite.	de laquelle		with_de_f	cause; en faveur de	It's a cause she campaigns for.
 lequel	B2	Les arbres près ___ nous campions sont tombés.	desquels		with_de_mp	arbres; près de	The trees we were camping near have fallen.
 lequel	B2	Il y a des murs au-dessus ___ on voit la mer.	desquels		with_de_mp	murs; au-dessus de	There are walls over which you can see the sea.
@@ -1409,7 +1409,7 @@ ce-qui	B1	Personne ne sait ___ a causé la panne.	ce qui		subject	a causé	No on
 ce-qui	B1	Il fait seulement ___ l'amuse.	ce qui		subject	amuse	He only does what amuses him.
 ce-qui	B1	Prends ___ est sur la table.	ce qui		subject	est	Take what's on the table.
 ce-qui	B1	Dis-moi ___ tu cherches.	ce que		object	tu	Tell me what you're looking for.
-ce-qui	B1	Je ne comprends pas ___ vous dites.	ce que		object	vous	I don't understand what you're saying.
+ce-qui	B1	Il dit toujours ___ les autres pensent.	ce que		object	les autres	He always says what the others are thinking.
 ce-qui	B1	Écris ___ tu entends.	ce que		object	tu	Write down what you hear.
 ce-qui	B1	Il mange ___ je prépare.	ce que		object	je	He eats what I make.
 ce-qui	B1	Demande-lui ___ elle veut boire.	ce qu'		object_vowel	elle	Ask her what she wants to drink.
@@ -1417,10 +1417,10 @@ ce-qui	B1	Tu sais ___ ils ont décidé ?	ce qu'		object_vowel	ils	Do you know wh
 ce-qui	B1	C'est exactement ___ il fallait faire.	ce qu'		object_vowel	il	That's exactly what needed doing.
 ce-qui	B1	Dis-moi ___ tu as envie.	ce dont		verb_de	avoir envie	Tell me what you feel like.
 ce-qui	B1	Prends seulement ___ tu te sers.	ce dont		verb_de	se servir	Only take what you use.
-ce-qui	B1	Raconte-nous ___ tu te souviens.	ce dont		verb_de	se souvenir	Tell us what you remember.
+ce-qui	B1	Dis-nous seulement ___ tu es sûr.	ce dont		verb_de	être sûr	Only tell us what you're sure of.
 ce-qui	B1	C'est exactement ___ je rêvais.	ce dont		verb_de	rêver	It's exactly what I was dreaming of.
 ce-qui	B2	Explique-moi ___ il s'agit.	ce dont		verb_de	s'agir	Explain to me what it's about.
-ce-qui	B2	Il est arrivé en retard, ___ a énervé tout le monde.	ce qui		subject	a énervé	He arrived late, which annoyed everyone.
+ce-qui	B2	Le magasin a fermé, ___ a déçu tout le quartier.	ce qui		subject	a déçu	The shop closed, which disappointed the whole neighbourhood.
 ce-qui	B2	Elle a tout payé, ___ est très généreux.	ce qui		subject	est	She paid for everything, which is very generous.
 ce-qui	B2	Tout ___ brille n'est pas or.	ce qui		subject	brille	All that glitters is not gold.
 ce-qui	B2	Le juge examine ___ pourrait l'innocenter.	ce qui		subject	pourrait	The judge is examining what might clear him.
@@ -1481,11 +1481,11 @@ bon-bien	A2	C'est un ___ dictionnaire.	bon		good_m	dictionnaire	It's a good dict
 bon-bien	A2	Voilà une ___ nouvelle !	bonne		good_f	nouvelle	That's good news!
 bon-bien	A2	Tu as de ___ notes en histoire.	bonnes		good_fp	notes	You get good marks in history.
 bon-bien	A2	Il a de ___ amis à Lille.	bons		good_mp	amis	He has good friends in Lille.
-bon-bien	A2	Cette soupe est très ___.	bonne		good_f	soupe	This soup is very good.
-bon-bien	A2	Ces gâteaux sont vraiment ___.	bons		good_mp	gâteaux	These cakes are really good.
+bon-bien	A2	C'est une très ___ soupe.	bonne		good_f	soupe	It's a very good soup.
+bon-bien	A2	Elle fait de très ___ gâteaux.	bons		good_mp	gâteaux	She makes very good cakes.
 bon-bien	A2	Nous avons passé une ___ soirée.	bonne		good_f	soirée	We had a good evening.
 bon-bien	A2	Tu peux me recommander un ___ dentiste ?	bon		good_m	dentiste	Can you recommend me a good dentist?
-bon-bien	A2	Les fraises sont ___ cette année.	bonnes		good_fp	fraises	The strawberries are good this year.
+bon-bien	A2	Ces pommes sont ___ à manger.	bonnes		good_fp	pommes	These apples are good to eat.
 bon-bien	A2	Mon frère nage ___.	bien		well	nager	My brother swims well.
 bon-bien	A2	Tu as ___ dormi ?	bien		well	dormir	Did you sleep well?
 bon-bien	A2	Je ne vois pas ___ le tableau.	bien		well	voir	I can't see the board well.
@@ -1495,11 +1495,11 @@ bon-bien	A2	Ils ont ___ joué samedi.	bien		well	jouer	They played well on Satur
 bon-bien	A2	Cette veste te va ___.	bien		well	aller	That jacket suits you.
 bon-bien	A2	On mange ___ chez ta mère.	bien		well	manger	You eat well at your mother's.
 bon-bien	A2	Ferme ___ la porte, s'il te plaît.	bien		well	fermer	Close the door properly, please.
-bon-bien	A2	Ce pain est ___ que l'autre.	meilleur		best_m	pain	This bread is better than the other one.
-bon-bien	A2	La pizza est ___ ici.	meilleure		best_f	pizza	The pizza is better here.
+bon-bien	A2	Paul est ___ que moi en maths.	meilleur		best_m	Paul	Paul is better than me at maths.
+bon-bien	A2	Ils font une ___ pizza ici.	meilleure		best_f	pizza	They make a better pizza here.
 bon-bien	A2	Marie est ma ___ amie.	meilleure		best_f	amie	Marie is my best friend.
-bon-bien	A2	Les tomates sont ___ en été.	meilleures		best_fp	tomates	Tomatoes are better in summer.
-bon-bien	A2	Ses films récents sont ___.	meilleurs		best_mp	films	His recent films are better.
+bon-bien	A2	On trouve de ___ tomates en été.	meilleures		best_fp	tomates	You can find better tomatoes in summer.
+bon-bien	A2	Il a fait de ___ films avant.	meilleurs		best_mp	films	He made better films before.
 bon-bien	A2	C'est le ___ café du quartier.	meilleur		best_m	café	It's the best café in the area.
 bon-bien	A2	Elle chante ___ que moi.	mieux		better	chanter	She sings better than me.
 bon-bien	A2	Je vais ___ aujourd'hui.	mieux		better	aller	I'm better today.
@@ -1523,7 +1523,7 @@ bon-bien	B1	Tu t'entends ___ avec tes voisins ?	bien		well	s'entendre	Do you get
 bon-bien	B1	Leur nouvelle maison est ___ située.	bien		well	situer	Their new house is well located.
 bon-bien	B1	C'est la ___ solution pour tout le monde.	meilleure		best_f	solution	It's the best solution for everyone.
 bon-bien	B1	Les ___ moments sont souvent les plus simples.	meilleurs		best_mp	moments	The best moments are often the simplest.
-bon-bien	B1	Ses résultats sont ___ qu'en janvier.	meilleurs		best_mp	résultats	Her results are better than in January.
+bon-bien	B1	Elle a obtenu de ___ résultats qu'en janvier.	meilleurs		best_mp	résultats	She got better results than in January.
 bon-bien	B1	Quelles sont tes ___ recettes ?	meilleures		best_fp	recettes	What are your best recipes?
 bon-bien	B1	Je n'ai jamais lu de ___ roman.	meilleur		best_m	roman	I've never read a better novel.
 bon-bien	B1	Je comprends ___ quand tu parles lentement.	mieux		better	comprendre	I understand better when you speak slowly.
@@ -1549,9 +1549,9 @@ bon-bien	B2	Le rapport est ___ documenté.	bien		well	documenter	The report is w
 bon-bien	B2	Voilà un argument ___ trouvé.	bien		well	trouver	That's a clever argument.
 bon-bien	B2	Elle a obtenu de ___ conditions que nous.	meilleures		best_fp	conditions	She got better terms than we did.
 bon-bien	B2	La ___ façon d'apprendre est de pratiquer.	meilleure		best_f	façon	The best way to learn is to practise.
-bon-bien	B2	Rien de ___ qu'un bain chaud après une journée de ski.	meilleur		best_m	rien	There's nothing better than a hot bath after a day's skiing.
-bon-bien	B2	Que le ___ gagne !	meilleur		best_m	celui	May the best man win!
-bon-bien	B2	Avec du citron, le poisson sent ___.	meilleur		set	sentir meilleur	With lemon, fish smells better.
+bon-bien	B2	Il n'y a pas de ___ remède que le repos.	meilleur		best_m	remède	There's no better remedy than rest.
+bon-bien	B2	Que le ___ gagne !	meilleur		set	que le meilleur gagne	May the best man win!
+bon-bien	B2	Ils se sont mariés pour le ___ et pour le pire.	meilleur		set	pour le meilleur et pour le pire	They got married for better or for worse.
 bon-bien	B2	Il travaille ___ sous pression.	mieux		better	travailler	He works better under pressure.
 bon-bien	B2	C'est le candidat le ___ préparé.	mieux		better	préparer	He's the best-prepared candidate.
 bon-bien	B2	Son français va de ___ en mieux.	mieux		set	de mieux en mieux	Her French is getting better and better.
@@ -1568,7 +1568,7 @@ bon-bien	C1	La loi a été ___ accueillie par les syndicats.	bien		well	accueill
 bon-bien	C1	On aurait pu espérer un ___ accueil.	meilleur		best_m	accueil	A better reception might have been hoped for.
 bon-bien	C1	Les ___ intentions ne suffisent pas toujours.	meilleures		best_fp	intentions	The best intentions aren't always enough.
 bon-bien	C1	C'est l'un des ___ spécialistes de la question.	meilleurs		best_mp	spécialistes	He's one of the best specialists on the subject.
-bon-bien	C1	Cette solution est de loin la ___.	meilleure		best_f	solution	This solution is by far the best.
+bon-bien	C1	C'est de loin la ___ traduction du roman.	meilleure		best_f	traduction	It's by far the best translation of the novel.
 bon-bien	C1	L'intérêt général est ___ défendu à l'échelle locale.	mieux		better	défendre	The public interest is better defended at local level.
 bon-bien	C1	C'est elle qui résume le ___ la situation.	mieux		better	résumer	She's the one who sums up the situation best.
 bon-bien	C1	Les deux parties s'entendent on ne peut ___.	mieux		set	on ne peut mieux	The two sides get on as well as can be.
@@ -1611,6 +1611,9 @@ tout	A2	Le magasin est ouvert ___ l'année.	toute		whole_f	année	The shop is op
 tout	A2	Il a neigé sur ___ le pays.	tout		whole_m	pays	It snowed over the whole country.
 tout	A2	Elle a perdu ___ ses clés.	toutes		every_f	clés	She has lost all her keys.
 tout	A2	J'ai fini ___ mes devoirs.	tous		every_m	devoirs	I've finished all my homework.
+tout	A2	Elle dit bonjour à ___ le monde.	tout		set	tout le monde	She says hello to everyone.
+tout	A2	Mon chien dort ___ le temps.	tout		set	tout le temps	My dog sleeps all the time.
+tout	A2	Je ne suis pas du ___ fatigué.	tout		set	pas du tout	I'm not tired at all.
 tout	B1	Il a dépensé ___ son argent.	tout		whole_m	argent	He has spent all his money.
 tout	B1	Elle m'a raconté ___ l'histoire.	toute		whole_f	histoire	She told me the whole story.
 tout	B1	J'ai cherché mes lunettes dans ___ la maison.	toute		whole_f	maison	I looked for my glasses all over the house.
@@ -1623,7 +1626,7 @@ tout	B1	J'ai invité mes voisins, et ils sont ___ venus.	tous		all_m	voisins	I i
 tout	B1	Ses chansons, je les connais ___.	toutes		all_f	chansons	I know all of her songs.
 tout	B1	Vous êtes ___ d'accord, messieurs ?	tous		all_m	messieurs	Do you all agree, gentlemen?
 tout	B1	Elles ont ___ réussi leur examen.	toutes		all_f	elles	They all passed their exam.
-tout	B1	Merci à ___ pour votre aide.	tous		all_m	vous	Thank you all for your help.
+tout	B1	Mes amis, merci à ___ !	tous		all_m	amis	My friends, thank you all!
 tout	B1	Il pense ___ savoir.	tout		thing		He thinks he knows everything.
 tout	B1	On ne peut pas ___ avoir.	tout		thing		You can't have everything.
 tout	B1	Elle a ___ oublié.	tout		thing		She has forgotten everything.
@@ -1668,7 +1671,7 @@ tout	C1	Passé ce délai, ___ dossier incomplet sera rejeté.	tout		any_m	dossie
 tout	C1	Le succès a dépassé ___ nos espérances.	toutes		every_f	espérances	The success exceeded all our hopes.
 tout	C1	Les héritiers ont ___ renoncé à leurs droits.	tous		all_m	héritiers	The heirs all gave up their rights.
 tout	C1	Ces hypothèses ont ___ été écartées.	toutes		all_f	hypothèses	These hypotheses have all been ruled out.
-tout	C1	Elle en est ___ honteuse.	toute		very_f	honteuse	She's quite ashamed of it.
+tout	C1	Elle en est ___ honteuse.	toute		very_h	honteuse	She's quite ashamed of it.
 tout	C1	La ville ___ entière s'est mobilisée.	tout		very_vowel	entière	The whole town rallied round.
 tout	C1	Elle est restée ___ émue par cet accueil.	tout		very_vowel	émue	She was still quite moved by this welcome.
 tout	C1	Il s'agit d'une ___ autre question.	tout		very_vowel	autre	That's an entirely different question.
@@ -1720,19 +1723,19 @@ dans-en	A2	Il a écrit la lettre ___ français.	en		language	français	He wrote 
 dans-en	A2	C'est une table ___ bois.	en		made_of	bois	It's a wooden table.
 dans-en	B1	Le résultat sera connu ___ quelques jours.	dans		later	quelques jours	The result will be known in a few days.
 dans-en	B1	On se retrouve ___ un quart d'heure ?	dans		later	un quart d'heure	Shall we meet in a quarter of an hour?
-dans-en	B1	Elle finira ses études ___ un an.	dans		later	un an	She'll finish her studies in a year.
+dans-en	B1	Elle passera son examen ___ un an.	dans		later	un an	She'll take her exam a year from now.
 dans-en	B1	Ils ont construit la maison ___ six mois.	en		takes	six mois	They built the house in six months.
 dans-en	B1	Elle a appris le russe ___ deux ans.	en		takes	deux ans	She learnt Russian in two years.
-dans-en	B1	Tu peux le faire ___ cinq minutes.	en		takes	cinq minutes	You can do it in five minutes.
+dans-en	B1	Ce n'est pas long, tu peux le faire ___ cinq minutes.	en		takes	cinq minutes	It doesn't take long, you can do it in five minutes.
 dans-en	B1	Nous sommes mariés ___ dix ans.	depuis		since	dix ans	We've been married for ten years.
 dans-en	B1	Je ne l'ai pas vue ___ Noël.	depuis		since	Noël	I haven't seen her since Christmas.
 dans-en	B1	Il apprend le piano ___ l'âge de six ans.	depuis		since	l'âge de six ans	He has been learning the piano since he was six.
 dans-en	B1	Elle a vécu au Japon ___ cinq ans.	pendant		over	cinq ans	She lived in Japan for five years.
 dans-en	B1	Il a parlé ___ toute la réunion.	pendant		over	toute la réunion	He talked throughout the meeting.
 dans-en	B1	Ne me dérange pas ___ le film.	pendant		over	le film	Don't disturb me during the film.
-dans-en	B1	Nous partons ___ quinze jours.	pour		planned	quinze jours	We're going away for two weeks.
-dans-en	B1	Elle vient à Paris ___ trois mois.	pour		planned	trois mois	She's coming to Paris for three months.
-dans-en	B1	Je suis là ___ une semaine encore.	pour		planned	une semaine	I'm here for another week.
+dans-en	B1	Nous partons ___ quinze jours.	pour ; pendant		planned_too	quinze jours	We're going away for two weeks.
+dans-en	B1	Elle vient à Paris ___ trois mois.	pour ; pendant		planned_too	trois mois	She's coming to Paris for three months.
+dans-en	B1	Je suis là ___ une semaine encore.	pour ; pendant		planned_too	une semaine	I'm here for another week.
 dans-en	B1	Il a commencé ___ septembre dernier.	en		month	septembre	He started last September.
 dans-en	B1	Cette chanson était célèbre ___ les années 80.	dans		decade	les années 80	This song was famous in the eighties.
 dans-en	B1	Nous passons Noël ___ Provence.	en		region	Provence	We spend Christmas in Provence.
@@ -1743,7 +1746,7 @@ dans-en	B1	Il y a des loups ___ le Jura.	dans		part	le Jura	There are wolves in 
 dans-en	B1	Je suis monté ___ un taxi.	dans		inside	un taxi	I got into a taxi.
 dans-en	B1	Elle est entrée ___ la banque.	dans		inside	la banque	She went into the bank.
 dans-en	B1	J'ai lu ça ___ le journal.	dans		inside	le journal	I read that in the paper.
-dans-en	B1	Je l'ai rencontré ___ la rue.	dans		inside	la rue	I met him in the street.
+dans-en	B1	Je l'ai rencontré ___ la rue.	dans ; sur		inside	la rue	I met him in the street.
 dans-en	B1	Ma voiture est ___ panne.	en		bare	panne	My car has broken down.
 dans-en	B1	Pourquoi es-tu ___ colère ?	en		bare	colère	Why are you angry?
 dans-en	B1	Nous sommes arrivés ___ avance.	en		bare	avance	We arrived early.

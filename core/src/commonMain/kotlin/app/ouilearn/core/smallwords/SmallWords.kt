@@ -137,6 +137,7 @@ data class WordSentence(
     val point: String? = null,
     val about: List<String> = emptyList(),
     val answer: String? = null,
+    /** Right too: other words for the gap, or other orders of the sentence. */
     val also: List<String> = emptyList(),
     val choices: List<String> = emptyList(),
     val extra: String? = null,
@@ -235,14 +236,14 @@ class SmallWords(private val file: SmallWordsFile, private val places: List<Plac
         file.questions.mapNotNull(::question).groupBy { it.group }
 
     /** The letters with an accent that an answer can have, for the keys that type them. */
-    val accents: List<String> = (file.questions.flatMap { listOfNotNull(it.answer) + it.also } + PlaceWord.entries.map { it.text })
+    val accents: List<String> = (file.questions.filter { it.answer != null }.flatMap { listOfNotNull(it.answer) + it.also } + PlaceWord.entries.map { it.text })
         .flatMap { word -> word.filter { it.isLetter() && it > 'z' }.map(Char::toString) }.distinct().sorted()
 
     private fun question(row: WordSentence): SmallWordQuestion? {
         val group = WordGroup.of(row.group) ?: return null
         if (group == WordGroup.Order) {
             // « Ne me le donne pas » has no hyphen, which is half of what there is to know. So one is offered.
-            return SmallWordQuestion.ToOrder(row, Exercise(ExerciseType.Build, en = row.en, answer = row.fr, extra = listOfNotNull(row.extra, "-".takeIf { "not_command" in row.reason }), apart = true))
+            return SmallWordQuestion.ToOrder(row, Exercise(ExerciseType.Build, en = row.en, answer = row.fr, accept = row.also, extra = listOfNotNull(row.extra, "-".takeIf { "not_command" in row.reason }), apart = true))
         }
         return SmallWordQuestion.OfSentence(group, row, row.answer ?: return null)
     }

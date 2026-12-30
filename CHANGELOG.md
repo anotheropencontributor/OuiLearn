@@ -11,7 +11,7 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - New cards come in a recommended order. A level starts with about 150 words and expressions picked one by one, and from beginner to upper-intermediate (A1–B2), the rest goes from the most useful to what can wait. The order used to go by how common a word is in films and books, so words from crime films came early and some everyday ones late.
 - The order starts with your next new card, also if you've used the app for a while. Shuffled cards stay shuffled. The former order is still there, as **Most common words first**, under **Settings > New card order**.
 - Expressions and idioms now come evenly among a level's words, about one new card in four. At the start of A1, every other card is a phrase, a number, or a small word, so « oui », « deux », and « je voudrais » come early. If you had set your own number of expressions, it stays.
-- About 300 words from beginner to upper-intermediate (A1–B2) changed level. Everyday ones, such as « obligatoire » and « grignoter », come earlier, and classroom words, such as « conjugaison » and « consigne », come when a French course uses them. Words you've started keep their progress.
+- About 600 words changed level, most of them to an easier one. Everyday ones, such as « obligatoire » and « grignoter », come earlier, and classroom words, such as « conjugaison » and « consigne », come when a French course uses them. Words you've started keep their progress.
 - « Salut » and other words with a common partner, such as « bonjour » and « au revoir », come within days. They could wait for weeks.
 - Words you asked for or put in a list come before easier words, so a class list is learned sooner.
 

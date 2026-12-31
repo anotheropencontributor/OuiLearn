@@ -174,7 +174,7 @@ internal class OpenStep(number: Int?, key: String?, picking: Boolean = false, ca
 
 @Composable
 internal fun rememberOpenStep(number: Int?, key: String?): OpenStep =
-    rememberSaveable(saver = listSaver({ listOf(it.number, it.key, it.picking, it.called, it.asks, it.adding) }, { OpenStep(it[0] as Int?, it[1] as String?, it[2] as Boolean, it[3] as String?, it[4] as String?, it[5] as Boolean) })) { OpenStep(number, key) }
+    rememberSaveable(saver = listSaver({ listOf(it.number, it.key, it.picking, it.called, it.asks, it.adding) }, { OpenStep(it[0] as Int?, it[1] as String?, it[2] as Boolean, it[3] as String?, it[4] as String?, it.getOrNull(5) == true) })) { OpenStep(number, key) }
 
 /** The step that is open [at] the routine, or in a [week] that is kept: what it asks for, how much of it, and what counts. [onOpen] opens its lesson or text. */
 @Composable

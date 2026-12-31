@@ -619,6 +619,44 @@ class TodayTest {
         }
     }
 
+    /** A tall phone with few tiles has a lesson under them. It never makes the page scroll, and goes when a tile needs its room. */
+    @Test
+    fun aPhoneWithRoomLeftSuggestsALesson() = withApp({
+        it.copy(startLevel = Level.A1, todayTiles = listOf("ShortText", "Gender"), routine = Routine(items = listOf(RoutineItem(RoutineKind.Conjugation, 10))))
+    }) { app ->
+        val lesson = "Say hello and goodbye"
+        fun DesktopComposeUiTest.box(text: String) = onAllNodes(hasText(text) and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot
+        for ((width, height, room) in listOf(Triple(360, 724, true), Triple(412, 851, true), Triple(360, 600, false))) runDesktopComposeUiTest(width = width, height = height) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("Le or la?")
+            waitForIdle()
+            assertEquals(room, shows(lesson), "$width by $height")
+            if (!room) return@runDesktopComposeUiTest
+            assertEquals(0f, scrollRoom(), "$width by $height")
+            val row = box(lesson)
+            assertTrue(row.top - box("Le or la?").bottom in 9f..11f && row.height >= 60f, "$row")
+            val tabs = onAllNodes(hasContentDescription("Browse") or hasText("Browse")).fetchSemanticsNodes().minOf { it.boundsInRoot.top }
+            assertTrue(tabs - row.bottom >= 12f, "$row is close to the tabs")
+
+            // The heading stands midway between the card above it and the tiles. What the card has under its button counts here too.
+            val heading = onAllNodes(hasText("When you have a minute")).onFirst().fetchSemanticsNode().boundsInRoot
+            val above = heading.top - onAllNodes(named("Start")).onFirst().fetchSemanticsNode().boundsInRoot.bottom
+            assertTrue(above < 28f, "$above over the heading")
+        }
+        runDesktopComposeUiTest(width = 360, height = 724) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor(lesson)
+            val before = tiles(app)
+            runBlocking { app.container.settings.update { it.copy(todayTiles = before + listOf("Topics", "Conjugation")) } }
+            waitUntil(timeoutMillis = 30_000) { shows("Topics") && !shows(lesson) }
+            assertEquals(0f, scrollRoom(), "with four tiles")
+            runBlocking { app.container.settings.update { it.copy(todayTiles = before) } }
+            waitFor(lesson)
+            click(lesson)
+            waitUntil(timeoutMillis = 30_000) { !shows("Le or la?") }
+        }
+    }
+
     @Test
     fun theFirstDaysFitAWideWindow() = withApp({ it }) { app ->
         for ((width, height) in listOf(1280 to 720, 1280 to 800, 800 to 1232)) {

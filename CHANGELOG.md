@@ -56,6 +56,8 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - On a computer, Ctrl + makes the text larger on a Swiss keyboard too, and Ctrl Z takes back the last rating while you type your answers.
 - A word pasted with its accents apart from their letters, as some files and websites have it, is now found as you see it in the search. « À côté » used to find **avoir**.
 - In the study calendar, a screen reader says only the date of a day to come, and **Higher contrast** makes these days easier to see.
+- On a phone with room left under the tiles, **Today** now shows one more thing to do, such as the next lesson for your level. It leaves when you add tiles that need the room.
+- The headings on **Today**, on the first page of each exercise, and over your own texts in **Reading** no longer have more space above them than below.
 - French words in the notes on cards now stand in quotation marks, so you can tap them. Some words of France and Québec that mean the same are linked in both directions.
 - Fixed some inaccuracies in the cards, lessons, trainers, and reading texts, and some uneven wording in the app.
 

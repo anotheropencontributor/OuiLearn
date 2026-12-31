@@ -565,7 +565,7 @@ private fun steps(text: ReadingText, position: ReadingPosition): Pair<Int, Int> 
 @Composable
 private fun OwnHeader(none: Boolean, onAdd: (() -> Unit)?, modifier: Modifier) {
     Column(modifier.fillMaxWidth().padding(top = Spacing.s)) {
-        // The button is taller than the heading. What that adds under the row is taken off, so the texts stand as close as in the other groups.
+        // The button is taller than the heading. What that adds over and under the row is taken off, so the heading stands as in the other groups.
         val extra = with(LocalDensity.current) { if (onAdd == null) 0.dp else ((48.dp - MaterialTheme.typography.titleMedium.lineHeight.toDp()) / 2).coerceAtLeast(0.dp) }
         EndOrUnder(
             end = {
@@ -578,7 +578,9 @@ private fun OwnHeader(none: Boolean, onAdd: (() -> Unit)?, modifier: Modifier) {
             },
             modifier = Modifier.fillMaxWidth().layout { measurable, constraints ->
                 val row = measurable.measure(constraints)
-                layout(row.width, (row.height - extra.roundToPx()).coerceAtLeast(0)) { row.place(0, 0) }
+                // Under the heading, the button adds nothing over it.
+                val over = if (row.height > 48.dp.roundToPx()) 0 else extra.roundToPx()
+                layout(row.width, (row.height - over - extra.roundToPx()).coerceAtLeast(0)) { row.place(0, -over) }
             },
             under = 0.dp,
             reach = Spacing.s,

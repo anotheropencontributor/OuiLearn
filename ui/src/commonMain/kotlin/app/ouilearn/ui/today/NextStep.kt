@@ -84,6 +84,7 @@ import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.smallwords.WordChoice
 import app.ouilearn.core.text.VerbTense
+import app.ouilearn.core.today.TodayTile
 import app.ouilearn.core.whichtense.TenseGroup
 import app.ouilearn.data.ActivityKind
 import app.ouilearn.data.AfterBreak
@@ -242,6 +243,18 @@ data class Drill(val kind: RoutineKind, val tenses: Set<VerbTense> = emptySet(),
             else -> LastActivity(ActivityKind.Phrases, PhraseKind.entries.first { it.routineKind == kind }.name)
         }
 
+    val tile: TodayTile?
+        get() = when (kind) {
+            RoutineKind.Conjugation -> TodayTile.Conjugation
+            RoutineKind.LeOuLa -> TodayTile.Gender
+            RoutineKind.SmallWords -> TodayTile.SmallWords
+            RoutineKind.WhichTense -> TodayTile.WhichTense
+            RoutineKind.Expressions -> TodayTile.Expressions
+            RoutineKind.Constructions -> TodayTile.Constructions
+            RoutineKind.LinkingWords -> TodayTile.LinkingWords
+            else -> null
+        }
+
     val route: Any
         get() = when (kind) {
             RoutineKind.Conjugation -> ConjugationRoute(Practice.tenseKey(tenses).ifEmpty { null })
@@ -269,9 +282,24 @@ data class DayPlan(val left: List<ItemStatus> = emptyList(), val done: Set<Routi
 /**
  * What Today suggests: the [next] step, something to [resume] beside it on a wide window, and what
  * **Something else** offers instead of the next step. Beside the next step, a step of the routine for any lesson
- * or text, or for Le or la, leads to the one in [fitting], by its kind, so that both open the same thing.
+ * or text, or for Le or la, leads to the one in [fitting], by its kind, so that both open the same thing. [more] is
+ * all there is to suggest, the best first, for [toFill].
  */
-data class TodaySteps(val next: Step?, val resume: Step?, val others: List<Step>, val fitting: Map<RoutineKind, Step> = emptyMap())
+data class TodaySteps(val next: Step?, val resume: Step?, val others: List<Step>, val fitting: Map<RoutineKind, Step> = emptyMap(), val more: List<Step> = emptyList())
+
+/**
+ * What a phone with room left suggests under its [tiles]: a lesson before a text, and a text before practice, but nothing
+ * of a kind the page has already. That is what [beside] is, the step in **Next for you** if that shows, what the routine
+ * [asks] for today, done or not, and what the tiles open, with [text] on the one for a short text.
+ */
+internal fun TodaySteps.toFill(beside: Step?, tiles: List<TodayTile>, asks: Set<RoutineKind>, text: ReadingText?): Step? = more.firstOrNull { step ->
+    when (step) {
+        is Step.ToLesson -> beside !is Step.ToLesson && asks.none(LESSON_STEPS::contains)
+        is Step.ToText -> beside !is Step.ToText && asks.none(TEXT_STEPS::contains) && if (step.leftOpen) step.text.id != text?.id else TodayTile.ShortText !in tiles
+        is Step.ToDrill -> step.key != beside?.key && step.drill.kind !in asks && step.drill.tile !in tiles
+        else -> false
+    }
+}
 
 /** What a step of the routine opens, if it is one of the exercises under **Practice** in Learn. */
 internal fun practiceStep(status: ItemStatus): Step? {
@@ -398,7 +426,8 @@ fun todaySteps(ui: StepsUi, wide: Boolean, back: BackFromBreak? = null, plan: Da
         }
         (named.takeIf { same } ?: planned(status))?.let { status.item.kind to it }
     }
-    return TodaySteps(named, resume, others, anyOne.toMap())
+    val more = unfinished + listOfNotNull(nextLesson?.let { Step.ToLesson(it) }, text().takeUnless { NextStep.beginning(level, done) }) + undone.map { Step.ToDrill(it) }
+    return TodaySteps(named, resume, others, anyOne.toMap(), more)
 }
 
 /**
@@ -851,6 +880,33 @@ internal fun ResumePanel(step: Step, ui: StepsUi, onOpen: (Any) -> Unit, modifie
     val text = stepText(step, ui)
     val quote = (step as? Step.ToText)?.let { placeIn(it.text, it.at) }
     TextPanel(text.icon, text.title, metaAlone(step, text), quote, { step.route?.let(onOpen) }, modifier)
+}
+
+/** [step] on one line that opens it, as high as the routine's when that is on one. */
+@Composable
+internal fun StepRow(step: Step, ui: StepsUi, onOpen: (Any) -> Unit, modifier: Modifier = Modifier) {
+    val text = stepText(step, ui, short = true)
+    Panel({ step.route?.let(onOpen) }, modifier.fillMaxWidth()) {
+        Row(
+            Modifier.roomyHeight(StepRowHeight.least, StepRowHeight.usual, StepRowHeight.most).padding(horizontal = Spacing.l, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(Spacing.m),
+        ) {
+            CardIcon(text.icon)
+            Column(Modifier.weight(1f)) {
+                Text(text.title, style = MaterialTheme.typography.titleSmall, maxLines = if (largeText()) 4 else 2, overflow = TextOverflow.Ellipsis)
+                Text(metaAlone(step, text), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Chevron()
+        }
+    }
+}
+
+/** How high a [StepRow] is, depending on the room the page has. */
+internal object StepRowHeight {
+    val least = 60.dp
+    val usual = 68.dp
+    val most = 76.dp
 }
 
 /** One very short text, for a first visit with a minute to spare: a line of it, or its first [lines] where there is room for more. */

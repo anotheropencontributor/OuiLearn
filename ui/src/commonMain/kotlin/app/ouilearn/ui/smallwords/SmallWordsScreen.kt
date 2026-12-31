@@ -222,7 +222,7 @@ fun SmallWordsScreen(onBack: () -> Unit, onPractise: (words: String?, endless: B
                     val order = remember(s.startLevel) { WordGroup.order(s.startLevel) }
                     val shown = if (wide || allGroups) order else order.take(ON_A_PHONE)
                     val all = if (allGroups) stringResource(Res.string.conj_fewer_tenses) else stringResource(Res.string.conj_all_tenses, order.size)
-                    TrainerHeading(stringResource(Res.string.words_or_one), all.takeUnless { wide }, top = Spacing.m) { allGroups = !allGroups }
+                    TrainerHeading(stringResource(Res.string.words_or_one), all.takeUnless { wide }) { allGroups = !allGroups }
                     ExampleTileGrid(
                         shown.map { group ->
                             val (french, english) = group.example

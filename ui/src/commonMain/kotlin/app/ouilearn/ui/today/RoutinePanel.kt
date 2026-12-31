@@ -656,7 +656,7 @@ private fun progressText(state: RoutineState.StepsLeft): String =
 
 /** As wide as [StepMark], so the words of the card and of its steps line up. */
 @Composable
-private fun CardIcon(icon: ImageVector) {
+internal fun CardIcon(icon: ImageVector) {
     Box(Modifier.size(26.dp), contentAlignment = Alignment.Center) {
         Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(24.dp))
     }

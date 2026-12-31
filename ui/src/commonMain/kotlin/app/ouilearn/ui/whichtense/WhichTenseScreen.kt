@@ -213,13 +213,13 @@ fun WhichTenseScreen(open: String?, onBack: () -> Unit, onPractise: (groups: Str
                     val start = { group: TenseGroup -> onPractise(group.id, practice.endless) }
                     if (wide) {
                         BY_KIND.forEach { (kind, groups) ->
-                            TrainerHeading(stringResource(kind.title), top = Spacing.m)
+                            TrainerHeading(stringResource(kind.title))
                             Groups(groups, if (layout == TrainerLayout.Large) kind.across else 2, about = { explained = it }, onStart = start)
                         }
                     } else {
                         val order = remember(s.startLevel) { TenseGroup.order(s.startLevel) }
                         val all = if (allGroups) stringResource(Res.string.conj_fewer_tenses) else stringResource(Res.string.conj_all_tenses, order.size)
-                        TrainerHeading(stringResource(Res.string.words_or_one), all, top = Spacing.m) { allGroups = !allGroups }
+                        TrainerHeading(stringResource(Res.string.words_or_one), all) { allGroups = !allGroups }
                         Groups(if (allGroups) order else order.take(ON_A_PHONE), 2, about = null, onStart = start)
                     }
                     Spacer(Modifier.height(Spacing.m))

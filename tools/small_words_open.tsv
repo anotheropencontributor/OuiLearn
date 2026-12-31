@@ -14,7 +14,7 @@ du-de	Vous voulez ___ thé ?	le, un
 du-de	On achète ___ poisson au marché.	le, un
 du-de	Tu prends ___ sucre dans ton café ?	le, un
 du-de	Je voudrais ___ salade, s'il vous plaît.	la, une
-du-de	Il met ___ confiture sur son pain.	la
+du-de	Il met ___ confiture sur son pain.	la, une
 du-de	Nous mangeons souvent ___ soupe le soir.	la, une
 du-de	Il y a ___ neige dans les montagnes.	la
 du-de	Elle écoute ___ musique dans le train.	la, une
@@ -29,12 +29,12 @@ du-de	Elle a ___ amis au Canada.	les
 du-de	Je cherche ___ chaussures noires.	les
 du-de	Nous n'avons pas ___ lait.	le
 du-de	Il ne mange pas ___ fromage.	le
-du-de	Il n'y a plus ___ pain.	le
-du-de	Elle ne boit jamais ___ café.	le
+du-de	Il n'y a plus ___ pain.	le, un
+du-de	Elle ne boit jamais ___ café.	le, un
 du-de	Ils n'ont pas ___ enfants.	les
 du-de	Il n'y a pas ___ ascenseur ici.	l', un
 du-de	Je prends ___ café le matin.	le, un
-du-de	Il mange ___ riz à midi.	le
+du-de	Il mange ___ riz à midi.	le, un
 du-de	Tu veux ___ gâteau ?	le, un
 du-de	Elle met ___ beurre sur le pain.	le
 du-de	Nous achetons ___ viande au marché.	la
@@ -53,7 +53,7 @@ du-de	Elle fait ___ sport le samedi.	le, un
 du-de	Il y a ___ vent ce soir.	le, un
 du-de	Il me faut ___ aide.	l', une
 du-de	Je n'ai plus ___ idées.	les
-du-de	Il ne reste pas ___ place dans la voiture.	la
+du-de	Il ne reste pas ___ place dans la voiture.	la, une
 du-de	Il y a ___ soleil aujourd'hui.	le, un
 du-de	Il y a souvent ___ bruit dans cette rue.	le, un
 du-de	Elle a trouvé ___ travail à Lyon.	le, un
@@ -193,6 +193,8 @@ tout	Le café est offert à ___ client du restaurant.	chaque
 tout	Avant ___ décision, il faut consulter l'équipe.	chaque
 tout	Passé ce délai, ___ dossier incomplet sera rejeté.	chaque
 tout	Le tribunal peut intervenir à ___ moment.	chaque
+tout	Vous pouvez appeler à ___ heure.	chaque
+tout	Il a refusé ___ aide extérieure.	chaque
 
 dans-en	Ils ont construit la maison ___ six mois.	sur
 dans-en	Cette chanson était célèbre ___ les années 80.	pendant
@@ -203,3 +205,12 @@ dans-en	Il a agi ___ l'intérêt de tous.	pour
 dans-en	Le dossier a été traité ___ mon absence.	pendant
 dans-en	Le contrat est reconduit ___ trois ans.	sur
 dans-en	Cet usage s'est répandu ___ les années d'après-guerre.	pendant
+
+a-de	Je t'invite ___ dîner ce soir.	pour
+a-de	Elle m'a invité ___ passer le week-end chez elle.	pour
+a-de	Tu as le temps ___ boire un café ?	pour
+a-de	Je me suis dépêché ___ rentrer.	pour
+a-de	Cet outil sert ___ couper le bois.	pour
+a-de	Elle se prépare ___ passer un examen.	pour
+a-de	Je suis prêt ___ partir.	pour
+a-de	Je suis venu ___ chercher mes affaires.	pour

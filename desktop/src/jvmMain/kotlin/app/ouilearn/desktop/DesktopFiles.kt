@@ -55,10 +55,13 @@ object PathFiles : DocumentFiles<String> {
         }
     }
 
-    /** Whether [file] can be made in this folder. On Windows, Java can say no of a network folder that does take files, so it is tried. */
+    /**
+     * Whether [file] can be made in this folder and taken away again, since a move needs both. On Windows, Java can say no of a
+     * network folder that does take files, so it is tried.
+     */
     private fun File.takes(file: File): Boolean = Files.isWritable(toPath()) || try {
         file.createNewFile()
-        true
+        file.delete()
     } catch (_: IOException) {
         false
     }

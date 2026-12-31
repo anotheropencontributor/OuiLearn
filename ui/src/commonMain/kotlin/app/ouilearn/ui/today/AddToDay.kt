@@ -159,14 +159,14 @@ private fun AddButton(label: String, said: String, onClick: () -> Unit) {
     }
 }
 
-/**
- * Puts [tile] after the tiles that Today shows, which become the learner's own. A [wide] window shows more
- * of them until then. Returns the names that were saved before.
- */
 /** Says [text] about the tiles on Today, with [of] for the name in it. **Undo** puts all of them back as [before], so it goes once they are no longer as in [after]. */
 internal fun OpenNotes.sayTiles(data: DataServices, text: StringResource, before: List<String>, after: List<String>, of: StringResource? = null) =
     say(text, data.settings.settings.map { it.todayTiles == after }, of) { data.settings.update { it.copy(todayTiles = before) } }
 
+/**
+ * Puts [tile] after the tiles that Today shows, which become the learner's own. A [wide] window shows more
+ * of them until then. Returns the names that were saved before.
+ */
 internal suspend fun DataServices.addTile(tile: TodayTile, wide: Boolean): List<String> {
     val early = firstDays().first() != null
     var before = emptyList<String>()

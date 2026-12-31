@@ -104,7 +104,6 @@ class OwnTextFormTest {
         assertEquals(weekend, text(sent.replace(" ", " \u200B").replace("fr |", "\u202Afr\u00A0|\u202C")))
     }
 
-    /** Whatever the learner has in a text comes back from a message and from a note as it was. */
     @Test
     fun noBreakSpacesInTheFormAreSpaces() {
         val message = "OuiLearn-text:1:\ntitle | Chez nous\ntitle in English | At home\nlevel | A2\nfr | Il neige.\nen | It’s snowing.\n:end"
@@ -123,6 +122,7 @@ class OwnTextFormTest {
         assertFalse(sent.samePartsAs(text("OuiLearn-text:1:\ntitle | Chez nous\nfr | « Il neige ! », dit-elle. J’attend.\nen | “It’s snowing!” she says. I’m waiting.\n:end")))
     }
 
+    /** Whatever the learner has in a text comes back from a message and from a note as it was. */
     @Test
     fun anyTextComesBackTheSame() {
         val random = Random(20261222)

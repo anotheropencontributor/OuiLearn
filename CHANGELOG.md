@@ -14,6 +14,9 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - When you build a sentence from tiles, you can check it with any number of tiles in it. **Check** used to wait until the sentence had enough words. An answer in the order of pronouns that only has a hyphen missing or in the wrong place is no longer said to be wrong because of its accents.
 - Opening another file for a list of words now replaces the name that the first file gave the list.
 - On a computer, Ctrl F, Ctrl comma, and F1 now work while a window is open over the page, as Ctrl K does. The list of shortcuts closes when one of them opens a page.
+- On Windows, a backup, an Anki file, or another file that you save under a name without an ending now gets the right one, such as `.ouilearn`.
+- On Windows, Ctrl and − makes the text smaller on a French keyboard too. It did nothing there, except on the number pad.
+- On Windows, a backup saved over an older one now leaves the older one as it was if the disk is full, also in some network folders and on drives that stand for a folder.
 - On some Linux desktops, the first answer to type after OuiLearn opens no longer needs a click to take the keys. The same goes for a backup's password once you had picked the file.
 - On a tablet or an open folding phone, a step of a routine in weeks now opens where the page has room for two columns but not three. Tapping it used to show only the week.
 - A phone that stands half open no longer closes the app when you turn it from a book to a stand while an exercise asks for a typed answer.
@@ -30,19 +33,15 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - A routine sent again under the same name now also takes the place of one you had saved for later, so a message each week no longer fills **My routines** with copies. **Keep both** and **Undo** are there as before.
 - A routine keeps its name when an email or a chat app changes the dashes or the quotation marks in it. It used to arrive as another routine.
 - A text of your teacher's is no longer left out of a routine when a program turned the spaces of the message into no-break ones, and no longer added a second time when only its quotation marks or spaces had changed.
+- Text copied from several lines now comes on one line in a card's French, in the name of a list or a routine, and in the title of a text. Only the first line showed, and the others were saved with it.
 - A list of words can now be copied from the answer to an email, from several messages in WhatsApp, or from a table with | between its columns. The quote marks, the names, and the lines of the table are left out.
 - « gentil(le) » in a list of words gives the card of the adjective, and not « un gentil ».
 - If you paste a routine or a text for **Reading** where a list of words goes, it opens on its own page.
-- When more than three steps of your routines are left, the reminder names the first three and says how many more there are.
 - When you have finished the words of several levels, the line on **Progress** that offers to move you up names all of them. It named only the first. The button there now lines up with the rest of the panel.
 - In **Small words**, a word you type that is plainly wrong in the sentence now counts as a mistake, also if it isn't one of the choices, and the answer says why. « Qui » for « ce qui » used to get another try. A word that could be right still does.
 - French words in the explanations of **Small words** now stand in quotation marks too.
 - French words in the notes on cards now stand in quotation marks, so you can tap them. Some words of France and Québec that mean the same are linked in both directions.
 - Fixed some inaccuracies in the cards, lessons, trainers, and reading texts, and some uneven wording in the app.
-- On Windows, a backup, an Anki file, or another file that you save under a name without an ending now gets the right one, such as `.ouilearn`.
-- On Windows, Ctrl and − makes the text smaller on a French keyboard too. It did nothing there, except on the number pad.
-- On Windows, a backup saved over an older one now leaves the older one as it was if the disk is full, also in some network folders and on drives that stand for a folder.
-- Text copied from several lines now comes on one line in a card's French, in the name of a list or a routine, and in the title of a text. Only the first line showed, and the others were saved with it.
 
 ## 2.3.0 (versionCode 33)
 

@@ -1,5 +1,5 @@
 {
- "version": 30,
+ "version": 31,
  "lessons": [
   {
    "id": "a1-greetings",
@@ -6204,7 +6204,7 @@
    "title_fr": "Faire le marché",
    "goal": "Ask for a kilo of tomatoes or a bottle of water, and pay.",
    "goal_fr": "Demander un kilo de tomates ou une bouteille d'eau, puis payer.",
-   "tip": "To say « some », French uses « du », « de la », or « des »: du pain, de la confiture, des pommes. After a quantity it is just « de »: un kilo de tomates, une bouteille d'eau, beaucoup de fromage. Market sellers often ask « Et avec ceci ? » or « Avec ça ? ».",
+   "tip": "To say 'some', French uses « du », « de la », or « des »: du pain, de la confiture, des pommes. After a quantity it is just « de »: un kilo de tomates, une bouteille d'eau, beaucoup de fromage. Market sellers often ask « Et avec ceci ? » or « Avec ça ? ».",
    "words": [
     "lx-kilo-noun",
     "lx-pomme-noun",
@@ -9110,7 +9110,7 @@
       "mes"
      ],
      "answer": "mon",
-     "why": "« École » is feminine, but « ma » becomes « mon » before a vowel, and its n links to « ancienne ». « Mes » is for several schools."
+     "why": "« École » is feminine, but « ma » becomes « mon » before a vowel or a silent h, and its n links to « ancienne ». « Mes » is for several schools."
     },
     {
      "type": "build",
@@ -16328,7 +16328,7 @@
    "title_fr": "Donner son avis",
    "goal": "Say what you think and ask others for their view.",
    "goal_fr": "Dire ce qu'on pense et demander l'avis des autres.",
-   "tip": "« Je pense que », « je crois que », and « je trouve que » all give an opinion. English often drops 'that', but French always keeps « que »: « je pense que tu as raison » (I think you're right). « Je trouve que » is for something you know from experience: « je trouve que ce film est long ». All three take the indicatif (the usual form). In the negative, or in a question with inversion, they often take the subjonctif (subjunctive) instead: « je ne pense pas que ce soit vrai ». « À mon avis » and « pour moi » need no « que » at all.",
+   "tip": "« Je pense que », « je crois que », and « je trouve que » all give an opinion. English often drops 'that', but French always keeps « que »: « je pense que tu as raison » (I think you're right). « Je trouve que » is for something you know from experience: « je trouve que ce film est long ». All three take the indicatif (the usual form). In the negative, or in a question with inversion, they usually take the subjonctif (subjunctive) instead: « je ne pense pas que ce soit vrai ». « À mon avis » and « pour moi » need no « que » at all.",
    "words": [
     "lx-penser-verb",
     "lx-trouver-verb",
@@ -17720,7 +17720,7 @@
     },
     {
      "type": "gap",
-     "fr": "Il y a trois chambres, et ___ a sa salle de bain.",
+     "fr": "Il y a trois chambres, et ___ a sa salle de bains.",
      "en": "There are three bedrooms, and each one has its own bathroom.",
      "choices": [
       "chacune",
@@ -20498,7 +20498,7 @@
     {
      "title": "The one who, the one I want",
      "title_fr": "Celui qui, celui que",
-     "text": "Use « celui qui » before a verb, « celui que » before a subject, and « celui où » for a place or a time. « Que » becomes « qu' » before a vowel (« celui qu'il veut »), but « qui » never changes. English can say 'the one I want', but French never leaves out « que ». With no noun before them, « celui qui » and « ceux qui » mean the person or the people who.",
+     "text": "Use « celui qui » before a verb, « celui que » before a subject, and « celui où » for a place or a time. « Que » becomes « qu' » before a vowel or a silent h (« celui qu'il veut »), but « qui » never changes. English can say 'the one I want', but French never leaves out « que ». With no noun before them, « celui qui » and « ceux qui » mean the person or the people who.",
      "examples": [
       {
        "fr": "Ce n'est pas celui que j'ai commandé.",
@@ -29459,7 +29459,7 @@
       "aurais"
      ],
      "answer": "aie",
-     "why": "After a superlative, the relative clause usually takes the subjonctif: que j'aie vu. « aies » is the form for « tu »."
+     "why": "After a superlative, the relative clause usually takes the subjonctif: que j'aie vu. « Aies » is the form for « tu »."
     },
     {
      "type": "gap",

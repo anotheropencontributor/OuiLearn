@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 93,
+ "version": 94,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Adapted from Lexique 4.15 (New, Pallier et al.; frequencies and genders) and from English and French Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen; glosses, examples, synonyms, and opposites), with corrections and additions by OuiLearn, among them many examples. See docs/LICENSING.md.",
  "entries": [
@@ -1862,7 +1862,7 @@
    "examples": [
     {
      "fr": "C'est ma première fois à Montréal.",
-     "en": "It's my first time in Montreal."
+     "en": "It's my first time in Montréal."
     },
     {
      "fr": "Il était une fois une princesse très curieuse.",
@@ -5172,7 +5172,7 @@
    "pos": "nom",
    "rank": 156,
    "gender": "f",
-   "notes": "Also masculine: le mort means 'dead person'.",
+   "notes": "Also masculine: « le mort » means 'dead person'.",
    "tags": [
     "fréquence"
    ],
@@ -34455,7 +34455,7 @@
    "pos": "nom",
    "rank": 1130,
    "gender": "f",
-   "notes": "Also masculine: le page means 'page, page boy'.",
+   "notes": "Also masculine: « le page » means 'page, page boy'.",
    "tags": [
     "fréquence"
    ],
@@ -43860,7 +43860,7 @@
    "feminine": [
     "demie"
    ],
-   "notes": "Before a noun, it never changes: une demi-heure. After « et », it takes an e with a feminine noun: une heure et demie, but un an et demi."
+   "notes": "Before a noun, it never changes: « une demi-heure ». After « et », it takes an e with a feminine noun: « une heure et demie », but « un an et demi »."
   },
   {
    "id": "lx-baiser-noun",
@@ -45028,7 +45028,7 @@
     "to be present at",
     "to witness"
    ],
-   "notes": "False friend: 'to assist' is most often aider."
+   "notes": "False friend: 'to assist' is most often « aider »."
   },
   {
    "id": "lx-fixer-verb",
@@ -49002,7 +49002,7 @@
    "pos": "nom",
    "rank": 1646,
    "gender": "f",
-   "notes": "Also masculine: le pub means 'pub'.",
+   "notes": "Also masculine: « le pub » means 'pub'.",
    "tags": [
     "fréquence"
    ],
@@ -56188,7 +56188,7 @@
      "term": "léger"
     }
    ],
-   "notes": "« Lourd de » means loaded with: une phrase lourde de sens.",
+   "notes": "« Lourd de » means 'loaded with': « une phrase lourde de sens ».",
    "accept": [
     "loaded with"
    ]
@@ -61921,7 +61921,7 @@
    "pos": "nom",
    "rank": 2122,
    "gender": "f",
-   "notes": "Also masculine: le rose means 'pink'.",
+   "notes": "Also masculine: « le rose » means 'pink'.",
    "tags": [
     "fréquence"
    ],
@@ -64762,7 +64762,7 @@
    "accept": [
     "present-day"
    ],
-   "notes": "False friend: 'actual' is réel or véritable."
+   "notes": "False friend: 'actual' is « réel » or « véritable »."
   },
   {
    "id": "lx-pourrir-verb",
@@ -66677,7 +66677,7 @@
    "tags": [
     "fréquence"
    ],
-   "notes": "Faire des économies: to save money."
+   "notes": "« Faire des économies »: to save money."
   },
   {
    "id": "lx-franc-adj",
@@ -67434,7 +67434,7 @@
    "pos": "nom",
    "rank": 2324,
    "gender": "f",
-   "notes": "Also masculine: le vague means 'vagueness'.",
+   "notes": "Also masculine: « le vague » means 'vagueness'.",
    "tags": [
     "fréquence"
    ],
@@ -70203,7 +70203,7 @@
    "pos": "nom",
    "rank": 2427,
    "gender": "m",
-   "notes": "Also feminine: la basket means 'sneaker (US), trainer (UK)'.",
+   "notes": "Also feminine: « la basket » means 'sneaker (US), trainer (UK)'.",
    "register": "familier",
    "synonyms": [
     {
@@ -83287,7 +83287,7 @@
    "pos": "nom",
    "rank": 2919,
    "gender": "f",
-   "notes": "Also masculine: l’orange means 'orange (colour)'.",
+   "notes": "Also masculine: « l'orange » means 'orange (colour)'.",
    "examples": [
     {
      "fr": "Je mange une orange.",
@@ -86071,7 +86071,7 @@
    "pos": "nom",
    "rank": 3023,
    "gender": "m",
-   "notes": "Also feminine: la plastique means 'the shape of a human body, physique'.",
+   "notes": "Also feminine: « la plastique » means 'the shape of a human body, physique'.",
    "tags": [
     "fréquence"
    ],
@@ -95389,7 +95389,7 @@
    "pos": "nom",
    "rank": 3363,
    "gender": "f",
-   "notes": "Also masculine: le chèvre means 'goat cheese, goat's cheese'.",
+   "notes": "Also masculine: « le chèvre » means 'goat cheese, goat's cheese'.",
    "examples": [
     {
      "fr": "La chèvre mange de l'herbe.",
@@ -96544,7 +96544,7 @@
    "pos": "nom",
    "rank": 3406,
    "gender": "f",
-   "notes": "Also masculine: le coke means 'coke (form of carbon)'.",
+   "notes": "Also masculine: « le coke » means 'coke (form of carbon)'.",
    "tags": [
     "fréquence"
    ],
@@ -110177,7 +110177,7 @@
    "pos": "nom",
    "rank": 3922,
    "gender": "f",
-   "notes": "Also masculine: le vapeur means 'steamship'.",
+   "notes": "Also masculine: « le vapeur » means 'steamship'.",
    "tags": [
     "fréquence"
    ],
@@ -124965,7 +124965,7 @@
      "term": "satisfaction"
     }
    ],
-   "notes": "False friend: 'deception' is une tromperie."
+   "notes": "False friend: 'deception' is « une tromperie »."
   },
   {
    "id": "lx-accidentellement-adv",
@@ -128974,7 +128974,7 @@
    "pos": "nom",
    "rank": 4641,
    "gender": "m",
-   "notes": "Also feminine: la solde means 'pay of a soldier or other military person'.",
+   "notes": "Also feminine: « la solde » means 'pay of a soldier or other military person'.",
    "tags": [
     "fréquence"
    ],
@@ -132331,7 +132331,7 @@
    "pos": "nom",
    "rank": 4776,
    "gender": "f",
-   "notes": "Also masculine: le greffe means 'court clerk's office, court registrar's office'.",
+   "notes": "Also masculine: « le greffe » means 'court clerk's office, court registrar's office'.",
    "tags": [
     "fréquence"
    ],
@@ -142328,7 +142328,7 @@
    "pos": "nom",
    "rank": 5159,
    "gender": "f",
-   "notes": "Also masculine: le cartouche means 'cartouche (ornamental figure)'.",
+   "notes": "Also masculine: « le cartouche » means 'cartouche (ornamental figure)'.",
    "tags": [
     "fréquence"
    ],
@@ -144060,7 +144060,7 @@
    "pos": "nom",
    "rank": 5225,
    "gender": "m",
-   "notes": "Also feminine: la faux means 'scythe'.",
+   "notes": "Also feminine: « la faux » means 'scythe'.",
    "tags": [
     "fréquence"
    ],
@@ -145900,7 +145900,7 @@
    "pos": "nom",
    "rank": 5294,
    "gender": "f",
-   "notes": "« Un mi-temps » is a part-time job. Travailler à mi-temps: to work part-time.",
+   "notes": "« Un mi-temps » is a part-time job. « Travailler à mi-temps »: to work part-time.",
    "tags": [
     "fréquence"
    ],
@@ -158877,7 +158877,7 @@
    "pos": "nom",
    "rank": 5796,
    "gender": "m",
-   "notes": "Also feminine: la moule means 'mussel'.",
+   "notes": "Also feminine: « la moule » means 'mussel'.",
    "tags": [
     "fréquence"
    ],
@@ -160671,7 +160671,7 @@
    "pos": "nom",
    "rank": 5866,
    "gender": "m",
-   "notes": "Also feminine: la cache means 'cache, hiding place for later retrieval'.",
+   "notes": "Also feminine: « la cache » means 'cache, hiding place for later retrieval'.",
    "tags": [
     "fréquence"
    ],
@@ -172952,7 +172952,7 @@
    "feminine": [
     "éventuelle"
    ],
-   "notes": "False friend: 'eventual' is final."
+   "notes": "False friend: 'eventual' is « final »."
   },
   {
    "id": "lx-bandeau-noun",
@@ -184047,6 +184047,13 @@
     {
      "fr": "Il a perdu une tong sur la plage.",
      "en": "He lost a flip-flop on the beach."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "gougounes",
+     "register": "familier",
+     "region": "qc"
     }
    ]
   },
@@ -219018,7 +219025,7 @@
    "pos": "nom",
    "rank": 8106,
    "gender": "f",
-   "notes": "Also masculine: le carpe means 'carpus'.",
+   "notes": "Also masculine: « le carpe » means 'carpus'.",
    "tags": [
     "fréquence"
    ],
@@ -222470,7 +222477,7 @@
    "pos": "nom",
    "rank": 8249,
    "gender": "f",
-   "notes": "Also masculine: le platine means 'platinum (metal)'.",
+   "notes": "Also masculine: « le platine » means 'platinum (metal)'.",
    "synonyms": [
     {
      "term": "tourne-disque"
@@ -271239,7 +271246,7 @@
    "pos": "nom",
    "rank": 10237,
    "gender": "m",
-   "notes": "Also feminine: la faune means 'fauna, wildlife'.",
+   "notes": "Also feminine: « la faune » means 'fauna, wildlife'.",
    "tags": [
     "fréquence"
    ],
@@ -272719,7 +272726,7 @@
    "pos": "nom",
    "rank": 10300,
    "gender": "m",
-   "notes": "Also feminine: la magnéto means 'magneto'.",
+   "notes": "Also feminine: « la magnéto » means 'magneto'.",
    "synonyms": [
     {
      "term": "magnétophone"
@@ -280311,7 +280318,7 @@
    "tags": [
     "fréquence"
    ],
-   "notes": "The adjective has no feminine of its own. French uses « hébraïque » instead: la langue hébraïque."
+   "notes": "The adjective has no feminine of its own. French uses « hébraïque » instead: « la langue hébraïque »."
   },
   {
    "id": "lx-parabole-noun",
@@ -286690,7 +286697,7 @@
    "pos": "nom",
    "rank": 10865,
    "gender": "f",
-   "notes": "Also masculine: le basque means 'Basque (the language of the Basque people)'.",
+   "notes": "Also masculine: « le basque » means 'Basque (the language of the Basque people)'.",
    "tags": [
     "fréquence"
    ],
@@ -309516,7 +309523,7 @@
    "pos": "nom",
    "rank": 11782,
    "gender": "m",
-   "notes": "Also feminine: la jaguar means 'jaguar (car)'.",
+   "notes": "Also feminine: « la jaguar » means 'jaguar (car)'.",
    "tags": [
     "fréquence"
    ],
@@ -311067,7 +311074,7 @@
    "pos": "nom",
    "rank": 11844,
    "gender": "m",
-   "notes": "Also feminine: la cosmétique means 'the science of cosmetics'.",
+   "notes": "Also feminine: « la cosmétique » means 'the science of cosmetics'.",
    "tags": [
     "fréquence"
    ],
@@ -312981,7 +312988,7 @@
    "pos": "nom",
    "rank": 11922,
    "gender": "f",
-   "notes": "Also masculine: le coche means 'stage-coach'.",
+   "notes": "Also masculine: « le coche » means 'stage-coach'.",
    "synonyms": [
     {
      "term": "entaille"
@@ -325961,7 +325968,7 @@
    "pos": "nom",
    "rank": 12455,
    "gender": "m",
-   "notes": "Also feminine: la gîte means 'list (inclination of a ship)'.",
+   "notes": "Also feminine: « la gîte » means 'list (inclination of a ship)'.",
    "tags": [
     "fréquence"
    ],
@@ -334609,7 +334616,7 @@
    "pos": "nom",
    "rank": 12808,
    "gender": "m",
-   "notes": "Also feminine: la tome means 'a variety of mountain cheese'.",
+   "notes": "Also feminine: « la tome » means 'a variety of mountain cheese'.",
    "tags": [
     "fréquence"
    ],
@@ -395496,7 +395503,7 @@
    "pos": "nom",
    "rank": 15244,
    "gender": "f",
-   "notes": "Also masculine: le paillasse means 'clown, buffoon'.",
+   "notes": "Also masculine: « le paillasse » means 'clown, buffoon'.",
    "tags": [
     "fréquence"
    ],
@@ -408996,7 +409003,7 @@
    "pos": "nom",
    "rank": 15797,
    "gender": "f",
-   "notes": "Also masculine: le mauve means 'mauve'.",
+   "notes": "Also masculine: « le mauve » means 'mauve'.",
    "tags": [
     "fréquence"
    ],
@@ -418791,7 +418798,7 @@
    "pos": "nom",
    "rank": 16195,
    "gender": "m",
-   "notes": "Also feminine: la bamboula means 'a wild party' (informal). Said of a person, « bamboula » is a racist slur.",
+   "notes": "Also feminine: « la bamboula » means 'a wild party' (informal). Said of a person, « bamboula » is a racist slur.",
    "tags": [
     "fréquence"
    ],
@@ -418816,7 +418823,7 @@
    "pos": "nom",
    "rank": 16196,
    "gender": "f",
-   "notes": "Also masculine: le barde means 'bard (poet and singer)'.",
+   "notes": "Also masculine: « le barde » means 'bard (poet and singer)'.",
    "tags": [
     "fréquence"
    ],
@@ -420449,6 +420456,12 @@
    ],
    "accept": [
     "mittens"
+   ],
+   "synonyms": [
+    {
+     "term": "mitaine",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -483537,7 +483550,7 @@
    "pos": "nom",
    "rank": 18852,
    "gender": "m",
-   "notes": "Also feminine: la bugle means 'bugle, bugleweed (plant)'.",
+   "notes": "Also feminine: « la bugle » means 'bugle, bugleweed (plant)'.",
    "tags": [
     "fréquence"
    ],
@@ -498835,7 +498848,7 @@
      "en": "After endless discussions, they signed."
     }
    ],
-   "notes": "Also masculine: de longs palabres."
+   "notes": "Also masculine: « de longs palabres »."
   },
   {
    "id": "lx-palindrome-noun",
@@ -507811,7 +507824,7 @@
    "pos": "nom",
    "rank": 19872,
    "gender": "f",
-   "notes": "Also masculine: le curie means 'curie'.",
+   "notes": "Also masculine: « le curie » means 'curie'.",
    "tags": [
     "fréquence"
    ],

@@ -1,21 +1,21 @@
 {
- "version": 15,
+ "version": 16,
  "license": "CC BY-SA 4.0",
  "reasons": {
   "du-de:masculine": {
-   "en": "« {x} » is masculine, so some is du.",
+   "en": "« {x} » is masculine, so “some” is du.",
    "fr": "« {x} » est masculin : du."
   },
   "du-de:feminine": {
-   "en": "« {x} » is feminine, so some is de la.",
+   "en": "« {x} » is feminine, so “some” is de la.",
    "fr": "« {x} » est féminin : de la."
   },
   "du-de:vowel": {
-   "en": "« {x} » starts with a vowel sound, so some is de l'.",
+   "en": "« {x} » starts with a vowel sound, so “some” is de l'.",
    "fr": "« {x} » commence par un son de voyelle : de l'."
   },
   "du-de:plural": {
-   "en": "« {x} » is plural, so some is des.",
+   "en": "« {x} » is plural, so “some” is des.",
    "fr": "« {x} » est pluriel : des."
   },
   "du-de:negative": {
@@ -275,7 +275,7 @@
    "fr": "« {x} de » quelque chose : « dont » remplace de et la chose."
   },
   "qui-que:whose": {
-   "en": "Dont is whose here: {x}.",
+   "en": "Dont is “whose” here: {x}.",
    "fr": "« Dont » remplace de et la personne ou la chose : {x}."
   },
   "qui-que:the_way": {
@@ -283,8 +283,8 @@
    "fr": "On dit « {x} dont » quelqu'un fait quelque chose."
   },
   "qui-que:including": {
-   "en": "Before a part of the whole, dont means including.",
-   "fr": "Devant une partie d'un tout, « dont » veut dire parmi lesquels."
+   "en": "Before a part of the whole, dont means “including”.",
+   "fr": "Devant une partie d'un tout, « dont » veut dire « parmi lesquels »."
   },
   "qui-que:place": {
    "en": "The word before it is a place: où.",
@@ -295,7 +295,7 @@
    "fr": "Après « {x} », on dit où, comme pour un lieu ou un moment."
   },
   "qui-que:time": {
-   "en": "After a time, French says où, where English says when.",
+   "en": "After a time, French says où, where English says “when”.",
    "fr": "Après un moment, on dit où, et non quand."
   },
   "lequel:ask_m": {
@@ -7559,7 +7559,7 @@
    "group": "du-de",
    "level": "B1",
    "fr": "On voit ___ fatigue dans ses yeux.",
-   "en": "You can see tiredness in their eyes.",
+   "en": "You can see tiredness in his eyes.",
    "reason": "du-de:feminine",
    "point": "articles",
    "about": [
@@ -7597,7 +7597,7 @@
    "group": "du-de",
    "level": "B1",
    "fr": "Son succès, c'est ___ chance, rien d'autre.",
-   "en": "Their success is luck, nothing else.",
+   "en": "His success is luck, nothing else.",
    "reason": "du-de:feminine",
    "point": "articles",
    "about": [

@@ -1,5 +1,5 @@
 {
- "version": 41,
+ "version": 42,
  "texts": [
   {
    "id": "texto-de-montreal",
@@ -1239,7 +1239,7 @@
      "en": "On Friday evening, Julie, Marc, and the children go to the cottage. It's a small wooden house by a lake."
     },
     {
-     "fr": "« Il y a Internet ? demande Zoé.\n– Non, dit Julie.\n– Il y a une télé ?\n– Non plus. »\nZoé a treize ans. Elle n'est pas contente.",
+     "fr": "« Il y a Internet ? demande Zoé.\n— Non, dit Julie.\n— Il y a une télé ?\n— Non plus. »\nZoé a treize ans. Elle n'est pas contente.",
      "en": "\"Is there any internet?\" asks Zoé.\n\"No,\" says Julie.\n\"Is there a TV?\"\n\"Not that either.\"\nZoé is thirteen. She isn't happy."
     },
     {
@@ -1304,7 +1304,7 @@
      "en": "It's ten o'clock. Outside the bakery, there are already eight people. Hugo is waiting."
     },
     {
-     "fr": "« Bonjour, monsieur !\n– Bonjour ! Une tradition, s'il vous plaît.\n– Bien cuite ?\n– Pas trop cuite, merci.\n– Et avec ça ?\n– Une tarte aux pommes pour quatre personnes. »",
+     "fr": "« Bonjour, monsieur !\n— Bonjour ! Une tradition, s'il vous plaît.\n— Bien cuite ?\n— Pas trop cuite, merci.\n— Et avec ça ?\n— Une tarte aux pommes pour quatre personnes. »",
      "en": "\"Good morning!\"\n\"Good morning! A tradition, please.\"\n\"Well baked?\"\n\"Not too dark, thanks.\"\n\"Anything else?\"\n\"An apple tart for four.\""
     },
     {
@@ -1312,7 +1312,7 @@
      "en": "In the street, the bread is warm and it smells very good. Hugo is hungry. He eats the end of the baguette. Then he eats another little piece."
     },
     {
-     "fr": "À la maison, sa femme regarde le pain.\n« Il est petit, ce pain !\n– Oui, dit Hugo. Il y a une souris dans le quartier.\n– Une souris ? Avec un pull bleu ? »",
+     "fr": "À la maison, sa femme regarde le pain.\n« Il est petit, ce pain !\n— Oui, dit Hugo. Il y a une souris dans le quartier.\n— Une souris ? Avec un pull bleu ? »",
      "en": "At home, his wife looks at the bread.\n\"That's a small loaf!\"\n\"Yes,\" says Hugo. \"There's a mouse in the neighbourhood.\"\n\"A mouse? In a blue jumper?\""
     },
     {
@@ -1490,7 +1490,7 @@
      "en": "Léo is five. He's the youngest. So he goes under the table!"
     },
     {
-     "fr": "Sa mère coupe la galette.\n« Cette part, c'est pour qui ?\n– Pour papi ! dit Léo.\n– Et cette part ?\n– Pour moi ! »",
+     "fr": "Sa mère coupe la galette.\n« Cette part, c'est pour qui ?\n— Pour papi ! dit Léo.\n— Et cette part ?\n— Pour moi ! »",
      "en": "His mother cuts the cake.\n\"Who is this slice for?\"\n\"For Grandpa!\" says Léo.\n\"And this slice?\"\n\"For me!\""
     },
     {
@@ -1567,7 +1567,7 @@
      "en": "It's eleven at night. Maude opens the fridge.\n\"Oh no! There's no milk. Paul, go to the dépanneur, please!\""
     },
     {
-     "fr": "– Au dépanneur ? Mais ma voiture marche très bien !\n– Ta voiture ? Non, pour du lait !\n– Du lait pour la voiture ? »",
+     "fr": "— Au dépanneur ? Mais ma voiture marche très bien !\n— Ta voiture ? Non, pour du lait !\n— Du lait pour la voiture ? »",
      "en": "\"To the dépanneur? But my car is running fine!\"\n\"Your car? No, for some milk!\"\n\"Milk for the car?\""
     },
     {
@@ -1814,7 +1814,7 @@
      "en": "It's the 31st of October. Félix is seven, and he's very happy: this evening, he's going trick-or-treating with his sister Rose."
     },
     {
-     "fr": "Félix est un fantôme. Il a un grand drap blanc sur la tête.\n« Il fait zéro degré, dit son père. Mets ton manteau !\n– Mais papa ! Un fantôme n'a pas de manteau ! »",
+     "fr": "Félix est un fantôme. Il a un grand drap blanc sur la tête.\n« Il fait zéro degré, dit son père. Mets ton manteau !\n— Mais papa ! Un fantôme n'a pas de manteau ! »",
      "en": "Félix is a ghost. He has a big white sheet on his head.\n\"It's zero degrees,\" says his father. \"Put your coat on!\"\n\"But Dad! A ghost doesn't have a coat!\""
     },
     {
@@ -1822,7 +1822,7 @@
      "en": "So the coat goes under the costume. And a jumper. And boots. Now Félix is a very big, round ghost."
     },
     {
-     "fr": "Les enfants vont de maison en maison.\n« Joyeuse Halloween !\n– Oh, un beau bonhomme de neige ! dit une dame.\n– Je suis un fantôme ! » dit Félix.",
+     "fr": "Les enfants vont de maison en maison.\n« Joyeuse Halloween !\n— Oh, un beau bonhomme de neige ! dit une dame.\n— Je suis un fantôme ! » dit Félix.",
      "en": "The children go from house to house.\n\"Happy Halloween!\"\n\"Oh, what a nice snowman!\" says a lady.\n\"I'm a ghost!\" says Félix."
     },
     {
@@ -2008,7 +2008,7 @@
      "en": "A little girl and her father are behind a table. On the table, there are small white flowers.\n\"Hello! It's lily of the valley,\" says the little girl. \"It brings good luck!\""
     },
     {
-     "fr": "– C'est combien ?\n– Deux euros. »\nThomas prend un brin de muguet pour sa voisine, madame Morel.",
+     "fr": "— C'est combien ?\n— Deux euros. »\nThomas prend un brin de muguet pour sa voisine, madame Morel.",
      "en": "\"How much is it?\"\n\"Two euros.\"\nThomas takes a sprig of lily of the valley for his neighbour, Madame Morel."
     },
     {
@@ -2016,7 +2016,7 @@
      "en": "Madame Morel opens the door. In her kitchen, there are already three sprigs of lily of the valley: one from her daughter, one from the neighbour, and one from her friend Paul."
     },
     {
-     "fr": "« Encore du muguet ? demande Thomas.\n– Oui ! dit madame Morel. Et j'ai beaucoup de chance : j'ai des amis. »",
+     "fr": "« Encore du muguet ? demande Thomas.\n— Oui ! dit madame Morel. Et j'ai beaucoup de chance : j'ai des amis. »",
      "en": "\"More lily of the valley?\" asks Thomas.\n\"Yes!\" says Madame Morel. \"And I'm very lucky: I have friends.\""
     }
    ],
@@ -2402,7 +2402,7 @@
     },
     {
      "fr": "Je vous écris parce que le chauffage ne marche plus dans mon appartement depuis jeudi. Il fait seulement quatorze degrés dans le salon, et j'ai un bébé de six mois.",
-     "en": "I am writing because the heating in my flat has not been working since Thursday. It's only fourteen degrees in the living room, and I have a six-month-old baby."
+     "en": "I am writing because the heating in my flat has not been working since Thursday. It is only fourteen degrees in the living room, and I have a six-month-old baby."
     },
     {
      "fr": "J'ai déjà appelé votre bureau deux fois, mais personne ne m'a répondu. Pouvez-vous envoyer un plombier rapidement ? Je suis à la maison tous les matins.",
@@ -3190,7 +3190,7 @@
      "en": "Further on, an old man is playing the accordion and some young people are dancing. Nobody knows the steps, but everyone is laughing."
     },
     {
-     "fr": "Julie voit son dentiste. Il a une guitare et des lunettes de soleil. Il chante faux.\n« Alors, c'était comment ? demande-t-il après.\n– Ça ne m'a pas fait mal du tout ! » répond Julie.",
+     "fr": "Julie voit son dentiste. Il a une guitare et des lunettes de soleil. Il chante faux.\n« Alors, c'était comment ? demande-t-il après.\n— Ça ne m'a pas fait mal du tout ! » répond Julie.",
      "en": "Julie sees her dentist. He has a guitar and sunglasses. He's singing out of tune.\n\"So, how was it?\" he asks afterwards.\n\"It didn't hurt at all!\" replies Julie."
     }
    ],
@@ -3263,7 +3263,7 @@
      "en": "On Saturday, Karim arrives at Léa's at seven. He hasn't eaten, and he's very hungry. He looks at the table: there are six olives and a small bowl of crisps."
     },
     {
-     "fr": "« Santé ! dit Karim.\n– Tchin ! » répond Léa.\nÀ vingt et une heures, ils sont encore là. Karim a mangé toutes les chips.",
+     "fr": "« Santé ! dit Karim.\n— Tchin ! » répond Léa.\nÀ vingt et une heures, ils sont encore là. Karim a mangé toutes les chips.",
      "en": "\"Cheers!\" says Karim.\n\"Chin-chin!\" replies Léa.\nAt nine, they're still there. Karim has eaten all the crisps."
     },
     {
@@ -3466,7 +3466,7 @@
      "en": "On TV, a man described the game. When a player scored, he said, « Il lance… et compte ! », he shoots, he scores! And twenty people shouted."
     },
     {
-     "fr": "« Et toi, tu aimais le hockey ?\n– Pas du tout, répond ma grand-mère. Mais le voisin avait un fils. »\nLe fils du voisin, c'est mon grand-père.",
+     "fr": "« Et toi, tu aimais le hockey ?\n— Pas du tout, répond ma grand-mère. Mais le voisin avait un fils. »\nLe fils du voisin, c'est mon grand-père.",
      "en": "\"And you, did you like hockey?\"\n\"Not at all,\" replies my grandmother. \"But the neighbour had a son.\"\nThe neighbour's son is my grandfather."
     }
    ],
@@ -3858,11 +3858,11 @@
      "en": "\"Are you shooting or pointing?\" asks Annie. To point is to put your ball near the jack. To shoot is to knock the other team's ball away. René thinks. He thinks for a long time."
     },
     {
-     "fr": "Enfin, il lance.\n« C'est moi ! dit René.\n– Non, c'est moi ! » dit Annie.\nLes deux boules sont à la même distance. Alors ils se mettent à genoux par terre, et René sort un mètre de sa poche.",
+     "fr": "Enfin, il lance.\n« C'est moi ! dit René.\n— Non, c'est moi ! » dit Annie.\nLes deux boules sont à la même distance. Alors ils se mettent à genoux par terre, et René sort un mètre de sa poche.",
      "en": "At last, he throws.\n\"It's mine!\" says René.\n\"No, it's mine!\" says Annie.\nThe two balls are the same distance away. So they get down on their knees, and René takes a tape measure out of his pocket."
     },
     {
-     "fr": "Un touriste demande au serveur :\n« Ils ont perdu quelque chose ?\n– Non, monsieur, répond le serveur. Mais dans deux minutes, quelqu'un va perdre. »",
+     "fr": "Un touriste demande au serveur :\n« Ils ont perdu quelque chose ?\n— Non, monsieur, répond le serveur. Mais dans deux minutes, quelqu'un va perdre. »",
      "en": "A tourist asks the waiter,\n\"Have they lost something?\"\n\"No, sir,\" replies the waiter. \"But in two minutes, someone is going to lose.\""
     }
    ],
@@ -4050,7 +4050,7 @@
      "en": "The game begins. Ten children chase the puck at the same time. Alice falls, gets up, and falls again. Then she stops in the middle of the ice and waves to her father. The puck goes between her legs."
     },
     {
-     "fr": "« On a gagné ? demande Alice après.\n– Non, vous avez perdu huit à zéro.\n– C'était la plus belle partie de ma vie ! » dit-elle.",
+     "fr": "« On a gagné ? demande Alice après.\n— Non, vous avez perdu huit à zéro.\n— C'était la plus belle partie de ma vie ! » dit-elle.",
      "en": "\"Did we win?\" asks Alice afterwards.\n\"No, you lost eight-nil.\"\n\"It was the best game of my life!\" she says."
     }
    ],
@@ -4849,7 +4849,7 @@
    "year": 1697,
    "form": "tale",
    "theme": "literature",
-   "note": "Retold in simple A2 French after the tale by Madame d'Aulnoy, published in her Contes des fées in 1697. She was so popular that her title gave its name to the whole genre: the English 'fairy tale' comes from the French « conte de fées ». The whole original is a long read at C1. Author controversy: In 1669 she was implicated in a plot to have her husband falsely accused of high treason, a crime punishable by death; the plot failed, and two of the men in it were executed.",
+   "note": "Retold in simple A2 French after the tale by Madame d'Aulnoy, published in her Contes des fées in 1697. She was so popular that her title gave its name to the whole genre: the English \"fairy tale\" comes from the French « conte de fées ». The whole original is a long read at C1. Author controversy: In 1669 she was implicated in a plot to have her husband falsely accused of high treason, a crime punishable by death; the plot failed, and two of the men in it were executed.",
    "paragraphs": [
     {
      "fr": "Un roi aimait une princesse très belle, avec des cheveux d'or. Il a envoyé un jeune homme, Avenant, pour lui demander de l'épouser.",
@@ -6588,7 +6588,7 @@
      "en": "Hana has been living in Québec for eight months. She's taking French classes and understands nearly everything, except when people sing. And this evening, everyone is singing. A man is playing the guitar, and a hundred people know the words by heart."
     },
     {
-     "fr": "« Je ne connais pas la chanson, dit-elle à sa voisine.\n– Chante quand même ! Au refrain, fais “la la la”. C'est ce que fait mon mari depuis trente ans. »",
+     "fr": "« Je ne connais pas la chanson, dit-elle à sa voisine.\n— Chante quand même ! Au refrain, fais “la la la”. C'est ce que fait mon mari depuis trente ans. »",
      "en": "\"I don't know the song,\" she says to the woman next to her.\n\"Sing anyway! For the chorus, go 'la la la'. It's what my husband has been doing for thirty years.\""
     },
     {
@@ -6892,7 +6892,7 @@
      "en": "Kate has just started a new job in Nantes. On the first day, at half past twelve, she takes a sandwich out of her bag and goes on answering her messages."
     },
     {
-     "fr": "Son collègue Damien s'arrête devant son bureau. Il a l'air inquiet.\n« Tu es malade ?\n– Non, pourquoi ?\n– Tu manges toute seule ! »",
+     "fr": "Son collègue Damien s'arrête devant son bureau. Il a l'air inquiet.\n« Tu es malade ?\n— Non, pourquoi ?\n— Tu manges toute seule ! »",
      "en": "Her colleague Damien stops at her desk. He looks worried.\n\"Are you ill?\"\n\"No, why?\"\n\"You're eating all alone!\""
     },
     {
@@ -7624,7 +7624,7 @@
     },
     {
      "term": "gendarmes",
-     "en": "police who belong to the army"
+     "en": "police officers with military status"
     },
     {
      "term": "ramené",
@@ -17027,7 +17027,7 @@
    "year": 1762,
    "form": "essay",
    "theme": "ideas",
-   "note": "Rousseau was a citizen of Geneva, and the book was burned there the year it came out, days after Paris had burned his Émile; he had to flee to Neuchâtel, then ruled by the king of Prussia, and later to England. Its first sentence became one of the best-known lines of the Revolution. Readers still disagree on whether his « volonté générale » protects freedom or threatens it. Author controversy: Rousseau left his five children at the Paris foundling hospital.",
+   "note": "Rousseau was a citizen of Geneva, and the book was burned there the year it came out, days after Paris had burned his Émile; he had to flee to Neuchâtel, then ruled by the king of Prussia, and later to England. The first sentence here became one of the best-known lines of the Revolution. Readers still disagree on whether his « volonté générale » protects freedom or threatens it. Author controversy: Rousseau left his five children at the Paris foundling hospital.",
    "edition": "Du contrat social, éd. Georges Beaulavon, Société nouvelle de librairie et d'édition, 1903",
    "paragraphs": [
     {

@@ -11,7 +11,9 @@
 
 package app.ouilearn.ui.phrasebook
 
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -21,6 +23,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -33,6 +36,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -63,6 +67,7 @@ import app.ouilearn.ui.components.FrenchText
 import app.ouilearn.ui.components.HalfColumn
 import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.KeyHint
+import app.ouilearn.ui.components.LocalCentredColumn
 import app.ouilearn.ui.components.LocalFold
 import app.ouilearn.ui.components.NextKeyHint
 import app.ouilearn.ui.components.PageScaffold
@@ -73,6 +78,7 @@ import app.ouilearn.ui.components.Swipe
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.centredPage
+import app.ouilearn.ui.components.pageFoot
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.infoItem
@@ -217,22 +223,41 @@ fun PractiseScreen(situation: String? = null, onOpenSituation: (String) -> Unit,
         val d = drill ?: return@PageScaffold StillReading(padding)
         // Space or Enter shows the answers, and again brings another situation.
         KeyHandler { event -> event.isNextKey().also { if (it) { if (d.revealed) vm.next() else vm.reveal() } } }
-        val cueScroll = rememberScrollState()
+        // Each situation starts at its top, also when Next is pressed halfway down a long list.
+        val cueScroll = rememberSaveable(d.situation.id, saver = ScrollState.Saver) { ScrollState(0) }
         val fold = LocalFold.current
         if (fold != null) {
             FoldHalves(fold, Modifier.padding(padding).consumeWindowInsets(padding), first = { HalfColumn(rememberScrollState()) { SituationAsked(d) } }) {
-                HalfColumn(cueScroll) { SituationAnswers(d, vm, onOpenSituation) }
+                Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Box(Modifier.weight(1f)) { HalfColumn(cueScroll) { SituationAnswers(d, vm, onOpenSituation) } }
+                    if (d.revealed) NextSituation(vm::next, Modifier.widthIn(max = LocalCentredColumn.current))
+                }
             }
             return@PageScaffold
         }
-        ScrollCueBox(state = cueScroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.padding(padding).centredPage()) {
-            Column(
-                Modifier.fillMaxSize().verticalScroll(cueScroll).padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
-            ) {
-                SituationAsked(d)
-                SituationAnswers(d, vm, onOpenSituation)
+        // Next follows a list that fits on the page, and stays in view under one that scrolls.
+        Column(Modifier.padding(padding).centredPage()) {
+            ScrollCueBox(state = cueScroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.weight(1f, fill = false).fillMaxWidth(), endsBare = d.revealed) {
+                Column(
+                    Modifier.fillMaxWidth().verticalScroll(cueScroll).padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = if (d.revealed) 0.dp else 20.dp),
+                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                ) {
+                    SituationAsked(d)
+                    SituationAnswers(d, vm, onOpenSituation)
+                }
             }
+            if (d.revealed) NextSituation(vm::next)
+        }
+    }
+}
+
+/** The way to another situation, which is the last thing on the page as in the trainers. */
+@Composable
+private fun NextSituation(onNext: () -> Unit, modifier: Modifier = Modifier) {
+    Box(modifier.pageFoot().padding(start = 20.dp, end = 20.dp, top = 10.dp, bottom = 20.dp)) {
+        EndButton(onNext) {
+            Text(stringResource(Res.string.action_next))
+            NextKeyHint(Modifier.padding(start = 10.dp))
         }
     }
 }
@@ -279,7 +304,7 @@ private fun SituationAnswers(d: Drill, vm: PractiseViewModel, onOpenSituation: (
             val phrase = entry.term
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp), itemVerticalAlignment = Alignment.CenterVertically) {
                         FrenchText(fr(phrase), ExampleStyle.copy(fontFamily = LocalCardFont.current), answered = true)
                         CardTags(region = entry.region, register = entry.register)
                     }
@@ -295,14 +320,7 @@ private fun SituationAnswers(d: Drill, vm: PractiseViewModel, onOpenSituation: (
                 }
             }
         }
-        // As the ways on at the end of a round, with as much room above the pair as the page has under it.
-        Column(Modifier.padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            EndButton(vm::next) {
-                Text(stringResource(Res.string.action_next))
-                NextKeyHint(Modifier.padding(start = 10.dp))
-            }
-            EndLinks(stringResource(Res.string.practise_open) to { onOpenSituation(d.situation.id) })
-        }
+        Box(Modifier.padding(top = 4.dp)) { EndLinks(stringResource(Res.string.practise_open) to { onOpenSituation(d.situation.id) }) }
         return
     }
     Text(

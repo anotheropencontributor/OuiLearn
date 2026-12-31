@@ -23,7 +23,6 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.onFirst
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
@@ -747,8 +746,6 @@ class PracticeRoundsTest : RoundTests() {
                 asked += texts().first { it in titles || it == "Saying hello" }
                 press("Show expressions")
                 waitForIdle()
-                // Under forty expressions at the most.
-                onNodeWithText("Next").performScrollTo()
                 press("Next")
                 waitForIdle()
             }

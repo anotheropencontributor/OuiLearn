@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 88,
+ "version": 89,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -3359,7 +3359,6 @@
     }
    ],
    "uses": [
-    "disagree",
     "opinion"
    ],
    "tags": [

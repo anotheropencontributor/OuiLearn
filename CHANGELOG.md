@@ -107,6 +107,7 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - The sentences of the day in **Small words** are near your level, the second one on a large window too, and each can be kept in My notes.
 - The mix in **Common mistakes** and the situations in **What would you say?** are now near your level. You can still open any of them from its list.
 - After the answers in **What would you say?**, **Learn these expressions** leads to the situation's page, where you can add them to your cards.
+- **Next** in **What would you say?** stays on the screen when the list of answers is long, so you don't have to scroll to the end for it.
 - From B1, the gaps in **Expressions**, **Constructions**, and **Linking words** start typed. They used to start typed from B2. If you chose how to answer them, that stays. A wrong choice there is less often a phrase that could be right too.
 - In **Conjugation**, the verb written out on the first page from B1 is an irregular one near your level, such as « résoudre » or « craindre ».
 

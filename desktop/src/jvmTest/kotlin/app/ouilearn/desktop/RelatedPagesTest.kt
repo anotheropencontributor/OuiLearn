@@ -17,6 +17,8 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToIndexAction
@@ -304,11 +306,28 @@ class RelatedPagesTest : RoundTests() {
         waitFor("Thanking, and replying to thanks")
         press("Show expressions")
         waitForIdle()
-        // It is under a list that can be longer than the window.
-        onAllNodesWithText("Next").onFirst().performScrollTo()
         press("Next")
         waitForIdle()
         assertFalse(shows("Thanking, and replying to thanks"), texts().toString())
+    }
+
+    /** Disagreeing has about 30 expressions, which are far more than fit. */
+    @Test
+    fun nextStaysInViewUnderALongListOfExpressions() = play(page(PractiseRoute("disagree"))) {
+        waitFor("Show expressions")
+        press("Show expressions")
+        waitForIdle()
+        onAllNodesWithText("Learn these expressions").onFirst().assertIsNotDisplayed()
+        onAllNodesWithText("Next").onFirst().assertIsDisplayed()
+        onAllNodesWithText("Learn these expressions").onFirst().performScrollTo()
+        onAllNodesWithText("Next").onFirst().assertIsDisplayed()
+        press("Next")
+        waitForIdle()
+        // The next situation is read from its top.
+        onAllNodesWithText("What could you say?", substring = true).onFirst().assertIsDisplayed()
+        press("Show expressions")
+        waitForIdle()
+        onAllNodesWithText("What could you say?", substring = true).onFirst().assertIsDisplayed()
     }
 
     /** The drill shows a situation's expressions, and its page is where they can be added to the cards. */

@@ -569,7 +569,7 @@ private fun LearnPage(
                                 shapes = pressShapes(),
                                 modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).keepsScrollArrowOff(),
                             ) {
-                                Text(pluralStringResource(Res.plurals.lesson_start, count, count))
+                                Text(pluralStringResource(Res.plurals.lesson_start, count, count), textAlign = TextAlign.Center)
                             }
                             if (ui.record != null) {
                                 OutlinedButton(
@@ -934,7 +934,7 @@ private fun LessonWords(ui: LessonUi, onLearnWords: () -> Unit) {
     ) {
         if (fresh > 0) {
             FilledTonalButton(onClick = onLearnWords, shapes = pressShapes(), border = panelOutline(), modifier = Modifier.heightIn(min = 48.dp)) {
-                Text(stringResource(Res.string.lesson_end_words_add, fresh))
+                Text(stringResource(Res.string.lesson_end_words_add, fresh), textAlign = TextAlign.Center)
             }
         }
     }

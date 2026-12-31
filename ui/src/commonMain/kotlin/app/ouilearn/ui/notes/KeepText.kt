@@ -34,6 +34,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -104,7 +105,7 @@ fun KeepTextDialog(notes: OpenNotes, onCards: () -> Unit, onOpen: (String) -> Un
                     close()
                     notes.keepText(text, name, onOpen)
                 },
-            ) { Text(stringResource(Res.string.keep_text_confirm)) }
+            ) { Text(stringResource(Res.string.keep_text_confirm), textAlign = TextAlign.Center) }
         },
         dismissButton = {
             TextButton(onClick = close) { Text(stringResource(Res.string.action_cancel)) }

@@ -103,9 +103,10 @@ fun ProgressPartScreen(part: ProgressPart, onBack: () -> Unit, onOpenRoutineItem
         },
     )
     val bar: @Composable () -> Unit = {
-        ScreenBar(title, onBack = onBack) {
+        ScreenBar(title, onBack = onBack) { barActions ->
             TopAppBar(
                 title = { BarTitle(title) },
+                actions = barActions,
                 navigationIcon = {
                     val back = stringResource(Res.string.action_back)
                     Tip(back) { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = back) } }

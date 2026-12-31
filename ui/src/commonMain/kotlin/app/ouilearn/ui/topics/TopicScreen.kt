@@ -65,6 +65,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
@@ -391,7 +392,7 @@ private fun TopicHead(ui: TopicUi, titled: Boolean, onPractise: () -> Unit, onFo
                 }
             }
             PanelButtons {
-                Button(onClick = onPractise, shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.topics_study)) }
+                Button(onClick = onPractise, shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.topics_study), textAlign = TextAlign.Center) }
                 FilledTonalButton(onClick = onFocus, shapes = pressShapes(), border = panelOutline(), modifier = Modifier.heightIn(min = 48.dp)) {
                     if (focused) {
                         Icon(Icons.Outlined.Check, contentDescription = null, modifier = Modifier.size(18.dp))
@@ -492,7 +493,7 @@ private fun WordsHeading(title: String, words: List<TopicWord>, onAdd: (List<Str
                     contentPadding = PaddingValues(vertical = Spacing.s),
                     modifier = Modifier.heightIn(min = 48.dp),
                 ) {
-                    Text(pluralStringResource(Res.plurals.topics_add_next, next.size, next.size))
+                    Text(pluralStringResource(Res.plurals.topics_add_next, next.size, next.size), textAlign = TextAlign.Center)
                 }
             }
         },
@@ -552,7 +553,7 @@ private fun AddButton(label: String, named: String, onClick: () -> Unit) {
         border = panelOutline(),
         contentPadding = PaddingValues(horizontal = Spacing.l),
         modifier = Modifier.semantics { contentDescription = named },
-    ) { Text(label) }
+    ) { Text(label, textAlign = TextAlign.Center) }
 }
 
 /** Asks whether a topic's words should come before every other new card or be mixed in with them. */

@@ -36,6 +36,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -213,7 +214,7 @@ private fun ColumnScope.AboutNote(editor: NoteEditor, about: About, onOpen: (Any
                         shapes = pressShapes(),
                         border = panelOutline(),
                         modifier = Modifier.heightIn(min = 48.dp),
-                    ) { Text(pluralStringResource(Res.plurals.study_practise_slipped, about.words.size, about.words.size)) }
+                    ) { Text(pluralStringResource(Res.plurals.study_practise_slipped, about.words.size, about.words.size), textAlign = TextAlign.Center) }
                 }
             }
         }

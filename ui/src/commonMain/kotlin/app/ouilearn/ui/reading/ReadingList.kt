@@ -78,6 +78,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -540,6 +541,7 @@ private fun FirstText(text: ReadingText, position: ReadingPosition?, known: Know
                                 else -> Res.string.reading_read_it
                             },
                         ),
+                        textAlign = TextAlign.Center,
                     )
                 }
             }

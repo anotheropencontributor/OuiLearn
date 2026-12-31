@@ -11,6 +11,7 @@
 
 package app.ouilearn.ui.reading
 
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -49,6 +50,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -61,6 +63,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.isTraversalGroup
@@ -97,6 +100,7 @@ import app.ouilearn.ui.components.LevelChips
 import app.ouilearn.ui.components.LocalPageWindow
 import app.ouilearn.ui.components.LocalRegion
 import app.ouilearn.ui.components.LocalWideLayout
+import app.ouilearn.ui.components.MOST_FOOT
 import app.ouilearn.ui.components.MessageHost
 import app.ouilearn.ui.components.PageColumn
 import app.ouilearn.ui.components.PageScaffold
@@ -113,6 +117,8 @@ import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.errorsAsText
+import app.ouilearn.ui.components.fillPage
+import app.ouilearn.ui.components.fillsPage
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.onOneLine
@@ -523,6 +529,27 @@ internal fun Foot(side: Dp = Spacing.l, stays: Boolean = true, content: @Composa
     verticalArrangement = Arrangement.spacedBy(Spacing.s),
     content = content,
 )
+
+/**
+ * A page with [content] that scrolls over its [foot]. Where the foot would take half of the page or more, as
+ * at a large text size on a small phone, it scrolls along as the end of [content].
+ */
+@Composable
+internal fun ScrollsOverFoot(modifier: Modifier, scroll: ScrollState = rememberScrollState(), foot: (@Composable ColumnScope.() -> Unit)?, content: @Composable ColumnScope.() -> Unit) {
+    var page by remember { mutableIntStateOf(0) }
+    var footHeight by remember { mutableIntStateOf(0) }
+    val along = footHeight > page * MOST_FOOT
+    val end = @Composable { stays: Boolean -> if (foot != null) Box(Modifier.onSizeChanged { footHeight = it.height }) { Foot(stays = stays, content = foot) } }
+    Column(modifier.onSizeChanged { page = it.height }) {
+        ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.weight(1f, fill = fillsPage).fillMaxWidth()) {
+            Column(Modifier.fillPage().verticalScroll(scroll)) {
+                Column(Modifier.fillMaxWidth().padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = if (along && foot != null) Spacing.s else Spacing.xl), content = content)
+                if (along) end(false)
+            }
+        }
+        if (!along) end(true)
+    }
+}
 
 /** Saves the text, or on a narrow page shows what the message in the field says first. */
 @Composable

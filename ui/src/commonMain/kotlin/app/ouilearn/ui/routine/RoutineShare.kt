@@ -30,6 +30,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboard
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.reading.OwnTextForm
@@ -47,6 +48,7 @@ import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.SideBySideOrStacked
 import app.ouilearn.ui.components.fillPage
 import app.ouilearn.ui.components.fillsPage
+import app.ouilearn.ui.components.pageFoot
 import app.ouilearn.ui.components.pageFootRoom
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.selectableTextStop
@@ -181,7 +183,7 @@ internal fun SharePage(title: String, body: String, shared: ShareMessage?, onBac
                     notices(message)
                 }
             }
-            SendButtons(message, snackbar, Modifier.fillMaxWidth().padding(start = Spacing.l, end = Spacing.l, top = Spacing.m, bottom = pageFootRoom))
+            SendButtons(message, snackbar, Modifier.pageFoot().fillMaxWidth().padding(start = Spacing.l, end = Spacing.l, top = Spacing.m, bottom = pageFootRoom))
         }
     }
 }
@@ -226,7 +228,7 @@ private fun SendButtons(message: ShareMessage, snackbar: SnackbarHostState, modi
     SideBySideOrStacked(modifier) {
         val copyText = stringResource(Res.string.routine_share_copy)
         if (share == null) {
-            Button(onClick = copy, enabled = !message.isTooLong, shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp)) { Text(copyText) }
+            Button(onClick = copy, enabled = !message.isTooLong, shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp)) { Text(copyText, textAlign = TextAlign.Center) }
         } else {
             PaleButton(copyText, enabled = !message.isTooLong, onClick = copy)
             Button(onClick = { if (!share(message.text)) copy() }, enabled = !message.isTooLong, shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.share_send)) }

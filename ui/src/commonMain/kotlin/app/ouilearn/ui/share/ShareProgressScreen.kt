@@ -221,9 +221,10 @@ internal fun PicturePage(
             }
             PageScaffold(
                 topBar = {
-                    ScreenBar(title, onBack = onBack) {
+                    ScreenBar(title, onBack = onBack) { barActions ->
                         TopAppBar(
                             title = { BarTitle(title) },
+                            actions = barActions,
                             navigationIcon = {
                                 val back = stringResource(Res.string.action_back)
                                 Tip(back) { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = back) } }
@@ -422,7 +423,7 @@ private fun InWords(words: String, snackbar: SnackbarHostState) {
                 },
                 contentPadding = PaddingValues(end = 24.dp),
                 modifier = Modifier.heightIn(min = 48.dp),
-            ) { Text(stringResource(Res.string.share_copy_words)) }
+            ) { Text(stringResource(Res.string.share_copy_words), textAlign = TextAlign.Center) }
         }
     }
 }
@@ -517,8 +518,8 @@ private fun WordRow(word: SharedWord, onPick: (SharedWord) -> Unit) = ListItem(
 )
 
 @Composable
-private fun NothingYet(body: String) {
-    Panel(Modifier.fillMaxWidth().padding(16.dp)) {
+private fun NothingYet(body: String) = Scrolling(Modifier.fillMaxSize(), Alignment.CenterHorizontally) {
+    Panel(Modifier.fillMaxWidth().padding(top = 16.dp)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
             Text(stringResource(Res.string.share_empty_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
             Text(body, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)

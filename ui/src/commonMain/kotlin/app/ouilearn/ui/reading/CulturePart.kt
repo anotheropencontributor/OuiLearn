@@ -61,6 +61,7 @@ import app.ouilearn.ui.components.PlaceRow
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.TitledMargins
 import app.ouilearn.ui.components.Unfold
+import app.ouilearn.ui.components.WholeText
 import app.ouilearn.ui.components.WrappingRow
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.bleed
@@ -122,7 +123,7 @@ internal fun FirstCulture(text: ReadingText, modifier: Modifier, onOpen: () -> U
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(stringResource(Res.string.culture_next), style = MaterialTheme.typography.labelLarge)
                 Column {
-                    Text(
+                    WholeText(
                         saidInFrench(fr(text.title)),
                         style = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current),
                         modifier = Modifier.semantics { heading() },

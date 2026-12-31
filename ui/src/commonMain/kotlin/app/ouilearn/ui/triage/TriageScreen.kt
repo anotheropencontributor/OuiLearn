@@ -378,14 +378,11 @@ fun TriageScreen(onClose: () -> Unit, onPickWords: () -> Unit) {
                     FoldHalves(fold, first = { HalfColumn(rememberScrollState()) { said() } }) { HalfColumn(rememberScrollState()) { done() } }
                     return@Column
                 }
-                Column(
-                    Modifier.fillMaxSize().padding(32.dp),
-                    verticalArrangement = Arrangement.Center,
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    said()
-                    Spacer(Modifier.heightIn(min = 24.dp))
-                    done()
+                HalfColumn(rememberScrollState()) {
+                    Column(Modifier.padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                        said()
+                        done()
+                    }
                 }
                 return@Column
             }

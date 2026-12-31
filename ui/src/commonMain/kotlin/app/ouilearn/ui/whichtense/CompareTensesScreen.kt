@@ -46,7 +46,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalDensity
@@ -61,6 +60,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -88,6 +88,7 @@ import app.ouilearn.ui.components.SheetTitle
 import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.TextInfoButton
 import app.ouilearn.ui.components.TitledMargins
+import app.ouilearn.ui.components.WholeText
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
@@ -169,7 +170,7 @@ fun CompareTensesScreen(onBack: () -> Unit, onOpenLink: (AppLink) -> Unit, onOpe
                     Part(stringResource(Res.string.compare_tenses_si)) { Tiles(part(SI), open) }
                     Part(stringResource(Res.string.compare_tenses_moods)) { Tiles(part(MOODS), open) }
                     Button({ onOpenLink(AppLink(LinkKind.WhichTense, "", "")) }, modifier = (if (across) Modifier else Modifier.fillMaxWidth()).heightIn(min = 48.dp), shapes = pressShapes()) {
-                        Text(stringResource(Res.string.compare_tenses_practise))
+                        Text(stringResource(Res.string.compare_tenses_practise), textAlign = TextAlign.Center)
                     }
                     NotesOnPage(page, onOpenNote)
                 }
@@ -227,7 +228,7 @@ private fun Tiles(rows: List<TenseRow>, onOpen: (TenseRow) -> Unit) = BoxWithCon
                     Panel({ onOpen(row) }, Modifier.weight(1f).fillMaxHeight()) {
                         Column(Modifier.padding(TitledMargins), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                             Text(tenseNameWithHint(row.tense).replaceFirstChar(Char::uppercase), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-                            Text(saidInFrench(fr(row.fr)), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
+                            WholeText(saidInFrench(fr(row.fr)), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
                             Text(meaning(row), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }

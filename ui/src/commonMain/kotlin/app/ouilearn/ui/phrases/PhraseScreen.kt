@@ -26,6 +26,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.deck.PhraseFamily
@@ -214,7 +215,7 @@ private fun QuestionStatus(vm: PhraseViewModel, onSetup: () -> Unit) {
     val round by vm.round.collectAsStateWithLifecycle()
     RoundOverview(round.index, round.length) {
         OutlinedButton(onClick = onSetup, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-            Text(stringResource(Res.string.conj_change_setup))
+            Text(stringResource(Res.string.conj_change_setup), textAlign = TextAlign.Center)
         }
     }
 }
@@ -242,7 +243,7 @@ private fun Results(vm: PhraseViewModel, results: PhraseResults, settings: Setti
         val toAdd = results.missed.filter { it.id !in inQueue && it.id !in own }
         if (toAdd.size > 1) {
             FilledTonalButton(onClick = { vm.add(toAdd) }, shapes = pressShapes(), border = panelOutline(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                Text(stringResource(Res.string.phrase_study_all))
+                Text(stringResource(Res.string.phrase_study_all), textAlign = TextAlign.Center)
             }
         }
     }

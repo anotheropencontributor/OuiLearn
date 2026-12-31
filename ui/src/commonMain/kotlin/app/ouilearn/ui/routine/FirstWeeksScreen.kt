@@ -69,7 +69,7 @@ import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.rememberFoldColumns
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.reading.CloseBar
-import app.ouilearn.ui.reading.Foot
+import app.ouilearn.ui.reading.ScrollsOverFoot
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.first_weeks_body
 import app.ouilearn.ui.res.first_weeks_no
@@ -118,23 +118,9 @@ fun FirstWeeksScreen(onClose: () -> Unit) {
                 val titles = named ?: return@PageScaffold StillReading(padding)
                 // As it was found, also while the page closes after keeping a new one.
                 val here = remember(course) { all.like(course)?.id }
-                Column(Modifier.padding(padding).fillMaxSize()) {
-                    Scrolling(Modifier.weight(1f).fillMaxWidth()) {
-                        Text(fr(name), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
-                        Quiet(stringResource(Res.string.routine_first_weeks_intro, s.startLevel.name), Modifier.padding(top = Spacing.xs))
-                        if (here != null) Quiet(stringResource(Res.string.routine_weeks_have), Modifier.padding(top = Spacing.m))
-                        if (columns) {
-                            val sides = rememberFoldColumns(Spacing.xxl)
-                            Row(Modifier.padding(top = Spacing.xl).then(sides.modifier), horizontalArrangement = Arrangement.spacedBy(sides.gap)) {
-                                course.weeks.forEachIndexed { i, week -> WeekPlan(week, titles, Modifier.weight(if (i == 0) sides.first else sides.second)) }
-                            }
-                        } else {
-                            course.weeks.forEach { WeekPlan(it, titles, Modifier.padding(top = Spacing.xl)) }
-                        }
-                        ScrolledNote(stringResource(Res.string.routine_first_weeks_note))
-                        ScrolledFullestDay(s, course.weeks.first().toUse(name, here.orEmpty()), emptySet())
-                    }
-                    Foot {
+                ScrollsOverFoot(
+                    Modifier.padding(padding).fillMaxSize(),
+                    foot = {
                         val start = { beside: Boolean ->
                             if (!pressed) {
                                 pressed = true
@@ -151,7 +137,21 @@ fun FirstWeeksScreen(onClose: () -> Unit) {
                             }
                             if (room) FootNote(stringResource(Res.string.routine_first_weeks_note)) else Quiet(stringResource(Res.string.routines_full, Routine.MAX_SAVED), align = TextAlign.Center)
                         }
+                    },
+                ) {
+                    Text(fr(name), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
+                    Quiet(stringResource(Res.string.routine_first_weeks_intro, s.startLevel.name), Modifier.padding(top = Spacing.xs))
+                    if (here != null) Quiet(stringResource(Res.string.routine_weeks_have), Modifier.padding(top = Spacing.m))
+                    if (columns) {
+                        val sides = rememberFoldColumns(Spacing.xxl)
+                        Row(Modifier.padding(top = Spacing.xl).then(sides.modifier), horizontalArrangement = Arrangement.spacedBy(sides.gap)) {
+                            course.weeks.forEachIndexed { i, week -> WeekPlan(week, titles, Modifier.weight(if (i == 0) sides.first else sides.second)) }
+                        }
+                    } else {
+                        course.weeks.forEach { WeekPlan(it, titles, Modifier.padding(top = Spacing.xl)) }
                     }
+                    ScrolledNote(stringResource(Res.string.routine_first_weeks_note))
+                    ScrolledFullestDay(s, course.weeks.first().toUse(name, here.orEmpty()), emptySet())
                 }
             }
         }

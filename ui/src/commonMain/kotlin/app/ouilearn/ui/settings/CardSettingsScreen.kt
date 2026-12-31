@@ -67,9 +67,10 @@ fun CardSettingsScreen(onBack: () -> Unit) {
     val title = stringResource(Res.string.settings_cards)
     PageScaffold(
         topBar = {
-            ScreenBar(title, onBack = onBack) {
+            ScreenBar(title, onBack = onBack) { barActions ->
                 TopAppBar(
                     title = { BarTitle(title) },
+                    actions = barActions,
                     navigationIcon = {
                         Tip(stringResource(Res.string.action_back)) {
                             IconButton(onClick = onBack) {

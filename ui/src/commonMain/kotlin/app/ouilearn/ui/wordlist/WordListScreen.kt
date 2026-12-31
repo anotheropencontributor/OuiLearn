@@ -284,7 +284,7 @@ private fun Fields(vm: WordListViewModel, lines: Int, onMessage: (Launch.Receive
 private fun IconButtonWithText(icon: ImageVector, text: String, onClick: () -> Unit) =
     FilledTonalButton(onClick, shapes = pressShapes(), border = panelOutline(), modifier = Modifier.heightIn(min = 48.dp)) {
         Icon(icon, contentDescription = null, modifier = Modifier.padding(end = Spacing.s).size(18.dp))
-        Text(text)
+        Text(text, textAlign = TextAlign.Center)
     }
 
 /** What each line gives, with the button that adds the cards under it. [onBack] leads to the list where it isn't beside this. */

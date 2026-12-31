@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -28,7 +29,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material3.Button
@@ -87,7 +87,6 @@ import app.ouilearn.ui.components.PageColumn
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.PlaceDivider
 import app.ouilearn.ui.components.ReadableWidth
-import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.TWO_PANE_WIDTH
 import app.ouilearn.ui.components.Tip
@@ -99,7 +98,7 @@ import app.ouilearn.ui.components.rememberFoldColumns
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.platform.BackHandler
-import app.ouilearn.ui.reading.Foot
+import app.ouilearn.ui.reading.ScrollsOverFoot
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_delete
 import app.ouilearn.ui.res.action_done
@@ -291,26 +290,20 @@ private fun WeeksPage(
     PageScaffold(topBar = { BackBar(stringResource(Res.string.routine_screen_title), onBack) { CourseActions(kept, null, vm, naming, open.share) } }) { padding ->
         val scroll = rememberScrollState()
         val done by vm.done.collectAsStateWithLifecycle()
-        Column(Modifier.padding(padding).fillMaxSize()) {
-            ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.weight(1f).fillMaxWidth()) {
-                Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl)) {
-                    CourseName(kept.course)
-                    StartRow(kept.course, today, Modifier.padding(top = Spacing.xs)) { naming.start = true }
-                    ShareProgressIn(kept, null, s, vm, open.progress, Modifier)
-                    WithEdit(kept.course, moving, onMoving) { Quiet(courseText(kept.course, today = null)) }
-                    if (moving) MovingHint(kept.course) else Quiet(stringResource(Res.string.routine_weeks_open), Modifier.padding(bottom = Spacing.s))
-                    WeeksToOpen(kept.course, today, at.inUse, unfinishedIn(kept.course, at.inUse, vm), scroll, s.haptics, stays.takeIf { moving }, shown = null, open.week)
-                    AddWeek(kept.course) { (if (moving) stays else changes).add(kept.course.weeks.last().number, false) }
-                    ScrolledNote(stringResource(Res.string.routine_weeks_stay))
-                    at.next?.takeIf { it.items.isNotEmpty() }?.let { ScrolledFullestDay(s, it.toUse(kept.course.name, kept.id), done.orEmpty()) }
-                }
-            }
-            val next = at.next
-            if (next != null && (next.items.isNotEmpty() || next.number == at.inUse)) {
-                Foot {
-                    UseWeek(kept, next, s, courses, vm, Modifier.fillMaxWidth(), stringResource(Res.string.routine_weeks_stay))
-                }
-            }
+        val next = at.next
+        val foot: (@Composable ColumnScope.() -> Unit)? = if (next == null || (next.items.isEmpty() && next.number != at.inUse)) null else {
+            { UseWeek(kept, next, s, courses, vm, Modifier.fillMaxWidth(), stringResource(Res.string.routine_weeks_stay)) }
+        }
+        ScrollsOverFoot(Modifier.padding(padding).fillMaxSize(), scroll, foot) {
+            CourseName(kept.course)
+            StartRow(kept.course, today, Modifier.padding(top = Spacing.xs)) { naming.start = true }
+            ShareProgressIn(kept, null, s, vm, open.progress, Modifier)
+            WithEdit(kept.course, moving, onMoving) { Quiet(courseText(kept.course, today = null)) }
+            if (moving) MovingHint(kept.course) else Quiet(stringResource(Res.string.routine_weeks_open), Modifier.padding(bottom = Spacing.s))
+            WeeksToOpen(kept.course, today, at.inUse, unfinishedIn(kept.course, at.inUse, vm), scroll, s.haptics, stays.takeIf { moving }, shown = null, open.week)
+            AddWeek(kept.course) { (if (moving) stays else changes).add(kept.course.weeks.last().number, false) }
+            ScrolledNote(stringResource(Res.string.routine_weeks_stay))
+            at.next?.takeIf { it.items.isNotEmpty() }?.let { ScrolledFullestDay(s, it.toUse(kept.course.name, kept.id), done.orEmpty()) }
         }
     }
 }
@@ -419,23 +412,21 @@ private fun WeekPage(id: String, number: Int, onBack: () -> Unit, open: CourseLi
         val s = own ?: return@PageScaffold
         if (kept == null || week == null) return@PageScaffold StillReading(padding)
         val scroll = rememberScrollState()
-        Column(Modifier.padding(padding).fillMaxSize()) {
-            ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.weight(1f).fillMaxWidth()) {
-                Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl)) {
-                    val name = kept.course.name?.let { fr(it) }
-                    Text(week.about?.let { fr(it) } ?: name ?: stringResource(Res.string.routine_week, number), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
-                    val under = listOfNotNull(name.takeIf { week.about != null }, weekStart(week)).joinToString(" · ")
-                    if (under.isNotEmpty()) Quiet(under, Modifier.padding(top = Spacing.xs))
-                    WeekSteps(routineViewModel(WeekOf(id, number)), dated = week.start != null, shown = null, removed = week.takeIf { removed != null }?.routine(kept.course.name), onStep = { open.step(number, it) }, onAdd = { open.add(number) })
-                    ShareProgressIn(kept, number, s, vm, open.progress, Modifier.padding(top = Spacing.s))
-                    ScrolledNote(stringResource(Res.string.routine_week_changes))
-                    if (week.items.isNotEmpty()) ScrolledFullestDay(s, week.toUse(kept.course.name, kept.id), vm.done.collectAsStateWithLifecycle().value.orEmpty())
-                }
-            }
-            Foot {
+        ScrollsOverFoot(
+            Modifier.padding(padding).fillMaxSize(),
+            foot = {
                 UseWeek(kept, week, s, courses.orEmpty(), vm, Modifier.fillMaxWidth())
                 FootNote(stringResource(Res.string.routine_week_changes))
-            }
+            },
+        ) {
+            val name = kept.course.name?.let { fr(it) }
+            Text(week.about?.let { fr(it) } ?: name ?: stringResource(Res.string.routine_week, number), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
+            val under = listOfNotNull(name.takeIf { week.about != null }, weekStart(week)).joinToString(" · ")
+            if (under.isNotEmpty()) Quiet(under, Modifier.padding(top = Spacing.xs))
+            WeekSteps(routineViewModel(WeekOf(id, number)), dated = week.start != null, shown = null, removed = week.takeIf { removed != null }?.routine(kept.course.name), onStep = { open.step(number, it) }, onAdd = { open.add(number) })
+            ShareProgressIn(kept, number, s, vm, open.progress, Modifier.padding(top = Spacing.s))
+            ScrolledNote(stringResource(Res.string.routine_week_changes))
+            if (week.items.isNotEmpty()) ScrolledFullestDay(s, week.toUse(kept.course.name, kept.id), vm.done.collectAsStateWithLifecycle().value.orEmpty())
         }
     }
 }

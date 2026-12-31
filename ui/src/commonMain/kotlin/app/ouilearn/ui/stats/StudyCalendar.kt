@@ -78,6 +78,7 @@ import app.ouilearn.ui.res.stats_days_studied
 import app.ouilearn.ui.res.stats_next_month
 import app.ouilearn.ui.res.stats_prev_month
 import app.ouilearn.ui.res.stats_tap_day_hint
+import app.ouilearn.ui.theme.LocalHighContrast
 import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.flow.map
 import kotlinx.datetime.DateTimeUnit
@@ -209,7 +210,7 @@ internal fun CalendarCard(days: List<Pair<LocalDate, Int>>, goalDays: Set<LocalD
                                 val fg = when {
                                     goalMet -> MaterialTheme.colorScheme.onPrimary
                                     studied -> MaterialTheme.colorScheme.onPrimaryContainer
-                                    isFuture -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f)
+                                    isFuture -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = if (LocalHighContrast.current) 0.8f else 0.4f)
                                     else -> MaterialTheme.colorScheme.onSurface
                                 }
                                 val borderColor = when {
@@ -220,20 +221,22 @@ internal fun CalendarCard(days: List<Pair<LocalDate, Int>>, goalDays: Set<LocalD
                                 }
                                 val dayDesc = "${detailFormatter(date)}, ${pluralStringResource(Res.plurals.stats_chart_summary, count, grouped(count))}" +
                                     if (goalMet) ", " + stringResource(Res.string.stats_calendar_goal_met) else ""
+                                val comingDay = detailFormatter(date)
                                 Box(
                                     modifier = Modifier
                                         .weight(1f)
                                         .height(48.dp)
                                         .clip(CircleShape)
                                         .then(
-                                            if (!isFuture) Modifier.clickable(null, ripple(focusRingShape = CircleShape), role = Role.Button) {
+                                            // A day to come is no button, so its number would be read again after its date.
+                                            if (isFuture) Modifier.clearAndSetSemantics { contentDescription = comingDay }
+                                            else Modifier.clickable(null, ripple(focusRingShape = CircleShape), role = Role.Button) {
                                                 place.day = if (place.day == date) null else date
-                                            } else Modifier,
-                                        )
-                                        .semantics {
-                                            contentDescription = dayDesc
-                                            if (isSelected) selected = true
-                                        },
+                                            }.semantics {
+                                                contentDescription = dayDesc
+                                                if (isSelected) selected = true
+                                            },
+                                        ),
                                     contentAlignment = Alignment.Center,
                                 ) {
                                     Box(

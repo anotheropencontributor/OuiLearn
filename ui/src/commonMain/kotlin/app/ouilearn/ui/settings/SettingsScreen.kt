@@ -459,9 +459,10 @@ fun SettingsScreen(
             val title = stringResource(openFolder?.takeIf { !twoPane }?.title ?: Res.string.nav_settings)
             val inFolder = openFolder != null && trimmedQuery.isEmpty() && !twoPane
             // In a folder, the bar goes back to the list of folders.
-            ScreenBar(title, onBack = if (inFolder) ({ openName = null }) else null) {
+            ScreenBar(title, onBack = if (inFolder) ({ openName = null }) else null) { barActions ->
                 TopAppBar(
                     title = { BarTitle(title) },
+                    actions = barActions,
                     navigationIcon = {
                         if (inFolder) {
                             Tip(stringResource(Res.string.action_back)) {

@@ -429,7 +429,7 @@ private fun ExpressionCard(entry: Entry, s: SituationUi, vm: SituationViewModel,
                 ) {
                     Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text(stringResource(Res.string.word_add))
+                    Text(stringResource(Res.string.word_add), textAlign = TextAlign.Center)
                 }
             }
         }

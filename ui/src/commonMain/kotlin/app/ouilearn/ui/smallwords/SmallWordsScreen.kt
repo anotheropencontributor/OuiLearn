@@ -42,6 +42,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.deck.Level
@@ -415,7 +416,7 @@ internal fun RuleSheet(group: WordGroup, places: List<Place>, words: SmallWords,
                 SheetTitle()
                 HowOneWorks(group, places, words, links, onOpenLink)
                 if (onPractise != null) {
-                    Button(onPractise, modifier = Modifier.heightIn(min = 48.dp).keepsScrollArrowOff(), shapes = pressShapes()) { Text(stringResource(Res.string.words_practise)) }
+                    Button(onPractise, modifier = Modifier.heightIn(min = 48.dp).keepsScrollArrowOff(), shapes = pressShapes()) { Text(stringResource(Res.string.words_practise), textAlign = TextAlign.Center) }
                 }
             }
         }

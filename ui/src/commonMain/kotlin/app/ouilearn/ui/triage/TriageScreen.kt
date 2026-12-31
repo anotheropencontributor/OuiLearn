@@ -213,28 +213,36 @@ class TriageViewModel(
         saving = true
         viewModelScope.launch {
             try {
-                var undone = false
-                while (true) {
-                    val (id, choice) = history.pop() ?: break
-                    val entry = deck.getAll(listOf(id))[id] ?: continue
-                    // Studied or changed elsewhere since: undoing would lose that, so skip it.
-                    if (study.undoSort(listOf(id), choice).isEmpty()) continue
-                    _state.value.entry?.let { queue.addFirst(it) }
-                    queue.removeAll { it.id == id }
-                    queue.addFirst(entry)
-                    _state.update {
-                        val count = it.counts[choice] ?: 0
-                        if (count > 0) it.copy(sorted = it.sorted - 1, counts = it.counts + (choice to count - 1)) else it
-                    }
-                    undone = true
-                    break
+                // A word that has left the history is put back also when the page closes meanwhile.
+                val undone = withContext(NonCancellable) { undoLast() }
+                if (undone == null) {
+                    // Nothing left that could be undone: keep the current word on screen rather than
+                    // skipping past it, and grey out Undo.
+                    _state.update { it.copy(canUndo = false) }
+                    return@launch
                 }
-                // Nothing left that could be undone: keep the current word on screen rather than
-                // skipping past it, and grey out Undo.
-                if (undone) show() else _state.update { it.copy(canUndo = false) }
+                val (entry, choice) = undone
+                _state.value.entry?.let { queue.addFirst(it) }
+                queue.removeAll { it.id == entry.id }
+                queue.addFirst(entry)
+                _state.update {
+                    val count = it.counts[choice] ?: 0
+                    if (count > 0) it.copy(sorted = it.sorted - 1, counts = it.counts + (choice to count - 1)) else it
+                }
+                show()
             } finally {
                 saving = false
             }
+        }
+    }
+
+    /** Puts the last word sorted back to new, and returns it. Null when there is none. */
+    private suspend fun undoLast(): Pair<Entry, Sort>? {
+        while (true) {
+            val (id, choice) = history.pop() ?: return null
+            val entry = deck.getAll(listOf(id))[id] ?: continue
+            // Studied or changed elsewhere since: undoing would lose that, so skip it.
+            if (study.undoSort(listOf(id), choice).isNotEmpty()) return entry to choice
         }
     }
 

@@ -53,6 +53,8 @@ import app.ouilearn.core.text.VerbTense
 import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.Launch
+import app.ouilearn.ui.notes.OpenNotes
+import app.ouilearn.ui.routine.RoutineViewModel
 import app.ouilearn.ui.routine.reminderItem
 import java.awt.datatransfer.ClipboardOwner
 import java.awt.datatransfer.DataFlavor
@@ -109,6 +111,25 @@ class RoutinePagesTest {
             waitFor { app.routine.items.size == 2 }
             assertEquals(RoutineItem(RoutineKind.Conjugation, 25, "Subjonctif"), app.routine.items.last())
         }
+    }
+
+    @Test
+    fun aStepPutBackPushesNoOtherOneOutOfAFullRoutine() = withApp { app ->
+        val tenses = VerbTense.entries.take(Routine.MAX_ITEMS + 1).map { RoutineItem(RoutineKind.Conjugation, 10, it.name) }
+        app.uses(Routine(items = tenses.take(Routine.MAX_ITEMS)))
+        val notes = OpenNotes(app.container)
+        val page = RoutineViewModel(app.container)
+        page.remove(tenses.first().step, notes)
+        val undo = runBlocking { notes.message.first { it != null } }!!.act
+        page.routine { it.copy(items = it.items + tenses.last()) }
+        runBlocking {
+            app.container.settings.settings.first { it.routine.items == tenses.drop(1) }
+            undo()
+        }
+        assertEquals(tenses.drop(1), app.routine.items)
+        app.uses(Routine(items = tenses.drop(2)))
+        runBlocking { undo() }
+        assertEquals(listOf(tenses.first()) + tenses.drop(2), app.routine.items)
     }
 
     @Test

@@ -179,7 +179,8 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null,
             // With its days written out, as the days of the routine can be fewer without it.
             val removed = before.items[at].let { if (it.kind.named) it else it.copy(days = before.daysOf(it)) }
             notes?.say(Res.string.routine_step_removed) {
-                val putBack = { r: Routine -> if (r.items.any { it.step == step }) r else r.copy(items = r.items.take(at) + removed + r.items.drop(at)) }
+                // In a routine that was filled up meanwhile, another step would go for it.
+                val putBack = { r: Routine -> if (r.items.size >= Routine.MAX_ITEMS || r.items.any { it.step == step }) r else r.copy(items = r.items.take(at) + removed + r.items.drop(at)) }
                 if (week != null) return@say change(putBack)
                 // Put first or paused meanwhile, it no longer has its number, and another routine can.
                 val inUse = data.settings.current().routinesInUse

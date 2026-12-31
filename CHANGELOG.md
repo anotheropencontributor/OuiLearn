@@ -75,6 +75,7 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - At the end of a lesson you do again, the points shown are the ones it added. A lesson's points no longer go down after a better round with fewer exercises.
 - A typed answer in a lesson that is wrong only because of its accents says so. Putting words in order says when one is extra, and **Check** waits until the sentence has enough words. A line under it says how many are left to place.
 - At A1, the lessons **More verbs in the présent** and **Talk about the weather** come earlier. Lessons you've done stay done, and routines keep their lessons.
+- A lesson's conversation stops when you go to another page. It used to go on over the next one. A sentence you tap while it plays is now read in full, in place of the rest.
 - Lessons explain the imparfait with the words a course uses: a description, a habit, or an action that was going on.
 - The explanations in many lessons and common mistakes and some notes on the reading texts are in plainer words, and a few lessons have a clearer title.
 
@@ -164,7 +165,6 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - When you build a sentence from tiles, the number keys pick the tiles, Backspace takes the last one back, and Enter checks the sentence. Shift and an arrow move the tile with the frame, and a right-click on a tile has a menu that does the same.
 - With a step open beside your routine, Esc closes the step. It used to leave the page.
 - Space after a click on **Undo** shows the answer. It used to press **Undo** again.
-- A lesson's conversation stops when you go to another page. It used to go on over the next one. A sentence you click while it plays is now read in full, in place of the rest.
 - While OuiLearn is in the tray, no card is read aloud, and a text you listen to pauses.
 - Now and then, no key worked after the window came back from the tray until you clicked in it. OuiLearn now puts that right by itself. On Linux desktops with the older kind of tray, the keyboard also works as soon as OuiLearn opens.
 - Ctrl Enter starts studying after a click on a button too. It used to press that button again.

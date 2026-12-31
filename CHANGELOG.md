@@ -177,6 +177,7 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - In French, times are on the 24-hour clock whatever your device is set to, and in Québec French a whole hour is « 19 h ».
 - In **Reading**, a text about France has a tag, as one about Québec does.
 - Spacing is more even on cards, tiles, and texts, and the small buttons for filters and levels are a little taller.
+- The card that starts a round in **Conjugation** names your level over its title, and **Change** has an outline.
 - On a phone held half open like a book, pages with two columns, such as **Browse** and **Progress**, meet at the fold.
 - On a phone on its side, the reason after an answer stands beside the question. There was no room for it under the question.
 - Large text no longer breaks long synonyms or the times under **Hard** and **Good** on a small phone, and the four choices in **Easier words** stay in sight.

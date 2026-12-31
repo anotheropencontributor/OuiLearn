@@ -11,6 +11,7 @@
 
 package app.ouilearn.ui.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -29,8 +30,10 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -166,8 +169,9 @@ fun QuietAfterwards() {
 }
 
 /**
- * What a trainer asks when **Start** is pressed: its [title], the rest under it in [lines], and how the
- * last round went. **Change** leads to every choice, and [more] is what else the page offers.
+ * What a trainer asks when **Start** is pressed: its [title] with a [label] over it, the [parts] that are
+ * mixed, the rest in [lines], and how the last round went. **Change** leads to every choice, and [more] is
+ * what else the page offers.
  */
 @Composable
 fun TrainerCard(
@@ -175,6 +179,8 @@ fun TrainerCard(
     lines: List<String>,
     onStart: () -> Unit,
     onChange: (() -> Unit)?,
+    label: String? = null,
+    parts: List<String> = emptyList(),
     result: TrainerResult? = null,
     ready: Boolean = true,
     loading: Boolean = false,
@@ -183,13 +189,19 @@ fun TrainerCard(
 ) {
     val colors = MaterialTheme.colorScheme
     Surface(Modifier.fillMaxWidth(), MaterialTheme.shapes.large, colors.primaryContainer, colors.onPrimaryContainer, border = panelOutline()) {
-        Column(Modifier.padding(TitledMargins), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Column(Modifier.padding(TitledMargins), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            if (label != null) Text(label, style = MaterialTheme.typography.labelLarge)
             Text(
                 title.keepingParts(", ", (WHOLE_NAME / LocalDensity.current.fontScale).toInt()),
                 style = MaterialTheme.typography.headlineSmall.linesToSize(),
                 modifier = Modifier.semantics { heading() },
                 autoSize = WholeWords(min = 12.sp, max = MaterialTheme.typography.headlineSmall.fontSize),
             )
+            if (parts.isNotEmpty()) {
+                WrappingRow(gap = 6.dp, between = 6.dp) {
+                    parts.forEach { Tag(it, colors.onPrimaryContainer.copy(alpha = PART_GROUND), colors.onPrimaryContainer) }
+                }
+            }
             // As far from one line to the next as inside one that breaks.
             val even = MaterialTheme.typography.bodyMedium.copy(lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None))
             val most = (WHOLE_PART / LocalDensity.current.fontScale).toInt()
@@ -198,18 +210,28 @@ fun TrainerCard(
                 if (result != null) Text(lastResult(result), style = even)
                 if (problem != null) Text(problem, style = even)
             }
-            PanelButtons(Modifier.padding(top = Spacing.m)) {
+            PanelButtons(Modifier.padding(top = Spacing.s)) {
                 Button(onClick = onStart, shapes = pressShapes(), enabled = ready, modifier = Modifier.heightIn(min = 48.dp).widthIn(min = 104.dp).keepsScrollArrowOff()) {
                     Text(stringResource(if (loading) Res.string.phrase_loading else Res.string.trainer_start))
                 }
                 if (onChange != null) {
-                    TextButton(onClick = onChange, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.trainer_change)) }
+                    OutlinedButton(
+                        onClick = onChange,
+                        shapes = pressShapes(),
+                        colors = ButtonDefaults.outlinedButtonColors(contentColor = colors.onPrimaryContainer),
+                        border = BorderStroke(1.dp, colors.onPrimaryContainer.copy(alpha = CHANGE_OUTLINE)),
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    ) { Text(stringResource(Res.string.trainer_change)) }
                 }
             }
             more?.invoke()
         }
     }
 }
+
+/** How far the ground of a part stands out from the card. Four parts in the page's own colour would draw the eye before **Start**. */
+private const val PART_GROUND = 0.12f
+private const val CHANGE_OUTLINE = 0.6f
 
 /** The longest part of a card's line, and of its title, that stays on one line at the usual text size. */
 private const val WHOLE_PART = 20f

@@ -201,13 +201,12 @@ fun SmallWordsScreen(onBack: () -> Unit, onPractise: (words: String?, endless: B
                     val groups = practice.groupsFor(s.startLevel)
                     val typing = stringResource(if (practice.typesFor(s.startLevel)) Res.string.words_answer_typing else Res.string.words_answer_choose)
                     TrainerCard(
-                        if (groups.size <= NAMED) groups.map { unbroken(stringResource(it.title)) }.joinToString("\u00A0· ") else stringResource(Res.string.words_mixed, groups.size),
-                        listOfNotNull(
-                            stringResource(Res.string.trainer_recommended, s.startLevel.name).takeIf { groups == WordGroup.startingAt(s.startLevel) },
-                            detailLine(typing, lengthName(practice.endless).replaceFirstChar(Char::lowercase)),
-                        ),
+                        groups.singleOrNull()?.let { stringResource(it.title) } ?: stringResource(Res.string.words_mixed, groups.size),
+                        listOf(detailLine(typing, lengthName(practice.endless).replaceFirstChar(Char::lowercase))),
                         onStart = startChosen,
                         onChange = { changing = true },
+                        label = stringResource(Res.string.trainer_recommended, s.startLevel.name).takeIf { groups == WordGroup.startingAt(s.startLevel) },
+                        parts = if (groups.size in 2..NAMED) groups.map { stringResource(it.title) } else emptyList(),
                         result = s.trainerResults[Trainer.SmallWords],
                         more = { AddToDay(TodayTile.SmallWords, RoutineKind.SmallWords) },
                     )
@@ -256,11 +255,6 @@ fun SmallWordsScreen(onBack: () -> Unit, onPractise: (words: String?, endless: B
     }
     BackHandler(enabled = changing) { leave() }
 }
-
-/** « Qui or que » keeps to one line. A longer name may break, or large letters would have no room for it. */
-private fun unbroken(name: String): String = if (name.length <= SHORT_NAME) name.replace(' ', '\u00A0') else name
-
-private const val SHORT_NAME = 12
 
 /** How many groups the card names. A longer list would be read by nobody. */
 private const val NAMED = 4

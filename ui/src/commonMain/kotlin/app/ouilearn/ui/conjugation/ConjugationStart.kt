@@ -199,7 +199,7 @@ internal fun ConjugationStart(vm: ConjugationViewModel, verbs: List<ConjugationV
         card = {
             TrainerCard(
                 title = tenseNames(tenses),
-                lines = listOfNotNull(if (choices.tensesPicked) null else stringResource(Res.string.trainer_recommended, level.name), detailLine(
+                lines = listOf(detailLine(
                     if (choices.mode == ConjugationMode.Translate) directionName(choices.direction) else null,
                     stringResource(if (choices.commonVerbsFirst(level)) Res.string.conj_card_common else Res.string.conj_card_levels),
                     stringResource(if (!choices.typing) Res.string.conj_card_flip else if (vm.choosesFirst) Res.string.conj_card_choose else Res.string.conj_card_typed),
@@ -207,6 +207,7 @@ internal fun ConjugationStart(vm: ConjugationViewModel, verbs: List<ConjugationV
                 )),
                 onStart = { vm.start() },
                 onChange = onChange,
+                label = if (choices.tensesPicked) null else stringResource(Res.string.trainer_recommended, level.name),
                 result = settings.trainerResults[Trainer.Conjugation],
                 ready = !verbs.isNullOrEmpty(),
                 loading = verbs == null,

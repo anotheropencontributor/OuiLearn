@@ -346,9 +346,9 @@ Texts with a `culture` are short pieces about life in France and Québec, or abo
 - In the library a bar stands under the text to go on with. It names the next piece, and opens to show that piece, the joke of the day, and **See all**. It is closed until the learner opens it, and stays as they left it (`Settings.cultureOpen`, key `culture_open`, which has no row in Settings). With a filter on, it isn't there.
 - `Culture.next` picks the piece: an unread one at the learner's level or the nearest to it, from their region first. The text that **Next at your level** suggests from B1 on, and the one by known words at A1 and A2, are never about culture, so the two don't name the same one. Neither is the text that Today suggests or gives for the step for texts (`ReadingLibrary.daily`): on Today they come only with the tile or the step that asks for them.
 - `Culture.jokes` gives the jokes of `jokes.json` that the learner can follow, starting with another one each day. The answer waits for **Show answer**, and the reason it is funny comes with it. A tongue twister can be listened to.
-- The tile on Today names the next piece, and opens the page. The learner adds it there, or with **Add to Today** on the page.
+- The tile on Today names the next piece, and opens the page. The learner adds it there, or on the page, with **Today** beside "Add to".
 - The page of a text about culture and the topic *Arts and culture* link to it (`LinkKind.Culture`).
-- **Add to your routine** adds a step for one text about culture a day. `AddToDay` draws both buttons, for any tile and kind of step, and stands in the card of the next text. Each is gone once the learner has what it adds.
+- **Routine**, next to it, adds a step for one text about culture a day. `AddToDay` draws both buttons, for any tile and kind of step, and stands in the card of the next text. Each is gone once the learner has what it adds.
 
 #### A text's page
 

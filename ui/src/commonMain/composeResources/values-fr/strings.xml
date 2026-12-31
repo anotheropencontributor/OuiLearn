@@ -635,6 +635,7 @@
     <string name="note_kept">Gardé dans Mes notes</string>
     <string name="notes_add_tile">Ajouter à Aujourd’hui</string>
     <string name="today_added">Ajouté à Aujourd’hui</string>
+    <string name="today_add_to">Ajouter à</string>
     <string name="today_add_routine">Ajouter à votre routine</string>
     <string name="today_added_routine">Ajouté à votre routine</string>
     <string name="note_pin">Garder dans Mes notes</string>

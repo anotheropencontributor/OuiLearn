@@ -15,11 +15,13 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -27,6 +29,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.routine.Routine
@@ -44,8 +48,11 @@ import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.nav_today
 import app.ouilearn.ui.res.notes_add_tile
+import app.ouilearn.ui.res.routine_screen_title
 import app.ouilearn.ui.res.today_add_routine
+import app.ouilearn.ui.res.today_add_to
 import app.ouilearn.ui.res.today_added
 import app.ouilearn.ui.res.today_added_routine
 import app.ouilearn.ui.theme.Spacing
@@ -68,24 +75,33 @@ fun AddToDay(tile: TodayTile, kind: RoutineKind, modifier: Modifier = Modifier) 
     val own = s.ownRoutine
     val toRoutine = !s.routine.enabled || s.routinesInUse.none { it.items.any { item -> item.kind == kind } } && own.items.size < Routine.MAX_ITEMS
     if (!toToday && !toRoutine) return
-    WrappingRow(modifier.fillMaxWidth().bleed(ADD_INSET, vertical = ADD_ROOM), gap = 0.dp, between = 0.dp) {
-        if (toToday) AddButton(stringResource(Res.string.notes_add_tile)) {
-            data.scope.launch {
-                val before = data.addTile(tile, wide)
-                notes?.say(Res.string.today_added) { data.settings.update { it.copy(todayTiles = before) } }
+    WrappingRow(modifier.fillMaxWidth().padding(top = Spacing.xs).bleed(ADD_INSET, vertical = ADD_ROOM), gap = 0.dp, between = 0.dp) {
+        // Each button says the whole of it to a screen reader.
+        Text(
+            stringResource(Res.string.today_add_to),
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.padding(start = ADD_INSET).padding(vertical = Spacing.s).clearAndSetSemantics {},
+        )
+        // Together, so that large text leaves the two beside each other under the words.
+        WrappingRow(gap = 0.dp, between = 0.dp) {
+            if (toToday) AddButton(stringResource(Res.string.nav_today), stringResource(Res.string.notes_add_tile)) {
+                data.scope.launch {
+                    val before = data.addTile(tile, wide)
+                    notes?.say(Res.string.today_added) { data.settings.update { it.copy(todayTiles = before) } }
+                }
             }
-        }
-        if (toRoutine) AddButton(stringResource(Res.string.today_add_routine)) {
-            data.scope.launch {
-                val before = data.routines.add(Routine(days = own.days, items = listOf(RoutineItem(kind, kind.suggested))))
-                notes?.say(Res.string.today_added_routine) { data.routines.undo(before) }
+            if (toRoutine) AddButton(stringResource(Res.string.routine_screen_title), stringResource(Res.string.today_add_routine)) {
+                data.scope.launch {
+                    val before = data.routines.add(Routine(days = own.days, items = listOf(RoutineItem(kind, kind.suggested))))
+                    notes?.say(Res.string.today_added_routine) { data.routines.undo(before) }
+                }
             }
         }
     }
 }
 
 @Composable
-private fun AddButton(label: String, onClick: () -> Unit) {
+private fun AddButton(label: String, said: String, onClick: () -> Unit) {
     val focus = LocalFocusManager.current
     val keys = LocalPageKeys.current
     // The button goes once it is pressed. The keyboard would start at the top of the page again without this.
@@ -96,11 +112,11 @@ private fun AddButton(label: String, onClick: () -> Unit) {
     TextButton(onClick = press, modifier = Modifier.heightIn(min = 48.dp), shapes = pressShapes(), contentPadding = PaddingValues(horizontal = ADD_INSET)) {
         Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(Spacing.xs))
-        Text(label)
+        Text(label, Modifier.clearAndSetSemantics { contentDescription = said })
     }
 }
 
-/** Little enough for both buttons to stand in one row on a phone. */
+/** Little enough for both buttons to stand beside « Ajouter à » on a small phone. */
 private val ADD_INSET = 10.dp
 
 /**
@@ -122,4 +138,4 @@ internal suspend fun DataServices.addTile(tile: TodayTile, wide: Boolean): List<
 }
 
 /** What a button has over and under its words for a finger, taken off so that a card ends as near them as it starts. */
-private val ADD_ROOM = 6.dp
+private val ADD_ROOM = 10.dp

@@ -191,13 +191,12 @@ fun WhichTenseScreen(open: String?, onBack: () -> Unit, onPractise: (groups: Str
                 card = {
                     val groups = practice.groupsFor(s.startLevel)
                     TrainerCard(
-                        if (groups.size <= NAMED) groups.map { stringResource(it.title) }.joinToString("\u00A0· ") else stringResource(Res.string.words_mixed, groups.size),
-                        listOfNotNull(
-                            stringResource(Res.string.trainer_recommended, s.startLevel.name).takeIf { groups == TenseGroup.startingAt(s.startLevel) },
-                            detailLine(answeringName(practice.answeringFor(s.startLevel)), lengthName(practice.endless).replaceFirstChar(Char::lowercase)),
-                        ),
+                        groups.singleOrNull()?.let { stringResource(it.title) } ?: stringResource(Res.string.words_mixed, groups.size),
+                        listOf(detailLine(answeringName(practice.answeringFor(s.startLevel)), lengthName(practice.endless).replaceFirstChar(Char::lowercase))),
                         onStart = startChosen,
                         onChange = { changing = true },
+                        label = stringResource(Res.string.trainer_recommended, s.startLevel.name).takeIf { groups == TenseGroup.startingAt(s.startLevel) },
+                        parts = if (groups.size in 2..NAMED) groups.map { stringResource(it.title) } else emptyList(),
                         result = s.trainerResults[Trainer.WhichTense],
                         more = { AddToDay(TodayTile.WhichTense, RoutineKind.WhichTense) },
                     )

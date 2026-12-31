@@ -70,7 +70,7 @@ internal fun unquoted(line: String): String = line.replace(QUOTE, "").trim()
  * becomes one.
  */
 fun plainLine(text: String): String {
-    val whole = if (text.any { it.category == CharCategory.NON_SPACING_MARK }) composeAccents(text) else text
+    val whole = joinedAccents(text)
     val out = StringBuilder(whole.length)
     for ((i, c) in whole.withIndex()) {
         when {

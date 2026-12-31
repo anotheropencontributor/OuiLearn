@@ -79,7 +79,7 @@ expect fun composeAccents(text: String): String
 fun plainCharacters(text: String): String {
     // Nearly all the text it sees, the decks' included, has none of these, and comes back as it is.
     if (text.none(::isChanged)) return text
-    val composed = if (text.any { it.category == CharCategory.NON_SPACING_MARK }) composeAccents(text) else text
+    val composed = joinedAccents(text)
     val out = StringBuilder(composed.length)
     for (c in composed) {
         when {
@@ -95,6 +95,10 @@ fun plainCharacters(text: String): String {
     }
     return out.toString()
 }
+
+/** [composeAccents], for the few texts that have an accent apart from its letter. */
+internal fun joinedAccents(text: String): String =
+    if (text.any { it.category == CharCategory.NON_SPACING_MARK }) composeAccents(text) else text
 
 private fun isChanged(c: Char): Boolean = when {
     c.code < 0x80 -> c == '`' || (c != ' ' && c.isWhitespace())

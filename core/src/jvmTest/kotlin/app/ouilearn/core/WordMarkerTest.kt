@@ -468,6 +468,18 @@ class WordMarkerTest {
         assertEquals("lx-mal-noun", id("C'est un moindre mal.", "mal"))
     }
 
+    /** As a Mac sends them from the name of a file, and some keyboards as they are typed. */
+    @Test
+    fun anAccentApartFromItsLetterFindsTheSameWords() {
+        val marker = bundledMarker()
+        val apart = "\u0301"
+        for ((typed, whole) in listOf("e${apart}te$apart" to "été", "a\u0300 co\u0302te$apart" to "à côté", "se le\u0300ve" to "se lève")) {
+            val found = marker.lookup(typed)
+            assertTrue(found.entries.isNotEmpty(), whole)
+            assertEquals(marker.lookup(whole).entries.map { it.id }, found.entries.map { it.id }, whole)
+        }
+    }
+
     @Test
     fun aFormNoListGivesIsWorkedOut() {
         val marker = bundledMarker(topics = true)

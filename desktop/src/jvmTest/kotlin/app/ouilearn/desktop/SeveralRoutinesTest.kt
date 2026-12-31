@@ -209,6 +209,30 @@ class SeveralRoutinesTest {
         }
     }
 
+    /** A new name must not make the page lose the routine once another is put before it. */
+    @Test
+    fun thePageKeepsToARoutineThatWasRenamed() = withApp { app ->
+        app.uses(club)
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            waitFor("Expressions and idioms")
+            click("More options")
+            click("Rename")
+            onNode(hasSetTextAction()).performTextReplacement("Evening plan")
+            click("Save")
+            waitFor { app.settings.routine.name == "Evening plan" }
+            waitFor("Evening plan")
+            click("Change")
+            click("More for Club")
+            click("Put first")
+            waitFor { app.settings.routine.name == "Club" }
+            click("Back")
+            waitFor("Expressions and idioms")
+        }
+    }
+
     /** The routine page has a way back to fewer, and My routines says why there can't be a new one. */
     @Test
     fun oneIsPausedFromItsOwnPage() = withApp { app ->

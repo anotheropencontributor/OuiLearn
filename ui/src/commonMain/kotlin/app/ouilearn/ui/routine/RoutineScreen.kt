@@ -258,6 +258,7 @@ private fun RoutineScreen(onBack: () -> Unit, open: RoutineLinks, at: OpenStep) 
                         RoutineBody(s, vm, if (beside) open.copy(step = { opened, _ -> at.key = opened.key }) else open, panels = beside, shown = step, onChoose = {
                             at.number = it
                             at.called = null
+                            at.asks = null
                             at.key = null
                         }) {
                             if (under && shares) SharePanel(s.routine, snackbar, Modifier.fillMaxWidth().padding(top = Spacing.l))
@@ -291,27 +292,34 @@ fun RoutineStepPage(step: RoutineStep, number: Int?, onBack: () -> Unit, open: R
 
 /**
  * The number that the open routine has in [own] by now, or null for the first. Putting one first gives it and the
- * one before it each other's numbers, so the page goes by the name too.
+ * one before it each other's numbers, so the page goes by the name too, and by the steps once it was renamed.
  */
 @Composable
 private fun OpenStep.numberIn(own: Settings?): Int? {
-    val shown = if (own == null) number else own.numberNow(number, called)
+    val shown = if (own == null) number else own.numberNow(number, called, asks)
     SideEffect {
         if (own == null) return@SideEffect
+        val there = own.usedAs(shown) ?: return@SideEffect
         // A paused one keeps its place here, for when it is taken back.
         if (shown != number && own.usedAs(number) != null) number = shown
-        if (called == null || (shown != null && shown == number)) called = own.usedAs(shown)?.name.orEmpty()
+        if (called == null || (shown != null && shown == number) || there.name.orEmpty() == called || there.stepKeys() == asks) {
+            called = there.name.orEmpty()
+            asks = there.stepKeys()
+        }
     }
     return shown
 }
 
-/** The number now of the routine that was [called] so and had the number [before], or null for the first. */
-private fun Settings.numberNow(before: Int?, called: String?): Int? {
-    val there = usedAs(before)
-    if (called == null || there?.name.orEmpty() == called) return before.takeIf { there != null }
-    val moved = routinesInUse.firstOrNull { it.name.orEmpty() == called }
-    return if (moved != null) moved.beside else before.takeIf { there != null }
+/** The number now of the routine that was [called] so, asked for these steps ([asks]), and had the number [before], or null for the first. */
+private fun Settings.numberNow(before: Int?, called: String?, asks: String?): Int? {
+    val there = before.takeIf { usedAs(it) != null }
+    if (called == null) return there
+    val alike = routinesInUse.filter { it.name.orEmpty() == called }.ifEmpty { routinesInUse.filter { it.stepKeys() == asks } }
+    val same = alike.singleOrNull() ?: alike.firstOrNull { it.beside == before && it.stepKeys() == asks } ?: alike.firstOrNull { it.stepKeys() == asks } ?: return there
+    return same.beside
 }
+
+private fun Routine.stepKeys(): String = items.joinToString(" ") { it.step.key }
 
 /** A column that scrolls by itself, with the hint that it goes on. */
 @Composable

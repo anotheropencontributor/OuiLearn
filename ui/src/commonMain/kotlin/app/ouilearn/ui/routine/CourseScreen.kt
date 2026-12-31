@@ -155,7 +155,6 @@ private fun CoursePages(id: String, onBack: () -> Unit, open: CourseLinks, namin
     val own by vm.own.collectAsStateWithLifecycle()
     val today by vm.today.collectAsStateWithLifecycle()
     val kept = courses?.firstOrNull { it.id == id }
-    var adding by rememberSaveable { mutableStateOf(false) }
     var moving by remember { mutableStateOf(false) }
     BackWhenGone(courses != null && kept == null, onBack)
     ComeInWith(ready = kept != null && own != null && today != null)
@@ -168,26 +167,22 @@ private fun CoursePages(id: String, onBack: () -> Unit, open: CourseLinks, namin
         }
         val course = kept.course
         val standing = standing(kept, s, day)
+        val week = at.number?.let(course::week) ?: standing.next ?: course.weeks.first()
+        val of = WeekOf(id, week.number)
+        // First, so that a phone folded meanwhile keeps the step as it is so far.
+        if (at.adding) {
+            val resumed = LocalLifecycleOwner.current.lifecycle.currentStateAsState().value.isAtLeast(Lifecycle.State.RESUMED)
+            BackHandler(enabled = resumed) { at.adding = false }
+            PageColumn(ReadableWidth) { AddStepScreen(onBack = { at.adding = false }, onSaved = { at.adding = false }, open.named, week = of) }
+            return@BoxWithConstraints
+        }
         if (!isWide()) {
             PageColumn(ReadableWidth) { WeeksPage(kept, standing, s, courses.orEmpty(), day, vm, onBack, open, naming, moving) { moving = it } }
             return@BoxWithConstraints
         }
-        val week = at.number?.let(course::week) ?: standing.next ?: course.weeks.first()
-        val of = WeekOf(id, week.number)
         val weekVm = routineViewModel(of)
         val beside = hasThreePanes()
         val step = at.step?.takeIf { beside && week.items.any { item -> item.step == it } }
-        if (adding) {
-            val resumed = LocalLifecycleOwner.current.lifecycle.currentStateAsState().value.isAtLeast(Lifecycle.State.RESUMED)
-            BackHandler(enabled = resumed) { adding = false }
-            PageColumn(ReadableWidth) {
-                AddStepScreen(onBack = { adding = false }, onAdded = { added ->
-                    adding = false
-                    if (beside) at.key = added.key else open.step(week.number, added)
-                }, week = of)
-            }
-            return@BoxWithConstraints
-        }
         if (at.picking && step != null) {
             PageColumn(ReadableWidth) { ReplaceStepPage(step, weekVm, onBack = { at.picking = false }, at::replace) }
             return@BoxWithConstraints
@@ -226,7 +221,10 @@ private fun CoursePages(id: String, onBack: () -> Unit, open: CourseLinks, namin
                                 weekStart(week)?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
                             }
                         }
-                        WeekSteps(weekVm, dated = week.start != null, shown = step, onStep = { if (beside) at.key = it.key else open.step(week.number, it) }, onAdd = { adding = true })
+                        WeekSteps(weekVm, dated = week.start != null, shown = step, onStep = { if (beside) at.key = it.key else open.step(week.number, it) }, onAdd = {
+                            at.number = week.number
+                            at.adding = true
+                        })
                         ShareProgressIn(kept, week.number, s, vm, open.progress, Modifier.padding(top = Spacing.s))
                         Column(Modifier.padding(top = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.m)) { UseWeek(kept, week, s, courses.orEmpty(), vm, Modifier) }
                         Quiet(stringResource(Res.string.routine_week_changes), Modifier.padding(top = Spacing.m))
@@ -250,9 +248,10 @@ fun CourseWeekScreen(id: String, number: Int, onBack: () -> Unit, onClose: () ->
     val at = rememberOpenStep(number, step?.key)
     val shown = at.number ?: number
     BoxWithConstraints(Modifier.fillMaxSize()) {
+        val stepAlone = step != null && at.step != null && !hasThreePanes()
         when {
-            step != null && at.step != null && !hasThreePanes() -> PageColumn(ReadableWidth) { RoutineStepScreen(at, onBack, WeekOf(id, shown), onOpen = open.named) }
-            isWide() -> CoursePages(id, onClose, open, naming, at)
+            at.adding || (isWide() && !stepAlone) -> CoursePages(id, onClose, open, naming, at)
+            stepAlone -> PageColumn(ReadableWidth) { RoutineStepScreen(at, onBack, WeekOf(id, shown), onOpen = open.named) }
             else -> PageColumn(ReadableWidth) { WeekPage(id, shown, onBack, open, naming) }
         }
     }

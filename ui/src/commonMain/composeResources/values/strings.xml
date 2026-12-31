@@ -2793,6 +2793,7 @@
     <string name="routine_on_list">On your list</string>
     <string name="routine_first_day">First day</string>
     <string name="routine_first_day_none">It’s on your list now. Choose a day if it should wait until then.</string>
+    <string name="routine_first_day_new">It’s on your list as soon as you save it. Choose a day if it should wait longer.</string>
     <string name="routine_first_day_waits">It comes onto your list on %1$s.</string>
     <string name="routine_days_named">The days for your reminder, until every lesson and text is done</string>
     <plurals name="routine_more_saved">

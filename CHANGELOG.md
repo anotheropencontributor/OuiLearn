@@ -10,6 +10,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - In **Small words**, **Which tense?**, and **Culture**, the buttons that add the page to Today or your routine now stand under the blue card instead of in it, and look like buttons.
 - **Undo** after you take a step out of a routine no longer pushes out the last step when you have filled the routine up again in the meantime.
 - **Undo** after pausing, starting, or adding a routine no longer takes back what you changed in your other routines since.
+- **Add a step** opens the step you choose, so you can set how much and which days before you add it with **Save**. It used to be in your routine as soon as you tapped it.
 - In setup, the message that your device has no French voice no longer covers the button.
 - When you build a sentence from tiles, you can check it with any number of tiles in it. **Check** used to wait until the sentence had enough words. An answer in the order of pronouns that only has a hyphen missing or in the wrong place is no longer said to be wrong because of its accents.
 - A double tap in setup no longer passes over a page. Two quick taps on an answer to the first card used to skip the page that asks how much you want to do each day.

@@ -153,7 +153,7 @@ A routine is a plan for the week. Each step says what to practise, how much, and
 If your class has other homework, keep the amounts low. A new step starts on every day, at an amount meant for someone learning alone, so choose two or three days. For verbs, tenses, and small words the amount is right answers, not questions, and 5 is enough for a group that is new. Students set the number of new cards a day themselves: suggest **Light** in setup, which is 8.
 
 1. Open your routine from Today or Progress, and choose **Change**, then **New routine**. The one you had stays in **My routines**, which keeps up to 20. If you are using a week of a course, that goes on beside the new one.
-2. Choose **Add a step** for each thing you want. A lesson or a text can wait for a day, so it comes up on the Thursday you want it read. **Open the lesson** and **Open the text** let you look at it first.
+2. Choose **Add a step** for each thing you want, set how much and on which days, and choose **Save**. A lesson or a text can wait for a day, so it comes up on the Thursday you want it read. **Open the lesson** and **Open the text** on the step's page let you look at it. On a computer, save the step first.
 3. To name the routine, choose **Rename** in the menu at the top (⋮).
 4. Choose **Share this routine**, and send the message the way you usually write to your students. On a computer, choose **Copy the message** first.
 
@@ -165,13 +165,13 @@ After a change, share it again under the same name. When a student uses the new 
 
 ### One group of small words for a week
 
-Suppose the class has just met « y » and « en ». Choose **Add a step**, then **Small words**, and pick the group **Y or en**. Set 5 right answers while it is new, on Monday, Wednesday, and Friday. With the flashcards and one short text, that is a full week beside homework.
+Suppose the class has just met « y » and « en ». Choose **Add a step**, then **Small words**, and pick the group **Y or en**. Set 5 right answers while it is new, on Monday, Wednesday, and Friday, and choose **Save**. With the flashcards and one short text, that is a full week beside homework.
 
 The step opens the trainer on that group alone, and leaves whatever groups the student had ticked as they were. Five right answers take a few minutes, since only those right on the first try count. Below B1 students pick the word from a list, and from B1 they type it, unless they chose otherwise. The next week, change the group to **Order of pronouns** and share the routine again.
 
 ### Imparfait or passé composé for a week
 
-Choose **Add a step**, then **Which tense?**, and pick the group **Imparfait or passé composé**. Set 10 right answers on Tuesday and Thursday, which is about one round a day. If the forms are still new, add a step for **Conjugation** with the imparfait on another day.
+Choose **Add a step**, then **Which tense?**, and pick the group **Imparfait or passé composé**. Set 10 right answers on Tuesday and Thursday, which is about one round a day, and choose **Save**. If the forms are still new, add a step for **Conjugation** with the imparfait on another day.
 
 Homework that ends with a story of their own goes well with it. Students can write it in **My notes**, from the note button of the lesson or of **Compare the tenses**.
 
@@ -231,7 +231,7 @@ A routine with no errors is one the app can read. That doesn't make it right for
 - little or nothing new in an exam week
 - a day's work that fits the time your students have, with the flashcards counted in: about 5 minutes at **Light**, and about 15 at **Steady**
 
-To change a step, open it. You can look at its lesson or text, pick another lesson, text, topic, or tense, change the days or the amount, or remove the step. **Add a step** is under the others. Your changes are saved as you make them.
+To change a step, open it. You can look at its lesson or text, pick another lesson, text, topic, or tense, change the days or the amount, or remove the step. These changes are saved as you make them. **Add a step** is under the others, and a new step is added once you choose **Save**.
 
 To change the weeks themselves, start from the list of weeks:
 

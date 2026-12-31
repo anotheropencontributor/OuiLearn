@@ -2869,6 +2869,7 @@
     <string name="routine_on_list">Dans votre liste</string>
     <string name="routine_first_day">Premier jour</string>
     <string name="routine_first_day_none">L’étape est dans votre liste. Choisissez un jour si elle doit attendre jusque-là.</string>
+    <string name="routine_first_day_new">L’étape sera dans votre liste dès que vous l’aurez enregistrée. Choisissez un jour si elle doit attendre plus longtemps.</string>
     <string name="routine_first_day_waits">L’étape arrivera dans votre liste %1$s.</string>
     <string name="routine_days_named">Les jours de votre rappel, jusqu’à ce que chaque leçon et chaque texte soit terminé</string>
     <plurals name="routine_more_saved">

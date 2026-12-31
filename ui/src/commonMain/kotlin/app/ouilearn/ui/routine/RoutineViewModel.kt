@@ -154,12 +154,27 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null,
         r.copy(goals = r.goals.map { if (it.kind == goal) it.copy(target = stepper(goal).next(it.target, up)) else it })
     }
 
-    /** Adds [step] at the end. A lesson or text done already is one to do once more. */
-    fun add(step: RoutineStep) {
+    /** Adds [item] at the end, as it was set up. A lesson or text done already is one to do once more. */
+    fun add(item: RoutineItem) {
+        // The amount of flashcards is kept in the study settings, and a week leaves it to whoever uses it.
+        val new = if (item.kind.linked) item.copy(target = item.kind.suggested) else item
         // Whoever uses a week has done other lessons than the one who writes it.
-        if (week != null) return routine { it.plusSteps(Routine(days = it.days, items = listOf(RoutineItem(step.kind, of = step.of)))) }
-        val again = step in done.value.orEmpty()
-        data.scope.launch { data.routines.add(step, again, beside) }
+        if (week != null) return routine { it.withStep(new) }
+        val again = item.step in done.value.orEmpty()
+        data.scope.launch {
+            when (item.kind) {
+                RoutineKind.Reviews -> data.settings.update { it.copy(dailyGoal = item.target) }
+                RoutineKind.NewWords -> setNewPerDay(item.target)
+                else -> {}
+            }
+            data.routines.add(new.copy(again = again), beside)
+        }
+    }
+
+    private suspend fun setNewPerDay(count: Int) {
+        val fewer = count < data.settings.current().newPerDay
+        data.settings.update { it.withNewPerDay(count) }
+        if (fewer) FewerNew.lowered(data.settings, data.study)
     }
 
     /** Has the step [old] ask for [new] instead, in the same place, as often and on the same days. */

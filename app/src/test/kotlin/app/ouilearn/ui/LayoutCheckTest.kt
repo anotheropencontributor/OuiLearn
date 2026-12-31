@@ -51,6 +51,7 @@ import app.ouilearn.ui.res.action_continue
 import app.ouilearn.ui.res.action_discard
 import app.ouilearn.ui.res.action_done
 import app.ouilearn.ui.res.action_listen
+import app.ouilearn.ui.res.action_save
 import app.ouilearn.ui.res.browse_every_word
 import app.ouilearn.ui.res.browse_find_by
 import app.ouilearn.ui.res.browse_home_search
@@ -397,7 +398,7 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
             click(Res.string.tense_passe_compose)
             waitFor(Res.string.routine_how_much)
             capture("routine-step")
-            back()
+            click(Res.string.action_save)
             // With room for it, the message is on the page already.
             if (!exists(Res.string.routine_share_copy)) {
                 click(Res.string.routine_share)

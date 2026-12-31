@@ -474,6 +474,19 @@ class RoutineTest {
     }
 
     @Test
+    fun aSavedStepIsAsItWasSetUp() {
+        val mine = Routine(days = setOf(1, 3), items = listOf(RoutineItem(RoutineKind.LeOuLa, 5), RoutineItem(RoutineKind.Mistakes, 1)))
+        val both = mine.withStep(RoutineItem(RoutineKind.Expressions, 15, days = setOf(3, 6)))
+        assertEquals(setOf(3, 6), both.daysOf(both.items.last()))
+        assertEquals(listOf(setOf(1, 3), setOf(1, 3)), both.items.dropLast(1).map(both::daysOf))
+        assertEquals(setOf(1, 3), mine.withStep(RoutineItem(RoutineKind.Expressions)).let { it.daysOf(it.items.last()) })
+        // One that came back meanwhile is there once, as it was chosen last.
+        val again = both.withStep(RoutineItem(RoutineKind.LeOuLa, 30))
+        assertEquals(listOf(RoutineKind.Mistakes, RoutineKind.Expressions, RoutineKind.LeOuLa), again.items.map { it.kind })
+        assertEquals(30, again.items.last().target)
+    }
+
+    @Test
     fun savedRoutinesComeBackWithoutTheOnesThisVersionCannotShow() {
         val one = Routine(name = "One", days = setOf(1), items = listOf(RoutineItem(RoutineKind.LeOuLa, 5)))
         val saved = listOf(one, Routine())

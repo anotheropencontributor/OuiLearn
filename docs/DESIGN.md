@@ -588,6 +588,10 @@ A routine that arrives is shown before it changes anything. Using it leaves the 
 
 An older version can't show a step it doesn't know, and an update doesn't bring back what was left out. So the message names the version it needs, where the reader still has it in hand. It also says where to get the app, since a routine is often sent to someone who has never heard of it.
 
+### Adding a step
+
+A new step is set up first and added with **Save**. It used to be in the routine as soon as it was tapped, so a tap out of curiosity left a step behind to take out again, and Today asked for it at once. A step that is there already changes as it is touched, like a setting, since there is nothing to back out of and **Undo** brings back one that was taken out.
+
 ### Routines in weeks
 
 A course book or a class moves on every week, so a routine can have several weeks. The learner picks each new week, and the app only says when one has started. A plan that changed by itself could take away a lesson they were in the middle of. Today makes the offer with a button, because the steps of a week that is over look like the ones to do. It leaves out **Start** on them then, so the new week is the plainest thing to choose. A week left early keeps a count of what wasn't finished, in the list of weeks and not on Today, where it would read as a debt.

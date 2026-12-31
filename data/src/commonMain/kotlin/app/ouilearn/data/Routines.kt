@@ -123,10 +123,11 @@ class Routines(
         return before
     }
 
-    /** Adds one step at the end, from the routine's own page. A routine that is turned off stays off. */
-    suspend fun add(step: RoutineStep, again: Boolean, beside: Int? = null) {
-        if (again) activity.forgetToday(setOf(step))
-        change(beside) { it.plusSteps(Routine(days = it.days, items = listOf(RoutineItem(step.kind, of = step.of, again = again)))) }
+    /** Adds one step at the end, from the routine's own page. A lesson or text with a day waits for the next one. A routine that is turned off stays off. */
+    suspend fun add(item: RoutineItem, beside: Int? = null) {
+        if (item.again) activity.forgetToday(setOf(item.step))
+        val new = if (item.kind.named) item.startingOn(item.days?.singleOrNull(), today(settings.current())) else item
+        change(beside) { it.withStep(new) }
     }
 
     /** Puts the routine and those kept besides it back to what they were in [before] a change. What was done to them since it gave [after] stays. */

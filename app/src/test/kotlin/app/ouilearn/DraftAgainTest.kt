@@ -28,6 +28,8 @@ import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.reading.OwnParagraph
 import app.ouilearn.core.reading.OwnText
 import app.ouilearn.core.reading.OwnTextForm
+import app.ouilearn.core.routine.RoutineItem
+import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.data.FormKind
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.settingsStore
@@ -119,6 +121,26 @@ class DraftAgainTest {
         assertFalse(shows("Not saved yet"))
         click("Cancel")
         assertEquals(listOf("une valise"), drafts())
+        again.pause().stop().destroy()
+    }
+
+    @Test
+    fun aStepThatIsNotSavedYetIsAsItWas() {
+        val first = build().setup()
+        click("Progress")
+        click("Add a step")
+        click("Conjugation")
+        click("Imparfait")
+        click("Increase, Right answers")
+        click("Sunday")
+        waitFor("25")
+        val again = first.closedAndOpened()
+        waitFor("25")
+        fun steps() = runBlocking { app.container.data.settings.current() }.routine.items
+        assertEquals(1, steps().size)
+        click("Save")
+        compose.waitUntil("the step is saved", 60_000) { steps().size == 2 }
+        assertEquals(RoutineItem(RoutineKind.Conjugation, 25, "Imparfait", days = (1..6).toSet()), steps().last())
         again.pause().stop().destroy()
     }
 

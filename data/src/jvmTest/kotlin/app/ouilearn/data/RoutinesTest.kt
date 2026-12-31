@@ -104,8 +104,8 @@ class RoutinesTest {
     @Test
     fun aStepAddedOnTheRoutinesPageDoesNotTurnItOn() = runBlocking {
         settings.update { it.copy(routine = Routine(enabled = false, days = setOf(2))) }
-        routines.add(RoutineStep(RoutineKind.LeOuLa), again = false)
-        routines.add(RoutineStep(RoutineKind.LeOuLa), again = false)
+        routines.add(RoutineItem(RoutineKind.LeOuLa))
+        routines.add(RoutineItem(RoutineKind.LeOuLa))
         assertEquals(Routine(enabled = false, days = setOf(2), items = Routine.DEFAULT_ITEMS + RoutineItem(RoutineKind.LeOuLa)), settings.current().routine)
         // Steps someone sent are there to be used, so those do.
         val before = routines.add(shared)

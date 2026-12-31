@@ -95,9 +95,21 @@ class RoutinePagesTest {
             click("Add a step")
             click("Conjugation")
             click("Imparfait")
-            waitFor("A step in your routine")
+            // Nothing is in the routine before it is saved.
+            click("Increase, Right answers")
+            click("Sunday")
+            waitFor("Every day")
+            click("Back")
+            waitFor("Subjonctif")
+            click("Imparfait")
+            waitFor("20")
+            assertEquals(1, app.routine.items.size)
+            click("Save")
             waitFor { app.routine.items.size == 2 }
+            waitFor("Share this routine")
             assertEquals(RoutineItem(RoutineKind.Conjugation, 20, "Imparfait"), app.routine.items.last())
+            click("Conjugation")
+            waitFor("A step in your routine")
             click("Increase, Right answers")
             waitFor { app.routine.items.last().target == 25 }
             // Another tense keeps the amount and the place.
@@ -163,10 +175,75 @@ class RoutinePagesTest {
             onAllNodes(hasSetTextAction()).onFirst().performTextReplacement("passe compose")
             waitFor("A2 · passé composé")
             click("Tell what you did")
+            waitFor("Save")
+            // Another page would close this window, and the step with it.
+            assertTrue(!shows("Open the lesson"))
+            click("Save")
+            waitFor { app.routine.items.lastOrNull()?.kind == RoutineKind.NamedLesson }
+            click("Tell what you did")
             click("Open the lesson")
             waitFor { !shows("Open the lesson") }
             click("Back")
             waitFor("Open the lesson")
+        }
+    }
+
+    @Test
+    fun aNewStepIsSavedAsItWasSetUp() = withApp { app ->
+        app.uses(Routine(items = emptyList()))
+        fun settings() = runBlocking { app.container.settings.current() }
+        val before = settings()
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            // The daily goal is that of the settings, and stays so until the step is saved.
+            click("Add a step")
+            click("Flashcard reviews")
+            click("Increase, Daily goal")
+            waitFor("${before.dailyGoal + 5}")
+            click("Back")
+            waitFor("One lesson")
+            assertEquals(before.dailyGoal, settings().dailyGoal)
+            click("Flashcard reviews")
+            waitFor("${before.dailyGoal}")
+            click("Increase, Daily goal")
+            click("Save")
+            waitFor { settings().dailyGoal == before.dailyGoal + 5 && app.routine.items.map { it.kind } == listOf(RoutineKind.Reviews) }
+            click("Add a step")
+            click("Conjugation")
+            click("Imparfait")
+            click("Decrease, Right answers")
+            click("Sunday")
+            click("Saturday")
+            // Another tense keeps the amount and the days, also after a look at the list alone.
+            click("Change")
+            waitFor("Any tense")
+            click("Back")
+            click("Change")
+            click("Subjonctif")
+            waitFor("15")
+            click("Save")
+            waitFor { app.routine.items.size == 2 }
+            assertEquals(RoutineItem(RoutineKind.Conjugation, 15, "Subjonctif", days = setOf(1, 2, 3, 4, 5)), app.routine.items.last())
+        }
+    }
+
+    /** Undo can put a step back while another is being set up. */
+    @Test
+    fun aRoutineFilledUpMeanwhileSaysSoBeforeAStepIsSaved() = withApp { app ->
+        val full = VerbTense.entries.take(Routine.MAX_ITEMS).map { RoutineItem(RoutineKind.Conjugation, 10, it.name) }
+        app.uses(Routine(items = full.drop(1)))
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            click("Add a step")
+            click("Le or la?")
+            waitFor("How much")
+            app.uses(Routine(items = full))
+            waitFor("A routine has room for ${Routine.MAX_ITEMS} steps. Remove one to add another.")
+            onNode(hasText("Save") and hasClickAction()).assertIsNotEnabled()
         }
     }
 
@@ -274,9 +351,10 @@ class RoutinePagesTest {
             click("One lesson")
             waitFor { texts().any { it.endsWith(" · Finished") } }
             click(lesson.title)
+            waitFor("${lesson.level.name} · until it’s finished")
+            click("Save")
             waitFor { app.routine.items.size == 2 }
             assertEquals(RoutineItem(RoutineKind.NamedLesson, 1, lesson.id, again = true), app.routine.items.last())
-            waitFor("${lesson.level.name} · until it’s finished")
         }
     }
 
@@ -704,9 +782,10 @@ class RoutinePagesTest {
             waitFor { app.routine.items.none { it.kind == RoutineKind.Conjugation } }
             click("Add a step")
             click("Common mistakes")
-            // The new one is open beside the routine too.
             waitFor("How much")
-            waitFor("Take the train")
+            click("Save")
+            waitFor { app.routine.items.last().kind == RoutineKind.Mistakes }
+            waitFor("Copy the message")
         }
     }
 

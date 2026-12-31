@@ -376,6 +376,12 @@ data class Routine(
         ).settled()
     }
 
+    /**
+     * The same routine with [item] at the end, on the days it says or else on those of the routine. If the step
+     * is there already, [item] takes its place, so that what was chosen for it is never dropped.
+     */
+    fun withStep(item: RoutineItem): Routine = copy(items = items.filterNot { it.step == item.step }).plusSteps(Routine(days = days, items = listOf(item)))
+
     private val isOfCourse: Boolean get() = course != null && course.length <= MAX_COURSE_ID && week != null && week > 0
 
     /** The lessons and texts this names. */

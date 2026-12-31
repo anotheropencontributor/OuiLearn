@@ -125,6 +125,32 @@ class KeyboardWayTest {
         waitFor("Check")
     }
 
+    /** The question moves aside for its answer in a low window, and the keyboard still goes on from there. */
+    @Test
+    fun enterGoesOnFromAnAnswerBesideItsQuestion() = inApp(width = 900, height = 440) {
+        waitFor("Conjugation")
+        click("Conjugation")
+        click("Start")
+        waitFor("Type the answers instead")
+        press(Key.DirectionDown)
+        press(Key.Enter)
+        waitFor("Next")
+        assertTrue(onNode(hasText("Next") and hasClickAction()).fetchSemanticsNode().positionInRoot.x > 450f, "the answer is beside the question")
+        press(Key.Enter)
+        waitFor("Type the answers instead")
+        click("Type the answers instead")
+        waitFor("Check")
+        onNode(hasSetTextAction()).performTextInput("je")
+        onAllNodes(isRoot()).onFirst().performKeyInput {
+            keyDown(Key.Enter)
+            advanceEventTime(3_000)
+            keyUp(Key.Enter)
+        }
+        waitFor("Not quite")
+        press(Key.Enter)
+        waitFor("Check")
+    }
+
     @Test
     fun theMenuKeyOpensTheMenuOfTheCard() = inApp(Launch.Study) {
         waitFor("Show answer")
@@ -531,8 +557,8 @@ class KeyboardWayTest {
 
     private fun DesktopComposeUiTest.canUndo() = onAllNodes(hasContentDescription("Undo") and isEnabled()).fetchSemanticsNodes().isNotEmpty()
 
-    private fun inApp(launch: Launch? = null, width: Int = 1440, tour: Boolean = false, tabs: RailSide = RailSide.Left, test: DesktopComposeUiTest.() -> Unit) = withDesktopApp({ pastSetup(it).copy(firstDays = false, tutorialSeen = !tour, railSide = tabs) }, EnglishChoice.UK) { app ->
-        runDesktopComposeUiTest(width = width, height = 900) {
+    private fun inApp(launch: Launch? = null, width: Int = 1440, height: Int = 900, tour: Boolean = false, tabs: RailSide = RailSide.Left, test: DesktopComposeUiTest.() -> Unit) = withDesktopApp({ pastSetup(it).copy(firstDays = false, tutorialSeen = !tour, railSide = tabs) }, EnglishChoice.UK) { app ->
+        runDesktopComposeUiTest(width = width, height = height) {
             setContent {
                 val dispatcher = LocalNavigationEventDispatcherOwner.current!!.navigationEventDispatcher
                 DisposableEffect(dispatcher) {

@@ -22,7 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
@@ -93,7 +93,7 @@ class DraggedWordsTest : RoundTests() {
         val pageKeys = remember { PageKeys() }
         val scope = rememberCoroutineScope()
         CompositionLocalProvider(LocalPageKeys provides pageKeys, LocalKeyHandlers provides keys) {
-            Box(pageKeys.watch.then(pageKeys.modifier).onPreviewKeyEvent { keys.handle(it) || pageKeys.handle(it, scope, false) }.testTag("root").focusable().fillMaxSize().takesFinger()) {
+            Box(pageKeys.watch.then(pageKeys.modifier).onKeyEvent { keys.handle(it) || pageKeys.handle(it, scope, false) }.testTag("root").focusable().fillMaxSize().takesFinger()) {
                 SmallWordsDrillScreen("order/before", endless = true, onBack = {}, onOpenEntry = {}, onOpenLink = {})
             }
         }
@@ -238,6 +238,33 @@ class DraggedWordsTest : RoundTests() {
         waitForIdle()
         assertEquals(lastFirst(right), words())
         assertEquals(tiles.map { it.at }, sentence().map { it.at })
+    }
+
+    /** A screen reader stays where it is, so no other word may take over the tile of one that went up or came back. */
+    @Test
+    fun aWordLeavesTheOtherTilesAsTheyAre() = question(words = { emptyList() }) { right ->
+        fun tiles() = right.distinct().filter { word -> right.count { it == word } == 1 }.associateWith { onAllNodes(toPickIs(it)).fetchSemanticsNodes().singleOrNull()?.id }
+        val before = tiles()
+        val word = before.entries.sortedBy { it.value }.first().key
+        place(listOf(word))
+        assertEquals(before - word, tiles() - word)
+        assertEquals(null, tiles()[word])
+        onAllNodes(hasStateDescription("1 of 1")).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+        waitForIdle()
+        assertEquals(before - word, tiles() - word)
+        assertTrue(tiles()[word].let { it != null && it != before[word] })
+    }
+
+    /** With the keyboard, the frame goes on to the next word to pick, though the tile it was on is gone. */
+    @Test
+    fun theKeyboardGoesOnFromAPickedWord() = question(words = { emptyList() }) { right ->
+        onAllNodes(toPickIs(right[0])).onLast().requestFocus()
+        for (picked in 1..right.size) {
+            onAllNodes(isRoot()).onFirst().performKeyInput { pressKey(Key.Spacebar) }
+            waitForIdle()
+            assertEquals(picked, words().size)
+            if (picked < right.size) assertTrue(onAllNodes(isFocused()).fetchSemanticsNodes().single().config.let { SemanticsProperties.StateDescription !in it && SemanticsProperties.Text in it })
+        }
     }
 
     @Test

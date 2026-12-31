@@ -35,6 +35,7 @@ import app.ouilearn.core.srs.Rating
 import app.ouilearn.data.ShareSpan
 import app.ouilearn.data.StudyDay
 import app.ouilearn.data.db.Direction
+import app.ouilearn.data.db.Flag
 import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.platform.nowMillis
@@ -305,6 +306,27 @@ class ProgressTest {
             click("Share my progress")
             waitFor("Nothing to share yet")
             assertTrue(!shows("Save the picture") && !shows("The same in words"))
+        }
+    }
+
+    /** A week of first cards, long ago, has nothing for a picture. The words marked **I know it** are in So far all the same. */
+    @Test
+    fun aBareWeekLeavesTheWayToTheRest() = withApp { app ->
+        runBlocking {
+            val d = app.container
+            val settings = d.settings.current()
+            val card = d.study.buildQueue(settings).first()
+            d.study.grade(card, Rating.Good, settings, 1_000, nowMillis() - 30 * 86_400_000L)
+            d.study.setFlagAll(d.deck.allEntries().map { it.id }.filter { it != card.entryId }.take(30), Flag.Mastered, settings)
+        }
+        runDesktopComposeUiTest(width = 1280, height = 900) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Progress")
+            click("Share my progress")
+            waitFor("So far")
+            assertTrue(!shows("Nothing to share yet"))
+            click("So far")
+            waitFor("The same in words")
         }
     }
 

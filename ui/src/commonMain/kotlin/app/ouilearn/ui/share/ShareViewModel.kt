@@ -163,7 +163,9 @@ class ShareViewModel(
         at[span] = index
         reading = viewModelScope.launch {
             val read = withContext(Dispatchers.IO) { read(period) }
-            _state.update { it.copy(content = read) }
+            // So far has all that the others have, and words marked as known besides. Without anything there, no other time has a picture.
+            val empty = read.isBare && withContext(Dispatchers.IO) { periods[ShareSpan.SoFar].orEmpty().all { read(it).isBare } }
+            _state.update { it.copy(content = read.takeUnless { empty }, empty = empty) }
         }
     }
 

@@ -178,8 +178,7 @@ fun ShareProgressScreen(onBack: () -> Unit) {
         shown = if (content != null && today != null) shareContent(content, state.parts, today) else null,
         choices = content?.choices.orEmpty(),
         day = content?.period?.to ?: today,
-        // With another time to go to, the page keeps its arrows.
-        nothing = stringResource(Res.string.share_empty_body).takeIf { state.empty || content?.isBare == true && !state.earlier && !state.later },
+        nothing = stringResource(Res.string.share_empty_body).takeIf { state.empty },
         hasParts = content?.isBare != true,
         onBack = onBack,
         onChoose = vm::choose,

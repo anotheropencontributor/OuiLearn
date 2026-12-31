@@ -2814,8 +2814,10 @@
     <string name="routines_yours">Your routines</string>
     <string name="routines_two">Two of your routines</string>
     <string name="routines_both">Both your routines</string>
-    <string name="routines_all_three">All three routines</string>
+    <string name="routines_all">All your routines</string>
+    <string name="routines_some">%1$d of your routines</string>
     <string name="routines_and">%1$s and %2$s</string>
+    <string name="routines_and_last">%1$s, and %2$s</string>
     <string name="routines_week_off">%1$s: a week off</string>
     <string name="routines_also">also in %1$s</string>
     <string name="routines_also_own">your own routine</string>

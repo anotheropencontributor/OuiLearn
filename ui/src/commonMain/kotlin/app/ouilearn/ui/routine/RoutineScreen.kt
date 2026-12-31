@@ -33,6 +33,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardActions
@@ -124,6 +126,7 @@ import app.ouilearn.ui.components.TitledMargins
 import app.ouilearn.ui.components.arrowsMove
 import app.ouilearn.ui.components.balancedLines
 import app.ouilearn.ui.components.bleed
+import app.ouilearn.ui.components.fadingEnds
 import app.ouilearn.ui.components.fillPage
 import app.ouilearn.ui.components.formatReminderTime
 import app.ouilearn.ui.components.fr
@@ -135,6 +138,7 @@ import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberFoldColumns
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.notes.LocalOpenNotes
+import app.ouilearn.ui.platform.pointsWithMouse
 import app.ouilearn.ui.platform.rememberNotificationPermission
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_cancel
@@ -178,9 +182,11 @@ import app.ouilearn.ui.res.routine_week_started
 import app.ouilearn.ui.res.routines_also
 import app.ouilearn.ui.res.routines_also_own
 import app.ouilearn.ui.res.routines_and
+import app.ouilearn.ui.res.routines_and_last
 import app.ouilearn.ui.res.routines_enabled
 import app.ouilearn.ui.res.routines_for_all
 import app.ouilearn.ui.settings.isOffNow
+import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.Spacing
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -370,7 +376,7 @@ private fun RoutineBody(s: Settings, vm: RoutineViewModel, open: RoutineLinks, p
     }
 }
 
-/** The routines in use, to choose which one the page shows. On a phone a long name is cut short at half of the width, so that a short one beside it stays whole. */
+/** The routines in use, to choose which one the page shows. With touch they are one row that a finger moves, so that five take no more room than two. In large text, and with a mouse, they take the lines they need. */
 @Composable
 private fun RoutineChips(inUse: List<Routine>, shown: Int?, onChoose: (Int?) -> Unit) {
     val own = stringResource(Res.string.routine_title)
@@ -381,11 +387,24 @@ private fun RoutineChips(inUse: List<Routine>, shown: Int?, onChoose: (Int?) -> 
         ChoiceChip(inUse[at].beside == shown, { onChoose(inUse[at].beside) }, { Text(names[at], maxLines = lines, overflow = TextOverflow.Ellipsis) }, modifier, tick = wide)
     }
     if (wide || largeText()) ChipRows(within) { names.indices.forEach { chip(it, Modifier, 2) } }
-    else BoxWithConstraints(within) {
-        val half = (maxWidth - CHIP_GAP) / 2
-        ChipRows { names.indices.forEach { chip(it, Modifier.widthIn(max = half), 1) } }
+    else if (pointsWithMouse()) ChipRows(within) { names.indices.forEach { chip(it, Modifier.widthIn(max = CHIP_WIDEST), 1) } }
+    else {
+        val at = inUse.indexOfFirst { it.beside == shown }.coerceAtLeast(0)
+        val row = rememberLazyListState(at)
+        val animate = LocalAnimations.current
+        LaunchedEffect(at) {
+            val seen = row.layoutInfo
+            val whole = seen.visibleItemsInfo.any { it.index == at && it.offset >= 0 && it.offset + it.size <= seen.viewportEndOffset - seen.afterContentPadding }
+            if (!whole) { if (animate) row.animateScrollToItem(at) else row.scrollToItem(at) }
+        }
+        LazyRow(within.bleed(Spacing.l).fillMaxWidth().fadingEnds(row), row, contentPadding = PaddingValues(horizontal = Spacing.l), horizontalArrangement = Arrangement.spacedBy(CHIP_GAP)) {
+            items(names.size) { chip(it, Modifier.widthIn(max = CHIP_WIDEST), 1) }
+        }
     }
 }
+
+/** A longer name is cut short. The panel under the chips has all of it. */
+private val CHIP_WIDEST = 220.dp
 
 /** Which [others] in use ask for [step] too, so that it is clear why a step is done already. */
 @Composable
@@ -395,7 +414,12 @@ private fun alsoIn(step: RoutineStep, others: List<Routine>): String? {
     val own = stringResource(Res.string.routines_also_own)
     val names = others.filter { it.items.any { item -> item.step == step } }.map { it.name?.let { name -> fr(name) } ?: own }
     if (names.isEmpty()) return null
-    return stringResource(Res.string.routines_also, if (names.size == 1) names.single() else stringResource(Res.string.routines_and, names[0], names[1]))
+    val said = when (names.size) {
+        1 -> names.single()
+        2 -> stringResource(Res.string.routines_and, names[0], names[1])
+        else -> stringResource(Res.string.routines_and_last, names.dropLast(1).joinToString(", "), names.last())
+    }
+    return stringResource(Res.string.routines_also, said)
 }
 
 /** **Add a step**, under the steps of [routine], or that it has as many as it can. */

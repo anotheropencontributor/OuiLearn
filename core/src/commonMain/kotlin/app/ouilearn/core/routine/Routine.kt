@@ -464,8 +464,8 @@ data class Routine(
         /** How many routines are kept besides the first one in use, with those in use [beside] it. */
         const val MAX_SAVED = 20
 
-        /** How many can be in use at once: the learner's own and two courses. Today has a line for the next step of each. */
-        const val MAX_IN_USE = 3
+        /** How many can be in use at once, such as four courses and the learner's own. Version 2.3.0 has room for three, and keeps the others as saved ones. */
+        const val MAX_IN_USE = 5
 
         private val json = Json { ignoreUnknownKeys = true; encodeDefaults = false }
 

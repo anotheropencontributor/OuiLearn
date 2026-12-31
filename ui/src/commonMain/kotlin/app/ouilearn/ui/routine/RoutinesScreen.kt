@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -34,6 +35,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
@@ -207,52 +209,69 @@ private fun InUseNow(routine: Routine) {
     }
 }
 
-/** The routines in use, one under the other or on a wide page side by side with their steps, and how many there can be. */
+/** The routines in use, as rows of one panel or on a wide page side by side with their steps, and how many there can be. */
 @Composable
 private fun SeveralInUse(s: Settings, titles: Map<RoutineStep, String>, vm: RoutineViewModel, columns: Boolean, onOpen: (Int?) -> Unit, onRename: (Routine) -> Unit) {
     val inUse = s.routinesInUse
     GroupHeading(stringResource(if (s.routine.enabled) Res.string.routines_in_use else Res.string.routines_off), Modifier.padding(bottom = Spacing.s))
     if (columns) {
-        Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
-            inUse.forEachIndexed { at, one -> OneInUse(one, at, titles, vm, columns, Modifier.weight(1f).fillMaxHeight(), { onOpen(one.beside) }) { onRename(one) } }
+        // Four stand two by two, so that none is alone in a row.
+        val most = if (inUse.size == 4) 2 else IN_A_ROW
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+            inUse.withIndex().chunked(most).forEach { row ->
+                Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
+                    row.forEach { (at, one) -> OneInUse(one, at, titles, vm, Modifier.weight(1f).fillMaxHeight(), { onOpen(one.beside) }) { onRename(one) } }
+                    if (inUse.size > most) repeat(most - row.size) { Spacer(Modifier.weight(1f)) }
+                }
+            }
         }
     } else {
-        Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-            inUse.forEachIndexed { at, one -> OneInUse(one, at, titles, vm, columns, Modifier.fillMaxWidth(), { onOpen(one.beside) }) { onRename(one) } }
+        val scheme = MaterialTheme.colorScheme
+        Card(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large, colors = CardDefaults.cardColors(scheme.primaryContainer, scheme.onPrimaryContainer), border = panelOutline()) {
+            inUse.forEachIndexed { at, one ->
+                if (at > 0) HorizontalDivider(Modifier.padding(horizontal = Spacing.l), color = scheme.onPrimaryContainer.copy(alpha = LINE_ON_BLUE))
+                NameInUse(one, at, vm, Modifier.clickable(role = Role.Button) { onOpen(one.beside) }) { onRename(one) }
+            }
         }
     }
     Quiet(stringResource(if (inUse.size < Routine.MAX_IN_USE) Res.string.routines_together else Res.string.routines_most_mine, Routine.MAX_IN_USE), Modifier.padding(top = Spacing.m))
 }
 
-/** One of several routines in use, the one [at] this place among them: a press opens it, and the menu puts it first, pauses, or renames it. */
+/** One of several routines in use with its steps, as a panel. A press opens it. */
 @Composable
-private fun OneInUse(routine: Routine, at: Int, titles: Map<RoutineStep, String>, vm: RoutineViewModel, steps: Boolean, modifier: Modifier, onOpen: () -> Unit, onRename: () -> Unit) {
+private fun OneInUse(routine: Routine, at: Int, titles: Map<RoutineStep, String>, vm: RoutineViewModel, modifier: Modifier, onOpen: () -> Unit, onRename: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
+    Card(onOpen, modifier.semantics { role = Role.Button }, shape = MaterialTheme.shapes.large, colors = CardDefaults.cardColors(scheme.primaryContainer, scheme.onPrimaryContainer), border = panelOutline()) {
+        NameInUse(routine, at, vm, onRename = onRename)
+        if (routine.items.isNotEmpty()) FirstSteps(routine, titles, STEPS_IN_USE, LocalContentColor.current, LocalContentColor.current, Modifier.padding(start = Spacing.l, end = Spacing.l, bottom = Spacing.l))
+    }
+}
+
+/** The name of a routine in use, the one [at] this place among them, with its week, its number of steps, and the menu that puts it first, pauses, or renames it. */
+@Composable
+private fun NameInUse(routine: Routine, at: Int, vm: RoutineViewModel, modifier: Modifier = Modifier, onRename: () -> Unit) {
     val notes = LocalOpenNotes.current
     val name = routine.name?.let { fr(it) } ?: stringResource(Res.string.routine_title)
-    Card(onOpen, modifier.semantics { role = Role.Button }, shape = MaterialTheme.shapes.large, colors = CardDefaults.cardColors(scheme.primaryContainer, scheme.onPrimaryContainer), border = panelOutline()) {
-        Row(Modifier.padding(start = Spacing.l, end = Spacing.xs, top = Spacing.s, bottom = Spacing.m)) {
-            Column(Modifier.weight(1f).padding(top = Spacing.s), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(name, style = MaterialTheme.typography.titleLarge)
-                val count = routine.items.size
-                Text(
-                    listOfNotNull(
-                        routine.week?.let { stringResource(Res.string.routine_week, it) },
-                        if (count == 0) stringResource(Res.string.routine_empty) else pluralStringResource(Res.plurals.routine_steps_count, count, count),
-                    ).joinToString(" · "),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-            }
-            PlanMenu(
-                name,
+    Row(modifier.padding(start = Spacing.l, end = Spacing.xs, top = Spacing.m, bottom = Spacing.m), verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(name, style = MaterialTheme.typography.titleLarge)
+            val count = routine.items.size
+            Text(
                 listOfNotNull(
-                    if (at > 0) stringResource(Res.string.routine_put_first) to { vm.putFirst(routine) } else null,
-                    stringResource(Res.string.routine_pause) to { vm.pause(routine, notes) },
-                    stringResource(Res.string.routine_rename) to onRename,
-                ),
+                    routine.week?.let { stringResource(Res.string.routine_week, it) },
+                    if (count == 0) stringResource(Res.string.routine_empty) else pluralStringResource(Res.plurals.routine_steps_count, count, count),
+                ).joinToString(" · "),
+                style = MaterialTheme.typography.bodyMedium,
             )
         }
-        if (steps && routine.items.isNotEmpty()) FirstSteps(routine, titles, STEPS_IN_USE, LocalContentColor.current, LocalContentColor.current, Modifier.padding(start = Spacing.l, end = Spacing.l, bottom = Spacing.l))
+        PlanMenu(
+            name,
+            listOfNotNull(
+                if (at > 0) stringResource(Res.string.routine_put_first) to { vm.putFirst(routine) } else null,
+                stringResource(Res.string.routine_pause) to { vm.pause(routine, notes) },
+                stringResource(Res.string.routine_rename) to onRename,
+            ),
+        )
     }
 }
 
@@ -503,5 +522,11 @@ private fun planText(plan: Routine, titles: Map<RoutineStep, String>): String = 
 
 private const val STEPS_SHOWN = 4
 
-/** One in use shows a few more, as there are three of them at most. */
+/** One in use shows one more, as there are only a few of them. */
 private const val STEPS_IN_USE = 5
+
+/** How many routines in use stand side by side. */
+private const val IN_A_ROW = 3
+
+/** Of a line between two of them, which has to show on the blue in light and dark. */
+private const val LINE_ON_BLUE = 0.16f

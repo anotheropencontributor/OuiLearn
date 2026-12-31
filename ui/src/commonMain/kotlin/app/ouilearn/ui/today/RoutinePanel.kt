@@ -105,9 +105,10 @@ import app.ouilearn.ui.res.routine_title
 import app.ouilearn.ui.res.routine_use_week
 import app.ouilearn.ui.res.routine_week_off_now
 import app.ouilearn.ui.res.routine_week_started
-import app.ouilearn.ui.res.routines_all_three
+import app.ouilearn.ui.res.routines_all
 import app.ouilearn.ui.res.routines_and
 import app.ouilearn.ui.res.routines_both
+import app.ouilearn.ui.res.routines_some
 import app.ouilearn.ui.res.routines_two
 import app.ouilearn.ui.res.routines_unnamed
 import app.ouilearn.ui.res.routines_yours
@@ -155,8 +156,8 @@ internal sealed interface RoutineState {
     data object Finished : RoutineState
 }
 
-/** The names of the routines that ask for something today, out of [inUse] in all, which of them ask for each step, and the steps still to do in [turns], one of each routine at a time. */
-internal data class Whose(val names: List<String?>, val inUse: Int, val asked: Map<RoutineStep, List<Int>>, val turns: List<RoutineStep>)
+/** The names of the routines that ask for something today, out of [inUse] in all, which of them ask for each step, and the steps still to do in [turns], one of each routine at a time. The first [round] of them are the next step of each. */
+internal data class Whose(val names: List<String?>, val inUse: Int, val asked: Map<RoutineStep, List<Int>>, val turns: List<RoutineStep>, val round: Int)
 
 private const val MOST_STEPS = 3
 
@@ -191,7 +192,7 @@ private fun whose(today: RoutineToday, steps: List<ItemStatus>): Whose? {
         .filter { (_, status) -> status.reminds }.map { (routine, status) -> routine.copy(items = status.items.map { it.item }) }
     val left = steps.filterNot { it.complete }.map { it.item.step }
     val each = now.map { routine -> routine.items.map { it.step }.filter { it in left } }
-    return Whose(now.map { it.name }, today.inUse.size, now.askedBy(), (0..left.size).flatMap { n -> each.mapNotNull { it.getOrNull(n) } }.distinct())
+    return Whose(now.map { it.name }, today.inUse.size, now.askedBy(), (0..left.size).flatMap { n -> each.mapNotNull { it.getOrNull(n) } }.distinct(), each.mapNotNullTo(HashSet()) { it.firstOrNull() }.size)
 }
 
 /**
@@ -455,8 +456,8 @@ private fun StepsPanel(name: String, state: RoutineState.StepsLeft, titles: Map<
     val whose = state.whose
     val over = ended != null && whose != null
     val rowHigh = if (!lines) 48.dp else if (whose == null) STEP_LINE else STEP_LINES
-    // The new week takes the place of one of the old steps.
-    val shown = state.shown((if (lines && whose == null) MOST_LINES else MOST_STEPS) - (if (started == null && !over) 0 else 1) - if (waiting == null) 0 else 2)
+    // The new week takes the place of one of the old steps. Each of several routines has a line for its next step.
+    val shown = state.shown((if (lines && whose == null) MOST_LINES else maxOf(MOST_STEPS, whose?.round ?: 0)) - (if (started == null && !over) 0 else 1) - if (waiting == null) 0 else 2)
     val first = shown.first()
     // A finger's rows are high enough for two lines. The low ones for a mouse only have that room while there are few.
     val titleLines = if (lines && shown.size > MOST_LINES / 2) 1 else 2
@@ -594,7 +595,8 @@ private fun WhoseLine(parts: List<String>, whose: Whose, asking: List<Int>, unde
         0 -> emptyList()
         1 -> names
         2 -> listOf(stringResource(Res.string.routines_and, names[0], names[1]), many)
-        else -> listOf(stringResource(Res.string.routines_all_three))
+        whose.inUse -> listOf(stringResource(Res.string.routines_all))
+        else -> listOf(stringResource(Res.string.routines_some, names.size))
     }
     val lines = said.ifEmpty { listOf(null) }.map { (parts + listOfNotNull(it)).joinToString(" · ") }
     if (lines.first().isEmpty()) return

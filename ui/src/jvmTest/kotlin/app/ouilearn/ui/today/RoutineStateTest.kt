@@ -171,6 +171,20 @@ class RoutineStateTest {
     }
 
     @Test
+    fun eachOfFiveRoutinesHasItsNextStepInTheFirstRound() {
+        fun plan(name: String, vararg items: RoutineItem) = Routine(name = name, items = listOf(cards) + items)
+        val phrases = RoutineItem(RoutineKind.Expressions)
+        val texts = RoutineItem(RoutineKind.Readings, 1)
+        val five = arrayOf(plan("A", verbs, gender), plan("B", gender), plan("C", lesson, gender), plan("D", phrases), plan("E", texts, verbs))
+        val state = assertIs<RoutineState.StepsLeft>(routineState(several(*five)))
+        assertEquals(5, state.whose!!.round)
+        assertEquals(setOf(verbs.step, gender.step, lesson.step, phrases.step, texts.step), state.shown(5).mapTo(HashSet()) { it.item.step })
+        assertEquals(listOf(0, 1, 2), state.whose.asked[gender.step])
+        // One that is done for today needs no line, nor does a second one that asks for the same step next.
+        assertEquals(3, assertIs<RoutineState.StepsLeft>(routineState(several(*five.copyOf().also { it[1] = plan("B", verbs) }, counts = mapOf(phrases.step to 100)))).whose!!.round)
+    }
+
+    @Test
     fun aRestDayIsOneOnlyWhenEveryRoutineRests() {
         // Day 0 is a Thursday.
         val own = Routine(items = listOf(cards, verbs), days = setOf(1))

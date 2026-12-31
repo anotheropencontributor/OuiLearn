@@ -38,14 +38,14 @@ If your teacher sends a routine again with the same name, the new one takes the 
 
 ### Two courses at once
 
-You can use up to three routines at the same time, such as one for each course and one of your own. Choose **Use it beside your routine**, or the button with **beside** and the name of the one you have. This needs version 2.3.0 or later.
+You can use up to five routines at the same time, such as one for each course and one of your own. Choose **Use it beside your routine**, or the button with **beside** and the name of the one you have. This needs version 2.3.0 or later, and 2.3.0 itself has room for three.
 
 - Today has the steps of all of them in one list, and says under each step which routine it comes from.
 - When two routines ask for the same thing, you do it once. If one wants 10 right answers and the other 15, 15 are enough for both.
 - Flashcards, your daily goal, and your streak are the same for all of them. A day is a rest day only when every routine rests.
 - Each routine has its own weeks. Today says which one has started a new week, and the button changes only that one.
 - **My routines** shows those in use. Under ⋮ there, **Put first** brings the steps of one to the top, and **Pause** stops it and keeps it for later. To go back to one routine, pause the others.
-- With three in use, pause one before you use another.
+- With five in use, pause one before you use another.
 
 ## Each day
 

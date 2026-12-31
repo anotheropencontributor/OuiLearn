@@ -606,9 +606,9 @@ The pages say routine and week, never course or class. Someone who learns alone 
 
 ### Several routines at once
 
-Someone who takes two courses, or a course and a plan of their own, had to choose one or copy steps by hand from one to the other. Up to three can now be in use. More would make a day that nobody finishes, and three cover two classes and what someone wants for themselves.
+Someone who takes two courses, or a course and a plan of their own, had to choose one or copy steps by hand from one to the other. Up to five can now be in use, which is room for four courses and what someone wants for themselves. A limit stays because the day has to be finished: every routine adds steps to it, and the page says how many before the learner adds one more.
 
-The day stays one list. A tab or a card for each routine would show three lists, each with its own ticks, and the learner would have to add them up. What two of them ask for is done once, with the larger amount: 15 right answers are 15, whoever asked for them. Adding them up would punish someone for having two teachers who agree. The line under a step says whose it is, because a student may want to finish what is due tomorrow first. Of the few steps the card has room for, the first ones come from different routines, so none is out of sight because it is second.
+The day stays one list. A tab or a card for each routine would show three lists, each with its own ticks, and the learner would have to add them up. What two of them ask for is done once, with the larger amount: 15 right answers are 15, whoever asked for them. Adding them up would punish someone for having two teachers who agree. The line under a step says whose it is, because a student may want to finish what is due tomorrow first. The first steps on the card come from different routines, and the card has a line for each routine that still asks for something, so none is out of sight because it is second.
 
 There is one streak and one daily goal, as there is one learner. A day counts once everything asked for that day is done. A week off in one class doesn't make a rest day while the other has steps, but it asks for nothing, so the day is easier. The first routine holds the goals and the reminder, and changing which is first changes neither.
 

@@ -89,7 +89,9 @@ class RoutinesInUseTest {
         val before = routines.useBeside(history)!!
         assertEquals(listOf("Mine", "French 102", "Québec"), names())
         assertEquals(mine.goals, settings.current().routine.goals)
-        assertNull("Three are the most", routines.useBeside(Routine(name = "Fourth")))
+        val more = listOf("Fourth", "Fifth").map { routines.useBeside(Routine(name = it))!! }
+        assertNull("Five are the most", routines.useBeside(Routine(name = "Sixth")))
+        more.asReversed().forEach { routines.undo(it) }
 
         routines.undo(before)
         assertEquals(listOf("Mine", "French 102"), names())
@@ -152,8 +154,8 @@ class RoutinesInUseTest {
         assertNotNull(routines.pause(0))
         assertEquals((many.map { it.name } + "Mine").toSet(), settings.current().let { s -> (s.savedRoutines + s.routinesInUse).mapTo(HashSet()) { it.name } })
         // A damaged backup with too many in use keeps the rest among the saved ones.
-        val clean = Settings(besideRoutines = many.take(4).mapIndexed { i, it -> it.copy(beside = i + 1) }).sanitized()
-        assertEquals(listOf("R1", "R2") to listOf("R3", "R4"), clean.besideRoutines.map { it.name } to clean.savedRoutines.map { it.name })
+        val clean = Settings(besideRoutines = many.take(6).mapIndexed { i, it -> it.copy(beside = i + 1) }).sanitized()
+        assertEquals(listOf("R1", "R2", "R3", "R4") to listOf("R5", "R6"), clean.besideRoutines.map { it.name } to clean.savedRoutines.map { it.name })
     }
 
     @Test

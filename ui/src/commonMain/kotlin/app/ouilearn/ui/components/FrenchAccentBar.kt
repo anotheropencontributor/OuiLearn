@@ -88,8 +88,8 @@ private val KEY_GAP = CHIP_GAP
 /** Wide enough for the rows to end where the field above them does, unless the window is very wide. */
 private val KEY_WIDEST = 160.dp
 
-/** Fades the row at the ends where more of it is out of sight, since a key cut off exactly at its edge looks like the last one. */
-private fun Modifier.fadingEnds(row: LazyListState): Modifier = graphicsLayer(compositingStrategy = CompositingStrategy.Offscreen).drawWithContent {
+/** Fades the row at the ends where more of it is out of sight, since a key or chip cut off exactly at its edge looks like the last one. */
+internal fun Modifier.fadingEnds(row: LazyListState): Modifier = graphicsLayer(compositingStrategy = CompositingStrategy.Offscreen).drawWithContent {
     drawContent()
     val end = END_FADE.toPx().coerceAtMost(size.width / 2)
     if (row.canScrollBackward) drawRect(Brush.horizontalGradient(listOf(Color.Transparent, Color.Black), 0f, end), blendMode = BlendMode.DstIn)

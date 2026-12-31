@@ -5,6 +5,8 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 ## 2.3.1 (versionCode 34)
 
 - On a phone or a tablet, pages no longer have a scroll bar. Practice, the exercises, routines, notes, and most panels still showed a thin one at the edge. A fade at the bottom shows that there is more below, and most pages have an arrow there too.
+- You can use up to five routines at once instead of three, such as one for each class and your own. **Today** then has a line for the next step of each. If you go back to version 2.3.0, it uses three of them and keeps the others in **My routines**.
+- On a phone, **My routines** has the routines in use in one panel, and the names at the top of the routine page are one row that slides.
 
 ## 2.3.0 (versionCode 33)
 

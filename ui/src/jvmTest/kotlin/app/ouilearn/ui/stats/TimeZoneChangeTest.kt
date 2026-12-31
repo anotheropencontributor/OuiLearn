@@ -34,6 +34,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
@@ -118,6 +119,25 @@ class TimeZoneChangeTest {
         advanceTimeBy(61_000)
         until { latest?.reviewedToday != 1 }
         assertTrue("Today still counts the old time zone's day", latest?.reviewedToday == 0)
+    }
+
+    /** The delay that finds the new day stops while a phone sleeps, so coming back to the app asks for a look at the clock. */
+    @Test
+    fun todayHasTheNewDayAsSoonAsTheLearnerIsBack() = test {
+        val settings = settings()
+        setUp(settings)
+
+        val looks = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+        var latest: TodayProgress? = null
+        backgroundScope.launch { StatsRepository(db, settings, looks = looks).today().collect { latest = it } }
+        until { latest != null }
+
+        TimeZone.setDefault(TimeZone.getTimeZone("Pacific/Kiritimati"))
+        val before = testScheduler.currentTime
+        looks.emit(Unit)
+        until { latest?.reviewedToday != 1 }
+        assertEquals(0, latest?.reviewedToday)
+        assertTrue("It waited for the next minute", testScheduler.currentTime - before < 60_000)
     }
 
     @Test

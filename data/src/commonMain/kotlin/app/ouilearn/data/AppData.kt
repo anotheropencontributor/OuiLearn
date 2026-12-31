@@ -81,7 +81,8 @@ class AppData(
     override val courses = Courses(deck.notes, texts, content, settings)
     override val study = StudyRepository(database, writer)
     override val finishedLevels = FinishedLevels(database, settings, study)
-    override val stats = StatsRepository(database, settings)
+    private val looks = MutableSharedFlow<Unit>(extraBufferCapacity = 1, onBufferOverflow = BufferOverflow.DROP_OLDEST)
+    override val stats = StatsRepository(database, settings, looks = looks)
     override val triageHistory = TriageHistory(store(TRIAGE))
 
     // Before the start below, which may have to finish a restore that brings the choices of a backup.
@@ -148,7 +149,6 @@ class AppData(
     }
 
     override val deckReady = MutableStateFlow(false)
-    private val looks = MutableSharedFlow<Unit>(extraBufferCapacity = 1, onBufferOverflow = BufferOverflow.DROP_OLDEST)
 
     override val lookUps = LookUps(store(LOOKED_UP), settings.settings.map { it.lookUpsKept }, scope, looks)
 

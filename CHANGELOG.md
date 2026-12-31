@@ -23,6 +23,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - If you put a routine first in **My routines**, the routine page behind it still shows the one you were looking at. It used to go to another.
 - On **Today**, a step's line under **Start** is no longer cut short in French when several routines ask for the step, and the routine card has as much room at its bottom as at its top. In large text, a long name on the routine page no longer touches the edges of its button.
 - If you share a text with OuiLearn and leave its question unanswered, the next thing you share is no longer behind it. The question comes again on **Today**.
+- When you open the app in the morning, the cards on **Today** are those of the new day at once. They could stay at yesterday's numbers for up to a minute.
 
 ## 2.3.0 (versionCode 33)
 

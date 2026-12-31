@@ -1,0 +1,9 @@
+You can now use up to five routines at once, such as one for each class.
+
+When you add a step to a routine, you set it up first, then save it.
+
+When you build a sentence, you can check it with any number of words. Small words says why a wrong word you typed doesn’t fit.
+
+Routines and word lists copied from an email or a chat are read more reliably.
+
+Undo no longer takes back later changes, pages fit better with large text, and many small faults are fixed.

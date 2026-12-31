@@ -218,7 +218,8 @@ TOPICS = [
               notes="Masculine (des soldes intéressants), though often heard as feminine. In France the dates of the winter and summer sales are set by law."),
             W("baskets", "baskets", "A2", ["trainers (UK), sneakers (US)"], "fpl", "nom",
               [X("J'ai acheté une nouvelle paire de baskets.", "I bought a new pair of trainers.")], region="fr",
-              notes="In Québec: des espadrilles. One shoe is une basket."),
+              variants=[A("espadrilles", region="qc", gender="fpl", card="qc-espadrilles")],
+              notes="One shoe is « une basket »."),
             W("sandale", "sandale", "A2", ["sandal"], "f", "nom",
               [X("Il fait chaud, je mets des sandales.", "It's hot, so I'm putting on sandals.")]),
             W("cordonnier", "cordonnier", "B1", ["shoe repairer, cobbler"], "m", "nom",
@@ -544,7 +545,7 @@ TOPICS = [
               notes="Usually shortened to kiné."),
             W("ophtalmologue", "ophtalmologue", "B1", ["eye doctor, ophthalmologist"], "mf", "nom",
               [X("J'ai rendez-vous chez l'ophtalmologue mardi.", "I have an eye doctor's appointment on Tuesday.")],
-              notes="Often shortened to ophtalmo. In Québec, routine eye tests are usually done by an optométriste."),
+              notes="Often shortened to « ophtalmo ». In Québec, routine eye tests are usually done by an optometrist (« un » or « une optométriste »)."),
             W("tension-arterielle", "tension artérielle", "B2", ["blood pressure"], "f", "nom",
               [X("L'infirmière prend votre tension artérielle.", "The nurse takes your blood pressure.")],
               notes="Day to day, people just say la tension: avoir de la tension, to have high blood pressure."),
@@ -588,7 +589,7 @@ TOPICS = [
             E("composter", "composter son billet", "B1", ["to validate one's ticket"],
               [X("N'oubliez pas de composter votre billet avant de monter.", "Don't forget to validate your ticket before boarding.")],
               region="fr", synonyms=[A("valider son billet")],
-              notes="Paper train tickets used to be stamped in yellow machines on the platform. SNCF stopped asking for it on most trains in 2022 and 2023 "
+              notes="Paper train tickets used to be stamped in yellow machines on the platform. The SNCF stopped asking for it on most trains in 2022 and 2023 "
                     "and began taking the machines away, and e-tickets never needed it. Bus and tram tickets are still « compostés » in many towns."),
             E("rater-le-train", "rater son train", "A2", ["to miss one's train"],
               [X("J'ai raté mon train de deux minutes.", "I missed my train by two minutes.")],

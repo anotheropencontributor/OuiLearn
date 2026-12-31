@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 89,
+ "version": 90,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -190,7 +190,7 @@
      "en": "He didn't come home until midnight."
     }
    ],
-   "notes": "With a time and a second que, it means not until: ce n'est qu'en 1945 que la guerre a pris fin, the war didn't end until 1945.",
+   "notes": "With a time and a second « que », it means 'not until': « ce n'est qu'en 1945 que la guerre a pris fin », the war didn't end until 1945.",
    "tags": [
     "no and only"
    ],
@@ -4921,7 +4921,7 @@
      "card": "lx-tchatcher-verb"
     }
    ],
-   "notes": "Only « to chat » is Québec's own. Faire jaser les voisins: to set the neighbours gossiping.",
+   "notes": "Only 'to chat' is Québec's own. « Faire jaser les voisins »: to set the neighbours gossiping.",
    "accept": [
     "to chatter"
    ]
@@ -6590,7 +6590,7 @@
      "en": "There are fireworks for the national holiday."
     }
    ],
-   "notes": "The fourteenth of July in France, the twenty-fourth of June in Québec. English says « Bastille Day », but French says le 14 Juillet or la fête nationale. Plural: les fêtes nationales.",
+   "notes": "The fourteenth of July in France, the twenty-fourth of June in Québec. English says 'Bastille Day', but French says « le 14 Juillet » or « la fête nationale ». Plural: les fêtes nationales.",
    "accept": [
     "Bastille Day"
    ]
@@ -7279,7 +7279,7 @@
      "en": "Do you have a high chair for the baby?"
     }
    ],
-   "notes": "Plural: « des chaises hautes ».",
+   "notes": "Plural: des chaises hautes.",
    "accept": [
     "baby chair"
    ]
@@ -26011,7 +26011,7 @@
      "term": "pareillement"
     }
    ],
-   "notes": "De même que + clause: « just as »: de même que la mer, le ciel était gris.",
+   "notes": "« De même que » + clause: 'just as': « de même que la mer, le ciel était gris ».",
    "uses": [
     "add"
    ],
@@ -27595,7 +27595,7 @@
     "apologise",
     "annoyance"
    ],
-   "notes": "The opposite is sans le faire exprès or sans le vouloir, « by accident ».",
+   "notes": "The opposite is « sans le faire exprès » or « sans le vouloir », 'by accident'.",
    "tags": [
     "trying and habits"
    ],
@@ -27783,7 +27783,7 @@
    "uses": [
     "consequence"
    ],
-   "notes": "Tellement goes before an adjective or an adverb, and tellement de before a noun. The result is in the indicatif (the usual form). Without que, it's just « so »: c'est tellement beau !",
+   "notes": "« Tellement » goes before an adjective or an adverb, and « tellement de » before a noun. The result is in the indicatif (the usual form). Without « que », it's just 'so': « c'est tellement beau ! »",
    "tags": [
     "cause and result"
    ],
@@ -27847,7 +27847,7 @@
    "uses": [
     "consequence"
    ],
-   "notes": "Assez comes before the adjective, unlike English « enough ». Before a noun, it is assez de.",
+   "notes": "« Assez » comes before the adjective, unlike English 'enough'. Before a noun, it is « assez de ».",
    "tags": [
     "cause and result"
    ]
@@ -27959,7 +27959,7 @@
      "en": "We've never been to Québec City."
     }
    ],
-   "notes": "In compound tenses jamais goes before the participle: je n'ai jamais vu. In speech the ne often drops: je bois jamais de café. Without ne, in a question, jamais can mean « ever ».",
+   "notes": "In compound tenses « jamais » goes before the participle: « je n'ai jamais vu ». In speech the « ne » often drops: « je bois jamais de café ». Without « ne », in a question, « jamais » can mean 'ever'.",
    "tags": [
     "no and only"
    ]
@@ -28405,7 +28405,7 @@
      "term": "partir"
     }
    ],
-   "notes": "Va-t'en ! means go away!",
+   "notes": "« Va-t'en ! » means 'go away!'",
    "tags": [
     "daily life"
    ],
@@ -36597,7 +36597,7 @@
      "card": "c-est-dommage"
     }
    ],
-   "notes": "With que, the subjunctive follows: c'est de valeur qu'il pleuve.",
+   "notes": "With « que », the subjonctif (subjunctive) follows: « c'est de valeur qu'il pleuve ».",
    "region": "qc",
    "uses": [
     "sympathy"
@@ -40482,7 +40482,7 @@
      "term": "plus… que"
     }
    ],
-   "notes": "With a noun it is moins de… que: moins de monde que d'habitude. French often says moins cher where English says « cheaper ».",
+   "notes": "With a noun it is « moins de… que »: « moins de monde que d'habitude ». French often says « moins cher » where English says 'cheaper'.",
    "tags": [
     "comparing"
    ],
@@ -43045,7 +43045,7 @@
      "en": "I can't wait for us to leave!"
     }
    ],
-   "notes": "An exclamation, with no verb of its own. In a sentence, use avoir hâte de + infinitif. Elsewhere vivement is « strongly, sharply ».",
+   "notes": "An exclamation, with no verb of its own. In a sentence, use « avoir hâte de + infinitif ». Elsewhere « vivement » is 'strongly, sharply'.",
    "uses": [
     "feelings"
    ],
@@ -43157,7 +43157,7 @@
      "en": "There's a strong chance it will snow tomorrow."
     }
    ],
-   "notes": "Chance here is « likelihood », not luck. For something unwelcome, risquer de is more natural.",
+   "notes": "« Chance » here is 'likelihood', not luck. For something unwelcome, « risquer de » is more natural.",
    "uses": [
     "opinion"
    ],
@@ -43567,7 +43567,7 @@
      "en": "It didn't stop raining all day."
     }
    ],
-   "notes": "Without pas, it is more formal and says « constantly ». Oser, pouvoir, and savoir can also drop pas in careful French.",
+   "notes": "Without « pas », it is more formal and says 'constantly'. « Oser », « pouvoir », and « savoir » can also drop « pas » in careful French.",
    "tags": [
     "time and stages"
    ],
@@ -45735,7 +45735,7 @@
      "en": "All was very nearly lost."
     }
    ],
-   "notes": "The optional ne doesn't make the verb negative. Alone at the end, peu s'en faut is « or very nearly »: cent ans, ou peu s'en faut.",
+   "notes": "The optional « ne » doesn't make the verb negative. Alone at the end, « peu s'en faut » is 'or very nearly': « cent ans, ou peu s'en faut ».",
    "tags": [
     "time and stages"
    ],
@@ -45843,7 +45843,7 @@
      "en": "His silence worried his family nonetheless."
     }
    ],
-   "notes": "Not « doesn't let »: the thing does happen, in spite of everything or without end.",
+   "notes": "Not 'doesn't let': the thing does happen, in spite of everything or without end.",
    "tags": [
     "if and although"
    ],
@@ -55233,6 +55233,15 @@
    "en": [
     "click and collect (picked up by car)",
     "drive-through"
+   ],
+   "variants": [
+    {
+     "term": "service au volant",
+     "gender": "m",
+     "region": "qc",
+     "note": "In the sense of a drive-through.",
+     "card": "qc-service-au-volant"
+    }
    ],
    "examples": [
     {
@@ -66097,7 +66106,7 @@
      "register": "soutenu"
     }
    ],
-   "notes": "Without the subjunctive, aussi… que compares: aussi grand que moi.",
+   "notes": "Without the subjonctif (subjunctive), « aussi… que » compares: « aussi grand que moi ».",
    "tags": [
     "if and although"
    ]
@@ -90865,7 +90874,7 @@
    "examples": [
     {
      "fr": "Montréal et New York sont dans le même fuseau horaire.",
-     "en": "Montreal and New York are in the same time zone."
+     "en": "Montréal and New York are in the same time zone."
     }
    ],
    "notes": "Plural: des fuseaux horaires."
@@ -91330,6 +91339,14 @@
     {
      "term": "être furieux",
      "card": "lx-furieux-adj"
+    }
+   ],
+   "variants": [
+    {
+     "term": "être en (beau) fusil",
+     "register": "familier",
+     "region": "qc",
+     "card": "etre-en-beau-fusil"
     }
    ],
    "uses": [
@@ -95757,7 +95774,7 @@
      "en": "I've always known her."
     }
    ],
-   "notes": "With the present tense: j'habite ici depuis toujours (I've always lived here).",
+   "notes": "With the présent (present tense): « j'habite ici depuis toujours » (I've always lived here).",
    "tags": [
     "time phrases"
    ],
@@ -108751,7 +108768,7 @@
    "examples": [
     {
      "fr": "Il habite à Montréal.",
-     "en": "He lives in Montreal."
+     "en": "He lives in Montréal."
     },
     {
      "fr": "Où est mon sac ? Il est ici.",
@@ -108785,7 +108802,7 @@
      "en": "I like this dress, but it's expensive."
     }
    ],
-   "notes": "Also for a feminine thing. After a preposition, it means her: avec elle.",
+   "notes": "Also for a feminine thing. After a preposition, it means 'her': « avec elle ».",
    "tags": [
     "small words"
    ],
@@ -108909,7 +108926,7 @@
      "en": "Who is it?"
     }
    ],
-   "notes": "In the middle of a sentence, it can also mean that or which: le train qui part.",
+   "notes": "In the middle of a sentence, it can also mean 'that' or 'which': « le train qui part ».",
    "tags": [
     "small words"
    ],
@@ -108981,7 +108998,7 @@
      "term": "on"
     }
    ],
-   "notes": "In conversation, « on » is much more common for we.",
+   "notes": "In conversation, « on » is much more common for 'we'.",
    "tags": [
     "small words"
    ]
@@ -109003,7 +109020,7 @@
      "en": "Do you want tea or coffee?"
     }
    ],
-   "notes": "No accent. « Où », with one, means where.",
+   "notes": "No accent. « Où », with one, means 'where'.",
    "tags": [
     "small words"
    ]
@@ -109113,7 +109130,7 @@
      "en": "The book is on the table."
     }
    ],
-   "notes": "It can also mean about: un film sur Paris.",
+   "notes": "It can also mean 'about': « un film sur Paris ».",
    "tags": [
     "small words"
    ],
@@ -109457,7 +109474,7 @@
      "en": "\"Manger\" is a verb in the infinitive."
     }
    ],
-   "notes": "The form of a verb in the dictionary, as to eat is in English.",
+   "notes": "The form of a verb in the dictionary, as 'to eat' is in English.",
    "tags": [
     "grammar"
    ]
@@ -109895,7 +109912,7 @@
      "en": "Do you do any sport?"
     }
    ],
-   "notes": "Faire de + a sport (faire du vélo, de la natation); jouer à + a game (jouer au foot, aux cartes); jouer de + an instrument (jouer du piano).",
+   "notes": "« Faire de » + a sport (« faire du vélo », « faire de la natation »), « jouer à » + a game (« jouer au foot », « jouer aux cartes »), « jouer de » + an instrument (« jouer du piano »).",
    "tags": [
     "daily life"
    ],

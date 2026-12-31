@@ -292,6 +292,22 @@ class ProgressTest {
         }
     }
 
+    /** The first cards have been answered, and none is known yet. */
+    @Test
+    fun thereIsNoPictureOfReviewsAlone() = withApp { app ->
+        runBlocking {
+            val settings = app.container.settings.current()
+            app.container.study.grade(app.container.study.buildQueue(settings).first(), Rating.Good, settings, 1_000)
+        }
+        runDesktopComposeUiTest(width = 1280, height = 900) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Progress")
+            click("Share my progress")
+            waitFor("Nothing to share yet")
+            assertTrue(!shows("Save the picture") && !shows("The same in words"))
+        }
+    }
+
     @Test
     fun thePictureSaysWhatTheLearnerDidAndNothingElse() = withApp { app ->
         learn(app)

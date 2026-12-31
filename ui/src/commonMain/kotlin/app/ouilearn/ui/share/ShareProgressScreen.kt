@@ -178,7 +178,9 @@ fun ShareProgressScreen(onBack: () -> Unit) {
         shown = if (content != null && today != null) shareContent(content, state.parts, today) else null,
         choices = content?.choices.orEmpty(),
         day = content?.period?.to ?: today,
-        nothing = stringResource(Res.string.share_empty_body).takeIf { state.empty },
+        // With another time to go to, the page keeps its arrows.
+        nothing = stringResource(Res.string.share_empty_body).takeIf { state.empty || content?.isBare == true && !state.earlier && !state.later },
+        hasParts = content?.isBare != true,
         onBack = onBack,
         onChoose = vm::choose,
         onSave = vm::save,
@@ -190,7 +192,7 @@ fun ShareProgressScreen(onBack: () -> Unit) {
 /**
  * A page with a picture to share: [shown] as it is drawn, the [time] it is about, and the [parts] that can
  * be left out. The words on it can be changed for others of the [choices]. [day] names the file. With
- * [nothing] there is no picture, and that says what would make one.
+ * [nothing] there is no picture, and that says what would make one. Without [hasParts] there is none to leave out.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -204,6 +206,7 @@ internal fun PicturePage(
     onSave: suspend (file: String, png: ByteArray) -> HandedOver,
     time: @Composable () -> Unit,
     parts: @Composable (Arrangement.Horizontal) -> Unit,
+    hasParts: Boolean = true,
 ) {
     val snackbar = remember { SnackbarHostState() }
     ComeInWith(ready = shown != null || nothing != null)
@@ -249,7 +252,7 @@ internal fun PicturePage(
                                 Column(Modifier.weight(if (columns.meetAtFold) columns.second else 1f).fillMaxHeight()) {
                                     Scrolling(Modifier.weight(1f)) {
                                         time()
-                                        Text(stringResource(Res.string.share_show), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
+                                        if (hasParts) Text(stringResource(Res.string.share_show), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
                                         parts(Arrangement.Start)
                                         Hint(shown, TextAlign.Start)
                                         if (words != null) InWords(words, snackbar)

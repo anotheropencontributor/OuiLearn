@@ -87,6 +87,9 @@ data class SharedPeriod(
 ) {
     /** The number the picture leads with, or null when it has none. */
     val figure: Int? get() = (known ?: fresh.takeUnless { keeping })?.takeIf { it > 0 }
+
+    /** Only reviews so far, of words that are still being learned: the picture would have a title and nothing else. */
+    val isBare: Boolean get() = figure == null && shown.isEmpty() && keep == null && lessons.isEmpty() && texts.isEmpty()
 }
 
 data class ShareState(

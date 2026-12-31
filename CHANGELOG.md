@@ -59,6 +59,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - In the study calendar, a screen reader says only the date of a day to come, and **Higher contrast** makes these days easier to see.
 - On a phone with room left under the tiles, **Today** now shows one more thing to do, such as the next lesson for your level. It leaves when you add tiles that need the room.
 - The headings on **Today**, on the first page of each exercise, and over your own texts in **Reading** no longer have more space above them than below.
+- **Share my progress** now says what would make a picture while you have only answered your first cards. It used to show an empty one, with buttons that did nothing.
 - French words in the notes on cards now stand in quotation marks, so you can tap them. Some words of France and Québec that mean the same are linked in both directions.
 - Fixed some inaccuracies in the cards, lessons, trainers, and reading texts, and some uneven wording in the app.
 

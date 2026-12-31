@@ -61,6 +61,8 @@ import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.routine.askedBy
+import app.ouilearn.core.routine.askingOn
+import app.ouilearn.core.routine.inTurn
 import app.ouilearn.core.routine.status
 import app.ouilearn.data.DataServices
 import app.ouilearn.data.KeptCourse
@@ -190,11 +192,10 @@ internal fun routineState(today: RoutineToday): RoutineState? {
 /** Whose the [steps] are, or null with one routine in use. */
 private fun whose(today: RoutineToday, steps: List<ItemStatus>): Whose? {
     if (today.inUse.size < 2) return null
-    val now = today.inUse.map { it.routine to it.routine.copy(enabled = true).status(emptyMap(), today.isoDay, today.done, today.today, off = it.isOff(today.today)) }
-        .filter { (_, status) -> status.reminds }.map { (routine, status) -> routine.copy(items = status.items.map { it.item }) }
+    val now = today.inUse.askingOn(today.isoDay, today.done, today.today)
     val left = steps.filterNot { it.complete }.map { it.item.step }
-    val each = now.map { routine -> routine.items.map { it.step }.filter { it in left } }
-    return Whose(now.map { it.name }, today.inUse.size, now.askedBy(), (0..left.size).flatMap { n -> each.mapNotNull { it.getOrNull(n) } }.distinct(), each.mapNotNullTo(HashSet()) { it.firstOrNull() }.size)
+    val round = now.mapNotNullTo(HashSet()) { routine -> routine.items.firstOrNull { it.step in left }?.step }.size
+    return Whose(now.map { it.name }, today.inUse.size, now.askedBy(), now.inTurn(left), round)
 }
 
 /**

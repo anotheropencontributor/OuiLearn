@@ -65,6 +65,17 @@ fun List<RoutineInUse>.status(counts: Map<RoutineStep, Int>, isoDay: Int, done: 
     )
 }
 
+/** The routines of these that ask for something on [day], each with only its steps of that day. */
+fun List<RoutineInUse>.askingOn(isoDay: Int, done: Set<RoutineStep> = emptySet(), day: Long = Long.MAX_VALUE): List<Routine> =
+    map { it.routine to it.routine.copy(enabled = true).status(emptyMap(), isoDay, done, day, off = it.isOff(day)) }
+        .filter { (_, status) -> status.reminds }.map { (routine, status) -> routine.copy(items = status.items.map { it.item }) }
+
+/** The steps of [left] in turn: the next one of each of these routines, before a second one of any. */
+fun List<Routine>.inTurn(left: List<RoutineStep>): List<RoutineStep> {
+    val each = map { routine -> routine.items.map { it.step }.filter { it in left } }
+    return left.indices.flatMap { n -> each.mapNotNull { it.getOrNull(n) } }.distinct()
+}
+
 /** Which of these routines ask for each step, by their place in the list. */
 fun List<Routine>.askedBy(): Map<RoutineStep, List<Int>> =
     flatMapIndexed { at, routine -> routine.items.map { it.step to at } }.groupBy({ it.first }, { it.second })

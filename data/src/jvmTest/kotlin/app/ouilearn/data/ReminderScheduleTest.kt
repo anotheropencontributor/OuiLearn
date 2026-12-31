@@ -17,6 +17,7 @@ import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.routine.WeeksOff
+import app.ouilearn.core.routine.status
 import app.ouilearn.data.ReminderSchedule.Says
 import app.ouilearn.data.ReminderSchedule.Slot
 import kotlinx.datetime.LocalDateTime
@@ -103,6 +104,21 @@ class ReminderScheduleTest {
         val everyDay = quiet.copy(routine = routine.copy(remindOnRoutineDaysOnly = false))
         assertEquals(Says.Due(12), ReminderSchedule.saysNow(everyDay, today(routine), progress(due = 12)))
         assertNull(ReminderSchedule.saysNow(everyDay, today(routine), progress(reviewed = 20, due = 12)))
+    }
+
+    /** A reminder names only the first few steps, and those of the first routine would leave no word of the others. */
+    @Test
+    fun ofSeveralRoutinesTheNextStepOfEachComesFirst() {
+        fun plan(name: String, vararg kinds: RoutineKind) = Routine(name = name, items = kinds.map { RoutineItem(it, 5) })
+        val own = plan("Mine", RoutineKind.LeOuLa, RoutineKind.SmallWords, RoutineKind.Expressions)
+        val besides = listOf(plan("A", RoutineKind.LinkingWords, RoutineKind.LeOuLa).copy(beside = 1), plan("B", RoutineKind.Constructions).copy(beside = 2))
+        val settings = Settings(routine = own, besideRoutines = besides)
+        val inUse = settings.routinesInUse.map { RoutineInUse(it) }
+        val standing = today(settings.allRoutines).copy(status = inUse.status(emptyMap(), 3, day = wednesday), inUse = inUse)
+        val turns = listOf(RoutineKind.LeOuLa, RoutineKind.LinkingWords, RoutineKind.Constructions, RoutineKind.SmallWords, RoutineKind.Expressions)
+        fun kinds(says: Says?) = (says as Says.RoutineLeft).items.map { it.item.kind }
+        assertEquals(turns, kinds(ReminderSchedule.saysNow(settings, standing, progress())))
+        assertEquals(turns, kinds(ReminderSchedule.says(Slot(at("2026-12-17T19:00"), wednesday + 1, today = false), settings, standing, progress(), 0)))
     }
 
     @Test

@@ -16,6 +16,8 @@ import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineInUse
 import app.ouilearn.core.routine.RoutineStatus
 import app.ouilearn.core.routine.WeeksOff
+import app.ouilearn.core.routine.askingOn
+import app.ouilearn.core.routine.inTurn
 import app.ouilearn.core.routine.status
 import kotlin.time.Instant
 import kotlinx.datetime.DateTimeUnit
@@ -49,7 +51,7 @@ object ReminderSchedule {
 
     /** What a reminder says. */
     sealed interface Says {
-        /** What is left of the day's routine. */
+        /** What is left of the day's routine. Of several, the next step of each comes before a second one of any, as on Today. */
         data class RoutineLeft(val items: List<ItemStatus>) : Says
 
         /** Cards ready for review. */
@@ -94,7 +96,7 @@ object ReminderSchedule {
         if (settings.routine.enabled) {
             val status = (today ?: return null).status
             if (quiet(status, settings.routine)) return null
-            if (!status.finished && status.reminds) return routineLeft(status)
+            if (!status.finished && status.reminds) return routineLeft(status, today.inUse.askingOn(today.isoDay, today.done, today.today))
         }
         val left = settings.dailyGoal - progress.reviewedToday
         return when {
@@ -113,14 +115,17 @@ object ReminderSchedule {
         if (slot.today) return saysNow(settings, today, progress)
         val routine = settings.routine
         if (routine.enabled) {
-            val status = settings.routinesInUse.map { one ->
+            val inUse = settings.routinesInUse.map { one ->
                 RoutineInUse(
                     one.withLinked(settings.dailyGoal, settings.newPerDay, newLeft = if (progress.newNoneLeft) 0 else newLater),
                     today?.inUse?.firstOrNull { it.routine.course == one.course }?.weeksOff ?: WeeksOff(),
                 )
-            }.status(emptyMap(), Routine.isoDayOf(slot.day), today?.done.orEmpty(), slot.day)
+            }
+            val isoDay = Routine.isoDayOf(slot.day)
+            val done = today?.done.orEmpty()
+            val status = inUse.status(emptyMap(), isoDay, done, slot.day)
             if (quiet(status, routine)) return null
-            if (!status.finished && status.reminds) return routineLeft(status)
+            if (!status.finished && status.reminds) return routineLeft(status, inUse.askingOn(isoDay, done, slot.day))
         }
         val newWait = settings.newPerDay > 0 && (progress.newLeft > 0 || progress.newPaused)
         return when {
@@ -137,5 +142,8 @@ object ReminderSchedule {
     /** On a rest day, as in a week off, nothing is left, so nothing is said if the learner asked for that. */
     private fun quiet(status: RoutineStatus, routine: Routine) = !status.reminds && routine.remindOnRoutineDaysOnly
 
-    private fun routineLeft(status: RoutineStatus): Says? = status.remaining.takeIf { it.isNotEmpty() }?.let { Says.RoutineLeft(it) }
+    private fun routineLeft(status: RoutineStatus, asking: List<Routine>): Says? {
+        val turns = asking.inTurn(status.remaining.map { it.item.step })
+        return status.remaining.sortedBy { turns.indexOf(it.item.step) }.takeIf { it.isNotEmpty() }?.let { Says.RoutineLeft(it) }
+    }
 }

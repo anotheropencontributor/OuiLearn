@@ -679,7 +679,7 @@ Up to five routines can be in use at the same time (`Routine.MAX_IN_USE`). Versi
   - A day on which the routine was done before 2.1.0 still counts.
   - Someone who uses a later week before its date has its steps to do. Those days count when they are done and are rest days when they aren't.
   - The streak of the daily goal goes by the reviews alone, in a week off as on any rest day.
-- Reminders name the first three of the day's steps that are left, each by its lesson, text, topic, or tense if it has one (`nameOf`), and say how many more there are. If the learner asks, they stay quiet on rest days, and otherwise go by the cards then. A routine of only named steps reminds on the routine's days until they are done, and then the reminders go by the cards, as they do for a routine without steps.
+- Reminders name the first three of the day's steps that are left, each by its lesson, text, topic, or tense if it has one (`nameOf`), and say how many more there are. With several routines in use, the next step of each comes before a second one of any (`inTurn`), as on Today. If the learner asks, they stay quiet on rest days, and otherwise go by the cards then. A routine of only named steps reminds on the routine's days until they are done, and then the reminders go by the cards, as they do for a routine without steps.
 
 #### Sharing a routine
 

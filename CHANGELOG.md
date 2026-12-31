@@ -22,7 +22,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - On **Today**, a step's line under **Start** is no longer cut short in French when several routines ask for the step, and the routine card has as much room at its bottom as at its top. In large text, a long name on the routine page no longer touches the edges of its button.
 - If you share a text with OuiLearn and leave its question unanswered, the next thing you share is no longer behind it. The question comes again on **Today**.
 - When you open the app in the morning, the cards on **Today** are those of the new day at once. They could stay at yesterday's numbers for up to a minute.
-- When more than three steps of your routines are left, the reminder names the first three and says how many more there are.
+- When more than three steps of your routines are left, the reminder names the first three and says how many more there are. With several routines, they come from different ones.
 - French words in the notes on cards now stand in quotation marks, so you can tap them. Some words of France and Québec that mean the same are linked in both directions.
 - Fixed some inaccuracies in the cards, lessons, trainers, and reading texts, and some uneven wording in the app.
 

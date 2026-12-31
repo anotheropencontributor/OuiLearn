@@ -147,10 +147,17 @@ fun RoutinesScreen(onBack: () -> Unit, onOpen: (code: String) -> Unit, onCourse:
     // outside the columns, or a phone turned while a name is typed would empty it.
     var renamed by rememberSaveable { mutableStateOf<String?>(null) }
     // The page waits for the names of topics, lessons, and texts, rather than changing them under the eyes.
-    val plans = remember(settings?.savedRoutines, settings?.routinesInUse, settings?.startLevel) {
-        settings?.let { s -> Routine(items = (s.savedRoutines + s.routinesInUse).flatMap { it.items } + ReadyMade.of(s.startLevel).flatMap { it.routine(s.startLevel, "").items }) }
+    val firstWeeks = stringResource(Res.string.routine_first_weeks)
+    val kept = courses?.like(Course(firstWeeks, emptyList()))?.course?.weeks?.flatMap { it.items }
+    val plans = remember(settings?.savedRoutines, settings?.routinesInUse, settings?.startLevel, courses != null, kept) {
+        settings?.takeIf { courses != null }?.let { s ->
+            Routine(items = (s.savedRoutines + s.routinesInUse).flatMap { it.items } + kept.orEmpty() + ReadyMade.of(s.startLevel).flatMap { it.routine(s.startLevel, "").items })
+        }
     }
-    val titles = plans?.let { rememberStepTitles(it) }
+    val named = plans?.let { rememberNamed(it) }
+    val titles = named?.mapValues { it.value.title }
+    // Once the learner has the plan, it is among the saved ones. One from another level leaves room for one at this level.
+    val offersPlan = kept == null || kept.none { named?.get(it.step)?.level == settings?.startLevel }
     ComeInWith(ready = settings != null && courses != null && titles != null)
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val columns = LocalWideLayout.current && maxWidth >= TWO_PANE_WIDTH * readingScale()
@@ -168,11 +175,11 @@ fun RoutinesScreen(onBack: () -> Unit, onOpen: (code: String) -> Unit, onCourse:
                             val sides = rememberFoldColumns(Spacing.xxl)
                             Row(Modifier.padding(top = Spacing.xl).then(sides.modifier), horizontalArrangement = Arrangement.spacedBy(sides.gap)) {
                                 Saved(s, weeks, names, vm, columns, onBack, onOpen, onCourse, onPaste, onInUse, { renamed = it }, Modifier.weight(sides.first))
-                                Ready(s, weeks, names, columns, onOpen, onFirstWeeks, Modifier.weight(sides.second))
+                                Ready(s, offersPlan, names, columns, onOpen, onFirstWeeks, Modifier.weight(sides.second))
                             }
                         } else {
                             Saved(s, weeks, names, vm, columns, onBack, onOpen, onCourse, onPaste, onInUse, { renamed = it }, Modifier.padding(top = Spacing.xl))
-                            Ready(s, weeks, names, columns, onOpen, onFirstWeeks, Modifier.padding(top = Spacing.l))
+                            Ready(s, offersPlan, names, columns, onOpen, onFirstWeeks, Modifier.padding(top = Spacing.l))
                         }
                         Quiet(stringResource(Res.string.routines_note), Modifier.padding(top = Spacing.l))
                     }
@@ -324,12 +331,11 @@ private fun Saved(
 
 /** The routines that come with the app, for the learner's level. */
 @Composable
-private fun Ready(s: Settings, courses: List<KeptCourse>, titles: Map<RoutineStep, String>, panels: Boolean, onOpen: (code: String) -> Unit, onFirstWeeks: () -> Unit, modifier: Modifier) {
+private fun Ready(s: Settings, offersPlan: Boolean, titles: Map<RoutineStep, String>, panels: Boolean, onOpen: (code: String) -> Unit, onFirstWeeks: () -> Unit, modifier: Modifier) {
     val plan = stringResource(Res.string.routine_first_weeks)
     Column(modifier) {
         GroupHeading(stringResource(Res.string.routines_ready, s.startLevel.name), Modifier.padding(bottom = Spacing.xs))
-        // Once the learner has the plan, it is among the saved ones.
-        val plans = if (courses.like(Course(plan, emptyList())) == null) listOf(null) + ReadyMade.of(s.startLevel) else ReadyMade.of(s.startLevel)
+        val plans = if (offersPlan) listOf(null) + ReadyMade.of(s.startLevel) else ReadyMade.of(s.startLevel)
         Plans(plans, panels) { ready ->
             if (ready == null) return@Plans InWeeks(fr(plan), listOf(stringResource(Res.string.routine_first_weeks_line)), panels, onFirstWeeks) { Chevron() }
             val routine = ready.routine(s.startLevel, fr(stringResource(ready.label)))

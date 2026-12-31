@@ -631,7 +631,7 @@ The app asks about it once, in a dialog over Today:
 - Not after nine days of study or ten lessons and texts. By then the learner has a way of their own.
 - Never when they have a routine of their own, or have had the plan open.
 
-No is final. The plan stays on Progress for as long as someone is new, and always in **My routines**, so nothing is lost by saying it.
+No is final. The plan stays on Progress for as long as someone is new, and always in **My routines**, so nothing is lost by saying it. Someone who picked the wrong level at first finds it there again for the right one.
 
 ### No server
 

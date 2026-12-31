@@ -28,6 +28,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import app.ouilearn.ui.components.MOST_IN_A_REPORT
 import app.ouilearn.ui.components.MOST_LINES
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.arrowsMove
@@ -80,7 +81,7 @@ fun FeedbackDialog(
                     )
                     OutlinedTextField(
                         value = details,
-                        onValueChange = { details = it },
+                        onValueChange = { details = it.within(details, MOST_IN_A_REPORT) },
                         modifier = Modifier.fillMaxWidth().tabLeavesField(),
                         minLines = 3,
                         maxLines = MOST_LINES,

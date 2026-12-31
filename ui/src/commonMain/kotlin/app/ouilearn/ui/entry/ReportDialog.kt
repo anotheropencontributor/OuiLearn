@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.ui.components.BarButton
+import app.ouilearn.ui.components.MOST_IN_A_REPORT
 import app.ouilearn.ui.components.MOST_LINES
 import app.ouilearn.ui.components.MenuItem
 import app.ouilearn.ui.components.ScrollCueBox
@@ -55,6 +56,7 @@ import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.keepsTyped
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.tabLeavesField
+import app.ouilearn.ui.components.within
 import app.ouilearn.ui.feedback.CardProblem
 import app.ouilearn.ui.feedback.rememberFeedback
 import app.ouilearn.ui.platform.pointsWithMouse
@@ -105,7 +107,7 @@ fun ReportDialog(
                         }
                     }
                     OutlinedTextField(
-                        comment, { comment = it },
+                        comment, { comment = it.within(comment, MOST_IN_A_REPORT) },
                         modifier = Modifier.fillMaxWidth().tabLeavesField(),
                         label = { Text(stringResource(Res.string.report_comment)) },
                         minLines = 2,

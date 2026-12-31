@@ -65,6 +65,10 @@ import app.ouilearn.ui.res.list_file_failed
 import app.ouilearn.ui.res.list_file_large
 import app.ouilearn.ui.res.note_too_long
 import app.ouilearn.ui.res.shared_file_kind
+import kotlin.uuid.Uuid
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.firstOrNull
 import org.jetbrains.compose.resources.stringResource
 
 /** Asks whether to make a note of a text shared from another app, and opens it with its ID. One that looks like a list of words can become cards. */
@@ -154,11 +158,22 @@ fun NoteMessages(content: @Composable () -> Unit) {
         val snackbar = remember { SnackbarHostState() }
         val lifecycle = LocalLifecycleOwner.current.lifecycle
         val unhurried = screenReaderOn()
-        val text = message?.let { stringResource(it.text) }
+        val page = rememberSaveable { Uuid.random().toString() }
+        val text = message?.let { said -> said.of?.let { stringResource(said.text, stringResource(it)) } ?: stringResource(said.text) }
         val action = message?.action?.let { stringResource(it) }
+        LaunchedEffect(message) {
+            val now = message ?: return@LaunchedEffect
+            now.fits?.firstOrNull { !it } ?: return@LaunchedEffect
+            open.said(now)
+        }
         LaunchedEffect(message, lifecycle) {
             val now = message ?: return@LaunchedEffect
             lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                if (!open.belongsOn(page, now)) return@repeatOnLifecycle
+                launch {
+                    delay(SEEN)
+                    now.wasSeen = true
+                }
                 val answer = snackbar.showSnackbar(
                     text.orEmpty(),
                     action,
@@ -179,6 +194,10 @@ fun NoteMessages(content: @Composable () -> Unit) {
                     Modifier.navigationBarsPadding().imePadding().padding(bottom = LocalTabBarClearance.current).followsTabs()
                 },
             ),
+            shared = true,
         )
     }
 }
+
+/** How long a message is there before it counts as seen: longer than a page takes to close after what it speaks of. */
+private const val SEEN = 1_000L

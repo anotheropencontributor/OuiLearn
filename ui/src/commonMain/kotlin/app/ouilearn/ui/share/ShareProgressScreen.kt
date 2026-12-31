@@ -115,6 +115,7 @@ import app.ouilearn.ui.components.pointerWording
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberFoldColumns
 import app.ouilearn.ui.components.saidInFrench
+import app.ouilearn.ui.components.showNow
 import app.ouilearn.ui.platform.PictureSharing
 import app.ouilearn.ui.platform.rememberCreateDocument
 import app.ouilearn.ui.platform.rememberPictureSharing
@@ -416,7 +417,7 @@ private fun InWords(words: String, snackbar: SnackbarHostState) {
             TextButton(
                 onClick = {
                     scope.launch {
-                        if (clipboard.setText(words)) snackbar.showSnackbar(copied)
+                        if (clipboard.setText(words)) snackbar.showNow(copied)
                     }
                 },
                 contentPadding = PaddingValues(end = 24.dp),
@@ -449,9 +450,9 @@ private fun ShareButtons(
         // Android can close the app behind its file picker. The picture isn't read again yet when it comes back.
         if (file != null) scope.launch {
             when (if (picture == null) HandedOver.Failed else onSave(file, png(picture))) {
-                HandedOver.Saved -> snackbar.showSnackbar(saved)
+                HandedOver.Saved -> snackbar.showNow(saved)
                 HandedOver.Cancelled -> Unit
-                HandedOver.Failed -> snackbar.showSnackbar(saveFailed)
+                HandedOver.Failed -> snackbar.showNow(saveFailed)
             }
         }
     }
@@ -471,7 +472,7 @@ private fun ShareButtons(
 
 private suspend fun send(sharing: PictureSharing, png: ByteArray, name: String, words: String, snackbar: SnackbarHostState, copied: String, failed: String) {
     val done = sharing.send(png, name, words)
-    if (!done) snackbar.showSnackbar(failed) else if (sharing.copies) snackbar.showSnackbar(copied)
+    if (!done) snackbar.showNow(failed) else if (sharing.copies) snackbar.showNow(copied)
 }
 
 @Composable

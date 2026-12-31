@@ -141,9 +141,9 @@ class CoursePagesTest {
         }
     }
 
-    /** The offer to undo saving a routine is still there on the pages of its weeks. */
+    /** The offer to undo saving a routine stays on the page that says so. The pages of its weeks close when the routine goes in another way. */
     @Test
-    fun aPageOfAWeekClosesWhenTheRoutineIsUndone() = withApp { app ->
+    fun aPageOfAWeekClosesWhenTheRoutineGoes() = withApp { app ->
         runDesktopComposeUiTest(width = 412, height = 1600) {
             setContent { Screens(app, launch = Launch.Received(message), onLaunchHandled = {}) }
             for (page in listOf("Add a step", "Conjugation")) {
@@ -157,9 +157,9 @@ class CoursePagesTest {
                 click("French 102")
                 click("Week 1: Daily life")
                 click(page)
-                // The message stands on the page, under the window.
                 if (page == "Add a step") click("Close")
-                click("Undo")
+                waitFor { !shows("Undo") }
+                runBlocking { app.container.courses.delete(app.container.courses.all().single().id) }
                 waitFor("Paste a routine")
                 assertEquals(emptyList(), app.courses)
             }

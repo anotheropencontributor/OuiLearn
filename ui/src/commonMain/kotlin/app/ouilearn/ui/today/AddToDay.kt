@@ -51,6 +51,7 @@ import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.notes.LocalOpenNotes
+import app.ouilearn.ui.notes.OpenNotes
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.nav_today
 import app.ouilearn.ui.res.notes_add_tile
@@ -61,7 +62,9 @@ import app.ouilearn.ui.res.today_added
 import app.ouilearn.ui.res.today_added_routine
 import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -91,13 +94,14 @@ fun AddToDay(tile: TodayTile, kind: RoutineKind, modifier: Modifier = Modifier) 
         if (toToday) AddButton(stringResource(Res.string.nav_today), stringResource(Res.string.notes_add_tile)) {
             data.scope.launch {
                 val before = data.addTile(tile, wide)
-                notes?.say(Res.string.today_added) { data.settings.update { it.copy(todayTiles = before) } }
+                notes?.sayTiles(data, Res.string.today_added, before, data.settings.current().todayTiles)
             }
         }
         if (toRoutine) AddButton(stringResource(Res.string.routine_screen_title), stringResource(Res.string.today_add_routine)) {
             data.scope.launch {
                 val before = data.routines.add(Routine(days = own.days, items = listOf(RoutineItem(kind, kind.suggested))))
-                notes?.say(Res.string.today_added_routine, data.routines.wayBack(before))
+                val back = data.routines.wayBack(before)
+                notes?.say(Res.string.today_added_routine, back.fits) { back() }
             }
         }
     }
@@ -163,6 +167,10 @@ private val ADD_INSET = 10.dp
  * Puts [tile] after the tiles that Today shows, which become the learner's own. A [wide] window shows more
  * of them until then. Returns the names that were saved before.
  */
+/** Says [text] about the tiles on Today, with [of] for the name in it. **Undo** puts all of them back as [before], so it goes once they are no longer as in [after]. */
+internal fun OpenNotes.sayTiles(data: DataServices, text: StringResource, before: List<String>, after: List<String>, of: StringResource? = null) =
+    say(text, data.settings.settings.map { it.todayTiles == after }, of) { data.settings.update { it.copy(todayTiles = before) } }
+
 internal suspend fun DataServices.addTile(tile: TodayTile, wide: Boolean): List<String> {
     val early = firstDays().first() != null
     var before = emptyList<String>()

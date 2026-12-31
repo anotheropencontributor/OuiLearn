@@ -116,6 +116,26 @@ class RoutinesInUseTest {
         assertEquals(start.routinesInUse, settings.current().routinesInUse)
     }
 
+    /** Undo would take a later change to the same routine with it. One to another routine stays, so it does no harm. */
+    @Test
+    fun aWayBackNoLongerFitsOnceItsOwnRoutineIsChanged() = runBlocking {
+        val fewer = { r: Routine -> r.withDays(r.items.first().step, setOf(1, 3)) }
+        routines.useBeside(history)
+        val step = Routine(items = listOf(RoutineItem(RoutineKind.Topic, 10, of = "food")))
+        var back = routines.wayBack(routines.add(step))
+        routines.putFirst(1)
+        routines.change(null, fewer)
+        assertEquals("another one changed, and was put first", true, back.fits.first())
+        routines.change(1, fewer)
+        assertEquals(false, back.fits.first())
+
+        back = routines.wayBack(routines.pause(1)!!)
+        routines.change(null) { it.copy(name = "Histoire") }
+        assertEquals("a pause leaves the others as they are", true, back.fits.first())
+        back()
+        assertEquals(listOf("Histoire", "Mine"), names())
+    }
+
     /** Putting one first swaps the numbers of two, also of two without a name, and what was changed in them goes along. */
     @Test
     fun takingAPauseBackKnowsTheOthersOnceOneWasPutFirst() = runBlocking {

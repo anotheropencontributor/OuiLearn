@@ -430,6 +430,10 @@ A number that counts words opens those words. In Progress, the words known open 
 
 Vibration and sound mark only what the learner did: a right or wrong answer, a grade, a word sorted, a tab changed (vibration only), a finished lesson, and the daily goal. The sounds are three short, soft mallet notes made for the app, rising for a right answer and resolving for a finished lesson or goal. There is no sound for a wrong answer or for moving around the app. Sounds are on by default and can be turned off in Settings. They have their own volume and stay silent when the phone is on silent or vibrate. Confetti is kept for the daily goal, a new best streak, and a lesson finished with stars, and it has its own switch.
 
+A short message at the foot, such as "Now in use" with **Undo**, belongs to the page where it comes up, and is over once the learner goes to another. It used to come up afresh on each page, so three quick steps showed it three times. Some changes close their own page, such as deleting a note, or open another, such as adding a week, and then the message belongs on both. There is one message at a time. The newest is about what the learner just did, and one that waited its turn would come too late to be of use.
+
+**Undo** takes back what its message names and nothing else. Where a later change can be kept apart, it stays. Where it can't, as with a step's days in the routine that the step was just added to, the message goes as soon as that change is made.
+
 ### Looking up a word from another app
 
 Selecting a word in any app and choosing OuiLearn (or sharing it) opens the app's own search with the word filled in. Back returns to the reading. If the word isn't in the decks, the same screen offers to make it a card, already filled in. Nothing leaves the phone, because the search runs on the bundled decks.

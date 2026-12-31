@@ -43,9 +43,12 @@ import app.ouilearn.ui.components.Offers
 import app.ouilearn.ui.lessons.LessonLibrary
 import app.ouilearn.ui.lessons.LessonsUi
 import app.ouilearn.ui.notes.NoteLine
+import app.ouilearn.ui.notes.OpenNotes
 import app.ouilearn.ui.notes.noteLines
 import app.ouilearn.ui.platform.nowMillis
 import app.ouilearn.ui.reading.countKnownInTexts
+import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.today_taken_off
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -380,21 +383,24 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
     fun saveTiles(tiles: List<TodayTile>) = keepTiles { TodayTiles.saved(tiles, it) }
 
     /**
-     * Takes [tile] off the learner's tiles, which are the ones [shown] until they change one. This and
-     * [addTile] start from the change before, which may still wait to be saved and so to be shown.
+     * Takes [tile] off the learner's tiles, which are the ones [shown] until they change one, with a line that can put
+     * all of them back as they were. This and [addTile] start from the change before, which may still wait to be
+     * saved and so to be shown.
      */
-    fun takeOff(shown: List<TodayTile>, tile: TodayTile) = keepTiles {
-        val tiles = TodayTiles.own(it).ifEmpty { shown }
-        if (tile in tiles) beforeTakingOff = it
-        TodayTiles.saved(tiles - tile, it)
+    fun takeOff(shown: List<TodayTile>, tile: TodayTile, notes: OpenNotes?) {
+        viewModelScope.launch {
+            var before = emptyList<String>()
+            var after = emptyList<String>()
+            data.settings.update {
+                before = it.todayTiles
+                after = TodayTiles.saved(TodayTiles.own(before).ifEmpty { shown } - tile, before)
+                it.copy(todayTiles = after)
+            }
+            if (after != before) notes?.sayTiles(data, Res.string.today_taken_off, before, after, tile.title)
+        }
     }
 
     fun addTile(shown: List<TodayTile>, tile: TodayTile) = keepTiles { TodayTiles.saved(TodayTiles.own(it).ifEmpty { shown } - tile + tile, it) }
-
-    /** Puts back the tile taken off last, where it was. */
-    fun putBack() = keepTiles { beforeTakingOff }
-
-    private var beforeTakingOff = emptyList<String>()
 
     private fun keepTiles(change: (List<String>) -> List<String>) {
         viewModelScope.launch { data.settings.update { it.copy(todayTiles = change(it.todayTiles)) } }

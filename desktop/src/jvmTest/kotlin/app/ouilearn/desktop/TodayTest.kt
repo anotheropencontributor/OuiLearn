@@ -63,6 +63,7 @@ import app.ouilearn.data.appClock
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
 import app.ouilearn.ui.AppLanguage
+import app.ouilearn.ui.notes.OpenNotes
 import app.ouilearn.ui.platform.nowMillis
 import app.ouilearn.ui.today.TodayViewModel
 import kotlin.test.Test
@@ -71,6 +72,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
@@ -281,14 +283,17 @@ class TodayTest {
             val saved = runBlocking { withTimeoutOrNull(10_000) { app.container.settings.settings.first { it.todayTiles == names.toList() } } }
             assertEquals(names.toList(), saved?.todayTiles ?: tiles(app))
         }
-        vm.takeOff(shown, TodayTile.Gender)
-        vm.takeOff(shown, TodayTile.Conjugation)
+        val notes = OpenNotes(app.container)
+        vm.takeOff(shown, TodayTile.Gender, notes)
+        vm.takeOff(shown, TodayTile.Conjugation, notes)
         vm.addTile(shown, TodayTile.Mistakes)
         saved("Notes", "Mistakes")
-        vm.takeOff(shown, TodayTile.Notes)
-        // The tap that came twice.
-        vm.takeOff(shown, TodayTile.Notes)
-        vm.putBack()
+        notes.unsay()
+        vm.takeOff(shown, TodayTile.Notes, notes)
+        // The tap that came twice. Undo is still for the first one.
+        vm.takeOff(shown, TodayTile.Notes, notes)
+        saved("Mistakes")
+        runBlocking { withTimeout(10_000) { notes.message.first { it != null }!!.act() } }
         vm.addTile(shown, TodayTile.Topics)
         saved("Notes", "Mistakes", "Topics")
     }

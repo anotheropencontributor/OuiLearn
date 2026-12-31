@@ -140,6 +140,7 @@ import app.ouilearn.ui.components.regionLabel
 import app.ouilearn.ui.components.rememberKeptFocus
 import app.ouilearn.ui.components.rememberPanes
 import app.ouilearn.ui.components.saidInFrench
+import app.ouilearn.ui.components.showNow
 import app.ouilearn.ui.components.sideStep
 import app.ouilearn.ui.components.sideSwipe
 import app.ouilearn.ui.components.tabPageBottom
@@ -296,6 +297,7 @@ fun SettingsScreen(
     // is read here and not in the row, so that a search which found nothing before it looks again.
     val offersComputerVoice = produceState(false, vm) { value = vm.offersComputerVoice() }.value
     val snackbar = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
     val languages = rememberLanguageSettings()
     val system = rememberSystemSettings()
     val feedback = rememberFeedback()
@@ -331,7 +333,8 @@ fun SettingsScreen(
     LaunchedEffect(messageText) {
         if (messageText != null) {
             val shown = message
-            snackbar.showSnackbar(messageText)
+            // Taken away as it is shown, or it would come up again whenever the learner is back in Settings.
+            scope.launch { snackbar.showNow(messageText) }
             vm.messageShown(shown)
         }
     }
@@ -355,7 +358,6 @@ fun SettingsScreen(
         opened.file = null
         vm.pickedImport(file)
     }
-    val scope = rememberCoroutineScope()
     val permDeniedMsg = stringResource(Res.string.reminder_permission_denied)
     val openSettingsLabel = stringResource(Res.string.action_open_settings)
     val saidFor = if (screenReaderOn()) SnackbarDuration.Indefinite else SnackbarDuration.Long
@@ -363,7 +365,7 @@ fun SettingsScreen(
         vm.update { it.copy(remindersEnabled = granted) }
         if (!granted) {
             scope.launch {
-                val res = snackbar.showSnackbar(message = permDeniedMsg, actionLabel = openSettingsLabel, duration = saidFor)
+                val res = snackbar.showNow(permDeniedMsg, openSettingsLabel, saidFor)
                 if (res == SnackbarResult.ActionPerformed) system.openNotificationSettings()
             }
         }

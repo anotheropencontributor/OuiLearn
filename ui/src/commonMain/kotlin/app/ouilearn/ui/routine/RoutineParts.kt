@@ -70,6 +70,7 @@ import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pastEnd
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.showNow
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.platform.rememberNotificationPermission
 import app.ouilearn.ui.platform.rememberSystemSettings
@@ -208,7 +209,7 @@ private fun Reminder(s: Settings, vm: RoutineViewModel, snackbar: SnackbarHostSt
     val permission = rememberNotificationPermission { granted ->
         vm.update { it.copy(remindersEnabled = granted) }
         if (!granted) {
-            scope.launch { if (snackbar.showSnackbar(denied, openSettings, duration = saidFor) == SnackbarResult.ActionPerformed) system.openNotificationSettings() }
+            scope.launch { if (snackbar.showNow(denied, openSettings, duration = saidFor) == SnackbarResult.ActionPerformed) system.openNotificationSettings() }
         }
     }
     SwitchRow(stringResource(Res.string.settings_reminder_enabled), s.remindersEnabled, line = reminderHelp(s.routine.enabled)) { on ->

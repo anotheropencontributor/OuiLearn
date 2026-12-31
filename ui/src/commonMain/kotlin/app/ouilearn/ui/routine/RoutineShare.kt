@@ -50,6 +50,7 @@ import app.ouilearn.ui.components.fillsPage
 import app.ouilearn.ui.components.pageFootRoom
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.selectableTextStop
+import app.ouilearn.ui.components.showNow
 import app.ouilearn.ui.components.tenseLabel
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.mistakes.BackBar
@@ -218,8 +219,7 @@ private fun SendButtons(message: ShareMessage, snackbar: SnackbarHostState, modi
     val copied = stringResource(Res.string.routine_share_copied)
     val copy = {
         scope.launch {
-            snackbar.currentSnackbarData?.dismiss()
-            if (clipboard.setText(message.text)) snackbar.showSnackbar(copied)
+            if (clipboard.setText(message.text)) snackbar.showNow(copied)
         }
         Unit
     }

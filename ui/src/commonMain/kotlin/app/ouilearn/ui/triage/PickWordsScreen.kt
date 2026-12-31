@@ -100,9 +100,11 @@ import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.rowKey
 import app.ouilearn.ui.components.saidInFrench
+import app.ouilearn.ui.components.showNow
 import app.ouilearn.ui.components.within
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.mistakes.BackBar
+import app.ouilearn.ui.platform.screenReaderOn
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_open_entry
 import app.ouilearn.ui.res.action_undo
@@ -277,6 +279,8 @@ fun PickWordsScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, know
     var query by rememberSaveable { mutableStateOf("") }
     var level by rememberSaveable { mutableStateOf(known.orEmpty()) }
     val snackbar = remember { SnackbarHostState() }
+    // A screen reader needs longer than a few seconds to reach Undo.
+    val undoFor = if (screenReaderOn()) SnackbarDuration.Indefinite else SnackbarDuration.Long
     val scope = rememberCoroutineScope()
 
     val levels = remember(ui.words) { ui.words.map { it.level }.distinct().sorted() }
@@ -303,9 +307,7 @@ fun PickWordsScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, know
             Sort.Familiar -> getPluralString(Res.plurals.pick_done_known, n, grouped(n, french))
             else -> getPluralString(Res.plurals.pick_done_hide, n, grouped(n, french))
         }
-        // A new batch replaces the last one's message instead of waiting behind it.
-        snackbar.currentSnackbarData?.dismiss()
-        val result = snackbar.showSnackbar(message, actionLabel = getString(Res.string.action_undo), duration = SnackbarDuration.Long)
+        val result = snackbar.showNow(message, getString(Res.string.action_undo), undoFor)
         if (result == SnackbarResult.ActionPerformed) vm.undo(batch)
     }
 

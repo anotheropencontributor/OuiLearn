@@ -15,6 +15,9 @@ import app.ouilearn.core.routine.CourseWeek
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineStep
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 
 /**
  * Changes from one routine to another, and to several at once, as one save each. Only the name, steps, and days change: the
@@ -129,9 +132,14 @@ class Routines(
     suspend fun undo(before: Settings, after: Settings? = null) = settings.update { it.takingBack(before, after ?: it) }
 
     /** What [undo]es a change that was just made to the settings [before]. */
-    suspend fun wayBack(before: Settings): suspend () -> Unit {
+    suspend fun wayBack(before: Settings): WayBack {
         val after = settings.current()
-        return { undo(before, after) }
+        return WayBack(settings.settings.map { it.isAsLeftBy(before, after) }.distinctUntilChanged()) { undo(before, after) }
+    }
+
+    /** Takes a change back. Once it no longer [fits], it would take back a later change to the same routine too. */
+    class WayBack internal constructor(val fits: Flow<Boolean>, private val undo: suspend () -> Unit) {
+        suspend operator fun invoke() = undo()
     }
 
     /** Takes the lessons and texts in [done] out of the routine, which goes on with the rest. */
@@ -225,6 +233,12 @@ internal fun Settings.takingBack(before: Settings, after: Settings): Settings {
             savedRoutines.getOrNull(at)?.takeIf { savedRoutines.size == after.savedRoutines.size && it.items == old.items } ?: old
         },
     )
+}
+
+/** Whether the routines that a change of [before] to [after] put in use or altered are still as it left them. */
+internal fun Settings.isAsLeftBy(before: Settings, after: Settings): Boolean {
+    val left = after.routinesInUse.map { it.plan() } - before.routinesInUse.map { it.plan() }.toSet()
+    return routinesInUse.map { it.plan() }.containsAll(left)
 }
 
 /**

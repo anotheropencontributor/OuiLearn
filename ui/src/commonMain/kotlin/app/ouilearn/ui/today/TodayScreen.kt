@@ -37,9 +37,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -52,7 +49,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -92,7 +88,6 @@ import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.LargePageWidth
 import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.LocalWideLayout
-import app.ouilearn.ui.components.MessageHost
 import app.ouilearn.ui.components.PageColumn
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.ScreenBar
@@ -106,7 +101,6 @@ import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.easesHeight
 import app.ouilearn.ui.components.entrance
-import app.ouilearn.ui.components.followsTabs
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.isPlainPress
 import app.ouilearn.ui.components.largeText
@@ -118,11 +112,9 @@ import app.ouilearn.ui.phrasebook.LearnSection
 import app.ouilearn.ui.platform.BackHandler
 import app.ouilearn.ui.platform.installedFrom
 import app.ouilearn.ui.platform.pointsWithMouse
-import app.ouilearn.ui.platform.screenReaderOn
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_add_card
 import app.ouilearn.ui.res.action_done
-import app.ouilearn.ui.res.action_undo
 import app.ouilearn.ui.res.nav_today
 import app.ouilearn.ui.res.routine_kept_for_later
 import app.ouilearn.ui.res.routines_unnamed
@@ -134,7 +126,6 @@ import app.ouilearn.ui.res.today_minute
 import app.ouilearn.ui.res.today_practice
 import app.ouilearn.ui.res.today_practice_notes
 import app.ouilearn.ui.res.today_spread_stopped
-import app.ouilearn.ui.res.today_taken_off
 import app.ouilearn.ui.res.today_your_words
 import app.ouilearn.ui.routine.FirstWeeksQuestion
 import app.ouilearn.ui.routine.haveRoom
@@ -146,8 +137,6 @@ import app.ouilearn.ui.stats.RoutineWeek
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
 
 /** How Today lays itself out in the room it has. */
@@ -203,10 +192,6 @@ internal fun TodayScreen(
 
     val board = remember(tilesMoving) { TileBoardState(tilesMoving) }
     BackHandler(enabled = board.moving) { board.moving = false }
-    val snackbar = remember { SnackbarHostState() }
-    val scope = rememberCoroutineScope()
-    // A screen reader needs longer than a few seconds to reach Undo.
-    val undoFor = if (screenReaderOn()) SnackbarDuration.Indefinite else SnackbarDuration.Long
     val actions = StudyActions(
         study = { onOpen(StudyRoute()) },
         studyAll = { onOpen(StudyRoute(whole = true)) },
@@ -219,11 +204,7 @@ internal fun TodayScreen(
         chooseWords = { onSettings(SettingsFolder.Content) },
         stopSpread = { back ->
             vm.offers.answerSpread(back.from, perDay = null)
-            scope.launch {
-                snackbar.currentSnackbarData?.dismiss()
-                val undone = snackbar.showSnackbar(getString(Res.string.today_spread_stopped), getString(Res.string.action_undo), duration = undoFor)
-                if (undone == SnackbarResult.ActionPerformed) back.spread?.let { vm.offers.resumeSpread(back.from, it.perDay) }
-            }
+            notes?.say(Res.string.today_spread_stopped) { back.spread?.let { vm.offers.resumeSpread(back.from, it.perDay) } }
         },
     )
     val state = study?.let { studyState(it) }
@@ -242,7 +223,6 @@ internal fun TodayScreen(
             topBar = {
                 if (!low) TodayBar(onAdd = { onOpen(EditRoute()) })
             },
-            snackbarHost = { MessageHost(snackbar, Modifier.padding(bottom = LocalTabBarClearance.current).followsTabs()) },
         ) { padding ->
             val studying = study ?: return@PageScaffold StillReading(padding)
             BoxWithConstraints(Modifier.padding(padding).fillMaxSize()) {
@@ -399,20 +379,6 @@ internal fun TodayScreen(
                 val next = chosen?.next
                 val text = steps?.let { ui -> remember(ui, next) { shortText(ui.texts, ui, next) } }
                 val saved = studying.settings.todayTiles
-                val takeOff = { shown: List<TodayTile>, tile: TodayTile ->
-                    vm.takeOff(shown, tile)
-                    scope.launch {
-                        val name = getString(tile.title)
-                        snackbar.currentSnackbarData?.dismiss()
-                        val undone = snackbar.showSnackbar(
-                            getString(Res.string.today_taken_off, name),
-                            getString(Res.string.action_undo),
-                            duration = undoFor,
-                        )
-                        if (undone == SnackbarResult.ActionPerformed) vm.putBack()
-                    }
-                    Unit
-                }
                 // The short text can stand beside the board instead of on it. It keeps its place among the tiles then.
                 val tileBoard: @Composable (List<TodayTile>, Modifier, columns: Int, width: Dp, height: Dp, apart: TodayTile?) -> Unit = { shown, modifier, columns, width, height, apart ->
                     tiles?.let { ui ->
@@ -424,20 +390,14 @@ internal fun TodayScreen(
                             shown.filter { it != apart }, ui.copy(text = text), board, columns, width, height, studying.settings.haptics,
                             onOpen = { if (it is LearnSection) onLearn(it) else onOpen(it) },
                             onOrder = {
-                                // Undo puts all the tiles back as they were, so it goes once they change again.
-                                snackbar.currentSnackbarData?.dismiss()
                                 vm.saveTiles(if (apart == null) it else it.toMutableList().apply { add(shown.indexOf(apart), apart) })
                             },
-                            onTakeOff = { takeOff(shown, it) },
+                            onTakeOff = { vm.takeOff(shown, it, notes) },
                             modifier = modifier,
                             halves = layout == TodayLayout.Tall,
                             iconAtEnd = layout == TodayLayout.Wide && pointsWithMouse(),
                         )
                     }
-                }
-                val addTile = { shown: List<TodayTile>, tile: TodayTile ->
-                    snackbar.currentSnackbarData?.dismiss()
-                    vm.addTile(shown, tile)
                 }
                 val bottom = tabPageBottom(if (wide) Spacing.xl else Spacing.l)
                 // How high the panels over the tiles are, once they are laid out.
@@ -469,7 +429,7 @@ internal fun TodayScreen(
                         }
                         PracticeSection(
                             shown, board,
-                            onAdd = { addTile(shown, it) },
+                            onAdd = { vm.addTile(shown, it) },
                             modifier = (if (growing) modifier.growsTo(highest + HEADING) else modifier).entrance(rememberEntrance(3)),
                         ) {
                             val fill = growing || width == half
@@ -608,7 +568,7 @@ internal fun TodayScreen(
                                         else -> words.takeLast(WORDS_ON_A_TABLET)
                                     }
                                     val left = below - (if (beneath.isEmpty()) 0.dp else WORDS_HEADING + WORD_ROW * ((beneath.size + 1) / 2))
-                                    PracticeSection(shown, board, onAdd = { addTile(shown, it) }, first = true, modifier = Modifier.entrance(rememberEntrance(3))) {
+                                    PracticeSection(shown, board, onAdd = { vm.addTile(shown, it) }, first = true, modifier = Modifier.entrance(rememberEntrance(3))) {
                                         if (phone) tileBoard(shown, Modifier.fillMaxWidth().roomyHeight(0.dp, 0.dp, TILE_GIVES * ((shown.size + 1) / 2)), 2, room, tileHeight, null)
                                         else FirstDays(
                                             reading = open?.let { text ->
@@ -619,7 +579,7 @@ internal fun TodayScreen(
                                                         TodayLayout.Tall -> linesIn(high - 780.dp - WORD_ROW * (beneath.size / 2f))
                                                         else -> 0
                                                     }
-                                                    ShortTextTile(text, lines, board.moving, onOpen, { takeOff(shown, TodayTile.ShortText) }.takeIf { shown.size > 1 }, modifier)
+                                                    ShortTextTile(text, lines, board.moving, onOpen, { vm.takeOff(shown, TodayTile.ShortText, notes) }.takeIf { shown.size > 1 }, modifier)
                                                 }
                                             },
                                             title = stringResource(if (toRead) Res.string.today_expressions else Res.string.today_your_words),

@@ -63,6 +63,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.async
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -212,7 +213,7 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null,
     fun useWeek(kept: KeptCourse, week: CourseWeek, notes: OpenNotes?, beside: Boolean? = null) {
         data.scope.launch {
             val joins = beside ?: data.settings.current().goesBeside(week.toUse(kept.course.name, kept.id))
-            start(kept.id, kept.course.name, week, joins)?.let { undo -> notes?.say(usedText(joins), undo) }
+            start(kept.id, kept.course.name, week, joins)?.let { back -> notes?.say(usedText(joins), back.fits, undo = back.undo) }
         }
     }
 
@@ -220,7 +221,10 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null,
 
     /** Stops using [routine] while the others go on. It says [said], with a way back. */
     fun pause(routine: Routine, notes: OpenNotes?, said: StringResource = Res.string.routine_paused) {
-        data.scope.launch { data.routines.pause(placeOf(routine))?.let { before -> notes?.say(said, data.routines.wayBack(before)) } }
+        data.scope.launch {
+            val back = data.routines.wayBack(data.routines.pause(placeOf(routine)) ?: return@launch)
+            notes?.say(said, back.fits) { back() }
+        }
     }
 
     /** Has the steps of [routine] come before those of the others in use. */
@@ -235,17 +239,20 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null,
         data.scope.launch { data.courses.answerStart(id)?.let { notes?.say(Res.string.routine_kept_for_later, it) } }
     }
 
-    private suspend fun start(id: String, name: String?, week: CourseWeek, beside: Boolean): (suspend () -> Unit)? {
+    private suspend fun start(id: String, name: String?, week: CourseWeek, beside: Boolean): Back? {
         val plan = week.toUse(name, id)
         val again = plan.items.filter { it.again }.mapTo(HashSet()) { it.step }
         val before = (if (beside) data.routines.useBeside(plan, again) else data.routines.use(plan, again)) ?: return null
         val back = data.routines.wayBack(before)
         val asked = data.courses.answerStart(id)
-        return {
+        return Back(back.fits) {
             back()
             asked?.invoke()
         }
     }
+
+    /** What takes a change back while it [fits]. */
+    private class Back(val fits: Flow<Boolean>, val undo: suspend () -> Unit)
 
     /** The plan for the first two weeks from [today] on, called [name], with what each week is [about]. */
     suspend fun firstWeeks(today: Long, name: String, about: List<String>): Course = withContext(Dispatchers.Default) { data.firstWeeks(today, name, about) }
@@ -257,8 +264,8 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null,
             // What came can have fewer steps than the week it is put into.
             val week = kept.course.week(number)
             val back = week?.let { start(kept.id, kept.course.name, it, beside) }
-            notes?.say(if (back == null) Res.string.routine_saved else usedText(beside)) {
-                back?.invoke()
+            notes?.say(if (back == null) Res.string.routine_saved else usedText(beside), back?.fits) {
+                back?.undo?.invoke()
                 kept.undo()
             }
         }
@@ -331,15 +338,18 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null,
      * A newer version of the one there [replaces] it.
      */
     fun use(plan: Routine, again: Set<RoutineStep>, notes: OpenNotes?, texts: Map<RoutineStep, OwnText> = emptyMap(), replaces: Boolean = false, at: Int = 0, beside: Boolean = false) = take(plan, texts, notes, usedText(beside)) { new ->
-        (if (beside) data.routines.useBeside(new, again) else data.routines.use(new, again, replaces, at))?.let { data.routines.wayBack(it) }
+        (if (beside) data.routines.useBeside(new, again) else data.routines.use(new, again, replaces, at))?.let { data.routines.wayBack(it) }?.let { back -> Back(back.fits) { back() } }
     }
 
     fun save(plan: Routine, notes: OpenNotes?, texts: Map<RoutineStep, OwnText> = emptyMap()) = take(plan, texts, notes, Res.string.routine_saved) { new ->
-        if (data.routines.save(new)) ({ data.routines.delete(new) }) else null
+        if (data.routines.save(new)) Back(flowOf(true)) { data.routines.delete(new) } else null
     }
 
-    private fun take(plan: Routine, texts: Map<RoutineStep, OwnText>, notes: OpenNotes?, said: StringResource, change: suspend (Routine) -> (suspend () -> Unit)?) {
-        data.scope.launch { data.texts.addWith(plan, texts, change)?.let { undo -> notes?.say(said, undo) } }
+    private fun take(plan: Routine, texts: Map<RoutineStep, OwnText>, notes: OpenNotes?, said: StringResource, change: suspend (Routine) -> Back?) {
+        data.scope.launch {
+            var fits: Flow<Boolean>? = null
+            data.texts.addWith(plan, texts) { new -> change(new)?.also { fits = it.fits }?.undo }?.let { undo -> notes?.say(said, fits, undo = undo) }
+        }
     }
 
     fun rename(saved: Routine, name: String) {
@@ -359,7 +369,7 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null,
     }
 
     fun addAll(plan: Routine, again: Set<RoutineStep>, notes: OpenNotes?, texts: Map<RoutineStep, OwnText> = emptyMap()) = take(plan, texts, notes, Res.string.routine_added) { new ->
-        data.routines.wayBack(data.routines.add(new, again))
+        data.routines.wayBack(data.routines.add(new, again)).let { back -> Back(back.fits) { back() } }
     }
 
     fun carryOn() {

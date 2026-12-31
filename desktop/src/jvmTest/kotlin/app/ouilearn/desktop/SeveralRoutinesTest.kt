@@ -257,6 +257,36 @@ class SeveralRoutinesTest {
         }
     }
 
+    /** Once read, a message doesn't come up again on the next page. */
+    @Test
+    fun aMessageStaysWithItsPage() = withApp { app ->
+        app.uses(club, *others)
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            click("Change")
+            for (name in listOf("Club", "Verbs")) {
+                click("More for $name")
+                click("Pause")
+                waitFor { app.settings.routinesInUse.none { it.name == name } }
+                waitFor("Paused, and kept in My routines")
+            }
+            assertEquals(1, onAllNodes(hasText("Undo")).fetchSemanticsNodes().size)
+            mainClock.advanceTimeBy(1_500)
+            assertTrue(shows("Undo"))
+            click("Back")
+            waitFor("For all your routines")
+            mainClock.advanceTimeBy(1_500)
+            assertTrue(!shows("Undo") && !shows("Paused, and kept in My routines"))
+            click("Back")
+            click("Today")
+            waitFor("Your routines")
+            mainClock.advanceTimeBy(1_500)
+            assertTrue(!shows("Undo"))
+        }
+    }
+
     /** A step that is put back goes into the routine it was in, whatever its number is by then. */
     @Test
     fun aStepComesBackIntoItsOwnRoutine() = withApp { app ->

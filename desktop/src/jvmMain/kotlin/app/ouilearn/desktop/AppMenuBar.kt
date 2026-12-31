@@ -266,6 +266,12 @@ class MenuBarState {
 
     private fun onPress(event: KeyEvent): Boolean {
         val command = event.isCtrlPressed || event.isMetaPressed
+        // Before the page, where a button with the focus takes any Enter for a press.
+        if (command && (event.key == Key.Enter || event.key == Key.NumPadEnter)) menus.entryFor(event)?.let {
+            close()
+            it.onClick()
+            return true
+        }
         if (!command && (event.isAltPressed || (menu >= 0 && !open))) {
             val asked = menus.indexOfFirst { it.letter != null && event.isLetter(it.letter) }
             if (asked >= 0) {

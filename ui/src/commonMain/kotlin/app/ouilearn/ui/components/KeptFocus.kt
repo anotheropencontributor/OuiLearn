@@ -84,9 +84,9 @@ class KeptFocus internal constructor(private val place: MutableState<List<Float>
             if (!wanted()) return true
             val node = node ?: return@repeat
             if (node.focusAt(place) && node.focused()?.standsAt(place) == true) return true
+            // Not on whatever came next to it, which a key pressed meanwhile would press.
+            if (node.focused() != null) letGo()
         }
-        // Not on whatever came next to it.
-        if (node?.focused() != null) letGo()
         return false
     }
 

@@ -220,7 +220,7 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null,
 
     /** Stops using [routine] while the others go on. It says [said], with a way back. */
     fun pause(routine: Routine, notes: OpenNotes?, said: StringResource = Res.string.routine_paused) {
-        data.scope.launch { data.routines.pause(placeOf(routine))?.let { before -> notes?.say(said) { data.routines.undo(before) } } }
+        data.scope.launch { data.routines.pause(placeOf(routine))?.let { before -> notes?.say(said, data.routines.wayBack(before)) } }
     }
 
     /** Has the steps of [routine] come before those of the others in use. */
@@ -239,9 +239,10 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null,
         val plan = week.toUse(name, id)
         val again = plan.items.filter { it.again }.mapTo(HashSet()) { it.step }
         val before = (if (beside) data.routines.useBeside(plan, again) else data.routines.use(plan, again)) ?: return null
+        val back = data.routines.wayBack(before)
         val asked = data.courses.answerStart(id)
         return {
-            data.routines.undo(before)
+            back()
             asked?.invoke()
         }
     }
@@ -330,7 +331,7 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null,
      * A newer version of the one there [replaces] it.
      */
     fun use(plan: Routine, again: Set<RoutineStep>, notes: OpenNotes?, texts: Map<RoutineStep, OwnText> = emptyMap(), replaces: Boolean = false, at: Int = 0, beside: Boolean = false) = take(plan, texts, notes, usedText(beside)) { new ->
-        (if (beside) data.routines.useBeside(new, again) else data.routines.use(new, again, replaces, at))?.let { before -> { data.routines.undo(before) } }
+        (if (beside) data.routines.useBeside(new, again) else data.routines.use(new, again, replaces, at))?.let { data.routines.wayBack(it) }
     }
 
     fun save(plan: Routine, notes: OpenNotes?, texts: Map<RoutineStep, OwnText> = emptyMap()) = take(plan, texts, notes, Res.string.routine_saved) { new ->
@@ -358,8 +359,7 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null,
     }
 
     fun addAll(plan: Routine, again: Set<RoutineStep>, notes: OpenNotes?, texts: Map<RoutineStep, OwnText> = emptyMap()) = take(plan, texts, notes, Res.string.routine_added) { new ->
-        val before = data.routines.add(new, again);
-        { data.routines.undo(before) }
+        data.routines.wayBack(data.routines.add(new, again))
     }
 
     fun carryOn() {

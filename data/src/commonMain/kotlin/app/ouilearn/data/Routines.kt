@@ -125,9 +125,13 @@ class Routines(
         change(beside) { it.plusSteps(Routine(days = it.days, items = listOf(RoutineItem(step.kind, of = step.of, again = again)))) }
     }
 
-    /** Puts the routine and those kept besides it back to what they were in [before]. */
-    suspend fun undo(before: Settings) = settings.update {
-        it.copy(routine = it.routine.using(before.routine).copy(enabled = before.routine.enabled), savedRoutines = before.savedRoutines, besideRoutines = before.besideRoutines)
+    /** Puts the routine and those kept besides it back to what they were in [before] a change. What was done to them since it gave [after] stays. */
+    suspend fun undo(before: Settings, after: Settings? = null) = settings.update { it.takingBack(before, after ?: it) }
+
+    /** What [undo]es a change that was just made to the settings [before]. */
+    suspend fun wayBack(before: Settings): suspend () -> Unit {
+        val after = settings.current()
+        return { undo(before, after) }
     }
 
     /** Takes the lessons and texts in [done] out of the routine, which goes on with the rest. */
@@ -200,6 +204,29 @@ internal fun Settings.pausing(at: Int, held: Boolean = false): Settings? {
 internal fun Settings.puttingFirst(at: Int): Settings {
     val new = besideRoutines.getOrNull(at - 1) ?: return this
     return copy(routine = routine.using(new).copy(enabled = routine.enabled), besideRoutines = listOf(routine.plan().copy(beside = new.beside)) + (besideRoutines - new))
+}
+
+/**
+ * These settings with the routines as they were [before] a change that gave [after]. What the learner did since
+ * to a routine that the change left alone stays: its steps, its days, or its name.
+ */
+internal fun Settings.takingBack(before: Settings, after: Settings): Settings {
+    fun sinceThen(old: Routine): Routine {
+        val left = after.routinesInUse.firstOrNull { it.samePlanAs(old) } ?: return old
+        val now = routinesInUse.firstOrNull { it.beside == left.beside } ?: return old
+        // Another can have its number by now.
+        val same = now.course == left.course && (now.name == left.name || now.items == left.items) && after.routinesInUse.none { it.beside != left.beside && it.samePlanAs(now) }
+        return if (same && now.plan() != left.plan()) now else old
+    }
+    val inUse = before.routinesInUse.map(::sinceThen).let { now -> if (now.distinctBy { it.name to it.plan().items }.size == now.size) now else before.routinesInUse }
+    return copy(
+        routine = routine.using(inUse.first()).copy(enabled = if (routine.enabled == after.routine.enabled) before.routine.enabled else routine.enabled),
+        besideRoutines = inUse.drop(1).mapIndexed { i, now -> now.plan().copy(beside = before.besideRoutines[i].beside) },
+        savedRoutines = before.savedRoutines.map { old ->
+            val at = after.savedRoutines.indexOfFirst { it.samePlanAs(old) }
+            savedRoutines.getOrNull(at)?.takeIf { savedRoutines.size == after.savedRoutines.size && it.items == old.items } ?: old
+        },
+    )
 }
 
 /** These settings with each routine in use changed. */

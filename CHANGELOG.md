@@ -8,6 +8,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - You can use up to five routines at once instead of three, such as one for each class and your own. **Today** then has a line for the next step of each. If you go back to version 2.3.0, it uses three of them and keeps the others in **My routines**.
 - On a phone, **My routines** has the routines in use in one panel, and the names at the top of the routine page are one row that slides.
 - **Undo** after you take a step out of a routine no longer pushes out the last step when you have filled the routine up again in the meantime.
+- **Undo** after pausing, starting, or adding a routine no longer takes back what you changed in your other routines since.
 
 ## 2.3.0 (versionCode 33)
 

@@ -97,7 +97,7 @@ fun AddToDay(tile: TodayTile, kind: RoutineKind, modifier: Modifier = Modifier) 
         if (toRoutine) AddButton(stringResource(Res.string.routine_screen_title), stringResource(Res.string.today_add_routine)) {
             data.scope.launch {
                 val before = data.routines.add(Routine(days = own.days, items = listOf(RoutineItem(kind, kind.suggested))))
-                notes?.say(Res.string.today_added_routine) { data.routines.undo(before) }
+                notes?.say(Res.string.today_added_routine, data.routines.wayBack(before))
             }
         }
     }

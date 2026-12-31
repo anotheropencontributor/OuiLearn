@@ -82,6 +82,40 @@ class RoutinesInUseTest {
     private fun tracker() = RoutineTracker(db, settings, progress.activity, progress.lessons, scope, clock = ::now)
     private suspend fun names() = settings.current().routinesInUse.map { it.name }
 
+    /** The way back stays on the screen while other pages open, where the routines that go on can be changed. */
+    @Test
+    fun takingAPauseBackLeavesWhatWasDoneToTheOthersSince() = runBlocking {
+        val food = Routine(name = "Food", items = listOf(RoutineItem(RoutineKind.Topic, 10, of = "food")))
+        routines.useBeside(food)
+        routines.useBeside(history)
+        val start = settings.current()
+        suspend fun change(name: String, to: (Routine) -> Routine) = routines.change(settings.current().routinesInUse.first { it.name == name }.beside, to)
+        val fewer = { r: Routine -> r.withDays(r.items.first().step, setOf(1, 3)) }
+
+        var back = routines.wayBack(routines.pause(1)!!)
+        change("Mine", fewer)
+        change("Québec") { it.copy(name = "Histoire") }
+        back()
+        assertEquals(listOf("Mine", "Food", "Histoire"), names())
+        assertEquals(setOf(1, 3), settings.current().routinesInUse[0].let { it.daysOf(it.items.first()) })
+        assertEquals(emptyList<Routine>(), settings.current().savedRoutines)
+
+        // The first one gives its place to the next when it is paused.
+        settings.update { it.copy(routine = start.routine, besideRoutines = start.besideRoutines) }
+        back = routines.wayBack(routines.pause(0)!!)
+        change("Food", fewer)
+        back()
+        assertEquals(listOf("Mine", "Food", "Québec"), names())
+        assertEquals(setOf(1, 3), settings.current().routinesInUse[1].let { it.daysOf(it.items.first()) })
+
+        // One that has moved meanwhile goes back to its place.
+        settings.update { it.copy(routine = start.routine, besideRoutines = start.besideRoutines) }
+        back = routines.wayBack(routines.pause(1)!!)
+        routines.putFirst(1)
+        back()
+        assertEquals(start.routinesInUse, settings.current().routinesInUse)
+    }
+
     @Test
     fun oneIsAddedPausedAndPutBack() = runBlocking {
         val alone = settings.current()

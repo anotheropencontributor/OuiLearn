@@ -71,6 +71,9 @@ class WordListViewModel(private val data: DataServices, received: String?, draft
         private set
     var name by mutableStateOf("")
 
+    /** The name of the file that was opened last, without its ending. */
+    private var fileName = ""
+
     /** Whether the page shows what the list gives, where it is too narrow for both. */
     var shown by mutableStateOf(received != null)
 
@@ -184,7 +187,9 @@ class WordListViewModel(private val data: DataServices, received: String?, draft
                     write(read.text)
                     if (before[0].isNotBlank() && before[0] != typed) onReplaced { putBack(before) }
                     columns = read.leftOut
-                    if (name.isBlank()) name = called.substringBeforeLast('.').take(NoteLimits.TITLE)
+                    // The name of the file opened before goes with it, and one the learner wrote stays.
+                    if (name.isBlank() || name == fileName) name = called.substringBeforeLast('.').take(NoteLimits.TITLE)
+                    fileName = called.substringBeforeLast('.').take(NoteLimits.TITLE)
                     null
                 }
                 null -> Res.string.list_file_failed

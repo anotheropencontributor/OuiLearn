@@ -162,6 +162,26 @@ class WordListPagesTest {
         }
     }
 
+    /** The name that a file gave goes with its list. One that was written stays. */
+    @Test
+    fun anotherFileBringsItsOwnName() = withApp { app ->
+        val folder = Files.createTempDirectory("listes").toFile()
+        val files = listOf("lundi", "mardi", "jeudi").map { File(folder, "$it.txt").apply { writeText("une valise = suitcase\n") } }.toMutableList()
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { CompositionLocalProvider(LocalOpenDialog provides { files.removeFirst().absolutePath }) { Screens(app, launch = null, onLaunchHandled = {}) } }
+            openList()
+            click("Open a file instead")
+            waitFor("lundi")
+            click("Open a file instead")
+            waitFor("mardi")
+            assertFalse(shows("lundi"))
+            onNode(hasSetTextAction() and hasText("mardi")).performTextReplacement("Ma semaine")
+            click("Open a file instead")
+            waitFor { files.isEmpty() }
+            waitFor("Ma semaine")
+        }
+    }
+
     /** Swapped sides are those of one list: the next one is read as it stands. */
     @Test
     fun anotherListIsntSwappedLikeTheOneBefore() = withApp { app ->

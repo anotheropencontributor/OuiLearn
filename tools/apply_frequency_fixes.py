@@ -172,6 +172,8 @@ HOMOGRAPH_NOTE = re.compile(r"\s*(Also the (grammar word|number) « [^»]+ »: |
 
 # The note build_frequency_deck.other_note writes. A card marked m./f. has both words in its meanings.
 OTHER_GENDER_NOTE = re.compile(r"^Also (feminine|masculine): [^.]*'\.\s*")
+# The same note as it was first written, without guillemets around the noun.
+BARE_GENDER_NOTE = re.compile(r"^(Also (?:feminine|masculine): )(l[ea] |l’)([^«»]+?) means '")
 
 
 def differences(entries):
@@ -223,6 +225,7 @@ def differences(entries):
         own_note = builder.CARD_NOTES.get(key) or builder.PLURAL_NOTES.get(key[0]) or builder.WARNING_NOTES.get(key[0])
         # A gloss stands in single quotes in every note.
         notes = re.sub("“([^”]*)”", r"'\1'", notes)
+        notes = BARE_GENDER_NOTE.sub(lambda m: f"{m[1]}« {m[2].replace('’', chr(39))}{m[3]} » means '", notes)
         if own_note and own_note not in notes:
             notes = own_note
         # « For glasses, French uses the plural » is what the title says by itself.

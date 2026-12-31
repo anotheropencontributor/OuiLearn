@@ -22,7 +22,7 @@ A1	quebec	Québec	m	au	Québec; (à Québec) Québec City		« À Québec », wit
 A1	suisse-pays	Suisse	f	en	Switzerland			suisse	lx-suisse-adj	
 A2	afrique	Afrique	f	en	Africa			africain	lx-africain-adj	
 A2	algerie	Algérie	f	en	Algeria			algérien	lx-algerien-adj	
-A2	amerique	Amérique	f	en	America		Means the whole continent. « L'Amérique du Nord » is North America and « l'Amérique du Sud » is South America. For the country, les États-Unis is more usual.	américain	lx-americain-adj	
+A2	amerique	Amérique	f	en	America		Means the whole continent. « L'Amérique du Nord » is North America and « l'Amérique du Sud » is South America. For the country, « les États-Unis » is more usual.	américain	lx-americain-adj	
 A2	andorre	Andorre	f	en	Andorra			andorran	andorran	Andorran
 A2	asie	Asie	f	en	Asia			asiatique	lx-asiatique-adj	
 A2	australie	Australie	f	en	Australia			australien	lx-australien-adj	
@@ -49,7 +49,7 @@ A2	madagascar	Madagascar	f	à	Madagascar			malgache	malgache	Malagasy
 A2	maroc	Maroc	m	au	Morocco			marocain	lx-marocain-adj	
 A2	mexique	Mexique	m	au	Mexico		The city is Mexico in French: « à Mexico ».	mexicain	lx-mexicain-adj	
 A2	monaco	Monaco	m	à	Monaco			monégasque	monegasque	Monégasque
-A2	nigeria	Nigeria	m	au	Nigeria		« Nigérien » goes with le Niger. Also spelt « Nigéria ».	nigérian	lx-nigerian-adj	
+A2	nigeria	Nigeria	m	au	Nigeria		« Nigérien » goes with « le Niger ». Also spelt « Nigéria ».	nigérian	lx-nigerian-adj	
 A2	nouvelle-zelande	Nouvelle-Zélande	f	en	New Zealand			néo-zélandais	neo-zelandais	from New Zealand, New Zealand
 A2	oceanie	Océanie	f	en	Oceania					
 A2	pakistan	Pakistan	m	au	Pakistan			pakistanais	lx-pakistanais-adj	
@@ -116,7 +116,7 @@ B1	mauritanie	Mauritanie	f	en	Mauritania			mauritanien	mauritanien	Mauritanian
 B1	mozambique	Mozambique	m	au	Mozambique			mozambicain	mozambicain	Mozambican
 B1	nepal	Népal	m	au	Nepal			népalais	nepalais	Nepalese, Nepali
 B1	nicaragua	Nicaragua	m	au	Nicaragua			nicaraguayen	nicaraguayen	Nicaraguan
-B1	niger	Niger	m	au	Niger		« Nigérian » goes with le Nigeria.	nigérien	lx-nigerien-adj	
+B1	niger	Niger	m	au	Niger		« Nigérian » goes with « le Nigeria ».	nigérien	lx-nigerien-adj	
 B1	norvege	Norvège	f	en	Norway			norvégien	lx-norvegien-adj	
 B1	oman	Oman	m	à	Oman			omanais	omanais	Omani
 B1	ouganda	Ouganda	m	en	Uganda			ougandais	ougandais	Ugandan

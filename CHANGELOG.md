@@ -164,6 +164,10 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - When you build a sentence from tiles, the number keys pick the tiles, Backspace takes the last one back, and Enter checks the sentence. Shift and an arrow move the tile with the frame, and a right-click on a tile has a menu that does the same.
 - With a step open beside your routine, Esc closes the step. It used to leave the page.
 - Space after a click on **Undo** shows the answer. It used to press **Undo** again.
+- A lesson's conversation stops when you go to another page. It used to go on over the next one. A sentence you click while it plays is now read in full, in place of the rest.
+- While OuiLearn is in the tray, no card is read aloud, and a text you listen to pauses.
+- The keyboard works each time the window comes back from the tray. Now and then it needed a click first. On Linux desktops with the older kind of tray, it also works as soon as OuiLearn opens.
+- Ctrl Enter starts studying after a click on a button too. It used to press that button again.
 
 ### Look
 

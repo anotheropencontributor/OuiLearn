@@ -79,7 +79,7 @@ On Linux and Windows the app draws the bar and its menus itself, above the pages
 | Enter or Space | Choose the marked entry |
 | Esc, Tab, or Alt | Close the menu |
 
-The bar never takes the keyboard focus. It sees each key before the page does and keeps those it uses, so the page has its place, or its text field, as it was once the menu closes. A shortcut with Ctrl or Alt closes the menu and works as usual. While a dialog or a panel is over the page, the bar waits under it, and the shortcuts still work.
+The bar never takes the keyboard focus. It sees each key before the page does and keeps those it uses, so the page has its place, or its text field, as it was once the menu closes. A shortcut with Ctrl or Alt closes the menu and works as usual. While a dialog or a panel is over the page, the bar waits under it, and the shortcuts still work, each with all of its keys (`MenuEntry.otherKeys`). A page they open closes the list of shortcuts.
 
 On a Mac, About, Settings, and Quit are in the OuiLearn menu, and the menu of the icon in the Dock has Study now and Search.
 

@@ -11,6 +11,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - **Undo** after pausing, starting, or adding a routine no longer takes back what you changed in your other routines since.
 - In setup, the message that your device has no French voice no longer covers the button.
 - Opening another file for a list of words now replaces the name that the first file gave the list.
+- On a computer, Ctrl F, Ctrl comma, and F1 now work while a window is open over the page, as Ctrl K does. The list of shortcuts closes when one of them opens a page.
 
 ## 2.3.0 (versionCode 33)
 

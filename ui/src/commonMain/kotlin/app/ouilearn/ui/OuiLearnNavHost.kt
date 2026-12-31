@@ -357,11 +357,14 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
 
     // By a shortcut, which on the desktop comes through the window's menu, or by the menu itself.
     fun askForTab(index: Int) {
+        // The list would cover the page that one of its own shortcuts has just opened.
+        shortcutsOpen = false
         // The tour's card stands over the pages, and goes along to the one asked for.
         if (touring) tourPage.intValue = tourPageAbout(index, tourPage.intValue)
         goToTab(tabs[index])
     }
     fun openSearch() = onceSlidIn {
+        shortcutsOpen = false
         // Over whatever is open, so that going back returns there.
         if (nav.currentDestination?.hasRoute<SearchRoute>() == true) searchTicks++ else nav.navigate(SearchRoute)
     }
@@ -639,6 +642,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     }
 
     fun follow(request: Launch) = onceSlidIn {
+        shortcutsOpen = request == Launch.Shortcuts
         when (request) {
             Launch.Today -> cameForToday = true
             is Launch.LookUp -> nav.navigate(LookUpRoute(request.text)) {
@@ -652,7 +656,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             Launch.Find -> openSearch()
             is Launch.Page -> if (request.index in tabs.indices) askForTab(request.index)
             Launch.About -> nav.navigate(AboutRoute) { launchSingleTop = true }
-            Launch.Shortcuts -> shortcutsOpen = true
+            Launch.Shortcuts -> {}
             is Launch.Received -> nav.navigate(receivedRoute(request.message, openNotes)) {
                 if (nav.currentDestination?.hasRoute<RoutineGetRoute>() == true) popUpTo<RoutineGetRoute> { inclusive = true }
             }

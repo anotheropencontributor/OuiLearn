@@ -35,6 +35,7 @@ import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performMouseInput
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
@@ -138,7 +139,8 @@ class KeyboardWayTest {
         assertTrue(onNode(hasText("Next") and hasClickAction()).fetchSemanticsNode().positionInRoot.x > 450f, "the answer is beside the question")
         press(Key.Enter)
         waitFor("Type the answers instead")
-        click("Type the answers instead")
+        // Under a long question it is out of the window at first.
+        onNode(hasText("Type the answers instead") and hasClickAction()).performScrollTo().performClick()
         waitFor("Check")
         onNode(hasSetTextAction()).performTextInput("je")
         onAllNodes(isRoot()).onFirst().performKeyInput {

@@ -1774,11 +1774,11 @@
     <string name="words_kind_joining">Pour relier deux parties d’une phrase</string>
     <string name="words_kind_quality">Les adjectifs et les adverbes</string>
     <string name="words_from">10 questions sur</string>
-    <string name="words_from_groups">10 questions dans %1$s groupes</string>
+    <string name="words_from_groups">10 questions tirées de %1$s groupes</string>
     <string name="which_tense_from">Environ 10 questions sur</string>
-    <string name="which_tense_from_groups">Environ 10 questions dans %1$s groupes</string>
+    <string name="which_tense_from_groups">Environ 10 questions tirées de %1$s groupes</string>
     <string name="words_endless_from">Questions sur</string>
-    <string name="words_endless_from_groups">Questions dans %1$s groupes</string>
+    <string name="words_endless_from_groups">Questions tirées de %1$s groupes</string>
     <string name="trainer_until_stop">Jusqu’à ce que vous arrêtiez</string>
     <string name="words_all">Cocher tous les groupes</string>
     <string name="words_use_level">Reprendre les groupes recommandés pour le niveau %1$s</string>

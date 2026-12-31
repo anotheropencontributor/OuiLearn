@@ -11,8 +11,15 @@
 
 package app.ouilearn.desktop
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalDensity
@@ -33,6 +40,7 @@ import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
 import androidx.navigationevent.DirectNavigationEventInput
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import app.ouilearn.core.phrases.PhraseKind
@@ -141,9 +149,9 @@ class CoursePagesTest {
         }
     }
 
-    /** The offer to undo saving a routine is still there on the pages of its weeks. */
+    /** The offer to undo saving a routine stays on the page that says so. The pages of its weeks close when the routine goes in another way. */
     @Test
-    fun aPageOfAWeekClosesWhenTheRoutineIsUndone() = withApp { app ->
+    fun aPageOfAWeekClosesWhenTheRoutineGoes() = withApp { app ->
         runDesktopComposeUiTest(width = 412, height = 1600) {
             setContent { Screens(app, launch = Launch.Received(message), onLaunchHandled = {}) }
             for (page in listOf("Add a step", "Conjugation")) {
@@ -157,9 +165,9 @@ class CoursePagesTest {
                 click("French 102")
                 click("Week 1: Daily life")
                 click(page)
-                // The message stands on the page, under the window.
                 if (page == "Add a step") click("Close")
-                click("Undo")
+                waitFor { !shows("Undo") }
+                runBlocking { app.container.courses.delete(app.container.courses.all().single().id) }
                 waitFor("Paste a routine")
                 assertEquals(emptyList(), app.courses)
             }
@@ -200,7 +208,12 @@ class CoursePagesTest {
             click("Week 1: Daily life")
             click("Add a step")
             click("Le or la?")
-            waitFor { app.course.week(1)!!.items.size == 4 }
+            click("Increase, Right answers")
+            waitFor("30")
+            assertEquals(3, app.course.week(1)!!.items.size)
+            click("Save")
+            waitFor { app.course.week(1)!!.items.last().let { it.kind == RoutineKind.LeOuLa && it.target == 30 } }
+            click("Le or la?")
             click("Remove this step")
             waitFor { app.course.week(1)!!.items.size == 3 }
         }
@@ -233,6 +246,58 @@ class CoursePagesTest {
             runOnIdle { back.backCompleted() }
             waitFor("Week 2: The past")
             waitFor("Describe your day")
+        }
+    }
+
+    /** Its lesson can be looked at before the step is saved. */
+    @Test
+    fun aNewStepOutlivesALookAtItsLesson() = withApp { app ->
+        runBlocking { app.container.courses.arriving(message)!!.let { app.container.courses.keep(it.read.course!!) } }
+        runDesktopComposeUiTest(width = 1440, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            click("Change")
+            click("French 102")
+            click("Week 1: Daily life")
+            click("Add a step")
+            click("One lesson")
+            click("Introduce yourself")
+            click("Friday")
+            click("Open the lesson")
+            waitFor { !shows("Open the lesson") }
+            click("Back")
+            waitFor("Open the lesson")
+            assertEquals(3, app.course.week(1)!!.items.size)
+            click("Save")
+            waitFor { app.course.week(1)!!.items.size == 4 }
+            app.course.week(1)!!.items.last().let { assertTrue(it.of == "a1-introduce" && it.days == setOf(5), "$it") }
+        }
+    }
+
+    /** A foldable closed half-way, and opened again. */
+    @Test
+    fun aNewStepOfAWeekOutlivesAFold() = withApp { app ->
+        runBlocking { app.container.courses.arriving(message)!!.let { app.container.courses.keep(it.read.course!!) } }
+        runDesktopComposeUiTest(width = 1440, height = 1600) {
+            var width by mutableStateOf(1440.dp)
+            setContent { Box(Modifier.width(width).fillMaxHeight()) { Screens(app, launch = null, onLaunchHandled = {}) } }
+            click("Settings")
+            click("Routine")
+            click("Change")
+            click("French 102")
+            click("Week 1: Daily life")
+            click("Add a step")
+            click("Le or la?")
+            click("Increase, Right answers")
+            waitFor("30")
+            for (now in listOf(412.dp, 1440.dp, 412.dp)) {
+                width = now
+                waitForIdle()
+                waitFor("30")
+            }
+            click("Save")
+            waitFor { app.course.week(1)!!.items.last().let { it.kind == RoutineKind.LeOuLa && it.target == 30 } }
         }
     }
 
@@ -307,7 +372,13 @@ class CoursePagesTest {
             waitFor { onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty() }
             onAllNodes(hasSetTextAction()).onFirst().performTextReplacement("mot sur le")
             click("Un mot sur le frigo")
+            waitFor("Week 1 of “French 102”")
+            click("Friday")
+            click("Read it again if it’s already read")
+            click("Save")
             waitFor { app.course.week(1)!!.items.size == 4 }
+            app.course.week(1)!!.items.last().let { assertTrue(it.days == setOf(5) && it.again, "$it") }
+            click("Un mot sur le frigo")
             click("Remove this step")
             waitFor { app.course.week(1)!!.items.size == 3 }
             // Before this shows, Undo is still the one for saving the routine.

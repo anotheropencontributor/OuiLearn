@@ -153,6 +153,38 @@ class FirstWeeksTest {
         }
     }
 
+    /** Whoever picked a level that was too easy, or finished one, gets the plan of the new level in place of the old. */
+    @Test
+    fun myRoutinesHasItAgainAtAnotherLevel() = withApp(::small) { app ->
+        fun myRoutines(test: DesktopComposeUiTest.() -> Unit) = runDesktopComposeUiTest(width = 1280, height = 900) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            click("Change")
+            test()
+        }
+        val line = "Flashcards, and on most days a lesson, a text, or some practice"
+        myRoutines {
+            click("Two weeks to get going")
+            click("Start today")
+            waitFor("2 weeks · Starts today")
+        }
+        val easy = app.settings.routine
+        runBlocking { app.container.settings.update { it.copy(startLevel = Level.B1) } }
+        myRoutines {
+            click(line)
+            waitFor("You already have a routine with this name.", substring = true)
+            click("Start today")
+            waitFor("2 weeks · Starts today")
+            assertFalse(shows(line))
+        }
+        val course = runBlocking { app.container.courses.all() }.single()
+        assertEquals(course.id, app.settings.routine.course)
+        val levels = runBlocking { app.container.content.lessons().lessons.associate { it.id to it.level } }
+        assertEquals(setOf(Level.A1), easy.items.mapNotNull { levels[it.of] }.toSet())
+        assertEquals(setOf(Level.B1), app.settings.routine.items.mapNotNull { levels[it.of] }.toSet())
+    }
+
     private fun named(text: String, substring: Boolean = false) = hasText(text, substring) or hasContentDescription(text, substring)
 
     private fun DesktopComposeUiTest.shows(text: String, substring: Boolean = false) =

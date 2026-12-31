@@ -194,7 +194,7 @@ class CoursesTest {
         assertEquals(listOf(RoutineKind.LeOuLa, RoutineKind.Conjugation, RoutineKind.NamedText), routine().items.map { it.kind })
 
         // The learner's own changes win, and another week leaves the routine alone.
-        routines.add(RoutineStep(RoutineKind.Expressions), again = false)
+        routines.add(RoutineItem(RoutineKind.Expressions))
         val own = routine()
         courses.change(id, 1) { it.copy(items = it.items.drop(1)) }
         courses.change(id, 2) { it.copy(items = it.items.drop(1)) }

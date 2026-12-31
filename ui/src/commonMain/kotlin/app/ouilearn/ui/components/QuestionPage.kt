@@ -55,6 +55,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.movableContentWithReceiverOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -69,6 +70,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
@@ -153,11 +155,13 @@ fun QuestionPage(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val scroll = rememberScrollState()
-    // They move from one layout to the other as they are, with what was typed or picked in them.
+    // They move from one layout to the other as they are, with what was typed, picked, or opened in them.
     val nowAsked by rememberUpdatedState(ask)
     val nowOffered by rememberUpdatedState(content)
+    val nowTold by rememberUpdatedState(feedback)
     val asked = remember { movableContentWithReceiverOf<ColumnScope> { nowAsked() } }
     val offered = remember { movableContentWithReceiverOf<ColumnScope> { nowOffered() } }
+    val told = remember { movableContentOf { nowTold() } }
     val fold = LocalFold.current
     val typing = remember { booleanArrayOf(false) }
     val cursor = remember(fold) { AnswerCursor(comesBack = typing[0]) { typing[0] = it } }
@@ -182,21 +186,19 @@ fun QuestionPage(
                 if (together) CompositionLocalProvider(LocalRightAnswer provides tellRightAnswer, LocalKeysUnderFold provides keys.takeIf { below }, LocalAnswerCursor provides cursor, LocalQuestionScroll provides scroll) { offered() }
             }
         }) {
-            BoxWithConstraints(Modifier.fillMaxSize()) {
-                val most = if (together) maxHeight else maxHeight * FOLDED_FEEDBACK_SHARE
-                Column(Modifier.fillMaxSize()) {
-                    Box(Modifier.weight(1f).fillMaxWidth()) {
-                        if (!together) {
-                            // The arrow would stand on the answers in the little room the feedback leaves them.
-                            HalfColumn(scroll, arrow = !answered, modifier = Modifier.entrance(arrival, rise = 16.dp, inPlace = true).onGloballyPositioned { page = it }) {
-                                CompositionLocalProvider(LocalRightAnswer provides tellRightAnswer, LocalAnswerCursor provides cursor, LocalQuestionScroll provides scroll) { offered() }
-                            }
-                        } else if (!answered) {
-                            HalfColumn(rememberScrollState(), Modifier.entrance(arrival, rise = 16.dp, inPlace = true), middle = false) { keys.keys?.invoke() }
+            // No BoxWithConstraints around a HalfColumn, which is one itself: the content that moves out of two of them closes the app.
+            Column(Modifier.fillMaxSize()) {
+                Box(Modifier.weight(1f).fillMaxWidth()) {
+                    if (!together) {
+                        // The arrow would stand on the answers in the little room the feedback leaves them.
+                        HalfColumn(scroll, arrow = !answered, modifier = Modifier.entrance(arrival, rise = 16.dp, inPlace = true).onGloballyPositioned { page = it }) {
+                            CompositionLocalProvider(LocalRightAnswer provides tellRightAnswer, LocalAnswerCursor provides cursor, LocalQuestionScroll provides scroll) { offered() }
                         }
+                    } else if (!answered) {
+                        HalfColumn(rememberScrollState(), Modifier.entrance(arrival, rise = 16.dp, inPlace = true), middle = false) { keys.keys?.invoke() }
                     }
-                    if (answered) Box(Modifier.heightIn(max = most).pageFoot()) { feedback() }
                 }
+                if (answered) Box(Modifier.takesAtMost(if (together) 1f else FOLDED_FEEDBACK_SHARE).pageFoot()) { told() }
             }
         }
         return
@@ -208,12 +210,15 @@ fun QuestionPage(
         val over = if (wide) ((maxHeight - TOGETHER * readingScale()) / 3).coerceAtLeast(0.dp) else 0.dp
         val beside = answered && lowWindow() && maxWidth >= BESIDE_WIDTH
         val arrival = rememberArrival(key)
-        if (apart && wide && !beside && maxWidth >= APART_WIDTH * readingScale()) {
+        val besideText = apart && wide && !beside && maxWidth >= APART_WIDTH * readingScale()
+        // The field has left the fold by the time this is laid out, so what it left there is passed on.
+        val moved = remember(cursor, besideText) { AnswerCursor(cursor.comesBack || typing[0], cursor.onMove).also { cursor.comesBack = false } }
+        if (besideText) {
             Row(Modifier.fillMaxSize().then(swipes).padding(top = over)) {
-                val told = rememberScrollState()
-                ScrollCueBox(told, MaterialTheme.colorScheme.background, Modifier.weight(1f).fillMaxHeight()) {
+                val textScroll = rememberScrollState()
+                ScrollCueBox(textScroll, MaterialTheme.colorScheme.background, Modifier.weight(1f).fillMaxHeight()) {
                     Column(
-                        Modifier.fillMaxSize().verticalScroll(told).entrance(arrival, rise = 16.dp, inPlace = true).padding(QUESTION_PADDING),
+                        Modifier.fillMaxSize().verticalScroll(textScroll).entrance(arrival, rise = 16.dp, inPlace = true).padding(QUESTION_PADDING),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) { asked() }
                 }
@@ -223,10 +228,10 @@ fun QuestionPage(
                             Modifier.fillMaxWidth().verticalScroll(scroll).entrance(arrival, rise = 16.dp, inPlace = true).onGloballyPositioned { page = it }.padding(QUESTION_PADDING),
                             verticalArrangement = Arrangement.spacedBy(12.dp),
                         ) {
-                            CompositionLocalProvider(LocalRightAnswer provides tellRightAnswer, LocalAnswerCursor provides cursor, LocalQuestionScroll provides scroll) { offered() }
+                            CompositionLocalProvider(LocalRightAnswer provides tellRightAnswer, LocalAnswerCursor provides moved, LocalQuestionScroll provides scroll) { offered() }
                         }
                     }
-                    if (answered) Box(Modifier.heightIn(max = most).pageFoot()) { feedback() }
+                    if (answered) Box(Modifier.heightIn(max = most).pageFoot()) { told() }
                 }
             }
             return@BoxWithConstraints
@@ -239,7 +244,7 @@ fun QuestionPage(
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
                         asked()
-                        CompositionLocalProvider(LocalRightAnswer provides tellRightAnswer, LocalAnswerCursor provides cursor, LocalQuestionScroll provides scroll) { offered() }
+                        CompositionLocalProvider(LocalRightAnswer provides tellRightAnswer, LocalAnswerCursor provides moved, LocalQuestionScroll provides scroll) { offered() }
                     }
                 }
             }
@@ -247,15 +252,21 @@ fun QuestionPage(
         if (beside) {
             Row(Modifier.fillMaxSize().then(swipes)) {
                 question(Modifier.weight(1f).fillMaxHeight())
-                Box(Modifier.weight(1f).align(Alignment.Bottom)) { feedback() }
+                Box(Modifier.weight(1f).align(Alignment.Bottom)) { told() }
             }
             return@BoxWithConstraints
         }
         Column(Modifier.fillMaxSize().then(swipes).padding(top = over)) {
             question(Modifier.weight(1f, fill = !wide).fillMaxWidth())
-            if (answered) Box(Modifier.heightIn(max = most).pageFoot()) { feedback() }
+            if (answered) Box(Modifier.heightIn(max = most).pageFoot()) { told() }
         }
     }
+}
+
+/** Limits what stands at the foot of a column to this [share] of the column's height. */
+private fun Modifier.takesAtMost(share: Float) = layout { measurable, room ->
+    val foot = measurable.measure(room.copy(minHeight = 0, maxHeight = (room.maxHeight * share).roundToInt()))
+    layout(foot.width, foot.height) { foot.place(0, 0) }
 }
 
 /** Once the question is answered, scrolls just far enough to show the [place] of the right answer, or to the middle of a page with [low] room for it. */

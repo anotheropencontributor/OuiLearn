@@ -177,7 +177,8 @@ class PractiseViewModel(
         _state.value = Drill(
             situation = situation,
             register = register,
-            answers = entries.sortedWith(compareBy<Entry>({ it.register != register }, { it.registerRank() })),
+            // The easiest of each register first, as on the situation's own page.
+            answers = entries.sortedWith(compareBy<Entry>({ it.register != register }, { it.registerRank() }, { it.level })),
             revealed = false,
             settings = settings,
         )
@@ -296,7 +297,7 @@ private fun SituationAsked(d: Drill) {
 private fun SituationAnswers(d: Drill, vm: PractiseViewModel, onOpenSituation: (String) -> Unit) {
     if (!d.revealed) {
         Button(onClick = vm::reveal, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-            Text(stringResource(Res.string.practise_reveal))
+            Text(stringResource(Res.string.practise_reveal), textAlign = TextAlign.Center)
             KeyHint(stringResource(Res.string.key_space), Modifier.padding(start = 10.dp))
         }
     } else {

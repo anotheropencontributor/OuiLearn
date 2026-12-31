@@ -27,19 +27,36 @@ internal const val MOST_LINES = 500
 private const val MOST_IN_A_FIELD = 1_000
 
 /**
+ * The longest report. It goes to GitHub inside a web address, which takes about 8,000 characters. Android
+ * closes an app that hands over a million, or that keeps as many for when the learner comes back.
+ */
+internal const val MOST_IN_A_REPORT = 5_000
+
+/**
  * This text, typed in place of [before], with no more than a field has room for. What is too much goes
  * from the end of what was typed, so what was there already stays, however long.
  */
-internal fun String.within(before: String): String = tooMuch(before)?.let { removeRange(it) } ?: this
+internal fun String.within(before: String, most: Int = MOST_IN_A_FIELD): String = tooMuch(before, most)?.let { removeRange(it) } ?: this
 
 internal fun TextFieldValue.within(before: String): TextFieldValue {
-    val cut = text.tooMuch(before) ?: return this
+    val cut = text.tooMuch(before, MOST_IN_A_FIELD) ?: return this
     fun moved(at: Int) = if (at <= cut.first) at else maxOf(cut.first, at - cut.count())
     return TextFieldValue(text.removeRange(cut), TextRange(moved(selection.start), moved(selection.end)))
 }
 
-private fun String.tooMuch(before: String): IntRange? {
-    val over = length - maxOf(MOST_IN_A_FIELD, before.length)
+/**
+ * This text on one line. Lines pasted in a field that shows only one would stay in it unseen, below the first.
+ * Each letter keeps its place, and so does the cursor.
+ */
+internal fun TextFieldValue.onOneLine(): TextFieldValue =
+    if (text.none { it in BREAKS }) this else TextFieldValue(text.onOneLine(), selection)
+
+internal fun String.onOneLine(): String = map { if (it in BREAKS) ' ' else it }.joinToString("")
+
+private const val BREAKS = "\n\r\t"
+
+private fun String.tooMuch(before: String, most: Int): IntRange? {
+    val over = length - maxOf(most, before.length)
     if (over <= 0) return null
     val end = length - commonSuffixWith(before).length
     return end - over..<end

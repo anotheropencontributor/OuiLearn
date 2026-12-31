@@ -48,6 +48,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
@@ -70,6 +71,9 @@ class WordListViewModel(private val data: DataServices, received: String?, draft
     var typed by mutableStateOf("")
         private set
     var name by mutableStateOf("")
+
+    /** The name of the file that was opened last, without its ending. */
+    private var fileName = ""
 
     /** Whether the page shows what the list gives, where it is too narrow for both. */
     var shown by mutableStateOf(received != null)
@@ -163,9 +167,9 @@ class WordListViewModel(private val data: DataServices, received: String?, draft
 
     /**
      * Puts the list of the picked [file] in the field, under the file's name if the list has none. Where
-     * another list was there, [onReplaced] gets what brings it back.
+     * another list was there, [onReplaced] gets what brings it back, and whether the page still is as the file left it.
      */
-    fun open(file: String, onReplaced: (undo: () -> Unit) -> Unit = {}) {
+    fun open(file: String, onReplaced: (fits: Flow<Boolean>, undo: () -> Unit) -> Unit = { _, _ -> }) {
         viewModelScope.launch {
             var called = ""
             val read = try {
@@ -181,10 +185,19 @@ class WordListViewModel(private val data: DataServices, received: String?, draft
             fileProblem = when (read) {
                 is ListFile.Read -> {
                     val before = listOf(typed, name, shown.toString(), turned.toString(), columns.toString())
+                    val fileBefore = fileName
                     write(read.text)
-                    if (before[0].isNotBlank() && before[0] != typed) onReplaced { putBack(before) }
                     columns = read.leftOut
-                    if (name.isBlank()) name = called.substringBeforeLast('.').take(NoteLimits.TITLE)
+                    // The name of the file opened before goes with it, and one the learner wrote stays.
+                    if (name.isBlank() || name == fileName) name = called.substringBeforeLast('.').take(NoteLimits.TITLE)
+                    fileName = called.substringBeforeLast('.').take(NoteLimits.TITLE)
+                    if (before[0].isNotBlank() && before[0] != typed) {
+                        val opened = Triple(typed, name, turned)
+                        onReplaced(snapshotFlow { Triple(typed, name, turned) == opened }) {
+                            putBack(before)
+                            fileName = fileBefore
+                        }
+                    }
                     null
                 }
                 null -> Res.string.list_file_failed

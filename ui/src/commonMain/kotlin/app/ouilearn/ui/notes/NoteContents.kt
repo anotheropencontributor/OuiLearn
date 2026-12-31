@@ -97,6 +97,7 @@ import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.insertAccent
 import app.ouilearn.ui.components.isPlainPress
 import app.ouilearn.ui.components.largeText
+import app.ouilearn.ui.components.pageFoot
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pointerWording
 import app.ouilearn.ui.components.pressShapes
@@ -223,7 +224,7 @@ fun NoteContents(
                         modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                     )
                 }
-                if (foot <= NoteFoot.KeysInOneRow) WordLine(editor, onOpenWord)
+                if (foot <= NoteFoot.KeysInOneRow) Box(Modifier.pageFoot()) { WordLine(editor, onOpenWord) }
                 if (writing && foot != NoteFoot.None) {
                     LetterKeys(oneRow = foot != NoteFoot.Whole) { letter ->
                         if (lastInTitle) editor.typeTitle(insertAccent(editor.title, letter)) else editor.type(insertAccent(editor.text, letter))

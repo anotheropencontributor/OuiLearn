@@ -12,6 +12,9 @@
 package app.ouilearn.desktop
 
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -44,6 +47,7 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.navigationevent.DirectNavigationEventInput
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import app.ouilearn.data.Settings
+import app.ouilearn.ui.Launch
 import app.ouilearn.ui.platform.clearWindowDialog
 import app.ouilearn.ui.theme.OuiLearnTheme
 import kotlin.test.Test
@@ -223,6 +227,21 @@ class WindowsTest {
                 Screens(app, launch = null, onLaunchHandled = {})
             }
             test(app)
+        }
+    }
+
+    /** Its own shortcuts work over it, and the page they open would be behind it. */
+    @Test
+    fun aPageAskedForClosesTheListOfShortcuts() = withDesktopApp { app ->
+        var asked by mutableStateOf<Launch?>(Launch.Shortcuts)
+        runDesktopComposeUiTest(width = 1400, height = 900) {
+            setContent { AppScreens(app.container, launch = asked, onLaunchHandled = { asked = null }) }
+            for (page in listOf(Launch.Find, Launch.Page(4), Launch.Study)) {
+                asked = Launch.Shortcuts
+                waitFor { shows("While studying cards") }
+                asked = page
+                waitFor { !shows("While studying cards") }
+            }
         }
     }
 

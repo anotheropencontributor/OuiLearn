@@ -135,8 +135,7 @@ internal fun ErrorButtons(all: String, snackbar: SnackbarHostState?, onLeaveOut:
                 scope.launch {
                     done = clipboard.setText(all)
                     if (done && snackbar != null) {
-                        snackbar.currentSnackbarData?.dismiss()
-                        snackbar.showSnackbar(copied)
+                        snackbar.showNow(copied)
                     }
                 }
             },

@@ -27,7 +27,7 @@ data class WaitingText(val kind: SharedKind, val text: String)
 /**
  * What other apps shared with OuiLearn before setup was done, the oldest first. A teacher's message is
  * often how someone gets the app, so it waits here until setup is over, also when the app is closed
- * before then. It isn't in backups, and a restore leaves it alone.
+ * before then. A text that the learner was asked about when something else was shared waits here too. It isn't in backups, and a restore leaves it alone.
  */
 class WaitingTexts(private val prefs: KeyValueStore) {
     private val _current = MutableStateFlow(read())

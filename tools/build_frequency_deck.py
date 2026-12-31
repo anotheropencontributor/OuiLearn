@@ -3827,10 +3827,10 @@ def other_note(lemma, main, ranked):
         gloss = next((x["glosses"][-1] for x in other[1].get("senses", [])
                       if usable(x) and not set(x.get("tags", [])) & (OFFENSIVE | RARE_TAGS)), None)
         if gloss and len(gloss) <= 60:
-            article = "la" if other[0].startswith("f") else "le"
+            article = "la " if other[0].startswith("f") else "le "
             if lemma[0] in "aeiouéèêhâîôû":
-                article = "l’"
-            note = f"Also {'feminine' if other[0].startswith('f') else 'masculine'}: {article}{'' if article.endswith('’') else ' '}{lemma} means '{gloss}'."
+                article = "l'"
+            note = f"Also {'feminine' if other[0].startswith('f') else 'masculine'}: « {article}{lemma} » means '{gloss}'."
     return note
 
 
@@ -3870,15 +3870,15 @@ def examples_for(senses, keep=lambda example: True):
 
 # Notes for nouns whose everyday meaning is the plural one, kept with the gloss fixes in frequency_fixes.tsv.
 PLURAL_NOTES = {
-    "palabre": "Also masculine: de longs palabres.",
-    "économie": "Faire des économies: to save money.",
+    "palabre": "Also masculine: « de longs palabres ».",
+    "économie": "« Faire des économies »: to save money.",
 }
 # Notes on a card that teaches a harmless meaning of a word that is an insult elsewhere, or on usage.
 WARNING_NOTES = {
     "gosse": "In Québec, say « enfant » or « jeune ».",
     "tapette": "Said of a person, « tapette » is a homophobic slur, and a strong one in Québec. "
                "For the tool, « une tapette à mouches » is always safe.",
-    "bamboula": "Also feminine: la bamboula means 'a wild party' (informal). Said of a person, « bamboula » is a racist slur.",
+    "bamboula": "Also feminine: « la bamboula » means 'a wild party' (informal). Said of a person, « bamboula » is a racist slur.",
     "chien": "« Une chienne » is a female dog; said of a woman, it is a vulgar insult.",
     "chatte": "« Un chat » is the usual word for any cat.",
     "handicapé": "« Personne handicapée » is preferred today: the noun on its own can offend.",
@@ -3910,24 +3910,24 @@ CARD_NOTES = {
     ("das", "nom"): "Short for « débit d'absorption spécifique ».",
     ("croustille", "nom"): "Mostly in the plural: des croustilles. « Chips » is said in Québec too.",
     ("bogue", "nom"): "« Un bogue » is a bug in a computer or a program.",
-    ("hébreu", "nom"): "The adjective has no feminine of its own. French uses « hébraïque » instead: la langue hébraïque.",
+    ("hébreu", "nom"): "The adjective has no feminine of its own. French uses « hébraïque » instead: « la langue hébraïque ».",
     ("crêpe", "nom"): "« Le crêpe » is a light fabric with a crinkled surface.",
     ("micro-onde", "nom"): "The oven is « le micro-ondes », also spelt « le micro-onde ».",
     ("poêle", "nom"): "« Une poêle » is the pan, and « un poêle » is the stove.",
-    ("lourd", "adjectif"): "« Lourd de » means loaded with: une phrase lourde de sens.",
+    ("lourd", "adjectif"): "« Lourd de » means 'loaded with': « une phrase lourde de sens ».",
     ("bonnet", "nom"): "In Québec, a winter hat is « une tuque ».",
     ("myrtille", "nom"): "In Québec, the berry is « un bleuet », and « myrtille » is only the European one.",
     ("parking", "nom"): "In Québec, « un stationnement » is the usual word for the place.",
     ("party", "nom"): "Borrowed from English. Many people avoid it in writing.",
     ("pull", "nom"): "In Québec, it is « un chandail ».",
     ("marron", "adjectif"): "In Québec, « brun » is more common.",
-    ("demi", "adjectif"): "Before a noun, it never changes: une demi-heure. After « et », it takes an e with a feminine "
-                          "noun: une heure et demie, but un an et demi.",
+    ("demi", "adjectif"): "Before a noun, it never changes: « une demi-heure ». After « et », it takes an e with a feminine "
+                          "noun: « une heure et demie », but « un an et demi ».",
     ("comédien", "nom"): "A comedian, who makes people laugh, is « un comique » or « un humoriste ».",
-    ("assister", "verbe"): "False friend: 'to assist' is most often aider.",
-    ("actuel", "adjectif"): "False friend: 'actual' is réel or véritable.",
-    ("déception", "nom"): "False friend: 'deception' is une tromperie.",
-    ("éventuel", "adjectif"): "False friend: 'eventual' is final.",
+    ("assister", "verbe"): "False friend: 'to assist' is most often « aider ».",
+    ("actuel", "adjectif"): "False friend: 'actual' is « réel » or « véritable ».",
+    ("déception", "nom"): "False friend: 'deception' is « une tromperie ».",
+    ("éventuel", "adjectif"): "False friend: 'eventual' is « final ».",
     ("renoi", "nom"): "Verlan of « noir ».",
     ("ripou", "adjectif"): "Verlan of « pourri ».",
     ("cuisinier", "nom"): "« Une cuisinière » is also the cooker in a kitchen.",
@@ -3935,7 +3935,7 @@ CARD_NOTES = {
     ("ouvrir", "verbe"): "« Ouvrir la lumière » and « ouvrir la télé » are informal. The usual verb is « allumer ».",
     ("hurricane", "nom"): "The usual word is « ouragan ».",
     ("martyre", "nom"): "« Une martyre » is a woman who is a martyr. A man is « un martyr », without the e.",
-    ("mi-temps", "nom"): "« Un mi-temps » is a part-time job. Travailler à mi-temps: to work part-time.",
+    ("mi-temps", "nom"): "« Un mi-temps » is a part-time job. « Travailler à mi-temps »: to work part-time.",
     ("mousse", "nom"): "« Un mousse » is a cabin boy, a boy who works on a ship.",
     ("pendule", "nom"): "« Une pendule » is a small clock, on a wall or a mantelpiece.",
     ("journal", "nom"): "On TV, « le journal » is short for « le journal télévisé ». In Québec, it is often « le "

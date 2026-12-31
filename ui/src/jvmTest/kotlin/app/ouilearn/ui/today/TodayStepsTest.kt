@@ -28,6 +28,7 @@ import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.text.VerbTense
+import app.ouilearn.core.today.TodayTile
 import app.ouilearn.data.ActivityKind
 import app.ouilearn.data.ActivityTotals
 import app.ouilearn.data.BackFromBreak
@@ -158,6 +159,32 @@ class TodayStepsTest {
         assertEquals(first.fitting[RoutineKind.Lessons], later.next)
         val picked = todaySteps(ui(chosen = LastActivity(ActivityKind.Lesson, "food")), wide = true, plan = any)
         assertEquals(picked.next, picked.fitting[RoutineKind.Lessons])
+    }
+
+    /** A phone with room left has a row under its tiles, and it never names what the page has already. */
+    @Test
+    fun theRowUnderTheTilesHasSomethingNew() {
+        fun row(ui: StepsUi = ui(), tiles: List<TodayTile> = emptyList(), asks: Set<RoutineKind> = emptySet(), alone: Boolean = true, text: ReadingText? = null) =
+            todaySteps(ui, wide = false).let { it.toFill(it.next.takeUnless { alone }, tiles, asks, text) }
+        assertEquals("hello", assertIs<Step.ToLesson>(row()).lesson.id)
+        assertIs<Step.ToText>(row(alone = false), "a lesson is next already")
+        assertIs<Step.ToLesson>(row(ui(day = TEXT_DAY), alone = false), "a text is next already")
+        for (kind in listOf(RoutineKind.Lessons, RoutineKind.NamedLesson)) assertIs<Step.ToText>(row(asks = setOf(kind)))
+        assertEquals("hello", assertIs<Step.ToLesson>(row(asks = setOf(RoutineKind.NamedText))).lesson.id)
+
+        val both = setOf(RoutineKind.Lessons, RoutineKind.Readings)
+        assertEquals(RoutineKind.LeOuLa, assertIs<Step.ToDrill>(row(asks = both)).drill.kind)
+        assertEquals(RoutineKind.Conjugation, assertIs<Step.ToDrill>(row(asks = both, tiles = listOf(TodayTile.Gender))).drill.kind)
+        assertEquals(RoutineKind.Conjugation, assertIs<Step.ToDrill>(row(asks = both + RoutineKind.LeOuLa)).drill.kind)
+        assertNull(row(asks = both, tiles = TodayTile.entries))
+        assertIs<Step.ToDrill>(row(asks = setOf(RoutineKind.Lessons), tiles = listOf(TodayTile.ShortText)), "one text is enough")
+        assertIs<Step.ToDrill>(row(ui(earlier = emptySet()), alone = false), "a beginner has no text yet")
+
+        // What was left halfway comes first, unless a tile opens it.
+        val halfway = ui(unfinished = listOf("note"))
+        assertEquals("note", assertIs<Step.ToText>(row(halfway, tiles = listOf(TodayTile.ShortText))).text.id)
+        assertIs<Step.ToLesson>(row(halfway, tiles = listOf(TodayTile.ShortText), text = texts[1]))
+        assertTrue(assertIs<Step.ToLesson>(row(ui(leftLesson = "food"))).unfinished)
     }
 
     @Test

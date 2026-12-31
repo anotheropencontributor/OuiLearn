@@ -29,11 +29,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.findRootCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.unit.dp
+import app.ouilearn.ui.theme.Spacing
 
 /**
  * A button in a screen's bar as the system draws it: its name, the SF Symbol iOS shows for it (none
@@ -126,7 +129,7 @@ fun ScreenBar(
 ) {
     val native = LocalNativeBar.current
     if (native == null) {
-        bar(actions)
+        bar { EndMargin(actions) }
         return
     }
     val back by rememberUpdatedState(onBack)
@@ -139,6 +142,13 @@ fun ScreenBar(
     CompositionLocalProvider(LocalBarButtons provides collector) {
         Row(Modifier.size(0.dp), content = actions)
     }
+}
+
+/** [actions], or where there are none, enough room for a long title to end as far from the edge as the page under it. */
+@Composable
+private fun EndMargin(actions: @Composable RowScope.() -> Unit) = Layout({ Row(verticalAlignment = Alignment.CenterVertically, content = actions) }) { measurables, constraints ->
+    val row = measurables.first().measure(constraints)
+    layout(if (row.width == 0) Spacing.s.roundToPx() else row.width, row.height) { row.placeRelative(0, 0) }
 }
 
 /**

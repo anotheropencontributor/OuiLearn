@@ -23,6 +23,7 @@ import androidx.compose.ui.platform.WindowInfo
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
@@ -287,6 +288,126 @@ class ResizedWindowTest {
         waitFor("Appearance")
         click("Learn")
         waitFor("Reading")
+    }
+
+    /** The calendar stands in another column at each of these widths, or on a page of its own on a phone. */
+    @Test
+    fun theMonthPickedInProgressStaysWhenATabletIsTurned() = window { _, resize ->
+        resize(800, 1280)
+        click("Progress")
+        click("Previous month")
+        val month = hasText("February", substring = true)
+        waitUntil("the month before", 30_000) { onAllNodes(month).fetchSemanticsNodes().isNotEmpty() }
+        for ((width, height) in listOf(1280 to 800, 851 to 883, 412 to 915, 800 to 1280)) {
+            resize(width, height)
+            if (width > 600) assertTrue(onAllNodes(month).fetchSemanticsNodes().isNotEmpty(), "another month at $width")
+        }
+    }
+
+    /** What is under More details on a phone stands in a second column on a tablet. */
+    @Test
+    fun theLastFieldOfACardKeepsItsCursorWhenAPhoneIsFolded() = window { _, resize ->
+        resize(851, 883)
+        click("Browse")
+        click("Add a card")
+        for (name in listOf("Notes", "Example sentence (French)")) {
+            val field = hasSetTextAction() and hasText(name)
+            waitUntil(name, 30_000) { onAllNodes(field).fetchSemanticsNodes().isNotEmpty() }
+            onNode(field).performScrollTo().performClick()
+            onNode(field).performTextInput("chat")
+            for (width in listOf(412, 851)) {
+                resize(width, 900)
+                mainClock.advanceTimeBy(500)
+                waitForIdle()
+                onNode(field and isFocused()).assertIsDisplayed().performTextInput("s")
+            }
+            assertEquals("chatss", onNode(field).fetchSemanticsNode().config.getOrNull(SemanticsProperties.EditableText)?.text, name)
+        }
+    }
+
+    /** An answer about a story stands beside it on a tablet, and under it on a phone. */
+    @Test
+    fun anAnswerBeingTypedKeepsItsCursorWhenAPhoneIsFolded() = window { _, resize ->
+        resize(851, 883)
+        listOf("Learn", "Practice", "Which tense?", "Start", "Type the answers instead").forEach { click(it) }
+        val field = hasSetTextAction()
+        waitUntil("the field", 30_000) { onAllNodes(field).fetchSemanticsNodes().isNotEmpty() }
+        onNode(field).performScrollTo().performClick()
+        onNode(field).performTextInput("chat")
+        for (width in listOf(412, 851, 412)) {
+            resize(width, 883)
+            mainClock.advanceTimeBy(500)
+            waitForIdle()
+            onNode(field and isFocused()).assertIsDisplayed().performTextInput("s")
+        }
+        assertEquals("chatsss", onNode(field).fetchSemanticsNode().config.getOrNull(SemanticsProperties.EditableText)?.text)
+    }
+
+    /** Beside its routine or on a page of its own, the step that is open is the same one. */
+    @Test
+    fun theStepThatIsOpenIsTheSameOneWhenAPhoneIsFolded() = window({ it.copy(routine = THREE_STEPS) }) { _, resize ->
+        resize(412, 915)
+        listOf("Settings", "Routine", "Small words").forEach { click(it) }
+        waitFor("Remove this step")
+        resize(1000, 915)
+        click("Constructions")
+        resize(412, 915)
+        waitFor("Remove this step")
+        assertTrue(onAllNodes(hasText("Constructions")).fetchSemanticsNodes().isNotEmpty(), "the step opened last has gone")
+    }
+
+    @Test
+    fun aStepTakenOutOnATabletHasNoPageWhenItIsFolded() = window({ it.copy(routine = THREE_STEPS) }) { app, resize ->
+        resize(412, 915)
+        listOf("Settings", "Routine", "Small words").forEach { click(it) }
+        waitFor("Remove this step")
+        resize(1000, 915)
+        click("Remove this step")
+        waitUntil("the step taken out", 30_000) { runBlocking { app.container.settings.current() }.routine.items.size == 2 }
+        resize(412, 915)
+        waitFor("Constructions")
+        assertTrue(onAllNodes(hasContentDescription("Remove this step")).fetchSemanticsNodes().isEmpty())
+    }
+
+    @Test
+    fun theWeekThatIsOpenIsTheSameOneWhenAPhoneIsFolded() = window { app, resize ->
+        val kinds = listOf(RoutineKind.LeOuLa, RoutineKind.SmallWords, RoutineKind.Constructions)
+        val weeks = kinds.mapIndexed { i, kind -> CourseWeek(i + 1, items = listOf(RoutineItem(kind, 5), RoutineItem(RoutineKind.LinkingWords, 5))) }
+        runBlocking { app.container.courses.keep(Course(name = "Class", weeks = weeks)) }
+        fun shows(text: String) = onAllNodes(hasText(text)).fetchSemanticsNodes().isNotEmpty()
+        resize(412, 915)
+        listOf("Settings", "Routine", "Change", "Class", "Week 1").forEach { click(it) }
+        waitFor("Le or la?")
+        resize(1000, 915)
+        click("Week 3")
+        waitFor("Constructions")
+        resize(412, 915)
+        waitFor("Constructions")
+        assertTrue(!shows("Le or la?"))
+        click("Constructions")
+        waitFor("Remove this step")
+        resize(1400, 915)
+        click("Remove this step")
+        waitUntil("the step taken out", 30_000) { runBlocking { app.container.courses.all() }.single().course.week(3)?.items?.size == 1 }
+        resize(412, 915)
+        assertTrue(onAllNodes(hasContentDescription("Remove this step")).fetchSemanticsNodes().isEmpty(), "a step that was taken out has a page")
+        waitFor("Linking words")
+    }
+
+    /** Two columns are the weeks and one of them, so a step has a page of its own there. */
+    @Test
+    fun aStepOfAWeekOpensWhereThereIsRoomForTwoColumns() = window { app, resize ->
+        runBlocking { app.container.courses.keep(Course(name = "Class", weeks = listOf(CourseWeek(1, items = listOf(RoutineItem(RoutineKind.SmallWords, 5)))))) }
+        resize(1000, 915)
+        listOf("Settings", "Routine", "Change", "Class", "Small words").forEach { click(it) }
+        waitFor("Remove this step")
+        click("Back")
+        waitFor("Small words")
+        assertTrue(onAllNodes(hasContentDescription("Remove this step")).fetchSemanticsNodes().isEmpty())
+    }
+
+    private companion object {
+        val THREE_STEPS = Routine(items = listOf(RoutineItem(RoutineKind.LeOuLa, 5), RoutineItem(RoutineKind.SmallWords, 10), RoutineItem(RoutineKind.Constructions, 5)))
     }
 
     private fun window(change: (Settings) -> Settings = { it }, test: DesktopComposeUiTest.(DesktopApp, (Int, Int) -> Unit) -> Unit) =

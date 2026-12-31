@@ -26,6 +26,7 @@ import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.FileKeyValueStore
 import app.ouilearn.data.KnownLevel
 import app.ouilearn.data.Offer
+import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.Sort
 import app.ouilearn.data.StudyRepository
@@ -33,11 +34,15 @@ import app.ouilearn.data.TriageHistory
 import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.ui.MainThread
+import app.ouilearn.ui.platform.Speaker
+import app.ouilearn.ui.platform.SpeechEnd
 import java.io.File
 import java.nio.file.Files
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
@@ -98,5 +103,48 @@ class PickWordsTest {
             vm.viewModelScope.coroutineContext.job.cancelAndJoin()
             db.close()
         }
+    }
+
+    @Test
+    fun anUndoIsDoneAlsoWhenThePageClosesAtOnce() = runBlocking {
+        val db = OuiDatabase.configure(Room.inMemoryDatabaseBuilder<OuiDatabase>())
+            .setDriver(BundledSQLiteDriver())
+            .setQueryCoroutineContext(Dispatchers.IO)
+            .build()
+        val folder = Files.createTempDirectory("ouilearn").toFile().apply { deleteOnExit() }
+        val settings = SettingsRepository(PreferenceDataStoreFactory.create(produceFile = { File(folder, "settings.preferences_pb") }))
+        val entries = (1..5).map { Entry(id = "w$it", type = EntryType.Word, level = Level.A1, term = "mot$it", en = listOf("word $it")) }
+        DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = entries))
+        settings.update { it.copy(startLevel = Level.B1) }
+        val study = StudyRepository(db)
+        val history = TriageHistory(FileKeyValueStore(File(folder, "sorted.json").path))
+        study.setFlag("w1", Flag.Mastered, settings.current())
+        history.push("w1", Sort.Familiar)
+        suspend fun flags() = db.cards().forEntries(listOf("w1")).map { it.flag }.toSet()
+        assertEquals(setOf(Flag.Mastered), flags())
+        val vm = TriageViewModel(DeckRepository(db, settings, ContentRepository(SourceAssets)), MutableStateFlow(true), settings, NoSpeaker, study, history)
+        try {
+            withTimeout(30_000) { vm.state.first { it.canUndo && it.entry != null } }
+            withContext(Dispatchers.Main) {
+                vm.undo()
+                vm.viewModelScope.cancel()
+            }
+            vm.viewModelScope.coroutineContext.job.join()
+            assertEquals(emptyList<Pair<String, Sort>>(), history.all())
+            assertEquals(setOf(Flag.None), flags())
+        } finally {
+            vm.viewModelScope.coroutineContext.job.cancelAndJoin()
+            db.close()
+        }
+    }
+
+    private object NoSpeaker : Speaker {
+        override val speaking: StateFlow<String?> = MutableStateFlow(null)
+
+        override fun say(text: String, settings: Settings) = Unit
+
+        override suspend fun read(texts: List<String>, settings: Settings, onStart: (Int) -> Unit) = SpeechEnd.NoVoice
+
+        override fun stop() = Unit
     }
 }

@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 71,
+ "version": 72,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -45,7 +45,7 @@
      "en": "She visits the elderly people in her neighbourhood."
     }
    ],
-   "notes": "More polite than un vieux or une vieille. Feminine for a man too: cet homme est une personne âgée. Plural: des personnes âgées.",
+   "notes": "More polite than « un vieux » or « une vieille ». Feminine for a man too: « cet homme est une personne âgée ». Plural: des personnes âgées.",
    "accept": [
     "old person",
     "senior",
@@ -299,7 +299,7 @@
      "en": "My cousin lives in Le Havre."
     }
    ],
-   "notes": "« Au Havre » is both in and to Le Havre. « Le » is part of the name, but it still joins with à and de: « au Havre », « du Havre ». The adjective is « havrais »."
+   "notes": "« Au Havre » is both in and to Le Havre. « Le » is part of the name, but it still joins with « à » and « de »: « au Havre », « du Havre ». The adjective is « havrais »."
   },
   {
    "id": "tp-la-rochelle",
@@ -942,7 +942,7 @@
      "en": "My cousin lives in Laval."
     }
    ],
-   "notes": "« À Laval » is both in and to Laval. A city beside Montréal. A town in France has the same name, and the adjective is « lavallois » for both. « L'université Laval » is in the city of Québec."
+   "notes": "« À Laval » is both in and to Laval. A city beside Montréal. A town in France has the same name, and the adjective is « lavallois » for both. « L'université Laval » is in Québec City."
   },
   {
    "id": "tp-gatineau",
@@ -1897,7 +1897,7 @@
      "en": "I left my toothbrush at the hotel."
     }
    ],
-   "notes": "Plural: des brosses à dents. Toothpaste is le dentifrice."
+   "notes": "Plural: des brosses à dents. Toothpaste is « le dentifrice »."
   },
   {
    "id": "tp-rouge-a-levres",
@@ -2007,7 +2007,7 @@
      "en": "The sales start on Wednesday."
     }
    ],
-   "notes": "Masculine (des soldes intéressants), though often heard as feminine. In France the dates of the winter and summer sales are set by law.",
+   "notes": "Masculine (« des soldes intéressants »), though often heard as feminine. In France the dates of the winter and summer sales are set by law.",
    "accept": [
     "clearance sale",
     "sale"
@@ -2031,7 +2031,15 @@
     }
    ],
    "region": "fr",
-   "notes": "In Québec: des espadrilles. One shoe is une basket.",
+   "variants": [
+    {
+     "term": "espadrilles",
+     "gender": "fpl",
+     "region": "qc",
+     "card": "qc-espadrilles"
+    }
+   ],
+   "notes": "One shoe is « une basket ».",
    "accept": [
     "gym shoes",
     "running shoes",
@@ -2096,7 +2104,7 @@
      "en": "'What size are you?' 'A 38.'"
     }
    ],
-   "notes": "For shoes, ask about la pointure: vous faites quelle pointure ?",
+   "notes": "For shoes, ask about « la pointure »: « vous faites quelle pointure ? »",
    "tags": [
     "clothes idioms",
     "daily life"
@@ -2231,7 +2239,7 @@
      "term": "cher"
     }
    ],
-   "notes": "It never changes: une robe bon marché, des chaussures bon marché. Cheaper is meilleur marché or moins cher.",
+   "notes": "It never changes: « une robe bon marché », « des chaussures bon marché ». Cheaper is « meilleur marché » or « moins cher ».",
    "accept": [
     "low-cost"
    ]
@@ -2272,7 +2280,7 @@
      "en": "The hail damaged the vines."
     }
    ],
-   "notes": "Il grêle: it's hailing."
+   "notes": "« Il grêle »: it's hailing."
   },
   {
    "id": "tp-verglas",
@@ -2463,7 +2471,7 @@
      "gender": "fpl"
     }
    ],
-   "notes": "Always plural for one pair: mes lunettes de soleil."
+   "notes": "Always plural for one pair: « mes lunettes de soleil »."
   },
   {
    "id": "tp-coucher-de-soleil",
@@ -2510,7 +2518,7 @@
      "en": "We play chess on Sundays."
     }
    ],
-   "notes": "Always plural for the game: jouer aux échecs."
+   "notes": "Always plural for the game: « jouer aux échecs »."
   },
   {
    "id": "tp-jardinage",
@@ -2547,7 +2555,7 @@
      "en": "He does DIY all weekend."
     }
    ],
-   "notes": "Bricoler: to do odd jobs, to tinker."
+   "notes": "« Bricoler »: to do odd jobs, to tinker."
   },
   {
    "id": "tp-musculation",
@@ -2566,7 +2574,7 @@
      "en": "She does weight training twice a week."
     }
    ],
-   "notes": "Often shortened to la muscu.",
+   "notes": "Often shortened to « la muscu ».",
    "synonyms": [
     {
      "term": "muscu",
@@ -2669,7 +2677,7 @@
      "en": "She bought a camera for her trip."
     }
    ],
-   "notes": "Une caméra is for filming. Plural: des appareils photo."
+   "notes": "« Une caméra » is for filming. Plural: des appareils photo."
   },
   {
    "id": "tp-boite-de-nuit",
@@ -2694,7 +2702,7 @@
      "gender": "f"
     }
    ],
-   "notes": "People often say just boîte: sortir en boîte is to go clubbing. Plural: des boîtes de nuit.",
+   "notes": "People often say just « boîte »: « sortir en boîte » is to go clubbing. Plural: des boîtes de nuit.",
    "accept": [
     "disco"
    ]
@@ -2772,7 +2780,7 @@
      "card": "tp-maillot-de-bain"
     }
    ],
-   "notes": "Informal in Québec, where maillot de bain is used too. Plural: des costumes de bain.",
+   "notes": "Informal in Québec, where « maillot de bain » is used too. Plural: des costumes de bain.",
    "accept": [
     "swimming costume",
     "swim trunks",
@@ -3222,7 +3230,7 @@
      "en": "I applied for the accountant job."
     }
    ],
-   "notes": "Postuler à un poste means the same. Not « appliquer », which is to apply a rule, a method, or a cream.",
+   "notes": "« Postuler à un poste » means the same. Not « appliquer », which is to apply a rule, a method, or a cream.",
    "tags": [
     "work and money"
    ],
@@ -3263,7 +3271,7 @@
      "card": "qc-entrevue-d-emploi"
     }
    ],
-   "notes": "In Québec, the usual word is une entrevue d'emploi. Plural: des entretiens d'embauche."
+   "notes": "In Québec, the usual word is « une entrevue d'emploi ». Plural: des entretiens d'embauche."
   },
   {
    "id": "tp-compte-rendu",
@@ -3368,7 +3376,7 @@
     }
    ],
    "region": "fr",
-   "notes": "In both regions, « l'alternance » is also one thing after another (l'alternance des saisons) or, in politics, a change of the party in power.",
+   "notes": "In both regions, « l'alternance » is also one thing after another (« l'alternance des saisons ») or, in politics, a change of the party in power.",
    "accept": [
     "sandwich course",
     "work-study program"
@@ -3520,7 +3528,7 @@
      "en": "Put these sheets in the binder."
     }
    ],
-   "notes": "In Québec, a ring binder is un cartable, and un classeur is a filing cabinet."
+   "notes": "In Québec, a ring binder is « un cartable », and « un classeur » is a filing cabinet."
   },
   {
    "id": "tp-photocopieuse",
@@ -3606,7 +3614,7 @@
      "register": "familier"
     }
    ],
-   "notes": "Faire des heures supplémentaires is to work overtime. One hour of it is une heure supplémentaire. In Québec you'll also hear du temps supplémentaire, criticised as an anglicism.",
+   "notes": "« Faire des heures supplémentaires » is to work overtime. One hour of it is « une heure supplémentaire ». In Québec you'll also hear « du temps supplémentaire », criticised as an anglicism.",
    "accept": [
     "overtime hours",
     "extra hours"
@@ -3659,7 +3667,7 @@
      "en": "The shop's turnover has doubled in two years."
     }
    ],
-   "notes": "All the money from sales, before costs. What's left after them is le bénéfice. Plural: des chiffres d'affaires.",
+   "notes": "All the money from sales, before costs. What's left after them is « le bénéfice ». Plural: des chiffres d'affaires.",
    "accept": [
     "sales"
    ]
@@ -4078,7 +4086,7 @@
      "en": "He broke his leg skiing."
     }
    ],
-   "notes": "French uses the definite article for body parts: se casser la jambe, not « sa jambe ».",
+   "notes": "French uses the definite article for body parts: « se casser la jambe », not « sa jambe ».",
    "synonyms": [
     {
      "term": "se fracturer",
@@ -4121,7 +4129,7 @@
      "en": "He has a throat infection and has to stay in bed."
     }
    ],
-   "notes": "Not angina: the heart condition is une angine de poitrine."
+   "notes": "Not angina: the heart condition is « une angine de poitrine »."
   },
   {
    "id": "tp-entorse",
@@ -4164,7 +4172,7 @@
     }
    ],
    "region": "fr",
-   "notes": "It pays what the state health insurance (la Sécurité sociale) does not.",
+   "notes": "It pays what the state health insurance (« la Sécurité sociale ») does not.",
    "accept": [
     "complementary health insurance",
     "private health insurance",
@@ -4207,7 +4215,7 @@
      "en": "The doctor asked for an X-ray of the wrist."
     }
    ],
-   "notes": "Often shortened to une radio.",
+   "notes": "Often shortened to « une radio ».",
    "accept": [
     "radiography"
    ]
@@ -4238,7 +4246,7 @@
      "card": "qc-physiotherapeute"
     }
    ],
-   "notes": "Usually shortened to kiné.",
+   "notes": "Usually shortened to « kiné ».",
    "accept": [
     "physio"
    ]
@@ -4260,7 +4268,7 @@
      "en": "I have an eye doctor's appointment on Tuesday."
     }
    ],
-   "notes": "Often shortened to ophtalmo. In Québec, routine eye tests are usually done by an optométriste.",
+   "notes": "Often shortened to « ophtalmo ». In Québec, routine eye tests are usually done by an optometrist (« un » or « une optométriste »).",
    "accept": [
     "eye specialist"
    ]
@@ -4282,7 +4290,7 @@
      "en": "The nurse takes your blood pressure."
     }
    ],
-   "notes": "Day to day, people just say la tension: avoir de la tension, to have high blood pressure."
+   "notes": "Day to day, people just say « la tension »: « avoir de la tension », to have high blood pressure."
   },
   {
    "id": "tp-mal-de-tete",
@@ -4442,7 +4450,7 @@
      "term": "valider son billet"
     }
    ],
-   "notes": "Paper train tickets used to be stamped in yellow machines on the platform. SNCF stopped asking for it on most trains in 2022 and 2023 and began taking the machines away, and e-tickets never needed it. Bus and tram tickets are still « compostés » in many towns.",
+   "notes": "Paper train tickets used to be stamped in yellow machines on the platform. The SNCF stopped asking for it on most trains in 2022 and 2023 and began taking the machines away, and e-tickets never needed it. Bus and tram tickets are still « compostés » in many towns.",
    "tags": [
     "daily life"
    ],
@@ -4654,7 +4662,7 @@
      "en": "Take the tram to the centre."
     }
    ],
-   "notes": "Often shortened to tram.",
+   "notes": "Often shortened to « tram ».",
    "synonyms": [
     {
      "term": "tram"
@@ -4807,7 +4815,7 @@
      "en": "You need a driving licence to rent a car."
     }
    ],
-   "notes": "In speech, usually just le permis: passer le permis is to take the driving test. Plural: des permis de conduire."
+   "notes": "In speech, usually just « le permis »: « passer le permis » is to take the driving test. Plural: des permis de conduire."
   },
   {
    "id": "tp-transport-en-commun",
@@ -4826,7 +4834,7 @@
      "en": "I go to work by public transport."
     }
    ],
-   "notes": "Mostly plural in France: les transports en commun. In Québec, le transport en commun is common too.",
+   "notes": "Mostly plural in France: « les transports en commun ». In Québec, « le transport en commun » is common too.",
    "accept": [
     "public transportation",
     "mass transit"
@@ -4905,7 +4913,7 @@
      "en": "The travel agency booked our tickets."
     }
    ],
-   "notes": "Also spelt agence de voyage. Plural: des agences de voyages.",
+   "notes": "Also spelt « agence de voyage ». Plural: des agences de voyages.",
    "accept": [
     "travel agent",
     "travel bureau"
@@ -4982,7 +4990,7 @@
      "en": "The railway reached the area in 1860."
     }
    ],
-   "notes": "For a journey, say en train. Plural: des chemins de fer.",
+   "notes": "For a journey, say « en train ». Plural: des chemins de fer.",
    "accept": [
     "railway line"
    ]
@@ -5034,7 +5042,7 @@
      "card": "lx-croustille-noun"
     }
    ],
-   "notes": "Not chips as in fish and chips: those are des frites.",
+   "notes": "Not chips as in fish and chips: those are « des frites ».",
    "accept": [
     "chips",
     "potato chip"
@@ -5078,7 +5086,7 @@
      "en": "A medium steak, please."
     }
    ],
-   "notes": "From least to most cooked: bleu, saignant, à point, bien cuit.",
+   "notes": "From least to most cooked: « bleu », « saignant », « à point », « bien cuit ».",
    "uses": [
     "order"
    ],
@@ -5298,7 +5306,7 @@
      "en": "Can we see the menu?"
     }
    ],
-   "notes": "In France, la carte is the full list of dishes and le menu a fixed-price set of courses. In Québec, le menu usually means the list, and the set meal is la table d'hôte.",
+   "notes": "In France, « la carte » is the full list of dishes and « le menu » a fixed-price set of courses. In Québec, « le menu » usually means the list, and the set meal is « la table d'hôte ».",
    "uses": [
     "order"
    ],
@@ -5402,7 +5410,7 @@
      "en": "The peaches are nice and ripe this week."
     }
    ],
-   "notes": "The same word means fishing: aller à la pêche, to go fishing."
+   "notes": "The same word means fishing: « aller à la pêche », to go fishing."
   },
   {
    "id": "tp-vegan",
@@ -5454,7 +5462,7 @@
      "card": "qc-feve-verte"
     }
    ],
-   "notes": "Say le haricot vert, and les haricots verts with no z sound between les and haricots. Plural: des haricots verts.",
+   "notes": "Say « le haricot vert », and « les haricots verts » with no z sound between « les » and « haricots ». Plural: des haricots verts.",
    "accept": [
     "string bean",
     "French bean",
@@ -5503,7 +5511,7 @@
      "en": "Do you prefer fish or seafood?"
     }
    ],
-   "notes": "Shellfish such as prawns, mussels, and oysters, not fish. Used in the plural: manger des fruits de mer.",
+   "notes": "Shellfish such as prawns, mussels, and oysters, not fish. Used in the plural: « manger des fruits de mer ».",
    "accept": [
     "shellfish"
    ]
@@ -5563,7 +5571,7 @@
      "card": "tp-beurre-d-arachide"
     }
    ],
-   "notes": "Also spelt beurre de cacahuètes or cacahouète."
+   "notes": "Also spelt « beurre de cacahuètes » or « cacahouète »."
   },
   {
    "id": "tp-micro-ondes",
@@ -5582,7 +5590,7 @@
      "en": "Heat your plate up in the microwave."
     }
    ],
-   "notes": "Short for un four à micro-ondes. The plural doesn't change: des micro-ondes."
+   "notes": "Short for « un four à micro-ondes ». The plural doesn't change: des micro-ondes."
   },
   {
    "id": "tp-meuble",
@@ -5727,11 +5735,11 @@
      "term": "quatre et demie",
      "gender": "m",
      "region": "qc",
-     "note": "A flat with a living room and two bedrooms, like a trois-pièces.",
+     "note": "A flat with a living room and two bedrooms, like « un trois-pièces ».",
      "card": "tp-quatre-et-demie"
     }
    ],
-   "notes": "France counts the main rooms, not bedrooms: a T3 or trois-pièces has a living room and two bedrooms.",
+   "notes": "France counts the main rooms, not bedrooms: a « T3 » or « trois-pièces » has a living room and two bedrooms.",
    "accept": [
     "2-bedroom apartment",
     "three-room apartment"
@@ -5958,7 +5966,7 @@
      "en": "The cleaner comes on Tuesday mornings."
     }
    ],
-   "notes": "A man is un homme de ménage. Plural: des femmes de ménage.",
+   "notes": "A man is « un homme de ménage ». Plural: des femmes de ménage.",
    "accept": [
     "cleaning woman",
     "maid"
@@ -5981,7 +5989,7 @@
      "en": "Read the instructions before plugging in the appliance."
     }
    ],
-   "notes": "Masculine, unlike la mode (fashion). Plural: des modes d'emploi.",
+   "notes": "Masculine, unlike « la mode » (fashion). Plural: des modes d'emploi.",
    "accept": [
     "instruction manual",
     "user guide",
@@ -6079,7 +6087,7 @@
    "synonyms": [
     {
      "term": "liquide",
-     "note": "Payer en liquide."
+     "note": "« Payer en liquide. »"
     },
     {
      "term": "cash",
@@ -6205,7 +6213,7 @@
      "term": "hypothèque",
      "gender": "f",
      "region": "qc",
-     "note": "In France, une hypothèque is the charge on the property that secures the loan.",
+     "note": "In France, « une hypothèque » is the charge on the property that secures the loan.",
      "card": "lx-hypotheque-noun"
     }
    ],
@@ -6295,7 +6303,7 @@
      "gender": "f"
     }
    ],
-   "notes": "Also spelt « trente sous ». The plural doesn't change: deux trente-sous. The name dates from when a piastre was worth 120 sous, so a quarter of it was worth thirty.",
+   "notes": "Also spelt « trente sous ». The plural doesn't change: deux trente-sous. The name dates from when a « piastre » was worth 120 « sous », so a quarter of it was worth thirty.",
    "accept": [
     "25 cents",
     "twenty-five cents"
@@ -6318,7 +6326,7 @@
      "en": "Do you accept credit cards?"
     }
    ],
-   "notes": "In France, people usually say carte bancaire, carte bleue, or just carte, for any card they pay with. Plural: des cartes de crédit."
+   "notes": "In France, people usually say « carte bancaire », « carte bleue », or just « carte », for any card they pay with. Plural: des cartes de crédit."
   },
   {
    "id": "tp-guichet-automatique",
@@ -6565,7 +6573,7 @@
      "register": "soutenu"
     }
    ],
-   "notes": "For permission. Pouvoir says it too, but can also mean 'to be able to'. Avoir droit à + nom is to be entitled to something.",
+   "notes": "For permission. « Pouvoir » says it too, but can also mean 'to be able to'. « Avoir droit à + nom » is to be entitled to something.",
    "pos": "loc. verbale",
    "tags": [
     "can and may"
@@ -6972,7 +6980,7 @@
     }
    ],
    "pos": "verbe",
-   "notes": "The noun is une mise à jour, an update.",
+   "notes": "The noun is « une mise à jour », an update.",
    "synonyms": [
     {
      "term": "actualiser"
@@ -7211,7 +7219,7 @@
      "en": "In spring, the peach tree is covered in pink blossom."
     }
    ],
-   "notes": "Not to be confused with pécher, to sin, or pêcher, to fish."
+   "notes": "Not to be confused with « pécher », to sin, or « pêcher », to fish."
   },
   {
    "id": "tp-recyclage",
@@ -7643,7 +7651,7 @@
      "en": "The bill will be debated in the National Assembly next week."
     }
    ],
-   "notes": "Same name, two institutions. In France it is the lower house of Parliament, with 577 députés. In Québec it is the provincial legislature in Québec City, with 127 députés."
+   "notes": "Same name, two institutions. In France it is the lower house of Parliament, with 577 « députés ». In Québec it is the provincial legislature in Québec City, with 127 « députés »."
   },
   {
    "id": "tp-senat",
@@ -7692,7 +7700,7 @@
      "card": "tp-assemblee-nationale"
     }
    ],
-   "notes": "The elected house of Canada's federal Parliament in Ottawa. Its members are also called députés. In Québec, l'Assemblée nationale is the province's own parliament."
+   "notes": "The elected house of Canada's federal Parliament in Ottawa. Its members are also called « députés ». In Québec, « l'Assemblée nationale » is the province's own parliament."
   },
   {
    "id": "tp-circonscription",
@@ -7907,7 +7915,7 @@
     }
    ],
    "region": "fr",
-   "notes": "Other French elections are named the same way: la présidentielle, les municipales (local), les européennes. In Québec and Canada people speak of « élections provinciales » and « élections fédérales »."
+   "notes": "Other French elections are named the same way: « la présidentielle », « les municipales » (local), « les européennes ». In Québec and Canada people speak of « élections provinciales » and « élections fédérales »."
   },
   {
    "id": "tp-cohabitation",
@@ -8031,7 +8039,7 @@
      "term": "fédéraliste"
     }
    ],
-   "notes": "The main divide in Québec politics since the 1960s, with referendums in 1980 and 1995. Also a noun: un ou une souverainiste."
+   "notes": "The main divide in Québec politics since the 1960s, with referendums in 1980 and 1995. Also a noun: « un ou une souverainiste »."
   },
   {
    "id": "tp-mairesse",
@@ -8330,7 +8338,7 @@
      "card": "tp-chum-blonde"
     }
    ],
-   "notes": "« Un copain » or « une copine », without mon or ma, is usually just a friend.",
+   "notes": "« Un copain » or « une copine », without « mon » or « ma », is usually just a friend.",
    "tags": [
     "love and quarrels"
    ],
@@ -8357,7 +8365,7 @@
      "en": "She introduced us to her boyfriend."
     }
    ],
-   "notes": "In Québec, people say mon chum and ma blonde. Plural: des petits amis, des petites amies.",
+   "notes": "In Québec, people say « mon chum » and « ma blonde ». Plural: des petits amis, des petites amies.",
    "feminine": [
     "petite amie"
    ]
@@ -8404,7 +8412,7 @@
      "en": "My grandma is eighty."
     }
    ],
-   "notes": "Common in Québec. In France, mamie is more usual.",
+   "notes": "Common in Québec. In France, « mamie » is more usual.",
    "counterparts": [
     {
      "term": "grand-papa",
@@ -8458,7 +8466,7 @@
      "en": "I'm taking my driving test tomorrow."
     }
    ],
-   "notes": "False friend: passer un examen means taking it. To pass is « réussir un examen » or « être reçu », and to fail is « rater un examen » or « échouer à un examen ».",
+   "notes": "False friend: « passer un examen » means taking it. To pass is « réussir un examen » or « être reçu », and to fail is « rater un examen » or « échouer à un examen ».",
    "tags": [
     "work and money"
    ],
@@ -8684,7 +8692,7 @@
      "register": "familier"
     }
    ],
-   "notes": "Usually shortened to la récré.",
+   "notes": "Usually shortened to « la récré ».",
    "accept": [
     "break time",
     "playtime"
@@ -8716,7 +8724,7 @@
      "card": "qc-sac-d-ecole"
     }
    ],
-   "notes": "In Québec, un cartable is a ring binder, and a school bag is un sac d'école.",
+   "notes": "In Québec, « un cartable » is a ring binder, and a school bag is « un sac d'école ».",
    "accept": [
     "book bag"
    ]
@@ -8745,7 +8753,7 @@
      "region": "qc"
     }
    ],
-   "notes": "In schools in Québec, it's l'horaire. Plural: des emplois du temps."
+   "notes": "In schools in Québec, it's « l'horaire ». Plural: des emplois du temps."
   },
   {
    "id": "tp-ecole-primaire",
@@ -8794,7 +8802,7 @@
      "gender": "f"
     }
    ],
-   "notes": "In France, for children from three to six, and compulsory. In Québec, people say la maternelle: it's usually the year at five, and it's taught in a primary school. Plural: des écoles maternelles.",
+   "notes": "In France, for children from three to six, and compulsory. In Québec, people say « la maternelle »: it's usually the year at five, and it's taught in a primary school. Plural: des écoles maternelles.",
    "accept": [
     "kindergarten",
     "nursery"
@@ -8841,7 +8849,7 @@
     }
    ],
    "region": "fr",
-   "notes": "From « l'envers » (backwards). Some verlan is now everyday casual French (meuf, relou, chelou, ouf); older coinages such as « laisse béton » sound dated. Rare in Québec."
+   "notes": "From « l'envers » (backwards). Some verlan is now everyday casual French (« meuf », « relou », « chelou », « ouf »); older coinages such as « laisse béton » sound dated. Rare in Québec."
   },
   {
    "id": "tp-ouf",
@@ -9507,7 +9515,7 @@
    ],
    "register": "familier",
    "region": "fr",
-   "notes": "PLS is « position latérale de sécurité », the first-aid recovery position. A joke that became common slang.",
+   "notes": "« PLS » is « position latérale de sécurité », the first-aid recovery position. A joke that became common slang.",
    "tags": [
     "feelings",
     "health and sleep"
@@ -9632,7 +9640,7 @@
     {
      "term": "plein",
      "register": "familier",
-     "note": "For loads of: plein de monde."
+     "note": "For 'loads of': « plein de monde »."
     }
    ],
    "variants": [
@@ -10073,7 +10081,7 @@
    ],
    "definition": "coucou",
    "register": "familier",
-   "notes": "Read aloud as « coucou ». In an email header, Cc is read « copie carbone » or « copie conforme » (the OQLF's term): a carbon copy, as in English."
+   "notes": "Read aloud as « coucou ». In an email header, « Cc » is read « copie carbone » or « copie conforme » (the OQLF's term): a carbon copy, as in English."
   },
   {
    "id": "tp-dsl",
@@ -11240,7 +11248,7 @@
      "en": "The country is aiming for net zero by 2050."
     }
    ],
-   "notes": "In Québec, the usual word is la carboneutralité."
+   "notes": "In Québec, the usual word is « la carboneutralité »."
   },
   {
    "id": "tp-transition-energetique",
@@ -11354,7 +11362,7 @@
      "en": "The app collects too much personal data."
     }
    ],
-   "notes": "In the EU the rules are the RGPD (GDPR in English)."
+   "notes": "In the EU the rules are « le RGPD » (GDPR in English)."
   },
   {
    "id": "tp-cyberattaque",
@@ -11641,7 +11649,7 @@
      "en": "Camille Claudel was a brilliant sculptor."
     }
    ],
-   "notes": "Feminine: sculptrice (or, in older usage, une femme sculpteur).",
+   "notes": "Feminine: « sculptrice » (or, in older usage, « une femme sculpteur »).",
    "feminine": [
     "sculptrice"
    ]
@@ -11955,7 +11963,7 @@
      "en": "The children are watching a cartoon."
     }
    ],
-   "notes": "On a screen. A comic on paper is une bande dessinée. Plural: des dessins animés.",
+   "notes": "On a screen. A comic on paper is « une bande dessinée ». Plural: des dessins animés.",
    "accept": [
     "animated film",
     "animated cartoon",
@@ -11979,7 +11987,7 @@
      "en": "This castle dates from the Middle Ages."
     }
    ],
-   "notes": "Also spelt Moyen-Âge or moyen âge. « Au Moyen Âge » means in the Middle Ages."
+   "notes": "Also spelt « Moyen-Âge » or « moyen âge ». « Au Moyen Âge » means in the Middle Ages."
   }
  ],
  "topics": [

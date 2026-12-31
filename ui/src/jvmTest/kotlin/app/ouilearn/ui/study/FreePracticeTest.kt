@@ -277,6 +277,24 @@ class FreePracticeTest {
         practice.settled { it.remaining == 5 }
     }
 
+    /** A note written after another was deleted stays, on the card as in the notes. */
+    @Test
+    fun undoLeavesANoteWrittenSince() = runBlocking(Dispatchers.Main) {
+        val id = vm.state.value.entry!!.id
+        val deck = DeckRepository(db, settings, ContentRepository(NoAssets))
+        suspend fun saved(note: String?) = withTimeout(30_000) { while (deck.notesFor(listOf(id))[id] != note) delay(20) }
+        vm.saveNote("au marché")
+        saved("au marché")
+        val undo = CompletableDeferred<suspend () -> Unit>()
+        vm.saveNote("") { undo.complete(it) }
+        withTimeout(30_000) { undo.await() }
+        vm.saveNote("à la gare")
+        saved("à la gare")
+        undo.await()()
+        assertEquals("à la gare", vm.state.value.note)
+        saved("à la gare")
+    }
+
     @Test
     fun aNoteIsSaved() = runBlocking(Dispatchers.Main) {
         val id = vm.state.value.entry!!.id

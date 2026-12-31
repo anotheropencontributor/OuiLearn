@@ -12,8 +12,11 @@
 package app.ouilearn.desktop
 
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.LocalSaveableStateRegistry
 import androidx.compose.runtime.saveable.SaveableStateRegistry
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.platform.LocalDensity
@@ -620,6 +623,26 @@ class MyNotesTest {
             assertTrue(onAllNodes(hasContentDescription("Skip the tour")).fetchSemanticsNodes().isEmpty())
             click("Cancel")
             waitFor("Skip the tour")
+        }
+    }
+
+    /** What is shared next isn't behind the question about the text before it, which comes again on Today. */
+    @Test
+    fun aQuestionLeftOpenMakesWayForWhatIsSharedNext() = withApp { app ->
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            var launch by mutableStateOf<Launch?>(Launch.Keep("Bonjour à tous,\nà jeudi !"))
+            setContent { Screens(app, launch = launch, onLaunchHandled = { launch = null }) }
+            waitFor("Keep this text in My notes?")
+            launch = Launch.NotRead()
+            waitFor("This file couldn’t be opened.")
+            assertTrue(onAllNodes(hasText("Keep this text in My notes?")).fetchSemanticsNodes().isEmpty())
+            launch = Launch.LookUp("chat")
+            waitFor("cat")
+            assertTrue(onAllNodes(hasText("This file couldn’t be opened.")).fetchSemanticsNodes().isEmpty())
+            click("Back")
+            waitFor("Keep this text in My notes?")
+            click("Cancel")
+            waitUntil(timeoutMillis = 30_000) { app.container.waitingTexts.current.value.isEmpty() }
         }
     }
 

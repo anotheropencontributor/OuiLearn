@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 3,
  "jokes": [
   {
    "id": "terieur",
@@ -38,7 +38,7 @@
   {
    "id": "toto-marcher",
    "level": "A2",
-   "ask": "« Toto, conjugue le verbe marcher au présent.\n– Je… marche… Tu… marches… Il… marche…\n– Plus vite, Toto ! »",
+   "ask": "« Toto, conjugue le verbe marcher au présent.\n— Je… marche… Tu… marches… Il… marche…\n— Plus vite, Toto ! »",
    "ask_en": "\"Toto, conjugate the verb to walk in the present.\"\n\"I… walk… You… walk… He… walks…\"\n\"Faster, Toto!\"",
    "answer": "« Je cours, tu cours, il court ! »",
    "answer_en": "\"I run, you run, he runs!\"",
@@ -48,7 +48,7 @@
    "id": "electricien",
    "level": "B1",
    "ask": "Quel est le comble pour un électricien ?",
-   "ask_en": "What's the worst thing that can happen to an electrician?",
+   "ask_en": "What's the height of irony for an electrician?",
    "answer": "Ne pas être au courant.",
    "answer_en": "Not to know what's going on.",
    "why": "« Être au courant » means to know about something, and « le courant » is also the electric current. « Le comble », the height of irony, starts a whole family of jokes."
@@ -142,7 +142,7 @@
    "level": "A1",
    "ask": "« Toto, donne-moi le nom de cinq animaux d'Afrique.",
    "ask_en": "\"Toto, give me the names of five animals from Africa.\"",
-   "answer": "– Deux lions et trois éléphants ! »",
+   "answer": "— Deux lions et trois éléphants ! »",
    "answer_en": "\"Two lions and three elephants!\"",
    "why": "Well, that makes five."
   },
@@ -158,7 +158,7 @@
   {
    "id": "devoirs",
    "level": "A2",
-   "ask": "« Madame, est-ce qu'on peut être puni pour une chose qu'on n'a pas faite ?\n– Bien sûr que non, Toto ! »",
+   "ask": "« Madame, est-ce qu'on peut être puni pour une chose qu'on n'a pas faite ?\n— Bien sûr que non, Toto ! »",
    "ask_en": "\"Miss, can you be punished for something you haven't done?\"\n\"Of course not, Toto!\"",
    "answer": "« Ouf ! Je n'ai pas fait mes devoirs. »",
    "answer_en": "\"Phew! I haven't done my homework.\"",

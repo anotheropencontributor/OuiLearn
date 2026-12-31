@@ -2,6 +2,88 @@
 
 What changed in each version. The short summary F-Droid shows is in `fastlane/metadata/android/<language>/changelogs/<versionCode>.txt`.
 
+## 2.3.1 (versionCode 34)
+
+You can now use up to five routines at once, and a routine or a list of words that comes in a message is read more reliably. Building a sentence, adding a step, and **Undo** work better, and many small faults are gone. Your progress stays as it is.
+
+### Routines
+
+- You can use up to five routines at once instead of three, such as one for each class and your own. **Today** then has a line for the next step of each. If you go back to version 2.3.0, it uses three of them and keeps the others in **My routines**.
+- On a phone, **My routines** has the routines in use in one panel, and the names at the top of the routine page are one row that slides.
+- With several routines in use, their heading on **Today**, **Progress**, and the routine page is now **Active routines** instead of **Your routines**.
+- **Add a step** opens the step you choose, so you can set how much and which days before you add it with **Save**. It used to be in your routine as soon as you tapped it.
+- A routine sent again under the same name now also takes the place of one you had saved for later, so a message each week no longer fills **My routines** with copies. **Keep both** and **Undo** are there as before.
+- A routine keeps its name when an email or a chat app changes the dashes or the quotation marks in it. It used to arrive as another routine.
+- A text of your teacher's is no longer left out of a routine when a program turned the spaces of the message into no-break ones, and no longer added a second time when only its quotation marks or spaces had changed.
+- When more than three steps of your routines are left, the reminder names the first three and says how many more there are. With several routines, they come from different ones.
+- When you change level, **My routines** offers the two-week plan again, chosen for the new level. The plan from the old level used to keep it off the list.
+- If you put a routine first in **My routines**, the routine page behind it still shows the one you were looking at. It used to go to another.
+- On a tablet or an open folding phone, a step of a routine in weeks now opens where the page has room for two columns but not three. Tapping it used to show only the week.
+- On **Today**, a step's line under **Start** is no longer cut short in French when several routines ask for the step, and the routine card has as much room at its bottom as at its top. In large text, a long name on the routine page no longer touches the edges of its button.
+- In **My routines** on an open folding phone, the name of a step is no longer broken in the middle of a word.
+
+### Practice and cards
+
+- When you build a sentence from tiles, you can check it with any number of tiles in it. **Check** used to wait until the sentence had enough words. An answer in the order of pronouns that only has a hyphen missing or in the wrong place is no longer said to be wrong because of its accents.
+- In **Small words**, a word you type that is plainly wrong in the sentence now counts as a mistake, also if it isn't one of the choices, and the answer says why. « Qui » for « ce qui » used to get another try. A word that could be right still does.
+- French words in the explanations of **Small words** now stand in quotation marks too.
+- **What would you say?** shows the easiest expressions first, as the page of each situation does. The answers for an apology used to start with « en vouloir à » and have « je suis désolé » further down.
+- In **Small words**, **Which tense?**, and **Culture**, the buttons that add the page to Today or your routine now stand under the blue card instead of in it, and look like buttons.
+- An answer pasted into a lesson with a line break in it no longer closes the app when you come back to the lesson later.
+- A list of words can now be copied from the answer to an email, from several messages in WhatsApp, or from a table with | between its columns. The quote marks, the names, and the lines of the table are left out.
+- « gentil(le) » in a list of words gives the card of the adjective, and not « un gentil ».
+- If you paste a routine or a text for **Reading** where a list of words goes, it opens on its own page.
+- Opening another file for a list of words now replaces the name that the first file gave the list.
+- Text copied from several lines now comes on one line in a card's French, in the name of a list or a routine, and in the title of a text. Only the first line showed, and the others were saved with it.
+- When you have finished the words of several levels, the line on **Progress** that offers to move you up names all of them. It named only the first. The button there now lines up with the rest of the panel.
+- **Share my progress** now says what would make a picture while you have only answered your first cards. It used to show an empty one, with buttons that did nothing.
+- A word pasted with its accents apart from their letters, as some files and websites have it, is now found as you see it in the search. « À côté » used to find **avoir**.
+- French words in the notes on cards now stand in quotation marks, so you can tap them. Some words of France and Québec that mean the same are linked in both directions.
+
+### Undo and saving
+
+- **Undo** after you take a step out of a routine no longer pushes out the last step when you have filled the routine up again in the meantime.
+- **Undo** after pausing, starting, or adding a routine no longer takes back what you changed in your other routines since.
+- **Undo** after adding a step or a tile, or starting a routine, now goes away once you change the same routine or the tiles again. It used to take that change back too. The same goes for a list of words that a file replaced.
+- In a study session, **Undo** after deleting a note no longer hides the note you have written since.
+- After you restore a backup, an **Undo** from before it no longer stays on the screen. It could put your former routines back.
+- **Undo** in **Easier words** now takes effect also if you leave the page at once.
+- Deleting a card of your own always comes with **Undo**, also if you go back at once.
+- If you confirm a restore or a reset while a backup is still being written, it now follows once the backup is done. It used to be dropped without a word.
+- When your device has no room left for a reset, the app now says so. It used to say that it couldn't write a file.
+
+### Phones, tablets, and large text
+
+- On a phone or a tablet, pages no longer have a scroll bar. Practice, the exercises, routines, notes, and most panels still showed a thin one at the edge. A fade at the bottom shows that there is more below, and most pages have an arrow there too.
+- On a phone with room left under the tiles, **Today** now shows one more thing to do, such as the next lesson for your level. It leaves when you add tiles that need the room.
+- The headings on **Today**, on the first page of each exercise, and over your own texts in **Reading** no longer have more space above them than below.
+- A message at the bottom of the page, such as "Now in use", no longer comes up again on each page you open next. After several quick changes, you see only the newest one.
+- A message at the bottom of a note or of a routine you share no longer covers the letters or the button, and has the same space on every side of its text.
+- A phone that stands half open no longer closes the app when you turn it from a book to a stand while an exercise asks for a typed answer.
+- Opening or folding a phone, or turning a tablet, now keeps the cursor in the last fields of a new card and in an answer typed in **Which tense?**. It also keeps the month shown in the calendar on **Progress**, what you had opened under an answer, and the step or week of a routine that is open. A step you had just taken out could come back.
+- With very large text on a small phone, or in a low window, more pages scroll as a whole, so their text is no longer squeezed between the title and the buttons. Several titles and tiles no longer break a word in the middle, and a long title keeps a margin at the end.
+- In setup, the message that your device has no French voice no longer covers the button.
+- A double tap in setup no longer passes over a page. Two quick taps on an answer to the first card used to skip the page that asks how much you want to do each day.
+- When you open the app in the morning, the cards on **Today** are those of the new day at once. They could stay at yesterday's numbers for up to a minute.
+- If you share a text with OuiLearn and leave its question unanswered, the next thing you share is no longer behind it. The question comes again on **Today**.
+- A report or a suggestion takes up to 5,000 characters. A whole book pasted there could close the app.
+- In the study calendar, a screen reader says only the date of a day to come, and **Higher contrast** makes these days easier to see.
+
+### Computers
+
+- On a computer, Ctrl F, Ctrl comma, and F1 now work while a window is open over the page, as Ctrl K does. The list of shortcuts closes when one of them opens a page.
+- On Windows, a backup, an Anki file, or another file that you save under a name without an ending now gets the right one, such as `.ouilearn`.
+- On Windows, Ctrl and − makes the text smaller on a French keyboard too. It did nothing there, except on the number pad.
+- On Windows, a backup saved over an older one now leaves the older one as it was if the disk is full, also in some network folders and on drives that stand for a folder.
+- On some Linux desktops, the first answer to type after OuiLearn opens no longer needs a click to take the keys. The same goes for a backup's password once you had picked the file.
+- On a computer, a screen reader no longer gets an error at the words you have already put in a sentence.
+- On a computer, Ctrl + makes the text larger on a Swiss keyboard too, and Ctrl Z takes back the last rating while you type your answers.
+
+### Content and guides
+
+- Fixed some inaccuracies in the cards, lessons, trainers, and reading texts, and some uneven wording in the app.
+- The [guide for teachers](docs/TEACHERS.md) says how students can show what they did each week, what to send when a plan changes, and how to turn the vocabulary of a unit into a list of words.
+
 ## 2.3.0 (versionCode 33)
 
 This version adds more than 400 cards and brings new cards in an order put together for each level. Two new trainers practise small words such as « en », « y », and « du », and which tense a story needs, and **Reading** has short pieces about life in France and Québec. **Practice** now comes first in **Learn**. Your progress stays as it is. On **Progress**, the words you know can go up, because small words count as known if you're past A1, and a level's total can go down a little.

@@ -72,6 +72,7 @@ import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.deck.AlternativeCards
@@ -891,7 +892,7 @@ private fun WordMeaning(
             )
             val canQuickAdd = (ui.status == WordStatus.New || ((ui.status == WordStatus.NotInDeck || ui.status == WordStatus.Grammar) && ui.gloss.isNotBlank())) && !ui.added
             if (canQuickAdd) {
-                Button(onClick = onLearn, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(Res.string.word_add)) }
+                Button(onClick = onLearn, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(Res.string.word_add), textAlign = TextAlign.Center) }
             }
             // A small word has a page with the lessons and the rules about it, which leads to its card.
             val small = ui.card != null || ui.status == WordStatus.Grammar

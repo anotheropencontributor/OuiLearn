@@ -296,7 +296,7 @@ private fun SingleTenses(level: Level, layout: TrainerLayout, asked: Boolean, on
     val shown = if (all) order else order.take(if (wide) TENSES_WIDE else TENSES_NARROW)
     val more = if (all) stringResource(Res.string.conj_fewer_tenses) else stringResource(Res.string.conj_all_tenses, order.size)
     // In two columns the odd place at the end of the grid holds it instead.
-    TrainerHeading(stringResource(Res.string.conj_one_tense), more.takeUnless { columns }, top = if (columns) 0.dp else Spacing.m, onLink = onAll)
+    TrainerHeading(stringResource(Res.string.conj_one_tense), more.takeUnless { columns }, onLink = onAll)
     ExampleTileGrid(
         shown.map { tense ->
             val example = TenseExample.of(tense)

@@ -52,8 +52,8 @@ import app.ouilearn.ui.res.word_copy_french
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 
-// A finger keeps its ways: actions on a row's page, a tap on a word for its meaning, and the thin scroll
-// cue in place of a scrollbar. Text can't be selected. A mouse or a keyboard brings the menus.
+// A finger keeps its ways: actions on a row's page, a tap on a word for its meaning, and a fade with an
+// arrow in place of a scrollbar. Text can't be selected. A mouse or a keyboard brings the menus.
 
 @Composable
 actual fun RightClickMenu(actions: () -> List<MenuAction>, ofPage: Boolean, byHolding: Boolean, content: @Composable () -> Unit) {

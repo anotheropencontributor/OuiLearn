@@ -183,8 +183,8 @@ private val LocalEndHeight = compositionLocalOf { 0.dp }
 @Composable
 private fun rowsThatFit(row: Dp, others: Dp): Int = ((LocalEndHeight.current - others) / row).toInt().coerceAtLeast(REVIEW_SHOWN)
 
-/** The part of an [EndPage] its foot may take and still stay on screen. */
-private const val MOST_FOOT = 0.5f
+/** The part of a page such as an [EndPage] that its foot may take and still stay on screen. */
+internal const val MOST_FOOT = 0.5f
 
 /** From this width a low [EndPage] has its foot at the side, which gets the [NEXT_BESIDE] part. */
 private val BESIDE = 520.dp

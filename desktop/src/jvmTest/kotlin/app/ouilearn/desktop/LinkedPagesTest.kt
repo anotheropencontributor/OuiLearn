@@ -313,7 +313,7 @@ class LinkedPagesTest {
             assertFalse(shows(GRADE))
             click("Back")
             waitFor(GRADE)
-            waitFor("Correct")
+            waitFor("Right")
             waitForIdle()
             assertEquals(before, place(), 1f)
             click(GRADE)

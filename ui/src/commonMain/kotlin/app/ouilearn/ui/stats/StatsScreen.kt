@@ -268,7 +268,8 @@ fun StatsScreen(
     val lessonShares: @Composable () -> Unit = {
         SharesPanel(stringResource(Res.string.stats_lessons), lessons.orEmpty(), onOpen = { onOpenStep(RoutineStep(RoutineKind.Lessons)) }, Modifier.entrance(rememberEntrance(3)))
     }
-    val calendar: @Composable (Overview) -> Unit = { o -> CalendarCard(o.calendar, o.goalDays, Modifier.entrance(rememberEntrance(3))) }
+    val place = rememberCalendarPlace()
+    val calendar: @Composable (Overview) -> Unit = { o -> CalendarCard(o.calendar, o.goalDays, place, Modifier.entrance(rememberEntrance(3))) }
     val lastDays: @Composable (Overview) -> Unit = { o -> LastDaysCard(o, Modifier.entrance(rememberEntrance(4))) }
 
     ProgressFrame(
@@ -356,7 +357,6 @@ internal fun ProgressFrame(
             ScrollCueBox(
                 state = scroll,
                 fadeColor = MaterialTheme.colorScheme.background,
-                showScrollbar = !tab,
                 bottomInset = if (tab) LocalTabBarClearance.current else 0.dp,
                 modifier = Modifier.padding(padding).fillMaxSize(),
             ) {

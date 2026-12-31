@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 3,
  "license": "CC BY-SA 4.0",
  "points": {
   "passe-recent": [
@@ -1414,7 +1414,7 @@
   },
   "why:s_seems": {
    "en": "« Il semble que » reports an appearance and usually takes the subjonctif. « Il me semble que » is an opinion and takes the indicatif.",
-   "fr": "« Il semble que » parle d’une apparence et demande souvent le subjonctif. « Il me semble que » donne un avis et demande l’indicatif."
+   "fr": "« Il semble que » parle d’une apparence et demande le plus souvent le subjonctif. « Il me semble que » donne un avis et demande l’indicatif."
   },
   "why:s_suppose": {
    "en": "You’re supposing it, to see what follows, or limiting what you say. That takes the subjonctif.",

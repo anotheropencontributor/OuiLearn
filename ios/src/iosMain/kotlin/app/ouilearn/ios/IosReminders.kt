@@ -24,8 +24,7 @@ import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.reminder_due
 import app.ouilearn.ui.res.reminder_goal
 import app.ouilearn.ui.res.reminder_title
-import app.ouilearn.ui.res.routine_reminder_left
-import app.ouilearn.ui.routine.reminderItem
+import app.ouilearn.ui.routine.reminderText
 import kotlin.coroutines.resume
 import kotlin.time.Clock
 import kotlinx.coroutines.CancellationException
@@ -114,10 +113,7 @@ class IosReminders(private val container: IosContainer) {
     }
 
     private suspend fun words(says: Says): String = when (says) {
-        is Says.RoutineLeft -> {
-            val items = says.items.map { container.reminderItem(it, french = IosLanguage.shown.startsWith("fr")) }
-            getString(Res.string.routine_reminder_left, items.joinToString(", "))
-        }
+        is Says.RoutineLeft -> container.reminderText(says.items, french = IosLanguage.shown.startsWith("fr"))
         is Says.Due -> getPluralString(Res.plurals.reminder_due, says.cards, says.cards)
         is Says.Goal -> getPluralString(Res.plurals.reminder_goal, says.left, says.left)
     }

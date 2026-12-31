@@ -1,6 +1,6 @@
 OuiLearn teaches French to English speakers, from beginner to advanced (CEFR levels A1–C2). Use it on its own, or alongside a class.
 
-Each word you learn becomes a flashcard. It comes back just before you’d forget it, and the wait grows each time you remember it (spaced repetition, using the same FSRS algorithm as Anki). Each day you see how many cards are ready, about how long they take, and one lesson, text, or exercise to do next. After a week or more away, you start again with a day’s worth of cards, not the whole pile.
+Each word you learn becomes a flashcard. It comes back just before you’d forget it, and the wait grows each time you remember it (spaced repetition, using the same FSRS algorithm as Anki). Each day you see how many cards are ready, about how long they take, and one lesson, text, or exercise to do next. After a week or more away, you start again with a day’s worth of cards.
 
 Setup asks how much French you know and teaches you a first word. If you aren’t sure of your level, a quick check of up to 18 words suggests one. You can then go through the easier words in a list and mark the ones you know, so you only study the rest.
 
@@ -9,10 +9,10 @@ Words and expressions
 • 1,400+ expressions, such as “tomber dans les pommes” (to faint, literally “to fall in the apples”). They are sorted into families such as food, animals, and feelings, and you can read or practise one family at a time
 • Sentence patterns such as “il vaut mieux” (it’s better to), and linking words such as “pourtant” (and yet)
 • The French of France or of Québec, as you choose. Your region’s words come first, and words from the other region are marked
-• 28 topics, from shopping and health to slang and texting. Put one in focus before a trip or a new job, and its words come first
+• 28 topics, including shopping, health, slang, and texting. Before a trip or a new job, put one in focus and its words come first
 
 Lessons and reading
-• 150+ lessons. Most start from something you’ll want to say: order at a café, tell a story, disagree politely. Others explain grammar or expressions. Each has examples, a conversation, and exercises, and every answer is explained
+• 150+ lessons. Most teach you to say something, such as how to order at a café or disagree politely. Others explain grammar or expressions. Each has examples, a conversation, and exercises, and every answer is explained
 • 150+ texts with questions. Early ones are everyday notes and stories retold in simple French. From level B2, most are originals, by authors such as Molière, Voltaire, Hugo, George Sand, Colette, and Proust, and Québec writers such as Émile Nelligan. There is some philosophy and law too. Long stories open where you stopped
 • Short pieces about life in France and Québec, and jokes with what makes them funny
 • Any text can be read aloud, whole or one paragraph at a time, at a speed you choose. Click the bar to go back to a sentence
@@ -25,7 +25,7 @@ For your class, or your own plan
 • Paste the word list your teacher gave you, or open it as a text or CSV file, and turn it into cards. You see every card before it is added
 • Add texts of your own, such as song lyrics or a message, to look up their words and hear them read aloud. You can send a text to someone else who uses OuiLearn
 • Write notes beside a lesson, a text, or a word. They save as you type
-• Make a routine: a tense on Monday, a text on Thursday, a day off on Sunday. It can change from week to week, for instance to follow a course. You can use up to three at once, and send one to someone as a message
+• Make a routine: a tense on Monday, a text on Thursday, a day off on Sunday. It can change from week to week, for instance to follow a course. You can use up to five at once, and send one to someone as a message
 • If you are new, a ready-made plan for two weeks adds a lesson, a text, or some practice to the flashcards on most days
 
 Studying

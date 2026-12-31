@@ -82,6 +82,81 @@ class RoutinesInUseTest {
     private fun tracker() = RoutineTracker(db, settings, progress.activity, progress.lessons, scope, clock = ::now)
     private suspend fun names() = settings.current().routinesInUse.map { it.name }
 
+    /** The way back stays on the screen while other pages open, where the routines that go on can be changed. */
+    @Test
+    fun takingAPauseBackLeavesWhatWasDoneToTheOthersSince() = runBlocking {
+        val food = Routine(name = "Food", items = listOf(RoutineItem(RoutineKind.Topic, 10, of = "food")))
+        routines.useBeside(food)
+        routines.useBeside(history)
+        val start = settings.current()
+        suspend fun change(name: String, to: (Routine) -> Routine) = routines.change(settings.current().routinesInUse.first { it.name == name }.beside, to)
+        val fewer = { r: Routine -> r.withDays(r.items.first().step, setOf(1, 3)) }
+
+        var back = routines.wayBack(routines.pause(1)!!)
+        change("Mine", fewer)
+        change("Québec") { it.copy(name = "Histoire") }
+        back()
+        assertEquals(listOf("Mine", "Food", "Histoire"), names())
+        assertEquals(setOf(1, 3), settings.current().routinesInUse[0].let { it.daysOf(it.items.first()) })
+        assertEquals(emptyList<Routine>(), settings.current().savedRoutines)
+
+        // The first one gives its place to the next when it is paused.
+        settings.update { it.copy(routine = start.routine, besideRoutines = start.besideRoutines) }
+        back = routines.wayBack(routines.pause(0)!!)
+        change("Food", fewer)
+        back()
+        assertEquals(listOf("Mine", "Food", "Québec"), names())
+        assertEquals(setOf(1, 3), settings.current().routinesInUse[1].let { it.daysOf(it.items.first()) })
+
+        // One that has moved meanwhile goes back to its place.
+        settings.update { it.copy(routine = start.routine, besideRoutines = start.besideRoutines) }
+        back = routines.wayBack(routines.pause(1)!!)
+        routines.putFirst(1)
+        back()
+        assertEquals(start.routinesInUse, settings.current().routinesInUse)
+    }
+
+    /** Undo would take a later change to the same routine with it. One to another routine stays, so it does no harm. */
+    @Test
+    fun aWayBackNoLongerFitsOnceItsOwnRoutineIsChanged() = runBlocking {
+        val fewer = { r: Routine -> r.withDays(r.items.first().step, setOf(1, 3)) }
+        routines.useBeside(history)
+        val step = Routine(items = listOf(RoutineItem(RoutineKind.Topic, 10, of = "food")))
+        var back = routines.wayBack(routines.add(step))
+        routines.putFirst(1)
+        routines.change(null, fewer)
+        assertEquals("another one changed, and was put first", true, back.fits.first())
+        routines.change(1, fewer)
+        assertEquals(false, back.fits.first())
+
+        back = routines.wayBack(routines.pause(1)!!)
+        routines.change(null) { it.copy(name = "Histoire") }
+        assertEquals("a pause leaves the others as they are", true, back.fits.first())
+        back()
+        assertEquals(listOf("Histoire", "Mine"), names())
+    }
+
+    /** Putting one first swaps the numbers of two, also of two without a name, and what was changed in them goes along. */
+    @Test
+    fun takingAPauseBackKnowsTheOthersOnceOneWasPutFirst() = runBlocking {
+        for (name in listOf("Mine", null)) {
+            val one = mine.copy(name = name)
+            val other = Routine(name = if (name == null) null else "Food", items = listOf(RoutineItem(RoutineKind.Topic, 10, of = "food")))
+            for (changesFirst in listOf(true, false)) {
+                settings.update { it.copy(routine = one, besideRoutines = emptyList(), savedRoutines = emptyList()) }
+                routines.useBeside(other)
+                routines.useBeside(history)
+                val back = routines.wayBack(routines.pause(2)!!)
+                routines.change(if (changesFirst) null else 1) { r -> r.withDays(r.items.first().step, setOf(1, 3)) }
+                routines.putFirst(1)
+                back()
+                val now = settings.current().routinesInUse
+                assertEquals(listOf(RoutineKind.LeOuLa, RoutineKind.Topic, RoutineKind.Readings), now.map { it.items.single().kind })
+                assertEquals(listOf(changesFirst, !changesFirst, false), now.map { r -> r.daysOf(r.items.single()) == setOf(1, 3) })
+            }
+        }
+    }
+
     @Test
     fun oneIsAddedPausedAndPutBack() = runBlocking {
         val alone = settings.current()
@@ -89,7 +164,9 @@ class RoutinesInUseTest {
         val before = routines.useBeside(history)!!
         assertEquals(listOf("Mine", "French 102", "Québec"), names())
         assertEquals(mine.goals, settings.current().routine.goals)
-        assertNull("Three are the most", routines.useBeside(Routine(name = "Fourth")))
+        val more = listOf("Fourth", "Fifth").map { routines.useBeside(Routine(name = it))!! }
+        assertNull("Five are the most", routines.useBeside(Routine(name = "Sixth")))
+        more.asReversed().forEach { routines.undo(it) }
 
         routines.undo(before)
         assertEquals(listOf("Mine", "French 102"), names())
@@ -152,8 +229,8 @@ class RoutinesInUseTest {
         assertNotNull(routines.pause(0))
         assertEquals((many.map { it.name } + "Mine").toSet(), settings.current().let { s -> (s.savedRoutines + s.routinesInUse).mapTo(HashSet()) { it.name } })
         // A damaged backup with too many in use keeps the rest among the saved ones.
-        val clean = Settings(besideRoutines = many.take(4).mapIndexed { i, it -> it.copy(beside = i + 1) }).sanitized()
-        assertEquals(listOf("R1", "R2") to listOf("R3", "R4"), clean.besideRoutines.map { it.name } to clean.savedRoutines.map { it.name })
+        val clean = Settings(besideRoutines = many.take(6).mapIndexed { i, it -> it.copy(beside = i + 1) }).sanitized()
+        assertEquals(listOf("R1", "R2", "R3", "R4") to listOf("R5", "R6"), clean.besideRoutines.map { it.name } to clean.savedRoutines.map { it.name })
     }
 
     @Test

@@ -24,7 +24,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.deck.Level
@@ -139,9 +138,9 @@ internal fun PhraseStart(vm: PhraseViewModel, kind: PhraseKind, padding: Padding
     val today = studyToday()
     val phrases = remember(items, level, today) { items?.let { phrasesOfTheDay(it, level, today) } ?: List(MOST_PHRASES) { null } }
     val every = choices.exercises.size == PhraseChoices.exercisesFor(kind).size
-    val questions: @Composable (Dp) -> Unit = { top ->
+    val questions: @Composable () -> Unit = {
         if (askable.isNotEmpty()) {
-            TrainerHeading(stringResource(Res.string.phrase_one_kind), top = top)
+            TrainerHeading(stringResource(Res.string.phrase_one_kind))
             TrainerChoices(
                 askable.map { exercise ->
                     val (name, help) = exerciseLabel(exercise)
@@ -183,7 +182,7 @@ internal fun PhraseStart(vm: PhraseViewModel, kind: PhraseKind, padding: Padding
                     repeat(2) { column ->
                         Column(Modifier.weight(1f).readWhole()) {
                             phrases.filterIndexed { i, _ -> i % 2 == column }.forEachIndexed { i, item ->
-                                PhraseOfTheDay(item, kind, another = column + i > 0, settings, onOpen, top = if (i == 0) 0.dp else Spacing.m)
+                                PhraseOfTheDay(item, kind, another = column + i > 0, settings, onOpen)
                             }
                         }
                     }
@@ -191,12 +190,12 @@ internal fun PhraseStart(vm: PhraseViewModel, kind: PhraseKind, padding: Padding
                 return@TrainerPage
             }
             val columns = layout == TrainerLayout.Two
-            questions(if (columns) 0.dp else Spacing.m)
+            questions()
             // The questions are shorter than the card with two phrases under it, so the third evens the columns out.
             if (columns) phrases.drop(2).take(1).forEach { PhraseOfTheDay(it, kind, another = true, settings, onOpen) }
         },
         worth = { layout ->
-            if (layout == TrainerLayout.Large) questions(Spacing.m)
+            if (layout == TrainerLayout.Large) questions()
             else phrases.take(if (layout == TrainerLayout.Two) 2 else 1).forEachIndexed { i, item -> PhraseOfTheDay(item, kind, another = i > 0, settings, onOpen) }
         },
     )
@@ -237,18 +236,18 @@ private val PHRASE_HEIGHT = 150.dp
 
 /** One of the day's phrases under its heading, with the way to its card, or its place until it is read. */
 @Composable
-private fun PhraseOfTheDay(item: PhraseItem?, kind: PhraseKind, another: Boolean, settings: Settings, onOpen: (PhraseItem) -> Unit, top: Dp = Spacing.m) {
+private fun PhraseOfTheDay(item: PhraseItem?, kind: PhraseKind, another: Boolean, settings: Settings, onOpen: (PhraseItem) -> Unit) {
     val heading = when (kind) {
         PhraseKind.Expressions -> if (another) Res.string.phrase_day_another_expression else Res.string.phrase_day_expression
         PhraseKind.Constructions -> if (another) Res.string.phrase_day_another_construction else Res.string.phrase_day_construction
         PhraseKind.LinkingWords -> if (another) Res.string.phrase_day_another_linking else Res.string.phrase_day_linking
     }
     if (item == null) {
-        TrainerHeading(stringResource(heading), stringResource(Res.string.phrase_day_open), top, waiting = true)
+        TrainerHeading(stringResource(heading), stringResource(Res.string.phrase_day_open), waiting = true)
         NotePanelToCome(PHRASE_HEIGHT)
         return
     }
-    TrainerHeading(stringResource(heading), stringResource(Res.string.phrase_day_open), top) { onOpen(item) }
+    TrainerHeading(stringResource(heading), stringResource(Res.string.phrase_day_open)) { onOpen(item) }
     PhrasePanel(item, settings)
 }
 

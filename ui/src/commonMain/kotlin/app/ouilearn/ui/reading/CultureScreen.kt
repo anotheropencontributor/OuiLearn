@@ -83,19 +83,20 @@ fun CultureScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
             LazyScrollCueBox(state, MaterialTheme.colorScheme.background, Modifier.fillMaxSize()) {
                 LazyColumn(Modifier.fillMaxSize(), state, padding, verticalArrangement = Arrangement.spacedBy(GAP)) {
                     item(key = "top") {
-                        if (columns > 1 && next != null) {
-                            Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(GAP)) {
-                                FirstCulture(next, Modifier.weight(1f).fillMaxHeight()) { onOpen(next.id) }
-                                JokePanel(jokes, Modifier.weight(1f).fillMaxHeight())
-                            }
-                        } else {
-                            Column(verticalArrangement = Arrangement.spacedBy(GAP)) {
+                        Column(verticalArrangement = Arrangement.spacedBy(GAP)) {
+                            if (columns > 1 && next != null) {
+                                Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(GAP)) {
+                                    FirstCulture(next, Modifier.weight(1f).fillMaxHeight()) { onOpen(next.id) }
+                                    JokePanel(jokes, Modifier.weight(1f).fillMaxHeight())
+                                }
+                                AddToDay(TodayTile.Culture, RoutineKind.Culture)
+                            } else {
                                 if (next != null) FirstCulture(next, Modifier.fillMaxWidth()) { onOpen(next.id) }
+                                AddToDay(TodayTile.Culture, RoutineKind.Culture)
                                 JokePanel(jokes, Modifier.fillMaxWidth())
                             }
                         }
                     }
-                    if (next == null) item(key = "add") { AddToDay(TodayTile.Culture, RoutineKind.Culture) }
                     for (group in CultureGroup.entries) {
                         item(key = group.name) { GroupHeading(stringResource(if (group == CultureGroup.Life) Res.string.culture_life else Res.string.culture_classics), Modifier.padding(top = Spacing.s)) }
                         items(texts.filter { it.culture == group }.chunked(columns), key = { it.first().id }) { row ->

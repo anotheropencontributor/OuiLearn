@@ -110,6 +110,15 @@ class LevelFinishedTest {
         waitUntil(timeoutMillis = 30_000) { !shows(title) }
     }
 
+    /** Progress named only the learner's own level, and offered to move up past the next one. */
+    @Test
+    fun progressNamesEveryFinishedLevelBelowTheNextOne() = window(412, 915, { it.copy(startLevel = Level.A1) }) { app, _ ->
+        click("Progress")
+        app.finish(Level.A1)
+        waitFor("You’ve finished most of the A1 and A2 words")
+        assertEquals(true, shows(up))
+    }
+
     /** The level is finished during a session, which then changes its direction and goes on with free practice. */
     @Test
     fun itWaitsWhileASessionChangesItsDirection() = window(412, 915, { it.copy(newPerDay = 5) }, finished = null) { app, _ ->

@@ -77,6 +77,7 @@ enum class SettingsMessage {
 
     /** The device had no room for the restore, and nothing was changed. */
     RestoreNotSaved,
+    ResetFailed,
     AutoBackupFailed,
 
     /** There was no progress to save, and the folder's earlier backups were left as they are. */
@@ -220,14 +221,14 @@ class SettingsViewModel(
         AutoBackupResult.Failed -> SettingsMessage.AutoBackupFailed
     }
 
-    fun resetEverything() = runBusy {
+    fun resetEverything() = replacing {
         try {
             resetAll()
             _resetDone.value = true
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {
-            _message.value = SettingsMessage.BackupFailed
+            _message.value = SettingsMessage.ResetFailed
         }
     }
 
@@ -339,8 +340,9 @@ class SettingsViewModel(
 
     private fun restoreFrom(source: RestoreSource, withoutCopy: Boolean = false) {
         _prompt.value = null
-        val password = (source as? RestoreSource.File)?.password
-        val started = runBusy {
+        // Its own copy, so that a second press can't wipe the one in use.
+        val password = (source as? RestoreSource.File)?.password?.let { given -> given.copyOf().also { given.fill(' ') } }
+        val started = replacing {
             // The restore wipes the password it is given, and it is needed again if the learner goes on without a copy.
             val again = password?.copyOf()
             _message.value = try {
@@ -412,6 +414,29 @@ class SettingsViewModel(
             } finally {
                 _busy.value = false
             }
+        }
+        return true
+    }
+
+    /** A restore or a reset is running, or waits for a backup to be written. */
+    private var replacing = false
+
+    /**
+     * Runs a restore or a reset, which the learner has confirmed: one confirmed while a backup is being
+     * written is done once that ends. Returns false if another one is already going.
+     */
+    private fun replacing(block: suspend () -> Unit): Boolean {
+        if (replacing) return false
+        replacing = true
+        val once: suspend () -> Unit = {
+            try {
+                block()
+            } finally {
+                replacing = false
+            }
+        }
+        if (!runBusy(once)) viewModelScope.launch {
+            do _busy.first { !it } while (!runBusy(once))
         }
         return true
     }

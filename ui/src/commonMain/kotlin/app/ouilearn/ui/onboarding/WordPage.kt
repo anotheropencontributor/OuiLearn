@@ -65,6 +65,7 @@ import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.Unfold
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.isPlainPress
+import app.ouilearn.ui.components.pageFoot
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberHaptics
@@ -80,6 +81,7 @@ import app.ouilearn.ui.res.today_loading_line
 import app.ouilearn.ui.res.today_loading_title
 import app.ouilearn.ui.study.RatingBar
 import app.ouilearn.ui.study.StudyUiState
+import app.ouilearn.ui.study.rememberSettled
 import app.ouilearn.ui.theme.LocalAnimationSpeed
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.Spacing
@@ -150,15 +152,16 @@ private fun WordCard(first: FirstWord, saving: Boolean, keys: Boolean, onSpeak: 
                     }
                 }
             }
-            Column(Modifier.fillMaxWidth().padding(start = SETUP_EDGE, end = SETUP_EDGE, top = Spacing.m, bottom = Spacing.l)) {
+            Column(Modifier.pageFoot().fillMaxWidth().padding(start = SETUP_EDGE, end = SETUP_EDGE, top = Spacing.m, bottom = Spacing.l)) {
                 if (revealed) {
                     SetupTip(stringResource(Res.string.setup_tip_back_title), stringResource(Res.string.setup_tip_back), pointsDown = false)
                     Spacer(Modifier.height(Spacing.l))
                     RatingBar(StudyUiState(loading = false, settings = settings, card = card, entry = entry, revealed = true, intervals = intervals), { answer(it) })
                 } else {
+                    val settled = rememberSettled()
                     SetupTip(stringResource(Res.string.setup_tip_front_title), stringResource(Res.string.setup_tip_front), pointsDown = true)
                     Spacer(Modifier.height(Spacing.xs))
-                    Button(onClick = { revealed = true }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
+                    Button(onClick = { if (settled()) revealed = true }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
                         Text(stringResource(Res.string.study_show_answer), textAlign = TextAlign.Center, modifier = Modifier.weight(1f, fill = false))
                         KeyHint(stringResource(Res.string.key_space), Modifier.padding(start = Spacing.m))
                     }

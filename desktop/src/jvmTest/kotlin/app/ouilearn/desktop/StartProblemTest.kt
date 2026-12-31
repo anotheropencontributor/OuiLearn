@@ -211,7 +211,7 @@ class StartProblemTest {
         onNodeWithContentDescription("Reviews, 12,345, Last one: 1 Jan 2025, 140 missing").assertExists()
         onNodeWithText("Nothing seems to be missing.").assertDoesNotExist()
         onNodeWithText("Your own cards").assertDoesNotExist()
-        for (answer in listOf("The new file needs about 53 MB of free space.", "Less could be read this time.", "The new file couldn’t be written.")) {
+        for (answer in listOf("The new file needs about 53\u00a0MB of free space.", "Less could be read this time.", "The new file couldn’t be written.")) {
             onNodeWithText("Continue with this progress").performClick()
             waitFor(answer)
         }

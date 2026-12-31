@@ -50,6 +50,7 @@ import app.ouilearn.data.Settings
 import app.ouilearn.data.StudyDay
 import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.Launch
+import app.ouilearn.ui.routine.REMINDER_STEPS
 import app.ouilearn.ui.routine.nameOf
 import app.ouilearn.ui.now
 import app.ouilearn.widget.TodayWidget
@@ -277,8 +278,10 @@ object Reminders {
         val context = AppLanguage.now(appContext)
         val text = when (says) {
             is Says.RoutineLeft -> {
-                val items = says.items.map { item(context, it, data) }
-                context.getString(R.string.routine_reminder_left, items.joinToString(", "))
+                val items = says.items.take(REMINDER_STEPS).map { item(context, it, data) }
+                val more = says.items.size - items.size
+                if (more == 0) context.getString(R.string.routine_reminder_left, items.joinToString(", "))
+                else context.resources.getQuantityString(R.plurals.routine_reminder_more, more, *items.toTypedArray(), more)
             }
             is Says.Due -> context.resources.getQuantityString(R.plurals.reminder_due, says.cards, says.cards)
             is Says.Goal -> context.resources.getQuantityString(R.plurals.reminder_goal, says.left, says.left)
@@ -294,7 +297,7 @@ object Reminders {
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(context.getString(R.string.reminder_title))
             .setContentText(text)
-            // The names of lessons and texts don't fit on one line. Opened out, the notification shows them all.
+            // The names of lessons and texts don't fit on one line. Opened out, the notification shows all of the text.
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))
             .setContentIntent(intent)
             .setAutoCancel(true)

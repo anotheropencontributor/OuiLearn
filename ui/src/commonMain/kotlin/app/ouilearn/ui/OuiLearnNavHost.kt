@@ -90,7 +90,10 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.dialog
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import app.ouilearn.core.notes.NoteLimits
 import app.ouilearn.data.RailSide
+import app.ouilearn.data.SharedKind
+import app.ouilearn.data.WaitingText
 import app.ouilearn.ui.components.AppShortcuts
 import app.ouilearn.ui.components.ArrowKeysPage
 import app.ouilearn.ui.components.FocusComesBack
@@ -357,11 +360,14 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
 
     // By a shortcut, which on the desktop comes through the window's menu, or by the menu itself.
     fun askForTab(index: Int) {
+        // The list would cover the page that one of its own shortcuts has just opened.
+        shortcutsOpen = false
         // The tour's card stands over the pages, and goes along to the one asked for.
         if (touring) tourPage.intValue = tourPageAbout(index, tourPage.intValue)
         goToTab(tabs[index])
     }
     fun openSearch() = onceSlidIn {
+        shortcutsOpen = false
         // Over whatever is open, so that going back returns there.
         if (nav.currentDestination?.hasRoute<SearchRoute>() == true) searchTicks++ else nav.navigate(SearchRoute)
     }
@@ -638,7 +644,17 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         }
     }
 
+    /** What was asked about a text shared before stands over every page, so it would cover what comes now. It is asked again on Today. */
+    fun setAside() {
+        openNotes.notRead = null
+        val asked = openNotes.shared ?: return
+        openNotes.shared = null
+        if (asked.length <= NoteLimits.TEXT) container.waitingTexts.add(WaitingText(SharedKind.Note, asked))
+    }
+
     fun follow(request: Launch) = onceSlidIn {
+        shortcutsOpen = request == Launch.Shortcuts
+        if (request != Launch.Today && request != Launch.Keep(openNotes.shared.orEmpty())) setAside()
         when (request) {
             Launch.Today -> cameForToday = true
             is Launch.LookUp -> nav.navigate(LookUpRoute(request.text)) {
@@ -652,7 +668,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             Launch.Find -> openSearch()
             is Launch.Page -> if (request.index in tabs.indices) askForTab(request.index)
             Launch.About -> nav.navigate(AboutRoute) { launchSingleTop = true }
-            Launch.Shortcuts -> shortcutsOpen = true
+            Launch.Shortcuts -> {}
             is Launch.Received -> nav.navigate(receivedRoute(request.message, openNotes)) {
                 if (nav.currentDestination?.hasRoute<RoutineGetRoute>() == true) popUpTo<RoutineGetRoute> { inclusive = true }
             }

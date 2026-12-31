@@ -13,9 +13,11 @@ package app.ouilearn.ui
 
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
+import app.ouilearn.ui.components.onOneLine
 import app.ouilearn.ui.components.within
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertSame
 
 /** What is left out of a text that is too long for its field. */
 class WithinTest {
@@ -51,5 +53,13 @@ class WithinTest {
         val pasted = TextFieldValue("Le " + "é".repeat(5_000) + "chien", TextRange(5_003)).within("Le chien")
         assertEquals("Le " + "é".repeat(992) + "chien", pasted.text)
         assertEquals(TextRange(995), pasted.selection)
+    }
+
+    @Test
+    fun `lines pasted in a field of one line come on one line`() {
+        val pasted = TextFieldValue("la clé\nkey\n", TextRange(7))
+        assertEquals(TextFieldValue("la clé key ", TextRange(7)), pasted.onOneLine())
+        val typed = TextFieldValue("la clé", TextRange(2))
+        assertSame(typed, typed.onOneLine())
     }
 }

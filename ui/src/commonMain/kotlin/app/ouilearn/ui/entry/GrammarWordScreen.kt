@@ -40,6 +40,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -280,14 +281,14 @@ fun GrammarWordScreen(
                 if (card == null) {
                     Text(stringResource(Res.string.word_grammar), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                     Button(onClick = { vm.learn() }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                        Text(stringResource(Res.string.word_add))
+                        Text(stringResource(Res.string.word_add), textAlign = TextAlign.Center)
                     }
                 } else {
                     androidx.compose.material3.OutlinedButton(
                         onClick = { onOpenEntry(card) },
                         shapes = pressShapes(),
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                    ) { Text(stringResource(Res.string.grammar_word_open_card)) }
+                    ) { Text(stringResource(Res.string.grammar_word_open_card), textAlign = TextAlign.Center) }
                 }
                 if (state.taught.isNotEmpty() || state.practice.hasTrainer || state.mistakes.isNotEmpty() || state.places?.meetings?.sources?.isNotEmpty() == true) HorizontalDivider()
                 RelatedLinks(

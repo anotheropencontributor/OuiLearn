@@ -20,6 +20,8 @@ import kotlin.coroutines.CoroutineContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.onCompletion
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.onStart
@@ -180,6 +182,8 @@ class StatsRepository(
     private val settings: SettingsRepository,
     /** Where the numbers of a day are worked out. */
     private val context: CoroutineContext = Dispatchers.Default,
+    /** Says when to look at the clock at once, as in [studyDays]. */
+    private val looks: Flow<Unit> = emptyFlow(),
 ) {
     private val study = StudyRepository(db)
 
@@ -436,7 +440,8 @@ class StatsRepository(
                 // each time, in the time zone the device is in now, so a learner who travels sees
                 // the day where they are.
                 val before = nowMillis()
-                delay((StudyDay(s.dayStartHour).end(before) - before + 1_000).coerceIn(1_000, DAY_CHECK_MS))
+                val wait = (StudyDay(s.dayStartHour).end(before) - before + 1_000).coerceIn(1_000, DAY_CHECK_MS)
+                merge(looks, flow { emit(delay(wait)) }).first()
                 val now = nowMillis()
                 val current = dayOf(now)
                 if (current != shown) {

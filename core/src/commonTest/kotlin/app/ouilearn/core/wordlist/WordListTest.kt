@@ -48,6 +48,29 @@ class WordListTest {
     }
 
     @Test
+    fun aListSentOnByEmailOrChatIsReadAsItWasWritten() {
+        val words = listOf("une valise" to "suitcase", "rater le train" to "to miss the train")
+        fun each(before: String) = words.joinToString("\n") { "$before${it.first} = ${it.second}" }
+        for (before in listOf("> ", ">", "> > ", ">> ", "> • ", "[10:05, 12/01/2027] Mme Tremblay: ", "[2027-01-12, 10:05:03 a.m.] Prof: ", "[12/01/2027, 10:05:03 PM] +1 514 555-0100: ")) {
+            assertEquals(words, pairs(each(before)), before)
+        }
+        assertEquals(words, pairs("On Tuesday, Mme Tremblay wrote:\n> Here are the words:\n>\n" + each("> ")))
+        // What only looks like a sender stays.
+        assertEquals(listOf("[1] une note: ici" to "note"), pairs("[1] une note: ici = note"))
+    }
+
+    @Test
+    fun aListInATableIsRead() {
+        val words = listOf("une valise" to "suitcase", "un quai" to "platform")
+        assertEquals(words, pairs("une valise | suitcase\nun quai | platform"))
+        assertEquals(words, pairs("| French | English |\n| --- | :---: |\n| une valise | suitcase |\n| **un quai** | platform |"))
+        assertEquals(words, pairs("- **une valise** = suitcase\n- **un quai** = platform"))
+        assertEquals(words, pairs("a) une valise = suitcase\nb) un quai = platform"))
+        assertEquals(ListLine(1, "gare", "station", "nf"), WordList.read("| gare | nf | station |").lines.single())
+        assertEquals(listOf("beau | belle" to "beautiful"), pairs("beau | belle = beautiful"))
+    }
+
+    @Test
     fun aColumnMoreIsLeftOutAndCountedAndAGenderIsRead() {
         val list = WordList.read("gare\tnf\tstation\tchapter 3\nquai\tnm\tplatform")
         assertEquals(1, list.leftOut)
@@ -84,6 +107,7 @@ class WordListTest {
     @Test
     fun aGenderIsReadFromTheArticleOrTheNote() {
         fun read(text: String) = ListedFrench.read(text).let { Triple(it.text, it.gender, it.plural) }
+        assertEquals(Triple("gentil(le)", null, false), read("gentil(le)"))
         assertEquals(Triple("une gare", Gender.Feminine, false), read("une gare"))
         assertEquals(Triple("gare", Gender.Feminine, false), read("gare (f.)"))
         assertEquals(Triple("gare", Gender.Feminine, false), read("gare, n.f."))

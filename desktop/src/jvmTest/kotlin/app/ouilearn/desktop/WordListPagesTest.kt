@@ -34,6 +34,10 @@ import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.test.withKeyDown
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.Gender
+import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.RoutineCode
+import app.ouilearn.core.routine.RoutineItem
+import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.data.LookedUp
 import app.ouilearn.data.LookedUpKind
 import app.ouilearn.data.WordPlace
@@ -162,6 +166,52 @@ class WordListPagesTest {
         }
     }
 
+    /** Undo would take the words written since with it. */
+    @Test
+    fun undoGoesOnceTheListOfAFileIsChanged() = withApp { app ->
+        val file = Files.createTempFile("mots", ".txt").toFile().apply { writeText("une valise = suitcase\n") }
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { CompositionLocalProvider(LocalOpenDialog provides { file.absolutePath }) { Screens(app, launch = null, onLaunchHandled = {}) } }
+            openList()
+            onNode(hasSetTextAction() and isFocused()).performTextInput("la gare = station")
+            click("Open a file instead")
+            waitFor("List replaced")
+            waitFor("une valise = suitcase")
+            // Without the clock, it can't have gone by itself.
+            mainClock.autoAdvance = false
+            assertTrue(shows("List replaced"))
+            paste("une valise = suitcase\nle quai = platform")
+            mainClock.advanceTimeBy(500)
+            assertFalse(shows("List replaced"))
+            assertTrue(shows("le quai = platform"))
+        }
+    }
+
+    /** The name that a file gave goes with its list. One that was written stays. */
+    @Test
+    fun anotherFileBringsItsOwnName() = withApp { app ->
+        val folder = Files.createTempDirectory("listes").toFile()
+        val files = listOf("lundi", "mardi", "mercredi", "jeudi").map { File(folder, "$it.txt").apply { writeText("$it = day\n") } }.toMutableList()
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { CompositionLocalProvider(LocalOpenDialog provides { files.removeFirst().absolutePath }) { Screens(app, launch = null, onLaunchHandled = {}) } }
+            openList()
+            click("Open a file instead")
+            waitFor("lundi")
+            click("Open a file instead")
+            waitFor("mardi")
+            assertFalse(shows("lundi"))
+            click("Undo")
+            waitFor("lundi")
+            click("Open a file instead")
+            waitFor("mercredi")
+            assertFalse(shows("lundi"))
+            onNode(hasSetTextAction() and hasText("mercredi")).performTextReplacement("Ma semaine")
+            click("Open a file instead")
+            waitFor { files.isEmpty() }
+            waitFor("Ma semaine")
+        }
+    }
+
     /** Swapped sides are those of one list: the next one is read as it stands. */
     @Test
     fun anotherListIsntSwappedLikeTheOneBefore() = withApp { app ->
@@ -210,6 +260,22 @@ class WordListPagesTest {
             waitFor("Nothing changes for")
             click("Back to the list")
             waitFor("Check the list")
+        }
+    }
+
+    /** A class gets routines, texts, and words in much the same messages, and each has a page of its own to paste it on. */
+    @Test
+    fun aRoutineOrATextPastedAsWordsOpensOnItsOwnPage() = withApp { app ->
+        val messages = mapOf(
+            RoutineCode.write(Routine(name = "Avant le voyage", items = listOf(RoutineItem(RoutineKind.LeOuLa, 10)))) to "Avant le voyage",
+            "OuiLearn-text:1:\ntitle | Chez nous\nfr | Il neige.\n:end" to "Add to Reading",
+        )
+        for (width in listOf(412, 1440)) for ((message, shown) in messages) runDesktopComposeUiTest(width = width, height = 1400) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            openList()
+            paste("Bonjour,\n$message")
+            waitFor(shown)
+            assertTrue(!shows("Cards from a list"))
         }
     }
 

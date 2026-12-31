@@ -241,10 +241,10 @@ class RelatedPagesTest : RoundTests() {
 
     @Test
     fun theFrenchInANoteOpens() = play(page(EntryRoute("repartir-share"))) {
-        waitUntil(timeoutMillis = 30_000) { texts().any { "Conjugated like finir" in it } }
-        openWord("Repartir", "Conjugated like finir")
+        waitUntil(timeoutMillis = 30_000) { texts().any { "Conjugated like" in it } }
+        openWord("Repartir", "Conjugated like")
         waitUntil(timeoutMillis = 30_000) { texts().any { "to leave again" in it && "Conjugated" !in it } }
-        assertEquals(listOf("Meaning of Repartir"), meanings("Conjugated like finir").map { it.label })
+        assertEquals(listOf("finir", "répartissons", "Repartir", "nous").map { "Meaning of $it" }, meanings("Conjugated like").map { it.label })
     }
 
     /** A lesson looked at through a link leaves the one under way on Today, until its own questions start. */
@@ -309,6 +309,17 @@ class RelatedPagesTest : RoundTests() {
         press("Next")
         waitForIdle()
         assertFalse(shows("Thanking, and replying to thanks"), texts().toString())
+    }
+
+    /** « Je suis désolé(e) » is for a beginner. « En vouloir à » comes much later, and is no commoner in tone. */
+    @Test
+    fun whatWouldYouSayHasTheEasiestAnswersFirst() = play(page(PractiseRoute("apologise"))) {
+        waitFor("Show expressions")
+        press("Show expressions")
+        waitForIdle()
+        val shown = texts().map(::plain)
+        val (easy, hard) = listOf("je suis désolé(e)", "en vouloir (à qqn)").map { term -> shown.indexOfFirst { it == term } }
+        assertTrue(easy >= 0 && hard > easy, shown.toString())
     }
 
     /** Disagreeing has about 30 expressions, which are far more than fit. */

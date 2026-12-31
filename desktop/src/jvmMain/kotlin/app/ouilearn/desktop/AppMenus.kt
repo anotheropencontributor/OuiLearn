@@ -188,7 +188,7 @@ internal fun appMenus(
 @Composable
 private fun entry(action: ShortcutAction, checked: Boolean? = null, onClick: () -> Unit): MenuEntry {
     val shortcut = AppShortcuts[action]
-    return MenuEntry(stringResource(shortcut.label), shortcut.menuKeys(), checked = checked, onClick = onClick)
+    return MenuEntry(stringResource(shortcut.label), shortcut.menuKeys(), checked = checked, otherKeys = shortcut.otherKeys(), onClick = onClick)
 }
 
 /** The [menus] in the bar at the top of a Mac's screen. */
@@ -214,6 +214,9 @@ private fun KeyCombo.forMac() = KeyShortcut(key, ctrl = control, meta = command,
  * which closes dialogs and panels before it goes back and must reach the screens first.
  */
 internal fun Shortcut.menuKeys(): KeyCombo? = keys.firstOrNull { it.key != Key.Escape }
+
+/** The rest of them, for when a window over the page keeps the keys from it. */
+internal fun Shortcut.otherKeys(): List<KeyCombo> = keys.filter { it.key != Key.Escape } - setOfNotNull(menuKeys())
 
 /** Keyboard letters for the menus (Alt F for File), each menu its own first free letter, in any language. */
 private class Mnemonics {

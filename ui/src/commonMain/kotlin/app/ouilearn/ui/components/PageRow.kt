@@ -55,7 +55,7 @@ fun PageRow(icon: ImageVector, title: String, onClick: () -> Unit, modifier: Mod
 @Composable
 fun PlainRow(icon: ImageVector, title: String, modifier: Modifier = Modifier, detail: String? = null) = RowBody(icon, title, detail, modifier) {}
 
-/** A [PageRow] that unfolds [content] in its place instead of leaving the page. In a list where every [icon] would be the same, it has none. */
+/** A [PageRow] that unfolds [content] in its place instead of leaving the page. In a list where every [icon] would be the same, it has none. While it doesn't fold, the content is there without the row. */
 @Composable
 fun FoldRow(
     icon: ImageVector?,
@@ -64,6 +64,7 @@ fun FoldRow(
     onToggle: () -> Unit,
     modifier: Modifier = Modifier,
     detail: String? = null,
+    folds: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val turn = animateFloatAsState(
@@ -72,15 +73,17 @@ fun FoldRow(
         label = "fold",
     )
     Column(modifier) {
-        RowBody(icon, title, detail, Modifier.bleed(PLACE_INSET).clip(MaterialTheme.shapes.medium).clickable(role = Role.Button, onClick = onToggle).unfolds(open, onToggle).padding(horizontal = PLACE_INSET)) {
-            Icon(
-                Icons.Outlined.ExpandMore,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.size(20.dp).graphicsLayer { rotationZ = turn.value },
-            )
+        if (folds) {
+            RowBody(icon, title, detail, Modifier.bleed(PLACE_INSET).clip(MaterialTheme.shapes.medium).clickable(role = Role.Button, onClick = onToggle).unfolds(open, onToggle).padding(horizontal = PLACE_INSET)) {
+                Icon(
+                    Icons.Outlined.ExpandMore,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(20.dp).graphicsLayer { rotationZ = turn.value },
+                )
+            }
         }
-        Unfold(open) { Column(Modifier.fillMaxWidth().padding(bottom = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.m), content = content) }
+        Unfold(open || !folds) { Column(Modifier.fillMaxWidth().padding(bottom = if (folds) Spacing.m else 0.dp), verticalArrangement = Arrangement.spacedBy(Spacing.m), content = content) }
     }
 }
 

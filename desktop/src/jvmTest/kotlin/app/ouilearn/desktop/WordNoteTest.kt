@@ -23,7 +23,11 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.isSelectable
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.unit.Density
@@ -94,5 +98,25 @@ class WordNoteTest {
         waitForIdle()
         onAllNodes(hasSetTextAction()).onLast().performTextInput(list)
         waitForIdle()
+    }
+
+    /** Android closes an app that keeps a million characters for later, or hands them to the browser. */
+    @Test
+    fun aReportTakesNoMoreThanItCanSend() = runDesktopComposeUiTest {
+        var feature by mutableStateOf(false)
+        val sent = mutableListOf<String>()
+        setContent {
+            if (feature) FeedbackDialog(featureRequest = true, onDismiss = {}, onSend = { _, text -> sent += text })
+            else ReportDialog(onDismiss = {}, onSend = { _, text -> sent += text })
+        }
+        val book = "a".repeat(1_000_000)
+        onAllNodes(isSelectable()).onFirst().performClick()
+        onNode(hasSetTextAction()).performTextInput(book)
+        onNodeWithText("Continue to GitHub").performClick()
+        feature = true
+        waitForIdle()
+        onAllNodes(hasSetTextAction()).onLast().performTextInput(book)
+        onNodeWithText("Continue to GitHub").performClick()
+        assertEquals(listOf(5_000, 5_000), sent.map { it.length })
     }
 }

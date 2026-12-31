@@ -129,7 +129,8 @@ class WordMarker(
      * found only with the accents typed: « ete » doesn't find « été », nor « etes » « être ».
      */
     fun lookup(query: String, suggestions: Boolean = true, strictAccents: Boolean = false): LookupMatches =
-        lookup.matches(query, suggestions, strictAccents).let { found ->
+        // An accent apart from its letter would end the word before it.
+        lookup.matches(joinedAccents(query), suggestions, strictAccents).let { found ->
             val cards = found.grammar.mapNotNull { g -> small[g.card]?.copy(surface = g.surface) }.distinctBy { it.id }
             if (cards.isEmpty()) found else found.copy(entries = if (found.singleWord) cards + found.entries else found.entries + cards)
         }
@@ -138,7 +139,7 @@ class WordMarker(
      * [query] in lower case with the apostrophes that were left out of it: « s'il vous plait » for « sil vous plait »,
      * « j'aime » for « jaime ». Only where what was typed is no word and what is left of it is one. Null if none is missing.
      */
-    fun withApostrophes(query: String): String? = lookup.withApostrophes(query)
+    fun withApostrophes(query: String): String? = lookup.withApostrophes(joinedAccents(query))
 
     /**
      * The word that [term] is the dictionary form of, when a text's glossary writes it as one: « repartir »,

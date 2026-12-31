@@ -411,13 +411,16 @@ class EntryViewModel(
     /** Deletes the learner's own card, and tells [then] how to bring it back with its note and its line among the words looked up. */
     fun delete(then: (undo: suspend () -> Unit) -> Unit) = viewModelScope.launch {
         deleted = true
-        val card = deck.own.delete(id)
-        val lookedUp = lookUps.current.value.orEmpty().filter { it.kind == LookedUpKind.Card && it.word == id }
-        lookUps.remove(lookedUp)
-        then {
-            deck.own.undelete(card)
-            lookUps.putBack(lookedUp)
-            deleted = false
+        // Leaving the page meanwhile may not cost the Undo.
+        withContext(NonCancellable) {
+            val card = deck.own.delete(id)
+            val lookedUp = lookUps.current.value.orEmpty().filter { it.kind == LookedUpKind.Card && it.word == id }
+            lookUps.remove(lookedUp)
+            then {
+                deck.own.undelete(card)
+                lookUps.putBack(lookedUp)
+                deleted = false
+            }
         }
     }
 
@@ -606,6 +609,7 @@ private fun EntryPage(
                         vm.join(cards) { undo -> openNotes?.say(Res.string.entry_joined, undo) }
                     }
                     var writing by rememberSaveable { mutableStateOf(false) }
+                    var reviews by rememberSaveable { mutableStateOf(false) }
                     // It stands above the note, so it waits while one is being written: « Done » would move away from the finger.
                     var placed by remember { mutableStateOf(places != null) }
                     if (places != null && !(narrow && writing)) placed = true
@@ -661,7 +665,7 @@ private fun EntryPage(
                         // instead of being there at once.
                         Column {
                             Unfold(met) { Column(Modifier.padding(bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) { meetings() } }
-                            EntryRows(state, vm, noted, writing, onWriting = { writing = it }, onNoteFocusChanged, onReset = { confirmReset = true })
+                            EntryRows(state, vm, noted, writing, onWriting = { writing = it }, reviews, onReviews = { reviews = it }, onNoteFocusChanged, onReset = { confirmReset = true })
                         }
                     } else if (met) {
                         meetings()
@@ -749,10 +753,11 @@ private fun EntryRows(
     noted: Boolean,
     writing: Boolean,
     onWriting: (Boolean) -> Unit,
+    reviews: Boolean,
+    onReviews: (Boolean) -> Unit,
     onNoteFocusChanged: (Boolean) -> Unit,
     onReset: () -> Unit,
 ) {
-    var reviews by rememberSaveable { mutableStateOf(false) }
     Column {
         if (!noted || writing) {
             FoldRow(
@@ -764,7 +769,7 @@ private fun EntryRows(
             RowDivider()
         }
         val detail = lastReview(state)
-        FoldRow(Icons.Outlined.History, stringResource(Res.string.stats_reviews), open = reviews, onToggle = { reviews = !reviews }, detail = detail.takeIf { !reviews }) {
+        FoldRow(Icons.Outlined.History, stringResource(Res.string.stats_reviews), open = reviews, onToggle = { onReviews(!reviews) }, detail = detail.takeIf { !reviews }) {
             EntryCards(state, onReset)
         }
     }

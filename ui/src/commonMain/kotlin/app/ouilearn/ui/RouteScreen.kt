@@ -787,7 +787,8 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
         is RoutineAddRoute -> swipe(true) {
             AddStepScreen(
                 onBack = { nav.close() },
-                onAdded = { nav.replace(RoutineStepRoute(it.key, route.course, route.week, route.beside)) },
+                onSaved = { nav.close() },
+                onOpen = { nav.openNamed(it) },
                 week = route.course?.let { id -> route.week?.let { WeekOf(id, it) } },
                 beside = route.beside,
                 onPaste = { nav.replace(RoutineGetRoute()) },
@@ -884,7 +885,7 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
             }
         }
         // A list opens as the note that keeps it, which has its words to practise.
-        is WordListRoute -> WordListScreen(route.received, onClose = { nav.close() }, onDone = { nav.replace(NoteRoute(it)) })
+        is WordListRoute -> WordListScreen(route.received, onClose = { nav.close() }, onDone = { nav.replace(NoteRoute(it)) }, onMessage = { nav.replace(receivedRoute(it.message, openNotes)) })
         else -> Unit
     }
 }

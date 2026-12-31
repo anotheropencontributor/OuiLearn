@@ -43,6 +43,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.Measurable
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -60,6 +61,8 @@ import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.routine.askedBy
+import app.ouilearn.core.routine.askingOn
+import app.ouilearn.core.routine.inTurn
 import app.ouilearn.core.routine.status
 import app.ouilearn.data.DataServices
 import app.ouilearn.data.KeptCourse
@@ -105,12 +108,14 @@ import app.ouilearn.ui.res.routine_title
 import app.ouilearn.ui.res.routine_use_week
 import app.ouilearn.ui.res.routine_week_off_now
 import app.ouilearn.ui.res.routine_week_started
-import app.ouilearn.ui.res.routines_all_three
+import app.ouilearn.ui.res.routines_active
+import app.ouilearn.ui.res.routines_all
 import app.ouilearn.ui.res.routines_and
 import app.ouilearn.ui.res.routines_both
+import app.ouilearn.ui.res.routines_count
+import app.ouilearn.ui.res.routines_some
 import app.ouilearn.ui.res.routines_two
 import app.ouilearn.ui.res.routines_unnamed
-import app.ouilearn.ui.res.routines_yours
 import app.ouilearn.ui.res.share_lesson
 import app.ouilearn.ui.res.share_text
 import app.ouilearn.ui.res.today_add
@@ -155,8 +160,8 @@ internal sealed interface RoutineState {
     data object Finished : RoutineState
 }
 
-/** The names of the routines that ask for something today, out of [inUse] in all, which of them ask for each step, and the steps still to do in [turns], one of each routine at a time. */
-internal data class Whose(val names: List<String?>, val inUse: Int, val asked: Map<RoutineStep, List<Int>>, val turns: List<RoutineStep>)
+/** The names of the routines that ask for something today, out of [inUse] in all, which of them ask for each step, and the steps still to do in [turns], one of each routine at a time. The first [round] of them are the next step of each. */
+internal data class Whose(val names: List<String?>, val inUse: Int, val asked: Map<RoutineStep, List<Int>>, val turns: List<RoutineStep>, val round: Int)
 
 private const val MOST_STEPS = 3
 
@@ -187,11 +192,10 @@ internal fun routineState(today: RoutineToday): RoutineState? {
 /** Whose the [steps] are, or null with one routine in use. */
 private fun whose(today: RoutineToday, steps: List<ItemStatus>): Whose? {
     if (today.inUse.size < 2) return null
-    val now = today.inUse.map { it.routine to it.routine.copy(enabled = true).status(emptyMap(), today.isoDay, today.done, today.today, off = it.isOff(today.today)) }
-        .filter { (_, status) -> status.reminds }.map { (routine, status) -> routine.copy(items = status.items.map { it.item }) }
+    val now = today.inUse.askingOn(today.isoDay, today.done, today.today)
     val left = steps.filterNot { it.complete }.map { it.item.step }
-    val each = now.map { routine -> routine.items.map { it.step }.filter { it in left } }
-    return Whose(now.map { it.name }, today.inUse.size, now.askedBy(), (0..left.size).flatMap { n -> each.mapNotNull { it.getOrNull(n) } }.distinct())
+    val round = now.mapNotNullTo(HashSet()) { routine -> routine.items.firstOrNull { it.step in left }?.step }.size
+    return Whose(now.map { it.name }, today.inUse.size, now.askedBy(), now.inTurn(left), round)
 }
 
 /**
@@ -292,7 +296,7 @@ private fun crowded(width: Dp): Boolean = largeText() && width < maxOf(440.dp, 3
  */
 @Composable
 internal fun RoutinePanel(routine: Routine, state: RoutineState, listed: Boolean, width: Dp, actions: RoutineActions, modifier: Modifier = Modifier, several: Boolean = false, started: StartedWeek? = null, inUse: CourseWeek? = null, ended: Routine? = null, aside: String? = null, waiting: StartedWeek? = null, week: (@Composable (key: Boolean) -> Unit)? = null, inset: Dp = Spacing.l) {
-    val name = if (several) stringResource(Res.string.routines_yours) else routine.name ?: stringResource(Res.string.routine_title)
+    val name = if (several) stringResource(Res.string.routines_active) else routine.name ?: stringResource(Res.string.routine_title)
     val named = rememberStepTitles(routine)
     val titles = named.orEmpty()
     if (listed && state is RoutineState.StepsLeft) {
@@ -455,8 +459,8 @@ private fun StepsPanel(name: String, state: RoutineState.StepsLeft, titles: Map<
     val whose = state.whose
     val over = ended != null && whose != null
     val rowHigh = if (!lines) 48.dp else if (whose == null) STEP_LINE else STEP_LINES
-    // The new week takes the place of one of the old steps.
-    val shown = state.shown((if (lines && whose == null) MOST_LINES else MOST_STEPS) - (if (started == null && !over) 0 else 1) - if (waiting == null) 0 else 2)
+    // The new week takes the place of one of the old steps. Each of several routines has a line for its next step.
+    val shown = state.shown((if (lines && whose == null) MOST_LINES else maxOf(MOST_STEPS, whose?.round ?: 0)) - (if (started == null && !over) 0 else 1) - if (waiting == null) 0 else 2)
     val first = shown.first()
     // A finger's rows are high enough for two lines. The low ones for a mouse only have that room while there are few.
     val titleLines = if (lines && shown.size > MOST_LINES / 2) 1 else 2
@@ -515,7 +519,7 @@ private fun StepsPanel(name: String, state: RoutineState.StepsLeft, titles: Map<
                 )
             }
             // As much under the last mark as the panels beside this one keep under their last line.
-            if (week == null) Gap(if (says) Spacing.xs else 0.dp, Spacing.xs, Spacing.s) else Spacer(Modifier.height(if (says) inset - Spacing.xs else (inset - (rowHigh - 26.dp) / 2).coerceAtLeast(Spacing.xs)))
+            if (week == null) (if (says) Gap(Spacing.s, Spacing.s, Spacing.m) else Gap(0.dp, Spacing.xs, Spacing.s)) else Spacer(Modifier.height(if (says) inset - Spacing.xs else (inset - (rowHigh - 26.dp) / 2).coerceAtLeast(Spacing.xs)))
         }
     }
 }
@@ -594,18 +598,21 @@ private fun WhoseLine(parts: List<String>, whose: Whose, asking: List<Int>, unde
         0 -> emptyList()
         1 -> names
         2 -> listOf(stringResource(Res.string.routines_and, names[0], names[1]), many)
-        else -> listOf(stringResource(Res.string.routines_all_three))
+        whose.inUse -> listOf(stringResource(Res.string.routines_all), stringResource(Res.string.routines_count, names.size))
+        else -> listOf(stringResource(Res.string.routines_some, names.size), stringResource(Res.string.routines_count, names.size))
     }
     val lines = said.ifEmpty { listOf(null) }.map { (parts + listOfNotNull(it)).joinToString(" · ") }
     if (lines.first().isEmpty()) return
     // A screen reader says the names, also where they have no room.
     Layout(content = {
-        (lines + if (under && parts.isNotEmpty() && said.isNotEmpty()) listOf(parts.joinToString(" · "), said.last()) else emptyList())
+        (lines + if (under && parts.isNotEmpty() && said.isNotEmpty()) listOf(parts.joinToString(" · ")) + said else emptyList())
             .forEach { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis) }
     }, modifier = Modifier.noWidthOfItsOwn().clearAndSetSemantics { text = AnnotatedString(lines.first()) }) { measurables, constraints ->
+        fun List<Measurable>.fitting() = firstOrNull { it.maxIntrinsicWidth(constraints.maxHeight) <= constraints.maxWidth }
         val whole = measurables.take(lines.size)
-        val fits = whole.firstOrNull { it.maxIntrinsicWidth(constraints.maxHeight) <= constraints.maxWidth }
-        val shown = (if (fits != null) listOf(fits) else measurables.drop(lines.size).ifEmpty { listOf(whole.last()) })
+        val split = measurables.drop(lines.size)
+        val fits = whole.fitting()
+        val shown = (if (fits != null) listOf(fits) else if (split.isEmpty()) listOf(whole.last()) else listOf(split.first(), split.drop(1).let { it.fitting() ?: it.last() }))
             .map { it.measure(constraints.copy(minWidth = 0, minHeight = 0)) }
         layout(shown.maxOf { it.width }, shown.sumOf { it.height }) {
             var y = 0
@@ -649,7 +656,7 @@ private fun progressText(state: RoutineState.StepsLeft): String =
 
 /** As wide as [StepMark], so the words of the card and of its steps line up. */
 @Composable
-private fun CardIcon(icon: ImageVector) {
+internal fun CardIcon(icon: ImageVector) {
     Box(Modifier.size(26.dp), contentAlignment = Alignment.Center) {
         Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(24.dp))
     }

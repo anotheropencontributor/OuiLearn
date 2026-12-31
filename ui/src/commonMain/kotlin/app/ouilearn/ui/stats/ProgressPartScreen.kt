@@ -103,9 +103,10 @@ fun ProgressPartScreen(part: ProgressPart, onBack: () -> Unit, onOpenRoutineItem
         },
     )
     val bar: @Composable () -> Unit = {
-        ScreenBar(title, onBack = onBack) {
+        ScreenBar(title, onBack = onBack) { barActions ->
             TopAppBar(
                 title = { BarTitle(title) },
+                actions = barActions,
                 navigationIcon = {
                     val back = stringResource(Res.string.action_back)
                     Tip(back) { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = back) } }
@@ -115,10 +116,11 @@ fun ProgressPartScreen(part: ProgressPart, onBack: () -> Unit, onOpenRoutineItem
     }
     val ready = o != null && s != null
     ComeInWith(ready)
+    val place = rememberCalendarPlace()
     when (part) {
         ProgressPart.History -> ProgressFrame(bar, tab = false, ready, left = {
             if (o != null) {
-                CalendarCard(o.calendar, o.goalDays, Modifier.entrance(rememberEntrance(0)))
+                CalendarCard(o.calendar, o.goalDays, place, Modifier.entrance(rememberEntrance(0)))
                 Figures(o)
             }
         }, right = {
@@ -128,7 +130,7 @@ fun ProgressPartScreen(part: ProgressPart, onBack: () -> Unit, onOpenRoutineItem
                 CardsCard(o.counts, Modifier.entrance(rememberEntrance(4)))
             }
         }, three = listOf(
-            { if (o != null) CalendarCard(o.calendar, o.goalDays, Modifier.entrance(rememberEntrance(0))) },
+            { if (o != null) CalendarCard(o.calendar, o.goalDays, place, Modifier.entrance(rememberEntrance(0))) },
             {
                 if (o != null) {
                     Figures(o)

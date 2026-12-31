@@ -25,6 +25,7 @@ import java.awt.Frame
 import java.awt.KeyboardFocusManager
 import java.io.File
 import javax.swing.JFileChooser
+import javax.swing.SwingUtilities
 import org.jetbrains.compose.resources.stringResource
 
 // Files and folders are plain paths on the desktop. Files are picked in the system's own dialog
@@ -84,19 +85,23 @@ private fun window(): Frame? =
 
 /** The path picked in the system's file dialog, or null when it was closed without one. */
 private fun pickFile(mode: Int, title: String, suggested: String?): String? {
-    val dialog = FileDialog(window(), title, mode)
+    val owner = window()
+    val dialog = FileDialog(owner, title, mode)
     // Java moves the dialog to the corner of a Linux screen unless its place is below zero. Then it opens over the app.
     if (linux) dialog.setLocation(-1, -1)
     if (suggested != null) dialog.file = suggested
     dialog.isVisible = true
+    // GTK's dialog is still closing when Linux offers the keyboard back, so Java turns it down, and what
+    // is typed next, such as a backup's password, would go nowhere until a click.
+    if (linux) SwingUtilities.invokeLater { owner?.requestFocus() }
     val name = dialog.file ?: return null
     val picked = File(dialog.directory.orEmpty(), name)
-    return (if (linux && suggested != null) withEnding(picked, suggested) else picked).absolutePath
+    return (if (!mac && suggested != null) withEnding(picked, suggested) else picked).absolutePath
 }
 
 /**
- * [picked] with the ending of the [suggested] name when it was typed without one, which GNOME's and KDE's own
- * apps add too. A file that has that name already keeps it: the dialog asked only about the name typed.
+ * [picked] with the ending of the [suggested] name when it was typed without one, which GNOME's, KDE's, and
+ * Windows' own apps add too. A file that has that name already keeps it: the dialog asked only about the name typed.
  */
 internal fun withEnding(picked: File, suggested: String): File {
     val ending = suggested.substringAfterLast('.', "")

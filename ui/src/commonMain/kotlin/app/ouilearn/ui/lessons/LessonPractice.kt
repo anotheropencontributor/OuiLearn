@@ -82,7 +82,6 @@ import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.conj_again_badge
 import app.ouilearn.ui.res.conj_count_right
 import app.ouilearn.ui.res.lesson_build_clear
-import app.ouilearn.ui.res.lesson_build_more
 import app.ouilearn.ui.res.lesson_build_move
 import app.ouilearn.ui.res.lesson_build_move_keys
 import app.ouilearn.ui.res.lesson_build_prompt
@@ -163,7 +162,6 @@ internal fun ExerciseCard(
     val choices = remember(key) { Choices.order(exercise.choices, key) }
     val chosenIdx = chosen.split(',').mapNotNull { it.toIntOrNull() }
     val drag = remember(key) { WordDrag() }
-    val toGo = Lessons.tilesToGo(exercise, chosenIdx.size)
     val haptics = rememberHaptics(settings.haptics)
 
     fun answer(given: String, r: DrillResult) {
@@ -177,7 +175,7 @@ internal fun ExerciseCard(
 
     /** Checks the sentence that the tiles make. */
     fun check() {
-        if (toGo > 0 || drag.held != null) return
+        if (chosenIdx.isEmpty() || drag.held != null) return
         val words = chosenIdx.map { tiles[it] }
         answer((listOf(Lessons.joined(exercise, words)) + Lessons.ending(exercise.answer)).joinToString(" ").trim().replace(" .", "."), if (Lessons.checkTiles(exercise, words)) DrillResult.Correct else DrillResult.Wrong)
     }
@@ -314,14 +312,13 @@ internal fun ExerciseCard(
                         Button(
                             onClick = { check() },
                             shapes = pressShapes(),
-                            enabled = toGo == 0,
+                            enabled = chosenIdx.isNotEmpty(),
                             modifier = Modifier.heightIn(min = 52.dp).then(nextStop(CHECK)),
                         ) { Text(stringResource(Res.string.study_check)) }
                     }
-                    // Under the buttons, so they stay in place when it goes.
+                    // Under the buttons, so they stay in place when it comes.
                     val hint = when {
                         chosenIdx.isEmpty() -> null
-                        toGo > 0 -> pluralStringResource(Res.plurals.lesson_build_more, toGo, toGo)
                         pageKeys?.byKeys == true -> stringResource(Res.string.lesson_build_move_keys)
                         else -> stringResource(pointerWording(Res.string.lesson_build_move))
                     }

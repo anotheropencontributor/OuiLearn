@@ -239,7 +239,7 @@ class LessonViewModel(
             r.order.joinToString(","),
             r.missed.joinToString(","),
             r.putRight.joinToString(","),
-            s.given.entries.joinToString("\n") { (at, text) -> if (text == null) "$at" else "$at=" + text.replace('\n', ' ') },
+            s.given.entries.joinToString("\n") { (at, text) -> if (text == null) "$at" else "$at=" + text.lines().joinToString(" ") },
             s.joined.joinToString("\n") { it.fr + "\t" + it.en },
             only.joinToString(","),
             s.whole?.let { "${it.correct},${it.total}" }.orEmpty(),

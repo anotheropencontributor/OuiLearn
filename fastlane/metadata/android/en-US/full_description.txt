@@ -1,6 +1,6 @@
 <p>OuiLearn teaches French to English speakers, from beginner to advanced (CEFR levels A1–C2). Use it on its own or with a class.</p>
 
-<p>Each word you learn becomes a flashcard. It comes back just before you’d forget it, and the wait grows each time you remember it (spaced repetition, using the same FSRS algorithm as Anki). Each day you see how many cards are ready, about how long they take, and one lesson, text, or exercise to do next. After a week or more away, you start again with a day’s worth of cards, not the whole pile.</p>
+<p>Each word you learn becomes a flashcard. It comes back just before you’d forget it, and the wait grows each time you remember it (spaced repetition, using the same FSRS algorithm as Anki). Each day you see how many cards are ready, about how long they take, and one lesson, text, or exercise to do next. After a week or more away, you start again with a day’s worth of cards.</p>
 
 <p><b>Words and expressions</b></p>
 <ul>
@@ -8,12 +8,12 @@
 <li>1,400+ expressions, such as <i>tomber dans les pommes</i> (to faint, literally “to fall in the apples”), sorted into families such as food, animals, and feelings</li>
 <li>Sentence patterns such as <i>il vaut mieux</i> (it’s better to), and linking words such as <i>pourtant</i> (and yet)</li>
 <li>The French of France or of Québec, as you choose. Your region’s words come first, and words from the other region are marked</li>
-<li>28 topics, from shopping and health to slang and texting</li>
+<li>28 topics, including shopping, health, slang, and texting</li>
 </ul>
 
 <p><b>Lessons and reading</b></p>
 <ul>
-<li>150+ lessons. Most start from something you’ll want to say: order at a café, tell a story, disagree politely. Others explain grammar or expressions. Each has examples, a conversation, and exercises, and every answer is explained</li>
+<li>150+ lessons. Most teach you to say something, such as how to order at a café or disagree politely. Others explain grammar or expressions. Each has examples, a conversation, and exercises, and every answer is explained</li>
 <li>150+ texts with questions. Listen to them at your own speed. Early ones are everyday notes and stories retold in simple French. From level B2, most are originals, by authors such as Molière, Hugo, George Sand, and Colette</li>
 <li>Tap any word in a lesson or a text to see what it means, whether it is masculine or feminine, and how formal it is. One more tap adds it to your cards. In another app, select or share a French word to look it up</li>
 <li>A page for each point of grammar, with its lessons, exercises, and common mistakes</li>

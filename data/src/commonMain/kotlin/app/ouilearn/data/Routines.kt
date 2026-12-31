@@ -15,6 +15,9 @@ import app.ouilearn.core.routine.CourseWeek
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineStep
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 
 /**
  * Changes from one routine to another, and to several at once, as one save each. Only the name, steps, and days change: the
@@ -33,25 +36,26 @@ class Routines(
      * and texts in [again] are done already, and are to be done once more. Returns the settings before,
      * for [undo], or null when there is no room to keep the routine in use now. One that [replaces] it is a
      * newer version of it, so the old one isn't kept. [at] is the place among [Settings.routinesInUse] of the one
-     * that it takes the place of. A course that is in use already goes on where it is.
+     * that it takes the place of. A course that is in use already goes on where it is. [older] is a saved
+     * one that [plan] is a newer version of, and goes.
      */
-    suspend fun use(plan: Routine, again: Set<RoutineStep> = emptySet(), replaces: Boolean = false, at: Int = 0): Settings? {
+    suspend fun use(plan: Routine, again: Set<RoutineStep> = emptySet(), replaces: Boolean = false, at: Int = 0, older: Routine? = null): Settings? {
         val before = settings.current()
         val place = before.placeOfCourse(plan) ?: at
         val held = replaces || isHeld(before.routinesInUse.getOrNull(place) ?: return null)
-        if (!before.hasRoomToUse(plan, held, place)) return null
+        if (!before.withoutSaved(older).hasRoomToUse(plan, held, place)) return null
         val new = plan.asking(again, before)
-        settings.update { it.usingRoutine(new, held, place) ?: it }
+        settings.update { it.withoutSaved(older).usingRoutine(new, held, place) ?: it }
         return before
     }
 
     /** Uses [plan] from now on beside those in use, as [use] does in the place of one. Null when no more can be. */
-    suspend fun useBeside(plan: Routine, again: Set<RoutineStep> = emptySet()): Settings? {
+    suspend fun useBeside(plan: Routine, again: Set<RoutineStep> = emptySet(), older: Routine? = null): Settings? {
         val before = settings.current()
         if (before.placeOfCourse(plan) != null) return use(plan, again)
-        if (before.usingBeside(plan) == null) return null
+        if (before.withoutSaved(older).usingBeside(plan) == null) return null
         val new = plan.asking(again, before)
-        settings.update { it.usingBeside(new) ?: it }
+        settings.update { it.withoutSaved(older).usingBeside(new) ?: it }
         return before
     }
 
@@ -73,9 +77,9 @@ class Routines(
     /** Whether [routine] is a week of a course as it is there, so that nothing is lost when another takes its place. */
     suspend fun isHeld(routine: Routine): Boolean = weekOf(routine)?.has(routine) == true
 
-    /** Keeps [plan] besides the routine in use. False when there is no room for it. */
-    suspend fun save(plan: Routine): Boolean {
-        settings.update { it.savingRoutine(plan) }
+    /** Keeps [plan] besides the routine in use, in the place of the saved one it is a newer version of, if there is an [older] one. False when there is no room for it. */
+    suspend fun save(plan: Routine, older: Routine? = null): Boolean {
+        settings.update { it.withoutSaved(older).savingRoutine(plan) }
         return settings.current().savedRoutines.any { it.samePlanAs(plan) }
     }
 
@@ -119,15 +123,25 @@ class Routines(
         return before
     }
 
-    /** Adds one step at the end, from the routine's own page. A routine that is turned off stays off. */
-    suspend fun add(step: RoutineStep, again: Boolean, beside: Int? = null) {
-        if (again) activity.forgetToday(setOf(step))
-        change(beside) { it.plusSteps(Routine(days = it.days, items = listOf(RoutineItem(step.kind, of = step.of, again = again)))) }
+    /** Adds one step at the end, from the routine's own page. A lesson or text with a day waits for the next one. A routine that is turned off stays off. */
+    suspend fun add(item: RoutineItem, beside: Int? = null) {
+        if (item.again) activity.forgetToday(setOf(item.step))
+        val new = if (item.kind.named) item.startingOn(item.days?.singleOrNull(), today(settings.current())) else item
+        change(beside) { it.withStep(new) }
     }
 
-    /** Puts the routine and those kept besides it back to what they were in [before]. */
-    suspend fun undo(before: Settings) = settings.update {
-        it.copy(routine = it.routine.using(before.routine).copy(enabled = before.routine.enabled), savedRoutines = before.savedRoutines, besideRoutines = before.besideRoutines)
+    /** Puts the routine and those kept besides it back to what they were in [before] a change. What was done to them since it gave [after] stays. */
+    suspend fun undo(before: Settings, after: Settings? = null) = settings.update { it.takingBack(before, after ?: it) }
+
+    /** What [undo]es a change that was just made to the settings [before]. */
+    suspend fun wayBack(before: Settings): WayBack {
+        val after = settings.current()
+        return WayBack(settings.settings.map { it.isAsLeftBy(before, after) }.distinctUntilChanged()) { undo(before, after) }
+    }
+
+    /** Takes a change back. Once it no longer [fits], it would take back a later change to the same routine too. */
+    class WayBack internal constructor(val fits: Flow<Boolean>, private val undo: suspend () -> Unit) {
+        suspend operator fun invoke() = undo()
     }
 
     /** Takes the lessons and texts in [done] out of the routine, which goes on with the rest. */
@@ -202,6 +216,50 @@ internal fun Settings.puttingFirst(at: Int): Settings {
     return copy(routine = routine.using(new).copy(enabled = routine.enabled), besideRoutines = listOf(routine.plan().copy(beside = new.beside)) + (besideRoutines - new))
 }
 
+/**
+ * These settings with the routines as they were [before] a change that gave [after]. What the learner did since
+ * to a routine that the change left alone stays: its steps, its days, or its name.
+ */
+internal fun Settings.takingBack(before: Settings, after: Settings): Settings {
+    val nowIs = routinesInUse.sameAs(after.routinesInUse)
+    fun sinceThen(old: Routine): Routine {
+        val left = after.routinesInUse.indexOfFirst { it.samePlanAs(old) }.takeIf { it >= 0 } ?: return old
+        return nowIs[left]?.takeIf { it.plan() != after.routinesInUse[left].plan() } ?: old
+    }
+    val inUse = before.routinesInUse.map(::sinceThen).let { now -> if (now.distinctBy { it.name to it.plan().items }.size == now.size) now else before.routinesInUse }
+    return copy(
+        routine = routine.using(inUse.first()).copy(enabled = if (routine.enabled == after.routine.enabled) before.routine.enabled else routine.enabled),
+        besideRoutines = inUse.drop(1).mapIndexed { i, now -> now.plan().copy(beside = before.besideRoutines[i].beside) },
+        savedRoutines = before.savedRoutines.map { old ->
+            val at = after.savedRoutines.indexOfFirst { it.samePlanAs(old) }
+            savedRoutines.getOrNull(at)?.takeIf { savedRoutines.size == after.savedRoutines.size && it.items == old.items } ?: old
+        },
+    )
+}
+
+/** Whether the routines that a change of [before] to [after] put in use or altered are still as it left them. */
+internal fun Settings.isAsLeftBy(before: Settings, after: Settings): Boolean {
+    val left = after.routinesInUse.map { it.plan() } - before.routinesInUse.map { it.plan() }.toSet()
+    return routinesInUse.map { it.plan() }.containsAll(left)
+}
+
+/**
+ * What each routine [then] in use is among these now, by its place. Putting one first gives another its number, so
+ * those that are as they were are found before one that was changed, which has kept its name or its steps.
+ */
+private fun List<Routine>.sameAs(then: List<Routine>): Map<Int, Routine> {
+    val rest = toMutableList()
+    val found = HashMap<Int, Routine>()
+    fun find(same: (Routine, Routine) -> Boolean) = then.forEachIndexed { at, old ->
+        if (at !in found) rest.indexOfFirst { same(old, it) }.takeIf { it >= 0 }?.let { found[at] = rest.removeAt(it) }
+    }
+    fun alike(old: Routine, now: Routine) = old.course == now.course && (old.name == now.name || old.items == now.items)
+    find { old, now -> old.course == now.course && old.samePlanAs(now) }
+    find { old, now -> old.beside == now.beside && alike(old, now) }
+    find(::alike)
+    return found
+}
+
 /** These settings with each routine in use changed. */
 internal fun Settings.changingInUse(change: (Routine) -> Routine): Settings =
     copy(routine = change(routine), besideRoutines = besideRoutines.map { change(it).copy(beside = it.beside) })
@@ -238,6 +296,10 @@ fun Settings.goesBeside(plan: Routine): Boolean =
 
 /** Whether [plan] can take the place of the routine in use, which is kept too unless its course holds it. */
 fun Settings.hasRoomToUse(plan: Routine, held: Boolean = false, at: Int = 0): Boolean = usingRoutine(plan, held, placeOfCourse(plan) ?: at) != null
+
+/** These settings without [routine] among the saved ones. */
+private fun Settings.withoutSaved(routine: Routine?): Settings =
+    if (routine == null) this else copy(savedRoutines = savedRoutines.filterNot { it.samePlanAs(routine) })
 
 /** These settings with [plan] first among the saved routines, unless it is there or there is no room. */
 internal fun Settings.savingRoutine(plan: Routine): Settings =

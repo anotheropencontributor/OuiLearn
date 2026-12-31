@@ -128,6 +128,29 @@ class LessonRoundsTest : RoundTests() {
     }
 
     @Test
+    fun anAnswerPastedInTwoLinesIsStillThereAfterTheSystemClosedTheApp() {
+        val lesson = lesson(plainLesson)
+        val typed = lesson.exercises.indexOfFirst { it.type == ExerciseType.Translate }
+        play({ LessonScreen(lesson.id, onBack = {}, onOpenLesson = {}) }) {
+            startLesson("Practise (${lesson.exercises.size} questions)")
+            waitForIdle()
+            repeat(typed) {
+                answer(lesson.exercises[it], right = true)
+                waitForIdle()
+                press("Next")
+                waitForIdle()
+            }
+            // Some programs end a line with both characters.
+            onAllNodes(hasSetTextAction()).onFirst().performTextInput("zut\r\nalors")
+            press("Check")
+            waitForIdle()
+            leaveAndComeBack(closed = true)
+            waitUntil(timeoutMillis = 30_000) { shows("Next") }
+            assertTrue(shows("${typed + 1} of ${lesson.exercises.size + 1}"), "${texts()}")
+        }
+    }
+
+    @Test
     fun anotherRoundNamesOnlyThePointsItAdds() {
         val lesson = lesson(plainLesson)
         fun points() = container.lessonProgress.records.value.getValue(lesson.id).points

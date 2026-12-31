@@ -170,8 +170,7 @@ fun QuietAfterwards() {
 
 /**
  * What a trainer asks when **Start** is pressed: its [title] with a [label] over it, the [parts] that are
- * mixed, the rest in [lines], and how the last round went. **Change** leads to every choice, and [more] is
- * what else the page offers.
+ * mixed, the rest in [lines], and how the last round went. **Change** leads to every choice.
  */
 @Composable
 fun TrainerCard(
@@ -185,7 +184,6 @@ fun TrainerCard(
     ready: Boolean = true,
     loading: Boolean = false,
     problem: String? = null,
-    more: (@Composable () -> Unit)? = null,
 ) {
     val colors = MaterialTheme.colorScheme
     Surface(Modifier.fillMaxWidth(), MaterialTheme.shapes.large, colors.primaryContainer, colors.onPrimaryContainer, border = panelOutline()) {
@@ -213,22 +211,19 @@ fun TrainerCard(
                     if (problem != null) Text(problem, style = even)
                 }
             }
-            Column(Modifier.padding(top = 6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                PanelButtons(Modifier.padding(top = Spacing.s)) {
-                    Button(onClick = onStart, shapes = pressShapes(), enabled = ready, modifier = Modifier.heightIn(min = 48.dp).widthIn(min = 104.dp).keepsScrollArrowOff()) {
-                        Text(stringResource(if (loading) Res.string.phrase_loading else Res.string.trainer_start))
-                    }
-                    if (onChange != null) {
-                        OutlinedButton(
-                            onClick = onChange,
-                            shapes = pressShapes(),
-                            colors = ButtonDefaults.outlinedButtonColors(contentColor = colors.onPrimaryContainer),
-                            border = BorderStroke(1.dp, colors.onPrimaryContainer.copy(alpha = CHANGE_OUTLINE)),
-                            modifier = Modifier.heightIn(min = 48.dp),
-                        ) { Text(stringResource(Res.string.trainer_change)) }
-                    }
+            PanelButtons(Modifier.padding(top = 6.dp + Spacing.s)) {
+                Button(onClick = onStart, shapes = pressShapes(), enabled = ready, modifier = Modifier.heightIn(min = 48.dp).widthIn(min = 104.dp).keepsScrollArrowOff()) {
+                    Text(stringResource(if (loading) Res.string.phrase_loading else Res.string.trainer_start))
                 }
-                more?.invoke()
+                if (onChange != null) {
+                    OutlinedButton(
+                        onClick = onChange,
+                        shapes = pressShapes(),
+                        colors = ButtonDefaults.outlinedButtonColors(contentColor = colors.onPrimaryContainer),
+                        border = BorderStroke(1.dp, colors.onPrimaryContainer.copy(alpha = CHANGE_OUTLINE)),
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    ) { Text(stringResource(Res.string.trainer_change)) }
+                }
             }
         }
     }
@@ -278,13 +273,13 @@ fun AppServices.keepResult(trainer: Trainer, right: Int, asked: Int) {
 
 private const val LARGEST_TEXT = 1.5f
 
-/** A heading on a trainer's page, with a [link] at its end. While what is under it is still [waiting] to be read, the link only keeps its room. */
+/** A heading on a trainer's page, with a [link] at its end. Its line has the same room over its words as under them, so it needs no more over it. While what is under it is still [waiting] to be read, the link only keeps its room. */
 @Composable
-fun TrainerHeading(text: String, link: String? = null, top: Dp = Spacing.m, waiting: Boolean = false, onLink: () -> Unit = {}) {
+fun TrainerHeading(text: String, link: String? = null, waiting: Boolean = false, onLink: () -> Unit = {}) {
     EndOrUnder(
         // Its words, and not its edge, stand over the end of what is under it.
         end = { if (link != null) TextButton(onClick = onLink, enabled = !waiting, modifier = Modifier.heldBack(waiting), contentPadding = PaddingValues(horizontal = Spacing.s)) { Text(link) } },
-        modifier = Modifier.fillMaxWidth().padding(top = top).heightIn(min = 48.dp),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
         gap = 0.dp,
         under = 0.dp,
         // At the largest text sizes a heading beside its link stood in a tall column of short lines.

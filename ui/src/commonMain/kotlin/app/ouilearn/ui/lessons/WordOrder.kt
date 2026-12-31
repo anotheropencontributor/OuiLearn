@@ -434,9 +434,13 @@ internal fun WordOrder(
                             i == drag.held || i == drag.landing -> Modifier.alpha(0f)
                             else -> Modifier
                         }
-                        WordTile(tile, enabled = !taken, modifier = if (taken) modifier else modifier.then(nextStop(i)), number = i) {
-                            val left = tiles.indices - chosen.toSet() - i
-                            tap(chosen + i, left.firstOrNull { it > i } ?: left.lastOrNull())
+                        // A new tile each time: Compose goes on offering the text of one whose words are gone, and a screen reader that asks for it gets an error.
+                        // It is this word's own, or the next one would take over the tile that was let go.
+                        key(i, taken) {
+                            WordTile(tile, enabled = !taken, modifier = if (taken) modifier else modifier.then(nextStop(i)), number = i) {
+                                val left = tiles.indices - chosen.toSet() - i
+                                tap(chosen + i, left.firstOrNull { it > i } ?: left.lastOrNull())
+                            }
                         }
                     }
                 }

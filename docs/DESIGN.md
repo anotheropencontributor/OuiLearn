@@ -43,7 +43,7 @@ When the reviews go past the daily maximum, new words pause by themselves. The p
 
 ### After a break
 
-Someone who comes back after two weeks finds a pile of reviews, and a pile is a reason to leave again. So Today says **Good to see you again** and offers as many cards as the daily goal, with **Study all** under it for those who want everything. The cards most likely to be remembered come first. They are the quickest to answer and gain the most from a review now, and the ones already forgotten lose little by waiting. The streak that ended isn't mentioned.
+Someone who comes back after two weeks finds a pile of reviews, and may leave again at the sight of it. So Today says **Good to see you again** and offers as many cards as the daily goal, with **Study all** under it for those who want everything. The cards most likely to be remembered come first. They are the quickest to answer and gain the most from a review now, and the ones already forgotten lose little by waiting. The streak that ended isn't mentioned.
 
 New words wait until the pile is down to the daily goal, since each one would add to it. That changes what some learners are used to, so anyone who had the app before is asked first, on the day it would matter.
 
@@ -133,13 +133,15 @@ A window or tablet with room for three cards has the routine as the third, so it
 
 The practice tiles are the learner's to arrange, since they know best which exercises they come back to. On a tablet they grow into the room the day's cards and the next step leave, so the page fills the screen. On one held upright they stand two to a row as soon as that room has the height for it, because four across would be tall and mostly empty. On a computer they grow too, but to a quarter of the window's height at most, because taller ones would be mostly empty. Tiles there are wide and low, so the icon stands to the right of the text, which can then be larger. If a name doesn’t fit beside it, all the names get a little smaller, and only when that isn’t enough does every icon go above its text, as on a phone. Where a large window has room for at least two rows under them, the tiles stay low and expressions at the learner's level take that room, unless words that keep slipping are listed there. Tiles left over at the end share the last row, and a wide window has a column less where one would stand alone, so no gap is left beside them. The topics and the tenses in Conjugation don't leave a tile beside an empty half either.
 
+A tall phone can have room left under the tiles, for instance with only two of them. One more row stands there then, with the lesson that fits, or a text or some practice if the page or the routine already has a lesson. It comes last because it matters least, and nothing else on the page moves for it. It only shows where the page holds it whole without scrolling. That is decided when the learner comes to the page, so the row doesn't appear while they are reading. A learner who would rather have something else there can add a tile, which takes its place.
+
 A tile held for a moment, or **Edit**, lets the tiles be dragged, taken off, or added, also with a keyboard and a screen reader. That ends with **Done**, a tap beside the tiles or on the tab, and when another page opens, so Today is always ready to use when the learner comes back. Turning the phone or a look at another app doesn't end it. Every change is saved as it is made, so nothing is lost. Until a learner changes them, they follow their level. Every exercise under **Practice** in Learn can be a tile. **Small words**, **Which tense?**, **Listen to a text**, and **What would you say?** only become one when the learner adds them.
 
 A new learner sees less. For the first six study days, or until they have done ten things, the tiles are easy ones: a very short text, **Le or la?**, Topics, and Conjugation. A small phone shows only the first two. If **Next for you** is a text already, a phone offers Expressions instead of a second one. A wide window has the start of the text in place of its tile, with Expressions as the fourth tile. In two columns the tiles stand beside the text and end level with it, and without the text they are one row of four.
 
 From the second day the learner's words so far come below. On the first day there are none, and a maximised window has expressions at the learner's level in their place, so the page doesn't end halfway down with nothing under it. They wait until the short text shows whole, since that is what the learner is meant to read. These tiles can be edited like any others from the first day, and a learner who changes them keeps them.
 
-Once the day's cards are done, the panel turns grey and lists words that keep slipping, with a button to practise them. **Learn 5 more** stays beside it, so the end of the day's cards is never a closed door. Eight new cards answered once are eight reviews, short of a goal of fifteen. So while cards in their first steps are all that is left and the goal isn't met, **Study them now** comes before new words.
+Once the day's cards are done, the panel turns grey and lists words that keep slipping, with a button to practise them. **Learn 5 more** stays beside it, for anyone who has time left. Eight new cards answered once are eight reviews, short of a goal of fifteen. So while cards in their first steps are all that is left and the goal isn't met, **Study them now** comes before new words.
 
 The page fits on a phone of regular size without scrolling. On a small phone or with large text it scrolls, and a fade at the bottom shows that there is more.
 
@@ -166,7 +168,7 @@ Mistakes English speakers make (*je suis 20 ans*, *actuellement*, *depuis* with 
 
 ### A trainer's first page
 
-Conjugation, Small words, Which tense?, Le or la, and the three phrase trainers open on the same page, and Common mistakes has its card over the list of mistakes. One blue card says what will be asked, with **Start** and **Change**, so a learner who knows what they want is one tap from the first question. The card has the last result and its date. In Conjugation, Small words, and Which tense? it says **Recommended for A2**, or another level, for as long as the tenses or groups follow the learner's level, since nobody chose those. That stands over the title, as the first line does on the cards for the next lesson and the next text. In Small words and Which tense? the title is **10 questions from**, and up to four groups follow it, each on a ground of its own, since names such as *À or de* and *Ce qui or ce que* run into each other in one line. More than that are only counted. Whether the answers are typed is left to **Change**. **Change** has an outline, and the two buttons that add the trainer to Today and the routine share one line, with "Add to" said once. It has no line for a choice of their own, which they know they made. Every option is behind **Change**, where it doesn't have to be read past each time.
+Conjugation, Small words, Which tense?, Le or la, and the three phrase trainers open on the same page, and Common mistakes has its card over the list of mistakes. One blue card says what will be asked, with **Start** and **Change**, so a learner who knows what they want is one tap from the first question. The card has the last result and its date. In Conjugation, Small words, and Which tense? it says **Recommended for A2**, or another level, for as long as the tenses or groups follow the learner's level, since nobody chose those. That stands over the title, as the first line does on the cards for the next lesson and the next text. In Small words and Which tense? the title is **10 questions from**, and up to four groups follow it, each on a ground of its own, since names such as *À or de* and *Ce qui or ce que* run into each other in one line. More than that are only counted. Whether the answers are typed is left to **Change**. **Change** has an outline. The two buttons that add the trainer to Today and the routine stand under the card and not in it, since they start nothing. They share one line, with "Add to" said once. It has no line for a choice of their own, which they know they made. Every option is behind **Change**, where it doesn't have to be read past each time.
 
 Below the card are single choices to start at once: one tense, one kind of question, or endings only. Le or la has only three, so the one on the card isn't there a second time. A tile starts with its name, which is what a learner looks for on a page of sixteen. A tense has an example and its meaning under the name, because *je parlais* says more to a beginner than *imparfait*. Starting one of these leaves the learner's own choice and its last result as they were.
 
@@ -184,11 +186,11 @@ The first page shows each group with a few words of French, like the tenses in C
 
 Four groups are ticked at first, the ones that matter most at the learner's level, and the ticks follow the level until the learner changes them. With every group up to the level, ten questions would hold about one of each, and nobody learns a rule from one question. The trainer doesn't note which groups go badly, since FSRS is the one place that remembers what a learner knows. A lesson opens the trainer on what it has just taught, and a routine on the group it names. Neither changes the ticks, since the learner didn't choose those questions as their own practice.
 
-From B1 the word is typed. Picking *en* from two choices is right half the time, and by then the learner has to find the word without a list. A typed word outside the choices can still be French (*chez* for *à*), so the page shows the choices and lets the learner try again. For the ones most likely to be typed, such as *qui* for *ce qui*, it also says why they don't fit. All of that stands under the field and starts with the word that was typed, since above the field it read like a part of the question.
+From B1 the word is typed. Picking *en* from two choices is right half the time, and by then the learner has to find the word without a list. A typed word outside the choices counts as a mistake when it is wrong in the sentence, and the answer says why, as for *qui* in *Tout ce qui brille n'est pas or*. The learner knew what was asked, and another try would only hide the gap in what they know. Some words outside the choices are good French there, such as *le* for *du* in *Je mange du pain*, and for a rarer word such as *chez* the app can't tell. Those aren't counted: the page shows the choices and lets the learner try again. That reply stands under the field and starts with the word that was typed, since above the field it read like a part of the question.
 
 The order of pronouns has tiles instead of a gap, since the words are easy and their places aren't. In *donne-le-moi* each word is a tile of its own, and so is each hyphen, since where it goes is part of the rule. *Ne me le donne pas* has none, so its tiles offer one that stays behind. The first word has a small letter, or the sentence would start itself.
 
-The wrong tile often makes good French with another meaning: *Allez-y* for *Allez-vous-en*. The rule on the order says nothing about that, so a learner who used the tile also reads what it would mean. **Check** waits until there are enough tiles for the whole sentence, here and in lessons. Half a sentence would be marked wrong for what is missing, and the learner would never hear about the word they weren't sure of. A line under the buttons says how many tiles are still to come, since *Allez-y avant la nuit* looks whole and a grey button gives no reason.
+The wrong tile often makes good French with another meaning: *Allez-y* for *Allez-vous-en*. The rule on the order says nothing about that, so a learner who used the tile also reads what it would mean. **Check** works with any number of tiles, here and in lessons. A sentence can look whole with a tile missing (*Allez-y avant la nuit*), and a button that stays grey gives no reason.
 
 A tile can be dragged as well as tapped, since one word in the wrong place used to mean taking out all those after it. Tapping is still the quickest way to build a sentence. A finger drags a tile sideways at once. Up and down belong to the page where it scrolls, so there the tile is held for a moment first. A swipe never leaves a round, so dragging sideways takes nothing away from the page. Once the sentence is long enough, the line under the buttons says that tiles can be dragged, because that is when a learner looks at the order.
 
@@ -330,7 +332,7 @@ A long list shows its first rows, with a button for the rest. That button is abo
 
 One deep panel on a page says what to do next, and its button is the filled one. The paler blue is for what is chosen or open. Red marks what went wrong. **Again** is pressed many times a day, so in the dark its red is mixed with grey.
 
-Any area that scrolls shows a soft fade at the bottom while there is more below, so nothing is missed on a small phone. On a phone or a tablet a down arrow stands on it. On a computer the scroll bar does that job: it shows for a moment when a page opens, while the page scrolls, and when the mouse comes near it. With **Higher contrast** it stays.
+Any area that scrolls shows a soft fade at the bottom while there is more below, so nothing is missed on a small phone. On a phone or a tablet a down arrow stands on it, and there is no scroll bar on any page. On a computer the scroll bar does that job: it shows for a moment when a page opens, while the page scrolls, and when the mouse comes near it. With **Higher contrast** it stays.
 
 The cue stays hidden when the content fits or is only a little too tall. The arrow steps aside while a page's Start button is under it, and the fade stays. Today shows the fade alone. It ends in the page's own colour just above the floating tabs, so that it is seen in full, and it shows as soon as anything is hidden under them. `check_repo.py` fails if a scrolling screen or dialog doesn't use the shared `ScrollCueBox` or `LazyScrollCueBox`, unless a `// scroll-cue:` comment says why it needs none.
 
@@ -429,6 +431,10 @@ On a wide window the word opened from a list stands beside it, and what it links
 A number that counts words opens those words. In Progress, the words known open the list of them, and each level opens what the learner has begun of it, so the list holds as many as the numbers beside it say.
 
 Vibration and sound mark only what the learner did: a right or wrong answer, a grade, a word sorted, a tab changed (vibration only), a finished lesson, and the daily goal. The sounds are three short, soft mallet notes made for the app, rising for a right answer and resolving for a finished lesson or goal. There is no sound for a wrong answer or for moving around the app. Sounds are on by default and can be turned off in Settings. They have their own volume and stay silent when the phone is on silent or vibrate. Confetti is kept for the daily goal, a new best streak, and a lesson finished with stars, and it has its own switch.
+
+A short message at the foot, such as "Now in use" with **Undo**, belongs to the page where it comes up, and is over once the learner goes to another. It used to come up afresh on each page, so three quick steps showed it three times. Some changes close their own page, such as deleting a note, or open another, such as adding a week, and then the message belongs on both. There is one message at a time. The newest is about what the learner just did, and one that waited its turn would come too late to be of use.
+
+**Undo** takes back what its message names and nothing else. Where a later change can be kept apart, it stays. Where it can't, as with a step's days in the routine that the step was just added to, the message goes as soon as that change is made.
 
 ### Looking up a word from another app
 
@@ -580,9 +586,13 @@ It goes by the week in use and not by the date, so it is as true for someone ahe
 
 A routine can go from one learner to another, or to a second device, as a message with a code at its end. The message says in words what the routine asks for, so it is of use to someone without the app, and any app that sends text can carry it. The code holds the name, steps, and days alone. A text of the sender's own that the routine names goes along in full under it, since nobody could read it otherwise. Nothing comes back to whoever sent it, and the app says what the message holds before it is sent.
 
-A routine that arrives is shown before it changes anything. Using it leaves the level, the daily goal, new cards a day, the goals, and the streak as they were, and the routine it replaces is kept to go back to. The exception is a routine with the same name as the one in use, which is nearly always a newer copy from the same person. A teacher who sends one each week would otherwise fill the list with old ones, so it takes the other's place, and the page offers to keep both.
+A routine that arrives is shown before it changes anything. Using it leaves the level, the daily goal, new cards a day, the goals, and the streak as they were, and the routine it replaces is kept to go back to. The exception is a routine with the same name as one in use or saved, which is nearly always a newer copy from the same person. A teacher who sends one each week would otherwise fill the list with old ones, so it takes the other's place, and the page offers to keep both.
 
 An older version can't show a step it doesn't know, and an update doesn't bring back what was left out. So the message names the version it needs, where the reader still has it in hand. It also says where to get the app, since a routine is often sent to someone who has never heard of it.
+
+### Adding a step
+
+A new step is set up first and added with **Save**. It used to be in the routine as soon as it was tapped, so a tap out of curiosity left a step behind to take out again, and Today asked for it at once. A step that is there already changes as it is touched, like a setting, since there is nothing to back out of and **Undo** brings back one that was taken out.
 
 ### Routines in weeks
 
@@ -606,13 +616,15 @@ The pages say routine and week, never course or class. Someone who learns alone 
 
 ### Several routines at once
 
-Someone who takes two courses, or a course and a plan of their own, had to choose one or copy steps by hand from one to the other. Up to three can now be in use. More would make a day that nobody finishes, and three cover two classes and what someone wants for themselves.
+Someone who takes two courses, or a course and a plan of their own, had to choose one or copy steps by hand from one to the other. Up to five can now be in use, which is room for four courses and what someone wants for themselves. A limit stays because the day has to be finished: every routine adds steps to it, and the page says how many before the learner adds one more.
 
-The day stays one list. A tab or a card for each routine would show three lists, each with its own ticks, and the learner would have to add them up. What two of them ask for is done once, with the larger amount: 15 right answers are 15, whoever asked for them. Adding them up would punish someone for having two teachers who agree. The line under a step says whose it is, because a student may want to finish what is due tomorrow first. Of the few steps the card has room for, the first ones come from different routines, so none is out of sight because it is second.
+The day stays one list. A tab or a card for each routine would show three lists, each with its own ticks, and the learner would have to add them up. What two of them ask for is done once, with the larger amount: 15 right answers are 15, whoever asked for them. Adding them up would punish someone for having two teachers who agree. The line under a step says whose it is, because a student may want to finish what is due tomorrow first. The first steps on the card come from different routines, and the card has a line for each routine that still asks for something, so none is out of sight because it is second.
 
 There is one streak and one daily goal, as there is one learner. A day counts once everything asked for that day is done. A week off in one class doesn't make a rest day while the other has steps, but it asks for nothing, so the day is easier. The first routine holds the goals and the reminder, and changing which is first changes neither.
 
 The two buttons name what happens to the routine someone has, *beside* or *instead of*, because **Use this routine** alone would leave them guessing. Beside is the plain choice, since nothing is lost by it. The page says how many steps the fullest day would then have, before the choice and as a number, not as a warning. Someone who has only flashcards has nothing to put it beside, so the page asks nothing.
+
+Together they are called **Active routines** on every page. **Your routine** is the name of a routine that was never given one, so **Your routines** over it looked like the same thing twice. With one in use, its own name is the heading. **My routines** is the page for all of them, the saved ones too.
 
 When a class is over while another goes on, Today offers to put it away. With one routine in use there is nothing to go on with, so its card says only that the last week is over.
 
@@ -627,7 +639,7 @@ The app asks about it once, in a dialog over Today:
 - Not after nine days of study or ten lessons and texts. By then the learner has a way of their own.
 - Never when they have a routine of their own, or have had the plan open.
 
-No is final. The plan stays on Progress for as long as someone is new, and always in **My routines**, so nothing is lost by saying it.
+No is final. The plan stays on Progress for as long as someone is new, and always in **My routines**, so nothing is lost by saying it. Someone who picked the wrong level at first finds it there again for the right one.
 
 ### No server
 

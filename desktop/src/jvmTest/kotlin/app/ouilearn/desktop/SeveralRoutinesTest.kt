@@ -58,6 +58,12 @@ class SeveralRoutinesTest {
         for (routine in beside) checkNotNull(container.routines.useBeside(routine))
     }
 
+    private val others = arrayOf(
+        Routine(name = "Verbs", items = listOf(item(RoutineKind.Conjugation))),
+        Routine(name = "Evenings", items = listOf(item(RoutineKind.LinkingWords), item(RoutineKind.LeOuLa, 5))),
+        Routine(name = "Exam", items = listOf(item(RoutineKind.Mistakes, 1), item(RoutineKind.LeOuLa, 20))),
+    )
+
     private fun DesktopApp.usesWeek(course: Course, week: Int) = runBlocking { checkNotNull(container.routines.useBeside(course.week(week)!!.toUse(course.name, container.courses.keep(course).id))) }
 
     @Test
@@ -78,16 +84,16 @@ class SeveralRoutinesTest {
     }
 
     @Test
-    fun aFourthRoutineWaitsUntilOneIsPaused() = withApp { app ->
-        app.uses(club, Routine(name = "Verbs", items = listOf(item(RoutineKind.Conjugation))))
+    fun aSixthRoutineWaitsUntilOneIsPaused() = withApp { app ->
+        app.uses(club, *others)
         runDesktopComposeUiTest(width = 412, height = 1600) {
-            setContent { Screens(app, launch = Launch.Received(RoutineCode.write(Routine(name = "Fourth", items = listOf(item(RoutineKind.Constructions))))), onLaunchHandled = {}) }
-            waitFor("You’re using 3 routines, the most there can be. Pause one in My routines to use this one.")
+            setContent { Screens(app, launch = Launch.Received(RoutineCode.write(Routine(name = "Sixth", items = listOf(item(RoutineKind.Constructions))))), onLaunchHandled = {}) }
+            waitFor("You’re using 5 routines, the most there can be. Pause one in My routines to use this one.")
             onAllNodes(hasText("Use it beside your routines")).onFirst().assertIsNotEnabled()
             assertTrue(texts().none { "instead of" in it })
             click("Save for later")
-            waitFor { app.settings.savedRoutines.any { it.name == "Fourth" } }
-            assertEquals(3, app.settings.routinesInUse.size)
+            waitFor { app.settings.savedRoutines.any { it.name == "Sixth" } }
+            assertEquals(5, app.settings.routinesInUse.size)
         }
     }
 
@@ -98,10 +104,24 @@ class SeveralRoutinesTest {
         runBlocking { repeat(12) { app.container.activityProgress.recordGenderRight() } }
         for (width in listOf(412, 1440)) runDesktopComposeUiTest(width = width, height = 1000) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
-            waitFor("Your routines")
+            waitFor("Active routines")
             waitFor { texts().any { "12 of 15" in it } }
             waitFor { texts().any { "Both your routines" in it || "Your routine and Club" in it } }
             assertTrue(texts().any { it == "0 of 3 done" }, "${texts()}")
+        }
+    }
+
+    /** The card has a line for the next step of each, which two of them have in common here. A step says how many ask for it, or on the routine page which ones. */
+    @Test
+    fun fiveRoutinesEachHaveALineOnToday() = withApp { app ->
+        app.uses(club, *others)
+        for (width in listOf(412, 1440)) runDesktopComposeUiTest(width = width, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("4 of your routines")
+            for (step in listOf("Le or la?", "Conjugation", "Linking words", "Common mistakes")) waitFor(step)
+            waitFor("2 more steps")
+            click("Active routines")
+            waitFor { texts().any { "also in Club, Evenings, and Exam" in it } }
         }
     }
 
@@ -112,7 +132,7 @@ class SeveralRoutinesTest {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             click("Settings")
             click("Routine")
-            waitFor("For all your routines")
+            waitFor("For all active routines")
             waitFor { texts().any { "also in Club" in it } }
             assertTrue(!shows("Small words"))
             click("Club")
@@ -136,10 +156,12 @@ class SeveralRoutinesTest {
             click("Settings")
             click("Routine")
             click("Change")
-            waitFor("In use")
+            waitFor("Active routines")
             click("More for Club")
             click("Put first")
             waitFor { names() == listOf("Club", null) }
+            // The page follows a moment after the save, and until then the menu is that of the second place.
+            waitFor { texts().indexOf("Club") < texts().indexOf("Your routine") }
             click("More for Club")
             click("Rename")
             onAllNodes(hasSetTextAction()).onFirst().performTextReplacement("Library")
@@ -156,16 +178,73 @@ class SeveralRoutinesTest {
         }
     }
 
+    /** Putting one first gives it and the one before it each other's numbers. The page behind keeps to the one it had. */
+    @Test
+    fun thePageKeepsToTheRoutineThatIsPutFirst() = withApp { app ->
+        app.uses(club, *others)
+        fun first() = app.settings.routinesInUse.first().name
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            click("Club")
+            waitFor("Small words")
+            click("Change")
+            click("More for Club")
+            click("Put first")
+            waitFor { first() == "Club" }
+            click("Back")
+            waitFor("Small words")
+            // And when it is another that goes before it.
+            click("Change")
+            click("More for Verbs")
+            click("Put first")
+            waitFor { first() == "Verbs" }
+            click("Back")
+            waitFor("Small words")
+            click("More options")
+            click("Pause")
+            waitFor { app.settings.routinesInUse.none { it.name == "Club" } }
+            waitFor("Conjugation")
+            click("Undo")
+            waitFor("Small words")
+        }
+    }
+
+    /** A new name must not make the page lose the routine once another is put before it. */
+    @Test
+    fun thePageKeepsToARoutineThatWasRenamed() = withApp { app ->
+        app.uses(club)
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            waitFor("Expressions and idioms")
+            click("More options")
+            click("Rename")
+            onNode(hasSetTextAction()).performTextReplacement("Evening plan")
+            click("Save")
+            waitFor { app.settings.routine.name == "Evening plan" }
+            waitFor("Evening plan")
+            click("Change")
+            click("More for Club")
+            click("Put first")
+            waitFor { app.settings.routine.name == "Club" }
+            click("Back")
+            waitFor("Expressions and idioms")
+        }
+    }
+
     /** The routine page has a way back to fewer, and My routines says why there can't be a new one. */
     @Test
     fun oneIsPausedFromItsOwnPage() = withApp { app ->
-        app.uses(club, Routine(name = "Verbs", items = listOf(item(RoutineKind.Conjugation))))
+        app.uses(club, *others)
         runDesktopComposeUiTest(width = 412, height = 1600) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             click("Settings")
             click("Routine")
             click("Change")
-            waitFor("You’re using 3 routines, the most there can be. Pause one to use another.")
+            waitFor("You’re using 5 routines, the most there can be. Pause one to use another.")
             onAllNodes(hasText("New routine") and hasClickAction()).onFirst().assertIsNotEnabled()
             click("Back")
             click("Club")
@@ -173,10 +252,40 @@ class SeveralRoutinesTest {
             click("More options")
             click("Pause")
             waitFor("Paused, and kept in My routines")
-            waitFor { app.settings.routinesInUse.map { it.name } == listOf(null, "Verbs") }
+            waitFor { app.settings.routinesInUse.map { it.name } == listOf(null, "Verbs", "Evenings", "Exam") }
             waitFor { shows("Expressions and idioms") }
             click("Undo")
-            waitFor { app.settings.routinesInUse.map { it.name } == listOf(null, "Club", "Verbs") }
+            waitFor { app.settings.routinesInUse.map { it.name } == listOf(null, "Club", "Verbs", "Evenings", "Exam") }
+        }
+    }
+
+    /** Once read, a message doesn't come up again on the next page. */
+    @Test
+    fun aMessageStaysWithItsPage() = withApp { app ->
+        app.uses(club, *others)
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            click("Change")
+            for (name in listOf("Club", "Verbs")) {
+                click("More for $name")
+                click("Pause")
+                waitFor { app.settings.routinesInUse.none { it.name == name } }
+                waitFor("Paused, and kept in My routines")
+            }
+            assertEquals(1, onAllNodes(hasText("Undo")).fetchSemanticsNodes().size)
+            mainClock.advanceTimeBy(1_500)
+            assertTrue(shows("Undo"))
+            click("Back")
+            waitFor("For all active routines")
+            mainClock.advanceTimeBy(1_500)
+            assertTrue(!shows("Undo") && !shows("Paused, and kept in My routines"))
+            click("Back")
+            click("Today")
+            waitFor("Active routines")
+            mainClock.advanceTimeBy(1_500)
+            assertTrue(!shows("Undo"))
         }
     }
 

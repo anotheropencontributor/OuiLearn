@@ -349,9 +349,9 @@ fun GenderScreen(
                         result = s.trainerResults[Trainer.Gender],
                     )
                 },
-                choices = { layout ->
+                choices = {
                     // The one on the card above isn't offered a second time.
-                    TrainerHeading(stringResource(Res.string.trainer_or_one), top = if (layout == TrainerLayout.One) Spacing.m else 0.dp)
+                    TrainerHeading(stringResource(Res.string.trainer_or_one))
                     TrainerChoices((GenderPractice.entries - practice).map { which -> TrainerChoice(practiceName(which), practiceHelp(which)) { start(which) } })
                 },
                 worth = {

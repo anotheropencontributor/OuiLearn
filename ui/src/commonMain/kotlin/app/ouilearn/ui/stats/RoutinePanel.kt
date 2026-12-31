@@ -76,7 +76,7 @@ import app.ouilearn.ui.res.routine_more_steps
 import app.ouilearn.ui.res.routine_rest_day
 import app.ouilearn.ui.res.routine_title
 import app.ouilearn.ui.res.routine_week_off_streak
-import app.ouilearn.ui.res.routines_yours
+import app.ouilearn.ui.res.routines_active
 import app.ouilearn.ui.res.stats_calendar_studied
 import app.ouilearn.ui.routine.StepMark
 import app.ouilearn.ui.routine.StepName
@@ -126,7 +126,7 @@ internal fun RoutinePanel(
                 Box(within.padding(vertical = Spacing.s)) {
                     Beside(
                         main = {
-                            Text(if (t.inUse.size > 1) stringResource(Res.string.routines_yours) else routine.name ?: stringResource(Res.string.routine_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
+                            Text(if (t.inUse.size > 1) stringResource(Res.string.routines_active) else routine.name ?: stringResource(Res.string.routine_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
                         },
                     ) {
                         if (streak > 0) StreakLine(pluralStringResource(Res.plurals.celebrate_streak, streak, streak))

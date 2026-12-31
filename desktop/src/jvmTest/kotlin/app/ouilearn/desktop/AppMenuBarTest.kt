@@ -336,4 +336,21 @@ class AppMenuBarTest {
         assertNull(pressed(Key.W, ctrl = true))
         assertNull(pressed(Key.Escape))
     }
+
+    /** While a window is over the page only the menus get the keys, and they show one combination of several. */
+    @Test
+    fun everyCombinationOfAShortcutReachesItsEntry() {
+        assumeFalse(commandIsMeta())
+        val menus = listOf(BarMenu("Go", 'G', listOf(ShortcutAction.Search, ShortcutAction.Settings, ShortcutAction.Shortcuts, ShortcutAction.Back).map { AppShortcuts[it].let { s -> MenuEntry(s.action.name, s.menuKeys(), otherKeys = s.otherKeys()) {} } }))
+        fun pressed(key: Key, writes: Char = '\uFFFF', ctrl: Boolean = false, shift: Boolean = false) =
+            menus.entryFor(KeyEvent(key, KeyEventType.KeyDown, codePoint = writes.code, isCtrlPressed = ctrl, isShiftPressed = shift))?.name
+        assertEquals("Search", pressed(Key.K, ctrl = true))
+        assertEquals("Search", pressed(Key.F, ctrl = true))
+        assertEquals("Settings", pressed(Key.Comma, ctrl = true))
+        assertEquals("Shortcuts", pressed(Key.F1))
+        // On a French keyboard / is Shift and the key of the colon.
+        assertEquals("Shortcuts", pressed(Key.Semicolon, '/', ctrl = true, shift = true))
+        assertNull(pressed(Key.F, ctrl = true, shift = true))
+        assertNull(pressed(Key.Escape))
+    }
 }

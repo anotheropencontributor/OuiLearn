@@ -108,12 +108,16 @@ import kotlin.time.TimeSource
 /** One menu of the bar. Alt and [letter] open it. The entries that are null are lines between the others. */
 class BarMenu(val name: String, val letter: Char?, val entries: List<MenuEntry?>)
 
-/** What a menu offers. [keys] do the same from anywhere, and [checked] is null for what can't be on or off. */
+/**
+ * What a menu offers. [keys] do the same from anywhere, and so do the [otherKeys], which the menu doesn't show.
+ * [checked] is null for what can't be on or off.
+ */
 class MenuEntry(
     val name: String,
     val keys: KeyCombo? = null,
     val enabled: Boolean = true,
     val checked: Boolean? = null,
+    val otherKeys: List<KeyCombo> = emptyList(),
     val onClick: () -> Unit,
 )
 
@@ -410,11 +414,13 @@ internal fun MenuBarState.onUnusedKey(event: KeyEvent): Boolean {
 
 /** The entry whose keys [event] presses. The window asks once no page has used them, as Java's menus did. */
 internal fun List<BarMenu>.entryFor(event: KeyEvent): MenuEntry? {
-    if (event.type != KeyEventType.KeyDown || event.isShiftPressed || event.isMetaPressed) return null
+    if (event.type != KeyEventType.KeyDown || event.isMetaPressed) return null
+    // Many keyboards write / with Shift.
+    if (event.isShiftPressed && event.utf16CodePoint != '/'.code) return null
     return firstNotNullOfOrNull { menu ->
         menu.entries.firstOrNull { entry ->
             val keys = entry?.keys ?: return@firstOrNull false
-            keys.matches(event) || (keys.key == Key.Enter && event.key == Key.NumPadEnter && event.isCtrlPressed == keys.command && event.isAltPressed == keys.alt)
+            keys.matches(event) || entry.otherKeys.any { it.matches(event) } || (keys.key == Key.Enter && event.key == Key.NumPadEnter && event.isCtrlPressed == keys.command && event.isAltPressed == keys.alt)
         }
     }?.takeIf { it.enabled }
 }

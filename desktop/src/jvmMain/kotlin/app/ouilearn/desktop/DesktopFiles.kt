@@ -15,6 +15,7 @@ import app.ouilearn.data.AssetLoader
 import app.ouilearn.data.DocumentFiles
 import java.io.File
 import java.io.FileOutputStream
+import java.io.IOException
 import java.io.SyncFailedException
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
@@ -40,18 +41,29 @@ object PathFiles : DocumentFiles<String> {
         val target = File(file).absoluteFile
         val folder = target.parentFile
         folder?.mkdirs()
+        val partial = File(folder, target.name + PARTIAL)
         // A folder that takes no new file, or a link standing for a file elsewhere, is written straight through.
-        if (folder == null || !Files.isWritable(folder.toPath()) || Files.isSymbolicLink(target.toPath())) {
+        if (folder == null || Files.isSymbolicLink(target.toPath()) || !folder.takes(partial)) {
             target.writeToDisk(bytes)
             return
         }
-        val partial = File(folder, target.name + PARTIAL)
         try {
             partial.writeToDisk(bytes)
             Files.move(partial.toPath(), target.toPath(), StandardCopyOption.REPLACE_EXISTING)
         } finally {
             partial.delete()
         }
+    }
+
+    /**
+     * Whether [file] can be made in this folder and taken away again, since a move needs both. On Windows, Java can say no of a
+     * network folder that does take files, so it is tried.
+     */
+    private fun File.takes(file: File): Boolean = Files.isWritable(toPath()) || try {
+        file.createNewFile()
+        file.delete()
+    } catch (_: IOException) {
+        false
     }
 
     /** Waits until the bytes are on the disk itself: the oldest backup goes once a new one is there, and the power can go at any time. */

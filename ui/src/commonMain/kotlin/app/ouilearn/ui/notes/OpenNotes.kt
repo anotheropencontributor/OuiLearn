@@ -41,6 +41,7 @@ import app.ouilearn.ui.res.note_emptied
 import app.ouilearn.ui.res.note_kept
 import app.ouilearn.ui.res.notes_add_tile
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -53,8 +54,24 @@ import org.jetbrains.compose.resources.StringResource
 /** A note to open: one that is there, or a new one with its [title]. */
 data class NoteStart(val id: String, val title: String? = null)
 
-/** A line at the foot of the page in front, with at most one thing to do about it. [about] is the ID of the draft it speaks of. */
-class NoteMessage(val text: StringResource, val action: StringResource? = null, val about: String? = null, val act: suspend () -> Unit = {})
+/**
+ * A line at the foot of the page in front, with at most one thing to do about it. [about] is the ID of the draft it
+ * speaks of, and [of] the name that stands in [text]. It goes once what it does no longer [fits].
+ */
+class NoteMessage(
+    val text: StringResource,
+    val action: StringResource? = null,
+    val about: String? = null,
+    val of: StringResource? = null,
+    val fits: Flow<Boolean>? = null,
+    val act: suspend () -> Unit = {},
+) {
+    /** The page it came up on, and the one that closed or opened with the change. */
+    internal val pages = mutableListOf<String>()
+
+    /** Whether it was there long enough to be read, so that it doesn't come up again on the next page. */
+    internal var wasSeen = false
+}
 
 /**
  * The note open beside the pages, which stays open from page to page, and what is said after a note was
@@ -159,8 +176,31 @@ class OpenNotes(private val data: DataServices) : ViewModel() {
         _message.value = NoteMessage(text, Res.string.action_undo, act = undo)
     }
 
+    /** The same for an [undo] that is right only while it [fits]. [of] is the name in [text]. */
+    fun say(text: StringResource, fits: Flow<Boolean>?, of: StringResource? = null, undo: suspend () -> Unit) {
+        _message.value = NoteMessage(text, Res.string.action_undo, of = of, fits = fits, act = undo)
+    }
+
     fun say(message: NoteMessage) {
         _message.value = message
+    }
+
+    /** Drops what was said last. After a restore, its **Undo** would put back something of the progress from before. */
+    fun unsay() { _message.value = null }
+
+    /**
+     * Whether [message] is for the [page] now in front. It stays with the page it came up on, and is over once
+     * the learner goes to another. A change can close its page, as deleting a note does, or open one, as adding a week
+     * does. The message then belongs on both.
+     */
+    internal fun belongsOn(page: String, message: NoteMessage): Boolean {
+        if (page in message.pages) return true
+        if (message.pages.isNotEmpty() && (message.wasSeen || message.pages.size > 1)) {
+            said(message)
+            return false
+        }
+        message.pages += page
+        return true
     }
 
     fun said(message: NoteMessage) = _message.update { if (it === message) null else it }

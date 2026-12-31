@@ -85,8 +85,10 @@ import app.ouilearn.ui.components.NextKeyHint
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.WholeWords
 import app.ouilearn.ui.components.linesToSize
+import app.ouilearn.ui.components.pageFoot
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberFoldColumns
+import app.ouilearn.ui.study.rememberSettled
 import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.flow.first
 
@@ -178,7 +180,7 @@ internal fun SetupColumn(
                 }
             }
             Column(
-                Modifier.padding(start = SETUP_EDGE, end = SETUP_EDGE, top = Spacing.m, bottom = Spacing.l),
+                Modifier.pageFoot().padding(start = SETUP_EDGE, end = SETUP_EDGE, top = Spacing.m, bottom = Spacing.l),
                 verticalArrangement = Arrangement.spacedBy(Spacing.m),
             ) {
                 foot()
@@ -301,10 +303,11 @@ internal fun OnceThere(there: Boolean, coming: @Composable () -> Unit, page: @Co
     ) { shown -> if (shown) page() else Box(Modifier.fillMaxSize()) { coming() } }
 }
 
-/** The one filled button of a page. Enter presses it too. */
+/** The one filled button of a page. Enter presses it too. The second tap of a double one on the page before doesn't. */
 @Composable
 internal fun MainButton(label: String, enabled: Boolean, onClick: () -> Unit) {
-    Button(onClick = onClick, shapes = pressShapes(), enabled = enabled, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
+    val settled = rememberSettled()
+    Button(onClick = { if (settled()) onClick() }, shapes = pressShapes(), enabled = enabled, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
         Text(label, textAlign = TextAlign.Center, modifier = Modifier.weight(1f, fill = false))
         NextKeyHint(Modifier.padding(start = Spacing.m))
     }

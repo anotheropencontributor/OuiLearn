@@ -195,6 +195,7 @@ fun AboutScreen(onBack: () -> Unit) {
             ) { barActions ->
                 TopAppBar(
                     title = { BarTitle(stringResource(Res.string.about_title)) },
+                    actions = barActions,
                     navigationIcon = {
                         Tip(stringResource(Res.string.action_back)) {
                             IconButton(onClick = onBack) {

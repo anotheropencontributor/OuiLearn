@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -34,6 +35,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
@@ -55,6 +57,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.routine.Course
 import app.ouilearn.core.routine.ReadyMade
@@ -79,6 +82,7 @@ import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.TWO_PANE_WIDTH
+import app.ouilearn.ui.components.WholeWords
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.panelOutline
@@ -109,8 +113,8 @@ import app.ouilearn.ui.res.routine_rename
 import app.ouilearn.ui.res.routine_steps_count
 import app.ouilearn.ui.res.routine_title
 import app.ouilearn.ui.res.routine_week
+import app.ouilearn.ui.res.routines_active
 import app.ouilearn.ui.res.routines_full
-import app.ouilearn.ui.res.routines_in_use
 import app.ouilearn.ui.res.routines_more
 import app.ouilearn.ui.res.routines_most_mine
 import app.ouilearn.ui.res.routines_none
@@ -143,10 +147,17 @@ fun RoutinesScreen(onBack: () -> Unit, onOpen: (code: String) -> Unit, onCourse:
     // outside the columns, or a phone turned while a name is typed would empty it.
     var renamed by rememberSaveable { mutableStateOf<String?>(null) }
     // The page waits for the names of topics, lessons, and texts, rather than changing them under the eyes.
-    val plans = remember(settings?.savedRoutines, settings?.routinesInUse, settings?.startLevel) {
-        settings?.let { s -> Routine(items = (s.savedRoutines + s.routinesInUse).flatMap { it.items } + ReadyMade.of(s.startLevel).flatMap { it.routine(s.startLevel, "").items }) }
+    val firstWeeks = stringResource(Res.string.routine_first_weeks)
+    val kept = courses?.like(Course(firstWeeks, emptyList()))?.course?.weeks?.flatMap { it.items }
+    val plans = remember(settings?.savedRoutines, settings?.routinesInUse, settings?.startLevel, courses != null, kept) {
+        settings?.takeIf { courses != null }?.let { s ->
+            Routine(items = (s.savedRoutines + s.routinesInUse).flatMap { it.items } + kept.orEmpty() + ReadyMade.of(s.startLevel).flatMap { it.routine(s.startLevel, "").items })
+        }
     }
-    val titles = plans?.let { rememberStepTitles(it) }
+    val named = plans?.let { rememberNamed(it) }
+    val titles = named?.mapValues { it.value.title }
+    // Once the learner has the plan, it is among the saved ones. One from another level leaves room for one at this level.
+    val offersPlan = kept == null || kept.none { named?.get(it.step)?.level == settings?.startLevel }
     ComeInWith(ready = settings != null && courses != null && titles != null)
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val columns = LocalWideLayout.current && maxWidth >= TWO_PANE_WIDTH * readingScale()
@@ -164,11 +175,11 @@ fun RoutinesScreen(onBack: () -> Unit, onOpen: (code: String) -> Unit, onCourse:
                             val sides = rememberFoldColumns(Spacing.xxl)
                             Row(Modifier.padding(top = Spacing.xl).then(sides.modifier), horizontalArrangement = Arrangement.spacedBy(sides.gap)) {
                                 Saved(s, weeks, names, vm, columns, onBack, onOpen, onCourse, onPaste, onInUse, { renamed = it }, Modifier.weight(sides.first))
-                                Ready(s, weeks, names, columns, onOpen, onFirstWeeks, Modifier.weight(sides.second))
+                                Ready(s, offersPlan, names, columns, onOpen, onFirstWeeks, Modifier.weight(sides.second))
                             }
                         } else {
                             Saved(s, weeks, names, vm, columns, onBack, onOpen, onCourse, onPaste, onInUse, { renamed = it }, Modifier.padding(top = Spacing.xl))
-                            Ready(s, weeks, names, columns, onOpen, onFirstWeeks, Modifier.padding(top = Spacing.l))
+                            Ready(s, offersPlan, names, columns, onOpen, onFirstWeeks, Modifier.padding(top = Spacing.l))
                         }
                         Quiet(stringResource(Res.string.routines_note), Modifier.padding(top = Spacing.l))
                     }
@@ -207,52 +218,69 @@ private fun InUseNow(routine: Routine) {
     }
 }
 
-/** The routines in use, one under the other or on a wide page side by side with their steps, and how many there can be. */
+/** The routines in use, as rows of one panel or on a wide page side by side with their steps, and how many there can be. */
 @Composable
 private fun SeveralInUse(s: Settings, titles: Map<RoutineStep, String>, vm: RoutineViewModel, columns: Boolean, onOpen: (Int?) -> Unit, onRename: (Routine) -> Unit) {
     val inUse = s.routinesInUse
-    GroupHeading(stringResource(if (s.routine.enabled) Res.string.routines_in_use else Res.string.routines_off), Modifier.padding(bottom = Spacing.s))
+    GroupHeading(stringResource(if (s.routine.enabled) Res.string.routines_active else Res.string.routines_off), Modifier.padding(bottom = Spacing.s))
     if (columns) {
-        Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
-            inUse.forEachIndexed { at, one -> OneInUse(one, at, titles, vm, columns, Modifier.weight(1f).fillMaxHeight(), { onOpen(one.beside) }) { onRename(one) } }
+        // Four stand two by two, so that none is alone in a row.
+        val most = if (inUse.size == 4) 2 else IN_A_ROW
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+            inUse.withIndex().chunked(most).forEach { row ->
+                Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
+                    row.forEach { (at, one) -> OneInUse(one, at, titles, vm, Modifier.weight(1f).fillMaxHeight(), { onOpen(one.beside) }) { onRename(one) } }
+                    if (inUse.size > most) repeat(most - row.size) { Spacer(Modifier.weight(1f)) }
+                }
+            }
         }
     } else {
-        Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-            inUse.forEachIndexed { at, one -> OneInUse(one, at, titles, vm, columns, Modifier.fillMaxWidth(), { onOpen(one.beside) }) { onRename(one) } }
+        val scheme = MaterialTheme.colorScheme
+        Card(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large, colors = CardDefaults.cardColors(scheme.primaryContainer, scheme.onPrimaryContainer), border = panelOutline()) {
+            inUse.forEachIndexed { at, one ->
+                if (at > 0) HorizontalDivider(Modifier.padding(horizontal = Spacing.l), color = scheme.onPrimaryContainer.copy(alpha = LINE_ON_BLUE))
+                NameInUse(one, at, vm, Modifier.clickable(role = Role.Button) { onOpen(one.beside) }) { onRename(one) }
+            }
         }
     }
     Quiet(stringResource(if (inUse.size < Routine.MAX_IN_USE) Res.string.routines_together else Res.string.routines_most_mine, Routine.MAX_IN_USE), Modifier.padding(top = Spacing.m))
 }
 
-/** One of several routines in use, the one [at] this place among them: a press opens it, and the menu puts it first, pauses, or renames it. */
+/** One of several routines in use with its steps, as a panel. A press opens it. */
 @Composable
-private fun OneInUse(routine: Routine, at: Int, titles: Map<RoutineStep, String>, vm: RoutineViewModel, steps: Boolean, modifier: Modifier, onOpen: () -> Unit, onRename: () -> Unit) {
+private fun OneInUse(routine: Routine, at: Int, titles: Map<RoutineStep, String>, vm: RoutineViewModel, modifier: Modifier, onOpen: () -> Unit, onRename: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
+    Card(onOpen, modifier.semantics { role = Role.Button }, shape = MaterialTheme.shapes.large, colors = CardDefaults.cardColors(scheme.primaryContainer, scheme.onPrimaryContainer), border = panelOutline()) {
+        NameInUse(routine, at, vm, onRename = onRename)
+        if (routine.items.isNotEmpty()) FirstSteps(routine, titles, STEPS_IN_USE, LocalContentColor.current, LocalContentColor.current, Modifier.padding(start = Spacing.l, end = Spacing.l, bottom = Spacing.l))
+    }
+}
+
+/** The name of a routine in use, the one [at] this place among them, with its week, its number of steps, and the menu that puts it first, pauses, or renames it. */
+@Composable
+private fun NameInUse(routine: Routine, at: Int, vm: RoutineViewModel, modifier: Modifier = Modifier, onRename: () -> Unit) {
     val notes = LocalOpenNotes.current
     val name = routine.name?.let { fr(it) } ?: stringResource(Res.string.routine_title)
-    Card(onOpen, modifier.semantics { role = Role.Button }, shape = MaterialTheme.shapes.large, colors = CardDefaults.cardColors(scheme.primaryContainer, scheme.onPrimaryContainer), border = panelOutline()) {
-        Row(Modifier.padding(start = Spacing.l, end = Spacing.xs, top = Spacing.s, bottom = Spacing.m)) {
-            Column(Modifier.weight(1f).padding(top = Spacing.s), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(name, style = MaterialTheme.typography.titleLarge)
-                val count = routine.items.size
-                Text(
-                    listOfNotNull(
-                        routine.week?.let { stringResource(Res.string.routine_week, it) },
-                        if (count == 0) stringResource(Res.string.routine_empty) else pluralStringResource(Res.plurals.routine_steps_count, count, count),
-                    ).joinToString(" · "),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-            }
-            PlanMenu(
-                name,
+    Row(modifier.padding(start = Spacing.l, end = Spacing.xs, top = Spacing.m, bottom = Spacing.m), verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(name, style = MaterialTheme.typography.titleLarge)
+            val count = routine.items.size
+            Text(
                 listOfNotNull(
-                    if (at > 0) stringResource(Res.string.routine_put_first) to { vm.putFirst(routine) } else null,
-                    stringResource(Res.string.routine_pause) to { vm.pause(routine, notes) },
-                    stringResource(Res.string.routine_rename) to onRename,
-                ),
+                    routine.week?.let { stringResource(Res.string.routine_week, it) },
+                    if (count == 0) stringResource(Res.string.routine_empty) else pluralStringResource(Res.plurals.routine_steps_count, count, count),
+                ).joinToString(" · "),
+                style = MaterialTheme.typography.bodyMedium,
             )
         }
-        if (steps && routine.items.isNotEmpty()) FirstSteps(routine, titles, STEPS_IN_USE, LocalContentColor.current, LocalContentColor.current, Modifier.padding(start = Spacing.l, end = Spacing.l, bottom = Spacing.l))
+        PlanMenu(
+            name,
+            listOfNotNull(
+                if (at > 0) stringResource(Res.string.routine_put_first) to { vm.putFirst(routine) } else null,
+                stringResource(Res.string.routine_pause) to { vm.pause(routine, notes) },
+                stringResource(Res.string.routine_rename) to onRename,
+            ),
+        )
     }
 }
 
@@ -303,12 +331,11 @@ private fun Saved(
 
 /** The routines that come with the app, for the learner's level. */
 @Composable
-private fun Ready(s: Settings, courses: List<KeptCourse>, titles: Map<RoutineStep, String>, panels: Boolean, onOpen: (code: String) -> Unit, onFirstWeeks: () -> Unit, modifier: Modifier) {
+private fun Ready(s: Settings, offersPlan: Boolean, titles: Map<RoutineStep, String>, panels: Boolean, onOpen: (code: String) -> Unit, onFirstWeeks: () -> Unit, modifier: Modifier) {
     val plan = stringResource(Res.string.routine_first_weeks)
     Column(modifier) {
         GroupHeading(stringResource(Res.string.routines_ready, s.startLevel.name), Modifier.padding(bottom = Spacing.xs))
-        // Once the learner has the plan, it is among the saved ones.
-        val plans = if (courses.like(Course(plan, emptyList())) == null) listOf(null) + ReadyMade.of(s.startLevel) else ReadyMade.of(s.startLevel)
+        val plans = if (offersPlan) listOf(null) + ReadyMade.of(s.startLevel) else ReadyMade.of(s.startLevel)
         Plans(plans, panels) { ready ->
             if (ready == null) return@Plans InWeeks(fr(plan), listOf(stringResource(Res.string.routine_first_weeks_line)), panels, onFirstWeeks) { Chevron() }
             val routine = ready.routine(s.startLevel, fr(stringResource(ready.label)))
@@ -468,7 +495,7 @@ private fun FirstSteps(plan: Routine, titles: Map<RoutineStep, String>, most: In
         plan.items.take(shown).forEach { item ->
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
                 Icon(item.kind.stepIcon, contentDescription = null, tint = icons, modifier = Modifier.size(20.dp))
-                Text(shortName(item.step, titles), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                Text(shortName(item.step, titles), style = MaterialTheme.typography.bodyMedium, autoSize = WholeWords(min = 11.sp, max = MaterialTheme.typography.bodyMedium.fontSize), modifier = Modifier.weight(1f))
                 itemDays(item, plan.days, today?.today)?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = quiet) }
             }
         }
@@ -503,5 +530,11 @@ private fun planText(plan: Routine, titles: Map<RoutineStep, String>): String = 
 
 private const val STEPS_SHOWN = 4
 
-/** One in use shows a few more, as there are three of them at most. */
+/** One in use shows one more, as there are only a few of them. */
 private const val STEPS_IN_USE = 5
+
+/** How many routines in use stand side by side. */
+private const val IN_A_ROW = 3
+
+/** Of a line between two of them, which has to show on the blue in light and dark. */
+private const val LINE_ON_BLUE = 0.16f

@@ -51,6 +51,7 @@ import app.ouilearn.ui.res.action_continue
 import app.ouilearn.ui.res.action_discard
 import app.ouilearn.ui.res.action_done
 import app.ouilearn.ui.res.action_listen
+import app.ouilearn.ui.res.action_save
 import app.ouilearn.ui.res.browse_every_word
 import app.ouilearn.ui.res.browse_find_by
 import app.ouilearn.ui.res.browse_home_search
@@ -116,9 +117,9 @@ import app.ouilearn.ui.res.routine_share_copy
 import app.ouilearn.ui.res.routine_steps
 import app.ouilearn.ui.res.routine_use_beside_own
 import app.ouilearn.ui.res.routine_use_week_beside_own
+import app.ouilearn.ui.res.routines_active
 import app.ouilearn.ui.res.routines_for_all
 import app.ouilearn.ui.res.routines_none_saved
-import app.ouilearn.ui.res.routines_yours
 import app.ouilearn.ui.res.sayit_tab_lessons
 import app.ouilearn.ui.res.sayit_tab_practice
 import app.ouilearn.ui.res.sayit_tab_reading
@@ -397,7 +398,7 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
             click(Res.string.tense_passe_compose)
             waitFor(Res.string.routine_how_much)
             capture("routine-step")
-            back()
+            click(Res.string.action_save)
             // With room for it, the message is on the page already.
             if (!exists(Res.string.routine_share_copy)) {
                 click(Res.string.routine_share)
@@ -434,7 +435,7 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
             scrollCapture("routine-two", 1)
             back()
             click(Res.string.nav_today)
-            waitFor(Res.string.routines_yours)
+            waitFor(Res.string.routines_active)
             capture("today-two-routines")
         } finally {
             runBlocking { app.container.settings.update { it.copy(routine = Routine(), besideRoutines = emptyList(), savedRoutines = emptyList()) } }

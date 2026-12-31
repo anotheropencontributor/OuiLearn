@@ -55,11 +55,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.onPreviewKeyEvent
@@ -111,18 +107,17 @@ fun Modifier.keepsScrollArrowOff(): Modifier = composed {
 
 /**
  * Wraps a vertically scrollable area with clear cues: a short fade at the top once it has scrolled
- * and, whenever meaningful content lies below the fold, an optional thin trailing scrollbar thumb and
- * a soft bottom fade with a tappable downward chevron that disappears once the learner nears the end.
+ * and, whenever meaningful content lies below the fold, a soft bottom fade with a tappable downward
+ * chevron that disappears once the learner nears the end. A finger gets no scrollbar.
  * The chevron also hides while it would sit on a button marked with [keepsScrollArrowOff].
  * With a mouse there is no chevron, and a scrollbar to drag shows at the moments [ScrollBarShown]
- * names, whatever [showScrollbar] says. On a page that keeps to a column, the page shows that bar at
- * its own far edge ([PageScroll]).
+ * names. On a page that keeps to a column, the page shows that bar at its own far edge ([PageScroll]).
  * [bottomInset] is the floating tabs' reach on a phone: the fade runs under them and the arrow sits
  * above them, and both go down with them while they slide away. Without the arrow the fade is the only
  * sign that the page goes on, so it ends in the page's own colour above the tabs, not behind them. The box then also tells the tabs how
  * much of the page is left ([reportTabScrollRoom]). Without [showArrow] only the fade shows, for a page whose content already visibly runs
- * on under the tabs. With [endsBare] the content has no padding under it, so the fade and the bar show
- * for anything hidden, not only for more than [MinOverflow].
+ * on under the tabs. With [endsBare] the content has no padding under it, so the fade shows for
+ * anything hidden, not only for more than [MinOverflow].
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -130,7 +125,6 @@ fun ScrollCueBox(
     state: ScrollState,
     fadeColor: Color,
     modifier: Modifier = Modifier,
-    showScrollbar: Boolean = true,
     showArrow: Boolean = !pointsWithMouse(),
     bottomInset: Dp = 0.dp,
     endsBare: Boolean = false,
@@ -138,7 +132,6 @@ fun ScrollCueBox(
 ) {
     val scope = rememberCoroutineScope()
     val animate = LocalAnimations.current
-    val thumbColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f)
     // Under the tabs, with no arrow to say so, a page fits only while all of it ends above them.
     val strict = endsBare || (!showArrow && bottomInset > 0.dp)
     val minOverflowPx = with(LocalDensity.current) { (if (endsBare) BareOverflow else if (strict) PILL_BREATHING else MinOverflow).roundToPx() }
@@ -152,32 +145,7 @@ fun ScrollCueBox(
             max - state.value >= threshold
         }
     }
-    // With a mouse, a scrollbar to drag takes the thin thumb's place, on every page.
     val mouse = pointsWithMouse()
-    val boxMod = if (showScrollbar && !mouse) {
-        modifier.drawWithContent {
-            drawContent()
-            val maxScroll = state.maxValue
-            val threshold = maxOf(minOverflowPx, (size.height * fraction).toInt())
-            if (maxScroll in threshold until Int.MAX_VALUE && size.height > 0f) {
-                val trackWidth = 3.dp.toPx()
-                val pad = 4.dp.toPx()
-                val trackHeight = (size.height - pad * 2).coerceAtLeast(1f)
-                val visibleFraction = size.height / (size.height + maxScroll)
-                val thumbHeight = (trackHeight * visibleFraction).coerceIn(minOf(24.dp.toPx(), trackHeight), trackHeight)
-                val scrollFraction = state.value.toFloat() / maxScroll
-                val thumbTop = pad + (trackHeight - thumbHeight) * scrollFraction
-                drawRoundRect(
-                    color = thumbColor,
-                    topLeft = Offset(size.width - trackWidth - 2.dp.toPx(), thumbTop),
-                    size = Size(trackWidth, thumbHeight),
-                    cornerRadius = CornerRadius(trackWidth / 2f, trackWidth / 2f),
-                )
-            }
-        }
-    } else {
-        modifier
-    }
     val scrolled by remember(state) { derivedStateOf { state.value > 0 } }
     reportTabScrollRoom(bottomInset > 0.dp) { state.maxValue.takeIf { it != Int.MAX_VALUE }?.let { (it - state.value).toFloat() } }
     val kept = remember { KeptClear() }
@@ -186,7 +154,7 @@ fun ScrollCueBox(
     val keys = rememberPageKeyArea(state)
     // A page can give its field the focus as it opens, and stays where it is until a key is pressed.
     val clear = rememberClearOfFades(bottomInset, afterKeys = true)
-    Box(modifier = boxMod.pageList(onPage).pageKeyArea(keys).watchesPresses(clear).then(if (mouse) Modifier.watchesScrollBar(bar) else Modifier)) {
+    Box(modifier = modifier.pageList(onPage).pageKeyArea(keys).watchesPresses(clear).then(if (mouse) Modifier.watchesScrollBar(bar) else Modifier)) {
         CompositionLocalProvider(LocalKeptClear provides kept, LocalBringIntoViewSpec provides clear) { content() }
         TopScrollFade(scrolled, fadeColor)
         if (mouse && onPage?.showsOwnBar != false) ShownScrollBar(bar) { Scrollbar(state) }

@@ -284,9 +284,12 @@ internal fun List<KeptCourse>.like(course: Course): KeptCourse? {
     return firstOrNull { isSameName(it.course.name, course.name) }
 }
 
-/** Whether two routines go by one name. A message has a slash for a stroke in it, which would end it there. */
+/**
+ * Whether two routines go by one name. A message has a slash for a stroke in it, which would end it there,
+ * and on its way the dashes and the quotation marks of a name can become others.
+ */
 internal fun isSameName(one: String?, other: String?): Boolean {
-    fun plain(name: String) = ReadingLibrary.normalise(name.replace('|', '/'))
+    fun plain(name: String) = ReadingLibrary.normalise(name.replace('|', '/').replace(MARKS_OF_NAME, " "))
     return one != null && other != null && plain(one) == plain(other)
 }
 
@@ -350,3 +353,5 @@ private fun reason(problem: RoutineProblem): String = when (problem) {
 
 /** Short enough to stand in a sentence, whatever was written in its place. */
 private fun String.quoted() = if (length <= 40) this else take(40).trimEnd() + "…"
+
+private val MARKS_OF_NAME = Regex("[\\u2010-\\u2015\\u2212\"“”„«»]")

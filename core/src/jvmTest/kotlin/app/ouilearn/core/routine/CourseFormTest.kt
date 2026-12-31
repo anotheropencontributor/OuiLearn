@@ -560,6 +560,9 @@ class CourseFormTest {
             assertEquals(ReadCourse(course), CourseForm.read("On Monday someone wrote:\r\n$quoted", names), quoted)
         }
         assertEquals(ReadCourse(course), CourseForm.read(sent.replace("\n", "\n\n").replace("OuiLearn-", "OuiLearn–").replace(" | ", "\u00a0|\u00a0"), names))
+        // A minus sign, or no-break spaces everywhere, as some programs and pages write them.
+        assertEquals(ReadCourse(course), CourseForm.read(sent.replace('-', '\u2212').replace("a2\u2212object\u2212pronouns", "a2-object-pronouns"), names))
+        assertEquals(ReadCourse(course), CourseForm.read(sent.replace(' ', '\u00a0'), names).let { it?.copy(course = it.course?.copy(weeks = it.course!!.weeks.map { week -> week.copy(about = week.about?.replace('\u00a0', ' ')) })) })
         assertEquals(ReadCourse(course), CourseForm.read("```\n$sent\n```", names))
     }
 

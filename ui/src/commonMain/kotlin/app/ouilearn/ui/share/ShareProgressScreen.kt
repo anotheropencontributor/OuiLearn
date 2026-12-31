@@ -115,6 +115,7 @@ import app.ouilearn.ui.components.pointerWording
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberFoldColumns
 import app.ouilearn.ui.components.saidInFrench
+import app.ouilearn.ui.components.showNow
 import app.ouilearn.ui.platform.PictureSharing
 import app.ouilearn.ui.platform.rememberCreateDocument
 import app.ouilearn.ui.platform.rememberPictureSharing
@@ -178,6 +179,7 @@ fun ShareProgressScreen(onBack: () -> Unit) {
         choices = content?.choices.orEmpty(),
         day = content?.period?.to ?: today,
         nothing = stringResource(Res.string.share_empty_body).takeIf { state.empty },
+        hasParts = content?.isBare != true,
         onBack = onBack,
         onChoose = vm::choose,
         onSave = vm::save,
@@ -189,7 +191,7 @@ fun ShareProgressScreen(onBack: () -> Unit) {
 /**
  * A page with a picture to share: [shown] as it is drawn, the [time] it is about, and the [parts] that can
  * be left out. The words on it can be changed for others of the [choices]. [day] names the file. With
- * [nothing] there is no picture, and that says what would make one.
+ * [nothing] there is no picture, and that says what would make one. Without [hasParts] there is none to leave out.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -203,6 +205,7 @@ internal fun PicturePage(
     onSave: suspend (file: String, png: ByteArray) -> HandedOver,
     time: @Composable () -> Unit,
     parts: @Composable (Arrangement.Horizontal) -> Unit,
+    hasParts: Boolean = true,
 ) {
     val snackbar = remember { SnackbarHostState() }
     ComeInWith(ready = shown != null || nothing != null)
@@ -220,9 +223,10 @@ internal fun PicturePage(
             }
             PageScaffold(
                 topBar = {
-                    ScreenBar(title, onBack = onBack) {
+                    ScreenBar(title, onBack = onBack) { barActions ->
                         TopAppBar(
                             title = { BarTitle(title) },
+                            actions = barActions,
                             navigationIcon = {
                                 val back = stringResource(Res.string.action_back)
                                 Tip(back) { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = back) } }
@@ -247,7 +251,7 @@ internal fun PicturePage(
                                 Column(Modifier.weight(if (columns.meetAtFold) columns.second else 1f).fillMaxHeight()) {
                                     Scrolling(Modifier.weight(1f)) {
                                         time()
-                                        Text(stringResource(Res.string.share_show), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
+                                        if (hasParts) Text(stringResource(Res.string.share_show), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
                                         parts(Arrangement.Start)
                                         Hint(shown, TextAlign.Start)
                                         if (words != null) InWords(words, snackbar)
@@ -416,12 +420,12 @@ private fun InWords(words: String, snackbar: SnackbarHostState) {
             TextButton(
                 onClick = {
                     scope.launch {
-                        if (clipboard.setText(words)) snackbar.showSnackbar(copied)
+                        if (clipboard.setText(words)) snackbar.showNow(copied)
                     }
                 },
                 contentPadding = PaddingValues(end = 24.dp),
                 modifier = Modifier.heightIn(min = 48.dp),
-            ) { Text(stringResource(Res.string.share_copy_words)) }
+            ) { Text(stringResource(Res.string.share_copy_words), textAlign = TextAlign.Center) }
         }
     }
 }
@@ -449,9 +453,9 @@ private fun ShareButtons(
         // Android can close the app behind its file picker. The picture isn't read again yet when it comes back.
         if (file != null) scope.launch {
             when (if (picture == null) HandedOver.Failed else onSave(file, png(picture))) {
-                HandedOver.Saved -> snackbar.showSnackbar(saved)
+                HandedOver.Saved -> snackbar.showNow(saved)
                 HandedOver.Cancelled -> Unit
-                HandedOver.Failed -> snackbar.showSnackbar(saveFailed)
+                HandedOver.Failed -> snackbar.showNow(saveFailed)
             }
         }
     }
@@ -471,7 +475,7 @@ private fun ShareButtons(
 
 private suspend fun send(sharing: PictureSharing, png: ByteArray, name: String, words: String, snackbar: SnackbarHostState, copied: String, failed: String) {
     val done = sharing.send(png, name, words)
-    if (!done) snackbar.showSnackbar(failed) else if (sharing.copies) snackbar.showSnackbar(copied)
+    if (!done) snackbar.showNow(failed) else if (sharing.copies) snackbar.showNow(copied)
 }
 
 @Composable
@@ -516,8 +520,8 @@ private fun WordRow(word: SharedWord, onPick: (SharedWord) -> Unit) = ListItem(
 )
 
 @Composable
-private fun NothingYet(body: String) {
-    Panel(Modifier.fillMaxWidth().padding(16.dp)) {
+private fun NothingYet(body: String) = Scrolling(Modifier.fillMaxSize(), Alignment.CenterHorizontally) {
+    Panel(Modifier.fillMaxWidth().padding(top = 16.dp)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
             Text(stringResource(Res.string.share_empty_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
             Text(body, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)

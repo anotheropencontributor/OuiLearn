@@ -257,7 +257,7 @@ class KeyboardWayTest {
         waitUntilFocused("Add to your routine")
         press(Key.Enter)
         waitFor("Added to your routine")
-        waitUntilFocused("Show answer")
+        waitUntilFocused("Une fin de semaine au chalet")
         escape()
         waitUntilFocused("See all")
     }
@@ -508,6 +508,23 @@ class KeyboardWayTest {
         assertTrue(shows("Show answer"))
     }
 
+    /** The cursor is in the next card's field by then, and a field keeps the key for what was typed in it. */
+    @Test
+    fun undoWorksWhileAnswersAreTyped() = inApp(Launch.Study) {
+        gradeByKey()
+        press(Key.T, commandKey)
+        waitUntilCursor()
+        type("x")
+        press(Key.Z, commandKey)
+        assertTrue(canUndo(), "the letter goes first")
+        gradeTyped()
+        repeat(2) {
+            press(Key.Z, commandKey)
+            waitUntilCursor()
+        }
+        waitUntil("the first card again", timeoutMillis = 30_000) { !canUndo() }
+    }
+
     /** The keys gave the tile its frame, so the click made on the page in between has no say. */
     @Test
     fun aFrameThatComesBackAfterAClickKeepsEnter() = inApp {
@@ -549,6 +566,20 @@ class KeyboardWayTest {
         press(Key.Three)
         waitFor("Show answer")
     }
+
+    private fun DesktopComposeUiTest.gradeTyped() {
+        waitUntilCursor()
+        type("x")
+        click("Check")
+        waitForGrades()
+        press(Key.One)
+        waitUntilCursor()
+    }
+
+    private fun DesktopComposeUiTest.type(text: String) = onAllNodes(hasSetTextAction() and isFocused()).onFirst().performTextInput(text)
+
+    private fun DesktopComposeUiTest.waitUntilCursor() =
+        waitUntil("the cursor in the field", timeoutMillis = 30_000) { onAllNodes(hasSetTextAction() and isFocused()).fetchSemanticsNodes().isNotEmpty() }
 
     private fun DesktopComposeUiTest.showAnswer() {
         press(Key.Spacebar)

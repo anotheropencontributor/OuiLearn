@@ -783,9 +783,10 @@ private fun ProductionPrompt(entry: Entry, settings: Settings, revealed: Boolean
 /**
  * False for the length of a double tap after this comes onto the page. The ratings take the place of
  * **Show answer**, where the second tap of a double one would grade a card before its answer is read.
+ * In setup, the button of the next page is where the last one was.
  */
 @Composable
-private fun rememberSettled(): () -> Boolean {
+internal fun rememberSettled(): () -> Boolean {
     var settled by remember { mutableStateOf(false) }
     val doubleTap = LocalViewConfiguration.current.doubleTapTimeoutMillis
     LaunchedEffect(Unit) {

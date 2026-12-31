@@ -1,0 +1,216 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Written for OuiLearn and licensed CC BY-SA 4.0, like the decks it goes into (docs/LICENSING.md).
+
+# The words that small_words_picked.tsv has a note on and that a question doesn't offer, but that could be right in its sentence: « le pain »
+# where « du pain » is asked. A learner who types one tries again. Everywhere else a word with a note is counted as wrong.
+# group	sentence	words
+
+du-de	Je mange ___ pain le matin.	le, un
+du-de	Elle boit ___ café sans sucre.	le, un
+du-de	Il y a ___ fromage dans le frigo.	le, un
+du-de	Vous voulez ___ thé ?	le, un
+du-de	On achète ___ poisson au marché.	le, un
+du-de	Tu prends ___ sucre dans ton café ?	le, un
+du-de	Je voudrais ___ salade, s'il vous plaît.	la, une
+du-de	Il met ___ confiture sur son pain.	la, une
+du-de	Nous mangeons souvent ___ soupe le soir.	la, une
+du-de	Il y a ___ neige dans les montagnes.	la
+du-de	Elle écoute ___ musique dans le train.	la, une
+du-de	Tu veux ___ glace ?	la, une
+du-de	Je bois ___ eau pendant le repas.	l'
+du-de	Il faut ___ huile pour cette recette.	l', une
+du-de	Vous avez ___ argent sur vous ?	l'
+du-de	J'achète ___ œufs et du lait.	les
+du-de	Il y a ___ fruits sur la table.	les
+du-de	Nous mangeons ___ pâtes ce soir.	les
+du-de	Elle a ___ amis au Canada.	les
+du-de	Je cherche ___ chaussures noires.	les
+du-de	Nous n'avons pas ___ lait.	le
+du-de	Il ne mange pas ___ fromage.	le
+du-de	Il n'y a plus ___ pain.	le, un
+du-de	Elle ne boit jamais ___ café.	le, un
+du-de	Ils n'ont pas ___ enfants.	les
+du-de	Il n'y a pas ___ ascenseur ici.	l', un
+du-de	Je prends ___ café le matin.	le, un
+du-de	Il mange ___ riz à midi.	le, un
+du-de	Tu veux ___ gâteau ?	le, un
+du-de	Elle met ___ beurre sur le pain.	le
+du-de	Nous achetons ___ viande au marché.	la
+du-de	Il y a ___ crème dans ce gâteau.	la, une
+du-de	Tu bois ___ bière ?	la, une
+du-de	Les enfants boivent ___ eau.	l'
+du-de	On met ___ ail dans la soupe.	l'
+du-de	Je mange ___ légumes tous les jours.	les
+du-de	Vous avez ___ enfants ?	les
+du-de	Je n'ai pas ___ télé.	la, une
+du-de	Nous n'avons plus ___ œufs.	les
+du-de	Il y a ___ ail dans cette sauce.	l'
+du-de	Il faut ___ patience pour ce métier.	la
+du-de	Nous avons encore ___ temps.	le
+du-de	Elle fait ___ sport le samedi.	le, un
+du-de	Il y a ___ vent ce soir.	le, un
+du-de	Il me faut ___ aide.	l', une
+du-de	Je n'ai plus ___ idées.	les
+du-de	Il ne reste pas ___ place dans la voiture.	la, une
+du-de	Il y a ___ soleil aujourd'hui.	le, un
+du-de	Il y a souvent ___ bruit dans cette rue.	le, un
+du-de	Elle a trouvé ___ travail à Lyon.	le, un
+du-de	Mon frère fait ___ vélo le dimanche.	le
+du-de	Il faut ___ courage pour partir seul.	le
+du-de	Tu as ___ fièvre, reste au lit.	la
+du-de	Nous faisons ___ natation deux fois par semaine.	la
+du-de	Il reste ___ place à côté de moi.	la, une
+du-de	Je cherche ___ monnaie pour le parking.	la
+du-de	Il y a ___ pluie sur toute la région.	la
+du-de	Elle a ___ énergie ce matin.	l', une
+du-de	Prenez ___ essence avant l'autoroute.	l'
+du-de	Il gagne ___ argent avec ses photos.	l'
+du-de	J'ai ___ nouvelles de ta cousine.	les
+du-de	Nous avons ___ vacances en février.	les
+du-de	Elle a acheté ___ lunettes de soleil.	les
+du-de	Il a eu ___ cadeaux pour son anniversaire.	les
+du-de	Je n'ai jamais ___ chance au jeu.	la
+du-de	Il n'y a pas ___ neige cette année.	la
+du-de	Nous n'avons pas acheté ___ billets.	les
+du-de	Elle ne porte jamais ___ bijoux.	les
+du-de	On ne vend plus ___ timbres ici.	les
+du-de	Il ne met jamais ___ écharpe.	l', une
+du-de	Je n'ai pas reçu ___ invitation.	l', une
+du-de	Ce n'est pas ___ sel, c'est du sucre.	le
+du-de	Ce ne sont pas ___ amis, ce sont des collègues.	les
+du-de	Ce n'est pas ___ laine, c'est du coton.	la, une
+du-de	Ce projet demande ___ temps et des moyens.	le
+du-de	Elle a ___ talent, mais elle doute.	le, un
+du-de	Il y a eu ___ retard sur la ligne.	le, un
+du-de	On voit ___ fatigue dans ses yeux.	la, une
+du-de	Il a montré ___ bonne volonté.	la, une
+du-de	Son succès, c'est ___ chance, rien d'autre.	la, une
+du-de	Elle a ___ expérience dans ce domaine.	l', une
+du-de	Il a mis ___ ordre dans ses papiers.	l'
+du-de	J'ai ___ admiration pour ces gens.	une
+du-de	Ce film m'a donné ___ frissons.	les
+du-de	Il a eu ___ ennuis avec la police.	les
+du-de	Je n'ai aucun projet et pas ___ rendez-vous.	le, les, un
+du-de	Il n'a jamais eu ___ problèmes de santé.	les
+du-de	Nous n'avons plus ___ nouvelles d'elle.	les
+du-de	Elle n'a pas fait ___ erreur.	l', une
+du-de	Ce n'est pas ___ paresse, c'est de la fatigue.	la
+du-de	Ce ne sont pas ___ vacances, c'est un voyage de travail.	les
+du-de	Ce n'est pas ___ or, c'est du cuivre.	l'
+du-de	Ce sont ___ vieux amis de mon père.	les
+du-de	Elle a fait ___ gros efforts.	les
+du-de	Nous avons eu ___ longues discussions.	les
+du-de	Il y a ___ bonnes raisons d'attendre.	les
+du-de	Il ne faut pas ___ diplôme pour ce poste.	le, un
+du-de	Elle n'a jamais exprimé ___ regrets.	les
+du-de	Le rapport ne contient pas ___ chiffres.	les
+du-de	Cette entreprise fait ___ recherche.	la, une
+du-de	Il faut ___ audace pour dire cela.	l', une
+du-de	Ce ne sont pas ___ rumeurs, ce sont des faits.	les
+du-de	Il subsiste ___ profondes divergences entre eux.	les
+du-de	Le texte soulève ___ graves questions.	les
+du-de	Il y a là ___ mauvaise foi.	la, une
+du-de	Ce n'est pas ___ indifférence, c'est de la pudeur.	l'
+du-de	Une telle décision exige ___ sang-froid.	le, un
+
+quel	Je voudrais savoir ___ sera le prix total.	lequel
+quel	Explique-moi ___ est le problème.	lequel
+quel	On ne sait pas ___ est la cause du retard.	laquelle
+quel	Dis-moi ___ est ton adresse.	laquelle
+quel	Il m'a expliqué ___ étaient ses projets.	lesquels
+quel	On verra ___ sont les résultats.	lesquels
+quel	Tu connais les conditions ? Non, ___ sont-elles ?	lesquelles, que
+quel	Dites-nous ___ sont vos habitudes.	lesquelles
+
+le-lui	Vos billets, s'il vous plaît. Vous ___ avez ?	en
+le-lui	Cet exercice est difficile. Tu ___ as fini ?	en
+le-lui	Le professeur pose une question. Tu ___ réponds ?	y
+le-lui	Ton manteau est beau. Tu ___ as acheté où ?	en
+le-lui	Ces vieux journaux prennent de la place. Tu devrais ___ jeter.	en
+le-lui	Ces auteurs sont exigeants. Il faut ___ consacrer du temps.	y
+
+y-en	Ta tasse est sur la table ? Oui, elle ___ est.	l'
+y-en	Elle aime le chocolat. Elle ___ mange tous les jours.	le
+y-en	Elle connaît bien l'Italie. Elle ___ a vécu.	l'
+y-en	Cette soupe est bonne. Tu ___ veux ?	la
+y-en	Je n'ai plus de timbres. Tu ___ as ?	les
+y-en	Cette loi existe, mais beaucoup ___ échappent.	lui
+y-en	Le sujet est vaste. Elle ___ a consacré sa vie.	lui
+y-en	La tentation était grande, et il ___ a cédé.	lui
+
+lequel	Il y a deux bus. Vous prenez ___ ?	quoi
+lequel	J'ai deux vestes. Je mets ___ ?	quoi
+lequel	J'adore ces chaussures. Tu préfères ___ ?	quoi
+lequel	Ces gâteaux sont bons. Vous voulez ___ ?	quoi
+lequel	Il y a deux films ce soir. On regarde ___ ?	quoi
+lequel	Voici deux photos. Tu aimes mieux ___ ?	quoi
+lequel	J'ai plusieurs livres. Tu veux lire ___ ?	quoi
+lequel	Il y a dix chambres. Vous avez visité ___ ?	quoi
+lequel	C'est la raison pour ___ je suis venu.	quoi
+lequel	Le stylo avec ___ j'écris est rouge.	quoi
+lequel	Le banc sur ___ tu es assis est mouillé.	quoi
+lequel	L'entreprise pour ___ elle travaille est petite.	quoi
+lequel	Le lit sous ___ le chat dort est vieux.	quoi
+lequel	Les outils avec ___ il travaille sont neufs.	quoi
+lequel	Les raisons pour ___ il est parti sont simples.	quoi
+lequel	Le tiroir dans ___ je range mes clés est ouvert.	quoi
+lequel	Voici la boîte dans ___ je garde les photos.	quoi
+lequel	Les lunettes sans ___ je ne vois rien sont cassées.	quoi
+lequel	C'est un sujet sur ___ il écrit beaucoup.	quoi
+lequel	Les murs entre ___ nous vivons sont épais.	quoi
+lequel	Il y a deux pulls. Tu prends ___ ?	quoi
+lequel	De ces trois hôtels, ___ est le moins cher ?	quel
+lequel	Il y a deux portes. J'ouvre ___ ?	quoi
+lequel	De ces deux villes, ___ est la plus grande ?	quelle
+lequel	J'ai apporté des livres. Tu veux ___ ?	quoi
+lequel	Certains élèves étaient absents. Vous savez ___ ?	quoi
+lequel	Il manque des pièces. Je ne sais pas ___.	quoi
+lequel	Le bureau sur ___ j'écris est ancien.	quoi
+lequel	Le sac dans ___ j'ai mis les clés a disparu.	quoi
+lequel	C'est l'outil avec ___ il répare tout.	quoi
+lequel	La planche sur ___ il coupe le pain est usée.	quoi
+lequel	Voici la lampe sans ___ elle ne dort pas.	quoi
+lequel	La voiture dans ___ nous voyageons est vieille.	quoi
+lequel	Les trains dans ___ je voyage sont lents.	quoi
+lequel	Voici les papiers sans ___ tu ne peux pas partir.	quoi
+lequel	Ce sont des idées pour ___ il s'est battu.	quoi
+lequel	Les lunettes avec ___ je lis sont dans l'entrée.	quoi
+lequel	Le tunnel par ___ ils sont passés est fermé.	quoi
+lequel	La façon dont il parle et le ton sur ___ il répond agacent.	quoi
+lequel	Les conditions dans ___ ils vivent sont dures.	quoi
+lequel	Les motifs pour ___ il a démissionné restent flous.	quoi
+lequel	Le prétexte sous ___ il s'est retiré ne trompe personne.	quoi
+lequel	La rigueur avec ___ elle argumente impressionne.	quoi
+lequel	Les présupposés sur ___ repose cette thèse sont fragiles.	quoi
+lequel	Les circonstances dans ___ il est mort restent obscures.	quoi
+
+ce-qui	Elle parle cinq langues, ___ elle est fière.	dont
+ce-qui	Voilà ___ me gêne.	qui
+
+tout	Le café est offert à ___ client du restaurant.	chaque
+tout	Avant ___ décision, il faut consulter l'équipe.	chaque
+tout	Passé ce délai, ___ dossier incomplet sera rejeté.	chaque
+tout	Le tribunal peut intervenir à ___ moment.	chaque
+tout	Vous pouvez appeler à ___ heure.	chaque
+tout	Il a refusé ___ aide extérieure.	chaque
+
+dans-en	Ils ont construit la maison ___ six mois.	sur
+dans-en	Cette chanson était célèbre ___ les années 80.	pendant
+dans-en	La ville a doublé ___ trente ans.	sur
+dans-en	Les ventes ont baissé de moitié ___ un an.	sur
+dans-en	Il vivait à Berlin ___ les années 1920.	pendant
+dans-en	Il a agi ___ l'intérêt de tous.	pour
+dans-en	Le dossier a été traité ___ mon absence.	pendant
+dans-en	Le contrat est reconduit ___ trois ans.	sur
+dans-en	Cet usage s'est répandu ___ les années d'après-guerre.	pendant
+
+a-de	Je t'invite ___ dîner ce soir.	pour
+a-de	Elle m'a invité ___ passer le week-end chez elle.	pour
+a-de	Tu as le temps ___ boire un café ?	pour
+a-de	Je me suis dépêché ___ rentrer.	pour
+a-de	Cet outil sert ___ couper le bois.	pour
+a-de	Elle se prépare ___ passer un examen.	pour
+a-de	Je suis prêt ___ partir.	pour
+a-de	Je suis venu ___ chercher mes affaires.	pour

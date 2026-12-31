@@ -32,6 +32,7 @@ import app.ouilearn.ui.grammarInPane
 import app.ouilearn.ui.platform.AppServices
 import app.ouilearn.ui.wordInPane
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -43,6 +44,7 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /** A looked-up word as its list shows it. [added] is true once it is among the learner's cards. */
 data class LookedUpRow(
@@ -130,12 +132,15 @@ class LookedUpViewModel(private val data: AppServices) : ViewModel() {
         if (row.added || !adding.add(row.key)) return
         viewModelScope.launch {
             try {
-                // A card made for it before and ignored since comes back.
-                val card = row.cardId ?: data.deck.own.idForTerm(row.term)
-                when {
-                    card != null -> data.study.prioritise(card)
-                    row.grammar != null -> addGrammarWord(row.grammar, data.deck, data.study)
-                    else -> addOwnWord(row.term, row.meaning, note = null, data.settings.current().startLevel, data.deck, data.study)
+                // Also when the page closes meanwhile: a card made for it would else stay behind the others.
+                withContext(NonCancellable) {
+                    // A card made for it before and ignored since comes back.
+                    val card = row.cardId ?: data.deck.own.idForTerm(row.term)
+                    when {
+                        card != null -> data.study.prioritise(card)
+                        row.grammar != null -> addGrammarWord(row.grammar, data.deck, data.study)
+                        else -> addOwnWord(row.term, row.meaning, note = null, data.settings.current().startLevel, data.deck, data.study)
+                    }
                 }
             } finally {
                 adding -= row.key

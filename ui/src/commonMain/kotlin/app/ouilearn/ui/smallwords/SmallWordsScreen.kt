@@ -42,6 +42,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.deck.Level
@@ -213,15 +214,15 @@ fun SmallWordsScreen(onBack: () -> Unit, onPractise: (words: String?, endless: B
                         label = stringResource(Res.string.trainer_recommended, s.startLevel.name).takeIf { groups == WordGroup.startingAt(s.startLevel) },
                         parts = if (groups.size <= NAMED) groups.map { stringResource(it.title) } else emptyList(),
                         result = s.trainerResults[Trainer.SmallWords],
-                        more = { AddToDay(TodayTile.SmallWords, RoutineKind.SmallWords) },
                     )
                 },
                 across = true,
                 choices = { layout ->
+                    AddToDay(TodayTile.SmallWords, RoutineKind.SmallWords, Modifier.padding(top = Spacing.m))
                     val order = remember(s.startLevel) { WordGroup.order(s.startLevel) }
                     val shown = if (wide || allGroups) order else order.take(ON_A_PHONE)
                     val all = if (allGroups) stringResource(Res.string.conj_fewer_tenses) else stringResource(Res.string.conj_all_tenses, order.size)
-                    TrainerHeading(stringResource(Res.string.words_or_one), all.takeUnless { wide }, top = Spacing.m) { allGroups = !allGroups }
+                    TrainerHeading(stringResource(Res.string.words_or_one), all.takeUnless { wide }) { allGroups = !allGroups }
                     ExampleTileGrid(
                         shown.map { group ->
                             val (french, english) = group.example
@@ -415,7 +416,7 @@ internal fun RuleSheet(group: WordGroup, places: List<Place>, words: SmallWords,
                 SheetTitle()
                 HowOneWorks(group, places, words, links, onOpenLink)
                 if (onPractise != null) {
-                    Button(onPractise, modifier = Modifier.heightIn(min = 48.dp).keepsScrollArrowOff(), shapes = pressShapes()) { Text(stringResource(Res.string.words_practise)) }
+                    Button(onPractise, modifier = Modifier.heightIn(min = 48.dp).keepsScrollArrowOff(), shapes = pressShapes()) { Text(stringResource(Res.string.words_practise), textAlign = TextAlign.Center) }
                 }
             }
         }

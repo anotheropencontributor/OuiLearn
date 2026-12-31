@@ -35,6 +35,11 @@
     <string name="routine_line_text">le texte «\u00a0%1$s\u00a0»</string>
     <string name="routine_reminder_item">%1$s\u00a0: %2$d</string>
     <string name="routine_reminder_left">Reste à faire aujourd’hui\u00a0: %1$s</string>
+    <plurals name="routine_reminder_more">
+        <item quantity="one">Reste à faire aujourd’hui\u00a0: %1$s; %2$s; %3$s; et encore %4$d étape</item>
+        <item quantity="many">Reste à faire aujourd’hui\u00a0: %1$s; %2$s; %3$s; et encore %4$d étapes</item>
+        <item quantity="other">Reste à faire aujourd’hui\u00a0: %1$s; %2$s; %3$s; et encore %4$d étapes</item>
+    </plurals>
     <string name="shortcut_gender_long">S’entraîner au genre des noms</string>
     <string name="shortcut_lookup">Chercher</string>
     <string name="shortcut_lookup_long">Chercher un mot</string>

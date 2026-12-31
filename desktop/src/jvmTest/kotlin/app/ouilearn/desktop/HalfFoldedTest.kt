@@ -16,11 +16,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
@@ -68,6 +71,7 @@ import app.ouilearn.ui.components.LocalHinge
 import app.ouilearn.ui.components.LocalPagePlace
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.PagePlace
+import app.ouilearn.ui.components.QuestionPage
 import app.ouilearn.ui.components.ReviewItem
 import app.ouilearn.ui.components.ReviewList
 import app.ouilearn.ui.components.isPage
@@ -166,6 +170,34 @@ class HalfFoldedTest : RoundTests() {
             press("Next")
             waitForIdle()
             assertTrue(placeOf(button("Check")).top > 450f)
+        }
+    }
+
+    /** The field goes from one half to the other as the phone is turned. */
+    @Test
+    fun aQuestionBeingTypedOutlivesATurnOfAHalfOpenPhone() {
+        container.conjugationSetup.update { it.copy(choosing = Choosing.Off) }
+        folded(850, { ConjugationScreen(onBack = {}, verb = "finir") }) {
+            waitUntil(timeoutMillis = 60_000) { shows("Check") }
+            onNode(hasSetTextAction()).performTextInput("fin")
+            for (way in listOf(DOWN, ACROSS, DOWN, null, ACROSS, null)) {
+                fold(way)
+                assertEquals("fin", onNode(hasSetTextAction() and isFocused()).fetchSemanticsNode().config.getOrNull(SemanticsProperties.EditableText)?.text, "at $way")
+            }
+        }
+    }
+
+    @Test
+    fun whatIsOpenedUnderAnAnswerStaysOpenAsThePhoneIsFolded() = folded(850, {
+        QuestionPage(1, answered = true, onNext = {}, feedback = {
+            var open by rememberSaveable { mutableStateOf(false) }
+            Button({ open = true }) { Text(if (open) "Opened" else "Other choices") }
+        }, ask = { Text("Which one?") }) { Text("This one") }
+    }) {
+        press("Other choices")
+        for (way in listOf(DOWN, ACROSS, null)) {
+            fold(way)
+            assertTrue(shows("Opened"), "closed at $way")
         }
     }
 

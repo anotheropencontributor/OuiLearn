@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -83,13 +84,13 @@ import app.ouilearn.ui.components.TWO_PANE_WIDTH
 import app.ouilearn.ui.components.errorButtonsStack
 import app.ouilearn.ui.components.errorsAsText
 import app.ouilearn.ui.components.fillPage
-import app.ouilearn.ui.components.fillsPage
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.rememberFoldColumns
 import app.ouilearn.ui.components.tabLeavesField
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.reading.CloseBar
 import app.ouilearn.ui.reading.Foot
+import app.ouilearn.ui.reading.ScrollsOverFoot
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.errors_count
 import app.ouilearn.ui.res.errors_paste_again
@@ -141,17 +142,17 @@ internal fun CourseGet(message: RoutineMessage, got: ArrivingCourse, vm: Routine
             PageScaffold(topBar = { CloseBar(stringResource(Res.string.routine_new), onClose) }, snackbarHost = { MessageHost(snackbar) }) { padding ->
                 val page = Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize().imePadding()
                 if (!beside) {
-                    Column(page) {
-                        Scrolling(Modifier.weight(1f).fillMaxWidth()) {
-                            read.course?.let { CourseHeading(it, opens = false) }
-                            ErrorList(errors, read.wrong, Modifier.padding(top = if (read.course == null) 0.dp else Spacing.l))
-                            Rest(read, vm, Modifier.padding(top = Spacing.xl))
-                            ScrolledNote(stringResource(Res.string.routine_errors_send), noteBelow)
-                        }
-                        Foot {
+                    ScrollsOverFoot(
+                        page,
+                        foot = {
                             ErrorButtons(all, snackbar, onLeaveOut = leaveOut, onAgain = message::again)
                             FootNote(stringResource(Res.string.routine_errors_send), noteBelow)
-                        }
+                        },
+                    ) {
+                        read.course?.let { CourseHeading(it, opens = false) }
+                        ErrorList(errors, read.wrong, Modifier.padding(top = if (read.course == null) 0.dp else Spacing.l))
+                        Rest(read, vm, Modifier.padding(top = Spacing.xl))
+                        ScrolledNote(stringResource(Res.string.routine_errors_send), noteBelow)
                     }
                 } else {
                     val sides = rememberFoldColumns(0.dp)
@@ -259,51 +260,49 @@ private fun CoursePreview(
                 if (same && onto != null) onOpen(onto.id, number) else scope.launch { onOpen(vm.saveSent(sent, texts, onto?.id, notes), number) }
             }
         }
-        Column(Modifier.padding(padding).fillPage()) {
-            Scrolling(Modifier.weight(1f, fill = fillsPage).fillMaxWidth()) {
-                CourseHeading(course)
-                StartRow(course, day, Modifier.padding(top = Spacing.xs))
-                if (here != null && !same) {
-                    val said = if (gone == 0) stringResource(Res.string.routine_weeks_have) else pluralStringResource(Res.plurals.routine_weeks_whole, gone, gone)
-                    SameName(said, both, Modifier.padding(top = Spacing.m)) { both = !both }
-                }
-                DatesChoice(options, if (dates in options) dates else Dates.Its, day, Modifier.padding(top = Spacing.m)) { dates = it }
-                Weeks(course, day, inUse, Modifier.padding(top = Spacing.m), leftOut, onOpen = open)
-                if (!same) ScrolledNote(stringResource(Res.string.routine_weeks_stay))
-                if (next != null) ScrolledFullestDay(s, next.toUse(sent.name, onto?.id.orEmpty()), done.orEmpty())
-                Column(Modifier.padding(top = Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-                    if (texts.isNotEmpty()) Quiet(pluralStringResource(Res.plurals.routine_texts_come, texts.size, texts.size))
-                    if (same) {
-                        Text(stringResource(Res.string.routine_weeks_same), style = MaterialTheme.typography.bodyLarge)
-                    }
-                }
-            }
-            val uses = next != null && !(same && next.number == inUse && used != null && next.has(used))
-            if (uses || !same) {
-                Foot {
-                    val later: @Composable () -> Unit = {
-                        PaleButton(stringResource(Res.string.routine_save_later), Modifier.fillMaxWidth()) {
-                            if (!pressed) {
-                                pressed = true
-                                scope.launch {
-                                    vm.saveSent(sent, texts, onto?.id, notes)
-                                    onSaved()
-                                }
+        val uses = next != null && !(same && next.number == inUse && used != null && next.has(used))
+        val foot: (@Composable ColumnScope.() -> Unit)? = if (!uses && same) null else {
+            {
+                val later: @Composable () -> Unit = {
+                    PaleButton(stringResource(Res.string.routine_save_later), Modifier.fillMaxWidth()) {
+                        if (!pressed) {
+                            pressed = true
+                            scope.launch {
+                                vm.saveSent(sent, texts, onto?.id, notes)
+                                onSaved()
                             }
                         }
                     }
-                    val early = !same && inUse == null && course.start.let { it != null && it > day }
-                    val note = stringResource(if (early) Res.string.routine_start_offered else Res.string.routine_weeks_stay)
-                    if (uses) UseButtons(s, next.toUse(sent.name, onto?.id.orEmpty()), all, done.orEmpty(), note, next.number, more = if (same) emptyList() else listOf(later)) { beside ->
-                        if (!pressed) {
-                            pressed = true
-                            vm.useSent(sent, texts, onto?.id, next.number, notes, beside)
-                            onDone(if (beside) s.freeNumber else used?.beside)
-                        }
-                    } else {
-                        later()
-                        FootNote(note)
+                }
+                val early = !same && inUse == null && course.start.let { it != null && it > day }
+                val note = stringResource(if (early) Res.string.routine_start_offered else Res.string.routine_weeks_stay)
+                if (uses) UseButtons(s, next.toUse(sent.name, onto?.id.orEmpty()), all, done.orEmpty(), note, next.number, more = if (same) emptyList() else listOf(later)) { beside ->
+                    if (!pressed) {
+                        pressed = true
+                        vm.useSent(sent, texts, onto?.id, next.number, notes, beside)
+                        onDone(if (beside) s.freeNumber else used?.beside)
                     }
+                } else {
+                    later()
+                    FootNote(note)
+                }
+            }
+        }
+        ScrollsOverFoot(Modifier.padding(padding).fillPage(), foot = foot) {
+            CourseHeading(course)
+            StartRow(course, day, Modifier.padding(top = Spacing.xs))
+            if (here != null && !same) {
+                val said = if (gone == 0) stringResource(Res.string.routine_weeks_have) else pluralStringResource(Res.plurals.routine_weeks_whole, gone, gone)
+                SameName(said, both, Modifier.padding(top = Spacing.m)) { both = !both }
+            }
+            DatesChoice(options, if (dates in options) dates else Dates.Its, day, Modifier.padding(top = Spacing.m)) { dates = it }
+            Weeks(course, day, inUse, Modifier.padding(top = Spacing.m), leftOut, onOpen = open)
+            if (!same) ScrolledNote(stringResource(Res.string.routine_weeks_stay))
+            if (next != null) ScrolledFullestDay(s, next.toUse(sent.name, onto?.id.orEmpty()), done.orEmpty())
+            Column(Modifier.padding(top = Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+                if (texts.isNotEmpty()) Quiet(pluralStringResource(Res.plurals.routine_texts_come, texts.size, texts.size))
+                if (same) {
+                    Text(stringResource(Res.string.routine_weeks_same), style = MaterialTheme.typography.bodyLarge)
                 }
             }
         }

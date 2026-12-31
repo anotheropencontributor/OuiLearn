@@ -19,7 +19,7 @@ fr	city	toulouse	Toulouse	B1		à Toulouse	de Toulouse		Toulouse	The adjective is
 fr	city	strasbourg	Strasbourg	B1		à Strasbourg	de Strasbourg		Strasbourg	The adjective is « strasbourgeois ».		
 fr	city	lille	Lille	B1		à Lille	de Lille		Lille	The ll is said as one l, as in « ville ». The adjective is « lillois ».		
 fr	city	nantes	Nantes	B1		à Nantes	de Nantes		Nantes	The adjective is « nantais ».		
-fr	city	le-havre	Le Havre	B1		au Havre	du Havre		Le Havre	« Le » is part of the name, but it still joins with à and de: « au Havre », « du Havre ». The adjective is « havrais ».		
+fr	city	le-havre	Le Havre	B1		au Havre	du Havre		Le Havre	« Le » is part of the name, but it still joins with « à » and « de »: « au Havre », « du Havre ». The adjective is « havrais ».		
 fr	city	la-rochelle	La Rochelle	B1		à La Rochelle	de La Rochelle		La Rochelle	« La » is part of the name and never changes. The adjective is « rochelais ».		
 fr	city	saint-malo	Saint-Malo	B2		à Saint-Malo	de Saint-Malo		Saint-Malo	The adjective is « malouin ».		
 fr	region	bretagne	Bretagne	A2	f	en Bretagne	de Bretagne		Brittany	The adjective is « breton ». Great Britain is « la Grande-Bretagne ».		
@@ -49,7 +49,7 @@ fr	landmark	champs-elysees	Champs-Élysées	A2	mpl				Champs-Élysées	The p is 
 fr	landmark	notre-dame	Notre-Dame	B1					Notre-Dame (cathedral)	It has no article: « à Notre-Dame ». Word for word, 'Our Lady'. Many churches have this name, so the one in Paris is « Notre-Dame de Paris ».	Ma cousine a visité Notre-Dame.	My cousin visited Notre-Dame.
 fr	landmark	mont-saint-michel	Mont-Saint-Michel	B1	m				Mont-Saint-Michel	« Au Mont-Saint-Michel » is both in and to the village. The rock itself is written « le mont Saint-Michel ».	Ma cousine est allée au Mont-Saint-Michel.	My cousin went to Mont-Saint-Michel.
 qc	city	montreal	Montréal	A1		à Montréal	de Montréal		Montréal	The t is silent. The adjective is « montréalais ».		
-qc	city	laval	Laval	A2		à Laval	de Laval		Laval	A city beside Montréal. A town in France has the same name, and the adjective is « lavallois » for both. « L'université Laval » is in the city of Québec.		
+qc	city	laval	Laval	A2		à Laval	de Laval		Laval	A city beside Montréal. A town in France has the same name, and the adjective is « lavallois » for both. « L'université Laval » is in Québec City.		
 qc	city	gatineau	Gatineau	A2		à Gatineau	de Gatineau		Gatineau	The adjective is « gatinois ».		
 qc	city	sherbrooke	Sherbrooke	A2		à Sherbrooke	de Sherbrooke		Sherbrooke	The adjective is « sherbrookois ».		
 qc	city	trois-rivieres	Trois-Rivières	A2		à Trois-Rivières	de Trois-Rivières		Trois-Rivières	Word for word, 'three rivers'. The adjective is « trifluvien ».		

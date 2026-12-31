@@ -143,6 +143,8 @@ data class WordSentence(
     /** Right too: other words for the gap, or other orders of the sentence. */
     val also: List<String> = emptyList(),
     val choices: List<String> = emptyList(),
+    /** Words beside the [choices] that could be right as well, so a learner who types one tries again. */
+    val open: List<String> = emptyList(),
     val extra: String? = null,
 )
 
@@ -181,24 +183,26 @@ sealed interface SmallWordQuestion {
         val typable: Boolean get() = NO_WORD !in choices
 
         /**
-         * What a typed answer is worth, or null for one that isn't among the [choices]. Another word can make
-         * good French too, so it isn't called wrong: the learner sees the choices and tries again.
+         * What a typed answer is worth, or null for one that isn't among the [choices]. [SmallWords.check] says
+         * which of those are wrong.
          */
         fun check(typed: String, strictAccents: Boolean = false): DrillResult? {
             fun against(right: String, others: List<String>) =
                 Lessons.checkTyped(Exercise(ExerciseType.Gap, en = "", answer = right, accept = others, choices = choices - (also.toSet() - right)), typed, strictAccents)
             val result = against(answer, also)
             if (result != DrillResult.Wrong) return result
-            val known = choices.flatMap { listOf(it, SmallWords.whole(it)) }.distinct()
+            val known = choices.flatMap { listOfNotNull(it, SmallWords.whole(it), SmallWords.elided(it)) }.distinct()
             val letters = AnswerChecker.normalize(typed, accents = false)
             return result.takeIf { known.any { AnswerChecker.normalize(it, accents = false) == letters } }
         }
 
-        /** The one of the [choices] that was [typed], as it is written there, or null for another word. « Me » is « m' » where only that is offered. */
+        /** The one of the [choices] that was [typed], as it is written there, or null for another word. « Me » is « m' » where only that is offered, and the other way round. */
         fun choice(typed: String): String? {
             fun letters(text: String, accents: Boolean) = AnswerChecker.normalize(text, accents = accents)
             return choices.firstOrNull { letters(it, true) == letters(typed, true) } ?: choices.firstOrNull { letters(it, false) == letters(typed, false) }
                 ?: choices.firstOrNull { letters(SmallWords.whole(it), true) == letters(typed, true) }
+                // « L' » can be « le » or « la ».
+                ?: choices.filter { word -> SmallWords.elided(word)?.let { letters(it, true) } == letters(typed, true) }.let { those -> those.firstOrNull(::accepts) ?: those.firstOrNull() }
         }
 
         /** The right answer that [typed] stands for, as it is written in the sentence: « du » for "Du ", « où » for "ou". */
@@ -290,16 +294,30 @@ class SmallWords(private val file: SmallWordsFile, private val places: List<Plac
         return note(question.group, word.replace('’', '\''), names)?.takeIf { it.en.isNotEmpty() }?.let { filled(it.en, it.fr, row) }
     }
 
+    /**
+     * What a typed answer is worth, or null for a word that isn't counted. One outside the choices is wrong when there is a note
+     * that says why, unless it could be right in this sentence. For the rest nothing here knows whether they are good French:
+     * the learner sees the choices and tries again.
+     */
+    fun check(question: SmallWordQuestion.Gap, typed: String, strictAccents: Boolean = false): DrillResult? {
+        question.check(typed, strictAccents)?.let { return it }
+        val letters = AnswerChecker.normalize(typed, accents = true)
+        val open = (question as? SmallWordQuestion.OfSentence)?.row?.open.orEmpty()
+        return DrillResult.Wrong.takeIf { open.none { AnswerChecker.normalize(it, accents = true) == letters } && aboutTyped(question, typed) != null }
+    }
+
     /** Why the word that was [typed] for [question] and isn't among its choices doesn't go there, for the usual ones. */
     fun aboutTyped(question: SmallWordQuestion.Gap, typed: String): WordReason? {
         val letters = AnswerChecker.normalize(typed, accents = true)
-        val word = file.picked.firstOrNull { it.group == question.group.id && AnswerChecker.normalize(it.word, accents = true) == letters }?.word
+        val words = file.picked.filter { it.group == question.group.id }.map { it.word }
+        val word = words.firstOrNull { AnswerChecker.normalize(it, accents = true) == letters }
+            ?: words.firstOrNull { word -> elided(word)?.let { AnswerChecker.normalize(it, accents = true) } == letters }
         return word?.let { aboutPicked(question, it) }
     }
 
     /** Why the [answer] picked or typed for [question] is wrong. « Ou » for « où » is another word, with a note of its own. */
     fun aboutAnswer(question: SmallWordQuestion.Gap, answer: String): WordReason? {
-        val word = question.choice(answer) ?: return null
+        val word = question.choice(answer) ?: return aboutTyped(question, answer)
         if (!question.accepts(word)) return aboutPicked(question, word)
         val accentOnly = AnswerChecker.normalize(word, accents = false) == AnswerChecker.normalize(answer, accents = false)
         return if (accentOnly) aboutTyped(question, answer) else null
@@ -461,9 +479,13 @@ class SmallWords(private val file: SmallWordsFile, private val places: List<Plac
         /** How often a group asks for a word before the word's page names it. */
         private const val ENOUGH = 3
 
-        private val WHOLE = mapOf("m'" to "me", "t'" to "te", "s'" to "se", "d'" to "de", "l'" to "le", "qu'" to "que", "ce qu'" to "ce que")
+        private val WHOLE = mapOf("m'" to "me", "t'" to "te", "s'" to "se", "d'" to "de", "l'" to "le", "qu'" to "que", "ce qu'" to "ce que", "qu'est-ce qu'" to "qu'est-ce que")
+        private val ELIDED = WHOLE.entries.associate { (short, long) -> long to short } + ("la" to "l'")
 
         /** The word as it is before a consonant: « qu' » is « que ». */
         fun whole(word: String): String = WHOLE[word] ?: word
+
+        /** The word as it is before a vowel, or null for one that doesn't change: « que » is « qu' ». */
+        internal fun elided(word: String): String? = ELIDED[word]
     }
 }

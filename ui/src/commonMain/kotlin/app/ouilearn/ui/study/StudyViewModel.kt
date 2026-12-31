@@ -578,7 +578,8 @@ class StudyViewModel(
             if (kept == null && change != null) {
                 removed {
                     deck.notes.undo(change)
-                    show(id, before)
+                    // One written since stays, here as in the notes.
+                    if (notes[id] == null) show(id, before)
                 }
             }
         }

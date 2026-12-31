@@ -58,7 +58,8 @@ OuiLearn is meant to work with a screen reader, large text, higher contrast, and
 - In a long read, the page number tells TalkBack the new page as it turns, and it lists the pages.
 - Controls are at least 48 × 48 dp, except in the menu bar on Linux and Windows, which is as low as in other computer apps (30 dp, and 32 dp for each entry). Everything in it can be reached with the keyboard, and it grows with **App size**. Where a mouse points, the steps of the routine beside **Next for you** on Today are 34 dp high. The days of the study calendar are 48 dp high and share the width of the page.
 - In a drill, the right choice has a tick and a wrong one a cross, and both are read out. The panel with the answer is announced when it opens, and so is the reply to a typed word that isn't counted.
-- In My notes, the line with the word at the cursor isn't announced as the cursor moves, so it never talks over typing. It stands after the text, with **Add to my cards** beside it. A note beside a page comes after the page. Undo after deleting a note waits as long as a screen reader is on.
+- In My notes, the line with the word at the cursor isn't announced as the cursor moves, so it never talks over typing. It stands after the text, with **Add to my cards** beside it. A note beside a page comes after the page.
+- A message with a button, such as **Undo**, waits as long as a screen reader is on. It goes when you open another page, when a newer message comes, or once **Undo** would take a later change with it, so it isn't read out again on every page.
 - The notice that a change isn't saved yet is announced when it appears, and again once everything is saved.
 
 ### Speech and typing

@@ -1085,7 +1085,7 @@ A2 = [
             gap("C'est un ___ ami.", "He's a good friend.", ["bon", "bonne", "bons"], "bon",
                 "« Ami » is masculine, so you write « bon », even if it sounds like « bonne » here. « Bons » would go with several friends."),
             gap("C'est ___ ancienne école.", "It's my old school.", ["mon", "ma", "mes"], "mon",
-                "« École » is feminine, but « ma » becomes « mon » before a vowel, and its n links to « ancienne ». « Mes » is for several schools."),
+                "« École » is feminine, but « ma » becomes « mon » before a vowel or a silent h, and its n links to « ancienne ». « Mes » is for several schools."),
             build("Elles habitent chez une amie.", "They live at a friend's.", extra=["à"],
                   why="« Chez » is 'at someone's home'. Its z links to « une »."),
             build("Vous êtes arrivés à quelle heure ?", "What time did you arrive?", extra=["avez"],
@@ -2306,7 +2306,7 @@ B1 = [
         [
             gap("___ élève a son ordinateur.", "Each pupil has their own computer.", ["Chaque", "Chacun", "Quelques"], "Chaque",
                 "Before a singular noun, it's « chaque ». « Chacun » stands alone, without a noun, and « quelques » needs a plural: « quelques élèves »."),
-            gap("Il y a trois chambres, et ___ a sa salle de bain.", "There are three bedrooms, and each one has its own bathroom.",
+            gap("Il y a trois chambres, et ___ a sa salle de bains.", "There are three bedrooms, and each one has its own bathroom.",
                 ["chacune", "chaque", "certaines"], "chacune",
                 "No noun follows, so it's the pronoun, in the feminine for « chambre ». « Chaque » needs a noun after it, and « certaines » would "
                 "need a plural verb."),
@@ -2461,7 +2461,7 @@ B1 = [
                     ]),
             section("The one who, the one I want", "Celui qui, celui que",
                     "Use « celui qui » before a verb, « celui que » before a subject, "
-                    "and « celui où » for a place or a time. « Que » becomes « qu' » before a vowel "
+                    "and « celui où » for a place or a time. « Que » becomes « qu' » before a vowel or a silent h "
                     "(« celui qu'il veut »), but « qui » never changes. English can say 'the one I want', but "
                     "French never leaves out « que ». With no noun before them, « celui qui » and « ceux qui » mean the person or the people who.",
                     [

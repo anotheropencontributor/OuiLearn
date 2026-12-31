@@ -79,7 +79,7 @@ On Linux and Windows the app draws the bar and its menus itself, above the pages
 | Enter or Space | Choose the marked entry |
 | Esc, Tab, or Alt | Close the menu |
 
-The bar never takes the keyboard focus. It sees each key before the page does and keeps those it uses, so the page has its place, or its text field, as it was once the menu closes. A shortcut with Ctrl or Alt closes the menu and works as usual. While a dialog or a panel is over the page, the bar waits under it, and the shortcuts still work.
+The bar never takes the keyboard focus. It sees each key before the page does and keeps those it uses, so the page has its place, or its text field, as it was once the menu closes. A shortcut with Ctrl or Alt closes the menu and works as usual. While a dialog or a panel is over the page, the bar waits under it, and the shortcuts still work, each with all of its keys (`MenuEntry.otherKeys`). A page they open closes the list of shortcuts.
 
 On a Mac, About, Settings, and Quit are in the OuiLearn menu, and the menu of the icon in the Dock has Study now and Search.
 
@@ -134,7 +134,7 @@ A window in the tray is hidden rather than minimised, and Compose would let its 
 
 A card, a text, a list, or a routine that isn't saved yet stays as a [draft](FEATURES.md#drafts), so closing the window or quitting asks nothing. Only when the draft couldn't be written, on a full disk say, the app asks first (`FormDrafts.saveNow`, `CloseQuestion`). Hiding the window in the tray doesn't ask even then. On a Mac, ⌘Q asks, but **Quit** in the app's menu or the Dock doesn't, because Java can't tell those from the Mac shutting down (`QuitKey`).
 
-On Linux the icon is offered over D-Bus as a StatusNotifierItem, which is how KDE Plasma, and GNOME with the AppIndicator extension, read tray icons. That keeps its clear background and lets clicks reach it on Wayland, and it works where Java sees no tray, as on Sway. Where no such tray host runs, Java's own tray icon is used. It opens once the app's window has the keyboard, which the icon would otherwise keep for itself until the learner had been to another window. A desktop that has the service but no panel to show icons counts as having none. OuiLearn looks again for about two minutes after it starts, since it can open with the session, before the panel does.
+On Linux the icon is offered over D-Bus as a StatusNotifierItem, which is how KDE Plasma, and GNOME with the AppIndicator extension, read tray icons. That keeps its clear background and lets clicks reach it on Wayland, and it works where Java sees no tray, as on Sway. Where no such tray host runs, Java's own tray icon is used. It opens once the app's window has the keyboard, which the icon would otherwise keep for itself until the learner had been to another window. Java isn't told when the desktop offers that icon the keyboard (`KeyboardLeftToApp`), or the first text field after a start would lose its cursor. A desktop that has the service but no panel to show icons counts as having none. OuiLearn looks again for about two minutes after it starts, since it can open with the session, before the panel does.
 
 Reminders come as desktop notifications at the times set in Settings, while OuiLearn is open in a window or in the tray. Settings says so under the switch. A reminder the computer slept through comes when it wakes, unless the study day it was for is over by then. If the computer's clock was set ahead and then set right, the next reminder is worked out again. On Linux a new reminder closes the last one, and opening the window closes it too. It isn't sent as a replacement, since KDE Plasma shows no pop-up for a notification that replaces an expired one.
 
@@ -174,7 +174,7 @@ OuiLearn reads the computer's time zone again each minute, so the study day and 
 
 ### Backups and files
 
-Automatic backups go to a folder you pick, once a day while OuiLearn is open. The last seven of each device are kept, as on Android. Backups, restores, and the Anki export use the system's own file dialogs. On Linux those are GTK's. The `.deb` and the `.rpm` recommend GTK 3, and without it Java's plain dialog opens.
+Automatic backups go to a folder you pick, once a day while OuiLearn is open. The last seven of each device are kept, as on Android. Backups, restores, and the Anki export use the system's own file dialogs. On Linux those are GTK's, and the window asks for the keyboard again once one closes, since Java turns it down while the dialog is still closing. The `.deb` and the `.rpm` recommend GTK 3, and without it Java's plain dialog opens.
 
 ## Building
 

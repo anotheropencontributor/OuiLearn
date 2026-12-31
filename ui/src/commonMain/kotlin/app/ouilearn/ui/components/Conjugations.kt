@@ -180,14 +180,13 @@ fun ConjugationSection(
                         stringResource(Res.string.section_conjugations),
                         style = MaterialTheme.typography.titleMedium,
                     )
-                    Text(
+                    WholeText(
                         if (conjugation.pastParticiple.isEmpty()) {
                             stringResource(Res.string.conjugation_no_compound_tenses)
                         } else {
                             stringResource(Res.string.conjugation_summary, auxWord, conjugation.pastParticiple)
                         },
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
                     )
                 }
                 Icon(

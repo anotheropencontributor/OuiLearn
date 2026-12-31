@@ -39,6 +39,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.deck.Level
@@ -204,21 +205,21 @@ fun WhichTenseScreen(open: String?, onBack: () -> Unit, onPractise: (groups: Str
                         label = stringResource(Res.string.trainer_recommended, s.startLevel.name).takeIf { groups == TenseGroup.startingAt(s.startLevel) },
                         parts = if (groups.size <= NAMED) groups.map { stringResource(it.title) } else emptyList(),
                         result = s.trainerResults[Trainer.WhichTense],
-                        more = { AddToDay(TodayTile.WhichTense, RoutineKind.WhichTense) },
                     )
                 },
                 across = true,
                 choices = { layout ->
+                    AddToDay(TodayTile.WhichTense, RoutineKind.WhichTense, Modifier.padding(top = Spacing.m))
                     val start = { group: TenseGroup -> onPractise(group.id, practice.endless) }
                     if (wide) {
                         BY_KIND.forEach { (kind, groups) ->
-                            TrainerHeading(stringResource(kind.title), top = Spacing.m)
+                            TrainerHeading(stringResource(kind.title))
                             Groups(groups, if (layout == TrainerLayout.Large) kind.across else 2, about = { explained = it }, onStart = start)
                         }
                     } else {
                         val order = remember(s.startLevel) { TenseGroup.order(s.startLevel) }
                         val all = if (allGroups) stringResource(Res.string.conj_fewer_tenses) else stringResource(Res.string.conj_all_tenses, order.size)
-                        TrainerHeading(stringResource(Res.string.words_or_one), all, top = Spacing.m) { allGroups = !allGroups }
+                        TrainerHeading(stringResource(Res.string.words_or_one), all) { allGroups = !allGroups }
                         Groups(if (allGroups) order else order.take(ON_A_PHONE), 2, about = null, onStart = start)
                     }
                     Spacer(Modifier.height(Spacing.m))
@@ -389,7 +390,7 @@ internal fun GroupSheet(group: TenseGroup, tenses: WhichTense, onDismiss: () -> 
                 SheetTitle()
                 HowOneWorks(group, tenses, links, onOpenLink, onOpenNote)
                 if (onPractise != null) {
-                    Button(onPractise, modifier = Modifier.heightIn(min = 48.dp).keepsScrollArrowOff(), shapes = pressShapes()) { Text(stringResource(Res.string.which_tense_practise)) }
+                    Button(onPractise, modifier = Modifier.heightIn(min = 48.dp).keepsScrollArrowOff(), shapes = pressShapes()) { Text(stringResource(Res.string.which_tense_practise), textAlign = TextAlign.Center) }
                 }
             }
         }

@@ -299,7 +299,7 @@ private fun DrillStatus(vm: ConjugationViewModel, onSetup: () -> Unit) {
         progress = at?.let { (it.first - 1f) / it.second },
     ) {
         OutlinedButton(onClick = onSetup, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-            Text(stringResource(Res.string.conj_change_setup))
+            Text(stringResource(Res.string.conj_change_setup), textAlign = TextAlign.Center)
         }
     }
 }
@@ -398,7 +398,7 @@ private fun Drill(vm: ConjugationViewModel, settings: Settings, onOpenEntry: (St
             }
             if (answer == null) {
                 TextButton(onClick = vm::typeInstead, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                    Text(stringResource(Res.string.conj_type_instead))
+                    Text(stringResource(Res.string.conj_type_instead), textAlign = TextAlign.Center)
                 }
             }
         } else if (choices.typing) {

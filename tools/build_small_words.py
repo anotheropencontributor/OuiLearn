@@ -17,7 +17,8 @@ the English, which settles what the French leaves open. A row of the group `orde
 put together, with a wrong tile in the column `extra`, and other right orders of its words as the answer.
 
 The choices follow from the reason and from the sound after the gap, so that « me » is offered as « m' »
-before a vowel. build_decks.py runs this after build_points.py, and check_repo.py reads faults().
+before a vowel. small_words_open.tsv lists the words beside the choices that could be right in a sentence.
+build_decks.py runs this after build_points.py, and check_repo.py reads faults().
 """
 import csv
 import json
@@ -30,6 +31,7 @@ DECK_DIR = ROOT / "app/src/main/assets/deck"
 TABLE = Path(__file__).resolve().parent / "small_words.tsv"
 WHY = Path(__file__).resolve().parent / "small_words_reasons.tsv"
 PICKED = Path(__file__).resolve().parent / "small_words_picked.tsv"
+OPEN = Path(__file__).resolve().parent / "small_words_open.tsv"
 COLUMNS = ("group", "level", "fr", "answer", "extra", "reason", "about", "en")
 LEVELS = ("A1", "A2", "B1", "B2", "C1")
 GAP = "___"
@@ -109,7 +111,7 @@ def reasons():
 
 
 REASONS = reasons()
-WHOLE = {"m'": "me", "t'": "te", "s'": "se", "d'": "de", "l'": "le", "qu'": "que", "ce qu'": "ce que"}
+WHOLE = {"m'": "me", "t'": "te", "s'": "se", "d'": "de", "l'": "le", "qu'": "que", "ce qu'": "ce que", "qu'est-ce qu'": "qu'est-ce que"}
 
 
 def notes_on_words(known=()):
@@ -154,6 +156,8 @@ def rows():
 
 
 NOTES = notes_on_words({row["fr"] for row in rows()})
+# The words beside the choices that could be right, by group and sentence.
+POSSIBLE = {(row["group"], row["fr"]): [word.strip() for word in row["words"].split(",")] for row in table(OPEN, ("group", "fr", "words"))}
 
 
 def by_reason(entries, row):
@@ -185,6 +189,8 @@ def question(row):
         if also:
             out["also"] = also
         out["choices"] = choices(row)
+        if (row["group"], row["fr"]) in POSSIBLE:
+            out["open"] = POSSIBLE[row["group"], row["fr"]]
     return out
 
 
@@ -270,6 +276,14 @@ def faults():
     for row in every:
         called.setdefault(row["group"], set()).update((row["fr"], row["about"].split(";")[0].strip(), row["reason"], *(a.strip() for a in row["answer"].split(";"))))
     out += [f"{PICKED.name}: {n['group']} has nothing called {name}, for {n['word']}" for n in NOTES if n["group"] in called for name in n["for"] if name not in called[n["group"]]]
+    gaps = {(row["group"], row["fr"]): row for row in every if row["group"] != "order"}
+    noted = {(n["group"], n["word"]) for n in NOTES}
+    for (group, fr), words in POSSIBLE.items():
+        if (group, fr) not in gaps:
+            out.append(f"{OPEN.name}: {group} has no question {fr}")
+            continue
+        out += [f"{OPEN.name}: {word} is offered in {fr}" for word in words if word in choices(gaps[group, fr])]
+        out += [f"{OPEN.name}: {group} has no note on {word}, so it isn't counted anyway" for word in words if not {(group, word), (group, WHOLE.get(word))} & noted]
     # A note that no wrong word leads to, picked or typed. A word that is never offered can have one for any question.
     wrong = [(row, word) for row in every for word in ([row["extra"]] if row["group"] == "order" else choices(row))]
     typed = [(row, n["word"]) for row in every if row["group"] != "order" for n in NOTES if n["group"] == row["group"] and (n["for"] or "{" in n["en"]) and WHOLE.get(n["word"], n["word"]) not in {WHOLE.get(w, w) for w in choices(row)}]

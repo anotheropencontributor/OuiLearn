@@ -28,7 +28,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.ContentPaste
 import androidx.compose.material3.Icon
@@ -40,7 +39,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -55,6 +56,7 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.reading.ReadingText
 import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.search.NameSearch
@@ -69,11 +71,13 @@ import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.InWindow
 import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.LevelChips
+import app.ouilearn.ui.components.LocalPageWindow
 import app.ouilearn.ui.components.PLACE_INSET
 import app.ouilearn.ui.components.PageColumn
 import app.ouilearn.ui.components.PageRow
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.PlaceDivider
+import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.SearchField
 import app.ouilearn.ui.components.StillReading
@@ -125,34 +129,61 @@ import app.ouilearn.ui.smallwords.help
 import app.ouilearn.ui.smallwords.title
 import app.ouilearn.ui.theme.Spacing
 import app.ouilearn.ui.whichtense.title
+import kotlinx.serialization.json.Json
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * What a routine or a [week] of one can ask for, in groups. [onAdded] opens the page of the new step, where its
- * amount can be changed. The learner's own routine can come from someone else too, with [onPaste], which stands
+ * What a routine or a [week] of one can ask for, in groups. A step is set up on a page of its own first,
+ * and [onSaved] comes once it is in the routine. [onOpen] opens its lesson or text. The learner's own routine can come from someone else too, with [onPaste], which stands
  * first until it has steps besides the flashcards.
  */
 @Composable
-fun AddStepScreen(onBack: () -> Unit, onAdded: (RoutineStep) -> Unit, week: WeekOf? = null, beside: Int? = null, onPaste: () -> Unit = {}) {
+fun AddStepScreen(onBack: () -> Unit, onSaved: () -> Unit, onOpen: (RoutineStep) -> Unit, week: WeekOf? = null, beside: Int? = null, onPaste: () -> Unit = {}) {
     val vm = routineViewModel(week, beside)
     val settings by vm.settings.collectAsStateWithLifecycle()
     val done by vm.done.collectAsStateWithLifecycle()
     var picking by rememberSaveable { mutableStateOf<RoutineKind?>(null) }
     val taken = settings?.routine?.items.orEmpty().mapTo(HashSet()) { it.step }
-    val add = { step: RoutineStep ->
-        vm.add(step)
-        onAdded(step)
+    // The step that is being set up. It outlives a look at its lesson, a fold, and Android closing the app.
+    var new by rememberSaveable(stateSaver = NewItemSaver) { mutableStateOf<RoutineItem?>(null) }
+    val lists = rememberSaveableStateHolder()
+    val scroll = rememberScrollState()
+    val window = LocalPageWindow.current
+    val setUp = { step: RoutineStep ->
+        val amount = when (step.kind) {
+            RoutineKind.Reviews -> settings?.dailyGoal
+            RoutineKind.NewWords -> settings?.newPerDay
+            else -> null
+        }
+        // Another tense or lesson keeps the amount and the days that were chosen.
+        new = new?.takeIf { it.kind == step.kind }?.copy(of = step.of, again = false) ?: RoutineItem(step.kind, amount ?: step.kind.suggested, step.of)
+        picking = null
     }
     week?.let { BackWhenGone(vm, it, onBack) }
     ComeInWith(ready = settings != null)
     picking?.let { kind ->
-        PageColumn { PickPage(kind, taken, done.orEmpty(), onBack = { picking = null }, onPick = add) }
+        val back = {
+            if (new == null) lists.removeState(kind.name)
+            picking = null
+        }
+        PageColumn { lists.SaveableStateProvider(kind.name) { PickPage(kind, taken, done.orEmpty(), onBack = back, onPick = setUp) } }
+        return
+    }
+    new?.let { item ->
+        val back = {
+            if (item.kind.chosen) picking = item.kind
+            new = null
+        }
+        val save = {
+            vm.add(item)
+            if (window != null) window.close(onSaved) else onSaved()
+        }
+        PageColumn(ReadableWidth) { NewStepPage(item, vm, onChange = { new = it }, onBack = back, onPick = { picking = item.kind }, onOpen, onSave = save) }
         return
     }
     PageScaffold(topBar = { BackBar(stringResource(Res.string.routine_add_step), onBack) }) { padding ->
         val routine = settings?.routine ?: return@PageScaffold
-        val scroll = rememberScrollState()
         ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.padding(padding).fillPage()) {
             Column(Modifier.fillPage().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl)) {
                 val paste = @Composable { modifier: Modifier -> PageRow(Icons.Outlined.ContentPaste, stringResource(Res.string.routine_paste), onPaste, modifier) }
@@ -171,7 +202,7 @@ fun AddStepScreen(onBack: () -> Unit, onAdded: (RoutineStep) -> Unit, week: Week
                                 Column(Modifier.bleed(PLACE_INSET)) {
                                     free.forEachIndexed { i, kind ->
                                         if (i > 0) PlaceDivider()
-                                        AddRow(kind, if (kind == RoutineKind.Reviews) settings?.dailyGoal ?: 0 else if (kind == RoutineKind.NewWords) settings?.newPerDay ?: 0 else kind.suggested, mine = week == null) { if (kind.chosen) picking = kind else add(RoutineStep(kind)) }
+                                        AddRow(kind, if (kind == RoutineKind.Reviews) settings?.dailyGoal ?: 0 else if (kind == RoutineKind.NewWords) settings?.newPerDay ?: 0 else kind.suggested, mine = week == null) { if (kind.chosen) picking = kind else setUp(RoutineStep(kind)) }
                                     }
                                 }
                             }
@@ -183,6 +214,8 @@ fun AddStepScreen(onBack: () -> Unit, onAdded: (RoutineStep) -> Unit, week: Week
         }
     }
 }
+
+private val NewItemSaver = Saver<RoutineItem?, String>(save = { it?.let(Json::encodeToString) }, restore = { Json.decodeFromString<RoutineItem>(it) })
 
 /** The narrowest a group gets beside another. */
 private val GROUP_WIDTH = 400.dp
@@ -224,7 +257,7 @@ private fun AddRow(kind: RoutineKind, amount: Int, mine: Boolean, onClick: () ->
         title,
         detail,
         Modifier.clip(MaterialTheme.shapes.medium).clickable(presses, LocalIndication.current, role = Role.Button, onClick = onClick),
-    ) { if (kind.chosen) Chevron(presses = presses) else Icon(Icons.Outlined.Add, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) }
+    ) { Chevron(presses = presses) }
 }
 
 /** [names] are what it is looked up by besides its title. */
@@ -271,7 +304,13 @@ internal fun PickPage(kind: RoutineKind, taken: Set<RoutineStep>, done: Set<Rout
                 if (typed.isEmpty()) LevelChips(shownLevel, { level = it }, Modifier.padding(horizontal = Spacing.l, vertical = Spacing.s))
             }
             val list = rememberLazyListState()
-            LaunchedEffect(shownLevel, typed) { list.scrollToItem(0) }
+            // Back from the page of a step, the list is where it was left.
+            val asked = "$shownLevel $typed"
+            var listed by rememberSaveable { mutableStateOf(asked) }
+            LaunchedEffect(asked) {
+                if (asked != listed) list.scrollToItem(0)
+                listed = asked
+            }
             LazyScrollCueBox(state = list, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
                 LazyColumn(state = list, contentPadding = PaddingValues(start = Spacing.l - PLACE_INSET, end = Spacing.l - PLACE_INSET, bottom = Spacing.xl), modifier = Modifier.fillMaxSize()) {
                     if (found.isNotEmpty() && shown.isEmpty()) {

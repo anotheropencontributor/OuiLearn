@@ -44,7 +44,7 @@ View models don't read platform resources. A message for the screen is an enum, 
 | `homophones.json` | Deck words that sound like other words, for listening cards | `tools/build_homophones.py` from Lexique |
 | `differences.json` | One line on what tells words with the same English apart | by hand |
 | `mistakes.json` | Common mistakes, their explanations and drills | by hand |
-| `small_words.json` | The questions of Small words, why each answer is right, and what a word picked by mistake is for | `tools/build_small_words.py` from `tools/small_words.tsv`, `tools/small_words_reasons.tsv`, and `tools/small_words_picked.tsv` |
+| `small_words.json` | The questions of Small words, why each answer is right, and what a word picked by mistake is for | `tools/build_small_words.py` from `tools/small_words.tsv`, `tools/small_words_reasons.tsv`, `tools/small_words_picked.tsv`, and `tools/small_words_open.tsv` |
 | `which_tense.json` | The stories of Which tense?, why each tense fits, what another would say, and the page Compare the tenses | `tools/build_which_tense.py` from `tools/which_tense/` |
 | `places.json` | Countries with their prepositions, for the questions of Small words on countries | `tools/build_countries.py` from `tools/countries.tsv` |
 | `gender.json` | Endings, exceptions, and words that change meaning, for Le or la | by hand |
@@ -127,7 +127,7 @@ Schemas are exported to `data/schemas/`. There is deliberately no destructive fa
 
 1. Bump `OuiDatabase.VERSION`.
 2. For additive changes (a new table, or a new column with a default), add `AutoMigration(from = old, to = new)`. For renames and data moves, add a `Migration` to `OuiDatabase.MIGRATIONS`.
-3. Build once and the new schema appears in `data/schemas/`. Commit it. CI fails if you forget.
+3. Build once and the new schema appears in `data/schemas/`. Commit it. CI fails without it.
 
 `MigrationTest` rebuilds every old schema from those files and fills it with a studied card, a review, a note, and a row of every other progress table. It then opens the database with the current code and checks that all of it is still there. It lives in the app and runs under Robolectric, because it builds the old schemas with Android's SQLite.
 

@@ -30,6 +30,7 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithContentDescription
@@ -107,6 +108,22 @@ class SmallWordsPagesTest : RoundTests() {
 
     private fun DesktopComposeUiTest.choices(): List<String> = onAllNodes(hasClickAction()).fetchSemanticsNodes()
         .flatMap { it.config.getOrNull(SemanticsProperties.Text).orEmpty() }.map { it.text }.filter { text -> PlaceWord.entries.any { it.text == text } }
+
+    /** What adds the page to Today and the routine stands under the card, and the two buttons share the line to the card's edge. */
+    @Test
+    fun theButtonsThatAddItStandUnderTheCard() {
+        for (width in listOf(320, 412)) {
+            play({ SmallWordsScreen(onBack = {}, onPractise = { _, _ -> }, onOpenLink = {}) }, width = width) {
+                fun bounds(name: String) = onAllNodes((hasText(name) or hasContentDescription(name)) and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot
+                waitUntil(timeoutMillis = 30_000) { onAllNodesWithContentDescription("Add to Today").fetchSemanticsNodes().isNotEmpty() }
+                val (day, routine) = bounds("Add to Today") to bounds("Add to your routine")
+                assertTrue(day.top > bounds("Change").bottom, "$day at $width")
+                assertEquals(day.top, routine.top, "at $width")
+                assertEquals(day.width, routine.width, 1f, "at $width")
+                assertEquals(width - 20f, routine.right, 1f, "at $width")
+            }
+        }
+    }
 
     @Test
     fun aRoundWithAMissThatComesBack() {
@@ -213,20 +230,35 @@ class SmallWordsPagesTest : RoundTests() {
         }
     }
 
-    /** « Qui » isn't among the choices for « ce qui », but it is what a learner would try. */
+    /** « Qui » isn't among the choices for « ce qui », but it is what a learner would try. It is wrong, and the answer says why. */
     @Test
     fun aUsualWordOutsideTheChoicesIsExplained() {
         runBlocking { container.settings.update { it.copy(startLevel = Level.B1) } }
-        val asked = written("ce-qui")
-        play({ Drill("ce-qui") }) {
+        val asked = written("ce-qui/object")
+        play({ Drill("ce-qui/object") }) {
             waitUntil(timeoutMillis = 60_000) { texts().any { it in asked } }
             val question = asked.getValue(texts().first { it in asked }) as SmallWordQuestion.Gap
             type("qui")
             val note = runBlocking { container.content.smallWords() }.aboutTyped(question, "qui")!!.en
+            assertTrue(shows("Not quite") && !shows("Try again."), "${texts()}")
+            assertTrue(texts().any { plain(note) in plain(it) }, "${texts()}")
+        }
+    }
+
+    /** « Le stylo avec quoi j'écris » is good French beside « avec lequel », so it isn't counted, and the learner tries again. */
+    @Test
+    fun aWordThatCouldBeRightIsNotCounted() {
+        runBlocking { container.settings.update { it.copy(startLevel = Level.B1) } }
+        val asked = written("lequel").filterValues { it is SmallWordQuestion.OfSentence && "quoi" in it.row.open }
+        play({ Drill("lequel/thing") }) {
+            waitUntil(timeoutMillis = 60_000) { texts().any { it in asked } }
+            val question = asked.getValue(texts().first { it in asked }) as SmallWordQuestion.Gap
+            type("quoi")
+            val note = runBlocking { container.content.smallWords() }.aboutTyped(question, "quoi")!!.en
             // One reply under the field, which a screen reader says when it comes in: that the word doesn't count, why, and the choices.
             val reply = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.LiveRegion)).fetchSemanticsNodes().single { node -> node.config[SemanticsProperties.Text].any { "Try again." in it.text } }
             val lines = reply.config[SemanticsProperties.Text].map { plain(it.text) }
-            assertEquals(listOf(plain("“qui” isn’t counted as a mistake. Try again."), plain(note)), lines.take(2))
+            assertEquals(listOf(plain("“quoi” isn’t counted as a mistake. Try again."), plain(note)), lines.take(2))
             assertTrue(lines.size == 3 && lines.last().startsWith("The answer is one of these:") && !shows("Not quite"), "${texts()}")
             assertTrue(reply.boundsInRoot.top >= onNode(hasSetTextAction()).fetchSemanticsNode().boundsInRoot.bottom)
         }
@@ -321,7 +353,30 @@ class SmallWordsPagesTest : RoundTests() {
         waitForIdle()
     }
 
-    /** Half a sentence isn't an answer, and a wrong tile gets a line on what it would mean. */
+    /** Any number of tiles can be checked. Without its hyphens, a command has the right letters and is still wrong. */
+    @Test
+    fun aSentenceWithTilesMissingIsChecked() {
+        val asked = written("order")
+        play({ Drill("order/two_command", endless = true) }) {
+            fun checked(pick: (List<String>) -> List<String>) {
+                waitUntil(timeoutMillis = 60_000) { texts().any { it in asked } }
+                val question = asked.getValue(texts().first { it in asked }) as SmallWordQuestion.ToOrder
+                onNodeWithText("Check").assertIsNotEnabled()
+                val tiles = pick(Lessons.tiles(question.exercise))
+                build(tiles)
+                press("Check")
+                waitForIdle()
+                val said = plain("You answered: " + Lessons.joined(question.exercise, tiles))
+                assertTrue(shows("Not quite") && texts().any { it.startsWith(said) }, "$said: ${texts()}")
+                press("Next")
+                waitForIdle()
+            }
+            checked { it.take(1) }
+            checked { tiles -> tiles.filter { it != "-" } }
+        }
+    }
+
+    /** A wrong tile gets a line on what it would mean. */
     @Test
     fun aWrongTileIsExplained() {
         val asked = written("order")
@@ -330,10 +385,7 @@ class SmallWordsPagesTest : RoundTests() {
             assertTrue(shows("Put the words in order. You won’t need them all."), "${texts()}")
             val question = asked.getValue(texts().first { it in asked }) as SmallWordQuestion.ToOrder
             val tiles = Lessons.tiles(question.exercise)
-            build(tiles.drop(1))
-            onNodeWithText("Check").assertIsNotEnabled()
-            assertTrue(shows("Place 1 more tile to check the sentence."), "${texts()}")
-            build(listOf(question.row.extra!!))
+            build(tiles.drop(1) + question.row.extra!!)
             press("Check")
             waitForIdle()
             assertTrue(shows("Not quite"), "${texts()}")

@@ -61,7 +61,12 @@ internal class WindowKeys(
         KeyEvent.VK_EQUALS -> if (event.isShiftDown) 1 else null
         KeyEvent.VK_SUBTRACT -> -1
         KeyEvent.VK_NUMPAD0 -> 0
-        else -> null
+        // Windows calls the - of a French keyboard 6, after what it writes with Shift. On a Swiss one + is Shift and 1, and Ctrl 1 opens a page.
+        else -> when {
+            event.keyCode in KeyEvent.VK_0..KeyEvent.VK_9 && event.keyChar == '-' -> -1
+            event.isShiftDown && event.keyChar == '+' -> 1
+            else -> null
+        }
     }
 
     companion object {

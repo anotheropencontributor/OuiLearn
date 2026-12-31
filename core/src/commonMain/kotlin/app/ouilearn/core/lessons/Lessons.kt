@@ -230,8 +230,8 @@ object Lessons {
         return if (result == DrillResult.AccentSlip && isWrongChoice(exercise, given)) DrillResult.Wrong else result
     }
 
-    /** Whether a wrong typed answer has the letters of a right one and only its accents are off: « a bientôt » for « à bientôt ». */
-    fun accentsOnly(exercise: Exercise, given: String): Boolean = Mistakes.sameLetters(listOf(exercise.answer) + exercise.accept, given)
+    /** Whether a wrong typed answer has the letters of a right one and only its accents are off: « a bientôt » for « à bientôt ». Where the hyphen is a tile, one that is missing or misplaced is a mistake of its own. */
+    fun accentsOnly(exercise: Exercise, given: String): Boolean = !exercise.apart && Mistakes.sameLetters(listOf(exercise.answer) + exercise.accept, given)
 
     /** Whether [given] is one of the exercise's own wrong choices. */
     fun isWrongChoice(exercise: Exercise, given: String): Boolean =
@@ -276,9 +276,6 @@ object Lessons {
         do shuffled = all.shuffled(random) while (shuffled.take(tiles.size) == tiles || (checkTiles(exercise, shuffled.take(tiles.size)) && ++tries < 20))
         return shuffled
     }
-
-    /** How many tiles the whole sentence still needs when [picked] are in it. Until there are none, it isn't an answer yet. */
-    fun tilesToGo(exercise: Exercise, picked: Int): Int = (tiles(exercise).size.coerceAtLeast(1) - picked).coerceAtLeast(0)
 
     fun checkTiles(exercise: Exercise, picked: List<String>): Boolean =
         (listOf(exercise.answer) + exercise.accept).any { picked == tiles(it, exercise.apart) }

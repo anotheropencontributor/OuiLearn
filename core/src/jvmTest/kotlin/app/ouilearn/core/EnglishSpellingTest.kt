@@ -270,7 +270,7 @@ class EnglishSpellingTest {
 
     private companion object {
         val ENGLISH = setOf("en", "notes", "note", "why", "explanation", "summary", "tip", "goal", "title", "title_en", "question_en", "line_en", "name_en", "footnote")
-        val FRENCH = Regex("«[^»]*»")
+        val FRENCH = Regex("«[^»]*»|Plural: des [^.,]+")
         val WORD = Regex("\\p{L}+")
         val ENDING = Regex("i[sz](e|es|ed|ing|ation|ations|er|ers|able)$")
         val ALWAYS_Z = "assizes belize capsize capsized maize oversized prize prized prizes resize resized seize seized seizes seizing size sizes sizing".split(' ')

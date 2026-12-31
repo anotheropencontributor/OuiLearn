@@ -140,11 +140,13 @@ import app.ouilearn.ui.components.regionLabel
 import app.ouilearn.ui.components.rememberKeptFocus
 import app.ouilearn.ui.components.rememberPanes
 import app.ouilearn.ui.components.saidInFrench
+import app.ouilearn.ui.components.showNow
 import app.ouilearn.ui.components.sideStep
 import app.ouilearn.ui.components.sideSwipe
 import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.components.within
 import app.ouilearn.ui.feedback.rememberFeedback
+import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.platform.BackHandler
 import app.ouilearn.ui.platform.DateStyle
 import app.ouilearn.ui.platform.LocalOpenedBackup
@@ -175,6 +177,7 @@ import app.ouilearn.ui.res.backup_incomplete
 import app.ouilearn.ui.res.listen_busy
 import app.ouilearn.ui.res.listen_no_voice
 import app.ouilearn.ui.res.listen_voice_failed
+import app.ouilearn.ui.res.reset_failed
 import app.ouilearn.ui.res.restore_copy_back
 import app.ouilearn.ui.res.restore_copy_back_notes_kept
 import app.ouilearn.ui.res.restore_not_saved
@@ -295,6 +298,7 @@ fun SettingsScreen(
     // is read here and not in the row, so that a search which found nothing before it looks again.
     val offersComputerVoice = produceState(false, vm) { value = vm.offersComputerVoice() }.value
     val snackbar = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
     val languages = rememberLanguageSettings()
     val system = rememberSystemSettings()
     val feedback = rememberFeedback()
@@ -317,6 +321,8 @@ fun SettingsScreen(
         }
     }
 
+    val openNotes = LocalOpenNotes.current
+    LaunchedEffect(message) { if (message == SettingsMessage.BackupImported || message == SettingsMessage.WentBack) openNotes?.unsay() }
     val messageText = message?.let {
         val withNotes = when (it) {
             SettingsMessage.BackupImported -> Res.plurals.backup_imported_notes_kept
@@ -328,7 +334,8 @@ fun SettingsScreen(
     LaunchedEffect(messageText) {
         if (messageText != null) {
             val shown = message
-            snackbar.showSnackbar(messageText)
+            // Taken away as it is shown, or it would come up again whenever the learner is back in Settings.
+            scope.launch { snackbar.showNow(messageText) }
             vm.messageShown(shown)
         }
     }
@@ -352,7 +359,6 @@ fun SettingsScreen(
         opened.file = null
         vm.pickedImport(file)
     }
-    val scope = rememberCoroutineScope()
     val permDeniedMsg = stringResource(Res.string.reminder_permission_denied)
     val openSettingsLabel = stringResource(Res.string.action_open_settings)
     val saidFor = if (screenReaderOn()) SnackbarDuration.Indefinite else SnackbarDuration.Long
@@ -360,7 +366,7 @@ fun SettingsScreen(
         vm.update { it.copy(remindersEnabled = granted) }
         if (!granted) {
             scope.launch {
-                val res = snackbar.showSnackbar(message = permDeniedMsg, actionLabel = openSettingsLabel, duration = saidFor)
+                val res = snackbar.showNow(permDeniedMsg, openSettingsLabel, saidFor)
                 if (res == SnackbarResult.ActionPerformed) system.openNotificationSettings()
             }
         }
@@ -453,9 +459,10 @@ fun SettingsScreen(
             val title = stringResource(openFolder?.takeIf { !twoPane }?.title ?: Res.string.nav_settings)
             val inFolder = openFolder != null && trimmedQuery.isEmpty() && !twoPane
             // In a folder, the bar goes back to the list of folders.
-            ScreenBar(title, onBack = if (inFolder) ({ openName = null }) else null) {
+            ScreenBar(title, onBack = if (inFolder) ({ openName = null }) else null) { barActions ->
                 TopAppBar(
                     title = { BarTitle(title) },
+                    actions = barActions,
                     navigationIcon = {
                         if (inFolder) {
                             Tip(stringResource(Res.string.action_back)) {
@@ -549,7 +556,7 @@ fun SettingsScreen(
             val match = SearchMatch()
             val nav = SettingsNav(trimmedQuery, shown, match)
             if (shown == null) FocusComesBack(kept)
-            SettingsPage(rememberFolderScroll(shown, folderAt), busy, if (shown == null) Modifier.keepsFocus(kept) else Modifier, showScrollbar = false) {
+            SettingsPage(rememberFolderScroll(shown, folderAt), busy, if (shown == null) Modifier.keepsFocus(kept) else Modifier) {
                 if (shown == null) searchField()
                 if (shown == null) rateCard()
                 if (nav.query.isEmpty() && shown == null) FolderRows(firstFolder, onOpen = { folder -> leave { openName = folder.name } }, onRoutine)
@@ -726,12 +733,11 @@ private fun SettingsSearchField(query: String, onQuery: (String) -> Unit) {
 
 /** A page of settings that scrolls: the list of folders, an open one, or what a search found. */
 @Composable
-private fun SettingsPage(scroll: ScrollState, busy: Boolean, modifier: Modifier = Modifier, showScrollbar: Boolean = true, content: @Composable ColumnScope.() -> Unit) {
+private fun SettingsPage(scroll: ScrollState, busy: Boolean, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     ScrollToTopOnReselect(scroll)
     ScrollCueBox(
         state = scroll,
         fadeColor = MaterialTheme.colorScheme.background,
-        showScrollbar = showScrollbar,
         bottomInset = LocalTabBarClearance.current,
         modifier = Modifier.fillMaxSize().then(modifier),
     ) {
@@ -933,6 +939,7 @@ internal val SettingsMessage.text: StringResource
         SettingsMessage.BackupUnreadable -> Res.string.backup_unreadable
         SettingsMessage.BackupUnsupported -> Res.string.backup_unsupported
         SettingsMessage.RestoreNotSaved -> Res.string.restore_not_saved
+        SettingsMessage.ResetFailed -> Res.string.reset_failed
         SettingsMessage.AutoBackupFailed -> Res.string.auto_backup_failed
         SettingsMessage.AutoBackupKept -> Res.string.auto_backup_kept
         SettingsMessage.VoiceUnavailable -> Res.string.settings_tts_unavailable

@@ -89,6 +89,7 @@ CONTENT = {
     "tools/sentence_wordings.tsv": WRITTEN,
     "tools/situation_cards.tsv": WRITTEN,
     "tools/small_words.tsv": WRITTEN,
+    "tools/small_words_open.tsv": WRITTEN,
     "tools/small_words_picked.tsv": WRITTEN,
     "tools/small_words_reasons.tsv": WRITTEN,
     **{f"tools/which_tense/{name}": WRITTEN for name in ("a1.txt", "a2.txt", "b1.txt", "b2.txt", "c1.txt", "c2.txt", "compare_story.txt", "compare.tsv", "cues.tsv", "meanings.tsv", "picked.tsv", "reasons.tsv")},

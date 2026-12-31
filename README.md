@@ -22,17 +22,17 @@ OuiLearn runs on Android, Linux, Windows, and macOS. A backup file moves your pr
 
 - There are 150+ texts to read. The early ones are everyday notes and messages, and famous stories retold in simple French, from La Fontaine and Perrault to Québec legends and Verne. From B2 most are originals, by authors such as Molière, Baudelaire, Colette, Proust, and Émile Nelligan, with some philosophy, politics, and law. Each has the English on request, a glossary, a background note, and questions. It can be read aloud, whole or one paragraph at a time, at a speed you choose. You can add texts of your own.
 - **Culture**, in Reading, has short pieces about life in France and Québec, the books, films, songs, and shows people grew up with, and jokes and tongue twisters with what makes them funny.
-- Most of the 150+ lessons teach you to say something: order at a café, talk about last weekend, disagree politely. About 50 teach a point of grammar or how French sounds. Each has key phrases with audio, examples, a short conversation, and exercises with every answer explained. All of them are open from the start, and the app suggests one that fits your level.
+- Most of the 150+ lessons teach you to say something, such as how to order at a café or talk about last weekend. About 50 teach a point of grammar or how French sounds. Each has key phrases with audio, examples, a short conversation, and exercises with every answer explained. All of them are open from the start, and the app suggests one that fits your level.
 - Each point of grammar has a page with its lessons, common mistakes, practice, and sentences from the texts. One search finds words, lessons, grammar, situations, and texts, in French or English.
 - Conjugation drills the tenses you pick. Other trainers drill expressions, constructions, and linking words. You can practise one family of expressions at a time, such as animals or feelings. **Small words** drills en and au, du and de, y and en, qui and que, the order of pronouns, and more, one group at a time or several mixed. **Which tense?** has 1,400+ questions in short stories on choosing between tenses, such as imparfait or passé composé, and on when to use the subjonctif. **Le or la?** teaches the endings that give away a noun's gender. The 100+ common mistakes English speakers make are each explained and drilled.
-- **Situations** teaches ways to thank someone, disagree, or change the subject, from formal to casual. The 28 topics run from shopping, health, and work to slang and texting. Focus on one to bring its words into your new cards.
+- **Situations** teaches ways to thank someone, disagree, or change the subject, from formal to casual. The 28 topics include shopping, health, work, slang, and texting. Focus on one to bring its words into your new cards.
 - Write a note beside a lesson, a text, or a word, such as a rule from class or a sentence you heard.
 
 ### Your plan and progress
 
 - Setup asks for your level, or suggests one after a quick check of up to 18 words. Above A1, **Easier words** lets you sort the words below your level, so you only learn the ones you don't know.
 - Today shows your cards, about how long they take, and one lesson, text, or exercise to do next. On a wide window your routine stands beside them. A daily limit keeps reviews manageable, and after a break you start again with a small number of cards.
-- Plan flashcards, a tense, a group of small words or of tenses to tell apart, a topic, a lesson, or a text for the days you choose, with rest days. If you are new, a ready-made routine adds a little practice to your first two weeks. A routine can last several weeks, and you can send it to someone as a message. Up to three can be in use at once, such as your own and one for each class.
+- Plan flashcards, a tense, a group of small words or of tenses to tell apart, a topic, a lesson, or a text for the days you choose, with rest days. If you are new, a ready-made routine adds a little practice to your first two weeks. A routine can last several weeks, and you can send it to someone as a message. Up to five can be in use at once, such as your own and one for each class.
 - See how many words you know at each level, practise the ones you keep forgetting, and set long-term goals. There are streaks, a study calendar, reminders, and a home-screen widget on Android.
 
 ### Your data, and how the app looks
@@ -42,7 +42,7 @@ OuiLearn runs on Android, Linux, Windows, and macOS. A backup file moves your pr
 - Tablets and desktop windows get wide layouts, with an overview beside texts, lessons, and word pages. On a phone that folds, pages split at the fold while it stands half open.
 - The app works with TalkBack, VoiceOver, and NVDA or JAWS on Windows (through the Java Access Bridge), but not with Narrator or Linux screen readers. With a keyboard, every answer has its own key, and the arrow keys move around every page. [ACCESSIBILITY.md](ACCESSIBILITY.md) lists what is supported and the known limits.
 
-If you teach French, [Using OuiLearn with a teacher](docs/TEACHERS.md) says what the app can add to a class, how to plan a routine for a whole course, and what to send your students.
+If you teach French, [Using OuiLearn with a teacher](docs/TEACHERS.md) shows how to plan a routine for your course and send it to your students, and how they can show you what they did each week.
 
 ## Installing
 
@@ -102,7 +102,7 @@ For learners and teachers:
 | Page | What it covers |
 | --- | --- |
 | [docs/INSTALL.md](docs/INSTALL.md) ([en français](docs/INSTALL.fr.md)) | Installing, updating, and removing the app on each system |
-| [docs/TEACHERS.md](docs/TEACHERS.md) | Using OuiLearn with a class, from finding a grammar point to a routine for a whole course |
+| [docs/TEACHERS.md](docs/TEACHERS.md) | Using OuiLearn with a class: routines, weekly progress, and lists of words |
 | [docs/STUDENTS.md](docs/STUDENTS.md) | One page for teachers to send to their students |
 | [ACCESSIBILITY.md](ACCESSIBILITY.md) | Screen readers, text size, motion, and keyboards |
 | [PRIVACY.md](PRIVACY.md) | The privacy policy |

@@ -11,6 +11,10 @@
 
 package app.ouilearn.desktop
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasClickAction
@@ -21,11 +25,21 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.RoutineItem
+import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.data.Settings
 import app.ouilearn.ui.Launch
+import app.ouilearn.ui.LocalDesktopLanguage
+import app.ouilearn.ui.components.LocalPageFoot
+import app.ouilearn.ui.components.PageFoot
+import app.ouilearn.ui.components.hasFoot
 import app.ouilearn.ui.platform.AppServices
+import app.ouilearn.ui.platform.LocalAppServices
 import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.platform.SpeechEnd
+import app.ouilearn.ui.routine.ShareRoutineScreen
+import app.ouilearn.ui.theme.OuiLearnTheme
 import kotlin.test.Test
 import kotlin.test.assertTrue
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -164,6 +178,47 @@ class MessageOverButtonsTest {
             val edge = onNode(start).fetchSemanticsNode().boundsInRoot.top
             val foot = onNode(said).fetchSemanticsNode().boundsInRoot.bottom
             assertTrue(foot <= edge, "the button starts at $edge and the message ends at $foot")
+        }
+    }
+
+    @Test
+    fun itIsSaidAboveTheButtonOfTheFirstWord() = withDesktopApp({ it.copy(animations = false) }) { app ->
+        val voice = Mute()
+        val mute = object : AppServices by app.container {
+            override val speaker = voice
+        }
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { AppScreens(mute, launch = null, onLaunchHandled = {}) }
+            for (name in listOf("Continue", "Try a first card", "Show answer")) {
+                val button = hasText(name) and hasClickAction()
+                waitUntil(name, 30_000) { onAllNodes(button).fetchSemanticsNodes().isNotEmpty() }
+                if (name != "Show answer") onNode(button).performClick()
+            }
+            voice.say("oui", Settings())
+            val said = hasText("No French voice on this device", substring = true)
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(said).fetchSemanticsNodes().isNotEmpty() }
+            waitForIdle()
+            val edge = onNode(hasText("Show answer") and hasClickAction()).fetchSemanticsNode().boundsInRoot.top
+            val foot = onNode(said).fetchSemanticsNode().boundsInRoot.bottom
+            assertTrue(foot <= edge, "the button starts at $edge and the message ends at $foot")
+        }
+    }
+
+    /** On a phone the page says how much its button takes, which is where a message comes in above it. */
+    @Test
+    fun theButtonUnderAMessageToShareCountsAsTheFoot() = withDesktopApp({ pastSetup(it).copy(routine = Routine(items = listOf(RoutineItem(RoutineKind.LeOuLa, 10)))) }) { app ->
+        val foot = PageFoot()
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent {
+                CompositionLocalProvider(LocalAppServices provides app.container, LocalDesktopLanguage provides app.languages, LocalPageFoot provides foot) {
+                    OuiLearnTheme(app.container.settingsState.value!!) { Box(Modifier.fillMaxSize().hasFoot(foot)) { ShareRoutineScreen(beside = null, onBack = {}) } }
+                }
+            }
+            val copy = hasText("Copy the message") and hasClickAction()
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(copy).fetchSemanticsNodes().isNotEmpty() }
+            waitForIdle()
+            val button = onNode(copy).fetchSemanticsNode().boundsInRoot
+            assertTrue(foot.height >= 915 - button.top, "the foot takes ${foot.height} and the button is at $button")
         }
     }
 }

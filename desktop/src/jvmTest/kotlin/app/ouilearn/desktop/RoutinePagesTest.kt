@@ -56,6 +56,7 @@ import app.ouilearn.ui.Launch
 import app.ouilearn.ui.notes.OpenNotes
 import app.ouilearn.ui.routine.RoutineViewModel
 import app.ouilearn.ui.routine.reminderItem
+import app.ouilearn.ui.routine.reminderText
 import java.awt.datatransfer.ClipboardOwner
 import java.awt.datatransfer.DataFlavor
 import java.awt.datatransfer.StringSelection
@@ -860,6 +861,18 @@ class RoutinePagesTest {
         val french = says(french = true)
         assertEquals("Passé composé\u00a0: 10", french[1])
         assertTrue(french[3].startsWith("la leçon «\u00a0"), french[3])
+    }
+
+    @Test
+    fun aReminderNamesThreeStepsAndCountsTheRest() = withApp { app ->
+        fun says(steps: Int, french: Boolean) = runBlocking { app.container.reminderText((trip.items + trip.items).take(steps).map { ItemStatus(it, 0) }, french) }
+        val three = "Flashcard reviews: 25, Passé composé: 10, Food and cooking: 10"
+        assertEquals("Still to do today: $three", says(3, french = false))
+        assertEquals("Still to do today: ${three.replace(", ", "; ")}; and 1 more step", says(4, french = false))
+        assertEquals("Still to do today: ${three.replace(", ", "; ")}; and 5 more steps", says(8, french = false))
+        app.languages.setLanguage(AppLanguage.French)
+        assertTrue(says(4, french = true).endsWith("\u00a0; et encore 1 étape"), says(4, french = true))
+        assertTrue(says(8, french = true).endsWith("\u00a0; et encore 5 étapes"), says(8, french = true))
     }
 
     @Test

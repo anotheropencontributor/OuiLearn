@@ -20,6 +20,9 @@ import android.os.Looper
 import androidx.work.testing.TestListenableWorkerBuilder
 import app.ouilearn.FreshApp
 import app.ouilearn.OuiLearnActivity
+import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.RoutineItem
+import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.data.Settings
 import java.time.LocalTime
 import java.time.ZonedDateTime
@@ -118,6 +121,19 @@ class ReminderOnceTest {
         // The job, which Android may have held back for as long, still brings it.
         job()
         assertEquals(1, shown.size)
+    }
+
+    @Test
+    fun aReminderNamesThreeStepsAndCountsTheRest() {
+        val steps = listOf(RoutineKind.LeOuLa, RoutineKind.SmallWords, RoutineKind.LinkingWords, RoutineKind.Constructions, RoutineKind.Expressions).map { RoutineItem(it, 10) }
+        val three = listOf("Le or la, right answers: 10", "Small words, right answers: 10", "Linking words, right answers: 10")
+        save { it.copy(routine = Routine(enabled = true, items = steps.take(3))) }
+        alarm()
+        assertEquals("Still to do today: ${three.joinToString(", ")}", shown.single().extras.getString(Notification.EXTRA_TEXT))
+        notifications.cancelAll()
+        save { it.copy(routine = Routine(enabled = true, items = steps), reminderTimes = listOf(minutes, (minutes + 5) % 1440)) }
+        job()
+        assertEquals("Still to do today: ${three.joinToString("; ")}; and 2 more steps", shown.single().extras.getString(Notification.EXTRA_TEXT))
     }
 
     private fun waiting() = alarms.scheduledAlarms.filter { shadowOf(it.operation).savedIntent.component?.className == ReminderAlarmReceiver::class.java.name }

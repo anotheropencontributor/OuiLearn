@@ -76,6 +76,8 @@ import app.ouilearn.ui.res.routine_lesson_finished
 import app.ouilearn.ui.res.routine_line_lesson
 import app.ouilearn.ui.res.routine_line_text
 import app.ouilearn.ui.res.routine_reminder_item
+import app.ouilearn.ui.res.routine_reminder_left
+import app.ouilearn.ui.res.routine_reminder_more
 import app.ouilearn.ui.res.routine_step_cards
 import app.ouilearn.ui.res.routine_text_read
 import app.ouilearn.ui.res.routine_topic
@@ -86,6 +88,7 @@ import app.ouilearn.ui.res.today_text
 import app.ouilearn.ui.smallwords.title
 import app.ouilearn.ui.theme.Spacing
 import app.ouilearn.ui.whichtense.title
+import org.jetbrains.compose.resources.getPluralString
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -136,6 +139,17 @@ suspend fun DataServices.nameOf(step: RoutineStep, french: Boolean): String? =
         RoutineKind.WhichTense -> TenseGroup.of(step.of)?.let { getString(it.title) }
         else -> named(step, french)?.title?.let(Punctuation::typographic)
     }
+
+/** How many steps a reminder names. It says how many more there are. */
+const val REMINDER_STEPS = 3
+
+/** What a reminder says while the steps [left] are still to do. */
+suspend fun DataServices.reminderText(left: List<ItemStatus>, french: Boolean): String {
+    val items = left.take(REMINDER_STEPS).map { reminderItem(it, french) }
+    val more = left.size - items.size
+    return if (more == 0) getString(Res.string.routine_reminder_left, items.joinToString(", "))
+    else getPluralString(Res.plurals.routine_reminder_more, more, *items.toTypedArray(), more)
+}
 
 /** A step in a reminder, with how much of it is left. */
 suspend fun DataServices.reminderItem(left: ItemStatus, french: Boolean): String {

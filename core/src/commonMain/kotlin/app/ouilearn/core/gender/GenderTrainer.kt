@@ -105,7 +105,7 @@ data class GenderQuestion(
 /** What an ending says about a word: the rule, and whether this word follows it or breaks it. */
 data class Hint(val rule: EndingRule, val follows: Boolean)
 
-/** The ending a page shows for a day, with the exceptions that suit the learner. [all] is false when the ending has others. */
+/** The ending a page shows for a day, with the examples and exceptions that suit the learner. [all] is false when the ending has others. */
 data class DayEnding(val rule: EndingRule, val all: Boolean)
 
 object GenderTrainer {
@@ -132,15 +132,44 @@ object GenderTrainer {
     /**
      * The ending of [day] for a learner at [level], with a few exceptions near it. [levels] has the level of each
      * exception's card. An ending with many of them shows others each time it comes round.
+     *
+     * [nouns] are those that follow each ending, for the examples of a learner from B1: la famille and la ville tell
+     * them nothing new about -ille. Up to A2 the examples are the ones of the lesson.
      */
-    fun endingOfTheDay(file: GenderFile, day: Long, level: Level, levels: Map<Pair<String, NounGender>, Level>): DayEnding? {
+    fun endingOfTheDay(
+        file: GenderFile,
+        day: Long,
+        level: Level,
+        levels: Map<Pair<String, NounGender>, Level>,
+        nouns: Map<String, List<GenderQuestion>> = emptyMap(),
+    ): DayEnding? {
         val shown = misleading(file, level, levels)
         if (shown.isEmpty()) return null
         val (rule, near) = shown[day.mod(shown.size)]
-        val from = day.floorDiv(shown.size) * EXCEPTIONS_A_DAY
-        val some = if (near.size <= EXCEPTIONS_A_DAY) near else List(EXCEPTIONS_A_DAY) { near[(from + it).mod(near.size)] }
-        return DayEnding(rule.copy(exceptions = some), all = some.size == rule.exceptions.size)
+        val round = day.floorDiv(shown.size)
+        val some = near.inTurn(EXCEPTIONS_A_DAY, round)
+        val examples = if (level < Level.B1) rule.examples else examplesNear(file, level, nouns[rule.ending].orEmpty()).inTurn(EXAMPLES_A_DAY, round)
+        return DayEnding(
+            rule.copy(examples = (examples + rule.examples).distinct().take(EXAMPLES_A_DAY), exceptions = some),
+            all = some.size == rule.exceptions.size,
+        )
     }
+
+    /**
+     * The most frequent of [nouns] near [level], or near the hardest there are when the learner has turned off the rarer
+     * ones, without places, compounds, very short words, and words that change meaning with their gender.
+     */
+    private fun examplesNear(file: GenderFile, level: Level, nouns: List<GenderQuestion>): List<String> {
+        val doubles = file.doubles.mapTo(HashSet()) { it.term }
+        val near = minOf(level, nouns.maxOfOrNull { it.level } ?: level).near
+        return nouns.asSequence()
+            .filter { it.level in near && it.term.length > 3 && it.term.all(Char::isLowerCase) && it.term !in doubles && it.term !in POOR_EXAMPLES }
+            .map { it.term }.distinct().take(EXAMPLES_IN_TURN).toList()
+    }
+
+    /** [count] of these, the next ones each [round]. */
+    private fun <T> List<T>.inTurn(count: Int, round: Long): List<T> =
+        if (size <= count) this else List(count) { this[(round * count + it).mod(size)] }
 
     /**
      * The common endings worth a look at [level], each with its exceptions near that level, the hardest first. From
@@ -178,6 +207,25 @@ object GenderTrainer {
     }
 
     private const val EXCEPTIONS_A_DAY = 6
+    private const val EXAMPLES_A_DAY = 3
+
+    /** From how many of an ending's most frequent nouns the examples are picked, so rare ones never stand for it. */
+    private const val EXAMPLES_IN_TURN = 12
+
+    /** Nouns that stand badly for an ending: coarse, sexual, or bodily ones, informal names, loans from English, and those better known as another word (belle, fait). */
+    private val POOR_EXAMPLES = setOf(
+        "andouille", "bacon", "bagel", "belle", "bibine", "bordel", "bourbon", "branlée", "bull", "canaille",
+        "cannabis", "castration", "caïd", "cochonnerie", "constante", "couille", "diarrhée", "drill",
+        "embrouille", "excrétion", "fait", "fellation", "fessée", "fiston", "fripouille", "full", "gland",
+        "grill", "hand", "homosexualité", "hétérosexualité", "label", "land", "lingerie", "magouille", "mamelon",
+        "mamie", "masturbation", "menstruation", "milord", "mitrailleur", "mutilation", "orgie", "oublie",
+        "pagaille", "paparazzi", "papi", "parti", "pipi", "pitbull", "pognon", "ponte", "pool", "pornographie",
+        "prostitution", "présente", "puberté", "putois", "pédophilie", "pénis", "pénétration", "raclée", "rand",
+        "ravioli", "remonte", "saloperie", "sexualité", "sodomie", "softball", "speed", "strangulation", "suçon",
+        "tampon", "tatie", "tonton", "travesti", "troll", "trouille", "tuerie", "téléportation", "téléporteur",
+        "téton", "vasectomie", "vielle", "viol", "virginité", "vomi", "vrai", "zizi", "éjaculation", "érection",
+        "éventreur",
+    )
     private const val A_WEEK = 7
 
     /** The endings with exceptions that at least 50 nouns in the decks have, those with the most first. */

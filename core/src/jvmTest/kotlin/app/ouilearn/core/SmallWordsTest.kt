@@ -12,6 +12,7 @@
 package app.ouilearn.core
 
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.near
 import app.ouilearn.core.lessons.ExerciseType
 import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.mistakes.DrillResult
@@ -415,6 +416,19 @@ class SmallWordsTest {
         (0L until 60).map { words.ofTheDay(Level.B2, 20_000 + it, count = 2) }.forEach { (first, second) ->
             assertEquals(first.group, second.group)
             if (first is SmallWordQuestion.Gap && second is SmallWordQuestion.Gap) assertTrue(first.answer != second.answer, first.sentence)
+        }
+    }
+
+    /** A phone shows one sentence and a wide window two, and at B2 the second was often « du beurre ». */
+    @Test
+    fun theSentencesOfTheDayAreNearTheLevel() {
+        fun levelOf(question: SmallWordQuestion) = when (question) {
+            is SmallWordQuestion.OfSentence -> question.row.level
+            is SmallWordQuestion.ToOrder -> question.row.level
+            is SmallWordQuestion.OfCountry -> question.place.place.level
+        }
+        for (level in Level.entries) for (day in 20_000L until 20_365L) {
+            for (question in words.ofTheDay(level, day, count = 2)) assertTrue(levelOf(question) in level.near, "$level: ${question.sentence}")
         }
     }
 }

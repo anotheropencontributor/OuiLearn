@@ -643,7 +643,10 @@ class PracticeRoundsTest : RoundTests() {
             waitUntil(timeoutMillis = 60_000) {
                 val ending = expected()
                 val listed = plain(ending.rule.exceptions.joinToString(", ") { GenderTrainer.withArticle(it.term, it.gender) })
-                texts().any { it == listed } && shows(if (ending.all) "Exceptions" else "Some exceptions")
+                val lesson = plain(bundled.endings.first { it.ending == ending.rule.ending }.examples.joinToString(", ") { GenderTrainer.withArticle(it, ending.rule.gender) })
+                // The examples stand over the exceptions. The list of endings further down has those of the lesson at every level.
+                val label = texts().indexOf(if (ending.all) "Exceptions" else "Some exceptions")
+                label > 0 && texts().any { it == listed } && (level < Level.B1) == (texts()[label - 1] == lesson)
             }
         }
     }

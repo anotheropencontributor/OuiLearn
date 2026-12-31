@@ -21,6 +21,7 @@ import androidx.compose.material.icons.outlined.HourglassEmpty
 import androidx.compose.material.icons.outlined.QuestionAnswer
 import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.Style
+import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material.icons.outlined.Timeline
 import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material3.Text
@@ -51,6 +52,7 @@ import app.ouilearn.data.isOwnText
 import app.ouilearn.ui.CompareTensesRoute
 import app.ouilearn.ui.ConjugationRoute
 import app.ouilearn.ui.EntryRoute
+import app.ouilearn.ui.GenderRoute
 import app.ouilearn.ui.LessonRoute
 import app.ouilearn.ui.MistakeRoute
 import app.ouilearn.ui.ReadingRoute
@@ -75,6 +77,7 @@ import app.ouilearn.ui.platform.rememberDateFormatter
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.compare_tenses_title
 import app.ouilearn.ui.res.conj_title
+import app.ouilearn.ui.res.gender_title
 import app.ouilearn.ui.res.grammar_title
 import app.ouilearn.ui.res.lesson_kind
 import app.ouilearn.ui.res.nav_today
@@ -149,6 +152,7 @@ private suspend fun nameOf(page: NotePage, data: DataServices, french: Boolean):
     } ?: TenseGroup.of(page.id)?.let {
         PageName(page, "", false, Icons.Outlined.HourglassEmpty, Res.string.which_tense_title, WhichTenseRoute(it.id), it.level)
     } ?: if (page.id == COMPARE_NOTES) PageName(page, "", false, Icons.Outlined.Timeline, Res.string.grammar_title, CompareTensesRoute) else null
+    NoteLinkKind.Ending -> PageName(page, "-${page.id}", true, Icons.Outlined.SwapHoriz, Res.string.gender_title, GenderRoute)
 }
 
 /** Writes the day of a note's last change as short as it can be: "Today", "Monday", or "17 Dec". [alone] starts a weekday with a capital. */

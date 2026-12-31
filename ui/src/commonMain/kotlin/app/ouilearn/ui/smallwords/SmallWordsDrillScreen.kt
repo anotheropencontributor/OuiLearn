@@ -60,6 +60,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.ouilearn.core.lessons.GrammarPoints
 import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.mistakes.DrillResult
 import app.ouilearn.core.notes.NoteLinkKind
@@ -76,6 +77,7 @@ import app.ouilearn.core.smallwords.WordChoice
 import app.ouilearn.core.smallwords.WordReason
 import app.ouilearn.data.ActivityKind
 import app.ouilearn.data.Autoplay
+import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.NotePage
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SmallWordsPractice
@@ -427,16 +429,32 @@ internal fun whyOf(words: SmallWords, question: SmallWordQuestion): String {
 @Composable
 private fun said(reason: WordReason): String = fr(if (frenchUi()) reason.fr else reason.en)
 
-/** The page a sentence is kept from in My notes: the lesson or the common mistake that practises it, best one that teaches just that. */
+/** What says which page a sentence belongs to: the choices each lesson and common mistake practises, and the grammar points. */
+class SentencePages(private val taught: List<Pair<WordChoice, NotePage>>, private val points: GrammarPoints) {
+    /**
+     * The page [question] is kept from in My notes: the lesson or the common mistake that practises it, best one that
+     * teaches just that. One that no page practises goes by its grammar point, and then by its group.
+     */
+    fun of(question: SmallWordQuestion, words: SmallWords): NotePage? =
+        taught.firstOrNull { (choice, _) -> words.asks(choice, question) }?.second
+            ?: question.point?.let(points::point)?.lessons?.firstOrNull()?.let { NotePage(NoteLinkKind.Lesson, it) }
+            ?: taught.lastOrNull { (choice, _) -> choice.group == question.group }?.second
+
+    companion object {
+        suspend fun read(content: ContentRepository): SentencePages {
+            val lessons = content.lessons().lessons.flatMap { lesson -> lesson.practice.wordChoices.map { it to NotePage(NoteLinkKind.Lesson, lesson.id) } }
+            val mistakes = content.mistakes().mistakes.flatMap { mistake -> mistake.practice.wordChoices.map { it to NotePage(NoteLinkKind.Mistake, mistake.id) } }
+            return SentencePages((lessons + mistakes).sortedBy { (choice, _) -> choice.only.isEmpty() }, content.grammarPoints())
+        }
+    }
+}
+
+/** [SentencePages.of], or no page until they are read. */
 @Composable
 internal fun notePages(words: SmallWords?): (SmallWordQuestion) -> NotePage? {
     val content = appContainer().content
-    val taught by produceState(emptyList<Pair<WordChoice, NotePage>>()) {
-        val lessons = content.lessons().lessons.flatMap { lesson -> lesson.practice.wordChoices.map { it to NotePage(NoteLinkKind.Lesson, lesson.id) } }
-        val mistakes = content.mistakes().mistakes.flatMap { mistake -> mistake.practice.wordChoices.map { it to NotePage(NoteLinkKind.Mistake, mistake.id) } }
-        value = (lessons + mistakes).sortedBy { (choice, _) -> choice.only.isEmpty() }
-    }
-    return { question -> taught.firstOrNull { (choice, _) -> words?.asks(choice, question) == true }?.second }
+    val pages by produceState<SentencePages?>(null) { value = SentencePages.read(content) }
+    return { question -> if (words == null) null else pages?.of(question, words) }
 }
 
 @Composable

@@ -81,6 +81,7 @@ import app.ouilearn.ui.components.PageKeys
 import app.ouilearn.ui.components.TapWords
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.notes.OpenNotes
+import app.ouilearn.ui.smallwords.SentencePages
 import app.ouilearn.ui.smallwords.SmallWordsDrillScreen
 import app.ouilearn.ui.smallwords.SmallWordsScreen
 import kotlin.test.Test
@@ -148,6 +149,17 @@ class SmallWordsPagesTest : RoundTests() {
             waitUntil(timeoutMillis = 30_000) { shows("1 of 1") }
             assertEquals(first.place, asked().place)
         }
+    }
+
+    /** « En été » is about dates, and no lesson practises it, so it isn't kept from the one on « depuis ». */
+    @Test
+    fun everySentenceIsKeptFromAPageAboutIt() = runBlocking {
+        val words = container.content.smallWords()
+        val pages = SentencePages.read(container.content)
+        val questions = WordGroup.entries.filterNot { it.countries }.flatMap { words.pool(WordChoice(it), Level.C2) }
+        assertEquals(emptyList(), questions.filter { pages.of(it, words) == null }.map { it.sentence })
+        val summer = questions.first { "en été" in it.sentence && (it as? SmallWordQuestion.OfSentence)?.row?.point == "dates" }
+        assertEquals(container.content.grammarPoints().point("dates")!!.lessons.first(), pages.of(summer, words)!!.id)
     }
 
     /** The five words have the keys 1 to 5, and Enter goes on. */

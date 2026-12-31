@@ -269,6 +269,31 @@ class MyNotesTest {
         }
     }
 
+    @Test
+    fun thePinKeepsAnEndingAndItsNoteLeadsBack() = withApp { app ->
+        runBlocking { app.container.settings.update { it.copy(startLevel = Level.B2) } }
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Learn")
+            click("Le or la?")
+            click("Keep in My notes")
+            waitUntil(timeoutMillis = 30_000) { free(app).size == 1 }
+            val kept = free(app).single()
+            assertEquals(NoteKind.Kept.name, kept.kind)
+            assertTrue(kept.title.startsWith("-"), kept.title)
+            assertTrue(kept.text.lines().size == 5 && "xceptions" in kept.text, kept.text)
+            click("Take out of My notes")
+            waitUntil(timeoutMillis = 30_000) { free(app).isEmpty() }
+            click("Undo")
+            waitUntil(timeoutMillis = 30_000) { free(app).singleOrNull() == kept }
+            click("Back")
+            click("Browse")
+            click("My notes")
+            click(kept.title)
+            waitFor("Le or la?")
+        }
+    }
+
     /** The search doesn't take a note away while it is written in, and a deleted one gives way to the next. */
     @Test
     fun theNoteBesideTheListStaysWhileItIsWrittenIn() = withApp { app ->

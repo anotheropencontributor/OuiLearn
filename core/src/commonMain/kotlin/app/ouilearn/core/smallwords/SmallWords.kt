@@ -13,6 +13,7 @@ package app.ouilearn.core.smallwords
 
 import app.ouilearn.core.answer.AnswerChecker
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.near
 import app.ouilearn.core.lessons.Exercise
 import app.ouilearn.core.lessons.ExerciseType
 import app.ouilearn.core.lessons.Lessons
@@ -441,10 +442,12 @@ class SmallWords(private val file: SmallWordsFile, private val places: List<Plac
     /** The sentences of [day] for a learner at [level], from one of the groups up to that level and each with another word: « du beurre », « de l’ail ». */
     fun ofTheDay(level: Level, day: Long, count: Int = 1): List<SmallWordQuestion> {
         val random = Random(day)
-        val first = round(WordGroup.upTo(level).map(::WordChoice), level, 1, random).firstOrNull() ?: return emptyList()
+        // A round has some easier questions, and a page with one or two sentences has no room for those.
+        val several = round(WordGroup.upTo(level).map(::WordChoice), level, SENTENCES, random)
+        val first = several.firstOrNull { levelOf(it) in level.near } ?: several.firstOrNull() ?: return emptyList()
         val others = round(listOf(WordChoice(first.group)), level, SENTENCES, random).filter { it.sentence != first.sentence }
         fun word(question: SmallWordQuestion) = (question as? SmallWordQuestion.Gap)?.let { whole(it.answer) }
-        return (listOf(first) + others.sortedBy { word(it) == word(first) }).distinctBy { it.sentence }.take(count)
+        return (listOf(first) + others.sortedWith(compareBy({ word(it) == word(first) }, { levelOf(it) !in level.near }))).distinctBy { it.sentence }.take(count)
     }
 
     companion object {

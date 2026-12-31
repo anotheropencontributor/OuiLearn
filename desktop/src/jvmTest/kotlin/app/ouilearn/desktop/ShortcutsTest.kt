@@ -129,6 +129,19 @@ class ShortcutsTest {
         assertEquals(5, steps.size)
     }
 
+    /** The codes are those Java gives on Windows, which names a key of the number row by its digit on every keyboard. */
+    @Test
+    fun aFrenchKeyboardOnWindowsMakesTheTextSmaller() {
+        val steps = mutableListOf<Int>()
+        val keys = WindowKeys(linux = false, mac = false) { steps += it }
+        val ctrl = InputEvent.CTRL_DOWN_MASK
+        assertTrue(keys.dispatchKeyEvent(press(KeyEvent.VK_6, '-', ctrl)))
+        assertEquals(listOf(-1), steps)
+        // Any other digit is left to the page it opens or the card it rates, and so is the - without Ctrl.
+        for (event in listOf(press(KeyEvent.VK_6, '6', ctrl), press(KeyEvent.VK_2, 'é', ctrl), press(KeyEvent.VK_6, '-'))) assertFalse(keys.dispatchKeyEvent(event))
+        assertEquals(1, steps.size)
+    }
+
     /** The codes are those Java's table for the Mac gives the places of a US keyboard. */
     @Test
     fun aMacsKeysGoByWhatTheyWrite() {

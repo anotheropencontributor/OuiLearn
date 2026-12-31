@@ -74,7 +74,7 @@ If your teacher sends a list of words, open Browse, choose **Add a card**, then 
 
 Your teacher can't see what you do in the app. If they ask, or if you want to show someone else, you can make a picture of your week.
 
-- If your routine has several weeks, open it and choose **Share my progress** above the list of weeks, then **Week**. The picture has the lessons and texts of that week that you've done. Without **Week**, it covers the whole routine.
+- If your routine has several weeks, open it and press the line with the week, such as **Week 3**. Choose **Share my progress** above the list of weeks, then **Week**. The picture has the lessons and texts of that week that you've done. Without **Week**, it covers the whole routine.
 - If your teacher sends a new routine each week, choose **Share my progress** at the top of the Progress page. It opens on the last week that is over, and covers everything you do in the app. If it says there's nothing to share yet, finish a lesson or a text first.
 
 Then choose **Share** on a phone, or **Copy the picture** or **Save** on a computer. If you need text, copy it from **The same in words**. Your name isn't on the picture, so put it in your message. In a routine with several weeks, a week gets a picture once you've finished a lesson or a text in it.

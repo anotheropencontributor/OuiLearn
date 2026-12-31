@@ -55,7 +55,7 @@ OuiLearn is a free app for English speakers learning French, from beginner to ad
 
 Most of the daily work is flashcards. Each word comes back shortly before the student would forget it (spaced repetition).
 
-It isn't a way to assess anyone. It has no class list, and it doesn't correct free writing or listen to anyone speak. It is meant for people aged 13 and over, since some of the texts deal with war, death, and injustice.
+It isn't a way to assess anyone. It has no class list, and it doesn't correct free writing or listen to anyone speak. It is meant for people aged 13 and over, since some of the texts deal with war, death, and injustice. Some ordinary words also have a vulgar or sexual meaning. The app gives it only to someone who turns on **Show explicit meanings** in Settings.
 
 ## Installing it
 
@@ -88,11 +88,11 @@ Because OuiLearn has no server, you can't look up who used a routine. What a stu
 
 With a routine that has several weeks, they do this:
 
-1. Open the routine from Today or Progress, and choose **Share my progress** above the list of weeks.
-2. Choose **Week**. If it isn't the right one, the arrows go to another.
+1. Open the routine from Today or Progress, and press the line with the number and the subject of the week. That opens the list of weeks.
+2. Choose **Share my progress** above the list, then **Week**. If it isn't the right one, the arrows go to another.
 3. On a phone or tablet, choose **Share**. On a computer, choose **Copy the picture**, or **Save** to get a file they can upload.
 
-There is a shorter way once a lesson or text of the week is done: open that week, and **Share my progress in week 3** (or whichever it is) is under its steps.
+Once a lesson or text of a week is done, that week also has **Share my progress in week 3** (or whichever it is) under its steps, when it is opened from the list.
 
 If you send a new routine every week, they use **Share my progress** at the top of the Progress page instead. It opens on the last full week and shows everything they did in the app, including what you didn't ask for. Someone who has only answered their first cards has no picture yet, and the page says what would make one.
 
@@ -412,7 +412,7 @@ Don't send your class a backup of your own to share cards, since restoring it wo
 
 Send [the students' guide](STUDENTS.md), which is one page, together with the message for your routine. [If you have ten minutes](#if-you-have-ten-minutes) has a message to copy. Ask students to install the newest version and finish setup before they add the routine, and tell them:
 
-- the level to choose at setup
+- the level to choose at setup, or that a short check of their words there can suggest one
 - whether to choose France or Québec French
 - the pace, such as **Light** for a class with other homework
 - whether the routine is homework or a suggestion

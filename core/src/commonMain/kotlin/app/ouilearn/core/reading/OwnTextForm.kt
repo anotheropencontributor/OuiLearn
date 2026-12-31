@@ -203,7 +203,8 @@ object OwnTextForm {
                     english = given.isNotEmpty()
                 }
                 given != null && last != null && open && english && apart && ENGLISH_LINE.matches(lines[i - 1]) ->
-                    last.second.append('\n').append(given)
+                    // An English line with nothing in it isn't kept when the text is saved either.
+                    if (given.isNotEmpty()) last.second.append('\n').append(given)
                 // The line above another English one is the French it goes under.
                 given != null && last != null && open && english && apart -> {
                     last.second.setLength(last.second.length - lines[i - 1].length - 1)

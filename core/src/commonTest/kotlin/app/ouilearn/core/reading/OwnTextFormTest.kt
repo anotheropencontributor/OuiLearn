@@ -269,6 +269,9 @@ class OwnTextFormTest {
         }
         assertEquals(pairs, OwnTextForm.ofField(field, joined = true))
         assertEquals(listOf(OwnParagraph("Un vers", "A line\nAnother")), OwnTextForm.ofField("Un vers\nen | A line\nen | Another\n", joined = false))
+        val unfinished = OwnTextForm.ofField("Un vers\nen | A line\nen |\n\nUn autre\nen | One\nen |\nen | More", joined = false)
+        assertEquals(listOf(OwnParagraph("Un vers", "A line"), OwnParagraph("Un autre", "One\nMore")), unfinished)
+        assertEquals(unfinished, OwnTextForm.ofSaved("Vers", OwnTextForm.saved(OwnText("Vers", unfinished))).paragraphs)
     }
 
     @Test

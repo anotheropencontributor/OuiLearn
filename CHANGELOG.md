@@ -35,6 +35,8 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - If you paste a routine or a text for **Reading** where a list of words goes, it opens on its own page.
 - When more than three steps of your routines are left, the reminder names the first three and says how many more there are.
 - When you have finished the words of several levels, the line on **Progress** that offers to move you up names all of them. It named only the first. The button there now lines up with the rest of the panel.
+- In **Small words**, a word you type that is plainly wrong in the sentence now counts as a mistake, also if it isn't one of the choices, and the answer says why. « Qui » for « ce qui » used to get another try. A word that could be right still does.
+- French words in the explanations of **Small words** now stand in quotation marks too.
 - French words in the notes on cards now stand in quotation marks, so you can tap them. Some words of France and Québec that mean the same are linked in both directions.
 - Fixed some inaccuracies in the cards, lessons, trainers, and reading texts, and some uneven wording in the app.
 - On Windows, a backup, an Anki file, or another file that you save under a name without an ending now gets the right one, such as `.ouilearn`.

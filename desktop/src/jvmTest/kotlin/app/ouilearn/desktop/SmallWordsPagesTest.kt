@@ -230,20 +230,35 @@ class SmallWordsPagesTest : RoundTests() {
         }
     }
 
-    /** « Qui » isn't among the choices for « ce qui », but it is what a learner would try. */
+    /** « Qui » isn't among the choices for « ce qui », but it is what a learner would try. It is wrong, and the answer says why. */
     @Test
     fun aUsualWordOutsideTheChoicesIsExplained() {
         runBlocking { container.settings.update { it.copy(startLevel = Level.B1) } }
-        val asked = written("ce-qui")
-        play({ Drill("ce-qui") }) {
+        val asked = written("ce-qui/object")
+        play({ Drill("ce-qui/object") }) {
             waitUntil(timeoutMillis = 60_000) { texts().any { it in asked } }
             val question = asked.getValue(texts().first { it in asked }) as SmallWordQuestion.Gap
             type("qui")
             val note = runBlocking { container.content.smallWords() }.aboutTyped(question, "qui")!!.en
+            assertTrue(shows("Not quite") && !shows("Try again."), "${texts()}")
+            assertTrue(texts().any { plain(note) in plain(it) }, "${texts()}")
+        }
+    }
+
+    /** « Le stylo avec quoi j'écris » is good French beside « avec lequel », so it isn't counted, and the learner tries again. */
+    @Test
+    fun aWordThatCouldBeRightIsNotCounted() {
+        runBlocking { container.settings.update { it.copy(startLevel = Level.B1) } }
+        val asked = written("lequel").filterValues { it is SmallWordQuestion.OfSentence && "quoi" in it.row.open }
+        play({ Drill("lequel/thing") }) {
+            waitUntil(timeoutMillis = 60_000) { texts().any { it in asked } }
+            val question = asked.getValue(texts().first { it in asked }) as SmallWordQuestion.Gap
+            type("quoi")
+            val note = runBlocking { container.content.smallWords() }.aboutTyped(question, "quoi")!!.en
             // One reply under the field, which a screen reader says when it comes in: that the word doesn't count, why, and the choices.
             val reply = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.LiveRegion)).fetchSemanticsNodes().single { node -> node.config[SemanticsProperties.Text].any { "Try again." in it.text } }
             val lines = reply.config[SemanticsProperties.Text].map { plain(it.text) }
-            assertEquals(listOf(plain("“qui” isn’t counted as a mistake. Try again."), plain(note)), lines.take(2))
+            assertEquals(listOf(plain("“quoi” isn’t counted as a mistake. Try again."), plain(note)), lines.take(2))
             assertTrue(lines.size == 3 && lines.last().startsWith("The answer is one of these:") && !shows("Not quite"), "${texts()}")
             assertTrue(reply.boundsInRoot.top >= onNode(hasSetTextAction()).fetchSemanticsNode().boundsInRoot.bottom)
         }

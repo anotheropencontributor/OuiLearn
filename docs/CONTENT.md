@@ -16,7 +16,7 @@ To report a mistake without fixing it yourself, see [Card corrections](../CONTRI
 | A common mistake, a gender ending, a small word, or a line on two words often mixed up | The deck file | [mistakes.json](#mistakesjson), [gender.json](#genderjson), [grammar.json](#grammarjson), [differences.json](#differencesjson) |
 | Where a card comes among new ones | `tools/card_order/` | [Order of new cards](#order-of-new-cards) |
 | A sentence under the word on the front of a card | `tools/card_fronts.tsv` | [Format](#format) |
-| A question of Small words | `tools/small_words.tsv`, `tools/small_words_reasons.tsv`, `tools/small_words_picked.tsv` | [small_words.json](#small_wordsjson) |
+| A question of Small words | `tools/small_words.tsv`, `tools/small_words_reasons.tsv`, `tools/small_words_picked.tsv`, `tools/small_words_open.tsv` | [small_words.json](#small_wordsjson) |
 | A story of Which tense?, or a tense on Compare the tenses | `tools/which_tense/` | [which_tense.json](#which_tensejson) |
 | What a tap on a word opens | `tools/forms_kept.tsv`, `tools/build_forms.py`, `TapExceptions.kt` | [forms.json](#formsjson) |
 
@@ -521,15 +521,16 @@ The practice rounds draw everyday nouns from the decks, plus about four exceptio
 
 ### small_words.json
 
-Built by `build_small_words.py` from three tables. `tools/small_words.tsv` has the questions, one to a line: the group, the level, the sentence with `___` for the gap, the right answer (two with ` ; ` between them, and `-` when no word belongs there), the reason, what the reason is about, and the English. `tools/small_words_reasons.tsv` has the reasons in English and French, with `{x}`, `{y}`, and `{a}` for the words of the question and its answer. `tools/small_words_picked.tsv` says why a wrong word is wrong, and a learner who picked it sees that under the reason. In the group `order` the word is the wrong tile. Where that makes good French with another meaning (*Ne vous y faites pas*), the sentence must not be right for the English. A line of the group `order` is a whole sentence with a wrong tile. Its answer is empty, or has the other right orders of the words (*Demain, je vais lui parler*). The app makes every hyphen a tile of its own and starts the first word with a small letter, so the wrong tile has neither, and no sentence starts with a name.
+Built by `build_small_words.py` from four tables. `tools/small_words.tsv` has the questions, one to a line: the group, the level, the sentence with `___` for the gap, the right answer (two with ` ; ` between them, and `-` when no word belongs there), the reason, what the reason is about, and the English. `tools/small_words_reasons.tsv` has the reasons in English and French, with `{x}`, `{y}`, and `{a}` for the words of the question and its answer. `tools/small_words_picked.tsv` says why a wrong word is wrong, and a learner who picked it sees that under the reason. In the group `order` the word is the wrong tile. Where that makes good French with another meaning (*Ne vous y faites pas*), the sentence must not be right for the English. A line of the group `order` is a whole sentence with a wrong tile. Its answer is empty, or has the other right orders of the words (*Demain, je vais lui parler*). The app makes every hyphen a tile of its own and starts the first word with a small letter, so the wrong tile has neither, and no sentence starts with a name.
 
 - The words around the gap have to be known at the level of the line, and the rule has to be the one its group has taught by then.
 - Only the answers given may be right. Where another choice makes good French, add it as a second answer, or let the English or another word settle it.
 - The first answer is the usual one, which the sentence shows afterwards.
 - A note on a wrong word says what it would mean in the sentence, or when it is right, with an example. The reason has said why the answer is right, so the note doesn't repeat it. Where the reason has said it all, both texts of the note are `-`.
 - The column `for` says where a note goes: a whole sentence, what the sentence is about (the first word of that column in `small_words.tsv`, such as *penser*), a reason, or a right answer. The app shows the most exact note, in that order, and one with nothing in `for` when there is no other. Most mistakes need one note for the reason, so write one for a sentence only where the others would be false or miss the point.
+- French stands in guillemets in the reasons and the notes, in English and in French, also when it is one word (*« Qui » is the subject*). Without them, *qui* or *on* reads like a part of the explanation.
 - `{x}`, `{y}`, and `{a}` work in notes too. For the countries, `for` has the names of `PlaceReason`.
-- A word that is never offered can have notes as well, for a learner who types it (*qui* for *ce qui*).
+- A word that isn't offered can have notes as well, for a learner who types it (*qui* for *ce qui*). It then counts as a mistake in every question of its group, so list the sentences where it could be right in `tools/small_words_open.tsv`: *le* in *Je mange ___ pain*, *quoi* in *le stylo avec ___ j'écris*. Go through all of the group's questions before you add such a note, and through all of its words before you add a question.
 - The choices come from the script (`CHOICES`), by group and reason. They take the form the next sound asks for, so *me* is offered as *m'* before a vowel.
 - A sentence can't be in a lesson or a common mistake already.
 

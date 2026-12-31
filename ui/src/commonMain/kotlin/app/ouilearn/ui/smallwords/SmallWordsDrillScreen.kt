@@ -355,6 +355,7 @@ fun SmallWordsDrillScreen(
                             why = whyOf(asking, question),
                             about = { word -> asking.aboutAnswer(question, word) },
                             aboutTyped = { word -> asking.aboutTyped(question, word) },
+                            worthOf = { typed -> asking.check(question, typed, s.strictAccents) },
                             key = key,
                             settings = s,
                             // A harder one is chosen, unless the learner said that they want to type.
@@ -463,6 +464,7 @@ private fun Question(
     why: String,
     about: (String) -> WordReason?,
     aboutTyped: (String) -> WordReason?,
+    worthOf: (typed: String) -> DrillResult?,
     key: String,
     settings: Settings,
     typing: Boolean,
@@ -497,7 +499,7 @@ private fun Question(
     }
     fun pick(word: String) = answer(word, if (question.accepts(word)) DrillResult.Correct else DrillResult.Wrong)
     fun check(typed: String) {
-        val worth = question.check(typed, settings.strictAccents)
+        val worth = worthOf(typed)
         stray = typed.takeIf { worth == null }
         if (worth != null) answer(if (worth == DrillResult.Wrong) typed.trim() else question.meant(typed), worth)
     }

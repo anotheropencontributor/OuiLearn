@@ -44,7 +44,7 @@ View models don't read platform resources. A message for the screen is an enum, 
 | `homophones.json` | Deck words that sound like other words, for listening cards | `tools/build_homophones.py` from Lexique |
 | `differences.json` | One line on what tells words with the same English apart | by hand |
 | `mistakes.json` | Common mistakes, their explanations and drills | by hand |
-| `small_words.json` | The questions of Small words, why each answer is right, and what a word picked by mistake is for | `tools/build_small_words.py` from `tools/small_words.tsv`, `tools/small_words_reasons.tsv`, and `tools/small_words_picked.tsv` |
+| `small_words.json` | The questions of Small words, why each answer is right, and what a word picked by mistake is for | `tools/build_small_words.py` from `tools/small_words.tsv`, `tools/small_words_reasons.tsv`, `tools/small_words_picked.tsv`, and `tools/small_words_open.tsv` |
 | `which_tense.json` | The stories of Which tense?, why each tense fits, what another would say, and the page Compare the tenses | `tools/build_which_tense.py` from `tools/which_tense/` |
 | `places.json` | Countries with their prepositions, for the questions of Small words on countries | `tools/build_countries.py` from `tools/countries.tsv` |
 | `gender.json` | Endings, exceptions, and words that change meaning, for Le or la | by hand |

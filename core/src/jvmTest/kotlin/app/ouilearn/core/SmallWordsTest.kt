@@ -106,12 +106,12 @@ class SmallWordsTest {
     @Test
     fun aWrongWordSaysWhatItIsFor() {
         fun about(sentence: String, word: String) = words.aboutPicked(gap(sentence), word)?.en
-        assertEquals("Lui stands for à and one person: parler à Paul, je lui parle.", about("Où est mon sac ? Je ne ___ trouve pas.", "lui"))
+        assertEquals("« Lui » stands for « à » and one person: « parler à Paul », « je lui parle ».", about("Où est mon sac ? Je ne ___ trouve pas.", "lui"))
         assertTrue("« regarder » has nothing" in about("Ce film est super. Je ___ regarde souvent.", "lui").orEmpty())
         // Dans is about time in one of these and about places in the other.
         assertTrue("two hours" !in about("Elle habite ___ ville.", "dans").orEmpty() && "happen" in about("On va à Lyon ___ deux heures.", "dans").orEmpty())
         // An elided word has the note of the whole one.
-        assertTrue(gaps().first { it.group == WordGroup.MeTeSe && "t'" in it.choices && it.answer == "s'" }.let { words.aboutPicked(it, "t'") }?.en.orEmpty().startsWith("Te is for tu"))
+        assertTrue(gaps().first { it.group == WordGroup.MeTeSe && "t'" in it.choices && it.answer == "s'" }.let { words.aboutPicked(it, "t'") }?.en.orEmpty().startsWith("« Te » is for « tu »"))
         val places = PlaceTrainer.parse(File(dir, "places.json").readText()).places
         for (going in listOf(true, false)) for (question in PlaceTrainer.round(places, Level.C2, going, 200, Random(1)).map(SmallWordQuestion::OfCountry)) {
             for (word in question.choices.filterNot(question::accepts)) assertNotNull(words.aboutPicked(question, word), "${question.text} $word")
@@ -138,18 +138,51 @@ class SmallWordsTest {
         assertTrue(told.size < 10, "$told")
     }
 
-    /** « Qui » alone isn't one of the choices, so it isn't called wrong, but the learner is told what it is for. */
+    /** « Qui » alone isn't one of the choices, but it is wrong there, and the learner is told what it is for. */
     @Test
     fun aWordOutsideTheChoicesHasANoteToo() {
         val glitters = gap("Tout ___ brille n'est pas or.")
-        assertNull(glitters.check("qui"))
-        assertTrue(words.aboutTyped(glitters, " Qui ")!!.en.startsWith("Alone, qui stands for the noun just before it"))
-        assertTrue(words.aboutTyped(glitters, "Qu’est-ce que")!!.en.startsWith("Qu'est-ce que is for a direct question"))
+        assertEquals(DrillResult.Wrong, words.check(glitters, " Qui "))
+        assertTrue(words.aboutTyped(glitters, " Qui ")!!.en.startsWith("Alone, « qui » stands for the noun just before it"))
+        assertEquals(words.aboutTyped(glitters, "qui"), words.aboutAnswer(glitters, "qui"))
+        assertTrue(words.aboutTyped(glitters, "Qu’est-ce que")!!.en.startsWith("« Qu'est-ce que » is for a direct question"))
         assertNull(words.aboutTyped(glitters, "bonjour"))
+        assertNull(words.check(glitters, "bonjour"))
         // The note must not give the answer away.
         for (question in gaps().filter { it.group == WordGroup.CeQui }) for (typed in listOf("qui", "que", "dont", "quoi")) {
             assertFalse(Regex("\\b${question.answer}\\b") in words.aboutTyped(question, typed)!!.en, "${question.text} $typed")
         }
+    }
+
+    /** « Je mange le pain » is good French too, so nobody loses the point for it. */
+    @Test
+    fun aTypedWordThatCouldBeRightIsNotCounted() {
+        assertNull(words.check(gap("Je mange ___ pain le matin."), "le"))
+        assertNull(words.check(gap("Je n'ai pas ___ télé."), "La"))
+        assertNull(words.check(gap("Voilà ___ me gêne."), "qui"))
+        assertNull(words.check(gap("De ces trois hôtels, ___ est le moins cher ?"), "quel"))
+        assertEquals(DrillResult.Wrong, words.check(gap("Je mange ___ pain le matin."), "la"))
+        val open = gaps().filterIsInstance<SmallWordQuestion.OfSentence>().filter { it.row.open.isNotEmpty() }
+        assertTrue(open.size > 150, "${open.size}")
+        for (question in open) for (word in question.row.open) {
+            assertTrue(word !in question.choices && words.aboutTyped(question, word) != null, "${question.text} $word")
+            assertNull(words.check(question, word), "${question.text} $word")
+        }
+    }
+
+    /** « Qu' » before a consonant is « que » without its e, so it is as wrong as that, and has its note. */
+    @Test
+    fun aWordWithoutItsVowelIsTheSameWord() {
+        val subject = gap("C'est un ami ___ habite à Lyon.") as SmallWordQuestion.OfSentence
+        val whole = subject.copy(row = subject.row.copy(choices = listOf("qui", "que", "dont", "où")))
+        assertEquals("que", whole.choice("qu’"))
+        assertEquals(DrillResult.Wrong, words.check(whole, "qu'"))
+        assertEquals(words.aboutAnswer(whole, "que"), words.aboutAnswer(whole, "qu'"))
+        assertEquals(DrillResult.Wrong, words.check(gap("Tout ___ brille n'est pas or."), "qu'"))
+        // « L' » is « la » where that is the answer.
+        val la = gaps().first { it.group == WordGroup.LeLui && it.answer == "la" && "le" in it.choices }
+        assertEquals("la", la.choice("l'"))
+        assertEquals(DrillResult.Wrong, words.check(la, "l'"))
     }
 
     /** A note on a typed word fits its sentence: « la » would lose its a, and « les conseiller » is right with nothing after it. */
@@ -170,10 +203,10 @@ class SmallWordsTest {
     fun aWordWithoutItsAccentHasANote() {
         fun about(question: SmallWordQuestion.Gap, typed: String) = words.aboutAnswer(question, typed)?.en
         val where = gaps().first { it.answer == "où" }
-        assertTrue(about(where, " Ou ").orEmpty().startsWith("Ou is “or”"))
+        assertTrue(about(where, " Ou ").orEmpty().startsWith("« Ou » is “or”"))
         assertNull(about(where, "où"))
         assertEquals(words.aboutPicked(where, "que")?.en, about(where, "que"))
-        assertTrue(about(gaps().first { it.group == WordGroup.DansEn && it.answer == "à" }, "a").orEmpty().startsWith("A is a form of avoir"))
+        assertTrue(about(gaps().first { it.group == WordGroup.DansEn && it.answer == "à" }, "a").orEmpty().startsWith("« A » is a form of « avoir »"))
         assertNull(about(gaps().first { it.answer == "l'" }, "le"))
         // Only where the accent is what was missing: « à » and « où » aren't suggested where they would be wrong.
         assertNull(words.aboutTyped(gap("Mon avion part ___ dix minutes."), "a"))
@@ -193,11 +226,11 @@ class SmallWordsTest {
     fun aWrongTileSaysWhatItWouldMean() {
         val orders = all(WordGroup.Order).filterIsInstance<SmallWordQuestion.ToOrder>()
         fun about(sentence: String) = words.aboutExtra(orders.first { it.sentence == sentence })?.en
-        assertTrue(about("Allez-vous-en avant la nuit.").orEmpty().startsWith("With y, it's « Allez-y », without vous"))
+        assertTrue(about("Allez-vous-en avant la nuit.").orEmpty().startsWith("With « y », it's « Allez-y », without « vous »"))
         // The sentence's own note, that of its reason, and that of the word.
         assertTrue("get used" in about("Ne vous en faites pas.").orEmpty())
-        assertTrue(about("Je te le donne.").orEmpty().startsWith("Lui is for him or her"))
-        assertTrue(about("Je n'en veux plus.").orEmpty().startsWith("Y stands for a place"))
+        assertTrue(about("Je te le donne.").orEmpty().startsWith("« Lui » is for him or her"))
+        assertTrue(about("Je n'en veux plus.").orEmpty().startsWith("« Y » stands for a place"))
         // « Va » for « vas » is what the reason is about.
         assertEquals(null, about("Vas-y tout de suite."))
     }
@@ -376,7 +409,7 @@ class SmallWordsTest {
                 assertEquals(DrillResult.Correct, question.check(" ${right.replace('\'', '’').uppercase()} "), "${question.text} $right")
             }
             for (wrong in question.choices.filterNot(question::accepts)) assertEquals(DrillResult.Wrong, question.check(wrong), "${question.text} $wrong")
-            assertNull(question.check("parce"), question.text)
+            assertNull(words.check(question, "parce"), question.text)
         }
     }
 

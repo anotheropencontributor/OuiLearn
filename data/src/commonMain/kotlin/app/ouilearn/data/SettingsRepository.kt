@@ -21,10 +21,15 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import kotlin.concurrent.Volatile
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.retryWhen
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
@@ -36,16 +41,27 @@ import kotlinx.serialization.json.Json
  */
 class SettingsRepository(private val store: DataStore<Preferences>, private val saver: Saver = Saver.Once) {
 
+    // Windows refuses to open the file in the moment a change replaces it, or while another program
+    // holds it, so a read that fails is tried again before it counts as one that can't be done.
+    private val stored: Flow<Preferences> = flow {
+        var failed = 0
+        emitAll(
+            store.data.onEach { failed = 0 }.retryWhen { cause, _ ->
+                (cause is IOException && failed++ < READS_AGAIN).also { if (it) delay(BETWEEN_READS) }
+            },
+        )
+    }
+
     // Every read and write goes through Settings.sanitized, so a value from an older version, a
     // damaged file or a slider bug can't reach the scheduler or the layout out of range.
-    val settings: Flow<Settings> = store.data.map(::lastRead)
+    val settings: Flow<Settings> = stored.map(::lastRead)
 
     /**
      * The settings that counts of cards and progress go by ([Settings.counted]), and a new value only
      * when one of those changes. The start and the end of a restore bring one too, as the cards are
      * replaced in between.
      */
-    val counted: Flow<Settings> = store.data.map { lastRead(it).counted() to (RESTORING in it) }.distinctUntilChanged().map { it.first }
+    val counted: Flow<Settings> = stored.map { lastRead(it).counted() to (RESTORING in it) }.distinctUntilChanged().map { it.first }
 
     suspend fun current(): Settings = settings.first()
 
@@ -107,7 +123,7 @@ class SettingsRepository(private val store: DataStore<Preferences>, private val 
     suspend fun export(): Map<String, String> {
         // A retired key is only dropped from the store on the next write, so it is left out here too.
         val left = RETIRED + RESTORING.name + SENTENCES_OUT.name + DEVICE_SETTINGS.map { it.name }
-        return store.data.first().asMap()
+        return stored.first().asMap()
             .filterKeys { it.name !in left }
             .mapKeys { it.key.name }
             .mapValues { (_, value) -> if (value is Set<*>) value.joinToString(",") else value.toString() }
@@ -134,17 +150,17 @@ class SettingsRepository(private val store: DataStore<Preferences>, private val 
      * The sentences that the backup restored last leaves out of the cards. They are kept until the other
      * sentences of its lessons are in, which can be on a later start.
      */
-    internal suspend fun sentencesOut(): Set<String> = store.data.first()[SENTENCES_OUT].orEmpty()
+    internal suspend fun sentencesOut(): Set<String> = stored.first()[SENTENCES_OUT].orEmpty()
 
     internal suspend fun forgetSentencesOut() {
-        if (SENTENCES_OUT in store.data.first()) withContext(NonCancellable) { store.edit { it.remove(SENTENCES_OUT) } }
+        if (SENTENCES_OUT in stored.first()) withContext(NonCancellable) { store.edit { it.remove(SENTENCES_OUT) } }
     }
 
     /** Whether a restore began and its settings aren't taken yet, or it failed. */
-    suspend fun isRestoring(): Boolean = RESTORING in store.data.first()
+    suspend fun isRestoring(): Boolean = RESTORING in stored.first()
 
     /** Whether the cards here are those of the restore [restored], and its settings aren't taken yet. */
-    internal suspend fun waitsFor(restored: Long): Boolean = store.data.first()[RESTORING]?.let(::restoring)?.restore == restored
+    internal suspend fun waitsFor(restored: Long): Boolean = stored.first()[RESTORING]?.let(::restoring)?.restore == restored
 
     /**
      * Ends a restore that was cut short. Its settings are taken when its cards are here, so when it is
@@ -155,7 +171,7 @@ class SettingsRepository(private val store: DataStore<Preferences>, private val 
      */
     suspend fun finishRestore(restored: Long?, trainers: (Map<String, Map<String, String>>?) -> Unit = {}): Boolean = withContext(NonCancellable) {
         var taken = false
-        store.data.first()[RESTORING]?.let(::restoring)?.takeIf { it.restore == restored }?.let { trainers(it.trainers) }
+        stored.first()[RESTORING]?.let(::restoring)?.takeIf { it.restore == restored }?.let { trainers(it.trainers) }
         store.edit { prefs ->
             val waiting = prefs[RESTORING]?.let(::restoring)
             taken = waiting != null && waiting.restore == restored
@@ -267,5 +283,8 @@ class SettingsRepository(private val store: DataStore<Preferences>, private val 
 
         /** See [sentencesOut]. Neither a setting nor in backups. */
         private val SENTENCES_OUT = stringSetPreferencesKey("restored_sentences_out")
+
+        private const val READS_AGAIN = 4
+        private const val BETWEEN_READS = 50L
     }
 }

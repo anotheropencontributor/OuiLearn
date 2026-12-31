@@ -20,7 +20,11 @@ import app.ouilearn.core.deck.Region
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.take
+import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -48,6 +52,32 @@ class SettingsRepositoryTest {
             override suspend fun updateData(transform: suspend (t: Preferences) -> Preferences) = throw IOException("damaged")
         })
         assertEquals(Settings(), broken.currentOrDefaults())
+    }
+
+    @Test
+    fun settingsHeldForAMomentAreReadAgain() = runBlocking {
+        var reads = 0
+        val saved = testSettingsStore()
+        val held = SettingsRepository(object : DataStore<Preferences> by saved {
+            override val data = flow {
+                if (reads++ < 2) throw IOException("The process cannot access the file because it is being used by another process")
+                emitAll(saved.data)
+            }
+        })
+        assertEquals(settings.current(), held.current())
+        assertEquals(3, reads)
+    }
+
+    @Test
+    fun aPageGoesOnThroughAnyNumberOfMomentsInWhichTheSettingsAreHeld() = runBlocking {
+        val saved = testSettingsStore()
+        val held = SettingsRepository(object : DataStore<Preferences> by saved {
+            override val data = flow {
+                emit(saved.data.first())
+                throw IOException("The process cannot access the file because it is being used by another process")
+            }
+        })
+        assertEquals(List(7) { settings.current() }, held.settings.take(7).toList())
     }
 
     @Test

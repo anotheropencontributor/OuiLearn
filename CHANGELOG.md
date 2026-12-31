@@ -9,6 +9,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - On a phone, **My routines** has the routines in use in one panel, and the names at the top of the routine page are one row that slides.
 - **Undo** after you take a step out of a routine no longer pushes out the last step when you have filled the routine up again in the meantime.
 - **Undo** after pausing, starting, or adding a routine no longer takes back what you changed in your other routines since.
+- In setup, the message that your device has no French voice no longer covers the button.
 
 ## 2.3.0 (versionCode 33)
 

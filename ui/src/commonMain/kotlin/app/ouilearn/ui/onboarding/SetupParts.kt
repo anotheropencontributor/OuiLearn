@@ -85,6 +85,7 @@ import app.ouilearn.ui.components.NextKeyHint
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.WholeWords
 import app.ouilearn.ui.components.linesToSize
+import app.ouilearn.ui.components.pageFoot
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberFoldColumns
 import app.ouilearn.ui.theme.Spacing
@@ -178,7 +179,7 @@ internal fun SetupColumn(
                 }
             }
             Column(
-                Modifier.padding(start = SETUP_EDGE, end = SETUP_EDGE, top = Spacing.m, bottom = Spacing.l),
+                Modifier.pageFoot().padding(start = SETUP_EDGE, end = SETUP_EDGE, top = Spacing.m, bottom = Spacing.l),
                 verticalArrangement = Arrangement.spacedBy(Spacing.m),
             ) {
                 foot()

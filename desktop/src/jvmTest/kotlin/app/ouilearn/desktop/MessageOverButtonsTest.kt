@@ -166,4 +166,27 @@ class MessageOverButtonsTest {
             assertTrue(foot <= edge, "the button starts at $edge and the message ends at $foot")
         }
     }
+
+    @Test
+    fun itIsSaidAboveTheButtonOfTheFirstWord() = withDesktopApp({ it.copy(animations = false) }) { app ->
+        val voice = Mute()
+        val mute = object : AppServices by app.container {
+            override val speaker = voice
+        }
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { AppScreens(mute, launch = null, onLaunchHandled = {}) }
+            for (name in listOf("Continue", "Try a first card", "Show answer")) {
+                val button = hasText(name) and hasClickAction()
+                waitUntil(name, 30_000) { onAllNodes(button).fetchSemanticsNodes().isNotEmpty() }
+                if (name != "Show answer") onNode(button).performClick()
+            }
+            voice.say("oui", Settings())
+            val said = hasText("No French voice on this device", substring = true)
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(said).fetchSemanticsNodes().isNotEmpty() }
+            waitForIdle()
+            val edge = onNode(hasText("Show answer") and hasClickAction()).fetchSemanticsNode().boundsInRoot.top
+            val foot = onNode(said).fetchSemanticsNode().boundsInRoot.bottom
+            assertTrue(foot <= edge, "the button starts at $edge and the message ends at $foot")
+        }
+    }
 }

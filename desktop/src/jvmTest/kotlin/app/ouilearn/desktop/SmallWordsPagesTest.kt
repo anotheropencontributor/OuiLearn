@@ -321,7 +321,30 @@ class SmallWordsPagesTest : RoundTests() {
         waitForIdle()
     }
 
-    /** Half a sentence isn't an answer, and a wrong tile gets a line on what it would mean. */
+    /** Any number of tiles can be checked. Without its hyphens, a command has the right letters and is still wrong. */
+    @Test
+    fun aSentenceWithTilesMissingIsChecked() {
+        val asked = written("order")
+        play({ Drill("order/two_command", endless = true) }) {
+            fun checked(pick: (List<String>) -> List<String>) {
+                waitUntil(timeoutMillis = 60_000) { texts().any { it in asked } }
+                val question = asked.getValue(texts().first { it in asked }) as SmallWordQuestion.ToOrder
+                onNodeWithText("Check").assertIsNotEnabled()
+                val tiles = pick(Lessons.tiles(question.exercise))
+                build(tiles)
+                press("Check")
+                waitForIdle()
+                val said = plain("You answered: " + Lessons.joined(question.exercise, tiles))
+                assertTrue(shows("Not quite") && texts().any { it.startsWith(said) }, "$said: ${texts()}")
+                press("Next")
+                waitForIdle()
+            }
+            checked { it.take(1) }
+            checked { tiles -> tiles.filter { it != "-" } }
+        }
+    }
+
+    /** A wrong tile gets a line on what it would mean. */
     @Test
     fun aWrongTileIsExplained() {
         val asked = written("order")
@@ -330,10 +353,7 @@ class SmallWordsPagesTest : RoundTests() {
             assertTrue(shows("Put the words in order. You won’t need them all."), "${texts()}")
             val question = asked.getValue(texts().first { it in asked }) as SmallWordQuestion.ToOrder
             val tiles = Lessons.tiles(question.exercise)
-            build(tiles.drop(1))
-            onNodeWithText("Check").assertIsNotEnabled()
-            assertTrue(shows("Place 1 more tile to check the sentence."), "${texts()}")
-            build(listOf(question.row.extra!!))
+            build(tiles.drop(1) + question.row.extra!!)
             press("Check")
             waitForIdle()
             assertTrue(shows("Not quite"), "${texts()}")

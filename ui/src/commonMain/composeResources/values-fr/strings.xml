@@ -2090,10 +2090,6 @@
     <string name="lesson_build_prompt">Remettez les mots dans l’ordre</string>
     <string name="lesson_build_prompt_extra">Remettez les mots dans l’ordre. Il y a un mot en trop.</string>
     <string name="lesson_build_prompt_some">Remettez les mots dans l’ordre. Ils ne servent pas tous.</string>
-    <plurals name="lesson_build_more">
-        <item quantity="one">Placez encore %1$d étiquette pour vérifier la phrase.</item>
-        <item quantity="other">Placez encore %1$d étiquettes pour vérifier la phrase.</item>
-    </plurals>
     <string name="lesson_translate_prompt">Dites-le en français</string>
     <string name="lesson_build_tap">Touchez les mots ci-dessous pour construire la phrase.</string>
     <string name="lesson_build_move">Faites glisser une étiquette pour la déplacer, ou touchez-la pour la retirer.</string>

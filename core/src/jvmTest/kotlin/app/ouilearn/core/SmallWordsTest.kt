@@ -13,7 +13,6 @@ package app.ouilearn.core
 
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.near
-import app.ouilearn.core.lessons.ExerciseType
 import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.mistakes.DrillResult
 import app.ouilearn.core.mistakes.Mistakes
@@ -203,23 +202,15 @@ class SmallWordsTest {
         assertEquals(null, about("Vas-y tout de suite."))
     }
 
-    /** Another right order never has fewer tiles than the answer, or **Check** would stay off for it. */
+    /** « Donne le moi » has the letters of « Donne-le-moi », but it isn't the accents that are wrong. */
     @Test
-    fun everyRightOrderCanBeChecked() {
-        val lessons = Lessons.parse(File(dir, "lessons.json").readText()).lessons
-        val built = all(WordGroup.Order).map { (it as SmallWordQuestion.ToOrder).exercise } +
-            lessons.flatMap { it.exercises }.filter { it.type == ExerciseType.Build }
-        for (exercise in built) for (other in exercise.accept) {
-            assertEquals(0, Lessons.tilesToGo(exercise, Lessons.tiles(exercise.copy(answer = other)).size), other)
+    fun aSentenceWithTilesMissingIsWrong() {
+        val exercise = all(WordGroup.Order).filterIsInstance<SmallWordQuestion.ToOrder>().first { it.sentence == "Donne-le-moi tout de suite." }.exercise
+        val tiles = Lessons.tiles(exercise)
+        for (short in listOf(tiles.take(1), tiles.dropLast(1), tiles - "-", tiles.filter { it != "-" })) {
+            assertFalse(Lessons.checkTiles(exercise, short), "$short")
+            assertFalse(Lessons.accentsOnly(exercise, Lessons.joined(exercise, short)), "$short")
         }
-    }
-
-    @Test
-    fun aSentenceIsCheckedOnceItIsWhole() {
-        val exercise = all(WordGroup.Order).filterIsInstance<SmallWordQuestion.ToOrder>().first { it.sentence == "Allez-vous-en avant la nuit." }.exercise
-        assertEquals(2, Lessons.tilesToGo(exercise, listOf("allez", "-", "y", "avant", "la", "nuit").size))
-        assertEquals(0, Lessons.tilesToGo(exercise, Lessons.tiles(exercise).size))
-        assertEquals(0, Lessons.tilesToGo(exercise, Lessons.tiles(exercise).size + 1))
     }
 
     @Test

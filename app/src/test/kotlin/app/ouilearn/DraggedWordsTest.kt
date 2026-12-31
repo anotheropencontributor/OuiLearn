@@ -56,7 +56,6 @@ class DraggedWordsTest {
 
     private val app get() = RuntimeEnvironment.getApplication() as OuiLearnApp
     private val inSentence = hasClickAction() and SemanticsMatcher.keyIsDefined(SemanticsProperties.StateDescription)
-    private val check = hasText("Check") and hasClickAction()
     private val startAgain = hasText("Start again") and hasClickAction()
 
     init {
@@ -70,7 +69,6 @@ class DraggedWordsTest {
         val tiles = places()
         finger(tiles.first().center, tiles[1].center + Offset(20f, 0f))
         assertEquals(listOf(before[1], before[0]) + before.drop(2), words())
-        while (!shows(check and isEnabled())) pick()
         tap("Check")
         compose.waitUntil(30_000) { shows(hasText("Next") and hasClickAction()) }
         // Not among the words of the answer, which are links.

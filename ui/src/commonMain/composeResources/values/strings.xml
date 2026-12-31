@@ -2055,13 +2055,9 @@
     <string name="lesson_build_prompt">Put the words in order</string>
     <string name="lesson_build_prompt_extra">Put the words in order. One word is extra.</string>
     <string name="lesson_build_prompt_some">Put the words in order. You won’t need them all.</string>
-    <plurals name="lesson_build_more">
-        <item quantity="one">Place %1$d more tile to check the sentence.</item>
-        <item quantity="other">Place %1$d more tiles to check the sentence.</item>
-    </plurals>
     <string name="lesson_translate_prompt">Say it in French</string>
     <string name="lesson_build_tap">Tap the words below to build the sentence.</string>
-    <!-- Under the finished sentence. A tile is a word to put in order. -->
+    <!-- Under the sentence. A tile is a word to put in order. -->
     <string name="lesson_build_move">Drag a tile to move it, or tap it to take it out.</string>
     <string name="lesson_build_move_keys">To move a tile, go to it with the arrow keys, then press Shift and an arrow.</string>
     <string name="lesson_build_clear">Start again</string>

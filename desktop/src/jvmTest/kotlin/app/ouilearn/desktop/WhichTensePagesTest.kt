@@ -245,7 +245,7 @@ class WhichTensePagesTest : RoundTests() {
         val opened = ArrayList<AppLink>()
         container.whichTenseSetup.clear()
         play({ WhichTenseScreen(null, onBack = {}, onPractise = { groups, endless -> started += groups to endless }, onOpenLink = { opened += it }, onOpenNote = {}) }, height = 2400) {
-            waitUntil(timeoutMillis = 30_000) { "6 mixed exercises" in texts() }
+            waitUntil(timeoutMillis = 30_000) { "About 10 questions from 6 groups" in texts() }
             assertTrue("Recommended for B1" in texts(), "${texts()}")
             press("Depuis")
             assertEquals("depuis" to false, started.last())

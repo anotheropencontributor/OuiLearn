@@ -95,7 +95,6 @@ import app.ouilearn.ui.components.TrainerHeading
 import app.ouilearn.ui.components.TrainerLayout
 import app.ouilearn.ui.components.TrainerPage
 import app.ouilearn.ui.components.appContainer
-import app.ouilearn.ui.components.detailLine
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.keepsScrollArrowOff
@@ -131,11 +130,15 @@ import app.ouilearn.ui.res.places_two_ways
 import app.ouilearn.ui.res.places_two_ways_body
 import app.ouilearn.ui.res.small_words_title
 import app.ouilearn.ui.res.trainer_recommended
+import app.ouilearn.ui.res.trainer_until_stop
 import app.ouilearn.ui.res.words_all
 import app.ouilearn.ui.res.words_answer_choose
 import app.ouilearn.ui.res.words_answer_typing
 import app.ouilearn.ui.res.words_answer_typing_help
-import app.ouilearn.ui.res.words_mixed
+import app.ouilearn.ui.res.words_endless_from
+import app.ouilearn.ui.res.words_endless_from_groups
+import app.ouilearn.ui.res.words_from
+import app.ouilearn.ui.res.words_from_groups
 import app.ouilearn.ui.res.words_or_one
 import app.ouilearn.ui.res.words_practise
 import app.ouilearn.ui.res.words_rule_of
@@ -199,14 +202,16 @@ fun SmallWordsScreen(onBack: () -> Unit, onPractise: (words: String?, endless: B
                 padding,
                 card = {
                     val groups = practice.groupsFor(s.startLevel)
-                    val typing = stringResource(if (practice.typesFor(s.startLevel)) Res.string.words_answer_typing else Res.string.words_answer_choose)
                     TrainerCard(
-                        groups.singleOrNull()?.let { stringResource(it.title) } ?: stringResource(Res.string.words_mixed, groups.size),
-                        listOf(detailLine(typing, lengthName(practice.endless).replaceFirstChar(Char::lowercase))),
+                        when {
+                            groups.size > NAMED -> stringResource(if (practice.endless) Res.string.words_endless_from_groups else Res.string.words_from_groups, groups.size)
+                            else -> stringResource(if (practice.endless) Res.string.words_endless_from else Res.string.words_from)
+                        },
+                        if (practice.endless) listOf(stringResource(Res.string.trainer_until_stop)) else emptyList(),
                         onStart = startChosen,
                         onChange = { changing = true },
                         label = stringResource(Res.string.trainer_recommended, s.startLevel.name).takeIf { groups == WordGroup.startingAt(s.startLevel) },
-                        parts = if (groups.size in 2..NAMED) groups.map { stringResource(it.title) } else emptyList(),
+                        parts = if (groups.size <= NAMED) groups.map { stringResource(it.title) } else emptyList(),
                         result = s.trainerResults[Trainer.SmallWords],
                         more = { AddToDay(TodayTile.SmallWords, RoutineKind.SmallWords) },
                     )

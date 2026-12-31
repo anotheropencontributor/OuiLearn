@@ -82,6 +82,7 @@ import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.headlineMargins
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.saidInFrench
@@ -278,7 +279,7 @@ internal fun StudyPanel(ui: StudyUi, state: StudyState, slipping: List<SlippingW
         // On a phone the gaps around the panel and under its title come first.
         val usual = if (LocalRoomToSpare.current.measured) Spacing.m else Spacing.l
         // The large title has more room of its own over its letters than the last line has under it.
-        Column(fill.padding(start = inset, end = inset, top = inset - 6.dp, bottom = inset)) {
+        Column(fill.padding(headlineMargins(inset))) {
             when (state) {
                 StudyState.Loading -> {
                     Heading(stringResource(Res.string.today_loading_title), stringResource(Res.string.today_loading_line))
@@ -671,7 +672,7 @@ private fun DonePanel(ui: StudyUi, slipping: List<SlippingWord>, actions: StudyA
     val streak = today.streak
     val fresh = today.more().fresh
     Panel(modifier.fillMaxWidth()) {
-        Column(Modifier.padding(inset), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+        Column(Modifier.padding(headlineMargins(inset)), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
                 Icon(Icons.Outlined.CheckCircle, contentDescription = null, modifier = Modifier.size(32.dp))
                 Column {

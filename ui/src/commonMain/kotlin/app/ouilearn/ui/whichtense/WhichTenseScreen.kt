@@ -89,7 +89,6 @@ import app.ouilearn.ui.components.TrainerHeading
 import app.ouilearn.ui.components.TrainerLayout
 import app.ouilearn.ui.components.TrainerPage
 import app.ouilearn.ui.components.appContainer
-import app.ouilearn.ui.components.detailLine
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.keepsScrollArrowOff
@@ -117,14 +116,18 @@ import app.ouilearn.ui.res.gender_mode_infinite
 import app.ouilearn.ui.res.note_write
 import app.ouilearn.ui.res.places_how_many
 import app.ouilearn.ui.res.trainer_recommended
+import app.ouilearn.ui.res.trainer_until_stop
 import app.ouilearn.ui.res.which_tense_answer_choose
 import app.ouilearn.ui.res.which_tense_answer_then_help
+import app.ouilearn.ui.res.which_tense_from
+import app.ouilearn.ui.res.which_tense_from_groups
 import app.ouilearn.ui.res.which_tense_how
 import app.ouilearn.ui.res.which_tense_practise
 import app.ouilearn.ui.res.which_tense_round
 import app.ouilearn.ui.res.which_tense_title
 import app.ouilearn.ui.res.words_all
-import app.ouilearn.ui.res.words_mixed
+import app.ouilearn.ui.res.words_endless_from
+import app.ouilearn.ui.res.words_endless_from_groups
 import app.ouilearn.ui.res.words_or_one
 import app.ouilearn.ui.res.words_rule_of
 import app.ouilearn.ui.res.words_use_level
@@ -191,12 +194,15 @@ fun WhichTenseScreen(open: String?, onBack: () -> Unit, onPractise: (groups: Str
                 card = {
                     val groups = practice.groupsFor(s.startLevel)
                     TrainerCard(
-                        groups.singleOrNull()?.let { stringResource(it.title) } ?: stringResource(Res.string.words_mixed, groups.size),
-                        listOf(detailLine(answeringName(practice.answeringFor(s.startLevel)), lengthName(practice.endless).replaceFirstChar(Char::lowercase))),
+                        when {
+                            groups.size > NAMED -> stringResource(if (practice.endless) Res.string.words_endless_from_groups else Res.string.which_tense_from_groups, groups.size)
+                            else -> stringResource(if (practice.endless) Res.string.words_endless_from else Res.string.which_tense_from)
+                        },
+                        if (practice.endless) listOf(stringResource(Res.string.trainer_until_stop)) else emptyList(),
                         onStart = startChosen,
                         onChange = { changing = true },
                         label = stringResource(Res.string.trainer_recommended, s.startLevel.name).takeIf { groups == TenseGroup.startingAt(s.startLevel) },
-                        parts = if (groups.size in 2..NAMED) groups.map { stringResource(it.title) } else emptyList(),
+                        parts = if (groups.size <= NAMED) groups.map { stringResource(it.title) } else emptyList(),
                         result = s.trainerResults[Trainer.WhichTense],
                         more = { AddToDay(TodayTile.WhichTense, RoutineKind.WhichTense) },
                     )

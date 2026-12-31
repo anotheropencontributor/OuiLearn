@@ -86,9 +86,9 @@ val TitledMargins = PaddingValues(start = Spacing.l, end = Spacing.l, top = Spac
 
 /** The same for a panel or a tile whose first line is a headline. That has more room over its capitals, the more the larger the text. */
 @Composable
-fun headlineMargins(): PaddingValues {
+fun headlineMargins(inset: Dp = Spacing.l): PaddingValues {
     val over = with(LocalDensity.current) { MaterialTheme.typography.headlineSmall.lineHeight.toDp() } * OVER_CAPITALS
-    return PaddingValues(start = Spacing.l, end = Spacing.l, top = (Spacing.l - over).coerceAtLeast(0.dp), bottom = Spacing.l)
+    return PaddingValues(start = inset, end = inset, top = (inset - over).coerceAtLeast(0.dp), bottom = inset)
 }
 
 /** The part of a headline's line that is over its capitals. */

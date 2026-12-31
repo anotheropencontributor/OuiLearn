@@ -103,7 +103,7 @@ import app.ouilearn.ui.components.SetupTitle
 import app.ouilearn.ui.components.SheetTitle
 import app.ouilearn.ui.components.SwitchOption
 import app.ouilearn.ui.components.Tag
-import app.ouilearn.ui.components.TitledMargins
+import app.ouilearn.ui.components.headlineMargins
 import app.ouilearn.ui.components.TrainerCard
 import app.ouilearn.ui.components.TrainerChoice
 import app.ouilearn.ui.components.TrainerChoices
@@ -558,7 +558,7 @@ private fun RuleRow(rule: EndingRule, modifier: Modifier, onClick: () -> Unit) {
     val browse = stringResource(Res.string.gender_browse_ending)
     Panel(onClick = onClick, modifier = modifier.semantics { onClick(label = browse, action = null) }) {
         Row(
-            Modifier.fillMaxHeight().padding(TitledMargins),
+            Modifier.fillMaxHeight().padding(headlineMargins()),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             // From the top in a card that the one beside it makes taller, with the arrows level.

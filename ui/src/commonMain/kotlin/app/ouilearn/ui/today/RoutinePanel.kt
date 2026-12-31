@@ -356,7 +356,7 @@ internal fun RoutinePanel(routine: Routine, state: RoutineState, listed: Boolean
     Panel(actions.open, modifier.fillMaxWidth()) {
         Row(
             Modifier.roomyHeight(60.dp, 68.dp, 76.dp).padding(start = Spacing.l, end = if (button != null && !under) Spacing.m else Spacing.l)
-                .padding(vertical = 6.dp),
+                .padding(top = 6.dp, bottom = if (under) 10.dp else 6.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.m),
         ) {

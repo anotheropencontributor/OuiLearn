@@ -1630,7 +1630,7 @@
     <string name="gender_mode_infinite">Keep going</string>
     <string name="gender_mode_infinite_help">Nouns at your level and the common exceptions, until you stop</string>
     <string name="gender_mode_round">A round of 20</string>
-    <string name="gender_mode_round_help">With your score at the end</string>
+    <string name="gender_mode_round_help">Nouns at your level and the common exceptions</string>
     <string name="gender_mode_endings">Endings only</string>
     <string name="gender_mode_endings_help">The endings themselves: is -tion masculine or feminine?</string>
     <string name="gender_change_nouns">Nouns</string>
@@ -1747,10 +1747,16 @@
     <string name="words_kind_pronouns">Pronouns</string>
     <string name="words_kind_joining">Joining two parts of a sentence</string>
     <string name="words_kind_quality">Adjectives and adverbs</string>
-    <string name="words_mixed">%1$s mixed exercises</string>
+    <string name="words_from">10 questions from</string>
+    <string name="words_from_groups">10 questions from %1$s groups</string>
+    <string name="which_tense_from">About 10 questions from</string>
+    <string name="which_tense_from_groups">About 10 questions from %1$s groups</string>
+    <string name="words_endless_from">Questions from</string>
+    <string name="words_endless_from_groups">Questions from %1$s groups</string>
+    <string name="trainer_until_stop">Until you stop</string>
     <string name="words_all">Tick all the groups</string>
     <string name="words_use_level">Use the groups recommended for %1$s</string>
-    <string name="words_or_one">Or one exercise</string>
+    <string name="words_or_one">Or one group</string>
     <string name="words_answer_choose">Choose the word</string>
     <string name="words_answer_typing">Type the word</string>
     <string name="words_answer_typing_help">Where the answer can be no word at all, you still pick from a list</string>

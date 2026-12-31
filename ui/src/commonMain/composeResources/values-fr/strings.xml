@@ -1653,7 +1653,7 @@
     <string name="gender_mode_infinite">Sans fin</string>
     <string name="gender_mode_infinite_help">Des noms de votre niveau et les exceptions courantes, jusqu’à ce que vous arrêtiez</string>
     <string name="gender_mode_round">Une série de 20</string>
-    <string name="gender_mode_round_help">Avec votre score à la fin</string>
+    <string name="gender_mode_round_help">Des noms de votre niveau et les exceptions courantes</string>
     <string name="gender_mode_endings">Les terminaisons seules</string>
     <string name="gender_mode_endings_help">Les terminaisons elles-mêmes : -tion, masculin ou féminin ?</string>
     <string name="gender_change_nouns">Les noms</string>
@@ -1773,10 +1773,16 @@
     <string name="words_kind_pronouns">Les pronoms</string>
     <string name="words_kind_joining">Pour relier deux parties d’une phrase</string>
     <string name="words_kind_quality">Les adjectifs et les adverbes</string>
-    <string name="words_mixed">%1$s exercices mélangés</string>
+    <string name="words_from">10 questions sur</string>
+    <string name="words_from_groups">10 questions dans %1$s groupes</string>
+    <string name="which_tense_from">Environ 10 questions sur</string>
+    <string name="which_tense_from_groups">Environ 10 questions dans %1$s groupes</string>
+    <string name="words_endless_from">Questions sur</string>
+    <string name="words_endless_from_groups">Questions dans %1$s groupes</string>
+    <string name="trainer_until_stop">Jusqu’à ce que vous arrêtiez</string>
     <string name="words_all">Cocher tous les groupes</string>
     <string name="words_use_level">Reprendre les groupes recommandés pour le niveau %1$s</string>
-    <string name="words_or_one">Ou un seul exercice</string>
+    <string name="words_or_one">Ou un seul groupe</string>
     <string name="words_answer_choose">Choisir le mot</string>
     <string name="words_answer_typing">Taper le mot</string>
     <string name="words_answer_typing_help">Quand la réponse peut être « aucun mot », vous choisissez encore dans une liste</string>

@@ -207,7 +207,7 @@ fun TrainerCard(
                 // As far from one line to the next as inside one that breaks.
                 val even = MaterialTheme.typography.bodyMedium.copy(lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None))
                 val most = (WHOLE_PART / LocalDensity.current.fontScale).toInt()
-                Column {
+                if (lines.isNotEmpty() || result != null || problem != null) Column {
                     lines.forEach { Text(it.keepingParts(" · ", most), style = even) }
                     if (result != null) Text(lastResult(result), style = even)
                     if (problem != null) Text(problem, style = even)

@@ -1773,10 +1773,10 @@
     <string name="words_kind_pronouns">Les pronoms</string>
     <string name="words_kind_joining">Pour relier deux parties d’une phrase</string>
     <string name="words_kind_quality">Les adjectifs et les adverbes</string>
-    <string name="words_mixed">%1$s groupes mélangés</string>
+    <string name="words_mixed">%1$s exercices mélangés</string>
     <string name="words_all">Cocher tous les groupes</string>
     <string name="words_use_level">Reprendre les groupes recommandés pour le niveau %1$s</string>
-    <string name="words_or_one">Ou un seul groupe</string>
+    <string name="words_or_one">Ou un seul exercice</string>
     <string name="words_answer_choose">Choisir le mot</string>
     <string name="words_answer_typing">Taper le mot</string>
     <string name="words_answer_typing_help">Quand la réponse peut être « aucun mot », vous choisissez encore dans une liste</string>

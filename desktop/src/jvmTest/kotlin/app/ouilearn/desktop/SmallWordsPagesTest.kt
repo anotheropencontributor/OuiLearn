@@ -474,7 +474,7 @@ class SmallWordsPagesTest : RoundTests() {
         val started = ArrayList<Pair<String?, Boolean>>()
         runBlocking { container.settings.update { it.copy(startLevel = Level.A1) } }
         play({ SmallWordsScreen(onBack = {}, onPractise = { words, endless -> started += words to endless }, onOpenLink = {}) }, height = 4000) {
-            waitUntil(timeoutMillis = 60_000) { texts().containsAll(listOf("Recommended for A1", "4 groups, mixed", "En or au", "Du or de", "Me, te, se", "Ce, cet, cette")) }
+            waitUntil(timeoutMillis = 60_000) { texts().containsAll(listOf("Recommended for A1", "4 mixed exercises", "En or au", "Du or de", "Me, te, se", "Ce, cet, cette")) }
             press("All 16")
             waitForIdle()
             press("Lequel")

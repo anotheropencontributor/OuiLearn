@@ -28,6 +28,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -75,7 +76,9 @@ fun AddToDay(tile: TodayTile, kind: RoutineKind, modifier: Modifier = Modifier) 
     val own = s.ownRoutine
     val toRoutine = !s.routine.enabled || s.routinesInUse.none { it.items.any { item -> item.kind == kind } } && own.items.size < Routine.MAX_ITEMS
     if (!toToday && !toRoutine) return
-    WrappingRow(modifier.fillMaxWidth().padding(top = Spacing.xs).bleed(ADD_INSET, vertical = ADD_ROOM), gap = 0.dp, between = 0.dp) {
+    // What a button has over and under its words for a finger is taken off, so that a card ends as near them as it starts.
+    val room = with(LocalDensity.current) { (48.dp - MaterialTheme.typography.labelLarge.lineHeight.toDp()).coerceAtLeast(0.dp) / 2 } + UNDER_LETTERS
+    WrappingRow(modifier.fillMaxWidth().padding(top = ADD_TOP).bleed(ADD_INSET, vertical = room), gap = 0.dp, between = 0.dp) {
         // Each button says the whole of it to a screen reader.
         Text(
             stringResource(Res.string.today_add_to),
@@ -137,5 +140,8 @@ internal suspend fun DataServices.addTile(tile: TodayTile, wide: Boolean): List<
     return before
 }
 
-/** What a button has over and under its words for a finger, taken off so that a card ends as near them as it starts. */
-private val ADD_ROOM = 10.dp
+/** What a line of text has under its letters. */
+private val UNDER_LETTERS = 2.dp
+
+/** From what is above the row to its words, on top of the space between a card's lines. */
+private val ADD_TOP = 10.dp

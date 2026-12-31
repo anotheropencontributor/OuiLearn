@@ -189,42 +189,47 @@ fun TrainerCard(
 ) {
     val colors = MaterialTheme.colorScheme
     Surface(Modifier.fillMaxWidth(), MaterialTheme.shapes.large, colors.primaryContainer, colors.onPrimaryContainer, border = panelOutline()) {
-        Column(Modifier.padding(TitledMargins), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            if (label != null) Text(label, style = MaterialTheme.typography.labelLarge)
-            Text(
-                title.keepingParts(", ", (WHOLE_NAME / LocalDensity.current.fontScale).toInt()),
-                style = MaterialTheme.typography.headlineSmall.linesToSize(),
-                modifier = Modifier.semantics { heading() },
-                autoSize = WholeWords(min = 12.sp, max = MaterialTheme.typography.headlineSmall.fontSize),
-            )
-            if (parts.isNotEmpty()) {
-                WrappingRow(gap = 6.dp, between = 6.dp) {
-                    parts.forEach { Tag(it, colors.onPrimaryContainer.copy(alpha = PART_GROUND), colors.onPrimaryContainer) }
+        Column(Modifier.padding(if (label == null) headlineMargins() else TitledMargins), verticalArrangement = Arrangement.SpaceBetween) {
+            // The buttons stay at the foot of a card that the one beside it makes taller.
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                if (label != null) Text(label, style = MaterialTheme.typography.labelLarge)
+                Text(
+                    title.keepingParts(", ", (WHOLE_NAME / LocalDensity.current.fontScale).toInt()),
+                    style = MaterialTheme.typography.headlineSmall.linesToSize(),
+                    modifier = Modifier.semantics { heading() },
+                    autoSize = WholeWords(min = 12.sp, max = MaterialTheme.typography.headlineSmall.fontSize),
+                )
+                if (parts.isNotEmpty()) {
+                    WrappingRow(gap = 6.dp, between = 6.dp) {
+                        parts.forEach { Tag(it, colors.onPrimaryContainer.copy(alpha = PART_GROUND), colors.onPrimaryContainer) }
+                    }
+                }
+                // As far from one line to the next as inside one that breaks.
+                val even = MaterialTheme.typography.bodyMedium.copy(lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None))
+                val most = (WHOLE_PART / LocalDensity.current.fontScale).toInt()
+                Column {
+                    lines.forEach { Text(it.keepingParts(" · ", most), style = even) }
+                    if (result != null) Text(lastResult(result), style = even)
+                    if (problem != null) Text(problem, style = even)
                 }
             }
-            // As far from one line to the next as inside one that breaks.
-            val even = MaterialTheme.typography.bodyMedium.copy(lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None))
-            val most = (WHOLE_PART / LocalDensity.current.fontScale).toInt()
-            Column {
-                lines.forEach { Text(it.keepingParts(" · ", most), style = even) }
-                if (result != null) Text(lastResult(result), style = even)
-                if (problem != null) Text(problem, style = even)
-            }
-            PanelButtons(Modifier.padding(top = Spacing.s)) {
-                Button(onClick = onStart, shapes = pressShapes(), enabled = ready, modifier = Modifier.heightIn(min = 48.dp).widthIn(min = 104.dp).keepsScrollArrowOff()) {
-                    Text(stringResource(if (loading) Res.string.phrase_loading else Res.string.trainer_start))
+            Column(Modifier.padding(top = 6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                PanelButtons(Modifier.padding(top = Spacing.s)) {
+                    Button(onClick = onStart, shapes = pressShapes(), enabled = ready, modifier = Modifier.heightIn(min = 48.dp).widthIn(min = 104.dp).keepsScrollArrowOff()) {
+                        Text(stringResource(if (loading) Res.string.phrase_loading else Res.string.trainer_start))
+                    }
+                    if (onChange != null) {
+                        OutlinedButton(
+                            onClick = onChange,
+                            shapes = pressShapes(),
+                            colors = ButtonDefaults.outlinedButtonColors(contentColor = colors.onPrimaryContainer),
+                            border = BorderStroke(1.dp, colors.onPrimaryContainer.copy(alpha = CHANGE_OUTLINE)),
+                            modifier = Modifier.heightIn(min = 48.dp),
+                        ) { Text(stringResource(Res.string.trainer_change)) }
+                    }
                 }
-                if (onChange != null) {
-                    OutlinedButton(
-                        onClick = onChange,
-                        shapes = pressShapes(),
-                        colors = ButtonDefaults.outlinedButtonColors(contentColor = colors.onPrimaryContainer),
-                        border = BorderStroke(1.dp, colors.onPrimaryContainer.copy(alpha = CHANGE_OUTLINE)),
-                        modifier = Modifier.heightIn(min = 48.dp),
-                    ) { Text(stringResource(Res.string.trainer_change)) }
-                }
+                more?.invoke()
             }
-            more?.invoke()
         }
     }
 }

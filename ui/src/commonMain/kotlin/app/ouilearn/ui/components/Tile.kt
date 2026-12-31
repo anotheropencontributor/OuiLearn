@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -153,7 +154,8 @@ private fun Example(tile: ExampleTile, name: TextStyle, example: TextStyle, modi
     Panel(tile.onClick, modifier.semantics { role = Role.Button }) {
         Row(Modifier.weight(1f)) {
             // In the middle of a tile that another in its row makes taller.
-            Column(Modifier.weight(1f).fillMaxHeight().padding(start = Spacing.l, end = if (tile.about == null) Spacing.l else 0.dp, top = if (tile.about == null) Spacing.l else Spacing.m, bottom = if (tile.about == null) Spacing.l else Spacing.m), verticalArrangement = Arrangement.Center) {
+            val margins = if (tile.about == null) headlineMargins() else PaddingValues(start = Spacing.l, top = Spacing.m, bottom = Spacing.m)
+            Column(Modifier.weight(1f).fillMaxHeight().padding(margins), verticalArrangement = Arrangement.Center) {
                 Text(tile.name, style = name)
                 Text(saidInFrench(tile.french), style = example, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = Spacing.xs))
                 Text(tile.means, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

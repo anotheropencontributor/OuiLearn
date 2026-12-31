@@ -116,7 +116,7 @@ A lesson explains a point, and its group of small words then drills it for a wee
 | Lequel and celui | **Which one? This one** (B1) | **Lequel**, **Ce, cet, cette** |
 | Ce qui, ce que (interrogation indirecte) | **Asking indirectly** (B1) | **Ce qui or ce que** |
 
-The groups follow the levels too. On its first page, **Small words** ticks the ones that suit a student's level, and **Or one group** lists them all.
+The groups follow the levels too. On its first page, **Small words** ticks the ones that suit a student's level, and **Or one exercise** lists them all.
 
 ### Lessons that go with Which tense?
 

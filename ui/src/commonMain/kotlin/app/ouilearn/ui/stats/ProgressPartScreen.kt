@@ -115,10 +115,11 @@ fun ProgressPartScreen(part: ProgressPart, onBack: () -> Unit, onOpenRoutineItem
     }
     val ready = o != null && s != null
     ComeInWith(ready)
+    val place = rememberCalendarPlace()
     when (part) {
         ProgressPart.History -> ProgressFrame(bar, tab = false, ready, left = {
             if (o != null) {
-                CalendarCard(o.calendar, o.goalDays, Modifier.entrance(rememberEntrance(0)))
+                CalendarCard(o.calendar, o.goalDays, place, Modifier.entrance(rememberEntrance(0)))
                 Figures(o)
             }
         }, right = {
@@ -128,7 +129,7 @@ fun ProgressPartScreen(part: ProgressPart, onBack: () -> Unit, onOpenRoutineItem
                 CardsCard(o.counts, Modifier.entrance(rememberEntrance(4)))
             }
         }, three = listOf(
-            { if (o != null) CalendarCard(o.calendar, o.goalDays, Modifier.entrance(rememberEntrance(0))) },
+            { if (o != null) CalendarCard(o.calendar, o.goalDays, place, Modifier.entrance(rememberEntrance(0))) },
             {
                 if (o != null) {
                     Figures(o)

@@ -208,36 +208,31 @@ data class RoutineLinks(
 
 /**
  * The routine: its name, its steps with their days, the long-term goals, and the reminder. A wide page
- * has a step beside them, first the one named by [start], and with none open the message that shares the
+ * has a step beside them, and with none open the message that shares the
  * routine. A tablet held upright has the message under them. Of several routines in use it shows the one with
  * the [number] first, and the others can be chosen over it.
  */
 @Composable
-fun RoutineScreen(onBack: () -> Unit, open: RoutineLinks, number: Int? = null, start: RoutineStep? = null) {
-    var chosen by rememberSaveable { mutableStateOf(number) }
+fun RoutineScreen(onBack: () -> Unit, open: RoutineLinks, number: Int? = null) = RoutineScreen(onBack, open, rememberOpenStep(number, null))
+
+@Composable
+private fun RoutineScreen(onBack: () -> Unit, open: RoutineLinks, at: OpenStep) {
     val own by routineViewModel().own.collectAsStateWithLifecycle()
     // One that was paused meanwhile leaves the page to the first.
-    val shown = chosen.takeIf { at -> own?.let { s -> s.usedAs(at) != null } != false }
+    val shown = at.number.takeIf { own.uses(it) }
     val vm = routineViewModel(beside = shown)
     val settings by vm.settings.collectAsStateWithLifecycle()
     val done by vm.done.collectAsStateWithLifecycle()
-    var key by rememberSaveable { mutableStateOf(start?.key) }
-    var picking by rememberSaveable { mutableStateOf(false) }
     ComeInWith(ready = settings != null && done != null)
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val beside = LocalWideLayout.current && maxWidth >= TWO_PANE_WIDTH
         val under = !beside && LocalWideLayout.current && maxHeight > maxWidth
-        val step = key?.let(RoutineStep::ofKey)?.takeIf { beside && settings?.routine?.items.orEmpty().any { item -> item.step == it } }
-        if (picking && step != null) {
-            PageColumn(ReadableWidth) {
-                ReplaceStepPage(step, vm, onBack = { picking = false }) {
-                    key = it.key
-                    picking = false
-                }
-            }
+        val step = at.step?.takeIf { beside && settings?.routine?.items.orEmpty().any { item -> item.step == it } }
+        if (at.picking && step != null) {
+            PageColumn(ReadableWidth) { ReplaceStepPage(step, vm, onBack = { at.picking = false }, at::replace) }
             return@BoxWithConstraints
         }
-        ClosesSide(open = step != null) { key = null }
+        ClosesSide(open = step != null) { at.key = null }
         PageColumn(if (beside) WIDEST else ReadableWidth) {
             val snackbar = remember { SnackbarHostState() }
             PageScaffold(
@@ -249,7 +244,7 @@ fun RoutineScreen(onBack: () -> Unit, open: RoutineLinks, number: Int? = null, s
                                 Tip(share) { IconButton(onClick = { open.share(shown) }) { Icon(Icons.Outlined.Share, contentDescription = share) } }
                             }
                         }
-                        settings?.let { RoutineMenu(it, vm, open.paste, several = own?.besideRoutines.orEmpty().isNotEmpty()) }
+                        settings?.let { RoutineMenu(it, vm, open.paste, several = own?.besideRoutines.orEmpty().isNotEmpty()) { at.key = null } }
                     }
                 },
                 snackbarHost = { MessageHost(snackbar) },
@@ -259,9 +254,9 @@ fun RoutineScreen(onBack: () -> Unit, open: RoutineLinks, number: Int? = null, s
                 val sides = rememberFoldColumns(0.dp)
                 Row(Modifier.padding(padding).fillMaxSize().then(sides.modifier), horizontalArrangement = Arrangement.spacedBy(if (beside) sides.gap else 0.dp)) {
                     Scrolling(Modifier.weight(if (beside) sides.first else 1f).fillMaxHeight()) {
-                        RoutineBody(s, vm, if (beside) open.copy(step = { opened, _ -> key = opened.key }) else open, panels = beside, shown = step, onChoose = {
-                            chosen = it
-                            key = null
+                        RoutineBody(s, vm, if (beside) open.copy(step = { opened, _ -> at.key = opened.key }) else open, panels = beside, shown = step, onChoose = {
+                            at.number = it
+                            at.key = null
                         }) {
                             if (under && shares) SharePanel(s.routine, snackbar, Modifier.fillMaxWidth().padding(top = Spacing.l))
                         }
@@ -270,7 +265,7 @@ fun RoutineScreen(onBack: () -> Unit, open: RoutineLinks, number: Int? = null, s
                         // Each side scrolls by itself, so a step from the end of a long routine opens in sight.
                         Scrolling((if (sides.meetAtFold) Modifier.weight(sides.second) else Modifier.width(SIDE_WIDTH)).fillMaxHeight(), start = 0.dp) {
                             if (step == null) SharePanel(s.routine, snackbar, Modifier.fillMaxWidth())
-                            else key(step.key) { StepPanel(s, step, vm, open.named, onPick = { picking = true }, onClose = { key = null }) }
+                            else key(step.key) { StepPanel(s, step, vm, open.named, onPick = { at.picking = true }, onClose = { at.key = null }) }
                         }
                     }
                 }
@@ -279,14 +274,19 @@ fun RoutineScreen(onBack: () -> Unit, open: RoutineLinks, number: Int? = null, s
     }
 }
 
-/** A step's own page, or the routine with that step beside it where there is room. */
+/** A step's own page, or the routine with that step beside it where there is room. One that was closed or taken out there leaves the routine. */
 @Composable
 fun RoutineStepPage(step: RoutineStep, number: Int?, onBack: () -> Unit, open: RoutineLinks) {
+    val at = rememberOpenStep(number, step.key)
+    val own by routineViewModel().own.collectAsStateWithLifecycle()
     BoxWithConstraints(Modifier.fillMaxSize()) {
-        if (LocalWideLayout.current && maxWidth >= TWO_PANE_WIDTH) RoutineScreen(onBack, open, number, start = step)
-        else PageColumn(ReadableWidth) { RoutineStepScreen(step, onBack, beside = number, onOpen = open.named) }
+        if (LocalWideLayout.current && maxWidth >= TWO_PANE_WIDTH || at.step == null || !own.uses(at.number)) RoutineScreen(onBack, open, at)
+        else PageColumn(ReadableWidth) { RoutineStepScreen(at, onBack, beside = at.number, onOpen = open.named) }
     }
 }
+
+/** Whether the routine with this [number] is in use, which it counts as until the settings are read. */
+private fun Settings?.uses(number: Int?): Boolean = this == null || usedAs(number) != null
 
 /** A column that scrolls by itself, with the hint that it goes on. */
 @Composable
@@ -482,13 +482,16 @@ internal fun InUsePanel(content: @Composable RowScope.() -> Unit) {
 
 /** **Rename**, **Pause** for one of [several] in use, and **Paste a routine**, in the bar. */
 @Composable
-private fun RoutineMenu(s: Settings, vm: RoutineViewModel, onPaste: () -> Unit, several: Boolean) {
+private fun RoutineMenu(s: Settings, vm: RoutineViewModel, onPaste: () -> Unit, several: Boolean, onPause: () -> Unit) {
     val notes = LocalOpenNotes.current
     var naming by rememberSaveable { mutableStateOf(false) }
     MoreButton(
         listOfNotNull(
             MenuItem(stringResource(Res.string.routine_rename), "pencil") { naming = true },
-            if (several) MenuItem(stringResource(Res.string.routine_pause), "pause") { vm.pause(s.routine, notes) } else null,
+            if (several) MenuItem(stringResource(Res.string.routine_pause), "pause") {
+                onPause()
+                vm.pause(s.routine, notes)
+            } else null,
             MenuItem(stringResource(Res.string.routine_paste), "doc.on.clipboard", onPaste),
         ),
     )

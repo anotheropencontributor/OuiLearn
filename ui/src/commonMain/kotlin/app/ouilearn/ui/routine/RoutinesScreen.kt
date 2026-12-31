@@ -57,6 +57,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.routine.Course
 import app.ouilearn.core.routine.ReadyMade
@@ -87,6 +88,7 @@ import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.rememberFoldColumns
 import app.ouilearn.ui.components.shownAtFirst
+import app.ouilearn.ui.components.WholeWords
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.notes.OpenNotes
@@ -487,7 +489,7 @@ private fun FirstSteps(plan: Routine, titles: Map<RoutineStep, String>, most: In
         plan.items.take(shown).forEach { item ->
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
                 Icon(item.kind.stepIcon, contentDescription = null, tint = icons, modifier = Modifier.size(20.dp))
-                Text(shortName(item.step, titles), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                Text(shortName(item.step, titles), style = MaterialTheme.typography.bodyMedium, autoSize = WholeWords(min = 11.sp, max = MaterialTheme.typography.bodyMedium.fontSize), modifier = Modifier.weight(1f))
                 itemDays(item, plan.days, today?.today)?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = quiet) }
             }
         }

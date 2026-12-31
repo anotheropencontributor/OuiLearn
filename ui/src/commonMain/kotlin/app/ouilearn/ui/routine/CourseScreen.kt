@@ -144,21 +144,18 @@ data class CourseLinks(val week: (Int) -> Unit, val step: (Int, RoutineStep) -> 
 @Composable
 fun CourseScreen(id: String, onBack: () -> Unit, open: CourseLinks) {
     val naming = rememberNaming()
-    CoursePages(id, onBack, open, naming)
+    CoursePages(id, onBack, open, naming, rememberOpenStep(null, null))
     NamingDialog(id, naming)
 }
 
-/** The page of [CourseScreen]. A wide one opens with the week [start], or the one to use, and with [startStep]. */
+/** The page of [CourseScreen]. A wide one shows the week that is open [at] it, or else the one to use. */
 @Composable
-private fun CoursePages(id: String, onBack: () -> Unit, open: CourseLinks, naming: Naming, start: Int? = null, startStep: RoutineStep? = null) {
+private fun CoursePages(id: String, onBack: () -> Unit, open: CourseLinks, naming: Naming, at: OpenStep) {
     val vm = routineViewModel()
     val courses by vm.courses.collectAsStateWithLifecycle()
     val own by vm.own.collectAsStateWithLifecycle()
     val today by vm.today.collectAsStateWithLifecycle()
     val kept = courses?.firstOrNull { it.id == id }
-    var opened by rememberSaveable { mutableStateOf(start) }
-    var key by rememberSaveable { mutableStateOf(startStep?.key) }
-    var picking by rememberSaveable { mutableStateOf(false) }
     var adding by rememberSaveable { mutableStateOf(false) }
     var moving by remember { mutableStateOf(false) }
     BackWhenGone(courses != null && kept == null, onBack)
@@ -171,45 +168,40 @@ private fun CoursePages(id: String, onBack: () -> Unit, open: CourseLinks, namin
             return@BoxWithConstraints
         }
         val course = kept.course
-        val at = standing(kept, s, day)
+        val standing = standing(kept, s, day)
         if (!isWide()) {
-            PageColumn(ReadableWidth) { WeeksPage(kept, at, s, courses.orEmpty(), day, vm, onBack, open, naming, moving) { moving = it } }
+            PageColumn(ReadableWidth) { WeeksPage(kept, standing, s, courses.orEmpty(), day, vm, onBack, open, naming, moving) { moving = it } }
             return@BoxWithConstraints
         }
-        val week = opened?.let(course::week) ?: at.next ?: course.weeks.first()
+        val week = at.number?.let(course::week) ?: standing.next ?: course.weeks.first()
         val of = WeekOf(id, week.number)
         val weekVm = routineViewModel(of)
-        val beside = maxWidth >= THREE_PANE_WIDTH * readingScale()
-        val step = key?.let(RoutineStep::ofKey)?.takeIf { beside && week.items.any { item -> item.step == it } }
+        val beside = hasThreePanes()
+        val step = at.step?.takeIf { beside && week.items.any { item -> item.step == it } }
         if (adding) {
             val resumed = LocalLifecycleOwner.current.lifecycle.currentStateAsState().value.isAtLeast(Lifecycle.State.RESUMED)
             BackHandler(enabled = resumed) { adding = false }
             PageColumn(ReadableWidth) {
                 AddStepScreen(onBack = { adding = false }, onAdded = { added ->
                     adding = false
-                    if (beside) key = added.key else open.step(week.number, added)
+                    if (beside) at.key = added.key else open.step(week.number, added)
                 }, week = of)
             }
             return@BoxWithConstraints
         }
-        if (picking && step != null) {
-            PageColumn(ReadableWidth) {
-                ReplaceStepPage(step, weekVm, onBack = { picking = false }) {
-                    key = it.key
-                    picking = false
-                }
-            }
+        if (at.picking && step != null) {
+            PageColumn(ReadableWidth) { ReplaceStepPage(step, weekVm, onBack = { at.picking = false }, at::replace) }
             return@BoxWithConstraints
         }
-        ClosesSide(open = step != null) { key = null }
-        val changes = weekChanges(kept, vm, onMoved = { numbers -> opened = numbers[week.number] }, onAdded = {
-            opened = it
-            key = null
+        ClosesSide(open = step != null) { at.key = null }
+        val changes = weekChanges(kept, vm, onMoved = { numbers -> at.number = numbers[week.number] }, onAdded = {
+            at.number = it
+            at.key = null
         }, onRemoved = { number ->
             // The next one has its number now, and after the last there is only the one before.
             val left = course.weeks.map { it.number } - number
-            opened = if (week.number > number) left.lastOrNull { it < week.number } else if (week.number == number && left.none { it > number }) left.last() else week.number
-            if (week.number == number) key = null
+            at.number = if (week.number > number) left.lastOrNull { it < week.number } else if (week.number == number && left.none { it > number }) left.last() else week.number
+            if (week.number == number) at.key = null
         })
         EndsMoving(moving) { moving = false }
         PageColumn(WIDEST) {
@@ -222,9 +214,9 @@ private fun CoursePages(id: String, onBack: () -> Unit, open: CourseLinks, namin
                         ShareProgressIn(kept, null, s, vm, open.progress, Modifier)
                         WithEdit(course, moving, { moving = it }) { GroupHeading(courseText(course, today = null)) }
                         if (moving) MovingHint(course)
-                        WeeksToOpen(course, day, at.inUse, unfinishedIn(course, at.inUse, vm), scroll, s.haptics, changes.takeIf { moving }, shown = week.number) {
-                            opened = it
-                            key = null
+                        WeeksToOpen(course, day, standing.inUse, unfinishedIn(course, standing.inUse, vm), scroll, s.haptics, changes.takeIf { moving }, shown = week.number) {
+                            at.number = it
+                            at.key = null
                         }
                         AddWeek(course) { changes.add(course.weeks.last().number, false) }
                     }
@@ -235,7 +227,7 @@ private fun CoursePages(id: String, onBack: () -> Unit, open: CourseLinks, namin
                                 weekStart(week)?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
                             }
                         }
-                        WeekSteps(weekVm, dated = week.start != null, shown = step, onStep = { if (beside) key = it.key else open.step(week.number, it) }, onAdd = { adding = true })
+                        WeekSteps(weekVm, dated = week.start != null, shown = step, onStep = { if (beside) at.key = it.key else open.step(week.number, it) }, onAdd = { adding = true })
                         ShareProgressIn(kept, week.number, s, vm, open.progress, Modifier.padding(top = Spacing.s))
                         Column(Modifier.padding(top = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.m)) { UseWeek(kept, week, s, courses.orEmpty(), vm, Modifier) }
                         Quiet(stringResource(Res.string.routine_week_changes), Modifier.padding(top = Spacing.m))
@@ -243,7 +235,7 @@ private fun CoursePages(id: String, onBack: () -> Unit, open: CourseLinks, namin
                     if (step != null) {
                         val shown = weekVm.settings.collectAsStateWithLifecycle().value
                         Scrolling(Modifier.width(SIDE_WIDTH), start = Spacing.s) {
-                            if (shown != null) key(week.number, step.key) { StepPanel(shown, step, weekVm, open.named, onPick = { picking = true }, onClose = { key = null }) }
+                            if (shown != null) key(week.number, step.key) { StepPanel(shown, step, weekVm, open.named, onPick = { at.picking = true }, onClose = { at.key = null }) }
                         }
                     }
                 }
@@ -252,19 +244,27 @@ private fun CoursePages(id: String, onBack: () -> Unit, open: CourseLinks, namin
     }
 }
 
-/** One week of the routine kept under [id], which a wide page shows beside the others with [step] open. [onClose] leaves the routine, and [onBack] shows its weeks. */
+/** One week of the routine kept under [id], which a wide page shows beside the others. A [step] of it has a page of its own until there is room for a third column. [onClose] leaves the routine, and [onBack] shows its weeks. */
 @Composable
 fun CourseWeekScreen(id: String, number: Int, onBack: () -> Unit, onClose: () -> Unit, open: CourseLinks, step: RoutineStep? = null) {
     val naming = rememberNaming()
+    val at = rememberOpenStep(number, step?.key)
+    val shown = at.number ?: number
     BoxWithConstraints(Modifier.fillMaxSize()) {
-        if (isWide()) CoursePages(id, onClose, open, naming, number, step)
-        else PageColumn(ReadableWidth) { if (step == null) WeekPage(id, number, onBack, open, naming) else RoutineStepScreen(step, onBack, WeekOf(id, number), onOpen = open.named) }
+        when {
+            step != null && at.step != null && !hasThreePanes() -> PageColumn(ReadableWidth) { RoutineStepScreen(at, onBack, WeekOf(id, shown), onOpen = open.named) }
+            isWide() -> CoursePages(id, onClose, open, naming, at)
+            else -> PageColumn(ReadableWidth) { WeekPage(id, shown, onBack, open, naming) }
+        }
     }
     NamingDialog(id, naming)
 }
 
 @Composable
 private fun BoxWithConstraintsScope.isWide() = LocalWideLayout.current && maxWidth >= TWO_PANE_WIDTH * readingScale()
+
+@Composable
+private fun BoxWithConstraintsScope.hasThreePanes() = LocalWideLayout.current && maxWidth >= THREE_PANE_WIDTH * readingScale()
 
 /** Leaves a page of a routine that was deleted, or whose saving was undone. */
 @Composable

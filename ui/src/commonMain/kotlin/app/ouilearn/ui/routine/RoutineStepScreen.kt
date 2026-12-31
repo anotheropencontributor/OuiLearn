@@ -34,8 +34,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.Stable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -132,22 +134,36 @@ import kotlinx.datetime.DayOfWeek
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
-/** One step of the routine, or of a [week] that is kept: what it asks for, how much of it, and what counts. [onOpen] opens its lesson or text. */
+/**
+ * What is open on the pages of a routine: the [number] of the one shown, or of its week, the [key] of a step,
+ * and whether another is being chosen for that step. A page keeps it for all its layouts, or folding a phone
+ * would show the step that was open before.
+ */
+@Stable
+internal class OpenStep(number: Int?, key: String?, picking: Boolean = false) {
+    var number by mutableStateOf(number)
+    var key by mutableStateOf(key)
+    var picking by mutableStateOf(picking)
+    val step: RoutineStep? get() = key?.let(RoutineStep::ofKey)
+
+    fun replace(new: RoutineStep) {
+        key = new.key
+        picking = false
+    }
+}
+
 @Composable
-fun RoutineStepScreen(start: RoutineStep, onBack: () -> Unit, week: WeekOf? = null, beside: Int? = null, onOpen: (RoutineStep) -> Unit) {
+internal fun rememberOpenStep(number: Int?, key: String?): OpenStep =
+    rememberSaveable(saver = listSaver({ listOf(it.number, it.key, it.picking) }, { OpenStep(it[0] as Int?, it[1] as String?, it[2] as Boolean) })) { OpenStep(number, key) }
+
+/** The step that is open [at] the routine, or in a [week] that is kept: what it asks for, how much of it, and what counts. [onOpen] opens its lesson or text. */
+@Composable
+internal fun RoutineStepScreen(at: OpenStep, onBack: () -> Unit, week: WeekOf? = null, beside: Int? = null, onOpen: (RoutineStep) -> Unit) {
     val vm = routineViewModel(week, beside)
     // Choosing another tense or lesson makes it another step, on the same page.
-    var key by rememberSaveable { mutableStateOf(start.key) }
-    var picking by rememberSaveable { mutableStateOf(false) }
-    val step = RoutineStep.ofKey(key) ?: start
+    val step = at.step ?: return
     week?.let { BackWhenGone(vm, it, onBack) }
-    if (picking) {
-        ReplaceStepPage(step, vm, onBack = { picking = false }) {
-            key = it.key
-            picking = false
-        }
-        return
-    }
+    if (at.picking) return ReplaceStepPage(step, vm, onBack = { at.picking = false }, at::replace)
     val settings by vm.settings.collectAsStateWithLifecycle()
     val notes = LocalOpenNotes.current
     ComeInWith(ready = settings != null)
@@ -173,7 +189,7 @@ fun RoutineStepScreen(start: RoutineStep, onBack: () -> Unit, week: WeekOf? = nu
                 verticalArrangement = Arrangement.spacedBy(Spacing.xl),
             ) {
                 Quiet(stepPlace(s.routine.name, week))
-                StepParts(s, step, vm, inPanel = false, onOpen) { picking = true }
+                StepParts(s, step, vm, inPanel = false, onOpen) { at.picking = true }
             }
         }
     }

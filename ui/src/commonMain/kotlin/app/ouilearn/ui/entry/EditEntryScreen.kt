@@ -52,6 +52,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
@@ -392,10 +393,10 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
         val cueScroll = rememberScrollState()
         BoxWithConstraints(Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize().imePadding()) {
             val columns = LocalWideLayout.current && maxWidth >= TrainerColumnsWidth * readingScale()
-            // A window made narrow folds the second column away, but not what is written in it.
-            LaunchedEffect(columns) {
-                if (!columns && (exampleFr.isNotBlank() || exampleEn.isNotBlank() || notes.isNotBlank())) details = true
-            }
+            // A window made narrow folds the second column away, but not what is written in it, or the field with the cursor.
+            var atMore by remember { mutableStateOf(false) }
+            val written = exampleFr.isNotBlank() || exampleEn.isNotBlank() || notes.isNotBlank()
+            LaunchedEffect(columns, columns && (written || atMore)) { if (written || columns && atMore) details = true }
             val needed: @Composable ColumnScope.() -> Unit = {
                 DraftBar(keeper) { fill(saved) }
                 FrenchField(termField, Res.string.edit_french, frenchHint, Modifier.focusRequester(frenchFocus).focusProperties { next = englishFocus }, onNext = { englishFocus.requestFocus() }) {
@@ -495,25 +496,24 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
                                 if (columns) list()
                             }
                             Column(Modifier.semantics { isTraversalGroup = columns }, verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-                                if (columns) {
-                                    more()
-                                    return@Column
-                                }
                                 val filled = listOfNotNull(
                                     typeLabel(type),
                                     level.name,
                                     registerLabel(register).takeIf { register != Register.Neutral },
                                     regionLabel(usedIn).takeIf { usedIn != Region.All },
                                 )
+                                // The same place in both layouts, or the cursor would leave these fields when a phone is folded.
                                 FoldRow(
                                     Icons.Outlined.Tune,
                                     stringResource(Res.string.edit_more),
                                     open = details,
                                     onToggle = { details = !details },
+                                    Modifier.onFocusChanged { atMore = it.hasFocus },
                                     detail = filled.joinToString(" · ").takeIf { !details },
+                                    folds = !columns,
                                 ) { more() }
-                                list()
-                                if (atFoot && !footStays) foot()
+                                if (!columns) list()
+                                if (!columns && atFoot && !footStays) foot()
                             }
                         }
                     }

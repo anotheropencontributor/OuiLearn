@@ -13,7 +13,10 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - Opening another file for a list of words now replaces the name that the first file gave the list.
 - On a computer, Ctrl F, Ctrl comma, and F1 now work while a window is open over the page, as Ctrl K does. The list of shortcuts closes when one of them opens a page.
 - On some Linux desktops, the first answer to type after OuiLearn opens no longer needs a click to take the keys. The same goes for a backup's password once you had picked the file.
+- On a tablet or an open folding phone, a step of a routine in weeks now opens where the page has room for two columns but not three. Tapping it used to show only the week.
 - A phone that stands half open no longer closes the app when you turn it from a book to a stand while an exercise asks for a typed answer.
+- Opening or folding a phone, or turning a tablet, now keeps the cursor in the last fields of a new card and in an answer typed in **Which tense?**. It also keeps the month shown in the calendar on **Progress**, what you had opened under an answer, and the step or week of a routine that is open. A step you had just taken out could come back.
+- In **My routines** on an open folding phone, the name of a step is no longer broken in the middle of a word.
 
 ## 2.3.0 (versionCode 33)
 

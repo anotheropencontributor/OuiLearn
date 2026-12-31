@@ -37,10 +37,13 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.Stable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -86,25 +89,41 @@ import kotlinx.datetime.plus
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
+/** The month and day that the calendar shows. The page keeps them, since its calendar stands in another column at another width. */
+@Stable
+internal class CalendarPlace(month: Int = 0, day: LocalDate? = null) {
+    /** How many months from this one, which is 0. */
+    var month by mutableIntStateOf(month)
+        private set
+    var day by mutableStateOf(day)
+
+    fun turn(months: Int) {
+        month += months
+        day = null
+    }
+}
+
+@Composable
+internal fun rememberCalendarPlace(): CalendarPlace =
+    rememberSaveable(saver = listSaver({ listOf(it.month, it.day?.toString()) }, { CalendarPlace(it[0] as Int, (it[1] as String?)?.let(LocalDate::parse)) })) { CalendarPlace() }
+
 /** Monthly study calendar with circular day pills, month navigation, and tap-to-inspect counts. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun CalendarCard(days: List<Pair<LocalDate, Int>>, goalDays: Set<LocalDate>, modifier: Modifier = Modifier) {
+internal fun CalendarCard(days: List<Pair<LocalDate, Int>>, goalDays: Set<LocalDate>, place: CalendarPlace, modifier: Modifier = Modifier) {
     if (days.isEmpty()) return
     val countsByDate = remember(days) { days.toMap() }
     val today = days.last().first
     val firstMonth = remember(days) { monthOf(days.first().first) }
     val lastMonth = remember(days) { monthOf(today) }
-    var monthOffset by rememberSaveable { mutableStateOf(0) }
-    val currentMonth = remember(lastMonth, monthOffset) {
-        val candidate = lastMonth.plus(monthOffset, DateTimeUnit.MONTH)
+    val currentMonth = remember(lastMonth, place.month) {
+        val candidate = lastMonth.plus(place.month, DateTimeUnit.MONTH)
         when {
             candidate < firstMonth -> firstMonth
             candidate > lastMonth -> lastMonth
             else -> candidate
         }
     }
-    var selectedDate by remember(currentMonth) { mutableStateOf<LocalDate?>(null) }
 
     val detailFormatter = rememberDateFormatter(DateStyle.WeekdayDayMonth)
     val monthTitle = rememberDateFormatter(DateStyle.MonthYear)(currentMonth)
@@ -136,7 +155,7 @@ internal fun CalendarCard(days: List<Pair<LocalDate, Int>>, goalDays: Set<LocalD
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 IconButton(
-                    onClick = { monthOffset -= 1 },
+                    onClick = { place.turn(-1) },
                     enabled = canPrev,
                 ) {
                     Icon(
@@ -146,7 +165,7 @@ internal fun CalendarCard(days: List<Pair<LocalDate, Int>>, goalDays: Set<LocalD
                 }
                 Text(monthTitle, style = MaterialTheme.typography.titleSmall, autoSize = WholeWords(min = 9.sp, max = MaterialTheme.typography.titleSmall.fontSize), textAlign = TextAlign.Center, modifier = Modifier.weight(1f))
                 IconButton(
-                    onClick = { monthOffset += 1 },
+                    onClick = { place.turn(1) },
                     enabled = canNext,
                 ) {
                     Icon(
@@ -179,7 +198,7 @@ internal fun CalendarCard(days: List<Pair<LocalDate, Int>>, goalDays: Set<LocalD
                                 val count = countsByDate[date] ?: 0
                                 val isFuture = date > today
                                 val isToday = date == today
-                                val isSelected = date == selectedDate
+                                val isSelected = date == place.day
                                 val goalMet = date in goalDays
                                 val studied = count > 0
                                 val bg = when {
@@ -208,7 +227,7 @@ internal fun CalendarCard(days: List<Pair<LocalDate, Int>>, goalDays: Set<LocalD
                                         .clip(CircleShape)
                                         .then(
                                             if (!isFuture) Modifier.clickable(null, ripple(focusRingShape = CircleShape), role = Role.Button) {
-                                                selectedDate = if (selectedDate == date) null else date
+                                                place.day = if (place.day == date) null else date
                                             } else Modifier,
                                         )
                                         .semantics {
@@ -245,7 +264,7 @@ internal fun CalendarCard(days: List<Pair<LocalDate, Int>>, goalDays: Set<LocalD
                     }
                 }
             }
-            val detail = selectedDate?.let { date ->
+            val detail = place.day?.let { date ->
                 val count = countsByDate[date] ?: 0
                 "${detailFormatter(date)} · ${pluralStringResource(Res.plurals.stats_chart_summary, count, grouped(count))}"
             } ?: stringResource(pointerWording(Res.string.stats_tap_day_hint))
@@ -259,7 +278,7 @@ internal fun CalendarCard(days: List<Pair<LocalDate, Int>>, goalDays: Set<LocalD
                 Text(
                     detail,
                     style = MaterialTheme.typography.labelMedium,
-                    color = if (selectedDate != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = if (place.day != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(end = 12.dp),
                 )
                 Row(

@@ -34,7 +34,7 @@ If the app can't read the message, copy it again from the first line to the last
 
 If it says that steps are left out, your version doesn't have them yet. Update OuiLearn, then paste the message again, since the missing steps don't come by themselves. Small words, Which tense?, and texts about culture need version 2.3.0 or later. **About OuiLearn**, in Settings, shows which one you have.
 
-If your teacher sends a routine again with the same name, the new one takes the place of the old one. Choose **Keep both** if you want the old one as well.
+If your teacher sends a routine again with the same name, the new one takes the place of the old one, also if you had saved it for later. Choose **Keep both** if you want the old one as well.
 
 ### Two courses at once
 
@@ -57,8 +57,8 @@ Open Today. Do your flashcards first, then the steps of your routine. Some come 
 </p>
 
 - Rate the cards honestly. If you say you knew a word when you didn't, it stays away for longer.
-- A few minutes every day work better than an hour on Sunday.
-- If you miss some days, carry on from where you are. You don't have to catch up all at once.
+- Try to do a few minutes every day.
+- If you miss some days, carry on from where you are. When a lot of cards are waiting, the app offers to spread them over several days.
 - When you meet a word you don't know in a text, tap it and add it to your cards.
 - **Listen** reads a text aloud. Tap the speed there to make it slower or faster, or the speaker beside a paragraph to hear only that one.
 
@@ -70,11 +70,14 @@ Your teacher may also send you a text to read. In Learn, open **Reading**, choos
 
 If your teacher sends a list of words, open Browse, choose **Add a card**, then **Make cards from a list**, and paste it. You see the card each word gives before you add them. The list then stays in **My notes**, where **Practise these** goes through its words. You need version 2.1.0 or later.
 
-## Your progress is yours
+## Showing what you did
 
-Nothing you do in the app is sent to your teacher or anyone else. If you want to show how you are doing, **Share my progress** on the Progress page makes a picture of everything you do.
+Your teacher can't see what you do in the app. If they ask, or if you want to show someone else, you can make a picture of your week.
 
-For one course, open its routine and choose **Share my progress** over the list of weeks. The picture says how many of its lessons and texts you've done, and you can choose **Week** to show one week instead. You decide what is on it and who gets it. What you finished before the course began counts too, and if you work ahead, so do the later weeks.
+- If your routine has several weeks, open it and choose **Share my progress** above the list of weeks, then **Week**. The picture has the lessons and texts of that week that you've done. Without **Week**, it covers the whole routine.
+- If your teacher sends a new routine each week, choose **Share my progress** at the top of the Progress page. It opens on the last week that is over, and covers everything you do in the app. If it says there's nothing to share yet, finish a lesson or a text first.
+
+Then choose **Share** on a phone, or **Copy the picture** or **Save** on a computer. If you need text, copy it from **The same in words**. Your name isn't on the picture, so put it in your message. In a routine with several weeks, a week gets a picture once you've finished a lesson or a text in it.
 
 Your progress is saved only on your device. Before you change phones or uninstall the app, choose **Export backup** in Settings, under **Backups and data**.
 

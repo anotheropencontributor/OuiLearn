@@ -88,7 +88,7 @@ On an iPad, a two-finger pinch on a page changes **App text size**. A card over 
 
 ### Keyboards
 
-The keys are the desktop app's, from the same table (`AppShortcuts`, listed in [DESKTOP.md](DESKTOP.md#menus-and-keys)). The scene's `commands` put the search, the five pages, Settings, and the list of shortcuts in a **Go** menu, which is the iPad's menu bar and the list shown while ⌘ is held. Each page also matches the keys itself, for those the menu doesn't list. The arrow keys move the focus on the page in front. The navigation bar and the tabs are iOS's own, so the arrows don't reach them. A card with unsaved changes asks about them before a key for one of the five pages closes it (`Pages.cardFirst`).
+The keys are the desktop app's, from the same table (`AppShortcuts`, listed in [DESKTOP.md](DESKTOP.md#menus-and-keys)). The scene's `commands` put the search, the five pages, Settings, and the list of shortcuts in a **Go** menu, which is the iPad's menu bar and the list shown while ⌘ is held. Each page also matches the keys itself, for those the menu doesn't list. The arrow keys move the focus on the page in front. The navigation bar and the tabs are iOS's own, so the arrows don't reach them. A key for one of the five pages closes a card that is being written, and its draft stays (`Pages.cardFirst`).
 
 Space, Enter, and the numbers in a study session or an exercise reach a page through the view Compose listens on. That view must be the window's first responder, and it only takes that place while nothing else has it. `Keys` hands it to the page or sheet in front each time one comes or goes. So a session opened over Today hears its own keys, and an open sheet keeps them from the page behind it. Compose doesn't publish that view, so `Keys` finds it by its class name (`OverlayInputView`, to which the runtime adds a number). After a Compose update, the layout check's Space step is what shows that this still works.
 
@@ -122,7 +122,7 @@ The app declares `.ouilearn` as its own file type (`app.ouilearn.backup`), so a 
 
 A backup, an Anki file, or a saved picture is written to a temporary file first, and then iOS's export sheet asks where it goes (`IosDocumentFiles.handOver`). The app says it is saved only once a place was picked.
 
-iOS ends an app in the background when it needs the memory. The app keeps notes, sessions, and progress as they are made, but a card, a text, or a list of words still being written is lost then. Android keeps these through its saved state, which the native frame has nothing for.
+iOS ends an app in the background when it needs the memory. The app keeps notes, sessions, and progress as they are made, and what is written on a page and not saved yet stays as a [draft](FEATURES.md#drafts).
 
 The picture of progress goes to iOS's share menu (`Pictures.ios.kt`). **Save Image** there needs `NSPhotoLibraryAddUsageDescription` in `Info.plist`, which says why the app adds to Photos.
 

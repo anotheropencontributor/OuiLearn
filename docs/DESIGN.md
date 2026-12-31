@@ -43,7 +43,7 @@ When the reviews go past the daily maximum, new words pause by themselves. The p
 
 ### After a break
 
-Someone who comes back after two weeks finds a pile of reviews, and a pile is a reason to leave again. So Today says **Good to see you again** and offers as many cards as the daily goal, with **Study all** under it for those who want everything. The cards most likely to be remembered come first. They are the quickest to answer and gain the most from a review now, and the ones already forgotten lose little by waiting. The streak that ended isn't mentioned.
+Someone who comes back after two weeks finds a pile of reviews, and may leave again at the sight of it. So Today says **Good to see you again** and offers as many cards as the daily goal, with **Study all** under it for those who want everything. The cards most likely to be remembered come first. They are the quickest to answer and gain the most from a review now, and the ones already forgotten lose little by waiting. The streak that ended isn't mentioned.
 
 New words wait until the pile is down to the daily goal, since each one would add to it. That changes what some learners are used to, so anyone who had the app before is asked first, on the day it would matter.
 
@@ -141,7 +141,7 @@ A new learner sees less. For the first six study days, or until they have done t
 
 From the second day the learner's words so far come below. On the first day there are none, and a maximised window has expressions at the learner's level in their place, so the page doesn't end halfway down with nothing under it. They wait until the short text shows whole, since that is what the learner is meant to read. These tiles can be edited like any others from the first day, and a learner who changes them keeps them.
 
-Once the day's cards are done, the panel turns grey and lists words that keep slipping, with a button to practise them. **Learn 5 more** stays beside it, so the end of the day's cards is never a closed door. Eight new cards answered once are eight reviews, short of a goal of fifteen. So while cards in their first steps are all that is left and the goal isn't met, **Study them now** comes before new words.
+Once the day's cards are done, the panel turns grey and lists words that keep slipping, with a button to practise them. **Learn 5 more** stays beside it, for anyone who has time left. Eight new cards answered once are eight reviews, short of a goal of fifteen. So while cards in their first steps are all that is left and the goal isn't met, **Study them now** comes before new words.
 
 The page fits on a phone of regular size without scrolling. On a small phone or with large text it scrolls, and a fade at the bottom shows that there is more.
 
@@ -190,7 +190,7 @@ From B1 the word is typed. Picking *en* from two choices is right half the time,
 
 The order of pronouns has tiles instead of a gap, since the words are easy and their places aren't. In *donne-le-moi* each word is a tile of its own, and so is each hyphen, since where it goes is part of the rule. *Ne me le donne pas* has none, so its tiles offer one that stays behind. The first word has a small letter, or the sentence would start itself.
 
-The wrong tile often makes good French with another meaning: *Allez-y* for *Allez-vous-en*. The rule on the order says nothing about that, so a learner who used the tile also reads what it would mean. **Check** waits until there are enough tiles for the whole sentence, here and in lessons. Half a sentence would be marked wrong for what is missing, and the learner would never hear about the word they weren't sure of. A line under the buttons says how many tiles are still to come, since *Allez-y avant la nuit* looks whole and a grey button gives no reason.
+The wrong tile often makes good French with another meaning: *Allez-y* for *Allez-vous-en*. The rule on the order says nothing about that, so a learner who used the tile also reads what it would mean. **Check** works with any number of tiles, here and in lessons. A sentence can look whole with a tile missing (*Allez-y avant la nuit*), and a button that stays grey gives no reason.
 
 A tile can be dragged as well as tapped, since one word in the wrong place used to mean taking out all those after it. Tapping is still the quickest way to build a sentence. A finger drags a tile sideways at once. Up and down belong to the page where it scrolls, so there the tile is held for a moment first. A swipe never leaves a round, so dragging sideways takes nothing away from the page. Once the sentence is long enough, the line under the buttons says that tiles can be dragged, because that is when a learner looks at the order.
 

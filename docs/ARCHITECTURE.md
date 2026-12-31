@@ -127,7 +127,7 @@ Schemas are exported to `data/schemas/`. There is deliberately no destructive fa
 
 1. Bump `OuiDatabase.VERSION`.
 2. For additive changes (a new table, or a new column with a default), add `AutoMigration(from = old, to = new)`. For renames and data moves, add a `Migration` to `OuiDatabase.MIGRATIONS`.
-3. Build once and the new schema appears in `data/schemas/`. Commit it. CI fails if you forget.
+3. Build once and the new schema appears in `data/schemas/`. Commit it. CI fails without it.
 
 `MigrationTest` rebuilds every old schema from those files and fills it with a studied card, a review, a note, and a row of every other progress table. It then opens the database with the current code and checks that all of it is still there. It lives in the app and runs under Robolectric, because it builds the old schemas with Android's SQLite.
 

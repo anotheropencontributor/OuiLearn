@@ -349,7 +349,7 @@ Texts with a `culture` are short pieces about life in France and Québec, or abo
 - `Culture.jokes` gives the jokes of `jokes.json` that the learner can follow, starting with another one each day. The answer waits for **Show answer**, and the reason it is funny comes with it. A tongue twister can be listened to.
 - The tile on Today names the next piece, and opens the page. The learner adds it there, or on the page, with **Today** beside "Add to".
 - The page of a text about culture and the topic *Arts and culture* link to it (`LinkKind.Culture`).
-- **Routine**, next to it, adds a step for one text about culture a day. `AddToDay` draws both buttons, for any tile and kind of step, and stands in the card of the next text. Each is gone once the learner has what it adds.
+- **Routine**, next to it, adds a step for one text about culture a day. `AddToDay` draws both buttons, for any tile and kind of step, and stands under the text to read next (in a wide window, under that text and the joke). Each is gone once the learner has what it adds.
 
 #### A text's page
 
@@ -770,7 +770,7 @@ A day counts for the streak when the reviews of that study day reached the daily
 
 Code: `ui/stats`.
 
-The page leads with the words known. Everything that isn't about the next step is one tap down.
+The words known come first. What isn't about the next step is on pages of its own, a tap away.
 
 - The first panel (`KnownPanel`) has the words known, the change in seven days, and the words being learned, with a bar for each level the learner has begun. The paler part after the known words is `LevelProgress.learning` and `unsure`. The number and the levels open the word list on those words (`WordsRoute`). Three or more finished levels fold into one line, and the words marked **I know it** are counted apart. **What counts as known?** opens the rule in four lines. While the learner's own level is finished and there is one to move up to, a line says so with a button to it.
 - **Still slipping** has the words answered Again at least twice in the last 30 days (`ReviewDao.observeHardWords`), leaving out ignored words and those of a region the learner doesn't study. **Practise these** opens free practice with them (`StudyRoute.words`, `StudyRepository.practiceWords`), so no review is saved and the schedule stays as it is. They come shuffled, each in the direction forgotten most, and a word not started yet in the direction it would be met in.
@@ -786,7 +786,7 @@ The page leads with the words known. Everything that isn't about the next step i
 
 Code: `ui/share`, `data/SharedProgress.kt`, `ui/platform/Pictures.kt`.
 
-The button at the top of Progress makes a picture of what the learner did in a week, a month, a year, or so far. It is a souvenir and never an assessment: it has no level, score, streak, goal, time, or missed word on it, and no name. The app never suggests sharing, and keeps no record of it.
+The button at the top of Progress makes a picture of what the learner did in a week, a month, a year, or so far. The picture has no level, score, streak, goal, time, or missed word on it, and no name, since it isn't meant for judging anyone. The app never suggests sharing, and keeps no record of it.
 
 - `ShareRepository.history` reads what there is, and `ProgressHistory.periods` gives the times with something in them, which the arrows go through. The page opens on the last week that is over, or on this one if there is none before it. Lessons and texts done before 2.0.0 have no date, so they count only in **So far**.
 - `SharedWords` chooses up to five new words, nouns and verbs mixed. It leaves out expressions, words over 14 characters with their article, slang, crude words, words with a notice about their explicit meaning, and the learner's own cards. A tap on a word offers others from that time, up to 400 of the deck's (`SharedWords.POOL`) and all of the learner's own. The choice is random but stays the same for as long as the period's words do.

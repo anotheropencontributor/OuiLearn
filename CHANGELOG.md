@@ -39,6 +39,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - Fixed some inaccuracies in the cards, lessons, trainers, and reading texts, and some uneven wording in the app.
 - On Windows, a backup, an Anki file, or another file that you save under a name without an ending now gets the right one, such as `.ouilearn`.
 - On Windows, Ctrl and − makes the text smaller on a French keyboard too. It did nothing there, except on the number pad.
+- On Windows, a backup saved over an older one now leaves the older one as it was if the disk is full, also in some network folders and on drives that stand for a folder.
 - Text copied from several lines now comes on one line in a card's French, in the name of a list or a routine, and in the title of a text. Only the first line showed, and the others were saved with it.
 
 ## 2.3.0 (versionCode 33)

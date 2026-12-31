@@ -64,6 +64,9 @@ import androidx.compose.ui.window.WindowPosition
 import androidx.compose.ui.window.WindowState
 import androidx.compose.ui.window.isTraySupported
 import androidx.compose.ui.window.rememberWindowState
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.rememberLifecycleOwner
 import app.ouilearn.data.FileKeyValueStore
 import app.ouilearn.data.KeyValueStore
 import app.ouilearn.data.Settings
@@ -330,6 +333,11 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
                 manager.addKeyEventDispatcher(keys)
                 onDispose { manager.removeKeyEventDispatcher(keys) }
             }
+            DisposableEffect(window) {
+                val keys = KeysToPages(window)
+                keys.start()
+                onDispose { keys.stop() }
+            }
             // Back from the computer's settings, the app asks at once what may have changed there.
             DisposableEffect(window) {
                 val listener = object : WindowAdapter() {
@@ -386,14 +394,26 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
             CompositionLocalProvider(LocalWindowTitle provides setTitle, LocalOpenedBackup provides app.openedBackup) {
                 AtFullScale {
                     Box(Modifier.fillMaxSize().scrollZoom(::textSize)) {
-                        if (sized) Screens(app, pending, onLaunchHandled = { pending = null }, textSizeChanges = textSizeChanges, zooms = true, bar = bar) {
-                            if (asksToClose) CloseQuestion(onClose = ::exitApplication, onCancel = { asksToClose = false })
+                        if (sized) StoppedInTray(shown = visible) {
+                            Screens(app, pending, onLaunchHandled = { pending = null }, textSizeChanges = textSizeChanges, zooms = true, bar = bar) {
+                                if (asksToClose) CloseQuestion(onClose = ::exitApplication, onCancel = { asksToClose = false })
+                            }
                         }
                     }
                 }
             }
         }
     }
+}
+
+/**
+ * Stops the pages in [content] while the window isn't [shown], so none reads a card aloud from the tray.
+ * Compose does that for a minimised window, but not for a hidden one.
+ */
+@Composable
+internal fun StoppedInTray(shown: Boolean, content: @Composable () -> Unit) {
+    val owner = rememberLifecycleOwner(maxLifecycle = if (shown) Lifecycle.State.RESUMED else Lifecycle.State.CREATED)
+    CompositionLocalProvider(LocalLifecycleOwner provides owner, content = content)
 }
 
 /** Draws [content] as big as the desktop asks for, where Java alone draws it smaller ([LinuxScale]). */

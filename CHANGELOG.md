@@ -49,7 +49,6 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - A report or a suggestion takes up to 5,000 characters. A whole book pasted there could close the app.
 - Deleting a card of your own always comes with **Undo**, also if you go back at once.
 - When your device has no room left for a reset, the app now says so. It used to say that it couldn't write a file.
-- When more than three steps of your routines are left, the reminder names the first three and says how many more there are.
 - With very large text on a small phone, or in a low window, more pages scroll as a whole, so their text is no longer squeezed between the title and the buttons. Several titles and tiles no longer break a word in the middle, and a long title keeps a margin at the end.
 - A message at the bottom of a note or of a routine you share no longer covers the letters or the button, and has the same space on every side of its text.
 - On a computer, Ctrl + makes the text larger on a Swiss keyboard too, and Ctrl Z takes back the last rating while you type your answers.

@@ -79,6 +79,7 @@ class SettingsExportTest {
     private var noCopy: String? = null
 
     private var resets = 0
+    private var full = false
 
     /** How the voice does when it is tried. */
     private var voice = SpeechEnd.NoVoice
@@ -130,7 +131,7 @@ class SettingsExportTest {
                 if (file != "any") backups.readNotes(file, password)
                 3
             },
-            resetAll = { resets++ },
+            resetAll = { if (full) error("no room") else resets++ },
             handOver = { handOver() },
         ))
     }
@@ -195,6 +196,15 @@ class SettingsExportTest {
         vm.import("full", null)
         withTimeout(10_000) { while (vm.busy.value || vm.message.value == null) delay(20) }
         assertEquals(SettingsMessage.RestoreNotSaved, vm.message.value)
+    }
+
+    @Test
+    fun aResetWithoutRoomSaysThatItFailed() = runBlocking(Dispatchers.Main) {
+        full = true
+        vm.resetEverything()
+        withTimeout(10_000) { vm.message.first { it != null } }
+        assertEquals(SettingsMessage.ResetFailed, vm.message.value)
+        assertFalse(vm.resetDone.value)
     }
 
     /** The end of a restore can come in the moment the message before it leaves. */

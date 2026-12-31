@@ -1598,6 +1598,7 @@
     <string name="reset_backup_first">Export a backup first</string>
     <string name="reset_understand">I understand this can’t be undone</string>
     <string name="reset_confirm">Erase everything</string>
+    <string name="reset_failed">Couldn’t reset OuiLearn. Your device may be out of space.</string>
     <string name="settings_haptics_help">Light taps when you answer, grade a card, switch tabs, or reach your goal. Your device’s touch feedback must be on.</string>
     <string name="settings_sounds">Sound effects</string>
     <string name="settings_sounds_help">Soft sounds for right answers, finished lessons, and your daily goal. Silent when your device is on silent or vibrate.</string>

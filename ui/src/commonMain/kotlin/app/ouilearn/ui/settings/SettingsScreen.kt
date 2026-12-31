@@ -177,6 +177,7 @@ import app.ouilearn.ui.res.backup_incomplete
 import app.ouilearn.ui.res.listen_busy
 import app.ouilearn.ui.res.listen_no_voice
 import app.ouilearn.ui.res.listen_voice_failed
+import app.ouilearn.ui.res.reset_failed
 import app.ouilearn.ui.res.restore_copy_back
 import app.ouilearn.ui.res.restore_copy_back_notes_kept
 import app.ouilearn.ui.res.restore_not_saved
@@ -937,6 +938,7 @@ internal val SettingsMessage.text: StringResource
         SettingsMessage.BackupUnreadable -> Res.string.backup_unreadable
         SettingsMessage.BackupUnsupported -> Res.string.backup_unsupported
         SettingsMessage.RestoreNotSaved -> Res.string.restore_not_saved
+        SettingsMessage.ResetFailed -> Res.string.reset_failed
         SettingsMessage.AutoBackupFailed -> Res.string.auto_backup_failed
         SettingsMessage.AutoBackupKept -> Res.string.auto_backup_kept
         SettingsMessage.VoiceUnavailable -> Res.string.settings_tts_unavailable

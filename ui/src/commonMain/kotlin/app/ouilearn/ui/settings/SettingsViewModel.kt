@@ -77,6 +77,7 @@ enum class SettingsMessage {
 
     /** The device had no room for the restore, and nothing was changed. */
     RestoreNotSaved,
+    ResetFailed,
     AutoBackupFailed,
 
     /** There was no progress to save, and the folder's earlier backups were left as they are. */
@@ -227,7 +228,7 @@ class SettingsViewModel(
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {
-            _message.value = SettingsMessage.BackupFailed
+            _message.value = SettingsMessage.ResetFailed
         }
     }
 

@@ -1621,6 +1621,7 @@
     <string name="reset_backup_first">Exporter d’abord une sauvegarde</string>
     <string name="reset_understand">Je comprends que c’est irréversible</string>
     <string name="reset_confirm">Tout effacer</string>
+    <string name="reset_failed">Impossible de réinitialiser OuiLearn. Votre appareil manque peut-être d’espace.</string>
     <string name="settings_haptics_help">Légères vibrations quand vous répondez, évaluez une carte, changez d’onglet ou atteignez votre objectif. Le retour tactile de l’appareil doit être activé.</string>
     <string name="settings_sounds">Effets sonores</string>
     <string name="settings_sounds_help">Des sons doux pour les bonnes réponses, les leçons terminées et l’objectif du jour. Muets quand l’appareil est en mode silencieux ou vibreur.</string>

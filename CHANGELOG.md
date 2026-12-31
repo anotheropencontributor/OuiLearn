@@ -48,6 +48,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - If you confirm a restore or a reset while a backup is still being written, it now follows once the backup is done. It used to be dropped without a word.
 - A report or a suggestion takes up to 5,000 characters. A whole book pasted there could close the app.
 - Deleting a card of your own always comes with **Undo**, also if you go back at once.
+- When your device has no room left for a reset, the app now says so. It used to say that it couldn't write a file.
 - When more than three steps of your routines are left, the reminder names the first three and says how many more there are.
 - French words in the notes on cards now stand in quotation marks, so you can tap them. Some words of France and Québec that mean the same are linked in both directions.
 - Fixed some inaccuracies in the cards, lessons, trainers, and reading texts, and some uneven wording in the app.

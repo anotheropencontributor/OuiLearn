@@ -2891,6 +2891,7 @@
     <string name="routines_both">Vos deux routines</string>
     <string name="routines_all">Toutes vos routines</string>
     <string name="routines_some">%1$d de vos routines</string>
+    <string name="routines_count">%1$d routines</string>
     <string name="routines_and">%1$s et %2$s</string>
     <string name="routines_and_last">%1$s et %2$s</string>
     <string name="routines_week_off">%1$s\u00a0: semaine de pause</string>

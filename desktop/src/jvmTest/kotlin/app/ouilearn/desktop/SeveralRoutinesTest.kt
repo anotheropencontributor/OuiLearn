@@ -176,6 +176,39 @@ class SeveralRoutinesTest {
         }
     }
 
+    /** Putting one first gives it and the one before it each other's numbers. The page behind keeps to the one it had. */
+    @Test
+    fun thePageKeepsToTheRoutineThatIsPutFirst() = withApp { app ->
+        app.uses(club, *others)
+        fun first() = app.settings.routinesInUse.first().name
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            click("Club")
+            waitFor("Small words")
+            click("Change")
+            click("More for Club")
+            click("Put first")
+            waitFor { first() == "Club" }
+            click("Back")
+            waitFor("Small words")
+            // And when it is another that goes before it.
+            click("Change")
+            click("More for Verbs")
+            click("Put first")
+            waitFor { first() == "Verbs" }
+            click("Back")
+            waitFor("Small words")
+            click("More options")
+            click("Pause")
+            waitFor { app.settings.routinesInUse.none { it.name == "Club" } }
+            waitFor("Conjugation")
+            click("Undo")
+            waitFor("Small words")
+        }
+    }
+
     /** The routine page has a way back to fewer, and My routines says why there can't be a new one. */
     @Test
     fun oneIsPausedFromItsOwnPage() = withApp { app ->

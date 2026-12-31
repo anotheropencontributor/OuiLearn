@@ -20,6 +20,8 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - After you restore a backup, an **Undo** from before it no longer stays on the screen. It could put your former routines back.
 - French words in the notes on cards now stand in quotation marks, so you can tap them. Some words of France and Québec that mean the same are linked in both directions.
 - Fixed some inaccuracies in the cards, lessons, trainers, and reading texts, and some uneven wording in the app.
+- If you put a routine first in **My routines**, the routine page behind it still shows the one you were looking at. It used to go to another.
+- On **Today**, a step's line under **Start** is no longer cut short in French when several routines ask for the step, and the routine card has as much room at its bottom as at its top. In large text, a long name on the routine page no longer touches the edges of its button.
 
 ## 2.3.0 (versionCode 33)
 

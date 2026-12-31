@@ -43,6 +43,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.Measurable
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -108,6 +109,7 @@ import app.ouilearn.ui.res.routine_week_started
 import app.ouilearn.ui.res.routines_all
 import app.ouilearn.ui.res.routines_and
 import app.ouilearn.ui.res.routines_both
+import app.ouilearn.ui.res.routines_count
 import app.ouilearn.ui.res.routines_some
 import app.ouilearn.ui.res.routines_two
 import app.ouilearn.ui.res.routines_unnamed
@@ -516,7 +518,7 @@ private fun StepsPanel(name: String, state: RoutineState.StepsLeft, titles: Map<
                 )
             }
             // As much under the last mark as the panels beside this one keep under their last line.
-            if (week == null) Gap(if (says) Spacing.xs else 0.dp, Spacing.xs, Spacing.s) else Spacer(Modifier.height(if (says) inset - Spacing.xs else (inset - (rowHigh - 26.dp) / 2).coerceAtLeast(Spacing.xs)))
+            if (week == null) (if (says) Gap(Spacing.s, Spacing.s, Spacing.m) else Gap(0.dp, Spacing.xs, Spacing.s)) else Spacer(Modifier.height(if (says) inset - Spacing.xs else (inset - (rowHigh - 26.dp) / 2).coerceAtLeast(Spacing.xs)))
         }
     }
 }
@@ -595,19 +597,21 @@ private fun WhoseLine(parts: List<String>, whose: Whose, asking: List<Int>, unde
         0 -> emptyList()
         1 -> names
         2 -> listOf(stringResource(Res.string.routines_and, names[0], names[1]), many)
-        whose.inUse -> listOf(stringResource(Res.string.routines_all))
-        else -> listOf(stringResource(Res.string.routines_some, names.size))
+        whose.inUse -> listOf(stringResource(Res.string.routines_all), stringResource(Res.string.routines_count, names.size))
+        else -> listOf(stringResource(Res.string.routines_some, names.size), stringResource(Res.string.routines_count, names.size))
     }
     val lines = said.ifEmpty { listOf(null) }.map { (parts + listOfNotNull(it)).joinToString(" · ") }
     if (lines.first().isEmpty()) return
     // A screen reader says the names, also where they have no room.
     Layout(content = {
-        (lines + if (under && parts.isNotEmpty() && said.isNotEmpty()) listOf(parts.joinToString(" · "), said.last()) else emptyList())
+        (lines + if (under && parts.isNotEmpty() && said.isNotEmpty()) listOf(parts.joinToString(" · ")) + said else emptyList())
             .forEach { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis) }
     }, modifier = Modifier.noWidthOfItsOwn().clearAndSetSemantics { text = AnnotatedString(lines.first()) }) { measurables, constraints ->
+        fun List<Measurable>.fitting() = firstOrNull { it.maxIntrinsicWidth(constraints.maxHeight) <= constraints.maxWidth }
         val whole = measurables.take(lines.size)
-        val fits = whole.firstOrNull { it.maxIntrinsicWidth(constraints.maxHeight) <= constraints.maxWidth }
-        val shown = (if (fits != null) listOf(fits) else measurables.drop(lines.size).ifEmpty { listOf(whole.last()) })
+        val split = measurables.drop(lines.size)
+        val fits = whole.fitting()
+        val shown = (if (fits != null) listOf(fits) else if (split.isEmpty()) listOf(whole.last()) else listOf(split.first(), split.drop(1).let { it.fitting() ?: it.last() }))
             .map { it.measure(constraints.copy(minWidth = 0, minHeight = 0)) }
         layout(shown.maxOf { it.width }, shown.sumOf { it.height }) {
             var y = 0

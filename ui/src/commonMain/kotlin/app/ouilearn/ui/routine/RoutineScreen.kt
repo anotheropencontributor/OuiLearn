@@ -61,6 +61,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -219,7 +220,7 @@ fun RoutineScreen(onBack: () -> Unit, open: RoutineLinks, number: Int? = null) =
 private fun RoutineScreen(onBack: () -> Unit, open: RoutineLinks, at: OpenStep) {
     val own by routineViewModel().own.collectAsStateWithLifecycle()
     // One that was paused meanwhile leaves the page to the first.
-    val shown = at.number.takeIf { own.uses(it) }
+    val shown = at.numberIn(own)
     val vm = routineViewModel(beside = shown)
     val settings by vm.settings.collectAsStateWithLifecycle()
     val done by vm.done.collectAsStateWithLifecycle()
@@ -256,6 +257,7 @@ private fun RoutineScreen(onBack: () -> Unit, open: RoutineLinks, at: OpenStep) 
                     Scrolling(Modifier.weight(if (beside) sides.first else 1f).fillMaxHeight()) {
                         RoutineBody(s, vm, if (beside) open.copy(step = { opened, _ -> at.key = opened.key }) else open, panels = beside, shown = step, onChoose = {
                             at.number = it
+                            at.called = null
                             at.key = null
                         }) {
                             if (under && shares) SharePanel(s.routine, snackbar, Modifier.fillMaxWidth().padding(top = Spacing.l))
@@ -279,14 +281,37 @@ private fun RoutineScreen(onBack: () -> Unit, open: RoutineLinks, at: OpenStep) 
 fun RoutineStepPage(step: RoutineStep, number: Int?, onBack: () -> Unit, open: RoutineLinks) {
     val at = rememberOpenStep(number, step.key)
     val own by routineViewModel().own.collectAsStateWithLifecycle()
+    val shown = at.numberIn(own)
+    val paused = own?.let { now -> now.usedAs(at.number) == null && now.routinesInUse.none { it.name.orEmpty() == at.called } } == true
     BoxWithConstraints(Modifier.fillMaxSize()) {
-        if (LocalWideLayout.current && maxWidth >= TWO_PANE_WIDTH || at.step == null || !own.uses(at.number)) RoutineScreen(onBack, open, at)
-        else PageColumn(ReadableWidth) { RoutineStepScreen(at, onBack, beside = at.number, onOpen = open.named) }
+        if (LocalWideLayout.current && maxWidth >= TWO_PANE_WIDTH || at.step == null || paused) RoutineScreen(onBack, open, at)
+        else PageColumn(ReadableWidth) { RoutineStepScreen(at, onBack, beside = shown, onOpen = open.named) }
     }
 }
 
-/** Whether the routine with this [number] is in use, which it counts as until the settings are read. */
-private fun Settings?.uses(number: Int?): Boolean = this == null || usedAs(number) != null
+/**
+ * The number that the open routine has in [own] by now, or null for the first. Putting one first gives it and the
+ * one before it each other's numbers, so the page goes by the name too.
+ */
+@Composable
+private fun OpenStep.numberIn(own: Settings?): Int? {
+    val shown = if (own == null) number else own.numberNow(number, called)
+    SideEffect {
+        if (own == null) return@SideEffect
+        // A paused one keeps its place here, for when it is taken back.
+        if (shown != number && own.usedAs(number) != null) number = shown
+        if (called == null || (shown != null && shown == number)) called = own.usedAs(shown)?.name.orEmpty()
+    }
+    return shown
+}
+
+/** The number now of the routine that was [called] so and had the number [before], or null for the first. */
+private fun Settings.numberNow(before: Int?, called: String?): Int? {
+    val there = usedAs(before)
+    if (called == null || there?.name.orEmpty() == called) return before.takeIf { there != null }
+    val moved = routinesInUse.firstOrNull { it.name.orEmpty() == called }
+    return if (moved != null) moved.beside else before.takeIf { there != null }
+}
 
 /** A column that scrolls by itself, with the hint that it goes on. */
 @Composable
@@ -384,7 +409,9 @@ private fun RoutineChips(inUse: List<Routine>, shown: Int?, onChoose: (Int?) -> 
     val wide = LocalWideLayout.current
     val within = Modifier.padding(bottom = Spacing.m)
     val chip = @Composable { at: Int, modifier: Modifier, lines: Int ->
-        ChoiceChip(inUse[at].beside == shown, { onChoose(inUse[at].beside) }, { Text(names[at], maxLines = lines, overflow = TextOverflow.Ellipsis) }, modifier, tick = wide)
+        // Two lines would touch the edges of the chip.
+        val over = if (lines > 1) 4.dp else 0.dp
+        ChoiceChip(inUse[at].beside == shown, { onChoose(inUse[at].beside) }, { Text(names[at], Modifier.padding(vertical = over), maxLines = lines, overflow = TextOverflow.Ellipsis) }, modifier, tick = wide, over = over)
     }
     if (wide || largeText()) ChipRows(within) { names.indices.forEach { chip(it, Modifier, 2) } }
     else if (pointsWithMouse()) ChipRows(within) { names.indices.forEach { chip(it, Modifier.widthIn(max = CHIP_WIDEST), 1) } }

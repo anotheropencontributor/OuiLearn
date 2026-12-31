@@ -135,13 +135,14 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * What is open on the pages of a routine: the [number] of the one shown, or of its week, the [key] of a step,
- * and whether another is being chosen for that step. A page keeps it for all its layouts, or folding a phone
+ * What is open on the pages of a routine: the [number] of the one shown, or of its week, what the routine is
+ * [called], the [key] of a step, and whether another is being chosen for that step. A page keeps it for all its layouts, or folding a phone
  * would show the step that was open before.
  */
 @Stable
-internal class OpenStep(number: Int?, key: String?, picking: Boolean = false) {
+internal class OpenStep(number: Int?, key: String?, picking: Boolean = false, called: String? = null) {
     var number by mutableStateOf(number)
+    var called by mutableStateOf(called)
     var key by mutableStateOf(key)
     var picking by mutableStateOf(picking)
     val step: RoutineStep? get() = key?.let(RoutineStep::ofKey)
@@ -154,7 +155,7 @@ internal class OpenStep(number: Int?, key: String?, picking: Boolean = false) {
 
 @Composable
 internal fun rememberOpenStep(number: Int?, key: String?): OpenStep =
-    rememberSaveable(saver = listSaver({ listOf(it.number, it.key, it.picking) }, { OpenStep(it[0] as Int?, it[1] as String?, it[2] as Boolean) })) { OpenStep(number, key) }
+    rememberSaveable(saver = listSaver({ listOf(it.number, it.key, it.picking, it.called) }, { OpenStep(it[0] as Int?, it[1] as String?, it[2] as Boolean, it[3] as String?) })) { OpenStep(number, key) }
 
 /** The step that is open [at] the routine, or in a [week] that is kept: what it asks for, how much of it, and what counts. [onOpen] opens its lesson or text. */
 @Composable

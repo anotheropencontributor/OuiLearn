@@ -96,7 +96,8 @@ sealed interface Launch {
             return if ('\n' in kept || kept.length > MAX_LOOKUP) Keep(kept) else lookUp(kept)
         }
 
-        private fun received(text: CharSequence?): Launch? =
+        /** [text] as a message, when it has a routine or a text for Reading in it. */
+        fun received(text: CharSequence?): Received? =
             text?.toString()?.takeIf { RoutineCode.isIn(it) || OwnTextForm.isIn(it) }?.let(::Received)
 
         private fun isLink(line: String): Boolean =

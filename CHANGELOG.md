@@ -28,6 +28,9 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - A routine sent again under the same name now also takes the place of one you had saved for later, so a message each week no longer fills **My routines** with copies. **Keep both** and **Undo** are there as before.
 - A routine keeps its name when an email or a chat app changes the dashes or the quotation marks in it. It used to arrive as another routine.
 - A text of your teacher's is no longer left out of a routine when a program turned the spaces of the message into no-break ones, and no longer added a second time when only its quotation marks or spaces had changed.
+- A list of words can now be copied from the answer to an email, from several messages in WhatsApp, or from a table with | between its columns. The quote marks, the names, and the lines of the table are left out.
+- « gentil(le) » in a list of words gives the card of the adjective, and not « un gentil ».
+- If you paste a routine or a text for **Reading** where a list of words goes, it opens on its own page.
 - When more than three steps of your routines are left, the reminder names the first three and says how many more there are.
 - French words in the notes on cards now stand in quotation marks, so you can tap them. Some words of France and Québec that mean the same are linked in both directions.
 - Fixed some inaccuracies in the cards, lessons, trainers, and reading texts, and some uneven wording in the app.

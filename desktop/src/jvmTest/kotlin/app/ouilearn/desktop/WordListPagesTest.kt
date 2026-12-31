@@ -34,6 +34,10 @@ import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.test.withKeyDown
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.Gender
+import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.RoutineCode
+import app.ouilearn.core.routine.RoutineItem
+import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.data.LookedUp
 import app.ouilearn.data.LookedUpKind
 import app.ouilearn.data.WordPlace
@@ -235,6 +239,22 @@ class WordListPagesTest {
             waitFor("Nothing changes for")
             click("Back to the list")
             waitFor("Check the list")
+        }
+    }
+
+    /** A class gets routines, texts, and words in much the same messages, and each has a page of its own to paste it on. */
+    @Test
+    fun aRoutineOrATextPastedAsWordsOpensOnItsOwnPage() = withApp { app ->
+        val messages = mapOf(
+            RoutineCode.write(Routine(name = "Avant le voyage", items = listOf(RoutineItem(RoutineKind.LeOuLa, 10)))) to "Avant le voyage",
+            "OuiLearn-text:1:\ntitle | Chez nous\nfr | Il neige.\n:end" to "Add to Reading",
+        )
+        for (width in listOf(412, 1440)) for ((message, shown) in messages) runDesktopComposeUiTest(width = width, height = 1400) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            openList()
+            paste("Bonjour,\n$message")
+            waitFor(shown)
+            assertTrue(!shows("Cards from a list"))
         }
     }
 

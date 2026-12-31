@@ -884,7 +884,7 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
             }
         }
         // A list opens as the note that keeps it, which has its words to practise.
-        is WordListRoute -> WordListScreen(route.received, onClose = { nav.close() }, onDone = { nav.replace(NoteRoute(it)) })
+        is WordListRoute -> WordListScreen(route.received, onClose = { nav.close() }, onDone = { nav.replace(NoteRoute(it)) }, onMessage = { nav.replace(receivedRoute(it.message, openNotes)) })
         else -> Unit
     }
 }

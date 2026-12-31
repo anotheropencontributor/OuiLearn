@@ -13,6 +13,7 @@ package app.ouilearn.core.wordlist
 
 import app.ouilearn.core.text.PastedError
 import app.ouilearn.core.text.plainLine
+import app.ouilearn.core.text.unquoted
 import app.ouilearn.core.text.withLineEnds
 
 /** Why a line of a list gives no card. */
@@ -27,7 +28,7 @@ data class ListLine(val number: Int, val first: String, val second: String?, val
 
 /**
  * A list as the learner pasted or wrote it, one word or expression to a line, with its English after a
- * tab, an equals sign, an arrow, a semicolon, a colon, or a dash that has spaces around it.
+ * tab, an equals sign, an arrow, a semicolon, a colon, or a dash or a stroke that has spaces around it.
  */
 class WordList private constructor(
     val lines: List<ListLine>,
@@ -158,10 +159,16 @@ class WordList private constructor(
 
         private fun String.at(separator: String): Pair<Int, Int>? = indexOf(separator).takeIf { it >= 0 }?.let { it to separator.length }
 
-        /** [line] without the number or the bullet a list puts first. Word writes a tab after it. */
+        /**
+         * [line] without what stands before its words: the number or the bullet of a list, after which Word
+         * writes a tab, the marks of an answer to an email, and the sender of a message copied from a chat.
+         * The strokes of a Markdown table become the tabs of one from a spreadsheet.
+         */
         private fun unmarked(line: String): String {
-            val text = line.replace('\u00A0', ' ').replace('\u202F', ' ')
+            val plain = line.replace('\u00A0', ' ').replace('\u202F', ' ').replace("**", "")
+            val text = (if (plain.trimStart().startsWith('>')) unquoted(plain) else plain).replace(SENDER, "")
             val start = text.trimStart()
+            if (ROW.matches(start)) return start.trim().removeSurrounding("|").split('|').joinToString("\t") { it.trim() }
             return BULLET.find(start)?.let { start.drop(it.value.length) } ?: text
         }
 
@@ -171,13 +178,19 @@ class WordList private constructor(
             return if (line.length > 1 && line.first() == '"' && line.last() == '"') line.substring(1, line.length - 1).trim() else line
         }
 
+        /** « | une valise | suitcase | » */
+        private val ROW = Regex("""\|[^|]*\|.*\|\s*""")
+
+        /** « [10:05, 12/01/2027] Prof Martin: », which WhatsApp puts before each message when several are copied. */
+        private val SENDER = Regex("""^\s*[\u200E\u200F]?\[(?=[^\]]*\d:\d\d)[\d:/., \-apmAPM]{8,30}] [^:]{1,60}: ?""")
+
         private val KINDS = setOf("noun", "verb", "adjective", "adverb", "masculine", "feminine")
         private const val SHOWN = 300
         private const val LIKELY = 100
         private val STRONG = listOf("=>", "=", "→", "⇒", "->")
-        private val WEAK = listOf(";", " - ", " – ", " — ", ": ", " :")
+        private val WEAK = listOf(";", " - ", " – ", " — ", " | ", ": ", " :")
 
         /** The last four are Word's own, in the letters of its symbol fonts, and « o » is its second level. */
-        private val BULLET = Regex("^(?:(?:\\d{1,3}[.)]|[-–—•*·▪◦‣✓●○■□➢➤❖⁃☐\uF0B7\uF0A7\uF0D8\uF076])[ \\t]+|o\\t[ \\t]*)")
+        private val BULLET = Regex("^(?:(?:\\d{1,3}[.)]|[a-zA-Z]\\)|[-–—•*·▪◦‣✓●○■□➢➤❖⁃☐\uF0B7\uF0A7\uF0D8\uF076])[ \\t]+|o\\t[ \\t]*)")
     }
 }

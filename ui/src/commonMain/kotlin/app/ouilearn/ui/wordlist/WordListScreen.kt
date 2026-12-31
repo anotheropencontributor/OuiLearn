@@ -83,6 +83,7 @@ import app.ouilearn.core.wordlist.ListProblem
 import app.ouilearn.core.wordlist.WordList
 import app.ouilearn.data.WordPlace
 import app.ouilearn.ui.DraftBar
+import app.ouilearn.ui.Launch
 import app.ouilearn.ui.components.ChipRows
 import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.GroupHeading
@@ -175,10 +176,10 @@ import org.jetbrains.compose.resources.stringResource
  * The page that makes cards from a list of words, pasted or read from a file. Each line shows the card
  * it gives before any is added. On a wide page the list stands beside them, and on a narrow one they
  * come after it. With [received] it opens on a list shared from another app. [onDone] has the ID of the
- * note that keeps the list.
+ * note that keeps the list, and [onMessage] opens a routine or a text for Reading that was pasted here.
  */
 @Composable
-fun WordListScreen(received: Boolean, onClose: () -> Unit, onDone: (String) -> Unit) {
+fun WordListScreen(received: Boolean, onClose: () -> Unit, onDone: (String) -> Unit, onMessage: (Launch.Received) -> Unit) {
     val open = LocalOpenNotes.current
     val data = appContainer()
     var draft by rememberSaveable { mutableStateOf<String?>(null) }
@@ -226,7 +227,7 @@ fun WordListScreen(received: Boolean, onClose: () -> Unit, onDone: (String) -> U
                     share = LIST_SHARE,
                 ) {
                     DraftBar(vm.keeper) { vm.fillIn(emptyMap()) }
-                    Fields(vm, if (columns) WIDE_LINES else NARROW_LINES)
+                    Fields(vm, if (columns) WIDE_LINES else NARROW_LINES, onMessage)
                 }
             }
         }
@@ -234,7 +235,7 @@ fun WordListScreen(received: Boolean, onClose: () -> Unit, onDone: (String) -> U
 }
 
 @Composable
-private fun Fields(vm: WordListViewModel, lines: Int) {
+private fun Fields(vm: WordListViewModel, lines: Int, onMessage: (Launch.Received) -> Unit) {
     // With a keyboard, an empty list is there to be written or pasted straight away.
     val field = remember { FocusRequester() }
     val keyboard = hasHardwareKeyboard()
@@ -245,7 +246,11 @@ private fun Fields(vm: WordListViewModel, lines: Int) {
     }
     OutlinedTextField(
         value = vm.typed,
-        onValueChange = vm::write,
+        onValueChange = {
+            // A teacher's routine or text, pasted on the page for their words.
+            val message = if (vm.typed.isBlank()) Launch.received(it) else null
+            if (message != null) onMessage(message) else vm.write(it)
+        },
         label = { Text(stringResource(Res.string.list_field)) },
         textStyle = MaterialTheme.typography.bodyLarge.copy(fontFamily = LocalCardFont.current),
         isError = vm.tooManyLines || vm.tooLong,

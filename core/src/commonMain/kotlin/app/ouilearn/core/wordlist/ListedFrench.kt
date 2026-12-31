@@ -64,6 +64,8 @@ data class ListedFrench(val text: String, val gender: Gender?, val plural: Boole
             if (at <= 0 || (text[at] == '(' && !text.endsWith(')'))) return text
             val article = text.substring(at + 1).removeSuffix(")").trim()
             if (!isArticle(article)) return text
+            // « gentil(le) » and « nul(le) » are the feminine of an adjective.
+            if (text[at] == '(' && text[at - 1] == 'l' && article == "le") return text
             val word = text.take(at).trim()
             return if (article.last() == '\'' || article.last() == '’') article + word else "$article $word"
         }

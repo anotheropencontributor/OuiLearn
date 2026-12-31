@@ -60,6 +60,8 @@ def steps(versions, lexique=None, kaikki=None, words=()):
     yield "apply_feminines.py",
     # The synonym rules read the levels, the unlisted marks, and the feminines.
     yield "apply_frequency_fixes.py",
+    # The regions and the registers have to be final.
+    yield "apply_gender_pairs.py",
     # These two name meanings, so the meanings have to be final.
     yield "apply_explicit_meanings.py",
     yield "apply_accepted_answers.py",
@@ -73,6 +75,8 @@ def steps(versions, lexique=None, kaikki=None, words=()):
     yield "build_points.py", versions["points.json"]
     # The questions of Small words name a grammar point, and repeat no sentence of a lesson or a common mistake.
     yield "build_small_words.py",
+    # Those of Which tense? name grammar points too.
+    yield "build_which_tense.py",
     yield "build_sentences.py", versions["sentences.json"]
     if lexique:
         yield "build_homophones.py", lexique

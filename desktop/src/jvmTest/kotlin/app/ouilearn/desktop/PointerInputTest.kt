@@ -22,6 +22,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.longClick
@@ -29,12 +30,16 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performMouseInput
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.rightClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.deck.Level
@@ -76,6 +81,30 @@ class PointerInputTest {
         onNodeWithText("chat").performMouseInput { rightClick() }
         onNodeWithText("Copy the French").performClick()
         runOnIdle { assertEquals(true, copied) }
+    }
+
+    /** The words of a page come a moment after it opens, and a hint underlined in it stays underlined, in the middle of an expression too. */
+    @Test
+    fun aLineUnderAPartOfATextStaysOnceItsWordsAreThere() = runComposeUiTest {
+        var marks by mutableStateOf<WordMarks?>(null)
+        val text = buildAnnotatedString {
+            append("Le petit chat dort.")
+            addStyle(SpanStyle(textDecoration = TextDecoration.Underline), 9, 18)
+        }
+        setContent { MarkedText(text, marks, TextStyle.Default, onWord = {}) }
+        fun underlined(): String {
+            val laidOut = mutableListOf<TextLayoutResult>()
+            onNodeWithText(text.text).performSemanticsAction(SemanticsActions.GetTextLayoutResult) { val _ = it(laidOut) }
+            val drawn = laidOut.single().layoutInput.text
+            return drawn.text.filterIndexed { i, _ ->
+                // The last style that says anything about a line is the one that is drawn.
+                drawn.spanStyles.lastOrNull { i in it.start until it.end && it.item.textDecoration != null }?.item?.textDecoration == TextDecoration.Underline
+            }
+        }
+        assertEquals("chat dort", underlined())
+        marks = WordMarks(WordMarker(listOf("petit chat", "dort").map { MarkWord(it, it, "", Level.A1) }), null, Level.A1, emptySet(), underline = false)
+        waitForIdle()
+        assertEquals("chat dort", underlined())
     }
 
     /** The words of a page can be clicked a moment after it opens, and by then its text may already be being selected. */

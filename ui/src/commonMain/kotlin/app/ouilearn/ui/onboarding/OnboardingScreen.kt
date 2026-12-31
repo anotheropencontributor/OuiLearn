@@ -150,7 +150,7 @@ fun OnboardingScreen(onDone: () -> Unit) {
     }
     val waiting by container.waitingTexts.current.collectAsStateWithLifecycle()
     val progress by vm.progress.collectAsStateWithLifecycle()
-    val restore = rememberRestore(progress, onRestored = ::finish)
+    val restore = rememberRestore(progress, onRestored = { finish() })
     val enabled = !leaving && !saving && !restore.busy
 
     // A backup opened from outside the app is the one to start from. Once a word has been studied here
@@ -204,7 +204,7 @@ fun OnboardingScreen(onDone: () -> Unit) {
 
     val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val resumed = lifecycle.isAtLeast(Lifecycle.State.RESUMED)
-    BackHandler(enabled = resumed && canGoBack, onBack = ::goBack)
+    BackHandler(enabled = resumed && canGoBack, onBack = { goBack() })
     // Enter does what the main button does, unless a focused button or field takes it first.
     KeyHandler(enabled = resumed && enabled && page != Page.Word) { event ->
         val enter = event.isPlainPress() && (event.key == Key.Enter || event.key == Key.NumPadEnter)
@@ -228,11 +228,11 @@ fun OnboardingScreen(onDone: () -> Unit) {
             Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = Spacing.xs), verticalAlignment = Alignment.CenterVertically) {
                 if (page != Page.Welcome && page != Page.Pace) {
                     val label = stringResource(Res.string.action_back)
-                    Tip(label) { IconButton(onClick = ::goBack, enabled = canGoBack) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = label) } }
+                    Tip(label) { IconButton(onClick = { goBack() }, enabled = canGoBack) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = label) } }
                 }
                 Spacer(Modifier.weight(1f))
                 if (page != Page.Pace) {
-                    TextButton(onClick = ::skip, enabled = enabled, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.setup_skip)) }
+                    TextButton(onClick = { skip() }, enabled = enabled, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.setup_skip)) }
                 }
             }
             ChangingContent(
@@ -264,7 +264,7 @@ fun OnboardingScreen(onDone: () -> Unit) {
                             restore = restore,
                             shared = waiting.isNotEmpty(),
                             progress = progress == true,
-                            onContinue = ::next,
+                            onContinue = { next() },
                         )
                         Page.Level -> LevelPage(
                             level = level,
@@ -281,7 +281,7 @@ fun OnboardingScreen(onDone: () -> Unit) {
                                 vm.startCheck(checkSeed, region)
                                 page = Page.Check
                             },
-                            onContinue = ::next,
+                            onContinue = { next() },
                         )
                         Page.Check -> CheckPage(
                             words = check.getOrNull(shownCheck).orEmpty(),
@@ -290,7 +290,7 @@ fun OnboardingScreen(onDone: () -> Unit) {
                             known = known,
                             enabled = enabled && check.isNotEmpty(),
                             onKnown = { known = it },
-                            onContinue = ::next,
+                            onContinue = { next() },
                         )
                         Page.Word -> WordPage(word, saving = !enabled, keys = resumed && page == Page.Word, onSpeak = vm::speak) { rating, shownAt ->
                             vm.answer(rating, shownAt) { term, interval ->
@@ -313,7 +313,7 @@ fun OnboardingScreen(onDone: () -> Unit) {
                                 refused = false
                                 if (on && permission.needsAsking()) permission.ask() else setReminder(on)
                             },
-                            onContinue = ::finish,
+                            onContinue = { finish() },
                         )
                     }
                 }

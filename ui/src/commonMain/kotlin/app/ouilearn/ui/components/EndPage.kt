@@ -94,7 +94,9 @@ import app.ouilearn.ui.res.mistakes_you_answered
 import app.ouilearn.ui.res.next_for_you
 import app.ouilearn.ui.res.phrase_another_round
 import app.ouilearn.ui.res.phrase_practise_missed
+import app.ouilearn.ui.res.phrase_results_all_right
 import app.ouilearn.ui.res.review_show_more
+import app.ouilearn.ui.res.round_first_try
 import app.ouilearn.ui.res.round_score
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
@@ -229,6 +231,22 @@ fun EndChoices(onMissed: (() -> Unit)?, onward: Pair<String, () -> Unit>?, onDon
 fun EndScore(right: Int, asked: Int, line: String?, earned: (@Composable () -> Unit)? = null) {
     EndTitle(stringResource(Res.string.round_score, right, asked), line, earned)
 }
+
+/**
+ * The end of a trainer's round: how many were [right] out of [asked], what was missed in [content] unless it was
+ * [allRight], and what to do next.
+ */
+@Composable
+fun EndRound(right: Int, asked: Int, allRight: Boolean, onMissed: () -> Unit, onAgain: () -> Unit, onDone: () -> Unit, content: @Composable ColumnScope.() -> Unit) =
+    EndPage(foot = { EndChoices(onMissed.takeIf { !allRight }, onAgain, onDone) }) {
+        RoundScore(right, asked, allRight)
+        content()
+    }
+
+/** The [EndScore] of a round, with a line on whether it was [allRight]. */
+@Composable
+fun RoundScore(right: Int, asked: Int, allRight: Boolean) =
+    EndScore(right, asked, stringResource(if (allRight) Res.string.phrase_results_all_right else Res.string.round_first_try))
 
 /** The same for an end without a score. */
 @Composable

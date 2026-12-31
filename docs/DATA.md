@@ -37,9 +37,9 @@ The tests that enforce this are listed at the end of the page.
 | When a note was deleted | `deleted_notes` table | No | Yes, from 2.0.0 |
 | The learner's own cards | `entries` table, with `custom` set | `customEntries` | Yes |
 | Settings | DataStore `settings` | `settings` | Yes |
-| Lesson scores, when each lesson was first finished (`doneAt`, from 2.0.0), and lessons marked done or not done by hand, with the time of the mark (`markedAt`, from 2.0.0) | `lesson_records`, `lesson_marks` tables | `lessons`, `lessonMarks` (from 1.0.0-rc.12), `lessonMarkDates` (from 2.0.0) | Yes |
+| Lesson scores, the most points each lesson has given (`points`, from 2.3.0), when each lesson was first finished (`doneAt`, from 2.0.0), and lessons marked done or not done by hand, with the time of the mark (`markedAt`, from 2.0.0) | `lesson_records`, `lesson_marks` tables | `lessons`, `lessonMarks` (from 1.0.0-rc.12), `lessonMarkDates` (from 2.0.0) | Yes |
 | Nouns missed in Le or la | `gender_missed` table | `genderMissed` | Yes, from 0.4.0 |
-| Practice counts behind the points and stars: passages read; right answers in Le or la, Conjugation, the three phrase trainers (from 1.0.0-rc.17), and Small words (from 2.3.0); and finished rounds of Common mistakes and Situations. Also when each passage was read (`doneAt`, from 2.0.0) | `activity_counts`, `readings_done` tables | `activity` | Yes, from 1.0.0-rc.11 |
+| Practice counts behind the points and stars: passages read; right answers in Le or la, Conjugation, the three phrase trainers (from 1.0.0-rc.17), and Small words and Which tense? (from 2.3.0); and finished rounds of Common mistakes and Situations. Also when each passage was read (`doneAt`, from 2.0.0) | `activity_counts`, `readings_done` tables | `activity` | Yes, from 1.0.0-rc.11 |
 | Today's counts for the routine, and the study days on which the whole routine was done | `activity_counts`, `readings_today`, `routine_days` tables | `activity.routineDays` (the days only) | Yes, from 1.0.0-rc.12 |
 | The study days on which the daily goal was met, for the streak, and the last day they are complete for (`goal_checked`) | `goal_days`, `activity_counts` tables | `activity.goalDays`, `activity.goalDaysThrough` (from 1.0.1) | Yes, from 1.0.1 |
 | The study days on which the routine asked for nothing, from 2.1.0 also those of a week off, and the last day they are complete for (`rest_checked`) | `rest_days`, `activity_counts` tables | `activity.restDays`, `activity.restDaysThrough` (from 2.0.0) | Yes, from 2.0.0 |
@@ -48,14 +48,17 @@ The tests that enforce this are listed at the end of the page.
 | Whether the cards for small words that came in 2.3.0 have been marked known for a learner past A1 (`small_words_known`) | `activity_counts` table | `activity.smallWordsKnown` (from 2.3.0) | Yes, from 2.3.0 |
 | How many cards of two phrases have had their progress copied to the second phrase's card (`pairs_split`) | `activity_counts` table | `activity.pairsSplit` (from 2.1.1) | Yes, from 2.1.1 |
 | When the last restore began (`restored`, from 2.1.0), which tells the next start whether a restore that was cut short had replaced the cards | `activity_counts` table | No | No |
-| Conjugation practice choices: exercise, direction, answer style, tenses, whether the tenses were picked by hand or follow the level (`tenses_picked`), more of the common verbs (`common_verbs`, unset until the learner chooses), the questions in a round (`length`, from 2.0.0: 10, 20, or 0 for no end), whether forms are chosen before they are typed (`choosing`, from 2.1.0: `on`, `off`, or `beginner` for a new learner who hasn't chosen, unset until the first round), and the right answers in each tense, up to 20 (`right_by_tense`, from 2.1.0) | `conjugation_practice.xml` (SharedPreferences) | No | Yes, from 1.0.0-rc.11 |
-| Phrase trainer choices, one set per trainer with keys starting `Expressions_`, `Constructions_`, or `LinkingWords_`: questions (`_exercises`), typed gaps (`_type_gaps`), levels (`_levels`), whether the levels were picked by hand (`_levels_picked`), round size (`_round`), and whether the questions and the typed gaps were picked by hand (`_exercises_picked`, `_type_gaps_picked`, from 1.0.0-rc.18; without them, saved questions that differ from the old defaults, or typed gaps turned on, count as picked) | `phrase_practice.xml` (SharedPreferences) | No | Yes, from 1.0.0-rc.17 |
-| What Le or la practises (`practice`: `Infinite`, `Round`, or `Endings`) | `gender_practice.xml` (SharedPreferences) | No | Yes, from 2.0.0 |
-| What Small words practises: the groups (`groups`, by `WordGroup.id`), typing (`typing`: `on` or `off`), and the length (`length`: `Round` or `Endless`). Groups and typing are absent until the learner chooses them | `small_words_practice.xml` (SharedPreferences) | No | Yes, from 2.3.0 |
+| Conjugation practice choices: exercise, direction, answer style, tenses, whether the tenses were picked by hand or follow the level (`tenses_picked`), more of the common verbs (`common_verbs`, unset until the learner chooses), the questions in a round (`length`, from 2.0.0: 10, 20, or 0 for no end), whether forms are chosen before they are typed (`choosing`, from 2.1.0: `on`, `off`, or `beginner` for a new learner who hasn't chosen, unset until the first round), and the right answers in each tense, up to 20 (`right_by_tense`, from 2.1.0) | `conjugation_practice.xml` (SharedPreferences) | `trainers` (from 2.3.0) | Yes, from 1.0.0-rc.11 |
+| Phrase trainer choices, one set per trainer with keys starting `Expressions_`, `Constructions_`, or `LinkingWords_`: questions (`_exercises`), typed gaps (`_type_gaps`), levels (`_levels`), whether the levels were picked by hand (`_levels_picked`), round size (`_round`), and whether the questions and the typed gaps were picked by hand (`_exercises_picked`, `_type_gaps_picked`, from 1.0.0-rc.18; without them, saved questions that differ from the old defaults, or typed gaps turned on, count as picked) | `phrase_practice.xml` (SharedPreferences) | `trainers` (from 2.3.0) | Yes, from 1.0.0-rc.17 |
+| What Le or la practises (`practice`: `Infinite`, `Round`, or `Endings`) | `gender_practice.xml` (SharedPreferences) | `trainers` (from 2.3.0) | Yes, from 2.0.0 |
+| What Small words practises: the groups (`groups`, by `WordGroup.id`), typing (`typing`: `on` or `off`), and the length (`length`: `Round` or `Endless`). Groups and typing are absent until the learner chooses them | `small_words_practice.xml` (SharedPreferences) | `trainers` (from 2.3.0) | Yes, from 2.3.0 |
+| What Which tense? practises: the groups (`groups`, by `TenseGroup.id`), how to answer (`answering`: `choose`, `choose_then_type`, or `type`), and the length (`length`: `Round` or `Endless`). Groups and answering are absent until the learner chooses them. Also whether each of the last 20 answers in a group was right (`answers`, such as `si=1101`), which decides what is asked more often and when typing starts | `which_tense_practice.xml` (SharedPreferences) | `trainers` (from 2.3.0) | Yes, from 2.3.0 |
 | Sorting history, for Undo | `triage.xml` (SharedPreferences) | No | No |
 | Where the learner stopped in each text they started, only the long reads before 2.0.0 (`positions`: « id page:paragraph », both from 0); a text read to its end is dropped, and positions follow renamed text IDs from `ids.json`. From 2.0.0, also the day each was last left (`days`: « id epoch-day »), which earlier versions ignore | `reading_positions.xml` (SharedPreferences) | No | No, from 1.0.0-rc.18 |
 | What was shared from other apps before setup was done (`texts`, from 2.0.0: a JSON list of up to five, each with its `kind`, `Message`, `Note`, or `LookUp`, and its `text`); each is dropped once it opens | `waiting_texts.xml` (SharedPreferences) | No | No |
 | What the app has said once on this device, from 2.1.0: that the backup folder has to be chosen again (`backup_folder`, the folder) and that reminders aren't allowed (`reminders`); a restore starts it afresh | `told.xml` (SharedPreferences) | No | No |
+| The questions asked at B1 and B2 in Small words and the mix of common mistakes, and the stories of Which tense? at every level, from 2.3.0 (`SmallWords`, `WhichTense`, and `Mistakes`: the key of each question, or the ID of each story, on its own line, up to 2,000, the latest last). They decide which question comes next, and say nothing about what the learner knows; a restore starts them afresh | `asked_questions.xml` (SharedPreferences) | No | No |
+| For the monthly reminder to look for an update, from 2.3.0, in a copy that no store updates: the version (`version`), the day it was first opened here (`since`), and the day the reminder last showed (`said`), both as `2027-01-15`. An update starts them afresh, a restore leaves them, and a reset removes them. Whether the reminder is on is the setting `update_reminder`, which isn't in the app's own backups either | `update_reminder.xml` (SharedPreferences) | No | No |
 | The date and time of the last reminder it dealt with (`last`, from 2.1.0) | `reminders.xml` (SharedPreferences) | No | No |
 | Whether Android has asked to allow notifications (`asked`, from 2.1.0) | `notifications.xml` (SharedPreferences) | No | No |
 | The words looked up lately, the last one first (`words`, from 2.1.0: a JSON list, each with its `kind`, `Card`, `Grammar`, or `Glossary`, its `word`, a card's id or the term, a glossary word's `gloss`, and `at`, when it was opened, in milliseconds). How long they stay is the setting `look_ups_kept` (`None`, `Week`, or `UntilCleared`) | `looked_up.xml` (SharedPreferences) | No | No |
@@ -71,7 +74,7 @@ Up to 1.0.0-rc.11, the lesson scores, missed genders, and practice counts were k
 
 2.0.0 (database version 7) adds `rest_days` and the five tables for notes, all empty, `doneAt` in `lesson_records` and `readings_done`, and `markedAt` in `lesson_marks`. These dates stay empty for what was finished or marked before, since nothing says when that was.
 
-2.3.0 (database version 8) adds `place` to `entries`, a card's place in the recommended order of new cards. It is empty until the decks of the update are installed, and stays empty for the learner's own cards.
+2.3.0 (database version 8) adds `place` to `entries`, a card's place in the recommended order of new cards. It is empty until the decks of the update are installed, and stays empty for the learner's own cards. Database version 9, also in 2.3.0, adds `points` to `lesson_records`. It is empty until a better round gives fewer points than an earlier one did, and the best round gives the points until then.
 
 ### What stays out of backup files
 
@@ -191,7 +194,7 @@ A beta adds `-beta` to the folder's name, also when `ouilearn.data` points it el
 | --- | --- |
 | The database, with the same tables and migrations as on Android | `ouilearn.db` |
 | Settings | `settings.preferences_pb`, the same DataStore file as on Android |
-| Sorting history, the lesson opened last with what was picked on Today instead and how many words of each text a beginner knows (from 2.1.0), the choices in Conjugation, Le or la, Small words (from 2.3.0), and the phrase trainers, places in texts, what was shared before setup, what has been said once, the words looked up, and the drafts (from 2.1.0) | `triage.json`, `last_activity.json`, `conjugation_practice.json`, `gender_practice.json`, `small_words_practice.json`, `phrase_practice.json`, `reading_positions.json`, `waiting_texts.json`, `told.json`, `looked_up.json`, `form_drafts.json`, with the same keys as the Android preferences files |
+| Sorting history, the lesson opened last with what was picked on Today instead and how many words of each text a beginner knows (from 2.1.0), the choices in Conjugation, Le or la, Small words and Which tense? (from 2.3.0), and the phrase trainers, places in texts, what was shared before setup, what has been said once, the questions asked (from 2.3.0), how long this version has been here (from 2.3.0), the words looked up, and the drafts (from 2.1.0) | `triage.json`, `last_activity.json`, `conjugation_practice.json`, `gender_practice.json`, `small_words_practice.json`, `which_tense_practice.json`, `phrase_practice.json`, `reading_positions.json`, `waiting_texts.json`, `told.json`, `asked_questions.json`, `update_reminder.json`, `looked_up.json`, `form_drafts.json`, with the same keys as the Android preferences files |
 | Interface language (`tag`, empty for the system's), English spelling (`english`) and whether it has been set up (`set_up`) | `app_language.json` |
 | Window size and place (`window_x`, `window_y`, `window_width`, `window_height`, `window_maximized`), the tray icon (`tray`, on when unset), whether closing the window keeps the app in the tray (`close_to_tray`) and whether the tray notice has been shown (`told_about_tray`) | `desktop.json` |
 | Microsoft Store copy only: whether the one-time offer of daily backups was answered (`answered`); a reset removes it | `backup_offer.json` |
@@ -369,7 +372,9 @@ from Thu | text | note-1b2c3d | Une fin de semaine à Québec
 
 These are the lines of a message without its first and last ones and without the `course` line. A text of the learner's own goes by its ID here, and by its title in a message, where the word is `my text`. A step with a name the app no longer has stays in the note. A later version starts any other line with `+`, a word, and a stroke. This version keeps those lines at the end and leaves them out of messages.
 
-The week in use is in the `routine` setting like any routine, with `course` (the ID of the note) and `week` (its number). Deleting the course leaves that routine as it is. Earlier versions skip both. 2.0.0-beta.1 shows the note in My notes, in the lines above, and 1.2.0 refuses a backup with one.
+A message with every week of the routine has a line under its `:end`, from 2.3.0: `+ weeks | 12`, with how many there are. When the number is right, the message replaces the whole routine, and otherwise only the weeks it has. Earlier versions skip the line, and so keep weeks that were removed. `+ dates | class` under the end says that the dates are those of a class, also from 2.3.0. A saved routine has that line after its weeks, where earlier versions keep it and leave it out of what they share.
+
+A week in use is in the `routine` setting, or in `saved_routines` when it is used beside another, like any routine, with `course` (the ID of the note) and `week` (its number). Deleting the course leaves that routine as it is. Earlier versions skip both. 2.0.0-beta.1 shows the note in My notes, in the lines above, and 1.2.0 refuses a backup with one.
 
 ### The learner's own texts
 
@@ -395,7 +400,9 @@ The ID of the note (`note-…`) is also what marks the text as read, keeps the p
 
 ### Restoring, and taking only the notes
 
-The settings are in another file than the cards, so a restore puts the backup's settings beside the learner's first (`restoring`), then replaces the cards in one transaction that also stores the time the restore began (`restored`), and then takes the settings. Until those are in, the routine and the daily goal are still the ones from before the restore, so `RoutineTracker` records nothing for the backup's days.
+The settings are in another file than the cards, so a restore puts the backup's settings beside the learner's first (`restoring`), then replaces the cards in one transaction that also stores the time the restore began (`restored`), and then takes the settings. Until those are in, the routine and the daily goal are still the ones from before the restore, so `RoutineTracker` records nothing for the backup's days. The choices in the trainers wait in the same way, and are taken just before the settings.
+
+With **Sentences as cards** on, a restore adds the sentences of the lessons that were passed. From 2.3.0 a backup names those the learner took out with **Exclude it again** (`sentencesOut`), and they stay out. They wait under `restored_sentences_out` until the restore is over, also when it was cut short.
 
 If the app is closed in between, the next start compares the two times before any page reads the settings (`SettingsRepository.finishRestore`). When they are the same, the cards are in and the settings are taken. Otherwise the cards never changed, and the settings stay too. If there is no room for the settings then, the app tries again until there is, and what the learner changes meanwhile is saved after them. A device with no room for the restore keeps everything as it was, and the message says so (`RestoreNotSavedException`).
 
@@ -429,21 +436,21 @@ The database and settings store the Kotlin names of these enums, and backups sto
 | Flag (`cards.flag`, backups) | `None`, `Shaky`, `Mastered`, `Ignored` |
 | Direction | `Recognition`, `Production`, and `Listening` in the database; `fr_en`, `en_fr`, and `audio_fr` in backups |
 | Kind of free note (`free_notes.kind`, backups) | The names of `NoteKind`: `Written`, `Kept`, `Pasted`, and, from 2.0.0-beta.2, `Text` and `Course` |
-| What a free note is linked to (`note_links.kind`, backups) | The names of `NoteLinkKind`: `Lesson`, `Reading`, `Situation`, `Mistake`, `Entry`, and `Tense`. The target of a `Tense` is a name of `VerbTense` |
+| What a free note is linked to (`note_links.kind`, backups) | The names of `NoteLinkKind`: `Lesson`, `Reading`, `Situation`, `Mistake`, `Entry`, `Tense`, and, from 2.3.0, `Ending`. The target of a `Tense` is a name of `VerbTense` or, from 2.3.0, a `TenseGroup.id` or `compare`. The target of an `Ending` is the ending in `gender.json`, such as `ille`. An earlier version keeps a note linked to one of the new ones, without its page |
 | Rating (`reviews.rating`, backups) | 1 Again, 2 Hard, 3 Good, 4 Easy |
 | Level, type, region, and gender (`entries` columns, settings) | The Kotlin names, such as `B2`, `Word`, `Quebec`, `Feminine` |
 | The same in deck files and the learner's own cards in backups | The deck format's names, such as `word`, `qc`, `f`, `familier` |
 | Setting choices | The names of the enums in `Settings.kt`, such as `FrenchToEnglish` |
 | Finished levels (the `finished_levels` setting, backups) | From 2.3.0, the names of levels, such as `A2` |
-| Tiles on Today (the `today_tiles` setting, backups) | From 2.0.0, the names of `TodayTile`, such as `LinkingWords`, in the learner's order. `Culture` and `SmallWords` are from 2.3.0 |
+| Tiles on Today (the `today_tiles` setting, backups) | From 2.0.0, the names of `TodayTile`, such as `LinkingWords`, in the learner's order. `Culture`, `SmallWords`, and `WhichTense` are from 2.3.0 |
 | Sorting history | `Learn`, `Unsure`, `Familiar`, `Ignore` |
-| Names in `activity_counts` | `gender_right`, `mistake_drills`, `situation_drills`, `conjugation_right`, `expressions_right`, `constructions_right`, `linking_right`, `day`, `day_` and a routine step (`day_LeOuLa`, and from 2.0.0 `day_Conjugation:Imparfait`, `day_Topic:`, `day_NamedLesson:`, or `day_NamedText:` and an ID), `read_today_day`, `routine_celebrated`: the keys of the preferences file they came from; `goal_checked` (from 1.0.1); `rest_checked` and `cards_split` (from 2.0.0); `restored` and `asks_raised` (from 2.1.0); `pairs_split` (from 2.1.1); and `small_words_known` and `small_words_right` (from 2.3.0) |
+| Names in `activity_counts` | `gender_right`, `mistake_drills`, `situation_drills`, `conjugation_right`, `expressions_right`, `constructions_right`, `linking_right`, `day`, `day_` and a routine step (`day_LeOuLa`, and from 2.0.0 `day_Conjugation:Imparfait`, `day_Topic:`, `day_NamedLesson:`, or `day_NamedText:` and an ID), `read_today_day`, `routine_celebrated`: the keys of the preferences file they came from; `goal_checked` (from 1.0.1); `rest_checked` and `cards_split` (from 2.0.0); `restored` and `asks_raised` (from 2.1.0); `pairs_split` (from 2.1.1); and `small_words_known`, `small_words_right`, and `which_tense_right` (from 2.3.0) |
 | Codes of shared routines | `OuiLearn-routine:1:` and `:end`, the letter for each `RoutineKind`, and the order of the fields (`RoutineCode`). `RoutineCodeTest` pins them |
-| Routines in weeks (`free_notes.text`, backups, and shared messages) | `OuiLearn-routine:2:` and `:end` around a message, and the words before and between the strokes: `course`, `week`, `every day`, `from`, `Mon` to `Sun`, `again`, `my text`, and the word for each `RoutineKind` (`CourseForm`). It also reads `semaine`, the French names of days, `tous les jours`, and `chaque jour`. `CourseFormTest` pins them |
+| Routines in weeks (`free_notes.text`, backups, and shared messages) | `OuiLearn-routine:2:` and `:end` around a message, `+ weeks` and `+ dates` under it from 2.3.0, and the words before and between the strokes: `course`, `week`, `every day`, `from`, `Mon` to `Sun`, `again`, `my text`, and the word for each `RoutineKind` (`CourseForm`). It also reads `semaine`, the French names of days, `tous les jours`, and `chaque jour`. `CourseFormTest` pins them |
 | The learner's own texts (`free_notes.text`, backups, and shared messages) | `OuiLearn-text:1:` and `:end` around a message, and the words before the strokes: `title`, `title in English`, `level`, `from`, `fr`, and `en` (`OwnTextForm`). `OwnTextFormTest` pins them |
-| Routine items and goals (the `routine` and `saved_routines` settings, backups) | The names of `RoutineKind` and `GoalKind`, such as `LeOuLa`, `StreakDays`, and, from 2.3.0, `Culture` and `SmallWords`. From 2.0.0 an item can also have `of` (a `VerbTense`, an ID, or from 2.3.0 a `WordGroup.id` for the kind `SmallWords`), `days`, `again` (a lesson or text to do once more), and `from` (the epoch day a lesson or text is asked for), and the routine a `name`. From 2.0.0-beta.2 it can also have `course` and `week`. Earlier versions skip those, and leave out items and goals of a kind they don't know |
-| Practice choices kept on the device, and what Today offers to continue | The names of `ConjugationMode`, `TranslationDirection`, `VerbTense`, `PhraseKind`, `PhraseExercise`, `GenderPractice`, and `ActivityKind`, and `WordGroup.id` |
-| Trainers in `trainer_results` (settings, backups) | The names of `Trainer`: `Conjugation`, `Gender`, `Expressions`, `Constructions`, `LinkingWords`, `Mistakes`, and, from 2.3.0, `SmallWords` |
+| Routine items and goals (the `routine` and `saved_routines` settings, backups) | The names of `RoutineKind` and `GoalKind`, such as `LeOuLa`, `StreakDays`, and, from 2.3.0, `Culture`, `SmallWords`, and `WhichTense`. From 2.0.0 an item can also have `of` (a `VerbTense`, an ID, or from 2.3.0 a `WordGroup.id` for the kind `SmallWords` and a `TenseGroup.id` for `WhichTense`), `days`, `again` (a lesson or text to do once more), and `from` (the epoch day a lesson or text is asked for), and the routine a `name`. From 2.0.0-beta.2 it can also have `course` and `week`. Earlier versions skip those, and leave out items and goals of a kind they don't know |
+| Practice choices kept on the device, and what Today offers to continue | The names of `ConjugationMode`, `TranslationDirection`, `VerbTense`, `PhraseKind`, `PhraseExercise`, `GenderPractice`, and `ActivityKind`, `WordGroup.id`, and `TenseGroup.id` |
+| Trainers in `trainer_results` (settings, backups) | The names of `Trainer`: `Conjugation`, `Gender`, `Expressions`, `Constructions`, `LinkingWords`, `Mistakes`, and, from 2.3.0, `SmallWords` and `WhichTense` |
 
 To rename one anyway, keep reading the old name, and convert stored rows with a database migration.
 
@@ -453,14 +460,14 @@ The card type `Idiom` is still read. From 1.0.0-rc.17, idioms are filed with exp
 
 Settings go into backups under their DataStore keys (`new_per_day`, `region`, `levels`), as text: `true` or `false`, numbers in decimal, choices by name, and sets separated by commas (`levels` is `A1,A2,B1`).
 
-A new setting adds a key, and a key is never renamed or reused. `BackupManagerTest.settingNamesInBackupsNeverChange` pins the keys. A setting that is taken out keeps its key in `SettingsRepository.RETIRED`, which removes it from the store and so from new backups. An old backup that still has it is read without it. So far that is `advanced_settings`, the switch that hid rarely needed settings until 0.4.0. `restoring` (from 2.1.0) is in the same store but isn't a setting: it holds a backup's settings while a restore runs, and never goes into backups.
+A new setting adds a key, and a key is never renamed or reused. `BackupManagerTest.settingNamesInBackupsNeverChange` pins the keys. A setting that is taken out keeps its key in `SettingsRepository.RETIRED`, which removes it from the store and so from new backups. An old backup that still has it is read without it. So far that is `advanced_settings`, the switch that hid rarely needed settings until 0.4.0. `restoring` (from 2.1.0) is in the same store but isn't a setting: it holds a backup's settings and trainer choices while a restore runs, and never goes into backups. Neither does `restored_sentences_out` (from 2.3.0).
 
 Three keys hold more than one value:
 
 | Key | Since | Holds |
 | --- | --- | --- |
-| `routine` | 1.0.0-rc.12 | The routine as JSON: its days, items, goals, and switches. Unknown fields are ignored, and so, from 1.0.0-rc.17, are items and goals of a kind the version doesn't know. 1.0.0-rc.15 and earlier give the default routine instead, so restoring a 1.0.0-rc.17 backup there resets a routine that has a trainer in it. A damaged value falls back to the default routine |
-| `saved_routines` | 2.0.0 | The routines of **My routines**, a JSON list of up to 20, each with only its name, days, and items |
+| `routine` | 1.0.0-rc.12 | The routine as JSON: its days, items, goals, and switches. `confetti` decides nothing from 2.3.0 and is kept for earlier versions. Unknown fields are ignored, and so, from 1.0.0-rc.17, are items and goals of a kind the version doesn't know. 1.0.0-rc.15 and earlier give the default routine instead, so restoring a 1.0.0-rc.17 backup there resets a routine that has a trainer in it. A damaged value falls back to the default routine |
+| `saved_routines` | 2.0.0 | The routines of **My routines**, a JSON list of up to 20, each with only its name, days, and items. From 2.3.0, those in use beside the first are here too, with `beside`, a number from 1 to 3 (`Settings.besideRoutines`). Earlier versions skip that field and have them as saved routines, so nothing is lost there, and a backup from such a version brings them back as saved |
 | `trainer_results` | 2.0.0 | How each trainer's last round went. `Conjugation=8/10@20444` is 8 out of 10 on that study day (days since 1970), and `;` separates the trainers. What can't be read is left out |
 
 A restore also checks every number (`Settings.sanitized`), so a damaged file can't set a value the app can't use, such as a day that starts at hour 30.
@@ -509,6 +516,8 @@ The app may hold no progress, as after a reset or a new install: no card studied
 | `lessonMarkDates` | lesson ID to milliseconds | 2.0.0 | When each of the `lessonMarks` was made, where that is known |
 | `noteDates` | entry ID to object | 2.0.0 | `updatedAt` and `versions` of each note on a word |
 | `freeNotes` | list | 2.0.0 | The learner's free notes |
+| `trainers` | store name to text to text | 2.3.0 | What the learner chose in each trainer: the values of `gender_practice`, `conjugation_practice`, `phrase_practice`, `small_words_practice`, and `which_tense_practice`. A trainer without choices has none here and starts afresh. A backup without the field leaves the choices on the device as they are |
+| `sentencesOut` | list of entry IDs | 2.3.0 | The sentences of passed lessons that were taken out of the cards |
 
 Times are milliseconds since 1 January 1970, UTC.
 
@@ -527,7 +536,7 @@ A **card** has these fields:
 
 A **review** has `entryId`, `direction`, `reviewedAt`, `rating`, `stateBefore` (the card's state just before it), `intervalMinutes` (the interval it gave), and `durationMs` (how long the answer took, up to two minutes, and from 2.1.1 without the time the app was in the background).
 
-A **lesson** has `id`, `correct` and `total` (the best run), `runs`, `lastRun`, and, from 2.0.0, `doneAt`: when the first run good enough to finish it ended.
+A **lesson** has `id`, `correct` and `total` (the best run), `runs`, `lastRun`, and, from 2.0.0, `doneAt`: when the first run good enough to finish it ended. From 2.3.0 it also has `points`, where an earlier round gave more than the best one. When two histories are joined, the most points of both stay.
 
 A **free note** has these fields:
 
@@ -547,6 +556,7 @@ The **activity** object has these fields:
 - `conjugationRight`: right answers on the first try in Conjugation
 - `expressionsRight`, `constructionsRight`, and `linkingRight`: right answers on the first try in the three phrase trainers, from 1.0.0-rc.17. A backup without them sets them to zero.
 - `smallWordsRight`, from 2.3.0: right answers on the first try in Small words. A backup without it has 0.
+- `whichTenseRight`, from 2.3.0: right answers in Which tense? on the first try. A backup without it has 0.
 - `mistakeDrills` and `situationDrills`: finished rounds
 - `goalDays`, from 1.0.1: the study days (epoch days) on which the daily goal was met
 - `goalDaysThrough`, from 1.0.1: the last day that the `goalDays` list is complete for
@@ -603,6 +613,7 @@ The mechanics are in [ARCHITECTURE.md](ARCHITECTURE.md#database-room): bump the 
 | `KnownSmallWordsTest` (data) | The cards for small words are marked known once for a learner who was past A1 when they came, also after the restore of an older backup, and stay new for a beginner and in a new app |
 | `SameWordTest` (core), `JoinedCardsTest` (data), `TwoCardsPagesTest` (desktop) | Only cards that say the same are offered to be joined, joining keeps every review, note, and mark, and Undo brings both back, with what was done since |
 | `PausedCardsTest` (data) | Today asks once about started cards that an update paused, never about those the learner paused, and keeping them leaves their schedule as it was |
+| `TrainerChoicesTest` (data) | What was chosen in every trainer goes from one device to another and back, a backup from before 2.3.0 leaves it alone, and a damaged value gives the default. Sentences that were taken out stay out, and a lesson keeps its points, also after a restore that was cut short |
 | `ProgressMergeTest`, `IdChangesTest` (core) | The merge rules and reading `ids.json` |
 | `NoteMergeTest` (core) | Every row of the table for notes, and three devices that write and restore in any order: none loses a text, and none has one twice |
 | `FormDraftsTest` (data) | A draft is there after the app was killed, each page finds its own, nothing is left of what was saved or thrown away, one that is being saved isn't offered, also when its page is left right after Save, and a reset takes them all |
@@ -613,6 +624,7 @@ The mechanics are in [ARCHITECTURE.md](ARCHITECTURE.md#database-room): bump the 
 | `MyNotesTest` (desktop) | A note written beside a lesson, on a word, or just before the app closes is there again, and Undo brings back one that was emptied |
 | `NotesTest` (data) | Free notes and notes on words are saved, deleted, and put back, and the notes of a backup are taken and taken back |
 | `CourseFormTest` (core), `CoursesTest` (data), `CoursePagesTest` (desktop) | A routine in weeks comes back as it was from its message and its note, each wrong line is named, and using another week keeps the streak, the saved routines, and a week the learner changed |
+| `RoutinesInUseTest` (core and data), `SeveralRoutinesTest` (desktop) | Several routines in use are saved and read again, a version before 2.3.0 has them as saved ones, each step is asked for once, and pausing, putting first, and Undo lose none |
 | `OwnTextFormTest` (core), `OwnTextsTest` (data), `OwnTextPagesTest` (desktop) | A text of the learner's own comes back as it was from its message and its note, a message with mistakes names each one, and deleting a text or using a routine that brings one can be undone |
 | `DatabaseUpgradeTest` (data) | A database from an earlier version opens on the desktop's driver with its progress, and one that can't be updated on a full disk stays as it was |
 | `BackupFormatTest` (core) | Backups from every version load, also behind a byte-order mark, and so do the encrypted layout and gzipped and compressed backups. Newer fields are skipped, and a newer format is refused |

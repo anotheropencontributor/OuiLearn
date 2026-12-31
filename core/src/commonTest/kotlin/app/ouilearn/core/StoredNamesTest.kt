@@ -78,7 +78,7 @@ class StoredNamesTest {
 
     @Test
     fun routineItems() = assertEquals(
-        listOf("Reviews", "NewWords", "LeOuLa", "Conjugation", "Expressions", "Constructions", "LinkingWords", "SmallWords", "Lessons", "Readings", "Culture", "Mistakes", "Situations", "Topic", "NamedLesson", "NamedText"),
+        listOf("Reviews", "NewWords", "LeOuLa", "Conjugation", "Expressions", "Constructions", "LinkingWords", "SmallWords", "WhichTense", "Lessons", "Readings", "Culture", "Mistakes", "Situations", "Topic", "NamedLesson", "NamedText"),
         RoutineKind.entries.map { it.name },
     )
 
@@ -101,7 +101,7 @@ class StoredNamesTest {
     @Test
     fun notes() {
         assertEquals(listOf("Written", "Kept", "Pasted", "Text", "Course"), NoteKind.entries.map { it.name })
-        assertEquals(listOf("Lesson", "Reading", "Situation", "Mistake", "Entry", "Tense"), NoteLinkKind.entries.map { it.name })
+        assertEquals(listOf("Lesson", "Reading", "Situation", "Mistake", "Entry", "Tense", "Ending"), NoteLinkKind.entries.map { it.name })
         assertEquals("note-", FREE_NOTE_PREFIX)
         assertEquals("note-kept-b82c8d2e45a985d8574186eab0843a0a", keptNoteId(NoteLinkKind.Lesson, "a1-cafe", "Un café, s’il vous plaît."))
     }
@@ -111,7 +111,7 @@ class StoredNamesTest {
     fun todayTiles() = assertEquals(
         listOf(
             "Gender", "Conjugation", "Expressions", "Constructions", "LinkingWords", "Mistakes", "EasierWords", "Topics", "Notes", "ShortText",
-            "Listening", "SituationDrill", "Culture", "SmallWords",
+            "Listening", "SituationDrill", "Culture", "SmallWords", "WhichTense",
         ),
         TodayTile.entries.map { it.name },
     )

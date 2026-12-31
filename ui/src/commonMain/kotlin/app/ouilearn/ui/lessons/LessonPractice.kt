@@ -11,11 +11,7 @@
 
 package app.ouilearn.ui.lessons
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -41,13 +37,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -66,7 +60,6 @@ import app.ouilearn.ui.components.AnswerLink
 import app.ouilearn.ui.components.AnswerPanel
 import app.ouilearn.ui.components.Ask
 import app.ouilearn.ui.components.CentredLine
-import app.ouilearn.ui.components.ChoiceKeyHint
 import app.ouilearn.ui.components.EqualButtons
 import app.ouilearn.ui.components.FrenchText
 import app.ouilearn.ui.components.KeyHandler
@@ -82,21 +75,19 @@ import app.ouilearn.ui.components.centredPage
 import app.ouilearn.ui.components.cornerOverview
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
-import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pointerWording
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberHaptics
-import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.conj_again_badge
 import app.ouilearn.ui.res.conj_count_right
 import app.ouilearn.ui.res.lesson_build_clear
-import app.ouilearn.ui.res.lesson_build_hyphen
 import app.ouilearn.ui.res.lesson_build_more
+import app.ouilearn.ui.res.lesson_build_move
+import app.ouilearn.ui.res.lesson_build_move_keys
 import app.ouilearn.ui.res.lesson_build_prompt
 import app.ouilearn.ui.res.lesson_build_prompt_extra
 import app.ouilearn.ui.res.lesson_build_prompt_some
-import app.ouilearn.ui.res.lesson_build_tap
 import app.ouilearn.ui.res.lesson_gap_prompt
 import app.ouilearn.ui.res.lesson_reply_prompt
 import app.ouilearn.ui.res.lesson_streak
@@ -108,7 +99,6 @@ import app.ouilearn.ui.res.mistakes_incorrect_accents
 import app.ouilearn.ui.res.mistakes_type_here
 import app.ouilearn.ui.res.mistakes_you_answered
 import app.ouilearn.ui.res.phrase_comes_back
-import app.ouilearn.ui.res.round_question_of
 import app.ouilearn.ui.res.study_check
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
@@ -142,14 +132,13 @@ internal fun PractisePage(
         )
     }
     Overview(corner) {
-        RoundOverview(stringResource(Res.string.round_question_of, ui.round.index + 1, ui.round.length), progress = ui.round.index.toFloat() / ui.round.length)
+        RoundOverview(ui.round.index, ui.round.length)
     }
 }
 
 /** The Check button, among the positions of the words. */
 private const val CHECK = -1
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun ExerciseCard(
     exercise: Exercise,
@@ -173,6 +162,7 @@ internal fun ExerciseCard(
     val tiles = remember(key) { if (exercise.type == ExerciseType.Build) Lessons.shuffledTiles(exercise, Random(key.hashCode())) else emptyList() }
     val choices = remember(key) { Choices.order(exercise.choices, key) }
     val chosenIdx = chosen.split(',').mapNotNull { it.toIntOrNull() }
+    val drag = remember(key) { WordDrag() }
     val toGo = Lessons.tilesToGo(exercise, chosenIdx.size)
     val haptics = rememberHaptics(settings.haptics)
 
@@ -187,7 +177,7 @@ internal fun ExerciseCard(
 
     /** Checks the sentence that the tiles make. */
     fun check() {
-        if (toGo > 0) return
+        if (toGo > 0 || drag.held != null) return
         val words = chosenIdx.map { tiles[it] }
         answer((listOf(Lessons.joined(exercise, words)) + Lessons.ending(exercise.answer)).joinToString(" ").trim().replace(" .", "."), if (Lessons.checkTiles(exercise, words)) DrillResult.Correct else DrillResult.Wrong)
     }
@@ -201,6 +191,7 @@ internal fun ExerciseCard(
     fun put(to: List<Int>) {
         goTo = null
         if (pageKeys?.idle != true) focusNow.clearFocus()
+        drag.springs = drag.landing != null
         chosen = to.joinToString(",")
     }
 
@@ -212,14 +203,14 @@ internal fun ExerciseCard(
             if (picks) {
                 val choice = choices[it]
                 answer(choice, Lessons.check(exercise, choice))
-            } else if (it !in chosenIdx) {
+            } else if (it !in chosenIdx && drag.held == null) {
                 put(chosenIdx + it)
             }
         },
         onNext = onNext,
-        onCheck = ::check,
+        onCheck = { check() },
     )
-    KeyHandler(enabled = result == null && chosenIdx.isNotEmpty()) { event ->
+    KeyHandler(enabled = result == null && chosenIdx.isNotEmpty() && drag.held == null) { event ->
         (event.key == Key.Backspace && event.isPlainPress()).also { if (it) put(chosenIdx.dropLast(1)) }
     }
     QuestionPage(
@@ -294,7 +285,6 @@ internal fun ExerciseCard(
                 }
             }
             ExerciseType.Build -> {
-                val ending = Lessons.ending(exercise.answer)
                 // With the keyboard, a word that goes up into the sentence takes the focus along, and Tab
                 // would start again from the top of the page. It goes on to the word beside it instead.
                 val focus = remember(key) { FocusRequester() }
@@ -303,63 +293,41 @@ internal fun ExerciseCard(
                     chosen = to.joinToString(",")
                 }
                 LaunchedEffect(key, chosen) { if (goTo != null && result == null) { val _ = runCatching { focus.requestFocus() } } }
-                fun Modifier.nextStop(stop: Int) = if (goTo == stop) focusRequester(focus) else this
-                Surface(
-                    color = MaterialTheme.colorScheme.surfaceContainerLow,
-                    shape = MaterialTheme.shapes.medium,
-                    border = panelOutline(),
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 68.dp),
-                ) {
-                    FlowRow(
-                        Modifier.padding(10.dp),
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp),
-                    ) {
-                        if (chosenIdx.isEmpty()) {
-                            Text(
-                                stringResource(pointerWording(Res.string.lesson_build_tap)),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(6.dp),
-                            )
-                        }
-                        chosenIdx.forEachIndexed { pos, i ->
-                            WordTile(fr(tiles[i]), enabled = result == null, Modifier.nextStop(i)) {
-                                val left = chosenIdx.filterIndexed { p, _ -> p != pos }
-                                change(left, left.getOrNull(pos) ?: left.lastOrNull() ?: i)
-                            }
-                        }
-                        if (chosenIdx.isNotEmpty() && ending.isNotEmpty()) {
-                            Text(fr(" $ending").trim(), style = ExampleStyle.copy(fontFamily = LocalCardFont.current), modifier = Modifier.padding(top = 8.dp))
-                        }
-                    }
-                }
+                fun nextStop(stop: Int) = if (goTo == stop) Modifier.focusRequester(focus) else Modifier
+                WordOrder(
+                    tiles = tiles,
+                    chosen = chosenIdx,
+                    ending = Lessons.ending(exercise.answer),
+                    open = result == null,
+                    drag = drag,
+                    haptics = haptics,
+                    nextStop = { nextStop(it) },
+                    onTap = { to, next -> change(to, next ?: CHECK) },
+                    onMove = { to, tile -> change(to, tile) },
+                    onDrop = { put(it) },
+                )
                 if (result == null) {
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        tiles.forEachIndexed { i, tile ->
-                            // A chosen tile leaves its place empty, so the others stay under the finger.
-                            val taken = i in chosenIdx
-                            WordTile(fr(tile), enabled = !taken, modifier = if (taken) Modifier.alpha(0f).clearAndSetSemantics {} else Modifier.nextStop(i), number = i) {
-                                val left = tiles.indices - chosenIdx.toSet() - i
-                                change(chosenIdx + i, left.firstOrNull { it > i } ?: left.lastOrNull() ?: CHECK)
-                            }
-                        }
-                    }
                     EqualButtons(Modifier.fillMaxWidth(), spacing = 12.dp) {
-                        OutlinedButton(onClick = { change(emptyList(), 0) }, shapes = pressShapes(), enabled = chosenIdx.isNotEmpty(), modifier = Modifier.heightIn(min = 52.dp)) {
+                        OutlinedButton(onClick = { if (drag.held == null) change(emptyList(), 0) }, shapes = pressShapes(), enabled = chosenIdx.isNotEmpty(), modifier = Modifier.heightIn(min = 52.dp)) {
                             Text(stringResource(Res.string.lesson_build_clear))
                         }
                         Button(
-                            onClick = ::check,
+                            onClick = { check() },
                             shapes = pressShapes(),
                             enabled = toGo == 0,
-                            modifier = Modifier.heightIn(min = 52.dp).nextStop(CHECK),
+                            modifier = Modifier.heightIn(min = 52.dp).then(nextStop(CHECK)),
                         ) { Text(stringResource(Res.string.study_check)) }
                     }
                     // Under the buttons, so they stay in place when it goes.
-                    if (chosenIdx.isNotEmpty() && toGo > 0) {
+                    val hint = when {
+                        chosenIdx.isEmpty() -> null
+                        toGo > 0 -> pluralStringResource(Res.plurals.lesson_build_more, toGo, toGo)
+                        pageKeys?.byKeys == true -> stringResource(Res.string.lesson_build_move_keys)
+                        else -> stringResource(pointerWording(Res.string.lesson_build_move))
+                    }
+                    if (hint != null) {
                         Text(
-                            pluralStringResource(Res.plurals.lesson_build_more, toGo, toGo),
+                            hint,
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center,
@@ -374,26 +342,6 @@ internal fun ExerciseCard(
                 }
             }
         }
-    }
-}
-
-/** How many tiles have a number key. */
-private const val NUMBERED = 9
-
-@Composable
-private fun WordTile(text: String, enabled: Boolean, modifier: Modifier = Modifier, number: Int? = null, onClick: () -> Unit) {
-    val hyphen = if (text == "-") stringResource(Res.string.lesson_build_hyphen) else null
-    OutlinedButton(
-        onClick = onClick,
-        modifier = modifier,
-        enabled = enabled,
-        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
-        shapes = pressShapes(MaterialTheme.shapes.small),
-    ) {
-        // A screen reader would pass over the sign.
-        val named = if (hyphen == null) Modifier else Modifier.clearAndSetSemantics { contentDescription = hyphen }
-        if (number != null && number < NUMBERED) ChoiceKeyHint(number, Modifier.padding(end = 8.dp))
-        Text(saidInFrench(text), named, style = MaterialTheme.typography.bodyLarge.copy(fontFamily = LocalCardFont.current))
     }
 }
 

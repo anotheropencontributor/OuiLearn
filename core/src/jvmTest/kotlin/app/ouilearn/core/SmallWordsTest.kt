@@ -12,6 +12,7 @@
 package app.ouilearn.core
 
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.near
 import app.ouilearn.core.lessons.ExerciseType
 import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.mistakes.DrillResult
@@ -106,15 +107,86 @@ class SmallWordsTest {
     @Test
     fun aWrongWordSaysWhatItIsFor() {
         fun about(sentence: String, word: String) = words.aboutPicked(gap(sentence), word)?.en
-        assertEquals("Lui stands for à and one person: parler à Paul, je lui parle.", gaps().first { it.group == WordGroup.LeLui && it.answer == "le" }.let { words.aboutPicked(it, "lui")?.en })
+        assertEquals("Lui stands for à and one person: parler à Paul, je lui parle.", about("Où est mon sac ? Je ne ___ trouve pas.", "lui"))
+        assertTrue("« regarder » has nothing" in about("Ce film est super. Je ___ regarde souvent.", "lui").orEmpty())
         // Dans is about time in one of these and about places in the other.
         assertTrue("two hours" !in about("Elle habite ___ ville.", "dans").orEmpty() && "happen" in about("On va à Lyon ___ deux heures.", "dans").orEmpty())
         // An elided word has the note of the whole one.
-        assertTrue(gaps().first { it.group == WordGroup.MeTeSe && "t'" in it.choices && it.answer == "s'" }.let { words.aboutPicked(it, "t'") }?.en.orEmpty().startsWith("Te goes"))
+        assertTrue(gaps().first { it.group == WordGroup.MeTeSe && "t'" in it.choices && it.answer == "s'" }.let { words.aboutPicked(it, "t'") }?.en.orEmpty().startsWith("Te is for tu"))
         val places = PlaceTrainer.parse(File(dir, "places.json").readText()).places
         for (going in listOf(true, false)) for (question in PlaceTrainer.round(places, Level.C2, going, 200, Random(1)).map(SmallWordQuestion::OfCountry)) {
             for (word in question.choices.filterNot(question::accepts)) assertNotNull(words.aboutPicked(question, word), "${question.text} $word")
         }
+    }
+
+    /** The note for the sentence comes before the one for what it is about, for its reason, for its answer, and for any question. */
+    @Test
+    fun theMostExactNoteIsShown() {
+        fun about(sentence: String, word: String) = words.aboutPicked(gap(sentence), word)?.en.orEmpty()
+        assertTrue("some salt is missing" in about("Cette sauce manque ___ sel.", "du"))
+        assertTrue("for one you both know" in about("L'équipe manque ___ moyens.", "du"))
+        assertTrue("remind" in about("Ton frère a téléphoné. Tu ___ rappelles ?", "lui"))
+        assertTrue("« offrir quelque chose à quelqu'un »" in about("C'est l'anniversaire de Paul. Je ___ offre un livre.", "l'"))
+        assertTrue("« En dix minutes »" in about("Mon avion part ___ dix minutes.", "en"))
+        // What the reason says already isn't said twice, and a word that is right has nothing wrong with it.
+        assertNull(words.aboutPicked(gap("On n'a pas fermé ___ hangar à clé."), "cet"))
+        assertNull(words.aboutPicked(gap("Elle fait ___ tous les jours."), "cela"))
+        val told = ArrayList<String>()
+        for (question in gaps().filterIsInstance<SmallWordQuestion.OfSentence>()) for (word in question.choices.filterNot(question::accepts)) {
+            val note = words.aboutPicked(question, word) ?: run { told += word; null } ?: continue
+            assertTrue(listOf(note.en, note.fr).none { '{' in it || "«  »" in it || it.isBlank() }, "${question.text} $word: $note")
+        }
+        assertTrue(told.size < 10, "$told")
+    }
+
+    /** « Qui » alone isn't one of the choices, so it isn't called wrong, but the learner is told what it is for. */
+    @Test
+    fun aWordOutsideTheChoicesHasANoteToo() {
+        val glitters = gap("Tout ___ brille n'est pas or.")
+        assertNull(glitters.check("qui"))
+        assertTrue(words.aboutTyped(glitters, " Qui ")!!.en.startsWith("Alone, qui stands for the noun just before it"))
+        assertTrue(words.aboutTyped(glitters, "Qu’est-ce que")!!.en.startsWith("Qu'est-ce que is for a direct question"))
+        assertNull(words.aboutTyped(glitters, "bonjour"))
+        // The note must not give the answer away.
+        for (question in gaps().filter { it.group == WordGroup.CeQui }) for (typed in listOf("qui", "que", "dont", "quoi")) {
+            assertFalse(Regex("\\b${question.answer}\\b") in words.aboutTyped(question, typed)!!.en, "${question.text} $typed")
+        }
+    }
+
+    /** A note on a typed word fits its sentence: « la » would lose its a, and « les conseiller » is right with nothing after it. */
+    @Test
+    fun aTypedOrPickedWordHasTheNoteOfItsSentence() {
+        fun typed(sentence: String, word: String) = words.aboutTyped(gap(sentence), word)?.en.orEmpty()
+        assertTrue("loses its a" in typed("J'adore ce livre. Je ___ ai lu deux fois.", "la"))
+        assertTrue("loses its a" in typed("Ton père a besoin de toi. Va ___ aider.", "la"))
+        assertTrue("which ones" in typed("Tu connais les conditions ? Non, ___ sont-elles ?", "lesquelles"))
+        assertTrue("with nothing after it" in words.aboutPicked(gap("Mes parents détestent l'avion. Je ___ conseille le train."), "les")?.en.orEmpty())
+        assertTrue("never follows a preposition" in typed("Il y a deux bus. Vous prenez ___ ?", "dont"))
+        assertTrue("« penser à »" in typed("C'est un détail ___ je n'ai pas pensé.", "dont"))
+        assertTrue("one too many" in typed("L'amie avec ___ je voyage est drôle.", "à qui"))
+    }
+
+    /** « Ou » and « a » are words too, so the note says which one was typed. « Le » for « l' » has the reason alone. */
+    @Test
+    fun aWordWithoutItsAccentHasANote() {
+        fun about(question: SmallWordQuestion.Gap, typed: String) = words.aboutAnswer(question, typed)?.en
+        val where = gaps().first { it.answer == "où" }
+        assertTrue(about(where, " Ou ").orEmpty().startsWith("Ou is “or”"))
+        assertNull(about(where, "où"))
+        assertEquals(words.aboutPicked(where, "que")?.en, about(where, "que"))
+        assertTrue(about(gaps().first { it.group == WordGroup.DansEn && it.answer == "à" }, "a").orEmpty().startsWith("A is a form of avoir"))
+        assertNull(about(gaps().first { it.answer == "l'" }, "le"))
+        // Only where the accent is what was missing: « à » and « où » aren't suggested where they would be wrong.
+        assertNull(words.aboutTyped(gap("Mon avion part ___ dix minutes."), "a"))
+        assertNull(words.aboutTyped(gap("C'est un ami ___ habite à Lyon."), "ou"))
+    }
+
+    /** « En tous cas » is right, and the learner reads that the other is more usual. */
+    @Test
+    fun aRarerSpellingIsRightAndSaidToBe() {
+        val question = gap("En ___ cas, je t'appelle demain.") as SmallWordQuestion.OfSentence
+        assertTrue(question.accepts("tous"))
+        assertTrue("less usual" in words.reason(question.row)!!.en)
     }
 
     /** A learner who built « Allez-y » is told how it differs from « Allez-vous-en ». */
@@ -323,6 +395,8 @@ class SmallWordsTest {
         val question = gaps().first { "l'" in it.choices }
         assertEquals("l'", question.choice(" L’ "))
         assertNull(question.choice("bonjour"))
+        // « Me » for « m' » is the word that was meant.
+        assertEquals("m'", gaps().first { "m'" in it.choices }.choice("me"))
     }
 
     @Test
@@ -342,6 +416,19 @@ class SmallWordsTest {
         (0L until 60).map { words.ofTheDay(Level.B2, 20_000 + it, count = 2) }.forEach { (first, second) ->
             assertEquals(first.group, second.group)
             if (first is SmallWordQuestion.Gap && second is SmallWordQuestion.Gap) assertTrue(first.answer != second.answer, first.sentence)
+        }
+    }
+
+    /** A phone shows one sentence and a wide window two, and at B2 the second was often « du beurre ». */
+    @Test
+    fun theSentencesOfTheDayAreNearTheLevel() {
+        fun levelOf(question: SmallWordQuestion) = when (question) {
+            is SmallWordQuestion.OfSentence -> question.row.level
+            is SmallWordQuestion.ToOrder -> question.row.level
+            is SmallWordQuestion.OfCountry -> question.place.place.level
+        }
+        for (level in Level.entries) for (day in 20_000L until 20_365L) {
+            for (question in words.ofTheDay(level, day, count = 2)) assertTrue(levelOf(question) in level.near, "$level: ${question.sentence}")
         }
     }
 }

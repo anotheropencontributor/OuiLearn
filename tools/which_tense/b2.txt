@@ -1,0 +1,514 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Written for OuiLearn and licensed CC BY-SA 4.0, like the decks it goes into (docs/LICENSING.md).
+
+@ imparfait-passe-compose-b2-01
+En 1998, mes parents {ouvrir | =pc ont ouvert | ~imp:narr ouvraient | -fa auront ouvert | happened | en 1998} une librairie rue des Carmes. Au début, personne {entrer | =imp n’entrait | ~pc n’est entré | -pres n’entre | scene}. Ma mère {ranger | =imp rangeait | ~pc a rangé | -pres range | habit} les mêmes livres du matin au soir. Et puis un écrivain célèbre {pousser | =pc a poussé | -imp poussait | -subp ait poussé | then | et puis} la porte pour s’abriter de la pluie. Il {rester | =pc est resté | -imp restait | -pa fut resté | length | deux heures} deux heures, il {signer | =pc a signé | ~imp signait | -subp ait signé | then} tous ses romans, et le lendemain, la file {aller | =imp allait | ~pc est allée | -pres va | scene} jusqu’au pont.
+= In 1998, my parents opened a bookshop on Rue des Carmes. At first, nobody came in. My mother would tidy the same books from morning till night. And then a famous writer pushed open the door to shelter from the rain. He stayed for two hours, signed all his novels, and the next day, the queue stretched as far as the bridge.
+
+@ imparfait-passe-compose-b2-02
+J’ai toujours détesté l’avion. Pourtant, le mois dernier, {je devoir | =pc j’ai dû | ~imp je devais | -subp j’aie dû | had_to | le mois dernier} aller à Vancouver pour le travail. Pendant le décollage, {je serrer | =imp je serrais | ~pc j’ai serré | -pres je serre | ongoing} si fort l’accoudoir que mon voisin m’{offrir | =pc a offert | -imp offrait | -pa eut offert | then} un bonbon. {être | =imp C’était | ~pres C’est | -pc Ç’a été | scene} un pilote à la retraite. Il m’{expliquer | =pc a expliqué | ~imp expliquait | -subp ait expliqué | then} chaque bruit, et peu à peu, {je se détendre | =pc je me suis détendu | ~imp je me détendais | -pa je me fus détendu | change | peu à peu}.
+= I’ve always hated flying. Still, last month, I had to go to Vancouver for work. During take-off, I was gripping the armrest so hard that the man next to me offered me a sweet. He was a retired pilot. He explained every noise to me, and little by little, I relaxed.
+
+@ imparfait-passe-compose-b2-03
+À l’époque, les terre-neuvas {quitter | =imp quittaient | -pc ont quitté | -pres quittent | habit | à l’époque} Saint-Malo au printemps et {rentrer | =imp ne rentraient | -pc ne sont rentrés | -pres ne rentrent | habit} qu’à l’automne. Mon arrière-grand-père {faire | =pc a fait | -imp faisait | -subp ait fait | times | quatorze fois} quatorze fois le voyage. Une année, son bateau {ne pas revenir | =pc n’est pas revenu | ~imp ne revenait pas | -pa ne fut pas revenu | once | une année}. Sa femme {monter | =imp montait | ~pc est montée | -pres monte | habit | tous les jours} tous les jours sur les remparts pour regarder la mer. En novembre, il {apparaître | =pc est apparu | ~imp:narr apparaissait | -subp soit apparu | then | en novembre} au bout de la rue : un navire danois l’avait repêché.
+= In those days, the Newfoundland fishermen left Saint-Malo in spring and didn’t come home until autumn. My great-grandfather made the journey fourteen times. One year, his boat didn’t come back. Every day, his wife went up onto the ramparts to look at the sea. In November, he appeared at the end of the street: a Danish ship had fished him out.
+
+@ imparfait-passe-compose-b2-04
+— Vous {vouloir | =imp vouliez | ~pc avez voulu | -fs voudrez | polite_imp} me voir, monsieur ? — Oui, entrez. Hier, pendant la réunion, vous {dire | =pc avez dit | ~imp disiez | -pres dites | happened | hier} que nos chiffres {être | =imp étaient | -pc ont été | -condp auraient été | said_imp} faux. — {Je vouloir | =imp Je voulais | ~pc J’ai voulu | -fs Je voudrai | polite_imp} seulement poser une question. — Eh bien, {je vérifier | =pc j’ai vérifié | -imp je vérifiais | -pres je vérifie | happened} : vous {avoir | =imp aviez | ~pres avez | -cond auriez | state} raison. Et votre collègue, lui, {le savoir | =imp le savait | -pc l’a su | -subp l’ait su | since_past | depuis} depuis une semaine !
+= “You wanted to see me, sir?” “Yes, come in. Yesterday, during the meeting, you said our figures were wrong.” “I only wanted to ask a question.” “Well, I’ve checked: you were right. And your colleague had known for a week!”
+
+@ imparfait-passe-compose-b2-05
+L’été de mes quinze ans, {je tomber | =pc je suis tombé | ~imp:narr je tombais | -subp je sois tombé | happened} amoureux de la fille du boulanger. Elle {s’appeler | =imp s’appelait | ~pres s’appelle | -pc s’est appelée | state} Solène. Tous les matins, {je se lever | =imp je me levais | ~pc je me suis levé | -pres je me lève | habit | tous les matins} à six heures pour acheter une seule baguette. Elle {me sourire | =imp me souriait | -pc m’a souri | -pres me sourit | habit}, {je rougir | =imp je rougissais | -pc j’ai rougi | -pres je rougis | habit}, et {je ressortir | =imp je ressortais | -pc je suis ressorti | -pres je ressors | habit} sans un mot. Le dernier jour, {je demander | =pc j’ai demandé | ~imp:narr je demandais | -pa j’eus demandé | once | le dernier jour} deux baguettes. C’est tout ce que j’ai osé dire.
+= The summer I was fifteen, I fell in love with the baker’s daughter. Her name was Solène. Every morning, I got up at six to buy a single baguette. She’d smile at me, I’d blush, and I’d leave without a word. On the last day, I asked for two baguettes. That’s all I dared to say.
+
+@ imparfait-passe-compose-b2-06
+La fuite {durer | =pc a duré | -imp durait | -subp ait duré | length | trois semaines} trois semaines. L’eau {couler | =imp coulait | ~pc a coulé | -pres coule | scene} goutte à goutte derrière le mur du salon, mais nous {ne rien entendre | =imp n’entendions rien | ~pc n’avons rien entendu | -pres n’entendons rien | state}, à cause du piano. Un soir, le mur {se fendre | =pc s’est fendu | ~imp:narr se fendait | -pa se fut fendu | once | un soir} de haut en bas pendant que mon fils {jouer | =imp jouait | -pc a joué | -pres joue | at_once | pendant que} du Satie. Il {continuer | =pc a continué | -imp continuait | -subp ait continué | then} jusqu’à la dernière note, le plâtre dans les cheveux.
+= The leak lasted three weeks. The water was dripping behind the living room wall, but we couldn’t hear anything, because of the piano. One evening, the wall split from top to bottom while my son was playing Satie. He carried on to the last note, with plaster in his hair.
+
+@@ imparfait-passe-compose-b2-07
+a: pc | Elle a pu ouvrir le coffre. | She managed to open it. | Elle a réussi à l’ouvrir.
+b: imp | Elle pouvait ouvrir le coffre. | She had the key or the right to. We don’t know if she did. | Elle en avait la possibilité. On ne sait pas si elle l’a fait.
+
+@@ imparfait-passe-compose-b2-08
+a: pc | Il y a eu un grand silence. | Suddenly, nobody spoke. | Tout à coup, personne n’a plus parlé.
+b: imp | Il y avait un grand silence. | It was already quiet, and it went on. | Le silence était déjà là, et il durait.
+
+@@ imparfait-passe-compose-b2-09
+a: pc | J’ai connu Sarah à Liège. | You met her there. | Vous l’avez rencontrée là-bas.
+b: imp | Je connaissais Sarah à Liège. | Sarah was someone you knew while you were there. | Elle faisait déjà partie de vos connaissances là-bas.
+
+@@ imparfait-passe-compose-b2-10
+a: pc | J’ai été malade en l’apprenant. | The news made you ill. | La nouvelle vous a rendu malade.
+b: imp | J’étais malade quand je l’ai appris. | You were already ill when you heard. | Vous étiez déjà malade à ce moment-là.
+
+@@ imparfait-passe-compose-b2-11
+a: imp | Une minute de plus, et je partais. | You nearly left, but you didn’t. | Vous avez failli partir, mais vous êtes resté.
+b: pc | Une minute plus tard, je suis parti. | You did leave. | Vous êtes vraiment parti.
+
+@ plus-que-parfait-b2-01
+Quand le notaire {ouvrir | =pc a ouvert | -fs ouvrira | -cond ouvrirait | happened | quand} l’enveloppe, personne {respirer | =imp ne respirait | ~pc n’a respiré | -pqp n’avait respiré | scene}. Tante Agathe {laisser | =pqp avait laissé | ~imp laissait | ~pc a laissé | -fs laissera | before} une lettre de huit pages. Elle {y raconter | =imp y racontait | ~pc y a raconté | ~pqp y avait raconté | -fs y racontera | scene} que, trente ans plus tôt, elle {enterrer | =pqp avait enterré | ~imp:narr enterrait | -pc a enterré | before | trente ans plus tôt} une boîte au fond du verger. Nous {creuser | =pc avons creusé | -subp ayons creusé | -imp creusions | length | toute la nuit} toute la nuit. Dans la boîte, elle {glisser | =pqp avait glissé | ~pc a glissé | -fs glissera | before} un mot : « {Je savoir | =imp Je savais | -fs Je saurai | -cond Je saurais | state} bien que vous viendriez. »
+= When the notary opened the envelope, nobody breathed. Aunt Agathe had left an eight-page letter. In it, she told how, thirty years earlier, she’d buried a box at the bottom of the orchard. We dug all night. In the box, she’d slipped a note: “I knew you’d come.”
+
+@ plus-que-parfait-b2-02
+Le guide nous avait prévenus que le glacier {reculer | =pqp avait reculé | ~pc a reculé | -subp ait reculé | told_before | prévenus} de deux kilomètres en un siècle. Mais {je ne jamais imaginer | =pqp je n’avais jamais imaginé | ~pc je n’ai jamais imaginé | -imp je n’imaginais jamais | before} une chose pareille : là où mon grand-père {planter | =pqp avait planté | ~pc a planté | -fs plantera | before} sa tente en 1936, il {ne plus y avoir | =imp n’y avait plus | -pqp n’y avait plus eu | -pc n’y a plus eu | scene} qu’un lac gris. {Je sortir | =pc J’ai sorti | -subp J’aie sorti | -imp Je sortais | then} sa photo de ma poche, et {je comparer | =pc j’ai comparé | ~imp je comparais | -pa j’eus comparé | then}.
+= The guide had warned us that the glacier had retreated by two kilometres in a century. But I’d never imagined anything like it: where my grandfather had pitched his tent in 1936, there was only a grey lake left. I took his photo out of my pocket, and compared the two.
+
+@ plus-que-parfait-b2-03
+Si seulement {je écouter | =pqp j’avais écouté | -pc j’ai écouté | -condp j’aurais écouté | if_only | si seulement} ma mère ! Elle {me dire | =pqp m’avait dit | ~pc m’a dit | -fs me dira | before} de garder le ticket. Le vendeur {examiner | =pc a examiné | ~imp examinait | -subp ait examiné | happened} la bouilloire, il {hausser | =pc a haussé | ~imp haussait | -pqp avait haussé | then} les épaules, et il {conclure | =pc a conclu | ~imp concluait | -fa aura conclu | then} que quelqu’un {la casser | =pqp l’avait cassée | -fs la cassera | -imp la cassait | told_before | conclu}.
+= If only I’d listened to my mother! She’d told me to keep the receipt. The shop assistant examined the kettle, shrugged, and concluded that someone had broken it.
+
+@ plus-que-parfait-b2-04
+Chaque fois qu’il {finir | =pqp avait fini | -pc a fini | -fa aura fini | before_habit | chaque fois que} un tableau, Armand {le tourner | =imp le tournait | -pc l’a tourné | -pqp l’avait tourné | habit | chaque fois que} contre le mur. Il ne le regardait plus pendant un mois. Quand le mois {passer | =pqp était passé | -pc est passé | -fa sera passé | before_habit | quand}, il {inviter | =imp invitait | -pc a invité | -pqp avait invité | habit} sa voisine, une ancienne couturière. Si elle {hocher | =imp hochait | -pc a hoché | -fs hochera | habit} la tête, il signait. Sinon, il {brûler | =imp brûlait | -pc a brûlé | -pqp avait brûlé | habit} la toile. À sa mort, on {en retrouver | =pc en a retrouvé | ~imp:narr en retrouvait | -subp en ait retrouvé | happened | à sa mort} neuf.
+= Every time he finished a painting, Armand would turn it to the wall. He wouldn’t look at it for a month. When the month was up, he’d invite his neighbour, a former seamstress. If she nodded, he’d sign. If not, he’d burn the canvas. When he died, nine were found.
+
+@ plus-que-parfait-b2-05
+Au tribunal, le témoin {affirmer | =pc a affirmé | ~imp affirmait | ~pqp avait affirmé | -fa aura affirmé | happened} qu’il {ne jamais voir | =pqp n’avait jamais vu | ~pc n’a jamais vu | -fs ne verra jamais | told_before | affirmé} l’accusé. Or, la veille, il {dîner | =pqp avait dîné | ~imp:narr dînait | -fs dînera | before | la veille} avec lui, et le serveur les {photographier | =pqp avait photographiés | ~imp:narr photographiait | -fs photographiera | before}. L’avocate {poser | =pc a posé | ~imp posait | -fa aura posé | then} la photo sur la table. Le témoin {pâlir | =pc a pâli | ~imp pâlissait | -fa aura pâli | then}, puis il a demandé un verre d’eau.
+= In court, the witness stated that he’d never seen the accused. And yet the day before, he’d had dinner with him, and the waiter had photographed them. The lawyer put the photo on the table. The witness turned pale, then asked for a glass of water.
+
+@ plus-que-parfait-b2-06
+Nous {traverser | =pqp avions déjà traversé | -pc avons déjà traversé | -imp traversions déjà | before | déjà} la moitié du lac quand le moteur {tousser | =pc a toussé | -pqp avait toussé | -imp toussait | cut_in | quand}. J’ai regardé la jauge. Vide. Pourtant, {je faire | =pqp j’avais fait | -fs je ferai | -cond je ferais | before} le plein le matin même ! En fait, quelqu’un {oublier | =pqp avait oublié | ~pc a oublié | -imp oubliait | before} de revisser le bouchon. Une nappe brillante {nous suivre | =imp nous suivait | ~pc nous a suivis | ~pqp nous avait suivis | -cond nous suivrait | since_past | depuis} depuis le quai.
+= We’d already crossed half the lake when the engine coughed. I looked at the gauge. Empty. And yet I’d filled up that very morning! In fact, someone had forgotten to screw the cap back on. A shiny slick had been following us since the jetty.
+
+@@ plus-que-parfait-b2-07
+a: pqp | Il m’avait promis de venir. | He’d promised, and something else happened, such as him not coming. | Il avait promis, mais la suite a été différente.
+b: pc | Il m’a promis de venir. | You have his promise, and it still holds. | Vous avez sa promesse, et elle tient toujours.
+
+@@ plus-que-parfait-b2-08
+a: pqp | J’étais venu vous parler de Léo. | You’re bringing up your reason for coming, politely. | Vous dites poliment pourquoi vous êtes là.
+b: pc | Je suis venu vous parler de Léo. | You say straight out why you came. | Vous dites directement pourquoi vous êtes là.
+
+@@ plus-que-parfait-b2-09
+a: pqp | Quand il avait bu, il chantait. | He sang once he’d had a drink, each time. | Il chantait après avoir bu, chaque fois.
+b: imp | Quand il buvait, il chantait. | He sang while he drank. | Il chantait en buvant.
+
+@ passe-simple-b2-01
+Il était une fois une meunière qui {avoir | =imp avait | -cond aurait | -pa eut eu | scene} trois chats. Un soir d’orage, un voyageur {frapper | =ps frappa | ~imp:narr frappait | ~pqp avait frappé | -pa eut frappé | ps_event | un soir} à sa porte. Il {être | =imp était | -ps fut | -cond serait | scene} trempé et {trembler | =imp tremblait | -ps trembla | -pqp avait tremblé | scene} de froid. La meunière {lui donner | =ps lui donna | ~pqp lui avait donné | -imp lui donnait | -pa lui eut donné | ps_chain} une soupe et un lit. Au matin, le voyageur {disparaître | =pqp avait disparu | ~ps disparut | -subp ait disparu | before}, mais les trois chats {se mettre | =ps se mirent | ~pqp s’étaient mis | ~imp:narr se mettaient | -pa se furent mis | ps_chain} à parler.
+= Once upon a time, there was a miller who had three cats. One stormy evening, a traveller knocked at her door. He was soaked and shivering with cold. The miller gave him soup and a bed. In the morning, the traveller had vanished, but the three cats began to speak.
+
+@ passe-simple-b2-02
+Soudain, le capitaine {lever | =ps leva | -imp levait | -pa eut levé | ps_event | soudain} sa longue-vue. À l’horizon, une voile noire {grandir | =imp grandissait | ~ps grandit | -cond grandirait | ongoing}. Il {dire | =ps ne dit | ~imp ne disait | -pa n’eut dit | ps_event} rien, mais ses mains {se crisper | =ps se crispèrent | ~imp se crispaient | ~pqp s’étaient crispées | -pa se furent crispées | ps_chain} sur la barre. « Qu’est-ce que vous {voir | =pc avez vu | -ps vîtes | -imp voyiez | speech_pc} ? » {demander | =ps demanda | ~imp demandait | -fa aura demandé | ps_chain} le mousse. Le vieil homme {avoir | =ps eut | ~imp avait | -pa eut eu | ps_event} un sourire étrange : « Mon frère. »
+= Suddenly, the captain raised his spyglass. On the horizon, a black sail was growing. He said nothing, but his hands tightened on the wheel. “What did you see?” asked the cabin boy. The old man smiled strangely: “My brother.”
+
+@ passe-simple-b2-03
+Marie Curie {naître | =ps naquit | ~imp:narr naissait | ~pqp était née | -pa fut née | ps_event} à Varsovie en 1867. À cette époque, les femmes {ne pas pouvoir | =imp ne pouvaient pas | -ps ne purent pas | -pqp n’avaient pas pu | scene | à cette époque} s’inscrire à l’université en Pologne. Elle {partir | =ps partit | ~imp:narr partait | ~pqp était partie | -pa fut partie | ps_event | en 1891} donc pour Paris en 1891. Elle {vivre | =ps vécut | ~pqp avait vécu | -imp vivait | -pa eut vécu | ps_length | pendant des années} pendant des années dans des chambres sans chauffage. En 1903, elle {recevoir | =ps reçut | ~imp:narr recevait | ~pqp avait reçu | -pa eut reçu | ps_event | en 1903} le prix Nobel de physique, et en 1911, elle {obtenir | =ps obtint | ~imp:narr obtenait | -pa eut obtenu | ps_event | en 1911} celui de chimie. Personne {réussir | =pqp n’avait réussi | ~ps ne réussit | -imp ne réussissait | before} cela avant elle.
+= Marie Curie was born in Warsaw in 1867. At that time, women couldn’t enrol at university in Poland. So she left for Paris in 1891. She lived for years in unheated rooms. In 1903, she received the Nobel Prize in Physics, and in 1911, she was awarded the one in Chemistry. Nobody had done that before her.
+
+@ passe-simple-b2-04
+Elle {ouvrir | =ps ouvrit | ~pqp avait ouvert | ~imp ouvrait | -pa eut ouvert | ps_event} la porte sans bruit. La chambre {sentir | =imp sentait | -ps sentit | -pqp avait senti | scene} la cire et le tabac froid. Quelqu’un {dormir | =pqp avait dormi | -ps dormit | -cond dormirait | before} dans le lit : les draps {être | =imp étaient | -ps furent | -pres sont | scene} encore tièdes. Elle {s’approcher | =ps s’approcha | ~pqp s’était approchée | -imp s’approchait | -pa se fut approchée | ps_chain} de la fenêtre et {voir | =ps vit | -imp voyait | -pqp avait vu | ps_chain} une silhouette qui {traverser | =imp traversait | ~ps traversa | -cond traverserait | ongoing} la cour. Alors elle {comprendre | =ps comprit | -cond comprendrait | -pa eut compris | ps_chain | alors}.
+= She opened the door without a sound. The room smelt of wax and stale tobacco. Someone had slept in the bed: the sheets were still warm. She went to the window and saw a figure crossing the courtyard. Then she understood.
+
+@ passe-simple-b2-05
+Jacques Cartier {quitter | =ps quitta | ~imp:narr quittait | ~pqp avait quitté | -pa eut quitté | ps_event} Saint-Malo le 20 avril 1534. Ses deux navires {atteindre | =ps atteignirent | ~imp:narr atteignaient | ~pqp avaient atteint | -pa eurent atteint | ps_length | en vingt jours} Terre-Neuve en vingt jours. En juillet, à Gaspé, il {faire | =ps fit | ~imp:narr faisait | -pa eut fait | ps_event | en juillet} planter une croix de trente pieds. Le chef Donnacona, dont le peuple {pêcher | =imp pêchait | -ps pêcha | -pa eut pêché | ongoing} dans la baie, {protester | =ps protesta | ~imp protestait | -pa eut protesté | ps_chain}. Cartier {emmener | =ps emmena | ~imp emmenait | -pa eut emmené | ps_chain} pourtant deux de ses fils en France. Ils {revenir | =ps revinrent | ~imp:narr revenaient | -pa furent revenus | ps_event | l’année suivante} l’année suivante.
+= Jacques Cartier left Saint-Malo on 20 April 1534. His two ships reached Newfoundland in twenty days. In July, at Gaspé, he had a thirty-foot cross put up. Chief Donnacona, whose people were fishing in the bay, protested. Cartier nevertheless took two of his sons to France. They came back the following year.
+
+@ passe-simple-b2-06
+Le vieux Mathieu {ne jamais prendre | =pqp n’avait jamais pris | ~imp ne prenait jamais | -ps ne prit jamais | before} le train. Il {s’asseoir | =ps s’assit | ~pqp s’était assis | -imp s’asseyait | ps_event} tout droit, son chapeau sur les genoux. Les arbres {défiler | =imp défilaient | ~ps défilèrent | -pa eurent défilé | scene}, de plus en plus vite. Soudain, un tunnel {avaler | =ps avala | -imp avalait | -pa eut avalé | ps_event | soudain} le wagon. Il {crier | =ps cria | ~imp criait | -pa eut crié | ps_chain}. Une fillette {lui prendre | =ps lui prit | ~imp lui prenait | -pa lui eut pris | ps_chain} la main et {la garder | =ps la garda | -imp la gardait | -pa l’eut gardée | ps_length | jusqu’à} jusqu’à la lumière.
+= Old Mathieu had never taken the train. He sat up very straight, his hat on his knees. The trees were rushing by, faster and faster. Suddenly, a tunnel swallowed the carriage. He cried out. A little girl took his hand and held it until they reached the light.
+
+@ passe-simple-b2-07
+La bataille {durer | =ps dura | ~pqp avait duré | -imp durait | -pa eut duré | ps_length | quinze minutes} quinze minutes. Le 13 septembre 1759, les soldats de Wolfe {attendre | =imp attendaient | -ps attendirent | -pa eurent attendu | ongoing} sur les plaines d’Abraham quand Montcalm {lancer | =ps lança | -imp lançait | -pqp avait lancé | cut_in_ps | quand} l’attaque. Pendant la nuit, ils {grimper | =pqp avaient grimpé | ~imp grimpaient | -ps grimpèrent | -pa eurent grimpé | before | pendant la nuit} la falaise en silence. Les deux généraux {mourir | =ps moururent | ~pqp étaient morts | -fa seront morts | ps_event} de leurs blessures. La ville {se rendre | =ps se rendit | ~imp:narr se rendait | -pa se fut rendue | ps_event | cinq jours plus tard} cinq jours plus tard.
+= The battle lasted fifteen minutes. On 13 September 1759, Wolfe’s soldiers were waiting on the Plains of Abraham when Montcalm launched the attack. During the night, they had climbed the cliff in silence. Both generals died of their wounds. The city surrendered five days later.
+
+@ passe-simple-b2-08
+— Alors, ton entretien ? — Ça {se passer | =pc s’est bien passé | -ps se passa bien | -imp se passait bien | speech_pc} ! Enfin, au début, {je bafouiller | =pc j’ai bafouillé | -ps je bafouillai | -fs je bafouillerai | speech_pc | au début} un peu. La directrice {avoir | =imp avait | -ps eut | -fs aura | scene} l’air sévère. Et puis elle {éclater | =pc a éclaté | -ps éclata | -imp éclatait | speech_pc | et puis} de rire quand {je renverser | =pc j’ai renversé | -ps je renversai | -imp je renversais | speech_pc | quand} mon café. Je commence lundi !
+= “So, how was your interview?” “It went well! Well, at first, I stammered a bit. The director looked stern. And then she burst out laughing when I spilt my coffee. I start on Monday!”
+
+@@ passe-simple-b2-09
+a: pc | Le roi est mort. | You’re telling someone the news. | Vous annoncez la nouvelle à quelqu’un.
+b: ps | Le roi mourut en 1715. | You’re reading a history book. | Vous lisez un livre d’histoire.
+
+@@ passe-simple-b2-10
+a: ps | Il eut peur. | Fear came over him at that moment, in a tale. | La peur l’a pris à ce moment-là, dans un récit.
+b: imp | Il avait peur. | He was afraid already, and still was. | La peur était déjà là, et elle durait.
+
+@@ passe-simple-b2-11
+a: ps | Quand elle entra, ils se turent. | They stopped talking when they saw her. | Ils ont arrêté de parler en la voyant.
+b: imp | Quand elle entra, ils se taisaient. | They were already silent. | Ils étaient déjà silencieux.
+
+@ futur-anterieur-b2-01
+— Quand tu {finir | =fa auras fini | ~fs finiras | -pqp avais fini | fa_first | quand} ta soupe, tu {avoir | =fs auras | ~fp vas avoir | -imp avais | promise} du dessert. — Et si je ne la finis pas ? — Alors, dans une heure, elle {refroidir | =fa aura refroidi | ~fs refroidira | -pqp avait refroidi | fa_by | dans une heure}, et {être | =fs ce sera | -fa ç’aura été | -imp c’était | forecast} encore pire. Crois-moi, d’ici ce soir, tu {la manger | =fa l’auras mangée | -imp la mangeais | -pqp l’avais mangée | fa_by | d’ici ce soir} !
+= “When you’ve finished your soup, you can have dessert.” “And what if I don’t finish it?” “Then in an hour, it’ll have gone cold, and it’ll be even worse. Believe me, by tonight, you’ll have eaten it!”
+
+@ futur-anterieur-b2-02
+Il n’est pas là ? C’est bizarre. Il {rater | =fa aura raté | ~pc a raté | -fs ratera | guess_fa} son train. Ou alors il {oublier | =fa aura oublié | ~pc a oublié | -fs oubliera | guess_fa} le changement d’heure. Bon, dès qu’il {arriver | =fa sera arrivé | ~fs arrivera | ~pres arrive | -imp arrivait | fa_first | dès que}, nous {passer | =fs passerons | ~fp allons passer | -fa serons passés | plan} à table. Dans dix minutes, le rôti {brûler | =fa aura brûlé | ~fs brûlera | -pqp avait brûlé | fa_by | dans dix minutes} !
+= Isn’t he here? That’s odd. He must have missed his train. Or else he must have forgotten that the clocks changed. Right, as soon as he gets here, we’ll sit down to eat. In ten minutes, the roast will have burnt!
+
+@ futur-anterieur-b2-03
+En 2040, les Montréalais {ne plus se souvenir | =fs ne se souviendront plus | -fa ne se seront plus souvenus | -cond ne se souviendraient plus | forecast | en 2040} de ce chantier. Le nouveau pont {remplacer | =fa aura remplacé | -fs remplacera | -pqp avait remplacé | fa_by | en 2040} l’ancien depuis longtemps. Les ouvriers, eux, {prendre | =fa auront pris | ~fs prendront | -imp prenaient | fa_by} leur retraite. Et nous, est-ce que nous {déménager | =fa aurons déménagé | ~fs déménagerons | -pqp avions déménagé | fa_by}, ou est-ce que nous {attendre | =fs attendrons | -fa aurons attendu | -imp attendions | forecast} toujours l’autobus au même coin de rue ?
+= In 2040, Montrealers won’t remember this building site. The new bridge will have replaced the old one long before. The workers will have retired. And as for us, will we have moved, or will we still be waiting for the bus on the same street corner?
+
+@ futur-anterieur-b2-04
+— Une fois que vous {remplir | =fa aurez rempli | -pqp aviez rempli | -fs remplirez | fa_first | une fois que} le questionnaire, vous {le déposer | =fs le déposerez | ~fp allez le déposer | -fa l’aurez déposé | order} dans la boîte bleue. Nous {vous rappeler | =fs vous rappellerons | ~fp allons vous rappeler | -fa vous aurons rappelé | promise} quand le jury {se réunir | =fa se sera réuni | ~fs se réunira | -imp se réunissait | fa_first | quand}. — Et si je n’ai pas de nouvelles ? — C’est que nous {perdre | =fa aurons perdu | ~pc avons perdu | -fs perdrons | guess_fa} votre dossier. Ça arrive.
+= “Once you’ve filled in the questionnaire, drop it in the blue box. We’ll call you back when the panel has met.” “And if I don’t hear from you?” “That’ll mean we’ve lost your file. It happens.”
+
+@ futur-anterieur-b2-05
+Lorsque la neige {fondre | =fa aura fondu | ~fs fondra | -pqp avait fondu | fa_first | lorsque}, on {voir | =fs verra | ~fp va voir | -fa aura vu | plan} l’état du toit. Pour l’instant, tout est blanc. J’espère que les tuiles {tenir | =fa auront tenu | ~fs tiendront | ~pres tiennent | -pqp avaient tenu | fa_by}. L’an dernier, après l’hiver, il {en manquer | =imp en manquait | -fa en aura manqué | -fs en manquera | scene | l’an dernier} vingt. Cette année, papa {finir | =fa aura fini | -imp finissait | -pqp avait fini | fa_by | avant avril} les réparations avant avril, il me l’a juré.
+= Once the snow has melted, we’ll see what state the roof’s in. For now, everything’s white. I hope the tiles will have held. Last year, after the winter, twenty were missing. This year, Dad will have finished the repairs before April, he swore it to me.
+
+@ futur-anterieur-b2-06
+Demain, à cette heure-ci, {je passer | =fa j’aurai passé | -imp je passais | -pqp j’avais passé | fa_by | demain, à cette heure-ci} mon dernier examen. {Je rendre | =fa J’aurai rendu | -imp Je rendais | -pqp J’avais rendu | fa_by} ma copie, {je dire | =fa j’aurai dit | -imp je disais | -pqp j’avais dit | fa_by} au revoir aux profs, et {je être | =fs je serai | -fa j’aurai été | -imp j’étais | by_then} allongée dans l’herbe. Mais aussitôt que les résultats {tomber | =fs tomberont | ~fa seront tombés | ~pres tombent | -imp tombaient | quand_fut | aussitôt que}, {je recommencer | =fs je recommencerai | ~fp je vais recommencer | -fa j’aurai recommencé | forecast} à m’inquiéter. On ne se refait pas.
+= This time tomorrow, I’ll have sat my last exam. I’ll have handed in my paper, I’ll have said goodbye to the teachers, and I’ll be lying in the grass. But as soon as the results come out, I’ll start worrying again. You can’t change who you are.
+
+@ futur-anterieur-b2-07
+Tu {comprendre | =fa auras compris | ~pc as compris | -imp comprenais | guess_fa}, j’imagine : je ne vends pas la maison. Quand les enfants {grandir | =fa auront grandi | -imp grandissaient | -pqp avaient grandi | fa_first | quand}, ils {en faire | =fs en feront | ~fp vont en faire | -fa en auront fait | plan} ce qu’ils {vouloir | =fs voudront | -pc ont voulu | -imp voulaient | forecast}. D’ici là, {je repeindre | =fa j’aurai repeint | -imp je repeignais | -pqp j’avais repeint | fa_by | d’ici là} les volets au moins deux fois. Ne ris pas ! C’est mon seul exercice.
+= You’ll have understood, I imagine: I’m not selling the house. When the children have grown up, they’ll do what they like with it. By then, I’ll have repainted the shutters at least twice. Don’t laugh! It’s my only exercise.
+
+@@ futur-anterieur-b2-08
+a: fa | Quand tu arriveras, j’aurai mangé. | The meal will be over before then. | Le repas sera fini avant.
+b: fs | Quand tu arriveras, je mangerai. | You’ll have your meal at that moment. | Vous mangerez à ce moment-là.
+
+@@ futur-anterieur-b2-09
+a: fa | Il aura encore perdu ses clés. | It’s your guess about what has happened. | C’est une supposition sur ce qui est arrivé.
+b: pc | Il a encore perdu ses clés. | You know it’s what happened. | Vous savez que c’est arrivé.
+
+@@ futur-anterieur-b2-10
+a: fa | À huit heures, elle sera partie. | You won’t find her there at eight. | À huit heures, elle ne sera plus là.
+b: fs | À huit heures, elle partira. | Eight is when she sets off. | Huit heures, c’est l’heure de son départ.
+
+@@ futur-anterieur-b2-11
+a: fp | Je vais finir le livre. | You’re about to get to the end. | Vous êtes sur le point de le terminer.
+b: fs | Je finirai le livre. | You promise to finish it, without saying when. | Vous promettez de le finir, sans dire quand.
+c: fa | J’aurai fini le livre dimanche. | By Sunday, there’ll be no pages left. | Dimanche, il ne restera plus de pages.
+
+@@ futur-anterieur-b2-12
+a: fa | Dès qu’il aura payé, il partira. | He pays first, and only then leaves. | Il paie d’abord, et part ensuite.
+b: fs | Quand il paiera, il râlera. | He’ll grumble while he’s paying. | Il râlera en payant.
+
+@ futur-conditionnel-b2-01
+Selon la presse, le ministre {démissionner | =cond démissionnerait | -condp aurait démissionné | -imp démissionnait | news | selon} dès ce soir. Son entourage affirme pourtant qu’il {rester | =fs restera | ~fp va rester | -condp serait resté | -imp restait | fut_now | affirme} jusqu’aux élections. En mars, il avait juré qu’il {ne jamais céder | =cond ne céderait jamais | ~fs ne cédera jamais | -pres ne cède jamais | fut_past | juré}. Un collègue {surprendre | =condp aurait surpris | -fs surprendra | -cond surprendrait | news_past} une conversation dans l’ascenseur. À suivre, donc.
+= According to the press, the minister is said to be resigning this very evening. Those close to him, though, say he’ll stay until the elections. In March, he’d sworn he would never give in. A colleague is said to have overheard a conversation in the lift. To be continued, then.
+
+@ futur-conditionnel-b2-02
+Une tempête {frapper | =condp aurait frappé | -fs frappera | -subp ait frappé | news_past | d’après} la côte cette nuit, d’après les premiers témoignages. Il {y avoir | =cond y aurait | -fs y aura | -imp y avait | news | d’après} une dizaine de blessés, mais la préfecture ne confirme rien. Elle avait pourtant annoncé que le vent {ne pas dépasser | =cond ne dépasserait pas | -fs ne dépassera pas | -pres ne dépasse pas | fut_past | annoncé} les cent kilomètres à l’heure. Les écoles {rester | =fs resteront | ~fp vont rester | -condp seraient restées | -imp restaient | plan | demain} fermées demain.
+= A storm is reported to have hit the coast last night, according to the first accounts. There are said to be about ten people injured, but the authorities are confirming nothing. And yet they’d announced that the wind wouldn’t go above a hundred kilometres an hour. Schools will be closed tomorrow.
+
+@ futur-conditionnel-b2-03
+Enfant, j’étais persuadé que {je devenir | =cond je deviendrais | -fs je deviendrai | -fp je vais devenir | fut_past | persuadé} chef d’orchestre. Je pensais qu’une fois adulte, {je porter | =cond je porterais | -fs je porterai | -fp je vais porter | fut_past | pensais} une queue-de-pie tous les jours. Aujourd’hui, je dirige une équipe de plombiers, et je crois que {je ne pas changer | =fs je ne changerai pas | ~cond je ne changerais pas | -imp je ne changeais pas | fut_now} de métier. Cela dit, {je donner | =cond je donnerais | -fs je donnerai | -imp je donnais | dream} cher pour tenir une baguette, ne serait-ce qu’une fois.
+= As a child, I was convinced I’d become a conductor. I thought that once I was grown up, I’d wear tails every day. Today, I run a team of plumbers, and I don’t think I’ll change jobs. That said, I’d give a lot to hold a baton, if only once.
+
+@ futur-conditionnel-b2-04
+Il était dix heures. Dans une heure, elle {revoir | =cond reverrait | -pc a revu | -pqp avait revu | fut_past} son frère, après vingt ans de silence. Que lui {dire | =cond dirait-elle | -fs dira-t-elle | -pc a-t-elle dit | fut_past} ? {Le reconnaître | =cond Le reconnaîtrait-elle | -fs Le reconnaîtra-t-elle | -pqp L’avait-elle reconnu | fut_past} seulement ? À l’aéroport, un inconnu {agiter | =imp agitait | -subp ait agité | -pqp avait agité | scene} une pancarte : « Ta moustache n’a pas changé. »
+= It was ten o’clock. In an hour, she’d see her brother again, after twenty years of silence. What would she say to him? Would she even recognise him? At the airport, a stranger was waving a sign: “Your moustache hasn’t changed.”
+
+@ futur-conditionnel-b2-05
+— On m’a dit que vous {chercher | =imp cherchiez | ~pres cherchez | -fs chercherez | said_imp | dit} un comptable. {Je pouvoir | =cond Je pourrais | ~pres Je peux | -imp Je pouvais | polite} commencer lundi. — C’est exact. Il nous {falloir | =cond faudrait | ~pres faut | -pqp avait fallu | polite} quelqu’un de discret. Mon associé pensait que nous {ne jamais trouver | =cond ne trouverions jamais | -fs ne trouverons jamais | -pres ne trouvons jamais | fut_past | pensait} ! {Je vous confirmer | =fs Je vous confirmerai | ~pres Je vous confirme | ~fp Je vais vous confirmer | -cond Je vous confirmerais | promise} tout ça par écrit.
+= “I’ve been told you’re looking for an accountant. I could start on Monday.” “That’s right. We’d need someone discreet. My partner thought we’d never find anyone! I’ll confirm all this in writing.”
+
+@@ futur-conditionnel-b2-06
+a: cond | Le suspect serait en Belgique. | It’s what people say. The paper isn’t sure. | On le dit. Le journal n’en est pas sûr.
+b: pres | Le suspect est en Belgique. | The paper gives it as a fact. | Le journal le donne comme un fait.
+
+@@ futur-conditionnel-b2-07
+a: condp | L’accident aurait fait deux morts. | The figure hasn’t been confirmed. | Le chiffre n’est pas confirmé.
+b: pc | L’accident a fait deux morts. | The figure is certain. | Le chiffre est sûr.
+
+@@ futur-conditionnel-b2-08
+a: fs | Il est naïf : il croira n’importe quoi. | You expect people to fool him, and it’s coming. | Vous pensez qu’on va le tromper, et que ça va arriver.
+b: cond | Il est naïf : il croirait n’importe quoi. | It’s only a supposition: if someone told him things. | Ce n’est qu’une supposition : si on lui racontait des choses.
+
+@@ futur-conditionnel-b2-09
+a: cond | Elle a dit qu’elle passerait. | She talked about a later visit. | Elle a parlé d’une visite à venir.
+b: pqp | Elle a dit qu’elle était passée. | She talked about a visit already made. | Elle a parlé d’une visite déjà faite.
+
+@ si-b2-01
+Si la rivière {monter | =pres monte | -fs montera | -cond monterait | si_real_if | si} encore, il {falloir | =fs faudra | ~fp va falloir | -imp fallait | si_real_then} évacuer le camping. Si on {construire | =pqp avait construit | -condp aurait construit | -cond construirait | si_past_if | si} une digue en 2005, on {ne pas être | =cond ne serait pas | -fs ne sera pas | -pres n’est pas | si_mixed} là aujourd’hui. Le maire répète que si on l’{écouter | =pqp avait écouté | -condp aurait écouté | -cond écouterait | si_past_if | si}, personne {avoir | =cond n’aurait | -fs n’aura | -pc n’a eu | si_mixed} les pieds dans l’eau.
+= If the river rises any further, the campsite will have to be evacuated. If a dyke had been built in 2005, we wouldn’t be in this situation today. The mayor keeps saying that if people had listened to him, nobody would have their feet in the water.
+
+@ si-b2-02
+— Si tu {avoir | =imp avais | -cond aurais | -condp aurais eu | si_unreal_if | si} un peu de patience, tu {savoir | =cond saurais déjà | ~condp aurais déjà su | -fs sauras déjà | si_unreal_then} jouer cette sonate. — Et si toi, tu {jouer | =pqp avais joué | -condp aurais joué | -cond jouerais | si_past_if | et si} moins fort hier, les voisins {dormir | =condp auraient dormi | -cond dormiraient | -fs dormiront | si_past_then} ! — Très drôle. Si tu {continuer | =pres continues | -fs continueras | -cond continuerais | si_real_if | si}, {je passer | =fs je passerai | ~fp je vais passer | ~pres je passe | -imp je passais | si_real_then} à la batterie.
+= “If you had a bit of patience, you’d already be able to play this sonata.” “And if you’d practised less loudly yesterday, the neighbours would have slept!” “Very funny. If you go on, I’ll switch to the drums.”
+
+@ si-b2-03
+Si vous {trouver | =pc avez trouvé | ~pres trouvez | -cond trouveriez | si_done_if | si} une alliance dans votre soupe, c’est la mienne ! Je l’ai perdue en épluchant les carottes. Si mon mari {l’apprendre | =pres l’apprend | ~imp l’apprenait | -cond l’apprendrait | si_real_if | si}, il {en rire | =fs en rira | ~fp va en rire | -cond en rirait | -imp en riait | si_real_then} pendant dix ans. Si {je l’enlever | =pqp je l’avais enlevée | -condp je l’aurais enlevée | -cond je l’enlèverais | si_past_if | si} avant de cuisiner, rien de tout ça {arriver | =condp ne serait arrivé | ~cond n’arriverait | -fs n’arrivera | si_past_then}.
+= If you’ve found a wedding ring in your soup, it’s mine! I lost it while peeling the carrots. If my husband finds out, he’ll laugh about it for ten years. If I’d taken it off before cooking, none of this would have happened.
+
+@@ si-b2-04
+a: imp | S’il venait, on fêterait ça. | It isn’t likely, but it’s still possible. | C’est peu probable, mais encore possible.
+b: pqp | S’il était venu, on aurait fêté ça. | He didn’t come. It’s too late. | Il n’est pas venu. C’est trop tard.
+
+@@ si-b2-05
+a: cond | Si tu avais dormi, tu serais en forme. | It’s about how you are today. | On parle de votre état aujourd’hui.
+b: condp | Si tu avais dormi, tu aurais gagné. | It’s about something that’s already lost. | On parle de ce qui est déjà perdu.
+
+@@ si-b2-06
+a: imp | Si on allait au cinéma ? | You’re suggesting it for tonight. | Vous le proposez pour ce soir.
+b: pqp | Ah, si on était allés au cinéma ! | You’re sorry you didn’t go. | Vous regrettez de ne pas y être allé.
+
+@ conditionnel-passe-b2-01
+Ce matin, {je devoir | =condp j’aurais dû | -pc j’ai dû | -cond je devrais | regret} prendre le train. Coincé depuis deux heures dans les bouchons, je mange des chips tièdes. Avec le TGV, {je arriver | =condp je serais arrivé | -fs j’arriverai | -pc je suis arrivé | would_have | avec} à midi. On {déjeuner | =condp aurait déjeuné | -fs déjeunera | -pc a déjeuné | would_have} au bord du canal, Juliette et moi. Elle m’{attendre | =condp aurait attendu | ~cond attendrait | -fs attendra | would_have} avec son chapeau jaune. Au lieu de ça, {je regarder | =pres je regarde | -condp j’aurais regardé | -pqp j’avais regardé | now_on} un camion.
+= I should have taken the train this morning. Stuck in traffic for two hours, I’m eating lukewarm crisps. With the TGV, I’d have arrived at noon. Juliette and I would have had lunch by the canal. She’d have been waiting for me in her yellow hat. Instead, I’m looking at a lorry.
+
+@ conditionnel-passe-b2-02
+— Tu {pouvoir | =condp aurais pu | -pc as pu | -pres peux | reproach} me prévenir ! Si {je savoir | =pqp j’avais su | -condp j’aurais su | -cond je saurais | si_past_if | si} que ta mère venait, {je ranger | =condp j’aurais rangé | -cond je rangerais | -pqp j’avais rangé | si_past_then} l’appartement. {Je acheter | =condp J’aurais acheté | -cond J’achèterais | -pqp J’avais acheté | si_past_then} autre chose que des nouilles. — Elle m’a appelé il y a dix minutes ! Même si {je te le dire | =pqp je te l’avais dit | -condp je te l’aurais dit | -cond je te le dirais | si_past_if | même si}, tu {ne pas avoir | =condp n’aurais pas eu | ~cond n’aurais pas | -pqp n’avais pas eu | si_past_then} le temps.
+= “You could have warned me! If I’d known your mother was coming, I’d have tidied the flat. I’d have bought something other than noodles.” “She called me ten minutes ago! Even if I’d told you, you wouldn’t have had time.”
+
+@ conditionnel-passe-b2-03
+À vingt ans, Joël {aimer | =condp aurait aimé | -fs aimera | -cond aimerait | wish} être marin. Son père {lui trouver | =pc lui a trouvé | -condp lui aurait trouvé | -cond lui trouverait | happened} une place à l’usine, et il {accepter | =pc a accepté | -condp aurait accepté | -cond accepterait | then}. « Sans cette usine, {je ne jamais rencontrer | =condp je n’aurais jamais rencontré | -cond je ne rencontrerais jamais | -pqp je n’avais jamais rencontré | would_have | sans} ta mère », me dit-il souvent. Et moi, {je ne pas naître | =condp je ne serais pas né | -cond je ne naîtrais pas | -pqp je n’étais pas né | would_have} ! Tout de même, il garde un compas dans sa boîte à outils.
+= At twenty, Joël would have liked to be a sailor. His father found him a job at the factory, and he accepted. “Without that factory, I’d never have met your mother,” he often tells me. And I wouldn’t have been born! All the same, he keeps a compass in his toolbox.
+
+@ conditionnel-passe-b2-04
+On {dire | =condp aurait dit | ~cond dirait | -fs dira | seemed} un décor de film : pas un chat dans les rues de Gordes. En réalité, le village attendait le Tour de France. Sans mon beau-frère, {je rater | =condp j’aurais raté | -cond je raterais | -pqp j’avais raté | would_have | sans} l’arrivée. Il {falloir | =condp aurait fallu | ~cond faudrait | ~pc a fallu | -sub faille | regret} venir la veille pour avoir une bonne place. Un coureur {me lancer | =pc m’a lancé | -condp m’aurait lancé | -imp me lançait | happened} sa gourde. {Je vouloir | =condp J’aurais voulu | ~pc J’ai voulu | -fs Je voudrai | wish} lui dire merci, mais il était déjà loin.
+= It looked like a film set: not a soul in the streets of Gordes. In fact, the village was waiting for the Tour de France. Without my brother-in-law, I’d have missed the finish. We should have come the day before to get a good spot. A rider threw me his bottle. I’d have liked to thank him, but he was already far away.
+
+@ conditionnel-passe-b2-05
+— Le médecin est formel : une heure de plus, et il {être | =condp aurait été | ~cond serait | -pqp avait été | would_have | une heure de plus} trop tard. Heureusement que la voisine {entendre | =pc a entendu | -condp aurait entendu | -cond entendrait | happened} le bruit de la chute. Elle {pouvoir | =condp aurait pu | ~pc a pu | -fs pourra | would_have} croire à un meuble qu’on déplace. — Et moi qui lui reprochais d’écouter aux portes ! {Je devoir | =condp J’aurais dû | ~cond Je devrais | -pc J’ai dû | regret} me taire. Demain, {je lui apporter | =fs je lui apporterai | ~fp je vais lui apporter | -condp je lui aurais apporté | promise | demain} des chocolats.
+= “The doctor’s quite clear: one more hour, and it would have been too late. Fortunately, the neighbour heard the sound of the fall. She could have thought it was someone moving furniture.” “And to think I used to tell her off for listening at doors! I should have kept quiet. Tomorrow, I’ll take her some chocolates.”
+
+@ conditionnel-passe-b2-06
+À la place de Nadège, {je refuser | =condp j’aurais refusé | ~cond je refuserais | -fs je refuserai | would_have | à la place de}. Son cousin lui avait promis qu’il {rembourser | =cond rembourserait | ~condp aurait remboursé | -fs remboursera | fut_past | promis} tout avant Noël. Noël est passé. Il {pouvoir | =condp aurait pu | ~cond pourrait | -pc a pu | reproach} au moins téléphoner ! D’après leur tante, il {partir | =condp serait parti | -fs partira | -cond partirait | news_past | d’après} en Argentine il y a deux semaines. Nadège, elle, dit seulement qu’elle {devoir | =condp aurait dû | -fs devra | -pres doit | regret} demander un reçu ce jour-là.
+= In Nadège’s place, I’d have said no. Her cousin had promised her he’d pay everything back before Christmas. Christmas has been and gone. He could at least have phoned! According to their aunt, he left for Argentina two weeks ago. Nadège just says she should have asked for a receipt.
+
+@@ conditionnel-passe-b2-07
+a: condp | Tu aurais dû appeler. | You didn’t call, and it was a mistake. | Vous n’avez pas appelé, et c’était une erreur.
+b: pc | Tu as dû appeler. | You were forced to, or it seems you did. | Vous y avez été obligé, ou il semble que vous l’ayez fait.
+c: cond | Tu devrais appeler. | It’s advice, and there’s still time. | C’est un conseil, et il est encore temps.
+
+@@ conditionnel-passe-b2-08
+a: condp | J’aurais aimé vivre à Naples. | It didn’t happen, and you’re a little sorry. | Cela ne s’est pas fait, et vous le regrettez un peu.
+b: cond | J’aimerais vivre à Naples. | It’s a dream you still have. | C’est un rêve que vous avez encore.
+
+@@ conditionnel-passe-b2-09
+a: condp | Il aurait pu gagner. | He had a chance, but he didn’t win. | Il avait une chance, mais il n’a pas gagné.
+b: pc | Il a pu gagner. | He managed to win, or perhaps he won. | Il a réussi à gagner, ou il a peut-être gagné.
+
+@@ conditionnel-passe-b2-10
+a: condp | Sans toi, je serais tombé. | You were there, and nothing happened. | Vous étiez là, et rien n’est arrivé.
+b: cond | Sans toi, je tomberais. | You still need that person to hold you up. | Vous avez encore besoin de cette personne pour tenir debout.
+
+@ subjonctif-indicatif-b2-01
+Il est exclu que nous {vendre | =sub vendions | -pres vendons | -fs vendrons | s_doubt | il est exclu que} la ferme, a dit ma tante, même si le toit {fuir | =pres fuit | -sub fuie | -subp ait fui | i_even_if | même si}. Elle reconnaît que les temps {être | =pres sont | -sub soient | -subp aient été | i_say | reconnaît que} durs, mais elle refuse qu’un promoteur {détruire | =sub détruise | -pres détruit | -fs détruira | s_want | refuse que} l’étang. Son voisin redoute qu’elle {finir | =sub ne finisse | -pres ne finit | -fs ne finira | s_fear | redoute que} ruinée. Moi, je constate surtout qu’elle {tenir | =pres tient | -sub tienne | -subp ait tenu | i_sure | constate} bon depuis trente ans.
+= “It’s out of the question for us to sell the farm,” said my aunt, even if the roof leaks. She admits times are hard, but she won’t have a developer destroying the pond. Her neighbour fears she’ll end up ruined. What I mostly see is that she’s held firm for thirty years.
+
+@ subjonctif-indicatif-b2-02
+Le comité souhaite que chacun {pouvoir | =sub puisse | -pres peut | -fs pourra | s_want | souhaite que} s’exprimer, pourvu que les interventions {être | =sub soient | -pres sont | -fs seront | s_unless | pourvu que} brèves. On m’a chargée de vous rappeler que la salle {devoir | =pres doit | -sub doive | -subp ait dû | i_say | rappeler que} être libre à dix-huit heures. Après que madame Roy {parler | =fa aura parlé | -subp ait parlé | -sub parle | i_after | après que}, nous voterons. Il est essentiel que vous {signer | =sub signiez | -pres signez | -fs signerez | s_must | il est essentiel que} la feuille avant de partir.
+= The committee wants everyone to be able to speak, provided contributions are brief. I’ve been asked to remind you that the room has to be free by six. After Ms Roy has spoken, we’ll vote. It’s essential that you sign the sheet before you leave.
+
+@ subjonctif-indicatif-b2-03
+Plus j’y pense, plus je suis convaincu que Tristan {mentir | =pres ment | -sub mente | -subp ait menti | i_sure | convaincu que}. Il prétend qu’il {connaître | =pres ne connaît | -sub ne connaisse | -subp n’ait connu | i_say | prétend que} personne ici, alors que tout le monde {lui dire | =pres lui dit | -sub lui dise | -subp lui ait dit | i_fact | alors que} bonjour ! Il est étonnant que tu {ne pas s’en rendre compte | =sub ne t’en rendes pas compte | -pres ne t’en rends pas compte | -fs ne t’en rendras pas compte | s_judge | il est étonnant que}. Je ne dis pas ça pour que tu {lui faire | =sub lui fasses | -pres lui fais | -fs lui feras | s_purpose | pour que} la tête.
+= The more I think about it, the more I’m convinced Tristan is lying. He claims he doesn’t know anyone here, whereas everyone says hello to him! It’s surprising you haven’t noticed. I’m not saying that so that you’ll give him the cold shoulder.
+
+@ subjonctif-indicatif-b2-04
+Autant que {je savoir | =sub je sache | -cond je saurais | -fs je saurai | s_suppose | autant que je}, le sentier est ouvert. Mais où que vous {aller | =sub alliez | -pres allez | -fs irez | s_whatever | où que}, emportez de l’eau. Quoi que la météo {dire | =sub dise | -pres dit | -fs dira | s_whatever | quoi que}, le vent se lève l’après-midi. J’ai remarqué que chaque randonneur {perdre | =pres perd | -sub perde | -subp ait perdu | i_sure | remarqué que} du temps à midi. Il suffit qu’un seul {se perdre | =sub se perde | -pres se perd | -fs se perdra | s_other | il suffit que} pour que {je devoir | =sub je doive | -pres je dois | -fs je devrai | s_other | pour que} appeler l’hélicoptère.
+= As far as I know, the path’s open. But wherever you go, take some water. Whatever the forecast says, the wind gets up in the afternoon. I’ve noticed that every hiker wastes time at midday. It only takes one of them getting lost for me to have to call the helicopter.
+
+@ subjonctif-indicatif-b2-05
+Bien que le film {faire | =sub fasse | -pres fait | -fs fera | s_although | bien que} trois heures, personne n’a quitté la salle. La critique trouve que l’héroïne {être | =pres est | -sub soit | -subp ait été | i_think | trouve que} trop froide. Pour ma part, je comprends qu’on {pouvoir | =sub puisse | ~pres peut | -fs pourra | s_judge | je comprends que} s’ennuyer, mais je nie que l’histoire {être | =sub soit | ~pres est | -fs sera | s_doubt | je nie que} absurde. Il se trouve que {je connaître | =pres je connais | -sub je connaisse | -subp j’aie connu | i_fact | il se trouve que} une femme comme elle.
+= Although the film’s three hours long, nobody left the cinema. The critics find the heroine too cold. For my part, I can understand that people might get bored, but I deny that the story’s absurd. As it happens, I know a woman like her.
+
+@ subjonctif-indicatif-b2-06
+Je m’attends à ce que le train {avoir | =sub ait | -pres a | -fs aura | s_expect | je m’attends à ce que} du retard, comme toujours. Le contrôleur tient à ce que chaque passager {mettre | =sub mette | -pres met | -fs mettra | s_want | tient à ce que} sa valise en bas. On voit bien qu’il {ne jamais faire | =pc n’a jamais fait | -subp n’ait jamais fait | -sub ne fasse jamais | i_sure | on voit bien que} ce trajet un vendredi ! Le temps que {je finir | =sub je finisse | -pres je finis | -fs je finirai | s_other | le temps que} ma phrase, trois personnes sont assises sur ma valise. J’en conclus qu’une valise {pouvoir | =pres peut | -sub puisse | -subp ait pu | i_sure | j’en conclus que} servir de fauteuil.
+= I’m expecting the train to be late, as always. The conductor insists that every passenger puts their case down below. You can tell he’s never made this journey on a Friday! By the time I finish my sentence, three people are sitting on my case. I conclude that a suitcase can be used as an armchair.
+
+@ subjonctif-indicatif-b2-07
+Nul doute que ce chien {comprendre | =pres comprend | ~sub comprenne | -imp comprenait | i_sure | nul doute que} le français. Dès que je dis « bain », il {fuir | =pres fuit | -sub fuie | -imp fuyait | habit_now | dès que}. Mon mari, bien qu’il {me croire | =sub ne me croie | -pres ne me croit | -fs ne me croira | s_although | bien que} pas, épelle le mot maintenant. Notre fils craint que le chien {apprendre | =sub n’apprenne | -pres n’apprend | -fs n’apprendra | s_fear | craint que} aussi à lire. En attendant qu’il {savoir | =sub sache | -pres sait | -fs saura | s_until | en attendant que}, on lui laisse le journal.
+= There’s no doubt this dog understands French. As soon as I say “bath”, he runs away. My husband, although he doesn’t believe me, spells the word out now. Our son fears the dog will learn to read too. Until he can, we leave him the newspaper.
+
+@ subjonctif-indicatif-b2-08
+D’ici à ce que la mairie {répondre | =sub réponde | -pres répond | -fs répondra | s_until | d’ici à ce que}, les roses auront fané. J’estime que nous {avoir | =pres avons | -sub ayons | -subp ayons eu | i_think | j’estime que} le droit de planter sur ce trottoir. Il n’est pas certain que le voisin {être | =sub soit | ~pres est | -inf être | s_doubt | il n’est pas certain que} d’accord, mais il est évident que ses abeilles, elles, {vouloir | =pres veulent | -sub veuillent | -subp aient voulu | i_sure | il est évident que} des fleurs. De peur qu’on {me voir | =sub ne me voie | -pres ne me voit | -fs ne me verra | s_fear | de peur que}, je jardine la nuit.
+= By the time the town hall replies, the roses will have withered. I consider that we have the right to plant on this pavement. It isn’t certain the neighbour agrees, but it’s obvious that his bees want flowers. For fear of being seen, I garden at night.
+
+@@ subjonctif-indicatif-b2-09
+a: pres | J’admets que tu as raison. | You accept that it’s true. | Vous reconnaissez que c’est vrai.
+b: sub | Admettons que tu aies raison. | You’re supposing it, for the sake of argument. | Vous le supposez, pour discuter.
+
+@ subjonctif-infinitif-b2-01
+Il ne suffit pas {vouloir | =inf de vouloir | ~sub qu’on veuille | -pres:que qu’on veut | inf_general | il ne suffit pas}, il faut encore que l’occasion {être | =sub soit | -pres est | -inf être | s_other | il faut encore que} là. Après {attendre | =infp avoir attendu | -pc elle a attendu | -subp:que qu’elle ait attendu | inf_after | après} dix ans, Rosalie a loué un food truck afin {vendre | =inf de vendre | -sub:que qu’elle vende | -pres:que qu’elle vend | inf_same | afin} ses empanadas. Son père a tenu {peindre | =inf à peindre | -sub:que à ce qu’il peigne | -pres:que qu’il peint | inf_same | tenu} le camion lui-même. Elle craignait qu’il {choisir | =sub ne choisisse | -inf ne choisir | -pres ne choisit | s_other | craignait que} le violet. Il a choisi le violet.
+= It isn’t enough to want something, the chance has to be there too. After waiting ten years, Rosalie rented a food truck to sell her empanadas. Her father insisted on painting the truck himself. She was afraid he’d choose purple. He chose purple.
+
+@ subjonctif-infinitif-b2-02
+À moins {prendre | =inf de prendre | ~sub que vous preniez | -pres:que que vous prenez | inf_same | à moins} la petite route, vous arriverez en retard. Quitte à {se perdre | =inf vous perdre | -pres vous vous perdez | -sub:que que vous vous perdiez | inf_same | quitte à}, autant voir la mer ! Je vous conseille {partir | =inf de partir | -sub:que que vous partiez | -pres:que que vous partez | inf_order | conseille} avant midi, sans que vos cousins {le savoir | =sub le sachent | -inf le savoir | -pres le savent | s_other | sans que}. Sinon, ils vont vouloir {venir | =inf venir | -sub:que qu’ils viennent | -pres viennent | inf_same | vouloir}.
+= Unless you take the back road, you’ll be late. If you’re going to get lost, you might as well see the sea! I’d advise you to leave before noon, without your cousins knowing. Otherwise, they’ll want to come.
+
+@@ subjonctif-infinitif-b2-03
+a: inf | Il a accepté de venir. | He’s the one who’s coming. | C’est lui qui vient.
+b: sub | Il a accepté que je vienne. | He’s letting you come. | Il vous laisse venir.
+
+@@ subjonctif-infinitif-b2-04
+a: infp | Elle regrette d’être partie. | She left, and she’s sorry. | Elle est partie, et elle le regrette.
+b: subp | Elle regrette qu’il soit parti. | He left, and she’s sorry. | Il est parti, et elle le regrette.
+
+@ subjonctif-passe-b2-01
+Je suis soulagée que tu {arriver | =subp sois arrivé | -sub arrives | -pc es arrivé | sp_done | soulagée que} hier sans encombre. Ton père craignait que tu {rater | =subp aies raté | ~sub rates | -pc as raté | sp_done | craignait que} ta correspondance. C’est dommage que tu {ne pas goûter | =subp n’aies pas goûté | -sub ne goûtes pas | -pc n’as pas goûté | sp_done | dommage que} la tourte, avant de partir. Il est possible que le chat {la finir | =subp l’ait finie | ~sub la finisse | -pc l’a finie | sp_done | il est possible que}, d’ailleurs : je le trouve bien calme.
+= I’m relieved you arrived safely yesterday. Your father was afraid you’d missed your connection. It’s a pity you didn’t try the pie before you left. The cat may well have finished it, in fact: I find him very quiet.
+
+@ subjonctif-passe-b2-02
+Bien qu’elle {répéter | =subp ait répété | -sub répète | -pc a répété | sp_done | bien que} pendant des mois, Coralie a oublié sa première réplique. Le metteur en scène est ravi que le souffleur {réagir | =subp ait réagi | ~sub réagisse | -pc a réagi | sp_done | ravi que} si vite. Les critiques, eux, regrettent que la pièce {commencer | =subp ait commencé | ~sub commence | -pc a commencé | sp_done | regrettent que} avec vingt minutes de retard. Il se peut que la reine {perdre | =subp ait perdu | -sub perde | -pc a perdu | sp_done | il se peut que} sa perruque hier soir. Je ne suis pas sûre que, sur le moment, le public {comprendre | =subp ait compris | ~pc a compris | -sub comprenne | sp_done | je ne suis pas sûre que} que ce n’était pas prévu.
+= Although she’d rehearsed for months, Coralie forgot her first line. The director’s delighted that the prompter reacted so quickly. The critics, on the other hand, are sorry the play started twenty minutes late. The queen may have lost her wig last night. I’m not sure that, at the time, the audience realised it wasn’t planned.
+
+@ subjonctif-passe-b2-03
+— Il faut que vous {rendre | =subp ayez rendu | ~sub rendiez | -pc avez rendu | sp_by | avant vendredi} votre rapport avant vendredi. — Impossible ! À moins que Yann {finir | =subp ait fini | -sub finisse | -pc a fini | sp_done | à moins que} les graphiques hier soir, il en manque la moitié. — Je doute même qu’il {ouvrir | =subp ait ouvert | ~sub ouvre | -pc a ouvert | sp_done | je doute même que} le fichier. Bon. Je veux que vous {me dire | =sub me disiez | -pres me dites | -fs me direz | s_want | je veux que} demain matin où vous en êtes.
+= “Your report has to be handed in by Friday.” “Impossible! Unless Yann finished the graphs last night, half of them are missing.” “I doubt he’s even opened the file. Right. I want you to tell me tomorrow morning how far you’ve got.”
+
+@ subjonctif-passe-b2-04
+C’est le meilleur repas que nous {manger | =subp ayons mangé | ~pc avons mangé | -fs mangerons | sp_superl | le meilleur} depuis des années ! Et dire que l’aubergiste avait peur que nous {ne pas aimer | =subp n’ayons pas aimé | ~sub n’aimions pas | -pc n’avons pas aimé | sp_done | peur que}. Elle attend que tous les clients {partir | =subp soient partis | ~sub partent | -pc sont partis | sp_by | attend que} pour dîner à son tour. Il est rare qu’elle {pouvoir | =sub puisse | -pres peut | -fs pourra | s_judge | il est rare que} s’asseoir avant minuit.
+= It’s the best meal we’ve had for years! And to think the innkeeper was afraid we hadn’t liked it. She waits until all the guests have left before having her own dinner. It’s rare for her to be able to sit down before midnight.
+
+@@ subjonctif-passe-b2-05
+a: subp | Je suis contente qu’il soit venu. | He came, and you’re glad. | Il est venu, et vous en êtes contente.
+b: sub | Je suis contente qu’il vienne. | He’s coming, today or later. | Il vient, aujourd’hui ou plus tard.
+
+@@ subjonctif-passe-b2-06
+a: subp | Je doute qu’elle ait compris. | You’re thinking about what was said earlier. | Vous pensez à ce qui a été dit plus tôt.
+b: sub | Je doute qu’elle comprenne. | You’re thinking about now, or about what you’ll tell her. | Vous pensez à maintenant, ou à ce que vous allez lui dire.
+
+@@ subjonctif-passe-b2-07
+a: subp | Attends qu’il ait fini. | Let him get to the end first. | Laisse-le aller au bout.
+b: sub | Il faut qu’il finisse. | He has to get to the end. | Il doit aller jusqu’au bout.
+
+@@ subjonctif-sens-b2-01
+a: pres | Je cherche une dame qui a un chien noir. | You have a certain lady in mind. She exists. | Vous pensez à une dame précise. Elle existe.
+b: sub | Je cherche une dame qui ait un chien noir. | Any lady will do, if there is one. | N’importe quelle dame convient, s’il y en a une.
+
+@@ subjonctif-sens-b2-02
+a: pres | On a un guide qui sait le basque. | The guide is there, and speaks Basque. | Le guide est là, et il parle basque.
+b: sub | On veut un guide qui sache le basque. | You haven’t found one yet. | Vous n’en avez pas encore trouvé.
+
+@@ subjonctif-sens-b2-03
+a: pres | Il parle de sorte que tout le monde comprend. | Everyone does understand him. | Tout le monde le comprend vraiment.
+b: sub | Il parle de sorte que tout le monde comprenne. | It’s what he’s trying to do. It may not work. | C’est son but. Ça ne marche pas forcément.
+
+@@ subjonctif-sens-b2-04
+a: pres | Dis-lui que je suis prête. | You want them to be told a fact. | Vous voulez qu’on lui donne une information.
+b: sub | Dis-lui qu’il soit prêt. | You want them to be told to do something. | Vous voulez qu’on lui donne un ordre.
+
+@@ subjonctif-sens-b2-05
+a: pres | Je comprends qu’il est fâché. | You’ve worked it out: he’s angry. | Vous vous en rendez compte : il est fâché.
+b: sub | Je comprends qu’il soit fâché. | You think he’s right to be angry. | Vous trouvez sa colère normale.
+
+@@ subjonctif-sens-b2-06
+a: pres | J’entends qu’il vient. | You’ve been told about it, or you can hear him coming. | On vous l’a dit, ou vous l’entendez arriver.
+b: sub | J’entends qu’il vienne. | You insist on it. It sounds formal. | Vous l’exigez. C’est un tour soutenu.
+
+@@ subjonctif-sens-b2-07
+a: pres | Le fait est qu’elle a raison. | You’re stating that she’s right. | Vous affirmez qu’elle a raison.
+b: sub | Le fait qu’elle ait raison m’énerve. | You’re reacting to her being right. | Vous réagissez au fait qu’elle a raison.
+
+@@ subjonctif-sens-b2-08
+a: pres | Il me semble qu’il pleut. | It’s your own impression, and you believe it. | C’est votre impression, et vous y croyez.
+b: sub | Il semble qu’il pleuve. | You’re going by appearances, and staying careful. | Vous vous fiez aux apparences, avec prudence.
+
+@@ subjonctif-sens-b2-09
+a: pc | Il a insisté sur le fait que j’ai menti. | He’s saying that you lied. | Il affirme que vous avez menti.
+b: sub | Il a insisté pour que je mente. | He wanted you to lie. | Il voulait que vous mentiez.
+
+@@ subjonctif-sens-b2-10
+a: pres | J’imagine qu’il pleut : tu es trempé. | You take it as true, because of a sign. | Vous le tenez pour vrai, à cause d’un indice.
+b: sub | Imaginons qu’il pleuve : que ferez-vous ? | You imagine it, to see what would follow. | Vous l’imaginez, pour voir la suite.
+
+@@ subjonctif-sens-b2-11
+a: pres | Elle crie si fort que je l’entends d’ici. | You can hear her. | Vous l’entendez vraiment.
+b: sub | Elle crie pour que je l’entende d’ici. | She wants you to hear her. | Elle veut que vous l’entendiez.
+
+@@ subjonctif-sens-b2-12
+a: pres | Tu crois qu’il est malade ? | You’re simply asking. | Vous posez simplement la question.
+b: sub | Croyez-vous qu’il soit malade ? | You’re asking formally, and you have your doubts. | Vous posez la question dans un style soutenu, et vous en doutez.
+
+@@ subjonctif-sens-b2-13
+a: pres | Je ne dis pas qu’elle ment. | Perhaps she is lying: you’re only saying nothing about it. | Peut-être qu’elle ment : vous ne vous prononcez pas.
+b: sub | Je ne dis pas qu’elle mente. | You’re keeping your distance from the idea that she lies. | Vous prenez vos distances avec cette idée.
+
+@@ subjonctif-sens-b2-14
+a: pres | C’est le seul train qui part à l’heure. | You’ve checked: no other does. | Vous le savez : aucun autre ne le fait.
+b: sub | C’est le seul train qui parte à l’heure. | You’re giving your opinion, with some feeling. | C’est votre jugement, avec un peu d’émotion.
+
+@@ subjonctif-sens-b2-15
+a: fs | Je prendrai la chambre qui sera au calme. | You already expect one of the rooms to be quiet. | Vous pensez qu’une des chambres le sera.
+b: sub | Je voudrais une chambre qui soit au calme. | It’s your wish, and there may not be one. | C’est votre souhait, et il n’y en a peut-être pas.
+
+@@ subjonctif-sens-b2-16
+a: pres | Heureusement qu’il vient. | You’re glad, and it’s a fact. After this word, use the indicatif. | Vous êtes content, et c’est un fait. Après ce mot, on met l’indicatif.
+b: sub | Je suis heureux qu’il vienne. | It’s a feeling about it. After this one, use the subjonctif. | C’est un sentiment. Ici, on met le subjonctif.
+
+@ subjonctif-sens-b2-17
+— Allô ? Je cherche la personne qui {perdre | =pc a perdu | -subp ait perdu | -sub perde | i_exists} un gant bleu dans la ligne 6. Je l’ai ici, dans ma main. — C’est moi ! Enfin, c’est mon fils. Existe-t-il encore des gens qui {être | =sub soient | ~pres sont | -imp étaient | s_exists | existe-t-il} honnêtes ? — Il y en a au moins un qui {être | =pres est | -sub soit | -subp ait été | i_exists} dans le métro à huit heures du matin.
+= “Hello? I’m looking for the person who lost a blue glove on line 6. I have it here, in my hand.” “It’s me! Well, it’s my son. Are there still people who are honest?” “There’s at least one who’s on the metro at eight in the morning.”
+
+@ subjonctif-sens-b2-18
+— Nous voulons un gâteau qui {tenir | =sub tienne | ~cond tiendrait | ~fs tiendra | -imp tenait | s_look | un gâteau} trois jours sans frigo, qui {être | =sub soit | ~cond serait | ~fs sera | -imp était | s_look | un gâteau} végane, et qui {plaire | =sub plaise | ~cond plairait | ~fs plaira | -imp plaisait | s_look | un gâteau} à mon oncle. — J’ai justement une recette qui {convenir | =pres convient | -sub convienne | -subp ait convenu | i_exists}. Elle vient de ma mère, qui {faire | =imp faisait | -sub fasse | -subp ait fait | i_exists} ce gâteau pour ses traversées à la voile.
+= “We want a cake that will keep for three days without a fridge, that’s vegan, and that my uncle will like.” “As it happens, I have a recipe that fits. It comes from my mother, who used to make this cake for her sailing trips.”
+
+@ subjonctif-sens-b2-19
+Crie-lui qu’il {descendre | =sub descende | -imp descendait | -fs descendra | s_order | crie-lui que} tout de suite : la branche craque ! Je lui ai pourtant répété que cet arbre {être | =imp était | ~pres est | -sub soit | -subp ait été | i_say | répété que} mort. Il est monté si haut que {je voir | =pres je ne vois | -sub je ne voie | i_result | si haut que} plus que ses chaussures. Tenez le drap de façon qu’il {pouvoir | =sub puisse | -pres peut | -imp pouvait | s_aim | de façon que} sauter dedans.
+= Shout to him to come down right away: the branch is cracking! And I’d told him again and again that this tree was dead. He’s climbed so high that I can only see his shoes. Hold the sheet so that he can jump into it.
+
+@ subjonctif-sens-b2-20
+Le professeur a rangé les chaises de manière qu’on {pouvoir | =sub puisse | ~imp pouvait | -fs pourra | s_aim | de manière que} danser. Résultat : il y avait tellement de place que personne {oser | =pc n’a osé | -subp n’ait osé | -sub n’ose | i_result | tellement de place que} commencer. Il a alors demandé que quelqu’un {éteindre | =sub éteigne | -pres éteint | -imp éteignait | s_want | demandé que} la moitié des lampes. Il se trouve que l’obscurité {rendre | =pres rend | -sub rende | -subp ait rendu | i_fact | il se trouve que} courageux.
+= The teacher put the chairs away so that people could dance. The result: there was so much room that nobody dared to start. He then asked for someone to turn off half the lamps. Darkness, as it happens, makes people brave.
+
+@ subjonctif-sens-b2-21
+Il semble que la réunion {être | =sub soit | ~pres est | -inf être | s_seems | il semble que} annulée. En tout cas, il me semble que Rosa {le dire | =pc l’a dit | -subp l’ait dit | -sub le dise | i_seems_me | il me semble que}. Écris-lui qu’elle nous {répondre | =sub réponde | -pres répond | -fs répondra | s_order | écris-lui que} avant midi, et écris-lui aussi que son parapluie {être | =pres est | -sub soit | -subp ait été | i_say | écris-lui que} chez moi. Le fait qu’il {pleuvoir | =sub pleuve | ~pres pleut | -imp pleuvait | s_fact | le fait que} devrait la décider.
+= The meeting seems to have been cancelled. In any case, I think Rosa said so. Write and tell her to answer us before noon, and tell her too that her umbrella’s at my place. The fact that it’s raining should make up her mind.
+
+@ conditionnel-passe-b2-11
+Avec un peu de chance, nous {voir | =condp aurions vu | -pqp avions vu | -pc avons vu | would_have | avec un peu de chance} une aurore boréale. Trois nuits dehors, à Kuujjuaq, et rien ! Le guide nous a montré ses photos de la semaine d’avant : il {falloir | =condp aurait fallu | -pc a fallu | -sub faille | regret} venir plus tôt. {Je donner | =condp J’aurais donné | ~cond Je donnerais | -pc J’ai donné | -fs Je donnerai | would_have} n’importe quoi pour une seule lueur verte. Et puis, dans l’avion du retour, le pilote {éteindre | =pc a éteint | -condp aurait éteint | -cond éteindrait | happened} les lumières. Sans ce pilote, {je dormir | =condp j’aurais dormi | -pc j’ai dormi | -fs je dormirai | would_have | sans} pendant le plus beau spectacle de ma vie.
+= With a bit of luck, we’d have seen the northern lights. Three nights outside, in Kuujjuaq, and nothing! The guide showed us his photos from the week before: we should have come earlier. I’d have given anything for a single green glow. And then, on the plane home, the pilot turned off the lights. Without that pilot, I’d have slept through the most beautiful show of my life.
+
+@ conditionnel-passe-b2-12
+Personne ne sait ce que ce tableau {devenir | =condp serait devenu | ~cond deviendrait | -pqp était devenu | would_have} sans la concierge. Sans elle, les ouvriers {le jeter | =condp l’auraient jeté | -pc l’ont jeté | -cond le jetteraient | would_have | sans elle} avec les gravats. Elle l’a accroché dans sa loge. Un expert estime qu’on {pouvoir | =condp aurait pu | -pc a pu | -fs pourra | would_have} le vendre deux millions dès 1990. « Qu’est-ce que {je faire | =condp j’aurais fait | ~cond je ferais | -pc j’ai fait | would_have} de deux millions ? » {demander | =pres demande-t-elle | -fa aura-t-elle demandé | now_on}. Elle garde le sourire, et le clou, toujours au mur.
+= Nobody knows what would have become of this painting without the caretaker. Without her, the workmen would have thrown it out with the rubble. She hung it in her lodge. An expert reckons it could have been sold for two million as early as 1990. “What would I have done with two million?” she asks. She still has her smile, and the nail, still in the wall.
+
+@ conditionnel-passe-b2-13
+— Vous {pouvoir | =condp auriez pu | ~imp pouviez | -pc avez pu | reproach} frapper avant d’entrer ! — {Je frapper | =condp J’aurais frappé | -cond Je frapperais | -pc J’ai frappé | si_past_then | si} si j’avais trouvé la porte. Elle est par terre. — Ah. Le vent, sans doute. Hier, le peintre {devoir | =condp aurait dû | -fs devra | -cond devrait | reproach} la fixer, mais il {partir | =pc est parti | -subp soit parti | -cond partirait | happened} avant l’heure. Un vrai professionnel {finir | =condp aurait fini | -pc a fini | -pqp avait fini | would_have} le travail. — Le vrai professionnel, c’est moi. Je viens pour la porte.
+= “You could have knocked before coming in!” “I’d have knocked if I’d found the door. It’s on the floor.” “Ah. The wind, no doubt. Yesterday, the painter should have hung it, but he left early. A real professional would have finished the job.” “I’m the real professional. I’ve come about the door.”
+
+@ subjonctif-passe-b2-08
+Le musée se réjouit que tant de visiteurs {venir | =subp soient venus | -sub viennent | -pc sont venus | sp_done | se réjouit que} dimanche dernier. On regrette seulement que, ce jour-là, quelqu’un {toucher | =subp ait touché | -sub touche | -pc a touché | sp_done | regrette} le marbre avec des doigts pleins de confiture. Bien que le gardien {nettoyer | =subp ait nettoyé | -sub nettoie | -pc a nettoyé | sp_done | bien que} la statue le soir même, il faut maintenant qu’un expert {venir | =sub vienne | -subp soit venu | -pres vient | s_must | il faut}. Il est heureux qu’on {ne pas choisir | =subp n’ait pas choisi | -sub ne choisisse pas | -pc n’a pas choisi | sp_done | il est heureux que} de la confiture de mûres.
+= The museum is delighted that so many visitors came last Sunday. We’re only sorry that someone touched the marble that day with jam on their fingers. Although the attendant cleaned the statue that same evening, an expert now has to come. It’s fortunate that nobody chose blackberry jam.
+
+@ subjonctif-passe-b2-09
+En attendant que tu {se décider | =subp te sois décidé | ~sub te décides | -pc t’es décidé | sp_by | en attendant que}, les places partent ! C’est le plus beau spectacle que {je voir | =subp j’aie vu | ~pc j’ai vu | -sub je voie | sp_superl | le plus beau}. Ma sœur est furieuse que {je partir | =subp je sois parti | -sub je parte | -pc je suis parti | sp_done | furieuse que} sans elle, hier. Elle veut que nous {y retourner | =sub y retournions | -pres y retournons | -subp y soyons retournés | s_want | elle veut que} ensemble.
+= While you’re making up your mind, the seats are going! It’s the most beautiful show I’ve seen. My sister’s furious that I went without her yesterday. She wants us to go back together.
+
+@ futur-conditionnel-b2-10
+La baleine {remonter | =condp aurait remonté | -fs remontera | -subp ait remonté | news_past | selon} le Saint-Laurent jusqu’à Montréal, selon plusieurs témoins. En 2020, déjà, on espérait qu’une autre {retrouver | =cond retrouverait | -fs retrouvera | -pres retrouve | fut_past | espérait} seule le chemin de la mer. Les biologistes pensent que celle-ci {faire | =fs fera | ~fp va faire | -sub fasse | -subp ait fait | fut_now | pensent} demi-tour d’elle-même. Un pêcheur jure qu’elle {lui sourire | =pc lui a souri | -sub lui sourie | -cond lui sourirait | happened}.
+= The whale is said to have swum up the St Lawrence as far as Montréal, according to several witnesses. Back in 2020, people were already hoping that another one would find its own way back to the sea. Biologists think this one will turn round by itself. A fisherman swears it smiled at him.
+
+@ si-b2-07
+— Si on {te demander | =pres te demande | -fs te demandera | -cond te demanderait | si_real_if | si} mon âge, réponds que je n’en ai pas. — Et si {être | =pres c’est | ~imp c’était | -cond ce serait | si_real_if | si} la police ? — Si {je devoir | =imp je devais | -cond je devrais | -condp j’aurais dû | si_unreal_if | si} dire mon âge à chaque policier, {je vieillir | =cond je vieillirais | -fs je vieillirai | -imp je vieillissais | si_unreal_then | si} de dix ans par jour ! Au fait, si tu {ne pas souffler | =pc n’as pas soufflé | -fs ne souffleras pas | -cond ne soufflerais pas | si_done_if | si} tes bougies, attends-moi.
+= “If anyone asks how old I am, say I don’t have an age.” “And if it’s the police?” “If I had to tell every police officer my age, I’d get ten years older a day! By the way, if you haven’t blown out your candles, wait for me.”
+
+@ subjonctif-sens-b2-22
+Le propriétaire tolère que nous {avoir | =sub ayons | -pres avons | -fs aurons | s_want | tolère que} un perroquet, mais il précise que l’ancien locataire {en avoir | =imp en avait | -subp en ait eu | -sub en ait | i_say | précise que} un aussi, et que l’oiseau {connaître | =imp connaissait | -sub connaisse | -subp ait connu | i_say | précise que} tous les gros mots du quartier. Il cherche maintenant des locataires qui {ne pas faire | =sub ne fassent pas | ~pres ne font pas | -imp ne faisaient pas | s_look | des locataires} de musique. Le nôtre chante si fort que les voisins {pouvoir | =pres peuvent | -sub puissent | -subp aient pu | i_result | si fort que} danser.
+= The landlord lets us have a parrot, but he says the previous tenant had one too, and that the bird knew all the swear words in the neighbourhood. He’s now looking for tenants who don’t play music. Ours sings so loudly that the neighbours can dance.
+
+@ subjonctif-sens-b2-23
+Je conçois que cette nouvelle {vous surprendre | =sub vous surprenne | ~pres vous surprend | -fs vous surprendra | s_judge | je conçois que}. Moi-même, je viens d’apprendre que notre grand-mère {conduire | =imp conduisait | -sub conduise | -subp ait conduit | i_fact} une moto. Maman a dit qu’on {ne rien en savoir | =imp n’en savait rien | -sub n’en sache rien | -subp n’en ait rien su | i_say | dit} dans la famille. On a retrouvé une photo où elle {faire | =pres fait | -sub fasse | -subp ait fait | i_exists} la course sur la plage de Berck. C’est la seule image d’elle qui {me faire | =sub me fasse | ~pres me fait | -imp me faisait | sp_superl | la seule} autant rire.
+= I can understand that this news surprises you. I’ve only just learnt myself that our grandmother rode a motorbike. Mum said nobody in the family knew about it. We found a photo where she’s racing on the beach at Berck. It’s the only picture of her that makes me laugh so much.
+
+@ subjonctif-indicatif-b2-10
+Il est question que la ligne de tram {aller | =sub aille | -pres va | -imp allait | s_possible | il est question que} jusqu’à la plage. Selon le maire, il ne fait aucun doute que les commerçants {y trouver | =fs y trouveront | ~fp vont y trouver | ~pres y trouvent | -subp y aient trouvé | i_sure | il ne fait aucun doute que} leur compte. Encore faut-il que le chantier {finir | =sub finisse | -pres finit | -fs finira | s_must | encore faut-il que} avant l’été. Ma voisine a obtenu qu’on {détruire | =sub ne détruise | -pres ne détruit | -fs ne détruira | s_want | obtenu que} pas le kiosque. Du moment que {je pouvoir | =pres je peux | -sub je puisse | -subp j’aie pu | i_fact | du moment que} y lire mon journal, tout me va.
+= There’s talk of the tram line going as far as the beach. According to the mayor, there’s no doubt the shopkeepers will benefit. The work still has to be finished before summer. My neighbour got them to agree not to destroy the kiosk. As long as I can read my paper there, I’m happy with anything.
+
+@ subjonctif-passe-b2-10
+Je m’étonne que vous {ne pas recevoir | =subp n’ayez pas reçu | ~sub ne receviez pas | -pc n’avez pas reçu | sp_done | je m’étonne que} ma lettre : je l’ai postée il y a trois semaines. À moins que le facteur {la perdre | =subp ne l’ait perdue | -sub ne la perde | -pc ne l’a perdue | sp_done | à moins que}, elle traîne au dépôt. J’aimerais que vous {me dire | =sub me disiez | -subp m’ayez dit | -pres me dites | s_want | j’aimerais que} franchement si elle vous a déplu. Il est peu probable que nous {comprendre | =subp ayons compris | -pc avons compris | -pqp avions compris | sp_done | il est peu probable que} la même chose, ce soir-là.
+= I’m surprised you didn’t get my letter: I posted it three weeks ago. Unless the postman lost it, it’s lying around at the depot. I’d like you to tell me frankly if you didn’t like it. It’s unlikely we understood the same thing that evening.
+
+@ subjonctif-infinitif-b2-05
+Je ne me souviens pas {je fermer | =infp d’avoir fermé | -sub:que que je ferme | -inf de fermer | inf_same | je ne me souviens pas} la porte du garage. Il vaudrait mieux que tu y {aller | =sub ailles | -inf aller | -pres vas | s_other | il vaudrait mieux que}. Prends la lampe, pour {voir | =inf voir | ~sub que tu voies | -pres tu vois | inf_same | pour} où tu marches.
+= I don’t remember shutting the garage door. You’d better go and check. Take the torch, so you can see where you’re walking.
+
+@ futur-anterieur-b2-13
+Les ouvriers {finir | =fa auront fini | ~fs finiront | ~pres finissent | -pqp avaient fini | fa_by | dans un mois} dans un mois. D’ici là, nous {manger | =fa aurons mangé | -imp mangions | -pqp avions mangé | fa_by | d’ici là} soixante sandwichs debout, dans la poussière. Quand la cuisine {être | =fs sera | ~pres est | -pqp avait été | quand_fut | quand} prête, {je cuisiner | =fs je cuisinerai | ~fp je vais cuisiner | -fa j’aurai cuisiné | plan} pendant trois jours sans m’arrêter. Et le chat, qui boude depuis mars, {pardonner | =fa aura peut-être pardonné | ~fs pardonnera peut-être | -pqp avait peut-être pardonné | fa_by} au plombier.
+= The workmen will have finished in a month. By then, we’ll have eaten sixty sandwiches standing up, in the dust. When the kitchen’s ready, I’ll cook for three days without stopping. And the cat, who’s been sulking since March, will perhaps have forgiven the plumber.
+
+@ passe-simple-b2-12
+Le marquis {faire | =ps fit | ~pqp avait fait | -imp faisait | ps_event} venir son jardinier. « Tu {planter | =pc as planté | -ps plantas | -pa eus planté | speech_pc} des choux dans mon allée de roses ? » Le vieil homme {ôter | =ps ôta | ~pqp avait ôté | -imp ôtait | -pa eut ôté | ps_chain} son chapeau. Il {servir | =imp servait | -ps servit | -pa eut servi | since_past | depuis} la famille depuis cinquante ans et {ne jamais mentir | =pqp n’avait jamais menti | ~imp ne mentait jamais | -pa n’eut jamais menti | before}. « Oui, monsieur. Madame avait faim. » Le marquis {rougir | =ps rougit | ~imp rougissait | -pa eut rougi | ps_chain}, puis {sortir | =ps sortit | -imp sortait | -pa fut sorti | ps_chain | puis} sans un mot.
+= The marquis sent for his gardener. “Did you plant cabbages in my rose walk?” The old man took off his hat. He’d served the family for fifty years and had never lied. “Yes, sir. Madam was hungry.” The marquis blushed, then went out without a word.
+
+@ conditionnel-passe-b2-14
+Sans l’orage, la fête {durer | =condp aurait duré | -pc a duré | -fs durera | would_have | sans} jusqu’à l’aube. Mais à onze heures, la foudre {tomber | =pc est tombée | -subp soit tombée | -cond tomberait | happened} sur le chapiteau. Le maire {devoir | =condp aurait dû | -fs devra | -pres doit | regret} écouter la météo la veille. Ma tante, qui {vouloir | =condp aurait voulu | ~pc a voulu | -fs voudra | wish} danser encore, a mis un disque dans la grange.
+= Without the storm, the party would have gone on until dawn. But at eleven, lightning struck the marquee. The mayor should have listened to the forecast the day before. My aunt, who’d have liked to go on dancing, put a record on in the barn.
+
+@@ subjonctif-sens-b2-24
+a: pres | Tant mieux si elle part. | You’re happy with it, if that’s what she’s doing. | Cela vous va, si c’est ce qu’elle fait.
+b: sub | Il vaut mieux qu’elle parte. | You think she ought to go. | Vous pensez qu’elle devrait partir.
+
+@@ futur-conditionnel-b2-11
+a: fs | Je pense qu’elle dira oui. | You’re thinking so now. | C’est ce que vous pensez maintenant.
+b: cond | Je pensais qu’elle dirait oui. | You used to think so, and perhaps you were wrong. | C’est ce que vous pensiez avant, peut-être à tort.
+
+@@ passe-simple-b2-13
+a: ps | Il fut ministre pendant un an. | His whole time in office is over, told in a history book. | Tout son mandat est terminé, dans un livre d’histoire.
+b: imp | Il était ministre à l’époque. | He was in office at the time of the story. | Il était en poste au moment du récit.

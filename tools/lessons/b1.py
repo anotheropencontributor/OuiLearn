@@ -8,11 +8,11 @@ from model import lesson, section, gap, reply, build, translate
 LESSONS = [
     lesson(
         "b1-story", "Tell a story", "Raconter une histoire",
-        "Set the scene, then say what happened.",
-        "Planter le décor, puis raconter les faits.",
-        "The imparfait sets the scene: how things were and what was going on. The passé composé says what happened next: « je "
+        "Say what was going on and what happened.",
+        "Dire ce qui se passait et ce qui est arrivé.",
+        "The imparfait describes how things were and what was going on. The passé composé says what happened next: « je "
         "dormais quand le téléphone a sonné » (I was sleeping when the phone rang). The English past doesn't always show the "
-        "difference. In 'it was midnight' or 'I was twenty', 'was' describes the scene, so French says « il était minuit », "
+        "difference. In 'it was midnight' or 'I was twenty', 'was' is part of a description, so French says « il était minuit », "
         "« j'avais vingt ans ». « Pendant que » usually goes with the imparfait, « tout à coup » and « soudain » with the passé "
         "composé.",
         "soudain arriver voir rencontrer moment histoire sonner pleuvoir cuisiner éteindre",
@@ -38,7 +38,7 @@ LESSONS = [
             gap("Je ___ la télé quand tu as appelé.", "I was watching TV when you called.", ["regardais", "ai regardé", "regarde"], "regardais",
                 "'Was watching' is what was going on when the call came, so it's the imparfait."),
             gap("Il faisait nuit quand nous ___.", "It was dark when we arrived.", ["sommes arrivés", "arrivions", "arrivons"], "sommes arrivés",
-                "The dark is the scene, and arriving is what happened, so it's the passé composé. « Arrivions » would mean we were "
+                "The dark is a description, and arriving is what happened, so it's the passé composé. « Arrivions » would mean we were "
                 "just arriving.",
                 accept=["sommes arrivées"]),
             gap("___ que je lisais, le chat dormait.", "While I was reading, the cat was sleeping.", ["Pendant", "Avant", "Depuis"], "Pendant",
@@ -49,9 +49,9 @@ LESSONS = [
                 accept=["frappa", "a toqué", "a cogné", "a tapé"]),
             reply("Qu'est-ce qui s'est passé ?", "What happened?",
                   ["Je marchais et je suis tombé.", "Je marche et je tombe.", "Je marchais et je tombais."], "Je marchais et je suis tombé.",
-                  "I was walking and I fell.", "Walking is the scene, so the imparfait. Falling is what happened, so the passé composé. « Je tombais » would mean it was still going on, or kept happening."),
+                  "I was walking and I fell.", "Walking was going on, so the imparfait. Falling is what happened, so the passé composé. « Je tombais » would mean it was still going on, or kept happening."),
             build("Je dormais quand le téléphone a sonné.", "I was asleep when the phone rang.", extra=["sonnait"],
-                  why="Being asleep is the scene, so « je dormais ». The ringing is what happened: « a sonné », not « sonnait »."),
+                  why="Being asleep was going on, so « je dormais ». The ringing is what happened: « a sonné », not « sonnait »."),
             build("Tout à coup, la lumière s'est éteinte.", "Suddenly the light went out.", extra=["éteignait"],
                   why="The light went out at one moment, so it's the passé composé. « S'éteindre » is reflexive and takes être: « s'est éteinte »."),
             translate("I met my wife when I was twenty.", "J'ai rencontré ma femme quand j'avais vingt ans.",
@@ -61,13 +61,13 @@ LESSONS = [
                               "J'ai rencontré ma femme lorsque j'avais 20 ans.", "J'ai rencontré ma femme à l'âge de vingt ans.",
                               "J'ai rencontré ma femme à l'âge de 20 ans.", "À vingt ans, j'ai rencontré ma femme.",
                               "À 20 ans, j'ai rencontré ma femme."],
-                  why="Meeting is the event (« j'ai rencontré ») and your age is the scene (« j'avais »). « À vingt ans » says the same thing."),
+                  why="Meeting is the event (« j'ai rencontré ») and your age is a description (« j'avais »). « À vingt ans » says the same thing."),
         ],
         more=[
             section("Linking a story", "Enchaîner un récit",
-                    "These words tell your listener where you are in the story: « au début » (at first), « ensuite » (then), « à ce "
-                    "moment-là » (at that point), « finalement » (in the end), and in casual speech « du coup » (so, as a result). "
-                    "« Finalement » isn't the relieved 'finally!' of someone who has waited for ages: that's « enfin ! ».",
+                    "These words link the parts of a story: « au début » (at first), « ensuite » (then), « à ce moment-là » (at that point), "
+                    "« finalement » (in the end), and in casual speech « du coup » (so, as a result). « Finalement » isn't the relieved 'finally!' of "
+                    "someone who has waited for ages: that's « enfin ! ».",
                     [
                         ("Au début, je ne comprenais rien.", "At first I didn't understand anything."),
                         ("À ce moment-là, j'ai compris.", "At that point I understood."),
@@ -141,8 +141,8 @@ LESSONS = [
                         ("Ce n'est pas mon avis.", "I don't agree. (That's not my view.)"),
                     ]),
             section("Asking around", "Demander l'avis des autres",
-                    "« Tu es d'accord ? » asks for a yes or a no. « Quel est ton avis ? » leaves room for more. « Tu le trouves "
-                    "comment ? » asks what someone thinks of a person or a thing, like 'how do you find it?'",
+                    "« Tu es d'accord ? » asks for a yes or a no. « Quel est ton avis ? » is an open question. « Tu le trouves comment ? » asks "
+                    "what someone thinks of a person or a thing, like 'how do you find it?'",
                     [
                         ("Tu es d'accord ?", "Do you agree?"),
                         ("Quel est votre avis sur la question ?", "What's your view on the matter?"),
@@ -186,7 +186,7 @@ LESSONS = [
             build("Je suis tout à fait d'accord avec toi.", "I completely agree with you.", extra=["ai"],
                   why="You are in agreement in French, so it's « je suis d'accord », never « j'ai d'accord »."),
             build("Oui, mais d'un autre côté…", "Yes, but on the other hand…", extra=["main"],
-                  why="'On the other hand' is « d'un autre côté », from another side. No hand is involved: « main » doesn't belong here."),
+                  why="'On the other hand' is « d'un autre côté », literally 'from another side'. « Main » isn't used here."),
             translate("I don't agree.", "Je ne suis pas d'accord.", accept=["Je suis pas d'accord.", "Ce n'est pas mon avis.",
                                                                             "Je ne suis pas de cet avis.", "Je ne suis pas du même avis.",
                                                                             "Je ne partage pas ton avis.", "Je ne partage pas votre avis."],
@@ -291,7 +291,7 @@ LESSONS = [
         "Suggest what someone should do.",
         "Suggérer à quelqu'un ce qu'il pourrait faire.",
         "« Tu dois » means you must. To give advice, soften it with the conditionnel (would do): « tu devrais » (you should), « vous pourriez » "
-        "(you could), « à ta place, je… » (if I were you, I'd…). Its endings are those of the imparfait (past, a scene or a habit) added to the future stem: "
+        "(you could), « à ta place, je… » (if I were you, I'd…). Its endings are those of the imparfait (past, a description or a habit) added to the future stem: "
         "je devrais, tu pourrais, il faudrait. « Il faudrait que » is followed by the subjonctif (subjunctive).",
         "conseil devoir pouvoir falloir essayer conseiller",
         [
@@ -337,7 +337,7 @@ LESSONS = [
                         ("Méfie-toi, c'est une arnaque.", "Watch out, it's a scam."),
                     ]),
             section("Asking for advice", "Demander conseil",
-                    "« Qu'est-ce que tu ferais à ma place ? » is the natural question.",
+                    "A common way to ask is « Qu'est-ce que tu ferais à ma place ? » (What would you do in my place?).",
                     [
                         ("Qu'est-ce que tu ferais à ma place ?", "What would you do if you were me?"),
                         ("Tu as un conseil à me donner ?", "Do you have any advice for me?"),
@@ -349,9 +349,9 @@ LESSONS = [
         "b1-complain", "Make a complaint", "Faire une réclamation",
         "Explain a problem firmly and politely and ask for a solution.",
         "Expliquer un problème poliment mais fermement, et demander une solution.",
-        "A good complaint has three parts: what's wrong, what you expected, and what you'd like now. The conditionnel (would do) keeps it polite: « "
-        "je voudrais », « pourriez-vous ». « Rembourser » (to refund), « échanger » (to exchange), and « un avoir » (a credit note) are the words "
-        "you'll need. The receipt is « le ticket de caisse », in Québec usually « le reçu ».",
+        "Say what's wrong, what you expected, and what you'd like now. The conditionnel (would do) keeps it polite: « je voudrais », "
+        "« pourriez-vous ». Useful words are « rembourser » (to refund), « échanger » (to exchange), and « un avoir » (a credit note). The receipt is "
+        "« le ticket de caisse », in Québec usually « le reçu ».",
         "problème rembourser échanger marcher réclamation commander responsable:nom",
         [
             ("J'ai acheté cet appareil hier et il ne marche pas.", "I bought this device yesterday and it doesn't work.",
@@ -379,7 +379,7 @@ LESSONS = [
                 "« Être remboursé » is the passive: to be refunded. A woman says « remboursée ».",
                 accept=["remboursée"]),
             gap("___-vous me l'échanger ?", "Could you exchange it for me?", ["Pourriez", "Pourrais", "Pouviez"], "Pourriez",
-                "The conditionnel « pourriez-vous » is the polite way to ask. « Pourrais » goes with « je » or « tu », and « pouviez » is the imparfait (past, a scene or a habit).",
+                "The conditionnel « pourriez-vous » is the polite way to ask. « Pourrais » goes with « je » or « tu », and « pouviez » is the imparfait (past, a description or a habit).",
                 accept=["Pouvez"]),
             reply("Qu'est-ce qui ne va pas ?", "What's the problem?",
                   ["L'écran est cassé.", "Je vais bien.", "Je suis d'accord."], "L'écran est cassé.",
@@ -402,7 +402,7 @@ LESSONS = [
                         ("Dans l'attente de votre réponse…", "I look forward to your reply…"),
                     ]),
             section("Staying calm but firm", "Rester calme mais ferme",
-                    "If nothing happens, these phrases raise the pressure politely.",
+                    "If nothing happens, these phrases are firmer but still polite.",
                     [
                         ("C'est la troisième fois que j'appelle.", "This is the third time I've called."),
                         ("Je ne suis pas satisfait de cette réponse.", "I'm not satisfied with this answer."),
@@ -446,8 +446,9 @@ LESSONS = [
                 "is the ease you do something with."),
             reply("Quels sont vos points faibles ?", "What are your weaknesses?",
                   ["Je suis parfois trop perfectionniste.", "Je suis très fort en informatique.", "Je n'en ai aucune idée."], "Je suis parfois trop perfectionniste.",
-                  "I'm sometimes too much of a perfectionist.", "You're asked for a weakness, so you name one. « Je suis très fort en informatique » "
-                                                                "is a strength, and « je n'en ai aucune idée » (I have no idea) dodges the question."),
+                  "I'm sometimes too much of a perfectionist.", "You're asked for a weakness, so you name one. « Je suis très fort en informatique "
+                                                                "» is a strength, and « je n'en ai aucune idée » (I have no idea) doesn't answer "
+                                                                "the question."),
             build("J'aime travailler en équipe.", "I like working in a team.", extra=["dans"],
                   why="« En équipe » is a set phrase with no article. « Dans » would need one: « dans une équipe »."),
             build("Pourquoi voulez-vous ce poste ?", "Why do you want this job?", extra=["la"],
@@ -522,8 +523,7 @@ LESSONS = [
         ],
         more=[
             section("Sympathy", "La compassion",
-                    "When something bad happens, a few plain words are enough. « Désolé » is for sorry in both senses, an apology "
-                    "and sympathy. « Pour toi » makes it clear that you mean sympathy.",
+                    "« Désolé » is for sorry in both senses, an apology and sympathy. « Pour toi » makes it clear that you mean sympathy.",
                     [
                         ("Je suis vraiment désolé pour toi.", "I'm really sorry for you."),
                         ("Ça doit être dur.", "That must be hard."),
@@ -546,9 +546,9 @@ LESSONS = [
         "b2-react", "React to news", "Réagir à une nouvelle",
         "React naturally to good, bad, and surprising news.",
         "Réagir naturellement à une nouvelle, qu'elle soit bonne, mauvaise ou surprenante.",
-        "Natural reactions are short and fixed: surprise (« Sans blague ? », « C'est pas vrai ! », « Ça alors ! »), joy (« Génial ! », « Trop bien ! »), "
-        "sympathy (« Oh mince », « Quelle horreur »), disbelief (« Tu plaisantes ? »). Many drop the « ne » because they are spoken. "
-        "Register matters: « Ça alors ! » is a little old-fashioned. To agree strongly with what you hear, young people say « Grave ! » (totally).",
+        "Most reactions are short set phrases: surprise (« Sans blague ? », « C'est pas vrai ! », « Ça alors ! »), joy (« Génial ! », « Trop bien ! "
+        "»), sympathy (« Oh mince », « Quelle horreur »), disbelief (« Tu plaisantes ? »). Many drop the « ne » because they are spoken. « Ça alors "
+        "! » is a little old-fashioned. To agree strongly with what you hear, young people say « Grave ! » (totally).",
         "nouvelle incroyable génial",
         [
             ("Sans blague ?", "No kidding?"),
@@ -568,8 +568,8 @@ LESSONS = [
             gap("Tu as gagné ? ___ blague !", "You won? No kidding!", ["Sans", "Pas de", "Aucune"], "Sans",
                 "The fixed reaction is « Sans blague ! »."),
             gap("Il a encore oublié ? Ça ne ___ pas.", "He forgot again? That doesn't surprise me.", ["m'étonne", "m'inquiète", "me dérange"], "m'étonne",
-                "« Ça ne m'étonne pas » is the natural phrase. « Ça ne m'inquiète pas » is 'it doesn't worry me', and « ça ne me "
-                "dérange pas » 'I don't mind'.",
+                "« Ça ne m'étonne pas » means 'I'm not surprised'. « Ça ne m'inquiète pas » is 'it doesn't worry me', and « ça ne me dérange pas » "
+                "'I don't mind'.",
                 accept=["me surprend"]),
             gap("Quelle ___ nouvelle !", "What good news!", ["bonne", "bon", "bien"], "bonne",
                 "Good news is « une bonne nouvelle ». « Belle » would work too: « quelle belle nouvelle ! ».",
@@ -580,7 +580,7 @@ LESSONS = [
                   "Oh no, you'll get it next time.", "Bad news calls for sympathy. « Génial » and « félicitations » are for good news."),
             reply("On a gagné la finale !", "We won the final!",
                   ["Trop bien !", "Quel dommage !", "Je suis désolé."], "Trop bien !",
-                  "Brilliant!", "Good news: an enthusiastic reaction."),
+                  "Brilliant!", "It's good news, and « Trop bien ! » means 'great!'. The other two answer bad news."),
             build("Tu es au courant pour Julie ?", "Have you heard about Julie?",
                   extra=["as"],
                   why="« Être au courant » is to have heard, with « être »."),
@@ -884,8 +884,8 @@ LESSONS = [
     ),
     lesson(
         "b1-coup", "Expressions with « coup »", "Les expressions avec « coup »",
-        "Use the everyday « coup de… » expressions that French speakers reach for all the time.",
-        "Employer les expressions en « coup de… » que les francophones utilisent tout le temps.",
+        "Use the most common « coup de… » expressions.",
+        "Employer les expressions en « coup de… » les plus courantes.",
         "« Un coup » is a blow, or a stroke: « un coup de chance » is a stroke of luck, « un coup de génie » a stroke of genius. English has a few "
         "of these, but French uses them far more, often for one quick go at something: « passer un coup de fil » (to make a quick call), "
         "« jeter un coup d'œil » (to take a quick look), « donner un coup de main » (to lend a hand). Learn these with their verbs.",
@@ -998,12 +998,12 @@ LESSONS = [
         ],
         [
             gap("Mon vol a été ___ à cause de la neige.", "My flight was cancelled because of the snow.", ["annulé", "retardé", "raté"], "annulé",
-                "« Annulé » means cancelled. « Retardé » would mean delayed, and you « rater » a flight yourself, by arriving too late.",
+                "« Annulé » means cancelled. « Retardé » would mean delayed. « Raté » is for a flight you miss yourself: « j'ai raté mon vol ».",
                 accept=["supprimé"]),
             gap("Le train a vingt minutes de ___.", "The train is twenty minutes late.", ["retard", "tard", "délai"], "retard",
                 "« Avoir du retard » or « avoir vingt minutes de retard » is to be late. « Un délai » is a deadline or a time allowed."),
             gap("J'ai ___ ma correspondance.", "I missed my connection.", ["raté", "manqué de", "perdu de"], "raté",
-                "You « rater » or « manquer » a train or a connection, with no « de ». « Perdre » is to lose.",
+                "'To miss a train or a connection' is « rater » or « manquer », with no « de ». « Perdre » is to lose.",
                 accept=["manqué", "loupé"]),
             reply("Qu'est-ce qui s'est passé avec votre valise ?", "What happened with your suitcase?",
                   ["Elle n'est pas arrivée avec mon vol.", "Je voudrais un aller simple pour Bordeaux.", "Le train part du quai 4."],
@@ -1045,9 +1045,9 @@ LESSONS = [
         "b1-errands", "The bank, the post office, and paperwork", "La banque, la poste et les démarches",
         "Open an account, send a parcel, and get through an appointment with a form.",
         "Ouvrir un compte, envoyer un colis et faire une démarche avec un formulaire.",
-        "Paperwork is « les démarches » or, more casually, « la paperasse ». You « prendre rendez-vous » (make an appointment), « remplir un "
-        "formulaire » (fill in a form), and bring « une pièce d'identité » (ID). In France, almost every office also asks for « un justificatif de "
-        "domicile », a recent bill that proves your address, and banks give you « un RIB » with your account details.",
+        "Paperwork is « les démarches » or, more casually, « la paperasse ». You may have to « prendre rendez-vous » (make an appointment), "
+        "« remplir un formulaire » (fill in a form), and show « une pièce d'identité » (ID). In France, almost every office also asks for « un "
+        "justificatif de domicile », a recent bill that proves your address, and banks give you « un RIB » with your account details.",
         "banque compte colis courrier formulaire dossier signer guichet #le-la-poste rendez-vous",
         [
             ("Je voudrais ouvrir un compte.", "I'd like to open an account."),
@@ -1065,9 +1065,10 @@ LESSONS = [
         ],
         [
             gap("Je voudrais ___ un compte.", "I'd like to open an account.", ["ouvrir", "faire", "commencer"], "ouvrir",
-                "You « ouvrir » an account, as in English. « Faire un compte » isn't said for a bank account, and « commencer » is to begin."),
+                "'To open an account' is « ouvrir un compte », as in English. « Faire un compte » isn't said for a bank account, and « commencer » "
+                "is to begin."),
             gap("Il faut ___ ce formulaire.", "You have to fill in this form.", ["remplir", "compléter de", "finir"], "remplir",
-                "You « remplir » a form. « Compléter un formulaire » also works, but without « de ».",
+                "'To fill in a form' is « remplir un formulaire ». « Compléter un formulaire » also works, but without « de ».",
                 accept=["compléter"]),
             gap("Vous avez une ___ d'identité ?", "Do you have some ID?", ["pièce", "partie", "feuille"], "pièce",
                 "« Une pièce d'identité » is any official ID: a passport, an identity card, a driving licence. « Partie » and « feuille » don't go with « d'identité ».",
@@ -1079,11 +1080,11 @@ LESSONS = [
             build("Je voudrais envoyer ce colis au Canada.", "I'd like to send this parcel to Canada.", extra=["en"],
                   why="« Canada » is masculine, so to Canada is « au Canada ». « En » is for feminine countries and those that start with a vowel: « en France », « en Iran »."),
             build("Il faut prendre rendez-vous en ligne.", "You have to make an appointment online.", extra=["faire"],
-                  why="You « prendre » an appointment. « Faire rendez-vous » isn't said."),
+                  why="'To make an appointment' is « prendre rendez-vous ». « Faire rendez-vous » isn't said."),
             translate("I have to withdraw some money.", "Je dois retirer de l'argent.",
                       accept=["Il faut que je retire de l'argent.", "Je dois sortir de l'argent.", "J'ai besoin de retirer de l'argent.",
                               "Il faut que je sorte de l'argent.", "Je dois retirer un peu d'argent."],
-                      why="You « retirer » money, and 'some money' is « de l'argent »."),
+                      why="'To withdraw money' is « retirer de l'argent », and « de l'argent » is 'some money'."),
         ],
         more=[
             section("Money matters", "Les questions d'argent",

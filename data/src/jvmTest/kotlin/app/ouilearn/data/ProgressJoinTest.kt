@@ -93,6 +93,18 @@ class ProgressJoinTest {
         )
     }
 
+    /** Whichever of the two the better but shorter run was on. */
+    @Test
+    fun aLessonKeepsTheMostPointsOfBoth() = runBlocking {
+        restored.progress().replaceLessons(listOf(LessonRecordEntity("a", 14, 18, 1, 50), LessonRecordEntity("b", 8, 9, 2, 50, points = 140), LessonRecordEntity("c", 8, 9, 1, 50)), emptyList())
+        later.progress().replaceLessons(listOf(LessonRecordEntity("a", 8, 9, 1, 60, doneAt = 60), LessonRecordEntity("b", 9, 9, 1, 60), LessonRecordEntity("c", 14, 18, 1, 60)), emptyList())
+        restored.addProgressFrom(later)
+        assertEquals(
+            listOf(LessonRecordEntity("a", 8, 9, 2, 60, doneAt = 60, points = 140), LessonRecordEntity("b", 9, 9, 3, 60, points = 140), LessonRecordEntity("c", 8, 9, 2, 60, points = 140)),
+            restored.progress().lessonRecords().sortedBy { it.lessonId },
+        )
+    }
+
     @Test
     fun freeNotesOfBothAreKept() = runBlocking {
         val old = BackupNote("note-1", "Cours", "un", updatedAt = 5, versions = listOf(4), links = listOf(BackupNoteLink("Lesson", "a1-cafe")))

@@ -20,6 +20,7 @@ import app.ouilearn.core.conjugation.ConjugationResult
 import app.ouilearn.core.conjugation.ConjugationSession
 import app.ouilearn.core.conjugation.ConjugationVerb
 import app.ouilearn.core.conjugation.SessionQuestion
+import app.ouilearn.core.conjugation.TensesBeside
 import app.ouilearn.core.conjugation.TranslationDirection
 import app.ouilearn.core.conjugation.VerbMeanings
 import app.ouilearn.core.conjugation.VerbOfTheDay
@@ -28,10 +29,12 @@ import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Example
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.practice.Aside
 import app.ouilearn.core.text.FrenchConjugator
 import app.ouilearn.core.text.VerbConjugation
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.data.ActivityProgress
+import app.ouilearn.data.Choosing
 import app.ouilearn.data.ConjugationChoices
 import app.ouilearn.data.ConjugationSetup
 import app.ouilearn.data.DeckRepository
@@ -50,8 +53,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** The question on screen, numbered so each one gets fresh input state. With [options], the answer is one of them rather than typed. */
-data class AskedQuestion(val asked: SessionQuestion, val number: Int, val options: List<String>? = null) {
+/** The question on screen, numbered so each one gets fresh input state. With [options], the answer is one of them rather than typed. [aside] marks a tense of the level below or above. */
+data class AskedQuestion(val asked: SessionQuestion, val number: Int, val options: List<String>? = null, val aside: Aside? = null) {
     val question: ConjugationQuestion get() = asked.question
     /** False when it came back after a miss: it earns no point. */
     val firstTry: Boolean get() = asked.firstTry
@@ -132,6 +135,9 @@ class ConjugationViewModel(
     /** The learner has asked to type the rest of the round. */
     private var typesNow = false
 
+    /** The tenses beside the learner's own, while rounds mix them in. */
+    private var beside: TensesBeside? = null
+
     private val _level = MutableStateFlow(Level.A1)
     /** The learner's level, which sets the tenses ticked until they pick their own. */
     val level: StateFlow<Level> = _level.asStateFlow()
@@ -144,6 +150,7 @@ class ConjugationViewModel(
 
     fun loadVerbs(settings: Settings) {
         _level.value = settings.startLevel
+        beside = settings.mixesAt?.let { TensesBeside(it, settings.levelDone) }
         val key = settings.levels.sorted().joinToString() + "/" + settings.region
         if (key == verbsKey) return
         verbsKey = key
@@ -198,7 +205,7 @@ class ConjugationViewModel(
 
     /**
      * What a round asks. [own] is false for a single tense, a lesson's practice, or one [verb], which leave the
-     * learner's choice and its result alone.
+     * learner's choice and its result alone. [beside] are the tenses mixed in, for one who hasn't picked their own.
      */
     private data class Asks(
         val tenses: Set<VerbTense>,
@@ -208,6 +215,7 @@ class ConjugationViewModel(
         val length: Int,
         val own: Boolean,
         val verb: String?,
+        val beside: TensesBeside?,
     )
 
     /**
@@ -224,7 +232,9 @@ class ConjugationViewModel(
         val c = choices.value
         val one = verb?.takeIf { v -> everyVerb.any { it.infinitive == v } }
         val common = one == null && c.commonVerbsFirst(_level.value)
-        begin(Asks(tenses ?: c.tensesFor(_level.value, _beginning.value), c.mode, c.direction, common, length, own = tenses == null && one == null, one))
+        val own = tenses == null && one == null
+        val mixed = beside.takeIf { own && !c.tensesPicked }
+        begin(Asks(tenses ?: c.tensesFor(_level.value, _beginning.value), c.mode, c.direction, common, length, own, one, mixed))
     }
 
     fun again() {
@@ -264,7 +274,7 @@ class ConjugationViewModel(
             else -> _verbs.value.orEmpty()
         }
         if (verbs.isEmpty()) return null
-        return ConjugationDrill(verbs, asks.tenses, asks.mode, asks.direction, asks.common, EnglishChoice.variant, meanings)
+        return ConjugationDrill(verbs, asks.tenses, asks.mode, asks.direction, asks.common, EnglishChoice.variant, meanings, asks.beside)
     }
 
     /** The round as text, for a page Android may close; empty when there is none. See [restore]. */
@@ -275,7 +285,7 @@ class ConjugationViewModel(
         val answer = _answer.value?.let { "${it.result.name}|${it.right}|${it.typed != null}|${it.typed.orEmpty()}" }.orEmpty()
         return listOf(
             a.tenses.joinToString(",") { it.name },
-            listOf(a.mode.name, a.direction.name, a.common, a.length, a.own, askedCount, a.verb.orEmpty(), typesNow).joinToString(","),
+            listOf(a.mode.name, a.direction.name, a.common, a.length, a.own, askedCount, a.verb.orEmpty(), typesNow, a.beside?.level?.name.orEmpty(), a.beside?.done == true).joinToString(","),
             answer,
             _asked.value?.options.orEmpty().joinToString("|"),
         ) + s.saved()
@@ -291,7 +301,7 @@ class ConjugationViewModel(
     private fun goOn(saved: List<String>) {
         kept = null
         if (session != null || saved.size < SAVED_LINES) return
-        val of = saved[1].split(',').takeIf { it.size == 8 } ?: return
+        val of = saved[1].split(',').takeIf { it.size >= 8 } ?: return
         val a = Asks(
             tenses = saved[0].split(',').mapNotNullTo(LinkedHashSet()) { name -> VerbTense.entries.firstOrNull { it.name == name } },
             mode = ConjugationMode.entries.firstOrNull { it.name == of[0] } ?: return,
@@ -300,6 +310,7 @@ class ConjugationViewModel(
             length = of[3].toIntOrNull() ?: return,
             own = of[4].toBoolean(),
             verb = of[6].ifEmpty { null },
+            beside = Level.entries.firstOrNull { it.name == of.getOrNull(8) }?.let { TensesBeside(it, of.getOrNull(9).toBoolean()) },
         )
         val d = drill(a) ?: return
         val s = ConjugationSession.restore(d, saved.drop(SAVED_LINES)) ?: return
@@ -314,7 +325,7 @@ class ConjugationViewModel(
         }
         _started.value = true
         val question = s.current
-        if (question != null) _asked.value = AskedQuestion(question, askedCount, saved[3].split('|').takeIf { it.size > 1 }) else showEnd(s)
+        if (question != null) _asked.value = AskedQuestion(question, askedCount, saved[3].split('|').takeIf { it.size > 1 }, aside(question.question)) else showEnd(s)
         showPlace()
     }
 
@@ -389,13 +400,20 @@ class ConjugationViewModel(
 
     private fun countRight(question: ConjugationQuestion) {
         // Reading a form in French says nothing yet about finding it.
-        if (choosesFirst && !question.answerInEnglish) conjugationSetup.countRight(question.tense)
+        if (choosesFor(question) && !question.answerInEnglish) conjugationSetup.countRight(question.tense)
         activityProgress.recordConjugationRight(question.tense)
     }
 
+    private fun aside(question: ConjugationQuestion): Aside? = asks?.beside?.aside(question.tense)
+
+    /** Whether [question] is chosen while its forms are new. A tense of the level above is too, unless the learner said that they want to type. */
+    private fun choosesFor(question: ConjugationQuestion): Boolean =
+        choosesFirst || choices.value.typing && choices.value.choosing != Choosing.Off && aside(question)?.harder == true
+
     /** The forms to choose from, for a question whose forms are new to the learner, or null for one to type. */
     private fun options(question: ConjugationQuestion): List<String>? {
-        if (typesNow || !choosesFirst) return null
+        if (typesNow) return null
+        if (!choosesFor(question)) return null
         if (!ConjugationChoices.isNew(conjugationSetup.rightIn(question.tense), question.verbId in startedVerbs)) return null
         return drill?.options(question, Random.Default)
     }
@@ -423,7 +441,7 @@ class ConjugationViewModel(
         }
         _ranOut.value = false
         askedCount++
-        _asked.value = AskedQuestion(question, askedCount, options(question.question))
+        _asked.value = AskedQuestion(question, askedCount, options(question.question), aside(question.question))
         showPlace()
     }
 

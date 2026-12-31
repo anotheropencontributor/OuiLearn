@@ -101,7 +101,7 @@ class TodayTest {
             assertTrue(shows("Done"), "the tiles can still be moved")
 
             // The same without dragging, as a screen reader and a keyboard have it.
-            action("My notes", "Move My notes earlier")
+            action("My notes", "Move “My notes” earlier")
             waitUntil(timeoutMillis = 30_000) { tiles(app).last() == "Gender" }
             // Undo puts back what the page showed, so the page has to show the move first.
             waitUntil(timeoutMillis = 30_000) { place("My notes").x < place("Le or la?").x }
@@ -315,9 +315,9 @@ class TodayTest {
         }
     }
 
-    /** One answer can reach the day's goal and end the routine. The two notes would lie over each other. */
+    /** One answer can reach the day's goal and end the routine. The two notes would lie over each other. The switch that the routine had for itself up to 2.2.0 decides nothing. */
     @Test
-    fun theNoteAboutTheRoutineWaitsForTheOneAboutTheGoal() = goalThenRoutine(Routine(), "Routine done for today!")
+    fun theNoteAboutTheRoutineWaitsForTheOneAboutTheGoal() = goalThenRoutine(Routine(confetti = false), "Routine done for today!")
 
     /** A lesson on the list doesn't hold up the day, and the second note says that it is still there. */
     @Test
@@ -406,7 +406,7 @@ class TodayTest {
                 onAllNodes(named("Easy", substring = true) and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
                 waitForIdle()
             }
-            waitFor("These reviews were left for another day. Doing some now leaves fewer for later.")
+            waitFor("These reviews were left for another day.")
             click("Done")
             waitFor("Done for today")
             assertTrue(shows("Still to come: 3, over about 2 days. New words come back after that."))

@@ -35,6 +35,7 @@ import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performMouseInput
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
@@ -60,7 +61,7 @@ class KeyboardWayTest {
         waitFor("Conjugation")
         tabTo("Conjugation")
         press(Key.Enter)
-        waitFor("Recommended\u00A0for\u00A0A1")
+        waitFor("Recommended for A1")
         waitFor("Start")
         escape()
         waitUntilFocused("Conjugation")
@@ -113,6 +114,33 @@ class KeyboardWayTest {
         // A beginner chooses a form until they ask to type.
         waitFor("Type the answers instead")
         click("Type the answers instead")
+        waitFor("Check")
+        onNode(hasSetTextAction()).performTextInput("je")
+        onAllNodes(isRoot()).onFirst().performKeyInput {
+            keyDown(Key.Enter)
+            advanceEventTime(3_000)
+            keyUp(Key.Enter)
+        }
+        waitFor("Not quite")
+        press(Key.Enter)
+        waitFor("Check")
+    }
+
+    /** The question moves aside for its answer in a low window, and the keyboard still goes on from there. */
+    @Test
+    fun enterGoesOnFromAnAnswerBesideItsQuestion() = inApp(width = 900, height = 440) {
+        waitFor("Conjugation")
+        click("Conjugation")
+        click("Start")
+        waitFor("Type the answers instead")
+        press(Key.DirectionDown)
+        press(Key.Enter)
+        waitFor("Next")
+        assertTrue(onNode(hasText("Next") and hasClickAction()).fetchSemanticsNode().positionInRoot.x > 450f, "the answer is beside the question")
+        press(Key.Enter)
+        waitFor("Type the answers instead")
+        // Under a long question it is out of the window at first.
+        onNode(hasText("Type the answers instead") and hasClickAction()).performScrollTo().performClick()
         waitFor("Check")
         onNode(hasSetTextAction()).performTextInput("je")
         onAllNodes(isRoot()).onFirst().performKeyInput {
@@ -276,7 +304,7 @@ class KeyboardWayTest {
     @Test
     fun shiftTabGoesFromTheTopOfAPageToItsEnd() = inApp {
         click("Conjugation")
-        waitFor("Recommended\u00A0for\u00A0A1")
+        waitFor("Recommended for A1")
         tabTo("Back")
         press(Key.Tab, Key.ShiftLeft)
         press(Key.Tab, Key.ShiftLeft)
@@ -320,7 +348,7 @@ class KeyboardWayTest {
         press(Key.DirectionRight)
         waitUntilFocused("Conjugation")
         press(Key.Enter)
-        waitFor("Recommended\u00A0for\u00A0A1")
+        waitFor("Recommended for A1")
         waitFor("Start")
         escape()
         waitUntilFocused("Conjugation")
@@ -486,7 +514,7 @@ class KeyboardWayTest {
         waitFor("Conjugation")
         tabTo("Conjugation")
         press(Key.Enter)
-        waitFor("Recommended\u00A0for\u00A0A1")
+        waitFor("Recommended for A1")
         waitFor("Start")
         clickAt(860f, 890f)
         escape()
@@ -531,8 +559,8 @@ class KeyboardWayTest {
 
     private fun DesktopComposeUiTest.canUndo() = onAllNodes(hasContentDescription("Undo") and isEnabled()).fetchSemanticsNodes().isNotEmpty()
 
-    private fun inApp(launch: Launch? = null, width: Int = 1440, tour: Boolean = false, tabs: RailSide = RailSide.Left, test: DesktopComposeUiTest.() -> Unit) = withDesktopApp({ pastSetup(it).copy(firstDays = false, tutorialSeen = !tour, railSide = tabs) }, EnglishChoice.UK) { app ->
-        runDesktopComposeUiTest(width = width, height = 900) {
+    private fun inApp(launch: Launch? = null, width: Int = 1440, height: Int = 900, tour: Boolean = false, tabs: RailSide = RailSide.Left, test: DesktopComposeUiTest.() -> Unit) = withDesktopApp({ pastSetup(it).copy(firstDays = false, tutorialSeen = !tour, railSide = tabs) }, EnglishChoice.UK) { app ->
+        runDesktopComposeUiTest(width = width, height = height) {
             setContent {
                 val dispatcher = LocalNavigationEventDispatcherOwner.current!!.navigationEventDispatcher
                 DisposableEffect(dispatcher) {

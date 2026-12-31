@@ -17,6 +17,7 @@ TENSES: Conjugation opens one round with these tenses (names from VerbTense). Th
 GENDER: Le or la opens a round of noun genders. It fits any lesson whose words follow the noun's gender.
 SMALL_WORDS: Small words opens a round on just these groups, or on the answers or reasons of a group that
   follow it after a stroke. tools/small_words.tsv has them.
+WHICH_TENSE: Which tense? opens a round on these groups (tools/build_which_tense.py has them).
 PHRASES: cards of the Expressions, Constructions and Linking words trainers, by their exact term
     in core.json. The trainer asks them first. build_lessons.py sorts them by trainer and needs at
     least MIN_PHRASES for a trainer, so a link never opens a round about one card.
@@ -89,6 +90,33 @@ SMALL_WORDS = {
     "b1-indirect-questions": ["ce-qui"],
     "b2-dont-lequel": ["qui-que", "lequel"],
     "c1-emphasis": ["ce-qui"],
+}
+
+WHICH_TENSE = {
+    "a2-weekend": ["passe-recent", "imparfait-passe-compose"],
+    "a2-went": ["etre-avoir"],
+    "a2-plans": ["passe-recent", "futur-proche-simple"],
+    "a2-how-long": ["depuis"],
+    "b1-childhood": ["imparfait-passe-compose"],
+    "b1-story": ["imparfait-passe-compose"],
+    "b1-future": ["futur-proche-simple", "quand-futur"],
+    "b1-if": ["si"],
+    "b1-plus-que-parfait": ["plus-que-parfait"],
+    "b1-subjunctive": ["subjonctif-indicatif", "subjonctif-infinitif"],
+    "b1-feelings": ["subjonctif-indicatif", "subjonctif-infinitif"],
+    "b1-opinion": ["subjonctif-indicatif"],
+    "b2-anecdote": ["imparfait-passe-compose", "plus-que-parfait"],
+    "b2-regrets": ["conditionnel-passe"],
+    "b2-reported": ["futur-conditionnel", "plus-que-parfait"],
+    "b2-news": ["futur-conditionnel"],
+    "b2-futur-anterieur": ["futur-anterieur"],
+    "b2-concession": ["subjonctif-indicatif"],
+    "b2-doubt": ["subjonctif-indicatif", "subjonctif-sens"],
+    "b2-subjunctive-past": ["subjonctif-passe"],
+    "b2-purpose": ["subjonctif-infinitif", "subjonctif-sens"],
+    "c1-passe-simple": ["passe-simple"],
+    "c1-subjunctive": ["subjonctif-sens"],
+    "c1-time-clauses": ["futur-anterieur", "subjonctif-infinitif"],
 }
 
 PHRASES = {

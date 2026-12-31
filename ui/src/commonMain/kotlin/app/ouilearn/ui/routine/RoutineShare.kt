@@ -13,7 +13,6 @@ package app.ouilearn.ui.routine
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -75,6 +74,7 @@ import app.ouilearn.ui.res.routine_share_since
 import app.ouilearn.ui.res.routine_share_texts
 import app.ouilearn.ui.res.routine_share_unnamed
 import app.ouilearn.ui.res.share_send
+import app.ouilearn.ui.res.which_tense_link
 import app.ouilearn.ui.res.words_link
 import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.launch
@@ -111,6 +111,7 @@ private fun shareMessage(whole: Routine): ShareMessage? {
             RoutineKind.NamedText -> stringResource(Res.string.routine_line_text, title)
             RoutineKind.Reviews, RoutineKind.NewWords -> stepName(item.step, emptyMap()).title
             RoutineKind.SmallWords -> listOfNotNull(stepName(item.step, emptyMap()).let { name -> if (name.detail == null) name.title else stringResource(Res.string.words_link, name.detail) }, amountText(item.kind, item.target)).joinToString(", ")
+            RoutineKind.WhichTense -> listOfNotNull(stepName(item.step, emptyMap()).let { name -> if (name.detail == null) name.title else stringResource(Res.string.which_tense_link, name.detail) }, amountText(item.kind, item.target)).joinToString(", ")
             else -> listOfNotNull(stepName(item.step, emptyMap()).title, VerbTense.entries.firstOrNull { it.name == item.of }?.let { tenseLabel(it).replaceFirstChar(Char::lowercase) }, amountText(item.kind, item.target)).joinToString(", ")
         }
         "• " + when {
@@ -140,10 +141,10 @@ internal fun howToUse(items: List<RoutineItem>, how: StringResource): String {
     ).joinToString("\n\n")
 }
 
-/** The routine as a message to send, on a phone. */
+/** The routine in use with the number [beside] as a message to send, on a phone. */
 @Composable
-fun ShareRoutineScreen(onBack: () -> Unit) {
-    val settings by routineViewModel().settings.collectAsStateWithLifecycle()
+fun ShareRoutineScreen(beside: Int?, onBack: () -> Unit) {
+    val settings by routineViewModel(beside = beside).settings.collectAsStateWithLifecycle()
     SharePage(stringResource(Res.string.routine_share), stringResource(Res.string.routine_share_body), settings?.let { shareMessage(it.routine) }, onBack, before = { TextsNotice(it) }) { Notices(it) }
 }
 

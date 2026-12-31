@@ -12,8 +12,8 @@
 
 A full rebuild needs the Lexique and Wiktionary downloads. This applies only the parts kept in the
 repository: the meanings in tools/frequency_fixes.tsv, the builder's register and region exceptions
-(NO_REGISTER, REGISTER_FIXES, NO_REGION, FRANCE_ONLY, QUEBEC_ONLY), the genders in EITHER_GENDER and
-USUAL_GENDER, the spellings in SPELLINGS, the « se » of the verbs in PRONOMINAL, the plural titles and
+(NO_REGISTER, REGISTER_FIXES, NO_REGION, FRANCE_ONLY, QUEBEC_ONLY), the ranks in RANKS, the genders in
+EITHER_GENDER and USUAL_GENDER, the spellings in SPELLINGS, the « se » of the verbs in PRONOMINAL, the plural titles and
 genders in PLURAL_TITLES, the forms in VARIANTS, the notes in
 PLURAL_NOTES, WARNING_NOTES, and CARD_NOTES and those on cards spelled like a grammar word, and its
 synonym rules. Ids, levels and everything else stay.
@@ -195,6 +195,9 @@ def differences(entries):
             sys.exit(f"tools/frequency_fixes.tsv: {key[0]} has {len(fix)} meanings, and a card shows four. Join two, or leave one out.")
         if fix and entry["en"] != fix[:4]:
             found.append((entry, "en", fix[:4]))
+        rank = builder.RANKS.get(key, entry["rank"])
+        if entry["rank"] != rank:
+            found.append((entry, "rank", rank))
         register = builder.REGISTER_FIXES.get(key)
         if register and entry.get("register") != register:
             found.append((entry, "register", register))

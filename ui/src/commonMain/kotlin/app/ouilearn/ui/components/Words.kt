@@ -72,7 +72,6 @@ import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.deck.AlternativeCards
@@ -671,9 +670,9 @@ fun MarkedText(
     }
     val pressed = MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)
     val annotated: AnnotatedString = if (found.isEmpty()) (if (french) saidInFrench(text) else text) else remember(text, found, pressed) {
-        // Styles of our own, so Material doesn't paint every word as a blue, underlined link.
+        // Styles of our own, so Material doesn't paint every word as a blue, underlined link. There is none for a
+        // word at rest: it would go over the text's own, and take away the line under a part that has one.
         val styles = TextLinkStyles(
-            style = SpanStyle(textDecoration = TextDecoration.None),
             focusedStyle = SpanStyle(background = pressed),
             hoveredStyle = SpanStyle(background = pressed),
             pressedStyle = SpanStyle(background = pressed),

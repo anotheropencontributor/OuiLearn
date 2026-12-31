@@ -656,7 +656,7 @@ class CourseFormTest {
         // The steps it explains, each with the least and the most it asks for.
         val explained = Regex("- [^`\n]*: `([^`\n]+)`\\.(.*)").findAll(file.substringAfter("### What\n").substringBefore("## What makes")).toList()
         val own = names(mapOf("Une fin de semaine à Québec" to "note-1"))
-        assertEquals(17, explained.size)
+        assertEquals(18, explained.size)
         for ((line, note) in explained.map { it.destructured }) {
             assertEquals(emptyList(), read("week 1", line, names = own).errors, line)
             val (least, most) = Regex("(\\d+) (?:to|or) (\\d+)").find(note)?.destructured?.let { (a, b) -> a.toInt() to b.toInt() } ?: continue
@@ -664,7 +664,7 @@ class CourseFormTest {
         }
 
         fun listed(heading: String) = Regex("(?m)^- `([^`]+)`").findAll(file.substringAfter("\n## $heading").substringBefore("\n## ")).map { it.groupValues[1] }.toList()
-        for ((heading, kind) in listOf("Tenses" to RoutineKind.Conjugation, "Topics" to RoutineKind.Topic, "Lessons" to RoutineKind.NamedLesson, "Texts" to RoutineKind.NamedText)) {
+        for ((heading, kind) in listOf("Tenses" to RoutineKind.Conjugation, "Groups of small words" to RoutineKind.SmallWords, "Groups of tenses" to RoutineKind.WhichTense, "Topics" to RoutineKind.Topic, "Lessons" to RoutineKind.NamedLesson, "Texts" to RoutineKind.NamedText)) {
             val list = listed(heading)
             assertTrue(list.size > 10, heading)
             for (name in list) assertEquals(name, names.find(kind, name))

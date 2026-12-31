@@ -127,7 +127,7 @@ data class StudyUiState(
 }
 
 /** What the Card direction menu offers: the size of the session in each direction, null being all of them, of the reviews or new cards alone if it holds only those, and how many words there are to practise. */
-data class DirectionCounts(val cards: Map<Direction?, Int>, val practice: Int)
+data class DirectionCounts(val cards: Map<Direction?, Int>, val practice: Int, val englishWaits: Boolean = false)
 
 data class Celebration(val streak: Int, val record: Boolean)
 
@@ -356,7 +356,7 @@ class StudyViewModel(
             repo.settle()
             val settings = settingsRepo.current()
             val cards = listOf(null, Direction.Recognition, Direction.Production).associateWith { repo.sessionSize(settings, it, mode) }
-            _directions.value = DirectionCounts(cards, repo.practiceDirection(settings, practiceDirection(settings)).size)
+            _directions.value = DirectionCounts(cards, repo.practiceDirection(settings, practiceDirection(settings)).size, repo.englishWaits(settings))
         }
     }
 

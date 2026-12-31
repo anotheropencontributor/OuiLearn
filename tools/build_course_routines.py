@@ -11,8 +11,9 @@
 """Writes docs/COURSE-ROUTINES.md, the file a teacher gives to an AI assistant with a course outline.
 
 It has the instructions in tools/course_routines/instructions.md, then everything a routine can name:
-the grammar points with their lessons and tenses, the tenses, topics, lessons, and texts, each by the
-name the app reads. They come from the app's own content, so run this again when that changes.
+the grammar points with their lessons and tenses, the tenses, the groups of small words and of tenses
+to tell apart, topics, lessons, and texts, each by the name the app reads. They come from the app's own
+content, so run this again when that changes.
 
     python3 tools/build_course_routines.py          # rewrite the file
     python3 tools/build_course_routines.py --check  # fail if it is out of date (CI)
@@ -28,6 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DECK_DIR = ROOT / "app/src/main/assets/deck"
 STRINGS = ROOT / "ui/src/commonMain/composeResources/values/strings.xml"
 WORD_GROUPS = ROOT / "core/src/commonMain/kotlin/app/ouilearn/core/smallwords/SmallWords.kt"
+TENSE_GROUPS = ROOT / "core/src/commonMain/kotlin/app/ouilearn/core/whichtense/WhichTense.kt"
 CONJUGATOR = ROOT / "core/src/commonMain/kotlin/app/ouilearn/core/text/FrenchConjugator.kt"
 INSTRUCTIONS = ROOT / "tools/course_routines/instructions.md"
 OUTPUT = ROOT / "docs/COURSE-ROUTINES.md"
@@ -101,6 +103,17 @@ def small_words():
     return out + [""]
 
 
+def tense_groups():
+    source = TENSE_GROUPS.read_text(encoding="utf-8")
+    groups = re.findall(r'^    (\w+)\("([a-z-]+)", Level\.(\w\d), TenseKind', source, re.M)
+    examples = {name: f"*{fr}* ({en})" for name, fr, en in re.findall(r'^            (\w+) -> "([^"]+)" to "([^"]+)"', source, re.M)}
+    out = ["## Groups of tenses to tell apart, for `which tense`", "", "Each has the level it starts at.", ""]
+    for kotlin, name, level in groups:
+        key = "which_tense_" + name.replace("-", "_").removeprefix("futur_" if kotlin == "ProcheSimple" else "")
+        out.append(line(f"`{name}`", level, said(key), examples[kotlin]))
+    return out + [""]
+
+
 def topics():
     return ["## Topics, for `topic`", ""] + [line(f"`{t['id']}`", t["title"], t["summary"]) for t in load("topics")["topics"]] + [""]
 
@@ -146,7 +159,7 @@ def texts():
 
 def main() -> int:
     instructions = INSTRUCTIONS.read_text(encoding="utf-8").rstrip()
-    made = "\n".join([instructions, "", *points(), *tenses(), *small_words(), *topics(), *lessons(), *texts()]).rstrip() + "\n"
+    made = "\n".join([instructions, "", *points(), *tenses(), *small_words(), *tense_groups(), *topics(), *lessons(), *texts()]).rstrip() + "\n"
     name = OUTPUT.relative_to(ROOT)
     if "--check" in sys.argv[1:]:
         if not OUTPUT.exists() or OUTPUT.read_text(encoding="utf-8") != made:

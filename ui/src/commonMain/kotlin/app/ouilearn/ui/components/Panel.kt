@@ -31,6 +31,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
@@ -66,6 +67,8 @@ fun Panel(onClick: () -> Unit, modifier: Modifier = Modifier, open: Boolean = fa
         } else {
             panelColors()
         },
+        // Material lifts a card under the mouse, and its shadow shows around the corners.
+        elevation = CardDefaults.cardElevation(hoveredElevation = 0.dp),
         border = panelOutline(),
         interactionSource = presses,
     ) {
@@ -80,6 +83,16 @@ fun Panel(onClick: () -> Unit, modifier: Modifier = Modifier, open: Boolean = fa
  * round the space at the top looks the larger one.
  */
 val TitledMargins = PaddingValues(start = Spacing.l, end = Spacing.l, top = Spacing.m, bottom = Spacing.l)
+
+/** The same for a panel or a tile whose first line is a headline. That has more room over its capitals, the more the larger the text. */
+@Composable
+fun headlineMargins(inset: Dp = Spacing.l): PaddingValues {
+    val over = with(LocalDensity.current) { MaterialTheme.typography.headlineSmall.lineHeight.toDp() } * OVER_CAPITALS
+    return PaddingValues(start = inset, end = inset, top = (inset - over).coerceAtLeast(0.dp), bottom = inset)
+}
+
+/** The part of a headline's line that is over its capitals. */
+private const val OVER_CAPITALS = 0.3f
 
 /** A row of a [Panel] that opens something when pressed. A [Chevron] in it moves with the press. */
 @Composable

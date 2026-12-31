@@ -55,7 +55,7 @@ import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
-actual fun RightClickMenu(actions: () -> List<MenuAction>, ofPage: Boolean, content: @Composable () -> Unit) {
+actual fun RightClickMenu(actions: () -> List<MenuAction>, ofPage: Boolean, byHolding: Boolean, content: @Composable () -> Unit) {
     val state = remember { ContextMenuState() }
     var size by remember { mutableStateOf(IntSize.Zero) }
     val open: (KeyEvent) -> Boolean = { event ->

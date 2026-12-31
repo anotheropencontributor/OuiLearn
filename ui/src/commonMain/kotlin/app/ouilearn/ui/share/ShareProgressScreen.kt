@@ -158,6 +158,7 @@ import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.datetime.LocalDate
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -166,16 +167,45 @@ import org.jetbrains.compose.resources.stringResource
  * no level, score, streak, or time in it: it is theirs to show, not a report on them. The app never
  * suggests sharing it and keeps nothing about it.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ShareProgressScreen(onBack: () -> Unit) {
     val vm = appViewModel { ShareViewModel(it.share, it.stats, it.deck, it.content, it.settings, it.files) }
     val state by vm.state.collectAsStateWithLifecycle()
-    val snackbar = remember { SnackbarHostState() }
     val content = state.content
     val today = state.today
-    val shown = if (content != null && today != null) shareContent(content, state.parts, today) else null
-    ComeInWith(ready = shown != null || state.empty)
+    PicturePage(
+        shown = if (content != null && today != null) shareContent(content, state.parts, today) else null,
+        choices = content?.choices.orEmpty(),
+        day = content?.period?.to ?: today,
+        nothing = stringResource(Res.string.share_empty_body).takeIf { state.empty },
+        onBack = onBack,
+        onChoose = vm::choose,
+        onSave = vm::save,
+        time = { Period(state, vm) },
+        parts = { side -> if (content != null) Parts(partsOf(content), state.parts, side, vm::toggle) },
+    )
+}
+
+/**
+ * A page with a picture to share: [shown] as it is drawn, the [time] it is about, and the [parts] that can
+ * be left out. The words on it can be changed for others of the [choices]. [day] names the file. With
+ * [nothing] there is no picture, and that says what would make one.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun PicturePage(
+    shown: ShareContent?,
+    choices: List<SharedWord>,
+    day: LocalDate?,
+    nothing: String?,
+    onBack: () -> Unit,
+    onChoose: (slot: Int?, word: SharedWord) -> Unit,
+    onSave: suspend (file: String, png: ByteArray) -> HandedOver,
+    time: @Composable () -> Unit,
+    parts: @Composable (Arrangement.Horizontal) -> Unit,
+) {
+    val snackbar = remember { SnackbarHostState() }
+    ComeInWith(ready = shown != null || nothing != null)
     val picture = shown?.let { rememberSharePicture(it, shareColors()) }
     val words = shown?.let { inPlainWords(it) }
     // The place on the picture whose word is being changed: a card's, or -1 for the note.
@@ -186,7 +216,7 @@ fun ShareProgressScreen(onBack: () -> Unit) {
         val beside = LocalWideLayout.current && maxWidth >= BESIDE
         PageColumn(if (beside) BESIDE_WIDTH else ReadableWidth) {
             val buttons: @Composable (Modifier) -> Unit = { modifier ->
-                ShareButtons(picture, content != null && shown.hasSomething(), words.orEmpty(), today?.let { "OuiLearn ${content?.period?.to ?: it}.png" }.orEmpty(), vm::save, snackbar, beside, modifier)
+                ShareButtons(picture, shown.hasSomething(), words.orEmpty(), day?.let { "OuiLearn $it.png" }.orEmpty(), onSave, snackbar, beside, modifier)
             }
             PageScaffold(
                 topBar = {
@@ -201,12 +231,12 @@ fun ShareProgressScreen(onBack: () -> Unit) {
                     }
                 },
                 snackbarHost = { MessageHost(snackbar) },
-                bottomBar = if (beside || state.empty) null else { { buttons(Modifier.navigationBarsPadding().padding(horizontal = 16.dp, vertical = Spacing.m)) } },
+                bottomBar = if (beside || nothing != null) null else { { buttons(Modifier.navigationBarsPadding().padding(horizontal = 16.dp, vertical = Spacing.m)) } },
             ) { padding ->
                 val columns = rememberFoldColumns(BESIDE_GAP)
                 Box(Modifier.padding(padding).fillMaxSize()) {
                     when {
-                        state.empty -> NothingYet()
+                        nothing != null -> NothingYet(nothing)
                         beside -> BoxWithConstraints(Modifier.fillMaxSize().padding(start = 16.dp, bottom = 16.dp)) {
                             // In a low window the picture is narrower than its share, and the rest has the room it leaves.
                             val width = min((maxWidth - 16.dp - BESIDE_GAP) * PICTURE_SHARE, maxHeight * RATIO)
@@ -216,9 +246,9 @@ fun ShareProgressScreen(onBack: () -> Unit) {
                                 }
                                 Column(Modifier.weight(if (columns.meetAtFold) columns.second else 1f).fillMaxHeight()) {
                                     Scrolling(Modifier.weight(1f)) {
-                                        Period(state, vm)
+                                        time()
                                         Text(stringResource(Res.string.share_show), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
-                                        if (content != null) Parts(content, state.parts, Arrangement.Start, vm::toggle)
+                                        parts(Arrangement.Start)
                                         Hint(shown, TextAlign.Start)
                                         if (words != null) InWords(words, snackbar)
                                     }
@@ -230,12 +260,12 @@ fun ShareProgressScreen(onBack: () -> Unit) {
                             // The whole picture shows at once, with the way to change it under it.
                             val width = min(min(maxWidth - 32.dp, (maxHeight - 112.dp) * 0.7f * RATIO), 520.dp)
                             Scrolling(Modifier.fillMaxSize(), Alignment.CenterHorizontally) {
-                                Period(state, vm)
+                                time()
                                 Box(Modifier.width(max(width, 200.dp)).aspectRatio(RATIO)) {
                                     if (picture != null) Preview(picture, words.orEmpty(), shown, max(width, 200.dp), onChange = { changing = it })
                                 }
                                 Hint(shown, TextAlign.Center)
-                                if (content != null) Parts(content, state.parts, Arrangement.Center, vm::toggle)
+                                parts(Arrangement.Center)
                                 if (words != null) InWords(words, snackbar)
                             }
                         }
@@ -245,9 +275,9 @@ fun ShareProgressScreen(onBack: () -> Unit) {
         }
     }
     val slot = changing
-    if (slot != null && content != null) {
-        ChooseWord(content.choices, onDismiss = { changing = null }) {
-            vm.choose(slot.takeIf { it >= 0 }, it)
+    if (slot != null && shown != null) {
+        ChooseWord(choices, onDismiss = { changing = null }) {
+            onChoose(slot.takeIf { it >= 0 }, it)
             changing = null
         }
     }
@@ -290,18 +320,19 @@ private fun Period(state: ShareState, vm: ShareViewModel) {
             onSelect = { vm.show(spans[it]) },
             role = Role.RadioButton,
         )
-        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
-            val arrows = state.span != ShareSpan.SoFar
-            if (arrows) Arrow(Icons.AutoMirrored.Outlined.KeyboardArrowLeft, stringResource(Res.string.share_previous), state.earlier) { vm.step(-1) }
-            val period = state.content?.period
-            Text(
-                if (period != null && state.today != null) periodName(period, state.today) else "",
-                style = MaterialTheme.typography.titleMedium,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.weight(1f),
-            )
-            if (arrows) Arrow(Icons.AutoMirrored.Outlined.KeyboardArrowRight, stringResource(Res.string.share_next), state.later) { vm.step(1) }
-        }
+        val period = state.content?.period
+        val name = if (period != null && state.today != null) periodName(period, state.today) else ""
+        Between(name, arrows = state.span != ShareSpan.SoFar, state.earlier, state.later, vm::step)
+    }
+}
+
+/** The [name] of the time that the picture is about, with [arrows] to the one before and after it. */
+@Composable
+internal fun Between(name: String, arrows: Boolean, earlier: Boolean, later: Boolean, onStep: (Int) -> Unit) {
+    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+        if (arrows) Arrow(Icons.AutoMirrored.Outlined.KeyboardArrowLeft, stringResource(Res.string.share_previous), earlier) { onStep(-1) }
+        Text(name, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center, modifier = Modifier.weight(1f))
+        if (arrows) Arrow(Icons.AutoMirrored.Outlined.KeyboardArrowRight, stringResource(Res.string.share_next), later) { onStep(1) }
     }
 }
 
@@ -353,15 +384,18 @@ private fun Hint(content: ShareContent?, align: TextAlign) {
     )
 }
 
-/** What the picture shows, each part on its own chip. A part with nothing in this period has none. */
+/** The parts of the picture that [shared] has something for, with their names. */
 @Composable
-private fun Parts(shared: SharedPeriod, parts: Set<SharePart>, side: Arrangement.Horizontal, onToggle: (SharePart) -> Unit) {
-    val offered = buildList {
-        if (shared.figure != null || shared.shown.isNotEmpty()) add(SharePart.Words to stringResource(if (shared.keeping || shared.known != null) Res.string.share_chip_known else Res.string.share_chip_new))
-        if (shared.lessons.isNotEmpty()) add(SharePart.Lessons to pluralStringResource(Res.plurals.share_chip_lessons, shared.lessons.size))
-        if (shared.texts.isNotEmpty()) add(SharePart.Texts to pluralStringResource(Res.plurals.share_chip_texts, shared.texts.size))
-        if (shared.keep != null) add(SharePart.Keep to stringResource(Res.string.share_keep))
-    }
+private fun partsOf(shared: SharedPeriod): List<Pair<SharePart, String>> = buildList {
+    if (shared.figure != null || shared.shown.isNotEmpty()) add(SharePart.Words to stringResource(if (shared.keeping || shared.known != null) Res.string.share_chip_known else Res.string.share_chip_new))
+    if (shared.lessons.isNotEmpty()) add(SharePart.Lessons to pluralStringResource(Res.plurals.share_chip_lessons, shared.lessons.size))
+    if (shared.texts.isNotEmpty()) add(SharePart.Texts to pluralStringResource(Res.plurals.share_chip_texts, shared.texts.size))
+    if (shared.keep != null) add(SharePart.Keep to stringResource(Res.string.share_keep))
+}
+
+/** What the picture shows, each part it [offered] on its own chip. A part with nothing in it has none. */
+@Composable
+internal fun Parts(offered: List<Pair<SharePart, String>>, parts: Set<SharePart>, side: Arrangement.Horizontal, onToggle: (SharePart) -> Unit) {
     ChipRows(Modifier.fillMaxWidth(), if (side == Arrangement.Center) Alignment.CenterHorizontally else Alignment.Start) {
         offered.forEach { (part, label) ->
             ChoiceChip(selected = part in parts, onClick = { onToggle(part) }, label = { Text(label) }, tick = true)
@@ -482,11 +516,11 @@ private fun WordRow(word: SharedWord, onPick: (SharedWord) -> Unit) = ListItem(
 )
 
 @Composable
-private fun NothingYet() {
+private fun NothingYet(body: String) {
     Panel(Modifier.fillMaxWidth().padding(16.dp)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
             Text(stringResource(Res.string.share_empty_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
-            Text(stringResource(Res.string.share_empty_body), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(body, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

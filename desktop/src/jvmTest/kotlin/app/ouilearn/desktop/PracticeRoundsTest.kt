@@ -23,7 +23,6 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.onFirst
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
@@ -643,7 +642,10 @@ class PracticeRoundsTest : RoundTests() {
             waitUntil(timeoutMillis = 60_000) {
                 val ending = expected()
                 val listed = plain(ending.rule.exceptions.joinToString(", ") { GenderTrainer.withArticle(it.term, it.gender) })
-                texts().any { it == listed } && shows(if (ending.all) "Exceptions" else "Some exceptions")
+                val lesson = plain(bundled.endings.first { it.ending == ending.rule.ending }.examples.joinToString(", ") { GenderTrainer.withArticle(it, ending.rule.gender) })
+                // The examples stand over the exceptions. The list of endings further down has those of the lesson at every level.
+                val label = texts().indexOf(if (ending.all) "Exceptions" else "Some exceptions")
+                label > 0 && texts().any { it == listed } && (level < Level.B1) == (texts()[label - 1] == lesson)
             }
         }
     }
@@ -737,16 +739,14 @@ class PracticeRoundsTest : RoundTests() {
             val entries = container.deck.trainers.situationEntries().filter { it.region == Region.All || it.region == Region.Quebec }
             container.content.situations().associateWith { s -> entries.filter { s.id in it.uses } }.near(level, least = 2).map { plain(it.title(false)) }.toSet()
         }
-        play({ PractiseScreen("greet", onBack = {}) }) {
+        play({ PractiseScreen("greet", onOpenSituation = {}, onBack = {}) }) {
             waitUntil(timeoutMillis = 60_000) { shows("Show expressions") }
             val asked = ArrayList<String>()
             repeat(titles.size * 2 + 1) {
                 asked += texts().first { it in titles || it == "Saying hello" }
                 press("Show expressions")
                 waitForIdle()
-                // Under forty expressions at the most.
-                onNodeWithText("Next situation").performScrollTo()
-                press("Next situation")
+                press("Next")
                 waitForIdle()
             }
             assertEquals("Saying hello", asked.first())

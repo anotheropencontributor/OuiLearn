@@ -552,12 +552,12 @@ class LearnAndBrowseTest {
             click("Browse")
             click("Topics")
             waitFor("Open one to see its words")
-            click("Health and medicine", substring = true)
+            click("Weather and seasons", substring = true)
             waitFor("Count as reviews")
             click("Focus on this")
             waitFor("How should its words come into your new cards?")
             click("This topic first", substring = true)
-            waitUntil(timeoutMillis = 30_000) { "health" in runBlocking { app.container.settings.current() }.topics }
+            waitUntil(timeoutMillis = 30_000) { "weather" in runBlocking { app.container.settings.current() }.topics }
             waitFor("In focus, comes first")
             click("Back")
             waitFor("Open one to see its words")

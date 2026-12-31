@@ -158,6 +158,33 @@ class GenderTrainerTest {
         assertTrue(year(Level.A1).map { it.rule.ending }.toSet().containsAll(listOf("ion", "age", "eau")))
     }
 
+    /** La famille and la ville say nothing new about -ille at B2, so the examples come from near the level as well. */
+    @Test
+    fun theExamplesOfTheEndingSuitTheLevel() {
+        val adjectives = entries.filter { it.type == EntryType.Word && it.feminine.isNotEmpty() }.mapTo(HashSet()) { it.term }
+        for (region in listOf(Region.France, Region.Quebec)) for (level in Level.entries) {
+            val advanced = level >= Level.C1
+            val shown = file.withExceptions(advanced)
+            val follow = nouns.filter { GenderTrainer.asks(it, region, adjectives) && (advanced || it.level < Level.C1) }
+                .sortedWith(compareBy({ it.rank ?: 999_999 }, { it.term }))
+                .map { GenderQuestion(it.id, it.term, if (it.gender == Gender.Masculine) m else f, "", level = it.level) }
+                .groupBy { q -> GenderTrainer.hint(shown, q.term, q.gender)?.takeIf { it.follows }?.rule?.ending.orEmpty() }
+            val days = (20_000L until 20_365L).mapNotNull { GenderTrainer.endingOfTheDay(shown, it, level, levels, follow) }
+            for (day in days) {
+                val lesson = file.endings.first { it.ending == day.rule.ending }.examples
+                assertEquals(3, day.rule.examples.distinct().size, "$level: ${day.rule}")
+                if (level < Level.B1) {
+                    assertEquals(lesson, day.rule.examples)
+                } else {
+                    val near = follow[day.rule.ending].orEmpty().filter { it.level in level.near }.map { it.term }.toSet()
+                    assertTrue(day.rule.examples.all { it in near || (near.size < 3 && it in lesson) }, "$level: ${day.rule}")
+                }
+                for (word in day.rule.examples) assertEquals(day.rule.gender, GenderTrainer.hint(shown, word, day.rule.gender)?.takeIf { it.follows }?.rule?.gender)
+            }
+            if (level >= Level.B1) assertTrue(days.filter { it.rule.ending == "ion" }.map { it.rule.examples }.toSet().size > 1, "$level always has the same examples")
+        }
+    }
+
     @Test
     fun anEndingWithManyExceptionsShowsThemInTurn() {
         val days = year(Level.B2).filter { it.rule.ending == "eur" }

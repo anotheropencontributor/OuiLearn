@@ -48,18 +48,20 @@ ENDINGS = (("iquement", "ically"), ("ement", "ly"), ("ment", "ly"), ("ique", "ic
 # Words an English speaker reads at sight that the spelling tests above don't catch, and false
 # friends they would wrongly say they know. « sucer » is out for its crude sense.
 LOOKALIKES = {
-    "agriculteur", "alimentation", "approbation", "atelier", "avancement", "aviser", "bale", "bandeau",
-    "bipeur", "blocage", "boxe", "came", "cavalier", "champ", "commode", "communautaire", "conscient",
-    "contenir", "convenable", "corrompu", "crèche", "diminuer", "disloquer", "délai", "délivrer",
-    "embarquement", "entretenir", "fabrique", "facile", "fatigant", "français", "fusionner", "gogo",
-    "générique", "honnêteté", "imbécillité", "impressionnant", "infraction", "intenter", "intègre",
+    "agriculteur", "alimentation", "approbation", "atelier", "avancement", "aviser", "bale",
+    "bandeau", "bipeur", "blocage", "boxe", "came", "cavalier", "champ", "commode", "communautaire",
+    "conscient", "contenir", "convenable", "corrompu", "crèche", "célibataire", "diminuer",
+    "disloquer", "délai", "délivrer", "dévouement", "embarquement", "entretenir", "fabrique",
+    "facile", "fatigant", "français", "fusionner", "février", "gogo", "générique", "honnêteté",
+    "imbécillité", "impressionnant", "infirmier", "infraction", "insigne", "intenter", "intègre",
     "japonais", "lacs", "laquais", "légume", "mademoiselle", "magnifier", "malaise", "maltraitance",
-    "monte", "narcotrafiquant", "noire", "novateur", "obtenir", "paternité", "perturbation", "piquet",
-    "plomber", "posséder", "porteur", "potage", "poésie", "progéniture", "promiscuité", "préciser",
-    "purificateur", "radiophonique", "rapprochement", "rimer", "réfléchissant", "réfrigérer", "réparation",
-    "santal", "schtroumpf", "silencieux", "somnolent", "stressant", "subvention", "sucer", "suffoquer",
-    "surcharge", "susceptible", "sympathique", "séculaire", "timbre", "transpirer", "ultérieurement",
-    "vagabonder", "violoncelle", "éduquer", "éventuel",
+    "monte", "narcotrafiquant", "noire", "novateur", "obtenir", "pantalon", "paternité",
+    "perturbation", "piquet", "plomber", "posséder", "porteur", "potage", "poésie", "progéniture",
+    "promiscuité", "préciser", "purificateur", "radiophonique", "raisonner", "rapprochement",
+    "rimer", "réfléchissant", "réfrigérer", "réparation", "santal", "schtroumpf", "silencieux",
+    "somnolent", "stressant", "subvention", "sucer", "suffoquer", "surcharge", "susceptible",
+    "sympathique", "séculaire", "timbre", "transpirer", "téléphoner", "ultérieurement", "vagabonder",
+    "violoncelle", "éduquer", "éventuel",
 }
 
 

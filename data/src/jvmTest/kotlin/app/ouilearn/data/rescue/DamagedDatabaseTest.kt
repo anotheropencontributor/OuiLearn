@@ -626,7 +626,7 @@ class DamagedDatabaseTest {
 
         /** The tables that are read, with how many columns each has. */
         private val COLUMNS = mapOf(
-            "entries" to 14, "cards" to 13, "reviews" to 8, "notes" to 3, "lesson_records" to 6, "lesson_marks" to 3, "gender_missed" to 2,
+            "entries" to 14, "cards" to 13, "reviews" to 8, "notes" to 3, "lesson_records" to 7, "lesson_marks" to 3, "gender_missed" to 2,
             "readings_done" to 2, "readings_today" to 1, "routine_days" to 1, "activity_counts" to 2, "goal_days" to 1, "rest_days" to 1,
             "free_notes" to 6, "note_links" to 3, "note_words" to 3, "note_versions" to 2, "deleted_notes" to 2,
         )

@@ -1,0 +1,24 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Written for OuiLearn and licensed CC BY-SA 4.0, like the decks it goes into (docs/LICENSING.md).
+
+part	tense	shape	fr	english	en	means	words
+time	pqp	dot	j’avais oublié mon parapluie	I’d forgotten my umbrella	An action finished before another one in the past.	Une action terminée avant une autre action passée.	déjà ; la veille
+time	imp	line	il pleuvait	it was raining	How things were, what used to happen, or what was going on.	Une description, une habitude ou une action en cours dans le passé.	avant ; à l’époque ; d’habitude ; tous les jours ; pendant que
+time	pc	dot	le bus est passé	the bus went by	What happened, once or one thing after another. It’s for speech and everyday writing.	Une action terminée, ou plusieurs à la suite, à l’oral et dans l’écrit de tous les jours.	hier ; un jour ; soudain ; deux fois
+time	pr	dot	je viens de rentrer	I’ve just got home	What happened a moment ago.	Ce qui est arrivé il y a un instant.	juste
+time	pres	line	j’ai froid depuis une heure	I’ve been cold for an hour	What began in the past and is still true.	Ce qui a commencé dans le passé et qui est encore vrai.	depuis ; ça fait
+time	fp	dot	je vais prendre un bain	I’m going to have a bath	What comes next, or is already decided. It’s the usual future in speech.	Ce qui vient ensuite ou qui est déjà décidé. C’est le futur le plus courant à l’oral.	tout de suite ; dans cinq minutes
+time	fa	dot	quand j’aurai fini	when I’ve finished	Still to come, but over before something else: first I finish, then I call.	Encore à venir, mais terminé avant autre chose : je finis d’abord, puis j’appelle.	quand ; dès que ; d’ici là
+time	fs	dot	je t’appellerai	I’ll call you	A promise, a forecast, or something for later. The futur proche often fits as well.	Une promesse, une prévision ou un fait plus lointain. Le futur proche convient souvent aussi.	un jour ; l’an prochain ; en 2040
+time	ps		le bus passa	the bus went by	A finished action, in novels and history books. People hardly ever say it.	Une action terminée, dans les romans et les livres d’histoire. On ne le dit presque jamais.	soudain ; alors
+si	pres		s’il pleut, je prendrai le bus	if it rains, I’ll take the bus	After « si », something that may well happen. The rest is in the présent or the future.	Après « si », une chose bien possible. La suite est au présent ou au futur.	si
+si	imp		s’il pleuvait, je prendrais le bus	if it were raining, I’d take the bus	After « si », something imagined. The rest takes the conditionnel.	Après « si », une chose imaginée. La suite est au conditionnel.	si
+si	pqp		s’il avait plu, j’aurais pris le bus	if it had rained, I’d have taken the bus	After « si », something that didn’t happen. The rest takes the conditionnel passé.	Après « si », une chose qui n’est pas arrivée. La suite est au conditionnel passé.	si
+si	cond		à ta place, je prendrais le bus	if I were you, I’d take the bus	What would happen, a polite request, or a piece of advice.	Ce qui arriverait, une demande polie ou un conseil.	à ta place ; sans
+si	condp		j’aurais dû prendre le bus	I should have taken the bus	What would have happened, a regret, or a reproach.	Ce qui serait arrivé, un regret ou un reproche.	sans ; à ta place
+subjonctif	pres		je sais qu’il vient	I know he’s coming	The présent, like the rest of the indicatif, follows what you know, think, or hope.	Le présent, comme tout l’indicatif, suit ce qu’on sait, pense ou espère.	je sais que ; je pense que ; j’espère que
+subjonctif	sub		je veux qu’il vienne	I want him to come	The subjonctif follows what you want, feel, or doubt, and words such as « avant que ».	Le subjonctif suit ce qu’on veut, ressent ou met en doute, et des mots comme « avant que ».	il faut que ; bien que ; avant que ; pour que
+subjonctif	inf		je veux venir	I want to come	With one person for both verbs, the second stays in the infinitif.	Quand les deux verbes ont le même sujet, le second reste à l’infinitif.	avant de ; pour ; sans
+subjonctif	subp		je suis content qu’il soit venu	I’m glad he came	The subjonctif passé is for what is already over, after the same words.	Le subjonctif passé parle de ce qui est déjà terminé, après les mêmes mots.	bien que ; je regrette que

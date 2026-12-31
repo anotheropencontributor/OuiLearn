@@ -17,9 +17,12 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AutoStories
 import androidx.compose.material.icons.outlined.ErrorOutline
+import androidx.compose.material.icons.outlined.HourglassEmpty
 import androidx.compose.material.icons.outlined.QuestionAnswer
 import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.Style
+import androidx.compose.material.icons.outlined.SwapHoriz
+import androidx.compose.material.icons.outlined.Timeline
 import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -40,17 +43,21 @@ import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.core.notes.noteFirstLine
 import app.ouilearn.core.notes.noteStart
 import app.ouilearn.core.text.VerbTense
+import app.ouilearn.core.whichtense.TenseGroup
 import app.ouilearn.data.DataServices
 import app.ouilearn.data.NotePage
 import app.ouilearn.data.StudyDay
 import app.ouilearn.data.db.FreeNoteEntity
 import app.ouilearn.data.isOwnText
+import app.ouilearn.ui.CompareTensesRoute
 import app.ouilearn.ui.ConjugationRoute
 import app.ouilearn.ui.EntryRoute
+import app.ouilearn.ui.GenderRoute
 import app.ouilearn.ui.LessonRoute
 import app.ouilearn.ui.MistakeRoute
 import app.ouilearn.ui.ReadingRoute
 import app.ouilearn.ui.SituationRoute
+import app.ouilearn.ui.WhichTenseRoute
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.PLACE_INSET
 import app.ouilearn.ui.components.PlaceDivider
@@ -68,7 +75,10 @@ import app.ouilearn.ui.platform.dayName
 import app.ouilearn.ui.platform.nowMillis
 import app.ouilearn.ui.platform.rememberDateFormatter
 import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.compare_tenses_title
 import app.ouilearn.ui.res.conj_title
+import app.ouilearn.ui.res.gender_title
+import app.ouilearn.ui.res.grammar_title
 import app.ouilearn.ui.res.lesson_kind
 import app.ouilearn.ui.res.nav_today
 import app.ouilearn.ui.res.note_kind_mistake
@@ -77,6 +87,9 @@ import app.ouilearn.ui.res.note_kind_text
 import app.ouilearn.ui.res.note_kind_word
 import app.ouilearn.ui.res.notes_on_page
 import app.ouilearn.ui.res.search_show_all
+import app.ouilearn.ui.res.which_tense_title
+import app.ouilearn.ui.whichtense.COMPARE_NOTES
+import app.ouilearn.ui.whichtense.title
 import kotlinx.datetime.daysUntil
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -99,7 +112,8 @@ class PageName(
     @Composable
     fun text(): String {
         val tense = tense(page)
-        return if (tense != null) tenseLabel(tense) else if (asWritten) title else fr(title)
+        val group = if (page.kind == NoteLinkKind.Tense) TenseGroup.of(page.id) else null
+        return if (tense != null) tenseLabel(tense) else if (group != null) stringResource(group.title) else if (page.kind == NoteLinkKind.Tense) stringResource(Res.string.compare_tenses_title) else if (asWritten) title else fr(title)
     }
 }
 
@@ -135,7 +149,10 @@ private suspend fun nameOf(page: NotePage, data: DataServices, french: Boolean):
     }
     NoteLinkKind.Tense -> tense(page)?.let {
         PageName(page, "", false, Icons.Outlined.Translate, Res.string.conj_title, ConjugationRoute(tenses = Practice.tenseKey(listOf(it))))
-    }
+    } ?: TenseGroup.of(page.id)?.let {
+        PageName(page, "", false, Icons.Outlined.HourglassEmpty, Res.string.which_tense_title, WhichTenseRoute(it.id), it.level)
+    } ?: if (page.id == COMPARE_NOTES) PageName(page, "", false, Icons.Outlined.Timeline, Res.string.grammar_title, CompareTensesRoute) else null
+    NoteLinkKind.Ending -> PageName(page, "-${page.id}", true, Icons.Outlined.SwapHoriz, Res.string.gender_title, GenderRoute)
 }
 
 /** Writes the day of a note's last change as short as it can be: "Today", "Monday", or "17 Dec". [alone] starts a weekday with a capital. */

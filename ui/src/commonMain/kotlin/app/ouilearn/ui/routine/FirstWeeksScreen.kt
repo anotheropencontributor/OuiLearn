@@ -49,7 +49,7 @@ import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.data.FirstWeeksOffer
 import app.ouilearn.data.Settings
-import app.ouilearn.data.hasRoomToUse
+import app.ouilearn.data.goesBeside
 import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LocalWideLayout
@@ -132,22 +132,25 @@ fun FirstWeeksScreen(onClose: () -> Unit) {
                             course.weeks.forEach { WeekPlan(it, titles, Modifier.padding(top = Spacing.xl)) }
                         }
                         ScrolledNote(stringResource(Res.string.routine_first_weeks_note))
+                        ScrolledFullestDay(s, course.weeks.first().toUse(name, here.orEmpty()), emptySet())
                     }
                     Foot {
-                        val room = s.hasRoomToUse(course.weeks.first().toUse(name, here.orEmpty()), all.hold(s.routine))
-                        Button(
-                            onClick = {
-                                if (!pressed) {
-                                    pressed = true
-                                    vm.useSent(course, emptyMap(), here, course.weeks.first().number, notes)
-                                    onClose()
-                                }
-                            },
-                            enabled = room,
-                            shapes = pressShapes(),
-                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                        ) { Text(stringResource(Res.string.routine_first_weeks_start), textAlign = TextAlign.Center) }
-                        if (room) FootNote(stringResource(Res.string.routine_first_weeks_note)) else Quiet(stringResource(Res.string.routines_full, Routine.MAX_SAVED), align = TextAlign.Center)
+                        val start = { beside: Boolean ->
+                            if (!pressed) {
+                                pressed = true
+                                vm.useSent(course, emptyMap(), here, course.weeks.first().number, notes, beside)
+                                onClose()
+                            }
+                        }
+                        val first = course.weeks.first().toUse(name, here.orEmpty())
+                        val room = all.haveRoom(s, first, beside = false)
+                        if (s.goesBeside(first)) UseButtons(s, first, all, emptySet(), note = null, week = course.weeks.first().number, onUse = start)
+                        else {
+                            Button(onClick = { start(false) }, enabled = room, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                                Text(stringResource(Res.string.routine_first_weeks_start), textAlign = TextAlign.Center)
+                            }
+                            if (room) FootNote(stringResource(Res.string.routine_first_weeks_note)) else Quiet(stringResource(Res.string.routines_full, Routine.MAX_SAVED), align = TextAlign.Center)
+                        }
                     }
                 }
             }

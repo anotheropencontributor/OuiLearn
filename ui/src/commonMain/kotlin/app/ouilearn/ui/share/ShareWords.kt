@@ -95,14 +95,8 @@ private fun lines(lessons: List<String>, texts: List<String>, together: Boolean)
         1 -> stringResource(Res.string.share_text, fr(texts.single()))
         else -> pluralStringResource(Res.plurals.share_texts, texts.size, grouped(texts.size))
     }
-    if (together && lesson != null && text != null) {
-        val both = listOf(
-            pluralStringResource(Res.plurals.share_lessons, lessons.size, grouped(lessons.size)),
-            pluralStringResource(Res.plurals.share_texts, texts.size, grouped(texts.size)),
-        )
-        return listOf(ShareLine(inWords(both), book = false))
-    }
-    return listOfNotNull(lesson?.let { ShareLine(it, book = false) }, text?.let { ShareLine(it, book = true) })
+    if (together && lesson != null && text != null) return listOf(bothCounted(lessons.size, texts.size))
+    return listOfNotNull(lesson?.let { ShareLine(it, ShareIcon.Lesson) }, text?.let { ShareLine(it, ShareIcon.Text) })
 }
 
 /** The picture in words, for the message, the clipboard, and a screen reader. */
@@ -111,12 +105,14 @@ internal fun inPlainWords(content: ShareContent): String {
     val sentences = buildList {
         add("${content.title}, ${content.dateInText}")
         val number = content.number?.let { "$it ${content.numberLabel}" }
-        val words = content.words.takeIf { it.isNotEmpty() }?.let { inWords(it) }
+        val apart = content.wordsLabel
+        val words = content.words.takeIf { it.isNotEmpty() && apart == null }?.let { inWords(it) }
         when {
             number != null && words != null -> add(stringResource(Res.string.share_words_with, number, words))
             number != null || words != null -> add(number ?: words!!)
         }
         content.lines.forEach { add(it.text) }
+        if (apart != null && content.words.isNotEmpty()) add(stringResource(Res.string.share_said, apart, inWords(content.words)))
         content.keep?.let { add(stringResource(Res.string.share_said, it.label, "${it.french} (${it.meaning})")) }
     }
     // A title can end with a mark of its own.

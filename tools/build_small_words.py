@@ -87,7 +87,7 @@ POINTS = {
     "qui-que": {"": "relatifs", "verb_de": "dont-lequel", "whose": "dont-lequel", "the_way": "dont-lequel", "including": "dont-lequel"},
     "order": {"": "cod", "command": "imperatif", "not_command": "imperatif", "go_away": "imperatif", "me_first": "ordre-pronoms", "se_first": "ordre-pronoms", "le_first": "ordre-pronoms", "toi_en": "ordre-pronoms", "en_last": "ordre-pronoms",
               "y": "ordre-pronoms", "two": "ordre-pronoms", "moi_en": "ordre-pronoms", "command_en": "ordre-pronoms"},
-    "lequel": {"": "dont-lequel"},
+    "lequel": {"": "dont-lequel", "ask": "pronoms-demonstratifs"},
     "ce-qui": {"": "interrogation-indirecte"},
     "bon-bien": {"": "adverbes", "best": "comparatif", "better": "comparatif", "worse": "comparatif"},
     "tout": {"": "tout"},
@@ -112,36 +112,48 @@ REASONS = reasons()
 WHOLE = {"m'": "me", "t'": "te", "s'": "se", "d'": "de", "l'": "le", "qu'": "que", "ce qu'": "ce que"}
 
 
-def notes_on_words():
-    """What a word is for, shown to a learner who picked it where another was right."""
+def notes_on_words(known=()):
+    """Why a word is wrong, shown to a learner who picked it. A sentence in the column for can have commas of its own when it is there alone."""
     out = table(PICKED, ("group", "word", "for", "en", "fr"))
     for row in out:
-        row["for"] = [name.strip() for name in row["for"].split(",") if name.strip()]
+        row["for"] = [row["for"]] if row["for"] in known else [name.strip() for name in row["for"].split(",") if name.strip()]
     return out
 
 
-NOTES = notes_on_words()
-
-
 def notes(row, word, answer):
-    """The notes for a learner who picked [word] in the question of [row]. An elided word has that of the whole one, unless it has its own."""
-    def those(name):
-        return [n for n in NOTES if n["group"] == row["group"] and n["word"] == name and (not n["for"] or answer in n["for"] or row["reason"] in n["for"])]
-    return those(word) or those(WHOLE.get(word, word))
+    """The notes for a learner who picked [word] in the question of [row], or put that wrong tile in its sentence. Those for the sentence
+    come first, then those for what it is about, for its reason, for the right answer, and for any question. SmallWords.kt does the same."""
+    those = [n for n in NOTES if n["group"] == row["group"] and n["word"] in (word, WHOLE.get(word))]
+    about = row["about"].split(";")[0].strip()
+    for fits in (
+        lambda n: row["fr"] in n["for"], lambda n: about and about in n["for"], lambda n: row["reason"] in n["for"],
+        lambda n: {answer, WHOLE.get(answer)} & set(n["for"]), lambda n: not n["for"],
+    ):
+        found = [n for n in those if fits(n)]
+        if found:
+            return [n for n in found if n["word"] == word] or found
+    return []
 
 
-# The wrong tile of these is « me » for « moi » or « va » for « vas », and the reason says so already.
-TOLD = ("command_moi", "command_s", "moi_en", "toi_en", "go_away")
+def note(row, word, answer):
+    """The one note on [word] as the learner reads it, in English and in French, or None where the reason says it all."""
+    found = notes(row, word, answer)[0]
+    about = [part.strip() for part in row["about"].split(";")] + ["", ""]
+
+    def put(text):
+        return text.replace("{x}", about[0]).replace("{y}", about[1]).replace("{a}", answer)
+    return None if found["en"] == NOTHING else (put(found["en"]), put(found["fr"]))
 
 
-def notes_on_tile(row):
-    """The notes for a learner who put the wrong tile of [row] in the sentence: those for the sentence itself, or else those for its reason."""
-    those = [n for n in NOTES if n["group"] == row["group"] and n["word"] == row["extra"]]
-    return [n for n in those if row["fr"] in n["for"]] or [n for n in those if row["reason"] in n["for"]] or [n for n in those if not n["for"]]
+# In place of a note, where the reason says already why the word is wrong.
+NOTHING = "-"
 
 
 def rows():
     return table(TABLE, COLUMNS)
+
+
+NOTES = notes_on_words({row["fr"] for row in rows()})
 
 
 def by_reason(entries, row):
@@ -208,6 +220,15 @@ def sentences_elsewhere():
     return found
 
 
+def unexplained(row, word, answer):
+    """What is wrong with the note on a wrong word of [row], if anything."""
+    found = notes(row, word, answer)
+    if len(found) != 1:
+        return [f"{row['fr']}: {word} has {len(found)} notes in {PICKED.name}"]
+    lacks = [name for name, there in (("{x}", row["about"]), ("{y}", ";" in row["about"])) if name in found[0]["en"] + found[0]["fr"] and not there]
+    return [f"{row['fr']}: the note on {word} needs {name}" for name in lacks]
+
+
 def faults():
     """What is wrong with the table, one line each."""
     out, seen, elsewhere = [], set(), sentences_elsewhere()
@@ -234,20 +255,29 @@ def faults():
             for other in filter(None, row["answer"].split(";")):
                 if sorted(plain(other).split()) != sorted(plain(name).split()) or other.count("-") != name.count("-"):
                     out.append(f"{name}: {other.strip()} has other words")
-            if len(notes_on_tile(row)) != (0 if row["reason"] in TOLD else 1):
-                out.append(f"{name}: {row['extra']} has {len(notes_on_tile(row))} notes in {PICKED.name}")
+            out += unexplained(row, row["extra"], "")
             continue
         answers = [a.strip() for a in row["answer"].split(";")]
         if name.count(GAP) != 1 or row["extra"] or any(a not in choices(row) for a in answers) or len(answers) >= len(choices(row)):
             out.append(f"{name}: {answers} among {choices(row)}")
         for word in choices(row):
-            # After « pas » or a quantity the reason says it all.
-            if word not in answers and len(notes(row, word, answers[0])) != (0 if row["group"] == "du-de" and answers[0] in ("de", "d'") else 1):
-                out.append(f"{name}: {word} has {len(notes(row, word, answers[0]))} notes in {PICKED.name}")
+            if word not in answers:
+                out += unexplained(row, word, answers[0])
         if name.startswith(GAP):
             out.append(f"{name}: a gap at the start would show a capital letter")
-    known = {row["fr"] for row in rows()} | {name for reasons in REASONS.values() for name in reasons}
-    out += [f"{PICKED.name}: no sentence or reason {name}" for n in NOTES if n["group"] == "order" for name in n["for"] if name not in known]
+    every = rows()
+    called = {}
+    for row in every:
+        called.setdefault(row["group"], set()).update((row["fr"], row["about"].split(";")[0].strip(), row["reason"], *(a.strip() for a in row["answer"].split(";"))))
+    out += [f"{PICKED.name}: {n['group']} has nothing called {name}, for {n['word']}" for n in NOTES if n["group"] in called for name in n["for"] if name not in called[n["group"]]]
+    # A note that no wrong word leads to, picked or typed. A word that is never offered can have one for any question.
+    wrong = [(row, word) for row in every for word in ([row["extra"]] if row["group"] == "order" else choices(row))]
+    typed = [(row, n["word"]) for row in every if row["group"] != "order" for n in NOTES if n["group"] == row["group"] and (n["for"] or "{" in n["en"]) and WHOLE.get(n["word"], n["word"]) not in {WHOLE.get(w, w) for w in choices(row)}]
+    shown = {id(n) for row, word in wrong + typed for n in notes(row, word, row["answer"].split(";")[0].strip())}
+    offered = {(row["group"], WHOLE.get(word, word)) for row, word in wrong}
+    for n in NOTES:
+        if n["group"] in CHOICES and id(n) not in shown and ((n["group"], WHOLE.get(n["word"], n["word"])) in offered or n["for"] or "{" in n["en"]):
+            out.append(f"{PICKED.name}: nobody sees the note of {n['group']} on {n['word']} for {', '.join(n['for']) or 'the rest'}")
     for group, points in POINTS.items():
         out += [f"{group}: no {i} in points.json" for i in points.values() if i not in ids["points"]]
     # What a lesson or a mistake asks for has to be there, and leave something to choose.
@@ -276,7 +306,7 @@ def main():
     data = {
         "version": 1, "license": "CC BY-SA 4.0",
         "reasons": {f"{g}:{key}": {"en": en, "fr": fr} for g, reasons in REASONS.items() for key, (en, fr) in reasons.items()},
-        "picked": [{key: row[key] for key in ("group", "word", "for", "en", "fr") if row[key]} for row in NOTES],
+        "picked": [{key: row[key] for key in ("group", "word", "for", "en", "fr") if row[key] and not (key in ("en", "fr") and row[key] == NOTHING)} for row in NOTES],
         "questions": [question(row) for row in rows()],
     }
     before = json.loads(path.read_text(encoding="utf-8")) if path.exists() else data

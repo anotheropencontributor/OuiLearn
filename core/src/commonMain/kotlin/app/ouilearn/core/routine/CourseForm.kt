@@ -23,6 +23,7 @@ import app.ouilearn.core.text.pastedLines
 import app.ouilearn.core.text.plainLine
 import app.ouilearn.core.text.startsLine
 import app.ouilearn.core.text.unquoted
+import app.ouilearn.core.whichtense.TenseGroup
 
 /** What is wrong with a line of a routine, or with all of it. */
 sealed interface RoutineProblem {
@@ -112,8 +113,8 @@ sealed interface RoutineProblem {
     data class More(val count: Int) : RoutineProblem
 }
 
-/** The [course] that [CourseForm.read] found in a message, as far as it could be read, and what couldn't. It is null when nothing is left. [leftOut] says how many lines each week is without, by its number. */
-data class ReadCourse(val course: Course?, val errors: List<PastedError<RoutineProblem>> = emptyList(), val leftOut: Map<Int, Int> = emptyMap()) {
+/** The [course] that [CourseForm.read] found in a message, as far as it could be read, and what couldn't. It is null when nothing is left. [leftOut] says how many lines each week is without, by its number. A [whole] one has all the weeks there are. */
+data class ReadCourse(val course: Course?, val errors: List<PastedError<RoutineProblem>> = emptyList(), val leftOut: Map<Int, Int> = emptyMap(), val whole: Boolean = false) {
     /** How many errors there are, with those that [errors] doesn't name. */
     val wrong: Int get() = errors.sumOf { (it.problem as? RoutineProblem.More)?.count ?: 1 }
 }
@@ -140,6 +141,10 @@ data class ReadCourse(val course: Course?, val errors: List<PastedError<RoutineP
  *
  * A message has the number of its form. A saved routine has none, so a later version that saves more starts
  * those lines with `+`, as in a text of the learner's own. This version keeps them after the weeks.
+ *
+ * A message with every week of a routine says so under its end, as `+ weeks | 12`, since one can also have
+ * only the weeks that changed. Versions before 2.3.0 pass over that line there, and would name it as wrong
+ * above the end. Dates that belong to a class are said there too, as `+ dates | class`.
  */
 object CourseForm {
     private const val START = "OuiLearn-routine:"
@@ -148,6 +153,7 @@ object CourseForm {
     internal const val FORM = "2"
     private const val END = ":end"
     private const val AGAIN = "again"
+    private const val OF_CLASS = "+ dates | class"
     private const val EVERY_DAY = "every day"
     private const val OWN_TEXT = "my text"
 
@@ -161,6 +167,7 @@ object CourseForm {
         RoutineKind.Constructions to "constructions",
         RoutineKind.LinkingWords to "linking words",
         RoutineKind.SmallWords to "small words",
+        RoutineKind.WhichTense to "which tense",
         RoutineKind.Lessons to "lessons",
         RoutineKind.Readings to "texts",
         RoutineKind.Culture to "culture",
@@ -173,6 +180,7 @@ object CourseForm {
     private val KINDS = WORDS.entries.associate { (kind, word) -> word to kind } +
         mapOf(
             "flashcard" to RoutineKind.Reviews, "expression" to RoutineKind.Expressions, "le ou la" to RoutineKind.LeOuLa, "petits mots" to RoutineKind.SmallWords,
+            "which tense?" to RoutineKind.WhichTense, "quel temps choisir" to RoutineKind.WhichTense,
             OWN_TEXT to RoutineKind.NamedText,
         )
 
@@ -182,8 +190,9 @@ object CourseForm {
     private val FRENCH_DAYS = listOf("lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche")
     private val DAYS = listOf("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
 
-    /** [course] as a message to send, with titles from [names]. */
-    fun write(course: Course, names: RoutineNames): String = "$START$FORM:\n${lines(course, names, saved = false)}\n$END"
+    /** [course] as a message to send, with titles from [names], and whether it is [whole] or only some of the weeks. */
+    fun write(course: Course, names: RoutineNames, whole: Boolean = false): String =
+        "$START$FORM:\n${lines(course, names, saved = false)}\n$END" + (if (whole) "\n+ weeks | ${course.weeks.size}" else "") + if (course.isOfClass) "\n$OF_CLASS" else ""
 
     /** [course] as it is saved in a note. The learner's own texts go by their IDs there, as two can have one title. */
     fun saved(course: Course, names: RoutineNames): String = lines(course, names, saved = true)
@@ -194,7 +203,10 @@ object CourseForm {
             add(listOfNotNull("week ${week.number}", week.start?.let(::dateText) ?: "".takeIf { week.about?.let(::looksLikeDate) == true }, week.about?.asPart()).joinToString(" | "))
             week.items.mapTo(this) { line(it, names, saved) }
         }
-        if (saved) addAll(course.later)
+        if (saved) {
+            if (course.ofClass) add(OF_CLASS)
+            addAll(course.later)
+        }
     }.joinToString("\n")
 
     private fun line(item: RoutineItem, names: RoutineNames, saved: Boolean): String {
@@ -246,7 +258,7 @@ object CourseForm {
         // Without an end, what a person or a program wrote under the routine isn't a part of it.
         val read = Reader(if (end >= 0) lines else lines.dropLastWhile { !isStart(it.text) }, names)
         val errors = read.errors.toMutableList()
-        val course = Course(read.name, read.weeks)
+        val course = Course(read.name, read.weeks, ofClass = end >= 0 && all.drop(end + 1).any(::saysClass) && read.weeks.any { it.start != null })
         if (!read.named) errors += PastedError(1, all.first(), RoutineProblem.NoName)
         if (end < 0) {
             val last = lines.lastOrNull { isStart(it.text) } ?: Line(1, all.first())
@@ -258,8 +270,14 @@ object CourseForm {
         if (length > NoteLimits.TEXT) return ReadCourse(null, listOf(PastedError(null, "", RoutineProblem.TooLong(length))))
         val named = errors.sortedBy { it.line ?: 0 }.take(PastedError.MOST).map { it.copy(at = it.at.shortened(PastedError.MOST_AT)) }
         val more = if (errors.size > named.size) listOf(PastedError(null, "", RoutineProblem.More(errors.size - named.size))) else emptyList()
-        return ReadCourse(course.takeIf { it.weeks.isNotEmpty() }, named + more, read.leftOut)
+        // Someone who writes a week more, or leaves one out, seldom corrects the number.
+        val whole = end >= 0 && all.drop(end + 1).firstNotNullOfOrNull { WHOLE.matchEntire(spaced(it))?.groupValues?.get(1)?.toIntOrNull() } == course.weeks.size
+        return ReadCourse(course.takeIf { it.weeks.isNotEmpty() }, named + more, read.leftOut, whole && course.weeks.isNotEmpty())
     }
+
+    private val Course.isOfClass get() = ofClass && start != null
+
+    private fun saysClass(line: String) = CLASS.matches(spaced(line))
 
     private fun isEnd(line: String) = isEndLine(line.trim('|', ' '))
 
@@ -325,7 +343,7 @@ object CourseForm {
      */
     fun ofSaved(name: String, lines: String): Course =
         pastedLines(lines).partition(LATER::containsMatchIn).let { (later, known) ->
-            Course(name.ifBlank { null }, Reader(whole(known, names = null), names = null).weeks, later)
+            Course(name.ifBlank { null }, Reader(whole(known, names = null), names = null).weeks, later.filterNot(::saysClass), later.any(::saysClass))
         }
 
     private class Line(val number: Int, val text: String)
@@ -502,7 +520,7 @@ object CourseForm {
             val rest = parts.filterIndexed { i, _ -> i > 0 && i != again }
             // Written behind the title, without a stroke.
             val alsoAgain = names != null && kind.named && rest.size > 1 && rest.last().endsWith(" $AGAIN", ignoreCase = true) && names.isTitle(kind, rest[0], rest.last().dropLast(AGAIN.length))
-            // A conjugation without a tense goes for any of them, and so do small words without a group. One that has it after the number still has it.
+            // A conjugation without a tense goes for any of them, and so do small words and which tense without a group. One that has it after the number still has it.
             val which = if (kind.takesOf) rest.firstOrNull { !NUMBER.matches(it) } else rest.firstOrNull()?.takeIf { kind.needsOf }
             if (which?.isEmpty() ?: kind.needsOf) return RoutineProblem.NameMissing(kind)
             val of = which?.let { written ->
@@ -510,6 +528,7 @@ object CourseForm {
                     names == null -> when (kind) {
                         RoutineKind.Conjugation -> written.takeIf { VerbTense.entries.any { tense -> tense.name == it } } ?: return null
                         RoutineKind.SmallWords -> written.takeIf { WordGroup.of(it) != null } ?: return null
+                        RoutineKind.WhichTense -> written.takeIf { TenseGroup.of(it) != null } ?: return null
                         else -> written
                     }
                     word == OWN_TEXT -> names.findOwn(rest.joinToString(" ")) ?: return RoutineProblem.NoSuchOwnText(rest.joinToString(" "))
@@ -595,7 +614,7 @@ object CourseForm {
     private val DATE = Regex("(\\d{4})[-\\u2010-\\u2015](\\d{1,2})[-\\u2010-\\u2015](\\d{1,2})")
     private val YEARS = 2000..2199
     private const val DAYS_TO_1970 = 719_468L
-    private const val MOST_WEEK = 99
+    internal const val MOST_WEEK = 99
 
     /** « from », « and », and seven days with a comma after each. */
     private const val MOST_DAY_WORDS = 9
@@ -606,6 +625,8 @@ object CourseForm {
     /** Far more than a routine can have, so that a message of any length is read in a moment. */
     private const val MOST_READ = 100_000
 
+    private val WHOLE = Regex("""\s*\+ ?weeks ?\| ?(\d{1,2})\s*""", RegexOption.IGNORE_CASE)
+    private val CLASS = Regex("""\s*\+ ?dates ?\| ?class\s*""", RegexOption.IGNORE_CASE)
     private val LATER = Regex("""^\+\s?\p{L}[^|]*\|""")
 
     private const val SPACE = """\s\u00A0\u202F"""

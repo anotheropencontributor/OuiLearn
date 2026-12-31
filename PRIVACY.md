@@ -18,6 +18,8 @@ What you write on a page and haven't saved yet, such as a card, a text, a list o
 
 Before a backup is restored, OuiLearn saves a copy of the progress it replaces on your device, so you can go back to it under **Settings → Backups and data**. A copy holds what a backup holds, and isn't encrypted. OuiLearn keeps up to five, and a reset deletes them. They aren't in the backups OuiLearn makes, in what you share, or in the device backups of Android and iOS.
 
+A copy of OuiLearn that doesn't come from a store notes on your device which version it is, the day you first opened that version, and the day it last reminded you to look for an update. It uses them only for that reminder, which comes once a month at most. OuiLearn doesn't look for updates itself. The button in the reminder opens the page of the latest version on GitHub in your browser. You can turn the reminder off under **Settings → General**. These notes aren't in the backups OuiLearn makes or in the device backups of Android, and a reset deletes them.
+
 ## Backups
 
 When you export a backup or turn on automatic backups under **Settings → Backups and data**, OuiLearn writes the file only to the place you choose. A backup holds your progress, settings, own cards, and notes, with any text you pasted into one, and the texts you added to Reading. An export is encrypted with AES-256-GCM if you set a password. Automatic backups, and exports without a password, are not encrypted, so anyone who can open the file can read them.
@@ -31,7 +33,7 @@ Your device can make backups of its own. OuiLearn doesn't make them, and you can
 
 Each of these goes only where you send, copy, or save it.
 
-- **Share my progress** makes a picture when you open it. It has the dates it covers, French words, how many words you learned or know, and the lessons and texts you finished. It can have the English meaning of one word. Words from your own cards are on it only if you choose them. It never has your name, level, or scores. The same facts can be copied as text, and on a phone or tablet that text goes along with the picture you share. On Android, the last picture you shared stays in the app's cache until you share another or the system clears it.
+- **Share my progress** makes a picture when you open it. It has the dates it covers, French words, how many words you learned or know, and the lessons and texts you finished. The picture of one routine has the routine's name and week in place of dates. It can have the English meaning of one word. Words from your own cards are on it only if you choose them. It never has your name, level, or scores. The same facts can be copied as text, and on a phone or tablet that text goes along with the picture you share. On Android, the last picture you shared stays in the app's cache until you share another or the system clears it.
 - **Share this routine** makes a message with the routine's name, its steps, and their days, once in words and once in a code that OuiLearn can read. A routine with several weeks has all of this in plain lines instead of a code. If a step is a text you added to Reading, the whole text is in the message too, and the page says so before you send it. The message never has your progress, level, goals, or notes.
 - **Share this text** makes a message with a text you added to Reading, its title, level, and source.
 - **Share OuiLearn**, in Settings, makes a message with one sentence about the app and the address of its page in the store your copy came from, or on GitHub. Nothing about you is in it.

@@ -333,6 +333,7 @@ lx-medicament-noun
 lx-adulte-noun
 lx-direction-noun
 tp-horaires
+lx-yogourt-noun
 tp-aller-simple
 lx-eglise-noun
 tp-plat-du-jour
@@ -1035,7 +1036,6 @@ lx-tutoyer-verb
 tp-tramway
 tp-cliquer-sur
 tp-dessin-anime
-lx-yogourt-noun
 tp-baskets
 lx-sixieme-adj
 tp-hotel-de-ville

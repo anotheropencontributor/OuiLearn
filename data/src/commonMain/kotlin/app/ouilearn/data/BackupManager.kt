@@ -55,6 +55,7 @@ class BackupManager<F>(
     private val appVersion: String,
     private val deckReady: StateFlow<Boolean>,
     private val progress: Progress,
+    private val trainers: TrainerChoices = TrainerChoices(emptyMap()),
 ) {
     private val codec = BackupCodec()
 
@@ -100,6 +101,11 @@ class BackupManager<F>(
             val exportedMarkDates = progress.lessons.markDates
             val exportedGender = progress.gender.missed().toList()
             val exportedActivity = progress.activity.export()
+            val exportedTrainers = trainers.export()
+            // Without the latest changes, or after a restore that couldn't be finished, a sentence that is still
+            // to join the cards would look taken out.
+            val joined = complete && settings.current().let { it.lessonCards && DeckRepository.SENTENCES_DECK in it.deckVersions }
+            val sentencesOut = if (joined) sentencesTakenOut() else emptyList()
             // One transaction, so a review saved while the backup is read can't leave its card behind.
             val backup = db.writeTransaction {
                 notes = db.readNotes().let { all -> all.copy(free = all.free.filter { !it.isBlank }) }
@@ -118,6 +124,8 @@ class BackupManager<F>(
                     lessonMarkDates = exportedMarkDates.filterKeys { it in exportedMarks },
                     noteDates = notes.onWords.mapValues { (_, note) -> BackupNoteDate(note.updatedAt ?: 0L, note.versions.sorted()) },
                     freeNotes = notes.free,
+                    trainers = exportedTrainers,
+                    sentencesOut = sentencesOut,
                     version = Backup.versionFor(notes.free),
                 )
             }
@@ -134,6 +142,16 @@ class BackupManager<F>(
             if (e is CancellationException) throw e
         }
         complete
+    }
+
+    /**
+     * The sentences of passed lessons that aren't among the cards. Passing a lesson, turning Sentences as
+     * cards on, and an update that brings new ones each put them there, so the learner took these out.
+     */
+    private suspend fun sentencesTakenOut(): List<String> {
+        val passed = progress.lessons.passed
+        if (passed.isEmpty()) return emptyList()
+        return db.cards().untouchedSentences().filter { it.json.substringAfter("\"tags\":[\"", "").substringBefore('"') in passed }.map { it.id }.sorted()
     }
 
     /**
@@ -209,9 +227,11 @@ class BackupManager<F>(
         val ids = deck.content.idChanges()
         val notes = backup.learnerNotes().withSecondHalves(ids, backup.activity?.pairsSplit ?: 0).withCurrentIds(ids, backup.notesMadeAt)
         val sentences = settings.current().deckVersions[DeckRepository.SENTENCES_DECK]
-        val kept = progress.replacing(all = true) {
-            allOrNothing {
-                settings.prepareRestore(now, backup.settings)
+        var kept = 0
+        progress.replacing(all = true) {
+            allOrNothing(now) {
+                val out = backup.sentencesOut.map(ids.entries::current)
+                settings.prepareRestore(now, backup.settings, backup.trainers, out)
                 db.writeTransaction {
                     freeNotesOfOwnCardsLeaving(backup)
                     dropFreeNotesOfOwnCardsComing(backup, notes)
@@ -233,28 +253,46 @@ class BackupManager<F>(
                     progress.gender.replace(backup.genderMissed)
                     progress.activity.replace(backup.activity, restore = now)
                     settings.record { it.copy(deckVersions = it.deckVersions - DeckRepository.SENTENCES_DECK) }
-                    merged.onlyHere
+                    kept = merged.onlyHere
                 }
             }
         }
         deck.invalidateCaches()
         replaced()
         // The backup's cards are in by now, so its settings are kept and tried again if they can't be saved.
-        progress.writer.save {
+        progress.writer.save { again ->
+            // Once only, or trying again would undo what the learner chooses meanwhile.
+            if (!again) trainers.restore(backup.trainers)
             settings.import(backup.settings)
             if (settings.current().listeningCards) db.cards().addListeningCards()
         }
-        if (finish() && sentences != null) {
-            progress.writer.save { settings.record { it.copy(deckVersions = it.deckVersions + (DeckRepository.SENTENCES_DECK to sentences)) } }
+        if (finish()) {
+            progress.writer.save {
+                if (sentences != null) settings.record { it.copy(deckVersions = it.deckVersions + (DeckRepository.SENTENCES_DECK to sentences)) }
+                settings.forgetSentencesOut()
+            }
         }
         kept
     }
 
-    private suspend fun <R> allOrNothing(block: suspend () -> R): R = try {
-        block()
-    } catch (e: Exception) {
-        if (ProgressWriter.isStorageFailure(e)) throw RestoreNotSavedException(e)
-        throw e
+    /**
+     * Runs the part of [restore] that brings its cards. An error can also come once they are saved, from a disk that
+     * fails right then for one. The restore has worked by that time, and goes on.
+     */
+    private suspend fun allOrNothing(restore: Long, block: suspend () -> Unit) {
+        try {
+            block()
+        } catch (e: Exception) {
+            try {
+                if (withContext(NonCancellable) { progress.activity.restored() } == restore) return
+                settings.restoreFailed(restore)
+            } catch (full: Exception) {
+                // The next start does it.
+                e.addSuppressed(full)
+            }
+            if (ProgressWriter.isStorageFailure(e)) throw RestoreNotSavedException(e)
+            throw e
+        }
     }
 
     /**

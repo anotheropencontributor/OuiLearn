@@ -23,8 +23,10 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.data.AssetLoader
-import app.ouilearn.data.ContentRepository
+import app.ouilearn.data.Choosing
+import app.ouilearn.data.ConjugationChoices
 import app.ouilearn.data.ConjugationSetup
+import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckInstaller
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.FileKeyValueStore
@@ -164,6 +166,38 @@ class ConjugationCardTest {
     }
 
     private fun levels() = vm.verbs.value.orEmpty().mapTo(HashSet()) { it.level }
+
+    /** A tense of the level above is chosen, but not by someone who said that they want to type. */
+    @Test
+    fun aHarderTenseIsChosenRatherThanTyped() = runBlocking(Dispatchers.Main) {
+        val atB2 = Settings(levels = setOf(Level.A2), startLevel = Level.B2, finishedLevels = setOf(Level.B2))
+        vm.loadVerbs(atB2)
+        vm.ready.settled { it }
+        fun harder(): List<AskedQuestion> {
+            vm.start()
+            val harder = ArrayList<AskedQuestion>()
+            repeat(40) {
+                val asked = vm.asked.value!!
+                if (asked.aside?.harder == true) harder += asked else assertEquals(null, asked.options)
+                vm.submit(asked.question.french, strictAccents = false)
+                vm.next()
+            }
+            vm.stop()
+            return harder
+        }
+        vm.update { it.copy(length = ConjugationChoices.KEEP_GOING, choosing = Choosing.Beginner) }
+        val chosen = harder()
+        assertEquals(setOf(VerbTense.PasseSimple), chosen.map { it.question.tense }.toSet())
+        assertEquals(true, chosen.all { it.options.orEmpty().size > 1 })
+        vm.update { it.copy(choosing = Choosing.Off) }
+        assertEquals(true, harder().all { it.options == null })
+        // Their own tenses, or none mixed in.
+        vm.update { it.copy(tensesPicked = true, tenses = setOf(VerbTense.Conditionnel)) }
+        assertEquals(0, harder().size)
+        vm.update { it.copy(tensesPicked = false) }
+        vm.loadVerbs(atB2.copy(mixLevels = false))
+        assertEquals(0, harder().size)
+    }
 
     @Test
     fun aQuestionThatComesBackIsNotCountedAgain() = runBlocking(Dispatchers.Main) {

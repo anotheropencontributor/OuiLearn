@@ -17,7 +17,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.input.key.Key
@@ -34,6 +33,7 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
@@ -41,6 +41,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.pressKey
@@ -80,6 +81,7 @@ import app.ouilearn.ui.components.PageKeys
 import app.ouilearn.ui.components.TapWords
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.notes.OpenNotes
+import app.ouilearn.ui.smallwords.SentencePages
 import app.ouilearn.ui.smallwords.SmallWordsDrillScreen
 import app.ouilearn.ui.smallwords.SmallWordsScreen
 import kotlin.test.Test
@@ -149,6 +151,17 @@ class SmallWordsPagesTest : RoundTests() {
         }
     }
 
+    /** « En été » is about dates, and no lesson practises it, so it isn't kept from the one on « depuis ». */
+    @Test
+    fun everySentenceIsKeptFromAPageAboutIt() = runBlocking {
+        val words = container.content.smallWords()
+        val pages = SentencePages.read(container.content)
+        val questions = WordGroup.entries.filterNot { it.countries }.flatMap { words.pool(WordChoice(it), Level.C2) }
+        assertEquals(emptyList(), questions.filter { pages.of(it, words) == null }.map { it.sentence })
+        val summer = questions.first { "en été" in it.sentence && (it as? SmallWordQuestion.OfSentence)?.row?.point == "dates" }
+        assertEquals(container.content.grammarPoints().point("dates")!!.lessons.first(), pages.of(summer, words)!!.id)
+    }
+
     /** The five words have the keys 1 to 5, and Enter goes on. */
     @Test
     fun theKeyboardAnswers() = play({ WithKeys { Drill("countries-from", endless = true) } }) {
@@ -197,6 +210,25 @@ class SmallWordsPagesTest : RoundTests() {
             press("Pick from a list instead")
             waitForIdle()
             assertTrue(shows("Type the answers instead") && onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isEmpty(), "${texts()}")
+        }
+    }
+
+    /** « Qui » isn't among the choices for « ce qui », but it is what a learner would try. */
+    @Test
+    fun aUsualWordOutsideTheChoicesIsExplained() {
+        runBlocking { container.settings.update { it.copy(startLevel = Level.B1) } }
+        val asked = written("ce-qui")
+        play({ Drill("ce-qui") }) {
+            waitUntil(timeoutMillis = 60_000) { texts().any { it in asked } }
+            val question = asked.getValue(texts().first { it in asked }) as SmallWordQuestion.Gap
+            type("qui")
+            val note = runBlocking { container.content.smallWords() }.aboutTyped(question, "qui")!!.en
+            // One reply under the field, which a screen reader says when it comes in: that the word doesn't count, why, and the choices.
+            val reply = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.LiveRegion)).fetchSemanticsNodes().single { node -> node.config[SemanticsProperties.Text].any { "Try again." in it.text } }
+            val lines = reply.config[SemanticsProperties.Text].map { plain(it.text) }
+            assertEquals(listOf(plain("“qui” isn’t counted as a mistake. Try again."), plain(note)), lines.take(2))
+            assertTrue(lines.size == 3 && lines.last().startsWith("The answer is one of these:") && !shows("Not quite"), "${texts()}")
+            assertTrue(reply.boundsInRoot.top >= onNode(hasSetTextAction()).fetchSemanticsNode().boundsInRoot.bottom)
         }
     }
 
@@ -373,7 +405,10 @@ class SmallWordsPagesTest : RoundTests() {
                 // The page of its grammar point is still a press away, and the way back leads to the question.
                 if (!group.countries) {
                     waitUntil("its grammar point", 30_000) { texts().any { it in points } }
-                    press(texts().first { it in points })
+                    // A long rule has it further down.
+                    val point = texts().first { it in points }
+                    onAllNodes(hasClickAction() and SemanticsMatcher("shows $point") { node -> node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { plain(it.text) == point } }).onFirst().performScrollTo()
+                    press(point)
                     waitForIdle()
                     assertEquals(LinkKind.Grammar, opened.single().kind)
                     assertTrue(shows("See the rule") && !shows(rule), "$group: ${texts()}")
@@ -439,7 +474,7 @@ class SmallWordsPagesTest : RoundTests() {
         val started = ArrayList<Pair<String?, Boolean>>()
         runBlocking { container.settings.update { it.copy(startLevel = Level.A1) } }
         play({ SmallWordsScreen(onBack = {}, onPractise = { words, endless -> started += words to endless }, onOpenLink = {}) }, height = 4000) {
-            waitUntil(timeoutMillis = 60_000) { texts().any { it.replace('\u00A0', ' ') == "En or au · Du or de · Me, te, se · Ce, cet, cette" } && shows("Recommended\u00A0for\u00A0A1") }
+            waitUntil(timeoutMillis = 60_000) { texts().containsAll(listOf("Recommended for A1", "10 questions from", "En or au", "Du or de", "Me, te, se", "Ce, cet, cette")) }
             press("All 16")
             waitForIdle()
             press("Lequel")

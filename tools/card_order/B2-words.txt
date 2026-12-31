@@ -153,6 +153,7 @@ lx-concentration-noun
 lx-constituer-verb
 lx-approprie-adj
 lx-technicien-noun
+lx-cadran-noun
 lx-volume-noun
 lx-proximite-noun
 lx-fixe-adj
@@ -262,6 +263,7 @@ lx-planning-noun
 lx-createur-noun
 lx-talentueux-adj
 lx-attribuer-verb
+lx-cenne-noun
 lx-cooperation-noun
 lx-revendre-verb
 lx-abus-noun
@@ -341,6 +343,7 @@ lx-transformation-noun
 lx-initial-adj
 lx-manuel-adj
 lx-comprehensible-adj
+lx-aubaine-noun
 lx-orientation-noun
 lx-interpretation-noun
 lx-anxieux-adj
@@ -440,6 +443,7 @@ lx-soi-disant-adj
 lx-consoler-verb
 lx-editeur-noun
 lx-male-noun
+lx-liqueur-noun
 lx-encre-noun
 lx-defile-noun
 lx-vapeur-noun
@@ -559,6 +563,7 @@ lx-collaboration-noun
 lx-oubli-noun
 lx-exigence-noun
 lx-necessite-noun
+lx-chaudiere-noun
 lx-pente-noun
 lx-astuce-noun
 lx-eclairage-noun
@@ -700,6 +705,7 @@ lx-allier-verb
 lx-immobile-adj
 lx-intensif-adj
 lx-tentation-noun
+lx-gratte-noun
 lx-reconfort-noun
 lx-sympathie-noun
 lx-ajuster-verb
@@ -1266,7 +1272,6 @@ lx-estival-adj
 lx-defavorable-adj
 lx-delinquant-noun
 lx-humoriste-noun
-lx-cenne-noun
 lx-homonyme-noun
 tp-assemblee-nationale
 lx-toboggan-noun

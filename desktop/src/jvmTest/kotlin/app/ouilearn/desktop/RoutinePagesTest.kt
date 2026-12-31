@@ -181,7 +181,7 @@ class RoutinePagesTest {
         runDesktopComposeUiTest(width = 412, height = 1600) {
             setContent { Screens(app, launch = Launch.Received(RoutineCode.write(trip)), onLaunchHandled = {}) }
             click("Keep both")
-            click("Use this routine")
+            click("Use it instead of “Avant le voyage”")
             waitFor { app.routine.items.size == trip.items.size }
             assertEquals(listOf(trip.name), saved().map { it.name })
         }
@@ -390,7 +390,7 @@ class RoutinePagesTest {
             click("Show the routine")
             waitFor("New routine")
             waitFor("Your own daily goal")
-            click("Use this routine")
+            click("Use it instead of “Mine”")
             waitFor("Routine changed")
             waitFor { app.routine.name == "Avant le voyage" }
             assertTrue(app.routine.samePlanAs(trip))
@@ -430,7 +430,7 @@ class RoutinePagesTest {
             click("Do it again, Take the train")
             waitFor("A routine has room for 12 steps. Remove one to add another.")
             assertTrue(!shows("Add to mine"))
-            click("Use this routine")
+            click("Use it instead of “Full”")
             waitFor { app.routine.items.any { it.again } }
             waitFor("Show my routine")
             click("More options")
@@ -707,7 +707,8 @@ class RoutinePagesTest {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             click("Settings")
             click("Routine")
-            waitFor("Confetti when the routine is done")
+            waitFor("Show my routine")
+            assertTrue(texts().none { "Confetti" in it })
             waitFor("Copy the message")
         }
     }
@@ -764,14 +765,14 @@ class RoutinePagesTest {
             click("Save for later")
             waitFor { saved() == listOf("Three texts a week") }
             click("Verbs every day")
-            click("Use this routine")
+            click("Use it instead of “Mine”")
             waitFor { app.routine.name == "Verbs every day" }
             assertEquals(listOf("Mine", "Three texts a week"), saved())
             // Two taps to go back.
             click("Mine")
-            waitFor("Use this routine")
+            waitFor("Use it beside “Verbs every day”")
             for (other in listOf("Save for later", "New routine")) assertTrue(onAllNodes(hasText(other) and hasAnyAncestor(isDialog())).fetchSemanticsNodes().isEmpty(), other)
-            click("Use this routine")
+            click("Use it instead of “Verbs every day”")
             waitFor { app.routine.name == "Mine" }
             assertEquals(listOf("Verbs every day", "Three texts a week"), saved())
 

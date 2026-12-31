@@ -23,7 +23,7 @@ internal object Interchangeable {
         listOf("bonjour", "salut", "coucou", "allô"),
         listOf("salut", "au revoir", "à bientôt", "à plus tard", "à plus / A+", "ciao / tchao", "à la prochaine"),
         listOf("au revoir", "à tout à l'heure"),
-        listOf("bienvenue (chez nous) !", "tire-toi une bûche / tirez-vous une bûche"),
+        listOf("bienvenue !", "tire-toi une bûche / tirez-vous une bûche"),
         listOf("de rien", "je vous en prie / je t'en prie", "bienvenue", "pas de problème", "pas de souci"),
         listOf("d'accord", "d'acc", "OK", "ça marche", "pas de problème", "pas de souci", "c'est correct"),
         listOf("bonsoir", "bonne nuit !", "à demain"),

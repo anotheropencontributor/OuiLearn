@@ -19,7 +19,7 @@ import app.ouilearn.core.deck.LinkedNouns
 import app.ouilearn.core.deck.Register
 
 /**
- * The variants, synonyms, and opposites on a word's page, by the word as it is written there: what a tap on each
+ * The variants, synonyms, opposites, and counterparts on a word's page, by the word as it is written there: what a tap on each
  * opens ([targets]), and those of a noun that are shown with an article ([nouns]).
  */
 data class WordsNamed(val targets: Map<String, AlternativeTarget> = emptyMap(), val nouns: Map<String, LinkedNoun> = emptyMap())

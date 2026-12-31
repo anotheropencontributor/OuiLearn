@@ -19,6 +19,8 @@ import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Register
 import app.ouilearn.core.gender.GenderTrainer
 import app.ouilearn.core.gender.NounGender
+import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.data.DeckRepository.Companion.CUSTOM_PREFIX
 import kotlin.random.Random
 import kotlinx.coroutines.flow.first
@@ -126,6 +128,9 @@ object SharedWords {
     /** How many of the deck's words are read for one picture, enough to choose from. A year can have thousands. */
     const val POOL = 400
 
+    /** A meaning this short stands beside its word on the note. */
+    private const val SHORT_MEANING = 18
+
     /** Topics with illnesses, crimes, and wars in them, and the countries, so that a picture never seems to speak for one. */
     val HEAVY_TOPICS = setOf("health", "law", "politics", "news", "countries", "places")
 
@@ -207,6 +212,19 @@ object SharedWords {
         return mix(usual, count).let { if (it.size < count) it + mix(spare, count - it.size) else it }
     }
 
+    /**
+     * Up to [count] words of a routine in weeks. [known] ones come before the [others] that its lessons
+     * teach, and the spare ones of both wait, as in [choose].
+     */
+    fun choose(known: List<SharedWord>, others: List<SharedWord>, count: Int): List<SharedWord> {
+        val groups = listOf(known.filterNot { it.spare }, others.filterNot { it.spare }, known.filter { it.spare }, others.filter { it.spare })
+        return groups.fold(emptyList()) { chosen, group -> chosen + choose(group.filter { word -> chosen.none { it.french == word.french } }, count - chosen.size) }
+    }
+
+    /** The word for the yellow note, among the [left] ones that no card has. One with a short meaning fits best. */
+    fun keep(left: List<SharedWord>, shown: List<SharedWord>): SharedWord? =
+        left.firstOrNull { !it.spare && it.meaning.length <= SHORT_MEANING } ?: left.firstOrNull { !it.spare } ?: shown.lastOrNull()
+
     private fun mix(words: List<SharedWord>, count: Int): List<SharedWord> {
         val verbs = ArrayDeque(words.filter { it.kind == WordKind.Verb })
         val nouns = ArrayDeque(words.filter { it.kind == WordKind.Noun })
@@ -247,6 +265,14 @@ class ShareRepository(
             weekStart = firstDayOfWeek(),
         )
     }
+
+    /** The study day it is now. */
+    suspend fun today(now: Long = nowMillis()): LocalDate = StudyDay(settings.current().dayStartHour).date(now)
+
+    /** The lessons passed and the texts read, the learner's own texts too. */
+    suspend fun done(): Set<RoutineStep> =
+        LessonProgress.done(lessons.records.value, lessons.marks.value).mapTo(HashSet()) { RoutineStep(RoutineKind.NamedLesson, it) } +
+            activity.totals.first().readingsDone.map { RoutineStep(RoutineKind.NamedText, it) }
 
     private companion object {
         /** Before anyone could have used the app. */

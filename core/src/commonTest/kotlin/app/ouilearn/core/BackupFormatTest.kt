@@ -236,15 +236,27 @@ class BackupFormatTest {
         assertEquals(bytes("2.1.1.ouilearn").decodeToString(), BackupFile.encodeJson(backup))
     }
 
-    /** With the right answers in Small words, and that the cards for them were marked for a learner past A1. */
+    /** With the right answers in Small words and Which tense?, and that the cards for them were marked for a learner past A1. */
     @Test
     fun backupsFrom230HoldSmallWordsAndFinishedLevels() {
         val backup = read("2.3.0.ouilearn")
         assertEquals(setOf("mot-je", "mot-chez"), backup.cards.map { it.entryId }.filter { it.startsWith("mot-") }.toSet())
         val activity = assertNotNull(backup.activity)
         assertEquals(6, activity.smallWordsRight)
+        assertEquals(4, activity.whichTenseRight)
         assertTrue(activity.smallWordsKnown)
-        assertEquals(listOf("true", "A1", "true"), listOf("share_phrases", "finished_levels", "culture_open").map { backup.settings[it] })
+        assertEquals(listOf("true", "A1", "true", "true"), listOf("share_phrases", "finished_levels", "culture_open", "mix_levels").map { backup.settings[it] })
+        val beside = Routine.decodeAll(backup.settings["saved_routines"]).single()
+        assertEquals("French 102" to 1, beside.name to beside.beside)
+        assertEquals(listOf(RoutineKind.SmallWords, RoutineKind.WhichTense), beside.items.map { it.kind })
+        assertEquals(backup.settings["saved_routines"], Routine.encodeAll(listOf(beside)))
+        val trainers = assertNotNull(backup.trainers)
+        assertEquals(setOf("conjugation_practice", "phrase_practice", "gender_practice", "small_words_practice", "which_tense_practice"), trainers.keys)
+        assertEquals(mapOf("groups" to "depuis,si", "answering" to "choose_then_type", "length" to "Round", "answers" to "si=1101"), trainers["which_tense_practice"])
+        assertEquals(mapOf("practice" to "Endings"), trainers["gender_practice"])
+        assertEquals(listOf("Present,Imparfait", "20", "Imparfait=1"), listOf("tenses", "length", "right_by_tense").map { trainers["conjugation_practice"]?.get(it) })
+        assertEquals(listOf("ls-a1-greetings-a-demain"), backup.sentencesOut)
+        assertEquals(listOf(8, 9, 140), backup.lessons.first { it.id == "a1-greetings" }.run { listOf(correct, total, points) })
         assertEquals(bytes("2.3.0.ouilearn").decodeToString(), BackupFile.encodeJson(backup))
     }
 
@@ -362,9 +374,9 @@ class BackupFormatTest {
     @Test
     fun phraseTrainerCountsAreWrittenOnlyOnceThereAreAny() {
         val backup = read("1.0.0-rc.12.ouilearn")
-        val activity = assertNotNull(backup.activity).copy(expressionsRight = 4, linkingRight = 21, smallWordsRight = 6)
+        val activity = assertNotNull(backup.activity).copy(expressionsRight = 4, linkingRight = 21, smallWordsRight = 6, whichTenseRight = 9)
         val json = BackupFile.encodeJson(backup.copy(activity = activity))
-        assertTrue("\"expressionsRight\":4" in json && "\"linkingRight\":21" in json && "\"smallWordsRight\":6" in json && "constructionsRight" !in json, json)
+        assertTrue("\"expressionsRight\":4" in json && "\"linkingRight\":21" in json && "\"smallWordsRight\":6" in json && "\"whichTenseRight\":9" in json && "constructionsRight" !in json, json)
         assertEquals(activity, BackupFile.decodeJson(json).activity)
     }
 
@@ -409,6 +421,15 @@ class BackupFormatTest {
         assertEquals(false, activity.smallWordsKnown)
         val json = BackupFile.encodeJson(backup.copy(activity = activity.copy(smallWordsKnown = true)))
         assertEquals(true, BackupFile.decodeJson(json).activity?.smallWordsKnown)
+    }
+
+    /** Null and empty aren't the same: a restore clears the trainers of a learner who set up none, and leaves them alone for an older backup. */
+    @Test
+    fun backupsBefore230SayNothingOfTheTrainers() {
+        val old = read("2.1.1.ouilearn")
+        assertNull(old.trainers)
+        assertEquals(emptyList(), old.sentencesOut)
+        assertEquals(emptyMap(), BackupFile.decodeJson(BackupFile.encodeJson(old.copy(trainers = emptyMap()))).trainers)
     }
 
     /** When the format gains a field, add a backup from that version and point this test at it. */

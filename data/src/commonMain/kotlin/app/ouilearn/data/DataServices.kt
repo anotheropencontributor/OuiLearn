@@ -77,6 +77,10 @@ interface DataServices {
     /** What was shared from other apps before setup was done. */
     val waitingTexts: WaitingTexts
     val told: Told
+    val askedQuestions: AskedQuestions
+
+    /** How long this version has been here, for a copy that no store updates. */
+    val updateReminder: UpdateReminder
     val triageHistory: TriageHistory
 
     /** The words looked up lately, kept on this device for as long as the learner chose. */
@@ -85,6 +89,7 @@ interface DataServices {
     val phraseSetup: PhraseSetup
     val genderSetup: GenderSetup
     val smallWordsSetup: SmallWordsSetup
+    val whichTenseSetup: WhichTenseSetup
 
     /** Backups and exports, to files named the way the platform names them, as text: a content URI on Android. */
     val backups: BackupManager<String>

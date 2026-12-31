@@ -187,7 +187,7 @@ CULTURE_TEXTS = [
         ["b1-story", "b1-plus-que-parfait"], ["leisure", "travel"],
     ),
     _text(
-        "culture-chrysanthemes", "B1", "fr", "life", "Les mauvaises fleurs", "The Wrong Flowers", "A beautiful bouquet, and a silence at the door",
+        "culture-chrysanthemes", "B1", "fr", "life", "Les mauvaises fleurs", "The Wrong Flowers", "Flowers you don't take to dinner in France",
         [
             ("Fin octobre, Megan est invitée à dîner chez les parents de son ami Baptiste. Elle veut faire bonne impression. Chez le fleuriste, elle trouve de grosses fleurs jaunes, magnifiques et pas chères. Il y en a partout devant le magasin.",
              "At the end of October, Megan is invited to dinner by the parents of her friend Baptiste. She wants to make a good impression. At the florist's, she finds big yellow flowers, gorgeous and not expensive. They're all over the front of the shop."),
@@ -205,7 +205,7 @@ CULTURE_TEXTS = [
         ["b1-y-en", "a2-celebrations"], ["dates", "people"],
     ),
     _text(
-        "culture-grandes-vacances", "B2", "fr", "life", "Juillet ou août ?", "July or August?", "The question that divides offices, families, and motorways",
+        "culture-grandes-vacances", "B2", "fr", "life", "Juillet ou août ?", "July or August?", "When should you take your summer holiday?",
         [
             ("Il existe en France une question plus délicate que l'argent ou la politique : partez-vous en juillet ou en août ? Ceux qui partent en juillet s'appellent les juillettistes. Les autres sont les aoûtiens. On passe rarement d'un camp à l'autre sans raison grave.",
              "There is a question in France that is more delicate than money or politics: do you go away in July or in August? Those who leave in July are called juillettistes. The others are aoûtiens. You seldom switch sides without a serious reason."),
@@ -224,7 +224,7 @@ CULTURE_TEXTS = [
         ["b2-debate", "b2-concession"], ["travel", "leisure"],
     ),
     _text(
-        "culture-bac-philo", "B2", "fr", "life", "Quatre heures de philosophie", "Four Hours of Philosophy", "The exam that a whole country discusses over lunch",
+        "culture-bac-philo", "B2", "fr", "life", "Quatre heures de philosophie", "Four Hours of Philosophy", "The philosophy exam at the end of lycée",
         [
             ("Un matin de juin, à huit heures, des centaines de milliers d'élèves de dix-sept ou dix-huit ans retournent la même feuille. Ils ont quatre heures pour répondre à une question que l'humanité n'a pas résolue en deux mille ans.",
              "One morning in June, at eight o'clock, hundreds of thousands of pupils aged seventeen or eighteen turn over the same paper. They have four hours to answer a question that humanity hasn't settled in two thousand years."),
@@ -243,7 +243,7 @@ CULTURE_TEXTS = [
     ),
     # How people live, in Québec
     _text(
-        "culture-chalet", "A1", "qc", "life", "Une fin de semaine au chalet", "A Weekend at the Cottage", "Rain, cards, and no internet",
+        "culture-chalet", "A1", "qc", "life", "Une fin de semaine au chalet", "A Weekend at the Cottage", "A rainy weekend at a cottage with no internet",
         [
             ("Vendredi soir, Julie, Marc et les enfants vont au chalet. C'est une petite maison en bois, au bord d'un lac.",
              "On Friday evening, Julie, Marc, and the children go to the cottage. It's a small wooden house by a lake."),
@@ -260,7 +260,7 @@ CULTURE_TEXTS = [
         ["a1-days", "a1-weather"], ["leisure", "housing"],
     ),
     _text(
-        "culture-depanneur", "A1", "qc", "life", "Le dépanneur", "The Dépanneur", "Milk at eleven at night, and some confusion",
+        "culture-depanneur", "A1", "qc", "life", "Le dépanneur", "The Dépanneur", "What « dépanneur » means in Québec and in France",
         [
             ("Paul est français. Il est à Montréal pour un mois, chez son amie Maude.", "Paul is French. He's in Montréal for a month, at his friend Maude's."),
             ("Il est onze heures du soir. Maude ouvre le frigo.\n« Oh non ! Il n'y a pas de lait. Paul, va au dépanneur, s'il te plaît !",
@@ -294,7 +294,7 @@ CULTURE_TEXTS = [
         ["a1-weather", "a1-moi-toi"], ["dates", "weather"],
     ),
     _text(
-        "culture-bottes", "A1", "qc", "life", "On enlève ses bottes", "Boots Off at the Door", "Thirty boots, and a hole in a sock",
+        "culture-bottes", "A1", "qc", "life", "On enlève ses bottes", "Boots Off at the Door", "Taking your boots off at a party in Québec",
         [
             ("C'est le mois de janvier, à Québec. Dehors, il y a beaucoup de neige. Emma va à une fête chez Sophie.",
              "It's January, in Québec City. Outside, there's a lot of snow. Emma is going to a party at Sophie's."),
@@ -312,7 +312,7 @@ CULTURE_TEXTS = [
         ["a1-home", "a2-possessives"], ["weather", "housing"],
     ),
     _text(
-        "culture-arena", "A2", "qc", "life", "Samedi matin à l'aréna", "Saturday Morning at the Rink", "Hockey at six in the morning, for the love of a six-year-old",
+        "culture-arena", "A2", "qc", "life", "Samedi matin à l'aréna", "Saturday Morning at the Rink", "A six-year-old's hockey game, very early in the morning",
         [
             ("Il est cinq heures et demie du matin. Il fait noir et il fait moins vingt. Dans son auto, Simon boit un café et se demande pourquoi il n'est pas dans son lit.",
              "It's half past five in the morning. It's dark and it's minus twenty. In his car, Simon is drinking a coffee and wondering why he isn't in bed."),
@@ -382,7 +382,8 @@ CULTURE_TEXTS = [
         ["b1-childhood", "b1-lequel-celui"], ["food", "dates"],
     ),
     _text(
-        "culture-saint-jean", "B1", "qc", "life", "La Saint-Jean", "Québec's National Holiday", "A bonfire, a guitar, and a song everyone knows",
+        "culture-saint-jean", "B1", "qc", "life", "La Saint-Jean", "Québec's National Holiday", "A bonfire the evening before Québec's national "
+        "holiday",
         [
             ("Le 24 juin, le Québec est en congé. Officiellement, c'est la Fête nationale. Mais à peu près tout le monde dit « la Saint-Jean », parce que c'était d'abord la fête de saint Jean-Baptiste.",
              "On the 24th of June, Québec has the day off. Officially, it's the National Holiday. But just about everyone says « la Saint-Jean », because it was first the feast of Saint John the Baptist."),
@@ -454,7 +455,7 @@ CULTURE_TEXTS = [
         ["a2-relatives", "b1-childhood"], ["culture", "education"],
     ),
     _text(
-        "culture-grande-vadrouille", "B1", "fr", "classics", "La Grande Vadrouille", "La Grande Vadrouille", "Two Frenchmen, three airmen, and a very long chase",
+        "culture-grande-vadrouille", "B1", "fr", "classics", "La Grande Vadrouille", "La Grande Vadrouille", "A 1966 comedy set in wartime France",
         [
             ("Demandez à une famille française quel film elle a vu trop de fois. Il y a de bonnes chances qu'on vous réponde : La Grande Vadrouille.",
              "Ask a French family which film they've seen too many times. There's a good chance that they'll answer La Grande Vadrouille."),
@@ -473,7 +474,7 @@ CULTURE_TEXTS = [
         ["b1-recommend", "b1-story"], ["culture", "leisure"],
     ),
     _text(
-        "culture-petit-papa-noel", "B1", "fr", "classics", "Petit Papa Noël", "Petit Papa Noël", "The Christmas song that nobody can escape",
+        "culture-petit-papa-noel", "B1", "fr", "classics", "Petit Papa Noël", "Petit Papa Noël", "A Christmas song you hear everywhere in December",
         [
             ("Vers la fin du mois de novembre, on l'entend une première fois au supermarché. En décembre, elle est partout : à la radio, dans les ascenseurs, à l'école. C'est « Petit Papa Noël ».",
              "Towards the end of November, you hear it for the first time in the supermarket. In December, it's everywhere: on the radio, in lifts, at school. It's « Petit Papa Noël »."),
@@ -489,7 +490,7 @@ CULTURE_TEXTS = [
         ["b1-feelings", "a2-celebrations"], ["culture", "dates"],
     ),
     _text(
-        "culture-petit-prince", "B1", "fr", "classics", "Le Petit Prince", "The Little Prince", "A children's book that adults read again in secret",
+        "culture-petit-prince", "B1", "fr", "classics", "Le Petit Prince", "The Little Prince", "A children's book that adults read again",
         [
             ("Un pilote est tombé en panne au milieu du désert. Il est seul, il a peu d'eau et il doit réparer son avion. Et voilà qu'un enfant apparaît et lui demande… un dessin.",
              "A pilot has broken down in the middle of the desert. He's alone, he has little water, and he has to repair his plane. And now a child appears and asks him for… a drawing."),
@@ -502,7 +503,7 @@ CULTURE_TEXTS = [
             ("À dix ans, on lit l'histoire d'un enfant qui voyage. À quarante ans, on ouvre le même livre et on s'aperçoit que l'on est devenu l'homme qui compte les étoiles.",
              "At ten, you read the story of a child who travels. At forty, you open the same book and realise that you've become the man who counts the stars."),
         ],
-        "The book came out in New York in 1943 and in France in 1946. It has been translated into more than six hundred languages and dialects. The French is simple and beautiful, so it's a good first whole book from about B1. Much of it is in the passé simple, the past tense of written stories.",
+        "The book came out in New York in 1943 and in France in 1946. It has been translated into more than six hundred languages and dialects. The French is fairly simple, so it's a good first whole book from about B1. Much of it is in the passé simple, the past tense of written stories.",
         [("tombé en panne", "broken down (tomber en panne)"), ("difficile", "here, hard to please"), ("homme d'affaires", "businessman"), ("planète", "planet")],
         ["b1-story", "b1-gerund"], ["culture", "travel"],
     ),
@@ -559,7 +560,7 @@ CULTURE_TEXTS = [
         ["b1-quebec", "b2-casual"], ["culture", "people"],
     ),
     _text(
-        "culture-soiree-hockey", "A2", "qc", "classics", "La Soirée du hockey", "Hockey Night", "When Saturday evening belonged to one team",
+        "culture-soiree-hockey", "A2", "qc", "classics", "La Soirée du hockey", "Hockey Night", "Saturday evenings watching hockey on TV",
         [
             ("Ma grand-mère raconte souvent ses samedis soir. Elle habitait à Trois-Rivières avec ses parents et ses six frères. Après le souper, tout le monde était devant la télé. C'était l'heure du hockey.",
              "My grandmother often talks about her Saturday evenings. She lived in Trois-Rivières with her parents and her six brothers. After dinner, everyone was in front of the TV. It was time for the hockey."),
@@ -577,7 +578,7 @@ CULTURE_TEXTS = [
         ["b1-childhood", "a2-times-dates"], ["culture", "leisure"],
     ),
     _text(
-        "culture-guerre-tuques", "A2", "qc", "classics", "La Guerre des tuques", "The Dog Who Stopped the War", "Two armies, one snow fort, and a dog",
+        "culture-guerre-tuques", "A2", "qc", "classics", "La Guerre des tuques", "The Dog Who Stopped the War", "A 1984 film about children who have a snowball war",
         [
             ("Ce sont les vacances de Noël dans un petit village du Québec. Il y a de la neige partout, et les enfants s'ennuient. Alors, ils décident de faire la guerre.",
              "It's the Christmas holidays in a small village in Québec. There's snow everywhere, and the children are bored. So they decide to have a war."),
@@ -595,7 +596,7 @@ CULTURE_TEXTS = [
         ["b1-recommend", "a2-obligation"], ["culture", "weather"],
     ),
     _text(
-        "culture-cine-cadeau", "A2", "qc", "classics", "Ciné-cadeau", "Ciné-cadeau", "Pyjamas, cartoons, and the same films every December",
+        "culture-cine-cadeau", "A2", "qc", "classics", "Ciné-cadeau", "Ciné-cadeau", "The children's films shown every December in Québec",
         [
             ("En décembre, au Québec, beaucoup de familles attendent une émission. Elle s'appelle Ciné-cadeau. Tous les jours, jusqu'au début de janvier, Télé-Québec montre des films pour les enfants.",
              "In December, in Québec, many families wait for a programme. It's called Ciné-cadeau. Every day, until the beginning of January, Télé-Québec shows films for children."),
@@ -613,7 +614,7 @@ CULTURE_TEXTS = [
         ["a2-obligation", "a2-routine"], ["culture", "leisure"],
     ),
     _text(
-        "culture-belles-soeurs", "B2", "qc", "classics", "Les Belles-sœurs", "Les Belles-sœurs", "Fifteen women, a million stamps, and a scandal",
+        "culture-belles-soeurs", "B2", "qc", "classics", "Les Belles-sœurs", "Les Belles-sœurs", "A 1968 play whose language shocked people",
         [
             ("Germaine Lauzon vient de gagner un million de timbres-primes. Il suffit de les coller dans des carnets pour obtenir gratuitement des meubles, des rideaux, une cuisine entière. Mais un million, c'est beaucoup. Elle invite donc ses sœurs, ses voisines et ses amies à venir les coller avec elle.",
              "Germaine Lauzon has just won a million trading stamps. All she has to do is stick them into booklets to get furniture, curtains, and a whole kitchen for free. But a million is a lot. So she invites her sisters, neighbours, and friends to come and stick them in with her."),

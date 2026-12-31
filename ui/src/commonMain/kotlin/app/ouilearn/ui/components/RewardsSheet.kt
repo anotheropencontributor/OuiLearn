@@ -64,6 +64,7 @@ import app.ouilearn.ui.res.rewards_row_topics
 import app.ouilearn.ui.res.rewards_sheet_intro
 import app.ouilearn.ui.res.rewards_topics_none
 import app.ouilearn.ui.res.stats_rewards_title
+import app.ouilearn.ui.res.which_tense_title
 import app.ouilearn.ui.routine.activity
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -204,6 +205,12 @@ fun RewardsBreakdownSheet(onDismiss: () -> Unit) {
                     detail = pluralStringResource(Res.plurals.rewards_count_gender, activity.smallWordsRight, grouped(activity.smallWordsRight)),
                     points = activity.smallWordsRight * 2,
                     stars = activity.smallWordsRight / 20,
+                )
+                RewardRow(
+                    label = stringResource(Res.string.which_tense_title),
+                    detail = pluralStringResource(Res.plurals.rewards_count_gender, activity.whichTenseRight, grouped(activity.whichTenseRight)),
+                    points = activity.whichTenseRight * 2,
+                    stars = activity.whichTenseRight / 20,
                 )
                 RewardRow(
                     label = stringResource(RoutineKind.Conjugation.activity.title),

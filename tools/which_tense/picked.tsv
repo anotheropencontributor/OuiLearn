@@ -1,0 +1,97 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Written for OuiLearn and licensed CC BY-SA 4.0, like the decks it goes into (docs/LICENSING.md).
+
+picked	right	reason	en	fr
+pres			The présent would say that it’s true or going on now.	Le présent dirait que c’est vrai ou en cours maintenant.
+pres	fs,fp,fa		The présent is for now, and this is still to come.	Le présent parle de maintenant, et ceci est à venir.
+pres	fs	quand_fut,i_time	English uses the present here, after “when” or “as soon as”. Careful French uses the future.	L’anglais met ici le présent, après « when » ou « as soon as ». Le français soigné met le futur.
+pres	sub,subp,subi		The présent of the indicatif gives something as a fact. What comes before it here doesn’t allow that.	Le présent de l’indicatif donne un fait. Ce qui précède ne le permet pas ici.
+pres	inf,infp		After this word, a verb that has its own ending needs « que » and a subject before it.	Après ce mot, un verbe conjugué demanderait « que » et un sujet.
+pres	cond,condp		The présent states a fact, and this isn’t one.	Le présent énonce un fait, et ce n’en est pas un ici.
+pc			The passé composé would make it one finished event.	Le passé composé en ferait un fait terminé.
+pc	fs,fp,fa,cond		The passé composé is for what has already happened.	Le passé composé parle de ce qui est déjà arrivé.
+pc	pqp		The passé composé would put it at the same point as the rest of the story, and it came before.	Le passé composé le placerait au même moment que le reste, alors que c’était avant.
+pc	pres	since	The passé composé would say that it’s over, and it isn’t.	Le passé composé dirait que c’est fini, et ça ne l’est pas.
+pc	condp		The passé composé would say that it really happened.	Le passé composé dirait que c’est vraiment arrivé.
+pc	subp,sub		The passé composé is in the indicatif, which gives a fact. What comes before it here calls for the subjonctif.	Le passé composé est à l’indicatif, qui donne un fait. Ce qui précède demande ici le subjonctif.
+pc	inf,infp		After this word, a verb that has its own ending needs « que » and a subject before it.	Après ce mot, un verbe conjugué demanderait « que » et un sujet.
+pc	ps		The passé composé tells a story in speech. This one is told in the passé simple all the way through.	Le passé composé raconte à l’oral. Ce récit est tout entier au passé simple.
+pca			Avoir goes with a few of these verbs, such as monter or sortir, when something follows directly. Nothing does here.	Avoir va avec quelques-uns de ces verbes, comme monter ou sortir, quand un complément direct suit. Il n’y en a pas ici.
+pca	pce	etre_life,etre_go	This verb never takes avoir.	Ce verbe ne se conjugue jamais avec avoir.
+pca	pce	etre_self	With avoir, you’d do it to someone or something else, and se would go.	Avec avoir, on le ferait à quelqu’un ou à quelque chose d’autre, et se disparaîtrait.
+pce			Être is for a small group of verbs, mostly of coming and going, and for verbs with se.	Être sert pour un petit groupe de verbes, surtout de mouvement, et pour les verbes avec se.
+pce	pca	avoir_object	With être, nothing comes directly after this verb: you’re the one who goes up, out, or past.	Avec être, ce verbe n’a pas de complément direct : c’est la personne elle-même qui se déplace.
+pce	pca	avoir_go	Être is for verbs that say where you get to, such as aller and arriver.	Être va avec les verbes qui disent où l’on arrive, comme aller et arriver.
+imp			The imparfait would show it as still going on, or as a habit.	L’imparfait montrerait l’action en cours, ou une habitude.
+imp	pc,ps	length,times,ps_length	The imparfait doesn’t go with a total, such as a full length of time or a number of times.	L’imparfait ne va pas avec un total, comme une durée complète ou un nombre de fois.
+imp	fs,fp,fa		The imparfait is for the past, and this is still to come.	L’imparfait parle du passé, et ceci est à venir.
+imp	fa	guess_fa	The imparfait would say what was going on, and not guess at what has happened.	L’imparfait dirait ce qui se passait, sans rien supposer.
+imp	pres		The imparfait would put it in the past, and it’s still true.	L’imparfait le mettrait dans le passé, et c’est encore vrai.
+imp	cond,condp		The imparfait stands after « si », and not in the other part of the sentence.	L’imparfait se met après « si », et non dans l’autre partie de la phrase.
+imp	cond,condp	fut_past,news,news_past,polite,advice,dream,i_say	The imparfait would say that it was already so.	L’imparfait dirait que c’était déjà vrai.
+imp	pqp		The imparfait would put it at the same point as the rest of the story, and it came before.	L’imparfait le placerait au même moment que le reste, alors que c’était avant.
+imp	sub,subp,subi		The imparfait is in the indicatif, which gives a fact. What comes before it here calls for the subjonctif.	L’imparfait est à l’indicatif, qui donne un fait. Ce qui précède demande ici le subjonctif.
+pqp			The plus-que-parfait would put it earlier than the rest of the story.	Le plus-que-parfait le placerait avant le reste de l’histoire.
+pqp	cond,condp		The plus-que-parfait stands after « si », and not in the other part of the sentence.	Le plus-que-parfait se met après « si », et non dans l’autre partie de la phrase.
+pqp	cond,condp	fut_past,news,news_past,would_have,regret,reproach,advice,i_say,polite	The plus-que-parfait would say that it had really happened earlier.	Le plus-que-parfait dirait que c’était vraiment arrivé avant.
+pqp	fs,fa,fp		The plus-que-parfait is for the past, and this is still to come.	Le plus-que-parfait parle du passé, et ceci est à venir.
+pqp	sub,subp		The plus-que-parfait is in the indicatif, which gives a fact. What comes before it here calls for the subjonctif.	Le plus-que-parfait est à l’indicatif, qui donne un fait. Ce qui précède demande ici le subjonctif.
+pr			Venir de would say that it has only just happened.	Venir de dirait que c’est tout juste arrivé.
+fp			The futur proche would say that it’s still to come.	Le futur proche dirait que c’est encore à venir.
+fp	fs	saying	The saying never changes its tense.	Cette expression ne change jamais de temps.
+fp	cond		The futur proche would say that it’s really about to happen.	Le futur proche dirait que cela va vraiment arriver.
+fs			The futur simple would say that it’s still to come.	Le futur simple dirait que c’est encore à venir.
+fs	fp		The futur simple would leave it for later, and this starts from now.	Le futur simple le remettrait à plus tard, alors que cela part de maintenant.
+fs	fa		The futur simple would make both things happen together, and this one is finished first.	Avec le futur simple, les deux faits arriveraient ensemble, alors que celui-ci est terminé avant.
+fs	fa	guess_fa	The futur simple would say that it’s still to come.	Le futur simple dirait que c’est encore à venir.
+fs	pres,imp,pqp,pc	si_real_if,si_unreal_if,si_past_if,si_habit,si_done_if,si_idea,if_only	No future after a « si » like this one.	Pas de futur après ce « si ».
+fs	cond	fut_past	The futur simple would count from now, and the story counts from a moment in the past.	Le futur simple partirait de maintenant, alors que le récit part d’un moment du passé.
+fs	cond,condp		The futur simple would say that it’s really going to happen.	Le futur simple dirait que cela va vraiment arriver.
+fs	sub,subp,subi		The futur simple is in the indicatif. Even for something still to come, what stands before it here calls for the subjonctif.	Le futur simple est à l’indicatif. Même pour une chose à venir, ce qui précède demande ici le subjonctif.
+fa			The futur antérieur would say that it will be over by a point in the future.	Le futur antérieur dirait que ce sera terminé à un moment de l’avenir.
+cond			The conditionnel would make it something imagined, or only a rumour.	Le conditionnel en ferait une chose imaginée, ou une simple rumeur.
+cond	pres,imp,pqp,pc	si_real_if,si_unreal_if,si_past_if,si_done_if,if_only,si_idea,si_habit	No conditionnel after a « si » like this one. It goes in the other part of the sentence.	Pas de conditionnel après ce « si ». Il va dans l’autre partie de la phrase.
+cond	fs	si_real_then	The conditionnel would need the imparfait after « si ».	Le conditionnel demanderait l’imparfait après « si ».
+cond	condp		The conditionnel would be about now or later, and here it’s too late.	Le conditionnel parlerait de maintenant ou de plus tard, alors qu’ici il est trop tard.
+condp			The conditionnel passé would say that it didn’t really happen, or that it’s only a rumour.	Le conditionnel passé dirait que ce n’est pas vraiment arrivé, ou que c’est une simple rumeur.
+condp	pres,imp,pqp,pc	si_real_if,si_unreal_if,si_past_if,si_done_if,if_only	No conditionnel after a « si » like this one. It goes in the other part of the sentence.	Pas de conditionnel après ce « si ». Il va dans l’autre partie de la phrase.
+condp	cond		The conditionnel passé would put it in the past, and it isn’t.	Le conditionnel passé le mettrait dans le passé, ce qui n’est pas le cas.
+sub			Nothing here calls for the subjonctif.	Rien ici ne demande le subjonctif.
+sub	subp		The subjonctif présent would be about now or later, and this is already done.	Le subjonctif présent parlerait de maintenant ou de plus tard, alors que c’est déjà fait.
+sub	inf,infp		The subjonctif would need « que » and, most of the time, another person.	Le subjonctif demanderait « que » et, le plus souvent, une autre personne.
+subp			Nothing here calls for the subjonctif.	Rien ici ne demande le subjonctif.
+subp	sub		The subjonctif passé would say that it’s already done.	Le subjonctif passé dirait que c’est déjà fait.
+subi			The subjonctif imparfait belongs to literary stories told in the past.	Le subjonctif imparfait appartient aux récits littéraires au passé.
+ps			The passé simple would make it an event in a written story.	Le passé simple en ferait un événement dans un récit écrit.
+ps	pc		The passé simple belongs to written stories, and this is how people talk.	Le passé simple appartient aux récits écrits, alors qu’ici on parle.
+ps	pqp		The passé simple would put it at the same point as the rest of the story, and it came before.	Le passé simple le placerait au même moment que le reste, alors que c’était avant.
+ps	subi		The passé simple is in the indicatif. It often looks like the subjonctif imparfait, which has an accent here.	Le passé simple est à l’indicatif. Il ressemble souvent au subjonctif imparfait, qui se reconnaît ici à son accent.
+pa			The passé antérieur is for what was finished just before an event in the passé simple.	Le passé antérieur dit ce qui s’est terminé juste avant un fait au passé simple.
+inf			The infinitif would leave out who does it, and here it’s a different person or thing.	L’infinitif ne dirait pas qui le fait, et ici le sujet est différent.
+subp	fa	i_after	You’ll hear the subjonctif here, but careful French uses the indicatif.	On entend le subjonctif ici, mais le français soigné met l’indicatif.
+pres:que	inf		With « que », this would take the subjonctif.	Avec « que », il faudrait le subjonctif.
+pqp	fa	sum_up,guess_fa	The plus-que-parfait would put this before some other past event, and there isn’t one here.	Le plus-que-parfait placerait cela avant un autre fait passé, et il n’y en a pas ici.
+cond	pqp,pc,imp,ps,pa		The conditionnel would say that this was still to come at that moment.	Le conditionnel dirait que c’était encore à venir à ce moment-là.
+cond	sub,subi,subp,subpp		The conditionnel isn’t a form of the subjonctif, and what comes before it here calls for the subjonctif.	Le conditionnel n’est pas un subjonctif, et ce qui précède demande ici le subjonctif.
+cond	fs	i_hope,fut_now	The conditionnel would count from a moment in the past, and this counts from now.	Le conditionnel partirait d’un moment du passé, alors que ceci part de maintenant.
+imp	sub+pres		The imparfait would put this in the past, and it’s about now.	L’imparfait placerait cela dans le passé, alors qu’il s’agit de maintenant.
+pqp	sub+pres		The plus-que-parfait would put this in the past, and it’s about now.	Le plus-que-parfait placerait cela dans le passé, alors qu’il s’agit de maintenant.
+fs	sub+pres		The futur simple would put this later, and it’s about now.	Le futur simple remettrait cela à plus tard, alors qu’il s’agit de maintenant.
+sub	fa	i_after	You’ll hear the subjonctif here, but careful French uses the indicatif.	On entend le subjonctif ici, mais le français soigné met l’indicatif.
+inf	infp		This is already done, so it takes avoir or être in the infinitif.	C’est déjà fait : on met avoir ou être à l’infinitif.
+pc	pqp	si_past_if,if_only	After a « si » like this one, the past needs the plus-que-parfait.	Après ce « si », le passé se met au plus-que-parfait.
+subp	pres+sub		The subjonctif passé would say that it’s already done.	Le subjonctif passé dirait que c’est déjà fait.
+pres	subp+pc		The présent would put this now, and it’s already done.	Le présent placerait cela maintenant, alors que c’est déjà fait.
+cond	condp	news_past	The conditionnel would be about now or later, and this is already done.	Le conditionnel parlerait de maintenant ou de plus tard, alors que c’est déjà fait.
+condp	cond	fut_past	The conditionnel passé would say that it was over before some later point, and there isn’t one here.	Le conditionnel passé dirait que c’était terminé avant un autre moment, et il n’y en a pas ici.
+pa	subpp		The passé antérieur is in the indicatif. It looks like the subjonctif, which has an accent: eût.	Le passé antérieur est à l’indicatif. Il ressemble au subjonctif, qui se reconnaît à son accent : eût.
+sub:que	inf,infp		With « que », the subjonctif would be for another person, and here it’s the same one.	Avec « que », le subjonctif parlerait d’une autre personne, et ici, c’est la même.
+subp:que	inf,infp		With « que », the subjonctif would be for another person, and here it’s the same one.	Avec « que », le subjonctif parlerait d’une autre personne, et ici, c’est la même.
+pres	imp	si_unreal_if	After « si », the présent would say that it may well happen.	Après « si », le présent dirait que c’est bien possible.
+imp	sub	s_look	The imparfait would put this in the past, and it’s about now.	L’imparfait placerait cela dans le passé, alors qu’il s’agit de maintenant.
+pc	sub	s_look	The passé composé would say that it had already made a noise, and here it’s about what you want it to do.	Le passé composé dirait que le bruit a déjà eu lieu, alors qu’on parle de ce qu’on souhaite.
+fs	sub	s_exists	The futur simple would put this later, and the story is in the past.	Le futur simple le placerait plus tard, alors que l’histoire est au passé.
+fs	sub	s_aim	The futur simple would put this later, and the story is in the past.	Le futur simple le placerait plus tard, alors que l’histoire est au passé.
+fs	subp	sp_superl	The futur simple would say that it’s still to come.	Le futur simple dirait que c’est encore à venir.

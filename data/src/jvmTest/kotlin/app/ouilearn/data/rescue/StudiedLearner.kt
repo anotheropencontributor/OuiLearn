@@ -92,7 +92,7 @@ internal class StudiedLearner(private val db: OuiDatabase, private val days: Int
                 changed.chunked(500).forEach { some -> db.cards().upsertAll(some.map(cards::getValue)) }
                 if (d % 2 == 0) db.notes().upsert(listOf(NoteEntity(ids[d % ids.size], text(d), start + d * day)))
                 if (d % 3 == 0) note(d, ids)
-                if (d % 4 == 0) db.progress().insertLessonRecords(listOf(LessonRecordEntity("lesson-$d", 8 + d % 3, 10, 1 + d % 4, start + d * day, (start + d * day).takeIf { d % 8 == 0 })))
+                if (d % 4 == 0) db.progress().insertLessonRecords(listOf(LessonRecordEntity("lesson-$d", 8 + d % 3, 10, 1 + d % 4, start + d * day, (start + d * day).takeIf { d % 8 == 0 }, 150.takeIf { d % 8 == 0 })))
                 if (d % 11 == 0) db.progress().insertLessonMarks(listOf(LessonMarkEntity("marked-$d", d % 2 == 0, start + d * day)))
                 if (d % 5 == 0) db.progress().insertReadingsDone(listOf(ReadingDoneEntity("reading-$d", (start + d * day).takeIf { d % 10 == 0 })))
                 if (d % 7 != 0) db.progress().insertRoutineDays(listOf(RoutineDayEntity(20_089L + d))) else db.progress().insertRestDays(listOf(RestDayEntity(20_089L + d)))

@@ -24,15 +24,15 @@ OuiLearn runs on Android, Linux, Windows, and macOS. A backup file moves your pr
 - **Culture**, in Reading, has short pieces about life in France and Québec, the books, films, songs, and shows people grew up with, and jokes and tongue twisters with what makes them funny.
 - Most of the 150+ lessons teach you to say something: order at a café, talk about last weekend, disagree politely. About 50 teach a point of grammar or how French sounds. Each has key phrases with audio, examples, a short conversation, and exercises with every answer explained. All of them are open from the start, and the app suggests one that fits your level.
 - Each point of grammar has a page with its lessons, common mistakes, practice, and sentences from the texts. One search finds words, lessons, grammar, situations, and texts, in French or English.
-- Conjugation drills the tenses you pick. Other trainers drill expressions, constructions, and linking words. You can practise one family of expressions at a time, such as animals or feelings. **Small words** drills en and au, du and de, y and en, qui and que, the order of pronouns, and more, one group at a time or several mixed. **Le or la?** teaches the endings that give away a noun's gender. The 100+ common mistakes English speakers make are each explained and drilled.
-- **Situations** teaches ways to thank someone, disagree, or change the subject, from formal to casual. The 27 topics run from shopping, health, and work to slang and texting. Focus on one to bring its words into your new cards.
+- Conjugation drills the tenses you pick. Other trainers drill expressions, constructions, and linking words. You can practise one family of expressions at a time, such as animals or feelings. **Small words** drills en and au, du and de, y and en, qui and que, the order of pronouns, and more, one group at a time or several mixed. **Which tense?** has 1,400+ questions in short stories on choosing between tenses, such as imparfait or passé composé, and on when to use the subjonctif. **Le or la?** teaches the endings that give away a noun's gender. The 100+ common mistakes English speakers make are each explained and drilled.
+- **Situations** teaches ways to thank someone, disagree, or change the subject, from formal to casual. The 28 topics run from shopping, health, and work to slang and texting. Focus on one to bring its words into your new cards.
 - Write a note beside a lesson, a text, or a word, such as a rule from class or a sentence you heard.
 
 ### Your plan and progress
 
 - Setup asks for your level, or suggests one after a quick check of up to 18 words. Above A1, **Easier words** lets you sort the words below your level, so you only learn the ones you don't know.
 - Today shows your cards, about how long they take, and one lesson, text, or exercise to do next. On a wide window your routine stands beside them. A daily limit keeps reviews manageable, and after a break you start again with a small number of cards.
-- Plan flashcards, a tense, a group of small words, a topic, a lesson, or a text for the days you choose, with rest days. If you are new, a ready-made routine adds a little practice to your first two weeks. A routine can last several weeks, and you can send it to someone as a message.
+- Plan flashcards, a tense, a group of small words or of tenses to tell apart, a topic, a lesson, or a text for the days you choose, with rest days. If you are new, a ready-made routine adds a little practice to your first two weeks. A routine can last several weeks, and you can send it to someone as a message. Up to three can be in use at once, such as your own and one for each class.
 - See how many words you know at each level, practise the ones you keep forgetting, and set long-term goals. There are streaks, a study calendar, reminders, and a home-screen widget on Android.
 
 ### Your data, and how the app looks
@@ -46,13 +46,14 @@ If you teach French, [Using OuiLearn with a teacher](docs/TEACHERS.md) says what
 
 ## Installing
 
-On Windows, the Microsoft Store is easiest and keeps the app up to date:
+On Windows, the Microsoft Store is easiest and keeps the app up to date. On Android, [Obtainium](docs/INSTALL.md#with-obtainium) does the same with the versions on GitHub. It is a free app that you install first.
 
-<a href="https://apps.microsoft.com/detail/9NLR0GPDM2P5"><picture><source media="(prefers-color-scheme: dark)" srcset="https://get.microsoft.com/images/en-us%20light.svg"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Get it from Microsoft"></picture></a>
+<a href="https://apps.microsoft.com/detail/9NLR0GPDM2P5"><picture><source media="(prefers-color-scheme: dark)" srcset="https://get.microsoft.com/images/en-us%20light.svg"><img src="https://get.microsoft.com/images/en-us%20dark.svg" height="55" alt="Get it from Microsoft"></picture></a>
+<a href="docs/INSTALL.md#with-obtainium"><img src="docs/images/badge-obtainium.png" height="55" alt="Get it on Obtainium"></a>
 
 Or download a file from the [latest release](https://github.com/anotheropencontributor/OuiLearn/releases/latest):
 
-- Android: the `.apk`
+- Android: the `.apk`, the simplest way to start
 - Windows: the `.msi`, or a portable `.zip` to run without installing. The one with `with-voice` in its name brings a natural French voice, and the smaller one uses the French voice you add to Windows
 - Macs with Apple silicon: the `.dmg`
 - Linux: the `.flatpak`, `.deb`, or `.rpm`
@@ -136,7 +137,7 @@ Contributing and maintaining:
 OuiLearn is written and maintained by **Adil Amarsi**. Copyright © 2026 Adil Amarsi.
 
 - App code: [GNU GPL v3](LICENSE), with an [additional permission](APP-STORE-PERMISSION.md) for Apple's App Store and TestFlight. Each of our source files starts with a copyright and licence notice. The notice reserves text and data mining in the EU, except as the GPL allows.
-- Card content: [CC BY-SA 4.0](app/src/main/assets/deck/LICENSE). The lessons, expressions, common mistakes, questions of the Small words trainer, and many of the example sentences were written for OuiLearn. The word list is adapted from Lexique 4.15 and Wiktionary.
+- Card content: [CC BY-SA 4.0](app/src/main/assets/deck/LICENSE). The lessons, expressions, common mistakes, questions of Small words and Which tense?, and many of the example sentences were written for OuiLearn. The word list is adapted from Lexique 4.15 and Wiktionary.
 - Reading texts: the original texts are in the public domain, with two exceptions. The French Constitution is reused under the Licence Ouverte 2.0. The Canadian Charter of Rights and Freedoms is reproduced in both official languages under Canada's Reproduction of Federal Law Order.
 - Third-party credits: [NOTICE.md](NOTICE.md)
 

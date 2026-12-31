@@ -25,10 +25,12 @@ import androidx.compose.ui.window.ApplicationScope
 import androidx.compose.ui.window.Notification
 import androidx.compose.ui.window.Tray
 import androidx.compose.ui.window.rememberTrayState
+import java.awt.KeyboardFocusManager
 import java.awt.MenuItem
 import java.awt.PopupMenu
 import java.awt.SystemTray
 import java.awt.TrayIcon
+import java.awt.Window
 import java.awt.event.MouseAdapter
 import java.awt.event.MouseEvent
 import java.awt.image.BaseMultiResolutionImage
@@ -37,9 +39,14 @@ import java.util.concurrent.atomic.AtomicReference
 import javax.imageio.ImageIO
 import javax.swing.SwingUtilities
 import kotlin.concurrent.thread
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withTimeoutOrNull
 
 /** The tray icon's sizes in resources/tray, drawn by tools/make_desktop_icons.py (TRAY_SIZES there). */
 val TRAY_SIZES = listOf(16, 20, 22, 24, 32, 40, 44, 48, 64)
+
+/** By when a window that opens in front has the keyboard. */
+private const val KEYBOARD_WAIT_MS = 3_000L
 
 /** The tray icon at each of [TRAY_SIZES], smallest first. */
 fun trayImages(): List<BufferedImage> = TRAY_SIZES.map { size ->
@@ -101,7 +108,25 @@ private fun ApplicationScope.LinuxTray(notifier: Notifier, entries: List<TrayEnt
                 )
             }
         }
-        false -> JavaTray(notifier, entries, onOpen)
+        false -> {
+            // Java's icon is in a small window, which takes the keyboard from the app's own as it opens. That
+            // does no harm once something in the app's window has it, or while another app does.
+            var settled by remember { mutableStateOf(false) }
+            LaunchedEffect(Unit) {
+                withTimeoutOrNull(KEYBOARD_WAIT_MS) {
+                    while (KeyboardFocusManager.getCurrentKeyboardFocusManager().focusOwner == null) delay(50)
+                }
+                settled = true
+            }
+            if (settled) {
+                JavaTray(notifier, entries, onOpen)
+                // Placed after the icon, so that its window is there.
+                DisposableEffect(Unit) {
+                    leaveKeyboardToApp()
+                    onDispose {}
+                }
+            }
+        }
         null -> {}
     }
 }
@@ -164,4 +189,9 @@ private fun ApplicationScope.JavaTray(notifier: Notifier, entries: List<TrayEntr
             }
         },
     )
+}
+
+/** Keeps the window that Java's tray icon is in from being the one that keys go to. */
+private fun leaveKeyboardToApp() {
+    for (window in Window.getWindows()) if (window.javaClass.name.endsWith("XTrayIconEmbeddedFrame")) window.focusableWindowState = false
 }

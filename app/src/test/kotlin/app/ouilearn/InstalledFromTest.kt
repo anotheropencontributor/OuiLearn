@@ -48,6 +48,7 @@ class InstalledFromTest {
     @Test
     fun aFileOpenedOnThePhoneIsTheApk() {
         assertEquals(InstalledFrom.Apk, from("com.google.android.packageinstaller"))
+        assertEquals(InstalledFrom.Apk, from("com.miui.packageinstaller"))
         if (Build.VERSION.SDK_INT >= 30) assertEquals(InstalledFrom.Apk, from(null, startedBy = "com.google.android.packageinstaller"))
     }
 
@@ -56,5 +57,12 @@ class InstalledFromTest {
         assertNull(from(null))
         assertNull(from(null, startedBy = "com.android.shell"))
         assertNull(from("com.looker.droidify"))
+        assertNull(from("dev.imranr.obtainium"))
+    }
+
+    @Test
+    fun anUpdateByAnotherAppReplacesTheAnswer() {
+        assertEquals(InstalledFrom.Apk, from("com.google.android.packageinstaller"))
+        assertNull(from("dev.imranr.obtainium"))
     }
 }

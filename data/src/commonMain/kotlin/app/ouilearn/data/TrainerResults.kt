@@ -22,6 +22,7 @@ enum class Trainer {
     Constructions,
     LinkingWords,
     Mistakes,
+    WhichTense,
     ;
 
     companion object {

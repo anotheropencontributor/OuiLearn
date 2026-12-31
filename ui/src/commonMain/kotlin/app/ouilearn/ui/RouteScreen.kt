@@ -109,7 +109,9 @@ import app.ouilearn.ui.search.SearchScreen
 import app.ouilearn.ui.search.SearchStart
 import app.ouilearn.ui.search.look
 import app.ouilearn.ui.settings.CardSettingsScreen
+import app.ouilearn.ui.settings.SettingsFolder
 import app.ouilearn.ui.settings.SettingsScreen
+import app.ouilearn.ui.share.ShareCourseProgressScreen
 import app.ouilearn.ui.share.ShareProgressScreen
 import app.ouilearn.ui.stats.ProgressPart
 import app.ouilearn.ui.stats.ProgressPartScreen
@@ -122,6 +124,9 @@ import app.ouilearn.ui.topics.TopicScreen
 import app.ouilearn.ui.topics.TopicsScreen
 import app.ouilearn.ui.triage.PickWordsScreen
 import app.ouilearn.ui.triage.TriageScreen
+import app.ouilearn.ui.whichtense.CompareTensesScreen
+import app.ouilearn.ui.whichtense.WhichTenseDrillScreen
+import app.ouilearn.ui.whichtense.WhichTenseScreen
 import app.ouilearn.ui.wordlist.WordListScreen
 
 /**
@@ -192,14 +197,14 @@ private val noSwipe: SwipeFrame = { _, content -> content() }
  * a card being written, rather than a page to browse. The iOS app shows these over the tabs.
  */
 fun isTaskRoute(route: Any): Boolean = when (route) {
-    is StudyRoute, is DrillRoute, is PointPracticeRoute, is GenderDrillRoute, is SmallWordsDrillRoute, is ConjugationRoute, is PhraseRoute, is PractiseRoute, TriageRoute, is EditRoute, is OwnTextRoute, is WordListRoute -> true
+    is StudyRoute, is DrillRoute, is PointPracticeRoute, is GenderDrillRoute, is SmallWordsDrillRoute, is WhichTenseDrillRoute, is ConjugationRoute, is PhraseRoute, is PractiseRoute, TriageRoute, is EditRoute, is OwnTextRoute, is WordListRoute -> true
     else -> false
 }
 
 /** Whether the screen stays on over [route] when the learner asked for that. The study and reading pages see to it themselves. */
 internal fun staysOn(route: Any): Boolean = when (route) {
-    is LessonRoute, is SituationRoute, is MistakeRoute, is GrammarPointRoute -> true
-    is DrillRoute, is PointPracticeRoute, is GenderDrillRoute, is SmallWordsDrillRoute, is ConjugationRoute, is PhraseRoute, is PractiseRoute, TriageRoute -> true
+    is LessonRoute, is SituationRoute, is MistakeRoute, is GrammarPointRoute, CompareTensesRoute -> true
+    is DrillRoute, is PointPracticeRoute, is GenderDrillRoute, is SmallWordsDrillRoute, is WhichTenseDrillRoute, is ConjugationRoute, is PhraseRoute, is PractiseRoute, TriageRoute -> true
     else -> false
 }
 
@@ -208,16 +213,16 @@ internal fun staysOn(route: Any): Boolean = when (route) {
  * or null for a page that lays itself out for the width.
  */
 fun pageMaxWidth(route: Any, wide: Boolean): Dp? = when (route) {
-    OnboardingRoute, TodayRoute, is MovedRoute, is LevelFinishedRoute, ProgressRoute, SettingsRoute, GenderRoute, SmallWordsRoute, is ProgressPartRoute, ShareProgressRoute -> null
+    OnboardingRoute, TodayRoute, is MovedRoute, is LevelFinishedRoute, ProgressRoute, SettingsRoute, GenderRoute, SmallWordsRoute, is WhichTenseRoute, is ProgressPartRoute, ShareProgressRoute, is CourseProgressRoute -> null
     // A page that is read frames itself, with its overview beside it when there is room (OverviewFrame).
     // So does a page that asks one thing at a time, such as a card or a trainer's question. Its
     // column keeps to the middle of the page (CentredOverviewFrame).
     is ReadingRoute, is LessonRoute, is SituationRoute, is MistakeRoute, is EntryRoute, is StudyRoute -> null
-    is DrillRoute, is PointPracticeRoute, is GenderDrillRoute, is SmallWordsDrillRoute, is ConjugationRoute, is PhraseRoute, is PractiseRoute, TriageRoute -> null
+    is DrillRoute, is PointPracticeRoute, is GenderDrillRoute, is SmallWordsDrillRoute, is WhichTenseDrillRoute, is ConjugationRoute, is PhraseRoute, is PractiseRoute, TriageRoute -> null
     // Browse and its pages show what is open beside their list.
-    BrowseRoute, SearchRoute, is WordsRoute, GrammarRoute, SituationsRoute, TopicsRoute, NotesRoute, LookedUpRoute, ListenRoute, is LookUpRoute, RoutineRoute, is RoutineStepRoute, is CourseRoute, is CourseWeekRoute, is RoutineGetRoute, FirstWeeksRoute -> if (wide) null else ReadableWidth
+    BrowseRoute, SearchRoute, is WordsRoute, GrammarRoute, SituationsRoute, TopicsRoute, NotesRoute, LookedUpRoute, ListenRoute, is LookUpRoute, is RoutineRoute, is RoutineStepRoute, is CourseRoute, is CourseWeekRoute, is RoutineGetRoute, FirstWeeksRoute -> if (wide) null else ReadableWidth
     // These have more columns the wider the window.
-    PhrasebookRoute, MistakesRoute, is PickWordsRoute, is TopicRoute, is RoutineAddRoute, AboutRoute, CultureRoute -> LargePageWidth
+    PhrasebookRoute, MistakesRoute, is PickWordsRoute, is TopicRoute, is RoutineAddRoute, AboutRoute, CultureRoute, CompareTensesRoute -> LargePageWidth
     // The forms for a card, a text, and a list have two columns.
     is EditRoute, is OwnTextRoute, is WordListRoute -> if (wide) null else ReadableWidth
     else -> ReadableWidth
@@ -238,10 +243,10 @@ fun receivedRoute(message: String, notes: OpenNotes?): Any {
 }
 
 private fun routineLinks(nav: Navigator) = RoutineLinks(
-    step = { nav.open(RoutineStepRoute(it.key)) },
-    add = { nav.open(RoutineAddRoute()) },
+    step = { step, beside -> nav.open(RoutineStepRoute(step.key, beside = beside)) },
+    add = { nav.open(RoutineAddRoute(beside = it)) },
     part = { nav.open(RoutinePartRoute(it.name)) },
-    share = { nav.open(RoutineShareRoute) },
+    share = { nav.open(RoutineShareRoute(it)) },
     paste = { nav.open(RoutineGetRoute()) },
     all = { nav.open(RoutinesRoute) },
     course = { nav.open(CourseRoute(it)) },
@@ -256,6 +261,7 @@ private fun courseLinks(id: String, nav: Navigator) = CourseLinks(
     step = { week, step -> nav.open(RoutineStepRoute(step.key, id, week)) },
     add = { nav.open(RoutineAddRoute(id, it)) },
     share = { nav.open(ShareCourseRoute(id, it)) },
+    progress = { nav.open(CourseProgressRoute(id, it)) },
     named = { nav.openNamed(it) },
 )
 
@@ -276,6 +282,9 @@ fun linkOpener(nav: Navigator): (AppLink) -> Unit = { link ->
             LinkKind.Verb -> ConjugationRoute(verb = link.id)
             LinkKind.Gender -> GenderDrillRoute(infinite = false)
             LinkKind.SmallWords -> SmallWordsDrillRoute(link.id.ifEmpty { null })
+            // Without a group it leads to the first page, which has every one.
+            LinkKind.WhichTense -> if (link.id.isEmpty()) WhichTenseRoute() else WhichTenseDrillRoute(link.id)
+            LinkKind.CompareTenses -> CompareTensesRoute
             LinkKind.Expressions -> PhraseRoute(PhraseKind.Expressions.name, link.id)
             LinkKind.Constructions -> PhraseRoute(PhraseKind.Constructions.name, link.id)
             LinkKind.LinkingWords -> PhraseRoute(PhraseKind.LinkingWords.name, link.id)
@@ -374,7 +383,7 @@ fun RouteScreen(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFrame = 
         if (LocalPageWindow.current != null) return@UnsavedNotice page()
         NoteMessages {
             when (route) {
-                is LessonRoute, is ReadingRoute, is SituationRoute, is MistakeRoute, is EntryRoute -> NoteFrame(recording, content = page)
+                is LessonRoute, is ReadingRoute, is SituationRoute, is MistakeRoute, is EntryRoute, is WhichTenseRoute, is WhichTenseDrillRoute, CompareTensesRoute -> NoteFrame(recording, content = page)
                 // A list keeps room for what is open beside it.
                 BrowseRoute, SearchRoute, is WordsRoute, LookedUpRoute, SituationsRoute, is LookUpRoute -> NoteFrame(recording, least = TWO_PANE_WIDTH, content = page)
                 else -> page()
@@ -399,6 +408,7 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
             of == null -> openActivity(step.kind)
             step.kind == RoutineKind.Conjugation -> nav.open(ConjugationRoute(of))
             step.kind == RoutineKind.SmallWords -> nav.open(SmallWordsDrillRoute(of))
+            step.kind == RoutineKind.WhichTense -> nav.open(WhichTenseDrillRoute(of))
             step.kind == RoutineKind.Topic -> nav.open(StudyRoute(of))
             step.kind == RoutineKind.NamedLesson -> nav.open(LessonRoute(of))
             step.kind == RoutineKind.NamedText -> nav.open(ReadingRoute(of))
@@ -437,6 +447,7 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
     fun openPlace(place: SearchPlace) = when (val to = place.look.opens) {
         is LearnSection -> showLearn(to)
         is Int -> nav.showTab(to)
+        is SettingsFolder -> nav.openSettings(to.name)
         else -> nav.open(to)
     }
     // Browse, the search, and Look up keep the whole width: with room, the word opens beside the list.
@@ -447,7 +458,7 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
             onOpen = { nav.open(it) },
             onLearn = { showLearn(it) },
             onSettings = { nav.openSettings(it.name) },
-            onRoutineStep = ::openStep,
+            onRoutineStep = { openStep(it) },
             tilesMoving = tabs.tilesMoving,
         )
         is MovedRoute -> swipe(true) {
@@ -496,6 +507,29 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
                 }
             }
         }
+        is WhichTenseRoute -> swipe(true) {
+            Tappable(nav) {
+                Centred {
+                    WhichTenseScreen(
+                        route.group,
+                        onBack = { nav.close() },
+                        onPractise = { groups, endless -> nav.open(WhichTenseDrillRoute(groups, endless)) },
+                        onOpenLink = linkOpener(nav),
+                        onOpenNote = { nav.open(it) },
+                    )
+                }
+            }
+        }
+        is WhichTenseDrillRoute -> {
+            Tappable(nav) {
+                CentredOverviewFrame(FocusWidth, overview = false) { _, _ ->
+                    WhichTenseDrillScreen(route.groups, endless = route.endless, onBack = { nav.close() }, onOpenLink = linkOpener(nav), onOpenNote = { nav.open(it) })
+                }
+            }
+        }
+        CompareTensesRoute -> swipe(true) {
+            Tappable(nav) { CompareTensesScreen(onBack = { nav.close() }, onOpenLink = linkOpener(nav), onOpenNote = { nav.open(it) }) }
+        }
         is ConjugationRoute -> {
             Tappable(nav) {
                 Centred {
@@ -503,6 +537,7 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
                         onBack = { nav.close() },
                         onOpenEntry = { nav.open(EntryRoute(it)) },
                         onOpenLesson = { nav.open(LessonRoute(it, lookedAt = true)) },
+                        onOpenLink = openLink,
                         preset = Practice.tensesOf(route.tenses),
                         verb = route.verb,
                     )
@@ -579,7 +614,7 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
                     onOpenLink = openLink,
                     onOpenPoint = { nav.open(GrammarPointRoute(it)) },
                     onOpenVerb = { nav.open(ConjugationRoute(verb = it)) },
-                    onOpenPlace = ::openPlace,
+                    onOpenPlace = { openPlace(it) },
                     onAllWords = { query, part -> nav.open(WordsRoute(query = query, part = part.name)) },
                     onAdd = { nav.open(EditRoute(term = it)) },
                     wordPane = wordPane,
@@ -617,7 +652,7 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
             }
         }
         GrammarRoute -> swipe(true) {
-            GrammarScreen(onBack = { nav.close() }, onOpen = { nav.open(GrammarPointRoute(it)) }, pane = { pointPage(it, null) })
+            GrammarScreen(onBack = { nav.close() }, onOpen = { nav.open(GrammarPointRoute(it)) }, onCompare = { nav.open(CompareTensesRoute) }, pane = { pointPage(it, null) })
         }
         is GrammarPointRoute -> swipe(true) { pointPage(route.id) { nav.close() } }
         SituationsRoute -> swipe(true) {
@@ -705,11 +740,11 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
             onRoutine = { nav.replace(receivedRoute(it, openNotes)) },
         )
         is ShareTextRoute -> swipe(true) { ShareTextScreen(route.id, onBack = { nav.close() }) }
-        is PractiseRoute -> Tappable(nav) { Centred { PractiseScreen(route.situation, onBack = { nav.close() }) } }
+        is PractiseRoute -> Tappable(nav) { Centred { PractiseScreen(route.situation, onOpenSituation = { nav.open(SituationRoute(it)) }, onBack = { nav.close() }) } }
         ProgressRoute -> StatsScreen(
             onOpenEntry = { nav.open(EntryRoute(it)) },
             onOpenWords = { nav.open(it) },
-            onEditRoutine = { nav.open(RoutineRoute) },
+            onEditRoutine = { nav.open(RoutineRoute()) },
             onAddStep = { nav.open(RoutineAddRoute()) },
             onFirstWeeks = { nav.open(FirstWeeksRoute) },
             onOpenStep = { openStep(it) },
@@ -725,9 +760,10 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
             )
         }
         ShareProgressRoute -> swipe(true) { ShareProgressScreen(onBack = { nav.close() }) }
+        is CourseProgressRoute -> swipe(true) { ShareCourseProgressScreen(route.id, route.week, onBack = { nav.close() }) }
         SettingsRoute -> SettingsScreen(
             onAbout = { nav.open(AboutRoute) },
-            onRoutine = { nav.open(RoutineRoute) },
+            onRoutine = { nav.open(RoutineRoute()) },
             onPasteRoutine = { nav.open(RoutineGetRoute()) },
             onTriage = { nav.open(TriageRoute) },
             onTopics = { nav.open(TopicsRoute) },
@@ -742,17 +778,18 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
         )
         CardSettingsRoute -> swipe(true) { CardSettingsScreen(onBack = { nav.close() }) }
         AboutRoute -> swipe(true) { AboutScreen(onBack = { nav.close() }) }
-        RoutineRoute -> swipe(true) { RoutineScreen(onBack = { nav.close() }, open = routineLinks(nav)) }
+        is RoutineRoute -> swipe(true) { RoutineScreen(onBack = { nav.close() }, open = routineLinks(nav), number = route.beside) }
         is RoutineStepRoute -> swipe(true) {
             val step = RoutineStep.ofKey(route.step) ?: return@swipe
-            if (route.course == null || route.week == null) RoutineStepPage(step, onBack = { nav.close() }, open = routineLinks(nav))
+            if (route.course == null || route.week == null) RoutineStepPage(step, route.beside, onBack = { nav.close() }, open = routineLinks(nav))
             else CourseWeekScreen(route.course, route.week, onBack = { nav.close() }, onClose = { nav.close() }, open = courseLinks(route.course, nav), step = step)
         }
         is RoutineAddRoute -> swipe(true) {
             AddStepScreen(
                 onBack = { nav.close() },
-                onAdded = { nav.replace(RoutineStepRoute(it.key, route.course, route.week)) },
+                onAdded = { nav.replace(RoutineStepRoute(it.key, route.course, route.week, route.beside)) },
                 week = route.course?.let { id -> route.week?.let { WeekOf(id, it) } },
+                beside = route.beside,
                 onPaste = { nav.replace(RoutineGetRoute()) },
             )
         }
@@ -768,14 +805,14 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
         }
         is ShareCourseRoute -> swipe(true) { ShareCourseScreen(route.id, route.week, onBack = { nav.close() }) }
         is RoutinePartRoute -> swipe(true) { RoutinePartScreen(RoutinePart.valueOf(route.part), onBack = { nav.close() }) }
-        RoutineShareRoute -> swipe(true) { ShareRoutineScreen(onBack = { nav.close() }) }
+        is RoutineShareRoute -> swipe(true) { ShareRoutineScreen(route.beside, onBack = { nav.close() }) }
         is RoutineGetRoute -> swipe(true) {
             // From a shared text the learner hasn't seen the routine's page yet, so what they chose shows there.
             val shared = route.code != null && !route.listed
             RoutineGetScreen(
                 route.code,
                 onBack = { nav.close() },
-                onDone = { if (shared) nav.replace(RoutineRoute) else nav.close() },
+                onDone = { if (shared) nav.replace(RoutineRoute(it)) else nav.close() },
                 onSaved = { if (shared) nav.replace(RoutinesRoute) else nav.close() },
                 received = route.received,
                 listed = route.listed,
@@ -784,7 +821,7 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
             )
         }
         RoutinesRoute -> swipe(true) {
-            RoutinesScreen(onBack = { nav.close() }, onOpen = { nav.open(RoutineGetRoute(it, listed = true)) }, onCourse = { nav.open(CourseRoute(it)) }, onPaste = { nav.open(RoutineGetRoute()) }, onFirstWeeks = { nav.open(FirstWeeksRoute) })
+            RoutinesScreen(onBack = { nav.close() }, onOpen = { nav.open(RoutineGetRoute(it, listed = true)) }, onCourse = { nav.open(CourseRoute(it)) }, onPaste = { nav.open(RoutineGetRoute()) }, onFirstWeeks = { nav.open(FirstWeeksRoute) }, onInUse = { nav.open(RoutineRoute(it)) })
         }
         FirstWeeksRoute -> swipe(true) { FirstWeeksScreen(onClose = { nav.close() }) }
         is StudyRoute -> {

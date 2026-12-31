@@ -870,7 +870,6 @@ lx-perso-adj
 lx-algue-noun
 lx-escroquer-verb
 lx-rayure-noun
-lx-tantot-adv
 lx-tige-noun
 lx-raffine-adj
 lx-detailler-verb
@@ -1186,7 +1185,6 @@ lx-sitot-adv
 lx-vertueux-adj
 lx-adoucir-verb
 lx-demanteler-verb
-lx-liqueur-noun
 lx-prospere-adj
 lx-stupefiant-noun
 lx-vigile-noun
@@ -1603,7 +1601,6 @@ lx-cholesterol-noun
 lx-fugue-noun
 lx-incarcerer-verb
 lx-partage-adj
-lx-chaudiere-noun
 lx-suffoquer-verb
 lx-oeuvrer-verb
 lx-harceleur-noun
@@ -2954,7 +2951,6 @@ lx-filleul-noun
 lx-pediatrie-noun
 lx-remorque-noun
 lx-repression-noun
-lx-cadran-noun
 lx-formellement-adv
 lx-irreversible-adj
 lx-magnetoscope-noun
@@ -3796,7 +3792,6 @@ lx-mulet-noun
 lx-putois-noun
 lx-rayonnement-noun
 lx-revolutionner-verb
-lx-aubaine-noun
 lx-cloturer-verb
 lx-comics-noun
 lx-placenta-noun
@@ -4916,7 +4911,6 @@ lx-grillon-noun
 lx-immatriculer-verb
 lx-inhibiteur-noun
 lx-lucidite-noun
-lx-lunch-noun
 lx-nicher-verb
 lx-proton-noun
 lx-recenser-verb

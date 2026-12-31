@@ -61,6 +61,7 @@ import app.ouilearn.core.search.NameSearch
 import app.ouilearn.core.smallwords.WordGroup
 import app.ouilearn.core.text.BrowseSearch
 import app.ouilearn.core.text.VerbTense
+import app.ouilearn.core.whichtense.TenseGroup
 import app.ouilearn.ui.components.Chevron
 import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.FlowColumns
@@ -95,9 +96,7 @@ import app.ouilearn.ui.res.reading_tag_quebec
 import app.ouilearn.ui.res.routine_add_step
 import app.ouilearn.ui.res.routine_all_taken
 import app.ouilearn.ui.res.routine_all_tenses
-import app.ouilearn.ui.res.routine_all_tenses_detail
 import app.ouilearn.ui.res.routine_all_words
-import app.ouilearn.ui.res.routine_all_words_detail
 import app.ouilearn.ui.res.routine_any_culture
 import app.ouilearn.ui.res.routine_any_lesson
 import app.ouilearn.ui.res.routine_any_text
@@ -111,7 +110,6 @@ import app.ouilearn.ui.res.routine_one_text
 import app.ouilearn.ui.res.routine_one_topic
 import app.ouilearn.ui.res.routine_one_you_choose
 import app.ouilearn.ui.res.routine_paste
-import app.ouilearn.ui.res.routine_paste_line
 import app.ouilearn.ui.res.routine_pick_lesson
 import app.ouilearn.ui.res.routine_pick_tense
 import app.ouilearn.ui.res.routine_pick_text
@@ -126,6 +124,7 @@ import app.ouilearn.ui.res.search_none
 import app.ouilearn.ui.smallwords.help
 import app.ouilearn.ui.smallwords.title
 import app.ouilearn.ui.theme.Spacing
+import app.ouilearn.ui.whichtense.title
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
 
@@ -135,8 +134,8 @@ import org.jetbrains.compose.resources.stringResource
  * first until it has steps besides the flashcards.
  */
 @Composable
-fun AddStepScreen(onBack: () -> Unit, onAdded: (RoutineStep) -> Unit, week: WeekOf? = null, onPaste: () -> Unit = {}) {
-    val vm = routineViewModel(week)
+fun AddStepScreen(onBack: () -> Unit, onAdded: (RoutineStep) -> Unit, week: WeekOf? = null, beside: Int? = null, onPaste: () -> Unit = {}) {
+    val vm = routineViewModel(week, beside)
     val settings by vm.settings.collectAsStateWithLifecycle()
     val done by vm.done.collectAsStateWithLifecycle()
     var picking by rememberSaveable { mutableStateOf<RoutineKind?>(null) }
@@ -156,7 +155,7 @@ fun AddStepScreen(onBack: () -> Unit, onAdded: (RoutineStep) -> Unit, week: Week
         val scroll = rememberScrollState()
         ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.padding(padding).fillPage()) {
             Column(Modifier.fillPage().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl)) {
-                val paste = @Composable { modifier: Modifier -> PageRow(Icons.Outlined.ContentPaste, stringResource(Res.string.routine_paste), onPaste, modifier, stringResource(Res.string.routine_paste_line)) }
+                val paste = @Composable { modifier: Modifier -> PageRow(Icons.Outlined.ContentPaste, stringResource(Res.string.routine_paste), onPaste, modifier) }
                 if (week == null && routine.onlyFlashcards) paste(Modifier.padding(bottom = Spacing.l))
                 if (routine.items.size >= Routine.MAX_ITEMS) {
                     Quiet(stringResource(Res.string.routine_full, Routine.MAX_ITEMS))
@@ -188,13 +187,13 @@ fun AddStepScreen(onBack: () -> Unit, onAdded: (RoutineStep) -> Unit, week: Week
 /** The narrowest a group gets beside another. */
 private val GROUP_WIDTH = 400.dp
 
-/** Asks which tense, group of small words, topic, lesson, or text before it is added. */
+/** Asks which tense, group, topic, lesson, or text before it is added. */
 private val RoutineKind.chosen: Boolean get() = takesOf || needsOf
 
 private val GROUPS = listOf(
     Res.string.routine_step_cards to listOf(RoutineKind.Reviews, RoutineKind.NewWords),
     Res.string.sayit_tab_practice to listOf(
-        RoutineKind.Conjugation, RoutineKind.LeOuLa, RoutineKind.SmallWords, RoutineKind.Topic, RoutineKind.Expressions,
+        RoutineKind.Conjugation, RoutineKind.WhichTense, RoutineKind.LeOuLa, RoutineKind.SmallWords, RoutineKind.Topic, RoutineKind.Expressions,
         RoutineKind.Constructions, RoutineKind.LinkingWords, RoutineKind.Mistakes, RoutineKind.Situations,
     ),
     Res.string.routine_group_read to listOf(RoutineKind.NamedLesson, RoutineKind.NamedText, RoutineKind.Lessons, RoutineKind.Readings, RoutineKind.Culture),
@@ -214,7 +213,7 @@ private fun AddRow(kind: RoutineKind, amount: Int, mine: Boolean, onClick: () ->
     }
     val detail = when {
         kind == RoutineKind.Conjugation -> stringResource(Res.string.routine_pick_tense)
-        kind == RoutineKind.SmallWords -> stringResource(Res.string.routine_pick_words)
+        kind == RoutineKind.SmallWords || kind == RoutineKind.WhichTense -> stringResource(Res.string.routine_pick_words)
         kind.chosen -> stringResource(Res.string.routine_one_you_choose)
         !mine && kind.linked -> stringResource(if (kind == RoutineKind.Reviews) Res.string.routine_detail_own_goal else Res.string.routine_detail_own_new)
         else -> amountText(kind, amount).orEmpty()
@@ -231,7 +230,7 @@ private fun AddRow(kind: RoutineKind, amount: Int, mine: Boolean, onClick: () ->
 /** [names] are what it is looked up by besides its title. */
 private data class Choice(val step: RoutineStep, val title: String, val detail: String?, val level: Level?, val own: Boolean = false, val names: List<String> = emptyList(), val text: ReadingText? = null)
 
-/** Which tense, group of small words, topic, lesson, or text a step of [kind] asks for. Those in [taken] are in the routine already. */
+/** Which tense, group, topic, lesson, or text a step of [kind] asks for. Those in [taken] are in the routine already. */
 @Composable
 internal fun PickPage(kind: RoutineKind, taken: Set<RoutineStep>, done: Set<RoutineStep>, onBack: () -> Unit, onPick: (RoutineStep) -> Unit) {
     val resumed = LocalLifecycleOwner.current.lifecycle.currentStateAsState().value.isAtLeast(Lifecycle.State.RESUMED)
@@ -244,7 +243,7 @@ internal fun PickPage(kind: RoutineKind, taken: Set<RoutineStep>, done: Set<Rout
     var level by rememberSaveable { mutableStateOf<Level?>(null) }
     val title = when (kind) {
         RoutineKind.Conjugation -> Res.string.routine_pick_tense
-        RoutineKind.SmallWords -> Res.string.routine_pick_words
+        RoutineKind.SmallWords, RoutineKind.WhichTense -> Res.string.routine_pick_words
         RoutineKind.Topic -> Res.string.routine_pick_topic
         RoutineKind.NamedLesson -> Res.string.routine_pick_lesson
         else -> Res.string.routine_pick_text
@@ -326,12 +325,16 @@ private fun choices(kind: RoutineKind): List<Choice>? {
     val content = data.content
     val french = frenchUi()
     if (kind == RoutineKind.Conjugation) {
-        return listOf(Choice(RoutineStep(kind), stringResource(Res.string.routine_all_tenses), stringResource(Res.string.routine_all_tenses_detail), null)) +
+        return listOf(Choice(RoutineStep(kind), stringResource(Res.string.routine_all_tenses), null, null)) +
             VerbTense.entries.map { Choice(RoutineStep(kind, it.name), tenseLabel(it), tenseHint(it)?.let { hint -> detailLine(hint) }, null) }
     }
     if (kind == RoutineKind.SmallWords) {
-        return listOf(Choice(RoutineStep(kind), stringResource(Res.string.routine_all_words), stringResource(Res.string.routine_all_words_detail), null)) +
+        return listOf(Choice(RoutineStep(kind), stringResource(Res.string.routine_all_words), null, null)) +
             WordGroup.entries.map { Choice(RoutineStep(kind, it.id), stringResource(it.title), "${it.level.name} · ${stringResource(it.help)}", null) }
+    }
+    if (kind == RoutineKind.WhichTense) {
+        return listOf(Choice(RoutineStep(kind), stringResource(Res.string.routine_all_words), null, null)) +
+            TenseGroup.entries.map { Choice(RoutineStep(kind, it.id), stringResource(it.title), "${it.level.name} · ${fr(it.example.first)}", null) }
     }
     val yours = stringResource(Res.string.own_yours)
     val found by produceState<List<Choice>?>(null, kind, french) {

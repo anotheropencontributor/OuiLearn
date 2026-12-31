@@ -218,7 +218,7 @@ private fun ColumnScope.AboutNote(editor: NoteEditor, about: About, onOpen: (Any
             }
         }
         val open = LocalOpenNotes.current
-        val last = about.pages.lastOrNull { it.page.kind != NoteLinkKind.Tense }
+        val last = about.pages.lastOrNull { it.page.kind != NoteLinkKind.Tense && it.page.kind != NoteLinkKind.Ending }
         if (open != null && last != null && LocalWideLayout.current) {
             val label = when (last.page.kind) {
                 NoteLinkKind.Lesson -> Res.string.note_beside_lesson

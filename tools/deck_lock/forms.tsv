@@ -651,6 +651,7 @@ aspect
 asphalte	
 asphyxie	lx-asphyxie-noun lx-asphyxier-verb
 aspirateurs	lx-aspirateur-noun
+aspiré	lx-aspirer-verb
 assaisonner	
 assassin	
 assassiné	lx-assassiner-verb
@@ -1347,6 +1348,7 @@ canadiens	lx-canadien-adj
 canal	
 canapé	
 canard	
+canceller	
 candidat	
 candidate	lx-candidat-noun
 candidats	lx-candidat-noun
@@ -1856,7 +1858,6 @@ commerciaux	lx-commercial-adj commercial-noun
 commerçant	lx-commercant-noun lx-commercer-verb
 commerçants	lx-commercant-noun
 commettant	lx-commettre-verb
-commettez	lx-commettre-verb
 commettre	
 commis	lx-commettre-verb lx-commis-noun
 commissaire	
@@ -1936,7 +1937,6 @@ comptais	lx-compter-verb
 comptait	lx-compter-verb
 comptant	lx-compter-verb
 compte	lx-compte-noun lx-compter-verb
-comptent	lx-compter-verb
 compter	
 comptes	lx-compte-noun lx-compter-verb
 comptoir	
@@ -1967,6 +1967,7 @@ conclure
 conclusion	
 conclusions	lx-conclusion-noun
 conclut	lx-conclure-verb
+concordent	lx-concorder-verb
 concourir	
 concéder	
 condamnant	lx-condamner-verb
@@ -2887,7 +2888,6 @@ dressa	lx-dresser-verb
 dressait	lx-dresser-verb
 dresser	
 dresses	lx-dresser-verb
-dressez	lx-dresser-verb
 dressing	
 dressé	lx-dresser-verb lx-dresse-adj
 drill	
@@ -2974,7 +2974,6 @@ décoche	lx-decocher-verb
 décoder	
 décommandé	lx-decommander-verb
 décontractée	lx-decontracte-adj lx-decontracter-verb
-décor	
 décorées	lx-decorer-verb
 découle	lx-decouler-verb
 découragea	lx-decourager-verb
@@ -3530,7 +3529,6 @@ essentiels	lx-essentiel-adj
 essor	
 essuyant	lx-essuyer-verb
 essuyer	
-essuyez	lx-essuyer-verb
 essuyé	lx-essuyer-verb
 est	lx-etre-verb lx-est-noun
 estime	lx-estime-noun lx-estimer-verb
@@ -3669,6 +3667,7 @@ facilement
 facilite	lx-faciliter-verb
 facteur	
 facture	lx-facture-noun lx-facturer-verb
+facultatives	lx-facultatif-adj
 faculté	
 facultés	lx-faculte-noun
 fade	lx-fade-adj lx-fader-verb
@@ -3882,7 +3881,6 @@ fleuve
 fleuves	lx-fleuve-noun
 flipper	lx-flipper-verb tp-flipper
 flippé	lx-flipper-verb
-flips	lx-flip-noun
 flot	
 floues	lx-flou-adj lx-flouer-verb
 flow	
@@ -3992,7 +3990,6 @@ franchir
 franchirent	lx-franchir-verb
 franchise	lx-franchise-noun lx-franchiser-verb
 franchissait	lx-franchir-verb
-francophones	francophone
 francs	lx-franc-noun lx-franc-adj
 français	
 française	lx-francais-adj
@@ -4441,6 +4438,7 @@ historienne	lx-historien-noun
 historiens	lx-historien-noun
 historique	lx-historique-adj lx-historique-noun
 hit	
+hits	lx-hit-noun
 hiver	
 hivers	lx-hiver-noun
 hiérarchie	
@@ -4837,7 +4835,6 @@ invincible
 invisible	
 invisibles	lx-invisible-adj
 invitation	
-invitations	lx-invitation-noun
 invite	lx-inviter-verb
 invitent	lx-inviter-verb
 inviter	
@@ -5131,6 +5128,7 @@ levés	lx-lever-verb
 leçon	
 leçons	lx-lecon-noun
 liaison	
+liaisons	lx-liaison-noun
 liban	
 liberia	
 liberté	
@@ -5433,7 +5431,6 @@ manquons	lx-manquer-verb
 manqué	lx-manquer-verb lx-manque-adj
 manteau	
 manteaux	lx-manteau-noun
-manuel	lx-manuel-noun lx-manuel-adj
 manuels	lx-manuel-noun lx-manuel-adj
 maquis	
 marais	
@@ -5906,7 +5903,9 @@ naquit	lx-naitre-verb
 narine	
 narrateur	
 narratif	
+narratifs	lx-narratif-adj
 narration	
+narrative	lx-narratif-adj
 narratrice	lx-narrateur-noun
 nasal	
 nasales	lx-nasal-adj
@@ -6084,6 +6083,7 @@ objets	lx-objet-noun
 obligation	
 obligations	lx-obligation-noun
 obligatoire	
+obligatoires	lx-obligatoire-adj
 oblige	lx-obliger-verb
 obligeait	lx-obliger-verb
 obliger	
@@ -6654,7 +6654,6 @@ perspectives	lx-perspective-noun lx-perspectif-adj
 persuade	lx-persuader-verb
 persuader	
 persuaderiez	lx-persuader-verb
-persuades	lx-persuader-verb
 persuadé	lx-persuader-verb
 persuadée	lx-persuader-verb
 persuasif	
@@ -6792,7 +6791,6 @@ planning
 plans	lx-plan-noun lx-plan-adj
 plant	
 plante	lx-plante-noun lx-planter-verb
-planter	
 plantes	lx-plante-noun lx-planter-verb
 plants	lx-plant-noun
 planté	lx-planter-verb
@@ -7589,6 +7587,7 @@ recommanda	lx-recommander-verb
 recommandable	
 recommandé	lx-recommander-verb lx-recommande-adj
 recommandée	lx-recommander-verb lx-recommande-adj
+recommandés	lx-recommander-verb lx-recommande-adj
 recommence	lx-recommencer-verb
 recommencer	
 reconnais	lx-reconnaitre-verb
@@ -8071,7 +8070,6 @@ romances	lx-romance-noun lx-romancer-verb
 romanciers	tp-romancier
 romans	lx-roman-noun
 rompes	lx-rompre-verb
-rompez	lx-rompre-verb
 rompre	
 romps	lx-rompre-verb
 rompu	lx-rompre-verb lx-rompu-adj
@@ -8473,7 +8471,6 @@ secours	lx-secours-noun lx-secourir-verb
 secouru	lx-secourir-verb
 secourus	lx-secourir-verb
 secret	lx-secret-noun lx-secret-adj
-secrets	lx-secret-noun lx-secret-adj
 secrète	lx-secret-adj lx-secreter-verb
 secrétaire	
 section	
@@ -8585,6 +8582,7 @@ sexe
 sexes	lx-sexe-noun
 seychelles	
 sherbrooke	
+shift	
 shoot	
 shooting	
 shoots	lx-shoot-noun
@@ -8941,7 +8939,7 @@ stylos	lx-stylo-noun
 stéréotype	
 su	lx-savoir-verb
 subi	lx-subir-verb
-subissez	lx-subir-verb
+subir	
 subitement	
 subjonctif	
 sublime	lx-sublime-adj lx-sublimer-verb
@@ -9067,6 +9065,7 @@ sympathie
 sympathique	
 syndicat	
 syndicats	lx-syndicat-noun
+synonymes	lx-synonyme-adj
 synthèse	
 syrie	
 system	
@@ -9592,7 +9591,6 @@ utile
 utiles	lx-utile-adj
 utilisation	
 utilise	lx-utiliser-verb
-utilisent	lx-utiliser-verb
 utiliser	
 utilisez	lx-utiliser-verb
 utilité	
@@ -9809,7 +9807,6 @@ visiter
 visites	lx-visite-noun lx-visiter-verb
 visiteur	
 visiteurs	lx-visiteur-noun
-visitez	lx-visiter-verb
 visité	lx-visiter-verb
 vit	lx-voir-verb lx-vivre-verb
 vite	
@@ -9993,7 +9990,6 @@ zéro
 échauffera	lx-echauffer-verb
 échec	
 échecs	lx-echec-noun
-échelles	lx-echelle-noun
 écho	
 échoir	
 échouer	

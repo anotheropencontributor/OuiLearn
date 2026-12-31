@@ -143,7 +143,7 @@ data class LessonScore(val correct: Int, val total: Int) {
         }
 
     /** Ten points a right answer, and twenty more for a perfect run. */
-    val points: Int get() = correct * 10 + if (total > 0 && correct >= total) 20 else 0
+    val points: Int get() = (correct * 10L + if (total > 0 && correct >= total) 20 else 0).coerceAtMost(Lessons.MOST_POINTS.toLong()).toInt()
 
     /**
      * A better run than [other]: a higher share of right answers. The same share is not better, so a
@@ -156,16 +156,20 @@ data class LessonScore(val correct: Int, val total: Int) {
     }
 }
 
-/** What the app has recorded for a lesson: the best run so far. */
+/**
+ * What the app has recorded for a lesson: the best run so far. [kept] is the points of an earlier best run
+ * that was longer and gave more, so that a better run never costs any. It is 0 without one.
+ */
 data class LessonRecord(
     val best: LessonScore,
     val runs: Int,
     val lastRun: Long,
     /** When the first run that [passed] ended. Null without one, or when it was before the app kept the date. */
     val doneAt: Long? = null,
+    val kept: Int = 0,
 ) {
     val stars: Int get() = best.stars
-    val points: Int get() = best.points
+    val points: Int get() = maxOf(best.points, kept)
 
     /** Good enough to count the lesson as done. A run with most answers wrong doesn't. */
     val passed: Boolean get() = stars >= Lessons.DONE_STARS
@@ -192,6 +196,9 @@ object Lessons {
 
     /** The stars a run needs for the lesson to count as done. */
     const val DONE_STARS = 2
+
+    /** More points than any round gives. A backup that says more is damaged. */
+    const val MOST_POINTS = 1_000
 
     /** How many sentences made from the lesson's own examples a "more practice" round adds. */
     const val EXTRA_PRACTICE = 10

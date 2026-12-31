@@ -1,5 +1,5 @@
 {
- "version": 7,
+ "version": 8,
  "groups": [
   {
    "id": "tenses",
@@ -300,7 +300,7 @@
    "group": "tenses",
    "level": "B1",
    "name": "imparfait ou passé composé",
-   "hint": "the scene, or what happened next",
+   "hint": "a description or a habit, or a finished action",
    "search": [
     "passé composé ou imparfait",
     "imparfait vs passé composé",

@@ -25,12 +25,16 @@ import org.junit.Test
 class StoredNamesTest {
     @Test
     fun preferenceStores() = assertEquals(
-        listOf("triage", "conjugation_practice", "phrase_practice", "last_activity", "reading_positions", "gender_practice", "small_words_practice", "waiting_texts", "told", "looked_up", "form_drafts"),
-        listOf(AppData.TRIAGE, AppData.CONJUGATION, AppData.PHRASES, AppData.LAST_ACTIVITY, AppData.READING_POSITIONS, AppData.GENDER, AppData.SMALL_WORDS, AppData.WAITING_TEXTS, AppData.TOLD, AppData.LOOKED_UP, AppData.FORM_DRAFTS),
+        listOf("triage", "conjugation_practice", "phrase_practice", "last_activity", "reading_positions", "gender_practice", "small_words_practice", "which_tense_practice", "waiting_texts", "told", "asked_questions", "update_reminder", "looked_up", "form_drafts"),
+        listOf(AppData.TRIAGE, AppData.CONJUGATION, AppData.PHRASES, AppData.LAST_ACTIVITY, AppData.READING_POSITIONS, AppData.GENDER, AppData.SMALL_WORDS, AppData.WHICH_TENSE, AppData.WAITING_TEXTS, AppData.TOLD, AppData.ASKED_QUESTIONS, AppData.UPDATE_REMINDER, AppData.LOOKED_UP, AppData.FORM_DRAFTS),
     )
 
     @Test
     fun readingPositionsKeys() = assertEquals(listOf("positions", "days"), listOf(ReadingPositions.KEY, ReadingPositions.KEY_DAYS))
+
+    @Test
+    fun updateReminderKeys() =
+        assertEquals(listOf("version", "since", "said"), listOf(UpdateReminder.KEY_VERSION, UpdateReminder.KEY_SINCE, UpdateReminder.KEY_SAID))
 
     @Test
     fun waitingTexts() {
@@ -84,7 +88,7 @@ class StoredNamesTest {
 
     @Test
     fun trainers() {
-        assertEquals(listOf("Conjugation", "Gender", "SmallWords", "Expressions", "Constructions", "LinkingWords", "Mistakes"), Trainer.entries.map { it.name })
+        assertEquals(listOf("Conjugation", "Gender", "SmallWords", "Expressions", "Constructions", "LinkingWords", "Mistakes", "WhichTense"), Trainer.entries.map { it.name })
         assertEquals(listOf("Infinite", "Round", "Endings"), GenderPractice.entries.map { it.name })
         assertEquals("Conjugation=8/10@20444;Gender=17/20@20440", TrainerResults.encode(mapOf(Trainer.Gender to TrainerResult(17, 20, 20440), Trainer.Conjugation to TrainerResult(8, 10, 20444))))
     }
@@ -108,7 +112,7 @@ class StoredNamesTest {
     @Test
     fun activityCounts() {
         assertEquals(
-            listOf("gender_right", "mistake_drills", "situation_drills", "conjugation_right", "expressions_right", "constructions_right", "linking_right", "small_words_right"),
+            listOf("gender_right", "mistake_drills", "situation_drills", "conjugation_right", "expressions_right", "constructions_right", "linking_right", "small_words_right", "which_tense_right"),
             ActivityProgress.toCounts(ActivityProgress.State()).keys.toList(),
         )
         assertEquals("goal_checked", ActivityProgress.GOAL_CHECKED)
@@ -122,7 +126,7 @@ class StoredNamesTest {
 
     @Test
     fun lastActivities() = assertEquals(
-        listOf("Gender", "Topic", "Lesson", "Reading", "Conjugation", "Situation", "Mistake", "Phrases", "SmallWords"),
+        listOf("Gender", "Topic", "Lesson", "Reading", "Conjugation", "Situation", "Mistake", "Phrases", "SmallWords", "WhichTense"),
         ActivityKind.entries.map { it.name },
     )
 }

@@ -38,6 +38,7 @@ import androidx.compose.material.icons.automirrored.outlined.StickyNote2
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.AutoStories
 import androidx.compose.material.icons.outlined.ErrorOutline
+import androidx.compose.material.icons.outlined.HourglassEmpty
 import androidx.compose.material.icons.outlined.JoinInner
 import androidx.compose.material.icons.outlined.QuestionAnswer
 import androidx.compose.material.icons.outlined.School
@@ -174,11 +175,13 @@ import app.ouilearn.ui.res.search_pick
 import app.ouilearn.ui.res.search_show_all
 import app.ouilearn.ui.res.sidebar_search
 import app.ouilearn.ui.res.topics_title
+import app.ouilearn.ui.res.which_tense_link
 import app.ouilearn.ui.res.words_link
 import app.ouilearn.ui.smallwords.help
 import app.ouilearn.ui.smallwords.title
 import app.ouilearn.ui.theme.Spacing
 import app.ouilearn.ui.topics.topicIcon
+import app.ouilearn.ui.whichtense.title
 import app.ouilearn.ui.wordInPane
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -231,14 +234,14 @@ data class SearchUi(
     /** What was typed, in words, when it is a number without a card: « quarante-sept » for 47. */
     val number: String? = null,
 ) {
-    /** How many rows a group shows before the rest are asked for: more when no other group follows it. */
+    /** How many rows a group shows before the rest are asked for: more when no other group follows it. A part of Settings takes no room from the words. */
     val few: Int
         get() = if (groups > 1) FEW else FEW_ALONE
 
     private val groups: Int
         get() = listOf(
             words, expressions, content.points, notes, content.lessons, content.practice + listOfNotNull(verb), content.topics,
-            content.situations, content.texts, content.places,
+            content.situations, content.texts, content.places.filterNot { it.inSettings },
         ).count { it.isNotEmpty() }
 
     val isEmpty: Boolean get() = words.isEmpty() && expressions.isEmpty() && verb == null && content.isEmpty && notes.isEmpty()
@@ -440,9 +443,9 @@ fun SearchScreen(
             ui,
             typed = query,
             open = open.takeIf { beside },
-            onWord = ::showWord,
-            onPoint = ::showPoint,
-            onSituation = ::showSituation,
+            onWord = { showWord(it) },
+            onPoint = { showPoint(it) },
+            onSituation = { showSituation(it) },
             onOpenNote = onOpenNote,
             onOpenLink = onOpenLink,
             onOpenVerb = onOpenVerb,
@@ -748,6 +751,12 @@ private fun Results(
                                 stringResource(hit.group.help),
                                 { hit.open(onOpenLink, onOpenPlace) },
                             )
+                            is PracticeHit.Contrast -> PlaceRow(
+                                Icons.Outlined.HourglassEmpty,
+                                stringResource(Res.string.which_tense_link, stringResource(hit.group.title)),
+                                fr(hit.group.example.first),
+                                { hit.open(onOpenLink, onOpenPlace) },
+                            )
                             is PracticeHit.Slip -> PlaceRow(
                                 Icons.Outlined.ErrorOutline,
                                 hit.mistake.shownTitle(),
@@ -802,6 +811,7 @@ private val PracticeHit.key: String
         is PracticeHit.Trainer -> place.name
         is PracticeHit.Tense -> tense.name
         is PracticeHit.Words -> group.id
+        is PracticeHit.Contrast -> "tense ${group.id}"
         is PracticeHit.Slip -> mistake.id
     }
 
@@ -809,6 +819,7 @@ private fun PracticeHit.open(onOpenLink: (AppLink) -> Unit, onOpenPlace: (Search
     is PracticeHit.Trainer -> onOpenPlace(place)
     is PracticeHit.Tense -> onOpenLink(AppLink(LinkKind.Conjugation, Practice.tenseKey(listOf(tense)), ""))
     is PracticeHit.Words -> onOpenLink(AppLink(LinkKind.SmallWords, group.id, ""))
+    is PracticeHit.Contrast -> onOpenLink(AppLink(LinkKind.WhichTense, group.id, ""))
     is PracticeHit.Slip -> onOpenLink(AppLink(LinkKind.Mistake, mistake.id, mistake.title))
 }
 

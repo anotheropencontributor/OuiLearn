@@ -327,8 +327,8 @@ fun ReadingList(onSearch: () -> Unit, onOpen: (String) -> Unit, contentPadding: 
                         Modifier.fillMaxSize().verticalScroll(sideScroll)
                             .padding(start = 16.dp, top = 16.dp, end = 8.dp, bottom = 16.dp),
                     ) {
-                        FiltersHeader(filter, MaterialTheme.typography.titleMedium, ::change)
-                        FilterGroups(filter, ui.texts, ::change, Modifier.padding(top = 4.dp))
+                        FiltersHeader(filter, MaterialTheme.typography.titleMedium, { change(it) })
+                        FilterGroups(filter, ui.texts, { change(it) }, Modifier.padding(top = 4.dp))
                     }
                 }
             }
@@ -421,7 +421,7 @@ fun ReadingList(onSearch: () -> Unit, onOpen: (String) -> Unit, contentPadding: 
             }
         }
     }
-    if (filtersOpen) FilterSheet(filter, ui.texts, ::change, onDismiss = { filtersOpen = false })
+    if (filtersOpen) FilterSheet(filter, ui.texts, { change(it) }, onDismiss = { filtersOpen = false })
 }
 
 /** How many texts left halfway show under the first one, so that the list still starts on a phone's first screen. */

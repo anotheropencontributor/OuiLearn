@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -52,6 +53,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.sp
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
@@ -152,7 +154,8 @@ private fun Example(tile: ExampleTile, name: TextStyle, example: TextStyle, modi
     Panel(tile.onClick, modifier.semantics { role = Role.Button }) {
         Row(Modifier.weight(1f)) {
             // In the middle of a tile that another in its row makes taller.
-            Column(Modifier.weight(1f).fillMaxHeight().padding(start = Spacing.l, end = if (tile.about == null) Spacing.l else 0.dp, top = if (tile.about == null) Spacing.l else Spacing.m, bottom = if (tile.about == null) Spacing.l else Spacing.m), verticalArrangement = Arrangement.Center) {
+            val margins = if (tile.about == null) headlineMargins() else PaddingValues(start = Spacing.l, top = Spacing.m, bottom = Spacing.m)
+            Column(Modifier.weight(1f).fillMaxHeight().padding(margins), verticalArrangement = Arrangement.Center) {
                 Text(tile.name, style = name)
                 Text(saidInFrench(tile.french), style = example, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = Spacing.xs))
                 Text(tile.means, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -175,17 +178,17 @@ private val ABOUT = 48.dp
  * [tiles] no larger than what they hold: two across on a phone, with the icon over the name, and three or four on a
  * wide page, with the icon beside it. They share [height] only as far as it doesn't leave them empty. One left
  * over fills its row. Where the text is too large for two across, each tile gets a row. Groups of tiles on one
- * page look [alike] when each is given all of them.
+ * page look [alike] when each is given all of them, and [rowHeight] in place of a height to share.
  */
 @Composable
-fun SquareTiles(tiles: List<Tile>, height: Dp, alike: List<Tile> = tiles) {
+fun SquareTiles(tiles: List<Tile>, height: Dp = Dp.Unspecified, alike: List<Tile> = tiles, rowHeight: Dp = Dp.Unspecified) {
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         fun wide(columns: Int) = (maxWidth - TILE_GAP * (columns - 1)) / columns
         val small = MaterialTheme.typography.titleSmall
         val line = MaterialTheme.typography.bodySmall
         val large = nameBesideIcon()
         val largeLine = MaterialTheme.typography.bodyMedium
-        fun tall(rows: Int, highest: Dp) = ((height - TILE_GAP * (rows - 1)) / rows).coerceIn(0.dp, highest)
+        fun tall(rows: Int, highest: Dp) = (if (rowHeight.isSpecified) rowHeight else (height - TILE_GAP * (rows - 1)) / rows).coerceIn(0.dp, highest)
         fun beside(columns: Int, inset: Dp) = wide(columns) - inset * 2 - BESIDE_ICON - Spacing.l
         // Every group on the page has the same room at the sides, so the narrowest tiles decide. No name takes one more line for it.
         val roomForMore = labelsFit(alike.mapNotNull { it.line }, beside(4, Spacing.xl), largeLine, min = largeLine.fontSize) &&

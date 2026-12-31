@@ -103,6 +103,30 @@ class ProgressMergeTest {
     }
 
     @Test
+    fun lessonsKeepTheMostPointsInWhateverOrderTheyAreMerged() {
+        val runs = listOf(BackupLesson("a1", 14, 18), BackupLesson("a1", 8, 9), BackupLesson("a1", 9, 9), BackupLesson("a1", 8, 9, points = 150))
+        for (a in runs) for (b in runs) for (c in runs) {
+            val merged = ProgressMerge.lesson(ProgressMerge.lesson(a, b), c)
+            val best = listOf(a, b, c).maxOf { it.correct * 18 / it.total }
+            assertEquals(best, merged.correct * 18 / merged.total)
+            val points = { it: BackupLesson -> maxOf(it.points, it.correct * 10 + if (it.correct == it.total) 20 else 0) }
+            assertEquals(listOf(a, b, c).maxOf(points), points(merged))
+        }
+        assertEquals(0, ProgressMerge.lesson(runs[1], runs[2]).points)
+    }
+
+    /** Two runs as good as each other, of which one was longer. */
+    @Test
+    fun mergingLessonsEitherWayRoundGivesTheSame() {
+        val runs = listOf(
+            BackupLesson("a1", 5, 5, runs = 1, lastRun = 5, doneAt = 5), BackupLesson("a1", 10, 10, runs = 2, lastRun = 3, doneAt = 3),
+            BackupLesson("a1", 5, 5, runs = 1, lastRun = 9, doneAt = 9, points = 140), BackupLesson("a1", 14, 18, runs = 1, lastRun = 1),
+        )
+        for (a in runs) for (b in runs) assertEquals(ProgressMerge.lesson(a, b), ProgressMerge.lesson(b, a))
+        assertEquals(10 to 0, ProgressMerge.lesson(runs[0], runs[1]).let { it.correct to it.points })
+    }
+
+    @Test
     fun theFirstDateALessonWasDoneStays() {
         fun lesson(correct: Int, doneAt: Long?) = BackupLesson("a1", correct, 10, doneAt = doneAt)
         fun date(a: BackupLesson, b: BackupLesson) = ProgressMerge.lesson(a, b).doneAt.also { assertEquals(it, ProgressMerge.lesson(b, a).doneAt) }

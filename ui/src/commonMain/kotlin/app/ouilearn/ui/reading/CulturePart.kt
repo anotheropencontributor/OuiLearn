@@ -121,21 +121,25 @@ internal fun CulturePart(next: ReadingText?, jokes: List<Joke>, open: Boolean, o
 internal fun FirstCulture(text: ReadingText, modifier: Modifier, onOpen: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     Surface(color = colors.primaryContainer, contentColor = colors.onPrimaryContainer, shape = MaterialTheme.shapes.large, border = panelOutline(), modifier = modifier) {
-        Column(Modifier.fillMaxWidth().padding(TitledMargins), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(stringResource(Res.string.culture_next), style = MaterialTheme.typography.labelLarge)
-            Column {
-                Text(
-                    saidInFrench(fr(text.title)),
-                    style = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current),
-                    modifier = Modifier.semantics { heading() },
-                )
-                text.hook?.let { Text(en(it), style = MaterialTheme.typography.bodyLarge) }
+        Column(Modifier.fillMaxWidth().padding(TitledMargins), verticalArrangement = Arrangement.SpaceBetween) {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(stringResource(Res.string.culture_next), style = MaterialTheme.typography.labelLarge)
+                Column {
+                    Text(
+                        saidInFrench(fr(text.title)),
+                        style = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current),
+                        modifier = Modifier.semantics { heading() },
+                    )
+                    text.hook?.let { Text(en(it), style = MaterialTheme.typography.bodyLarge) }
+                }
+                Text(stringResource(Res.string.culture_text_meta, stringResource(text.from.placeName), text.level.name, text.minutes), style = MaterialTheme.typography.bodySmall)
             }
-            Text(stringResource(Res.string.culture_text_meta, stringResource(text.from.placeName), text.level.name, text.minutes), style = MaterialTheme.typography.bodySmall)
-            PanelButtons(Modifier.padding(top = Spacing.s)) {
-                Button(onClick = onOpen, shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.reading_read_it)) }
+            Column(Modifier.padding(top = 6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                PanelButtons(Modifier.padding(top = Spacing.s)) {
+                    Button(onClick = onOpen, shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.reading_read_it)) }
+                }
+                AddToDay(TodayTile.Culture, RoutineKind.Culture)
             }
-            AddToDay(TodayTile.Culture, RoutineKind.Culture)
         }
     }
 }

@@ -1791,7 +1791,6 @@ lx-dribbler-verb
 lx-embarcation-noun
 lx-erotisme-noun
 lx-geindre-verb
-lx-gratte-noun
 lx-grossierement-adv
 lx-hallucinogene-adj
 lx-hameau-noun

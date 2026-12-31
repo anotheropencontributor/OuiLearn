@@ -20,6 +20,8 @@ data class Course(
     val weeks: List<CourseWeek>,
     /** Lines that a later version of the app saved with it. This one can only keep them. */
     val later: List<String> = emptyList(),
+    /** Whether its dates are those of a class, so that a learner who moves them is told so. */
+    val ofClass: Boolean = false,
 ) {
     /** Whether it is [other], apart from what only a later version of the app knows of. */
     fun isSameAs(other: Course): Boolean = copy(later = other.later) == other
@@ -70,6 +72,12 @@ data class Course(
             },
         )
 
+    /** The day it starts on, or null without dates. */
+    val start: Long? get() = weeks.firstNotNullOfOrNull { it.start }
+
+    /** The last day of its last week, or null without dates. */
+    val end: Long? get() = weeks.mapNotNull { it.start }.maxOrNull()?.plus(6)
+
     fun week(number: Int): CourseWeek? = weeks.firstOrNull { it.number == number }
 
     /** This with [week] in the place of the one with its number. */
@@ -78,7 +86,21 @@ data class Course(
     /** This with the weeks of [newer], a later message of the same course that can have only some of them. */
     fun updatedBy(newer: Course): Course {
         val changed = newer.weeks.associateBy { it.number }
-        return Course(newer.name ?: name, (weeks.filter { it.number !in changed } + newer.weeks).sortedBy { it.number }.take(MAX_WEEKS), later)
+        return Course(newer.name ?: name, (weeks.filter { it.number !in changed } + newer.weeks).sortedBy { it.number }.take(MAX_WEEKS), later, ofClass || newer.ofClass)
+    }
+
+    /** [newer] in the place of this, for a later message that has every week there is now. */
+    fun replacedBy(newer: Course): Course = Course(newer.name ?: name, newer.weeks, later, newer.ofClass)
+
+    /**
+     * The week to use of this, a newer copy of [before], on [today]. Whoever is in a later week than the
+     * calendar has gone ahead, and stays there, unless this only starts once [before] has ended, as when a
+     * course is taught again.
+     */
+    fun nextFor(today: Long, inUse: Int?, before: Course? = null): CourseWeek? {
+        val next = next(today, inUse) ?: return null
+        if (before?.end.let { it != null && start.let { new -> new != null && new > it } }) return next
+        return inUse?.takeIf { next.start != null && it > next.number }?.let(::week)?.takeIf { it.items.isNotEmpty() } ?: next
     }
 
     /** This without [step] in any week. */

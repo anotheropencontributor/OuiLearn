@@ -15,18 +15,27 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.Placeable
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.routine.Routine
@@ -35,16 +44,19 @@ import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.today.TodayTile
 import app.ouilearn.core.today.TodayTiles
 import app.ouilearn.data.DataServices
+import app.ouilearn.data.ownRoutine
 import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.LocalWideLayout
-import app.ouilearn.ui.components.WrappingRow
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.nav_today
 import app.ouilearn.ui.res.notes_add_tile
+import app.ouilearn.ui.res.routine_screen_title
 import app.ouilearn.ui.res.today_add_routine
+import app.ouilearn.ui.res.today_add_to
 import app.ouilearn.ui.res.today_added
 import app.ouilearn.ui.res.today_added_routine
 import app.ouilearn.ui.theme.Spacing
@@ -64,27 +76,72 @@ fun AddToDay(tile: TodayTile, kind: RoutineKind, modifier: Modifier = Modifier) 
     val settings by data.settingsState.collectAsStateWithLifecycle()
     val s = settings ?: return
     val toToday = tile !in TodayTiles.own(s.todayTiles)
-    val items = s.routine.items
-    val toRoutine = !s.routine.enabled || items.none { it.kind == kind } && items.size < Routine.MAX_ITEMS
+    val own = s.ownRoutine
+    val toRoutine = !s.routine.enabled || s.routinesInUse.none { it.items.any { item -> item.kind == kind } } && own.items.size < Routine.MAX_ITEMS
     if (!toToday && !toRoutine) return
-    WrappingRow(modifier.fillMaxWidth().bleed(ADD_INSET, vertical = ADD_ROOM), gap = 0.dp, between = 0.dp) {
-        if (toToday) AddButton(stringResource(Res.string.notes_add_tile)) {
+    // What a button has over and under its words for a finger is taken off, so that a card ends as near them as it starts.
+    val room = with(LocalDensity.current) { (48.dp - MaterialTheme.typography.labelLarge.lineHeight.toDp()).coerceAtLeast(0.dp) / 2 } + UNDER_LETTERS
+    SpreadRow(modifier.fillMaxWidth().padding(top = ADD_TOP).bleed(ADD_INSET, vertical = room), spread = !wide, over = room) {
+        // Each button says the whole of it to a screen reader.
+        Text(
+            stringResource(Res.string.today_add_to),
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.padding(horizontal = ADD_INSET, vertical = Spacing.s).clearAndSetSemantics {},
+        )
+        if (toToday) AddButton(stringResource(Res.string.nav_today), stringResource(Res.string.notes_add_tile)) {
             data.scope.launch {
                 val before = data.addTile(tile, wide)
                 notes?.say(Res.string.today_added) { data.settings.update { it.copy(todayTiles = before) } }
             }
         }
-        if (toRoutine) AddButton(stringResource(Res.string.today_add_routine)) {
+        if (toRoutine) AddButton(stringResource(Res.string.routine_screen_title), stringResource(Res.string.today_add_routine)) {
             data.scope.launch {
-                val before = data.routines.add(Routine(days = s.routine.days, items = listOf(RoutineItem(kind, kind.suggested))))
+                val before = data.routines.add(Routine(days = own.days, items = listOf(RoutineItem(kind, kind.suggested))))
                 notes?.say(Res.string.today_added_routine) { data.routines.undo(before) }
             }
         }
     }
 }
 
+/**
+ * The words and the buttons in one line with the same space between them, to both sides of the card with
+ * [spread]. Where large text leaves no room for that, the buttons share a line under the words, or have one
+ * each, and what they have [over] their own words for a finger is taken off.
+ */
 @Composable
-private fun AddButton(label: String, onClick: () -> Unit) {
+private fun SpreadRow(modifier: Modifier, spread: Boolean, over: Dp, content: @Composable () -> Unit) {
+    Layout(content, modifier) { measurables, constraints ->
+        val width = constraints.maxWidth
+        // By their own widths: a card as high as the one beside it asks for its height first, when each would take the whole line.
+        val placeables = measurables.map { it.measure(Constraints(maxWidth = minOf(it.maxIntrinsicWidth(Constraints.Infinity), width))) }
+        fun fit(line: List<Placeable>) = line.sumOf { it.width } <= width
+        val buttons = placeables.drop(1)
+        val lines = if (fit(placeables)) listOf(placeables) else listOf(placeables.take(1)) + if (fit(buttons)) listOf(buttons) else buttons.map(::listOf)
+        val heights = lines.map { line -> line.maxOf { it.height } }
+        val nearer = when (lines.size) {
+            1 -> 0
+            2 -> over.roundToPx()
+            // As far from the words to the first button as from there to the second.
+            else -> ((heights[0] - heights[1]) / 2).coerceIn(0, over.roundToPx())
+        }
+        layout(width, heights.sum() - nearer) {
+            var y = 0
+            lines.forEachIndexed { index, line ->
+                val free = width - line.sumOf { it.width }
+                val gap = if (line.size < 2) 0 else if (spread) free / (line.size - 1) else minOf(free / (line.size - 1), Spacing.s.roundToPx())
+                var x = 0
+                line.forEach {
+                    it.placeRelative(x, y + (heights[index] - it.height) / 2)
+                    x += it.width + gap
+                }
+                y += heights[index] - if (index == 0) nearer else 0
+            }
+        }
+    }
+}
+
+@Composable
+private fun AddButton(label: String, said: String, onClick: () -> Unit) {
     val focus = LocalFocusManager.current
     val keys = LocalPageKeys.current
     // The button goes once it is pressed. The keyboard would start at the top of the page again without this.
@@ -95,11 +152,11 @@ private fun AddButton(label: String, onClick: () -> Unit) {
     TextButton(onClick = press, modifier = Modifier.heightIn(min = 48.dp), shapes = pressShapes(), contentPadding = PaddingValues(horizontal = ADD_INSET)) {
         Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(Spacing.xs))
-        Text(label)
+        Text(label, Modifier.clearAndSetSemantics { contentDescription = said })
     }
 }
 
-/** Little enough for both buttons to stand in one row on a phone. */
+/** Little enough for both buttons to stand beside « Ajouter à » on a small phone. */
 private val ADD_INSET = 10.dp
 
 /**
@@ -120,5 +177,8 @@ internal suspend fun DataServices.addTile(tile: TodayTile, wide: Boolean): List<
     return before
 }
 
-/** What a button has over and under its words for a finger, taken off so that a card ends as near them as it starts. */
-private val ADD_ROOM = 6.dp
+/** What a line of text has under its letters. */
+private val UNDER_LETTERS = 2.dp
+
+/** From what is above the row to its words, on top of the space between a card's lines. */
+private val ADD_TOP = 10.dp

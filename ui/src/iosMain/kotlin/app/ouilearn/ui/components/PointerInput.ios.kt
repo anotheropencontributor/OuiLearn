@@ -72,7 +72,7 @@ import platform.UIKit.popoverPresentationController
  * doesn't also tap the row.
  */
 @Composable
-actual fun RightClickMenu(actions: () -> List<MenuAction>, ofPage: Boolean, content: @Composable () -> Unit) {
+actual fun RightClickMenu(actions: () -> List<MenuAction>, ofPage: Boolean, byHolding: Boolean, content: @Composable () -> Unit) {
     val controller = LocalUIViewController.current
     val latest by rememberUpdatedState(actions)
     val cancel = stringResource(Res.string.action_cancel)
@@ -80,11 +80,12 @@ actual fun RightClickMenu(actions: () -> List<MenuAction>, ofPage: Boolean, cont
     Box(
         Modifier
             .onGloballyPositioned { origin = it.positionInRoot() }
-            .pointerInput(controller) {
+            .pointerInput(controller, byHolding) {
                 awaitEachGesture {
                     val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
                     val secondary = currentEvent.buttons.isSecondaryPressed
                     if (!secondary) {
+                        if (!byHolding) return@awaitEachGesture
                         // A press that ends, or turns into a scroll, before the time is up is not a long press.
                         val ended = withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis) {
                             waitForUpOrCancellation(PointerEventPass.Initial)

@@ -27,6 +27,7 @@ import androidx.compose.material.icons.outlined.FormatQuote
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Spellcheck
 import androidx.compose.material.icons.outlined.Style
+import androidx.compose.material.icons.outlined.Timeline
 import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
@@ -72,14 +73,14 @@ import app.ouilearn.ui.platform.percent
 import app.ouilearn.ui.platform.pointsWithMouse
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.conj_card_two
+import app.ouilearn.ui.res.culture_title
 import app.ouilearn.ui.res.gender_title
 import app.ouilearn.ui.res.grammar_title
-import app.ouilearn.ui.res.culture_title
-import app.ouilearn.ui.res.info_culture_body
 import app.ouilearn.ui.res.info_about
 import app.ouilearn.ui.res.info_conj_body
 import app.ouilearn.ui.res.info_conj_title
 import app.ouilearn.ui.res.info_constructions_body
+import app.ouilearn.ui.res.info_culture_body
 import app.ouilearn.ui.res.info_easier_body
 import app.ouilearn.ui.res.info_easier_title
 import app.ouilearn.ui.res.info_expressions_body
@@ -102,6 +103,8 @@ import app.ouilearn.ui.res.info_small_words_body
 import app.ouilearn.ui.res.info_small_words_title
 import app.ouilearn.ui.res.info_topics_body
 import app.ouilearn.ui.res.info_topics_title
+import app.ouilearn.ui.res.info_which_tense_body
+import app.ouilearn.ui.res.info_which_tense_title
 import app.ouilearn.ui.res.lesson_practise_step
 import app.ouilearn.ui.res.lesson_practise_tense
 import app.ouilearn.ui.res.links_conjugation_tenses
@@ -116,13 +119,14 @@ import app.ouilearn.ui.res.settings_auto_mark_readings_help
 import app.ouilearn.ui.res.settings_gender_advanced
 import app.ouilearn.ui.res.settings_gender_advanced_help
 import app.ouilearn.ui.res.settings_keep_screen_on
-import app.ouilearn.ui.res.settings_keep_screen_on_help
 import app.ouilearn.ui.res.settings_lesson_rewards
 import app.ouilearn.ui.res.settings_lesson_rewards_summary
 import app.ouilearn.ui.res.settings_mark_words
 import app.ouilearn.ui.res.settings_mark_words_summary
 import app.ouilearn.ui.res.settings_mix_easier
 import app.ouilearn.ui.res.settings_mix_easier_help
+import app.ouilearn.ui.res.settings_mix_levels
+import app.ouilearn.ui.res.settings_mix_levels_help
 import app.ouilearn.ui.res.settings_show_other_region
 import app.ouilearn.ui.res.settings_show_other_region_help
 import app.ouilearn.ui.res.settings_show_register
@@ -136,7 +140,7 @@ import app.ouilearn.ui.res.settings_text_rate
 import app.ouilearn.ui.res.settings_topic_practice_counts
 import app.ouilearn.ui.res.settings_topic_practice_counts_help
 import app.ouilearn.ui.res.settings_ui_text_size
-import app.ouilearn.ui.res.small_words_title
+import app.ouilearn.ui.res.which_tense_link
 import app.ouilearn.ui.res.words_link
 import app.ouilearn.ui.routine.activity
 import app.ouilearn.ui.smallwords.title
@@ -145,6 +149,7 @@ import app.ouilearn.ui.theme.LARGEST_TEXT
 import app.ouilearn.ui.theme.LocalPageZoom
 import app.ouilearn.ui.theme.SMALLEST_TEXT
 import app.ouilearn.ui.theme.Spacing
+import app.ouilearn.ui.whichtense.title
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
@@ -172,6 +177,9 @@ enum class LinkKind(val routine: RoutineKind? = null) {
     Verb,
     Gender(RoutineKind.LeOuLa),
     SmallWords(RoutineKind.SmallWords),
+    /** A round on the groups in [AppLink.id], or the first page without any. */
+    WhichTense(RoutineKind.WhichTense),
+    CompareTenses,
     Expressions(RoutineKind.Expressions),
     Constructions(RoutineKind.Constructions),
     LinkingWords(RoutineKind.LinkingWords),
@@ -211,6 +219,7 @@ fun LinkChips(links: List<AppLink>, onOpen: (AppLink) -> Unit) {
                             LinkKind.Topic -> Icons.Outlined.Category
                             LinkKind.Grammar -> Icons.Outlined.Spellcheck
                             LinkKind.Family -> Icons.Outlined.FormatQuote
+                            LinkKind.CompareTenses -> Icons.Outlined.Timeline
                             LinkKind.Word, LinkKind.GrammarWord -> Icons.Outlined.Style
                             else -> Icons.Outlined.Translate
                         },
@@ -239,6 +248,7 @@ fun practiceLinks(practice: Practice): List<AppLink> {
     if (practice.gender) links += AppLink(LinkKind.Gender, "", stringResource(Res.string.gender_title), asWritten = true)
     // One link for each group, which names what it asks.
     practice.wordChoices.forEach { links += AppLink(LinkKind.SmallWords, it.toString(), stringResource(Res.string.words_link, stringResource(it.group.title)), asWritten = true) }
+    practice.tenseGroups.forEach { links += AppLink(LinkKind.WhichTense, it.id, stringResource(Res.string.which_tense_link, stringResource(it.title)), asWritten = true) }
     PhraseKind.entries.forEach { kind ->
         val ids = practice.phrases(kind)
         if (ids.isNotEmpty()) {
@@ -271,7 +281,7 @@ fun practiceStep(practice: Practice): AppLink? {
 }
 
 /** A boolean setting that can be toggled right from a feature's info sheet. */
-enum class InfoSetting(val title: StringResource, val summary: StringResource, val get: (Settings) -> Boolean, val set: (Settings, Boolean) -> Settings) {
+enum class InfoSetting(val title: StringResource, val summary: StringResource?, val get: (Settings) -> Boolean, val set: (Settings, Boolean) -> Settings) {
     LessonRewards(Res.string.settings_lesson_rewards, Res.string.settings_lesson_rewards_summary, { it.lessonRewards }, { s, v -> s.copy(lessonRewards = v) }),
     MarkWords(Res.string.settings_mark_words, Res.string.settings_mark_words_summary, { it.markHardWords }, { s, v -> s.copy(markHardWords = v) }),
     OtherRegion(Res.string.settings_show_other_region, Res.string.settings_show_other_region_help, { it.showOtherRegion }, { s, v -> s.copy(showOtherRegion = v) }),
@@ -279,10 +289,11 @@ enum class InfoSetting(val title: StringResource, val summary: StringResource, v
     StrictAccents(Res.string.settings_strict_accents, Res.string.settings_strict_accents_help, { it.strictAccents }, { s, v -> s.copy(strictAccents = v) }),
     ShowRegister(Res.string.settings_show_register, Res.string.settings_show_register_help, { it.showRegister }, { s, v -> s.copy(showRegister = v) }),
     SoundEffects(Res.string.settings_sounds, Res.string.settings_sounds_help, { it.soundEffects }, { s, v -> s.copy(soundEffects = v) }),
-    KeepScreenOn(Res.string.settings_keep_screen_on, Res.string.settings_keep_screen_on_help, { it.keepScreenOn }, { s, v -> s.copy(keepScreenOn = v) }),
+    KeepScreenOn(Res.string.settings_keep_screen_on, null, { it.keepScreenOn }, { s, v -> s.copy(keepScreenOn = v) }),
     AutoMarkReadings(Res.string.settings_auto_mark_readings, Res.string.settings_auto_mark_readings_help, { it.autoMarkReadings }, { s, v -> s.copy(autoMarkReadings = v) }),
     TopicPracticeCounts(Res.string.settings_topic_practice_counts, Res.string.settings_topic_practice_counts_help, { it.topicPracticeCounts }, { s, v -> s.copy(topicPracticeCounts = v) }),
     GenderAdvancedExceptions(Res.string.settings_gender_advanced, Res.string.settings_gender_advanced_help, { it.genderAdvancedExceptionsOn }, { s, v -> s.copy(genderAdvancedExceptions = v) }),
+    MixLevels(Res.string.settings_mix_levels, Res.string.settings_mix_levels_help, { it.mixLevels }, { s, v -> s.copy(mixLevels = v) }),
 }
 
 /** A continuous setting (slider) that can be adjusted right from a feature's info sheet. */
@@ -349,14 +360,15 @@ enum class FeatureInfo(
     ),
     Culture(Res.string.culture_title, Res.string.info_culture_body, listOf(InfoSetting.MarkWords), listOf(InfoSlider.SpeechRate)),
     EasierWords(Res.string.info_easier_title, Res.string.info_easier_body, listOf(InfoSetting.MixEasier)),
-    Mistakes(Res.string.info_mistakes_title, Res.string.info_mistakes_body, listOf(InfoSetting.StrictAccents, InfoSetting.SoundEffects)),
-    SmallWords(Res.string.info_small_words_title, Res.string.info_small_words_body, listOf(InfoSetting.StrictAccents, InfoSetting.SoundEffects)),
-    Gender(Res.string.info_gender_title, Res.string.info_gender_body, listOf(InfoSetting.GenderAdvancedExceptions, InfoSetting.SoundEffects, InfoSetting.OtherRegion)),
+    Mistakes(Res.string.info_mistakes_title, Res.string.info_mistakes_body, listOf(InfoSetting.MixLevels, InfoSetting.StrictAccents, InfoSetting.SoundEffects)),
+    SmallWords(Res.string.info_small_words_title, Res.string.info_small_words_body, listOf(InfoSetting.MixLevels, InfoSetting.StrictAccents, InfoSetting.SoundEffects)),
+    WhichTense(Res.string.info_which_tense_title, Res.string.info_which_tense_body, listOf(InfoSetting.MixLevels, InfoSetting.StrictAccents, InfoSetting.SoundEffects)),
+    Gender(Res.string.info_gender_title, Res.string.info_gender_body, listOf(InfoSetting.GenderAdvancedExceptions, InfoSetting.MixLevels, InfoSetting.SoundEffects, InfoSetting.OtherRegion)),
     Topics(Res.string.info_topics_title, Res.string.info_topics_body, listOf(InfoSetting.TopicPracticeCounts, InfoSetting.OtherRegion)),
-    Conjugation(Res.string.info_conj_title, Res.string.info_conj_body, listOf(InfoSetting.StrictAccents, InfoSetting.SoundEffects)),
-    Expressions(Res.string.phrase_expressions_title, Res.string.info_expressions_body, listOf(InfoSetting.StrictAccents, InfoSetting.SoundEffects)),
-    Constructions(Res.string.phrase_constructions_title, Res.string.info_constructions_body, listOf(InfoSetting.StrictAccents, InfoSetting.SoundEffects)),
-    LinkingWords(Res.string.phrase_linking_title, Res.string.info_linking_body, listOf(InfoSetting.StrictAccents, InfoSetting.SoundEffects)),
+    Conjugation(Res.string.info_conj_title, Res.string.info_conj_body, listOf(InfoSetting.MixLevels, InfoSetting.StrictAccents, InfoSetting.SoundEffects)),
+    Expressions(Res.string.phrase_expressions_title, Res.string.info_expressions_body, listOf(InfoSetting.MixLevels, InfoSetting.StrictAccents, InfoSetting.SoundEffects)),
+    Constructions(Res.string.phrase_constructions_title, Res.string.info_constructions_body, listOf(InfoSetting.MixLevels, InfoSetting.StrictAccents, InfoSetting.SoundEffects)),
+    LinkingWords(Res.string.phrase_linking_title, Res.string.info_linking_body, listOf(InfoSetting.MixLevels, InfoSetting.StrictAccents, InfoSetting.SoundEffects)),
 }
 
 class InfoViewModel(private val settingsRepo: SettingsRepository) : ViewModel() {
@@ -518,11 +530,9 @@ private fun InfoSwitch(setting: InfoSetting, on: Boolean, onChange: (Boolean) ->
 ) {
     Column(Modifier.weight(1f)) {
         Text(stringResource(setting.title), style = MaterialTheme.typography.bodyLarge)
-        Text(
-            stringResource(pointerWording(setting.summary)),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        setting.summary?.let {
+            Text(stringResource(pointerWording(it)), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
     }
     Switch(checked = on, onCheckedChange = null)
 }

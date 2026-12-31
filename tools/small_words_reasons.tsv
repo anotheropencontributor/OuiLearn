@@ -19,7 +19,7 @@ du-de	it_is_not	After « ce n'est pas » or « ce ne sont pas », nothing change
 du-de	adjective	Before an adjective and its plural noun, « {x} », careful French has de. Des is heard too.	Devant un adjectif et son nom au pluriel, « {x} », le français soigné met de. On entend aussi des.
 du-de	full_of	« {x} » already ends in de, and no other small word follows: de.	« {x} » se termine déjà par de, et aucun autre petit mot ne suit : de.
 du-de	full_of_vowel	« {x} » already ends in de, which becomes d' before a vowel sound.	« {x} » se termine déjà par de, qui devient d' devant un son de voyelle.
-du-de	most	« {x} » is the exception: it keeps the article, so des.	« {x} » fait exception et garde l'article : des.
+du-de	most	« {x} » is an exception among quantities: it keeps the article, so des.	« {x} » fait exception parmi les quantités et garde l'article : des.
 
 me-te-se	subject	The pronoun goes with the subject: {x} … {a}.	Le pronom s'accorde avec le sujet : {x} … {a}.
 me-te-se	subject_vowel	The pronoun goes with the subject, {x}, and loses its e before a vowel sound: {a}.	Le pronom s'accorde avec le sujet, {x}, et perd son e devant un son de voyelle : {a}.
@@ -40,15 +40,15 @@ ce-cet	this_vowel	« {x} » is masculine, and it starts with a vowel sound: cet.
 ce-cet	this_h	The h of « {x} » keeps the words apart, as a consonant would: ce, and not cet.	Le h de « {x} » est aspiré, comme une consonne : ce, et non cet.
 ce-cet	this_f	« {x} » is feminine: cette.	« {x} » est féminin : cette.
 ce-cet	this_p	« {x} » is plural: ces.	« {x} » est pluriel : ces.
-ce-cet	that	Ça stands for a thing you don't name. Cela is the same word in writing. Ce needs a noun, or être, after it.	« Ça » remplace une chose qu'on ne nomme pas. « Cela » est le même mot, surtout à l'écrit. « Ce » est suivi d'un nom ou du verbe être.
+ce-cet	that	Ça stands for a thing you don't name. Cela means the same, mostly in writing.	« Ça » remplace une chose qu'on ne nomme pas. « Cela » veut dire la même chose, surtout à l'écrit.
 ce-cet	noun	Before a noun with its own small word, such as « {x} », it is c'est, for people too.	Devant un nom avec son déterminant, comme « {x} », on dit c'est, même pour une personne.
-ce-cet	job	« {x} » has no un or une here, so it is {a}. With an article, it would be c'est.	« {x} » n'a pas d'article ici, donc {a}. Avec un article, on dirait c'est.
-ce-cet	person	This says where or how one person is, so {a}. C'est goes before a noun.	On dit où ou comment est une personne, donc {a}. « C'est » va devant un nom.
+ce-cet	job	« {x} » has no un or une here, so it is {a}.	« {x} » n'a pas d'article ici, donc {a}.
+ce-cet	person	This says where or how one person is, so {a}.	On dit où ou comment est une personne, donc {a}.
 ce-cet	clock	The time takes il est.	Pour l'heure, on dit il est.
-ce-cet	sounds_se	This is the pronoun of the verb « {x} »: se. Ce goes before a noun.	C'est le pronom du verbe « {x} » : se. « Ce » va devant un nom.
-ce-cet	sounds_ce	This points at « {x} », a noun: ce. Se goes before a verb.	On montre « {x} », un nom : ce. « Se » va devant un verbe.
-ce-cet	sounds_ses	His or her own « {x} »: ses. Ces points at things.	« {x} » est à lui ou à elle : ses. « Ces » sert à montrer.
-ce-cet	sounds_ces	This points at « {x} »: ces. Ses would be his or her own.	On montre « {x} » : ces. « Ses » dirait à qui c'est.
+ce-cet	sounds_se	This is the pronoun of the verb « {x} »: se.	C'est le pronom du verbe « {x} » : se.
+ce-cet	sounds_ce	This points at « {x} », a noun: ce.	On montre « {x} », un nom : ce.
+ce-cet	sounds_ses	His or her own « {x} »: ses.	« {x} » est à lui ou à elle : ses.
+ce-cet	sounds_ces	This points at « {x} »: ces.	On montre « {x} » : ces.
 ce-cet	sounds_s_est	This is the past of the verb « {x} »: s'est.	C'est le passé du verbe « {x} » : s'est.
 ce-cet	sounds_c_est	You could say cela est here: c'est.	On pourrait dire cela est : c'est.
 ce-cet	one_m	It stands for « {x} », masculine singular: celui.	Il remplace « {x} », masculin singulier : celui.
@@ -93,21 +93,21 @@ lequel	ask_m	« {x} » is masculine, and you mean one: lequel.	« {x} » est mas
 lequel	ask_f	« {x} » is feminine, and you mean one: laquelle.	« {x} » est féminin, et il n'y en a qu'une : laquelle.
 lequel	ask_mp	« {x} » is masculine, and you mean several: lesquels.	« {x} » est masculin, et il y en a plusieurs : lesquels.
 lequel	ask_fp	« {x} » is feminine, and you mean several: lesquelles.	« {x} » est féminin, et il y en a plusieurs : lesquelles.
-lequel	thing_m	After « {y} », qui is for people only. « {x} » is masculine: lequel.	Après « {y} », « qui » ne va que pour une personne. « {x} » est masculin : lequel.
-lequel	thing_f	After « {y} », qui is for people only. « {x} » is feminine: laquelle.	Après « {y} », « qui » ne va que pour une personne. « {x} » est féminin : laquelle.
-lequel	thing_mp	After « {y} », qui is for people only. « {x} » is masculine plural: lesquels.	Après « {y} », « qui » ne va que pour une personne. « {x} » est masculin pluriel : lesquels.
-lequel	thing_fp	After « {y} », qui is for people only. « {x} » is feminine plural: lesquelles.	Après « {y} », « qui » ne va que pour une personne. « {x} » est féminin pluriel : lesquelles.
+lequel	thing_m	After « {y} », a thing takes a form of lequel. « {x} » is masculine: lequel.	Après « {y} », une chose prend une forme de lequel. « {x} » est masculin : lequel.
+lequel	thing_f	After « {y} », a thing takes a form of lequel. « {x} » is feminine: laquelle.	Après « {y} », une chose prend une forme de lequel. « {x} » est féminin : laquelle.
+lequel	thing_mp	After « {y} », a thing takes a form of lequel. « {x} » is masculine plural: lesquels.	Après « {y} », une chose prend une forme de lequel. « {x} » est masculin pluriel : lesquels.
+lequel	thing_fp	After « {y} », a thing takes a form of lequel. « {x} » is feminine plural: lesquelles.	Après « {y} », une chose prend une forme de lequel. « {x} » est féminin pluriel : lesquelles.
 lequel	person	After « {x} », a person is qui, or the form of lequel that agrees.	Après « {x} », on dit qui pour une personne, ou la forme de lequel qui s'accorde.
-lequel	among	After « parmi », qui isn't used, even for people. « {x} » is masculine plural: lesquels.	Après « parmi », on n'emploie pas « qui », même pour des personnes. « {x} » est masculin pluriel : lesquels.
+lequel	among	After « parmi », it's a form of lequel, even for people. « {x} » is masculine plural: lesquels.	Après « parmi », on emploie une forme de lequel, même pour des personnes. « {x} » est masculin pluriel : lesquels.
 lequel	with_a_m	« {x} » is masculine, and « {y} » takes à: à + lequel makes auquel.	« {x} » est masculin, et « {y} » se construit avec à : à + lequel devient auquel.
 lequel	with_a_f	« {x} » is feminine, and « {y} » takes à: à laquelle, in two words.	« {x} » est féminin, et « {y} » se construit avec à : à laquelle, en deux mots.
 lequel	with_a_mp	« {x} » is masculine plural, and « {y} » takes à: à + lesquels makes auxquels.	« {x} » est masculin pluriel, et « {y} » se construit avec à : à + lesquels devient auxquels.
 lequel	with_a_fp	« {x} » is feminine plural, and « {y} » takes à: à + lesquelles makes auxquelles.	« {x} » est féminin pluriel, et « {y} » se construit avec à : à + lesquelles devient auxquelles.
 lequel	with_a_person	« {x} à » a person: à qui, or the form of auquel that agrees.	« {x} à » une personne : à qui, ou la forme d'auquel qui s'accorde.
-lequel	with_de_m	After « {y} », dont isn't used. « {x} » is masculine: de + lequel makes duquel.	Après « {y} », on n'emploie pas « dont ». « {x} » est masculin : de + lequel devient duquel.
-lequel	with_de_f	After « {y} », dont isn't used. « {x} » is feminine: de laquelle, in two words.	Après « {y} », on n'emploie pas « dont ». « {x} » est féminin : de laquelle, en deux mots.
-lequel	with_de_mp	After « {y} », dont isn't used. « {x} » is masculine plural: desquels.	Après « {y} », on n'emploie pas « dont ». « {x} » est masculin pluriel : desquels.
-lequel	with_de_fp	After « {y} », dont isn't used. « {x} » is feminine plural: desquelles.	Après « {y} », on n'emploie pas « dont ». « {x} » est féminin pluriel : desquelles.
+lequel	with_de_m	After « {y} », it's de and a form of lequel. « {x} » is masculine: de + lequel makes duquel.	Après « {y} », on emploie de et une forme de lequel. « {x} » est masculin : de + lequel devient duquel.
+lequel	with_de_f	After « {y} », it's de and a form of lequel. « {x} » is feminine: de laquelle, in two words.	Après « {y} », on emploie de et une forme de lequel. « {x} » est féminin : de laquelle, en deux mots.
+lequel	with_de_mp	After « {y} », it's de and a form of lequel. « {x} » is masculine plural: de + lesquels makes desquels.	Après « {y} », on emploie de et une forme de lequel. « {x} » est masculin pluriel : de + lesquels devient desquels.
+lequel	with_de_fp	After « {y} », it's de and a form of lequel. « {x} » is feminine plural: de + lesquelles makes desquelles.	Après « {y} », on emploie de et une forme de lequel. « {x} » est féminin pluriel : de + lesquelles devient desquelles.
 
 ce-qui	subject	« {x} » has no other subject: ce qui.	« {x} » n'a pas d'autre sujet : ce qui.
 ce-qui	subject_tout	« {x} » has no other subject: ce qui. After « tout », qui needs ce before it.	« {x} » n'a pas d'autre sujet : ce qui. Après « tout », il faut ce devant qui.
@@ -179,6 +179,7 @@ tout	very_f	It means “very” or “completely”. Before a feminine word that
 tout	very_h	It means “very” or “completely”. The h of « {x} » counts as a consonant, so it agrees: « toute {x} ».	Il veut dire « très » ou « entièrement ». Le h de « {x} » est aspiré, comme une consonne, donc il s'accorde : « toute {x} ».
 tout	very_fp	It means “very” or “completely”. Before a feminine plural that starts with a consonant sound, it agrees: « toutes {x} ».	Il veut dire « très » ou « entièrement ». Devant un féminin pluriel qui commence par un son de consonne, il s'accorde : « toutes {x} ».
 tout	set	A set phrase to learn whole: « {x} ».	Une expression à retenir en entier : « {x} ».
+tout	set_tous	A set phrase to learn whole: « {x} ». « En tous cas » is right too, but less usual.	Une expression à retenir en entier : « {x} ». « En tous cas » s'écrit aussi, mais c'est plus rare.
 
 dans-en	later	Dans counts from now: it happens at the end of « {x} ».	Dans compte à partir de maintenant : cela arrive au bout de « {x} ».
 dans-en	takes	En is how long something takes: « {x} » from start to finish.	En indique le temps nécessaire : « {x} » du début à la fin.
@@ -192,7 +193,7 @@ dans-en	month	Months, years, and seasons take en: « en {x} ». Only spring take
 dans-en	spring	Spring is the one season with au: au printemps, but en été, en automne, en hiver.	Le printemps est la seule saison avec au : au printemps, mais en été, en automne, en hiver.
 dans-en	decade	Dans goes before « les années »: « dans {x} ».	Dans précède « les années » : « dans {x} ».
 dans-en	ride	The way you travel, with no article: « en {x} ».	Le moyen de transport, sans article : « en {x} ».
-dans-en	on_foot	On your own feet: « {x} ». You're in a car or a train, so those take en.	Avec ses propres pieds : « {x} ». On est à l'intérieur d'une voiture ou d'un train, d'où en.
+dans-en	on_foot	On your own feet: « {x} ».	Avec ses propres pieds : « {x} ».
 dans-en	bike	You sit on a bike and not in it: à vélo. En vélo is common too.	On est sur un vélo, et non dedans : à vélo. En vélo est courant aussi.
 dans-en	inside	Inside a place or a thing that has its article or another small word: « {x} ».	À l'intérieur d'un lieu ou d'une chose, avec un article ou un autre petit mot : « {x} ».
 dans-en	bare	En goes straight before the noun, with no article: « en {x} ».	En précède directement le nom, sans article : « en {x} ».

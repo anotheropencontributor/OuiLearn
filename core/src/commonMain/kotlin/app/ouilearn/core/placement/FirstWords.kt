@@ -20,7 +20,7 @@ import app.ouilearn.core.deck.Level
  */
 object FirstWords {
     private val ids = mapOf(
-        Level.A1 to "bonjour",
+        Level.A1 to "lx-oui-adv",
         Level.A2 to "lx-partager-verb",
         Level.B1 to "lx-volontiers-adv",
         Level.B2 to "enjeu",

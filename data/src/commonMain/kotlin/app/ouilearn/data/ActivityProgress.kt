@@ -16,11 +16,13 @@ import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.progress.IdChanges
 import app.ouilearn.core.progress.ProgressMerge
 import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.RoutineInUse
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.routine.WeeksOff
 import app.ouilearn.core.smallwords.WordGroup
 import app.ouilearn.core.text.VerbTense
+import app.ouilearn.core.whichtense.TenseGroup
 import app.ouilearn.data.db.ActivityCountEntity
 import app.ouilearn.data.db.GoalDayEntity
 import app.ouilearn.data.db.OuiDatabase
@@ -42,6 +44,7 @@ data class ActivityTotals(
     val constructionsRight: Int = 0,
     val linkingRight: Int = 0,
     val smallWordsRight: Int = 0,
+    val whichTenseRight: Int = 0,
     /** When each of [readingsDone] was marked as read, apart from those read before the app kept the date. */
     val readingDates: Map<String, Long> = emptyMap(),
 ) {
@@ -57,14 +60,14 @@ data class ActivityTotals(
 
     /** Points earned from non-lesson, non-FSRS practice activities. */
     val practicePoints: Int
-        get() = readingsDone.size * 25 + (genderRight + smallWordsRight) * 2 + mistakeDrills * 20 + situationDrills * 20 + conjugationRight * 2 + phrasesRight * 2
+        get() = readingsDone.size * 25 + (genderRight + smallWordsRight + whichTenseRight) * 2 + mistakeDrills * 20 + situationDrills * 20 + conjugationRight * 2 + phrasesRight * 2
 
     /**
      * Stars earned from Reading and completed drill rounds (1 star per passage or drill round), and
      * one per 20 right answers in the endless drills.
      */
     val practiceStars: Int
-        get() = readingsDone.size + mistakeDrills + situationDrills + (genderRight / 20) + (smallWordsRight / 20) + (conjugationRight / 20) +
+        get() = readingsDone.size + mistakeDrills + situationDrills + (genderRight / 20) + (smallWordsRight / 20) + (whichTenseRight / 20) + (conjugationRight / 20) +
             PhraseKind.entries.sumOf { right(it) / 20 }
 }
 
@@ -149,6 +152,7 @@ class ActivityProgress(
                     constructionsRight = a.constructionsRight + b.constructionsRight,
                     linkingRight = a.linkingRight + b.linkingRight,
                     smallWordsRight = a.smallWordsRight + b.smallWordsRight,
+                    whichTenseRight = a.whichTenseRight + b.whichTenseRight,
                 ),
                 daily = if (later.daily.day >= daily.day) later.daily else daily,
                 routineDays = routineDays + later.routineDays,
@@ -248,8 +252,8 @@ class ActivityProgress(
     }
 
     /**
-     * Records which days before [today] were rest days, for those not looked at yet, by the [routine]
-     * in use. The first time that is every day since the first one done, by the rule the streak had
+     * Records which days before [today] were rest days, for those not looked at yet, by the routines
+     * [inUse]: a day on which none of them asked for anything. The first time that is every day since the first one done, by the rule the streak had
      * before these days were kept, so the update doesn't move it, and the last week, which the routine's
      * card shows. See [catchUpGoalDays], which also says why a check past yesterday goes back to it.
      *
@@ -257,16 +261,15 @@ class ActivityProgress(
      * day of it. Changing the routine to one that rests today makes no rest day at once, or trying it
      * and changing back would save a missed day. The next check sees which routine the day ended with.
      *
-     * The days of the [weeksOff] of its course are rest days too, whichever week is in use. Those on which
-     * the routine was done all the same keep counting.
+     * The days of the weeks off of its course are rest days for a routine too, whichever week is in use. Those
+     * on which the routine was done all the same keep counting.
      *
      * This can wait for a restore to end, and then finds the days of the backup. So nothing is recorded
      * unless the routine still [holds] for them, which is asked with the last restore ([State.restored]).
      */
     suspend fun catchUpRestDays(
         today: Long,
-        routine: Routine,
-        weeksOff: WeeksOff = WeeksOff(),
+        inUse: List<RoutineInUse>,
         holds: suspend (restored: Long) -> Boolean = { true },
     ) = writer.exclusive {
         val saved = read()
@@ -277,10 +280,10 @@ class ActivityProgress(
         // Before the first day done, the clock is wrong. Going by it would look at the whole history again.
         if ((saved.routineDays.minOrNull() ?: today) > today) return@exclusive
         fun next(s: State): State {
-            fun rests(day: Long) = !routine.isRoutineDay(Routine.isoDayOf(day)) || (day in weeksOff && day !in s.routineDays)
+            fun rests(day: Long) = inUse.all { !it.routine.isRoutineDay(Routine.isoDayOf(day)) || (day in it.weeksOff && day !in s.routineDays) }
             var rest = s.restDays + when {
                 // Those days counted before, and a done one kept as a rest day would drop out of the streak.
-                after == null && routine.items.isEmpty() -> emptyList()
+                after == null && inUse.all { it.routine.items.isEmpty() } -> emptyList()
                 // The card shows up to six days before today.
                 after == null -> (minOf(s.routineDays.minOrNull() ?: today, today - 6).coerceAtLeast(today - MOST_REST_DAYS) until today).filter(::rests)
                 after < today - 1 -> (maxOf(after + 1, today - MOST_REST_DAYS) until today).filter { it !in s.routineDays && rests(it) }
@@ -299,6 +302,9 @@ class ActivityProgress(
         save(next(saved))
         locked(this) { show(next(state)) }
     }
+
+    /** [catchUpRestDays] for one [routine]. */
+    suspend fun catchUpRestDays(today: Long, routine: Routine, weeksOff: WeeksOff = WeeksOff()) = catchUpRestDays(today, listOf(RoutineInUse(routine, weeksOff)))
 
     /** A lesson was finished, however it went. Whether it is passed is [recordPassed]. */
     fun recordLesson() = locked(this) { change { counted(it, RoutineKind.Lessons) } }
@@ -373,6 +379,13 @@ class ActivityProgress(
         }
     }
 
+    /** A right answer on the first try in Which tense?. */
+    fun recordWhichTenseRight(group: TenseGroup) = locked(this) {
+        change {
+            counted(it, RoutineKind.WhichTense, of = group.id).let { s -> s.copy(totals = s.totals.copy(whichTenseRight = s.totals.whichTenseRight + 1)) }
+        }
+    }
+
     fun recordConjugationRight(tense: VerbTense) = locked(this) {
         change {
             counted(it, RoutineKind.Conjugation, of = tense.name).let { s -> s.copy(totals = s.totals.copy(conjugationRight = s.totals.conjugationRight + 1)) }
@@ -415,6 +428,7 @@ class ActivityProgress(
             constructionsRight = it.constructionsRight,
             linkingRight = it.linkingRight,
             smallWordsRight = it.smallWordsRight,
+            whichTenseRight = it.whichTenseRight,
             // Left out until there is something to say, so a backup of an app that has never been
             // through its reviews is read like one from an earlier version.
             goalDays = now.goalDays.sorted().takeUnless { it.isEmpty() && now.goalChecked == Long.MIN_VALUE },
@@ -493,6 +507,7 @@ class ActivityProgress(
                     constructionsRight = backup.constructionsRight.coerceAtLeast(0),
                     linkingRight = backup.linkingRight.coerceAtLeast(0),
                     smallWordsRight = backup.smallWordsRight.coerceAtLeast(0),
+                    whichTenseRight = backup.whichTenseRight.coerceAtLeast(0),
                 ),
                 routineDays = backup.routineDays.toSet(),
             ),
@@ -574,6 +589,7 @@ class ActivityProgress(
         const val CONSTRUCTIONS = "constructions_right"
         const val LINKING = "linking_right"
         const val SMALL_WORDS = "small_words_right"
+        const val WHICH_TENSE = "which_tense_right"
         const val DAY = "day"
         const val DAY_PREFIX = "day_"
         const val READ_TODAY_DAY = "read_today_day"
@@ -591,7 +607,7 @@ class ActivityProgress(
 
         /** All of them, apart from those that begin with [DAY_PREFIX]. */
         internal val COUNTS = setOf(
-            GENDER, MISTAKES, SITUATIONS, CONJUGATION, EXPRESSIONS, CONSTRUCTIONS, LINKING, SMALL_WORDS, DAY, READ_TODAY_DAY,
+            GENDER, MISTAKES, SITUATIONS, CONJUGATION, EXPRESSIONS, CONSTRUCTIONS, LINKING, SMALL_WORDS, WHICH_TENSE, DAY, READ_TODAY_DAY,
             CELEBRATED, GOAL_CHECKED, REST_CHECKED, CARDS_SPLIT, ASKS_RAISED, SMALL_WORDS_KNOWN, PAIRS_SPLIT, RESTORED,
         )
 
@@ -631,6 +647,7 @@ class ActivityProgress(
             put(CONSTRUCTIONS, s.totals.constructionsRight.toLong())
             put(LINKING, s.totals.linkingRight.toLong())
             put(SMALL_WORDS, s.totals.smallWordsRight.toLong())
+            put(WHICH_TENSE, s.totals.whichTenseRight.toLong())
             if (s.daily.day != Long.MIN_VALUE) {
                 put(DAY, s.daily.day)
                 s.daily.counts.forEach { (step, n) -> if (n > 0) put(DAY_PREFIX + step.key, n.toLong()) }
@@ -659,6 +676,7 @@ class ActivityProgress(
                     constructionsRight = int(CONSTRUCTIONS),
                     linkingRight = int(LINKING),
                     smallWordsRight = int(SMALL_WORDS),
+                    whichTenseRight = int(WHICH_TENSE),
                 ),
                 daily = DailyActivity(
                     counts[DAY] ?: Long.MIN_VALUE,

@@ -352,6 +352,7 @@ jobs:
           | Device | What to install |
           | --- | --- |
           | Android phone or tablet | [OuiLearn-Android-$TAG.apk]($get/OuiLearn-Android-$TAG.apk), see further instructions in the install guide |
+          | Android, with updates | [Obtainium]($docs/INSTALL.md#with-obtainium), recommended and keeps the app up to date |
           | Windows 10 or 11 | [Microsoft Store](https://apps.microsoft.com/detail/9NLR0GPDM2P5), recommended and auto-updates |
           | Windows 10 or 11, without the Microsoft Store | [OuiLearn-Windows-$TAG.msi]($get/OuiLearn-Windows-$TAG.msi), see further instructions in the install guide |
           | Mac with Apple silicon | [OuiLearn-macOS-$TAG-arm64.dmg]($get/OuiLearn-macOS-$TAG-arm64.dmg), see further instructions in the install guide |
@@ -369,10 +370,11 @@ jobs:
 
           EOF
           # The stores keep the last finished version, so the notes of a pre-release start by saying what
-          # it is, and send nobody to the Microsoft Store for it.
+          # it is, and send nobody to the Microsoft Store or to Obtainium for it, which passes it over.
           case "$VERSION" in *-*)
             latest="https://github.com/$GITHUB_REPOSITORY/releases/latest"
             sed -i -e "1i This version is for testing. Read what's new in it, below the downloads, before you install it. The last finished version is the [latest release]($latest).\n" \
+              -e '/^| Android, with updates |/d' \
               -e '/^| Windows 10 or 11 | \[Microsoft Store\]/d' \
               -e 's/^| Windows 10 or 11, without the Microsoft Store |/| Windows 10 or 11 |/' \
               -e '/^The Microsoft Store copy /,+1d' notes.md

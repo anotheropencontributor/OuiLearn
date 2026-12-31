@@ -39,7 +39,6 @@ import app.ouilearn.ui.components.CentredColumn
 import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.EndChoices
 import app.ouilearn.ui.components.EndPage
-import app.ouilearn.ui.components.EndScore
 import app.ouilearn.ui.components.EndSound
 import app.ouilearn.ui.components.MissedSentences
 import app.ouilearn.ui.components.PageScaffold
@@ -47,6 +46,7 @@ import app.ouilearn.ui.components.QuietAfterwards
 import app.ouilearn.ui.components.RoundBar
 import app.ouilearn.ui.components.RoundOverview
 import app.ouilearn.ui.components.RoundPlace
+import app.ouilearn.ui.components.RoundScore
 import app.ouilearn.ui.components.RuleLink
 import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.appContainer
@@ -66,10 +66,7 @@ import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.grammar_practise_all
 import app.ouilearn.ui.res.mistake_rule
 import app.ouilearn.ui.res.phrase_another_round
-import app.ouilearn.ui.res.phrase_results_all_right
 import app.ouilearn.ui.res.report_title_question
-import app.ouilearn.ui.res.round_first_try
-import app.ouilearn.ui.res.round_question_of
 import kotlin.random.Random
 import org.jetbrains.compose.resources.stringResource
 
@@ -128,9 +125,7 @@ fun PointPracticeScreen(id: String, onBack: () -> Unit, onOpenMistake: (String) 
         CentredColumn(
             padding,
             Modifier.imePadding(),
-            overview = if (turns.done) null else { {
-                RoundOverview(stringResource(Res.string.round_question_of, turns.index + 1, turns.length), progress = turns.index.toFloat() / turns.length)
-            } },
+            overview = if (turns.done) null else { { RoundOverview(turns.index, turns.length) } },
             halves = true,
             pairs = turns.done,
         ) {
@@ -159,7 +154,7 @@ fun PointPracticeScreen(id: String, onBack: () -> Unit, onOpenMistake: (String) 
                 }
                 val again = { startNext { rounds.practise(turns.missed.map { questions[it].key }) } }
                 EndPage(foot = { EndChoices(again.takeIf { missed.isNotEmpty() }, onward, onBack) }) {
-                    EndScore(turns.right, turns.size, stringResource(if (missed.isEmpty()) Res.string.phrase_results_all_right else Res.string.round_first_try))
+                    RoundScore(turns.right, turns.size, allRight = missed.isEmpty())
                     if (!more) {
                         Text(
                             stringResource(Res.string.grammar_practise_all),

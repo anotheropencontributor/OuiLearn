@@ -1,0 +1,7 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Written for OuiLearn and licensed CC BY-SA 4.0, like the decks it goes into (docs/LICENSING.md).
+
+Ce matin, *il pleuvait*. *J’avais oublié* mon parapluie, et *le bus est passé* sans s’arrêter. *Je viens de rentrer*, et *j’ai froid* depuis une heure. *Je vais prendre* un bain, et quand *j’aurai fini*, *je t’appellerai*.
+= This morning, it was raining. I’d forgotten my umbrella, and the bus went by without stopping. I’ve just got home, and I’ve been cold for an hour. I’m going to have a bath, and when I’ve finished, I’ll call you.

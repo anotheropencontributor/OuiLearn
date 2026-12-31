@@ -1,5 +1,5 @@
 {
- "version": 29,
+ "version": 31,
  "words": [
   {
    "id": "lx-penser-verb",
@@ -12,8 +12,8 @@
    "level": "A1"
   },
   {
-   "id": "lx-maison-noun",
-   "term": "maison",
+   "id": "lx-heure-noun",
+   "term": "heure",
    "level": "A1"
   },
   {
@@ -22,13 +22,13 @@
    "level": "A1"
   },
   {
-   "id": "lx-semaine-noun",
-   "term": "semaine",
+   "id": "lx-montrer-verb",
+   "term": "montrer",
    "level": "A1"
   },
   {
-   "id": "lx-dormir-verb",
-   "term": "dormir",
+   "id": "lx-boire-verb",
+   "term": "boire",
    "level": "A1"
   },
   {
@@ -42,8 +42,8 @@
    "level": "A1"
   },
   {
-   "id": "lx-bras-noun",
-   "term": "bras",
+   "id": "lx-partout-adv",
+   "term": "partout",
    "level": "A1"
   },
   {
@@ -52,8 +52,8 @@
    "level": "A1"
   },
   {
-   "id": "lx-pres-adv",
-   "term": "près",
+   "id": "lx-ciel-noun",
+   "term": "ciel",
    "level": "A1"
   },
   {
@@ -77,8 +77,8 @@
    "level": "A1"
   },
   {
-   "id": "lx-gant-noun",
-   "term": "gant",
+   "id": "lx-hiver-noun",
+   "term": "hiver",
    "level": "A1"
   },
   {
@@ -97,8 +97,8 @@
    "level": "A1"
   },
   {
-   "id": "lx-boulangerie-noun",
-   "term": "boulangerie",
+   "id": "lx-poivre-noun",
+   "term": "poivre",
    "level": "A1"
   },
   {
@@ -122,8 +122,8 @@
    "level": "A2"
   },
   {
-   "id": "lx-lycee-noun",
-   "term": "lycée",
+   "id": "lx-durer-verb",
+   "term": "durer",
    "level": "A2"
   },
   {
@@ -132,18 +132,18 @@
    "level": "A2"
   },
   {
-   "id": "lx-toit-noun",
-   "term": "toit",
+   "id": "lx-batiment-noun",
+   "term": "bâtiment",
    "level": "A2"
   },
   {
-   "id": "lx-ramasser-verb",
-   "term": "ramasser",
+   "id": "lx-vente-noun",
+   "term": "vente",
    "level": "A2"
   },
   {
-   "id": "lx-amitie-noun",
-   "term": "amitié",
+   "id": "lx-rapprocher-verb",
+   "term": "rapprocher",
    "level": "A2"
   },
   {
@@ -162,23 +162,23 @@
    "level": "A2"
   },
   {
-   "id": "lx-drapeau-noun",
-   "term": "drapeau",
+   "id": "lx-fauteuil-noun",
+   "term": "fauteuil",
    "level": "A2"
   },
   {
-   "id": "lx-sejour-noun",
-   "term": "séjour",
+   "id": "lx-panier-noun",
+   "term": "panier",
    "level": "A2"
   },
   {
-   "id": "lx-orage-noun",
-   "term": "orage",
+   "id": "lx-pourboire-noun",
+   "term": "pourboire",
    "level": "A2"
   },
   {
-   "id": "lx-colis-noun",
-   "term": "colis",
+   "id": "lx-tonnerre-noun",
+   "term": "tonnerre",
    "level": "A2"
   },
   {
@@ -192,8 +192,8 @@
    "level": "A2"
   },
   {
-   "id": "lx-epinard-noun",
-   "term": "épinards",
+   "id": "lx-craie-noun",
+   "term": "craie",
    "level": "A2"
   },
   {
@@ -202,8 +202,8 @@
    "level": "A2"
   },
   {
-   "id": "lx-surveiller-verb",
-   "term": "surveiller",
+   "id": "lx-retirer-verb",
+   "term": "retirer",
    "level": "B1"
   },
   {
@@ -217,8 +217,8 @@
    "level": "B1"
   },
   {
-   "id": "lx-vaincre-verb",
-   "term": "vaincre",
+   "id": "lx-equipage-noun",
+   "term": "équipage",
    "level": "B1"
   },
   {
@@ -247,8 +247,8 @@
    "level": "B1"
   },
   {
-   "id": "lx-quelconque-adj",
-   "term": "quelconque",
+   "id": "lx-puits-noun",
+   "term": "puits",
    "level": "B1"
   },
   {
@@ -282,23 +282,23 @@
    "level": "B1"
   },
   {
-   "id": "lx-etui-noun",
-   "term": "étui",
+   "id": "lx-rechauffement-noun",
+   "term": "réchauffement",
    "level": "B1"
   },
   {
-   "id": "lx-gaucher-adj",
-   "term": "gaucher",
+   "id": "lx-nettoyeur-noun",
+   "term": "nettoyeur",
    "level": "B1"
   },
   {
-   "id": "lx-abonner-verb",
-   "term": "abonner",
+   "id": "lx-patinage-noun",
+   "term": "patinage",
    "level": "B1"
   },
   {
-   "id": "lx-minijupe-noun",
-   "term": "minijupe",
+   "id": "lx-verso-noun",
+   "term": "verso",
    "level": "B1"
   },
   {
@@ -327,8 +327,8 @@
    "level": "B2"
   },
   {
-   "id": "lx-angoisse-noun",
-   "term": "angoisse",
+   "id": "lx-roulant-adj",
+   "term": "roulant",
    "level": "B2"
   },
   {
@@ -342,13 +342,13 @@
    "level": "B2"
   },
   {
-   "id": "lx-fortement-adv",
-   "term": "fortement",
+   "id": "lx-haleine-noun",
+   "term": "haleine",
    "level": "B2"
   },
   {
-   "id": "lx-insigne-noun",
-   "term": "insigne",
+   "id": "lx-audacieux-adj",
+   "term": "audacieux",
    "level": "B2"
   },
   {
@@ -357,23 +357,23 @@
    "level": "B2"
   },
   {
-   "id": "lx-souler-verb",
-   "term": "soûler",
+   "id": "lx-poteau-noun",
+   "term": "poteau",
    "level": "B2"
   },
   {
-   "id": "lx-divertir-verb",
-   "term": "divertir",
+   "id": "lx-emouvoir-verb",
+   "term": "émouvoir",
    "level": "B2"
   },
   {
-   "id": "lx-chevaucher-verb",
-   "term": "chevaucher",
+   "id": "lx-souterrain-adj",
+   "term": "souterrain",
    "level": "B2"
   },
   {
-   "id": "lx-meneur-noun",
-   "term": "meneur",
+   "id": "lx-dechainer-verb",
+   "term": "déchaîner",
    "level": "B2"
   },
   {
@@ -382,13 +382,13 @@
    "level": "B2"
   },
   {
-   "id": "lx-tranquillite-noun",
-   "term": "tranquillité",
+   "id": "lx-retablissement-noun",
+   "term": "rétablissement",
    "level": "B2"
   },
   {
-   "id": "lx-contravention-noun",
-   "term": "contravention",
+   "id": "lx-bequille-noun",
+   "term": "béquille",
    "level": "B2"
   },
   {
@@ -417,8 +417,8 @@
    "level": "C1"
   },
   {
-   "id": "lx-dicton-noun",
-   "term": "dicton",
+   "id": "lx-saisie-noun",
+   "term": "saisie",
    "level": "C1"
   },
   {
@@ -442,8 +442,8 @@
    "level": "C1"
   },
   {
-   "id": "lx-crissement-noun",
-   "term": "crissement",
+   "id": "lx-instaurer-verb",
+   "term": "instaurer",
    "level": "C1"
   },
   {
@@ -462,8 +462,8 @@
    "level": "C1"
   },
   {
-   "id": "lx-paillasson-noun",
-   "term": "paillasson",
+   "id": "lx-parieur-noun",
+   "term": "parieur",
    "level": "C1"
   },
   {

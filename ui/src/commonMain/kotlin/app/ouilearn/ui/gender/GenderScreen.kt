@@ -77,8 +77,10 @@ import app.ouilearn.core.gender.GenderQuestion
 import app.ouilearn.core.gender.GenderTrainer
 import app.ouilearn.core.gender.NounGender
 import app.ouilearn.core.gender.Strength
+import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.GenderPractice
+import app.ouilearn.data.NotePage
 import app.ouilearn.data.Settings
 import app.ouilearn.data.Trainer
 import app.ouilearn.ui.components.AppSheet
@@ -101,7 +103,6 @@ import app.ouilearn.ui.components.SetupTitle
 import app.ouilearn.ui.components.SheetTitle
 import app.ouilearn.ui.components.SwitchOption
 import app.ouilearn.ui.components.Tag
-import app.ouilearn.ui.components.TitledMargins
 import app.ouilearn.ui.components.TrainerCard
 import app.ouilearn.ui.components.TrainerChoice
 import app.ouilearn.ui.components.TrainerChoices
@@ -112,9 +113,11 @@ import app.ouilearn.ui.components.TrainerPage
 import app.ouilearn.ui.components.WindowSize
 import app.ouilearn.ui.components.WrappingRow
 import app.ouilearn.ui.components.appContainer
+import app.ouilearn.ui.components.detailLine
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.headlineMargins
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readWhole
@@ -125,6 +128,7 @@ import app.ouilearn.ui.components.slidIn
 import app.ouilearn.ui.components.studyToday
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.mistakes.BackBar
+import app.ouilearn.ui.notes.PinButton
 import app.ouilearn.ui.platform.AppServices
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.gender_add_rule_to_fsrs
@@ -156,6 +160,7 @@ import app.ouilearn.ui.res.gender_mode_infinite_help
 import app.ouilearn.ui.res.gender_mode_round
 import app.ouilearn.ui.res.gender_mode_round_help
 import app.ouilearn.ui.res.gender_mode_title
+import app.ouilearn.ui.res.gender_round_questions
 import app.ouilearn.ui.res.gender_sheet_exceptions
 import app.ouilearn.ui.res.gender_sheet_words
 import app.ouilearn.ui.res.gender_some_exceptions
@@ -272,7 +277,7 @@ fun GenderScreen(
     val file = remember(bundled, advanced) { bundled?.withExceptions(advanced) }
     val inQueue by container.study.observeInQueue().collectAsStateWithLifecycle(emptySet())
     // Every noun by the ending it follows, ready before the sheet of an ending asks for its own.
-    val nouns by produceState(emptyMap<String, List<GenderQuestion>>(), settings?.region, file, advanced) {
+    val nouns by produceState<Map<String, List<GenderQuestion>>?>(null, settings?.region, file, advanced) {
         val s = settings ?: return@produceState
         if (file == null) return@produceState
         container.deckReady.first { it }
@@ -333,7 +338,12 @@ fun GenderScreen(
                 padding,
                 card = {
                     TrainerCard(
-                        practiceName(practice), listOf(practiceHelp(practice)),
+                        when (practice) {
+                            GenderPractice.Round -> detailLine(s.startLevel.name, stringResource(Res.string.gender_round_questions))
+                            GenderPractice.Infinite -> detailLine(s.startLevel.name, practiceName(practice))
+                            GenderPractice.Endings -> practiceName(practice)
+                        },
+                        if (practice == GenderPractice.Endings) listOf(practiceHelp(practice)) else emptyList(),
                         onStart = startChosen,
                         onChange = { changing = true },
                         result = s.trainerResults[Trainer.Gender],
@@ -346,14 +356,16 @@ fun GenderScreen(
                 },
                 worth = {
                     val today = studyToday()
-                    val ending = remember(file, levels, s.startLevel, today) {
-                        if (file == null || levels == null) null else GenderTrainer.endingOfTheDay(file, today, s.startLevel, levels)
+                    // The examples need the nouns from B1 only, so a beginner's panel doesn't wait for them.
+                    val examples = nouns ?: if (s.startLevel < Level.B1) emptyMap() else null
+                    val ending = remember(file, levels, s.startLevel, today, examples) {
+                        if (file == null || levels == null || examples == null) null else GenderTrainer.endingOfTheDay(file, today, s.startLevel, levels, examples)
                     }
                     if (ending != null) {
                         val rule = ending.rule
                         TrainerHeading(stringResource(Res.string.gender_ending_today), stringResource(Res.string.gender_ending_words)) { browsingEnding = rule.ending }
                         EndingPanel(ending, s)
-                    } else if (file == null || levels == null) {
+                    } else if (file == null || levels == null || examples == null) {
                         TrainerHeading(stringResource(Res.string.gender_ending_today), stringResource(Res.string.gender_ending_words), waiting = true)
                         NotePanelToCome(ENDING_HEIGHT)
                     }
@@ -370,7 +382,7 @@ fun GenderScreen(
         AppSheet(onDismissRequest = { browsingEnding = null }, title = "-${selectedRule.ending}", heading = { EndingHeading(selectedRule) }, size = WindowSize.Compact, margin = 16.dp) {
             EndingBrowseSheet(
                 rule = selectedRule,
-                words = nouns[selectedRule.ending].orEmpty(),
+                words = nouns?.get(selectedRule.ending).orEmpty(),
                 cards = nounCards,
                 inQueue = inQueue,
                 french = french,
@@ -431,29 +443,31 @@ private fun EndingPanel(ending: DayEnding, settings: Settings) {
     val examples = rule.examples.map { GenderTrainer.withArticle(it, rule.gender) }
     val exceptions = rule.exceptions.map { GenderTrainer.withArticle(it.term, it.gender) }
     val style = ExampleStyle.copy(fontFamily = LocalCardFont.current)
+    val gender = stringResource(
+        when {
+            rule.gender == NounGender.Masculine && rule.strength == Strength.Always -> Res.string.gender_ending_always_m
+            rule.gender == NounGender.Masculine -> Res.string.gender_ending_usually_m
+            rule.strength == Strength.Always -> Res.string.gender_ending_always_f
+            else -> Res.string.gender_ending_usually_f
+        },
+    )
+    val exceptionsLabel = stringResource(if (ending.all) Res.string.gender_sheet_exceptions else Res.string.gender_some_exceptions)
     NotePanel(
         french = {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.m), itemVerticalAlignment = Alignment.CenterVertically) {
                 Text(saidInFrench("-${rule.ending}"), style = MaterialTheme.typography.titleLarge.copy(fontFamily = LocalCardFont.current))
-                Text(
-                    stringResource(
-                        when {
-                            rule.gender == NounGender.Masculine && rule.strength == Strength.Always -> Res.string.gender_ending_always_m
-                            rule.gender == NounGender.Masculine -> Res.string.gender_ending_usually_m
-                            rule.strength == Strength.Always -> Res.string.gender_ending_always_f
-                            else -> Res.string.gender_ending_usually_f
-                        },
-                    ),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                Text(gender, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         },
         onListen = { container.speaker.speak((examples + exceptions).joinToString(". "), settings) },
+        pin = {
+            val kept = listOf(gender, examples.joinToString(", "), "", exceptionsLabel, exceptions.joinToString(", "))
+            PinButton("-${rule.ending}", kept.joinToString("\n"), NotePage(NoteLinkKind.Ending, rule.ending))
+        },
     ) {
         FrenchText(examples.joinToString(", "), style, answered = true)
         Text(
-            stringResource(if (ending.all) Res.string.gender_sheet_exceptions else Res.string.gender_some_exceptions),
+            exceptionsLabel,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = Spacing.s),
         )
@@ -551,7 +565,7 @@ private fun RuleRow(rule: EndingRule, modifier: Modifier, onClick: () -> Unit) {
     val browse = stringResource(Res.string.gender_browse_ending)
     Panel(onClick = onClick, modifier = modifier.semantics { onClick(label = browse, action = null) }) {
         Row(
-            Modifier.fillMaxHeight().padding(TitledMargins),
+            Modifier.fillMaxHeight().padding(headlineMargins()),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             // From the top in a card that the one beside it makes taller, with the arrows level.

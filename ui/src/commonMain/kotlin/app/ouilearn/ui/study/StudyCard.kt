@@ -329,7 +329,10 @@ internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, 
     // The two sides move between the layouts as they are, with the word shown on a listening card or a note half written.
     val openEntry by rememberUpdatedState(onOpenEntry)
     val openGrammar by rememberUpdatedState(onOpenGrammar)
-    val front = remember(vm) { movableContentOf<StudyUiState, Boolean> { shown, larger -> CardFront(shown, vm, inView, larger) } }
+    val density = LocalDensity.current
+    val low by remember(density) { derivedStateOf { scroll.viewportSize > 0 && with(density) { scroll.viewportSize.toDp() } < LOW_CARD } }
+    val cramped by rememberUpdatedState(low)
+    val front = remember(vm) { movableContentOf<StudyUiState, Boolean> { shown, larger -> CardFront(shown, vm, inView, larger, cramped) } }
     // Read while the question is up, so that the words stand as they stay once the card is turned.
     val named by rememberUpdatedState(state.entry?.let { wordsNamed(it) })
     val back = remember(vm, state.cardToken) { movableContentOf<StudyUiState> { shown -> CardBack(shown, named, vm, { openEntry(it) }, { openGrammar(it) }) } }
@@ -352,7 +355,6 @@ internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, 
                 CardLead(state, scroll, least = if (afloat && underSwitch) 0.dp else if (state.easier) 8.dp else 24.dp)
                 front(state, false)
                 // Over the keyboard of a phone on its side, less room between them keeps the word in sight with the field.
-                val low by with(LocalDensity.current) { remember(this) { derivedStateOf { scroll.viewportSize > 0 && scroll.viewportSize.toDp() < LOW_CARD } } }
                 Spacer(Modifier.height(if (state.asksTyping && low) 4.dp else 24.dp))
 
                 if (typed != null) TypedAnswer(typed, state, vm, inView)
@@ -412,7 +414,7 @@ internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, 
 
 /** The word or the meanings a card asks with, under what marks it as easier or only practised. */
 @Composable
-private fun CardFront(state: StudyUiState, vm: StudyViewModel, inView: AnswerInView, larger: Boolean) {
+private fun CardFront(state: StudyUiState, vm: StudyViewModel, inView: AnswerInView, larger: Boolean, low: Boolean) {
     val entry = state.entry ?: return
     val card = state.card ?: return
     val settings = state.settings
@@ -420,8 +422,9 @@ private fun CardFront(state: StudyUiState, vm: StudyViewModel, inView: AnswerInV
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         if (state.easier) {
             EasierWordLabel(onKnown = { vm.flag(Flag.Mastered) }, onStop = { vm.setMixEasier(false) })
-            // A chip's touch area is 8 dp taller than the chip.
-            Spacer(Modifier.height(gap - 8.dp))
+            // Their touch area takes the first 4 dp. They are about the card and not the word, so they stand further
+            // from it than its tags do, except where the keyboard leaves the page next to no height.
+            Spacer(Modifier.height(if (low) gap - 8.dp else gap * 2 - 4.dp))
         }
         if (state.practice) {
             // Said on every card, so a learner who forgot turning the setting off isn't surprised.
@@ -841,8 +844,12 @@ internal fun RatingBar(state: StudyUiState, onRate: (Rating) -> Unit) {
         val width = maxWidth
         fun room(inARow: Int): Dp =
             (width - RATING_GAP * (inARow - 1)) / inARow - padding.calculateStartPadding(direction) - padding.calculateEndPadding(direction) - 1.dp
-        val inARow = if (labelsFit(labels, room(labels.size), style)) labels.size else 2
+        val small = MaterialTheme.typography.labelSmall
+        val intervals = if (state.settings.showIntervals) state.intervals.mapValues { formatInterval(it.value) } else emptyMap()
+        val shown = intervals.values.toList()
+        val inARow = if (labelsFit(labels, room(labels.size), style) && labelsFit(shown, room(labels.size), small)) labels.size else 2
         val labelSize = sharedLabelSize(labels, room(inARow), style)
+        val intervalSize = sharedLabelSize(shown, room(inARow), small)
         Column(verticalArrangement = Arrangement.spacedBy(RATING_GAP)) {
             Rating.entries.chunked(inARow).forEach { row ->
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(RATING_GAP)) {
@@ -873,15 +880,7 @@ internal fun RatingBar(state: StudyUiState, onRate: (Rating) -> Unit) {
                                 },
                             ) {
                                 Text(labels[rating.ordinal], fontSize = labelSize, maxLines = 1)
-                                if (state.settings.showIntervals) {
-                                    state.intervals[rating]?.let {
-                                        Text(
-                                            formatInterval(it),
-                                            style = MaterialTheme.typography.labelSmall,
-                                            color = Color.Unspecified,
-                                        )
-                                    }
-                                }
+                                intervals[rating]?.let { Text(it, style = small, fontSize = intervalSize, maxLines = 1, color = Color.Unspecified) }
                             }
                         }
                     }

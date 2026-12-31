@@ -48,6 +48,7 @@ import app.ouilearn.core.reading.ReadingLibrary
 import app.ouilearn.core.reading.ReadingText
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.smallwords.WordChoice
+import app.ouilearn.core.search.SearchPlace
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.core.today.TodayTile
 import app.ouilearn.data.ActivityTotals
@@ -77,6 +78,7 @@ import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.browse_home_search
+import app.ouilearn.ui.res.compare_tenses_line
 import app.ouilearn.ui.res.gender_mode_round
 import app.ouilearn.ui.res.gender_title
 import app.ouilearn.ui.res.grammar_title
@@ -97,6 +99,7 @@ import app.ouilearn.ui.res.practice_next
 import app.ouilearn.ui.res.practice_phrases
 import app.ouilearn.ui.res.practice_situations_examples
 import app.ouilearn.ui.res.practice_small_words_examples
+import app.ouilearn.ui.res.practice_which_tense_examples
 import app.ouilearn.ui.res.trainer_start
 import app.ouilearn.ui.routine.activity
 import app.ouilearn.ui.routine.amountText
@@ -106,6 +109,7 @@ import app.ouilearn.ui.theme.Spacing
 import app.ouilearn.ui.today.Drill
 import app.ouilearn.ui.today.Step
 import app.ouilearn.ui.today.dayPlan
+import app.ouilearn.ui.today.leftWithNewWeek
 import app.ouilearn.ui.today.place
 import app.ouilearn.ui.today.practiceStep
 import app.ouilearn.ui.today.routineState
@@ -122,14 +126,15 @@ import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * What Learn suggests to practise: today's first exercise [ofRoutine] that is still to do, or else the practice of
- * [suggested], a finished lesson, if there is one. [totals] is what the learner has practised so far.
+ * What Learn suggests to practise: today's first exercise [ofRoutine] that is still to do (of its new week while that
+ * waits to be used), or else the practice of [suggested], a finished lesson, if there is one. [totals] is what the
+ * learner has practised so far.
  */
 data class PracticeUi(val ofRoutine: Step?, val suggested: Lesson?, val totals: ActivityTotals)
 
 class PracticeViewModel(data: DataServices) : ViewModel() {
-    val state: StateFlow<PracticeUi?> = combine(data.lessonProgress.records, data.lessonProgress.marks, data.activityProgress.totals, data.routine.today) { records, marks, totals, today ->
-        val left = today?.let { dayPlan(it, routineState(it)).left }.orEmpty()
+    val state: StateFlow<PracticeUi?> = combine(data.lessonProgress.records, data.lessonProgress.marks, data.activityProgress.totals, data.routine.today, data.leftWithNewWeek()) { records, marks, totals, today, withNewWeek ->
+        val left = dayPlan(today, today?.let(::routineState), withNewWeek).left
         PracticeUi(left.firstNotNullOfOrNull(::practiceStep), NextStep.practice(data.content.lessons().lessons, data.lessonProgress.finished(records, marks)), totals)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
@@ -148,7 +153,7 @@ class PracticeViewModel(data: DataServices) : ViewModel() {
 }
 
 /** Everything to practise with but listening, named and drawn as on Today. */
-private val GRAMMAR = listOf(TodayTile.Gender, TodayTile.SmallWords, TodayTile.Conjugation, TodayTile.Mistakes)
+private val GRAMMAR = listOf(TodayTile.Gender, TodayTile.SmallWords, TodayTile.Conjugation, TodayTile.WhichTense, TodayTile.Mistakes)
 private val PHRASES = listOf(TodayTile.Expressions, TodayTile.Constructions, TodayTile.LinkingWords, TodayTile.SituationDrill)
 
 /** What to practise next, and everything to practise with as tiles, which stand in groups on a wide page. */
@@ -177,20 +182,24 @@ fun PracticeList(onSearch: () -> Unit, onOpen: (Any) -> Unit, onOpenLink: (AppLi
                 SearchDoor(stringResource(Res.string.browse_home_search), onSearch)
                 NextPractice(shown.ofRoutine, shown.suggested, onOpen, onOpenLink)
                 @Composable
-                fun Group(title: StringResource, tiles: List<Tile>, room: Dp, alike: List<Tile> = tiles) {
+                fun Group(title: StringResource, tiles: List<Tile>, room: Dp = Dp.Unspecified, alike: List<Tile> = tiles, row: Dp = Dp.Unspecified) {
                     GroupHeading(stringResource(title), Modifier.padding(top = Spacing.s))
-                    SquareTiles(tiles, room, alike)
+                    SquareTiles(tiles, room, alike, row)
                 }
                 val grammar = GRAMMAR.map { it.toPractise(shown.totals, onOpen) }
                 val phrases = PHRASES.map { it.toPractise(shown.totals, onOpen) }
                 val listening = TodayTile.Listening.toPractise(shown.totals, onOpen)
                 if (wide) {
-                    val room = (height - ABOVE_THE_GROUPS) / 3
+                    // One group has more rows than the others, and the tiles of all of them are as tall.
+                    val row = (height - ABOVE_THE_GROUPS) / (if (this@BoxWithConstraints.maxWidth >= FOUR_ACROSS) 4 else 6)
                     val hear = listOf(listening) + texts.map { it.toHear(onOpen) }
-                    val all = grammar + phrases + hear
-                    Group(Res.string.grammar_title, grammar, room, all)
-                    Group(Res.string.practice_phrases, phrases, room, all)
-                    Group(Res.string.practice_listening, hear, room, all)
+                    // With the page that compares the tenses, every row of this group is full too.
+                    val compare = SearchPlace.CompareTenses.look
+                    val rules = grammar + Tile(compare.icon, stringResource(compare.title), stringResource(Res.string.compare_tenses_line)) { onOpen(compare.opens) }
+                    val all = rules + phrases + hear
+                    Group(Res.string.grammar_title, rules, alike = all, row = row)
+                    Group(Res.string.practice_phrases, phrases, alike = all, row = row)
+                    Group(Res.string.practice_listening, hear, alike = all, row = row)
                 } else {
                     Group(Res.string.practice_all, grammar + phrases + listening, height - ABOVE_THE_TILES)
                 }
@@ -210,6 +219,7 @@ private fun TodayTile.toPractise(totals: ActivityTotals, onOpen: (Any) -> Unit):
     val right = when (this) {
         TodayTile.Gender -> totals.genderRight
         TodayTile.SmallWords -> totals.smallWordsRight
+        TodayTile.WhichTense -> totals.whichTenseRight
         TodayTile.Conjugation -> totals.conjugationRight
         TodayTile.Expressions -> totals.expressionsRight
         TodayTile.Constructions -> totals.constructionsRight
@@ -229,6 +239,7 @@ private fun TodayTile.toPractise(totals: ActivityTotals, onOpen: (Any) -> Unit):
     val examples = when (this) {
         TodayTile.Gender -> Res.string.practice_gender_examples
         TodayTile.SmallWords -> Res.string.practice_small_words_examples
+        TodayTile.WhichTense -> Res.string.practice_which_tense_examples
         TodayTile.Conjugation -> Res.string.practice_conjugation_examples
         TodayTile.Mistakes -> Res.string.practice_mistakes_examples
         TodayTile.Expressions -> Res.string.practice_expressions_examples
@@ -244,7 +255,7 @@ private fun TodayTile.toPractise(totals: ActivityTotals, onOpen: (Any) -> Unit):
 @Composable
 private fun plannedText(step: Step): Pair<String, String> {
     val kind = if (step is Step.ToDrill) step.drill.kind else (step as Step.ToActivity).step.kind
-    val link = (step as? Step.ToDrill)?.drill?.let { practiceLinks(Practice(tenses = it.tenses.map(VerbTense::name), smallWords = it.words.map(WordChoice::toString))).firstOrNull() }
+    val link = (step as? Step.ToDrill)?.drill?.let { practiceLinks(Practice(tenses = it.tenses.map(VerbTense::name), smallWords = it.words.map(WordChoice::toString), whichTense = it.groups.map { group -> group.id })).firstOrNull() }
     val left = if (step is Step.ToDrill) step.left else (step as Step.ToActivity).left
     return (link?.label ?: stringResource(kind.activity.title)) to
         listOfNotNull(stringResource(Res.string.practice_from_routine), left?.let { amountText(kind, it) }).joinToString(" · ")
@@ -253,8 +264,11 @@ private fun plannedText(step: Step): Pair<String, String> {
 /** About how high the search, the next practice, and the heading are, with the gaps under them. */
 private val ABOVE_THE_TILES = 310.dp
 
-/** The same on a wide page, where there are three headings. */
-private val ABOVE_THE_GROUPS = 400.dp
+/** About how wide the page is once four tiles stand side by side. */
+private val FOUR_ACROSS = 940.dp
+
+/** The height that isn't for tiles on a wide page, where there are three headings. */
+private val ABOVE_THE_GROUPS = 360.dp
 
 /**
  * The exercise that the routine asks for next today ([planned]), or else practice for the [lesson] finished last.

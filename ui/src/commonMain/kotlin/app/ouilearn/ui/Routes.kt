@@ -59,6 +59,10 @@ import kotlinx.serialization.Serializable
 @Serializable object GenderRoute
 @Serializable object SmallWordsRoute
 
+/** The first page of Which tense?. [group] (a [app.ouilearn.core.whichtense.TenseGroup] ID) opens with how to choose there. */
+@Serializable data class WhichTenseRoute(val group: String? = null)
+@Serializable object CompareTensesRoute
+
 /** [tenses] (from Practice.tenseKey) starts one round with those tenses, leaving the learner's own choice alone. [verb] asks only about that infinitive. */
 @Serializable data class ConjugationRoute(val tenses: String? = null, val verb: String? = null)
 
@@ -69,12 +73,17 @@ import kotlinx.serialization.Serializable
 
 /** A round of Small words, or one that goes on. [words] are [WordChoice][app.ouilearn.core.smallwords.WordChoice]s, or null for the groups the learner has ticked. */
 @Serializable data class SmallWordsDrillRoute(val words: String? = null, val endless: Boolean = false)
+
+/** A round of Which tense?, or one that goes on. [groups] are the IDs of [TenseGroup][app.ouilearn.core.whichtense.TenseGroup]s, or null for those the learner has ticked. */
+@Serializable data class WhichTenseDrillRoute(val groups: String? = null, val endless: Boolean = false)
 @Serializable object AboutRoute
-@Serializable object RoutineRoute
+
+/** The routine in use with the number [beside][app.ouilearn.core.routine.Routine.beside], or the first one without a number. The pages of its steps say it the same way. */
+@Serializable data class RoutineRoute(val beside: Int? = null)
 
 /** The step of the routine with this [key][app.ouilearn.core.routine.RoutineStep.key], or of a [week] of the routine in weeks with the ID [course]. */
-@Serializable data class RoutineStepRoute(val step: String, val course: String? = null, val week: Int? = null)
-@Serializable data class RoutineAddRoute(val course: String? = null, val week: Int? = null)
+@Serializable data class RoutineStepRoute(val step: String, val course: String? = null, val week: Int? = null, val beside: Int? = null)
+@Serializable data class RoutineAddRoute(val course: String? = null, val week: Int? = null, val beside: Int? = null)
 
 /** The routine in weeks with this [id]. */
 @Serializable data class CourseRoute(val id: String)
@@ -85,9 +94,12 @@ import kotlinx.serialization.Serializable
 /** The message that shares it, or one [week] of it. */
 @Serializable data class ShareCourseRoute(val id: String, val week: Int? = null)
 
+/** The picture of what the learner has done in the routine in weeks with this [id], or first in one [week] of it. */
+@Serializable data class CourseProgressRoute(val id: String, val week: Int? = null)
+
 /** [part] is the name of a `RoutinePart`: the goals or the reminder. */
 @Serializable data class RoutinePartRoute(val part: String)
-@Serializable object RoutineShareRoute
+@Serializable data class RoutineShareRoute(val beside: Int? = null)
 
 /**
  * A routine someone sent, from its [code], or first the page to paste the message in. [listed] is one opened from

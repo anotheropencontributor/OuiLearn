@@ -13,7 +13,6 @@ package app.ouilearn.ui.routine
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
@@ -49,7 +48,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardCapitalization
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModel
@@ -67,7 +65,9 @@ import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.routine.SharedRoutine
 import app.ouilearn.core.text.withLineEnds
 import app.ouilearn.data.FormKind
-import app.ouilearn.data.hasRoomToUse
+import app.ouilearn.data.freeNumber
+import app.ouilearn.data.goesBeside
+import app.ouilearn.data.ownRoutine
 import app.ouilearn.ui.DraftBar
 import app.ouilearn.ui.FormKeeper
 import app.ouilearn.ui.HeldKeeper
@@ -96,6 +96,7 @@ import app.ouilearn.ui.components.fillPage
 import app.ouilearn.ui.components.fillsPage
 import app.ouilearn.ui.components.focusedWithKeyboard
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.pageFoot
 import app.ouilearn.ui.components.pageFootRoom
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.tabLeavesField
@@ -135,8 +136,6 @@ import app.ouilearn.ui.res.routine_screen_title
 import app.ouilearn.ui.res.routine_share_unnamed
 import app.ouilearn.ui.res.routine_texts_come
 import app.ouilearn.ui.res.routine_texts_missing
-import app.ouilearn.ui.res.routine_use
-import app.ouilearn.ui.res.routines_full
 import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
@@ -244,15 +243,16 @@ class RoutineMessage(message: String?) : ViewModel() {
  * A routine someone sent. With a [code], which came as a shared text, it is shown at once, and [received]
  * says that its whole message was handed over too, and [listed] that it is one of those on the page of
  * routines. Without one the learner pastes the message first.
- * [onDone] leaves once the routine is used or its steps are added, [onOpen] opens a week of one in weeks
- * that was kept, and [onText] opens a message that holds a text for Reading and no routine.
+ * [onDone] leaves once the routine is used or its steps are added, with the number of the routine in use
+ * that has them, [onOpen] opens a week of one in weeks that was kept, and [onText] opens a message that
+ * holds a text for Reading and no routine.
  */
 @Composable
 fun RoutineGetScreen(
     code: String?,
     onBack: () -> Unit,
-    onDone: () -> Unit,
-    onSaved: () -> Unit = onDone,
+    onDone: (beside: Int?) -> Unit,
+    onSaved: () -> Unit = { onDone(null) },
     received: Boolean = false,
     listed: Boolean = false,
     onOpen: (id: String, week: Int) -> Unit = { _, _ -> },
@@ -273,9 +273,9 @@ fun RoutineGetScreen(
         leave()
         onBack()
     }
-    val done = {
+    val done = { beside: Int? ->
         keeper.done()
-        onDone()
+        onDone(beside)
     }
     val saved = {
         keeper.done()
@@ -391,7 +391,7 @@ private fun PasteScreen(text: String, onText: (String) -> Unit, problem: StringR
 }
 
 @Composable
-private fun Preview(shared: SharedRoutine.Read, texts: Map<RoutineStep, OwnText>, missing: Int, sent: Boolean, vm: RoutineViewModel, onClose: () -> Unit, onDone: () -> Unit, onSaved: () -> Unit) {
+private fun Preview(shared: SharedRoutine.Read, texts: Map<RoutineStep, OwnText>, missing: Int, sent: Boolean, vm: RoutineViewModel, onClose: () -> Unit, onDone: (Int?) -> Unit, onSaved: () -> Unit) {
     val settings by vm.settings.collectAsStateWithLifecycle()
     val done by vm.done.collectAsStateWithLifecycle()
     val today by vm.today.collectAsStateWithLifecycle()
@@ -402,7 +402,7 @@ private fun Preview(shared: SharedRoutine.Read, texts: Map<RoutineStep, OwnText>
     var both by rememberSaveable { mutableStateOf(false) }
     var chosen by rememberSaveable { mutableStateOf<List<String>?>(null) }
     // A saved routine is shown on this page too, and isn't new.
-    val own = settings?.let { s -> (s.savedRoutines + s.routine).any { it.samePlanAs(shared.routine) } }
+    val own = settings?.let { s -> (s.savedRoutines + s.routinesInUse).any { it.samePlanAs(shared.routine) } }
     val heading = own?.let { stringResource(if (it) Res.string.routine_screen_title else Res.string.routine_new) }.orEmpty()
     PageScaffold(topBar = {
         LocalPageWindow.current?.let { window -> return@PageScaffold PageWindowBar(window, heading, onClose) }
@@ -425,30 +425,31 @@ private fun Preview(shared: SharedRoutine.Read, texts: Map<RoutineStep, OwnText>
         val plan = shared.routine.copy(items = shared.routine.items.filter { !it.kind.needsOf || it.step in named }).sanitized()
         val leftOut = shared.unknown + shared.routine.items.size - plan.items.size - missing
         val coming = plan.items.count { it.step in texts }
-        val mine = s.routine
+        val mine = s.ownRoutine
+        val used = s.routinesInUse.firstOrNull { it.samePlanAs(plan) }
         val new = plan.items.count { item -> mine.items.none { it.step == item.step } }
         val room = Routine.MAX_ITEMS - mine.items.size
-        val same = mine.enabled && mine.samePlanAs(plan)
+        val same = s.routine.enabled && used != null
         val saved = s.savedRoutines.firstOrNull { it.samePlanAs(plan) }
-        val left = saved ?: mine.takeIf { it.samePlanAs(plan) }
+        val left = saved ?: used
         val again = chosen ?: left?.items.orEmpty().filter { it.again }.map { it.step.key }
         val repeats = again.mapNotNullTo(HashSet()) { RoutineStep.ofKey(it) }
         // One sent again under the same name is a newer version, as the weeks of a routine are.
-        val newer = sent && !same && saved == null && mine.enabled && mine.course == null && mine.items.isNotEmpty() && isSameName(mine.name, plan.name)
+        val older = s.routinesInUse.indexOfFirst { it.course == null && it.items.isNotEmpty() && isSameName(it.name, plan.name) }
+        val newer = sent && !same && saved == null && s.routine.enabled && older >= 0
         val replaces = newer && !both
-        val full = !s.hasRoomToUse(plan, replaces || courses.orEmpty().hold(mine))
         val scroll = rememberScrollState()
         Column(Modifier.padding(padding).fillPage()) {
             ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.weight(1f, fill = fillsPage).fillMaxWidth()) {
                 Column(Modifier.fillPage().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl)) {
                     Text(plan.name ?: stringResource(Res.string.routine_share_unnamed), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.semantics { heading() })
-                    if (newer) SameName(Res.string.routine_have, both, Modifier.padding(top = Spacing.m)) { both = !both }
+                    if (newer) SameName(stringResource(Res.string.routine_have), both, Modifier.padding(top = Spacing.m)) { both = !both }
                     Column(Modifier.bleed(PLACE_INSET).padding(top = Spacing.m)) {
                         plan.items.forEachIndexed { i, item ->
                             if (i > 0) PlaceDivider()
                             val title = stepName(item.step, named.mapValues { it.value.title }).title
                             // As it is now, or will be once the routine is used: a day that has passed means at once.
-                            val then = mine.items.firstOrNull { same && it.step == item.step } ?: item.resumedOn(day, left?.items?.firstOrNull { it.step == item.step })
+                            val then = used?.items?.firstOrNull { same && it.step == item.step } ?: item.resumedOn(day, left?.items?.firstOrNull { it.step == item.step })
                             StepLine(
                                 item.kind.stepIcon,
                                 title,
@@ -478,43 +479,44 @@ private fun Preview(shared: SharedRoutine.Read, texts: Map<RoutineStep, OwnText>
                         if (same) {
                             Text(stringResource(Res.string.routine_same), style = MaterialTheme.typography.bodyLarge)
                         } else {
-                            if (!mine.enabled) Quiet(stringResource(Res.string.routine_get_off))
+                            if (!s.routine.enabled) Quiet(stringResource(Res.string.routine_get_off))
                             Panel(Modifier.fillMaxWidth()) { Text(stringResource(Res.string.routine_get_note), Modifier.padding(Spacing.l), style = MaterialTheme.typography.bodyMedium) }
                         }
+                    }
+                    if (!same && !replaces && plan.items.isNotEmpty()) {
+                        if (s.goesBeside(plan)) ScrolledFullestDay(s, plan, finished) else ScrolledNote(stringResource(Res.string.routine_kept))
                     }
                 }
             }
             if (!same && plan.items.isNotEmpty()) {
-                Column(Modifier.padding(start = Spacing.l, end = Spacing.l, top = Spacing.m, bottom = pageFootRoom), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                Column(Modifier.pageFoot().padding(start = Spacing.l, end = Spacing.l, top = Spacing.m, bottom = pageFootRoom), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
                     val adds = new > 0 && room > 0
-                    val saves = saved == null && s.savedRoutines.size < Routine.MAX_SAVED
-                    Button(
-                        onClick = {
-                            vm.use(plan, repeats, notes, texts, replaces)
-                            onDone()
-                        },
-                        enabled = !full,
-                        shapes = pressShapes(),
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                    ) { Text(stringResource(Res.string.routine_use), textAlign = TextAlign.Center) }
-                    if (adds || saves) {
-                        SideBySideOrStacked {
-                            if (adds) {
-                                PaleButton(stringResource(Res.string.routine_add_to_mine)) {
-                                    vm.addAll(plan, repeats, notes, texts)
-                                    onDone()
+                    val saves = saved == null && s.savedRoutines.size + s.besideRoutines.size < Routine.MAX_SAVED
+                    UseButtons(
+                        s, plan, courses.orEmpty(), finished, stringResource(Res.string.routine_kept).takeIf { !replaces }, replaces = replaces,
+                        more = listOfNotNull<@Composable () -> Unit>(
+                            if (!adds) null else {
+                                {
+                                    PaleButton(stringResource(Res.string.routine_add_to_mine)) {
+                                        vm.addAll(plan, repeats, notes, texts)
+                                        onDone(mine.beside)
+                                    }
                                 }
-                            }
-                            if (saves) {
-                                PaleButton(stringResource(Res.string.routine_save_later)) {
-                                    vm.save(plan, notes, texts)
-                                    onSaved()
+                            },
+                            if (!saves) null else {
+                                {
+                                    PaleButton(stringResource(Res.string.routine_save_later)) {
+                                        vm.save(plan, notes, texts)
+                                        onSaved()
+                                    }
                                 }
-                            }
-                        }
+                            },
+                        ),
+                    ) { beside ->
+                        vm.use(plan, repeats, notes, texts, replaces, at = if (replaces) older else 0, beside = beside)
+                        onDone(if (beside) s.freeNumber else if (replaces) s.routinesInUse[older].beside else null)
                     }
                     if (new > room) Quiet(if (room > 0) pluralStringResource(Res.plurals.routine_room, room, room) else stringResource(Res.string.routine_full, Routine.MAX_ITEMS))
-                    if (full || !replaces) Quiet(if (full) stringResource(Res.string.routines_full, Routine.MAX_SAVED) else stringResource(Res.string.routine_kept), align = TextAlign.Center)
                 }
             }
         }
@@ -523,10 +525,10 @@ private fun Preview(shared: SharedRoutine.Read, texts: Map<RoutineStep, OwnText>
 
 /** That the learner already has a routine of this name, which the one that came replaces, and **Keep both**. */
 @Composable
-internal fun SameName(note: StringResource, both: Boolean, modifier: Modifier = Modifier, onBoth: () -> Unit) {
+internal fun SameName(note: String, both: Boolean, modifier: Modifier = Modifier, onBoth: () -> Unit) {
     Panel(modifier.fillMaxWidth()) {
         Column(Modifier.padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-            Text(stringResource(note), style = MaterialTheme.typography.bodyMedium)
+            Text(note, style = MaterialTheme.typography.bodyMedium)
             ChoiceChip(selected = both, onClick = onBoth, label = { Text(stringResource(Res.string.own_keep_both)) }, tick = true)
         }
     }

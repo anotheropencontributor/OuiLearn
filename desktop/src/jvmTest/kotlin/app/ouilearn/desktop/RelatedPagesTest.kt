@@ -17,6 +17,8 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToIndexAction
@@ -44,6 +46,7 @@ import app.ouilearn.ui.Navigator
 import app.ouilearn.ui.PractiseRoute
 import app.ouilearn.ui.ReadingRoute
 import app.ouilearn.ui.RouteScreen
+import app.ouilearn.ui.SearchRoute
 import app.ouilearn.ui.SituationRoute
 import app.ouilearn.ui.StudyRoute
 import app.ouilearn.ui.TabState
@@ -76,7 +79,7 @@ class RelatedPagesTest : RoundTests() {
         override fun close() = true
         override fun replace(route: Any) { routes += route }
         override fun showTab(index: Int) = Unit
-        override fun openSettings(folder: String) = Unit
+        override fun openSettings(folder: String) { routes += folder }
         override fun finishSetup() = Unit
         override fun restart() = Unit
     }
@@ -303,11 +306,49 @@ class RelatedPagesTest : RoundTests() {
         waitFor("Thanking, and replying to thanks")
         press("Show expressions")
         waitForIdle()
-        // It is under a list that can be longer than the window.
-        onAllNodesWithText("Next situation").onFirst().performScrollTo()
-        press("Next situation")
+        press("Next")
         waitForIdle()
         assertFalse(shows("Thanking, and replying to thanks"), texts().toString())
+    }
+
+    /** Disagreeing has about 30 expressions, which are far more than fit. */
+    @Test
+    fun nextStaysInViewUnderALongListOfExpressions() = play(page(PractiseRoute("disagree"))) {
+        waitFor("Show expressions")
+        press("Show expressions")
+        waitForIdle()
+        onAllNodesWithText("Learn these expressions").onFirst().assertIsNotDisplayed()
+        onAllNodesWithText("Next").onFirst().assertIsDisplayed()
+        onAllNodesWithText("Learn these expressions").onFirst().performScrollTo()
+        onAllNodesWithText("Next").onFirst().assertIsDisplayed()
+        press("Next")
+        waitForIdle()
+        // The next situation is read from its top.
+        onAllNodesWithText("What could you say?", substring = true).onFirst().assertIsDisplayed()
+        press("Show expressions")
+        waitForIdle()
+        onAllNodesWithText("What could you say?", substring = true).onFirst().assertIsDisplayed()
+    }
+
+    /** The drill shows a situation's expressions, and its page is where they can be added to the cards. */
+    @Test
+    fun whatWouldYouSayLeadsToTheSituation() = play(page(PractiseRoute("thank"))) {
+        waitFor("Show expressions")
+        assertFalse(shows("Learn these expressions"))
+        press("Show expressions")
+        waitForIdle()
+        onAllNodesWithText("Learn these expressions").onFirst().performScrollTo()
+        press("Learn these expressions")
+        assertEquals(SituationRoute("thank"), routes.single())
+    }
+
+    @Test
+    fun theSearchLeadsIntoSettings() = play(page(SearchRoute)) {
+        waitUntil(timeoutMillis = 30_000) { onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty() }
+        onAllNodes(hasSetTextAction()).onFirst().performTextInput("text size")
+        waitFor("Appearance")
+        press("Appearance")
+        assertEquals("Appearance", routes.single())
     }
 
     @Test
@@ -503,7 +544,7 @@ class RelatedPagesTest : RoundTests() {
     @Test
     fun aMissedWordLeadsToWhatIsOftenGotWrong() {
         // Known before, so that missing them is slipping and not meeting them.
-        val words = listOf("lx-rester-verb", "lx-savoir-verb", "lx-chaise-noun")
+        val words = listOf("lx-rester-verb", "lx-savoir-verb", "lx-table-noun")
         runBlocking { words.forEach { container.study.setFlag(it, Flag.Shaky, container.settings.current()) } }
         play({ StudyScreen(topic = null, onClose = {}, onOpenEntry = {}, onOpenLink = { opened += it }, words = words.joinToString(",")) }) {
             repeat(40) {

@@ -19,7 +19,6 @@ import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.Topic
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.core.srs.Rating
-import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.OuiDatabase

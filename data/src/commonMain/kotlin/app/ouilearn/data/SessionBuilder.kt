@@ -106,7 +106,8 @@ internal class SessionBuilder(
 
     /**
      * The new cards of the session. Sentences come off the top, up to their share of the day. The other places go to words
-     * asked for, then to easier words up to their share, to the topics put first, and to the usual order.
+     * asked for, then to easier words up to their share, to the topics put first, and to the usual order. With topics in focus,
+     * a beginner's first words take turns with those.
      */
     private suspend fun newCards(busy: Set<String>): NewCards {
         val introduced = db.cards().introducedSince(dayStart, dayEnd)
@@ -129,7 +130,7 @@ internal class SessionBuilder(
         val asked = askedFor(usual, wordPlaces, turns)
         val easier = easierNow(easierWords, met, asked.ids())
         val first = firstTopics(reader, turns, wordPlaces - asked.size, besides = asked.ids() + easier.ids())
-        val words = words(asked, first + usual, wordPlaces, turns, met, easier.ids())
+        val words = words(asked, withFirstWords(reader, first, usual), wordPlaces, turns, met, easier.ids())
         // With no words left, as with a level finished, the day is filled with the sentences that wait.
         return NewCards(interleave(words, sentences.now + sentences.later.take(wordPlaces - words.size)), easier)
     }
@@ -241,6 +242,13 @@ internal class SessionBuilder(
             .filter { it.entryId !in besides }
             .distinctBy { it.entryId }
             .take(places)
+    }
+
+    /** The topics put [first] and the [usual] order, with a beginner's first words between them. The learner's own cards stay before those. */
+    private suspend fun withFirstWords(reader: NewCardReader, first: List<CardEntity>, usual: List<CardEntity>): List<CardEntity> {
+        val greetings = if (topic == null) reader.firstWords() else emptyList()
+        val own = if (first.isEmpty()) usual.takeWhile { it.priority > 0 || it.entryId.startsWith(DeckRepository.CUSTOM_PREFIX) } else emptyList()
+        return own + inTurn(listOf(greetings, first + usual.drop(own.size)))
     }
 
     /** The words that come: those [asked] for, then the [others], without the [easier] ones and with pairs on different days. */

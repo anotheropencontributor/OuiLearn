@@ -30,10 +30,10 @@ enum class GenderPractice {
 
 /**
  * What the learner last chose to practise in Le or la, or null before they have. Like [ConjugationSetup],
- * it is a preference for one screen, not progress, so backups leave it out.
+ * it is a preference for one screen, not progress.
  */
-class GenderSetup(private val prefs: KeyValueStore) {
-    private val _practice = MutableStateFlow(GenderPractice.entries.firstOrNull { it.name == prefs.string(KEY_PRACTICE) })
+class GenderSetup(private val prefs: KeyValueStore) : TrainerSetup {
+    private val _practice = MutableStateFlow(named(prefs.string(KEY_PRACTICE)))
     val practice: StateFlow<GenderPractice?> = _practice.asStateFlow()
 
     fun choose(practice: GenderPractice): Unit = locked(this) {
@@ -50,6 +50,15 @@ class GenderSetup(private val prefs: KeyValueStore) {
         prefs.edit { clear() }
         _practice.value = null
     }
+
+    override fun export(): Map<String, String> = _practice.value?.let { mapOf(KEY_PRACTICE to it.name) }.orEmpty()
+
+    override fun restore(values: Map<String, String>) {
+        val practice = named(values[KEY_PRACTICE])
+        if (practice == null) clear() else choose(practice)
+    }
+
+    private fun named(name: String?): GenderPractice? = GenderPractice.entries.firstOrNull { it.name == name }
 
     private companion object {
         const val KEY_PRACTICE = "practice"

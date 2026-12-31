@@ -306,6 +306,20 @@ class AppMenuBarTest {
     }
 
     @Test
+    fun controlAndEnterAreTheMenusBeforeAnyButtonOnThePage() {
+        assumeFalse(commandIsMeta())
+        onPage {
+            bar.menus = listOf(BarMenu("File", 'F', listOf(MenuEntry("Study", AppShortcuts[ShortcutAction.StudyNow].menuKeys()) { picked += "Study" })))
+            onAllNodes(isRoot()).onFirst().performKeyInput { withKeyDown(Key.CtrlLeft) { pressKey(Key.Enter) } }
+            waitForIdle()
+            assertEquals(listOf("Study"), picked)
+            assertFalse(Key.Enter in reached)
+            press(Key.Enter)
+            assertTrue(Key.Enter in reached)
+        }
+    }
+
+    @Test
     fun theKeysOfAnEntryAreItsShortcutAndNoOthers() {
         assumeFalse(commandIsMeta())
         fun entry(action: ShortcutAction, enabled: Boolean = true) = MenuEntry(action.name, AppShortcuts[action].menuKeys(), enabled) {}

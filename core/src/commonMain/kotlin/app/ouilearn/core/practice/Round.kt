@@ -64,7 +64,42 @@ data class Round(
         return copy(right = right + 1, missed = missed - question, order = order.filterIndexed { i, q -> q != question || i <= index })
     }
 
-    fun next(): Round = if (done) this else copy(index = index + 1)
+    /** The question on screen was answered wrong just now, also as one that came back. */
+    private val justMissed: Boolean get() = current?.let { it in missed && !(isRepeat && it in putRight) } == true
+
+    /**
+     * On to the next question. One of the [harder] ones doesn't follow a miss: another takes its place, and it comes
+     * after that, or later where it would stand beside another harder one. Only where nothing else is left to ask does
+     * it come at once.
+     */
+    fun next(harder: Set<Int> = emptySet()): Round {
+        if (done) return this
+        val next = index + 1
+        if (!justMissed || order.getOrNull(next) !in harder) return copy(index = next)
+        val others = (next + 1..order.lastIndex).filter { order[it] !in harder && order[it] != current }
+        val at = others.firstOrNull { order.indexOf(order[it]) == it } ?: others.firstOrNull() ?: return copy(index = next)
+        val rest = order.drop(next + 1).filterIndexed { i, _ -> i != at - next - 1 }
+        val later = (0..rest.size).firstOrNull { rest.getOrNull(it - 1) !in harder && rest.getOrNull(it) !in harder } ?: 0
+        return copy(index = next, order = order.take(next) + order[at] + rest.take(later) + order[next] + rest.drop(later))
+    }
+
+    /**
+     * The same where questions belong to stories told in their own order, by [story], and none comes back: a [harder] story
+     * waits until the next one that isn't has been told. Within a story nothing changes.
+     */
+    fun next(harder: Set<Int>, story: (Int) -> Any): Round {
+        val next = index + 1
+        val first = order.getOrNull(next) ?: return next()
+        if (!justMissed || first !in harder || current?.let(story) == story(first)) return copy(index = next)
+        val stories = order.drop(next).groupBy(story).values.toMutableList()
+        val at = stories.indexOfFirst { it.first() !in harder }
+        if (at < 0) return copy(index = next)
+        val waiting = stories.removeAt(0)
+        val easier = stories.removeAt(at - 1)
+        val later = (0..stories.size).firstOrNull { stories.getOrNull(it - 1)?.first() !in harder && stories.getOrNull(it)?.first() !in harder } ?: 0
+        stories.add(later, waiting)
+        return copy(index = next, order = order.take(next) + easier + stories.flatten())
+    }
 
     companion object {
         /** [comeBackAfter] for a miss that waits until every other question has been asked. */

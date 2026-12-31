@@ -132,7 +132,15 @@ class LessonViewModel(
     private var library: List<Lesson> = emptyList()
     /** Of every lesson's words, the ones the learner has started: what to suggest after this lesson depends on them. */
     private var startedWords: Set<String> = emptySet()
-    val words = WordTools(deck, deckReady, settingsRepo, speaker, study, viewModelScope) { added ->
+
+    /** The voice as the words of the page ask for it. */
+    private val wordSpeaker = object : Speaker by speaker {
+        override fun say(text: String, settings: Settings) {
+            conversation?.cancel()
+            speaker.say(text, settings)
+        }
+    }
+    val words = WordTools(deck, deckReady, settingsRepo, wordSpeaker, study, viewModelScope) { added ->
         _state.update { s -> s.copy(words = s.words.map { if (it.id == added) it.copy(touched = true) else it }) }
     }
 
@@ -186,10 +194,7 @@ class LessonViewModel(
 
     fun start(more: Boolean) {
         val lesson = _state.value.lesson ?: return
-        if (conversation?.isActive == true) {
-            conversation?.cancel()
-            speaker.stop()
-        }
+        stopConversation()
         val seed = Random.nextInt()
         this.more = more
         only = emptyList()
@@ -350,11 +355,9 @@ class LessonViewModel(
     /** Reads the dialogue aloud line by line, or stops it if it is already playing. */
     fun playConversation() {
         val lines = _state.value.lesson?.dialogue.orEmpty()
-        if (conversation?.isActive == true) {
-            conversation?.cancel()
-            speaker.stop()
-            return
-        }
+        if (stopConversation()) return
+        // Asking for a line that is already being read would stop it instead.
+        speaker.stop()
         conversation = viewModelScope.launch {
             try {
                 for ((i, line) in lines.withIndex()) {
@@ -369,6 +372,14 @@ class LessonViewModel(
                 _state.update { it.copy(playingLine = null) }
             }
         }
+    }
+
+    /** Stops the conversation, and says whether it was playing. */
+    fun stopConversation(): Boolean {
+        val playing = conversation?.takeIf { it.isActive } ?: return false
+        playing.cancel()
+        speaker.stop()
+        return true
     }
 
     /** Words get studied on their own pages between visits, so which ones are known is read again on return. */
@@ -396,7 +407,11 @@ class LessonViewModel(
         }
     }
 
-    fun speak(text: String) = speaker.speak(text, _state.value.settings)
+    /** Reads [text], in place of the rest of the conversation if that is playing. */
+    fun speak(text: String) {
+        conversation?.cancel()
+        speaker.speak(text, _state.value.settings)
+    }
 
     override fun onCleared() {
         speaker.stop()

@@ -434,6 +434,7 @@ class BackupManagerTest {
         val id = deck.notes.add("Cours", "l’imparfait", links = listOf(NoteLinkKind.Lesson to "a2-imparfait", NoteLinkKind.Reading to "cigale-fourmi-simple"))
         deck.notes.addWord(id, "bus")
         deck.notes.add("Bonjour !", "Hello!", NoteKind.Kept)
+        deck.notes.keep("-ille", "usually feminine", NotePage(NoteLinkKind.Ending, "ille"))
         exported()
         deck.saveNote("bus", "deux")
         deck.notes.edit(id, "Cours", "l’imparfait et le passé composé")
@@ -447,6 +448,7 @@ class BackupManagerTest {
         assertEquals(0, db.freeNotes().versions().size + db.freeNotes().links().size + db.freeNotes().words().size)
         assertEquals(0, manager.import(file, null))
         assertEquals(before, db.readNotes())
+        assertTrue(deck.notes.isKept("-ille", NotePage(NoteLinkKind.Ending, "ille")).first())
         // Once more changes nothing, and neither does it after a new backup.
         assertEquals(0, manager.import(file, null))
         manager.import(exported(), null)
@@ -692,7 +694,7 @@ class BackupManagerTest {
             "slower_at_first",
             // 2.3.0
             "finished_levels",
-            "culture_open",
+            "culture_open", "mix_levels",
         )
         assertEquals(names, settings.export().keys)
         // 2.0.0, and only there after a break.

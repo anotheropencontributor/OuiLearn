@@ -13,7 +13,6 @@ package app.ouilearn.core
 
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Level
-import app.ouilearn.core.places.Place
 import app.ouilearn.core.places.PlaceQuestion
 import app.ouilearn.core.places.PlaceReason
 import app.ouilearn.core.places.PlaceSentence

@@ -18,7 +18,8 @@ import androidx.compose.ui.unit.dp
 
 /**
  * Lets a row's touch area and ripple reach [by] past both sides, so its text still lines up with
- * the plain text above and below it. Use the row's own horizontal padding as [by].
+ * the plain text above and below it. Use the row's own horizontal padding as [by]. It also reaches
+ * [vertical] over and under its place.
  */
 fun Modifier.bleed(by: Dp, vertical: Dp = 0.dp): Modifier = layout { measurable, constraints ->
     val extra = by.roundToPx()
@@ -26,10 +27,12 @@ fun Modifier.bleed(by: Dp, vertical: Dp = 0.dp): Modifier = layout { measurable,
         val placeable = measurable.measure(constraints)
         return@layout layout(placeable.width, placeable.height) { placeable.place(0, 0) }
     }
-    val placeable = measurable.measure(
-        constraints.copy(minWidth = constraints.minWidth + 2 * extra, maxWidth = constraints.maxWidth + 2 * extra),
-    )
     val over = vertical.roundToPx()
+    // In a card only as high as it needs to be, the row would otherwise be squeezed and move up over what is above it.
+    val room = if (constraints.hasBoundedHeight) constraints.maxHeight + 2 * over else constraints.maxHeight
+    val placeable = measurable.measure(
+        constraints.copy(minWidth = constraints.minWidth + 2 * extra, maxWidth = constraints.maxWidth + 2 * extra, maxHeight = room),
+    )
     layout(placeable.width - 2 * extra, placeable.height - 2 * over) { placeable.place(-extra, -over) }
 }
 

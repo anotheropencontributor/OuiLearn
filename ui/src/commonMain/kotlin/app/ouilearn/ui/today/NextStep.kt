@@ -84,6 +84,7 @@ import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.smallwords.WordChoice
 import app.ouilearn.core.text.VerbTense
+import app.ouilearn.core.whichtense.TenseGroup
 import app.ouilearn.data.ActivityKind
 import app.ouilearn.data.AfterBreak
 import app.ouilearn.data.BackFromBreak
@@ -104,6 +105,7 @@ import app.ouilearn.ui.ReadingRoute
 import app.ouilearn.ui.RoutineGetRoute
 import app.ouilearn.ui.SmallWordsDrillRoute
 import app.ouilearn.ui.StudyRoute
+import app.ouilearn.ui.WhichTenseDrillRoute
 import app.ouilearn.ui.WordListRoute
 import app.ouilearn.ui.components.Chevron
 import app.ouilearn.ui.components.Offers
@@ -164,7 +166,6 @@ import app.ouilearn.ui.res.today_ask_spread_line
 import app.ouilearn.ui.res.today_ask_spread_no
 import app.ouilearn.ui.res.today_ask_spread_title
 import app.ouilearn.ui.res.today_ask_spread_yes
-import app.ouilearn.ui.res.today_back_text
 import app.ouilearn.ui.res.today_else
 import app.ouilearn.ui.res.today_keep_lesson
 import app.ouilearn.ui.res.today_keep_reading
@@ -182,12 +183,14 @@ import app.ouilearn.ui.res.today_start_lesson
 import app.ouilearn.ui.res.today_text
 import app.ouilearn.ui.res.today_unfinished
 import app.ouilearn.ui.res.trainer_start
+import app.ouilearn.ui.res.which_tense_round
 import app.ouilearn.ui.routine.activity
 import app.ouilearn.ui.routine.amountText
 import app.ouilearn.ui.smallwords.title
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
+import app.ouilearn.ui.whichtense.title
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -227,14 +230,15 @@ sealed interface Step {
     data class NewWeek(val started: StartedWeek) : Step
 }
 
-/** A trainer, and what to ask in it: [tenses] in Conjugation, [words] in Small words, or the cards [ids] first in a phrase trainer. */
-data class Drill(val kind: RoutineKind, val tenses: Set<VerbTense> = emptySet(), val ids: Set<String> = emptySet(), val words: List<WordChoice> = emptyList()) {
+/** A trainer, and what to ask in it: [tenses] in Conjugation, [words] in Small words, [groups] in Which tense?, or the cards [ids] first in a phrase trainer. */
+data class Drill(val kind: RoutineKind, val tenses: Set<VerbTense> = emptySet(), val ids: Set<String> = emptySet(), val words: List<WordChoice> = emptyList(), val groups: List<TenseGroup> = emptyList()) {
     /** How the choice of this drill is kept for the day. */
     val activity: LastActivity
         get() = when (kind) {
             RoutineKind.Conjugation -> LastActivity(ActivityKind.Conjugation, Practice.tenseKey(tenses))
             RoutineKind.LeOuLa -> LastActivity(ActivityKind.Gender)
             RoutineKind.SmallWords -> LastActivity(ActivityKind.SmallWords, WordChoice.write(words))
+            RoutineKind.WhichTense -> LastActivity(ActivityKind.WhichTense, TenseGroup.write(groups))
             else -> LastActivity(ActivityKind.Phrases, PhraseKind.entries.first { it.routineKind == kind }.name)
         }
 
@@ -243,6 +247,7 @@ data class Drill(val kind: RoutineKind, val tenses: Set<VerbTense> = emptySet(),
             RoutineKind.Conjugation -> ConjugationRoute(Practice.tenseKey(tenses).ifEmpty { null })
             RoutineKind.LeOuLa -> GenderDrillRoute(infinite = false)
             RoutineKind.SmallWords -> SmallWordsDrillRoute(WordChoice.write(words).ifEmpty { null })
+            RoutineKind.WhichTense -> WhichTenseDrillRoute(TenseGroup.write(groups).ifEmpty { null })
             else -> PhraseRoute(PhraseKind.entries.first { it.routineKind == kind }.name, Practice.idKey(ids).ifEmpty { null })
         }
 
@@ -252,6 +257,7 @@ data class Drill(val kind: RoutineKind, val tenses: Set<VerbTense> = emptySet(),
             practice.verbTenses.isNotEmpty() -> Drill(RoutineKind.Conjugation, tenses = practice.verbTenses.toSet())
             practice.gender -> Drill(RoutineKind.LeOuLa)
             practice.wordChoices.isNotEmpty() -> Drill(RoutineKind.SmallWords, words = practice.wordChoices)
+            practice.tenseGroups.isNotEmpty() -> Drill(RoutineKind.WhichTense, groups = practice.tenseGroups)
             else -> PhraseKind.entries.firstOrNull { practice.phrases(it).isNotEmpty() }?.let { Drill(it.routineKind, ids = practice.phrases(it).toSet()) }
         }
     }
@@ -273,6 +279,7 @@ internal fun practiceStep(status: ItemStatus): Step? {
     return when (step.kind) {
         RoutineKind.Conjugation -> Step.ToDrill(Drill(step.kind, tenses = Practice.tensesOf(step.of)), status.left)
         RoutineKind.SmallWords -> Step.ToDrill(Drill(step.kind, words = WordChoice.parse(step.of)), status.left)
+        RoutineKind.WhichTense -> Step.ToDrill(Drill(step.kind, groups = TenseGroup.parse(step.of)), status.left)
         RoutineKind.LeOuLa, RoutineKind.Expressions, RoutineKind.Constructions, RoutineKind.LinkingWords -> Step.ToDrill(Drill(step.kind), status.left)
         RoutineKind.Mistakes, RoutineKind.Situations -> Step.ToActivity(step, status.left)
         else -> null
@@ -354,6 +361,7 @@ fun todaySteps(ui: StepsUi, wide: Boolean, back: BackFromBreak? = null, plan: Da
             ActivityKind.Conjugation -> Step.ToDrill(Drill(RoutineKind.Conjugation, tenses = Practice.tensesOf(choice.targetId)))
             ActivityKind.Gender -> Step.ToDrill(Drill(RoutineKind.LeOuLa))
             ActivityKind.SmallWords -> Step.ToDrill(Drill(RoutineKind.SmallWords, words = WordChoice.parse(choice.targetId)))
+            ActivityKind.WhichTense -> Step.ToDrill(Drill(RoutineKind.WhichTense, groups = TenseGroup.parse(choice.targetId)))
             ActivityKind.Phrases -> PhraseKind.entries.firstOrNull { it.name == choice.targetId }
                 ?.let { kind -> Step.ToDrill(drill.takeIf { it.kind == kind.routineKind } ?: Drill(kind.routineKind)) }
             else -> null
@@ -538,18 +546,19 @@ private fun stepText(step: Step, ui: StepsUi, brief: Boolean = false, short: Boo
             val own = text.own
             val form = if (own != null) own.level?.name else levelAndForm(text)
             val minutes = readingTime(text, brief)
+            // The title in English says most about a text. In a French app it is French already.
+            val english = text.titleEn.takeIf { !french && it != text.title && it.isNotEmpty() }
             if (step.short) return StepText(
                 Icons.Outlined.AutoStories,
                 listOfNotNull(stringResource(Res.string.today_text), form, pluralStringResource(Res.plurals.interval_spoken_minutes, text.minutes, text.minutes)).joinToString(" · "),
                 fr(text.title),
-                stringResource(Res.string.today_back_text),
+                english,
             )
             StepText(
                 Icons.Outlined.AutoStories,
                 listOfNotNull(stringResource(if (text.culture == null) Res.string.today_text else Res.string.culture_title), if (text.culture == null) form else text.level.name, fr(text.author).takeIf { !short && step.at == null && text.kind != ReadingKind.Written }).joinToString(" · "),
                 fr(text.title),
-                // The title in English says most about a text. In a French app it is French already.
-                listOfNotNull(text.titleEn.takeIf { !french && it != text.title && it.isNotEmpty() }, minutes).joinToString(" · ").takeIf { !short },
+                listOfNotNull(english, minutes).joinToString(" · ").takeIf { !short },
                 why = step.known?.let { if (short) knownWords(it) else knownWhy(it) },
             )
         }
@@ -561,7 +570,7 @@ private fun stepText(step: Step, ui: StepsUi, brief: Boolean = false, short: Boo
                 stringResource(activity.title),
                 listOfNotNull(
                     // The routine asks for right answers, however many rounds they take.
-                    drillLine(step.drill).takeIf { step.left == null || step.drill.tenses.isNotEmpty() || step.drill.words.isNotEmpty() },
+                    drillLine(step.drill).takeIf { step.left == null || step.drill.tenses.isNotEmpty() || step.drill.words.isNotEmpty() || step.drill.groups.isNotEmpty() },
                     step.left?.let { amountText(step.drill.kind, it) },
                 ).joinToString(" · ").ifEmpty { null },
             )
@@ -608,6 +617,8 @@ private fun drillLine(drill: Drill): String? = when {
     drill.kind == RoutineKind.LeOuLa -> stringResource(Res.string.gender_mode_round)
     drill.words.isNotEmpty() -> drill.words.map { stringResource(it.group.title) }.joinToString(", ")
     drill.kind == RoutineKind.SmallWords -> stringResource(Res.string.places_round)
+    drill.groups.isNotEmpty() -> drill.groups.map { stringResource(it.title) }.joinToString(", ")
+    drill.kind == RoutineKind.WhichTense -> stringResource(Res.string.which_tense_round)
     else -> null
 }
 
@@ -967,7 +978,7 @@ internal fun Modifier.noWidthOfItsOwn(): Modifier = this then object : LayoutMod
 
 /** The texts the routine asks for on a later day, which are left for that day. */
 private val StepsUi.textsForLater: Set<String>
-    get() = lessons.settings.routine.items.filter { it.kind == RoutineKind.NamedText && it.waits(day) }.mapNotNullTo(HashSet()) { it.of }
+    get() = lessons.settings.routinesInUse.flatMapTo(HashSet()) { routine -> routine.items.filter { it.kind == RoutineKind.NamedText && it.waits(day, routine.course != null) }.mapNotNull { it.of } }
 
 /** The very short text of the first days: the one a beginner knows most of, or else one of the shortest they haven't started, another each day. */
 internal fun shortText(texts: List<ReadingText>, ui: StepsUi, shown: Step?): ReadingText? {

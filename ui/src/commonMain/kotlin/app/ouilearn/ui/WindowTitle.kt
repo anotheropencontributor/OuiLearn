@@ -19,6 +19,7 @@ import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.toRoute
 import app.ouilearn.ui.platform.commandIsMeta
+import app.ouilearn.ui.res.compare_tenses_title
 import app.ouilearn.ui.res.culture_title
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.about_title
@@ -54,6 +55,7 @@ import app.ouilearn.ui.res.shortcut_study
 import app.ouilearn.ui.res.sidebar_search
 import app.ouilearn.ui.res.topics_title
 import app.ouilearn.ui.res.triage_title
+import app.ouilearn.ui.res.which_tense_title
 import app.ouilearn.ui.res.window_title
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -80,6 +82,8 @@ internal fun windowTitle(destination: NavDestination?): String {
         destination.hasRoute<MistakesRoute>() || destination.hasRoute<MistakeRoute>() || destination.hasRoute<DrillRoute>() -> Res.string.mistakes_title
         destination.hasRoute<GenderRoute>() || destination.hasRoute<GenderDrillRoute>() -> Res.string.gender_title
         destination.hasRoute<SmallWordsRoute>() || destination.hasRoute<SmallWordsDrillRoute>() -> Res.string.small_words_title
+        destination.hasRoute<WhichTenseRoute>() || destination.hasRoute<WhichTenseDrillRoute>() -> Res.string.which_tense_title
+        destination.hasRoute<CompareTensesRoute>() -> Res.string.compare_tenses_title
         destination.hasRoute<ConjugationRoute>() -> Res.string.conj_title
         destination.hasRoute<LessonRoute>() -> Res.string.info_lessons_title
         destination.hasRoute<ListenRoute>() -> Res.string.listen_to_text
@@ -93,7 +97,7 @@ internal fun windowTitle(destination: NavDestination?): String {
             destination.hasRoute<FirstWeeksRoute>() -> Res.string.routine_screen_title
         destination.hasRoute<ProgressPartRoute>() -> Res.string.nav_progress
         destination.hasRoute<CardSettingsRoute>() -> Res.string.settings_cards
-        destination.hasRoute<ShareProgressRoute>() -> Res.string.share_title
+        destination.hasRoute<ShareProgressRoute>() || destination.hasRoute<CourseProgressRoute>() -> Res.string.share_title
         destination.hasRoute<TriageRoute>() -> Res.string.triage_title
         destination.hasRoute<PickWordsRoute>() -> Res.string.pick_title
         destination.hasRoute<LookUpRoute>() -> Res.string.lookup_title

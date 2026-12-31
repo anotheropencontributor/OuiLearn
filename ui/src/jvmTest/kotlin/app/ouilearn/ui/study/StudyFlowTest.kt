@@ -58,6 +58,8 @@ import app.ouilearn.ui.settled
 import java.io.File
 import java.nio.file.Files
 import java.time.LocalTime
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import kotlin.time.Clock
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.minutes
@@ -127,9 +129,15 @@ class StudyFlowTest {
         }
     }
 
-    /** What checking a typed answer reads, with nothing in it. */
-    private object NoWordForms : AssetLoader {
-        override fun read(path: String): String = if (path == ContentRepository.GRAMMAR_ASSET) """{"format":1,"words":[]}""" else """{"format":1,"forms":{}}"""
+    /** What checking a typed answer reads, with nothing in it. The word forms are not there until [arrived], so no check is through before that. */
+    private class SlowWordForms : AssetLoader {
+        val arrived = CountDownLatch(1)
+
+        override fun read(path: String): String {
+            if (path == ContentRepository.GRAMMAR_ASSET) return """{"format":1,"words":[]}"""
+            check(arrived.await(30, TimeUnit.SECONDS)) { "the word forms never came" }
+            return """{"format":1,"forms":{}}"""
+        }
     }
 
     @Before
@@ -799,23 +807,15 @@ class StudyFlowTest {
     /** The first check of a session reads large files. Someone who goes back to flipping meanwhile has the card as it was. */
     @Test
     fun anAnswerIsNotCheckedOnceTypingIsOff() = runBlocking(Dispatchers.Main) {
-        deck = DeckRepository(db, settings, ContentRepository(NoWordForms))
-        settings.update { it.copy(answerMode = AnswerMode.Type) }
-        val session = open()
-        session.onTyped("mot")
-        session.checkAnd { setTyping(false) }
-        val state = session.state.value
-        assertFalse(state.revealed)
-        assertNull(state.answer)
-        session.setTyping(true)
-        session.onTyped("mot")
-        session.checkAnd {
+        val off = checkAnd { setTyping(false) }.state.value
+        assertFalse(off.revealed)
+        assertNull(off.answer)
+        val onAgain = checkAnd {
             setTyping(false)
             setTyping(true)
         }
-        assertFalse("nor once it is on again, with nothing typed", session.state.value.revealed)
-        session.onTyped("mot")
-        session.checkAnd {
+        assertFalse("nor once it is on again, with nothing typed", onAgain.state.value.revealed)
+        val session = checkAnd {
             setTyping(false)
             setTyping(true)
             onTyped("m")
@@ -826,14 +826,21 @@ class StudyFlowTest {
         assertNotNull(session.settled { it.revealed }.answer)
     }
 
-    /** Checks what is typed, does [then] before the check is through, and waits for its end. */
-    private suspend fun StudyViewModel.checkAnd(then: StudyViewModel.() -> Unit) {
-        val running = viewModelScope.coroutineContext.job.children.toSet()
-        check()
-        val check = viewModelScope.coroutineContext.job.children.toSet() - running
+    /** Opens a session, checks what is typed, does [then] before the check is through, and waits for its end. */
+    private suspend fun checkAnd(then: StudyViewModel.() -> Unit): StudyViewModel {
+        val forms = SlowWordForms()
+        deck = DeckRepository(db, settings, ContentRepository(forms))
+        settings.update { it.copy(answerMode = AnswerMode.Type) }
+        val session = open()
+        val running = session.viewModelScope.coroutineContext.job.children.toSet()
+        session.onTyped("mot")
+        session.check()
+        val check = session.viewModelScope.coroutineContext.job.children.toSet() - running
         assertTrue("the check is under way", check.isNotEmpty())
-        then()
+        session.then()
+        forms.arrived.countDown()
         check.joinAll()
+        return session
     }
 
     /** A session in one direction ends on the day's other cards, and once there are none on what any other session offers. */

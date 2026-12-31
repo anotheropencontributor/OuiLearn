@@ -178,6 +178,9 @@ class WordMarksTest {
             val found = text.paragraphs.flatMap { marks.find(it.fr) }.filter { it.surface == name }
             assertTrue("$id: $name", found.isNotEmpty() && found.all { it.word?.id == WordMarks.GLOSSARY_PREFIX + name && !it.underline })
         }
+        // « L'université Laval » is no city there, and its glossary says what it is.
+        val laval = texts.first { it.id == "universite-laval" }.let { text -> text.paragraphs.flatMap { marksFor(text, marker).find(it.fr) } }
+        assertEquals(setOf(WordMarks.GLOSSARY_PREFIX + "Laval"), laval.filter { it.surface == "Laval" }.map { it.word?.id }.toSet())
         // A name no glossary explains still has no meaning.
         assertTrue(marker.tappable("Bonjour, Martin.").any { it.text == "martin" && it.word == null })
     }

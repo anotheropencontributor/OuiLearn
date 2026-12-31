@@ -52,6 +52,7 @@ import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.smallwords.WordGroup
 import app.ouilearn.core.text.VerbTense
+import app.ouilearn.core.whichtense.TenseGroup
 import app.ouilearn.data.Settings
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.ComeInWith
@@ -82,11 +83,10 @@ import app.ouilearn.ui.res.routine_about_text
 import app.ouilearn.ui.res.routine_about_text_check
 import app.ouilearn.ui.res.routine_about_texts
 import app.ouilearn.ui.res.routine_about_topic
+import app.ouilearn.ui.res.routine_about_which_tense
 import app.ouilearn.ui.res.routine_about_words
 import app.ouilearn.ui.res.routine_all_tenses
-import app.ouilearn.ui.res.routine_all_tenses_detail
 import app.ouilearn.ui.res.routine_all_words
-import app.ouilearn.ui.res.routine_all_words_detail
 import app.ouilearn.ui.res.routine_cards_hint
 import app.ouilearn.ui.res.routine_change
 import app.ouilearn.ui.res.routine_days
@@ -127,14 +127,15 @@ import app.ouilearn.ui.res.today_text
 import app.ouilearn.ui.smallwords.help
 import app.ouilearn.ui.smallwords.title
 import app.ouilearn.ui.theme.Spacing
+import app.ouilearn.ui.whichtense.title
 import kotlinx.datetime.DayOfWeek
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
 /** One step of the routine, or of a [week] that is kept: what it asks for, how much of it, and what counts. [onOpen] opens its lesson or text. */
 @Composable
-fun RoutineStepScreen(start: RoutineStep, onBack: () -> Unit, week: WeekOf? = null, onOpen: (RoutineStep) -> Unit) {
-    val vm = routineViewModel(week)
+fun RoutineStepScreen(start: RoutineStep, onBack: () -> Unit, week: WeekOf? = null, beside: Int? = null, onOpen: (RoutineStep) -> Unit) {
+    val vm = routineViewModel(week, beside)
     // Choosing another tense or lesson makes it another step, on the same page.
     var key by rememberSaveable { mutableStateOf(start.key) }
     var picking by rememberSaveable { mutableStateOf(false) }
@@ -261,7 +262,7 @@ private fun StepParts(s: Settings, step: RoutineStep, vm: RoutineViewModel, inPa
         val again = if (step.kind == RoutineKind.NamedLesson) Res.string.routine_week_again_lesson else Res.string.routine_week_again_text
         SwitchRow(stringResource(again), item.again) { vm.again(step, it) }
     } else if (item.again || step !in done.orEmpty()) {
-        FirstDay(today?.let { item.waitsFor(it.today) }, Res.string.routine_first_day_none) { vm.startOn(step, it) }
+        FirstDay(today?.let { item.waitsFor(it.today, s.routine.course != null) }, Res.string.routine_first_day_none) { vm.startOn(step, it) }
     }
     Part(inPanel) { Text(stringResource(if (theirs) Res.string.routine_week_cards else about(step, s.autoMarkReadings)), Modifier.padding(Spacing.l), style = MaterialTheme.typography.bodyLarge) }
 }
@@ -308,18 +309,22 @@ private fun DaysPart(title: StringResource, reset: StringResource?, onReset: () 
     }
 }
 
-/** The tense, group of small words, topic, lesson, or text of [step], and **Change**. A lesson or text can be opened from here too. */
+/** The tense, group, topic, lesson, or text of [step], and **Change**. A lesson or text can be opened from here too. */
 @Composable
 private fun What(step: RoutineStep, named: Named?, finished: Boolean, inPanel: Boolean, onOpen: () -> Unit, onChange: () -> Unit) {
     val lesson = step.kind == RoutineKind.NamedLesson
     val (heading, title, detail) = when (step.kind) {
         RoutineKind.Conjugation -> {
             val tense = VerbTense.entries.firstOrNull { it.name == step.of }
-            Triple(Res.string.routine_tense, tense?.let { tenseLabel(it) } ?: stringResource(Res.string.routine_all_tenses), if (tense == null) stringResource(Res.string.routine_all_tenses_detail) else tenseHint(tense)?.let { detailLine(it) })
+            Triple(Res.string.routine_tense, tense?.let { tenseLabel(it) } ?: stringResource(Res.string.routine_all_tenses), tense?.let { tenseHint(it) }?.let { detailLine(it) })
         }
         RoutineKind.SmallWords -> {
             val group = WordGroup.of(step.of)
-            Triple(Res.string.routine_words, stringResource(group?.title ?: Res.string.routine_all_words), stringResource(group?.help ?: Res.string.routine_all_words_detail))
+            Triple(Res.string.routine_words, stringResource(group?.title ?: Res.string.routine_all_words), group?.let { stringResource(it.help) })
+        }
+        RoutineKind.WhichTense -> {
+            val group = TenseGroup.of(step.of)
+            Triple(Res.string.routine_words, stringResource(group?.title ?: Res.string.routine_all_words), group?.let { fr(it.example.first) })
         }
         RoutineKind.Topic -> Triple(Res.string.routine_topic, named?.title ?: kindLabel(step.kind), null)
         else -> Triple(
@@ -372,6 +377,7 @@ private fun about(step: RoutineStep, marksTexts: Boolean): StringResource = when
     RoutineKind.Reviews, RoutineKind.NewWords -> Res.string.routine_cards_hint
     RoutineKind.Conjugation -> if (step.of == null) Res.string.routine_about_answers else Res.string.routine_about_tense
     RoutineKind.SmallWords -> if (step.of == null) Res.string.routine_about_answers else Res.string.routine_about_words
+    RoutineKind.WhichTense -> if (step.of == null) Res.string.routine_about_answers else Res.string.routine_about_which_tense
     RoutineKind.LeOuLa, RoutineKind.Expressions, RoutineKind.Constructions, RoutineKind.LinkingWords -> Res.string.routine_about_answers
     RoutineKind.Topic -> Res.string.routine_about_topic
     RoutineKind.Lessons -> Res.string.routine_about_lessons

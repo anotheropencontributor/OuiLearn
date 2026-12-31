@@ -49,8 +49,10 @@ import app.ouilearn.ui.res.direction_en_fr
 import app.ouilearn.ui.res.direction_fr_en
 import app.ouilearn.ui.res.directions_both
 import app.ouilearn.ui.res.settings_directions
+import app.ouilearn.ui.res.study_direction_later
 import app.ouilearn.ui.res.study_direction_note
 import app.ouilearn.ui.res.study_direction_off
+import app.ouilearn.ui.res.study_direction_tomorrow
 import app.ouilearn.ui.res.study_practise_direction
 import app.ouilearn.ui.res.study_practise_direction_empty
 import app.ouilearn.ui.res.study_practise_direction_note
@@ -88,10 +90,14 @@ internal fun directionChoices(settings: Settings, open: Direction?, practising: 
     }
 }
 
-/** The same menu for a bar that the platform draws, which has no room for the notes. */
+/** The same menu for a bar that the platform draws, which has no room for the notes: the line itself says when English → French starts. */
 @Composable
 internal fun directionButtons(choices: List<DirectionChoice>, practice: Direction, practising: Boolean, counts: DirectionCounts?, onDirection: (Direction?, Boolean) -> Unit): List<NativeBarButton> =
-    choices.map { c -> NativeBarButton(stringResource(c.label), "", c.enabled, c.chosen, { if (!c.chosen) onDirection(c.direction, false) }) } +
+    choices.map { c ->
+        val waits = counts?.englishWaits == true && c.direction == Direction.Production
+        val label = if (waits) stringResource(Res.string.study_direction_tomorrow, stringResource(c.label)) else stringResource(c.label)
+        NativeBarButton(label, "", c.enabled, c.chosen, { if (!c.chosen) onDirection(c.direction, false) })
+    } +
         NativeBarButton(stringResource(Res.string.study_practise_direction, stringResource(practice.label)), "", !practising && (counts?.practice ?: 0) > 0, practising, { onDirection(practice, true) })
 
 /**
@@ -137,7 +143,7 @@ internal fun DirectionButton(
                 }
             }
             MenuNote(
-                if (settings.directions == StudyDirections.Both) stringResource(Res.string.study_direction_note)
+                if (settings.directions == StudyDirections.Both) stringResource(if (counts?.englishWaits == true) Res.string.study_direction_later else Res.string.study_direction_note)
                 else stringResource(Res.string.study_direction_off, stringResource((if (settings.directions == StudyDirections.FrenchToEnglish) Direction.Production else Direction.Recognition).label)),
             )
             HorizontalDivider(Modifier.padding(vertical = Spacing.xs))

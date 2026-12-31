@@ -4,26 +4,34 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 ## 2.3.0 (versionCode 33)
 
-This version adds more than 400 cards and brings new cards in an order put together for each level. A new trainer practises small words such as « en », « y », and « du », and **Reading** has short pieces about life in France and Québec. **Practice** now comes first in **Learn**. Your progress stays as it is. On **Progress**, the words you know can go up, because small words count as known if you're past A1, and a level's total can go down a little.
+This version adds more than 400 cards and brings new cards in an order put together for each level. Two new trainers practise small words such as « en », « y », and « du », and which tense a story needs, and **Reading** has short pieces about life in France and Québec. **Practice** now comes first in **Learn**. Your progress stays as it is. On **Progress**, the words you know can go up, because small words count as known if you're past A1, and a level's total can go down a little.
 
 ### New cards and their order
 
 - New cards come in a recommended order. A level starts with about 150 words and expressions picked one by one, and from beginner to upper-intermediate (A1–B2), the rest goes from the most useful to what can wait. The order used to go by how common a word is in films and books, so words from crime films came early and some everyday ones late.
 - The order starts with your next new card, also if you've used the app for a while. Shuffled cards stay shuffled. The former order is still there, as **Most common words first**, under **Settings > New card order**.
 - Expressions and idioms now come evenly among a level's words, about one new card in four. At the start of A1, every other card is a phrase, a number, or a small word, so « oui », « deux », and « je voudrais » come early. If you had set your own number of expressions, it stays.
-- About 600 words changed level, most of them to an easier one. Everyday ones, such as « obligatoire » and « grignoter », come earlier, and classroom words, such as « conjugaison » and « consigne », come when a French course uses them. Words you've started keep their progress.
+- More than 600 words changed level, most of them to an easier one. Everyday ones, such as « obligatoire » and « grignoter », come earlier, and classroom words, such as « conjugaison » and « consigne », come when a French course uses them. Words you've started keep their progress.
+- « J'ai vingt ans », « il fait beau », « numéro de téléphone », « tout droit », and 20 other basic phrases and words come at A1 for everyone. They used to come only with their topic in focus.
+- The word to try in setup is « oui » for a beginner, and your first new cards then start with « bonjour ». If you skip it, « oui » comes right after « bonjour ». « Bienvenue » comes in the first days.
+- If you're a beginner and put a topic in focus, « bonjour », « oui », « merci », and eight more words now come in turn with the topic's, in the first days.
+- If you learn the French of Québec, its everyday words, such as « dépanneur », « magasinage », « tuque », and « laveuse », come sooner: at A2, about one in every six expressions near the start.
+- « Quand » counted as a rare word and came first in **Easier words**. That is corrected, and so are 14 others such as « princesse » and « tee-shirt ». The vocabulary check in setup has some other words as a result.
 - « Salut » and other words with a common partner, such as « bonjour » and « au revoir », come within days. They could wait for weeks.
 - Words you asked for or put in a list come before easier words, so a class list is learned sooner.
 - **Easier words** mixes its topics, also in the words that join your new cards. Nationalities used to come almost in a row at the start. **Pick from a list** shows the most useful words of each level first.
 
 ### Words and expressions
 
+- **Everyday words in Québec** is a new topic with 80 words and expressions for work, shops, meals, the house, and the winter. Six cards are new: « canceller », « céduler », « cédule », « shift », « cute », and « tsé ». They say what to write instead. « Gratte » now has its Québec meaning, a snowplough.
 - Small words have cards at A1: « je », « tu », « avec », « dans », « où », « chez », « mon / ma », « parce que », and 24 more. They used to be only in lessons. If you've moved past A1, they are marked as known.
 - There are new cards for talking about French, such as « accent aigu » and « comment ça s'écrit ? », and for everyday words and expressions, such as « à lundi », « il fait mauvais », « calculatrice », and « jusqu'à ce que ».
 - Many everyday words have the meanings they lacked, such as « les nouvelles » for the news and « ma puce » for sweetie.
 - A word that means one thing in France and another in Québec now opens with the meaning of the French you learn. For Québec, « dîner » is lunch and « football » is American football.
 - About 300 cards have clearer English for learners on both sides of the Atlantic, such as "hypermarket (UK), supercentre (US)". The answers you could type before still count.
 - Short notes explain what a word is in another setting, such as « en sixième » at a French school, and tell apart more pairs that look alike, such as « attendre » and « s'attendre à ».
+- About 265 more notes tell apart words with nearly the same English, such as « billetterie » and « guichet », or « tissu » and « étoffe ». They show once you've answered.
+- A meaning that needs a certain form now names it and has its own example, such as « l'homme » for mankind. The English side of a card also says which meaning it's about where that wasn't clear, such as "star (in the sky)".
 - The first beginner words (A1), such as « boire » and « bus », have shorter examples in the present tense.
 - A tap on a word in a text finds the right card more often. « Baskets » opens the shoes, « livre » in « ce livre-là » the noun, and « va-t'en » opens « s'en aller ».
 - Fixed some inaccuracies in cards and texts about Québec.
@@ -33,17 +41,20 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - **Countries and nationalities** is a new topic. Every country has a card, with « en », « au », « aux », or « à », its nationality, and plain examples: « Mon cousin vient du Sénégal. » The countries that had a card keep it. They were in **Travel and transport**, and the nationalities in **Introducing yourself and others**.
 - **Places in France and Québec** is a new topic too, with 76 cities, regions, islands, rivers, mountains, and landmarks, half in France and half in Québec. The cards teach the article and « à », « en », « dans », or « sur »: « au Havre », « en Bretagne », « dans les Laurentides ». They give the word for the people as well, such as « malouin » for Saint-Malo. These cards come only if you put the topic in focus or practise it.
 - In a text, a tap on « Paris » or « la Manche » opens the place, and one on « des paris » or « une manche » the ordinary word.
+- A tap on « l'université Laval » or « la rue Sherbrooke » no longer opens the city.
 - The search finds « le Mont-Saint-Michel » when you type "mont st michel".
 
 ### Study
 
 - When a word could be taken for another, the front of the card shows it in a sentence, under **Read it in context**. About 360 cards have one, such as « avec » for "with it".
 - A round button beside **Show answer** goes over to typing your answers, and one beside **Check** goes back. On a phone this was in the ⋮ menu. With a keyboard, Ctrl T does the same (⌘T on a Mac).
-- The ⇄ button at the top goes over to English → French cards alone, to French → English alone, or back to both, for that session only. Under those choices, **Practise English → French** takes up to 20 words you know and saves no review.
+- The ⇄ button at the top goes over to English → French cards alone, to French → English alone, or back to both, for that session only. Under those choices, **Practise English → French** takes up to 20 words you know and saves no review. On your first day, when there is no English → French card yet, a line there says when they start.
 - When your new cards are done and the day's goal isn't, **Today** offers **Study them now** for the cards that come back in a few minutes.
 - The end of a session also lists the words you knew that were asked in a new direction, so every new card has its name there.
 - On a noun's page and study card, the nouns under **Synonyms** and **Opposites** have their article: « un grand » has the opposite « un petit / une petite ». **Nouns with their article** in Settings turns it off here too.
+- When a person or an animal has a masculine and a feminine card, each now shows the other: « une rousse » has « un roux » under **Masculine**. A tap opens it. On a study card it shows with the answer.
 - « Madame » and « mademoiselle » are shown without « une ».
+- **Easier word** and **I know it** no longer sit tight against the word below them.
 - In an English interface, « soutenu », « courant », « familier », and « populaire » have a short English word beside them.
 - A topic's free practice shows a word you haven't met in French first, as your daily cards do. So does **Practise these** on a list, which now shuffles the words.
 - A word is asked in only one direction a day, and that now holds after you change **Card direction** during the day as well.
@@ -60,23 +71,43 @@ This version adds more than 400 cards and brings new cards in an order put toget
 ### Learn
 
 - The sections are now in the order **Practice**, **Lessons**, **Reading**, and Learn opens on **Practice** the first time. After that it opens on the section you left it on.
-- **Practice** shows its exercises as tiles, with how much you've practised in each. A card above them, **Next practice**, has the one to do next: the first exercise your routine still asks for today, or else one on the lesson you finished last.
-- At the end of a lesson you do again, the points shown are the ones it added.
+- **Practice** shows its exercises as tiles, with how much you've practised in each. A card above them, **Next practice**, has the one to do next: the first exercise your routine still asks for today, or else one on the lesson you finished last. When a new week of your routine has started, it suits that week.
+- At the end of a lesson you do again, the points shown are the ones it added. A lesson's points no longer go down after a better round with fewer exercises.
 - A typed answer in a lesson that is wrong only because of its accents says so. Putting words in order says when one is extra, and **Check** waits until the sentence has enough words. A line under it says how many are left to place.
 - At A1, the lessons **More verbs in the présent** and **Talk about the weather** come earlier. Lessons you've done stay done, and routines keep their lessons.
+- A lesson's conversation stops when you go to another page. It used to go on over the next one. A sentence you tap while it plays is now read in full, in place of the rest.
+- Lessons explain the imparfait with the words a course uses: a description, a habit, or an action that was going on.
+- The explanations in many lessons and common mistakes and some notes on the reading texts are in plainer words, and a few lessons have a clearer title.
 
 ### Small words
 
-- **Small words**, in **Practice**, is a new trainer for the words that hold a sentence together: « en » or « au » with a country, « du » or « de », « y » or « en », « qui » or « que », « bon » or « bien », and others. It has 16 groups with 1,700+ questions. Each answer comes with its reason, and **See the rule** opens the rule of the group.
+- **Small words**, in **Practice**, is a new trainer for choosing the right small word: « en » or « au » with a country, « du » or « de », « y » or « en », « qui » or « que », « bon » or « bien », and others. It has 16 groups with 1,700+ questions. Each answer comes with its reason. A wrong one also gets a line on the word you chose: what it would mean there, or when it is right. **See the rule** opens the rule of the group.
 - The order of pronouns is one of the groups, also in commands: « Donne-le-moi. », « Vas-y. » You build the sentence from tiles.
+- In these questions and in lessons, you can drag a word to another place in the sentence, into it, or out of it. You no longer have to take out every word after it. A tap still works as before.
 - Four groups that matter at your level are ticked at first. Tick others to mix them, or start one alone. You pick the word from a list up to A2, and type it from B1. **Change** has both.
 - Lessons, grammar points, common mistakes, and the pages of the words themselves lead to the group they are about, and sentences you missed can be pinned to **My notes** at the end of a round.
 - It can be a tile on Today or a step of your routine. A device with an earlier version leaves such a step out of a routine you share.
 
+### Which tense?
+
+- **Which tense?**, in **Practice**, is a new trainer for choosing between tenses. You read a short story with its verbs left out, and find the tense that fits each one: imparfait or passé composé, futur proche or futur simple, what goes after « si » or « quand », être or avoir, subjonctif or indicatif, and others. It has 16 groups with 1,400+ questions from A1 to C2.
+- Where two tenses are both right, both count, and the answer says how the meaning changes. Some questions show two or three good sentences and ask which one says what you read.
+- After each answer, you read why that tense fits, and which words of the story point to it, such as « depuis » or « tout à coup ». A wrong tense also gets a line on what it would say there.
+- The groups that matter at your level are ticked at first. **Conditionnel passé** and **Subjonctif passé** wait until you tick them. Up to A2 you choose the form from a list. At B1 and B2 you type it once you do well in a group, and from C1 you type it from the start. **Change** has every choice.
+- What you miss comes up more often, and stories you've had wait until there are no others.
+- **Compare the tenses**, in **Grammar**, has one story with a tense for each moment in it, on a timeline. Press a tense to see what it says, the words it often goes with, and your notes on it.
+- **Conjugation** and **Which tense?** lead to each other, one for the forms and one for when to use them. Lessons, grammar points, and common mistakes lead to the group they are about, and each group can have notes.
+- It can be a tile on Today or a step of your routine, for one group or for any.
+
 ### Other practice
 
+- At B1 and B2, practice now asks a question from the level below or above from time to time, about one in ten, and more once you've finished your level. A label over it says "Easier" or "A little harder", with the level. The other questions are all of your own level, where about half used to be easier. A harder one never comes straight after a miss. It works in **Le or la?**, **Small words**, **Which tense?**, **Conjugation**, **Expressions**, **Constructions**, **Linking words**, and the mix in **Common mistakes**. If you pick the levels, the tenses, or a single group yourself, you only get those. **Mix in easier and harder questions** in Settings turns it off.
 - **Le or la?** suits your level better. From B1, a round has fewer of the easiest nouns, and **Endings only** starts with the endings that mislead most. Nouns you missed still come back first.
+- **An ending and its exceptions**, on the first page of **Le or la?**, is near your level too, with its examples: at B2, -ille has « la bataille » and « la merveille ». You can keep it in My notes with its pin.
+- The sentences of the day in **Small words** are near your level, the second one on a large window too, and each can be kept in My notes.
 - The mix in **Common mistakes** and the situations in **What would you say?** are now near your level. You can still open any of them from its list.
+- After the answers in **What would you say?**, **Learn these expressions** leads to the situation's page, where you can add them to your cards.
+- **Next** in **What would you say?** stays on the screen when the list of answers is long, so you don't have to scroll to the end for it.
 - From B1, the gaps in **Expressions**, **Constructions**, and **Linking words** start typed. They used to start typed from B2. If you chose how to answer them, that stays. A wrong choice there is less often a phrase that could be right too.
 - In **Conjugation**, the verb written out on the first page from B1 is an irregular one near your level, such as « résoudre » or « craindre ».
 
@@ -88,38 +119,69 @@ This version adds more than 400 cards and brings new cards in an order put toget
 ### Browse
 
 - **Browse** fits on a phone's screen until words keep slipping. The ways to find something, such as **Topics** and **Grammar**, are tiles, and the list of every word is called **All words** there.
-- The search puts the point of grammar first for "plus-que-parfait" and "if clauses", and "double pronouns" and "y and en" find their group in **Small words**.
+- The search puts the point of grammar first for "plus-que-parfait" and "if clauses", and "double pronouns" and "y and en" find their group in **Small words**. "Passé composé vs imparfait" finds its group in **Which tense?**
+- The search finds the parts of **Settings** by what is in them, such as "backup", "dark mode", or "daily goal".
 - In **Cards from a list**, « il vaut mieux que » finds its card, a word one letter away from a card, such as « gramaire », is offered it, and a line such as "This week's words:" above the list is skipped.
 - When you change your level in **Settings**, **Lessons** and **Reading** go to it.
 
 ### Today and your routine
 
+- You can use up to three routines at once, such as your own and one for each of two classes. When you have a routine and open another, you choose between using it beside yours and using it instead.
+- **Today** has the steps of all your routines in one list and says which routine each comes from. What you do for one counts for the others: if one asks for 10 right answers and another for 15, 15 are enough for both. Each routine keeps its own weeks, and a day is a rest day only when all of them rest.
+- **My routines** shows the routines in use, where you can put one first or pause it. To go back to one routine, pause the others. If you use one routine, nothing changes for you.
+- **Confetti** in Settings now covers your routine too, so the routine page no longer has a switch of its own for it. If you had turned off only that one, the confetti comes back until you turn it off in Settings.
 - When a new week of your routine starts, **Today** has a button for it, such as **Use week 4**, with what the week is about. The week still changes only when you choose it. After the last week, **Today** says that it's over.
 - **Paste a routine** is on **Add a step** as well, and the search finds it.
 - A routine you paste takes the place of the one in use if both have the same name, so a new message each week no longer fills **My routines**. Choose **Keep both** to have them both, or **Undo** to go back.
 - When you choose a lesson or a text for your routine, the search takes a point of grammar, such as « passé composé » or "COD", and the title in English or French. **Open the lesson** and **Open the text** show you what you're adding.
-- In a routine in weeks, the list of weeks says how many lessons and texts are left in the earlier ones.
+- In a routine in weeks, the list of weeks says how many lessons and texts are left in the earlier ones. On a narrow phone, **This week** goes under a week's date where it left the date too little room.
+- You can add, duplicate, move, and remove the weeks of a routine. **Edit**, above the list of weeks, lets you drag them or use a menu. The dates follow the order, holidays keep theirs, and each change can be undone.
+- A routine in weeks says when it starts, such as **Starts Monday 11 January**, on its page, in **My routines**, when you paste it, and on **Today**. Press that line to choose another Monday, and every week moves with it. You can also give dates to a routine that has none, or take them away.
+- When a routine you saved for later starts, **Today** offers it, with **Use week 1** and **Not now**. If you have a routine with steps, the new one goes beside it.
+- When you paste a routine that is already under way, you can keep its dates or begin at its first week now. When you paste a newer copy of one whose dates you have moved, you can keep yours.
+- Teachers can mark the dates of a routine as those of a class. Students are told so before they change them.
+- If you use a week before it starts, its lessons and texts now wait for their days, however far off. They used to be asked for at once when the week was more than a few days away.
+- You can share your progress in one routine. **Share my progress**, above its weeks, makes a picture of the lessons and texts you've done in it, for the whole routine or one week. **Share my progress** on **Progress** still covers everything.
+- When you share a routine again after removing a week, that week also goes from the routine of whoever pastes the message. Their app needs this version for that.
 - The message for a routine you share has a link to install OuiLearn, and says when a step needs a newer version. If your version leaves out some steps, update the app and paste the message again.
+- The routine step for situations is now called **What would you say?**, like the practice it asks for, and opens it. It used to open the list of situations.
 - While a routine has no steps, its days are rest days, so your routine streak carries on. They used to count as missed.
 - **Edit** on the practice tiles ends when you go to another page. The changes you made stay.
-- The guide for teachers opens with what to do in ten minutes, and lists the lessons that go with each group of small words.
+
+### Backups
+
+- A backup now has what you chose in each trainer, such as the tenses in **Conjugation**, the groups in **Small words** and **Which tense?**, typing, and how long a round is. Restoring an older backup leaves your choices as they are.
+- Sentences from lessons that you took out with **Exclude it again** stay out after you restore a backup made with this version.
+- If the app closes in the last moment of a restore, sentences you took out of your cards stay out. They could come back the next time you opened it.
+
+### Updates and guides
+
+- If you installed OuiLearn from a downloaded file instead of a store, **Today** says once a month how long ago it was last updated, with a link to the latest version. OuiLearn doesn't connect to the internet, so it can't look for one itself. You can turn this off with **Monthly update reminder**, under **Settings > General**.
+- On Android, Obtainium can keep OuiLearn up to date if you don't use a store. It is a free app that gets each new version from GitHub, and the install guide says how to set it up.
+- The guide for teachers opens with what to do in ten minutes, and lists the lessons that go with each group of **Small words** and **Which tense?**
 
 ### On a computer
 
 - Explanations, filters, and lists such as the endings of **Le or la?** open in a window over the page. They used to slide up from the bottom as on a phone. Tablets have the windows too.
 - Adding a step to your routine, long-term goals, reminders, and sharing or pasting a routine are windows as well. They used to take the whole page. ✕, Esc, or a click outside closes a window, but once you have typed something, a click outside leaves it open.
 - A word you click in a text is explained beside the text, so its sentence stays in sight. A click on another word shows that one at once.
-- When you build a sentence from tiles, the number keys pick the tiles, Backspace takes the last one back, and Enter checks the sentence.
+- When you build a sentence from tiles, the number keys pick the tiles, Backspace takes the last one back, and Enter checks the sentence. Shift and an arrow move the tile with the frame, and a right-click on a tile has a menu that does the same.
 - With a step open beside your routine, Esc closes the step. It used to leave the page.
 - Space after a click on **Undo** shows the answer. It used to press **Undo** again.
+- While OuiLearn is in the tray, no card is read aloud, and a text you listen to pauses.
+- Now and then, no key worked after the window came back from the tray until you clicked in it. OuiLearn now puts that right by itself. On Linux desktops with the older kind of tray, the keyboard also works as soon as OuiLearn opens.
+- Ctrl Enter starts studying after a click on a button too. It used to press that button again.
 
 ### Look
 
 - In French, times are on the 24-hour clock whatever your device is set to, and in Québec French a whole hour is « 19 h ».
 - In **Reading**, a text about France has a tag, as one about Québec does.
 - Spacing is more even on cards, tiles, and texts, and the small buttons for filters and levels are a little taller.
+- The card that starts a round in **Conjugation** names your level over its title, and **Change** has an outline.
 - On a phone held half open like a book, pages with two columns, such as **Browse** and **Progress**, meet at the fold.
-- Large text no longer breaks long synonyms on a small phone, and the four choices in **Easier words** stay in sight.
+- On a phone on its side, the reason after an answer stands beside the question. There was no room for it under the question.
+- Large text no longer breaks long synonyms or the times under **Hard** and **Good** on a small phone, and the four choices in **Easier words** stay in sight.
+- Many descriptions in Settings and on the practice, setup, and help pages are shorter, and those that only repeated their title are gone.
 
 ## 2.2.0 (versionCode 32)
 

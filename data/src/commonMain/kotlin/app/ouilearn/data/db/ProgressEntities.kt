@@ -28,6 +28,8 @@ data class LessonRecordEntity(
     val lastRun: Long,
     /** When the first run good enough to finish it ended. Null for one finished before version 7. */
     val doneAt: Long? = null,
+    /** The points of an earlier best run that gave more than this one. Null without one, and before version 9. */
+    val points: Int? = null,
 )
 
 /** A lesson marked done or not done by hand, over what its runs say. */

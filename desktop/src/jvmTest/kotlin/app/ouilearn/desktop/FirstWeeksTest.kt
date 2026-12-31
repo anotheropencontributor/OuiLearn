@@ -148,7 +148,7 @@ class FirstWeeksTest {
             click("Change")
             click("Two weeks to get going")
             click("Start today")
-            waitFor("2 weeks from", substring = true)
+            waitFor("2 weeks · Starts today")
             assertFalse(shows("Flashcards, and on most days a lesson, a text, or some practice"))
         }
     }

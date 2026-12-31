@@ -28,6 +28,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -61,14 +62,13 @@ import app.ouilearn.ui.components.AnswerChoice
 import app.ouilearn.ui.components.AnswerKeys
 import app.ouilearn.ui.components.AnswerLink
 import app.ouilearn.ui.components.AnswerPanel
+import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.Ask
 import app.ouilearn.ui.components.CentredColumn
 import app.ouilearn.ui.components.CentredLine
 import app.ouilearn.ui.components.ChoiceKeyHint
 import app.ouilearn.ui.components.ComeInWith
-import app.ouilearn.ui.components.EndChoices
-import app.ouilearn.ui.components.EndPage
-import app.ouilearn.ui.components.EndScore
+import app.ouilearn.ui.components.EndRound
 import app.ouilearn.ui.components.EndSound
 import app.ouilearn.ui.components.EqualButtons
 import app.ouilearn.ui.components.FeatureInfo
@@ -77,6 +77,7 @@ import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.KeepRound
 import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.KeyHint
+import app.ouilearn.ui.components.LocalAside
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.QuestionPage
 import app.ouilearn.ui.components.QuietAfterwards
@@ -145,9 +146,7 @@ import app.ouilearn.ui.res.mistakes_accent
 import app.ouilearn.ui.res.mistakes_correct
 import app.ouilearn.ui.res.mistakes_incorrect
 import app.ouilearn.ui.res.mistakes_you_answered
-import app.ouilearn.ui.res.phrase_results_all_right
 import app.ouilearn.ui.res.report_title_question
-import app.ouilearn.ui.res.round_first_try
 import app.ouilearn.ui.res.round_question_of
 import app.ouilearn.ui.res.word_add
 import app.ouilearn.ui.theme.ExampleStyle
@@ -161,7 +160,7 @@ import org.jetbrains.compose.resources.stringResource
  * questions. With [preset] tenses, from a lesson or a routine, it starts with them at once.
  */
 @Composable
-fun ConjugationScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, onOpenLesson: (String) -> Unit = {}, preset: Set<VerbTense> = emptySet(), verb: String? = null) {
+fun ConjugationScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, onOpenLesson: (String) -> Unit = {}, onOpenLink: (AppLink) -> Unit = {}, preset: Set<VerbTense> = emptySet(), verb: String? = null) {
     val container = appContainer()
     val vm = appViewModel {
         ConjugationViewModel(
@@ -179,7 +178,7 @@ fun ConjugationScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, on
     var changing by rememberSaveable { mutableStateOf(false) }
     QuietAfterwards()
     KeepRound(vm::saved, vm::restore)
-    LaunchedEffect(settings?.levels, settings?.region) { settings?.let { vm.loadVerbs(it) } }
+    LaunchedEffect(settings?.levels, settings?.region, settings?.startLevel, settings?.mixLevels, settings?.finishedLevels) { settings?.let { vm.loadVerbs(it) } }
     // Opened from a "Practise it" link or from the search: start at once with its tenses or its verb, the first time only.
     var presetUsed by rememberSaveable { mutableStateOf(false) }
     // The page stays empty until then: its first page would only flash by.
@@ -249,7 +248,7 @@ fun ConjugationScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, on
             val s = settings ?: return@PageScaffold
             if (starting) return@PageScaffold StillReading(padding)
             if (!started && !changing) {
-                ConjugationStart(vm, verbs, beginning, padding, s, onChange = { vm.stop(); changing = true }, onOpenEntry)
+                ConjugationStart(vm, verbs, beginning, padding, s, onChange = { vm.stop(); changing = true }, onOpenEntry, onOpenLink)
                 return@PageScaffold
             }
             CentredColumn(padding, Modifier.imePadding(), overview = if (started && end == null) { { DrillStatus(vm, onSetup = { vm.stop(); changing = true }) } } else null, halves = started) {
@@ -274,10 +273,7 @@ private fun Finished(vm: ConjugationViewModel, end: ConjugationEnd, settings: Se
     val container = appContainer()
     val inQueue by container.study.observeInQueue().collectAsStateWithLifecycle(emptySet())
     EndSound(settings)
-    EndPage(
-        foot = { EndChoices(if (end.missed.isEmpty()) null else ({ vm.practiseMissed() }), { vm.again() }, onDone) },
-    ) {
-        EndScore(end.right, end.asked, stringResource(if (end.missed.isEmpty()) Res.string.phrase_results_all_right else Res.string.round_first_try))
+    EndRound(end.right, end.asked, allRight = end.missed.isEmpty(), onMissed = { vm.practiseMissed() }, onAgain = { vm.again() }, onDone) {
         ReviewList(
             missedHeading(end.missed.size),
             end.missed.map { q ->
@@ -362,7 +358,7 @@ private fun Drill(vm: ConjugationViewModel, settings: Settings, onOpenEntry: (St
         }
     }
 
-    QuestionPage(
+    CompositionLocalProvider(LocalAside provides current.aside) { QuestionPage(
         key = key,
         answered = answer != null,
         onNext = vm::next,
@@ -436,7 +432,7 @@ private fun Drill(vm: ConjugationViewModel, settings: Settings, onOpenEntry: (St
                 }
             }
         }
-    }
+    } }
 }
 
 @Composable

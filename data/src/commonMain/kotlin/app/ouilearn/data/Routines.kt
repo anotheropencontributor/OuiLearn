@@ -17,7 +17,7 @@ import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineStep
 
 /**
- * Changes from one routine to another, as one save each. Only the name, steps, and days change: the
+ * Changes from one routine to another, and to several at once, as one save each. Only the name, steps, and days change: the
  * learner's goals, reminders, level, daily goal, and new words a day stay, and so do the days already
  * done. The routine that was in use is kept, to go back to.
  */
@@ -32,16 +32,43 @@ class Routines(
      * Uses [plan] from now on, a new one or one of those saved, which is as it was left. The lessons
      * and texts in [again] are done already, and are to be done once more. Returns the settings before,
      * for [undo], or null when there is no room to keep the routine in use now. One that [replaces] it is a
-     * newer version of it, so the old one isn't kept.
+     * newer version of it, so the old one isn't kept. [at] is the place among [Settings.routinesInUse] of the one
+     * that it takes the place of. A course that is in use already goes on where it is.
      */
-    suspend fun use(plan: Routine, again: Set<RoutineStep> = emptySet(), replaces: Boolean = false): Settings? {
+    suspend fun use(plan: Routine, again: Set<RoutineStep> = emptySet(), replaces: Boolean = false, at: Int = 0): Settings? {
         val before = settings.current()
-        val held = replaces || isHeld(before.routine)
-        if (!before.hasRoomToUse(plan, held)) return null
+        val place = before.placeOfCourse(plan) ?: at
+        val held = replaces || isHeld(before.routinesInUse.getOrNull(place) ?: return null)
+        if (!before.hasRoomToUse(plan, held, place)) return null
         val new = plan.asking(again, before)
-        settings.update { it.usingRoutine(new, held) ?: it }
+        settings.update { it.usingRoutine(new, held, place) ?: it }
         return before
     }
+
+    /** Uses [plan] from now on beside those in use, as [use] does in the place of one. Null when no more can be. */
+    suspend fun useBeside(plan: Routine, again: Set<RoutineStep> = emptySet()): Settings? {
+        val before = settings.current()
+        if (before.placeOfCourse(plan) != null) return use(plan, again)
+        if (before.usingBeside(plan) == null) return null
+        val new = plan.asking(again, before)
+        settings.update { it.usingBeside(new) ?: it }
+        return before
+    }
+
+    /** Stops using the routine at [at] among [Settings.routinesInUse], and saves it for later. The last one stays. Returns the settings before, for [undo]. */
+    suspend fun pause(at: Int): Settings? {
+        val before = settings.current()
+        val held = isHeld(before.routinesInUse.getOrNull(at) ?: return null)
+        if (before.pausing(at, held) == null) return null
+        settings.update { it.pausing(at, held) ?: it }
+        return before
+    }
+
+    /** Puts the routine at [at] among [Settings.routinesInUse] before the others, so that its steps come first. */
+    suspend fun putFirst(at: Int) = settings.update { it.puttingFirst(at) }
+
+    /** Changes the routine in use that has the number [beside], or the first one. */
+    suspend fun change(beside: Int?, change: (Routine) -> Routine) = settings.update { it.changing(beside, change) }
 
     /** Whether [routine] is a week of a course as it is there, so that nothing is lost when another takes its place. */
     suspend fun isHeld(routine: Routine): Boolean = weekOf(routine)?.has(routine) == true
@@ -71,55 +98,55 @@ class Routines(
         return {
             settings.update { s ->
                 val now = s.savedRoutines
-                if (now.size >= Routine.MAX_SAVED || now.any { it.samePlanAs(plan) }) s else s.copy(savedRoutines = now.take(at) + before[at] + now.drop(at))
+                if (now.size + s.besideRoutines.size >= Routine.MAX_SAVED || now.any { it.samePlanAs(plan) }) s else s.copy(savedRoutines = now.take(at) + before[at] + now.drop(at))
             }
         }
     }
 
     /**
-     * Puts the steps of [plan] that the routine doesn't have after its own. A lesson or text in [again]
+     * Puts the steps of [plan] that the learner's own routine ([Settings.ownRoutine]) doesn't have after its own. A lesson or text in [again]
      * that it has already is asked for once more too. Returns the settings before, for [undo].
      */
     suspend fun add(plan: Routine, again: Set<RoutineStep> = emptySet()): Settings {
         val before = settings.current()
         val new = plan.asking(again, before)
         settings.update { s ->
-            val all = s.routine.plusSteps(new)
-            s.copy(routine = all.copy(enabled = true, items = all.items.map { if (it.step in again) it.copy(again = true) else it }))
+            s.changing(s.ownRoutine.beside) { own ->
+                val all = own.plusSteps(new)
+                all.copy(items = all.items.map { if (it.step in again) it.copy(again = true) else it })
+            }.let { it.copy(routine = it.routine.copy(enabled = true)) }
         }
         return before
     }
 
     /** Adds one step at the end, from the routine's own page. A routine that is turned off stays off. */
-    suspend fun add(step: RoutineStep, again: Boolean) {
+    suspend fun add(step: RoutineStep, again: Boolean, beside: Int? = null) {
         if (again) activity.forgetToday(setOf(step))
-        settings.update { it.copy(routine = it.routine.plusSteps(Routine(days = it.routine.days, items = listOf(RoutineItem(step.kind, of = step.of, again = again))))) }
+        change(beside) { it.plusSteps(Routine(days = it.days, items = listOf(RoutineItem(step.kind, of = step.of, again = again)))) }
     }
 
     /** Puts the routine and those kept besides it back to what they were in [before]. */
     suspend fun undo(before: Settings) = settings.update {
-        it.copy(routine = it.routine.using(before.routine).copy(enabled = before.routine.enabled), savedRoutines = before.savedRoutines)
+        it.copy(routine = it.routine.using(before.routine).copy(enabled = before.routine.enabled), savedRoutines = before.savedRoutines, besideRoutines = before.besideRoutines)
     }
 
     /** Takes the lessons and texts in [done] out of the routine, which goes on with the rest. */
-    suspend fun carryOn(done: Set<RoutineStep>) = settings.update { s ->
-        s.copy(routine = s.routine.copy(items = s.routine.items.filterNot { it.kind.named && it.step in done }))
-    }
+    suspend fun carryOn(done: Set<RoutineStep>, beside: Int? = null) = change(beside) { r -> r.copy(items = r.items.filterNot { it.kind.named && it.step in done }) }
 
     /** Asks for the lesson or text [step] from the next [isoDay] on, or at once without one. */
-    suspend fun startOn(step: RoutineStep, isoDay: Int?) {
+    suspend fun startOn(step: RoutineStep, isoDay: Int?, beside: Int? = null) {
         val today = today(settings.current())
-        settings.update { s -> s.copy(routine = s.routine.copy(items = s.routine.items.map { if (it.step == step && it.kind.named) it.startingOn(isoDay, today) else it })) }
+        change(beside) { r -> r.copy(items = r.items.map { if (it.step == step && it.kind.named) it.startingOn(isoDay, today) else it }) }
     }
 
     private fun today(s: Settings): Long = StudyDay(s.dayStartHour).dayNumber(clock())
 
     private fun Routine.asking(again: Set<RoutineStep>, s: Settings): Routine {
         // What a saved one still asks for can have been done today, while another was in use.
-        val left = (s.savedRoutines + s.routine).firstOrNull { it.samePlanAs(this) }?.items.orEmpty().associateBy { it.step }
+        val left = (s.savedRoutines + s.routinesInUse).firstOrNull { it.samePlanAs(this) }?.items.orEmpty().associateBy { it.step }
         activity.forgetToday(again.filterNotTo(HashSet()) { left[it]?.again == true })
         val today = today(s)
-        return copy(items = items.map { it.resumedOn(today, left[it.step]).copy(again = it.again || it.step in again) })
+        return copy(items = items.map { it.resumedOn(today, left[it.step], ofCourse = course != null).copy(again = it.again || it.step in again) })
     }
 }
 
@@ -129,22 +156,90 @@ class Routines(
  *
  * The one before isn't saved when it is [held] by the course it is a week of. A week that the learner
  * changed is, but only the last of a course, or a course would fill the saved routines.
+ *
+ * With several in use, [plan] takes the place of the one [at] this place among them.
  */
-internal fun Settings.usingRoutine(plan: Routine, held: Boolean = false): Settings? {
-    if (routine.enabled && routine.samePlanAs(plan)) return copy(routine = routine.using(plan))
-    val leaves = held || routine.items.isEmpty() || routine.samePlanAs(plan)
+internal fun Settings.usingRoutine(plan: Routine, held: Boolean = false, at: Int = 0): Settings? {
+    val old = routinesInUse.getOrNull(at) ?: return null
+    if (routinesInUse.withIndex().any { (i, it) -> i != at && it.samePlanAs(plan) }) return null
+    if (routine.enabled && old.samePlanAs(plan)) return replacing(at, plan)
+    val leaves = held || old.items.isEmpty() || old.samePlanAs(plan)
     val others = savedRoutines.filterNot {
-        it.samePlanAs(plan) || it.samePlanAs(routine) || (!leaves && it.course != null && it.course == routine.course && plan.course == routine.course)
+        it.samePlanAs(plan) || it.samePlanAs(old) || (!leaves && it.course != null && it.course == old.course && plan.course == old.course)
     }
-    val saved = if (leaves) others else listOf(routine.plan()) + others
-    if (saved.size > Routine.MAX_SAVED) return null
-    return copy(routine = routine.using(plan), savedRoutines = saved)
+    val saved = if (leaves) others else listOf(old.plan()) + others
+    if (saved.size + besideRoutines.size > Routine.MAX_SAVED) return null
+    return replacing(at, plan).copy(savedRoutines = saved)
 }
 
+/** These settings with [plan] in the place [at] among [Settings.routinesInUse]. Using one switches them all on. */
+private fun Settings.replacing(at: Int, plan: Routine): Settings =
+    if (at == 0) copy(routine = routine.using(plan))
+    else copy(routine = routine.copy(enabled = true), besideRoutines = besideRoutines.mapIndexed { i, old -> if (i == at - 1) plan.plan().copy(beside = old.beside) else old })
+
+/** These settings with [plan] in use after the others, or null when as many are as can be, it is one of them, or there is no room to keep it. */
+fun Settings.usingBeside(plan: Routine): Settings? {
+    if (routinesInUse.size >= Routine.MAX_IN_USE || routinesInUse.any { it.samePlanAs(plan) }) return null
+    val saved = savedRoutines.filterNot { it.samePlanAs(plan) }
+    if (saved.size + besideRoutines.size >= Routine.MAX_SAVED) return null
+    return copy(routine = routine.copy(enabled = true), besideRoutines = besideRoutines + plan.sanitized().plan().copy(beside = freeNumber), savedRoutines = saved)
+}
+
+/** The number that the next routine gets beside the others in use. */
+val Settings.freeNumber: Int get() = (1..Routine.MAX_IN_USE).first { n -> besideRoutines.none { it.beside == n } }
+
+/** These settings without the routine [at] this place among those in use. It is the first of the saved ones then, unless it is [held] by its course. The only one in use stays. */
+internal fun Settings.pausing(at: Int, held: Boolean = false): Settings? {
+    val old = routinesInUse.getOrNull(at)?.takeIf { besideRoutines.isNotEmpty() } ?: return null
+    val saved = if (held || old.items.isEmpty()) savedRoutines else listOf(old.plan()) + savedRoutines.filterNot { it.samePlanAs(old) }
+    return if (at == 0) copy(routine = routine.using(besideRoutines.first()).copy(enabled = routine.enabled), besideRoutines = besideRoutines.drop(1), savedRoutines = saved)
+    else copy(besideRoutines = besideRoutines.filterIndexed { i, _ -> i != at - 1 }, savedRoutines = saved)
+}
+
+/** These settings with the routine [at] this place before the others in use. The goals and the switches are for all of them, and stay. */
+internal fun Settings.puttingFirst(at: Int): Settings {
+    val new = besideRoutines.getOrNull(at - 1) ?: return this
+    return copy(routine = routine.using(new).copy(enabled = routine.enabled), besideRoutines = listOf(routine.plan().copy(beside = new.beside)) + (besideRoutines - new))
+}
+
+/** These settings with each routine in use changed. */
+internal fun Settings.changingInUse(change: (Routine) -> Routine): Settings =
+    copy(routine = change(routine), besideRoutines = besideRoutines.map { change(it).copy(beside = it.beside) })
+
+/** These settings with the routine in use changed that has the number [beside], or the first one without a number. Its goals and switches are those of the first. */
+internal fun Settings.changing(beside: Int?, change: (Routine) -> Routine): Settings {
+    if (beside == null) return copy(routine = change(routine))
+    val new = change(usedAs(beside) ?: return this)
+    return copy(
+        routine = routine.copy(enabled = new.enabled, goals = new.goals, remindOnRoutineDaysOnly = new.remindOnRoutineDaysOnly, confetti = new.confetti),
+        besideRoutines = besideRoutines.map { if (it.beside == beside) new.plan().copy(beside = beside) else it },
+    )
+}
+
+/** The routine in use that has the number [beside], or the first one without a number, with the goals and switches they share. */
+fun Settings.usedAs(beside: Int?): Routine? =
+    if (beside == null) routine else besideRoutines.firstOrNull { it.beside == beside }?.let { routine.using(it).copy(enabled = routine.enabled, beside = beside) }
+
+/** Where among those in use the course is that [plan] is a week of. It is in use once at most. */
+internal fun Settings.placeOfCourse(plan: Routine): Int? = plan.course?.let { course -> routinesInUse.indexOfFirst { it.course == course } }?.takeIf { it >= 0 }
+
+/** The routine that the learner's own steps go into: the first one in use that isn't a week of a course, or else the first. */
+val Settings.ownRoutine: Routine get() = routinesInUse.firstOrNull { it.course == null } ?: routine
+
+/** The routine whose place [plan] takes: the week in use of the same course, or else the first one. */
+fun Settings.replacedBy(plan: Routine): Routine = routinesInUse[placeOfCourse(plan) ?: 0]
+
+/** The routine in use that is a week of the course [id]. */
+fun Settings.weekInUse(id: String?): Routine? = id?.let { routinesInUse.firstOrNull { it.course == id } }
+
+/** Whether the learner has something else in use that [plan] can go beside. Flashcards alone are no routine to keep. */
+fun Settings.goesBeside(plan: Routine): Boolean =
+    placeOfCourse(plan) == null && routinesInUse.none { it.samePlanAs(plan) } && (besideRoutines.isNotEmpty() || routine.enabled && !routine.onlyFlashcards)
+
 /** Whether [plan] can take the place of the routine in use, which is kept too unless its course holds it. */
-fun Settings.hasRoomToUse(plan: Routine, held: Boolean = false): Boolean = usingRoutine(plan, held) != null
+fun Settings.hasRoomToUse(plan: Routine, held: Boolean = false, at: Int = 0): Boolean = usingRoutine(plan, held, placeOfCourse(plan) ?: at) != null
 
 /** These settings with [plan] first among the saved routines, unless it is there or there is no room. */
 internal fun Settings.savingRoutine(plan: Routine): Settings =
-    if (savedRoutines.size >= Routine.MAX_SAVED || savedRoutines.any { it.samePlanAs(plan) }) this
+    if (savedRoutines.size + besideRoutines.size >= Routine.MAX_SAVED || savedRoutines.any { it.samePlanAs(plan) }) this
     else copy(savedRoutines = listOf(plan.sanitized().plan()) + savedRoutines)

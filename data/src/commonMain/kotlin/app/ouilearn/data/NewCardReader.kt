@@ -124,22 +124,47 @@ internal class NewCardReader(
         return (words.take(ordinary) + opening + words.drop(ordinary)).distinctBy { it.entryId }
     }
 
-    private fun canOpen(card: CardEntity): Boolean =
+    /**
+     * The [FIRST_WORDS] a beginner with topics in focus hasn't met, one card a word. The words of those topics come before all
+     * others, so « bonjour » would wait until a long topic has been started. Behind these come the ones met on an earlier day, in
+     * their other direction, which would wait as long. Random order keeps to chance.
+     */
+    suspend fun firstWords(): List<CardEntity> {
+        if (settings.topics.isEmpty() || order == NewCardOrder.Random) return emptyList()
+        if (settings.startLevel != Level.A1 || Level.A1 !in settings.levels) return emptyList()
+        val studied = db.entries().getAll(FIRST_WORDS).filter { it.deck in scope.decks && it.type in scope.types && it.region in scope.regions }.mapTo(HashSet()) { it.id }
+        val cards = db.cards().forEntries(FIRST_WORDS).filter { it.entryId in studied }
+        val started = cards.filter { it.isFirstOfWord && it.introducedAt != null }.mapTo(HashSet()) { it.entryId }
+        return cards.filter { it.entryId !in busy && if (turns.staggered && it.entryId in started) isNew(it) else canOpen(it) }
+            .sortedWith(compareBy({ it.entryId in started }, { FIRST_WORDS.indexOf(it.entryId) }, { it.direction })).distinctBy { it.entryId }
+    }
+
+    private fun canOpen(card: CardEntity): Boolean = isNew(card) && (!turns.staggered || card.isFirstOfWord)
+
+    private fun isNew(card: CardEntity): Boolean =
         card.state == CardState.New && card.flag == Flag.None && card.priority == 0 && card.entryId !in met &&
-            card.direction != Direction.Listening && card.direction.name in directions && (!turns.staggered || card.isFirstOfWord)
+            card.direction != Direction.Listening && card.direction.name in directions
 
     /** [words] and [phrases] of each level mixed, going on from what the learner has started ([mixPhrases]). */
-    private suspend fun mixed(words: List<CardEntity>, phrases: List<CardEntity>, topic: String?): List<CardEntity> {
+    private suspend fun mixed(allWords: List<CardEntity>, corePhrases: List<CardEntity>, topic: String?): List<CardEntity> {
+        // « Oui » counts as one of a beginner's first phrases, and so does the one they learnt in setup.
+        val early = settings.startLevel == Level.A1 && topic == null && settings.topics.isEmpty()
+        val yes = if (early) allWords.filter { it.entryId == SECOND && canOpen(it) } else emptyList()
+        val words = allWords - yes.toSet()
+        val phrases = if (yes.isEmpty()) corePhrases else afterFirst(corePhrases, yes)
         val cards = words + phrases
         val entries = db.entries().getAll(cards.map { it.entryId }).associateBy { it.id }
-        val counts = started()
+        val yesStarted = settings.startLevel == Level.A1 && db.cards().forEntry(SECOND).any { it.introducedAt != null }
+        val counts = if (yesStarted) started().mapValues { (level, it) -> if (level == Level.A1.name) it.withPhrase() else it } else started()
         // A topic's words and those asked for are lists of their own, far from the numbers of a whole level.
         val shares = settings.sharesPhrases && topic == null
         // A word that comes back in its other direction is no longer among those left. It would take the turn of one that is.
         val back = if (shares) cards.map { it.entryId }.chunked(QUERY_CHUNK).flatMapTo(HashSet()) { db.cards().touchedAmong(it) } else emptySet()
         val groups = cards.associateWith { group(it, entries[it.entryId], comesBack = it.entryId in back) }
-        val left = if (shares) left(groups.values.filter { it >= ORDINARY_CARDS }.toSet()) else emptyMap()
-        // A beginner's first cards are « bonjour » and « merci », not « être » and « pas ».
+        val counted = if (shares) left(groups.values.filter { it >= ORDINARY_CARDS }.toSet()) else emptyMap()
+        val yesGroup = yes.firstOrNull()?.let(groups::getValue)
+        val left = counted.mapValues { (group, it) -> if (group == yesGroup) Left(it.words - 1, it.phrases + 1) else it }
+        // A beginner's first cards are « bonjour » and « oui », not « être » and « pas ».
         val firstCards = if (settings.startLevel == Level.A1) ORDINARY_CARDS + NOT_MET else null
         return mixPhrases(
             words.sortedBy(groups::getValue), phrases.sortedBy(groups::getValue), settings.phraseEvery, groups::getValue,
@@ -148,6 +173,15 @@ internal class NewCardReader(
             left = left::get,
         ) { counts[levelOf(it)?.name] ?: Started(0, 0) }
     }
+
+    /** [phrases] with [cards] behind « bonjour », or first of the ordinary ones once that has been met. */
+    private fun afterFirst(phrases: List<CardEntity>, cards: List<CardEntity>): List<CardEntity> {
+        val hello = phrases.indexOfLast { it.entryId == FIRST_WORDS.first() }
+        val at = if (hello >= 0) hello + 1 else phrases.indexOfFirst { it.priority == 0 && !it.entryId.startsWith(DeckRepository.CUSTOM_PREFIX) }.let { if (it < 0) phrases.size else it }
+        return phrases.take(at) + cards + phrases.drop(at)
+    }
+
+    private fun Started.withPhrase() = Started(words = words - 1, phrases = phrases + 1)
 
     /**
      * The place of [card] in the mix, lower first: asked for, with a list, or neither; the learner's own; from their
@@ -193,6 +227,15 @@ internal class NewCardReader(
          * numbers to ten and « où sont les toilettes ? ».
          */
         const val EARLY_CARDS = 150
+
+        /** « Oui » is in the frequency deck, and is dealt with the first phrases, after « bonjour ». */
+        private const val SECOND = "lx-oui-adv"
+
+        /** What a beginner says to anyone on the first day. With topics in focus, these take turns with the words of the topics. */
+        val FIRST_WORDS = listOf(
+            "bonjour", SECOND, "merci", "lx-non-adv", "s-il-vous-plait", "au-revoir", "salut", "je-m-appelle", "comment-ca-va",
+            "bienvenue-chez-nous", "excusez-moi",
+        )
 
         /** The first words of a new beginner who takes the most frequent words first ([NewCardOrder.ByFrequency]). */
         val OPENING_WORDS = listOf(

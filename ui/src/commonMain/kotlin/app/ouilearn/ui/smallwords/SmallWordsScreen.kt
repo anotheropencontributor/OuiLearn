@@ -95,7 +95,6 @@ import app.ouilearn.ui.components.TrainerHeading
 import app.ouilearn.ui.components.TrainerLayout
 import app.ouilearn.ui.components.TrainerPage
 import app.ouilearn.ui.components.appContainer
-import app.ouilearn.ui.components.detailLine
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.keepsScrollArrowOff
@@ -118,12 +117,10 @@ import app.ouilearn.ui.res.conj_fewer_tenses
 import app.ouilearn.ui.res.gender_mode_infinite
 import app.ouilearn.ui.res.places_cities
 import app.ouilearn.ui.res.places_cities_body
-import app.ouilearn.ui.res.places_endless_help
 import app.ouilearn.ui.res.places_how_many
 import app.ouilearn.ui.res.places_intro
 import app.ouilearn.ui.res.places_masculine_e
 import app.ouilearn.ui.res.places_round
-import app.ouilearn.ui.res.places_round_help
 import app.ouilearn.ui.res.places_rule_a
 import app.ouilearn.ui.res.places_rule_a_la
 import app.ouilearn.ui.res.places_rule_au
@@ -133,12 +130,15 @@ import app.ouilearn.ui.res.places_two_ways
 import app.ouilearn.ui.res.places_two_ways_body
 import app.ouilearn.ui.res.small_words_title
 import app.ouilearn.ui.res.trainer_recommended
+import app.ouilearn.ui.res.trainer_until_stop
 import app.ouilearn.ui.res.words_all
 import app.ouilearn.ui.res.words_answer_choose
-import app.ouilearn.ui.res.words_answer_choose_help
 import app.ouilearn.ui.res.words_answer_typing
 import app.ouilearn.ui.res.words_answer_typing_help
-import app.ouilearn.ui.res.words_mixed
+import app.ouilearn.ui.res.words_endless_from
+import app.ouilearn.ui.res.words_endless_from_groups
+import app.ouilearn.ui.res.words_from
+import app.ouilearn.ui.res.words_from_groups
 import app.ouilearn.ui.res.words_or_one
 import app.ouilearn.ui.res.words_practise
 import app.ouilearn.ui.res.words_rule_of
@@ -202,15 +202,16 @@ fun SmallWordsScreen(onBack: () -> Unit, onPractise: (words: String?, endless: B
                 padding,
                 card = {
                     val groups = practice.groupsFor(s.startLevel)
-                    val typing = stringResource(if (practice.typesFor(s.startLevel)) Res.string.words_answer_typing else Res.string.words_answer_choose)
                     TrainerCard(
-                        if (groups.size <= NAMED) groups.map { unbroken(stringResource(it.title)) }.joinToString("\u00A0· ") else stringResource(Res.string.words_mixed, groups.size),
-                        listOfNotNull(
-                            stringResource(Res.string.trainer_recommended, s.startLevel.name).takeIf { groups == WordGroup.startingAt(s.startLevel) },
-                            detailLine(typing, lengthName(practice.endless).replaceFirstChar(Char::lowercase)),
-                        ),
+                        when {
+                            groups.size > NAMED -> stringResource(if (practice.endless) Res.string.words_endless_from_groups else Res.string.words_from_groups, groups.size)
+                            else -> stringResource(if (practice.endless) Res.string.words_endless_from else Res.string.words_from)
+                        },
+                        if (practice.endless) listOf(stringResource(Res.string.trainer_until_stop)) else emptyList(),
                         onStart = startChosen,
                         onChange = { changing = true },
+                        label = stringResource(Res.string.trainer_recommended, s.startLevel.name).takeIf { groups == WordGroup.startingAt(s.startLevel) },
+                        parts = if (groups.size <= NAMED) groups.map { stringResource(it.title) } else emptyList(),
                         result = s.trainerResults[Trainer.SmallWords],
                         more = { AddToDay(TodayTile.SmallWords, RoutineKind.SmallWords) },
                     )
@@ -260,11 +261,6 @@ fun SmallWordsScreen(onBack: () -> Unit, onPractise: (words: String?, endless: B
     BackHandler(enabled = changing) { leave() }
 }
 
-/** « Qui or que » keeps to one line. A longer name may break, or large letters would have no room for it. */
-private fun unbroken(name: String): String = if (name.length <= SHORT_NAME) name.replace(' ', '\u00A0') else name
-
-private const val SHORT_NAME = 12
-
 /** How many groups the card names. A longer list would be read by nobody. */
 private const val NAMED = 4
 
@@ -304,19 +300,16 @@ private fun ColumnScope.Setup(practice: SmallWordsPractice, level: Level, onChoo
     }
     SetupTitle(stringResource(Res.string.conj_answer_title))
     val typing = practice.typesFor(level)
-    OptionRow(stringResource(Res.string.words_answer_choose), stringResource(Res.string.words_answer_choose_help), selected = !typing) { onChoose(practice.copy(typing = false)) }
+    OptionRow(stringResource(Res.string.words_answer_choose), null, selected = !typing) { onChoose(practice.copy(typing = false)) }
     OptionRow(stringResource(Res.string.words_answer_typing), stringResource(Res.string.words_answer_typing_help), selected = typing) { onChoose(practice.copy(typing = true)) }
     SetupTitle(stringResource(Res.string.places_how_many))
     listOf(false, true).forEach { endless ->
-        OptionRow(lengthName(endless), lengthHelp(endless), selected = endless == practice.endless) { onChoose(practice.copy(endless = endless)) }
+        OptionRow(lengthName(endless), null, selected = endless == practice.endless) { onChoose(practice.copy(endless = endless)) }
     }
 }
 
 @Composable
 private fun lengthName(endless: Boolean) = stringResource(if (endless) Res.string.gender_mode_infinite else Res.string.places_round)
-
-@Composable
-private fun lengthHelp(endless: Boolean) = stringResource(if (endless) Res.string.places_endless_help else Res.string.places_round_help)
 
 /** About how high the panel of a sentence is. */
 private val SENTENCE_HEIGHT = 112.dp

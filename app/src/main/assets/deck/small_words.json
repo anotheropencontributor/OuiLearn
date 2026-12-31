@@ -1,5 +1,5 @@
 {
- "version": 9,
+ "version": 15,
  "license": "CC BY-SA 4.0",
  "reasons": {
   "du-de:masculine": {
@@ -51,8 +51,8 @@
    "fr": "« {x} » se termine déjà par de, qui devient d' devant un son de voyelle."
   },
   "du-de:most": {
-   "en": "« {x} » is the exception: it keeps the article, so des.",
-   "fr": "« {x} » fait exception et garde l'article : des."
+   "en": "« {x} » is an exception among quantities: it keeps the article, so des.",
+   "fr": "« {x} » fait exception parmi les quantités et garde l'article : des."
   },
   "me-te-se:subject": {
    "en": "The pronoun goes with the subject: {x} … {a}.",
@@ -123,40 +123,40 @@
    "fr": "« {x} » est pluriel : ces."
   },
   "ce-cet:that": {
-   "en": "Ça stands for a thing you don't name. Cela is the same word in writing. Ce needs a noun, or être, after it.",
-   "fr": "« Ça » remplace une chose qu'on ne nomme pas. « Cela » est le même mot, surtout à l'écrit. « Ce » est suivi d'un nom ou du verbe être."
+   "en": "Ça stands for a thing you don't name. Cela means the same, mostly in writing.",
+   "fr": "« Ça » remplace une chose qu'on ne nomme pas. « Cela » veut dire la même chose, surtout à l'écrit."
   },
   "ce-cet:noun": {
    "en": "Before a noun with its own small word, such as « {x} », it is c'est, for people too.",
    "fr": "Devant un nom avec son déterminant, comme « {x} », on dit c'est, même pour une personne."
   },
   "ce-cet:job": {
-   "en": "« {x} » has no un or une here, so it is {a}. With an article, it would be c'est.",
-   "fr": "« {x} » n'a pas d'article ici, donc {a}. Avec un article, on dirait c'est."
+   "en": "« {x} » has no un or une here, so it is {a}.",
+   "fr": "« {x} » n'a pas d'article ici, donc {a}."
   },
   "ce-cet:person": {
-   "en": "This says where or how one person is, so {a}. C'est goes before a noun.",
-   "fr": "On dit où ou comment est une personne, donc {a}. « C'est » va devant un nom."
+   "en": "This says where or how one person is, so {a}.",
+   "fr": "On dit où ou comment est une personne, donc {a}."
   },
   "ce-cet:clock": {
    "en": "The time takes il est.",
    "fr": "Pour l'heure, on dit il est."
   },
   "ce-cet:sounds_se": {
-   "en": "This is the pronoun of the verb « {x} »: se. Ce goes before a noun.",
-   "fr": "C'est le pronom du verbe « {x} » : se. « Ce » va devant un nom."
+   "en": "This is the pronoun of the verb « {x} »: se.",
+   "fr": "C'est le pronom du verbe « {x} » : se."
   },
   "ce-cet:sounds_ce": {
-   "en": "This points at « {x} », a noun: ce. Se goes before a verb.",
-   "fr": "On montre « {x} », un nom : ce. « Se » va devant un verbe."
+   "en": "This points at « {x} », a noun: ce.",
+   "fr": "On montre « {x} », un nom : ce."
   },
   "ce-cet:sounds_ses": {
-   "en": "His or her own « {x} »: ses. Ces points at things.",
-   "fr": "« {x} » est à lui ou à elle : ses. « Ces » sert à montrer."
+   "en": "His or her own « {x} »: ses.",
+   "fr": "« {x} » est à lui ou à elle : ses."
   },
   "ce-cet:sounds_ces": {
-   "en": "This points at « {x} »: ces. Ses would be his or her own.",
-   "fr": "On montre « {x} » : ces. « Ses » dirait à qui c'est."
+   "en": "This points at « {x} »: ces.",
+   "fr": "On montre « {x} » : ces."
   },
   "ce-cet:sounds_s_est": {
    "en": "This is the past of the verb « {x} »: s'est.",
@@ -315,28 +315,28 @@
    "fr": "« {x} » est féminin, et il y en a plusieurs : lesquelles."
   },
   "lequel:thing_m": {
-   "en": "After « {y} », qui is for people only. « {x} » is masculine: lequel.",
-   "fr": "Après « {y} », « qui » ne va que pour une personne. « {x} » est masculin : lequel."
+   "en": "After « {y} », a thing takes a form of lequel. « {x} » is masculine: lequel.",
+   "fr": "Après « {y} », une chose prend une forme de lequel. « {x} » est masculin : lequel."
   },
   "lequel:thing_f": {
-   "en": "After « {y} », qui is for people only. « {x} » is feminine: laquelle.",
-   "fr": "Après « {y} », « qui » ne va que pour une personne. « {x} » est féminin : laquelle."
+   "en": "After « {y} », a thing takes a form of lequel. « {x} » is feminine: laquelle.",
+   "fr": "Après « {y} », une chose prend une forme de lequel. « {x} » est féminin : laquelle."
   },
   "lequel:thing_mp": {
-   "en": "After « {y} », qui is for people only. « {x} » is masculine plural: lesquels.",
-   "fr": "Après « {y} », « qui » ne va que pour une personne. « {x} » est masculin pluriel : lesquels."
+   "en": "After « {y} », a thing takes a form of lequel. « {x} » is masculine plural: lesquels.",
+   "fr": "Après « {y} », une chose prend une forme de lequel. « {x} » est masculin pluriel : lesquels."
   },
   "lequel:thing_fp": {
-   "en": "After « {y} », qui is for people only. « {x} » is feminine plural: lesquelles.",
-   "fr": "Après « {y} », « qui » ne va que pour une personne. « {x} » est féminin pluriel : lesquelles."
+   "en": "After « {y} », a thing takes a form of lequel. « {x} » is feminine plural: lesquelles.",
+   "fr": "Après « {y} », une chose prend une forme de lequel. « {x} » est féminin pluriel : lesquelles."
   },
   "lequel:person": {
    "en": "After « {x} », a person is qui, or the form of lequel that agrees.",
    "fr": "Après « {x} », on dit qui pour une personne, ou la forme de lequel qui s'accorde."
   },
   "lequel:among": {
-   "en": "After « parmi », qui isn't used, even for people. « {x} » is masculine plural: lesquels.",
-   "fr": "Après « parmi », on n'emploie pas « qui », même pour des personnes. « {x} » est masculin pluriel : lesquels."
+   "en": "After « parmi », it's a form of lequel, even for people. « {x} » is masculine plural: lesquels.",
+   "fr": "Après « parmi », on emploie une forme de lequel, même pour des personnes. « {x} » est masculin pluriel : lesquels."
   },
   "lequel:with_a_m": {
    "en": "« {x} » is masculine, and « {y} » takes à: à + lequel makes auquel.",
@@ -359,20 +359,20 @@
    "fr": "« {x} à » une personne : à qui, ou la forme d'auquel qui s'accorde."
   },
   "lequel:with_de_m": {
-   "en": "After « {y} », dont isn't used. « {x} » is masculine: de + lequel makes duquel.",
-   "fr": "Après « {y} », on n'emploie pas « dont ». « {x} » est masculin : de + lequel devient duquel."
+   "en": "After « {y} », it's de and a form of lequel. « {x} » is masculine: de + lequel makes duquel.",
+   "fr": "Après « {y} », on emploie de et une forme de lequel. « {x} » est masculin : de + lequel devient duquel."
   },
   "lequel:with_de_f": {
-   "en": "After « {y} », dont isn't used. « {x} » is feminine: de laquelle, in two words.",
-   "fr": "Après « {y} », on n'emploie pas « dont ». « {x} » est féminin : de laquelle, en deux mots."
+   "en": "After « {y} », it's de and a form of lequel. « {x} » is feminine: de laquelle, in two words.",
+   "fr": "Après « {y} », on emploie de et une forme de lequel. « {x} » est féminin : de laquelle, en deux mots."
   },
   "lequel:with_de_mp": {
-   "en": "After « {y} », dont isn't used. « {x} » is masculine plural: desquels.",
-   "fr": "Après « {y} », on n'emploie pas « dont ». « {x} » est masculin pluriel : desquels."
+   "en": "After « {y} », it's de and a form of lequel. « {x} » is masculine plural: de + lesquels makes desquels.",
+   "fr": "Après « {y} », on emploie de et une forme de lequel. « {x} » est masculin pluriel : de + lesquels devient desquels."
   },
   "lequel:with_de_fp": {
-   "en": "After « {y} », dont isn't used. « {x} » is feminine plural: desquelles.",
-   "fr": "Après « {y} », on n'emploie pas « dont ». « {x} » est féminin pluriel : desquelles."
+   "en": "After « {y} », it's de and a form of lequel. « {x} » is feminine plural: de + lesquelles makes desquelles.",
+   "fr": "Après « {y} », on emploie de et une forme de lequel. « {x} » est féminin pluriel : de + lesquelles devient desquelles."
   },
   "ce-qui:subject": {
    "en": "« {x} » has no other subject: ce qui.",
@@ -642,6 +642,10 @@
    "en": "A set phrase to learn whole: « {x} ».",
    "fr": "Une expression à retenir en entier : « {x} »."
   },
+  "tout:set_tous": {
+   "en": "A set phrase to learn whole: « {x} ». « En tous cas » is right too, but less usual.",
+   "fr": "Une expression à retenir en entier : « {x} ». « En tous cas » s'écrit aussi, mais c'est plus rare."
+  },
   "dans-en:later": {
    "en": "Dans counts from now: it happens at the end of « {x} ».",
    "fr": "Dans compte à partir de maintenant : cela arrive au bout de « {x} »."
@@ -691,8 +695,8 @@
    "fr": "Le moyen de transport, sans article : « en {x} »."
   },
   "dans-en:on_foot": {
-   "en": "On your own feet: « {x} ». You're in a car or a train, so those take en.",
-   "fr": "Avec ses propres pieds : « {x} ». On est à l'intérieur d'une voiture ou d'un train, d'où en."
+   "en": "On your own feet: « {x} ».",
+   "fr": "Avec ses propres pieds : « {x} »."
   },
   "dans-en:bike": {
    "en": "You sit on a bike and not in it: à vélo. En vélo is common too.",
@@ -748,9 +752,28 @@
   },
   {
    "group": "countries-in",
+   "word": "en",
+   "for": [
+    "NoArticle"
+   ],
+   "en": "En is mostly for a country with an article of its own: la France, en France.",
+   "fr": "En va surtout avec un pays qui a son article : la France, en France."
+  },
+  {
+   "group": "countries-in",
    "word": "au",
    "en": "Au is for a masculine country that starts with a consonant: au Canada.",
    "fr": "Au va avec un pays masculin qui commence par une consonne : au Canada."
+  },
+  {
+   "group": "countries-in",
+   "word": "au",
+   "for": [
+    "NoArticle",
+    "NoArticleEn"
+   ],
+   "en": "Au has an article in it, le: le Canada, au Canada.",
+   "fr": "Au contient un article, le : le Canada, au Canada."
   },
   {
    "group": "countries-in",
@@ -761,14 +784,39 @@
   {
    "group": "countries-in",
    "word": "à",
-   "en": "À is for a country with no article: à Cuba.",
-   "fr": "À va avec un pays sans article : à Cuba."
+   "en": "À alone is for a country with no article: à Cuba.",
+   "fr": "À tout seul va avec un pays sans article : à Cuba."
+  },
+  {
+   "group": "countries-in",
+   "word": "à",
+   "for": [
+    "Feminine",
+    "Vowel",
+    "Masculine",
+    "MasculineInE",
+    "Plural"
+   ],
+   "en": "English has “to” or “in” for them all. À alone is for a town, or a country with no article: à Paris, à Cuba.",
+   "fr": "À tout seul va avec une ville, ou un pays sans article : à Paris, à Cuba."
   },
   {
    "group": "countries-in",
    "word": "à la",
    "en": "À la is for a few islands: à la Barbade.",
    "fr": "À la va avec quelques îles : à la Barbade."
+  },
+  {
+   "group": "countries-in",
+   "word": "dans",
+   "en": "Dans is for being inside something: dans le train. The name of a country takes another word.",
+   "fr": "Dans veut dire à l'intérieur : dans le train. Devant un nom de pays, il faut un autre mot."
+  },
+  {
+   "group": "countries-in",
+   "word": "a",
+   "en": "A is a form of avoir: elle a un vélo. The small word has an accent: à.",
+   "fr": "A est une forme d'avoir : elle a un vélo. Le petit mot prend un accent : à."
   },
   {
    "group": "countries-from",
@@ -801,36 +849,75 @@
    "fr": "De la va avec quelques îles et républiques : de la Barbade."
   },
   {
+   "group": "countries-from",
+   "word": "de la",
+   "for": [
+    "Feminine"
+   ],
+   "en": "« De la France » speaks of the country itself: l'histoire de la France. Coming from it, it's de France.",
+   "fr": "« De la France » parle du pays lui-même : l'histoire de la France. Pour dire d'où l'on vient, c'est de France."
+  },
+  {
+   "group": "countries-from",
+   "word": "depuis",
+   "en": "Depuis is “since”, or “from” one place to another: depuis lundi. Where you come from takes another word.",
+   "fr": "Depuis indique un point de départ : depuis lundi. Pour dire d'où l'on vient, il faut un autre mot."
+  },
+  {
    "group": "du-de",
    "word": "du",
    "for": [
     "de la",
-    "de l'",
-    "des"
+    "de l'"
    ],
    "en": "Du goes before a masculine noun that starts with a consonant: du pain.",
    "fr": "Du va devant un nom masculin qui commence par une consonne : du pain."
   },
   {
    "group": "du-de",
+   "word": "du",
+   "for": [
+    "des"
+   ],
+   "en": "Du is for a masculine noun in the singular: du pain.",
+   "fr": "Du va devant un nom masculin au singulier : du pain."
+  },
+  {
+   "group": "du-de",
    "word": "de la",
    "for": [
     "du",
-    "de l'",
-    "des"
+    "de l'"
    ],
    "en": "De la goes before a feminine noun that starts with a consonant: de la soupe.",
    "fr": "De la va devant un nom féminin qui commence par une consonne : de la soupe."
   },
   {
    "group": "du-de",
+   "word": "de la",
+   "for": [
+    "des"
+   ],
+   "en": "De la is for a feminine noun in the singular: de la soupe.",
+   "fr": "De la va devant un nom féminin au singulier : de la soupe."
+  },
+  {
+   "group": "du-de",
    "word": "de l'",
    "for": [
     "du",
-    "de la",
+    "de la"
+   ],
+   "en": "De l' goes before a noun that starts with a vowel sound: de l'eau.",
+   "fr": "De l' va devant un nom qui commence par un son de voyelle : de l'eau."
+  },
+  {
+   "group": "du-de",
+   "word": "de l'",
+   "for": [
     "des"
    ],
-   "en": "De l' goes before a singular noun that starts with a vowel sound: de l'eau.",
+   "en": "De l' is for a singular noun that starts with a vowel sound: de l'eau.",
    "fr": "De l' va devant un nom singulier qui commence par un son de voyelle : de l'eau."
   },
   {
@@ -841,8 +928,8 @@
     "de la",
     "de l'"
    ],
-   "en": "Des goes before a plural noun: des pommes.",
-   "fr": "Des va devant un nom au pluriel : des pommes."
+   "en": "Des is for several things you could count: des pommes.",
+   "fr": "Des va avec plusieurs choses que l'on peut compter : des pommes."
   },
   {
    "group": "du-de",
@@ -869,209 +956,873 @@
    "fr": "D' vient après une négation ou une quantité : pas d'eau, un verre d'eau."
   },
   {
+   "group": "du-de",
+   "word": "du",
+   "for": [
+    "fruits",
+    "pâtes",
+    "nouvelles"
+   ],
+   "en": "The English word is singular, but « {x} » is plural, so neither du nor de la fits.",
+   "fr": "Contrairement au mot anglais, « {x} » est au pluriel : ni du ni de la ne conviennent."
+  },
+  {
+   "group": "du-de",
+   "word": "de la",
+   "for": [
+    "fruits",
+    "pâtes",
+    "nouvelles"
+   ],
+   "en": "The English word is singular, but « {x} » is plural, so neither du nor de la fits.",
+   "fr": "Contrairement au mot anglais, « {x} » est au pluriel : ni du ni de la ne conviennent."
+  },
+  {
+   "group": "du-de",
+   "word": "du",
+   "for": [
+    "negative",
+    "negative_vowel"
+   ],
+   "en": "Du stays after ce n'est pas: ce n'est pas du pain. Here the verb isn't être.",
+   "fr": "Du reste après « ce n'est pas » : ce n'est pas du pain. Ici, le verbe n'est pas être."
+  },
+  {
+   "group": "du-de",
+   "word": "de la",
+   "for": [
+    "negative",
+    "negative_vowel"
+   ],
+   "en": "De la stays after ce n'est pas: ce n'est pas de la soupe. Here the verb isn't être.",
+   "fr": "De la reste après « ce n'est pas » : ce n'est pas de la soupe. Ici, le verbe n'est pas être."
+  },
+  {
+   "group": "du-de",
+   "word": "de l'",
+   "for": [
+    "negative",
+    "negative_vowel"
+   ],
+   "en": "De l' stays after ce n'est pas: ce n'est pas de l'eau. Here the verb isn't être.",
+   "fr": "De l' reste après « ce n'est pas » : ce n'est pas de l'eau. Ici, le verbe n'est pas être."
+  },
+  {
+   "group": "du-de",
+   "word": "des",
+   "for": [
+    "negative",
+    "negative_vowel"
+   ],
+   "en": "Des stays after ce ne sont pas: ce ne sont pas des pommes. Here the verb isn't être.",
+   "fr": "Des reste après « ce ne sont pas » : ce ne sont pas des pommes. Ici, le verbe n'est pas être."
+  },
+  {
+   "group": "du-de",
+   "word": "du",
+   "for": [
+    "amount",
+    "amount_vowel"
+   ],
+   "en": "After a quantity, du means “of the”, for one you both know: un morceau du gâteau de Léa.",
+   "fr": "Après une quantité, du parle d'une chose précise : un morceau du gâteau de Léa."
+  },
+  {
+   "group": "du-de",
+   "word": "de la",
+   "for": [
+    "amount",
+    "amount_vowel"
+   ],
+   "en": "After a quantity, de la means “of the”, for one you both know: un verre de la bière de Paul.",
+   "fr": "Après une quantité, de la parle d'une chose précise : un verre de la bière de Paul."
+  },
+  {
+   "group": "du-de",
+   "word": "de l'",
+   "for": [
+    "amount",
+    "amount_vowel"
+   ],
+   "en": "After a quantity, de l' means “of the”, for one you both know: un verre de l'eau du puits.",
+   "fr": "Après une quantité, de l' parle d'une chose précise : un verre de l'eau du puits."
+  },
+  {
+   "group": "du-de",
+   "word": "des",
+   "for": [
+    "amount",
+    "amount_vowel"
+   ],
+   "en": "After a quantity, des means “of the”, for ones you both know: trois des amis de Léa.",
+   "fr": "Après une quantité, des parle de personnes ou de choses précises : trois des amis de Léa."
+  },
+  {
+   "group": "du-de",
+   "word": "du",
+   "for": [
+    "full_of",
+    "full_of_vowel"
+   ],
+   "en": "Du would be de and le, for one you both know: j'ai besoin du livre de Paul.",
+   "fr": "Du serait de et le, pour une chose précise : j'ai besoin du livre de Paul."
+  },
+  {
+   "group": "du-de",
+   "word": "de la",
+   "for": [
+    "full_of",
+    "full_of_vowel"
+   ],
+   "en": "De la would be for one you both know: j'ai besoin de la voiture de Paul.",
+   "fr": "De la parlerait d'une chose précise : j'ai besoin de la voiture de Paul."
+  },
+  {
+   "group": "du-de",
+   "word": "de l'",
+   "for": [
+    "full_of",
+    "full_of_vowel"
+   ],
+   "en": "De l' would be for one you both know: j'ai besoin de l'ordinateur de Paul.",
+   "fr": "De l' parlerait d'une chose précise : j'ai besoin de l'ordinateur de Paul."
+  },
+  {
+   "group": "du-de",
+   "word": "des",
+   "for": [
+    "full_of",
+    "full_of_vowel"
+   ],
+   "en": "Des would be de and les, for ones you both know: j'ai besoin des clés de Paul.",
+   "fr": "Des serait de et les, pour des choses précises : j'ai besoin des clés de Paul."
+  },
+  {
+   "group": "du-de",
+   "word": "du",
+   "for": [
+    "Cette sauce manque ___ sel."
+   ],
+   "en": "« Il manque du sel » is right too: some salt is missing. When the sauce is the subject, it's manquer de.",
+   "fr": "« Il manque du sel » se dit aussi. Mais quand la sauce est le sujet, on dit manquer de."
+  },
+  {
+   "group": "du-de",
+   "word": "de",
+   "for": [
+    "it_is_not"
+   ],
+   "en": "De alone follows pas with other verbs: je n'ai pas de pain.",
+   "fr": "De tout seul suit pas avec les autres verbes : je n'ai pas de pain."
+  },
+  {
+   "group": "du-de",
+   "word": "d'",
+   "for": [
+    "it_is_not"
+   ],
+   "en": "D' follows pas with other verbs: je n'ai pas d'eau.",
+   "fr": "D' suit pas avec les autres verbes : je n'ai pas d'eau."
+  },
+  {
+   "group": "du-de",
+   "word": "de",
+   "for": [
+    "most"
+   ],
+   "en": "De alone follows most other quantities: beaucoup de gens.",
+   "fr": "De tout seul suit la plupart des autres quantités : beaucoup de gens."
+  },
+  {
+   "group": "du-de",
+   "word": "d'",
+   "for": [
+    "most"
+   ],
+   "en": "D' follows most other quantities: beaucoup d'amis.",
+   "fr": "D' suit la plupart des autres quantités : beaucoup d'amis."
+  },
+  {
+   "group": "du-de",
+   "word": "du",
+   "for": [
+    "most"
+   ],
+   "en": "Du is for a singular noun: la plupart du temps, bien du courage.",
+   "fr": "Du va devant un nom au singulier : la plupart du temps, bien du courage."
+  },
+  {
+   "group": "du-de",
+   "word": "de la",
+   "for": [
+    "most"
+   ],
+   "en": "De la is for a singular noun: bien de la chance.",
+   "fr": "De la va devant un nom au singulier : bien de la chance."
+  },
+  {
+   "group": "du-de",
+   "word": "du",
+   "for": [
+    "adjective"
+   ],
+   "en": "Du is singular: du bon pain. « {x} » is plural.",
+   "fr": "Du est au singulier : du bon pain. « {x} » est au pluriel."
+  },
+  {
+   "group": "du-de",
+   "word": "de la",
+   "for": [
+    "adjective"
+   ],
+   "en": "De la is singular: de la bonne soupe. « {x} » is plural.",
+   "fr": "De la est au singulier : de la bonne soupe. « {x} » est au pluriel."
+  },
+  {
+   "group": "du-de",
+   "word": "de l'",
+   "for": [
+    "adjective"
+   ],
+   "en": "De l' is singular: de l'eau froide. « {x} » is plural.",
+   "fr": "De l' est au singulier : de l'eau froide. « {x} » est au pluriel."
+  },
+  {
+   "group": "du-de",
+   "word": "le",
+   "en": "Le is for something you both know, or for things in general: passe-moi le sel, j'aime le pain.",
+   "fr": "Le va avec une chose précise, ou les choses en général : passe-moi le sel, j'aime le pain."
+  },
+  {
+   "group": "du-de",
+   "word": "la",
+   "en": "La is for something you both know, or for things in general: passe-moi la confiture, j'aime la soupe.",
+   "fr": "La va avec une chose précise, ou les choses en général : passe-moi la confiture, j'aime la soupe."
+  },
+  {
+   "group": "du-de",
+   "word": "l'",
+   "en": "L' is for something you both know, or for things in general: passe-moi l'eau, j'aime l'ail.",
+   "fr": "L' va avec une chose précise, ou les choses en général : passe-moi l'eau, j'aime l'ail."
+  },
+  {
+   "group": "du-de",
+   "word": "les",
+   "en": "Les is for something you both know, or for things in general: passe-moi les verres, j'aime les pommes.",
+   "fr": "Les va avec une chose précise, ou les choses en général : passe-moi les verres, j'aime les pommes."
+  },
+  {
+   "group": "du-de",
+   "word": "un",
+   "en": "Un is for one that you count: un pain, one loaf.",
+   "fr": "Un va avec une chose que l'on compte : un pain, deux pains."
+  },
+  {
+   "group": "du-de",
+   "word": "une",
+   "en": "Une is for one that you count: une pomme, one apple.",
+   "fr": "Une va avec une chose que l'on compte : une pomme, deux pommes."
+  },
+  {
+   "group": "du-de",
+   "word": "un",
+   "for": [
+    "negative",
+    "negative_vowel"
+   ],
+   "en": "After « ne … {x} », un becomes de too: je n'ai pas de vélo. « Pas un » means “not a single one”.",
+   "fr": "Après « ne … {x} », un devient de aussi : je n'ai pas de vélo. « Pas un » veut dire « pas un seul »."
+  },
+  {
+   "group": "du-de",
+   "word": "une",
+   "for": [
+    "negative",
+    "negative_vowel"
+   ],
+   "en": "After « ne … {x} », une becomes de too: je n'ai pas de voiture. « Pas une » means “not a single one”.",
+   "fr": "Après « ne … {x} », une devient de aussi : je n'ai pas de voiture. « Pas une » veut dire « pas une seule »."
+  },
+  {
    "group": "me-te-se",
    "word": "me",
-   "en": "Me goes with je: je me lève.",
-   "fr": "Me va avec je : je me lève."
+   "en": "Me is for je: je me lève. With another subject it means “me”: elle me réveille, she wakes me up.",
+   "fr": "Me va avec je : je me lève. Avec un autre sujet, il veut dire moi : elle me réveille."
   },
   {
    "group": "me-te-se",
    "word": "te",
-   "en": "Te goes with tu: tu te lèves.",
-   "fr": "Te va avec tu : tu te lèves."
+   "en": "Te is for tu: tu te lèves. With another subject it means “you”: elle te réveille, she wakes you up.",
+   "fr": "Te va avec tu : tu te lèves. Avec un autre sujet, il veut dire toi : elle te réveille."
   },
   {
    "group": "me-te-se",
    "word": "se",
-   "en": "Se goes with il, elle, on, ils, and elles: elle se lève.",
-   "fr": "Se va avec il, elle, on, ils et elles : elle se lève."
+   "en": "Se is for il, elle, on, ils, and elles: elle se lève. It's also how the dictionary lists the verb: se lever.",
+   "fr": "Se va avec il, elle, on, ils et elles : elle se lève. C'est aussi la forme du dictionnaire : se lever."
   },
   {
    "group": "me-te-se",
    "word": "nous",
-   "en": "Nous goes with the subject nous: nous nous levons.",
-   "fr": "Nous va avec le sujet nous : nous nous levons."
+   "en": "Nous is for the subject nous: nous nous levons. With another subject it means “us”: elle nous réveille, she wakes us up.",
+   "fr": "Nous va avec le sujet nous : nous nous levons. Avec un autre sujet, c'est nous que l'action touche : elle nous réveille."
   },
   {
    "group": "me-te-se",
    "word": "vous",
-   "en": "Vous goes with the subject vous: vous vous levez.",
-   "fr": "Vous va avec le sujet vous : vous vous levez."
+   "en": "Vous is for the subject vous: vous vous levez. With another subject it means “you”: elle vous réveille, she wakes you up.",
+   "fr": "Vous va avec le sujet vous : vous vous levez. Avec un autre sujet, c'est vous que l'action touche : elle vous réveille."
+  },
+  {
+   "group": "me-te-se",
+   "word": "nous",
+   "for": [
+    "on"
+   ],
+   "en": "On can mean “we”, but its pronoun is still se: on se lève.",
+   "fr": "« On » peut vouloir dire nous, mais son pronom reste se : on se lève."
+  },
+  {
+   "group": "me-te-se",
+   "word": "moi",
+   "en": "Moi goes after a preposition, or after a command: avec moi, attends-moi.",
+   "fr": "Moi vient après une préposition, ou après un impératif : avec moi, attends-moi."
+  },
+  {
+   "group": "me-te-se",
+   "word": "toi",
+   "en": "Toi goes after a preposition, or after a command: avec toi, lève-toi.",
+   "fr": "Toi vient après une préposition, ou après un impératif : avec toi, lève-toi."
   },
   {
    "group": "quel",
    "word": "quel",
-   "en": "Quel is masculine singular: quel jour.",
-   "fr": "Quel est au masculin singulier : quel jour."
+   "for": [
+    "quelle"
+   ],
+   "en": "Quel sounds the same, but it's for a masculine word: quel jour.",
+   "fr": "Quel se prononce pareil, mais va avec un mot masculin : quel jour."
+  },
+  {
+   "group": "quel",
+   "word": "quel",
+   "for": [
+    "quels"
+   ],
+   "en": "Quel is for one thing: quel jour.",
+   "fr": "Quel va avec une seule chose : quel jour."
+  },
+  {
+   "group": "quel",
+   "word": "quel",
+   "for": [
+    "quelles"
+   ],
+   "en": "Quel is for one thing, and for a masculine word: quel jour.",
+   "fr": "Quel va avec une seule chose, et un mot masculin : quel jour."
   },
   {
    "group": "quel",
    "word": "quelle",
-   "en": "Quelle is feminine singular: quelle heure.",
-   "fr": "Quelle est au féminin singulier : quelle heure."
+   "for": [
+    "quel"
+   ],
+   "en": "Quelle sounds the same, but it's for a feminine word: quelle heure.",
+   "fr": "Quelle se prononce pareil, mais va avec un mot féminin : quelle heure."
+  },
+  {
+   "group": "quel",
+   "word": "quelle",
+   "for": [
+    "quelles"
+   ],
+   "en": "Quelle is for one thing: quelle heure.",
+   "fr": "Quelle va avec une seule chose : quelle heure."
+  },
+  {
+   "group": "quel",
+   "word": "quelle",
+   "for": [
+    "quels"
+   ],
+   "en": "Quelle is for one thing, and for a feminine word: quelle heure.",
+   "fr": "Quelle va avec une seule chose, et un mot féminin : quelle heure."
   },
   {
    "group": "quel",
    "word": "quels",
-   "en": "Quels is masculine plural: quels livres.",
-   "fr": "Quels est au masculin pluriel : quels livres."
+   "for": [
+    "quel"
+   ],
+   "en": "Quels is for several: quels livres.",
+   "fr": "Quels va avec plusieurs choses : quels livres."
+  },
+  {
+   "group": "quel",
+   "word": "quels",
+   "for": [
+    "quelle"
+   ],
+   "en": "Quels is for several, and for a masculine word: quels livres.",
+   "fr": "Quels va avec plusieurs choses, et un mot masculin : quels livres."
+  },
+  {
+   "group": "quel",
+   "word": "quels",
+   "for": [
+    "quelles"
+   ],
+   "en": "Quels sounds the same, but it's for a masculine word: quels livres.",
+   "fr": "Quels se prononce pareil, mais va avec un mot masculin : quels livres."
   },
   {
    "group": "quel",
    "word": "quelles",
-   "en": "Quelles is feminine plural: quelles villes.",
-   "fr": "Quelles est au féminin pluriel : quelles villes."
+   "for": [
+    "quel"
+   ],
+   "en": "Quelles is for several, and for a feminine word: quelles villes.",
+   "fr": "Quelles va avec plusieurs choses, et un mot féminin : quelles villes."
+  },
+  {
+   "group": "quel",
+   "word": "quelles",
+   "for": [
+    "quelle"
+   ],
+   "en": "Quelles is for several: quelles villes.",
+   "fr": "Quelles va avec plusieurs choses : quelles villes."
+  },
+  {
+   "group": "quel",
+   "word": "quelles",
+   "for": [
+    "quels"
+   ],
+   "en": "Quelles sounds the same, but it's for a feminine word: quelles villes.",
+   "fr": "Quelles se prononce pareil, mais va avec un mot féminin : quelles villes."
+  },
+  {
+   "group": "quel",
+   "word": "quels",
+   "for": [
+    "pays",
+    "mois",
+    "temps",
+    "prix"
+   ],
+   "en": "« {x} » ends that way in the singular too, and there is only one here.",
+   "fr": "« {x} » se termine ainsi au singulier aussi, et il n'y en a qu'un ici."
+  },
+  {
+   "group": "quel",
+   "word": "quels",
+   "for": [
+    "pantalon"
+   ],
+   "en": "“Trousers” is plural in English, but un pantalon is one thing in French.",
+   "fr": "Le mot anglais est au pluriel, mais un pantalon est au singulier en français."
+  },
+  {
+   "group": "quel",
+   "word": "qu'est-ce que",
+   "en": "Qu'est-ce que goes with a verb: qu'est-ce que tu lis ? Here the word goes with a noun, « {x} ».",
+   "fr": "Qu'est-ce que va avec un verbe : qu'est-ce que tu lis ? Ici, il faut un mot qui va avec un nom, « {x} »."
+  },
+  {
+   "group": "quel",
+   "word": "que",
+   "en": "Que goes with a verb: que fais-tu ? Here the word goes with a noun, « {x} ».",
+   "fr": "Que va avec un verbe : que fais-tu ? Ici, il faut un mot qui va avec un nom, « {x} »."
+  },
+  {
+   "group": "quel",
+   "word": "lequel",
+   "en": "Lequel stands for a noun already named: ces livres, lequel veux-tu ? The noun is in the sentence here.",
+   "fr": "Lequel remplace un nom déjà cité : ces livres, lequel veux-tu ? Ici, le nom est dans la phrase."
+  },
+  {
+   "group": "quel",
+   "word": "laquelle",
+   "en": "Laquelle stands for a noun already named: ces robes, laquelle veux-tu ? The noun is in the sentence here.",
+   "fr": "Laquelle remplace un nom déjà cité : ces robes, laquelle veux-tu ? Ici, le nom est dans la phrase."
+  },
+  {
+   "group": "quel",
+   "word": "lesquels",
+   "en": "Lesquels stands for a noun already named: ces livres, lesquels veux-tu ? The noun is in the sentence here.",
+   "fr": "Lesquels remplace un nom déjà cité : ces livres, lesquels veux-tu ? Ici, le nom est dans la phrase."
+  },
+  {
+   "group": "quel",
+   "word": "lesquelles",
+   "en": "Lesquelles stands for a noun already named: ces robes, lesquelles veux-tu ? The noun is in the sentence here.",
+   "fr": "Lesquelles remplace un nom déjà cité : ces robes, lesquelles veux-tu ? Ici, le nom est dans la phrase."
+  },
+  {
+   "group": "quel",
+   "word": "lesquelles",
+   "for": [
+    "Tu connais les conditions ? Non, ___ sont-elles ?"
+   ],
+   "en": "Lesquelles would ask “which ones”, to pick some of them. To ask what they are takes another word.",
+   "fr": "Lesquelles demanderait d'en choisir certaines. Pour demander ce qu'elles sont, il faut un autre mot."
   },
   {
    "group": "ce-cet",
    "word": "ce",
    "for": [
-    "cet",
-    "cette",
-    "ces"
+    "this_vowel"
    ],
-   "en": "Ce goes before a masculine noun that starts with a consonant: ce livre.",
-   "fr": "Ce va devant un nom masculin qui commence par une consonne : ce livre."
+   "en": "Ce is masculine too, but it goes before a consonant: ce livre.",
+   "fr": "Ce est masculin aussi, mais il va devant une consonne : ce livre."
   },
   {
    "group": "ce-cet",
    "word": "ce",
    "for": [
-    "ça",
-    "cela"
+    "this_f"
    ],
-   "en": "Ce comes before a noun or être. With other verbs it is ça: ça marche.",
-   "fr": "Ce vient devant un nom ou devant être. Avec un autre verbe, on dit ça : ça marche."
+   "en": "Ce is for a masculine word: ce livre.",
+   "fr": "Ce va avec un mot masculin : ce livre."
   },
   {
    "group": "ce-cet",
    "word": "ce",
    "for": [
-    "se"
+    "this_p"
    ],
-   "en": "Ce points to something: ce matin. In elle se lève, the pronoun is se.",
-   "fr": "Ce montre quelque chose : ce matin. Dans elle se lève, le pronom est se."
-  },
-  {
-   "group": "ce-cet",
-   "word": "se",
-   "for": [
-    "ce"
-   ],
-   "en": "Se goes with a verb: elle se lève.",
-   "fr": "Se va avec un verbe : elle se lève."
+   "en": "Ce is for one thing: ce livre.",
+   "fr": "Ce va avec une seule chose : ce livre."
   },
   {
    "group": "ce-cet",
    "word": "cet",
-   "en": "Cet goes before a masculine noun that starts with a vowel sound: cet homme.",
-   "fr": "Cet va devant un nom masculin qui commence par un son de voyelle : cet homme."
+   "for": [
+    "this_m"
+   ],
+   "en": "Cet is masculine too, but it goes before a vowel sound: cet homme.",
+   "fr": "Cet est masculin aussi, mais il va devant un son de voyelle : cet homme."
+  },
+  {
+   "group": "ce-cet",
+   "word": "cet",
+   "for": [
+    "this_f"
+   ],
+   "en": "Cet sounds the same, but it's for a masculine word that starts with a vowel sound: cet homme.",
+   "fr": "Cet se prononce pareil, mais va avec un mot masculin qui commence par un son de voyelle : cet homme."
+  },
+  {
+   "group": "ce-cet",
+   "word": "cet",
+   "for": [
+    "this_p"
+   ],
+   "en": "Cet is for one thing: cet homme.",
+   "fr": "Cet va avec une seule chose : cet homme."
+  },
+  {
+   "group": "ce-cet",
+   "word": "cet",
+   "for": [
+    "this_h"
+   ]
   },
   {
    "group": "ce-cet",
    "word": "cette",
-   "en": "Cette goes before a feminine singular noun: cette ville.",
-   "fr": "Cette va devant un nom féminin singulier : cette ville."
+   "for": [
+    "this_m",
+    "this_h"
+   ],
+   "en": "Cette is for a feminine word: cette ville.",
+   "fr": "Cette va avec un mot féminin : cette ville."
+  },
+  {
+   "group": "ce-cet",
+   "word": "cette",
+   "for": [
+    "this_vowel"
+   ],
+   "en": "Cette sounds the same, but it's for a feminine word: cette ville.",
+   "fr": "Cette se prononce pareil, mais va avec un mot féminin : cette ville."
+  },
+  {
+   "group": "ce-cet",
+   "word": "cette",
+   "for": [
+    "this_p"
+   ],
+   "en": "Cette is for one thing: cette ville.",
+   "fr": "Cette va avec une seule chose : cette ville."
   },
   {
    "group": "ce-cet",
    "word": "ces",
    "for": [
-    "ce",
-    "cet",
-    "cette"
+    "this_m",
+    "this_h",
+    "this_vowel",
+    "this_f"
    ],
-   "en": "Ces goes before a plural noun: ces livres.",
-   "fr": "Ces va devant un nom au pluriel : ces livres."
+   "en": "Ces is for several: ces livres.",
+   "fr": "Ces va avec plusieurs choses : ces livres."
   },
   {
    "group": "ce-cet",
-   "word": "ces",
+   "word": "ce",
    "for": [
-    "ses",
-    "s'est",
-    "c'est"
+    "that"
    ],
-   "en": "Ces points to several things: ces livres, these books.",
-   "fr": "Ces montre plusieurs choses : ces livres, ceux qui sont là."
+   "en": "Ce usually needs a noun, être, or qui or que after it: ce livre, c'est vrai, ce que je veux.",
+   "fr": "Ce est presque toujours suivi d'un nom, du verbe être, ou de qui ou que : ce livre, c'est vrai, ce que je veux."
   },
   {
    "group": "ce-cet",
-   "word": "ses",
-   "en": "Ses is his, her, or its, before a plural noun: ses livres.",
-   "fr": "Ses indique à qui sont plusieurs choses : ses livres, les siens."
-  },
-  {
-   "group": "ce-cet",
-   "word": "c'est",
-   "en": "C'est comes before a noun with its article or mon, or speaks of something in general: c'est mon frère, c'est beau.",
-   "fr": "C'est vient devant un nom et son déterminant, ou parle de quelque chose en général : c'est mon frère, c'est beau."
-  },
-  {
-   "group": "ce-cet",
-   "word": "s'est",
-   "en": "S'est belongs to a verb such as se lever: elle s'est levée.",
-   "fr": "S'est fait partie d'un verbe comme se lever : elle s'est levée."
+   "word": "celui",
+   "for": [
+    "that"
+   ],
+   "en": "Celui never stands alone. What follows it says which one: celui de Paul, celui-ci.",
+   "fr": "Celui n'est jamais seul. Ce qui le suit dit lequel : celui de Paul, celui-ci."
   },
   {
    "group": "ce-cet",
    "word": "il est",
-   "en": "Il est takes an adjective, or a job with no article: il est grand, il est médecin.",
+   "for": [
+    "noun"
+   ],
+   "en": "“He's” and “it's” aren't always il est, which takes an adjective, or a job with no article: il est grand, il est médecin.",
    "fr": "Il est va avec un adjectif, ou un métier sans article : il est grand, il est médecin."
   },
   {
    "group": "ce-cet",
    "word": "elle est",
-   "en": "Elle est takes an adjective, or a job with no article: elle est grande, elle est médecin.",
+   "for": [
+    "noun"
+   ],
+   "en": "“She's” and “it's” aren't always elle est, which takes an adjective, or a job with no article: elle est grande, elle est médecin.",
    "fr": "Elle est va avec un adjectif, ou un métier sans article : elle est grande, elle est médecin."
   },
   {
    "group": "ce-cet",
+   "word": "c'est",
+   "for": [
+    "job"
+   ],
+   "en": "C'est needs an article before the job: c'est un médecin.",
+   "fr": "Avec c'est, il faut un article devant le métier : c'est un médecin."
+  },
+  {
+   "group": "ce-cet",
+   "word": "c'est",
+   "for": [
+    "person"
+   ],
+   "en": "C'est goes before a noun, as in c'est mon frère, or speaks of something in general: c'est beau.",
+   "fr": "C'est va devant un nom, comme dans c'est mon frère, ou parle de quelque chose en général : c'est beau."
+  },
+  {
+   "group": "ce-cet",
+   "word": "c'est",
+   "for": [
+    "clock"
+   ],
+   "en": "C'est goes before a noun with its article: c'est l'heure de partir, it's time to leave.",
+   "fr": "C'est va devant un nom et son article : c'est l'heure de partir."
+  },
+  {
+   "group": "ce-cet",
+   "word": "elle est",
+   "for": [
+    "clock"
+   ],
+   "en": "Elle would be a person or a feminine thing. For the time, il stands for nobody: il est une heure.",
+   "fr": "Elle désignerait une personne ou une chose au féminin. Pour l'heure, il ne désigne personne : il est une heure."
+  },
+  {
+   "group": "ce-cet",
+   "word": "il est",
+   "for": [
+    "elle est"
+   ],
+   "en": "Il est would be for a man or a boy.",
+   "fr": "Il est parlerait d'un homme ou d'un garçon."
+  },
+  {
+   "group": "ce-cet",
+   "word": "elle est",
+   "for": [
+    "il est"
+   ],
+   "en": "Elle est would be for a woman or a girl.",
+   "fr": "Elle est parlerait d'une femme ou d'une fille."
+  },
+  {
+   "group": "ce-cet",
+   "word": "ce",
+   "for": [
+    "sounds_se"
+   ],
+   "en": "Ce sounds the same, but it goes before a noun: ce matin.",
+   "fr": "Ce se prononce pareil, mais va devant un nom : ce matin."
+  },
+  {
+   "group": "ce-cet",
+   "word": "se",
+   "for": [
+    "sounds_ce"
+   ],
+   "en": "Se sounds the same, but it goes before a verb: elle se lève.",
+   "fr": "Se se prononce pareil, mais va devant un verbe : elle se lève."
+  },
+  {
+   "group": "ce-cet",
+   "word": "ces",
+   "for": [
+    "sounds_ses"
+   ],
+   "en": "Ces sounds the same, but it points at things: « ces {x} » would be “these” or “those”.",
+   "fr": "Ces se prononce pareil, mais sert à montrer : « ces {x} » ne dirait pas à qui c'est."
+  },
+  {
+   "group": "ce-cet",
+   "word": "ses",
+   "for": [
+    "sounds_ces"
+   ],
+   "en": "Ses sounds the same, but it says whose: « ses {x} » would be “his” or “her”.",
+   "fr": "Ses se prononce pareil, mais « ses {x} » dirait que c'est à lui ou à elle."
+  },
+  {
+   "group": "ce-cet",
+   "word": "c'est",
+   "for": [
+    "sounds_ses",
+    "sounds_ces"
+   ],
+   "en": "C'est is “it is”: c'est beau.",
+   "fr": "C'est veut dire cela est : c'est beau."
+  },
+  {
+   "group": "ce-cet",
+   "word": "s'est",
+   "for": [
+    "sounds_ses",
+    "sounds_ces"
+   ],
+   "en": "S'est belongs to a verb in the past: elle s'est levée.",
+   "fr": "S'est fait partie d'un verbe au passé : elle s'est levée."
+  },
+  {
+   "group": "ce-cet",
+   "word": "c'est",
+   "for": [
+    "sounds_s_est"
+   ],
+   "en": "C'est sounds the same, but it means “it is”: c'est beau.",
+   "fr": "C'est se prononce pareil, mais veut dire cela est : c'est beau."
+  },
+  {
+   "group": "ce-cet",
+   "word": "s'est",
+   "for": [
+    "sounds_c_est"
+   ],
+   "en": "S'est sounds the same, but it belongs to a verb in the past: elle s'est levée.",
+   "fr": "S'est se prononce pareil, mais fait partie d'un verbe au passé : elle s'est levée."
+  },
+  {
+   "group": "ce-cet",
+   "word": "ces",
+   "for": [
+    "sounds_s_est",
+    "sounds_c_est"
+   ],
+   "en": "Ces points at several things, and a noun follows: ces livres.",
+   "fr": "Ces montre plusieurs choses, et un nom le suit : ces livres."
+  },
+  {
+   "group": "ce-cet",
+   "word": "ses",
+   "for": [
+    "sounds_s_est",
+    "sounds_c_est"
+   ],
+   "en": "Ses is “his” or “her”, and a noun follows: ses livres.",
+   "fr": "Ses dit que c'est à lui ou à elle, et un nom le suit : ses livres."
+  },
+  {
+   "group": "ce-cet",
    "word": "celui",
-   "en": "Celui stands for a masculine singular noun: ce train et celui de midi.",
-   "fr": "Celui remplace un nom masculin singulier : ce train et celui de midi."
+   "for": [
+    "celle",
+    "celles",
+    "ceux"
+   ],
+   "en": "Celui is for one masculine thing: ce train et celui de midi.",
+   "fr": "Celui remplace un seul nom, au masculin : ce train et celui de midi."
   },
   {
    "group": "ce-cet",
    "word": "celle",
-   "en": "Celle stands for a feminine singular noun: ma voiture et celle de Paul.",
-   "fr": "Celle remplace un nom féminin singulier : ma voiture et celle de Paul."
+   "for": [
+    "celui",
+    "celles",
+    "ceux"
+   ],
+   "en": "Celle is for one feminine thing: ma voiture et celle de Paul.",
+   "fr": "Celle remplace un seul nom, au féminin : ma voiture et celle de Paul."
   },
   {
    "group": "ce-cet",
    "word": "ceux",
-   "en": "Ceux stands for a masculine plural noun: mes livres et ceux de Paul.",
-   "fr": "Ceux remplace un nom masculin pluriel : mes livres et ceux de Paul."
+   "for": [
+    "celui",
+    "celle",
+    "celles"
+   ],
+   "en": "Ceux is for several, and for a masculine word: mes livres et ceux de Paul.",
+   "fr": "Ceux remplace un nom masculin au pluriel : mes livres et ceux de Paul."
   },
   {
    "group": "ce-cet",
    "word": "celles",
-   "en": "Celles stands for a feminine plural noun: mes clés et celles de Paul.",
-   "fr": "Celles remplace un nom féminin pluriel : mes clés et celles de Paul."
+   "for": [
+    "celui",
+    "celle",
+    "ceux"
+   ],
+   "en": "Celles is for several, and for a feminine word: mes clés et celles de Paul.",
+   "fr": "Celles remplace un nom féminin au pluriel : mes clés et celles de Paul."
   },
   {
-   "group": "le-lui",
-   "word": "le",
-   "en": "Le stands for someone or something masculine, with no à: voir Paul, je le vois.",
-   "fr": "Le remplace une personne ou une chose au masculin, sans à : voir Paul, je le vois."
+   "group": "ce-cet",
+   "word": "celles",
+   "for": [
+    "Parmi ces mesures, ___ dont on parle le plus coûte cher."
+   ],
+   "en": "Celles would be several measures, but coûte is singular, so it's one of them.",
+   "fr": "Celles désignerait plusieurs mesures, mais coûte est au singulier : il n'y en a qu'une."
   },
   {
-   "group": "le-lui",
-   "word": "la",
-   "en": "La stands for someone or something feminine, with no à: voir Marie, je la vois.",
-   "fr": "La remplace une personne ou une chose au féminin, sans à : voir Marie, je la vois."
+   "group": "ce-cet",
+   "word": "celui",
+   "for": [
+    "De toutes les saisons, l'automne est ___ que je préfère."
+   ],
+   "en": "L'automne is masculine, but the word stands for une saison here, which is feminine.",
+   "fr": "L'automne est masculin, mais le mot remplace ici une saison, au féminin."
   },
   {
-   "group": "le-lui",
-   "word": "l'",
-   "en": "L' stands for one person or thing, with no à: aider Paul, je l'aide.",
-   "fr": "L' remplace une personne ou une chose, sans à : aider Paul, je l'aide."
-  },
-  {
-   "group": "le-lui",
-   "word": "les",
-   "en": "Les stands for several people or things, with no à: voir mes amis, je les vois.",
-   "fr": "Les remplace plusieurs personnes ou choses, sans à : voir mes amis, je les vois."
+   "group": "ce-cet",
+   "word": "celui",
+   "for": [
+    "tous"
+   ],
+   "en": "Celui is for one person, and tous is plural.",
+   "fr": "Celui désigne une seule personne, et tous est au pluriel."
   },
   {
    "group": "le-lui",
@@ -1086,34 +1837,1210 @@
    "fr": "Leur remplace à et plusieurs personnes : parler à mes amis, je leur parle."
   },
   {
-   "group": "y-en",
+   "group": "le-lui",
+   "word": "lui",
+   "for": [
+    "chercher",
+    "attendre",
+    "écouter",
+    "regarder"
+   ],
+   "en": "English has “for”, “to”, or “at” after a verb like this. « {x} » has nothing: attendre le bus, écouter la radio.",
+   "fr": "En anglais, ces verbes ont une préposition. « {x} » n'en a pas : attendre le bus, écouter la radio."
+  },
+  {
+   "group": "le-lui",
+   "word": "leur",
+   "for": [
+    "chercher",
+    "attendre",
+    "écouter",
+    "regarder"
+   ],
+   "en": "English has “for”, “to”, or “at” after a verb like this. « {x} » has nothing: attendre le bus, écouter la radio.",
+   "fr": "En anglais, ces verbes ont une préposition. « {x} » n'en a pas : attendre le bus, écouter la radio."
+  },
+  {
+   "group": "le-lui",
+   "word": "lui",
+   "for": [
+    "rappeler"
+   ],
+   "en": "Lui rappeler is to remind him or her of something: je lui rappelle la date.",
+   "fr": "Lui rappeler, c'est faire penser quelqu'un à quelque chose : je lui rappelle la date."
+  },
+  {
+   "group": "le-lui",
+   "word": "le",
+   "for": [
+    "direct_f"
+   ],
+   "en": "Le is for a masculine word: voir Paul, je le vois.",
+   "fr": "Le remplace un mot masculin : voir Paul, je le vois."
+  },
+  {
+   "group": "le-lui",
+   "word": "la",
+   "for": [
+    "direct_m"
+   ],
+   "en": "La is for a feminine word: voir Marie, je la vois.",
+   "fr": "La remplace un mot féminin : voir Marie, je la vois."
+  },
+  {
+   "group": "le-lui",
+   "word": "le",
+   "for": [
+    "direct_p"
+   ],
+   "en": "Le is for one person or thing: voir Paul, je le vois.",
+   "fr": "Le remplace une seule personne ou une seule chose : voir Paul, je le vois."
+  },
+  {
+   "group": "le-lui",
+   "word": "la",
+   "for": [
+    "direct_p"
+   ],
+   "en": "La is for one person or thing: voir Marie, je la vois.",
+   "fr": "La remplace une seule personne ou une seule chose : voir Marie, je la vois."
+  },
+  {
+   "group": "le-lui",
+   "word": "la",
+   "for": [
+    "direct_vowel"
+   ],
+   "en": "La is for a feminine word: voir Marie, je la vois. Before a vowel sound, it loses its a.",
+   "fr": "La remplace un mot féminin : voir Marie, je la vois. Devant un son de voyelle, il perd son a."
+  },
+  {
+   "group": "le-lui",
+   "word": "la",
+   "for": [
+    "J'adore ce livre. Je ___ ai lu deux fois."
+   ],
+   "en": "La is for a feminine word: voir Marie, je la vois. Before a vowel sound, it loses its a.",
+   "fr": "La remplace un mot féminin : voir Marie, je la vois. Devant un son de voyelle, il perd son a."
+  },
+  {
+   "group": "le-lui",
+   "word": "l'",
+   "for": [
+    "direct_p"
+   ],
+   "en": "L' is for one person or thing: aider Paul, je l'aide.",
+   "fr": "L' remplace une seule personne ou une seule chose : aider Paul, je l'aide."
+  },
+  {
+   "group": "le-lui",
+   "word": "les",
+   "for": [
+    "direct_m",
+    "direct_f",
+    "direct_vowel"
+   ],
+   "en": "Les is for several people or things: voir mes amis, je les vois.",
+   "fr": "Les remplace plusieurs personnes ou choses : voir mes amis, je les vois."
+  },
+  {
+   "group": "le-lui",
+   "word": "le",
+   "for": [
+    "to_one",
+    "to_several"
+   ],
+   "en": "Le is for a person or a thing with no à: voir Paul, je le vois.",
+   "fr": "Le remplace une personne ou une chose sans à : voir Paul, je le vois."
+  },
+  {
+   "group": "le-lui",
+   "word": "la",
+   "for": [
+    "to_one",
+    "to_several"
+   ],
+   "en": "La is for a person or a thing with no à: voir Marie, je la vois.",
+   "fr": "La remplace une personne ou une chose sans à : voir Marie, je la vois."
+  },
+  {
+   "group": "le-lui",
+   "word": "l'",
+   "for": [
+    "to_one",
+    "to_several"
+   ],
+   "en": "L' is for a person or a thing with no à: aider Paul, je l'aide.",
+   "fr": "L' remplace une personne ou une chose sans à : aider Paul, je l'aide."
+  },
+  {
+   "group": "le-lui",
+   "word": "les",
+   "for": [
+    "to_one",
+    "to_several"
+   ],
+   "en": "Les is for people or things with no à: voir mes amis, je les vois.",
+   "fr": "Les remplace des personnes ou des choses sans à : voir mes amis, je les vois."
+  },
+  {
+   "group": "le-lui",
+   "word": "le",
+   "for": [
+    "offrir",
+    "prêter",
+    "donner",
+    "écrire",
+    "montrer",
+    "apporter",
+    "dire",
+    "envoyer",
+    "lire",
+    "expliquer",
+    "demander",
+    "permettre",
+    "interdire",
+    "souhaiter",
+    "reprocher",
+    "cacher",
+    "consacrer",
+    "pardonner",
+    "devoir"
+   ],
+   "en": "Le would be the thing, and not the person: « {x} quelque chose à quelqu'un ».",
+   "fr": "Le remplacerait la chose, et non la personne : « {x} quelque chose à quelqu'un »."
+  },
+  {
+   "group": "le-lui",
+   "word": "la",
+   "for": [
+    "offrir",
+    "prêter",
+    "donner",
+    "écrire",
+    "montrer",
+    "apporter",
+    "dire",
+    "envoyer",
+    "lire",
+    "expliquer",
+    "demander",
+    "permettre",
+    "interdire",
+    "souhaiter",
+    "reprocher",
+    "cacher",
+    "consacrer",
+    "pardonner",
+    "devoir"
+   ],
+   "en": "La would be the thing, and not the person: « {x} quelque chose à quelqu'un ».",
+   "fr": "La remplacerait la chose, et non la personne : « {x} quelque chose à quelqu'un »."
+  },
+  {
+   "group": "le-lui",
+   "word": "l'",
+   "for": [
+    "offrir",
+    "prêter",
+    "donner",
+    "écrire",
+    "montrer",
+    "apporter",
+    "dire",
+    "envoyer",
+    "lire",
+    "expliquer",
+    "demander",
+    "permettre",
+    "interdire",
+    "souhaiter",
+    "reprocher",
+    "cacher",
+    "consacrer",
+    "pardonner",
+    "devoir"
+   ],
+   "en": "L' would be the thing, and not the person: « {x} quelque chose à quelqu'un ».",
+   "fr": "L' remplacerait la chose, et non la personne : « {x} quelque chose à quelqu'un »."
+  },
+  {
+   "group": "le-lui",
+   "word": "les",
+   "for": [
+    "offrir",
+    "prêter",
+    "donner",
+    "écrire",
+    "montrer",
+    "apporter",
+    "dire",
+    "envoyer",
+    "lire",
+    "expliquer",
+    "demander",
+    "permettre",
+    "interdire",
+    "souhaiter",
+    "reprocher",
+    "cacher",
+    "consacrer",
+    "pardonner",
+    "devoir"
+   ],
+   "en": "Les would be the things, and not the people: « {x} quelque chose à quelqu'un ».",
+   "fr": "Les remplacerait les choses, et non les personnes : « {x} quelque chose à quelqu'un »."
+  },
+  {
+   "group": "le-lui",
+   "word": "le",
+   "for": [
+    "conseiller"
+   ],
+   "en": "Conseiller Paul is to advise Paul, with nothing after it. To recommend a thing, it's conseiller quelque chose à quelqu'un.",
+   "fr": "On conseille Paul, sans rien après. Quand on recommande une chose, on la conseille à quelqu'un."
+  },
+  {
+   "group": "le-lui",
+   "word": "la",
+   "for": [
+    "conseiller"
+   ],
+   "en": "Conseiller Paul is to advise Paul, with nothing after it. To recommend a thing, it's conseiller quelque chose à quelqu'un.",
+   "fr": "On conseille Paul, sans rien après. Quand on recommande une chose, on la conseille à quelqu'un."
+  },
+  {
+   "group": "le-lui",
+   "word": "la",
+   "for": [
+    "servir"
+   ],
+   "en": "Servir Paul is to serve Paul, with nothing after it. When you say what he gets, here « à boire », it's servir à boire à quelqu'un.",
+   "fr": "On sert Paul, sans rien après. Quand on dit ce qu'on lui donne, ici « à boire », on sert à boire à quelqu'un."
+  },
+  {
+   "group": "le-lui",
+   "word": "l'",
+   "for": [
+    "servir"
+   ],
+   "en": "Servir Paul is to serve Paul, with nothing after it. When you say what he gets, here « à boire », it's servir à boire à quelqu'un.",
+   "fr": "On sert Paul, sans rien après. Quand on dit ce qu'on lui donne, ici « à boire », on sert à boire à quelqu'un."
+  },
+  {
+   "group": "le-lui",
+   "word": "les",
+   "for": [
+    "conseiller"
+   ],
+   "en": "Conseiller Paul is to advise Paul, with nothing after it. To recommend a thing, it's conseiller quelque chose à quelqu'un.",
+   "fr": "On conseille Paul, sans rien après. Quand on recommande une chose, on la conseille à quelqu'un."
+  },
+  {
+   "group": "le-lui",
+   "word": "les",
+   "for": [
+    "servir"
+   ],
+   "en": "Servir Paul is to serve Paul, with nothing after it. When you say what he gets, here « à boire », it's servir à boire à quelqu'un.",
+   "fr": "On sert Paul, sans rien après. Quand on dit ce qu'on lui donne, ici « à boire », on sert à boire à quelqu'un."
+  },
+  {
+   "group": "le-lui",
+   "word": "le",
+   "for": [
+    "téléphoner",
+    "répondre",
+    "ressembler",
+    "rendre visite",
+    "faire confiance",
+    "obéir",
+    "résister",
+    "convenir",
+    "succéder",
+    "venir en aide",
+    "rendre justice"
+   ],
+   "en": "English has no “to” here, but French says « {x} à quelqu'un », and le never stands for à.",
+   "fr": "L'anglais ne met pas « to » ici, mais on dit « {x} à quelqu'un », et le ne remplace jamais à."
+  },
+  {
+   "group": "le-lui",
+   "word": "la",
+   "for": [
+    "téléphoner",
+    "répondre",
+    "ressembler",
+    "rendre visite",
+    "faire confiance",
+    "obéir",
+    "résister",
+    "convenir",
+    "succéder",
+    "venir en aide",
+    "rendre justice"
+   ],
+   "en": "English has no “to” here, but French says « {x} à quelqu'un », and la never stands for à.",
+   "fr": "L'anglais ne met pas « to » ici, mais on dit « {x} à quelqu'un », et la ne remplace jamais à."
+  },
+  {
+   "group": "le-lui",
+   "word": "l'",
+   "for": [
+    "téléphoner",
+    "répondre",
+    "ressembler",
+    "rendre visite",
+    "faire confiance",
+    "obéir",
+    "résister",
+    "convenir",
+    "succéder",
+    "venir en aide",
+    "rendre justice"
+   ],
+   "en": "English has no “to” here, but French says « {x} à quelqu'un », and l' never stands for à.",
+   "fr": "L'anglais ne met pas « to » ici, mais on dit « {x} à quelqu'un », et l' ne remplace jamais à."
+  },
+  {
+   "group": "le-lui",
+   "word": "les",
+   "for": [
+    "téléphoner",
+    "répondre",
+    "ressembler",
+    "rendre visite",
+    "faire confiance",
+    "obéir",
+    "résister",
+    "convenir",
+    "succéder",
+    "venir en aide",
+    "rendre justice"
+   ],
+   "en": "English has no “to” here, but French says « {x} à quelqu'un », and les never stands for à.",
+   "fr": "L'anglais ne met pas « to » ici, mais on dit « {x} à quelqu'un », et les ne remplace jamais à."
+  },
+  {
+   "group": "le-lui",
+   "word": "le",
+   "for": [
+    "manquer"
+   ],
+   "en": "French turns “to miss” around, and the one who feels it has à: Paul manque à Léa, Léa misses Paul.",
+   "fr": "À introduit la personne qui ressent le manque : Paul manque à Léa, c'est Léa qui est triste."
+  },
+  {
+   "group": "le-lui",
+   "word": "la",
+   "for": [
+    "manquer"
+   ],
+   "en": "French turns “to miss” around, and the one who feels it has à: Paul manque à Léa, Léa misses Paul.",
+   "fr": "À introduit la personne qui ressent le manque : Paul manque à Léa, c'est Léa qui est triste."
+  },
+  {
+   "group": "le-lui",
+   "word": "les",
+   "for": [
+    "manquer"
+   ],
+   "en": "French turns “to miss” around, and the one who feels it has à: Paul manque à Léa, Léa misses Paul.",
+   "fr": "À introduit la personne qui ressent le manque : Paul manque à Léa, c'est Léa qui est triste."
+  },
+  {
+   "group": "le-lui",
+   "word": "le",
+   "for": [
+    "plaire"
+   ],
+   "en": "French turns “to like” around, and the one who likes it has à: ce film plaît à Léa, Léa likes this film.",
+   "fr": "À introduit la personne qui aime : ce film plaît à Léa, c'est Léa qui aime."
+  },
+  {
+   "group": "le-lui",
+   "word": "la",
+   "for": [
+    "plaire"
+   ],
+   "en": "French turns “to like” around, and the one who likes it has à: ce film plaît à Léa, Léa likes this film.",
+   "fr": "À introduit la personne qui aime : ce film plaît à Léa, c'est Léa qui aime."
+  },
+  {
+   "group": "le-lui",
+   "word": "l'",
+   "for": [
+    "plaire"
+   ],
+   "en": "French turns “to like” around, and the one who likes it has à: ce film plaît à Léa, Léa likes this film.",
+   "fr": "À introduit la personne qui aime : ce film plaît à Léa, c'est Léa qui aime."
+  },
+  {
+   "group": "le-lui",
+   "word": "les",
+   "for": [
+    "plaire"
+   ],
+   "en": "French turns “to like” around, and the one who likes it has à: ce film plaît à Léa, Léa likes this film.",
+   "fr": "À introduit la personne qui aime : ce film plaît à Léa, c'est Léa qui aime."
+  },
+  {
+   "group": "le-lui",
+   "word": "leur",
+   "for": [
+    "manquer"
+   ],
+   "en": "Several people are missed here, but only one person misses them.",
+   "fr": "Plusieurs personnes manquent ici, mais à une seule."
+  },
+  {
+   "group": "le-lui",
+   "word": "les",
+   "for": [
+    "J'adore ce livre. Je ___ ai lu deux fois."
+   ],
+   "en": "Les is for several people or things: voir mes amis, je les vois.",
+   "fr": "Les remplace plusieurs personnes ou choses : voir mes amis, je les vois."
+  },
+  {
+   "group": "le-lui",
    "word": "y",
-   "en": "Y stands for a place, or for à and a thing: je vais à Lyon, j'y vais.",
-   "fr": "Y remplace un lieu, ou à et une chose : je vais à Lyon, j'y vais."
+   "en": "Y is for a place, or for à and a thing: j'y vais, j'y pense.",
+   "fr": "Y remplace un lieu, ou à et une chose : j'y vais, j'y pense."
+  },
+  {
+   "group": "le-lui",
+   "word": "en",
+   "en": "En stands for de and what follows, or for what is counted: j'en parle, j'en ai deux.",
+   "fr": "En remplace de et ce qui suit, ou ce que l'on compte : j'en parle, j'en ai deux."
+  },
+  {
+   "group": "le-lui",
+   "word": "elle",
+   "en": "Elle is the subject of a verb, or comes after a preposition: avec elle.",
+   "fr": "Elle est le sujet d'un verbe, ou vient après une préposition : avec elle."
+  },
+  {
+   "group": "le-lui",
+   "word": "eux",
+   "en": "Eux comes after a preposition: avec eux.",
+   "fr": "Eux vient après une préposition : avec eux."
+  },
+  {
+   "group": "le-lui",
+   "word": "elles",
+   "en": "Elles is the subject of a verb, or comes after a preposition: avec elles.",
+   "fr": "Elles est le sujet d'un verbe, ou vient après une préposition : avec elles."
   },
   {
    "group": "y-en",
    "word": "en",
-   "en": "En stands for de and what follows, or for what is counted: j'ai deux chats, j'en ai deux.",
-   "fr": "En remplace de et ce qui suit, ou ce que l'on compte : j'ai deux chats, j'en ai deux."
+   "for": [
+    "place"
+   ],
+   "en": "En would be “from there”: je viens de Lyon, j'en viens.",
+   "fr": "En voudrait dire de là : je viens de Lyon, j'en viens."
   },
   {
-   "group": "a-de",
-   "word": "à",
-   "en": "À follows verbs such as commencer, apprendre, and aider: apprendre à lire.",
-   "fr": "À suit des verbes comme commencer, apprendre et aider : apprendre à lire."
+   "group": "y-en",
+   "word": "y",
+   "for": [
+    "from"
+   ],
+   "en": "Y would be “there”: je vais à Lyon, j'y vais.",
+   "fr": "Y voudrait dire là : je vais à Lyon, j'y vais."
+  },
+  {
+   "group": "y-en",
+   "word": "y",
+   "for": [
+    "some",
+    "number"
+   ],
+   "en": "Y would be a place: j'y mange, I eat there.",
+   "fr": "Y remplacerait un lieu : ce café est bon, j'y mange souvent."
+  },
+  {
+   "group": "y-en",
+   "word": "y",
+   "for": [
+    "Il reste du pain ? Non, il n'y ___ a plus."
+   ],
+   "en": "The y of il y a is there already. What is missing is the word for « {x} ».",
+   "fr": "Le y de il y a est déjà là. Il manque le mot qui remplace « {x} »."
+  },
+  {
+   "group": "y-en",
+   "word": "y",
+   "for": [
+    "Il y a du fromage ? Oui, il y ___ a."
+   ],
+   "en": "The y of il y a is there already. What is missing is the word for « {x} ».",
+   "fr": "Le y de il y a est déjà là. Il manque le mot qui remplace « {x} »."
+  },
+  {
+   "group": "y-en",
+   "word": "en",
+   "for": [
+    "verb_a"
+   ],
+   "en": "En is for verbs with de: parler de ce film, j'en parle.",
+   "fr": "En va avec les verbes suivis de de : parler de ce film, j'en parle."
+  },
+  {
+   "group": "y-en",
+   "word": "y",
+   "for": [
+    "verb_de"
+   ],
+   "en": "Y is for verbs with à: penser à demain, j'y pense.",
+   "fr": "Y va avec les verbes suivis de à : penser à demain, j'y pense."
+  },
+  {
+   "group": "y-en",
+   "word": "en",
+   "for": [
+    "penser"
+   ],
+   "en": "En penser is to have an opinion of something: qu'en penses-tu ?",
+   "fr": "En penser, c'est avoir un avis : qu'en penses-tu ?"
+  },
+  {
+   "group": "y-en",
+   "word": "en",
+   "for": [
+    "jouer"
+   ],
+   "en": "En is for an instrument: jouer du piano, j'en joue. For a game or a sport, it's jouer à.",
+   "fr": "En remplace un instrument : jouer du piano, j'en joue. Pour un jeu ou un sport, on dit jouer à."
+  },
+  {
+   "group": "y-en",
+   "word": "y",
+   "for": [
+    "jouer"
+   ],
+   "en": "Y is for a game or a sport: jouer au tennis, j'y joue. For an instrument, it's jouer de.",
+   "fr": "Y remplace un jeu ou un sport : jouer au tennis, j'y joue. Pour un instrument, on dit jouer de."
+  },
+  {
+   "group": "y-en",
+   "word": "y",
+   "for": [
+    "s'en aller"
+   ],
+   "en": "Y aller is to go there: j'y vais, I'm going there. To leave is s'en aller.",
+   "fr": "Y aller, c'est aller dans un lieu : j'y vais. Partir, c'est s'en aller."
+  },
+  {
+   "group": "y-en",
+   "word": "en",
+   "for": [
+    "y aller"
+   ],
+   "en": "S'en aller is to leave: allons-nous-en, let's leave.",
+   "fr": "S'en aller, c'est partir : allons-nous-en."
+  },
+  {
+   "group": "y-en",
+   "word": "y",
+   "for": [
+    "en avoir marre"
+   ],
+   "en": "Avoir marre takes de, and en stands for it: j'ai marre de ce bruit, j'en ai marre.",
+   "fr": "On a marre de quelque chose, et en remplace de : j'ai marre de ce bruit, j'en ai marre."
+  },
+  {
+   "group": "y-en",
+   "word": "y",
+   "for": [
+    "s'en faire"
+   ],
+   "en": "S'y faire is to get used to it: je m'y fais. To worry is s'en faire.",
+   "fr": "S'y faire, c'est s'habituer : je m'y fais. S'inquiéter, c'est s'en faire."
+  },
+  {
+   "group": "y-en",
+   "word": "en",
+   "for": [
+    "ça y est"
+   ],
+   "en": "En would be “some” or “of it”. The y of « ça y est » no longer means a place, but it never changes.",
+   "fr": "En remplacerait de et quelque chose. Le y de « ça y est » ne désigne plus un lieu, mais il ne change jamais."
+  },
+  {
+   "group": "y-en",
+   "word": "y",
+   "for": [
+    "n'en plus pouvoir"
+   ],
+   "en": "N'y pouvoir rien is to be unable to help it: je n'y peux rien.",
+   "fr": "N'y pouvoir rien, c'est ne pas pouvoir changer les choses : je n'y peux rien."
+  },
+  {
+   "group": "y-en",
+   "word": "en",
+   "for": [
+    "n'y pouvoir rien"
+   ],
+   "en": "N'en plus pouvoir is to be exhausted: je n'en peux plus.",
+   "fr": "N'en plus pouvoir, c'est être épuisé : je n'en peux plus."
+  },
+  {
+   "group": "y-en",
+   "word": "en",
+   "for": [
+    "y arriver"
+   ],
+   "en": "En arriver à is to go as far as doing something: il en est arrivé à mentir.",
+   "fr": "En arriver à, c'est aller jusqu'à faire quelque chose : il en est arrivé à mentir."
+  },
+  {
+   "group": "y-en",
+   "word": "en",
+   "for": [
+    "n'y rien voir"
+   ],
+   "en": "« On n'en voit rien » would be seeing nothing of one particular thing. Y is the place where you can't see.",
+   "fr": "« On n'en voit rien » parlerait d'une chose précise. Y désigne ici le lieu où l'on ne voit pas."
+  },
+  {
+   "group": "y-en",
+   "word": "y",
+   "for": [
+    "où en être"
+   ],
+   "en": "Où is the place already, so y would say it twice.",
+   "fr": "Où désigne déjà le lieu : y le dirait deux fois."
+  },
+  {
+   "group": "y-en",
+   "word": "y",
+   "for": [
+    "en avoir pour longtemps"
+   ],
+   "en": "« Il n'y a pas » would be “there isn't”: il n'y a pas de bruit.",
+   "fr": "« Il n'y a pas » dirait que quelque chose n'existe pas : il n'y a pas de bruit."
+  },
+  {
+   "group": "y-en",
+   "word": "y",
+   "for": [
+    "en vouloir à quelqu'un"
+   ],
+   "en": "En is part of the phrase: j'en veux à Paul, I hold it against Paul. It never changes to y.",
+   "fr": "En fait partie de l'expression : j'en veux à Paul, je lui reproche quelque chose. On ne le remplace jamais par y."
+  },
+  {
+   "group": "y-en",
+   "word": "en",
+   "for": [
+    "s'y connaître"
+   ],
+   "en": "The other en comes later, before the subject you know about. The word before the verb is y: s'y connaître en vins.",
+   "fr": "L'autre en vient plus loin, devant ce que l'on connaît. Devant le verbe, c'est y : s'y connaître en vins."
+  },
+  {
+   "group": "y-en",
+   "word": "en",
+   "for": [
+    "s'y prendre"
+   ],
+   "en": "S'en prendre à is to attack or blame someone: il s'en est pris à moi.",
+   "fr": "S'en prendre à, c'est attaquer ou accuser quelqu'un : il s'en est pris à moi."
+  },
+  {
+   "group": "y-en",
+   "word": "y",
+   "for": [
+    "en finir"
+   ],
+   "en": "Y would be a place: « nous y avons fini », we finished there. To be done with something is en finir avec.",
+   "fr": "Y remplacerait un lieu : « nous y avons fini », c'est là que nous avons fini. Être débarrassé, c'est en finir avec."
+  },
+  {
+   "group": "y-en",
+   "word": "y",
+   "for": [
+    "s'en tenir à"
+   ],
+   "en": "S'y tenir is to stick to it, with nothing after it: je m'y tiens. Before à and a thing, it's s'en tenir à.",
+   "fr": "S'y tenir s'emploie sans rien après : c'est ma décision, je m'y tiens. Devant à et une chose, on dit s'en tenir à."
+  },
+  {
+   "group": "y-en",
+   "word": "en",
+   "for": [
+    "il y va de"
+   ],
+   "en": "Il en va de même means that the same is true: il en va de même pour toi. What is at stake is il y va de.",
+   "fr": "Il en va de même veut dire que c'est pareil : il en va de même pour toi. Pour ce qui est en jeu, on dit il y va de."
+  },
+  {
+   "group": "y-en",
+   "word": "y",
+   "for": [
+    "en venir à"
+   ],
+   "en": "Y venir is to come to it: j'y viens, I'm coming to that. To end up doing something is en venir à.",
+   "fr": "Y venir, c'est arriver à un sujet : j'y viens. Finir par faire quelque chose, c'est en venir à."
+  },
+  {
+   "group": "y-en",
+   "word": "y",
+   "for": [
+    "s'en falloir de peu"
+   ],
+   "en": "Y would be a place, or à and a thing. S'en falloir says how much was missing, and has neither.",
+   "fr": "Y remplacerait un lieu, ou à et une chose. S'en falloir dit ce qui a manqué, et n'a ni l'un ni l'autre."
+  },
+  {
+   "group": "y-en",
+   "word": "y",
+   "for": [
+    "s'en sortir"
+   ],
+   "en": "En is “out of it” here: sortir de la crise, s'en sortir.",
+   "fr": "En veut dire de là : sortir de la crise, s'en sortir."
+  },
+  {
+   "group": "y-en",
+   "word": "y",
+   "for": [
+    "s'en remettre à"
+   ],
+   "en": "S'y remettre is to get back to it: je m'y remets demain.",
+   "fr": "S'y remettre, c'est recommencer : je m'y remets demain."
+  },
+  {
+   "group": "y-en",
+   "word": "y",
+   "for": [
+    "mal lui en prit"
+   ],
+   "en": "En stands for what he did, which turned out badly for him. Y would be a place.",
+   "fr": "En remplace ce qu'il a fait, et qui a mal tourné pour lui. Y remplacerait un lieu."
+  },
+  {
+   "group": "y-en",
+   "word": "en",
+   "for": [
+    "n'y être pour rien"
+   ],
+   "en": "En être is to have reached a point: où en es-tu ? To have no part in something is n'y être pour rien.",
+   "fr": "En être, c'est être arrivé à un point : où en es-tu ? Ne pas être responsable, c'est n'y être pour rien."
+  },
+  {
+   "group": "y-en",
+   "word": "y",
+   "for": [
+    "en avoir le cœur net"
+   ],
+   "en": "En is “about it” here, as in j'en parle. Y would be a place, or à and a thing.",
+   "fr": "En veut dire à ce sujet, comme dans j'en parle. Y remplacerait un lieu, ou à et une chose."
+  },
+  {
+   "group": "y-en",
+   "word": "y",
+   "for": [
+    "il n'en demeure pas moins"
+   ],
+   "en": "« Il n'y demeure pas » would be “he doesn't live there”.",
+   "fr": "« Il n'y demeure pas » dirait qu'il n'habite pas là."
+  },
+  {
+   "group": "y-en",
+   "word": "le",
+   "en": "Le is for a person or a thing with no à or de: voir ce film, je le vois.",
+   "fr": "Le remplace une personne ou une chose sans à ni de : voir ce film, je le vois."
+  },
+  {
+   "group": "y-en",
+   "word": "la",
+   "en": "La is for a person or a thing with no à or de: voir la mer, je la vois.",
+   "fr": "La remplace une personne ou une chose sans à ni de : voir la mer, je la vois."
+  },
+  {
+   "group": "y-en",
+   "word": "les",
+   "en": "Les is for people or things with no à or de: voir ces films, je les vois.",
+   "fr": "Les remplace des personnes ou des choses sans à ni de : voir ces films, je les vois."
+  },
+  {
+   "group": "y-en",
+   "word": "lui",
+   "en": "Lui mostly stands for à and a person: parler à Paul, je lui parle.",
+   "fr": "Lui remplace surtout à et une personne : parler à Paul, je lui parle."
+  },
+  {
+   "group": "y-en",
+   "word": "leur",
+   "en": "Leur mostly stands for à and several people: parler à mes amis, je leur parle.",
+   "fr": "Leur remplace surtout à et plusieurs personnes : parler à mes amis, je leur parle."
+  },
+  {
+   "group": "y-en",
+   "word": "là",
+   "en": "Là goes after the verb, and no hyphen joins it: je vais là, va là.",
+   "fr": "Là se place après le verbe, sans trait d'union : je vais là, va là."
   },
   {
    "group": "a-de",
    "word": "de",
-   "en": "De follows verbs such as décider, essayer, and oublier: décider de partir.",
-   "fr": "De suit des verbes comme décider, essayer et oublier : décider de partir."
+   "for": [
+    "takes_a"
+   ],
+   "en": "De follows other verbs, such as décider and essayer: décider de partir.",
+   "fr": "De suit d'autres verbes, comme décider et essayer : décider de partir."
+  },
+  {
+   "group": "a-de",
+   "word": "à",
+   "for": [
+    "takes_de",
+    "takes_de_vowel"
+   ],
+   "en": "À follows other verbs, such as apprendre and commencer: apprendre à lire.",
+   "fr": "À suit d'autres verbes, comme apprendre et commencer : apprendre à lire."
   },
   {
    "group": "a-de",
    "word": "-",
-   "en": "No small word follows verbs such as vouloir, pouvoir, and aimer: vouloir partir.",
-   "fr": "Aucun petit mot ne suit des verbes comme vouloir, pouvoir et aimer : vouloir partir."
+   "for": [
+    "takes_a",
+    "takes_de",
+    "takes_de_vowel"
+   ],
+   "en": "Vouloir and pouvoir need no small word before a verb, but « {x} » does.",
+   "fr": "Vouloir et pouvoir se passent de petit mot devant un verbe, mais pas « {x} »."
+  },
+  {
+   "group": "a-de",
+   "word": "à",
+   "for": [
+    "takes_none"
+   ],
+   "en": "“To” is already in the infinitive: dormir is “to sleep”. À follows only certain verbs, such as apprendre.",
+   "fr": "L'infinitif n'a besoin de rien devant lui. À ne suit que certains verbes, comme apprendre."
+  },
+  {
+   "group": "a-de",
+   "word": "de",
+   "for": [
+    "takes_none"
+   ],
+   "en": "“To” is already in the infinitive: dormir is “to sleep”. De follows only certain verbs, such as décider.",
+   "fr": "L'infinitif n'a besoin de rien devant lui. De ne suit que certains verbes, comme décider."
+  },
+  {
+   "group": "a-de",
+   "word": "à",
+   "for": [
+    "aller"
+   ],
+   "en": "Aller à is for a place: aller à Lyon. The “to” of “going to” is part of aller.",
+   "fr": "Aller à va avec un lieu : aller à Lyon. Devant un verbe, aller indique ce qui va arriver."
+  },
+  {
+   "group": "a-de",
+   "word": "de",
+   "for": [
+    "aller"
+   ],
+   "en": "The “to” of “going to” is part of aller: je vais partir, I'm going to leave.",
+   "fr": "Aller suffit pour dire ce qui va arriver : je vais partir."
+  },
+  {
+   "group": "a-de",
+   "word": "à",
+   "for": [
+    "aimer"
+   ],
+   "en": "Aimer à is literary: j'aime à croire que tout ira bien. In everyday French, the next verb comes right after aimer: j'aime lire.",
+   "fr": "Aimer à est littéraire : j'aime à croire que tout ira bien. Dans la langue courante, l'autre verbe suit aimer directement : j'aime lire."
+  },
+  {
+   "group": "a-de",
+   "word": "de",
+   "for": [
+    "préférer",
+    "détester",
+    "espérer"
+   ],
+   "en": "« {x} de » is found in some books, but in everyday French nothing follows it.",
+   "fr": "« {x} de » se trouve dans certains livres, mais dans la langue courante, rien ne suit ce verbe."
+  },
+  {
+   "group": "a-de",
+   "word": "à",
+   "for": [
+    "laisser"
+   ],
+   "en": "Laisser à is for a few phrases, such as laisser à désirer. Laisser finir is to let someone finish.",
+   "fr": "Laisser à ne se dit que dans quelques expressions, comme laisser à désirer."
+  },
+  {
+   "group": "a-de",
+   "word": "à",
+   "for": [
+    "prétendre"
+   ],
+   "en": "Prétendre à is to lay claim to something: prétendre à un titre.",
+   "fr": "Prétendre à, c'est réclamer quelque chose : prétendre à un titre."
+  },
+  {
+   "group": "a-de",
+   "word": "à",
+   "for": [
+    "croire"
+   ],
+   "en": "Croire à is to believe in something: croire aux fantômes.",
+   "fr": "Croire à, c'est penser qu'une chose existe : croire aux fantômes."
+  },
+  {
+   "group": "a-de",
+   "word": "de",
+   "for": [
+    "takes_none_come"
+   ],
+   "en": "Venir de would mean it has just happened: je viens de manger, I've just eaten.",
+   "fr": "Venir de dirait que c'est tout récent : je viens de manger."
+  },
+  {
+   "group": "a-de",
+   "word": "à",
+   "for": [
+    "takes_none_come",
+    "takes_de_just"
+   ],
+   "en": "Venir à means happen to: s'il venait à pleuvoir, if it happened to rain.",
+   "fr": "Venir à parle d'un hasard : s'il venait à pleuvoir."
+  },
+  {
+   "group": "a-de",
+   "word": "-",
+   "for": [
+    "takes_de_just"
+   ],
+   "en": "With nothing between them, it would be coming to do something: il vient manger, he's coming to eat.",
+   "fr": "Sans rien entre les deux, on dit ce que l'on vient faire : il vient manger."
+  },
+  {
+   "group": "a-de",
+   "word": "à",
+   "for": [
+    "dire",
+    "reprocher",
+    "conseiller",
+    "permettre",
+    "proposer",
+    "promettre",
+    "interdire"
+   ],
+   "en": "À is for the person, and de for what is done: « {x} à quelqu'un de partir ».",
+   "fr": "À va avec la personne, et de avec l'action : « {x} à quelqu'un de partir »."
+  },
+  {
+   "group": "a-de",
+   "word": "à",
+   "for": [
+    "demander à quelqu'un"
+   ],
+   "en": "Demander à is for something you want to do yourself: je demande à partir, I'm asking to leave.",
+   "fr": "Demander à s'emploie pour ce que l'on veut faire soi-même : je demande à partir."
+  },
+  {
+   "group": "a-de",
+   "word": "à",
+   "for": [
+    "décider"
+   ],
+   "en": "Se décider takes à: elle s'est décidée à partir. Without se, it's décider de.",
+   "fr": "Se décider est suivi de à : elle s'est décidée à partir. Sans se, on dit décider de."
+  },
+  {
+   "group": "a-de",
+   "word": "à",
+   "for": [
+    "refuser"
+   ],
+   "en": "Se refuser takes à: elle se refuse à partir. Without se, it's refuser de.",
+   "fr": "Se refuser est suivi de à : elle se refuse à partir. Sans se, on dit refuser de."
+  },
+  {
+   "group": "a-de",
+   "word": "à",
+   "for": [
+    "risquer"
+   ],
+   "en": "Se risquer takes à: il s'est risqué à parler. Without se, it's risquer de.",
+   "fr": "Se risquer est suivi de à : il s'est risqué à parler. Sans se, on dit risquer de."
+  },
+  {
+   "group": "a-de",
+   "word": "à",
+   "for": [
+    "être obligé"
+   ],
+   "en": "Obliger quelqu'un takes à: obliger Paul à partir. Être obligé takes de.",
+   "fr": "Obliger quelqu'un est suivi de à : obliger Paul à partir. Être obligé est suivi de de."
+  },
+  {
+   "group": "a-de",
+   "word": "à",
+   "for": [
+    "être tenu"
+   ],
+   "en": "Tenir à is to really want to: je tiens à venir. Being bound to do something is être tenu de.",
+   "fr": "Tenir à, c'est vouloir vraiment : je tiens à venir. Avoir une obligation, c'est être tenu de."
+  },
+  {
+   "group": "a-de",
+   "word": "à",
+   "for": [
+    "s'efforcer"
+   ],
+   "en": "S'efforcer à is found in old books. Today it's s'efforcer de.",
+   "fr": "S'efforcer à se trouve dans les vieux livres. Aujourd'hui, on dit s'efforcer de."
+  },
+  {
+   "group": "a-de",
+   "word": "à",
+   "for": [
+    "avoir envie",
+    "avoir besoin",
+    "avoir peur",
+    "avoir le temps",
+    "avoir hâte",
+    "avoir raison"
+   ],
+   "en": "Most phrases with avoir and a noun take de before a verb: avoir envie de, avoir besoin de. Avoir du mal à is an exception.",
+   "fr": "La plupart des expressions avec avoir et un nom sont suivies de de : avoir envie de, avoir besoin de. Avoir du mal à fait exception."
+  },
+  {
+   "group": "a-de",
+   "word": "de",
+   "for": [
+    "avoir du mal",
+    "avoir tendance"
+   ],
+   "en": "Most phrases with avoir and a noun take de, such as avoir envie de. « {x} » is an exception.",
+   "fr": "La plupart des expressions avec avoir et un nom sont suivies de de, comme avoir envie de. « {x} » fait exception."
+  },
+  {
+   "group": "a-de",
+   "word": "à",
+   "for": [
+    "avoir l'habitude"
+   ],
+   "en": "S'habituer takes à, but avoir l'habitude takes de.",
+   "fr": "S'habituer est suivi de à, mais avoir l'habitude est suivi de de."
+  },
+  {
+   "group": "a-de",
+   "word": "de",
+   "for": [
+    "s'habituer"
+   ],
+   "en": "Avoir l'habitude takes de, but s'habituer takes à.",
+   "fr": "Avoir l'habitude est suivi de de, mais s'habituer est suivi de à."
+  },
+  {
+   "group": "a-de",
+   "word": "à",
+   "for": [
+    "être content",
+    "être heureux"
+   ],
+   "en": "An adjective for a feeling takes de: content de partir, triste de partir.",
+   "fr": "Un adjectif qui dit un sentiment est suivi de de : content de partir, triste de partir."
+  },
+  {
+   "group": "a-de",
+   "word": "de",
+   "for": [
+    "être prêt"
+   ],
+   "en": "Être près de is to be about to: elle est près de céder. Prêt, “ready”, takes à.",
+   "fr": "Être près de, c'est être sur le point de : elle est près de céder. Prêt est suivi de à."
+  },
+  {
+   "group": "a-de",
+   "word": "de",
+   "for": [
+    "arriver"
+   ],
+   "en": "Il arrive de is for what happens at times: il m'arrive de me tromper, I'm sometimes wrong.",
+   "fr": "Il arrive de parle de ce qui se produit parfois : il m'arrive de me tromper."
+  },
+  {
+   "group": "a-de",
+   "word": "de",
+   "for": [
+    "tenir"
+   ],
+   "en": "Être tenu de is to be bound to: être tenu de répondre. Really wanting to is tenir à.",
+   "fr": "Être tenu de, c'est avoir une obligation : être tenu de répondre. Vouloir vraiment, c'est tenir à."
+  },
+  {
+   "group": "a-de",
+   "word": "de",
+   "for": [
+    "s'attendre"
+   ],
+   "en": "Attendre de, without se, is to wait until: attendre d'être seul. To expect is s'attendre à.",
+   "fr": "Attendre de, sans se, c'est patienter : attendre d'être seul. Penser qu'une chose arrivera, c'est s'attendre à."
+  },
+  {
+   "group": "a-de",
+   "word": "de",
+   "for": [
+    "servir"
+   ],
+   "en": "Se servir de is to use something: se servir d'un outil. What it is for is servir à.",
+   "fr": "Se servir de, c'est utiliser : se servir d'un outil. Pour dire à quoi une chose est utile, c'est servir à."
+  },
+  {
+   "group": "a-de",
+   "word": "de",
+   "for": [
+    "tarder"
+   ],
+   "en": "Il me tarde de means “I can't wait to”: il me tarde de partir. To be slow to do something is tarder à.",
+   "fr": "Il me tarde de dit l'impatience : il me tarde de partir. Mettre du temps, c'est tarder à."
+  },
+  {
+   "group": "a-de",
+   "word": "de",
+   "for": [
+    "se résoudre"
+   ],
+   "en": "Résoudre, without se, takes de: il a résolu de partir. With se, it's à.",
+   "fr": "Résoudre, sans se, est suivi de de : il a résolu de partir. Avec se, c'est à."
+  },
+  {
+   "group": "a-de",
+   "word": "de",
+   "for": [
+    "consentir"
+   ],
+   "en": "Consentir de is found in old books. Today it's consentir à.",
+   "fr": "Consentir de se trouve dans les vieux livres. Aujourd'hui, on dit consentir à."
+  },
+  {
+   "group": "a-de",
+   "word": "à",
+   "for": [
+    "rêver"
+   ],
+   "en": "Rêver à goes with a thing: rêver à l'avenir. Before a verb, it's rêver de.",
+   "fr": "Rêver à va avec une chose : rêver à l'avenir. Devant un verbe, on dit rêver de."
+  },
+  {
+   "group": "a-de",
+   "word": "pour",
+   "en": "Pour says what something is done for: je lis pour apprendre.",
+   "fr": "Pour dit dans quel but on agit : je lis pour apprendre."
   },
   {
    "group": "qui-que",
@@ -1123,15 +3050,9 @@
   },
   {
    "group": "qui-que",
-   "word": "que",
-   "en": "Que is the object of the verb, which has a subject of its own: le livre que je lis.",
-   "fr": "Que est le complément du verbe, qui a son propre sujet : le livre que je lis."
-  },
-  {
-   "group": "qui-que",
    "word": "dont",
-   "en": "Dont stands for de and a noun: parler de ce film, le film dont je parle.",
-   "fr": "Dont remplace de et un nom : parler de ce film, le film dont je parle."
+   "en": "Dont is for verbs and phrases with de: parler de ce film, le film dont je parle.",
+   "fr": "Dont va avec les verbes et les expressions suivis de de : parler de ce film, le film dont je parle."
   },
   {
    "group": "qui-que",
@@ -1140,112 +3061,638 @@
    "fr": "Où va avec un lieu ou un moment : la ville où j'habite, le jour où je pars."
   },
   {
+   "group": "qui-que",
+   "word": "que",
+   "for": [
+    "subject"
+   ],
+   "en": "Que needs another subject for the verb: le livre que je lis.",
+   "fr": "Que demande un autre sujet : le livre que je lis."
+  },
+  {
+   "group": "qui-que",
+   "word": "où",
+   "for": [
+    "subject"
+   ],
+   "en": "Even for a place, où needs another subject for the verb: la ville où j'habite.",
+   "fr": "Même pour un lieu, où demande un autre sujet : la ville où j'habite."
+  },
+  {
+   "group": "qui-que",
+   "word": "qui",
+   "for": [
+    "object",
+    "object_vowel"
+   ],
+   "en": "Qui would be the one that does it: le train qui arrive. Here the subject is « {x} ».",
+   "fr": "Qui serait le sujet : le train qui arrive. Ici, le sujet est « {x} »."
+  },
+  {
+   "group": "qui-que",
+   "word": "qui",
+   "for": [
+    "C'est la personne ___ je cherche."
+   ],
+   "en": "Qui isn't only for people, and que isn't only for things. Qui would be the one that does it: l'ami qui parle.",
+   "fr": "Qui et que vont tous les deux avec des personnes comme avec des choses. Qui serait le sujet : l'ami qui parle."
+  },
+  {
+   "group": "qui-que",
+   "word": "qui",
+   "for": [
+    "C'est un chanteur ___ tout le monde connaît."
+   ],
+   "en": "Qui isn't only for people, and que isn't only for things. Qui would be the one that does it: l'ami qui parle.",
+   "fr": "Qui et que vont tous les deux avec des personnes comme avec des choses. Qui serait le sujet : l'ami qui parle."
+  },
+  {
+   "group": "qui-que",
+   "word": "qui",
+   "for": [
+    "L'homme ___ tu as vu est mon oncle."
+   ],
+   "en": "Qui isn't only for people, and que isn't only for things. Qui would be the one that does it: l'ami qui parle.",
+   "fr": "Qui et que vont tous les deux avec des personnes comme avec des choses. Qui serait le sujet : l'ami qui parle."
+  },
+  {
+   "group": "qui-que",
+   "word": "qui",
+   "for": [
+    "Les amis ___ nous avons invités arrivent."
+   ],
+   "en": "Qui isn't only for people, and que isn't only for things. Qui would be the one that does it: l'ami qui parle.",
+   "fr": "Qui et que vont tous les deux avec des personnes comme avec des choses. Qui serait le sujet : l'ami qui parle."
+  },
+  {
+   "group": "qui-que",
+   "word": "qui",
+   "for": [
+    "L'homme ___ je croyais mort est revenu."
+   ],
+   "en": "Qui isn't only for people, and que isn't only for things. Qui would be the one that does it: l'ami qui parle.",
+   "fr": "Qui et que vont tous les deux avec des personnes comme avec des choses. Qui serait le sujet : l'ami qui parle."
+  },
+  {
+   "group": "qui-que",
+   "word": "qui",
+   "for": [
+    "Les voisins ___ on entend sont gentils."
+   ],
+   "en": "Qui isn't only for people, and que isn't only for things. Qui would be the one that does it: l'ami qui parle.",
+   "fr": "Qui et que vont tous les deux avec des personnes comme avec des choses. Qui serait le sujet : l'ami qui parle."
+  },
+  {
+   "group": "qui-que",
+   "word": "qui",
+   "for": [
+    "l'institut"
+   ],
+   "en": "The subject comes after the verb here: l'institut a publié le rapport. With qui, the report would publish the institute.",
+   "fr": "Le sujet suit le verbe ici : l'institut a publié le rapport. Avec qui, c'est le rapport qui publierait l'institut."
+  },
+  {
+   "group": "qui-que",
+   "word": "que",
+   "for": [
+    "place"
+   ],
+   "en": "Que is for a place that someone sees, likes, or looks for: la ville que j'aime. Where something happens is où.",
+   "fr": "Que va avec un lieu que l'on voit, aime ou cherche : la ville que j'aime. Pour ce qui s'y passe, on dit où."
+  },
+  {
+   "group": "qui-que",
+   "word": "qui",
+   "for": [
+    "place"
+   ],
+   "en": "With qui, the place itself would do what the verb says: la ville qui me plaît.",
+   "fr": "Avec qui, le lieu serait le sujet du verbe : la ville qui me plaît."
+  },
+  {
+   "group": "qui-que",
+   "word": "dont",
+   "for": [
+    "place"
+   ],
+   "en": "Dont is for verbs with de: la ville dont je parle.",
+   "fr": "Dont va avec les verbes suivis de de : la ville dont je parle."
+  },
+  {
+   "group": "qui-que",
+   "word": "que",
+   "for": [
+    "time"
+   ],
+   "en": "« Le jour que » is mostly found in books. The usual form is le jour où.",
+   "fr": "« Le jour que » se trouve surtout dans les livres. La forme courante est le jour où."
+  },
+  {
+   "group": "qui-que",
+   "word": "qui",
+   "for": [
+    "time"
+   ],
+   "en": "With qui, the time itself would do what the verb says: le jour qui suit.",
+   "fr": "Avec qui, le moment serait le sujet du verbe : le jour qui suit."
+  },
+  {
+   "group": "qui-que",
+   "word": "dont",
+   "for": [
+    "time"
+   ],
+   "en": "Dont is for verbs with de: le jour dont je parle.",
+   "fr": "Dont va avec les verbes suivis de de : le jour dont je parle."
+  },
+  {
+   "group": "qui-que",
+   "word": "que",
+   "for": [
+    "verb_de"
+   ],
+   "en": "Que is for verbs with nothing before the thing: lire un livre, le livre que je lis.",
+   "fr": "Que va avec les verbes sans préposition : lire un livre, le livre que je lis."
+  },
+  {
+   "group": "qui-que",
+   "word": "que",
+   "for": [
+    "avoir besoin"
+   ],
+   "en": "You may hear « que j'ai besoin », but it's avoir besoin de, so careful French has dont.",
+   "fr": "On entend « que j'ai besoin », mais on dit avoir besoin de : le français soigné met dont."
+  },
+  {
+   "group": "qui-que",
+   "word": "qui",
+   "for": [
+    "whose"
+   ],
+   "en": "“Whose” isn't qui here. À qui asks whose something is: à qui est ce chien ?",
+   "fr": "Qui est le sujet du verbe : l'ami qui parle. Pour dire à qui est une chose, on dit dont."
+  },
+  {
+   "group": "qui-que",
+   "word": "que",
+   "for": [
+    "whose"
+   ],
+   "en": "Que is the object of the verb: l'auteur que je lis.",
+   "fr": "Que est le complément du verbe : l'auteur que je lis."
+  },
+  {
+   "group": "qui-que",
+   "word": "où",
+   "for": [
+    "L'entreprise ___ il est le directeur va fermer."
+   ],
+   "en": "« L'entreprise où il travaille » is right. But it's le directeur de l'entreprise, and dont stands for de.",
+   "fr": "« L'entreprise où il travaille » est juste. Mais on dit le directeur de l'entreprise, et dont remplace de."
+  },
+  {
+   "group": "qui-que",
+   "word": "que",
+   "for": [
+    "the_way"
+   ],
+   "en": "Que is for what the verb acts on: la voiture qu'elle conduit. How she does it takes dont.",
+   "fr": "Que est le complément du verbe : la voiture qu'elle conduit. Pour la façon de faire, on dit dont."
+  },
+  {
+   "group": "qui-que",
+   "word": "qui",
+   "for": [
+    "including"
+   ],
+   "en": "Qui would start a part with a verb of its own. There is no verb after the comma here.",
+   "fr": "Qui serait suivi d'un verbe. Il n'y en a pas ici après la virgule."
+  },
+  {
+   "group": "qui-que",
+   "word": "que",
+   "for": [
+    "including"
+   ],
+   "en": "Que would start a part with a verb of its own. There is no verb after the comma here.",
+   "fr": "Que serait suivi d'un verbe. Il n'y en a pas ici après la virgule."
+  },
+  {
+   "group": "qui-que",
+   "word": "où",
+   "for": [
+    "including"
+   ],
+   "en": "Où would start a part with a verb of its own. There is no verb after the comma here.",
+   "fr": "Où serait suivi d'un verbe. Il n'y en a pas ici après la virgule."
+  },
+  {
+   "group": "qui-que",
+   "word": "que",
+   "for": [
+    "state"
+   ],
+   "en": "Que is for what the verb acts on: le prix que je paie.",
+   "fr": "Que est le complément du verbe : le prix que je paie."
+  },
+  {
+   "group": "qui-que",
+   "word": "que",
+   "for": [
+    "le point"
+   ],
+   "en": "Au point que means “so much that”: il crie au point que tout le monde l'entend.",
+   "fr": "Au point que dit une conséquence : il crie au point que tout le monde l'entend."
+  },
+  {
+   "group": "qui-que",
+   "word": "que",
+   "for": [
+    "la mesure"
+   ],
+   "en": "À mesure que means “as”: à mesure que le temps passe. After « dans la mesure », it's où.",
+   "fr": "À mesure que veut dire en même temps que : à mesure que le temps passe. Après « dans la mesure », on dit où."
+  },
+  {
+   "group": "qui-que",
+   "word": "quand",
+   "en": "Quand has no noun before it: quand il pleut, je lis. After a noun, it isn't used like the English “when”.",
+   "fr": "Quand s'emploie sans nom devant lui : quand il pleut, je lis."
+  },
+  {
+   "group": "qui-que",
+   "word": "ce qui",
+   "en": "Ce qui has nothing before it to stand for: je vois ce qui brille. Here, the word before the gap says who or what it is.",
+   "fr": "Ce qui s'emploie quand rien n'est nommé avant : je vois ce qui brille. Ici, le mot placé avant dit de qui ou de quoi l'on parle."
+  },
+  {
+   "group": "qui-que",
+   "word": "ce que",
+   "en": "Ce que has nothing before it to stand for: je vois ce que tu fais. Here, the word before the gap says who or what it is.",
+   "fr": "Ce que s'emploie quand rien n'est nommé avant : je vois ce que tu fais. Ici, le mot placé avant dit de qui ou de quoi l'on parle."
+  },
+  {
+   "group": "qui-que",
+   "word": "ce dont",
+   "en": "Ce dont has nothing before it to stand for: je vois ce dont tu parles. Here, the word before the gap says who or what it is.",
+   "fr": "Ce dont s'emploie quand rien n'est nommé avant : je vois ce dont tu parles. Ici, le mot placé avant dit de qui ou de quoi l'on parle."
+  },
+  {
+   "group": "qui-que",
+   "word": "quoi",
+   "en": "Quoi goes after a preposition, or asks what: à quoi penses-tu ?",
+   "fr": "Quoi vient après une préposition, ou pose une question : à quoi penses-tu ?"
+  },
+  {
+   "group": "qui-que",
+   "word": "lequel",
+   "en": "Lequel goes after a preposition: le stylo avec lequel j'écris.",
+   "fr": "Lequel vient après une préposition : le stylo avec lequel j'écris."
+  },
+  {
+   "group": "qui-que",
+   "word": "laquelle",
+   "en": "Laquelle goes after a preposition: la clé avec laquelle j'ouvre.",
+   "fr": "Laquelle vient après une préposition : la clé avec laquelle j'ouvre."
+  },
+  {
+   "group": "qui-que",
+   "word": "lesquels",
+   "en": "Lesquels goes after a preposition: les stylos avec lesquels j'écris.",
+   "fr": "Lesquels vient après une préposition : les stylos avec lesquels j'écris."
+  },
+  {
+   "group": "qui-que",
+   "word": "lesquelles",
+   "en": "Lesquelles goes after a preposition: les clés avec lesquelles j'ouvre.",
+   "fr": "Lesquelles vient après une préposition : les clés avec lesquelles j'ouvre."
+  },
+  {
+   "group": "qui-que",
+   "word": "ou",
+   "for": [
+    "où"
+   ],
+   "en": "Ou is “or”: thé ou café ? The word for a place or a time has an accent: où.",
+   "fr": "Ou propose un choix : thé ou café ? Pour un lieu ou un moment, on met un accent : où."
+  },
+  {
    "group": "lequel",
    "word": "lequel",
-   "en": "Lequel is masculine singular.",
-   "fr": "Lequel est au masculin singulier."
+   "en": "Lequel is masculine singular, for a word such as le livre.",
+   "fr": "Lequel est au masculin singulier, pour un mot comme le livre."
   },
   {
    "group": "lequel",
    "word": "laquelle",
-   "en": "Laquelle is feminine singular.",
-   "fr": "Laquelle est au féminin singulier."
+   "en": "Laquelle is feminine singular, for a word such as la porte.",
+   "fr": "Laquelle est au féminin singulier, pour un mot comme la porte."
   },
   {
    "group": "lequel",
    "word": "lesquels",
-   "en": "Lesquels is masculine plural.",
-   "fr": "Lesquels est au masculin pluriel."
+   "en": "Lesquels is masculine plural, for a word such as les livres.",
+   "fr": "Lesquels est au masculin pluriel, pour un mot comme les livres."
   },
   {
    "group": "lequel",
    "word": "lesquelles",
-   "en": "Lesquelles is feminine plural.",
-   "fr": "Lesquelles est au féminin pluriel."
-  },
-  {
-   "group": "lequel",
-   "word": "qui",
-   "en": "After a preposition, qui is only for people: l'ami avec qui je parle.",
-   "fr": "Après une préposition, qui ne va qu'avec des personnes : l'ami avec qui je parle."
+   "en": "Lesquelles is feminine plural, for a word such as les portes.",
+   "fr": "Lesquelles est au féminin pluriel, pour un mot comme les portes."
   },
   {
    "group": "lequel",
    "word": "auquel",
-   "en": "Auquel is à and lequel, masculine singular.",
-   "fr": "Auquel réunit à et lequel, au masculin singulier."
-  },
-  {
-   "group": "lequel",
-   "word": "à laquelle",
-   "en": "À laquelle is feminine singular.",
-   "fr": "À laquelle est au féminin singulier."
+   "en": "Auquel is à and lequel, masculine singular, for a word such as le livre.",
+   "fr": "Auquel réunit à et lequel, au masculin singulier, pour un mot comme le livre."
   },
   {
    "group": "lequel",
    "word": "auxquels",
-   "en": "Auxquels is à and lesquels, masculine plural.",
-   "fr": "Auxquels réunit à et lesquels, au masculin pluriel."
+   "en": "Auxquels is à and lesquels, masculine plural, for a word such as les livres.",
+   "fr": "Auxquels réunit à et lesquels, au masculin pluriel, pour un mot comme les livres."
   },
   {
    "group": "lequel",
    "word": "auxquelles",
-   "en": "Auxquelles is à and lesquelles, feminine plural.",
-   "fr": "Auxquelles réunit à et lesquelles, au féminin pluriel."
-  },
-  {
-   "group": "lequel",
-   "word": "à qui",
-   "en": "À qui is only for people: l'ami à qui j'écris.",
-   "fr": "À qui ne va qu'avec des personnes : l'ami à qui j'écris."
+   "en": "Auxquelles is à and lesquelles, feminine plural, for a word such as les portes.",
+   "fr": "Auxquelles réunit à et lesquelles, au féminin pluriel, pour un mot comme les portes."
   },
   {
    "group": "lequel",
    "word": "duquel",
-   "en": "Duquel is de and lequel, masculine singular.",
-   "fr": "Duquel réunit de et lequel, au masculin singulier."
-  },
-  {
-   "group": "lequel",
-   "word": "de laquelle",
-   "en": "De laquelle is feminine singular.",
-   "fr": "De laquelle est au féminin singulier."
+   "en": "Duquel is de and lequel, masculine singular, for a word such as le livre.",
+   "fr": "Duquel réunit de et lequel, au masculin singulier, pour un mot comme le livre."
   },
   {
    "group": "lequel",
    "word": "desquels",
-   "en": "Desquels is de and lesquels, masculine plural.",
-   "fr": "Desquels réunit de et lesquels, au masculin pluriel."
+   "en": "Desquels is de and lesquels, masculine plural, for a word such as les livres.",
+   "fr": "Desquels réunit de et lesquels, au masculin pluriel, pour un mot comme les livres."
   },
   {
    "group": "lequel",
    "word": "desquelles",
-   "en": "Desquelles is de and lesquelles, feminine plural.",
-   "fr": "Desquelles réunit de et lesquelles, au féminin pluriel."
+   "en": "Desquelles is de and lesquelles, feminine plural, for a word such as les portes.",
+   "fr": "Desquelles réunit de et lesquelles, au féminin pluriel, pour un mot comme les portes."
+  },
+  {
+   "group": "lequel",
+   "word": "à laquelle",
+   "en": "À laquelle is feminine singular, for a word such as la porte.",
+   "fr": "À laquelle est au féminin singulier, pour un mot comme la porte."
+  },
+  {
+   "group": "lequel",
+   "word": "de laquelle",
+   "en": "De laquelle is feminine singular, for a word such as la porte.",
+   "fr": "De laquelle est au féminin singulier, pour un mot comme la porte."
+  },
+  {
+   "group": "lequel",
+   "word": "qui",
+   "for": [
+    "thing_m",
+    "thing_f",
+    "thing_mp",
+    "thing_fp"
+   ],
+   "en": "After « {y} », qui is for people: l'ami avec qui je parle.",
+   "fr": "Après « {y} », qui va avec des personnes : l'ami avec qui je parle."
+  },
+  {
+   "group": "lequel",
+   "word": "qui",
+   "for": [
+    "among"
+   ],
+   "en": "Qui is right for people after most other prepositions: les amis avec qui je vis. After parmi, it isn't used.",
+   "fr": "Qui convient pour des personnes après la plupart des autres prépositions : les amis avec qui je vis. Après parmi, on ne l'emploie pas."
+  },
+  {
+   "group": "lequel",
+   "word": "à qui",
+   "for": [
+    "person"
+   ],
+   "en": "« {x} » is a preposition already, so à is one too many.",
+   "fr": "« {x} » est déjà une préposition : à est de trop."
+  },
+  {
+   "group": "lequel",
+   "word": "à qui",
+   "for": [
+    "among"
+   ],
+   "en": "« Parmi » is a preposition already, so à is one too many.",
+   "fr": "« Parmi » est déjà une préposition : à est de trop."
+  },
+  {
+   "group": "lequel",
+   "word": "à qui",
+   "en": "À qui is for people: l'ami à qui j'écris.",
+   "fr": "À qui va avec des personnes : l'ami à qui j'écris."
   },
   {
    "group": "lequel",
    "word": "dont",
-   "en": "Dont doesn't go with a preposition such as à côté de or au bout de.",
-   "fr": "Dont ne va pas avec une préposition comme à côté de ou au bout de."
+   "for": [
+    "with_de_m",
+    "with_de_f",
+    "with_de_mp",
+    "with_de_fp"
+   ],
+   "en": "Dont stands for a plain de: parler de ce film, le film dont je parle. It can't follow « {y} ».",
+   "fr": "Dont remplace de tout seul : parler de ce film, le film dont je parle. Il ne convient pas avec « {y} »."
   },
   {
-   "group": "ce-qui",
-   "word": "ce qui",
-   "en": "Ce qui is the subject of the verb after it: ce qui compte.",
-   "fr": "Ce qui est le sujet du verbe qui suit : ce qui compte."
+   "group": "lequel",
+   "word": "dont",
+   "for": [
+    "with_a_m",
+    "with_a_f",
+    "with_a_mp",
+    "with_a_fp"
+   ],
+   "en": "Dont stands for de: parler de ce film, le film dont je parle. Here it's « {y} à ».",
+   "fr": "Dont remplace de : parler de ce film, le film dont je parle. Ici, c'est « {y} à »."
+  },
+  {
+   "group": "lequel",
+   "word": "dont",
+   "for": [
+    "with_a_person"
+   ],
+   "en": "Dont stands for de: parler de ce film, le film dont je parle. Here it's « {x} à ».",
+   "fr": "Dont remplace de : parler de ce film, le film dont je parle. Ici, c'est « {x} à »."
+  },
+  {
+   "group": "lequel",
+   "word": "dont",
+   "en": "Dont never follows a preposition, and it can't mean “which one”: le film dont je parle.",
+   "fr": "Dont ne suit jamais une préposition, et ne sert pas à choisir : le film dont je parle."
+  },
+  {
+   "group": "lequel",
+   "word": "que",
+   "en": "Que never follows a preposition, and it can't mean “which one”: le livre que je lis.",
+   "fr": "Que ne suit jamais une préposition, et ne sert pas à choisir : le livre que je lis."
+  },
+  {
+   "group": "lequel",
+   "word": "quel",
+   "en": "Quel goes with its noun: quel livre veux-tu ? Here the noun isn't repeated.",
+   "fr": "Quel va avec son nom : quel livre veux-tu ? Ici, le nom n'est pas répété."
+  },
+  {
+   "group": "lequel",
+   "word": "quelle",
+   "en": "Quelle goes with its noun: quelle robe veux-tu ? Here the noun isn't repeated.",
+   "fr": "Quelle va avec son nom : quelle robe veux-tu ? Ici, le nom n'est pas répété."
+  },
+  {
+   "group": "lequel",
+   "word": "quels",
+   "en": "Quels goes with its noun: quels livres veux-tu ? Here the noun isn't repeated.",
+   "fr": "Quels va avec son nom : quels livres veux-tu ? Ici, le nom n'est pas répété."
+  },
+  {
+   "group": "lequel",
+   "word": "quelles",
+   "en": "Quelles goes with its noun: quelles robes veux-tu ? Here the noun isn't repeated.",
+   "fr": "Quelles va avec son nom : quelles robes veux-tu ? Ici, le nom n'est pas répété."
+  },
+  {
+   "group": "lequel",
+   "word": "quoi",
+   "en": "Quoi is for something that has no name yet: à quoi penses-tu ? Here there is a noun.",
+   "fr": "Quoi va avec une chose qui n'est pas nommée : à quoi penses-tu ? Ici, il y a un nom."
   },
   {
    "group": "ce-qui",
    "word": "ce que",
-   "en": "Ce que is the object of the verb, which has a subject of its own: ce que je veux.",
-   "fr": "Ce que est le complément du verbe, qui a son propre sujet : ce que je veux."
+   "for": [
+    "subject",
+    "subject_tout"
+   ],
+   "en": "Ce que needs another subject for the verb: ce que je veux.",
+   "fr": "Ce que demande un autre sujet : ce que je veux."
   },
   {
    "group": "ce-qui",
    "word": "ce dont",
-   "en": "Ce dont stands for de and a thing: avoir besoin de, ce dont j'ai besoin.",
-   "fr": "Ce dont remplace de et une chose : avoir besoin de, ce dont j'ai besoin."
+   "for": [
+    "subject",
+    "subject_tout",
+    "object",
+    "object_vowel",
+    "object_tout",
+    "object_vowel_tout"
+   ],
+   "en": "Ce dont is for verbs and phrases with de: avoir besoin de, ce dont j'ai besoin.",
+   "fr": "Ce dont va avec les verbes et les expressions suivis de de : avoir besoin de, ce dont j'ai besoin."
+  },
+  {
+   "group": "ce-qui",
+   "word": "ce qui",
+   "for": [
+    "object",
+    "object_vowel",
+    "object_tout",
+    "object_vowel_tout"
+   ],
+   "en": "Ce qui would be the subject itself: ce qui compte. Here the subject is « {x} ».",
+   "fr": "Ce qui serait le sujet : ce qui compte. Ici, le sujet est « {x} »."
+  },
+  {
+   "group": "ce-qui",
+   "word": "ce qui",
+   "for": [
+    "verb_de",
+    "verb_de_tout"
+   ],
+   "en": "Ce qui is the subject of the verb: ce qui compte. Here the verb has one already.",
+   "fr": "Ce qui est le sujet du verbe : ce qui compte. Ici, le verbe en a déjà un."
+  },
+  {
+   "group": "ce-qui",
+   "word": "ce que",
+   "for": [
+    "verb_de",
+    "verb_de_tout"
+   ],
+   "en": "Ce que is for verbs with nothing before the thing: ce que je veux.",
+   "fr": "Ce que va avec les verbes sans préposition : ce que je veux."
+  },
+  {
+   "group": "ce-qui",
+   "word": "ce que",
+   "for": [
+    "avoir besoin"
+   ],
+   "en": "You may hear « ce que j'ai besoin », but it's avoir besoin de, so careful French has ce dont.",
+   "fr": "On entend « ce que j'ai besoin », mais on dit avoir besoin de : le français soigné met ce dont."
+  },
+  {
+   "group": "ce-qui",
+   "word": "ce qui",
+   "for": [
+    "Nul ne sait ___ il adviendra de lui."
+   ],
+   "en": "« Ce qui adviendra » is right without il. With il, which is the subject, it's ce qu'il.",
+   "fr": "« Ce qui adviendra » est juste sans il. Avec il, qui est le sujet, on dit ce qu'il."
+  },
+  {
+   "group": "ce-qui",
+   "word": "qui",
+   "en": "Alone, qui stands for the noun just before it, or means “who”: le train qui arrive, qui est là ?",
+   "fr": "Tout seul, qui remplace le nom placé juste avant, ou parle d'une personne : le train qui arrive, qui est là ?"
+  },
+  {
+   "group": "ce-qui",
+   "word": "que",
+   "en": "Alone, que stands for the noun just before it, as in le livre que je lis, or means “that”: je sais que tu viens.",
+   "fr": "Tout seul, que remplace le nom placé juste avant, comme dans le livre que je lis, ou se met devant une phrase complète : je sais que tu viens."
+  },
+  {
+   "group": "ce-qui",
+   "word": "dont",
+   "en": "Alone, dont stands for the noun just before it: le film dont je parle. Here, the gap doesn't stand for a noun before it.",
+   "fr": "Tout seul, dont remplace le nom placé juste avant : le film dont je parle. Ici, il ne s'agit pas d'un nom placé avant."
+  },
+  {
+   "group": "ce-qui",
+   "word": "quoi",
+   "for": [
+    "Il ne reste rien de ___ faisait son charme.",
+    "Rien de ___ nous avions prévu n'est arrivé."
+   ],
+   "en": "Quoi asks a question: de quoi parles-tu ? Here, nothing is asked.",
+   "fr": "Quoi pose une question : de quoi parles-tu ? Ici, on ne demande rien."
+  },
+  {
+   "group": "ce-qui",
+   "word": "quoi",
+   "en": "Quoi goes after a preposition, or asks what: à quoi penses-tu ?",
+   "fr": "Quoi vient après une préposition, ou pose une question : à quoi penses-tu ?"
+  },
+  {
+   "group": "ce-qui",
+   "word": "qu'est-ce que",
+   "en": "Qu'est-ce que is for a direct question: qu'est-ce que tu dis ? Inside a sentence, another form takes its place.",
+   "fr": "Qu'est-ce que sert à poser une question directe : qu'est-ce que tu dis ? Dans une phrase, une autre forme le remplace."
+  },
+  {
+   "group": "ce-qui",
+   "word": "qu'est-ce qui",
+   "en": "Qu'est-ce qui is for a direct question: qu'est-ce qui se passe ? Inside a sentence, another form takes its place.",
+   "fr": "Qu'est-ce qui sert à poser une question directe : qu'est-ce qui se passe ? Dans une phrase, une autre forme le remplace."
+  },
+  {
+   "group": "bon-bien",
+   "word": "bon",
+   "en": "Bon describes a noun: un bon café.",
+   "fr": "Bon qualifie un nom : un bon café."
   },
   {
    "group": "bon-bien",
@@ -1262,20 +3709,19 @@
    "group": "bon-bien",
    "word": "bon",
    "for": [
-    "bien"
+    "well"
    ],
-   "en": "Bon describes a noun: un bon café.",
-   "fr": "Bon décrit un nom : un bon café."
+   "en": "English says “good” for both at times. In French, bon is for a noun: un bon café.",
+   "fr": "Bon qualifie un nom : un bon café. Pour dire comment on fait une chose, il faut un autre mot."
   },
   {
    "group": "bon-bien",
    "word": "bon",
    "for": [
-    "mieux",
-    "meilleur"
+    "better"
    ],
-   "en": "Bon is good. More than bon is meilleur.",
-   "fr": "Bon n'exprime pas de comparaison : plus que bon, c'est meilleur."
+   "en": "Bon is only “good”, and it goes with a noun: un bon café.",
+   "fr": "Bon qualifie un nom : un bon café. Il ne compare pas non plus."
   },
   {
    "group": "bon-bien",
@@ -1298,35 +3744,32 @@
   {
    "group": "bon-bien",
    "word": "bien",
-   "for": [
-    "bon",
-    "bonne",
-    "bons",
-    "bonnes"
-   ],
-   "en": "Bien goes with a verb: elle chante bien.",
-   "fr": "Bien va avec un verbe : elle chante bien."
+   "en": "Bien goes with a verb and says how: elle chante bien.",
+   "fr": "Bien accompagne un verbe et dit comment : elle chante bien."
   },
   {
    "group": "bon-bien",
    "word": "bien",
    "for": [
-    "mieux",
-    "meilleur"
+    "better"
    ],
-   "en": "Bien is well. More than bien is mieux.",
-   "fr": "Bien n'exprime pas de comparaison : plus que bien, c'est mieux."
+   "en": "Bien is only “well”: elle chante bien. For “better”, there is another word.",
+   "fr": "Bien ne compare pas : elle chante bien. Pour comparer, il faut un autre mot."
+  },
+  {
+   "group": "bon-bien",
+   "word": "meilleur",
+   "en": "Meilleur is “better” for a noun: un meilleur prix.",
+   "fr": "Meilleur compare, mais il qualifie un nom : un meilleur prix."
   },
   {
    "group": "bon-bien",
    "word": "meilleur",
    "for": [
-    "bien",
-    "mieux",
-    "bon"
+    "better"
    ],
-   "en": "Meilleur is more than bon, and describes a noun: un meilleur prix.",
-   "fr": "Meilleur, c'est plus que bon, et il décrit un nom : un meilleur prix."
+   "en": "Meilleur is “better” too, but for a noun: un meilleur prix.",
+   "fr": "Meilleur compare aussi, mais il qualifie un nom : un meilleur prix."
   },
   {
    "group": "bon-bien",
@@ -1360,15 +3803,27 @@
   {
    "group": "bon-bien",
    "word": "mieux",
-   "en": "Mieux is more than bien, and goes with a verb: elle chante mieux.",
-   "fr": "Mieux, c'est plus que bien, et il va avec un verbe : elle chante mieux."
+   "en": "Mieux is “better” for a verb: elle chante mieux.",
+   "fr": "Mieux compare, mais il accompagne un verbe : elle chante mieux."
+  },
+  {
+   "group": "bon-bien",
+   "word": "mieux",
+   "for": [
+    "best_m",
+    "best_f",
+    "best_fp",
+    "best_mp"
+   ],
+   "en": "Mieux is “better” too, but for a verb: elle chante mieux.",
+   "fr": "Mieux compare aussi, mais il accompagne un verbe : elle chante mieux."
   },
   {
    "group": "bon-bien",
    "word": "mauvais",
    "for": [
-    "mauvaise",
-    "mauvaises"
+    "bad_f",
+    "bad_fp"
    ],
    "en": "Mauvais is masculine: un mauvais film.",
    "fr": "Mauvais est au masculin : un mauvais film."
@@ -1377,26 +3832,33 @@
    "group": "bon-bien",
    "word": "mauvais",
    "for": [
-    "mal"
+    "badly"
    ],
    "en": "Mauvais describes a noun: un mauvais film.",
-   "fr": "Mauvais décrit un nom : un mauvais film."
+   "fr": "Mauvais qualifie un nom : un mauvais film."
   },
   {
    "group": "bon-bien",
    "word": "mauvais",
    "for": [
-    "pire",
-    "pires"
+    "worse_s",
+    "worse_p"
    ],
-   "en": "Mauvais is bad. More than mauvais is pire.",
-   "fr": "Mauvais n'exprime pas de comparaison : plus que mauvais, c'est pire."
+   "en": "Mauvais is only “bad”: un mauvais film. For “worse”, there is another word.",
+   "fr": "Mauvais ne compare pas : un mauvais film. Pour comparer, il faut un autre mot."
   },
   {
    "group": "bon-bien",
    "word": "mauvaise",
    "en": "Mauvaise is feminine singular: une mauvaise idée.",
    "fr": "Mauvaise est au féminin singulier : une mauvaise idée."
+  },
+  {
+   "group": "bon-bien",
+   "word": "mauvaise",
+   "for": [
+    "set_bad"
+   ]
   },
   {
    "group": "bon-bien",
@@ -1407,24 +3869,33 @@
   {
    "group": "bon-bien",
    "word": "mal",
-   "en": "Mal goes with a verb: il chante mal.",
-   "fr": "Mal va avec un verbe : il chante mal."
+   "en": "Mal goes with a verb and says how: il chante mal.",
+   "fr": "Mal accompagne un verbe et dit comment : il chante mal."
+  },
+  {
+   "group": "bon-bien",
+   "word": "mal",
+   "for": [
+    "set_bad"
+   ],
+   "en": "Se sentir mal is to feel ill: je me sens mal. To smell bad is sentir mauvais.",
+   "fr": "Se sentir mal, c'est être malade : je me sens mal. Pour une odeur, on dit sentir mauvais."
   },
   {
    "group": "bon-bien",
    "word": "pire",
    "for": [
-    "mal",
-    "mauvais"
+    "badly",
+    "set_bad"
    ],
-   "en": "Pire is worse, for comparing: c'est pire qu'hier.",
+   "en": "Pire is “worse”, for comparing: c'est pire qu'hier.",
    "fr": "Pire sert à comparer : c'est pire qu'hier."
   },
   {
    "group": "bon-bien",
    "word": "pire",
    "for": [
-    "pires"
+    "worse_p"
    ],
    "en": "Pire is singular: le pire jour.",
    "fr": "Pire est au singulier : le pire jour."
@@ -1436,16 +3907,439 @@
    "fr": "Pires est au pluriel : les pires jours."
   },
   {
+   "group": "bon-bien",
+   "word": "bien",
+   "for": [
+    "sentir bon"
+   ],
+   "en": "Sentir bien is to feel something clearly: je sens bien le froid. For a nice smell, it's sentir bon.",
+   "fr": "Sentir bien, c'est percevoir clairement : je sens bien le froid. Pour une bonne odeur, on dit sentir bon."
+  },
+  {
+   "group": "bon-bien",
+   "word": "meilleur",
+   "for": [
+    "sentir bon"
+   ],
+   "en": "Meilleur is for comparing: ça sent meilleur qu'hier. Nothing is compared here.",
+   "fr": "Meilleur sert à comparer : ça sent meilleur qu'hier. Ici, on ne compare rien."
+  },
+  {
+   "group": "bon-bien",
+   "word": "mieux",
+   "for": [
+    "sentir bon"
+   ],
+   "en": "Mieux is for comparing: je sens mieux le froid. Nothing is compared here.",
+   "fr": "Mieux sert à comparer : je sens mieux le froid. Ici, on ne compare rien."
+  },
+  {
+   "group": "bon-bien",
+   "word": "bien",
+   "for": [
+    "il vaut mieux"
+   ],
+   "en": "Valoir bien is to be worth as much: ton vélo vaut bien le mien. “It's better to” is il vaut mieux.",
+   "fr": "Valoir bien, c'est avoir la même valeur : ton vélo vaut bien le mien. Pour un conseil, on dit il vaut mieux."
+  },
+  {
+   "group": "bon-bien",
+   "word": "bien",
+   "for": [
+    "aimer mieux"
+   ],
+   "en": "« J'aime bien le thé » is right on its own: I like tea. With que, you compare, so mieux.",
+   "fr": "« J'aime bien le thé » est juste tout seul. Avec que, on compare, donc mieux."
+  },
+  {
+   "group": "bon-bien",
+   "word": "bien",
+   "for": [
+    "tant mieux"
+   ],
+   "en": "Tant bien que mal means “after a fashion”: il marche tant bien que mal. “So much the better” is tant mieux.",
+   "fr": "Tant bien que mal veut dire avec peine : il marche tant bien que mal. Pour dire que l'on est content, c'est tant mieux."
+  },
+  {
+   "group": "bon-bien",
+   "word": "meilleur",
+   "for": [
+    "bon marché"
+   ],
+   "en": "« Meilleur marché » is right for “cheaper”. Nothing is compared here.",
+   "fr": "« Meilleur marché » est juste pour comparer deux prix. Ici, on ne compare rien."
+  },
+  {
+   "group": "bon-bien",
+   "word": "bien",
+   "for": [
+    "bon marché"
+   ],
+   "en": "Marché is a noun, a bargain, so it takes bon. Bien goes with a verb.",
+   "fr": "Marché est un nom : il lui faut bon. Bien accompagne un verbe."
+  },
+  {
+   "group": "bon-bien",
+   "word": "mieux",
+   "for": [
+    "bon marché"
+   ],
+   "en": "Marché is a noun, a bargain, so it takes bon. Mieux goes with a verb.",
+   "fr": "Marché est un nom : il lui faut bon. Mieux accompagne un verbe."
+  },
+  {
+   "group": "bon-bien",
+   "word": "bon",
+   "for": [
+    "que le meilleur gagne"
+   ],
+   "en": "Le bon would be the right one: c'est le bon numéro. The best one is le meilleur.",
+   "fr": "Le bon serait celui qu'il faut : c'est le bon numéro. Celui qui dépasse les autres est le meilleur."
+  },
+  {
+   "group": "bon-bien",
+   "word": "bien",
+   "for": [
+    "que le meilleur gagne"
+   ],
+   "en": "Le bien is what is good, as in le bien et le mal. The best one is le meilleur.",
+   "fr": "Le bien est le contraire du mal. Celui qui dépasse les autres est le meilleur."
+  },
+  {
+   "group": "bon-bien",
+   "word": "mieux",
+   "for": [
+    "que le meilleur gagne"
+   ],
+   "en": "Le mieux is the best thing to do: le mieux est de partir. The best person is le meilleur.",
+   "fr": "Le mieux est la meilleure chose à faire : le mieux est de partir. La personne est le meilleur."
+  },
+  {
+   "group": "bon-bien",
+   "word": "bon",
+   "for": [
+    "pour le meilleur et pour le pire"
+   ],
+   "en": "Le pire is “the worst”, so the other half is “the best”: le meilleur.",
+   "fr": "Le pire est ce qu'il y a de plus mauvais. Son contraire est le meilleur."
+  },
+  {
+   "group": "bon-bien",
+   "word": "bien",
+   "for": [
+    "pour le meilleur et pour le pire"
+   ],
+   "en": "Le pire is “the worst”, so the other half is “the best”: le meilleur.",
+   "fr": "Le pire est ce qu'il y a de plus mauvais. Son contraire est le meilleur."
+  },
+  {
+   "group": "bon-bien",
+   "word": "mieux",
+   "for": [
+    "pour le meilleur et pour le pire"
+   ],
+   "en": "« Pour le mieux » is right on its own: tout va pour le mieux. The opposite of le pire is le meilleur.",
+   "fr": "« Pour le mieux » est juste tout seul : tout va pour le mieux. Le contraire du pire est le meilleur."
+  },
+  {
+   "group": "bon-bien",
+   "word": "bien",
+   "for": [
+    "de mieux en mieux"
+   ],
+   "en": "« De bien en mieux » is found in old books. Today it's mieux twice.",
+   "fr": "« De bien en mieux » se trouve dans les vieux livres. Aujourd'hui, on répète mieux."
+  },
+  {
+   "group": "bon-bien",
+   "word": "bon",
+   "for": [
+    "de mieux en mieux"
+   ],
+   "en": "The verb is aller, so it isn't bon: il va bien, il va mieux.",
+   "fr": "Le verbe est aller, donc on ne dit pas bon : il va bien, il va mieux."
+  },
+  {
+   "group": "bon-bien",
+   "word": "meilleur",
+   "for": [
+    "de mieux en mieux"
+   ],
+   "en": "The verb is aller, so it isn't meilleur: il va bien, il va mieux.",
+   "fr": "Le verbe est aller, donc on ne dit pas meilleur : il va bien, il va mieux."
+  },
+  {
+   "group": "bon-bien",
+   "word": "bien",
+   "for": [
+    "faire de son mieux"
+   ],
+   "en": "Faire du bien is to do someone good: ça me fait du bien. To do your best is faire de son mieux.",
+   "fr": "Faire du bien, c'est aider ou soulager : ça me fait du bien. Faire tout son possible, c'est faire de son mieux."
+  },
+  {
+   "group": "bon-bien",
+   "word": "bon",
+   "for": [
+    "faire de son mieux"
+   ],
+   "en": "Here it's about how something is done, so bien or mieux. Bon is for a noun: un bon café.",
+   "fr": "Ici, on parle de la façon de faire : bien ou mieux. Bon qualifie un nom : un bon café."
+  },
+  {
+   "group": "bon-bien",
+   "word": "meilleur",
+   "for": [
+    "faire de son mieux"
+   ],
+   "en": "« Donner le meilleur de soi » is right, with donner. With faire, it's de son mieux.",
+   "fr": "« Donner le meilleur de soi » est juste, avec donner. Avec faire, on dit de son mieux."
+  },
+  {
+   "group": "bon-bien",
+   "word": "bon",
+   "for": [
+    "faute de mieux"
+   ],
+   "en": "Faute de is “for lack of”, and what is lacking is something better: mieux.",
+   "fr": "Faute de dit ce qui manque, et ce qui manque ici, c'est une meilleure solution : mieux."
+  },
+  {
+   "group": "bon-bien",
+   "word": "bien",
+   "for": [
+    "faute de mieux"
+   ],
+   "en": "Faute de is “for lack of”, and what is lacking is something better: mieux.",
+   "fr": "Faute de dit ce qui manque, et ce qui manque ici, c'est une meilleure solution : mieux."
+  },
+  {
+   "group": "bon-bien",
+   "word": "meilleur",
+   "for": [
+    "faute de mieux"
+   ],
+   "en": "Meilleur needs a noun: faute d'une meilleure idée. On its own, “something better” is mieux.",
+   "fr": "Meilleur demande un nom : faute d'une meilleure idée. Seul, on dit mieux."
+  },
+  {
+   "group": "bon-bien",
+   "word": "bien",
+   "for": [
+    "tenir bon"
+   ],
+   "en": "Tenir bien is to hold in place: ce clou tient bien. To hold out is tenir bon.",
+   "fr": "Tenir bien, c'est rester en place : ce clou tient bien. Résister, c'est tenir bon."
+  },
+  {
+   "group": "bon-bien",
+   "word": "mieux",
+   "for": [
+    "tenir bon"
+   ],
+   "en": "Tenir mieux is to hold in place better: ce clou tient mieux. To hold out is tenir bon.",
+   "fr": "Tenir mieux, c'est rester mieux en place : ce clou tient mieux. Résister, c'est tenir bon."
+  },
+  {
+   "group": "bon-bien",
+   "word": "bon",
+   "for": [
+    "on ne peut mieux"
+   ],
+   "en": "« On ne peut » says that it couldn't be better, so it needs a word that compares: mieux.",
+   "fr": "« On ne peut » dit que rien ne dépasse cela : il faut un mot qui compare, mieux."
+  },
+  {
+   "group": "bon-bien",
+   "word": "bien",
+   "for": [
+    "on ne peut mieux"
+   ],
+   "en": "« On ne peut » says that it couldn't be better, so it needs a word that compares: mieux.",
+   "fr": "« On ne peut » dit que rien ne dépasse cela : il faut un mot qui compare, mieux."
+  },
+  {
+   "group": "bon-bien",
+   "word": "bien",
+   "for": [
+    "être au mieux avec"
+   ],
+   "en": "« Être bien avec » is right with no au. After au, it's mieux.",
+   "fr": "« Être bien avec » est juste sans au. Après au, on dit mieux."
+  },
+  {
+   "group": "bon-bien",
+   "word": "meilleur",
+   "for": [
+    "être au mieux avec"
+   ],
+   "en": "Au meilleur needs a noun: au meilleur prix. On its own, it's au mieux.",
+   "fr": "Au meilleur demande un nom : au meilleur prix. Seul, on dit au mieux."
+  },
+  {
+   "group": "bon-bien",
+   "word": "bon",
+   "for": [
+    "ne pas demander mieux"
+   ],
+   "en": "With que after it, you compare: mieux que. Bon doesn't compare.",
+   "fr": "Avec que, on compare : mieux que. Bon ne compare pas."
+  },
+  {
+   "group": "bon-bien",
+   "word": "bien",
+   "for": [
+    "ne pas demander mieux"
+   ],
+   "en": "With que after it, you compare: mieux que. Bien doesn't compare.",
+   "fr": "Avec que, on compare : mieux que. Bien ne compare pas."
+  },
+  {
+   "group": "bon-bien",
+   "word": "meilleur",
+   "for": [
+    "ne pas demander mieux"
+   ],
+   "en": "Meilleur describes a noun: un meilleur prix. On its own, “something better” is mieux.",
+   "fr": "Meilleur qualifie un nom : un meilleur prix. Seul, on dit mieux."
+  },
+  {
+   "group": "bon-bien",
+   "word": "bien",
+   "for": [
+    "à quoi bon"
+   ],
+   "en": "Bon means “useful” here, as in « à quoi est-ce bon ? »",
+   "fr": "Bon veut dire utile ici, comme dans « à quoi est-ce bon ? »"
+  },
+  {
+   "group": "bon-bien",
+   "word": "meilleur",
+   "for": [
+    "à quoi bon"
+   ],
+   "en": "Bon means “useful” here, as in « à quoi est-ce bon ? »",
+   "fr": "Bon veut dire utile ici, comme dans « à quoi est-ce bon ? »"
+  },
+  {
+   "group": "bon-bien",
+   "word": "mieux",
+   "for": [
+    "à quoi bon"
+   ],
+   "en": "Bon means “useful” here, as in « à quoi est-ce bon ? »",
+   "fr": "Bon veut dire utile ici, comme dans « à quoi est-ce bon ? »"
+  },
+  {
+   "group": "bon-bien",
+   "word": "bien",
+   "for": [
+    "juger bon de"
+   ],
+   "en": "Bon means “right” here: what he judges to be the right thing to do.",
+   "fr": "Bon veut dire utile ou convenable ici : c'est ce qu'il pense devoir faire."
+  },
+  {
+   "group": "bon-bien",
+   "word": "meilleur",
+   "for": [
+    "juger bon de"
+   ],
+   "en": "Bon means “right” here: what he judges to be the right thing to do.",
+   "fr": "Bon veut dire utile ou convenable ici : c'est ce qu'il pense devoir faire."
+  },
+  {
+   "group": "bon-bien",
+   "word": "mieux",
+   "for": [
+    "juger bon de"
+   ],
+   "en": "Bon means “right” here: what he judges to be the right thing to do.",
+   "fr": "Bon veut dire utile ou convenable ici : c'est ce qu'il pense devoir faire."
+  },
+  {
+   "group": "bon-bien",
+   "word": "mieux",
+   "for": [
+    "parler en bien de"
+   ],
+   "en": "Changer en mieux is to change for the better. To speak well of someone is parler en bien de.",
+   "fr": "Changer en mieux, c'est s'améliorer. Dire du bien de quelqu'un, c'est en parler en bien."
+  },
+  {
+   "group": "bon-bien",
+   "word": "bon",
+   "for": [
+    "parler en bien de"
+   ],
+   "en": "The opposite is parler en mal de. Mal goes with bien, and mauvais goes with bon.",
+   "fr": "Le contraire est parler en mal de. Mal va avec bien, et mauvais va avec bon."
+  },
+  {
+   "group": "bon-bien",
+   "word": "meilleur",
+   "for": [
+    "parler en bien de"
+   ],
+   "en": "The opposite is parler en mal de. Mal goes with bien, and mauvais goes with bon.",
+   "fr": "Le contraire est parler en mal de. Mal va avec bien, et mauvais va avec bon."
+  },
+  {
+   "group": "bon-bien",
+   "word": "bon",
+   "for": [
+    "mener à bien"
+   ],
+   "en": "Bien is a noun here, a good end: mener un projet à bien.",
+   "fr": "Bien est un nom ici, une bonne fin : mener un projet à bien."
+  },
+  {
+   "group": "bon-bien",
+   "word": "meilleur",
+   "for": [
+    "mener à bien"
+   ],
+   "en": "Bien is a noun here, a good end: mener un projet à bien.",
+   "fr": "Bien est un nom ici, une bonne fin : mener un projet à bien."
+  },
+  {
+   "group": "bon-bien",
+   "word": "mieux",
+   "for": [
+    "mener à bien"
+   ],
+   "en": "Bien is a noun here, a good end: mener un projet à bien.",
+   "fr": "Bien est un nom ici, une bonne fin : mener un projet à bien."
+  },
+  {
+   "group": "bon-bien",
+   "word": "mieux",
+   "for": [
+    "Mon frère est ___ que moi en maths."
+   ],
+   "en": "Someone is bon en maths, and more than bon is meilleur. Mieux is for a verb: il compte mieux que moi.",
+   "fr": "On est bon en maths, et plus que bon, c'est meilleur. Mieux accompagne un verbe : il compte mieux que moi."
+  },
+  {
+   "group": "bon-bien",
+   "word": "bon",
+   "for": [
+    "Il a ___ fait de t'appeler."
+   ],
+   "en": "Bon describes a noun: un bon ami. « Bien faire de » is to be right to do something.",
+   "fr": "Bon qualifie un nom : un bon ami. « Bien faire de », c'est avoir raison de faire une chose."
+  },
+  {
    "group": "tout",
    "word": "tout",
-   "en": "Tout is masculine singular, or means everything: tout le monde, tout va bien.",
-   "fr": "Tout est au masculin singulier, ou veut dire toutes les choses : tout le monde, tout va bien."
+   "en": "Tout is masculine singular, or “everything”: tout le gâteau, tout va bien.",
+   "fr": "Tout est au masculin singulier, ou veut dire toutes les choses : tout le gâteau, tout va bien."
   },
   {
    "group": "tout",
    "word": "toute",
-   "en": "Toute is feminine singular: toute la journée.",
-   "fr": "Toute est au féminin singulier : toute la journée."
+   "en": "Toute is feminine singular: toute la ville.",
+   "fr": "Toute est au féminin singulier : toute la ville."
   },
   {
    "group": "tout",
@@ -1460,66 +4354,331 @@
    "fr": "Toutes est au féminin pluriel : toutes les semaines."
   },
   {
-   "group": "dans-en",
-   "word": "en",
+   "group": "tout",
+   "word": "tous",
    "for": [
-    "later",
-    "since",
-    "over",
-    "planned",
-    "planned_too"
+    "whole_m"
    ],
-   "en": "With a length of time, en says how long something takes: en deux heures.",
-   "fr": "Avec une durée, en indique le temps qu'il faut : en deux heures."
+   "en": "Tous sounds the same before a noun, but it's for several: tous les jours.",
+   "fr": "Tous se prononce pareil devant un nom, mais il est pluriel : tous les jours."
+  },
+  {
+   "group": "tout",
+   "word": "tout",
+   "for": [
+    "every_m",
+    "gap_m"
+   ],
+   "en": "Tout sounds the same before a noun, but it's for one whole thing: tout le gâteau.",
+   "fr": "Tout se prononce pareil devant un nom, mais il parle d'une seule chose entière : tout le gâteau."
+  },
+  {
+   "group": "tout",
+   "word": "toutes",
+   "for": [
+    "whole_f"
+   ],
+   "en": "Toutes sounds the same, but it's for several: toutes les semaines.",
+   "fr": "Toutes se prononce pareil, mais il est pluriel : toutes les semaines."
+  },
+  {
+   "group": "tout",
+   "word": "toute",
+   "for": [
+    "every_f",
+    "gap_f"
+   ],
+   "en": "Toute sounds the same, but it's for one whole thing: toute la ville.",
+   "fr": "Toute se prononce pareil, mais il parle d'une seule chose entière : toute la ville."
+  },
+  {
+   "group": "tout",
+   "word": "tous",
+   "for": [
+    "any_m"
+   ],
+   "en": "Tous usually needs les or another small word after it: tous les clients.",
+   "fr": "Tous est en général suivi de les ou d'un autre petit mot : tous les clients."
+  },
+  {
+   "group": "tout",
+   "word": "toutes",
+   "for": [
+    "any_f"
+   ],
+   "en": "With no article, any one of them is singular: toute. For all of them, it's toutes les.",
+   "fr": "Sans article, chacune prise à part est au singulier : toute. Pour l'ensemble, on dit toutes les."
+  },
+  {
+   "group": "tout",
+   "word": "tous",
+   "for": [
+    "thing"
+   ],
+   "en": "Tous would be all the people, or all of a group: ils sont tous là.",
+   "fr": "Tous désignerait toutes les personnes, ou tout un groupe : ils sont tous là."
+  },
+  {
+   "group": "tout",
+   "word": "tous",
+   "for": [
+    "both_f"
+   ],
+   "en": "Tous is for men or boys, or for a mixed group: tous les deux.",
+   "fr": "Tous va avec des hommes ou des garçons, ou un groupe mixte : tous les deux."
+  },
+  {
+   "group": "tout",
+   "word": "toutes",
+   "for": [
+    "both_m"
+   ],
+   "en": "Toutes is for women or girls only: toutes les deux.",
+   "fr": "Toutes va seulement avec des femmes ou des filles : toutes les deux."
+  },
+  {
+   "group": "tout",
+   "word": "tout",
+   "for": [
+    "all_m",
+    "all_f"
+   ],
+   "en": "Tout on its own is “everything”: il a tout mangé, he ate everything.",
+   "fr": "Tout employé seul veut dire toutes les choses : il a tout mangé."
+  },
+  {
+   "group": "tout",
+   "word": "toutes",
+   "for": [
+    "all_m"
+   ],
+   "en": "Toutes would be for women only, or for feminine things.",
+   "fr": "Toutes parlerait seulement de femmes, ou de choses au féminin."
+  },
+  {
+   "group": "tout",
+   "word": "tous",
+   "for": [
+    "all_f"
+   ],
+   "en": "Tous would be for men, for a mixed group, or for masculine things.",
+   "fr": "Tous parlerait d'hommes, d'un groupe mixte ou de choses au masculin."
+  },
+  {
+   "group": "tout",
+   "word": "tout",
+   "for": [
+    "very_f",
+    "very_fp",
+    "very_h"
+   ],
+   "en": "Tout goes before a masculine word, or a feminine one that starts with a vowel sound: tout seul, tout étonnée.",
+   "fr": "Tout va devant un mot masculin, ou un féminin qui commence par un son de voyelle : tout seul, tout étonnée."
+  },
+  {
+   "group": "tout",
+   "word": "toute",
+   "for": [
+    "very_m"
+   ],
+   "en": "Toute goes before a feminine word that starts with a consonant sound: toute seule.",
+   "fr": "Toute va devant un mot féminin qui commence par un son de consonne : toute seule."
+  },
+  {
+   "group": "tout",
+   "word": "toute",
+   "for": [
+    "very_vowel"
+   ],
+   "en": "Toute goes before a consonant sound: toute seule.",
+   "fr": "Toute va devant un son de consonne : toute seule."
+  },
+  {
+   "group": "tout",
+   "word": "toute",
+   "for": [
+    "very_fp"
+   ],
+   "en": "Toute is for one: une main toute froide.",
+   "fr": "Toute va avec une seule chose : une main toute froide."
+  },
+  {
+   "group": "tout",
+   "word": "toutes",
+   "for": [
+    "very_f",
+    "very_vowel",
+    "very_h",
+    "very_m"
+   ],
+   "en": "Toutes is for several: des mains toutes froides.",
+   "fr": "Toutes va avec plusieurs choses : des mains toutes froides."
+  },
+  {
+   "group": "tout",
+   "word": "tous",
+   "for": [
+    "very_m",
+    "very_f",
+    "very_fp",
+    "very_vowel",
+    "very_h"
+   ],
+   "en": "Tous would be all of them: ils sont tous là. It never means “very”.",
+   "fr": "Tous parlerait de l'ensemble : ils sont tous là. Il ne veut jamais dire très."
+  },
+  {
+   "group": "tout",
+   "word": "tous",
+   "for": [
+    "Ils habitent ___ près de la gare."
+   ],
+   "en": "« Tous près » would say that all of them live near the station, and not that they live very near.",
+   "fr": "« Tous près » dirait que chacun habite près de la gare, et non qu'ils sont très près."
+  },
+  {
+   "group": "tout",
+   "word": "toute",
+   "for": [
+    "Il s'agit d'une ___ autre question."
+   ],
+   "en": "« Toute autre question » would be “any other question”. Here tout means “entirely”.",
+   "fr": "« Toute autre question » voudrait dire n'importe quelle autre question. Ici, tout veut dire entièrement."
+  },
+  {
+   "group": "tout",
+   "word": "tous",
+   "for": [
+    "tout le monde"
+   ],
+   "en": "Le monde is singular, although it means many people. Tous is for a plural: tous les gens.",
+   "fr": "Le monde est au singulier, même pour beaucoup de gens. Tous va avec un pluriel : tous les gens."
+  },
+  {
+   "group": "tout",
+   "word": "tous",
+   "for": [
+    "tout le temps"
+   ],
+   "en": "Tous sounds the same, but temps is singular here. Tous is for a plural: tous les jours.",
+   "fr": "Tous se prononce pareil, mais temps est au singulier ici. Tous va avec un pluriel : tous les jours."
+  },
+  {
+   "group": "tout",
+   "word": "tous",
+   "for": [
+    "tout de suite",
+    "pas du tout",
+    "tout à coup",
+    "tout à fait",
+    "tout en",
+    "tout compte fait"
+   ],
+   "en": "Tous sounds the same, but it goes with a plural: tous les jours. In « {x} », tout never changes.",
+   "fr": "Tous se prononce pareil, mais il va avec un pluriel : tous les jours. Dans « {x} », tout ne change jamais."
+  },
+  {
+   "group": "tout",
+   "word": "toute",
+   "for": [
+    "tout en"
+   ],
+   "en": "Tout doesn't agree here, even for a woman: elle parle tout en conduisant.",
+   "fr": "Tout ne s'accorde pas ici, même pour une femme : elle parle tout en conduisant."
+  },
+  {
+   "group": "tout",
+   "word": "toutes",
+   "for": [
+    "de toute façon"
+   ],
+   "en": "Toutes sounds the same, but façon would need an s: de toutes façons.",
+   "fr": "Toutes se prononce pareil, mais façon prendrait un s : de toutes façons."
+  },
+  {
+   "group": "tout",
+   "word": "toute",
+   "for": [
+    "toutes sortes de"
+   ],
+   "en": "Toute sounds the same, but sortes has an s, so there are several.",
+   "fr": "Toute se prononce pareil, mais sortes a un s : il y en a plusieurs."
+  },
+  {
+   "group": "tout",
+   "word": "tous",
+   "for": [
+    "à tout prix"
+   ],
+   "en": "Tous sounds the same, but prix is singular here, although it ends in -x.",
+   "fr": "Tous se prononce pareil, mais prix est au singulier ici, malgré son x."
+  },
+  {
+   "group": "tout",
+   "word": "tout",
+   "for": [
+    "à tous égards",
+    "tous azimuts"
+   ],
+   "en": "Tout is singular, but the noun has an s in « {x} ».",
+   "fr": "Tout est au singulier, mais le nom a un s dans « {x} »."
+  },
+  {
+   "group": "tout",
+   "word": "toute",
+   "for": [
+    "toutes choses égales par ailleurs"
+   ],
+   "en": "Toute sounds the same, but choses has an s, so there are several.",
+   "fr": "Toute se prononce pareil, mais choses a un s : il y en a plusieurs."
+  },
+  {
+   "group": "tout",
+   "word": "tout",
+   "for": [
+    "tous autant qu'ils sont"
+   ],
+   "en": "« Tout autant » is “just as much”: je l'aime tout autant. Here it's all of them.",
+   "fr": "« Tout autant » veut dire de la même façon : je l'aime tout autant. Ici, on parle de chacun d'eux."
+  },
+  {
+   "group": "tout",
+   "word": "toutes",
+   "for": [
+    "tous autant qu'ils sont"
+   ],
+   "en": "« Toutes autant qu'elles sont » is for women. Here it's ils.",
+   "fr": "« Toutes autant qu'elles sont » se dit de femmes. Ici, c'est ils."
+  },
+  {
+   "group": "tout",
+   "word": "toutes",
+   "for": [
+    "à toute vitesse",
+    "en toute hâte",
+    "en toute franchise",
+    "selon toute vraisemblance"
+   ],
+   "en": "Toutes sounds the same, but it's plural, and « {x} » is singular.",
+   "fr": "Toutes se prononce pareil, mais il est au pluriel, et « {x} » est au singulier."
+  },
+  {
+   "group": "tout",
+   "word": "chaque",
+   "en": "Chaque means “each”, and a singular noun comes right after it: chaque jour.",
+   "fr": "Chaque est suivi directement d'un nom au singulier : chaque jour."
   },
   {
    "group": "dans-en",
    "word": "en",
-   "for": [
-    "inside",
-    "part",
-    "decade",
-    "spring",
-    "on_foot",
-    "bike",
-    "set_dans",
-    "set_au"
-   ],
-   "en": "En usually comes right before its noun, with no article: en ville, en 1998.",
-   "fr": "En vient d'habitude juste devant le nom, sans article : en ville, en 1998."
+   "en": "En goes right before its noun, with no article: en ville, en 1998.",
+   "fr": "En précède directement le nom, sans article : en ville, en 1998."
   },
   {
    "group": "dans-en",
    "word": "dans",
-   "for": [
-    "ride",
-    "bare",
-    "language",
-    "made_of",
-    "into",
-    "month",
-    "spring",
-    "region",
-    "on_foot",
-    "bike",
-    "set_en",
-    "set_au"
-   ],
-   "en": "Dans is inside, and an article or a word such as mon follows it: dans la ville, dans mon sac.",
-   "fr": "Dans veut dire à l'intérieur, et un déterminant le suit : dans la ville, dans mon sac."
-  },
-  {
-   "group": "dans-en",
-   "word": "dans",
-   "for": [
-    "takes",
-    "since",
-    "over",
-    "planned",
-    "planned_too"
-   ],
-   "en": "With a length of time, dans says when something will happen: dans deux heures.",
-   "fr": "Avec une durée, dans indique quand cela arrivera : dans deux heures."
+   "en": "Dans is inside something, and an article or a word such as mon follows it: dans la ville, dans mon sac.",
+   "fr": "Dans veut dire à l'intérieur, et un article ou un mot comme mon le suit : dans la ville, dans mon sac."
   },
   {
    "group": "dans-en",
@@ -1547,12 +4706,6 @@
   },
   {
    "group": "dans-en",
-   "word": "avant",
-   "en": "Avant is before: avant midi.",
-   "fr": "Avant indique ce qui vient plus tôt : avant midi."
-  },
-  {
-   "group": "dans-en",
    "word": "à",
    "en": "À is for a town or a point: à Paris, à midi.",
    "fr": "À va avec une ville ou un point précis : à Paris, à midi."
@@ -1562,6 +4715,626 @@
    "word": "au",
    "en": "Au is à and le: au marché, au printemps.",
    "fr": "Au réunit à et le : au marché, au printemps."
+  },
+  {
+   "group": "dans-en",
+   "word": "en",
+   "for": [
+    "later"
+   ],
+   "en": "English has “in” for both. « En {x} » would be how long it takes to do.",
+   "fr": "« En {x} » dirait combien de temps il faut pour le faire."
+  },
+  {
+   "group": "dans-en",
+   "word": "pendant",
+   "for": [
+    "later"
+   ],
+   "en": "« Pendant {x} » would be how long it goes on, and not when it happens.",
+   "fr": "« Pendant {x} » dirait combien de temps cela dure, et non quand cela arrive."
+  },
+  {
+   "group": "dans-en",
+   "word": "pour",
+   "for": [
+    "later"
+   ],
+   "en": "« Pour {x} » would be how long it is planned to last, and not when it happens.",
+   "fr": "« Pour {x} » dirait la durée prévue, et non quand cela arrive."
+  },
+  {
+   "group": "dans-en",
+   "word": "depuis",
+   "for": [
+    "later"
+   ],
+   "en": "« Depuis {x} » would be for something that has already begun.",
+   "fr": "« Depuis {x} » parlerait d'une chose qui a déjà commencé."
+  },
+  {
+   "group": "dans-en",
+   "word": "dans",
+   "for": [
+    "takes"
+   ],
+   "en": "English has “in” for both. « Dans {x} » would be when it happens, counting from now.",
+   "fr": "« Dans {x} » dirait quand cela arrivera, à partir de maintenant."
+  },
+  {
+   "group": "dans-en",
+   "word": "pendant",
+   "for": [
+    "takes"
+   ],
+   "en": "« Pendant {x} » would be how long it went on, and not how long it took to finish.",
+   "fr": "« Pendant {x} » dirait combien de temps cela a duré, et non le temps qu'il a fallu."
+  },
+  {
+   "group": "dans-en",
+   "word": "pour",
+   "for": [
+    "takes"
+   ],
+   "en": "« Pour {x} » would be a time that is planned ahead, and not the time it takes.",
+   "fr": "« Pour {x} » serait une durée prévue d'avance, et non le temps qu'il faut."
+  },
+  {
+   "group": "dans-en",
+   "word": "depuis",
+   "for": [
+    "takes"
+   ],
+   "en": "« Depuis {x} » would be for something that still goes on.",
+   "fr": "« Depuis {x} » parlerait d'une chose qui dure encore."
+  },
+  {
+   "group": "dans-en",
+   "word": "depuis",
+   "for": [
+    "huit heures",
+    "trois heures",
+    "cinq ans",
+    "vingt ans"
+   ],
+   "en": "« Depuis {x} » would mean that it's still going on. Here it's over.",
+   "fr": "« Depuis {x} » voudrait dire que cela dure encore. Ici, c'est fini."
+  },
+  {
+   "group": "dans-en",
+   "word": "pour",
+   "for": [
+    "huit heures",
+    "trois heures",
+    "cinq ans",
+    "vingt ans"
+   ],
+   "en": "« Pour {x} » would be a time that is planned ahead. Here it has gone by.",
+   "fr": "« Pour {x} » serait une durée prévue d'avance. Ici, elle est passée."
+  },
+  {
+   "group": "dans-en",
+   "word": "dans",
+   "for": [
+    "huit heures",
+    "trois heures",
+    "cinq ans",
+    "vingt ans",
+    "quinze jours",
+    "une semaine"
+   ],
+   "en": "« Dans {x} » would be when it happens, counting from now.",
+   "fr": "« Dans {x} » dirait quand cela arrivera, à partir de maintenant."
+  },
+  {
+   "group": "dans-en",
+   "word": "en",
+   "for": [
+    "huit heures",
+    "trois heures",
+    "cinq ans",
+    "vingt ans",
+    "quinze jours",
+    "une semaine"
+   ],
+   "en": "« En {x} » would be how long it takes to finish something.",
+   "fr": "« En {x} » dirait le temps qu'il faut pour finir une chose."
+  },
+  {
+   "group": "dans-en",
+   "word": "en",
+   "for": [
+    "over"
+   ],
+   "en": "En is how long something takes: je l'ai lu en deux heures.",
+   "fr": "En indique le temps qu'il faut : je l'ai lu en deux heures."
+  },
+  {
+   "group": "dans-en",
+   "word": "dans",
+   "for": [
+    "over"
+   ],
+   "en": "With a time, dans counts from now: dans deux heures.",
+   "fr": "Avec une durée, dans compte à partir de maintenant : dans deux heures."
+  },
+  {
+   "group": "dans-en",
+   "word": "dans",
+   "for": [
+    "le film"
+   ],
+   "en": "« Dans le film » would be in the story itself: dans le film, il devient roi.",
+   "fr": "« Dans le film » parlerait de l'histoire elle-même : dans le film, il devient roi."
+  },
+  {
+   "group": "dans-en",
+   "word": "depuis",
+   "for": [
+    "over"
+   ],
+   "en": "Depuis is for what began at a point and still goes on: depuis Noël.",
+   "fr": "Depuis part d'un moment, et cela continue encore : depuis Noël."
+  },
+  {
+   "group": "dans-en",
+   "word": "pendant",
+   "for": [
+    "since"
+   ],
+   "en": "Pendant takes in a time from its start to its end: pendant les vacances. Here it isn't over.",
+   "fr": "Pendant couvre une période du début à la fin : pendant les vacances. Ici, ce n'est pas fini."
+  },
+  {
+   "group": "dans-en",
+   "word": "dans",
+   "for": [
+    "since",
+    "planned",
+    "planned_too"
+   ],
+   "en": "With a length of time, dans says when something will happen: dans deux heures.",
+   "fr": "Avec une durée, dans indique quand cela arrivera : dans deux heures."
+  },
+  {
+   "group": "dans-en",
+   "word": "en",
+   "for": [
+    "since",
+    "planned",
+    "planned_too"
+   ],
+   "en": "With a length of time, en says how long something takes: en deux heures.",
+   "fr": "Avec une durée, en indique le temps qu'il faut : en deux heures."
+  },
+  {
+   "group": "dans-en",
+   "word": "pour",
+   "for": [
+    "since"
+   ],
+   "en": "With a length of time, pour looks ahead: je pars pour deux ans. Here it began in the past.",
+   "fr": "Avec une durée, pour regarde vers l'avenir : je pars pour deux ans. Ici, cela a commencé dans le passé."
+  },
+  {
+   "group": "dans-en",
+   "word": "pendant",
+   "for": [
+    "Je travaille ici ___ deux ans."
+   ],
+   "en": "English has “for” for both. « Pendant {x} » would be a time that is over.",
+   "fr": "« Pendant {x} » parlerait d'une période finie."
+  },
+  {
+   "group": "dans-en",
+   "word": "dans",
+   "for": [
+    "Je travaille ici ___ deux ans."
+   ],
+   "en": "« Dans {x} » would be when it happens, counting from now.",
+   "fr": "« Dans {x} » dirait quand cela arrivera, à partir de maintenant."
+  },
+  {
+   "group": "dans-en",
+   "word": "en",
+   "for": [
+    "Je travaille ici ___ deux ans."
+   ],
+   "en": "« En {x} » would be how long it takes to finish something.",
+   "fr": "« En {x} » dirait le temps qu'il faut pour finir une chose."
+  },
+  {
+   "group": "dans-en",
+   "word": "pendant",
+   "for": [
+    "Nous sommes mariés ___ dix ans."
+   ],
+   "en": "English has “for” for both. « Pendant {x} » would be a time that is over.",
+   "fr": "« Pendant {x} » parlerait d'une période finie."
+  },
+  {
+   "group": "dans-en",
+   "word": "dans",
+   "for": [
+    "Nous sommes mariés ___ dix ans."
+   ],
+   "en": "« Dans {x} » would be when it happens, counting from now.",
+   "fr": "« Dans {x} » dirait quand cela arrivera, à partir de maintenant."
+  },
+  {
+   "group": "dans-en",
+   "word": "en",
+   "for": [
+    "Nous sommes mariés ___ dix ans."
+   ],
+   "en": "« En {x} » would be how long it takes to finish something.",
+   "fr": "« En {x} » dirait le temps qu'il faut pour finir une chose."
+  },
+  {
+   "group": "dans-en",
+   "word": "pendant",
+   "for": [
+    "planned"
+   ],
+   "en": "« Pendant {x} » would be how long the action itself goes on. Here it's the time agreed on.",
+   "fr": "« Pendant {x} » dirait combien de temps dure l'action elle-même. Ici, c'est la durée convenue."
+  },
+  {
+   "group": "dans-en",
+   "word": "depuis",
+   "for": [
+    "planned",
+    "planned_too"
+   ],
+   "en": "« Depuis {x} » would be for something that has already begun.",
+   "fr": "« Depuis {x} » parlerait d'une chose qui a déjà commencé."
+  },
+  {
+   "group": "dans-en",
+   "word": "pendant",
+   "for": [
+    "since_that"
+   ],
+   "en": "Pendant que is “while”: il lit pendant que je cuisine.",
+   "fr": "Pendant que dit que deux choses ont lieu ensemble : il lit pendant que je cuisine."
+  },
+  {
+   "group": "dans-en",
+   "word": "depuis",
+   "for": [
+    "while"
+   ],
+   "en": "Depuis que is “since”, from one moment on: depuis qu'il est parti.",
+   "fr": "Depuis que part d'un moment, et cela continue : depuis qu'il est parti."
+  },
+  {
+   "group": "dans-en",
+   "word": "pour",
+   "for": [
+    "since_that",
+    "while"
+   ],
+   "en": "Pour que is “so that”: parle fort pour que je t'entende.",
+   "fr": "Pour que dit un but : parle fort pour que je t'entende."
+  },
+  {
+   "group": "dans-en",
+   "word": "avant",
+   "for": [
+    "since_that",
+    "while"
+   ],
+   "en": "Avant que is “before”: pars avant qu'il pleuve.",
+   "fr": "Avant que parle de ce qui vient plus tard : pars avant qu'il pleuve."
+  },
+  {
+   "group": "dans-en",
+   "word": "au",
+   "for": [
+    "été",
+    "automne"
+   ],
+   "en": "Only spring has au: au printemps.",
+   "fr": "Seul le printemps prend au : au printemps."
+  },
+  {
+   "group": "dans-en",
+   "word": "au",
+   "for": [
+    "mars",
+    "septembre"
+   ],
+   "en": "« Au mois de {x} » is right. The name of the month alone takes en.",
+   "fr": "« Au mois de {x} » est juste. Le nom du mois tout seul prend en."
+  },
+  {
+   "group": "dans-en",
+   "word": "au",
+   "for": [
+    "1998"
+   ],
+   "en": "Au is for a century: au vingtième siècle. A year takes en.",
+   "fr": "Au va avec un siècle : au vingtième siècle. Une année prend en."
+  },
+  {
+   "group": "dans-en",
+   "word": "dans",
+   "for": [
+    "month"
+   ],
+   "en": "With a time, dans counts from now: dans un mois.",
+   "fr": "Avec une durée, dans compte à partir de maintenant : dans un mois."
+  },
+  {
+   "group": "dans-en",
+   "word": "en",
+   "for": [
+    "spring"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "word": "dans",
+   "for": [
+    "spring"
+   ]
+  },
+  {
+   "group": "dans-en",
+   "word": "dans",
+   "for": [
+    "ride"
+   ],
+   "en": "Dans needs an article, for one vehicle in particular: dans le train de midi.",
+   "fr": "Dans demande un article, pour un véhicule précis : dans le train de midi."
+  },
+  {
+   "group": "dans-en",
+   "word": "à",
+   "for": [
+    "ride"
+   ],
+   "en": "À is for your feet, or for what you sit astride: à pied, à vélo, à cheval.",
+   "fr": "À va avec les pieds, ou ce que l'on enfourche : à pied, à vélo, à cheval."
+  },
+  {
+   "group": "dans-en",
+   "word": "en",
+   "for": [
+    "on_foot"
+   ],
+   "en": "You're inside a car or a train, so those take en: en voiture, en train.",
+   "fr": "On est à l'intérieur d'une voiture ou d'un train, d'où en voiture, en train."
+  },
+  {
+   "group": "dans-en",
+   "word": "sur",
+   "for": [
+    "bike"
+   ],
+   "en": "« Sur son vélo » says where he is sitting. The way he travels has no article: à vélo.",
+   "fr": "« Sur son vélo » dit où il est assis. Le moyen de transport n'a pas d'article : à vélo."
+  },
+  {
+   "group": "dans-en",
+   "word": "à",
+   "for": [
+    "inside"
+   ],
+   "en": "À is for being at a place, and doesn't say inside: à la gare, à la plage.",
+   "fr": "À dit seulement où l'on est, sans préciser à l'intérieur : à la gare, à la plage."
+  },
+  {
+   "group": "dans-en",
+   "word": "en",
+   "for": [
+    "inside"
+   ],
+   "en": "En goes before a noun with no article: en ville.",
+   "fr": "En va devant un nom sans article : en ville."
+  },
+  {
+   "group": "dans-en",
+   "word": "en",
+   "for": [
+    "train"
+   ],
+   "en": "« En train » is the way you travel. Here « le train » is where the umbrella is.",
+   "fr": "« En train » est une façon de voyager. Ici, « le train » est l'endroit où se trouve le parapluie."
+  },
+  {
+   "group": "dans-en",
+   "word": "sur",
+   "for": [
+    "train"
+   ],
+   "en": "English says “on the train”, but « sur le train » would be on its roof.",
+   "fr": "« Sur le train » voudrait dire sur le toit."
+  },
+  {
+   "group": "dans-en",
+   "word": "sur",
+   "for": [
+    "le journal"
+   ],
+   "en": "« Sur le journal » would be lying on top of it.",
+   "fr": "« Sur le journal » voudrait dire posé dessus."
+  },
+  {
+   "group": "dans-en",
+   "word": "dans",
+   "for": [
+    "ville"
+   ],
+   "en": "« Dans la ville » needs its article. With no article, it's en ville.",
+   "fr": "« Dans la ville » demande un article. Sans article, on dit en ville."
+  },
+  {
+   "group": "dans-en",
+   "word": "dans",
+   "for": [
+    "secret"
+   ],
+   "en": "« Être dans le secret », with le, is to be in on it. To do something secretly is en secret.",
+   "fr": "« Être dans le secret », avec le, c'est le connaître. Agir sans le dire, c'est agir en secret."
+  },
+  {
+   "group": "dans-en",
+   "word": "sur",
+   "for": [
+    "vacances",
+    "vente"
+   ],
+   "en": "English says “on” here, but sur is on top of something: sur la table.",
+   "fr": "Sur veut dire au-dessus, en contact : sur la table. Il ne va pas avec « {x} »."
+  },
+  {
+   "group": "dans-en",
+   "word": "à",
+   "for": [
+    "retard",
+    "avance"
+   ],
+   "en": "“On time” is à l'heure, but « {x} » takes en.",
+   "fr": "On dit à l'heure, mais « {x} » prend en."
+  },
+  {
+   "group": "dans-en",
+   "word": "dans",
+   "for": [
+    "language"
+   ],
+   "en": "Dans needs an article or a word such as cette: dans cette langue. The name of a language takes en.",
+   "fr": "Dans demande un article ou un mot comme cette : dans cette langue. Le nom d'une langue prend en."
+  },
+  {
+   "group": "dans-en",
+   "word": "à",
+   "for": [
+    "made_of"
+   ],
+   "en": "À adds a detail: une veste à capuche, a jacket with a hood. What it is made of takes en.",
+   "fr": "À ajoute un détail : une veste à capuche. La matière prend en."
+  },
+  {
+   "group": "dans-en",
+   "word": "en",
+   "for": [
+    "decade"
+   ],
+   "en": "En is for one year: en 1998. « Les années » has an article, so dans.",
+   "fr": "En va avec une seule année : en 1998. « Les années » a un article, donc dans."
+  },
+  {
+   "group": "dans-en",
+   "word": "au",
+   "for": [
+    "decade"
+   ],
+   "en": "Au already has le in it, and « {x} » has its own article.",
+   "fr": "Au contient déjà le, et « {x} » a son propre article."
+  },
+  {
+   "group": "dans-en",
+   "word": "au",
+   "for": [
+    "part"
+   ],
+   "en": "Au already has le in it, and « {x} » has its own article.",
+   "fr": "Au contient déjà le, et « {x} » a son propre article."
+  },
+  {
+   "group": "dans-en",
+   "word": "en",
+   "for": [
+    "part"
+   ],
+   "en": "En drops the article: la Provence, en Provence. « {x} » keeps its own.",
+   "fr": "En fait tomber l'article : la Provence, en Provence. « {x} » garde le sien."
+  },
+  {
+   "group": "dans-en",
+   "word": "dans",
+   "for": [
+    "region"
+   ],
+   "en": "Dans keeps an article or another small word: dans toute la {x}.",
+   "fr": "Dans garde un article ou un autre petit mot : dans toute la {x}."
+  },
+  {
+   "group": "dans-en",
+   "word": "au",
+   "for": [
+    "region"
+   ],
+   "en": "Au is for a masculine name: au Québec.",
+   "fr": "Au va avec un nom masculin : au Québec."
+  },
+  {
+   "group": "dans-en",
+   "word": "au",
+   "for": [
+    "dans l'intérêt de",
+    "dans la mesure du possible",
+    "dans l'ensemble",
+    "dans un délai de",
+    "dans l'attente de",
+    "dans le cadre de",
+    "dans le but de"
+   ],
+   "en": "Au already has le in it, and another article follows here.",
+   "fr": "Au contient déjà le, et un autre article suit ici."
+  },
+  {
+   "group": "dans-en",
+   "word": "dans",
+   "for": [
+    "en moyenne"
+   ],
+   "en": "« Dans la moyenne », with la, is “about average”: il est dans la moyenne. “On average” is en moyenne.",
+   "fr": "« Dans la moyenne », avec la, veut dire ni haut ni bas : il est dans la moyenne. Pour un calcul, on dit en moyenne."
+  },
+  {
+   "group": "dans-en",
+   "word": "dans",
+   "for": [
+    "en mon absence"
+   ],
+   "en": "Dans is inside something: dans mon sac. An absence is a time and not a place.",
+   "fr": "Dans veut dire à l'intérieur : dans mon sac. Une absence est un moment, et non un lieu."
+  },
+  {
+   "group": "dans-en",
+   "word": "en",
+   "for": [
+    "dans l'attente de"
+   ],
+   "en": "« En attente » has no article: le dossier est en attente.",
+   "fr": "« En attente » n'a pas d'article : le dossier est en attente."
+  },
+  {
+   "group": "dans-en",
+   "word": "en",
+   "for": [
+    "au nom de"
+   ],
+   "en": "« En mon nom » is in my name, or on my behalf. Before de, it's au nom de.",
+   "fr": "« En mon nom » veut dire à ma place, ou de ma part. Devant de, on dit au nom de."
+  },
+  {
+   "group": "dans-en",
+   "word": "il y a",
+   "en": "Il y a, with a length of time, means “ago”: il y a deux ans.",
+   "fr": "Il y a, avec une durée, compte vers le passé : il y a deux ans."
+  },
+  {
+   "group": "dans-en",
+   "word": "a",
+   "for": [
+    "à"
+   ],
+   "en": "A is a form of avoir: elle a un vélo. The small word has an accent: à.",
+   "fr": "A est une forme d'avoir : elle a un vélo. Le petit mot prend un accent : à."
   },
   {
    "group": "order",
@@ -1841,6 +5614,63 @@
    ],
    "en": "Before a verb, it's te and not toi: je te vois.",
    "fr": "Devant un verbe, c'est te et non toi : je te vois."
+  },
+  {
+   "group": "order",
+   "word": "me",
+   "for": [
+    "command_moi"
+   ]
+  },
+  {
+   "group": "order",
+   "word": "te",
+   "for": [
+    "command_moi"
+   ]
+  },
+  {
+   "group": "order",
+   "word": "va",
+   "for": [
+    "command_s"
+   ]
+  },
+  {
+   "group": "order",
+   "word": "achète",
+   "for": [
+    "command_s"
+   ]
+  },
+  {
+   "group": "order",
+   "word": "mange",
+   "for": [
+    "command_s"
+   ]
+  },
+  {
+   "group": "order",
+   "word": "reste",
+   "for": [
+    "command_s"
+   ]
+  },
+  {
+   "group": "order",
+   "word": "moi",
+   "for": [
+    "moi_en"
+   ]
+  },
+  {
+   "group": "order",
+   "word": "toi",
+   "for": [
+    "go_away",
+    "toi_en"
+   ]
   }
  ],
  "questions": [
@@ -16275,12 +20105,12 @@
   {
    "group": "y-en",
    "level": "B1",
-   "fr": "Ce voyage est son rêve. Il ___ rêve la nuit.",
-   "en": "This trip is his dream. He dreams about it at night.",
+   "fr": "Les critiques ? Il s'___ moque.",
+   "en": "Criticism? He doesn't care about it.",
    "reason": "y-en:verb_de",
    "point": "y-en",
    "about": [
-    "rêver"
+    "se moquer"
    ],
    "answer": "en",
    "choices": [
@@ -17299,12 +21129,12 @@
   {
    "group": "y-en",
    "level": "C1",
-   "fr": "Le débat est vif, et la presse s'___ mêle.",
-   "en": "The debate is lively, and the press is getting involved.",
+   "fr": "Le débat s'éternise, et le public s'___ désintéresse.",
+   "en": "The debate is dragging on, and the public is losing interest in it.",
    "reason": "y-en:verb_de",
    "point": "y-en",
    "about": [
-    "se mêler"
+    "se désintéresser"
    ],
    "answer": "en",
    "choices": [
@@ -20312,6 +24142,9 @@
    "reason": "qui-que:place",
    "point": "relatifs",
    "answer": "où",
+   "also": [
+    "que"
+   ],
    "choices": [
     "qui",
     "que",
@@ -21716,6 +25549,9 @@
     "le train"
    ],
    "answer": "où",
+   "also": [
+    "dont"
+   ],
    "choices": [
     "qui",
     "que",
@@ -23193,7 +27029,7 @@
    "fr": "Il y a deux bus. Vous prenez ___ ?",
    "en": "There are two buses. Which one are you taking?",
    "reason": "lequel:ask_m",
-   "point": "dont-lequel",
+   "point": "pronoms-demonstratifs",
    "about": [
     "bus"
    ],
@@ -23211,7 +27047,7 @@
    "fr": "J'ai deux vestes. Je mets ___ ?",
    "en": "I have two jackets. Which one shall I wear?",
    "reason": "lequel:ask_f",
-   "point": "dont-lequel",
+   "point": "pronoms-demonstratifs",
    "about": [
     "veste"
    ],
@@ -23229,7 +27065,7 @@
    "fr": "J'adore ces chaussures. Tu préfères ___ ?",
    "en": "I love these shoes. Which ones do you prefer?",
    "reason": "lequel:ask_fp",
-   "point": "dont-lequel",
+   "point": "pronoms-demonstratifs",
    "about": [
     "chaussures"
    ],
@@ -23247,7 +27083,7 @@
    "fr": "Ces gâteaux sont bons. Vous voulez ___ ?",
    "en": "These cakes are good. Which ones do you want?",
    "reason": "lequel:ask_mp",
-   "point": "dont-lequel",
+   "point": "pronoms-demonstratifs",
    "about": [
     "gâteaux"
    ],
@@ -23265,7 +27101,7 @@
    "fr": "Il y a deux films ce soir. On regarde ___ ?",
    "en": "There are two films tonight. Which one shall we watch?",
    "reason": "lequel:ask_m",
-   "point": "dont-lequel",
+   "point": "pronoms-demonstratifs",
    "about": [
     "film"
    ],
@@ -23283,7 +27119,7 @@
    "fr": "Voici deux photos. Tu aimes mieux ___ ?",
    "en": "Here are two photos. Which one do you like better?",
    "reason": "lequel:ask_f",
-   "point": "dont-lequel",
+   "point": "pronoms-demonstratifs",
    "about": [
     "photo"
    ],
@@ -23301,7 +27137,7 @@
    "fr": "J'ai plusieurs livres. Tu veux lire ___ ?",
    "en": "I have several books. Which ones do you want to read?",
    "reason": "lequel:ask_mp",
-   "point": "dont-lequel",
+   "point": "pronoms-demonstratifs",
    "about": [
     "livres"
    ],
@@ -23319,7 +27155,7 @@
    "fr": "Il y a dix chambres. Vous avez visité ___ ?",
    "en": "There are ten rooms. Which ones did you see?",
    "reason": "lequel:ask_fp",
-   "point": "dont-lequel",
+   "point": "pronoms-demonstratifs",
    "about": [
     "chambres"
    ],
@@ -23665,7 +27501,7 @@
    "fr": "Il y a deux pulls. Tu prends ___ ?",
    "en": "There are two jumpers. Which one are you taking?",
    "reason": "lequel:ask_m",
-   "point": "dont-lequel",
+   "point": "pronoms-demonstratifs",
    "about": [
     "pull"
    ],
@@ -23683,7 +27519,7 @@
    "fr": "De ces trois hôtels, ___ est le moins cher ?",
    "en": "Of these three hotels, which one is the cheapest?",
    "reason": "lequel:ask_m",
-   "point": "dont-lequel",
+   "point": "pronoms-demonstratifs",
    "about": [
     "hôtel"
    ],
@@ -23701,7 +27537,7 @@
    "fr": "Il y a deux portes. J'ouvre ___ ?",
    "en": "There are two doors. Which one do I open?",
    "reason": "lequel:ask_f",
-   "point": "dont-lequel",
+   "point": "pronoms-demonstratifs",
    "about": [
     "porte"
    ],
@@ -23719,7 +27555,7 @@
    "fr": "De ces deux villes, ___ est la plus grande ?",
    "en": "Of these two towns, which one is bigger?",
    "reason": "lequel:ask_f",
-   "point": "dont-lequel",
+   "point": "pronoms-demonstratifs",
    "about": [
     "ville"
    ],
@@ -23737,7 +27573,7 @@
    "fr": "J'ai apporté des livres. Tu veux ___ ?",
    "en": "I've brought some books. Which ones do you want?",
    "reason": "lequel:ask_mp",
-   "point": "dont-lequel",
+   "point": "pronoms-demonstratifs",
    "about": [
     "livres"
    ],
@@ -23755,7 +27591,7 @@
    "fr": "Certains élèves étaient absents. Vous savez ___ ?",
    "en": "Some pupils were absent. Do you know which ones?",
    "reason": "lequel:ask_mp",
-   "point": "dont-lequel",
+   "point": "pronoms-demonstratifs",
    "about": [
     "élèves"
    ],
@@ -23773,7 +27609,7 @@
    "fr": "Il manque des pièces. Je ne sais pas ___.",
    "en": "Some parts are missing. I don't know which ones.",
    "reason": "lequel:ask_fp",
-   "point": "dont-lequel",
+   "point": "pronoms-demonstratifs",
    "about": [
     "pièces"
    ],
@@ -23791,7 +27627,7 @@
    "fr": "Parmi ces bottes, ___ sont à toi ?",
    "en": "Of these boots, which ones are yours?",
    "reason": "lequel:ask_fp",
-   "point": "dont-lequel",
+   "point": "pronoms-demonstratifs",
    "about": [
     "bottes"
    ],
@@ -29894,12 +33730,15 @@
    "level": "B1",
    "fr": "En ___ cas, je t'appelle demain.",
    "en": "In any case, I'll call you tomorrow.",
-   "reason": "tout:set",
+   "reason": "tout:set_tous",
    "point": "tout",
    "about": [
     "en tout cas"
    ],
    "answer": "tout",
+   "also": [
+    "tous"
+   ],
    "choices": [
     "tout",
     "toute",
@@ -32021,7 +35860,7 @@
    "group": "dans-en",
    "level": "B2",
    "fr": "La ville a doublé ___ trente ans.",
-   "en": "The town has doubled in size in thirty years.",
+   "en": "The town doubled in size in thirty years.",
    "reason": "dans-en:takes",
    "point": "duree",
    "about": [

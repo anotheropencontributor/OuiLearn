@@ -8,7 +8,8 @@ Ce guide existe aussi [en anglais](INSTALL.md).
 
 | Votre appareil | À installer |
 | --- | --- |
-| Téléphone ou tablette Android (Android 8.0 ou plus récent) | `OuiLearn-Android-vX.Y.Z.apk` (voir [Android](#android)) |
+| Téléphone ou tablette Android (Android 8.0 ou plus récent) | `OuiLearn-Android-vX.Y.Z.apk`, le plus simple pour commencer (voir [Depuis le fichier .apk](#depuis-le-fichier-apk)) |
+| Android, avec les mises à jour | [Obtainium](https://github.com/ImranR98/Obtainium), recommandé, car il tient OuiLearn à jour (voir [Avec Obtainium](#avec-obtainium)) |
 | Windows 10 ou 11 | Le [Microsoft Store](https://apps.microsoft.com/detail/9NLR0GPDM2P5), recommandé, car il met OuiLearn à jour automatiquement (voir [Depuis le Microsoft Store](#depuis-le-microsoft-store)) |
 | Windows 10 ou 11, sans le Microsoft Store | `OuiLearn-Windows-vX.Y.Z.msi` pour l’installer, ou un `.zip` portable pour l’utiliser sans installation (voir [Depuis le fichier téléchargé](#depuis-le-fichier-téléchargé) et [Les versions portables](#les-versions-portables)) |
 | Mac avec puce Apple (M1 ou plus récent) et macOS 11 ou plus récent | `OuiLearn-macOS-vX.Y.Z-arm64.dmg` (voir [macOS](#macos)) |
@@ -35,22 +36,41 @@ La rubrique [Vérifier le téléchargement](#vérifier-le-téléchargement-facul
 
 ## Android
 
+### Depuis le fichier .apk
+
 1. Sur le téléphone, ouvrez la page de la version et touchez le fichier `.apk` sous **Assets** pour le télécharger.
 2. Ouvrez le fichier téléchargé, depuis le message de téléchargement du navigateur ou depuis l’application Fichiers.
 3. La première fois, Android indique que le navigateur ou l’application Fichiers n’a pas le droit d’installer des applications inconnues. Touchez **Paramètres**, activez **Autoriser cette source**, puis revenez en arrière.
 4. Touchez **Installer**. Si Google Play Protect propose d’analyser l’application, vous pouvez accepter.
 
-OuiLearn s’ouvre alors sur la configuration, qui vous demande votre langue et votre niveau, vous apprend un premier mot, puis vous demande combien étudier chaque jour. Pour reprendre votre progression d’un autre appareil, choisissez **J’ai une sauvegarde** sur la première page ([Transférer votre progression](#transférer-votre-progression)).
-
-<img src="images/install/android-first-run.png" width="300" alt="Premier écran de OuiLearn sur un téléphone : Bienvenue, avec la langue de l’interface, le français à apprendre et le bouton Continuer">
-
 Pour retirer cette autorisation au navigateur ou à l’application Fichiers, désactivez-la dans **Paramètres**, **Applis**, **Accès spéciaux des applis**, **Installation d’applis inconnues** ([aide de Google](https://support.google.com/pixelphone/answer/7391672?hl=fr)). Les noms des menus varient un peu selon le fabricant du téléphone.
 
 Google prévoit d’exiger que les applications installées hors d’une boutique viennent d’un développeur enregistré, d’abord dans quelques pays, puis partout à partir de 2027 ([FAQ de Google](https://developer.android.com/developer-verification/guides/faq), en anglais). Si votre téléphone indique que OuiLearn vient d’un développeur non validé, l’[aide de Google](https://support.google.com/android/answer/17588095?hl=fr) décrit le réglage, à faire une seule fois, qui l’autorise.
 
+### Avec Obtainium
+
+[Obtainium](https://github.com/ImranR98/Obtainium) est une application gratuite et libre qui installe d’autres applications depuis leur page de versions et cherche leurs mises à jour. Elle prend sur GitHub le même fichier `.apk` que ci-dessus.
+
+1. Sur le téléphone, ouvrez le [site d’Obtainium](https://obtainium.imranr.dev/), touchez **Download Universal APK** et installez le fichier.
+2. Dans Obtainium, touchez **+ Ajouter** et collez `https://github.com/anotheropencontributor/OuiLearn` dans le premier champ.
+3. Touchez le **+** à côté de l’adresse. Obtainium trouve la dernière version et ajoute OuiLearn à vos applications. Laissez les autres options telles quelles.
+4. Si OuiLearn n’est pas encore installé, touchez **Installer** sur sa page. La première fois, Android vous demande d’autoriser Obtainium à installer des applications.
+
+Si vous avez déjà installé OuiLearn depuis le fichier `.apk`, vous pouvez l’ajouter à Obtainium de la même façon. Obtainium met cette copie à jour et garde votre progression.
+
+### Le premier lancement
+
+OuiLearn s’ouvre sur la configuration, qui vous demande votre langue et votre niveau, vous apprend un premier mot, puis vous demande combien étudier chaque jour. Pour reprendre votre progression d’un autre appareil, choisissez **J’ai une sauvegarde** sur la première page ([Transférer votre progression](#transférer-votre-progression)).
+
+<img src="images/install/android-first-run.png" width="300" alt="Premier écran de OuiLearn sur un téléphone : Bienvenue, avec la langue de l’interface, le français à apprendre et le bouton Continuer">
+
 ### Mettre à jour
 
-Téléchargez le nouveau fichier `.apk` et installez-le de la même façon. Il remplace l’application et garde votre progression. Android n’installe une mise à jour que si elle est signée avec la même clé que l’application déjà installée ; une copie de OuiLearn venue d’ailleurs peut donc refuser de se mettre à jour. Dans ce cas, [exportez une sauvegarde](#transférer-votre-progression), désinstallez, installez la nouvelle copie et restaurez la sauvegarde.
+Obtainium cherche les nouvelles versions plusieurs fois par jour. Sur Android 12 ou plus récent, il peut les installer automatiquement, une fois qu’il a lui-même installé ou mis à jour OuiLearn. Sinon, il vous prévient quand il y en a une, et vous touchez **Mettre à jour**.
+
+Sans Obtainium, téléchargez le nouveau fichier `.apk` et installez-le de la même façon. Il remplace l’application et garde votre progression. Une fois par mois, OuiLearn vous rappelle de chercher une nouvelle version, sauf si vous désactivez ce rappel dans **Réglages**, **Général**.
+
+Android n’installe une mise à jour que si elle est signée avec la même clé que l’application déjà installée ; une copie de OuiLearn venue d’ailleurs peut donc refuser de se mettre à jour. Dans ce cas, [exportez une sauvegarde](#transférer-votre-progression), désinstallez, installez la nouvelle copie et restaurez la sauvegarde.
 
 ### Où se trouve votre progression
 

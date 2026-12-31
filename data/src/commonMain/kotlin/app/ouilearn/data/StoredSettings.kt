@@ -85,6 +85,7 @@ internal val STORED_SETTINGS: List<StoredSetting<*>> = listOf(
     flag("topic_practice_counts", { topicPracticeCounts }) { copy(topicPracticeCounts = it) },
     // Unset follows the level, so it is only stored once the learner picks.
     flag("gender_advanced_exceptions", { genderAdvancedExceptions }) { copy(genderAdvancedExceptions = it) },
+    flag("mix_levels", { mixLevels }) { copy(mixLevels = it) },
     flag("lesson_rewards", { lessonRewards }) { copy(lessonRewards = it) },
     flag("lesson_translations", { lessonTranslations }) { copy(lessonTranslations = it) },
     flag("lesson_typed_gaps", { lessonTypedGaps }) { copy(lessonTypedGaps = it) },
@@ -143,7 +144,11 @@ internal val STORED_SETTINGS: List<StoredSetting<*>> = listOf(
         stored.mapNotNull { it.toIntOrNull() }.ifEmpty { null }?.let { copy(reminderTimes = it) } ?: this
     },
     text("routine", { routine.encode() }) { copy(routine = Routine.decode(it)) },
-    text("saved_routines", { Routine.encodeAll(savedRoutines) }) { copy(savedRoutines = Routine.decodeAll(it)) },
+    // Those in use beside the first one are among them, so that an earlier version still has them as saved ones.
+    text("saved_routines", { Routine.encodeAll(besideRoutines + savedRoutines) }) { text ->
+        val (beside, saved) = Routine.decodeAll(text).partition { it.beside != null }
+        copy(savedRoutines = saved, besideRoutines = beside)
+    },
     names("decks", { decks }) { stored -> if (stored.isEmpty()) this else copy(decks = stored) },
     names("topics", { topics }) { copy(topics = it) },
     text("trainer_results", { TrainerResults.encode(trainerResults) }) { copy(trainerResults = TrainerResults.decode(it)) },
@@ -172,6 +177,8 @@ internal val DEVICE_SETTINGS: List<StoredSetting<*>> = listOf(
     choice("look_ups_kept", { lookUpsKept }) { copy(lookUpsKept = it) },
     // Another computer may have no voice, or a worse one.
     flag("computer_voice", { computerVoice }) { copy(computerVoice = it) },
+    // It is about this copy of the app. One from a store has no such reminder.
+    flag("update_reminder", { updateReminder }) { copy(updateReminder = it) },
     text("deck_versions", { deckVersions.entries.joinToString(";") { "${it.key}=${it.value}" } }) { copy(deckVersions = versions(it)) },
 )
 

@@ -11,6 +11,9 @@
 
 package app.ouilearn.desktop
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasClickAction
@@ -69,6 +72,30 @@ class LeftSessionTest {
                 Thread.sleep(100)
             }
             assertEquals(1, heard.words.size, heard.words.toString())
+        }
+    }
+
+    @Test
+    fun itsNextCardIsNotReadFromTheTray() = withDesktopApp { app ->
+        runBlocking { app.container.study.prioritise(CARD) }
+        val heard = Heard()
+        val services = object : AppServices by app.container {
+            override val speaker = heard
+        }
+        var shown by mutableStateOf(true)
+        runDesktopComposeUiTest(width = 1440, height = 900) {
+            setContent { StoppedInTray(shown) { AppScreens(services, launch = Launch.Study, onLaunchHandled = {}) } }
+            waitUntil("the first card is read", 30_000) { heard.words.isNotEmpty() }
+            shown = false
+            waitForIdle()
+            runBlocking { app.container.study.mark(CARD, Flag.Mastered, app.container.settings.current()) }
+            repeat(20) {
+                waitForIdle()
+                Thread.sleep(100)
+            }
+            assertEquals(1, heard.words.size, heard.words.toString())
+            shown = true
+            waitUntil("the next card is read once the window is back", 30_000) { heard.words.size == 2 }
         }
     }
 

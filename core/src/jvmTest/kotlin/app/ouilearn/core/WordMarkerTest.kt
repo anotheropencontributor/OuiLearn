@@ -302,7 +302,7 @@ class WordMarkerTest {
         assertEquals("le-la-poste", id("La banque est en face de la poste.", "poste"))
         assertEquals("lx-pouvoir-noun", id("L'armée a pris le pouvoir.", "pouvoir"))
         assertEquals("lx-mal-noun", id("Le mal est fait.", "mal"))
-        assertEquals("lx-mal-noun", id("J'ai mal à la tête.", "mal"))
+        assertEquals("tp-avoir-mal-a", id("J'ai mal à la tête.", "ai mal à"))
         assertEquals("pas-mal", id("Ce n'est pas mal du tout.", "pas mal"))
         assertEquals("lx-meme-adj", id("Au même moment, elle est entrée.", "même"))
         assertEquals("lx-passe-noun", id("Il pense au passé.", "passé"))
@@ -2141,6 +2141,23 @@ class WordMarkerTest {
         .map { File(it, "app/src/main/assets/deck") }
         .first { File(it, "lessons.json").isFile }
 
+    /** « Bienvenue » answers « merci » in Québec, and « t'sé » is « tsé » with another spelling. */
+    @Test
+    fun aReplyToThanksAndTheOtherSpellingOfTseOpenTheirCards() {
+        val marker = bundledMarker()
+        fun opens(text: String, surface: String) = marker.tappable(text).filter { text.substring(it.start, it.end) == surface }.map { it.word?.id }
+        for (reply in listOf("— Merci ! — Bienvenue !", "Merci beaucoup. Bienvenue !", "Merci, madame.\n– Bienvenue.")) {
+            assertEquals(listOf("bienvenue-qc"), opens(reply, "Bienvenue"), reply)
+        }
+        for (welcome in listOf("Bienvenue !", "Merci. Bienvenue à bord !", "Merci et bienvenue !", "Bonjour ! Bienvenue !")) {
+            val word = if ("Bienvenue" in welcome) "Bienvenue" else "bienvenue"
+            assertTrue(opens(welcome, word).single() != "bienvenue-qc", welcome)
+        }
+        assertEquals(listOf("qc-tse"), opens("C'est long, t'sé.", "t'sé"))
+        assertEquals(listOf("qc-tse"), opens("C'est long, t’sé.", "t’sé"))
+        assertEquals(listOf("qc-tse"), opens("C'est long, tsé.", "tsé"))
+    }
+
     private fun bundledMarker(exceptions: List<TapException> = TAP_EXCEPTIONS, topics: Boolean = false): WordMarker {
         val deckDir = deckDir()
         val words = (listOf("core.json", "frequency.json") + if (topics) listOf("topics.json") else emptyList()).flatMap { name ->
@@ -2225,7 +2242,12 @@ class WordMarkerTest {
             Triple("Elle habite à Saint-Laurent.", "Saint-Laurent", null),
             Triple("Elle habite à Saint-Laurent.", "Laurent", null),
             Triple("Elle habite à Laval.", "Laval", "tp-laval"),
-            Triple("L'université Laval est à Québec.", "Laval", "tp-laval"),
+            // The university and the streets have the name of a person.
+            Triple("L'université Laval est à Québec.", "Laval", null),
+            Triple("Elle étudie à l’Université Laval.", "Laval", null),
+            Triple("L'université de Laval.", "Laval", "tp-laval"),
+            Triple("Le magasin est rue Sherbrooke.", "Sherbrooke", null),
+            Triple("La rue de Paris.", "Paris", "tp-paris"),
             // Someone with the name of a town.
             Triple("M. Laval est arrivé.", "Laval", null),
             Triple("M. Champagne est arrivé.", "Champagne", null),

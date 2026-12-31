@@ -38,13 +38,13 @@ class AndroidStringsTest {
 
     @Test
     fun eachLanguageFindsItsOwnText() {
-        assertEquals("Situation phrases practised", text("en-rCA", R.string.routine_kind_situations))
-        assertEquals("Situation phrases practiced", text("en-rUS", R.string.routine_kind_situations))
+        assertEquals("Situations practised", text("en-rCA", R.string.routine_kind_situations))
+        assertEquals("Situations practiced", text("en-rUS", R.string.routine_kind_situations))
         assertEquals("Le or la?", text("en-rUS", R.string.gender_title))
         assertEquals("Le ou la\u00a0?", text("fr", R.string.gender_title))
         assertEquals("Le ou la\u00a0?", text("fr-rFR", R.string.gender_title))
         assertEquals("Le ou la?", text("fr-rCA", R.string.gender_title))
-        assertEquals("Phrases de situations travaillées", text("fr-rCA", R.string.routine_kind_situations))
+        assertEquals("Situations travaillées", text("fr-rCA", R.string.routine_kind_situations))
     }
 
     /**
@@ -54,7 +54,7 @@ class AndroidStringsTest {
     @Test
     fun britishEnglishKeepsItsSpelling() {
         for (locale in listOf("en", "en-rGB", "en-rAU", "en-rIN")) {
-            assertEquals(locale, "Situation phrases practised", text(locale, R.string.routine_kind_situations))
+            assertEquals(locale, "Situations practised", text(locale, R.string.routine_kind_situations))
             assertEquals(locale, "Practise le or la", text(locale, R.string.shortcut_gender_long))
         }
         assertEquals("Practice le or la", text("en-rUS", R.string.shortcut_gender_long))
@@ -63,7 +63,7 @@ class AndroidStringsTest {
 
     @Test
     fun aLanguageTheAppDoesNotHaveGetsBritishEnglish() {
-        assertEquals("Situation phrases practised", text("de-rDE", R.string.routine_kind_situations))
+        assertEquals("Situations practised", text("de-rDE", R.string.routine_kind_situations))
     }
 
     /**

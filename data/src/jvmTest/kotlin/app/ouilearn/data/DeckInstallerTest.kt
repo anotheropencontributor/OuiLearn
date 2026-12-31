@@ -87,6 +87,26 @@ class DeckInstallerTest {
         assertEquals(2, db.reviews().all().size)
     }
 
+    /** « Il fait beau » was a card of its topic, and is a card for every beginner now. */
+    @Test
+    fun aCardThatMovesToAnotherDeckKeepsItsProgress() = runBlocking {
+        val topic = Topic(id = "weather", title = "Weather", summary = "", entries = listOf("moved", "new", "stays"))
+        fun core(vararg entries: Entry) = deck(1, *entries).copy(id = "core")
+        fun topics(vararg entries: Entry) = deck(1, *entries, topics = listOf(topic)).copy(id = "topics")
+        installer.install(core(entry("other")))
+        installer.install(topics(entry("moved"), entry("new"), entry("stays")))
+        study("moved")
+        val before = db.cards().forEntry("moved")
+
+        installer.install(core(entry("other"), entry("moved"), entry("new")).copy(version = 2))
+        installer.install(topics(entry("stays")).copy(version = 2))
+
+        assertEquals(before, db.cards().forEntry("moved"))
+        assertEquals(1, db.reviews().all().size)
+        assertEquals(listOf("core", "core", "topics"), listOf("moved", "new", "stays").map { db.entries().get(it)?.deck })
+        assertEquals(2, db.cards().forEntry("new").size)
+    }
+
     /** A word the learner has begun goes on when an update says it belongs to the region they don't study. */
     @Test
     fun aStartedWordStaysWhenItsRegionChanges() = runBlocking {

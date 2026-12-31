@@ -104,7 +104,6 @@ import app.ouilearn.ui.res.routine_add_step
 import app.ouilearn.ui.res.routine_change
 import app.ouilearn.ui.res.routine_edit
 import app.ouilearn.ui.res.routine_first_weeks
-import app.ouilearn.ui.res.routine_first_weeks_start
 import app.ouilearn.ui.res.routine_how_much
 import app.ouilearn.ui.res.routine_one_lesson
 import app.ouilearn.ui.res.routine_one_topic
@@ -115,7 +114,11 @@ import app.ouilearn.ui.res.routine_search_lessons
 import app.ouilearn.ui.res.routine_share
 import app.ouilearn.ui.res.routine_share_copy
 import app.ouilearn.ui.res.routine_steps
-import app.ouilearn.ui.res.routine_use
+import app.ouilearn.ui.res.routine_use_beside_own
+import app.ouilearn.ui.res.routine_use_week_beside_own
+import app.ouilearn.ui.res.routines_for_all
+import app.ouilearn.ui.res.routines_none_saved
+import app.ouilearn.ui.res.routines_yours
 import app.ouilearn.ui.res.sayit_tab_lessons
 import app.ouilearn.ui.res.sayit_tab_practice
 import app.ouilearn.ui.res.sayit_tab_reading
@@ -407,22 +410,34 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
             capture("routines")
             scrollCapture("routines", 1)
             click(Res.string.routine_first_weeks)
-            waitFor(Res.string.routine_first_weeks_start)
+            // Beside the steps above, it names both choices.
+            val firstWeek = runBlocking { getString(Res.string.routine_use_week_beside_own, 1) }
+            compose.waitUntil(20_000) { compose.onAllNodes(hasText(firstWeek)).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty() }
             capture("routine-weeks")
             scrollCapture("routine-weeks", 1)
             back()
             waitFor(Res.string.routine_ready_verbs)
             click(Res.string.routine_ready_verbs)
-            waitFor(Res.string.routine_use)
+            waitFor(Res.string.routine_use_beside_own)
             capture("routine-preview")
-            back()
+            click(Res.string.routine_use_beside_own)
+            waitFor(Res.string.routines_none_saved)
+            capture("routines-two")
+            scrollCapture("routines-two", 1)
             click(Res.string.routine_paste)
             waitFor(Res.string.routine_paste_show)
             capture("routine-paste")
             back()
             back()
+            waitFor(Res.string.routines_for_all)
+            capture("routine-two")
+            scrollCapture("routine-two", 1)
+            back()
+            click(Res.string.nav_today)
+            waitFor(Res.string.routines_yours)
+            capture("today-two-routines")
         } finally {
-            runBlocking { app.container.settings.update { it.copy(routine = Routine()) } }
+            runBlocking { app.container.settings.update { it.copy(routine = Routine(), besideRoutines = emptyList(), savedRoutines = emptyList()) } }
         }
     }
 

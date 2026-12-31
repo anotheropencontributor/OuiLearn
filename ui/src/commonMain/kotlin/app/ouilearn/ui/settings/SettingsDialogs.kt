@@ -123,7 +123,7 @@ internal fun ExportDialog(onDismiss: () -> Unit, onConfirm: (CharArray?) -> Unit
             }
         },
         confirmButton = {
-            TextButton(enabled = !tooShort && !mismatch, onClick = ::confirm) {
+            TextButton(enabled = !tooShort && !mismatch, onClick = { confirm() }) {
                 Text(stringResource(Res.string.backup_choose_file))
             }
         },

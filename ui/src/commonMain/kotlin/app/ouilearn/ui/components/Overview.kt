@@ -82,8 +82,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.data.RailSide
 import app.ouilearn.ui.notes.LocalNoteBeside
 import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.gender_mode_infinite
 import app.ouilearn.ui.res.overview_show
 import app.ouilearn.ui.res.round_answered
+import app.ouilearn.ui.res.round_question_of
 import app.ouilearn.ui.res.round_right
 import app.ouilearn.ui.theme.Spacing
 import kotlin.math.roundToInt
@@ -277,6 +279,17 @@ fun RoundOverview(place: String, progress: Float? = null, note: String? = null, 
         action()
     }
 }
+
+/** The same for the question at [index] of [total], in a round that has an end. */
+@Composable
+fun RoundOverview(index: Int, total: Int, action: (@Composable () -> Unit)? = null) {
+    val of = total.coerceAtLeast(1)
+    RoundOverview(stringResource(Res.string.round_question_of, minOf(index + 1, of), of), progress = index.toFloat() / of, action = action)
+}
+
+/** The same for a round without an end: how many were [right] of those [answered]. */
+@Composable
+fun EndlessOverview(right: Int, answered: Int) = RoundOverview(roundScore(right, answered), note = stringResource(Res.string.gender_mode_infinite))
 
 /**
  * The running score of a round without an end, for a [RoundOverview]: each count on a line of its

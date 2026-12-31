@@ -297,7 +297,10 @@ LONG_READS = [
                   ("usuriers", "moneylenders charging huge interest"), ("mansarde", "attic room"), ("savonna", "soaped (savonner, passé simple)"),
                   ("sou", "old coin worth 5 centimes; sou à sou: penny by penny"), ("peignée", "combed (peigner); mal peignée: with untidy hair"),
                   ("auprès", "auprès de: next to, beside"), ("familièrement", "familiarly, without ceremony"), ("faits pour", "made for"), ("attachés", "attachés, members of the minister's staff"), ("coupés", "closed horse-drawn cabs"), ("cela, une belle", "and a good one (une belle occasion)"), ("froissé", "offended, hurt"), ("avoir affaire à", "to have dealings with")],
-        note="One of the best-known short stories in French. It first appeared in the newspaper Le Gaulois on 17 February 1884. Maupassant had spent years as a poorly paid clerk, first at the Navy Ministry and then at the Ministry of Public Instruction, so he knew the world of the Loisels from the inside. The story is long enough to read a page at a time. It has been read as a lesson about vanity, and also as a picture of how little room a woman without money had in Paris at the time. Keep the last line for the end.",
+        note="One of the best-known short stories in French. It first appeared in the newspaper Le Gaulois on 17 February 1884. Maupassant had "
+        "spent years as a poorly paid clerk, first at the Navy Ministry and then at the Ministry of Public Instruction, so he knew the kind of life "
+        "the Loisels lead. The story is long enough to read a page at a time. It has been read as a lesson about vanity, and also as a picture of "
+        "how little room a woman without money had in Paris at the time. Don't look at the last line before you get there.",
         edition="Contes du jour et de la nuit, C. Marpon et E. Flammarion, 1885",
         lessons=["c1-passe-simple", "b2-regrets"],
         questions=[

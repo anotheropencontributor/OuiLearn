@@ -41,7 +41,17 @@ enum class InstalledFrom(val label: StringResource, val english: String) {
     Dmg(Res.string.about_from_dmg, ".dmg"),
     Flatpak(Res.string.about_from_flatpak, "Flatpak"),
     Deb(Res.string.about_from_deb, ".deb"),
-    Rpm(Res.string.about_from_rpm, ".rpm"),
+    Rpm(Res.string.about_from_rpm, ".rpm");
+
+    /** Whether the learner has to look for a newer version themselves. A store does it for them. */
+    val updatedByHand: Boolean
+        get() = when (this) {
+            GooglePlay, FDroid, MicrosoftStore -> false
+            Apk, Msi, Portable, PortableVoice, Dmg, Flatpak, Deb, Rpm -> true
+        }
+
+    /** Whether it keeps progress in its own folder, which a newer version doesn't have. */
+    val portable: Boolean get() = this == Portable || this == PortableVoice
 }
 
 /** Null when nothing says for certain where this copy came from, as in a test build. */

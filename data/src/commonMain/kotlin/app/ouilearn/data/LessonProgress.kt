@@ -77,7 +77,9 @@ class LessonProgress(
     private fun add(id: String, score: LessonScore, now: Long) {
         val old = _records.value[id]
         val better = old == null || score.beats(old.best)
-        val record = LessonRecord(if (better) score else old.best, (old?.runs ?: 0) + 1, now, old?.doneAt).let {
+        val best = if (better) score else old.best
+        val kept = old?.points?.takeIf { it > best.points } ?: 0
+        val record = LessonRecord(best, (old?.runs ?: 0) + 1, now, old?.doneAt, kept).let {
             // One passed before the app kept the date has none, and today isn't it.
             if (it.passed && old?.passed != true) it.copy(doneAt = now) else it
         }
@@ -167,7 +169,7 @@ class LessonProgress(
     }
 
     private suspend fun read(): Pair<Map<String, LessonRecord>, Map<String, LessonMarkEntity>> {
-        val records = db.progress().lessonRecords().associate { it.lessonId to LessonRecord(LessonScore(it.correct, it.total), it.runs, it.lastRun, it.doneAt) }
+        val records = db.progress().lessonRecords().associate { it.lessonId to LessonRecord(LessonScore(it.correct, it.total), it.runs, it.lastRun, it.doneAt, it.points ?: 0) }
         val marks = db.progress().lessonMarks().associateBy { it.lessonId }
         return records to marks
     }
@@ -186,16 +188,16 @@ class LessonProgress(
         internal fun fromBackup(lessons: List<BackupLesson>): Map<String, LessonRecord> =
             lessons.filter { validId(it.id) && it.total > 0 && it.correct in 0..it.total }
                 .associate {
-                    val record = LessonRecord(LessonScore(it.correct, it.total), it.runs.coerceAtLeast(1), it.lastRun)
+                    val record = LessonRecord(LessonScore(it.correct, it.total), it.runs.coerceAtLeast(1), it.lastRun, kept = it.points.coerceIn(0, Lessons.MOST_POINTS))
                     it.id to record.copy(doneAt = it.doneAt?.takeIf { at -> record.passed && at > 0 })
                 }
 
         private fun Map<String, LessonRecord>.toBackup() = map { (id, r) ->
-            BackupLesson(id, r.best.correct, r.best.total, r.runs, r.lastRun, r.doneAt)
+            BackupLesson(id, r.best.correct, r.best.total, r.runs, r.lastRun, r.doneAt, r.kept)
         }
 
         private fun Map<String, LessonRecord>.toRows() = map { (id, r) ->
-            LessonRecordEntity(id, r.best.correct, r.best.total, r.runs, r.lastRun, r.doneAt)
+            LessonRecordEntity(id, r.best.correct, r.best.total, r.runs, r.lastRun, r.doneAt, r.kept.takeIf { it > 0 })
         }
 
         private fun Map<String, Boolean>.toMarkRows(dates: Map<String, Long>) = map { (id, done) -> LessonMarkEntity(id, done, dates[id]) }

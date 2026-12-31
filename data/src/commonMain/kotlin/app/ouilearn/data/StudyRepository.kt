@@ -199,6 +199,13 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
     }
 
     /**
+     * Whether English → French still waits for a first day in French, as it does for someone who has just begun: each
+     * word's French comes first, none was ever asked from English, and the day has none to ask.
+     */
+    suspend fun englishWaits(settings: Settings, now: Long = nowMillis()): Boolean =
+        StudyScope(settings).staggered && !db.cards().answered(Direction.Production) && sessionSize(settings, Direction.Production, now = now) == 0
+
+    /**
      * Cards for practising known words freely in one [direction], one the learner has turned off included: up to
      * [PRACTICE_WORDS], without the words that still come up today and those answered in the last ten
      * minutes. As in [practiceSession], nothing is written.
@@ -618,9 +625,10 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
     /**
      * Moves the key sentences of passed lessons to the front of the new cards, so they are reviewed
      * in the one queue from then on. Sentences already started, flagged or asked for are left as
-     * they are, and so is an ignored one, so calling it again changes nothing. Returns how many were added.
+     * they are, and so are an ignored one and those in [except], so calling it again changes nothing.
+     * Returns how many were added.
      */
-    suspend fun addLessonSentences(lessons: Collection<String>): Int = saver.save { addSentences(lessons) }.size
+    suspend fun addLessonSentences(lessons: Collection<String>, except: Set<String> = emptySet()): Int = saver.save { addSentences(lessons, except) }.size
 
     /**
      * [addLessonSentences] for the transaction that brings a deck, leaving out the sentences in [except].

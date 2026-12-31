@@ -22,16 +22,21 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
@@ -40,6 +45,7 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -54,6 +60,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.ouilearn.core.lessons.GrammarPoints
 import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.mistakes.DrillResult
 import app.ouilearn.core.notes.NoteLinkKind
@@ -63,13 +70,14 @@ import app.ouilearn.core.places.PlaceReason
 import app.ouilearn.core.places.PlaceSentence
 import app.ouilearn.core.places.PlaceTrainer
 import app.ouilearn.core.places.PlaceWord
-import app.ouilearn.core.practice.Round
+import app.ouilearn.core.practice.Mixed
 import app.ouilearn.core.smallwords.SmallWordQuestion
 import app.ouilearn.core.smallwords.SmallWords
 import app.ouilearn.core.smallwords.WordChoice
 import app.ouilearn.core.smallwords.WordReason
 import app.ouilearn.data.ActivityKind
 import app.ouilearn.data.Autoplay
+import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.NotePage
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SmallWordsPractice
@@ -84,12 +92,12 @@ import app.ouilearn.ui.components.CentredColumn
 import app.ouilearn.ui.components.CentredLine
 import app.ouilearn.ui.components.ChoiceKeyHint
 import app.ouilearn.ui.components.ComeInWith
-import app.ouilearn.ui.components.EndChoices
-import app.ouilearn.ui.components.EndPage
-import app.ouilearn.ui.components.EndScore
+import app.ouilearn.ui.components.EndRound
 import app.ouilearn.ui.components.EndSound
+import app.ouilearn.ui.components.EndlessOverview
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.FrenchText
+import app.ouilearn.ui.components.LocalAside
 import app.ouilearn.ui.components.MissedSentence
 import app.ouilearn.ui.components.MissedSentences
 import app.ouilearn.ui.components.PageScaffold
@@ -105,16 +113,17 @@ import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.arrowsStartHere
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.harder
 import app.ouilearn.ui.components.infoItem
 import app.ouilearn.ui.components.keepResult
 import app.ouilearn.ui.components.labelsFit
+import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.rememberRound
 import app.ouilearn.ui.components.rememberRounds
 import app.ouilearn.ui.components.rewardsItem
 import app.ouilearn.ui.components.rightAnswer
-import app.ouilearn.ui.components.roundScore
 import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.entry.reportItem
 import app.ouilearn.ui.feedback.CardProblem
@@ -126,14 +135,12 @@ import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_open_entry
 import app.ouilearn.ui.res.conj_type_instead
 import app.ouilearn.ui.res.gender_in_fsrs
-import app.ouilearn.ui.res.gender_mode_infinite
 import app.ouilearn.ui.res.mistake_rule
 import app.ouilearn.ui.res.mistakes_accent
 import app.ouilearn.ui.res.mistakes_correct
 import app.ouilearn.ui.res.mistakes_incorrect
 import app.ouilearn.ui.res.mistakes_type_here
 import app.ouilearn.ui.res.mistakes_you_answered
-import app.ouilearn.ui.res.phrase_results_all_right
 import app.ouilearn.ui.res.places_also
 import app.ouilearn.ui.res.places_city
 import app.ouilearn.ui.res.places_from_bare
@@ -156,13 +163,12 @@ import app.ouilearn.ui.res.places_why_masculine_e
 import app.ouilearn.ui.res.places_why_plural
 import app.ouilearn.ui.res.places_why_vowel
 import app.ouilearn.ui.res.report_title_question
-import app.ouilearn.ui.res.round_first_try
-import app.ouilearn.ui.res.round_question_of
 import app.ouilearn.ui.res.small_words_title
 import app.ouilearn.ui.res.word_add
 import app.ouilearn.ui.res.words_among
 import app.ouilearn.ui.res.words_choose_instead
 import app.ouilearn.ui.res.words_comes_back
+import app.ouilearn.ui.res.words_not_counted
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
 import kotlin.random.Random
@@ -210,22 +216,38 @@ fun SmallWordsDrillScreen(
     }
 
     val rounds = rememberRounds()
+    // Two groups or more, or none picked: a round about a single one stays as it was asked for.
+    val mixesAt = settings?.mixesAt
+    val mixed = mixesAt != null && given.isEmpty() && practice.groups.size != 1
     // The questions of the rounds so far, latest at the end.
     var asked by rememberSaveable { mutableStateOf("") }
     val first = if (trainer == null || level == null) null else {
         val choices = remember(given) { given.ifEmpty { practice.groupsFor(level).map(::WordChoice) } }
         // Picked once and kept by key, so that a rotation or another level doesn't change the round.
         val keys = rememberSaveable(rounds.number) {
-            rounds.only.ifEmpty { trainer.round(choices, level, ROUND_SIZE, Random.Default, asked.split("\n")).map { it.key } }.joinToString("\n")
+            if (rounds.ofMissed) return@rememberSaveable rounds.only.joinToString("\n")
+            val round = if (mixed) {
+                val before = container.askedQuestions.of(Trainer.SmallWords)
+                val done = settings?.levelDone == true || trainer.hasAskedAll(choices, level, before)
+                trainer.mixed(choices, level, ROUND_SIZE, Random.Default, before, done)
+            } else {
+                trainer.round(choices, level, ROUND_SIZE, Random.Default, asked.split("\n")).map { Mixed(it) }
+            }
+            Mixed.write(round.map { it.with(it.question.key) })
         }
-        remember(keys, trainer) { trainer.questions(keys.split("\n"), given) }
+        remember(keys, trainer) {
+            val round = Mixed.read(keys)
+            val asides = round.associate { it.question to it.aside }
+            trainer.questions(round.map { it.question }, given).map { Mixed(it, asides[it.key]) }
+        }
     }
+    val harder = remember(first) { first.orEmpty().map { it.aside }.harder }
     // What was answered at first to each question missed, or null where the learner asked for the answer.
     var wrong by rememberSaveable(rounds.number, stateSaver = GIVEN) { mutableStateOf(emptyMap<Int, String?>()) }
     val notePage = notePages(trainer)
     val held = first?.let { rememberRound(rounds.number, it.size, COME_BACK_AFTER) }
     fun keepAsked() {
-        val now = first.orEmpty().map { it.key }
+        val now = first.orEmpty().map { it.question.key }
         asked = ((asked.split("\n") - now.toSet()) + now).takeLast(REMEMBERED).joinToString("\n")
     }
     fun again() {
@@ -249,7 +271,7 @@ fun SmallWordsDrillScreen(
     var explained by rememberSaveable(rounds.number) { mutableStateOf<Int?>(null) }
     val places = placesFile()?.places
     val end = held?.value?.done == true
-    val shown = first?.let { questions -> held?.value?.current?.let(questions::getOrNull) }
+    val shown = first?.let { questions -> held?.value?.current?.let(questions::getOrNull)?.question }
 
     ComeInWith(ready = settings != null && first != null)
     PageScaffold(
@@ -271,42 +293,42 @@ fun SmallWordsDrillScreen(
         var turns by held ?: return@PageScaffold
         CentredColumn(
             padding,
-            overview = if (turns.done) null else { { RoundStatus(endless, correct, answered, turns) } },
+            overview = if (turns.done) null else { { if (endless) EndlessOverview(correct, answered) else RoundOverview(turns.index, turns.length) } },
             halves = true,
             pairs = turns.done,
         ) {
             val current = turns.current
             if (current == null) {
                 EndSound(s)
-                Finished(
-                    turns.right, turns.size,
-                    turns.missed.map { at ->
-                        val q = questions[at]
-                        MissedSentence(
-                            french = if (q is SmallWordQuestion.Gap) filledSentence(q, q.answer) else AnnotatedString(fr(q.sentence)),
-                            spoken = q.sentence,
-                            reason = en(q.english) + "\n" + whyOf(asking, q),
-                            answered = wrong[at]?.let { wordLabel(it) },
-                            putRight = at in turns.putRight,
-                            page = notePage(q),
-                            onRule = { explained = at },
-                        )
-                    },
-                    onListen = { container.speaker.speak(it, s) },
+                val missed = turns.missed.map { at ->
+                    val q = questions[at].question
+                    MissedSentence(
+                        french = if (q is SmallWordQuestion.Gap) filledSentence(q, q.answer) else AnnotatedString(fr(q.sentence)),
+                        spoken = q.sentence,
+                        reason = en(q.english) + "\n" + whyOf(asking, q),
+                        answered = wrong[at]?.let { wordLabel(it) },
+                        putRight = at in turns.putRight,
+                        page = notePage(q),
+                        onRule = { explained = at },
+                    )
+                }
+                EndRound(
+                    turns.right, turns.size, allRight = missed.isEmpty(),
                     onMissed = {
                         keepAsked()
-                        rounds.practise(turns.missed.map { questions[it].key })
+                        rounds.practise(turns.missed.map { at -> Mixed.write(listOf(questions[at].let { it.with(it.question.key) })) })
                     },
-                    onAgain = ::again,
+                    onAgain = { again() },
                     onDone = onBack,
-                )
+                ) { MissedSentences(missed) { container.speaker.speak(it, s) } }
             } else key(turns.size) {
                 val index = turns.index
-                val question = questions[current]
+                val (question, aside) = questions[current]
                 val key = "${rounds.number}-$index"
                 val rule = RuleLink(stringResource(Res.string.mistake_rule)) { explained = current }
                 val onAnswered = { right: Boolean, said: String? ->
                     if (!turns.isRepeat) {
+                        if (mixesAt != null) container.askedQuestions.add(Trainer.SmallWords, listOf(question.key))
                         if (!right) wrong = wrong + (current to said)
                         answered++
                         if (right) {
@@ -319,22 +341,24 @@ fun SmallWordsDrillScreen(
                 }
                 val onNext = {
                     if (turns.index == index) {
-                        turns = turns.next()
+                        turns = turns.next(harder)
                         if (turns.done) {
                             if (endless) again() else keep(turns.right, turns.size, !rounds.ofMissed)
                         }
                     }
                 }
-                when (question) {
+                CompositionLocalProvider(LocalAside provides aside) { when (question) {
                     is SmallWordQuestion.Gap -> {
                         val place = (question as? SmallWordQuestion.OfCountry)?.place?.place
                         Question(
                             question,
                             why = whyOf(asking, question),
-                            about = { word -> asking.aboutPicked(question, word) },
+                            about = { word -> asking.aboutAnswer(question, word) },
+                            aboutTyped = { word -> asking.aboutTyped(question, word) },
                             key = key,
                             settings = s,
-                            typing = question.typable && (typingNow ?: practice.typesFor(s.startLevel)),
+                            // A harder one is chosen, unless the learner said that they want to type.
+                            typing = question.typable && (typingNow ?: practice.typing ?: (aside?.harder != true && practice.typesFor(s.startLevel))),
                             cameBack = turns.isRepeat,
                             links = if (place == null) emptyList() else listOf(
                                 AnswerLink(stringResource(if (place.id in inQueue) Res.string.gender_in_fsrs else Res.string.word_add), done = place.id in inQueue) { add(place) },
@@ -366,10 +390,10 @@ fun SmallWordsDrillScreen(
                             aboutExtra = remember(question) { asking.aboutExtra(question) }?.let { said(it) },
                         )
                     }
-                }
+                } }
             }
         }
-        explained?.let(questions::getOrNull)?.let { question ->
+        explained?.let(questions::getOrNull)?.question?.let { question ->
             if (places != null) RuleSheet(question.group, places, asking, onDismiss = { explained = null }, onOpenLink = { explained = null; onOpenLink(it) }, point = question.point)
         }
     }
@@ -405,16 +429,32 @@ internal fun whyOf(words: SmallWords, question: SmallWordQuestion): String {
 @Composable
 private fun said(reason: WordReason): String = fr(if (frenchUi()) reason.fr else reason.en)
 
-/** The page a sentence is kept from in My notes: the lesson or the common mistake that practises it, best one that teaches just that. */
+/** What says which page a sentence belongs to: the choices each lesson and common mistake practises, and the grammar points. */
+class SentencePages(private val taught: List<Pair<WordChoice, NotePage>>, private val points: GrammarPoints) {
+    /**
+     * The page [question] is kept from in My notes: the lesson or the common mistake that practises it, best one that
+     * teaches just that. One that no page practises goes by its grammar point, and then by its group.
+     */
+    fun of(question: SmallWordQuestion, words: SmallWords): NotePage? =
+        taught.firstOrNull { (choice, _) -> words.asks(choice, question) }?.second
+            ?: question.point?.let(points::point)?.lessons?.firstOrNull()?.let { NotePage(NoteLinkKind.Lesson, it) }
+            ?: taught.lastOrNull { (choice, _) -> choice.group == question.group }?.second
+
+    companion object {
+        suspend fun read(content: ContentRepository): SentencePages {
+            val lessons = content.lessons().lessons.flatMap { lesson -> lesson.practice.wordChoices.map { it to NotePage(NoteLinkKind.Lesson, lesson.id) } }
+            val mistakes = content.mistakes().mistakes.flatMap { mistake -> mistake.practice.wordChoices.map { it to NotePage(NoteLinkKind.Mistake, mistake.id) } }
+            return SentencePages((lessons + mistakes).sortedBy { (choice, _) -> choice.only.isEmpty() }, content.grammarPoints())
+        }
+    }
+}
+
+/** [SentencePages.of], or no page until they are read. */
 @Composable
 internal fun notePages(words: SmallWords?): (SmallWordQuestion) -> NotePage? {
     val content = appContainer().content
-    val taught by produceState(emptyList<Pair<WordChoice, NotePage>>()) {
-        val lessons = content.lessons().lessons.flatMap { lesson -> lesson.practice.wordChoices.map { it to NotePage(NoteLinkKind.Lesson, lesson.id) } }
-        val mistakes = content.mistakes().mistakes.flatMap { mistake -> mistake.practice.wordChoices.map { it to NotePage(NoteLinkKind.Mistake, mistake.id) } }
-        value = (lessons + mistakes).sortedBy { (choice, _) -> choice.only.isEmpty() }
-    }
-    return { question -> taught.firstOrNull { (choice, _) -> words?.asks(choice, question) == true }?.second }
+    val pages by produceState<SentencePages?>(null) { value = SentencePages.read(content) }
+    return { question -> if (words == null) null else pages?.of(question, words) }
 }
 
 @Composable
@@ -422,6 +462,7 @@ private fun Question(
     question: SmallWordQuestion.Gap,
     why: String,
     about: (String) -> WordReason?,
+    aboutTyped: (String) -> WordReason?,
     key: String,
     settings: Settings,
     typing: Boolean,
@@ -437,7 +478,7 @@ private fun Question(
     var result by rememberSaveable(key) { mutableStateOf<DrillResult?>(null) }
     var picked by rememberSaveable(key) { mutableStateOf<String?>(null) }
     // Typed, and good French perhaps, but not one of the words that are asked about.
-    var stray by rememberSaveable(key) { mutableStateOf(false) }
+    var stray by rememberSaveable(key) { mutableStateOf<String?>(null) }
     val haptics = rememberHaptics(settings.haptics)
     val words = question.choices
     val good = result != null && result != DrillResult.Wrong
@@ -457,7 +498,7 @@ private fun Question(
     fun pick(word: String) = answer(word, if (question.accepts(word)) DrillResult.Correct else DrillResult.Wrong)
     fun check(typed: String) {
         val worth = question.check(typed, settings.strictAccents)
-        stray = worth == null
+        stray = typed.takeIf { worth == null }
         if (worth != null) answer(if (worth == DrillResult.Wrong) typed.trim() else question.meant(typed), worth)
     }
 
@@ -486,8 +527,8 @@ private fun Question(
                 ) {
                     FrenchText(filledSentence(question, shown), ExampleStyle.copy(fontFamily = LocalCardFont.current), answered = true)
                     Text(why, style = MaterialTheme.typography.bodyMedium)
-                    // Beside why the right word fits, what the other one is for.
-                    val other = picked?.takeIf { !good }?.let { word -> question.choice(word) }?.let(about)
+                    // Beside why the right word fits, why the other one doesn't.
+                    val other = picked?.takeIf { !good }?.let(about)
                     if (other != null) Text(said(other), style = MaterialTheme.typography.bodyMedium)
                     val others = (listOf(question.answer) + question.also) - shown
                     if (others.isNotEmpty()) {
@@ -520,15 +561,8 @@ private fun Question(
         },
     ) {
         if (typing) {
-            if (stray && result == null) {
-                Text(
-                    stringResource(Res.string.words_among, words.map { wordLabel(it) }.joinToString(", ")),
-                    style = MaterialTheme.typography.bodyMedium,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
-                )
-            }
-            TypedAnswer(key, stringResource(Res.string.mistakes_type_here), open = result == null, onShow = { answer(null, DrillResult.Wrong) }, letters = letters, onCheck = ::check)
+            val reply: (@Composable () -> Unit)? = stray?.takeIf { result == null }?.let { other -> { NotCounted(other, aboutTyped(other)?.let { said(it) }, words) } }
+            TypedAnswer(key, stringResource(Res.string.mistakes_type_here), open = result == null, onShow = { answer(null, DrillResult.Wrong) }, letters = letters, reply = reply, onCheck = { check(it) })
         } else {
             WordChoices(question, picked) { pick(it) }
         }
@@ -536,6 +570,30 @@ private fun Question(
             TextButton(onClick = { onTyping(!typing) }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                 Text(stringResource(if (typing) Res.string.words_choose_instead else Res.string.conj_type_instead), textAlign = TextAlign.Center)
             }
+        }
+    }
+}
+
+/** The reply to [typed], a word that isn't one of the [words] to choose from: that it doesn't count, [why] it doesn't fit if it is a usual one, and what there is to choose from. */
+@Composable
+private fun NotCounted(typed: String, why: String?, words: List<String>) {
+    val view = remember { BringIntoViewRequester() }
+    LaunchedEffect(typed) {
+        // The page is as long as the reply makes it from the next frame on.
+        withFrameNanos {}
+        view.bringIntoView()
+    }
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        shape = MaterialTheme.shapes.medium,
+        border = panelOutline(),
+        modifier = Modifier.fillMaxWidth().bringIntoViewRequester(view).semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
+    ) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(stringResource(Res.string.words_not_counted, fr(typed.trim())), style = MaterialTheme.typography.titleSmall)
+            if (why != null) Text(why, style = MaterialTheme.typography.bodyMedium)
+            // « Ce dont » stays on one line.
+            Text(stringResource(Res.string.words_among, words.map { wordLabel(it).replace(' ', '\u00A0') }.joinToString(", ")), style = MaterialTheme.typography.bodyMedium)
         }
     }
 }
@@ -661,22 +719,3 @@ internal fun reason(place: Place, going: Boolean): String {
     return stringResource(text, name)
 }
 
-@Composable
-private fun Finished(score: Int, total: Int, missed: List<MissedSentence>, onListen: (String) -> Unit, onMissed: () -> Unit, onAgain: () -> Unit, onDone: () -> Unit) {
-    EndPage(
-        foot = { EndChoices(onMissed.takeIf { missed.isNotEmpty() }, onAgain, onDone) },
-    ) {
-        EndScore(score, total, stringResource(if (missed.isEmpty()) Res.string.phrase_results_all_right else Res.string.round_first_try))
-        MissedSentences(missed, onListen)
-    }
-}
-
-/** The round in the corner panel of a wide page: the running score, or the question's place among the round's. */
-@Composable
-private fun RoundStatus(endless: Boolean, correct: Int, answered: Int, round: Round) {
-    if (endless) {
-        RoundOverview(roundScore(correct, answered), note = stringResource(Res.string.gender_mode_infinite))
-    } else {
-        RoundOverview(stringResource(Res.string.round_question_of, round.index + 1, round.length), progress = round.index.toFloat() / round.length)
-    }
-}

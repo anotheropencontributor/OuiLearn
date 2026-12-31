@@ -20,6 +20,7 @@ import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.reading.Culture
 import app.ouilearn.core.reading.KnownWords
 import app.ouilearn.core.reading.ReadingText
+import app.ouilearn.core.routine.ItemStatus
 import app.ouilearn.core.today.TodayTile
 import app.ouilearn.core.today.TodayTiles
 import app.ouilearn.data.ActivityTotals
@@ -197,6 +198,39 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
         }
     }
 
+    private val _notUpdated = MutableStateFlow<Int?>(null)
+
+    /** The months without an update to tell now, or null ([app.ouilearn.data.UpdateReminder]). */
+    val notUpdated: StateFlow<Int?> = _notUpdated.asStateFlow()
+
+    /** To call whenever Today comes to the front, in a copy that no store updates. */
+    fun lookForUpdateReminder() {
+        lookingAtVersion?.cancel()
+        _notUpdated.value = null
+        lookingAtVersion = viewModelScope.launch {
+            // First, since it starts the count, also while the reminder is off.
+            val months = data.updateReminder.due() ?: return@launch
+            val s = settings.first()
+            if (!s.updateReminder) return@launch
+            data.deckReady.first { it }
+            // Read anew, since [study] and [steps] still hold what they had before a session.
+            val today = data.stats.today().first()
+            // Whoever opens the app has come to study, so the day's cards go before it.
+            val waits = today.reviewedToday == 0 && (today.dueReady > 0 || today.newAvailable > 0)
+            if (waits && !data.updateReminder.isLate()) return@launch
+            // And so does anything else Today asks. This can wait for another visit.
+            val asks = today.fewerNew != null || data.deck.paused.offer() != null || data.study.offer(s) != null || data.offersFirstWeeks().first()
+            if (!asks) _notUpdated.value = months
+        }
+    }
+
+    private var lookingAtVersion: Job? = null
+
+    fun saidNotUpdated() {
+        _notUpdated.value = null
+        data.updateReminder.said()
+    }
+
     /** The study day's number, and the next one's as soon as it starts. */
     private val day: Flow<Long> = settings.map { it.dayStartHour }.distinctUntilChanged().flatMapLatest { hour ->
         flow {
@@ -271,7 +305,7 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
             level = settings.startLevel,
             untriaged = untriaged,
             topics = topics.filter { it.id in settings.topics },
-            phraseLevels = PhraseKind.entries.associateWith { phrases.getValue(it).levelsFor(settings.startLevel, available.getValue(it)) },
+            phraseLevels = PhraseKind.entries.associateWith { phrases.getValue(it).levelsFor(settings.startLevel, available.getValue(it), settings.mixesAt != null) },
             tenses = TileTenses.of(settings.startLevel, conjugation, data.content.lessons().lessons, finished, data.activityProgress.totals.value.conjugationRight),
             note = notes.firstOrNull(),
         )
@@ -281,6 +315,9 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
         if (wanted == null) ui
         else wanted.let { (level, region, read) -> ui.copy(culture = Culture.next(data.content.reading().texts, level, read, region)) }
     }.shared()
+
+    /** What the routine asks for today once the new week that waits is used. */
+    val leftWithNewWeek: StateFlow<List<ItemStatus>?> = data.leftWithNewWeek().shared()
 
     /** For the routine's week, which a page wide enough for three cards shows. */
     val daysStudied: StateFlow<DaysStudied?> = data.stats.daysStudied().shared()
@@ -329,7 +366,7 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
                 TodayTile.LinkingWords -> trainers.phraseItems(PhraseKind.LinkingWords, now.region)
                 TodayTile.SituationDrill -> trainers.situationEntries()
                 TodayTile.ShortText -> data.deck.finder.wordMarker()
-                TodayTile.Mistakes, TodayTile.EasierWords, TodayTile.Topics, TodayTile.Notes, TodayTile.Listening, TodayTile.Culture, TodayTile.SmallWords -> Unit
+                TodayTile.Mistakes, TodayTile.EasierWords, TodayTile.Topics, TodayTile.Notes, TodayTile.Listening, TodayTile.Culture, TodayTile.SmallWords, TodayTile.WhichTense -> Unit
             }
         }
     }

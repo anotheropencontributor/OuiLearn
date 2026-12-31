@@ -133,6 +133,26 @@ class ResizedWindowTest {
         onNode(hasText("Level") and hasClickAction()).assertExists()
     }
 
+    /** The choices stand above the list on a high page and in it on a low one, and the menu of one stays open through both. */
+    @Test
+    fun theOrdersOfTheWordsStayOpenWhenAPhoneIsTurned() = window { _, resize ->
+        val order = hasContentDescription("Sort order", substring = true)
+        resize(412, 915)
+        click("Browse")
+        click("All words")
+        waitUntil("the order", 30_000) { onAllNodes(order).fetchSemanticsNodes().isNotEmpty() }
+        onNode(order).performClick()
+        waitFor("Most common")
+        for ((width, height) in listOf(780 to 345, 412 to 915)) {
+            resize(width, height)
+            waitFor("Most common")
+        }
+        onNode(hasText("Most common") and hasClickAction()).performClick()
+        waitUntil("the order picked", 30_000) { onAllNodes(hasContentDescription("Sort order: Most common")).fetchSemanticsNodes().isNotEmpty() }
+        resize(780, 345)
+        onNode(hasText("A–Z") and hasClickAction()).assertDoesNotExist()
+    }
+
     /** With no room for a note beside the page any more, the one being written goes on as a page of its own. */
     @Test
     fun aNoteBeingWrittenGoesOnWhenTheWindowNarrows() = window { app, resize ->

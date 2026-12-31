@@ -42,7 +42,7 @@ fun BarTitle(text: String) {
         maxLines = 2,
         overflow = TextOverflow.Ellipsis,
         // Two lines of large text are taller than the bar, which then grows to them: this keeps them off its edges.
-        modifier = Modifier.padding(vertical = 4.dp).semantics { heading() },
+        modifier = Modifier.padding(vertical = if (largeText()) 10.dp else 4.dp).semantics { heading() },
         autoSize = OneLineFirst(min = 17.sp, max = if (max.isSpecified) max else 22.sp),
     )
 }

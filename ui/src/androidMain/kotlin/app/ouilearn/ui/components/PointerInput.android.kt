@@ -56,7 +56,7 @@ import org.jetbrains.compose.resources.stringResource
 // cue in place of a scrollbar. Text can't be selected. A mouse or a keyboard brings the menus.
 
 @Composable
-actual fun RightClickMenu(actions: () -> List<MenuAction>, ofPage: Boolean, content: @Composable () -> Unit) {
+actual fun RightClickMenu(actions: () -> List<MenuAction>, ofPage: Boolean, byHolding: Boolean, content: @Composable () -> Unit) {
     val latest by rememberUpdatedState(actions)
     var shown by remember { mutableStateOf(emptyList<MenuAction>()) }
     var open by remember { mutableStateOf(false) }

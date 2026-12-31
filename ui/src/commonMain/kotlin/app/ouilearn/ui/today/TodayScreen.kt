@@ -73,7 +73,7 @@ import app.ouilearn.core.today.TodayTiles
 import app.ouilearn.data.Offer
 import app.ouilearn.data.Settings
 import app.ouilearn.data.StudyMode
-import app.ouilearn.data.hasRoomToUse
+import app.ouilearn.data.goesBeside
 import app.ouilearn.ui.EditRoute
 import app.ouilearn.ui.EntryRoute
 import app.ouilearn.ui.FirstWeeksRoute
@@ -81,6 +81,7 @@ import app.ouilearn.ui.LevelFinishedRoute
 import app.ouilearn.ui.PickWordsRoute
 import app.ouilearn.ui.RoutineAddRoute
 import app.ouilearn.ui.RoutineRoute
+import app.ouilearn.ui.RoutinesRoute
 import app.ouilearn.ui.StudyRoute
 import app.ouilearn.ui.browse.SlippingWord
 import app.ouilearn.ui.components.BarButton
@@ -106,6 +107,7 @@ import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.easesHeight
 import app.ouilearn.ui.components.entrance
 import app.ouilearn.ui.components.followsTabs
+import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.isPlainPress
 import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.components.pressShapes
@@ -114,6 +116,7 @@ import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.phrasebook.LearnSection
 import app.ouilearn.ui.platform.BackHandler
+import app.ouilearn.ui.platform.installedFrom
 import app.ouilearn.ui.platform.pointsWithMouse
 import app.ouilearn.ui.platform.screenReaderOn
 import app.ouilearn.ui.res.Res
@@ -121,6 +124,9 @@ import app.ouilearn.ui.res.action_add_card
 import app.ouilearn.ui.res.action_done
 import app.ouilearn.ui.res.action_undo
 import app.ouilearn.ui.res.nav_today
+import app.ouilearn.ui.res.routine_kept_for_later
+import app.ouilearn.ui.res.routines_unnamed
+import app.ouilearn.ui.res.routines_week_off
 import app.ouilearn.ui.res.today_continue
 import app.ouilearn.ui.res.today_edit
 import app.ouilearn.ui.res.today_expressions
@@ -131,15 +137,15 @@ import app.ouilearn.ui.res.today_spread_stopped
 import app.ouilearn.ui.res.today_taken_off
 import app.ouilearn.ui.res.today_your_words
 import app.ouilearn.ui.routine.FirstWeeksQuestion
-import app.ouilearn.ui.routine.hold
+import app.ouilearn.ui.routine.haveRoom
 import app.ouilearn.ui.routine.routineViewModel
+import app.ouilearn.ui.routine.startText
 import app.ouilearn.ui.sayDiscarded
 import app.ouilearn.ui.settings.SettingsFolder
 import app.ouilearn.ui.stats.RoutineWeek
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
@@ -159,8 +165,8 @@ private enum class TodayLayout {
     Wide,
 }
 
-/** What Today asks on a visit: about a finished level on a page of its own, an offer under Next for you, or one of the two questions over the page. */
-private enum class Asked { Level, Offer, Plan, FewerNew }
+/** What Today asks on a visit: about a finished level on a page of its own, an offer under Next for you, or one of the two questions over the page. The reminder to look for an update comes last. */
+private enum class Asked { Level, Offer, Plan, FewerNew, Update }
 
 /**
  * The first page: today's cards, one thing to do next, and practice. It lays out four panels that
@@ -186,10 +192,10 @@ internal fun TodayScreen(
     val slipping by vm.slipping.collectAsStateWithLifecycle()
     val words by vm.words.collectAsStateWithLifecycle()
     val routine by container.routine.today.collectAsStateWithLifecycle()
+    val leftWithNewWeek by vm.leftWithNewWeek.collectAsStateWithLifecycle()
     val routines = routineViewModel()
-    val inWeeks = routine?.routine?.course != null
     val notes = LocalOpenNotes.current
-    val courses by remember(inWeeks) { if (inWeeks) container.courses.observe() else flowOf(emptyList()) }.collectAsStateWithLifecycle(emptyList())
+    val courses by remember { container.courses.observe() }.collectAsStateWithLifecycle(emptyList())
     // Also when the page about a finished level is answered in a window over this one, which stays composed then.
     val level by container.settingsState.collectAsStateWithLifecycle()
     LaunchedEffect(level?.startLevel, level?.declinedOffers) { vm.refresh() }
@@ -272,7 +278,7 @@ internal fun TodayScreen(
                 val cardsHigh = if (three) (window / 3).coerceIn(LOWEST_CARDS, HIGHEST_CARDS) else 0.dp
 
                 val resumes = layout == TodayLayout.Wide || layout == TodayLayout.Tall
-                val chosen = steps?.let { todaySteps(it, wide = resumes, back = studying.today.back, plan = dayPlan(routine, routineNow)) }
+                val chosen = steps?.let { todaySteps(it, wide = resumes, back = studying.today.back, plan = dayPlan(routine, routineNow, leftWithNewWeek)) }
                 // Beside the routine, the card with the large button has the new week instead of a step of the old one.
                 val started = routine?.let { startedWeek(it, courses) }
                 val offered = if (three) chosen?.offering(started, chose = steps?.chosen != null) else chosen
@@ -324,9 +330,10 @@ internal fun TodayScreen(
                     )
                 }
                 val useWeek = { new: StartedWeek ->
-                    // Without room to keep the routine in use, its page says so.
-                    val room = studying.settings.hasRoomToUse(new.week.toUse(new.kept.course.name, new.kept.id), courses.hold(studying.settings.routine))
-                    if (room) routines.useWeek(new.kept, new.week, notes) else onOpen(RoutineRoute)
+                    val s = studying.settings
+                    val plan = new.week.toUse(new.kept.course.name, new.kept.id)
+                    // Without room for it, or to keep the one in use, My routines says so.
+                    if (courses.haveRoom(s, plan, beside = s.goesBeside(plan))) routines.useWeek(new.kept, new.week, notes) else onOpen(RoutinesRoute)
                 }
                 val nextPanel: @Composable (TodaySteps?, Modifier) -> Unit = { picked, modifier ->
                     val ui = steps
@@ -358,15 +365,28 @@ internal fun TodayScreen(
                 val routineCard: @Composable (Modifier) -> Unit = { modifier ->
                     routine?.let { today ->
                         if (routineNow != null) {
+                            val several = today.inUse.size > 1
+                            // One offer at a time. The next comes once this one is answered.
+                            val waiting = waitingStart(today, courses, studying.settings).takeIf { started == null }
+                            val begins = notBegun(today, courses)
+                            val resting = today.inUse.firstOrNull { it.isOff(today.today) }?.routine?.takeIf { several && routineNow != RoutineState.WeekOff }
+                            val aside = when {
+                                begins != null -> startText(begins, today.today).let { if (several) fr(begins.name ?: stringResource(Res.string.routines_unnamed)) + " · " + it else it }
+                                resting != null -> stringResource(Res.string.routines_week_off, fr(resting.name ?: stringResource(Res.string.routines_unnamed)))
+                                else -> null
+                            }
                             Eased(modifier.entrance(rememberEntrance(1)), eases = !beside) { panel ->
                                 RoutinePanel(
                                     today.routine, routineNow, listed = stepsListed,
                                     width = if (three) third else if (columnsBelow || beside && stepsFirst) half else room,
-                                    RoutineActions(open = { onOpen(RoutineRoute) }, openStep = { step -> (if (three) chosen?.fitting?.get(step.kind)?.route else null)?.let(onOpen) ?: onRoutineStep(step) }, add = { onOpen(RoutineAddRoute()) }, useWeek = useWeek),
+                                    RoutineActions(open = { onOpen(RoutineRoute()) }, openStep = { step -> (if (three) chosen?.fitting?.get(step.kind)?.route else null)?.let(onOpen) ?: onRoutineStep(step) }, add = { onOpen(RoutineAddRoute()) }, useWeek = useWeek, notNow = { routines.notNow(it.kept.id, notes) }, putAway = { routines.pause(it, notes, Res.string.routine_kept_for_later) }),
                                     panel,
+                                    several = several,
                                     started = started.takeIf { offered?.next !is Step.NewWeek },
                                     inUse = weekInUse(today.routine, courses),
-                                    over = lastWeekIsOver(today, courses),
+                                    ended = endedRoutine(today, courses).takeIf { !several || started == null && waiting == null },
+                                    aside = aside,
+                                    waiting = waiting,
                                     inset = inset,
                                     week = if (!three) null else {
                                         { key -> days?.let { RoutineWeek(today, it, Modifier.padding(horizontal = inset), key) } }
@@ -654,16 +674,22 @@ internal fun TodayScreen(
     }
 }
 
-/** Opens the page about a finished level, or asks one of the two questions Today has, when it is time for one and nothing is offered under Next for you. */
+/** Opens the page about a finished level, or asks one of the two questions Today has, when it is time for one and nothing is offered under Next for you. With nothing to ask, it can say how long ago the app was updated. */
 @Composable
 private fun TodayQuestion(vm: TodayViewModel, settings: Settings?, offer: Offer?, onOpen: (Any) -> Unit) {
-    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { vm.lookForFinished() }
+    val from = installedFrom()
+    val updatedByHand = from?.updatedByHand == true
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        vm.lookForFinished()
+        if (updatedByHand) vm.lookForUpdateReminder()
+    }
     val offersPlan by vm.offersPlan.collectAsStateWithLifecycle()
     // One question a visit: when the page has asked one, the others wait until the learner is back on it.
     // An offer or a finished level that comes late takes the place of a question, which would otherwise follow its answer.
     var asked by remember { mutableStateOf<Asked?>(null) }
     val fewerNew by vm.fewerNew.collectAsStateWithLifecycle()
     val finished by vm.finished.collectAsStateWithLifecycle()
+    val notUpdated by vm.notUpdated.collectAsStateWithLifecycle()
     val asks = when {
         // A question would otherwise flash up before the page that takes its place. An offer is there already, and may be answered by then.
         finished == null -> Asked.Offer.takeIf { offer != null }
@@ -671,6 +697,7 @@ private fun TodayQuestion(vm: TodayViewModel, settings: Settings?, offer: Offer?
         offer != null -> Asked.Offer
         offersPlan -> Asked.Plan
         fewerNew != null -> Asked.FewerNew
+        notUpdated != null -> Asked.Update
         else -> null
     }
     LaunchedEffect(asks) { if (asked == null || asks == Asked.Offer || asks == Asked.Level) asked = asks }
@@ -680,6 +707,7 @@ private fun TodayQuestion(vm: TodayViewModel, settings: Settings?, offer: Offer?
     LaunchedEffect(opens) { if (opens) onOpen(LevelFinishedRoute(vm.takeFinished().joinToString(",") { it.name })) }
     FirstWeeksQuestion(settings, offersPlan && offer == null && asked == Asked.Plan, onShow = { onOpen(FirstWeeksRoute) }, onAnswer = vm::answerPlan)
     FewerNewQuestion(settings, fewerNew.takeIf { offer == null && asked == Asked.FewerNew }, onAnswer = vm::answerFewerNew)
+    UpdateReminderDialog(settings, notUpdated.takeIf { asked == Asked.Update }, portable = from?.portable == true, onShown = vm::saidNotUpdated)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

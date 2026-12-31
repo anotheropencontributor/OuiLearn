@@ -35,9 +35,9 @@ from Tue | lesson | a2-weekend | Tell what you did
 :end
 ```
 
-- The first line and the last are always these.
+- The first line and the last are always these. A routine copied from the app can have one more under them, such as `+ weeks | 12`. The app writes it for itself, so leave it out. If the teacher says that the whole class keeps to the same dates, write `+ dates | class` on the line under `:end`. The app then tells students so before they change the dates. It needs version 2.3.0, and older ones skip it.
 - `course` gives the course a name, up to 40 characters. Keep the same name in every version, since the app goes by it when a week changes.
-- `week` starts a week: its number, the date it starts, and what it is about, up to 40 characters. The date is the Monday, as year-month-day. Leave the date out of every week if the class doesn't follow a calendar: `week 1 | Daily life`.
+- `week` starts a week: its number, the date it starts, and what it is about, up to 40 characters. The date is the Monday, as year-month-day. Leave the date out of every week if the class doesn't follow a calendar: `week 1 | Daily life`. Each student then begins week 1 on the day they choose it, and goes on to the next week at their own pace. A week runs from Monday to Sunday, whichever day the class meets, so its date can be a day or more before the first lesson. The date of the first week is the start of the routine. The teacher can move it in the app later, and every other week moves with it.
 - The lines under a week are its steps, one on each line, 12 at most. A week lasts until the next one starts.
 - A week with no steps is a week off. Write its line all the same, with its date if the other weeks have one: `week 7 | 2027-02-22 | Reading week`. The app goes by that date to count its days as rest days, so students who take the week off keep their streak.
 - Every line has its parts in this order, with `|` between them: when, what, which one, how much.
@@ -46,6 +46,7 @@ from Tue | lesson | a2-weekend | Tell what you did
 
 - `every day` for a step that comes back daily.
 - `Mon Wed Fri` for a step that comes back on those days.
+- `every day` asks for the step on a holiday too. When one day of a week is off, such as a Monday, name the other days on every line of that week that has it: `Tue Wed Thu Fri Sat Sun | flashcards`. A day without a step is a rest day, and students keep their streak.
 - `from Tue` for a lesson or a text. It is asked for from that day until it is done.
 
 ### What
@@ -62,24 +63,27 @@ from Tue | lesson | a2-weekend | Tell what you did
 - Constructions, such as *avoir beau*: `Tue | constructions | 10`. Right answers, 5 to 20.
 - Linking words: `Tue | linking words | 10`. Right answers, 5 to 20.
 - Small words, such as *y* and *en* or the order of pronouns: `Mon Wed | small words | y-en | 10`. The name in the middle is a group from the list below. Without it, `Mon Wed | small words | 10`, any group counts. Right answers, 5 to 30.
+- Choosing the right tense in a story, such as imparfait or passé composé: `Tue Thu | which tense | imparfait-passe-compose | 10`. The name in the middle is a group from the list below. Without it, `Tue Thu | which tense | 10`, any group counts. For the forms of a tense, use `conjugation`. Right answers, 5 to 30.
 - Any lesson: `Mon | lessons | 1`. Lessons, 1 or 2. Each student does the next one for their level.
 - Any text: `Sat | texts | 1`. Texts, 1 or 2. Each student gets one at their level.
 - New cards: `every day | new words`. Flashcards already include them, so this is only for a course that asks for new cards each day. The student's own setting says how many, so there is no number.
 - Common mistakes: `Wed | common mistakes | 1`. Rounds, 1 or 2.
-- Phrases for situations, which the app calls **What to say**: `Wed | situations | 3`. Phrases, 1 to 5.
+- What to say in a situation, which the app calls **What would you say?**: `Wed | situations | 3`. Situations, 1 to 5.
 
 The amounts above suit most classes. The app takes higher ones too, so go over them only if the teacher asks.
 
-Steps for small words and culture, texts that say “about culture”, and the topics `countries` and `places` need OuiLearn 2.3.0 or later. An earlier version can't read a line it doesn't know, so if you use one, tell the teacher after the block that students should update first.
+Steps for small words, for which tense, and for culture, texts that say “about culture”, and the topics `countries` and `places` need OuiLearn 2.3.0 or later. An earlier version can't read a line it doesn't know, so if you use one, tell the teacher after the block that students should update first.
 
 The title after a lesson or a text is there for people to read. The app goes by the name before it.
 
-A lesson or a text that was in an earlier week counts as done. To ask for it again, before an exam for example, add `again` at the end: `from Mon | lesson | a2-went | Say where you went | again`.
+A lesson or a text that the student has done in an earlier week isn't asked for a second time. To ask for it again, before an exam for example, add `again` at the end: `from Mon | lesson | a2-went | Say where you went | again`.
 
 ## What makes a good week
 
-- Keep it small: flashcards every day, one or two things that come back, and one or two lessons and texts in all, never more. If a week of the outline has more in it, choose what matters most and name the rest after the block. Students have homework as well.
+- Keep it small: flashcards every day if there is time for them, one or two things that come back, and one or two lessons and texts in all, never more. If a week of the outline has more in it, choose what matters most and name the rest after the block. Students have homework as well.
+- Go by the time the teacher gives, and count the flashcards in it: about 5 minutes a day at the pace called **Light** in the app, and about 15 at **Steady**. Ten right answers take a few minutes more, and so does a lesson or a text. When the time is for the whole week, or students can't practise every day, put the flashcards on two or three days instead of every day. After the block, tell the teacher which pace you counted on.
 - Put a lesson on the day of the class that teaches it, or the day after. Put a text a day or two later.
+- When the class is on a Saturday or Sunday, write its lesson in that week and once more in the next, `from Mon` and without `again`. A new week starts on Monday, and what wasn't finished then leaves the student's list. The second line brings it back for those who still have it to do, and nobody else sees it, so it doesn't count towards the two lessons and texts of that week.
 - Bring a tense back in the weeks after it is taught, with fewer days.
 - Give an exam week fewer steps, and nothing new. Leave a holiday without steps, but keep the line of its week.
 - Texts have their number of words beside them. At A1 and A2, stay under 200.
@@ -101,7 +105,7 @@ Look here first for a point of grammar in the outline. Each line has the point, 
 - A2 | passé composé | what happened: a finished action | also: past tense, perfect tense, participe passé, past participle, avoir + participe, j'ai fait | lesson a2-weekend | conjugation PasseCompose
 - A2 | passé composé avec être | je suis allé: the past of verbs of coming and going | also: past tense with être, être ou avoir, auxiliaire être, verbs of movement, verbes de mouvement, house of être, maison d'être, DR MRS VANDERTRAMP | lesson a2-went | conjugation PasseCompose
 - A2 | imparfait | how things were, or what used to happen | also: imperfect, imparfect, imparfet, past tense, was doing, indicatif imparfait | lesson b1-childhood | conjugation Imparfait
-- B1 | imparfait ou passé composé | the scene, or what happened next | also: passé composé ou imparfait, imparfait vs passé composé, passé composé vs imparfait, imperfect or perfect, past tenses, temps du passé, temps du récit, telling a story | lesson b1-story | conjugation Imparfait, PasseCompose
+- B1 | imparfait ou passé composé | a description or a habit, or a finished action | also: passé composé ou imparfait, imparfait vs passé composé, passé composé vs imparfait, imperfect or perfect, past tenses, temps du passé, temps du récit, telling a story | lesson b1-story | conjugation Imparfait, PasseCompose
 - A2 | futur simple | what will happen | also: future tense, simple future, will do, quand + futur | lesson b1-future | conjugation FuturSimple
 - B1 | plus-que-parfait | what had already happened | also: pluperfect, past perfect, had done, past before the past | lesson b1-plus-que-parfait | conjugation PlusQueParfait
 - B2 | présent de narration | telling a past story in the present | also: narrative present, historic present, historical present, présent historique, telling a story, présent narratif | lesson b2-anecdote | conjugation Present
@@ -207,7 +211,7 @@ Look here first for a point of grammar in the outline. Each line has the point, 
 
 - `Present` | présent | present
 - `PasseCompose` | passé composé | past, a finished action
-- `Imparfait` | imparfait | past, a scene or a habit
+- `Imparfait` | imparfait | past, a description or a habit
 - `FuturProche` | futur proche | near future
 - `FuturSimple` | futur simple | future
 - `PlusQueParfait` | plus-que-parfait | had done
@@ -244,11 +248,33 @@ Each has the level it starts at.
 - `lequel` | B1 | Lequel | Which one: lequel, avec laquelle, auquel, duquel
 - `ce-qui` | B1 | Ce qui or ce que | What, inside a sentence: dis-moi ce que tu veux
 
+## Groups of tenses to tell apart, for `which tense`
+
+Each has the level it starts at.
+
+- `passe-recent` | A1 | Passé récent, présent, futur proche | *je viens de manger* (I’ve just eaten)
+- `imparfait-passe-compose` | A2 | Imparfait or passé composé | *il dormait, elle est entrée* (he was asleep, she came in)
+- `depuis` | A2 | Depuis | *je vis ici depuis un an* (I’ve lived here for a year)
+- `etre-avoir` | A2 | Être or avoir | *elle a sorti le chien* (she took the dog out)
+- `plus-que-parfait` | B1 | Plus-que-parfait | *elle était déjà partie* (she’d already left)
+- `passe-simple` | B2 | Passé simple | *elle ouvrit la porte* (she opened the door)
+- `futur-proche-simple` | A2 | Futur proche or futur simple | *je vais partir, je partirai* (I’m going to leave, I’ll leave)
+- `quand-futur` | B1 | Quand and the future | *quand tu arriveras* (when you get here)
+- `futur-conditionnel` | B1 | Futur or conditionnel | *il a dit qu’il viendrait* (he said he’d come)
+- `futur-anterieur` | B2 | Futur antérieur | *quand j’aurai fini* (when I’ve finished)
+- `si` | B1 | Sentences with si | *si j’avais le temps* (if I had the time)
+- `conditionnel-passe` | B2 | Conditionnel passé | *j’aurais dû venir* (I should have come)
+- `subjonctif-indicatif` | B1 | Subjonctif or indicatif | *je veux qu’il vienne* (I want him to come)
+- `subjonctif-infinitif` | B1 | Subjonctif or infinitif | *avant de partir* (before leaving)
+- `subjonctif-sens` | B2 | When the meaning changes | *quelqu’un qui sache* (someone who’d know)
+- `subjonctif-passe` | B2 | Subjonctif passé | *content qu’il soit venu* (glad he came)
+
 ## Topics, for `topic`
 
 - `people` | Introducing yourself and others | Names, age, family, looks, and personality.
 - `countries` | Countries and nationalities | Countries, continents, nationalities, and « en », « au », or « aux ».
 - `places` | Places in France and Québec | Cities, regions, rivers, and landmarks, with « à », « en », « dans », or « sur ».
+- `everyday-quebec` | Everyday words in Québec | Work, shops, meals, the house, and the winter, in the words people use in Québec.
 - `daily` | Daily life and routine | The time of day, the week, getting up, chores, and habits.
 - `dates` | Dates, numbers, and measures | Months, years, counting, amounts, weights, and sizes.
 - `colours` | Colours and shapes | Colours, light and dark shades, shapes, and sizes.
@@ -299,7 +325,7 @@ Each has its title and what it teaches. A lesson can hold more than its line say
 - `a1-adjectives` | Adjectives: agreement and place | Make an adjective agree with its noun and put it in the right place.
 - `a1-days` | Days and plans | Name the days and arrange when to meet.
 - `a1-weather` | Talk about the weather | Say what the weather is like and react to it.
-- `a1-plurals` | One cake, two cakes: the plural | Talk about several things, and hear when there is more than one.
+- `a1-plurals` | The plural of nouns | Talk about several things, and hear when there is more than one.
 - `a1-au-du` | Au, du, aux | Join à and de with le and les: au cinéma, du bureau, aux États-Unis.
 - `a1-directions` | Find your way | Ask where a place is and follow simple directions.
 - `a1-home` | Describe your home | Say where you live and what's in your home.
@@ -347,7 +373,7 @@ Each has its title and what it teaches. A lesson can hold more than its line say
 
 ### B1 lessons
 
-- `b1-story` | Tell a story | Set the scene, then say what happened.
+- `b1-story` | Tell a story | Say what was going on and what happened.
 - `b1-errands` | The bank, the post office, and paperwork | Open an account, send a parcel, and get through an appointment with a form.
 - `b1-plus-que-parfait` | What had already happened | Say what happened before another moment in the past.
 - `b1-recommend` | Recommend a film, a book, or a series | Say what a film, a book, or a series is about and whether it's worth it, without giving away the end.
@@ -355,7 +381,7 @@ Each has its title and what it teaches. A lesson can hold more than its line say
 - `b1-opinion` | Give your opinion | Say what you think and ask others for their view.
 - `b1-agree` | Agree and disagree | Agree, disagree, and partly agree without sounding rude.
 - `b1-advice` | Give advice | Suggest what someone should do.
-- `b1-coup` | Expressions with « coup » | Use the everyday « coup de… » expressions that French speakers reach for all the time.
+- `b1-coup` | Expressions with « coup » | Use the most common « coup de… » expressions.
 - `b1-complain` | Make a complaint | Explain a problem firmly and politely and ask for a solution.
 - `b1-indefinites` | Some, several, each, none | Talk about a few, several, each one, or none at all.
 - `b1-feelings` | Express feelings | Say how you feel about something and why.
@@ -366,7 +392,7 @@ Each has its title and what it teaches. A lesson can hold more than its line say
 - `b2-casual` | Speak casually | Understand and use relaxed everyday spoken French.
 - `b1-quebec` | Chat with Quebecers | Understand and use common Québec everyday expressions.
 - `b1-pronoun-order` | Put two pronouns together | Use two pronouns together, as in je le lui donne and je t'en parle.
-- `b2-sound-native` | Sound like a native | Drop the textbook phrasing and use the set phrases people actually say.
+- `b2-sound-native` | Sound like a native | Use the set phrases people say in everyday conversation.
 - `b2-passive` | Use the passive | Use the passive, and the everyday ways French avoids it.
 - `b1-travel-trouble` | Sort out travel problems | Explain a delay, a cancellation, or lost luggage, and ask for a new ticket or a refund.
 - `b1-lequel-celui` | Which one? This one | Ask which one, and answer without repeating the noun.
@@ -388,9 +414,9 @@ Each has its title and what it teaches. A lesson can hold more than its line say
 - `b2-subjunctive-past` | The subjonctif passé | Use the subjonctif passé (past subjunctive) for something already done, after feelings, doubts, and bien que.
 - `b2-hedge` | Soften what you say | Hedge, soften, and avoid sounding blunt.
 - `b2-concession` | Concede a point | Admit one thing, then say what is true all the same.
-- `b2-mood-idioms` | Moods and feelings | Say how you feel with the right verb, and with the right strength.
-- `c1-emphasis` | Add emphasis | Highlight what matters with cleft sentences and dislocation.
-- `b2-anecdote` | Tell an anecdote | Tell a short, lively story that keeps people listening.
+- `b2-mood-idioms` | Moods and feelings | Say how you feel, with the right verb and the right idiom.
+- `c1-emphasis` | Add emphasis | Stress one part of a sentence, with « c'est… que » or by naming the topic first.
+- `b2-anecdote` | Tell an anecdote | Tell a short, lively story.
 - `b2-purpose` | Saying why: purpose | Say what you do something for, with pour, afin de, de peur de, de façon à, and en vue de.
 - `b2-love-quarrels` | Love, friends, and quarrels | Talk about falling in love, falling out, and making up, with the right preposition and pronoun.
 - `b2-agreement` | Past participle agreement with avoir | Make a participle agree when its direct object comes before avoir.
@@ -423,7 +449,7 @@ Each has its title and what it teaches. A lesson can hold more than its line say
 - `c1-adjective-place` | Adjectives that change meaning | Put an adjective before or after the noun, depending on what you mean.
 - `c1-participles` | Participle clauses | Write compact sentences with participles: ayant fini, une fois arrivée, le repas terminé.
 - `c1-presentation` | Give a presentation | Structure a talk and guide the audience through it.
-- `c1-number-idioms` | Numbers that don't count | Recognise the numbers French uses for a little, a lot, and never.
+- `c1-number-idioms` | Number idioms | Recognise the numbers French uses for a little, a lot, and never.
 - `c1-verb-prepositions` | One verb, two prepositions | Choose between à and de when the choice changes the verb's meaning.
 - `c1-feedback` | Give tactful criticism | Give critical feedback without offending.
 - `c1-collocations` | Words that go together | Pick the verb or the adverb a French reader expects.
@@ -432,23 +458,23 @@ Each has its title and what it teaches. A lesson can hold more than its line say
 - `c1-official-language` | Read official letters | Understand and answer letters from administrations, landlords, and companies.
 - `b2-weather-colour-idioms` | Weather, nature, and colour idioms | Use colours, water, and fire to talk about moods, plans, and risks.
 - `c1-english-words` | English words in French | Know which English words are used in France, which in Québec, and which aren't really English.
-- `c1-irony` | Irony and understatement | Recognise what people mean when they don't say it.
-- `c1-news-idioms` | Idioms in the news | Follow the battle images of French news, and hear when one takes sides.
+- `c1-irony` | Irony and understatement | Recognise irony and understatement from the tone and the situation.
+- `c1-news-idioms` | Idioms in the news | Understand the military idioms of French news, and notice when one takes sides.
 
 ### C2 lessons
 
 - `c2-nuance` | Argue with nuance | Concede, qualify, and conclude like a careful writer: force est de constater, il n'en demeure pas moins, quand bien même.
 - `c2-inversion` | Stylistic inversion | Put the subject after the verb where careful French expects it: after peut-être, sans doute, à peine, and aussi, after a quotation, and in relative clauses.
 - `c2-press` | Read the press | Decode headlines, the names that stand for institutions, and the ways the press avoids repeating itself.
-- `c2-hard-agreement` | Difficult agreements | Make the verb agree when grammar and meaning pull in different directions.
+- `c2-hard-agreement` | Difficult agreements | Make the verb agree when the grammar and the meaning don't match.
 - `c2-precise-words` | Choose the precise word | Tell apart words that look alike, and avoid saying the same thing twice.
 - `c2-literary-ne` | Ne on its own | Use ne without pas where careful French allows it, and recognise the ne that negates nothing.
 - `c2-figures` | Use figures of speech | Recognise and use euphemism, hyperbole, litotes, and oxymoron.
 - `c2-speech` | Give a speech | Open, pace, and end a speech for a wedding, a prize, or a farewell.
-- `c2-famous-lines` | Catch famous lines | Recognise the quotations French speakers drop into conversation and headlines, and the twists they give them.
-- `c2-no-article` | When French drops the article | Leave the article out, and hear what changes when it's there.
-- `c2-one-phrase-words` | Words that live in one phrase | Recognise old words that survive in set phrases, and use those phrases in the right register.
-- `c2-free-indirect` | Free indirect speech | Hear a character's thoughts inside the narration, and read the tenses historians and novelists play with.
+- `c2-famous-lines` | Recognise famous lines | Recognise the quotations French speakers drop into conversation and headlines, and the twists they give them.
+- `c2-no-article` | When French drops the article | Know when to leave the article out, and what changes when it's there.
+- `c2-one-phrase-words` | Words used in one phrase only | Recognise old words that survive in set phrases, and use those phrases in the right register.
+- `c2-free-indirect` | Free indirect speech | Recognise a character's thoughts inside the narration, and the special uses of tenses in history books and novels.
 - `c2-older-french` | Read older French | Read texts from the 16th to the 18th century: old spellings, old words, and old negations.
 - `c2-literary-subjunctive` | The literary subjonctif | Understand the subjonctif imparfait (imperfect subjunctive) and plus-que-parfait on their own: eût-il su, fût-ce, dût-il, qui l'eût cru.
 - `c2-legal` | Read a contract and the law | Understand the set phrases of contracts, terms and conditions, and legal texts.

@@ -1,5 +1,5 @@
 {
- "version": 27,
+ "version": 30,
  "lessons": [
   {
    "id": "a1-greetings",
@@ -8,7 +8,7 @@
    "title_fr": "Dire bonjour et au revoir",
    "goal": "Greet people and take your leave politely.",
    "goal_fr": "Saluer quelqu'un et prendre congé poliment.",
-   "tip": "In France you say « bonjour » to everyone when you walk into a shop, a waiting room, or a lift, and skipping it sounds rude. « Salut » is for friends. After about 6 p.m. « bonjour » becomes « bonsoir ». When you leave, « au revoir » always works, and « bonne journée » or « bonne soirée » adds warmth.",
+   "tip": "In France you say « bonjour » to everyone when you walk into a shop, a waiting room, or a lift, and skipping it sounds rude. « Salut » is for friends. After about 6 p.m. « bonjour » becomes « bonsoir ». When you leave, say « au revoir », often followed by « bonne journée » or « bonne soirée ».",
    "words": [
     "bonjour",
     "bonsoir",
@@ -72,7 +72,7 @@
     {
      "title": "Saying goodbye",
      "title_fr": "Prendre congé",
-     "text": "« À » + a time is the French 'see you…': à demain, à lundi, à tout à l'heure (see you later today), à bientôt (see you soon). « Bonne journée », « bonne soirée », and « bon week-end » are wishes for what comes next.",
+     "text": "« À » + a time is the French 'see you…': à demain, à lundi, à tout à l'heure (see you later today), à bientôt (see you soon). « Bonne journée », « bonne soirée », and « bon week-end » are wishes for the rest of the day, the evening, or the weekend.",
      "examples": [
       {
        "fr": "À tout à l'heure !",
@@ -818,7 +818,7 @@
      ]
     },
     {
-     "title": "Endings that come and go",
+     "title": "Final consonants that change",
      "title_fr": "Des consonnes finales qui changent",
      "text": "On their own, « six » and « dix » end with an s sound. It drops before a consonant and turns into a z before a vowel or a silent h. « Huit » loses its t before a consonant. The t of « vingt » is silent, except before a vowel or a silent h, and from 21 to 29.",
      "examples": [
@@ -1335,7 +1335,7 @@
      ]
     },
     {
-     "title": "Some, any, or nothing",
+     "title": "Du, de la, des",
      "title_fr": "Du, de la, des",
      "text": "Where English says some or any, or nothing at all, French needs « du, de la, de l' », or « des ». After a word of quantity, just « de »: « beaucoup de sucre », « un kilo de pommes ».",
      "examples": [
@@ -3216,7 +3216,7 @@
    "title_fr": "Les voyelles nasales et le u",
    "goal": "Tell « bon » from « bonne », « cinq » from « cent », and « tu » from « tout ».",
    "goal_fr": "Distinguer « bon » de « bonne », « cinq » de « cent » et « tu » de « tout ».",
-   "tip": "In « bon », the n isn't said as an n. It tells you to let the vowel out through your nose as well as your mouth, and to stop before your tongue goes up for an n. These are the nasal vowels. Three do most of the work: « on » as in « bon », « an » or « en » as in « blanc » and « cent », and « in » or « ain » as in « vin » and « pain ». Order « un bon vin blanc » and you have said them all.",
+   "tip": "In « bon », the n isn't said as an n. It tells you to let the vowel out through your nose as well as your mouth, and to stop before your tongue goes up for an n. These are the nasal vowels. There are three main ones: « on » as in « bon », « an » or « en » as in « blanc » and « cent », and « in » or « ain » as in « vin » and « pain ». « Un bon vin blanc » (a good white wine) has all three.",
    "words": [
     "lx-vin-noun",
     "lx-pain-noun",
@@ -4911,7 +4911,7 @@
   {
    "id": "a1-plurals",
    "level": "A1",
-   "title": "One cake, two cakes: the plural",
+   "title": "The plural of nouns",
    "title_fr": "Le pluriel des noms",
    "goal": "Talk about several things, and hear when there is more than one.",
    "goal_fr": "Parler de plusieurs choses et entendre s'il y en a plus d'une.",
@@ -4963,7 +4963,7 @@
     {
      "title": "What you hear",
      "title_fr": "Ce qu'on entend",
-     "text": "Since the -s is silent, the small word in front carries the plural: « un » becomes « des », « le » and « la » become « les », « mon » and « ma » become « mes ». Before a vowel or a silent h, you also hear a z: « les amis », « mes enfants ». The verb can help too, as with « est » and « sont ».",
+     "text": "Since the -s is silent, you hear the plural in the small word in front: « un » becomes « des », « le » and « la » become « les », « mon » and « ma » become « mes ». Before a vowel or a silent h, you also hear a z: « les amis », « mes enfants ». The verb can help too, as with « est » and « sont ».",
      "examples": [
       {
        "fr": "Le magasin est ouvert.",
@@ -5114,7 +5114,7 @@
       "La"
      ],
      "answer": "Les",
-     "why": "« Magasins » and « sont » are plural, so « les ». « Magasin » and « magasins » sound the same, so « les » does the work when you speak."
+     "why": "« Magasins » and « sont » are plural, so « les ». « Magasin » and « magasins » sound the same, so in speech « les » shows the plural."
     },
     {
      "type": "gap",
@@ -7449,6 +7449,10 @@
     "tenses": [
      "FuturProche",
      "PasseRecent"
+    ],
+    "which_tense": [
+     "passe-recent",
+     "futur-proche-simple"
     ]
    },
    "teaches": [
@@ -8147,6 +8151,10 @@
    "practice": {
     "tenses": [
      "PasseCompose"
+    ],
+    "which_tense": [
+     "passe-recent",
+     "imparfait-passe-compose"
     ]
    }
   },
@@ -8395,6 +8403,9 @@
    "practice": {
     "tenses": [
      "PasseCompose"
+    ],
+    "which_tense": [
+     "etre-avoir"
     ]
    }
   },
@@ -8891,8 +8902,8 @@
    ],
    "sections": [
     {
-     "title": "Always",
-     "title_fr": "Toujours",
+     "title": "Required liaisons",
+     "title_fr": "Liaisons obligatoires",
      "text": "Link an article, a number, or an adjective to the noun that follows it: « des œufs », « trois étages », « un petit appartement ». Link a pronoun to its verb: « nous avons », « on habite ». Link « dans », « en », « chez », « sans », and « très » to the next word. Set phrases link too, like « tout à l'heure » and « de temps en temps ».",
      "examples": [
       {
@@ -8938,9 +8949,9 @@
      ]
     },
     {
-     "title": "Never",
-     "title_fr": "Jamais",
-     "text": "There is no link after « et », or after a noun in the singular, apart from set phrases: « un étudiant anglais ». There is none before « onze » and « oui ». And some words in h act as if they started with a consonant: « les haricots », « les héros », « en haut ». They are the ones where « le » doesn't become « l' »: « le haricot ». A dictionary marks them, often with a star.",
+     "title": "No liaison",
+     "title_fr": "Liaisons interdites",
+     "text": "There is no liaison after « et », or after a noun in the singular, apart from set phrases: « un étudiant anglais ». There is none before « onze » and « oui ». The same goes for words that start with an « h aspiré », an h that acts like a consonant: « les haricots », « les héros », « en haut ». Before these words, « le » doesn't become « l' »: « le haricot ». A dictionary marks them, often with a star.",
      "examples": [
       {
        "fr": "J'adore les haricots verts.",
@@ -8965,9 +8976,9 @@
      ]
     },
     {
-     "title": "As you like",
-     "title_fr": "Au choix",
-     "text": "Other links are up to you: after « être », as in « elle est ici »; after « avoir » in the passé composé (past, a finished action), as in « ils ont acheté »; after « pas »; or between a plural noun and its adjective. You'll hear them in the news and in a speech, and few of them among friends, in France and in Québec alike. « C'est un » is the one you'll hear most. With the others, when in doubt, leave them out.",
+     "title": "Optional liaisons",
+     "title_fr": "Liaisons facultatives",
+     "text": "Other liaisons are optional: after « être », as in « elle est ici »; after « avoir » in the passé composé (past, a finished action), as in « ils ont acheté »; after « pas »; or between a plural noun and its adjective. You'll hear them in the news and in a speech, and few of them among friends, in France and in Québec alike. « C'est un » is the one you'll hear most. With the others, when in doubt, leave them out.",
      "examples": [
       {
        "fr": "Je suis allé à Québec.",
@@ -8986,9 +8997,9 @@
      ]
     },
     {
-     "title": "One sound, another meaning",
-     "title_fr": "Un son qui change tout",
-     "text": "Some pairs differ only by a link. « Ils ont » (they have) has a z, and « ils sont » (they are) an s. « Elle arrive » and « elles arrivent » are the same but for the z.",
+     "title": "When the liaison changes the meaning",
+     "title_fr": "Quand la liaison change le sens",
+     "text": "Some pairs differ only by a liaison. « Ils ont » (they have) has a z, and « ils sont » (they are) an s. « Elle arrive » and « elles arrivent » are the same but for the z.",
      "examples": [
       {
        "fr": "Elle arrive demain.",
@@ -9075,7 +9086,7 @@
      ],
      "answer": "les hôpitaux",
      "en": "the hospitals",
-     "why": "The h of « hôpital » doesn't count, so you hear a z. « Haricot » and « héros » act as if they started with a consonant, and nothing links to them."
+     "why": "The h of « hôpital » doesn't count, so you hear a z. The h of « haricot » and « héros » acts like a consonant (« h aspiré »), so there's no liaison before them."
     },
     {
      "type": "gap",
@@ -10967,7 +10978,7 @@
     {
      "title": "Announcements",
      "title_fr": "Les annonces",
-     "text": "Station announcements follow a pattern you can learn to catch: the train number, the destination, the track, and any delay.",
+     "text": "Station announcements usually give the train number, the destination, the track, and any delay.",
      "examples": [
       {
        "fr": "Le train à destination de Bordeaux partira voie B.",
@@ -11381,6 +11392,9 @@
    "practice": {
     "small_words": [
      "dans-en/later/takes/since/over/planned"
+    ],
+    "which_tense": [
+     "depuis"
     ],
     "topics": [
      "dates"
@@ -12334,7 +12348,7 @@
    "title_fr": "Raconter son enfance",
    "goal": "Say how things used to be and what you often did.",
    "goal_fr": "Décrire comment c'était avant et ce qu'on faisait souvent.",
-   "tip": "The imparfait describes the background: habits, descriptions, and situations in the past. Take the « nous » form of the présent (present tense), drop -ons and add -ais, -ais, -ait, -ions, -iez, -aient: nous finissons → je finissais. Only « être » is irregular: j'étais. « Quand j'étais petit… » is the classic way to start.",
+   "tip": "The imparfait is for habits, descriptions, and situations in the past. Take the « nous » form of the présent (present tense), drop -ons and add -ais, -ais, -ait, -ions, -iez, -aient: nous finissons → je finissais. Only « être » is irregular: j'étais. « Quand j'étais petit… » is idiomatic for 'when I was little'.",
    "words": [
     "lx-enfance-noun",
     "lx-enfant-noun",
@@ -12382,7 +12396,7 @@
     {
      "title": "Then and now",
      "title_fr": "Avant et maintenant",
-     "text": "« Avant » (before), « autrefois » (in the old days), and « à l'époque » (back then) set the scene; « maintenant » or « aujourd'hui » bring it back to now.",
+     "text": "« Avant » (before), « autrefois » (in the old days), and « à l'époque » (back then) take you into the past; « maintenant » or « aujourd'hui » bring it back to now.",
      "examples": [
       {
        "fr": "Avant, je fumais. Maintenant, je fais du sport.",
@@ -12549,6 +12563,9 @@
    "practice": {
     "tenses": [
      "Imparfait"
+    ],
+    "which_tense": [
+     "imparfait-passe-compose"
     ]
    }
   },
@@ -12623,7 +12640,7 @@
     {
      "title": "Asking for local tips",
      "title_fr": "Demander des conseils",
-     "text": "Hotel staff are a good source of tips. « Vous connaissez un bon restaurant dans le coin ? » (in the area) is a natural question.",
+     "text": "At the desk, you can ask « Vous connaissez un bon restaurant dans le coin ? » (Do you know a good restaurant in the area?).",
      "examples": [
       {
        "fr": "Vous connaissez un bon restaurant dans le coin ?",
@@ -13760,6 +13777,10 @@
    "practice": {
     "tenses": [
      "FuturSimple"
+    ],
+    "which_tense": [
+     "futur-proche-simple",
+     "quand-futur"
     ]
    }
   },
@@ -13816,7 +13837,7 @@
     {
      "title": "Fixing the details",
      "title_fr": "Fixer les détails",
-     "text": "« On se retrouve… » (Let's meet…) is the natural way to set a time and place. « Ça marche » or « ça me va » agrees to a plan.",
+     "text": "Use « on se retrouve… » (let's meet…) to set a time and place. « Ça marche » or « ça me va » agrees to a plan.",
      "examples": [
       {
        "fr": "On se retrouve devant le cinéma ?",
@@ -13839,7 +13860,7 @@
     {
      "title": "Inviting formally",
      "title_fr": "Inviter dans un cadre formel",
-     "text": "With « vous », invitations sound like this: « Seriez-vous libre… ? », « Nous serions ravis de vous recevoir ».",
+     "text": "With « vous », you can say « Seriez-vous libre… ? » (Would you be free…?) or « Nous serions ravis de vous recevoir » (We would be delighted to have you).",
      "examples": [
       {
        "fr": "Seriez-vous libre jeudi soir ?",
@@ -15111,9 +15132,9 @@
    "level": "B1",
    "title": "Tell a story",
    "title_fr": "Raconter une histoire",
-   "goal": "Set the scene, then say what happened.",
-   "goal_fr": "Planter le décor, puis raconter les faits.",
-   "tip": "The imparfait sets the scene: how things were and what was going on. The passé composé says what happened next: « je dormais quand le téléphone a sonné » (I was sleeping when the phone rang). The English past doesn't always show the difference. In 'it was midnight' or 'I was twenty', 'was' describes the scene, so French says « il était minuit », « j'avais vingt ans ». « Pendant que » usually goes with the imparfait, « tout à coup » and « soudain » with the passé composé.",
+   "goal": "Say what was going on and what happened.",
+   "goal_fr": "Dire ce qui se passait et ce qui est arrivé.",
+   "tip": "The imparfait describes how things were and what was going on. The passé composé says what happened next: « je dormais quand le téléphone a sonné » (I was sleeping when the phone rang). The English past doesn't always show the difference. In 'it was midnight' or 'I was twenty', 'was' is part of a description, so French says « il était minuit », « j'avais vingt ans ». « Pendant que » usually goes with the imparfait, « tout à coup » and « soudain » with the passé composé.",
    "words": [
     "lx-soudain-adv",
     "lx-arriver-verb",
@@ -15156,7 +15177,7 @@
     {
      "title": "Linking a story",
      "title_fr": "Enchaîner un récit",
-     "text": "These words tell your listener where you are in the story: « au début » (at first), « ensuite » (then), « à ce moment-là » (at that point), « finalement » (in the end), and in casual speech « du coup » (so, as a result). « Finalement » isn't the relieved 'finally!' of someone who has waited for ages: that's « enfin ! ».",
+     "text": "These words link the parts of a story: « au début » (at first), « ensuite » (then), « à ce moment-là » (at that point), « finalement » (in the end), and in casual speech « du coup » (so, as a result). « Finalement » isn't the relieved 'finally!' of someone who has waited for ages: that's « enfin ! ».",
      "examples": [
       {
        "fr": "Au début, je ne comprenais rien.",
@@ -15261,7 +15282,7 @@
       "arrivons"
      ],
      "answer": "sommes arrivés",
-     "why": "The dark is the scene, and arriving is what happened, so it's the passé composé. « Arrivions » would mean we were just arriving.",
+     "why": "The dark is a description, and arriving is what happened, so it's the passé composé. « Arrivions » would mean we were just arriving.",
      "accept": [
       "sommes arrivées"
      ]
@@ -15311,7 +15332,7 @@
      ],
      "answer": "Je marchais et je suis tombé.",
      "en": "I was walking and I fell.",
-     "why": "Walking is the scene, so the imparfait. Falling is what happened, so the passé composé. « Je tombais » would mean it was still going on, or kept happening."
+     "why": "Walking was going on, so the imparfait. Falling is what happened, so the passé composé. « Je tombais » would mean it was still going on, or kept happening."
     },
     {
      "type": "build",
@@ -15320,7 +15341,7 @@
      "extra": [
       "sonnait"
      ],
-     "why": "Being asleep is the scene, so « je dormais ». The ringing is what happened: « a sonné », not « sonnait »."
+     "why": "Being asleep was going on, so « je dormais ». The ringing is what happened: « a sonné », not « sonnait »."
     },
     {
      "type": "build",
@@ -15348,7 +15369,7 @@
       "À vingt ans, j'ai rencontré ma femme.",
       "À 20 ans, j'ai rencontré ma femme."
      ],
-     "why": "Meeting is the event (« j'ai rencontré ») and your age is the scene (« j'avais »). « À vingt ans » says the same thing."
+     "why": "Meeting is the event (« j'ai rencontré ») and your age is a description (« j'avais »). « À vingt ans » says the same thing."
     }
    ],
    "situations": [
@@ -15369,6 +15390,9 @@
      "Imparfait",
      "PasseCompose"
     ],
+    "which_tense": [
+     "imparfait-passe-compose"
+    ],
     "linking": [
      "d-abord-ensuite",
      "pendant-ce-temps",
@@ -15384,7 +15408,7 @@
    "title_fr": "La banque, la poste et les démarches",
    "goal": "Open an account, send a parcel, and get through an appointment with a form.",
    "goal_fr": "Ouvrir un compte, envoyer un colis et faire une démarche avec un formulaire.",
-   "tip": "Paperwork is « les démarches » or, more casually, « la paperasse ». You « prendre rendez-vous » (make an appointment), « remplir un formulaire » (fill in a form), and bring « une pièce d'identité » (ID). In France, almost every office also asks for « un justificatif de domicile », a recent bill that proves your address, and banks give you « un RIB » with your account details.",
+   "tip": "Paperwork is « les démarches » or, more casually, « la paperasse ». You may have to « prendre rendez-vous » (make an appointment), « remplir un formulaire » (fill in a form), and show « une pièce d'identité » (ID). In France, almost every office also asks for « un justificatif de domicile », a recent bill that proves your address, and banks give you « un RIB » with your account details.",
    "words": [
     "lx-banque-noun",
     "lx-compte-noun",
@@ -15497,7 +15521,7 @@
       "commencer"
      ],
      "answer": "ouvrir",
-     "why": "You « ouvrir » an account, as in English. « Faire un compte » isn't said for a bank account, and « commencer » is to begin."
+     "why": "'To open an account' is « ouvrir un compte », as in English. « Faire un compte » isn't said for a bank account, and « commencer » is to begin."
     },
     {
      "type": "gap",
@@ -15509,7 +15533,7 @@
       "finir"
      ],
      "answer": "remplir",
-     "why": "You « remplir » a form. « Compléter un formulaire » also works, but without « de ».",
+     "why": "'To fill in a form' is « remplir un formulaire ». « Compléter un formulaire » also works, but without « de ».",
      "accept": [
       "compléter"
      ]
@@ -15559,7 +15583,7 @@
      "extra": [
       "faire"
      ],
-     "why": "You « prendre » an appointment. « Faire rendez-vous » isn't said."
+     "why": "'To make an appointment' is « prendre rendez-vous ». « Faire rendez-vous » isn't said."
     },
     {
      "type": "translate",
@@ -15572,7 +15596,7 @@
       "Il faut que je sorte de l'argent.",
       "Je dois retirer un peu d'argent."
      ],
-     "why": "You « retirer » money, and 'some money' is « de l'argent »."
+     "why": "'To withdraw money' is « retirer de l'argent », and « de l'argent » is 'some money'."
     }
    ],
    "situations": [
@@ -15596,7 +15620,7 @@
    "title_fr": "Ce qui s'était déjà passé : le plus-que-parfait",
    "goal": "Say what happened before another moment in the past.",
    "goal_fr": "Employer le plus-que-parfait pour remonter encore plus loin dans le passé.",
-   "tip": "The plus-que-parfait is had done: « j'avais fini », « elle était partie ». It's made like the passé composé (past, a finished action), with avoir or être in the imparfait (past, a scene or a habit): « j'avais mangé », « nous étions arrivés ». Use it for something that happened before another past event: « quand je suis arrivé, le film avait commencé ». « Déjà » (already) often goes with it.",
+   "tip": "The plus-que-parfait is had done: « j'avais fini », « elle était partie ». It's made like the passé composé (past, a finished action), with avoir or être in the imparfait (past, a description or a habit): « j'avais mangé », « nous étions arrivés ». Use it for something that happened before another past event: « quand je suis arrivé, le film avait commencé ». « Déjà » (already) often goes with it.",
    "words": [
     "lx-deja-adv",
     "lx-oublier-verb",
@@ -15790,6 +15814,9 @@
    "practice": {
     "tenses": [
      "PlusQueParfait"
+    ],
+    "which_tense": [
+     "plus-que-parfait"
     ]
    }
   },
@@ -16030,7 +16057,7 @@
    "title_fr": "Premiers pas avec le subjonctif",
    "goal": "Use the subjonctif (subjunctive) after il faut que, je veux que, pour que, and avant que.",
    "goal_fr": "Employer le subjonctif après il faut que, je veux que, pour que et avant que.",
-   "tip": "The subjonctif follows « que » when the first part of the sentence expresses a need, a wish, or a purpose: « il faut que tu viennes ». English often has an infinitive here ('I want you to come'), but French needs « que » and a verb: « je veux que tu viennes ». When both parts have the same subject, use the infinitive: « je veux partir », never « je veux que je parte ». To make the subjonctif, take the « ils » form of the présent (present tense), drop -ent and add -e, -es, -e, or -ent: ils partent, que je parte. With « nous » and « vous » it looks like the imparfait (past, a scene or a habit): que nous partions. A few common verbs are irregular: être (que je sois), avoir (que j'aie), aller (que j'aille), faire (que je fasse), pouvoir (que je puisse), savoir (que je sache), vouloir (que je veuille).",
+   "tip": "The subjonctif follows « que » when the first part of the sentence expresses a need, a wish, or a purpose: « il faut que tu viennes ». English often has an infinitive here ('I want you to come'), but French needs « que » and a verb: « je veux que tu viennes ». When both parts have the same subject, use the infinitive: « je veux partir », never « je veux que je parte ». To make the subjonctif, take the « ils » form of the présent (present tense), drop -ent and add -e, -es, -e, or -ent: ils partent, que je parte. With « nous » and « vous » it looks like the imparfait (past, a description or a habit): que nous partions. A few common verbs are irregular: être (que je sois), avoir (que j'aie), aller (que j'aille), faire (que je fasse), pouvoir (que je puisse), savoir (que je sache), vouloir (que je veuille).",
    "words": [
     "il-faut-que",
     "lx-vouloir-verb",
@@ -16272,6 +16299,10 @@
     "tenses": [
      "Subjonctif"
     ],
+    "which_tense": [
+     "subjonctif-indicatif",
+     "subjonctif-infinitif"
+    ],
     "constructions": [
      "il-faut-que",
      "vouloir-que",
@@ -16359,7 +16390,7 @@
     {
      "title": "Asking around",
      "title_fr": "Demander l'avis des autres",
-     "text": "« Tu es d'accord ? » asks for a yes or a no. « Quel est ton avis ? » leaves room for more. « Tu le trouves comment ? » asks what someone thinks of a person or a thing, like 'how do you find it?'",
+     "text": "« Tu es d'accord ? » asks for a yes or a no. « Quel est ton avis ? » is an open question. « Tu le trouves comment ? » asks what someone thinks of a person or a thing, like 'how do you find it?'",
      "examples": [
       {
        "fr": "Tu es d'accord ?",
@@ -16511,6 +16542,9 @@
     "b1-subjunctive"
    ],
    "practice": {
+    "which_tense": [
+     "subjonctif-indicatif"
+    ],
     "expressions": [
      "a-mon-avis",
      "je-suis-d-accord",
@@ -16698,7 +16732,7 @@
      "extra": [
       "main"
      ],
-     "why": "'On the other hand' is « d'un autre côté », from another side. No hand is involved: « main » doesn't belong here."
+     "why": "'On the other hand' is « d'un autre côté », literally 'from another side'. « Main » isn't used here."
     },
     {
      "type": "translate",
@@ -16754,7 +16788,7 @@
    "title_fr": "Donner des conseils",
    "goal": "Suggest what someone should do.",
    "goal_fr": "Suggérer à quelqu'un ce qu'il pourrait faire.",
-   "tip": "« Tu dois » means you must. To give advice, soften it with the conditionnel (would do): « tu devrais » (you should), « vous pourriez » (you could), « à ta place, je… » (if I were you, I'd…). Its endings are those of the imparfait (past, a scene or a habit) added to the future stem: je devrais, tu pourrais, il faudrait. « Il faudrait que » is followed by the subjonctif (subjunctive).",
+   "tip": "« Tu dois » means you must. To give advice, soften it with the conditionnel (would do): « tu devrais » (you should), « vous pourriez » (you could), « à ta place, je… » (if I were you, I'd…). Its endings are those of the imparfait (past, a description or a habit) added to the future stem: je devrais, tu pourrais, il faudrait. « Il faudrait que » is followed by the subjonctif (subjunctive).",
    "words": [
     "lx-conseil-noun",
     "lx-devoir-verb",
@@ -16816,7 +16850,7 @@
     {
      "title": "Asking for advice",
      "title_fr": "Demander conseil",
-     "text": "« Qu'est-ce que tu ferais à ma place ? » is the natural question.",
+     "text": "A common way to ask is « Qu'est-ce que tu ferais à ma place ? » (What would you do in my place?).",
      "examples": [
       {
        "fr": "Qu'est-ce que tu ferais à ma place ?",
@@ -16965,8 +16999,8 @@
    "level": "B1",
    "title": "Expressions with « coup »",
    "title_fr": "Les expressions avec « coup »",
-   "goal": "Use the everyday « coup de… » expressions that French speakers reach for all the time.",
-   "goal_fr": "Employer les expressions en « coup de… » que les francophones utilisent tout le temps.",
+   "goal": "Use the most common « coup de… » expressions.",
+   "goal_fr": "Employer les expressions en « coup de… » les plus courantes.",
    "tip": "« Un coup » is a blow, or a stroke: « un coup de chance » is a stroke of luck, « un coup de génie » a stroke of genius. English has a few of these, but French uses them far more, often for one quick go at something: « passer un coup de fil » (to make a quick call), « jeter un coup d'œil » (to take a quick look), « donner un coup de main » (to lend a hand). Learn these with their verbs.",
    "words": [
     "coup-de-main",
@@ -17266,7 +17300,7 @@
    "title_fr": "Faire une réclamation",
    "goal": "Explain a problem firmly and politely and ask for a solution.",
    "goal_fr": "Expliquer un problème poliment mais fermement, et demander une solution.",
-   "tip": "A good complaint has three parts: what's wrong, what you expected, and what you'd like now. The conditionnel (would do) keeps it polite: « je voudrais », « pourriez-vous ». « Rembourser » (to refund), « échanger » (to exchange), and « un avoir » (a credit note) are the words you'll need. The receipt is « le ticket de caisse », in Québec usually « le reçu ».",
+   "tip": "Say what's wrong, what you expected, and what you'd like now. The conditionnel (would do) keeps it polite: « je voudrais », « pourriez-vous ». Useful words are « rembourser » (to refund), « échanger » (to exchange), and « un avoir » (a credit note). The receipt is « le ticket de caisse », in Québec usually « le reçu ».",
    "words": [
     "lx-probleme-noun",
     "lx-rembourser-verb",
@@ -17332,7 +17366,7 @@
     {
      "title": "Staying calm but firm",
      "title_fr": "Rester calme mais ferme",
-     "text": "If nothing happens, these phrases raise the pressure politely.",
+     "text": "If nothing happens, these phrases are firmer but still polite.",
      "examples": [
       {
        "fr": "C'est la troisième fois que j'appelle.",
@@ -17421,7 +17455,7 @@
       "Pouviez"
      ],
      "answer": "Pourriez",
-     "why": "The conditionnel « pourriez-vous » is the polite way to ask. « Pourrais » goes with « je » or « tu », and « pouviez » is the imparfait (past, a scene or a habit).",
+     "why": "The conditionnel « pourriez-vous » is the polite way to ask. « Pourrais » goes with « je » or « tu », and « pouviez » is the imparfait (past, a description or a habit).",
      "accept": [
       "Pouvez"
      ]
@@ -17743,7 +17777,7 @@
      ],
      "answer": "Non, aucune.",
      "en": "No, none.",
-     "why": "« Aucune » stands for « aucune question », which is feminine and singular. It means 'not one' by itself, so « pas » would be one negative too many."
+     "why": "« Aucune » stands for « aucune question », which is feminine and singular. It means 'not one' by itself, so it isn't used with « pas »."
     },
     {
      "type": "build",
@@ -17853,7 +17887,7 @@
     {
      "title": "Sympathy",
      "title_fr": "La compassion",
-     "text": "When something bad happens, a few plain words are enough. « Désolé » is for sorry in both senses, an apology and sympathy. « Pour toi » makes it clear that you mean sympathy.",
+     "text": "« Désolé » is for sorry in both senses, an apology and sympathy. « Pour toi » makes it clear that you mean sympathy.",
      "examples": [
       {
        "fr": "Je suis vraiment désolé pour toi.",
@@ -18024,6 +18058,10 @@
    "practice": {
     "tenses": [
      "Subjonctif"
+    ],
+    "which_tense": [
+     "subjonctif-indicatif",
+     "subjonctif-infinitif"
     ],
     "constructions": [
      "etre-content-de",
@@ -18258,6 +18296,9 @@
     "tenses": [
      "Imparfait",
      "Conditionnel"
+    ],
+    "which_tense": [
+     "si"
     ],
     "linking": [
      "si-jamais",
@@ -18683,7 +18724,7 @@
      ],
      "answer": "Je suis parfois trop perfectionniste.",
      "en": "I'm sometimes too much of a perfectionist.",
-     "why": "You're asked for a weakness, so you name one. « Je suis très fort en informatique » is a strength, and « je n'en ai aucune idée » (I have no idea) dodges the question."
+     "why": "You're asked for a weakness, so you name one. « Je suis très fort en informatique » is a strength, and « je n'en ai aucune idée » (I have no idea) doesn't answer the question."
     },
     {
      "type": "build",
@@ -18964,7 +19005,7 @@
    "title_fr": "Parler de façon décontractée",
    "goal": "Understand and use relaxed everyday spoken French.",
    "goal_fr": "Comprendre et employer le français parlé de tous les jours.",
-   "tip": "In relaxed speech, the « ne » of a negative is dropped (« je sais pas »), « tu » shrinks before a vowel or a silent h (« t'as vu ? »), « il y a » becomes « y a », and « on » replaces « nous ». Small words such as « bon », « ben », « quoi », and « genre » fill the gaps. Some everyday words are casual too: « un truc » (a thing), « bosser » (to work, in France), « un boulot » (a job), « sympa » (nice). Use all this with friends, and leave it out of a job interview or a letter.",
+   "tip": "In relaxed speech, the « ne » of a negative is dropped (« je sais pas »), « tu » becomes « t' » before a vowel or a silent h (« t'as vu ? »), « il y a » becomes « y a », and « on » replaces « nous ». People add fillers such as « bon », « ben », « quoi », and « genre ». Some everyday words are casual too: « un truc » (a thing), « bosser » (to work, in France), « un boulot » (a job), « sympa » (nice). Use all this with friends, and leave it out of a job interview or a letter.",
    "words": [
     "lx-bosser-verb",
     "lx-boulot-noun",
@@ -19000,7 +19041,7 @@
     {
      "title": "Fillers",
      "title_fr": "Les petits mots de l'oral",
-     "text": "Small words carry the tone: « bon » (right), « ben » (well), « quoi » at the end (you know), « genre » (like), and « en fait » (actually).",
+     "text": "Common fillers are « bon » (right), « ben » (well), « quoi » at the end (you know), « genre » (like), and « en fait » (actually).",
      "examples": [
       {
        "fr": "Bon, on y va ?",
@@ -19628,9 +19669,9 @@
    "level": "B1",
    "title": "Sound like a native",
    "title_fr": "Parler comme un natif",
-   "goal": "Drop the textbook phrasing and use the set phrases people actually say.",
-   "goal_fr": "Laisser de côté les tournures de manuel et employer les expressions qu'on entend vraiment.",
-   "tip": "Textbook French is correct, but in conversation people often use set phrases instead: « je suis crevé » (I'm worn out), « ça me dit quelque chose » (that rings a bell), « ce n'est pas ma tasse de thé » (not my cup of tea). Most are casual: fine with friends and colleagues, not in a formal letter.",
+   "goal": "Use the set phrases people say in everyday conversation.",
+   "goal_fr": "Employer les expressions toutes faites de la conversation courante.",
+   "tip": "In conversation, French speakers use a lot of set phrases: « je suis crevé » (I'm worn out), « ça me dit quelque chose » (that rings a bell), « ce n'est pas ma tasse de thé » (not my cup of tea). Most are casual: fine with friends and colleagues, not in a formal letter.",
    "words": [
     "ca-me-dit-quelque-chose",
     "ca-te-dit",
@@ -19694,9 +19735,9 @@
      ]
     },
     {
-     "title": "Small words that make it flow",
+     "title": "Linking phrases",
      "title_fr": "Les petits mots qui lient la phrase",
-     "text": "Short phrases link one idea to the next: « en effet » (indeed), « peu à peu » (little by little), « à la fois » (both, at once), « au fond » (deep down), and « du coup » (so, as a result; casual). One or two in a conversation are plenty.",
+     "text": "Short phrases link one idea to the next: « en effet » (indeed), « peu à peu » (little by little), « à la fois » (both, at once), « au fond » (deep down), and « du coup » (so, as a result; casual). Use them sparingly.",
      "examples": [
       {
        "fr": "Il est à la fois drôle et intelligent.",
@@ -19784,7 +19825,7 @@
       "lait"
      ],
      "answer": "thé",
-     "why": "The idiom is the same as in English, tea included."
+     "why": "The idiom is the same as in English."
     },
     {
      "type": "gap",
@@ -19812,7 +19853,7 @@
       "fois"
      ],
      "answer": "coups",
-     "why": "In French you hit twice with one stone, no birds needed."
+     "why": "« Faire d'une pierre deux coups » is to get two things done at once, literally 'to make two hits with one stone'."
     },
     {
      "type": "reply",
@@ -19856,7 +19897,7 @@
      "extra": [
       "serviette"
      ],
-     "why": "« Passer l'éponge » is to wipe the slate clean, with a sponge."
+     "why": "« Passer l'éponge » (literally 'to wipe with the sponge') is to forgive and forget."
     },
     {
      "type": "translate",
@@ -20043,7 +20084,7 @@
       "pour"
      ],
      "answer": "de",
-     "why": "With verbs of feeling such as « aimer », « respecter », and « détester », the doer usually takes « de ». « Par » is heard too, but « de » is the classic choice.",
+     "why": "With verbs of feeling such as « aimer », « respecter », and « détester », the doer usually takes « de ». « Par » is heard too.",
      "accept": [
       "par"
      ]
@@ -20086,7 +20127,7 @@
      ],
      "answer": "On me l'a volée.",
      "en": "It was stolen.",
-     "why": "In conversation, « on » and an active verb is the natural way. « On » can't follow « par », and « je suis volé » can't take an object."
+     "why": "In conversation, « on » and an active verb is more usual than the passive. « On » can't follow « par », and « je suis volé » can't take an object."
     },
     {
      "type": "build",
@@ -20250,7 +20291,7 @@
       "raté"
      ],
      "answer": "annulé",
-     "why": "« Annulé » means cancelled. « Retardé » would mean delayed, and you « rater » a flight yourself, by arriving too late.",
+     "why": "« Annulé » means cancelled. « Retardé » would mean delayed. « Raté » is for a flight you miss yourself: « j'ai raté mon vol ».",
      "accept": [
       "supprimé"
      ]
@@ -20277,7 +20318,7 @@
       "perdu de"
      ],
      "answer": "raté",
-     "why": "You « rater » or « manquer » a train or a connection, with no « de ». « Perdre » is to lose.",
+     "why": "'To miss a train or a connection' is « rater » or « manquer », with no « de ». « Perdre » is to lose.",
      "accept": [
       "manqué",
       "loupé"
@@ -21101,7 +21142,7 @@
    "title_fr": "Réagir à une nouvelle",
    "goal": "React naturally to good, bad, and surprising news.",
    "goal_fr": "Réagir naturellement à une nouvelle, qu'elle soit bonne, mauvaise ou surprenante.",
-   "tip": "Natural reactions are short and fixed: surprise (« Sans blague ? », « C'est pas vrai ! », « Ça alors ! »), joy (« Génial ! », « Trop bien ! »), sympathy (« Oh mince », « Quelle horreur »), disbelief (« Tu plaisantes ? »). Many drop the « ne » because they are spoken. Register matters: « Ça alors ! » is a little old-fashioned. To agree strongly with what you hear, young people say « Grave ! » (totally).",
+   "tip": "Most reactions are short set phrases: surprise (« Sans blague ? », « C'est pas vrai ! », « Ça alors ! »), joy (« Génial ! », « Trop bien ! »), sympathy (« Oh mince », « Quelle horreur »), disbelief (« Tu plaisantes ? »). Many drop the « ne » because they are spoken. « Ça alors ! » is a little old-fashioned. To agree strongly with what you hear, young people say « Grave ! » (totally).",
    "words": [
     "lx-nouvelle-noun",
     "lx-incroyable-adj",
@@ -21226,7 +21267,7 @@
       "me dérange"
      ],
      "answer": "m'étonne",
-     "why": "« Ça ne m'étonne pas » is the natural phrase. « Ça ne m'inquiète pas » is 'it doesn't worry me', and « ça ne me dérange pas » 'I don't mind'.",
+     "why": "« Ça ne m'étonne pas » means 'I'm not surprised'. « Ça ne m'inquiète pas » is 'it doesn't worry me', and « ça ne me dérange pas » 'I don't mind'.",
      "accept": [
       "me surprend"
      ]
@@ -21270,7 +21311,7 @@
      ],
      "answer": "Trop bien !",
      "en": "Brilliant!",
-     "why": "Good news: an enthusiastic reaction."
+     "why": "It's good news, and « Trop bien ! » means 'great!'. The other two answer bad news."
     },
     {
      "type": "build",
@@ -22278,6 +22319,10 @@
      "Imparfait",
      "PlusQueParfait",
      "Conditionnel"
+    ],
+    "which_tense": [
+     "futur-conditionnel",
+     "plus-que-parfait"
     ]
    }
   },
@@ -22754,6 +22799,9 @@
     "tenses": [
      "ConditionnelPasse",
      "PlusQueParfait"
+    ],
+    "which_tense": [
+     "conditionnel-passe"
     ]
    }
   },
@@ -22764,7 +22812,7 @@
    "title_fr": "Les expressions imagées",
    "goal": "Understand and use idioms that native speakers use daily.",
    "goal_fr": "Comprendre et employer les expressions imagées du quotidien.",
-   "tip": "The words of an idiom don't add up to its meaning: « poser un lapin » is literally 'to put down a rabbit', and it means 'to stand someone up'. Learn each one inside a sentence, together with its register. The ones here are everyday or casual, fine in conversation but out of place in a formal letter.",
+   "tip": "You often can't work out what an idiom means from its words: « poser un lapin » is literally 'to put down a rabbit', and it means 'to stand someone up'. Learn each one inside a sentence, together with its register. The ones here are everyday or casual, fine in conversation but out of place in a formal letter.",
    "words": [
     "couter-les-yeux",
     "poser-un-lapin",
@@ -22804,7 +22852,7 @@
     {
      "title": "Body idioms",
      "title_fr": "Les expressions avec le corps",
-     "text": "French has a rich set of body idioms: « avoir le bras long » (to have connections), « mettre les pieds dans le plat » (to put your foot in it), « coûter un bras » (to cost a fortune), « avoir un poil dans la main » (to be lazy).",
+     "text": "Many idioms use a part of the body: « avoir le bras long » (to have connections), « mettre les pieds dans le plat » (to put your foot in it), « coûter un bras » (to cost a fortune), « avoir un poil dans la main » (to be lazy).",
      "examples": [
       {
        "fr": "Il a le bras long, il connaît tout le monde.",
@@ -22827,7 +22875,7 @@
     {
      "title": "Food idioms",
      "title_fr": "Les expressions avec la nourriture",
-     "text": "Food idioms are everywhere: « raconter des salades » (to tell tall tales), « avoir la pêche » (to be full of beans), « c'est du gâteau » (it's a piece of cake), « tomber dans les pommes » (to faint).",
+     "text": "Many others use food: « raconter des salades » (to tell tall tales), « avoir la pêche » (to be full of beans), « c'est du gâteau » (it's a piece of cake), « tomber dans les pommes » (to faint).",
      "examples": [
       {
        "fr": "Arrête de raconter des salades.",
@@ -22881,7 +22929,7 @@
       "vie"
      ],
      "answer": "tête",
-     "why": "« Coûter les yeux de la tête » is to cost a fortune: the eyes out of your head, not an arm and a leg."
+     "why": "« Coûter les yeux de la tête » (literally 'to cost the eyes of the head') is to cost a fortune."
     },
     {
      "type": "gap",
@@ -22893,7 +22941,7 @@
       "poisson"
      ],
      "answer": "lapin",
-     "why": "« Poser un lapin à quelqu'un » is not to turn up for a meeting or a date. Only the rabbit is used."
+     "why": "« Poser un lapin à quelqu'un » is not to turn up for a meeting or a date. No other animal is used in this idiom."
     },
     {
      "type": "gap",
@@ -22905,7 +22953,7 @@
       "vase"
      ],
      "answer": "pot",
-     "why": "« Tourner autour du pot » is to avoid saying something directly. In French you go round the pot, not the bush."
+     "why": "« Tourner autour du pot » is to avoid saying something directly. Where English has a bush, French has « le pot »."
     },
     {
      "type": "gap",
@@ -22917,7 +22965,7 @@
       "traverser"
      ],
      "answer": "boire",
-     "why": "« Ce n'est pas la mer à boire » means it isn't such a hard thing to do. The impossible task would be to drink the sea, not to cross it."
+     "why": "« Ce n'est pas la mer à boire » means it isn't such a hard thing to do. Literally, it isn't the sea to drink, so the verb is « boire »."
     },
     {
      "type": "reply",
@@ -23237,6 +23285,10 @@
     "tenses": [
      "Subjonctif"
     ],
+    "which_tense": [
+     "subjonctif-indicatif",
+     "subjonctif-sens"
+    ],
     "constructions": [
      "il-se-peut-que",
      "il-me-semble",
@@ -23263,7 +23315,7 @@
    "title_fr": "Construire une argumentation",
    "goal": "Put your points in order and answer the other side.",
    "goal_fr": "Ordonner ses idées et répondre aux objections.",
-   "tip": "Connectors show where an argument is going. « D'abord » and « ensuite » put points in order, and « de plus » adds one. « En revanche » and « par contre » (more casual) contrast, and « par conséquent » or « donc » gives the result. « Certes… mais » grants a point before answering it. Take care with « d'une part… d'autre part »: it sets out two points, which needn't clash ('for one thing, for another'). When two sides do clash ('on the one hand, on the other'), « d'un côté… de l'autre » is clearer.",
+   "tip": "Connectors link the points of an argument. « D'abord » and « ensuite » put points in order, and « de plus » adds one. « En revanche » and « par contre » (more casual) contrast, and « par conséquent » or « donc » gives the result. « Certes… mais » grants a point before answering it. Take care with « d'une part… d'autre part »: it sets out two points, which needn't clash ('for one thing, for another'). When two sides do clash ('on the one hand, on the other'), « d'un côté… de l'autre » is clearer.",
    "words": [
     "lx-argument-noun",
     "d-ailleurs",
@@ -23709,6 +23761,9 @@
    "practice": {
     "tenses": [
      "SubjonctifPasse"
+    ],
+    "which_tense": [
+     "subjonctif-passe"
     ]
    }
   },
@@ -23757,7 +23812,7 @@
     {
      "title": "Softening requests",
      "title_fr": "Adoucir une demande",
-     "text": "The conditionnel and the imparfait (past, a scene or a habit) make a request gentle: « est-ce que ce serait possible de… ? », « ça t'ennuierait de… ? » (would you mind…?), and « je me demandais si… » (I was wondering if…).",
+     "text": "The conditionnel and the imparfait (past, a description or a habit) make a request gentle: « est-ce que ce serait possible de… ? », « ça t'ennuierait de… ? » (would you mind…?), and « je me demandais si… » (I was wondering if…).",
      "examples": [
       {
        "fr": "Je me demandais si tu pouvais m'aider.",
@@ -24179,6 +24234,9 @@
     "tenses": [
      "Subjonctif"
     ],
+    "which_tense": [
+     "subjonctif-indicatif"
+    ],
     "linking": [
      "bien-que",
      "neanmoins",
@@ -24205,9 +24263,9 @@
    "level": "B2",
    "title": "Moods and feelings",
    "title_fr": "Les humeurs et les émotions",
-   "goal": "Say how you feel with the right verb, and with the right strength.",
-   "goal_fr": "Dire ce qu'on ressent avec le bon verbe, et avec la bonne force.",
-   "tip": "Where English says how you are, French often says what you have: « j'ai le trac » (I'm nervous before going on), « j'ai le cafard » (I'm feeling down), « j'ai la gorge serrée » (I've got a lump in my throat). « Être » goes with a place or a limit: « être aux anges » (to be with the angels, over the moon), « être à bout » (to be at the end of your tether). Mind the strength too: « j'en ai marre » is a grumble, « je suis à bout » is a warning.",
+   "goal": "Say how you feel, with the right verb and the right idiom.",
+   "goal_fr": "Dire ce qu'on ressent, avec le bon verbe et la bonne expression.",
+   "tip": "Where English says how you are, French often says what you have: « j'ai le trac » (I'm nervous before going on), « j'ai le cafard » (I'm feeling down), « j'ai la gorge serrée » (I've got a lump in my throat). « Être » goes with a place or a limit: « être aux anges » (to be with the angels, over the moon), « être à bout » (to be at the end of your tether). Some of these are stronger than others: « j'en ai marre » (I'm fed up) is mild next to « je suis à bout ».",
    "words": [
     "avoir-le-moral",
     "avoir-le-trac",
@@ -24248,9 +24306,9 @@
    ],
    "sections": [
     {
-     "title": "From a grumble to an explosion",
-     "title_fr": "Du simple agacement à l'explosion",
-     "text": "In rising order: « j'en ai marre » (I'm fed up), « j'en ai par-dessus la tête », « je suis à bout », and « il a pété les plombs » (he lost it, literally he blew the fuses). All but « être à bout » are casual. In a formal setting, say « il s'est emporté » (he lost his temper).",
+     "title": "From annoyed to furious",
+     "title_fr": "De l'agacement à la colère",
+     "text": "From the mildest to the strongest: « j'en ai marre » (I'm fed up), « j'en ai par-dessus la tête », « je suis à bout », and « il a pété les plombs » (he lost it, literally he blew the fuses). All but « être à bout » are casual. In a formal setting, say « il s'est emporté » (he lost his temper).",
      "examples": [
       {
        "fr": "J'en ai marre de cette pluie.",
@@ -24269,7 +24327,7 @@
     {
      "title": "The same moods in Québec",
      "title_fr": "Les mêmes humeurs au Québec",
-     "text": "Québec French also has pictures of its own, all casual. « Être aux oiseaux » (to be with the birds) is « être aux anges », « être en beau fusil » is to be furious, and « avoir son voyage » is to have had enough. « Péter une coche » is to lose it, and « péter les plombs » is said there too.",
+     "text": "Québec French also has idioms of its own, all casual. « Être aux oiseaux » (to be with the birds) is « être aux anges », « être en beau fusil » is to be furious, and « avoir son voyage » is to have had enough. « Péter une coche » is to lose it, and « péter les plombs » is said there too.",
      "examples": [
       {
        "fr": "Ma sœur est aux oiseaux : elle a eu le poste.",
@@ -24360,7 +24418,7 @@
       "tapis"
      ],
      "answer": "rouleau",
-     "why": "« Un rouleau » is a roll: picture one with nothing left on it. The idiom is casual."
+     "why": "« Un rouleau » is a roll, and « être au bout du rouleau » (casual) is to be exhausted."
     },
     {
      "type": "gap",
@@ -24372,7 +24430,7 @@
       "épaules"
      ],
      "answer": "oreilles",
-     "why": "Nobody can lie on both ears at once, but « dormir sur ses deux oreilles » is to sleep with nothing to worry about."
+     "why": "« Dormir sur ses deux oreilles » (literally 'to sleep on both ears') is to sleep with nothing to worry about."
     },
     {
      "type": "reply",
@@ -24398,7 +24456,7 @@
      ],
      "answer": "J'en ai par-dessus la tête !",
      "en": "I'm fed up to the back teeth!",
-     "why": "« Encore » shows that it isn't the first time. « Être aux anges » is to be delighted, and nobody sleeps soundly through that."
+     "why": "« Encore » shows that it isn't the first time. « Être aux anges » is to be delighted, and « dormir sur ses deux oreilles » is to sleep soundly."
     },
     {
      "type": "build",
@@ -24468,8 +24526,8 @@
    "level": "B2",
    "title": "Add emphasis",
    "title_fr": "Mettre en relief",
-   "goal": "Highlight what matters with cleft sentences and dislocation.",
-   "goal_fr": "Mettre en valeur l'essentiel avec les tournures emphatiques.",
+   "goal": "Stress one part of a sentence, with « c'est… que » or by naming the topic first.",
+   "goal_fr": "Mettre en relief une partie de la phrase avec les tournures emphatiques.",
    "tip": "English can stress a word with the voice alone. French usually changes the sentence instead. « C'est… qui » picks out the subject, and « c'est… que » anything else: « c'est Marie qui a gagné », « c'est demain que je pars ». « Ce qui… c'est » and « ce que… c'est » keep the point for the end: « ce qui m'énerve, c'est le bruit ». In conversation, people also put the topic first or last and repeat it as a pronoun: « le chocolat, j'adore ça ».",
    "words": [
     "lx-important-adj",
@@ -24694,9 +24752,9 @@
    "level": "B2",
    "title": "Tell an anecdote",
    "title_fr": "Raconter une anecdote",
-   "goal": "Tell a short, lively story that keeps people listening.",
-   "goal_fr": "Raconter une histoire courte et vivante qui tient en haleine.",
-   "tip": "Open with a hook: « figure-toi que » (believe it or not) or « il m'est arrivé un truc incroyable » (something incredible happened to me). Set the scene in the imparfait (past, a scene or a habit), then switch to the présent (present tense) for the big moment: « et là, je vois… ». « Et là » (and then) tells the listener that something is coming. Close with « bref » (anyway) or « morale de l'histoire » (moral of the story).",
+   "goal": "Tell a short, lively story.",
+   "goal_fr": "Raconter une histoire courte et vivante.",
+   "tip": "To get people's attention, start with « figure-toi que » (believe it or not) or « il m'est arrivé un truc incroyable » (something incredible happened to me). Describe the situation in the imparfait (past, a description or a habit), then switch to the présent (present tense) for the key moment: « et là, je vois… ». « Et là » (and then) tells the listener that something is coming. Close with « bref » (anyway) or « morale de l'histoire » (moral of the story).",
    "words": [
     "lx-arriver-verb",
     "lx-histoire-noun",
@@ -24847,7 +24905,7 @@
       "quand"
      ],
      "answer": "là",
-     "why": "« Et là » announces the big moment of a story. « Avant » is before, and « quand » would need another verb to finish the sentence.",
+     "why": "« Et là » introduces the key moment of a story. « Avant » is before, and « quand » would need another verb to finish the sentence.",
      "accept": [
       "puis",
       "alors",
@@ -24907,6 +24965,10 @@
      "PasseCompose",
      "Imparfait",
      "PlusQueParfait"
+    ],
+    "which_tense": [
+     "imparfait-passe-compose",
+     "plus-que-parfait"
     ],
     "linking": [
      "d-abord-ensuite",
@@ -24987,7 +25049,7 @@
     {
      "title": "Casual purpose",
      "title_fr": "Le but dans la langue courante",
-     "text": "In conversation, « pour » covers almost everything. After « aller » or « venir », « pour » can be left out: « je suis venu t'aider » (I came to help you). « Histoire de » and an infinitive means 'just to': « histoire de rire » (just for a laugh).",
+     "text": "In conversation, people mostly use « pour ». After « aller » or « venir », « pour » can be left out: « je suis venu t'aider » (I came to help you). « Histoire de » and an infinitive means 'just to': « histoire de rire » (just for a laugh).",
      "examples": [
       {
        "fr": "On est passés, histoire de dire bonjour.",
@@ -25143,6 +25205,10 @@
     "tenses": [
      "Subjonctif"
     ],
+    "which_tense": [
+     "subjonctif-infinitif",
+     "subjonctif-sens"
+    ],
     "linking": [
      "afin-de",
      "dans-le-but-de",
@@ -25207,7 +25273,7 @@
     {
      "title": "Attraction, in France and Québec",
      "title_fr": "L'attirance, en France et au Québec",
-     "text": "« Taper dans l'œil à quelqu'un » (casual) is to catch their eye. In Québec, « tomber en amour avec » is everyday French, though some people avoid it in careful writing. « Mon chum » is my boyfriend and « ma blonde » my girlfriend, whatever the colour of her hair, both casual. In France, people say « mon copain » and « ma copine ». When distance cools things, both say « loin des yeux, loin du cœur ».",
+     "text": "« Taper dans l'œil à quelqu'un » (casual) is to catch their eye. In Québec, « tomber en amour avec » is everyday French, though some people avoid it in careful writing. « Mon chum » is my boyfriend and « ma blonde » my girlfriend, whatever the colour of her hair, both casual. In France, people say « mon copain » and « ma copine ». « Loin des yeux, loin du cœur » (out of sight, out of mind) is said in both France and Québec.",
      "examples": [
       {
        "fr": "Je crois que ton frère lui a tapé dans l'œil.",
@@ -25333,7 +25399,7 @@
       "orage"
      ],
      "answer": "éponge",
-     "why": "You wipe the slate clean with a sponge: « passer l'éponge »."
+     "why": "« Passer l'éponge » (literally 'to wipe with the sponge') is to forgive and forget."
     },
     {
      "type": "reply",
@@ -25346,7 +25412,7 @@
      ],
      "answer": "Non, je ne t'en veux plus.",
      "en": "No, I'm not angry with you any more.",
-     "why": "The small « en » matters: « je ne te veux plus » means I don't want you any more. « Je ne t'entends plus » is I can't hear you any more."
+     "why": "« En vouloir à quelqu'un » is to be angry with someone. Without « en », « je ne te veux plus » means I don't want you any more. « Je ne t'entends plus » is I can't hear you any more."
     },
     {
      "type": "reply",
@@ -25685,7 +25751,7 @@
     {
      "title": "Video calls",
      "title_fr": "Les visioconférences",
-     "text": "Remote meetings have phrases of their own: « vous m'entendez ? » (can you hear me?), « ton micro est coupé » (you're on mute), and « je partage mon écran » (I'm sharing my screen). In Québec, you'll also hear « tu es en sourdine ».",
+     "text": "Useful phrases in a remote meeting are « vous m'entendez ? » (can you hear me?), « ton micro est coupé » (you're on mute), and « je partage mon écran » (I'm sharing my screen). In Québec, you'll also hear « tu es en sourdine ».",
      "examples": [
       {
        "fr": "Vous m'entendez bien ?",
@@ -26111,6 +26177,9 @@
    "practice": {
     "tenses": [
      "FuturAnterieur"
+    ],
+    "which_tense": [
+     "futur-anterieur"
     ]
    },
    "teaches": [
@@ -26126,7 +26195,7 @@
    "title_fr": "Négocier",
    "goal": "Make offers, set conditions, and reach a compromise.",
    "goal_fr": "Faire des offres, poser des conditions et trouver un compromis.",
-   "tip": "A deal depends on conditions. « Si » and the présent (present tense) make a firm offer: « si vous prenez les deux, je vous fais une remise ». « Si » and the imparfait (past, as in 'if you took') make a softer one: « si vous preniez les deux, je pourrais baisser le prix ». « À condition que » (provided that) takes the subjonctif (subjunctive); if the subject stays the same, use « à condition de » and an infinitive. « Je suis prêt à » (I'm willing to) shows you can move, « c'est mon dernier prix » says you won't, and « couper la poire en deux » is to split the difference.",
+   "tip": "« Si » and the présent (present tense) make a firm offer: « si vous prenez les deux, je vous fais une remise ». « Si » and the imparfait (past, as in 'if you took') make a softer one: « si vous preniez les deux, je pourrais baisser le prix ». « À condition que » (provided that) takes the subjonctif (subjunctive); if the subject stays the same, use « à condition de » and an infinitive. « Je suis prêt à » is 'I'm willing to', « c'est mon dernier prix » is 'that's my final price', and « couper la poire en deux » is to split the difference.",
    "words": [
     "lx-proposer-verb",
     "lx-accepter-verb",
@@ -26281,7 +26350,7 @@
       "part"
      ],
      "answer": "poire",
-     "why": "In French you cut the pear in two: « couper la poire en deux »."
+     "why": "« Couper la poire en deux » (literally 'to cut the pear in two') is to split the difference."
     },
     {
      "type": "reply",
@@ -26349,7 +26418,7 @@
    "title_fr": "Le travail, les études et l'argent",
    "goal": "Say that you're busy, broke, or good at something, in words that suit the listener.",
    "goal_fr": "Dire qu'on est débordé, fauché ou doué, avec des mots qui conviennent à la personne qui écoute.",
-   "tip": "Choose by who is listening. To a friend, « je suis fauché » (I'm broke) is fine. « On a du mal à joindre les deux bouts » (we struggle to make ends meet) and « on est dans le rouge » (we're in the red) work with anyone, while « on se serre la ceinture » (we're tightening our belts) is casual. A bank writes « votre compte est à découvert » (your account is overdrawn). It's the same at work: a colleague may « se tourner les pouces » (twiddle his thumbs), but a report would say that he « n'a pas assez de travail ».",
+   "tip": "What you say depends on who is listening. To a friend, « je suis fauché » (I'm broke) is fine. « On a du mal à joindre les deux bouts » (we struggle to make ends meet) and « on est dans le rouge » (we're in the red) work with anyone, while « on se serre la ceinture » (we're tightening our belts) is casual. A bank writes « votre compte est à découvert » (your account is overdrawn). It's the same at work: a colleague may « se tourner les pouces » (twiddle his thumbs), but a report would say that he « n'a pas assez de travail ».",
    "words": [
     "joindre-les-deux-bouts",
     "retrousser-ses-manches",
@@ -26390,9 +26459,9 @@
    ],
    "sections": [
     {
-     "title": "Too much work, three ways",
-     "title_fr": "Trop de travail, de trois façons",
-     "text": "« Je suis débordé » is neutral and works everywhere. Casual French is more regional: « je suis sous l'eau » in France, « je suis dans le jus » or « j'ai de la broue dans le toupet » (foam in your forelock) in Québec. A formal email avoids pictures: « en raison d'une forte charge de travail ».",
+     "title": "Having too much work",
+     "title_fr": "Avoir trop de travail",
+     "text": "« Je suis débordé » is neutral and works everywhere. Casual French is more regional: « je suis sous l'eau » in France, « je suis dans le jus » or « j'ai de la broue dans le toupet » (foam in your forelock) in Québec. In a formal email, write « en raison d'une forte charge de travail ».",
      "examples": [
       {
        "fr": "Je suis sous l'eau jusqu'à vendredi.",
@@ -26493,7 +26562,7 @@
       "cravate"
      ],
      "answer": "ceinture",
-     "why": "« Se serrer la main » is to shake hands, which won't save much."
+     "why": "« Se serrer la ceinture » (to tighten your belt) is to spend less. « Se serrer la main » is to shake hands."
     },
     {
      "type": "gap",
@@ -26561,7 +26630,7 @@
      "extra": [
       "portes"
      ],
-     "why": "French throws money out of the windows, not the doors. Both nouns keep their article: « l'argent », « les fenêtres »."
+     "why": "« Jeter l'argent par les fenêtres » (literally 'to throw money out of the windows') is to waste it. Both nouns keep their article: « l'argent », « les fenêtres »."
     },
     {
      "type": "translate",
@@ -27072,6 +27141,9 @@
      "Conditionnel",
      "ConditionnelPasse"
     ],
+    "which_tense": [
+     "futur-conditionnel"
+    ],
     "topics": [
      "news"
     ]
@@ -27309,7 +27381,7 @@
    "title_fr": "Les expressions avec des animaux",
    "goal": "Understand and use the animal idioms French speakers use in everyday conversation.",
    "goal_fr": "Comprendre et employer les expressions animalières de la conversation courante.",
-   "tip": "French animals often don't match English ones: a frog in the throat is « un chat dans la gorge », and pigs flying is « quand les poules auront des dents ». Don't translate the animal, learn the whole picture. Comparisons with « comme » (têtu comme une mule, muet comme une carpe) are the easiest way to start.",
+   "tip": "French animals often don't match English ones: a frog in the throat is « un chat dans la gorge », and pigs flying is « quand les poules auront des dents ». Learn each idiom as a whole. Comparisons with « comme » (têtu comme une mule, muet comme une carpe) are the easiest way to start.",
    "words": [
     "chat-dans-la-gorge",
     "faim-de-loup",
@@ -27519,7 +27591,7 @@
      "extra": [
       "peau"
      ],
-     "why": "« La chair de poule » is hen's flesh. English has goosebumps."
+     "why": "« La chair de poule » (literally 'hen's flesh') is goosebumps. « Peau » isn't used in this idiom."
     },
     {
      "type": "build",
@@ -27845,7 +27917,7 @@
     {
      "title": "Joining in, or interfering",
      "title_fr": "Aider ou se mêler de tout",
-     "text": "« Mettre la main à la pâte » (to put your hand in the dough) is to do your share of the work, and it's praise. « Mettre son grain de sel » is to give an opinion nobody asked for, and it's a complaint, unless you say it about yourself with a smile. In speech, « ne » often drops out: « c'est pas tes oignons ».",
+     "text": "« Mettre la main à la pâte » (to put your hand in the dough) is to do your share of the work, and it's praise. « Mettre son grain de sel » is to give an opinion nobody asked for, and it's a complaint, unless you say it about yourself as a joke. In speech, « ne » often drops out: « c'est pas tes oignons ».",
      "examples": [
       {
        "fr": "Tout le monde a mis la main à la pâte, et en une heure c'était fini.",
@@ -27943,7 +28015,7 @@
       "morceau"
      ],
      "answer": "grain",
-     "why": "« Mettre son grain de sel » is to give an opinion nobody asked for. Salt comes in a « paquet » at the shop, but the idiom has only a grain."
+     "why": "« Mettre son grain de sel » is to give an opinion nobody asked for. « Paquet » and « morceau » aren't used in this idiom."
     },
     {
      "type": "gap",
@@ -28002,7 +28074,7 @@
      "extra": [
       "table"
      ],
-     "why": "The bread on the board stands for work waiting to be done. With « sur la table », it would only be bread."
+     "why": "« Avoir du pain sur la planche » (literally 'to have bread on the board') is to have a lot of work to do. « Sur la table » would only have its literal meaning."
     },
     {
      "type": "build",
@@ -28494,6 +28566,9 @@
    "practice": {
     "tenses": [
      "PasseSimple"
+    ],
+    "which_tense": [
+     "passe-simple"
     ]
    }
   },
@@ -28504,7 +28579,7 @@
    "title_fr": "Les expressions avec le corps",
    "goal": "Use everyday body idioms, and choose between « la tête » and « ma tête ».",
    "goal_fr": "Employer les expressions courantes avec le corps, et choisir entre « la tête » et « ma tête ».",
-   "tip": "In French idioms, the head thinks, the heart feels, the hands help, and the tongue gives secrets away. Watch the small words. French usually says « la tête » or « les pieds », not « ma tête » or « mes pieds », and a pronoun before the verb says who is affected: « tu me casses les pieds » (you're getting on my nerves), « ça lui tient à cœur » (it matters a lot to him or her).",
+   "tip": "In body idioms, French usually says « la tête » or « les pieds », not « ma tête » or « mes pieds », and a pronoun before the verb says who is affected: « tu me casses les pieds » (you're getting on my nerves), « ça lui tient à cœur » (it matters a lot to him or her).",
    "words": [
     "casser-les-pieds",
     "tenir-a-coeur",
@@ -28547,7 +28622,7 @@
     {
      "title": "« La tête » or « sa tête »?",
      "title_fr": "« La tête » ou « sa tête » ?",
-     "text": "The article is the rule, above all after « avoir », « garder », « baisser », and « perdre »: « perdre la tête » (to go mad). A few idioms do keep the possessive: « tenir sa langue », « prendre son courage à deux mains », « prendre ses jambes à son cou » (to take to one's heels). There it changes with the person.",
+     "text": "The article is usual, above all after « avoir », « garder », « baisser », and « perdre »: « perdre la tête » (to go mad). A few idioms do keep the possessive: « tenir sa langue », « prendre son courage à deux mains », « prendre ses jambes à son cou » (to take to one's heels). There it changes with the person.",
      "examples": [
       {
        "fr": "Tu as perdu la tête ? Il fait moins dix !",
@@ -28649,7 +28724,7 @@
       "pieds"
      ],
      "answer": "mains",
-     "why": "The idiom is « prendre son courage à deux mains », as if courage were something you could hold."
+     "why": "« Prendre son courage à deux mains » (literally 'to take one's courage in both hands') is to pluck up courage."
     },
     {
      "type": "gap",
@@ -28711,7 +28786,7 @@
      "extra": [
       "pieds"
      ],
-     "why": "What is obvious jumps out at your eyes: « sauter aux yeux ». « Les pieds » are for « casser les pieds à quelqu'un »."
+     "why": "« Sauter aux yeux » (literally 'to jump out at the eyes') is to be obvious. « Les pieds » are for « casser les pieds à quelqu'un »."
     },
     {
      "type": "build",
@@ -28720,7 +28795,7 @@
      "extra": [
       "cœur"
      ],
-     "why": "English keeps a cool head and French a cold one, with « la », not « notre ». « Le cœur » stands for feelings."
+     "why": "'To keep a cool head' is « garder la tête froide », with « la », not « notre ». « Le cœur » stands for feelings."
     },
     {
      "type": "translate",
@@ -28786,7 +28861,7 @@
    "title_fr": "Changer de registre",
    "goal": "Say the same thing formally, neutrally, and casually.",
    "goal_fr": "Dire la même chose dans un registre soutenu, courant ou familier.",
-   "tip": "French changes its words with the person in front of you. « Je l'ignore » is « soutenu » (formal, mostly written), « je ne sais pas » is « courant » (right anywhere), and « je sais pas », or « chais pas » said fast, is « familier » (between friends). The grammar moves with the vocabulary: « une voiture » becomes « une bagnole », « se dépêcher » becomes « se grouiller », and the « ne » disappears. The trap is mixing levels. One « bagnole » in a covering letter stands out at once, and so does « je vous saurais gré » in a text to a friend. When in doubt, stay with « courant ».",
+   "tip": "The words you choose depend on who you're talking to. « Je l'ignore » is « soutenu » (formal, mostly written), « je ne sais pas » is « courant » (right anywhere), and « je sais pas », or « chais pas » said fast, is « familier » (between friends). Vocabulary and grammar both change: « une voiture » becomes « une bagnole », « se dépêcher » becomes « se grouiller », and the « ne » disappears. Avoid mixing registers: « bagnole » is out of place in a cover letter, and so is « je vous saurais gré » in a text to a friend. When in doubt, stay with « courant ».",
    "words": [
     "lx-voiture-noun",
     "lx-travail-noun",
@@ -28828,8 +28903,8 @@
    ],
    "sections": [
     {
-     "title": "Register ladders",
-     "title_fr": "Les échelles de registre",
+     "title": "Synonyms in three registers",
+     "title_fr": "Des synonymes dans trois registres",
      "text": "The same idea often has three words, from « soutenu » to « familier »: « demeurer / habiter / crécher », « un ouvrage / un livre / un bouquin », « être las / être fatigué / être crevé ». The casual word can change with the region.",
      "examples": [
       {
@@ -29274,7 +29349,7 @@
    "title_fr": "Les subtilités du subjonctif",
    "goal": "Use the subjonctif (subjunctive) after superlatives, concessive pronouns, and relative clauses.",
    "goal_fr": "Employer le subjonctif après un superlatif, dans les concessives et dans certaines relatives.",
-   "tip": "Beyond « il faut que », the subjonctif turns up in three places where English gives you no warning. The first is after a superlative, « le seul », « le premier », or « le dernier »: « c'est le meilleur film que j'aie vu ». The second is a relative clause about someone or something that may not exist: « je cherche quelqu'un qui sache coder ». The third is after « quoi que » (whatever), « qui que » (whoever), and « où que » (wherever). The first two can also take the indicatif (the usual form), as you'll often hear in conversation; the third can't. One common phrase always takes the indicatif: « c'est la première fois que je viens ». English has a subjunctive too, though you rarely notice it: 'if need be', 'lest he be late'.",
+   "tip": "Beyond « il faut que », the subjonctif has three uses that English speakers often miss. The first is after a superlative, « le seul », « le premier », or « le dernier »: « c'est le meilleur film que j'aie vu ». The second is a relative clause about someone or something that may not exist: « je cherche quelqu'un qui sache coder ». The third is after « quoi que » (whatever), « qui que » (whoever), and « où que » (wherever). The first two can also take the indicatif (the usual form), as you'll often hear in conversation; the third can't. One common phrase always takes the indicatif: « c'est la première fois que je viens ». English has a subjunctive too, though you rarely notice it: 'if need be', 'lest he be late'.",
    "words": [
     "quoique",
     "lx-seul-adj",
@@ -29493,6 +29568,9 @@
     "tenses": [
      "Subjonctif"
     ],
+    "which_tense": [
+     "subjonctif-sens"
+    ],
     "constructions": [
      "quoi-que-subjonctif",
      "ou-que",
@@ -29517,7 +29595,7 @@
    "title_fr": "Le physique et le caractère",
    "goal": "Describe what someone is like, and know which idioms are compliments.",
    "goal_fr": "Décrire quelqu'un, et savoir quelles expressions sont des compliments.",
-   "tip": "Where English uses an adjective, French often says what someone has, and where. « Avoir le cœur sur la main » (to be generous) and « avoir les pieds sur terre » (to be down-to-earth) are compliments. « Avoir la tête dans les nuages » (to have your head in the clouds) is a mild reproach, and « avoir la langue bien pendue » (to talk a lot, and easily) can be either. In these, only the verb changes: « j'ai », « elle a ». To ask what someone is like, say « il est comment ? ». « Comment va-t-il ? » asks about his health.",
+   "tip": "Where English uses an adjective, French often uses « avoir » and a part of the body. « Avoir le cœur sur la main » (to be generous) and « avoir les pieds sur terre » (to be down-to-earth) are compliments. « Avoir la tête dans les nuages » (to have your head in the clouds) is a mild reproach, and « avoir la langue bien pendue » (to talk a lot, and easily) can be either. In these, only the verb changes: « j'ai », « elle a ». To ask what someone is like, say « il est comment ? ». « Comment va-t-il ? » asks about his health.",
    "words": [
     "avoir-le-coeur-sur-la-main",
     "les-pieds-sur-terre",
@@ -29560,7 +29638,7 @@
     {
      "title": "Softening a criticism",
      "title_fr": "Adoucir une critique",
-     "text": "French often points out a fault by denying the opposite: « elle n'est pas très bavarde » for someone who hardly speaks. « Un peu » softens too: « il est un peu ours » (a bear) is a bit unsociable. « Un ours mal léché » (a badly licked bear) softens nothing: it's a real grouch.",
+     "text": "French often points out a fault by denying the opposite: « elle n'est pas très bavarde » for someone who hardly speaks. « Un peu » softens too: « il est un peu ours » (a bear) is a bit unsociable. « Un ours mal léché » (a badly licked bear) is harsher: it's a real grouch.",
      "examples": [
       {
        "fr": "Elle n'est pas très bavarde.",
@@ -29646,7 +29724,7 @@
       "table"
      ],
      "answer": "main",
-     "why": "A heart on the hand is one that gives. The English heart on the sleeve is different: it means showing your feelings."
+     "why": "« Avoir le cœur sur la main » is to be generous. 'To wear your heart on your sleeve' is different: it means showing your feelings."
     },
     {
      "type": "gap",
@@ -29708,7 +29786,7 @@
      ],
      "answer": "Oui, elle a la langue bien pendue.",
      "en": "Yes, she's quite a talker.",
-     "why": "A tongue that hangs well is one that talks easily. Someone with « un cœur de pierre » has no pity, and « sur son trente-et-un » is about clothes."
+     "why": "« Avoir la langue bien pendue » is to talk a lot, and easily. Someone with « un cœur de pierre » has no pity, and « sur son trente-et-un » is about clothes."
     },
     {
      "type": "build",
@@ -29726,7 +29804,7 @@
      "extra": [
       "est"
      ],
-     "why": "The heart is something he has, so the verb is « avoir ». With « est », he would be the heart."
+     "why": "The verb is « avoir », as in English: he has a heart of stone. « Est » would mean 'he is'."
     },
     {
      "type": "translate",
@@ -29771,7 +29849,7 @@
    "title_fr": "Convaincre",
    "goal": "Win people over with formal persuasive language.",
    "goal_fr": "Convaincre dans une langue soutenue.",
-   "tip": "Formal French persuades by hiding the speaker. Where English says 'I think we must', it uses impersonal phrases that make an opinion sound like a fact: « il est indéniable que » (it is undeniable that), « force est de constater que » (one has to admit that). « Il convient de » + infinitive says what should be done without saying who thinks so. A rhetorical question (« Comment ne pas voir que… ? ») leaves the listener only one answer, and « nous » makes everyone responsible.",
+   "tip": "To persuade, formal French often uses impersonal phrases where English says 'I think we must'. They make an opinion sound like a fact: « il est indéniable que » (it is undeniable that), « force est de constater que » (one has to admit that). « Il convient de » + infinitive says what should be done without saying who thinks so. A rhetorical question (« Comment ne pas voir que… ? ») suggests that only one answer is possible, and « nous » includes the listener.",
    "words": [
     "lx-convaincre-verb",
     "lx-constater-verb",
@@ -29839,7 +29917,7 @@
     {
      "title": "Calls to action",
      "title_fr": "Appeler à l'action",
-     "text": "End persuasive speech with a clear, shared call: « Il nous appartient de… » (it is up to us to), « Il est temps de… ».",
+     "text": "To end a persuasive speech, call on people to act: « Il nous appartient de… » (it is up to us to), « Il est temps de… ».",
      "examples": [
       {
        "fr": "Il nous appartient d'agir.",
@@ -30009,7 +30087,7 @@
    "title_fr": "Les nuances de la cause",
    "goal": "Say why, and show what you think of the reason.",
    "goal_fr": "Dire pourquoi en montrant ce qu'on pense de la raison.",
-   "tip": "« Parce que » gives a cause and nothing more. Other connectors judge it as well. « Sous prétexte que » says the reason is only an excuse, « à force de » that something was done again and again until it had a result, and « d'autant plus que » (all the more because) that one reason makes another stronger. « Ce n'est pas que » (it's not that) turns a reason down before you give the real one, so it takes the subjonctif (subjunctive). « Sous prétexte que » and « d'autant plus que » take the indicatif (the usual form), and « à force de » an infinitive or a noun.",
+   "tip": "« Parce que » only gives a cause. Other connectors also comment on it. « Sous prétexte que » says the reason is only an excuse, « à force de » that something was done again and again until it had a result, and « d'autant plus que » (all the more because) that one reason makes another stronger. « Ce n'est pas que » (it's not that) rules out a reason before you give the real one, so it takes the subjonctif (subjunctive). « Sous prétexte que » and « d'autant plus que » take the indicatif (the usual form), and « à force de » an infinitive or a noun.",
    "words": [
     "sous-pretexte-que",
     "a-force-de",
@@ -30047,7 +30125,7 @@
    ],
    "sections": [
     {
-     "title": "Reasons you turn down",
+     "title": "Ruling out a reason",
      "title_fr": "Écarter une raison",
      "text": "« Ce n'est pas que » is right anywhere. « Non que » and « non pas que » say the same in a more formal way, mostly in writing. All three take the subjonctif. The real reason comes next, after « mais » or « c'est que ».",
      "examples": [
@@ -30149,7 +30227,7 @@
       "sera"
      ],
      "answer": "soit",
-     "why": "« Ce n'est pas que » turns a reason down, so the verb is in the subjonctif. « Est » and « sera » would present it as a fact."
+     "why": "« Ce n'est pas que » rules out a reason, so the verb is in the subjonctif. « Est » and « sera » would present it as a fact."
     },
     {
      "type": "gap",
@@ -30274,7 +30352,7 @@
    "title_fr": "Rédiger une dissertation",
    "goal": "Set out a question, argue both sides, and reach a nuanced conclusion in formal French.",
    "goal_fr": "Poser une question, argumenter des deux côtés et aboutir à une conclusion nuancée dans un français soutenu.",
-   "tip": "« Une dissertation » is an essay. A university dissertation is « un mémoire », or « une thèse » for a doctorate. The introduction turns the subject into a question, « la problématique », and announces the plan. Unlike an English introduction, it doesn't give your answer: you work towards it in two or three parts and state it in the conclusion. The classic plan is « thèse, antithèse, synthèse »: one view, the opposite view, then a position that goes beyond both. In Québec, cégep students write « la dissertation critique », which takes a position on a given statement and defends it.",
+   "tip": "« Une dissertation » is an essay. A university dissertation is « un mémoire », or « une thèse » for a doctorate. The introduction turns the subject into a question, « la problématique », and announces the plan. Unlike an English introduction, it doesn't give your answer: you work towards it in two or three parts and state it in the conclusion. The usual plan is « thèse, antithèse, synthèse »: one view, the opposite view, then a position that goes beyond both. In Québec, cégep students write « la dissertation critique », which takes a position on a given statement and defends it.",
    "words": [
     "lx-dissertation-noun",
     "lx-these-noun",
@@ -30774,7 +30852,7 @@
     {
      "title": "Say whose idea it is",
      "title_fr": "Attribuer une idée",
-     "text": "Every idea in a synthesis needs an owner. « Selon », « d'après », and « pour » + the author open the sentence. A well-chosen verb does the rest: « constater » (to note), « souligner » (to stress), « déplorer » (to deplore). It shows the author's attitude, so you don't show yours.",
+     "text": "In a synthesis, say who each idea comes from. You can open the sentence with « selon », « d'après », or « pour » + the author. You can also use a verb that shows the author's attitude: « constater » (to note), « souligner » (to stress), « déplorer » (to deplore). Your own opinion stays out of it.",
      "examples": [
       {
        "fr": "D'après l'auteure, le problème est ancien.",
@@ -31549,7 +31627,7 @@
     {
      "title": "The absolute participle",
      "title_fr": "Le participe absolu",
-     "text": "A noun with its own participle sets the scene: « le repas terminé » (the meal over), « la nuit tombée » (once night had fallen). It belongs to written and formal French.",
+     "text": "A noun with its own participle says when something happens, or in what circumstances: « le repas terminé » (the meal over), « la nuit tombée » (once night had fallen). It belongs to written and formal French.",
      "examples": [
       {
        "fr": "La nuit tombée, les rues se sont vidées.",
@@ -31723,7 +31801,7 @@
    "title_fr": "Faire un exposé",
    "goal": "Structure a talk and guide the audience through it.",
    "goal_fr": "Structurer un exposé et guider l'auditoire.",
-   "tip": "A French audience expects a plan, usually in two or three parts, and expects to hear it at the start: « Dans un premier temps…, dans un second temps…, enfin… ». Then say aloud each time you move on: « J'en viens maintenant à… », « Ce qui m'amène à… ». It may feel heavy-handed to an English speaker, but in French it's what makes a talk easy to follow. End with « Je vous remercie de votre attention ».",
+   "tip": "A French audience expects a plan, usually in two or three parts, and expects to hear it at the start: « Dans un premier temps…, dans un second temps…, enfin… ». Then say aloud each time you move on: « J'en viens maintenant à… », « Ce qui m'amène à… ». English speakers may find this too much, but it's normal in French. End with « Je vous remercie de votre attention ».",
    "words": [
     "lx-expose-noun",
     "lx-partie-noun",
@@ -31762,7 +31840,7 @@
     {
      "title": "Handling questions",
      "title_fr": "Répondre aux questions",
-     "text": "Buy yourself time and stay courteous: « C'est une excellente question », « Si je comprends bien votre question… ». If you don't have the answer, say so and offer to send it: « je vous le communiquerai ».",
+     "text": "These polite phrases give you time to think: « C'est une excellente question », « Si je comprends bien votre question… ». If you don't have the answer, say so and offer to send it: « je vous le communiquerai ».",
      "examples": [
       {
        "fr": "C'est une excellente question.",
@@ -31946,11 +32024,11 @@
   {
    "id": "c1-number-idioms",
    "level": "C1",
-   "title": "Numbers that don't count",
-   "title_fr": "Les nombres qui ne comptent pas",
+   "title": "Number idioms",
+   "title_fr": "Les expressions avec des nombres",
    "goal": "Recognise the numbers French uses for a little, a lot, and never.",
    "goal_fr": "Reconnaître les nombres qui veulent dire « un peu », « beaucoup » ou « jamais ».",
-   "tip": "Some French numbers aren't meant to be counted. « Deux » can be very little: « à deux pas » is a stone's throw away. « Quatre » is effort or excess: « se mettre en quatre » (to bend over backwards), « manger comme quatre » (to eat like a horse). « Trente-six » is any large number, often with impatience. No month has a thirty-sixth, so « tous les trente-six du mois » (casual) is almost never.",
+   "tip": "In many French idioms, the number isn't meant literally. « Deux » can be very little: « à deux pas » is a stone's throw away. « Quatre » is effort or excess: « se mettre en quatre » (to bend over backwards), « manger comme quatre » (to eat like a horse). « Trente-six » is any large number, often with impatience. No month has a thirty-sixth, so « tous les trente-six du mois » (casual) is almost never.",
    "words": [
     "se-mettre-en-quatre",
     "par-quatre-chemins",
@@ -32015,7 +32093,7 @@
     {
      "title": "Thirty-six, a hundred, a thousand",
      "title_fr": "Trente-six, cent, mille",
-     "text": "« Trente-six » suits a complaint, while « cent » and « mille » exaggerate as they do in English. Clothes have their numbers too: « tiré à quatre épingles » is immaculately dressed. In your best clothes, you're « sur ton trente-et-un » in France, and in Québec also « sur ton trente-six ». English has a few of its own: 'dressed to the nines' is very smartly dressed, and 'at sixes and sevens' is in confusion.",
+     "text": "« Trente-six » suits a complaint, while « cent » and « mille » exaggerate as they do in English. Some number idioms are about clothes: « tiré à quatre épingles » is immaculately dressed. In your best clothes, you're « sur ton trente-et-un » in France, and in Québec also « sur ton trente-six ». English has a few of its own: 'dressed to the nines' is very smartly dressed, and 'at sixes and sevens' is in confusion.",
      "examples": [
       {
        "fr": "Je ne peux pas faire trente-six choses à la fois !",
@@ -32119,7 +32197,7 @@
       "trente et un"
      ],
      "answer": "trente-six",
-     "why": "There are real thirtieths and thirty-firsts. The thirty-sixth never comes."
+     "why": "« Tous les trente-six du mois » is almost never, since no month has a thirty-sixth."
     },
     {
      "type": "gap",
@@ -32534,7 +32612,7 @@
     {
      "title": "Receiving criticism",
      "title_fr": "Recevoir une critique",
-     "text": "Gracious answers: « Merci pour ce retour », « Je prends note », « Vous avez raison, je n'y avais pas pensé ».",
+     "text": "You can answer « Merci pour ce retour », « Je prends note », « Vous avez raison, je n'y avais pas pensé ».",
      "examples": [
       {
        "fr": "Merci pour ce retour.",
@@ -32557,7 +32635,7 @@
     {
      "title": "Saying no politely",
      "title_fr": "Refuser poliment",
-     "text": "A refusal at work rarely comes as a bare « non ». « Je crains que » + subjonctif (I'm afraid that) and « je ne suis pas en mesure de » (I'm not in a position to) soften it, and offering another time leaves the door open.",
+     "text": "A refusal at work rarely comes as a bare « non ». « Je crains que » + subjonctif (I'm afraid that) and « je ne suis pas en mesure de » (I'm not in a position to) soften it, and you can offer another time.",
      "examples": [
       {
        "fr": "Je crains que ce ne soit pas possible.",
@@ -32707,7 +32785,7 @@
    "title_fr": "Les mots qui vont ensemble",
    "goal": "Pick the verb or the adverb a French reader expects.",
    "goal_fr": "Choisir le verbe ou l'adverbe attendu.",
-   "tip": "You may know both words and still not know that they go together. In a report, « une erreur » goes with « commettre », « un bilan » (an assessment) with « dresser », and « un défi » (a challenge) with « relever ». « Faire » often works too, as in « faire une erreur », but the precise verb is what careful writing uses. Adverbs are choosy as well: « grièvement blessé » (seriously injured), but « gravement malade » (seriously ill). Learn the two words as a pair.",
+   "tip": "You may know both words and still not know that they go together. In a report, « une erreur » goes with « commettre », « un bilan » (an assessment) with « dresser », and « un défi » (a challenge) with « relever ». « Faire » often works too, as in « faire une erreur », but the precise verb is what careful writing uses. The same goes for adverbs: « grièvement blessé » (seriously injured), but « gravement malade » (seriously ill). Learn the two words as a pair.",
    "words": [
     "lx-susciter-verb",
     "lx-commettre-verb",
@@ -32787,7 +32865,7 @@
     {
      "title": "When things go badly",
      "title_fr": "Quand les choses vont mal",
-     "text": "Bad news has verbs of its own. You « subissez » a defeat or a loss, you « essuyez » a refusal or criticism, and a project « accuse » a delay. Nobody is being accused here: « accuser » means to show.",
+     "text": "Some verbs are used mostly with bad news: « subir » with a defeat or a loss, « essuyer » with a refusal or criticism, and « accuser » with a delay. Here « accuser » means to show.",
      "examples": [
       {
        "fr": "L'équipe a subi une lourde défaite.",
@@ -32837,7 +32915,7 @@
       "commis"
      ],
      "answer": "suscité",
-     "why": "« Susciter » is to give rise to a debate, interest, or a reaction. You « dressez » a list or an assessment, and « commettez » a mistake or a crime.",
+     "why": "« Susciter » is to give rise to a debate, interest, or a reaction. « Dresser » goes with a list or an assessment, and « commettre » with a mistake or a crime.",
      "accept": [
       "provoqué",
       "déclenché",
@@ -32858,7 +32936,7 @@
       "pousser"
      ],
      "answer": "tirer",
-     "why": "French pulls its conclusions: « tirer des conclusions ». « Dessiner » is to draw a picture, and « pousser » to push."
+     "why": "'To draw conclusions' is « tirer des conclusions », with the verb for 'to pull'. « Dessiner » is to draw a picture, and « pousser » to push."
     },
     {
      "type": "gap",
@@ -32914,7 +32992,7 @@
      ],
      "answer": "Presque : il reste une lacune à combler.",
      "en": "Almost. There's still one gap to fill.",
-     "why": "You fill a gap: « combler une lacune ». You « commettez » a mistake and « rompez » the silence."
+     "why": "'To fill a gap' is « combler une lacune ». « Commettre » goes with a mistake, and « rompre » with the silence."
     },
     {
      "type": "build",
@@ -32971,7 +33049,7 @@
    "title_fr": "Préciser la manière",
    "goal": "Choose the phrase that says how something was done, when it was noticed, or how sure you are.",
    "goal_fr": "Choisir la locution qui dit comment une chose s'est faite, quand on l'a remarquée ou à quel point on en est sûr.",
-   "tip": "A phrase such as « à contrecœur » often says more than an adverb. Compare « il a accepté » with « il a accepté du bout des lèvres »: he said yes, but only just. These phrases usually follow the verb, and the past participle in a compound tense: « elle a répondu au pied levé ». At the start of a sentence, they set the scene: « après coup, j'ai compris » (in hindsight, I understood).",
+   "tip": "A phrase such as « à contrecœur » often says more than an adverb. Compare « il a accepté » with « il a accepté du bout des lèvres »: he said yes, but only just. These phrases usually follow the verb, and the past participle in a compound tense: « elle a répondu au pied levé ». At the start of a sentence, they apply to the whole sentence: « après coup, j'ai compris » (in hindsight, I understood).",
    "words": [
     "du-bout-des-levres",
     "a-contrecoeur",
@@ -33020,8 +33098,8 @@
    ],
    "sections": [
     {
-     "title": "Not wanting to, four ways",
-     "title_fr": "Quatre façons de ne pas vouloir",
+     "title": "Doing something against your will",
+     "title_fr": "Faire quelque chose malgré soi",
      "text": "« À contrecœur » is about how you feel. « Du bout des lèvres » is about how you say it, so it goes with « admettre », « s'excuser », or « féliciter ». « Bon gré mal gré » means that nobody has a choice. « À son corps défendant » is formal, and its possessive changes: « à mon corps défendant ».",
      "examples": [
       {
@@ -33518,6 +33596,10 @@
      "Subjonctif",
      "FuturAnterieur"
     ],
+    "which_tense": [
+     "futur-anterieur",
+     "subjonctif-infinitif"
+    ],
     "linking": [
      "d-ici-a-ce-que",
      "tant-que",
@@ -33762,7 +33844,7 @@
    "title_fr": "La météo, la nature et les couleurs",
    "goal": "Use colours, water, and fire to talk about moods, plans, and risks.",
    "goal_fr": "Employer les couleurs, l'eau et le feu pour parler d'humeurs, de projets et de risques.",
-   "tip": "French and English don't always pick the same colour. In English you feel blue. In French you grind black: « broyer du noir ». White often means that something is missing: sleep in « une nuit blanche » (a sleepless night), limits in « carte blanche » (a free hand), a result in « faire chou blanc » (to draw a blank). « Rire jaune » (to laugh yellow) is to force a laugh, and « se mettre au vert » is to get away to the countryside.",
+   "tip": "French and English don't always pick the same colour. 'To feel blue' is « broyer du noir » (to grind black). « Blanc » can mean that something is missing: sleep in « une nuit blanche » (a sleepless night), or a result in « faire chou blanc » (to draw a blank). « Avoir carte blanche » is to have a free hand. « Rire jaune » (to laugh yellow) is to force a laugh, and « se mettre au vert » is to get away to the countryside.",
    "words": [
     "broyer-du-noir",
     "nuit-blanche",
@@ -33808,7 +33890,7 @@
     {
      "title": "Water and fire",
      "title_fr": "L'eau et le feu",
-     "text": "Water stands for size: « une goutte d'eau dans la mer » (a drop in the ocean) is too little to matter, and « ce n'est pas la mer à boire » says that a task isn't that hard. Fire is danger or hurry: « jouer avec le feu » is to take a risk, and « il n'y a pas le feu » means there's no rush.",
+     "text": "« Une goutte d'eau dans la mer » (a drop in the ocean) is too little to matter, and « ce n'est pas la mer à boire » says that a task isn't that hard. « Jouer avec le feu » is to take a risk, and « il n'y a pas le feu » means there's no rush.",
      "examples": [
       {
        "fr": "Dix euros, c'est une goutte d'eau dans la mer.",
@@ -33901,7 +33983,7 @@
       "gris"
      ],
      "answer": "noir",
-     "why": "English feels blue, French grinds black: « broyer du noir »."
+     "why": "« Broyer du noir » (literally 'to grind black') is to feel down."
     },
     {
      "type": "gap",
@@ -33925,7 +34007,7 @@
       "la mer"
      ],
      "answer": "l'eau",
-     "why": "A plan that fails « tombe à l'eau », whatever the weather."
+     "why": "« Tomber à l'eau », said of a plan, is to fall through."
     },
     {
      "type": "gap",
@@ -33937,7 +34019,7 @@
       "rouge"
      ],
      "answer": "blanc",
-     "why": "« Faire chou blanc » is to have no success. Green and red cabbages are only vegetables."
+     "why": "« Faire chou blanc » is to have no success. The idiom is only said with « blanc »."
     },
     {
      "type": "reply",
@@ -33950,7 +34032,7 @@
      ],
      "answer": "Du calme, il n'y a pas le feu.",
      "en": "Calm down, there's no rush.",
-     "why": "Nothing is on fire, so there's no hurry."
+     "why": "« Il n'y a pas le feu » (literally 'there's no fire') means there's no hurry."
     },
     {
      "type": "reply",
@@ -33975,7 +34057,7 @@
      "extra": [
       "main"
      ],
-     "why": "The idiom is « donner carte blanche à quelqu'un », with no article before « carte ». The hand is only in the English."
+     "why": "The idiom is « donner carte blanche à quelqu'un », with no article before « carte ». It means 'to give someone a free hand'."
     },
     {
      "type": "build",
@@ -33984,7 +34066,7 @@
      "extra": [
       "lunettes"
      ],
-     "why": "« En rose » is enough. The glasses are only in the English."
+     "why": "« Voir la vie en rose » is to see only the good side. English adds glasses ('rose-tinted glasses'), but French doesn't."
     },
     {
      "type": "translate",
@@ -34033,7 +34115,7 @@
    "title_fr": "Les mots anglais en français",
    "goal": "Know which English words are used in France, which in Québec, and which aren't really English.",
    "goal_fr": "Savoir quels mots anglais s'emploient en France ou au Québec, et lesquels n'en sont pas vraiment.",
-   "tip": "French borrows from English on both sides of the Atlantic, but not the same words. « Le week-end », « le parking », « le shopping », and « un mail » are everyday words in France. In Québec, « la fin de semaine », « le stationnement », « le magasinage », and « un courriel » are preferred, but some everyday phrases there copy English word for word, such as « prendre une marche » (to go for a walk). And a few 'English' words were made in French, so they mean something else in English, or nothing at all.",
+   "tip": "French borrows from English in both France and Québec, but not the same words. « Le week-end », « le parking », « le shopping », and « un mail » are everyday words in France. In Québec, « la fin de semaine », « le stationnement », « le magasinage », and « un courriel » are preferred, but some everyday phrases there copy English word for word, such as « prendre une marche » (to go for a walk). And a few 'English' words were made in French, so they mean something else in English, or nothing at all.",
    "words": [
     "courriel",
     "stationnement",
@@ -34070,8 +34152,8 @@
    ],
    "sections": [
     {
-     "title": "One thing, two words",
-     "title_fr": "Une chose, deux mots",
+     "title": "Recommended words",
+     "title_fr": "Les mots recommandés",
      "text": "In Québec, the Office québécois de la langue française (OQLF) gives advice on English words and suggests French ones. « Un courriel » is an everyday word there, and it is also the official word in France, where most people still say « un mail ».",
      "examples": [
       {
@@ -34103,7 +34185,7 @@
      ]
     },
     {
-     "title": "English that isn't English",
+     "title": "False anglicisms",
      "title_fr": "Les faux anglicismes",
      "text": "« Un smoking », « un brushing », and « un footing » look English, but English says dinner jacket, blow-dry, and jog. « Un camping » is a campsite, and « relooker » (casual) is to give someone or something a new look.",
      "examples": [
@@ -34298,9 +34380,9 @@
    "level": "C1",
    "title": "Irony and understatement",
    "title_fr": "Ironie et litote",
-   "goal": "Recognise what people mean when they don't say it.",
-   "goal_fr": "Comprendre ce que les gens veulent dire sans le dire.",
-   "tip": "French often says less than it means. This is the « litote »: « ce n'est pas bête » means that's clever, and in Corneille « je ne te hais point » (I do not hate you) means I love you. Irony says the opposite of what it means: « Bravo, c'est malin ! » comes after a mistake. The trap is the negative. « C'est pas faux » sounds lukewarm word for word, but the speaker is agreeing with you. Listen to the tone, and look at what has just happened.",
+   "goal": "Recognise irony and understatement from the tone and the situation.",
+   "goal_fr": "Reconnaître l'ironie et la litote d'après le ton et la situation.",
+   "tip": "« La litote » is saying less than you mean, and it's common in French: « ce n'est pas bête » means that's clever, and in Corneille « je ne te hais point » (I do not hate you) means I love you. Irony says the opposite of what it means: « Bravo, c'est malin ! » comes after a mistake. Be careful with negatives: « c'est pas faux » sounds lukewarm word for word, but the speaker is agreeing with you. Listen to the tone, and look at what has just happened.",
    "words": [
     "lx-ironie-noun",
     "lx-faux-adj"
@@ -34336,7 +34418,7 @@
     {
      "title": "Understatement in praise",
      "title_fr": "La litote dans le compliment",
-     "text": "« Pas mal » can be high praise. In Québec you'll also hear « pas pire » (pretty good). The trap is « pas terrible »: it means not great, and it's a real criticism.",
+     "text": "« Pas mal » can be high praise. In Québec you'll also hear « pas pire » (pretty good). « Pas terrible », on the other hand, means not great, and it's a real criticism.",
      "examples": [
       {
        "fr": "Pas mal du tout, ton gâteau.",
@@ -34527,9 +34609,9 @@
    "level": "C1",
    "title": "Idioms in the news",
    "title_fr": "Les expressions de l'actualité",
-   "goal": "Follow the battle images of French news, and hear when one takes sides.",
+   "goal": "Understand the military idioms of French news, and notice when one takes sides.",
    "goal_fr": "Comprendre les images guerrières de l'actualité, et repérer celles qui prennent parti.",
-   "tip": "French news often tells politics as a siege. Someone who speaks up in a debate « monte au créneau », as if climbing to the battlements. An outcry is « une levée de boucliers », a raising of shields, and harsh critics « tirent à boulets rouges », with red-hot cannonballs. These suit any register. « Retourner sa veste » (to change sides) is casual, and it takes sides itself: it accuses someone of changing out of self-interest.",
+   "tip": "French news often uses military idioms for politics. Someone who speaks up in a debate « monte au créneau », as if climbing to the battlements. An outcry is « une levée de boucliers », a raising of shields, and harsh critics « tirent à boulets rouges », with red-hot cannonballs. These suit any register. « Retourner sa veste » (to change sides) is casual, and it takes sides itself: it accuses someone of changing out of self-interest.",
    "words": [
     "tirer-a-boulets-rouges",
     "les-pendules-a-l-heure",
@@ -34703,7 +34785,7 @@
       "minutes"
      ],
      "answer": "pendules",
-     "why": "« Une pendule » is a clock. You could set « les montres » right too, but only the clocks make the idiom."
+     "why": "« Une pendule » is a clock. The idiom is « remettre les pendules à l'heure », and « montres » and « minutes » aren't used in it."
     },
     {
      "type": "reply",
@@ -34741,7 +34823,7 @@
      "extra": [
       "balles"
      ],
-     "why": "« Un boulet » is a cannonball. « Une balle » is a bullet, and nobody heats those until they glow."
+     "why": "« Un boulet » is a cannonball. « Une balle » is a bullet, and it isn't used in this idiom."
     },
     {
      "type": "build",
@@ -34760,7 +34842,7 @@
       "Ça a été un coup d'épée dans l'eau.",
       "Ce fut un coup d'épée dans l'eau."
      ],
-     "why": "A sword thrust in the water leaves no mark. « Dans l'eau » can't be left out."
+     "why": "« Un coup d'épée dans l'eau » (literally 'a sword thrust in the water') is an effort that changes nothing. « Dans l'eau » can't be left out."
     }
    ],
    "situations": [
@@ -35305,7 +35387,7 @@
     {
      "title": "Saying the same name another way",
      "title_fr": "Éviter les répétitions",
-     "text": "French style dislikes repeating a noun, so the press swaps in a set alternative: « l'Hexagone » for France, « la capitale » for Paris, « le locataire de l'Élysée » for the President. « La Belle Province » for Québec is mostly used elsewhere; in Québec itself it's often felt to be a cliché. Learn to recognise these names, or a short article can seem to be about four different things.",
+     "text": "French style dislikes repeating a noun, so the press swaps in a set alternative: « l'Hexagone » for France, « la capitale » for Paris, « le locataire de l'Élysée » for the President. « La Belle Province » for Québec is mostly used elsewhere; in Québec itself it's often felt to be a cliché. Learn to recognise these names, since one article may use several for the same place or person.",
      "examples": [
       {
        "fr": "Les ventes ont reculé dans tout l'Hexagone.",
@@ -35460,8 +35542,8 @@
    "level": "C2",
    "title": "Difficult agreements",
    "title_fr": "Les accords difficiles",
-   "goal": "Make the verb agree when grammar and meaning pull in different directions.",
-   "goal_fr": "Accorder le verbe quand la grammaire et le sens ne vont pas dans la même direction.",
+   "goal": "Make the verb agree when the grammar and the meaning don't match.",
+   "goal_fr": "Accorder le verbe quand la grammaire et le sens ne concordent pas.",
    "tip": "« La plupart des » looks singular, but it means many people or things, so the verb is plural: « la plupart sont partis ». « Plus d'un » means at least two and takes the singular, while « moins de deux » takes the plural. With « une foule de » and « une majorité de », both are right: the singular looks at the group, the plural at the people in it. Choose one and keep it to the end of the sentence.",
    "words": [
     "lx-accord-noun",
@@ -35723,7 +35805,7 @@
    "title_fr": "Choisir le mot juste",
    "goal": "Tell apart words that look alike, and avoid saying the same thing twice.",
    "goal_fr": "Distinguer les paronymes et éviter les pléonasmes.",
-   "tip": "Paronyms are words that look or sound alike but mean different things: « conjecture » (a guess) and « conjoncture » (the economic situation), « éminent » (distinguished) and « imminent » (about to happen). Native speakers mix them up too, and the slip is noticed. A pleonasm says the same thing twice: « monter en haut », « prévoir à l'avance ». Some are common in speech, but careful writing leaves out the extra words. Usage guides also advise against « voire même », since « voire » already means and even.",
+   "tip": "Paronyms are words that look or sound alike but mean different things: « conjecture » (a guess) and « conjoncture » (the economic situation), « éminent » (distinguished) and « imminent » (about to happen). Native speakers mix them up too. A pleonasm says the same thing twice: « monter en haut », « prévoir à l'avance ». Some are common in speech, but careful writing leaves out the extra words. Usage guides also advise against « voire même », since « voire » already means and even.",
    "words": [
     "lx-conjecture-noun",
     "lx-conjoncture-noun",
@@ -35916,7 +35998,7 @@
      "extra": [
       "perpètrent"
      ],
-     "why": "You « perpétuer » a tradition, and « perpétrer » a crime."
+     "why": "« Perpétuer » goes with a tradition, and « perpétrer » with a crime."
     },
     {
      "type": "build",
@@ -35960,7 +36042,7 @@
    "title_fr": "Le ne seul",
    "goal": "Use ne without pas where careful French allows it, and recognise the ne that negates nothing.",
    "goal_fr": "Employer ne sans pas là où le français soigné le permet, et reconnaître le ne qui ne nie rien.",
-   "tip": "Two different « ne » appear without « pas ». The first is a real negation, used alone with « savoir », « pouvoir », « oser », and « cesser », and in set phrases: « je ne saurais vous dire » (I couldn't tell you), « il ne cesse de pleuvoir », « si je ne m'abuse » (if I'm not mistaken). The second, the « ne explétif », negates nothing: careful French puts it after « avant que », « à moins que », « de peur que », and « craindre que », and in comparisons: « il est plus malin qu'on ne le croit ». Leave it out and the meaning stays the same; add « pas » and the meaning flips.",
+   "tip": "Two different « ne » appear without « pas ». The first is a real negation, used alone with « savoir », « pouvoir », « oser », and « cesser », and in set phrases: « je ne saurais vous dire » (I couldn't tell you), « il ne cesse de pleuvoir », « si je ne m'abuse » (if I'm not mistaken). The second, the « ne explétif », negates nothing: careful French puts it after « avant que », « à moins que », « de peur que », and « craindre que », and in comparisons: « il est plus malin qu'on ne le croit ». You can leave it out without changing the meaning, but if you add « pas », the sentence means the opposite.",
    "words": [
     "lx-savoir-verb",
     "lx-oser-verb",
@@ -36049,7 +36131,7 @@
      ]
     },
     {
-     "title": "Close relatives",
+     "title": "Related phrases",
      "title_fr": "Des tournures voisines",
      "text": "« Ne… guère » (hardly) is a formal « ne… pas beaucoup ». « Vous n'êtes pas sans savoir que » (as you are no doubt aware) is a double negative, so it means you do know; « vous n'êtes pas sans ignorer » is a common slip that says the opposite. After « il s'en est fallu de peu que » (it was a close call), the ne explétif is usual.",
      "examples": [
@@ -36209,7 +36291,7 @@
    "title_fr": "Les figures de style",
    "goal": "Recognise and use euphemism, hyperbole, litotes, and oxymoron.",
    "goal_fr": "Reconnaître et employer l'euphémisme, l'hyperbole, la litote et l'oxymore.",
-   "tip": "A figure of speech says more, less, or something other than what you mean. French speakers learn the names at school. Euphemism softens (« il nous a quittés » for he died). Hyperbole exaggerates (« je meurs de faim »). Litotes says less to mean more (« ce n'est pas mauvais » for it's good). An oxymoron joins opposites (« cette obscure clarté », Corneille). You'll meet them in speeches, ads, and the press, and in everyday talk.",
+   "tip": "French speakers learn the names of the figures of speech at school, and these four are common. Euphemism softens (« il nous a quittés » for he died). Hyperbole exaggerates (« je meurs de faim »). Litotes says less to mean more (« ce n'est pas mauvais » for it's good). An oxymoron joins opposites (« cette obscure clarté », Corneille). You'll meet them in speeches, ads, and the press, and in everyday talk.",
    "words": [
     "lx-euphemisme-noun",
     "lx-hyperbole-noun",
@@ -36247,7 +36329,7 @@
     {
      "title": "Softening: euphemism",
      "title_fr": "Adoucir : l'euphémisme",
-     "text": "Euphemisms are everywhere in public language: « un plan social » for job cuts, « le troisième âge » for old age, « un demandeur d'emploi » for someone out of work, « disparaître » for to die. Spotting them is part of reading the press critically.",
+     "text": "Euphemisms are common in public language: « un plan social » for job cuts, « le troisième âge » for old age, « un demandeur d'emploi » for someone out of work, « disparaître » for to die.",
      "examples": [
       {
        "fr": "L'entreprise annonce un plan social.",
@@ -36274,7 +36356,7 @@
     {
      "title": "Saying more or saying less",
      "title_fr": "Exagérer ou dire moins",
-     "text": "Hyperbole and litotes pull in opposite directions. Hyperbole is the everyday one: « c'est la fin du monde », « j'ai attendu des siècles ». Litotes works like 'not bad' in English: a negative that means a strong positive, as in « ce n'est pas donné » (it's expensive) or « il n'est pas idiot » (he's clever).",
+     "text": "Hyperbole is common in everyday speech: « c'est la fin du monde », « j'ai attendu des siècles ». Litotes works like 'not bad' in English: a negative that means a strong positive, as in « ce n'est pas donné » (it's expensive) or « il n'est pas idiot » (he's clever).",
      "examples": [
       {
        "fr": "J'ai attendu des siècles chez le médecin.",
@@ -36433,7 +36515,7 @@
    "title_fr": "Prononcer un discours",
    "goal": "Open, pace, and end a speech for a wedding, a prize, or a farewell.",
    "goal_fr": "Ouvrir, rythmer et conclure un discours de mariage, de remise de prix ou de départ.",
-   "tip": "A French speech opens by the rules. You greet the audience (« Mesdames, Messieurs »), thank them for coming, and say why you have the floor. After that, rhythm matters most. An « anaphore » starts several sentences with the same words, and a « gradation » climbs from a weak word to a strong one. A « question rhétorique » lets the audience answer in silence. Good written French avoids repeating itself, but listeners can't turn back a page, so a speech repeats on purpose.",
+   "tip": "A French speech usually opens the same way. You greet the audience (« Mesdames, Messieurs »), thank them for coming, and say why you have the floor. Three figures of speech give it rhythm. An « anaphore » starts several sentences with the same words, and a « gradation » goes from a weak word to a strong one. A « question rhétorique » lets the audience answer in silence. Good written French avoids repetition, but a speech uses it to help the audience follow.",
    "words": [
     "lx-discours-noun",
     "lx-honneur-noun",
@@ -36473,7 +36555,7 @@
     {
      "title": "Taking the floor",
      "title_fr": "Prendre la parole",
-     "text": "Greet people in order of rank, the highest first, by title, and everyone else last: « Madame la Maire, chers collègues, chers amis ». « Mesdames, Messieurs » and « Mesdames et Messieurs » are both right. « C'est avec » + feeling + « que » is a classic first line.",
+     "text": "Greet people in order of rank, the highest first, by title, and everyone else last: « Madame la Maire, chers collègues, chers amis ». « Mesdames, Messieurs » and « Mesdames et Messieurs » are both right. « C'est avec » + feeling + « que » is a common first line.",
      "examples": [
       {
        "fr": "Madame la Maire, chers collègues, chers amis, bonsoir.",
@@ -36493,7 +36575,7 @@
     {
      "title": "Three figures for rhythm",
      "title_fr": "Trois figures pour le rythme",
-     "text": "The first example repeats its opening words (« anaphore »), the second climbs (« gradation »), and the third asks a question that everyone in the room can answer (« question rhétorique »).",
+     "text": "The first example repeats its opening words (« anaphore »), the second goes from weak to strong (« gradation »), and the third asks a question that everyone in the room can answer (« question rhétorique »).",
      "examples": [
       {
        "fr": "Nous voulons la paix, nous voulons la justice, nous voulons vivre ensemble.",
@@ -36593,7 +36675,7 @@
       "acceptable"
      ],
      "answer": "géniale",
-     "why": "A « gradation » climbs, so the last word has to be the strongest. « Correcte » and « acceptable » would bring the sentence down.",
+     "why": "A « gradation » gets stronger and stronger, so the last word has to be the strongest. « Correcte » and « acceptable » would bring the sentence down.",
      "accept": [
       "brillante",
       "formidable",
@@ -36686,7 +36768,7 @@
   {
    "id": "c2-famous-lines",
    "level": "C2",
-   "title": "Catch famous lines",
+   "title": "Recognise famous lines",
    "title_fr": "Reconnaître les citations célèbres",
    "goal": "Recognise the quotations French speakers drop into conversation and headlines, and the twists they give them.",
    "goal_fr": "Reconnaître les citations que l'on glisse dans la conversation et les titres, et la façon dont on les détourne.",
@@ -36880,7 +36962,7 @@
      "extra": [
       "sait"
      ],
-     "why": "Pascal plays on two senses: « ses raisons » are motives, and « la raison » is reason. You « connaître » a thing; « savoir » is for facts and skills."
+     "why": "Pascal plays on two senses: « ses raisons » are motives, and « la raison » is reason. « Connaître » is to be familiar with something; « savoir » is for facts and skills."
     },
     {
      "type": "build",
@@ -36889,7 +36971,7 @@
      "extra": [
       "pluie"
      ],
-     "why": "« Le déluge » is the biblical Flood, so no ordinary rain will do."
+     "why": "The quotation always has « le déluge », the biblical Flood. « La pluie » is rain."
     },
     {
      "type": "translate",
@@ -36909,9 +36991,9 @@
    "level": "C2",
    "title": "When French drops the article",
    "title_fr": "L'absence d'article",
-   "goal": "Leave the article out, and hear what changes when it's there.",
-   "goal_fr": "Supprimer l'article et entendre ce qui change quand il est là.",
-   "tip": "French puts an article before almost every noun, so a noun without one stands out. After « avec » and « sans », a bare noun says how something is done: « avec patience », « sans bruit ». Add an adjective and the article usually comes back: « avec une patience infinie ». A thing normally keeps its article after « avec »: « un café avec du lait », but « sans lait ». « Par » with no article counts: « trois fois par semaine ». And a noun placed beside a name to say who or what it is often has none: « Paris, capitale de la France ».",
+   "goal": "Know when to leave the article out, and what changes when it's there.",
+   "goal_fr": "Savoir quand supprimer l'article, et ce qui change quand il est là.",
+   "tip": "French puts an article before almost every noun, but some constructions have none. After « avec » and « sans », a bare noun says how something is done: « avec patience », « sans bruit ». Add an adjective and the article usually comes back: « avec une patience infinie ». A thing normally keeps its article after « avec »: « un café avec du lait », but « sans lait ». « Par » with no article counts: « trois fois par semaine ». And a noun placed beside a name to say who or what it is often has none: « Paris, capitale de la France ».",
    "words": [
     "lx-patience-noun",
     "lx-bruit-noun",
@@ -36951,7 +37033,7 @@
     {
      "title": "Sans and ni",
      "title_fr": "Avec « sans » et « ni »",
-     "text": "« Sans » and « ni… ni » drop « un », « une », « du », « de la », and « des »: « sans sucre », « ni thé ni café ». After « être », the article stays: « ce n'est ni du thé ni du café ». After « sans », sense decides the number. A tree has many leaves, so « un arbre sans feuilles », but a question has one answer: « sans réponse ».",
+     "text": "« Sans » and « ni… ni » drop « un », « une », « du », « de la », and « des »: « sans sucre », « ni thé ni café ». After « être », the article stays: « ce n'est ni du thé ni du café ». After « sans », the meaning decides between singular and plural. A tree has many leaves, so « un arbre sans feuilles », but a question has one answer: « sans réponse ».",
      "examples": [
       {
        "fr": "Je prends mon café sans sucre.",
@@ -36992,7 +37074,7 @@
     {
      "title": "En, set phrases, and lists",
      "title_fr": "« En », locutions et énumérations",
-     "text": "« En » is nearly always followed by a bare noun: « en colère ». With an adjective, some phrases keep it (« en mauvais état », « en pleine forme »), and others change the preposition: « dans une colère noire ». Many set phrases have no article (« prendre congé », « rendre service »), and in a story, a list without articles moves faster.",
+     "text": "« En » is nearly always followed by a bare noun: « en colère ». With an adjective, some phrases keep it (« en mauvais état », « en pleine forme »), and others change the preposition: « dans une colère noire ». Many set phrases have no article (« prendre congé », « rendre service »), and a story can leave the articles out of a list to speed it up.",
      "examples": [
       {
        "fr": "Il est entré dans une colère noire.",
@@ -37155,7 +37237,7 @@
   {
    "id": "c2-one-phrase-words",
    "level": "C2",
-   "title": "Words that live in one phrase",
+   "title": "Words used in one phrase only",
    "title_fr": "Les mots d'une seule expression",
    "goal": "Recognise old words that survive in set phrases, and use those phrases in the right register.",
    "goal_fr": "Reconnaître des mots anciens qui survivent dans des locutions, et employer celles-ci dans le bon registre.",
@@ -37203,7 +37285,7 @@
     {
      "title": "Where they come from",
      "title_fr": "D'où elles viennent",
-     "text": "The law and the Church left many of them. « L'amende honorable » was a public confession of a crime. « Le chapitre » is the assembly of monks or canons, where some had a voice and others hadn't. « Fi ! » was a cry of disgust, and « faire fi de » is to treat something as if it were worth nothing.",
+     "text": "Many come from the law or the Church. « L'amende honorable » was a public confession of a crime. « Le chapitre » is the assembly of monks or canons, where some had a voice and others hadn't. « Fi ! » was a cry of disgust, and « faire fi de » is to treat something as if it were worth nothing.",
      "examples": [
       {
        "fr": "Faisant fi des conseils de son avocat, elle a tout avoué.",
@@ -37423,9 +37505,9 @@
    "level": "C2",
    "title": "Free indirect speech",
    "title_fr": "Le style indirect libre",
-   "goal": "Hear a character's thoughts inside the narration, and read the tenses historians and novelists play with.",
-   "goal_fr": "Entendre les pensées d'un personnage dans le récit et lire les temps dont jouent historiens et romanciers.",
-   "tip": "Novels often give a character's thoughts with no « il pensa que » and no quotation marks: « Elle relut la lettre. Qu'allait-elle répondre ? » The narrator still says « elle », but the question is hers. This is « le style indirect libre ». The tenses move back as in reported speech: the imparfait (past, a scene or a habit) for what she thinks now, the conditionnel (would do) for what comes later. Look for questions, exclamations, and spoken words such as « décidément » in the middle of the story. If you miss them, you may take a character's opinion for the author's.",
+   "goal": "Recognise a character's thoughts inside the narration, and the special uses of tenses in history books and novels.",
+   "goal_fr": "Reconnaître les pensées d'un personnage dans le récit et les emplois particuliers des temps chez les historiens et les romanciers.",
+   "tip": "Novels often give a character's thoughts with no « il pensa que » and no quotation marks: « Elle relut la lettre. Qu'allait-elle répondre ? » The narrator still says « elle », but the question is hers. This is « le style indirect libre ». The tenses move back as in reported speech: the imparfait (past, a description or a habit) for what she thinks now, the conditionnel (would do) for what comes later. Look for questions, exclamations, and spoken words such as « décidément » in the middle of the story. If you miss them, you may take a character's opinion for the author's.",
    "words": [
     "lx-recit-noun",
     "lx-personnage-noun",
@@ -37503,9 +37585,9 @@
      ]
     },
     {
-     "title": "Tenses that travel",
-     "title_fr": "Des temps qui voyagent",
-     "text": "The « futur historique » looks ahead from the past: this is what came next. The « imparfait narratif » does the opposite of what you were taught. With a precise date or time, it tells one finished event, and gives it weight.",
+     "title": "Narrative uses of tenses",
+     "title_fr": "Les emplois narratifs des temps",
+     "text": "The « futur historique » looks ahead from the past: this is what came next. The « imparfait narratif » is an exception to the usual rule. With a precise date or time, it tells one finished event, and makes it stand out.",
      "examples": [
       {
        "fr": "La ville ne s'en remettra jamais.",
@@ -37799,7 +37881,7 @@
       "étoient"
      ],
      "answer": "étoit",
-     "why": "In the imparfait (past, a scene or a habit), the ending -ait was written -oit: il étoit. « Étoient » is the old form of « étaient ».",
+     "why": "In the imparfait (past, a description or a habit), the ending -ait was written -oit: il étoit. « Étoient » is the old form of « étaient ».",
      "accept": [
       "estoit"
      ]
@@ -37954,7 +38036,7 @@
     {
      "title": "Set phrases you'll hear",
      "title_fr": "Les tournures figées",
-     "text": "A few subjonctif forms live on in set phrases. Three are everyday French: « coûte que coûte » (whatever it takes), « vaille que vaille » (somehow or other), « soit dit en passant » (incidentally). « Qui l'eût cru ? » (who'd have thought it?) and « ne fût-ce que » (if only) keep a literary ring.",
+     "text": "A few subjonctif forms live on in set phrases. Three are everyday French: « coûte que coûte » (whatever it takes), « vaille que vaille » (somehow or other), « soit dit en passant » (incidentally). « Qui l'eût cru ? » (who'd have thought it?) and « ne fût-ce que » (if only) still sound literary.",
      "examples": [
       {
        "fr": "Il faut réussir coûte que coûte.",

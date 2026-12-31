@@ -51,6 +51,7 @@ import app.ouilearn.ui.platform.SystemSettings
 import app.ouilearn.ui.platform.is24HourClock
 import app.ouilearn.ui.platform.nowMillis
 import app.ouilearn.ui.platform.percent
+import app.ouilearn.ui.platform.installedFrom
 import app.ouilearn.ui.platform.pointsWithMouse
 import app.ouilearn.ui.platform.rememberTimeFormatter
 import app.ouilearn.ui.res.Res
@@ -81,7 +82,6 @@ import app.ouilearn.ui.res.settings_gender_advanced_help
 import app.ouilearn.ui.res.settings_gender_typing
 import app.ouilearn.ui.res.settings_gender_typing_help
 import app.ouilearn.ui.res.settings_keep_screen_on
-import app.ouilearn.ui.res.settings_keep_screen_on_help
 import app.ouilearn.ui.res.settings_language
 import app.ouilearn.ui.res.settings_lesson_cards
 import app.ouilearn.ui.res.settings_lesson_cards_help
@@ -101,6 +101,8 @@ import app.ouilearn.ui.res.settings_mark_words_summary
 import app.ouilearn.ui.res.settings_max_reviews
 import app.ouilearn.ui.res.settings_mix_easier
 import app.ouilearn.ui.res.settings_mix_easier_help
+import app.ouilearn.ui.res.settings_mix_levels
+import app.ouilearn.ui.res.settings_mix_levels_help
 import app.ouilearn.ui.res.settings_new_per_day
 import app.ouilearn.ui.res.settings_new_wait
 import app.ouilearn.ui.res.settings_new_wait_help
@@ -110,11 +112,12 @@ import app.ouilearn.ui.res.settings_order_help
 import app.ouilearn.ui.res.settings_pause_new
 import app.ouilearn.ui.res.settings_pause_new_help
 import app.ouilearn.ui.res.settings_phrase_every
-import app.ouilearn.ui.res.settings_phrase_every_help
 import app.ouilearn.ui.res.settings_phrase_every_value
 import app.ouilearn.ui.res.settings_region_primary
 import app.ouilearn.ui.res.settings_reminder_enabled
 import app.ouilearn.ui.res.settings_reminder_time
+import app.ouilearn.ui.res.settings_update_reminder
+import app.ouilearn.ui.res.settings_update_reminder_help
 import app.ouilearn.ui.res.settings_reminders
 import app.ouilearn.ui.res.settings_retention
 import app.ouilearn.ui.res.settings_retention_help
@@ -247,7 +250,6 @@ internal fun GeneralFolder(
             stringResource(Res.string.settings_keep_screen_on),
             s.keepScreenOn,
             { v -> vm.update { it.copy(keepScreenOn = v) } },
-            stringResource(Res.string.settings_keep_screen_on_help),
         )
     }
     SectionHeader(stringResource(Res.string.settings_reminders))
@@ -276,6 +278,14 @@ internal fun GeneralFolder(
             },
             onAdd = { editingReminderIndex = -1 },
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
+        )
+    }
+    if (installedFrom()?.updatedByHand == true) {
+        SwitchRow(
+            stringResource(Res.string.settings_update_reminder),
+            s.updateReminder,
+            { v -> vm.update { it.copy(updateReminder = v) } },
+            stringResource(Res.string.settings_update_reminder_help),
         )
     }
 }
@@ -416,6 +426,12 @@ internal fun ContentFolder(
         { v -> vm.update { it.copy(genderAdvancedExceptions = v) } },
         stringResource(Res.string.settings_gender_advanced_help),
     )
+    SwitchRow(
+        stringResource(Res.string.settings_mix_levels),
+        s.mixLevels,
+        { v -> vm.update { it.copy(mixLevels = v) } },
+        stringResource(Res.string.settings_mix_levels_help),
+    )
     if (s.startLevel > Level.A1) {
         ActionRow(stringResource(Res.string.today_triage_title), stringResource(Res.string.settings_triage_summary), onTriage)
         SwitchRow(
@@ -478,7 +494,6 @@ internal fun ContentFolder(
             2f..10f,
             7,
             { oneIn.getValue(it.roundToInt().coerceIn(2, 10)) },
-            stringResource(Res.string.settings_phrase_every_help),
         ) { v -> vm.update { it.withPhraseEvery(v.roundToInt()) } }
     }
     SwitchRow(

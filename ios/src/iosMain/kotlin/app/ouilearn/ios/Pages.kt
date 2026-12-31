@@ -232,9 +232,6 @@ class Page internal constructor(
     /** A task, shown over the tabs with a close button rather than pushed on a tab's stack. */
     val isTask = isTaskRoute(route)
 
-    /** Setup, shown before the tabs. */
-    val isSetup = route == OnboardingRoute
-
     var title = ""
         private set
 

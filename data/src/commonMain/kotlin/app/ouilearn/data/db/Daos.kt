@@ -478,6 +478,16 @@ interface CardDao {
     )
     suspend fun untouchedAmong(ids: List<String>): List<String>
 
+    /** The sentence cards nobody studied, marked, or asked for, in any direction. */
+    @Query(
+        """
+        SELECT id, json FROM entries WHERE type = 'Sentence' AND id IN (
+            SELECT entryId FROM cards GROUP BY entryId HAVING MAX(state != 'New' OR flag != 'None' OR priority != 0) = 0
+        )
+        """
+    )
+    suspend fun untouchedSentences(): List<EntryJson>
+
     /**
      * Gives every word that lacks one a new [Direction.Listening] card, with the flag and priority of
      * its French to English card, so a word marked as known or ignored stays that way. A Not sure mark
@@ -917,6 +927,10 @@ interface CardDao {
         sentences: Boolean,
         limit: Int,
     ): Flow<Int>
+
+    /** Whether a card was ever answered in [direction]. One marked as known without a review doesn't count. */
+    @Query("SELECT EXISTS (SELECT 1 FROM reviews WHERE direction = :direction)")
+    suspend fun answered(direction: Direction): Boolean
 
     /**
      * Cards first shown from [since] up to, but not at, [until]. The day's counts stop at the end of

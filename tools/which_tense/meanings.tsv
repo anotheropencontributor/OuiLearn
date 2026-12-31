@@ -1,0 +1,99 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Written for OuiLearn and licensed CC BY-SA 4.0, like the decks it goes into (docs/LICENSING.md).
+
+right	also	reason	en	fr
+fs	fp		The futur proche is right too. It ties the event more closely to now, as something already planned or on its way.	Le futur proche convient aussi. Il rattache davantage le fait au présent, comme une chose déjà prévue ou déjà en route.
+fp	fs		The futur simple is right too. It sounds more like a promise or a plan for later, less tied to this moment.	Le futur simple convient aussi. Il fait plutôt penser à une promesse ou à un projet, moins lié à ce moment.
+fp	pc	about_to	The passé composé is right too. You’d be asking whether it has already happened.	Le passé composé convient aussi. On demanderait si c’est déjà arrivé.
+fs	pres		The présent is right too. In speech it often stands for a future that’s near or certain.	Le présent convient aussi. À l’oral, il remplace souvent un futur proche ou sûr.
+fs	pres	quand_fut	The présent is common in relaxed speech. Careful French uses the future here.	Le présent est courant dans la conversation. Le français soigné met ici le futur.
+fs	pres	order	The présent is right too. As an instruction, it’s more direct.	Le présent convient aussi. Comme consigne, il est plus direct.
+fs	pres	i_probable	The présent is right too. It would mean things are already so now.	Le présent convient aussi. Ce serait déjà vrai maintenant.
+fs	pres	i_sure	The présent is right too. It would mean things are already so now.	Le présent convient aussi. Ce serait déjà vrai maintenant.
+fs	cond		The conditionnel is right too. It would mean you wouldn’t do it even if you had the chance.	Le conditionnel convient aussi. On ne le ferait pas, même si l’occasion se présentait.
+fs	fa		The futur antérieur is right too. It stresses that this will be finished first.	Le futur antérieur convient aussi. Il souligne que ce sera terminé avant.
+fa	fs		The futur simple is right too. It says it will happen then, and the futur antérieur says it will be finished by then.	Le futur simple convient aussi. Il dit que cela arrivera à ce moment-là. Le futur antérieur dit que ce sera déjà terminé.
+fa	pres		The présent is right too. It speaks of how things are now, or of a date already set.	Le présent convient aussi. Il parle de la situation actuelle, ou d’une date déjà fixée.
+fa	pc	guess_fa	The passé composé is right too. It states a fact, and the futur antérieur makes a guess.	Le passé composé convient aussi. Il donne un fait, et le futur antérieur fait une supposition.
+fa	pc	sum_up	The passé composé is right too. It simply tells what happened. The futur antérieur adds the feeling of looking back over it all.	Le passé composé convient aussi. Il raconte simplement. Le futur antérieur ajoute l’idée d’un bilan.
+cond	condp	fut_past	The conditionnel passé is right too. Seen from the past, it stresses that it would be finished by then.	Le conditionnel passé convient aussi. Vu du passé, il souligne que ce serait alors terminé.
+cond	fp		The futur proche is right too. It asks plainly, and the conditionnel is more polite.	Le futur proche convient aussi. Il est plus direct, et le conditionnel est plus poli.
+cond	fs	fut_past	The futur simple is right too. It shows that this may still be to come as you tell it.	Le futur simple convient aussi. Il montre que la chose peut être encore à venir au moment où l’on parle.
+cond	fs	polite	The futur simple is right too. It asks plainly, and the conditionnel is more polite.	Le futur simple convient aussi. Il est plus direct, et le conditionnel est plus poli.
+cond	imp	fut_past	The imparfait is right too. In speech, it can stand for a plan that was already settled.	L’imparfait convient aussi. À l’oral, il peut parler d’un projet déjà décidé.
+cond	imp	polite	The imparfait is right too, and it’s polite as well.	L’imparfait convient aussi, et il est poli lui aussi.
+cond	pres		The présent is right too. It’s more direct, and the conditionnel is more polite.	Le présent convient aussi. Il est plus direct, et le conditionnel est plus poli.
+condp	cond		The conditionnel is right too. It would speak of now or later. The conditionnel passé speaks of a past that didn’t happen.	Le conditionnel convient aussi. Il parlerait de maintenant ou de plus tard. Le conditionnel passé parle d’un passé qui n’a pas eu lieu.
+condp	cond	seemed	The conditionnel is right too. « On dirait » says it looks like that now.	Le conditionnel convient aussi. « On dirait » veut dire que cela y ressemble maintenant.
+condp	cond	news_past	The conditionnel is right too. The rumour would then be that it’s happening now, or soon.	Le conditionnel convient aussi. D’après la rumeur, cela se ferait maintenant ou bientôt.
+condp	imp		The imparfait is right too. « Vous pouviez » can also be a reproach, and it’s more familiar.	L’imparfait convient aussi. « Vous pouviez » peut aussi être un reproche, plus familier.
+condp	pc		The passé composé is right too. It says that it did happen, or was tried. The conditionnel passé leaves it unreal.	Le passé composé convient aussi. Il dit que c’est arrivé, ou qu’on a essayé. Avec le conditionnel passé, cela reste irréel.
+condp	pc	news_past	The passé composé is right too. It gives the news as a fact, and the conditionnel passé stays careful.	Le passé composé convient aussi. Il donne la nouvelle comme un fait, et le conditionnel passé reste prudent.
+condp	subpp		The subjonctif plus-que-parfait is right too. In literary French it can replace the conditionnel passé, with the same meaning.	Le subjonctif plus-que-parfait convient aussi. Dans la langue littéraire, il peut remplacer le conditionnel passé, avec le même sens.
+imp	cond	said_imp	The conditionnel is right too. It would be about something still to come at that moment.	Le conditionnel convient aussi. Il parlerait d’une chose encore à venir à ce moment-là.
+imp	condp	nearly	The conditionnel passé is right too, with the same meaning. The imparfait makes it feel closer.	Le conditionnel passé convient aussi, avec le même sens. L’imparfait rend le fait plus proche.
+imp	pc		The passé composé is right too. It would see this as a finished event, from start to finish. The imparfait shows it as it was going on.	Le passé composé convient aussi. Il verrait cela comme un fait terminé, du début à la fin. L’imparfait le montre en cours.
+imp	pc	state	The passé composé is right too. It would mean a reaction at that point, or a period that’s over. The imparfait describes how things were.	Le passé composé convient aussi. Il parlerait d’une réaction à ce moment-là, ou d’une période terminée. L’imparfait décrit un état.
+imp	pc	habit	The passé composé is right too. It would sum up a period that’s over. The imparfait shows the habit from the inside.	Le passé composé convient aussi. Il résumerait une période terminée. L’imparfait montre l’habitude de l’intérieur.
+imp	pc	polite_imp	The passé composé is right too. It speaks of what the person did or tried to do. The imparfait is softer.	Le passé composé convient aussi. Il parle de ce qu’on a fait ou essayé de faire. L’imparfait est plus doux.
+imp	pqp		The plus-que-parfait is right too. It would put this earlier than the rest of the story.	Le plus-que-parfait convient aussi. Il placerait cela avant le reste de l’histoire.
+imp	pres		The présent is right too. It shows that this is still true as you say it.	Le présent convient aussi. Il montre que c’est encore vrai au moment où l’on parle.
+imp	ps		The passé simple is right too. It would make this an event in the story. The imparfait makes it a description.	Le passé simple convient aussi. Il en ferait un événement du récit. L’imparfait en fait une description.
+inf	sub	inf_same	The subjonctif is possible too. With the same person in both parts, the infinitif is lighter and more usual.	Le subjonctif est possible aussi. Quand la personne est la même, l’infinitif est plus léger et plus courant.
+inf	sub	inf_general	The subjonctif is right too. With « on », it still speaks of people in general. The infinitif is shorter.	Le subjonctif convient aussi. Avec « on », il parle encore des gens en général. L’infinitif est plus court.
+pa	imp		The imparfait is right too. The two things would then happen almost together.	L’imparfait convient aussi. Les deux faits arriveraient alors presque en même temps.
+pa	ps		The passé simple is right too. It sets the two events side by side. The passé antérieur stresses that the first was over.	Le passé simple convient aussi. Il met les deux faits côte à côte. Le passé antérieur souligne que le premier était terminé.
+pc	imp		The imparfait is right too. It would show this as still going on. The passé composé makes it an event.	L’imparfait convient aussi. Il montrerait l’action en cours. Le passé composé en fait un événement.
+pc	imp	had_to	The imparfait is right too. « Je devais » says it was planned, without saying whether it happened.	L’imparfait convient aussi. « Je devais » dit que c’était prévu, sans dire si cela s’est fait.
+pc	imp:narr		The imparfait is possible in writing. With a date or a time, writers sometimes use it for a single event, to slow it down. In speech, it’s the passé composé.	L’imparfait est possible à l’écrit. Avec une date ou un moment, on l’emploie parfois pour un fait unique, comme au ralenti. À l’oral, on met le passé composé.
+pc	pqp		The plus-que-parfait is right too. It would put this earlier than the rest of the story.	Le plus-que-parfait convient aussi. Il placerait cela avant le reste de l’histoire.
+pc	pres	si_done_if	The présent is right too. You’d be talking about something that may still happen.	Le présent convient aussi. On parlerait d’une chose qui peut encore arriver.
+pc	ps		The passé simple is right too. It turns the note into a page from a book.	Le passé simple convient aussi. Il donne à ces mots un air de livre.
+pca	pce	etre_either	Être is right too. It shows the result: the person is gone.	Être convient aussi. Il montre le résultat : la personne n’est plus là.
+pqp	cond		The conditionnel is right too. It would tell what was still to come: it never would happen.	Le conditionnel convient aussi. Il annoncerait la suite : cela n’arriverait jamais.
+pqp	imp		The imparfait is right too. It would be going on, or a habit, at the moment of the story. The plus-que-parfait puts it earlier.	L’imparfait convient aussi. L’action serait en cours, ou habituelle, au moment du récit. Le plus-que-parfait la place avant.
+pqp	imp	polite_imp	The imparfait is right too, and just as polite.	L’imparfait convient aussi, et il est tout aussi poli.
+pqp	imp:narr		The imparfait is possible in writing. With a date or a time, writers sometimes use it for a single event.	L’imparfait est possible à l’écrit. Avec une date ou un moment, on l’emploie parfois pour un fait unique.
+pqp	pc		The passé composé is right too. It places the event in the past without saying that it came before the rest.	Le passé composé convient aussi. Il place le fait dans le passé, sans dire qu’il vient avant le reste.
+pqp	pc	polite_imp	The passé composé is right too. It’s more direct, and the plus-que-parfait is more polite.	Le passé composé convient aussi. Il est plus direct, et le plus-que-parfait est plus poli.
+pqp	ps		The passé simple is right too. It would make this one of the events of the story. The plus-que-parfait puts it earlier.	Le passé simple convient aussi. Il en ferait un événement du récit. Le plus-que-parfait le place avant.
+pres	cond		The conditionnel is right too. It would only be what people say.	Le conditionnel convient aussi. Ce ne serait qu’une rumeur.
+pres	fp		The futur proche is right too. It would speak of what’s coming.	Le futur proche convient aussi. Il parlerait de ce qui va venir.
+pres	fs		The futur simple is right too. It would speak of what’s still to come.	Le futur simple convient aussi. Il parlerait de ce qui est encore à venir.
+pres	imp	si_real_if	The imparfait is right too. It makes the idea less likely, or more polite.	L’imparfait convient aussi. Il rend l’idée moins probable, ou plus polie.
+pres	pc		The passé composé is right too. It would tell what has happened up to now. The présent says how things are.	Le passé composé convient aussi. Il dirait ce qui est arrivé jusqu’ici. Le présent dit ce qui est vrai maintenant.
+pres	sub		The subjonctif is right too. It treats this as something you accept or react to, and the indicatif gives it as a fact.	Le subjonctif convient aussi. On y voit une chose qu’on accepte ou qu’on juge. L’indicatif en fait un fait.
+ps	cond		The conditionnel is right too. Seen from that moment, it would tell what was still to come.	Le conditionnel convient aussi. Vu de ce moment-là, il annoncerait la suite.
+ps	imp		The imparfait is right too. It would show this as still going on. The passé simple makes it an event.	L’imparfait convient aussi. Il montrerait l’action en cours. Le passé simple en fait un événement.
+ps	imp:narr		The imparfait is right too. With a date, or right after « à peine » or « n’avait pas fini », writers sometimes use it for a single event, to slow it down.	L’imparfait convient aussi. Avec une date, ou juste après « à peine » ou « n’avait pas fini », on l’emploie parfois pour un fait unique, comme au ralenti.
+ps	pqp		The plus-que-parfait is right too. It would put this earlier than the rest of the story.	Le plus-que-parfait convient aussi. Il placerait cela avant le reste de l’histoire.
+sub	cond		The conditionnel is right too. It imagines such a person or thing. The subjonctif says what it has to be like.	Le conditionnel convient aussi. Il imagine cette personne ou cette chose. Le subjonctif dit comment elle doit être.
+sub	cond	sp_superl	The conditionnel is right too. It would only be a possibility.	Le conditionnel convient aussi. Ce ne serait qu’une possibilité.
+sub	fs	s_look	The futur simple is right too. It sounds surer that you’ll find one.	Le futur simple convient aussi. On paraît plus sûr de le trouver.
+sub	imp	s_aim	The imparfait is right too. It would be the result: people really could. The subjonctif gives the aim.	L’imparfait convient aussi. Ce serait le résultat : c’était vraiment possible. Le subjonctif donne le but.
+sub	pres		The indicatif is right too. It gives this as a fact, or as something you believe. The subjonctif keeps some distance.	L’indicatif convient aussi. On le donne comme un fait, ou comme une chose qu’on croit. Le subjonctif garde une distance.
+sub	pres	s_look	The indicatif is right too. It would mean you know that such a one exists.	L’indicatif convient aussi. On saurait alors que cela existe.
+sub	pres	s_exists	The indicatif is right too. The subjonctif sounds more doubtful, and more formal.	L’indicatif convient aussi. Le subjonctif marque plus de doute, dans un style plus soutenu.
+sub	pres	s_judge	The indicatif is right too, with another meaning: you realise that it’s so. With the subjonctif, you find it natural.	L’indicatif convient aussi, avec un autre sens : on se rend compte que c’est vrai. Avec le subjonctif, on trouve cela normal.
+sub	pres	sp_superl	The indicatif is right too. It gives this as a plain fact, and the subjonctif as your own judgement.	L’indicatif convient aussi. Il en fait un simple fait, et le subjonctif un jugement personnel.
+subp	pc		The passé composé is right too. It gives this more as a fact. The subjonctif passé keeps some distance.	Le passé composé convient aussi. Il en fait plutôt un fait. Le subjonctif passé garde une distance.
+subp	sub		The subjonctif présent is right too. It would be about that same moment, or later. The subjonctif passé says it’s already done.	Le subjonctif présent convient aussi. Il parlerait du même moment, ou de plus tard. Le subjonctif passé dit que c’est déjà fait.
+subp	sub	sp_by	The subjonctif présent is right too, and more usual in speech. The subjonctif passé stresses that it has to be finished.	Le subjonctif présent convient aussi, et il est plus courant à l’oral. Le subjonctif passé souligne que la chose doit être finie.
+imp	pc	ongoing_when	The passé composé is right too, but the meaning changes. It would say that this came next, as a reaction. The imparfait says that it was already going on.	Le passé composé convient aussi, mais le sens change. Il dirait que c’est venu ensuite, en réaction. L’imparfait dit que c’était déjà en cours.
+pres	sub	i_sure	The subjonctif is right too. It’s more formal, and the word « doute » brings it in. The indicatif stresses that it’s certain.	Le subjonctif convient aussi, dans un style plus soutenu : c’est le mot « doute » qui l’amène. L’indicatif insiste sur la certitude.
+cond	condp	si_unreal_then	The conditionnel passé is right too. It would place the result in the past and not now.	Le conditionnel passé convient aussi. Il placerait la suite dans le passé et non maintenant.
+sub	pres	s_doubt	The indicatif is possible too. It would show that the speaker takes it as true, whoever doubts it.	L’indicatif est possible aussi. Il montrerait que celui qui parle tient la chose pour vraie, même si d’autres en doutent.
+ps	pc	ps_length	The passé composé is right too. People tell history with it in speech and in newspapers. The passé simple is for books.	Le passé composé convient aussi. On raconte l’histoire ainsi à l’oral et dans les journaux. Le passé simple est celui des livres.
+subp	sub	sp_wish	The subjonctif présent is right too, with the same meaning. The subjonctif passé stresses that it’s over.	Le subjonctif présent convient aussi, avec le même sens. Le subjonctif passé insiste sur le fait que c’est fini.
+sub	pres	s_order	The indicatif is right too, with another meaning: someone claims that it’s so. With the subjonctif, they demand it.	L’indicatif convient aussi, avec un autre sens : on affirme que c’est vrai. Avec le subjonctif, on l’exige.
+pres	subp		The subjonctif passé is right too. After « le premier », it adds a personal judgement.	Le subjonctif passé convient aussi. Après « le premier », il ajoute un jugement personnel.
+cond	fa	fut_past	The futur antérieur is right too. Seen from that point, it would already be done.	Le futur antérieur convient aussi. Vu de ce moment-là, ce serait déjà fait.
+pres	sub	i_realise	The subjonctif is right too, with another meaning: you ask them to find it natural. The indicatif gives it as a fact.	Le subjonctif convient aussi, avec un autre sens : on leur demande de trouver cela normal. L’indicatif en fait un fait.
+sub	pres	s_far	The indicatif is right too. It states the idea plainly, and the subjonctif keeps it at a distance.	L’indicatif convient aussi. Il énonce simplement l’idée, et le subjonctif la tient à distance.
+sub	pres	s_nier	The indicatif is possible too. It would show that the speaker takes it as true.	L’indicatif est possible aussi. Il montrerait que celui qui parle tient la chose pour vraie.
+sub	cond	s_exists	The conditionnel is right too. It sounds more tentative. The subjonctif goes with saying that there’s nobody.	Le conditionnel convient aussi. Il est plus prudent. Le subjonctif va avec l’idée qu’il n’y a personne.
+sub	pres	s_needs	The indicatif is possible too. It says that the plan takes this as a fact. The subjonctif says that the plan needs it to be so.	L’indicatif est possible aussi. Le plan tient alors la chose pour vraie. Avec le subjonctif, il a besoin qu’elle le soit.
+fa	pres	fa_first	The présent is common in relaxed speech. Careful French uses a future here.	Le présent est courant dans la conversation. Le français soigné met ici un futur.
+condp	pc	would_have	The passé composé is right too. « Elle a pu croire » means that perhaps she did. The conditionnel passé says that she could have, but didn’t.	Le passé composé convient aussi. « Elle a pu croire » veut dire que c’est peut-être arrivé. Avec le conditionnel passé, cela n’est pas arrivé.

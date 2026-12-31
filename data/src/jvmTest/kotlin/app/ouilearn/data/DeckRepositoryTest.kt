@@ -17,6 +17,7 @@ import androidx.sqlite.SQLiteDriver
 import androidx.sqlite.SQLiteStatement
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import app.ouilearn.core.answer.AnswerChecker
+import app.ouilearn.core.answer.CardPrompt
 import app.ouilearn.core.answer.Verdict
 import app.ouilearn.core.deck.Alternative
 import app.ouilearn.core.deck.AlternativeTarget
@@ -263,6 +264,46 @@ class DeckRepositoryTest {
     }
 
     @Test
+    fun aWordWithTheSameEnglishIsMarkedFairly() = runBlocking {
+        val deck = DeckParser.parse(SourceAssets().read("deck/frequency.json"))
+        val ids = listOf(
+            "lx-billetterie-noun", "lx-guichet-noun", "lx-etoile-noun", "lx-star-noun", "lx-homme-noun",
+            "lx-soudain-adv", "lx-subitement-adv", "lx-brusquement-adv", "lx-chercher-verb", "lx-rechercher-verb",
+            "lx-mec-noun", "lx-amoureux-noun", "lx-gamin-noun", "lx-mioche-noun", "lx-chevreau-noun",
+        )
+        val cards = deck.entries.filter { it.id in ids }.associateBy { it.id }
+        assertEquals(ids.toSet(), cards.keys)
+        val fresh = memoryDatabase()
+        try {
+            DeckInstaller(fresh).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = cards.values.toList()))
+            val answers = DeckRepository(fresh, SettingsRepository(testSettingsStore()), ContentRepository(SourceAssets())).answers
+            suspend fun check(typed: String, id: String) = cards.getValue(id).let { card ->
+                AnswerChecker(formsOf = answers.readingsOf(typed)).checkFrench(typed, card, Region.France, answers.sameMeaning(card, typed), answers.mixedUp(card, typed)).verdict
+            }
+            // Both are a ticket office, so one for the other is a near miss, and the line says why.
+            assertEquals(Verdict.Close, check("un guichet", "lx-billetterie-noun"))
+            assertEquals(Verdict.Close, check("une billetterie", "lx-guichet-noun"))
+            val line = answers.typedWord("un guichet", cards.getValue("lx-billetterie-noun"))!!.difference!!
+            assertTrue("billetterie" in line && "guichet" in line)
+            // Two words that say the same in any sentence are both right.
+            assertEquals(Verdict.Alternative, check("subitement", "lx-soudain-adv"))
+            assertEquals(Verdict.Close, check("brusquement", "lx-soudain-adv"))
+            // « Rechercher » is only one way to look for something.
+            assertEquals(Verdict.Close, check("rechercher", "lx-chercher-verb"))
+            assertEquals(Verdict.SameEnglish, check("chercher", "lx-rechercher-verb"))
+            // The bracket that names « mon mec » or says which kid is meant keeps the other words for it right.
+            assertEquals(Verdict.SameEnglish, check("un amoureux", "lx-mec-noun"))
+            assertEquals(Verdict.SameEnglish, check("un mioche", "lx-gamin-noun"))
+            assertEquals(Verdict.Wrong, check("un chevreau", "lx-gamin-noun"))
+            // The prompt says which star it means, and keeps the word itself back.
+            assertEquals("star (in the sky)", CardPrompt.meanings(cards.getValue("lx-etoile-noun"), 2).first())
+            assertEquals(listOf("man", "(l'…) mankind"), CardPrompt.meanings(cards.getValue("lx-homme-noun"), 2))
+        } finally {
+            fresh.close()
+        }
+    }
+
+    @Test
     fun theSingularOfAPluralTitleIsStillItsWord() = runBlocking {
         fun noun(id: String, term: String, vararg en: String, gender: Gender) =
             Entry(id = id, type = EntryType.Word, level = Level.B1, term = term, en = en.toList(), pos = "nom", gender = gender)
@@ -482,6 +523,19 @@ class DeckRepositoryTest {
         assertEquals(WordsNamed(mapOf("petit" to AlternativeTarget.Card("small")), mapOf("petit" to LinkedNoun("un petit / une petite"))), deck.namedBeside(tall))
         assertEquals("a card the deck names itself", mapOf("voiture" to LinkedNoun("une voiture")), deck.namedBeside(deck.get("char")!!).nouns)
         assertEquals("the regional word that points here", LinkedNoun("un char"), deck.taughtBeside("car").single().noun)
+    }
+
+    /** The noun « un brun » has no card, so « une brune » opens the adjective and still shows the noun. */
+    @Test
+    fun theOtherGenderOpensItsCardWithItsArticle() = runBlocking {
+        val brunette = Entry(
+            id = "brune", type = EntryType.Word, level = Level.B1, term = "brune", en = listOf("brunette"), pos = "nom", gender = Gender.Feminine,
+            counterparts = listOf(Alternative("brun", gender = Gender.Masculine, card = "brun")),
+        )
+        val dark = Entry(id = "brun", type = EntryType.Word, level = Level.A1, term = "brun", en = listOf("dark-haired"), pos = "adjectif", feminine = listOf("brune"))
+        DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = listOf(brunette, dark)))
+        assertEquals(WordsNamed(mapOf("brun" to AlternativeTarget.Card("brun")), mapOf("brun" to LinkedNoun("un brun"))), deck.namedBeside(deck.get("brune")!!))
+        assertEquals("it isn't another way to say it", emptyList<String>(), deck.answers.sameMeaning(brunette, "un brun"))
     }
 
     @Test

@@ -13,12 +13,15 @@ package app.ouilearn.data
 
 import app.ouilearn.core.deck.Alternative
 import app.ouilearn.core.deck.Deck
+import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.Topic
+import app.ouilearn.core.placement.FirstWords
 import app.ouilearn.core.srs.CardState
+import app.ouilearn.core.srs.Rating
 import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
@@ -577,6 +580,81 @@ class SessionRulesTest {
 
     // A beginner's first cards
 
+    /** « Bonjour » takes turns with a topic in focus, put first or mixed in, instead of waiting for all its words. */
+    @Test
+    fun aTopicDoesNotHoldBackTheFirstWords() = runBlocking {
+        val said = NewCardReader.FIRST_WORDS
+        install("frequency", words("f", Level.A1, 40) + said.filter { it.startsWith("lx-") }.map { entry(it, Level.A1, rank = 500) })
+        install("core", phrases("p", Level.A1, 40) + said.filter { !it.startsWith("lx-") }.map { entry(it, Level.A1, type = EntryType.Expression) })
+        install("topics", words("h", Level.A1, 40), mapOf("health" to (1..40).map { "h$it" }))
+        val a1 = settings.copy(newPerDay = 6, startLevel = Level.A1)
+        val first = a1.copy(topics = setOf("health"), firstTopics = setOf("health"))
+        assertEquals(listOf("bonjour", "h1", "lx-oui-adv", "h2", "merci", "h3"), fresh(first))
+        for (order in listOf(NewCardOrder.ByLevel, NewCardOrder.ByFrequency)) {
+            val mixed = fresh(a1.copy(topics = setOf("health"), newCardOrder = order))
+            assertEquals("$order", said.take(3), mixed.filterIndexed { i, _ -> i % 2 == 0 })
+            assertTrue("$order", mixed.filterIndexed { i, _ -> i % 2 == 1 }.none { it in said })
+        }
+
+        assertTrue("above A1", fresh(first.copy(startLevel = Level.A2)).none { it in said })
+        assertTrue("without A1", fresh(first.copy(levels = setOf(Level.A2))).none { it in said })
+        assertEquals("without expressions", listOf("lx-oui-adv", "h1", "lx-non-adv", "h2", "h3", "h4"), fresh(first.copy(types = setOf(EntryType.Word))))
+        assertTrue("without a topic", fresh(a1).none { it == "lx-oui-adv" })
+        assertTrue("in a topic's own session", fresh(first, topic = "health").all { it.startsWith("h") })
+
+        start("bonjour")
+        repo.setFlag("lx-oui-adv", Flag.Ignored, settings, now = noon)
+        repo.prioritise("f9")
+        assertEquals("met, left out, or after a word asked for", listOf("f9", "merci", "h1", "lx-non-adv", "h2", "s-il-vous-plait"), fresh(first.copy(directions = StudyDirections.FrenchToEnglish)))
+        db.entries().upsert(listOf(entry("user-1", Level.C1).toEntity(DeckRepository.CUSTOM_DECK, custom = true, now = 1)))
+        db.cards().insertIfMissing(DeckInstaller.newCards("user-1"))
+        assertEquals("after the learner's own", listOf("f9", "user-1", "merci"), fresh(a1.copy(topics = setOf("health"), directions = StudyDirections.FrenchToEnglish)).take(3))
+    }
+
+    /** With a topic put first, « bonjour » in English comes once the other first words are met, and not after the whole topic. */
+    @Test
+    fun aFirstWordComesBackInEnglishBeforeALongTopicEnds() = runBlocking {
+        val said = NewCardReader.FIRST_WORDS
+        install("core", said.map { entry(it, Level.A1, type = EntryType.Expression) })
+        install("topics", words("h", Level.A1, 90), mapOf("health" to (1..90).map { "h$it" }))
+        val first = settings.copy(newPerDay = 6, startLevel = Level.A1, topics = setOf("health"), firstTopics = setOf("health"))
+        suspend fun greetings(s: Settings = first) = session(s).cards.fresh().filter { it.entryId in said }.map { it.entryId to it.direction }
+        for (id in said.dropLast(1)) start(id)
+        assertEquals(listOf(said.last() to Direction.Recognition, said[0] to Direction.Production, said[1] to Direction.Production), greetings())
+        assertEquals("without English to French", listOf(said.last() to Direction.Recognition), greetings(first.copy(directions = StudyDirections.FrenchToEnglish)))
+        start(said.last(), at = noon)
+        start(said[0], at = noon)
+        assertEquals("met today", listOf(said[1], said[2]), greetings().map { it.first })
+    }
+
+    /** Setup teaches « oui », which is then started. A learner who skipped it has it right after « bonjour ». */
+    @Test
+    fun ouiComesAfterBonjourUnlessSetupTaughtIt() = runBlocking {
+        fun deck(id: String) = DeckParser.parse(SourceAssets().read("deck/$id.json"))
+        DeckInstaller(db).install(deck("core"))
+        DeckInstaller(db).install(deck("frequency"))
+        val a1 = settings.copy(newPerDay = 20, startLevel = Level.A1)
+        val orders = listOf(NewCardOrder.ByLevel, NewCardOrder.ByFrequency)
+        for (region in listOf(Region.France, Region.Quebec)) for (order in orders) {
+            val skipped = fresh(a1.copy(region = region, newCardOrder = order))
+            assertEquals("$region $order", listOf("bonjour", "lx-oui-adv"), skipped.take(2))
+            assertEquals("$region $order", 1, skipped.count { it == "lx-oui-adv" })
+            if (order == NewCardOrder.ByLevel) assertTrue("$region: $skipped", "bienvenue-chez-nous" in skipped)
+        }
+        val usual = fresh(a1)
+        val oneInFive = fresh(a1.withPhraseEvery(5))
+        assertEquals(listOf("bonjour", "lx-oui-adv"), oneInFive.take(2))
+
+        val card = db.cards().forEntry(FirstWords.id(Level.A1)).first { it.direction == Direction.Recognition }
+        repo.grade(card, Rating.Good, a1, durationMs = 1_000, now = noon)
+        for (order in orders) {
+            val after = fresh(a1.copy(newCardOrder = order))
+            assertEquals("$order", "bonjour", after.first())
+            assertTrue("$order", "lx-oui-adv" !in after)
+        }
+        assertEquals("the rest stays as it was", usual.filter { it != "lx-oui-adv" }.take(15), fresh(a1).take(15))
+    }
+
     private val opening = NewCardReader.OPENING_WORDS
 
     /** The opening words far down by frequency, behind thirty others. */
@@ -594,7 +672,7 @@ class SessionRulesTest {
         assertEquals("without the level", 0, among(a1.copy(levels = setOf(Level.A2))))
         assertEquals("without words", 0, among(a1.copy(types = setOf(EntryType.Expression))))
         assertEquals("without the deck", 0, among(a1.copy(decks = setOf("core"))))
-        assertEquals("with a topic in focus", 0, among(a1.copy(topics = setOf("few"))))
+        assertEquals("only « oui » and « non » with a topic in focus", setOf("lx-oui-adv", "lx-non-adv"), fresh(a1.copy(topics = setOf("few"))).filter { it in opening }.toSet())
         assertEquals("in a topic", 0, among(a1, topic = "few"))
         assertEquals("in the recommended order", 0, among(a1.copy(newCardOrder = NewCardOrder.ByLevel)))
     }
@@ -638,12 +716,12 @@ class SessionRulesTest {
         assertEquals("A2", listOf("g1", "g2", "g3", "g4"), fresh(settings).take(4))
     }
 
-    /** Then every other card is one until card 150, and what is left is shared out over the rest of the level. */
+    /** « Oui » is one of them. Then every other card is one until card 150, and what is left is shared out over the rest of the level. */
     @Test
     fun aBeginnersFirstCardsHaveAnExpressionInEveryTwo() = runBlocking {
         installOpening()
         install("core", phrases("p", Level.A1, 130))
-        val first = fresh(settings.copy(startLevel = Level.A1, newPerDay = 180)).map { it.startsWith("p") }
+        val first = fresh(settings.copy(startLevel = Level.A1, newPerDay = 180)).map { it.startsWith("p") || it == "lx-oui-adv" }
         assertEquals(8 + 71, first.take(150).count { it })
         assertTrue(first.take(8).all { it })
         assertTrue(first.subList(8, 150).chunked(2).all { it.count { p -> p } == 1 })

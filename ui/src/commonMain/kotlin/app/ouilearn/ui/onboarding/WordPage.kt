@@ -154,7 +154,7 @@ private fun WordCard(first: FirstWord, saving: Boolean, keys: Boolean, onSpeak: 
                 if (revealed) {
                     SetupTip(stringResource(Res.string.setup_tip_back_title), stringResource(Res.string.setup_tip_back), pointsDown = false)
                     Spacer(Modifier.height(Spacing.l))
-                    RatingBar(StudyUiState(loading = false, settings = settings, card = card, entry = entry, revealed = true, intervals = intervals), ::answer)
+                    RatingBar(StudyUiState(loading = false, settings = settings, card = card, entry = entry, revealed = true, intervals = intervals), { answer(it) })
                 } else {
                     SetupTip(stringResource(Res.string.setup_tip_front_title), stringResource(Res.string.setup_tip_front), pointsDown = true)
                     Spacer(Modifier.height(Spacing.xs))

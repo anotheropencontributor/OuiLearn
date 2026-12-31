@@ -60,7 +60,7 @@ object FirstWeeksOffer {
 
     /** Whether the learner still has the routine that everyone starts with, and no other, and hasn't been asked. */
     fun isOpen(settings: Settings, courses: List<KeptCourse>): Boolean =
-        settings.onboarded && KEY !in settings.declinedOffers && courses.isEmpty() && settings.savedRoutines.isEmpty() && settings.routine.name == null && settings.routine.asksTheSameAs(Routine())
+        settings.onboarded && KEY !in settings.declinedOffers && courses.isEmpty() && settings.savedRoutines.isEmpty() && settings.besideRoutines.isEmpty() && settings.routine.name == null && settings.routine.asksTheSameAs(Routine())
 
     /** Whether now is the time, with [studiedBefore] study days before today, and [done] lessons and texts. */
     fun isTime(studiedBefore: Int, done: Int, today: TodayProgress): Boolean =

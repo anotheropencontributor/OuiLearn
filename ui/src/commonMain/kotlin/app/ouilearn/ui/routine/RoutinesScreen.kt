@@ -16,9 +16,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -27,10 +30,13 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.MoreVert
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -42,6 +48,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
@@ -53,11 +60,11 @@ import app.ouilearn.core.routine.Course
 import app.ouilearn.core.routine.ReadyMade
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineCode
-import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.data.KeptCourse
 import app.ouilearn.data.Settings
-import app.ouilearn.data.hasRoomToUse
+import app.ouilearn.data.freeNumber
+import app.ouilearn.data.weekInUse
 import app.ouilearn.ui.components.Chevron
 import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.GroupHeading
@@ -74,6 +81,7 @@ import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.TWO_PANE_WIDTH
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.rememberFoldColumns
 import app.ouilearn.ui.components.shownAtFirst
@@ -90,6 +98,8 @@ import app.ouilearn.ui.res.routine_more_steps
 import app.ouilearn.ui.res.routine_new
 import app.ouilearn.ui.res.routine_off
 import app.ouilearn.ui.res.routine_paste
+import app.ouilearn.ui.res.routine_pause
+import app.ouilearn.ui.res.routine_put_first
 import app.ouilearn.ui.res.routine_ready_expressions
 import app.ouilearn.ui.res.routine_ready_gender
 import app.ouilearn.ui.res.routine_ready_small_words
@@ -100,13 +110,18 @@ import app.ouilearn.ui.res.routine_steps_count
 import app.ouilearn.ui.res.routine_title
 import app.ouilearn.ui.res.routine_week
 import app.ouilearn.ui.res.routines_full
+import app.ouilearn.ui.res.routines_in_use
 import app.ouilearn.ui.res.routines_more
+import app.ouilearn.ui.res.routines_most_mine
 import app.ouilearn.ui.res.routines_none
+import app.ouilearn.ui.res.routines_none_saved
 import app.ouilearn.ui.res.routines_note
+import app.ouilearn.ui.res.routines_off
 import app.ouilearn.ui.res.routines_ready
 import app.ouilearn.ui.res.routines_saved
 import app.ouilearn.ui.res.routines_step_days
 import app.ouilearn.ui.res.routines_title
+import app.ouilearn.ui.res.routines_together
 import app.ouilearn.ui.res.routines_unnamed
 import app.ouilearn.ui.theme.Spacing
 import org.jetbrains.compose.resources.StringResource
@@ -117,19 +132,19 @@ import org.jetbrains.compose.resources.stringResource
  * The routine in use, the saved ones, and a few to start from. A wide page has the last two side by side,
  * each routine with its steps, so that they can be compared without opening them.
  * [onOpen] shows one, from its code, before anything changes, [onCourse] one in weeks, from its ID, and
- * [onFirstWeeks] the plan for the first two weeks.
+ * [onFirstWeeks] the plan for the first two weeks. [onInUse] opens the page of one in use, by its number.
  */
 @Composable
-fun RoutinesScreen(onBack: () -> Unit, onOpen: (code: String) -> Unit, onCourse: (id: String) -> Unit, onPaste: () -> Unit, onFirstWeeks: () -> Unit) {
+fun RoutinesScreen(onBack: () -> Unit, onOpen: (code: String) -> Unit, onCourse: (id: String) -> Unit, onPaste: () -> Unit, onFirstWeeks: () -> Unit, onInUse: (Int?) -> Unit) {
     val vm = routineViewModel()
     val settings by vm.settings.collectAsStateWithLifecycle()
     val courses by vm.courses.collectAsStateWithLifecycle()
-    // The one being renamed, by the ID of one in weeks or the [renameKey] of another. The dialog stands
+    // The one being renamed, by the ID of one in weeks, the [inUseKey] of one in use, or the [renameKey] of another. The dialog stands
     // outside the columns, or a phone turned while a name is typed would empty it.
     var renamed by rememberSaveable { mutableStateOf<String?>(null) }
     // The page waits for the names of topics, lessons, and texts, rather than changing them under the eyes.
-    val plans = remember(settings?.savedRoutines, settings?.startLevel) {
-        settings?.let { s -> Routine(items = s.savedRoutines.flatMap { it.items } + ReadyMade.of(s.startLevel).flatMap { it.routine(s.startLevel, "").items }) }
+    val plans = remember(settings?.savedRoutines, settings?.routinesInUse, settings?.startLevel) {
+        settings?.let { s -> Routine(items = (s.savedRoutines + s.routinesInUse).flatMap { it.items } + ReadyMade.of(s.startLevel).flatMap { it.routine(s.startLevel, "").items }) }
     }
     val titles = plans?.let { rememberStepTitles(it) }
     ComeInWith(ready = settings != null && courses != null && titles != null)
@@ -143,15 +158,16 @@ fun RoutinesScreen(onBack: () -> Unit, onOpen: (code: String) -> Unit, onCourse:
                 val scroll = rememberScrollState()
                 ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.padding(padding).fillMaxSize()) {
                     Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl)) {
-                        InUseNow(s.routine)
+                        if (s.besideRoutines.isEmpty()) InUseNow(s.routine)
+                        else SeveralInUse(s, names, vm, columns, onInUse) { one -> renamed = one.course?.takeIf { id -> weeks.any { it.id == id } } ?: one.inUseKey }
                         if (columns) {
                             val sides = rememberFoldColumns(Spacing.xxl)
                             Row(Modifier.padding(top = Spacing.xl).then(sides.modifier), horizontalArrangement = Arrangement.spacedBy(sides.gap)) {
-                                Saved(s, weeks, names, vm, columns, onBack, onOpen, onCourse, onPaste, { renamed = it }, Modifier.weight(sides.first))
+                                Saved(s, weeks, names, vm, columns, onBack, onOpen, onCourse, onPaste, onInUse, { renamed = it }, Modifier.weight(sides.first))
                                 Ready(s, weeks, names, columns, onOpen, onFirstWeeks, Modifier.weight(sides.second))
                             }
                         } else {
-                            Saved(s, weeks, names, vm, columns, onBack, onOpen, onCourse, onPaste, { renamed = it }, Modifier.padding(top = Spacing.xl))
+                            Saved(s, weeks, names, vm, columns, onBack, onOpen, onCourse, onPaste, onInUse, { renamed = it }, Modifier.padding(top = Spacing.xl))
                             Ready(s, weeks, names, columns, onOpen, onFirstWeeks, Modifier.padding(top = Spacing.l))
                         }
                         Quiet(stringResource(Res.string.routines_note), Modifier.padding(top = Spacing.l))
@@ -162,11 +178,12 @@ fun RoutinesScreen(onBack: () -> Unit, onOpen: (code: String) -> Unit, onCourse:
     }
     renamed?.let { key ->
         val course = courses?.firstOrNull { it.id == key }
+        val used = settings?.routinesInUse?.firstOrNull { it.inUseKey == key }
         val routine = settings?.savedRoutines?.firstOrNull { it.renameKey == key }
-        if (course == null && routine == null) return@let
-        RenameDialog((if (course != null) course.course.name else routine?.name).orEmpty(), onDismiss = { renamed = null }) { name ->
+        if (course == null && used == null && routine == null) return@let
+        RenameDialog((if (course != null) course.course.name else (used ?: routine)?.name).orEmpty(), onDismiss = { renamed = null }) { name ->
             renamed = null
-            if (course != null) vm.renameCourse(course.id, name) else if (routine != null) vm.rename(routine, name)
+            if (course != null) vm.renameCourse(course.id, name) else if (used != null) vm.renameInUse(used, name) else if (routine != null) vm.rename(routine, name)
         }
     }
 }
@@ -190,6 +207,55 @@ private fun InUseNow(routine: Routine) {
     }
 }
 
+/** The routines in use, one under the other or on a wide page side by side with their steps, and how many there can be. */
+@Composable
+private fun SeveralInUse(s: Settings, titles: Map<RoutineStep, String>, vm: RoutineViewModel, columns: Boolean, onOpen: (Int?) -> Unit, onRename: (Routine) -> Unit) {
+    val inUse = s.routinesInUse
+    GroupHeading(stringResource(if (s.routine.enabled) Res.string.routines_in_use else Res.string.routines_off), Modifier.padding(bottom = Spacing.s))
+    if (columns) {
+        Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
+            inUse.forEachIndexed { at, one -> OneInUse(one, at, titles, vm, columns, Modifier.weight(1f).fillMaxHeight(), { onOpen(one.beside) }) { onRename(one) } }
+        }
+    } else {
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+            inUse.forEachIndexed { at, one -> OneInUse(one, at, titles, vm, columns, Modifier.fillMaxWidth(), { onOpen(one.beside) }) { onRename(one) } }
+        }
+    }
+    Quiet(stringResource(if (inUse.size < Routine.MAX_IN_USE) Res.string.routines_together else Res.string.routines_most_mine, Routine.MAX_IN_USE), Modifier.padding(top = Spacing.m))
+}
+
+/** One of several routines in use, the one [at] this place among them: a press opens it, and the menu puts it first, pauses, or renames it. */
+@Composable
+private fun OneInUse(routine: Routine, at: Int, titles: Map<RoutineStep, String>, vm: RoutineViewModel, steps: Boolean, modifier: Modifier, onOpen: () -> Unit, onRename: () -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    val notes = LocalOpenNotes.current
+    val name = routine.name?.let { fr(it) } ?: stringResource(Res.string.routine_title)
+    Card(onOpen, modifier.semantics { role = Role.Button }, shape = MaterialTheme.shapes.large, colors = CardDefaults.cardColors(scheme.primaryContainer, scheme.onPrimaryContainer), border = panelOutline()) {
+        Row(Modifier.padding(start = Spacing.l, end = Spacing.xs, top = Spacing.s, bottom = Spacing.m)) {
+            Column(Modifier.weight(1f).padding(top = Spacing.s), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(name, style = MaterialTheme.typography.titleLarge)
+                val count = routine.items.size
+                Text(
+                    listOfNotNull(
+                        routine.week?.let { stringResource(Res.string.routine_week, it) },
+                        if (count == 0) stringResource(Res.string.routine_empty) else pluralStringResource(Res.plurals.routine_steps_count, count, count),
+                    ).joinToString(" · "),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+            PlanMenu(
+                name,
+                listOfNotNull(
+                    if (at > 0) stringResource(Res.string.routine_put_first) to { vm.putFirst(routine) } else null,
+                    stringResource(Res.string.routine_pause) to { vm.pause(routine, notes) },
+                    stringResource(Res.string.routine_rename) to onRename,
+                ),
+            )
+        }
+        if (steps && routine.items.isNotEmpty()) FirstSteps(routine, titles, STEPS_IN_USE, LocalContentColor.current, LocalContentColor.current, Modifier.padding(start = Spacing.l, end = Spacing.l, bottom = Spacing.l))
+    }
+}
+
 /** The saved routines, and the ways to a new one. */
 @Composable
 private fun Saved(
@@ -202,26 +268,33 @@ private fun Saved(
     onOpen: (code: String) -> Unit,
     onCourse: (id: String) -> Unit,
     onPaste: () -> Unit,
+    onInUse: (Int?) -> Unit,
     onRename: (String) -> Unit,
     modifier: Modifier,
 ) {
     val notes = LocalOpenNotes.current
     Column(modifier) {
         GroupHeading(stringResource(Res.string.routines_saved), Modifier.padding(bottom = Spacing.xs))
-        if (s.savedRoutines.isEmpty() && courses.isEmpty()) Quiet(stringResource(Res.string.routines_none), Modifier.padding(vertical = Spacing.s))
+        val several = s.besideRoutines.isNotEmpty()
+        // Of several in use, each has its own panel over these.
+        val waiting = if (several) courses.filter { s.weekInUse(it.id) == null } else courses
+        if (s.savedRoutines.isEmpty() && waiting.isEmpty()) Quiet(stringResource(if (several) Res.string.routines_none_saved else Res.string.routines_none), Modifier.padding(vertical = Spacing.s))
         // Those in weeks come first: the learner goes back to them every week.
-        Plans(courses.map { SavedOne(it, null) } + s.savedRoutines.map { SavedOne(null, it) }, panels) { one ->
+        Plans(waiting.map { SavedOne(it, null) } + s.savedRoutines.map { SavedOne(null, it) }, panels) { one ->
             if (one.course != null) SavedCourse(one.course, panels, vm, notes, onRename = { onRename(one.course.id) }) { onCourse(one.course.id) }
             else if (one.routine != null) SavedPlan(one.routine, titles, panels, vm, notes, onRename = { onRename(one.routine.renameKey) }) { onOpen(RoutineCode.write(one.routine)) }
         }
-        if (s.savedRoutines.size >= Routine.MAX_SAVED) {
+        if (s.savedRoutines.size + s.besideRoutines.size >= Routine.MAX_SAVED) {
             Quiet(stringResource(Res.string.routines_full, Routine.MAX_SAVED), Modifier.padding(vertical = Spacing.m))
         }
         PanelButtons(Modifier.padding(vertical = Spacing.m), equal = true) {
             val new = Routine()
-            PaleButton(stringResource(Res.string.routine_new), enabled = s.hasRoomToUse(new, courses.hold(s.routine))) {
-                if (!s.routine.enabled || !s.routine.samePlanAs(new)) vm.use(new, emptySet(), notes)
-                onBack()
+            // The learner's own takes the place of the one before it. A routine from someone else goes on beside it.
+            val joins = s.routine.enabled && (several || s.routine.course != null)
+            val same = s.routine.enabled && s.routinesInUse.any { it.samePlanAs(new) }
+            PaleButton(stringResource(Res.string.routine_new), enabled = same || courses.haveRoom(s, new, beside = joins)) {
+                if (!same) vm.use(new, emptySet(), notes, beside = joins)
+                if (joins) onInUse(if (same) s.routinesInUse.first { it.samePlanAs(new) }.beside else s.freeNumber) else onBack()
             }
             PaleButton(stringResource(Res.string.routine_paste), onClick = onPaste)
         }
@@ -271,6 +344,9 @@ private val ReadyMade.label: StringResource
 /** Its name and its code, since the code can leave a name out. */
 private val Routine.renameKey: String get() = "$name\n${RoutineCode.write(this)}"
 
+/** No name or ID has a line break in front. */
+private val Routine.inUseKey: String get() = "\n${beside ?: 0}"
+
 /** One of the learner's saved routines, in weeks or not. */
 private class SavedOne(val course: KeptCourse?, val routine: Routine?)
 
@@ -284,10 +360,10 @@ private fun SavedPlan(saved: Routine, titles: Map<RoutineStep, String>, panel: B
 private fun SavedCourse(kept: KeptCourse, panel: Boolean, vm: RoutineViewModel, notes: OpenNotes?, onRename: () -> Unit, onOpen: () -> Unit) {
     val own by vm.own.collectAsStateWithLifecycle()
     val today by vm.today.collectAsStateWithLifecycle()
-    val at = own?.let { s -> today?.let { standing(kept, s.routine, it.today) } }
+    val at = own?.let { s -> today?.let { standing(kept, s, it.today) } }
     val week = at?.inUse?.let(kept.course::week) ?: at?.next
     val name = kept.course.name?.let { fr(it) } ?: stringResource(Res.string.routines_unnamed)
-    InWeeks(name, listOfNotNull(weeksText(kept.course), week?.let { weekTitle(it) }), panel, onOpen) {
+    InWeeks(name, listOfNotNull(courseText(kept.course, today?.today), week?.let { weekTitle(it) }), panel, onOpen) {
         SavedMenu(kept.course.name, onRename, onDelete = { vm.deleteCourse(kept.id, notes) })
     }
 }
@@ -323,20 +399,25 @@ private fun InWeeks(name: String, lines: List<String>, panel: Boolean, onOpen: (
 
 /** **Rename** and **Delete** for the saved routine called [name]. */
 @Composable
-private fun SavedMenu(name: String?, onRename: () -> Unit, onDelete: () -> Unit) {
+private fun SavedMenu(name: String?, onRename: () -> Unit, onDelete: () -> Unit) =
+    PlanMenu(name ?: stringResource(Res.string.routines_unnamed), listOf(stringResource(Res.string.routine_rename) to onRename, stringResource(Res.string.action_delete) to onDelete))
+
+/** What can be done with the routine called [name], behind three dots. */
+@Composable
+private fun PlanMenu(name: String, items: List<Pair<String, () -> Unit>>) {
     var menu by remember { mutableStateOf(false) }
     Box {
-        val more = stringResource(Res.string.routines_more, name ?: stringResource(Res.string.routines_unnamed))
+        val more = stringResource(Res.string.routines_more, name)
         IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, contentDescription = more) }
         DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-            DropdownMenuItem(text = { Text(stringResource(Res.string.routine_rename)) }, onClick = {
-                menu = false
-                onRename()
-            })
-            DropdownMenuItem(text = { Text(stringResource(Res.string.action_delete)) }, onClick = {
-                menu = false
-                onDelete()
-            })
+            items.forEach { (label, act) ->
+                DropdownMenuItem(text = { Text(label) }, onClick = {
+                    if (menu) {
+                        menu = false
+                        act()
+                    }
+                })
+            }
         }
     }
 }
@@ -367,28 +448,33 @@ private fun PlanLine(plan: Routine, titles: Map<RoutineStep, String>, onOpen: ()
 /** The name of [plan], and a line for each of its first steps with the days of that step. */
 @Composable
 private fun PlanPanel(plan: Routine, titles: Map<RoutineStep, String>, onOpen: () -> Unit, end: @Composable () -> Unit) {
-    val quiet = MaterialTheme.colorScheme.onSurfaceVariant
-    val today by routineViewModel().today.collectAsStateWithLifecycle()
-    val shown = shownAtFirst(plan.items.size, STEPS_SHOWN)
     Panel(onOpen, Modifier.fillMaxWidth().semantics { role = Role.Button }) {
         Column(Modifier.padding(start = Spacing.l, top = Spacing.xs, bottom = Spacing.l)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.weight(1f)) { PlanName(plan) }
                 PlanEnd(end)
             }
-            Column(Modifier.padding(end = Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                plan.items.take(shown).forEach { item ->
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
-                        Icon(item.kind.stepIcon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
-                        Text(shortName(item.step, titles), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
-                        itemDays(item, plan.days, today?.today)?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = quiet) }
-                    }
-                }
-                val more = plan.items.size - shown
-                if (more > 0) {
-                    Text(pluralStringResource(Res.plurals.routine_more_steps, more, more), style = MaterialTheme.typography.bodyMedium, color = quiet, modifier = Modifier.padding(start = 20.dp + Spacing.m))
-                }
+            FirstSteps(plan, titles, STEPS_SHOWN, MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.onSurfaceVariant, Modifier.padding(end = Spacing.l))
+        }
+    }
+}
+
+/** The first steps of [plan], up to [most], each with its days, and how many more there are. */
+@Composable
+private fun FirstSteps(plan: Routine, titles: Map<RoutineStep, String>, most: Int, icons: Color, quiet: Color, modifier: Modifier) {
+    val today by routineViewModel().today.collectAsStateWithLifecycle()
+    val shown = shownAtFirst(plan.items.size, most)
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        plan.items.take(shown).forEach { item ->
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
+                Icon(item.kind.stepIcon, contentDescription = null, tint = icons, modifier = Modifier.size(20.dp))
+                Text(shortName(item.step, titles), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                itemDays(item, plan.days, today?.today)?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = quiet) }
             }
+        }
+        val more = plan.items.size - shown
+        if (more > 0) {
+            Text(pluralStringResource(Res.plurals.routine_more_steps, more, more), style = MaterialTheme.typography.bodyMedium, color = quiet, modifier = Modifier.padding(start = 20.dp + Spacing.m))
         }
     }
 }
@@ -400,7 +486,7 @@ private fun PlanName(plan: Routine) = Text(listOfNotNull(plan.name ?: stringReso
 @Composable
 private fun PlanEnd(end: @Composable () -> Unit) = Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) { end() }
 
-/** The name of [step] alone, which for one tense or one group of small words is that one. */
+/** The name of [step] alone, which for one tense or one group of a trainer is that one. */
 @Composable
 private fun shortName(step: RoutineStep, titles: Map<RoutineStep, String>): String {
     val name = stepName(step, titles)
@@ -416,3 +502,6 @@ private fun planText(plan: Routine, titles: Map<RoutineStep, String>): String = 
 }.joinToString("\u00A0· ")
 
 private const val STEPS_SHOWN = 4
+
+/** One in use shows a few more, as there are three of them at most. */
+private const val STEPS_IN_USE = 5

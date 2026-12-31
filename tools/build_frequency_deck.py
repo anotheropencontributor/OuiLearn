@@ -90,6 +90,16 @@ EITHER_GENDER = {"pilote", "notaire", "bureaucrate", "toxicomane", "réserviste"
                  "drag",
                  # Usito and the TLFi or Wiktionnaire give both.
                  "skipper", "chaman", "trampoline"}
+# The rank of a word that Lexique counts under another one, so that its own count says it is rare: « quand » is a
+# conjunction there, « princesse » a form of « prince », « ravi » a form of « ravir », and « t-shirt » a word of its
+# own beside « tee-shirt ». Each is the rank of the cards whose word is as frequent as all its forms together.
+RANKS = {
+    ("quand", "adverbe"): 23, ("ravi", "adjectif"): 614,
+    ("princesse", "nom"): 1175, ("belle", "nom"): 1618, ("serveuse", "nom"): 2866, ("veuve", "nom"): 3138,
+    ("portière", "nom"): 6051, ("rousse", "nom"): 6943, ("tondeuse", "nom"): 8477,
+    ("tee-shirt", "nom"): 2036, ("bœuf", "nom"): 2890, ("cacahouète", "nom"): 3419, ("petit-enfant", "nom"): 4915,
+    ("shampooing", "nom"): 5589, ("milkshake", "nom"): 6370,
+}
 # Wiktionary lists both genders, but one is standard today.
 USUAL_GENDER = {"amour": "m", "clope": "f", "évêque": "m", "hymne": "m",
                 # The gender Wiktionary or Lexique gives here is not the one the dictionaries give.
@@ -353,7 +363,7 @@ REGISTER_FIXES = {("truc", "nom"): "familier", ("goal", "nom"): "familier", ("p�
                   ("partant", "adjectif"): "familier", ("crasher", "verbe"): "familier",
                   ("dinguer", "verbe"): "familier", ("superbe", "nom"): "littéraire"}
 # Said in France too.
-NO_REGION = {("gérant", "nom"), ("caribou", "nom"), ("emplette", "nom"), ("ravoir", "verbe"),
+NO_REGION = {("gratte", "nom"), ("gérant", "nom"), ("caribou", "nom"), ("emplette", "nom"), ("ravoir", "verbe"),
              # Said in France: « le running », « un drugstore ».
              ("drugstore", "nom"), ("running", "nom"),
              # The doughnut is said in Québec and the slap in France.
@@ -388,7 +398,7 @@ FRANCE_ONLY = {("pécore", "nom"), ("grognasse", "nom"), ("mec", "nom"), ("pote"
                ("rocking-chair", "nom"), ("sponsor", "nom"), ("flyer", "nom"), ("chewing-gum", "nom"),
                ("choper", "verbe"), ("cramer", "verbe"), ("camer", "verbe"), ("paumer", "verbe"),
                ("rencarder", "verbe"), ("cafter", "verbe"), ("biler", "verbe"), ("pioncer", "verbe"),
-               ("popotin", "nom"), ("taulard", "nom"), ("gratte", "nom"), ("cinoche", "nom"),
+               ("popotin", "nom"), ("taulard", "nom"), ("cinoche", "nom"),
                ("tintouin", "nom"), ("tambouille", "nom"), ("roublard", "nom"), ("tripotée", "nom"),
                ("ramdam", "nom"), ("guibole", "nom"), ("calva", "nom"), ("mariole", "nom"),
                ("casse-pipe", "nom"), ("glander", "verbe"), ("crécher", "verbe"), ("zoner", "verbe"),
@@ -3898,6 +3908,7 @@ WARNING_NOTES = {
 # Notes on one card of a word that has several, such as the adjective « marron » beside the noun.
 CARD_NOTES = {
     ("das", "nom"): "Short for « débit d'absorption spécifique ».",
+    ("croustille", "nom"): "Mostly in the plural: des croustilles. « Chips » is said in Québec too.",
     ("bogue", "nom"): "« Un bogue » is a bug in a computer or a program.",
     ("hébreu", "nom"): "The adjective has no feminine of its own. French uses « hébraïque » instead: la langue hébraïque.",
     ("crêpe", "nom"): "« Le crêpe » is a light fabric with a crinkled surface.",
@@ -4040,6 +4051,7 @@ def build_entry(lemma, cgram, rank, kaikki, genders):
     senses = [s for d in kaikki for s in d.get("senses", []) if usable(s)]
     if not senses:
         return None
+    rank = RANKS.get((lemma, POS[cgram][1]), rank)
     if set(senses[0].get("tags", [])) & (OFFENSIVE - {"vulgar"}):
         return None
     senses = senses[:1] + [s for s in senses[1:] if not set(s.get("tags", [])) & OFFENSIVE]

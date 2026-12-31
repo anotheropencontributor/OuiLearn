@@ -287,7 +287,7 @@ WOMEN_ORIGINALS = [
                   ("se plaire à", "to take pleasure in"), ("restreintes", "limited, restricted"), ("revendication", "claim, demand"),
                   ("disputer", "to contest, deny"), ("études classiques", "classical studies: Latin and Greek, the path to university"),
                   ("invoquer", "to cite, call on"), ("précédent", "precedent"), ("entrevue", "conversation, meeting"),
-                  ("solliciter", "to ask for, apply for")],
+                  ("solliciter", "to ask for, apply for"), ("Laval", "Laval University, in the city of Québec, and not the city of Laval")],
         note="Robertine Barry (1863-1910), who signed « Françoise », is often called the first woman journalist in French Canada: from 1891 she wrote a Monday column in La Patrie, and in 1902 she founded her own magazine, Le Journal de Françoise. This column of 1895 is about women's place at university, and at Laval, Québec's French Catholic university, in particular. Laval's Montréal branch, today the Université de Montréal, gave its first bachelor's degree to a woman, Marie Gérin-Lajoie, in 1911.",
         edition="Chroniques du lundi, 1891-1895, Montréal, 1900",
         lessons=["b2-concession", "b1-opinion"],
@@ -805,7 +805,10 @@ WOMEN_ORIGINALS = [
                   ("dénouait", "was untying (dénouer)"), ("rameau", "sprig, small branch"), ("rompu", "broken"),
                   ("rebouté", "set (like a broken bone, rebouter)"), ("étayé", "propped up (étayer)"), ("éclisse", "splint"),
                   ("frémir", "to tremble, quiver"), ("scellé", "sealed"), ("une fois que", "here: one time when")],
-        note="Colette (Sidonie-Gabrielle Colette, 1873-1954) grew up in Saint-Sauveur-en-Puisaye, a Burgundy village, and became one of the great French writers of the 20th century, the first woman to head the Académie Goncourt and the first French woman given a state funeral. Sido (1930) is a portrait of her mother, Sidonie Landoy, who died in 1912. The book is famous for its senses: smells, colours, and the garden. The text is at C2 because Colette's French is full of rare words and long, carefully built sentences.",
+        note="Colette (Sidonie-Gabrielle Colette, 1873-1954) grew up in Saint-Sauveur-en-Puisaye, a Burgundy village, and became one of the great "
+        "French writers of the 20th century, the first woman to head the Académie Goncourt and the first French woman given a state funeral. Sido "
+        "(1930) is a portrait of her mother, Sidonie Landoy, who died in 1912. The book is famous for its descriptions of smells, colours, and the "
+        "garden. The text is at C2 because Colette's French is full of rare words and long, carefully built sentences.",
         edition="Sido, Hachette, Le Livre de Poche, 1961",
         lessons=["c1-passe-simple", "b1-childhood"],
         topics=["people", "culture"],

@@ -120,13 +120,13 @@ import app.ouilearn.ui.res.links_lessons
 import app.ouilearn.ui.res.links_practise
 import app.ouilearn.ui.res.mistakes_card
 import app.ouilearn.ui.res.mistakes_card_line
-import app.ouilearn.ui.res.mistakes_gender_line
 import app.ouilearn.ui.res.mistakes_intro
 import app.ouilearn.ui.res.mistakes_practise_this
 import app.ouilearn.ui.res.mistakes_right
 import app.ouilearn.ui.res.mistakes_title
 import app.ouilearn.ui.res.mistakes_words
 import app.ouilearn.ui.res.mistakes_wrong
+import app.ouilearn.ui.res.practice_gender_line
 import app.ouilearn.ui.res.report_title_mistake
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
@@ -230,7 +230,7 @@ private fun MistakesTop(settings: Settings?, columns: Int, onPractiseMix: () -> 
     }
     // Gender is the most common mistake of all, so its trainer is one tap away here too.
     val gender: @Composable () -> Unit = {
-        TrainerChoices(listOf(TrainerChoice(stringResource(Res.string.gender_title), stringResource(Res.string.mistakes_gender_line), onGender)))
+        TrainerChoices(listOf(TrainerChoice(stringResource(Res.string.gender_title), stringResource(Res.string.practice_gender_line), onGender)))
     }
     val intro: @Composable () -> Unit = {
         Text(

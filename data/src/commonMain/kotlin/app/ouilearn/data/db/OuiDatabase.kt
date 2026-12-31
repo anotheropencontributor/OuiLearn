@@ -50,6 +50,8 @@ import androidx.room.migration.Migration
         AutoMigration(from = 6, to = 7),
         // Adds entries.place, the recommended order of new cards. It is empty until the decks of the update are installed.
         AutoMigration(from = 7, to = 8),
+        // Adds lesson_records.points, empty for what is there.
+        AutoMigration(from = 8, to = 9),
     ],
 )
 @ConstructedBy(OuiDatabaseConstructor::class)
@@ -63,7 +65,7 @@ abstract class OuiDatabase : RoomDatabase() {
     abstract fun progress(): ProgressDao
 
     companion object {
-        const val VERSION = 8
+        const val VERSION = 9
         const val NAME = "ouilearn.db"
 
         /** Hand-written migrations, for changes Room cannot work out on its own (renames, data moves). */

@@ -25,8 +25,25 @@ internal class Expressions(private val words: WordIndex) {
     /** The longest expression starting at token [i]: a deck one, or else a grammar one. Of one word, only those in [SAID_ALONE] and [CALLED_OUT]. */
     fun expressionAt(text: String, tokens: List<Token>, i: Int): Found? {
         goAwayAt(text, tokens, i)?.let { return it }
+        yourWelcomeAt(text, tokens, i)?.let { return it }
+        // « T'sé » is another spelling of « tsé ».
+        if (tokens[i].text == "t" && tokens.getOrNull(i + 1)?.text == "sé" && tokens[i + 1].start == tokens[i].end + 1 && text[tokens[i].end] in "'’") {
+            words.byId["qc-tse"]?.let { return Found(2, it) }
+        }
         val unbroken = unbrokenAt(text, tokens, i)
         return expressionAround(text, tokens, i)?.takeIf { it.length > (unbroken?.length ?: 1) } ?: unbroken ?: saidAloneAt(text, tokens, i) ?: calledOutAt(text, tokens, i)
+    }
+
+    /**
+     * « — Merci ! — Bienvenue ! », « Merci beaucoup. Bienvenue ! »: the answer to « merci » in Québec. « Merci et bienvenue »
+     * and « Merci. Bienvenue à bord ! » welcome someone.
+     */
+    private fun yourWelcomeAt(text: String, tokens: List<Token>, i: Int): Found? {
+        if (tokens[i].text != "bienvenue" || i == 0 || joinable(text, tokens, i - 1, 2)) return null
+        if (i < tokens.lastIndex && joinable(text, tokens, i, 2)) return null
+        val thanks = tokens[i - 1].text == "merci" || (tokens[i - 1].text in AFTER_THANKS && i > 1 && tokens[i - 2].text == "merci")
+        val ended = text.substring(tokens[i - 1].end, tokens[i].start).any { it in ".!…—–\n" }
+        return if (thanks && ended) words.byId["bienvenue-qc"]?.let { Found(1, it) } else null
     }
 
     /** « Va-t'en ! », « allez-vous-en », « allons-nous-en », « ne t'en va pas »: « s'en aller » in an order. */
@@ -1517,6 +1534,8 @@ internal class Expressions(private val words: WordIndex) {
             "dépêche-toi" to "depeche-toi", "dépêchez-vous" to "depeche-toi", "tais-toi" to "tais-toi", "taisez-vous" to "tais-toi",
             "assieds-toi" to "asseyez-vous", "asseyez-vous" to "asseyez-vous",
         )
+        /** « Merci beaucoup », « merci, madame ». */
+        private val AFTER_THANKS = setOf("beaucoup", "bien", "infiniment", "madame", "monsieur")
         /** Words called out, by the card that has them. The same words are also a noun, an adjective, or a verb. */
         val CALLED_OUT = mapOf(
             "excusez-moi" to "excusez-moi", "excuse-moi" to "excusez-moi",

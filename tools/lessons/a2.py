@@ -375,7 +375,7 @@ LESSONS = [
         ],
         more=[
             section("Announcements", "Les annonces",
-                    "Station announcements follow a pattern you can learn to catch: the train number, the destination, the track, and any delay.",
+                    "Station announcements usually give the train number, the destination, the track, and any delay.",
                     [
                         ("Le train à destination de Bordeaux partira voie B.", "The train to Bordeaux will leave from platform B.", "« Partira » is "
                                                                                                                                     "« partir » in "
@@ -539,7 +539,7 @@ LESSONS = [
                         ("Est-ce que je pourrais changer de chambre ?", "Could I change rooms?"),
                     ]),
             section("Asking for local tips", "Demander des conseils",
-                    "Hotel staff are a good source of tips. « Vous connaissez un bon restaurant dans le coin ? » (in the area) is a natural question.",
+                    "At the desk, you can ask « Vous connaissez un bon restaurant dans le coin ? » (Do you know a good restaurant in the area?).",
                     [
                         ("Vous connaissez un bon restaurant dans le coin ?", "Do you know a good restaurant around here?"),
                         ("Qu'est-ce qu'il y a à voir ?", "What is there to see?"),
@@ -594,7 +594,7 @@ LESSONS = [
         ],
         more=[
             section("Fixing the details", "Fixer les détails",
-                    "« On se retrouve… » (Let's meet…) is the natural way to set a time and place. « Ça marche » or « ça me va » agrees to a plan.",
+                    "Use « on se retrouve… » (let's meet…) to set a time and place. « Ça marche » or « ça me va » agrees to a plan.",
                     [
                         ("On se retrouve devant le cinéma ?", "Shall we meet in front of the cinema?"),
                         ("Vers vingt heures, ça te va ?", "Around eight, does that work for you?"),
@@ -602,7 +602,8 @@ LESSONS = [
                         ("Je t'envoie l'adresse par message.", "I'll text you the address."),
                     ]),
             section("Inviting formally", "Inviter dans un cadre formel",
-                    "With « vous », invitations sound like this: « Seriez-vous libre… ? », « Nous serions ravis de vous recevoir ».",
+                    "With « vous », you can say « Seriez-vous libre… ? » (Would you be free…?) or « Nous serions ravis de vous recevoir » (We would "
+                    "be delighted to have you).",
                     [
                         ("Seriez-vous libre jeudi soir ?", "Would you be free on Thursday evening?"),
                         ("Nous serions ravis de vous recevoir.", "We'd be delighted to have you."),
@@ -927,9 +928,9 @@ LESSONS = [
         "b1-childhood", "Describe your childhood", "Raconter son enfance",
         "Say how things used to be and what you often did.",
         "Décrire comment c'était avant et ce qu'on faisait souvent.",
-        "The imparfait describes the background: habits, descriptions, and situations in the past. Take the « nous » form of the présent (present "
-        "tense), drop -ons and add -ais, -ais, -ait, -ions, -iez, -aient: nous finissons → je finissais. Only « être » is irregular: j'étais. « "
-        "Quand j'étais petit… » is the classic way to start.",
+        "The imparfait is for habits, descriptions, and situations in the past. Take the « nous » form of the présent (present "
+        "tense), drop -ons and add -ais, -ais, -ait, -ions, -iez, -aient: nous finissons → je finissais. Only « être » is irregular: j'étais. "
+        "« Quand j'étais petit… » is idiomatic for 'when I was little'.",
         "enfance enfant souvent jouer habiter petit école crêpe",
         [
             ("Quand j'étais petit, j'habitais à la campagne.", "When I was little, I lived in the country."),
@@ -967,7 +968,7 @@ LESSONS = [
         ],
         more=[
             section("Then and now", "Avant et maintenant",
-                    "« Avant » (before), « autrefois » (in the old days), and « à l'époque » (back then) set the scene; « maintenant » or « "
+                    "« Avant » (before), « autrefois » (in the old days), and « à l'époque » (back then) take you into the past; « maintenant » or « "
                     "aujourd'hui » bring it back to now.",
                     [
                         ("Avant, je fumais. Maintenant, je fais du sport.", "I used to smoke. Now I do sport."),

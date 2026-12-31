@@ -21,6 +21,7 @@ import app.ouilearn.core.search.PracticeHit
 import app.ouilearn.core.search.SearchPlace
 import app.ouilearn.core.smallwords.WordGroup
 import app.ouilearn.core.text.VerbTense
+import app.ouilearn.core.whichtense.TenseGroup
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertContains
@@ -92,6 +93,16 @@ class ContentSearchTest {
     }
 
     @Test
+    fun aContrastOfTensesIsFoundEitherWayRound() {
+        fun groups(query: String) = search.search(query).practice.filterIsInstance<PracticeHit.Contrast>().map { it.group }
+        for (query in listOf("passé composé vs imparfait", "imparfait vs passé composé", "passe compose or imparfait", "imparfait ou passé composé")) assertContains(groups(query), TenseGroup.ImparfaitPasseCompose, query)
+        for (query in listOf("futur simple vs futur proche", "futur proche or futur simple")) assertContains(groups(query), TenseGroup.ProcheSimple, query)
+        for (query in listOf("when to use the subjonctif", "indicatif vs subjonctif")) assertContains(groups(query), TenseGroup.SubjonctifIndicatif, query)
+        assertContains(groups("conditional perfect"), TenseGroup.ConditionnelPasse)
+        assertContains(placesFor("compare the tenses"), SearchPlace.CompareTenses)
+    }
+
+    @Test
     fun everyTenseIsFoundByItsName() {
         for (tense in VerbTense.entries) {
             val name = tense.name.replace(Regex("(?<=[a-z])(?=[A-Z])"), " ").replace("Plus Que Parfait", "plus-que-parfait")
@@ -110,7 +121,28 @@ class ContentSearchTest {
         }
         assertEquals(listOf(SearchPlace.Routine, SearchPlace.PasteRoutine), placesFor("routine"))
         assertEquals(listOf(SearchPlace.Proverbs), placesFor("proverbs"))
-        assertEquals(emptyList(), placesFor("backup"), "Settings has a search of its own")
+    }
+
+    @Test
+    fun aSettingIsFoundByWhatItIsCalled() {
+        for ((query, place) in listOf(
+            "backup" to SearchPlace.DataSettings, "sauvegarde" to SearchPlace.DataSettings, "backups" to SearchPlace.DataSettings,
+            "dark mode" to SearchPlace.AppearanceSettings, "text size" to SearchPlace.AppearanceSettings,
+            "voice" to SearchPlace.SoundSettings, "daily goal" to SearchPlace.StudySettings, "vibrations" to SearchPlace.MotionSettings,
+            "card direction" to SearchPlace.StudySettings, "langue de l'interface" to SearchPlace.GeneralSettings, "mode nuit" to SearchPlace.AppearanceSettings,
+        )) {
+            assertEquals(listOf(place), placesFor(query), query)
+        }
+        // The other pages come first: "card sets" would otherwise stand before the learner's own cards.
+        for (query in listOf("cards", "cartes", "text", "language")) {
+            val found = placesFor(query)
+            assertEquals(found.sortedBy { it.inSettings }, found, query)
+        }
+        assertTrue(placesFor("cards").let { it.indexOf(SearchPlace.MyCards) < it.indexOf(SearchPlace.ContentSettings) })
+        // A look at a word or a page shouldn't bring settings along.
+        for (query in listOf("lesson", "français", "word", "topic", "reading")) {
+            assertTrue(placesFor(query).none { it.name.endsWith("Settings") && it != SearchPlace.Settings }, "$query: ${placesFor(query)}")
+        }
     }
 
     @Test

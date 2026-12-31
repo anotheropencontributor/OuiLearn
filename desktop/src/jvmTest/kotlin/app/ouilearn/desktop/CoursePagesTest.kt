@@ -13,6 +13,7 @@ package app.ouilearn.desktop
 
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsActions
@@ -26,18 +27,22 @@ import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.unit.Density
 import androidx.navigationevent.DirectNavigationEventInput
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
+import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.routine.Course
 import app.ouilearn.core.routine.CourseWeek
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.srs.Rating
+import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.Launch
 import kotlin.test.Test
@@ -132,7 +137,7 @@ class CoursePagesTest {
             click("Week 2: The past")
             waitFor("The past")
             click("Back")
-            waitFor("3 weeks. Open a week to see its steps or change them.")
+            waitFor("Open a week to see its steps or change them.")
         }
     }
 
@@ -330,7 +335,7 @@ class CoursePagesTest {
             assertTrue("week 2" !in sent, sent)
             click("Close")
             click("Back")
-            waitFor("3 weeks. Open a week to see its steps or change them.")
+            waitFor("Open a week to see its steps or change them.")
             waitFor("In use")
         }
     }
@@ -358,6 +363,275 @@ class CoursePagesTest {
             click("Save for later")
             waitFor { app.courses.size == 2 }
             waitFor("My routines")
+        }
+    }
+
+    /** The message above as it is kept, with the learner in its week [number]. */
+    private fun keep(app: DesktopApp, number: Int) = runBlocking {
+        val id = app.container.courses.arriving(message)!!.let { app.container.courses.keep(it.read.course!!).id }
+        app.container.routines.use(app.course.week(number)!!.toUse(app.course.name, id))
+    }
+
+    private val DesktopApp.abouts get() = course.weeks.map { it.about }
+
+    /** Presses [text] in a menu a second time before the menu has gone. */
+    private fun DesktopComposeUiTest.clickTwice(text: String) {
+        waitFor(text)
+        val press = onNode(hasText(text) and hasClickAction()).fetchSemanticsNode().config[SemanticsActions.OnClick].action!!
+        runOnUiThread { repeat(2) { press() } }
+        waitForIdle()
+    }
+
+    @Test
+    fun weeksAreAddedMovedAndRemovedOnAPhone() = withApp { app ->
+        keep(app, 2)
+        val kept = app.course
+        val routine = app.settings.routine
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            click("Week 2: The past")
+            // A new week opens, ready for its first step.
+            waitFor("Add a week")
+            click("Add a week")
+            waitFor("Week 4")
+            waitFor("Add a step")
+            click("Back")
+            click("Undo")
+            waitFor { app.course == kept }
+
+            click("Edit")
+            click("Week 1: Daily life")
+            assertTrue(!shows("Move week 1 earlier"), "nowhere to go")
+            click("Move week 1 later")
+            waitFor("Week moved")
+            waitFor { app.abouts == listOf("The past", "Daily life", "A week off") }
+            waitFor("Week 1: The past")
+            assertEquals(routine.copy(week = 1), app.settings.routine)
+            click("Undo")
+            waitFor { app.course == kept && app.settings.routine == routine }
+            waitFor("Week 1: Daily life")
+
+            click("Week 1: Daily life")
+            clickTwice("Duplicate this week")
+            waitFor { app.abouts == listOf("Daily life", "Daily life", "The past", "A week off") }
+            waitFor("Week 2: Daily life")
+            click("Week 2: Daily life")
+            click("Remove this week")
+            waitFor("Week removed")
+            waitFor { app.course == kept && app.settings.routine == routine }
+            click("Done")
+            waitFor("Open a week to see its steps or change them.")
+
+            // The page of the week in use closes with it, and its steps stay.
+            click("Week 2: The past")
+            waitFor("Week 2 is in use.")
+            click("More options")
+            clickTwice("Remove this week")
+            waitFor("Week removed. Its steps stay in your routine.")
+            waitFor { app.settings.routine == routine.copy(course = null, week = null) }
+            assertEquals(listOf(1, 2), app.course.weeks.map { it.number })
+            click("Undo")
+            waitFor { app.course == kept && app.settings.routine == routine }
+        }
+    }
+
+    @Test
+    fun aWeekIsDraggedByItsHandle() = withApp { app ->
+        keep(app, 1)
+        val kept = app.course
+        runDesktopComposeUiTest(width = 412, height = 900) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            click("Week 1: Daily life")
+            click("Edit")
+            fun drag(from: String, x: Float, to: String) {
+                fun bounds(text: String) = onAllNodes(hasText(text) and hasClickAction()).fetchSemanticsNodes().first().boundsInRoot
+                val start = bounds(from)
+                val way = bounds(to).center.y - start.center.y
+                onRoot().performTouchInput {
+                    down(Offset(start.left + x, start.center.y))
+                    repeat(20) { moveBy(Offset(0f, way * 1.1f / 20)) }
+                    up()
+                }
+            }
+            waitFor("Done")
+            // A finger on the rest of the row scrolls the page.
+            drag("Week 1: Daily life", 150f, "Week 3: A week off")
+            waitForIdle()
+            assertEquals(kept, app.course)
+            drag("Week 1: Daily life", 20f, "Week 3: A week off")
+            waitFor { app.abouts == listOf("The past", "A week off", "Daily life") }
+            waitFor { app.settings.routine.week == 3 }
+            waitFor("Week 3: Daily life")
+            drag("Week 3: Daily life", 20f, "Week 2: A week off")
+            waitFor { app.abouts == listOf("The past", "Daily life", "A week off") }
+        }
+    }
+
+    @Test
+    fun aWidePageStaysWithTheWeekItShows() = withApp { app ->
+        keep(app, 1)
+        val kept = app.course
+        runDesktopComposeUiTest(width = 1440, height = 1000) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            fun shown() = texts().count { it == "The past" || it == "Week 2: The past" || it == "Week 1: The past" || it == "Week 3: The past" }
+            click("Settings")
+            click("Routine")
+            click("Week 1: Daily life")
+            click("Week 2: The past")
+            waitFor("Food and cooking")
+            click("Edit")
+            click("Week 1: Daily life")
+            click("Add a week after this one")
+            waitFor { app.abouts == listOf("Daily life", null, "The past", "A week off") }
+            // The new week is the one to fill now.
+            waitFor { !shows("Food and cooking") && shows("Week 2") }
+            click("Undo")
+            waitFor { app.course == kept }
+            click("Week 2: The past")
+            click("Move week 2 earlier")
+            waitFor { app.abouts == listOf("The past", "Daily life", "A week off") }
+            click("Done")
+            click("Week 1: The past")
+            waitFor("Food and cooking")
+            assertTrue(shown() >= 2)
+            click("More options")
+            click("Remove this week")
+            waitFor { app.abouts == listOf("Daily life", "A week off") }
+            waitFor("Describe your day")
+            click("Undo")
+            waitFor { app.abouts == listOf("The past", "Daily life", "A week off") }
+        }
+    }
+
+    /** Whoever gets the routine early sees when it starts on every page, and can move it. */
+    @Test
+    fun aRoutineSaysWhenItStartsAndTheDayCanBeChanged() = withApp { app ->
+        // Today is Wednesday 4 March 2026.
+        val dated = message.replace("week 1 |", "week 1 | 2026-03-16").replace("week 2 |", "week 2 | 2026-03-23").replace("week 3 |", "week 3 | 2026-03-30")
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = Launch.Received(dated), onLaunchHandled = {}) }
+            waitFor("Starts Monday 16 March")
+            click("Use week 1")
+            waitFor { app.settings.routine.week == 1 }
+            waitFor("3 weeks · Starts Monday 16 March")
+            click("Week 1: Daily life")
+            val before = app.course to app.settings.routine
+            click("Starts Monday 16 March")
+            waitFor("The last week ends on Sunday 5 April.")
+            click("Next month")
+            click("Monday 6 April")
+            waitFor("The last week ends on Sunday 26 April.")
+            click("Save")
+            waitFor("Start date changed")
+            waitFor("Starts Monday 6 April")
+            waitFor("From 6 Apr · 3 steps")
+            waitFor { app.settings.routine.items.last().from == before.second.items.last().from!! + 21 }
+            click("Undo")
+            waitFor { app.course == before.first && app.settings.routine == before.second }
+            click("Starts Monday 16 March")
+            click("No dates")
+            click("Save")
+            waitFor("No start date")
+            waitFor { app.course.weeks.all { it.start == null } }
+            click("No start date")
+            click("Monday 2 March")
+            click("Save")
+            waitFor("Started Monday 2 March")
+            waitFor("It’s week 1 now.")
+        }
+        runBlocking {
+            app.container.courses.start(app.courses.single().id, app.settings.routine.items.last().from!! + 19)
+        }
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("Starts Monday 23 March")
+            waitFor("French 102")
+            // The lesson waits for its Tuesday.
+            assertTrue("Lesson" !in texts() && !shows("Describe your day"), texts().toString())
+        }
+    }
+
+    /** Someone who learns alone begins at the first week of a class that is in its third, and keeps those dates when the class sends it again. */
+    @Test
+    fun aRoutineUnderWayCanBeginAtItsFirstWeek() = withApp { app ->
+        // Today is Wednesday 4 March 2026.
+        val dated = message.replace("week 1 |", "week 1 | 2026-02-23").replace("week 2 |", "week 2 | 2026-03-02").replace("week 3 |", "week 3 | 2026-03-09") + "\n+ weeks | 3\n+ dates | class"
+        fun open(sent: String, test: suspend DesktopComposeUiTest.() -> Unit) = runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = Launch.Received(sent), onLaunchHandled = {}) }
+            test()
+        }
+        open(dated) {
+            waitFor("It’s week 2 now. These are the dates of a class.")
+            waitFor("Use week 2")
+            click("From week 1, at my own pace")
+            click("Use week 1")
+            waitFor { app.settings.routine.week == 1 }
+            assertEquals("2026-03-02", java.time.LocalDate.ofEpochDay(app.course.start!!).toString())
+            assertTrue(!app.course.ofClass, "the learner chose these")
+        }
+        val mine = app.course
+        open(dated.replace("The past", "The future")) {
+            waitFor("Week 1 starts on Monday 23 February")
+            click("The dates I have now")
+            click("Use week 1")
+            waitFor { app.course.weeks[1].about == "The future" }
+            assertEquals(mine.weeks.map { it.start } to false, app.course.weeks.map { it.start } to app.course.ofClass)
+            runBlocking { app.container.courses.start(app.courses.single().id, mine.start, ofClass = true) }
+            waitFor("3 weeks · Started Monday 2 March")
+            click("Week 1: Daily life")
+            click("Started Monday 2 March")
+            click("Next month")
+            click("Monday 6 April")
+            waitFor("These are the dates of a class. If you change them, your weeks no longer match those of the class.")
+            click("The dates of a class")
+            click("Save")
+            waitFor { !app.course.ofClass }
+        }
+    }
+
+    @Test
+    fun todayOffersARoutineSavedForLaterWhenItStarts() = withApp { app ->
+        val own = app.settings.routine
+        runBlocking {
+            val id = app.container.courses.keep(app.container.courses.arriving(message)!!.read.course!!).id
+            app.container.courses.start(id, app.container.routine.now()!!.today - 2)
+        }
+        for (width in listOf(412, 1440)) runDesktopComposeUiTest(width = width, height = 1000) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("French 102 has started")
+            waitFor("Week 1: Daily life")
+            click("Not now")
+            waitFor("It stays in My routines")
+            waitFor { !shows("French 102 has started") }
+            assertEquals(own, app.settings.routine)
+            click("Undo")
+            click("Use week 1")
+            waitFor { app.settings.routine.week == 1 }
+            waitFor("Routine changed")
+            assertTrue(!shows("French 102 has started"))
+            click("Undo")
+            waitFor("French 102 has started")
+        }
+    }
+
+    /** A teacher who takes the last week out and shares the routine again has it gone everywhere. */
+    @Test
+    fun aShorterRoutineTakesTheWholeOfTheOldOnesPlace() = withApp { app ->
+        keep(app, 1)
+        val shorter = message.replace("week 3 | | A week off\n", "") + "\n+ weeks | 2"
+        val before = app.settings.routine
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = Launch.Received(shorter), onLaunchHandled = {}) }
+            waitFor("You already have a routine with this name. This one takes its place. 1 week isn’t in it any more and will be removed.")
+            click("Save for later")
+            waitFor { app.course.weeks.map { it.number } == listOf(1, 2) }
+            assertEquals(before, app.settings.routine)
+            click("Undo")
+            waitFor { app.course.weeks.size == 3 }
         }
     }
 
@@ -419,6 +693,56 @@ class CoursePagesTest {
                 click("Routine")
                 click("Week 2: Now")
                 waitFor { texts().any { it.endsWith("1 lesson or text to finish") } }
+            }
+        }
+    }
+
+    /** Le or la of the week before gives way to what the new week asks for, and comes back with that week. */
+    @Test
+    fun nextPracticeSuitsTheWeekThatWaits() = withApp { app ->
+        val monday = runBlocking { app.container.routine.now()!!.today }.let { it - Routine.isoDayOf(it) + 1 }
+        fun item(kind: RoutineKind) = RoutineItem(kind, 5, days = Routine.ALL_DAYS)
+        val old = CourseWeek(1, monday - 7, "Before", listOf(item(RoutineKind.LeOuLa)))
+        val course = Course("French 102", listOf(old, CourseWeek(2, monday, "Now", listOf(item(RoutineKind.Expressions), item(RoutineKind.Constructions)))))
+        runBlocking { app.container.routines.use(old.toUse(course.name, app.container.courses.keep(course).id)) }
+        runDesktopComposeUiTest(width = 412, height = 1000) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("Week 2 has started")
+            click("Learn")
+            waitFor("Next practice")
+            fun next() = texts().let { all -> all.drop(all.indexOf("Next practice")).take(3) }
+            waitFor { next().getOrNull(1) == "Expressions and idioms" }
+            assertTrue(next()[2].startsWith("From your routine"))
+            // The rest of the day's exercises follow, and what was done for them stays done once the week is used.
+            repeat(5) { app.container.activityProgress.recordPhraseRight(PhraseKind.Expressions) }
+            waitFor { next().getOrNull(1) == "Constructions" }
+            runBlocking { app.container.routines.use(course.weeks[1].toUse(course.name, app.courses.single().id), replaces = true) }
+            waitFor { app.settings.routine.week == 2 }
+            waitFor { next().getOrNull(1) == "Constructions" }
+        }
+    }
+
+    /** In French the tag is long, and beside it a week's date and steps would take three lines. */
+    @Test
+    fun aWeeksTagGoesUnderADateItLeavesTooLittleRoom() = withApp { app ->
+        app.languages.setLanguage(AppLanguage.French)
+        val monday = runBlocking { app.container.routine.now()!!.today }.let { it - Routine.isoDayOf(it) + 1 }
+        val week = CourseWeek(1, monday - 7, "Avant", listOf(RoutineItem(RoutineKind.LeOuLa, 5, days = Routine.ALL_DAYS)))
+        val course = Course("Français 102", listOf(week, week.copy(number = 2, start = monday, about = "Maintenant")))
+        runBlocking { app.container.routines.use(week.toUse(course.name, app.container.courses.keep(course).id)) }
+        for ((width, isUnder) in listOf(360 to true, 700 to false)) {
+            runDesktopComposeUiTest(width = width, height = 1000) {
+                setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+                waitFor("Réglages")
+                click("Réglages")
+                click("Routine")
+                click("Semaine 1\u00A0: Avant")
+                waitFor("Cette semaine")
+                fun bounds(text: String) = onAllNodes(hasText(text, substring = true), useUnmergedTree = true).fetchSemanticsNodes().last().boundsInRoot
+                val tag = bounds("Cette semaine")
+                val date = bounds("étape")
+                assertEquals(isUnder, tag.top >= date.bottom, "$width: $tag $date")
+                assertTrue(date.height < 30, "$width: $date")
             }
         }
     }

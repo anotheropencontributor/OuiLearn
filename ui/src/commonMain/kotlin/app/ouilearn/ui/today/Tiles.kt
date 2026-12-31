@@ -12,8 +12,6 @@
 package app.ouilearn.ui.today
 
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.AnimationVector2D
-import androidx.compose.animation.core.VectorConverter
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -102,6 +100,7 @@ import app.ouilearn.ui.components.TILE_GAP
 import app.ouilearn.ui.components.Tile
 import app.ouilearn.ui.components.TileInColumn
 import app.ouilearn.ui.components.TileInRow
+import app.ouilearn.ui.components.TileMotion
 import app.ouilearn.ui.components.TileWithIconAtEnd
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
@@ -137,14 +136,13 @@ import app.ouilearn.ui.res.today_tile_say
 import app.ouilearn.ui.res.today_tile_situations
 import app.ouilearn.ui.res.today_tile_tenses
 import app.ouilearn.ui.res.today_tile_topics
+import app.ouilearn.ui.res.today_tile_which_tense
 import app.ouilearn.ui.res.triage_done_title
 import app.ouilearn.ui.res.triage_none_title
 import app.ouilearn.ui.search.look
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.Spacing
 import app.ouilearn.ui.theme.animMs
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -172,6 +170,7 @@ internal val TodayTile.place: SearchPlace
     get() = when (this) {
         TodayTile.Gender -> SearchPlace.Gender
         TodayTile.SmallWords -> SearchPlace.SmallWords
+        TodayTile.WhichTense -> SearchPlace.WhichTense
         TodayTile.Conjugation -> SearchPlace.Conjugation
         TodayTile.Expressions -> SearchPlace.Expressions
         TodayTile.Constructions -> SearchPlace.Constructions
@@ -211,6 +210,7 @@ internal fun TodayTile.shown(ui: TilesUi, onOpen: (Any) -> Unit): Tile {
 private fun TodayTile.line(ui: TilesUi): String? = when (this) {
     TodayTile.Gender -> stringResource(Res.string.today_tile_gender)
     TodayTile.SmallWords -> stringResource(Res.string.today_tile_small_words)
+    TodayTile.WhichTense -> stringResource(Res.string.today_tile_which_tense)
     TodayTile.Conjugation -> {
         val tenses = ui.tenses.tenses
         val level = ui.tenses.level
@@ -693,32 +693,6 @@ private const val SHAKE = 1.2f
 private val BADGE_TARGET = 48.dp
 private val BADGE_INSET = 6.dp
 private val HANDLE_TARGET = 44.dp
-
-/** Where a tile is on its way to its place on the board. */
-private class TileMotion {
-    var target by mutableStateOf(IntOffset.Zero)
-    private var way: Animatable<IntOffset, AnimationVector2D>? by mutableStateOf(null)
-    private var held: IntOffset? = null
-
-    /** How far from its place the tile is drawn: under the finger at [at], or between its last place and this one. */
-    fun shift(at: IntOffset?, animate: Boolean, scope: CoroutineScope, go: suspend Animatable<IntOffset, AnimationVector2D>.(IntOffset) -> Unit): IntOffset {
-        if (at != null) {
-            held = at
-            return at - target
-        }
-        held?.let { way = Animatable(it, IntOffset.VectorConverter) }
-        val dropped = held != null
-        held = null
-        val now = way
-        if (!animate && !dropped && now?.isRunning != true) {
-            way = null
-            return IntOffset.Zero
-        }
-        val moving = now.takeIf { !dropped } ?: way ?: Animatable(target, IntOffset.VectorConverter).also { way = it }
-        if (moving.targetValue != target) scope.launch { moving.go(target) }
-        return moving.value - target
-    }
-}
 
 /** The button that adds a tile back, with the practice that isn't on Today. */
 @Composable

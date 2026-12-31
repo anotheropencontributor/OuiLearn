@@ -34,6 +34,8 @@ OuiLearn is meant to work with a screen reader, large text, higher contrast, and
 - **Confetti**, **Vibration**, and **Sound effects** can each be turned off. Sound effects also have their own volume.
 - Sideways swipes between tabs, out of a screen, and on to the next question can be turned off with **Swipe gestures**. Every swipe has a button that does the same. A mouse never swipes, so a computer has no such setting.
 - The practice tiles on Today can be moved without dragging. On a phone or tablet, the screen reader lists **Move earlier**, **Move later**, and **Take off Today** among a tile's actions, by the tile's name. With a keyboard, press **Edit**, then Enter on a tile for the same three. The tiles don't shake while animations are off.
+- The words of a sentence that is built from tiles can be moved without dragging too. The screen reader says where each word stands, such as "2 of 5", and lists **Move earlier** and **Move later** among its actions, by the word.
+- The weeks of a routine can be moved without dragging too. After **Edit**, each week opens a menu with **Move week 3 earlier** and **Move week 3 later**, and a screen reader lists both among the week's actions.
 
 ### Screen readers
 
@@ -55,7 +57,7 @@ OuiLearn is meant to work with a screen reader, large text, higher contrast, and
 - While a phone that folds stands half open, a screen reader goes through the upper half and then the lower one, or the left half and then the right one. **Follow the fold when half open** (Settings, Appearance) turns the split off.
 - In a long read, the page number tells TalkBack the new page as it turns, and it lists the pages.
 - Controls are at least 48 × 48 dp, except in the menu bar on Linux and Windows, which is as low as in other computer apps (30 dp, and 32 dp for each entry). Everything in it can be reached with the keyboard, and it grows with **App size**. Where a mouse points, the steps of the routine beside **Next for you** on Today are 34 dp high. The days of the study calendar are 48 dp high and share the width of the page.
-- In a drill, the right choice has a tick and a wrong one a cross, and both are read out. The panel with the answer is announced when it opens.
+- In a drill, the right choice has a tick and a wrong one a cross, and both are read out. The panel with the answer is announced when it opens, and so is the reply to a typed word that isn't counted.
 - In My notes, the line with the word at the cursor isn't announced as the cursor moves, so it never talks over typing. It stands after the text, with **Add to my cards** beside it. A note beside a page comes after the page. Undo after deleting a note waits as long as a screen reader is on.
 - The notice that a change isn't saved yet is announced when it appears, and again once everything is saved.
 
@@ -79,7 +81,7 @@ OuiLearn is meant to work with a screen reader, large text, higher contrast, and
 - On every platform, the number keys 1 to 4 pick the choices in Le or la, the trainers, lessons, Reading's questions, Common mistakes, Easier words, and the first card in setup. Enter or Space goes on to the next question. In Conjugation, Space shows the answer, and 1 or 2 says whether you knew it.
 - While a keyboard is attached, each button shows its key in a small box, unless **Show keyboard hints** is off in Settings, Appearance. Screen readers skip the box, since the button already says what it does.
 - After a typed answer the text field lets go of the focus, so Enter goes straight on. Held down, it counts once, so the page with the answer doesn't go by. In a note beside a page, Tab leaves the text for the line under it, and Esc leaves it for the page. In My notes, Esc goes back to the list.
-- When a sentence is built from words, the keyboard goes on to the next word after each one, and to **Check** after the last.
+- When a sentence is built from words, the keyboard goes on to the next word after each one, and to **Check** after the last. Shift and the left or right arrow move the tile with the frame, and so does its right-click menu.
 - Icon-only buttons show their name on hover or a long press.
 
 ### iPhone and iPad
@@ -98,7 +100,7 @@ OuiLearn is meant to work with a screen reader, large text, higher contrast, and
 - A computer's own settings for text size and contrast don't reach the pages. Those in OuiLearn's Settings do the same. On Linux, a desktop that makes its text larger by raising the fonts' resolution (`Xft.dpi`) makes the whole app larger, from the next start.
 - What Compose Multiplatform doesn't pass on to a computer's screen reader:
   - announcements, so whether an answer was right is on the page to read but isn't said by itself
-  - actions such as "Meaning of…" and **Move earlier**. Tab goes to each word, and Enter opens it, but the word isn't named. **Edit** on Today does the same as the actions on tiles.
+  - actions such as "Meaning of…" and **Move earlier**. Tab goes to each word, and Enter opens it, but the word isn't named. **Edit** on Today does the same as the actions on tiles, and Shift and an arrow move the words of a sentence.
   - which texts are headings
   - the order of a few pages, where the page is read before the bar at its top
 - On iPhone and iPad, VoiceOver has been checked through the simulator's accessibility tree and iOS's accessibility audit, not with VoiceOver on a device. VoiceOver gets at most five texts from one row, so the end of a longer one isn't read there.

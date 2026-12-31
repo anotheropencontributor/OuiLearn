@@ -43,6 +43,7 @@ import app.ouilearn.ui.platform.weekStart
 import app.ouilearn.ui.share.KeptWord
 import app.ouilearn.ui.share.ShareColors
 import app.ouilearn.ui.share.ShareContent
+import app.ouilearn.ui.share.CourseShareViewModel
 import app.ouilearn.ui.share.SharePicture
 import app.ouilearn.ui.share.ShareViewModel
 import app.ouilearn.ui.share.rememberSharePicture
@@ -323,6 +324,114 @@ class ProgressTest {
             click(shown.first())
             waitFor("Choose another word")
         }
+    }
+
+    private val course = """
+        OuiLearn-routine:2:
+        course | French 102
+        week 1 | | Daily life
+        every day | flashcards
+        from Tue | lesson | a2-routine | Describe your day
+        week 2 | | A week off
+        week 3 | | Food
+        Tue Thu | topic | food | 10
+        from Tue | lesson | a2-routine | Describe your day
+        from Tue | lesson | a1-introduce | Introduce yourself
+        week 4 | | The exam
+        from Tue | lesson | a2-phone | Make a phone call
+        :end
+    """.trimIndent()
+
+    /** The routine in weeks above is kept, and its week [inUse] is in use. */
+    private fun keepCourse(app: DesktopApp, inUse: Int?): String = runBlocking {
+        val d = app.container
+        val read = checkNotNull(d.courses.arriving(course)).read
+        assertEquals(emptyList(), read.errors)
+        val kept = d.courses.keep(checkNotNull(read.course))
+        if (inUse != null) d.settings.update { it.copy(routine = kept.course.week(inUse)!!.toUse(kept.course.name, kept.id)) }
+        kept.id
+    }
+
+    private fun finish(app: DesktopApp, vararg lessons: String) = lessons.forEach { app.container.lessonProgress.record(it, LessonScore(10, 10)) }
+
+    @Test
+    fun thePictureOfARoutineSaysWhatIsDoneOfItAlone() = withApp { app ->
+        keepCourse(app, inUse = 3)
+        finish(app, "a2-routine", "a1-cafe")
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            click("Change")
+            click("French 102")
+            waitFor("1 of 3 lessons")
+            click("Share my progress")
+            waitFor("The same in words")
+            // Empty while the picture is being drawn.
+            fun words() = descriptions().singleOrNull { it.startsWith("French 102, ") }.orEmpty()
+            assertTrue(words().startsWith("French 102, week 3 of 4. 1 of 3 lessons. "), words())
+            for (never in listOf("streak", "goal", "%", "A2", "level", "star", "minute", "review", "day in a row")) assertTrue(never !in words(), words())
+            click("Out of how many")
+            waitUntil(timeoutMillis = 30_000) { "1 lesson done. " in words() }
+            click("Week")
+            // One lesson names itself, with nothing about the one that is left.
+            waitUntil(timeoutMillis = 30_000) { words().startsWith("French 102, week 3: Food. Lesson: Describe your day. ") }
+            assertTrue(!shows("Out of how many"))
+            click("Earlier")
+            waitUntil(timeoutMillis = 30_000) { "week 1: Daily life" in words() }
+            click("Back")
+            click("Week 1: Daily life")
+            click("Share my progress in week 1")
+            waitUntil(timeoutMillis = 30_000) { "week 1: Daily life" in words() }
+        }
+    }
+
+    @Test
+    fun aRoutineNobodyUsesOrHasBegunOffersNoPicture() = withApp { app ->
+        keepCourse(app, inUse = null)
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            click("Change")
+            click("French 102")
+            waitFor("Week 4: The exam")
+            waitForIdle()
+            assertTrue(!shows("Share my progress"))
+        }
+    }
+
+    @Test
+    fun theWeeksOfAPictureAreThoseWithSomethingDone() = withApp { app ->
+        fun pictures(id: String, start: Int? = null) = runBlocking {
+            withTimeout(30_000) { CourseShareViewModel(id, start, app.container).let { vm -> vm to vm.state.first { it.pictures != null } } }
+        }
+        val id = keepCourse(app, inUse = 3)
+        assertEquals(emptyList(), pictures(id).second.pictures)
+        // Someone who works ahead can share the week they did.
+        finish(app, "a2-phone")
+        val (vm, ahead) = pictures(id)
+        assertEquals(listOf(null, 4), ahead.pictures!!.map { it.week?.number })
+        assertEquals(null, ahead.shown!!.week)
+        vm.showWeeks(true)
+        assertEquals(4, vm.state.value.shown!!.week!!.number)
+        vm.step(1)
+        vm.step(-1)
+        assertEquals(4, vm.state.value.shown!!.week!!.number)
+        // With nothing done in the week in use, the one before it comes first.
+        runBlocking {
+            val exam = app.container.courses.get(id)!!.week(4)!!.toUse("French 102", id)
+            app.container.settings.update { it.copy(routine = exam) }
+        }
+        app.container.lessonProgress.mark("a2-phone", false)
+        finish(app, "a2-routine")
+        val (late, _) = pictures(id)
+        late.showWeeks(true)
+        assertEquals(3, late.state.value.shown!!.week!!.number)
+        assertEquals(1, pictures(id, start = 1).second.shown!!.week!!.number)
+        // Once the teacher has taken the last week out, whoever is still in it isn't in "week 4 of 3".
+        runBlocking { app.container.courses.get(id)!!.let { app.container.courses.replace(id, it.copy(weeks = it.weeks.dropLast(1))) } }
+        assertEquals(4 to null, runBlocking { app.container.settings.current().routine.week } to pictures(id).second.shown!!.now)
     }
 
     @Test

@@ -14,8 +14,10 @@ package app.ouilearn.data
 import androidx.datastore.core.DataStore
 import androidx.datastore.core.IOException
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.room.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
+import app.ouilearn.core.backup.BackupCodec
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
@@ -313,6 +315,8 @@ class AppDataTest {
         data.lessonProgress.record("a1-greetings", LessonScore(correct = 5, total = 5))
         val backup = File(folder, "backup.ouilearn").path
         data.backups.export(backup, null)
+        // As one from before 2.3.0, which can't say that the learner took these sentences out.
+        File(backup).run { writeBytes(BackupCodec().run { encode(decode(readBytes(), null).copy(sentencesOut = emptyList())) }) }
         val versions = data.settings.current().deckVersions
 
         data.backups.import(backup, null) { false }
@@ -438,6 +442,50 @@ class AppDataTest {
             val next = open(database = app.database, settingsStore = store)
             assertEquals(20, next.settings.current().newPerDay)
             assertFalse(next.settings.isRestoring())
+            next.quit()
+        } finally {
+            close(app)
+        }
+    }
+
+    /** A restore forgets the version of the lesson sentences just before its cards are saved, which can still fail, or the app be closed. */
+    @Test
+    fun aRestoreThatNeverCameToItsCardsBringsBackNoSentenceTakenOut() = runBlocking {
+        val base = testSettingsStore()
+        var fails = false
+        val store = object : DataStore<Preferences> by base {
+            override suspend fun updateData(transform: suspend (Preferences) -> Preferences): Preferences = base.updateData(transform).also {
+                if (fails && "${DeckRepository.SENTENCES_DECK}=" !in it[stringPreferencesKey("deck_versions")].orEmpty()) {
+                    fails = false
+                    throw IOException("No space left on device")
+                }
+            }
+        }
+        val id = "ls-a1-greetings-bonjour-madame"
+        val app = open(settingsStore = store)
+        try {
+            suspend fun AppData.isOut() = database.cards().forEntry(id).all { it.priority == 0 }
+            app.start().join()
+            app.settings.update { it.copy(lessonCards = true) }
+            app.lessonProgress.record("a1-greetings", LessonScore(correct = 5, total = 5))
+            app.study.joinLessonSentences("a1-greetings")
+            assertFalse(app.isOut())
+            app.study.unprioritise(id)
+            val backup = File(folder, "backup.ouilearn").path
+            app.backups.export(backup, null)
+            val versions = app.settings.current().deckVersions
+
+            fails = true
+            assertTrue(runCatching { app.restore(backup, null) }.exceptionOrNull() is RestoreNotSavedException)
+            assertEquals(versions, app.settings.current().deckVersions)
+
+            app.settings.prepareRestore(1_000, emptyMap())
+            app.settings.record { it.copy(deckVersions = it.deckVersions - DeckRepository.SENTENCES_DECK) }
+            app.quit()
+            val next = open(database = app.database, settingsStore = store)
+            next.start().join()
+            assertEquals(versions, next.settings.current().deckVersions)
+            assertTrue(next.isOut())
             next.quit()
         } finally {
             close(app)

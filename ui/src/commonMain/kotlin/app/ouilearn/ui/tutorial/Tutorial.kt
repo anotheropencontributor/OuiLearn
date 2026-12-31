@@ -250,7 +250,7 @@ fun TutorialDialog(
     }
     if (over) return
     Dialog(
-        onDismissRequest = ::finish,
+        onDismissRequest = { finish() },
         properties = fullWindowDialog(),
     ) {
         // Keep the scrim light and dock the card near the bottom so the learner can see the live
@@ -329,6 +329,7 @@ fun TutorialDialog(
                             state = scroll,
                             fadeColor = MaterialTheme.colorScheme.surfaceContainerHigh,
                             modifier = Modifier.fillMaxWidth().heightIn(min = 110.dp, max = textMax),
+                            endsBare = true,
                         ) {
                             Column(
                                 Modifier
@@ -355,7 +356,7 @@ fun TutorialDialog(
                     FlowRow(Modifier.fillMaxWidth(), itemVerticalAlignment = Alignment.CenterVertically) {
                         if (page < pages.lastIndex) {
                             val spoken = stringResource(Res.string.tour_skip)
-                            TextButton(onClick = ::finish, modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = spoken }) { Text(stringResource(Res.string.setup_skip)) }
+                            TextButton(onClick = { finish() }, modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = spoken }) { Text(stringResource(Res.string.setup_skip)) }
                         } else if (page > 0) {
                             TextButton(onClick = { page-- }) { Text(stringResource(Res.string.action_back)) }
                         }
@@ -365,7 +366,7 @@ fun TutorialDialog(
                                 Spacer(Modifier.width(4.dp))
                             }
                             Button(
-                                onClick = ::next,
+                                onClick = { next() },
                                 shapes = pressShapes(),
                                 modifier = Modifier.heightIn(min = 48.dp),
                             ) {

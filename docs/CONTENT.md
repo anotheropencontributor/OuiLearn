@@ -17,6 +17,7 @@ To report a mistake without fixing it yourself, see [Card corrections](../CONTRI
 | Where a card comes among new ones | `tools/card_order/` | [Order of new cards](#order-of-new-cards) |
 | A sentence under the word on the front of a card | `tools/card_fronts.tsv` | [Format](#format) |
 | A question of Small words | `tools/small_words.tsv`, `tools/small_words_reasons.tsv`, `tools/small_words_picked.tsv` | [small_words.json](#small_wordsjson) |
+| A story of Which tense?, or a tense on Compare the tenses | `tools/which_tense/` | [which_tense.json](#which_tensejson) |
 | What a tap on a word opens | `tools/forms_kept.tsv`, `tools/build_forms.py`, `TapExceptions.kt` | [forms.json](#formsjson) |
 
 A card's `id` tells which file it is in, and a report from the app gives that `id`:
@@ -24,7 +25,7 @@ A card's `id` tells which file it is in, and a report from the app gives that `i
 | The `id` starts with | The card is in |
 | --- | --- |
 | `lx-` | `frequency.json`, the word list |
-| `tp-` | `topics.json` |
+| `tp-` | `topics.json`, or `core.json` for a card that moved there and kept its ID |
 | `ls-` or `mk-` | `sentences.json`, made from the lessons and the common mistakes |
 | `mot-` | `core.json`, a small word that `grammar.json` also has |
 | Anything else | `core.json`, or `tools/idioms/data.py` if it has a row there |
@@ -161,6 +162,8 @@ Meanings:
 | A field | "in law", "in sport", "in computing" | "(in computing) server" |
 | The French form of a reflexive | First, and a meaning of its own beside other meanings | "(se reposer) to rest" |
 | A preposition | First if the verb has the meaning only with it, last if its English needs none | "(compter sur) to count on", "to give up (renoncer à)" |
+| A meaning the word has only in one form or phrase | The form first, in brackets. The app hides the card's own word there when it asks for the French | "(l'homme) mankind" |
+| English that means two things, or goes with another card | A few words in brackets that say which | "star (in the sky)" and "star (celebrity)" |
 | French that would change with the English spelling | In guillemets, so that "honorable" stays as it is | "(« un score honorable »: a decent score)" |
 | A British and an American word side by side | Each marked, unless both countries use it. One word with two spellings is given once, in British spelling, since the app converts it | "lorry (UK), truck (US)", "nail polish, nail varnish (UK)" |
 | What Canadians say | *US* covers Canada too. Canada is named where it says something else, or what the UK says | "washroom (Canada)", "bill (UK, Canada), check (US)" |
@@ -330,7 +333,7 @@ Generated from Lexique 4.15 (frequencies, lemmas, and genders) and the Kaikki.or
 | A missing region | `FRANCE_ONLY`, `QUEBEC_ONLY` | *mec*, *serpillière*; *carter* |
 | Synonyms and opposites to drop, replace, or label | `SYNONYM_FIXES` | *falloir* under *prendre* |
 | Synonyms and opposites to add | `tools/own_alternatives.tsv`, one row per card | |
-| An example that is wrong, or doesn't suit the card | `tools/own_examples.tsv`, up to two rows a card, which take the place of its other examples ([Examples](#examples)) | |
+| An example that is wrong, or doesn't suit the card | `tools/own_examples.tsv`, up to two rows a card and one more for each meaning that needs a form of its own, which take the place of its other examples ([Examples](#examples)) | |
 | Wiktionary's synonyms or examples, where none fit (rebuild) | `NO_SYNONYMS`, `NO_EXAMPLES` | *pas*, *avec* |
 | A mistake in one of Wiktionary's examples (rebuild) | `EXAMPLE_FIXES` | |
 | The gender, or a noun only used in the plural | `USUAL_GENDER` | *fiançailles*, *pourparlers* show *des* |
@@ -343,7 +346,9 @@ Generated from Lexique 4.15 (frequencies, lemmas, and genders) and the Kaikki.or
 | A capital, or the spelling before 1990 | `CAPITALISED`, `RESPELLED` | *Noël*; *traîne*, *boîtier* |
 | A meaning that should keep its capital (rebuild) | `PLAIN_FIRST_WORDS` | "Monday", but "a mental representation" |
 | The level | `tools/cefr_overrides.tsv` | |
+| The rank of a word that Lexique counts under another word or another spelling | `RANKS` | *quand* (a conjunction there), *princesse* (under *prince*), *tee-shirt* (beside *t-shirt*) |
 | The feminine | `tools/feminine.tsv` | *amie* on *ami* |
+| The masculine and the feminine that have a card each | `tools/gender_pairs.tsv` | *roux* and *rousse* |
 
 Some of these need a closer look:
 
@@ -373,13 +378,20 @@ Pairs that mean different things stay two cards (*orange*, *patient*, *capital*,
 - A person or animal noun gets it from `tools/feminine.tsv`, which is checked by hand: Lexique files *amie* under *ami*, and the deck has one card for both. Such a noun has the gender `mf`. Its term takes *le* and its feminine *la*.
 - An adjective gets the singular forms that `forms.json` files under it (*vieille*, *belle*), or the one `feminine.tsv` gives where it has none.
 - The card of a language that is also an adjective (*l'anglais*, *une amie anglaise*) gets the adjective's in the same way. The noun stays masculine, so the feminine stands under the title when the title has its article.
-- A feminine that has a card of its own (*princesse*, *serveuse*, *chatte*) is not listed.
+- A feminine that has a card of its own (*princesse*, *serveuse*, *chatte*) is not listed there. The two cards are a row of `tools/gender_pairs.tsv`.
+
+`apply_gender_pairs.py` writes the pairs of that list to both cards as `counterparts`, each with its `card`. The page of each, and its study card once it is answered, shows the other under **Masculine** or **Feminine**. Nothing else reads the field: a counterpart is no accepted answer, and it never shows before the answer.
+
+- Two cards are a pair if a dictionary gives one word as the feminine of the other and both cards teach that sense. *Une cuisinière* is a stove on its card, and *une gouvernante* is no female *gouverneur*, so they aren't listed.
+- A word can have more than one: *femme* goes with *homme* and *mari*. A note in the list tells them apart when they mean different things.
+- An opposite that is also a counterpart (*roi*, *reine*) stays in `antonyms`. The page shows it once, under **Masculine** or **Feminine**.
+- A card with both words in its title (*blond / blonde*) doesn't name the feminine again.
 
 #### Examples
 
-Wiktionary files examples by sense, and a card shows only its first meanings, so an example can belong to a meaning the card doesn't show (*la mise en bière* under beer). `fit_examples.py` keeps an example only if its English uses one of the card's first two meanings, and its French has the card's word as that word: the adjective *désolée* is no example of the verb *désoler*, nor *ma commande* of *commander*. It reads each word with `forms.json` and the words around it, much as a tap does. `KEEP` and `DROP` in the script hold the few the reading gets wrong. A1 to B1 cards that are left without an example get a sentence from the lessons, read the same way.
+Wiktionary files examples by sense, and a card shows only its first meanings, so an example can belong to a meaning the card doesn't show (*la mise en bière* under beer). `fit_examples.py` keeps an example only if its English uses one of the card's first two meanings, or a later one that names the form it needs, and its French has the card's word as that word: the adjective *désolée* is no example of the verb *désoler*, nor *ma commande* of *commander*. It reads each word with `forms.json` and the words around it, much as a tap does. `KEEP` and `DROP` in the script hold the few the reading gets wrong. A1 to B1 cards that are left without an example get a sentence from the lessons, read the same way.
 
-`tools/own_examples.tsv` holds examples written for cards whose own examples showed another word, had a slip, or didn't suit the card's level, and for the many that had none. Those that Wiktionary has too, word for word or nearly, are also listed in `tools/wiktionary_examples.tsv`, so they stay credited to it. A row that shows a meaning marked *(France)* or *(Québec)* names that region in its fourth column, so that it is hidden with the rest of the other region's French.
+`tools/own_examples.tsv` holds examples written for cards whose own examples showed another word, had a slip, or didn't suit the card's level, and for the many that had none. Those that Wiktionary has too, word for word or nearly, are also listed in `tools/wiktionary_examples.tsv`, so they stay credited to it. A meaning that holds only in a certain form (*l'homme* for mankind, *les restes* for leftovers, *se rendre* for to surrender) has an example of its own, beside the one for the main meaning. A row that shows a meaning marked *(France)* or *(Québec)* names that region in its fourth column, so that it is hidden with the rest of the other region's French.
 
 `check_repo.py` fails when an example of a core or topic card has the card's word only as another word. Every example is spaced the French way before ? ! ; and :.
 
@@ -412,7 +424,7 @@ New cards come in the recommended order unless the learner picks another one in 
 - After those, A1 to B2 go from the most useful cards to those that can wait. Words that mostly come from films (*lieutenant*, *flingue*), slang, and rare things are near the end.
 - C1 and C2 go on by frequency, with the words that came up from an easier level spread among the others. The single words of the core deck come after its expressions there.
 - Words on one theme, words that look alike (*un rose*, *une rose*), and the countries are spread out, so that no two days are all about the police or all about nationalities. The countries don't come in the first third of a level.
-- A word for France and its Québec partner are close together in the list. A learner meets their own region's word at that place and the other one at the end of the level, unless they don't study the other region. An informal word can come later than the neutral one.
+- A word for France and its Québec partner are close together in the list. A learner meets their own region's word at that place and the other one at the end of the level, unless they don't study the other region. An informal word can come later than the neutral one. The everyday words of Québec (*dépanneur*, *laveuse*, *magasinage*) can come well before their partner: from A2 to B2, about one in six of the first expressions is one. A learner of France's French isn't affected, since those come at the end of the level.
 - The small words (*je*, *avec*) come from the ninth card of the A1 expressions on, in turn with the numbers and the phrases a beginner needs first. They share every second card at first, so a small word put early pushes *deux* or *je voudrais* back. *Tu* and *vous* are well before *tu / vous*, which compares them.
 - *Vingt* comes before *dix-sept*, *dix-huit*, and *dix-neuf*, which a learner who knows *dix* can work out. *Cent* comes before *soixante-dix* and the tens after it.
 - A lesson's words come at about the time of the lesson. *L'addition* comes early at A1, since ordering at a café is one of the first lessons.
@@ -441,7 +453,9 @@ Built from `tools/topics/data.py`. Each topic has two lists:
 
 The script refuses to add a card whose term already exists elsewhere, and one that repeats a hand-written expression from `core.json` written slightly differently (« en avoir marre » next to « en avoir marre (de) », « bon appétit » next to « bon appétit ! »), so nothing is learned twice. List the core entry by its id instead.
 
-Cards from the topics deck are only studied when their topic is focused, or in a session started from that topic.
+Cards from the topics deck are only studied when their topic is focused, or in a session started from that topic. So a card that every beginner needs doesn't stay there: the A1 cards of the topics (*avoir … ans*, *il fait beau*, *numéro de téléphone*) are in `core.json`, and their topic lists them by ID. Only places are left at A1. A card moves with its ID, and the learner's progress goes with it.
+
+The topic `everyday-quebec` has no cards of its own. It gathers the everyday words of Québec from the other decks, for work, shops, meals, the house, and the winter, with about twenty that both regions use.
 
 #### Places in France and Québec
 
@@ -460,7 +474,7 @@ Cards from the topics deck are only studied when their topic is focused, or in a
 
 The examples of a place are those of a country, *Mon cousin vient de la Gaspésie* and *Ma cousine habite en Gaspésie*, and say nothing about it. Write the same way of a place of the First Nations or the Inuit, with the name its people use (*wendat*).
 
-The gender of a town varies in French (*Montréal est beau*, *Montréal est belle*), so its card has none and shows the name alone. A name and a common noun spelled alike are two words, *la Manche* and *une manche*: a tap goes by the capital, and by the words around it where learners write a capital too many or leave it out (*du bon Champagne*, *à paris*) or the name is a person's (*Dr Laval*). In a text all in capitals, *LA RÉUNION*, *MANCHE*, and *CHAMPAGNE* are the ordinary words, since the place is the rarer one there. *Le Havre* is found in *au Havre* too.
+The gender of a town varies in French (*Montréal est beau*, *Montréal est belle*), so its card has none and shows the name alone. A name and a common noun spelled alike are two words, *la Manche* and *une manche*: a tap goes by the capital, and by the words around it where learners write a capital too many or leave it out (*du bon Champagne*, *à paris*) or the name is a person's (*Dr Laval*, *l'université Laval*, *la rue Sherbrooke*). In a text all in capitals, *LA RÉUNION*, *MANCHE*, and *CHAMPAGNE* are the ordinary words, since the place is the rarer one there. *Le Havre* is found in *au Havre* too.
 
 Prepositions follow the Office québécois de la langue française for Québec. Its pages, Usito, and Wiktionnaire give the words for the people. The city of Québec has no card of its own, because the country card `quebec` has both.
 
@@ -478,10 +492,10 @@ The *Slang and modern expressions* and *Texting and online life* topics go out o
 Common mistakes for English speakers, written by hand. Each mistake has:
 
 - an `id`, a `level`, a `title`, a one-line `summary`, and an `explanation`
-- a `category`, one of the `categories` at the top of the file: calques (*said the English way*), verbs and their prepositions, false friends, grammar traps, and words that sound alike (*a* or *à*, *ces* or *ses*, *conjecture* or *conjoncture*)
+- a `category`, one of the `categories` at the top of the file: calques (*said the English way*), verbs and their prepositions, false friends, grammar, and words that sound alike (*a* or *à*, *ces* or *ses*, *conjecture* or *conjoncture*)
 - some `examples`, each with `wrong`, `right`, and `en`. An example the summary doesn't fit also has a `note`, which its sentence card shows instead.
 - at least two `drills`. A drill with `choices` is multiple choice. Without them it is typed, and `accept` lists other correct answers. `why` is required. It is shown after every answer and should say why the answer is right and, for multiple choice, why the other choices are wrong.
-- an optional `practice` (`tenses`, as `VerbTense` names, `gender`, `small_words`, and `topics`), which adds a **Practise it** row that opens Conjugation in those tenses, Le or la, Small words (`small_words`), or the words of a topic, as for lessons below. The page of a topic named there leads to the mistake.
+- an optional `practice` (`tenses`, as `VerbTense` names, `gender`, `small_words`, `which_tense`, and `topics`), which adds a **Practise it** row that opens Conjugation in those tenses, Le or la, Small words (`small_words`), Which tense? (`which_tense`), or the words of a topic, as for lessons below. The page of a topic named there leads to the mistake.
 - `words`, the IDs of the cards it is about, and `grammarWords`, the grammar words it is about by their terms. The pages of those words lead to the mistake.
 - `"verbatim": true` if its examples must not be re-spaced for the learner's region (the punctuation lesson)
 
@@ -507,15 +521,51 @@ The practice rounds draw everyday nouns from the decks, plus about four exceptio
 
 ### small_words.json
 
-Built by `build_small_words.py` from three tables. `tools/small_words.tsv` has the questions, one to a line: the group, the level, the sentence with `___` for the gap, the right answer (two with ` ; ` between them, and `-` when no word belongs there), the reason, what the reason is about, and the English. `tools/small_words_reasons.tsv` has the reasons in English and French, with `{x}`, `{y}`, and `{a}` for the words of the question and its answer. `tools/small_words_picked.tsv` says what each word is for, and a learner who picked it by mistake sees that under the reason. A note there is true whatever the sentence was, and where a word has two uses, the column `for` names the answers or reasons that each note goes with. In the group `order` the word is the wrong tile, and `for` can also name whole sentences, for a tile that makes good French there with another meaning (*Ne vous y faites pas*). Such a sentence must not be right for the English. A line of the group `order` is a whole sentence with a wrong tile. Its answer is empty, or has the other right orders of the words (*Demain, je vais lui parler*). The app makes every hyphen a tile of its own and starts the first word with a small letter, so the wrong tile has neither, and no sentence starts with a name.
+Built by `build_small_words.py` from three tables. `tools/small_words.tsv` has the questions, one to a line: the group, the level, the sentence with `___` for the gap, the right answer (two with ` ; ` between them, and `-` when no word belongs there), the reason, what the reason is about, and the English. `tools/small_words_reasons.tsv` has the reasons in English and French, with `{x}`, `{y}`, and `{a}` for the words of the question and its answer. `tools/small_words_picked.tsv` says why a wrong word is wrong, and a learner who picked it sees that under the reason. In the group `order` the word is the wrong tile. Where that makes good French with another meaning (*Ne vous y faites pas*), the sentence must not be right for the English. A line of the group `order` is a whole sentence with a wrong tile. Its answer is empty, or has the other right orders of the words (*Demain, je vais lui parler*). The app makes every hyphen a tile of its own and starts the first word with a small letter, so the wrong tile has neither, and no sentence starts with a name.
 
 - The words around the gap have to be known at the level of the line, and the rule has to be the one its group has taught by then.
 - Only the answers given may be right. Where another choice makes good French, add it as a second answer, or let the English or another word settle it.
 - The first answer is the usual one, which the sentence shows afterwards.
+- A note on a wrong word says what it would mean in the sentence, or when it is right, with an example. The reason has said why the answer is right, so the note doesn't repeat it. Where the reason has said it all, both texts of the note are `-`.
+- The column `for` says where a note goes: a whole sentence, what the sentence is about (the first word of that column in `small_words.tsv`, such as *penser*), a reason, or a right answer. The app shows the most exact note, in that order, and one with nothing in `for` when there is no other. Most mistakes need one note for the reason, so write one for a sentence only where the others would be false or miss the point.
+- `{x}`, `{y}`, and `{a}` work in notes too. For the countries, `for` has the names of `PlaceReason`.
+- A word that is never offered can have notes as well, for a learner who types it (*qui* for *ce qui*).
 - The choices come from the script (`CHOICES`), by group and reason. They take the form the next sound asks for, so *me* is offered as *m'* before a vowel.
 - A sentence can't be in a lesson or a common mistake already.
 
-The script stops at a line that breaks one of these it can see: an answer that isn't among the choices, a sentence that is there twice, a reason without a text, a wrong tile that neither its reason nor a note explains, or a group that no lesson and no common mistake leads to. The questions on countries aren't in the table. They come from `tools/countries.tsv`, through `places.json`.
+The script stops at a line that breaks one of these it can see: an answer that isn't among the choices, a sentence that is there twice, a reason without a text, a wrong word without a note, a note that no question shows, or a group that no lesson and no common mistake leads to. The questions on countries aren't in the table. They come from `tools/countries.tsv`, through `places.json`.
+
+### which_tense.json
+
+Built by `build_which_tense.py` from the files in `tools/which_tense/`. The stories are in one file for each level, `a1.txt` to `c2.txt`. A story starts with `@` and its ID (`si-b1-04`: the group, the level, and a number), then has the French on one line and the English on the next, after `=`. A gap holds the verb, its forms, the reason, and, if the story has one, the word that points to the tense:
+
+```
+{Je traverser | =imp Je traversais | ~pc J’ai traversé | -pres Je traverse | ongoing_when | quand}
+```
+
+- `=` is the usual form, which the story keeps for the gaps after it. `~` is a form that is right too, and `-` a wrong one.
+- A tense can carry a name of its own (`~imp:narr`), for a line that the plain tense doesn't have.
+- A story that starts with `@@` has no gap. It has two or three sentences that are all right, each with its tense and what it means in English and in French, and the question gives one of the meanings.
+
+Four tables have the lines a learner reads. The script finds the most exact one for each form and writes it beside the gap:
+
+| File | What a line says |
+| --- | --- |
+| `reasons.tsv` | why the usual tense fits, by the name in the gap |
+| `meanings.tsv` | what a tense that is right too would mean there |
+| `picked.tsv` | what a wrong tense would say |
+| `cues.tsv` | which tenses a hint word usually goes with |
+
+- Every tense that careful French allows in the gap is marked `~`, with a line on how the meaning changes. A form that some speakers would accept is no wrong choice: leave it out.
+- The story has to settle the tense, in the French or in what happens. The English helps only at the end.
+- A form agrees with its subject and with an object before it. `WhichTenseTest` checks each one against `FrenchConjugator`.
+- A verb that starts with « je » has it in the gap, since the form can make it « j’ ».
+- The hint is a word that stands in the story. It is shown after the answer and never before.
+- Tenses keep their French names in both languages.
+
+`compare_story.txt` is the story of **Compare the tenses**, with each verb between asterisks. `compare.tsv` has its tenses: the part of the page, the tense, a dot or a line on the timeline, an example, what it says, and the words it often goes with.
+
+The script stops at a gap without a usual answer or a wrong one, a form that is there twice, a reason or a line that is missing or never used, a hint that isn't in the story, and a group that no lesson and no common mistake leads to.
 
 ### lessons.json
 
@@ -535,7 +585,7 @@ Built by `build_lessons.py` from the Python files in `tools/lessons/`, using the
 
 **Another round** also asks for the lines of the phrases, sections, and dialogue, to be rebuilt from their words. `accept` on a line lists the other orders that are as good (*J'ai vécu pendant deux ans à Québec*), as a list at the end of the line in the Python files. The learner sees them as “Also correct”, so leave out an order that is only just possible. A key phrase's card takes them too.
 
-The app shows multiple-choice answers in a shuffled order, different on each try, so the order in the file doesn't matter. Every exercise needs a `why`, shown after each answer, that says why the answer is right and, for multiple choice, what is wrong with the others. In a reply, make one wrong choice about as long as the right one, or it can be picked by its length. Tenses and moods keep their French names in the English text, with a short hint where a lesson or a mistake first names one (*subjonctif (subjunctive)*, *imparfait (past, a scene or a habit)*). A rule about a word before a vowel also names the silent h. The build script checks that the words exist in the decks (hand-written entries are preferred over the frequency list), that choices contain the answer, that a gap has exactly one blank, and the France-style spacing. `LessonsTest` checks the rest: at least ten lessons per level, and in each lesson twelve examples, seven exercises, a four-line dialogue, and every exercise type.
+The app shows multiple-choice answers in a shuffled order, different on each try, so the order in the file doesn't matter. Every exercise needs a `why`, shown after each answer, that says why the answer is right and, for multiple choice, what is wrong with the others. In a reply, make one wrong choice about as long as the right one, or it can be picked by its length. Tenses and moods keep their French names in the English text, with a short hint where a lesson or a mistake first names one (*subjonctif (subjunctive)*, *imparfait (past, a description or a habit)*). A rule about a word before a vowel also names the silent h. The build script checks that the words exist in the decks (hand-written entries are preferred over the frequency list), that choices contain the answer, that a gap has exactly one blank, and the France-style spacing. `LessonsTest` checks the rest: at least ten lessons per level, and in each lesson twelve examples, seven exercises, a four-line dialogue, and every exercise type.
 
 `tools/lessons/related.py` links every lesson to the situations and common mistakes on the same point, and the build fails on a lesson missing from it. `tools/lessons/order.py` holds the course. `COURSE` lists every lesson once, under its level and in order, and the build fails on a lesson missing from it. `AFTER` lists the lessons each one builds on, which the suggestions wait for: counting comes before prices, and « le » and « un » before the family. Each of those must come earlier in the course. Put a new lesson after those that teach the grammar its sentences use, and before the first one that uses its own. `tools/lessons/points.py` says which grammar point a lesson teaches, or that it has none (see [points.json](#pointsjson)).
 
@@ -545,6 +595,7 @@ The app shows multiple-choice answers in a shuffled order, different on each try
 - `GENDER` opens a round of Le or la, for a lesson whose words follow the noun's gender.
 - `PHRASES` names expression, construction, and linking-word cards by their exact term in `core.json`. The build sorts them by trainer, and that trainer asks them first. A trainer needs at least three (`MIN_PHRASES`), or the build fails.
 - `SMALL_WORDS` opens Small words on a group (`y-en`), or on the part of it that the lesson teaches: some of its answers (`qui-que/qui/que/où`) or some of its reasons (`order/command`).
+- `WHICH_TENSE` opens Which tense? on one or more groups (`imparfait-passe-compose`).
 - `TOPICS` names topics whose words go with the lesson.
 
 `TEACHES` lists the words from `grammar.json` that a lesson is about, so a grammar word's page can list **Lessons that teach it** before the lessons and texts that only use it. Link a phrase card or a grammar word only where the lesson teaches it or practises the same point.
@@ -799,7 +850,7 @@ The listening card shows that another word sounds the same and its part of speec
 
 ### differences.json
 
-What tells words with the same English apart, or a plural and a singular that mean different things (*les vacances*, *une vacance*), in one or two sentences, for a learner who takes one for the other. Edit it by hand. Each line has the IDs of its `words` and the `text`, which names every one of them between « ». A pair of words is in one line only (`BundledDeckTest` checks this).
+What tells words with the same English apart, or a plural and a singular that mean different things (*les vacances*, *une vacance*), in one or two sentences, for a learner who takes one for the other. The app shows the line only once the card is answered. Edit it by hand. Each line has the IDs of its `words` and the `text`, which names every one of them between « ». A pair of words is in one line only (`BundledDeckTest` checks this).
 
 Typing one of its words for another is a near miss when the two cards share an English meaning, or one lists the other as a synonym (*temps* and *fois*, *matin* and *matinée*). Otherwise the answer is wrong (*prêter* for *emprunter*). `either` gives the exceptions, for each card the others that say the same in most sentences (*endroit* and *lieu*), spelled as they are typed: those count as right. The line shows every time. Words that need no line, such as *débuter* and *commencer*, don't belong here. Check the difference in a dictionary or on the OQLF's site first.
 

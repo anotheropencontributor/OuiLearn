@@ -367,7 +367,8 @@ class ProgressTest {
             waitFor("1 of 3 lessons")
             click("Share my progress")
             waitFor("The same in words")
-            fun words() = descriptions().single { it.startsWith("French 102, ") }
+            // Empty while the picture is being drawn.
+            fun words() = descriptions().singleOrNull { it.startsWith("French 102, ") }.orEmpty()
             assertTrue(words().startsWith("French 102, week 3 of 4. 1 of 3 lessons. "), words())
             for (never in listOf("streak", "goal", "%", "A2", "level", "star", "minute", "review", "day in a row")) assertTrue(never !in words(), words())
             click("Out of how many")

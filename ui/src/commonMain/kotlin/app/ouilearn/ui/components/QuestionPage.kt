@@ -207,8 +207,8 @@ fun QuestionPage(
         // The room over a question is the same before and after it is answered.
         val over = if (wide) ((maxHeight - TOGETHER * readingScale()) / 3).coerceAtLeast(0.dp) else 0.dp
         val beside = answered && lowWindow() && maxWidth >= BESIDE_WIDTH
+        val arrival = rememberArrival(key)
         if (apart && wide && !beside && maxWidth >= APART_WIDTH * readingScale()) {
-            val arrival = rememberArrival(key)
             Row(Modifier.fillMaxSize().then(swipes).padding(top = over)) {
                 val told = rememberScrollState()
                 ScrollCueBox(told, MaterialTheme.colorScheme.background, Modifier.weight(1f).fillMaxHeight()) {
@@ -235,7 +235,7 @@ fun QuestionPage(
             ScrollCueBox(scroll, MaterialTheme.colorScheme.background, modifier) {
                 Box((if (wide) Modifier.fillMaxWidth() else Modifier.fillMaxSize()).verticalScroll(scroll)) {
                     Column(
-                        Modifier.fillMaxWidth().entrance(rememberArrival(key), rise = 16.dp, inPlace = true).onGloballyPositioned { page = it }.padding(QUESTION_PADDING),
+                        Modifier.fillMaxWidth().entrance(arrival, rise = 16.dp, inPlace = true).onGloballyPositioned { page = it }.padding(QUESTION_PADDING),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
                         asked()
@@ -391,7 +391,7 @@ fun AnswerPanel(
             }
             Spacer(Modifier.height(Spacing.m))
             val goOn: @Composable (Modifier) -> Unit = { modifier ->
-                Button(onClick = onNext, shapes = pressShapes(), modifier = modifier.heightIn(min = 52.dp)) {
+                Button(onClick = onNext, shapes = pressShapes(), modifier = modifier.pageFoot().heightIn(min = 52.dp)) {
                     Text(next)
                     NextKeyHint(Modifier.padding(start = 10.dp))
                 }

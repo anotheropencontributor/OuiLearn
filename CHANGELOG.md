@@ -171,7 +171,8 @@ This version adds more than 400 cards and brings new cards in an order put toget
 - In **Reading**, a text about France has a tag, as one about Québec does.
 - Spacing is more even on cards, tiles, and texts, and the small buttons for filters and levels are a little taller.
 - On a phone held half open like a book, pages with two columns, such as **Browse** and **Progress**, meet at the fold.
-- Large text no longer breaks long synonyms on a small phone, and the four choices in **Easier words** stay in sight.
+- On a phone on its side, the reason after an answer stands beside the question. There was no room for it under the question.
+- Large text no longer breaks long synonyms or the times under **Hard** and **Good** on a small phone, and the four choices in **Easier words** stay in sight.
 
 ## 2.2.0 (versionCode 32)
 

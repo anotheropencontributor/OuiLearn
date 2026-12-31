@@ -1014,7 +1014,7 @@ While studying:
 In a round:
 
 - `RoundOverview` is the panel's content: the round's place, a bar where the round has an end, a note, and an action such as **Change setup**. `cornerOverview()` is true while there is room for it. The top bar then has the page's name instead of the round's place.
-- `QuestionPage` lays out one question, with `AnswerChoice` for a choice and `TypedAnswer` for a typed one. Once it is answered, `AnswerPanel` stands at the foot, or right under the answers in a wide layout, with the verdict, the answer, up to two links (more go in its menu), and Next.
+- `QuestionPage` lays out one question, with `AnswerChoice` for a choice and `TypedAnswer` for a typed one. Once it is answered, `AnswerPanel` stands at the foot, right under the answers in a wide layout, or beside the question on a phone on its side (`lowWindow`), with the verdict, the answer, up to two links (more go in its menu), and Next.
 
 #### Windows over a page
 

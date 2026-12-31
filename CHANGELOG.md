@@ -13,6 +13,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - In setup, the message that your device has no French voice no longer covers the button.
 - When you build a sentence from tiles, you can check it with any number of tiles in it. **Check** used to wait until the sentence had enough words. An answer in the order of pronouns that only has a hyphen missing or in the wrong place is no longer said to be wrong because of its accents.
 - A double tap in setup no longer passes over a page. Two quick taps on an answer to the first card used to skip the page that asks how much you want to do each day.
+- **What would you say?** shows the easiest expressions first, as the page of each situation does. The answers for an apology used to start with « en vouloir à » and have « je suis désolé » further down.
 - When you change level, **My routines** offers the two-week plan again, chosen for the new level. The plan from the old level used to keep it off the list.
 - Opening another file for a list of words now replaces the name that the first file gave the list.
 - On a computer, Ctrl F, Ctrl comma, and F1 now work while a window is open over the page, as Ctrl K does. The list of shortcuts closes when one of them opens a page.

@@ -177,7 +177,8 @@ class PractiseViewModel(
         _state.value = Drill(
             situation = situation,
             register = register,
-            answers = entries.sortedWith(compareBy<Entry>({ it.register != register }, { it.registerRank() })),
+            // The easiest of each register first, as on the situation's own page.
+            answers = entries.sortedWith(compareBy<Entry>({ it.register != register }, { it.registerRank() }, { it.level })),
             revealed = false,
             settings = settings,
         )

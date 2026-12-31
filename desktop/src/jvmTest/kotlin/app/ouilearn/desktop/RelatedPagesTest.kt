@@ -311,6 +311,17 @@ class RelatedPagesTest : RoundTests() {
         assertFalse(shows("Thanking, and replying to thanks"), texts().toString())
     }
 
+    /** « Je suis désolé(e) » is for a beginner. « En vouloir à » comes much later, and is no commoner in tone. */
+    @Test
+    fun whatWouldYouSayHasTheEasiestAnswersFirst() = play(page(PractiseRoute("apologise"))) {
+        waitFor("Show expressions")
+        press("Show expressions")
+        waitForIdle()
+        val shown = texts().map(::plain)
+        val (easy, hard) = listOf("je suis désolé(e)", "en vouloir (à qqn)").map { term -> shown.indexOfFirst { it == term } }
+        assertTrue(easy >= 0 && hard > easy, shown.toString())
+    }
+
     /** Disagreeing has about 30 expressions, which are far more than fit. */
     @Test
     fun nextStaysInViewUnderALongListOfExpressions() = play(page(PractiseRoute("disagree"))) {

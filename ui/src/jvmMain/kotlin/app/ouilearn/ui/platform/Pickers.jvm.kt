@@ -96,12 +96,12 @@ private fun pickFile(mode: Int, title: String, suggested: String?): String? {
     if (linux) SwingUtilities.invokeLater { owner?.requestFocus() }
     val name = dialog.file ?: return null
     val picked = File(dialog.directory.orEmpty(), name)
-    return (if (linux && suggested != null) withEnding(picked, suggested) else picked).absolutePath
+    return (if (!mac && suggested != null) withEnding(picked, suggested) else picked).absolutePath
 }
 
 /**
- * [picked] with the ending of the [suggested] name when it was typed without one, which GNOME's and KDE's own
- * apps add too. A file that has that name already keeps it: the dialog asked only about the name typed.
+ * [picked] with the ending of the [suggested] name when it was typed without one, which GNOME's, KDE's, and
+ * Windows' own apps add too. A file that has that name already keeps it: the dialog asked only about the name typed.
  */
 internal fun withEnding(picked: File, suggested: String): File {
     val ending = suggested.substringAfterLast('.', "")

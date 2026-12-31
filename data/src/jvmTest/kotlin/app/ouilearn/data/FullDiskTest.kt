@@ -351,6 +351,34 @@ class FullDiskTest {
         assertEquals("a1-greetings", db.progress().lessonRecords().single().lessonId)
     }
 
+    /** The cards of the backup went in and only then did something fail: the restore has worked, so its settings come too. */
+    @Test
+    fun aRestoreThatFailsOnceItsCardsAreInHasWorked() = runBlocking {
+        val id = word("parler")
+        val before = card(id)
+        data.deckReady.value = true
+        data.settings.update { it.copy(newPerDay = 7) }
+        data.lessonProgress.record("a1-greetings", LessonScore(5, 5))
+        val backup = File(folder, "backup.ouilearn").path
+        data.backups.export(backup, null)
+        data.settings.update { it.copy(newPerDay = 20) }
+        data.study.grade(before, Rating.Good, settings, durationMs = 900)
+        data.lessonProgress.record("a1-family", LessonScore(5, 5))
+        assertTrue(data.retryUnsaved())
+
+        disk.failsAfterwards = true
+        // Only the save of the cards fails, which is the first of the restore.
+        disk.onFailure = { disk.failsAfterwards = false }
+        assertEquals(0, data.restore(backup, null))
+        assertFalse(disk.failsAfterwards)
+        assertEquals(CardState.New, card(id).state)
+        assertEquals(0, db.reviews().all().size)
+        // The app would otherwise save the lessons it still remembers over those of the backup.
+        assertEquals(setOf("a1-greetings"), data.lessonProgress.records.value.keys)
+        assertEquals(7, data.settings.current().newPerDay)
+        assertFalse(data.settings.isRestoring())
+    }
+
     /** An answer that isn't saved yet isn't in a backup either, which then says so. */
     @Test
     fun aBackupSaysWhenItLacksTheLatestChanges() = runBlocking {
@@ -546,6 +574,9 @@ class FullDiskTest {
         /** The next changes are written, and then fail all the same. */
         @Volatile var failsAfterwards = false
 
+        /** Runs as a change fails after it was written. */
+        var onFailure = {}
+
         fun error() = SQLiteException("Error code: 13, message: database or disk is full")
     }
 
@@ -577,7 +608,7 @@ class FullDiskTest {
                         override fun step(): Boolean {
                             // One that only read has nothing to write, so it ends well on a full disk too.
                             if (disk.full && changes() != changesBefore) throw disk.error()
-                            return statement.step().also { if (disk.failsAfterwards) throw disk.error() }
+                            return statement.step().also { if (disk.failsAfterwards) { disk.onFailure(); throw disk.error() } }
                         }
                     }
                 }

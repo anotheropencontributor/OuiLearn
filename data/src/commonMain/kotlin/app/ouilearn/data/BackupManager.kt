@@ -227,7 +227,8 @@ class BackupManager<F>(
         val ids = deck.content.idChanges()
         val notes = backup.learnerNotes().withSecondHalves(ids, backup.activity?.pairsSplit ?: 0).withCurrentIds(ids, backup.notesMadeAt)
         val sentences = settings.current().deckVersions[DeckRepository.SENTENCES_DECK]
-        val kept = progress.replacing(all = true) {
+        var kept = 0
+        progress.replacing(all = true) {
             allOrNothing(now) {
                 val out = backup.sentencesOut.map(ids.entries::current)
                 settings.prepareRestore(now, backup.settings, backup.trainers, out)
@@ -252,7 +253,7 @@ class BackupManager<F>(
                     progress.gender.replace(backup.genderMissed)
                     progress.activity.replace(backup.activity, restore = now)
                     settings.record { it.copy(deckVersions = it.deckVersions - DeckRepository.SENTENCES_DECK) }
-                    merged.onlyHere
+                    kept = merged.onlyHere
                 }
             }
         }
@@ -274,18 +275,24 @@ class BackupManager<F>(
         kept
     }
 
-    private suspend fun <R> allOrNothing(restore: Long, block: suspend () -> R): R = try {
-        block()
-    } catch (e: Exception) {
+    /**
+     * Runs the part of [restore] that brings its cards. An error can also come once they are saved, from a disk that
+     * fails right then for one. The restore has worked by that time, and goes on.
+     */
+    private suspend fun allOrNothing(restore: Long, block: suspend () -> Unit) {
         try {
-            // Closing the app can end this with an error although the cards are in, and their settings then still have to come.
-            withContext(NonCancellable) { if (progress.activity.restored() != restore) settings.restoreFailed(restore) }
-        } catch (full: Exception) {
-            // The next start does it.
-            e.addSuppressed(full)
+            block()
+        } catch (e: Exception) {
+            try {
+                if (withContext(NonCancellable) { progress.activity.restored() } == restore) return
+                settings.restoreFailed(restore)
+            } catch (full: Exception) {
+                // The next start does it.
+                e.addSuppressed(full)
+            }
+            if (ProgressWriter.isStorageFailure(e)) throw RestoreNotSavedException(e)
+            throw e
         }
-        if (ProgressWriter.isStorageFailure(e)) throw RestoreNotSavedException(e)
-        throw e
     }
 
     /**

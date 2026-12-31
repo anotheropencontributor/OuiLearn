@@ -25,14 +25,18 @@ import androidx.compose.ui.window.ApplicationScope
 import androidx.compose.ui.window.Notification
 import androidx.compose.ui.window.Tray
 import androidx.compose.ui.window.rememberTrayState
+import java.awt.AWTEvent
+import java.awt.EventQueue
 import java.awt.KeyboardFocusManager
 import java.awt.MenuItem
 import java.awt.PopupMenu
 import java.awt.SystemTray
+import java.awt.Toolkit
 import java.awt.TrayIcon
 import java.awt.Window
 import java.awt.event.MouseAdapter
 import java.awt.event.MouseEvent
+import java.awt.event.WindowEvent
 import java.awt.image.BaseMultiResolutionImage
 import java.awt.image.BufferedImage
 import java.util.concurrent.atomic.AtomicReference
@@ -122,8 +126,9 @@ private fun ApplicationScope.LinuxTray(notifier: Notifier, entries: List<TrayEnt
                 JavaTray(notifier, entries, onOpen)
                 // Placed after the icon, so that its window is there.
                 DisposableEffect(Unit) {
-                    leaveKeyboardToApp()
-                    onDispose {}
+                    val keyboard = KeyboardLeftToApp()
+                    keyboard.start()
+                    onDispose { keyboard.stop() }
                 }
             }
         }
@@ -191,7 +196,23 @@ private fun ApplicationScope.JavaTray(notifier: Notifier, entries: List<TrayEntr
     )
 }
 
-/** Keeps the window that Java's tray icon is in from being the one that keys go to. */
-private fun leaveKeyboardToApp() {
-    for (window in Window.getWindows()) if (window.javaClass.name.endsWith("XTrayIconEmbeddedFrame")) window.focusableWindowState = false
+/**
+ * Keeps the window that Java's tray icon is in from being the one that keys go to. Java must not even hear
+ * that it was given the keyboard: it would refuse, and then count the next short loss of the keyboard in
+ * the app's own window as a real one. The first text field after a start lost its cursor to that.
+ */
+private class KeyboardLeftToApp : EventQueue() {
+    fun start() {
+        Window.getWindows().filter(::holdsTrayIcon).forEach { it.focusableWindowState = false }
+        Toolkit.getDefaultToolkit().systemEventQueue.push(this)
+    }
+
+    fun stop() = pop()
+
+    override fun dispatchEvent(event: AWTEvent) {
+        if (event is WindowEvent && event.id == WindowEvent.WINDOW_GAINED_FOCUS && holdsTrayIcon(event.window)) return
+        super.dispatchEvent(event)
+    }
+
+    private fun holdsTrayIcon(window: Window) = window.javaClass.name.endsWith("XTrayIconEmbeddedFrame")
 }

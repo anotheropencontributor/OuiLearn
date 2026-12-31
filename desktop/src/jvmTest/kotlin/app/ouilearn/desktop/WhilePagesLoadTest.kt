@@ -38,6 +38,8 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performTextInput
 import androidx.lifecycle.viewModelScope
+import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.lessons.Practice
 import app.ouilearn.core.phrases.PhraseKind
@@ -52,6 +54,7 @@ import app.ouilearn.core.srs.Rating
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.db.Flag
+import app.ouilearn.data.db.writeTransaction
 import app.ouilearn.ui.BrowseRoute
 import app.ouilearn.ui.DrillRoute
 import app.ouilearn.ui.EntryRoute
@@ -91,7 +94,9 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -378,6 +383,32 @@ class WhilePagesLoadTest : RoundTests() {
         } finally {
             formsRead.countDown()
         }
+    }
+
+    /** Back pressed before a busy database has let the card go. */
+    @Test
+    fun aDeletedCardHasItsUndoAlsoWhenThePageClosesAtOnce() = runBlocking {
+        val id = container.deck.own.save(Entry(id = "", type = EntryType.Word, level = Level.A1, term = "un zinzin", en = listOf("a thingummy")))
+        val vm = EntryViewModel(container.content, container.deck, container.deckReady, container.scope, container.settings, container.speaker, container.study, container.lookUps, container.genderHistory, id)
+        val undo = CompletableDeferred<suspend () -> Unit>()
+        val busy = CompletableDeferred<Unit>()
+        val done = CompletableDeferred<Unit>()
+        val other = launch(Dispatchers.IO) {
+            container.data.database.writeTransaction {
+                busy.complete(Unit)
+                done.await()
+            }
+        }
+        busy.await()
+        vm.delete { undo.complete(it) }
+        vm.viewModelScope.cancel()
+        done.complete(Unit)
+        other.join()
+        val back = withTimeout(30_000) { undo.await() }
+        assertNull(container.deck.get(id))
+        back()
+        assertNotNull(container.deck.get(id))
+        Unit
     }
 
     @Test

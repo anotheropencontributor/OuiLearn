@@ -411,13 +411,16 @@ class EntryViewModel(
     /** Deletes the learner's own card, and tells [then] how to bring it back with its note and its line among the words looked up. */
     fun delete(then: (undo: suspend () -> Unit) -> Unit) = viewModelScope.launch {
         deleted = true
-        val card = deck.own.delete(id)
-        val lookedUp = lookUps.current.value.orEmpty().filter { it.kind == LookedUpKind.Card && it.word == id }
-        lookUps.remove(lookedUp)
-        then {
-            deck.own.undelete(card)
-            lookUps.putBack(lookedUp)
-            deleted = false
+        // Leaving the page meanwhile may not cost the Undo.
+        withContext(NonCancellable) {
+            val card = deck.own.delete(id)
+            val lookedUp = lookUps.current.value.orEmpty().filter { it.kind == LookedUpKind.Card && it.word == id }
+            lookUps.remove(lookedUp)
+            then {
+                deck.own.undelete(card)
+                lookUps.putBack(lookedUp)
+                deleted = false
+            }
         }
     }
 

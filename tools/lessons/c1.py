@@ -671,7 +671,7 @@ LESSONS = [
         ],
         [
             gap("C'est le plus beau paysage que j'___ vu.", "It's the most beautiful landscape I've seen. (with the subjonctif)", ["aie", "aies", "aurais"], "aie",
-                "After a superlative, the relative clause usually takes the subjonctif: que j'aie vu. « aies » is the form for « tu »."),
+                "After a superlative, the relative clause usually takes the subjonctif: que j'aie vu. « Aies » is the form for « tu »."),
             gap("Je cherche quelqu'un qui ___ parler chinois.", "I'm looking for someone who can speak Chinese. (with the subjonctif)", ["sache", "saches", "savoir"], "sache",
                 "The person may not exist, so careful French uses the subjonctif. You'll also hear « qui sait ».",
                 accept=["puisse"]),

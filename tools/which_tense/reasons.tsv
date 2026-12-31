@@ -100,7 +100,7 @@ s_exists	The sentence says there’s none, or asks if there is one. That takes t
 s_order	The verb passes on an order or a demand here, and not a fact. An order takes the subjonctif.	Ici, le verbe transmet un ordre ou une exigence, et non un fait. Un ordre se met au subjonctif.
 s_aim	It’s done on purpose, to get that result. An aim takes the subjonctif.	C’est fait exprès, pour obtenir ce résultat. Un but se met au subjonctif.
 s_suppose	You’re supposing it, to see what follows, or limiting what you say. That takes the subjonctif.	On le suppose, pour voir la suite, ou on limite ce qu’on dit. On met le subjonctif.
-s_seems	« Il semble que » reports an appearance and usually takes the subjonctif. « Il me semble que » is an opinion and takes the indicatif.	« Il semble que » parle d’une apparence et demande souvent le subjonctif. « Il me semble que » donne un avis et demande l’indicatif.
+s_seems	« Il semble que » reports an appearance and usually takes the subjonctif. « Il me semble que » is an opinion and takes the indicatif.	« Il semble que » parle d’une apparence et demande le plus souvent le subjonctif. « Il me semble que » donne un avis et demande l’indicatif.
 s_fact	« Le fait que » usually takes the subjonctif, even when the thing is true.	« Le fait que » demande le plus souvent le subjonctif, même si la chose est vraie.
 i_think	It’s what someone believes. Penser, croire, and trouver take the indicatif when they aren’t negative.	C’est ce que quelqu’un croit. Penser, croire et trouver demandent l’indicatif à la forme affirmative.
 i_say	The first verb reports what’s said or stated. A statement takes the indicatif.	Le premier verbe rapporte des paroles ou une affirmation. On met l’indicatif.

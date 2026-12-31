@@ -90,7 +90,7 @@ LESSONS = [
         "Dire ce qu'on pense et demander l'avis des autres.",
         "« Je pense que », « je crois que », and « je trouve que » all give an opinion. English often drops 'that', but French always keeps « que »: "
         "« je pense que tu as raison » (I think you're right). « Je trouve que » is for something you know from experience: « je trouve que ce film "
-        "est long ». All three take the indicatif (the usual form). In the negative, or in a question with inversion, they often take the subjonctif "
+        "est long ». All three take the indicatif (the usual form). In the negative, or in a question with inversion, they usually take the subjonctif "
         "(subjunctive) instead: « je ne pense pas que ce soit vrai ». « À mon avis » and « pour moi » need no « que » at all.",
         "penser trouver croire avis opinion vrai",
         [

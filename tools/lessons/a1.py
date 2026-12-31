@@ -646,7 +646,7 @@ _LESSONS = [
         "a1-market", "Shop at the market", "Faire le marché",
         "Ask for a kilo of tomatoes or a bottle of water, and pay.",
         "Demander un kilo de tomates ou une bouteille d'eau, puis payer.",
-        "To say « some », French uses « du », « de la », or « des »: du pain, de la confiture, des pommes. After a quantity it is just « de »: "
+        "To say 'some', French uses « du », « de la », or « des »: du pain, de la confiture, des pommes. After a quantity it is just « de »: "
         "un kilo de tomates, une bouteille d'eau, beaucoup de fromage. Market sellers often ask « Et avec ceci ? » or « Avec ça ? ».",
         "kilo pomme tomate fromage pain bouteille",
         [

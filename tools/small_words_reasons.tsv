@@ -7,10 +7,10 @@
 # {x} and {y} are filled with what the question is about, and {a} with its answer.
 # group	reason	english	french
 
-du-de	masculine	« {x} » is masculine, so some is du.	« {x} » est masculin : du.
-du-de	feminine	« {x} » is feminine, so some is de la.	« {x} » est féminin : de la.
-du-de	vowel	« {x} » starts with a vowel sound, so some is de l'.	« {x} » commence par un son de voyelle : de l'.
-du-de	plural	« {x} » is plural, so some is des.	« {x} » est pluriel : des.
+du-de	masculine	« {x} » is masculine, so “some” is du.	« {x} » est masculin : du.
+du-de	feminine	« {x} » is feminine, so “some” is de la.	« {x} » est féminin : de la.
+du-de	vowel	« {x} » starts with a vowel sound, so “some” is de l'.	« {x} » commence par un son de voyelle : de l'.
+du-de	plural	« {x} » is plural, so “some” is des.	« {x} » est pluriel : des.
 du-de	negative	After « ne … {x} », du, de la, and des become de.	Après « ne … {x} », du, de la et des deviennent de.
 du-de	negative_vowel	After « ne … {x} », only de is left, and it becomes d' before a vowel sound.	Après « ne … {x} », il ne reste que de, qui devient d' devant un son de voyelle.
 du-de	amount	« {x} » says how much, and only de follows.	« {x} » indique une quantité : il ne reste que de.
@@ -82,12 +82,12 @@ qui-que	subject	« {x} » has no other subject: qui.	« {x} » n'a pas d'autre s
 qui-que	object	The verb already has its subject, « {x} »: que.	Le verbe a déjà son sujet, « {x} » : que.
 qui-que	object_vowel	The verb already has its subject, « {x} »: que, which becomes qu' before a vowel sound.	Le verbe a déjà son sujet, « {x} » : que, qui devient qu' devant un son de voyelle.
 qui-que	verb_de	« {x} de » something: dont stands for de and the thing.	« {x} de » quelque chose : « dont » remplace de et la chose.
-qui-que	whose	Dont is whose here: {x}.	« Dont » remplace de et la personne ou la chose : {x}.
+qui-que	whose	Dont is “whose” here: {x}.	« Dont » remplace de et la personne ou la chose : {x}.
 qui-que	the_way	The way someone does something is « {x} dont ».	On dit « {x} dont » quelqu'un fait quelque chose.
-qui-que	including	Before a part of the whole, dont means including.	Devant une partie d'un tout, « dont » veut dire parmi lesquels.
+qui-que	including	Before a part of the whole, dont means “including”.	Devant une partie d'un tout, « dont » veut dire « parmi lesquels ».
 qui-que	place	The word before it is a place: où.	Le mot qui précède est un lieu : où.
 qui-que	state	After « {x} », French says où, as it does for a place or a time.	Après « {x} », on dit où, comme pour un lieu ou un moment.
-qui-que	time	After a time, French says où, where English says when.	Après un moment, on dit où, et non quand.
+qui-que	time	After a time, French says où, where English says “when”.	Après un moment, on dit où, et non quand.
 
 lequel	ask_m	« {x} » is masculine, and you mean one: lequel.	« {x} » est masculin, et il n'y en a qu'un : lequel.
 lequel	ask_f	« {x} » is feminine, and you mean one: laquelle.	« {x} » est féminin, et il n'y en a qu'une : laquelle.

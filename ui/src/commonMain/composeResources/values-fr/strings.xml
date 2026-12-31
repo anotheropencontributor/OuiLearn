@@ -1868,7 +1868,7 @@
     <string name="places_from_masculine_e">« %1$s » est un nom masculin, malgré son -e final : de + le devient du.</string>
     <string name="places_from_plural">« %1$s » est un nom pluriel : de + les devient des.</string>
     <string name="places_from_bare">« %1$s » s’emploie sans article, donc de seul, comme une ville.</string>
-    <string name="places_from_bare_vowel">« %1$s » s’emploie sans article, et de devient d’ devant le son d’une voyelle.</string>
+    <string name="places_from_bare_vowel">« %1$s » s’emploie sans article, et de devient d’ devant un son de voyelle.</string>
     <string name="places_from_keeps">« %1$s » est une île qui garde son article : de la.</string>
     <string name="places_from_republic">Un nom qui commence par République garde son article : de la.</string>
     <string name="places_intro">La plupart des pays ont un article : la France, le Canada. Le genre, la première lettre et le nombre décident du mot qui précède le nom.</string>

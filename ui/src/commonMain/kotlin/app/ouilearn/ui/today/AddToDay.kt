@@ -15,27 +15,23 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.layout.Layout
-import androidx.compose.ui.layout.Placeable
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.Constraints
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.routine.Routine
@@ -48,7 +44,7 @@ import app.ouilearn.data.ownRoutine
 import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.appContainer
-import app.ouilearn.ui.components.bleed
+import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.notes.OpenNotes
@@ -82,14 +78,12 @@ fun AddToDay(tile: TodayTile, kind: RoutineKind, modifier: Modifier = Modifier) 
     val own = s.ownRoutine
     val toRoutine = !s.routine.enabled || s.routinesInUse.none { it.items.any { item -> item.kind == kind } } && own.items.size < Routine.MAX_ITEMS
     if (!toToday && !toRoutine) return
-    // What a button has over and under its words for a finger is taken off, so that a card ends as near them as it starts.
-    val room = with(LocalDensity.current) { (48.dp - MaterialTheme.typography.labelLarge.lineHeight.toDp()).coerceAtLeast(0.dp) / 2 } + UNDER_LETTERS
-    SpreadRow(modifier.fillMaxWidth().padding(top = ADD_TOP).bleed(ADD_INSET, vertical = room), spread = !wide, over = room) {
+    AddRow(modifier.fillMaxWidth(), fill = !wide) {
         // Each button says the whole of it to a screen reader.
         Text(
             stringResource(Res.string.today_add_to),
             style = MaterialTheme.typography.bodyMedium,
-            modifier = Modifier.padding(horizontal = ADD_INSET, vertical = Spacing.s).clearAndSetSemantics {},
+            modifier = Modifier.clearAndSetSemantics {},
         )
         if (toToday) AddButton(stringResource(Res.string.nav_today), stringResource(Res.string.notes_add_tile)) {
             data.scope.launch {
@@ -108,37 +102,42 @@ fun AddToDay(tile: TodayTile, kind: RoutineKind, modifier: Modifier = Modifier) 
 }
 
 /**
- * The words and the buttons in one line with the same space between them, to both sides of the card with
- * [spread]. Where large text leaves no room for that, the buttons share a line under the words, or have one
- * each, and what they have [over] their own words for a finger is taken off.
+ * The words with the buttons beside them. With [fill] the buttons take the rest of the line. Where large text leaves no room for that, they share a line under the words, or have one each.
  */
 @Composable
-private fun SpreadRow(modifier: Modifier, spread: Boolean, over: Dp, content: @Composable () -> Unit) {
+private fun AddRow(modifier: Modifier, fill: Boolean, content: @Composable () -> Unit) {
     Layout(content, modifier) { measurables, constraints ->
         val width = constraints.maxWidth
-        // By their own widths: a card as high as the one beside it asks for its height first, when each would take the whole line.
-        val placeables = measurables.map { it.measure(Constraints(maxWidth = minOf(it.maxIntrinsicWidth(Constraints.Infinity), width))) }
-        fun fit(line: List<Placeable>) = line.sumOf { it.width } <= width
-        val buttons = placeables.drop(1)
-        val lines = if (fit(placeables)) listOf(placeables) else listOf(placeables.take(1)) + if (fit(buttons)) listOf(buttons) else buttons.map(::listOf)
-        val heights = lines.map { line -> line.maxOf { it.height } }
-        val nearer = when (lines.size) {
-            1 -> 0
-            2 -> over.roundToPx()
-            // As far from the words to the first button as from there to the second.
-            else -> ((heights[0] - heights[1]) / 2).coerceIn(0, over.roundToPx())
+        val gap = Spacing.s.roundToPx()
+        val words = measurables.first().measure(Constraints(maxWidth = width))
+        val buttons = measurables.drop(1)
+        val own = buttons.map { it.maxIntrinsicWidth(Constraints.Infinity) }
+        val between = gap * (buttons.size - 1)
+        val start = words.width + Spacing.m.roundToPx()
+        val beside = own.sum() + between <= width - start
+        val inOneLine = beside || own.sum() + between <= width
+        val room = (if (beside) width - start else width) - between
+        // As wide as each other, or by their names where the longer one needs more than half.
+        val widths = when {
+            !inOneLine -> own.map { width }
+            own.max() * own.size > room -> own.map { it + (room - own.sum()) / own.size }
+            else -> own.map { if (fill) room / own.size else own.max() }
         }
-        layout(width, heights.sum() - nearer) {
-            var y = 0
-            lines.forEachIndexed { index, line ->
-                val free = width - line.sumOf { it.width }
-                val gap = if (line.size < 2) 0 else if (spread) free / (line.size - 1) else minOf(free / (line.size - 1), Spacing.s.roundToPx())
-                var x = 0
-                line.forEach {
-                    it.placeRelative(x, y + (heights[index] - it.height) / 2)
-                    x += it.width + gap
-                }
-                y += heights[index] - if (index == 0) nearer else 0
+        val placed = buttons.mapIndexed { i, button -> button.measure(Constraints.fixedWidth(widths[i])) }
+        val line = placed.maxOf { it.height }
+        val under = words.height + gap
+        val height = when {
+            beside -> maxOf(words.height, line)
+            inOneLine -> under + line
+            else -> under + placed.sumOf { it.height } + gap * (placed.size - 1)
+        }
+        layout(width, height) {
+            words.placeRelative(0, if (beside) (height - words.height) / 2 else 0)
+            var x = if (beside) start else 0
+            var y = if (beside) (height - line) / 2 else under
+            placed.forEach {
+                it.placeRelative(x, y)
+                if (inOneLine) x += it.width + gap else y += it.height + gap
             }
         }
     }
@@ -153,15 +152,12 @@ private fun AddButton(label: String, said: String, onClick: () -> Unit) {
         if (keys?.byKeys == true) focus.moveFocus(FocusDirection.Next)
         onClick()
     }
-    TextButton(onClick = press, modifier = Modifier.heightIn(min = 48.dp), shapes = pressShapes(), contentPadding = PaddingValues(horizontal = ADD_INSET)) {
+    FilledTonalButton(onClick = press, modifier = Modifier.heightIn(min = 48.dp), shapes = pressShapes(), border = panelOutline(), contentPadding = PaddingValues(horizontal = Spacing.m)) {
         Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(Spacing.xs))
         Text(label, Modifier.clearAndSetSemantics { contentDescription = said })
     }
 }
-
-/** Little enough for both buttons to stand beside « Ajouter à » on a small phone. */
-private val ADD_INSET = 10.dp
 
 /**
  * Puts [tile] after the tiles that Today shows, which become the learner's own. A [wide] window shows more
@@ -184,9 +180,3 @@ internal suspend fun DataServices.addTile(tile: TodayTile, wide: Boolean): List<
     }
     return before
 }
-
-/** What a line of text has under its letters. */
-private val UNDER_LETTERS = 2.dp
-
-/** From what is above the row to its words, on top of the space between a card's lines. */
-private val ADD_TOP = 10.dp

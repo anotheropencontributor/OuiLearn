@@ -170,8 +170,7 @@ fun QuietAfterwards() {
 
 /**
  * What a trainer asks when **Start** is pressed: its [title] with a [label] over it, the [parts] that are
- * mixed, the rest in [lines], and how the last round went. **Change** leads to every choice, and [more] is
- * what else the page offers.
+ * mixed, the rest in [lines], and how the last round went. **Change** leads to every choice.
  */
 @Composable
 fun TrainerCard(
@@ -185,7 +184,6 @@ fun TrainerCard(
     ready: Boolean = true,
     loading: Boolean = false,
     problem: String? = null,
-    more: (@Composable () -> Unit)? = null,
 ) {
     val colors = MaterialTheme.colorScheme
     Surface(Modifier.fillMaxWidth(), MaterialTheme.shapes.large, colors.primaryContainer, colors.onPrimaryContainer, border = panelOutline()) {
@@ -213,22 +211,19 @@ fun TrainerCard(
                     if (problem != null) Text(problem, style = even)
                 }
             }
-            Column(Modifier.padding(top = 6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                PanelButtons(Modifier.padding(top = Spacing.s)) {
-                    Button(onClick = onStart, shapes = pressShapes(), enabled = ready, modifier = Modifier.heightIn(min = 48.dp).widthIn(min = 104.dp).keepsScrollArrowOff()) {
-                        Text(stringResource(if (loading) Res.string.phrase_loading else Res.string.trainer_start))
-                    }
-                    if (onChange != null) {
-                        OutlinedButton(
-                            onClick = onChange,
-                            shapes = pressShapes(),
-                            colors = ButtonDefaults.outlinedButtonColors(contentColor = colors.onPrimaryContainer),
-                            border = BorderStroke(1.dp, colors.onPrimaryContainer.copy(alpha = CHANGE_OUTLINE)),
-                            modifier = Modifier.heightIn(min = 48.dp),
-                        ) { Text(stringResource(Res.string.trainer_change)) }
-                    }
+            PanelButtons(Modifier.padding(top = 6.dp + Spacing.s)) {
+                Button(onClick = onStart, shapes = pressShapes(), enabled = ready, modifier = Modifier.heightIn(min = 48.dp).widthIn(min = 104.dp).keepsScrollArrowOff()) {
+                    Text(stringResource(if (loading) Res.string.phrase_loading else Res.string.trainer_start))
                 }
-                more?.invoke()
+                if (onChange != null) {
+                    OutlinedButton(
+                        onClick = onChange,
+                        shapes = pressShapes(),
+                        colors = ButtonDefaults.outlinedButtonColors(contentColor = colors.onPrimaryContainer),
+                        border = BorderStroke(1.dp, colors.onPrimaryContainer.copy(alpha = CHANGE_OUTLINE)),
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    ) { Text(stringResource(Res.string.trainer_change)) }
+                }
             }
         }
     }

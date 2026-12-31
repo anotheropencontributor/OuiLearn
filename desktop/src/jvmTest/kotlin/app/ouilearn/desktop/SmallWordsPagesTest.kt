@@ -30,6 +30,7 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithContentDescription
@@ -107,6 +108,22 @@ class SmallWordsPagesTest : RoundTests() {
 
     private fun DesktopComposeUiTest.choices(): List<String> = onAllNodes(hasClickAction()).fetchSemanticsNodes()
         .flatMap { it.config.getOrNull(SemanticsProperties.Text).orEmpty() }.map { it.text }.filter { text -> PlaceWord.entries.any { it.text == text } }
+
+    /** What adds the page to Today and the routine stands under the card, and the two buttons share the line to the card's edge. */
+    @Test
+    fun theButtonsThatAddItStandUnderTheCard() {
+        for (width in listOf(320, 412)) {
+            play({ SmallWordsScreen(onBack = {}, onPractise = { _, _ -> }, onOpenLink = {}) }, width = width) {
+                fun bounds(name: String) = onAllNodes((hasText(name) or hasContentDescription(name)) and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot
+                waitUntil(timeoutMillis = 30_000) { onAllNodesWithContentDescription("Add to Today").fetchSemanticsNodes().isNotEmpty() }
+                val (day, routine) = bounds("Add to Today") to bounds("Add to your routine")
+                assertTrue(day.top > bounds("Change").bottom, "$day at $width")
+                assertEquals(day.top, routine.top, "at $width")
+                assertEquals(day.width, routine.width, 1f, "at $width")
+                assertEquals(width - 20f, routine.right, 1f, "at $width")
+            }
+        }
+    }
 
     @Test
     fun aRoundWithAMissThatComesBack() {

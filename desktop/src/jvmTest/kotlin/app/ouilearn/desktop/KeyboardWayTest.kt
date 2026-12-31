@@ -257,7 +257,7 @@ class KeyboardWayTest {
         waitUntilFocused("Add to your routine")
         press(Key.Enter)
         waitFor("Added to your routine")
-        waitUntilFocused("Show answer")
+        waitUntilFocused("Une fin de semaine au chalet")
         escape()
         waitUntilFocused("See all")
     }

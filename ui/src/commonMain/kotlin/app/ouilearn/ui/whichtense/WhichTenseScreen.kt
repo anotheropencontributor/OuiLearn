@@ -204,11 +204,11 @@ fun WhichTenseScreen(open: String?, onBack: () -> Unit, onPractise: (groups: Str
                         label = stringResource(Res.string.trainer_recommended, s.startLevel.name).takeIf { groups == TenseGroup.startingAt(s.startLevel) },
                         parts = if (groups.size <= NAMED) groups.map { stringResource(it.title) } else emptyList(),
                         result = s.trainerResults[Trainer.WhichTense],
-                        more = { AddToDay(TodayTile.WhichTense, RoutineKind.WhichTense) },
                     )
                 },
                 across = true,
                 choices = { layout ->
+                    AddToDay(TodayTile.WhichTense, RoutineKind.WhichTense, Modifier.padding(top = Spacing.m))
                     val start = { group: TenseGroup -> onPractise(group.id, practice.endless) }
                     if (wide) {
                         BY_KIND.forEach { (kind, groups) ->

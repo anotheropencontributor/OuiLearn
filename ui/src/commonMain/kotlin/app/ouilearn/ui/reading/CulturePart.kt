@@ -51,8 +51,6 @@ import app.ouilearn.core.reading.JokeKind
 import app.ouilearn.core.reading.ReadingKind
 import app.ouilearn.core.reading.ReadingText
 import app.ouilearn.core.reading.from
-import app.ouilearn.core.routine.RoutineKind
-import app.ouilearn.core.today.TodayTile
 import app.ouilearn.ui.components.FoldRow
 import app.ouilearn.ui.components.FrenchText
 import app.ouilearn.ui.components.NoteText
@@ -91,7 +89,6 @@ import app.ouilearn.ui.res.reading_tag_quebec
 import app.ouilearn.ui.res.study_show_answer
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
-import app.ouilearn.ui.today.AddToDay
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -116,7 +113,7 @@ internal fun CulturePart(next: ReadingText?, jokes: List<Joke>, open: Boolean, o
     }
 }
 
-/** The text to read next, on the Culture page, and the way to have one on Today or in the routine. */
+/** The text to read next, on the Culture page. */
 @Composable
 internal fun FirstCulture(text: ReadingText, modifier: Modifier, onOpen: () -> Unit) {
     val colors = MaterialTheme.colorScheme
@@ -134,11 +131,8 @@ internal fun FirstCulture(text: ReadingText, modifier: Modifier, onOpen: () -> U
                 }
                 Text(stringResource(Res.string.culture_text_meta, stringResource(text.from.placeName), text.level.name, text.minutes), style = MaterialTheme.typography.bodySmall)
             }
-            Column(Modifier.padding(top = 6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                PanelButtons(Modifier.padding(top = Spacing.s)) {
-                    Button(onClick = onOpen, shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.reading_read_it)) }
-                }
-                AddToDay(TodayTile.Culture, RoutineKind.Culture)
+            PanelButtons(Modifier.padding(top = 6.dp + Spacing.s)) {
+                Button(onClick = onOpen, shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.reading_read_it)) }
             }
         }
     }

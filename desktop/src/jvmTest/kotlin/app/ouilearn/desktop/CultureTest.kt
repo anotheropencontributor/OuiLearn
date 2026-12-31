@@ -112,9 +112,9 @@ class CultureTest {
         }
     }
 
-    /** In a card as high as the one beside it, a button on the second line was cut away. */
+    /** They stand under the two cards, whole. */
     @Test
-    fun bothButtonsShowUnderTheirWordsInLargeText() = withDesktopApp({ pastSetup(it).copy(firstDays = false, animations = false, uiTextScale = 1.5f) }) { app ->
+    fun bothButtonsShowUnderTheCardsInLargeText() = withDesktopApp({ pastSetup(it).copy(firstDays = false, animations = false, uiTextScale = 1.5f) }) { app ->
         runDesktopComposeUiTest(width = 760, height = 900) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             click("Learn")
@@ -124,8 +124,8 @@ class CultureTest {
             waitFor("Add to your routine")
             val (day, routine) = listOf("Add to Today", "Add to your routine").map { onAllNodes(hasContentDescription(it) and hasClickAction()).onFirst().fetchSemanticsNode() }
             val joke = onAllNodes(hasText("A joke")).onFirst().fetchSemanticsNode().boundsInRoot
-            assertTrue(joke.left > day.boundsInRoot.right, "the cards are side by side")
             val read = onAllNodes(hasText("Read it") and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot
+            assertTrue(joke.left > read.right, "the cards are side by side")
             for (button in listOf(day, routine)) {
                 assertTrue(button.boundsInRoot.top >= read.bottom, "${button.boundsInRoot} is under $read")
                 assertTrue(button.boundsInRoot.height >= button.size.height * 0.8f, "${button.boundsInRoot} of ${button.size}")

@@ -116,6 +116,27 @@ class RoutinesInUseTest {
         assertEquals(start.routinesInUse, settings.current().routinesInUse)
     }
 
+    /** Putting one first swaps the numbers of two, also of two without a name, and what was changed in them goes along. */
+    @Test
+    fun takingAPauseBackKnowsTheOthersOnceOneWasPutFirst() = runBlocking {
+        for (name in listOf("Mine", null)) {
+            val one = mine.copy(name = name)
+            val other = Routine(name = if (name == null) null else "Food", items = listOf(RoutineItem(RoutineKind.Topic, 10, of = "food")))
+            for (changesFirst in listOf(true, false)) {
+                settings.update { it.copy(routine = one, besideRoutines = emptyList(), savedRoutines = emptyList()) }
+                routines.useBeside(other)
+                routines.useBeside(history)
+                val back = routines.wayBack(routines.pause(2)!!)
+                routines.change(if (changesFirst) null else 1) { r -> r.withDays(r.items.first().step, setOf(1, 3)) }
+                routines.putFirst(1)
+                back()
+                val now = settings.current().routinesInUse
+                assertEquals(listOf(RoutineKind.LeOuLa, RoutineKind.Topic, RoutineKind.Readings), now.map { it.items.single().kind })
+                assertEquals(listOf(changesFirst, !changesFirst, false), now.map { r -> r.daysOf(r.items.single()) == setOf(1, 3) })
+            }
+        }
+    }
+
     @Test
     fun oneIsAddedPausedAndPutBack() = runBlocking {
         val alone = settings.current()

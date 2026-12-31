@@ -211,12 +211,10 @@ internal fun Settings.puttingFirst(at: Int): Settings {
  * to a routine that the change left alone stays: its steps, its days, or its name.
  */
 internal fun Settings.takingBack(before: Settings, after: Settings): Settings {
+    val nowIs = routinesInUse.sameAs(after.routinesInUse)
     fun sinceThen(old: Routine): Routine {
-        val left = after.routinesInUse.firstOrNull { it.samePlanAs(old) } ?: return old
-        val now = routinesInUse.firstOrNull { it.beside == left.beside } ?: return old
-        // Another can have its number by now.
-        val same = now.course == left.course && (now.name == left.name || now.items == left.items) && after.routinesInUse.none { it.beside != left.beside && it.samePlanAs(now) }
-        return if (same && now.plan() != left.plan()) now else old
+        val left = after.routinesInUse.indexOfFirst { it.samePlanAs(old) }.takeIf { it >= 0 } ?: return old
+        return nowIs[left]?.takeIf { it.plan() != after.routinesInUse[left].plan() } ?: old
     }
     val inUse = before.routinesInUse.map(::sinceThen).let { now -> if (now.distinctBy { it.name to it.plan().items }.size == now.size) now else before.routinesInUse }
     return copy(
@@ -227,6 +225,23 @@ internal fun Settings.takingBack(before: Settings, after: Settings): Settings {
             savedRoutines.getOrNull(at)?.takeIf { savedRoutines.size == after.savedRoutines.size && it.items == old.items } ?: old
         },
     )
+}
+
+/**
+ * What each routine [then] in use is among these now, by its place. Putting one first gives another its number, so
+ * those that are as they were are found before one that was changed, which has kept its name or its steps.
+ */
+private fun List<Routine>.sameAs(then: List<Routine>): Map<Int, Routine> {
+    val rest = toMutableList()
+    val found = HashMap<Int, Routine>()
+    fun find(same: (Routine, Routine) -> Boolean) = then.forEachIndexed { at, old ->
+        if (at !in found) rest.indexOfFirst { same(old, it) }.takeIf { it >= 0 }?.let { found[at] = rest.removeAt(it) }
+    }
+    fun alike(old: Routine, now: Routine) = old.course == now.course && (old.name == now.name || old.items == now.items)
+    find { old, now -> old.course == now.course && old.samePlanAs(now) }
+    find { old, now -> old.beside == now.beside && alike(old, now) }
+    find(::alike)
+    return found
 }
 
 /** These settings with each routine in use changed. */

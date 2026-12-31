@@ -166,6 +166,27 @@ class WordListPagesTest {
         }
     }
 
+    /** Undo would take the words written since with it. */
+    @Test
+    fun undoGoesOnceTheListOfAFileIsChanged() = withApp { app ->
+        val file = Files.createTempFile("mots", ".txt").toFile().apply { writeText("une valise = suitcase\n") }
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { CompositionLocalProvider(LocalOpenDialog provides { file.absolutePath }) { Screens(app, launch = null, onLaunchHandled = {}) } }
+            openList()
+            onNode(hasSetTextAction() and isFocused()).performTextInput("la gare = station")
+            click("Open a file instead")
+            waitFor("List replaced")
+            waitFor("une valise = suitcase")
+            // Without the clock, it can't have gone by itself.
+            mainClock.autoAdvance = false
+            assertTrue(shows("List replaced"))
+            paste("une valise = suitcase\nle quai = platform")
+            mainClock.advanceTimeBy(500)
+            assertFalse(shows("List replaced"))
+            assertTrue(shows("le quai = platform"))
+        }
+    }
+
     /** The name that a file gave goes with its list. One that was written stays. */
     @Test
     fun anotherFileBringsItsOwnName() = withApp { app ->

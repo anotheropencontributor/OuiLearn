@@ -28,7 +28,8 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - Opening or folding a phone, or turning a tablet, now keeps the cursor in the last fields of a new card and in an answer typed in **Which tense?**. It also keeps the month shown in the calendar on **Progress**, what you had opened under an answer, and the step or week of a routine that is open. A step you had just taken out could come back.
 - In **My routines** on an open folding phone, the name of a step is no longer broken in the middle of a word.
 - A message at the bottom of the page, such as "Now in use", no longer comes up again on each page you open next. After several quick changes, you see only the newest one.
-- **Undo** after adding a step or a tile, or starting a routine, now goes away once you change the same routine or the tiles again. It used to take that change back too.
+- **Undo** after adding a step or a tile, or starting a routine, now goes away once you change the same routine or the tiles again. It used to take that change back too. The same goes for a list of words that a file replaced.
+- In a study session, **Undo** after deleting a note no longer hides the note you have written since.
 - After you restore a backup, an **Undo** from before it no longer stays on the screen. It could put your former routines back.
 - If you put a routine first in **My routines**, the routine page behind it still shows the one you were looking at. It used to go to another.
 - On **Today**, a step's line under **Start** is no longer cut short in French when several routines ask for the step, and the routine card has as much room at its bottom as at its top. In large text, a long name on the routine page no longer touches the edges of its button.

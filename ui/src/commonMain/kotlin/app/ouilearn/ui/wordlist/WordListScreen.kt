@@ -271,7 +271,7 @@ private fun Fields(vm: WordListViewModel, lines: Int, onMessage: (Launch.Receive
     )
     OutlinedTextField(vm.name, { vm.name = it.onOneLine().take(NoteLimits.TITLE) }, Modifier.fillMaxWidth(), label = { Text(stringResource(Res.string.list_name)) }, singleLine = true)
     val open = LocalOpenNotes.current
-    val files = rememberOpenDocument { file -> file?.let { vm.open(it) { undo -> open?.say(Res.string.list_replaced) { undo() } } } }
+    val files = rememberOpenDocument { file -> file?.let { vm.open(it) { fits, undo -> open?.say(Res.string.list_replaced, fits) { undo() } } } }
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
         // Any kind: a list exported by another program can have any type, and what can't be read is said.
         IconButtonWithText(Icons.Outlined.FolderOpen, stringResource(Res.string.list_open)) { files.launch(listOf("*/*")) }

@@ -17,6 +17,9 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - A phone that stands half open no longer closes the app when you turn it from a book to a stand while an exercise asks for a typed answer.
 - Opening or folding a phone, or turning a tablet, now keeps the cursor in the last fields of a new card and in an answer typed in **Which tense?**. It also keeps the month shown in the calendar on **Progress**, what you had opened under an answer, and the step or week of a routine that is open. A step you had just taken out could come back.
 - In **My routines** on an open folding phone, the name of a step is no longer broken in the middle of a word.
+- After you restore a backup, an **Undo** from before it no longer stays on the screen. It could put your former routines back.
+- French words in the notes on cards now stand in quotation marks, so you can tap them. Some words of France and Québec that mean the same are linked in both directions.
+- Fixed some inaccuracies in the cards, lessons, trainers, and reading texts, and some uneven wording in the app.
 
 ## 2.3.0 (versionCode 33)
 

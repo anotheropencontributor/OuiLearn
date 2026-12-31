@@ -145,6 +145,7 @@ import app.ouilearn.ui.components.sideSwipe
 import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.components.within
 import app.ouilearn.ui.feedback.rememberFeedback
+import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.platform.BackHandler
 import app.ouilearn.ui.platform.DateStyle
 import app.ouilearn.ui.platform.LocalOpenedBackup
@@ -317,6 +318,8 @@ fun SettingsScreen(
         }
     }
 
+    val openNotes = LocalOpenNotes.current
+    LaunchedEffect(message) { if (message == SettingsMessage.BackupImported || message == SettingsMessage.WentBack) openNotes?.unsay() }
     val messageText = message?.let {
         val withNotes = when (it) {
             SettingsMessage.BackupImported -> Res.plurals.backup_imported_notes_kept

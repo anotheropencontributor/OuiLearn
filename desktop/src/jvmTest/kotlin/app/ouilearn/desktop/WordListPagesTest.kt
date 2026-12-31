@@ -166,7 +166,7 @@ class WordListPagesTest {
     @Test
     fun anotherFileBringsItsOwnName() = withApp { app ->
         val folder = Files.createTempDirectory("listes").toFile()
-        val files = listOf("lundi", "mardi", "jeudi").map { File(folder, "$it.txt").apply { writeText("une valise = suitcase\n") } }.toMutableList()
+        val files = listOf("lundi", "mardi", "mercredi", "jeudi").map { File(folder, "$it.txt").apply { writeText("$it = day\n") } }.toMutableList()
         runDesktopComposeUiTest(width = 412, height = 1600) {
             setContent { CompositionLocalProvider(LocalOpenDialog provides { files.removeFirst().absolutePath }) { Screens(app, launch = null, onLaunchHandled = {}) } }
             openList()
@@ -175,7 +175,12 @@ class WordListPagesTest {
             click("Open a file instead")
             waitFor("mardi")
             assertFalse(shows("lundi"))
-            onNode(hasSetTextAction() and hasText("mardi")).performTextReplacement("Ma semaine")
+            click("Undo")
+            waitFor("lundi")
+            click("Open a file instead")
+            waitFor("mercredi")
+            assertFalse(shows("lundi"))
+            onNode(hasSetTextAction() and hasText("mercredi")).performTextReplacement("Ma semaine")
             click("Open a file instead")
             waitFor { files.isEmpty() }
             waitFor("Ma semaine")

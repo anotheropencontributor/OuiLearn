@@ -163,6 +163,9 @@ class OpenNotes(private val data: DataServices) : ViewModel() {
         _message.value = message
     }
 
+    /** Drops what was said last. After a restore, its **Undo** would put back something of the progress from before. */
+    fun unsay() { _message.value = null }
+
     fun said(message: NoteMessage) = _message.update { if (it === message) null else it }
 
     /** Does what [message] offers, whatever page is open by then. */

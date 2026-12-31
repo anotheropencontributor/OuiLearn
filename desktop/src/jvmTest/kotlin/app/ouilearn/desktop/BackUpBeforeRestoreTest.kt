@@ -14,15 +14,21 @@ package app.ouilearn.desktop
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.runDesktopComposeUiTest
 import app.ouilearn.core.lessons.LessonScore
+import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.RoutineItem
+import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.data.db.NoteEntity
 import app.ouilearn.ui.Launch
 import app.ouilearn.ui.platform.LocalOpenedBackup
+import app.ouilearn.ui.platform.SystemScreenReader
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.Test
@@ -84,6 +90,45 @@ class BackUpBeforeRestoreTest {
             waitUntil("back again", 60_000) { lessons.passed == setOf("a1-greetings") }
             waitFor("Your earlier progress is back")
             assertEquals(2, app.container.restoreCopies.value.size)
+        }
+        backup.parentFile.deleteRecursively()
+    }
+
+    /** An **Undo** from before the restore would put the routines from then into what came back. */
+    @Test
+    fun aRestoreLeavesNoWayBackForWhatWasDoneBefore() = withDesktopApp { app ->
+        val backup = File(Files.createTempDirectory("ouilearn-backup").toFile(), "mine.ouilearn")
+        fun names() = runBlocking { app.container.settings.current() }.routinesInUse.map { it.name }
+        runBlocking {
+            app.container.settings.update { it.copy(routine = Routine(name = "Then", items = listOf(RoutineItem(RoutineKind.LeOuLa, 5)))) }
+            app.container.backups.export(backup.path, null)
+            app.container.settings.update { it.copy(routine = Routine(name = "Now", items = listOf(RoutineItem(RoutineKind.SmallWords, 5)))) }
+            checkNotNull(app.container.routines.useBeside(Routine(name = "Club", items = listOf(RoutineItem(RoutineKind.Constructions, 5)))))
+        }
+        // With a screen reader the message stays until it is answered, and so it does here.
+        SystemScreenReader.on = true
+        try {
+            runDesktopComposeUiTest(width = 412, height = 1600) {
+                setContent { CompositionLocalProvider(LocalOpenedBackup provides app.openedBackup) { Screens(app, Launch.Page(4), onLaunchHandled = {}) } }
+                fun waitFor(text: String) = waitUntil(text, 30_000) { onAllNodes(hasText(text)).fetchSemanticsNodes().isNotEmpty() }
+                fun click(text: String) {
+                    val button = (hasText(text) or hasContentDescription(text)) and hasClickAction()
+                    waitUntil(text, 30_000) { onAllNodes(button).fetchSemanticsNodes().isNotEmpty() }
+                    onAllNodes(button).onFirst().performClick()
+                }
+                listOf("Routine", "More options", "Pause").forEach(::click)
+                waitFor("Undo")
+                assertEquals(listOf<String?>("Club"), names())
+                click("Back")
+                app.openedBackup.file = backup.path
+                waitFor("Replace progress on this device?")
+                click("Replace")
+                waitFor("Backup restored")
+                waitUntil("nothing to undo", 5_000) { onAllNodes(hasText("Undo")).fetchSemanticsNodes().isEmpty() }
+                assertEquals(listOf<String?>("Then"), names())
+            }
+        } finally {
+            SystemScreenReader.on = false
         }
         backup.parentFile.deleteRecursively()
     }

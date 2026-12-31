@@ -184,8 +184,12 @@ class WordListViewModel(private val data: DataServices, received: String?, draft
             fileProblem = when (read) {
                 is ListFile.Read -> {
                     val before = listOf(typed, name, shown.toString(), turned.toString(), columns.toString())
+                    val fileBefore = fileName
                     write(read.text)
-                    if (before[0].isNotBlank() && before[0] != typed) onReplaced { putBack(before) }
+                    if (before[0].isNotBlank() && before[0] != typed) onReplaced {
+                        putBack(before)
+                        fileName = fileBefore
+                    }
                     columns = read.leftOut
                     // The name of the file opened before goes with it, and one the learner wrote stays.
                     if (name.isBlank() || name == fileName) name = called.substringBeforeLast('.').take(NoteLimits.TITLE)

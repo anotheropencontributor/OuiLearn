@@ -138,7 +138,7 @@ class SetupTest {
             waitFor("How well did you know it?")
             key(Key.Three)
             waitFor("That’s your first card")
-            assertTrue(shows("« Oui » comes back in a few minutes", substring = true))
+            assertTrue(shows("«\u00A0Oui\u00A0» comes back in a few minutes", substring = true))
             assertFalse(shows("Skip"))
             assertEquals(skipped(app), settings(app))
             assertEquals(1, reviews(app))

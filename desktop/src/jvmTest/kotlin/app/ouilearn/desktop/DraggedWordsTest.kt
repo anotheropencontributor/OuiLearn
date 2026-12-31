@@ -172,6 +172,10 @@ class DraggedWordsTest : RoundTests() {
         val first = sentence().first().at
         finger(first.center, sentence().last().at.let { Offset(it.right + 20f, it.center.y) })
         assertEquals(right, words())
+        // Check reads the order the words are in now, and not the one they were in when it came on.
+        press("Check")
+        waitForIdle()
+        assertTrue(shows("Right"), "${texts()}")
     }
 
     @Test

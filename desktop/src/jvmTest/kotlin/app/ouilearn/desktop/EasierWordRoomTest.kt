@@ -49,7 +49,8 @@ class EasierWordRoomTest {
     fun aShortWord() = easier("lx-rousse-noun", "une rousse", pages) {
         assertNothing("un roux")
         reveal("redhead (woman)")
-        onAllNodes(hasText("un roux")).onFirst().assertExists()
+        // Its article is read from the deck after the meaning is there.
+        waitUntil("un roux", timeoutMillis = 10_000) { onAllNodes(hasText("un roux")).fetchSemanticsNodes().isNotEmpty() }
     }
 
     @Test

@@ -181,6 +181,20 @@ class WhichTensePagesTest : RoundTests() {
     }
 
     @Test
+    fun twoQuestionsWithNoStoryInARowAreBothAnswered() {
+        // The others were asked already, so they wait until these are over.
+        runBlocking { container.askedQuestions.add(Trainer.WhichTense, tenses.stories(TenseGroup.Si, Level.entries.toSet()).filter { it.which.isEmpty() }.map { it.id }) }
+        play({ Drill("si") }) {
+            for (number in 1..2) {
+                waitUntil("question $number", timeoutMillis = 60_000) { shows("These are all good French. Which one says this?") && texts().any { it.startsWith("$number of ") } }
+                pick(null)
+                waitUntil("an answer to question $number", timeoutMillis = 10_000) { shows("Next") }
+                next()
+            }
+        }
+    }
+
+    @Test
     fun anotherTenseThatFitsIsRightAndSaysWhatItMeans() = play({ Drill("imparfait-passe-compose", endless = true) }) {
         lateinit var question: TenseQuestion.InStory
         until(TenseGroup.ImparfaitPasseCompose) { question = it; it.also.isNotEmpty() }

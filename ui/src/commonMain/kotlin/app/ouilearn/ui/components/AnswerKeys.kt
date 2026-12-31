@@ -112,7 +112,7 @@ fun Modifier.answerField(key: Any?, open: Boolean): Modifier {
 }
 
 /**
- * The cursor of an answer field on a page that a fold splits. The field loses it as it moves to the other
+ * The cursor of an answer field on a page that a fold or a wide window splits. The field loses it as it moves to the other
  * layout, so the page tells the field that it [comesBack], and the field says as it comes and goes ([onMove]).
  */
 internal class AnswerCursor(var comesBack: Boolean, val onMove: (inField: Boolean) -> Unit)

@@ -2,6 +2,10 @@
 
 What changed in each version. The short summary F-Droid shows is in `fastlane/metadata/android/<language>/changelogs/<versionCode>.txt`.
 
+## 2.3.1 (versionCode 34)
+
+- On a phone or a tablet, pages no longer have a scroll bar. Practice, the exercises, routines, notes, and most panels still showed a thin one at the edge. A fade at the bottom shows that there is more below, and most pages have an arrow there too.
+
 ## 2.3.0 (versionCode 33)
 
 This version adds more than 400 cards and brings new cards in an order put together for each level. Two new trainers practise small words such as « en », « y », and « du », and which tense a story needs, and **Reading** has short pieces about life in France and Québec. **Practice** now comes first in **Learn**. Your progress stays as it is. On **Progress**, the words you know can go up, because small words count as known if you're past A1, and a level's total can go down a little.

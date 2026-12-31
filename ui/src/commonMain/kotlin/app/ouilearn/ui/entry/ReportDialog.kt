@@ -57,6 +57,7 @@ import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.tabLeavesField
 import app.ouilearn.ui.feedback.CardProblem
 import app.ouilearn.ui.feedback.rememberFeedback
+import app.ouilearn.ui.platform.pointsWithMouse
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_cancel
 import app.ouilearn.ui.res.report_comment
@@ -84,8 +85,8 @@ fun ReportDialog(
         text = {
             val cueScroll = androidx.compose.foundation.rememberScrollState()
             ScrollCueBox(state = cueScroll, fadeColor = MaterialTheme.colorScheme.surfaceContainerHigh) {
-                // The end padding leaves the scroll bar its own strip, clear of the note's tinted box.
-                Column(Modifier.verticalScroll(cueScroll).padding(end = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                // With a mouse, the end padding leaves the scroll bar its own strip, clear of the note's tinted box.
+                Column(Modifier.verticalScroll(cueScroll).padding(end = if (pointsWithMouse()) 12.dp else 0.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     GitHubAccountNote()
                     Column(Modifier.selectableGroup()) {
                         problems.forEach { p ->

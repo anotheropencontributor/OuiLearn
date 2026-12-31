@@ -335,7 +335,7 @@ fun TutorialDialog(
                                 Modifier
                                     .fillMaxWidth()
                                     .verticalScroll(scroll)
-                                    .padding(end = 8.dp, bottom = 16.dp),
+                                    .padding(end = if (pointsWithMouse()) 8.dp else 0.dp, bottom = 16.dp),
                                 verticalArrangement = Arrangement.spacedBy(8.dp),
                             ) {
                                 Text(stringResource(pages[p].title), style = MaterialTheme.typography.titleLarge)

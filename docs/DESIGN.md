@@ -330,7 +330,7 @@ A long list shows its first rows, with a button for the rest. That button is abo
 
 One deep panel on a page says what to do next, and its button is the filled one. The paler blue is for what is chosen or open. Red marks what went wrong. **Again** is pressed many times a day, so in the dark its red is mixed with grey.
 
-Any area that scrolls shows a soft fade at the bottom while there is more below, so nothing is missed on a small phone. On a phone or a tablet a down arrow stands on it. On a computer the scroll bar does that job: it shows for a moment when a page opens, while the page scrolls, and when the mouse comes near it. With **Higher contrast** it stays.
+Any area that scrolls shows a soft fade at the bottom while there is more below, so nothing is missed on a small phone. On a phone or a tablet a down arrow stands on it, and there is no scroll bar on any page. On a computer the scroll bar does that job: it shows for a moment when a page opens, while the page scrolls, and when the mouse comes near it. With **Higher contrast** it stays.
 
 The cue stays hidden when the content fits or is only a little too tall. The arrow steps aside while a page's Start button is under it, and the fade stays. Today shows the fade alone. It ends in the page's own colour just above the floating tabs, so that it is seen in full, and it shows as soon as anything is hidden under them. `check_repo.py` fails if a scrolling screen or dialog doesn't use the shared `ScrollCueBox` or `LazyScrollCueBox`, unless a `// scroll-cue:` comment says why it needs none.
 

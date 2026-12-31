@@ -47,6 +47,7 @@ import app.ouilearn.data.Spread
 import app.ouilearn.data.StudyRepository
 import app.ouilearn.ui.platform.nowMillis
 import app.ouilearn.ui.platform.percent
+import app.ouilearn.ui.platform.pointsWithMouse
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.offer_level_body
 import app.ouilearn.ui.res.offer_level_dialog
@@ -180,7 +181,7 @@ internal fun PausedCardsDialog(offer: Offer.PausedCards, offers: Offers, onClose
         text = {
             val list = rememberLazyListState()
             LazyScrollCueBox(list, AlertDialogDefaults.containerColor, showArrow = false) {
-                LazyColumn(state = list, contentPadding = PaddingValues(end = Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+                LazyColumn(state = list, contentPadding = PaddingValues(end = if (pointsWithMouse()) Spacing.s else 0.dp), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
                     item { Text(pluralStringResource(Res.plurals.offer_paused_dialog, count)) }
                     items(offer.cards, key = { it.id }) { card ->
                         Column(Modifier.semantics(mergeDescendants = true) {}) {

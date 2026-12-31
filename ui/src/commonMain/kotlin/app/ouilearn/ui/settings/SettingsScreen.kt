@@ -549,7 +549,7 @@ fun SettingsScreen(
             val match = SearchMatch()
             val nav = SettingsNav(trimmedQuery, shown, match)
             if (shown == null) FocusComesBack(kept)
-            SettingsPage(rememberFolderScroll(shown, folderAt), busy, if (shown == null) Modifier.keepsFocus(kept) else Modifier, showScrollbar = false) {
+            SettingsPage(rememberFolderScroll(shown, folderAt), busy, if (shown == null) Modifier.keepsFocus(kept) else Modifier) {
                 if (shown == null) searchField()
                 if (shown == null) rateCard()
                 if (nav.query.isEmpty() && shown == null) FolderRows(firstFolder, onOpen = { folder -> leave { openName = folder.name } }, onRoutine)
@@ -726,12 +726,11 @@ private fun SettingsSearchField(query: String, onQuery: (String) -> Unit) {
 
 /** A page of settings that scrolls: the list of folders, an open one, or what a search found. */
 @Composable
-private fun SettingsPage(scroll: ScrollState, busy: Boolean, modifier: Modifier = Modifier, showScrollbar: Boolean = true, content: @Composable ColumnScope.() -> Unit) {
+private fun SettingsPage(scroll: ScrollState, busy: Boolean, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     ScrollToTopOnReselect(scroll)
     ScrollCueBox(
         state = scroll,
         fadeColor = MaterialTheme.colorScheme.background,
-        showScrollbar = showScrollbar,
         bottomInset = LocalTabBarClearance.current,
         modifier = Modifier.fillMaxSize().then(modifier),
     ) {

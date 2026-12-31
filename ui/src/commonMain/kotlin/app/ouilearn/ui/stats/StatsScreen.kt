@@ -356,7 +356,6 @@ internal fun ProgressFrame(
             ScrollCueBox(
                 state = scroll,
                 fadeColor = MaterialTheme.colorScheme.background,
-                showScrollbar = !tab,
                 bottomInset = if (tab) LocalTabBarClearance.current else 0.dp,
                 modifier = Modifier.padding(padding).fillMaxSize(),
             ) {

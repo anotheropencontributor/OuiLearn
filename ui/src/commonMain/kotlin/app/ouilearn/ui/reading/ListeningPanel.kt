@@ -333,7 +333,7 @@ private fun NoVoice(listening: Listening, ground: Color) {
     Column(Modifier.padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
         // On a small screen with large text the words scroll, so that the buttons stay in reach.
         val scroll = rememberScrollState()
-        ScrollCueBox(scroll, ground, Modifier.weight(1f, fill = false), showArrow = false) {
+        ScrollCueBox(scroll, ground, Modifier.weight(1f, fill = false), showArrow = false, endsBare = true) {
             Row(Modifier.verticalScroll(scroll), horizontalArrangement = Arrangement.spacedBy(Spacing.l), verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.AutoMirrored.Outlined.VolumeOff, contentDescription = null)
                 Column(Modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }) {

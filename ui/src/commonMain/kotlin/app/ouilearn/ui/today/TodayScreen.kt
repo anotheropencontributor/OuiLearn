@@ -513,7 +513,6 @@ internal fun TodayScreen(
                 ScrollCueBox(
                     state = scroll,
                     fadeColor = MaterialTheme.colorScheme.background,
-                    showScrollbar = false,
                     showArrow = false,
                     bottomInset = LocalTabBarClearance.current,
                     modifier = Modifier.fillMaxSize().then(if (board.moving) Modifier.endsMoving { board.moving = false } else Modifier),

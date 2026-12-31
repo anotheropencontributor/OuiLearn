@@ -374,6 +374,14 @@ class CoursePagesTest {
 
     private val DesktopApp.abouts get() = course.weeks.map { it.about }
 
+    /** Presses [text] in a menu a second time before the menu has gone. */
+    private fun DesktopComposeUiTest.clickTwice(text: String) {
+        waitFor(text)
+        val press = onNode(hasText(text) and hasClickAction()).fetchSemanticsNode().config[SemanticsActions.OnClick].action!!
+        runOnUiThread { repeat(2) { press() } }
+        waitForIdle()
+    }
+
     @Test
     fun weeksAreAddedMovedAndRemovedOnAPhone() = withApp { app ->
         keep(app, 2)
@@ -406,10 +414,7 @@ class CoursePagesTest {
             waitFor("Week 1: Daily life")
 
             click("Week 1: Daily life")
-            waitFor("Duplicate this week")
-            // The second tap comes before the menu has gone.
-            val duplicate = onNode(hasText("Duplicate this week") and hasClickAction()).fetchSemanticsNode().config[SemanticsActions.OnClick].action!!
-            runOnUiThread { repeat(2) { duplicate() } }
+            clickTwice("Duplicate this week")
             waitFor { app.abouts == listOf("Daily life", "Daily life", "The past", "A week off") }
             waitFor("Week 2: Daily life")
             click("Week 2: Daily life")
@@ -423,7 +428,7 @@ class CoursePagesTest {
             click("Week 2: The past")
             waitFor("Week 2 is in use.")
             click("More options")
-            click("Remove this week")
+            clickTwice("Remove this week")
             waitFor("Week removed. Its steps stay in your routine.")
             waitFor { app.settings.routine == routine.copy(course = null, week = null) }
             assertEquals(listOf(1, 2), app.course.weeks.map { it.number })

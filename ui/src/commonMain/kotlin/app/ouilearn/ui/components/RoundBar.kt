@@ -132,8 +132,11 @@ fun MoreButton(items: List<MenuItem>) {
                     DropdownMenuItem(
                         text = { Text(item.label) },
                         onClick = {
-                            open = false
-                            item.onClick()
+                            // A second tap can come before the menu has gone, and would do it again.
+                            if (open) {
+                                open = false
+                                item.onClick()
+                            }
                         },
                     )
                 }

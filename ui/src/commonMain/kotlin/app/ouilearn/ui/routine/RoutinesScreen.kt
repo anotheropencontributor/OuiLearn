@@ -412,8 +412,10 @@ private fun PlanMenu(name: String, items: List<Pair<String, () -> Unit>>) {
         DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
             items.forEach { (label, act) ->
                 DropdownMenuItem(text = { Text(label) }, onClick = {
-                    menu = false
-                    act()
+                    if (menu) {
+                        menu = false
+                        act()
+                    }
                 })
             }
         }

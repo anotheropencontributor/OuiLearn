@@ -24,6 +24,9 @@ class CoursePartsTest {
         assertEquals("b", kept.like(Course("L’hiver / groupe 2", emptyList()))?.id)
         assertEquals("a", kept.like(Course("french 1", emptyList()))?.id)
         assertEquals(null, kept.like(Course("L’hiver", emptyList())))
+        // Email programs make an en dash a hyphen, and curly quotes straight.
+        val dashed = listOf(KeptCourse("c", Course("French 102 – “A” group", emptyList())), KeptCourse("d", Course("French 102 – “B” group", emptyList())))
+        for (name in listOf("French 102 - \"A\" group", "French 102 — «\u00A0A\u00A0» group", "French 102 \u2212 A group")) assertEquals("c", dashed.like(Course(name, emptyList()))?.id, name)
         assertEquals(null, kept.like(Course(null, emptyList())))
     }
 }

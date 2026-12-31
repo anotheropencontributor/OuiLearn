@@ -209,6 +209,39 @@ class RoutinePagesTest {
         }
     }
 
+    /** A class that saves the routine of each week for later would have twenty of one name by spring. */
+    @Test
+    fun aRoutineSentAgainTakesThePlaceOfTheSavedOneToo() = withApp { app ->
+        fun week(n: Int) = trip.copy(items = trip.items.take(n))
+        fun saved() = runBlocking { app.container.settings.current() }.savedRoutines.map { it.items.size }
+        app.uses(trip.copy(name = "Another"))
+        runBlocking { app.container.routines.save(week(1)) }
+        fun open(n: Int, act: DesktopComposeUiTest.() -> Unit) = runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = Launch.Received(RoutineCode.write(week(n))), onLaunchHandled = {}) }
+            waitFor("You already have a routine with this name. This one replaces it.")
+            act()
+        }
+        open(2) {
+            click("Save for later")
+            waitFor { saved() == listOf(2) }
+            click("Undo")
+            waitFor { saved() == listOf(1) }
+        }
+        open(2) {
+            click("Keep both")
+            click("Save for later")
+            waitFor { saved() == listOf(2, 1) }
+            click("Undo")
+            waitFor { saved() == listOf(1) }
+        }
+        open(2) {
+            click("Use it beside “Another”")
+            waitFor { saved().isEmpty() }
+            click("Undo")
+            waitFor { saved() == listOf(1) }
+        }
+    }
+
     @Test
     fun aMessageSaysWhichVersionItsStepsNeedAndWhereTheAppIs() = withApp { app ->
         val needs = "Some of these steps need OuiLearn 2.3.0 or later."

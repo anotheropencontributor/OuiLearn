@@ -438,12 +438,15 @@ private fun Preview(shared: SharedRoutine.Read, texts: Map<RoutineStep, OwnText>
         val older = s.routinesInUse.indexOfFirst { it.course == null && it.items.isNotEmpty() && isSameName(it.name, plan.name) }
         val newer = sent && !same && saved == null && s.routine.enabled && older >= 0
         val replaces = newer && !both
+        // The one from last week may wait in My routines, where a copy for each week would pile up.
+        val stored = if (sent && !same && saved == null && !newer) s.savedRoutines.firstOrNull { it.course == null && isSameName(it.name, plan.name) } else null
+        val replaced = stored.takeUnless { both }
         val scroll = rememberScrollState()
         Column(Modifier.padding(padding).fillPage()) {
             ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.weight(1f, fill = fillsPage).fillMaxWidth()) {
                 Column(Modifier.fillPage().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl)) {
                     Text(plan.name ?: stringResource(Res.string.routine_share_unnamed), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.semantics { heading() })
-                    if (newer) SameName(stringResource(Res.string.routine_have), both, Modifier.padding(top = Spacing.m)) { both = !both }
+                    if (newer || stored != null) SameName(stringResource(Res.string.routine_have), both, Modifier.padding(top = Spacing.m)) { both = !both }
                     Column(Modifier.bleed(PLACE_INSET).padding(top = Spacing.m)) {
                         plan.items.forEachIndexed { i, item ->
                             if (i > 0) PlaceDivider()
@@ -491,7 +494,7 @@ private fun Preview(shared: SharedRoutine.Read, texts: Map<RoutineStep, OwnText>
             if (!same && plan.items.isNotEmpty()) {
                 Column(Modifier.pageFoot().padding(start = Spacing.l, end = Spacing.l, top = Spacing.m, bottom = pageFootRoom), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
                     val adds = new > 0 && room > 0
-                    val saves = saved == null && s.savedRoutines.size + s.besideRoutines.size < Routine.MAX_SAVED
+                    val saves = saved == null && (replaced != null || s.savedRoutines.size + s.besideRoutines.size < Routine.MAX_SAVED)
                     UseButtons(
                         s, plan, courses.orEmpty(), finished, stringResource(Res.string.routine_kept).takeIf { !replaces }, replaces = replaces,
                         more = listOfNotNull<@Composable () -> Unit>(
@@ -506,14 +509,14 @@ private fun Preview(shared: SharedRoutine.Read, texts: Map<RoutineStep, OwnText>
                             if (!saves) null else {
                                 {
                                     PaleButton(stringResource(Res.string.routine_save_later)) {
-                                        vm.save(plan, notes, texts)
+                                        vm.save(plan, notes, texts, replaced)
                                         onSaved()
                                     }
                                 }
                             },
                         ),
                     ) { beside ->
-                        vm.use(plan, repeats, notes, texts, replaces, at = if (replaces) older else 0, beside = beside)
+                        vm.use(plan, repeats, notes, texts, replaces, at = if (replaces) older else 0, beside = beside, older = replaced)
                         onDone(if (beside) s.freeNumber else if (replaces) s.routinesInUse[older].beside else null)
                     }
                     if (new > room) Quiet(if (room > 0) pluralStringResource(Res.plurals.routine_room, room, room) else stringResource(Res.string.routine_full, Routine.MAX_ITEMS))

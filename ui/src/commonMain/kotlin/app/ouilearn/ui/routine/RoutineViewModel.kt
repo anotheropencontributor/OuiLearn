@@ -254,6 +254,8 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null,
     /** What takes a change back while it [fits]. */
     private class Back(val fits: Flow<Boolean>, val undo: suspend () -> Unit)
 
+    private suspend fun wayBack(before: Settings): Back = data.routines.wayBack(before).let { back -> Back(back.fits) { back() } }
+
     /** The plan for the first two weeks from [today] on, called [name], with what each week is [about]. */
     suspend fun firstWeeks(today: Long, name: String, about: List<String>): Course = withContext(Dispatchers.Default) { data.firstWeeks(today, name, about) }
 
@@ -335,14 +337,15 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null,
 
     /**
      * Uses [plan], with the [texts] that came with it, [beside] what is in use or in the place [at] among [Settings.routinesInUse].
-     * A newer version of the one there [replaces] it.
+     * A newer version of the one there [replaces] it, and one of a saved routine takes the place of that [older] one.
      */
-    fun use(plan: Routine, again: Set<RoutineStep>, notes: OpenNotes?, texts: Map<RoutineStep, OwnText> = emptyMap(), replaces: Boolean = false, at: Int = 0, beside: Boolean = false) = take(plan, texts, notes, usedText(beside)) { new ->
-        (if (beside) data.routines.useBeside(new, again) else data.routines.use(new, again, replaces, at))?.let { data.routines.wayBack(it) }?.let { back -> Back(back.fits) { back() } }
+    fun use(plan: Routine, again: Set<RoutineStep>, notes: OpenNotes?, texts: Map<RoutineStep, OwnText> = emptyMap(), replaces: Boolean = false, at: Int = 0, beside: Boolean = false, older: Routine? = null) = take(plan, texts, notes, usedText(beside)) { new ->
+        (if (beside) data.routines.useBeside(new, again, older) else data.routines.use(new, again, replaces, at, older))?.let { wayBack(it) }
     }
 
-    fun save(plan: Routine, notes: OpenNotes?, texts: Map<RoutineStep, OwnText> = emptyMap()) = take(plan, texts, notes, Res.string.routine_saved) { new ->
-        if (data.routines.save(new)) Back(flowOf(true)) { data.routines.delete(new) } else null
+    fun save(plan: Routine, notes: OpenNotes?, texts: Map<RoutineStep, OwnText> = emptyMap(), older: Routine? = null) = take(plan, texts, notes, Res.string.routine_saved) { new ->
+        val before = data.settings.current()
+        if (!data.routines.save(new, older)) null else if (older != null) wayBack(before) else Back(flowOf(true)) { data.routines.delete(new) }
     }
 
     private fun take(plan: Routine, texts: Map<RoutineStep, OwnText>, notes: OpenNotes?, said: StringResource, change: suspend (Routine) -> Back?) {
@@ -369,7 +372,7 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null,
     }
 
     fun addAll(plan: Routine, again: Set<RoutineStep>, notes: OpenNotes?, texts: Map<RoutineStep, OwnText> = emptyMap()) = take(plan, texts, notes, Res.string.routine_added) { new ->
-        data.routines.wayBack(data.routines.add(new, again)).let { back -> Back(back.fits) { back() } }
+        wayBack(data.routines.add(new, again))
     }
 
     fun carryOn() {

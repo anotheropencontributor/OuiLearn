@@ -90,7 +90,10 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.dialog
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import app.ouilearn.core.notes.NoteLimits
 import app.ouilearn.data.RailSide
+import app.ouilearn.data.SharedKind
+import app.ouilearn.data.WaitingText
 import app.ouilearn.ui.components.AppShortcuts
 import app.ouilearn.ui.components.ArrowKeysPage
 import app.ouilearn.ui.components.FocusComesBack
@@ -641,8 +644,17 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         }
     }
 
+    /** What was asked about a text shared before stands over every page, so it would cover what comes now. It is asked again on Today. */
+    fun setAside() {
+        openNotes.notRead = null
+        val asked = openNotes.shared ?: return
+        openNotes.shared = null
+        if (asked.length <= NoteLimits.TEXT) container.waitingTexts.add(WaitingText(SharedKind.Note, asked))
+    }
+
     fun follow(request: Launch) = onceSlidIn {
         shortcutsOpen = request == Launch.Shortcuts
+        if (request != Launch.Today && request != Launch.Keep(openNotes.shared.orEmpty())) setAside()
         when (request) {
             Launch.Today -> cameForToday = true
             is Launch.LookUp -> nav.navigate(LookUpRoute(request.text)) {

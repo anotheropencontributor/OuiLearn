@@ -44,12 +44,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -63,6 +66,9 @@ import app.ouilearn.core.answer.Verdict
 import app.ouilearn.core.deck.Region
 import app.ouilearn.data.TypedWord
 import app.ouilearn.data.db.Direction
+import app.ouilearn.ui.components.AnswerInView
+import app.ouilearn.ui.components.KeysAndButtons
+import app.ouilearn.ui.components.LocalFold
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.TonalIconButton
 import app.ouilearn.ui.components.VerdictIcon
@@ -70,10 +76,8 @@ import app.ouilearn.ui.components.WithoutWordsOffered
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.entrance
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.isCommandPress
 import app.ouilearn.ui.components.keepsScrollArrowOff
-import app.ouilearn.ui.components.AnswerInView
-import app.ouilearn.ui.components.KeysAndButtons
-import app.ouilearn.ui.components.LocalFold
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberArrival
@@ -110,6 +114,9 @@ internal class TypedCardAnswer {
 
     /** With its cursor, so an accent button types at the cursor and the next letter goes after it. */
     var field by mutableStateOf(TextFieldValue())
+
+    /** Whether something was typed in the field, which Ctrl Z then takes back first. */
+    var edited = false
 }
 
 /** What is typed for the card in [state], with the cursor put in its field once for each card, and again as the phone is folded. */
@@ -146,10 +153,16 @@ internal fun TypedField(typed: TypedCardAnswer, state: StudyUiState, vm: StudyVi
         OutlinedTextField(
             value = typed.field,
             onValueChange = {
+                if (it.text != typed.field.text) typed.edited = true
                 typed.field = it.within(typed.field.text)
                 vm.onTyped(typed.field.text)
             },
-            modifier = Modifier.fillMaxWidth().focusRequester(typed.focus).then(inView.field()).keepsScrollArrowOff(),
+            // A field keeps every Ctrl Z to itself. With nothing in it to take back, the key is for the last answer, as on the other cards.
+            modifier = Modifier.fillMaxWidth().onPreviewKeyEvent { event ->
+                val undoes = event.isCommandPress() && event.key == Key.Z && !typed.edited && typed.field.text.isEmpty() && state.canUndo
+                if (undoes) vm.undo()
+                undoes
+            }.focusRequester(typed.focus).then(inView.field()).keepsScrollArrowOff(),
             singleLine = true,
             label = {
                 Text(

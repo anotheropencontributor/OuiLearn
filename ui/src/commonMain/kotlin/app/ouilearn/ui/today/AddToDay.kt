@@ -29,6 +29,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.Placeable
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -104,29 +105,36 @@ fun AddToDay(tile: TodayTile, kind: RoutineKind, modifier: Modifier = Modifier) 
 
 /**
  * The words and the buttons in one line with the same space between them, to both sides of the card with
- * [spread]. Where large text leaves no room for that, the buttons share a line under the words, and what
- * they have [over] their own words for a finger is taken off.
+ * [spread]. Where large text leaves no room for that, the buttons share a line under the words, or have one
+ * each, and what they have [over] their own words for a finger is taken off.
  */
 @Composable
 private fun SpreadRow(modifier: Modifier, spread: Boolean, over: Dp, content: @Composable () -> Unit) {
     Layout(content, modifier) { measurables, constraints ->
         val width = constraints.maxWidth
-        val placeables = measurables.map { it.measure(Constraints(maxWidth = width)) }
-        val oneLine = placeables.sumOf { it.width } <= width
-        val lines = if (oneLine) listOf(placeables) else listOf(placeables.take(1), placeables.drop(1))
+        // By their own widths: a card as high as the one beside it asks for its height first, when each would take the whole line.
+        val placeables = measurables.map { it.measure(Constraints(maxWidth = minOf(it.maxIntrinsicWidth(Constraints.Infinity), width))) }
+        fun fit(line: List<Placeable>) = line.sumOf { it.width } <= width
+        val buttons = placeables.drop(1)
+        val lines = if (fit(placeables)) listOf(placeables) else listOf(placeables.take(1)) + if (fit(buttons)) listOf(buttons) else buttons.map(::listOf)
         val heights = lines.map { line -> line.maxOf { it.height } }
-        val nearer = over.roundToPx()
-        layout(width, heights.sum() - nearer * (lines.size - 1)) {
+        val nearer = when (lines.size) {
+            1 -> 0
+            2 -> over.roundToPx()
+            // As far from the words to the first button as from there to the second.
+            else -> ((heights[0] - heights[1]) / 2).coerceIn(0, over.roundToPx())
+        }
+        layout(width, heights.sum() - nearer) {
             var y = 0
             lines.forEachIndexed { index, line ->
-                val free = (width - line.sumOf { it.width }).coerceAtLeast(0)
+                val free = width - line.sumOf { it.width }
                 val gap = if (line.size < 2) 0 else if (spread) free / (line.size - 1) else minOf(free / (line.size - 1), Spacing.s.roundToPx())
                 var x = 0
                 line.forEach {
                     it.placeRelative(x, y + (heights[index] - it.height) / 2)
                     x += it.width + gap
                 }
-                y += heights[index] - nearer
+                y += heights[index] - if (index == 0) nearer else 0
             }
         }
     }

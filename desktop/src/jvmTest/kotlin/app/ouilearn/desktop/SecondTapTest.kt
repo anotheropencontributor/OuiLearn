@@ -15,6 +15,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performTouchInput
@@ -22,9 +23,10 @@ import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import app.ouilearn.ui.Launch
 import kotlin.test.Test
 import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 import kotlinx.coroutines.runBlocking
 
-/** The ratings come up where Show answer was, under a finger that may tap once more. */
+/** Buttons that come up where another one was, under a finger that may tap once more. */
 @OptIn(ExperimentalTestApi::class)
 class SecondTapTest {
     @Test
@@ -49,6 +51,37 @@ class SecondTapTest {
             onRoot().performTouchInput { click(at) }
             waitForIdle()
             waitUntil(timeoutMillis = 30_000) { graded() }
+        }
+    }
+
+    /** Every page of setup has its button in the same place. Twice on one is once on the next, and the last page is seen. */
+    @Test
+    fun aDoubleTapInSetupSkipsNoPage() = withDesktopApp({ it.copy(animations = false) }) { app ->
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            // The ratings have a description, with the time on them in words.
+            fun named(name: String) = hasText(name) or hasContentDescription(name, substring = true)
+            fun tapTwice(button: String, part: Int, next: String) {
+                val node = named(button) and hasClickAction()
+                waitUntil("“$button” shows", 30_000) { onAllNodes(node).fetchSemanticsNodes().isNotEmpty() }
+                waitForIdle()
+                val at = onNode(node).fetchSemanticsNode().boundsInRoot.let { Offset(it.left + it.width * part / 8, it.center.y) }
+                mainClock.autoAdvance = false
+                onRoot().performTouchInput { click(at) }
+                mainClock.advanceTimeBy(130)
+                onRoot().performTouchInput { click(at) }
+                mainClock.advanceTimeBy(300)
+                mainClock.autoAdvance = true
+                waitUntil("“$next” shows", 30_000) { onAllNodes(named(next)).fetchSemanticsNodes().isNotEmpty() }
+                waitForIdle()
+                assertTrue(onAllNodes(named(next)).fetchSemanticsNodes().isNotEmpty(), next)
+            }
+            tapTwice("Continue", part = 4, next = "Try a first card")
+            tapTwice("Try a first card", part = 4, next = "Show answer")
+            tapTwice("Show answer", part = 5, next = "Good, comes back")
+            tapTwice("Good, comes back", part = 4, next = "Go to Today")
+            onNode(hasText("Go to Today") and hasClickAction()).performTouchInput { click() }
+            waitUntil("Today shows", 30_000) { onAllNodes(hasText("Go to Today")).fetchSemanticsNodes().isEmpty() }
         }
     }
 

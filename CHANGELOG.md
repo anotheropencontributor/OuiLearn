@@ -12,6 +12,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - **Undo** after pausing, starting, or adding a routine no longer takes back what you changed in your other routines since.
 - In setup, the message that your device has no French voice no longer covers the button.
 - When you build a sentence from tiles, you can check it with any number of tiles in it. **Check** used to wait until the sentence had enough words. An answer in the order of pronouns that only has a hyphen missing or in the wrong place is no longer said to be wrong because of its accents.
+- A double tap in setup no longer passes over a page. Two quick taps on an answer to the first card used to skip the page that asks how much you want to do each day.
 - Opening another file for a list of words now replaces the name that the first file gave the list.
 - On a computer, Ctrl F, Ctrl comma, and F1 now work while a window is open over the page, as Ctrl K does. The list of shortcuts closes when one of them opens a page.
 - On Windows, a backup, an Anki file, or another file that you save under a name without an ending now gets the right one, such as `.ouilearn`.

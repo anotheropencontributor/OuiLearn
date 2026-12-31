@@ -182,6 +182,7 @@ import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.notes.NotesOnPage
 import app.ouilearn.ui.notes.PinButton
 import app.ouilearn.ui.notes.WriteNoteButton
+import app.ouilearn.ui.platform.rememberIsRecreated
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_done
 import app.ouilearn.ui.res.action_listen
@@ -307,6 +308,11 @@ private fun LessonPage(
     androidx.lifecycle.compose.LifecycleResumeEffect(vm) {
         vm.refreshWords()
         onPauseOrDispose {}
+    }
+    // The conversation isn't read over another page, but a turned phone goes on with it.
+    val turning = rememberIsRecreated()
+    androidx.lifecycle.compose.LifecycleStartEffect(vm) {
+        onStopOrDispose { if (!turning()) vm.stopConversation() }
     }
     WordSheetHost(vm.words, sheet, onOpenEntry = onOpenEntry, onMakeOwn = onMakeOwn, onOpenGrammar = { onOpenLink(AppLink(LinkKind.GrammarWord, it, it)) })
     // Swiping right leaves the lesson while reading it or once it is finished, and swiping left on

@@ -66,6 +66,8 @@ fun Panel(onClick: () -> Unit, modifier: Modifier = Modifier, open: Boolean = fa
         } else {
             panelColors()
         },
+        // Material lifts a card under the mouse, and its shadow shows around the corners.
+        elevation = CardDefaults.cardElevation(hoveredElevation = 0.dp),
         border = panelOutline(),
         interactionSource = presses,
     ) {

@@ -44,7 +44,7 @@ You can use up to five routines at the same time, such as one for each course an
 - When two routines ask for the same thing, you do it once. If one wants 10 right answers and the other 15, 15 are enough for both.
 - Flashcards, your daily goal, and your streak are the same for all of them. A day is a rest day only when every routine rests.
 - Each routine has its own weeks. Today says which one has started a new week, and the button changes only that one.
-- **My routines** shows those in use. Under ⋮ there, **Put first** brings the steps of one to the top, and **Pause** stops it and keeps it for later. To go back to one routine, pause the others.
+- **My routines** shows those in use under **Active routines**. Under ⋮ there, **Put first** brings the steps of one to the top, and **Pause** stops it and keeps it for later. To go back to one routine, pause the others.
 - With five in use, pause one before you use another.
 
 ## Each day

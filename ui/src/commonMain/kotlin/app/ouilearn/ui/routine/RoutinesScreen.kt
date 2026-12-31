@@ -82,13 +82,13 @@ import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.TWO_PANE_WIDTH
+import app.ouilearn.ui.components.WholeWords
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.rememberFoldColumns
 import app.ouilearn.ui.components.shownAtFirst
-import app.ouilearn.ui.components.WholeWords
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.notes.OpenNotes
@@ -113,8 +113,8 @@ import app.ouilearn.ui.res.routine_rename
 import app.ouilearn.ui.res.routine_steps_count
 import app.ouilearn.ui.res.routine_title
 import app.ouilearn.ui.res.routine_week
+import app.ouilearn.ui.res.routines_active
 import app.ouilearn.ui.res.routines_full
-import app.ouilearn.ui.res.routines_in_use
 import app.ouilearn.ui.res.routines_more
 import app.ouilearn.ui.res.routines_most_mine
 import app.ouilearn.ui.res.routines_none
@@ -222,7 +222,7 @@ private fun InUseNow(routine: Routine) {
 @Composable
 private fun SeveralInUse(s: Settings, titles: Map<RoutineStep, String>, vm: RoutineViewModel, columns: Boolean, onOpen: (Int?) -> Unit, onRename: (Routine) -> Unit) {
     val inUse = s.routinesInUse
-    GroupHeading(stringResource(if (s.routine.enabled) Res.string.routines_in_use else Res.string.routines_off), Modifier.padding(bottom = Spacing.s))
+    GroupHeading(stringResource(if (s.routine.enabled) Res.string.routines_active else Res.string.routines_off), Modifier.padding(bottom = Spacing.s))
     if (columns) {
         // Four stand two by two, so that none is alone in a row.
         val most = if (inUse.size == 4) 2 else IN_A_ROW

@@ -2889,7 +2889,7 @@
     <string name="routines_full">Vous pouvez garder jusqu’à %1$d routines. Supprimez-en une pour en ajouter une autre.</string>
     <string name="routines_ready">Prêtes à l’emploi, niveau %1$s</string>
     <string name="routines_note">Vos objectifs, votre rappel et votre série restent les mêmes, quelle que soit la routine.</string>
-    <string name="routines_yours">Vos routines</string>
+    <string name="routines_active">Routines actives</string>
     <string name="routines_two">Deux de vos routines</string>
     <string name="routines_both">Vos deux routines</string>
     <string name="routines_all">Toutes vos routines</string>
@@ -2900,10 +2900,9 @@
     <string name="routines_week_off">%1$s\u00a0: semaine de pause</string>
     <string name="routines_also">aussi dans %1$s</string>
     <string name="routines_also_own">votre propre routine</string>
-    <string name="routines_in_use">Utilisées</string>
     <string name="routines_off">Désactivées</string>
-    <string name="routines_for_all">Pour toutes vos routines</string>
-    <string name="routines_enabled">Afficher mes routines</string>
+    <string name="routines_for_all">Pour toutes les routines actives</string>
+    <string name="routines_enabled">Afficher les routines actives</string>
     <string name="routines_together">Vous pouvez utiliser jusqu’à %1$d routines à la fois. Ce que vous faites pour l’une compte aussi pour les autres.</string>
     <string name="routines_most">Vous utilisez %1$d routines, le maximum. Mettez-en une en pause dans Mes routines pour utiliser celle-ci.</string>
     <string name="routines_most_mine">Vous utilisez %1$d routines, le maximum. Mettez-en une en pause pour en utiliser une autre.</string>

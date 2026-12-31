@@ -117,9 +117,9 @@ import app.ouilearn.ui.res.routine_share_copy
 import app.ouilearn.ui.res.routine_steps
 import app.ouilearn.ui.res.routine_use_beside_own
 import app.ouilearn.ui.res.routine_use_week_beside_own
+import app.ouilearn.ui.res.routines_active
 import app.ouilearn.ui.res.routines_for_all
 import app.ouilearn.ui.res.routines_none_saved
-import app.ouilearn.ui.res.routines_yours
 import app.ouilearn.ui.res.sayit_tab_lessons
 import app.ouilearn.ui.res.sayit_tab_practice
 import app.ouilearn.ui.res.sayit_tab_reading
@@ -435,7 +435,7 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
             scrollCapture("routine-two", 1)
             back()
             click(Res.string.nav_today)
-            waitFor(Res.string.routines_yours)
+            waitFor(Res.string.routines_active)
             capture("today-two-routines")
         } finally {
             runBlocking { app.container.settings.update { it.copy(routine = Routine(), besideRoutines = emptyList(), savedRoutines = emptyList()) } }

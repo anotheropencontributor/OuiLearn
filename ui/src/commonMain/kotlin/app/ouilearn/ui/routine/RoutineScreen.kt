@@ -181,6 +181,7 @@ import app.ouilearn.ui.res.routine_title
 import app.ouilearn.ui.res.routine_use_week
 import app.ouilearn.ui.res.routine_week
 import app.ouilearn.ui.res.routine_week_started
+import app.ouilearn.ui.res.routines_active
 import app.ouilearn.ui.res.routines_also
 import app.ouilearn.ui.res.routines_also_own
 import app.ouilearn.ui.res.routines_and
@@ -349,8 +350,8 @@ private fun RoutineBody(s: Settings, vm: RoutineViewModel, open: RoutineLinks, p
     val several = inUse.size > 1
     val others = inUse.filter { it.beside != vm.beside }
     Column {
+        InUse(s, several, open.all)
         if (several) RoutineChips(inUse, vm.beside, onChoose)
-        InUse(s, open.all)
         // The steps' names and whether they are done come with the page, rather than changing under the eyes.
         val finished = done ?: return@Column ComingBar(Modifier.padding(vertical = Spacing.l))
         val names = named ?: return@Column ComingBar(Modifier.padding(vertical = Spacing.l))
@@ -416,7 +417,7 @@ private fun RoutineChips(inUse: List<Routine>, shown: Int?, onChoose: (Int?) -> 
     val own = stringResource(Res.string.routine_title)
     val names = inUse.map { it.name?.let { name -> fr(name) } ?: own }
     val wide = LocalWideLayout.current
-    val within = Modifier.padding(bottom = Spacing.m)
+    val within = Modifier.padding(top = Spacing.m)
     val chip = @Composable { at: Int, modifier: Modifier, lines: Int ->
         // Two lines would touch the edges of the chip.
         val over = if (lines > 1) 4.dp else 0.dp
@@ -439,7 +440,7 @@ private fun RoutineChips(inUse: List<Routine>, shown: Int?, onChoose: (Int?) -> 
     }
 }
 
-/** A longer name is cut short. The panel under the chips has all of it. */
+/** A longer name is cut short. The panel over the chips has all of it. */
 private val CHIP_WIDEST = 220.dp
 
 /** Which [others] in use ask for [step] too, so that it is clear why a step is done already. */
@@ -474,9 +475,9 @@ internal fun AddRow(label: String, onAdd: () -> Unit) {
     }
 }
 
-/** The name of the routine in use, and **Change**, which leads to the others. */
+/** The name of the routine in use, and **Change**, which leads to the others. With [several], it heads their names, and has the whole name of the one shown. */
 @Composable
-private fun InUse(s: Settings, onChange: () -> Unit) {
+private fun InUse(s: Settings, several: Boolean, onChange: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
     val saved = s.savedRoutines.size
     InUsePanel {
@@ -489,9 +490,11 @@ private fun InUse(s: Settings, onChange: () -> Unit) {
             gap = 0.dp,
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(s.routine.name ?: stringResource(Res.string.routine_title), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
+                val name = s.routine.name ?: stringResource(Res.string.routine_title)
+                Text(if (several) stringResource(Res.string.routines_active) else name, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
                 // The page is about the one in use, so only one that is turned off says so.
                 val line = listOfNotNull(
+                    if (several) fr(name) else null,
                     s.routine.week?.let { stringResource(Res.string.routine_week, it) },
                     if (s.routine.enabled) null else stringResource(Res.string.routine_off),
                     if (saved > 0) pluralStringResource(Res.plurals.routine_more_saved, saved, saved) else null,

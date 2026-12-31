@@ -108,6 +108,7 @@ import app.ouilearn.ui.res.routine_title
 import app.ouilearn.ui.res.routine_use_week
 import app.ouilearn.ui.res.routine_week_off_now
 import app.ouilearn.ui.res.routine_week_started
+import app.ouilearn.ui.res.routines_active
 import app.ouilearn.ui.res.routines_all
 import app.ouilearn.ui.res.routines_and
 import app.ouilearn.ui.res.routines_both
@@ -115,7 +116,6 @@ import app.ouilearn.ui.res.routines_count
 import app.ouilearn.ui.res.routines_some
 import app.ouilearn.ui.res.routines_two
 import app.ouilearn.ui.res.routines_unnamed
-import app.ouilearn.ui.res.routines_yours
 import app.ouilearn.ui.res.share_lesson
 import app.ouilearn.ui.res.share_text
 import app.ouilearn.ui.res.today_add
@@ -296,7 +296,7 @@ private fun crowded(width: Dp): Boolean = largeText() && width < maxOf(440.dp, 3
  */
 @Composable
 internal fun RoutinePanel(routine: Routine, state: RoutineState, listed: Boolean, width: Dp, actions: RoutineActions, modifier: Modifier = Modifier, several: Boolean = false, started: StartedWeek? = null, inUse: CourseWeek? = null, ended: Routine? = null, aside: String? = null, waiting: StartedWeek? = null, week: (@Composable (key: Boolean) -> Unit)? = null, inset: Dp = Spacing.l) {
-    val name = if (several) stringResource(Res.string.routines_yours) else routine.name ?: stringResource(Res.string.routine_title)
+    val name = if (several) stringResource(Res.string.routines_active) else routine.name ?: stringResource(Res.string.routine_title)
     val named = rememberStepTitles(routine)
     val titles = named.orEmpty()
     if (listed && state is RoutineState.StepsLeft) {

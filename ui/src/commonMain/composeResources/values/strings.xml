@@ -2813,7 +2813,7 @@
     <string name="routines_full">My routines has room for %1$d. Delete one to make room for another.</string>
     <string name="routines_ready">Ready to use, for %1$s</string>
     <string name="routines_note">Your goals, reminder, and streak stay the same with any of them.</string>
-    <string name="routines_yours">Your routines</string>
+    <string name="routines_active">Active routines</string>
     <string name="routines_two">Two of your routines</string>
     <string name="routines_both">Both your routines</string>
     <string name="routines_all">All your routines</string>
@@ -2824,10 +2824,9 @@
     <string name="routines_week_off">%1$s: a week off</string>
     <string name="routines_also">also in %1$s</string>
     <string name="routines_also_own">your own routine</string>
-    <string name="routines_in_use">In use</string>
     <string name="routines_off">Turned off</string>
-    <string name="routines_for_all">For all your routines</string>
-    <string name="routines_enabled">Show my routines</string>
+    <string name="routines_for_all">For all active routines</string>
+    <string name="routines_enabled">Show active routines</string>
     <string name="routines_together">You can use up to %1$d routines at once. What you do for one counts for the others too.</string>
     <string name="routines_most">You’re using %1$d routines, the most there can be. Pause one in My routines to use this one.</string>
     <string name="routines_most_mine">You’re using %1$d routines, the most there can be. Pause one to use another.</string>

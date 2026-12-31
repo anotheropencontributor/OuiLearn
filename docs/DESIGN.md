@@ -622,6 +622,8 @@ There is one streak and one daily goal, as there is one learner. A day counts on
 
 The two buttons name what happens to the routine someone has, *beside* or *instead of*, because **Use this routine** alone would leave them guessing. Beside is the plain choice, since nothing is lost by it. The page says how many steps the fullest day would then have, before the choice and as a number, not as a warning. Someone who has only flashcards has nothing to put it beside, so the page asks nothing.
 
+Together they are called **Active routines** on every page. **Your routine** is the name of a routine that was never given one, so **Your routines** over it looked like the same thing twice. With one in use, its own name is the heading. **My routines** is the page for all of them, the saved ones too.
+
 When a class is over while another goes on, Today offers to put it away. With one routine in use there is nothing to go on with, so its card says only that the last week is over.
 
 ### A plan for the first two weeks

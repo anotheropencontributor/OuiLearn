@@ -104,7 +104,7 @@ class SeveralRoutinesTest {
         runBlocking { repeat(12) { app.container.activityProgress.recordGenderRight() } }
         for (width in listOf(412, 1440)) runDesktopComposeUiTest(width = width, height = 1000) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
-            waitFor("Your routines")
+            waitFor("Active routines")
             waitFor { texts().any { "12 of 15" in it } }
             waitFor { texts().any { "Both your routines" in it || "Your routine and Club" in it } }
             assertTrue(texts().any { it == "0 of 3 done" }, "${texts()}")
@@ -120,7 +120,7 @@ class SeveralRoutinesTest {
             waitFor("4 of your routines")
             for (step in listOf("Le or la?", "Conjugation", "Linking words", "Common mistakes")) waitFor(step)
             waitFor("2 more steps")
-            click("Your routines")
+            click("Active routines")
             waitFor { texts().any { "also in Club, Evenings, and Exam" in it } }
         }
     }
@@ -132,7 +132,7 @@ class SeveralRoutinesTest {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             click("Settings")
             click("Routine")
-            waitFor("For all your routines")
+            waitFor("For all active routines")
             waitFor { texts().any { "also in Club" in it } }
             assertTrue(!shows("Small words"))
             click("Club")
@@ -156,10 +156,12 @@ class SeveralRoutinesTest {
             click("Settings")
             click("Routine")
             click("Change")
-            waitFor("In use")
+            waitFor("Active routines")
             click("More for Club")
             click("Put first")
             waitFor { names() == listOf("Club", null) }
+            // The page follows a moment after the save, and until then the menu is that of the second place.
+            waitFor { texts().indexOf("Club") < texts().indexOf("Your routine") }
             click("More for Club")
             click("Rename")
             onAllNodes(hasSetTextAction()).onFirst().performTextReplacement("Library")

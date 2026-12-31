@@ -543,9 +543,18 @@ class WhilePagesLoadTest : RoundTests() {
     fun thePictureOfTheProgressComesInWithItsPage() {
         runBlocking {
             val settings = container.settings.current()
-            container.study.buildQueue(settings).take(3).forEach { container.study.grade(it, Rating.Good, settings, 1_000) }
+            container.study.buildQueue(settings).take(3).forEach { container.study.grade(it, Rating.Easy, settings, 1_000) }
         }
         comesInWhole(ShareProgressRoute, "The same in words")
+    }
+
+    @Test
+    fun thePageWithoutAPictureComesInWhole() {
+        runBlocking {
+            val settings = container.settings.current()
+            container.study.grade(container.study.buildQueue(settings).first(), Rating.Good, settings, 1_000)
+        }
+        comesInWhole(ShareProgressRoute, "Nothing to share yet")
     }
 
     @Test

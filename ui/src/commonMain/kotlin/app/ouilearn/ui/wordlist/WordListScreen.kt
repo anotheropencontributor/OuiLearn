@@ -105,6 +105,7 @@ import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.largeText
+import app.ouilearn.ui.components.onOneLine
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.posLabel
 import app.ouilearn.ui.components.pressShapes
@@ -268,7 +269,7 @@ private fun Fields(vm: WordListViewModel, lines: Int, onMessage: (Launch.Receive
         maxLines = lines + 4,
         modifier = Modifier.fillMaxWidth().focusRequester(field).tabLeavesField(),
     )
-    OutlinedTextField(vm.name, { vm.name = it.take(NoteLimits.TITLE) }, Modifier.fillMaxWidth(), label = { Text(stringResource(Res.string.list_name)) }, singleLine = true)
+    OutlinedTextField(vm.name, { vm.name = it.onOneLine().take(NoteLimits.TITLE) }, Modifier.fillMaxWidth(), label = { Text(stringResource(Res.string.list_name)) }, singleLine = true)
     val open = LocalOpenNotes.current
     val files = rememberOpenDocument { file -> file?.let { vm.open(it) { undo -> open?.say(Res.string.list_replaced) { undo() } } } }
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
@@ -468,7 +469,7 @@ private fun LookAt(vm: WordListViewModel, check: ListCheck, item: ListItem) {
             }
         }
         if (item.english.isEmpty() && (mine || match == ListMatch.None)) {
-            OutlinedTextField(answer.english, { vm.answer(item, answer.copy(english = it.take(WordList.SIDE))) }, Modifier.fillMaxWidth(), label = { Text(stringResource(Res.string.edit_english)) }, singleLine = true)
+            OutlinedTextField(answer.english, { vm.answer(item, answer.copy(english = it.onOneLine().take(WordList.SIDE))) }, Modifier.fillMaxWidth(), label = { Text(stringResource(Res.string.edit_english)) }, singleLine = true)
         }
         if (card != null && card.id.isEmpty()) GenderChips(vm, item, card.en.joinToString("; "))
     }

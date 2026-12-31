@@ -38,6 +38,17 @@ internal fun TextFieldValue.within(before: String): TextFieldValue {
     return TextFieldValue(text.removeRange(cut), TextRange(moved(selection.start), moved(selection.end)))
 }
 
+/**
+ * This text on one line. Lines pasted in a field that shows only one would stay in it unseen, below the first.
+ * Each letter keeps its place, and so does the cursor.
+ */
+internal fun TextFieldValue.onOneLine(): TextFieldValue =
+    if (text.none { it in BREAKS }) this else TextFieldValue(text.onOneLine(), selection)
+
+internal fun String.onOneLine(): String = map { if (it in BREAKS) ' ' else it }.joinToString("")
+
+private const val BREAKS = "\n\r\t"
+
 private fun String.tooMuch(before: String): IntRange? {
     val over = length - maxOf(MOST_IN_A_FIELD, before.length)
     if (over <= 0) return null

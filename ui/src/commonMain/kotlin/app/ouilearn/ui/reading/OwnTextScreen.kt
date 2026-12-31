@@ -115,6 +115,7 @@ import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.errorsAsText
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.onOneLine
 import app.ouilearn.ui.components.pageFoot
 import app.ouilearn.ui.components.pageFootRoom
 import app.ouilearn.ui.components.pressShapes
@@ -590,7 +591,7 @@ private fun Fields(vm: OwnTextViewModel, lines: Int) {
     val found = vm.titleFound
     OutlinedTextField(
         value = vm.title,
-        onValueChange = { vm.title = it.take(OwnText.TITLE) },
+        onValueChange = { vm.title = it.onOneLine().take(OwnText.TITLE) },
         label = { Text(stringResource(Res.string.own_title)) },
         // The title it gets if the learner writes none.
         placeholder = if (found.isEmpty()) null else ({ Text(fr(found), maxLines = 1) }),
@@ -600,8 +601,8 @@ private fun Fields(vm: OwnTextViewModel, lines: Int) {
     )
     // A new text stays short to fill in. These can be added to it later.
     if (vm.before != null) {
-        OutlinedTextField(vm.titleEn, { vm.titleEn = it.take(OwnText.TITLE) }, Modifier.fillMaxWidth(), label = { Text(stringResource(Res.string.own_title_en)) }, singleLine = true)
-        OutlinedTextField(vm.from, { vm.from = it.take(OwnText.FROM) }, Modifier.fillMaxWidth(), label = { Text(stringResource(Res.string.own_from)) }, singleLine = true)
+        OutlinedTextField(vm.titleEn, { vm.titleEn = it.onOneLine().take(OwnText.TITLE) }, Modifier.fillMaxWidth(), label = { Text(stringResource(Res.string.own_title_en)) }, singleLine = true)
+        OutlinedTextField(vm.from, { vm.from = it.onOneLine().take(OwnText.FROM) }, Modifier.fillMaxWidth(), label = { Text(stringResource(Res.string.own_from)) }, singleLine = true)
     }
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         Text(stringResource(Res.string.own_level), Modifier.semantics { heading() }, style = MaterialTheme.typography.labelLarge)

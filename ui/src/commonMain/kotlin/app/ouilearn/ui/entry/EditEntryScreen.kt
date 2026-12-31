@@ -112,6 +112,7 @@ import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.insertAccent
 import app.ouilearn.ui.components.keepsScrollArrowOff
+import app.ouilearn.ui.components.onOneLine
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.regionLabel
@@ -400,7 +401,7 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
             val needed: @Composable ColumnScope.() -> Unit = {
                 DraftBar(keeper) { fill(saved) }
                 FrenchField(termField, Res.string.edit_french, frenchHint, Modifier.focusRequester(frenchFocus).focusProperties { next = englishFocus }, onNext = { englishFocus.requestFocus() }) {
-                    termField = it.within(term)
+                    termField = it.onOneLine().within(term)
                     typeTerm(termField.text)
                 }
                 OutlinedTextField(

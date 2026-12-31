@@ -134,6 +134,7 @@ import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.keepsTyped
 import app.ouilearn.ui.components.largeText
+import app.ouilearn.ui.components.onOneLine
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberFoldColumns
@@ -560,7 +561,7 @@ internal fun RenameDialog(
         text = {
             OutlinedTextField(
                 value = typed,
-                onValueChange = { if (it.text.length <= Routine.MAX_NAME) typed = it },
+                onValueChange = { if (it.text.length <= Routine.MAX_NAME) typed = it.onOneLine() },
                 label = { Text(label) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),

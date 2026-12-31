@@ -78,6 +78,8 @@ class SettingsExportTest {
     /** The file before whose restore no copy can be saved. */
     private var noCopy: String? = null
 
+    private var resets = 0
+
     /** How the voice does when it is tried. */
     private var voice = SpeechEnd.NoVoice
 
@@ -128,7 +130,7 @@ class SettingsExportTest {
                 if (file != "any") backups.readNotes(file, password)
                 3
             },
-            resetAll = {},
+            resetAll = { resets++ },
             handOver = { handOver() },
         ))
     }
@@ -157,6 +159,27 @@ class SettingsExportTest {
         assertTrue(GZIPInputStream(picked.inputStream()).use { it.readBytes() }.decodeToString().contains("ouilearn-backup"))
         assertEquals(SettingsMessage.BackupExported, vm.message.value)
         assertFalse(vm.busy.value)
+    }
+
+    /** The automatic backup's folder can be in a slow cloud, and the learner has confirmed by then. */
+    @Test
+    fun aRestoreOrAResetConfirmedDuringABackupIsDoneOnceItEnds() = runBlocking(Dispatchers.Main) {
+        vm.backupNow()
+        vm.import("any", "bonjour".toCharArray())
+        // Pressed twice.
+        vm.import("any", "bonjour".toCharArray())
+        assertEquals(0, vm.notesKept.value)
+        folderBackup.complete(AutoBackupResult.Saved)
+        withTimeout(30_000) { vm.message.first { it == SettingsMessage.BackupImported } }
+        withTimeout(30_000) { vm.busy.first { !it } }
+
+        vm.export(File(folder, "slow.ouilearn").path)
+        assertTrue(vm.busy.value)
+        vm.resetEverything()
+        vm.resetEverything()
+        withTimeout(30_000) { vm.resetDone.first { it } }
+        delay(100)
+        assertEquals(1, resets)
     }
 
     @Test

@@ -45,6 +45,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - French words in the explanations of **Small words** now stand in quotation marks too.
 - An answer pasted into a lesson with a line break in it no longer closes the app when you come back to the lesson later.
 - **Undo** in **Easier words** now takes effect also if you leave the page at once.
+- If you confirm a restore or a reset while a backup is still being written, it now follows once the backup is done. It used to be dropped without a word.
 - When more than three steps of your routines are left, the reminder names the first three and says how many more there are.
 - French words in the notes on cards now stand in quotation marks, so you can tap them. Some words of France and Québec that mean the same are linked in both directions.
 - Fixed some inaccuracies in the cards, lessons, trainers, and reading texts, and some uneven wording in the app.

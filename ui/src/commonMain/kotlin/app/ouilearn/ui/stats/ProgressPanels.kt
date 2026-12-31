@@ -215,7 +215,7 @@ internal fun KnownPanel(
                 underWay.forEach { level(it) { growth.value } }
                 if (underWay.any { it.learning + it.unsure > 0 }) BarKey()
             }
-            if (next != null) StepUpLine(startLevel, next, lines.any { it.level == startLevel.name && it.known == it.total }, onMoveUp, onStay)
+            if (next != null) StepUpLine(startLevel, next, finished.filter { Level.valueOf(it.level) in startLevel..<next }, onMoveUp, onStay)
             if (done.isNotEmpty()) {
                 TextLink(pluralStringResource(Res.plurals.progress_levels_done, done.size, inWords(done.map { it.level })), showDone) { showDone = !showDone }
                 Unfold(showDone) {
@@ -236,16 +236,17 @@ internal fun KnownPanel(
     }
 }
 
-/** Says that the words of [level] are finished, [whole] or nearly, with the way up to [next] beside it. */
+/** Says that the words of the levels in [finished], from the learner's own [level] on, are finished or nearly, with the way up to [next] beside it. */
 @Composable
-private fun StepUpLine(level: Level, next: Level, whole: Boolean, onMoveUp: (Level) -> Unit, onStay: (Level) -> Unit) {
+private fun StepUpLine(level: Level, next: Level, finished: List<LevelProgress>, onMoveUp: (Level) -> Unit, onStay: (Level) -> Unit) {
     var asking by rememberSaveable { mutableStateOf(false) }
     EndOrUnder(
         end = { TextButton(onClick = { asking = true }, shapes = pressShapes()) { Text(stringResource(Res.string.offer_level_move, next.name)) } },
         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-        reach = 12.dp,
+        reach = Spacing.l,
     ) {
-        Text(pluralStringResource(if (whole) Res.plurals.level_finished_title else Res.plurals.level_finished_most, 1, level.name), style = MaterialTheme.typography.bodyMedium)
+        val title = if (finished.all { it.known == it.total }) Res.plurals.level_finished_title else Res.plurals.level_finished_most
+        Text(pluralStringResource(title, finished.size, inWords(finished.map { it.level })), style = MaterialTheme.typography.bodyMedium)
     }
     if (asking) MoveUpDialog(level, next, onMoveUp = { onMoveUp(next) }, onStay = { onStay(next) }, onClose = { asking = false })
 }

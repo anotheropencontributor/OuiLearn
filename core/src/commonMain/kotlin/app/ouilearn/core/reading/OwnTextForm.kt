@@ -355,7 +355,8 @@ object OwnTextForm {
         private fun word(line: String): Pair<String, String>? {
             val at = line.indexOf('|')
             if (at < 0 || at > LONGEST_WORD) return null
-            val word = line.take(at).trim().lowercase().replace(SPACES, " ")
+            // Chat apps and web pages put no-break spaces here, which `\s` leaves out on some systems.
+            val word = line.take(at).map { if (it.isWhitespace()) ' ' else it }.joinToString("").trim().lowercase().replace(SPACES, " ")
             if (word.any { !it.isLetter() && it != ' ' } || word.count { it == ' ' } > 2) return null
             return word to line.substring(at + 1).trim()
         }
@@ -364,7 +365,7 @@ object OwnTextForm {
     private val NAMES = listOf(TITLE, TITLE_EN, LEVEL, FROM).associateBy { it.lowercase() }
     private val HEADERS = NAMES.keys
     private val WORDS = HEADERS + FRENCH + ENGLISH
-    private val SPACES = Regex("\\s+")
+    private val SPACES = Regex(" +")
     private val LATER = Regex("""^\+\s?\p{L}[^|]*\|""")
     private val ENGLISH_LINE = Regex("""$ENGLISH\s*\|(.*)""", RegexOption.IGNORE_CASE)
 

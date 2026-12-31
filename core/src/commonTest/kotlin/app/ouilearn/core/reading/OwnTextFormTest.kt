@@ -106,6 +106,24 @@ class OwnTextFormTest {
 
     /** Whatever the learner has in a text comes back from a message and from a note as it was. */
     @Test
+    fun noBreakSpacesInTheFormAreSpaces() {
+        val message = "OuiLearn-text:1:\ntitle | Chez nous\ntitle in English | At home\nlevel | A2\nfr | Il neige.\nen | It’s snowing.\n:end"
+        for (space in "\u00A0\u202F\u2009") {
+            val read = text(message.replace(' ', space))
+            assertEquals(listOf("At${space}home", "Il${space}neige."), listOf(read.titleEn, read.paragraphs.single().fr))
+            assertEquals(Level.A2, read.level)
+        }
+    }
+
+    @Test
+    fun marksAnEmailProgramChangedMakeNoOtherText() {
+        val sent = text("OuiLearn-text:1:\ntitle | Chez nous\nfr | « Il neige ! », dit-elle. J’attends.\nen | “It’s snowing!” she says. I’m waiting.\n:end")
+        val plain = text("OuiLearn-text:1:\ntitle | Chez nous\nfr | «\u00A0Il neige\u202F!\u00A0», dit-elle. J'attends.\nen | \"It's snowing!\" she says. I'm waiting.\n:end")
+        assertTrue(sent.samePartsAs(plain))
+        assertFalse(sent.samePartsAs(text("OuiLearn-text:1:\ntitle | Chez nous\nfr | « Il neige ! », dit-elle. J’attend.\nen | “It’s snowing!” she says. I’m waiting.\n:end")))
+    }
+
+    @Test
     fun anyTextComesBackTheSame() {
         val random = Random(20261222)
         val bits = listOf("Le chat", "dort.", "|", "en |", "fr | non", "level | B3", "title | x", ":end", "« Oui ! »", "Lundi | 8 h", "👩‍🏫", "l’été", "> cité", "OuiLearn", "-", "…")

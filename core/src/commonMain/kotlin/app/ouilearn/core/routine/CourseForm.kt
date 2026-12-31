@@ -606,12 +606,12 @@ object CourseForm {
     private val WEEK_ALONE = Regex("^(?:weeks?|semaines?)(?!\\p{L}).*\\d", RegexOption.IGNORE_CASE)
     private val OTHER_WEEK = Regex("^(?:weeks?|semaines?)(?!\\p{L})", RegexOption.IGNORE_CASE)
     private val NUMBER = Regex("(\\d{1,6})(?:\\s.*)?")
-    private val DATE_LIKE = Regex("\\d[-/.\\u2010-\\u2015]\\d{1,2}[-/.\\u2010-\\u2015]\\d")
-    private val SHORT_DATE = Regex("\\d[-/.\\u2010-\\u2015]\\d")
+    private val DATE_LIKE = Regex("\\d[-/.\\u2010-\\u2015\\u2212]\\d{1,2}[-/.\\u2010-\\u2015\\u2212]\\d")
+    private val SHORT_DATE = Regex("\\d[-/.\\u2010-\\u2015\\u2212]\\d")
 
     /** « January 25 », « 25 janvier 2027 », and the like. */
     private val WRITTEN_DATE = Regex("(?:le |from )?(?:\\d{1,2}(?:st|nd|rd|th|er)? $MONTH|$MONTH \\d{1,2}(?:st|nd|rd|th)?)(?:,? \\d{4})?")
-    private val DATE = Regex("(\\d{4})[-\\u2010-\\u2015](\\d{1,2})[-\\u2010-\\u2015](\\d{1,2})")
+    private val DATE = Regex("(\\d{4})[-\\u2010-\\u2015\\u2212](\\d{1,2})[-\\u2010-\\u2015\\u2212](\\d{1,2})")
     private val YEARS = 2000..2199
     private const val DAYS_TO_1970 = 719_468L
     internal const val MOST_WEEK = 99

@@ -549,7 +549,7 @@ IDEAS = [
                   ("dériver de", "to come from, derive from"), ("contraint", "forced (contraindre)"), ("sitôt que", "as soon as"),
                   ("secouer le joug", "to throw off the yoke"), ("recouvrer", "to recover, regain"), ("ravir", "to snatch, take away"),
                   ("être fondé à", "to be justified in"), ("convention", "agreement, convention"), ("avancer", "here: to put forward, claim")],
-        note="Rousseau was a citizen of Geneva, and the book was burned there the year it came out, days after Paris had burned his Émile; he had to flee to Neuchâtel, then ruled by the king of Prussia, and later to England. Its first sentence became one of the best-known lines of the Revolution. Readers still disagree on whether his « volonté générale » protects freedom or threatens it.",
+        note="Rousseau was a citizen of Geneva, and the book was burned there the year it came out, days after Paris had burned his Émile; he had to flee to Neuchâtel, then ruled by the king of Prussia, and later to England. The first sentence here became one of the best-known lines of the Revolution. Readers still disagree on whether his « volonté générale » protects freedom or threatens it.",
         edition="Du contrat social, éd. Georges Beaulavon, Société nouvelle de librairie et d'édition, 1903",
         lessons=["c1-connectors", "b1-if"],
         topics=["politics"],

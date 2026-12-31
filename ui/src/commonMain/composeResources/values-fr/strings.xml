@@ -2620,7 +2620,7 @@
     <!-- Routine (Progrès) -->
     <string name="routine_title">Votre routine</string>
     <string name="routine_edit">Modifier la routine</string>
-    <string name="routine_rest_day">Jour de repos. Jours de routine\u00a0: %1$s</string>
+    <string name="routine_rest_day">Jour de repos. Jours de routine\u00a0: %1$s.</string>
     <string name="routine_setup_title">Planifiez votre pratique</string>
     <string name="routine_setup_action">Créer une routine</string>
     <plurals name="routine_more_steps">
@@ -3263,7 +3263,7 @@
     <string name="about_credit_sqlite">SQLite</string>
     <string name="about_credit_dbus">dbus-java et SLF4J, pour les rappels sous Linux</string>
     <string name="about_credit_openjdk">Environnement d’exécution OpenJDK, fourni avec l’application de bureau</string>
-    <string name="about_credit_siwis">SIWIS French Speech Synthesis Database : enregistrements à l’origine de Siwis, la voix française fournie avec certaines versions d’OuiLearn</string>
+    <string name="about_credit_siwis">SIWIS French Speech Synthesis Database : enregistrements à l’origine de Siwis, la voix française fournie avec certaines versions de OuiLearn</string>
     <string name="about_credit_hifi_tts">Hi-Fi Multi-Speaker English TTS Dataset : enregistrements qui ont servi au premier entraînement de cette voix</string>
     <string name="about_credit_piper">Piper, qui lit avec cette voix</string>
     <string name="about_credit_onnx">ONNX Runtime, sur lequel Piper fonctionne</string>

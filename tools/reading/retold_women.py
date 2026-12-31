@@ -206,7 +206,7 @@ WOMEN_RETOLD = [
             ("Le roi l'a épousée, mais il était jaloux d'Avenant, et il l'a mis en prison. Un soir, il a voulu utiliser l'eau de beauté pour être plus beau. Mais il a pris la mauvaise bouteille : c'était du poison, et il est mort. Alors la princesse a libéré Avenant et l'a épousé.",
              "The king married her, but he was jealous of Avenant, and he put him in prison. One evening he wanted to use the water of beauty to look more handsome. But he took the wrong bottle: it was poison, and he died. Then the princess freed Avenant and married him."),
         ],
-        note="Retold in simple A2 French after the tale by Madame d'Aulnoy, published in her Contes des fées in 1697. She was so popular that her title gave its name to the whole genre: the English 'fairy tale' comes from the French « conte de fées ». The whole original is a long read at C1.",
+        note="Retold in simple A2 French after the tale by Madame d'Aulnoy, published in her Contes des fées in 1697. She was so popular that her title gave its name to the whole genre: the English \"fairy tale\" comes from the French « conte de fées ». The whole original is a long read at C1.",
         glossary=[("d'or", "golden"), ("épouser", "to marry"), ("carpe", "carp"), ("corbeau", "crow, raven"),
                   ("aigle", "eagle"), ("hibou", "owl"), ("filet", "net"), ("bague", "ring"), ("géant", "giant"),
                   ("grotte", "cave"), ("gardée", "guarded (garder)"), ("jaloux", "jealous")],

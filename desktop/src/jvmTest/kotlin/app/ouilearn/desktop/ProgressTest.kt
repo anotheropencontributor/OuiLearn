@@ -72,7 +72,7 @@ class ProgressTest {
         d.lessonProgress.record(d.content.lessons().lessons.first().id, LessonScore(10, 10))
     }
 
-    /** The daily goal met on each of the [days] before today. */
+    /** The daily goal reached on each of the [days] before today. */
     private fun meetTheGoal(app: DesktopApp, days: Int) = runBlocking {
         val d = app.container
         val today = StudyDay(d.settings.current().dayStartHour).dayNumber(nowMillis())
@@ -134,7 +134,7 @@ class ProgressTest {
             assertTrue(top("Your routine") < top("Calendar and reviews"))
             assertTrue(!shows("This week"))
             // The goal's streak stands on the card, so the row under it doesn't say it again.
-            assertTrue(!shows("goal met", substring = true))
+            assertTrue(!shows("goal reached", substring = true))
             click("Calendar and reviews")
             // The same number there, for the streak and the best one.
             waitUntil(timeoutMillis = 30_000) { onAllNodes(hasText("3")).fetchSemanticsNodes().size >= 2 }
@@ -146,7 +146,7 @@ class ProgressTest {
             waitUntil(timeoutMillis = 30_000) { !shows("Add a step") }
             assertEquals(listOf(RoutineKind.Reviews, RoutineKind.Lessons), runBlocking { app.container.settings.current() }.routine.items.map { it.kind })
             // Now the two streaks differ, and each has its own place.
-            waitFor("goal met 3 days in a row", substring = true)
+            waitFor("goal reached 3 days in a row", substring = true)
             assertTrue(!shows("3 days in a row"))
             click("Edit routine")
             waitFor("Show my routine")

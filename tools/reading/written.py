@@ -194,7 +194,7 @@ WRITTEN = [
             ("Objet : chauffage en panne", "Subject: heating not working"),
             ("Bonjour Monsieur Martin,", "Dear Mr Martin,"),
             ("Je vous écris parce que le chauffage ne marche plus dans mon appartement depuis jeudi. Il fait seulement quatorze degrés dans le salon, et j'ai un bébé de six mois.",
-             "I am writing because the heating in my flat has not been working since Thursday. It's only fourteen degrees in the living room, and I have a six-month-old baby."),
+             "I am writing because the heating in my flat has not been working since Thursday. It is only fourteen degrees in the living room, and I have a six-month-old baby."),
             ("J'ai déjà appelé votre bureau deux fois, mais personne ne m'a répondu. Pouvez-vous envoyer un plombier rapidement ? Je suis à la maison tous les matins.",
              "I have already called your office twice, but nobody has got back to me. Could you send a plumber quickly? I am at home every morning."),
             ("Merci d'avance pour votre aide.\nCordialement,\nNadia Benali, appartement 12", "Thank you in advance for your help.\nKind regards,\nNadia Benali, flat 12"),

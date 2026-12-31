@@ -414,7 +414,7 @@
     <string name="rate_spoken">%1$s, comes back in %2$s</string>
     <string name="rate_suggested">Suggested</string>
 
-    <string name="verdict_correct">Correct</string>
+    <string name="verdict_correct">Right</string>
     <string name="verdict_accents">Right word, check the accents: %1$s</string>
     <string name="verdict_gender">Right word, wrong gender</string>
     <string name="verdict_article">Right word. Learn it with its article: %1$s</string>
@@ -451,16 +451,16 @@
         <item quantity="other">%1$d reviews</item>
     </plurals>
     <plurals name="rewards_count_lessons">
-        <item quantity="one">%1$d lesson completed</item>
-        <item quantity="other">%1$d lessons completed</item>
+        <item quantity="one">%1$d lesson done</item>
+        <item quantity="other">%1$d lessons done</item>
     </plurals>
     <plurals name="rewards_count_readings">
         <item quantity="one">%1$d text read</item>
         <item quantity="other">%1$d texts read</item>
     </plurals>
     <plurals name="rewards_count_gender">
-        <item quantity="one">%1$d correct answer</item>
-        <item quantity="other">%1$d correct answers</item>
+        <item quantity="one">%1$d right answer</item>
+        <item quantity="other">%1$d right answers</item>
     </plurals>
     <plurals name="rewards_count_rounds">
         <item quantity="one">%1$d round completed</item>
@@ -838,15 +838,15 @@
         <item quantity="one">%1$s day · best %2$s</item>
         <item quantity="other">%1$s days · best %2$s</item>
     </plurals>
-    <string name="progress_streak_none">Meet your goal to start a streak</string>
+    <string name="progress_streak_none">Reach your goal to start a streak</string>
     <string name="progress_history">Calendar and reviews</string>
     <plurals name="progress_days_this_month">
         <item quantity="one">%1$d day studied this month</item>
         <item quantity="other">%1$d days studied this month</item>
     </plurals>
     <plurals name="progress_goal_streak">
-        <item quantity="one">goal met %1$d day in a row</item>
-        <item quantity="other">goal met %1$d days in a row</item>
+        <item quantity="one">goal reached %1$d day in a row</item>
+        <item quantity="other">goal reached %1$d days in a row</item>
     </plurals>
     <string name="progress_lessons_reading">Lessons and reading</string>
     <plurals name="progress_lessons_done">
@@ -1077,8 +1077,8 @@
     <string name="theme_dark">Dark</string>
     <string name="settings_reminders">Reminders</string>
     <string name="settings_reminder_enabled">Daily reminder</string>
-    <string name="settings_reminder_help">A notification, sent only if you haven’t met your goal and cards are waiting</string>
-    <string name="settings_reminder_routine">A notification, sent only while something is left of your routine, or your goal isn’t met and cards are waiting</string>
+    <string name="settings_reminder_help">A notification, sent only if you haven’t reached your goal and cards are waiting</string>
+    <string name="settings_reminder_routine">A notification, sent only while something is left of your routine, or you haven’t reached your goal and cards are waiting</string>
     <string name="settings_reminder_time">Reminder time</string>
     <string name="settings_update_reminder">Monthly update reminder</string>
     <string name="settings_update_reminder_help">Once a month, Today says how long ago OuiLearn was last updated, with a link to the latest version.</string>
@@ -1249,8 +1249,8 @@
     <string name="setup_pace">How much a day?</string>
     <string name="setup_pace_line">Each word has two cards: first in French, then in English from the next day.</string>
     <string name="setup_remind">Remind me each day</string>
-    <string name="setup_remind_at">At %1$s, only if your goal isn’t met and cards are waiting</string>
-    <string name="setup_remind_open">At %1$s while OuiLearn is open, only if your goal isn’t met and cards are waiting</string>
+    <string name="setup_remind_at">At %1$s, only if you haven’t reached your goal and cards are waiting</string>
+    <string name="setup_remind_open">At %1$s while OuiLearn is open, only if you haven’t reached your goal and cards are waiting</string>
     <string name="setup_go">Go to Today</string>
     <string name="moved_title">A few things have moved</string>
     <string name="moved_body">Your cards, streak, and settings are as you left them.</string>
@@ -2019,7 +2019,7 @@
     <string name="stats_prev_month">Previous month</string>
     <string name="stats_next_month">Next month</string>
     <string name="stats_calendar_studied">Studied</string>
-    <string name="stats_calendar_goal_met">Goal met</string>
+    <string name="stats_calendar_goal_met">Goal reached</string>
     <!-- 0.3.0: lessons and the easier-word list -->
     <string name="sayit_tab_lessons">Lessons</string>
     <string name="sayit_tab_situations">Situations</string>
@@ -3139,8 +3139,8 @@
     <string name="listen_tap_word_click">Click a word for its meaning</string>
     <string name="settings_folder_general_click">Language, your French, and reminders</string>
     <string name="settings_sounds_help_click">Soft sounds for right answers, finished lessons, and your daily goal</string>
-    <string name="settings_reminder_help_open">A notification, only while OuiLearn is open, and only if you haven’t met your goal and cards are waiting</string>
-    <string name="settings_reminder_routine_open">A notification, only while OuiLearn is open, and only while something is left of your routine, or your goal isn’t met and cards are waiting</string>
+    <string name="settings_reminder_help_open">A notification, only while OuiLearn is open, and only if you haven’t reached your goal and cards are waiting</string>
+    <string name="settings_reminder_routine_open">A notification, only while OuiLearn is open, and only while something is left of your routine, or you haven’t reached your goal and cards are waiting</string>
     <string name="shortcuts_title">Keyboard shortcuts</string>
     <string name="shortcuts_anywhere">Anywhere</string>
     <string name="shortcuts_study">While studying cards</string>
@@ -3189,8 +3189,8 @@
     <string name="licence_gpl2_ce" translatable="false">GPL 2.0 with Classpath Exception</string>
 
     <!-- The iPhone and iPad app: reminders handed over ahead of time, and what iOS itself shows. -->
-    <string name="settings_reminder_help_ahead">A notification, sent only if you haven’t met your goal and cards are waiting. Reminders stop after two weeks without opening OuiLearn.</string>
-    <string name="settings_reminder_routine_ahead">A notification, sent only while something is left of your routine, or your goal isn’t met and cards are waiting. Reminders stop after two weeks without opening OuiLearn.</string>
+    <string name="settings_reminder_help_ahead">A notification, sent only if you haven’t reached your goal and cards are waiting. Reminders stop after two weeks without opening OuiLearn.</string>
+    <string name="settings_reminder_routine_ahead">A notification, sent only while something is left of your routine, or you haven’t reached your goal and cards are waiting. Reminders stop after two weeks without opening OuiLearn.</string>
     <string name="backup_file_kind">OuiLearn backup</string>
     <string name="photos_reason">OuiLearn adds the picture you save to your photos. It can’t see the ones you have.</string>
     <string name="siri_study">Study with %1$s</string>
@@ -3294,7 +3294,7 @@
     <string name="damaged_backups_last">Your automatic backups are in %1$s. The last one is from %2$s.</string>
     <string name="damaged_continue">Continue with this progress</string>
     <string name="damaged_saving">Saving what can be read…</string>
-    <string name="damaged_no_room">The new file needs about %1$d MB of free space. Nothing was changed.</string>
+    <string name="damaged_no_room">The new file needs about %1$d MB of free space. Nothing was changed.</string>
     <string name="damaged_read_less">Less could be read this time. Check the list, then try again.</string>
     <string name="damaged_not_written">The new file couldn’t be written. Restart your device, then try again.</string>
     <string name="start_folder_title">OuiLearn can’t use its folder</string>

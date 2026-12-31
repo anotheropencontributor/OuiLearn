@@ -424,7 +424,7 @@ MORE_RETOLD = [
         ],
         note="Retold in simple B1 French after an early episode of Les Misérables (1862), which Hugo completed in exile: an opponent of Napoleon III, he lived on Guernsey for fifteen years. The novel was an immediate success across Europe, though not with every writer. Flaubert found neither truth nor greatness in it, and Baudelaire praised it in print but mocked it in private. The galleys were forced labour; the yellow passport marked a former convict for life.",
         glossary=[("bagne", "prison galleys, penal colony"), ("s'enfuir", "to escape"), ("auberge", "inn"), ("chassaient", "turned away (chasser)"),
-                  ("forçat", "convict"), ("évêque", "bishop"), ("couverts", "cutlery"), ("argent", "here: silver"), ("gendarmes", "police who belong to the army"),
+                  ("forçat", "convict"), ("évêque", "bishop"), ("couverts", "cutlery"), ("argent", "here: silver"), ("gendarmes", "police officers with military status"),
                   ("ramené", "brought back (ramener)"), ("chandeliers", "candlesticks"), ("emportés", "taken away (emporter)")],
         lessons=["b1-story", "b1-plus-que-parfait"],
         questions=[

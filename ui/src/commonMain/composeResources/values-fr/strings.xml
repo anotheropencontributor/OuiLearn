@@ -1651,11 +1651,12 @@
     <string name="gender_title">Le ou la ?</string>
     <string name="gender_mode_title">Mode d’entraînement</string>
     <string name="gender_mode_infinite">Sans fin</string>
-    <string name="gender_mode_infinite_help">Des noms de votre niveau et les exceptions courantes, jusqu’à ce que vous arrêtiez</string>
+    <string name="gender_mode_infinite_help">Jusqu’à ce que vous arrêtiez</string>
     <string name="gender_mode_round">Une série de 20</string>
-    <string name="gender_mode_round_help">Des noms de votre niveau et les exceptions courantes</string>
+    <string name="gender_round_questions">20 questions</string>
+    <string name="gender_mode_round_help">Des noms de votre niveau</string>
     <string name="gender_mode_endings">Les terminaisons seules</string>
-    <string name="gender_mode_endings_help">Les terminaisons elles-mêmes : -tion, masculin ou féminin ?</string>
+    <string name="gender_mode_endings_help">-tion : masculin ou féminin ?</string>
     <string name="gender_change_nouns">Les noms</string>
     <string name="gender_ending_today">Une terminaison et ses exceptions</string>
     <string name="gender_ending_words">Voir ses mots</string>

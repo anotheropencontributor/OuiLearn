@@ -1628,11 +1628,12 @@
     <string name="gender_title">Le or la?</string>
     <string name="gender_mode_title">Practice mode</string>
     <string name="gender_mode_infinite">Keep going</string>
-    <string name="gender_mode_infinite_help">Nouns at your level and the common exceptions, until you stop</string>
+    <string name="gender_mode_infinite_help">Until you stop</string>
     <string name="gender_mode_round">A round of 20</string>
-    <string name="gender_mode_round_help">Nouns at your level and the common exceptions</string>
+    <string name="gender_round_questions">20 questions</string>
+    <string name="gender_mode_round_help">Nouns at your level</string>
     <string name="gender_mode_endings">Endings only</string>
-    <string name="gender_mode_endings_help">The endings themselves: is -tion masculine or feminine?</string>
+    <string name="gender_mode_endings_help">Is -tion masculine or feminine?</string>
     <string name="gender_change_nouns">Nouns</string>
     <string name="gender_ending_today">An ending and its exceptions</string>
     <string name="gender_ending_words">See its words</string>

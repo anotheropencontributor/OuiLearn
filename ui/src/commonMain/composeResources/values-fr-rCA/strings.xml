@@ -40,7 +40,7 @@
     <string name="feedback_bug_title_hint">Résumé court du bogue</string>
     <string name="reset_confirm_title">Tout effacer?</string>
     <string name="gender_title">Le ou la?</string>
-    <string name="gender_mode_endings_help">Les terminaisons elles-mêmes : -tion, masculin ou féminin?</string>
+    <string name="gender_mode_endings_help">-tion : masculin ou féminin?</string>
     <string name="gender_ending_prompt">Cette terminaison est-elle masculine ou féminine?</string>
     <string name="gender_double_question">Quel genre donne ce sens?</string>
     <string name="gender_question">Masculin ou féminin?</string>

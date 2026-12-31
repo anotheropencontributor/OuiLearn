@@ -28,10 +28,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.routine.Routine
@@ -43,7 +46,6 @@ import app.ouilearn.data.DataServices
 import app.ouilearn.data.ownRoutine
 import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.LocalWideLayout
-import app.ouilearn.ui.components.WrappingRow
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.pressShapes
@@ -78,26 +80,53 @@ fun AddToDay(tile: TodayTile, kind: RoutineKind, modifier: Modifier = Modifier) 
     if (!toToday && !toRoutine) return
     // What a button has over and under its words for a finger is taken off, so that a card ends as near them as it starts.
     val room = with(LocalDensity.current) { (48.dp - MaterialTheme.typography.labelLarge.lineHeight.toDp()).coerceAtLeast(0.dp) / 2 } + UNDER_LETTERS
-    WrappingRow(modifier.fillMaxWidth().padding(top = ADD_TOP).bleed(ADD_INSET, vertical = room), gap = 0.dp, between = 0.dp) {
+    SpreadRow(modifier.fillMaxWidth().padding(top = ADD_TOP).bleed(ADD_INSET, vertical = room), spread = !wide, over = room) {
         // Each button says the whole of it to a screen reader.
         Text(
             stringResource(Res.string.today_add_to),
             style = MaterialTheme.typography.bodyMedium,
-            modifier = Modifier.padding(start = ADD_INSET).padding(vertical = Spacing.s).clearAndSetSemantics {},
+            modifier = Modifier.padding(horizontal = ADD_INSET, vertical = Spacing.s).clearAndSetSemantics {},
         )
-        // Together, so that large text leaves the two beside each other under the words.
-        WrappingRow(gap = 0.dp, between = 0.dp) {
-            if (toToday) AddButton(stringResource(Res.string.nav_today), stringResource(Res.string.notes_add_tile)) {
-                data.scope.launch {
-                    val before = data.addTile(tile, wide)
-                    notes?.say(Res.string.today_added) { data.settings.update { it.copy(todayTiles = before) } }
-                }
+        if (toToday) AddButton(stringResource(Res.string.nav_today), stringResource(Res.string.notes_add_tile)) {
+            data.scope.launch {
+                val before = data.addTile(tile, wide)
+                notes?.say(Res.string.today_added) { data.settings.update { it.copy(todayTiles = before) } }
             }
-            if (toRoutine) AddButton(stringResource(Res.string.routine_screen_title), stringResource(Res.string.today_add_routine)) {
-                data.scope.launch {
-                    val before = data.routines.add(Routine(days = own.days, items = listOf(RoutineItem(kind, kind.suggested))))
-                    notes?.say(Res.string.today_added_routine) { data.routines.undo(before) }
+        }
+        if (toRoutine) AddButton(stringResource(Res.string.routine_screen_title), stringResource(Res.string.today_add_routine)) {
+            data.scope.launch {
+                val before = data.routines.add(Routine(days = own.days, items = listOf(RoutineItem(kind, kind.suggested))))
+                notes?.say(Res.string.today_added_routine) { data.routines.undo(before) }
+            }
+        }
+    }
+}
+
+/**
+ * The words and the buttons in one line with the same space between them, to both sides of the card with
+ * [spread]. Where large text leaves no room for that, the buttons share a line under the words, and what
+ * they have [over] their own words for a finger is taken off.
+ */
+@Composable
+private fun SpreadRow(modifier: Modifier, spread: Boolean, over: Dp, content: @Composable () -> Unit) {
+    Layout(content, modifier) { measurables, constraints ->
+        val width = constraints.maxWidth
+        val placeables = measurables.map { it.measure(Constraints(maxWidth = width)) }
+        val oneLine = placeables.sumOf { it.width } <= width
+        val lines = if (oneLine) listOf(placeables) else listOf(placeables.take(1), placeables.drop(1))
+        val heights = lines.map { line -> line.maxOf { it.height } }
+        val nearer = over.roundToPx()
+        layout(width, heights.sum() - nearer * (lines.size - 1)) {
+            var y = 0
+            lines.forEachIndexed { index, line ->
+                val free = (width - line.sumOf { it.width }).coerceAtLeast(0)
+                val gap = if (line.size < 2) 0 else if (spread) free / (line.size - 1) else minOf(free / (line.size - 1), Spacing.s.roundToPx())
+                var x = 0
+                line.forEach {
+                    it.placeRelative(x, y + (heights[index] - it.height) / 2)
+                    x += it.width + gap
                 }
+                y += heights[index] - nearer
             }
         }
     }

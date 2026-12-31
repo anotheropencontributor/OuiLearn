@@ -103,7 +103,6 @@ import app.ouilearn.ui.components.SetupTitle
 import app.ouilearn.ui.components.SheetTitle
 import app.ouilearn.ui.components.SwitchOption
 import app.ouilearn.ui.components.Tag
-import app.ouilearn.ui.components.headlineMargins
 import app.ouilearn.ui.components.TrainerCard
 import app.ouilearn.ui.components.TrainerChoice
 import app.ouilearn.ui.components.TrainerChoices
@@ -114,9 +113,11 @@ import app.ouilearn.ui.components.TrainerPage
 import app.ouilearn.ui.components.WindowSize
 import app.ouilearn.ui.components.WrappingRow
 import app.ouilearn.ui.components.appContainer
+import app.ouilearn.ui.components.detailLine
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.headlineMargins
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readWhole
@@ -159,6 +160,7 @@ import app.ouilearn.ui.res.gender_mode_infinite_help
 import app.ouilearn.ui.res.gender_mode_round
 import app.ouilearn.ui.res.gender_mode_round_help
 import app.ouilearn.ui.res.gender_mode_title
+import app.ouilearn.ui.res.gender_round_questions
 import app.ouilearn.ui.res.gender_sheet_exceptions
 import app.ouilearn.ui.res.gender_sheet_words
 import app.ouilearn.ui.res.gender_some_exceptions
@@ -336,7 +338,12 @@ fun GenderScreen(
                 padding,
                 card = {
                     TrainerCard(
-                        practiceName(practice), listOf(practiceHelp(practice)),
+                        when (practice) {
+                            GenderPractice.Round -> detailLine(s.startLevel.name, stringResource(Res.string.gender_round_questions))
+                            GenderPractice.Infinite -> detailLine(s.startLevel.name, practiceName(practice))
+                            GenderPractice.Endings -> practiceName(practice)
+                        },
+                        if (practice == GenderPractice.Endings) listOf(practiceHelp(practice)) else emptyList(),
                         onStart = startChosen,
                         onChange = { changing = true },
                         result = s.trainerResults[Trainer.Gender],

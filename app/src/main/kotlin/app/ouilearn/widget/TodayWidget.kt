@@ -247,15 +247,17 @@ object TodayWidget {
                 else -> R.string.widget_to_study_short
             },
         )
+        fun number(n: Int) = grouped(n, french = res.configuration.locales[0].language == "fr")
+        val count = number(left)
         views.setOnClickPendingIntent(android.R.id.background, open(context))
         views.show(R.id.widget_count, left > 0)
         views.show(R.id.widget_done_mark, left == 0)
         views.show(R.id.widget_count_label, fit != Fit.Tiny)
-        views.setTextViewText(R.id.widget_count, grouped(left, french = res.configuration.locales[0].language == "fr"))
+        views.setTextViewText(R.id.widget_count, count)
         views.setTextViewText(R.id.widget_count_label, label)
         if (fit == Fit.Tiny) {
             // No room for the label: screen readers get it.
-            views.setContentDescription(android.R.id.background, if (left > 0) "$left ${context.getString(R.string.widget_to_study)}" else label)
+            views.setContentDescription(android.R.id.background, if (left > 0) "$count ${context.getString(R.string.widget_to_study)}" else label)
         }
         if (fit.hasButton) {
             views.show(R.id.widget_study, left > 0)
@@ -276,7 +278,8 @@ object TodayWidget {
             )
             val more = when {
                 left == 0 -> if (tomorrow > 0) res.getQuantityString(R.plurals.today_tomorrow, tomorrow, tomorrow) else null
-                fit == Fit.Tall -> context.getString(R.string.widget_breakdown, today.offered.due, today.offered.fresh)
+                fit == Fit.Tall ->
+                    context.getString(R.string.widget_to_review, number(today.offered.due)) + "\n" + context.getString(R.string.widget_new, number(today.offered.fresh))
                 else -> null
             }
             views.show(R.id.widget_breakdown, more != null)

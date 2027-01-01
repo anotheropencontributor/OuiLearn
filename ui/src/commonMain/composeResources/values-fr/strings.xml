@@ -2043,7 +2043,8 @@
     <string name="widget_open">Ouvrir</string>
     <string name="widget_goal">Aujourd’hui : %1$d sur %2$d</string>
     <string name="widget_preview_goal">Aujourd’hui : 12 sur 30</string>
-    <string name="widget_breakdown">À revoir : %1$d · Nouvelles cartes : %2$d</string>
+    <string name="widget_to_review">À revoir : %1$s</string>
+    <string name="widget_new">Nouvelles cartes : %1$s</string>
 
     <!-- Progress: study calendar and hard words -->
     <string name="stats_calendar">Calendrier d’étude</string>
@@ -2618,8 +2619,8 @@
     <string name="conj_look_up_none">Aucun verbe trouvé</string>
     <!-- Routine (Progrès) -->
     <string name="routine_title">Votre routine</string>
-    <string name="routine_edit">Modifier la routine</string>
     <string name="routine_title_number">Votre routine %1$d</string>
+    <string name="routine_edit">Modifier la routine</string>
     <string name="routine_rest_day">Jour de repos. Jours de routine\u00a0: %1$s.</string>
     <string name="routine_setup_title">Planifiez votre pratique</string>
     <string name="routine_setup_action">Créer une routine</string>
@@ -2819,8 +2820,8 @@
     <string name="routine_named_done">Vous avez terminé les leçons et les textes de cette routine.</string>
     <string name="routine_named_done_week">Vous avez terminé les leçons et les textes de cette semaine.</string>
     <string name="routine_carry_on">Continuer avec le reste</string>
-    <string name="routine_share">Partager cette routine</string>
     <string name="routine_carried_on">Leçons et textes terminés retirés</string>
+    <string name="routine_share">Partager cette routine</string>
     <string name="routine_share_body">Envoyez-la à quelqu’un ou à votre autre appareil.</string>
     <string name="routine_share_none">Ajoutez une étape, et vous pourrez partager votre routine ici.</string>
     <string name="routine_share_copy">Copier le message</string>

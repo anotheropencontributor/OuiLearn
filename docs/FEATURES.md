@@ -1234,13 +1234,13 @@ It has seven layouts, each drawn for its size rather than one layout with parts 
 
 | Layout | What it shows |
 | --- | --- |
-| `widget_today_tiny` | The count alone, down to a single cell, or a check mark, with the label read out by screen readers |
+| `widget_today_tiny` | The count alone, down to a single cell, or a check mark, with the number and the label read out by screen readers |
 | `widget_today_small` | One row, short label |
 | `widget_today_square` | Narrow, short label, no button |
 | `widget_today_wide` | One row, short label, and Study at its end |
 | `widget_today_wide_goal` | The same with the goal's bar, where the row is high enough |
 | `widget_today` | The usual three by two on a phone with small cells, with Study beside the goal |
-| `widget_today_tall` | The streak at the top, with reviews and new cards counted apart |
+| `widget_today_tall` | The streak at the top, with reviews and new cards counted apart, a line each |
 
 Each has a smallest width and height, in two parts: one that stays as it is, and one that grows with the system font size by as much as the text really does (`TodayWidget.textScale`). Android 12 and newer get all of them as a size map and switch as the widget is resized. The launcher takes the nearest size that fits, so `TodayWidget.sizes` has two of the layouts at two widths. Older versions get one layout for the upright home screen and one for its side, from the sizes reported in `onAppWidgetOptionsChanged`.
 

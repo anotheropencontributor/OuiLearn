@@ -23,10 +23,11 @@ import app.ouilearn.ui.res.streak_days
 import app.ouilearn.ui.res.today_goal_met
 import app.ouilearn.ui.res.today_nothing_title
 import app.ouilearn.ui.res.today_tomorrow
-import app.ouilearn.ui.res.widget_breakdown
 import app.ouilearn.ui.res.widget_done
 import app.ouilearn.ui.res.widget_goal
+import app.ouilearn.ui.res.widget_new
 import app.ouilearn.ui.res.widget_setup
+import app.ouilearn.ui.res.widget_to_review
 import app.ouilearn.ui.res.widget_to_study
 import app.ouilearn.ui.res.widget_to_study_short
 import kotlin.time.Clock
@@ -125,7 +126,7 @@ class IosWidget(private val container: IosContainer) {
             "fraction" to day.fraction,
             "streak" to if (day.streak > 0) getPluralString(Res.plurals.streak_days, day.streak, day.streak) else "",
             "parts" to when {
-                left > 0 -> getString(Res.string.widget_breakdown, day.due, day.fresh)
+                left > 0 -> getString(Res.string.widget_to_review, day.due.toString()) + " · " + getString(Res.string.widget_new, day.fresh.toString())
                 next != null && next.left > 0 -> getPluralString(Res.plurals.today_tomorrow, next.left, next.left)
                 else -> ""
             },

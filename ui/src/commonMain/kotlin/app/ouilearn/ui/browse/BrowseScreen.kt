@@ -262,11 +262,13 @@ fun BrowseScreen(
                 // A phone on its side is wide too, but has no height for a list.
                 val meanings = LocalWideLayout.current && maxHeight >= LIST_HEIGHT
                 val large = twoColumns && meanings && maxWidth >= LARGE
+                // A tablet held upright has the room under the rest of the page.
+                val withTopics = large || LocalWideLayout.current && maxHeight >= WHOLE_LIST_HEIGHT
                 // Counted only for a window that shows them.
-                val topicsUi = if (large) topicsVm.state.collectAsStateWithLifecycle().value else null
+                val topicsUi = if (withTopics) topicsVm.state.collectAsStateWithLifecycle().value else null
                 // Read together, so nothing on the page moves once it shows.
                 val shown = ui
-                if (shown == null || large && topicsUi == null) return@BoxWithConstraints StillReading(PaddingValues())
+                if (shown == null || withTopics && topicsUi == null) return@BoxWithConstraints StillReading(PaddingValues())
                 val scroll = rememberTabVisitScrollState()
                 ScrollToTopOnReselect(scroll)
                 ScrollCueBox(
@@ -288,7 +290,7 @@ fun BrowseScreen(
                             val learned = WordGroup.entries.any { it.count(shown.counts) > 0 } || shown.slipping.isNotEmpty()
                             // A large window has the room for every topic, so nothing leads to them.
                             val places = places(topics = topicsUi == null)
-                            if (large && !learned) {
+                            if (withTopics && !learned) {
                                 if (shown.lookedUp) YourWords(shown, notes = false, onOpen)
                                 FindBy(places, onOpen)
                             } else if (twoColumns && learned && (!large || shown.slipping.isNotEmpty())) {
@@ -296,24 +298,23 @@ fun BrowseScreen(
                                 val columns = rememberFoldColumns(COLUMN_GAP)
                                 Row(columns.modifier, horizontalArrangement = Arrangement.spacedBy(if (three) COLUMN_GAP else columns.gap)) {
                                     Column(Modifier.weight(if (three) 1f else columns.first).readWhole(), verticalArrangement = Arrangement.spacedBy(Spacing.xl)) {
-                                        YourWords(shown, notes = !large, onOpen)
-                                        if (!large) Slipping(shown.slipping, meanings, onOpenEntry)
+                                        YourWords(shown, notes = !withTopics, onOpen)
+                                        if (!large) Slipping(if (withTopics) shown.slipping.take(SLIPPING_BESIDE) else shown.slipping, meanings, onOpenEntry)
                                     }
                                     if (three) Column(Modifier.weight(1f).readWhole()) { Slipping(shown.slipping.take(SLIPPING_BESIDE), meanings, onOpenEntry) }
                                     FindBy(places, onOpen, Modifier.weight(if (three) 1f else columns.second).readWhole())
                                 }
                             } else {
-                                YourWords(shown, notes = !large, onOpen)
-                                // In a window about as wide as high the whole list would leave no room for what is under it.
-                                val low = this@BoxWithConstraints.maxHeight < WHOLE_LIST_HEIGHT
-                                Slipping(if (meanings && low) shown.slipping.take(SLIPPING_BESIDE) else shown.slipping, meanings, onOpenEntry)
+                                YourWords(shown, notes = !withTopics, onOpen)
+                                // The whole list would leave little room for what is under it.
+                                Slipping(if (meanings) shown.slipping.take(SLIPPING_BESIDE) else shown.slipping, meanings, onOpenEntry)
                                 FindBy(places, onOpen)
                             }
                             if (topicsUi != null) {
                                 val inFront = topicsInFront ?: topicsUi.inFocus.toList().also { topicsInFront = it }
                                 Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
                                     GroupHeading(stringResource(Res.string.topics_title))
-                                    TopicGrid(topicsUi.topics.sortedBy { it.id !in inFront }, topicsUi, columns = (this@BoxWithConstraints.maxWidth / TOPIC_WIDTH).toInt().coerceIn(4, 9)) { onOpen(TopicRoute(it)) }
+                                    TopicGrid(topicsUi.topics.sortedBy { it.id !in inFront }, topicsUi, columns = (this@BoxWithConstraints.maxWidth / TOPIC_WIDTH).toInt().coerceIn(3, 9)) { onOpen(TopicRoute(it)) }
                                 }
                             }
                         }

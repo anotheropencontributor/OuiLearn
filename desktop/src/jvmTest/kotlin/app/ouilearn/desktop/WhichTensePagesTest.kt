@@ -31,6 +31,7 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.unit.dp
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
@@ -44,6 +45,7 @@ import app.ouilearn.data.TenseAnswering
 import app.ouilearn.data.Trainer
 import app.ouilearn.data.WhichTensePractice
 import app.ouilearn.ui.components.AppLink
+import app.ouilearn.ui.components.CentredOverviewFrame
 import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.conjugation.ConjugationScreen
@@ -147,6 +149,19 @@ class WhichTensePagesTest : RoundTests() {
         val reason = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.LiveRegion)).fetchSemanticsNodes().maxOf { it.boundsInRoot.height }
         assertTrue(reason > 60f, "$reason of the reason shows")
     }
+
+    /** Beside the sidebar there is no room for the answers next to the story, and its lines would be too long to follow. */
+    @Test
+    fun aStoryOnAnUprightTabletIsNoWiderThanOtherQuestions() = play({ InFrame { Drill(TenseGroup.ImparfaitPasseCompose.id, endless = true) } }, width = 800, height = 1280) {
+        waitUntil(timeoutMillis = 60_000) { shows("Check") || texts().size > 4 }
+        waitForIdle()
+        val widest = onAllNodes(hasClickAction() and SemanticsMatcher.keyIsDefined(SemanticsProperties.Text)).fetchSemanticsNodes().maxOf { it.boundsInRoot.width }
+        assertTrue(widest <= 640f, "$widest")
+    }
+
+    @Composable
+    private fun InFrame(page: @Composable () -> Unit) =
+        CompositionLocalProvider(LocalWideLayout provides true) { CentredOverviewFrame(640.dp) { _, _ -> page() } }
 
     @Test
     fun aRoundWithAMiss() = play({ Drill(null) }) {

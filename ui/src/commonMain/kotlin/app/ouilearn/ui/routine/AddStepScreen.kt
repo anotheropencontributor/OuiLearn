@@ -80,6 +80,7 @@ import app.ouilearn.ui.components.PlaceDivider
 import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.SearchField
+import app.ouilearn.ui.components.SideSteps
 import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.bleed
@@ -162,54 +163,56 @@ fun AddStepScreen(onBack: () -> Unit, onSaved: () -> Unit, onOpen: (RoutineStep)
     }
     week?.let { BackWhenGone(vm, it, onBack) }
     ComeInWith(ready = settings != null)
-    picking?.let { kind ->
-        val back = {
-            if (new == null) lists.removeState(kind.name)
-            picking = null
+    SideSteps(if (picking != null) 1 else if (new != null) 2 else 0, picking to new, "add step") { _, (kind, item) ->
+        if (kind != null) {
+            val back = {
+                if (new == null) lists.removeState(kind.name)
+                picking = null
+            }
+            PageColumn { lists.SaveableStateProvider(kind.name) { PickPage(kind, taken, done.orEmpty(), onBack = back, onPick = setUp) } }
+            return@SideSteps
         }
-        PageColumn { lists.SaveableStateProvider(kind.name) { PickPage(kind, taken, done.orEmpty(), onBack = back, onPick = setUp) } }
-        return
-    }
-    new?.let { item ->
-        val back = {
-            if (item.kind.chosen) picking = item.kind
-            new = null
+        if (item != null) {
+            val back = {
+                if (item.kind.chosen) picking = item.kind
+                new = null
+            }
+            val save = {
+                vm.add(item)
+                if (window != null) window.close(onSaved) else onSaved()
+            }
+            PageColumn(ReadableWidth) { NewStepPage(item, vm, onChange = { new = it }, onBack = back, onPick = { picking = item.kind }, onOpen, onSave = save) }
+            return@SideSteps
         }
-        val save = {
-            vm.add(item)
-            if (window != null) window.close(onSaved) else onSaved()
-        }
-        PageColumn(ReadableWidth) { NewStepPage(item, vm, onChange = { new = it }, onBack = back, onPick = { picking = item.kind }, onOpen, onSave = save) }
-        return
-    }
-    PageScaffold(topBar = { BackBar(stringResource(Res.string.routine_add_step), onBack) }) { padding ->
-        val routine = settings?.routine ?: return@PageScaffold
-        ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.padding(padding).fillPage()) {
-            Column(Modifier.fillPage().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl)) {
-                val paste = @Composable { modifier: Modifier -> PageRow(Icons.Outlined.ContentPaste, stringResource(Res.string.routine_paste), onPaste, modifier) }
-                if (week == null && routine.onlyFlashcards) paste(Modifier.padding(bottom = Spacing.l))
-                if (routine.items.size >= Routine.MAX_ITEMS) {
-                    Quiet(stringResource(Res.string.routine_full, Routine.MAX_ITEMS))
-                    return@Column
-                }
-                FlowColumns(minWidth = GROUP_WIDTH, most = GROUPS.size, gap = Spacing.xxl, spacing = Spacing.xl) {
-                    GROUPS.forEach { (heading, kinds) ->
-                        val free = kinds.filter { it.chosen || RoutineStep(it) !in taken }
-                        if (free.isEmpty()) return@forEach
-                        part {
-                            Column {
-                                GroupHeading(stringResource(heading), Modifier.padding(bottom = Spacing.xs))
-                                Column(Modifier.bleed(PLACE_INSET)) {
-                                    free.forEachIndexed { i, kind ->
-                                        if (i > 0) PlaceDivider()
-                                        AddRow(kind, if (kind == RoutineKind.Reviews) settings?.dailyGoal ?: 0 else if (kind == RoutineKind.NewWords) settings?.newPerDay ?: 0 else kind.suggested, mine = week == null) { if (kind.chosen) picking = kind else setUp(RoutineStep(kind)) }
+        PageScaffold(topBar = { BackBar(stringResource(Res.string.routine_add_step), onBack) }) { padding ->
+            val routine = settings?.routine ?: return@PageScaffold
+            ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.padding(padding).fillPage()) {
+                Column(Modifier.fillPage().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl)) {
+                    val paste = @Composable { modifier: Modifier -> PageRow(Icons.Outlined.ContentPaste, stringResource(Res.string.routine_paste), onPaste, modifier) }
+                    if (week == null && routine.onlyFlashcards) paste(Modifier.padding(bottom = Spacing.l))
+                    if (routine.items.size >= Routine.MAX_ITEMS) {
+                        Quiet(stringResource(Res.string.routine_full, Routine.MAX_ITEMS))
+                        return@Column
+                    }
+                    FlowColumns(minWidth = GROUP_WIDTH, most = GROUPS.size, gap = Spacing.xxl, spacing = Spacing.xl) {
+                        GROUPS.forEach { (heading, kinds) ->
+                            val free = kinds.filter { it.chosen || RoutineStep(it) !in taken }
+                            if (free.isEmpty()) return@forEach
+                            part {
+                                Column {
+                                    GroupHeading(stringResource(heading), Modifier.padding(bottom = Spacing.xs))
+                                    Column(Modifier.bleed(PLACE_INSET)) {
+                                        free.forEachIndexed { i, kind ->
+                                            if (i > 0) PlaceDivider()
+                                            AddRow(kind, if (kind == RoutineKind.Reviews) settings?.dailyGoal ?: 0 else if (kind == RoutineKind.NewWords) settings?.newPerDay ?: 0 else kind.suggested, mine = week == null) { if (kind.chosen) picking = kind else setUp(RoutineStep(kind)) }
+                                        }
                                     }
                                 }
                             }
                         }
                     }
+                    if (week == null && !routine.onlyFlashcards) paste(Modifier.padding(top = Spacing.xl))
                 }
-                if (week == null && !routine.onlyFlashcards) paste(Modifier.padding(top = Spacing.xl))
             }
         }
     }

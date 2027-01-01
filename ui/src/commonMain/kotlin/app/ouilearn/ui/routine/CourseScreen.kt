@@ -42,6 +42,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -87,11 +88,13 @@ import app.ouilearn.ui.components.PageColumn
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.PlaceDivider
 import app.ouilearn.ui.components.ReadableWidth
+import app.ouilearn.ui.components.SideSteps
 import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.TWO_PANE_WIDTH
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.heldWhile
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.rememberFoldColumns
@@ -158,6 +161,8 @@ private fun CoursePages(id: String, onBack: () -> Unit, open: CourseLinks, namin
     val saving = remember { mutableStateOf(false) }
     val kept = heldWhile(saving.value, courses?.firstOrNull { it.id == id })
     var moving by remember { mutableStateOf(false) }
+    // A second step begins anew, even while the page of the first is still going.
+    var adds by rememberSaveable { mutableIntStateOf(0) }
     BackWhenGone(courses != null && kept == null, onBack)
     ComeInWith(ready = kept != null && own != null && today != null)
     BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -171,70 +176,75 @@ private fun CoursePages(id: String, onBack: () -> Unit, open: CourseLinks, namin
         val standing = standing(kept, s, day)
         val week = at.number?.let(course::week) ?: standing.next ?: course.weeks.first()
         val of = WeekOf(id, week.number)
-        // First, so that a phone folded meanwhile keeps the step as it is so far.
-        if (at.adding) {
-            val resumed = LocalLifecycleOwner.current.lifecycle.currentStateAsState().value.isAtLeast(Lifecycle.State.RESUMED)
-            BackHandler(enabled = resumed) { at.adding = false }
-            PageColumn(ReadableWidth) { AddStepScreen(onBack = { at.adding = false }, onSaved = { at.adding = false }, open.named, week = of) }
-            return@BoxWithConstraints
-        }
-        if (!isWide()) {
-            PageColumn(ReadableWidth) { WeeksPage(kept, standing, s, courses.orEmpty(), day, vm, onBack, open, naming, saving, moving) { moving = it } }
-            return@BoxWithConstraints
-        }
-        val weekVm = routineViewModel(of)
+        val wide = isWide()
         val beside = hasThreePanes()
-        val step = at.step?.takeIf { beside && week.items.any { item -> item.step == it } }
-        if (at.picking && step != null) {
-            PageColumn(ReadableWidth) { ReplaceStepPage(step, weekVm, onBack = { at.picking = false }, at::replace) }
-            return@BoxWithConstraints
-        }
-        ClosesSide(open = step != null) { at.key = null }
-        val changes = weekChanges(kept, vm, saving, onMoved = { numbers -> at.number = numbers[week.number] }, onAdded = {
-            at.number = it
-            at.key = null
-        }, onRemoved = { number ->
-            // The next one has its number now, and after the last there is only the one before.
-            val left = course.weeks.map { it.number } - number
-            at.number = if (week.number > number) left.lastOrNull { it < week.number } else if (week.number == number && left.none { it > number }) left.last() else week.number
-            if (week.number == number) at.key = null
-        })
-        EndsMoving(moving) { moving = false }
-        PageColumn(WIDEST) {
-            PageScaffold(topBar = { BackBar(course.name?.let { fr(it) } ?: stringResource(Res.string.routines_unnamed), onBack) { CourseActions(kept, week, vm, naming, open.share, changes) } }) { padding ->
-                val sides = rememberFoldColumns(0.dp)
-                Row(Modifier.padding(padding).fillMaxSize().then(sides.modifier), horizontalArrangement = Arrangement.spacedBy(sides.gap)) {
-                    val scroll = rememberScrollState()
-                    Scrolling(Modifier.weight(sides.first), scroll = scroll) {
-                        StartRow(course, day) { naming.start = true }
-                        ShareProgressIn(kept, null, s, vm, open.progress, Modifier)
-                        WithEdit(course, moving, { moving = it }) { GroupHeading(courseText(course, today = null)) }
-                        if (moving) MovingHint(course)
-                        WeeksToOpen(course, day, standing.inUse, unfinishedIn(course, standing.inUse, vm), scroll, s.haptics, changes.takeIf { moving }, shown = week.number) {
-                            at.number = it
-                            at.key = null
-                        }
-                        AddWeek(course) { changes.add(course.weeks.last().number, false) }
-                    }
-                    Scrolling(Modifier.weight(sides.second), start = Spacing.s) {
-                        InUsePanel {
-                            Column(Modifier.weight(1f).padding(end = Spacing.s), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                Text(weekTitle(week), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
-                                weekStart(week)?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+        val opened = at.step?.takeIf { wide && beside && week.items.any { item -> item.step == it } }
+        val choosing = at.picking && opened != null
+        SideSteps(if (at.adding || choosing) 1 else 0, Triple(at.adding, choosing, opened), "course") { _, (adding, picking, step) ->
+            // First, so that a phone folded meanwhile keeps the step as it is so far.
+            if (adding) {
+                val resumed = LocalLifecycleOwner.current.lifecycle.currentStateAsState().value.isAtLeast(Lifecycle.State.RESUMED)
+                BackHandler(enabled = resumed) { at.adding = false }
+                PageColumn(ReadableWidth) { key(adds) { AddStepScreen(onBack = { at.adding = false }, onSaved = { at.adding = false }, open.named, week = of) } }
+                return@SideSteps
+            }
+            if (!wide) {
+                PageColumn(ReadableWidth) { WeeksPage(kept, standing, s, courses.orEmpty(), day, vm, onBack, open, naming, saving, moving) { moving = it } }
+                return@SideSteps
+            }
+            val weekVm = routineViewModel(of)
+            if (picking && step != null) {
+                PageColumn(ReadableWidth) { ReplaceStepPage(step, weekVm, onBack = { at.picking = false }, at::replace) }
+                return@SideSteps
+            }
+            ClosesSide(open = step != null) { at.key = null }
+            val changes = weekChanges(kept, vm, saving, onMoved = { numbers -> at.number = numbers[week.number] }, onAdded = {
+                at.number = it
+                at.key = null
+            }, onRemoved = { number ->
+                // The next one has its number now, and after the last there is only the one before.
+                val left = course.weeks.map { it.number } - number
+                at.number = if (week.number > number) left.lastOrNull { it < week.number } else if (week.number == number && left.none { it > number }) left.last() else week.number
+                if (week.number == number) at.key = null
+            })
+            EndsMoving(moving) { moving = false }
+            PageColumn(WIDEST) {
+                PageScaffold(topBar = { BackBar(course.name?.let { fr(it) } ?: stringResource(Res.string.routines_unnamed), onBack) { CourseActions(kept, week, vm, naming, open.share, changes) } }) { padding ->
+                    val sides = rememberFoldColumns(0.dp)
+                    Row(Modifier.padding(padding).fillMaxSize().then(sides.modifier), horizontalArrangement = Arrangement.spacedBy(sides.gap)) {
+                        val scroll = rememberScrollState()
+                        Scrolling(Modifier.weight(sides.first), scroll = scroll) {
+                            StartRow(course, day) { naming.start = true }
+                            ShareProgressIn(kept, null, s, vm, open.progress, Modifier)
+                            WithEdit(course, moving, { moving = it }) { GroupHeading(courseText(course, today = null)) }
+                            if (moving) MovingHint(course)
+                            WeeksToOpen(course, day, standing.inUse, unfinishedIn(course, standing.inUse, vm), scroll, s.haptics, changes.takeIf { moving }, shown = week.number) {
+                                at.number = it
+                                at.key = null
                             }
+                            AddWeek(course) { changes.add(course.weeks.last().number, false) }
                         }
-                        WeekSteps(weekVm, dated = week.start != null, shown = step, onStep = { if (beside) at.key = it.key else open.step(week.number, it) }, onAdd = {
-                            at.number = week.number
-                            at.adding = true
-                        })
-                        ShareProgressIn(kept, week.number, s, vm, open.progress, Modifier.padding(top = Spacing.s))
-                        Column(Modifier.padding(top = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.m)) { UseWeek(kept, week, s, courses.orEmpty(), vm, Modifier) }
-                        Quiet(stringResource(Res.string.routine_week_changes), Modifier.padding(top = Spacing.m))
-                    }
-                    if (step != null) {
-                        val shown = weekVm.settings.collectAsStateWithLifecycle().value
-                        Scrolling(Modifier.width(SIDE_WIDTH), start = Spacing.s) {
-                            if (shown != null) key(week.number, step.key) { StepPanel(shown, step, weekVm, open.named, onPick = { at.picking = true }, onClose = { at.key = null }) }
+                        Scrolling(Modifier.weight(sides.second), start = Spacing.s) {
+                            InUsePanel {
+                                Column(Modifier.weight(1f).padding(end = Spacing.s), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                    Text(weekTitle(week), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
+                                    weekStart(week)?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+                                }
+                            }
+                            WeekSteps(weekVm, dated = week.start != null, shown = step, onStep = { if (beside) at.key = it.key else open.step(week.number, it) }, onAdd = {
+                                at.number = week.number
+                                adds++
+                                at.adding = true
+                            })
+                            ShareProgressIn(kept, week.number, s, vm, open.progress, Modifier.padding(top = Spacing.s))
+                            Column(Modifier.padding(top = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.m)) { UseWeek(kept, week, s, courses.orEmpty(), vm, Modifier) }
+                            Quiet(stringResource(Res.string.routine_week_changes), Modifier.padding(top = Spacing.m))
+                        }
+                        if (step != null) {
+                            val shown = weekVm.settings.collectAsStateWithLifecycle().value
+                            Scrolling(Modifier.width(SIDE_WIDTH), start = Spacing.s) {
+                                if (shown != null) key(week.number, step.key) { StepPanel(shown, step, weekVm, open.named, onPick = { at.picking = true }, onClose = { at.key = null }) }
+                            }
                         }
                     }
                 }

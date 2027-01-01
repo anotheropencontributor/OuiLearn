@@ -69,6 +69,7 @@ import app.ouilearn.ui.components.LocalPageWindow
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.ScrollCueBox
+import app.ouilearn.ui.components.SideSteps
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.WindowSize
 import app.ouilearn.ui.components.bleed
@@ -181,9 +182,16 @@ internal fun rememberOpenStep(number: Int?, key: String?): OpenStep =
 internal fun RoutineStepScreen(at: OpenStep, onBack: () -> Unit, week: WeekOf? = null, beside: Int? = null, onOpen: (RoutineStep) -> Unit) {
     val vm = routineViewModel(week, beside)
     // Choosing another tense or lesson makes it another step, on the same page.
-    val step = at.step ?: return
+    val open = at.step ?: return
     week?.let { BackWhenGone(vm, it, onBack) }
-    if (at.picking) return ReplaceStepPage(step, vm, onBack = { at.picking = false }, at::replace)
+    SideSteps(if (at.picking) 1 else 0, open, "step") { shown, step ->
+        if (shown == 1) ReplaceStepPage(step, vm, onBack = { at.picking = false }, at::replace)
+        else StepPage(step, vm, onBack, week, onPick = { at.picking = true }, onOpen)
+    }
+}
+
+@Composable
+private fun StepPage(step: RoutineStep, vm: RoutineViewModel, onBack: () -> Unit, week: WeekOf?, onPick: () -> Unit, onOpen: (RoutineStep) -> Unit) {
     val settings by vm.settings.collectAsStateWithLifecycle()
     val notes = LocalOpenNotes.current
     ComeInWith(ready = settings != null)
@@ -209,7 +217,7 @@ internal fun RoutineStepScreen(at: OpenStep, onBack: () -> Unit, week: WeekOf? =
                 verticalArrangement = Arrangement.spacedBy(Spacing.xl),
             ) {
                 Quiet(stepPlace(s.routine.name, week))
-                StepParts(s, step, vm, inPanel = false, onOpen) { at.picking = true }
+                StepParts(s, step, vm, inPanel = false, onOpen, onPick)
             }
         }
     }

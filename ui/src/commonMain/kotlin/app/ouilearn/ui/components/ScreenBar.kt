@@ -134,11 +134,18 @@ fun ScreenBar(
     }
     val back by rememberUpdatedState(onBack)
     val hasBack = onBack != null
+    val leaves = LocalStepLeaves.current
     SideEffect {
+        if (leaves) return@SideEffect
         native.title(title)
         native.back(if (hasBack) ({ back?.invoke() }) else null)
     }
     val collector = remember(native) { BarButtons(native) }
+    // Before the next step's bar has its buttons there.
+    DisposableEffect(collector, leaves) {
+        if (leaves) collector.leave() else collector.stay()
+        onDispose {}
+    }
     CompositionLocalProvider(LocalBarButtons provides collector) {
         Row(Modifier.size(0.dp), content = actions)
     }
@@ -186,6 +193,7 @@ private class BarButtons(private val bar: NativeBar) {
     }
 
     private val slots = mutableListOf<Slot>()
+    private var left = false
 
     fun add(slot: Slot) {
         slots += slot
@@ -201,7 +209,21 @@ private class BarButtons(private val bar: NativeBar) {
         publish()
     }
 
-    private fun publish() = bar.buttons(slots.mapNotNull { it.button })
+    /** The bar is another's now, and may already have its buttons. */
+    fun leave() {
+        left = true
+        bar.buttons(emptyList())
+    }
+
+    fun stay() {
+        if (!left) return
+        left = false
+        publish()
+    }
+
+    private fun publish() {
+        if (!left) bar.buttons(slots.mapNotNull { it.button })
+    }
 }
 
 private val LocalBarButtons = staticCompositionLocalOf<BarButtons?> { null }

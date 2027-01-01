@@ -317,10 +317,10 @@ class OverviewTest {
         runDesktopComposeUiTest(width = 1440, height = 810) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             click("Le or la", substring = true)
-            waitFor("Or start one of these")
+            waitFor("An ending and its exceptions")
             // Back is at the page's edge, and the page keeps to a column in the middle.
             val back = onNode(hasContentDescription("Back")).fetchSemanticsNode().boundsInRoot
-            val mode = bounds("Or start one of these")
+            val mode = bounds("An ending and its exceptions")
             assertTrue(mode.left - back.left > 100f, "Back is at the page's edge: $back, the column starts near ${mode.left}")
             // The wheel scrolls the page from the empty side beside the column, as from the column itself.
             // It is turned again for as long as the page is still taking in what it shows.
@@ -329,7 +329,7 @@ class OverviewTest {
                     moveTo(Offset(1400f, 500f))
                     scroll(3f)
                 }
-                bounds("Or start one of these").top < mode.top
+                bounds("An ending and its exceptions").top < mode.top
             }
         }
     }

@@ -616,7 +616,7 @@ private fun Forms(forms: List<Pair<String, String>>, answered: Boolean, right: I
     val style = MaterialTheme.typography.titleLarge.copy(fontFamily = LocalCardFont.current, fontSize = 20.sp, lineHeight = 26.sp)
     val under = MaterialTheme.typography.bodySmall
     BoxWithConstraints(Modifier.fillMaxWidth()) {
-        val room = (maxWidth - CHOICE_GAP * (forms.size - 1)) / forms.size - CHOICE_PADDING * 2
+        val room = (maxWidth - CHOICE_GAP * (forms.size - 1)) / forms.size - CHOICE_PADDING * 2 - MARK_ROOM
         val beside = maxWidth >= BESIDE_WIDTH && labelsFit(forms.map { it.first }, room, style, min = style.fontSize) && labelsFit(forms.map { it.second }, room, under, min = under.fontSize)
         val form = @Composable { at: Int, modifier: Modifier ->
             val (text, tense) = forms[at]
@@ -649,6 +649,9 @@ private fun Forms(forms: List<Pair<String, String>>, answered: Boolean, right: I
 
 private val CHOICE_GAP = 8.dp
 private val CHOICE_PADDING = 12.dp
+
+/** What the key, and then the tick or the cross, takes beside a form. */
+private val MARK_ROOM = 32.dp
 
 /** The narrowest column that has its forms side by side. On a phone they are always one under the other. */
 private val BESIDE_WIDTH = 440.dp

@@ -96,7 +96,6 @@ import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.NotePanel
 import app.ouilearn.ui.components.NotePanelToCome
 import app.ouilearn.ui.components.OptionRow
-import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.SetupPage
@@ -111,6 +110,7 @@ import app.ouilearn.ui.components.TrainerColumn
 import app.ouilearn.ui.components.TrainerHeading
 import app.ouilearn.ui.components.TrainerLayout
 import app.ouilearn.ui.components.TrainerPage
+import app.ouilearn.ui.components.TrainerScaffold
 import app.ouilearn.ui.components.WholeText
 import app.ouilearn.ui.components.WindowSize
 import app.ouilearn.ui.components.WrappingRow
@@ -309,17 +309,18 @@ fun GenderScreen(
     val leave = { if (changing) changing = false else onBack() }
 
     ComeInWith(ready = settings != null && file != null)
-    TrainerColumn(starts = !changing) {
-        PageScaffold(
+    TrainerColumn(starts = !changing, still = true) {
+        TrainerScaffold(
+            changing,
             topBar = {
                 BackBar(stringResource(Res.string.gender_title), leave) {
                     app.ouilearn.ui.components.RewardsButton()
                     InfoButton(FeatureInfo.Gender)
                 }
             },
-        ) { padding ->
-            val s = settings ?: return@PageScaffold
-            if (changing) {
+        ) { padding, isChanging ->
+            val s = settings ?: return@TrainerScaffold
+            if (isChanging) {
                 CentredColumn(padding) {
                     SetupPage(ready = true, onStart = startChosen) {
                         SetupTitle(stringResource(Res.string.gender_mode_title))
@@ -332,7 +333,7 @@ fun GenderScreen(
                         }
                     }
                 }
-                return@PageScaffold
+                return@TrainerScaffold
             }
             // Kept above the page's layouts: a turned device goes on with all of them, and at its place.
             val endingsShown = rememberSaveable { mutableIntStateOf(0) }
@@ -356,7 +357,8 @@ fun GenderScreen(
                     TrainerHeading(stringResource(Res.string.trainer_or_one))
                     TrainerChoices((GenderPractice.entries - practice).map { which -> TrainerChoice(practiceName(which), practiceHelp(which)) { start(which) } })
                 },
-                worth = {
+                few = true,
+                worth = { layout ->
                     val today = studyToday()
                     // The examples need the nouns from B1 only, so a beginner's panel doesn't wait for them.
                     val examples = nouns ?: if (s.startLevel < Level.B1) emptyMap() else null
@@ -371,6 +373,7 @@ fun GenderScreen(
                         TrainerHeading(stringResource(Res.string.gender_ending_today), stringResource(Res.string.gender_ending_words), waiting = true)
                         NotePanelToCome(ENDING_HEIGHT)
                     }
+                    if (layout != TrainerLayout.One && file != null) EndingsIntro(Modifier.padding(top = Spacing.l))
                 },
                 rest = { layout -> if (file != null) Endings(file, layout, endingsShown) { browsingEnding = it } },
             )
@@ -523,8 +526,9 @@ private fun Endings(file: GenderFile, layout: TrainerLayout, howMany: MutableInt
             }
         }
     }
-    Column(Modifier.padding(top = Spacing.xl).widthIn(max = if (columns) Dp.Unspecified else ReadableWidth * readingScale()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(stringResource(Res.string.gender_intro), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.widthIn(max = ReadableWidth * readingScale()))
+    Column(Modifier.padding(top = if (columns) 0.dp else Spacing.xl).widthIn(max = if (columns) Dp.Unspecified else ReadableWidth * readingScale()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        // Two columns have it at the foot of the second.
+        if (!columns) EndingsIntro()
         Rules(Res.string.gender_feminine_endings, feminine.take(shown))
         if (shown > feminine.size) Rules(Res.string.gender_masculine_endings, masculine.take(shown - feminine.size))
         if (shown < rows) return@Column
@@ -550,6 +554,11 @@ private fun Endings(file: GenderFile, layout: TrainerLayout, howMany: MutableInt
             part { Text(stringResource(Res.string.gender_elision_body), style = MaterialTheme.typography.bodyMedium) }
         }
     }
+}
+
+@Composable
+private fun EndingsIntro(modifier: Modifier = Modifier) {
+    Text(stringResource(Res.string.gender_intro), style = MaterialTheme.typography.bodyLarge, modifier = modifier.widthIn(max = ReadableWidth * readingScale()))
 }
 
 @Composable

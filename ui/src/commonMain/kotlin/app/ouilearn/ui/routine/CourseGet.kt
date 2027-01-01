@@ -71,6 +71,7 @@ import app.ouilearn.data.weekInUse
 import app.ouilearn.ui.components.ErrorButtons
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LocalPageWindow
+import app.ouilearn.ui.components.LocalStepLeaves
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.MOST_LINES
 import app.ouilearn.ui.components.MessageHost
@@ -84,6 +85,7 @@ import app.ouilearn.ui.components.TWO_PANE_WIDTH
 import app.ouilearn.ui.components.errorButtonsStack
 import app.ouilearn.ui.components.errorsAsText
 import app.ouilearn.ui.components.fillPage
+import app.ouilearn.ui.components.heldWhile
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.rememberFoldColumns
 import app.ouilearn.ui.components.tabLeavesField
@@ -122,9 +124,9 @@ internal fun ArrivingCourse.hasErrors(message: RoutineMessage): Boolean = read.e
  * it. [onOpen] opens a week of it once it is kept, with its ID.
  */
 @Composable
-internal fun CourseGet(message: RoutineMessage, got: ArrivingCourse, vm: RoutineViewModel, onClose: () -> Unit, onDone: (Int?) -> Unit, onSaved: () -> Unit, onOpen: (String, Int) -> Unit) {
+internal fun CourseGet(message: RoutineMessage, got: ArrivingCourse, wrong: Boolean, vm: RoutineViewModel, onClose: () -> Unit, onDone: (Int?) -> Unit, onSaved: () -> Unit, onOpen: (String, Int) -> Unit) {
     val read = got.read
-    if (!got.hasErrors(message)) {
+    if (!wrong) {
         read.course?.let { course -> PageColumn(ReadableWidth) { CoursePreview(course, read.whole, got.texts, read.leftOut, vm, onClose, onDone, onSaved, onOpen) } }
         return
     }
@@ -316,8 +318,9 @@ private fun CoursePreview(
 @Composable
 private fun MessageLines(message: RoutineMessage, wrong: Set<Int>) {
     val scheme = MaterialTheme.colorScheme
-    val text = message.text
-    val asked = message.asked.orEmpty()
+    val leaves = LocalStepLeaves.current
+    val text = heldWhile(leaves, message.text)
+    val asked = heldWhile(leaves, message.asked.orEmpty())
     val before = remember(asked, wrong) { linesOf(asked).filter { it.number in wrong }.mapTo(HashSet()) { asked.substring(it.start, it.end) } }
     val lines = remember(text, before) { linesOf(text).map { it to if (text == asked) it.number in wrong else text.substring(it.start, it.end) in before } }
     val style = MaterialTheme.typography.bodyMedium.copy(color = scheme.onSurface)

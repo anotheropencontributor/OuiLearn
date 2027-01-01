@@ -53,6 +53,7 @@ import app.ouilearn.ui.components.RoundOverview
 import app.ouilearn.ui.components.RoundPlace
 import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.TrainerColumn
+import app.ouilearn.ui.components.TrainerSteps
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.en
@@ -141,7 +142,7 @@ fun PhraseScreen(
         changing = true
     }
 
-    TrainerColumn(starts = !started && !changing && !starting) {
+    TrainerColumn(starts = !started && !changing && !starting, still = !started && !starting) {
         PageScaffold(
             topBar = {
                 if (started) {
@@ -168,17 +169,21 @@ fun PhraseScreen(
         ) { padding ->
             val s = settings ?: return@PageScaffold
             if (starting) return@PageScaffold StillReading(padding)
-            if (!started && !changing) {
-                PhraseStart(vm, kind, padding, s, onChange = { changing = true }, open)
+            if (!started) {
+                TrainerSteps(changing) { isChanging ->
+                    if (!isChanging) PhraseStart(vm, kind, padding, s, onChange = { changing = true }, open)
+                    else CentredColumn(padding, Modifier.imePadding(), halves = false) {
+                        PhraseSetup(vm, kind) { choice ->
+                            picked = choice?.name
+                            vm.family.value = choice
+                        }
+                    }
+                }
                 return@PageScaffold
             }
             val done = results
-            CentredColumn(padding, Modifier.imePadding(), overview = if (started && done == null) { { QuestionStatus(vm, change) } } else null, halves = started) {
+            CentredColumn(padding, Modifier.imePadding(), overview = if (done == null) { { QuestionStatus(vm, change) } } else null, halves = true) {
                 when {
-                    !started -> PhraseSetup(vm, kind) { choice ->
-                        picked = choice?.name
-                        vm.family.value = choice
-                    }
                     done != null -> Results(vm, done, s, open, onDone = leave)
                     else -> PhraseQuestionPage(vm, s, open)
                 }

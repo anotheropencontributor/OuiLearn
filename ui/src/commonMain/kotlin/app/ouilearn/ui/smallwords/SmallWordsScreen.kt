@@ -82,7 +82,6 @@ import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.NotePanel
 import app.ouilearn.ui.components.NotePanelToCome
 import app.ouilearn.ui.components.OptionRow
-import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.RewardsButton
 import app.ouilearn.ui.components.ScrollCueBox
@@ -95,6 +94,7 @@ import app.ouilearn.ui.components.TrainerColumn
 import app.ouilearn.ui.components.TrainerHeading
 import app.ouilearn.ui.components.TrainerLayout
 import app.ouilearn.ui.components.TrainerPage
+import app.ouilearn.ui.components.TrainerScaffold
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
@@ -183,21 +183,22 @@ fun SmallWordsScreen(onBack: () -> Unit, onPractise: (words: String?, endless: B
     val leave = { if (changing) changing = false else onBack() }
 
     ComeInWith(ready = settings != null && file != null && words != null)
-    TrainerColumn(starts = !changing) {
-        PageScaffold(
+    TrainerColumn(starts = !changing, still = true) {
+        TrainerScaffold(
+            changing,
             topBar = {
                 BackBar(stringResource(Res.string.small_words_title), leave) {
                     RewardsButton()
                     InfoButton(FeatureInfo.SmallWords)
                 }
             },
-        ) { padding ->
-            val s = settings ?: return@PageScaffold
-            if (changing) {
+        ) { padding, isChanging ->
+            val s = settings ?: return@TrainerScaffold
+            if (isChanging) {
                 CentredColumn(padding) {
                     SetupPage(ready = true, onStart = startChosen) { Setup(practice, s.startLevel) { container.smallWordsSetup.choose(it) } }
                 }
-                return@PageScaffold
+                return@TrainerScaffold
             }
             TrainerPage(
                 padding,
@@ -217,8 +218,8 @@ fun SmallWordsScreen(onBack: () -> Unit, onPractise: (words: String?, endless: B
                     )
                 },
                 across = true,
+                under = { AddToDay(TodayTile.SmallWords, RoutineKind.SmallWords, Modifier.padding(top = Spacing.m)) },
                 choices = { layout ->
-                    AddToDay(TodayTile.SmallWords, RoutineKind.SmallWords, Modifier.padding(top = Spacing.m))
                     val order = remember(s.startLevel) { WordGroup.order(s.startLevel) }
                     val shown = if (wide || allGroups) order else order.take(ON_A_PHONE)
                     val all = if (allGroups) stringResource(Res.string.conj_fewer_tenses) else stringResource(Res.string.conj_all_tenses, order.size)

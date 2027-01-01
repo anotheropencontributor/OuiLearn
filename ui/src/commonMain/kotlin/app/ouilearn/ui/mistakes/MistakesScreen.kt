@@ -219,6 +219,7 @@ private const val MOST_COLUMNS = 4
 /** What the page is for, a mix of questions, and the way to the gender trainer, the last two side by side where there are [columns]. */
 @Composable
 private fun MistakesTop(settings: Settings?, columns: Int, onPractiseMix: () -> Unit, onGender: () -> Unit) {
+    val beside = columns > 1
     val mix: @Composable () -> Unit = {
         TrainerCard(
             pluralStringResource(Res.plurals.mistakes_card, MIX_SIZE, MIX_SIZE),
@@ -226,11 +227,12 @@ private fun MistakesTop(settings: Settings?, columns: Int, onPractiseMix: () -> 
             onStart = onPractiseMix,
             onChange = null,
             result = settings?.trainerResults?.get(Trainer.Mistakes),
+            low = beside,
         )
     }
     // Gender is the most common mistake of all, so its trainer is one tap away here too.
     val gender: @Composable () -> Unit = {
-        TrainerChoices(listOf(TrainerChoice(stringResource(Res.string.gender_title), stringResource(Res.string.practice_gender_line), onGender)))
+        TrainerChoices(listOf(TrainerChoice(stringResource(Res.string.gender_title), stringResource(Res.string.practice_gender_line), onGender)), fill = beside)
     }
     val intro: @Composable () -> Unit = {
         Text(
@@ -239,11 +241,11 @@ private fun MistakesTop(settings: Settings?, columns: Int, onPractiseMix: () -> 
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
-    if (columns > 1) {
+    if (beside) {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             intro()
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Box(Modifier.weight(1f)) { mix() }
+            Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Box(Modifier.weight(1f).fillMaxHeight(), propagateMinConstraints = true) { mix() }
                 Box(Modifier.weight(1f)) { gender() }
             }
         }

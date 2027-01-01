@@ -77,7 +77,6 @@ import app.ouilearn.ui.components.NotePanel
 import app.ouilearn.ui.components.NotePanelToCome
 import app.ouilearn.ui.components.OptionRow
 import app.ouilearn.ui.components.PageRow
-import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.RewardsButton
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.SetupPage
@@ -89,6 +88,7 @@ import app.ouilearn.ui.components.TrainerColumn
 import app.ouilearn.ui.components.TrainerHeading
 import app.ouilearn.ui.components.TrainerLayout
 import app.ouilearn.ui.components.TrainerPage
+import app.ouilearn.ui.components.TrainerScaffold
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
@@ -174,21 +174,22 @@ fun WhichTenseScreen(open: String?, onBack: () -> Unit, onPractise: (groups: Str
     val leave = { if (changing) changing = false else onBack() }
 
     ComeInWith(ready = settings != null && tenses != null)
-    TrainerColumn(starts = !changing) {
-        PageScaffold(
+    TrainerColumn(starts = !changing, still = true) {
+        TrainerScaffold(
+            changing,
             topBar = {
                 BackBar(stringResource(Res.string.which_tense_title), leave) {
                     RewardsButton()
                     InfoButton(FeatureInfo.WhichTense)
                 }
             },
-        ) { padding ->
-            val s = settings ?: return@PageScaffold
-            if (changing) {
+        ) { padding, isChanging ->
+            val s = settings ?: return@TrainerScaffold
+            if (isChanging) {
                 CentredColumn(padding) {
                     SetupPage(ready = true, onStart = startChosen) { Setup(practice, s.startLevel) { setup.choose(it) } }
                 }
-                return@PageScaffold
+                return@TrainerScaffold
             }
             TrainerPage(
                 padding,

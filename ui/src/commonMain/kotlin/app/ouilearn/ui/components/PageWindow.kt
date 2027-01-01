@@ -99,6 +99,7 @@ internal fun InWindow(typed: Boolean = false, inner: Boolean = false, size: Wind
     val window = LocalPageWindow.current ?: return
     val out by rememberUpdatedState(leave)
     val step = remember(typed, inner, size, leave == null) { WindowStep(typed, inner, size, if (leave == null) null else ({ out?.invoke() })) }
+    if (LocalStepLeaves.current) return
     SideEffect { window.step = step }
     DisposableEffect(step) { onDispose { if (window.step === step) window.step = null } }
 }
@@ -156,9 +157,10 @@ private val PAGE_MARGIN = Spacing.l
 /** The top bar of a page in [window]. [onBack] is what the page's own bar would do: go a step back, or leave. */
 @Composable
 internal fun PageWindowBar(window: PageWindow, title: String, onBack: () -> Unit) {
-    val inner = window.step?.inner == true
+    val leaves = LocalStepLeaves.current
+    val inner = heldWhile(leaves, window.step?.inner == true)
     val named = title.isNotEmpty()
-    SideEffect { window.title = title.takeIf { named } }
+    SideEffect { if (!leaves) window.title = title.takeIf { named } }
     WindowBar(
         heading = {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {

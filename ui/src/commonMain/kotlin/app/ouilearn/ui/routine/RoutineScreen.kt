@@ -121,6 +121,7 @@ import app.ouilearn.ui.components.PlaceDivider
 import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.RowDivider
 import app.ouilearn.ui.components.ScrollCueBox
+import app.ouilearn.ui.components.SideSteps
 import app.ouilearn.ui.components.TWO_PANE_WIDTH
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.TitledMargins
@@ -230,47 +231,50 @@ private fun RoutineScreen(onBack: () -> Unit, open: RoutineLinks, at: OpenStep) 
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val beside = LocalWideLayout.current && maxWidth >= TWO_PANE_WIDTH
         val under = !beside && LocalWideLayout.current && maxHeight > maxWidth
-        val step = at.step?.takeIf { beside && settings?.routine?.items.orEmpty().any { item -> item.step == it } }
-        if (at.picking && step != null) {
-            PageColumn(ReadableWidth) { ReplaceStepPage(step, vm, onBack = { at.picking = false }, at::replace) }
-            return@BoxWithConstraints
-        }
-        ClosesSide(open = step != null) { at.key = null }
-        PageColumn(if (beside) WIDEST else ReadableWidth) {
-            val snackbar = remember { SnackbarHostState() }
-            PageScaffold(
-                topBar = {
-                    BackBar(stringResource(Res.string.routine_screen_title), onBack) {
-                        if ((if (beside) step != null else !under) && settings?.routine?.items?.isNotEmpty() == true) {
-                            val share = stringResource(Res.string.routine_share)
-                            BarButton(share, "square.and.arrow.up", onClick = { open.share(shown) }) {
-                                Tip(share) { IconButton(onClick = { open.share(shown) }) { Icon(Icons.Outlined.Share, contentDescription = share) } }
+        val opened = at.step?.takeIf { beside && settings?.routine?.items.orEmpty().any { item -> item.step == it } }
+        val choosing = at.picking && opened != null
+        SideSteps(if (choosing) 1 else 0, choosing to opened, "routine") { _, (picking, step) ->
+            if (picking && step != null) {
+                PageColumn(ReadableWidth) { ReplaceStepPage(step, vm, onBack = { at.picking = false }, at::replace) }
+                return@SideSteps
+            }
+            ClosesSide(open = step != null) { at.key = null }
+            PageColumn(if (beside) WIDEST else ReadableWidth) {
+                val snackbar = remember { SnackbarHostState() }
+                PageScaffold(
+                    topBar = {
+                        BackBar(stringResource(Res.string.routine_screen_title), onBack) {
+                            if ((if (beside) step != null else !under) && settings?.routine?.items?.isNotEmpty() == true) {
+                                val share = stringResource(Res.string.routine_share)
+                                BarButton(share, "square.and.arrow.up", onClick = { open.share(shown) }) {
+                                    Tip(share) { IconButton(onClick = { open.share(shown) }) { Icon(Icons.Outlined.Share, contentDescription = share) } }
+                                }
+                            }
+                            settings?.let { RoutineMenu(it, vm, open.paste, several = own?.besideRoutines.orEmpty().isNotEmpty()) { at.key = null } }
+                        }
+                    },
+                    snackbarHost = { MessageHost(snackbar) },
+                ) { padding ->
+                    val s = settings ?: return@PageScaffold
+                    val shares = s.routine.items.isNotEmpty()
+                    val sides = rememberFoldColumns(0.dp)
+                    Row(Modifier.padding(padding).fillMaxSize().then(sides.modifier), horizontalArrangement = Arrangement.spacedBy(if (beside) sides.gap else 0.dp)) {
+                        Scrolling(Modifier.weight(if (beside) sides.first else 1f).fillMaxHeight()) {
+                            RoutineBody(s, vm, if (beside) open.copy(step = { pressed, _ -> at.key = pressed.key }) else open, panels = beside, shown = step, onChoose = {
+                                at.number = it
+                                at.called = null
+                                at.asks = null
+                                at.key = null
+                            }) {
+                                if (under && shares) SharePanel(s.routine, snackbar, Modifier.fillMaxWidth().padding(top = Spacing.l))
                             }
                         }
-                        settings?.let { RoutineMenu(it, vm, open.paste, several = own?.besideRoutines.orEmpty().isNotEmpty()) { at.key = null } }
-                    }
-                },
-                snackbarHost = { MessageHost(snackbar) },
-            ) { padding ->
-                val s = settings ?: return@PageScaffold
-                val shares = s.routine.items.isNotEmpty()
-                val sides = rememberFoldColumns(0.dp)
-                Row(Modifier.padding(padding).fillMaxSize().then(sides.modifier), horizontalArrangement = Arrangement.spacedBy(if (beside) sides.gap else 0.dp)) {
-                    Scrolling(Modifier.weight(if (beside) sides.first else 1f).fillMaxHeight()) {
-                        RoutineBody(s, vm, if (beside) open.copy(step = { opened, _ -> at.key = opened.key }) else open, panels = beside, shown = step, onChoose = {
-                            at.number = it
-                            at.called = null
-                            at.asks = null
-                            at.key = null
-                        }) {
-                            if (under && shares) SharePanel(s.routine, snackbar, Modifier.fillMaxWidth().padding(top = Spacing.l))
-                        }
-                    }
-                    if (beside) {
-                        // Each side scrolls by itself, so a step from the end of a long routine opens in sight.
-                        Scrolling((if (sides.meetAtFold) Modifier.weight(sides.second) else Modifier.width(SIDE_WIDTH)).fillMaxHeight(), start = 0.dp) {
-                            if (step == null) SharePanel(s.routine, snackbar, Modifier.fillMaxWidth())
-                            else key(step.key) { StepPanel(s, step, vm, open.named, onPick = { at.picking = true }, onClose = { at.key = null }) }
+                        if (beside) {
+                            // Each side scrolls by itself, so a step from the end of a long routine opens in sight.
+                            Scrolling((if (sides.meetAtFold) Modifier.weight(sides.second) else Modifier.width(SIDE_WIDTH)).fillMaxHeight(), start = 0.dp) {
+                                if (step == null) SharePanel(s.routine, snackbar, Modifier.fillMaxWidth())
+                                else key(step.key) { StepPanel(s, step, vm, open.named, onPick = { at.picking = true }, onClose = { at.key = null }) }
+                            }
                         }
                     }
                 }

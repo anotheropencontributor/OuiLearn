@@ -30,6 +30,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -256,7 +258,9 @@ fun QuestionPage(
             }
             return@BoxWithConstraints
         }
-        Column(Modifier.fillMaxSize().then(swipes).padding(top = over)) {
+        // A page with room for the text and its answers side by side is wider than the questions of other rounds. Without that room it keeps to their width.
+        val narrow = if (apart) Modifier.wrapContentWidth().widthIn(max = LocalCentredColumn.current) else Modifier
+        Column(Modifier.fillMaxSize().then(swipes).padding(top = over).then(narrow)) {
             question(Modifier.weight(1f, fill = !wide).fillMaxWidth())
             if (answered) Box(Modifier.heightIn(max = most).pageFoot()) { told() }
         }

@@ -87,6 +87,7 @@ import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.SideBySideOrStacked
+import app.ouilearn.ui.components.SideSteps
 import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.Tip
@@ -96,6 +97,7 @@ import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.fillPage
 import app.ouilearn.ui.components.focusedWithKeyboard
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.heldWhile
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.tabLeavesField
 import app.ouilearn.ui.mistakes.BackBar
@@ -290,47 +292,55 @@ fun RoutineGetScreen(
     val got = read
     val found = got?.shared as? SharedRoutine.Read
     val course = got?.course
-    if (asked != null && got != null && (found != null || course != null)) {
-        val back = if (code != null) close else message::close
+    val shows = asked != null && got != null && (found != null || course != null)
+    val back = if (code != null) close else message::close
+    val wrong = course != null && course.hasErrors(message)
+    if (shows) {
         BackHandler(enabled = resumed && (code == null || message.unsaved != null), onBack = back)
         InWindow(
             typed = message.unsaved != null,
             inner = code == null,
             // The message to correct needs room beside what is wrong with it.
-            size = if (course != null && course.hasErrors(message)) WindowSize.Full else null,
+            size = if (wrong) WindowSize.Full else null,
             leave = close,
         )
-        if (course != null) CourseGet(message, course, vm, back, done, saved, opened)
-        else if (found != null) PageColumn(ReadableWidth) { Preview(found, got.texts, got.missing, sent = !listed, vm, back, done, saved) }
-        return
-    }
-    if (code != null && asked != null && got == null) {
+    } else if (code != null && asked != null && got == null) {
         // Just after the app starts this takes a moment, and the page to paste a message would look as if none had come.
         PageColumn(ReadableWidth) { NotReadYet(close) }
         return
+    } else {
+        BackHandler(enabled = resumed && message.unsaved != null, onBack = close)
+        InWindow(typed = message.unsaved != null)
     }
-    BackHandler(enabled = resumed && message.unsaved != null, onBack = close)
-    InWindow(typed = message.unsaved != null)
-    PageColumn(ReadableWidth) {
-        PasteScreen(
-            message.text,
-            onText = message::write,
-            problem = when (got?.shared) {
-                SharedRoutine.None -> Res.string.routine_code_none
-                SharedRoutine.Damaged -> Res.string.routine_code_damaged
-                SharedRoutine.Newer -> Res.string.routine_code_newer
-                else -> null
-            },
-            onShow = {
-                if (!RoutineCode.isIn(it) && OwnTextForm.isIn(it)) {
-                    keeper.done()
-                    onText(it)
-                } else {
-                    message.check(it)
-                }
-            },
-            onBack = close,
-        ) { DraftBar(keeper, reset = message::reset) }
+    SideSteps(if (shows) 1 else 0, got to wrong, "message") { step, (read, isWrong) ->
+        if (step == 1) {
+            val weeks = read?.course
+            val one = read?.shared as? SharedRoutine.Read
+            if (weeks != null) CourseGet(message, weeks, isWrong, vm, back, done, saved, opened)
+            else if (one != null) PageColumn(ReadableWidth) { Preview(one, read.texts, read.missing, sent = !listed, vm, back, done, saved) }
+            return@SideSteps
+        }
+        PageColumn(ReadableWidth) {
+            PasteScreen(
+                message.text,
+                onText = message::write,
+                problem = when (read?.shared) {
+                    SharedRoutine.None -> Res.string.routine_code_none
+                    SharedRoutine.Damaged -> Res.string.routine_code_damaged
+                    SharedRoutine.Newer -> Res.string.routine_code_newer
+                    else -> null
+                },
+                onShow = {
+                    if (!RoutineCode.isIn(it) && OwnTextForm.isIn(it)) {
+                        keeper.done()
+                        onText(it)
+                    } else {
+                        message.check(it)
+                    }
+                },
+                onBack = close,
+            ) { DraftBar(keeper, reset = message::reset) }
+        }
     }
 }
 
@@ -387,14 +397,6 @@ private fun PasteScreen(text: String, onText: (String) -> Unit, problem: StringR
             }
         }
     }
-}
-
-/** [now], or while [hold] what it was before: a page on its way out doesn't change with what was chosen on it. */
-@Composable
-internal fun <T> heldWhile(hold: Boolean, now: T): T {
-    val last = remember { mutableListOf(now) }
-    if (!hold) last[0] = now
-    return last[0]
 }
 
 @Composable

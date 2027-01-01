@@ -77,7 +77,7 @@ fun NotePanel(
     // The buttons are taller than one line of French, which would otherwise stand further from what it means than two do.
     val beside = Modifier.reaching(ONE_LINE.takeIf { more })
     val body: @Composable () -> Unit = {
-        Column {
+        Column(verticalArrangement = Arrangement.Center) {
             Row(Modifier.padding(start = Spacing.l, end = if (buttons) Spacing.xs else Spacing.l), verticalAlignment = Alignment.Top) {
                 Column(
                     Modifier.weight(1f).padding(top = Spacing.m, bottom = if (more) 0.dp else Spacing.m).semantics(mergeDescendants = true) { stateDescription = note },

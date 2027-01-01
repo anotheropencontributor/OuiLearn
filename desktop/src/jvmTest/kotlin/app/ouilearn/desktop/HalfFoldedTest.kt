@@ -257,8 +257,8 @@ class HalfFoldedTest : RoundTests() {
     @Test
     fun twoColumnsMeetAtTheFoldAndAreEvenWithoutOne() = folded(867, { CompositionLocalProvider(LocalWideLayout provides true) { GenderScreen(onBack = {}, onPractise = { _, _ -> }) } }) {
         val left = button("Start")
-        val right = hasText("Endings only") and hasClickAction()
-        waitUntil(timeoutMillis = 60_000) { shows("Start") && shows("Endings only") }
+        val right = hasText("An ending and its exceptions")
+        waitUntil(timeoutMillis = 60_000) { shows("Start") && shows("An ending and its exceptions") }
         val flat = placeOf(right)
         assertTrue(flat.left in 433f..475f, "$flat")
         fold(BESIDE_BARS)

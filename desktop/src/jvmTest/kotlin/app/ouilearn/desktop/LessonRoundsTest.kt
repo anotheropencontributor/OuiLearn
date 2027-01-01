@@ -177,6 +177,18 @@ class LessonRoundsTest : RoundTests() {
     }
 
     @Test
+    fun theLessonIsReadAgainFromItsTop() {
+        val lesson = lesson(plainLesson)
+        play({ LessonScreen(lesson.id, onBack = {}, onOpenLesson = {}) }, height = 600) {
+            practise(lesson, missed = setOf(0, 1, 4))
+            assertFalse(plain(lesson.tip) in texts())
+            press("Read the lesson")
+            waitForIdle()
+            assertTrue(plain(lesson.tip) in texts(), "${texts()}")
+        }
+    }
+
+    @Test
     fun goingOverWhatWasMissedLeavesTheLessonAsItWas() {
         val lesson = lesson(plainLesson)
         play({ LessonScreen(lesson.id, onBack = {}, onOpenLesson = {}) }) {

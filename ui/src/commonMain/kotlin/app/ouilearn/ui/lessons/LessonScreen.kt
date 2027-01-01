@@ -58,6 +58,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -304,6 +306,13 @@ private fun LessonPage(
             vm.start(more)
         }
     }
+    // From the end page the lesson opens at its top, and not at the button that started the questions.
+    var rereads by rememberSaveable { mutableIntStateOf(0) }
+    val reread = {
+        rereads++
+        kept.forget()
+        vm.review()
+    }
 
     androidx.lifecycle.compose.LifecycleResumeEffect(vm) {
         vm.refreshWords()
@@ -372,7 +381,7 @@ private fun LessonPage(
                 val finished = ui.stage == LessonStage.Finished
                 val offered = finished && offersLesson(ui)
                 val again = if (finished && !offered && !offersThirdStar(ui)) MenuItem(stringResource(Res.string.phrase_another_round), "arrow.clockwise") { start(true) } else null
-                val read = if (finished && !offered) MenuItem(stringResource(Res.string.lesson_review), "book") { vm.review() } else null
+                val read = if (finished && !offered) MenuItem(stringResource(Res.string.lesson_review), "book", onClick = reread) else null
                 RoundBar(
                     title,
                     onClose = handleBack,
@@ -388,11 +397,13 @@ private fun LessonPage(
         if (reading) FocusComesBack(kept)
         OverviewBox(Modifier.padding(padding).consumeWindowInsets(padding).then(if (reading) Modifier.keepsFocus(kept) else Modifier)) {
             when (ui.stage) {
-                LessonStage.Learn -> LearnPage(
-                    lesson, ui, french, beside, vm::speak, onStart = start, onLearnWords = vm::learnWords,
-                    marks = marks, onWord = vm.words::open, onWordChip = vm.words::openEntry, onOpenLink = onOpenLink,
-                    onPlayConversation = vm::playConversation, onOpenNote = onOpenNote,
-                )
+                LessonStage.Learn -> key(rereads) {
+                    LearnPage(
+                        lesson, ui, french, beside, vm::speak, onStart = start, onLearnWords = vm::learnWords,
+                        marks = marks, onWord = vm.words::open, onWordChip = vm.words::openEntry, onOpenLink = onOpenLink,
+                        onPlayConversation = vm::playConversation, onOpenNote = onOpenNote,
+                    )
+                }
                 LessonStage.Practise -> TapWords(vm.words) {
                     PractisePage(ui, onAnswered = vm::answered, onOverruled = vm::overruled, onNext = { vm.next(ui.round.index) }, onSpeak = vm::speak)
                 }
@@ -402,7 +413,7 @@ private fun LessonPage(
                     onNext = { ui.next?.let { onOpenLesson(it.id) } },
                     onAgain = { start(true) },
                     onMissed = { leave { vm.practiseMissed() } },
-                    onReview = vm::review,
+                    onReview = reread,
                     onLearnWords = vm::learnWords,
                     onOpenLink = onOpenLink,
                     onSpeak = vm::speak,

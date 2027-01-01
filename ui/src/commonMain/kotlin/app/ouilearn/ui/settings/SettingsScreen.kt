@@ -143,6 +143,7 @@ import app.ouilearn.ui.components.pressInList
 import app.ouilearn.ui.components.regionLabel
 import app.ouilearn.ui.components.rememberKeptFocus
 import app.ouilearn.ui.components.rememberPanes
+import app.ouilearn.ui.components.rememberReminderChanges
 import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.showNow
 import app.ouilearn.ui.components.sideStep
@@ -381,6 +382,7 @@ fun SettingsScreen(
     var exportDialog by exportDialogState
     val editingReminderIndexState = rememberSaveable { mutableStateOf<Int?>(null) }
     var editingReminderIndex by editingReminderIndexState
+    val reminders = rememberReminderChanges(snackbar, vm::update)
     val resetDialogState = rememberSaveable { mutableStateOf(false) }
     var resetDialog by resetDialogState
     val levelCheckDialogState = rememberSaveable { mutableStateOf(false) }
@@ -426,7 +428,7 @@ fun SettingsScreen(
     }
     // The open folder's rows, or every row that matches while searching.
     val folders: @Composable (SettingsNav, Settings) -> Unit = { nav, s ->
-        Folder(SettingsFolder.General, nav) { GeneralFolder(languages, deck, s, vm, notificationPermission, system, editingReminderIndexState, englishState, languageState) }
+        Folder(SettingsFolder.General, nav) { GeneralFolder(languages, deck, s, vm, notificationPermission, system, editingReminderIndexState, reminders, englishState, languageState) }
         if (nav.query.isNotEmpty()) {
             CompositionLocalProvider(LocalSettingsFilter provides SettingsFilter(nav.query, "", nav.match)) {
                 ActionRow(stringResource(Res.string.settings_routine), stringResource(Res.string.settings_routine_summary), onRoutine)
@@ -616,14 +618,7 @@ fun SettingsScreen(
             onDismiss = { editingReminderIndex = null },
             onSave = { minutes ->
                 editingReminderIndex = null
-                vm.update { cur ->
-                    val updated = if (idx in cur.reminderTimes.indices) {
-                        cur.reminderTimes.toMutableList().apply { this[idx] = minutes }
-                    } else {
-                        cur.reminderTimes + minutes
-                    }
-                    cur.withReminderTimes(updated)
-                }
+                reminders.save(times, times.getOrNull(idx), minutes)
             },
         )
     }

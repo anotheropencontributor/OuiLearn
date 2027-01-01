@@ -639,7 +639,7 @@ private fun AllDone(s: Settings, done: Set<RoutineStep>, week: WeekInUse?, vm: R
                 PanelButtons(equal = true) {
                     if (after != null) UseNextWeek(s, week.kept, after, vm)
                     if (next != null) PaleButton(changeToText(next)) { vm.use(next, emptySet(), notes, at = at) }
-                    if (goesOn) PaleButton(stringResource(Res.string.routine_carry_on)) { vm.carryOn() }
+                    if (goesOn) PaleButton(stringResource(Res.string.routine_carry_on)) { vm.carryOn(notes) }
                 }
             }
         }

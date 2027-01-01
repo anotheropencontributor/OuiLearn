@@ -70,6 +70,7 @@ import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pastEnd
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.rememberReminderChanges
 import app.ouilearn.ui.components.showNow
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.platform.rememberNotificationPermission
@@ -212,6 +213,7 @@ private fun Reminder(s: Settings, vm: RoutineViewModel, snackbar: SnackbarHostSt
     val scope = rememberCoroutineScope()
     val system = rememberSystemSettings()
     var editing by rememberSaveable { mutableStateOf<Int?>(null) }
+    val reminders = rememberReminderChanges(snackbar, vm::update)
     val denied = stringResource(Res.string.reminder_permission_denied)
     val openSettings = stringResource(Res.string.action_open_settings)
     val saidFor = if (screenReaderOn()) SnackbarDuration.Indefinite else SnackbarDuration.Long
@@ -229,7 +231,7 @@ private fun Reminder(s: Settings, vm: RoutineViewModel, snackbar: SnackbarHostSt
         ReminderTimesRow(
             times = s.reminderTimes,
             onEdit = { editing = it },
-            onRemove = { i -> vm.update { now -> now.withReminderTimes(now.reminderTimes.filterIndexed { at, _ -> at != i }) } },
+            onRemove = { reminders.remove(s.reminderTimes[it]) },
             onAdd = { editing = -1 },
             modifier = Modifier.padding(top = Spacing.s),
         )
@@ -242,7 +244,7 @@ private fun Reminder(s: Settings, vm: RoutineViewModel, snackbar: SnackbarHostSt
             onDismiss = { editing = null },
             onSave = { minutes ->
                 editing = null
-                vm.update { now -> now.withReminderTimes(if (i in now.reminderTimes.indices) now.reminderTimes.toMutableList().apply { this[i] = minutes } else now.reminderTimes + minutes) }
+                reminders.save(s.reminderTimes, s.reminderTimes.getOrNull(i), minutes)
             },
         )
     }

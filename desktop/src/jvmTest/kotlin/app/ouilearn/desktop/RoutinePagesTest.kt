@@ -55,6 +55,7 @@ import app.ouilearn.core.text.VerbTense
 import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.Launch
+import app.ouilearn.ui.components.formatReminderTime
 import app.ouilearn.ui.notes.OpenNotes
 import app.ouilearn.ui.routine.RoutineViewModel
 import app.ouilearn.ui.routine.reminderItem
@@ -142,6 +143,56 @@ class RoutinePagesTest {
             waitFor { runBlocking { app.container.settings.current() }.routine.goals == goals.drop(1) }
             click("Undo")
             waitFor { runBlocking { app.container.settings.current() }.routine.goals == goals }
+        }
+    }
+
+    @Test
+    fun finishedLessonsComeBackAfterCarryingOn() = withApp { app ->
+        val lesson = runBlocking { app.container.content.lessons().lessons.first().id }
+        val items = listOf(RoutineItem(RoutineKind.NamedLesson, of = lesson), RoutineItem(RoutineKind.Mistakes, 1))
+        runBlocking {
+            app.container.lessonProgress.mark(lesson, true)
+            app.container.settings.update { s -> s.copy(routine = s.routine.copy(items = items)) }
+        }
+        runDesktopComposeUiTest(width = 412, height = 1200) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            click("Carry on with the rest")
+            waitFor("Finished lessons and texts removed")
+            waitFor { app.routine.items.map { it.kind } == listOf(RoutineKind.Mistakes) }
+            click("Undo")
+            waitFor { app.routine.items.map { it.step } == items.map { it.step } }
+        }
+    }
+
+    /** On the routine's page and in Settings. A time changed to one that is there already would lose one of the two. */
+    @Test
+    fun aReminderTakenOutComesBackAndNoneIsLostToAnother() = withApp { app ->
+        fun times() = runBlocking { app.container.settings.current() }.reminderTimes
+        runBlocking { app.container.settings.update { it.copy(remindersEnabled = true).withReminderTimes(listOf(8 * 60, 9 * 60)) } }
+        for (path in listOf("Routine", "General")) runDesktopComposeUiTest(width = 412, height = 2400) {
+            var eight = ""
+            var nine = ""
+            setContent {
+                eight = formatReminderTime(8 * 60)
+                nine = formatReminderTime(9 * 60)
+                Screens(app, launch = null, onLaunchHandled = {})
+            }
+            click("Settings")
+            click(path)
+            if (path == "Routine") click("Reminder at $eight, $nine")
+            click("Remove reminder $eight")
+            waitFor("Reminder removed")
+            waitFor { times() == listOf(9 * 60) }
+            click("Undo")
+            waitFor { times() == listOf(8 * 60, 9 * 60) }
+            click(eight)
+            click("Switch to text input")
+            onAllNodes(hasSetTextAction()).onFirst().performTextReplacement("09")
+            click("Save")
+            waitFor("There’s already a reminder at this time")
+            assertEquals(listOf(8 * 60, 9 * 60), times())
         }
     }
 

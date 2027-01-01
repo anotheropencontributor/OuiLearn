@@ -957,6 +957,8 @@
     <string name="reminder_times_hint">Tap a time to change it, or add another</string>
     <string name="reminder_add">Add time</string>
     <string name="reminder_remove">Remove reminder</string>
+    <string name="reminder_removed">Reminder removed</string>
+    <string name="reminder_there">There’s already a reminder at this time</string>
     <string name="reminder_use_dial">Switch to clock dial</string>
     <string name="reminder_use_keyboard">Switch to text input</string>
     <string name="settings_appearance_preview">Card preview</string>
@@ -2556,10 +2558,10 @@
     <!-- Routine (Progress) -->
     <string name="routine_title">Your routine</string>
     <string name="routine_edit">Edit routine</string>
-    <string name="routine_rest_day">Rest day. Your routine days: %1$s.</string>
-    <string name="routine_setup_title">Plan your practice</string>
     <!-- One of several routines without a name: "Your routine 2" -->
     <string name="routine_title_number">Your routine %1$d</string>
+    <string name="routine_rest_day">Rest day. Your routine days: %1$s.</string>
+    <string name="routine_setup_title">Plan your practice</string>
     <string name="routine_setup_action">Set up a routine</string>
     <plurals name="routine_more_steps">
         <item quantity="one">%1$d more step</item>
@@ -2745,6 +2747,7 @@
     <string name="routine_named_done_week">You have finished every lesson and text in this week.</string>
     <string name="routine_carry_on">Carry on with the rest</string>
     <string name="routine_share">Share this routine</string>
+    <string name="routine_carried_on">Finished lessons and texts removed</string>
     <string name="routine_share_body">Send it to someone, or to your other device.</string>
     <string name="routine_share_none">Add a step, and you can share your routine here.</string>
     <string name="routine_share_copy">Copy the message</string>

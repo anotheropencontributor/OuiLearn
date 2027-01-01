@@ -48,6 +48,7 @@ import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.notes.OpenNotes
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.routine_added
+import app.ouilearn.ui.res.routine_carried_on
 import app.ouilearn.ui.res.routine_deleted
 import app.ouilearn.ui.res.routine_kept_for_later
 import app.ouilearn.ui.res.routine_paused
@@ -402,8 +403,14 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null,
         wayBack(data.routines.add(new, again))
     }
 
-    fun carryOn() {
-        data.scope.launch { data.routines.carryOn(done.value.orEmpty(), beside) }
+    /** Goes on without the lessons and texts that are done, with a line that can put them back. */
+    fun carryOn(notes: OpenNotes?) {
+        data.scope.launch {
+            val before = data.settings.current()
+            data.routines.carryOn(done.value.orEmpty(), beside)
+            val back = wayBack(before)
+            notes?.say(Res.string.routine_carried_on, back.fits, undo = back.undo)
+        }
     }
 
     /** What [text] holds, with its steps under their current IDs, and the texts that came with it. */

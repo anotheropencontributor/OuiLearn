@@ -37,6 +37,7 @@ import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.LanguageSettings
 import app.ouilearn.ui.appLanguageLabel
+import app.ouilearn.ui.components.ReminderChanges
 import app.ouilearn.ui.components.ReminderTimesRow
 import app.ouilearn.ui.components.interfaceLocale
 import app.ouilearn.ui.components.levelTitle
@@ -187,6 +188,7 @@ internal fun GeneralFolder(
     notificationPermission: NotificationPermission,
     systemSettings: SystemSettings,
     editingReminderIndexState: MutableState<Int?>,
+    reminders: ReminderChanges,
     englishState: MutableState<EnglishChoice>,
     languageState: MutableState<AppLanguage>,
 ) {
@@ -271,11 +273,7 @@ internal fun GeneralFolder(
         ReminderTimesRow(
             times = s.reminderTimes,
             onEdit = { editingReminderIndex = it },
-            onRemove = { idx ->
-                vm.update { cur ->
-                    cur.withReminderTimes(cur.reminderTimes.filterIndexed { i, _ -> i != idx })
-                }
-            },
+            onRemove = { reminders.remove(s.reminderTimes[it]) },
             onAdd = { editingReminderIndex = -1 },
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
         )

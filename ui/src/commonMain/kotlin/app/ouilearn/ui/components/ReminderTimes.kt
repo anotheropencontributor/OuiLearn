@@ -29,6 +29,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.InputChip
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TimeInput
@@ -37,21 +40,29 @@ import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import app.ouilearn.data.Settings
 import app.ouilearn.ui.platform.is24HourClock
+import app.ouilearn.ui.platform.screenReaderOn
 import app.ouilearn.ui.platform.timeOfDay
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_cancel
 import app.ouilearn.ui.res.action_save
+import app.ouilearn.ui.res.action_undo
 import app.ouilearn.ui.res.reminder_add
 import app.ouilearn.ui.res.reminder_remove
+import app.ouilearn.ui.res.reminder_removed
+import app.ouilearn.ui.res.reminder_there
 import app.ouilearn.ui.res.reminder_times_hint
 import app.ouilearn.ui.res.reminder_use_dial
 import app.ouilearn.ui.res.reminder_use_keyboard
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 
 const val MAX_REMINDER_TIMES = 5
@@ -121,6 +132,43 @@ fun ReminderTimesRow(
             }
         }
     }
+}
+
+/** What a page does with the times of its reminders. It says so in the page's own messages. */
+class ReminderChanges internal constructor(
+    private val scope: CoroutineScope,
+    private val messages: SnackbarHostState,
+    private val removed: String,
+    private val undo: String,
+    private val there: String,
+    private val saidFor: SnackbarDuration,
+    private val update: ((Settings) -> Settings) -> Unit,
+) {
+    /** Takes the reminder at [minutes] out, with **Undo**. */
+    fun remove(minutes: Int) {
+        update { it.withReminderTimes(it.reminderTimes - minutes) }
+        scope.launch {
+            if (messages.showNow(removed, undo, saidFor) != SnackbarResult.ActionPerformed) return@launch
+            update { if (it.reminderTimes.size < MAX_REMINDER_TIMES) it.withReminderTimes(it.reminderTimes + minutes) else it }
+        }
+    }
+
+    /** Has the reminder at [old] come at [new], or adds one. When [times] has one then, nothing changes, or [old] would be lost. */
+    fun save(times: List<Int>, old: Int?, new: Int) {
+        if (new == old) return
+        if (new in times) scope.launch { messages.showNow(there) }
+        else update { it.withReminderTimes(it.reminderTimes - setOfNotNull(old) + new) }
+    }
+}
+
+@Composable
+fun rememberReminderChanges(messages: SnackbarHostState, update: ((Settings) -> Settings) -> Unit): ReminderChanges {
+    val scope = rememberCoroutineScope()
+    val removed = stringResource(Res.string.reminder_removed)
+    val undo = stringResource(Res.string.action_undo)
+    val there = stringResource(Res.string.reminder_there)
+    val saidFor = if (screenReaderOn()) SnackbarDuration.Indefinite else SnackbarDuration.Long
+    return ReminderChanges(scope, messages, removed, undo, there, saidFor, update)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

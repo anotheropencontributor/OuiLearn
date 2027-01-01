@@ -970,6 +970,8 @@
     <string name="reminder_times_hint">Touchez une heure pour la modifier, ou ajoutez-en une autre</string>
     <string name="reminder_add">Ajouter une heure</string>
     <string name="reminder_remove">Supprimer le rappel</string>
+    <string name="reminder_removed">Rappel supprimé</string>
+    <string name="reminder_there">Il y a déjà un rappel à cette heure</string>
     <string name="reminder_use_dial">Passer au cadran</string>
     <string name="reminder_use_keyboard">Passer à la saisie clavier</string>
     <string name="settings_appearance_preview">Aperçu d’une carte</string>
@@ -2617,9 +2619,9 @@
     <!-- Routine (Progrès) -->
     <string name="routine_title">Votre routine</string>
     <string name="routine_edit">Modifier la routine</string>
+    <string name="routine_title_number">Votre routine %1$d</string>
     <string name="routine_rest_day">Jour de repos. Jours de routine\u00a0: %1$s.</string>
     <string name="routine_setup_title">Planifiez votre pratique</string>
-    <string name="routine_title_number">Votre routine %1$d</string>
     <string name="routine_setup_action">Créer une routine</string>
     <plurals name="routine_more_steps">
         <item quantity="one">%1$d autre étape</item>
@@ -2818,6 +2820,7 @@
     <string name="routine_named_done_week">Vous avez terminé les leçons et les textes de cette semaine.</string>
     <string name="routine_carry_on">Continuer avec le reste</string>
     <string name="routine_share">Partager cette routine</string>
+    <string name="routine_carried_on">Leçons et textes terminés retirés</string>
     <string name="routine_share_body">Envoyez-la à quelqu’un ou à votre autre appareil.</string>
     <string name="routine_share_none">Ajoutez une étape, et vous pourrez partager votre routine ici.</string>
     <string name="routine_share_copy">Copier le message</string>

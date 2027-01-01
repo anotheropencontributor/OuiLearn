@@ -536,6 +536,17 @@ compose.desktop {
                 // The oldest macOS that the bundled Java and SQLite run on, and the first for Apple silicon.
                 minimumSystemVersion = "11.0"
                 appCategory = "public.app-category.education"
+                // The languages of the app, which System Settings offers for it under Language & Region.
+                infoPlist {
+                    extraKeysRawXml = """
+                        <key>CFBundleLocalizations</key>
+                        <array>
+                          <string>en</string>
+                          <string>fr</string>
+                          <string>fr-CA</string>
+                        </array>
+                    """.trimIndent()
+                }
             }
         }
     }

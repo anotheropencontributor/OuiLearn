@@ -233,6 +233,8 @@ The launcher of each package names it in the `ouilearn.package` property, for Ab
 | Portable Windows zip with a voice | `portable-voice` | The same, when it adds the voice |
 | Microsoft Store | `msix` | `msixLayout` |
 
+The Mac app lists its languages in its `Info.plist` (`CFBundleLocalizations`, in `desktop/build.gradle.kts`). System Settings reads them there to offer OuiLearn a language of its own.
+
 Each package carries the GNU GPL v3 and the third-party notices (`LICENSE` and `NOTICE.md`) in the `resources` folder of its app folder. The Flatpak also has them under `/app/share/licenses`.
 
 The `.rpm` keeps OuiLearn in the applications menu through an update, which takes some work. As jpackage writes it, the package adds the menu entry after installing and removes it before uninstalling, and since an update runs the old version's removal last, the entry would be lost each time. So `linuxPackageFiles` in `desktop/build.gradle.kts` writes the spec from jpackage's own template with two changes: the entry is added once the whole update is done (`%posttrans`), and removed only when the package is uninstalled. The Desktop packages workflow installs the `.rpm`, installs it again over itself, and checks that the entry is still there. The `.deb` runs its scripts the other way round and needs no change.

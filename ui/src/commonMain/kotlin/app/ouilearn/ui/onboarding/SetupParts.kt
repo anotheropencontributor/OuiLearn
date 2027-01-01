@@ -135,7 +135,7 @@ internal fun SetupColumns(
                 Scrolling(Modifier.weight(columns.first)) { about(true) }
                 Column(Modifier.weight(columns.second)) {
                     Scrolling(Modifier.weight(1f, fill = false)) { choices(true) }
-                    Column(Modifier.padding(top = Spacing.xl)) { foot() }
+                    Column(Modifier.padding(top = Spacing.xl).pageFoot(float = true)) { foot() }
                 }
             }
         } else {

@@ -626,6 +626,25 @@ class CoursePagesTest {
         }
     }
 
+    /** The calendar opens where the chosen day is, also when the routine began in an earlier month. */
+    @Test
+    fun theStartDateOpensOnTheMonthItIsIn() = withApp { app ->
+        // Today is Wednesday 4 March 2026.
+        val dated = message.replace("week 1 |", "week 1 | 2026-02-23").replace("week 2 |", "week 2 | 2026-03-02").replace("week 3 |", "week 3 | 2026-03-09")
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = Launch.Received(dated), onLaunchHandled = {}) }
+            waitFor("Use week 2")
+            click("Use week 2")
+            waitFor { app.settings.routine.week == 2 }
+            waitFor("3 weeks · Started Monday 23 February")
+            click("Week 2: The past")
+            click("Started Monday 23 February")
+            waitFor("February 2026")
+            click("Next month")
+            waitFor("March 2026")
+        }
+    }
+
     /** Someone who learns alone begins at the first week of a class that is in its third, and keeps those dates when the class sends it again. */
     @Test
     fun aRoutineUnderWayCanBeginAtItsFirstWeek() = withApp { app ->

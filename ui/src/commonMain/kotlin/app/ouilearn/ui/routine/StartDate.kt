@@ -156,7 +156,8 @@ internal fun StartSheet(now: Course, today: Long, onDismiss: () -> Unit, onSave:
     var chosen by rememberSaveable { mutableStateOf(before) }
     var ofClass by rememberSaveable { mutableStateOf(course.ofClass) }
     val changed = chosen != before || ofClass != course.ofClass
-    val opened = LocalDate.fromEpochDays(before?.takeIf { it >= today } ?: today).let { it.year * 12 + it.month.ordinal }
+    // One that is under way shows the day it has. Once it is over, only a new start makes sense.
+    val opened = LocalDate.fromEpochDays(before?.takeIf { (course.end ?: it) >= today } ?: today).let { it.year * 12 + it.month.ordinal }
     var month by rememberSaveable { mutableIntStateOf(opened) }
     val first = LocalDate(month / 12, month % 12 + 1, 1)
     val write = rememberDay(today)

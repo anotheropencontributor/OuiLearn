@@ -124,6 +124,7 @@ import app.ouilearn.ui.components.TabScrollRoom
 import app.ouilearn.ui.components.TextSizePopup
 import app.ouilearn.ui.components.Swipe
 import app.ouilearn.ui.components.WIDE_SCREEN_DP
+import app.ouilearn.ui.components.WindowNavigator
 import app.ouilearn.ui.components.fillPage
 import app.ouilearn.ui.components.focusSpot
 import app.ouilearn.ui.components.holdsPages
@@ -434,9 +435,10 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             PagesReading.open()
             onDispose {}
         }
-        if (inWindow) return@page PageInWindow(windowSize(route), onClose = { nav.pop(back) }) {
+        if (inWindow) return@page PageInWindow(windowSize(route), onClose = { nav.pop(back) }) { window ->
+            val inThis = remember(navigator, window) { WindowNavigator(navigator, window) }
             // A dialog has a clipboard of its own.
-            CompositionLocalProvider(LocalClipboard provides clipboard) { RouteScreen(same, navigator, tabState, swipe) }
+            CompositionLocalProvider(LocalClipboard provides clipboard) { RouteScreen(same, inThis, tabState, swipe) }
         }
         BackOnceSlidIn(nav, back, enabled = !touring, pageScope)
         GivesFocusBack(pageKeys, wanted = { tabIndex(nav.currentDestination) < 0 }) {

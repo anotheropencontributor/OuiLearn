@@ -1,0 +1,140 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.desktop
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.DesktopComposeUiTest
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDialog
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import app.ouilearn.core.deck.PhraseFamily
+import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.RoutineCode
+import app.ouilearn.core.routine.RoutineItem
+import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.data.Settings
+import app.ouilearn.ui.components.FamilyChip
+import app.ouilearn.ui.components.FamilyChoice
+import app.ouilearn.ui.theme.OuiLearnTheme
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+import kotlinx.coroutines.runBlocking
+
+/** Windows over a page, from one frame to the next. */
+@OptIn(ExperimentalTestApi::class, ExperimentalComposeUiApi::class)
+class WindowsInMotionTest {
+    @Test
+    fun thePageStaysDimmedWhileOneWindowTakesThePlaceOfAnother() = withDesktopApp({ pastSetup(it).copy(animations = true, firstDays = false) }) { app ->
+        runDesktopComposeUiTest(width = 1440, height = 900) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            press("Settings")
+            press("Routine")
+            press("Add a step")
+            waitUntil(timeoutMillis = 30_000) { shows("Paste a routine") }
+            waitForIdle()
+            val dimmed = corner()
+            mainClock.autoAdvance = false
+            press("Paste a routine")
+            repeat(30) {
+                mainClock.advanceTimeByFrame()
+                assertEquals(dimmed, corner(), "frame $it")
+            }
+            mainClock.autoAdvance = true
+            waitUntil(timeoutMillis = 30_000) { shows("The message") }
+            press("Close")
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(isDialog()).fetchSemanticsNodes().isEmpty() }
+            assertTrue(shows("Add a step"))
+        }
+    }
+
+    /** The routine it adds changes what the window says, which must wait until it is gone. */
+    @Test
+    fun aRoutineAddedFromItsWindowIsAddedOnceWhileThatFadesOutAsItWas() = withDesktopApp({ pastSetup(it).copy(animations = true, firstDays = false) }) { app ->
+        val sent = Routine(name = "Voyage", items = listOf(RoutineItem(RoutineKind.LeOuLa, 15)))
+        runDesktopComposeUiTest(width = 1440, height = 900) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            press("Settings")
+            press("Routine")
+            press("Add a step")
+            press("Paste a routine")
+            waitUntil(timeoutMillis = 30_000) { shows("The message") }
+            inFront(hasSetTextAction()).onFirst().performTextReplacement("Voici\n" + RoutineCode.write(sent))
+            press("Show the routine")
+            waitUntil(timeoutMillis = 30_000) { shows("Add to mine") }
+            waitForIdle()
+            val add = hasText("Add to mine") and hasClickAction()
+            val before = onNode(add).fetchSemanticsNode().boundsInRoot
+            mainClock.autoAdvance = false
+            press("Add to mine")
+            press("Add to mine")
+            repeat(3) {
+                mainClock.advanceTimeByFrame()
+                Thread.sleep(50)
+                assertEquals(before, onNode(add).fetchSemanticsNode().boundsInRoot, "frame $it")
+            }
+            mainClock.autoAdvance = true
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(isDialog()).fetchSemanticsNodes().isEmpty() }
+            waitUntil(timeoutMillis = 30_000) { shows("Steps added to your routine") }
+            assertEquals(1, runBlocking { app.container.settings.current() }.routine.items.count { it.kind == RoutineKind.LeOuLa })
+        }
+    }
+
+    @Test
+    fun aChoiceFadesItsWindowOutAndIsMadeOnce() = runDesktopComposeUiTest(width = 1440, height = 900) {
+        var picked by mutableStateOf<FamilyChoice?>(null)
+        var times = 0
+        setContent {
+            OuiLearnTheme(Settings(animations = true)) {
+                FamilyChip(picked, listOf(PhraseFamily.Animals, PhraseFamily.Body), counts = null, help = "") { picked = it; times++ }
+            }
+        }
+        press("Family: All families")
+        waitForIdle()
+        mainClock.autoAdvance = false
+        press("Animals")
+        mainClock.advanceTimeByFrame()
+        assertEquals(FamilyChoice(PhraseFamily.Animals), picked)
+        assertTrue(onAllNodes(isDialog()).fetchSemanticsNodes().isNotEmpty(), "it is on its way out")
+        press("The body")
+        mainClock.autoAdvance = true
+        waitUntil(timeoutMillis = 30_000) { onAllNodes(isDialog()).fetchSemanticsNodes().isEmpty() }
+        assertEquals(1, times)
+    }
+
+    private fun DesktopComposeUiTest.corner() = captureToImage().toPixelMap()[WIDTH - 4, 896]
+
+    private fun DesktopComposeUiTest.shows(text: String) = onAllNodes(hasText(text)).fetchSemanticsNodes().isNotEmpty()
+
+    private fun DesktopComposeUiTest.press(name: String) {
+        val button = (hasText(name) or hasContentDescription(name)) and hasClickAction() and !hasSetTextAction()
+        waitUntil("$name to press", 30_000) { inFront(button).fetchSemanticsNodes().isNotEmpty() }
+        inFront(button).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+    }
+
+    private companion object {
+        const val WIDTH = 1440
+    }
+}

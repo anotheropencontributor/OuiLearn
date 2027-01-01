@@ -45,6 +45,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.ouilearn.ui.LocalSidebarPadding
+import app.ouilearn.ui.Navigator
 import app.ouilearn.ui.platform.BackHandler
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_back
@@ -64,6 +65,27 @@ internal class PageWindow(private val fade: WindowFade, val size: WindowSize, va
 
     /** Fades out, and then leaves by [then]. */
     fun close(then: () -> Unit = step?.leave ?: onClose) = fade.close(then)
+
+    /** Whether the page that opens next stands in this one's place. */
+    internal var replaced = false
+
+    internal companion object {
+        /** The windows that are open. One that takes the place of another finds it still here. */
+        val open = mutableListOf<PageWindow>()
+    }
+}
+
+/** What the page in [window] asks of the navigation: it leaves as the window does, also by a button of its own. */
+internal class WindowNavigator(private val page: Navigator, private val window: PageWindow) : Navigator by page {
+    override fun close(): Boolean {
+        window.close { page.close() }
+        return true
+    }
+
+    override fun replace(route: Any) {
+        window.replaced = true
+        page.replace(route)
+    }
 }
 
 /** One step of a page in a window: [typed] keeps it open when the click lands outside, [inner] has a step before it to go back to, and [leave] closes the page from there. */
@@ -83,10 +105,14 @@ internal fun InWindow(typed: Boolean = false, inner: Boolean = false, size: Wind
 
 /** Draws [page] in a window. It stands in a dialog that takes the whole app window. [onClose] leaves the page. */
 @Composable
-internal fun PageInWindow(size: WindowSize, onClose: () -> Unit, page: @Composable () -> Unit) {
+internal fun PageInWindow(size: WindowSize, onClose: () -> Unit, page: @Composable (PageWindow) -> Unit) {
     val leave by rememberUpdatedState(onClose)
-    val fade = rememberWindowFade(waits = true)
+    val fade = rememberWindowFade(waits = true, dimmed = remember { PageWindow.open.any { it.replaced } })
     val window = remember(fade) { PageWindow(fade, size) { leave() } }
+    DisposableEffect(window) {
+        PageWindow.open += window
+        onDispose { PageWindow.open -= window }
+    }
     val keys = LocalKeyHandlers.current
     val pageKeys = LocalPageKeys.current
     // Esc. A page that has a step to go back from hears it first.
@@ -110,8 +136,7 @@ internal fun PageInWindow(size: WindowSize, onClose: () -> Unit, page: @Composab
             LocalSidebar provides false,
             LocalSidebarPadding provides PaddingValues(),
             LocalPagePlace provides null,
-            content = page,
-        )
+        ) { page(window) }
     }
 }
 

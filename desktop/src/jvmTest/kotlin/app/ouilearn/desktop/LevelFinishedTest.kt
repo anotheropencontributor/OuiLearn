@@ -241,6 +241,20 @@ class LevelFinishedTest {
         waitUntil(timeoutMillis = 30_000) { !shows(end) }
     }
 
+    /** On a computer it is a window, which fades out by its own buttons as it does by its cross. */
+    @Test
+    fun itsWindowFadesOutByItsButtons() = window(1280, 915, { it.copy(animations = true) }) { app, _ ->
+        waitFor(title)
+        waitForIdle()
+        mainClock.autoAdvance = false
+        inFront(named(stay) and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+        repeat(3) { mainClock.advanceTimeByFrame() }
+        assertEquals(true, shows(title), "it is on its way out")
+        mainClock.autoAdvance = true
+        isOver()
+        assertEquals(Level.A2, app.settings.startLevel)
+    }
+
     private fun window(width: Int, height: Int, change: (Settings) -> Settings = { it }, finished: Level? = Level.A2, launch: Launch? = null, test: DesktopComposeUiTest.(DesktopApp, (Int, Int) -> Unit) -> Unit) =
         withDesktopApp({ change(pastSetup(it).copy(firstDays = false, startLevel = Level.A2)) }) { app ->
             finished?.let { app.finish(it) }

@@ -389,13 +389,29 @@ private fun PasteScreen(text: String, onText: (String) -> Unit, problem: StringR
     }
 }
 
+/** [now], or while [hold] what it was before: a page on its way out doesn't change with what was chosen on it. */
+@Composable
+internal fun <T> heldWhile(hold: Boolean, now: T): T {
+    val last = remember { mutableListOf(now) }
+    if (!hold) last[0] = now
+    return last[0]
+}
+
 @Composable
 private fun Preview(shared: SharedRoutine.Read, texts: Map<RoutineStep, OwnText>, missing: Int, sent: Boolean, vm: RoutineViewModel, onClose: () -> Unit, onDone: (Int?) -> Unit, onSaved: () -> Unit) {
-    val settings by vm.settings.collectAsStateWithLifecycle()
+    // One press counts, however quickly another follows.
+    var pressed by remember { mutableStateOf(false) }
+    val settings = heldWhile(pressed, vm.settings.collectAsStateWithLifecycle().value)
     val done by vm.done.collectAsStateWithLifecycle()
     val today by vm.today.collectAsStateWithLifecycle()
     val courses by vm.courses.collectAsStateWithLifecycle()
     val notes = LocalOpenNotes.current
+    val once = { leave: () -> Unit ->
+        if (!pressed) {
+            pressed = true
+            leave()
+        }
+    }
     val names = rememberNamed(shared.routine)
     // Null until the learner chooses: a saved routine can have steps that were still to be done again.
     var both by rememberSaveable { mutableStateOf(false) }
@@ -450,23 +466,29 @@ private fun Preview(shared: SharedRoutine.Read, texts: Map<RoutineStep, OwnText>
                         if (!adds) null else {
                             {
                                 PaleButton(stringResource(Res.string.routine_add_to_mine)) {
-                                    vm.addAll(plan, repeats, notes, texts)
-                                    onDone(mine.beside)
+                                    once {
+                                        vm.addAll(plan, repeats, notes, texts)
+                                        onDone(mine.beside)
+                                    }
                                 }
                             }
                         },
                         if (!saves) null else {
                             {
                                 PaleButton(stringResource(Res.string.routine_save_later)) {
-                                    vm.save(plan, notes, texts, replaced)
-                                    onSaved()
+                                    once {
+                                        vm.save(plan, notes, texts, replaced)
+                                        onSaved()
+                                    }
                                 }
                             }
                         },
                     ),
                 ) { beside ->
-                    vm.use(plan, repeats, notes, texts, replaces, at = if (replaces) older else 0, beside = beside, older = replaced)
-                    onDone(if (beside) s.freeNumber else if (replaces) s.routinesInUse[older].beside else null)
+                    once {
+                        vm.use(plan, repeats, notes, texts, replaces, at = if (replaces) older else 0, beside = beside, older = replaced)
+                        onDone(if (beside) s.freeNumber else if (replaces) s.routinesInUse[older].beside else null)
+                    }
                 }
                 if (new > room) Quiet(if (room > 0) pluralStringResource(Res.plurals.routine_room, room, room) else stringResource(Res.string.routine_full, Routine.MAX_ITEMS))
             }

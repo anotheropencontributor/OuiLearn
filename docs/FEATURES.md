@@ -1022,7 +1022,8 @@ In a round:
 
 What rises from the bottom of a phone stands in a window over the page on a computer and on a tablet. `AppSheet` (`ui/components/AppSheet.kt`) decides which, with `opensInWindow`, and has the same content either way. Use it for anything to read or choose over a page, rather than `ModalBottomSheet`.
 
-- A window is as high as its content, up to the height of the app's window, and as wide as its `WindowSize`. Its title and ✕ stay in place while the rest scrolls. It fades in and out, or appears at once with animations off.
+- A window is as high as its content, up to the height of the app's window, and as wide as its `WindowSize`. Its title and ✕ stay in place while the rest scrolls. It fades in and out, or appears at once with animations off. Where one window takes the place of another, the page stays dimmed in between.
+- A choice that closes the sheet or window it is made in goes through `LocalCloseSheet`, which makes the change and then closes as ✕ does. A page in a window gets a `WindowNavigator`, so its own buttons fade the window out too. What such a page shows must not change with the choice on its way out (`heldWhile`).
 - ✕, Esc, and a click outside close it, and the focus returns to where it was. While something is typed in it (`typed`), a click outside leaves it open. A dialog with fields does the same through `keepsTyped`.
 - The explanation of a word in a text stands beside the text (`WordSide`), or under or over the sentence, so that the sentence stays in sight where there is room.
 - On a computer, some whole pages also open this way: adding a step, long-term goals, reminders, pasting a routine, sharing a routine, a course, or a text, and the page for a finished level. `OuiLearnNavHost` registers them with `task`, `windowSize` gives their width, and `PageInWindow` draws them. The page under one stays as it was.

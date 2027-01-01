@@ -222,16 +222,16 @@ private fun CoursePreview(
     onSaved: () -> Unit,
     onOpen: (String, Int) -> Unit,
 ) {
-    val own by vm.own.collectAsStateWithLifecycle()
-    val courses by vm.courses.collectAsStateWithLifecycle()
+    // One press keeps it, however quickly another follows.
+    var pressed by remember { mutableStateOf(false) }
+    val own = heldWhile(pressed, vm.own.collectAsStateWithLifecycle().value)
+    val courses = heldWhile(pressed, vm.courses.collectAsStateWithLifecycle().value)
     val today by vm.today.collectAsStateWithLifecycle()
     val done by vm.done.collectAsStateWithLifecycle()
     val notes = LocalOpenNotes.current
     val scope = rememberCoroutineScope()
     var both by rememberSaveable { mutableStateOf(false) }
     var dates by rememberSaveable { mutableStateOf(Dates.Its) }
-    // One press keeps it, however quickly another follows.
-    var pressed by remember { mutableStateOf(false) }
     PageScaffold(topBar = { CloseBar(stringResource(Res.string.routine_new), onClose) }) { padding ->
         val s = own ?: return@PageScaffold
         val all = courses ?: return@PageScaffold

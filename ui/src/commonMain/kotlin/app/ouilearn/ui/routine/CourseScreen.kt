@@ -521,7 +521,6 @@ private fun NamingDialog(id: String, naming: Naming) {
     if (naming.start && day != null) {
         val notes = LocalOpenNotes.current
         StartSheet(kept.course, day, onDismiss = { naming.start = false }) { start, ofClass ->
-            naming.start = false
             vm.startCourse(kept.id, start, ofClass, notes)
         }
     }

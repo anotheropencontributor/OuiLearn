@@ -166,10 +166,7 @@ fun FamilyChip(picked: FamilyChoice?, families: List<PhraseFamily>, counts: Map<
         },
     )
     if (open) {
-        FamilySheet(picked, families, counts, help, onDismiss = { open = false }) {
-            open = false
-            onPick(it)
-        }
+        FamilySheet(picked, families, counts, help, onDismiss = { open = false }, onPick)
     }
 }
 
@@ -184,6 +181,7 @@ private fun FamilySheet(
 ) {
     AppSheet(onDismissRequest = onDismiss, title = stringResource(Res.string.family_title), fullHeight = true, size = WindowSize.Roomy, margin = 20.dp) {
         val scroll = rememberScrollState()
+        val close = LocalCloseSheet.current
         ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
             Column(
                 Modifier.fillMaxWidth().verticalScroll(scroll).padding(start = 20.dp, end = 20.dp, bottom = sheetEnd(20.dp)),
@@ -192,7 +190,7 @@ private fun FamilySheet(
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     SheetTitle()
                     Text(help, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    ChoiceChip(selected = picked == null, onClick = { onPick(null) }, label = { Text(label(null)) }, modifier = Modifier.semantics { role = Role.RadioButton })
+                    ChoiceChip(selected = picked == null, onClick = { close { onPick(null) } }, label = { Text(label(null)) }, modifier = Modifier.semantics { role = Role.RadioButton })
                 }
                 val own = FamilyChoice.own.takeIf { counts?.contains(it) == true || picked == it }
                 families.groupBy { it.group }.forEach { (group, ofGroup) ->
@@ -210,7 +208,7 @@ private fun FamilySheet(
                                 val counted = if (count == null) name else "$name, ${pluralStringResource(Res.plurals.phrase_count, count, grouped(count))}"
                                 ChoiceChip(
                                     selected = picked == choice,
-                                    onClick = { onPick(choice) },
+                                    onClick = { close { onPick(choice) } },
                                     label = { Text(if (count == null) name else "$name\u00A0·\u00A0${grouped(count)}", Modifier.semantics { contentDescription = counted }) },
                                     // Picking one leaves the others, which a chip's own role, a tick box, wouldn't say.
                                     modifier = Modifier.semantics { role = Role.RadioButton },

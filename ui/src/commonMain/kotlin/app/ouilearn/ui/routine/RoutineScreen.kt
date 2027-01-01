@@ -523,6 +523,7 @@ internal fun InUsePanel(content: @Composable RowScope.() -> Unit) {
 @Composable
 private fun RoutineMenu(s: Settings, vm: RoutineViewModel, onPaste: () -> Unit, several: Boolean, onPause: () -> Unit) {
     val notes = LocalOpenNotes.current
+    val courses by vm.courses.collectAsStateWithLifecycle()
     var naming by rememberSaveable { mutableStateOf(false) }
     MoreButton(
         listOfNotNull(
@@ -535,9 +536,11 @@ private fun RoutineMenu(s: Settings, vm: RoutineViewModel, onPaste: () -> Unit, 
         ),
     )
     if (naming) {
-        RenameDialog(s.routine.name.orEmpty(), onDismiss = { naming = false }) { name ->
+        // A week has the name of its whole routine, which the next one brings along.
+        val kept = courses?.firstOrNull { it.id == s.routine.course }
+        RenameDialog((if (kept != null) kept.course.name else s.routine.name).orEmpty(), onDismiss = { naming = false }) { name ->
             naming = false
-            vm.routine { it.copy(name = name) }
+            if (kept != null) vm.renameCourse(kept.id, name) else vm.routine { it.copy(name = name) }
         }
     }
 }

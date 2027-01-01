@@ -235,6 +235,28 @@ class SeveralRoutinesTest {
         }
     }
 
+    /** The name is that of all its weeks, so the next one doesn't bring the old name back. */
+    @Test
+    fun aWeekIsRenamedWithItsWholeRoutine() = withApp { app ->
+        app.uses(club)
+        app.usesWeek(evening(app), 1)
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            click("Evenings")
+            waitFor("Linking words")
+            click("More options")
+            click("Rename")
+            onNode(hasSetTextAction()).performTextReplacement("Night class")
+            click("Save")
+            waitFor { app.settings.besideRoutines.last().name == "Night class" }
+            waitFor { runBlocking { app.container.courses.all() }.single().course.name == "Night class" }
+            click("Use week 2")
+            waitFor { app.settings.besideRoutines.last().let { it.week == 2 && it.name == "Night class" } }
+        }
+    }
+
     /** The routine page has a way back to fewer, and My routines says why there can't be a new one. */
     @Test
     fun oneIsPausedFromItsOwnPage() = withApp { app ->

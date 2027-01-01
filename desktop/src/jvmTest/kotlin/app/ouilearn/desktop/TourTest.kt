@@ -18,6 +18,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasContentDescription
@@ -25,6 +26,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.runDesktopComposeUiTest
 import app.ouilearn.data.Settings
+import androidx.compose.ui.unit.Density
 import app.ouilearn.ui.Launch
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.PagesReading
@@ -55,6 +57,20 @@ class TourTest {
         onNode(hasContentDescription("Skip the tour")).performClick()
         mainClock.advanceTimeBy(1_000)
         assertEquals(listOf(0, 0, 1, 0), opened)
+    }
+
+    /** The text scrolls where a small phone with large text has no room for it, and the buttons under it stay whole. */
+    @Test
+    fun theButtonsStayOnASmallPhoneWithLargeText() = runDesktopComposeUiTest(width = 320, height = 480) {
+        setContent { CompositionLocalProvider(LocalDensity provides Density(1f, fontScale = 2f)) { TutorialDialog(onDone = {}) } }
+        repeat(2) {
+            for (button in listOf(hasText("Next"), hasContentDescription("Skip the tour"))) {
+                val at = onNode(button).fetchSemanticsNode().boundsInRoot
+                assertTrue(at.height >= 48f && at.bottom <= 480f, "a button is at $at")
+            }
+            onNode(hasText("Next")).performClick()
+            waitForIdle()
+        }
     }
 
     /** Whatever moment the tour ends in, the one a tab opens in too, it ends on Today. */

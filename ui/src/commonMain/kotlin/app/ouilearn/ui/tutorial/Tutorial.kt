@@ -44,6 +44,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.coerceIn
 import app.ouilearn.ui.components.ChangingContent
+import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.FocusSpot
 import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.ShortcutHint
@@ -68,6 +69,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -309,18 +311,17 @@ fun TutorialDialog(
                         }
                         .padding(20.dp),
                 ) {
-                    Row(
-                        Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
+                    EndOrUnder(
+                        end = {
+                            Text(
+                                stringResource(Res.string.tour_counter, page + 1, pages.size),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        },
+                        modifier = Modifier.fillMaxWidth(),
                     ) {
-                        val label = pages[page].tabLabel
-                        if (label != null) TabName(pages[page].tabIndex, stringResource(label)) else Spacer(Modifier.width(1.dp))
-                        Text(
-                            stringResource(Res.string.tour_counter, page + 1, pages.size),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+                        Row { pages[page].tabLabel?.let { TabName(pages[page].tabIndex, stringResource(it)) } }
                     }
                     Spacer(Modifier.heightIn(min = 10.dp))
                     // In a low window the text gives way and scrolls, so the buttons under it always show.
@@ -400,7 +401,7 @@ fun TutorialDialog(
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = if (wide) maxOf(32.dp, bars + 8.dp) else 92.dp),
+                        .padding(start = 16.dp, top = maxOf(16.dp, WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + 8.dp), end = 16.dp, bottom = if (wide) maxOf(32.dp, bars + 8.dp) else 92.dp),
                     contentAlignment = Alignment.BottomCenter,
                 ) {
                     // Room for the longest page, with the top of the tab it is about still in sight.

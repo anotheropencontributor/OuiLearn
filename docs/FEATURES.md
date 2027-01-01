@@ -57,7 +57,7 @@ Once the learner knows nearly all the words of a level, `LevelFinishedRoute` ope
 - When the level is the learner's own, it offers the next one (`StudyRepository.levelAfter`). **Move up** changes the level as the offer under **Next for you** does. **Stay** answers that offer too, so Today doesn't ask the same again. Going back leaves it open.
 - For a learner who has moved up already, and after C2, it has only **Continue**.
 - Several levels finished since the last visit share one page.
-- The stairs show how much of each level is known. The finished step fills, and on **Move up** the ball hops to the next one. With animations off, nothing moves. A window lower than 480 dp has no stairs.
+- The stairs show how much of each level is known. The finished step fills, and on **Move up** the ball hops to the next one. With animations off, nothing moves. A window lower than 480 dp has no stairs, and the text has the page to itself.
 - The arrow keys choose, and Enter presses what they chose. Enter alone answers nothing, since it is the key that led here from the end of a session.
 
 [STUDYING.md](STUDYING.md#finished-levels) says what counts as finished and who is told.

@@ -594,7 +594,10 @@ private fun FoldedCard(
                 Box(Modifier.weight(1f).fillMaxWidth()) {
                     if (state.revealed) {
                         key(state.cardToken) {
-                            HalfColumn(rememberScrollState(), Modifier.entrance(rememberArrival(), rise = 12.dp), middle = !fold.across, fadeColor = panel) { back(state) }
+                            HalfColumn(rememberScrollState(), Modifier.entrance(rememberArrival(), rise = 12.dp), middle = !fold.across, fadeColor = panel) {
+                                // From the top of its panel, the answer stands as far below the edge as the buttons stand over it.
+                                Box(Modifier.padding(top = if (fold.across) Spacing.m else 0.dp)) { back(state) }
+                            }
                         }
                     }
                 }

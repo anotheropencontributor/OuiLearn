@@ -123,7 +123,9 @@ class HalfFoldedTest : RoundTests() {
                 fold(way)
                 assertTrue(shows("Synonyms"), "the answer closed at $way")
             }
-            assertTrue(placeOf(hasText("lancer") and hasClickAction().not()).top > 450f)
+            // Clear of the edge of its panel, which starts at the fold.
+            val answer = placeOf(hasText("lancer") and hasClickAction().not()).top
+            assertTrue(answer >= 450f + 24f, "$answer")
             assertTrue(placeOf(question).bottom < 450f)
             assertTrue(placeOf(hasContentDescription("Good", substring = true) and hasClickAction()).top > 450f)
         }

@@ -27,6 +27,10 @@ internal class TileMotion {
     private var way: Animatable<IntOffset, AnimationVector2D>? by mutableStateOf(null)
     private var held: IntOffset? = null
 
+    /** From when the tile is taken up until it is in its place, so that it lies over the others all the way. */
+    var aloft by mutableStateOf(false)
+        private set
+
     /** Where the tile stood while nothing moved. The first move can begin in the frame that says tiles move now. */
     private var last: IntOffset? = null
 
@@ -34,6 +38,7 @@ internal class TileMotion {
     fun shift(at: IntOffset?, animate: Boolean, scope: CoroutineScope, go: suspend Animatable<IntOffset, AnimationVector2D>.(IntOffset) -> Unit): IntOffset {
         if (at != null) {
             held = at
+            aloft = true
             return at - target
         }
         held?.let { way = Animatable(it, IntOffset.VectorConverter) }
@@ -46,7 +51,10 @@ internal class TileMotion {
             return IntOffset.Zero
         }
         val moving = now.takeIf { !dropped } ?: way ?: Animatable(last ?: target, IntOffset.VectorConverter).also { way = it }
-        if (moving.targetValue != target) scope.launch { moving.go(target) }
+        if (dropped || moving.targetValue != target) scope.launch {
+            moving.go(target)
+            if (held == null && way === moving) aloft = false
+        }
         return moving.value - target
     }
 }

@@ -64,7 +64,7 @@ class SettingsExportTest {
     private lateinit var folder: File
     private lateinit var vm: SettingsViewModel
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    private val folderBackup = CompletableDeferred<AutoBackupResult>()
+    private var folderBackup = CompletableDeferred<AutoBackupResult>()
 
     /** What becomes of an export once it is written: its place is picked before, but on iOS after. */
     private var handOver: suspend () -> HandedOver = { HandedOver.Saved }
@@ -174,10 +174,12 @@ class SettingsExportTest {
         withTimeout(30_000) { vm.message.first { it == SettingsMessage.BackupImported } }
         withTimeout(30_000) { vm.busy.first { !it } }
 
-        vm.export(File(folder, "slow.ouilearn").path)
-        assertTrue(vm.busy.value)
+        folderBackup = CompletableDeferred()
+        vm.backupNow()
         vm.resetEverything()
         vm.resetEverything()
+        assertEquals(0, resets)
+        folderBackup.complete(AutoBackupResult.Saved)
         withTimeout(30_000) { vm.resetDone.first { it } }
         delay(100)
         assertEquals(1, resets)

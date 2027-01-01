@@ -878,7 +878,7 @@ private val SECTION_GAP = 12.dp
 private val COLUMN_GAP = 16.dp
 
 /** The room on each side of a text button's label. */
-private val BUTTON_SIDE = 12.dp
+private val BUTTON_SIDE = 16.dp
 
 /** How many slipping words stand under Done for today. */
 private const val SLIPPING_WITH_DONE = 3

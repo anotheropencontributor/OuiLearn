@@ -324,15 +324,16 @@ fun PickWordsScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, know
                 modifier = if (afloat) Modifier.navigationBarsPadding().padding(start = 20.dp, end = 20.dp, bottom = 16.dp) else Modifier,
             ) {
                 FootOfPage()
-                Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                // The count and the button beside it have room of their own over and under them.
+                Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(start = Spacing.l, end = Spacing.l, top = 2.dp, bottom = Spacing.l)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         val n = ui.selected.size
                         Text(
                             pluralStringResource(Res.plurals.pick_selected, n, grouped(n)),
                             style = MaterialTheme.typography.titleSmall,
-                            modifier = Modifier.weight(1f),
+                            modifier = Modifier.weight(1f).padding(vertical = Spacing.m),
                         )
-                        TextButton(onClick = vm::clear) { Text(stringResource(Res.string.pick_clear)) }
+                        TextButton(onClick = vm::clear, modifier = Modifier.offset(x = Spacing.s), contentPadding = PaddingValues(horizontal = Spacing.s)) { Text(stringResource(Res.string.pick_clear)) }
                     }
                     EqualButtons(Modifier.fillMaxWidth()) {
                         // Opened with a level's words ticked as known, that is the answer expected.

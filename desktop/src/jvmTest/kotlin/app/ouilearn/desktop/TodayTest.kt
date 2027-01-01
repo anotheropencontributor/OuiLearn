@@ -299,6 +299,19 @@ class TodayTest {
         saved("Notes", "Mistakes", "Topics")
     }
 
+    /** The word, and not the edge of its button, ends where the tiles do. */
+    @Test
+    fun editEndsWhereTheTilesDo() = withApp({ it.copy(firstDays = false, todayTiles = listOf("Conjugation", "Gender")) }) { app ->
+        runDesktopComposeUiTest(width = 360, height = 732) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("Edit")
+            waitForIdle()
+            val word = onAllNodes(hasText("Edit") and !hasClickAction(), useUnmergedTree = true).onFirst().fetchSemanticsNode().boundsInRoot
+            val tiles = listOf("Conjugation", "Le or la?").maxOf { onAllNodes(hasText(it) and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot.right }
+            assertEquals(tiles, word.right, 1f)
+        }
+    }
+
     /** A wide window keeps the page Settings was left on, and the link goes to its folder all the same. */
     @Test
     fun theLinkToTheLimitsOpensTheirFolder() = withApp({ it.copy(firstDays = false, maxReviewsPerDay = 1) }) { app ->

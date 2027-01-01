@@ -208,6 +208,9 @@ class WordListViewModel(private val data: DataServices, received: String?, draft
         }
     }
 
+    /** The device has nothing to pick a file with. */
+    fun noPicker() { fileProblem = Res.string.list_file_failed }
+
     fun swap() { turned = !turned }
 
     /**

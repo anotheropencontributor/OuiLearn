@@ -46,7 +46,6 @@ import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_cancel
 import app.ouilearn.ui.res.action_close
 import app.ouilearn.ui.res.action_undo
-import app.ouilearn.ui.res.backup_failed
 import app.ouilearn.ui.res.backup_unreadable
 import app.ouilearn.ui.res.backup_unsupported
 import app.ouilearn.ui.res.notes_take_added
@@ -122,7 +121,7 @@ class TakeNotesViewModel(private val data: DataServices) : ViewModel() {
     }
 
     fun noPicker() {
-        state = Taking.Told(Res.string.backup_failed)
+        state = Taking.Told(Res.string.backup_unreadable)
     }
 
     fun dismiss() {

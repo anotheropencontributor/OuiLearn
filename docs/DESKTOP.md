@@ -214,7 +214,7 @@ The module is in `desktop/src/jvmMain/kotlin/app/ouilearn/desktop`. It takes the
 - the portable Windows zip, which is the app folder from `createDistributable` with a launcher that sets `ouilearn.data` to the `data` folder beside it
 - the portable Windows zip with a voice, which is that zip with the `french-voice` folder and its own mark added
 - the Microsoft Store package (see [MICROSOFT_STORE.md](MICROSOFT_STORE.md))
-- the Flatpak bundle, from `desktop/packaging/flatpak`, with eSpeak NG to fall back on
+- the Flatpak bundle, from `desktop/packaging/flatpak`, with eSpeak NG to fall back on. The workflow adds the version and the date of the commit to its AppStream file, where Flatpak and the software centres read them
 
 The desktop tests run beside the packages, on the runtime they bundle, in the **Tests** jobs: two for each system, with half of the test classes each. Packages can therefore be on a run whose tests failed. A release can't be saved from such a run.
 
@@ -237,7 +237,7 @@ Each package carries the GNU GPL v3 and the third-party notices (`LICENSE` and `
 
 The `.rpm` keeps OuiLearn in the applications menu through an update, which takes some work. As jpackage writes it, the package adds the menu entry after installing and removes it before uninstalling, and since an update runs the old version's removal last, the entry would be lost each time. So `linuxPackageFiles` in `desktop/build.gradle.kts` writes the spec from jpackage's own template with two changes: the entry is added once the whole update is done (`%posttrans`), and removed only when the package is uninstalled. The Desktop packages workflow installs the `.rpm`, installs it again over itself, and checks that the entry is still there. The `.deb` runs its scripts the other way round and needs no change.
 
-The same task makes the menu entry of both packages from the Flatpak's file, so all three have the same names, French texts, and search words. It packs the `.rpm` with zstd. It also has them recommend PulseAudio's library, which the French voice plays through, the voices to fall back on (Speech Dispatcher or eSpeak NG), and GTK 3.
+The same task makes the menu entry of both packages from the Flatpak's file, so all three have the same names, French texts, and search words. It packs the `.rpm` with zstd, gives it the app's description as its summary, and has it require the system's libraries that Java and Skia load, which jpackage can't work out on Ubuntu. It also has them recommend PulseAudio's library, which the French voice plays through, the voices to fall back on (Speech Dispatcher or eSpeak NG), and GTK 3.
 
 On Linux the launcher limits Java's heap to 768 MB and has Java and the system's allocator hand back what is free while the app rests (`linuxMemory`).
 

@@ -436,6 +436,12 @@ jobs:
       - name: Build the bundle
         run: |
           id=io.github.anotheropencontributor.ouilearn
+          # Flatpak and the software centres read the version from here. AppStream, like Debian, sorts what
+          # follows a tilde before the release itself.
+          version=$(sed -n 's/^ *versionName = "\(.*\)"$/\1/p' app/build.gradle.kts)
+          case "$version" in *-*) kind=development ;; *) kind=stable ;; esac
+          release="<release version=\"${version/-/\~}\" date=\"$(git log -1 --format=%cs)\" type=\"$kind\"/>"
+          sed -i "s|^</component>\$|  <releases>$release</releases>\n&|" "desktop/packaging/flatpak/$id.metainfo.xml"
           flatpak-builder --user --force-clean --repo=flatpak-repo flatpak-build "desktop/packaging/flatpak/$id.yml"
           # Without sound, the French voice exits with 4 once it has made speech. Any other answer says that
           # it can't run in the Flatpak, which then falls back on eSpeak NG without a word.
@@ -446,6 +452,7 @@ jobs:
           flatpak-builder --run flatpak-build "desktop/packaging/flatpak/$id.yml" bash -s /app/bin/ouilearn < desktop/packaging/check-start.sh
           # With the runtime's repository named in the bundle, installing it also works on a system
           # that hasn't added Flathub yet.
+          grep -qF "$release" "flatpak-build/files/share/metainfo/$id.metainfo.xml" || { echo "::error::The Flatpak doesn't name its version"; exit 1; }
           flatpak build-bundle --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo flatpak-repo OuiLearn.flatpak "$id"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

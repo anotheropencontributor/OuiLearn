@@ -401,6 +401,13 @@ abstract class MarkedApp : DefaultTask() {
 // when that one can't be used, and GTK 3, which shows the desktop's own dialogs for files. They run
 // without any of these.
 //
+// Debian writes its sections in small letters, and RPM's summary, which dnf lists beside the name, would only
+// say the name again.
+//
+// jpackage asks the computer that builds the .rpm which packages have the libraries that Java and Skia need, and
+// an Ubuntu knows no RPM package. So the .rpm asks for the libraries by their own names, as the .deb does by
+// its packages.
+//
 // The .rpm is packed with zstd as Fedora's own packages are, where Ubuntu's rpm would take gzip.
 //
 // jpackage's .rpm adds OuiLearn to the applications menu once installed and takes it out before
@@ -441,8 +448,12 @@ val linuxPackageFiles = tasks.register("linuxPackageFiles") {
         val control = template("template.control")
         val depends = "\nDepends: PACKAGE_DEFAULT_DEPENDENCIES PACKAGE_CUSTOM_DEPENDENCIES\n"
         control.change(depends, "${depends}Recommends: libpulse0, speech-dispatcher | espeak-ng, libgtk-3-0t64 | libgtk-3-0\n")
+        control.change("\nSection: APPLICATION_SECTION\n", "\nSection: education\n")
         val spec = template("template.spec")
-        spec.change("\nAutoreq: 0\n", "\nAutoreq: 0\nRecommends: libpulse-simple.so.0()(64bit)\nRecommends: (/usr/bin/spd-say or espeak-ng)\nRecommends: gtk3\n")
+        spec.change("Summary: APPLICATION_SUMMARY\n", "Summary: APPLICATION_DESCRIPTION\n")
+        val needed = listOf("X11.so.6", "Xext.so.6", "Xi.so.6", "Xrandr.so.2", "Xrender.so.1", "Xtst.so.6", "GL.so.1", "asound.so.2", "fontconfig.so.1", "stdc++.so.6")
+        val requires = needed.joinToString("") { "Requires: lib$it()(64bit)\n" }
+        spec.change("\nAutoreq: 0\n", "\nAutoreq: 0\n${requires}Recommends: libpulse-simple.so.0()(64bit)\nRecommends: (/usr/bin/spd-say or espeak-ng)\nRecommends: gtk3\n")
         spec.change("\nDESKTOP_COMMANDS_INSTALL\n", "\n")
         spec.change("\n%define _build_id_links none\n", "\n%define _build_id_links none\n%define _binary_payload w19.zstdio\n")
         spec.change("\n%pre\n", "\n%posttrans\npackage_type=rpm\nDESKTOP_COMMANDS_INSTALL\n\n%pre\n")

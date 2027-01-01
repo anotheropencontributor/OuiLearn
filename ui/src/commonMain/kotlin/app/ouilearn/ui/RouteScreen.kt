@@ -325,6 +325,7 @@ private fun GrammarWordPage(term: String, nav: Navigator, onBack: (() -> Unit)?)
     onOpenEntry = { nav.open(EntryRoute(it)) },
     onOpenLink = linkOpener(nav),
     onOpenText = textOpener(nav),
+    onOpenNote = { nav.open(it) },
 )
 
 /** The pages a [WordPane] shows. */
@@ -384,7 +385,7 @@ fun RouteScreen(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFrame = 
         if (LocalPageWindow.current != null) return@UnsavedNotice page()
         NoteMessages {
             when (route) {
-                is LessonRoute, is ReadingRoute, is SituationRoute, is MistakeRoute, is EntryRoute, is WhichTenseRoute, is WhichTenseDrillRoute, CompareTensesRoute -> NoteFrame(recording, content = page)
+                is LessonRoute, is ReadingRoute, is SituationRoute, is MistakeRoute, is EntryRoute, is GrammarWordRoute, is WhichTenseRoute, is WhichTenseDrillRoute, CompareTensesRoute -> NoteFrame(recording, content = page)
                 // A list keeps room for what is open beside it.
                 BrowseRoute, SearchRoute, is WordsRoute, LookedUpRoute, SituationsRoute, is LookUpRoute -> NoteFrame(recording, least = TWO_PANE_WIDTH, content = page)
                 else -> page()

@@ -53,6 +53,7 @@ import app.ouilearn.ui.CompareTensesRoute
 import app.ouilearn.ui.ConjugationRoute
 import app.ouilearn.ui.EntryRoute
 import app.ouilearn.ui.GenderRoute
+import app.ouilearn.ui.GrammarWordRoute
 import app.ouilearn.ui.LessonRoute
 import app.ouilearn.ui.MistakeRoute
 import app.ouilearn.ui.ReadingRoute
@@ -79,6 +80,7 @@ import app.ouilearn.ui.res.compare_tenses_title
 import app.ouilearn.ui.res.conj_title
 import app.ouilearn.ui.res.gender_title
 import app.ouilearn.ui.res.grammar_title
+import app.ouilearn.ui.res.grammar_word_tag
 import app.ouilearn.ui.res.lesson_kind
 import app.ouilearn.ui.res.nav_today
 import app.ouilearn.ui.res.note_kind_mistake
@@ -152,6 +154,9 @@ private suspend fun nameOf(page: NotePage, data: DataServices, french: Boolean):
     } ?: TenseGroup.of(page.id)?.let {
         PageName(page, "", false, Icons.Outlined.HourglassEmpty, Res.string.which_tense_title, WhichTenseRoute(it.id), it.level)
     } ?: if (page.id == COMPARE_NOTES) PageName(page, "", false, Icons.Outlined.Timeline, Res.string.grammar_title, CompareTensesRoute) else null
+    NoteLinkKind.GrammarWord -> data.deck.finder.wordMarker().allGrammarWords().firstOrNull { it.term == page.id }?.let {
+        PageName(page, it.term, false, Icons.Outlined.Style, Res.string.grammar_word_tag, GrammarWordRoute(it.term))
+    }
     NoteLinkKind.Ending -> PageName(page, "-${page.id}", true, Icons.Outlined.SwapHoriz, Res.string.gender_title, GenderRoute)
 }
 

@@ -135,6 +135,26 @@ class MyNotesTest {
         }
     }
 
+    @Test
+    fun aNoteIsWrittenOnAGrammarWord() = withApp { app ->
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Browse")
+            click("Search words, lessons, and texts")
+            field().performTextInput("dont")
+            click("dont")
+            waitFor("Grammar word")
+            click("Note")
+            field().performTextInput("la fille dont je parle")
+            waitUntil(timeoutMillis = 30_000) { free(app).singleOrNull()?.text == "la fille dont je parle" }
+            assertEquals(listOf(NotePage(NoteLinkKind.GrammarWord, "dont")), runBlocking { app.container.deck.notes.observePages(free(app).single().id).first() })
+            // The note names the page it belongs to, and the page lists the note.
+            waitFor("With dont")
+            click("Back")
+            waitFor("Your notes")
+        }
+    }
+
     /** Only one note a day by itself, and nothing at all of one that was opened and left. */
     @Test
     fun aNoteLeftEmptyLeavesNothing() = withApp { app ->

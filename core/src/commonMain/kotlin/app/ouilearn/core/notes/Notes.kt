@@ -36,8 +36,8 @@ enum class NoteKind {
     Course,
 }
 
-/** What a free note can be linked to. Stored by name, so never rename one. A target is a content ID, a `VerbTense` by name, or an ending of Le or la. */
-enum class NoteLinkKind { Lesson, Reading, Situation, Mistake, Entry, Tense, Ending }
+/** What a free note can be linked to. Stored by name, so never rename one. A target is a content ID, a `VerbTense` by name, an ending of Le or la, or a word of `grammar.json`. */
+enum class NoteLinkKind { Lesson, Reading, Situation, Mistake, Entry, Tense, Ending, GrammarWord }
 
 object NoteLimits {
     /** The longest note the learner can write or paste, and the longest title. */

@@ -436,7 +436,7 @@ The database and settings store the Kotlin names of these enums, and backups sto
 | Flag (`cards.flag`, backups) | `None`, `Shaky`, `Mastered`, `Ignored` |
 | Direction | `Recognition`, `Production`, and `Listening` in the database; `fr_en`, `en_fr`, and `audio_fr` in backups |
 | Kind of free note (`free_notes.kind`, backups) | The names of `NoteKind`: `Written`, `Kept`, `Pasted`, and, from 2.0.0-beta.2, `Text` and `Course` |
-| What a free note is linked to (`note_links.kind`, backups) | The names of `NoteLinkKind`: `Lesson`, `Reading`, `Situation`, `Mistake`, `Entry`, `Tense`, and, from 2.3.0, `Ending`. The target of a `Tense` is a name of `VerbTense` or, from 2.3.0, a `TenseGroup.id` or `compare`. The target of an `Ending` is the ending in `gender.json`, such as `ille`. An earlier version keeps a note linked to one of the new ones, without its page |
+| What a free note is linked to (`note_links.kind`, backups) | The names of `NoteLinkKind`: `Lesson`, `Reading`, `Situation`, `Mistake`, `Entry`, `Tense`, from 2.3.0, `Ending`, and, from 2.4.0, `GrammarWord`. The target of a `Tense` is a name of `VerbTense` or, from 2.3.0, a `TenseGroup.id` or `compare`. The target of an `Ending` is the ending in `gender.json`, such as `ille`, and that of a `GrammarWord` is the `term` in `grammar.json`, such as `dont`. An earlier version keeps a note linked to one of the new ones, without its page |
 | Rating (`reviews.rating`, backups) | 1 Again, 2 Hard, 3 Good, 4 Easy |
 | Level, type, region, and gender (`entries` columns, settings) | The Kotlin names, such as `B2`, `Word`, `Quebec`, `Feminine` |
 | The same in deck files and the learner's own cards in backups | The deck format's names, such as `word`, `qc`, `f`, `familier` |

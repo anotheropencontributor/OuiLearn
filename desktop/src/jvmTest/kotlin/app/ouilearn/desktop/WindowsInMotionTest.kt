@@ -11,10 +11,12 @@
 
 package app.ouilearn.desktop
 
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.DesktopComposeUiTest
@@ -37,13 +39,15 @@ import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.data.Settings
 import app.ouilearn.ui.components.FamilyChip
 import app.ouilearn.ui.components.FamilyChoice
+import app.ouilearn.ui.theme.LocalAnimationSpeed
 import app.ouilearn.ui.theme.OuiLearnTheme
+import app.ouilearn.ui.tutorial.TutorialDialog
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 import kotlinx.coroutines.runBlocking
 
-/** Windows over a page, from one frame to the next. */
+/** Windows over a page, and the card of the tour, from one frame to the next. */
 @OptIn(ExperimentalTestApi::class, ExperimentalComposeUiApi::class)
 class WindowsInMotionTest {
     @Test
@@ -124,7 +128,38 @@ class WindowsInMotionTest {
         assertEquals(1, times)
     }
 
+    @Test
+    fun theCardOfTheTourStaysBesideTheSidebarOnItsLastPage() = runDesktopComposeUiTest(width = 1440, height = 900) {
+        setContent { OuiLearnTheme(Settings(animations = true)) { TutorialDialog(onDone = {}, tabAt = { Rect(8f, 100f + 60 * it, 240f, 148f + 60 * it) }) } }
+        repeat(5) { press("Next") ; waitForIdle() }
+        val before = edge("6 of 7")
+        press("Next")
+        waitForIdle()
+        assertEquals(before, edge("7 of 7"))
+    }
+
+    /** Its text slides at the learner's own speed, and the card must not be done before it. */
+    @Test
+    fun theCardOfTheTourChangesItsHeightAtTheSpeedOfItsText() = runDesktopComposeUiTest(width = 412, height = 867) {
+        setContent {
+            OuiLearnTheme(Settings(animations = true)) { CompositionLocalProvider(LocalAnimationSpeed provides 4f) { TutorialDialog(onDone = {}) } }
+        }
+        press("Next")
+        waitForIdle()
+        mainClock.autoAdvance = false
+        press("Next")
+        mainClock.advanceTimeBy(600)
+        val midway = top("3 of 7")
+        mainClock.autoAdvance = true
+        waitForIdle()
+        assertTrue(top("3 of 7") - midway > 4, "$midway, then ${top("3 of 7")}")
+    }
+
     private fun DesktopComposeUiTest.corner() = captureToImage().toPixelMap()[WIDTH - 4, 896]
+
+    private fun DesktopComposeUiTest.edge(text: String) = onNode(hasText(text)).fetchSemanticsNode().boundsInRoot.right
+
+    private fun DesktopComposeUiTest.top(text: String) = onNode(hasText(text)).fetchSemanticsNode().boundsInRoot.top
 
     private fun DesktopComposeUiTest.shows(text: String) = onAllNodes(hasText(text)).fetchSemanticsNodes().isNotEmpty()
 

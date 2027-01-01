@@ -386,12 +386,14 @@ fun TutorialDialog(
         }
 
         var origin by remember { mutableStateOf(Offset.Zero) }
-        val tab = pages[page].tabIndex.takeIf { it >= 0 }?.let(tabAt)?.translate(-origin)
+        // The last page is about no tab, and stays where the page before it was.
+        val about = pages[page].tabIndex
+        val tab = tabAt(if (about >= 0) about else pages.last { it.tabIndex >= 0 }.tabIndex)?.translate(-origin)
         BoxWithConstraints(Modifier.fillMaxSize().onGloballyPositioned { origin = it.positionInWindow() }) {
             if (tab != null && maxWidth >= SIDE_CARD_WIDTH + 320.dp) {
                 // Beside the sidebar there's height to spare, so longer pages show whole instead of scrolling.
                 val textMax = (maxHeight - 240.dp).coerceIn(TOUR_TEXT_MAX, 400.dp)
-                BesideTab(tab, sidebarRight, constraints.maxWidth, constraints.maxHeight, animate) { card(it, textMax) }
+                BesideTab(tab, about >= 0, sidebarRight, constraints.maxWidth, constraints.maxHeight, animate) { card(it, textMax) }
             } else {
                 // On a wide layout the tabs are on the side, so the card can sit lower, and it keeps to a
                 // readable width instead of stretching across a tablet. The taskbar of a large screen is
@@ -421,11 +423,13 @@ private val SIDE_CARD_WIDTH = 440.dp
 
 /**
  * The tour [card] beside a sidebar [tab]: a ring marks the tab, and the card stands next to it with
- * a pointer at the tab's height, gliding up or down when the page moves to another tab.
+ * a pointer at the tab's height, gliding up or down when the page moves to another tab. Without [points]
+ * the ring and the pointer fade.
  */
 @Composable
 private fun BesideTab(
     tab: Rect,
+    points: Boolean,
     sidebarRight: Boolean,
     width: Int,
     height: Int,
@@ -440,6 +444,7 @@ private fun BesideTab(
     val glide = animSpring<Float>(Spring.DampingRatioLowBouncy, Spring.StiffnessMediumLow)
     val motion = if (animate) glide else snap()
     val tabY by animateFloatAsState(tab.center.y, motion, label = "tour pointer")
+    val pointing by animateFloatAsState(if (points) 1f else 0f, MaterialTheme.motionScheme.defaultEffectsSpec(), label = "tour ring")
     var cardHeight by remember { mutableIntStateOf(0) }
     // The pointer meets the card a little below its top, where the tab's name is.
     val cardY = (tabY - with(density) { 36.dp.toPx() }).coerceIn(margin, (height - cardHeight - margin).coerceAtLeast(margin))
@@ -455,6 +460,7 @@ private fun BesideTab(
                 size = r.size,
                 cornerRadius = CornerRadius(r.height / 2),
                 style = Stroke(2.dp.toPx()),
+                alpha = pointing,
             )
         }
         card(
@@ -473,7 +479,7 @@ private fun BesideTab(
                 lineTo(edge, tabY + pointerSize)
                 close()
             }
-            drawPath(path, fill)
+            drawPath(path, fill, alpha = pointing)
         }
     }
 }
